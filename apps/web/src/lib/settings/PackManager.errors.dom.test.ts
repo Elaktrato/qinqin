@@ -1,3 +1,4 @@
+import { testContext, testUser } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from '#lib/api/client.ts';
@@ -15,7 +16,18 @@ vi.mock('#lib/api/packs.ts', () => ({
 }));
 vi.mock('#lib/api/packages.ts', () => ({ getCatalogue: vi.fn(async () => ({ format: 1, languages: [], building: false, packages: [] })) }));
 
+vi.mock('#lib/api/oidc.ts', () => ({
+	listLinkedAccounts: vi.fn().mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
+	startProviderConfirm: vi.fn()
+}));
 import PackManager from './PackManager.svelte';
+
+let ctx = testContext();
+function show(): ReturnType<typeof render> {
+	ctx = testContext();
+	ctx.app.auth.set({ token: 't', user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never) });
+	return render(PackManager, { context: ctx.context });
+}
 
 afterEach(() => {
 	cleanup();
@@ -23,7 +35,7 @@ afterEach(() => {
 });
 
 async function upload(): Promise<void> {
-	render(PackManager);
+	show();
 	const input = (await screen.findByLabelText(/pack/i, { selector: 'input[type="file"]' })) as HTMLInputElement;
 	await fireEvent.change(input, { target: { files: [new File(['x'], 'p.zip')] } });
 	await fireEvent.click(screen.getByRole('button', { name: 'Upload' }));

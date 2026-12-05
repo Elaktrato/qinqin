@@ -25,10 +25,6 @@ export function includeBody(selected: ReadonlySet<string>): string[] {
 	return PARTS.map((p) => p.id).filter((id) => selected.has(id));
 }
 
-export function canCreate(selected: ReadonlySet<string>, password: string, busy: boolean, needsCode = false, code = ''): boolean {
-	return !busy && selected.size > 0 && password !== '' && (!needsCode || code.trim() !== '');
-}
-
 const TEXT: Record<string, MessageKey> = {
 	insufficient_storage: 'admin.backup.error.insufficientStorage',
 	backup_running: 'admin.backup.error.running',

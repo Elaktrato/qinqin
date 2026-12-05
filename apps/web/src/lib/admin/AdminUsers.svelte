@@ -108,7 +108,7 @@
 		actions={[{ id: 'bulk', label: t('admin.users.bulk'), icon: 'sign-out', onclick: () => (bulkOpen = true) }]}
 	/>
 {/if}
-{#if bulkOpen}<BulkActionsDialog scope={{ userIds: selected }} onclose={closeBulk} />{/if}
+{#if bulkOpen}<BulkActionsDialog scope={{ userIds: selected }} here={adminSectionHref('users')} onclose={closeBulk} />{/if}
 
 <style>
 	.rows,

@@ -41,8 +41,8 @@ describe('RegistrationsAdmin (#321)', () => {
 		render(RegistrationsAdmin, { oncount });
 		const list = await screen.findByRole('list', { name: 'Sign-ups waiting for approval' });
 		expect(within(list).getByText('newbie')).toBeTruthy();
-		expect(within(list).getByText('No address')).toBeTruthy();
-		expect(within(list).getByText('Invited to Class 3B')).toBeTruthy();
+		expect(within(list).getByText(/No address/)).toBeTruthy();
+		expect(within(list).getByText(/Invited to Class 3B/)).toBeTruthy();
 		expect(oncount).toHaveBeenCalledWith(2);
 		expect(screen.queryByRole('note')).toBeNull();
 	});
@@ -52,13 +52,12 @@ describe('RegistrationsAdmin (#321)', () => {
 		render(RegistrationsAdmin);
 		await fireEvent.click(await screen.findByRole('button', { name: 'Approve pupil' }));
 		const dialog = await screen.findByRole('dialog', { name: 'Approve pupil?' });
-		const class3b = within(dialog).getByRole('checkbox', { name: /Class 3B/ }) as HTMLInputElement;
-		expect(class3b.checked).toBe(true);
-		expect((within(dialog).getByRole('checkbox', { name: 'Book club' }) as HTMLInputElement).checked).toBe(false);
+		expect(within(dialog).getByRole('switch', { name: /^Class 3B/ }).getAttribute('aria-checked')).toBe('true');
+		expect(within(dialog).getByRole('switch', { name: 'Book club' }).getAttribute('aria-checked')).toBe('false');
 		// no address: no message field, and it says why
 		expect(within(dialog).queryByLabelText(/Message/)).toBeNull();
 		expect(within(dialog).getByText(/gave no email address/)).toBeTruthy();
-		await fireEvent.click(within(dialog).getByRole('checkbox', { name: 'Book club' }));
+		await fireEvent.click(within(dialog).getByRole('switch', { name: 'Book club' }));
 		await fireEvent.click(within(dialog).getByRole('button', { name: 'Approve' }));
 		await waitFor(() => expect(api.approveRegistration).toHaveBeenCalledWith(2, { groupIds: [3, 4], message: '' }));
 		expect((await screen.findByRole('status')).textContent).toBe('pupil can sign in now.');

@@ -126,7 +126,8 @@ func TestReportsAnswerAlikeAndReachTheQueues(t *testing.T) {
 		t.Errorf("a seen warning shows again: %s", got)
 	}
 	// The server admin suspends ben: his session ends.
-	e.want("POST", "/api/admin/reports/"+itoa(aboutBen)+"/actions", e.root, map[string]any{"action": "suspend"}, 200)
+	e.want("POST", "/api/admin/reports/"+itoa(aboutBen)+"/actions", e.root, map[string]any{"action": "suspend"}, 422) // #367: re-authenticated
+	e.want("POST", "/api/admin/reports/"+itoa(aboutBen)+"/actions", e.root, map[string]any{"action": "suspend", "currentPassword": "Secret-pass-1-root"}, 200)
 	e.want("GET", "/api/safety/blocks", e.ben, nil, 401)
 	e.want("POST", "/api/admin/reports/99999/actions", e.root, map[string]any{"action": "dismiss"}, 404)
 	e.want("POST", "/api/admin/reports/"+itoa(aboutBen)+"/actions", e.root, map[string]any{"action": "hide"}, 422)

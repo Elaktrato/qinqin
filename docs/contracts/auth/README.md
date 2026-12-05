@@ -264,8 +264,17 @@ alone. Exactly these actions need it:
 | `POST /api/admin/users/bulk` | always; see `admin-bulk.json` |
 | `PUT` and `DELETE /api/admin/settings/smtp` | always (a new `publicUrl` also needs the stored mail password again) |
 | `POST /api/admin/backup` | always |
+| `DELETE /api/admin/packs/{type}/{packId}`, `DELETE /api/admin/dictionaries/{id}`, `DELETE /api/admin/schemes/{id}`, `DELETE /api/admin/sentences/{pack}` | always (#367, contract 149); the body is the proof alone; logged `pack_uninstalled` (`kind`, `packId`) |
+| `DELETE /api/admin/languages/{code}` | always (#367); logged `language_removed` (`language`) |
+| `POST /api/admin/storage/backups/prune`, `POST /api/admin/storage/orphans/remove` | always (#367); logged as before |
+| `DELETE /api/admin/storage/users/{id}/ai-audio` | always (#367); logged `ai_audio_cleared` |
+| `DELETE /api/admin/shared-decks/{id}` | always (#367); logged `shared_deck_removed`, also for one's own deck |
+| `POST /api/admin/reports/{id}/actions` | `action: "suspend"` (#367), the proof beside `action` |
+| `DELETE /api/ai/custom-providers/{id}` | always (#367); logged `ai_endpoint_removed` (`provider`: the endpoint's id) |
 
-The conditional rules are pinned as cases in `admin-reauth.json`.
+The proof is checked before the action: a missing or wrong proof leaves nothing changed (an unknown pack or language
+is still `404` after the proof). The conditional rules are pinned as cases in `admin-reauth.json`; its `routes` lists
+every always-re-authenticated route.
 
 Bulk actions (#316, `admin-bulk.json`): `POST /api/admin/users/bulk/preview {scope}` counts what an action would
 reach; `POST /api/admin/users/bulk` requires a password change at the next sign-in and/or signs people out (with

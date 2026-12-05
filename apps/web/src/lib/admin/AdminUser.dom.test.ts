@@ -1,5 +1,5 @@
 // One account's page (#367, AdminUser + AdminConfirm boards): every destructive action goes through the confirm
-// sheet, which asks for the administrator's own password for the actions the server re-authenticates (contract 149)
+// sheet, which asks for the administrator's own password for the actions the server re-authenticates (contract 146)
 // and says the action is logged; the proof goes with the request.
 import { testContext, testUser } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';

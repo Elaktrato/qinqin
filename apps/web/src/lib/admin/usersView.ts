@@ -6,7 +6,7 @@ import { userPatchNeedsReauth, type UserPatchChange } from './adminReauthRules';
 
 /**
  * Actions that always ask the acting administrator to confirm it's them (docs/contracts/auth/admin-reauth.json,
- * contract 149, #367): everything that signs someone out, locks them out or removes their data.
+ * contract 146, #367): everything that signs someone out, locks them out or removes their data.
  */
 const ALWAYS_REAUTH: ReadonlySet<UserActionId> = new Set(['makeAdmin', 'resetLink', 'delete', 'signOutEverywhere', 'removePicture', 'resetMfa']);
 

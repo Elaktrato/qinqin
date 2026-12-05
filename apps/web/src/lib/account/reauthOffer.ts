@@ -1,7 +1,7 @@
 // The ways the confirm sheet (lib/ui/ConfirmSheet) offers to confirm a sensitive action (#355,
 // docs/contracts/auth/reauth-offer.json): what the route accepts crossed with what the person has and where they are.
 // Own-account routes take a password (+ the second step), a passkey confirmation (#156) or a fresh sign-in at a
-// linked provider (#337, `confirmOwn`); administrator routes the same three since contract 149 (#367,
+// linked provider (#337, `confirmOwn`); administrator routes the same three since contract 146 (#367,
 // admin-reauth.json). The server decides; this only shapes the sheet.
 
 import type { Reauth } from '#lib/admin/reauth.ts';
@@ -19,7 +19,7 @@ export interface ReauthRoute {
 
 /** An own-account route (`confirmOwn`): every way. */
 export const ACCOUNT_ROUTE: ReauthRoute = { password: true, passkey: true, provider: true };
-/** An administrator route (`requireAdminReauth`): every way too since contract 149 (#367). */
+/** An administrator route (`requireAdminReauth`): every way too since contract 146 (#367). */
 export const ADMIN_ROUTE: ReauthRoute = { password: true, passkey: true, provider: true };
 
 export interface ReauthPerson {

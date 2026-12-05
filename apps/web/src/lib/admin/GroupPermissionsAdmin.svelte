@@ -12,7 +12,7 @@
 	} from '#lib/api/permissions.ts';
 	import { adminGroupRows } from '#lib/groups/permissionsView.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { Button, Chip, Section, Select } from '#lib/ui/index.ts';
+	import { Button, Section, Select, Tag } from '#lib/ui/index.ts';
 
 	let { groupId }: { groupId: number } = $props();
 
@@ -59,7 +59,7 @@
 				<Select label={row.label} hint={row.hint} value={row.value} options={row.options} disabled={busy}
 					onchange={(e) => setValue(row.key, e.currentTarget.value)} />
 				<div class="state">
-					<Chip>{row.summary}</Chip>
+					<Tag>{row.summary}</Tag>
 					{#if row.narrowed}
 						<Button disabled={busy} onclick={() => lift(row.key)} aria-label={t('groups.permissions.liftNamed', { name: row.label })}
 							>{t('groups.permissions.lift')}</Button

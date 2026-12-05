@@ -1,3 +1,4 @@
+import type { Reauth } from '#lib/admin/reauth.ts';
 import { ApiError, api } from './client';
 import { uploadWithProgress, type UploadProgress } from './upload';
 
@@ -156,8 +157,9 @@ export async function discardStaged(token: string): Promise<void> {
 	await api(`/api/admin/packs/staged/${encodeURIComponent(token)}`, { method: 'DELETE' });
 }
 
-export async function uninstallPack(type: PackType, packId: string): Promise<void> {
-	await api(`/api/admin/packs/${encodeURIComponent(type)}/${encodeURIComponent(packId)}`, { method: 'DELETE' });
+/** uninstallPack removes an installed pack; the administrator re-authenticates (#367, admin-reauth.json). */
+export async function uninstallPack(type: PackType, packId: string, reauth: Reauth): Promise<void> {
+	await api(`/api/admin/packs/${encodeURIComponent(type)}/${encodeURIComponent(packId)}`, { method: 'DELETE', body: { ...reauth } });
 }
 
 /** listSentencePacks queries the public GET /api/sentence-packs for the Sources page. */

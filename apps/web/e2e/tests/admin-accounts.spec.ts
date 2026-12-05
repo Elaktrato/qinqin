@@ -1,6 +1,6 @@
 // The accounts (#367, AdminUsers, AdminUser, AdminConfirm, AdminAudit boards): the administrator finds an account,
 // signs it out everywhere through the confirm sheet — which asks for the administrator's own password, as every
-// destructive account action does (contract 149) — and finds the action in the activity log.
+// destructive account action does (contract 146) — and finds the action in the activity log.
 
 import { expect, test } from '../support/fixtures';
 import { signInPage } from '../support/api';

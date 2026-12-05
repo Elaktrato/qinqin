@@ -29,7 +29,10 @@ export const ADMIN_SECTIONS = [
 	'storage',
 	'reports',
 	'announcements',
-	'inactivity'
+	'inactivity',
+	'packs',
+	'languages',
+	'ai'
 ] as const;
 export type AdminSection = (typeof ADMIN_SECTIONS)[number];
 
@@ -57,7 +60,10 @@ const LABEL_KEYS = {
 	storage: 'admin.section.storage',
 	reports: 'admin.section.reports',
 	announcements: 'admin.section.announcements',
-	inactivity: 'admin.section.inactivity'
+	inactivity: 'admin.section.inactivity',
+	packs: 'admin.home.tile.packs',
+	languages: 'admin.home.tile.languages',
+	ai: 'admin.home.tile.ai'
 } as const;
 
 /** The section names in the interface language (getters: the language can change). */
@@ -82,13 +88,18 @@ export function adminSectionHref(section: AdminSection): string {
 	return section === 'home' ? adminHomeHref() : `/settings?tab=admin&section=${section}`;
 }
 
+/** One group's page (#367: addressable, so a confirmation can come back to it). */
+export function adminGroupHref(id: number): string {
+	return `/settings?tab=admin&section=groups&id=${id}`;
+}
+
 /** One account's page. */
 export function adminUserHref(id: number): string {
 	return `/settings?tab=admin&section=user&id=${id}`;
 }
 
-/** The places of the grid: a section, or the admin part of another Settings screen (packs, languages, AI). */
-export type AdminTileId = Exclude<AdminSection, 'home' | 'dashboard' | 'audit' | 'user' | 'user-new'> | 'packs' | 'languages' | 'ai';
+/** The places of the grid: every section but the home, the totals, the log and one account. */
+export type AdminTileId = Exclude<AdminSection, 'home' | 'dashboard' | 'audit' | 'user' | 'user-new'>;
 
 export interface AdminGroup {
 	id: 'people' | 'server' | 'content';
@@ -124,13 +135,6 @@ const ICONS: Readonly<Record<AdminTileId, IconName>> = {
 	reports: 'flag',
 	announcements: 'announce',
 	inactivity: 'user-off'
-};
-
-/** Packs and languages live in Settings, Dictionaries and packs; the server's AI in Settings, AI (#366). */
-const ELSEWHERE: Partial<Record<AdminTileId, { href: string; label: 'admin.home.tile.packs' | 'admin.home.tile.languages' | 'admin.home.tile.ai' }>> = {
-	packs: { href: '/settings?tab=data', label: 'admin.home.tile.packs' },
-	languages: { href: '/settings?tab=data', label: 'admin.home.tile.languages' },
-	ai: { href: '/settings?tab=ai', label: 'admin.home.tile.ai' }
 };
 
 /** The server's totals the home shows (DashboardAnswer, docs/contracts/dashboard/): counts only. */
@@ -185,16 +189,13 @@ export function adminTiles(totals: AdminTotals | null): AdminTileGroup[] {
 	return ADMIN_GROUPS.map((g) => ({
 		id: g.id,
 		label: t(GROUP_KEYS[g.id]),
-		tiles: g.tiles.map((id) => {
-			const away = ELSEWHERE[id];
-			return {
-				id,
-				label: away ? t(away.label) : ADMIN_SECTION_LABELS[id as AdminSection],
-				icon: ICONS[id],
-				href: away ? away.href : adminSectionHref(id as AdminSection),
-				...(totals ? badgeOf(id, totals) : {})
-			};
-		})
+		tiles: g.tiles.map((id) => ({
+			id,
+			label: ADMIN_SECTION_LABELS[id],
+			icon: ICONS[id],
+			href: adminSectionHref(id),
+			...(totals ? badgeOf(id, totals) : {})
+		}))
 	}));
 }
 

@@ -84,16 +84,16 @@
 				error={messageLength(message) <= MAX_MESSAGE && problem !== '' ? problem : undefined}
 			/>
 			<div class="actions">
-				<Button type="submit" variant="primary" disabled={busy || problem !== ''}>
+				<Button type="submit" disabled={busy || problem !== ''}>
 					{current.active ? t('admin.maintenance.save') : t('admin.maintenance.start')}
 				</Button>
 				{#if current.active && !current.forced}
-					<Button type="button" disabled={busy} onclick={() => void send({ active: false }, t('admin.maintenance.ended'))}>
+					<Button type="button" variant="plain" disabled={busy} onclick={() => void send({ active: false }, t('admin.maintenance.ended'))}>
 						{t('admin.maintenance.end')}
 					</Button>
 				{/if}
 				{#if current.active}
-					<Button type="button" disabled={busy} onclick={() => void load()}>{t('admin.maintenance.refresh')}</Button>
+					<Button type="button" variant="plain" disabled={busy} onclick={() => void load()}>{t('admin.maintenance.refresh')}</Button>
 				{/if}
 			</div>
 		</form>
@@ -114,6 +114,7 @@
 	}
 	.hint {
 		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
 	.error {
 		color: var(--readable-bad);

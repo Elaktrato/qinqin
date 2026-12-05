@@ -30,7 +30,7 @@ describe('docs/contracts/auth/avatar.json from the client', () => {
 		const calls = vi.mocked(fetch).mock.calls as [string, RequestInit][];
 		expect([calls[0][0], calls[0][1].method]).toEqual([fixture.remove.request.path, fixture.remove.request.method]);
 		expect([calls[1][0], calls[1][1].method]).toEqual([fixture.admin_remove.request.path.replace('{id}', '7'), 'DELETE']);
-		// re-authenticated since contract 149 (#367)
+		// re-authenticated since contract 146 (#367)
 		expect(JSON.parse(String(calls[1][1].body))).toEqual({ currentPassword: 'pw' });
 	});
 

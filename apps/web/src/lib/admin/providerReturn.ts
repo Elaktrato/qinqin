@@ -33,21 +33,32 @@ export function keepAdminConfirmation(storage: FlowStorage, kept: KeptConfirmati
 	}
 }
 
-/** Takes the kept confirmation once, when it belongs to the page at `here` (path and query). */
-export function takeAdminConfirmation(storage: FlowStorage, here: string): KeptConfirmation | null {
+/**
+ * Takes the kept confirmation once, when it belongs to the page at `here` (path and query). With `wants`, a
+ * confirmation for this page whose action this part does not know is left for another part of the same page
+ * (#367: Backups, Storage and Moderation hold several parts).
+ */
+export function takeAdminConfirmation(storage: FlowStorage, here: string, wants?: (action: string) => boolean): KeptConfirmation | null {
 	let raw: string | null;
 	try {
 		raw = storage.getItem(ADMIN_CONFIRM_KEY);
 		if (raw === null) return null;
+	} catch {
+		return null;
+	}
+	let kept: KeptConfirmation | null = null;
+	try {
+		const k = JSON.parse(raw) as Partial<KeptConfirmation>;
+		const ok = ['back', 'action', 'provider', 'confirmation'].every((x) => typeof k[x as keyof KeptConfirmation] === 'string' && k[x as keyof KeptConfirmation] !== '');
+		kept = ok && k.back === here ? (k as KeptConfirmation) : null;
+	} catch {
+		kept = null;
+	}
+	if (kept && wants && !wants(kept.action)) return null;
+	try {
 		storage.removeItem(ADMIN_CONFIRM_KEY);
 	} catch {
 		return null;
 	}
-	try {
-		const kept = JSON.parse(raw) as Partial<KeptConfirmation>;
-		const ok = ['back', 'action', 'provider', 'confirmation'].every((k) => typeof kept[k as keyof KeptConfirmation] === 'string' && kept[k as keyof KeptConfirmation] !== '');
-		return ok && kept.back === here ? (kept as KeptConfirmation) : null;
-	} catch {
-		return null;
-	}
+	return kept;
 }

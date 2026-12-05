@@ -117,7 +117,7 @@ export function patchUser(
 	return api(`/api/admin/users/${id}`, { method: 'PATCH', body });
 }
 
-/** Signs an account out on every device; re-authenticated (#367, contract 149). */
+/** Signs an account out on every device; re-authenticated (#367, contract 146). */
 export function revokeUserSessions(id: number, reauth: Reauth): Promise<{ revoked: number }> {
 	return api(`/api/admin/users/${id}/sessions/revoke`, { method: 'POST', body: { ...reauth } });
 }
@@ -178,6 +178,7 @@ export interface BulkRequest {
 	currentPassword?: string;
 	code?: string;
 	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 
 export interface BulkResult {

@@ -15,7 +15,7 @@
 	import { languageName } from '#lib/i18n/format.ts';
 	import { SUPPORTED_LANGUAGES } from '#lib/i18n/negotiate.ts';
 	import { keyedData } from '#lib/sync/keyed.ts';
-	import { Button, Chip, Field, Section, Select } from '#lib/ui/index.ts';
+	import { Button, Field, Section, SectionHeading, Select, Tag } from '#lib/ui/index.ts';
 	import { captureAppearance, captureStudy, fieldsSet, withDeck, withFeature, withWorkspace, withWorkspaceChange, withoutWorkspace } from './editor';
 	import { deckKey, FIELDS, parseProfile, type Deck, type Field as ApplyField, type Profile } from './profile';
 	const DECK_STARTER = 'starter';
@@ -261,10 +261,10 @@
 				{#each profile.workspaces ?? [] as ws, i (`${ws.language}\u0000${ws.name}`)}
 					{@const title = ws.name ? t('groups.defaults.workspaces.named', { language: languageLabel(ws.language), name: ws.name }) : languageLabel(ws.language)}
 					<section class="workspace" aria-label={title}>
-						<h4>{title}</h4>
+						<SectionHeading text={title} level={4} />
 						<div class="chips">
 							{#each ws.decks ?? [] as deck (deckKey(deck))}
-								<Chip>{deckLabel(deck)}</Chip>
+								<Tag>{deckLabel(deck)}</Tag>
 								<Button
 									disabled={busy}
 									aria-label={t('groups.defaults.decks.removeNamed', {
@@ -298,9 +298,9 @@
 
 						<p class="muted">{t('groups.defaults.study.label')}</p>
 						<div class="chips">
-							{#if ws.settings}<Chip>{t('groups.defaults.study.settings')}</Chip>{/if}
-							{#if ws.studySetup}<Chip>{t('groups.defaults.study.setup')}</Chip>{/if}
-							{#if ws.goal}<Chip>{t('groups.defaults.study.goal')}</Chip>{/if}
+							{#if ws.settings}<Tag>{t('groups.defaults.study.settings')}</Tag>{/if}
+							{#if ws.studySetup}<Tag>{t('groups.defaults.study.setup')}</Tag>{/if}
+							{#if ws.goal}<Tag>{t('groups.defaults.study.goal')}</Tag>{/if}
 							{#if !ws.settings && !ws.studySetup && !ws.goal}<span class="muted">{t('groups.defaults.none')}</span>{/if}
 						</div>
 						{#if myWorkspaces(ws.language).length > 0}
@@ -411,10 +411,6 @@
 		min-width: 0;
 	}
 
-	.workspace h4 {
-		margin: 0;
-		overflow-wrap: anywhere;
-	}
 
 	.chips,
 	.actions,

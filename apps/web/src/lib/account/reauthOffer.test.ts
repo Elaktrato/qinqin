@@ -21,7 +21,7 @@ describe('proof bodies', () => {
 		{ proof: { kind: 'password', password: 'pw' }, own: { password: 'pw' }, admin: { currentPassword: 'pw' } },
 		{ proof: { kind: 'password', password: 'pw', code: ' 123456 ' }, own: { password: 'pw', code: '123456' }, admin: { currentPassword: 'pw', code: '123456' } },
 		{ proof: { kind: 'passkey', confirmation: 'pk' }, own: { passkeyConfirmation: 'pk' }, admin: { passkeyConfirmation: 'pk' } },
-		// #367 (contract 149): administrator routes take a linked-account confirmation too.
+		// #367 (contract 146): administrator routes take a linked-account confirmation too.
 		{ proof: { kind: 'provider', confirmation: 'pc', code: '1' }, own: { providerConfirmation: 'pc', code: '1' }, admin: { providerConfirmation: 'pc', code: '1' } },
 		{ proof: { kind: 'provider', confirmation: 'pc', code: '' }, own: { providerConfirmation: 'pc' }, admin: { providerConfirmation: 'pc' } }
 	];

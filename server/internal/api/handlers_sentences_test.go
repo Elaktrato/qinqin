@@ -206,12 +206,12 @@ func TestSentenceRoutes(t *testing.T) {
 		t.Errorf("DELETE sentences as non-admin: status = %d, want %d", resp.StatusCode, http.StatusForbidden)
 	}
 	// Unknown packs are 404.
-	if resp := doJSON(t, http.MethodDelete, ts.URL, "/api/admin/sentences/nope", admin, nil); resp.StatusCode != http.StatusNotFound {
+	if resp := doJSON(t, http.MethodDelete, ts.URL, "/api/admin/sentences/nope", admin, proofOf("admin")); resp.StatusCode != http.StatusNotFound {
 		t.Errorf("DELETE unknown pack: status = %d, want %d", resp.StatusCode, http.StatusNotFound)
 	}
 
 	// Uninstall soft-deletes the pack's sentences; bob's survive.
-	if resp := doJSON(t, http.MethodDelete, ts.URL, packPath, admin, nil); resp.StatusCode != http.StatusNoContent {
+	if resp := doJSON(t, http.MethodDelete, ts.URL, packPath, admin, proofOf("admin")); resp.StatusCode != http.StatusNoContent {
 		t.Fatalf("DELETE sentences: status = %d, want %d", resp.StatusCode, http.StatusNoContent)
 	}
 	body = getEntryBodyAs(t, ts.URL, nihao, bob)
@@ -220,7 +220,7 @@ func TestSentenceRoutes(t *testing.T) {
 		t.Errorf("sentences of 你好 after uninstall = %+v, want only bob's", body.Sentences)
 	}
 	// The already-uninstalled pack is 404.
-	if resp := doJSON(t, http.MethodDelete, ts.URL, packPath, admin, nil); resp.StatusCode != http.StatusNotFound {
+	if resp := doJSON(t, http.MethodDelete, ts.URL, packPath, admin, proofOf("admin")); resp.StatusCode != http.StatusNotFound {
 		t.Errorf("DELETE uninstalled pack: status = %d, want %d", resp.StatusCode, http.StatusNotFound)
 	}
 }

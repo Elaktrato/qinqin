@@ -5,7 +5,11 @@
 	// dictionary update changed come first, flagged, with the dictionary's value now): approve again (keep), edit and
 	// approve, or revert. Closed ones: rejected and reverted. Export downloads the approved ones as a file.
 	//
-	// API: <CorrectionQueue scope level? />
+	// The new look (#367, AdminReview board): the word, outline tags, the old value struck through above the new one,
+	// and the decisions as text (Accept in the accent, Reject and Revert in red) — no primary per item.
+	//
+	// API: <CorrectionQueue scope level? heading? />
+	//   heading  false: no section heading (Server admin → Moderation names the tab instead)
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		correctionQueue,
@@ -21,11 +25,11 @@
 	import { formatDate } from '#lib/i18n/format.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { saveFile } from '#lib/native/files.ts';
-	import { Button, Chip, Field, Section, Tabs } from '#lib/ui/index.ts';
+	import { Button, Field, Section, Skeleton, StateNote, Tabs, Tag } from '#lib/ui/index.ts';
 	import { buildPatch, CORRECTION_LIMITS, valueText, type CorrectionForm } from './corrections';
 	import { kindLabel, statusLabel } from './labels';
 
-	let { scope, level = 2 }: { scope: CorrectionScope; level?: 2 | 3 } = $props();
+	let { scope, level = 2, heading = true }: { scope: CorrectionScope; level?: 2 | 3; heading?: boolean } = $props();
 
 	let status = $state<QueueStatus>('pending');
 	let list = $state<Correction[]>([]);
@@ -98,8 +102,7 @@
 	<Button variant="plain" onclick={() => void download()}>{t('admin.corrections.export')}</Button>
 {/snippet}
 
-<Section title={t('admin.corrections.title')} {level} {actions}>
-	<p class="muted">{scope.kind === 'server' ? t('admin.corrections.introServer') : t('admin.corrections.introGroup')}</p>
+{#snippet queue()}
 	<Tabs
 		label={t('admin.corrections.statusLabel')}
 		tabs={[
@@ -112,26 +115,27 @@
 	>
 		{#snippet panel()}
 			{#if phase === 'loading'}
-				<p role="status">{t('admin.corrections.loading')}</p>
+				<Skeleton count={2} label={t('admin.corrections.loading')} />
 			{:else if phase === 'error'}
-				<p class="error" role="alert">{error}</p>
-				<Button onclick={() => ((phase = 'loading'), void load())}>{t('common.action.retry')}</Button>
+				<StateNote kind="error" layout="inline" text={error} action={{ label: t('common.action.retry'), onclick: () => ((phase = 'loading'), void load()) }} />
 			{:else}
 				{#if list.length === 0}
-					<p>{t('admin.corrections.none')}</p>
+					<StateNote kind="empty" layout="inline" level={level === 2 ? 3 : 4} title={t('admin.corrections.none')} />
 				{:else}
 					<ul class="queue" aria-label={t('admin.corrections.title')}>
 						{#each list as c (c.id)}
 							<li class="item">
 								<p class="what">
-									<a href={`/entry/${c.entry.id}`} lang={studyLang(c.entry.language)}>{c.entry.written}</a>
-									<Chip>{kindLabel(c.kind)}</Chip>
-									{#if status === 'closed'}<Chip>{statusLabel(c.status)}</Chip>{/if}
-									{#if c.conflict}<Chip tone="accent">{t('admin.corrections.conflict')}</Chip>{/if}
+									<a class="word" href={`/entry/${c.entry.id}`} lang={studyLang(c.entry.language)}>{c.entry.written}</a>
+								</p>
+								<p class="what">
+									<Tag>{kindLabel(c.kind)}</Tag>
+									{#if status === 'closed'}<Tag>{statusLabel(c.status)}</Tag>{/if}
+									{#if c.conflict}<Tag tone="accent">{t('admin.corrections.conflict')}</Tag>{/if}
 								</p>
 								<dl class="diff">
 									<dt>{t('admin.corrections.before')}</dt>
-									<dd>{valueText(c.kind, c.before) || t('admin.corrections.nothing')}</dd>
+									<dd>{#if valueText(c.kind, c.before)}<s>{valueText(c.kind, c.before)}</s>{:else}{t('admin.corrections.nothing')}{/if}</dd>
 									<dt>{t('admin.corrections.after')}</dt>
 									<dd>{valueText(c.kind, c.after)}</dd>
 									{#if c.conflict}
@@ -169,19 +173,19 @@
 									<div class="actions">
 										{#if editing?.id === c.id}
 											{@const form = editing.form}
-											<Button variant="primary" disabled={busy} onclick={() => void decide(c, 'approve', buildPatch(c.kind, form))}
+											<Button variant="plain" disabled={busy} onclick={() => void decide(c, 'approve', buildPatch(c.kind, form))}
 												>{t('admin.corrections.approveEdited')}</Button
 											>
-											<Button disabled={busy} onclick={() => (editing = null)}>{t('common.action.cancel')}</Button>
+											<Button variant="plain" tone="muted" disabled={busy} onclick={() => (editing = null)}>{t('common.action.cancel')}</Button>
 										{:else}
-											<Button variant="primary" disabled={busy} onclick={() => void decide(c, 'approve')}
+											<Button variant="plain" disabled={busy} onclick={() => void decide(c, 'approve')}
 												>{c.status === 'approved' ? t('admin.corrections.keep') : t('admin.corrections.approve')}</Button
 											>
-											<Button disabled={busy} onclick={() => (editing = { id: c.id, form: formOf(c) })}>{t('admin.corrections.edit')}</Button>
+											<Button variant="plain" disabled={busy} onclick={() => (editing = { id: c.id, form: formOf(c) })}>{t('admin.corrections.edit')}</Button>
 											{#if c.status === 'pending'}
-												<Button tone="danger" disabled={busy} onclick={() => void decide(c, 'reject')}>{t('admin.corrections.reject')}</Button>
+												<Button variant="plain" tone="danger" disabled={busy} onclick={() => void decide(c, 'reject')}>{t('admin.corrections.reject')}</Button>
 											{:else}
-												<Button tone="danger" disabled={busy} onclick={() => void decide(c, 'revert')}>{t('admin.corrections.revert')}</Button>
+												<Button variant="plain" tone="danger" disabled={busy} onclick={() => void decide(c, 'revert')}>{t('admin.corrections.revert')}</Button>
 											{/if}
 										{/if}
 									</div>
@@ -195,7 +199,20 @@
 			<p class="notice" role="status">{notice}</p>
 		{/snippet}
 	</Tabs>
-</Section>
+{/snippet}
+
+{#if heading}
+	<Section title={t('admin.corrections.title')} {level} {actions}>
+		<p class="muted">{scope.kind === 'server' ? t('admin.corrections.introServer') : t('admin.corrections.introGroup')}</p>
+		{@render queue()}
+	</Section>
+{:else}
+	<div class="bar">
+		<p class="muted">{scope.kind === 'server' ? t('admin.corrections.introServer') : t('admin.corrections.introGroup')}</p>
+		{@render actions()}
+	</div>
+	{@render queue()}
+{/if}
 
 <style>
 	.queue {
@@ -214,12 +231,24 @@
 	}
 
 	.what,
+	.bar,
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-2);
 		align-items: center;
 		margin: 0;
+	}
+
+	.bar {
+		justify-content: space-between;
+	}
+
+	.word {
+		font-size: var(--font-size-l);
+		font-weight: var(--weight-heavy);
+		color: inherit;
+		text-decoration: none;
 	}
 
 	.diff {
@@ -247,6 +276,7 @@
 	.muted {
 		margin: 0;
 		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
 
 	.notice:empty {

@@ -1,34 +1,27 @@
 <script lang="ts">
 	// /flashcards/shared (#142): the decks others shared in this workspace's language and the learner's own
-	// (with their downloads and approval state), a search, and importing a deck file from another server. A server
-	// administrator also sees the approval switch and the decks waiting for it.
+	// (with their downloads and approval state), a search, and importing a deck file from another server. The server
+	// administrator's approval queue is in Server admin → Moderation (#367).
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
-		approveSharedDeck,
 		listSharedDecks,
 		resolveDeckFile,
-		setRequireApproval,
-		sharedDecksAdmin,
-		takeDownSharedDeck,
 		type SharedDeck,
 		type SharedDeckSort,
-		type SharedDecksAdmin,
 		type SharedPreview
 	} from '#lib/api/sharedDecks.ts';
 	import { t, type MessageKey } from '#lib/i18n/index.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
 	import { Button, Field, Section, Select } from '#lib/ui/index.ts';
-	import { useApp, useSession } from '#lib/context/context.ts';
+	import { useSession } from '#lib/context/context.ts';
 	import { flashcardsHref } from '../route';
 	import { LIMITS, parseDeckFile } from './deckFile';
 	import SharedDeckPreview from './SharedDeckPreview.svelte';
 	import { licenceLabel } from './sharedView';
 	import { formatRating, SORTS } from './feedback';
 
-	const app = useApp();
 	const session = useSession();
 	const language = $derived(session.workspaces.current?.language ?? '');
-	const admin = $derived(app.auth.user?.admin === true);
 
 	let query = $state('');
 	// The listing's order (#336); changing it reloads (load reads it).
@@ -99,36 +92,6 @@
 		} finally {
 			fileBusy = false;
 			input.value = '';
-		}
-	}
-
-	// The server administrator's part.
-	let adminView = $state.raw<SharedDecksAdmin | null>(null);
-	let adminError = $state('');
-	let adminBusy = $state(false);
-
-	async function loadAdmin(): Promise<void> {
-		try {
-			adminView = await sharedDecksAdmin();
-		} catch (err) {
-			adminError = errorText(err, t('flashcards.shared.admin.loadFailed'));
-		}
-	}
-	$effect(() => {
-		if (admin) void loadAdmin();
-	});
-
-	async function adminAct(run: () => Promise<unknown>): Promise<void> {
-		adminBusy = true;
-		adminError = '';
-		try {
-			await run();
-			await loadAdmin();
-			await load();
-		} catch (err) {
-			adminError = errorText(err, t('flashcards.shared.admin.failed'));
-		} finally {
-			adminBusy = false;
 		}
 	}
 </script>
@@ -204,44 +167,6 @@
 	{/if}
 </Section>
 
-{#if admin}
-	<Section title={t('flashcards.shared.admin.title')} level={2}>
-		{#if adminView !== null}
-			<label class="check">
-				<input
-					type="checkbox"
-					checked={adminView.requireApproval}
-					disabled={adminBusy}
-					onchange={(e) => {
-						const on = (e.currentTarget as HTMLInputElement).checked;
-						void adminAct(() => setRequireApproval(on));
-					}}
-				/>
-				<span>{t('flashcards.shared.admin.requireApproval')}</span>
-			</label>
-			{#if adminView.pending.length === 0}
-				<p>{t('flashcards.shared.admin.noneWaiting')}</p>
-			{:else}
-				<ul class="decks" aria-label={t('flashcards.shared.admin.waiting')}>
-					{#each adminView.pending as d (d.id)}
-						<li>
-							<a href={flashcardsHref({ view: 'shared-deck', id: d.id ?? 0 })}>{d.name}</a>
-							<span class="muted">{t('flashcards.shared.byline', { author: d.author, version: d.version })}</span>
-							<Button disabled={adminBusy} onclick={() => void adminAct(() => approveSharedDeck(d.id ?? 0))}
-								>{t('flashcards.shared.admin.approve')}</Button
-							>
-							<Button disabled={adminBusy} onclick={() => void adminAct(() => takeDownSharedDeck(d.id ?? 0))}
-								>{t('flashcards.shared.admin.remove')}</Button
-							>
-						</li>
-					{/each}
-				</ul>
-			{/if}
-		{/if}
-		{#if adminError}<p class="error" role="alert">{adminError}</p>{/if}
-	</Section>
-{/if}
-
 <style>
 	.sort {
 		max-width: 20rem;
@@ -281,13 +206,6 @@
 	}
 
 	.file,
-	.check {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		align-items: center;
-		min-height: 44px;
-	}
 
 	.file input {
 		max-width: 100%;

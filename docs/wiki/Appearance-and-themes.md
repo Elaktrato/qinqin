@@ -84,12 +84,12 @@ A theme switch you make fades the colours over briefly; with reduced motion aske
   qinqin Day or qinqin Night takes its place.
 - **Download theme file** saves a `.json` you can **import** again (here or on another server); an import opens the
   theme as a new draft and stores nothing until you save. **Download as a theme pack** saves a zip (licence CC0 1.0,
-  naming the theme, not you) that an administrator can install for everyone in Settings → Data, with the usual review.
+  naming the theme, not you) that an administrator can install for everyone in Server admin → Packs, with the usual review.
 - A theme file holds colours only (`#rrggbb`): anything else, such as CSS or a web address, is refused.
 
 ## Contrast
 
-All eleven qinqin house themes pass every contrast check, and the two high-contrast themes reach 7:1 everywhere. Some of the editor themes have pairs below the usual minimums (often their secondary text); qinqin then shows secondary and error text in a darker or lighter shade of its own so it stays readable. When an administrator installs a theme pack, Settings → Data shows the measured contrast of each of its themes.
+All eleven qinqin house themes pass every contrast check, and the two high-contrast themes reach 7:1 everywhere. Some of the editor themes have pairs below the usual minimums (often their secondary text); qinqin then shows secondary and error text in a darker or lighter shade of its own so it stays readable. When an administrator installs a theme pack, Server admin → Packs shows the measured contrast of each of its themes.
 
 ## Your data
 

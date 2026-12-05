@@ -47,7 +47,7 @@ describe('UserOverview', () => {
 		await fireEvent.change(screen.getByLabelText('Sort by'), { target: { value: 'reviews7' } });
 		await fireEvent.change(screen.getByLabelText('Order'), { target: { value: 'desc' } });
 		await fireEvent.change(screen.getByLabelText('Activity'), { target: { value: '7' } });
-		await fireEvent.click(screen.getByLabelText('Only without two-step sign-in'));
+		await fireEvent.click(screen.getByRole('switch', { name: 'Only without two-step sign-in' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Show' }));
 		await waitFor(() =>
 			expect(api.getUserOverview).toHaveBeenLastCalledWith(
@@ -73,7 +73,7 @@ describe('UserOverview', () => {
 		vi.mocked(api.getUserOverview).mockResolvedValue(page);
 		vi.mocked(api.getUserOverviewDetail).mockResolvedValue(detail);
 		render(UserOverview, { context: testContext().context });
-		await fireEvent.click(await screen.findByRole('button', { name: 'Details of ben' }));
+		await fireEvent.click(await screen.findByRole('button', { name: /^ben/ }));
 		expect(await screen.findByText('Overview of ben')).toBeTruthy();
 		expect(screen.getByTestId('overview-chart').children).toHaveLength(3);
 		expect(screen.getByText('Studied on 2 of the last 30 days')).toBeTruthy();

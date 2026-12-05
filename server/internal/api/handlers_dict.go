@@ -156,7 +156,8 @@ func (s *server) handleInstallDictionary(w http.ResponseWriter, r *http.Request)
 }
 
 // handleUninstallDictionary serves DELETE /api/admin/dictionaries/{id}:
-// the dictionary and its senses are soft-deleted; entries survive.
+// the dictionary and its senses are soft-deleted; entries survive. The
+// acting administrator re-authenticates; audited pack_uninstalled (#367).
 func (s *server) handleUninstallDictionary(w http.ResponseWriter, r *http.Request) {
 	u := s.requireAdmin(w, r)
 	if u == nil {
@@ -165,6 +166,9 @@ func (s *server) handleUninstallDictionary(w http.ResponseWriter, r *http.Reques
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	if err != nil {
 		writeError(w, http.StatusNotFound, "not_found", "Dictionary not found.")
+		return
+	}
+	if !s.requireAdminReauthBody(w, r, u.ID) {
 		return
 	}
 	s.packMu.Lock()
@@ -186,6 +190,10 @@ func (s *server) handleUninstallDictionary(w http.ResponseWriter, r *http.Reques
 			writeError(w, http.StatusNotFound, "not_found", "Dictionary not found.")
 			return
 		}
+		writeInternal(w, r)
+		return
+	}
+	if err := s.auditUninstall(r, u.ID, pack.TypeDictionary, packID); err != nil {
 		writeInternal(w, r)
 		return
 	}

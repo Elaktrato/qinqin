@@ -154,7 +154,7 @@ export function adminSetMember(id: number, userId: number, role: GroupRole, reau
 	return api(`${a(id)}/members/${userId}`, { method: 'PUT', body: { role, ...reauth } });
 }
 
-/** Takes someone out of a group; re-authenticated (#367, contract 149). */
+/** Takes someone out of a group; re-authenticated (#367, contract 146). */
 export function adminRemoveMember(id: number, userId: number, reauth: Reauth): Promise<void> {
 	return api(`${a(id)}/members/${userId}`, { method: 'DELETE', body: { ...reauth } });
 }

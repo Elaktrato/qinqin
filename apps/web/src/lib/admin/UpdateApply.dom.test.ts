@@ -7,6 +7,10 @@ import type { ApplyStatus } from '#lib/api/adminUpdate.ts';
 
 vi.mock('#lib/api/adminUpdate.ts', () => ({ getApplyStatus: vi.fn(), applyUpdate: vi.fn(), testUpdateProvider: vi.fn(), runSeed: vi.fn() }));
 vi.mock('#lib/api/version.ts', () => ({ getVersion: vi.fn() }));
+vi.mock('#lib/api/oidc.ts', () => ({
+	listLinkedAccounts: vi.fn().mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
+	startProviderConfirm: vi.fn()
+}));
 import * as api from '#lib/api/adminUpdate.ts';
 import * as version from '#lib/api/version.ts';
 import UpdateApply from './UpdateApply.svelte';
@@ -20,7 +24,7 @@ afterEach(() => {
 
 function show(status: ApplyStatus, reload = vi.fn()) {
 	vi.mocked(api.getApplyStatus).mockResolvedValue(status);
-	render(UpdateApply, { props: { reload, intervalMs: 1 }, context: testContext().context });
+	render(UpdateApply, { props: { reload, intervalMs: 1 }, context: testContext({ user: { admin: true, mfa: { totp: false } } as never }).context });
 	return reload;
 }
 
@@ -44,14 +48,14 @@ describe('UpdateApply', () => {
 		const reload = show(base);
 		await fireEvent.click(await screen.findByRole('button', { name: 'Update to 0.10.0…' }));
 		const submit = screen.getByRole('button', { name: 'Update now' }) as HTMLButtonElement;
+		await fireEvent.input(screen.getByLabelText('Your own password, to confirm'), { target: { value: 'pw' } });
 		expect(submit.disabled).toBe(true);
-		await fireEvent.click(screen.getByLabelText(/I have read the release notes/));
-		await fireEvent.input(screen.getByLabelText('Your own password'), { target: { value: 'pw' } });
+		await fireEvent.click(screen.getByRole('switch', { name: /I have read the release notes/ }));
 		expect(submit.disabled).toBe(false);
-		expect(screen.queryByLabelText(/Update without a recent backup/)).toBeNull();
+		expect(screen.queryByRole('switch', { name: /Update without a recent backup/ })).toBeNull();
 		await fireEvent.click(submit);
 		await waitFor(() => expect(reload).toHaveBeenCalled());
-		expect(api.applyUpdate).toHaveBeenCalledWith({ target: '0.10.0', confirm: true, currentPassword: 'pw', code: undefined, skipBackup: false });
+		expect(api.applyUpdate).toHaveBeenCalledWith({ target: '0.10.0', confirm: true, currentPassword: 'pw', skipBackup: false });
 	});
 
 	it('offers to skip a missing backup, with a warning, and sends the choice', async () => {
@@ -59,11 +63,11 @@ describe('UpdateApply', () => {
 		show({ ...base, backup: { lastAt: null, ageSeconds: null, fresh: false, maxAgeSeconds: 3600 } });
 		expect(await screen.findByText(/No server backup with the database is known/)).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: 'Update to 0.10.0…' }));
-		await fireEvent.click(screen.getByLabelText(/I have read the release notes/));
-		await fireEvent.input(screen.getByLabelText('Your own password'), { target: { value: 'pw' } });
+		await fireEvent.click(screen.getByRole('switch', { name: /I have read the release notes/ }));
+		await fireEvent.input(screen.getByLabelText('Your own password, to confirm'), { target: { value: 'pw' } });
 		const submit = screen.getByRole('button', { name: 'Update now' }) as HTMLButtonElement;
 		expect(submit.disabled).toBe(true);
-		await fireEvent.click(screen.getByLabelText(/Update without a recent backup/));
+		await fireEvent.click(screen.getByRole('switch', { name: /Update without a recent backup/ }));
 		expect(screen.getByText(/no way back/)).toBeTruthy();
 		await fireEvent.click(submit);
 		expect(await screen.findByText('The update was not started: the provider refused the credentials.')).toBeTruthy();

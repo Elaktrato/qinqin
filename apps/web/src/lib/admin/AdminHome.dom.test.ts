@@ -35,7 +35,7 @@ describe('AdminHome', () => {
 		for (const group of ['People', 'Server', 'Content']) expect(screen.getByRole('heading', { name: group })).toBeTruthy();
 		expect(screen.getByRole('link', { name: /^Sign-up/ }).textContent).toContain('2');
 		expect(screen.getByRole('link', { name: /^Moderation/ }).getAttribute('href')).toBe('/settings?tab=admin&section=reports');
-		expect(screen.getByRole('link', { name: /^Packs/ }).getAttribute('href')).toBe('/settings?tab=data');
+		expect(screen.getByRole('link', { name: /^Packs/ }).getAttribute('href')).toBe('/settings?tab=admin&section=packs');
 		expect(screen.getByRole('link', { name: 'Log' }).getAttribute('href')).toBe('/settings?tab=admin&section=audit');
 	});
 

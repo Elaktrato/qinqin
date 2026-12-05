@@ -1,3 +1,4 @@
+import { testContext, testUser } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { StagedPack } from '#lib/api/packs.ts';
@@ -52,7 +53,18 @@ vi.mock('#lib/api/packs.ts', async (importOriginal) => ({
 }));
 
 import { primaryActions } from '#lib/ui/testing/primary.ts';
+vi.mock('#lib/api/oidc.ts', () => ({
+	listLinkedAccounts: vi.fn().mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
+	startProviderConfirm: vi.fn()
+}));
 import PackManager from './PackManager.svelte';
+
+let ctx = testContext();
+function show(): ReturnType<typeof render> {
+	ctx = testContext();
+	ctx.app.auth.set({ token: 't', user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never) });
+	return render(PackManager, { context: ctx.context });
+}
 
 beforeEach(() => {
 	vi.stubGlobal(
@@ -66,7 +78,7 @@ afterEach(() => {
 });
 
 async function stage(): Promise<HTMLElement> {
-	const { container } = render(PackManager);
+	const { container } = show();
 	const input = container.querySelector('input[type="file"]') as HTMLInputElement;
 	const file = new File(['zip'], 'paper.zip', { type: 'application/zip' });
 	Object.defineProperty(input, 'files', { value: [file] });
@@ -94,13 +106,13 @@ describe('Settings > Data: a staged theme pack', () => {
 	});
 
 	it('lists installed theme packs under Themes', async () => {
-		render(PackManager);
+		show();
 		expect(await screen.findByRole('heading', { name: 'Themes' })).toBeTruthy();
-		expect(screen.getByText('Old themes', { selector: 'strong' })).toBeTruthy();
+		expect(screen.getByText('Old themes', { selector: '.label' })).toBeTruthy();
 	});
 
 	it('the review\'s one primary is Install, in a raised Panel, with a .ui-table per theme (#106)', async () => {
-		const { container } = render(PackManager);
+		const { container } = show();
 		expect(primaryActions(document.body).map((b) => b.textContent?.trim())).toEqual(['Upload']);
 		const input = container.querySelector('input[type="file"]') as HTMLInputElement;
 		const file = new File(['zip'], 'paper.zip', { type: 'application/zip' });

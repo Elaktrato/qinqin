@@ -3,7 +3,7 @@
 	// the groups, a new password at the next sign-in, a reset link, the two-step reset, signing out everywhere, the
 	// profile picture, the storage limit (in Storage), disabling — and deleting the account and its data as red text
 	// at the bottom. Every destructive action goes through the confirm sheet (AdminConfirm); the ones the server
-	// re-authenticates ask the administrator to confirm it's them (admin-reauth.json, contract 149) and say that it is
+	// re-authenticates ask the administrator to confirm it's them (admin-reauth.json, contract 146) and say that it is
 	// noted in the activity log. A reset link is shown once, on this page only.
 	//
 	// API: <AdminUser id />

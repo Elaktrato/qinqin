@@ -60,6 +60,8 @@ type mailOpts struct {
 	authPolicy *api.AuthPolicy
 	configure  bool // save settings through the admin route
 	apiOpts    []api.Option
+	// apiOptsDB adds options that need the database (an AI service).
+	apiOptsDB func(*sql.DB) []api.Option
 }
 
 func newMailEnv(t *testing.T, o mailOpts) *mailEnv {
@@ -89,6 +91,9 @@ func newMailEnv(t *testing.T, o mailOpts) *mailEnv {
 	t.Cleanup(func() { stopWorker(); <-workerDone })
 	clk := &testClock{t: time.Now()}
 	opts := append([]api.Option{api.WithMail(svc), api.WithClock(clk.now)}, o.apiOpts...)
+	if o.apiOptsDB != nil {
+		opts = append(opts, o.apiOptsDB(sqlDB)...)
+	}
 	if !o.noSecret {
 		opts = append(opts, api.WithSecrets(testSealer(), nil))
 	}

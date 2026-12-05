@@ -160,6 +160,11 @@ func (s *server) actOnReport(w http.ResponseWriter, r *http.Request, actorID int
 	if !readAccountBodyStrict(w, r, &in) {
 		return
 	}
+	s.actOnReportWith(w, r, actorID, sc, id, in.Action, in.Message)
+}
+
+func (s *server) actOnReportWith(w http.ResponseWriter, r *http.Request, actorID int64, sc safety.Scope, id int64, action, message string) {
+	in := struct{ Action, Message string }{action, message}
 	rep, err := s.safetyStore().Act(r.Context(), actorID, sc, id, in.Action, in.Message)
 	if err != nil {
 		s.safetyFail(w, r, err, "report")
@@ -178,7 +183,9 @@ func (s *server) handleAdminReports(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleAdminReportAction serves POST /api/admin/reports/{id}/actions
-// {action, message?}: dismiss, hide, unhide, warn or suspend.
+// {action, message?}: dismiss, hide, unhide, warn or suspend. Suspending
+// disables the account: the acting administrator re-authenticates with the
+// proof in the same body (#367).
 func (s *server) handleAdminReportAction(w http.ResponseWriter, r *http.Request) {
 	u := s.requireAdmin(w, r)
 	if u == nil {
@@ -188,7 +195,18 @@ func (s *server) handleAdminReportAction(w http.ResponseWriter, r *http.Request)
 	if !ok {
 		return
 	}
-	s.actOnReport(w, r, u.ID, safety.ServerScope(), id)
+	var in struct {
+		Action  string `json:"action"`
+		Message string `json:"message"`
+		adminProof
+	}
+	if !readAccountBodyStrict(w, r, &in) {
+		return
+	}
+	if in.Action == safety.ActionSuspend && !s.requireAdminReauth(w, r, u.ID, in.adminProof) {
+		return
+	}
+	s.actOnReportWith(w, r, u.ID, safety.ServerScope(), id, in.Action, in.Message)
 }
 
 // handleGroupReports serves GET /api/groups/{id}/reports: the reports filed

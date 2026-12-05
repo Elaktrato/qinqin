@@ -114,7 +114,7 @@ describe('generateTempPassword', () => {
 	});
 });
 
-describe('password-gated actions (admin-reauth.json, contract 149)', () => {
+describe('password-gated actions (admin-reauth.json, contract 146)', () => {
 	it('re-authenticates every action that locks someone out, signs them out or removes their data', () => {
 		const admin = { admin: true, self: false };
 		const plain = { admin: false, self: false };

@@ -1,5 +1,19 @@
 # Review record: German interface catalogue (de, #144)
 
+## Server admin, part 2: the sections, Packs, Languages, AI, Moderation (2026-12-05, #367)
+
+Sixty-one new or changed keys of the restyled admin sections (the confirm sheets' titles and texts
+`admin.*.confirmTitle`, `admin.*.saveTitle`, `admin.storage.*`, `admin.review.*`, `admin.signin.*`, `admin.signups.*`,
+`admin.security.*`, `packs.tab.*`, `settings.ai.custom.*`, `settings.languages.*`) and the new activity-log actions
+(`admin.audit.action.*`), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with
+the glossary. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `admin.backup.confirmTitle` „Serversicherung“ (the glossary's one word); `admin.signin.reauthText` „Zugang zu
+  Konten“ (R2's sentence); `admin.update.checking.title` „Update-Prüfung“ (a heading needs a noun, not the button
+  infinitive).
+- R1 only, taken: `admin.security.providersSub` „Beliebige …“; `settings.ai.custom.removeText` names the people's own
+  KI-Schlüssel; `settings.languages.intro` „eine Sprache, die noch genutzt wird“.
+- The rest OK from both.
+
 ## Community and You, the inbox (2026-12-05, #364, #365)
 
 The 117 new keys of the profile pages and the privacy table (`profile.*`), the Community place's tabs

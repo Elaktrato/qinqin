@@ -1,5 +1,6 @@
 // The storage overview (#310, docs/contracts/storage/README.md; server: handlers_admin_storage.go). Sizes and counts
 // only: no answer names a file, an item or any content.
+import type { Reauth } from '#lib/admin/reauth.ts';
 import { api } from './client';
 
 export type StorageCategory =
@@ -112,12 +113,14 @@ export function getStorageUsers(offset: number, limit: number): Promise<StorageU
 	return api(`/api/admin/storage/users?offset=${offset}&limit=${limit}`);
 }
 
-export function clearUserAIAudio(userId: number): Promise<{ clips: number; bytes: number }> {
-	return api(`/api/admin/storage/users/${userId}/ai-audio`, { method: 'DELETE' });
+/** The administrator re-authenticates (#367, admin-reauth.json). */
+export function clearUserAIAudio(userId: number, reauth: Reauth): Promise<{ clips: number; bytes: number }> {
+	return api(`/api/admin/storage/users/${userId}/ai-audio`, { method: 'DELETE', body: { ...reauth } });
 }
 
-export function pruneSafetyExports(): Promise<{ files: number; bytes: number }> {
-	return api('/api/admin/storage/backups/prune', { method: 'POST' });
+/** The administrator re-authenticates (#367). */
+export function pruneSafetyExports(reauth: Reauth): Promise<{ files: number; bytes: number }> {
+	return api('/api/admin/storage/backups/prune', { method: 'POST', body: { ...reauth } });
 }
 
 // ---- quotas, the file browser and orphaned files (#317, docs/contracts/storage/quotas.json) ----
@@ -206,8 +209,9 @@ export function getOrphans(): Promise<OrphansAnswer> {
 	return api('/api/admin/storage/orphans');
 }
 
-export function removeOrphans(): Promise<{ files: number; bytes: number }> {
-	return api('/api/admin/storage/orphans/remove', { method: 'POST' });
+/** The administrator re-authenticates (#367). */
+export function removeOrphans(reauth: Reauth): Promise<{ files: number; bytes: number }> {
+	return api('/api/admin/storage/orphans/remove', { method: 'POST', body: { ...reauth } });
 }
 
 /** GET /api/account/storage: the caller's own files and the limits that apply (0: none). */

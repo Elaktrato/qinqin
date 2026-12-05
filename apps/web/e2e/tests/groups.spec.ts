@@ -107,19 +107,20 @@ test('the server administrator manages a group in Settings → Admin → Groups'
 	await expectNoSidewaysScroll(page, 'an admin group view');
 
 	// Allowing new accounts asks for the administrator's password first.
-	await page.getByLabel(msg('admin.groups.field.newAccounts')).check();
+	await page.getByRole('switch', { name: new RegExp(`^${msg('admin.groups.field.newAccounts')}`) }).click();
 	await page.getByRole('button', { name: msg('groups.settings.save'), exact: true }).click();
-	await expect(page.getByText(msg('admin.groups.confirm.newAccounts'))).toBeVisible();
-	await page.getByLabel(msg('admin.reauth.ownPassword')).fill(ADMIN.password);
-	await page.getByRole('button', { name: msg('admin.groups.confirm.submit') }).click();
+	const sheet = page.getByRole('dialog', { name: msg('admin.groups.confirm.title') });
+	await expect(sheet.getByText(msg('admin.groups.confirm.newAccounts'))).toBeVisible();
+	await sheet.getByLabel(msg('common.confirm.password')).fill(ADMIN.password);
+	await sheet.getByRole('button', { name: msg('admin.groups.confirm.submit') }).click();
 	await expect(page.getByRole('status').filter({ hasText: msg('groups.settings.saved') })).toBeVisible();
 
 	// Delete it: typed name and password.
 	await page.getByRole('button', { name: msg('admin.groups.delete.open') }).click();
 	const dialog = page.getByRole('dialog');
 	await dialog.getByLabel(msg('admin.groups.delete.typeToConfirm', { name })).fill(name);
-	await dialog.getByLabel(msg('admin.reauth.ownPassword')).fill(ADMIN.password);
+	await dialog.getByLabel(msg('common.confirm.password')).fill(ADMIN.password);
 	await dialog.getByRole('button', { name: msg('admin.groups.delete.submit') }).click();
-	await expect(page.getByRole('heading', { name: msg('admin.groups.title') })).toBeVisible();
+	await expect(page.getByRole('heading', { name: msg('admin.groups.title'), level: 2 })).toBeVisible();
 	await expect(page.getByText(name)).toHaveCount(0);
 });

@@ -1,5 +1,22 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## Server admin, part 2: the sections, Packs, Languages, AI, Moderation (2026-12-05, #367)
+
+Sixty-one new or changed keys of the restyled admin sections and the new activity-log actions, read by two
+native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with the glossary. **Agent reviews only;
+no person has reviewed these strings.** Applied:
+- Both: `admin.bulk.everyone.heading` 「全員への一括操作」 (a noun phrase); `admin.overview.people` 「ユーザー」 and
+  `admin.review.corrections` 「訂正」 (glossary); `admin.signin.setup` 「設定方法」; `admin.update.checking.title`
+  「更新の確認」; `admin.inactivity.confirmText` with the two outcomes split (R2's wording);
+  `admin.signin.reauthText` with ログイン (R2's wording); `settings.ai.custom.removeText` naming the endpoint (R2).
+- R1 only, taken: `admin.audit.action.sharedDeckRemoved` and `admin.review.decline.text` 「公開を停止」 (取り下げ is the
+  author's own withdrawal); `admin.inactivity.confirmTitle` 「アカウントの自動整理」; `admin.security.passwords.mustHave`
+  「その他の必須条件」.
+- R2 only, taken: `admin.security.requireMfaSub` 「…設定してもらいます」; `admin.security.providersSub` as a noun phrase.
+- Both proposed 退避コピー for `admin.storage.prune.title`; the catalogue already says 「復元前のバックアップ」 for these
+  copies (`admin.storage.backups`, `cat.backups`, the audit line), so the title follows that (builder).
+- The rest OK from both.
+
 ## Community and You, the inbox (2026-12-05, #364, #365)
 
 The same 117 new keys (`profile.*`, `nav.community.*`, the new `friends.*` keys, `groups.start`, `inbox.*`,

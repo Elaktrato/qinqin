@@ -3,28 +3,23 @@
 	// that the person can look up in (the server's, their groups', their own) in their order — drag a grip or Move up /
 	// Move down; the first answers first on the entry and in the popup. Each row opens the dictionary's page (its name
 	// for you, on/off, the lookup switch, position, workspaces). Then "Add a dictionary" (with the permission, #318),
-	// and an administrator's packs and languages below.
+	// (an administrator's packs and languages are in Server admin, #367).
 	import { api } from '#lib/api/client.ts';
 	import type { Dictionary } from '#lib/api/types.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
-	import { useApp, useSession } from '#lib/context/context.ts';
+	import { useSession } from '#lib/context/context.ts';
 	import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
 	import { DICTIONARY_ORDER_KEY, dictionaryLabel, dictionaryPrefs, moveDictionaryTo, rankDictionaries } from '#lib/workspace/dictionaryPrefs.ts';
 	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
 	import { Icon, LoadState, Row, Section, SortList, StateNote, resource } from '#lib/ui/index.ts';
 	import { dictionaryScopeLabel } from './dictionaryView';
-	import LanguageManager from './LanguageManager.svelte';
-	import PackManager from './PackManager.svelte';
 	import { settingsHref } from './tabs';
 
-	const app = useApp();
 	const session = useSession();
-	const admin = $derived(app.auth.user?.admin === true);
 	const workspace = $derived(session.workspaces.current);
 
 	const installed = resource(() => api<Dictionary[]>('/api/dictionaries'));
-	let languagesKey = $state(0);
 
 	const prefs = $derived(dictionaryPrefs(workspace));
 	const hidden = $derived(hiddenDictionaries(workspace));
@@ -80,16 +75,6 @@
 			</Row>
 		{/if}
 	</Section>
-{/if}
-
-{#if admin}
-	<PackManager
-		onchange={() => {
-			languagesKey += 1;
-			installed.reload();
-		}}
-	/>
-	<LanguageManager refreshKey={languagesKey} />
 {/if}
 
 <style>
