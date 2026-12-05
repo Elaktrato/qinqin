@@ -57,7 +57,7 @@ describe('forced enrolment with an authenticator app', () => {
 		render(TwoFactorSetup, { props: { options: options(), forced: true, site: 'words.example.org', onfinished }, context: ctx.context });
 		// choosing a method has no primary action: both choices are equal
 		expect(primaryActions(document.body)).toHaveLength(0);
-		await fireEvent.click(screen.getByRole('button', { name: 'Authenticator app' }));
+		await fireEvent.click(screen.getByRole('button', { name: /^Authenticator app/ }));
 		await screen.findByRole('heading', { name: 'Scan the code' });
 		// the scan step's one primary action is turning it on
 		expect(primaryActions(document.body).map((b) => b.textContent?.trim())).toEqual(['Turn on']);
@@ -79,12 +79,12 @@ describe('forced enrolment with an authenticator app', () => {
 		expect((await screen.findByRole('alert')).textContent).toBe('That code is not right.');
 		await fireEvent.input(screen.getByLabelText('Code from your authenticator app'), { target: { value: '123456' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Turn on' }));
-		await screen.findByRole('heading', { name: 'Save your recovery codes' });
+		await screen.findByRole('heading', { name: 'Save these codes' });
 		expect(screen.getByText('AAAA-BBBB-CCCC-DDDD')).toBeTruthy();
 		expect(primaryActions(document.body).map((b) => b.textContent?.trim())).toEqual(['Continue']);
 		const cont = screen.getByRole('button', { name: 'Continue' }) as HTMLButtonElement;
 		expect(cont.disabled).toBe(true);
-		await fireEvent.click(screen.getByLabelText('I have saved these codes'));
+		await fireEvent.click(screen.getByRole('switch', { name: 'I have saved these codes' }));
 		expect(cont.disabled).toBe(false);
 		await fireEvent.click(cont);
 		await waitFor(() => expect(onfinished).toHaveBeenCalled());
@@ -93,13 +93,13 @@ describe('forced enrolment with an authenticator app', () => {
 
 	it('hides the secret and says why when the server has no usable secret', async () => {
 		render(TwoFactorSetup, { props: { options: options({ totpAvailable: false }), forced: true, onfinished: vi.fn() }, context: ctx.context });
-		expect(screen.queryByRole('button', { name: 'Authenticator app' })).toBeNull();
+		expect(screen.queryByRole('button', { name: /^Authenticator app/ })).toBeNull();
 		expect(screen.getByText(/need QINQIN_SECRET/)).toBeTruthy();
 	});
 
 	it('hides email codes without mail', async () => {
 		render(TwoFactorSetup, { props: { options: options({ passwordReset: false }), forced: true, onfinished: vi.fn() }, context: ctx.context });
-		expect(screen.queryByRole('button', { name: 'Email codes' })).toBeNull();
+		expect(screen.queryByRole('button', { name: /^Email codes/ })).toBeNull();
 		expect(screen.getByText(/Emailed codes need email to be set up/)).toBeTruthy();
 	});
 });
@@ -108,7 +108,7 @@ describe('settings enrolment', () => {
 	it('asks for the password first and sends it', async () => {
 		vi.mocked(totpSetup).mockResolvedValue(setup);
 		render(TwoFactorSetup, { props: { options: options(), onfinished: vi.fn() }, context: ctx.context });
-		await fireEvent.click(screen.getByRole('button', { name: 'Authenticator app' }));
+		await fireEvent.click(screen.getByRole('button', { name: /^Authenticator app/ }));
 		const password = await screen.findByLabelText('Password');
 		expect(password.closest('.field')).not.toBeNull();
 		// the password step's one primary action
@@ -122,7 +122,7 @@ describe('settings enrolment', () => {
 	it('shows a wrong password sentence', async () => {
 		vi.mocked(totpSetup).mockRejectedValue(new ApiError(403, JSON.stringify({ error: 'wrong_password', message: 'x' })));
 		render(TwoFactorSetup, { props: { options: options(), onfinished: vi.fn() }, context: ctx.context });
-		await fireEvent.click(screen.getByRole('button', { name: 'Authenticator app' }));
+		await fireEvent.click(screen.getByRole('button', { name: /^Authenticator app/ }));
 		await fireEvent.input(await screen.findByLabelText('Password'), { target: { value: 'nope-nope-nope' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
 		expect((await screen.findByRole('alert')).textContent).toBe('The password is wrong.');
@@ -137,7 +137,7 @@ describe('email method path', () => {
 		vi.mocked(setEmailMethod).mockResolvedValue({ email: true });
 		const onfinished = vi.fn();
 		render(TwoFactorSetup, { props: { options: options(), forced: true, onfinished }, context: ctx.context });
-		await fireEvent.click(screen.getByRole('button', { name: 'Email codes' }));
+		await fireEvent.click(screen.getByRole('button', { name: /^Email codes/ }));
 		const address = await screen.findByLabelText('Email address');
 		expect(address.closest('.field')).not.toBeNull();
 		expect(primaryActions(document.body).map((b) => b.textContent?.trim())).toEqual(['Send a code']);
@@ -158,7 +158,7 @@ describe('email method path', () => {
 	it('goes straight to enabling when the address is already confirmed', async () => {
 		setMe({ id: 1, username: 'bobby', email: 'b@example.org', emailVerified: true });
 		render(TwoFactorSetup, { props: { options: options(), onfinished: vi.fn() }, context: ctx.context });
-		await fireEvent.click(screen.getByRole('button', { name: 'Email codes' }));
+		await fireEvent.click(screen.getByRole('button', { name: /^Email codes/ }));
 		expect(await screen.findByText('b@example.org')).toBeTruthy();
 		expect(putEmail).not.toHaveBeenCalled();
 	});
@@ -171,7 +171,7 @@ describe('email method in an enrolment session', () => {
 		vi.mocked(confirmEmailMethod).mockResolvedValue({ email: true });
 		const onfinished = vi.fn();
 		render(TwoFactorSetup, { props: { options: options(), forced: true, onfinished }, context: ctx.context });
-		await fireEvent.click(screen.getByRole('button', { name: 'Email codes' }));
+		await fireEvent.click(screen.getByRole('button', { name: /^Email codes/ }));
 		await fireEvent.click(await screen.findByRole('button', { name: 'Turn on email codes' }));
 		await fireEvent.input(await screen.findByLabelText('Code from the email'), { target: { value: '123456' } });
 		expect(onfinished).not.toHaveBeenCalled();
