@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { CharRow, Scheme } from '#lib/api/types.ts';
 import type { SchemeLevelMembers } from '#lib/studycore/charGroups.ts';
-import { readMasteryMap } from './mapGrading';
-import { downCount, mapSet, setLabel } from './mapSet';
+import { readMasteryMap } from '#lib/stats/mapGrading.ts';
+import { downCount, mapSet, setLabel } from '#lib/stats/mapSet.ts';
 
 const HSK: Scheme = {
 	id: 7,

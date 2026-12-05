@@ -8,13 +8,10 @@ import {
 	nextBatchOwner,
 	renderedCount,
 	columnCount,
-	defaultOpenSections,
 	filterAnnouncement,
 	formatCount,
 	gridMove,
-	jumpGlyph,
 	learnedSummary,
-	locateGlyph,
 	sectionsFor,
 	stageSegments
 } from './mapGrid';
@@ -26,22 +23,6 @@ function row(i: number, c: string, extra: Partial<CharRow> = {}): CharRow {
 function cell(r: CharRow, score = 0): CellState {
 	return { char: r, score, stage: score === 0 ? 'none' : 'new', reviewedCards: 0 };
 }
-
-describe('defaultOpenSections', () => {
-	it('opens every non-empty section, however many characters there are', () => {
-		const open = defaultOpenSections([
-			{ id: 'a', size: 80 },
-			{ id: 'b', size: 0 },
-			{ id: 'c', size: 10109 },
-			{ id: 'd', size: 3755 }
-		]);
-		expect([...open]).toEqual(['a', 'c', 'd']);
-	});
-
-	it('handles an empty list', () => {
-		expect(defaultOpenSections([]).size).toBe(0);
-	});
-});
 
 describe('gridMove', () => {
 	// 10 cells in 4 columns:
@@ -120,38 +101,6 @@ describe('formatCount and learnedSummary', () => {
 
 	it('handles an empty universe', () => {
 		expect(learnedSummary(0, 0)).toBe('0 of 0 learned (0 %)');
-	});
-});
-
-describe('jumpGlyph and locateGlyph', () => {
-	const sections = [
-		{ id: 'g1', cells: [cell(row(1, '日')), cell(row(2, '月'))] },
-		{ id: 'g2', cells: [cell(row(3, '爱', { v: ['愛'] })), cell(row(4, '学', { v: ['學'] }))] }
-	];
-
-	it('takes the first code point of the trimmed input', () => {
-		expect(jumpGlyph('  日本 ')).toBe('日');
-		expect(jumpGlyph('𠮷x')).toBe('𠮷');
-		expect(jumpGlyph('   ')).toBeNull();
-	});
-
-	it('finds a glyph by itself or by a variant form', () => {
-		expect(locateGlyph(sections, '月')).toEqual({ sectionId: 'g1', index: 1 });
-		expect(locateGlyph(sections, '學')).toEqual({ sectionId: 'g2', index: 1 });
-		expect(locateGlyph(sections, '愛')).toEqual({ sectionId: 'g2', index: 0 });
-	});
-
-	it('prefers the glyph over an earlier variant match', () => {
-		const tricky = [
-			{ id: 'a', cells: [cell(row(1, '么', { v: ['麼'] }))] },
-			{ id: 'b', cells: [cell(row(2, '麼'))] }
-		];
-		expect(locateGlyph(tricky, '麼')).toEqual({ sectionId: 'b', index: 0 });
-	});
-
-	it('returns null when absent', () => {
-		expect(locateGlyph(sections, '火')).toBeNull();
-		expect(locateGlyph([], '火')).toBeNull();
 	});
 });
 

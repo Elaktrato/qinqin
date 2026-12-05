@@ -22,16 +22,6 @@ import {
 export { STAGE_INFO };
 
 /**
- * defaultOpenSections is the open state a grouping starts with: every
- * non-empty section, so a learner sees literally every character. The
- * batched renderer (see renderedCount) keeps that cheap: each section
- * paints a first batch and the biggest ones stream in.
- */
-export function defaultOpenSections(sections: readonly { id: string; size: number }[]): Set<string> {
-	return new Set(sections.filter((section) => section.size > 0).map((section) => section.id));
-}
-
-/**
  * gridMove is the roving-tabindex step inside one section laid out in
  * `columns` columns: arrows move by one cell or one row (down to a
  * shorter last row lands on the last cell), Home/End go to the row's
@@ -99,31 +89,6 @@ export function learnedSummary(learned: number, total: number): string {
 
 function primarySubtag(code: string): string {
 	return code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
-}
-
-/** jumpGlyph is the character a "Jump to" input asks for: its first code point. */
-export function jumpGlyph(input: string): string | null {
-	const first = Array.from(input.trim())[0];
-	return first === undefined ? null : first;
-}
-
-/**
- * locateGlyph finds the cell showing `glyph`: the cell of that glyph
- * first, else the first cell listing it as a variant (愛 finds 爱).
- */
-export function locateGlyph(
-	sections: readonly { id: string; cells: readonly CellState[] }[],
-	glyph: string
-): { sectionId: string; index: number } | null {
-	for (const section of sections) {
-		const index = section.cells.findIndex((cell) => cell.char.c === glyph);
-		if (index >= 0) return { sectionId: section.id, index };
-	}
-	for (const section of sections) {
-		const index = section.cells.findIndex((cell) => cell.char.v?.includes(glyph) ?? false);
-		if (index >= 0) return { sectionId: section.id, index };
-	}
-	return null;
 }
 
 /** filterAnnouncement is the live-region text after a filter changes. */

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { CharRow, Scheme } from '#lib/api/types.ts';
 import type { SchemeLevelMembers } from '#lib/studycore/charGroups.ts';
 import { readMasteryMap } from './mapGrading';
-import { FOCUS_OUTSIDE, focusOptions, mapChars, outsideSectionLabel, readFocus, studyLevels, withOutsideLabel } from './mapView';
+import { FOCUS_OUTSIDE, mapChars, outsideSectionLabel, studyLevels, withOutsideLabel } from './mapView';
 
 const HSK: Scheme = {
 	id: 7,
@@ -65,37 +65,6 @@ describe('mapChars', () => {
 		expect(glyphs(mapChars(CHARS, MEMBERS, ids(70, 72), true, FOCUS_OUTSIDE))).toEqual(['五']);
 		// A focus outside the set (a stale choice) shows nothing rather than leaving the set.
 		expect(glyphs(mapChars(CHARS, MEMBERS, ids(70), false, '7:71'))).toEqual([]);
-	});
-});
-
-describe('the Level focus', () => {
-	const set = studyLevels(HSK, MEMBERS, readMasteryMap({ masteryMap: { levels: { 'hsk-chars': [0, 1] } } })).set;
-
-	it('offers all study levels, each study level, and Outside while it is included', () => {
-		expect(focusOptions(HSK.id, set, false, 'HSK 3.0 (characters)').map((o) => [o.value, o.label])).toEqual([
-			['all', 'All study levels'],
-			['7:70', 'HSK 1'],
-			['7:71', 'HSK 2']
-		]);
-		expect(focusOptions(HSK.id, set, true, 'HSK 3.0 (characters)').at(-1)).toEqual({
-			value: FOCUS_OUTSIDE,
-			label: 'Outside HSK 3.0 (characters)'
-		});
-	});
-
-	it('reads a remembered focus that is still offered, else all study levels', () => {
-		const offered = focusOptions(HSK.id, set, false, 'HSK');
-		const storage = { getItem: (key: string) => (key === 'qinqin.map.level.1' ? '7:71' : null) } as unknown as Storage;
-		expect(readFocus(storage, 1, offered)).toBe('7:71');
-		expect(readFocus(storage, 2, offered)).toBe('all');
-		const stale = { getItem: () => '7:72' } as unknown as Storage;
-		expect(readFocus(stale, 1, offered)).toBe('all');
-		const broken = {
-			getItem: () => {
-				throw new Error('denied');
-			}
-		} as unknown as Storage;
-		expect(readFocus(broken, 1, offered)).toBe('all');
 	});
 });
 

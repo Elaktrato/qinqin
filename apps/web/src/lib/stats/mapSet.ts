@@ -8,8 +8,8 @@ import { formatList } from '#lib/i18n/format.ts';
 import type { SchemeLevelMembers } from '#lib/studycore/charGroups.ts';
 import { LEVEL_ALL } from '#lib/studycore/charLevels.ts';
 import type { Stage } from '#lib/stages/stages.ts';
-import { gradingOptions, resolveGrading, type GradingOption, type MasteryMapSettings } from './mapGrading';
-import { mapChars, studyLevels, type StudyLevel } from './mapView';
+import { gradingOptions, resolveGrading, type GradingOption, type MasteryMapSettings } from '#lib/stats/mapGrading.ts';
+import { mapChars, studyLevels, type StudyLevel } from '#lib/stats/mapView.ts';
 
 export interface MapSetInput {
 	language: string;

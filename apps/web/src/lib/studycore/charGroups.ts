@@ -220,19 +220,6 @@ export interface SchemeLevelMembers {
 	chars: ReadonlySet<string>;
 }
 
-/**
- * variantFormCount counts the rows of a scheme section whose own glyph is
- * not a member of the level: they sit there through a variant form (a
- * traditional form of a listed simplified character), so the section is
- * larger than the level's list.
- */
-export function variantFormCount(chars: readonly CharRow[], levelChars: ReadonlySet<string> | undefined): number {
-	if (levelChars === undefined) return 0;
-	let n = 0;
-	for (const row of chars) if (!levelChars.has(row.c)) n += 1;
-	return n;
-}
-
 function schemeSlotter(members: readonly SchemeLevelMembers[] | undefined): (row: CharRow) => Slot {
 	const levels = (members ?? []).map((level, index) => ({
 		slot: { id: `level-${level.levelId}`, label: level.name, rank: index } satisfies Slot,
