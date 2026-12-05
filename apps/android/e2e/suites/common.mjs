@@ -50,6 +50,17 @@ export function ulid(time) {
 	return head + tail;
 }
 
+/**
+ * A separate session for the app (#377): the web app moves a token it finds in localStorage to the session cookie, and
+ * the move replaces that token. Handing the app the driver's own token would sign the driver's API calls out.
+ */
+export async function appSessionToken(host, username, password) {
+	const res = await fetch(`${host}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username, password, deviceName: 'android-e2e-app' }) });
+	const body = await res.json();
+	if (body.status !== 'ok' || !body.token) throw new Error(`app login ${username}: ${JSON.stringify({ ...body, token: undefined })}`);
+	return body.token;
+}
+
 /** Logs a learner in through the API; returns { token, ws: {ja, zh}, api }. */
 export async function apiLogin(ctx, user) {
 	const res = await fetch(`${ctx.HOST}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: user.username, password: user.password, deviceName: 'android-e2e-api' }) });
@@ -152,7 +163,7 @@ export async function useLearner(ctx, user) {
 	await ctx.cdp.eval(`(async () => {
 		localStorage.clear();
 		for (const d of (await indexedDB.databases?.()) || []) indexedDB.deleteDatabase(d.name);
-		localStorage.setItem('qinqin.token', ${JSON.stringify(user.token)});
+		localStorage.setItem('qinqin.token', ${JSON.stringify(await appSessionToken(ctx.HOST, user.username, user.password))});
 		location.assign('/');
 	})()`);
 	await sleep(1500);

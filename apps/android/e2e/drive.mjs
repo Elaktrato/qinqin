@@ -25,7 +25,7 @@ import { mkdirSync, mkdtempSync, createWriteStream, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { PKG, OUT, Recorder, adb, relaunches, appPid, connectPage, gmsSettled, logcatTail, screenshot, sleep, startRelaunchWatch, waitFor, waitForPage } from './lib.mjs';
-import { strokesPack } from './suites/common.mjs';
+import { appSessionToken, strokesPack } from './suites/common.mjs';
 import { showsApp, statusBarBottom, windowChrome } from './chrome.mjs';
 import * as core from './suites/core.mjs';
 import * as pages from './suites/pages.mjs';
@@ -410,7 +410,7 @@ async function main() {
 	if (rec.failed) return;
 
 	await rec.step('sign in (token in localStorage), service worker registers and controls', async () => {
-		await cdp.eval(`localStorage.setItem('qinqin.token', ${JSON.stringify(token)}); location.reload()`);
+		await cdp.eval(`localStorage.setItem('qinqin.token', ${JSON.stringify(await appSessionToken(HOST, username, password))}); location.reload()`);
 		await sleep(1500);
 		await waitFor('the worker ready', () => cdp.eval('navigator.serviceWorker.ready.then(() => true)'), { timeout: 60_000 });
 		await cdp.eval('location.reload()');
