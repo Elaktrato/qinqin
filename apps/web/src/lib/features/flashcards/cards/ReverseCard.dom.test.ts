@@ -237,3 +237,18 @@ describe('ReverseCard with a kana display form (#101, prep-run item 1)', () => {
 		expect(document.querySelector('.fc')?.textContent).not.toContain('乃');
 	});
 });
+
+describe('ReverseCard: hidden romanisation (#284, #359)', () => {
+	it('the answer shows no pinyin while pinyin is hidden, and shows it by default', async () => {
+		const { testContext, updateWorkspaces } = await import('$lib/testing/context');
+		const ctx = testContext();
+		const ws = { id: 4, language: 'zh', name: '', settings: { romanisation: { pinyin: 'never' } }, updatedAt: 't' };
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
+		const props = { item, entry: entry(), revealed: true, language: 'zh', onDone: vi.fn() };
+		const hidden = render(CardHarness, { props: { card: ReverseCard, kindLabel: 'Card', cardProps: props, done: true }, context: ctx.context });
+		expect(hidden.container.textContent).not.toContain('xi3 huan5');
+		cleanup();
+		const shown = render(CardHarness, { card: ReverseCard, kindLabel: 'Card', cardProps: props, done: true });
+		expect(shown.container.textContent).toContain('xi3 huan5');
+	});
+});

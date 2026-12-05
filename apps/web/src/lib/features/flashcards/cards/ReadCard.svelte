@@ -190,7 +190,7 @@
 
 	.word-reading {
 		color: var(--readable-muted);
-		font-size: 0.9rem;
+		font-size: var(--font-size-s);
 	}
 
 	.muted {

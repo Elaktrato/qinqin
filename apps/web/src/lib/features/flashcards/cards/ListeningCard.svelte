@@ -189,17 +189,20 @@
 		min-width: min(16rem, 100%);
 		max-width: 100%;
 		padding: var(--space-2) var(--space-4);
-		border: 1px solid var(--line);
-		border-radius: var(--radius-large);
-		background: var(--panel);
-		color: var(--text);
+		border: var(--outline-width) solid var(--accent);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--reading-accent);
 		font: inherit;
-		font-weight: var(--weight-strong);
+		font-weight: var(--weight-bold);
 		cursor: pointer;
 	}
-	.listen:hover,
+	.listen:hover {
+		background: var(--selected-wash);
+	}
 	.listen:focus-visible {
-		border-color: var(--accent);
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
 	}
 	.source {
 		margin: 0;
@@ -254,7 +257,7 @@
 	}
 	.hw {
 		font-family: var(--font-hanzi);
-		font-size: 1.1rem;
+		font-size: var(--font-size-l);
 	}
 	.hr {
 		color: var(--reading-accent);

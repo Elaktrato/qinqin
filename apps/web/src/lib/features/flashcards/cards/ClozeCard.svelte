@@ -10,6 +10,7 @@
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import { normalizeAnswer, suggestClozeGrade, type ClozeMode, type ClozePrompt } from '$lib/exercises/cloze';
 	import Button from '$lib/ui/Button.svelte';
+	import ChoiceGrid from '$lib/ui/ChoiceGrid.svelte';
 	import Field from '$lib/ui/Field.svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
@@ -125,26 +126,16 @@
 
 <FaceWork>
 	{#if mode === 'choose'}
-		<ul class="choices" aria-label={t('entry.cloze.choices')}>
-			{#each choices as choice, i (choice)}
-				<li>
-					<button
-						type="button"
-						class="choice"
-						class:right={finished && choice === prompt.answer}
-						class:wrong={choice === picked && choice !== prompt.answer}
-						disabled={finished}
-						aria-keyshortcuts={choiceKey(shortcuts, i)?.key}
-						lang={language}
-						onclick={() => pick(choice)}
-					>
-						{#if choiceKey(shortcuts, i)}<kbd aria-hidden="true">{choiceKey(shortcuts, i)?.text}</kbd>{/if}
-						<span>{choice}</span>
-						{#if finished && choice === prompt.answer}<Icon name="check" size="s" />{/if}
-					</button>
-				</li>
-			{/each}
-		</ul>
+		<ChoiceGrid
+			label={t('entry.cloze.choices')}
+			choices={choices.map((choice, i) => ({ value: choice, key: choiceKey(shortcuts, i) ?? undefined }))}
+			answered={finished}
+			right={prompt.answer}
+			{picked}
+			big
+			lang={language}
+			onpick={pick}
+		/>
 	{:else}
 		<div class="entry" class:right={outcome === 'right'}>
 			<Field
@@ -191,17 +182,17 @@
 		position: relative;
 		display: inline-block;
 		min-width: 2.4em;
-		margin: 0 0.15rem;
-		border-bottom: 2px solid var(--accent);
+		margin: 0 calc(var(--space-1) / 2);
+		box-shadow: inset 0 -2px 0 var(--accent);
 		color: var(--reading-accent);
 		text-align: center;
 	}
 	.gap.right {
-		border-color: var(--good);
+		box-shadow: inset 0 -2px 0 var(--good);
 	}
 	.gap.wrong {
 		color: var(--readable-bad);
-		border-color: var(--bad);
+		box-shadow: inset 0 -2px 0 var(--bad);
 	}
 	.sr-only {
 		position: absolute;
@@ -220,62 +211,11 @@
 	}
 	.entry :global(input) {
 		font-family: var(--font-hanzi);
-		font-size: 1.25rem;
+		font-size: var(--font-size-l);
 		text-align: center;
 	}
 	.entry.right :global(input) {
-		border-bottom: 2px solid var(--good);
-	}
-	.choices {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--space-2);
-		width: 100%;
-		max-width: 22.5rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-	.choice {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: var(--space-2);
-		box-sizing: border-box;
-		width: 100%;
-		min-height: var(--hit);
-		padding: var(--space-2) var(--space-3);
-		border: 1px solid var(--hair);
-		border-radius: var(--radius);
-		background: transparent;
-		color: var(--text);
-		font: inherit;
-		font-family: var(--font-hanzi);
-		font-size: 1.2rem;
-		font-weight: var(--weight-regular);
-		cursor: pointer;
-	}
-	.choice:hover:not(:disabled) {
-		border-color: var(--line);
-	}
-	.choice:focus-visible {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
-	}
-	.choice:disabled {
-		cursor: default;
-	}
-	.choice.right {
-		border-color: var(--good);
-		box-shadow: inset 0 0 0 0.5px var(--good);
-	}
-	.choice.wrong {
-		border-color: var(--bad);
-	}
-	kbd {
-		font-family: var(--font-ui);
-		font-size: var(--font-size-xs);
-		color: var(--readable-muted);
+		box-shadow: inset 0 -2px 0 var(--good);
 	}
 	.feedback {
 		display: inline-flex;
@@ -290,13 +230,5 @@
 	}
 	.feedback.bad {
 		color: var(--readable-bad);
-	}
-	@media (forced-colors: active) {
-		.choice {
-			border-color: ButtonText;
-		}
-		.choice.right {
-			border: 2px solid Highlight;
-		}
 	}
 </style>

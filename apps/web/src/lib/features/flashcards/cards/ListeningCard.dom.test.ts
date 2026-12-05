@@ -143,3 +143,18 @@ describe('ListeningCard answer', () => {
 		expect(screen.queryByRole('region', { name: 'Sounds the same' })).toBeNull();
 	});
 });
+
+describe('ListeningCard: hidden romanisation (#284, #359)', () => {
+	it('the answer shows no pinyin while pinyin is hidden, and shows it by default', async () => {
+		const { testContext, updateWorkspaces } = await import('$lib/testing/context');
+		const ctx = testContext();
+		const ws = { id: 4, language: 'zh', name: '', settings: { romanisation: { pinyin: 'never' } }, updatedAt: 't' };
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
+		const props = { item: card, entry: entry(), revealed: true, onDone: vi.fn(), audio, sound: 'voice', onPlay: vi.fn(), onSkip: vi.fn() };
+		const hidden = render(CardHarness, { props: { card: ListeningCard, kindLabel: 'Card', cardProps: props, done: true }, context: ctx.context });
+		expect(hidden.container.textContent).not.toContain('gōng shì');
+		cleanup();
+		const shown = render(CardHarness, { card: ListeningCard, kindLabel: 'Card', cardProps: props, done: true });
+		expect(shown.container.textContent).toContain('gōng shì');
+	});
+});

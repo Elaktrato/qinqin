@@ -59,7 +59,7 @@
 	.hint-written {
 		margin: 0;
 		font-family: var(--font-hanzi);
-		font-size: 1.5rem;
+		font-size: var(--font-size-xl);
 		text-align: center;
 	}
 	.hint-readings {

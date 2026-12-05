@@ -333,17 +333,20 @@
 		min-width: min(12rem, 100%);
 		max-width: 100%;
 		padding: var(--space-2) var(--space-3);
-		border: 1px solid var(--line);
-		border-radius: var(--radius-large);
-		background: var(--panel);
-		color: var(--text);
+		border: var(--outline-width) solid var(--accent);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--reading-accent);
 		font: inherit;
-		font-weight: var(--weight-strong);
+		font-weight: var(--weight-bold);
 		cursor: pointer;
 	}
-	.listen:hover,
+	.listen:hover {
+		background: var(--selected-wash);
+	}
 	.listen:focus-visible {
-		border-color: var(--accent);
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
 	}
 	.replays,
 	.source {
@@ -384,11 +387,11 @@
 	.entry {
 		width: 100%;
 		max-width: 20rem;
-		scroll-margin-block: var(--space-6, 3rem);
+		scroll-margin-block: var(--space-6);
 	}
 	.entry :global(input) {
 		font-family: var(--font-hanzi);
-		font-size: 1.25rem;
+		font-size: var(--font-size-l);
 		text-align: center;
 	}
 	.entry.right :global(input) {
@@ -421,7 +424,7 @@
 	.marks dd {
 		margin: 0;
 		font-family: var(--font-hanzi);
-		font-size: 1.25rem;
+		font-size: var(--font-size-l);
 		overflow-wrap: anywhere;
 	}
 	/* Not colour alone: a wrong character is struck through, a missing one is underlined with dots. */

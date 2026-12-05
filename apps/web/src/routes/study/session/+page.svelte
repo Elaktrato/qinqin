@@ -2381,8 +2381,6 @@ import type { Run } from '$lib/studycore/vacation';
 		margin: 0;
 		color: var(--readable-bad);
 		font-weight: var(--weight-strong);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
 	}
 
 	.card-state {
