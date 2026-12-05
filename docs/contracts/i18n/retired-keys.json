@@ -142,6 +142,24 @@
     "flashcards.list.renameNamed",
     "flashcards.list.settingsNamed",
     "flashcards.list.studyNamed",
-    "flashcards.shared.link"
+    "flashcards.shared.link",
+    "entry.cards.suspended",
+    "flashcards.deck.cardsOf",
+    "flashcards.deck.dueNow",
+    "flashcards.deck.empty",
+    "flashcards.deck.kindCard",
+    "flashcards.deck.kindCardLater",
+    "flashcards.deck.kindOff",
+    "flashcards.deck.numbers",
+    "flashcards.deck.numbersVacation",
+    "flashcards.deck.selectAll",
+    "flashcards.deck.selectedWords",
+    "flashcards.deck.state",
+    "flashcards.deck.study",
+    "flashcards.deck.turnBackOn",
+    "flashcards.deck.turnBackOnNamed",
+    "study.decks.confirmDelete",
+    "study.decks.deleting",
+    "study.decks.rename"
   ]
 }

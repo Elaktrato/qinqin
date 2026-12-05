@@ -1,4 +1,9 @@
 <script lang="ts">
+	// One deck (#360, DeckMine and DeckSelect boards): the deck's name large with its numbers, the icon actions (share,
+	// export, settings) and Select, Study this deck as the one primary, a search, the tabs All / Due / New / Suspended
+	// over the deck's words (kind and order in a filters sheet), word rows that open the word's cards (WordCards). In
+	// select mode the rows take checkboxes and the action bar moves, suspends or deletes them. The deck's numbers, the
+	// card browser link, and Rename and Delete deck (a confirm sheet) close the page.
 	import { withStudy } from '$lib/studycore/data';
 	import { readingBeside } from '$lib/entry/displayForm';
 	import { t, type MessageKey } from '$lib/i18n';
@@ -7,9 +12,7 @@
 	import { loadEntryBases } from '$lib/api/entryBases';
 	import type { EntryBase } from '$lib/api/types';
 	import type { Deck } from '$lib/studycore/types';
-	import { WORD_STATES, type WordState } from '$lib/stats/wordStates';
 	import { createCardActions, type CardActionsState } from './cardActions';
-	import { enabledKinds } from '$lib/studycore/deckSettings';
 	import { saveConfig } from '../session/session';
 	import { here } from '$lib/routing/here';
 	import {
@@ -23,15 +26,15 @@
 		unsuspendCards
 	} from '../commands/cards';
 	import { isSuspended } from '$lib/studycore/suspend';
-	import { CARD_KINDS, OPT_IN_KINDS, type StudyCardKind, GENERAL_DECK_ID } from '$lib/studycore/types';
-	import { glossLang, studyLang, wordReadingLang, readingLang } from '$lib/i18n/lang';
+	import { CARD_KINDS, type StudyCardKind, GENERAL_DECK_ID } from '$lib/studycore/types';
+	import { studyLang, wordReadingLang } from '$lib/i18n/lang';
 	import { flashcardsHref } from '../route';
 	import {
 		PAGE_SIZE,
 		deckRows,
 		filterRows,
+		rowDue,
 		visibleCount,
-		wordSuspended,
 		type DeckRow,
 		type RowQuery
 	} from './deckRows';
@@ -42,7 +45,14 @@
 	import { deckLeftText } from '../session/limitsText';
 	import { limitsLeftToday } from './DeckLimitsSlot';
 	import { deckSessionConfig, loadedSetup, sessionKinds } from './studyStart';
-	import { Button, Chip, Field, Select } from '$lib/ui';
+	import { ActionBar, Button, ConfirmSheet, Field, IconButton, PageHead, RadioList, Row, SearchField, Select, Sheet, Skeleton, StageMark, StateNote, Tabs } from '$lib/ui';
+	import { formatRelativeFrom } from '$lib/i18n/format';
+	import { deleteDeck, renameDeck } from '../commands/decks';
+	import { errorText } from '$lib/api/apiErrors';
+	import DeckStatsPanel from './DeckStatsPanel.svelte';
+	import ExportDialog from '../browse/ExportDialog.svelte';
+	import { buildRows, cardFacts, rowBaseOf } from '../browse/browseRows';
+	import { buriedNow } from '../session/siblings';
 	import { useSession } from '$lib/context/context';
 	import PublishDeckDialog from '../shared/PublishDeckDialog.svelte';
 	const session = useSession();
@@ -83,7 +93,6 @@
 				? ({ id: GENERAL_DECK_ID, name: t('flashcards.deck.general') } as Deck)
 				: (data.decks.find((d) => d.id === deckId) ?? null)
 	);
-	const enabled = $derived(data === null ? new Set<never>() : enabledKinds(data.deckSettings, [deckId]));
 
 	// ---- entry bases: visible rows first, then the rest ------------------------------------------
 	let bases = $state.raw<ReadonlyMap<number, EntryBase>>(new Map());
@@ -123,19 +132,33 @@
 	let text = $state('');
 	let applied = $state('');
 	let searchTimer: ReturnType<typeof setTimeout> | undefined;
-	let stateFilter = $state<WordState | 'all'>('all');
+	type Tab = 'all' | 'due' | 'new' | 'suspended';
+	let tab = $state<Tab>('all');
 	let kind = $state<StudyCardKind | 'all'>('all');
-	let dueNow = $state(false);
 	let sort = $state<RowQuery['sort']>('added');
 	let pages = $state(1);
+	let filtersOpen = $state(false);
 
-	function onSearch(value: string): void {
-		text = value;
+	$effect(() => {
+		const value = text;
 		clearTimeout(searchTimer);
 		searchTimer = setTimeout(() => (applied = value), 150);
-	}
+	});
 
-	const query = $derived<RowQuery>({ text: applied, state: stateFilter, kind, dueNow, sort });
+	const query = $derived<RowQuery>({
+		text: applied,
+		state: tab === 'new' ? 'new' : 'all',
+		kind,
+		dueNow: tab === 'due',
+		sort,
+		suspended: tab === 'suspended'
+	});
+	const tabs = $derived<{ id: Tab; label: string }[]>([
+		{ id: 'all', label: t('flashcards.deck.tab.all') },
+		{ id: 'due', label: t('flashcards.deck.tab.due') },
+		{ id: 'new', label: t('flashcards.deck.tab.new') },
+		{ id: 'suspended', label: t('flashcards.deck.tab.suspended') }
+	]);
 	const filtered = $derived(filterRows(rows, query, data?.now ?? new Date()));
 	// A new query starts at the first page again.
 	$effect(() => {
@@ -166,10 +189,10 @@
 
 	// ---- selection and card management ------------------------------------------------------------
 	let selected = $state<number[]>([]);
+	let selecting = $state(false);
 	let target = $state('');
 	let confirming = $state(false);
 	let confirmingMove = $state(false);
-	let expanded = $state<number[]>([]);
 	let root: HTMLElement | undefined = $state();
 
 	const chosen = $derived(selected.filter((id) => filtered.some((row) => row.entryId === id)));
@@ -263,10 +286,10 @@
 	const targetName = $derived(moveTargets.find((d) => d.id === target)?.name ?? target);
 
 	function openMoveConfirm(): void {
-		if (target === '' || chosen.length === 0) return;
+		if (chosen.length === 0) return;
 		confirming = false;
+		target = moveTargets[0]?.id ?? '';
 		confirmingMove = true;
-		void tick().then(() => root?.querySelector<HTMLElement>('.confirm-move .secondary')?.focus());
 	}
 
 	async function move(): Promise<void> {
@@ -283,17 +306,6 @@
 	function openConfirm(): void {
 		confirmingMove = false;
 		confirming = true;
-		void tick().then(() => root?.querySelector<HTMLElement>('.confirm .secondary')?.focus());
-	}
-
-	function confirmKey(event: KeyboardEvent): void {
-		if (event.key === 'Escape') {
-			// Handled: the shell's back button reads this as "closed something" and does not also go back.
-			event.preventDefault();
-			event.stopPropagation();
-			confirming = false;
-			confirmingMove = false;
-		}
 	}
 
 	// The saved setup's limits and kinds count here; a deep link must not start from the defaults.
@@ -310,20 +322,6 @@
 		void goto('/study/session');
 	}
 
-	function siblingIds(row: DeckRow, k: StudyCardKind): string[] {
-		return row.siblings.filter((card) => card.kind === k).map((card) => card.id);
-	}
-
-	function chips(row: DeckRow): { kind: StudyCardKind; off: boolean }[] {
-		const out: { kind: StudyCardKind; off: boolean }[] = [];
-		for (const k of CARD_KINDS) {
-			if (k === 'vocab') continue;
-			if (row.skipped.includes(k) && siblingIds(row, k).length === 0) out.push({ kind: k, off: true });
-			else if (siblingIds(row, k).length > 0) out.push({ kind: k, off: false });
-		}
-		return out;
-	}
-
 	function toggleNum(list: readonly number[], id: number): number[] {
 		return list.includes(id) ? list.filter((item) => item !== id) : [...list, id];
 	}
@@ -331,274 +329,271 @@
 	const kindLabel = (k: StudyCardKind): string => t(KIND_KEYS[k]);
 
 	function dueText(row: DeckRow): string {
-		if (row.nextDue === null || data === null) return '—';
-		return data.ctx.day.dayOf(Date.parse(row.nextDue));
+		const due = rowDue(row, data?.now ?? new Date());
+		if (due.kind === 'suspended') return t('flashcards.deck.due.suspended');
+		if (due.kind === 'notStarted') return t('flashcards.deck.due.notStarted');
+		if (due.kind === 'now') return t('flashcards.deck.due.now');
+		return formatRelativeFrom(due.at, data?.now ?? new Date());
+	}
+
+	/** How many kinds of card the word has in this deck ("4 kinds"). */
+	function kindCount(row: DeckRow): number {
+		return new Set([...(row.vocab ? ['vocab'] : []), ...row.siblings.map((c) => c.kind)]).size;
+	}
+
+	function leaveSelect(): void {
+		selecting = false;
+		selected = [];
+	}
+
+	// ---- export (DeckExport board): the deck's cards as the card browser's rows ---------------------
+	let exporting = $state(false);
+	const exportRows = $derived.by(() => {
+		if (!exporting || data === null) return [];
+		const cards = data.cards.filter((card) => card.deckIds.includes(deckId));
+		const rowBases = new Map([...bases].map(([id, b]) => [id, rowBaseOf(b)]));
+		const buried = buriedNow({ cards: data.cards, reviews: data.reviews, now: data.now, studyDay: data.ctx.day }).cardIds;
+		return buildRows({ cards, facts: cardFacts(data.reviews), index: data.index, bases: rowBases, buried });
+	});
+
+	// ---- rename and delete the deck (DeckDelete board; the same commands and wording as before) -------
+	let renaming = $state(false);
+	let renameName = $state('');
+	let deckError = $state('');
+	let deletingDeck = $state(false);
+	let deleteBusy = $state(false);
+	const isGeneral = $derived(deckId === GENERAL_DECK_ID);
+
+	function beginRename(): void {
+		renameName = deck?.name ?? '';
+		deckError = '';
+		renaming = true;
+	}
+
+	async function submitRename(event: SubmitEvent): Promise<void> {
+		event.preventDefault();
+		const name = renameName.trim();
+		if (name === '') {
+			deckError = t('study.decks.nameEmpty');
+			return;
+		}
+		const ws = shownWorkspace();
+		if (ws === null) return;
+		deckError = '';
+		try {
+			await renameDeck(session.study, ws, deckId, name);
+			renaming = false;
+			if (workspaceId === ws) await store.load(ws, true);
+		} catch (err) {
+			deckError = errorText(err, t('study.decks.renameFailed'));
+		}
+	}
+
+	async function removeDeck(): Promise<void> {
+		const ws = shownWorkspace();
+		if (ws === null || deleteBusy) return;
+		deleteBusy = true;
+		deckError = '';
+		try {
+			await deleteDeck(session.study, ws, deckId);
+			deletingDeck = false;
+			await goto(flashcardsHref({ view: 'list' }));
+		} catch (err) {
+			deckError = errorText(err, t('study.decks.deleteFailed'));
+		} finally {
+			deleteBusy = false;
+		}
 	}
 </script>
 
-<div bind:this={root}>
+<div bind:this={root} class="deck-page">
 	{#if store.status === 'loading'}
-		<p role="status">{t('flashcards.deck.loading')}</p>
+		<PageHead title={t('flashcards.title.deck')} back={flashcardsHref({ view: 'list' })} />
+		<Skeleton count={6} />
 	{:else if store.status === 'no-workspace'}
-		<p role="status">{t('flashcards.deck.noWorkspace')}</p>
+		<StateNote kind="no-workspace" text={t('flashcards.deck.noWorkspace')} />
 	{:else if store.status === 'error'}
-		<p role="alert">{store.error}</p>
-		<Button onclick={() => void store.load(workspaceId, true)}>{t('flashcards.deck.tryAgain')}</Button>
+		<StateNote kind="error" text={store.error} action={{ label: t('flashcards.deck.tryAgain'), onclick: () => void store.load(workspaceId, true) }} />
 	{:else if deck === null || numbers === null}
-		<p role="status">{t('flashcards.deck.notFound')}</p>
-		<a href={flashcardsHref({ view: 'list' })}>{t('flashcards.deck.backToDecks')}</a>
-	{:else}
-		<p class="back"><a href={flashcardsHref({ view: 'list' })}>{t('flashcards.deck.back')}</a></p>
-		<h1 tabindex="-1">{deck.name}</h1>
-		{#if deck.source !== undefined}
-			<p class="source">
-				{t('flashcards.deck.copiedFrom', { source: copiedFrom(deck.source) })}
-			</p>
+		<StateNote kind="not-found" text={t('flashcards.deck.notFound')} action={{ label: t('flashcards.deck.backToDecks'), href: flashcardsHref({ view: 'list' }) }} />
+	{:else if selecting}
+		<PageHead title={t('flashcards.deck.selected', { count: chosen.length })} focusable>
+			{#snippet actions()}
+				<Button variant="plain" onclick={toggleAll}>{allChosen ? t('flashcards.deck.selectNone') : t('flashcards.deck.selectAllCount', { count: filtered.length })}</Button>
+				<Button variant="plain" onclick={leaveSelect}>{t('common.action.done')}</Button>
+			{/snippet}
+		</PageHead>
+		<ul class="rows">
+			{#each shown as row (row.entryId)}
+				<li data-entry={row.entryId} class:picked={chosen.includes(row.entryId)}>
+					<label class="pick-row">
+						<input
+							class="pick"
+							type="checkbox"
+							aria-label={t('flashcards.deck.select', { word: row.written })}
+							checked={chosen.includes(row.entryId)}
+							onchange={() => (selected = toggleNum(selected, row.entryId))}
+						/>
+						<span class="word" lang={studyLang(session.workspaces.current?.language)}>{row.written}</span>
+						<span class="reading" lang={wordReadingLang(session.workspaces.current?.language)}
+							>{roman.text(readingBeside(row.written, bases.get(row.entryId)?.readings ?? []), session.workspaces.current?.language ?? '')}</span
+						>
+						<span class="due">{dueText(row)}</span>
+					</label>
+				</li>
+			{/each}
+		</ul>
+		{#if remaining > 0}
+			<Button onclick={() => (pages += 1)}>{t('flashcards.deck.showMore', { count: Math.min(PAGE_SIZE, remaining) })}</Button>
 		{/if}
-		<section class="numbers" aria-label={t('flashcards.deck.numbersLabel', { name: deck.name })}>
-			<p>
-				{#if data?.ctx.vacationToday}{t('flashcards.deck.numbersVacation', {
-						words: t('flashcards.deck.words', { count: numbers.words }),
-						cards: t('flashcards.deck.cards', { count: numbers.cards }),
-						studied: numbers.studied,
-						mastered: numbers.mastered
-					})}{:else}{t('flashcards.deck.numbers', {
-						words: t('flashcards.deck.words', { count: numbers.words }),
-						cards: t('flashcards.deck.cards', { count: numbers.cards }),
-						due: numbers.due,
-						fresh: numbers.fresh,
-						studied: numbers.studied,
-						mastered: numbers.mastered
-					})}{/if}
-			</p>
-			{#if leftText !== null && !data?.ctx.vacationToday}
-				<p class="left">{leftText}</p>
-			{/if}
-			{#if numbers.suspended > 0}
-				<p class="left">{t('flashcards.deck.suspendedCount', { count: numbers.suspended })}</p>
-			{/if}
-			<div class="actions">
-				<Button variant="primary" onclick={study}>{t('flashcards.deck.study')}</Button>
-				<Button href={flashcardsHref({ view: 'settings', deckId })}>{t('flashcards.deck.settings')}</Button>
-				<Button href={`${flashcardsHref({ view: 'cards' })}?${new URLSearchParams({ deck: deckId })}`}>{t('flashcards.browse.linkDeck')}</Button>
+		<ActionBar
+			label={t('flashcards.deck.selected', { count: chosen.length })}
+			actions={[
+				{ id: 'move', label: t('flashcards.deck.move'), icon: 'move', onclick: openMoveConfirm, disabled: chosen.length === 0 || controller.busy || moveTargets.length === 0 },
+				anySuspended && !anyActive
+					? { id: 'unsuspend', label: t('entry.cards.unsuspend'), icon: 'suspend', onclick: () => void setSuspended(false), disabled: controller.busy }
+					: { id: 'suspend', label: t('entry.cards.suspend'), icon: 'suspend', onclick: () => void setSuspended(true), disabled: !anyActive || controller.busy },
+				{ id: 'delete', label: t('flashcards.deck.delete'), icon: 'delete', onclick: openConfirm, danger: true, disabled: chosen.length === 0 || controller.busy }
+			]}
+		/>
+	{:else}
+		<PageHead
+			title={deck.name}
+			back={flashcardsHref({ view: 'list' })}
+			big
+			focusable
+			sub={data?.ctx.vacationToday
+				? t('flashcards.deck.metaVacation', { words: t('flashcards.deck.words', { count: numbers.words }), cards: t('flashcards.deck.cards', { count: numbers.cards }) })
+				: t('flashcards.deck.meta', { words: t('flashcards.deck.words', { count: numbers.words }), cards: t('flashcards.deck.cards', { count: numbers.cards }), due: numbers.due })}
+		>
+			{#snippet actions()}
 				{#if canPublish && workspaceId !== null}
-					<Button onclick={() => (publishing = true)}>{t('flashcards.publish.open')}</Button>
+					<IconButton icon="share" label={t('flashcards.publish.open')} onclick={() => (publishing = true)} />
 				{/if}
-			</div>
-			{#if canPublish && workspaceId !== null}
-				<PublishDeckDialog bind:open={publishing} {workspaceId} {deckId} deckName={deck.name} />
-			{/if}
-		</section>
+				{#if rows.length > 0 && workspaceId !== null}
+					<IconButton icon="download" label={t('flashcards.deck.export')} onclick={() => (exporting = true)} />
+				{/if}
+				{#if rows.length > 0}<Button variant="plain" onclick={() => (selecting = true)}>{t('flashcards.deck.selectMode')}</Button>{/if}
+				<IconButton icon="settings" label={t('flashcards.deck.settings')} href={flashcardsHref({ view: 'settings', deckId })} />
+			{/snippet}
+		</PageHead>
+		{#if deck.source !== undefined}
+			<p class="quiet">{t('flashcards.deck.copiedFrom', { source: copiedFrom(deck.source) })}</p>
+		{/if}
+		{#if leftText !== null && !data?.ctx.vacationToday}<p class="quiet">{leftText}</p>{/if}
+		{#if numbers.suspended > 0}<p class="quiet">{t('flashcards.deck.suspendedCount', { count: numbers.suspended })}</p>{/if}
+		<div class="study"><Button variant="primary" wide onclick={study}>{t('flashcards.deck.studyThis')}</Button></div>
+		{#if canPublish && workspaceId !== null}
+			<PublishDeckDialog bind:open={publishing} {workspaceId} {deckId} deckName={deck.name} />
+		{/if}
 
 		{#if rows.length === 0}
-			<p class="hint">{t('flashcards.deck.empty')}</p>
+			<StateNote kind="empty" layout="inline" title={t('flashcards.deck.emptyTitle')} text={t('flashcards.deck.emptyText')} />
 		{:else}
-			<div class="filters">
-				<div class="search">
-					<Field
-						label={t('flashcards.deck.search')}
-						type="search"
-						value={text}
-						oninput={(e) => onSearch(e.currentTarget.value)}
-						placeholder={t('flashcards.deck.searchPlaceholder')}
-					/>
-				</div>
-				<Select
-					label={t('flashcards.deck.state')}
-					bind:value={stateFilter}
-					options={[
-						{ value: 'all', label: t('flashcards.deck.all') },
-						...WORD_STATES.map((s) => ({ value: s.state, label: s.label }))
-					]}
-				/>
-				<Select
-					label={t('flashcards.deck.kind')}
-					bind:value={kind}
-					options={[
-						{ value: 'all', label: t('flashcards.deck.all') },
-						...CARD_KINDS.map((k) => ({ value: k, label: kindLabel(k) }))
-					]}
-				/>
-				<label class="check"><input type="checkbox" bind:checked={dueNow} /> {t('flashcards.deck.dueNow')}</label>
-				<Select
-					label={t('flashcards.deck.sort')}
-					bind:value={sort}
-					options={[
-						{ value: 'added', label: t('flashcards.deck.sortAdded') },
-						{ value: 'due', label: t('flashcards.deck.sortDue') },
-						{ value: 'state', label: t('flashcards.deck.sortState') }
-					]}
-				/>
-			</div>
-			{#if basesFailed}
-				<p class="hint">{t('flashcards.deck.basesFailed')}</p>
-			{/if}
-
-			<p class="count" aria-live="polite">{t('flashcards.deck.count', { shown: filtered.length, total: rows.length })}</p>
-
-			<div class="bar" role="group" aria-label={t('flashcards.deck.selectedWords')}>
-				<label class="check">
-					<input
-						type="checkbox"
-						aria-label={t('flashcards.deck.selectAll', { count: filtered.length })}
-						checked={allChosen}
-						onchange={toggleAll}
-					/>
-					{t('flashcards.deck.all')}
-				</label>
-				<span>{t('flashcards.deck.selected', { count: chosen.length })}</span>
-				<Select
-					label={t('flashcards.deck.moveTo')}
-					bind:value={target}
-					disabled={chosen.length === 0 || controller.busy}
-					options={[
-						{ value: '', label: t('flashcards.deck.chooseDeck') },
-						...moveTargets.map((d) => ({ value: d.id, label: d.name }))
-					]}
-				/>
-				<Button disabled={chosen.length === 0 || target === '' || controller.busy} onclick={openMoveConfirm}>
-					{t('flashcards.deck.move')}
-				</Button>
-				<Button disabled={!anyActive || controller.busy} onclick={() => void setSuspended(true)}
-					>{t('entry.cards.suspend')}</Button
-				>
-				<Button disabled={!anySuspended || controller.busy} onclick={() => void setSuspended(false)}
-					>{t('entry.cards.unsuspend')}</Button
-				>
-				<Button
-					tone="danger"
-					disabled={chosen.length === 0 || controller.busy}
-					onclick={openConfirm}>{t('flashcards.deck.delete')}</Button
-				>
-			</div>
-
-			{#if confirmingMove && chosen.length > 0}
-				<div
-					class="confirm confirm-move"
-					role="alertdialog"
-					aria-label={t('flashcards.deck.confirmMove')}
-					tabindex="-1"
-					onkeydown={confirmKey}
-				>
-					<p>
-						{t('flashcards.deck.moveQuestion', { count: chosen.length, deck: targetName })}
-						{t('flashcards.deck.moveNote')}
-					</p>
-					<Button variant="primary" onclick={move}>{t('flashcards.deck.moveWords', { count: chosen.length })}</Button>
-					<Button onclick={() => (confirmingMove = false)}>{t('common.action.cancel')}</Button>
-				</div>
-			{/if}
-
-			{#if confirming && chosen.length > 0}
-				<div class="confirm" role="alertdialog" aria-label={t('flashcards.deck.confirmDelete')} tabindex="-1" onkeydown={confirmKey}>
-					<p>
-						{t('flashcards.deck.deleteQuestion', { count: chosen.length })}
-					</p>
-					<Button variant="primary" tone="danger" onclick={remove}>{t('flashcards.deck.deleteWords', { count: chosen.length })}</Button>
-					<Button onclick={() => (confirming = false)}>{t('common.action.cancel')}</Button>
-				</div>
-			{/if}
-
-			{#if filtered.length === 0}
-				<p class="hint">{t('flashcards.deck.noMatch')}</p>
-			{/if}
+			<SearchField label={t('flashcards.deck.search')} placeholder={t('flashcards.deck.searchPlaceholder')} bind:value={text} />
+			<Tabs label={t('flashcards.deck.tabs')} {tabs} bind:selected={tab} />
+			<p class="count" aria-live="polite">
+				<span>{t('flashcards.deck.count', { shown: filtered.length, total: rows.length })}</span>
+				<Button variant="plain" onclick={() => (filtersOpen = true)}>{t('flashcards.deck.filters')}</Button>
+			</p>
+			{#if basesFailed}<p class="quiet">{t('flashcards.deck.basesFailed')}</p>{/if}
+			{#if filtered.length === 0}<p class="quiet">{t('flashcards.deck.noMatch')}</p>{/if}
 			<ul class="rows">
 				{#each shown as row (row.entryId)}
-					<li data-entry={row.entryId} class:picked={chosen.includes(row.entryId)}>
-						<div class="line">
-							<input
-								class="pick"
-								type="checkbox"
-								aria-label={t('flashcards.deck.select', { word: row.written })}
-								checked={chosen.includes(row.entryId)}
-								onchange={() => (selected = toggleNum(selected, row.entryId))}
-							/>
-							<a class="word" href={`/entry/${row.entryId}`} lang={studyLang(session.workspaces.current?.language)}>{row.written}</a>
-							<span class="reading" lang={wordReadingLang(session.workspaces.current?.language)}
-								>{roman.text(readingBeside(row.written, bases.get(row.entryId)?.readings ?? []), session.workspaces.current?.language ?? '')}</span
-							>
-							<span class="state">{WORD_STATES.find((s) => s.state === row.state)?.label}</span>
-							<span class="chips">
-								{#if wordSuspended(row)}<Chip>{t('entry.cards.suspended')}</Chip>{/if}
-								{#each chips(row) as chip (chip.kind)}
-									<span class="chip" class:off={chip.off}
-										><Chip
-											>{chip.off
-												? t('flashcards.deck.kindOff', { kind: kindLabel(chip.kind) })
-												: kindLabel(chip.kind)}</Chip
-										></span
-									>
-								{/each}
-							</span>
-							<span class="due">{dueText(row)}</span>
-							<Button
-								class="more"
-								aria-expanded={expanded.includes(row.entryId)}
-								aria-label={t('flashcards.deck.cardsOf', { word: row.written })}
-								onclick={() => (expanded = toggleNum(expanded, row.entryId))}
-								>{expanded.includes(row.entryId) ? '▴' : '▾'}</Button
-							>
-						</div>
-						{#if expanded.includes(row.entryId)}
-							<ul class="kinds">
-								{#each OPT_IN_KINDS.filter((k) => enabled.has(k)) as k (k)}
-									{@const ids = siblingIds(row, k)}
-									<li>
-										<span
-											>{ids.length === 0 && !row.skipped.includes(k)
-												? t('flashcards.deck.kindCardLater', { kind: kindLabel(k) })
-												: t('flashcards.deck.kindCard', { kind: kindLabel(k) })}</span
-										>
-										{#if row.skipped.includes(k)}
-											<Button
-												disabled={controller.busy}
-												aria-label={t('flashcards.deck.turnBackOnNamed', { kind: kindLabel(k) })}
-												onclick={() => void act((ws) => actions.unskip(ws, row.entryId, k))}>{t('flashcards.deck.turnBackOn')}</Button
-											>
-										{:else if ids.length > 0}
-											<Button
-												disabled={controller.busy}
-												aria-label={t('flashcards.deck.removeNamed', { kind: kindLabel(k) })}
-												onclick={() => void act((ws) => actions.dropKind(ws, ids))}>{t('flashcards.deck.remove')}</Button
-											>
-										{:else if row.vocab !== null}
-											<Button
-												disabled={controller.busy}
-												aria-label={t('flashcards.deck.removeNamed', { kind: kindLabel(k) })}
-												onclick={() => void act((ws) => actions.skip(ws, row.entryId, k))}>{t('flashcards.deck.remove')}</Button
-											>
-										{/if}
-									</li>
-								{/each}
-								{#if OPT_IN_KINDS.every((k) => !enabled.has(k))}
-									<li class="hint">{t('flashcards.deck.optInHint')}</li>
-								{/if}
-								{#if siblingIds(row, 'read').length > 0}
-									{@const readIds = siblingIds(row, 'read')}
-									<!-- Read the sentence (#184): the learner's own cards of this word's sentences. -->
-									<li>
-										<span>{t('flashcards.deck.readCards', { count: readIds.length })}</span>
-										<Button
-											disabled={controller.busy}
-											aria-label={t('flashcards.deck.removeNamed', { kind: t('study.cardType.read') })}
-											onclick={() => void act((ws) => actions.remove(ws, readIds))}>{t('flashcards.deck.remove')}</Button
-										>
-									</li>
-								{/if}
-							</ul>
-						{/if}
+					<li data-entry={row.entryId}>
+						<Row
+							href={flashcardsHref({ view: 'word', deckId, entryId: row.entryId })}
+							label={roman.text(readingBeside(row.written, bases.get(row.entryId)?.readings ?? []), session.workspaces.current?.language ?? '') || row.written}
+							sub={t('flashcards.deck.kinds', { count: kindCount(row) })}
+							value={dueText(row)}
+							tone={rowDue(row, data?.now ?? new Date()).kind === 'now' ? 'accent' : 'muted'}
+							chevron={false}
+						>
+							{#snippet lead()}
+								<span class="mark"><StageMark glyph={row.written} stage={row.vocab ? row.state : 'none'} lang={studyLang(session.workspaces.current?.language)} size={20} /></span>
+							{/snippet}
+						</Row>
 					</li>
 				{/each}
 			</ul>
 			{#if remaining > 0}
-				<Button onclick={() => (pages += 1)}
-					>{t('flashcards.deck.showMore', { count: Math.min(PAGE_SIZE, remaining) })}</Button
-				>
+				<Button onclick={() => (pages += 1)}>{t('flashcards.deck.showMore', { count: Math.min(PAGE_SIZE, remaining) })}</Button>
 			{/if}
 		{/if}
-		{#if controller.error}
-			<p class="error" role="alert">{controller.error}</p>
+		<Row href="/search" label={t('flashcards.deck.addCard')} chevron={false} />
+
+		<div class="numbers"><DeckStatsPanel {numbers} label={t('flashcards.deck.numbersLabel', { name: deck.name })} /></div>
+		<Row href={`${flashcardsHref({ view: 'cards' })}?${new URLSearchParams({ deck: deckId })}`} label={t('flashcards.browse.linkDeck')} />
+
+		{#if !isGeneral}
+			<div class="deck-actions">
+				<Button variant="plain" onclick={beginRename}>{t('flashcards.deck.rename')}</Button>
+				<Button variant="plain" tone="danger" onclick={() => ((deckError = ''), (deletingDeck = true))}>{t('flashcards.deck.deleteDeck')}</Button>
+			</div>
+			{#if deckError && !renaming && !deletingDeck}<p class="error" role="alert">{deckError}</p>{/if}
 		{/if}
+	{/if}
+	{#if controller.error}
+		<p class="error" role="alert">{controller.error}</p>
+	{/if}
+
+	<Sheet bind:open={filtersOpen} label={t('flashcards.deck.filters')} title={t('flashcards.deck.filters')}>
+		<div class="filters">
+			<Select
+				label={t('flashcards.deck.kind')}
+				bind:value={kind}
+				options={[{ value: 'all', label: t('flashcards.deck.all') }, ...CARD_KINDS.map((k) => ({ value: k, label: kindLabel(k) }))]}
+			/>
+			<RadioList
+				label={t('flashcards.deck.sort')}
+				bind:value={sort}
+				options={[
+					{ value: 'added', label: t('flashcards.deck.sortAdded') },
+					{ value: 'due', label: t('flashcards.deck.sortDue') },
+					{ value: 'state', label: t('flashcards.deck.sortState') }
+				]}
+			/>
+			<Button variant="primary" wide onclick={() => (filtersOpen = false)}>{t('common.action.done')}</Button>
+		</div>
+	</Sheet>
+
+	<Sheet bind:open={confirmingMove} label={t('flashcards.deck.confirmMove')} title={t('flashcards.deck.moveQuestion', { count: chosen.length, deck: targetName })}>
+		<div class="filters">
+			<p class="quiet">{t('flashcards.deck.moveNote')}</p>
+			<RadioList label={t('flashcards.deck.moveTo')} bind:value={target} options={moveTargets.map((d) => ({ value: d.id, label: d.name }))} />
+			<Button variant="primary" wide disabled={target === '' || controller.busy} onclick={() => void move()}>{t('flashcards.deck.moveWords', { count: chosen.length })}</Button>
+		</div>
+	</Sheet>
+
+	<ConfirmSheet
+		bind:open={confirming}
+		title={t('flashcards.deck.deleteQuestion', { count: chosen.length })}
+		confirmLabel={t('flashcards.deck.deleteWords', { count: chosen.length })}
+		busy={controller.busy}
+		onconfirm={() => void remove()}
+	/>
+
+	{#if deck !== null}
+		<Sheet bind:open={renaming} label={t('flashcards.deck.rename')} title={t('flashcards.deck.rename')}>
+			<form class="filters" onsubmit={submitRename}>
+				<Field label={t('study.decks.newName', { deck: deck.name })} bind:value={renameName} maxlength={80} autocomplete="off" />
+				{#if deckError}<p class="error" role="alert">{deckError}</p>{/if}
+				<Button type="submit" variant="primary" wide>{t('common.action.save')}</Button>
+			</form>
+		</Sheet>
+		<ConfirmSheet
+			bind:open={deletingDeck}
+			title={t('flashcards.deck.deleteDeckQuestion', { deck: deck.name })}
+			text={t('flashcards.deck.deleteDeckText')}
+			confirmLabel={t('flashcards.deck.deleteDeck')}
+			busy={deleteBusy}
+			error={deckError}
+			onconfirm={() => void removeDeck()}
+		/>
+	{/if}
+
+	{#if exporting && data !== null}
+		<ExportDialog bind:open={exporting} rows={exportRows} workspaceId={data.workspaceId} generalDeck={t('flashcards.deck.general')} />
 	{/if}
 
 	<div class="toast-region" role="status" aria-live="polite">
@@ -619,144 +614,105 @@
 </div>
 
 <style>
-	.numbers p {
-		margin: 0.25rem 0;
-	}
-
-	.actions,
-	.bar,
-	.filters {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem 1rem;
-		align-items: center;
-		margin: 0.5rem 0;
-	}
-
-	.filters :global(.field),
-	.bar :global(.field) {
-		min-width: 8rem;
-		flex: 0 1 12rem;
-	}
-
-	.filters .search {
-		flex: 1 1 14rem;
-	}
-
-	label.check {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
-		min-height: 44px;
-	}
-
-	.source {
-		margin: 0.1rem 0;
-		font-size: 0.85rem;
+	.quiet {
+		margin: 0 0 var(--space-2);
+		font-size: var(--font-size-s);
 		color: var(--readable-muted);
+		overflow-wrap: anywhere;
 	}
-
+	.study {
+		margin: var(--space-3) 0 var(--space-4);
+	}
 	.count {
-		margin: 0.25rem 0;
-		font-size: 0.85rem;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-2);
+		margin: var(--space-2) 0 0;
+		font-size: var(--font-size-xs);
 		color: var(--readable-muted);
 	}
-
-	.rows,
-	.kinds {
+	.rows {
 		list-style: none;
-		margin: 0.5rem 0;
+		margin: 0;
 		padding: 0;
 	}
-
-	.rows > li {
-		padding-block: var(--space-2);
-		border-bottom: 1px solid var(--hair);
+	.mark {
+		display: inline-flex;
+		justify-content: center;
+		min-width: 3.5rem;
 	}
-
-	.rows > li.picked {
-		background: var(--primary-wash);
-	}
-
-	.line {
+	.pick-row {
 		display: flex;
-		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.25rem 0.75rem;
+		gap: var(--space-3);
+		min-height: var(--row-min);
+		padding: var(--space-2) var(--space-1);
+		border-bottom: 1px solid var(--hair);
+		cursor: pointer;
 	}
-
+	.picked .pick-row {
+		background: var(--accent-14);
+	}
 	.pick {
+		flex: none;
 		width: 1.25rem;
 		height: 1.25rem;
+		margin: 0;
+		accent-color: var(--accent);
 	}
-
 	.word {
-		font-size: var(--font-size-xl);
-		font-family: var(--font-hanzi);
+		font-size: var(--font-size-l);
 	}
-
-	.reading,
-	.state,
+	.reading {
+		flex: 1;
+		min-width: 0;
+		font-size: var(--font-size-s);
+		overflow-wrap: anywhere;
+	}
 	.due {
-		font-size: 0.85rem;
+		flex: none;
+		font-size: var(--font-size-xs);
 		color: var(--readable-muted);
 	}
-
-	.chip {
-		display: inline-flex;
-		margin-right: var(--space-1);
+	.numbers {
+		margin-top: var(--space-4);
 	}
-
-	.chip.off :global(.chip) {
-		color: var(--readable-muted);
-		text-decoration: line-through;
-	}
-
-	.kinds li {
+	.deck-actions {
 		display: flex;
-		gap: 1rem;
-		align-items: center;
-		padding: 0.15rem 0 0.15rem 2rem;
-		font-size: 0.9rem;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--space-2);
+		margin-top: var(--space-4);
 	}
-
-	.confirm {
-		margin-block: var(--space-2);
-		padding-block: var(--space-3);
-		border-top: 1px solid var(--bad);
+	.filters {
+		display: grid;
+		gap: var(--space-3);
 	}
-
 	.error {
+		margin: var(--space-2) 0 0;
 		color: var(--readable-bad);
-		font-weight: 600;
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
+		font-weight: var(--weight-strong);
 	}
-
 	.toast-region {
 		position: fixed;
 		/* Above the phone bottom bar (#188) and the safe area. */
-		inset: auto 1rem calc(1rem + max(var(--bottom-bar-space, 0px), env(safe-area-inset-bottom, 0px))) 1rem;
+		inset: auto var(--space-3) calc(var(--space-3) + max(var(--bottom-bar-space, 0px), env(safe-area-inset-bottom, 0px))) var(--space-3);
 		z-index: var(--layer-float);
 		display: flex;
 		justify-content: center;
 		pointer-events: none;
 	}
-
 	.toast {
 		pointer-events: auto;
 		display: flex;
-		gap: 1rem;
+		gap: var(--space-3);
 		align-items: center;
-		padding: 0.5rem 1rem;
+		padding: var(--space-2) var(--space-3);
 		border: 1px solid var(--hair);
-		border-radius: 0.5rem;
+		border-radius: var(--radius);
 		background: var(--panel);
 		color: var(--text);
 		box-shadow: var(--shadow-float);
-	}
-
-	.hint {
-		color: var(--readable-muted);
 	}
 </style>

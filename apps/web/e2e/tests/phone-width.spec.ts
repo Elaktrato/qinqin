@@ -330,7 +330,7 @@ test('a suspended word fits a 360 px phone: the entry page, the decks, the card 
 	await page.getByRole('button', { name: msg('entry.study.suspendLabel') }).click();
 	await expect(page.getByRole('button', { name: msg('entry.study.unsuspend') })).toBeVisible();
 	await expectNoSidewaysScroll(page, `/entry/${entry} (suspended)`);
-	for (const path of ['/flashcards', '/flashcards/deck/general', '/stats']) await check(page, path);
+	for (const path of ['/flashcards', '/flashcards/deck/general', `/flashcards/deck/general/word/${entry}`, '/stats']) await check(page, path);
 	await test.step('/flashcards/cards: the filter sheet, a selection with its bulk bar, the card panel', async () => {
 		await open(page, '/flashcards/cards');
 		await page.getByRole('button', { name: msg('flashcards.browse.filters'), exact: true }).click();
@@ -349,8 +349,8 @@ test('a suspended word fits a 360 px phone: the entry page, the decks, the card 
 		// The export dialog (#141) with the Anki choice and its notes.
 		await page.getByRole('button', { name: msg('flashcards.browse.export.open') }).click();
 		const exportDialog = page.getByRole('dialog', { name: msg('flashcards.browse.export.title', { count: 3 }) });
-		await exportDialog.locator('[data-export-format="apkg"]').check();
-		await exportDialog.locator('[data-export-scheduling]').check();
+		await exportDialog.getByRole('radio', { name: new RegExp(msg('flashcards.browse.export.apkg').replace(/[().]/g, '\\$&')) }).click();
+		await exportDialog.getByRole('switch', { name: new RegExp(msg('flashcards.browse.export.scheduling')) }).click();
 		await expectNoSidewaysScroll(page, '/flashcards/cards (export dialog)');
 		await page.keyboard.press('Escape');
 	});

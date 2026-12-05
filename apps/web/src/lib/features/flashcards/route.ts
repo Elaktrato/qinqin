@@ -6,6 +6,7 @@ export type FlashcardsRoute =
 	| { view: 'cards' }
 	| { view: 'deck'; deckId: string }
 	| { view: 'settings'; deckId: string }
+	| { view: 'word'; deckId: string; entryId: number }
 	| { view: 'system-level'; packId: string; level: string }
 	| { view: 'system-frequency'; packId: string; size: 500 | 1000 | 2000 }
 	| { view: 'shared' }
@@ -36,6 +37,9 @@ export function parseFlashcardsRoute(rest: string): FlashcardsRoute {
 		return { view: 'shared-deck', id: Number(parts[1]) };
 	}
 	if (parts.length === 2 && parts[0] === 'deck') return { view: 'deck', deckId: parts[1] };
+	if (parts.length === 4 && parts[0] === 'deck' && parts[2] === 'word' && /^[1-9][0-9]{0,15}$/.test(parts[3])) {
+		return { view: 'word', deckId: parts[1], entryId: Number(parts[3]) };
+	}
 	if (parts.length === 3 && parts[0] === 'deck' && parts[2] === 'settings') {
 		return { view: 'settings', deckId: parts[1] };
 	}
@@ -74,6 +78,8 @@ export function flashcardsHref(route: FlashcardsRoute): string {
 			return `/flashcards/deck/${enc(route.deckId)}`;
 		case 'settings':
 			return `/flashcards/deck/${enc(route.deckId)}/settings`;
+		case 'word':
+			return `/flashcards/deck/${enc(route.deckId)}/word/${route.entryId}`;
 		case 'system-level':
 			return `/flashcards/system/level/${enc(route.packId)}/${enc(route.level)}`;
 		case 'system-frequency':
@@ -94,6 +100,7 @@ const VIEW_TITLES: Record<FlashcardsRoute['view'], MessageKey> = {
 	cards: 'flashcards.title.cards',
 	deck: 'flashcards.title.deck',
 	settings: 'flashcards.title.settings',
+	word: 'flashcards.title.word',
 	'system-level': 'flashcards.title.levelDeck',
 	'system-frequency': 'flashcards.title.starterDeck',
 	shared: 'flashcards.title.shared',

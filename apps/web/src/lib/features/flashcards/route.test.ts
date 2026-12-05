@@ -7,6 +7,7 @@ const ROUTES: FlashcardsRoute[] = [
 	{ view: 'deck', deckId: 'general' },
 	{ view: 'deck', deckId: '01JABC' },
 	{ view: 'settings', deckId: 'd-lvl-hsk-words-b06fd2ac' },
+	{ view: 'word', deckId: 'd1', entryId: 42 },
 	{ view: 'system-level', packId: 'hsk-words', level: 'HSK 7–9' },
 	{ view: 'system-level', packId: 'tgh-chars', level: '一级' },
 	{ view: 'system-level', packId: 'x', level: 'a/b %' },
@@ -93,6 +94,7 @@ describe('flashcardsTitle', () => {
 		expect(parseFlashcardsRoute('anki/x')).toEqual({ view: 'list' });
 		expect(flashcardsTitle({ view: 'ready' })).toEqual(['Ready-made decks', 'Flashcards']);
 		expect(parseFlashcardsRoute('ready')).toEqual({ view: 'ready' });
+		expect(parseFlashcardsRoute('deck/d1/word/0')).toEqual({ view: 'list' });
 		expect(parseFlashcardsRoute('shared/0')).toEqual({ view: 'list' });
 		expect(parseFlashcardsRoute('shared/abc')).toEqual({ view: 'list' });
 	});
