@@ -57,9 +57,11 @@ describe('ProfileView', () => {
 		expect(screen.getByRole('heading', { level: 1, name: 'mei' })).toBeTruthy();
 		expect(screen.getByText('41')).toBeTruthy();
 		expect(screen.queryByText('days this week')).toBeNull();
-		expect(screen.queryByRole('heading', { name: 'Shared' })).toBeNull();
+		// The Shared part (#364 part 2): the decks mei lets this viewer see, each opening its page.
+		expect(screen.getByRole('heading', { name: 'Shared' })).toBeTruthy();
+		expect(screen.getByRole('link', { name: /Kitchen and cooking/ }).getAttribute('href')).toBe('/flashcards/shared/40');
 		expect(screen.getByRole('heading', { name: 'Groups you share' })).toBeTruthy();
-		expect(screen.getByText('mei chooses what shows here. You never see their decks, journal or history.')).toBeTruthy();
+		expect(screen.getByText('mei chooses what shows here. You never see their study history, journal or cards.')).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: 'Cheer mei on' }));
 		await waitFor(() => expect(friends.nudgeFriend).toHaveBeenCalledWith(7, 'keepGoing'));
 		expect((await screen.findByRole('button', { name: 'Cheer mei on' })).hasAttribute('disabled')).toBe(true);
@@ -128,5 +130,10 @@ describe('PrivacyTable', () => {
 		await fireEvent.click(await screen.findByRole('radio', { name: /Everyone/ }));
 		expect(await screen.findByRole('alert')).toBeTruthy();
 		await waitFor(() => expect(screen.getByRole('button', { name: /Your course/ }).textContent).toContain('Only me'));
+	});
+
+	it('the Shared part stays away while its audience keeps it from the viewer', () => {
+		render(ProfileView, { props: { profile: { ...mei(), sharedItems: null, shared: { streak: null, goal: null, week: null, course: null } }, back: '/community' }, context: ctx.context });
+		expect(screen.queryByRole('heading', { name: 'Shared' })).toBeNull();
 	});
 });

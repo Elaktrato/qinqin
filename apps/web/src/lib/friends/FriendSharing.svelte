@@ -41,7 +41,7 @@
 	}
 
 	function share(s: Sharing, item: SharingItem, on: boolean): Promise<void> {
-		return act(() => saveSharing({ ...s, [item]: on }), t('friends.sharing.saved'));
+		return act(() => saveSharing({ ...s, [item]: on }), t('friends.sharing.done'));
 	}
 
 	function goalLine(f: Friend): string {
@@ -52,7 +52,7 @@
 </script>
 
 <div class="sharing">
-	<PageHead title={t('friends.sharing.title')} back="/community?tab=friends" />
+	<PageHead title={t('friends.sharing.heading')} back="/community?tab=friends" />
 	<LoadState resource={view} errorText={loadErrorText}>
 		{#snippet children(v)}
 			<Section title={t('friends.goal.title')}>

@@ -27,6 +27,7 @@ beforeEach(() => {
 			'POST /api/safety/warnings/4/seen': {}
 		}
 	});
+	ctx.session.warnings.start();
 	vi.mocked(account.getAuthOptions).mockResolvedValue({ emailPolicy: 'optional' } as never);
 	vi.mocked(friends.myNudges).mockResolvedValue([{ id: 9, userId: 7, username: 'mei', kind: 'keepGoing', createdAt: 't' }]);
 	vi.mocked(friends.seeNudge).mockResolvedValue();

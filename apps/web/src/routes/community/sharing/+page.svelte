@@ -11,13 +11,13 @@
 </script>
 
 <svelte:head>
-	<title>{pageTitle(t('friends.sharing.title'))}</title>
+	<title>{pageTitle(t('friends.sharing.heading'))}</title>
 </svelte:head>
 
 <div class="page-body">
 	{#if social}
 		<FriendSharing />
 	{:else}
-		<StateNote kind="off" title={t('friends.sharing.title')} text={t('friends.off')} />
+		<StateNote kind="off" title={t('friends.sharing.heading')} text={t('friends.off')} />
 	{/if}
 </div>

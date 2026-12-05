@@ -80,6 +80,8 @@
 		}, t('groups.members.asked', { name }));
 	};
 
+	const isInvitation = (m: GroupMember): boolean => m.status === 'pending';
+
 	const remove = (m: GroupMember) =>
 		act(
 			async () => {
@@ -137,9 +139,10 @@
 
 {#if removing}
 	{@const m = removing}
-	<ConfirmSheet open title={m.status === 'pending' ? t('groups.members.withdrawTitle', { name: m.username }) : t('groups.members.removeTitle', { name: m.username })}
-		text={m.status === 'pending' ? undefined : t('groups.members.removeText')}
-		confirmLabel={m.status === 'pending' ? t('groups.members.withdraw') : t('groups.members.remove')} {busy} {error}
+	{@const invited = isInvitation(m)}
+	<ConfirmSheet open title={invited ? t('groups.members.withdrawTitle', { name: m.username }) : t('groups.members.removeTitle', { name: m.username })}
+		text={invited ? undefined : t('groups.members.removeText')}
+		confirmLabel={invited ? t('groups.members.withdraw') : t('groups.members.remove')} {busy} {error}
 		onconfirm={() => void remove(m)} oncancel={() => (removing = null)} />
 {/if}
 <ConfirmSheet bind:open={leaving} title={t('groups.leave.title', { name: group.name })} text={t('groups.leave.confirm', { name: group.name })}

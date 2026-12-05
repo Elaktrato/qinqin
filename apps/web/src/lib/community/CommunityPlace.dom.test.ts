@@ -115,6 +115,7 @@ describe('CommunityPlace', () => {
 
 	it('Shared: the best rated decks of the workspace language and the mnemonics on your words', async () => {
 		const ctx = ctxWith(true);
+		ctx.session.features.set({ list: [{ id: 'flashcards', enabled: true }], status: 'ready' });
 		updateWorkspaces(ctx.session.workspaces, () => {
 			const list = [{ id: 5, language: 'zh', name: '' }] as Workspace[];
 			return { list, current: list[0] };

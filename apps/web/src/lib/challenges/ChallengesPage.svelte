@@ -29,6 +29,8 @@
 			.join(' · ');
 	}
 
+	const emptyTitle = (tab: string): string => (tab === 'finished' ? t('challenges.list.noneFinished') : t('challenges.list.none'));
+
 	function when(c: Challenge): string {
 		const s = stateOn(c, today);
 		return s === 'upcoming' ? t('challenges.state.upcoming') : s === 'ended' ? (c.me?.met ? t('challenges.card.done') : t('challenges.card.ended')) : leftText(c.end, today);
@@ -49,7 +51,7 @@
 						{#each list as c (c.id)}
 							<Row label={c.name} sub={sub(c)} value={when(c)} href={`/challenges/${c.id}`} />
 						{:else}
-							<StateNote kind="empty" layout="inline" title={which === 'running' ? t('challenges.list.none') : t('challenges.list.noneFinished')} />
+							<StateNote kind="empty" layout="inline" title={emptyTitle(which)} />
 						{/each}
 					</div>
 				{/snippet}
