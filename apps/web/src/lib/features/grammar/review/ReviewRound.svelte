@@ -7,7 +7,7 @@
 	import { untrack } from 'svelte';
 	import { formatDateTime } from '#lib/i18n/format.ts';
 	import { splitPoint, type GrammarRun } from '#lib/studycore/grammarRuns.ts';
-	import { Button, ProgressLine, Section } from '#lib/ui/index.ts';
+	import { Button, PageHead, ProgressLine, Section } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { loadDisplayLesson, type DisplayLesson } from '../lessonData';
 	import { grammarHref } from '../route';
@@ -143,9 +143,11 @@
 
 <div class="review" class:page-body={!embedded} class:embedded>
 	{#if !embedded}
-		<p class="back"><a href={grammarHref({ view: 'browse' })}>{t('grammar.review.back')}</a></p>
+		<!-- The screen head (#369): back to Grammar and the title. Inside a study session the round keeps its plain h1. -->
+		<PageHead title={t('grammar.review.title')} back={grammarHref({ view: 'browse' })} backLabel={t('grammar.review.back')} />
+	{:else}
+		<h1>{t('grammar.review.title')}</h1>
 	{/if}
-	<h1>{t('grammar.review.title')}</h1>
 
 	{#if workspace === null}
 		<p>{t('grammar.chooseWorkspace')}</p>
@@ -211,17 +213,6 @@
 
 <style>
 	/* No second page container: .page-body owns the column (#106). */
-	.back a {
-		display: inline-flex;
-		align-items: center;
-		min-height: var(--hit);
-	}
-
-	.back a:focus-visible {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
-	}
-
 	/* In a study session: the session's column (v0.11.0 CardGrammar board). */
 	.embedded {
 		box-sizing: border-box;

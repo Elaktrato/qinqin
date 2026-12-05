@@ -108,7 +108,8 @@
 	{#if canAdd}
 		<form class="add" onsubmit={add}>
 			<label class="file">
-				<span>{t('packs.scoped.file')}</span>
+				<span class="file-label">{t('packs.scoped.file')}</span>
+				{#if file}<span class="file-name">{file.name}</span>{/if}
 				<input
 					bind:this={fileInput}
 					type="file"
@@ -150,19 +151,37 @@
 		gap: var(--space-3);
 		max-width: 30rem;
 	}
+	/* A file picker as a row (#369): the native input stays, visually hidden inside its label, so the row is the
+	   target and the input keeps its name; focus shows on the row. */
 	.file {
+		position: relative;
 		display: grid;
-		gap: var(--space-1);
-		min-width: 0;
+		gap: calc(var(--space-1) / 2);
+		min-height: var(--row-min);
+		align-content: center;
+		padding-block: var(--space-2);
+		border-bottom: 1px solid var(--hair);
+		cursor: pointer;
 	}
-	.file span {
-		font-size: var(--font-size-label);
-		font-weight: var(--weight-strong);
-		color: var(--readable-muted);
+	.file:focus-within {
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
 	}
 	.file input {
-		max-width: 100%;
-		min-height: 44px;
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		width: 100%;
+		cursor: pointer;
+	}
+	.file-label {
+		font-weight: var(--weight-strong);
+		color: var(--reading-accent);
+	}
+	.file-name {
+		font-size: var(--font-size-xs);
+		color: var(--readable-muted);
+		overflow-wrap: anywhere;
 	}
 	.hint {
 		margin: 0;

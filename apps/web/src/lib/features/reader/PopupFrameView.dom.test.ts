@@ -65,8 +65,8 @@ describe('PopupFrameView (#102)', () => {
 		expect(style).not.toMatch(/currentColor \d+%/);
 	});
 
-	it('marks nested popups by depth with an --accent start line (a shape), not by colours', () => {
-		expect(style).toMatch(/\.popup:not\(\.depth-1\)\s*\{[^}]*border-inline-start:\s*3px solid var\(--accent\)/);
+	it('marks nested popups by depth with an --accent start line (an inset, a shape), not by colours', () => {
+		expect(style).toMatch(/\.popup:not\(\.depth-1\)\s*\{[^}]*box-shadow:\s*inset 2px 0 0 var\(--accent\), var\(--shadow-float\)/);
 		expect(style).not.toMatch(/--warn/);
 	});
 

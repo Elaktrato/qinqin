@@ -51,12 +51,14 @@
 	const spoken = $derived(name ?? (badge ? `${label}, ${badgeLabel ?? badge}` : undefined));
 </script>
 
+<!-- The label comes first in the DOM and the icon is moved above it (order): the visible text reads "label, badge",
+     as the accessible name does (WCAG 2.5.3, #369). -->
 {#snippet inner()}
+	<span class="label">{label}</span>
 	<span class="art">
 		<Icon name={icon} size={size === 'small' ? 24 : 40} />
 		{#if badge}<span class="badge" aria-hidden="true">{badge}</span>{/if}
 	</span>
-	<span class="label">{label}</span>
 {/snippet}
 
 {#if href !== undefined}
@@ -105,6 +107,7 @@
 		text-underline-offset: 0.2em;
 	}
 	.art {
+		order: -1;
 		position: relative;
 		display: grid;
 		place-items: center;

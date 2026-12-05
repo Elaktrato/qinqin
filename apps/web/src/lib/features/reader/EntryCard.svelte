@@ -155,11 +155,12 @@
 			{#if forms.length > 0}<span class="forms" lang={textLang}>{joinForms(forms, lang)}</span>{/if}
 		</span>
 		{#if known.mastery}
+			<!-- A character's ring opens its stats (#399, as the character map's cells do); a word's opens its entry. -->
 			<MasteryRing
 				value={known.mastery.value}
 				stage={known.mastery.stage}
-				href={`/entry/${Number(result.entryId)}`}
-				label={t('reader.entry.mastery', {
+				href={Array.from(result.term).length === 1 ? `/entry/${Number(result.entryId)}/stats` : `/entry/${Number(result.entryId)}`}
+				label={t(Array.from(result.term).length === 1 ? 'reader.entry.masteryStats' : 'reader.entry.mastery', {
 					term: result.term,
 					percent: known.mastery.value,
 					stage: stageLabel(known.mastery.stage)

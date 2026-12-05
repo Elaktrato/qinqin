@@ -78,7 +78,7 @@
 	import { addCard, deleteCards } from '#lib/features/flashcards/commands/cards.ts';
 	import { saveBookSentence } from '#lib/features/reader/savedSentences.ts';
 	import TranslationEditor from './TranslationEditor.svelte';
-	import { Button } from '#lib/ui/index.ts';
+	import { Button, StateNote } from '#lib/ui/index.ts';
 	import { removeOwnSentence } from './removeSentence';
 	import type { Sentence } from '#lib/api/types.ts';
 	import { loadProviderNames } from '#lib/features/journal/providerNames.ts';
@@ -538,14 +538,10 @@
 	{#if loading}
 		<p class="hint" aria-live="polite">{t('entry.page.loading')}</p>
 	{:else if notFound}
-		<section class="not-found">
-			<svelte:element this={headingLevel === 1 ? 'h1' : 'h2'}>{t('entry.page.notFound')}</svelte:element>
-			<p>{t('entry.page.notFoundText')}</p>
-			<p><a href={backHref}>{t('entry.page.backToSearch')}</a></p>
-		</section>
+		<StateNote kind="not-found" level={headingLevel === 1 ? 1 : 2} title={t('entry.page.notFound')} text={t('entry.page.notFoundText')}
+			action={{ label: t('entry.page.backToSearch'), href: backHref }} />
 	{:else if error}
-		<p class="error" role="alert">{error}</p>
-		<button type="button" class="retry" onclick={retry}>{t('common.action.retry')}</button>
+		<StateNote kind="error" level={headingLevel === 1 ? 1 : 2} text={error} action={{ label: t('common.action.retry'), onclick: retry }} />
 	{:else if entry}
 		<header class="head">
 			{#if ring}
@@ -648,7 +644,7 @@
 					/>{/key}
 				{#if related.length > 0}
 					<section class="section related" aria-labelledby="related-heading">
-						<h2 id="related-heading">{t('entry.page.related')}</h2>
+						<SectionHeading id="related-heading" text={t('entry.page.related')} />
 						<p class="related-row">
 							{#each related as word, i (word)}
 								{#if i > 0}<span class="sep" aria-hidden="true">·</span>{/if}
@@ -661,7 +657,7 @@
 			<aside class="side">
 				{#if entry.characters && entry.characters.length > 0}
 					<section class="section chars-of-word" aria-labelledby="chars-of-word-heading">
-						<h2 id="chars-of-word-heading">{t('entry.page.characters')}</h2>
+						<SectionHeading id="chars-of-word-heading" text={t('entry.page.characters')} />
 						<ul class="char-list">
 							{#each entry.characters as c (c.id)}
 								<li>
@@ -680,7 +676,7 @@
 				{/if}
 				{#if confusions.length > 0}
 					<section class="section" aria-labelledby="confused-heading">
-						<h2 id="confused-heading">{t('entry.page.confusedWith')}</h2>
+						<SectionHeading id="confused-heading" text={t('entry.page.confusedWith')} />
 						<ul class="plain-list confused">
 							{#each confusions as c (c.char)}
 								<li>
@@ -725,7 +721,7 @@
 				{/if}
 				{#if profileOf(entry.language).strokes && strokeChar !== null}
 					<section class="section" aria-labelledby="stroke-heading">
-						<h2 id="stroke-heading">{t('entry.page.strokeOrder')}</h2>
+						<SectionHeading id="stroke-heading" text={t('entry.page.strokeOrder')} />
 						{#if entry.kind === 'word' && entry.characters && entry.characters.length > 1}
 							<p class="pick">
 								{#each entry.characters as c (c.id)}
@@ -759,7 +755,7 @@
 				{/if}
 				{#if entry.radicalId !== null}
 					<section class="section" aria-labelledby="radical-heading">
-						<h2 id="radical-heading">{t('entry.page.radical')}</h2>
+						<SectionHeading id="radical-heading" text={t('entry.page.radical')} />
 						<p>
 							<a href={`/entry/${entry.radicalId}`}>{radicalWritten || t('entry.page.radicalFallback', { number: `#${entry.radicalId}` })}</a>
 							{#if lookupLinks.withRadical}· <a href={lookupLinks.withRadical}>{t('entry.page.withRadical')}</a>{/if}
@@ -768,7 +764,7 @@
 				{/if}
 				{#if chars.length > 0}
 					<section class="section" aria-labelledby="chars-heading">
-						<h2 id="chars-heading">{t('entry.page.underRadical')}</h2>
+						<SectionHeading id="chars-heading" text={t('entry.page.underRadical')} />
 						{#if lookupLinks.browse}<p class="browse"><a href={lookupLinks.browse}>{t('entry.page.browseStrokes')}</a></p>{/if}
 						<ul class="plain-list">
 							{#each chars as char (char.id)}
@@ -790,30 +786,6 @@
 	.hint {
 		margin-top: 1.5rem;
 		color: var(--readable-muted);
-	}
-
-	.error {
-		margin-top: 1.5rem;
-		color: var(--readable-bad);
-		font-weight: 600;
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
-	}
-
-	.retry {
-		margin-top: 0.75rem;
-		font: inherit;
-		padding: 0.45rem 0.85rem;
-		border: 1px solid var(--hair);
-		border-radius: var(--radius);
-		background: transparent;
-		color: inherit;
-		cursor: pointer;
-	}
-
-	.not-found h1,
-	.not-found h2 {
-		margin-bottom: 0.5rem;
 	}
 
 	.head {
@@ -940,13 +912,6 @@
 			box-shadow: inset 1px 0 0 var(--hair);
 			padding-inline-start: var(--space-4);
 		}
-	}
-
-	.section h2 {
-		margin: 0 0 var(--space-2);
-		font-size: var(--font-size-label);
-		font-weight: var(--weight-medium);
-		color: var(--readable-muted);
 	}
 
 	.plain-list,

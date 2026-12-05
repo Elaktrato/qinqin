@@ -652,6 +652,8 @@
     "study.sched.noWorkspace",
     "packs.scoped.keep",
     "notes.keep",
-    "notes.editShort"
+    "notes.editShort",
+    "settings.account.sessions.revokeNamed",
+    "settings.workspaces.deleteOf"
   ]
 }

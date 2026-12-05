@@ -140,6 +140,48 @@
 	{:else if chars.length === 0}
 		<p class="hint" role="status">{dictionaryHint(languageLabel(lang), app.auth.user?.admin === true)}</p>
 	{:else}
+		<!-- SearchParts board (#369): the picked parts and the count on one underlined line, the matching characters
+		     under it, then the ways to pick: type a part, the radicals, the parts by strokes, the stroke count. -->
+		<p class="intro">{t('search.parts.intro')}</p>
+		<div class="picked">
+			{#if !isEmpty(sel)}
+				<div class="chips selected" role="group" aria-label={t('search.parts.selected')}>
+					{#each selectionChips(sel) as chip (chip.key)}
+						<Button
+							variant="plain"
+							class="chip"
+							lang={glyphLang}
+							aria-label={t('search.parts.remove', { name: chip.name })}
+							onclick={() => go(chip.next)}
+						>
+							{chip.label} <span aria-hidden="true">×</span>
+						</Button>
+					{/each}
+				</div>
+			{/if}
+			<p class="status" role="status" aria-live="polite">{statusLine(sel, result.total)}</p>
+		</div>
+		{#if result.total > 0}
+			<ul class="results" aria-label={t('search.parts.matching')} lang={glyphLang}>
+				{#each result.groups as group (group.s)}
+					{#if group.cells.length > 0}
+						<li class="result-group">
+							<h3 class="result-label">{strokesLabel(group.s)}</h3>
+							<ul class="cells">
+								{#each group.cells as cell (cell.i)}
+									<li class="cell">
+										<StageMark glyph={cell.c} stage={stages.get(cell.c) ?? 'none'} lang={studyLang(lang ?? undefined)} href={`/entry/${cell.i}`} size={22} />
+									</li>
+								{/each}
+							</ul>
+						</li>
+					{/if}
+				{/each}
+			</ul>
+			{#if result.total > result.results.length}
+				<Button variant="plain" onclick={() => (showAllResults = true)}>{t('search.parts.showAllResults', { count: result.total })}</Button>
+			{/if}
+		{/if}
 		<form class="typed" onsubmit={submitTyped}>
 			<div class="typed-field">
 				<Field
@@ -149,8 +191,8 @@
 					maxlength={4}
 				/>
 			</div>
-			<Button type="submit" variant="primary">{t('search.parts.add')}</Button>
-			<Button disabled={isEmpty(sel)} onclick={() => go({ p: [] })}>{t('search.parts.clear')}</Button>
+			<Button type="submit">{t('search.parts.add')}</Button>
+			<Button variant="plain" tone="muted" disabled={isEmpty(sel)} onclick={() => go({ p: [] })}>{t('search.parts.clear')}</Button>
 		</form>
 
 		{#if typedChoices.length > 0}
@@ -166,22 +208,6 @@
 						}}
 					>
 						{option.name}
-					</Button>
-				{/each}
-			</div>
-		{/if}
-
-		{#if !isEmpty(sel)}
-			<div class="chips selected" role="group" aria-label={t('search.parts.selected')}>
-				{#each selectionChips(sel) as chip (chip.key)}
-					<Button
-						variant="plain"
-						class="chip"
-						lang={glyphLang}
-						aria-label={t('search.parts.remove', { name: chip.name })}
-						onclick={() => go(chip.next)}
-					>
-						{chip.label} <span aria-hidden="true">×</span>
 					</Button>
 				{/each}
 			</div>
@@ -235,6 +261,7 @@
 						</div>
 					{/each}
 				</div>
+				<p class="note">{t('search.parts.greyed')}</p>
 				<Button variant="plain" onclick={() => (showAllParts = !showAllParts)}>
 					{showAllParts ? t('search.parts.showCommon') : t('search.parts.showAll')}
 				</Button>
@@ -253,81 +280,90 @@
 			</Section>
 		{/if}
 
-		<p class="status" role="status" aria-live="polite">{statusLine(sel, result.total)}</p>
-
-		{#if result.total > 0}
-			<ul class="results" aria-label={t('search.parts.matching')} lang={glyphLang}>
-				{#each result.groups as group (group.s)}
-					{#if group.cells.length > 0}
-						<li class="result-group">
-							<h3 class="result-label">{strokesLabel(group.s)}</h3>
-							<ul class="cells">
-								{#each group.cells as cell (cell.i)}
-									<li class="cell">
-										<StageMark glyph={cell.c} stage={stages.get(cell.c) ?? 'none'} lang={studyLang(lang ?? undefined)} href={`/entry/${cell.i}`} size={22} />
-									</li>
-								{/each}
-							</ul>
-						</li>
-					{/if}
-				{/each}
-			</ul>
-			{#if result.total > result.results.length}
-				<Button variant="plain" onclick={() => (showAllResults = true)}>{t('search.parts.showAllResults', { count: result.total })}</Button>
-			{/if}
-		{/if}
 	{/if}
 </div>
 
 <style>
+	.intro {
+		margin: 0;
+		color: var(--readable-muted);
+	}
+
+	/* The picked parts and the count: one line with an underline (the board's field line). */
+	.picked {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2);
+		min-height: var(--control-secondary);
+		margin-top: var(--space-2);
+		border-bottom: var(--outline-width) solid var(--line);
+	}
+
+	.picked .status {
+		margin: 0 0 0 auto;
+		font-size: var(--font-size-s);
+		color: var(--readable-muted);
+	}
+
 	.typed {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-2);
 		align-items: end;
 		max-width: 32rem;
+		margin-top: var(--space-4);
 	}
 
 	.typed-field {
 		flex: 1 1 10rem;
 	}
 
-	.selected {
-		margin-top: 0.75rem;
-	}
-
 	.group-label {
-		margin: 0.5rem 0 0.25rem;
-		font-size: 0.8rem;
-		font-weight: 600;
+		margin: var(--space-2) 0 var(--space-1);
+		font-size: var(--font-size-label);
+		font-weight: var(--weight-strong);
 		color: var(--readable-muted);
 	}
 
-	.tiles,
+	.tiles {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(var(--hit), 1fr));
+		gap: var(--space-1);
+	}
+
 	.chips {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.3rem;
+		gap: var(--space-1);
 	}
 
+	/* A part or radical: the glyph on no box; chosen = the accent fill; greyed = would match nothing. */
 	:global(.tile) {
-		min-width: 2.75rem;
-		min-height: 2.75rem;
-		padding: 0.2rem 0.35rem;
-		font: inherit;
-		font-size: 1.2rem;
+		min-width: var(--hit);
+		min-height: var(--control-secondary);
+		padding: 0;
+		font-size: var(--font-size-l);
 		line-height: 1;
-		border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
-		border-radius: 0.3rem;
+		border: 0;
+		border-radius: var(--radius);
 		background: transparent;
-		color: inherit;
-		cursor: pointer;
+		color: var(--text);
 	}
 
 	:global(.tile) .forms {
-		margin-left: 0.15rem;
-		font-size: 0.8rem;
+		margin-inline-start: 2px;
+		font-size: var(--font-size-xs);
 		color: var(--readable-muted);
+	}
+
+	/* A picked part: an outline tag in the accent with its ×. */
+	:global(.chip) {
+		min-height: var(--hit);
+		padding: 0 var(--space-3);
+		border: var(--outline-width) solid var(--reading-accent);
+		border-radius: 999px;
+		color: var(--reading-accent);
 	}
 
 	:global(.tile[aria-pressed='true']),
@@ -338,14 +374,9 @@
 	}
 
 	:global(.tile[aria-disabled='true']) {
-		opacity: 0.3;
+		color: var(--readable-muted);
+		opacity: 0.45;
 		cursor: default;
-	}
-
-
-	.status {
-		margin-top: 1.25rem;
-		font-weight: 600;
 	}
 
 	.results,
@@ -355,16 +386,22 @@
 		padding: 0;
 	}
 
+	.results {
+		padding-bottom: var(--space-3);
+		border-bottom: 1px solid var(--line);
+	}
+
 	.result-label {
-		margin: 0.75rem 0 0.25rem;
-		font-size: 0.85rem;
+		margin: var(--space-3) 0 var(--space-1);
+		font-size: var(--font-size-label);
+		font-weight: var(--weight-strong);
 		color: var(--readable-muted);
 	}
 
 	.cells {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
-		gap: 0.25rem;
+		grid-template-columns: repeat(auto-fill, minmax(var(--hit), 1fr));
+		gap: var(--space-1);
 	}
 
 	.cell {
@@ -372,15 +409,16 @@
 		justify-content: center;
 	}
 
-
 	.hint,
 	.note {
+		margin: var(--space-2) 0 0;
+		font-size: var(--font-size-xs);
 		color: var(--readable-muted);
 	}
 
 	.error {
 		color: var(--readable-bad);
-		font-weight: 600;
+		font-weight: var(--weight-strong);
 		padding-inline-start: var(--space-2);
 		border-inline-start: 3px solid var(--bad);
 	}

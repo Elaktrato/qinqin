@@ -13,6 +13,7 @@
 	import { tagTitle } from './richView';
 	import RichGloss from './RichGloss.svelte';
 	import RichInfo from './RichInfo.svelte';
+	import SectionHeading from '#lib/ui/SectionHeading.svelte';
 	const session = useSession();
 	let {
 		senses,
@@ -68,7 +69,7 @@
 		{#each groups as group (group.dictionaryId)}
 			{@const scopeKey = scopeLabelKey(group.units[0]?.of.scope)}
 			<article class="dictionary" aria-labelledby={`meanings-${group.dictionaryId}`}>
-				<h2 id={`meanings-${group.dictionaryId}`} tabindex="-1">{t('entry.page.meaningsFrom', { dictionary: group.dictionaryName })}</h2>
+				<SectionHeading id={`meanings-${group.dictionaryId}`} focusable text={t('entry.page.meaningsFrom', { dictionary: group.dictionaryName })} />
 				{#if scopeKey}<p class="scope"><Tag>{t(scopeKey)}</Tag></p>{/if}
 				<ol class="glosses">
 					{#each group.units as unit, u (u)}
@@ -129,17 +130,6 @@
 		gap: var(--space-4);
 	}
 
-	.dictionary h2 {
-		margin: 0 0 var(--space-2);
-		font-size: var(--font-size-label);
-		font-weight: var(--weight-medium);
-		color: var(--readable-muted);
-	}
-
-	.dictionary h2:focus-visible {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
-	}
 
 	.glosses {
 		margin: 0;

@@ -62,9 +62,9 @@ describe('email change link page', () => {
 		expect((await screen.findByRole('alert')).textContent).toContain('This link is not valid any more.');
 	});
 
-	it('without a token asks for the link from the mail', async () => {
+	it('without a token asks for the link from the mail (the not-found state, #369)', async () => {
 		render(Page, { context: ctx.context });
-		expect((await screen.findByRole('alert')).textContent).toMatch(/link from the email/);
+		expect(await screen.findByText(/link from the email/)).toBeTruthy();
 		expect(screen.queryByRole('button', { name: 'Agree' })).toBeNull();
 	});
 });

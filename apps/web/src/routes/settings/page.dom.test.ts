@@ -101,7 +101,7 @@ describe('Settings → Workspaces (#366 WorkspaceManage, #398)', () => {
 		expect((within(list).getByRole('button', { name: 'Move Chinese up' }) as HTMLButtonElement).disabled).toBe(true);
 		expect(primaryActions(document.body)).toHaveLength(1);
 		expect(screen.getByRole('button', { name: 'Create workspace' }).className).toContain('primary');
-		expect(screen.getByRole('button', { name: 'Delete Chinese workspace' })).toBeTruthy();
+		expect(screen.getByRole('button', { name: 'Delete workspace' })).toBeTruthy();
 	});
 
 	it('a move saves the order (the switcher follows it)', async () => {

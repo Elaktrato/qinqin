@@ -155,12 +155,12 @@ describe('Settings → Account: signed in on', () => {
 		const rows = within(devices).getAllByRole('listitem');
 		expect(within(rows[0]).getByText('This device')).toBeTruthy();
 		expect(within(rows[0]).queryByRole('button')).toBeNull();
-		expect(within(rows[1]).getByRole('button', { name: 'Revoke Safari on iOS' })).toBeTruthy();
+		expect(within(rows[1]).getByRole('button', { name: 'Sign out Safari on iOS' })).toBeTruthy();
 	});
 
 	it('signing one device out removes it', async () => {
 		render(AccountSettings, { context: ctx.context });
-		await fireEvent.click(await screen.findByRole('button', { name: 'Revoke Safari on iOS' }));
+		await fireEvent.click(await screen.findByRole('button', { name: 'Sign out Safari on iOS' }));
 		await waitFor(() => expect(screen.queryByText('Safari on iOS')).toBeNull());
 		const del = vi.mocked(api).mock.calls.find(([u, o]) => u === '/api/account/sessions/3' && (o as { method?: string })?.method === 'DELETE');
 		expect(del).toBeTruthy();

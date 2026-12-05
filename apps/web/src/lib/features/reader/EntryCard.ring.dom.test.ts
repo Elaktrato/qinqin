@@ -49,10 +49,10 @@ afterEach(() => {
 	listeners.length = 0;
 });
 
-function mount() {
+function mount(r: LookupResult = result) {
 	return render(EntryCard, {
 		props: {
-			result,
+			result: r,
 			lang: 'zh',
 			textLang: 'zh-Hans',
 			study: { workspaceId: 3, paragraph: null, hold: () => {} }
@@ -75,6 +75,13 @@ describe('the popup ring (#362)', () => {
 		const ring = await screen.findByRole('link', { name: '你好: mastery 0 percent, New. Open the entry' });
 		expect(ring.getAttribute('href')).toBe('/entry/5');
 		expect(within(screen.getByRole('list', { name: 'Tags' })).getByText('In 2 decks')).toBeTruthy();
+	});
+
+	it("a single character's ring opens its stats page (#399, as the character map's cells do)", async () => {
+		history = { cards: [card], reviews: [], decks: [] };
+		mount({ ...result, term: '好', matched: '好', end: 1 } as unknown as LookupResult);
+		const ring = await screen.findByRole('link', { name: '好: mastery 0 percent, New. Open its stats' });
+		expect(ring.getAttribute('href')).toBe('/entry/5/stats');
 	});
 
 	it('appears when the study data changes (the Deck action added the card)', async () => {

@@ -229,6 +229,23 @@
 		font-size: var(--font-size-l);
 		font-weight: var(--weight-heavy);
 	}
+	/* Desktop (#369): the three numbers side by side, each over its label, instead of a label at one edge of the
+	   column and its number at the other. */
+	@media (min-width: 720px) {
+		dl {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--space-4);
+		}
+		dl div {
+			flex-direction: column-reverse;
+			justify-content: flex-end;
+			align-items: flex-start;
+			gap: 0;
+		}
+		dd {
+			font-size: var(--font-size-xl);
+		}
+	}
 	.meta,
 	.quiet {
 		font-size: var(--font-size-xs);

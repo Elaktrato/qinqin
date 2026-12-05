@@ -1,5 +1,19 @@
 # Review record: German interface catalogue (de, #144)
 
+## The last pass: theme editor, scheduling page, signed-in devices (2026-12-05, #369)
+
+Three new keys (`settings.themeEditor.defaultAccentChoice`, `study.sched.backToSettings`,
+`settings.account.sessions.signOutNamed`), read by two native-German teacher agents (R1, R2, `claude -p --effort high`,
+no tools) with their screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `study.sched.backToSettings` „Zurück zu den Planungseinstellungen“ (the compound, shorter, keeps „Planung“).
+- `defaultAccentChoice`: R1 proposed „Standardakzent“, R2 kept „Standard-Akzentfarbe“ (matches the heading
+  „Akzentfarben“ and cannot be read as a pronunciation accent in a language app): kept (R2).
+- `signOutNamed`: R1 proposed „Abmelden: {device}“, R2 kept „{device} abmelden“ (the natural phrasing; the name still
+  contains the visible „Abmelden“, matched without case): kept (R2).
+- Seven retired keys (`settings.themeEditor.defaultAccent`, `settings.themeEditor.keep`, `study.sched.back`,
+  `study.sched.noWorkspace`, `packs.scoped.keep`, `notes.keep`, `notes.editShort`) and two more
+  (`settings.account.sessions.revokeNamed`, `settings.workspaces.deleteOf`) deleted from every catalogue.
+
 ## Server admin, part 2: the sections, Packs, Languages, AI, Moderation (2026-12-05, #367)
 
 Sixty-one new or changed keys of the restyled admin sections (the confirm sheets' titles and texts

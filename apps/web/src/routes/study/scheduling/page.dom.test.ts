@@ -64,9 +64,9 @@ afterEach(() => {
 });
 
 describe('study scheduling, the way back', () => {
-	it('links back to the advanced settings, where its link lives', async () => {
+	it('links back to Settings → Scheduling, where its row lives (#366, #369)', async () => {
 		render(Page, { context: ctx.context });
-		expect((await screen.findByRole('link', { name: 'Back to advanced settings' })).getAttribute('href')).toBe('/study/advanced');
+		expect((await screen.findByRole('link', { name: 'Back to the scheduling settings' })).getAttribute('href')).toBe('/settings?tab=scheduling');
 	});
 });
 

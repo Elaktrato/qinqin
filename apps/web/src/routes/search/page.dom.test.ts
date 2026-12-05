@@ -275,7 +275,7 @@ describe('search page', () => {
 		searchMock.mockResolvedValue([hit(1, 'a'), hit(2, 'b'), hit(3, 'c')]);
 		setUrl('/search?q=x');
 		render(Page, { context: ctx.context });
-		const rows = await screen.findAllByRole('link', { name: /^[abc]$/ });
+		const rows = await screen.findAllByRole('link', { name: /^[abc]\b/ });
 		expect(rows.map((r) => r.getAttribute('tabindex'))).toEqual(['0', '-1', '-1']);
 		rows[0].focus();
 		await fireEvent.keyDown(rows[0], { key: 'ArrowDown' });

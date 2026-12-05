@@ -92,11 +92,12 @@ afterEach(() => {
 });
 
 describe('radical and part lookup page', () => {
-	it('has one primary Add and a Field for the typed part', async () => {
+	it('has no primary (the board draws none: picking is the action), a secondary Add and a Field for the typed part (#369)', async () => {
 		render(Page, { context: ctx.context });
 		await screen.findByLabelText('Type a radical or part');
-		expect(primaryActions(document.body)).toHaveLength(1);
-		expect(screen.getByRole('button', { name: 'Add' }).className).toContain('primary');
+		expect(primaryActions(document.body)).toHaveLength(0);
+		expect(screen.getByRole('button', { name: 'Add' }).className).toContain('secondary');
+		expect(screen.getByText('Pick the parts you can see. Results narrow as you go.')).toBeTruthy();
 		expect(screen.getByLabelText('Type a radical or part').closest('.field')).toBeTruthy();
 	});
 

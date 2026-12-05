@@ -20,7 +20,7 @@
 	import { CARD_KINDS, GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 	import { normalizeTag } from '#lib/studycore/tags.ts';
 	import { keyedData } from '#lib/sync/keyed.ts';
-	import { Button, Dialog, Field, Select, Sheet } from '#lib/ui/index.ts';
+	import { Button, Dialog, Field, PageHead, Select, Sheet } from '#lib/ui/index.ts';
 	import { bulkCards, bulkRestore, type BulkChange } from '../commands/bulk';
 	import { catchUpLeeches } from '../commands/leeches';
 	import { LEECHES_QUERY } from '../session/leechStep';
@@ -517,8 +517,8 @@
 </script>
 
 <div class="browser">
-	<p class="back"><a href={flashcardsHref({ view: 'list' })}>{t('flashcards.deck.back')}</a></p>
-	<h1>{t('flashcards.browse.title')}</h1>
+	<!-- The screen head (#369): the back chevron to Decks and the title, as every Study page. -->
+	<PageHead title={t('flashcards.browse.title')} back={flashcardsHref({ view: 'list' })} backLabel={t('flashcards.deck.back')} />
 
 	{#if store.status === 'loading'}
 		<p role="status">{t('flashcards.browse.loading')}</p>
@@ -775,10 +775,6 @@
 <style>
 	.browser {
 		min-width: 0;
-	}
-
-	.back {
-		margin: 0;
 	}
 
 	.toolbar,

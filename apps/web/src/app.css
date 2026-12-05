@@ -137,6 +137,13 @@ body {
 	overflow-wrap: break-word;
 }
 
+/* A link that brings no style of its own (#369): the readable accent, underlined — never the browser's blue and
+   purple, which fail the contrast check on the dark themes. Zero specificity, so every component's own link style
+   wins. */
+:where(a:link, a:visited) {
+	color: var(--reading-accent);
+}
+
 /* The element SvelteKit mounts into (app.html): no box of its own. A class rule, not an inline style attribute, which
    the content security policy refuses (#326). */
 #qq-root {

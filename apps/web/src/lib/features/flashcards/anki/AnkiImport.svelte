@@ -135,6 +135,7 @@
 {:else}
 	<label class="file">
 		<span class="file-label">{t('flashcards.anki.file')}</span>
+		{#if file}<span class="file-name">{file.name}</span>{/if}
 		<input type="file" accept=".apkg,.colpkg,.csv,.tsv,.txt" disabled={busy !== ''} onchange={pick} />
 	</label>
 	{#if busy === 'reading'}<p role="status">{t('flashcards.anki.reading')}</p>{/if}
@@ -209,19 +210,37 @@
 	p {
 		margin: var(--space-2) 0;
 	}
+	/* A file picker as a row (#369): the native input stays, visually hidden inside its label, so the row is the
+	   target and the input keeps its name; focus shows on the row. */
 	.file {
+		position: relative;
 		display: grid;
-		gap: var(--space-2);
-		min-height: var(--hit);
-		margin-block: var(--space-3);
+		gap: calc(var(--space-1) / 2);
+		min-height: var(--row-min);
+		align-content: center;
 		padding-block: var(--space-2);
 		border-bottom: 1px solid var(--hair);
+		cursor: pointer;
+	}
+	.file:focus-within {
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
+	}
+	.file input {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		width: 100%;
+		cursor: pointer;
 	}
 	.file-label {
 		font-weight: var(--weight-strong);
+		color: var(--reading-accent);
 	}
-	.file input {
-		max-width: 100%;
+	.file-name {
+		font-size: var(--font-size-xs);
+		color: var(--readable-muted);
+		overflow-wrap: anywhere;
 	}
 	.mapping {
 		display: grid;

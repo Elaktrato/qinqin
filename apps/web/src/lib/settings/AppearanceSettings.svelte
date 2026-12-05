@@ -592,23 +592,28 @@
 		background: var(--accent);
 		color: var(--on-accent);
 	}
-	/* The grade preview is coloured text with a 2px underline, not a box (§9, #106). */
+	/* The grade preview is coloured text with a 2px underline, not a box (§9, #106); the text in the grade's readable
+	   colour (4.5:1 on the page, #369), the underline in the grade colour itself. */
 	.grade {
 		text-decoration: underline;
 		text-decoration-thickness: 2px;
 		text-underline-offset: 0.25em;
 	}
 	.grade.again {
-		color: var(--grade-again);
+		color: var(--readable-grade-again);
+		text-decoration-color: var(--grade-again);
 	}
 	.grade.hard {
-		color: var(--grade-hard);
+		color: var(--readable-grade-hard);
+		text-decoration-color: var(--grade-hard);
 	}
 	.grade.good {
-		color: var(--grade-good);
+		color: var(--readable-grade-good);
+		text-decoration-color: var(--grade-good);
 	}
 	.grade.easy {
-		color: var(--grade-easy);
+		color: var(--readable-grade-easy);
+		text-decoration-color: var(--grade-easy);
 	}
 
 	.error {
