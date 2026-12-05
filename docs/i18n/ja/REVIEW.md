@@ -1163,3 +1163,26 @@ strings.** Applied:
   `search.tabs.notes` 「マイノート」 (メモ is also one of its sources and the note tag).
 - Not applied: R2's 「#デッキに収録」 for `search.tags.inDecks` — kept 「#個のデッキに収録」 as `entry.chips.inDecks` has it.
 - The rest OK from both.
+
+## Progress: the place, the overview, the character map and the forecast (2026-12-05, #363)
+
+Sixty-four keys (the view tabs and the place `stats.tabs.forecast`, `stats.tabsLabel`, `stats.backToProgress`,
+`stats.week.title`; the overview `stats.overview.*`; the map's head, groups and Change sheet `stats.map.head`,
+`stats.map.change`, `stats.map.groupDown`, `stats.map.showAll`, `stats.map.showFewer`, `stats.map.noneTitle`,
+`stats.map.sheet.*`; the forecast's numbers, key, areas, what-if and exam row `stats.forecast.*`;
+`widgets.forecast.open`), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools)
+with the screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+
+- Both: the plural form kept for `stats.overview.streakDays` and `stats.map.sheet.count` (other only);
+  `stats.overview.activityFailed` with アクティビティ (the glossary term); `stats.map.head` 「定着以上」 (the same number as
+  the donut, which includes 習得); `stats.forecast.numbersLabel` 「今後の復習数」; `stats.forecast.perDay` 「1日{n}回」;
+  `stats.forecast.newPerDay` 「1日の新規カード数」; the what-if sentences 「新規カードを1日{perDay}枚にすると…に落ち着く」
+  (R1's 「見込みです」 taken); `stats.forecast.whatIf.note` 「数を選んで試せます。1日の上限の設定は変わりません。」;
+  `stats.forecast.plan.behind` 「…にすれば間に合います」.
+- `stats.overview.summary`: both against 「文字と数字」 (reads as alphanumeric); R2's 「文字の内訳と主な数値」.
+- `stats.forecast.whatIf.waiting`: both split it into two sentences; R2's 「未学習の新規カードが#枚あります。」.
+- R1 only, taken: `stats.tabsLabel` 「進捗の表示切り替え」, `stats.overview.weekNone` 「今週はまだ学習していません。」,
+  `stats.map.showFewer` 「折りたたむ」.
+- R2 only, taken: `stats.forecast.offTitle` 「単語カードはオフです」.
+- Not applied: R2's suggestion to replace the " · " separator with ・ (it is a visual separator here, as elsewhere).
+- The rest OK from both.

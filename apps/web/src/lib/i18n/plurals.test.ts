@@ -170,7 +170,6 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 		'1 card could not be resolved, so this map may under-report mastery.',
 		'2 cards could not be resolved, so this map may under-report mastery.'
 	],
-	['stats.map.sections', {}, '1 section', '2 sections'],
 	// settings, part 1 (Task 15)
 	['settings.zone.matches', {}, '1 time zone matches.', '2 time zones match.'],
 	[

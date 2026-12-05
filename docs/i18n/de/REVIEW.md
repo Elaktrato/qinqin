@@ -1163,3 +1163,22 @@ strings.** Applied:
 - Not applied: R1's „Lernstand“ for „Gedächtnis“ (optional). Both checked „Deck“ and „sie“ (Eselsbrücke) against the
   other strings: consistent.
 - The rest OK from both.
+
+## Progress: the place, the overview, the character map and the forecast (2026-12-05, #363)
+
+Sixty-four keys (the view tabs and the place `stats.tabs.forecast`, `stats.tabsLabel`, `stats.backToProgress`,
+`stats.week.title`; the overview `stats.overview.*`; the map's head, groups and Change sheet `stats.map.head`,
+`stats.map.change`, `stats.map.groupDown`, `stats.map.showAll`, `stats.map.showFewer`, `stats.map.noneTitle`,
+`stats.map.sheet.*`; the forecast's numbers, key, areas, what-if and exam row `stats.forecast.*`;
+`widgets.forecast.open`), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with
+the screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+
+- Both: „Lernkarten“ (the glossary term) for the flashcards area and `stats.forecast.offTitle`; the donut's link
+  „… Zeichenübersicht öffnen“ („Zur Übersicht“ clashed with the Overview tab); `stats.forecast.busiest` „Spitzentag“
+  („Meiste“ has no noun); `stats.forecast.whatIf.waiting` as a du-sentence („In # Tagen hast du alle begonnen“);
+  `stats.map.sheet.outsideOff` with a capital after the colon (R1's wording); `stats.forecast.plan.onTrackJust`
+  „gerade noch rechtzeitig“.
+- R1 only, taken: `stats.map.showAll` / `showFewer` with „anzeigen“; `stats.map.sheet.label` „Zeichenübersicht“.
+- R2 only, taken: „Auf Kurs“ for `stats.forecast.plan.onTrack` and `onTrackJust` („Im Plan“ collides with Lernplan).
+- `stats.map.head` „{set} · {down} von {total} sicher“: both OK („sicher“ covers Gefestigt and Gemeistert).
+- The rest OK from both.
