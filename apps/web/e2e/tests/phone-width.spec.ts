@@ -313,10 +313,10 @@ test('a dictation card, its marked answer and its settings fit a 360 px phone (#
 		await expect(page.getByTestId('dictation-marks')).toBeVisible();
 		await expectNoSidewaysScroll(page, '/study/session (dictation, marked answer)');
 	});
-	await test.step('Settings > Study > Dictation', async () => {
-		await open(page, '/settings?tab=study');
+	await test.step('Settings > More study options > Dictation', async () => {
+		await open(page, '/settings?tab=studymore');
 		await expect(page.getByRole('heading', { name: msg('settings.dictation.title') })).toBeVisible();
-		await expectNoSidewaysScroll(page, '/settings study (dictation)');
+		await expectNoSidewaysScroll(page, '/settings studymore (dictation)');
 	});
 });
 

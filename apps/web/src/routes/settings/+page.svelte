@@ -153,8 +153,10 @@
 </div>
 
 <style>
+	/* minmax(0, 1fr): a long word or a wide control inside never widens the page past the phone. */
 	.settings {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-6);
 		align-items: start;
 	}
@@ -166,6 +168,7 @@
 
 	.body {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-6);
 		min-width: 0;
 	}
