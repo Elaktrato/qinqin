@@ -1,8 +1,8 @@
 <script lang="ts">
 	// Settings -> Server admin (#367; v0.11.0 design §10 "Server admin"): the home's icon grid, or one section under a
-	// page head with the back link to the home (`?tab=admin&section=…`, lib/admin/sections.ts). The rebuilt screens
-	// (home, accounts, one account, new account, activity log) bring their own head; the other sections keep their
-	// component inside the new head until their own restyle (the #367 plan's follow-up).
+	// page head with the back link to the home (`?tab=admin&section=…`, lib/admin/sections.ts). The home, the accounts,
+	// one account, a new account, the activity log and one group's page bring their own head; every other section
+	// (#367 part 2: all of them in the new look, Packs, Languages and AI among them) sits under the head here.
 	import { page } from '$app/state';
 	import { t } from '#lib/i18n/index.ts';
 	import { PageHead } from '#lib/ui/index.ts';

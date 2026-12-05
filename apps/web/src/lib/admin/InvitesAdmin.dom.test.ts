@@ -29,9 +29,10 @@ afterEach(() => {
 describe('InvitesAdmin', () => {
 	it('has one primary; uses, expiry and note are base controls', async () => {
 		render(InvitesAdmin);
-		await screen.findByRole('table', { name: 'Invites' });
-		expect(primaryActions(document.body)).toHaveLength(1);
-		expect(screen.getByRole('button', { name: 'Create invite link' }).className).toContain('primary');
+		await screen.findByRole('list', { name: 'Invites' });
+		// Sign-up's one primary is elsewhere: the invite link is a secondary button (#367).
+		expect(primaryActions(document.body)).toHaveLength(0);
+		expect(screen.getByRole('button', { name: 'Create invite link' }).className).toContain('secondary');
 		expect(screen.getByLabelText('Uses (1 to 100)').closest('.field')).toBeTruthy();
 		expect(screen.getByLabelText('Expires').closest('.field')).toBeTruthy();
 		expect(screen.getByLabelText('Note (optional)').closest('.field')).toBeTruthy();
@@ -40,7 +41,7 @@ describe('InvitesAdmin', () => {
 	it('sends the chosen uses and expiry and shows the link once', async () => {
 		vi.mocked(api.createInvite).mockResolvedValue({ invite: invite() as never, token: 'tok', path: '/register#invite=tok' });
 		render(InvitesAdmin);
-		await screen.findByRole('table', { name: 'Invites' });
+		await screen.findByRole('list', { name: 'Invites' });
 		await fireEvent.input(screen.getByLabelText('Uses (1 to 100)'), { target: { value: '3' } });
 		await fireEvent.change(screen.getByLabelText('Expires'), { target: { value: '30' } });
 		await fireEvent.input(screen.getByLabelText('Note (optional)'), { target: { value: 'friends' } });
@@ -56,7 +57,7 @@ describe('InvitesAdmin', () => {
 	it('sends the chosen days and offers no "never" (#321)', async () => {
 		vi.mocked(api.createInvite).mockResolvedValue({ invite: invite() as never, token: 't', path: '/register#invite=t' });
 		render(InvitesAdmin);
-		await screen.findByRole('table', { name: 'Invites' });
+		await screen.findByRole('list', { name: 'Invites' });
 		const select = screen.getByLabelText('Expires') as HTMLSelectElement;
 		expect([...select.options].map((o) => o.value)).toEqual(['1', '7', '30', '90']);
 		await fireEvent.change(select, { target: { value: '90' } });
@@ -67,9 +68,9 @@ describe('InvitesAdmin', () => {
 	it('lists state and uses as text and revokes', async () => {
 		vi.mocked(api.revokeInvite).mockResolvedValue(undefined as never);
 		render(InvitesAdmin);
-		const table = await screen.findByRole('table', { name: 'Invites' });
-		expect(within(table).getByText('2 / 5')).toBeTruthy();
-		expect(within(table).getByText('Active')).toBeTruthy();
+		const table = await screen.findByRole('list', { name: 'Invites' });
+		expect(within(table).getByText(/2 \/ 5/)).toBeTruthy();
+		expect(within(table).getByText(/Active/)).toBeTruthy();
 		await fireEvent.click(within(table).getByRole('button', { name: /Revoke/ }));
 		await waitFor(() => expect(api.revokeInvite).toHaveBeenCalledWith(1));
 	});

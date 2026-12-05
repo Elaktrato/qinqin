@@ -98,7 +98,8 @@ describe('StorageAdmin', () => {
 		vi.mocked(api.getStorage).mockResolvedValue(answer);
 		render(StorageAdmin, { context: ctx() });
 		const files = await screen.findByTestId('storage-files');
-		expect(files.textContent).toContain('Books and texts · alice');
+		expect(files.textContent).toContain('alice');
+		expect(files.textContent).toContain('Books and texts');
 		expect(vi.mocked(api.getStorageFiles)).toHaveBeenCalled();
 		await fireEvent.click(screen.getByRole('button', { name: /^Orphaned files/ }));
 		const list = await screen.findByTestId('storage-orphans');

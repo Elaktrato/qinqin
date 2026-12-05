@@ -26,6 +26,7 @@
 	const confirm = new AdminConfirm({ here: () => adminSectionHref('reports'), mfa: () => app.auth.user?.mfa });
 
 	let status = $state<'open' | 'closed'>('open');
+	const emptyTitle = $derived(status === 'open' ? t('safety.queue.noneOpen') : t('safety.queue.noneClosed'));
 	let list = $state<Report[]>([]);
 	let phase = $state<'loading' | 'ready' | 'error'>('loading');
 	let error = $state('');
@@ -54,7 +55,7 @@
 	});
 
 	async function take(r: Report, action: Action, message = '', proof?: Parameters<typeof actOnReport>[4]): Promise<void> {
-		const updated = await actOnReport(scope, r.id, action, message, proof);
+		const updated = proof ? await actOnReport(scope, r.id, action, message, proof) : await actOnReport(scope, r.id, action, message);
 		list = status === 'open' && updated.status === 'closed' ? list.filter((x) => x.id !== r.id) : list.map((x) => (x.id === r.id ? updated : x));
 		notice = t('safety.queue.done', { action: actionLabel(action), name: r.subject.name });
 	}
@@ -116,7 +117,7 @@
 				<StateNote kind="error" layout="inline" text={error} action={{ label: t('common.action.retry'), onclick: () => ((phase = 'loading'), void load()) }} />
 			{:else}
 				{#if list.length === 0}
-					<StateNote kind="empty" layout="inline" level={level === 2 ? 3 : 4} title={status === 'open' ? t('safety.queue.noneOpen') : t('safety.queue.noneClosed')} />
+					<StateNote kind="empty" layout="inline" level={level === 2 ? 3 : 4} title={emptyTitle} />
 				{:else}
 					<ul class="reports" aria-label={t('safety.queue.title')}>
 						{#each list as r (r.id)}
@@ -128,7 +129,7 @@
 									{#if r.status === 'closed'}<Tag>{resolutionLabel(r.resolution)}</Tag>{/if}
 									{#if r.hidden}<Tag>{t('safety.queue.hidden')}</Tag>{/if}
 								</p>
-								{#if r.note}<p class="note">“{r.note}”</p>{/if}
+								{#if r.note}<p class="note">{r.note}</p>{/if}
 								<p class="muted">
 									{t('safety.queue.reportedOn', { date: formatDate(r.createdAt) })}
 									{#if r.group}· {t('safety.queue.inGroup', { name: r.group.name })}{/if}

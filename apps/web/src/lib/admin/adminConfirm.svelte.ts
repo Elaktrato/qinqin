@@ -42,7 +42,14 @@ export function confirmRefusal(err: unknown): { reauth: boolean; text: string; f
 }
 
 /** Thrown by an action's `run` to show its own sentence under the fields (never the server's words). */
-export class ActionFailed extends Error {}
+export class ActionFailed extends Error {
+	/** The sentence to show: a catalogue text the action chose. */
+	readonly sentence: string;
+	constructor(sentence: string) {
+		super('action failed');
+		this.sentence = sentence;
+	}
+}
 
 export interface AdminAction {
 	/** Names the action for the way back from a linked-account sign-in. */
@@ -127,7 +134,7 @@ export class AdminConfirm {
 			return true;
 		} catch (err) {
 			const refused = confirmRefusal(err);
-			this.error = err instanceof ActionFailed ? err.message : refused.reauth ? refused.text : errorText(err, action.failed);
+			this.error = err instanceof ActionFailed ? err.sentence : refused.reauth ? refused.text : errorText(err, action.failed);
 			if (proof?.kind === 'provider') this.providerConfirmed = null; // spent by the attempt
 			if (refused.focus) void this.sheet?.focusField(refused.focus);
 			return false;
