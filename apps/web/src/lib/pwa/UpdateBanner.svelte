@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { useApp } from '$lib/context/context';
-	import { t } from '$lib/i18n';
+	import { useApp } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
 
 	const app = useApp();
 </script>

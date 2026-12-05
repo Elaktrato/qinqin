@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../docs/contracts/reader/sentence-sources.json';
-import type { SentenceSource } from '$lib/api/types';
+import type { SentenceSource } from '#lib/api/types.ts';
 import { LIBRARY_HREF, SOURCES_HREF, bookHref, parseAt, parseRoute, safeHttpUrl, sourceHref } from './route';
 
 describe('sentence source links (contract reader/sentence-sources.json)', () => {

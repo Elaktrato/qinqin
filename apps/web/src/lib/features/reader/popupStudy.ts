@@ -8,13 +8,13 @@
 // reviewed cards whose written form contains it) at its character stage; no ring while nothing containing it was
 // reviewed and it has no card of its own.
 
-import { t } from '$lib/i18n';
-import type { LookupResult } from '$lib/api/types';
-import { wordStage, type Stage } from '$lib/stages/stages';
-import { cardScore, masteryFromSchedules } from '$lib/studycore/mastery';
-import type { Schedule } from '$lib/studycore/scheduler';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
-import type { TagItem } from '$lib/ui';
+import { t } from '#lib/i18n/index.ts';
+import type { LookupResult } from '#lib/api/types.ts';
+import { wordStage, type Stage } from '#lib/stages/stages.ts';
+import { cardScore, masteryFromSchedules } from '#lib/studycore/mastery.ts';
+import type { Schedule } from '#lib/studycore/scheduler.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+import type { TagItem } from '#lib/ui/index.ts';
 import { frequencyLabel, levelChips } from './entryDisplay';
 
 export interface PopupMastery {

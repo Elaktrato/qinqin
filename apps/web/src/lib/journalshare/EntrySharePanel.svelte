@@ -5,13 +5,13 @@
 	// #362 (JournalShare board): in the bottom sheet the entry's share icon opens — Friends and Groups as check grids,
 	// Share as the sheet's one primary, Stop sharing as red text at the bottom.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { loadFriends, type Friend } from '$lib/api/friends';
-	import { myGroups, type GroupView } from '$lib/api/groups';
-	import { getEntryShare, putEntryShare, stopSharing, type EntryShare } from '$lib/api/journalShare';
-	import { useSession } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { Button, CheckGrid, Row, SectionHeading } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { loadFriends, type Friend } from '#lib/api/friends.ts';
+	import { myGroups, type GroupView } from '#lib/api/groups.ts';
+	import { getEntryShare, putEntryShare, stopSharing, type EntryShare } from '#lib/api/journalShare.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, CheckGrid, Row, SectionHeading } from '#lib/ui/index.ts';
 
 	let { workspaceId, entryId }: { workspaceId: number; entryId: string } = $props();
 	const session = useSession();

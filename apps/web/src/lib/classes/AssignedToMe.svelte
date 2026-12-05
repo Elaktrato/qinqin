@@ -2,11 +2,11 @@
 	// Assigned to me (#187): the caller's assignments in every class they are a student of, not done first, then by
 	// due date. Each opens where it is studied; decks and texts are marked done here, grammar lessons and course
 	// units also count as done by themselves.
-	import { errorText } from '$lib/api/apiErrors';
-	import { markAssignment, myAssignments, type Assignment } from '$lib/api/classes';
-	import { getLanguage, t } from '$lib/i18n';
-	import { formatDay } from '$lib/i18n/format';
-	import { Button, Chip } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { markAssignment, myAssignments, type Assignment } from '#lib/api/classes.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
+	import { formatDay } from '#lib/i18n/format.ts';
+	import { Button, Chip } from '#lib/ui/index.ts';
 	import { assignmentHref, displayTitle, dueState, sortMine, today } from './assignments';
 	import { kindLabel } from './labels';
 

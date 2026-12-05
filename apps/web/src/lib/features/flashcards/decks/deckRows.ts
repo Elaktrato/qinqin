@@ -3,16 +3,16 @@
 // and manageable), with the state of the word, a folded search string
 // built once, filters and sorts. Pure; the component only renders.
 
-import { isSuspended } from '$lib/studycore/suspend';
-import { shownWritten } from '$lib/entry/displayForm';
-import { t } from '$lib/i18n';
-import type { EntryBase } from '$lib/api/types';
-import { cleanSkipKinds } from '$lib/studycore/canonical';
-import { foldSearch } from '$lib/studycore/charGroups';
-import { cardScore } from '$lib/studycore/mastery';
-import type { StudyCard, StudyCardKind } from '$lib/studycore/types';
-import { WORD_STATES, type WordState } from '$lib/stats/wordStates';
-import { wordStage } from '$lib/stages/stages';
+import { isSuspended } from '#lib/studycore/suspend.ts';
+import { shownWritten } from '#lib/entry/displayForm.ts';
+import { t } from '#lib/i18n/index.ts';
+import type { EntryBase } from '#lib/api/types.ts';
+import { cleanSkipKinds } from '#lib/studycore/canonical.ts';
+import { foldSearch } from '#lib/studycore/charGroups.ts';
+import { cardScore } from '#lib/studycore/mastery.ts';
+import type { StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
+import { WORD_STATES, type WordState } from '#lib/stats/wordStates.ts';
+import { wordStage } from '#lib/stages/stages.ts';
 import type { ScheduleIndex } from './deckStats';
 
 export interface DeckRow {

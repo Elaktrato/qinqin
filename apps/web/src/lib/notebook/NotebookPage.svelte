@@ -4,20 +4,20 @@
 	// and course items through their own lesson or test). The rules are the core's (lib/studycore/notebook.ts); the
 	// words and links are view.ts; this component only shows and records the marks.
 	import { goto } from '$app/navigation';
-	import { t } from '$lib/i18n';
-	import { errorText } from '$lib/api/apiErrors';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { useSession } from '$lib/context/context';
-	import { Button, Dialog, Section } from '$lib/ui';
-	import { saveConfig } from '$lib/features/flashcards/session/session';
-	import RoundView from '$lib/features/practice/RoundView.svelte';
-	import { answerEvent } from '$lib/features/practice/answer';
-	import type { DrillAnswerInput, RoundEntry } from '$lib/features/practice/types';
-	import type { NotebookPayload } from '$lib/events/eventPayloads';
+	import { t } from '#lib/i18n/index.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { Button, Dialog, Section } from '#lib/ui/index.ts';
+	import { saveConfig } from '#lib/features/flashcards/session/session.ts';
+	import RoundView from '#lib/features/practice/RoundView.svelte';
+	import { answerEvent } from '#lib/features/practice/answer.ts';
+	import type { DrillAnswerInput, RoundEntry } from '#lib/features/practice/types.ts';
+	import type { NotebookPayload } from '#lib/events/eventPayloads.ts';
 	import { loadNotebook, type NotebookData } from './load';
 	import { markEvent } from './marks';
 	import { cardSessionConfig } from './practise';
-	import { LEAVE_AFTER } from '$lib/studycore/notebook';
+	import { LEAVE_AFTER } from '#lib/studycore/notebook.ts';
 	import { NOTEBOOK_HREF, PRACTISE_HREF, linkedItems, notebookCardIds, notebookSections, parseNotebookRoute, practiseRound } from './view';
 
 	let { rest }: { rest: string } = $props();

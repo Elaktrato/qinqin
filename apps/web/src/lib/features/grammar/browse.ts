@@ -4,7 +4,7 @@
 import type { Level, LessonSummary, PackInfo, Progress } from './types';
 import { progressKey } from './progress';
 import { pointStatus, type PointStatus } from './review/review';
-import type { GrammarPointState } from '$lib/studycore/grammarReview';
+import type { GrammarPointState } from '#lib/studycore/grammarReview.ts';
 
 export interface BrowseLesson extends LessonSummary {
 	packId: string;

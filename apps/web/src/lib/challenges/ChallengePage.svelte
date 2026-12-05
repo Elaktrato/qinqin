@@ -4,7 +4,7 @@
 	// group admins; numbers only), the caller's notice and deleting. The target names one of the caller's workspaces;
 	// a course target picks a course of that language and a unit.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		deleteChallenge,
 		joinChallenge,
@@ -14,13 +14,13 @@
 		seeChallengeNotice,
 		type ChallengeDetail,
 		type ChallengeKind
-	} from '$lib/api/challenges';
-	import { course as loadCourse, courses as listCourses, type CourseInfo } from '$lib/api/courses';
-	import { useSession } from '$lib/context/context';
-	import { titleIn } from '$lib/friends/view';
-	import { t } from '$lib/i18n';
-	import { languageLabel } from '$lib/languages';
-	import { Button, Field, Section, Select } from '$lib/ui';
+	} from '#lib/api/challenges.ts';
+	import { course as loadCourse, courses as listCourses, type CourseInfo } from '#lib/api/courses.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { titleIn } from '#lib/friends/view.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { Button, Field, Section, Select } from '#lib/ui/index.ts';
 	import { bar, isoDate, kindLabel, noticeText, progressLine, stateOn, validAmount } from './view';
 
 	let { id }: { id: number } = $props();

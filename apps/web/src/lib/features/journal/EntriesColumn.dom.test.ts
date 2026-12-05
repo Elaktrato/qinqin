@@ -1,4 +1,4 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { JournalEntry, Review } from './types';
@@ -10,7 +10,7 @@ vi.mock('./api', () => ({ photoObjectUrl: vi.fn(async () => 'blob:x') }));
 
 import EntriesColumn from './EntriesColumn.svelte';
 import { textHash } from './textHash';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 
 import { listEntries, getReview } from './store';
 import { loadDraft } from './photoDraftStore';

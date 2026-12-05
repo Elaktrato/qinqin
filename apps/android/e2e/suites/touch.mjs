@@ -54,7 +54,7 @@ export async function run(ctx) {
 		await waitFor('the study dialog', () => ctx.cdp.eval(`!!(${find.dialog('Study')})`), { timeout: 40_000 });
 		await chip(ctx, 'Writing');
 		await waitFor('the writing chip saved', async () => (await savedTypes(C, 'ja'))?.includes('writing'), { timeout: 20_000, interval: 500 });
-		await clickNamed(ctx.cdp, 'Start studying');
+		await clickNamed(ctx.cdp, 'Start · ');
 		let padFound = false;
 		for (let i = 0; i < 6 && !padFound; i++) {
 			const s = await waitFor('a card', async () => ((await ctx.cdp.eval('!!document.querySelector("canvas.ink")')) ? 'pad' : (await ctx.cdp.eval(`!!(${find.named('Show answer')})`)) ? 'card' : /Session complete/.test(await bodyText(ctx.cdp)) ? 'done' : null), { timeout: 30_000, interval: 300 });
@@ -116,7 +116,7 @@ export async function run(ctx) {
 		await waitFor('the study dialog', () => ctx.cdp.eval(`!!(${find.dialog('Study')})`), { timeout: 40_000 });
 		await chip(ctx, 'Tone');
 		await waitFor('the tone chip saved', async () => (await savedTypes(C, 'zh'))?.includes('tone'), { timeout: 20_000, interval: 500 });
-		await clickNamed(ctx.cdp, 'Start studying');
+		await clickNamed(ctx.cdp, 'Start · ');
 		let found = false;
 		for (let i = 0; i < 6 && !found; i++) {
 			const s = await waitFor('a card', async () => ((await ctx.cdp.eval('document.querySelectorAll("ol.syllables .pad").length')) > 0 ? 'tone' : (await ctx.cdp.eval(`!!(${find.named('Show answer')})`)) ? 'card' : /Session complete/.test(await bodyText(ctx.cdp)) ? 'done' : null), { timeout: 30_000, interval: 300 });

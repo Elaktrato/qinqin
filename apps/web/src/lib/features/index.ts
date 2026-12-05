@@ -7,26 +7,26 @@
 // counting the feature's data and events.
 
 import type { Component } from 'svelte';
-import { t, type MessageKey } from '$lib/i18n';
-import type { SourceCredit } from '$lib/sources/credits';
-import type { WidgetDef } from '$lib/widgets/types';
-import FlashcardsPage from '$lib/features/flashcards/FlashcardsPage.svelte';
-import { flashcardsDef } from '$lib/features/flashcards/manifest';
-import ReaderPage from '$lib/features/reader/ReaderPage.svelte';
-import { readerDef } from '$lib/features/reader/manifest';
-import JournalPage from '$lib/features/journal/JournalPage.svelte';
-import { journalDef } from '$lib/features/journal/manifest';
-import GrammarPage from '$lib/features/grammar/GrammarPage.svelte';
-import { grammarDef } from '$lib/features/grammar/manifest';
-import ScriptsPage from '$lib/features/scripts/ScriptsPage.svelte';
-import { scriptsDef } from '$lib/features/scripts/manifest';
-import PracticePage from '$lib/features/practice/PracticePage.svelte';
-import { practiceDef } from '$lib/features/practice/manifest';
-import { availableDrills, deviceStorage } from '$lib/features/practice/drills';
-import CoursesPage from '$lib/features/courses/CoursesPage.svelte';
-import { coursesDef } from '$lib/features/courses/manifest';
-import { statsDef } from '$lib/stats/manifest';
-import { writingSystemsOf } from '$lib/languages/profiles';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
+import type { SourceCredit } from '#lib/sources/credits.ts';
+import type { WidgetDef } from '#lib/widgets/types.ts';
+import FlashcardsPage from '#lib/features/flashcards/FlashcardsPage.svelte';
+import { flashcardsDef } from '#lib/features/flashcards/manifest.ts';
+import ReaderPage from '#lib/features/reader/ReaderPage.svelte';
+import { readerDef } from '#lib/features/reader/manifest.ts';
+import JournalPage from '#lib/features/journal/JournalPage.svelte';
+import { journalDef } from '#lib/features/journal/manifest.ts';
+import GrammarPage from '#lib/features/grammar/GrammarPage.svelte';
+import { grammarDef } from '#lib/features/grammar/manifest.ts';
+import ScriptsPage from '#lib/features/scripts/ScriptsPage.svelte';
+import { scriptsDef } from '#lib/features/scripts/manifest.ts';
+import PracticePage from '#lib/features/practice/PracticePage.svelte';
+import { practiceDef } from '#lib/features/practice/manifest.ts';
+import { availableDrills, deviceStorage } from '#lib/features/practice/drills.ts';
+import CoursesPage from '#lib/features/courses/CoursesPage.svelte';
+import { coursesDef } from '#lib/features/courses/manifest.ts';
+import { statsDef } from '#lib/stats/manifest.ts';
+import { writingSystemsOf } from '#lib/languages/profiles.ts';
 import type { FeatureSwitch, FeatureSwitchesValue } from './switches.svelte';
 
 export const FLASHCARDS_ID = 'flashcards';

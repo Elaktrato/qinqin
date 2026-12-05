@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { getSchemes } from '$lib/api/schemes';
-	import { errorText } from '$lib/api/apiErrors';
+	import { t } from '#lib/i18n/index.ts';
+	import { getSchemes } from '#lib/api/schemes.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { flashcardsHref } from '../route';
-	import { Button, Section } from '$lib/ui';
-	import type { EntryBase } from '$lib/api/types';
+	import { Button, Section } from '#lib/ui/index.ts';
+	import type { EntryBase } from '#lib/api/types.ts';
 	import { addDeckFromOverview } from './addDeckFromOverview';
 	import { loadLevelItems } from './systemDeckItems';
 	import { levelDecks, ownedLevelDeckId, type LevelDeck } from './systemDecks';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	// Level decks of the installed level packs, grouped by scheme and

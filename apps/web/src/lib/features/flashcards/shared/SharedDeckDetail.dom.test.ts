@@ -2,15 +2,15 @@
 // Try again.
 import { fireEvent, render, screen } from '@testing-library/svelte';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
-vi.mock('$lib/api/sharedDecks', async (orig) => {
-	const real = await orig<typeof import('$lib/api/sharedDecks')>();
+vi.mock('#lib/api/sharedDecks.ts', async (orig) => {
+	const real = await orig<typeof import('#lib/api/sharedDecks.ts')>();
 	return { ...real, getSharedDeck: vi.fn() };
 });
 
-import * as api from '$lib/api/sharedDecks';
+import * as api from '#lib/api/sharedDecks.ts';
 import SharedDeckDetail from './SharedDeckDetail.svelte';
 
 describe('SharedDeckDetail', () => {

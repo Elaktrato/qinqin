@@ -1,5 +1,5 @@
-import { t } from '$lib/i18n';
-import { licenseUrl } from '$lib/sources/licenses';
+import { t } from '#lib/i18n/index.ts';
+import { licenseUrl } from '#lib/sources/licenses.ts';
 import { packTable, type PackTable } from './sections';
 
 /** One element of GET /api/audio-packs. */

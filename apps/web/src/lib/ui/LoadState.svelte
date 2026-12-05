@@ -17,7 +17,7 @@
 	//   errorText    (error) => the error's line (lib/api's loadErrorText: a known API code, else the default)
 	//   An error offers "Try again" (resource.retry) unless `error.action` says otherwise.
 	import type { Snippet } from 'svelte';
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import Button from './Button.svelte';
 	import Skeleton from './Skeleton.svelte';
 	import StateNote from './StateNote.svelte';

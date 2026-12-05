@@ -1,13 +1,13 @@
 // The study modal's pure view (the study modal design, 4.1): which card-type
 // chips show and how a click changes the setup, and the wording of its lines.
 
-import { t, type MessageKey } from '$lib/i18n';
-import { formatList } from '$lib/i18n/format';
-import { profileOf } from '$lib/languages/profiles';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
+import { formatList } from '#lib/i18n/format.ts';
+import { profileOf } from '#lib/languages/profiles.ts';
 import { CARD_TYPES, type StudySessionMode } from '../session/session';
 import { isUncheckable, setupKinds, type SetupNote, type StudySetup } from './setup';
 import type { HiddenReason, HiddenType } from './setupPlan';
-import { CARD_KINDS, OPT_IN_KINDS, OWN_KINDS, UNCHECKABLE_KINDS, type OptInKind, type StudyCardKind } from '$lib/studycore/types';
+import { CARD_KINDS, OPT_IN_KINDS, OWN_KINDS, UNCHECKABLE_KINDS, type OptInKind, type StudyCardKind } from '#lib/studycore/types.ts';
 
 export interface ChipView {
 	id: StudyCardKind;

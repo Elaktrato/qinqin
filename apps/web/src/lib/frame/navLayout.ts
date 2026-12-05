@@ -8,8 +8,8 @@
 // another device wrote meanwhile survive.
 // Contract: docs/contracts/settings/README.md, nav-layout.json.
 
-import { moveWidgetTo } from '$lib/widgets/editor';
-import { keyedData } from '$lib/sync/keyed';
+import { moveWidgetTo } from '#lib/widgets/editor.ts';
+import { keyedData } from '#lib/sync/keyed.ts';
 
 export const NAV_LAYOUT_KEY = 'nav-layout';
 export const PHONE_MODES = ['bar', 'drawer'] as const;

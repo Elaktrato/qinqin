@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { numberNum, replay, type Num, type Step } from './model';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 import { Tape, tapeNum, type Var } from './tape';
 
 function mulberry32(seed: number): () => number {

@@ -7,7 +7,7 @@ import { scheduleFor, type Schedule } from './scheduler';
 import type { StudyClock } from './studyClock';
 import type { ReviewEvent, StudyCard, StudyCardKind } from './types';
 
-import { MASTERY_THRESHOLD, charStage, type Stage } from '$lib/stages/stages';
+import { MASTERY_THRESHOLD, charStage, type Stage } from '#lib/stages/stages.ts';
 
 /** The lower edge of Mastered (80), from the stage module. */
 export { MASTERY_THRESHOLD };

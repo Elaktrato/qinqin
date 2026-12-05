@@ -4,12 +4,12 @@
 	// ramp of the heatmap. The draft's tokens are custom properties on this box only (previewStyle: `--name: #hex`
 	// and nothing else), so the rest of the page keeps the painted theme. The samples are inert: nothing in them can
 	// be focused or pressed.
-	import { t } from '$lib/i18n';
-	import { STAGES } from '$lib/stages/stages';
-	import { previewStyle } from '$lib/theme/editor';
-	import type { Theme } from '$lib/theme/types';
-	import { Button, Tag } from '$lib/ui';
-	import { studyLang } from '$lib/i18n/lang';
+	import { t } from '#lib/i18n/index.ts';
+	import { STAGES } from '#lib/stages/stages.ts';
+	import { previewStyle } from '#lib/theme/editor.ts';
+	import type { Theme } from '#lib/theme/types.ts';
+	import { Button, Tag } from '#lib/ui/index.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
 	import { SAMPLE_SENTENCE, SAMPLE_WORD } from './samples';
 
 	const SAMPLE_LANG = studyLang('zh');

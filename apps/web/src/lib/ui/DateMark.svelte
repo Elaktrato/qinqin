@@ -5,7 +5,7 @@
 	//
 	// API: <DateMark day />
 	//   day   a learner day, YYYY-MM-DD (formatted in UTC: never shifted by the zone); anything else shows as given
-	import { formatDay } from '$lib/i18n/format';
+	import { formatDay } from '#lib/i18n/format.ts';
 
 	let { day }: { day: string } = $props();
 

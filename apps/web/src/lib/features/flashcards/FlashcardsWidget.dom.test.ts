@@ -1,18 +1,18 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
 }));
-vi.mock('$lib/goals/loadGoal', () => ({ loadGoalStatus: vi.fn() }));
+vi.mock('#lib/goals/loadGoal.ts', () => ({ loadGoalStatus: vi.fn() }));
 
-import type { GoalView } from '$lib/goals/loadGoal';
-import { loadGoalStatus } from '$lib/goals/loadGoal';
-import { levelProgress, xpFromReviews } from '$lib/studycore/exp';
-import { loadStudyHistory } from '$lib/studycore/data';
-import type { ReviewEvent } from '$lib/studycore/types';
+import type { GoalView } from '#lib/goals/loadGoal.ts';
+import { loadGoalStatus } from '#lib/goals/loadGoal.ts';
+import { levelProgress, xpFromReviews } from '#lib/studycore/exp.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import type { ReviewEvent } from '#lib/studycore/types.ts';
 import FlashcardsWidget from './FlashcardsWidget.svelte';
 import { defaultSetup } from './setup/setup';
 

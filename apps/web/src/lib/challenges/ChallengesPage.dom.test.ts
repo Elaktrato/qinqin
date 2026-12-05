@@ -1,14 +1,14 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fx from '../../../../../docs/contracts/challenges/api.json';
 
-vi.mock('$lib/api/challenges', async (orig) => {
-	const real = await orig<typeof import('$lib/api/challenges')>();
+vi.mock('#lib/api/challenges.ts', async (orig) => {
+	const real = await orig<typeof import('#lib/api/challenges.ts')>();
 	return { ...real, loadChallenges: vi.fn(), createChallenge: vi.fn(), setMembersCreate: vi.fn() };
 });
 
-import * as api from '$lib/api/challenges';
+import * as api from '#lib/api/challenges.ts';
 import ChallengesPage from './ChallengesPage.svelte';
 
 let ctx: TestContext = testContext();

@@ -1,17 +1,17 @@
 // The Import board (#362, design §10 "Read"): /reader/import — Your own text (the import panel) and the Free
 // libraries, each a row to its source's tab.
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/library', () => ({
+vi.mock('#lib/api/library.ts', () => ({
 	listSources: vi.fn(),
 	previewImport: vi.fn(),
 	importText: vi.fn()
 }));
 
-import { listSources } from '$lib/api/library';
-import type { SourceInfo } from '$lib/api/types';
+import { listSources } from '#lib/api/library.ts';
+import type { SourceInfo } from '#lib/api/types.ts';
 import ImportView from './ImportView.svelte';
 
 let ctx: TestContext;

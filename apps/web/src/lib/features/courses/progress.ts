@@ -2,14 +2,14 @@
 // recorded through the session's outbox like grammar runs, replayed over the filled course by the study core's
 // derivation (lib/studycore/courseProgress.ts). The known marks are by entry; the derivation takes word keys.
 
-import type { Course, CourseWord } from '$lib/api/courses';
-import type { StudyEventBody } from '$lib/api/types';
-import type { Session } from '$lib/context/session.svelte';
-import type { StudyEvent } from '$lib/events';
-import { coursePayload, type CoursePayload } from '$lib/events/eventPayloads';
-import { newUlid } from '$lib/events/ulid';
-import { COURSE_EVENT, deriveCourseState, type CourseState } from '$lib/studycore/courseProgress';
-import type { StudyHistory } from '$lib/studycore/types';
+import type { Course, CourseWord } from '#lib/api/courses.ts';
+import type { StudyEventBody } from '#lib/api/types.ts';
+import type { Session } from '#lib/context/session.svelte.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
+import { coursePayload, type CoursePayload } from '#lib/events/eventPayloads.ts';
+import { newUlid } from '#lib/events/ulid.ts';
+import { COURSE_EVENT, deriveCourseState, type CourseState } from '#lib/studycore/courseProgress.ts';
+import type { StudyHistory } from '#lib/studycore/types.ts';
 
 /** wordsByKey: every word of the course by its key (the first unit that has it). */
 export function wordsByKey(course: Course): Map<string, CourseWord> {

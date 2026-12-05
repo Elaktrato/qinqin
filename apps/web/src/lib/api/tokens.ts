@@ -2,7 +2,7 @@
 // needs a signed-in session; an access token is refused on them. The token
 // string of create is shown once and never stored by the app.
 import { api } from './client';
-import { lifetimeOf, type TokenDto, type TokenLifetime } from '$lib/account/tokensView';
+import { lifetimeOf, type TokenDto, type TokenLifetime } from '#lib/account/tokensView.ts';
 
 export interface CreateTokenBody {
 	name: string;

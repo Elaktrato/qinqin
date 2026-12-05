@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { toContour } from './contour';
 import { classifyTone, expectedTones, judgeTones, segmentSyllables } from './mandarin';
 import { trackPitch } from './yin';
-import { concat, hz, mix, noise, silence, tone } from '$lib/testing/speechSignals';
+import { concat, hz, mix, noise, silence, tone } from '#lib/testing/speechSignals.ts';
 
 const RATE = 16000;
 const BASE = 200;

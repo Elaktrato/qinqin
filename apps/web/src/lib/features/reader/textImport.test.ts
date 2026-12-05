@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../docs/contracts/library/import.json';
-import { API_ERROR_KEYS } from '$lib/api/apiErrors';
-import { t } from '$lib/i18n';
+import { API_ERROR_KEYS } from '#lib/api/apiErrors.ts';
+import { t } from '#lib/i18n/index.ts';
 import {
 	IMPORT_ACCEPT,
 	IMPORT_MAX_BYTES,

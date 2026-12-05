@@ -1,21 +1,21 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
+	import { isImeKey } from '#lib/ui/ime.ts';
 	// One conversation with the partner (#185). The learner's messages show the
 	// journal's corrections (ReviewText marks; the margin on a wide screen, the
 	// shared bottom sheet on a phone); the partner's replies are lookup
 	// paragraphs with the reader's popup ("+" adds a word to a deck). Save turns
 	// the conversation into a journal entry, Discard deletes it. Logic: talk.ts.
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { goto } from '$app/navigation';
 	import { onDestroy, onMount, tick, untrack } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { PHONE_MEDIA_QUERY } from '$lib/frame/breakpoint';
-	import { Button, Field } from '$lib/ui';
-	import PopupStackView from '$lib/features/reader/PopupStackView.svelte';
-	import { LookupController } from '$lib/features/reader/useLookup.svelte';
-	import { recordLookup } from '$lib/lookups/sink';
-	import { newUlid } from '$lib/events/ulid';
-	import { useSession } from '$lib/context/context';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { PHONE_MEDIA_QUERY } from '#lib/frame/breakpoint.ts';
+	import { Button, Field } from '#lib/ui/index.ts';
+	import PopupStackView from '#lib/features/reader/PopupStackView.svelte';
+	import { LookupController } from '#lib/features/reader/useLookup.svelte.ts';
+	import { recordLookup } from '#lib/lookups/sink.ts';
+	import { newUlid } from '#lib/events/ulid.ts';
+	import { useSession } from '#lib/context/context.ts';
 	import { aiErrorView } from '../aiErrors';
 	import { answeredBy } from '../answeredBy';
 	import CorrectionSheet from '../CorrectionSheet.svelte';
@@ -28,8 +28,8 @@
 	import { discardConversation, getConversation, saveConversation, sendTurn } from './conversations';
 	import { conversationCorrections, isFull, lastAnswer, levelLabel, runTurn, saveAsEntry, sendableText, turnErrorText, turnGate } from './talk';
 	import type { Conversation } from './types';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { romanisationsOf } from '$lib/languages/romanisation';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { romanisationsOf } from '#lib/languages/romanisation.ts';
 	import { askFollowup, getFollowups, markNotMistake } from '../followups/api';
 	import { hidesRomanisation } from '../followups/followups';
 	import { FollowupsState, type AskContext } from '../followups/followupsState.svelte';

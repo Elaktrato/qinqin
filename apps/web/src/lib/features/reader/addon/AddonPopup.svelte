@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import type { MessageKey } from '$lib/i18n';
-	import { languageLabel } from '$lib/languages';
-	import { Button, Field, Icon, Select } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import type { MessageKey } from '#lib/i18n/index.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { Button, Field, Icon, Select } from '#lib/ui/index.ts';
 	import { hintOf, type NotSetUpReason } from './popup';
 	import type { PopupModel } from './popupModel.svelte';
 

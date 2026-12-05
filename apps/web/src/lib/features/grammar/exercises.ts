@@ -1,7 +1,7 @@
 // Pure exercise logic for a lesson: cloze (fill the gap) and word order.
 
-import { shuffleTokens } from '$lib/exercises/wordSalad';
-import { convertDiagram } from '$lib/aids/diagrams';
+import { shuffleTokens } from '#lib/exercises/wordSalad.ts';
+import { convertDiagram } from '#lib/aids/diagrams.ts';
 import type { Example, Lesson } from './types';
 
 export type Exercise =

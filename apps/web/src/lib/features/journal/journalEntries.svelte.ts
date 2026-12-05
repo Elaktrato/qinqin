@@ -3,7 +3,7 @@
 // read only for the list's statuses (#362: entryStatus), at most 40 newest
 // entries, four at a time; each is kept as its summary.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import { getReview, listEntries } from './store';
 import type { JournalEntry, Review } from './types';
 import { reviewSummary, type ReviewSummary } from './entryStatus';

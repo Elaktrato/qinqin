@@ -4,16 +4,16 @@
 // EventLog (record 0009) posts events and keeps the short-lived log cache
 // the widgets share; the full-log read and the paths stay plain functions.
 
-import { api, getToken } from '$lib/api/client';
-import type { Api, Timers } from '$lib/context/deps';
+import { api, getToken } from '#lib/api/client.ts';
+import type { Api, Timers } from '#lib/context/deps.ts';
 import { firstEventsPageUrl, readEventLog } from './eventPages';
-import { pruneSavedEventPages, type PageCachesLike } from '$lib/pwa/eventPageCache';
+import { pruneSavedEventPages, type PageCachesLike } from '#lib/pwa/eventPageCache.ts';
 import { sessionPayload } from './eventPayloads';
-import { changesLog } from '$lib/activity/sources';
-import type { StudyEventBody } from '$lib/api/types';
-import type { StudyDay } from '$lib/time/studyDay';
+import { changesLog } from '#lib/activity/sources.ts';
+import type { StudyEventBody } from '#lib/api/types.ts';
+import type { StudyDay } from '#lib/time/studyDay.ts';
 import { newUlid } from './ulid';
-import { createWorkspaceCache, type WorkspaceCache } from '$lib/workspace/workspaceCache';
+import { createWorkspaceCache, type WorkspaceCache } from '#lib/workspace/workspaceCache.ts';
 
 /** How long one event write may take before it counts as failed (a transient failure: the outbox retries it). */
 export const EVENT_WRITE_TIMEOUT_MS = 20_000;

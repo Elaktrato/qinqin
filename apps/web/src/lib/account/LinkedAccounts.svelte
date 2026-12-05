@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		completeProvider,
 		listLinkedAccounts,
@@ -10,17 +10,17 @@
 		unlinkAccount,
 		type LinkedAccounts,
 		type ProviderProof
-	} from '$lib/api/oidc';
-	import { t } from '$lib/i18n';
-	import { isShell } from '$lib/native/shell';
-	import { Button, Field, Section } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	} from '#lib/api/oidc.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { isShell } from '#lib/native/shell.ts';
+	import { Button, Field, Section } from '#lib/ui/index.ts';
+	import { useApp } from '#lib/context/context.ts';
 	import { canUnlink, linkedRows, linkedSectionShown } from './linkedView';
 	import { finishProviderFlow, flowStorage, goToProvider, type PendingAction } from './oidcFlow';
 	import { needsSecondStep } from './passkeysView';
 	import { DEFAULT_POLICY, confirmProblem, passwordProblem, type PasswordPolicy } from './passwordRules';
 	import PasswordRules from './PasswordRules.svelte';
-	import { getAuthOptions } from '$lib/api/account';
+	import { getAuthOptions } from '#lib/api/account.ts';
 	import PasskeyConfirm from './PasskeyConfirm.svelte';
 	const app = useApp();
 

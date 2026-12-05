@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { onDestroy, tick } from 'svelte';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { t } from '$lib/i18n';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import {
 		PAGE_SIZE,
 		addResultText,
@@ -12,15 +12,15 @@
 		historyRows,
 		stateLabel,
 		type HistoryFilter
-	} from '$lib/lookups/historyView';
-	import { promptItems } from '$lib/lookups/lookups';
-	import { addEntries, loadPage, type PageData } from '$lib/lookups/pageData';
-	import { clearHistory, removeFromHistory, saveLookupCfg } from '$lib/lookups/store';
-	import { GENERAL_DECK_ID } from '$lib/studycore/types';
-	import { glossLang, studyLang, wordReadingLang, readingLang } from '$lib/i18n/lang';
-	import { Button, Section, Select } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	} from '#lib/lookups/historyView.ts';
+	import { promptItems } from '#lib/lookups/lookups.ts';
+	import { addEntries, loadPage, type PageData } from '#lib/lookups/pageData.ts';
+	import { clearHistory, removeFromHistory, saveLookupCfg } from '#lib/lookups/store.ts';
+	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+	import { glossLang, studyLang, wordReadingLang, readingLang } from '#lib/i18n/lang.ts';
+	import { Button, Section, Select } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 
 	const session = useSession();
 	const roman = useRomanisation();

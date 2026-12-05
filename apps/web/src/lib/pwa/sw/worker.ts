@@ -1,6 +1,6 @@
 // The service worker's wiring, with the global scope injected so a fake
-// ServiceWorkerGlobalScope can drive it in tests. service-worker.ts (the
-// SvelteKit entry) only passes the real scope and the build lists.
+// ServiceWorkerGlobalScope can drive it in tests. src/service-worker/index.ts
+// (the SvelteKit entry) only passes the real scope and the build lists.
 
 import { classify } from './classify';
 import { onActivate, onInstall, onMessage, shellCacheName } from './lifecycle';
@@ -43,10 +43,35 @@ export interface SwScope {
 
 export interface WorkerConfig {
 	version: string;
-	/** `$service-worker` build: the app's hashed files. */
+	/** The app's hashed files (`$app/manifest` immutable, see shellLists). */
 	build: readonly string[];
-	/** `$service-worker` files: static files, already filtered (no hanzi/, no licence texts). */
+	/** Static files, already filtered (no hanzi/, no licence texts; see shellLists). */
 	files: readonly string[];
+}
+
+/** One `$app/manifest` entry: a path below the app's root. */
+export interface ManifestFile {
+	path: string;
+}
+
+/** Licence texts are not part of the precached shell, and neither is a stray `.DS_Store`. */
+const NOT_IN_SHELL = /\.(txt|DS_Store)$/i;
+
+const rootRelative = (path: string): string => (path.startsWith('/') ? path : `/${path}`);
+
+/**
+ * The worker's build lists from SvelteKit's `$app/manifest`: the hashed app files (`immutable`) and the static files
+ * (`assets`), as root-relative URLs, the licence texts and `.DS_Store` files left out. (SvelteKit 2 filtered the
+ * static files through `serviceWorker.files`, which SvelteKit 3 removed.)
+ */
+export function shellLists(
+	immutable: readonly ManifestFile[],
+	assets: readonly ManifestFile[]
+): { build: string[]; files: string[] } {
+	return {
+		build: immutable.map((f) => rootRelative(f.path)),
+		files: assets.map((f) => f.path).filter((p) => !NOT_IN_SHELL.test(p)).map(rootRelative)
+	};
 }
 
 export function startWorker(scope: SwScope, config: WorkerConfig): void {

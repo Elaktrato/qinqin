@@ -1,6 +1,6 @@
-import type { AdminUserDto } from '$lib/api/adminUsers';
-import { t, type MessageKey } from '$lib/i18n';
-import { formatRelative } from '$lib/i18n/format';
+import type { AdminUserDto } from '#lib/api/adminUsers.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
+import { formatRelative } from '#lib/i18n/format.ts';
 import { hasSecondStep } from './mfaResetView';
 import { userPatchNeedsReauth, type UserPatchChange } from './adminReauthRules';
 
@@ -160,7 +160,7 @@ const UPPER = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 const LOWER = 'abcdefghijkmnopqrstuvwxyz';
 const DIGITS = '23456789';
 
-type Fill = (bytes: Uint8Array) => Uint8Array;
+type Fill = (bytes: Uint8Array<ArrayBuffer>) => Uint8Array<ArrayBuffer>;
 const cryptoFill: Fill = (b) => crypto.getRandomValues(b);
 
 /** Rounds of random bytes a draw may take before the source counts as broken (a real one needs one or two). */

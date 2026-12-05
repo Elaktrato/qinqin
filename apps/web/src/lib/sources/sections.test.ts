@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { coreFeatures } from '$lib/features';
+import { coreFeatures } from '#lib/features/index.ts';
 import type { SourceCredit } from './credits';
 
 // The reader's credits as its v0.3.0 manifest declared them (licensing first:

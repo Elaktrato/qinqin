@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { tick } from 'svelte';
-	import { apiErrorBody } from '$lib/api/client';
-	import { resetUserMfa } from '$lib/api/adminUsers';
+	import { apiErrorBody } from '#lib/api/client.ts';
+	import { resetUserMfa } from '#lib/api/adminUsers.ts';
 	import ReauthFields from './ReauthFields.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import Dialog from '$lib/ui/Dialog.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import Dialog from '#lib/ui/Dialog.svelte';
 	import { resetError, resetLines, type MfaFactors } from './mfaResetView';
 	import { reauthBody, reauthFocus, reauthNeedsCode, reauthReady } from './reauth';
-	import { useApp } from '$lib/context/context';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	// Confirmation for resetting someone else's two-step sign-in: says what

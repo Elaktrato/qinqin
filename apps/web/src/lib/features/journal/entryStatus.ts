@@ -3,7 +3,7 @@
 // changed since the review (the text no longer has the hash the review was made for). Pure: the entries store keeps
 // one ReviewSummary per entry it read; undefined means not read (the list reads the newest 40), and shows no status.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import { textHash } from './textHash';
 import type { JournalEntry, Review } from './types';
 

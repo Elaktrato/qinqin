@@ -1,21 +1,21 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { tick } from 'svelte';
-	import { addSentence, getEntry } from '$lib/api/entries';
-	import type { LookupResult } from '$lib/api/types';
-	import { addCard } from '$lib/features/flashcards/commands/cards';
-	import { setKnownMark } from '$lib/studycore/commands/keyed';
-	import { GENERAL_DECK_ID } from '$lib/studycore/types';
-	import { getStudyData, hasCard } from '$lib/studycore/data';
-	import { PROMPT_MIN_COUNT } from '$lib/lookups/lookups';
-	import type { Deck } from '$lib/studycore/types';
+	import { addSentence, getEntry } from '#lib/api/entries.ts';
+	import type { LookupResult } from '#lib/api/types.ts';
+	import { addCard } from '#lib/features/flashcards/commands/cards.ts';
+	import { setKnownMark } from '#lib/studycore/commands/keyed.ts';
+	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+	import { getStudyData, hasCard } from '#lib/studycore/data.ts';
+	import { PROMPT_MIN_COUNT } from '#lib/lookups/lookups.ts';
+	import type { Deck } from '#lib/studycore/types.ts';
 	import { popupWritten } from './browse';
-	import { Icon, IconTile, Menu, MenuItem } from '$lib/ui';
+	import { Icon, IconTile, Menu, MenuItem } from '#lib/ui/index.ts';
 	import { bookSentence, resolveBookSentence } from './sentence';
 	import { autoSaveApplies, saveBookSentence, type SaveDeps, type SaveOutcome } from './savedSentences';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 	import type { BookPlace } from './useLookup.svelte';
-	import type { SentenceSourceRequest } from '$lib/api/types';
+	import type { SentenceSourceRequest } from '#lib/api/types.ts';
 	const session = useSession();
 
 	// The study actions of one popup entry (design §9 "Reader", #102): the

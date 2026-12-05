@@ -5,7 +5,7 @@
 // Day boundaries are the learner's day (lib/time/studyDay.ts), recomputed
 // for the whole log, so every device agrees on what "today" is.
 
-import { addDays, type StudyDay } from '$lib/time/studyDay';
+import { addDays, type StudyDay } from '#lib/time/studyDay.ts';
 import { isVacationDay, type Run } from './vacation';
 import { COURSE_STEP_XP, type CourseStep } from './courseCounting';
 import type { DrillAnswer } from './drills';

@@ -1,12 +1,12 @@
-import { randomKey } from '$lib/studycore/newOrder';
-import { contextFor, UTC_CONTEXT, type StudyContext } from '$lib/studycore/studyContext';
+import { randomKey } from '#lib/studycore/newOrder.ts';
+import { contextFor, UTC_CONTEXT, type StudyContext } from '#lib/studycore/studyContext.ts';
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { studyDay, type ZoneChange } from '$lib/time/studyDay';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { studyDay, type ZoneChange } from '#lib/time/studyDay.ts';
 import fixtures from '../../../../../../../docs/contracts/levels/character-level-queue.json';
 import idFixtures from '../../../../../../../docs/contracts/levels/level-card-ids.json';
-import { newCardId } from '$lib/studycore/canonical';
+import { newCardId } from '#lib/studycore/canonical.ts';
 import {
 	buildLevelPlan,
 	buildLevelQueue,
@@ -18,9 +18,9 @@ import {
 	type LevelEntry,
 	type LevelUnit
 } from './levelQueue';
-import type { StudyCardKind } from '$lib/studycore/types';
-import type { ReviewEvent, ReviewGrade, StudyCard } from '$lib/studycore/types';
-import * as build from '$lib/testing/study';
+import type { StudyCardKind } from '#lib/studycore/types.ts';
+import type { ReviewEvent, ReviewGrade, StudyCard } from '#lib/studycore/types.ts';
+import * as build from '#lib/testing/study.ts';
 
 const eventId = (n: number): string => build.eventId(n);
 

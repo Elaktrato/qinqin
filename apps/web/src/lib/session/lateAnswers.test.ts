@@ -2,7 +2,7 @@
 // per-user state afterwards: the workspace list and the plugin states. And ending the session empties the content-keyed memos.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { WORKSPACE_KEY } from '$lib/workspace/workspaces.svelte';
+import { WORKSPACE_KEY } from '#lib/workspace/workspaces.svelte.ts';
 import { newSession, testContext, workspacesState } from '../testing/context';
 
 function storage(): Storage {
@@ -71,8 +71,8 @@ describe('a new session starts with empty content-keyed memos (#173, record 0009
 		const { summaryStats, weekSummary } = await import('../weekly/summary');
 		const { reachedFromLog, reachedStats } = await import('../milestones/reached');
 		const { studyDay } = await import('../time/studyDay');
-		const { IDENTITY_CLOCK } = await import('$lib/studycore/studyClock');
-		const { DEFAULT_W } = await import('$lib/studycore/fsrsParams');
+		const { IDENTITY_CLOCK } = await import('#lib/studycore/studyClock.ts');
+		const { DEFAULT_W } = await import('#lib/studycore/fsrsParams.ts');
 		const ctx = testContext();
 		const day = studyDay([]);
 		const now = Date.parse('2026-11-17T12:00:00Z');

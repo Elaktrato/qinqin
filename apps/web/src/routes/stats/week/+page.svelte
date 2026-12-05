@@ -3,16 +3,16 @@
 	// weeks browsable by link (?week=<Monday>). All logic lives in
 	// lib/weekly (week.ts for the URL, loadWeek.ts for the load).
 	import { untrack } from 'svelte';
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { usesHan } from '$lib/languages';
-	import { errorText } from '$lib/api/apiErrors';
-	import { onContextStale } from '$lib/studycore/currentContext';
-	import IconButton from '$lib/ui/IconButton.svelte';
-	import { ALL_WORKSPACES, onStudyChange } from '$lib/studycore/data';
-	import { loadWeek, loadWeekCharacters, type WeekView } from '$lib/weekly/loadWeek';
-	import WeekSummary from '$lib/weekly/WeekSummary.svelte';
+	import { usesHan } from '#lib/languages/index.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { onContextStale } from '#lib/studycore/currentContext.ts';
+	import IconButton from '#lib/ui/IconButton.svelte';
+	import { ALL_WORKSPACES, onStudyChange } from '#lib/studycore/data.ts';
+	import { loadWeek, loadWeekCharacters, type WeekView } from '#lib/weekly/loadWeek.ts';
+	import WeekSummary from '#lib/weekly/WeekSummary.svelte';
 	import {
 		hasPreviousWeek,
 		nextWeek,
@@ -20,17 +20,17 @@
 		previousWeek,
 		weekHref,
 		weekRedirect
-	} from '$lib/weekly/week';
-	import { weekHeading, type CharactersState } from '$lib/weekly/weekText';
-	import MilestoneCard from '$lib/milestones/MilestoneCard.svelte';
-	import MilestoneHistory from '$lib/milestones/MilestoneHistory.svelte';
-	import { loadMilestones, markSeen, type MilestonesView } from '$lib/milestones/loadMilestones';
-	import { MILESTONE_TEXT } from '$lib/milestones/milestoneText';
-	import type { Timelines } from '$lib/weekly/replay';
-	import type { CharRow } from '$lib/api/types';
-	import type { StudyCard } from '$lib/studycore/types';
-	import { useSession } from '$lib/context/context';
-	import PlanWeekLine from '$lib/studyplan/PlanWeekLine.svelte';
+	} from '#lib/weekly/week.ts';
+	import { weekHeading, type CharactersState } from '#lib/weekly/weekText.ts';
+	import MilestoneCard from '#lib/milestones/MilestoneCard.svelte';
+	import MilestoneHistory from '#lib/milestones/MilestoneHistory.svelte';
+	import { loadMilestones, markSeen, type MilestonesView } from '#lib/milestones/loadMilestones.ts';
+	import { MILESTONE_TEXT } from '#lib/milestones/milestoneText.ts';
+	import type { Timelines } from '#lib/weekly/replay.ts';
+	import type { CharRow } from '#lib/api/types.ts';
+	import type { StudyCard } from '#lib/studycore/types.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import PlanWeekLine from '#lib/studyplan/PlanWeekLine.svelte';
 
 
 	const session = useSession();
@@ -135,14 +135,14 @@
 	}
 
 	function go(target: string): void {
-		// keepFocus: the arrow is still there after the week changed, so focus
+		// reset: false: the arrow is still there after the week changed, so focus
 		// stays on it instead of falling to the page.
-		void goto(weekHref(target, today), { keepFocus: true, noScroll: true }).catch(() => {});
+		void goto(weekHref(target, today), { reset: false }).catch(() => {});
 	}
 
 	$effect(() => {
 		const href = weekRedirect(param, today);
-		if (href !== null) void goto(href, { replaceState: true, keepFocus: true, noScroll: true }).catch(() => {});
+		if (href !== null) void goto(href, { replace: true, reset: false }).catch(() => {});
 	});
 	$effect(() => {
 		void load(workspaceId, language, monday);

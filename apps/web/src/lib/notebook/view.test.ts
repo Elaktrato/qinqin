@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Course } from '$lib/api/courses';
-import type { DrillDef, DrillItem } from '$lib/features/practice/types';
-import type { NotebookItem } from '$lib/studycore/notebook';
-import type { StudyCard } from '$lib/studycore/types';
+import type { Course } from '#lib/api/courses.ts';
+import type { DrillDef, DrillItem } from '#lib/features/practice/types.ts';
+import type { NotebookItem } from '#lib/studycore/notebook.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
 import { drillsNamed, linkedItems, notebookCardIds, notebookSections, parseNotebookRoute, practiseRound, rowOf, type NotebookContext } from './view';
 
 const card: StudyCard = { id: 'c-vocab-1', kind: 'vocab', entryId: 1, written: '学习', deckIds: ['general'], createdAt: '2026-11-01T00:00:00Z' };

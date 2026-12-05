@@ -2,8 +2,8 @@
 // browser's authenticator, send the answer back. The components only call
 // these; the browser and the API are passed in so tests run without either.
 
-import * as passkeyApi from '$lib/api/passkeys';
-import type { LoginBody } from '$lib/api/mfa';
+import * as passkeyApi from '#lib/api/passkeys.ts';
+import type { LoginBody } from '#lib/api/mfa.ts';
 import { creationOptions, credentialJSON, requestOptions } from './webauthn';
 
 type Api = typeof passkeyApi;

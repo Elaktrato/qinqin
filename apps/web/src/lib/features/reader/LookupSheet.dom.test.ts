@@ -1,12 +1,12 @@
 import { LOOKUP_SHEET_HEIGHT_PCT } from './lookupSheet';
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { LookupResult } from '$lib/api/types';
+import type { LookupResult } from '#lib/api/types.ts';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	getStudyData: vi.fn(async () => ({ decks: [], cards: [] })),
 	hasCard: vi.fn(() => false)
 }));
@@ -294,6 +294,6 @@ describe('the lookup on the phone (#102)', () => {
 	});
 
 	it('the Sheet is lib/ui/Sheet (the journal reuses it)', () => {
-		expect(sheetSource).toMatch(/import \{[^}]*\bSheet\b[^}]*\} from '\$lib\/ui'/);
+		expect(sheetSource).toMatch(/import \{[^}]*\bSheet\b[^}]*\} from '#lib\/ui\/index\.ts'/);
 	});
 });

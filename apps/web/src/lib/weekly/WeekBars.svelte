@@ -4,9 +4,9 @@
 	// The bars are decorative (aria-hidden); each column's tooltip and a
 	// visually hidden list carry the day and both amounts, and the legend
 	// names the two weeks (design §9, "never colour alone").
-	import { t } from '$lib/i18n';
-	import { formatNumber, formatWeekday } from '$lib/i18n/format';
-	import { addDays } from '$lib/time/studyDay';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber, formatWeekday } from '#lib/i18n/format.ts';
+	import { addDays } from '#lib/time/studyDay.ts';
 	import type { WeekDay, WeekSummary } from './summary';
 	import { dayShort, weekRangeShort } from './weekText';
 

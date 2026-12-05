@@ -6,15 +6,15 @@
 	// knowledge only and writes nothing. The maths is pure (./levelCheck.ts,
 	// docs/superpowers/specs/2026-11-26-level-check-design.md).
 	import { goto } from '$app/navigation';
-	import { getSchemes } from '$lib/api/schemes';
-	import type { Scheme } from '$lib/api/types';
-	import { useSession } from '$lib/context/context';
-	import { levelSessionConfig, loadedSetup } from '$lib/features/flashcards/decks/studyStart';
-	import { t } from '$lib/i18n';
-	import { formatPercent } from '$lib/i18n/format';
-	import { here } from '$lib/routing/here';
-	import { saveConfig } from '$lib/features/flashcards/session/session';
-	import { Button, Chip, Section, Select } from '$lib/ui';
+	import { getSchemes } from '#lib/api/schemes.ts';
+	import type { Scheme } from '#lib/api/types.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { levelSessionConfig, loadedSetup } from '#lib/features/flashcards/decks/studyStart.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatPercent } from '#lib/i18n/format.ts';
+	import { here } from '#lib/routing/here.ts';
+	import { saveConfig } from '#lib/features/flashcards/session/session.ts';
+	import { Button, Chip, Section, Select } from '#lib/ui/index.ts';
 	import { nonEmptyLevels } from './declare';
 	import { loadKnownIndex } from './knownIndexLoad';
 	import { SAMPLE_SIZE, checkEstimate, planCheck, type CheckPlan, type Readiness } from './levelCheck';

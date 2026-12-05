@@ -1,10 +1,10 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', async () => {
-	const state = await import('$lib/testing/appState.svelte');
+	const state = await import('#lib/testing/appState.svelte.ts');
 	return {
 		goto: vi.fn((href: string) => {
 			state.setUrl(href);
@@ -12,14 +12,14 @@ vi.mock('$app/navigation', async () => {
 		})
 	};
 });
-vi.mock('$lib/api/characters', () => ({ fetchCharacters: vi.fn() }));
-vi.mock('$lib/api/components', () => ({ fetchComponents: vi.fn() }));
+vi.mock('#lib/api/characters.ts', () => ({ fetchCharacters: vi.fn() }));
+vi.mock('#lib/api/components.ts', () => ({ fetchComponents: vi.fn() }));
 
-import { fetchCharacters } from '$lib/api/characters';
-import { fetchComponents } from '$lib/api/components';
-import type { CharRow } from '$lib/api/types';
-import { page, setUrl } from '$lib/testing/appState.svelte';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { fetchCharacters } from '#lib/api/characters.ts';
+import { fetchComponents } from '#lib/api/components.ts';
+import type { CharRow } from '#lib/api/types.ts';
+import { page, setUrl } from '#lib/testing/appState.svelte.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import Page from './+page.svelte';
 
 let ctx: TestContext = testContext();

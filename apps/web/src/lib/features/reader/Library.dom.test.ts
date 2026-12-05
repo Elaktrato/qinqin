@@ -1,13 +1,13 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // #322: the Shared with you section (its own tests: LibrarySharing.dom.test.ts).
-vi.mock('$lib/api/libraryShare', async (orig) => ({
-	...(await orig<typeof import('$lib/api/libraryShare')>()),
+vi.mock('#lib/api/libraryShare.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/api/libraryShare.ts')>()),
 	loadSharedBooks: vi.fn(() => Promise.resolve({ withMe: [], mine: [] }))
 }));
-vi.mock('$lib/api/library', () => ({
+vi.mock('#lib/api/library.ts', () => ({
 	listBooks: vi.fn(),
 	listAllBooks: vi.fn(),
 	previewImport: vi.fn(),
@@ -15,11 +15,11 @@ vi.mock('$lib/api/library', () => ({
 	deleteBook: vi.fn()
 }));
 
-import { deleteBook, listAllBooks, listBooks } from '$lib/api/library';
-import { installCatalogue, resetCatalogue } from '$lib/i18n';
-import ja from '$lib/i18n/messages/ja.json';
-import type { Book } from '$lib/api/types';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { deleteBook, listAllBooks, listBooks } from '#lib/api/library.ts';
+import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
+import ja from '#lib/i18n/messages/ja.json';
+import type { Book } from '#lib/api/types.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import Library from './Library.svelte';
 
 let ctx: TestContext = testContext();

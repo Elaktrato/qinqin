@@ -2,9 +2,9 @@
 	// The maintenance banner (#340): on every page, signed in or not, while the server is in maintenance. The
 	// shared base Banner (#320) in its important tone; the administrator's message is plain text, line breaks
 	// kept. A polite live region that is always mounted, so its arrival and its end are announced.
-	import { useApp } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { Banner } from '$lib/ui';
+	import { useApp } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Banner } from '#lib/ui/index.ts';
 	import { maintenanceEndText } from './state.svelte';
 
 	const app = useApp();

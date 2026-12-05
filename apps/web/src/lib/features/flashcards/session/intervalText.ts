@@ -4,8 +4,8 @@
 // contract (docs/contracts/scheduler/README.md, "Interval text"; fixture
 // interval-text.json); the text is the format locale's.
 
-import { t } from '$lib/i18n';
-import { formatNumber, formatRelative } from '$lib/i18n/format';
+import { t } from '#lib/i18n/index.ts';
+import { formatNumber, formatRelative } from '#lib/i18n/format.ts';
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;

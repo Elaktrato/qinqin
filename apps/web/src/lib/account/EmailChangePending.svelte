@@ -1,10 +1,10 @@
 <script lang="ts">
 	// The pending change of a confirmed address (#378, docs/contracts/auth/email-change.json), from library parts
 	// only (#366 restyles the account screen): what it waits for, the new address's code, and cancelling it.
-	import { errorText } from '$lib/api/apiErrors';
-	import { cancelEmailChange, type EmailChange } from '$lib/api/account';
-	import { t } from '$lib/i18n';
-	import { Button, Notice } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { cancelEmailChange, type EmailChange } from '#lib/api/account.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Notice } from '#lib/ui/index.ts';
 	import EmailVerify from './EmailVerify.svelte';
 	import { emailChangeSteps } from './emailChangeView';
 

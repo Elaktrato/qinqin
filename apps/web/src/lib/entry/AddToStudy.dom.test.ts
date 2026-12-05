@@ -1,19 +1,19 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/features/flashcards/commands/cards', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/features/flashcards/commands/cards')>()),
+vi.mock('#lib/features/flashcards/commands/cards.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/features/flashcards/commands/cards.ts')>()),
 	addCard: vi.fn(async () => ({}))
 }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	getStudyData: vi.fn(async () => ({ decks: [], cards: [] })),
 	hasCard: vi.fn(() => false)
 }));
 
-import { addCard } from '$lib/features/flashcards/commands/cards';
-import { getStudyData, hasCard } from '$lib/studycore/data';
+import { addCard } from '#lib/features/flashcards/commands/cards.ts';
+import { getStudyData, hasCard } from '#lib/studycore/data.ts';
 import AddToStudy from './AddToStudy.svelte';
 
 let ctx: TestContext = testContext();

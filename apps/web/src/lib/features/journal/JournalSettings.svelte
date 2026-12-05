@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { plainText } from './editorLogic';
-	import { t } from '$lib/i18n';
-	import { formatNumber } from '$lib/i18n/format';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
 	import { onMount } from 'svelte';
-	import type { Workspace } from '$lib/api/types';
+	import type { Workspace } from '#lib/api/types.ts';
 	import { codePoints } from './entryDraft';
 	import { EXPLANATION_LANGUAGES } from './languages';
 	import { journalHref } from './route';
 	import { getJournalSettings, saveJournalSettings } from './store';
-	import { Button, Field, Select } from '$lib/ui';
+	import { Button, Field, Select } from '#lib/ui/index.ts';
 
 	let { workspace }: { workspace: Workspace } = $props();
 

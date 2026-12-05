@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allWidgets } from '$lib/widgets/registry';
+import { allWidgets } from '#lib/widgets/registry.ts';
 import type { FeatureSwitch } from './switches.svelte';
 import { FLASHCARDS_ID, GRAMMAR_ID, JOURNAL_ID, READER_ID, STATS_ID, coreFeatures, featureById, featureEnabled, featureKnownOff, findFeature, widgetFeatures, widgetOffFeature } from './index';
 

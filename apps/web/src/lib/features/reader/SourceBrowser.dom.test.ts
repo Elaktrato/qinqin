@@ -1,8 +1,8 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/library', () => ({
+vi.mock('#lib/api/library.ts', () => ({
 	listSources: vi.fn(),
 	listBooks: vi.fn(),
 	browseSource: vi.fn(),
@@ -11,9 +11,9 @@ vi.mock('$lib/api/library', () => ({
 	gradedCatalogue: vi.fn()
 }));
 
-import { browseSource, listBooks, listSources } from '$lib/api/library';
-import type { SourceInfo, SourceResult } from '$lib/api/types';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { browseSource, listBooks, listSources } from '#lib/api/library.ts';
+import type { SourceInfo, SourceResult } from '#lib/api/types.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import SourceBrowser from './SourceBrowser.svelte';
 
 let ctx: TestContext = testContext();

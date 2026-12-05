@@ -4,9 +4,9 @@
 // "Save this sentence" or, with the workspace's `reader.saveSentences` on,
 // whenever such a word is looked up. No limit per word (owner).
 
-import { compareCanonical } from '$lib/studycore/canonical';
-import { GENERAL_DECK_ID, type StudyCard } from '$lib/studycore/types';
-import type { SentenceSourceRequest } from '$lib/api/types';
+import { compareCanonical } from '#lib/studycore/canonical.ts';
+import { GENERAL_DECK_ID, type StudyCard } from '#lib/studycore/types.ts';
+import type { SentenceSourceRequest } from '#lib/api/types.ts';
 import { adoptSource, wantsSource, type SourcedSentence } from './sentence';
 
 /** The contract's whitespace: a run of these is one space in a sentence's text. */

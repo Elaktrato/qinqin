@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CharRow } from '$lib/api/types';
+import type { CharRow } from '#lib/api/types.ts';
 import type { CellState } from './charGroups';
 import {
 	FIRST_BATCH,
@@ -240,7 +240,7 @@ describe('nextBatchOwner', () => {
 
 describe('stage names', () => {
 	it('are the word states’ names (one scale for words and characters, lib/stages)', async () => {
-		const { WORD_STATES } = await import('$lib/stats/wordStates');
+		const { WORD_STATES } = await import('#lib/stats/wordStates.ts');
 		expect(STAGE_INFO.slice(1).map((s) => s.label)).toEqual(WORD_STATES.map((s) => s.label));
 		expect(STAGE_INFO.map((s) => s.label)).toEqual(['Not studied', 'New', 'Learning', 'Young', 'Mature', 'Mastered']);
 	});

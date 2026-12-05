@@ -2,11 +2,11 @@
 	// The server defaults of the permissions (#319): what people in no group may do, and what a group set to
 	// "server default" gives. All allowed out of the box.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { adminPermissions, setPermissionDefaults, type AdminPermissions, type PermissionKey } from '$lib/api/permissions';
-	import { defaultRows } from '$lib/groups/permissionsView';
-	import { t } from '$lib/i18n';
-	import { Section } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { adminPermissions, setPermissionDefaults, type AdminPermissions, type PermissionKey } from '#lib/api/permissions.ts';
+	import { defaultRows } from '#lib/groups/permissionsView.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Section } from '#lib/ui/index.ts';
 
 	let data = $state<AdminPermissions | null>(null);
 	let error = $state('');

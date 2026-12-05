@@ -2,14 +2,14 @@
 	// One practice round (recognise, recall, read, type or write): ten questions, feedback after each, a score at the end.
 	// The round is built once from the progress at its start; each answer goes to `onanswer`, which records it.
 	import { untrack } from 'svelte';
-	import { t } from '$lib/i18n';
-	import PlayButton from '$lib/components/PlayButton.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import Field from '$lib/ui/Field.svelte';
-	import { isImeKey } from '$lib/ui/ime';
+	import { t } from '#lib/i18n/index.ts';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import Field from '#lib/ui/Field.svelte';
+	import { isImeKey } from '#lib/ui/ime.ts';
 	import { keyboardNote, modeLabel, promptLabel, systemLabel } from './labels';
 	import { buildRound } from './queue';
-	import type { CharOutcome } from '$lib/exercises/writing';
+	import type { CharOutcome } from '#lib/exercises/writing.ts';
 	import { advance, startRun, submit, type RunState } from './run';
 	import { scriptsHref } from './route';
 	import type { ItemState } from './progress';
@@ -17,7 +17,7 @@
 	import ScriptsWritePad from './ScriptsWritePad.svelte';
 	import { writeAnswer, writeVerdict } from './write';
 	import { hidesRomaji, ROMAJI_ANSWER_MODES } from './romaji';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 
 	let {
 		system,

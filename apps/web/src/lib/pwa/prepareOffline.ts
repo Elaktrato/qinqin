@@ -5,12 +5,12 @@
 // burying, the learner's day), not a copy of its rules.
 
 import { entryPath } from '../api/entries';
-import { deckSessionPlan, type DeckSessionOptions } from '$lib/features/flashcards/session/cardFlow';
-import { writableChars } from '$lib/exercises/writing';
-import type { StudyContext } from '$lib/studycore/studyContext';
-import { type StudyHistory } from '$lib/studycore/types';
-import { enabledKinds } from '$lib/studycore/deckSettings';
-import { setupDeckIds, setupKinds, type StudySetup } from '$lib/features/flashcards/setup/setup';
+import { deckSessionPlan, type DeckSessionOptions } from '#lib/features/flashcards/session/cardFlow.ts';
+import { writableChars } from '#lib/exercises/writing.ts';
+import type { StudyContext } from '#lib/studycore/studyContext.ts';
+import { type StudyHistory } from '#lib/studycore/types.ts';
+import { enabledKinds } from '#lib/studycore/deckSettings.ts';
+import { setupDeckIds, setupKinds, type StudySetup } from '#lib/features/flashcards/setup/setup.ts';
 import type { OfflineState } from './offlineState.svelte';
 
 /** The API reads every page of the app shell needs, besides the study data. */

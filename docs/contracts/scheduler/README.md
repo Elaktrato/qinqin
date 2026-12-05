@@ -38,7 +38,7 @@ so the UTC time of day is preserved. No runs: both are the identity.
 
 ## FSRS (`fsrs.json`, generated)
 
-The scheduler is **ts-fsrs 5.4.2** (`tsFsrs` in the file), used as `fsrs({w})`: only the weights `w` are
+The scheduler is **ts-fsrs 6.0.1** (`tsFsrs` in the file) with its FSRS-6 model, used as `fsrs({w})`: only the weights `w` are
 passed, every other option is the library default. `parameters` in the file is the full
 `generatorParameters()` object, i.e. exactly:
 
@@ -57,7 +57,7 @@ Grades map 1 Again, 2 Hard, 3 Good, 4 Easy. States: 0 New, 1 Learning, 2 Review,
 - **Weights** (`weights` cases; web `studycore/fsrsParams.ts` `checkWeights`, `validWeights`): a weight list is
   17, 19 or 21 JSON numbers, all finite (ts-fsrs `checkParameters`), each raw value inside
   `clampRanges[i]` (`CLAMP_PARAMETERS(2, true)`, by position, ends included). A value outside is **rejected**,
-  never clipped. A valid list is migrated to 21 by ts-fsrs `migrateParameters` (19: append `0, 0.5`; 17: convert
+  never clipped. A valid list is migrated to 21 by ts-fsrs `clipFSRS6Parameters` then `migrateFSRS6Parameters` (`ts-fsrs/models/fsrs-6`; ts-fsrs 5's `migrateParameters` in two steps) (19: append `0, 0.5`; 17: convert
   w4..w6 and append `0, 0, 0, 0.5`). `expect` gives `{ok: true, migrated}` or `{ok: false, reason, position?}`
   with `reason` `notNumbers` | `nonFinite` | `length` | `range` and the 1-based position. `1e999` in the file
   is Infinity: read the file with a parser that maps it so (a JSON import that makes it `null` does not test the
@@ -74,8 +74,8 @@ Grades map 1 Again, 2 Hard, 3 Good, 4 Easy. States: 0 New, 1 Learning, 2 Review,
   migrated set gives the 21 migrated weights and the list it came `from`). `points` is the card after **every**
   review: `due`, `stability`, `difficulty`, `state`, `reps`, `lapses`, `scheduled_days`, `learning_steps`. The
   cases cover both learning steps, Again in learning and relearning, Hard and Easy from new, lapses after months,
-  sub-day reviews of a review card, early and very late reviews, the maximum interval (ts-fsrs 5.4.2 reports
-  `scheduled_days` 36502 there while stability is capped at 36500: pinned as the library does it), two reviews
+  sub-day reviews of a review card, early and very late reviews, the maximum interval (`scheduled_days` 36500 there, the cap, as ts-fsrs 6 enforces it;
+  5.4.2 reported 36502), two reviews
   in the same instant ordered by id, a custom 21-weight set and migrated 17- and 19-weight sets. Compare `due`
   exactly and the numbers to 8 decimals. The web decodes the four members it stores (`due`, `stability`,
   `difficulty`, `state`) through `scheduleTimeline` and checks with a spy that `scheduler.ts` passes only `{w}` to

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { IconButton } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { IconButton } from '#lib/ui/index.ts';
 	import { HIGHLIGHT_COLORS } from './highlights';
 	import { HIGHLIGHT_IN, type HighlightActions } from './highlightUi';
 

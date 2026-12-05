@@ -10,24 +10,24 @@
 	// session.studyModal. No koi here (the koi are behind Study all on Home and the Study place, never under these
 	// controls; Ruling in the #358 plan).
 	import { goto } from '$app/navigation';
-	import { errorText } from '$lib/api/apiErrors';
-	import { useApp, useSession } from '$lib/context/context';
-	import { PHONE_MEDIA_QUERY } from '$lib/frame/breakpoint';
-	import { t } from '$lib/i18n';
-	import { formatNumber } from '$lib/i18n/format';
-	import { here } from '$lib/routing/here';
-	import { vacationBanner, vacationStatus } from '$lib/settings/vacationForm';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { useApp, useSession } from '#lib/context/context.ts';
+	import { PHONE_MEDIA_QUERY } from '#lib/frame/breakpoint.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import { here } from '#lib/routing/here.ts';
+	import { vacationBanner, vacationStatus } from '#lib/settings/vacationForm.ts';
 	import { newSessionSeed, saveConfig } from '../session/session';
 	import { setupSessionConfig } from './setup';
 	import { companionNote, plansOffline, showCompanionNote } from '../session/sessionStart';
-	import type { StudyCardKind } from '$lib/studycore/types';
-	import { Button, Dialog, IconButton, InlineChoice, Row, SectionHeading, Sheet, SwitchRow } from '$lib/ui';
+	import type { StudyCardKind } from '#lib/studycore/types.ts';
+	import { Button, Dialog, IconButton, InlineChoice, Row, SectionHeading, Sheet, SwitchRow } from '#lib/ui/index.ts';
 	import UnreadableRowsNotice from '../UnreadableRowsNotice.svelte';
 	import PracticeView from './PracticeView.svelte';
 	import FocusView from './FocusView.svelte';
 	import StudyChoose from './StudyChoose.svelte';
 	import type { FocusSource } from '../session/focusPlan';
-	import { hasCharacterMap } from '$lib/languages/profiles';
+	import { hasCharacterMap } from '#lib/languages/profiles.ts';
 	import type { PracticeConfig } from '../session/practiceSession';
 	import { createSetupPlanner } from './setupPlanner.svelte';
 	import { chipPatch, hiddenTypesText, noteText, startLength, whatLine, visibleChips } from './studyModalView';

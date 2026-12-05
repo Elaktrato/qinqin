@@ -1,7 +1,7 @@
 // Character origins (#230, contract 74, docs/contracts/origins/): an entry's origin (GET
 // /api/entries/{id}/origin, signed in) and the installed packs' credits (GET /api/origin-packs, public).
 import { api } from './client';
-import { decodeOriginAnswer, type EntryOrigin } from '$lib/origins/answer';
+import { decodeOriginAnswer, type EntryOrigin } from '#lib/origins/answer.ts';
 
 /** getEntryOrigin is the entry's origin, or null when it has none (or the answer is malformed). */
 export async function getEntryOrigin(entryId: number): Promise<EntryOrigin | null> {

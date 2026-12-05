@@ -1,10 +1,10 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
-import type { LookupResult } from '$lib/api/types';
+import type { LookupResult } from '#lib/api/types.ts';
 import source from './EntryCard.svelte?raw';
 import EntryCard from './EntryCard.svelte';
-import { testContext, updateWorkspaces } from '$lib/testing/context';
-import type { Workspace } from '$lib/api/types';
+import { testContext, updateWorkspaces } from '#lib/testing/context.ts';
+import type { Workspace } from '#lib/api/types.ts';
 
 function sense(dictionaryId: number, gloss: string) {
 	return { dictionaryId, dictionaryName: `d${dictionaryId}`, pos: [], tags: [], glosses: [gloss], xrefs: [] };

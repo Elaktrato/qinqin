@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { DEFAULT_LIMITS, type LimitPair } from '$lib/studycore/limits';
-	import { saveDeckLimits } from '$lib/features/flashcards/commands/settings';
-	import { getStudyData } from '$lib/studycore/data';
+	import { t } from '#lib/i18n/index.ts';
+	import { DEFAULT_LIMITS, type LimitPair } from '#lib/studycore/limits.ts';
+	import { saveDeckLimits } from '#lib/features/flashcards/commands/settings.ts';
+	import { getStudyData } from '#lib/studycore/data.ts';
 	import LimitField from './LimitField.svelte';
 	import {
 		deckFieldFrom,
@@ -11,8 +11,8 @@
 		workspaceChoiceLabel,
 		type FieldState
 	} from './limitsForm';
-	import { Button } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
+	import { Button } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	// The per-deck daily limit control (deck settings page, General included):

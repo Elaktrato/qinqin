@@ -2,12 +2,12 @@
 	// Settings -> Admin -> Dashboard (#338, docs/contracts/dashboard/): totals for the whole server, each part linking
 	// to its detail section. Nothing here names a person.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { getDashboard, type DashboardAnswer, type DashboardDays } from '$lib/api/dashboard';
-	import { t } from '$lib/i18n';
-	import { formatDateTime, formatNumber } from '$lib/i18n/format';
-	import { ADMIN_SECTION_LABELS, adminSectionHref, type AdminSection } from '$lib/settings/tabs';
-	import { Button, Section, Select, Stat } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { getDashboard, type DashboardAnswer, type DashboardDays } from '#lib/api/dashboard.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDateTime, formatNumber } from '#lib/i18n/format.ts';
+	import { ADMIN_SECTION_LABELS, adminSectionHref, type AdminSection } from '#lib/settings/tabs.ts';
+	import { Button, Section, Select, Stat } from '#lib/ui/index.ts';
 	import { METRIC_LABELS, USAGE_METRICS, runResult, updateResult, usageBars, usageTotal, type UsageMetric } from './dashboardView';
 	import { LEVEL_LABELS } from './healthView';
 	import { CATEGORY_LABELS, formatSize } from './storageView';

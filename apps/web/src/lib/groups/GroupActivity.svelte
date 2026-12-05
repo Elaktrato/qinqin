@@ -1,11 +1,11 @@
 <script lang="ts">
 	// A group's activity for its group admins (#315, docs/contracts/user-overview/): each active member's days since
 	// they last studied and their reviews in the last 7 and 30 days. Numbers only, what members agreed to on joining.
-	import { errorText } from '$lib/api/apiErrors';
-	import { getGroupOverview, type GroupSort, type OverviewMember } from '$lib/api/overview';
-	import { GROUP_SORTS, PAGE_SIZE, inactiveOptions, reviewsLine, sinceLabel, sortOptions } from '$lib/admin/overviewView';
-	import { t } from '$lib/i18n';
-	import { Button, Chip, Section, Select } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { getGroupOverview, type GroupSort, type OverviewMember } from '#lib/api/overview.ts';
+	import { GROUP_SORTS, PAGE_SIZE, inactiveOptions, reviewsLine, sinceLabel, sortOptions } from '#lib/admin/overviewView.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Chip, Section, Select } from '#lib/ui/index.ts';
 	import { roleLabel } from './rules';
 
 	let { groupId }: { groupId: number } = $props();

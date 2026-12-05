@@ -2,8 +2,8 @@
 // most two at a time across the page, kept for the session. A scheme's
 // members change only when its pack is re-installed.
 
-import { getSchemeEntries } from '$lib/api/schemes';
-import type { EntryBase } from '$lib/api/types';
+import { getSchemeEntries } from '#lib/api/schemes.ts';
+import type { EntryBase } from '#lib/api/types.ts';
 import { levelItems, type LevelDeck } from './systemDecks';
 import type { LevelItemsCache } from '../../../context/caches';
 

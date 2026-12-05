@@ -2,7 +2,7 @@
 // pitch accent of an entry's readings, decoded leniently. Readings are kana; the answer
 // carries no romanisation.
 import { pattern, splitMorae, type PitchKind } from './pitch';
-import type { PitchAccentPattern } from '$lib/speaking/japanese';
+import type { PitchAccentPattern } from '#lib/speaking/japanese.ts';
 
 /** One served accent of a reading. */
 export interface PitchAccent {

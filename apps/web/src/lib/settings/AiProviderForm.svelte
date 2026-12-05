@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { ProviderInfo } from '$lib/api/ai';
-	import { t } from '$lib/i18n';
+	import type { ProviderInfo } from '#lib/api/ai.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { modelSuggestions, privacyNote } from './aiSettingsView';
-	import { Button, Field, Select } from '$lib/ui';
+	import { Button, Field, Select } from '#lib/ui/index.ts';
 
 	let {
 		builtin,

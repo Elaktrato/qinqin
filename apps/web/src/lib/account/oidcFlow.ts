@@ -6,8 +6,8 @@
 // with the handoff and the secret. A handoff without the secret is worthless,
 // so a stolen link or a flow started in another browser cannot sign anyone in.
 
-import type { MessageKey } from '$lib/i18n';
-import type { OidcComplete, OidcStart, ProviderButton } from '$lib/api/oidc';
+import type { MessageKey } from '#lib/i18n/index.ts';
+import type { OidcComplete, OidcStart, ProviderButton } from '#lib/api/oidc.ts';
 
 export const OIDC_FLOW_KEY = 'qinqin.oidc.flow';
 

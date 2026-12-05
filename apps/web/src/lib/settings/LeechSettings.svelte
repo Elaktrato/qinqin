@@ -3,17 +3,17 @@
 	// lapses a card is a leech and what happens then. One user-global row (`leech-policy`) for every
 	// workspace; read fresh before each write so another device's change is kept.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { useSession } from '$lib/context/context';
-	import { keyedData } from '$lib/sync/keyed';
-	import { saveLeechPolicy } from '$lib/studycore/commands/keyed';
-	import { LEECH_ACTIONS, LEECH_POLICY_KEY, parseLeechPolicy, writeLeechPolicy, type LeechAction, type LeechPolicy } from '$lib/studycore/leech';
-	import { flashcardsHref } from '$lib/features/flashcards/route';
-	import { LEECHES_QUERY } from '$lib/features/flashcards/session/leechStep';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { keyedData } from '#lib/sync/keyed.ts';
+	import { saveLeechPolicy } from '#lib/studycore/commands/keyed.ts';
+	import { LEECH_ACTIONS, LEECH_POLICY_KEY, parseLeechPolicy, writeLeechPolicy, type LeechAction, type LeechPolicy } from '#lib/studycore/leech.ts';
+	import { flashcardsHref } from '#lib/features/flashcards/route.ts';
+	import { LEECHES_QUERY } from '#lib/features/flashcards/session/leechStep.ts';
 	import { thresholdChoices } from './leechForm';
-	import Section from '$lib/ui/Section.svelte';
-	import Select from '$lib/ui/Select.svelte';
+	import Section from '#lib/ui/Section.svelte';
+	import Select from '#lib/ui/Select.svelte';
 
 	const session = useSession();
 	let {

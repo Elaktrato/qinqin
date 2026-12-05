@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 import { aiErrorView } from './aiErrors';
-import { apiErrorText } from '$lib/api/apiErrors';
+import { apiErrorText } from '#lib/api/apiErrors.ts';
 
 function err(status: number, error: string, message = '', retry?: number): ApiError {
 	return new ApiError(status, JSON.stringify({ error, message }), retry);

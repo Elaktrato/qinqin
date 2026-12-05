@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { SectionHeading } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { SectionHeading } from '#lib/ui/index.ts';
 	import type { WidgetStatus } from './types';
 
 	// The shared frame of every widget: an unboxed group (design §5: a box

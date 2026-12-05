@@ -1,14 +1,14 @@
-import { testContext } from '$lib/testing/context';
+import { testContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import contract from '../../../../../docs/contracts/updates/apply.json';
-import { ApiError } from '$lib/api/client';
-import type { ApplyStatus } from '$lib/api/adminUpdate';
+import { ApiError } from '#lib/api/client.ts';
+import type { ApplyStatus } from '#lib/api/adminUpdate.ts';
 
-vi.mock('$lib/api/adminUpdate', () => ({ getApplyStatus: vi.fn(), applyUpdate: vi.fn(), testUpdateProvider: vi.fn(), runSeed: vi.fn() }));
-vi.mock('$lib/api/version', () => ({ getVersion: vi.fn() }));
-import * as api from '$lib/api/adminUpdate';
-import * as version from '$lib/api/version';
+vi.mock('#lib/api/adminUpdate.ts', () => ({ getApplyStatus: vi.fn(), applyUpdate: vi.fn(), testUpdateProvider: vi.fn(), runSeed: vi.fn() }));
+vi.mock('#lib/api/version.ts', () => ({ getVersion: vi.fn() }));
+import * as api from '#lib/api/adminUpdate.ts';
+import * as version from '#lib/api/version.ts';
 import UpdateApply from './UpdateApply.svelte';
 
 const base = { ...(contract.answer as unknown as ApplyStatus), seed: { ...contract.answer.seed, due: [] }, installed: '0.9.0' };

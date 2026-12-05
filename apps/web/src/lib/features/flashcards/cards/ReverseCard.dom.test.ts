@@ -1,10 +1,10 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Entry } from '$lib/api/types';
+import type { Entry } from '#lib/api/types.ts';
 import type { FlowItem } from '../session/cardFlow';
 import type { HintPlan } from '../face/hints';
 
-vi.mock('$lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
+vi.mock('#lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
 
 import ReverseCard from './ReverseCard.svelte';
 import { withShownWritten } from './cardView';

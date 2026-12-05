@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { rangeIds, toggleId, wordsOfCards } from './cardSelection';
-import type { StudyCard } from '$lib/studycore/types';
+import type { StudyCard } from '#lib/studycore/types.ts';
 
 describe('cardSelection', () => {
 	it('toggles an id in and out without mutating', () => {

@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import Msg from '$lib/ui/Msg.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import Msg from '#lib/ui/Msg.svelte';
 	import { onMount, tick } from 'svelte';
-	import { ApiError } from '$lib/api/client';
+	import { ApiError } from '#lib/api/client.ts';
 	import {
 		SOURCE_SEARCH_LIMIT,
 		browseSource,
@@ -11,20 +11,20 @@
 		listBooks,
 		listSources,
 		searchSource
-	} from '$lib/api/library';
-	import type { Book, GradedText, SourceInfo, SourceResult } from '$lib/api/types';
+	} from '#lib/api/library.ts';
+	import type { Book, GradedText, SourceInfo, SourceResult } from '#lib/api/types.ts';
 	import { goto } from '$app/navigation';
 	import GradedPanel from './graded/GradedPanel.svelte';
 	import { GRADED_SOURCE } from './graded/catalogue';
-	import WorkspaceLabel from '$lib/workspace/WorkspaceLabel.svelte';
-	import { languageLabel } from '$lib/languages';
+	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
+	import { languageLabel } from '#lib/languages/index.ts';
 	import { browseSeed, shuffleSeed } from './browse';
 	import { apiErrorMessage } from './errors';
 	import { libraryKey } from './libraryKey';
 	import { LIBRARY_HREF, bookHref } from './route';
 	import { resultCountText } from './sourceResults';
-	import { Button, Field, Tabs } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
+	import { Button, Field, Tabs } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 
 	// initial: the source tab a link asked for (?source=, #362), when the server lists it.
 	let { initial = null }: { initial?: string | null } = $props();

@@ -5,11 +5,11 @@
 	// reader can report one (#329). Shown only when the session may share texts (#319 shareTexts).
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { errorText } from '$lib/api/apiErrors';
-	import { loadSharedBooks, openSharedBook, removeGroupBook, type ListedBook } from '$lib/api/libraryShare';
-	import { t } from '$lib/i18n';
-	import ReportDialog from '$lib/safety/ReportDialog.svelte';
-	import { Button, SectionHeading } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { loadSharedBooks, openSharedBook, removeGroupBook, type ListedBook } from '#lib/api/libraryShare.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import ReportDialog from '#lib/safety/ReportDialog.svelte';
+	import { Button, SectionHeading } from '#lib/ui/index.ts';
 	import { bookHref } from './route';
 
 	let { workspaceId, language }: { workspaceId: number; language: string } = $props();

@@ -6,12 +6,12 @@
 	//   'compact' (the home widget): today's rows and the seven-day strip.
 	// Every word and number comes from weekText.ts (summaryLines); this
 	// component only lays them out.
-	import { MILESTONE_TEXT } from '$lib/milestones/milestoneText';
-	import { t } from '$lib/i18n';
-	import { milestonesInWeek, type HistoryItem } from '$lib/milestones/plan';
-	import Button from '$lib/ui/Button.svelte';
-	import Chip from '$lib/ui/Chip.svelte';
-	import Stat from '$lib/ui/Stat.svelte';
+	import { MILESTONE_TEXT } from '#lib/milestones/milestoneText.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { milestonesInWeek, type HistoryItem } from '#lib/milestones/plan.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import Chip from '#lib/ui/Chip.svelte';
+	import Stat from '#lib/ui/Stat.svelte';
 	import type { WeekView } from './loadWeek';
 	import WeekBars from './WeekBars.svelte';
 	import WeekStrip from './WeekStrip.svelte';

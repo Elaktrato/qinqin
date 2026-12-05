@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../../../docs/contracts/cards/card-ids.json';
-import { newCardId } from '$lib/studycore/canonical';
+import { newCardId } from '#lib/studycore/canonical.ts';
 import { COMPANION_PREFIX } from './companions';
-import { BASE_XP } from '$lib/studycore/exp';
-import { cardKey, parseReview } from '$lib/studycore/reviewParse';
-import { CARD_KINDS, OPT_IN_KINDS, type StudyCardKind } from '$lib/studycore/types';
+import { BASE_XP } from '#lib/studycore/exp.ts';
+import { cardKey, parseReview } from '#lib/studycore/reviewParse.ts';
+import { CARD_KINDS, OPT_IN_KINDS, type StudyCardKind } from '#lib/studycore/types.ts';
 
 interface Case {
 	kind: StudyCardKind;

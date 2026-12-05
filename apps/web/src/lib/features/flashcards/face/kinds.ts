@@ -1,8 +1,8 @@
 // The session's names of the card kinds (#101, design §9): the exercise
 // the learner is doing. Settings, decks and the XP breakdown keep the card
 // type names (study.cardType.*).
-import { t } from '$lib/i18n';
-import type { StudyCardKind } from '$lib/studycore/types';
+import { t } from '#lib/i18n/index.ts';
+import type { StudyCardKind } from '#lib/studycore/types.ts';
 
 export const KIND_TASK_LABELS: Readonly<Record<StudyCardKind, string>> = {
 	get vocab() {

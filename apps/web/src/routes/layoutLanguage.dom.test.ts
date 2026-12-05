@@ -6,32 +6,32 @@ import { cleanup, render, waitFor } from '@testing-library/svelte';
 import { createRawSnippet } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()), afterNavigate: vi.fn(), beforeNavigate: vi.fn() }));
-vi.mock('$lib/api/client', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/client')>()),
+vi.mock('#lib/api/client.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/client.ts')>()),
 	api: vi.fn(() => Promise.resolve([]))
 }));
-vi.mock('$lib/i18n/negotiate', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/i18n/negotiate')>()),
+vi.mock('#lib/i18n/negotiate.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/i18n/negotiate.ts')>()),
 	SUPPORTED_LANGUAGES: ['en', 'xx']
 }));
-vi.mock('$lib/i18n', async (importOriginal) => {
-	const real = await importOriginal<typeof import('$lib/i18n')>();
-	const { negotiate } = await import('$lib/i18n/negotiate');
+vi.mock('#lib/i18n/index.ts', async (importOriginal) => {
+	const real = await importOriginal<typeof import('#lib/i18n/index.ts')>();
+	const { negotiate } = await import('#lib/i18n/negotiate.ts');
 	return { ...real, catalogueLanguage: (lang: string) => negotiate([lang], ['en', 'xx']) };
 });
 const { reloadPage } = vi.hoisted(() => ({ reloadPage: vi.fn() }));
-vi.mock('$lib/i18n/reloadPage', () => ({ reloadPage }));
+vi.mock('#lib/i18n/reloadPage.ts', () => ({ reloadPage }));
 
-import { api } from '$lib/api/client';
-import type { Workspace } from '$lib/api/types';
-import { createAppContext, type AppContext } from '$lib/context/app.svelte';
-import { contextOf } from '$lib/context/context';
-import { EventLog } from '$lib/events';
-import { RELOAD_MARKER_KEY, workspaceMirrorKey } from '$lib/i18n/interfaceLanguage';
-import { fakeDeps } from '$lib/testing/context';
-import { setUrl } from '$lib/testing/appState.svelte';
+import { api } from '#lib/api/client.ts';
+import type { Workspace } from '#lib/api/types.ts';
+import { createAppContext, type AppContext } from '#lib/context/app.svelte.ts';
+import { contextOf } from '#lib/context/context.ts';
+import { EventLog } from '#lib/events/index.ts';
+import { RELOAD_MARKER_KEY, workspaceMirrorKey } from '#lib/i18n/interfaceLanguage.ts';
+import { fakeDeps } from '#lib/testing/context.ts';
+import { setUrl } from '#lib/testing/appState.svelte.ts';
 import Layout from './+layout.svelte';
 
 const children = createRawSnippet(() => ({ render: () => '<p>page body</p>' }));

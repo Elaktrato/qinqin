@@ -1,4 +1,4 @@
-import { newSession, studyContext, type TestContext } from '$lib/testing/context';
+import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
 // #174: every study write names its workspace. Start a write while its pull
 // is held back, switch the selected workspace, let the pull answer: the pull
 // asked for the original workspace and every pushed row carries it.
@@ -23,10 +23,10 @@ import {
 	saveDeckCardTypesForDecks,
 	saveDeckNewOrder
 } from './decks';
-import { loadStudyData } from '$lib/studycore/data';
+import { loadStudyData } from '#lib/studycore/data.ts';
 import { saveDeckLimits, saveWorkspaceLimits } from './settings';
-import { STUDY_COLLECTIONS } from '$lib/studycore/rows';
-import type { StudyCard } from '$lib/studycore/types';
+import { STUDY_COLLECTIONS } from '#lib/studycore/rows.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
 
 let ctx: TestContext = studyContext();
 beforeEach(() => {

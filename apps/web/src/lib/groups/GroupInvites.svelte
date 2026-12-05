@@ -3,12 +3,12 @@
 	// invite always expires, a note), show it once, list and revoke. The register link appears only when the
 	// server administrator lets the group's invites create accounts.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { createGroupInvite, groupInvites, revokeGroupInvite } from '$lib/api/groups';
-	import type { InviteDto } from '$lib/api/adminSettings';
-	import { inviteLink, invitePayload, inviteRows } from '$lib/admin/invitesView';
-	import { t } from '$lib/i18n';
-	import { Button, Chip, Field, IconButton, Section, Select } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { createGroupInvite, groupInvites, revokeGroupInvite } from '#lib/api/groups.ts';
+	import type { InviteDto } from '#lib/api/adminSettings.ts';
+	import { inviteLink, invitePayload, inviteRows } from '#lib/admin/invitesView.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Chip, Field, IconButton, Section, Select } from '#lib/ui/index.ts';
 	import { GROUP_INVITE_DAYS } from './rules';
 
 	let { groupId }: { groupId: number } = $props();

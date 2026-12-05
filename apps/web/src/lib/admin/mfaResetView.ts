@@ -3,7 +3,7 @@
 // (also a pending setup), every passkey, every recovery code and the email-code method,
 // deletes every session and revokes every personal access token.
 
-import { t, type MessageKey } from '$lib/i18n';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 import { reauthError } from './reauth';
 
 export interface MfaFactors {

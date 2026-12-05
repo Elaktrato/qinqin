@@ -1,17 +1,17 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, beforeEach } from 'vitest';
-import type { Entry, Workspace } from '$lib/api/types';
-import type { FlowItem } from '$lib/features/flashcards/session/cardFlow';
-import type { StudyCard } from '$lib/studycore/types';
-import BrowseList from '$lib/features/flashcards/browse/BrowseList.svelte';
-import { makeRow } from '$lib/features/flashcards/browse/browseRows';
-import { romanisationView } from '$lib/languages/useRomanisation';
-import { ROMANISATION_DEFAULTS } from '$lib/languages/romanisation';
-import ToneCard from '$lib/features/flashcards/cards/ToneCard.svelte';
-import CardHarness from '$lib/features/flashcards/face/testing/CardHarness.svelte';
+import type { Entry, Workspace } from '#lib/api/types.ts';
+import type { FlowItem } from '#lib/features/flashcards/session/cardFlow.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
+import BrowseList from '#lib/features/flashcards/browse/BrowseList.svelte';
+import { makeRow } from '#lib/features/flashcards/browse/browseRows.ts';
+import { romanisationView } from '#lib/languages/useRomanisation.ts';
+import { ROMANISATION_DEFAULTS } from '#lib/languages/romanisation.ts';
+import ToneCard from '#lib/features/flashcards/cards/ToneCard.svelte';
+import CardHarness from '#lib/features/flashcards/face/testing/CardHarness.svelte';
 
 let ctx: TestContext = testContext();
 beforeEach(() => {

@@ -6,7 +6,7 @@ import { DEFAULT_W } from './fsrsParams';
 import { cardScore, masteryForChars, masteryFromSchedules, MASTERY_KINDS, MAX_STABILITY_DAYS, type CharMastery } from './mastery';
 import { scheduleFor, type Schedule } from './scheduler';
 import type { ReviewEvent, ReviewGrade, StudyCard } from './types';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 /** One character scored on its own: the per-character view of the batch API. */
 function masteryForChar(

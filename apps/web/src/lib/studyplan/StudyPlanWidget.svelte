@@ -3,16 +3,16 @@
 	// to /plan. On Home (`compact`) it shows nothing until a target is set (the widget is in the default layout, and a
 	// card asking for an exam on every visit would be noise); on Stats it says there is none and links to set one. The
 	// load and the rules are load.ts, pace.ts and planText.ts.
-	import { t } from '$lib/i18n';
-	import { errorText } from '$lib/api/apiErrors';
-	import { useSession } from '$lib/context/context';
-	import { Button, Chip } from '$lib/ui';
-	import { onStudyChange, touches } from '$lib/studycore/data';
-	import { onCourseChange } from '$lib/features/courses/courseData';
-	import { onContextStale } from '$lib/studycore/currentContext';
-	import WidgetCard from '$lib/widgets/WidgetCard.svelte';
-	import { WidgetLoad } from '$lib/widgets/widgetLoad.svelte';
-	import type { WidgetStatus } from '$lib/widgets/types';
+	import { t } from '#lib/i18n/index.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { Button, Chip } from '#lib/ui/index.ts';
+	import { onStudyChange, touches } from '#lib/studycore/data.ts';
+	import { onCourseChange } from '#lib/features/courses/courseData.ts';
+	import { onContextStale } from '#lib/studycore/currentContext.ts';
+	import WidgetCard from '#lib/widgets/WidgetCard.svelte';
+	import { WidgetLoad } from '#lib/widgets/widgetLoad.svelte.ts';
+	import type { WidgetStatus } from '#lib/widgets/types.ts';
 	import { loadStudyPlan, type PlanView } from './load';
 	import { PLAN_HREF, itemsAreCharacters, projectedText, statusText, statusTone, targetTitle, weekText, wordsPerDayText } from './planText';
 

@@ -1,19 +1,19 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { tick } from 'svelte';
-	import type { LookupResult } from '$lib/api/types';
-	import { partitionSenses } from '$lib/workspace/dictionaryVisibility';
+	import type { LookupResult } from '#lib/api/types.ts';
+	import { partitionSenses } from '#lib/workspace/dictionaryVisibility.ts';
 	import AddToStudyButtons from './AddToStudyButtons.svelte';
 	import type { BookPlace } from './useLookup.svelte';
-	import { MasteryRing, TagList } from '$lib/ui';
-	import { existingApp } from '$lib/context/context';
-	import { loadStudyHistory, onStudyChange } from '$lib/studycore/data';
-	import { activeWeights } from '$lib/studycore/readModel';
-	import { contextForData } from '$lib/studycore/currentContext';
-	import { scheduleFor } from '$lib/studycore/scheduler';
-	import { stageLabel } from '$lib/stages/stages';
+	import { MasteryRing, TagList } from '#lib/ui/index.ts';
+	import { existingApp } from '#lib/context/context.ts';
+	import { loadStudyHistory, onStudyChange } from '#lib/studycore/data.ts';
+	import { activeWeights } from '#lib/studycore/readModel.ts';
+	import { contextForData } from '#lib/studycore/currentContext.ts';
+	import { scheduleFor } from '#lib/studycore/scheduler.ts';
+	import { stageLabel } from '#lib/stages/stages.ts';
 	import { popupStudy, popupTags, reviewsOfCards, type PopupStudy } from './popupStudy';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import {
 		dictionaryNames,
 		firstVisible,
@@ -28,9 +28,9 @@
 		shownSenses
 	} from './entryDisplay';
 	import { SENSES_VISIBLE, visibleCount } from './showMore';
-	import { markLabel } from '$lib/entry/entrySenses';
-	import RichGloss from '$lib/entry/RichGloss.svelte';
-	import RichInfo from '$lib/entry/RichInfo.svelte';
+	import { markLabel } from '#lib/entry/entrySenses.ts';
+	import RichGloss from '#lib/entry/RichGloss.svelte';
+	import RichInfo from '#lib/entry/RichInfo.svelte';
 
 	// One dictionary entry of a lookup popup. Text that Shift+hover can look
 	// up (cross-reference headwords, glosses with Han or kana, rich ones of a

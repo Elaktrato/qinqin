@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { FontList, InstalledFontFace } from '$lib/api/fonts';
+import type { FontList, InstalledFontFace } from '#lib/api/fonts.ts';
 import { createPackFaces, type FontFaceSetLike } from './packFaces.svelte';
 
 const SHA_A = 'a'.repeat(64);

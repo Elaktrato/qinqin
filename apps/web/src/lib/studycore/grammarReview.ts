@@ -4,7 +4,7 @@
 // (drills.ts: scheduleTimeline, the default weights, the study clock), each run graded by its score. The review
 // round offers the due points and at most 5 new points a learner day. Pure; nothing is stored.
 
-import type { StudyDay } from '$lib/time/studyDay';
+import type { StudyDay } from '#lib/time/studyDay.ts';
 import { DEFAULT_W } from './fsrsParams';
 import { LESSON_MODE, type GrammarRun } from './grammarRuns';
 import { scheduleTimeline, type Schedule } from './scheduler';

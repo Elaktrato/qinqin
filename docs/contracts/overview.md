@@ -253,7 +253,7 @@ Study-day inputs are not rows: the learner's zone history is `GET/PUT /api/me/ti
 ## Study rules (links)
 
 - Day: `study-day/` (`dayOf`, `dayStart`, zone history, `GET/PUT /api/me/time-zone`).
-- FSRS: `scheduler/fsrs.json` (ts-fsrs 5.4.2, every parameter, weight validation and migration, the active
+- FSRS: `scheduler/fsrs.json` (ts-fsrs 6.0.1, FSRS-6, every parameter, weight validation and migration, the active
   set, a replay oracle with every intermediate card state). Port ts-fsrs against it.
 - Duplicate cards are merged at read time before anything counts: `study/canonical.json`.
 - Clock, vacation, due, streak, limits: `scheduler/` (vacation shifts the study clock by whole days;

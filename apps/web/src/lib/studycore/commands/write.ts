@@ -6,9 +6,9 @@
 // so the next plan reads a delta first. Either way the cache's listeners hear
 // which workspace changed (data.ts onStudyChange).
 
-import { PartialPushError } from '$lib/sync/push';
-import { keyedData, pushKeyed, type KeyedRow, type KeyedWrite } from '$lib/sync/keyed';
-import { stampOf } from '$lib/sync/push';
+import { PartialPushError } from '#lib/sync/push.ts';
+import { keyedData, pushKeyed, type KeyedRow, type KeyedWrite } from '#lib/sync/keyed.ts';
+import { stampOf } from '#lib/sync/push.ts';
 import { ALL_WORKSPACES, assertReadableKeyed, planningView, type StudyState } from '../data';
 import type { StudyView } from '../readModel';
 import type { StudyWrite } from '../plan';

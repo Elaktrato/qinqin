@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { Sheet } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { Sheet } from '#lib/ui/index.ts';
 	import PopupFrameView from './PopupFrameView.svelte';
 	import { LOOKUP_SHEET_HEIGHT } from './lookupSheet';
 	import type { HighlightActions } from './highlightUi';

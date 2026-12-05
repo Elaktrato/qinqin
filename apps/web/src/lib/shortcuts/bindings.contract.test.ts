@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/shortcuts/shortcuts.json';
 import families from '../../../../../docs/contracts/keyed/families.json';
-import { ROW_FAMILIES } from '$lib/sync/keyed';
+import { ROW_FAMILIES } from '#lib/sync/keyed.ts';
 import { SCOPES, SHORTCUTS, concurrent } from './registry';
 import { SHORTCUTS_KEY, checkRemap, matchShortcut, resolveBindings, writeReset } from './bindings';
 import { eventOf, type FixtureEvent } from './testing/events';

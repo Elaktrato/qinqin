@@ -3,13 +3,13 @@
 	// target select with its one-line reasoning, and what is still being counted. Hidden for a language without word
 	// counts. The rule is suggest.ts; the data load.ts; the polling view.svelte.ts.
 	import { goto } from '$app/navigation';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { Button, SectionHeading, Select } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
-	import { onStudyChange } from '$lib/studycore/data';
-	import { heldValue, holdValue } from '$lib/widgets/widgetLoad.svelte';
-	import type { Workspace } from '$lib/api/types';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { Button, SectionHeading, Select } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { onStudyChange } from '#lib/studycore/data.ts';
+	import { heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
+	import type { Workspace } from '#lib/api/types.ts';
 	import { apiErrorMessage } from '../errors';
 	import { SOURCES_HREF, bookHref } from '../route';
 	import { wordCountsSupported } from '../wordsPanel';

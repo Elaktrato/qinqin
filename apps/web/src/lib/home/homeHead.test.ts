@@ -1,9 +1,9 @@
 // Home's head (#358, Main board): the streak numbers, the 28-day strip, today's minutes and the stage summary.
 import { describe, expect, it } from 'vitest';
-import { studyDay } from '$lib/time/studyDay';
-import * as build from '$lib/testing/study';
-import type { DrillAnswer } from '$lib/studycore/drills';
-import type { GrammarRun } from '$lib/studycore/grammarRuns';
+import { studyDay } from '#lib/time/studyDay.ts';
+import * as build from '#lib/testing/study.ts';
+import type { DrillAnswer } from '#lib/studycore/drills.ts';
+import type { GrammarRun } from '#lib/studycore/grammarRuns.ts';
 import { FULL_DAY_ITEMS, minutesToday, stageTotals, streakStats, stripDays, studyAreas, studyDayCounts } from './homeHead';
 
 const UTC = studyDay([]);

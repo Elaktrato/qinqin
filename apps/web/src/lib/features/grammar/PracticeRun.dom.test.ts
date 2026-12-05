@@ -1,8 +1,8 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('./lessonData', () => ({ loadDisplayLesson: vi.fn() }));
 vi.mock('./progress', () => ({
 	recordRun: vi.fn(async () => ({ best: 1, total: 1, completedAt: '2026-11-27T10:00:00Z', runs: 2 })),
@@ -29,7 +29,7 @@ vi.mock('./exercises', async (importOriginal) => ({
 
 import { loadDisplayLesson } from './lessonData';
 import { recordRun } from './progress';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import PracticeRun from './PracticeRun.svelte';
 
 let ctx: TestContext = testContext();

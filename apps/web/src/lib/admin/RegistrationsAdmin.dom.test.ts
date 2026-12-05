@@ -1,17 +1,17 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/registrations', () => ({
+vi.mock('#lib/api/registrations.ts', () => ({
 	listRegistrations: vi.fn(),
 	approveRegistration: vi.fn(),
 	denyRegistration: vi.fn()
 }));
-vi.mock('$lib/api/adminSettings', () => ({ getAuthSettings: vi.fn() }));
-vi.mock('$lib/api/groups', () => ({ adminGroups: vi.fn() }));
+vi.mock('#lib/api/adminSettings.ts', () => ({ getAuthSettings: vi.fn() }));
+vi.mock('#lib/api/groups.ts', () => ({ adminGroups: vi.fn() }));
 
-import * as api from '$lib/api/registrations';
-import { getAuthSettings } from '$lib/api/adminSettings';
-import { adminGroups } from '$lib/api/groups';
+import * as api from '#lib/api/registrations.ts';
+import { getAuthSettings } from '#lib/api/adminSettings.ts';
+import { adminGroups } from '#lib/api/groups.ts';
 import RegistrationsAdmin from './RegistrationsAdmin.svelte';
 
 const req = (o: object = {}) => ({

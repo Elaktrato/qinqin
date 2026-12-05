@@ -2,7 +2,7 @@
 	// A picture of a Yomitan dictionary's structured content (#299). The media route needs the bearer token, so the
 	// picture is fetched with it and shown through an object URL, revoked when the picture goes; until it loads (or
 	// when it cannot) the alt text stands in.
-	import { apiBlob } from '$lib/api/client';
+	import { apiBlob } from '#lib/api/client.ts';
 	import { mediaUrl } from './richGloss';
 
 	let {

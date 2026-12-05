@@ -3,7 +3,7 @@
 // each repeating the workspace, until `more` is false. Decoding is strict: a
 // page that does not match the contract is refused whole. Pure: the caller
 // passes the request function.
-import type { StudyEvent } from "$lib/events";
+import type { StudyEvent } from "#lib/events/index.ts";
 
 /** The largest page the server allows (the pull's budget): fewest requests. */
 export const EVENTS_PAGE_LIMIT = 2000;

@@ -3,7 +3,7 @@
 // lib/pitch/answer.ts makes this shape from a reading's pitch): the mora after which the pitch falls.
 
 import type { Contour } from './contour';
-import { splitMorae } from '$lib/pitch/pitch';
+import { splitMorae } from '#lib/pitch/pitch.ts';
 
 export interface PitchAccentPattern {
 	/** The word's length in morae. */

@@ -4,9 +4,9 @@ const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 
 vi.mock('$app/navigation', () => ({ goto }));
 
-import type { Workspace } from '$lib/api/types';
-import { api } from '$lib/api/client';
-import { workspacesState } from '$lib/testing/context';
+import type { Workspace } from '#lib/api/types.ts';
+import { api } from '#lib/api/client.ts';
+import { workspacesState } from '#lib/testing/context.ts';
 import { Workspaces } from './workspaces.svelte';
 
 let workspaces: Workspaces;

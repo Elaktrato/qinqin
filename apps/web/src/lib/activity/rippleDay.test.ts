@@ -1,7 +1,7 @@
 // The ripples on Home's week play only on the first Home open of the learner's day (#357, plan §3); later opens
 // that day show them still. An injected clock through the study-day rule, no timers.
 import { describe, expect, it } from 'vitest';
-import { studyDay } from '$lib/time/studyDay';
+import { studyDay } from '#lib/time/studyDay.ts';
 import { claimRipples, rippleDayKey } from './rippleDay';
 
 function memoryStorage(): Storage {

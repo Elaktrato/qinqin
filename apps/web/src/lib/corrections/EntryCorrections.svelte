@@ -5,12 +5,12 @@
 	//
 	// API: <EntryCorrections entry onsent? />
 	import { page } from '$app/state';
-	import { CORRECTION_KINDS, type CorrectionKind } from '$lib/api/corrections';
-	import type { AppliedCorrection, Entry } from '$lib/api/types';
-	import { t } from '$lib/i18n';
-	import { studyLang } from '$lib/i18n/lang';
-	import ReportDialog from '$lib/safety/ReportDialog.svelte';
-	import { Button, Section } from '$lib/ui';
+	import { CORRECTION_KINDS, type CorrectionKind } from '#lib/api/corrections.ts';
+	import type { AppliedCorrection, Entry } from '#lib/api/types.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import ReportDialog from '#lib/safety/ReportDialog.svelte';
+	import { Button, Section } from '#lib/ui/index.ts';
 	import SuggestCorrection from './SuggestCorrection.svelte';
 	import { kindLabel, scopeLabel } from './labels';
 

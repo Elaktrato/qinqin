@@ -3,11 +3,11 @@
 	// and an expected end, change them, end it. The server refuses every change while it is on; this panel
 	// is one of the few things that keep working.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { getAdminMaintenance, putAdminMaintenance, type AdminMaintenance, type MaintenanceChange } from '$lib/api/adminMaintenance';
-	import { useApp } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { Button, Field, Section } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { getAdminMaintenance, putAdminMaintenance, type AdminMaintenance, type MaintenanceChange } from '#lib/api/adminMaintenance.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Field, Section } from '#lib/ui/index.ts';
 	import { MAX_MESSAGE, formError, localInputValue, messageLength, startChange, statusLine } from './maintenanceView';
 
 	const app = useApp();

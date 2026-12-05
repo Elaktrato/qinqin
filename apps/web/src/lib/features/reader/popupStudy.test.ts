@@ -1,9 +1,9 @@
 // The reader popup's study facts (#362, design §12 "Reader popup"): the mastery ring of a looked-up word or
 // character and the tags, from the study data, through the shared stage module.
 import { describe, expect, it } from 'vitest';
-import type { LookupResult } from '$lib/api/types';
-import type { Schedule } from '$lib/studycore/scheduler';
-import type { StudyCard } from '$lib/studycore/types';
+import type { LookupResult } from '#lib/api/types.ts';
+import type { Schedule } from '#lib/studycore/scheduler.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
 import { popupStudy, popupTags, reviewsOfCards } from './popupStudy';
 
 const card = (id: string, entryId: number, written: string, deckIds = ['general'], kind: StudyCard['kind'] = 'vocab'): StudyCard => ({

@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
-	import type { ClozePart } from '$lib/exercises/cloze';
-	import { t } from '$lib/i18n';
-	import { choiceKey, choiceOfKey } from '$lib/shortcuts/choices';
-	import { useShortcutScope } from '$lib/shortcuts/store.svelte';
+	import { isImeKey } from '#lib/ui/ime.ts';
+	import type { ClozePart } from '#lib/exercises/cloze.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { choiceKey, choiceOfKey } from '#lib/shortcuts/choices.ts';
+	import { useShortcutScope } from '#lib/shortcuts/store.svelte.ts';
 
 	interface Props {
 		/** A plain string, or parts where `{ gap: true }` is an extra gap. */

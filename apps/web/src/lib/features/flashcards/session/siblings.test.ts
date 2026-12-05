@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../../../docs/contracts/cards/burying.json';
-import { studyDay } from '$lib/time/studyDay';
+import { studyDay } from '#lib/time/studyDay.ts';
 import { answeredEntriesToday, buriedNow, buries } from './siblings';
-import type { ReviewEvent, ReviewGrade, StudyCard, StudyCardKind } from '$lib/studycore/types';
+import type { ReviewEvent, ReviewGrade, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
 
 interface Case {
 	name: string;

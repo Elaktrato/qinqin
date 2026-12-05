@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { testContext } from '$lib/testing/context';
+import { testContext } from '#lib/testing/context.ts';
 import type { WorkerRegistration } from './register.svelte';
 import UpdateBanner from './UpdateBanner.svelte';
 

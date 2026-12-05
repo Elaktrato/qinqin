@@ -14,7 +14,7 @@ import { ShortcutStore } from '../shortcuts/store.svelte';
 import { Connectivity } from '../pwa/offlineState.svelte';
 import { MaintenanceState } from '../maintenance/state.svelte';
 import { createWorkerRegistration, type WorkerRegistration } from '../pwa/register.svelte';
-import { Auth, type AuthState } from '$lib/auth/auth.svelte';
+import { Auth, type AuthState } from '#lib/auth/auth.svelte.ts';
 import type { AppDeps } from './deps';
 import { createSession, type Session, type SessionEndReason } from './session.svelte';
 

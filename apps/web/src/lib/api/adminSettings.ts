@@ -1,5 +1,5 @@
 import { api } from './client';
-import type { Reauth } from '$lib/admin/reauth';
+import type { Reauth } from '#lib/admin/reauth.ts';
 
 /** approval (#321): anyone may ask for an account; an administrator approves it first. */
 export type Registration = 'closed' | 'invite' | 'approval' | 'open';

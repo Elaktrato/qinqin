@@ -1,15 +1,15 @@
-import { testContext, testUser, type TestContext } from '$lib/testing/context';
+import { testContext, testUser, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 
-vi.mock('$lib/api/adminSettings', () => ({
+vi.mock('#lib/api/adminSettings.ts', () => ({
 	getAuthSettings: vi.fn(),
 	patchAuthSettings: vi.fn(),
 	listAudit: vi.fn()
 }));
 
-import * as api from '$lib/api/adminSettings';
+import * as api from '#lib/api/adminSettings.ts';
 import SecurityAdmin from './SecurityAdmin.svelte';
 
 const initial = { username: 'owner', mfa: { totp: false } };

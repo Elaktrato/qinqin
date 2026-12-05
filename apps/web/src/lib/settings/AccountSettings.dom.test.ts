@@ -1,18 +1,18 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/client', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/client')>()),
+vi.mock('#lib/api/client.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/client.ts')>()),
 	api: vi.fn()
 }));
-vi.mock('$lib/i18n/reloadPage', () => ({ reloadPage: vi.fn() }));
+vi.mock('#lib/i18n/reloadPage.ts', () => ({ reloadPage: vi.fn() }));
 
-import { ApiError, api } from '$lib/api/client';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { ApiError, api } from '#lib/api/client.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import AccountSettings from './AccountSettings.svelte';
-import { reloadPage } from '$lib/i18n/reloadPage';
-import { MIRROR_KEY } from '$lib/i18n/interfaceLanguage';
+import { reloadPage } from '#lib/i18n/reloadPage.ts';
+import { MIRROR_KEY } from '#lib/i18n/interfaceLanguage.ts';
 
 let ctx: TestContext = testContext();
 beforeEach(() => {

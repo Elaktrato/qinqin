@@ -8,19 +8,19 @@
 	// Study place from the bar or Back does not.
 	import { onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
-	import { useApp, useSession } from '$lib/context/context';
-	import { createSetupPlanner } from '$lib/features/flashcards/setup/setupPlanner.svelte';
-	import { availableDrills, deviceStorage } from '$lib/features/practice/drills';
-	import { frameSections, membersOf, STUDY_ID } from '$lib/frame/sections';
-	import { drillsDue, studyAllSub, studyTiles } from '$lib/home/studyHub';
-	import { t } from '$lib/i18n';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { contextForData } from '$lib/studycore/currentContext';
-	import { loadStudyHistory, onStudyChange, touches } from '$lib/studycore/data';
-	import { drillStates } from '$lib/studycore/drills';
-	import { notebookItems } from '$lib/studycore/notebook';
-	import { IconTile, KoiField, StudyAllButton } from '$lib/ui';
-	import logoSource from '$lib/assets/qinqin-logo.svg?raw';
+	import { useApp, useSession } from '#lib/context/context.ts';
+	import { createSetupPlanner } from '#lib/features/flashcards/setup/setupPlanner.svelte.ts';
+	import { availableDrills, deviceStorage } from '#lib/features/practice/drills.ts';
+	import { frameSections, membersOf, STUDY_ID } from '#lib/frame/sections.ts';
+	import { drillsDue, studyAllSub, studyTiles } from '#lib/home/studyHub.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { contextForData } from '#lib/studycore/currentContext.ts';
+	import { loadStudyHistory, onStudyChange, touches } from '#lib/studycore/data.ts';
+	import { drillStates } from '#lib/studycore/drills.ts';
+	import { notebookItems } from '#lib/studycore/notebook.ts';
+	import { IconTile, KoiField, StudyAllButton } from '#lib/ui/index.ts';
+	import logoSource from '#lib/assets/qinqin-logo.svg?raw';
 
 	const app = useApp();
 	const session = useSession();

@@ -3,17 +3,17 @@
 	// import panel: paste, a file or a web address, then its check step) and the Free libraries — each source with
 	// texts in the workspace language, a row to its tab of the source browser. Without the upload permission (#319)
 	// or in a language the reader does not support, the panel gives way to a line saying why; the libraries stay.
-	import { t } from '$lib/i18n';
-	import { listSources } from '$lib/api/library';
-	import type { SourceInfo } from '$lib/api/types';
-	import { useSession } from '$lib/context/context';
-	import { languageLabel } from '$lib/languages';
-	import { IconButton, Row, SectionHeading, StateNote } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { listSources } from '#lib/api/library.ts';
+	import type { SourceInfo } from '#lib/api/types.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { IconButton, Row, SectionHeading, StateNote } from '#lib/ui/index.ts';
 	import ImportPanel from './ImportPanel.svelte';
 	import { apiErrorMessage } from './errors';
 	import { LIBRARY_HREF, sourceTabHref } from './route';
 	import { initialUploadLanguage } from './uploadLanguage';
-	import type { Book } from '$lib/api/types';
+	import type { Book } from '#lib/api/types.ts';
 
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);

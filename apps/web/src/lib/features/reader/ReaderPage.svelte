@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { pageTitle } from '$lib/routing/pageTitle';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import BookView from './BookView.svelte';
 	import ImportView from './ImportView.svelte';
 	import Library from './Library.svelte';

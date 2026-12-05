@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { activate, buttonState, canSound } from './button';
 import { cardAudio } from './cue';
-import { listeningAudio, listeningSound } from '$lib/features/flashcards/cards/listening';
+import { listeningAudio, listeningSound } from '#lib/features/flashcards/cards/listening.ts';
 import type { Player } from './player';
-import type { AudioClip } from '$lib/api/audio';
-import type { Entry } from '$lib/api/types';
+import type { AudioClip } from '#lib/api/audio.ts';
+import type { Entry } from '#lib/api/types.ts';
 
 // Play buttons, study cards and listening with the AI voice on (#301): the voice order of
 // docs/contracts/audio/ai-voice.json.

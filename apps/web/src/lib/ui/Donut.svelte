@@ -9,7 +9,7 @@
 	//   total     the whole (default: the sum)
 	//   value / caption  the text in the middle ("412", "of 900")
 	//   href      the donut opens something (the character map)
-	import type { Stage } from '$lib/stages/stages';
+	import type { Stage } from '#lib/stages/stages.ts';
 
 	type Tone = Stage | 'chart-1' | 'chart-2' | 'chart-3' | 'chart-4';
 	type Segment = { label: string; value: number; tone: Tone };

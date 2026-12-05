@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import type { MessageKey } from '$lib/i18n';
-	import type { Workspace } from '$lib/api/types';
-	import { languageLabel } from '$lib/languages';
-	import { Button, Field, Panel, Section, Select } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import type { MessageKey } from '#lib/i18n/index.ts';
+	import type { Workspace } from '#lib/api/types.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { Button, Field, Panel, Section, Select } from '#lib/ui/index.ts';
 	import type { AddonBrowser } from './browserApi';
 	import { checkServer, pickWorkspace, type CheckProblem } from './options';
 	import { ownOrigin } from './origin';

@@ -2,8 +2,8 @@
 // theme. Outside an app context or signed out (a test, the sources page) every aid is off, so a component
 // that draws an aid never needs a session. Call it while the component is initialised (it reads the context).
 
-import { existingApp } from '$lib/context/context';
-import { fallbackTheme } from '$lib/theme/fallback';
+import { existingApp } from '#lib/context/context.ts';
+import { fallbackTheme } from '#lib/theme/fallback.ts';
 import { roleStyle } from './diagrams';
 import { toneColors } from './tones';
 import { NO_AIDS, readVisualAids, type VisualAids } from './visualAids';

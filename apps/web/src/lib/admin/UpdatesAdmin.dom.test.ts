@@ -1,9 +1,9 @@
-import { testContext } from '$lib/testing/context';
+import { testContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { UpdateStatus } from '$lib/api/adminUpdate';
+import type { UpdateStatus } from '#lib/api/adminUpdate.ts';
 
-vi.mock('$lib/api/adminUpdate', () => ({
+vi.mock('#lib/api/adminUpdate.ts', () => ({
 	getUpdateStatus: vi.fn(),
 	patchUpdateSettings: vi.fn(),
 	checkUpdateNow: vi.fn(),
@@ -12,7 +12,7 @@ vi.mock('$lib/api/adminUpdate', () => ({
 	testUpdateProvider: vi.fn(),
 	runSeed: vi.fn()
 }));
-import * as api from '$lib/api/adminUpdate';
+import * as api from '#lib/api/adminUpdate.ts';
 import UpdatesAdmin from './UpdatesAdmin.svelte';
 
 const base: UpdateStatus = {

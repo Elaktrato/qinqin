@@ -3,10 +3,10 @@
 	// when asked), Write today's entry (the view's primary on the list), Talk it through and From a photo of a page,
 	// then the entries as dated rows (DateMark, the title, the status from the stored review and the length), the
 	// count line and the settings. The list is the cached per-workspace store.
-	import { t } from '$lib/i18n';
-	import { studyLang } from '$lib/i18n/lang';
+	import { t } from '#lib/i18n/index.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
 	import { onMount } from 'svelte';
-	import { Button, DateMark, Icon, IconButton, Row, SectionHeading } from '$lib/ui';
+	import { Button, DateMark, Icon, IconButton, Row, SectionHeading } from '#lib/ui/index.ts';
 	import { photoObjectUrl } from './api';
 	import { entryLabel } from './entryLabel';
 	import { entryStatus, entryStatusLabel } from './entryStatus';
@@ -14,7 +14,7 @@
 	import { clearDraft, loadDraft } from './photoDraftStore';
 	import { journalHref } from './route';
 	import type { JournalEntry } from './types';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	let {

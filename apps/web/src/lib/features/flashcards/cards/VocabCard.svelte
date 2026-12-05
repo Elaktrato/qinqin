@@ -1,16 +1,16 @@
 <script lang="ts">
-	import ReadingTable from '$lib/features/flashcards/cards/ReadingTable.svelte';
-	import SentenceSource from '$lib/entry/SentenceSource.svelte';
-	import AiTag from '$lib/components/AiTag.svelte';
-	import { studyLang } from '$lib/i18n/lang';
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import type { Entry } from '$lib/api/types';
-	import PlayButton from '$lib/components/PlayButton.svelte';
-	import { creditLine } from '$lib/audio/button';
-	import type { CardAudio } from '$lib/audio/cue';
+	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
+	import SentenceSource from '#lib/entry/SentenceSource.svelte';
+	import AiTag from '#lib/components/AiTag.svelte';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import type { Entry } from '#lib/api/types.ts';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import { creditLine } from '#lib/audio/button.ts';
+	import type { CardAudio } from '#lib/audio/cue.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
-	import type { StarterFront } from '$lib/starter/starter';
+	import type { StarterFront } from '#lib/starter/starter.ts';
 	import { buildVocabFaces } from './cardView';
 	import CardGlosses from './CardGlosses.svelte';
 	import AnswerAids from '../face/AnswerAids.svelte';

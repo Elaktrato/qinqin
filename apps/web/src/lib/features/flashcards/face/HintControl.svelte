@@ -3,13 +3,13 @@
 	// field). Each press reveals the next hint in the fixed order; nothing is shown when no hint is left or
 	// the card is answered. The grade rule is applied by the session (lib/features/flashcards/face/hints.ts).
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { isImeKey } from '$lib/ui/ime';
-	import Button from '$lib/ui/Button.svelte';
-	import { useShortcuts } from '$lib/shortcuts/store.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { isImeKey } from '#lib/ui/ime.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import { useShortcuts } from '#lib/shortcuts/store.svelte.ts';
 	import { useCardHints } from './cardHints.svelte';
 	import type { HintKind } from './hints';
-	import type { MessageKey } from '$lib/i18n';
+	import type { MessageKey } from '#lib/i18n/index.ts';
 
 	const hints = useCardHints();
 	// The hint key from the shortcut registry (#306, `study.hint`: H, or Alt+H in a text field).

@@ -3,10 +3,10 @@
 	// the first visible gloss and kind · level. The whole row is one link
 	// named by the word; the rest is its description, so a screen reader
 	// hears the word first and the details after it.
-	import { studyLang, readingLang } from '$lib/i18n/lang';
-	import type { SearchHit } from '$lib/api/types';
-	import { firstGloss, kindLevel } from '$lib/search/rowText';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { studyLang, readingLang } from '#lib/i18n/lang.ts';
+	import type { SearchHit } from '#lib/api/types.ts';
+	import { firstGloss, kindLevel } from '#lib/search/rowText.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 
 	let {
 		hit,

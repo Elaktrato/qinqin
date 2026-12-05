@@ -4,9 +4,9 @@
 
 import { IDBFactory } from 'fake-indexeddb';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
-import { browserTimers } from '$lib/context/deps';
-import type { StudyEventBody } from '$lib/api/types';
+import { ApiError } from '#lib/api/client.ts';
+import { browserTimers } from '#lib/context/deps.ts';
+import type { StudyEventBody } from '#lib/api/types.ts';
 import { ReviewOutbox } from './events';
 import type { OutboxItem } from './outbox';
 import { OUTBOX_DB, OUTBOX_KEY_V2, createOutboxStore } from './outboxStore';

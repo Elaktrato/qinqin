@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { Scheme } from '$lib/api/types';
+import type { Scheme } from '#lib/api/types.ts';
 import {
 	MASTERY_MAP_KEY,
 	gradingOptions,

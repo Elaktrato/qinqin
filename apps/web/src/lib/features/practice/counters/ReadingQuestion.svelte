@@ -5,10 +5,10 @@
 	// wrong choices). The component stays mounted across items, the field keeps its focus and the phone keyboard
 	// stays up. Kana always shows; romaji only through the romanisation setting (#284).
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { studyLang } from '$lib/i18n/lang';
-	import { Button, Field } from '$lib/ui';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { t } from '#lib/i18n/index.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { Button, Field } from '#lib/ui/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { submitsAnswer } from '../conjugation/ime';
 	import type { DrillQuestionProps } from '../types';
 	import { checkReading, readingChoices, type Verdict } from './check';

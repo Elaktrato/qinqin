@@ -1,12 +1,12 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Component } from 'svelte';
-import type { WidgetDef } from '$lib/widgets/types';
+import type { WidgetDef } from '#lib/widgets/types.ts';
 
-vi.mock('$lib/widgets/registry', () => ({ allWidgets: vi.fn(() => []) }));
+vi.mock('#lib/widgets/registry.ts', () => ({ allWidgets: vi.fn(() => []) }));
 
-import { allWidgets } from '$lib/widgets/registry';
+import { allWidgets } from '#lib/widgets/registry.ts';
 import StubWidget from './StubWidget.svelte';
 import Page from './+page.svelte';
 

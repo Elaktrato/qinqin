@@ -2,7 +2,7 @@
 // waits in this small per-workspace list in the browser's storage, is sent on the next load and counted in the
 // progress meanwhile. The event id is made once, so a retry is a duplicate the server ignores.
 
-import type { StudyEventBody } from '$lib/api/types';
+import type { StudyEventBody } from '#lib/api/types.ts';
 
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 

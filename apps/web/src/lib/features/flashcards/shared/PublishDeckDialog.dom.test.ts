@@ -1,12 +1,12 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/sharedDecks', () => ({ publishDeck: vi.fn() }));
-vi.mock('$lib/api/groups', () => ({ myGroups: vi.fn() }));
+vi.mock('#lib/api/sharedDecks.ts', () => ({ publishDeck: vi.fn() }));
+vi.mock('#lib/api/groups.ts', () => ({ myGroups: vi.fn() }));
 
-import { myGroups } from '$lib/api/groups';
-import { publishDeck } from '$lib/api/sharedDecks';
+import { myGroups } from '#lib/api/groups.ts';
+import { publishDeck } from '#lib/api/sharedDecks.ts';
 import PublishDeckDialog from './PublishDeckDialog.svelte';
 
 let ctx: TestContext;

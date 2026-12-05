@@ -5,7 +5,7 @@
 	// colour-coded; the level is the one accent tag. The label is the face's
 	// heading: focus moves to it when a new card shows.
 	import type { Snippet } from 'svelte';
-	import Tag from '$lib/ui/Tag.svelte';
+	import Tag from '#lib/ui/Tag.svelte';
 
 	let {
 		kindLabel,

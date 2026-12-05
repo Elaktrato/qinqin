@@ -10,18 +10,18 @@
 	//   preview    the server's preview answer (a server deck, or a deck file it resolved)
 	//   source     { kind: 'server', id } or { kind: 'file' }
 	//   onremoved  called after the author unpublished the deck
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { untrack } from 'svelte';
-	import { importSharedDeck, sharedDeckFile, unpublishDeck, type SharedPreview } from '$lib/api/sharedDecks';
-	import { t } from '$lib/i18n';
-	import { formatDate } from '$lib/i18n/format';
-	import { languageLabel } from '$lib/languages';
-	import { saveFile } from '$lib/native/files';
-	import ReportDialog from '$lib/safety/ReportDialog.svelte';
-	import { loadRawStudyData } from '$lib/studycore/data';
-	import { Button } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { importSharedDeck, sharedDeckFile, unpublishDeck, type SharedPreview } from '#lib/api/sharedDecks.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDate } from '#lib/i18n/format.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { saveFile } from '#lib/native/files.ts';
+	import ReportDialog from '#lib/safety/ReportDialog.svelte';
+	import { loadRawStudyData } from '#lib/studycore/data.ts';
+	import { Button } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { flashcardsHref } from '../route';
 	import { deckFileName } from './deckFile';
 	import { planSharedImport, sharedDeckId, sharedLinkOf, type ImportPlan } from './sharedImport';

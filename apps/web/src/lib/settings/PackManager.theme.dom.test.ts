@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { StagedPack } from '$lib/api/packs';
+import type { StagedPack } from '#lib/api/packs.ts';
 
 const staged: StagedPack = {
 	token: 'tok',
@@ -42,8 +42,8 @@ const staged: StagedPack = {
 	]
 };
 
-vi.mock('$lib/api/packs', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/packs')>()),
+vi.mock('#lib/api/packs.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/packs.ts')>()),
 	listPacks: vi.fn(async () => [
 		{ type: 'theme', packId: 'old-themes', name: 'Old themes', version: '1', language: '', license: 'MIT', attribution: 'x', notice: '', updatedAt: '' }
 	]),
@@ -51,7 +51,7 @@ vi.mock('$lib/api/packs', async (importOriginal) => ({
 	discardStaged: vi.fn(async () => {})
 }));
 
-import { primaryActions } from '$lib/ui/testing/primary';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import PackManager from './PackManager.svelte';
 
 beforeEach(() => {

@@ -3,22 +3,22 @@
 	// the journal is on; Add text: /reader/import), Continue (the books of this workspace as rows: a book face, the
 	// chapter reached and the author, a menu with Share and Delete), Read next, Shared with you. No primary here: the
 	// one big action of reading is a book row.
-	import { t } from '$lib/i18n';
-	import { deleteBook, listAllBooks, listBooks } from '$lib/api/library';
-	import type { Book } from '$lib/api/types';
-	import WorkspaceLabel from '$lib/workspace/WorkspaceLabel.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { deleteBook, listAllBooks, listBooks } from '#lib/api/library.ts';
+	import type { Book } from '#lib/api/types.ts';
+	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
 	import { apiErrorMessage } from './errors';
 	import { workspacesWithBooks } from './libraryElsewhere';
 	import { initialUploadLanguage } from './uploadLanguage';
 	import { savedChapter } from './position';
 	import { IMPORT_HREF, SOURCES_HREF, bookHref, sourceTabHref } from './route';
-	import { Button, ConfirmSheet, Face, IconTile, Menu, MenuItem, Row, SectionHeading, Sheet } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
-	import { heldValue, holdValue } from '$lib/widgets/widgetLoad.svelte';
+	import { Button, ConfirmSheet, Face, IconTile, Menu, MenuItem, Row, SectionHeading, Sheet } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
 	import ReadNextSection from './readNext/ReadNextSection.svelte';
-	import { joinSentences } from '$lib/stats/forecast';
-	import { isLinkedCopy } from '$lib/api/libraryShare';
-	import { frameSections, membersOf, STUDY_ID } from '$lib/frame/sections';
+	import { joinSentences } from '#lib/stats/forecast.ts';
+	import { isLinkedCopy } from '#lib/api/libraryShare.ts';
+	import { frameSections, membersOf, STUDY_ID } from '#lib/frame/sections.ts';
 	import { GRADED_SOURCE } from './graded/catalogue';
 	import BookSharePanel from './BookSharePanel.svelte';
 	import SharedBooks from './SharedBooks.svelte';

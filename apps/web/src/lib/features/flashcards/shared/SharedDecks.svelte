@@ -2,7 +2,7 @@
 	// /flashcards/shared (#142): the decks others shared in this workspace's language and the learner's own
 	// (with their downloads and approval state), a search, and importing a deck file from another server. A server
 	// administrator also sees the approval switch and the decks waiting for it.
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		approveSharedDeck,
 		listSharedDecks,
@@ -14,11 +14,11 @@
 		type SharedDeckSort,
 		type SharedDecksAdmin,
 		type SharedPreview
-	} from '$lib/api/sharedDecks';
-	import { t, type MessageKey } from '$lib/i18n';
-	import { languageLabel } from '$lib/languages';
-	import { Button, Field, Section, Select } from '$lib/ui';
-	import { useApp, useSession } from '$lib/context/context';
+	} from '#lib/api/sharedDecks.ts';
+	import { t, type MessageKey } from '#lib/i18n/index.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { Button, Field, Section, Select } from '#lib/ui/index.ts';
+	import { useApp, useSession } from '#lib/context/context.ts';
 	import { flashcardsHref } from '../route';
 	import { LIMITS, parseDeckFile } from './deckFile';
 	import SharedDeckPreview from './SharedDeckPreview.svelte';

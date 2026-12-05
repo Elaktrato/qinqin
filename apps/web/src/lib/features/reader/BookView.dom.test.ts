@@ -1,13 +1,13 @@
-import { EventLog } from '$lib/events';
+import { EventLog } from '#lib/events/index.ts';
 import type { MockInstance } from 'vitest';
-import { testContext, type TestContext } from '$lib/testing/context';
-import { pagedPull } from '$lib/testing/legacyCodec';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { pagedPull } from '#lib/testing/legacyCodec.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
-vi.mock('$lib/api/library', () => ({
+vi.mock('#lib/api/library.ts', () => ({
 	getBook: vi.fn(),
 	getChapter: vi.fn(),
 	listBookmarks: vi.fn(async () => []),
@@ -20,9 +20,9 @@ vi.mock('$lib/api/library', () => ({
 	updateHighlight: vi.fn(),
 	deleteHighlight: vi.fn()
 }));
-vi.mock('$lib/api/segment', () => ({ segmentWithReadings: vi.fn(), segmentAt: vi.fn(async () => null), segmentBatch: vi.fn() }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/api/segment.ts', () => ({ segmentWithReadings: vi.fn(), segmentAt: vi.fn(async () => null), segmentBatch: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn(async () => ({
 		decks: [],
 		cards: [{ id: 'c1', kind: 'vocab', entryId: 1, deckIds: ['general'] }],
@@ -31,17 +31,17 @@ vi.mock('$lib/studycore/data', async (importOriginal) => ({
 	})),
 	invalidateStudyHistory: vi.fn()
 }));
-vi.mock('$lib/api/entryBases', () => ({
+vi.mock('#lib/api/entryBases.ts', () => ({
 	loadEntryBases: vi.fn(async (_cache: unknown, ids: number[]) => new Map(ids.map((id) => [id, { id, language: 'zh', kind: 'word', written: `w${id}`, readings: [], attrs: {}, radicalId: null }])))
 }));
-vi.mock('$lib/studycore/currentContext', () => ({ contextForData: () => ({ clock: {} }) }));
+vi.mock('#lib/studycore/currentContext.ts', () => ({ contextForData: () => ({ clock: {} }) }));
 vi.mock('../flashcards/decks/deckStats', () => ({
 	scheduleIndex: vi.fn(() => new Map([['c1', { due: '', stability: 200, difficulty: 5, state: 2 }]]))
 }));
 
-import { addBookmark, addHighlight, getBook, getChapter, listBookmarks, listHighlights } from '$lib/api/library';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { segmentWithReadings } from '$lib/api/segment';
+import { addBookmark, addHighlight, getBook, getChapter, listBookmarks, listHighlights } from '#lib/api/library.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { segmentWithReadings } from '#lib/api/segment.ts';
 import BookView from './BookView.svelte';
 
 // The session's event log (record 0009): its methods, faked on the class.

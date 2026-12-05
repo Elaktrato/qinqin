@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { toContour } from './contour';
 import { accentKind, countMorae, judgeAccent, patternPitches } from './japanese';
 import { trackPitch } from './yin';
-import { concat, hz, silence, tone } from '$lib/testing/speechSignals';
+import { concat, hz, silence, tone } from '#lib/testing/speechSignals.ts';
 
 const RATE = 16000;
 const MORA = 0.15;

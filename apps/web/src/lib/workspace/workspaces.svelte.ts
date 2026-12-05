@@ -4,9 +4,9 @@
 // localStorage (WORKSPACE_KEY); only an explicit sign-out forgets it (workspace
 // ids are global: the next user must not inherit it).
 
-import { ApiError } from '$lib/api/client';
-import type { Workspace } from '$lib/api/types';
-import type { Api } from '$lib/context/deps';
+import { ApiError } from '#lib/api/client.ts';
+import type { Workspace } from '#lib/api/types.ts';
+import type { Api } from '#lib/context/deps.ts';
 import { forgetWorkspace } from './workspaceDelete';
 import { applyWorkspaceOrder, moveWorkspace, moveWorkspaceTo } from './order';
 

@@ -2,7 +2,7 @@
  "version": 1,
  "rule": "drills/pick",
  "generator": "scripts/contracts/gen-drills-fixtures.mjs",
- "tsFsrs": "5.4.2",
+ "tsFsrs": "6.0.1",
  "note": "A drill's round (`round`: due, new, ahead) and the practise-weakest round across drills (`weakest`), over workspace 7's answers, no vacation. `items` / `candidates` are the drills' candidate items in the order each drill introduces them. Decoded by the web.",
  "constants": {
   "roundSize": 20,

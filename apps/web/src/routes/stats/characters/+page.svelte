@@ -1,19 +1,19 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
-	import { profileOf } from '$lib/languages/profiles';
-	import { hasCharacterMap } from '$lib/languages/profiles';
-	import { errorText } from '$lib/api/apiErrors';
-	import { studyLang } from '$lib/i18n/lang';
+	import { isImeKey } from '#lib/ui/ime.ts';
+	import { profileOf } from '#lib/languages/profiles.ts';
+	import { hasCharacterMap } from '#lib/languages/profiles.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
 	import { tick, untrack } from 'svelte';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { fetchCharacters, type CharacterList } from '$lib/api/characters';
-	import { fetchSchemeCharacters, getSchemes } from '$lib/api/schemes';
-	import { levelAttributionLine } from '$lib/studycore/levelAttribution';
-	import type { Scheme } from '$lib/api/types';
-	import CellTip from '$lib/stats/map/CellTip.svelte';
-	import CharGrid from '$lib/stats/map/CharGrid.svelte';
-	import MapStageBar from '$lib/stats/map/MapStageBar.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { fetchCharacters, type CharacterList } from '#lib/api/characters.ts';
+	import { fetchSchemeCharacters, getSchemes } from '#lib/api/schemes.ts';
+	import { levelAttributionLine } from '#lib/studycore/levelAttribution.ts';
+	import type { Scheme } from '#lib/api/types.ts';
+	import CellTip from '#lib/stats/map/CellTip.svelte';
+	import CharGrid from '#lib/stats/map/CharGrid.svelte';
+	import MapStageBar from '#lib/stats/map/MapStageBar.svelte';
 	import {
 		cellStates,
 		filterCells,
@@ -25,8 +25,8 @@
 		type SchemeLevelMembers,
 		type Stage,
 		type StageFilter
-	} from '$lib/studycore/charGroups';
-	import { LEVEL_ALL } from '$lib/studycore/charLevels';
+	} from '#lib/studycore/charGroups.ts';
+	import { LEVEL_ALL } from '#lib/studycore/charLevels.ts';
 	import {
 		gradingOptions,
 		gradingPatch,
@@ -36,9 +36,9 @@
 		resolveGrading,
 		studyLevelsPatch,
 		type MasteryMapSettings
-	} from '$lib/stats/mapGrading';
-	import { focusOptions, mapChars, readFocus, studyLevels, withOutsideLabel, writeFocus } from '$lib/stats/mapView';
-	import { fillMissingWrittenProgressively } from '$lib/studycore/entriesCache';
+	} from '#lib/stats/mapGrading.ts';
+	import { focusOptions, mapChars, readFocus, studyLevels, withOutsideLabel, writeFocus } from '#lib/stats/mapView.ts';
+	import { fillMissingWrittenProgressively } from '#lib/studycore/entriesCache.ts';
 	import {
 		STAGE_INFO,
 		defaultOpenSections,
@@ -49,20 +49,20 @@
 		locateGlyph,
 		sectionsFor,
 		type TipRequest
-	} from '$lib/studycore/mapGrid';
-	import { contextForData, currentContext } from '$lib/studycore/currentContext';
-	import type { StudyContext } from '$lib/studycore/studyContext';
-	import { MASTERY_THRESHOLD, masteryForChars } from '$lib/studycore/mastery';
-	import { stageLabel } from '$lib/stages/stages';
-	import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-	import { loadStudyData } from '$lib/studycore/data';
-	import { activeWeights } from '$lib/studycore/readModel';
-	import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
-	import Button from '$lib/ui/Button.svelte';
-	import Field from '$lib/ui/Field.svelte';
-	import Icon from '$lib/ui/Icon.svelte';
-	import Select from '$lib/ui/Select.svelte';
-	import { useSession } from '$lib/context/context';
+	} from '#lib/studycore/mapGrid.ts';
+	import { contextForData, currentContext } from '#lib/studycore/currentContext.ts';
+	import type { StudyContext } from '#lib/studycore/studyContext.ts';
+	import { MASTERY_THRESHOLD, masteryForChars } from '#lib/studycore/mastery.ts';
+	import { stageLabel } from '#lib/stages/stages.ts';
+	import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+	import { loadStudyData } from '#lib/studycore/data.ts';
+	import { activeWeights } from '#lib/studycore/readModel.ts';
+	import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import Field from '#lib/ui/Field.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
+	import Select from '#lib/ui/Select.svelte';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 	const TIP_ID = 'map-cell-tip';
 	const SEARCH_DELAY_MS = 200;

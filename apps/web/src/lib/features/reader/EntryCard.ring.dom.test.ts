@@ -2,15 +2,15 @@
 // at the stage of the shared stage module; none for a word without a card; refreshed when the study data changes.
 import { cleanup, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { LookupResult } from '$lib/api/types';
-import { testContext, type TestContext } from '$lib/testing/context';
+import type { LookupResult } from '#lib/api/types.ts';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 
 const card = { id: 'v5', kind: 'vocab', entryId: 5, written: '你好', deckIds: ['general', 'd1'], createdAt: '2026-11-01T00:00:00Z' };
 let history: { cards: unknown[]; reviews: unknown[]; decks: unknown[] } = { cards: [], reviews: [], decks: [] };
 const listeners: ((ws: number) => void)[] = [];
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn(async () => history),
 	getStudyData: vi.fn(async () => ({ decks: [], cards: history.cards })),
 	onStudyChange: vi.fn((_study: unknown, listener: (ws: number) => void) => {

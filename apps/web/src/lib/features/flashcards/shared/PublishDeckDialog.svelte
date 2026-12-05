@@ -3,12 +3,12 @@
 	// licence, to the whole server or one of the learner's groups. Publishing the same deck again updates it.
 	//
 	// API: <PublishDeckDialog bind:open workspaceId deckId deckName />
-	import { errorText } from '$lib/api/apiErrors';
-	import { myGroups, type GroupView } from '$lib/api/groups';
-	import { publishDeck, type SharedDeck } from '$lib/api/sharedDecks';
-	import { useApp } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { Button, Dialog, Field, Select } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { myGroups, type GroupView } from '#lib/api/groups.ts';
+	import { publishDeck, type SharedDeck } from '#lib/api/sharedDecks.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Dialog, Field, Select } from '#lib/ui/index.ts';
 	import { flashcardsHref } from '../route';
 	import { LICENCES, LIMITS } from './deckFile';
 	import { licenceLabel } from './sharedView';

@@ -1,10 +1,10 @@
 <script lang="ts">
 	// A moderator's warnings to the signed-in person (#329), each once as a banner at the top of the page: why, the
 	// moderator's message, and who gave it (the server's administration or a group's admins); never who reported.
-	import { errorText } from '$lib/api/apiErrors';
-	import type { Session } from '$lib/context/session.svelte';
-	import { t } from '$lib/i18n';
-	import { Banner } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import type { Session } from '#lib/context/session.svelte.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Banner } from '#lib/ui/index.ts';
 	import { reasonLabel } from './rules';
 
 	let { session }: { session: Session } = $props();

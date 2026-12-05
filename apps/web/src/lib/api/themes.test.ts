@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 vi.mock('$app/navigation', () => ({ goto }));
 
-import { FALLBACK_THEMES } from '$lib/theme/fallback';
+import { FALLBACK_THEMES } from '#lib/theme/fallback.ts';
 import { getThemes, parseThemesAnswer } from './themes';
 
 function jsonResponse(body: unknown, status = 200): Response {

@@ -2,8 +2,8 @@
 	// The session top (#101, design §9): close (end the session: back where it
 	// was started, with the study modal open; `onend`), a thin progress line
 	// and the count. The link to /study works without the handler too.
-	import { t } from '$lib/i18n';
-	import IconButton from '$lib/ui/IconButton.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import IconButton from '#lib/ui/IconButton.svelte';
 
 	let {
 		progress,

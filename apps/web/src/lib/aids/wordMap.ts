@@ -3,11 +3,11 @@
 // (JMdict <ant> as `ant:` sense tags, CC-CEDICT "opposite: X[...]") and the look-alike characters of #228. Built
 // here from what the page has; drawn by WordMap.svelte. Contract: docs/contracts/aids/word-map.json ("map").
 
-import { t } from '$lib/i18n';
-import type { EntryBase, SearchGloss } from '$lib/api/types';
-import type { Confusion } from '$lib/features/practice/lookAlikes/confused';
-import { TAG_ANTONYM } from '$lib/entry/senseDisplay';
-import { parseXref } from '$lib/features/reader/entryDisplay';
+import { t } from '#lib/i18n/index.ts';
+import type { EntryBase, SearchGloss } from '#lib/api/types.ts';
+import type { Confusion } from '#lib/features/practice/lookAlikes/confused.ts';
+import { TAG_ANTONYM } from '#lib/entry/senseDisplay.ts';
+import { parseXref } from '#lib/features/reader/entryDisplay.ts';
 
 export const MAX_RELATED = 8;
 export const MAX_OPPOSITES = 8;

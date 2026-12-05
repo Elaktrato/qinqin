@@ -1,32 +1,32 @@
 // The study plan page (#226) in the DOM: setting a target, the plan of a target, an unavailable target, removing it,
 // and the two offers, each asked before anything is written.
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn(),
 	getStudyData: vi.fn()
 }));
-vi.mock('$lib/studycore/commands/keyed', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/commands/keyed')>()),
+vi.mock('#lib/studycore/commands/keyed.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/commands/keyed.ts')>()),
 	saveStudyPlan: vi.fn(async () => {}),
 	deleteStudyPlan: vi.fn(async () => {}),
 	saveGoals: vi.fn(async () => {})
 }));
-vi.mock('$lib/features/flashcards/commands/settings', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/features/flashcards/commands/settings')>()),
+vi.mock('#lib/features/flashcards/commands/settings.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/features/flashcards/commands/settings.ts')>()),
 	saveWorkspaceLimits: vi.fn(async () => {})
 }));
-vi.mock('$lib/api/schemes', async (importOriginal) => ({ ...(await importOriginal<typeof import('$lib/api/schemes')>()), getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
+vi.mock('#lib/api/schemes.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/schemes.ts')>()), getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
 
-import { getSchemeEntries, getSchemes } from '$lib/api/schemes';
-import type { EntryBase, Scheme } from '$lib/api/types';
-import { saveWorkspaceLimits } from '$lib/features/flashcards/commands/settings';
-import { deleteStudyPlan, saveGoals, saveStudyPlan } from '$lib/studycore/commands/keyed';
-import { getStudyData, loadStudyHistory } from '$lib/studycore/data';
-import * as build from '$lib/testing/study';
+import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
+import type { EntryBase, Scheme } from '#lib/api/types.ts';
+import { saveWorkspaceLimits } from '#lib/features/flashcards/commands/settings.ts';
+import { deleteStudyPlan, saveGoals, saveStudyPlan } from '#lib/studycore/commands/keyed.ts';
+import { getStudyData, loadStudyHistory } from '#lib/studycore/data.ts';
+import * as build from '#lib/testing/study.ts';
 import { parseStudyPlanRow, type StudyPlanRow } from './row';
 import PlanPage from './PlanPage.svelte';
 

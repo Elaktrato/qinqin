@@ -6,13 +6,13 @@
 // that the add-on's content script registered that key.
 
 import { mount } from 'svelte';
-import { lookupAt } from '$lib/api/lookup';
-import { setApiObserver } from '$lib/api/client';
-import { createAppContext } from '$lib/context/app.svelte';
-import { contextOf } from '$lib/context/context';
-import { browserDeps } from '$lib/context/deps';
-import { studyLang } from '$lib/i18n/lang';
-import { applyStartupTheme } from '$lib/theme/apply';
+import { lookupAt } from '#lib/api/lookup.ts';
+import { setApiObserver } from '#lib/api/client.ts';
+import { createAppContext } from '#lib/context/app.svelte.ts';
+import { contextOf } from '#lib/context/context.ts';
+import { browserDeps } from '#lib/context/deps.ts';
+import { studyLang } from '#lib/i18n/lang.ts';
+import { applyStartupTheme } from '#lib/theme/apply.ts';
 import { cachedLookup } from '../lookupCache';
 import AddonFrame from './AddonFrame.svelte';
 import type { AddonBrowser } from './browserApi';

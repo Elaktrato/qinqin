@@ -5,13 +5,13 @@
 	import { onDestroy, onMount, tick } from 'svelte';
 	import ReauthFields from './ReauthFields.svelte';
 	import { reauthBody, reauthError, reauthFocus, reauthNeedsCode, reauthReady } from './reauth';
-	import { ApiError } from '$lib/api/client';
-	import { getOffsite, newOffsiteKey, putOffsite, runOffsite, testOffsiteRestore, type OffsiteAnswer } from '$lib/api/adminOffsite';
-	import { t } from '$lib/i18n';
-	import { formatDateTime } from '$lib/i18n/format';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { Button, Field, Section, Select } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	import { ApiError } from '#lib/api/client.ts';
+	import { getOffsite, newOffsiteKey, putOffsite, runOffsite, testOffsiteRestore, type OffsiteAnswer } from '#lib/api/adminOffsite.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDateTime } from '#lib/i18n/format.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { Button, Field, Section, Select } from '#lib/ui/index.ts';
+	import { useApp } from '#lib/context/context.ts';
 	import { pollDelay } from './storageView';
 	import {
 		KEEP_MAX,

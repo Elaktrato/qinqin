@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { LookupResult } from '$lib/api/types';
+import type { LookupResult } from '#lib/api/types.ts';
 import { NestedScan, SCAN_DEBOUNCE_MS, type ScanRequest } from './nestedScan';
 import { MAX_DEPTH, PopupStack } from './popupStack.svelte';
 
