@@ -1,7 +1,8 @@
 <script lang="ts">
-	// Your suggestions (#333): every dictionary correction the learner suggested, newest first, with its status and
-	// the reviewer's note (the reviewer is never named); a waiting one can be withdrawn. Loading, the load error and
-	// the empty list are the States pattern (LoadState, #403).
+	// Your corrections (#333; #364 MyCorrections board): every dictionary correction you suggested, newest first, under
+	// underline tabs All · n, Waiting and Decided — the word, your version, where it would go and when, the reviewer's
+	// note (the reviewer is never named) and its status in words; a waiting one is withdrawn as text. A last line says
+	// who sees your version. Loading, the load error and the empty list are the States pattern (LoadState, #403).
 	//
 	// API: <MyCorrections />
 	import { errorText, loadErrorText } from '#lib/api/apiErrors.ts';
@@ -9,14 +10,17 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDate } from '#lib/i18n/format.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
-	import { Button, Chip, LoadState, resource } from '#lib/ui/index.ts';
+	import { Button, LoadState, PageHead, StateNote, Tabs, resource } from '#lib/ui/index.ts';
 	import { valueText } from './corrections';
 	import { kindLabel, scopeLabel, statusLabel } from './labels';
 
 	const mine = resource<Correction[]>(() => myCorrections());
+	let tab = $state('all');
 	let error = $state('');
 	let notice = $state('');
 	let busy = $state(false);
+
+	const waiting = (c: Correction) => c.status === 'pending';
 
 	async function withdraw(c: Correction): Promise<void> {
 		if (busy) return;
@@ -34,70 +38,104 @@
 	}
 </script>
 
-<LoadState resource={mine} errorText={loadErrorText} empty={{ title: t('entry.corrections.mineEmpty') }}>
-	{#snippet children(list)}
-		<ul class="mine" aria-label={t('entry.corrections.mine')}>
-			{#each list as c (c.id)}
-				<li>
-					<p class="head">
-						<a href={`/entry/${c.entry.id}`} lang={studyLang(c.entry.language)}>{c.entry.written}</a>
-						<Chip>{kindLabel(c.kind)}</Chip>
-						<Chip tone={c.status === 'approved' ? 'good' : undefined}>{statusLabel(c.status)}</Chip>
-					</p>
-					<p class="value">{valueText(c.kind, c.after)}</p>
-					<p class="muted">{scopeLabel(c.group)} · {formatDate(c.createdAt)}</p>
-					{#if c.note}<p class="note">{t('entry.corrections.note', { note: c.note })}</p>{/if}
-					{#if c.status === 'pending'}
-						<Button variant="plain" disabled={busy} onclick={() => void withdraw(c)}>{t('entry.corrections.withdraw')}</Button>
-					{/if}
-				</li>
-			{/each}
-		</ul>
-		{#if error}<p class="error" role="alert">{error}</p>{/if}
-	{/snippet}
-</LoadState>
-<p class="notice" role="status">{notice}</p>
+<div class="mine-page">
+	<PageHead title={t('entry.corrections.mine')} back="/community" />
+	<LoadState resource={mine} errorText={loadErrorText} empty={{ title: t('entry.corrections.mineEmpty') }}>
+		{#snippet children(list)}
+			<Tabs label={t('entry.corrections.mine')} bind:selected={tab} tabs={[
+				{ id: 'all', label: t('entry.corrections.tab.all', { count: list.length }) },
+				{ id: 'waiting', label: t('entry.corrections.tab.waiting') },
+				{ id: 'decided', label: t('entry.corrections.tab.decided') }
+			]}>
+				{#snippet panel(which)}
+					{@const shown = list.filter((c) => which === 'all' || (which === 'waiting') === waiting(c))}
+					<ul class="mine" aria-label={t('entry.corrections.mine')}>
+						{#each shown as c (c.id)}
+							<li>
+								<p class="head">
+									<a href={`/entry/${c.entry.id}`} lang={studyLang(c.entry.language)}>{c.entry.written}</a>
+									<span class="status {c.status}">{statusLabel(c.status)}</span>
+								</p>
+								<p class="value">{valueText(c.kind, c.after)}</p>
+								<p class="meta">{kindLabel(c.kind)} · {scopeLabel(c.group)} · {formatDate(c.createdAt)}</p>
+								{#if c.note}<p class="note">{t('entry.corrections.note', { note: c.note })}</p>{/if}
+								{#if waiting(c)}
+									<span><Button variant="plain" tone="muted" disabled={busy} onclick={() => void withdraw(c)}>{t('entry.corrections.withdraw')}</Button></span>
+								{/if}
+							</li>
+						{:else}
+							<li class="none"><StateNote kind="empty" layout="inline" title={t('entry.corrections.tab.none')} /></li>
+						{/each}
+					</ul>
+				{/snippet}
+			</Tabs>
+			{#if error}<p class="error" role="alert">{error}</p>{/if}
+		{/snippet}
+	</LoadState>
+	<p class="quiet">{t('entry.corrections.mineIntro')}</p>
+	<p class="notice" role="status">{notice}</p>
+</div>
 
 <style>
+	.mine-page {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 40rem;
+	}
 	.mine {
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		display: grid;
-		gap: var(--space-4);
 	}
-
 	.mine li {
 		display: grid;
 		gap: var(--space-1);
-		padding-block-end: var(--space-3);
-		border-block-end: 1px solid var(--hair);
+		padding: var(--space-3) 0;
+		border-bottom: 1px solid var(--hair);
 	}
-
+	.mine li.none {
+		border-bottom: 0;
+	}
 	.head {
 		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		align-items: center;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--space-3);
 		margin: 0;
 	}
-
-	.value,
-	.note {
-		margin: 0;
-		overflow-wrap: anywhere;
-		white-space: pre-line;
+	.head a {
+		font-weight: var(--weight-strong);
+		color: var(--text);
 	}
-
-	.muted {
-		margin: 0;
+	.status {
+		font-size: var(--font-size-s);
 		color: var(--readable-muted);
 	}
-
+	.status.approved {
+		color: var(--readable-grade-good);
+	}
+	.status.pending {
+		color: var(--reading-accent);
+	}
+	.value,
+	.note,
+	.meta,
+	.quiet {
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+	.value,
+	.note {
+		white-space: pre-line;
+	}
+	.meta,
+	.quiet {
+		font-size: var(--font-size-xs);
+		color: var(--readable-muted);
+	}
 	.notice:empty {
 		display: none;
 	}
-
 	.error {
 		color: var(--readable-bad);
 	}
