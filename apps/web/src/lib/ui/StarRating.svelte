@@ -102,7 +102,7 @@
 		fill: currentColor;
 	}
 	.display {
-		gap: 1px;
+		gap: 0;
 		color: var(--readable-muted);
 	}
 	.mark {

@@ -97,7 +97,7 @@
 	.label {
 		flex: 1;
 		min-width: 0;
-		font-size: 0.9375rem;
+		font-size: var(--font-size-m);
 		font-weight: var(--weight-strong);
 		line-height: var(--line-tight);
 		overflow-wrap: anywhere;
@@ -115,14 +115,14 @@
 	.track {
 		display: block;
 		height: 6px;
-		border-radius: 3px;
+		border-radius: 999px;
 		background: var(--hair);
 		overflow: hidden;
 	}
 	.fill {
 		display: block;
 		height: 100%;
-		border-radius: 3px;
+		border-radius: 999px;
 		background: var(--accent);
 	}
 	.fill.done {

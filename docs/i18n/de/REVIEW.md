@@ -1301,3 +1301,24 @@ the screens described. **Agent reviews only; no person has reviewed these string
 - R1 only, taken: `stats.map.showAll` / `showFewer` with „anzeigen“; `stats.map.sheet.label` „Zeichenübersicht“.
 - R2 only, taken: „Auf Kurs“ for `stats.forecast.plan.onTrack` and `onTrackJust` („Im Plan“ collides with Lernplan).
 - `stats.map.head` „{set} · {down} von {total} sicher“: both OK („sicher“ covers Gefestigt and Gemeistert).
+## Community, part 2: groups, challenges, classes, safety sheets, banners (2026-12-05, #364 and #365)
+161 keys (the group page and its tools `groups.page.*`, `groups.admin.*`, `groups.manage.*`, `groups.sub.*`,
+`groups.members.*`, `groups.invites.*`, `groups.join.*`, `groups.new.*`; challenges `challenges.card.*`,
+`challenges.create.*`, `challenges.page.*`, `challenges.tab.*`, `challenges.list.*`; classes `groups.class.*`; the safety
+sheets `safety.*`; friends' sharing and shared goal `friends.*`; Community `community.*`; the profile's Shared part
+`profile.*`; the banner queue `banners.*`; corrections tabs `entry.corrections.tab.*`; `announcements.now/earlier`;
+`settings.reminders.people.challenges`), read by two native-German teacher agents (R1, R2, `claude -p --effort high`)
+with the screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `community.lately` „Kürzlich“; `friends.goal.sent` „Vorschlag an {names} gesendet.“; `friends.goal.sheetTitle`
+  without the article; `friends.off` „… lassen keine Freundschaften zu“; `groups.activity.short`; `groups.admin.feedSub`
+  „Was Mitglieder geteilt haben“; `groups.admin.needs` „Wartet auf dich“; `groups.admin.permissionsSub` „Strenger als die
+  Servervorgaben“; `groups.class.page.students` „Lernende“ (like „Lehrkräfte“); `groups.feed.tab.feed` „Meilensteine“
+  („Verlauf“ means history elsewhere); `groups.join.how` „gib den Code ein“; „entfernen“ for removing a member
+  (`groups.members.removeTitle`, `groups.manage.canLeaveSub`); `groups.members.removeText` without „Sie“;
+  `profile.note.otherShared` „dieser Person“; `profile.sharedItems.rating` „★ {average} ({count})“;
+  `safety.person.more` „Weitere Aktionen für {name}“; `challenges.create.placeholder`; `challenges.list.how` „legt … fest“
+  (R2's order); `challenges.page.deleteText` „der Fortschritt geht verloren“; `groups.class.mine.privacy` (R2's wording).
+- R1 only, taken: `groups.invite.noThanks` „Nein, danke“; `groups.page.tab.now` „Aktuell“.
+- R2 only, taken: `announcements.earlier` „Ältere“; `challenges.create.length` „Dauer“; `groups.class.assign.dueNone`
+  „Kein Datum“; `groups.class.page.deleteTitle` „Aufgabe „{title}“ zurückziehen?“; `groups.class.page.deleteText`;
+  `groups.new.next` as two sentences.
