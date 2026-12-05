@@ -469,13 +469,18 @@
 		gap: var(--space-2);
 		min-height: var(--hit);
 		padding-inline: var(--space-1);
-		border-bottom: 2.5px solid transparent;
 		color: var(--readable-muted);
 		font-weight: var(--weight-medium);
 		cursor: pointer;
 	}
+	/* The chosen theme's name is underlined in the accent (a text decoration: nothing moves). */
+	.chip:has(input:checked) span:last-child {
+		text-decoration: underline;
+		text-decoration-thickness: 2.5px;
+		text-decoration-color: var(--accent);
+		text-underline-offset: 0.3em;
+	}
 	.chip:has(input:checked) {
-		border-bottom-color: var(--accent);
 		color: var(--reading-accent);
 		font-weight: var(--weight-bold);
 	}

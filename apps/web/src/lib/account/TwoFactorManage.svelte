@@ -35,6 +35,12 @@
 	let fresh = $state<string[] | null>(null);
 
 	const mfa = $derived(app.auth.user?.mfa);
+	const ACTION_TITLES: Partial<Record<Action, string>> = {
+		disable: t('account.mfa.turnOffApp'),
+		regen: t('account.mfa.makeRecovery'),
+		emailOff: t('account.mfa.turnOffEmail')
+	};
+	const actionTitle = $derived(ACTION_TITLES[action] ?? '');
 	const choices = $derived(twoFactorChoices(options));
 	const warning = $derived(recoveryWarning(mfa));
 	const nothingToOffer = $derived(!choices.totp && !choices.email && !mfa?.totp && !mfa?.email);
@@ -84,7 +90,7 @@
 {:else if action === 'setup'}
 	<TwoFactorSetup {options} onfinished={() => open('none')} />
 {:else if action === 'disable' || action === 'regen' || action === 'emailOff'}
-	<Section title={action === 'disable' ? t('account.mfa.turnOffApp') : action === 'regen' ? t('account.mfa.makeRecovery') : t('account.mfa.turnOffEmail')}>
+	<Section title={actionTitle}>
 		<form onsubmit={submit} class="stack">
 			<Field label={t('account.field.yourPassword')} type="password" autocomplete="current-password" bind:value={password} required />
 			{#if action !== 'emailOff'}
@@ -103,7 +109,7 @@
 			<div class="actions">
 				<Button variant="plain" tone="muted" onclick={() => open('none')}>{t('common.action.cancel')}</Button>
 				<Button type="submit" variant={action === 'regen' ? 'primary' : 'plain'} tone={action === 'regen' ? 'default' : 'danger'} disabled={busy}>
-					{action === 'disable' ? t('account.mfa.turnOffApp') : action === 'regen' ? t('account.mfa.makeRecovery') : t('account.mfa.turnOffEmail')}
+					{actionTitle}
 				</Button>
 			</div>
 		</form>
