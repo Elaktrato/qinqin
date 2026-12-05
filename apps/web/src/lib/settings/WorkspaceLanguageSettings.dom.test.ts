@@ -66,7 +66,8 @@ describe('Settings → Workspaces → Interface language (#297)', () => {
 	});
 
 	it('a save the next start would not show (storage blocked) says so', async () => {
-		const setItem = vi.spyOn(localStorage, 'setItem').mockImplementation(() => {
+		// On the prototype: jsdom's Storage keeps a property set on the instance as an item, not a method.
+		const setItem = vi.spyOn(Object.getPrototypeOf(localStorage) as Storage, 'setItem').mockImplementation(() => {
 			throw new Error('denied');
 		});
 		open();

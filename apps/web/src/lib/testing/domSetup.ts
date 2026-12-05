@@ -2,8 +2,10 @@
 //
 // Node >= 25 ships an experimental global `localStorage`/`sessionStorage`
 // that, without --localstorage-file, is missing or broken and shadows the
-// Storage jsdom provides. When the global is not a working Storage, install
-// an in-memory one on globalThis and window, emptied before every test.
+// Storage jsdom provides (Vitest 4 left it in place; Vitest 5 gives jsdom's).
+// When the global is not a working Storage, install an in-memory one on
+// globalThis and window. Either way the storage is emptied before every test,
+// so no test reads what an earlier one in the same file wrote.
 import { beforeEach } from 'vitest';
 
 class MemoryStorage implements Storage {
@@ -43,7 +45,10 @@ function works(name: 'localStorage' | 'sessionStorage'): boolean {
 }
 
 for (const name of ['localStorage', 'sessionStorage'] as const) {
-	if (works(name)) continue;
+	if (works(name)) {
+		beforeEach(() => globalThis[name].clear());
+		continue;
+	}
 	const storage = new MemoryStorage();
 	for (const target of [globalThis, globalThis.window].filter(Boolean)) {
 		Object.defineProperty(target, name, { value: storage, configurable: true, writable: true });
