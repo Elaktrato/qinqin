@@ -3,6 +3,7 @@
 // pages stay thin.
 import type { Challenge, ChallengeKind, KindSpec } from '#lib/api/challenges.ts';
 import { t, type MessageKey } from '#lib/i18n/index.ts';
+import { daysBetweenDates } from '#lib/time/studyDay.ts';
 
 export const KIND_LABELS: Record<ChallengeKind, MessageKey> = {
 	reviews: 'challenges.kind.reviews',
@@ -80,10 +81,7 @@ export function splitChallenges<T extends Pick<Challenge, 'start' | 'end'>>(list
 
 /** daysLeft: the learner days from today to end, both counted (0 once it ended). */
 export function daysLeft(end: string, today: string): number {
-	// Local calendar days at noon: a daylight-saving change moves the difference by an hour, never a day.
-	const day = (s: string) => new Date(Number(s.slice(0, 4)), Number(s.slice(5, 7)) - 1, Number(s.slice(8, 10)), 12).getTime();
-	const n = Math.round((day(end) - day(today)) / 86_400_000) + 1;
-	return Math.max(0, n);
+	return Math.max(0, daysBetweenDates(today, end) + 1);
 }
 
 /** leftText words the days left of a running challenge ("4 days left", "Last day", "Ended"). */
