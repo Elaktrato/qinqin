@@ -1163,3 +1163,15 @@ strings.** Applied:
   `search.tabs.notes` 「マイノート」 (メモ is also one of its sources and the note tag).
 - Not applied: R2's 「#デッキに収録」 for `search.tags.inDecks` — kept 「#個のデッキに収録」 as `entry.chips.inDecks` has it.
 - The rest OK from both.
+## Pitch-accent lines (2026-12-05, #281)
+Twelve new keys (the Visual aids switch `settings.aids.pitchAccent`, `settings.aids.pitchAccentNote`; the line's
+screen-reader name, kinds, drop and credit `study.aids.pitch.*`), read by two native-Japanese teacher agents (R1, R2,
+`claude -p --effort high --tools ""`) with the screens described. **Agent reviews only; no person has reviewed these
+strings.** Applied:
+- Both: `study.aids.pitch.name` 「「{reading}」のアクセント：{kind}、{drop}」 and `nameTag` with 「」 (a kana reading
+  otherwise runs into の); `settings.aids.pitchAccentNote` with 表示 (「線を引きます」 sounds like the learner draws) and
+  the places separated from which words have it — R2's wording 「…音の高さが下がるところで下に折れます。単語のページ、
+  カードの答え、リーダーのポップアップで、アクセントパックに収録されている単語に表示されます。」.
+- R1 only, taken: `study.aids.pitch.credit` 「アクセント出典：{name}（{license}）」 (出典 makes it read as a credit).
+- The kinds 平板型・頭高型・中高型・尾高型, 「{n}拍目のあとで下がる」 and 「下がり目なし」 OK from both. Both ask for a
+  spot check that Japanese screen readers say 頭高型 and 尾高型 right (Local follow-up of #281).
