@@ -1,4 +1,4 @@
-# Card ids, burying, cloze, eligibility, deck sessions, the session queue, the session mix, hints, Read the sentence, Listening and Dictation (reverse and cloze cards, #65; #132; #175; #215; #288; #184; #135; #229)
+# Card ids, burying, cloze, eligibility, deck sessions, the session queue, the session mix, hints, Read the sentence, Listening, Dictation and Speaking (reverse and cloze cards, #65; #132; #175; #215; #288; #184; #135; #229; #136)
 
 Rules every client implements identically. Fixtures: `{"version":1,"rule":"cards/<name>","cases":[...]}`;
 `deck-session.json` has three case lists instead: `plans`, `steps`, `eligible`; `session-mix.json` has `keys`,
@@ -7,8 +7,8 @@ Rules every client implements identically. Fixtures: `{"version":1,"rule":"cards
 
 ## Card kinds and ids
 
-Kind order everywhere: `vocab, sentence, writing, tone, reverse, cloze, read, listening, dictation`. Opt-in kinds: `reverse`, `cloze`,
-`listening` (#135, below), `dictation` (#229, below).
+Kind order everywhere: `vocab, sentence, writing, tone, reverse, cloze, read, listening, dictation, speaking`. Opt-in kinds: `reverse`, `cloze`,
+`listening` (#135, below), `dictation` (#229, below), `speaking` (#136, below).
 Own kinds (cards only the learner makes, never planned as a companion): `read` (Read the sentence, #184, below).
 
 | Kind | Stored id | Dedupe `cardKey` | Virtual (planned, not created) id |
@@ -22,6 +22,7 @@ Own kinds (cards only the learner makes, never planned as a companion): `read` (
 | read | `c-read-<entryId>` | `read:<entryId>:<sentenceId>` | none (never planned) |
 | listening | `c-listening-<entryId>` | `listening:<entryId>` | `companion:listening:<entryId>` |
 | dictation | `c-dictation-<entryId>` | `dictation:<entryId>` | `companion:dictation:<entryId>` |
+| speaking | `c-speaking-<entryId>` | `speaking:<entryId>` | `companion:speaking:<entryId>` |
 
 One cloze card per entry; its id never names a sentence (the sentence is chosen per showing). A read card is one
 sentence: its row must carry `sentenceId` (`study/rows.json`), and a second read card of the word takes
@@ -31,11 +32,11 @@ Fixture: `card-ids.json` (`kind`, `entryId`, `sentenceId?`, `id`, `cardKey`, `vi
 ## Data
 
 - Deck switch: the typed `deckSettings` row of the deck (`study/README.md`; legacy key `deckcfg:<deckId>`)
-  -> `{deckId, cardTypes: ["reverse"|"cloze"|"listening"|"dictation"], newOrder, extra}`; unknown members are kept in `extra`.
+  -> `{deckId, cardTypes: ["reverse"|"cloze"|"listening"|"dictation"|"speaking"], newOrder, extra}`; unknown members are kept in `extra`.
   Absent or unparsable = no opt-in kinds. Works for `general`.
 - A vocab row may carry `skipKinds: [kind]` (non-vocab kinds the learner removed for that word); duplicates union it.
-- Mastery counts only `vocab, sentence, writing, tone`. Reverse, cloze, read, listening and dictation count as reviews for XP
-  (`reverse` 10, `cloze` 15, `read` 15, `listening` 10, `dictation` 10), streaks, heatmap and the optimizer.
+- Mastery counts only `vocab, sentence, writing, tone`. Reverse, cloze, read, listening, dictation and speaking count as reviews for XP
+  (`reverse` 10, `cloze` 15, `read` 15, `listening` 10, `dictation` 10, `speaking` 10), streaks, heatmap and the optimizer.
 - Clients skip card kinds they do not know (below) and read an unknown review mode as `vocab`.
 
 ## Unknown card kinds (contract 61)
@@ -64,7 +65,7 @@ A **kind token** is `^[a-z][a-z0-9-]{0,31}$`; a kind token that is not one of a 
 Card C is buried at `now` iff some other live card S of the same entry has a recorded review R (not replaced,
 `events/review-replace.json`; a replacement keeps the target's `ts`, so a changed grade buries the same) with
 `day(R.ts) === day(now)` (the learner's day, `docs/contracts/study-day/`) and `buries(S.kind, C.kind)`,
-where `buries(a, b) = a in {reverse, cloze, listening, dictation} or b in {reverse, cloze, listening, dictation}` (the opt-in kinds). The four existing kinds never bury
+where `buries(a, b) = a in {reverse, cloze, listening, dictation, speaking} or b in {reverse, cloze, listening, dictation, speaking}` (the opt-in kinds). The four existing kinds never bury
 each other; `read` is not opt-in, so it is buried by (and buries) only a reverse or cloze answer. Reviews of cards that no longer exist bury nothing; a card is never buried by its own reviews;
 Again counts. Buried cards stay due, nothing is rescheduled; they leave the queue and the due counts before
 any limit is applied. For virtual items the same rule yields keys `<kind>:<entryId>` for every kind
@@ -173,12 +174,13 @@ shows. The rules are the show-time rules above (`eligible`), moved to planning:
 | `writing` | a Han character of the written form has stroke data in an installed strokes pack (whatever its language), and the entry is not a `character` without glosses | server |
 | `listening` | a `word` entry with at least one gloss (#135: graded on the meaning); whether the device can sound it is decided when shown | server |
 | `dictation` | a `word` entry with at least one gloss (#229: the front shows the meaning to tell homophones apart); the sound is decided when shown | server |
+| `speaking` | a `word` entry with at least one gloss (#136: the answer shows the meaning); the model sound and the microphone are decided when shown | server |
 
 The sentences are those the viewer may see (pack sentences, then the viewer's own); the written form and readings
 are the viewer's (their entry patch applied). Another user's sentences never count.
 
 **Route.** `POST /api/study/eligibility {"ids": [<entry id>, ...]}` (1 to 500 positive ids; duplicates once) →
-`200 {"entries": {"<id>": ["sentence", "writing", "tone", "reverse", "cloze", "listening", "dictation"]}}`, each list in kind order, every asked id
+`200 {"entries": {"<id>": ["sentence", "writing", "tone", "reverse", "cloze", "listening", "dictation", "speaking"]}}`, each list in kind order, every asked id
 answered, an unknown entry with `[]`. `400 bad_request` for a malformed body or ids, `401` without a session, `429
 rate_limited` while the user's segmentation slots (shared with `POST /api/segment`) are taken. No access tokens; not
 cached by the service worker (an offline session plans no companions).
@@ -299,7 +301,9 @@ Optional help a learner asks for during a review instead of looking at the answe
   a listening card the reading is a hint too and the picture `never` by default (it would show the meaning). On a
   dictation card (#229) the written form is the answer (`notApplicable`); the reading is a hint, the picture `never` by
   default (the meaning is on the front), and a word whose written form is one of its readings offers no reading or
-  romanisation hint there (`dictation.json` `hintEntry`).
+  romanisation hint there (`dictation.json` `hintEntry`). On a speaking card (#136) the written form is on the front
+  (`notApplicable`), the reading is `always` by default (saying a word needs it; a hidden romanisation stays the derived
+  hint) and the picture `never` by default.
 - **Setting**: the workspace-settings key `hints` (`settings/`): `{<kind>: {<card kind>: <mode>}}`, written one cell at
   a time by merge patch. Read cell by cell: an absent cell, an unknown mode, a non-object member, an unknown kind or
   card kind is the default (never an error); a pair in `notApplicable` is `never` whatever is stored. Because it is a
@@ -439,3 +443,43 @@ decoded by `dictation.contract.test.ts`.
   card.
 - **Clients from before contract 63** protect a dictation card as a foreign kind (contract 61) and keep `dictation` in
   `skipKinds` and `cardTypes`; clients before 61 count it as an unreadable row.
+
+## Speaking (`speaking.json`, #136)
+
+A card kind that shows a word and asks the learner to say it, compare it with the model and grade themselves (owner
+decisions 2026-11-30: recordings stay on the device unless the person turns on "Keep my recordings", also on the device;
+the microphone is asked for only when a speaking card first needs it). Web: `lib/features/flashcards/cards/speaking.ts`,
+`SpeakingCard.svelte` and `lib/speaking/` (#213: capture, pitch tracking, comparison), decoded by
+`speaking.contract.test.ts`.
+
+- **Kind and ids:** `speaking`, last in kind order; `c-speaking-<entryId>`, `speaking:<entryId>`,
+  `companion:speaking:<entryId>` (`card-ids.json`). **Opt-in per deck** (`deckSettings.cardTypes`), planned as a
+  companion of a vocab card (at most one opt-in item per word, after reverse, cloze, listening and dictation); it buries
+  and is buried like them (`burying.json`); eligible for a `word` entry with a gloss (`eligibility.json`). The study
+  setup lists it in `unchecked` when the learner switches it off (`study/setup.json`). A shared deck may carry it
+  (`shared-decks/`).
+- **The front:** the written form and the reading (hint rule above), *Play the model* (the listening card's sources
+  and rules, `listening.json` `sound` and `speakText`; `study.play`), *Record* (asks for the microphone the first time,
+  then records with a visible recording state; *Stop* ends the take, and a take stops by itself after 20 s) and *Play
+  your recording*. Nothing plays by itself. **No model** (no clip, no voice) never drops the card: the learner records,
+  plays back and grades; the front says why there is no model.
+- **Done:** when a take ends, or with *Grade without recording* (always offered before a take, so a card without a
+  microphone is never stuck). The answer then shows the pitch lines, one line of advice and the meaning. The learner can
+  record again and play both after that.
+- **Feedback** (`feedback` cases): `compare` is `model` when the model is a clip (its pitch can be tracked), else
+  `self` (the learner's own line); `judge` is `tones` in a tonal language with a clean toned pinyin reading (each
+  syllable against the spoken tones after sandhi), `accent` in a kana language with pitch-accent data (#182, the
+  downstep), else none. **Advice** (`advice` cases): one line from the analysis, never a grade and no suggestion: the
+  first wrong tone with what it sounded like; the tones or the accent right; compare the lines; hard to tell (a failed
+  or unsure analysis); listen and grade yourself (nothing to compare).
+- **Grade:** self-graded, no suggestion; hints lower nothing but count as on every card.
+- **Recordings never leave the device:** a take is held in memory and dropped when the card leaves. With the device
+  setting *Keep my recordings* (per user, in this browser; off by default) the last take of a graded speaking card is
+  kept in the browser's storage (the first take of a word and its two latest, at most 40 MB) so the card can play *your
+  first try*; turning the setting off or signing out deletes them. No route, no server storage, no backup member, no
+  sync. Free shadowing elsewhere (*Say it* on a listening or dictation answer) keeps nothing and counts nothing.
+- **Counts:** reviews, EXP 10 (as `vocab`, so a client that reads the mode as `vocab` counts the same), the streak, the
+  heatmap and the optimizer; never mastery. Suspend (#302), practice sessions (#303) and leeches (#66) treat it as any
+  card.
+- **Clients from before contract 143** protect a speaking card as a foreign kind (contract 61) and keep `speaking` in
+  `skipKinds` and `cardTypes`.

@@ -114,7 +114,7 @@
   },
   {
    "name": "only vocab, sentence, writing and tone cards count",
-   "note": "reverse, cloze, listening (#135) and dictation (#229) cards never move the map",
+   "note": "reverse, cloze, listening (#135), dictation (#229) and speaking (#136) cards never move the map",
    "chars": [
     "水"
    ],
@@ -168,6 +168,16 @@
       "general"
      ],
      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+     "id": "f",
+     "kind": "speaking",
+     "entryId": 1,
+     "written": "水",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-01-01T00:00:00Z"
     }
    ],
    "schedules": {
@@ -175,7 +185,8 @@
     "b": 365,
     "c": 365,
     "d": 365,
-    "e": 365
+    "e": 365,
+    "f": 365
    },
    "expect": {
     "水": {
