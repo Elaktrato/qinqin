@@ -125,6 +125,7 @@ export const ROUTE_FEATURES: Record<string, string> = {
 	challenges: 'challenges',
 	corrections: 'corrections',
 	courses: 'features/courses',
+	'email-change': 'account',
 	entry: 'entry',
 	flashcards: 'features/flashcards',
 	grammar: 'features/grammar',
