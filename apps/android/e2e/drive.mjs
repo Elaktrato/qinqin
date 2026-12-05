@@ -567,7 +567,7 @@ async function shellSuite() {
 
 	await rec.step('offline preparation: settings page saves the cards (receipt line)', async () => {
 		const t0 = Date.now();
-		await cdp.eval("location.assign('/settings?tab=account')");
+		await cdp.eval("location.assign('/settings?tab=about')");
 		const line = await waitOnPage('offlineReady', '"Offline: ready"', async () => (await bodyText(cdp)).match(/Offline: ready - (\d+) cards? saved/)?.[0], { timeout: 90_000, interval: 1000 });
 		num.prepareOfflineMs = Date.now() - t0;
 		screenshot('04-offline-ready');
