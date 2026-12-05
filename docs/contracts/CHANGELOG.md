@@ -5,6 +5,22 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #367 part 2 — admin: every destructive admin action re-authenticates (contract 154)
+
+- **`auth/admin-reauth.json`** gains `routes` (every route that always re-authenticates, the report action with
+  `when: {action: "suspend"}`) and the new routes join it: `DELETE /api/admin/packs/{type}/{packId}`,
+  `/api/admin/dictionaries/{id}`, `/api/admin/schemes/{id}`, `/api/admin/sentences/{pack}`,
+  `/api/admin/languages/{code}`, `/api/admin/storage/users/{id}/ai-audio`, `/api/admin/shared-decks/{id}`,
+  `/api/ai/custom-providers/{id}`, `POST /api/admin/storage/backups/prune`, `/api/admin/storage/orphans/remove`, and
+  `POST /api/admin/reports/{id}/actions` with `action: "suspend"`. Their body carries the administrator's proof
+  (`currentPassword` + `code`, `passkeyConfirmation` or `providerConfirmation` + `code`), checked before the action:
+  `422 password_required`, `403 wrong_password` / `code_invalid` / `confirmation_invalid` as on every other
+  re-authenticated admin route.
+- **Activity log:** new actions `pack_uninstalled` (`kind`: the pack type, `packId`), `language_removed`
+  (`language`), `ai_endpoint_removed` (`provider`: the endpoint's server-made id); a takedown through the admin route
+  is logged `shared_deck_removed` also for one's own deck. The detail vocabulary gains `packId` and `language`.
+- **Web:** the shared-deck approval and takedown move from Flashcards → Shared decks to Server admin → Moderation.
+
 ## #363 — stats: Progress, the overview and the forecast view (contract 148)
 
 - **New `stats/what-if.json`**: the forecast's "new cards a day" what-if: reviews settle at the recent reviews a study

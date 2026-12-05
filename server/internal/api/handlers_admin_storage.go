@@ -286,6 +286,10 @@ func (s *server) handleAdminClearAIAudio(w http.ResponseWriter, r *http.Request)
 	if !ok {
 		return
 	}
+	// Someone's files go: the acting administrator re-authenticates (#367).
+	if !s.requireAdminReauthBody(w, r, admin.ID) {
+		return
+	}
 	var clips int
 	var bytes int64
 	err := s.users.WithUserLock(func() error {
@@ -321,6 +325,10 @@ func (s *server) handleAdminClearAIAudio(w http.ResponseWriter, r *http.Request)
 func (s *server) handleAdminPruneBackups(w http.ResponseWriter, r *http.Request) {
 	admin := s.requireStorageAdmin(w, r)
 	if admin == nil {
+		return
+	}
+	// People's safety copies go: the acting administrator re-authenticates (#367).
+	if !s.requireAdminReauthBody(w, r, admin.ID) {
 		return
 	}
 	files, bytes := pruneOlderSafetyExports(s.dataDir)

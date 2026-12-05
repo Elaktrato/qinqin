@@ -5,7 +5,9 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"strings"
 
+	"qinqin/internal/auth"
 	"qinqin/internal/lang"
 )
 
@@ -49,9 +51,14 @@ func (s *server) handleRegisterLanguage(w http.ResponseWriter, r *http.Request) 
 // removes an unused data-only language (lang.Remove: the stored code is
 // matched exactly, then lowercased; the delete re-checks every
 // dependency). A language in use is a 409 naming what uses it, with the
-// counts beside the code, never who uses it.
+// counts beside the code, never who uses it. The acting administrator
+// re-authenticates; audited language_removed (#367).
 func (s *server) handleDeleteLanguage(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
+	u := s.requireAdmin(w, r)
+	if u == nil {
+		return
+	}
+	if !s.requireAdminReauthBody(w, r, u.ID) {
 		return
 	}
 	s.langMu.Lock()
@@ -61,6 +68,11 @@ func (s *server) handleDeleteLanguage(w http.ResponseWriter, r *http.Request) {
 	var inUse *lang.InUseError
 	switch {
 	case err == nil:
+		if aerr := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: "language_removed", ActorID: u.ID,
+			Detail: map[string]any{"language": auditPackID(strings.ToLower(r.PathValue("code")))}}); aerr != nil {
+			writeInternal(w, r)
+			return
+		}
 		w.WriteHeader(http.StatusNoContent)
 	case errors.Is(err, lang.ErrNotFound):
 		writeError(w, http.StatusNotFound, "not_found", "No such language.")

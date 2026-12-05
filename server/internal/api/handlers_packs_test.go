@@ -99,7 +99,7 @@ func TestAdminPackListAndUninstall(t *testing.T) {
 		t.Errorf("sentence row = %+v", s)
 	}
 
-	resp := doJSON(t, http.MethodDelete, ts.URL, "/api/admin/packs/dictionary/es-test", admin, nil)
+	resp := doJSON(t, http.MethodDelete, ts.URL, "/api/admin/packs/dictionary/es-test", admin, proofOf("admin"))
 	resp.Body.Close()
 	if resp.StatusCode != http.StatusNoContent {
 		t.Fatalf("delete status = %d, want 204", resp.StatusCode)
@@ -115,7 +115,7 @@ func TestAdminPackListAndUninstall(t *testing.T) {
 		{"/api/admin/packs/audio/x", "not_found"},
 		{"/api/admin/packs/bogus/x", "not_found"},
 	} {
-		resp := doJSON(t, http.MethodDelete, ts.URL, tc.path, admin, nil)
+		resp := doJSON(t, http.MethodDelete, ts.URL, tc.path, admin, proofOf("admin"))
 		body, _ := io.ReadAll(resp.Body)
 		resp.Body.Close()
 		if resp.StatusCode != http.StatusNotFound || errorCode(t, body) != tc.msg {
@@ -199,7 +199,7 @@ func TestAdminAudioPackListAndUninstall(t *testing.T) {
 	if err := json.NewDecoder(resp.Body).Decode(&got); err != nil || len(got) != 1 || got[0].Type != "audio" || got[0].PackID != "audio-test" {
 		t.Fatalf("list = %+v, %v", got, err)
 	}
-	resp = doJSON(t, http.MethodDelete, ts.URL, "/api/admin/packs/audio/audio-test", admin, nil)
+	resp = doJSON(t, http.MethodDelete, ts.URL, "/api/admin/packs/audio/audio-test", admin, proofOf("admin"))
 	if resp.StatusCode != http.StatusNoContent {
 		t.Fatalf("delete = %d", resp.StatusCode)
 	}

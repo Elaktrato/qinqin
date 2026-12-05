@@ -236,15 +236,15 @@ func pinWorkspacesAndLanguages(t *testing.T) []string {
 		`INSERT INTO sentences (entry_id, source_pack, hanzi, pinyin, translation, updated_at) VALUES (7001, 'old-b', 'h', 'h', 'h', 't'), (7001, 'old-a', 'h', 'h', 'h', 't')`,
 		`INSERT INTO languages (code, name, updated_at) VALUES ('Odd_Code', 'odd', 't')`,
 	)
-	p.do("delete in use (installed, workspaces)", "DELETE", "/api/admin/languages/es", admin, "")
-	p.do("delete in use (workspaces)", "DELETE", "/api/admin/languages/ko", admin, "")
-	p.do("delete in use (everything else)", "DELETE", "/api/admin/languages/de", admin, "")
-	p.do("delete built in", "DELETE", "/api/admin/languages/ZH", admin, "")
-	p.do("delete unknown", "DELETE", "/api/admin/languages/xx", admin, "")
+	p.do("delete in use (installed, workspaces)", "DELETE", "/api/admin/languages/es", admin, proofJSON("admin"))
+	p.do("delete in use (workspaces)", "DELETE", "/api/admin/languages/ko", admin, proofJSON("admin"))
+	p.do("delete in use (everything else)", "DELETE", "/api/admin/languages/de", admin, proofJSON("admin"))
+	p.do("delete built in", "DELETE", "/api/admin/languages/ZH", admin, proofJSON("admin"))
+	p.do("delete unknown", "DELETE", "/api/admin/languages/xx", admin, proofJSON("admin"))
 	p.do("delete as user", "DELETE", "/api/admin/languages/fr", bob, "")
-	p.do("delete upper", "DELETE", "/api/admin/languages/FR", admin, "")
-	p.do("delete again", "DELETE", "/api/admin/languages/fr", admin, "")
-	p.do("delete odd stored code", "DELETE", "/api/admin/languages/Odd_Code", admin, "")
+	p.do("delete upper", "DELETE", "/api/admin/languages/FR", admin, proofJSON("admin"))
+	p.do("delete again", "DELETE", "/api/admin/languages/fr", admin, proofJSON("admin"))
+	p.do("delete odd stored code", "DELETE", "/api/admin/languages/Odd_Code", admin, proofJSON("admin"))
 	p.do("usage", "GET", "/api/admin/languages/usage", admin, "")
 	p.do("languages", "GET", "/api/languages", "", "")
 	return p.lines
@@ -292,11 +292,11 @@ func pinDictionaries(t *testing.T) []string {
 	}
 	p.do("entry", "GET", "/api/entries/"+strconv.FormatInt(entryID, 10), "", "")
 	p.do("languages", "GET", "/api/languages", "", "")
-	p.do("uninstall not a number", "DELETE", "/api/admin/dictionaries/NaN", admin, "")
-	p.do("uninstall unknown", "DELETE", "/api/admin/dictionaries/999", admin, "")
+	p.do("uninstall not a number", "DELETE", "/api/admin/dictionaries/NaN", admin, proofJSON("admin"))
+	p.do("uninstall unknown", "DELETE", "/api/admin/dictionaries/999", admin, proofJSON("admin"))
 	p.do("uninstall as user", "DELETE", "/api/admin/dictionaries/1", bob, "")
-	p.do("uninstall", "DELETE", "/api/admin/dictionaries/1", admin, "")
-	p.do("uninstall again", "DELETE", "/api/admin/dictionaries/1", admin, "")
+	p.do("uninstall", "DELETE", "/api/admin/dictionaries/1", admin, proofJSON("admin"))
+	p.do("uninstall again", "DELETE", "/api/admin/dictionaries/1", admin, proofJSON("admin"))
 	p.do("list", "GET", "/api/dictionaries", "", "")
 	p.do("entry after", "GET", "/api/entries/"+strconv.FormatInt(entryID, 10), "", "")
 	return p.lines
@@ -324,7 +324,7 @@ func pinRest(t *testing.T) []string {
 	p.do("delete key", "DELETE", "/api/ai/keys/anthropic", bob, "")
 	p.do("delete unknown provider key", "DELETE", "/api/ai/keys/nope", bob, "")
 	p.do("delete custom provider as user", "DELETE", "/api/ai/custom-providers/custom-x", bob, "")
-	p.do("delete unknown custom provider", "DELETE", "/api/ai/custom-providers/custom-x", admin, "")
+	p.do("delete unknown custom provider", "DELETE", "/api/ai/custom-providers/custom-x", admin, proofJSON("admin"))
 
 	p.section("levels and sentences")
 	mustExec(t, sqlDB,
@@ -333,10 +333,10 @@ func pinRest(t *testing.T) []string {
 		`INSERT INTO sentence_packs (pack_id, name, version, language, license, attribution, updated_at, deleted_at) VALUES ('sp-gone', 'C', '1', 'zh', 'l', 'a', 't', 't')`,
 	)
 	p.do("sentence packs", "GET", "/api/sentence-packs", "", "")
-	p.do("uninstall scheme not a number", "DELETE", "/api/admin/schemes/abc", admin, "")
-	p.do("uninstall scheme unknown", "DELETE", "/api/admin/schemes/999", admin, "")
-	p.do("uninstall scheme", "DELETE", "/api/admin/schemes/51", admin, "")
-	p.do("uninstall scheme again", "DELETE", "/api/admin/schemes/51", admin, "")
+	p.do("uninstall scheme not a number", "DELETE", "/api/admin/schemes/abc", admin, proofJSON("admin"))
+	p.do("uninstall scheme unknown", "DELETE", "/api/admin/schemes/999", admin, proofJSON("admin"))
+	p.do("uninstall scheme", "DELETE", "/api/admin/schemes/51", admin, proofJSON("admin"))
+	p.do("uninstall scheme again", "DELETE", "/api/admin/schemes/51", admin, proofJSON("admin"))
 	p.do("schemes", "GET", "/api/schemes", "", "")
 	return p.lines
 }

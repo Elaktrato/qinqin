@@ -274,7 +274,7 @@ func TestAdminClearsOneUsersAIAudio(t *testing.T) {
 	e.get(t)
 	e.waitScan(t)
 
-	resp := doJSON(t, "DELETE", e.ts.URL, "/api/admin/storage/users/"+itoa(e.aliceID)+"/ai-audio", e.owner, nil)
+	resp := doJSON(t, "DELETE", e.ts.URL, "/api/admin/storage/users/"+itoa(e.aliceID)+"/ai-audio", e.owner, ownerReauth)
 	var got struct {
 		Clips int   `json:"clips"`
 		Bytes int64 `json:"bytes"`
@@ -305,7 +305,7 @@ func TestAdminClearsOneUsersAIAudio(t *testing.T) {
 	}
 	e.waitScan(t)
 	for _, id := range []string{"999999", "x"} {
-		if r := doJSON(t, "DELETE", e.ts.URL, "/api/admin/storage/users/"+id+"/ai-audio", e.owner, nil); r.StatusCode != 404 {
+		if r := doJSON(t, "DELETE", e.ts.URL, "/api/admin/storage/users/"+id+"/ai-audio", e.owner, ownerReauth); r.StatusCode != 404 {
 			t.Errorf("unknown user %s = %d, want 404", id, r.StatusCode)
 		}
 	}
@@ -318,7 +318,7 @@ func TestPruneKeepsEachUsersNewestSafetyExport(t *testing.T) {
 	e.file(t, a+"20260102-000000.000.zip", 200)
 	e.file(t, a+"20260103-000000.000.zip", 300)
 	e.file(t, b+"20260101-000000.000.zip", 50)
-	resp := doJSON(t, "POST", e.ts.URL, "/api/admin/storage/backups/prune", e.owner, nil)
+	resp := doJSON(t, "POST", e.ts.URL, "/api/admin/storage/backups/prune", e.owner, ownerReauth)
 	var got struct {
 		Files int   `json:"files"`
 		Bytes int64 `json:"bytes"`
@@ -421,6 +421,6 @@ func TestStorageAnswersMatchTheContract(t *testing.T) {
 	}
 	same("refresh", live(resp), fixture("refresh", "answer"))
 	e.waitScan(t)
-	same("clearAIAudio", live(doJSON(t, "DELETE", e.ts.URL, "/api/admin/storage/users/"+itoa(e.bobID)+"/ai-audio", e.owner, nil)), fixture("clearAIAudio", "answer"))
-	same("pruneBackups", live(doJSON(t, "POST", e.ts.URL, "/api/admin/storage/backups/prune", e.owner, nil)), fixture("pruneBackups", "answer"))
+	same("clearAIAudio", live(doJSON(t, "DELETE", e.ts.URL, "/api/admin/storage/users/"+itoa(e.bobID)+"/ai-audio", e.owner, ownerReauth)), fixture("clearAIAudio", "answer"))
+	same("pruneBackups", live(doJSON(t, "POST", e.ts.URL, "/api/admin/storage/backups/prune", e.owner, ownerReauth)), fixture("pruneBackups", "answer"))
 }

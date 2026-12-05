@@ -67,6 +67,28 @@ func readAdminProof(w http.ResponseWriter, r *http.Request) (adminProof, bool) {
 	return proof, true
 }
 
+// requireAdminReauthBody reads a body that carries nothing but the proof and
+// re-authenticates the acting administrator with it (requireAdminReauth).
+func (s *server) requireAdminReauthBody(w http.ResponseWriter, r *http.Request, adminID int64) bool {
+	proof, ok := readAdminProof(w, r)
+	return ok && s.requireAdminReauth(w, r, adminID, proof)
+}
+
+// auditPackID is a pack id or language code as an activity-log value: an
+// id chosen by whoever built the pack, cut to the log's value limit.
+func auditPackID(id string) string {
+	if len(id) > 64 {
+		return id[:64]
+	}
+	return id
+}
+
+// auditUninstall writes the pack_uninstalled row of an uninstall (#367).
+func (s *server) auditUninstall(r *http.Request, adminID int64, kind, packID string) error {
+	return auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: "pack_uninstalled", ActorID: adminID,
+		Detail: map[string]any{"kind": kind, "packId": auditPackID(packID)}})
+}
+
 // requireAdminReauth re-authenticates the acting administrator before a
 // destructive action (granting admin, creating an administrator, deleting
 // another user, disabling an account, requiring a new password, signing an

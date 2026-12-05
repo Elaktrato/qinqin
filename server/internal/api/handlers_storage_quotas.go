@@ -233,6 +233,10 @@ func (s *server) handleAdminRemoveStorageOrphans(w http.ResponseWriter, r *http.
 	if admin == nil {
 		return
 	}
+	// Files go for good: the acting administrator re-authenticates (#367).
+	if !s.requireAdminReauthBody(w, r, admin.ID) {
+		return
+	}
 	var files, bytes int64
 	err := s.users.WithUserLock(func() error {
 		var err error

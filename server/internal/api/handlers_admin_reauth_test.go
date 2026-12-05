@@ -150,6 +150,71 @@ func adminReauthRoutes() []adminReauthRoute {
 		{"server backup", http.StatusOK, true, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
 			return "POST", "/api/admin/backup", map[string]any{"include": []string{"books"}}
 		}},
+		// #367 part 2 (design §12): the rest of the destructive admin actions.
+		{"uninstall a pack", http.StatusNoContent, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
+			id := reauthDictPack(t, e, n)
+			return "DELETE", "/api/admin/packs/dictionary/" + id, map[string]any{}
+		}},
+		{"uninstall a dictionary", http.StatusNoContent, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
+			id := reauthDictPack(t, e, n)
+			var row string
+			if err := e.db.QueryRow(`SELECT id FROM dictionaries WHERE pack_id = ?`, id).Scan(&row); err != nil {
+				t.Fatal(err)
+			}
+			return "DELETE", "/api/admin/dictionaries/" + row, map[string]any{}
+		}},
+		{"uninstall a sentence pack", http.StatusNoContent, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
+			return "DELETE", "/api/admin/sentences/" + reauthSentencePack(t, e, n), map[string]any{}
+		}},
+		{"uninstall a level scheme", http.StatusNoContent, true, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
+			return "DELETE", "/api/admin/schemes/" + reauthScheme(t, e), map[string]any{}
+		}},
+		{"remove a language", http.StatusNoContent, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
+			code := []string{"pt", "fr", "it", "nl"}[n%4]
+			if r := doJSON(t, "POST", e.ts.URL, "/api/admin/languages", e.owner, map[string]any{"code": code}); r.StatusCode/100 != 2 {
+				t.Fatalf("register %s = %d", code, r.StatusCode)
+			}
+			return "DELETE", "/api/admin/languages/" + code, map[string]any{}
+		}},
+		{"prune the safety backups", http.StatusOK, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
+			return "POST", "/api/admin/storage/backups/prune", map[string]any{}
+		}},
+		{"remove orphaned files", http.StatusOK, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
+			return "POST", "/api/admin/storage/orphans/remove", map[string]any{}
+		}},
+		{"clear a person's AI voice clips", http.StatusOK, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
+			_, p := target(t, e, n)
+			return "DELETE", "/api/admin/storage" + p[len("/api/admin"):] + "/ai-audio", map[string]any{}
+		}},
+		{"take a shared deck down", http.StatusNoContent, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
+			_, p := target(t, e, n)
+			uid, _ := strconv.ParseInt(p[len("/api/admin/users/"):], 10, 64)
+			deck := seedSharedDeck(t, e.db, uid, nil, "Deck "+strconv.Itoa(n))
+			return "DELETE", "/api/admin/shared-decks/" + strconv.FormatInt(deck, 10), map[string]any{}
+		}},
+		{"suspend an account from a report", http.StatusOK, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
+			_, p := target(t, e, n)
+			uid := p[len("/api/admin/users/"):]
+			var rid int64
+			if err := e.db.QueryRow(`INSERT INTO reports (created_by, target_id, content_kind, content_id, reason, created_at)
+				VALUES (NULL, ?, 'user', ?, 'spam', 't') RETURNING id`, uid, uid).Scan(&rid); err != nil {
+				t.Fatal(err)
+			}
+			return "POST", "/api/admin/reports/" + strconv.FormatInt(rid, 10) + "/actions", map[string]any{"action": "suspend"}
+		}},
+		{"remove a shared AI endpoint", http.StatusNoContent, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
+			body := validCustom()
+			body["name"] = "Gateway " + strconv.Itoa(n)
+			r := doJSON(t, "POST", e.ts.URL, "/api/ai/custom-providers", e.owner, body)
+			var sp struct {
+				ID string `json:"id"`
+			}
+			decodeJSON(t, r, &sp)
+			if r.StatusCode != http.StatusCreated {
+				t.Fatalf("create endpoint = %d", r.StatusCode)
+			}
+			return "DELETE", "/api/ai/custom-providers/" + sp.ID, map[string]any{}
+		}},
 	}
 }
 
@@ -170,7 +235,7 @@ func with(body map[string]any, kv ...any) map[string]any {
 func TestDestructiveAdminActionsAskAnAdminWithTwoFactorForACode(t *testing.T) {
 	for _, rt := range adminReauthRoutes() {
 		t.Run(rt.name, func(t *testing.T) {
-			e := newMailEnv(t, mailOpts{configure: true})
+			e := newReauthEnv(t, rt)
 			secret, recovery := e.enrolTOTP(t, e.owner, "Secret-pass-1-owner")
 			e.clk.advance(31 * time.Second) // the enrolment's code is spent for its step
 			expect := func(label string, r *http.Response, status int, code string) {
@@ -206,7 +271,7 @@ func TestDestructiveAdminActionsAskAnAdminWithTwoFactorForACode(t *testing.T) {
 func TestDestructiveAdminActionsNeedOnlyThePasswordWithoutAnAuthenticator(t *testing.T) {
 	for _, rt := range adminReauthRoutes() {
 		t.Run(rt.name, func(t *testing.T) {
-			e := newMailEnv(t, mailOpts{configure: true})
+			e := newReauthEnv(t, rt)
 			m, p, b := rt.fresh(t, e, 1)
 			if r := doJSON(t, m, e.ts.URL, p, e.owner, b); r.StatusCode != 422 {
 				t.Errorf("no password = %d", r.StatusCode)
@@ -322,7 +387,7 @@ func TestWrongReauthCodesDoNotSpendTheSignInCodeBudget(t *testing.T) {
 func TestPasskeyAdminReauthNeedsMoreThanThePassword(t *testing.T) {
 	for _, rt := range adminReauthRoutes() {
 		t.Run(rt.name, func(t *testing.T) {
-			e := newMailEnv(t, mailOpts{configure: true})
+			e := newReauthEnv(t, rt)
 			ownerID, _ := strconv.ParseInt(userIDOf(t, e, "owner"), 10, 64)
 			if _, err := e.db.Exec(`INSERT INTO passkeys (user_id, credential_id, public_key, sign_count, name, created_at)
 				VALUES (?, x'0102030405060708090a0b0c0d0e0f10', x'02', 0, 'key', 't')`, ownerID); err != nil {
@@ -359,7 +424,7 @@ func TestEveryReauthenticatedAdminActionIsLogged(t *testing.T) {
 			if rt.name == "server backup" {
 				t.Skip("logged when the backup is downloaded (server_backup_created, TestAdminServerBackup*)")
 			}
-			e := newMailEnv(t, mailOpts{configure: true})
+			e := newReauthEnv(t, rt)
 			m, p, b := rt.fresh(t, e, 1)
 			var before, after int
 			ownerID := userIDOf(t, e, "owner")
