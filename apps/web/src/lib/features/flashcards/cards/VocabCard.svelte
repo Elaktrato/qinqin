@@ -66,6 +66,8 @@
 
 	// The docked primary (#101): Show answer until the reveal.
 	usePrimary(() => (revealed ? null : { label: t('flashcards.card.showAnswer'), run: reveal }));
+	// The pitch-accent lines of the answer (#281): the word's, or only the reading the card is pinned to (#346).
+	const pitchOf = $derived({ entryId: entry.id, language: entry.language, reading: item.card?.reading ?? null });
 </script>
 
 <FacePrompt>
@@ -110,7 +112,7 @@
 </FaceWork>
 
 {#if revealed}
-	<FaceAnswer>
+	<FaceAnswer pitch={pitchOf}>
 		<AnswerAids {entry} />
 		{#if hasReadings || audio}
 			<div class="fa-readings">

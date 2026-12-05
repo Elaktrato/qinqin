@@ -59,6 +59,8 @@
 	import { Resource } from '../resource.svelte';
 	import { LUCIDE_NAMES, type IconName } from '../icons/lucide';
 	import PitchLines from '#lib/speaking/PitchLines.svelte';
+	import PitchAccentLine from '#lib/aids/PitchAccentLine.svelte';
+	import type { ReadingPitch } from '#lib/pitch/answer.ts';
 	import CourseStream from '../CourseStream.svelte';
 	import DoneCheck from '../DoneCheck.svelte';
 	import KoiField from '../KoiField.svelte';
@@ -102,6 +104,25 @@
 	// Speaking (#213): a model saying a 2nd then a 4th tone, and a take whose 4th tone falls too little, with a gap
 	// where the voice stops between the syllables.
 	const pitchTimes = Array.from({ length: 60 }, (_, i) => i * 0.01);
+	// Japanese pitch-accent lines (#281): one word of each kind, a reading with two tagged accents, and the credit.
+	const accentSource = { packId: 'unidic-pitch', name: 'UniDic accent types', license: 'BSD-3-Clause' };
+	const accentSamples: ReadingPitch[] = [
+		{ reading: 'さくら', morae: ['さ', 'く', 'ら'], accents: [{ downstep: 0, kind: 'heiban', pattern: 'LHHH' }], source: accentSource },
+		{ reading: 'あめ', morae: ['あ', 'め'], accents: [{ downstep: 1, kind: 'atamadaka', pattern: 'HLL' }], source: accentSource },
+		{ reading: 'こころ', morae: ['こ', 'こ', 'ろ'], accents: [{ downstep: 2, kind: 'nakadaka', pattern: 'LHLL' }], source: accentSource },
+		{ reading: 'はし', morae: ['は', 'し'], accents: [{ downstep: 2, kind: 'odaka', pattern: 'LHL' }], source: accentSource }
+	];
+	const accentTagged: ReadingPitch[] = [
+		{
+			reading: 'いっぱい',
+			morae: ['い', 'っ', 'ぱ', 'い'],
+			accents: [
+				{ downstep: 1, kind: 'atamadaka', pattern: 'HLLLL', tag: '副' },
+				{ downstep: 0, kind: 'heiban', pattern: 'LHHHH', tag: '名' }
+			],
+			source: accentSource
+		}
+	];
 	const pitchModel = pitchTimes.map((t) => ({ time: t, st: t < 0.27 ? -3 + (t / 0.27) * 7 : t < 0.33 ? null : 5 - ((t - 0.33) / 0.27) * 9 }));
 	const pitchTake = pitchTimes.map((t) => ({ time: t, st: t < 0.25 ? -2 + (t / 0.25) * 5 : t < 0.34 ? null : 3 - ((t - 0.34) / 0.26) * 3 }));
 	const tabs = [
@@ -678,6 +699,12 @@
 			<PitchLines model={pitchModel} learner={pitchTake} marks={[0.3]} label="Your pitch beside the model's: the second syllable falls less" />
 			<PitchLines learner={pitchTake} label="Your pitch" />
 		</div>
+	</section>
+
+	<section data-gallery="PitchAccentLine">
+		<SectionHeading text="Pitch-accent lines" />
+		<PitchAccentLine readings={accentSamples} credit={false} />
+		<PitchAccentLine readings={accentTagged} />
 	</section>
 
 	<section data-gallery="RippleMark LotusMark">

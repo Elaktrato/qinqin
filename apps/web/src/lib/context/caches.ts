@@ -6,6 +6,7 @@
 // the class as a type, so a test that mocks that module still gets a session.
 
 import { PictureCache } from '../aids/pictures';
+import { PitchCache } from '../pitch/cache';
 import type { AudioResolution } from '../api/audio';
 import type { CharacterList, Pending } from '../api/characters';
 import type { Course, CourseInfo } from '../api/courses';
@@ -290,6 +291,8 @@ export class SessionCaches {
 	readonly strokes = new StrokeCache();
 	/** The pictures of entries for the visual aids (aids/pictures.ts). */
 	readonly pictures = new PictureCache();
+	/** The pitch accents of entries for the pitch-accent lines (pitch/cache.ts, #281). */
+	readonly pitch = new PitchCache();
 	/** Home's layout and widget options (widgets/homeData.ts). */
 	readonly home = new HomeCache();
 	/** The widgets' last values (widgets/widgetLoad.svelte.ts). */
@@ -323,6 +326,7 @@ export class SessionCaches {
 			this.ranks,
 			this.strokes,
 			this.pictures,
+			this.pitch,
 			this.home,
 			this.held,
 			this.courses

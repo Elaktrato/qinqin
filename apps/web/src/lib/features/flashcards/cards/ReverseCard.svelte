@@ -82,6 +82,8 @@
 		if (typed.trim() === '') return;
 		finish();
 	}
+	// The pitch-accent lines of the answer (#281): the word's, or only the reading the card is pinned to (#346).
+	const pitchOf = $derived({ entryId: entry.id, language: entry.language, reading: item.card?.reading ?? null });
 </script>
 
 <FacePrompt>
@@ -124,7 +126,7 @@
 </FaceWork>
 
 {#if revealed}
-	<FaceAnswer>
+	<FaceAnswer pitch={pitchOf}>
 		{#if verdict !== null}
 			<p class="feedback" class:bad={verdict === 'wrong'} role="status" aria-live="polite">
 				<Icon name={verdict === 'right' ? 'check' : 'close'} size="s" />

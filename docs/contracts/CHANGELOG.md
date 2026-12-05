@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #281 — visual aids: Japanese pitch-accent lines (contract 143)
+
+- **`aids/visual-aids.json`**: a seventh aid, `pitchAccent`, default on; parse cases "the pitch-accent lines off
+  alone" and the all-off case include it, and the unknown-member case now uses `genderColors`. A client that does not
+  know the key keeps it on a merge patch (unchanged rule).
+- **`aids/README.md`** "Pitch-accent lines": how a line is drawn from contract 128's `pattern` (a line over the high
+  morae, the drop as a hook, the particle slot), its text name, the credit per source pack, and where it shows (entry
+  page, the answer of the word cards, the reader popup). No route, no migration, no new data.
+
 ## #361 — shared notes: share a mnemonic with all my groups (contract 142)
 
 - **`shared-notes/api.json`** version 2: `POST /api/entries/{id}/shared-notes` and `PUT /api/shared-notes/{id}`

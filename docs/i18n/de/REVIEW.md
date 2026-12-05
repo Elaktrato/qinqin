@@ -1163,3 +1163,15 @@ strings.** Applied:
 - Not applied: R1's „Lernstand“ for „Gedächtnis“ (optional). Both checked „Deck“ and „sie“ (Eselsbrücke) against the
   other strings: consistent.
 - The rest OK from both.
+## Pitch-accent lines (2026-12-05, #281)
+Twelve new keys (the Visual aids switch `settings.aids.pitchAccent`, `settings.aids.pitchAccentNote`; the line's
+screen-reader name, kinds, drop and credit `study.aids.pitch.*`), read by two native-German teacher agents (R1, R2,
+`claude -p --effort high --tools ""`) with the screens described. **Agent reviews only; no person has reviewed these
+strings.** Applied:
+- Both: `settings.aids.pitchAccentNote` „… wo die Tonhöhe fällt …, auf der Antwortseite einer Karte …, sofern …“
+  (Tonhöhe as in the names; „des Lesers“ reads as the person, so „im Nachschlage-Popup beim Lesen“, the app's
+  „Lesen“ and „Nachschlage-“); `study.aids.pitch.noDrop` „fällt nicht“ („Abfall“ is also rubbish read aloud, and
+  it parallels „fällt nach More {n}“).
+- Not applied: R1's ordinal „fällt nach der {n}. More“ for `study.aids.pitch.dropAfter`: R2 keeps „nach More {n}“,
+  which does not rely on a screen reader reading „2.“ as an ordinal.
+- The rest OK from both (the kinds as capitalised nouns, the name, the credit, the title).
