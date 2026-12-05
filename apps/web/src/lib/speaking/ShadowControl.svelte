@@ -21,6 +21,7 @@
 		practice = false,
 		describedBy,
 		pending = false,
+		compact = false,
 		onOpen
 	}: {
 		/** What is said: a word (with readings: tones and downstep are judged) or a sentence (no readings: the line only). */
@@ -37,6 +38,8 @@
 		describedBy?: string;
 		/** The model is still being found (SayIt): the button says so (aria-busy) and the panel waits. */
 		pending?: boolean;
+		/** In a 2rem row (the reader popup's line): the 44 px target overlaps the row's edges instead of growing it. */
+		compact?: boolean;
 		/** The panel opened (SayIt resolves its model then). */
 		onOpen?: () => void;
 	} = $props();
@@ -50,7 +53,7 @@
 	}
 </script>
 
-<div class="listen-controls" class:start={align === 'start'}>
+<div class="listen-controls" class:start={align === 'start'} class:compact>
 	<Button
 		variant="plain"
 		icon="mic"
@@ -86,6 +89,9 @@
 	}
 	.listen-controls.start {
 		justify-content: flex-start;
+	}
+	.listen-controls.compact {
+		margin-block: calc((2rem - var(--hit)) / 2);
 	}
 	.shadow {
 		width: 100%;

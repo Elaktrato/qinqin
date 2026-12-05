@@ -26,6 +26,7 @@
 		readings = [],
 		entryId = null,
 		align = 'start',
+		compact = false,
 		describedBy
 	}: {
 		/** What is said: a word or a sentence. */
@@ -37,6 +38,8 @@
 		/** The word's entry: its audio-pack clip and pitch accents. Absent for a sentence. */
 		entryId?: number | null;
 		align?: 'center' | 'start';
+		/** In a 2rem row: the target overlaps the row's edges (ShadowControl). */
+		compact?: boolean;
 		/** The id of the sentence this control says (in a list). */
 		describedBy?: string;
 	} = $props();
@@ -124,6 +127,7 @@
 	{sound}
 	{accents}
 	{align}
+	{compact}
 	{describedBy}
 	{pending}
 	practice
