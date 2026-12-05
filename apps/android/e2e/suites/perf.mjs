@@ -85,7 +85,7 @@ export async function run(ctx) {
 
 	await rec.step('perf: study card flip latency (click to second frame) over eight cards', async () => {
 		await ctx.cdp.eval("location.assign('/study')");
-		await clickNamed(ctx.cdp, 'Start studying', { timeout: 40_000 });
+		await clickNamed(ctx.cdp, 'Start · ', { timeout: 40_000 });
 		const flips = [];
 		for (let i = 0; i < WORDS.length; i++) {
 			await waitFor('the card', () => ctx.cdp.eval(`!!(${find.named('Show answer')})`), { timeout: 20_000, interval: 250 });

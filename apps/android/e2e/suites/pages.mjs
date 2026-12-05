@@ -147,7 +147,7 @@ export async function run(ctx) {
 			await ctx.cdp.eval("location.assign('/study')");
 			await waitFor('the study dialog', () => ctx.cdp.eval(`!!(${find.dialog('Study')})`), { timeout: 30_000 });
 			await inspect(theme, 'overlay-study-modal');
-			await clickNamed(ctx.cdp, 'Start studying');
+			await clickNamed(ctx.cdp, 'Start · ');
 			await waitText(ctx.cdp, /\d+ \/ \d+/, { timeout: 30_000 });
 			await inspect(theme, 'study-session-front');
 			await clickNamed(ctx.cdp, 'Show answer');

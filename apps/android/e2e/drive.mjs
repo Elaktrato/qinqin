@@ -650,7 +650,7 @@ async function shellSuite() {
 
 	await rec.step('offline study session: four cards, one grade each', async () => {
 		await cdp.eval("location.assign('/study')");
-		await waitFor('Start studying', () => clickButton(cdp, 'Start studying'), { timeout: 60_000 });
+		await waitFor('Start · n', () => clickButton(cdp, 'Start · '), { timeout: 60_000 });
 		const seen = new Map();
 		for (let shown = 0; shown < 12; shown++) {
 			const state = await waitFor('a card or the end', async () => {
