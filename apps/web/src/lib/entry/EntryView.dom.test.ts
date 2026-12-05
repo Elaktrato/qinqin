@@ -31,6 +31,19 @@ vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	getStudyData: vi.fn(async () => ({ decks: [], cards: [], known: [] })),
 	hasCard: vi.fn(() => false)
 }));
+vi.mock('#lib/studycore/commands/keyed.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/studycore/commands/keyed.ts')>()),
+	setKnownMark: vi.fn(async () => {})
+}));
+vi.mock('#lib/api/components.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/api/components.ts')>()),
+	fetchComponents: vi.fn(async () => ({ chars: {} }))
+}));
+vi.mock('#lib/api/characters.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/api/characters.ts')>()),
+	fetchCharacters: vi.fn(async () => ({ chars: [] }))
+}));
+vi.mock('#lib/api/search.ts', () => ({ search: vi.fn(async () => []) }));
 vi.mock('#lib/api/examples.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/api/examples.ts')>()),
 	getExamples: vi.fn(async () => ({ drafts: [], defaultLevel: 'beginner', lastRequest: null })),
@@ -55,6 +68,10 @@ import { getEntryRanks } from '#lib/api/frequency.ts';
 import { getStudyData } from '#lib/studycore/data.ts';
 import { setUrl } from '#lib/testing/appState.svelte.ts';
 import EntryView from './EntryView.svelte';
+import { setKnownMark } from '#lib/studycore/commands/keyed.ts';
+import { fetchComponents } from '#lib/api/components.ts';
+import { fetchCharacters } from '#lib/api/characters.ts';
+import { search } from '#lib/api/search.ts';
 import { deleteAiSentence } from '#lib/api/examples.ts';
 
 // The session's event log (record 0009): its methods, faked on the class.
@@ -447,5 +464,65 @@ describe('removing a saved sentence', () => {
 		await screen.findByText('Could not remove this sentence.');
 		expect(document.getElementById('sentence-3')?.textContent).toBe('他很勤奋。');
 		expect(deleteCards).not.toHaveBeenCalled();
+	});
+});
+
+describe('the Entry and Character boards (#361)', () => {
+	it('tags the entry in the library order: level, frequency, kind, then your decks', async () => {
+		vi.mocked(getEntryRanks).mockResolvedValue({ pack: null, ranks: [{ id: 5, rank: 812 }] } as never);
+		vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: [], known: [] } as never);
+		getEntryMock.mockResolvedValue(entry({ badges: [{ schemeId: 1, schemeName: 'HSK', levelName: '5', derived: false }] }));
+		const { container } = render(EntryView, { props: { entryId: 5, recordView: false }, context: ctx.context });
+		await screen.findByRole('heading', { level: 1, name: '勤奋' });
+		const header = container.querySelector('header')!;
+		await waitFor(() =>
+			expect(within(within(header).getByRole('list', { name: 'Tags' })).getAllByRole('listitem').map((li) => li.textContent?.trim())).toEqual([
+				'HSK 5',
+				'812 in frequency',
+				'Word'
+			])
+		);
+	});
+
+	it('a word has a mastery ring (not studied) that is not a link', async () => {
+		getEntryMock.mockResolvedValue(entry());
+		render(EntryView, { props: { entryId: 5, recordView: false }, context: ctx.context });
+		const ring = await screen.findByRole('img', { name: /Mastery 0 percent/ });
+		expect(ring.closest('a')).toBeNull();
+	});
+
+	it('a character ring opens its stats page', async () => {
+		getEntryMock.mockResolvedValue(entry({ kind: 'character', written: '故' }));
+		render(EntryView, { props: { entryId: 5, recordView: false }, context: ctx.context });
+		const ring = await screen.findByRole('link', { name: /Mastery 0 percent/ });
+		expect(ring.getAttribute('href')).toBe('/entry/5/stats');
+	});
+
+	it('I know this marks the entry known in the workspace, and again unmarks it', async () => {
+		vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: [], known: [] } as never);
+		getEntryMock.mockResolvedValue(entry());
+		render(EntryView, { props: { entryId: 5, recordView: false }, context: ctx.context });
+		const button = await screen.findByRole('button', { name: 'I know this' });
+		expect(button.getAttribute('aria-pressed')).toBe('false');
+		await fireEvent.click(button);
+		expect(vi.mocked(setKnownMark)).toHaveBeenCalledWith(expect.anything(), 1, 5, true);
+		await waitFor(() => expect(button.getAttribute('aria-pressed')).toBe('true'));
+		await fireEvent.click(button);
+		expect(vi.mocked(setKnownMark)).toHaveBeenLastCalledWith(expect.anything(), 1, 5, false);
+	});
+
+	it('a character shows its parts tree and the words that start with it', async () => {
+		vi.mocked(fetchComponents).mockResolvedValue({ chars: { 故: ['古', '攵'], 古: ['十', '口'] } } as never);
+		vi.mocked(fetchCharacters).mockResolvedValue({ chars: [{ i: 2, c: '古', r: 'gǔ', m: 'old' }] } as never);
+		vi.mocked(search).mockResolvedValue([
+			{ id: 9, written: '故乡', kind: 'word', language: 'zh', source: 'written', readings: [], senses: [] }
+		] as never);
+		getEntryMock.mockResolvedValue(entry({ kind: 'character', written: '故' }));
+		render(EntryView, { props: { entryId: 5, recordView: false }, context: ctx.context });
+		const tree = await screen.findByRole('group', { name: 'Parts of 故' });
+		expect(within(tree).getByRole('link', { name: '古, old' }).getAttribute('href')).toBe('/entry/2');
+		const words = await screen.findByRole('list', { name: 'Words starting with 故' });
+		expect(within(words).getByRole('link', { name: '故乡' }).getAttribute('href')).toBe('/entry/9');
+		expect(vi.mocked(search)).toHaveBeenCalledWith('zh', '故', expect.objectContaining({ kind: 'word' }));
 	});
 });

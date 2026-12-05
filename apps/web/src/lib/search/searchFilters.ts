@@ -1,4 +1,6 @@
 import type { Scheme } from '#lib/api/types.ts';
+import type { Tone } from '#lib/exercises/tones.ts';
+import type { DictionaryTab } from './dictionaryView';
 
 /** The filters of the search page, mirrored in the URL. '' means unset. */
 export interface SearchFilters {
@@ -8,10 +10,12 @@ export interface SearchFilters {
 }
 
 export const KINDS = ['character', 'word'] as const;
+/** The URL's kinds: the server's two, and `notes` (the My notes tab, #361), never sent to the server. */
+const URL_KINDS: readonly string[] = [...KINDS, 'notes'];
 
 export function filtersFromParams(params: Pick<URLSearchParams, 'get'>): SearchFilters {
 	const rawKind = params.get('kind') ?? '';
-	const kind = (KINDS as readonly string[]).includes(rawKind) ? rawKind : '';
+	const kind = URL_KINDS.includes(rawKind) ? rawKind : '';
 	const scheme = params.get('scheme') ?? '';
 	// The API rejects a level without a scheme.
 	const level = scheme ? (params.get('level') ?? '') : '';
@@ -39,12 +43,13 @@ export function setLevel(f: SearchFilters, level: string): SearchFilters {
 	return { ...f, level: f.level === level ? '' : level };
 }
 
-export function searchHref(q: string, f: SearchFilters, entryId?: number | null): string {
+export function searchHref(q: string, f: SearchFilters, entryId?: number | null, tone?: number | null): string {
 	const params = new URLSearchParams();
 	if (q) params.set('q', q);
 	if (f.kind) params.set('kind', f.kind);
 	if (f.scheme) params.set('scheme', f.scheme);
 	if (f.scheme && f.level) params.set('level', f.level);
+	if (tone != null) params.set('tone', String(tone));
 	if (entryId != null) params.set('e', String(entryId));
 	const s = params.toString();
 	return s ? `/search?${s}` : '/search';
@@ -86,4 +91,25 @@ export function reconcileFilters(f: SearchFilters, schemes: readonly Scheme[]): 
 	if (!scheme) return { ...f, scheme: '', level: '' };
 	if (f.level && !scheme.levels.some((l) => l.name === f.level)) return { ...f, level: '' };
 	return f;
+}
+
+/** serverKind: the kind GET /api/search narrows to ('' for every kind and for the My notes tab). */
+export function serverKind(f: SearchFilters): string {
+	return (KINDS as readonly string[]).includes(f.kind) ? f.kind : '';
+}
+
+/** tabOf: the Dictionary tab (#361) the URL's kind shows. */
+export function tabOf(f: SearchFilters): DictionaryTab {
+	return f.kind === 'word' ? 'words' : f.kind === 'character' ? 'characters' : f.kind === 'notes' ? 'notes' : 'all';
+}
+
+/** kindOfTab: the URL's kind for a Dictionary tab. */
+export function kindOfTab(tab: DictionaryTab): string {
+	return tab === 'words' ? 'word' : tab === 'characters' ? 'character' : tab === 'notes' ? 'notes' : '';
+}
+
+/** toneFromParams: the chosen tone of a syllable search (1–5), 0 for every tone, null when the URL has none. */
+export function toneFromParams(params: Pick<URLSearchParams, 'get'>): Tone | 0 | null {
+	const raw = params.get('tone');
+	return raw !== null && /^[0-5]$/.test(raw) ? (Number(raw) as Tone | 0) : null;
 }

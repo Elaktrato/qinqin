@@ -24,7 +24,7 @@ func TestSharedNoteAnswersMatchTheContract(t *testing.T) {
 		t.Fatal(err)
 	}
 	f := map[string]map[string]any{}
-	for _, k := range []string{"list", "publish", "vote"} {
+	for _, k := range []string{"list", "publish", "publishAllGroups", "vote"} {
 		var m map[string]any
 		if err := json.Unmarshal(raw[k], &m); err != nil {
 			t.Fatal(k, err)
@@ -46,6 +46,10 @@ func TestSharedNoteAnswersMatchTheContract(t *testing.T) {
 		}
 	}
 	compare("publish", body)
+	compare("publishAllGroups", e.want("POST", "/api/entries/"+e.noteEntry()+"/shared-notes", e.ann,
+		map[string]any{"text": "groups", "language": "en", "allGroups": true, "anonymous": false}, 201))
+	e.want("POST", "/api/entries/"+e.noteEntry()+"/shared-notes", e.ann,
+		map[string]any{"text": "both", "language": "en", "allGroups": true, "groupId": shareAtoi(t, e.group), "anonymous": false}, 400)
 	// cat sees ben's named server-wide note: the fixture's first note.
 	notes := e.sharedNotes(e.cat)
 	compare("list", e.want("GET", "/api/entries/7001/shared-notes", e.cat, nil, 200))

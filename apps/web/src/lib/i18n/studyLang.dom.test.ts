@@ -108,7 +108,6 @@ const AUDITED = [
 	'lib/features/flashcards/decks/StarterDeckDetail.svelte',
 	'lib/features/flashcards/decks/SystemDeckDetail.svelte',
 	'routes/lookups/+page.svelte',
-	'routes/search/ResultRow.svelte',
 	'lib/features/reader/BookView.svelte',
 	'lib/features/grammar/lessonData.ts'
 ];

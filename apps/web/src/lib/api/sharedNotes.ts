@@ -8,8 +8,10 @@ export interface SharedNote {
 	entryId: number;
 	text: string;
 	language: string;
-	/** null: the whole server. */
+	/** null: the whole server, or all the author's groups (allGroups). */
 	group: { id: number; name: string } | null;
+	/** Shared with all the author's groups (#361). */
+	allGroups: boolean;
 	anonymous: boolean;
 	/** null for another user's anonymous note. */
 	author: { userId: number; username: string } | null;
@@ -26,6 +28,8 @@ export interface SharedNoteInput {
 	text: string;
 	language: string;
 	groupId?: number;
+	/** All the author's groups (#361); never with groupId. */
+	allGroups?: boolean;
 	anonymous: boolean;
 }
 

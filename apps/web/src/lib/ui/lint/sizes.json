@@ -6,7 +6,6 @@
 		"lib/components/AiTag.svelte": 1,
 		"lib/components/HandwritingInput.svelte": 1,
 		"lib/components/PlayButton.svelte": 1,
-		"lib/entry/Badges.svelte": 1,
 		"lib/entry/EntryEditForm.svelte": 4,
 		"lib/entry/EntryView.svelte": 6,
 		"lib/entry/Readings.svelte": 1,
@@ -74,8 +73,7 @@
 		"lib/widgets/SummaryWidget.svelte": 1,
 		"lib/widgets/WidgetCard.svelte": 2,
 		"lib/widgets/WordStatesWidget.svelte": 6,
-		"routes/search/ResultRow.svelte": 1,
-		"routes/search/parts/+page.svelte": 5,
+		"routes/search/parts/+page.svelte": 4,
 		"routes/sources/+page.svelte": 9,
 		"routes/stats/week/+page.svelte": 1
 	},
@@ -122,7 +120,7 @@
 		"lib/widgets/ReviewForecastWidget.svelte": 4,
 		"lib/widgets/ReviewsPerDayWidget.svelte": 1,
 		"lib/widgets/WordStatesWidget.svelte": 1,
-		"routes/search/parts/+page.svelte": 2,
+		"routes/search/parts/+page.svelte": 1,
 		"routes/stats/characters/+page.svelte": 2
 	},
 	"spacing": {
@@ -214,7 +212,6 @@
 		"lib/workspace/DeleteWorkspaceDialog.svelte": 3,
 		"lib/workspace/WorkspaceLabel.svelte": 1,
 		"routes/+layout.svelte": 6,
-		"routes/search/+page.svelte": 1,
 		"routes/search/parts/+page.svelte": 8,
 		"routes/settings/+page.svelte": 1,
 		"routes/sources/+page.svelte": 13,

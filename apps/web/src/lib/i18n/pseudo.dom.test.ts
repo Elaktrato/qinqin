@@ -5,7 +5,6 @@ import { resetCatalogue } from './index';
 import PseudoStub from './PseudoStub.test.svelte';
 import AppSection from '#lib/pwa/AppSection.svelte';
 import EmailVerify from '#lib/account/EmailVerify.svelte';
-import Badges from '#lib/entry/Badges.svelte';
 import NoteAnswer from '#lib/notes/NoteAnswer.svelte';
 import MapStageBar from '#lib/stats/map/MapStageBar.svelte';
 import LimitField from '#lib/settings/LimitField.svelte';
@@ -30,11 +29,6 @@ const SAMPLES: Sample[] = [
 	// auth and account (Task 10)
 	{ name: 'EmailVerify', component: EmailVerify, props: { address: '勤勤@例.中国', onverified: () => {} } },
 	// search, entry and shared components (Task 12)
-	{
-		name: 'Badges',
-		component: Badges,
-		props: { badges: [{ schemeId: 1, schemeName: '汉语 (approximate)', levelName: '一级', derived: true }] }
-	},
 	// study, widgets, goals, notes, lookups (Task 13)
 	{ name: 'NoteAnswer', component: NoteAnswer, props: { text: '记住这个字' } },
 	// stats and weekly (Task 14)

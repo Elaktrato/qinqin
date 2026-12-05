@@ -14,6 +14,22 @@ vi.mock('$app/navigation', async () => {
 });
 vi.mock('#lib/api/characters.ts', () => ({ fetchCharacters: vi.fn() }));
 vi.mock('#lib/api/components.ts', () => ({ fetchComponents: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/studycore/data.ts')>()),
+	loadStudyHistory: vi.fn(async () => ({ cards: [], reviews: [] }))
+}));
+vi.mock('#lib/studycore/readModel.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/studycore/readModel.ts')>()),
+	activeWeights: vi.fn(() => [])
+}));
+vi.mock('#lib/studycore/currentContext.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/studycore/currentContext.ts')>()),
+	contextForData: vi.fn(() => ({ clock: {} }))
+}));
+vi.mock('#lib/studycore/mastery.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/studycore/mastery.ts')>()),
+	masteryForChars: vi.fn(() => new Map([['河', { score: 80, stage: 'mature' }]]))
+}));
 
 import { fetchCharacters } from '#lib/api/characters.ts';
 import { fetchComponents } from '#lib/api/components.ts';
@@ -60,7 +76,7 @@ function workspace(language: string): void {
 
 function cells(): string[] {
 	const grid = screen.queryByRole('list', { name: 'Matching characters' });
-	return grid ? within(grid).queryAllByRole('link').map((a) => a.textContent ?? '') : [];
+	return grid ? within(grid).queryAllByRole('link').map((a) => (a.textContent ?? '').trim()) : [];
 }
 
 beforeEach(() => {
@@ -105,7 +121,9 @@ describe('radical and part lookup page', () => {
 		expect(screen.getByRole('status').textContent).toBe('4 characters');
 		expect(screen.getByRole('heading', { name: '8 strokes' })).toBeTruthy();
 		expect(screen.getByRole('button', { name: /^水/ }).getAttribute('aria-pressed')).toBe('true');
-		const link = screen.getByRole('link', { name: '河' });
+		// Each result is a stage mark (#361): its name says the stage in words.
+		const link = await screen.findByRole('link', { name: '河, Mature' });
+		expect(screen.getByRole('link', { name: '池, Not studied' })).toBeTruthy();
 		expect(link.getAttribute('href')).toBe('/entry/2');
 	});
 

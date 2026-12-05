@@ -1,5 +1,5 @@
-// Search your own content (#308): the search page lists, under the
-// dictionary's results, the learner's journal entries, books and notes that
+// Search your own content (#308): the Dictionary's My notes tab (#361) lists
+// the learner's journal entries, books and notes that
 // hold the query; a kana query finds the kanji spelling; the counts filter;
 // a book result opens the reader at the paragraph; a deleted entry is gone;
 // another learner's text is never shown. The note is written through the
@@ -25,7 +25,7 @@ test('own texts are found by a kana query, filtered, and opened at their place (
 	const entry = await learner.entryId('ja', '食べる');
 	await putRow(learner, ws, `note:${entry}`, { version: 1, entryId: entry, text: '食べる: to eat' });
 
-	await page.goto(`/search?q=${encodeURIComponent('たべる')}`);
+	await page.goto(`/search?q=${encodeURIComponent('たべる')}&kind=notes`);
 	const own = page.getByTestId('own-results');
 	await expect(own.getByRole('heading', { name: msg('search.own.heading') })).toBeVisible();
 	await expect(own.getByRole('button', { name: new RegExp(`^${msg('search.own.all')}\\s*3$`) })).toHaveAttribute('aria-pressed', 'true');
@@ -40,7 +40,7 @@ test('own texts are found by a kana query, filtered, and opened at their place (
 
 	// A deleted entry is not found again.
 	await learner.api.call('DELETE', `/api/journal/entries/j1?workspace=${ws}`);
-	await page.goto(`/search?q=${encodeURIComponent('たべる')}`);
+	await page.goto(`/search?q=${encodeURIComponent('たべる')}&kind=notes`);
 	await expect(own.getByRole('button', { name: new RegExp(`^${msg('search.own.all')}\\s*2$`) })).toBeVisible();
 	await expect(own.getByRole('button', { name: new RegExp(`^${msg('search.own.source.journal')}`) })).toHaveCount(0);
 });
@@ -56,7 +56,7 @@ test("another learner's texts are never in the results (#308)", async ({ page, l
 
 	const ws = learner.workspaces.zh;
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
-	await page.goto(`/search?q=${encodeURIComponent('秘密日记')}`);
+	await page.goto(`/search?q=${encodeURIComponent('秘密日记')}&kind=notes`);
 	await expect(page.getByTestId('own-results').getByText(msg('search.own.none', { query: '秘密日记' }))).toBeVisible();
 	// The other learner finds it.
 	const theirAnswer = await other.get<{ total: number }>(`/api/search/own?workspace=${theirs}&q=${encodeURIComponent('秘密日记')}`);

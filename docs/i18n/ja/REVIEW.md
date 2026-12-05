@@ -1122,4 +1122,21 @@ the screens described. Thirty-four kept. **Agent reviews only; no person has rev
   +{xp}」 (R2); `study.menu.entrySub` 「{word}の辞書項目」 (R2, the glossary's 項目).
 - `study.done.gradeAgain`/`gradeHard`: 「もう一度 #回」/「難しい #回」 (R2: 「×」 is read aloud as 「かける」). R2's `=1`
   form is not taken: the catalogue's message format has no exact matches.
+## The Dictionary, entries, characters and their stats (2026-12-05, #361, #399)
+Fifty-four new keys (the Dictionary's tabs, tone choice, character strip, sections, built-with and "more ways" links
+`search.*`; the entry's tags, 「知っている」, parts tree and words `entry.known.*`, `entry.parts.*`, `entry.tags.label`,
+`entry.wordsWith.*`; the character stats page `entry.stats.*`; sharing to all one's groups `notes.shared.allGroups`,
+`notes.shared.sharedGroups`, `notes.shared.form.whoAllGroups`), read by two native-Japanese teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with the screens described. **Agent reviews only; no person has reviewed these
+strings.** Applied:
+- Both: `entry.stats.firstSeen` 「初回学習日」; `entry.stats.memoryLabel` as a full phrase (R2's
+  「#回の復習で、記憶は{from}から{to}になりました」); `entry.stats.notFoundText` 「統計は一文字の項目にのみ記録されます。」;
+  `notes.shared.allGroups` 「参加中の全グループ」; `search.section.characters`/`words` 「文字（{count}）」「単語（{count}）」
+  (・ between a label and a count reads as a list); `search.strip.yoursFirst` 「学習中の文字を優先」.
+- R1 only, taken: `entry.known.failed` 「「知っている」に設定できませんでした。…」; `entry.stats.nextDue` 「次の復習日」
+  (the label sits on a date).
+- R2 only, taken: `entry.stats.memoryLapses` in polite style 「#回忘れました」 (its zero form dropped: the catalogue takes no `=0`) and the joiner
+  `entry.stats.memoryWithLapses` 「{memory}。{lapses}」; `notes.shared.form.whoAllGroups` without 「あなた」;
+  `search.tabs.notes` 「マイノート」 (メモ is also one of its sources and the note tag).
+- Not applied: R2's 「#デッキに収録」 for `search.tags.inDecks` — kept 「#個のデッキに収録」 as `entry.chips.inDecks` has it.
 - The rest OK from both.

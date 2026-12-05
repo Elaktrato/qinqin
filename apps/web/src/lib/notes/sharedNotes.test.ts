@@ -20,6 +20,7 @@ describe('shared-notes contract', () => {
 			'text',
 			'language',
 			'group',
+			'allGroups',
 			'anonymous',
 			'author',
 			'mine',
@@ -29,7 +30,7 @@ describe('shared-notes contract', () => {
 			'createdAt',
 			'updatedAt'
 		] satisfies (keyof SharedNote)[];
-		for (const n of [...api.list.answer.notes, api.publish.answer]) expect(keys(n)).toEqual([...members].sort());
+		for (const n of [...api.list.answer.notes, api.publish.answer, api.publishAllGroups.answer]) expect(keys(n)).toEqual([...members].sort());
 		expect(keys(api.vote.answer)).toEqual(['voted', 'votes']);
 	});
 

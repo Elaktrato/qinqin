@@ -17,7 +17,6 @@
 	import WordMap from '#lib/aids/WordMap.svelte';
 	import { chineseScript } from '#lib/features/practice/lookAlikes/sets.ts';
 	import AddToStudy from '#lib/entry/AddToStudy.svelte';
-	import Badges from '#lib/entry/Badges.svelte';
 	import EntryEditForm from '#lib/entry/EntryEditForm.svelte';
 	import Readings from '#lib/entry/Readings.svelte';
 	import Senses from '#lib/entry/Senses.svelte';
@@ -39,6 +38,26 @@
 	import EntryCorrections from '#lib/corrections/EntryCorrections.svelte';
 	import { joinForms, otherForms } from '#lib/features/reader/entryDisplay.ts';
 	import Chip from '#lib/ui/Chip.svelte';
+	import MasteryRing from '#lib/ui/MasteryRing.svelte';
+	import PartsTree from '#lib/ui/PartsTree.svelte';
+	import SectionHeading from '#lib/ui/SectionHeading.svelte';
+	import TagList from '#lib/ui/TagList.svelte';
+	import WordRow from '#lib/ui/WordRow.svelte';
+	import type { TagItem } from '#lib/ui/tags.ts';
+	import type { TreePart } from '#lib/ui/partsTree.ts';
+	import { fetchCharacters } from '#lib/api/characters.ts';
+	import { fetchComponents } from '#lib/api/components.ts';
+	import { search } from '#lib/api/search.ts';
+	import type { SearchHit } from '#lib/api/types.ts';
+	import { firstGloss } from '#lib/search/rowText.ts';
+	import { loadStudyHistory } from '#lib/studycore/data.ts';
+	import { activeWeights } from '#lib/studycore/readModel.ts';
+	import { contextForData } from '#lib/studycore/currentContext.ts';
+	import { setKnownMark } from '#lib/studycore/commands/keyed.ts';
+	import { masteryIndex, NOT_STUDIED, type RingValue } from './entryMastery';
+	import { partsTreeOf } from './partsTreeOf';
+	import { badgeScheme } from './badgeText';
+	import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
 	import { relatedWords } from './related';
 	import { confusionLanguage, loadConfusions, type Confusion } from '#lib/features/practice/lookAlikes/confused.ts';
 	import { decksContaining } from './decks';
@@ -63,6 +82,8 @@
 	import { loadProviderNames } from '#lib/features/journal/providerNames.ts';
 
 	const session = useSession();
+	// The words shown under a character (the server's prefix matches).
+	const WORDS_WITH_MAX = 6;
 	// Bumped when a shared mnemonic was copied into the note (#332): the note reloads.
 	let noteVersion = $state(0);
 	const roman = useRomanisation();
@@ -100,6 +121,13 @@
 	let rank = $state<number | null>(null);
 	let chosenChar = $state<string | null>(null);
 	let inDecks = $state(0);
+	// #361: the entry's mastery ring, the person's known mark, a character's parts tree and its words.
+	let ring = $state<RingValue | null>(null);
+	let known = $state(false);
+	let knownBusy = $state(false);
+	let knownError = $state('');
+	let tree = $state.raw<TreePart[]>([]);
+	let wordsWith = $state.raw<SearchHit[]>([]);
 	let loading = $state(true);
 	let notFound = $state(false);
 	let error = $state('');
@@ -397,10 +425,89 @@
 		if (!current || workspace === undefined) return;
 		void getStudyData(session.study, workspace).then(
 			(data) => {
-				if (entry?.id === current.id) inDecks = decksContaining(data, current.id);
+				if (entry?.id !== current.id) return;
+				inDecks = decksContaining(data, current.id);
+				known = (data.known ?? []).some((k) => k === current.id);
 			},
 			() => {}
 		);
+	});
+
+	// The ring: the word's card or the character's mastery (lib/entry/entryMastery); signed in with a workspace.
+	$effect(() => {
+		const current = entry;
+		const ws = session.workspaces.current?.id;
+		ring = null;
+		if (!current || ws === undefined || !app.auth.token) return;
+		ring = NOT_STUDIED;
+		let live = true;
+		void loadStudyHistory(session.study, ws).then(
+			(history) => {
+				if (!live || entry?.id !== current.id) return;
+				const clock = contextForData(session.zone, history, ws).clock;
+				ring = masteryIndex(history, new Date(), activeWeights(history), clock, [current]).get(current.id) ?? NOT_STUDIED;
+			},
+			() => {}
+		);
+		return () => {
+			live = false;
+		};
+	});
+
+	async function toggleKnown(): Promise<void> {
+		const current = entry;
+		const ws = session.workspaces.current?.id;
+		if (!current || ws === undefined || knownBusy) return;
+		const next = !known;
+		knownBusy = true;
+		knownError = '';
+		try {
+			await setKnownMark(session.study, ws, current.id, next);
+			if (entry?.id === current.id) known = next;
+		} catch (err) {
+			knownError = errorText(err, t('entry.known.failed'));
+		} finally {
+			knownBusy = false;
+		}
+	}
+
+	// A character: the parts tree (two levels) and the words that start with it.
+	$effect(() => {
+		const current = entry;
+		tree = [];
+		wordsWith = [];
+		if (!current || current.kind !== 'character') return;
+		let live = true;
+		void Promise.all([
+			fetchComponents(session.caches.components, current.language),
+			fetchCharacters(session.caches.characters, current.language)
+		]).then(
+			([components, universe]) => {
+				if (live) tree = partsTreeOf(current.written, components.chars, universe.chars);
+			},
+			() => {}
+		);
+		void search(current.language, current.written, { kind: 'word' }).then(
+			(hits) => {
+				if (live) wordsWith = hits.filter((h) => h.written !== current.written && h.written.startsWith(current.written)).slice(0, WORDS_WITH_MAX);
+			},
+			() => {}
+		);
+		return () => {
+			live = false;
+		};
+	});
+
+	const tags = $derived.by((): TagItem[] => {
+		if (!entry) return [];
+		const out: TagItem[] = entry.badges.map((b) => ({
+			kind: 'level',
+			label: `${badgeScheme(b.schemeName)} ${b.levelName}${b.derived ? ` · ${t('entry.badges.derived')}` : ''}`
+		}));
+		if (rank !== null) out.push({ kind: 'frequency', label: t('entry.chips.frequency', { rank: formatNumber(rank) }) });
+		out.push({ kind: 'wordKind', label: t(entry.kind === 'character' ? 'entry.chips.character' : 'entry.chips.word') });
+		if (inDecks > 0) out.push({ kind: 'own', label: t('entry.chips.inDecks', { count: inDecks }) });
+		return out;
 	});
 
 	// Record the visit once the entry and the workspace are both known:
@@ -439,6 +546,11 @@
 		<button type="button" class="retry" onclick={retry}>{t('common.action.retry')}</button>
 	{:else if entry}
 		<header class="head">
+			{#if ring}
+				<div class="ring">
+					<MasteryRing value={ring.value} stage={ring.stage} href={entry.kind === 'character' ? `/entry/${entry.id}/stats` : undefined} />
+				</div>
+			{/if}
 			<div class="word-line">
 				<svelte:element this={headingLevel === 1 ? 'h1' : 'h2'} class="written" bind:this={headingEl} tabindex="-1" lang={studyLang(entry.language)}>{entry.written}</svelte:element>
 				{#each entry.variants as variant (variant.id)}
@@ -473,10 +585,7 @@
 			</div>
 			{#if credit}<p class="credit">{credit}</p>{/if}
 			<div class="chips">
-				<Badges badges={entry.badges} />
-				{#if rank !== null}<Chip>#{t('entry.chips.frequency', { rank: formatNumber(rank) })}</Chip>{/if}
-				<Chip>{t(entry.kind === 'character' ? 'entry.chips.character' : 'entry.chips.word')}</Chip>
-				{#if inDecks > 0}<Chip tone="good">{t('entry.chips.inDecks', { count: inDecks })}</Chip>{/if}
+				<TagList {tags} max={4} label={t('entry.tags.label')} />
 				{#if entry.language !== session.workspaces.current?.language}
 					<Chip>{languageLabel(entry.language)}</Chip>
 				{/if}
@@ -490,11 +599,15 @@
 					sentenceId={entry.sentences?.[0]?.id}
 					kind={entry.kind}
 				/>
+				{#if session.workspaces.current && app.auth.token}
+					<Button variant="plain" aria-pressed={known} busy={knownBusy} onclick={() => void toggleKnown()}>{t('entry.known.mark')}</Button>
+				{/if}
 				{#if !editing}
 					<a class="edit" href={`/entry/${entry.id}?edit=1`}>{t('entry.page.edit')}</a>
 				{/if}
 				<ShareButton text={entryShareText(entry)} label={t('entry.page.shareLabel')} />
 			</div>
+			{#if knownError}<p class="example-error" role="alert">{knownError}</p>{/if}
 		</header>
 
 		{#if editing}
@@ -576,7 +689,33 @@
 						</ul>
 					</section>
 				{/if}
-				{#if strokeChar !== null}
+				{#if entry.kind === 'character' && tree.length > 0}
+					<section class="section" aria-labelledby="parts-heading">
+						<SectionHeading id="parts-heading" text={t('entry.parts.title')} />
+						<PartsTree root={entry.written} label={t('entry.parts.label', { char: entry.written })} parts={tree} lang={studyLang(entry.language)} />
+					</section>
+				{/if}
+				{#if wordsWith.length > 0}
+					<section class="section" aria-labelledby="words-with-heading">
+						<SectionHeading id="words-with-heading" text={t('entry.wordsWith.title')} />
+						<ul class="words-with" aria-label={t('entry.wordsWith.label', { char: entry.written })}>
+							{#each wordsWith as hit (hit.id)}
+								{@const reading = roman.shown(hit.readings)[0]}
+								<li>
+									<WordRow
+										word={hit.written}
+										lang={studyLang(hit.language)}
+										href={`/entry/${hit.id}`}
+										reading={reading?.value}
+										readingLang={reading ? readingLang(reading.type, hit.language) : undefined}
+										gloss={firstGloss(hit, hiddenDictionaries(session.workspaces.current))}
+									/>
+								</li>
+							{/each}
+						</ul>
+					</section>
+				{/if}
+				{#if strokeChar !== null && entry.kind !== 'character'}
 					<Anatomy char={strokeChar} language={entry.language} radical={entry.kind === 'character' ? radicalWritten : ''} />
 				{/if}
 				{#if profileOf(entry.language).strokes && strokeChar !== null}
@@ -679,7 +818,17 @@
 		box-shadow: inset 0 -1px 0 var(--hair);
 	}
 
+	/* The ring sits at the end of the head, beside the word (Entry and Character boards). */
+	.head {
+		position: relative;
+	}
+	.ring {
+		position: absolute;
+		top: 0;
+		inset-inline-end: 0;
+	}
 	.word-line {
+		padding-inline-end: calc(var(--hit) + var(--space-2));
 		display: flex;
 		align-items: baseline;
 		flex-wrap: wrap;
