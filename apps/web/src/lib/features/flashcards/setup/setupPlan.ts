@@ -94,6 +94,11 @@ export interface SetupPlan {
 	available: StudyCardKind[];
 	/** The offered types left out, with the reason; in kind order. */
 	hidden: HiddenType[];
+	/**
+	 * What the Study all plan holds of each offered kind, whether the setup selects it or not (Start's mix-in rows,
+	 * #358); a kind with nothing is absent. Empty until the data is ready.
+	 */
+	kindCounts: Partial<Record<StudyCardKind, number>>;
 	byKind: Record<StudyCardKind, number>;
 	/** Planned companion cards (made the first time they are studied). */
 	companions: number;
@@ -192,24 +197,42 @@ function deckHiddenReason(input: SetupPlanInput, kind: StudyCardKind, selected: 
  * no opt-in companion, and a word gets at most one (reverse preferred), so
  * planned together with the others they would look empty whenever Vocab is.
  */
-function deckAvailability(input: SetupPlanInput, now: Date, offered: readonly StudyCardKind[], selected: readonly StudyCard[]): HiddenType[] {
+function deckAvailability(
+	input: SetupPlanInput,
+	now: Date,
+	offered: readonly StudyCardKind[],
+	selected: readonly StudyCard[]
+): { hidden: HiddenType[]; counts: Partial<Record<StudyCardKind, number>> } {
 	const deckSettings = input.optIns === 'any' ? allOptIns(input) : input.deckSettings;
 	const passes = [offered.filter((kind) => !isOptIn(kind)), ...offered.filter(isOptIn).map((kind) => [kind])];
-	const found = new Set<StudyCardKind>();
+	const counts: Partial<Record<StudyCardKind, number>> = {};
 	for (const kinds of passes) {
 		// Planned as online: offline, a companion type is not empty, only out of reach until the connection returns.
-		for (const item of deckItems(input, now, { studyAll: true, kinds, deckSettings, online: true })) found.add(item.kind);
+		for (const item of deckItems(input, now, { studyAll: true, kinds, deckSettings, online: true })) counts[item.kind] = (counts[item.kind] ?? 0) + 1;
 	}
-	return offered.filter((kind) => !found.has(kind)).map((kind) => ({ kind, reason: deckHiddenReason(input, kind, selected) }));
+	return {
+		hidden: offered.filter((kind) => counts[kind] === undefined).map((kind) => ({ kind, reason: deckHiddenReason(input, kind, selected) })),
+		counts
+	};
 }
 
-function levelAvailability(input: SetupPlanInput, unit: LevelUnit, offered: readonly StudyCardKind[], selected: boolean, now: Date): HiddenType[] {
-	if (!selected || input.level.loading || input.level.entries.length === 0) return [];
-	return offered.flatMap((kind): HiddenType[] => {
+function levelAvailability(
+	input: SetupPlanInput,
+	unit: LevelUnit,
+	offered: readonly StudyCardKind[],
+	selected: boolean,
+	now: Date
+): { hidden: HiddenType[]; counts: Partial<Record<StudyCardKind, number>> } {
+	const counts: Partial<Record<StudyCardKind, number>> = {};
+	if (!selected || input.level.loading || input.level.entries.length === 0) return { hidden: [], counts };
+	const hidden = offered.flatMap((kind): HiddenType[] => {
 		if (!levelUsable(unit, [kind])) return [{ kind, reason: 'notInLevels' }];
-		const counts = levelCounts(input, unit, [kind], selected, now, true);
-		return counts.due + counts.fresh > 0 ? [] : [{ kind, reason: 'nothingNow' }];
+		const kindCounts = levelCounts(input, unit, [kind], selected, now, true);
+		const n = kindCounts.due + kindCounts.fresh;
+		if (n > 0) counts[kind] = n;
+		return n > 0 ? [] : [{ kind, reason: 'nothingNow' }];
 	});
+	return { hidden, counts };
 }
 
 function levelCounts(input: SetupPlanInput, unit: LevelUnit, kinds: StudyCardKind[], selected: boolean, now: Date, studyAll: boolean): Counts {
@@ -249,6 +272,20 @@ function levelGuidance(input: SetupPlanInput, unit: LevelUnit, kinds: StudyCardK
 	return '';
 }
 
+/**
+ * deckDue: for each of `decks`, what Study all would hold of it alone today (due and new, the setup's kinds) — the
+ * counts beside the decks in the study sheet's "What to study" (#358). Empty until the data is ready.
+ */
+export function deckDue(input: SetupPlanInput, decks: readonly string[], now: Date): Record<string, number> {
+	const out: Record<string, number> = {};
+	if (input.status !== 'ready' || input.mode !== 'decks') return out;
+	for (const id of decks) {
+		const counts = sessionCounts(deckItems({ ...input, deckIds: [id] }, now, { studyAll: true }), input.reviews);
+		out[id] = counts.due + counts.fresh;
+	}
+	return out;
+}
+
 /** planSetup: what Start and Study all would study now. */
 export function planSetup(input: SetupPlanInput, now: Date): SetupPlan {
 	const unit: LevelUnit = input.level.scheme?.unit === 'character' ? 'character' : 'word';
@@ -274,13 +311,15 @@ export function planSetup(input: SetupPlanInput, now: Date): SetupPlan {
 						? t('study.config.selectType')
 						: levelGuidance(input, unit, kinds, selected, counts);
 		const offered = offeredKinds(input);
-		const hidden = input.status === 'ready' ? levelAvailability(input, unit, offered, selected, now) : [];
+		const availability = input.status === 'ready' ? levelAvailability(input, unit, offered, selected, now) : { hidden: [], counts: {} };
+		const hidden = availability.hidden;
 		return {
 			counts,
 			allCounts: levelCounts(input, unit, kinds, selected, now, true),
 			session: capped(counts),
 			available: offered.filter((kind) => !hidden.some((h) => h.kind === kind)),
 			hidden,
+			kindCounts: availability.counts,
 			byKind: { ...NO_KINDS },
 			companions: 0,
 			warnings: levelTypeWarnings(unit, kinds),
@@ -297,8 +336,11 @@ export function planSetup(input: SetupPlanInput, now: Date): SetupPlan {
 	const counts = { due: plan.due, fresh: plan.fresh };
 	const selectedCards = cardsInDecks(input.cards, input.deckIds);
 	const offered = offeredKinds(input);
-	const hidden =
-		input.status === 'ready' && input.deckIds.length > 0 && selectedCards.length > 0 ? deckAvailability(input, now, offered, selectedCards) : [];
+	const availability =
+		input.status === 'ready' && input.deckIds.length > 0 && selectedCards.length > 0
+			? deckAvailability(input, now, offered, selectedCards)
+			: { hidden: [], counts: {} };
+	const hidden = availability.hidden;
 	const available = offered.filter((kind) => !hidden.some((h) => h.kind === kind));
 	const warnings =
 		selectedCards.length === 0
@@ -324,6 +366,7 @@ export function planSetup(input: SetupPlanInput, now: Date): SetupPlan {
 		session: guidance === '' ? deckItems(input, now, { limits: true }).length : 0,
 		available,
 		hidden,
+		kindCounts: availability.counts,
 		byKind: plan.byKind,
 		companions:
 			plan.byKind.sentence + plan.byKind.writing + plan.byKind.tone + plan.byKind.reverse + plan.byKind.cloze + plan.byKind.listening + plan.byKind.dictation,
