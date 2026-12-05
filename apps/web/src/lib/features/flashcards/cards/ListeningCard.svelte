@@ -78,6 +78,8 @@
 	function firstReading(word: Homophone) {
 		return roman.shown(word.readings)[0] ?? null;
 	}
+	// The pitch-accent lines of the answer (#281): the word's, or only the reading the card is pinned to (#346).
+	const pitchOf = $derived({ entryId: entry.id, language: entry.language, reading: item.card?.reading ?? null });
 </script>
 
 <FacePrompt>
@@ -122,7 +124,7 @@
 </FaceWork>
 
 {#if revealed}
-	<FaceAnswer pitch={{ entryId: entry.id, language: entry.language, reading: item.card?.reading }}>
+	<FaceAnswer pitch={pitchOf}>
 		<p class="fa-word" lang={studyLang(entry.language)}>{faces.written}</p>
 		<AnswerAids {entry} />
 		{#if hasReadings || (audio && sound !== 'none')}

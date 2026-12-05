@@ -159,6 +159,8 @@
 		vv.addEventListener('resize', onResize);
 		el.addEventListener('blur', () => vv.removeEventListener('resize', onResize), { once: true });
 	}
+	// The pitch-accent lines of the answer (#281): the word's, or only the reading the card is pinned to (#346).
+	const pitchOf = $derived({ entryId: entry.id, language: entry.language, reading: item.card?.reading ?? null });
 </script>
 
 <FacePrompt>
@@ -247,7 +249,7 @@
 </FaceWork>
 
 {#if revealed}
-	<FaceAnswer pitch={{ entryId: entry.id, language: entry.language, reading: item.card?.reading }}>
+	<FaceAnswer pitch={pitchOf}>
 		{#if check !== null}
 			<p class="feedback" class:bad={check.verdict === 'wrong'} class:near={check.verdict === 'reading'} role="status" aria-live="polite" data-testid="dictation-verdict">
 				<Icon name={check.verdict === 'wrong' ? 'close' : 'check'} size="s" />

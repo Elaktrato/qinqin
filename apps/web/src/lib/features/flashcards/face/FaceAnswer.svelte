@@ -29,7 +29,7 @@
 	{@render children()}
 	{#if extras || pitch}
 		<div class="fa-extras">
-			{#if pitch}<EntryPitch entryId={pitch.entryId} language={pitch.language} reading={pitch.reading ?? null} />{/if}
+			{#if pitch}<EntryPitch {...pitch} />{/if}
 			{#if extras}{@render extras()}{/if}
 		</div>
 	{/if}
