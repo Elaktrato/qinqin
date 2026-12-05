@@ -2,9 +2,9 @@
 
 ## The routine
 
-1. **Back up first** ([Backup, recovery and the command line](Admin-backup-and-recovery)). Read the release notes of the new version on the repository's Releases page; Settings → Admin → Updates shows them and tells you when a newer release exists ([Updates and the release check](Admin-updates)).
-2. Change the tag in `QINQIN_IMAGE` (or pull `latest`) and redeploy; in Portainer enable *Pull latest image*. With a deployment provider set up, Settings → Admin → Updates does this step for you ([Applying an update](Admin-updates#applying-an-update)).
-3. Read the container log of the first start. It tells you when a `qinqin seed` is due; Settings → Admin → Updates lists those packs and has **Run seed**.
+1. **Back up first** ([Backup, recovery and the command line](Admin-backup-and-recovery)). Read the release notes of the new version on the repository's Releases page; Server admin → Updates shows them and tells you when a newer release exists ([Updates and the release check](Admin-updates)).
+2. Change the tag in `QINQIN_IMAGE` (or pull `latest`) and redeploy; in Portainer enable *Pull latest image*. With a deployment provider set up, Server admin → Updates does this step for you ([Applying an update](Admin-updates#applying-an-update)).
+3. Read the container log of the first start. It tells you when a `qinqin seed` is due; Server admin → Updates lists those packs and has **Run seed**.
 
 Database migrations are embedded in the binary and run automatically at start (`server/internal/db`). They are one-way. **Downgrading is not supported**: that includes running an older image on an upgraded database. Going back needs the backup you took before the upgrade.
 

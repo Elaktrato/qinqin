@@ -1,6 +1,6 @@
 # Storage overview
 
-Settings → Admin → **Storage** (`/settings?tab=admin&section=storage`) shows where your server's disk space goes: the
+Server admin → **Storage** (`/settings?tab=admin&section=storage`) shows where your server's disk space goes: the
 total, the free space on the disk, each category, the database, each person and each pack, and the largest items.
 
 **Only sizes and counts.** The page never shows what a file contains or what it is called: no book titles, no photo,

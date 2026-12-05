@@ -20,7 +20,7 @@ reporting a vulnerability: [SECURITY.md](https://github.com/Elaktrato/qinqin/blo
   `QINQIN_PUBLIC_URL` set so browsers get `Strict-Transport-Security` and never fall back to HTTP.
 - **Set `QINQIN_PUBLIC_URL`** to the address people type, for example `https://qinqin.example.org`. With an `https://`
   address the server sends `Strict-Transport-Security` (one year, this host only), so browsers stop trying HTTP.
-  Passkeys and sign-in services (OpenID Connect) need it too, and Settings → Admin → Health warns when the address a
+  Passkeys and sign-in services (OpenID Connect) need it too, and Server admin → Health check warns when the address a
   request arrived at differs from it ([Health checks](Admin-health)).
 - **Redirect HTTP to HTTPS at the proxy** and use a certificate chain phones trust (the [Android app](Android) uses the
   system trust store only).
@@ -75,7 +75,7 @@ reporting a vulnerability: [SECURITY.md](https://github.com/Elaktrato/qinqin/blo
 
 ## Backups
 
-- **Off-site, encrypted.** Settings → Admin → Backup → Off-site backups sends the whole server, encrypted with a key
+- **Off-site, encrypted.** Server admin → Backups → Off-site backups sends the whole server, encrypted with a key
   only your **backup passphrase** opens, to S3-compatible storage, WebDAV or a mounted directory on a schedule
   ([Off-site backups](Admin-backup-and-recovery#off-site-backups)). Neither the database nor `QINQIN_SECRET` can
   decrypt them. Keep the passphrase apart from the server.
@@ -91,7 +91,7 @@ reporting a vulnerability: [SECURITY.md](https://github.com/Elaktrato/qinqin/blo
 
 - **Pin a release tag** in `QINQIN_IMAGE` (`ghcr.io/elaktrato/qinqin:v<version>`) and read the release notes before
   each upgrade ([Upgrading](Admin-upgrading)). Security fixes go into the newest release only.
-- **The release check is off by default.** Tick Settings → Admin → Updates → **Check for new releases** to be told about
+- **The release check is off by default.** Tick Server admin → Updates → **Check for new releases** to be told about
   new versions; it sends only your server's address and a fixed user agent to `api.github.com`, when an administrator
   opens that page ([Updates and the release check](Admin-updates)). Or watch the repository's releases on GitHub.
 - **Never give qinqin the Docker socket.** To apply updates from the app use a provider outside the container: a
