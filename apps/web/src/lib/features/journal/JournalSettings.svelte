@@ -9,7 +9,7 @@
 	import { EXPLANATION_LANGUAGES } from './languages';
 	import { journalHref } from './route';
 	import { getJournalSettings, saveJournalSettings } from './store';
-	import { Button, Field, Select } from '#lib/ui/index.ts';
+	import { Button, Field, PageHead, Row, SectionHeading, Select } from '#lib/ui/index.ts';
 
 	let { workspace }: { workspace: Workspace } = $props();
 
@@ -21,7 +21,6 @@
 	let saving = $state(false);
 	let status = $state('');
 	let error = $state('');
-	let heading = $state<HTMLHeadingElement>();
 
 	const count = $derived(codePoints(guidance));
 	const tooLong = $derived(count > MAX_GUIDANCE);
@@ -36,7 +35,7 @@
 		} finally {
 			loading = false;
 		}
-		heading?.focus();
+		document.querySelector<HTMLElement>('h1[tabindex="-1"]')?.focus();
 	});
 
 	async function save(event: SubmitEvent): Promise<void> {
@@ -58,13 +57,15 @@
 	}
 </script>
 
-<p><a href={journalHref({ view: 'list' })}>{t('journal.settings.back')}</a></p>
-<h1 bind:this={heading} tabindex="-1">{t('journal.settings.title', { name: workspace.name })}</h1>
+<!-- #362 part 2 (JournalSettings board): the head, the guidance as an underline text area with its count, the
+     explanation language, Save as the one primary, the AI provider as a row. -->
+<PageHead title={t('journal.settings.title', { name: workspace.name })} back={journalHref({ view: 'list' })} backLabel={t('journal.editor.back')} focusable />
 
 {#if loading}
 	<p role="status">{t('common.loading')}</p>
 {:else}
 	<form onsubmit={save}>
+		<SectionHeading text={t('journal.settings.corrections')} />
 		<Field
 			label={t('journal.settings.guidance')}
 			multiline
@@ -75,7 +76,7 @@
 		<p id="guidance-help" class="hint">
 			{t('journal.settings.guidanceHint')}
 		</p>
-		<p id="guidance-count" class:error={tooLong}>
+		<p id="guidance-count" class="hint" class:error={tooLong}>
 			{t('journal.settings.count', { count: formatNumber(count), max: formatNumber(MAX_GUIDANCE) })}
 		</p>
 
@@ -85,25 +86,20 @@
 			options={EXPLANATION_LANGUAGES.map((l) => ({ value: l.code, label: l.label }))}
 		/>
 
-		<div class="bar">
-			<Button type="submit" variant="primary" disabled={saving || tooLong}>{t('journal.settings.save')}</Button>
-			<span class="live" aria-live="polite">{status}</span>
-		</div>
+		<Button type="submit" variant="primary" wide disabled={saving || tooLong}>{t('journal.settings.save')}</Button>
+		<p class="live" aria-live="polite">{status}</p>
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 	</form>
 
-	<p><a href="/settings?tab=ai">{t('journal.settings.aiLink')}</a></p>
+	<Row label={t('journal.settings.aiRow')} href="/settings?tab=ai" />
 {/if}
 
 <style>
-	h1:focus {
-		outline: none;
-	}
-
 	form {
 		display: grid;
-		gap: var(--space-2);
+		gap: var(--space-3);
 		max-width: 34rem;
+		margin-bottom: var(--space-5);
 	}
 
 	form :global(textarea) {
@@ -111,22 +107,16 @@
 	}
 
 	p {
-		margin: 0.25rem 0;
+		margin: 0;
 	}
 
-	.hint {
+	.hint,
+	.live {
+		font-size: var(--font-size-label);
 		color: var(--readable-muted);
 	}
 
 	.error {
 		color: var(--readable-bad);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
-	}
-
-	.bar {
-		display: flex;
-		align-items: center;
-		gap: var(--space-3);
 	}
 </style>

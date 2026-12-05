@@ -1,7 +1,7 @@
 import { StudyDays } from '#lib/time/studyDays.ts';
 import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 import { testContext, type TestContext } from '#lib/testing/context.ts';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from '#lib/api/client.ts';
 import type { Conversation } from './types';
@@ -198,8 +198,8 @@ describe('ConversationView', () => {
 		show();
 		await fireEvent.click(await screen.findByRole('button', { name: 'Discard' }));
 		expect(discardConversation).not.toHaveBeenCalled();
-		await waitFor(() => expect(document.activeElement?.textContent).toContain('Keep it'));
-		await fireEvent.click(screen.getByRole('button', { name: 'Discard it' }));
+		const sheet = await screen.findByRole('dialog', { name: 'Discard this conversation? It cannot be undone.' });
+		await fireEvent.click(within(sheet).getByRole('button', { name: 'Discard it' }));
 		expect(discardConversation).toHaveBeenCalledWith(3, 'c1');
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/journal/talk'));
 	});

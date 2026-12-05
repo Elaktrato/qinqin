@@ -6,7 +6,7 @@
 	import { seeShareNotices, shareNotices, sharedJournal, type ListedShare, type ShareNotice } from '#lib/api/journalShare.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDay } from '#lib/i18n/format.ts';
-	import { Button, Section } from '#lib/ui/index.ts';
+	import { Button, Face, PageHead, Row, SectionHeading, StateNote, Tabs } from '#lib/ui/index.ts';
 	import { noticeLine } from './view';
 
 	let withMe = $state<ListedShare[] | null>(null);
@@ -14,6 +14,7 @@
 	let notices = $state<ShareNotice[]>([]);
 	let error = $state('');
 	let busy = $state(false);
+	let tab = $state('withMe');
 
 	async function load(): Promise<void> {
 		try {
@@ -45,6 +46,9 @@
 	});
 </script>
 
+<!-- #362 part 2 (SharedJournal board): the head, the new notices as rows with "Mark all as seen", then "Shared with
+     you" and "You share" as underline tabs; each entry a row with its author's face, the title and "name · date ·
+     comments". -->
 {#snippet rows(list: ListedShare[], label: string)}
 	{#if list.length === 0}
 		<p class="muted">{t('journalShare.list.none')}</p>
@@ -52,37 +56,55 @@
 		<ul class="list" aria-label={label}>
 			{#each list as s (s.id)}
 				<li>
-					<a class="title" href={`/shared-journal/${s.id}`}>{s.title || formatDay(s.date)}</a>
-					<span class="muted small">{t('journalShare.list.meta', { name: s.owner.username, date: formatDay(s.date) })} · {t('journalShare.list.comments', { count: s.comments })}</span>
+					<Row
+						label={s.title || formatDay(s.date)}
+						sub={`${t('journalShare.list.meta', { name: s.owner.username, date: formatDay(s.date) })} · ${t('journalShare.list.comments', { count: s.comments })}`}
+						href={`/shared-journal/${s.id}`}
+					>
+						{#snippet lead()}<Face name={s.owner.username} size="m" />{/snippet}
+					</Row>
 				</li>
 			{/each}
 		</ul>
 	{/if}
 {/snippet}
 
-<div class="shared-journal">
-	<h1>{t('journalShare.title')}</h1>
-	<p class="muted">{t('journalShare.intro')}</p>
-	{#if error}<p class="error" role="alert">{error}</p>{/if}
+<div class="page-body shared-journal">
+	<PageHead title={t('journalShare.title')} />
+	<p class="muted small">{t('journalShare.intro')}</p>
+	{#if error}<StateNote kind="error" layout="inline" text={error} />{/if}
 
 	{#if notices.length > 0}
-		<Section title={t('journalShare.notices.heading')}>
+		<section aria-labelledby="notices-heading">
+			<SectionHeading id="notices-heading" text={t('journalShare.notices.heading')}>
+				{#snippet actions()}<Button variant="plain" disabled={busy} onclick={seeAll}>{t('journalShare.notices.seen')}</Button>{/snippet}
+			</SectionHeading>
 			<ul class="list" aria-label={t('journalShare.notices.heading')}>
 				{#each notices as n (n.id)}
-					<li><a href={`/shared-journal/${n.shareId}`}>{noticeLine(n)}</a></li>
+					<li><Row label={noticeLine(n)} href={`/shared-journal/${n.shareId}`} /></li>
 				{/each}
 			</ul>
-			<Button disabled={busy} onclick={seeAll}>{t('journalShare.notices.seen')}</Button>
-		</Section>
+		</section>
 	{/if}
 
 	{#if withMe !== null}
-		<Section title={t('journalShare.list.withMe')}>
-			{@render rows(withMe, t('journalShare.list.withMe'))}
-		</Section>
-		<Section title={t('journalShare.list.mine')}>
-			{@render rows(mine, t('journalShare.list.mine'))}
-		</Section>
+		{@const lists = { withMe, mine }}
+		<Tabs
+			label={t('journalShare.title')}
+			tabs={[
+				{ id: 'withMe', label: t('journalShare.list.withMe') },
+				{ id: 'mine', label: t('journalShare.list.mine') }
+			]}
+			bind:selected={tab}
+		>
+			{#snippet panel(id: string)}
+				{#if id === 'mine'}
+					{@render rows(lists.mine, t('journalShare.list.mine'))}
+				{:else}
+					{@render rows(lists.withMe, t('journalShare.list.withMe'))}
+				{/if}
+			{/snippet}
+		</Tabs>
 	{/if}
 </div>
 
@@ -97,21 +119,12 @@
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		display: grid;
-		gap: var(--space-2);
-	}
-
-	.list li {
-		display: grid;
-		gap: var(--space-1);
-		padding-block: var(--space-2);
-		border-block-end: 1px solid var(--line);
 		min-width: 0;
 		overflow-wrap: anywhere;
 	}
 
-	.title {
-		font-weight: var(--weight-strong);
+	p {
+		margin: 0;
 	}
 
 	.muted {
@@ -119,12 +132,6 @@
 	}
 
 	.small {
-		font-size: var(--font-size-s);
-	}
-
-	.error {
-		color: var(--readable-bad);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
+		font-size: var(--font-size-label);
 	}
 </style>

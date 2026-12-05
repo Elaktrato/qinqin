@@ -29,6 +29,7 @@
 	import { newEntry, recordJournalEvent, saveEntry } from './store';
 	import type { Capabilities } from './types';
 	import { useSession } from '#lib/context/context.ts';
+	import { Button, Field, InlineChoice, PageHead, SwitchRow } from '#lib/ui/index.ts';
 
 	const session = useSession();
 
@@ -65,6 +66,23 @@
 	let vertical = $state(false);
 	const verticalUi = $derived(verticalChoice(language, capabilities?.ocr ?? null));
 	let engine = $state<Engine>('ai');
+	const engineOptions = [
+		{ value: 'offline', label: t('journal.photo.engineOffline') },
+		{ value: 'ai', label: t('journal.photo.engineAi') }
+	];
+	// The primary reads with the chosen engine; when that engine cannot read, the note under it says why.
+	const canRead = $derived(engine === 'ai' ? aiAvailable && !noVision : offlineReason === null);
+	const readNote = $derived(
+		engine === 'ai'
+			? capabilities === null
+				? t('journal.photo.checking')
+				: noVision
+					? `${noVision} ${t('journal.photo.pickVision')}`
+					: aiAvailable
+						? t('journal.photo.aiNote')
+						: t('journal.photo.aiMissing')
+			: (offlineReason ?? t('journal.photo.offlineNote'))
+	);
 	$effect(() => {
 		engine = defaultEngine(aiAvailable);
 	});
@@ -228,7 +246,10 @@
 			originalText = res.text;
 			dispatch({ type: 'readDone', text: res.text, unreadable: res.unreadable });
 		} catch (err) {
-			dispatch({ type: 'failed', view: transcribeErrorView(err, asVertical) });
+			const view = transcribeErrorView(err, asVertical);
+			dispatch({ type: 'failed', view });
+			// "Read offline instead": the choice moves to offline, so the primary offers it.
+			if (which === 'ai' && view.offlineInstead && offlineReason === null) engine = 'offline';
 		}
 	}
 
@@ -262,7 +283,10 @@
 	}
 </script>
 
-<h1>{t('journal.photo.title')}</h1>
+<!-- #362 part 2 (JournalPhoto board): the head; the photo; "Read with" as an underline choice (Offline / AI) and one
+     primary that reads with the chosen engine, its note under it; then the transcription as an underline field and
+     Save as the one primary, Discard as red text. -->
+<PageHead title={t('journal.photo.title')} back={journalHref({ view: 'list' })} backLabel={t('journal.photo.back')} />
 
 {#if flow.step === 'pick' || (flow.step === 'error' && flow.photoId === null)}
 	{#if flow.step === 'error'}
@@ -275,17 +299,16 @@
 	     button. In the Android app both go through the WebView file chooser (system camera app / system picker);
 	     a desktop browser ignores `capture` and opens its file dialog either way. -->
 	<div class="picks">
-		<label class="pick">
-			<span class="button primary">{t('journal.photo.take')}</span>
+		<label class="pick primary">
+			<span class="face">{t('journal.photo.take')}</span>
 			<input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onchange={onPick} />
 		</label>
 		<label class="pick">
-			<span class="button primary">{t('journal.photo.choose')}</span>
+			<span class="face">{t('journal.photo.choose')}</span>
 			<input type="file" accept="image/jpeg,image/png,image/webp" onchange={onPick} />
 		</label>
 	</div>
 	{#if pickError}<p class="error" role="alert">{pickError}</p>{/if}
-	<p><a href={journalHref({ view: 'list' })}>{t('journal.photo.back')}</a></p>
 {:else if flow.step === 'uploading'}
 	<p role="status">{t('journal.photo.uploading')}</p>
 {:else if flow.step === 'choose' || flow.step === 'reading' || flow.step === 'error'}
@@ -299,56 +322,25 @@
 			<p class="error" role="alert">{flow.view.text}</p>
 			{#if flow.view.settingsLink}<p><a href="/settings?tab=ai">{t('journal.openAiSettings')}</a></p>{/if}
 		{/if}
-		<fieldset>
-			<legend>{t('journal.photo.readWith')}</legend>
-			{#if verticalUi.shown}
-				<label class="vertical">
-					<input
-						type="checkbox"
-						bind:checked={vertical}
-						disabled={verticalUi.disabled}
-						aria-describedby="vertical-note"
-					/>
-					<span>{t('journal.photo.vertical')}</span>
-				</label>
-				<p id="vertical-note" class="hint">{verticalUi.note}</p>
+		<div class="read">
+			<InlineChoice label={t('journal.photo.readWith')} bind:value={engine} options={engineOptions} />
+			{#if verticalUi.shown && engine === 'offline'}
+				<SwitchRow label={t('journal.photo.vertical')} bind:checked={vertical} disabled={verticalUi.disabled} />
+				<p class="hint">{verticalUi.note}</p>
 			{/if}
-			{#if noVision}
-				<p id="ai-novision" class="hint">{noVision}</p>
-			{:else}
-				<button
-					type="button"
-					class="primary"
-					disabled={!aiAvailable}
-					onclick={() => read('ai')}
-					aria-describedby="ai-note"
-				>
-					{t('journal.photo.readAi')}
-				</button>
-			{/if}
-			<button
-				type="button"
-				class="secondary"
-				disabled={offlineReason !== null}
-				onclick={() => read('offline')}
-				aria-describedby="offline-note"
-			>
-				{offlineButtonLabel({
-					failedEngine: lastEngine,
-					offlineInstead: flow.step === 'error' && flow.view.offlineInstead
-				})}
-			</button>
-			<p id="ai-note" class="hint">
-				{#if capabilities === null}{t('journal.photo.checking')}
-				{:else if noVision}{t('journal.photo.pickVision')}
-				{:else if aiAvailable}{t('journal.photo.aiNote')}
-				{:else}{t('journal.photo.aiMissing')}{/if}
-			</p>
-			<p id="offline-note" class="hint">
-				{offlineReason ?? t('journal.photo.offlineNote')}
-			</p>
-		</fieldset>
-		<button type="button" class="secondary danger" onclick={discard}>{t('journal.photo.discardPhoto')}</button>
+			<Button variant="primary" wide disabled={!canRead} aria-describedby="read-note" onclick={() => void read(engine)}>
+				{engine === 'ai'
+					? t('journal.photo.readAi')
+					: offlineButtonLabel({
+							failedEngine: lastEngine,
+							offlineInstead: flow.step === 'error' && flow.view.offlineInstead
+						})}
+			</Button>
+			<p id="read-note" class="hint">{readNote}</p>
+		</div>
+		<div class="foot">
+			<Button variant="plain" tone="danger" onclick={discard}>{t('journal.photo.discardPhoto')}</Button>
+		</div>
 	{/if}
 {:else if flow.step === 'draft'}
 	<p class="notice" role="note">{t('journal.photo.draftNotice')}</p>
@@ -361,51 +353,77 @@
 	{#if flow.unreadable}<p class="hint" role="status">{t('journal.photo.noText')}</p>{/if}
 	<div class="side">
 		<div class="photo">
-			<button type="button" class="secondary toggle" onclick={() => (showPhoto = !showPhoto)}>
-				{showPhoto ? t('journal.photo.hide') : t('journal.photo.show')}
-			</button>
+			<span class="toggle"
+				><Button variant="plain" onclick={() => (showPhoto = !showPhoto)}>
+					{showPhoto ? t('journal.photo.hide') : t('journal.photo.show')}
+				</Button></span
+			>
 			{#if showPhoto && photoUrl}
 				<img class="preview" src={photoUrl} alt={t('journal.photo.checkAlt')} />
 			{/if}
 		</div>
-		<label class="text">
-			<span>{t('journal.photo.transcription')}</span>
-			<textarea
-				rows="14"
+		<div class="text">
+			<Field
+				label={t('journal.photo.transcription')}
+				multiline
+				lang={language}
 				value={flow.text}
 				oninput={(e) => dispatch({ type: 'edit', text: e.currentTarget.value })}
-			></textarea>
-		</label>
+			/>
+		</div>
 	</div>
 	{#if saveError}<p class="error" role="alert">{saveError}</p>{/if}
-	<div class="row">
-		<button type="button" class="primary" disabled={saving} onclick={save}>{t('journal.photo.save')}</button>
-		<button type="button" class="secondary danger" onclick={discard}>{t('journal.photo.discard')}</button>
+	<Button variant="primary" wide disabled={saving} onclick={save}>{t('journal.photo.save')}</Button>
+	<div class="foot">
+		<Button variant="plain" tone="danger" onclick={discard}>{t('journal.photo.discard')}</Button>
 	</div>
 {/if}
 
 <style>
-	.pick {
-		display: inline-block;
+	p {
+		margin: var(--space-2) 0;
 	}
 
-	.pick .button {
-		display: inline-flex;
+	.hint {
+		font-size: var(--font-size-label);
+		color: var(--readable-muted);
+	}
+
+	.error {
+		color: var(--readable-bad);
+	}
+
+	/* The native input stays reachable for keyboards and screen readers; the label looks like the library's
+	   buttons (Take a photo the one primary, Choose a photo the secondary). */
+	.picks {
+		display: grid;
+		gap: var(--space-2);
+		margin-top: var(--space-4);
+	}
+
+	.pick {
+		position: relative;
+		display: block;
+	}
+
+	.pick .face {
+		display: flex;
 		align-items: center;
-		min-height: 2.75rem;
-		padding: 0 1rem;
-		border-radius: 0.4rem;
-		background: var(--accent);
-		color: var(--on-accent);
-		font-weight: 600;
+		justify-content: center;
+		min-height: var(--control-secondary);
+		padding: 0 var(--space-4);
+		border: var(--outline-width) solid var(--line);
+		border-radius: var(--radius-button);
+		color: var(--text);
+		font-weight: var(--weight-strong);
 		cursor: pointer;
 	}
 
-	/* The native input stays reachable for keyboards and screen readers. */
-	.picks {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
+	.pick.primary .face {
+		min-height: var(--control-primary);
+		border-color: transparent;
+		background: var(--accent);
+		color: var(--on-accent);
 	}
 
 	.pick input {
@@ -416,59 +434,51 @@
 		overflow: hidden;
 	}
 
-	.pick:focus-within .button {
-		outline: 2px solid currentColor;
-		outline-offset: 2px;
+	.pick:focus-within .face {
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.preview {
+		display: block;
 		max-width: 100%;
-		max-height: 70vh;
+		max-height: 50vh;
 		object-fit: contain;
-		border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
-		border-radius: 0.4rem;
+		border-radius: var(--radius);
 	}
 
-	.vertical {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		min-height: 2.75rem;
+	.read {
+		display: grid;
+		gap: var(--space-2);
+		margin-top: var(--space-3);
 	}
 
 	.notice {
-		border-left: 4px solid var(--warn);
-		padding: 0.5rem 0.75rem;
-		font-weight: 600;
+		padding-inline-start: var(--space-3);
+		border-inline-start: 3px solid var(--warn);
+		font-weight: var(--weight-strong);
 	}
 
 	.side {
 		display: grid;
-		gap: 1rem;
+		gap: var(--space-4);
 		grid-template-columns: 1fr 1fr;
 		align-items: start;
+		margin-bottom: var(--space-4);
 	}
 
-	.text textarea {
-		width: 100%;
-		box-sizing: border-box;
-		font: inherit;
-	}
-
-	.text span {
-		display: block;
-		font-weight: 600;
+	.text :global(textarea) {
+		min-height: 14rem;
 	}
 
 	.toggle {
 		display: none;
 	}
 
-	.row {
+	.foot {
 		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-		margin-top: 1rem;
+		justify-content: flex-end;
+		margin-top: var(--space-4);
 	}
 
 	@media (max-width: 45rem) {
@@ -477,7 +487,7 @@
 		}
 
 		.toggle {
-			display: inline-block;
+			display: block;
 		}
 	}
 </style>

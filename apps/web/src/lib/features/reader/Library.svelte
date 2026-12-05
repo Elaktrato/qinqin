@@ -249,8 +249,8 @@
 
 {#if sharingId !== null}
 	{@const id = sharingId}
-	<Sheet bind:open={shareOpen} label={t('reader.share.title')} onclose={() => (sharingId = null)}>
-		<BookSharePanel bookId={id} onclose={() => ((shareOpen = false), (sharingId = null))} />
+	<Sheet bind:open={shareOpen} title={t('reader.share.title')} label={t('reader.share.title')} onclose={() => (sharingId = null)}>
+		<BookSharePanel bookId={id} />
 	</Sheet>
 {/if}
 

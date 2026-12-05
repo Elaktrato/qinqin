@@ -8,7 +8,10 @@
 	// `noteTone` 'muted' (default) or 'good' (#362). `body` replaces the plain text of every message with the
 	// caller's rendering (a sentence whose words can be looked up), inside the same bubble.
 	//
-	// API: <ChatThread messages label body? />
+	// `block` makes the body a block (a div, not a p): a message whose body holds paragraphs of its own (the talk
+	// partner's lookup paragraph, your sentence with its correction marks; #362 part 2).
+	//
+	// API: <ChatThread messages label body? block? />
 	//   messages  { id, who, text, mine, lang?, note?, noteTone? }[] — who is the shown name ("You", "Tutor")
 	//   label     the log's accessible name
 	//   body      Snippet<[message]>: the message's content (default: its text)
@@ -23,14 +26,23 @@
 		note?: string;
 		noteTone?: 'muted' | 'good';
 	};
-	let { messages, label, body }: { messages: Message[]; label: string; body?: Snippet<[Message]> } = $props();
+	let {
+		messages,
+		label,
+		body,
+		block = false
+	}: { messages: Message[]; label: string; body?: Snippet<[Message]>; block?: boolean } = $props();
 </script>
 
 <ol class="chat-thread" role="log" aria-label={label} aria-live="polite">
 	{#each messages as m (m.id)}
 		<li class="message" class:mine={m.mine}>
 			<span class="who">{m.who}</span>
-			<p class="text" lang={m.lang}>{#if body}{@render body(m)}{:else}{m.text}{/if}</p>
+			{#if block}
+				<div class="text" lang={m.lang}>{#if body}{@render body(m)}{:else}{m.text}{/if}</div>
+			{:else}
+				<p class="text" lang={m.lang}>{#if body}{@render body(m)}{:else}{m.text}{/if}</p>
+			{/if}
 			{#if m.note}<span class="note {m.noteTone ?? 'muted'}">{m.note}</span>{/if}
 		</li>
 	{/each}

@@ -1,9 +1,11 @@
 <script lang="ts">
 	// A ChatThread with a rich body (a message whose words are buttons) and a note (#362).
 	import ChatThread from '../ChatThread.svelte';
+	let { block = false }: { block?: boolean } = $props();
 </script>
 
 <ChatThread
+	{block}
 	label="Talk"
 	messages={[
 		{ id: 1, who: 'Partner', mine: false, text: '你好！', lang: 'zh-Hans' },

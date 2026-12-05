@@ -1301,3 +1301,11 @@ the screens described. **Agent reviews only; no person has reviewed these string
 - R1 only, taken: `stats.map.showAll` / `showFewer` with „anzeigen“; `stats.map.sheet.label` „Zeichenübersicht“.
 - R2 only, taken: „Auf Kurs“ for `stats.forecast.plan.onTrack` and `onTrackJust` („Im Plan“ collides with Lernplan).
 - `stats.map.head` „{set} · {down} von {total} sicher“: both OK („sicher“ covers Gefestigt and Gemeistert).
+## Read and Journal, part 2, and the browser add-on (2026-12-05, #362 part 2)
+Seventeen keys (the photo's Read with `journal.photo.engineAi`/`engineOffline`; journal settings
+`journal.settings.corrections`/`aiRow`; the talk's length `journal.talk.count`; the add-on's first run and its four
+problems `reader.addon.options.setup.*`, `reader.addon.options.trouble.*`; the panel's `reader.addon.popup.open` and
+`signedIn`; read aloud `reader.aloud.position`; the reader's `reader.display.knownScore` and `reader.words.list`), read
+by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with each key's context. **Agent
+reviews only; no person has reviewed these strings.** Both approved every key. Applied: `reader.display.knownScore`
+„Bekannt ab Gedächtniswert“ (both: the app's own noun for the memory score, as in `reader.display.hideReadings`).

@@ -528,7 +528,8 @@ test('the journal photo import with the vertical Japanese choice fits a 360 px p
 	await open(page, '/journal/photo');
 	const photo = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../../../server/internal/journal/testdata/vertical-ja.jpg'));
 	await page.getByLabel(msg('journal.photo.choose')).setInputFiles({ name: 'page.jpg', mimeType: 'image/jpeg', buffer: photo });
-	await expect(page.getByRole('checkbox', { name: msg('journal.photo.vertical') })).toBeVisible();
+	await page.getByRole('radio', { name: msg('journal.photo.engineOffline') }).click();
+	await expect(page.getByRole('switch', { name: msg('journal.photo.vertical') })).toBeVisible();
 	await expectNoSidewaysScroll(page, '/journal/photo (vertical Japanese choice)');
 	// Leave nothing behind for the next test: discard the uploaded draft.
 	page.once('dialog', (d) => void d.accept());

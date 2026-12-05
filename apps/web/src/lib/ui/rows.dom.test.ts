@@ -129,6 +129,19 @@ describe('CheckGrid', () => {
 	});
 });
 
+describe('CheckGrid options with a language and a sub line (#362 part 2)', () => {
+	it('the label carries its lang; the sub line is part of the checkbox name', () => {
+		render(CheckGrid, {
+			label: 'New words',
+			columns: 1,
+			options: [{ value: '1', label: '萧索', lang: 'zh-Hans', sub: 'xiāosuǒ · ×3 · New' }]
+		});
+		const box = screen.getByRole('checkbox', { name: /萧索/ });
+		expect(box.closest('label')!.querySelector('.label')!.getAttribute('lang')).toBe('zh-Hans');
+		expect(screen.getByRole('checkbox', { name: '萧索 xiāosuǒ · ×3 · New' })).toBeTruthy();
+	});
+});
+
 describe('InlineChoice', () => {
 	const options = [
 		{ value: 'mixed', label: 'Mixed' },

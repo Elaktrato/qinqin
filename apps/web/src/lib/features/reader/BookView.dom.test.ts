@@ -164,7 +164,7 @@ describe('BookView Words tab', () => {
 		// 你好 is known (score 90), 世界 is new: 1 of 2 tokens.
 		await screen.findByText('You know 50% of the words in this chapter');
 		expect(segmentWithReadings).toHaveBeenCalledTimes(1);
-		expect(screen.getByRole('checkbox', { name: '世界' })).toBeTruthy();
+		expect(screen.getByRole('checkbox', { name: /^世界 / })).toBeTruthy();
 		// The panel alone draws no word states in the text (its own list shows sample marks).
 		expect(document.querySelector('.chapter-text .w-new')).toBeNull();
 	});
@@ -175,7 +175,7 @@ describe('BookView Words tab across books', () => {
 		setReader({ readings: 'never', highlightWords: false });
 		const r = render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
 		await fireEvent.click(await screen.findByRole('tab', { name: /Words/ }));
-		const box = (await screen.findByRole('checkbox', { name: '世界' })) as HTMLInputElement;
+		const box = (await screen.findByRole('checkbox', { name: /^世界 / })) as HTMLInputElement;
 		await fireEvent.click(box);
 		expect(screen.getByRole('button', { name: 'Add selected (1)' })).toBeTruthy();
 		vi.mocked(getBook).mockResolvedValue({
@@ -183,7 +183,7 @@ describe('BookView Words tab across books', () => {
 			attribution: '', licenseNote: '', chapterCount: 1, position: '', createdAt: ''
 		});
 		await r.rerender({ id: 2, chapter: 0 });
-		const again = (await screen.findByRole('checkbox', { name: '世界' })) as HTMLInputElement;
+		const again = (await screen.findByRole('checkbox', { name: /^世界 / })) as HTMLInputElement;
 		await waitFor(() => expect(getBook).toHaveBeenLastCalledWith(2));
 		await tick();
 		expect(again.checked).toBe(false);
@@ -198,10 +198,10 @@ describe('BookView Words tab across books', () => {
 		});
 		const r = render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
 		await fireEvent.click(await screen.findByRole('tab', { name: /Words/ }));
-		await fireEvent.click(await screen.findByRole('checkbox', { name: '世界' }));
+		await fireEvent.click(await screen.findByRole('checkbox', { name: /^世界 / }));
 		await r.rerender({ id: 1, chapter: 1 });
 		await waitFor(() => expect(getChapter).toHaveBeenLastCalledWith(1, 1));
-		const again = (await screen.findByRole('checkbox', { name: '世界' })) as HTMLInputElement;
+		const again = (await screen.findByRole('checkbox', { name: /^世界 / })) as HTMLInputElement;
 		await tick();
 		expect(again.checked).toBe(false);
 	});
@@ -314,11 +314,11 @@ describe('BookView rail (#102)', () => {
 		render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
 		await screen.findByText('你好世界');
 		expect(screen.queryByRole('radio', { name: /^Never/ })).toBeNull();
-		expect(screen.queryByRole('combobox', { name: 'Script' })).toBeNull();
+		expect(screen.queryByRole('radiogroup', { name: 'Script' })).toBeNull();
 		await fireEvent.click(screen.getByRole('tab', { name: 'Display' }));
 		const panel = screen.getByRole('tabpanel');
 		expect(within(panel).getByRole('radio', { name: /^Never/ })).toBeTruthy();
-		expect(within(panel).getByRole('combobox', { name: 'Script' })).toBeTruthy();
+		expect(within(panel).getByRole('radiogroup', { name: 'Script' })).toBeTruthy();
 	});
 
 	it('chapter navigation: Contents panel links and prev/next icon buttons at the chapter end', async () => {

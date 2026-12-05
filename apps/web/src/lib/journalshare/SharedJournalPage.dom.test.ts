@@ -31,6 +31,7 @@ describe('SharedJournalPage', () => {
 		const withMe = screen.getByRole('list', { name: 'Shared with you' });
 		expect(withMe.querySelector('a')?.getAttribute('href')).toBe('/shared-journal/14');
 		expect(withMe.textContent).toContain('2 comments');
+		await fireEvent.click(screen.getByRole('tab', { name: 'You share' }));
 		expect(screen.getByRole('list', { name: 'You share' }).textContent).toContain('Mein Wochenende');
 		await fireEvent.click(screen.getByRole('button', { name: 'Mark all as seen' }));
 		await waitFor(() => expect(api.seeShareNotices).toHaveBeenCalledWith());

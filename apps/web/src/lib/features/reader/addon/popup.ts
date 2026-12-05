@@ -56,6 +56,16 @@ export function searchUrl(server: string, query: string): string | null {
 	return `${server}/search?q=${encodeURIComponent(q)}`;
 }
 
+/** serverHost: the stored server's host for the panel's head line ("qinqin.example.org"); '' without a server. */
+export function serverHost(server: string): string {
+	if (server === '') return '';
+	try {
+		return new URL(server).host;
+	} catch {
+		return '';
+	}
+}
+
 /** withWorkspace: the stored settings with another workspace, everything else kept as it is read. */
 export function withWorkspace(raw: unknown, workspaceId: number): AddonSettings {
 	return { ...readSettings(raw), workspaceId };

@@ -40,7 +40,7 @@ test('share a text with the group; a member reads their own copy', async ({ page
 	await page.getByRole('menuitem', { name: msg('reader.share.button') }).click();
 	await expect(page.getByText(msg('reader.share.copyright'))).toBeVisible();
 	await page.getByRole('checkbox', { name: `Book club ${tag}` }).check();
-	await expect(page.getByRole('checkbox', { name: msg('reader.share.highlights', { group: `Book club ${tag}` }) })).not.toBeChecked();
+	await expect(page.getByRole('switch', { name: msg('reader.share.highlights', { group: `Book club ${tag}` }) })).toHaveAttribute('aria-checked', 'false');
 	await page.getByRole('button', { name: msg('reader.share.save') }).click();
 	await expect(page.getByText(msg('reader.share.saved'))).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the share panel');

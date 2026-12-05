@@ -3,7 +3,7 @@
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { formatPercent } from '#lib/i18n/format.ts';
-	import { Button, Select, Stat } from '#lib/ui/index.ts';
+	import { Button, CheckGrid, InlineChoice, SectionHeading, Select, Stat } from '#lib/ui/index.ts';
 	import type { Deck } from '#lib/studycore/types.ts';
 	import type { Coverage, UnknownItem } from './coverage';
 	import { allNew, type AddWordsResult } from './wordActions';
@@ -109,10 +109,13 @@
 		if (book === null && scope === 'book') scope = 'chapter';
 	});
 
-	function toggle(entryId: number, on: boolean): void {
+	/** The check grid's values for the shown words: the selection keeps what is checked further down the list. */
+	function pickShown(values: string[]): void {
 		const next = new Set(selected);
-		if (on) next.add(entryId);
-		else next.delete(entryId);
+		for (const w of page.shown) {
+			if (values.includes(String(w.entryId))) next.add(w.entryId);
+			else next.delete(w.entryId);
+		}
 		selected = next;
 	}
 
@@ -180,11 +183,11 @@
 {:else if cards === 'error'}
 	<p class="error">
 		{t('reader.words.cardsFailed')}
-		<button type="button" onclick={oncardsretry}>{t('reader.words.tryAgain')}</button>
+		<Button variant="plain" onclick={oncardsretry}>{t('reader.words.tryAgain')}</Button>
 	</p>
 {:else}
 	<section aria-labelledby="{id}-chapter">
-		<h3 id="{id}-chapter">{t('reader.words.thisChapter')}</h3>
+		<SectionHeading id="{id}-chapter" text={t('reader.words.thisChapter')} level={3} />
 		{#if chapter !== null}
 			{@render figure(chapter.coverage, 'chapter')}
 			<p class="hint">{figuresText(chapter.coverage)}</p>
@@ -192,7 +195,7 @@
 		{:else if failed > 0}
 			<p class="error">
 				{t('reader.words.partsFailed')}
-				<button type="button" onclick={onretry}>{t('reader.words.tryAgain')}</button>
+				<Button variant="plain" onclick={onretry}>{t('reader.words.tryAgain')}</Button>
 			</p>
 		{:else}
 			<p class="hint" role="status">{countingText(progress.done, progress.total)}</p>
@@ -200,57 +203,62 @@
 	</section>
 
 	<section aria-labelledby="{id}-book">
-		<h3 id="{id}-book">{t('reader.words.book')}</h3>
+		<SectionHeading id="{id}-book" text={t('reader.words.book')} level={3} />
 		{#if bookProgress !== null}
 			<p class="hint" role="status">{bookProgressText(bookProgress.done, bookProgress.total)}</p>
-			<button type="button" onclick={oncancelbook}>{t('common.action.cancel')}</button>
+			<Button variant="plain" onclick={oncancelbook}>{t('common.action.cancel')}</Button>
 		{:else if book !== null}
 			{@render figure(book.coverage, 'book')}
 			<p class="hint">{figuresText(book.coverage)}</p>
 		{:else}
 			{#if bookFailed > 0}<p class="error">{t('reader.words.chaptersFailed', { count: bookFailed })}</p>{/if}
-			<button type="button" onclick={oncountbook}>{t('reader.words.countBook')}</button>
+			<Button variant="plain" onclick={oncountbook}>{t('reader.words.countBook')}</Button>
 		{/if}
 	</section>
 
 	{#if book !== null}
-		<fieldset class="scope">
-			<legend>{t('reader.words.wordsOf')}</legend>
-			<label><input type="radio" name="{id}-scope" value="chapter" bind:group={scope} /> {t('reader.words.thisChapter')}</label>
-			<label><input type="radio" name="{id}-scope" value="book" bind:group={scope} /> {t('reader.words.wholeBook')}</label>
-		</fieldset>
+		<InlineChoice
+			label={t('reader.words.wordsOf')}
+			bind:value={() => scope, (v) => (scope = v === 'book' ? 'book' : 'chapter')}
+			options={[
+				{ value: 'chapter', label: t('reader.words.thisChapter') },
+				{ value: 'book', label: t('reader.words.wholeBook') }
+			]}
+		/>
 	{/if}
 
 	{#if list.length > 0}
-		<ul class="words">
-			{#each page.shown as w (w.entryId)}
-				<li>
-					<label
-						><input
-							type="checkbox"
-							checked={selected.has(w.entryId)}
-							onchange={(e) => toggle(w.entryId, e.currentTarget.checked)}
-						/><span lang={lang} class={w.state === 'new' ? 'w-new w-end' : 'w-learning w-end'}>{w.lemma}</span></label
-					>
-					{#if roman.text(w.reading, lang)}<span class="reading" {lang}>{w.reading}</span>{/if}
-					<span class="count">×{w.count}</span>
-					<span class="state">{w.state === 'new' ? t('reader.words.stateNew') : t('reader.words.stateLearning')}</span>
-				</li>
-			{/each}
-		</ul>
+		<!-- #362 part 2 (ReaderWords board): the words as a one-column check grid (the word in the book's language,
+		     its reading, count and state on the sub line), the deck, "Add selected" as the panel's one primary,
+		     "Add all" and "I know these" as quiet text. -->
+		<div class="words">
+			<CheckGrid
+				label={t('reader.words.list')}
+				columns={1}
+				bind:values={() => page.shown.filter((w) => selected.has(w.entryId)).map((w) => String(w.entryId)), (v) => pickShown(v)}
+				options={page.shown.map((w) => ({
+					value: String(w.entryId),
+					label: w.lemma,
+					lang,
+					sub: [roman.text(w.reading, lang) ? w.reading : '', `×${w.count}`, w.state === 'new' ? t('reader.words.stateNew') : t('reader.words.stateLearning')]
+						.filter((x) => x !== '')
+						.join(' · ')
+				}))}
+			/>
+		</div>
 		{#if page.more}<Button variant="plain" onclick={() => (pages += 1)}>{t('reader.words.showMore', { count: PAGE_SIZE })}</Button>{/if}
 
 		<div class="actions">
-			<div class="deck-pick">
-				<Select
-					label={t('reader.words.deck')}
-					bind:value={deckId}
-					options={options.map((d) => ({ value: d.id, label: d.name }))}
-				/>
+			<Select
+				label={t('reader.words.deck')}
+				bind:value={deckId}
+				options={options.map((d) => ({ value: d.id, label: d.name }))}
+			/>
+			<Button variant="primary" wide disabled={busy || chosen.length === 0} onclick={() => add(chosen)}>{labels.addSelected}</Button>
+			<div class="quiet">
+				<Button variant="plain" disabled={busy || newIds.length === 0} onclick={() => add(newIds)}>{labels.addAll}</Button>
+				<Button variant="plain" disabled={busy || chosen.length === 0} onclick={mark}>{labels.know}</Button>
 			</div>
-			<Button disabled={busy || chosen.length === 0} onclick={() => add(chosen)}>{labels.addSelected}</Button>
-			<Button disabled={busy || newIds.length === 0} onclick={() => add(newIds)}>{labels.addAll}</Button>
-			<Button disabled={busy || chosen.length === 0} onclick={mark}>{labels.know}</Button>
 		</div>
 	{:else if current !== null}
 		<p class="hint">{t('reader.words.noneUnknown')}</p>
@@ -268,12 +276,6 @@
 		font-size: var(--font-size-s);
 		font-weight: var(--weight-strong);
 		margin: 0 0 var(--space-3);
-	}
-	h3 {
-		font-size: var(--font-size-xs);
-		font-weight: var(--weight-strong);
-		color: var(--readable-muted);
-		margin: var(--space-4) 0 var(--space-1);
 	}
 	section :global(.stat .value) {
 		font-size: var(--font-size-xl);
@@ -305,54 +307,18 @@
 		padding-inline-start: var(--space-2);
 		border-inline-start: 3px solid var(--bad);
 	}
-	.scope {
-		border: 0;
-		padding: 0;
-		margin: var(--space-3) 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-4);
-	}
 	.words {
-		list-style: none;
-		margin: var(--space-3) 0;
-		padding: 0;
-	}
-	.words li {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-1) var(--space-2);
-		min-height: 2rem;
-		padding: var(--space-1) 0;
-	}
-	.words li + li {
-		border-top: 1px solid var(--hair);
-	}
-	.words label {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
-		font-family: var(--font-hanzi);
-		font-size: var(--font-size-m);
-	}
-	.reading,
-	.count,
-	.state {
-		font-size: var(--font-size-xs);
-		color: var(--readable-muted);
-	}
-	.count {
-		margin-inline-start: auto;
-		font-variant-numeric: tabular-nums;
+		margin: var(--space-3) 0 var(--space-1);
 	}
 	.actions {
+		display: grid;
+		gap: var(--space-2);
+		margin-top: var(--space-3);
+	}
+	.quiet {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-2);
-	}
-	.deck-pick {
-		min-width: 10rem;
+		justify-content: space-between;
+		gap: var(--space-1);
 	}
 </style>

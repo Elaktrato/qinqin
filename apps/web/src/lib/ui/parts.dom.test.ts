@@ -135,6 +135,22 @@ describe('ChatThread with notes and rich bodies (#362)', () => {
 	});
 });
 
+describe('ChatThread with a block body (#362 part 2)', () => {
+	it('block: the message body is a div that may hold paragraphs; the bubble look stays', () => {
+		const { container } = render(ChatThreadHarness, { block: true });
+		const items = container.querySelectorAll('li');
+		const body = items[1].querySelector('.text')!;
+		expect(body.tagName).toBe('DIV');
+		expect(body.getAttribute('lang')).toBe('zh-Hans');
+		expect(items[1].className).toContain('mine');
+		expect(items[0].querySelector('.text')!.tagName).toBe('DIV');
+	});
+	it('without block the body stays a paragraph', () => {
+		const { container } = render(ChatThreadHarness);
+		expect(container.querySelector('li .text')!.tagName).toBe('P');
+	});
+});
+
 describe('ProgressLine', () => {
 	it('a progressbar with its value in words; segments and dots mark the current step', () => {
 		render(ProgressLine, { label: 'Session progress', value: 7, max: 20, text: '7/20', showText: true });

@@ -1288,3 +1288,16 @@ with the screens described. **Agent reviews only; no person has reviewed these s
   `stats.map.showFewer` 「折りたたむ」.
 - R2 only, taken: `stats.forecast.offTitle` 「単語カードはオフです」.
 - Not applied: R2's suggestion to replace the " · " separator with ・ (it is a visual separator here, as elsewhere).
+## Read and Journal, part 2, and the browser add-on (2026-12-05, #362 part 2)
+Seventeen keys (the photo's Read with `journal.photo.engineAi`/`engineOffline`; journal settings
+`journal.settings.corrections`/`aiRow`; the talk's length `journal.talk.count`; the add-on's first run and its four
+problems `reader.addon.options.setup.*`, `reader.addon.options.trouble.*`; the panel's `reader.addon.popup.open` and
+`signedIn`; read aloud `reader.aloud.position`; the reader's `reader.display.knownScore` and `reader.words.list`), read
+by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with each key's context. **Agent
+reviews only; no person has reviewed these strings.** Applied:
+- Both: `journal.settings.aiRow` 「AIプロバイダーとAPIキー」 (キー alone is vague); `reader.addon.options.trouble.unreachable`
+  「アドレスが正しいか、サーバーが稼働しているか」 (two parallel clauses); `reader.addon.options.trouble.workspace`
+  「ワークスペースの制限がないトークン」 (names the limit); `reader.addon.options.trouble.token` with 「取り消された」 for
+  revoked (R1) and 「使えません」 (R2, as in the workspace line).
+- R2 only, taken: `reader.addon.options.setup.title` 「サーバーに接続」 (a heading without する);
+  `reader.addon.options.trouble.insecure` 「https:// で始めてください（http:// は自分のネットワーク内のサーバーのみ可）」.

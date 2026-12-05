@@ -352,6 +352,16 @@
     "stats.map.variantsTitle",
     "stats.map.loadFailed",
     "stats.map.retry",
-    "stats.forecast.note"
+    "stats.forecast.note",
+    "journal.talk.keep",
+    "journal.settings.back",
+    "journal.settings.aiLink",
+    "reader.display.threshold",
+    "reader.share.close",
+    "reader.addon.popup.on",
+    "reader.addon.popup.off",
+    "reader.addon.popup.search",
+    "reader.addon.popup.search.submit",
+    "reader.addon.popup.search.hint"
   ]
 }
