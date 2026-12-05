@@ -69,32 +69,23 @@ describe('StudyFace (#101)', () => {
 		expect(count.getAttribute('aria-atomic')).toBe('true');
 	});
 
-	it('the header shows the kind in the accent, then one outline tag per status, deck and level (#286)', () => {
+	it('the header shows the kind as the accent tag, then level, deck and the status tags (v0.11.0 Session board)', () => {
 		const chips = createRawSnippet(() => ({ render: () => '<span data-tag="neutral">Again, look 2 of 3</span>' }));
 		render(CardHarness, { card: PrimaryCard, kindLabel: 'Build the sentence', deck: 'General', level: 'HSK 1', chips });
 		const head = document.querySelector('.face-head')!;
 		expect(head.querySelector('.kind')?.textContent).toBe('Build the sentence');
 		const tags = [...head.querySelectorAll('[data-tag]')].map((el) => [el.textContent, el.getAttribute('data-tag')]);
-		expect(tags).toEqual([
-			['Again, look 2 of 3', 'neutral'],
-			['General', 'neutral'],
-			['HSK 1', 'accent']
-		]);
-		// Deck and level sit together at the end of the line; the line wraps on a narrow screen.
-		expect(head.querySelector('.where')?.textContent?.replace(/\s+/g, ' ').trim()).toBe('General HSK 1');
-		expect(headerSource).toMatch(/\.where\s*\{[^}]*margin-inline-start:\s*auto/);
+		expect(tags.map(([text]) => text)).toEqual(['Build the sentence', 'HSK 1', 'General', 'Again, look 2 of 3']);
+		expect(tags[0]?.[1]).toBe('accent');
 		expect(headerSource).toMatch(/\.face-head\s*\{[^}]*flex-wrap:\s*wrap/);
-		expect(headerSource).toMatch(/\.kind\s*\{[^}]*color:\s*var\(--reading-accent\)/);
 	});
 
-	it('a card without deck or level shows no tags but its status (#286)', () => {
+	it('a card without deck or level shows only its kind (and its status)', () => {
 		render(CardHarness, { card: PrimaryCard, kindLabel: 'Recognise' });
-		const head = document.querySelector('.face-head')!;
-		expect(head.querySelectorAll('[data-tag]')).toHaveLength(0);
-		expect(head.querySelector('.where')).toBeNull();
+		expect([...document.querySelectorAll('.face-head [data-tag]')].map((el) => el.textContent)).toEqual(['Recognise']);
 		cleanup();
 		render(CardHarness, { card: PrimaryCard, kindLabel: 'Recognise', level: 'JLPT kanji N5' });
-		expect([...document.querySelectorAll('.face-head [data-tag]')].map((el) => el.textContent)).toEqual(['JLPT kanji N5']);
+		expect([...document.querySelectorAll('.face-head [data-tag]')].map((el) => el.textContent)).toEqual(['Recognise', 'JLPT kanji N5']);
 	});
 
 	it('a registered primary renders one primary Button in the dock and runs on click', async () => {
@@ -150,13 +141,13 @@ describe('StudyFace (#101)', () => {
 		});
 	});
 
-	it('source: no literal colours, the line uses --motion-medium, forced colours handled', () => {
+	it('source: no literal colours, the line is the library ProgressLine', () => {
 		for (const src of [faceSource, topSource, headerSource, dockSource, promptSource, workSource, answerSource]) {
 			expect(src.slice(src.indexOf('<style'))).not.toMatch(LITERAL);
 			expect(src).not.toMatch(/text-transform|opacity/);
 		}
-		expect(topSource).toMatch(/transition:\s*width var\(--motion-medium\)/);
-		expect(topSource).toMatch(/@media \(forced-colors: active\)/);
+		// The line is lib/ui ProgressLine (its own motion and forced colours).
+		expect(topSource).toMatch(/ProgressLine/);
 		expect(dockSource).toMatch(/position:\s*sticky/);
 		expect(answerSource).toMatch(/var\(--hair\)/);
 	});

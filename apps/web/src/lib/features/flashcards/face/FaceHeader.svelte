@@ -1,11 +1,12 @@
 <script lang="ts">
-	// The kind label (#101): the task in the accent, then the tags (#286) — the
-	// status (tier, re-show, new: `Tag`s from the session's `chips`), and the
-	// deck and the level together at the end of the line. Kinds are not
-	// colour-coded; the level is the one accent tag. The label is the face's
-	// heading: focus moves to it when a new card shows.
+	// The face's tags (#101; v0.11.0 Session board): the task as the accent outline tag — the face's heading, focus
+	// moves to it when a new card shows — then the level and the deck (lib/ui TagList: level first, at most three,
+	// "+n") and the session's status tags (tier, re-show, new: `Tag`s from the session's `chips`). Kinds are not
+	// colour-coded.
 	import type { Snippet } from 'svelte';
 	import Tag from '$lib/ui/Tag.svelte';
+	import TagList from '$lib/ui/TagList.svelte';
+	import type { TagItem } from '$lib/ui/tags';
 
 	let {
 		kindLabel,
@@ -22,17 +23,17 @@
 		chips?: Snippet;
 		heading?: HTMLElement;
 	} = $props();
+
+	const tags = $derived<TagItem[]>([
+		...(level ? [{ kind: 'level' as const, label: level }] : []),
+		...(deck ? [{ kind: 'own' as const, label: deck }] : [])
+	]);
 </script>
 
 <header class="face-head">
-	<h1 class="kind" tabindex="-1" aria-label={headingLabel} bind:this={heading}>{kindLabel}</h1>
+	<h1 class="kind" tabindex="-1" aria-label={headingLabel} bind:this={heading}><Tag tone="accent">{kindLabel}</Tag></h1>
+	<TagList {tags} />
 	{#if chips}{@render chips()}{/if}
-	{#if deck || level}
-		<span class="where">
-			{#if deck}<Tag>{deck}</Tag>{/if}
-			{#if level}<Tag tone="accent">{level}</Tag>{/if}
-		</span>
-	{/if}
 </header>
 
 <style>
@@ -40,28 +41,20 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--space-1) var(--space-2);
-		font-size: var(--font-size-label);
+		gap: calc(var(--space-1) * 1.5);
 	}
 	.kind {
+		display: inline-flex;
 		margin: 0;
-		font-size: var(--font-size-label);
-		font-weight: var(--weight-medium);
+		font-size: inherit;
 		line-height: var(--line-body);
-		color: var(--reading-accent);
 	}
 	.kind:focus {
 		outline: var(--focus-ring);
 		outline-offset: var(--focus-ring-offset);
+		border-radius: 999px;
 	}
 	.kind:focus:not(:focus-visible) {
 		outline: none;
-	}
-	.where {
-		display: inline-flex;
-		flex-wrap: wrap;
-		gap: var(--space-1);
-		min-width: 0;
-		margin-inline-start: auto;
 	}
 </style>
