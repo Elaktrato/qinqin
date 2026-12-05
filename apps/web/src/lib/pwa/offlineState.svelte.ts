@@ -129,6 +129,9 @@ export function offlineNote(state: OfflineState, nowMs: number): OfflineNote | n
 		return { title: t('pwa.offline.title'), text, icon: 'offline' };
 	}
 	if (state.servedFromCacheAt !== null) {
+		// Unsent reviews are said first: the learner must know their answers are kept (the session end, #359, loads
+		// data from the saved copy and so lands here rather than in "offline").
+		if (state.queued > 0) return { title: t('pwa.offline.unreachableTitle'), text: t('pwa.offline.queued', { count: state.queued }), icon: 'offline' };
 		const time = savedTime(state.servedFromCacheAt);
 		const text = time === null ? t('pwa.offline.unreachable') : t('pwa.offline.unreachableSince', { time });
 		return { title: t('pwa.offline.unreachableTitle'), text, icon: 'offline' };

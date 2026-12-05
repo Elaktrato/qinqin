@@ -31,6 +31,17 @@ describe('offlineNote (the offline note in the frame, #356)', () => {
 		});
 	});
 
+	it('unsent reviews win over the saved-copy time: the learner must know they are kept', () => {
+		// The session end (#359) loads data; from the saved copy it turns "offline" into "can't reach the server",
+		// and the queue must stay said (found on the Android emulator, WebView 113).
+		const at = new Date(2026, 10, 16, 14, 2, 0).toISOString();
+		expect(offlineNote({ ...base, servedFromCacheAt: at, queued: 4 }, 0)).toEqual({
+			title: 'Can’t reach the server',
+			text: '4 reviews are saved on this device and will be sent when you’re back online.',
+			icon: 'offline'
+		});
+	});
+
 	it('a saved-copy time that cannot be read still gives a sentence', () => {
 		expect(offlineNote({ ...base, servedFromCacheAt: 'garbage' }, 0)?.text).toBe('Showing saved data.');
 	});
