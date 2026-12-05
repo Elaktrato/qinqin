@@ -223,7 +223,7 @@
 	}
 	.trouble {
 		margin: 0;
-		padding-inline-start: 1.2rem;
+		padding-inline-start: var(--space-5);
 		font-size: var(--font-size-s);
 	}
 	.trouble li + li {

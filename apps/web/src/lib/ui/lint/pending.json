@@ -7,7 +7,6 @@
 	],
 	"border": [
 		"lib/features/journal/EntryEditor.svelte",
-		"lib/features/journal/PhotoImport.svelte",
 		"lib/features/reader/BookView.svelte",
 		"lib/features/reader/PopupFrameView.svelte",
 		"lib/features/reader/ReaderRail.svelte",

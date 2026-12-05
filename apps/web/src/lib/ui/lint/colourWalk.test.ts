@@ -41,7 +41,7 @@ const PENDING_LENGTH: Record<Rule, number> = {
 	opacity: 0,
 	weight: 0,
 	caps: 1,
-	border: 7,
+	border: 6,
 	shadow: 1,
 	control: 0
 };
