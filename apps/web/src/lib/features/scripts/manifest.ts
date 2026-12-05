@@ -18,7 +18,7 @@ export const scriptsDef: FeatureDef = {
 			size: 'normal',
 			// Only where the language profile has a writing system to teach.
 			appliesTo: (language: string) => writingSystemsOf(language).length > 0,
-			surfaces: ['stats', 'home'],
+			surfaces: ['home'],
 			component: ScriptsWidget
 		}
 	],

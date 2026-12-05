@@ -1,6 +1,6 @@
-// Stats as a core feature (#295, lib/features): its widgets, on Stats and Home only while Stats is on. The pages
-// are the routes /stats, /stats/week and /stats/characters, which FeatureGate guards in routes/stats/+layout.svelte.
-// The components stay in lib/widgets.
+// Stats as a core feature (#295, lib/features): its widgets, on Home only while Stats is on. The pages are Progress
+// (#363: /stats, /stats/characters, /stats/forecast and /stats/week), which FeatureGate guards in
+// routes/stats/+layout.svelte; Progress draws its own views, not widgets. The components stay in lib/widgets.
 import type { FeatureDef } from '#lib/features/index.ts';
 import { t } from '#lib/i18n/index.ts';
 import { hasCharacterMap } from '#lib/languages/profiles.ts';
@@ -9,7 +9,6 @@ import ActivityHome from '#lib/widgets/ActivityHome.svelte';
 import CharacterMapSummary from '#lib/widgets/CharacterMapSummary.svelte';
 import ReviewsPerDayWidget from '#lib/widgets/ReviewsPerDayWidget.svelte';
 import ReviewForecastWidget from '#lib/widgets/ReviewForecastWidget.svelte';
-import ReviewForecastHome from '#lib/widgets/ReviewForecastHome.svelte';
 import SummaryWidget from '#lib/widgets/SummaryWidget.svelte';
 
 export const statsDef: FeatureDef = {
@@ -24,9 +23,9 @@ export const statsDef: FeatureDef = {
 			},
 			owner: 'stats',
 			size: 'wide',
-			surfaces: ['stats', 'home'],
+			surfaces: ['home'],
 			component: ActivityHeatmap,
-			// Home shows the layout chosen in Settings → Home; Stats the garden grid.
+			// Home shows the layout chosen in Settings → Home.
 			homeComponent: ActivityHome
 		},
 		{
@@ -40,7 +39,7 @@ export const statsDef: FeatureDef = {
 			owner: 'stats',
 			size: 'normal',
 			appliesTo: hasCharacterMap,
-			surfaces: ['stats', 'home'],
+			surfaces: ['home'],
 			component: CharacterMapSummary
 		},
 		{
@@ -53,7 +52,7 @@ export const statsDef: FeatureDef = {
 			},
 			owner: 'stats',
 			size: 'wide',
-			surfaces: ['stats', 'home'],
+			surfaces: ['home'],
 			component: SummaryWidget
 		},
 		{
@@ -66,7 +65,7 @@ export const statsDef: FeatureDef = {
 			},
 			owner: 'stats',
 			size: 'wide',
-			surfaces: ['stats', 'home'],
+			surfaces: ['home'],
 			component: ReviewsPerDayWidget
 		},
 		{
@@ -81,10 +80,9 @@ export const statsDef: FeatureDef = {
 			owner: 'stats',
 			requires: ['flashcards'],
 			size: 'wide',
-			surfaces: ['stats', 'home'],
-			component: ReviewForecastWidget,
-			// Home: this week as a small strip.
-			homeComponent: ReviewForecastHome
+			surfaces: ['home'],
+			// Home: this week as a small strip; the full forecast is Progress → Forecast.
+			component: ReviewForecastWidget
 		}
 	]
 };

@@ -17,7 +17,7 @@ export const flashcardsDef: FeatureDef = {
 			},
 			owner: 'flashcards',
 			size: 'normal',
-			surfaces: ['stats', 'home'],
+			surfaces: ['home'],
 			component: FlashcardsWidget
 		},
 		{
@@ -32,7 +32,7 @@ export const flashcardsDef: FeatureDef = {
 			// A Stats widget too: it hides with Stats switched off (#295).
 			requires: ['stats'],
 			size: 'normal',
-			surfaces: ['stats', 'home'],
+			surfaces: ['home'],
 			component: WordStatesWidget,
 			homeComponent: WordStatesHome
 		}

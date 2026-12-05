@@ -36,7 +36,7 @@ describe('Stats switched off (#295)', () => {
 		mount('/stats/week', 'zh', false);
 		expect(screen.getByRole('heading', { level: 1, name: 'Stats are switched off' })).toBeTruthy();
 		expect(screen.getByRole('link', { name: 'Settings → Features' }).getAttribute('href')).toBe('/settings?tab=features');
-		expect(screen.queryByRole('navigation', { name: 'Stats views' })).toBeNull();
+		expect(screen.queryByRole('navigation', { name: 'Progress views' })).toBeNull();
 		expect(screen.queryByText('the view')).toBeNull();
 	});
 
@@ -49,51 +49,65 @@ describe('Stats switched off (#295)', () => {
 	});
 });
 
-describe('Stats layout tabs', () => {
-	it('the stats tabs are a nav of links named by stats.tabsLabel, the current one aria-current="page"', () => {
+describe('Progress layout (#363)', () => {
+	it('the views are a nav of links filling the width, the current one aria-current="page"', () => {
 		mount('/stats', 'zh');
 
-		const nav = screen.getByRole('navigation', { name: 'Stats views' });
+		const nav = screen.getByRole('navigation', { name: 'Progress views' });
 		const links = within(nav).getAllByRole('link');
-		expect(links.map((link) => link.textContent)).toEqual(['Overview', 'Week', 'Characters']);
-		expect(links.map((link) => link.getAttribute('href'))).toEqual([
-			'/stats',
-			'/stats/week',
-			'/stats/characters'
-		]);
+		expect(links.map((link) => link.textContent)).toEqual(['Overview', 'Characters', 'Forecast']);
+		expect(links.map((link) => link.getAttribute('href'))).toEqual(['/stats', '/stats/characters', '/stats/forecast']);
 		expect(links[0].getAttribute('aria-current')).toBe('page');
 		expect(links[1].getAttribute('aria-current')).toBeNull();
-		expect(links.every((link) => link.hasAttribute('data-sveltekit-keepfocus'))).toBe(true);
-		expect(links.every((link) => link.hasAttribute('data-sveltekit-noscroll'))).toBe(true);
 		// A link that navigates is not an ARIA tab.
 		expect(screen.queryByRole('tablist')).toBeNull();
 		expect(screen.queryByRole('tab')).toBeNull();
 	});
 
-	it('keeps the h1 and names the panel region after the current tab', () => {
+	it('has a hidden h1 for the place and names the panel region after the view', () => {
+		mount('/stats/characters', 'zh');
+
+		const h1 = screen.getByRole('heading', { level: 1, name: 'Progress' });
+		expect(h1.classList.contains('visually-hidden')).toBe(true);
+		expect(screen.getByRole('region', { name: 'Characters' })).toBeTruthy();
+		expect(screen.getByText('the view')).toBeTruthy();
+	});
+
+	it('your week has the back head to Progress instead of the tabs', () => {
 		mount('/stats/week', 'zh');
 
-		expect(screen.getByRole('heading', { level: 1, name: 'Stats' })).toBeTruthy();
-		expect(screen.getByRole('region', { name: 'Week' })).toBeTruthy();
-		expect(screen.getByText('the view')).toBeTruthy();
+		expect(screen.getByRole('heading', { level: 1, name: 'Your week' })).toBeTruthy();
+		expect(screen.getByRole('link', { name: 'Back to Progress' }).getAttribute('href')).toBe('/stats');
+		expect(screen.queryByRole('navigation', { name: 'Progress views' })).toBeNull();
+		expect(screen.getByRole('region', { name: 'Your week' })).toBeTruthy();
 	});
 
 	it('Characters is absent in a Spanish workspace and a direct visit keeps its region', () => {
 		mount('/stats/characters', 'es');
 
-		const nav = screen.getByRole('navigation', { name: 'Stats views' });
-		expect(within(nav).queryByRole('link', { name: 'Characters' })).toBeNull();
-		expect(within(nav).getAllByRole('link').map((link) => link.textContent)).toEqual(['Overview', 'Week']);
+		const nav = screen.getByRole('navigation', { name: 'Progress views' });
+		expect(within(nav).getAllByRole('link').map((link) => link.textContent)).toEqual(['Overview', 'Forecast']);
 		expect(within(nav).queryByRole('link', { current: 'page' })).toBeNull();
-		// The layout keeps a region named after the view the URL asked for; the
-		// Characters page's own not-Han note is tested in characters/page.dom.test.ts.
 		expect(screen.getByRole('region', { name: 'Characters' })).toBeTruthy();
-		expect(screen.getByText('the view')).toBeTruthy();
 	});
 
-	it('with no workspace only Overview is offered', () => {
+	it('Forecast leaves with flashcards off; with no workspace there are no tabs', () => {
+		setUrl('/stats');
+		ctx.session.features.set({
+			list: [
+				{ id: 'stats', enabled: true },
+				{ id: 'flashcards', enabled: false }
+			],
+			status: 'ready'
+		});
+		ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'zh', name: 'w1' } as never });
+		const first = render(Layout, { props: { children: view }, context: ctx.context });
+		const nav = screen.getByRole('navigation', { name: 'Progress views' });
+		expect(within(nav).getAllByRole('link').map((link) => link.textContent)).toEqual(['Overview', 'Characters']);
+		first.unmount();
+
 		mount('/stats', null);
-		const nav = screen.getByRole('navigation', { name: 'Stats views' });
-		expect(within(nav).getAllByRole('link').map((link) => link.textContent)).toEqual(['Overview']);
+		expect(screen.queryByRole('navigation', { name: 'Progress views' })).toBeNull();
+		expect(screen.getByRole('heading', { level: 1, name: 'Progress' })).toBeTruthy();
 	});
 });
