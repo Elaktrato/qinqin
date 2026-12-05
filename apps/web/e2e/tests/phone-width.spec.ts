@@ -352,10 +352,12 @@ test('a suspended word fits a 360 px phone: the entry page, the decks, the card 
 		await expectNoSidewaysScroll(page, '/flashcards/cards (export dialog)');
 		await page.keyboard.press('Escape');
 	});
-	await test.step('/study/session with Suspend and Back on a suspended card', async () => {
+	await test.step('/study/session with the card menu, Suspend and Back on a suspended card', async () => {
 		await page.goto('/study');
 		await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
-		await page.getByRole('button', { name: msg('study.session.suspendLabel') }).click();
+		await page.getByRole('button', { name: msg('study.menu.open') }).click();
+		await expectNoSidewaysScroll(page, '/study/session (the card menu)');
+		await page.getByRole('button', { name: new RegExp(`^${msg('study.menu.suspend')}`) }).click();
 		await expectNoSidewaysScroll(page, '/study/session (after Suspend)');
 		await page.getByRole('button', { name: msg('study.session.regrade.backLabel') }).click();
 		await expect(page.getByRole('button', { name: msg('study.session.unsuspend') })).toBeVisible();
@@ -384,7 +386,7 @@ test('a new leech fits a 360 px phone: the note in the session, the summary, the
 		// The re-show of the Again, then the summary with the leech line.
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
 		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.good')}[,、]`) }).click();
-		await expect(page.locator('[data-new-leeches]')).toContainText(msg('study.session.leech.summary', { count: 1 }));
+		await expect(page.locator('[data-new-leeches]')).toContainText(msg('study.done.leeches', { count: 1 }));
 		await expectNoSidewaysScroll(page, '/study/session (summary with a new leech)');
 	});
 	await test.step('/flashcards/cards?leech=1 with the filter sheet', async () => {

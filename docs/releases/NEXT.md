@@ -19,6 +19,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changes
 
+- **The study session's new look (#359).** Every card kind, the grammar review and the drills follow the new design:
+  a thin progress line, the task as a coloured tag, answer choices as underlined buttons that say in words which one
+  was right. A long press on a card (or its options button) opens a menu: undo the last grade, edit the card, open
+  the entry, **Not today** (the card comes back tomorrow; undoable), stop showing it, report a problem. The end of a
+  session shows how the grades split, the cards that gave you trouble (each to its entry), today's goal and what
+  comes next, with "10 more cards" and "Practise the hard ones". Review ahead, cram and the focus sessions share one
+  view, "More ways to study". Contract 140 (`extra.buried` on card rows), no migration.
+
 - **The new frame (#356, #398).** qinqin is organised in five places — Study, Read, Dictionary, Progress and
   Community — shown as the phone's new default bottom bar and as icons in the desktop top bar. The top bar has the
   logo (Home), a bell with a dot while something is new, the workspace flag (on a phone a sheet with "Add a

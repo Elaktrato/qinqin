@@ -115,8 +115,10 @@ test('a study session that includes grammar review runs the round after the card
 		await page.getByRole('button', { name: focus, exact: true }).tap();
 		await page.getByRole('button', { name: i === 2 ? 'Finish' : 'Next' }).tap();
 	}
-	await expect(page.getByText('Session complete')).toBeVisible();
-	await expect(page.getByRole('list', { name: 'XP by card type' })).toContainText('Grammar +20');
+	await expect(page.getByText('Done for now')).toBeVisible();
+	await expect(page.getByText('1 grammar point reviewed')).toBeVisible();
+	// The grammar run's 20 XP (and the day's bonus when it is the first study today).
+	await expect(page.locator('.session-done .xp')).toHaveText(/^\+(20|30) XP/);
 	await expectNoSidewaysScroll(page, 'the session summary with grammar');
 	await expect
 		.poll(async () => (await learner.api.events(learner.workspaces.ja)).filter((e) => e.type === 'grammar' && (e.payload as { mode: string }).mode === 'review').length)

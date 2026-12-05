@@ -63,6 +63,6 @@ test('half the words have a sentence: the modal count is the session length, and
 		await page.getByRole('button', { name: 'Show answer' }).click();
 		await page.getByRole('button', { name: /^Good\b/ }).click();
 	}
-	await expect(page.getByText('Session complete')).toBeVisible();
+	await expect(page.getByText('Done for now')).toBeVisible();
 	await expect(page.getByText(/no cards/i)).toHaveCount(0);
 });

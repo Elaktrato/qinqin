@@ -22,6 +22,7 @@ import {
   unskipKind,
   moveCards,
   restoreCards,
+  buryCards,
   suspendCards,
   unsuspendCards
 } from './cards';
@@ -746,6 +747,28 @@ describe("card commands", () => {
       serve([vocab]);
       await moveCards(ctx.session.study, WORKSPACE_ID, ["c-vocab-42"], GENERAL_DECK_ID);
       expect(writtenRows()).toHaveLength(1);
+    });
+
+    describe("burying until tomorrow (#359)", () => {
+      const buriedOf = (key: string) =>
+        (writtenRows().find((entry) => entry.key === key)?.body as { buried?: unknown } | undefined)?.buried;
+
+      it("buries one card and its stored duplicates for the day, not the word's other cards", async () => {
+        serve([vocab, companion, dupe, other]);
+        const before = await buryCards(ctx.session.study, WORKSPACE_ID, ["c-vocab-42"], "2026-12-05");
+        expect(writtenRows().map((entry) => entry.key).sort()).toEqual(["card:01DUPE", "card:c-vocab-42"]);
+        expect(buriedOf("card:c-vocab-42")).toEqual({ day: "2026-12-05" });
+        expect(before.every((row) => row.buried === undefined)).toBe(true);
+      });
+
+      it("null takes the bury away; a row already in that state is not rewritten", async () => {
+        const held = { ...vocab, buried: { day: "2026-12-05" } };
+        serve([held]);
+        expect(await buryCards(ctx.session.study, WORKSPACE_ID, ["c-vocab-42"], "2026-12-05")).toEqual([]);
+        expect(writtenRows()).toEqual([]);
+        expect(await buryCards(ctx.session.study, WORKSPACE_ID, ["c-vocab-42"], null)).toEqual([held]);
+        expect(writtenRows()[0].body).toEqual(vocab);
+      });
     });
 
     describe("suspending (#302)", () => {

@@ -7,7 +7,7 @@
 	import { tick } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
-	import { Button, Field } from '#lib/ui/index.ts';
+	import { Button, ChoiceGrid, Field } from '#lib/ui/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { submitsAnswer } from '../conjugation/ime';
 	import type { DrillQuestionProps } from '../types';
@@ -106,16 +106,16 @@
 
 <p class="ask">{chinese ? t('practice.measureWords.ask') : t('practice.counters.ask')}</p>
 {#if choosing}
-	<div class="choices" role="group" aria-label={chinese ? t('practice.measureWords.choicesLabel') : t('practice.counters.choicesLabel')} {lang}>
-		{#each options as option (option)}
-			<Button
-				variant={answered && option === right.written ? 'primary' : 'secondary'}
-				disabled={answered}
-				aria-pressed={picked === option}
-				onclick={() => choose(option)}>{option}</Button
-			>
-		{/each}
-	</div>
+	<ChoiceGrid
+		label={chinese ? t('practice.measureWords.choicesLabel') : t('practice.counters.choicesLabel')}
+		choices={options.map((option) => ({ value: option }))}
+		{answered}
+		right={verdict !== null && verdict !== 'wrong' ? picked : right.written}
+		{picked}
+		big
+		{lang}
+		onpick={choose}
+	/>
 {:else}
 	<div class="typed">
 		<Field
@@ -183,7 +183,6 @@
 		margin: 0;
 		overflow-wrap: anywhere;
 	}
-	.choices,
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
@@ -205,7 +204,6 @@
 		overflow-wrap: anywhere;
 	}
 	.verdict.wrong {
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
+		color: var(--readable-bad);
 	}
 </style>

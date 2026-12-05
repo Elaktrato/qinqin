@@ -1,4 +1,4 @@
-// Flow: suspending cards (#302, docs/contracts/study/suspend.json). In a session Suspend (or S) takes the card out
+// Flow: suspending cards (#302, docs/contracts/study/suspend.json). In a session S (or the card menu, #359) takes the card out
 // and Back (Z) undoes it with Unsuspend; the entry page suspends the word; the decks list counts it apart; the card
 // browser (#305) unsuspends a selection. Each step checks the card row the server holds: `extra.suspended`.
 
@@ -9,7 +9,7 @@ import { addCards } from '../support/study';
 
 interface PulledCard {
 	id: string;
-	extra: { suspended?: { at: string; reason: string } };
+	extra: { suspended?: { at: string; reason: string }; buried?: { day: string } };
 }
 
 /** The workspace's card rows as the next pull round ships them. */
@@ -34,8 +34,7 @@ test('suspend a card in a session, then undo it from Back', async ({ page, learn
 	await page.goto('/study');
 	await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
-	const suspend = page.getByRole('button', { name: msg('study.session.suspendLabel') });
-	await expect(suspend).toBeEnabled();
+	await expect(page.getByRole('button', { name: msg('study.menu.open') })).toBeEnabled();
 	await expect(page.getByText(msg('study.session.count', { position: 1, total: 2 }))).toBeVisible();
 
 	await page.keyboard.press('s');
@@ -82,4 +81,32 @@ test('the entry page suspends a word, the decks list counts it, the card browser
 	await expect.poll(() => suspendedIds(learner, ws)).toEqual([]);
 	await page.getByRole('button', { name: msg('common.action.undo') }).click();
 	await expect.poll(() => suspendedIds(learner, ws)).toEqual([`c-vocab-${entry}`]);
+});
+
+test('the card menu: Not today buries the card until tomorrow, Undo brings it back (#359)', async ({ page, learner }) => {
+	await addCards(learner, 'ja', [
+		{ kind: 'vocab', written: '私' },
+		{ kind: 'vocab', written: '水' }
+	]);
+	const ws = learner.workspaces.ja;
+	const buriedIds = async () =>
+		(await pulledCards(learner, ws)).filter((card) => card.extra.buried !== undefined).map((card) => card.id);
+
+	await page.goto('/study');
+	await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
+	await expect(page.getByText(msg('study.session.count', { position: 1, total: 2 }))).toBeVisible();
+
+	// The options button opens the menu as a sheet; a new card offers no Undo.
+	await page.getByRole('button', { name: msg('study.menu.open') }).click();
+	const menu = page.getByRole('dialog');
+	await expect(menu.getByRole('button', { name: new RegExp(`^${msg('study.menu.undo')}`) })).toHaveCount(0);
+	await expect(menu.getByRole('link', { name: new RegExp(`^${msg('study.menu.entry')}`) })).toBeVisible();
+	await menu.getByRole('button', { name: new RegExp(`^${msg('study.menu.bury')}`) }).click();
+	await expect(page.getByText(msg('study.session.count', { position: 1, total: 1 }))).toBeVisible();
+	await expect.poll(async () => (await buriedIds()).length).toBe(1);
+
+	// Undo on the strip: the card is unburied and back in the session.
+	await page.getByRole('button', { name: msg('common.action.undo') }).click();
+	await expect.poll(async () => (await buriedIds()).length).toBe(0);
+	await expect(page.getByText(msg('study.session.count', { position: 1, total: 2 }))).toBeVisible();
 });

@@ -6,10 +6,6 @@
 		"lib/entry/EntryEditForm.svelte"
 	],
 	"border": [
-		"lib/features/flashcards/cards/ClozeCard.svelte",
-		"lib/features/flashcards/cards/ReverseCard.svelte",
-		"lib/features/flashcards/cards/WritingCard.svelte",
-		"lib/features/grammar/ClozeChoice.svelte",
 		"lib/features/journal/EntryEditor.svelte",
 		"lib/features/journal/PhotoImport.svelte",
 		"lib/features/reader/BookView.svelte",
@@ -20,8 +16,6 @@
 	],
 	"shadow": [
 		"lib/activity/ActivityHeatmap.svelte",
-		"lib/features/flashcards/cards/ClozeCard.svelte",
-		"lib/features/flashcards/cards/ToneCard.svelte",
 		"lib/stats/map/CharGrid.svelte"
 	],
 	"control": []

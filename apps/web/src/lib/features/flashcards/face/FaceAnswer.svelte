@@ -1,19 +1,22 @@
 <script lang="ts">
-	// The answer (#101): below a --hair line; a region named "Answer" for
-	// screen readers (the heading is visually hidden: the line shows it).
-	// Shared classes: .fa-readings (a centred row: reading + play),
-	// .fa-reading (--reading-accent, 500), .fa-word (CJK 2.5rem), .fa-glosses,
-	// .fa-play (the round play button in the accent), .fa-source (small, muted).
+	// The answer (#101; v0.11.0 card boards): below a --hair line; a region named "Answer" for screen readers (the
+	// heading is visually hidden: the line shows it). Shared classes: .fa-readings (a centred row: reading + play),
+	// .fa-reading (the reading accent, 20px 600), .fa-word (CJK 52px), .fa-glosses (20px 600), .fa-play (the play
+	// button in the accent), .fa-source (small, muted), .fa-example (the example sentence, 17px, muted).
+	//
+	// `extras` (#359 Ruling) is the place under the answer kept for what speaking and sound add to a card: the pitch
+	// lines of a Japanese word (#281) and the "say it" control of speaking practice (#136, #134). Empty today.
 	import type { Snippet } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 
-	let { children }: { children: Snippet } = $props();
+	let { children, extras }: { children: Snippet; extras?: Snippet } = $props();
 	const uid = $props.id();
 </script>
 
 <section class="face-answer" aria-labelledby="{uid}-h">
 	<h2 id="{uid}-h" class="visually-hidden">{t('flashcards.card.answer')}</h2>
 	{@render children()}
+	{#if extras}<div class="fa-extras">{@render extras()}</div>{/if}
 </section>
 
 <style>
@@ -40,13 +43,13 @@
 	}
 	.face-answer :global(.fa-reading) {
 		color: var(--reading-accent);
-		font-size: 1.125rem;
-		font-weight: var(--weight-medium);
+		font-size: var(--font-size-l);
+		font-weight: var(--weight-strong);
 	}
 	.face-answer :global(.fa-word) {
 		font-family: var(--font-hanzi);
-		font-size: calc(2.5rem * min(var(--study-scale, 1), 1.5));
-		font-weight: var(--weight-regular);
+		font-size: calc(3.25rem * min(var(--study-scale, 1), 1.5));
+		font-weight: var(--weight-medium);
 		line-height: var(--line-tight);
 	}
 	.face-answer :global(.fa-glosses) {
@@ -55,11 +58,27 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
+		font-size: var(--font-size-l);
+		font-weight: var(--weight-strong);
+	}
+	.face-answer :global(.fa-example) {
+		color: var(--readable-muted);
+		font-family: var(--font-hanzi);
+		font-size: calc(var(--font-size-m) * 1.0625);
+		line-height: calc(1.6 * var(--line-scale, 1));
 	}
 	.face-answer :global(.fa-play .play) {
-		width: 2rem;
-		height: 2rem;
+		width: 3rem;
+		height: 3rem;
 		color: var(--reading-accent);
+	}
+	.fa-extras {
+		display: grid;
+		justify-items: center;
+		gap: var(--space-2);
+	}
+	.fa-extras:empty {
+		display: none;
 	}
 	.face-answer :global(.fa-source) {
 		color: var(--readable-muted);

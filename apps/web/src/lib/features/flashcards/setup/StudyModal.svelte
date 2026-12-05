@@ -2,9 +2,9 @@
 	// The study sheet (v0.11.0 Start board, #358; the study modal design 2026-11-25, 4.1): Study all's start. What
 	// (the decks or the level, Change opens "What to study", StudyChoose.svelte), MIX IN (the card kinds the setup
 	// can study and the grammar review, each a switch with what Study all holds of it), LENGTH (today's plan under
-	// the limits, or all of it) and one Start with the count. Quiet links to practice (#303: review ahead or cram,
-	// PracticeView.svelte) and focus (#76: FocusView.svelte, also opened straight from the mastery map through
-	// show({focus})), each shown in place of the rest. It starts the workspace's saved setup (session.setups); a
+	// the limits, or all of it) and one Start with the count. Quiet links to more ways to study
+	// (StudyCustom.svelte, #359: review ahead or cram, #303, and focus sessions, #76, also opened straight from the
+	// mastery map and the home widget through show({focus})), shown in place of the rest. It starts the workspace's saved setup (session.setups); a
 	// switch saves it at once. A dialog on the desktop frame, the bottom sheet on the phone frame
 	// (lib/frame/breakpoint.ts); both are on the dismiss stack, so the Android back button closes it. Opened through
 	// session.studyModal. No koi here (the koi are behind Study all on Home and the Study place, never under these
@@ -23,8 +23,7 @@
 	import type { StudyCardKind } from '#lib/studycore/types.ts';
 	import { Button, Dialog, IconButton, InlineChoice, Row, SectionHeading, Sheet, SwitchRow } from '#lib/ui/index.ts';
 	import UnreadableRowsNotice from '../UnreadableRowsNotice.svelte';
-	import PracticeView from './PracticeView.svelte';
-	import FocusView from './FocusView.svelte';
+	import StudyCustom from './StudyCustom.svelte';
 	import StudyChoose from './StudyChoose.svelte';
 	import type { FocusSource } from '../session/focusPlan';
 	import { hasCharacterMap } from '#lib/languages/profiles.ts';
@@ -170,21 +169,8 @@
 {#snippet body(withTitle: boolean)}
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div class="study-modal" onkeydown={() => (touched = true)} onpointerdown={() => (touched = true)}>
-		{#if focusSource !== null && setup !== null}
-			<FocusView
-				cards={data.cards}
-				reviews={data.reviews}
-				weights={data.weights}
-				ctx={data.ctx}
-				{kinds}
-				characters={hasCharacterMap(language)}
-				initial={focusSource}
-				{ready}
-				onstart={startPractice}
-				onback={() => (focusSource = null)}
-			/>
-		{:else if practiceOpen && setup !== null}
-			<PracticeView
+		{#if (focusSource !== null || practiceOpen) && setup !== null}
+			<StudyCustom
 				cards={data.cards}
 				reviews={data.reviews}
 				practice={data.practice}
@@ -192,9 +178,15 @@
 				ctx={data.ctx}
 				scope={practiceScope}
 				{kinds}
-				ready={ready && (setup.mode !== 'levels' || !data.levelLoading)}
+				characters={hasCharacterMap(language)}
+				initial={focusSource ?? 'ahead'}
+				{ready}
+				practiceReady={ready && (setup.mode !== 'levels' || !data.levelLoading)}
 				onstart={startPractice}
-				onback={() => (practiceOpen = false)}
+				onback={() => {
+					focusSource = null;
+					practiceOpen = false;
+				}}
 			/>
 		{:else if chooseOpen && setup !== null}
 			<StudyChoose {planner} {advancedHref} onadvanced={close} ondone={() => (chooseOpen = false)} />

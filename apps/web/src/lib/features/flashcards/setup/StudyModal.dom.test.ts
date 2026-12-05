@@ -375,7 +375,7 @@ describe('the study modal: review ahead and cram (#303)', () => {
 		const link = within(dialog).getByRole('button', { name: 'Review ahead or cram…' }) as HTMLButtonElement;
 		await waitFor(() => expect(link.disabled).toBe(false));
 		await fireEvent.click(link);
-		await within(dialog).findByRole('heading', { name: 'Review ahead or cram' });
+		await within(dialog).findByRole('heading', { name: 'More ways to study' });
 		return dialog;
 	}
 
@@ -387,9 +387,9 @@ describe('the study modal: review ahead and cram (#303)', () => {
 			build.history({ decks: [DECK], cards: [vocab(1), vocab(2, ['d1']), vocab(3)], reviews: [reviewed(1, 0), reviewed(2, 0)] })
 		);
 		const dialog = await openPractice();
-		expect((within(dialog).getByRole('radio', { name: 'Review ahead' }) as HTMLInputElement).checked).toBe(true);
-		const real = within(dialog).getByRole('checkbox', { name: 'Count these as real reviews' }) as HTMLInputElement;
-		expect(real.checked).toBe(false);
+		expect(within(dialog).getByRole('radio', { name: /^Review ahead/ }).getAttribute('aria-checked')).toBe('true');
+		const real = within(dialog).getByRole('switch', { name: /^Count these as real reviews/ });
+		expect(real.getAttribute('aria-checked')).toBe('false');
 		// Two cards reviewed today with Good are due within the next days; c-vocab-3 is new.
 		await fireEvent.click(within(dialog).getByRole('radio', { name: '7 days' }));
 		await waitFor(() => expect(dialog.querySelector('[data-practice-count]')?.textContent).toContain('2 cards to practise'));
@@ -403,7 +403,7 @@ describe('the study modal: review ahead and cram (#303)', () => {
 
 	it('cram covers every card of the decks, new ones included, and starts with the chosen size', async () => {
 		const dialog = await openPractice();
-		await fireEvent.click(within(dialog).getByRole('radio', { name: 'Cram' }));
+		await fireEvent.click(within(dialog).getByRole('radio', { name: /^Cram/ }));
 		expect(within(dialog).queryByRole('checkbox', { name: 'Count these as real reviews' })).toBeNull();
 		await waitFor(() => expect(dialog.querySelector('[data-practice-count]')?.textContent).toContain('2 cards to practise'));
 		await fireEvent.click(within(dialog).getByRole('radio', { name: '10' }));
@@ -414,7 +414,7 @@ describe('the study modal: review ahead and cram (#303)', () => {
 
 	it('nothing failed recently: Start practice is disabled', async () => {
 		const dialog = await openPractice();
-		await fireEvent.click(within(dialog).getByRole('radio', { name: 'Cram' }));
+		await fireEvent.click(within(dialog).getByRole('radio', { name: /^Cram/ }));
 		await fireEvent.click(within(dialog).getByRole('radio', { name: 'Failed recently' }));
 		await waitFor(() => expect(dialog.querySelector('[data-practice-count]')?.textContent).toContain('0 cards to practise'));
 		expect((within(dialog).getByRole('button', { name: 'Start practice' }) as HTMLButtonElement).disabled).toBe(true);
@@ -424,13 +424,29 @@ describe('the study modal: review ahead and cram (#303)', () => {
 		const dialog = await openPractice();
 		const promise = 'Your schedule stays as it is.';
 		expect(within(dialog).getByText(promise)).toBeTruthy();
-		await fireEvent.click(within(dialog).getByRole('checkbox', { name: 'Count these as real reviews' }));
+		await fireEvent.click(within(dialog).getByRole('switch', { name: /^Count these as real reviews/ }));
 		expect(within(dialog).queryByText(promise)).toBeNull();
 		expect(dialog.textContent).not.toContain('stays as it is');
 		expect(dialog.textContent).not.toContain('without changing');
 		// Cram never counts as real reviews: the promise is back.
-		await fireEvent.click(within(dialog).getByRole('radio', { name: 'Cram' }));
+		await fireEvent.click(within(dialog).getByRole('radio', { name: /^Cram/ }));
 		expect(within(dialog).getByText(promise)).toBeTruthy();
+	});
+
+	it('More ways to study is one view: the four ways as a radio list, each with its own choices (StudyCustom, #359)', async () => {
+		const dialog = await openPractice();
+		const ways = within(dialog).getByRole('radiogroup', { name: 'Way to study' });
+		expect(within(ways).getAllByRole('radio').map((r) => r.querySelector('.label')?.textContent)).toEqual([
+			'Review ahead',
+			'Cram',
+			'Weakest characters',
+			'Leeches'
+		]);
+		expect(dialog.querySelector('[data-practice-start]')).not.toBeNull();
+		await fireEvent.click(within(ways).getByRole('radio', { name: /^Leeches/ }));
+		expect(dialog.querySelector('[data-practice-start]')).toBeNull();
+		expect(dialog.querySelector('[data-focus-start]')?.classList.contains('primary')).toBe(true);
+		expect(dialog.querySelectorAll('.primary')).toHaveLength(1);
 	});
 
 	it('Back returns to the main view', async () => {
@@ -454,7 +470,7 @@ describe('the study modal: focus sessions (#76)', () => {
 		ctx.session.studyModal.show({ focus: source });
 		render(StudyModal, { context: ctx.context });
 		const dialog = await screen.findByRole('dialog', { name: 'Study all' });
-		await within(dialog).findByRole('heading', { name: 'Focus session' });
+		await within(dialog).findByRole('heading', { name: 'More ways to study' });
 		return dialog;
 	}
 
@@ -464,9 +480,9 @@ describe('the study modal: focus sessions (#76)', () => {
 		const link = within(dialog).getByRole('button', { name: 'Focus session…' }) as HTMLButtonElement;
 		await waitFor(() => expect(link.disabled).toBe(false));
 		await fireEvent.click(link);
-		await within(dialog).findByRole('heading', { name: 'Focus session' });
-		expect((within(dialog).getByRole('radio', { name: 'Weakest characters' }) as HTMLInputElement).checked).toBe(true);
-		expect((within(dialog).getByRole('radio', { name: '20' }) as HTMLInputElement).checked).toBe(true);
+		await within(dialog).findByRole('heading', { name: 'More ways to study' });
+		expect(within(dialog).getByRole('radio', { name: /^Weakest characters/ }).getAttribute('aria-checked')).toBe('true');
+		expect(within(dialog).getByRole('radio', { name: '20' }).getAttribute('aria-checked')).toBe('true');
 		// 学校, 水 and 私 are reviewed and weak; 本 is new. One card per word.
 		await waitFor(() => expect(dialog.querySelector('[data-focus-count]')?.textContent).toContain('4 weak characters'));
 		expect(dialog.querySelector('[data-focus-count]')?.textContent).toContain('3 cards to focus on');
@@ -481,16 +497,16 @@ describe('the study modal: focus sessions (#76)', () => {
 	it('opened on the leeches, it counts them and offers All; a suspended leech is named and left out', async () => {
 		focusHistory({ suspendLeech: true });
 		const dialog = await openOn('leeches');
-		expect((within(dialog).getByRole('radio', { name: 'Leeches' }) as HTMLInputElement).checked).toBe(true);
+		expect(within(dialog).getByRole('radio', { name: /^Leeches/ }).getAttribute('aria-checked')).toBe('true');
 		await waitFor(() => expect(dialog.querySelector('[data-focus-count]')?.textContent).toContain('0 cards to focus on'));
 		expect(dialog.textContent).toContain('1 leech is suspended and left out.');
 		expect(within(dialog).getByRole('link', { name: 'Show leeches' }).getAttribute('href')).toBe('/flashcards/cards?leech=1');
 		expect((within(dialog).getByRole('button', { name: 'Start focus session' }) as HTMLButtonElement).disabled).toBe(true);
 		await fireEvent.click(within(dialog).getByRole('radio', { name: 'All' }));
-		expect((within(dialog).getByRole('radio', { name: 'All' }) as HTMLInputElement).checked).toBe(true);
+		expect(within(dialog).getByRole('radio', { name: 'All' }).getAttribute('aria-checked')).toBe('true');
 		// Back to the weakest characters: All is not offered there, the size is 20 again.
-		await fireEvent.click(within(dialog).getByRole('radio', { name: 'Weakest characters' }));
-		expect((within(dialog).getByRole('radio', { name: '20' }) as HTMLInputElement).checked).toBe(true);
+		await fireEvent.click(within(dialog).getByRole('radio', { name: /^Weakest characters/ }));
+		expect(within(dialog).getByRole('radio', { name: '20' }).getAttribute('aria-checked')).toBe('true');
 	});
 
 	it('a language without a character map offers only the leeches', async () => {

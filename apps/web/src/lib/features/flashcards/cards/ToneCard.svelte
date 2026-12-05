@@ -408,19 +408,16 @@
 
 	.syllable.active .pad {
 		border-color: var(--accent);
-		box-shadow: inset 0 0 0 0.5px var(--accent);
 	}
 
 	.pad.right {
 		--contour: var(--good);
 		border-color: var(--good);
-		box-shadow: inset 0 0 0 0.5px var(--good);
 	}
 
 	.pad.wrong {
 		--contour: var(--bad);
 		border-color: var(--bad);
-		box-shadow: inset 0 0 0 0.5px var(--bad);
 	}
 
 	.contour {
@@ -484,20 +481,20 @@
 
 	.plain.char {
 		font-family: var(--font-hanzi);
-		font-size: 1.875rem;
+		font-size: calc(var(--font-size-xxl) * 0.9375);
 		font-weight: var(--weight-regular);
 		line-height: 1;
 	}
 
 	.tone-buttons {
 		display: flex;
-		gap: 0.125rem;
+		gap: calc(var(--space-1) / 2);
 	}
 
 	.tone-buttons button {
 		min-width: 1.25rem;
 		min-height: 1.5rem;
-		padding: 0 0.125rem;
+		padding: 0 calc(var(--space-1) / 2);
 		border: 0;
 		border-radius: 0;
 		background: transparent;

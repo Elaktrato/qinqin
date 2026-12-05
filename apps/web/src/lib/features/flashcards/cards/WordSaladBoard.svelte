@@ -472,7 +472,7 @@
 		color: var(--text);
 		font: inherit;
 		font-family: var(--font-hanzi);
-		font-size: 1.125rem;
+		font-size: calc(var(--font-size-m) * 1.125);
 		cursor: pointer;
 	}
 
@@ -515,7 +515,7 @@
 		inset-block: 0;
 		inset-inline-start: -1px;
 		width: 3px;
-		border-radius: 2px;
+		border-radius: 999px;
 		background: var(--accent);
 	}
 

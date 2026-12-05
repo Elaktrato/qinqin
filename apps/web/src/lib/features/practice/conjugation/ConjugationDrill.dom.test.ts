@@ -171,7 +171,7 @@ describe('the conjugation drill', () => {
 		]);
 		show('conjugation');
 		await fireEvent.click(await screen.findByRole('button', { name: 'Show choices' }));
-		const choices = screen.getByRole('group', { name: 'Choose the form' });
+		const choices = screen.getByRole('list', { name: 'Choose the form' });
 		expect(choices.querySelectorAll('button')).toHaveLength(4);
 		await fireEvent.click(screen.getByRole('button', { name: '食べられる' }));
 		await waitFor(() => expect(recorded[0]?.payload).toEqual({ item: '7:potential', mode: 'produce', grade: 2 }));

@@ -176,11 +176,11 @@
 	}
 	.entry :global(input) {
 		font-family: var(--font-hanzi);
-		font-size: 1.25rem;
+		font-size: var(--font-size-l);
 		text-align: center;
 	}
 	.entry.right :global(input) {
-		border-bottom: 2px solid var(--good);
+		box-shadow: inset 0 -2px 0 var(--good);
 	}
 	.feedback {
 		display: inline-flex;

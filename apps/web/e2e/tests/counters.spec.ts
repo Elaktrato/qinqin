@@ -71,7 +71,7 @@ test('a measure-word round: typed through the IME, then chosen, the answers on t
 
 	await expect(page.getByText('Question 2 of 2')).toBeVisible();
 	await page.getByRole('button', { name: 'Show choices' }).click();
-	await expect(page.getByRole('group', { name: 'Choose the measure word' }).getByRole('button')).toHaveCount(4);
+	await expect(page.getByRole('list', { name: 'Choose the measure word' }).getByRole('button')).toHaveCount(4);
 	await expectNoSidewaysScroll(page, '/practice/measure-words (choices)');
 	await page.getByRole('button', { name: '个', exact: true }).click();
 	await expect(verdict).toContainText('Right: 个');

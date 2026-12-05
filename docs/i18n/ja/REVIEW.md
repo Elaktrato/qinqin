@@ -1076,3 +1076,24 @@ Applied:
   (場所 reads as a physical location; R2's word order).
 - R1 only, taken: `pwa.offline.queued` 「#件の復習結果がこの端末に保存されています。オンラインになると送信されます。」
   (two sentences read better aloud; 復習結果 is what is saved).
+
+## The study session, the card menu, the session end, More ways to study (2026-12-05, #359)
+
+Forty-eight new keys (the card menu `study.menu.*`; the session end `study.done.*`; More ways to study
+`study.custom.*`; the answer choices' names `common.choice.right`/`wrong`; the grade split's name
+`common.grade.count`), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with
+the screens described. Thirty-four kept. **Agent reviews only; no person has reviewed these strings.** Applied:
+
+- Both: `study.done.trouble` 「苦戦したカード」 and `study.done.hardOnes` 「苦戦したカードを練習」 (cards are not only
+  words); `study.done.level` 「レベル{level}、レベル{next}まで{percent}%」; `study.done.nextNow` 「復習待ち#枚」 (a noun
+  phrase like the other parts of the Next line; 期限 reads as a deadline); `study.menu.buried`
+  「今日は出題しません。明日また出題されます。」 (出題 throughout); `study.menu.reported`
+  「ありがとうございます。ご提案を送信しました。内容を確認します。」.
+- `study.done.more`: both against the bare 「あと10枚」 on a link; R2's 「さらに{count}枚練習」.
+- `study.menu.new`: both against 「新しいカード」 after the card kind; R2's 「未出題」, the pair of 「#回出題済み」.
+- `study.menu.suspendSub`: both against the mixed sentence and fragment; R2's 「出題停止。デッキから再開できます」.
+- `study.done.reshown` 「成績には含みません」 (R1; 記録 suggests the streak); `study.done.bonus` 「デイリーボーナス
+  +{xp}」 (R2); `study.menu.entrySub` 「{word}の辞書項目」 (R2, the glossary's 項目).
+- `study.done.gradeAgain`/`gradeHard`: 「もう一度 #回」/「難しい #回」 (R2: 「×」 is read aloud as 「かける」). R2's `=1`
+  form is not taken: the catalogue's message format has no exact matches.
+- The rest OK from both.

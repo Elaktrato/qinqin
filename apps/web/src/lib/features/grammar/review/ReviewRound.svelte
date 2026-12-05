@@ -7,7 +7,7 @@
 	import { untrack } from 'svelte';
 	import { formatDateTime } from '#lib/i18n/format.ts';
 	import { splitPoint, type GrammarRun } from '#lib/studycore/grammarRuns.ts';
-	import { Button, Section } from '#lib/ui/index.ts';
+	import { Button, ProgressLine, Section } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { loadDisplayLesson, type DisplayLesson } from '../lessonData';
 	import { grammarHref } from '../route';
@@ -141,7 +141,7 @@
 	}
 </script>
 
-<div class="review" class:page-body={!embedded}>
+<div class="review" class:page-body={!embedded} class:embedded>
 	{#if !embedded}
 		<p class="back"><a href={grammarHref({ view: 'browse' })}>{t('grammar.review.back')}</a></p>
 	{/if}
@@ -176,6 +176,7 @@
 			<p role="status">{t('grammar.review.reviewed', { count: runs.length })}</p>
 		{/if}
 	{:else if item}
+		<ProgressLine label={t('grammar.review.title')} value={pointIndex} max={items.length} />
 		<p class="progress" aria-live="polite">
 			{t('grammar.review.progress', { n: pointIndex + 1, total: items.length })}
 			{#if item.why === 'new'}<span class="new"> · {t('grammar.review.firstReview')}</span>{/if}
@@ -202,8 +203,8 @@
 			<p class="error" role="alert">{saveError}</p>
 		{/if}
 		<div class="actions secondary">
-			<Button onclick={skip}>{t('grammar.review.skip')}</Button>
-			<Button onclick={stop}>{t('grammar.review.stop')}</Button>
+			<Button variant="plain" onclick={skip}>{t('grammar.review.skip')}</Button>
+			<Button variant="plain" onclick={stop}>{t('grammar.review.stop')}</Button>
 		</div>
 	{/if}
 </div>
@@ -219,6 +220,14 @@
 	.back a:focus-visible {
 		outline: var(--focus-ring);
 		outline-offset: var(--focus-ring-offset);
+	}
+
+	/* In a study session: the session's column (v0.11.0 CardGrammar board). */
+	.embedded {
+		box-sizing: border-box;
+		max-width: 34rem;
+		margin: 0 auto;
+		padding: var(--space-4) var(--space-5);
 	}
 
 	h1 {
@@ -260,7 +269,5 @@
 	.error {
 		color: var(--readable-bad);
 		font-weight: var(--weight-medium);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
 	}
 </style>

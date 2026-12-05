@@ -187,6 +187,11 @@ export interface StudyCard {
 	 */
 	suspended?: Suspension;
 	/**
+	 * Set when the learner buried the card until tomorrow (#359, "Not today"): no session plans it on that learner
+	 * day. Stored as the row's `extra.buried` (docs/contracts/study/bury.json); read and written by bury.ts.
+	 */
+	buried?: Bury;
+	/**
 	 * The card's tags (#305), one word each; absent without any. Stored as the
 	 * row's `extra.tags` (docs/contracts/study/card-browser.json; tags.ts).
 	 */
@@ -218,6 +223,11 @@ export interface CardReset {
 export interface Suspension {
 	at: string;
 	reason: string;
+}
+
+/** A bury until tomorrow (#359): the learner day the card is buried for, YYYY-MM-DD. */
+export interface Bury {
+	day: string;
 }
 
 /** The parsed `limits:*` rows of one workspace. */

@@ -174,7 +174,6 @@
 		overflow-wrap: anywhere;
 	}
 	.verdict.wrong {
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
+		color: var(--readable-bad);
 	}
 </style>

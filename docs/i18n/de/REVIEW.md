@@ -1077,3 +1077,24 @@ by both:
 - `study.place.tools`: „Lernmöglichkeiten“ — „Bereich“ already names the places.
 - `pwa.offline.unreachableSince`: both against the inverted word order; R2's „Gespeicherte Daten werden angezeigt
   (Stand: {time} Uhr).“, which cannot be read as „from 14:02 on“.
+
+## The study session, the card menu, the session end, More ways to study (2026-12-05, #359)
+
+Forty-eight new keys (the card menu `study.menu.*`; the session end `study.done.*`; More ways to study
+`study.custom.*`; the answer choices' names `common.choice.right`/`wrong`; the grade split's name
+`common.grade.count`), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with
+the screens described (a bottom sheet of rows with sub lines on a 360 px phone; the end-of-session screen). Thirty-five
+kept. **Agent reviews only; no person has reviewed these strings.** Applied:
+
+- Both: `study.custom.title` „Weitere Lernmodi“, `study.custom.way` „Lernmodus“ („Lernweg“ sounds like a curriculum);
+  `study.done.title` „Fürs Erste fertig“ („Fertig für jetzt“ is a calque); `study.done.hardOnes` „Schwierige Karten
+  üben“; `study.menu.suspendSub` „Aussetzen; du findest sie im Stapel wieder“ (the glossary's „Stapel“).
+- `study.done.trouble`: both against „Schwierig heute“; R2's „Schwierige Karten“ (R1: „Hier hakte es“), which matches
+  the hard-ones link.
+- `study.done.level`: „Level {level}, {percent} % bis Level {next}“ (R1; {next} is a bare number).
+- `study.menu.entrySub` „Wörterbuchseite zu {word}“ (both; no article, like the other sub lines); `study.menu.edit`
+  „Karte bearbeiten“ (R2); `study.menu.reportSub` „Fehler bei Audio, Bedeutung oder Lesung“ (R2: the source means the
+  recording); `study.done.reshown` „nicht gewertet“ (R2).
+- `study.done.gradeAgain`/`gradeHard`: „# Mal „Nochmal““ / „# Mal „Schwer““ — the bare „# Mal Nochmal“ reads as the adverb
+  (R1, as polish; R2 proposed „# ×“); R1's quotes taken.
+- The rest OK from both.

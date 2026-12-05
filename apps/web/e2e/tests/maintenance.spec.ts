@@ -61,7 +61,7 @@ test('reviews given during maintenance wait on the device and are sent once afte
 		await modal.getByRole('button', { name: startButton() }).click();
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
 		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.good')}\\b`) }).click();
-		await expect(page.getByText(msg('study.session.complete'))).toBeVisible();
+		await expect(page.getByText(msg('study.done.title'))).toBeVisible();
 
 		// The server refused the review and stored nothing; the device keeps it.
 		expect(await learner.api.reviews(ws)).toHaveLength(0);

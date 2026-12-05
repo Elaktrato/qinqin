@@ -77,7 +77,7 @@ test('the mastery map starts a focus session of the weakest characters; its answ
 	await page.goto('/stats/characters');
 	await page.getByRole('button', { name: msg('stats.map.practiseWeak') }).click();
 	const dialog = page.getByRole('dialog', { name: msg('study.start.title') });
-	await expect(dialog.getByRole('heading', { name: msg('study.focus.title') })).toBeVisible();
+	await expect(dialog.getByRole('heading', { name: msg('study.custom.title') })).toBeVisible();
 	await expect(dialog.getByRole('radio', { name: msg('study.focus.sourceWeak') })).toBeChecked();
 	await expect(dialog.getByRole('radio', { name: '20' })).toBeChecked();
 	// 你 and 好 are reviewed and below the learned edge; 喝 is new. One card per word.
@@ -89,7 +89,7 @@ test('the mastery map starts a focus session of the weakest characters; its answ
 	await expect(page).toHaveURL(/\/study\/session$/);
 	await expect(page.getByText(msg('study.focus.tag'), { exact: true })).toBeVisible();
 	await gradeGood(page);
-	await expect(page.getByText(msg('study.session.complete'))).toBeVisible();
+	await expect(page.getByText(msg('study.done.title'))).toBeVisible();
 
 	await expect.poll(async () => (await events(learner, ws)).filter((e) => e.type === 'review').length).toBe(2);
 	expect((await events(learner, ws)).filter((e) => e.type === 'practice')).toHaveLength(0);
@@ -103,7 +103,7 @@ test('the home widget opens the focus view; the leeches are a session of their o
 	await page.goto('/');
 	await page.getByRole('button', { name: msg('flashcards.widget.focus') }).click();
 	const dialog = page.getByRole('dialog', { name: msg('study.start.title') });
-	await expect(dialog.getByRole('heading', { name: msg('study.focus.title') })).toBeVisible();
+	await expect(dialog.getByRole('heading', { name: msg('study.custom.title') })).toBeVisible();
 	await dialog.getByRole('radio', { name: msg('study.focus.sourceLeeches') }).check();
 	await expect(dialog.locator('[data-focus-count]')).toContainText(msg('study.focus.count', { count: 1 }));
 	await dialog.getByRole('radio', { name: msg('study.practice.sizeAll') }).check();
@@ -111,7 +111,7 @@ test('the home widget opens the focus view; the leeches are a session of their o
 
 	await expect(page.getByText(msg('study.focus.tag'), { exact: true })).toBeVisible();
 	await gradeGood(page);
-	await expect(page.getByText(msg('study.session.complete'))).toBeVisible();
+	await expect(page.getByText(msg('study.done.title'))).toBeVisible();
 	await expect
 		.poll(async () => (await events(learner, ws)).filter((e) => e.type === 'review' && e.payload.cardId === id).length)
 		.toBe(2);

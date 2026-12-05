@@ -149,18 +149,16 @@
 <style>
 	.starter-note {
 		margin: 0;
-		padding: var(--space-1) var(--space-2);
-		border: 1px solid var(--accent-32);
-		border-radius: var(--radius);
-		background: var(--accent-14);
+		color: var(--readable-muted);
 		font-size: var(--font-size-s);
+		text-align: center;
 	}
 	.starter-front ruby {
 		ruby-position: over;
 	}
 	.starter-front rt {
 		color: var(--reading-accent);
-		font-size: 0.45em;
+		font-size: 45%;
 	}
 	.starter-below {
 		margin: 0;

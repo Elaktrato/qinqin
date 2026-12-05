@@ -132,7 +132,7 @@ describe('the measure-word drill (Chinese)', () => {
 		expect((await screen.findByRole('alert')).textContent).toBe('Type a measure word first.');
 		expect(recorded).toHaveLength(0);
 		await fireEvent.click(screen.getByRole('button', { name: 'Show choices' }));
-		const choices = screen.getByRole('group', { name: 'Choose the measure word' });
+		const choices = screen.getByRole('list', { name: 'Choose the measure word' });
 		expect(choices.querySelectorAll('button')).toHaveLength(4);
 		await fireEvent.click(screen.getByRole('button', { name: '本' }));
 		await waitFor(() => expect(recorded[0]?.payload).toEqual({ item: '1', mode: 'choose', grade: 2 }));

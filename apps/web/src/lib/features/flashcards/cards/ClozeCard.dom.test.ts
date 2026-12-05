@@ -145,6 +145,14 @@ describe('ClozeCard (choose)', () => {
 		expect(onDone.mock.calls[0][0].meta.mistakes).toBe(1);
 	});
 
+	it('after a wrong pick the right choice and the pick say so in their names, never colour alone (CardCloze)', async () => {
+		setup({ mode: 'choose', choices });
+		await fireEvent.click(screen.getByRole('button', { name: /朋友/ }));
+		expect(screen.getByRole('button', { name: '喜欢, right answer' })).toBeTruthy();
+		expect(screen.getByRole('button', { name: '朋友, your answer, wrong' })).toBeTruthy();
+		expect(document.querySelector('.choice-grid')?.getAttribute('aria-label')).toBe('Choices');
+	});
+
 	it('keeps the translation visible and the reading hidden until done', () => {
 		setup({ mode: 'choose', choices });
 		expect(screen.getByText('I like tea, he does too.')).toBeTruthy();

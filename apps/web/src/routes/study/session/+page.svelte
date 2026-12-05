@@ -92,18 +92,23 @@ import type { Run } from '#lib/studycore/vacation.ts';
 	import { GRAMMAR_ID, featureEnabled } from '#lib/features/index.ts';
 	import type { CourseStep } from '#lib/studycore/courseCounting.ts';
 	import type { DrillAnswer } from '#lib/studycore/drills.ts';
-	import Mascot from '#lib/features/flashcards/Mascot.svelte';
 	import { gradeItem } from '#lib/features/flashcards/session/grade.ts';
 	import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 	import { buildLevelPlan, type LevelUnit } from '#lib/features/flashcards/session/levelQueue.ts';
 	import { MAX_RESHOWS, applyGrade, progressOf, removeAt } from '#lib/features/flashcards/session/requeue.ts';
-	import { SESSION_CONFIG_KEY, loadConfig } from '#lib/features/flashcards/session/session.ts';
+	import { SESSION_CONFIG_KEY, loadConfig, saveConfig, type StudySessionConfig } from '#lib/features/flashcards/session/session.ts';
+	import { gradeSplit, hardOnesConfig, minutesOf, moreCardsConfig, nextDue, troubleCards, type TroubleRow } from '#lib/features/flashcards/session/doneSummary.ts';
+	import SessionDone from '#lib/features/flashcards/face/SessionDone.svelte';
+	import CardMenu from '#lib/features/flashcards/face/CardMenu.svelte';
+	import { loadGoalStatus } from '#lib/goals/loadGoal.ts';
+	import { progressText } from '#lib/goals/goalText.ts';
+	import { shortGloss } from '#lib/features/courses/flow.ts';
 	import { focusRequestOf, practiceRequestOf, recordsPractice } from '#lib/features/flashcards/session/practiceSession.ts';
 	import { planPractice } from '#lib/features/flashcards/session/practicePlan.ts';
 	import { planFocus } from '#lib/features/flashcards/session/focusPlan.ts';
 	import { safeFrom } from '#lib/routing/here.ts';
 	import { companionNote, plansOffline, sessionStartError, showCompanionNote } from '#lib/features/flashcards/session/sessionStart.ts';
-	import { addCard, restoreCards, suspendCards, unsuspendCards } from '#lib/features/flashcards/commands/cards.ts';
+	import { addCard, buryCards, restoreCards, suspendCards, unsuspendCards } from '#lib/features/flashcards/commands/cards.ts';
 	import { catchUpLeeches, markLeeches } from '#lib/features/flashcards/commands/leeches.ts';
 	import { LEECHES_QUERY, leechAtAnswer, leechNote as leechNoteText, sessionCopy, withMarks } from '#lib/features/flashcards/session/leechStep.ts';
 	import { DEFAULT_LEECH_POLICY, type LeechPolicy } from '#lib/studycore/leech.ts';
@@ -159,8 +164,9 @@ import type { Run } from '#lib/studycore/vacation.ts';
 	import { formatNumber } from '#lib/i18n/format.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Tag from '#lib/ui/Tag.svelte';
-	import Section from '#lib/ui/Section.svelte';
-	import Stat from '#lib/ui/Stat.svelte';
+	import StateNote from '#lib/ui/StateNote.svelte';
+	import Skeleton from '#lib/ui/Skeleton.svelte';
+	import UndoStrip from '#lib/ui/UndoStrip.svelte';
 	import { useApp } from '#lib/context/context.ts';
 	import { useSession } from '#lib/context/context.ts';
 
@@ -278,19 +284,6 @@ import type { Run } from '#lib/studycore/vacation.ts';
 		void pictureFor(session.caches.pictures, id).then(() => (pictureTick += 1));
 	});
 
-	const KIND_LABELS: Record<StudyCardKind, string> = {
-		vocab: t('study.cardType.vocab'),
-		sentence: t('study.cardType.sentence'),
-		writing: t('study.cardType.writing'),
-		tone: t('study.cardType.tone'),
-		reverse: t('study.cardType.reverse'),
-		cloze: t('study.cardType.cloze'),
-		read: t('study.cardType.read'),
-		listening: t('study.cardType.listening'),
-		dictation: t('study.cardType.dictation')
-	};
-
-	const STUDY_KINDS: readonly StudyCardKind[] = CARD_KINDS;
 
 	const TIER_LABELS: Record<SaladTier, string> = {
 		0: t('study.session.tier0'),
@@ -631,6 +624,172 @@ import type { Run } from '#lib/studycore/vacation.ts';
 		grammarDone = true;
 	}
 
+	// The session-done board (#359): when the first card showed and when the last was answered; today's goal.
+	let startedAt = $state<number | null>(null);
+	let endedAt = $state<number | null>(null);
+	let goalView = $state.raw<{ text: string; fraction: number } | null>(null);
+	$effect(() => {
+		if (startedAt === null && sessionReady && currentItem !== undefined) startedAt = Date.now();
+	});
+	$effect(() => {
+		const workspaceId = sessionWorkspaceId;
+		if (!complete || viewing !== null || showGrammar) {
+			endedAt = null;
+			return;
+		}
+		if (endedAt !== null) return;
+		endedAt = Date.now();
+		goalView = null;
+		if (workspaceId === null) return;
+		void loadGoalStatus(session, workspaceId, { force: true })
+			.then((view) => {
+				if (sessionWorkspaceId !== workspaceId || view.today.metric === null || view.today.target === null) return;
+				goalView = { text: progressText(view.today, view.sources), fraction: view.today.fraction };
+			})
+			.catch(() => {
+				// No goal line: the rest of the summary stands.
+			});
+	});
+
+	/** The answers this session recorded (practice answers in a practice session), regrades applied. */
+	const doneEvents = $derived(recordsAsPractice ? sessionPractice : sessionReviews);
+	const doneSplit = $derived(doneEvents.length === 0 ? null : gradeSplit(doneEvents));
+	const doneTrouble = $derived(troubleCards(doneEvents));
+	const troubleRows = $derived(
+		doneTrouble.flatMap((row): TroubleRow[] => {
+			const card = cards.find((c) => c.id === row.cardId);
+			const entry = card === undefined ? undefined : entries[card.entryId];
+			if (card === undefined || entry === undefined) return [];
+			const grades = [
+				row.again > 0 ? t('study.done.gradeAgain', { count: row.again }) : '',
+				row.hard > 0 ? t('study.done.gradeHard', { count: row.hard }) : ''
+			].filter((part) => part !== '');
+			return [
+				{
+					cardId: row.cardId,
+					word: entry.written,
+					lang: entry.language,
+					gloss: shortGloss(entry.senses) ?? '',
+					grade: grades.join(', '),
+					href: `/entry/${entry.id}`
+				}
+			];
+		})
+	);
+	const doneLine = $derived(
+		[
+			t('study.done.cards', {
+				count: doneEvents.length,
+				time: t('study.done.minutes', { count: minutesOf(startedAt, endedAt ?? Date.now()) })
+			}),
+			streak.current > 0 ? t('study.done.streak', { count: streak.current }) : ''
+		]
+			.filter((part) => part !== '')
+			.join(' · ')
+	);
+	const doneXpLine = $derived(
+		[
+			t('study.done.xp', { xp: formatNumber(sessionXp) }),
+			t('study.done.level', {
+				level: formatNumber(progress.level),
+				percent: formatNumber(Math.floor((progress.xpInto / progress.xpForNext) * 100)),
+				next: formatNumber(progress.level + 1)
+			}),
+			dailyBonusXp > 0 ? t('study.done.bonus', { xp: formatNumber(dailyBonusXp) }) : ''
+		]
+			.filter((part) => part !== '')
+			.join(' · ')
+	);
+	const doneNext = $derived.by(() => {
+		if (endedAt === null || recordsAsPractice) return '';
+		const schedules = scheduleIndex(cards, [...reviews, ...sessionReviews], weights, sessionClock);
+		const next = nextDue({
+			cards,
+			dueOf: (cardId) => schedules.get(cardId)?.due ?? null,
+			now: new Date(endedAt),
+			studyDay
+		});
+		return [
+			next.now > 0 ? t('study.done.nextNow', { count: next.now }) : '',
+			next.later > 0 && next.laterIn !== null
+				? t('study.done.nextLater', { count: next.later, when: longInterval(next.laterIn) })
+				: '',
+			next.tomorrow > 0 ? t('study.done.nextTomorrow', { count: formatNumber(next.tomorrow) }) : ''
+		]
+			.filter((part) => part !== '')
+			.join(' · ');
+	});
+
+	/** startFollowUp starts another session on this page (10 more cards, the hard ones): a fresh load of it. */
+	function startFollowUp(next: StudySessionConfig): void {
+		saveConfig(next);
+		location.reload();
+	}
+
+	// The card menu (#359, design §12): a long press on the card, its options button or the context-menu key.
+	let menuOpen = $state(false);
+	/** A bury Undo can take back: the item, where it was and the card as it was. */
+	let buryUndo = $state.raw<{ item: FlowItem; pos: number } | null>(null);
+	const menuCard = $derived(viewing === null && !complete ? resolved : null);
+	const lastStep = $derived(steps.length > 0 ? steps[steps.length - 1] : undefined);
+
+	function openMenu(): void {
+		if (menuCard === null || grading) return;
+		menuOpen = true;
+	}
+
+	/** buryCurrent: "Not today" — the card's row is buried until the next learner day and it leaves the queue. */
+	async function buryCurrent(): Promise<void> {
+		const current = resolved;
+		const workspaceId = sessionWorkspaceId;
+		if (!canSuspend || current === null || workspaceId === null) return;
+		const item = current.item;
+		const day = studyDay.today();
+		gradeError = '';
+		grading = true;
+		try {
+			await buryCards(session.study, workspaceId, [item.cardId], day);
+			if (sessionWorkspaceId !== workspaceId) return;
+			cards = cards.map((card) => (card.id === item.cardId ? { ...card, buried: { day } } : card));
+			if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+			buryUndo = { item, pos: index };
+			buryNote = '';
+			leechNote = '';
+			queue = suspendInQueue(queue, index);
+			gradedMessage = t('study.menu.buried');
+			ensureEntry(queue[index]);
+			await tick();
+			faceHeading?.focus();
+		} catch (err) {
+			if (sessionWorkspaceId === workspaceId) gradeError = errorText(err, t('study.menu.buryFailed'));
+		} finally {
+			grading = false;
+		}
+	}
+
+	/** undoBury takes "Not today" back: the card is unburied and comes next in the session. */
+	async function undoBury(): Promise<void> {
+		const undo = buryUndo;
+		const workspaceId = sessionWorkspaceId;
+		buryUndo = null;
+		if (undo === null || workspaceId === null) return;
+		try {
+			await buryCards(session.study, workspaceId, [undo.item.cardId], null);
+			if (sessionWorkspaceId !== workspaceId) return;
+			cards = cards.map((card) => {
+				if (card.id !== undo.item.cardId) return card;
+				const { buried: _gone, ...rest } = card;
+				void _gone;
+				return rest;
+			});
+			queue = unsuspendInQueue(queue, index, undo.item);
+			gradedMessage = t('study.menu.unburied');
+			ensureEntry(queue[index]);
+		} catch (err) {
+			if (sessionWorkspaceId === workspaceId) gradeError = errorText(err, t('study.menu.buryFailed'));
+		}
+	}
+
 	async function loadEntry(entryId: number): Promise<void> {
 		if (entries[entryId] !== undefined || pendingEntryId === entryId) return;
 
@@ -682,6 +841,10 @@ import type { Run } from '#lib/studycore/vacation.ts';
 		backAt = null;
 		index = 0;
 		reshown = 0;
+		startedAt = null;
+		endedAt = null;
+		buryUndo = null;
+		menuOpen = false;
 		buryNote = '';
 		leechNote = '';
 		newLeeches = 0;
@@ -1847,110 +2010,76 @@ import type { Run } from '#lib/studycore/vacation.ts';
 		<h1 class="visually-hidden">{t('study.session.title')}</h1>
 	{/if}
 	{#if missingConfig}
-		<p class="hint" role="status">{t('study.session.opening')}</p>
+		<Skeleton shape="text" label={t('study.session.opening')} />
 	{:else if workspaceMismatch}
-		<Section title={t('study.session.unavailable')} level={2}>
-			<p class="error" role="alert">{workspaceMismatch}</p>
-			<div class="actions"><Button href="/study" onclick={(e: MouseEvent) => backToStudy(e, true)}>{t('study.session.back')}</Button></div>
-		</Section>
+		<StateNote
+			kind="error"
+			level={2}
+			title={t('study.session.unavailable')}
+			text={workspaceMismatch}
+			action={{ label: t('study.session.back'), href: '/study', onclick: (e: MouseEvent) => backToStudy(e, true) }}
+		/>
 	{:else if loadError}
-		<Section title={t('study.session.unavailable')} level={2}>
-			<p class="error" role="alert">{loadError}</p>
-			<div class="actions">
-				<Button variant="primary" onclick={retryLoad}>{t('study.session.retry')}</Button>
-				<Button href="/study" onclick={(e: MouseEvent) => backToStudy(e, true)}>{t('study.session.back')}</Button>
-			</div>
-		</Section>
+		<StateNote kind="error" level={2} title={t('study.session.unavailable')} text={loadError} action={{ label: t('study.session.retry'), onclick: retryLoad }} />
+		<p class="back"><a class="back-link" href="/study" onclick={(e: MouseEvent) => backToStudy(e, true)}>{t('study.session.back')}</a></p>
 	{:else if noWorkspace}
-		<Section title={t('study.session.noWorkspace')} level={2}>
-			<p class="hint">{t('study.session.noWorkspaceText')}</p>
-			<div class="actions"><Button href="/study" onclick={(e: MouseEvent) => backToStudy(e, true)}>{t('study.session.back')}</Button></div>
-		</Section>
+		<StateNote
+			kind="no-workspace"
+			level={2}
+			title={t('study.session.noWorkspace')}
+			text={t('study.session.noWorkspaceText')}
+			action={{ label: t('study.session.back'), href: '/study', onclick: (e: MouseEvent) => backToStudy(e, true) }}
+		/>
 	{:else if loading}
-		<p class="hint" role="status">{t('study.session.loading')}</p>
+		<div class="loading"><Skeleton shape="text" count={4} label={t('study.session.loading')} /></div>
 	{:else if showGrammar}
 		<ReviewRound embedded onDone={grammarFinished} />
 	{:else if queue.length === 0 && sessionGrammarRuns.length === 0}
-		<Section title={focusMode ? t('study.focus.empty') : practiceMode !== null ? t('study.session.practiceEmpty') : t('study.session.empty')} level={2}>
-			<p class="hint">{focusMode ? t('study.focus.emptyText') : practiceMode !== null ? t('study.session.practiceEmptyText') : t('study.session.emptyText')}</p>
-			<div class="actions"><Button href="/study" onclick={(e: MouseEvent) => backToStudy(e, true)}>{t('study.session.back')}</Button></div>
-		</Section>
+		<StateNote
+			kind="empty"
+			level={2}
+			title={focusMode ? t('study.focus.empty') : practiceMode !== null ? t('study.session.practiceEmpty') : t('study.session.empty')}
+			text={focusMode ? t('study.focus.emptyText') : practiceMode !== null ? t('study.session.practiceEmptyText') : t('study.session.emptyText')}
+			action={{ label: t('study.session.back'), href: '/study', onclick: (e: MouseEvent) => backToStudy(e, true) }}
+		/>
 	{:else if (complete || queue.length === 0) && viewing === null}
-		<h1 class="summary-title">{t('study.session.complete')}</h1>
-		<Section>
-			<div class="stats">
+		<SessionDone
+			line={doneLine}
+			xpLine={doneXpLine}
+			split={doneSplit}
+			goal={goalView}
+			trouble={troubleRows}
+			next={doneNext}
+			leeches={newLeeches}
+			leechHref={`${flashcardsHref({ view: 'cards' })}?${LEECHES_QUERY}`}
+			still={!(app.theme.preview ?? app.theme.appearance).waterMotion}
+			homeLabel={t('study.done.home')}
+			homeHref={safeFrom(config.from)}
+			onhome={(e: MouseEvent) => backToStudy(e, false)}
+			onmore={() => startFollowUp(moreCardsConfig(config))}
+			onhard={troubleRows.length > 0 ? () => startFollowUp(hardOnesConfig(troubleRows.map((row) => row.cardId), config)) : undefined}
+			onback={steps.length > 0 ? () => void goBack() : undefined}
+		>
+			{#snippet notes()}
 				{#if recordsAsPractice}
-					<Stat value={formatNumber(sessionPractice.length)} label={t('study.session.practiceAnswers', { count: sessionPractice.length })} />
-				{:else}
-					<Stat value={formatNumber(sessionReviews.length)} label={t('study.session.reviews', { count: sessionReviews.length })} />
+					<p data-practice-unchanged>{t('study.session.practiceUnchanged')}</p>
 				{/if}
 				{#if sessionGrammarRuns.length > 0}
-					<Stat value={formatNumber(sessionGrammarRuns.length)} label={t('study.session.grammar', { count: sessionGrammarRuns.length })} />
+					<p>{t('study.done.grammar', { count: sessionGrammarRuns.length })}</p>
 				{/if}
 				{#if reshown > 0}
-					<Stat value={formatNumber(reshown)} label={t('study.session.reshows', { count: reshown })} />
+					<p>{t('study.done.reshown', { count: reshown })}</p>
 				{/if}
-				<Stat value={t('study.session.xpGained', { xp: formatNumber(sessionXp) })} label={t('study.session.xp')} />
-				<Stat value={formatNumber(progress.level)} label={t('study.session.level')} />
-			</div>
-			<ul class="breakdown" aria-label={t('study.session.xpByType')}>
-				{#each STUDY_KINDS as kind (kind)}
-					{#if kindXp[kind] > 0}
-						<li>{KIND_LABELS[kind]} <strong>+{kindXp[kind]}</strong></li>
-					{/if}
-				{/each}
-				{#if grammarXp > 0}
-					<li>{t('study.session.grammarXp')} <strong>+{grammarXp}</strong></li>
-				{/if}
-				{#if practiceXp > 0}
-					<li>{t('study.session.practiceXp')} <strong>+{practiceXp}</strong></li>
-				{/if}
-				{#if dailyBonusXp > 0}
-					<li>{t('study.session.dailyBonus')} <strong>+{dailyBonusXp}</strong></li>
-				{/if}
-			</ul>
-			{#if recordsAsPractice}
-				<p class="hint" data-practice-unchanged>{t('study.session.practiceUnchanged')}</p>
-			{/if}
-			{#if newLeeches > 0}
-				<p class="leeches" data-new-leeches>
-					{t('study.session.leech.summary', { count: newLeeches })}
-					<a href={`${flashcardsHref({ view: 'cards' })}?${LEECHES_QUERY}`}>{t('study.session.leech.show')}</a>
-				</p>
-			{/if}
-		</Section>
-		<Section>
-			<div
-				class="bar"
-				role="progressbar"
-				aria-label={t('study.session.progressLabel')}
-				aria-valuemin="0"
-				aria-valuemax={progress.xpForNext}
-				aria-valuenow={progress.xpInto}
-			>
-				<span style:width={`${(progress.xpInto / progress.xpForNext) * 100}%`}></span>
-			</div>
-			<p class="hint">
-				{t('study.session.xpToLevel', { into: progress.xpInto, next: progress.xpForNext, level: progress.level + 1 })}
-			</p>
-			<p class="streak">
-				<span aria-hidden="true">🔥</span> {t('study.session.streak')} <strong>{streak.current}</strong>
-				{t('study.session.streakDays', { count: streak.current })}
-			</p>
-			<Mascot level={progress.level} streak={streak.current} todayDone={streak.todayDone} size={72} />
-			<div class="actions">
-				<Button variant="primary" href={safeFrom(config.from)} onclick={(e: MouseEvent) => backToStudy(e, false)}>{t('study.session.done')}</Button>
-				{#if steps.length > 0}
-					<Button aria-keyshortcuts={ariaKeys(shortcuts.keysOf('study.back'))} onclick={() => void goBack()}>{t('study.session.regrade.summaryBack')}</Button>
-				{/if}
-			</div>
-		</Section>
+			{/snippet}
+		</SessionDone>
 	{:else if viewing !== null || currentItem !== undefined}
 		{@const item = shownCard?.item ?? viewing?.item ?? currentItem!}
 		{@const kindLabel = KIND_TASK_LABELS[item.kind]}
 		<StudyFace
 			{kindLabel}
 			onend={() => backToStudy(null, true)}
+			onmenu={menuCard !== null ? openMenu : undefined}
+			{menuOpen}
 			{...deckAndLevel(item)}
 			cardLabel={t('study.session.cardLabel', { kind: kindLabel })}
 			headingLabel={t('study.session.cardHeading', {
@@ -2059,14 +2188,6 @@ import type { Run } from '#lib/studycore/vacation.ts';
 				{#if viewing !== null}
 					<Button variant="plain" aria-keyshortcuts="Escape" onclick={() => void leaveBack()}
 						>{t('study.session.regrade.return')}</Button
-					>
-				{:else if resolved !== null && resolved.item.virtual !== true && !offlineSession}
-					<Button
-						variant="plain"
-						aria-label={t('study.session.suspendLabel')}
-						aria-keyshortcuts={ariaKeys(shortcuts.keysOf('study.suspend'))}
-						disabled={!canSuspend}
-						onclick={() => void suspendCurrent()}>{t('study.session.suspend')}</Button
 					>
 				{/if}
 			{/snippet}
@@ -2185,6 +2306,39 @@ import type { Run } from '#lib/studycore/vacation.ts';
 			{/if}
 		</StudyFace>
 	{/if}
+	{#if menuCard !== null}
+		{@const entry = menuCard.entry}
+		{@const last = lastStep}
+		{@const seen = reviewCountFor(menuCard.item.cardId, [...reviews, ...sessionReviews])}
+		<CardMenu
+			bind:open={menuOpen}
+			word={entry.written}
+			wordLang={entry.language}
+			line={`${KIND_TASK_LABELS[menuCard.item.kind]} · ${seen > 0 ? t('study.menu.seen', { count: seen }) : t('study.menu.new')}`}
+			{entry}
+			undo={last !== undefined && last.grade !== null && backAt === null
+				? t('study.menu.undoSub', { grade: GRADE_NAMES[last.grade], word: last.shown.entry.written })
+				: null}
+			editHref={offlineSession ? null : `/entry/${entry.id}?edit=1`}
+			entryHref={`/entry/${entry.id}`}
+			canBury={canSuspend}
+			canSuspend={canSuspend}
+			canReport={!offlineSession}
+			onundo={() => void goBack()}
+			onbury={() => void buryCurrent()}
+			onsuspend={() => void suspendCurrent()}
+			onreported={(sent) => {
+				if (sent) gradedMessage = t('study.menu.reported');
+			}}
+		/>
+	{/if}
+	{#if buryUndo !== null}
+		<UndoStrip
+			message={t('study.menu.buried')}
+			onaction={() => void undoBury()}
+			ondismiss={() => (buryUndo = null)}
+		/>
+	{/if}
 	<!-- Always present: each grade is announced once, after its card has gone. -->
 	<p class="graded visually-hidden" role="status" aria-live="polite">{gradedMessage}</p>
 </div>
@@ -2195,10 +2349,22 @@ import type { Run } from '#lib/studycore/vacation.ts';
 		padding: 0;
 	}
 
-	.summary-title {
-		margin: 0 0 var(--space-4);
-		font-size: var(--font-size-xl);
-		font-weight: var(--weight-strong);
+	.loading {
+		max-width: 34rem;
+		margin: var(--space-6) auto 0;
+	}
+
+	.back {
+		margin: 0;
+		text-align: center;
+	}
+
+	.back-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--hit);
+		color: var(--reading-accent);
+		font-weight: var(--weight-bold);
 	}
 
 	.hint {
@@ -2219,8 +2385,6 @@ import type { Run } from '#lib/studycore/vacation.ts';
 		margin: 0;
 		color: var(--readable-bad);
 		font-weight: var(--weight-strong);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
 	}
 
 	.card-state {
@@ -2229,74 +2393,4 @@ import type { Run } from '#lib/studycore/vacation.ts';
 		justify-items: start;
 	}
 
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		margin-top: var(--space-4);
-	}
-
-	.stats {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-4) var(--space-6);
-	}
-
-	.breakdown {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-4);
-		margin: var(--space-4) 0 0;
-		padding: 0;
-		list-style: none;
-		font-size: var(--font-size-s);
-		color: var(--readable-muted);
-	}
-
-	.breakdown strong {
-		color: var(--text);
-		font-weight: var(--weight-medium);
-	}
-
-	.bar {
-		height: 3px;
-		max-width: 20rem;
-		margin-bottom: var(--space-2);
-		border-radius: 3px;
-		background: var(--raised);
-		overflow: hidden;
-	}
-
-	.bar span {
-		display: block;
-		height: 100%;
-		background: var(--accent);
-	}
-
-	.streak {
-		margin: var(--space-3) 0;
-	}
-
-	.leeches {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-2);
-		margin: var(--space-3) 0 0;
-	}
-
-	.leeches a {
-		display: inline-flex;
-		align-items: center;
-		min-height: var(--hit);
-	}
-
-	@media (forced-colors: active) {
-		.bar {
-			outline: 1px solid CanvasText;
-		}
-		.bar span {
-			forced-color-adjust: none;
-			background: Highlight;
-		}
-	}
 </style>

@@ -12,6 +12,8 @@
 	import Face from '../Face.svelte';
 	import FaceStack from '../FaceStack.svelte';
 	import GradeRow from '../GradeRow.svelte';
+	import ChoiceGrid from '../ChoiceGrid.svelte';
+	import GradeSplit from '../GradeSplit.svelte';
 	import IconTile from '../IconTile.svelte';
 	import InlineChoice from '../InlineChoice.svelte';
 	import MasteryRing from '../MasteryRing.svelte';
@@ -411,6 +413,22 @@
 			<GradeRow label="Grade this card" items={grades} suggested={3} onpick={noop} />
 			<GradeRow label="Grade this card again" items={grades.map((g) => ({ ...g, note: 'your grade' }))} suggested={3} chosen={1} onpick={noop} />
 			<GradeRow label="Grading" items={grades} busy onpick={noop} />
+		</div>
+	</section>
+
+	<section data-gallery="ChoiceGrid">
+		<SectionHeading text="Answer choices" />
+		<div class="phone">
+			<ChoiceGrid label="Pick the word" big lang="zh-Hans" choices={[{ value: '故乡', key: { key: '1', text: '1' } }, { value: '家乡', key: { key: '2', text: '2' } }, { value: '故事', key: { key: '3', text: '3' } }, { value: '乡下', key: { key: '4', text: '4' } }]} onpick={noop} />
+			<ChoiceGrid label="Answered" big lang="zh-Hans" answered right="故乡" picked="家乡" choices={[{ value: '故乡' }, { value: '家乡' }, { value: '故事' }, { value: '乡下' }]} onpick={noop} />
+			<ChoiceGrid label="Three columns" columns={3} big lang="zh-Hans" choices={[{ value: '了' }, { value: '过' }, { value: '着' }]} onpick={noop} />
+		</div>
+	</section>
+
+	<section data-gallery="GradeSplit">
+		<SectionHeading text="Grade split" />
+		<div class="phone">
+			<GradeSplit items={[{ tone: 'again', label: 'Again', count: 2 }, { tone: 'hard', label: 'Hard', count: 3 }, { tone: 'good', label: 'Good', count: 12 }, { tone: 'easy', label: 'Easy', count: 3 }]} />
 		</div>
 	</section>
 
