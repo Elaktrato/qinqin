@@ -1,18 +1,17 @@
 <script lang="ts">
-	// One writing system: its progress, the practice modes and the chart. A cell opens its detail (sound, key,
-	// notes); Hangul also shows how a syllable block is built.
+	// One writing system: its progress, the practice modes and the chart. A cell opens its letter in a sheet (sound,
+	// stage, key, notes, Write it: the ScriptsLetter board); Hangul also links to how a syllable block is built.
 	import { t } from '#lib/i18n/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { fetchStrokeData } from '#lib/writing/strokeData.ts';
 	import { formatNumber } from '#lib/i18n/format.ts';
-	import PlayButton from '#lib/components/PlayButton.svelte';
-	import { Button, Row, SectionHeading, StageKey, StageMark, Tabs } from '#lib/ui/index.ts';
+		import { Button, Row, SectionHeading, StageKey, StageMark, Tabs } from '#lib/ui/index.ts';
 	import { stageLabel } from '#lib/stages/stages.ts';
 	import { chartGroups, type ChartCell } from './chart';
 	import { groupLabel, keyboardNote, modeHint, modeLabel, systemLabel } from './labels';
 	import { summarise, type ItemState } from './progress';
 	import { scriptsHref } from './route';
-	import SyllableBuilder from './SyllableBuilder.svelte';
+	import LetterSheet from './LetterSheet.svelte';
 	import { canWrite, MODES, type ScriptItem, type ScriptSystem } from './types';
 	import { hidesRomaji, practiceModes } from './romaji';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
@@ -32,8 +31,8 @@
 	const session = useSession();
 
 	// One writing system (#204, kana #63; the Scripts board, #360): the systems as underline tabs, "n of m known", the
-	// chart as stage marks (lib/stages scriptStage) with the sound under each unless romaji are hidden, a cell's detail
-	// under the chart, and the practice modes at the bottom — the first one the view's primary.
+	// chart as stage marks (lib/stages scriptStage) with the sound under each unless romaji are hidden, a cell's letter
+	// sheet, and the practice modes at the bottom — the first one the view's primary.
 	// The write mode needs the server's Japanese stroke pack (KanjiVG): ask for the first letter once and offer
 	// the mode only when it is there. Until the answer is known the mode is not shown; a failed ask counts as no.
 	let strokesReady = $state<boolean | null>(null);
@@ -69,6 +68,11 @@
 
 	let openId = $state<string | null>(null);
 	const open = $derived(system.items.find((i) => i.id === openId) ?? null);
+	const openCell = $derived(open === null ? null : (groups.flatMap((g) => g.cells).find((c) => c.item.id === open.id) ?? null));
+	let sheetOpen = $state(false);
+	$effect(() => {
+		if (!sheetOpen) openId = null;
+	});
 
 	const cellLabel = (c: ChartCell): string =>
 		noRomaji
@@ -84,7 +88,8 @@
 	const modeHref = (mode: (typeof modes)[number]) => scriptsHref({ view: 'practice', system: system.id, mode });
 
 	function toggle(item: ScriptItem): void {
-		openId = openId === item.id ? null : item.id;
+		openId = item.id;
+		sheetOpen = true;
 	}
 </script>
 
@@ -103,7 +108,7 @@
 		<ul class="cells">
 			{#each group.cells as cell (cell.item.id)}
 				<li>
-					<button type="button" class="cell" data-stage={cell.stage} data-due={cell.due} aria-pressed={openId === cell.item.id} aria-label={cellLabel(cell)} onclick={() => toggle(cell.item)}>
+					<button type="button" class="cell" data-stage={cell.stage} data-due={cell.due} aria-haspopup="dialog" aria-label={cellLabel(cell)} onclick={() => toggle(cell.item)}>
 						<span aria-hidden="true"><StageMark glyph={cell.item.glyph} stage={cell.stage} lang={system.language} size={22} /></span>
 						{#if !noRomaji}<span class="roman" aria-hidden="true">{cell.item.roman}</span>{/if}
 					</button>
@@ -113,28 +118,21 @@
 	{/each}
 	<div class="key"><StageKey /></div>
 
-	{#if open}
-		<div class="detail" role="region" aria-live="polite" aria-label={open.glyph}>
-			<span class="big" lang={system.language}>{open.lower === undefined ? open.glyph : `${open.glyph} ${open.lower}`}</span>
-			<span class="sound">{open.roman}</span>
-			<PlayButton clips={[]} speakText={open.sound} lang={system.language} {deviceVoice} label={open.glyph} />
-			{#if open.key}<p class="note">{t('scripts.detail.keyboard', { key: open.key })}</p>{/if}
-			{#if open.lookalike}<p class="note">{t('scripts.detail.lookalike')}</p>{/if}
-			{#if open.note}<p class="note">{open.note}</p>{/if}
-		</div>
-	{/if}
 </section>
 
-{#if system.id === 'hangul'}
-	<SyllableBuilder {system} {deviceVoice} />
+{#if open && openCell}
+	<LetterSheet bind:open={sheetOpen} item={open} {system} stage={openCell.stage} writeHref={modes.includes('write') ? modeHref('write') : null} {deviceVoice} />
 {/if}
 
-{#if rest.length > 0}
+{#if rest.length > 0 || system.id === 'hangul'}
 	<section aria-labelledby="scripts-more-modes">
 		<SectionHeading id="scripts-more-modes" text={t('scripts.practice.more')} />
 		{#each rest as mode (mode)}
 			<Row href={modeHref(mode)} label={modeLabel(mode)} sub={mode === 'type' ? keyboardNote(system.id) || modeHint(mode) : modeHint(mode)} />
 		{/each}
+		{#if system.id === 'hangul'}
+			<Row href={scriptsHref({ view: 'build', system: system.id })} label={t('scripts.build.title')} sub={t('scripts.build.hint')} />
+		{/if}
 	</section>
 {/if}
 {#if writeMissing}
@@ -195,7 +193,7 @@
 		color: inherit;
 		cursor: pointer;
 	}
-	.cell[aria-pressed='true'] {
+	.cell:hover {
 		background: var(--raised);
 	}
 	.cell:focus-visible {
@@ -207,25 +205,6 @@
 	}
 	.key {
 		margin-top: var(--space-3);
-	}
-	.detail {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-3);
-		margin-block-start: var(--space-4);
-		padding-block-start: var(--space-3);
-		border-top: 1px solid var(--hair);
-	}
-	.detail .note {
-		flex-basis: 100%;
-		margin: 0;
-	}
-	.big {
-		font-size: var(--font-size-xxl);
-	}
-	.sound {
-		font-size: var(--font-size-l);
 	}
 	.dock {
 		position: sticky;
