@@ -37,33 +37,30 @@ afterEach(() => {
 	ctx.session.features.set({ list: [], status: 'idle' });
 });
 
-const fieldset = () => screen.findByRole('group', { name: 'Heatmap layout' });
+const fieldset = () => screen.findByRole('radiogroup', { name: 'Heatmap layout' });
 
 describe('Settings -> Home: the heatmap layout', () => {
 	it('shows a Heatmap layout fieldset with three radios on the activity-heatmap row, garden checked by default', async () => {
 		render(HomeLayoutEditor, { context: ctx.context });
 		const group = await fieldset();
-		const radios = within(group).getAllByRole('radio') as HTMLInputElement[];
-		expect(radios.map((r) => r.value)).toEqual(['garden', 'month', 'week']);
-		expect(within(group).getByRole('radio', { name: 'Garden grid' })).toHaveProperty('checked', true);
-		expect(within(group).getByRole('radio', { name: 'Month calendar' })).toBeTruthy();
-		const week = within(group).getByRole('radio', { name: 'This week' });
-		// Each option's one-line description is linked.
-		const described = document.getElementById(week.getAttribute('aria-describedby') ?? '');
-		expect(described?.textContent).toMatch(/seven/i);
+		expect(within(group).getAllByRole('radio')).toHaveLength(3);
+		expect(within(group).getByRole('radio', { name: /^Garden grid/ }).getAttribute('aria-checked')).toBe('true');
+		expect(within(group).getByRole('radio', { name: /^Month calendar/ })).toBeTruthy();
+		// Each option's one-line description is part of it.
+		expect(within(group).getByRole('radio', { name: /^This week/ }).textContent).toMatch(/seven/i);
 	});
 
 	it('checks the stored layout', async () => {
 		vi.mocked(loadWidgetOptions).mockResolvedValue({ row: null, heatmapLayout: 'week' });
 		render(HomeLayoutEditor, { context: ctx.context });
 		const group = await fieldset();
-		await waitFor(() => expect(within(group).getByRole('radio', { name: 'This week' })).toHaveProperty('checked', true));
+		await waitFor(() => expect(within(group).getByRole('radio', { name: /^This week/ }).getAttribute('aria-checked')).toBe('true'));
 	});
 
 	it('choosing Month saves through saveHeatmapLayout and announces it', async () => {
 		render(HomeLayoutEditor, { context: ctx.context });
 		const group = await fieldset();
-		await fireEvent.click(within(group).getByRole('radio', { name: 'Month calendar' }));
+		await fireEvent.click(within(group).getByRole('radio', { name: /^Month calendar/ }));
 		await waitFor(() => expect(saveHeatmapLayout).toHaveBeenCalledWith('month'));
 		await waitFor(() => expect(document.querySelector('[aria-live="polite"]')?.textContent).toBe('Heatmap layout: Month calendar.'));
 	});
@@ -72,8 +69,8 @@ describe('Settings -> Home: the heatmap layout', () => {
 		vi.mocked(saveHeatmapLayout).mockRejectedValue(new Error('offline'));
 		render(HomeLayoutEditor, { context: ctx.context });
 		const group = await fieldset();
-		await fireEvent.click(within(group).getByRole('radio', { name: 'This week' }));
-		await waitFor(() => expect(within(group).getByRole('radio', { name: 'Garden grid' })).toHaveProperty('checked', true));
+		await fireEvent.click(within(group).getByRole('radio', { name: /^This week/ }));
+		await waitFor(() => expect(within(group).getByRole('radio', { name: /^Garden grid/ }).getAttribute('aria-checked')).toBe('true'));
 		expect(within(group).getByText(/Could\ not\ save\ the\ heatmap\ layout\ \(The\ server\ did\ not\ answer\.\)\./)).toBeTruthy();
 		expect(document.querySelector('[aria-live="polite"]')?.textContent).toMatch(/Could not save the heatmap layout/);
 	});
@@ -85,17 +82,17 @@ describe('Settings -> Home: the heatmap layout', () => {
 			.mockResolvedValue(undefined);
 		render(HomeLayoutEditor, { context: ctx.context });
 		const group = await fieldset();
-		await fireEvent.click(within(group).getByRole('radio', { name: 'Month calendar' }));
-		await fireEvent.click(within(group).getByRole('radio', { name: 'This week' }));
-		await fireEvent.click(within(group).getByRole('radio', { name: 'Garden grid' }));
-		await fireEvent.click(within(group).getByRole('radio', { name: 'This week' }));
+		await fireEvent.click(within(group).getByRole('radio', { name: /^Month calendar/ }));
+		await fireEvent.click(within(group).getByRole('radio', { name: /^This week/ }));
+		await fireEvent.click(within(group).getByRole('radio', { name: /^Garden grid/ }));
+		await fireEvent.click(within(group).getByRole('radio', { name: /^This week/ }));
 		// Only the first is in flight; the rest wait and collapse into the newest.
 		expect(saveHeatmapLayout).toHaveBeenCalledTimes(1);
 		failMonth(new Error('offline'));
 		await waitFor(() => expect(saveHeatmapLayout).toHaveBeenCalledTimes(2));
 		expect(vi.mocked(saveHeatmapLayout).mock.calls[1]).toEqual(['week']);
 		await waitFor(() => expect(document.querySelector('[aria-live="polite"]')?.textContent).toBe('Heatmap layout: This week.'));
-		expect(within(group).getByRole('radio', { name: 'This week' })).toHaveProperty('checked', true);
+		expect(within(group).getByRole('radio', { name: /^This week/ }).getAttribute('aria-checked')).toBe('true');
 		expect(within(group).queryByText(/Could not save the heatmap layout/)).toBeNull();
 	});
 
@@ -103,31 +100,28 @@ describe('Settings -> Home: the heatmap layout', () => {
 		vi.mocked(saveHeatmapLayout).mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error('offline'));
 		render(HomeLayoutEditor, { context: ctx.context });
 		const group = await fieldset();
-		await fireEvent.click(within(group).getByRole('radio', { name: 'Month calendar' }));
+		await fireEvent.click(within(group).getByRole('radio', { name: /^Month calendar/ }));
 		await waitFor(() => expect(document.querySelector('[aria-live="polite"]')?.textContent).toBe('Heatmap layout: Month calendar.'));
-		await fireEvent.click(within(group).getByRole('radio', { name: 'This week' }));
-		await waitFor(() => expect(within(group).getByRole('radio', { name: 'Month calendar' })).toHaveProperty('checked', true));
+		await fireEvent.click(within(group).getByRole('radio', { name: /^This week/ }));
+		await waitFor(() => expect(within(group).getByRole('radio', { name: /^Month calendar/ }).getAttribute('aria-checked')).toBe('true'));
 		expect(within(group).getByText(/Could\ not\ save\ the\ heatmap\ layout\ \(The\ server\ did\ not\ answer\.\)\./)).toBeTruthy();
 	});
 
 	it('is hairline rows with base Buttons and no primary action (it saves on change, #106)', async () => {
 		render(HomeLayoutEditor, { context: ctx.context });
 		await fieldset();
-		expect(document.querySelectorAll('.items .item').length).toBeGreaterThan(0);
+		expect(screen.getAllByRole('switch').length).toBeGreaterThan(0);
 		// A change saves itself: the view has no primary action.
 		expect(primaryActions(document.body)).toHaveLength(0);
-		const up = screen.getAllByRole('button', { name: /^Move .* up$/ })[0];
-		expect(up.className).toContain('button');
-		expect(up.className).toContain('plain');
-		const reset = screen.getByRole('button', { name: 'Reset to default' });
-		expect(reset.className).toContain('secondary');
+		// The library's SortList moves the rows (Move up / Move down named after the widget).
+		expect(screen.getAllByRole('button', { name: /^Move .* up$/ }).length).toBeGreaterThan(0);
 	});
 
 	it('the fieldset is shown only while the widget is on the home page', async () => {
 		vi.mocked(loadLayout).mockResolvedValue(['daily-goal']);
 		render(HomeLayoutEditor, { context: ctx.context });
 		await screen.findByRole('heading', { name: 'On the home page' });
-		expect(screen.queryByRole('group', { name: 'Heatmap layout' })).toBeNull();
+		expect(screen.queryByRole('radiogroup', { name: 'Heatmap layout' })).toBeNull();
 	});
 });
 
@@ -136,14 +130,14 @@ describe('Settings -> Home with a feature switched off', () => {
 		ctx.session.features.set({ list: [{ id: 'flashcards', enabled: true }, { id: 'stats', enabled: true }], status: 'ready' });
 		const { unmount } = render(HomeLayoutEditor, { context: ctx.context });
 		await fieldset();
-		expect(screen.getAllByText('Flashcards', { selector: '.items strong' })).toHaveLength(1);
+		expect(screen.getAllByRole('switch', { name: /^Flashcards/ })).toHaveLength(1);
 		unmount();
 		ctx.session.features.set({ list: [{ id: 'flashcards', enabled: false }, { id: 'stats', enabled: true }], status: 'ready' });
 		render(HomeLayoutEditor, { context: ctx.context });
 		await fieldset();
 		// No row; the parked note says it stays in the layout for when the feature is back.
-		expect(screen.queryAllByText('Flashcards', { selector: '.items strong' })).toHaveLength(0);
-		expect(screen.queryByText('Words', { selector: '.items strong' })).toBeNull();
+		expect(screen.queryAllByRole('switch', { name: /^Flashcards/ })).toHaveLength(0);
+		expect(screen.queryByRole('switch', { name: /^Words/ })).toBeNull();
 	});
 });
 
@@ -153,10 +147,10 @@ describe('Settings -> Home with Stats switched off (#295)', () => {
 		ctx.session.features.set({ list: [{ id: 'flashcards', enabled: true }, { id: 'stats', enabled: false }], status: 'ready' });
 		render(HomeLayoutEditor, { context: ctx.context });
 		await screen.findByRole('heading', { name: 'On the home page' });
-		const rows = [...document.querySelectorAll('.items strong')].map((el) => el.textContent);
+		const rows = [...document.querySelectorAll('[data-widget]')].map((el) => el.querySelector('[role="switch"] .label')?.textContent ?? '');
 		expect(rows).toEqual(expect.arrayContaining(['Flashcards', 'Daily goals']));
 		for (const title of ['Activity', 'Words', 'Summary', 'Reviews per day', 'Characters']) expect(rows).not.toContain(title);
-		expect(screen.queryByRole('group', { name: 'Heatmap layout' })).toBeNull();
+		expect(screen.queryByRole('radiogroup', { name: 'Heatmap layout' })).toBeNull();
 		const parked = document.querySelector('.parked')?.textContent ?? '';
 		expect(parked).toContain('Activity (Stats)');
 		expect(parked).toContain('Words (Stats)');

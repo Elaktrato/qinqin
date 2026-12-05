@@ -70,7 +70,7 @@ test('a group denies uploads and a group admin turns the theme off; the member s
 	const leePage = await signedInPage(browser, baseURL!, lee);
 	await leePage.goto('/settings?tab=appearance');
 	await expect(leePage.getByText(msg('groups.permissions.off.changeTheme'))).toBeVisible();
-	await expect(leePage.getByRole('group', { name: msg('settings.appearance.mode.legend') })).toHaveCount(0);
+	await expect(leePage.getByRole('radiogroup', { name: msg('settings.appearance.mode.legend') })).toHaveCount(0);
 	const upload = await fetch(`${server.url}/api/library/import`, {
 		method: 'POST',
 		headers: { authorization: `Bearer ${lee.api.token}`, 'content-type': 'application/json' },

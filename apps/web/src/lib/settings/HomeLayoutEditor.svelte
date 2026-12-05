@@ -1,5 +1,8 @@
 <script lang="ts">
-	// Settings → Home: which widgets the home page shows, and in what
+	// Settings → Home and navigation → Home (#366, the SettingsLayout board): the widgets on the home page as switch
+	// rows in a SortList (drag, or Move up / Move down), the ones off below, the activity calendar's layout, and
+	// Reset to default as quiet text behind a confirmation.
+	// Which widgets the home page shows, and in what
 	// order. The layout is one list per user (every workspace and device
 	// shares it), so widgets that do not apply to the active workspace's
 	// language are still listed and can be switched; the editor changes
@@ -14,7 +17,6 @@
 	import {
 		displayItems,
 		editableLayout,
-		moveWidget,
 		moveWidgetTo,
 		resetLayout,
 		toggleWidget,
@@ -31,7 +33,7 @@
 	} from '#lib/widgets/options.ts';
 	import type { MessageKey } from '#lib/i18n/index.ts';
 	import { allWidgets } from '#lib/widgets/registry.ts';
-	import { Button, Chip, Panel, Section } from '#lib/ui/index.ts';
+	import { ActionPair, Button, ConfirmSheet, RadioList, Section, SortList, SwitchRow } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { rememberHeatmapLayout, rememberLayout } from '#lib/widgets/homeData.ts';
 
@@ -48,8 +50,6 @@
 	let saveError = $state('');
 	let announcement = $state('');
 	let confirmingReset = $state(false);
-	let resetButton = $state<HTMLElement | undefined>(undefined);
-	let resetConfirm = $state<HTMLElement | undefined>(undefined);
 
 	// The home heatmap's layout (the `widget-options` row, separate from the
 	// layout): saved on change, re-read before the write so other keys survive.
@@ -248,163 +248,83 @@
 		);
 		// The row moved between the groups: keep focus on its switch.
 		await tick();
-		document.getElementById(`widget-switch-${item.widget.id}`)?.focus();
+		document.querySelector<HTMLElement>(`[data-widget="${item.widget.id}"] [role="switch"]`)?.focus();
 	}
 
-	function movedMessage(item: EditorItem, next: string[]): string {
-		const { position, count } = positionOf(item.widget.id, next);
-		return t('settings.home.moved', { widget: item.widget.title, position, count });
+	// SortList moves a row (drag, or Move up / Move down with focus kept) and announces the new place itself.
+	function moveTo(id: string, index: number): void {
+		apply(moveWidgetTo(stored, id, index, listed), '');
 	}
 
-	async function move(item: EditorItem, direction: -1 | 1): Promise<void> {
-		const next = moveWidget(stored, item.widget.id, direction, listed);
-		apply(next, movedMessage(item, next));
-		// Keep focus on the button pressed; at an end it is disabled now,
-		// so the other one takes it.
-		await tick();
-		const id = item.widget.id;
-		const same = document.getElementById(`widget-${direction < 0 ? 'up' : 'down'}-${id}`);
-		const other = document.getElementById(`widget-${direction < 0 ? 'down' : 'up'}-${id}`);
-		if (same instanceof HTMLButtonElement && !same.disabled) same.focus();
-		else other?.focus();
-	}
-
-	async function askReset(): Promise<void> {
-		confirmingReset = true;
-		await tick();
-		resetConfirm?.focus();
-	}
-
-	async function closeReset(reset: boolean): Promise<void> {
+	function confirmReset(): void {
 		confirmingReset = false;
-		if (reset) apply(resetLayout(), t('settings.home.wasReset'));
-		await tick();
-		resetButton?.focus();
-	}
-
-	// Drag to reorder: an enhancement for pointers only. The handle is not
-	// focusable; the Move up / Move down buttons are the full keyboard path.
-	let drag = $state<{
-		id: string;
-		pointerId: number;
-		startY: number;
-		dy: number;
-		from: number;
-		target: number;
-	} | null>(null);
-	const rows: Record<string, HTMLLIElement> = {};
-
-	function dragStart(event: PointerEvent, item: EditorItem): void {
-		if (event.button !== 0 || item.position === null) return;
-		event.preventDefault();
-		(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-		drag = {
-			id: item.widget.id,
-			pointerId: event.pointerId,
-			startY: event.clientY,
-			dy: 0,
-			from: item.position - 1,
-			target: item.position - 1
-		};
-	}
-
-	function dragMove(event: PointerEvent): void {
-		if (!drag || event.pointerId !== drag.pointerId) return;
-		drag.dy = event.clientY - drag.startY;
-		// The target is how many other rows have their middle above the
-		// pointer; the other rows do not move while dragging.
-		let target = 0;
-		for (const item of onItems) {
-			if (item.widget.id === drag.id) continue;
-			const box = rows[item.widget.id]?.getBoundingClientRect();
-			if (box && box.top + box.height / 2 < event.clientY) target++;
-		}
-		drag.target = target;
-	}
-
-	function dragEnd(event: PointerEvent): void {
-		if (!drag || event.pointerId !== drag.pointerId) return;
-		const { id, from, target } = drag;
-		drag = null;
-		if (event.type !== 'pointerup' || target === from) return;
-		const item = onItems.find((candidate) => candidate.widget.id === id);
-		if (!item) return;
-		const next = moveWidgetTo(stored, id, target, listed);
-		apply(next, movedMessage(item, next));
-	}
-
-	function dropMark(index: number): 'before' | 'after' | null {
-		if (!drag || drag.target === drag.from || index !== drag.target) return null;
-		return drag.target < drag.from ? 'before' : 'after';
+		apply(resetLayout(), t('settings.home.wasReset'));
 	}
 </script>
 
-<h2>{t('settings.home.title')}</h2>
-<p class="hint">{t('settings.home.hint')}</p>
+<Section title={t('settings.home.title')}>
+	<p class="hint">{t('settings.home.hint')}</p>
+	<p class="sr-only" aria-live="polite">{announcement}</p>
 
-<p class="sr-only" aria-live="polite">{announcement}</p>
-
-{#if loadStatus === 'loading'}
-	<p>{t('settings.home.loading')}</p>
-{:else if loadStatus === 'error'}
-	<p class="error" role="alert">{loadError}</p>
-	<Button onclick={load}>{t('settings.home.retry')}</Button>
-{:else}
-	<div class="toolbar">
-		<span class="save-status" class:failed={saveStatus === 'error'}>
+	{#if loadStatus === 'loading'}
+		<p>{t('settings.home.loading')}</p>
+	{:else if loadStatus === 'error'}
+		<p class="error" role="alert">{loadError}</p>
+		<Button onclick={load}>{t('settings.home.retry')}</Button>
+	{:else}
+		<p class="save-status" class:failed={saveStatus === 'error'}>
 			{#if saveStatus === 'saving'}
 				{t('common.state.saving')}
 			{:else if saveStatus === 'saved'}
 				{t('settings.home.saved')}
 			{/if}
-		</span>
-		{#if confirmingReset}
-			<span class="confirm" role="group" aria-label={t('settings.home.resetLabel')}>
-				<span>{t('settings.home.resetConfirm', { widgets: defaultTitles })}</span>
-				<Button bind:element={resetConfirm} onclick={() => closeReset(true)}>{t('settings.home.reset')}</Button>
-				<Button variant="plain" onclick={() => closeReset(false)}>{t('common.action.cancel')}</Button>
-			</span>
-		{:else}
-			<Button bind:element={resetButton} disabled={isDefault} onclick={askReset}>
-				{t('settings.home.resetLabel')}
-			</Button>
-		{/if}
-	</div>
-
-	{#if saveStatus === 'error'}
-		<div class="save-error" role="alert">
-			<p>{t('settings.home.saveFailed', { reason: saveError })}</p>
-			<Button onclick={persist}>{t('settings.home.retry')}</Button>
-			<Button variant="plain" onclick={discard}>{t('settings.home.discard')}</Button>
-		</div>
-	{/if}
-
-	{#if session.features.status === 'loading' || session.features.status === 'idle'}
-		<p class="hint">{t('settings.home.loadingFeatures')}</p>
-	{:else if session.features.status === 'error'}
-		<p class="error">
-			{t('settings.home.featuresFailed')}
-			<Button variant="plain" onclick={() => session.features.load()}>{t('settings.home.retry')}</Button>
 		</p>
-	{/if}
 
+		{#if saveStatus === 'error'}
+			<div class="save-error" role="alert">
+				<p>{t('settings.home.saveFailed', { reason: saveError })}</p>
+				<Button onclick={persist}>{t('settings.home.retry')}</Button>
+				<Button variant="plain" onclick={discard}>{t('settings.home.discard')}</Button>
+			</div>
+		{/if}
+
+		{#if session.features.status === 'loading' || session.features.status === 'idle'}
+			<p class="hint">{t('settings.home.loadingFeatures')}</p>
+		{:else if session.features.status === 'error'}
+			<p class="error">
+				{t('settings.home.featuresFailed')}
+				<Button variant="plain" onclick={() => session.features.load()}>{t('settings.home.retry')}</Button>
+			</p>
+		{/if}
+	{/if}
+</Section>
+
+{#if loadStatus === 'ready'}
 	<Section title={t('settings.home.on')} level={3}>
 		{#if onItems.length === 0}
 			<p class="hint">{t('settings.home.noWidgets')}</p>
 		{:else}
-			<ol class="items">
-				{#each onItems as item, index (item.widget.id)}
-					{@render row(item, index)}
-				{/each}
-			</ol>
+			<div class="items">
+				<SortList
+					items={onItems}
+					key={(item) => item.widget.id}
+					name={(item) => item.widget.title}
+					label={t('settings.home.on')}
+					onmove={(id, index) => moveTo(String(id), index)}
+				>
+					{#snippet row(item)}
+						{@render widgetSwitch(item)}
+					{/snippet}
+				</SortList>
+			</div>
 		{/if}
 	</Section>
 
 	{#if offItems.length > 0}
 		<Section title={t('settings.home.off')} level={3}>
-			<ul class="items">
-				{#each offItems as item, index (item.widget.id)}
-					{@render row(item, index)}
+			<ul class="items off">
+				{#each offItems as item (item.widget.id)}
+					<li>{@render widgetSwitch(item)}</li>
 				{/each}
 			</ul>
 		</Section>
@@ -418,6 +338,19 @@
 		</p>
 	{/if}
 
+	{#if onItems.some((item) => item.widget.id === 'activity-heatmap')}
+		<Section title={t('settings.home.heatmapLayout')} level={3}>
+			<RadioList
+				label={t('settings.home.heatmapLayout')}
+				value={heatmapLayout}
+				options={HEATMAP_LAYOUTS.map((option) => ({ value: option, label: t(LAYOUT_TEXT[option].label), sub: t(LAYOUT_TEXT[option].description) }))}
+				onchange={(v) => void chooseLayout(v as HeatmapLayout)}
+			/>
+			<p class="hint">{t('settings.home.layoutStats')}</p>
+			{#if layoutError}<p class="error">{layoutError}</p>{/if}
+		</Section>
+	{/if}
+
 	<Section title={t('settings.home.preview')} level={3}>
 		<p class="hint">
 			{language ? t('settings.home.previewHintLanguage', { language }) : t('settings.home.previewHint')}
@@ -425,438 +358,101 @@
 		{#if preview.length === 0}
 			<p class="preview-empty">{t('settings.home.previewEmpty')}</p>
 		{:else}
-			<!-- Panel raised: the arrangement preview is a separate object (#106). -->
-			<Panel raised>
-				<ol class="preview">
-					{#each preview as { widget, span } (widget.id)}
-						<li class:span>{widget.title}</li>
-					{/each}
-				</ol>
-			</Panel>
+			<ol class="preview">
+				{#each preview as { widget, span } (widget.id)}
+					<li class:span>{widget.title}</li>
+				{/each}
+			</ol>
 		{/if}
 	</Section>
+
+	{#if !isDefault}
+		<ActionPair quiet={{ label: t('settings.home.resetLabel'), onclick: () => (confirmingReset = true) }} />
+	{/if}
+	<ConfirmSheet
+		bind:open={confirmingReset}
+		title={t('settings.home.resetLabel')}
+		text={t('settings.home.resetConfirm', { widgets: defaultTitles })}
+		confirmLabel={t('settings.home.reset')}
+		onconfirm={confirmReset}
+	/>
 {/if}
 
-{#snippet row(item: EditorItem, index: number)}
-	{@const id = item.widget.id}
-	{@const mark = item.on ? dropMark(index) : null}
-	<li
-		class="item"
-		class:off={!item.on}
-		class:dragging={drag?.id === id}
-		class:drop-before={mark === 'before'}
-		class:drop-after={mark === 'after'}
-		style:transform={drag?.id === id ? `translateY(${drag.dy}px)` : undefined}
-		bind:this={rows[id]}
-	>
-		{#if item.on && onItems.length > 1}
-			<span
-				class="handle"
-				aria-hidden="true"
-				title={t('settings.home.drag')}
-				onpointerdown={(event) => dragStart(event, item)}
-				onpointermove={dragMove}
-				onpointerup={dragEnd}
-				onpointercancel={dragEnd}
-			>
-				<svg viewBox="0 0 12 20" width="12" height="20" fill="currentColor">
-					<circle cx="3" cy="4" r="1.6" /><circle cx="9" cy="4" r="1.6" />
-					<circle cx="3" cy="10" r="1.6" /><circle cx="9" cy="10" r="1.6" />
-					<circle cx="3" cy="16" r="1.6" /><circle cx="9" cy="16" r="1.6" />
-				</svg>
-			</span>
-		{/if}
-		<div class="text">
-			<div class="title-row">
-				<strong id="widget-title-{id}">{item.widget.title}</strong>
-				<Chip>{ownerLabel(item.widget.owner)}</Chip>
-				{#if item.position !== null}
-					<span class="position">{t('settings.home.position', { position: item.position, count: item.onCount })}</span>
-				{/if}
-			</div>
-			<p class="description" id="widget-description-{id}">{item.widget.description}</p>
-			{#if !item.applies}
-				<p class="reason" id="widget-reason-{id}">
-					{t('settings.home.notFor', { language })}
-					{item.on ? t('settings.home.hiddenHere') : t('settings.home.ifAdded')}
-				</p>
-			{/if}
-			{#if id === 'activity-heatmap' && item.on}
-				<fieldset class="heatmap-layout">
-					<legend>{t('settings.home.heatmapLayout')}</legend>
-					{#each HEATMAP_LAYOUTS as option (option)}
-						<div class="layout-option">
-							<input
-								type="radio"
-								name="heatmap-layout"
-								id="heatmap-layout-{option}"
-								value={option}
-								checked={heatmapLayout === option}
-								aria-describedby="heatmap-layout-{option}-description"
-								onchange={() => chooseLayout(option)}
-							/>
-							<span>
-								<label class="layout-name" for="heatmap-layout-{option}">{t(LAYOUT_TEXT[option].label)}</label>
-								<span class="layout-description" id="heatmap-layout-{option}-description">
-									{t(LAYOUT_TEXT[option].description)}
-								</span>
-							</span>
-						</div>
-					{/each}
-					<p class="layout-note">{t('settings.home.layoutStats')}</p>
-					{#if layoutError}
-						<p class="error">{layoutError}</p>
-					{/if}
-				</fieldset>
-			{/if}
-		</div>
-		<div class="controls">
-			<label class="switch">
-				<input
-					type="checkbox"
-					role="switch"
-					id="widget-switch-{id}"
-					checked={item.on}
-					aria-labelledby="widget-switch-label-{id} widget-title-{id}"
-					aria-describedby="widget-description-{id}{item.applies ? '' : ` widget-reason-${id}`}"
-					onchange={(event) => toggle(item, event.currentTarget.checked)}
-				/>
-				<span class="track" aria-hidden="true"></span>
-				<span id="widget-switch-label-{id}">{t('settings.home.on')}</span>
-			</label>
-			{#if item.on}
-				<span class="moves">
-					<Button
-						variant="plain"
-						id="widget-up-{id}"
-						disabled={item.position === 1}
-						aria-label={t('settings.home.moveUpLabel', { widget: item.widget.title })}
-						onclick={() => move(item, -1)}>{t('settings.home.moveUp')}</Button
-					>
-					<Button
-						variant="plain"
-						id="widget-down-{id}"
-						disabled={item.position === item.onCount}
-						aria-label={t('settings.home.moveDownLabel', { widget: item.widget.title })}
-						onclick={() => move(item, 1)}>{t('settings.home.moveDown')}</Button
-					>
-				</span>
-			{/if}
-		</div>
-	</li>
+{#snippet widgetSwitch(item: EditorItem)}
+	<div class="widget" data-widget={item.widget.id}>
+		<SwitchRow
+			label={item.widget.title}
+			sub={item.applies ? item.widget.description : `${item.widget.description} ${t('settings.home.notFor', { language })} ${item.on ? t('settings.home.hiddenHere') : t('settings.home.ifAdded')}`}
+			checked={item.on}
+			onchange={(on) => void toggle(item, on)}
+		/>
+	</div>
 {/snippet}
 
 <style>
 	.hint {
-		color: var(--readable-muted);
-	}
-
-	.heatmap-layout {
-		display: grid;
-		gap: var(--space-2);
-		margin: var(--space-3) 0 0;
-		padding: 0;
-		border: 0;
-	}
-
-	.heatmap-layout legend {
-		padding: 0;
-		margin-bottom: var(--space-2);
-		font-size: var(--font-size-label);
-		color: var(--readable-muted);
-	}
-
-	.layout-option {
-		display: flex;
-		align-items: flex-start;
-		gap: var(--space-2);
-	}
-
-	.layout-option label {
-		cursor: pointer;
-	}
-
-	.layout-option input {
-		margin-top: 0.2rem;
-	}
-
-	.layout-option input:focus-visible {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
-	}
-
-	.layout-name {
-		display: block;
-		font-weight: var(--weight-medium);
-	}
-
-	.layout-description,
-	.layout-note {
-		display: block;
-		font-size: var(--font-size-s);
-		color: var(--readable-muted);
-	}
-
-	.layout-note {
 		margin: 0;
-	}
-
-	.toolbar {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: flex-end;
-		gap: var(--space-2) var(--space-3);
-		min-height: var(--hit);
-	}
-
-	.save-status {
-		margin-right: auto;
 		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
-
-	.confirm {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-2);
-	}
-
-	/* One hairline row per widget, not a card (#106). */
 	.items {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
-
-	.item {
-		position: relative;
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-start;
-		gap: var(--space-2) var(--space-3);
-		padding-block: var(--space-3);
-	}
-
-	.item + .item {
-		border-top: 1px solid var(--hair);
-	}
-
-	.item.off .title-row {
-		color: var(--readable-muted);
-	}
-
-	.item.dragging {
-		z-index: 1;
-		box-shadow: var(--shadow-float);
-	}
-
-	.item.drop-before::before,
-	.item.drop-after::after {
-		content: '';
-		position: absolute;
-		left: 0;
-		right: 0;
-		height: 3px;
-		border-radius: 2px;
-		background: var(--accent);
-	}
-
-	.item.drop-before::before {
-		top: -0.3rem;
-	}
-
-	.item.drop-after::after {
-		bottom: -0.3rem;
-	}
-
-	.handle {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 1.75rem;
-		min-height: var(--hit);
-		margin-left: -0.35rem;
-		cursor: grab;
-		touch-action: none;
-		color: var(--readable-muted);
-	}
-
-	.dragging .handle {
-		cursor: grabbing;
-	}
-
-	.text {
-		flex: 1 1 14rem;
-		min-width: 0;
-	}
-
-	.title-row {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: var(--space-1) var(--space-2);
-	}
-
-	.position {
-		font-size: var(--font-size-label);
-		color: var(--readable-muted);
-	}
-
-	.description,
-	.reason {
-		margin: var(--space-1) 0 0;
-	}
-
-	.description {
-		color: var(--readable-muted);
-	}
-
-	/* Why the widget does not apply: --text with the --warn bar as the cue. */
-	.reason {
-		font-size: var(--font-size-s);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--warn);
-	}
-
-	.controls {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-2);
-	}
-
-	/* The two move buttons wrap as a pair. */
-	.moves {
-		display: flex;
-		gap: var(--space-2);
-	}
-
-	.switch {
-		position: relative;
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
-		min-height: var(--hit);
-		cursor: pointer;
-	}
-
-	/* A switch drawn over the real checkbox, which stays focusable and
-	   clickable (opacity 0, same box as the track). */
-	.switch input {
-		position: absolute;
-		top: 50%;
-		left: 0;
-		transform: translateY(-50%);
-		width: 2.5rem;
-		height: 1.4rem;
+	.save-status {
 		margin: 0;
-		opacity: 0;
-		cursor: pointer;
+		min-height: 1.2em;
+		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
-
-	.track {
-		position: relative;
-		flex: none;
-		width: 2.5rem;
-		height: 1.4rem;
-		border-radius: 999px;
-		background: var(--line);
-		transition: background var(--motion-fast) var(--ease-standard);
-	}
-
-	.track::after {
-		content: '';
-		position: absolute;
-		top: 0.15rem;
-		left: 0.15rem;
-		width: 1.1rem;
-		height: 1.1rem;
-		border-radius: 50%;
-		background: var(--panel);
-		transition: transform var(--motion-fast) var(--ease-standard);
-	}
-
-	.switch input:checked + .track {
-		background: var(--accent);
-	}
-
-	.switch input:checked + .track::after {
-		transform: translateX(1.1rem);
-	}
-
-	.switch input:focus-visible + .track {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
-	}
-
-	.error,
-	.save-error p {
-		margin-block: var(--space-2);
+	.save-status.failed {
 		color: var(--readable-bad);
-		font-weight: var(--weight-medium);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
 	}
-
 	.save-error {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--space-2);
-		margin-block: var(--space-2);
 	}
-
 	.save-error p {
 		flex-basis: 100%;
-	}
-
-	.parked {
-		margin-top: var(--space-3);
-	}
-
-	.preview {
-		list-style: none;
 		margin: 0;
-		padding: 0;
+		color: var(--readable-bad);
+	}
+	.error {
+		margin: 0;
+		color: var(--readable-bad);
+	}
+	.parked {
+		margin-top: var(--space-2);
+	}
+	.preview {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--space-1);
-		max-width: 28rem;
-		counter-reset: preview;
+		gap: var(--space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
-
 	.preview li {
-		counter-increment: preview;
-		padding: var(--space-2);
-		border-radius: var(--radius);
-		background: var(--accent-14);
+		padding-block: var(--space-2);
+		border-bottom: 1px solid var(--hair);
 		font-size: var(--font-size-s);
-		overflow-wrap: anywhere;
 	}
-
-	.preview li::before {
-		content: counter(preview) '. ';
-		color: var(--readable-muted);
-	}
-
 	.preview li.span {
 		grid-column: 1 / -1;
 	}
-
 	.preview-empty {
+		margin: 0;
 		color: var(--readable-muted);
 	}
-
 	.sr-only {
 		position: absolute;
 		width: 1px;
 		height: 1px;
-		margin: -1px;
-		padding: 0;
 		overflow: hidden;
-		clip: rect(0 0 0 0);
+		clip-path: inset(50%);
 		white-space: nowrap;
-		border: 0;
 	}
 </style>

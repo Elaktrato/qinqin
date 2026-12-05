@@ -32,8 +32,9 @@ function setup(initial: NavLayout = { phone: 'bar', bar: [...DEFAULT_BAR] }, sav
 	return { store, save, ...view };
 }
 
-const rowNames = () =>
-	[...document.querySelectorAll('.items > li')].map((li) => li.querySelector('strong')?.textContent);
+const rowNames = () => [...document.querySelectorAll('[data-section] [role="switch"] .label')].map((el) => el.textContent);
+const placeSwitch = (name: string) =>
+	document.querySelector<HTMLElement>(`[data-section="${{ Study: 'study', Read: 'reader', Journal: 'journal', Grammar: 'grammar' }[name] ?? name}"] [role="switch"]`)!;
 const previewNames = () =>
 	within(screen.getByRole('list', { name: 'The bottom bar on a phone' }))
 		.getAllByRole('listitem')
@@ -51,11 +52,12 @@ afterEach(() => {
 describe('Settings → Layout: phone navigation', () => {
 	it('two choices, Bottom bar checked by default, each with a one-line description', () => {
 		setup();
-		const bar = screen.getByRole('radio', { name: 'Bottom bar' }) as HTMLInputElement;
-		const drawer = screen.getByRole('radio', { name: 'Side menu' }) as HTMLInputElement;
-		expect(bar.checked).toBe(true);
-		expect(drawer.checked).toBe(false);
-		expect(document.getElementById(drawer.getAttribute('aria-describedby')!)?.textContent).toMatch(/slides in/);
+		const bar = screen.getByRole('radio', { name: 'Bottom bar' });
+		const drawer = screen.getByRole('radio', { name: 'Side menu' });
+		expect(bar.getAttribute('aria-checked')).toBe('true');
+		expect(drawer.getAttribute('aria-checked')).toBe('false');
+		// The chosen one's description shows under the choice.
+		expect(screen.queryByText(/slides in/)).toBeNull();
 	});
 
 	it('choosing Side menu shows at once (the frame follows the store) and saves only phone', async () => {
@@ -71,15 +73,15 @@ describe('Settings → Layout: the bottom bar', () => {
 	it('lists Home, the places and the members: pins first in bar order, then the others in frame order', () => {
 		setup();
 		expect(rowNames()).toEqual(['Study', 'Read', 'Dictionary', 'Progress', 'Community', 'Home', 'Decks', 'Journal', 'Grammar', 'Courses']);
-		expect((screen.getByRole('switch', { name: 'In the bar Read' }) as HTMLInputElement).checked).toBe(true);
-		expect((screen.getByRole('switch', { name: 'In the bar Journal' }) as HTMLInputElement).checked).toBe(false);
+		expect(placeSwitch('Read').getAttribute('aria-checked')).toBe('true');
+		expect(placeSwitch('Journal').getAttribute('aria-checked')).toBe('false');
 	});
 
 	it('explains the five-item rule in one line: all when they fit, else four then More', async () => {
 		setup();
 		expect(screen.getByText('All your places fit, so the bar shows them all.')).toBeTruthy();
 		expect(previewNames()).toEqual(['Study', 'Read', 'Dictionary', 'Progress', 'Community']);
-		await fireEvent.click(screen.getByRole('switch', { name: 'In the bar Journal' }));
+		await fireEvent.click(placeSwitch('Journal'));
 		expect(screen.getByText('Up to four sections, then More with the rest.')).toBeTruthy();
 		expect(previewNames()).toEqual(['Study', 'Read', 'Dictionary', 'Progress', 'More']);
 		expect(screen.getAllByText('Under More')).toHaveLength(2);
@@ -87,13 +89,13 @@ describe('Settings → Layout: the bottom bar', () => {
 
 	it('the live preview follows the switches; an unpinned place still shows after the pins', async () => {
 		const { store } = setup();
-		await fireEvent.click(screen.getByRole('switch', { name: 'In the bar Journal' }));
+		await fireEvent.click(placeSwitch('Journal'));
 		expect(store.bar).toEqual([...DEFAULT_BAR, 'journal']);
-		await fireEvent.click(screen.getByRole('switch', { name: 'In the bar Read' }));
+		await fireEvent.click(placeSwitch('Read'));
 		expect(previewNames()).toEqual(['Study', 'Dictionary', 'Progress', 'Community', 'More']);
 		await waitFor(() => expect(saved.at(-1)).toEqual({ bar: ['study', 'search', 'stats', 'community', 'journal'] }));
 		// The switch keeps focus after its row moves between the groups.
-		expect(document.activeElement).toBe(screen.getByRole('switch', { name: 'In the bar Read' }));
+		expect(document.activeElement).toBe(placeSwitch('Read'));
 	});
 
 	it('Move up / Move down reorder the pins (named per section), disabled at the ends, focus kept', async () => {
@@ -102,7 +104,7 @@ describe('Settings → Layout: the bottom bar', () => {
 		expect((screen.getByRole('button', { name: 'Move Community down' }) as HTMLButtonElement).disabled).toBe(true);
 		await fireEvent.click(screen.getByRole('button', { name: 'Move Dictionary up' }));
 		expect(store.bar).toEqual(['study', 'search', 'reader', 'stats', 'community']);
-		expect(screen.getByText('Dictionary moved to position 2 of 5.')).toBeTruthy();
+		expect(await screen.findByText('Dictionary is now 2 of 5.')).toBeTruthy();
 		await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Move Dictionary up' })));
 		// Items not in the bar have no move buttons.
 		expect(screen.queryByRole('button', { name: 'Move Journal up' })).toBeNull();
@@ -114,14 +116,13 @@ describe('Settings → Layout: the bottom bar', () => {
 		expect(store.bar).toEqual(['reader', 'cards-plus', 'home']);
 	});
 
-	it('Reset to default goes back to the five places; disabled when already default', async () => {
+	it('Reset to default goes back to the five places; gone when already default', async () => {
 		const { store } = setup({ phone: 'drawer', bar: ['stats'] });
-		const reset = screen.getByRole('button', { name: 'Reset to default' }) as HTMLButtonElement;
-		expect(reset.disabled).toBe(false);
-		await fireEvent.click(reset);
+		await fireEvent.click(screen.getByRole('button', { name: 'Reset to default' }));
 		expect(store.layout).toEqual({ phone: 'drawer', bar: [...DEFAULT_BAR] });
 		await waitFor(() => expect(saved).toEqual([{ bar: [...DEFAULT_BAR] }]));
-		expect(reset.disabled).toBe(true);
+		// Already the default: no reset to offer.
+		expect(screen.queryByRole('button', { name: 'Reset to default' })).toBeNull();
 	});
 
 	it('the side menu is chosen: a note says the choices apply to the bottom bar', () => {
@@ -164,7 +165,7 @@ describe('Settings → Layout: the bottom bar', () => {
 			return { phone: 'bar', bar: [...DEFAULT_BAR] };
 		});
 		await fireEvent.click(screen.getByRole('radio', { name: 'Side menu' }));
-		await fireEvent.click(screen.getByRole('switch', { name: 'In the bar Grammar' }));
+		await fireEvent.click(placeSwitch('Grammar'));
 		release();
 		await waitFor(() => expect(saved).toHaveLength(2));
 		expect(saved[1]).toEqual({ bar: [...DEFAULT_BAR, 'grammar'] });
