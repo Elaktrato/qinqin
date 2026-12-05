@@ -1,89 +1,154 @@
 <script lang="ts">
-	// Settings → Add a dictionary (#366, the DictionaryAdd board), for oneself (#318): choose a Yomitan file, the
-	// language (the current workspace's by default, or the file's own), and Install. The formats a person may add
-	// today are listed; the server's other formats are the administrator's packs (plan Ruling 7). Only you see it;
-	// it counts towards your storage. Nothing is installed until Install is pressed; the file is checked on intake.
+	// Settings → Add a dictionary (#366, the DictionaryAdd board; #318): choose a Yomitan file → the server reads it
+	// back without installing anything (the import's dry run, POST …/dictionaries/check) → Install for Me or a group
+	// the person is a group admin of → Install uploads it again and opens the new dictionary's page. The formats the
+	// server reads are listed; the qinqin dictionary pack is a server admin's, for everyone (plan Rulings 1–3).
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
+	import { apiErrorBody } from '#lib/api/client.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
-	import { addScopedDictionary, dictionariesBase } from '#lib/api/dictionaries.ts';
+	import { addScopedDictionary, checkScopedDictionary, type DictionaryCheck } from '#lib/api/dictionaries.ts';
+	import { myGroups, type GroupView } from '#lib/api/groups.ts';
 	import { listLanguages } from '#lib/api/languages.ts';
+	import { formatBytes } from '#lib/account/backupView.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
-	import { useSession } from '#lib/context/context.ts';
-	import { Button, Row, Section, Select, StateNote } from '#lib/ui/index.ts';
-	import { settingsHref } from './tabs';
+	import { useApp, useSession } from '#lib/context/context.ts';
+	import { Button, InlineChoice, Row, Section, Select, StateNote } from '#lib/ui/index.ts';
+	import { installScopes, readBackRows } from './dictionaryAddView.ts';
+	import { settingsHref } from './tabs.ts';
 
+	const app = useApp();
 	const session = useSession();
-	const allowed = $derived(session.permissions.can('importDictionaries'));
+	const admin = $derived(app.auth.user?.admin === true);
+
+	let groups = $state<GroupView[]>([]);
+	let groupsLoaded = $state(false);
+	const scopes = $derived(installScopes(session.permissions.can('importDictionaries'), groups));
+	let scope = $state('');
+	const chosen = $derived(scopes.find((s) => s.value === scope) ?? scopes[0]);
 
 	let languages = $state<string[]>([]);
-	// svelte-ignore state_referenced_locally
-	let language = $state(session.workspaces.current?.language ?? '');
-	let file = $state<File | null>(null);
 	let input = $state<HTMLInputElement | null>(null);
-	let busy = $state(false);
+	let file = $state<File | null>(null);
+	// The study language the person picked ('' = the file's own); needed when the file names none.
+	let language = $state('');
+	let needLanguage = $state(false);
+	let back = $state<DictionaryCheck | null>(null);
+	let reading = $state(false);
+	let installing = $state(false);
 	let error = $state('');
 
 	onMount(() => {
+		myGroups().then(
+			(list) => ((groups = list), (groupsLoaded = true)),
+			() => (groupsLoaded = true)
+		);
 		listLanguages().then(
 			(all) => (languages = all.map((l) => l.code)),
 			() => (languages = [])
 		);
 	});
 
-	async function install(event: SubmitEvent): Promise<void> {
-		event.preventDefault();
-		if (!file || busy) return;
-		busy = true;
+	async function read(): Promise<void> {
+		if (!file || !chosen) return;
+		reading = true;
+		error = '';
+		back = null;
+		try {
+			back = await checkScopedDictionary(chosen.base, file, language);
+			needLanguage = back.fileLanguage === '';
+		} catch (err) {
+			if (apiErrorBody(err)?.error === 'pack_language_required') needLanguage = true;
+			else error = errorText(err, t('settings.dictionaryAdd.readFailed'));
+		} finally {
+			reading = false;
+		}
+	}
+
+	function choose(e: Event): void {
+		file = (e.currentTarget as HTMLInputElement).files?.[0] ?? null;
+		language = '';
+		needLanguage = false;
+		void read();
+	}
+
+	async function install(): Promise<void> {
+		if (!file || !chosen || !back || installing) return;
+		installing = true;
 		error = '';
 		try {
-			await addScopedDictionary(dictionariesBase(), file, language);
-			await goto(settingsHref('data'));
+			const added = await addScopedDictionary(chosen.base, file, language);
+			await goto(settingsHref('dictionary', { id: String(added.id) }));
 		} catch (err) {
 			error = errorText(err, t('packs.scoped.addError'));
 		} finally {
-			busy = false;
+			installing = false;
 		}
 	}
+
+	const shownLanguage = $derived(back ? (language || back.language) : '');
+	const rows = $derived(back ? readBackRows({ ...back, language: shownLanguage }) : []);
+	const languageOptions = $derived([
+		...(back?.fileLanguage ? [{ value: '', label: t('settings.dictionaryAdd.fromFile', { language: languageLabel(back.fileLanguage) }) }] : [{ value: '', label: t('settings.dictionaryAdd.chooseLanguage') }]),
+		...languages.map((code) => ({ value: code, label: languageLabel(code) }))
+	]);
 </script>
 
-{#if !allowed}
+{#if groupsLoaded && scopes.length === 0}
 	<StateNote kind="off" layout="inline" title={t('settings.screens.dictionaryAdd')} text={t('packs.scoped.denied')} />
 {:else}
-	<form class="add" onsubmit={install}>
-		<input
-			bind:this={input}
-			class="visually-hidden"
-			type="file"
-			accept=".zip,application/zip"
-			tabindex="-1"
-			aria-hidden="true"
-			onchange={(e) => (file = (e.currentTarget as HTMLInputElement).files?.[0] ?? null)}
-		/>
-		<Row
-			label={file ? file.name : t('settings.dictionaryAdd.choose')}
-			sub={file ? undefined : t('settings.dictionaryAdd.chooseSub')}
-			onclick={() => input?.click()}
-		/>
-
-		<Section title={t('settings.dictionaryAdd.formats')}>
-			<Row label={t('settings.dictionaryAdd.yomitan')} value=".zip" />
-		</Section>
-
-		<Section title={t('settings.dictionaryAdd.details')}>
-			<Select
-				label={t('packs.upload.language')}
-				bind:value={language}
-				options={[{ value: '', label: t('packs.upload.languageFromFile') }, ...languages.map((code) => ({ value: code, label: languageLabel(code) }))]}
+	<div class="add">
+		<input bind:this={input} class="visually-hidden" type="file" accept=".zip,application/zip" tabindex="-1" aria-hidden="true" onchange={choose} />
+		<Section>
+			<Row
+				label={file ? file.name : t('settings.dictionaryAdd.choose')}
+				sub={reading ? t('settings.dictionaryAdd.reading') : file ? undefined : t('settings.dictionaryAdd.chooseSub')}
+				onclick={() => input?.click()}
+				disabled={reading || installing}
 			/>
-			<Row label={t('settings.dictionaryAdd.installFor')} value={t('settings.dictionary.scopePersonal')} />
 		</Section>
+
+		{#if !file}
+			<Section title={t('settings.dictionaryAdd.formats')}>
+				<Row label={t('settings.dictionaryAdd.yomitan')} sub={t('settings.dictionaryAdd.yomitanSub')} value=".zip" />
+				<Row label={t('settings.dictionaryAdd.pack')} sub={t('settings.dictionaryAdd.packSub')} value=".zip" />
+				{#if admin}<Row label={t('settings.dictionaryAdd.forEveryone')} sub={t('settings.dictionaryAdd.forEveryoneSub')} href={settingsHref('data')} />{/if}
+			</Section>
+		{/if}
+
+		{#if needLanguage}
+			<Section>
+				<p class="note">{t('settings.dictionaryAdd.languageNeeded')}</p>
+				<Select label={t('packs.upload.language')} bind:value={language} options={languageOptions} onchange={() => language && void read()} />
+			</Section>
+		{/if}
+
+		{#if back}
+			<Section title={t('settings.dictionaryAdd.readBack')}>
+				{#each rows as row (row.label)}
+					<Row label={row.label} value={row.value} />
+				{/each}
+				{#if !needLanguage}
+					<Select label={t('packs.upload.language')} bind:value={language} options={languageOptions} />
+				{/if}
+				{#if scopes.length > 1}
+					<InlineChoice label={t('settings.dictionaryAdd.installFor')} bind:value={scope} options={scopes.map((s) => ({ value: s.value, label: s.label }))} />
+				{:else if chosen}
+					<Row label={t('settings.dictionaryAdd.installFor')} value={chosen.label} />
+				{/if}
+			</Section>
+			{#if !back.fits}
+				<p class="error" role="alert">{t('settings.dictionaryAdd.noRoom', { size: formatBytes(back.bytes) })}</p>
+			{/if}
+		{/if}
 
 		<p class="note">{t('settings.dictionaryAdd.note')}</p>
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
-		<Button variant="primary" type="submit" wide disabled={!file} {busy}>{busy ? t('packs.scoped.adding') : t('settings.dictionaryAdd.install')}</Button>
-	</form>
+		<Button variant="primary" wide disabled={!back || !back.fits || reading} busy={installing} onclick={install}
+			>{installing ? t('packs.scoped.adding') : t('settings.dictionaryAdd.install')}</Button
+		>
+	</div>
 {/if}
 
 <style>

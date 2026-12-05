@@ -352,6 +352,7 @@
     "stats.map.variantsTitle",
     "stats.map.loadFailed",
     "stats.map.retry",
-    "stats.forecast.note"
+    "stats.forecast.note",
+    "settings.dictionaryAdd.details"
   ]
 }
