@@ -12,10 +12,11 @@ const GLOSS: Record<string, string> = { 你好: 'hello', 学习: 'to study', 中
 test('a new learner starts the course from Home and comes back to the next lesson', async ({ page }) => {
 	await page.goto('/search');
 	await page.getByRole('button', { name: 'Workspace: Japanese' }).click();
-	await page.getByRole('menuitemradio', { name: 'Chinese' }).click();
+	// On the phone the flag opens the workspace switcher sheet (#356).
+	await page.getByRole('dialog', { name: 'Workspaces' }).getByRole('button', { name: /^Chinese/ }).click();
 	await expect(page.getByRole('button', { name: 'Workspace: Chinese' })).toBeVisible();
 
-	await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Home' }).click();
+	await page.getByRole('banner').getByRole('link', { name: 'qinqin, home' }).click();
 	const start = page.getByTestId('course-start-offer');
 	await expect(start.getByRole('heading', { name: 'How would you like to start?' })).toBeVisible();
 	await expect(start.getByRole('link', { name: 'Find your place' })).toHaveAttribute('href', '/courses/play/e2e-zh-course/section/level-1/placement');
@@ -42,7 +43,7 @@ test('a new learner starts the course from Home and comes back to the next lesso
 
 	// Back home (the player has no bottom bar: through the course).
 	await page.getByRole('link', { name: 'Back to the course' }).click();
-	await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Home' }).click();
+	await page.getByRole('banner').getByRole('link', { name: 'qinqin, home' }).click();
 	await expect(page.getByTestId('course-widget').getByRole('link', { name: 'Continue: Practice' })).toHaveAttribute('href', '/courses/play/e2e-zh-course/first/practice');
 	await expect(page.getByTestId('course-widget').getByText('0 of 2 units done · 2 of 3 words met')).toBeVisible();
 	await expect(page.getByText(/^First course lesson, reached /)).toBeVisible();

@@ -35,7 +35,8 @@ async function answerTest(page: Page, right: boolean): Promise<void> {
 async function switchToChinese(page: Page): Promise<void> {
 	await page.goto('/search');
 	await page.getByRole('button', { name: 'Workspace: Japanese' }).click();
-	await page.getByRole('menuitemradio', { name: 'Chinese' }).click();
+	// On the phone the flag opens the workspace switcher sheet (#356).
+	await page.getByRole('dialog', { name: 'Workspaces' }).getByRole('button', { name: /^Chinese/ }).click();
 	await expect(page.getByRole('button', { name: 'Workspace: Chinese' })).toBeVisible();
 }
 
@@ -77,7 +78,8 @@ test('a learner finishes the first word lesson of the course and the path moves 
 	// The words are cards in the course's deck.
 	// In the app (the session holds the rows it wrote; a reload within the same second could miss them, the pull's
 	// round cut).
-	await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Decks' }).click();
+	await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Study' }).click();
+	await page.getByRole('list', { name: 'Ways to study' }).getByRole('link', { name: 'Decks' }).click();
 	await expect(page.getByRole('link', { name: /End-to-end course/ }).first()).toBeVisible();
 });
 

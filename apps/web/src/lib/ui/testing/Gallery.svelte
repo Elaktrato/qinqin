@@ -29,6 +29,7 @@
 	import StateNote from '../StateNote.svelte';
 	import Stepper from '../Stepper.svelte';
 	import SwitchRow from '../SwitchRow.svelte';
+	import TabBar from '../TabBar.svelte';
 	import TagList from '../TagList.svelte';
 	import UndoStrip from '../UndoStrip.svelte';
 	import type { ReauthOffer } from '../reauth';
@@ -64,6 +65,13 @@
 	import { rippleDelays, seeded } from '../water';
 
 	const icons = Object.keys(LUCIDE_NAMES) as IconName[];
+	const places: { id: string; label: string; href: string; icon: IconName }[] = [
+		{ id: 'study', label: 'Study', href: '#study', icon: 'study' },
+		{ id: 'read', label: 'Read', href: '#read', icon: 'reader' },
+		{ id: 'dictionary', label: 'Dictionary', href: '#dictionary', icon: 'search' },
+		{ id: 'progress', label: 'Progress', href: '#progress', icon: 'stats' },
+		{ id: 'community', label: 'Community', href: '#community', icon: 'community' }
+	];
 	// The water (#357): the Main board's last 28 days (1 = a full day, 0 = none, -1 = vacation, the last one today) and
 	// each day's random start within 3.2 s (seeded, so the gallery is the same every time).
 	const waterDays = [1, 0.8, 0, 0.6, 1, 1, 0.3, 0, 0.9, 1, 0.5, 1, 0.7, 0, 1, 1, 0.4, 0.9, 1, 0, 0.6, 1, 1, 0.8, -1, 1, 0.9, 0.66];
@@ -194,6 +202,7 @@
 			<IconButton label="Send" icon="arrow-up" tone="filled" />
 			<IconButton label="Bookmark" icon="bookmark" pressed />
 			<IconButton label="Delete" icon="delete" disabled />
+			<IconButton label="Notifications, 3 new" icon="bell" dot />
 			<Tooltip text="Home" open>
 				{#snippet children()}<IconButton label="Home (tooltip open)" icon="home" tooltip={false} />{/snippet}
 			</Tooltip>
@@ -234,6 +243,7 @@
 				{#snippet lead()}<Face name="Mei" />{/snippet}
 			</Row>
 			<Row label="Disabled link" href="#off" disabled />
+			<Row label="Grammar (the page you are on)" href="#grammar" current />
 		</div>
 	</section>
 
@@ -412,6 +422,16 @@
 			<Face name="Émile" size="xxl" alt="Émile" />
 			{#each [0, 1, 2, 3] as tint (tint)}<Face name="T" {tint} />{/each}
 			<FaceStack label="Mei, Jonas, Lina and 3 others" people={[{ name: 'Mei' }, { name: 'Jonas' }, { name: 'Lina' }, { name: 'Kenji' }, { name: 'Ana' }, { name: 'Bo' }]} />
+		</div>
+	</section>
+
+	<section data-gallery="TabBar">
+		<SectionHeading text="Bottom bar" />
+		<div class="phone">
+			<TabBar label="Main" items={places} current="read" />
+		</div>
+		<div class="phone">
+			<TabBar label="Main, with More" items={places.slice(0, 4)} current="more" more={{ label: 'More', expanded: false, onclick: noop }} />
 		</div>
 	</section>
 

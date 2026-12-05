@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { errorText } from '$lib/api/apiErrors';
 	import { onDestroy, onMount, untrack } from 'svelte';
-	import { afterNavigate, goto } from '$app/navigation';
+	import { afterNavigate, beforeNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { APP_NAME } from '$lib/frame/app';
 	import { isShell, startIncoming, startNative, type IncomingHandle } from '$lib/native';
@@ -19,7 +19,6 @@
 	import PhoneBar from '$lib/frame/PhoneBar.svelte';
 	import TopBar from '$lib/frame/TopBar.svelte';
 	import Icon from '$lib/ui/Icon.svelte';
-	import Tooltip from '$lib/ui/Tooltip.svelte';
 	import {
 		allowed as routeAllowed,
 		normalizePath,
@@ -28,7 +27,7 @@
 		routeAccess
 	} from '$lib/routing/routeAccess';
 	import UpdateBanner from '$lib/pwa/UpdateBanner.svelte';
-	import OfflineBanner from '$lib/pwa/OfflineBanner.svelte';
+	import OfflineNote from '$lib/frame/OfflineNote.svelte';
 	import MaintenanceBanner from '$lib/maintenance/MaintenanceBanner.svelte';
 	import AnnouncementBanners from '$lib/announcements/AnnouncementBanners.svelte';
 	import SafetyWarnings from '$lib/safety/SafetyWarnings.svelte';
@@ -39,7 +38,7 @@
 	import { prepareActiveWorkspace } from '$lib/pwa/prepareRuntime';
 	import { startReminders } from '$lib/reminders/runtime';
 	import { flushPending } from '$lib/features/scripts/pending';
-	import Logo from '$lib/frame/Logo.svelte';
+	import BrandLink from '$lib/frame/BrandLink.svelte';
 	import LogoutDialog from '$lib/account/LogoutDialog.svelte';
 	import StudyModal from '$lib/features/flashcards/setup/StudyModal.svelte';
 	import ShortcutsOverlay from '$lib/shortcuts/ShortcutsOverlay.svelte';
@@ -136,6 +135,9 @@
 	// elsewhere) closes it; the modal's own navigations close it first and
 	// reopen it once they land (session.studyModal.show after goto).
 	afterNavigate(() => app.session?.studyModal.hide());
+	beforeNavigate(({ type }) => {
+		if (type !== 'leave') app.navigated = true;
+	});
 	// The announcements (#320): a full session loads them once and again when the tab comes back into view.
 	$effect(() => {
 		const s = signedIn && !restricted ? session : null;
@@ -328,10 +330,13 @@
 		app.shortcuts.overlayOpen = !app.shortcuts.overlayOpen;
 	}
 
-	// Back to the front: another device may have changed the phone navigation.
+	// Back to the front: another device may have changed the phone navigation or the workspace order.
 	$effect(() => {
 		const onVisible = () => {
-			if (document.visibilityState === 'visible') void app.navLayout.resume();
+			if (document.visibilityState !== 'visible') return;
+			void app.navLayout.resume();
+			// …and the workspace order (#398).
+			if (app.auth.restriction === null) void app.session?.workspaces.reloadOrder();
 		};
 		document.addEventListener('visibilitychange', onVisible);
 		return () => document.removeEventListener('visibilitychange', onVisible);
@@ -417,17 +422,15 @@
 			     no workspace, nothing private. -->
 			<header class="bar">
 				<div class="minimal">
-					<Tooltip text={signedIn ? t('nav.home') : t('nav.brand.signInTitle', { app: APP_NAME })}>
-						{#snippet children()}
-							<a
-								class="brand"
-								href={signedIn ? '/' : '/login'}
-								aria-label={signedIn
-									? t('nav.brand.home', { app: APP_NAME })
-									: t('nav.brand.signIn', { app: APP_NAME })}><Logo /></a
-							>
-						{/snippet}
-					</Tooltip>
+					{#if signedIn}
+						<BrandLink />
+					{:else}
+						<BrandLink
+							href="/login"
+							label={t('nav.brand.signIn', { app: APP_NAME })}
+							title={t('nav.brand.signInTitle', { app: APP_NAME })}
+						/>
+					{/if}
 					{#if signedIn}
 						<AccountMenu restricted />
 					{:else}
@@ -441,7 +444,7 @@
 		     whole width on the phone. Notices about the page sit at its top. -->
 		<div class="panel">
 			<UpdateBanner />
-			<OfflineBanner />
+			<OfflineNote />
 			<MaintenanceBanner />
 			{#if signedIn && !restricted && session !== null}<AnnouncementBanners {session} /><SafetyWarnings {session} /><FriendNudges {session} /><ChallengeNotices {session} /><ShareNotices {session} />{/if}
 			{#if workspaceError && signedIn && !restricted}
@@ -571,25 +574,14 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--space-4);
-		min-height: 3rem;
+		min-height: 4rem;
 		padding: 0 var(--space-3);
 	}
 
-	.brand {
-		display: inline-grid;
-		place-items: center;
-		width: 2.5rem;
-		height: 2.5rem;
-		border-radius: var(--radius);
-		color: var(--accent);
-	}
-
-	.brand:hover,
 	.sign-in:hover {
 		background: var(--raised);
 	}
 
-	.brand:focus-visible,
 	.sign-in:focus-visible,
 	.retry:focus-visible,
 	.notice-dismiss:focus-visible {
@@ -683,9 +675,6 @@
 		/* Fills vanish: the panel keeps an edge. */
 		.framed .panel {
 			outline: 1px solid CanvasText;
-		}
-		.brand {
-			color: LinkText;
 		}
 	}
 

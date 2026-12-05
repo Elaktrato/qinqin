@@ -15,8 +15,8 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 	[
 		'pwa.offline.queued',
 		{},
-		"You're offline. 1 review is saved on this device and will be sent when you're back online.",
-		"You're offline. 2 reviews are saved on this device and will be sent when you're back online."
+		'1 review is saved on this device and will be sent when you’re back online.',
+		'2 reviews are saved on this device and will be sent when you’re back online.'
 	],
 	// auth and account (Task 10)
 	[

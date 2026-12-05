@@ -75,8 +75,6 @@
 	import ReaderRail from './ReaderRail.svelte';
 	import ContentsPanel from './ContentsPanel.svelte';
 	import { Button, Icon, IconButton } from '$lib/ui';
-	import { setPageActions } from '$lib/frame/pageFrame.svelte';
-	import { FRAME_PHONE_BREAKPOINT } from '$lib/frame/breakpoint';
 	import {
 		loadRailState,
 		railMode,
@@ -166,8 +164,7 @@
 
 	// Wide screens: icons at the right edge with the open tab's panel beside
 	// the text (expanded or collapsed, remembered). Narrow ones: one button
-	// (the frame's phone bar, or a row above the text between the phone
-	// frame and 1000px) opens the rail as a bottom sheet that always starts
+	// (in a row above the text) opens the rail as a bottom sheet that always starts
 	// closed. The column is sticky, so using it never scrolls the text.
 	let railState = $state(loadRailState(browserStorage()));
 	$effect(() => saveRailState(browserStorage(), { open: railState.open, tab: railState.tab }));
@@ -179,27 +176,16 @@
 	});
 	const mode = $derived(railMode(viewportWidth));
 	let drawerOpen = $state(false);
-	// The frame's phone breakpoint swaps the two sheet openers (the page row's
-	// button and the phone bar's): a sheet open across it would return focus to
-	// the now hidden one, so it closes instead.
-	const phoneFrame = $derived(viewportWidth < FRAME_PHONE_BREAKPOINT);
-	$effect(() => {
-		void phoneFrame;
-		untrack(() => (drawerOpen = false));
-	});
 	// Back to a wide window: the drawer is gone; coming back starts closed.
 	$effect(() => {
 		if (mode === 'column') drawerOpen = false;
 	});
 	const railOpen = $derived(mode === 'column' ? railState.open : drawerOpen);
-	// The buttons that open the sheet: the phone bar's and the in-page one.
-	let barButton = $state<HTMLElement | undefined>(undefined);
+	// The button that opens the sheet (in the row above the text; the phone top bar has no page actions, #356).
 	let pageButton = $state<HTMLElement | undefined>(undefined);
 	function sheetOpener(): HTMLElement | null {
-		for (const b of [barButton, pageButton]) if (b?.isConnected && b.getClientRects().length > 0) return b;
-		return barButton?.isConnected ? barButton : (pageButton ?? null);
+		return pageButton?.isConnected ? pageButton : null;
 	}
-	setPageActions(railButtonBar);
 	// The Words tab is shown: it needs the matches and the known index.
 	const wordsPanelOpen = $derived(railOpen && railState.tab === 'words');
 
@@ -1530,8 +1516,7 @@
 
 </script>
 
-<!-- The one button for the rail below 1000px: in the frame's phone bar, and
-     in a row above the text between the phone frame and 1000px. -->
+<!-- The one button for the rail below 1000px: in the row above the text. -->
 {#snippet railButton(bind: (el: HTMLElement | undefined) => void)}
 	{#if book && mode === 'sheet'}
 		<span class="rail-button">
@@ -1549,7 +1534,6 @@
 		</span>
 	{/if}
 {/snippet}
-{#snippet railButtonBar()}{@render railButton((el) => (barButton = el))}{/snippet}
 
 {#snippet chapterNav()}
 	{#if chapterCount > 1}
@@ -1847,11 +1831,14 @@
 		white-space: nowrap;
 	}
 
+	/* Wraps: on a narrow phone at a large interface size, Read aloud and the rail button (in this row since #356)
+	   go to a line of their own rather than past the screen's edge. */
 	.top-row {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		gap: var(--space-3);
+		gap: var(--space-2) var(--space-3);
 		margin-bottom: var(--space-3);
 		font-size: var(--font-size-s);
 	}
@@ -1862,6 +1849,9 @@
 
 	.top-actions {
 		display: inline-flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		min-width: 0;
 		align-items: center;
 		gap: var(--space-2);
 		margin-inline-start: auto;
@@ -1971,13 +1961,6 @@
 		background: var(--bad);
 		border: 2px solid var(--panel);
 		pointer-events: none;
-	}
-
-	/* The phone frame has the button in its bar (lib/frame/breakpoint.ts). */
-	@media (max-width: 719.98px) {
-		.page-rail-button {
-			display: none;
-		}
 	}
 
 	.credits {

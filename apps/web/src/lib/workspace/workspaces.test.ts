@@ -295,3 +295,63 @@ describe('workspace store', () => {
 		expect(workspacesState(workspaces).list[0]).toBe(zh);
 	});
 });
+
+describe('workspace store: the person\'s order (#398)', () => {
+	beforeEach(() => {
+		vi.stubGlobal('localStorage', fakeStorage());
+		vi.stubGlobal('fetch', vi.fn());
+	});
+
+	afterEach(() => {
+		vi.unstubAllGlobals();
+	});
+
+	function withOrder(stored: number[], save = vi.fn(async (order: readonly number[]) => [...order])) {
+		const load = vi.fn(async () => stored);
+		const store = new Workspaces({ api, local: () => localStorage, session: () => null, alive: () => true, order: { load, save } });
+		return { store, load, save };
+	}
+
+	it('lists the workspaces in the stored order (a new one last) and selects the first of it', async () => {
+		vi.mocked(fetch).mockResolvedValue(jsonResponse([workspace(1, 'zh'), workspace(2, 'ja'), workspace(3, 'ko')]));
+		const { store } = withOrder([3, 1]);
+		await store.load();
+		expect(store.list.map((w) => w.id)).toEqual([3, 1, 2]);
+		expect(store.current?.id).toBe(3);
+	});
+
+	it('a failed read of the order keeps the server order', async () => {
+		vi.mocked(fetch).mockResolvedValue(jsonResponse([workspace(1, 'zh'), workspace(2, 'ja')]));
+		const store = new Workspaces({
+			api,
+			local: () => localStorage,
+			session: () => null,
+			alive: () => true,
+			order: { load: () => Promise.reject(new Error('offline')), save: async (o) => [...o] }
+		});
+		await store.load();
+		expect(store.list.map((w) => w.id)).toEqual([1, 2]);
+	});
+
+	it('move changes the list at once and saves the whole order', async () => {
+		vi.mocked(fetch).mockResolvedValue(jsonResponse([workspace(1, 'zh'), workspace(2, 'ja'), workspace(3, 'ko')]));
+		const { store, save } = withOrder([]);
+		await store.load();
+		const moving = store.move(3, -1);
+		expect(store.list.map((w) => w.id)).toEqual([1, 3, 2]);
+		await moving;
+		expect(save).toHaveBeenCalledWith([1, 3, 2]);
+		await store.moveTo(2, 0);
+		expect(store.list.map((w) => w.id)).toEqual([2, 1, 3]);
+		await store.move(3, 1);
+		expect(store.list.map((w) => w.id)).toEqual([2, 1, 3]);
+	});
+
+	it('a failed save puts the order back and rejects', async () => {
+		vi.mocked(fetch).mockResolvedValue(jsonResponse([workspace(1, 'zh'), workspace(2, 'ja')]));
+		const { store } = withOrder([], vi.fn(() => Promise.reject(new Error('offline'))));
+		await store.load();
+		await expect(store.move(2, -1)).rejects.toThrow('offline');
+		expect(store.list.map((w) => w.id)).toEqual([1, 2]);
+	});
+});

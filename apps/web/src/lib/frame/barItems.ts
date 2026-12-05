@@ -1,17 +1,16 @@
-// The phone bottom bar's items (#188): from the visible sections (Home
-// first, then the frame order of lib/frame/sections.ts) and the stored pins
-// (lib/frame/navLayout.ts) to what the bar shows. Pure, so the five-item
-// rule is tested without rendering (contract: docs/contracts/settings/
+// The phone bottom bar's items (#188; the five places of v0.11.0, #356): from the visible sections (Home first,
+// then the frame order of lib/frame/sections.ts) and the stored pins (lib/frame/navLayout.ts) to what the bar
+// shows. Pure, so the five-item rule is tested without rendering (contract: docs/contracts/settings/
 // nav-layout.json, `items`).
 //
-// - Pins count when visible, each once (the first wins); hidden and unknown
-//   ids are skipped (and stay stored).
-// - Everything fits (five or fewer visible sections): all are shown, the
-//   pins first in their order, then the others in frame order. No More.
-// - Otherwise: the first four pins, then More. More lists the remaining
-//   pins in their order, then the unpinned sections in frame order.
-// - Current: the current section's item, or More when the section is one of
-//   its rows, or nothing (a page of no section: Settings, Sources).
+// - Pins count when visible, each once (the first wins); hidden and unknown ids are skipped (and stay stored).
+// - The bar's list: the pins in their order, then the top-level sections that are not pinned (the places and any
+//   plugin section), Home excepted (the logo is Home), in frame order. A place's members and Home show only when
+//   pinned: the place lists its members.
+// - Five or fewer: all are shown. No More.
+// - Otherwise: the first four, then More. More lists the rest of the list, then the unpinned members in frame order.
+// - Current: the current section's item, else its place's item, else More when the section or its place is one of
+//   its rows, else nothing (a page of no section: Settings, Sources; Home when it is not pinned).
 
 import { BAR_MAX_ITEMS } from './navLayout';
 import type { FrameSection } from './sections';
@@ -39,17 +38,23 @@ export function barItems(
 		const section = byId.get(id);
 		if (section && !pinned.includes(section)) pinned.push(section);
 	}
-	const rest = visible.filter((section) => !pinned.includes(section));
+	const unpinned = visible.filter((section) => !pinned.includes(section));
+	const list = [...pinned, ...unpinned.filter((s) => s.parent === undefined && s.id !== 'home')];
 
-	if (visible.length <= BAR_MAX_ITEMS) {
-		const items = [...pinned, ...rest];
-		return { items, more: [], current: items.some((s) => s.id === current) ? current : null };
+	const fits = list.length <= BAR_MAX_ITEMS;
+	const shown = fits ? list : list.slice(0, BAR_MAX_ITEMS - 1);
+	const more = fits ? [] : [...list.slice(BAR_MAX_ITEMS - 1), ...unpinned.filter((s) => s.parent !== undefined)];
+
+	const place = current === null ? undefined : byId.get(current)?.parent;
+	const isShown = (id: string | undefined) => id !== undefined && shown.some((s) => s.id === id);
+	const inMore = (id: string | undefined) => id !== undefined && more.some((s) => s.id === id);
+	let mark: string | null = null;
+	if (current !== null && byId.has(current)) {
+		if (isShown(current)) mark = current;
+		else if (isShown(place)) mark = place!;
+		else if (inMore(current) || inMore(place)) mark = 'more';
 	}
-
-	const shown = pinned.slice(0, BAR_MAX_ITEMS - 1);
-	const more = [...pinned.slice(BAR_MAX_ITEMS - 1), ...rest];
-	const mark = shown.some((s) => s.id === current) ? current : more.some((s) => s.id === current) ? 'more' : null;
-	return { items: [...shown, MORE], more, current: mark };
+	return { items: fits ? shown : [...shown, MORE], more, current: mark };
 }
 
 /**

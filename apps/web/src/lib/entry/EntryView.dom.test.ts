@@ -56,7 +56,6 @@ import { getStudyData } from '$lib/studycore/data';
 import { setUrl } from '$lib/testing/appState.svelte';
 import EntryView from './EntryView.svelte';
 import { deleteAiSentence } from '$lib/api/examples';
-import ActionsHarness from './testing/ActionsHarness.svelte';
 
 // The session's event log (record 0009): its methods, faked on the class.
 let record!: MockInstance<EventLog['record']>;
@@ -208,21 +207,6 @@ describe('the entry header and main column (#104)', () => {
 		const related = screen.getByRole('heading', { name: 'Related' });
 		expect(meanings.compareDocumentPosition(examples) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 		expect(examples.compareDocumentPosition(related) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-	});
-});
-
-
-describe('the entry on a phone (#104)', () => {
-	it('puts a named Add to deck button into the page actions and takes it away on unmount', async () => {
-		getEntryMock.mockResolvedValue(entry());
-		const view = render(EntryView, { props: { entryId: 5, recordView: false }, context: ctx.context });
-		await screen.findByRole('heading', { name: '勤奋' });
-		await waitFor(() => expect(ctx.app.frame.actions).toBeTruthy());
-		const harness = render(ActionsHarness, { context: ctx.context });
-		await waitFor(() => expect(within(harness.container).getByRole('button', { name: 'Add to deck' })).toBeTruthy());
-		view.unmount();
-		cleanup();
-		await waitFor(() => expect(ctx.app.frame.actions).toBeNull());
 	});
 });
 

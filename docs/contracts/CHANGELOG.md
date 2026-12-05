@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #356 — settings, keyed: the five places and the workspace order (contract 138)
+
+- **`settings/nav-layout.json`**: the new default bar is the five places `study`, `reader`, `search`, `stats`,
+  `community` (Study, Read, Dictionary, Progress, Community); `oldDefault` (`home`, `flashcards`, `reader`,
+  `search`) reads as the new default, every other stored bar is kept; `parents` (the Study members) and new `items`
+  cases: the bar lists the pins, then the unpinned top-level sections but Home; members only when pinned or under
+  More; a member's page marks its place.
+- **New `settings/workspace-order.json`** and the user-global keyed family `workspace-order` (#398,
+  `keyed/families.json`): the person's workspace order — read, write, apply, move and move-to. No server route, no
+  migration.
+
 ## #378 — auth: a confirmed address changes only with the old address's consent (contract 137)
 
 - **`PUT /api/account/email`** for an account with a confirmed address starts a pending change instead of

@@ -381,24 +381,18 @@ describe('BookView rail (#102)', () => {
 		]);
 	});
 
-	it('the rail sheet closes across the phone breakpoint, so no hidden opener keeps focus', async () => {
+	it('one rail button opens the sheet on a phone too, and it stays open across the phone breakpoint (#356)', async () => {
 		setWidth(800);
 		render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
 		await screen.findByText('你好世界');
+		expect(screen.getAllByRole('button', { name: RAIL_BUTTON })).toHaveLength(1);
 		await fireEvent.click(screen.getByRole('button', { name: RAIL_BUTTON }));
 		expect(screen.getByRole('dialog', { name: 'Book tools' })).toBeTruthy();
 		setWidth(700);
 		window.dispatchEvent(new Event('resize'));
-		await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Book tools' })).toBeNull());
-		cleanup();
-		setWidth(700);
-		render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
-		await screen.findByText('你好世界');
-		await fireEvent.click(screen.getByRole('button', { name: RAIL_BUTTON }));
+		await new Promise((r) => setTimeout(r, 50));
 		expect(screen.getByRole('dialog', { name: 'Book tools' })).toBeTruthy();
-		setWidth(800);
-		window.dispatchEvent(new Event('resize'));
-		await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Book tools' })).toBeNull());
+		expect(screen.getAllByRole('button', { name: RAIL_BUTTON, hidden: true })).toHaveLength(1);
 	});
 
 	it('a failed display save is shown inside the rail sheet', async () => {

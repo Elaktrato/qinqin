@@ -22,8 +22,7 @@
 		written,
 		sentenceId,
 		kind,
-		onadded,
-		onchange
+		onadded
 	}: {
 		entryId: number;
 		written: string;
@@ -31,8 +30,6 @@
 		kind?: string;
 		/** A successful add in this view (the entry page refreshes its deck count). */
 		onadded?: () => void;
-		/** Whether a card exists, for the phone bar's Add to deck button. */
-		onchange?: (inDeck: boolean | null) => void;
 	} = $props();
 
 	// Whether this entry already has a card in the current workspace.
@@ -54,10 +51,6 @@
 	let suspending = $state(false);
 	// Bumped after a suspend or unsuspend: the check reads the cards again.
 	let reread = $state(0);
-
-	// The phone bar's Add to deck follows this (it is rendered outside this
-	// component's markup).
-	$effect(() => onchange?.(inDeck));
 
 	// A failed load must not hide the button: an unavailable workspace or
 	// a flaky pull is reported when the user actually tries to add. Until
@@ -109,11 +102,6 @@
 			stale = true;
 		};
 	});
-
-	/** addToGeneral is the phone bar's one-click add (the same path as the button). */
-	export function addToGeneral(): void {
-		void add(GENERAL_DECK_ID);
-	}
 
 	/** setSuspended suspends or unsuspends the word's cards (#302) in the workspace the check ran against. */
 	async function setSuspended(suspend: boolean): Promise<void> {

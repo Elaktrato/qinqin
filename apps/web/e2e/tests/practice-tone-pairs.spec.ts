@@ -29,10 +29,10 @@ test('a tone-pair round in the Chinese workspace counts as activity', async ({ p
 	await expect(grid.getByLabel('3-3: not practised yet')).toBeVisible();
 	await expectNoSidewaysScroll(page, '/practice (tone pairs)');
 
-	// Practice is in the navigation of a Chinese workspace.
-	await page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'More' }).click();
-	await expect(page.getByRole('dialog').getByRole('link', { name: 'Practice' })).toBeVisible();
-	await page.keyboard.press('Escape');
+	// Practice is in the Study place of a Chinese workspace (#356).
+	await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Study' }).click();
+	await expect(page.getByRole('list', { name: 'Ways to study' }).getByRole('link', { name: 'Practice' })).toBeVisible();
+	await page.goBack();
 
 	await page.getByRole('link', { name: 'Practise', exact: true }).click();
 	await expect(page).toHaveURL(/\/practice\/tone-pairs$/);

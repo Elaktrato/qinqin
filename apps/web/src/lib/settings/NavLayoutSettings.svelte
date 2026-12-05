@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Settings → Layout, after the home widgets (#188): the phone navigation
-	// (bottom bar or side menu) and the bottom bar's sections. The value is
+	// (bottom bar or side menu) and the bottom bar's items: Home, the five places
+	// and the Study members (#356; any of them can be pinned). The value is
 	// the person's `nav-layout` row (lib/frame/navLayout.ts), one per account,
 	// so it can be prepared on any device. Like the home widgets editor:
 	// switches "In the bar", Move up / Move down (and drag for pointers), a
@@ -53,7 +54,8 @@
 	const phone = $derived(store.phone);
 	const bar = $derived(store.bar);
 	const preview = $derived(barItems(sections, bar, null));
-	const fits = $derived(sections.length <= BAR_MAX_ITEMS);
+	// Everything the bar shows fits without More (the places, any plugin section, the pins).
+	const fits = $derived(!preview.items.includes(MORE));
 	// The editor's rows: the visible pins in bar order, then the others in frame order.
 	const pins = $derived(bar.flatMap((id) => sections.filter((s) => s.id === id)));
 	const others = $derived(sections.filter((s) => !pins.includes(s)));

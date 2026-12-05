@@ -31,9 +31,9 @@ test('reviews graded offline are sent once when the browser is back online', asy
 	// Offline: the study page and the session come from the saved copies.
 	await context.setOffline(true);
 	await page.goto('/study');
-	// The line at the top says so: "You're offline…", or "Can't reach the server…"
+	// The note at the top says so: "You’re offline", or "Can’t reach the server"
 	// when the page noticed the failed requests before the browser's offline event.
-	await expect(page.getByRole('status').filter({ hasText: /You're offline|Can't reach the server/ })).toBeVisible();
+	await expect(page.locator('[data-offline-note]').filter({ hasText: /You’re offline|Can’t reach the server/ })).toBeVisible();
 	const modal = page.getByRole('dialog', { name: 'Study' });
 	await expect(modal).toContainText(/0 due · 4 new/);
 	const sessionStart = Date.now();
@@ -58,7 +58,8 @@ test('reviews graded offline are sent once when the browser is back online', asy
 	}
 	expect([...expected.keys()].sort()).toEqual([...WORDS].sort());
 	const total = [...expected.values()].flat().length;
-	await expect(page.getByText(`You're offline. ${total} reviews are saved on this device`)).toBeVisible();
+	await expect(page.locator('[data-offline-note]')).toContainText('You’re offline');
+	await expect(page.getByText(`${total} reviews are saved on this device`)).toBeVisible();
 	// Nothing reached the server while offline.
 	expect(await learner.api.reviews(ws)).toHaveLength(0);
 

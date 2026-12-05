@@ -9,6 +9,7 @@ import type { FrameSection } from './sections';
 const fixture = JSON.parse(
 	readFileSync(resolve(__dirname, '../../../../../docs/contracts/settings/nav-layout.json'), 'utf8')
 ) as {
+	parents: Record<string, string>;
 	items: {
 		name: string;
 		visible: string[];
@@ -19,7 +20,8 @@ const fixture = JSON.parse(
 };
 
 function section(id: string): FrameSection {
-	return { id, label: id, href: `/${id}`, icon: 'plugin', match: [`/${id}`] };
+	const parent = fixture.parents[id];
+	return { id, label: id, href: `/${id}`, icon: 'plugin', match: [`/${id}`], ...(parent ? { parent } : {}) };
 }
 
 function ids(visible: string[], bar: readonly string[], current: string | null) {
@@ -38,45 +40,39 @@ describe('barItems: the contract cases', () => {
 });
 
 describe('barItems: rules', () => {
-	const all = ['home', 'search', 'flashcards', 'reader', 'journal', 'grammar', 'cards-plus', 'stats'];
+	const all = ['home', 'study', 'reader', 'search', 'stats', 'community', 'cards-plus', 'flashcards', 'journal', 'grammar'];
 
-	it('never more than five items, and More only when the sections do not fit', () => {
+	it('never more than five items; More only when the list does not fit; every top-level section but Home is reachable', () => {
 		for (let n = 1; n <= all.length; n++) {
 			const visible = all.slice(0, n);
-			for (const bar of [DEFAULT_BAR, [], [...visible].reverse(), ['stats', 'home', 'stats']]) {
+			for (const bar of [DEFAULT_BAR, [], [...visible].reverse(), ['stats', 'home', 'stats'], ['grammar', 'journal']]) {
 				const r = ids(visible, bar, null);
 				expect(r.items.length).toBeLessThanOrEqual(5);
-				expect(r.items.includes('more')).toBe(n > 5);
-				if (n > 5) expect(r.items.at(-1)).toBe('more');
-				// Every visible section is reachable exactly once: in the bar or under More.
+				if (r.items.includes('more')) expect(r.items.at(-1)).toBe('more');
+				expect(r.more.length > 0).toBe(r.items.includes('more'));
 				const reach = [...r.items.filter((id) => id !== 'more'), ...r.more];
-				expect([...reach].sort()).toEqual([...visible].sort());
+				// Each once.
+				expect(new Set(reach).size).toBe(reach.length);
+				// The places and plugin sections always; Home and members when pinned, or under More.
+				for (const id of visible.filter((v) => v !== 'home' && !fixture.parents[v])) expect(reach).toContain(id);
+				for (const id of visible.filter((v) => bar.includes(v))) expect(reach).toContain(id);
+				if (r.items.includes('more')) for (const id of visible.filter((v) => fixture.parents[v])) expect(reach).toContain(id);
 			}
 		}
 	});
 
-	it('when everything fits, all are shown: pins first in their order, the rest in frame order', () => {
-		expect(ids(['home', 'search', 'reader', 'stats'], ['stats', 'reader'], null).items).toEqual([
-			'stats',
-			'reader',
-			'home',
-			'search'
-		]);
+	it('the default bar is the five places, whatever members are on', () => {
+		expect(ids(all.filter((id) => id !== 'cards-plus'), DEFAULT_BAR, null).items).toEqual([...DEFAULT_BAR]);
 	});
 
-	it('a section is current only where it is; More for one of its rows; none for other pages', () => {
-		const visible = all.slice(0, 7);
-		expect(ids(visible, DEFAULT_BAR, 'search').current).toBe('search');
-		expect(ids(visible, DEFAULT_BAR, 'journal').current).toBe('more');
-		expect(ids(visible, DEFAULT_BAR, null).current).toBeNull();
-		// A current id that is not visible (a stale path) marks nothing.
-		expect(ids(visible, DEFAULT_BAR, 'stats-of-a-removed-plugin').current).toBeNull();
+	it('a current id that is not visible (a stale path) marks nothing', () => {
+		expect(ids(all, DEFAULT_BAR, 'stats-of-a-removed-plugin').current).toBeNull();
 	});
 
 	it('keeps the section objects (label, href, icon) for rendering', () => {
 		const visible = ['home', 'search', 'reader'].map(section);
-		const r = barItems(visible, DEFAULT_BAR, 'home');
-		expect(r.items[0]).toBe(visible[0]);
+		const r = barItems(visible, DEFAULT_BAR, 'search');
+		expect(r.items[0]).toBe(visible[2]);
 	});
 });
 

@@ -30,7 +30,7 @@ where the rule is implemented today.
 | Version | `version/` (`GET /api/version`, the contract version, the native bridge level and features, the administrator's release check) |
 | Security | `headers/` (the content security policy every web client lives under, the API's policy, the browser headers on every response, violation reports) |
 | Administration | `storage/` (the storage overview per category, user and pack; sizes and counts only), `updates/` (applying an update through a deployment provider), `offsite-backup/` (scheduled, encrypted off-site backups), `health/` (the health checks and their safe repairs), `maintenance/` (maintenance mode: what every route does while the server is read-only, the 503 answer, the switch) |
-| Settings | `settings/` (workspace settings keys and their merge; the user-global keyed rows `home-layout`, `activity-view`, `widget-options` and `nav-layout`) |
+| Settings | `settings/` (workspace settings keys and their merge; the user-global keyed rows `home-layout`, `activity-view`, `widget-options`, `nav-layout` and `workspace-order`) |
 | Keyboard | `shortcuts/` (the shortcut registry, keys and matching, the learner's own keys in the `shortcuts` row) |
 | Reminders | `reminders/` (the opt-in `reminders` row, the client's facts, the plan the shell schedules local notifications from, web push routes, the email unsubscribe link) |
 | Data safety | `backup/` (archive format 2, id remapping), `export/` (card export as CSV and Anki, #141), `anki-import/` (Anki import, #60) |
@@ -122,7 +122,7 @@ Every folder, in dependency order (this page's sync model and Events sections af
   use `rows` only for the keyed rows below.
 - The keyed study rows (`goals:workspace`, `study-setup`, `study-plan`, `known:*`, `vacation:*`, `milestone:*`), the personal notes (`note:*`,
   `notecfg`), the lookup history (`lookups`, `lookupcfg`) and the user-global UI rows (`home-layout`,
-  `activity-view`, `widget-options`, `nav-layout`, `appearance`, `shortcuts`, `leech-policy`) are keyed rows (`keyed/`).
+  `activity-view`, `widget-options`, `nav-layout`, `workspace-order`, `appearance`, `shortcuts`, `leech-policy`) are keyed rows (`keyed/`).
 - There are no code plugins (#199, record 0006). Flashcards, the reader, the journal and grammar are core
   features with a per-user switch (`features/`: `GET /api/features`, `PUT /api/features/{id} {enabled}`; the
   pull collection `features`). Switching off only hides the feature in the client; the server never refuses

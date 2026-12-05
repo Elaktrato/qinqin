@@ -39,7 +39,6 @@
 	import EntryCorrections from '$lib/corrections/EntryCorrections.svelte';
 	import { joinForms, otherForms } from '$lib/features/reader/entryDisplay';
 	import Chip from '$lib/ui/Chip.svelte';
-	import IconButton from '$lib/ui/IconButton.svelte';
 	import { relatedWords } from './related';
 	import { confusionLanguage, loadConfusions, type Confusion } from '$lib/features/practice/lookAlikes/confused';
 	import { decksContaining } from './decks';
@@ -47,7 +46,6 @@
 	import { characterMeta } from './characterMeta';
 	import { getEntryRanks } from '$lib/api/frequency';
 	import { getStudyData } from '$lib/studycore/data';
-	import { setPageActions } from '$lib/frame/pageFrame.svelte';
 	import { useApp } from '$lib/context/context';
 	import { useSession } from '$lib/context/context';
 	import { useRomanisation } from '$lib/languages/useRomanisation';
@@ -108,10 +106,6 @@
 	// The entry a view event was already recorded for, so a re-render
 	// or a workspace arriving late never double-counts one visit.
 	let viewedEntry = $state<number | null>(null);
-
-	// The study action's state, mirrored for the phone bar's Add to deck.
-	let study = $state<AddToStudy | null>(null);
-	let studyInDeck = $state<boolean | null>(null);
 
 	// The entry's recordings (signed-in users only; the device voice needs none).
 	let audio = $state<AudioResolution | null>(null);
@@ -247,9 +241,6 @@
 		if (!focusOnLoad || entry === null || headingEl === null) return;
 		headingEl.focus();
 	});
-
-	// The phone bar's Add to deck is the first action the entry offers there.
-	setPageActions(phoneActions);
 
 	async function load(id: number): Promise<void> {
 		const seq = ++requestSeq;
@@ -434,12 +425,6 @@
 	}
 </script>
 
-{#snippet phoneActions()}
-	{#if entry !== null && studyInDeck === false}
-		<IconButton label={t('entry.study.add')} icon="add" onclick={() => study?.addToGeneral()} />
-	{/if}
-{/snippet}
-
 <div class="entry-view">
 	{#if loading}
 		<p class="hint" aria-live="polite">{t('entry.page.loading')}</p>
@@ -499,8 +484,6 @@
 			{#key entry.id}<EntryPicture entryId={entry.id} size={8} />{/key}
 			<div class="actions">
 				<AddToStudy
-					bind:this={study}
-					onchange={(v) => (studyInDeck = v)}
 					onadded={refreshDecks}
 					entryId={entry.id}
 					written={entry.written}

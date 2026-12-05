@@ -1,5 +1,5 @@
-// Flow 5: the phone bottom bar (#188) at 360 px, and Settings → Layout →
-// Phone navigation switching to the side menu and back.
+// Flow 5: the phone bottom bar (#188; the five places of #356) at 360 px, and
+// Settings → Layout → Phone navigation switching to the side menu and back.
 
 import type { Locator, Page } from '@playwright/test';
 import { expect, signedInState, test } from '../support/fixtures';
@@ -40,29 +40,30 @@ test('the bottom bar navigates; the side menu option replaces it and the choice 
 	await page.goto('/');
 	const bar = page.getByRole('navigation', { name: 'Main' });
 	await expect(bar).toBeVisible();
-	// Five or more sections: four pins and More (lib/frame/barItems.ts).
-	await expect(bar.getByRole('link')).toHaveText(['Home', 'Decks', 'Reader', 'Search']);
-	await expect(bar.getByRole('button', { name: 'More' })).toBeVisible();
+	// The five places, no More (lib/frame/barItems.ts).
+	await expect(bar.getByRole('link')).toHaveText(['Study', 'Read', 'Dictionary', 'Progress', 'Community']);
+	await expect(bar.getByRole('button', { name: 'More' })).toHaveCount(0);
 	// The bar sits on the bottom edge; no menu button in bar mode.
 	await expectAtBottom(bar);
 	await expect(page.getByRole('button', { name: 'Open menu' })).toHaveCount(0);
 
-	await bar.getByRole('link', { name: 'Reader' }).click();
+	await bar.getByRole('link', { name: 'Read' }).click();
 	await expect(page).toHaveURL(/\/reader$/);
 	await expect(page.getByRole('heading', { level: 1, name: 'Library' })).toBeVisible();
-	await expect(bar.getByRole('link', { name: 'Reader' })).toHaveAttribute('aria-current', 'page');
-	await bar.getByRole('link', { name: 'Decks' }).click();
+	await expect(bar.getByRole('link', { name: 'Read' })).toHaveAttribute('aria-current', 'page');
+	// Study is a place: following it shows the place (no study modal); a member's page keeps it current.
+	await bar.getByRole('link', { name: 'Study' }).click();
+	await expect(page).toHaveURL(/\/study$/);
+	await expect(page.getByRole('heading', { level: 1, name: 'Study' })).toBeVisible();
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+	await page.getByRole('list', { name: 'Ways to study' }).getByRole('link', { name: 'Decks' }).click();
 	await expect(page).toHaveURL(/\/flashcards$/);
 	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-	await expect(bar.getByRole('link', { name: 'Decks' })).toHaveAttribute('aria-current', 'page');
-	await expect(bar.getByRole('link', { name: 'Reader' })).not.toHaveAttribute('aria-current', 'page');
+	await expect(bar.getByRole('link', { name: 'Study' })).toHaveAttribute('aria-current', 'page');
+	await expect(bar.getByRole('link', { name: 'Read' })).not.toHaveAttribute('aria-current', 'page');
 
-	// More opens the sheet with the other sections and "Edit the bar".
-	await bar.getByRole('button', { name: 'More' }).click();
-	const more = page.getByRole('dialog');
-	await expect(more.getByRole('link', { name: 'Stats' })).toBeVisible();
-	await more.getByRole('link', { name: /Edit the bar/ }).click();
-	await expect(page).toHaveURL(/\/settings\?tab=layout#bottom-bar$/);
+	await page.goto('/settings?tab=layout#bottom-bar');
+	await expect(page.getByRole('switch', { name: 'In the bar Read' })).toBeVisible();
 
 	// A page longer than the screen: the bar stays on the bottom edge mid-page and at the end.
 	await scrollPageTo(page, 0.5);
@@ -76,7 +77,7 @@ test('the bottom bar navigates; the side menu option replaces it and the choice 
 	await page.getByRole('button', { name: 'Open menu' }).click();
 	const drawer = page.getByRole('navigation', { name: 'Main' });
 	await expect(drawer).toBeVisible();
-	await expect(drawer.getByRole('link', { name: 'Stats' })).toBeVisible();
+	await expect(drawer.getByRole('link', { name: 'Progress' })).toBeVisible();
 	await drawer.getByRole('link', { name: 'Home' }).click();
 	await expect(page).toHaveURL(/\/$/);
 	await expect(page.getByRole('navigation', { name: 'Main' })).toBeHidden();
@@ -107,7 +108,7 @@ test('the bottom bar navigates; the side menu option replaces it and the choice 
 	await expectAtBottom(page.getByRole('navigation', { name: 'Main' }));
 });
 
-// #293: in bottom-bar mode the top bar starts with the logo, a link to Home,
+// #293, #356: in bottom-bar mode the top bar starts with the logo, a link to Home,
 // on every page (pages with their own title too); the page keeps its h1.
 test('in bottom-bar mode the top bar shows the logo, a link to Home, on every page', async ({ page, learner }) => {
 	const entry = await learner.entryId('ja', '学校');
@@ -135,7 +136,7 @@ test('in bottom-bar mode the top bar shows the logo, a link to Home, on every pa
 			expect(first).toBe('qinqin, home');
 			const text = (await banner.innerText()).trim();
 			for (const name of hidden) expect(text, `the bar on ${path}`).not.toContain(name);
-			// A 44 px touch target in the 3 rem bar.
+			// A 44 px touch target (the 46 px logo in a 52 px link) in the 4 rem bar.
 			const box = await logo.boundingBox();
 			expect(box!.width).toBeGreaterThanOrEqual(44);
 			expect(box!.height).toBeGreaterThanOrEqual(44);
@@ -146,10 +147,10 @@ test('in bottom-bar mode the top bar shows the logo, a link to Home, on every pa
 	await expect(page).toHaveURL(/\/$/);
 	await expect(banner.getByRole('link', { name: 'qinqin, home' })).toHaveAttribute('aria-current', 'page');
 
-	// Side menu: the menu button and the title are back, no logo.
+	// Side menu: the menu button comes before the logo; still no page title (#356).
 	await page.goto('/settings?tab=layout');
 	await page.getByRole('radio', { name: /Side menu/ }).check();
 	await expect(banner.getByRole('button', { name: 'Open menu' })).toBeVisible();
-	await expect(banner.getByRole('link', { name: 'qinqin, home' })).toHaveCount(0);
-	await expect(banner).toContainText('Settings');
+	await expect(banner.getByRole('link', { name: 'qinqin, home' })).toBeVisible();
+	expect((await banner.innerText()).trim()).not.toContain('Settings');
 });

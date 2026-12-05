@@ -71,7 +71,7 @@ describe('NavDrawer', () => {
 
 	it('+ links to Settings → Workspaces (the new-workspace form)', async () => {
 		const { drawer } = await openDrawer();
-		const add = within(drawer).getByRole('link', { name: 'Add workspace' });
+		const add = within(drawer).getByRole('link', { name: 'Add a language' });
 		expect(add.getAttribute('href')).toBe('/settings?tab=workspaces#new-workspace');
 	});
 
@@ -80,38 +80,46 @@ describe('NavDrawer', () => {
 		expect(drawer.querySelector('.ws-name')?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Novels Chinese');
 	});
 
-	it('sections with icon and label, Home first, aria-current on the current one', async () => {
+	it('Home and the places with icon and label, then Notifications; aria-current on the current place', async () => {
 		const { drawer } = await openDrawer('reader');
 		const nav = within(drawer).getByRole('navigation', { name: 'Main' });
 		const links = within(nav).getAllByRole('link');
-		expect(links.map((l) => l.textContent?.trim())).toEqual(['Home', 'Search', 'Decks', 'Reader', 'Journal', 'Grammar', 'Courses', 'Stats']);
+		expect(links.map((l) => l.textContent?.trim())).toEqual(['Home', 'Study', 'Read', 'Dictionary', 'Progress', 'Community', 'Notifications']);
 		expect(links[0].getAttribute('href')).toBe('/');
+		expect(links[6].getAttribute('href')).toBe('/announcements');
 		for (const link of links) expect(link.querySelector('svg')).not.toBeNull();
-		expect(links.map((l) => l.getAttribute('aria-current'))).toEqual([null, null, null, 'page', null, null, null, null]);
+		expect(links.map((l) => l.getAttribute('aria-current'))).toEqual([null, null, 'page', null, null, null, null]);
+	});
+
+	it("a member's page marks its place (Grammar → Study)", async () => {
+		const { drawer } = await openDrawer('flashcards');
+		const nav = within(drawer).getByRole('navigation', { name: 'Main' });
+		expect(within(nav).getByRole('link', { name: 'Study' }).getAttribute('aria-current')).toBe('page');
+	});
+
+	it('Notifications carries the unread dot and says how many are new', async () => {
+		Object.defineProperty(ctx.session.announcements, 'banner', { get: () => [{ id: 1 }] });
+		const { drawer } = await openDrawer();
+		const link = within(drawer).getByRole('link', { name: 'Notifications, 1 new' });
+		expect(link.querySelector('.dot')).not.toBeNull();
 	});
 
 	it('following a link closes the drawer', async () => {
 		const { drawer } = await openDrawer();
 		const nav = within(drawer).getByRole('navigation', { name: 'Main' });
-		const link = within(nav).getByRole('link', { name: 'Stats' });
+		const link = within(nav).getByRole('link', { name: 'Progress' });
 		link.addEventListener('click', (e) => e.preventDefault());
 		await fireEvent.click(link);
 		expect(screen.queryByRole('dialog')).toBeNull();
 	});
 
-	it('the account at the bottom: avatar opens the account menu (Admin for admins), name shown, Settings link', async () => {
-		signIn(true);
+	it('the person at the bottom: face, name and a Settings link', async () => {
 		const { drawer } = await openDrawer();
 		const foot = drawer.querySelector('.account') as HTMLElement;
 		expect(foot.textContent).toContain('mei');
+		expect(foot.querySelector('.face, .avatar, [aria-hidden="true"]')).not.toBeNull();
 		expect(within(foot).getByRole('link', { name: 'Settings' }).getAttribute('href')).toBe('/settings');
-		await fireEvent.click(within(foot).getByRole('button', { name: 'Account menu' }));
-		const menu = within(foot).getByRole('menu', { name: 'Account menu' });
-		expect(within(menu).getByRole('menuitem', { name: 'Admin settings' })).toBeTruthy();
-		// Escape closes the menu only, not the drawer.
-		await fireEvent.keyDown(menu, { key: 'Escape' });
-		expect(within(foot).queryByRole('menu')).toBeNull();
-		expect(screen.getByRole('dialog', { name: 'Menu' })).toBeTruthy();
+		expect(within(foot).queryByRole('button')).toBeNull();
 	});
 
 	it('Escape closes it and focus returns to the menu button', async () => {

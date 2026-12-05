@@ -24,6 +24,15 @@ describe('Row', () => {
 		expect(link.querySelector('.chevron svg')).not.toBeNull();
 	});
 
+	it('a current link row says so (aria-current="page"); its onclick runs as it is followed', async () => {
+		const onclick = vi.fn((e: MouseEvent) => e.preventDefault());
+		render(Row, { label: 'Grammar', href: '/grammar', current: true, onclick });
+		const link = screen.getByRole('link', { name: /Grammar/ });
+		expect(link.getAttribute('aria-current')).toBe('page');
+		await fireEvent.click(link);
+		expect(onclick).toHaveBeenCalledOnce();
+	});
+
 	it('an action row is a button without a chevron; danger is red text', async () => {
 		const onclick = vi.fn();
 		render(Row, { label: 'Sign out everywhere', sub: 'Every device', onclick, danger: true });

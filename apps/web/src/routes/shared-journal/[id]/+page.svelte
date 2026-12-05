@@ -4,7 +4,6 @@
 	import { t } from '$lib/i18n';
 	import { pageTitle } from '$lib/routing/pageTitle';
 	import SharedEntryPage from '$lib/journalshare/SharedEntryPage.svelte';
-	import { setFrameTitle } from '$lib/frame/pageFrame.svelte';
 
 	function parseId(raw: string | undefined): number | null {
 		if (!raw || !/^\d+$/.test(raw)) return null;
@@ -15,7 +14,6 @@
 	const id = $derived(parseId(page.params.id));
 	let named = $state<{ id: number | null; title: string }>({ id: null, title: '' });
 	const title = $derived(named.id === id && named.title ? named.title : t('journalShare.title'));
-	setFrameTitle(() => (named.id === id ? named.title : ''));
 </script>
 
 <svelte:head>
