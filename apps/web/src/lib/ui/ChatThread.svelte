@@ -4,21 +4,34 @@
 	// text on the left. A log, so new messages are announced politely. Text only; the caller sets `lang` per message
 	// (a sentence in the studied language).
 	//
-	// API: <ChatThread messages label />
-	//   messages  { id, who, text, mine, lang? }[] — who is the shown name ("You", "Tutor")
+	// A message may carry a `note` under it (12px; the talk partner's word on your sentence, "Answered by …"), in
+	// `noteTone` 'muted' (default) or 'good' (#362). `body` replaces the plain text of every message with the
+	// caller's rendering (a sentence whose words can be looked up), inside the same bubble.
+	//
+	// API: <ChatThread messages label body? />
+	//   messages  { id, who, text, mine, lang?, note?, noteTone? }[] — who is the shown name ("You", "Tutor")
 	//   label     the log's accessible name
-	let {
-		messages,
-		label
-	}: { messages: { id: string | number; who: string; text: string; mine: boolean; lang?: string }[]; label: string } =
-		$props();
+	//   body      Snippet<[message]>: the message's content (default: its text)
+	import type { Snippet } from 'svelte';
+
+	type Message = {
+		id: string | number;
+		who: string;
+		text: string;
+		mine: boolean;
+		lang?: string;
+		note?: string;
+		noteTone?: 'muted' | 'good';
+	};
+	let { messages, label, body }: { messages: Message[]; label: string; body?: Snippet<[Message]> } = $props();
 </script>
 
 <ol class="chat-thread" role="log" aria-label={label} aria-live="polite">
 	{#each messages as m (m.id)}
 		<li class="message" class:mine={m.mine}>
 			<span class="who">{m.who}</span>
-			<p class="text" lang={m.lang}>{m.text}</p>
+			<p class="text" lang={m.lang}>{#if body}{@render body(m)}{:else}{m.text}{/if}</p>
+			{#if m.note}<span class="note {m.noteTone ?? 'muted'}">{m.note}</span>{/if}
 		</li>
 	{/each}
 </ol>
@@ -60,6 +73,14 @@
 		padding: 0.625rem 0.875rem;
 		border-radius: 18px;
 		background: var(--raised);
+	}
+	.note {
+		font-size: var(--font-size-xs);
+		font-weight: var(--weight-strong);
+		color: var(--readable-muted);
+	}
+	.note.good {
+		color: var(--readable-grade-good);
 	}
 	@media (forced-colors: active) {
 		.mine .text {

@@ -1,5 +1,5 @@
 import { testContext, type TestContext } from '#lib/testing/context.ts';
-import { cleanup, render, screen } from '@testing-library/svelte';
+import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('#lib/api/library.ts', () => ({
@@ -61,5 +61,20 @@ describe('SourceBrowser in the lighter look (#106)', () => {
 		expect(screen.getByRole('searchbox').closest('.field')).toBeTruthy();
 		const row = screen.getByText('故乡').closest('li') as HTMLElement;
 		expect(row.querySelector('.button.secondary')).toBeTruthy();
+	});
+});
+
+describe('SourceBrowser opened on a source (#362: the Read place\'s Graded tile, the Import page\'s rows)', () => {
+	it('starts on the source the link names, when there is one', async () => {
+		vi.mocked(listSources).mockResolvedValue([SOURCE, { ...SOURCE, id: 'aozora', name: 'Aozora Bunko', languages: ['ja', 'zh'] }]);
+		render(SourceBrowser, { props: { initial: 'aozora' }, context: ctx.context });
+		const tab = await screen.findByRole('tab', { name: 'Aozora Bunko' });
+		await waitFor(() => expect(tab.getAttribute('aria-selected')).toBe('true'));
+	});
+
+	it('an unknown source falls back to the first of the workspace language', async () => {
+		render(SourceBrowser, { props: { initial: 'nope' }, context: ctx.context });
+		const tab = await screen.findByRole('tab', { name: 'Project Gutenberg' });
+		expect(tab.getAttribute('aria-selected')).toBe('true');
 	});
 });

@@ -49,7 +49,7 @@ test('the bottom bar navigates; the side menu option replaces it and the choice 
 
 	await bar.getByRole('link', { name: 'Read' }).click();
 	await expect(page).toHaveURL(/\/reader$/);
-	await expect(page.getByRole('heading', { level: 1, name: 'Library' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: 'Read' })).toBeAttached();
 	await expect(bar.getByRole('link', { name: 'Read' })).toHaveAttribute('aria-current', 'page');
 	// Study is a place: following it shows the place (no study modal); a member's page keeps it current.
 	await bar.getByRole('link', { name: 'Study' }).click();
@@ -116,7 +116,7 @@ test('in bottom-bar mode the top bar shows the logo, a link to Home, on every pa
 	const pages: { path: string; heading: RegExp; hidden: string[] }[] = [
 		{ path: '/', heading: /./, hidden: [] },
 		{ path: '/flashcards', heading: /./, hidden: ['Decks'] },
-		{ path: '/reader', heading: /^Library/, hidden: ['Reader', 'Library'] },
+		{ path: '/reader', heading: /^Read$/, hidden: ['Reader', 'Library'] },
 		{ path: '/search', heading: /./, hidden: ['Search'] },
 		{ path: `/entry/${entry}`, heading: /^学校$/, hidden: ['学校', 'Search'] },
 		{ path: '/settings', heading: /^Settings$/, hidden: ['Settings'] }

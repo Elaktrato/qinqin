@@ -6,19 +6,21 @@
 		onnext,
 		onprev,
 		onescape,
-		maxHeight
+		maxHeight,
+		height
 	}: {
 		onclose?: () => void;
 		onnext?: () => void;
 		onprev?: () => void;
 		onescape?: () => void;
 		maxHeight?: string;
+		height?: string;
 	} = $props();
 	let open = $state(false);
 </script>
 
 <button type="button" onclick={() => (open = true)}>Look up</button>
-<Sheet bind:open label="学习" {onclose} {onnext} {onprev} {maxHeight}>
+<Sheet bind:open label="学习" {onclose} {onnext} {onprev} {maxHeight} {height}>
 	<p>xué xí — to study</p>
 	<input aria-label="Note" />
 	{#if onescape}

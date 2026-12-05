@@ -9,6 +9,7 @@
 	import CheckGrid from '../CheckGrid.svelte';
 	import ConfirmSheet from '../ConfirmSheet.svelte';
 	import Donut from '../Donut.svelte';
+	import DateMark from '../DateMark.svelte';
 	import Face from '../Face.svelte';
 	import FaceStack from '../FaceStack.svelte';
 	import GradeRow from '../GradeRow.svelte';
@@ -241,7 +242,7 @@
 		</div>
 	</section>
 
-	<section data-gallery="Row">
+	<section data-gallery="Row DateMark">
 		<SectionHeading text="Rows" />
 		<div class="phone">
 			<Row label="What you already know" value="HSK 1" href="#known" />
@@ -255,6 +256,9 @@
 			</Row>
 			<Row label="Mei" sub="Studied 20 minutes today" href="#mei">
 				{#snippet lead()}<Face name="Mei" />{/snippet}
+			</Row>
+			<Row label="今天我去了超市" lang="zh-Hans" sub="1 correction · 42 characters" href="#journal">
+				{#snippet lead()}<DateMark day="2026-11-26" />{/snippet}
 			</Row>
 			<Row label="Disabled link" href="#off" disabled />
 			<Row label="Grammar (the page you are on)" href="#grammar" current />
@@ -454,6 +458,11 @@
 			{#each [0, 1, 2, 3] as tint (tint)}<Face name="T" {tint} />{/each}
 			<FaceStack label="Mei, Jonas, Lina and 3 others" people={[{ name: 'Mei' }, { name: 'Jonas' }, { name: 'Lina' }, { name: 'Kenji' }, { name: 'Ana' }, { name: 'Bo' }]} />
 		</div>
+			<div class="row">
+			<Face name="故乡" shape="book" lang="zh-Hans" />
+			<Face name="小猫钓鱼" shape="book" lang="zh-Hans" />
+			<Face name="学校の本" shape="book" lang="ja" />
+		</div>
 	</section>
 
 	<section data-gallery="TabBar">
@@ -480,6 +489,11 @@
 			<IconTile label="Course" icon="map" href="#course" size="small" />
 			<IconTile label="Drills" icon="repeat" href="#drills" size="small" />
 			<IconTile label="Cards" icon="study" href="#cards" size="small" />
+		</div>
+		<div class="row" role="toolbar" aria-label="Word actions">
+			<IconTile label="Deck" name="Add to a deck (already in 2)" icon="deck" size="small" tone="muted" onclick={() => {}} />
+			<IconTile label="Sentence" name="Save this sentence" icon="sentence" size="small" onclick={() => {}} />
+			<IconTile label="Entry" name="Open the entry" icon="entry" href="#entry" size="small" />
 		</div>
 	</section>
 
@@ -522,7 +536,8 @@
 				messages={[
 					{ id: 1, who: 'Tutor', mine: false, text: 'With two actions in a row, 了 goes after the second one: 去超市买了.' },
 					{ id: 2, who: 'You', mine: true, text: 'But can I ever say 我去了超市? Is that wrong on its own?' },
-					{ id: 3, who: 'Tutor', mine: false, text: 'On its own it’s fine: 我去了超市 means “I went to the supermarket.”' }
+					{ id: 3, who: 'Tutor', mine: false, text: 'On its own it’s fine: 我去了超市 means “I went to the supermarket.”', note: 'Answered by the server’s AI tutor' },
+					{ id: 4, who: 'You', mine: true, text: '太贵了！便宜一点儿吧。', lang: 'zh-Hans', note: 'Natural. You could also say 能便宜点儿吗？', noteTone: 'good' }
 				]}
 			/>
 		</div>

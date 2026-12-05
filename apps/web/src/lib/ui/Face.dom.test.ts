@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import Face from './Face.svelte';
+import DateMark from './DateMark.svelte';
 
 const initial = (name: string) => {
 	const { container } = render(Face, { name });
@@ -39,6 +40,17 @@ describe('Face', () => {
 	});
 });
 
+describe('Face as a book mark (#362)', () => {
+	it("shape 'book': the title's first character on the tint in a rounded book shape, with the title's language", () => {
+		const { container } = render(Face, { name: '故乡', shape: 'book', lang: 'zh-Hans' });
+		const mark = container.querySelector('.face')!;
+		expect(mark.textContent).toBe('故');
+		expect(mark.classList.contains('book')).toBe(true);
+		expect(mark.getAttribute('lang')).toBe('zh-Hans');
+		expect(mark.getAttribute('aria-hidden')).toBe('true');
+	});
+});
+
 describe('Face with a picture', () => {
 	it('shows the picture it is given, decorative, and the letter when it fails to show', async () => {
 		const { container } = render(Face, { name: 'mei', picture: 'blob:pic-1' });
@@ -57,5 +69,20 @@ describe('Face with a picture', () => {
 		expect(box?.getAttribute('role')).toBe('img');
 		expect(box?.getAttribute('aria-label')).toBe('Your profile picture');
 		expect(box?.hasAttribute('aria-hidden')).toBe(false);
+	});
+});
+
+describe('DateMark (#362)', () => {
+	it('a learner day as the day over the short month, the full date as its title; never shifted by the zone', () => {
+		const { container } = render(DateMark, { day: '2026-11-26' });
+		const mark = container.querySelector('.date-mark')!;
+		expect(mark.querySelector('.day')?.textContent).toBe('26');
+		expect(mark.querySelector('.month')?.textContent).toBe('Nov');
+		expect(mark.getAttribute('title')).toBe('26 November 2026');
+	});
+
+	it('anything but a day shows as given', () => {
+		const { container } = render(DateMark, { day: 'soon' });
+		expect(container.querySelector('.date-mark')?.textContent?.trim()).toBe('soon');
 	});
 });

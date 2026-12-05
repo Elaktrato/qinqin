@@ -25,6 +25,29 @@ reviewers agreed unless a name is given):
   `lesson.dueNow` 「今すぐ復習」 (R2; R1 「復習予定」).
 - One reviewer, applied: `list.ready`, `list.readyAction`, `title.ready` 「用意されたデッキ」 (R1); `browse.emptyTitle`
   (R1); `start.part.read` 「本文を読む」, `deck.deleteDeckText`, `deck.emptyText` (R2). The rest OK from both.
+## Read and Journal (2026-12-05, #362)
+The 37 new or changed keys of the Read place (`reader.places.*`, `reader.library.{continue,bookSub,moreNamed,deleteText,emptyHintAdd}`),
+the Import page (`reader.import.{own,libraries}`), the word popup (`reader.study.{actions,deckShort,sentenceShort,inStudyNamed}`,
+`reader.entry.{entryShort,openNamed,mastery,tags,inDecks}`), the reader's top row (`reader.rail.marks`,
+`reader.book.progress*`) and the journal list and entry (`journal.list.{idea,write,talk,photo,entries,chars,count}`,
+`journal.status.*`, `journal.editor.{back,deleteWhy}`), read by two native-Japanese teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with each place described (four tiles in a 360 px grid) and the glossary.
+**Agent reviews only; no person has reviewed these strings.** Applied, agreed by both unless named:
+- Glossary forms: 第{n}章／全{count}章 (`reader.book.progress`, `reader.library.bookSub`); デッキ#個に収録
+  (`reader.entry.inDecks`); 日記#件 (`journal.list.count`: noun + counter); book titles in 『』
+  (`reader.library.deleteText`, `moreNamed`); 学習対象 for "in study" (`reader.study.inStudyNamed`: 学習中 is the card
+  state); 会話相手と話す (`journal.list.talk`: 練習 is the Practice area).
+- `journal.editor.back` 日記一覧に戻る (日記 alone is one entry); `journal.list.idea` 今日のお題 (a writing prompt);
+  `journal.status.allCorrect` 訂正なし (正解 is quiz language; pairs with 訂正#件); `reader.places.label` 読書メニュー
+  (読む場所 sounds physical).
+- `reader.entry.mastery` 習得度 (R2: 習熟 is the Mastered stage's name); `journal.editor.deleteWhy` 添削結果 (R2);
+  `reader.library.deleteText` 削除されます (R2).
+- Source changes both asked for, made in English too: `reader.book.progressLabel` "Reading progress" / 読書の進捗;
+  `reader.library.moreNamed` "More actions for {title}"; the Library tile is "Libraries" / 無料の本 (R1: ライブラリ
+  clashed with the workspace's own library).
+- Not applied (one reviewer each): `reader.entry.entryShort` 辞書 and `reader.study.sentenceShort` この文 (R1; R2 OK
+  with 項目 and 例文). Left for the owner's review.
+- The rest OK from both.
 
 ## Home and the Study hub (2026-12-05, #358)
 

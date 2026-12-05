@@ -36,7 +36,8 @@ test('share a text with the group; a member reads their own copy', async ({ page
 
 	// The learner opens the share panel in the library and shares with the group.
 	await page.goto('/reader');
-	await page.getByRole('button', { name: msg('reader.share.buttonNamed', { title }) }).click();
+	await page.getByRole('button', { name: msg('reader.library.moreNamed', { title }) }).click();
+	await page.getByRole('menuitem', { name: msg('reader.share.button') }).click();
 	await expect(page.getByText(msg('reader.share.copyright'))).toBeVisible();
 	await page.getByRole('checkbox', { name: `Book club ${tag}` }).check();
 	await expect(page.getByRole('checkbox', { name: msg('reader.share.highlights', { group: `Book club ${tag}` }) })).not.toBeChecked();

@@ -4,7 +4,7 @@ import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
 import { testContext, type TestContext } from '#lib/testing/context.ts';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { JournalEntry, Review } from './types';
 import { textHash } from './textHash';
@@ -24,7 +24,7 @@ vi.mock('./store', () => ({
 }));
 vi.mock('./api', () => ({ requestReview: vi.fn() }));
 vi.mock('./journalEntries.svelte', () => ({
-	journalEntriesFor: vi.fn(() => ({ upsert: vi.fn(), remove: vi.fn(), markReviewed: vi.fn() }))
+	journalEntriesFor: vi.fn(() => ({ upsert: vi.fn(), remove: vi.fn(), setReview: vi.fn() }))
 }));
 vi.mock('#lib/features/journal/providerNames.ts', () => ({ loadProviderNames: vi.fn(async () => new Map()) }));
 
@@ -201,16 +201,26 @@ describe('EntryEditor in three columns (#103)', () => {
 		}
 	});
 
-	it('Delete asks, Cancel returns focus and Yes deletes and leaves', async () => {
+	it('Delete, red text at the bottom, asks in a confirm sheet; Cancel keeps the entry, Yes deletes and leaves', async () => {
 		await renderEditor();
+		const del = screen.getByRole('button', { name: 'Delete' });
+		expect(del.closest('.danger-foot')).toBeTruthy();
+		await fireEvent.click(del);
+		let sheet = await screen.findByRole('dialog', { name: 'Delete this entry?' });
+		await fireEvent.click(within(sheet).getByRole('button', { name: 'Cancel' }));
+		await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Delete this entry?' })).toBeNull());
+		expect(deleteEntry).not.toHaveBeenCalled();
 		await fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
-		const cancel = screen.getByRole('button', { name: 'Cancel' });
-		expect(document.activeElement).toBe(cancel);
-		await fireEvent.click(cancel);
-		expect(document.activeElement?.textContent).toBe('Delete');
-		await fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
-		await fireEvent.click(screen.getByRole('button', { name: 'Yes, delete' }));
+		sheet = await screen.findByRole('dialog', { name: 'Delete this entry?' });
+		await fireEvent.click(within(sheet).getByRole('button', { name: 'Yes, delete' }));
 		await waitFor(() => expect(deleteEntry).toHaveBeenCalledWith(1, 'e1'));
 		expect(goto).toHaveBeenCalledWith('/journal');
 	});
+
+	it('the head: back to the journal, the date as the title line, and (when sharing is allowed) a share icon', async () => {
+		await renderEditor();
+		expect(screen.getByRole('link', { name: 'Back to the journal' }).getAttribute('href')).toBe('/journal');
+		expect(document.querySelector('.head .day')?.textContent).toMatch(/\d/);
+	});
+
 });

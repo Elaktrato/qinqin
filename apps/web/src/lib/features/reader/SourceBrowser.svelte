@@ -26,6 +26,9 @@
 	import { Button, Field, Tabs } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 
+	// initial: the source tab a link asked for (?source=, #362), when the server lists it.
+	let { initial = null }: { initial?: string | null } = $props();
+
 	const session = useSession();
 
 	// Imports go to the selected workspace's library, and only works in its
@@ -96,6 +99,10 @@
 		sourcesError = '';
 		try {
 			sources = await listSources();
+			if (!userPicked && initial !== null && sources.some((s) => s.id === initial)) {
+				active = initial;
+				userPicked = true;
+			}
 			// A retry keeps the tab the user picked, if that source is still there.
 			if (!userPicked || !sources.some((s) => s.id === active)) {
 				const lang = language;

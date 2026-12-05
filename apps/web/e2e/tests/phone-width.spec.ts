@@ -182,20 +182,20 @@ test('the tone-pair drill fits a 360 px phone (#180)', async ({ page, learner })
 
 test('the text import fits a 360 px phone: each tab, the confirm step with a long title, the imported line (#69)', async ({ page, learner }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
-	await open(page, '/reader');
+	await open(page, '/reader/import');
 	for (const tab of ['reader.import.tab.file', 'reader.import.tab.url', 'reader.import.tab.paste']) {
 		await page.getByRole('tab', { name: msg(tab) }).click();
-		await expectNoSidewaysScroll(page, `/reader ${tab}`);
+		await expectNoSidewaysScroll(page, `/reader/import ${tab}`);
 	}
 	const long = 'とても長い題名の最初の行'.repeat(12);
 	await page.getByLabel(msg('reader.import.textLabel'), { exact: true }).fill(`${long}\n第一章\n水を飲みます。\n第二章\n本を読みます。`);
 	await page.getByRole('button', { name: msg('reader.import.next') }).click();
 	const confirm = page.getByRole('region', { name: msg('reader.import.confirmHeading') });
 	await expect(confirm.getByRole('button', { name: msg('reader.import.import') })).toBeVisible();
-	await expectNoSidewaysScroll(page, '/reader import confirm');
+	await expectNoSidewaysScroll(page, '/reader/import confirm');
 	await confirm.getByRole('button', { name: msg('reader.import.import') }).click();
 	await expect(page.getByRole('link', { name: msg('reader.import.read') })).toBeVisible();
-	await expectNoSidewaysScroll(page, '/reader imported');
+	await expectNoSidewaysScroll(page, '/reader/import imported');
 });
 
 test('Home and the roadmap with a course fit a 360 px phone: the start card, the widget, the graduation guide (#225)', async ({ page, learner }) => {

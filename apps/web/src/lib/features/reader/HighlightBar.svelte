@@ -1,12 +1,13 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.ts';
-	import { Icon } from '#lib/ui/index.ts';
+	import { IconButton } from '#lib/ui/index.ts';
 	import { HIGHLIGHT_COLORS } from './highlights';
 	import { HIGHLIGHT_IN, type HighlightActions } from './highlightUi';
 
-	// The selection popup's action bar: highlight the selection in one of
-	// four colours, or highlight it in the last colour and open the editor
-	// on its note. The `h` key does what the marked (last used) swatch does.
+	// The selection popup's action bar (ReaderSelect board, #362): four colour
+	// swatches (28px circles in 44px targets, the last used one ringed), a
+	// hairline, then the icon actions — highlight in the last colour and open
+	// the editor on its note, and read the selection aloud. The `h` key does what the marked (last used) swatch does.
 	// While the highlights are loading (or failed to) the buttons still
 	// answer, with the same message the `h` key gets, shown under them.
 	// `live`: inside the phone sheet the page's own live regions are inert,
@@ -33,29 +34,11 @@
 			onclick={() => actions.pick(color)}
 		></button>
 	{/each}
-	<button
-		type="button"
-		class="note-btn"
-		aria-label={t('reader.highlights.withNote')}
-		onclick={() => actions.note()}
-	>
-		<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
-			<path
-				d="M2.5 13.5h2.6l7.3-7.3-2.6-2.6-7.3 7.3zM9.1 4.3l2.6 2.6"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.4"
-				stroke-linejoin="round"
-			/>
-		</svg>
-		{t('reader.highlights.note')}
-	</button>
+	<span class="sep" aria-hidden="true"></span>
+	<IconButton label={t('reader.highlights.withNote')} icon="note" tone="accent" placement="above" onclick={() => actions.note()} />
 	{#if actions.readAloud}
 		<!-- Read the selection aloud (#232): on a phone the only way, the sheet covers the reader's own button. -->
-		<button type="button" class="note-btn" onclick={() => actions.readAloud?.()}>
-			<Icon name="sound" size="s" />
-			{t('reader.aloud.start')}
-		</button>
+		<IconButton label={t('reader.aloud.start')} icon="sound" tone="accent" placement="above" onclick={() => actions.readAloud?.()} />
 	{/if}
 </div>
 <p
@@ -68,55 +51,63 @@
 	.hl-bar {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.4rem;
 		align-items: center;
-		margin: 0.15rem 0 0.35rem;
+		gap: var(--space-1);
+		margin: 0 0 var(--space-1);
 	}
 
 	.swatch {
 		box-sizing: border-box;
-		width: 1.6rem;
-		height: 1.6rem;
+		display: inline-grid;
+		place-items: center;
+		width: var(--hit);
+		height: var(--hit);
 		padding: 0;
+		border: 0;
 		border-radius: 50%;
-		border: 1px solid var(--line);
+		background: transparent;
 		cursor: pointer;
 	}
+	.swatch::before {
+		content: '';
+		width: 1.75rem;
+		height: 1.75rem;
+		border-radius: 50%;
+		border: 1px solid var(--line);
+		background: var(--swatch);
+	}
+	.swatch:focus-visible {
+		outline: var(--focus-ring);
+		outline-offset: calc(-1 * var(--space-1));
+	}
 
-	/* The colour a new highlight gets (and the `h` key uses). */
-	.swatch.last {
-		outline: 2px solid currentColor;
-		outline-offset: 1px;
+	/* The colour a new highlight gets (and the `h` key uses): a ring in its colour around a gap. */
+	.swatch.last::before {
+		outline: 2px solid var(--swatch);
+		outline-offset: 2px;
 	}
 
 	.swatch.yellow {
-		background: var(--highlight-yellow);
+		--swatch: var(--highlight-yellow);
 	}
 
 	.swatch.green {
-		background: var(--highlight-green);
+		--swatch: var(--highlight-green);
 	}
 
 	.swatch.blue {
-		background: var(--highlight-blue);
+		--swatch: var(--highlight-blue);
 	}
 
 	.swatch.pink {
-		background: var(--highlight-pink);
+		--swatch: var(--highlight-pink);
 	}
 
-	.note-btn {
-		display: inline-flex;
-		gap: 0.25rem;
-		align-items: center;
-		font: inherit;
-		font-size: 0.85rem;
-		padding: 0.15rem 0.55rem;
-		border: 1px solid var(--line);
-		border-radius: 0.3rem;
-		background: transparent;
-		color: inherit;
-		cursor: pointer;
+	.sep {
+		width: 1px;
+		height: 1.5rem;
+		margin: 0 var(--space-1);
+		background: var(--hair);
 	}
 
 	.not-ready {
@@ -124,12 +115,22 @@
 	}
 
 	.hl-notice {
-		margin: 0 0 0.35rem;
-		font-size: 0.8rem;
+		margin: 0 0 var(--space-1);
+		font-size: var(--font-size-xs);
 		color: var(--readable-muted);
 	}
 
 	.hl-notice:empty {
 		margin: 0;
+	}
+
+	@media (forced-colors: active) {
+		.swatch::before {
+			forced-color-adjust: none;
+			border-color: CanvasText;
+		}
+		.swatch.last::before {
+			outline-color: Highlight;
+		}
 	}
 </style>

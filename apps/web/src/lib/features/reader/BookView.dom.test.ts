@@ -288,7 +288,7 @@ function setWidth(px: number): void {
 	Object.defineProperty(window, 'innerWidth', { configurable: true, value: px });
 }
 
-const RAIL_BUTTON = 'Contents, bookmarks, highlights, words and display';
+const RAIL_BUTTON = 'Contents, bookmarks, highlights and words';
 
 describe('BookView rail (#102)', () => {
 	beforeEach(() => {
@@ -344,7 +344,7 @@ describe('BookView rail (#102)', () => {
 		expect(within(nav).getByRole('link', { name: 'One (reading now)' }).getAttribute('aria-current')).toBe('page');
 	});
 
-	it('the book line shows title · author and a bookmarked state for the paragraph in view', async () => {
+	it('the top row shows the title and the bookmark of the paragraph in view as a pressed toggle (Reader board, #362)', async () => {
 		setWidth(1280);
 		vi.stubGlobal('IntersectionObserver', VisibleObserver);
 		vi.mocked(getBook).mockResolvedValue({
@@ -356,10 +356,20 @@ describe('BookView rail (#102)', () => {
 		] as never);
 		render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
 		const heading = await screen.findByRole('heading', { level: 1, name: '故乡' });
-		const line = heading.closest('.book-line') as HTMLElement;
-		expect(line.textContent).toContain('鲁迅');
+		const row = heading.closest('.top-row') as HTMLElement;
 		expect(heading.getAttribute('lang')).toBe('zh');
-		expect(await within(line).findByRole('img', { name: 'This place is bookmarked' })).toBeTruthy();
+		expect(within(row).getByRole('link', { name: 'Back to library' })).toBeTruthy();
+		const mark = await within(row).findByRole('button', { name: 'Remove bookmark' });
+		expect(mark.getAttribute('aria-pressed')).toBe('true');
+	});
+
+	it('on a phone, Display opens the book tools sheet on its Display tab (Aa, Reader board)', async () => {
+		setWidth(800);
+		render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
+		await screen.findByText('你好世界');
+		await fireEvent.click(screen.getByRole('button', { name: 'Display' }));
+		const sheet = screen.getByRole('dialog', { name: 'Book tools' });
+		expect(within(sheet).getByRole('tab', { name: 'Display' }).getAttribute('aria-selected')).toBe('true');
 	});
 
 	it('below 1000px one button opens a sheet with the five tabs', async () => {

@@ -8,7 +8,7 @@
 	// followupsState.svelte.ts.
 	import { t } from '#lib/i18n/index.ts';
 	import { tick } from 'svelte';
-	import { Button, Field } from '#lib/ui/index.ts';
+	import { Button, ChatThread, Field } from '#lib/ui/index.ts';
 	import { isImeKey } from '#lib/ui/ime.ts';
 	import { answeredBy } from '../answeredBy';
 	import { askGate, isOlder } from './followups';
@@ -106,20 +106,24 @@
 	{#if heading}<h3 id={`${base}-heading`}>{heading}</h3>{/if}
 	{#if fu.status === 'error'}<p class="hint">{t('journal.followup.loadFailed')}</p>{/if}
 	{#if thread.messages.length > 0}
-		<ol class="messages">
-			{#each thread.messages as m (m.seq)}
-				<li class={m.role}>
-					<span class="who"
-						>{m.role === 'learner' ? t('journal.followup.you') : t('journal.followup.tutor')}{#if m.role === 'tutor'}<span
-								class="by"> · {who(m.model, m.provider)}</span
-							>{/if}{#if m.role === 'learner' && isOlder(m, currentText)}<span class="older">
-								· {t('journal.followup.older')}</span
-							>{/if}</span
-					>
-					<p class="text" lang={m.role === 'tutor' ? explanationLang : undefined}>{m.text}</p>
-				</li>
-			{/each}
-		</ol>
+		<!-- #362 (JournalAsk board): the thread on the library's chat thread — you on the soft side, the tutor plain,
+		     who answered (and an older version's question) as each message's note. -->
+		<ChatThread
+			label={heading ?? t('journal.followup.askAbout')}
+			messages={thread.messages.map((m) => ({
+				id: m.seq,
+				who: m.role === 'learner' ? t('journal.followup.you') : t('journal.followup.tutor'),
+				text: m.text,
+				mine: m.role === 'learner',
+				lang: m.role === 'tutor' ? explanationLang : undefined,
+				note:
+					m.role === 'tutor'
+						? who(m.model, m.provider)
+						: isOlder(m, currentText)
+							? t('journal.followup.older')
+							: undefined
+			}))}
+		/>
 	{/if}
 
 	{#if kind === 'mistake' && (answered || marked)}
@@ -198,36 +202,6 @@
 		font-size: var(--font-size-label);
 		font-weight: var(--weight-strong);
 		color: var(--readable-muted);
-	}
-	.messages {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-		display: grid;
-		gap: var(--space-2);
-	}
-	.messages li {
-		display: grid;
-		gap: var(--space-1);
-		min-width: 0;
-	}
-	.messages li.tutor {
-		padding-inline-start: var(--space-3);
-		border-inline-start: 1px solid var(--hair);
-	}
-	.who {
-		font-size: var(--font-size-label);
-		color: var(--readable-muted);
-		overflow-wrap: anywhere;
-	}
-	.text {
-		margin: 0;
-		line-height: var(--line-body);
-		white-space: pre-wrap;
-		overflow-wrap: anywhere;
-	}
-	.older {
-		font-style: italic;
 	}
 	.mark {
 		display: flex;

@@ -7,7 +7,10 @@
 	// Loading a profile picture (#189) is frame/Avatar's job: it hands the
 	// loaded file in as `picture`.
 	//
-	// API: <Face name size? picture? alt? tint? />
+	// `shape="book"` is a book's mark on the Read place (Read board, #362): the title's first character in a
+	// 40×54 rounded rectangle on the same tints, in the title's language (`lang`).
+	//
+	// API: <Face name size? picture? alt? tint? shape? lang? />
 	//   size     'xs' 26 | 's' 28 | 'm' 32 (default) | 'l' 36 | 'xl' 52 | 'xxl' 96 px (faceSize.ts)
 	//   picture  a URL ready to show (an object URL), or null for the letter
 	//   tint     0–3, else from the name (faceTint)
@@ -19,8 +22,18 @@
 		size = 'm',
 		picture = null,
 		alt = '',
-		tint
-	}: { name: string; size?: FaceSize; picture?: string | null; alt?: string; tint?: number } = $props();
+		tint,
+		shape = 'circle',
+		lang
+	}: {
+		name: string;
+		size?: FaceSize;
+		picture?: string | null;
+		alt?: string;
+		tint?: number;
+		shape?: 'circle' | 'book';
+		lang?: string;
+	} = $props();
 
 	const tintIndex = $derived(((tint ?? faceTint(name)) % 4 + 4) % 4);
 
@@ -48,6 +61,8 @@
 
 <span
 	class="avatar face {size} tint-{tintIndex}"
+	class:book={shape === 'book'}
+	{lang}
 	aria-hidden={alt ? undefined : 'true'}
 	role={alt ? 'img' : undefined}
 	aria-label={alt || undefined}
@@ -111,6 +126,14 @@
 		width: 6rem;
 		height: 6rem;
 		font-size: 2.5rem;
+	}
+	.book {
+		width: 2.5rem;
+		height: 3.375rem;
+		border-radius: var(--radius);
+		font-family: var(--font-hanzi);
+		font-size: var(--font-size-l);
+		font-weight: var(--weight-bold);
 	}
 	img {
 		display: block;

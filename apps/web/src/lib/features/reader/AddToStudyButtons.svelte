@@ -10,7 +10,7 @@
 	import { PROMPT_MIN_COUNT } from '#lib/lookups/lookups.ts';
 	import type { Deck } from '#lib/studycore/types.ts';
 	import { popupWritten } from './browse';
-	import { Button, Chip, Menu, MenuItem } from '#lib/ui/index.ts';
+	import { Icon, IconTile, Menu, MenuItem } from '#lib/ui/index.ts';
 	import { bookSentence, resolveBookSentence } from './sentence';
 	import { autoSaveApplies, saveBookSentence, type SaveDeps, type SaveOutcome } from './savedSentences';
 	import { useSession } from '#lib/context/context.ts';
@@ -71,7 +71,7 @@
 	let note = $state('');
 	let error = $state('');
 	let root = $state<HTMLElement | null>(null);
-	let pill = $state<HTMLElement | null>(null);
+	let pill = $state<HTMLElement | undefined>(undefined);
 	let addButton = $state<HTMLElement | undefined>(undefined);
 
 	const term = $derived(result.term);
@@ -95,6 +95,9 @@
 	let sentenceDone = $state(false);
 	let sentenceNote = $state('');
 	let sentenceError = $state('');
+	// Save this sentence is offered for a word in study with its book sentence, until it is saved (#279); adding a
+	// word saves its sentence already.
+	const sentenceOffered = $derived(inStudy === true && !!sentenceText && !sentenceDone);
 	// Read the sentence (#184): the same sentence as a card of its own kind.
 	let savingRead = $state(false);
 	let readDone = $state(false);
@@ -233,7 +236,7 @@
 		if (disabled) return;
 		// Keyboard users keep their place: focus inside these buttons (or
 		// dropped to the page when the menu item they chose disappears)
-		// moves to the "In study" pill, or back to + after a failure.
+		// moves to the Deck action (now "in study"), or back to it after a failure.
 		const hadFocus = !!root?.contains(document.activeElement);
 		busy = true;
 		note = '';
@@ -306,54 +309,85 @@
 	}
 </script>
 
+<!-- The popup's actions (Reader board): a toolbar of three icon actions — Deck, Sentence, Entry — that keep their
+     places for every word (a disabled one says why it is off by being dimmed), then the quiet text actions. -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="study" bind:this={root} onmousedown={keepSelection}>
-	<div class="actions">
+	<div class="actions" role="toolbar" aria-label={t('reader.study.actions')}>
 		{#if inStudy}
-			<span class="in-study" tabindex="-1" bind:this={pill}><Chip tone="good">{t('reader.study.inStudy')}</Chip></span>
-			{#if sentenceText && !sentenceDone}
-				<Button
-					icon="add"
-					aria-label={t('reader.study.saveSentenceNamed', { term })}
-					aria-disabled={savingSentence}
-					aria-busy={savingSentence}
-					onclick={() => void saveSentence(false)}>{t('reader.study.saveSentence')}</Button
-				>
-			{/if}
-			{#if sentenceText && !readDone}
-				<Button
-					icon="add"
-					aria-label={t('reader.study.readCardNamed', { term })}
-					aria-disabled={savingRead}
-					aria-busy={savingRead}
-					onclick={() => void saveReadCard()}>{t('reader.study.readCard')}</Button
-				>
-			{/if}
+			<IconTile
+				bind:element={pill}
+				label={t('reader.study.deckShort')}
+				name={t('reader.study.inStudyNamed', { term })}
+				icon="deck"
+				size="small"
+				tone="muted"
+				aria-disabled="true"
+				onclick={() => {}}
+			/>
+		{:else if decks.length > 0 && !disabled}
+			<Menu
+				label={t('reader.study.addNamed', { term })}
+				menuLabel={t('reader.study.decks')}
+				align="start"
+				direction="up"
+				triggerClass="deck-trigger"
+				bind:open={menuOpen}
+			>
+				{#snippet trigger()}<Icon name="deck" size={24} /><span class="short">{t('reader.study.deckShort')}</span>{/snippet}
+				<MenuItem onselect={() => void add(GENERAL_DECK_ID)}>{t('reader.study.general')}</MenuItem>
+				{#each decks as deck (deck.id)}
+					<MenuItem onselect={() => void add(deck.id)}>{deck.name}</MenuItem>
+				{/each}
+			</Menu>
 		{:else}
-			<Button
-				variant="primary"
-				icon="add"
+			<IconTile
 				bind:element={addButton}
-				aria-label={t('reader.study.addNamed', { term })}
+				label={t('reader.study.deckShort')}
+				name={t('reader.study.addNamed', { term })}
+				icon="deck"
+				size="small"
 				{disabled}
 				aria-busy={busy || inStudy === null}
-				onclick={() => void add(GENERAL_DECK_ID)}>{t('reader.study.addToDeck')}</Button
-			>
-			{#if decks.length > 0 && !disabled}
-				<Menu label={t('reader.study.chooseDeck')} menuLabel={t('reader.study.decks')} icon="expand-down" align="start" bind:open={menuOpen}>
-					<MenuItem onselect={() => void add(GENERAL_DECK_ID)}>{t('reader.study.general')}</MenuItem>
-					{#each decks as deck (deck.id)}
-						<MenuItem onselect={() => void add(deck.id)}>{deck.name}</MenuItem>
-					{/each}
-				</Menu>
-			{/if}
+				onclick={() => void add(GENERAL_DECK_ID)}
+			/>
 		{/if}
-		<Button
-			icon={marked ? 'check' : undefined}
+		<IconTile
+			label={t('reader.study.sentenceShort')}
+			name={t('reader.study.saveSentenceNamed', { term })}
+			icon="sentence"
+			size="small"
+			tone={sentenceDone ? 'muted' : 'accent'}
+			disabled={!sentenceOffered || savingSentence}
+			onclick={() => void saveSentence(false)}
+		/>
+		<IconTile
+			label={t('reader.entry.entryShort')}
+			name={t('reader.entry.openNamed', { term })}
+			icon="entry"
+			size="small"
+			href={`/entry/${Number(result.entryId)}`}
+		/>
+	</div>
+	<div class="quiet">
+		<button
+			type="button"
+			class="quiet-action"
 			aria-pressed={marked === true}
 			disabled={marking || marked === null}
-			onclick={() => void toggleKnown()}>{t('reader.study.know')}</Button
+			onclick={() => void toggleKnown()}
+			>{#if marked}<Icon name="check" size="s" />{/if}{t('reader.study.know')}</button
 		>
+		{#if inStudy && sentenceText && !readDone}
+			<button
+				type="button"
+				class="quiet-action"
+				aria-label={t('reader.study.readCardNamed', { term })}
+				aria-disabled={savingRead}
+				aria-busy={savingRead}
+				onclick={() => void saveReadCard()}>{t('reader.study.readCard')}</button
+			>
+		{/if}
 	</div>
 	{#if stateLine}<p class="state">{stateLine}</p>{/if}
 	{#if showLookedUp}<p class="state looked-up">{t('reader.study.lookedUp', { count: lookedUp })}</p>{/if}
@@ -370,14 +404,69 @@
 		gap: var(--space-1);
 	}
 
+	/* The three actions (Reader board): spread over the width on a hairline. */
 	.actions {
 		display: flex;
-		flex-wrap: wrap;
+		justify-content: space-around;
+		align-items: flex-start;
+		padding-top: var(--space-2);
+		border-top: 1px solid var(--hair);
+	}
+	.actions :global(.icon-tile.small) {
+		min-width: 4rem;
+	}
+	.actions :global(.deck-trigger) {
+		display: flex;
+		flex-direction: column;
 		align-items: center;
-		gap: var(--space-2);
+		justify-content: center;
+		gap: calc(var(--space-1) / 2);
+		min-width: 4rem;
+		min-height: var(--control-primary);
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: var(--accent);
+		font: inherit;
+		cursor: pointer;
+	}
+	.actions :global(.deck-trigger:focus-visible) {
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
+		border-radius: var(--radius);
+	}
+	.short {
+		font-size: var(--font-size-xs);
+		font-weight: var(--weight-bold);
+		color: var(--readable-muted);
 	}
 
-	.in-study:focus {
+	.quiet {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--space-4);
+	}
+	/* Quiet actions are accent text (design §5). */
+	.quiet-action {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+		min-height: var(--hit);
+		padding: 0 var(--space-1);
+		border: 0;
+		background: transparent;
+		color: var(--reading-accent);
+		font: inherit;
+		font-size: var(--font-size-s);
+		font-weight: var(--weight-bold);
+		cursor: pointer;
+	}
+	.quiet-action:disabled {
+		color: var(--readable-muted);
+		cursor: default;
+	}
+	.quiet-action:focus-visible {
 		outline: var(--focus-ring);
 		outline-offset: var(--focus-ring-offset);
 		border-radius: var(--radius);

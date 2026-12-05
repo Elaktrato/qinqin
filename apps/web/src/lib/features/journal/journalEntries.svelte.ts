@@ -1,10 +1,12 @@
 // The entries column's list, per workspace (#103): loaded once, then kept
 // in step with saves, deletes and reviews without reloading. Reviews are
-// read only for the reviewed dot, at most 40 newest entries, four at a time.
+// read only for the list's statuses (#362: entryStatus), at most 40 newest
+// entries, four at a time; each is kept as its summary.
 
 import { t } from '#lib/i18n/index.ts';
 import { getReview, listEntries } from './store';
 import type { JournalEntry, Review } from './types';
+import { reviewSummary, type ReviewSummary } from './entryStatus';
 import type { JournalEntriesCache } from '../../context/caches';
 
 export interface JournalEntriesApi {
@@ -23,7 +25,8 @@ function sortEntries(entries: JournalEntry[]): JournalEntry[] {
 
 export class JournalEntries {
 	items = $state<JournalEntry[]>([]);
-	reviewed = $state<ReadonlySet<string>>(new Set());
+	/** Per entry: its review's summary, null when it has none; absent while not read. */
+	reviews = $state<ReadonlyMap<string, ReviewSummary | null>>(new Map());
 	loading = $state(false);
 	error = $state('');
 	#api: JournalEntriesApi;
@@ -64,21 +67,22 @@ export class JournalEntries {
 
 	async loadBadges(seq: number): Promise<void> {
 		const queue = this.items.slice(0, BADGE_LIMIT);
-		const found: string[] = [];
+		const found: [string, ReviewSummary | null][] = [];
 		const api = this.#api;
 		const workspaceId = this.#workspaceId;
 		async function worker(): Promise<void> {
 			for (let entry = queue.shift(); entry; entry = queue.shift()) {
 				try {
-					if (await api.review(workspaceId, entry.id)) found.push(entry.id);
+					const review = await api.review(workspaceId, entry.id);
+					found.push([entry.id, review ? reviewSummary(review) : null]);
 				} catch {
-					// no badge
+					// unknown: no status
 				}
 			}
 		}
 		await Promise.all(Array.from({ length: PARALLEL }, worker));
 		if (seq !== this.#seq) return;
-		this.reviewed = new Set([...this.reviewed, ...found]);
+		this.reviews = new Map([...this.reviews, ...found]);
 	}
 
 	/** upsert: after a save, the entry replaces or joins the list (newest first). */
@@ -92,9 +96,10 @@ export class JournalEntries {
 		this.items = this.items.filter((e) => e.id !== id);
 	}
 
-	markReviewed(id: string): void {
+	/** setReview: a review just made (or read) for an entry. */
+	setReview(id: string, review: Review): void {
 		this.#version += 1;
-		this.reviewed = new Set([...this.reviewed, id]);
+		this.reviews = new Map([...this.reviews, [id, reviewSummary(review)]]);
 	}
 }
 

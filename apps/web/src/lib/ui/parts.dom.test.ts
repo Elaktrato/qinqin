@@ -2,6 +2,7 @@
 import { fireEvent, render, screen } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
 import ChatThread from './ChatThread.svelte';
+import ChatThreadHarness from './testing/ChatThreadHarness.svelte';
 import FaceStack from './FaceStack.svelte';
 import { faceTint } from './faceTint';
 import GradeRow from './GradeRow.svelte';
@@ -85,6 +86,25 @@ describe('IconTile', () => {
 		render(IconTile, { label: 'Grammar', icon: 'grammar', href: '/grammar' });
 		expect(screen.getByRole('link', { name: 'Grammar' })).toBeTruthy();
 	});
+
+	it('a button form: the short label shown, the full name spoken, muted and disabled looks (#362)', async () => {
+		const onclick = vi.fn();
+		const { container } = render(IconTile, {
+			label: 'Deck',
+			name: 'Add to a deck (already in 2)',
+			icon: 'add',
+			size: 'small',
+			tone: 'muted',
+			onclick
+		});
+		const button = screen.getByRole('button', { name: 'Add to a deck (already in 2)' });
+		expect(button.textContent).toContain('Deck');
+		expect(container.querySelector('.icon-tile.muted')).not.toBeNull();
+		await fireEvent.click(button);
+		expect(onclick).toHaveBeenCalledTimes(1);
+		render(IconTile, { label: 'Sentence', icon: 'add', size: 'small', disabled: true, onclick: vi.fn() });
+		expect((screen.getByRole('button', { name: 'Sentence' }) as HTMLButtonElement).disabled).toBe(true);
+	});
 });
 
 describe('ChatThread', () => {
@@ -101,6 +121,17 @@ describe('ChatThread', () => {
 		expect(items[1].className).toContain('mine');
 		expect(items[1].querySelector('p')!.getAttribute('lang')).toBe('zh-Hans');
 		expect(items[0].querySelector('.who')!.textContent).toBe('Tutor');
+	});
+});
+
+describe('ChatThread with notes and rich bodies (#362)', () => {
+	it('a note line under a message in its tone; a body snippet replaces the plain text', () => {
+		const { container } = render(ChatThreadHarness);
+		const items = container.querySelectorAll('li');
+		expect(items[1].querySelector('.note')!.textContent).toBe('Good. 斤 is just right here.');
+		expect(items[1].querySelector('.note')!.className).toContain('good');
+		expect(items[0].querySelector('.note')).toBeNull();
+		expect(items[0].querySelector('button.word')!.textContent).toBe('你好');
 	});
 });
 
