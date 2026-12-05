@@ -3,6 +3,7 @@
 // test with the passphrase. The passphrase and the own password never come back in an answer.
 
 import { expect, test } from '../support/fixtures';
+import { signInPage } from '../support/api';
 import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg, msgPattern } from '../support/messages';
@@ -12,7 +13,7 @@ test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 const PASSPHRASE = 'e2e passphrase of the admin';
 
 test('an administrator backs up to the server directory and tests the restore', async ({ page, admin }) => {
-	await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
+	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	await page.goto('/settings?tab=admin&section=backup');
 	await expect(page.getByRole('heading', { name: msg('admin.offsite.title'), exact: true })).toBeVisible();
 	await expect(page.getByTestId('offsite-status')).toContainText(msg('admin.offsite.status.never'));

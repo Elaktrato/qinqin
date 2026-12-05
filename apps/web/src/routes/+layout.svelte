@@ -187,7 +187,7 @@
 		void persistOnceNow();
 		// The theme list and the device's light/dark switch, signed in or out.
 		void app.theme.start();
-		// Rehydrate the session from qinqin.token before guarding.
+		// Rehydrate the session (qinqin.sessionKey; a legacy qinqin.token moves to the cookie) before guarding.
 		try {
 			await app.auth.loadMe();
 		} catch {

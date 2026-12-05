@@ -1,34 +1,22 @@
 <script lang="ts">
 	// Your suggestions (#333): every dictionary correction the learner suggested, newest first, with its status and
-	// the reviewer's note (the reviewer is never named); a waiting one can be withdrawn.
+	// the reviewer's note (the reviewer is never named); a waiting one can be withdrawn. Loading, the load error and
+	// the empty list are the States pattern (LoadState, #403).
 	//
 	// API: <MyCorrections />
-	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText, loadErrorText } from '$lib/api/apiErrors';
 	import { myCorrections, withdrawCorrection, type Correction } from '$lib/api/corrections';
 	import { t } from '$lib/i18n';
 	import { formatDate } from '$lib/i18n/format';
 	import { studyLang } from '$lib/i18n/lang';
-	import { Button, Chip } from '$lib/ui';
+	import { Button, Chip, LoadState, resource } from '$lib/ui';
 	import { valueText } from './corrections';
 	import { kindLabel, scopeLabel, statusLabel } from './labels';
 
-	let list = $state<Correction[]>([]);
-	let phase = $state<'loading' | 'ready' | 'error'>('loading');
+	const mine = resource<Correction[]>(() => myCorrections());
 	let error = $state('');
 	let notice = $state('');
 	let busy = $state(false);
-
-	async function load(): Promise<void> {
-		try {
-			list = await myCorrections();
-			phase = 'ready';
-		} catch (err) {
-			error = errorText(err, t('entry.corrections.loadFailed'));
-			phase = 'error';
-		}
-	}
-	onMount(() => void load());
 
 	async function withdraw(c: Correction): Promise<void> {
 		if (busy) return;
@@ -36,7 +24,7 @@
 		error = '';
 		try {
 			await withdrawCorrection(c.id);
-			list = list.filter((x) => x.id !== c.id);
+			mine.update((list) => list.filter((x) => x.id !== c.id));
 			notice = t('entry.corrections.withdrawn');
 		} catch (err) {
 			error = errorText(err, t('entry.corrections.actionFailed'));
@@ -46,32 +34,28 @@
 	}
 </script>
 
-{#if phase === 'loading'}
-	<p role="status">{t('entry.corrections.loading')}</p>
-{:else if phase === 'error'}
-	<p class="error" role="alert">{error}</p>
-{:else if list.length === 0}
-	<p>{t('entry.corrections.mineEmpty')}</p>
-{:else}
-	<ul class="mine" aria-label={t('entry.corrections.mine')}>
-		{#each list as c (c.id)}
-			<li>
-				<p class="head">
-					<a href={`/entry/${c.entry.id}`} lang={studyLang(c.entry.language)}>{c.entry.written}</a>
-					<Chip>{kindLabel(c.kind)}</Chip>
-					<Chip tone={c.status === 'approved' ? 'good' : undefined}>{statusLabel(c.status)}</Chip>
-				</p>
-				<p class="value">{valueText(c.kind, c.after)}</p>
-				<p class="muted">{scopeLabel(c.group)} · {formatDate(c.createdAt)}</p>
-				{#if c.note}<p class="note">{t('entry.corrections.note', { note: c.note })}</p>{/if}
-				{#if c.status === 'pending'}
-					<Button variant="plain" disabled={busy} onclick={() => void withdraw(c)}>{t('entry.corrections.withdraw')}</Button>
-				{/if}
-			</li>
-		{/each}
-	</ul>
-	{#if error}<p class="error" role="alert">{error}</p>{/if}
-{/if}
+<LoadState resource={mine} errorText={loadErrorText} empty={{ title: t('entry.corrections.mineEmpty') }}>
+	{#snippet children(list)}
+		<ul class="mine" aria-label={t('entry.corrections.mine')}>
+			{#each list as c (c.id)}
+				<li>
+					<p class="head">
+						<a href={`/entry/${c.entry.id}`} lang={studyLang(c.entry.language)}>{c.entry.written}</a>
+						<Chip>{kindLabel(c.kind)}</Chip>
+						<Chip tone={c.status === 'approved' ? 'good' : undefined}>{statusLabel(c.status)}</Chip>
+					</p>
+					<p class="value">{valueText(c.kind, c.after)}</p>
+					<p class="muted">{scopeLabel(c.group)} · {formatDate(c.createdAt)}</p>
+					{#if c.note}<p class="note">{t('entry.corrections.note', { note: c.note })}</p>{/if}
+					{#if c.status === 'pending'}
+						<Button variant="plain" disabled={busy} onclick={() => void withdraw(c)}>{t('entry.corrections.withdraw')}</Button>
+					{/if}
+				</li>
+			{/each}
+		</ul>
+		{#if error}<p class="error" role="alert">{error}</p>{/if}
+	{/snippet}
+</LoadState>
 <p class="notice" role="status">{notice}</p>
 
 <style>

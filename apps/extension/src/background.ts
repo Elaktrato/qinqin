@@ -1,8 +1,6 @@
 // The background (Chromium's service worker, Firefox's background script): the frame keys, the content script's
 // part of the settings (lib/features/reader/addon/worker.ts) and the toolbar button's on/off look (#372).
-import { readEnabled } from '$lib/features/reader/addon/settings';
-import { paintToolbar } from '$lib/features/reader/addon/toolbarIcon';
-import { AddonWorker } from '$lib/features/reader/addon/worker';
+import { AddonWorker, paintToolbar, readEnabled } from '$lib/features/reader/addon';
 import { dimmedIcon, ext, webExtension } from './browser';
 
 const api = ext();

@@ -107,6 +107,15 @@ export const FLASHCARDS_FREE = ['lib/features/courses/', 'routes/courses/'];
 /** What the study core must not import: the flashcards feature and the routes that show it. */
 export const FLASHCARDS = ['lib/features/flashcards/', 'routes/study/', 'routes/flashcards/'];
 
+/**
+ * The browser add-on's folder (#58) and its public entry point (#406): the add-on (`apps/extension/src`) and the rest
+ * of the web code use the folder through the entry only, so what the add-on depends on is one listed file.
+ */
+export const ADDON_FOLDER = 'lib/features/reader/addon/';
+export const ADDON_ENTRY = 'lib/features/reader/addon/index.ts';
+/** The web stylesheets the add-on's pages load beside the entry (the tokens and the hanzi font stacks). */
+export const ADDON_STYLES = ['app.css', 'lib/fonts/hanzi.css'];
+
 /** Loose files allowed directly in `lib/`, each with its reason. None today. */
 export const LOOSE_ALLOWED: Record<string, string> = {};
 
@@ -127,6 +136,7 @@ export const ROUTE_FEATURES: Record<string, string> = {
 	challenges: 'challenges',
 	corrections: 'corrections',
 	courses: 'features/courses',
+	'email-change': 'account',
 	entry: 'entry',
 	flashcards: 'features/flashcards',
 	grammar: 'features/grammar',
@@ -391,4 +401,40 @@ export function unclassifiedFolderFindings(files: SourceFile[]): string[] {
 	return [...tops]
 		.filter((d) => !classes.has(d))
 		.map((d) => `lib/${d} is not classified (logic, feature or structure folder)`);
+}
+
+/** The web source file (below `src`) an import of the add-on names: `$lib/...` or a relative path into apps/web/src. */
+function extensionTarget(from: string, spec: string, known: Set<string>): { target: string | null } | null {
+	const bare = spec.replace(/\?.*$/, '');
+	if (bare === '$lib' || bare.startsWith('$lib/')) return { target: resolveSpec('lib/_.ts', spec, known) };
+	if (!bare.startsWith('./') && !bare.startsWith('../')) return null;
+	const inRepo = normalize([...from.split('/').slice(0, -1), ...bare.split('/')]);
+	if (inRepo === null || !inRepo.startsWith('apps/web/src/')) return null;
+	return { target: resolveSpec('_.ts', `./${inRepo.slice('apps/web/src/'.length)}`, known) };
+}
+
+/**
+ * 6. The add-on folder is used through its entry (#406): outside `ADDON_FOLDER` no web file imports a file inside it
+ * but `ADDON_ENTRY`; the add-on's own files (`extension`, paths from the repository root) import nothing of the web
+ * code but the entry and `ADDON_STYLES`, and every such import names a file.
+ */
+export function addonEntryFindings(files: SourceFile[], extension: SourceFile[]): string[] {
+	const g = graph(files);
+	const out: string[] = [];
+	const notEntry = (path: string, target: string) => `${path} imports ${target}, not the add-on entry`;
+	for (const f of files) {
+		if (f.path.startsWith(ADDON_FOLDER)) continue;
+		for (const t of g.imports.get(f.path) ?? []) {
+			if (t.startsWith(ADDON_FOLDER) && t !== ADDON_ENTRY) out.push(notEntry(f.path, t));
+		}
+	}
+	for (const f of extension) {
+		for (const spec of importSpecs(f.text)) {
+			const web = extensionTarget(f.path, spec, g.known);
+			if (web === null) continue;
+			if (web.target === null) out.push(`${f.path}: ${spec} names no file`);
+			else if (web.target !== ADDON_ENTRY && !ADDON_STYLES.includes(web.target)) out.push(notEntry(f.path, web.target));
+		}
+	}
+	return out;
 }

@@ -12,6 +12,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/account/email/change",
+		"access": "session"
+	},
+	{
 		"pattern": "DELETE /api/account/mfa/totp",
 		"access": "user"
 	},
@@ -266,6 +270,10 @@
 	{
 		"pattern": "GET /api/account/dictionaries",
 		"access": "user"
+	},
+	{
+		"pattern": "GET /api/account/email/change",
+		"access": "session"
 	},
 	{
 		"pattern": "GET /api/account/export/{ticket}",
@@ -1312,6 +1320,14 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/auth/email-change/cancel",
+		"access": "public"
+	},
+	{
+		"pattern": "POST /api/auth/email-change/confirm",
+		"access": "public"
+	},
+	{
 		"pattern": "POST /api/auth/email-login/start",
 		"access": "public"
 	},
@@ -1378,6 +1394,10 @@
 	{
 		"pattern": "POST /api/auth/reset/check",
 		"access": "public"
+	},
+	{
+		"pattern": "POST /api/auth/session/cookie",
+		"access": "session"
 	},
 	{
 		"pattern": "POST /api/challenges/{id}/seen",

@@ -51,7 +51,8 @@
 	import WidgetCard from '$lib/widgets/WidgetCard.svelte';
 	import { heldValue, holdValue } from '$lib/widgets/widgetLoad.svelte';
 	import type { WidgetStatus } from '$lib/widgets/types';
-	import { useSession } from '$lib/context/context';
+	import { useApp, useSession } from '$lib/context/context';
+	import { claimRipples } from '$lib/activity/rippleDay';
 
 
 	const session = useSession();
@@ -145,6 +146,11 @@
 	// The learner's today: state, not derived, so a tab left open overnight moves
 	// on (a minute tick, a zone change and each load set it; #100 review).
 	let today = $state(untrack(() => studyDay.today(Date.now())));
+	// The water (#357): Home's week ripples only on the first open of the learner's day, and only with "Ripples and
+	// movement" on (Settings → Appearance); every later open that day shows them still.
+	const app = useApp();
+	const firstOpenToday = untrack(() => layout === 'week' && claimRipples(session.deps.local(), session.user, today));
+	const ripplesPlay = $derived(firstOpenToday && (app.theme.preview ?? app.theme.appearance).waterMotion);
 	/** syncToday moves `today` to the clock's learner day; true when it changed. */
 	function syncToday(): boolean {
 		const now = studyDay.today(Date.now());
@@ -460,7 +466,7 @@
 				<p class="month-loading" aria-live="polite">{t('stats.activity.loading')}</p>
 			{/if}
 		{:else if layout === 'week'}
-			<HeatmapWeek cells={weekCells} summary={weekSummary} />
+			<HeatmapWeek cells={weekCells} summary={weekSummary} animate={ripplesPlay} />
 		{:else}
 			<HeatmapGarden {cells} {weeks} />
 			<p class="visually-hidden">{summary}</p>
@@ -479,13 +485,16 @@
 				{t('stats.activity.pointsInWindow', { count: windowTotal, weeks })}
 			{/if}
 		</span>
-		<span class="scale heatmap" aria-hidden="true">
-			{t('stats.activity.less')}
-			{#each [0, 1, 2, 3, 4] as level (level)}
-				<span class="tile level-{level}"></span>
-			{/each}
-			{t('stats.activity.more')}
-		</span>
+		<!-- The week's water marks need no scale: the rings say how much, the day list says it in words (#357). -->
+		{#if layout !== 'week'}
+			<span class="scale heatmap" aria-hidden="true">
+				{t('stats.activity.less')}
+				{#each [0, 1, 2, 3, 4] as level (level)}
+					<span class="tile level-{level}"></span>
+				{/each}
+				{t('stats.activity.more')}
+			</span>
+		{/if}
 	</footer>
 </WidgetCard>
 

@@ -4,11 +4,13 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+	ADDON_ENTRY,
 	FEATURE_FOLDERS,
 	LOGIC_FOLDERS,
 	LOOSE_ALLOWED,
 	STRUCTURE_FOLDERS,
 	STUDY_CORE_FOLDERS,
+	addonEntryFindings,
 	duplicateNameFindings,
 	isTestOnly,
 	logicFolderFindings,
@@ -23,8 +25,11 @@ import {
 } from './folderRules';
 
 const src = resolve(__dirname, '../../src');
+/** The browser add-on's sources (#406), read with paths from the repository root (`apps/extension/src/...`). */
+const repo = resolve(__dirname, '../../../..');
+const extensionSrc = join(repo, 'apps', 'extension', 'src');
 
-function sources(): SourceFile[] {
+function sources(dir = src, base = src): SourceFile[] {
 	const out: SourceFile[] = [];
 	const walk = (d: string): void => {
 		for (const e of readdirSync(d, { withFileTypes: true })) {
@@ -32,15 +37,16 @@ function sources(): SourceFile[] {
 			if (e.isDirectory()) walk(p);
 			else {
 				const text = /\.(ts|js|svelte)$/.test(e.name) ? readFileSync(p, 'utf8') : '';
-				out.push({ path: relative(src, p).split('\\').join('/'), text });
+				out.push({ path: relative(base, p).split('\\').join('/'), text });
 			}
 		}
 	};
-	walk(src);
+	walk(dir);
 	return out;
 }
 
 const tree = sources();
+const extension = sources(extensionSrc, repo);
 const file = (path: string, text = ''): SourceFile => ({ path, text });
 const imp = (spec: string): string => `<script lang="ts">import X from '${spec}';</script>`;
 
@@ -83,6 +89,12 @@ describe('the web folder rules hold on apps/web/src', () => {
 
 	it('every top folder of lib is classified', () => {
 		expect(unclassifiedFolderFindings(tree)).toEqual([]);
+	});
+
+	it('the browser add-on and the rest of the web code use the add-on folder through its entry only (#406)', () => {
+		expect(extension.length).toBeGreaterThan(0);
+		expect(tree.some((f) => f.path === ADDON_ENTRY)).toBe(true);
+		expect(addonEntryFindings(tree, extension)).toEqual([]);
 	});
 
 	it('names only folders and allowed files that exist, each in one class', () => {
@@ -201,6 +213,38 @@ describe('each check fails on a planted violation', () => {
 			'lib/studycore/page.ts imports routes/study/session/+page.svelte',
 			'lib/features/courses/cards.ts imports lib/features/flashcards/commands/cards.ts',
 			'routes/courses/[...rest]/+page.svelte imports lib/features/flashcards/session/cardFlow.ts'
+		]);
+	});
+
+	it('a file of the add-on folder imported past its entry, or web code the add-on may not use (#406)', () => {
+		const planted = [
+			file('app.css'),
+			file('lib/fonts/hanzi.css'),
+			file('lib/theme/apply.ts'),
+			file(ADDON_ENTRY, "export { startFrame } from './frame';"),
+			file('lib/features/reader/addon/frame.ts', "import { applyStartupTheme } from '$lib/theme/apply';"),
+			file('lib/features/reader/addon/worker.ts', "import { readEnabled } from './settings';"),
+			file('lib/features/reader/addon/settings.ts'),
+			file('lib/features/reader/addon/frame.dom.test.ts', "import { startFrame } from './frame';"),
+			file('lib/features/reader/Library.svelte', imp('./addon/settings') + imp('$lib/features/reader/addon')),
+			file('lib/settings/Addon.svelte', "<script>const w = import('$lib/features/reader/addon/worker.js');</script>"),
+			file('lib/studycore/x.ts', "// import { readEnabled } from '$lib/features/reader/addon/settings';")
+		];
+		const ext = [
+			file('apps/extension/src/frame.ts', "import '../../web/src/app.css';\nimport '$lib/fonts/hanzi.css';\nimport { startFrame } from '$lib/features/reader/addon';"),
+			file('apps/extension/src/background.ts', "import { readEnabled } from '$lib/features/reader/addon/settings';\nimport { ext } from './browser';"),
+			file('apps/extension/src/content.ts', "import { applyStartupTheme } from '$lib/theme/apply';\nimport { x } from '../../web/src/lib/features/reader/addon/worker';"),
+			file('apps/extension/src/options.ts', "import { gone } from '$lib/features/reader/addon/gone';\nimport { mount } from 'svelte';"),
+			file('apps/extension/src/kit/navigation.ts', "import { y } from '../browser';"),
+			file('apps/extension/src/browser.ts')
+		];
+		expect(addonEntryFindings(planted, ext)).toEqual([
+			'lib/features/reader/Library.svelte imports lib/features/reader/addon/settings.ts, not the add-on entry',
+			'lib/settings/Addon.svelte imports lib/features/reader/addon/worker.ts, not the add-on entry',
+			'apps/extension/src/background.ts imports lib/features/reader/addon/settings.ts, not the add-on entry',
+			'apps/extension/src/content.ts imports lib/theme/apply.ts, not the add-on entry',
+			'apps/extension/src/content.ts imports lib/features/reader/addon/worker.ts, not the add-on entry',
+			'apps/extension/src/options.ts: $lib/features/reader/addon/gone names no file'
 		]);
 	});
 

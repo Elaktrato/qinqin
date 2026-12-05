@@ -52,8 +52,17 @@
 	import Banner from '../Banner.svelte';
 	import Tabs from '../Tabs.svelte';
 	import Tooltip from '../Tooltip.svelte';
+	import LoadState from '../LoadState.svelte';
+	import { Resource } from '../resource.svelte';
 	import { LUCIDE_NAMES, type IconName } from '../icons/lucide';
 	import PitchLines from '$lib/speaking/PitchLines.svelte';
+	import CourseStream from '../CourseStream.svelte';
+	import DoneCheck from '../DoneCheck.svelte';
+	import KoiField from '../KoiField.svelte';
+	import LotusMark from '../LotusMark.svelte';
+	import RippleMark from '../RippleMark.svelte';
+	import ServerRings from '../ServerRings.svelte';
+	import { rippleDelays, seeded } from '../water';
 
 	const icons = Object.keys(LUCIDE_NAMES) as IconName[];
 	const places: { id: string; label: string; href: string; icon: IconName }[] = [
@@ -62,6 +71,18 @@
 		{ id: 'dictionary', label: 'Dictionary', href: '#dictionary', icon: 'search' },
 		{ id: 'progress', label: 'Progress', href: '#progress', icon: 'stats' },
 		{ id: 'community', label: 'Community', href: '#community', icon: 'community' }
+	];
+	// The water (#357): the Main board's last 28 days (1 = a full day, 0 = none, -1 = vacation, the last one today) and
+	// each day's random start within 3.2 s (seeded, so the gallery is the same every time).
+	const waterDays = [1, 0.8, 0, 0.6, 1, 1, 0.3, 0, 0.9, 1, 0.5, 1, 0.7, 0, 1, 1, 0.4, 0.9, 1, 0, 0.6, 1, 1, 0.8, -1, 1, 0.9, 0.66];
+	const waterDelays = rippleDelays(waterDays.length, seeded(20261127));
+	// The Course board's steps: the middle of each node on the stream.
+	const streamPoints = [
+		{ x: 91, y: 39 },
+		{ x: 195, y: 108 },
+		{ x: 299, y: 177 },
+		{ x: 195, y: 246 },
+		{ x: 91, y: 315 }
 	];
 	// Speaking (#213): a model saying a 2nd then a 4th tone, and a take whose 4th tone falls too little, with a gap
 	// where the voice stops between the syllables.
@@ -118,6 +139,39 @@
 	const offerNone: ReauthOffer = { password: false, code: 'none', passkey: false, providers: [], available: false };
 	const noop = () => {};
 	const noPasskey = async () => null;
+	// LoadState (#403): one resource in each state. A loader that throws at once settles before the first paint, so
+	// the written gallery shows every state without waiting.
+	const failing = (status: number, code?: string) => (): never => {
+		throw Object.assign(new Error(`HTTP ${status}`), { status, code });
+	};
+	const words = ['学习', '故乡', '你好'];
+	const loadLoading = new Resource<string[]>(() => new Promise(() => {}));
+	void loadLoading.load();
+	const loadReady = new Resource<string[]>(failing(500));
+	loadReady.set(words);
+	const loadEmpty = new Resource<string[]>(failing(500));
+	loadEmpty.set([]);
+	const loadError = new Resource<string[]>(failing(500));
+	void loadError.load();
+	const loadOff = new Resource<string[]>(failing(500), { gate: () => 'off' });
+	void loadOff.load();
+	const loadNoWorkspace = new Resource<string[]>(failing(500), { gate: () => 'no-workspace' });
+	void loadNoWorkspace.load();
+	const loadNotFound = new Resource<string[]>(failing(404));
+	void loadNotFound.load();
+	const loadStale = new Resource<string[]>(failing(503));
+	loadStale.set(words);
+	void loadStale.reload();
+	const loadStates: [string, Resource<string[]>][] = [
+		['Loading', loadLoading],
+		['Ready', loadReady],
+		['Empty', loadEmpty],
+		['Error', loadError],
+		['Switched off', loadOff],
+		['No workspace', loadNoWorkspace],
+		['Not found', loadNotFound],
+		['Refresh failed', loadStale]
+	];
 </script>
 
 <div class="gallery">
@@ -435,6 +489,20 @@
 		</div>
 	</section>
 
+	<section data-gallery="LoadState">
+		<SectionHeading text="Loaded content and its states" />
+		<div class="phone">
+			{#each loadStates as [name, r] (name)}
+				<SectionHeading text={name} level={3} />
+				<LoadState resource={r} layout="inline" level={4} empty={{ title: 'No words yet', text: 'Add words while you read.' }} off={{ title: 'Words are switched off' }}>
+					{#snippet children(list)}
+						<p class="load-words" lang="zh-Hans">{list.join(' · ')}</p>
+					{/snippet}
+				</LoadState>
+			{/each}
+		</div>
+	</section>
+
 	<section data-gallery="Sheet">
 		<SectionHeading text="Bottom sheet" />
 		<div class="frame">
@@ -527,6 +595,41 @@
 		<div class="grid">
 			<PitchLines model={pitchModel} learner={pitchTake} marks={[0.3]} label="Your pitch beside the model's: the second syllable falls less" />
 			<PitchLines learner={pitchTake} label="Your pitch" />
+		</div>
+	</section>
+
+	<section data-gallery="RippleMark LotusMark">
+		<SectionHeading text="Ripples and the lotus" />
+		<div class="phone water-days">
+			<p class="caption">The first Home open of the day: each day ripples after its own start</p>
+			<div class="days" role="img" aria-label="Last 28 days: studied on 22 days; today is the lotus">
+				{#each waterDays as v, i (i)}
+					{#if i === waterDays.length - 1}<LotusMark />{:else}<RippleMark strength={Math.max(0, v)} vacation={v < 0} animate delay={waterDelays[i]} />{/if}
+				{/each}
+			</div>
+			<p class="caption">Later opens that day, and reduced motion: still</p>
+			<div class="days">
+				{#each waterDays.slice(-7) as v, i (i)}
+					{#if i === 6}<LotusMark label="Today" />{:else}<RippleMark strength={Math.max(0, v)} vacation={v < 0} label={v < 0 ? 'On vacation' : `${Math.round(Math.max(0, v) * 100)} percent of the goal`} />{/if}
+				{/each}
+			</div>
+		</div>
+	</section>
+
+	<section data-gallery="KoiField">
+		<SectionHeading text="Koi pond" />
+		<div class="row ponds">
+			<div class="pond"><KoiField seed={7} count={6} height={400} /></div>
+			<div class="pond"><KoiField seed={11} count={9} height={400} still /></div>
+		</div>
+	</section>
+
+	<section data-gallery="DoneCheck ServerRings CourseStream">
+		<SectionHeading text="Done check, server rings and the course stream" />
+		<div class="row water-small">
+			<DoneCheck label="Done" />
+			<div class="server"><ServerRings size={200} still><span class="logo-dot" role="img" aria-label="qinqin"></span></ServerRings></div>
+			<CourseStream points={streamPoints} width={390} height={400} />
 		</div>
 	</section>
 
@@ -630,6 +733,46 @@
 		width: 2.5rem;
 		height: 0.75rem;
 		border-radius: 3px;
+	}
+	.caption {
+		margin: 0;
+		font-size: var(--font-size-xs);
+		color: var(--readable-muted);
+	}
+	.days {
+		display: grid;
+		grid-template-columns: repeat(7, minmax(0, 1fr));
+		gap: 0.625rem;
+		justify-items: center;
+	}
+	.ponds {
+		align-items: stretch;
+	}
+	.pond {
+		position: relative;
+		isolation: isolate;
+		width: 24.375rem;
+		height: 25rem;
+		border: 1px dashed var(--hair);
+	}
+	.water-small {
+		align-items: center;
+		gap: var(--space-6);
+	}
+	.server {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 15rem;
+		height: 15rem;
+		overflow: hidden;
+	}
+	.logo-dot {
+		display: block;
+		width: 3rem;
+		height: 3rem;
+		border-radius: 50%;
+		background: var(--accent);
 	}
 	.chart-1 {
 		background: var(--chart-1);

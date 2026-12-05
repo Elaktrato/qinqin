@@ -16,8 +16,9 @@ export type RouteAccess = 'auth-only' | 'open' | 'private';
 
 const AUTH_ONLY: ReadonlySet<string> = new Set(['/login', '/register']);
 // /reset is open: a signed-in person opening a reset link must not be bounced
-// home; a successful reset replaces the stored token.
-const OPEN: ReadonlySet<string> = new Set(['/sources', '/reset']);
+// home; a successful reset replaces the stored token. /email-change (#378) is
+// the old address's link of an address change: it works signed in or out.
+const OPEN: ReadonlySet<string> = new Set(['/sources', '/reset', '/email-change']);
 
 /** normalizePath drops trailing slashes; the root stays `/`. */
 export function normalizePath(path: string): string {

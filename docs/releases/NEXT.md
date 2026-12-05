@@ -5,6 +5,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
+- **The web app's session moves to a cookie** (#377): nobody has to sign in again. The first time the new version
+  opens, it trades the session token it kept in the browser's storage for an `HttpOnly` cookie (the token is replaced,
+  so a copy of the old one stops working; tabs take turns). A server in maintenance mode postpones the move to the
+  next start. A script that signed in with a password from a page of the site itself now gets the cookie instead of a
+  token; scripts should use an [access token](https://github.com/Elaktrato/qinqin/wiki/API-Access-tokens). The cookie
+  is `Secure` when the browser reached the site over https
+  ([Hardening](https://github.com/Elaktrato/qinqin/wiki/Admin-hardening)). Scripts and the browser add-on are
+  unchanged.
+
 - A reverse proxy that sets its own `Permissions-Policy` must now allow `microphone=(self)` for speaking practice
   (#213); qinqin's own header does.
 
@@ -17,7 +26,19 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   notebook; Community gathers friends, groups, challenges, assignments, the shared journal and announcements.
   Admin moves to Settings. A bottom bar still on the old default (Home, Decks, Reader, Search) becomes the five
   places; a bar you arranged stays. The offline notice is now a note inside the frame. Your workspace order is
-  yours to set in Settings → Workspaces and syncs to every device. Contract 135, no migration.
+  yours to set in Settings → Workspaces and syncs to every device. Contract 138, no migration.
+
+- **Session cookie** (#377): the web app keeps its session in an `HttpOnly`, `SameSite=Strict` cookie (`Secure` on
+  https) instead of `localStorage`, so a script injected into the page can no longer read the token. The cookie holds
+  only half of the session and the page the other half (its key, sent with every request against cross-site request
+  forgery), so neither another service on the same host nor a page script holds a working credential; a forged
+  request from another site counts as signed out.
+  Contract 136; new route `POST /api/auth/session/cookie`.
+
+- **Changing a confirmed email address needs both addresses (#378).** Settings, Account no longer replaces a
+  confirmed address after the password alone: the current address gets a link to agree or cancel, the new one a code,
+  and the address changes only when both agree (24 hours). Without a mail server a confirmed address is changed by an
+  administrator. Every step is audited. Contract 137, migration 107.
 
 - Speaking feedback groundwork (#213): the pitch of a recording is tracked on the device (nothing is uploaded) and
   compared with the model clip, Mandarin tones per syllable and the Japanese downstep. The card screens follow.

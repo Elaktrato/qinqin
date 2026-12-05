@@ -4,7 +4,7 @@
 
 import { randomBytes } from 'node:crypto';
 import { expect, test } from '../support/fixtures';
-import { Api } from '../support/api';
+import { Api, sessionState } from '../support/api';
 import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
@@ -58,7 +58,7 @@ test('a teacher assigns a text; a student marks it done; the teacher sees who is
 		viewport: PHONE,
 		hasTouch: true,
 		isMobile: true,
-		storageState: { cookies: [], origins: [{ origin: baseURL!, localStorage: [{ name: 'qinqin.token', value: stu.token }] }] }
+		storageState: await sessionState(baseURL!, username, password)
 	});
 	const stuPage = await ctx.newPage();
 	await stuPage.goto('/assignments');

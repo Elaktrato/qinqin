@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #356 — settings, keyed: the five places and the workspace order (contract 135)
+## #356 — settings, keyed: the five places and the workspace order (contract 138)
 
 - **`settings/nav-layout.json`**: the new default bar is the five places `study`, `reader`, `search`, `stats`,
   `community` (Study, Read, Dictionary, Progress, Community); `oldDefault` (`home`, `flashcards`, `reader`,
@@ -15,6 +15,43 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **New `settings/workspace-order.json`** and the user-global keyed family `workspace-order` (#398,
   `keyed/families.json`): the person's workspace order — read, write, apply, move and move-to. No server route, no
   migration.
+
+## #378 — auth: a confirmed address changes only with the old address's consent (contract 137)
+
+- **`PUT /api/account/email`** for an account with a confirmed address starts a pending change instead of
+  replacing the address: the old address gets a confirm-or-cancel link, the new one its code; the answer keeps
+  the old `email` and adds `emailChange`. Without mail: `409 mail_unavailable`. Three requests an hour per
+  account. Accepts `providerConfirmation` as re-authentication. The direct answer adds `emailChange: null`.
+- **New routes** `GET` and `DELETE /api/account/email/change` (session), `POST /api/auth/email-change/confirm`
+  and `/cancel {token}` (public, per-client throttle). `POST /api/account/email/verify` answers
+  `{emailVerified, emailChange}`; `/resend` serves the pending new address.
+- **New fixture** `auth/email-change.json`; `auth/errors.json` meanings of `email_taken`, `mail_unavailable`,
+  `nothing_to_verify`, `token_invalid`. New mails `email_change_confirm`, `email_remove_confirm`. Audit
+  actions `email_change_requested`, `email_change_new_confirmed`, `email_change_old_confirmed`,
+  `email_changed`, `email_change_cancelled`, `email_change_expired`. Migration 107 `email_changes`.
+
+## #377 — auth: the web app's session moves to an HttpOnly cookie (contract 136)
+
+- **Session cookie** (new `auth/session-cookie.json`, README "Session cookie"): a sign-in that sends `X-Qinqin-Csrf`
+  (or that a browser marks `Sec-Fetch-Site: same-origin`) splits the token: its first half is the cookie
+  `qinqin_session` (`__Host-qinqin_session` with `Secure` when the request came over https), `HttpOnly`,
+  `SameSite=Strict`; the answer carries the second half as `session` (the session key) instead of `token`. Cookie +
+  key in `X-Qinqin-Csrf` is the session, never from another site; otherwise the request is anonymous. Requests that
+  end their own session clear the cookie; cookie answers are `Cache-Control: private`.
+- **New route** `POST /api/auth/session/cookie` (maintenance: write): a bearer session moves to the cookie (its token
+  replaced in place).
+- **Unchanged:** a sign-in without the header still answers the bearer token (`login-responses.json`); access tokens
+  and the add-on (which never sends the header).
+- **Service worker:** a cookie session's partition is the digest of `Session <key>`.
+
+## #357 — themes: the water parts and the water switches (contract 135)
+
+- **The `appearance` row** (`themes/README.md`, `themes/appearance.json`): two new members, `koi` (the koi pond behind
+  Study and the course) and `waterMotion` (whether the water moves), each a boolean, default `true`; anything else
+  parses to the default. Fixture: the defaults, the example row, three parse cases and a write case.
+- **Design rules and base components** (`themes/README.md`): the water parts `RippleMark`, `LotusMark`, `KoiField`,
+  `DoneCheck`, `ServerRings` and `CourseStream` join the component table; every water part is still under
+  `prefers-reduced-motion` and with `waterMotion` off.
 
 ## #355 — themes, auth: the component library's rules, the tag order and the confirm sheet (contract 134)
 

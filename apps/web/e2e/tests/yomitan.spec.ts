@@ -6,7 +6,8 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { test as base, expect } from '../support/fixtures';
-import { repoRoot } from '../support/build';
+import { signInPage } from '../support/api';
+import { repoRoot, ADMIN } from '../support/build';
 import { zip } from '../support/epub';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { startServer, type RunningServer } from '../support/server';
@@ -41,7 +42,7 @@ function fixtureZip(): Buffer {
 }
 
 test('a Yomitan zip is picked, installed and shown at phone width', async ({ page, admin }) => {
-	await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
+	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	await page.goto('/settings?tab=data');
 	await page.getByLabel('Pack zip').setInputFiles({ name: 'fixture-yomitan.zip', mimeType: 'application/zip', buffer: fixtureZip() });
 	await page.getByRole('button', { name: 'Upload', exact: true }).click();

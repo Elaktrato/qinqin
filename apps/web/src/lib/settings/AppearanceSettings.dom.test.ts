@@ -147,6 +147,21 @@ describe('Settings → Appearance', () => {
 		expect(root.style.getPropertyValue('--space')).toBe('0.75');
 	});
 
+	it('the Water switches: koi and movement, on by default, saved with the rest (#357)', async () => {
+		await setup({ version: 1, waterMotion: false });
+		const koi = screen.getByRole('switch', { name: /Koi in the background/ });
+		const motion = screen.getByRole('switch', { name: /Ripples and movement/ });
+		expect(koi.getAttribute('aria-checked')).toBe('true');
+		expect(motion.getAttribute('aria-checked')).toBe('false');
+		await fireEvent.click(koi);
+		expect(koi.getAttribute('aria-checked')).toBe('false');
+		// The draft is previewed at once: the koi leave the screens behind the page.
+		expect(store.preview?.koi).toBe(false);
+		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+		await waitFor(() => expect(deps.saveRow).toHaveBeenCalledTimes(1));
+		expect(deps.saveRow).toHaveBeenCalledWith(expect.objectContaining({ version: 1, koi: false, waterMotion: false }));
+	});
+
 	it('a failed save says so and keeps the draft previewed', async () => {
 		await setup(null, async () => {
 			throw new Error('offline');

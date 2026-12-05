@@ -16,7 +16,8 @@ This page is for people writing a client or a script (the web app is the referen
 
 ## Authentication
 
-Send `Authorization: Bearer <token>`.
+Send `Authorization: Bearer <token>`. (The web app instead signs in with an `HttpOnly` session cookie and sends the
+session's key in `X-Qinqin-Csrf`; that mode is for the web app only. Contract `auth/session-cookie.json`.)
 
 1. `GET /api/auth/options` (public, never cached) tells the client what the sign-in page may offer: registration mode, email policy, whether password reset and emailed-code sign-in exist, and the minimum password length.
 2. `POST /api/auth/login` with `{username, password, deviceName?}` answers `{"status": "ok" | "password_change_required", "token", "user"}`. Both statuses carry a usable token. The token is 64 hex characters, shown once; store it in secure storage and never log it. `deviceName` (max 64 characters) names the session in the session list.

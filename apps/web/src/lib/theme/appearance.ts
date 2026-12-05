@@ -57,6 +57,10 @@ export interface Appearance {
 	wordSpacing: TextSpacing;
 	contrast: Contrast;
 	readingRuler: boolean;
+	/** The water (#357): koi in the background of Study and the course. */
+	koi: boolean;
+	/** The water (#357): ripples and koi move (still also under reduced motion). */
+	waterMotion: boolean;
 }
 
 /** The members a change can set besides the two slots. */
@@ -72,7 +76,9 @@ export const PLAIN_MEMBERS = [
 	'letterSpacing',
 	'wordSpacing',
 	'contrast',
-	'readingRuler'
+	'readingRuler',
+	'koi',
+	'waterMotion'
 ] as const;
 
 export interface AppearanceChange {
@@ -90,6 +96,8 @@ export interface AppearanceChange {
 	wordSpacing?: TextSpacing;
 	contrast?: Contrast;
 	readingRuler?: boolean;
+	koi?: boolean;
+	waterMotion?: boolean;
 }
 
 /** What resolve needs of an installed theme (accentChoices from derive.ts). */
@@ -120,7 +128,9 @@ export const DEFAULT_APPEARANCE: Readonly<Appearance> = Object.freeze({
 	letterSpacing: 'normal',
 	wordSpacing: 'normal',
 	contrast: 'system',
-	readingRuler: false
+	readingRuler: false,
+	koi: true,
+	waterMotion: true
 }) as Readonly<Appearance>;
 
 /** The person's adjustments: corner radius in px, the spacing factor, the font choices, the reading settings. */
@@ -210,7 +220,9 @@ export function parseAppearance(value: unknown): Appearance {
 		letterSpacing: oneOf(TEXT_SPACINGS, value.letterSpacing, d.letterSpacing),
 		wordSpacing: oneOf(TEXT_SPACINGS, value.wordSpacing, d.wordSpacing),
 		contrast: oneOf(CONTRASTS, value.contrast, d.contrast),
-		readingRuler: typeof value.readingRuler === 'boolean' ? value.readingRuler : d.readingRuler
+		readingRuler: typeof value.readingRuler === 'boolean' ? value.readingRuler : d.readingRuler,
+		koi: typeof value.koi === 'boolean' ? value.koi : d.koi,
+		waterMotion: typeof value.waterMotion === 'boolean' ? value.waterMotion : d.waterMotion
 	};
 }
 

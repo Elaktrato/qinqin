@@ -108,6 +108,37 @@ overflow fails it.
   it scrolls sideways inside it and the box is positioned, so a visually hidden label cannot escape it.
   `src/lib/ui/lint/tableScroll.test.ts` fails on a `.ui-table` without one.
 
+### Screenshot baselines
+
+`apps/web/e2e/screenshots/baselines.spec.ts` (#402, the Playwright project `screenshots`) photographs the core
+screens (Home, Study, Cards, Read, Search, an entry, Journal, Progress, Settings → Appearance) in qinqin Day and
+Night, and Home in every other theme of the qinqin pack and the first theme of each other bundled pack, at the
+360 × 740 phone and at 1280 × 800, and compares each with its PNG in
+`apps/web/e2e/screenshots/baselines/<theme>/<screen>.<width>.png`. `npm run e2e` runs them with the rest; CI's
+**e2e** job fails on a difference and uploads the expected, actual and diff images in `e2e-failure`.
+
+The shots are deterministic: one learner per worker named `mei`, the theme set through the appearance row, the page
+clock started at 2026-12-01 09:30 UTC, `Math.random` seeded, reduced motion, no service worker, the content security policy bypassed (Playwright's capture styles are inline;
+every other spec still checks the policy), the web font loaded;
+at capture animations stop, the caret is hidden, and `screenshots/capture.css` pins the Chinese, Japanese and emoji
+fallbacks to the fonts Playwright's Linux dependencies install, so the same commit gives the same pixels in CI and in
+a cloud container. A shot may differ in at most 0.1 % of its pixels (per pixel the default colour distance), room for
+font rendering, not for a changed word or colour. deviceScaleFactor 1 keeps the PNGs small.
+
+**A PR that changes a screen on purpose** updates its baselines in the same PR:
+
+```bash
+cd apps/web
+npm run build                  # the shots are of the built app
+npm run e2e:baselines          # rewrites only the baselines that differ (--update-snapshots=changed)
+git add e2e/screenshots/baselines
+```
+
+and its description names the screens whose baselines changed and why. A changed baseline nobody asked for is a
+bug in the PR, not a new baseline. A new bundled theme pack gets a Home baseline the same way (the spec reads the
+packs). Only Linux baselines exist: update them in CI's image (Ubuntu with `npx playwright install-deps chromium`)
+or a cloud container, never on macOS or Windows.
+
 Covered: signing in and out (and a wrong password); registration in open mode; search and adding a word to
 study; switching the workspace; a study session mixing two card types (#132) and changing grades with Z and
 Back (#131), with the reviews the server stores; the reader popup on hover (desktop; the longest match first,
@@ -132,7 +163,7 @@ prompt, home-screen app, safe areas, the on-screen keyboard), the update bar aft
 animations, writing, tone, sentence and cloze cards, Japanese deinflection in the reader (the fixture has no
 rule-table pack), audio, the journal, grammar lessons, Settings → Admin (users, packs, backup) and the account
 backup download, two-step sign-in and email, and anything that looks wrong without failing (layout, colours,
-themes).
+themes) beyond the screens the screenshot baselines cover.
 
 ## How the build fits together
 
@@ -232,15 +263,20 @@ switches.
 
 ## CI
 
-`.github/workflows/build.yml` runs on pushes to `main` and `develop`, on `v*` tags and on pull requests into `main` and `develop`:
+`.github/workflows/build.yml` runs on pushes to `main` and `develop`, on `v*` tags and on pull requests into `main`, `develop` and the integration branches (`feature/**`):
 
 1. **test**: source and script checks (`check-sources.mjs`, `node --test scripts/*.test.mjs`), the seed archive check (`scripts/check-archives.sh`), web check and tests, the font pack script test, `go vet` and `go test` with Tesseract installed and `QINQIN_REQUIRE_TESSERACT=1`, the web build, and the embed smoke test (`scripts/smoke-embed.sh`: the real binary with the real SPA, asserted through HTTP).
 2. **e2e** (beside `test`): installs Chromium (cached per Playwright version; its system libraries every run),
    builds the web app and runs the browser end-to-end suite
-   (`npm run e2e`; above). On a failure the traces, screenshots, videos, the HTML report and the server logs
-   are uploaded as the `e2e-failure` artifact, kept 7 days.
-3. **image** (pushes to `main` and `v*` tags only, after `test` and `e2e`): builds the image, scans it with Trivy (a HIGH or CRITICAL finding with a fix available stops the job before anything is pushed), then pushes `ghcr.io/elaktrato/qinqin` with the tags `latest` (from `main`), the version tag and `sha-<commit>`, with BuildKit's SBOM and provenance attestations, and keeps an SPDX and a CycloneDX SBOM as the `image-sbom` artifact. A release tag that is not semver fails here.
-4. **release** (`v*` tags only, after the image): creates the GitHub Release `qinqin <tag>` as a **draft**, with `docs/releases/<tag>.md` as its text when that file exists and GitHub's generated notes otherwise, and attaches the add-on zips, `SHA256SUMS` and the image SBOMs (`qinqin-<tag>-image.spdx.json`, `qinqin-<tag>-image.cdx.json`). A tag with a hyphen becomes a pre-release. A re-run for a tag that already has a release only replaces those files.
+   (`npm run e2e`; above), the screenshot baselines included. On a failure the traces, screenshots (and the
+   baselines' expected, actual and diff images), videos, the HTML report and the server logs are uploaded as the
+   `e2e-failure` artifact, kept 7 days.
+3. **addon** (beside `test`, #406): the browser add-on's own gate, a named check on every pull request: the add-on's
+   unit tests and the folder rule that keeps `apps/extension` on `lib/features/reader/addon/index.ts`, the build
+   test (it fails if it was skipped) and `browser-addon.spec.ts` with the unpacked add-on in Chromium. A redesign
+   PR that breaks the add-on fails here by name.
+4. **image** (pushes to `main` and `v*` tags only, after `test`, `e2e` and `addon`): builds the image, scans it with Trivy (a HIGH or CRITICAL finding with a fix available stops the job before anything is pushed), then pushes `ghcr.io/elaktrato/qinqin` with the tags `latest` (from `main`), the version tag and `sha-<commit>`, with BuildKit's SBOM and provenance attestations, and keeps an SPDX and a CycloneDX SBOM as the `image-sbom` artifact. A release tag that is not semver fails here.
+5. **release** (`v*` tags only, after the image): creates the GitHub Release `qinqin <tag>` as a **draft**, with `docs/releases/<tag>.md` as its text when that file exists and GitHub's generated notes otherwise, and attaches the add-on zips, `SHA256SUMS` and the image SBOMs (`qinqin-<tag>-image.spdx.json`, `qinqin-<tag>-image.cdx.json`). A tag with a hyphen becomes a pre-release. A re-run for a tag that already has a release only replaces those files.
 
 The Android APK is **not built or signed in CI**. The owner builds it on their own machine with `apps/android/scripts/release-local.sh <tag>`, uploads it to the draft release and publishes it ([release checklist](https://github.com/Elaktrato/qinqin/blob/develop/docs/release-checklist.md)); the keystore never leaves that machine and GitHub holds no signing secret. Pull requests that touch the shell still run the emulator workflow (`android-emulator.yml`).
 

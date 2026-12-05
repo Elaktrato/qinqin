@@ -44,6 +44,10 @@ func Prune(ctx context.Context, sqlDB *sql.DB, now time.Time) (sessions, audit i
 	if err := PruneChallenges(ctx, sqlDB, now); err != nil {
 		return sessions, audit, err
 	}
+	// Pending address changes past their 24 hours (#378), audited.
+	if err := pruneEmailChanges(ctx, sqlDB, now); err != nil {
+		return sessions, audit, err
+	}
 	// Sign-ups that waited RegistrationLifetime (#321).
 	if err := pruneRegistrations(ctx, sqlDB, now); err != nil {
 		return sessions, audit, err

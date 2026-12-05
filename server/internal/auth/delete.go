@@ -423,6 +423,10 @@ var userTables = []UserTable{
 		PreviewKey: "linkedAccounts", Count: `SELECT COUNT(*) FROM oidc_links WHERE user_id = ?1`, Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
 	{Name: "auth_challenges", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM auth_challenges WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
+	// A pending change of the confirmed address (#378): the hash of the old
+	// address's link and the address asked for; security data.
+	{Name: "email_changes", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM email_changes WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
 }
 
 // keptTables lists the tables that reference a user but outlive them,

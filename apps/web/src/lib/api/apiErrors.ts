@@ -262,6 +262,15 @@ export function errorText(err: unknown, fallback: string): string {
 }
 
 /**
+ * The error line of a load that failed (#403, the States pattern): the catalogue text of a known API code, else the
+ * States error line ("Check your connection and try again."), so a screen on LoadState needs no "could not be
+ * loaded" string of its own.
+ */
+export function loadErrorText(err: unknown): string {
+	return errorText(err, t('common.state.error.text'));
+}
+
+/**
  * The one place a server sentence reaches the interface (spec Ruling, #168): the English reason of a 400
  * `pack_invalid` (the pack validator names the rule a pack breaks, never a server path), shown to the administrator
  * under the translated text, marked as English detail. '' for anything else.

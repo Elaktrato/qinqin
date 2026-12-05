@@ -73,6 +73,7 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/auth/email-login/start":      mWrite,
 	"POST /api/auth/email-login/verify":     mWrite,
 	"POST /api/auth/logout":                 mAllow, // signing out never waits
+	"POST /api/auth/session/cookie":         mWrite, // rotates the token (#377): a restore must not lose it; the app keeps its bearer meanwhile
 	"POST /api/account/password":            mWrite,
 	"GET /api/account/sessions":             mRead,
 	"DELETE /api/account/sessions/{id}":     mAllow, // containing a stolen session never waits
@@ -147,6 +148,10 @@ var maintenanceClasses = map[string]maintClass{
 	"PUT /api/account/email":                                       mWrite,
 	"POST /api/account/email/verify":                               mWrite,
 	"POST /api/account/email/resend":                               mWrite,
+	"GET /api/account/email/change":                                mRead,
+	"DELETE /api/account/email/change":                             mAllow, // cancelling a change of the recovery address contains (#378)
+	"POST /api/auth/email-change/confirm":                          mWrite,
+	"POST /api/auth/email-change/cancel":                           mAllow, // cancelling a change of the recovery address contains (#378)
 	"GET /api/account/deletion-preview":                            mRead,
 	"DELETE /api/account":                                          mWrite,
 	"POST /api/account/avatar":                                     mWrite,

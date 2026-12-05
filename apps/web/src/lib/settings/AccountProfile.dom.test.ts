@@ -22,17 +22,20 @@ const me = (email: string | null = null) => ({
 });
 let policy = 'off';
 let deleteError: ApiError | null = null;
+let emailChange: unknown = null;
 
 beforeEach(() => {
 	policy = 'off';
 	deleteError = null;
+	emailChange = null;
 	ctx.app.auth.set({ token: 'tok', user: me() });
 	vi.mocked(api).mockImplementation((async (url: string, opts?: { method?: string }) => {
 		if (url === '/api/auth/options') return { emailPolicy: policy };
 		if (url === '/api/account/storage') return { categories: [], totalBytes: 0, totalLimitBytes: 0, near: [], full: [] };
 		if (url === '/api/account/sessions') return { sessions: [] };
 		if (url === '/api/account/tokens' && !opts?.method) return { accessTokens: [] };
-		if (url === '/api/account/email') return { email: 'a@example.org', emailVerified: false };
+		if (url === '/api/account/email') return { email: 'a@example.org', emailVerified: false, emailChange };
+		if (url === '/api/account/email/change') return { emailChange };
 		if (url === '/api/account/deletion-preview') {
 			return { workspaces: 2, studyEvents: 5, keyedRows: 0, books: 0, journalPhotos: 0, aiKeys: 0, sessions: 1, overlays: 0, sentences: 0 };
 		}
@@ -70,6 +73,23 @@ describe('Account → profile email', () => {
 			})
 		);
 		expect((await screen.findAllByRole('status')).map((n) => n.textContent).join(' ')).toContain('Email address saved.');
+	});
+
+	// #378: a confirmed address changes only after both addresses agree; the screen shows what it waits for.
+	it('shows a pending change of a confirmed address after saving, and on opening', async () => {
+		policy = 'optional';
+		ctx.app.auth.set({ token: 'tok', user: { ...me('old@example.org'), emailVerified: true } });
+		render(AccountSettings, { context: ctx.context });
+		const field = await screen.findByLabelText('Email (optional)');
+		emailChange = { newEmail: 'new@example.org', newConfirmed: false, oldConfirmed: false, createdAt: 't', expiresAt: 't' };
+		await fireEvent.input(field, { target: { value: 'new@example.org' } });
+		await fireEvent.input(screen.getAllByLabelText('Your password')[0], { target: { value: 'secret-pass-alice' } });
+		await fireEvent.click(screen.getByRole('button', { name: 'Save email' }));
+		expect(await screen.findByText('Waiting to change your address to new@example.org')).toBeTruthy();
+		expect((await screen.findAllByRole('status')).map((n) => n.textContent).join(' ')).toContain('Confirm the change from both addresses');
+		cleanup();
+		render(AccountSettings, { context: ctx.context });
+		expect(await screen.findByText('Waiting to change your address to new@example.org')).toBeTruthy();
 	});
 
 	it('cannot be removed under required, shows the banner when missing', async () => {

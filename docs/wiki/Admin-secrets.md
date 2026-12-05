@@ -43,6 +43,7 @@ a test fails when a new one is not. The secrets:
 | `access_tokens.token_hash` | [Personal access tokens](API-Access-tokens) (SHA-256) |
 | `invites.token_hash` | Invite links (SHA-256) |
 | `password_resets.token_hash` | Reset links (SHA-256) |
+| `email_changes.token_hash` | Links that ask the old address to consent to an address change (SHA-256, 24 hours) |
 | `auth_challenges.token_hash`, `auth_challenges.code_hash` | Pending sign-in steps and emailed codes (SHA-256, 10 minutes) |
 
 **Encrypted with something else:** `offsite_backup_settings.key_wrapped`, the private half of the off-site backup key,
