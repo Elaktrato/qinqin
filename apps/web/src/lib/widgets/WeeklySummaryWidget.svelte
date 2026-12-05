@@ -82,6 +82,6 @@
 	{/snippet}
 
 	{#if view !== null}
-		<WeekSummary {view} layout="compact" onretry={() => void load(workspaceId, true)} />
+		<WeekSummary {view} onretry={() => void load(workspaceId, true)} />
 	{/if}
 </WidgetCard>

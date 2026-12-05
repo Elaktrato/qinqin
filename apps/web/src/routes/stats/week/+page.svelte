@@ -1,7 +1,8 @@
 <script lang="ts">
-	// Stats → Week: one week's summary of the current workspace, previous
-	// weeks browsable by link (?week=<Monday>). All logic lives in
-	// lib/weekly (week.ts for the URL, loadWeek.ts for the load).
+	// Progress → Your week (#105; #363 WeekReview board): one week of the current workspace, previous weeks browsable
+	// by link (?week=<Monday>): the days studied and the time, how the time compares, the days as bars, every row
+	// compared with the week before, and the milestones reached in it (to Milestones). All logic lives in lib/weekly
+	// (week.ts for the URL, loadWeek.ts for the load, weekText.ts and weekView.ts for the words).
 	import { untrack } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { goto } from '$app/navigation';
@@ -12,7 +13,6 @@
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import { ALL_WORKSPACES, onStudyChange } from '#lib/studycore/data.ts';
 	import { loadWeek, loadWeekCharacters, type WeekView } from '#lib/weekly/loadWeek.ts';
-	import WeekSummary from '#lib/weekly/WeekSummary.svelte';
 	import {
 		hasPreviousWeek,
 		nextWeek,
@@ -21,11 +21,20 @@
 		weekHref,
 		weekRedirect
 	} from '#lib/weekly/week.ts';
-	import { weekHeading, type CharactersState } from '#lib/weekly/weekText.ts';
+	import { dayName, dayShort, offlineText, summaryLines, weekHeading, weekRangeShort, type CharactersState } from '#lib/weekly/weekText.ts';
+	import { timeChange, totalTime } from '#lib/weekly/weekView.ts';
+	import { formatDuration } from '#lib/stats/readingTime.ts';
+	import { formatNumber, formatWeekday } from '#lib/i18n/format.ts';
 	import MilestoneCard from '#lib/milestones/MilestoneCard.svelte';
-	import MilestoneHistory from '#lib/milestones/MilestoneHistory.svelte';
 	import { loadMilestones, markSeen, type MilestonesView } from '#lib/milestones/loadMilestones.ts';
+	import { milestonesInWeek } from '#lib/milestones/plan.ts';
 	import { MILESTONE_TEXT } from '#lib/milestones/milestoneText.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import DayBars from '#lib/ui/DayBars.svelte';
+	import Row from '#lib/ui/Row.svelte';
+	import SectionHeading from '#lib/ui/SectionHeading.svelte';
+	import Skeleton from '#lib/ui/Skeleton.svelte';
+	import StateNote from '#lib/ui/StateNote.svelte';
 	import type { Timelines } from '#lib/weekly/replay.ts';
 	import type { CharRow } from '#lib/api/types.ts';
 	import type { StudyCard } from '#lib/studycore/types.ts';
@@ -140,6 +149,10 @@
 		void goto(weekHref(target, today), { reset: false }).catch(() => {});
 	}
 
+	// The milestone history moved to its own page (#363): an old link to it goes there.
+	$effect(() => {
+		if (page.url.hash === '#milestones') void goto('/stats/milestones', { replace: true }).catch(() => {});
+	});
 	$effect(() => {
 		const href = weekRedirect(param, today);
 		if (href !== null) void goto(href, { replace: true, reset: false }).catch(() => {});
@@ -169,109 +182,155 @@
 			void load(workspaceId, language, normalizeWeekParam(param, session.zone.day().today(now)));
 		})
 	);
+
+	const lines = $derived(view === null ? [] : summaryLines(view.summary, view.sources, characters, false));
+	const time = $derived(view === null ? null : totalTime(view.summary).value);
+	const change = $derived(view === null ? null : timeChange(view.summary));
+	const offline = $derived(view === null ? null : offlineText(view.activityError !== null, characters === 'unavailable'));
+	const reached = $derived(
+		view === null || milestones === null
+			? null
+			: milestonesInWeek(milestones.history, view.summary.monday).flatMap((item) => {
+					const title = milestones!.titles.get(item.id);
+					return title === undefined ? [] : [{ ...item, title }];
+				})
+	);
+	const shownRange = $derived(view === null ? '' : weekRangeShort(view.summary.monday));
 </script>
 
 <section class="week" aria-labelledby="week-heading">
-	<div class="week-head">
-		<nav class="weeks" aria-label={t('weekly.page.weeks')}>
-			<IconButton
-				label={t('weekly.page.previous')}
-				icon="back"
-				disabled={!hasPreviousWeek(monday, today)}
-				onclick={() => go(previousWeek(monday))}
-			/>
-			<h2 id="week-heading" aria-live="polite">{weekHeading(shownMonday, today)}</h2>
-			<IconButton
-				label={t('weekly.page.next')}
-				icon="forward"
-				placement="below-end"
-				disabled={next === null}
-				onclick={() => next !== null && go(next)}
-			/>
-		</nav>
-	</div>
+	<nav class="weeks" aria-label={t('weekly.page.weeks')}>
+		<IconButton
+			label={t('weekly.page.previous')}
+			icon="back"
+			disabled={!hasPreviousWeek(monday, today)}
+			onclick={() => go(previousWeek(monday))}
+		/>
+		<h2 id="week-heading" aria-live="polite">{weekHeading(shownMonday, today)}</h2>
+		<IconButton
+			label={t('weekly.page.next')}
+			icon="forward"
+			placement="below-end"
+			disabled={next === null}
+			onclick={() => next !== null && go(next)}
+		/>
+	</nav>
 
 	<!-- Always rendered: the status region must exist before the card's text arrives. -->
 	<MilestoneCard view={view === null ? null : milestones} ondismiss={dismissMilestones} headingLevel={3} />
 
 	{#if workspaceId === null}
-		<p class="hint">{t('weekly.page.noWorkspace')}</p>
+		<StateNote kind="no-workspace" layout="inline" level={3} text={t('weekly.page.noWorkspace')} />
 	{:else if loading && view === null}
-		<p class="hint" aria-live="polite">{t('weekly.page.loading')}</p>
+		<Skeleton shape="rows" count={4} label={t('weekly.page.loading')} />
 	{:else if error}
-		<p class="hint" role="status">
-			{error}
-			<button type="button" class="retry" onclick={() => void load(workspaceId, language, monday, true)}
-				>{t('common.action.retry')}</button
-			>
-		</p>
+		<StateNote kind="error" layout="inline" level={3} text={error} action={{ label: t('common.action.retry'), onclick: () => void load(workspaceId, language, monday, true) }} />
 	{:else if view !== null}
+		{@const s = view.summary}
 		<div class="week-body" class:stale={busy} aria-busy={busy}>
-			<WeekSummary
-				{view}
-				{characters}
-				milestones={milestones === null ? undefined : { items: milestones.history, titles: milestones.titles }}
-				onretry={() => void load(workspaceId, language, monday, true)}
-			/>
-			<!-- The study plan's week (#226): the current week only; nothing without a target. -->
-			{#if next === null}<PlanWeekLine monday={view.summary.monday} />{/if}
+			<p class="headline">
+				{time === null
+					? t('weekly.page.headlineDays', { count: s.daysActive.of, active: formatNumber(s.daysActive.active) })
+					: t('weekly.page.headline', { count: s.daysActive.of, active: formatNumber(s.daysActive.active), time: formatDuration(time) })}
+			</p>
+			{#if change !== null}<p class="change" class:up={change.direction === 'up'}>{change.text}</p>{/if}
+			{#if s.allVacation}<p class="quiet">{t('weekly.badge.allVacation')}</p>{/if}
+			{#if offline !== null}
+				<p class="quiet" role="status">
+					{offline}
+					<Button variant="plain" onclick={() => void load(workspaceId, language, monday, true)}>{t('weekly.retry')}</Button>
+				</p>
+			{/if}
+
+			{#if s.days.length > 0}
+				<DayBars
+					label={t('weekly.page.byDay')}
+					days={s.days.map((d) => ({ key: d.date, label: dayShort(d.date), tip: dayName(d), value: d.points ?? 0, today: d.date === s.today, future: d.state === 'upcoming' }))}
+				/>
+			{/if}
+
+			<section aria-labelledby="week-compared">
+				<SectionHeading id="week-compared" level={3} text={s.inProgress ? t('weekly.page.compared') : t('weekly.page.comparedBefore')} />
+				{#each lines as line (line.id)}
+					<Row
+						label={line.term}
+						value={line.comparison === null ? line.value : t('weekly.page.value', { value: line.value, comparison: line.comparison })}
+						tone={line.trend === 'up' ? 'good' : 'muted'}
+					/>
+				{/each}
+				<!-- The study plan's week (#226): the current week only; nothing without a target. -->
+				{#if next === null}<PlanWeekLine monday={s.monday} />{/if}
+			</section>
+
+			{#if reached !== null}
+				<section aria-labelledby="week-reached">
+					<SectionHeading id="week-reached" level={3} text={s.inProgress ? t('weekly.page.reached') : t('weekly.page.reachedPast', { range: shownRange })} />
+					{#each reached as item (item.id)}
+						<Row label={item.title} sub={formatWeekday(item.day, 'long')} value={item.isNew ? MILESTONE_TEXT.isNew : undefined} tone="accent" href="/stats/milestones" />
+					{:else}
+						<p class="quiet">{MILESTONE_TEXT.none}</p>
+					{/each}
+				</section>
+			{/if}
 		</div>
 	{/if}
 </section>
 
-{#if milestones !== null}
-	<section id="milestones" class="milestones" aria-labelledby="milestones-heading">
-		<h2 id="milestones-heading">{MILESTONE_TEXT.section}</h2>
-		<MilestoneHistory items={milestones.history} titles={milestones.titles} />
-	</section>
-{/if}
-
 <style>
 	.week {
-		max-width: 64rem;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-3);
+		max-width: 48rem;
 	}
-
-	.milestones {
-		max-width: 40rem;
-		margin-top: 2rem;
-	}
-
-	.week-head {
-		display: flex;
-		align-items: center;
-	}
-
-	h2 {
-		margin: 0;
-		font-size: var(--font-size-l);
-		font-weight: var(--weight-strong);
-	}
-
 	.weeks {
 		display: flex;
 		align-items: center;
+		gap: var(--space-1);
+	}
+	h2 {
+		flex: 1;
+		min-width: 0;
+		margin: 0;
+		text-align: center;
+		font-size: var(--font-size-s);
+		font-weight: var(--weight-medium);
+		color: var(--readable-muted);
+	}
+	.week-body {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-3);
+	}
+	.headline {
+		margin: 0;
+		font-size: var(--font-size-xl);
+		font-weight: var(--weight-heavy);
+	}
+	.change,
+	.quiet {
+		margin: 0;
+		font-size: var(--font-size-s);
+		color: var(--readable-muted);
+	}
+	.change {
+		margin-top: calc(-1 * var(--space-2));
+		font-weight: var(--weight-bold);
+	}
+	.change.up {
+		color: var(--readable-grade-good);
+	}
+	.quiet {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
 		gap: var(--space-2);
 	}
-
+	section > :global(h3) {
+		margin-top: var(--space-4);
+	}
 	/* The previous week's numbers while the next one loads. */
 	.stale {
 		color: var(--readable-muted);
-	}
-
-	.hint {
-		margin: 1rem 0 0;
-		color: var(--readable-muted);
-	}
-
-	.retry {
-		font: inherit;
-		font-size: 0.8rem;
-		margin-left: 0.35rem;
-		padding: 0.15rem 0.55rem;
-		border: 1px solid color-mix(in srgb, currentColor 60%, transparent);
-		border-radius: 999px;
-		background: transparent;
-		color: inherit;
-		cursor: pointer;
 	}
 </style>

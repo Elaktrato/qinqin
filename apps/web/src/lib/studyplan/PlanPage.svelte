@@ -92,7 +92,7 @@
 	});
 
 	const today = $derived(session.zone.day().today());
-	const loaded = $derived(plan.value);
+	const loaded = $derived(plan.value ?? null);
 	const ready = $derived(loaded?.view.kind === 'ready' ? loaded.view : null);
 	const row = $derived(loaded === null ? null : loaded.view.kind === 'ready' ? loaded.view.target.row : loaded.view.kind === 'unavailable' ? loaded.view.row : null);
 	const lists = $derived(loaded === null || workspace === null ? [] : listOptions(loaded.schemes, workspace.language));
