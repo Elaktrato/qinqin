@@ -119,7 +119,7 @@ describe('IconButton', () => {
 		const css = readFileSync(join(__dirname, 'IconButton.svelte'), 'utf8');
 		const soft = css.slice(css.indexOf('.soft,\n\t.record {'));
 		expect(soft).toMatch(/min-width: calc\(var\(--hit\) \+ var\(--space-2\)\)/);
-		expect(soft).toMatch(/border: 2px solid var\(--bad\)/);
+		expect(soft).toMatch(/border: var\(--outline-width\) solid var\(--bad\)/);
 		expect(soft).not.toMatch(/#[0-9a-f]{3,8}\b/i);
 	});
 });

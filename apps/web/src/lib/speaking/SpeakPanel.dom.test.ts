@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
 import SpeakPanel from './SpeakPanel.svelte';
 import { createAnalyser } from './worker';
+import type { MicrophoneState } from './microphone';
 import { fakeMicrophone, type FakeTake } from '#lib/testing/fakeMicrophone.ts';
 import { concat, hz, silence, tone } from '#lib/testing/speechSignals.ts';
 
@@ -26,7 +27,7 @@ function setup(take: FakeTake, extra: Record<string, unknown> = {}) {
 		onTake,
 		playTake,
 		analyser: createAnalyser({ makeWorker: () => null }),
-		microphone: (onState: never) => {
+		microphone: (onState: (s: MicrophoneState) => void) => {
 			const m = fakeMicrophone(take, onState);
 			mics.push(m);
 			return m;

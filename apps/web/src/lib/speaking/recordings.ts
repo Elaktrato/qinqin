@@ -135,8 +135,6 @@ function openDb(factory: IDBFactory): Promise<IDBDatabase> {
 	});
 }
 
-let counter = 0;
-
 /** createRecordingStore: one user's kept takes in this browser. Without IndexedDB it keeps nothing. */
 export function createRecordingStore(deps: { indexedDB: IDBFactory | null; user: number }): RecordingStore {
 	const factory = deps.indexedDB;
@@ -156,7 +154,7 @@ export function createRecordingStore(deps: { indexedDB: IDBFactory | null; user:
 			try {
 				const data = await blob.arrayBuffer();
 				const take: StoredTake = {
-					id: `${deps.user}:${word.workspace}:${word.entryId}:${at.getTime()}:${counter++}`,
+					id: `${deps.user}:${word.workspace}:${word.entryId}:${at.getTime()}:${globalThis.crypto.randomUUID()}`,
 					user: deps.user,
 					workspace: word.workspace,
 					entryId: word.entryId,

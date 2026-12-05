@@ -11,7 +11,7 @@
 	//   pressed    a toggle: sets aria-pressed (the pressed look is the accent)
 	//   tone       'default' (inherits the text colour) | 'accent' (a repeated action drawn in the accent: play,
 	//              hint) | 'filled' (a round accent fill with --on-accent: a chat's send button) | 'soft' (a 52px
-	//              round --raised fill in the accent: a card's play buttons, CardSpeaking) | 'record' (52px, a 2px
+	//              round --raised fill in the accent: a card's play buttons, CardSpeaking) | 'record' (52px, a --outline-width
 	//              --bad ring in the bad colour: the record button; its label and icon say Record or Stop)
 	//   href       renders a link instead of a button
 	//   tooltip    false only where the same words are visible next to it
@@ -156,7 +156,7 @@
 		color: var(--accent);
 	}
 	.record {
-		border: 2px solid var(--bad);
+		border: var(--outline-width) solid var(--bad);
 		color: var(--readable-bad);
 	}
 	.record:hover {

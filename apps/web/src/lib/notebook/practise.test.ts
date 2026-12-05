@@ -36,7 +36,7 @@ describe("practising the notebook's cards", () => {
 	it('the session is a valid deck session limited to the cards, over their decks, without daily limits', () => {
 		const config = cardSessionConfig(['general', 'd1'], ['a'], '/notebook', 7);
 		expect(config).toMatchObject({ mode: 'decks', deckIds: ['general', 'd1'], cardIds: ['a'], studyAll: true, seed: 7, from: '/notebook' });
-		expect(config.cardTypes).toEqual(['vocab', 'sentence', 'writing', 'tone', 'reverse', 'cloze', 'read', 'listening', 'dictation']);
+		expect(config.cardTypes).toEqual(['vocab', 'sentence', 'writing', 'tone', 'reverse', 'cloze', 'read', 'listening', 'dictation', 'speaking']);
 		expect(validateConfig(config)).toEqual([]);
 	});
 });
