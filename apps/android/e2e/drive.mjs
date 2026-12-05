@@ -644,7 +644,8 @@ async function shellSuite() {
 		screenshot('05-offline-start');
 		const text = await bodyText(cdp);
 		if (!sw.controller) throw new Error('page not controlled by the worker');
-		if (/Could not reach/.test(text)) throw new Error('the first-run error screen is showing');
+		// The saved-server error screen (#368/#405 ServerErrors: "That didn’t work", "Can’t reach …").
+		if (/That didn’t work|Can’t reach/.test(text)) throw new Error('the first-run error screen is showing');
 		return { controller: sw.controller, onLine: sw.onLine, textStart: text.slice(0, 120), coldStart: num.coldStart_offline };
 	});
 
