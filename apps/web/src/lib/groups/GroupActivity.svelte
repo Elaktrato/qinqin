@@ -6,11 +6,11 @@
 	// API: <GroupActivity groupId />
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { getGroupOverview, type GroupSort, type OverviewMember } from '#lib/api/overview.ts';
-	import { GROUP_SORTS, PAGE_SIZE, inactiveOptions, sinceLabel, sortOptions } from '#lib/admin/overviewView.ts';
+	import { GROUP_SORTS, PAGE_SIZE, inactiveOptions, reviewsLine, sinceLabel, sortOptions } from '#lib/admin/overviewView.ts';
 	import Avatar from '#lib/frame/Avatar.svelte';
 	import { t } from '#lib/i18n/index.ts';
-	import { formatNumber } from '#lib/i18n/format.ts';
 	import { Button, InlineChoice, Row, Select, StateNote } from '#lib/ui/index.ts';
+	import { roleLabel } from './rules';
 
 	let { groupId }: { groupId: number } = $props();
 
@@ -68,8 +68,7 @@
 	{:else}
 		<div data-testid="group-activity">
 			{#each members as m (m.id)}
-				<Row label={m.username} sub={sinceLabel(m.activity)}
-					value={t('groups.activity.numbers', { week: formatNumber(m.activity.reviews7), month: formatNumber(m.activity.reviews30) })}>
+				<Row label={m.username} sub={`${roleLabel(m.role)} · ${sinceLabel(m.activity)}`} value={reviewsLine(m.activity)}>
 					{#snippet lead()}<Avatar name={m.username} />{/snippet}
 				</Row>
 			{/each}

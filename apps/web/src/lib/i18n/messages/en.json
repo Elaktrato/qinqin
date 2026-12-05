@@ -3596,7 +3596,6 @@
 	"grammar.watchOut.more": "{count, plural, one {And # more correction in your journal.} other {And # more corrections in your journal.}}",
 	"grammar.watchOut.title": "Watch out",
 	"groups.activity.loadError": "Could not load the activity.",
-	"groups.activity.numbers": "7 days {week} · 30 days {month}",
 	"groups.activity.short": "Numbers only. Never anyone’s decks, journal or history.",
 	"groups.admin.activity": "Member activity",
 	"groups.admin.activitySub": "Numbers only",

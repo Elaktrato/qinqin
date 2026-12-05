@@ -6,12 +6,18 @@
 	import GroupSubpage from '#lib/groups/GroupSubpage.svelte';
 	import { groupIdOf } from '#lib/groups/routeId.ts';
 	import { t } from '#lib/i18n/index.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import { StateNote } from '#lib/ui/index.ts';
 
 	const session = useOptionalSession();
 	const id = $derived(groupIdOf(page.params.id));
 	const allowed = $derived(session?.permissions.can('shareActivity') ?? false);
+	let name = $state('');
 </script>
+
+<svelte:head>
+	<title>{pageTitle(t('groups.admin.feed'), name || t('groups.title'))}</title>
+</svelte:head>
 
 <div class="page-body">
 	{#if id === null}
@@ -20,7 +26,7 @@
 		<StateNote kind="off" title={t('groups.feed.title')} text={t('groups.feed.off')} />
 	{:else}
 		{#key id}
-			<GroupSubpage {id} title={t('groups.sub.feed')}>
+			<GroupSubpage onname={(n) => (name = n)} {id} title={t('groups.sub.feed')}>
 				{#snippet content()}<GroupFeed groupId={id} />{/snippet}
 			</GroupSubpage>
 		{/key}

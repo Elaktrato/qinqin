@@ -80,7 +80,8 @@ export function splitChallenges<T extends Pick<Challenge, 'start' | 'end'>>(list
 
 /** daysLeft: the learner days from today to end, both counted (0 once it ended). */
 export function daysLeft(end: string, today: string): number {
-	const day = (s: string) => Date.UTC(Number(s.slice(0, 4)), Number(s.slice(5, 7)) - 1, Number(s.slice(8, 10)));
+	// Local calendar days at noon: a daylight-saving change moves the difference by an hour, never a day.
+	const day = (s: string) => new Date(Number(s.slice(0, 4)), Number(s.slice(5, 7)) - 1, Number(s.slice(8, 10)), 12).getTime();
 	const n = Math.round((day(end) - day(today)) / 86_400_000) + 1;
 	return Math.max(0, n);
 }

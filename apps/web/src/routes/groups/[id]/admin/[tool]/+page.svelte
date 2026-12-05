@@ -11,6 +11,7 @@
 	import GroupSubpage from '#lib/groups/GroupSubpage.svelte';
 	import { groupIdOf } from '#lib/groups/routeId.ts';
 	import { t, type MessageKey } from '#lib/i18n/index.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import ReportsQueue from '#lib/safety/ReportsQueue.svelte';
 	import ScopedDictionaries from '#lib/settings/ScopedDictionaries.svelte';
 	import { StateNote } from '#lib/ui/index.ts';
@@ -25,14 +26,19 @@
 	};
 	const id = $derived(groupIdOf(page.params.id));
 	const tool = $derived(Object.hasOwn(TOOLS, page.params.tool ?? '') ? (page.params.tool as string) : null);
+	let name = $state('');
 </script>
+
+<svelte:head>
+	<title>{pageTitle(tool ? t(TOOLS[tool]) : t('groups.title'), name || t('groups.title'))}</title>
+</svelte:head>
 
 <div class="page-body">
 	{#if id === null || tool === null}
 		<StateNote kind="not-found" title={t('groups.title')} text={t('groups.page.gone')} />
 	{:else}
 		{#key `${id}:${tool}`}
-			<GroupSubpage {id} admin title={t(TOOLS[tool])} back={`/groups/${id}/admin`}>
+			<GroupSubpage onname={(n) => (name = n)} {id} admin title={t(TOOLS[tool])} back={`/groups/${id}/admin`}>
 				{#snippet content()}
 					{#if tool === 'announcements'}
 						<AnnouncementsManager scope={{ kind: 'group', groupId: id }} />

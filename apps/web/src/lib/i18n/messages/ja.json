@@ -3596,7 +3596,6 @@
 	"grammar.watchOut.more": "{count, plural, other {日記には、ほかにも訂正が#件あります。}}",
 	"grammar.watchOut.title": "ここに注意",
 	"groups.activity.loadError": "アクティビティを読み込めませんでした。",
-	"groups.activity.numbers": "7日間 {week} · 30日間 {month}",
 	"groups.activity.short": "数字だけです。デッキ、日記、学習履歴は見えません。",
 	"groups.admin.activity": "メンバーの活動",
 	"groups.admin.activitySub": "数字のみ",

@@ -3596,7 +3596,6 @@
 	"grammar.watchOut.more": "{count, plural, one {In deinem Tagebuch steht noch eine weitere Korrektur.} other {In deinem Tagebuch stehen noch # weitere Korrekturen.}}",
 	"grammar.watchOut.title": "Aufgepasst",
 	"groups.activity.loadError": "Die Aktivität ließ sich nicht laden.",
-	"groups.activity.numbers": "7 Tage {week} · 30 Tage {month}",
 	"groups.activity.short": "Nur Zahlen. Nie Decks, Tagebuch oder Lernverlauf einer Person.",
 	"groups.admin.activity": "Aktivität der Mitglieder",
 	"groups.admin.activitySub": "Nur Zahlen",

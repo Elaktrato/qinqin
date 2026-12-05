@@ -403,6 +403,7 @@
     "safety.person.groupAdmins",
     "safety.person.reportNamed",
     "safety.queue.message",
-    "safety.report.choose"
+    "safety.report.choose",
+    "groups.activity.numbers"
   ]
 }
