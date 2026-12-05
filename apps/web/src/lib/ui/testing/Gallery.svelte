@@ -630,6 +630,16 @@
 					{ id: 4, who: 'You', mine: true, text: '太贵了！便宜一点儿吧。', lang: 'zh-Hans', note: 'Natural. You could also say 能便宜点儿吗？', noteTone: 'good' }
 				]}
 			/>
+			<ChatThread
+				block
+				label="Talk"
+				messages={[
+					{ id: 1, who: 'Partner', mine: false, text: '你好！你今天想买什么？', lang: 'zh-Hans' },
+					{ id: 2, who: 'You', mine: true, text: '我想买三斤苹果。多少钱？', lang: 'zh-Hans' }
+				]}
+			>
+				{#snippet body(m)}<p class="gallery-para">{m.text}</p>{/snippet}
+			</ChatThread>
 		</div>
 	</section>
 
@@ -1047,5 +1057,8 @@
 	}
 	.chart-4 {
 		background: var(--chart-4);
+	}
+	.gallery-para {
+		margin: 0;
 	}
 </style>
