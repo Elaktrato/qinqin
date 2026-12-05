@@ -260,6 +260,7 @@ frame's (#356).
 | `CheckGrid` | `label`, `bind:values`, `options`, `columns?`, `onchange?` | native checkboxes in a fieldset, two columns |
 | `InlineChoice` | `label`, `bind:value`, `options`, `hideLabel?`, `onchange?` | the inline underline choice (also the segmented control); a radiogroup |
 | `Stepper` | `label`, `sub?`, `bind:value`, `min`, `max`, `step?`, `format?`, `lessLabel`, `moreLabel`, `onchange?` | named minus/plus around a live number |
+| `SortList` | `items`, `key`, `name`, `label`, `onmove(key, index)`, `row` snippet | a list in the person's own order: Move up / Move down (named, focus kept, the place announced) and a pointer-only grip to drag (#366) |
 | `SliderRow` | `label`, `bind:value`, `min`, `max`, `step?`, `format?`, `note?`, `onchange?` | a native range with its value in words |
 | `Tabs` | `label`, `tabs` (`{id, label, href?}`), `bind:selected`, `onselect?`, `panel?`, `fill?` | underline tabs; APG tabs, or links with `aria-current` for routes |
 | `TabBar` | `label`, `items` (`{id, label, href, icon}`), `current?`, `more?` (`{label, expanded, controls?, onclick}`) | the bottom bar (#356): icon over a 12px label, the current place in the readable accent at 700 on a 56×30 `raised` pill, `aria-current="page"`; More opens the caller's sheet |

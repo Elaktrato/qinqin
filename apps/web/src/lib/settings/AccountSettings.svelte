@@ -40,7 +40,6 @@
 		sessionRows,
 		type SessionDto
 	} from '#lib/account/sessionsView.ts';
-	import AppSection from '#lib/pwa/AppSection.svelte';
 	import AccessTokens from './AccessTokens.svelte';
 	import { containmentNote } from '#lib/account/tokensView.ts';
 	import { Button, Field, Section, Select } from '#lib/ui/index.ts';
@@ -476,7 +475,6 @@
 
 <YourData />
 
-<AppSection />
 
 <Section title={t('settings.account.delete.title')}>
 	<p class="hint">{t('settings.account.delete.intro')}</p>

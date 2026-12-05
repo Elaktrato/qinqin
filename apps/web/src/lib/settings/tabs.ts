@@ -1,68 +1,136 @@
-// The Settings page's tabs and their `?tab=` deep links.
+// The Settings screens and their `?tab=` deep links (#366, the Settings board): `/settings` is the list, every row
+// opens a sub-screen at `/settings?tab=<id>` with a back link to its parent. The ids of the old tabs (v0.10) are kept,
+// so every link to them still lands; `?tab=home` is Layout (#188).
 
 import { t } from '#lib/i18n/index.ts';
 
-export const SETTINGS_TABS = [
-	'workspaces',
-	'layout',
-	'appearance',
-	'study',
-	'keyboard',
-	'features',
-	'notifications',
-	'ai',
+export const SETTINGS_SCREENS = [
 	'account',
 	'privacy',
+	'study',
+	'studymore',
+	'display',
+	'aids',
+	'sound',
+	'features',
+	'ai',
+	'appearance',
+	'layout',
+	'notifications',
+	'keyboard',
+	'workspaces',
 	'data',
-	'admin'
+	'dictionary',
+	'dictionary-add',
+	'admin',
+	'about'
 ] as const;
-export type SettingsTab = (typeof SETTINGS_TABS)[number];
+export type SettingsScreen = (typeof SETTINGS_SCREENS)[number];
 
-export const SETTINGS_TAB_LABELS: Readonly<Record<SettingsTab, string>> = {
-	get workspaces() {
-		return t('settings.tabs.workspaces');
-	},
-	get layout() {
-		return t('settings.tabs.layout');
-	},
-	get appearance() {
-		return t('settings.tabs.appearance');
-	},
-	get study() {
-		return t('settings.tabs.study');
-	},
-	get keyboard() {
-		return t('settings.tabs.keyboard');
-	},
-	get features() {
-		return t('settings.tabs.features');
-	},
-	get notifications() {
-		return t('settings.tabs.notifications');
-	},
-	get ai() {
-		return t('settings.tabs.ai');
-	},
-	get account() {
-		return t('settings.tabs.account');
-	},
-	get privacy() {
-		return t('settings.tabs.privacy');
-	},
-	get data() {
-		return t('settings.tabs.data');
-	},
-	get admin() {
-		return t('settings.tabs.admin');
-	}
+/** Each screen's parent: its back link goes there (null: the list). */
+const PARENT: Readonly<Record<SettingsScreen, SettingsScreen | null>> = {
+	account: null,
+	privacy: 'account',
+	study: null,
+	studymore: 'study',
+	display: null,
+	aids: 'display',
+	sound: null,
+	features: null,
+	ai: null,
+	appearance: null,
+	layout: 'appearance',
+	notifications: null,
+	keyboard: null,
+	workspaces: null,
+	data: null,
+	dictionary: 'data',
+	'dictionary-add': 'data',
+	admin: null,
+	about: null
 };
 
-// Data is everyone's since #318 (one's own dictionaries); the packs and languages in it stay the admin's.
-const ADMIN_ONLY: readonly SettingsTab[] = ['admin'];
+const ADMIN_ONLY: readonly SettingsScreen[] = ['admin'];
 
-/** visibleSettingsTabs: the Admin tab (users, invites, security) is for admins only. */
-export function visibleSettingsTabs(admin: boolean): SettingsTab[] {
-	return SETTINGS_TABS.filter((tab) => admin || !ADMIN_ONLY.includes(tab));
+/** screenLabel: the screen's name — its row in the list and its head. */
+export function screenLabel(screen: SettingsScreen): string {
+	switch (screen) {
+		case 'account':
+			return t('settings.screens.account');
+		case 'privacy':
+			return t('settings.screens.privacy');
+		case 'study':
+			return t('settings.screens.study');
+		case 'studymore':
+			return t('settings.screens.studymore');
+		case 'display':
+			return t('settings.screens.display');
+		case 'aids':
+			return t('settings.screens.aids');
+		case 'sound':
+			return t('settings.screens.sound');
+		case 'features':
+			return t('settings.screens.features');
+		case 'ai':
+			return t('settings.screens.ai');
+		case 'appearance':
+			return t('settings.screens.appearance');
+		case 'layout':
+			return t('settings.screens.layout');
+		case 'notifications':
+			return t('settings.screens.notifications');
+		case 'keyboard':
+			return t('settings.screens.keyboard');
+		case 'workspaces':
+			return t('settings.screens.workspaces');
+		case 'data':
+			return t('settings.screens.data');
+		case 'dictionary':
+			return t('settings.screens.dictionary');
+		case 'dictionary-add':
+			return t('settings.screens.dictionaryAdd');
+		case 'admin':
+			return t('settings.screens.admin');
+		case 'about':
+			return t('settings.screens.about');
+	}
+}
+
+export interface SettingsListSection {
+	id: 'workspace' | 'app' | 'data';
+	screens: SettingsScreen[];
+}
+
+/** SETTINGS_LIST: the list's sections below the account row (the Settings board); Server admin for admins only. */
+export function SETTINGS_LIST(admin: boolean): SettingsListSection[] {
+	return [
+		{ id: 'workspace', screens: ['study', 'display', 'sound', 'features', 'ai'] },
+		{ id: 'app', screens: ['appearance', 'notifications', 'keyboard', 'workspaces'] },
+		{ id: 'data', screens: admin ? ['data', 'admin', 'about'] : ['data', 'about'] }
+	];
+}
+
+/** Old `?tab=` values and the screen they are now (#188: Home became Layout). */
+export const RENAMED_TABS: Readonly<Record<string, SettingsScreen>> = { home: 'layout' };
+
+/** parseSettingsScreen reads `?tab=`: the screen, or null for the list (none, unknown, or not the viewer's). */
+export function parseSettingsScreen(value: string | null, admin = false): SettingsScreen | null {
+	if (value !== null && Object.hasOwn(RENAMED_TABS, value)) value = RENAMED_TABS[value];
+	if (value === null || !(SETTINGS_SCREENS as readonly string[]).includes(value)) return null;
+	const screen = value as SettingsScreen;
+	return admin || !ADMIN_ONLY.includes(screen) ? screen : null;
+}
+
+/** settingsHref: a screen's address (null: the list), with extra query members (`{id: '7'}`). */
+export function settingsHref(screen: SettingsScreen | null, extra: Record<string, string> = {}): string {
+	if (screen === null) return '/settings';
+	const q = new URLSearchParams({ tab: screen, ...extra });
+	return `/settings?${q.toString()}`;
+}
+
+/** screenParentHref: where a screen's back link goes. */
+export function screenParentHref(screen: SettingsScreen): string {
+	return settingsHref(PARENT[screen]);
 }
 
 /** The sections of the Admin tab (`?tab=admin&section=`). Email arrives with the mail settings. */
@@ -137,43 +205,16 @@ export function parseAdminSection(value: string | null): AdminSection {
 }
 
 /**
- * settingsTitleParts is the document title of a Settings view, most
- * specific first: "Users · Admin · Settings", "AI · Settings" (pageTitle
- * adds the app name). `section` is the raw `?section=` value.
+ * settingsTitleParts is the document title of a Settings view, most specific first: "Users · Server admin ·
+ * Settings", "AI · Settings", "Settings" for the list (pageTitle adds the app name). `section` is `?section=`.
  */
-export function settingsTitleParts(tab: SettingsTab, section: string | null): string[] {
-	if (tab === 'admin') return [ADMIN_SECTION_LABELS[parseAdminSection(section)], SETTINGS_TAB_LABELS.admin, t('settings.title')];
-	return [SETTINGS_TAB_LABELS[tab], t('settings.title')];
+export function settingsTitleParts(screen: SettingsScreen | null, section: string | null): string[] {
+	if (screen === null) return [t('settings.title')];
+	if (screen === 'admin') return [ADMIN_SECTION_LABELS[parseAdminSection(section)], screenLabel('admin'), t('settings.title')];
+	return [screenLabel(screen), t('settings.title')];
 }
 
 /** adminSectionHref is the URL of an Admin section. */
 export function adminSectionHref(section: AdminSection): string {
 	return `/settings?tab=admin&section=${section}`;
 }
-
-/**
- * Old `?tab=` values and the tab they are now (#188: Home became Layout,
- * holding the home widgets and the phone navigation). The page replaces
- * the URL, so old links and bookmarks keep working.
- */
-export const RENAMED_TABS: Readonly<Record<string, SettingsTab>> = { home: 'layout' };
-
-/**
- * parseSettingsTab reads `?tab=`; a missing or unknown value, or a tab
- * the viewer may not see, is the first tab. A renamed tab's old value is
- * the new tab.
- */
-export function parseSettingsTab(value: string | null, admin = false): SettingsTab {
-	if (value !== null && Object.hasOwn(RENAMED_TABS, value)) value = RENAMED_TABS[value];
-	return (visibleSettingsTabs(admin) as readonly string[]).includes(value ?? '')
-		? (value as SettingsTab)
-		: 'workspaces';
-}
-
-/** settingsTabHref is the URL of a tab; the default tab has no query. */
-export function settingsTabHref(tab: SettingsTab): string {
-	return tab === 'workspaces' ? '/settings' : `/settings?tab=${tab}`;
-}
-
-// One tablist key handler for Stats and Settings (lib/stats/statsTabs.ts).
-export { tabKeyTarget } from '#lib/stats/statsTabs.ts';

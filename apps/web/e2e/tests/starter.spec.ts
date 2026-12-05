@@ -18,7 +18,7 @@ test('a new word shows romaji first, and switching Starter mode off shows the no
 	await seedRandom(page, 214);
 
 	// Settings → Study → Starter mode: on, for every vocabulary card.
-	await page.goto('/settings?tab=study');
+	await page.goto('/settings?tab=studymore');
 	const saved = () => page.waitForResponse((r) => r.request().method() === 'PUT' && /\/api\/workspaces\/\d+$/.test(r.url()));
 	let wait = saved();
 	await page.getByTestId('starter-enabled').check();
@@ -39,7 +39,7 @@ test('a new word shows romaji first, and switching Starter mode off shows the no
 	await expect(page.getByRole('group', { name: 'Grade this card' })).toBeVisible();
 
 	// Off: the same card is the normal card.
-	await page.goto('/settings?tab=study');
+	await page.goto('/settings?tab=studymore');
 	wait = saved();
 	await page.getByTestId('starter-enabled').uncheck();
 	await wait;
@@ -75,7 +75,7 @@ test.describe('at phone width', () => {
 		await expectNoSidewaysScroll(page, 'Home with the start offer');
 
 		// Settings → Study offers the same set; adding it copies what the installed dictionaries have.
-		await page.goto('/settings?tab=study');
+		await page.goto('/settings?tab=studymore');
 		const add = page.getByTestId('starter-add');
 		await expect(add.getByTestId('starter-set-note')).toHaveText(note);
 		await expectNoSidewaysScroll(page, 'Settings, Study with the Starter words');

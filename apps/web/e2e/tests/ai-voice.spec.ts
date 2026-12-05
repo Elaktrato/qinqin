@@ -26,7 +26,7 @@ async function aiVoiceSetting(learner: Learner): Promise<unknown> {
 }
 
 async function openAudioSettings(page: Page): Promise<void> {
-	await page.goto('/settings?tab=workspaces');
+	await page.goto('/settings?tab=sound');
 	await expect(page.getByRole('heading', { name: 'AI voice' })).toBeVisible();
 }
 

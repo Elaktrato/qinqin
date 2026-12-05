@@ -109,13 +109,13 @@ test('Settings > Study > Conjugation switches a family on, and the drill offers 
 	const ws = learner.workspaces.ja;
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '書く', reviewedDaysAgo: 3 }]);
-	await page.goto('/settings?tab=study');
+	await page.goto('/settings?tab=studymore');
 	const passive = page.getByRole('checkbox', { name: 'Passive' });
 	await expect(passive).not.toBeChecked();
 	const saved = page.waitForResponse((r) => r.request().method() === 'PUT' && /\/api\/workspaces\/\d+$/.test(r.url()));
 	await passive.check();
 	await saved;
-	await expectNoSidewaysScroll(page, '/settings?tab=study with Conjugation');
+	await expectNoSidewaysScroll(page, '/settings?tab=studymore with Conjugation');
 	await page.goto('/practice');
 	// 書く: the five beginner families and the passive.
 	await expect(page.getByText('6 new')).toBeVisible();
