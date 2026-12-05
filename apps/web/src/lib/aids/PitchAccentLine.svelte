@@ -52,6 +52,7 @@
 		display: grid;
 		justify-items: inherit;
 		gap: var(--space-1);
+		margin-top: var(--space-1);
 	}
 	.accents {
 		display: flex;
@@ -74,7 +75,8 @@
 		color: var(--reading-accent);
 		font-family: var(--font-hanzi);
 		font-size: var(--font-size-l);
-		line-height: var(--line-tight);
+		/* A tight line box keeps the line close over the kana. */
+		line-height: 1;
 	}
 	/* The kana and its line are the reading colour (as the readings of a card); the line is currentColor. */
 	.mora {
