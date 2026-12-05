@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { SearchHit } from '$lib/api/types';
-import { dictionaryView, hitTags, queryShape, stripOrder } from './dictionaryView';
+import { builtWith, dictionaryView, hitTags, queryShape, stripOrder } from './dictionaryView';
 
 let next = 1;
 function hit(written: string, kind: 'word' | 'character', pinyin: string, extra: Partial<SearchHit> = {}): SearchHit {
@@ -9,7 +9,7 @@ function hit(written: string, kind: 'word' | 'character', pinyin: string, extra:
 		language: 'zh',
 		kind,
 		written,
-		readings: [{ type: 'pinyin', value: pinyin }],
+		readings: [{ type: 'pinyin', value: pinyin, plain: '', ord: 0 }],
 		attrs: {},
 		radicalId: null,
 		source: 'pinyin',
@@ -146,5 +146,30 @@ describe('hitTags', () => {
 
 	it('leaves out what is not known', () => {
 		expect(hitTags(hit('鼓', 'word', 'gǔ'), {})).toEqual([]);
+	});
+});
+
+describe('builtWith', () => {
+	it('the characters whose parts hold the part, in the universe order (the most common first), capped', () => {
+		const components = { 故: ['古', '攵'], 教: ['孝', '攵'], 数: ['米', '女', '攵'], 好: ['女', '子'], 攵: ['攵'] };
+		const universe = [
+			{ i: 1, c: '数', r: 'shù' },
+			{ i: 2, c: '故', r: 'gù' },
+			{ i: 3, c: '好', r: 'hǎo' },
+			{ i: 4, c: '教', r: 'jiāo' },
+			{ i: 5, c: '攵', r: 'pū' }
+		];
+		expect(builtWith('攵', components, universe, 10)).toEqual({
+			chars: [
+				{ id: 1, glyph: '数', reading: 'shù' },
+				{ id: 2, glyph: '故', reading: 'gù' },
+				{ id: 4, glyph: '教', reading: 'jiāo' }
+			],
+			total: 3
+		});
+		expect(builtWith('攵', components, universe, 2)).toMatchObject({ total: 3 });
+		expect(builtWith('攵', components, universe, 2).chars).toHaveLength(2);
+		expect(builtWith('子', components, universe, 10).chars.map((c) => c.glyph)).toEqual(['好']);
+		expect(builtWith('火', components, universe, 10)).toEqual({ chars: [], total: 0 });
 	});
 });

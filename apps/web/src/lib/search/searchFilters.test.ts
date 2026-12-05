@@ -12,7 +12,11 @@ import {
 	setKind,
 	setLevel,
 	setScheme,
-	schemesForLanguage
+	schemesForLanguage,
+	kindOfTab,
+	serverKind,
+	tabOf,
+	toneFromParams
 } from './searchFilters';
 
 describe('filtersFromParams', () => {
@@ -114,5 +118,27 @@ describe('reconcileFilters', () => {
 	it('returns the same object when nothing changes', () => {
 		const f = { kind: '', scheme: 'hsk', level: 'HSK 1' };
 		expect(reconcileFilters(f, zh)).toBe(f);
+	});
+});
+
+describe('the Dictionary tabs and the tone (#361)', () => {
+	it('kind=notes is the My notes tab; it is never sent to the server', () => {
+		expect(filtersFromParams(new URLSearchParams('kind=notes')).kind).toBe('notes');
+		expect(serverKind({ kind: 'notes', scheme: '', level: '' })).toBe('');
+		expect(serverKind({ kind: 'word', scheme: '', level: '' })).toBe('word');
+		expect(tabOf({ kind: '', scheme: '', level: '' })).toBe('all');
+		expect(tabOf({ kind: 'character', scheme: '', level: '' })).toBe('characters');
+		expect(kindOfTab('words')).toBe('word');
+		expect(kindOfTab('notes')).toBe('notes');
+		expect(kindOfTab('all')).toBe('');
+	});
+
+	it('tone: 1–5 or 0 (every tone) from the URL, written after the filters and before e', () => {
+		expect(toneFromParams(new URLSearchParams('tone=3'))).toBe(3);
+		expect(toneFromParams(new URLSearchParams('tone=0'))).toBe(0);
+		expect(toneFromParams(new URLSearchParams('tone=9'))).toBeNull();
+		expect(toneFromParams(new URLSearchParams(''))).toBeNull();
+		expect(searchHref('gu', { kind: '', scheme: '', level: '' }, 4, 3)).toBe('/search?q=gu&tone=3&e=4');
+		expect(searchHref('gu', { kind: '', scheme: '', level: '' }, null, null)).toBe('/search?q=gu');
 	});
 });

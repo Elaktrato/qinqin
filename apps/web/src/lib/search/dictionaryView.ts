@@ -157,3 +157,29 @@ export function hitTags(hit: SearchHit, extras: HitExtras): TagItem[] {
 	if (extras.note) tags.push({ kind: 'own', label: t('search.tags.note') });
 	return tags;
 }
+
+export interface BuiltWithChar {
+	id: number;
+	glyph: string;
+	reading?: string;
+}
+
+/**
+ * builtWith: the characters of the universe whose parts (the components packs, #71) hold `part`, in the universe's
+ * order, at most `cap`, with how many there are in all. The part itself is left out.
+ */
+export function builtWith(
+	part: string,
+	components: Readonly<Record<string, readonly string[]>>,
+	universe: readonly { i: number; c: string; r?: string }[],
+	cap: number
+): { chars: BuiltWithChar[]; total: number } {
+	const chars: BuiltWithChar[] = [];
+	let total = 0;
+	for (const row of universe) {
+		if (row.c === part || !(components[row.c] ?? []).includes(part)) continue;
+		total += 1;
+		if (chars.length < cap) chars.push(row.r ? { id: row.i, glyph: row.c, reading: row.r } : { id: row.i, glyph: row.c });
+	}
+	return { chars, total };
+}

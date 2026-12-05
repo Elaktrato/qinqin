@@ -27,6 +27,7 @@ const base: SharedNote = {
 	text: '',
 	language: 'en',
 	group: null,
+	allGroups: false,
 	anonymous: false,
 	author: null,
 	mine: false,

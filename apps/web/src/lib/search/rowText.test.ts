@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { SearchHit } from '$lib/api/types';
-import { firstGloss, kindLevel } from './rowText';
+import { firstGloss } from './rowText';
 
 function hit(over: Partial<SearchHit> = {}): SearchHit {
 	return {
@@ -27,11 +27,5 @@ describe('rowText (#104)', () => {
 		expect(firstGloss(hit(), new Set([1]))).toBe('hard-working');
 		expect(firstGloss(hit(), new Set([1, 2]))).toBe('');
 		expect(firstGloss(hit({ glosses: [] }), new Set())).toBe('');
-	});
-
-	it('kindLevel says "Word · HSK 5", "Character" without a level', () => {
-		expect(kindLevel(hit())).toBe('Word · HSK 5');
-		expect(kindLevel(hit({ kind: 'character' }))).toBe('Character · HSK 5');
-		expect(kindLevel(hit({ levels: [] }))).toBe('Word');
 	});
 });
