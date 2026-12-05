@@ -41,9 +41,9 @@
 			<Button
 				variant="primary"
 				wide
-				disabled={primary.disabled ?? false}
+				disabled={primary?.disabled ?? false}
 				bind:element={primaryElement}
-				onclick={() => primary.run()}>{primary.label}</Button
+				onclick={() => primary?.run()}>{primary?.label}</Button
 			>
 		</div>
 	{/if}

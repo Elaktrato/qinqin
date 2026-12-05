@@ -111,8 +111,9 @@ test.describe('on a phone', () => {
 		const { box, contentWidth, feedbackBottom, dockTop } = await layout(page);
 		expect(Math.abs(box.width - box.height)).toBeLessThanOrEqual(1);
 		// At 740 px the prompt (word, readings, gloss) leaves less height than width: the pad stops where the
-		// feedback line meets the dock, larger than the old 200 px (the 64 px top bar of #356 takes a few px).
-		expect(box.width).toBeGreaterThan(230);
+		// feedback line meets the dock, larger than the old 200 px (the 64 px top bar of #356 and the face's tag row
+		// and 52 px dock of #359 take their share; #359 Ruling).
+		expect(box.width).toBeGreaterThan(200);
 		expect(box.width).toBeLessThanOrEqual(contentWidth);
 		expect(feedbackBottom).toBeLessThanOrEqual(dockTop + 1);
 		expect(dockTop - feedbackBottom).toBeLessThan(4);

@@ -252,8 +252,16 @@
 {/if}
 
 <style>
+	/* The pad needs the height (#285): on a writing face the prompt drops the face's extra breathing room. */
+	:global(.fc:has(.pad-wrap)) > :global(.face-prompt.face-prompt) {
+		padding-block: 0;
+	}
 	.written {
 		letter-spacing: 0.05em;
+	}
+	/* The masked word is a placeholder, not the headword: it stays at the former size so the pad keeps the height. */
+	.fp-word.written.written {
+		font-size: calc(var(--font-size-xxl) * 1.625 * min(var(--study-scale, 1), 1.5));
 	}
 
 	.dots {

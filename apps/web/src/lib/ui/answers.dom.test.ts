@@ -57,7 +57,7 @@ describe('GradeSplit', () => {
 		expect(screen.getByRole('img').getAttribute('aria-label')).toBe('Again 2, Hard 0, Good 12 and Easy 3');
 		const parts = [...container.querySelectorAll('.part')] as HTMLElement[];
 		expect(parts.map((p) => p.classList[1])).toEqual(['again', 'good', 'easy']);
-		expect(parts.map((p) => p.style.flexGrow)).toEqual(['2', '12', '3']);
+		expect(parts.map((p) => Number(p.style.flexGrow))).toEqual([2, 12, 3]);
 		expect(container.querySelector('.key')!.textContent).toContain('Good 12');
 	});
 });
