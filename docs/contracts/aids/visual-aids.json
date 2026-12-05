@@ -9,7 +9,8 @@
   "toneContour",
   "anatomy",
   "grammarDiagrams",
-  "wordMaps"
+  "wordMaps",
+  "pitchAccent"
  ],
  "defaults": {
   "pictures": true,
@@ -17,7 +18,8 @@
   "toneContour": true,
   "anatomy": true,
   "grammarDiagrams": true,
-  "wordMaps": true
+  "wordMaps": true,
+  "pitchAccent": true
  },
  "parse": [
   {
@@ -29,7 +31,8 @@
     "toneContour": true,
     "anatomy": true,
     "grammarDiagrams": true,
-    "wordMaps": true
+    "wordMaps": true,
+    "pitchAccent": true
    }
   },
   {
@@ -45,7 +48,8 @@
     "toneContour": true,
     "anatomy": false,
     "grammarDiagrams": true,
-    "wordMaps": true
+    "wordMaps": true,
+    "pitchAccent": true
    }
   },
   {
@@ -61,7 +65,8 @@
     "toneContour": false,
     "anatomy": true,
     "grammarDiagrams": true,
-    "wordMaps": true
+    "wordMaps": true,
+    "pitchAccent": true
    }
   },
   {
@@ -78,7 +83,8 @@
     "toneContour": true,
     "anatomy": true,
     "grammarDiagrams": true,
-    "wordMaps": true
+    "wordMaps": true,
+    "pitchAccent": true
    }
   },
   {
@@ -94,7 +100,8 @@
     "toneContour": false,
     "anatomy": true,
     "grammarDiagrams": true,
-    "wordMaps": true
+    "wordMaps": true,
+    "pitchAccent": true
    }
   },
   {
@@ -106,7 +113,8 @@
      "toneContour": false,
      "anatomy": false,
      "grammarDiagrams": false,
-     "wordMaps": false
+     "wordMaps": false,
+     "pitchAccent": false
     }
    },
    "expect": {
@@ -115,7 +123,8 @@
     "toneContour": false,
     "anatomy": false,
     "grammarDiagrams": false,
-    "wordMaps": false
+    "wordMaps": false,
+    "pitchAccent": false
    }
   },
   {
@@ -134,14 +143,15 @@
     "toneContour": true,
     "anatomy": true,
     "grammarDiagrams": true,
-    "wordMaps": true
+    "wordMaps": true,
+    "pitchAccent": true
    }
   },
   {
    "name": "unknown members are ignored",
    "settings": {
     "visualAids": {
-     "pitchAccent": true,
+     "genderColors": true,
      "anatomy": false
     }
    },
@@ -151,7 +161,8 @@
     "toneContour": true,
     "anatomy": false,
     "grammarDiagrams": true,
-    "wordMaps": true
+    "wordMaps": true,
+    "pitchAccent": true
    }
   },
   {
@@ -167,7 +178,8 @@
     "toneContour": true,
     "anatomy": true,
     "grammarDiagrams": true,
-    "wordMaps": true
+    "wordMaps": true,
+    "pitchAccent": true
    }
   },
   {
@@ -183,7 +195,8 @@
     "toneContour": true,
     "anatomy": true,
     "grammarDiagrams": false,
-    "wordMaps": true
+    "wordMaps": true,
+    "pitchAccent": true
    }
   },
   {
@@ -199,7 +212,25 @@
     "toneContour": true,
     "anatomy": true,
     "grammarDiagrams": true,
-    "wordMaps": false
+    "wordMaps": false,
+    "pitchAccent": true
+   }
+  },
+  {
+   "name": "the pitch-accent lines off alone (#281)",
+   "settings": {
+    "visualAids": {
+     "pitchAccent": false
+    }
+   },
+   "expect": {
+    "pictures": true,
+    "toneColors": true,
+    "toneContour": true,
+    "anatomy": true,
+    "grammarDiagrams": true,
+    "wordMaps": true,
+    "pitchAccent": false
    }
   }
  ],
@@ -231,6 +262,16 @@
    "patch": {
     "visualAids": {
      "wordMaps": false
+    }
+   }
+  },
+  {
+   "name": "the pitch-accent switch is written alone (#281)",
+   "aid": "pitchAccent",
+   "on": false,
+   "patch": {
+    "visualAids": {
+     "pitchAccent": false
     }
    }
   }
