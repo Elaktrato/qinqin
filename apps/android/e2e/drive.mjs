@@ -655,7 +655,7 @@ async function shellSuite() {
 		for (let shown = 0; shown < 12; shown++) {
 			const state = await waitFor('a card or the end', async () => {
 				const t = await bodyText(cdp);
-				if (/Session complete/.test(t)) return 'done';
+				if (/Done for now/.test(t)) return 'done';
 				return (await cdp.eval('!![...document.querySelectorAll("button")].find((b) => b.textContent.trim().startsWith("Show answer"))')) ? 'card' : null;
 			}, { timeout: 30_000, interval: 300 });
 			if (state === 'done') break;

@@ -64,7 +64,7 @@ export async function run(ctx) {
 		const seen = [];
 		const next = async () => {
 			const s = await waitFor('a card or the end', async () => {
-				if (/Session complete/.test(await bodyText(ctx.cdp))) return 'done';
+				if (/Done for now/.test(await bodyText(ctx.cdp))) return 'done';
 				return (await hasButton(ctx.cdp, 'Show answer')) ? 'card' : null;
 			}, { timeout: 30_000, interval: 250 });
 			return s;
@@ -96,7 +96,7 @@ export async function run(ctx) {
 			await clickNamed(ctx.cdp, 'Show answer');
 			await click(ctx.cdp, find.named('Good'));
 		}
-		await waitText(ctx.cdp, /Session complete/);
+		await waitText(ctx.cdp, /Done for now/);
 		screenshot('core-04-session-done');
 		// The server: one review per card plus one replacement that names the review it voids (events/review-replace.json).
 		const reviews = await waitFor('the reviews on the server', async () => {

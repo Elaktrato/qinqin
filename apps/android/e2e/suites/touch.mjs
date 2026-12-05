@@ -57,7 +57,7 @@ export async function run(ctx) {
 		await clickNamed(ctx.cdp, 'Start · ');
 		let padFound = false;
 		for (let i = 0; i < 6 && !padFound; i++) {
-			const s = await waitFor('a card', async () => ((await ctx.cdp.eval('!!document.querySelector("canvas.ink")')) ? 'pad' : (await ctx.cdp.eval(`!!(${find.named('Show answer')})`)) ? 'card' : /Session complete/.test(await bodyText(ctx.cdp)) ? 'done' : null), { timeout: 30_000, interval: 300 });
+			const s = await waitFor('a card', async () => ((await ctx.cdp.eval('!!document.querySelector("canvas.ink")')) ? 'pad' : (await ctx.cdp.eval(`!!(${find.named('Show answer')})`)) ? 'card' : /Done for now/.test(await bodyText(ctx.cdp)) ? 'done' : null), { timeout: 30_000, interval: 300 });
 			if (s === 'pad') padFound = true;
 			else if (s === 'card') {
 				await clickNamed(ctx.cdp, 'Show answer');
@@ -119,7 +119,7 @@ export async function run(ctx) {
 		await clickNamed(ctx.cdp, 'Start · ');
 		let found = false;
 		for (let i = 0; i < 6 && !found; i++) {
-			const s = await waitFor('a card', async () => ((await ctx.cdp.eval('document.querySelectorAll("ol.syllables .pad").length')) > 0 ? 'tone' : (await ctx.cdp.eval(`!!(${find.named('Show answer')})`)) ? 'card' : /Session complete/.test(await bodyText(ctx.cdp)) ? 'done' : null), { timeout: 30_000, interval: 300 });
+			const s = await waitFor('a card', async () => ((await ctx.cdp.eval('document.querySelectorAll("ol.syllables .pad").length')) > 0 ? 'tone' : (await ctx.cdp.eval(`!!(${find.named('Show answer')})`)) ? 'card' : /Done for now/.test(await bodyText(ctx.cdp)) ? 'done' : null), { timeout: 30_000, interval: 300 });
 			if (s === 'tone') found = true;
 			else if (s === 'card') {
 				await clickNamed(ctx.cdp, 'Show answer');

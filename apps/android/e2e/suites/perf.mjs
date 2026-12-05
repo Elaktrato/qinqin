@@ -101,7 +101,7 @@ export async function run(ctx) {
 			flips.push(Math.round(ms));
 			await click(ctx.cdp, find.named('Good'));
 		}
-		await waitText(ctx.cdp, /Session complete/, { timeout: 20_000 });
+		await waitText(ctx.cdp, /Done for now/, { timeout: 20_000 });
 		perf.cardFlipMs = stats(flips);
 		perf.cardFlipSamples = flips;
 		return perf.cardFlipMs;
