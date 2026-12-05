@@ -45,6 +45,7 @@
 	import Field from '../Field.svelte';
 	import PasswordField from '../PasswordField.svelte';
 	import OtpField from '../OtpField.svelte';
+	import CheckRow from '../CheckRow.svelte';
 	import CheckTile from '../CheckTile.svelte';
 	import Flag from '#lib/components/Flag.svelte';
 	import Icon from '../Icon.svelte';
@@ -161,6 +162,7 @@
 	let password = $state('correct-horse-7!');
 	let otp = $state('481');
 	let learning = $state({ zh: true, ja: false });
+	let looked = $state([true, false]);
 	const marks: [string, Stage][] = [
 		['学', 'mastered'],
 		['习', 'mature'],
@@ -570,9 +572,15 @@
 		</div>
 	</section>
 
-	<section data-gallery="WordRow CharTile PartsTree MemoryLine MeterRow">
+	<section data-gallery="WordRow CheckRow CharTile PartsTree MemoryLine MeterRow">
 		<SectionHeading text="Dictionary: rows, the character strip, parts and stats" />
 		<div class="phone">
+			<CheckRow label="讨价还价" word lang="zh-Hans" text="to haggle" sub="Reader · ×3 · last 3 Dec" value="No card" tone="accent" bind:checked={looked[0]}>
+				{#snippet trail()}<IconButton label="Open 讨价还价" icon="entry" href="#entry" />{/snippet}
+			</CheckRow>
+			<CheckRow label="便宜" word lang="zh-Hans" text="cheap" sub="search · last 2 Dec" value="In study" bind:checked={looked[1]}>
+				{#snippet trail()}<IconButton label="Open 便宜" icon="entry" href="#entry" />{/snippet}
+			</CheckRow>
 			<WordRow word="故乡" lang="zh-Hans" href="#entry" reading="gùxiāng" gloss="hometown; native place" ring={{ value: 74, stage: 'mature' }}
 				tags={[{ kind: 'level', label: 'HSK 3' }, { kind: 'frequency', label: '#2,140' }, { kind: 'own', label: 'In 2 decks' }, { kind: 'own', label: 'Note' }]} />
 			<WordRow word="古巷" lang="zh-Hans" href="#entry" reading="gǔxiàng" gloss="old lane; ancient alley" ring={{ value: 0, stage: 'none' }} tags={[{ kind: 'frequency', label: '#31,870' }]} />

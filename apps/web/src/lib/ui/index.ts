@@ -8,6 +8,7 @@ export { default as Button } from './Button.svelte';
 export { default as CharTile } from './CharTile.svelte';
 export { default as ChatThread } from './ChatThread.svelte';
 export { default as CheckGrid } from './CheckGrid.svelte';
+export { default as CheckRow } from './CheckRow.svelte';
 export { default as CheckTile } from './CheckTile.svelte';
 export { default as ChoiceGrid } from './ChoiceGrid.svelte';
 export { default as ChoiceList } from './ChoiceList.svelte';
