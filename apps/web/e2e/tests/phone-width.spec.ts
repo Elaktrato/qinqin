@@ -143,7 +143,8 @@ test('the search in your own texts fits a 360 px phone: a long title, a long sni
 		source: 'typed'
 	});
 	await addBook(learner, 'ja', `${LONG}の本`, [`${long}学校${long}`]);
-	const path = `/search?q=${encodeURIComponent('学校')}`;
+	// Your own texts are the Dictionary's My notes tab (#361).
+	const path = `/search?q=${encodeURIComponent('学校')}&kind=notes`;
 	await check(page, path);
 	await expect(page.getByTestId('own-results').locator('mark').first()).toBeVisible();
 	await expectNoSidewaysScroll(page, `${path} own results`);
