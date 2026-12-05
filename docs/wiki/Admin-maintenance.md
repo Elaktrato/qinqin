@@ -25,7 +25,7 @@ Before an update or a restore, put the server into a **read-only** state so noth
   removing the variable and restarting. A value other than `on`/`off` (`1`/`0`, `true`/`false`) stops the start.
 
 The expected end is information only (the banner shows it, and refused requests carry it as `Retry-After`):
-**maintenance never ends by itself**. Every change is in the audit log (Settings → Admin → Security).
+**maintenance never ends by itself**. Every change is in the audit log (Settings → Server admin → Log).
 
 ## What keeps working
 
