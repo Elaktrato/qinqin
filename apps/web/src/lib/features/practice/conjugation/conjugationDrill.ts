@@ -12,6 +12,7 @@ import { loadConjugationWords } from './words';
 
 export const conjugationDrill: DrillDef = {
 	id: CONJUGATION_DRILL,
+	icon: 'repeat',
 	get title() {
 		return t('practice.conjugation.title');
 	},

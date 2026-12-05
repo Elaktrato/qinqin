@@ -17,12 +17,12 @@ test('the sample drill: a round, its answers on the server, the weakest round', 
 	}, learner.workspaces.ja);
 	await page.goto('/practice');
 	// Japanese lists the counter drills too (#179): the sample drill's own entry.
-	const sample = page.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 2, name: 'Sample drill' }) });
+	const sample = page.getByRole('link', { name: /^Sample drill/ });
 	await expect(sample).toBeVisible();
 	await expect(sample.getByText('5 new')).toBeVisible();
 	await expectNoSidewaysScroll(page, '/practice');
 
-	await sample.getByRole('link', { name: 'Practise', exact: true }).click();
+	await sample.click();
 	await expect(page).toHaveURL(/\/practice\/sample$/);
 	await expect(page.getByText('Question 1 of 5')).toBeVisible();
 	await expectNoSidewaysScroll(page, '/practice/sample');
@@ -46,14 +46,14 @@ test('the sample drill: a round, its answers on the server, the weakest round', 
 		})
 		.toEqual([1, 1, 3, 3, 3]);
 
-	await page.getByRole('link', { name: 'Back to the drills' }).click();
-	await expect(page.getByText('Your 5 weakest items, from every drill.')).toBeVisible();
+	await page.getByRole('link', { name: 'Back to the drills' }).last().click();
+	await expect(page.getByRole('link', { name: 'Practise my weakest · 5' })).toBeVisible();
 	// Practice is one of the Study place's tiles (#356).
 	await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Study' }).click();
 	await expect(page.getByRole('list', { name: 'Ways to study' }).getByRole('link', { name: 'Practice' })).toBeVisible();
 	await page.goBack();
 
-	await page.getByRole('link', { name: 'Practise weakest' }).click();
+	await page.getByRole('link', { name: 'Practise my weakest · 5' }).click();
 	await expect(page).toHaveURL(/\/practice\/weakest$/);
 	await expect(page.getByText('Question 1 of 5')).toBeVisible();
 	// The items answered "I did not" come first.

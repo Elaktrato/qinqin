@@ -3,39 +3,23 @@
 	import { getSchemes } from '#lib/api/schemes.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { flashcardsHref } from '../route';
-	import { Button, Section } from '#lib/ui/index.ts';
+	import { Row, SectionHeading, Skeleton } from '#lib/ui/index.ts';
+	import { formatPercent } from '#lib/i18n/format.ts';
 	import type { EntryBase } from '#lib/api/types.ts';
-	import { addDeckFromOverview } from './addDeckFromOverview';
-	import { loadLevelItems } from './systemDeckItems';
-	import { levelDecks, ownedLevelDeckId, type LevelDeck } from './systemDecks';
+		import { loadLevelItems } from './systemDeckItems';
+	import { levelDecks, type LevelDeck } from './systemDecks';
 	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
-	// Level decks of the installed level packs, grouped by scheme and
-	// collapsed. Nothing here is stored or editable: a level's items are
-	// loaded when its scheme is expanded, to show how many are already yours.
-	let {
-		language,
-		ownedEntryIds,
-		workspaceId = null,
-		deckIds = new Set<string>(),
-		onchanged = () => {}
-	}: {
-		language: string;
-		ownedEntryIds: ReadonlySet<number>;
-		workspaceId?: number | null;
-		deckIds?: ReadonlySet<string>;
-		onchanged?: () => void;
-	} = $props();
+	// Level decks of the installed level packs, a section per scheme (v0.11.0 LevelDecks board, #360): a row per
+	// level with its size and how many are already yours, opening the level (its Add and Study). Nothing here is
+	// stored or editable; the levels' items load with the list, to count what is yours.
+	let { language, ownedEntryIds }: { language: string; ownedEntryIds: ReadonlySet<number> } = $props();
 
 	let decks = $state.raw<LevelDeck[] | null>(null);
 	let loadError = $state('');
-	let expanded = $state<number[]>([]);
 	// Per level: its items, or a failure.
 	let items = $state.raw<Record<string, EntryBase[] | 'error' | undefined>>({});
-	let adding = $state<string | null>(null);
-	let notes = $state<Record<string, string>>({});
-	let errors = $state<Record<string, string>>({});
 
 	const groups = $derived.by(() => {
 		const out: { schemeId: number; name: string; packId: string; levels: LevelDeck[] }[] = [];
@@ -56,7 +40,9 @@
 		loadError = '';
 		getSchemes().then(
 			(schemes) => {
-				if (wanted === language) decks = levelDecks(schemes, wanted);
+				if (wanted !== language) return;
+				decks = levelDecks(schemes, wanted);
+				for (const deck of decks) loadLevel(deck);
 			},
 			(err) => {
 				loadError = errorText(err, t('flashcards.system.loadFailed'));
@@ -70,182 +56,64 @@
 
 	function loadLevel(deck: LevelDeck): void {
 		const key = keyOf(deck);
-		const current = items[key];
-		if (Array.isArray(current)) return;
+		if (Array.isArray(items[key])) return;
 		loadLevelItems(session.caches.levelItems, deck).then(
 			(list) => (items = { ...items, [key]: list }),
 			() => (items = { ...items, [key]: 'error' })
 		);
 	}
 
-	function toggle(group: { schemeId: number; levels: LevelDeck[] }): void {
-		if (expanded.includes(group.schemeId)) {
-			expanded = expanded.filter((id) => id !== group.schemeId);
-			return;
-		}
-		expanded = [...expanded, group.schemeId];
-		for (const deck of group.levels) loadLevel(deck);
+	function countOf(deck: LevelDeck, list: readonly EntryBase[]): string {
+		return deck.unit === 'character' ? t('flashcards.system.characters', { count: list.length }) : t('flashcards.system.words', { count: list.length });
 	}
 
-	function ownedOf(list: readonly EntryBase[]): number {
-		return list.filter((entry) => ownedEntryIds.has(entry.id)).length;
-	}
-
-	function targetOf(deck: LevelDeck): { id: string; name: string; source: { type: 'level'; packId: string; level: string } } {
+	function rowOf(deck: LevelDeck): { sub: string; value?: string; tone: 'good' | 'muted' } {
+		const loaded = items[keyOf(deck)];
+		if (loaded === 'error') return { sub: t('flashcards.system.couldNotLoad'), tone: 'muted' };
+		if (loaded === undefined) return { sub: t('common.loading'), tone: 'muted' };
+		const owned = loaded.filter((entry) => ownedEntryIds.has(entry.id)).length;
 		return {
-			id: ownedLevelDeckId(deck.packId, deck.level),
-			name: `${deck.schemeName} · ${deck.level}`,
-			source: { type: 'level', packId: deck.packId, level: deck.level }
+			sub: `${countOf(deck, loaded)} · ${t('flashcards.system.inYourDecks', { count: owned })}`,
+			value: loaded.length === 0 ? undefined : formatPercent(owned / loaded.length, { maximumFractionDigits: 0 }),
+			tone: loaded.length > 0 && owned === loaded.length ? 'good' : 'muted'
 		};
-	}
-
-	async function add(deck: LevelDeck, list: readonly EntryBase[]): Promise<void> {
-		if (workspaceId === null) return;
-		const key = keyOf(deck);
-		const target = targetOf(deck);
-		adding = key;
-		notes = { ...notes, [key]: '' };
-		errors = { ...errors, [key]: '' };
-		try {
-			const plan = await addDeckFromOverview(session.study, {
-				workspaceId,
-				items: list.map((entry) => ({
-					entryId: entry.id,
-					written: entry.written,
-					...(deck.unit === 'character' ? { entryKind: 'character' as const } : {})
-				})),
-				target
-			});
-			notes = {
-				...notes,
-				[key]:
-					plan.created + plan.joined === 0
-						? t('flashcards.system.nothingNew', { name: target.name })
-						: t('flashcards.system.added', {
-								items: t(
-									deck.unit === 'character'
-										? 'flashcards.system.characters'
-										: 'flashcards.system.words',
-									{ count: plan.created + plan.joined }
-								),
-								name: target.name
-							})
-			};
-			onchanged();
-		} catch (err) {
-			errors = { ...errors, [key]: errorText(err, t('flashcards.system.addFailed')) };
-		} finally {
-			adding = null;
-		}
 	}
 </script>
 
-<Section title={t('flashcards.system.title')}>
-	<p class="hint">{t('flashcards.system.listIntro')}</p>
-	{#if loadError}
-		<p role="alert">{loadError}</p>
-	{:else if decks === null}
-		<p role="status">{t('flashcards.system.loading')}</p>
-	{:else if groups.length === 0}
-		<p class="hint">{t('flashcards.system.none')}</p>
-	{:else}
-		<ul class="groups">
-			{#each groups as group (group.schemeId)}
-				<li>
-					<Button
-						variant="secondary"
-						class="toggle"
-						icon={expanded.includes(group.schemeId) ? 'expand-down' : 'forward'}
-						aria-expanded={expanded.includes(group.schemeId)}
-						onclick={() => toggle(group)}
-					>
-						{group.name}
-						<span class="count">{t('flashcards.system.levels', { count: group.levels.length })}</span>
-					</Button>
-					{#if expanded.includes(group.schemeId)}
-						<ul class="levels">
-							{#each group.levels as deck (deck.level)}
-								{@const loaded = items[keyOf(deck)]}
-								<li>
-									<a href={flashcardsHref({ view: 'system-level', packId: deck.packId, level: deck.level })}
-										>{deck.level}</a
-									>
-									<span class="owned">
-										{#if loaded === 'error'}
-											{t('flashcards.system.couldNotLoad')}
-										{:else if loaded === undefined}
-											{t('common.loading')}
-										{:else}
-											{t('flashcards.system.owned', { owned: ownedOf(loaded), total: loaded.length })}
-										{/if}
-									</span>
-									{#if Array.isArray(loaded)}
-										{@const target = targetOf(deck)}
-										{#if deckIds.has(target.id)}
-											<Button
-												href={flashcardsHref({ view: 'deck', deckId: target.id })}
-												variant="secondary"
-												aria-label={t('flashcards.system.openCopyNamed', { name: `${deck.schemeName} · ${deck.level}` })}
-												>{t('flashcards.system.openCopy')}</Button
-											>
-										{:else}
-											<Button
-												variant="secondary"
-												aria-label={t('flashcards.system.addNamed', { name: `${deck.schemeName} · ${deck.level}` })}
-												disabled={adding === keyOf(deck)}
-												onclick={() => void add(deck, loaded)}
-												>{adding === keyOf(deck)
-													? t('flashcards.system.addingShort')
-													: t('flashcards.system.addShort')}</Button
-											>
-										{/if}
-										{#if notes[keyOf(deck)]}
-											<span class="note" role="status">{notes[keyOf(deck)]}</span>
-										{/if}
-										{#if errors[keyOf(deck)]}
-											<span class="note error" role="alert">{errors[keyOf(deck)]}</span>
-										{/if}
-									{/if}
-								</li>
-							{/each}
-						</ul>
-					{/if}
-				</li>
-			{/each}
-		</ul>
-	{/if}
-</Section>
+{#if loadError}
+	<p class="hint" role="alert">{loadError}</p>
+{:else if decks === null}
+	<Skeleton count={4} />
+{:else if groups.length === 0}
+	<p class="hint">{t('flashcards.system.none')}</p>
+{:else}
+	{#each groups as group (group.schemeId)}
+		<section aria-labelledby="levels-{group.schemeId}">
+			<SectionHeading id="levels-{group.schemeId}" text={t('flashcards.system.levelsOf', { scheme: group.name })} />
+			<ul class="rows">
+				{#each group.levels as deck (deck.level)}
+					{@const row = rowOf(deck)}
+					<li>
+						<Row href={flashcardsHref({ view: 'system-level', packId: deck.packId, level: deck.level })} label={deck.level} sub={row.sub} value={row.value} tone={row.tone} />
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/each}
+{/if}
 
 <style>
-	.groups,
-	.levels {
+	section + section {
+		margin-top: var(--space-4);
+	}
+
+	.rows {
 		list-style: none;
-		margin: 0.25rem 0;
+		margin: 0;
 		padding: 0;
 	}
 
-	.levels {
-		padding-left: 1.5rem;
-	}
-
-
-	.count,
-	.owned,
-	.hint,
-	.note {
-		font-weight: 400;
+	.hint {
 		color: var(--readable-muted);
-	}
-
-	.note.error {
-		color: var(--readable-bad);
-	}
-
-	.levels li {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.25rem 1rem;
-		align-items: baseline;
-		min-height: 44px;
 	}
 </style>

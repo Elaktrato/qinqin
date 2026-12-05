@@ -1,12 +1,17 @@
 <script lang="ts">
-	// One translation exercise (#307): the prompt and where it comes from, the learner's answer, the AI's corrections
-	// (each with its follow-up questions, #298), the summary with a thread about the whole review, the model
-	// translations and the prompt's original with its credit. Model text is rendered as text only; the kind is a word
-	// and a shape, never colour alone.
+	// One translation exercise (#307; v0.11.0 CardTranslate board, #360): the tags (Translate, the source's level),
+	// the prompt and where it comes from, the learner's answer, FEEDBACK (the verdict with its shape, the AI's
+	// corrections each with its follow-up questions #298, the summary with a thread about the whole review), ALSO FINE
+	// (the model translations and the prompt's original with its credit), Translate another as the primary, Delete as
+	// text at the bottom. Model text is rendered as text only; the kind is a word and a shape, never colour alone. No
+	// grade row: the exercise's drill answer is recorded when it is stored (Ruling).
 	import { onDestroy, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { t } from '#lib/i18n/index.ts';
-	import { Button } from '#lib/ui/index.ts';
+	import { Button, SectionHeading, Tag } from '#lib/ui/index.ts';
+	import { levelLabel } from '#lib/features/journal/conversation/talk.ts';
+	import { LEVELS } from '#lib/features/journal/conversation/conversations.ts';
+	import type { Level } from '#lib/features/journal/conversation/types.ts';
 	import { newUlid } from '#lib/events/ulid.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
@@ -80,24 +85,22 @@
 	}
 </script>
 
-<section class="prompt-block" aria-labelledby="ex-prompt">
-	<h2 id="ex-prompt">{t('practice.translation.prompt')}</h2>
-	<p class="prompt" lang={exercise.prompt.language || undefined}>{exercise.prompt.text}</p>
-	<PromptSourceLine prompt={exercise.prompt} />
-</section>
+<ul class="tags" aria-label={t('practice.translation.tags')}>
+	<li><Tag tone="accent">{t('practice.translation.tag')}</Tag></li>
+	{#if (LEVELS as readonly string[]).includes(exercise.prompt.ai?.level ?? '')}<li><Tag>{levelLabel(exercise.prompt.ai!.level as Level)}</Tag></li>{/if}
+</ul>
+<h1 class="prompt" lang={exercise.prompt.language || undefined}>{exercise.prompt.text}</h1>
+<PromptSourceLine prompt={exercise.prompt} />
+<p class="answer" lang={studyLang}><span class="visually-hidden">{t('practice.translation.yourAnswer')}: </span>{exercise.answer}</p>
 
-<section aria-labelledby="ex-answer">
-	<h2 id="ex-answer">{t('practice.translation.yourAnswer')}</h2>
-	<p class="answer" lang={studyLang}>{exercise.answer}</p>
-	<p class="verdict" role="status">
+<section aria-labelledby="ex-feedback">
+	<SectionHeading id="ex-feedback" text={t('practice.translation.feedback')} />
+	<p class="verdict" class:clean={count === 0} role="status">
+		<span class="dot" data-shape={count === 0 ? 'ring' : 'filled'} aria-hidden="true"></span>
 		{count === 0 ? t('practice.translation.noMistakes') : t('practice.translation.mistakes', { count })}
 	</p>
-</section>
-
-{#if exercise.annotations.length > 0}
-	<section aria-labelledby="ex-corrections">
-		<h2 id="ex-corrections">{t('practice.translation.corrections')}</h2>
-		<ol class="corrections">
+	{#if exercise.annotations.length > 0}
+		<ol class="corrections" aria-label={t('practice.translation.corrections')}>
 			{#each exercise.annotations as a (a.id)}
 				{@const off = a.kind === 'mistake' && followups.isNotMistake(a.id)}
 				<li class="correction">
@@ -126,19 +129,6 @@
 				</li>
 			{/each}
 		</ol>
-	</section>
-{/if}
-
-<section aria-labelledby="ex-translations">
-	<h2 id="ex-translations">{t('practice.translation.translations')}</h2>
-	<ul class="translations">
-		{#each exercise.translations as tr, i (i)}
-			<li lang={studyLang}>{tr}</li>
-		{/each}
-	</ul>
-	{#if exercise.prompt.original}
-		<h3>{t('practice.translation.original')}</h3>
-		<p class="original" lang={studyLang}>{exercise.prompt.original}</p>
 	{/if}
 	{#if exercise.summary}<p class="summary" lang={explanationLang}>{exercise.summary}</p>{/if}
 	<p class="by">{answeredBy(exercise.model, names?.get(exercise.provider) ?? (exercise.provider || undefined))}</p>
@@ -156,56 +146,105 @@
 	/>
 </section>
 
+<section aria-labelledby="ex-translations">
+	<SectionHeading id="ex-translations" text={t('practice.translation.translations')} />
+	<ul class="translations">
+		{#each exercise.translations as tr, i (i)}
+			<li lang={studyLang}>{tr}</li>
+		{/each}
+	</ul>
+	{#if exercise.prompt.original}
+		<p class="original"><span class="muted">{t('practice.translation.original')}:</span> <span lang={studyLang}>{exercise.prompt.original}</span></p>
+	{/if}
+</section>
+
 <div class="actions">
-	<Button variant="primary" href={practiceHref({ view: 'translate' })}>{t('practice.translation.another')}</Button>
-	<Button variant="plain" onclick={remove} disabled={deleting}>{t('practice.translation.delete')}</Button>
+	<Button variant="primary" wide href={practiceHref({ view: 'translate' })}>{t('practice.translation.another')}</Button>
+	<Button variant="plain" tone="danger" onclick={remove} disabled={deleting}>{t('practice.translation.delete')}</Button>
 </div>
 {#if deleteError}<p role="alert">{deleteError}</p>{/if}
 
 <style>
-	h2 {
-		margin: var(--space-3) 0 var(--space-1);
-		font-size: var(--font-size-m);
-	}
-	h3 {
-		margin: var(--space-2) 0 0;
-		font-size: var(--font-size-s);
-	}
 	p,
 	li {
 		overflow-wrap: anywhere;
 	}
-	.prompt,
-	.answer {
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-1);
+		list-style: none;
 		margin: 0;
+		padding: 0;
+	}
+	.prompt {
+		margin: var(--space-3) 0 var(--space-1);
+		font-size: var(--font-size-l);
+		font-weight: var(--weight-bold);
+		line-height: 1.4;
+	}
+	.answer {
+		margin: var(--space-3) 0 0;
+		padding-bottom: var(--space-2);
+		border-bottom: 1px solid var(--line);
+		font-family: var(--font-hanzi);
 		font-size: var(--font-size-l);
 	}
-	.verdict,
+	section {
+		margin-top: var(--space-5);
+	}
+	.verdict {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		margin: var(--space-2) 0 0;
+		font-weight: var(--weight-heavy);
+	}
+	.verdict.clean {
+		color: var(--readable-grade-good);
+	}
 	.by,
-	.kind {
+	.kind,
+	.muted {
 		color: var(--readable-muted);
+	}
+	.by {
+		font-size: var(--font-size-label);
 	}
 	.corrections,
 	.translations {
-		margin: 0;
-		padding-inline-start: var(--space-4);
+		margin: var(--space-2) 0 0;
+		padding: 0;
+		list-style: none;
 	}
-	.correction + .correction {
-		margin-top: var(--space-3);
+	.correction {
+		padding-block: var(--space-2);
+		border-bottom: 1px solid var(--hair);
+	}
+	.translations li {
+		padding-block: var(--space-2);
+		border-bottom: 1px solid var(--hair);
+		font-family: var(--font-hanzi);
+		font-size: var(--font-size-m);
 	}
 	.kind,
 	.fix,
-	.why {
+	.why,
+	.summary {
 		margin: 0;
 	}
+	.summary {
+		margin-top: var(--space-2);
+	}
 	.fix b {
-		color: var(--readable-good);
+		color: var(--reading-accent);
 	}
 	/* The kind as a shape, as the journal's notes (CorrectionNote): filled, ring, dashed. */
 	.dot {
 		display: inline-block;
-		width: 0.45rem;
-		height: 0.45rem;
+		flex: none;
+		width: 0.5rem;
+		height: 0.5rem;
 		border-radius: 50%;
 		margin-inline-end: var(--space-1);
 	}
@@ -213,7 +252,7 @@
 		background: var(--grade-again);
 	}
 	.dot[data-shape='ring'] {
-		border: 1px solid var(--grade-easy);
+		border: 1px solid var(--grade-good);
 	}
 	.dot[data-shape='dashed'] {
 		border: 1px dashed var(--readable-muted);
@@ -228,9 +267,9 @@
 		}
 	}
 	.actions {
-		display: flex;
-		flex-wrap: wrap;
+		display: grid;
+		justify-items: center;
 		gap: var(--space-2);
-		margin-top: var(--space-4);
+		margin-top: var(--space-5);
 	}
 </style>

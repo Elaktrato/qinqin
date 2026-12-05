@@ -79,9 +79,9 @@ describe('the measure-word drill (Chinese)', () => {
 	it('is listed for Chinese with one item per studied noun that has a measure word', async () => {
 		open('zh', [1, 2, 3]);
 		show('');
-		expect(await screen.findByRole('heading', { level: 2, name: 'Measure words' })).toBeTruthy();
+		expect(await screen.findByRole('link', { name: /^Measure words/ })).toBeTruthy();
 		expect(screen.getByText('3 new')).toBeTruthy();
-		expect(screen.queryByRole('heading', { level: 2, name: 'Counters' })).toBeNull();
+		expect(screen.queryByRole('link', { name: /^Counters/ })).toBeNull();
 	});
 
 	it('typed: Enter while composing never checks; a right answer is Good and the field keeps its focus', async () => {
@@ -153,9 +153,9 @@ describe('the counter drills (Japanese)', () => {
 	it('lists Counters and Counter readings for Japanese', async () => {
 		open('ja', [11, 12]);
 		show('');
-		expect(await screen.findByRole('heading', { level: 2, name: 'Counters' })).toBeTruthy();
-		expect(screen.getByRole('heading', { level: 2, name: 'Counter readings' })).toBeTruthy();
-		expect(screen.queryByRole('heading', { level: 2, name: 'Measure words' })).toBeNull();
+		expect(await screen.findByRole('link', { name: /^Counters/ })).toBeTruthy();
+		expect(screen.getByRole('link', { name: /^Counter readings/ })).toBeTruthy();
+		expect(screen.queryByRole('link', { name: /^Measure words/ })).toBeNull();
 	});
 
 	it('counters: a counter typed in kana is right; what it counts is shown', async () => {

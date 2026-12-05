@@ -8,7 +8,7 @@
 	import { tick } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatNumber } from '#lib/i18n/format.ts';
-	import { Button, IconButton, ProgressLine, Tag } from '#lib/ui/index.ts';
+	import { Button, IconButton, PageHead, ProgressLine, ResultHead, Row, SectionHeading, StateNote, Tag } from '#lib/ui/index.ts';
 	import { PracticeRound, type RecordAnswer } from './round.svelte';
 	import type { DrillAnswerInput, DrillDef, RoundEntry } from './types';
 
@@ -59,29 +59,32 @@
 	}
 </script>
 
-{#if round.entries.length === 0 || round.done}<h1>{title}</h1>{/if}
 {#if round.entries.length === 0}
-	<p>{t('practice.round.empty')}</p>
-	<Button href={backHref}>{t('practice.round.back')}</Button>
+	<PageHead title={title} back={backHref} backLabel={t('practice.round.back')} />
+	<StateNote kind="empty" title={t('practice.round.emptyTitle')} text={t('practice.round.empty')} action={{ label: t('practice.round.back'), href: backHref }} />
 {:else if round.done}
 	{@const result = round.result}
-	<section class="result" aria-labelledby="practice-result">
-		<h2 id="practice-result">{t('practice.result.title')}</h2>
-		<p role="status">{t('practice.result.score', { right: String(result.right), total: String(result.total) })}</p>
+	<div class="result">
+		<div class="back"><IconButton href={backHref} icon="back" label={t('practice.round.back')} tooltip={false} /></div>
+		<ResultHead
+			title={t('practice.result.title')}
+			line={t('practice.result.line', { drill: title, right: formatNumber(result.right), total: formatNumber(result.total) })}
+			score={{ value: result.right, max: result.total, text: t('practice.result.score', { right: String(result.right), total: String(result.total) }) }}
+		/>
 		{#if result.missed.length > 0}
-			<h3>{t('practice.result.missed')}</h3>
+			<SectionHeading id="practice-result" text={t('practice.result.missed')} />
 			<ul class="missed">
 				{#each result.missed as entry (`${entry.drill}:${entry.item.key}`)}
-					<li>{labelOf(entry)}</li>
+					<li><Row label={labelOf(entry)} sub={drills.length > 1 ? drills.find((d) => d.id === entry.drill)?.title : undefined} /></li>
 				{/each}
 			</ul>
 		{/if}
 		{#if round.notSaved}<p class="error" role="alert">{t('practice.round.notSaved')}</p>{/if}
 		<div class="actions">
-			<Button variant="primary" onclick={onAgain}>{t('practice.result.again')}</Button>
-			<Button href={backHref}>{t('practice.round.back')}</Button>
+			<Button variant="primary" wide onclick={onAgain}>{t('practice.result.again')}</Button>
+			<Button variant="plain" href={backHref}>{t('practice.round.back')}</Button>
 		</div>
-	</section>
+	</div>
 {:else if current !== null && def !== undefined}
 	{@const Question = def.question}
 	<div class="drill">
@@ -158,13 +161,27 @@
 		padding: var(--space-3) 0 var(--space-5);
 		background: var(--panel);
 	}
-	.actions {
+	.result {
 		display: flex;
-		flex-wrap: wrap;
+		flex-direction: column;
+		min-height: calc(100dvh - 8rem);
+		max-width: 34rem;
+		margin: 0 auto;
+	}
+	.actions {
+		display: grid;
+		justify-items: center;
 		gap: var(--space-2);
-		margin-top: var(--space-3);
+		margin-top: auto;
+		padding-top: var(--space-4);
 	}
 	.missed {
-		overflow-wrap: anywhere;
+		list-style: none;
+		margin: 0;
+		padding: 0;
 	}
+	.error {
+		color: var(--readable-bad);
+	}
+
 </style>

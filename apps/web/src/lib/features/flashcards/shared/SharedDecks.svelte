@@ -1,7 +1,8 @@
 <script lang="ts">
-	// /flashcards/shared (#142): the decks others shared in this workspace's language and the learner's own
-	// (with their downloads and approval state), a search, and importing a deck file from another server. The server
-	// administrator's approval queue is in Server admin → Moderation (#367).
+	// /flashcards/shared (#142; v0.11.0 SharedDecks board, #360): a search, the order as underline tabs, the decks
+	// others shared in this workspace's language as rows, SHARED BY YOU (with imports and approval state), and
+	// importing a deck file from another server as a text action. The server administrator's approval queue is in
+	// Server admin → Moderation (#367).
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		listSharedDecks,
@@ -12,7 +13,7 @@
 	} from '#lib/api/sharedDecks.ts';
 	import { t, type MessageKey } from '#lib/i18n/index.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
-	import { Button, Field, Section, Select } from '#lib/ui/index.ts';
+	import { Button, PageHead, Row, SearchField, SectionHeading, Skeleton, StateNote, Tabs } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { flashcardsHref } from '../route';
 	import { LIMITS, parseDeckFile } from './deckFile';
@@ -31,7 +32,7 @@
 		rating: 'flashcards.shared.sort.rating',
 		imports: 'flashcards.shared.sort.imports'
 	};
-	const sortOptions = $derived(SORTS.map((s) => ({ value: s, label: t(SORT_LABELS[s]) })));
+	const sortTabs = $derived(SORTS.map((s) => ({ id: s, label: t(SORT_LABELS[s]) })));
 	let decks = $state.raw<SharedDeck[]>([]);
 	let phase = $state<'loading' | 'ready' | 'error'>('loading');
 	let error = $state('');
@@ -52,6 +53,27 @@
 
 	const mine = $derived(decks.filter((d) => d.mine));
 	const others = $derived(decks.filter((d) => !d.mine));
+
+	// A new order loads again.
+	function resort(next: string): void {
+		sort = next;
+		phase = 'loading';
+		void load();
+	}
+
+	function sub(d: SharedDeck): string {
+		return [
+			d.author,
+			t('flashcards.shared.wordCount', { count: d.wordCount }),
+			d.level || '',
+			d.rating && d.rating.count > 0 ? t('flashcards.shared.rating.short', { average: formatRating(d.rating.average), count: d.rating.count }) : '',
+			d.mine ? (d.group?.name ?? t('flashcards.publish.everyone')) : (d.group?.name ?? ''),
+			d.imports ? t('flashcards.shared.imports', { count: d.imports }) : '',
+			d.mine && d.downloads !== undefined ? t('flashcards.shared.downloads', { count: d.downloads }) : ''
+		]
+			.filter(Boolean)
+			.join(' · ');
+	}
 
 	function search(event: SubmitEvent): void {
 		event.preventDefault();
@@ -96,121 +118,91 @@
 	}
 </script>
 
-{#snippet deckItem(d: SharedDeck)}
+{#snippet deckRow(d: SharedDeck)}
 	<li>
-		<a href={flashcardsHref({ view: 'shared-deck', id: d.id ?? 0 })}>{d.name}</a>
-		<span class="muted">
-			{t('flashcards.shared.byline', { author: d.author, version: d.version })} · {t('flashcards.shared.wordCount', {
-				count: d.wordCount
-			})}{#if d.level} · {d.level}{/if} · {licenceLabel(d.licence)}{#if d.group} · {d.group.name}{/if}
-		</span>
-		{#if d.status === 'pending'}<span class="badge">{t('flashcards.shared.waitingShort')}</span>{/if}
-		{#if d.hidden}<span class="badge">{t('flashcards.shared.hiddenShort')}</span>{/if}
-		{#if d.rating && d.rating.count > 0}<span class="muted">{t('flashcards.shared.rating.short', { average: formatRating(d.rating.average), count: d.rating.count })}</span>{/if}
-		{#if d.imports}<span class="muted">{t('flashcards.shared.imports', { count: d.imports })}</span>{/if}
-		{#if d.downloads !== undefined && d.mine}<span class="muted">{t('flashcards.shared.downloads', { count: d.downloads })}</span>{/if}
+		<Row
+			href={flashcardsHref({ view: 'shared-deck', id: d.id ?? 0 })}
+			label={d.name}
+			sub={sub(d)}
+			value={d.status === 'pending' ? t('flashcards.shared.waitingShort') : d.hidden ? t('flashcards.shared.hiddenShort') : undefined}
+			tone={d.status === 'pending' ? 'accent' : 'muted'}
+		/>
 	</li>
 {/snippet}
 
-<p class="back"><a href={flashcardsHref({ view: 'list' })}>{t('flashcards.deck.back')}</a></p>
-<h1>{t('flashcards.title.shared')}</h1>
-<p class="muted">{t('flashcards.shared.intro', { language: language ? languageLabel(language) : '' })}</p>
+<PageHead title={t('flashcards.title.shared')} back={flashcardsHref({ view: 'list' })} />
 
 <form class="search" role="search" onsubmit={search}>
-	<Field label={t('flashcards.shared.search')} type="search" bind:value={query} />
-	<Button type="submit">{t('flashcards.shared.searchButton')}</Button>
+	<SearchField label={t('flashcards.shared.search')} placeholder={t('flashcards.shared.search')} bind:value={query} enterkeyhint="search" />
 </form>
-<div class="sort">
-	<Select
-		label={t('flashcards.shared.sort.label')}
-		options={sortOptions}
-		bind:value={sort}
-	/>
-</div>
+<Tabs label={t('flashcards.shared.sort.label')} tabs={sortTabs} selected={sort} onselect={resort} />
 
 {#if phase === 'loading'}
-	<p role="status">{t('flashcards.shared.loading')}</p>
+	<Skeleton count={4} />
 {:else if phase === 'error'}
-	<p role="alert">{error}</p>
-	<Button onclick={() => void load()}>{t('common.action.retry')}</Button>
+	<StateNote kind="error" text={error} action={{ label: t('common.action.retry'), onclick: () => void load() }} />
 {:else}
-	<Section title={t('flashcards.shared.othersTitle')} level={2}>
-		{#if others.length === 0}
-			<p>{t('flashcards.shared.none')}</p>
-		{:else}
-			<ul class="decks">
-				{#each others as d (d.id)}{@render deckItem(d)}{/each}
-			</ul>
-		{/if}
-	</Section>
-	<Section title={t('flashcards.shared.mineTitle')} level={2}>
+	{#if others.length === 0}
+		<p class="hint">{t('flashcards.shared.none')}</p>
+	{:else}
+		<ul class="rows" aria-label={t('flashcards.shared.othersTitle')}>
+			{#each others as d (d.id)}{@render deckRow(d)}{/each}
+		</ul>
+	{/if}
+	<section aria-labelledby="shared-mine">
+		<SectionHeading id="shared-mine" text={t('flashcards.shared.mineTitle')} />
 		{#if mine.length === 0}
-			<p>{t('flashcards.shared.noneMine')}</p>
+			<p class="hint">{t('flashcards.shared.noneMine')}</p>
 		{:else}
-			<ul class="decks">
-				{#each mine as d (d.id)}{@render deckItem(d)}{/each}
+			<ul class="rows">
+				{#each mine as d (d.id)}{@render deckRow(d)}{/each}
 			</ul>
 		{/if}
-	</Section>
+	</section>
 {/if}
 
-<Section title={t('flashcards.shared.fileTitle')} level={2}>
-	<p class="muted">{t('flashcards.shared.fileIntro')}</p>
-	<label class="file">
-		<span>{t('flashcards.shared.fileLabel')}</span>
-		<input type="file" accept=".json,application/json" disabled={fileBusy} onchange={(e) => void pickFile(e)} />
+<section class="file" aria-labelledby="shared-file">
+	<label class="file-action">
+		<span id="shared-file">{t('flashcards.shared.fileTitle')}</span>
+		<input class="visually-hidden" type="file" accept=".json,application/json" disabled={fileBusy} onchange={(e) => void pickFile(e)} />
 	</label>
+	<p class="hint">{t('flashcards.shared.fileIntro')}</p>
 	{#if fileBusy}<p role="status">{t('flashcards.shared.fileReading')}</p>{/if}
 	{#if fileError}<p class="error" role="alert">{fileError}</p>{/if}
 	{#if filePreview !== null}
 		<SharedDeckPreview preview={filePreview} source={{ kind: 'file' }} />
 	{/if}
-</Section>
+</section>
 
 <style>
-	.sort {
-		max-width: 20rem;
-		margin-block-end: var(--space-3);
-	}
-
 	.search {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		align-items: end;
-		margin-block: var(--space-3);
+		margin-bottom: var(--space-1);
 	}
-
-	.decks {
+	.rows {
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		display: grid;
-		gap: var(--space-3);
 	}
-
-	.decks li {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-2);
-		align-items: center;
-		overflow-wrap: anywhere;
+	section {
+		margin-top: var(--space-4);
 	}
-
-	.muted {
+	.hint {
+		margin: var(--space-2) 0 0;
 		color: var(--readable-muted);
+		font-size: var(--font-size-label);
 	}
-
-	.badge {
-		font-weight: var(--weight-strong);
+	.file-action {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--hit);
+		color: var(--reading-accent);
+		font-weight: var(--weight-bold);
+		cursor: pointer;
 	}
-
-	.file,
-
-	.file input {
-		max-width: 100%;
+	.file-action:focus-within {
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
 	}
-
 	.error {
 		color: var(--readable-bad);
 	}

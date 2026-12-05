@@ -93,10 +93,11 @@ afterEach(() => {
 describe('SharedDecks', () => {
 	it("lists others' decks and the learner's own (with imports), in the workspace language", async () => {
 		render(SharedDecks, { context: ctx.context });
-		const others = await screen.findByRole('link', { name: 'Animals' });
+		const others = await screen.findByRole('link', { name: /^Animals/ });
 		expect(others.getAttribute('href')).toBe('/flashcards/shared/7');
-		expect(screen.getByRole('link', { name: 'Mine' })).toBeTruthy();
-		expect(screen.getByText('3 imports')).toBeTruthy();
+		const mine = screen.getByRole('link', { name: /^Mine/ });
+		expect(screen.getByRole('region', { name: 'Shared by you' }).contains(mine)).toBe(true);
+		expect(mine.textContent).toContain('3 imports');
 		expect(listSharedDecks).toHaveBeenCalledWith({ q: '', language: 'zh', sort: 'newest' });
 		expect(screen.queryByText('Approval (server admin)')).toBeNull();
 	});
@@ -104,9 +105,9 @@ describe('SharedDecks', () => {
 	it('shows ratings and importers and reloads in the chosen order (#336)', async () => {
 		vi.mocked(listSharedDecks).mockResolvedValue([deck({ rating: { average: 4.5, count: 2 }, imports: 3 })]);
 		render(SharedDecks, { context: ctx.context });
-		await screen.findByText('4.5 ★ (2)');
-		expect(screen.getByText('Imported by 3 people')).toBeTruthy();
-		await fireEvent.change(screen.getByLabelText('Sort by'), { target: { value: 'rating' } });
+		const row = await screen.findByRole('link', { name: /4\.5 ★ \(2\)/ });
+		expect(row.textContent).toContain('Imported by 3 people');
+		await fireEvent.click(screen.getByRole('tab', { name: 'Best rated' }));
 		await waitFor(() => expect(listSharedDecks).toHaveBeenLastCalledWith({ q: '', language: 'zh', sort: 'rating' }));
 	});
 
@@ -115,7 +116,7 @@ describe('SharedDecks', () => {
 		try {
 			vi.mocked(listSharedDecks).mockResolvedValue([deck({ rating: { average: 4.5, count: 2 }, imports: 3 })]);
 			render(SharedDecks, { context: ctx.context });
-			await screen.findByText('4,5 ★ (2)');
+			await screen.findByRole('link', { name: /4,5 ★ \(2\)/ });
 		} finally {
 			resetCatalogue();
 		}
@@ -123,7 +124,7 @@ describe('SharedDecks', () => {
 
 	it('a file that is not a deck file is refused here, without asking the server', async () => {
 		render(SharedDecks, { context: ctx.context });
-		const input = (await screen.findByLabelText('Deck file')) as HTMLInputElement;
+		const input = (await screen.findByLabelText('Import a deck file', { selector: 'input' })) as HTMLInputElement;
 		const file = new File(['{"format":"other"}'], 'x.json', { type: 'application/json' });
 		await fireEvent.change(input, { target: { files: [file] } });
 		await screen.findByText('This is not a qinqin deck file, or it is damaged.');
@@ -133,7 +134,7 @@ describe('SharedDecks', () => {
 	it('a deck file is resolved by the server and previewed', async () => {
 		vi.mocked(resolveDeckFile).mockResolvedValue(preview({ id: undefined, status: 'file' }));
 		render(SharedDecks, { context: ctx.context });
-		const input = (await screen.findByLabelText('Deck file')) as HTMLInputElement;
+		const input = (await screen.findByLabelText('Import a deck file', { selector: 'input' })) as HTMLInputElement;
 		const body = {
 			format: 'qinqin-deck',
 			formatVersion: 1,
@@ -157,7 +158,7 @@ describe('SharedDecks', () => {
 		ctx = testContext({ user: { admin: true } });
 		ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'zh', name: 'zh' } as never });
 		render(SharedDecks, { context: ctx.context });
-		await screen.findByRole('link', { name: 'Animals' });
+		await screen.findByRole('link', { name: /^Animals/ });
 		expect(screen.queryByRole('list', { name: 'Waiting for approval' })).toBeNull();
 		expect(sharedDecksAdmin).not.toHaveBeenCalled();
 	});
@@ -166,10 +167,10 @@ describe('SharedDecks', () => {
 describe('SharedDeckPreview', () => {
 	it('shows the licence, the matched count and which words are not here', () => {
 		render(SharedDeckPreview, { props: { preview: preview(), source: { kind: 'server', id: 7 } }, context: ctx.context });
-		expect(screen.getByText(/Licence: CC BY 4.0/)).toBeTruthy();
-		expect(screen.getByText("1 of 2 words are in this server's dictionaries.")).toBeTruthy();
-		expect(screen.getByText('1 word is not here and will be skipped.')).toBeTruthy();
-		expect(screen.getByText('not on this server')).toBeTruthy();
+		expect(screen.getByText('Licence').closest('.row')?.textContent).toContain('CC BY 4.0');
+		expect(screen.getByText('Words on this server').closest('.row')?.textContent).toContain('1 of 2');
+		expect(screen.getByText('Not found here').closest('.row')?.textContent).toContain('1 · skipped');
+		expect(screen.getByText(/not on this server/)).toBeTruthy();
 		expect(screen.getByRole('button', { name: 'Report' })).toBeTruthy();
 	});
 

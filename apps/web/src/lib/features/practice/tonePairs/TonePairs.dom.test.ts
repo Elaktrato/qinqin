@@ -96,7 +96,7 @@ const field = () => screen.getByLabelText('Tones') as HTMLInputElement;
 describe('the tone-pair grid on the Practice list', () => {
 	it('shows the 20 pairs, the ones with words and none weak before an answer', async () => {
 		show('');
-		expect(await screen.findByRole('heading', { level: 2, name: 'Tone pairs' })).toBeTruthy();
+		expect(await screen.findByRole('link', { name: /^Tone pairs/ })).toBeTruthy();
 		expect(screen.getByText('4 new')).toBeTruthy();
 		const grid = screen.getByRole('region', { name: 'Your tone pairs' });
 		expect(grid.querySelectorAll('[data-pair]')).toHaveLength(20);
@@ -121,8 +121,8 @@ describe('the tone-pair grid on the Practice list', () => {
 		ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'ja', name: 'ja', settings: {} } as never });
 		show('');
 		// Japanese has the conjugation drill (#178), not this one.
-		expect(await screen.findByRole('heading', { level: 2, name: 'Conjugation' })).toBeTruthy();
-		expect(screen.queryByRole('heading', { level: 2, name: 'Tone pairs' })).toBeNull();
+		expect(await screen.findByRole('link', { name: /^Conjugation/ })).toBeTruthy();
+		expect(screen.queryByRole('link', { name: /^Tone pairs/ })).toBeNull();
 	});
 });
 

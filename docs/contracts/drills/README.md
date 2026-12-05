@@ -66,8 +66,9 @@ source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tone
 2. The activity words `activity.source.drill.<id in camel case>.label` / `.count`, as literal keys in
    `DRILL_WORDS` (web `lib/activity/sources.ts`; a test checks one pair per registered id).
 3. The web drill definition (`lib/features/practice/drills.ts`, `DrillDef`): title, description, the languages it
-   applies to, its candidate items and its question component, and optionally an `overview` shown under the drill on
-   the Practice list (its items, its own answers, the states; the tone-pair grid). The framework does the rest: the
+   applies to, its candidate items and its question component, its `icon` on the Practice list, and optionally an
+   `overview` shown under the drills on the Practice list (its items, its own answers, the states; the tone-pair grid)
+   and an `href` its row opens instead of its round (the translation page). The framework does the rest: the
    Practice list, the rounds (also the drill's own weakest round, `/practice/<id>/weakest`), the events, the
    schedule, the counting.
 

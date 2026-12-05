@@ -253,7 +253,6 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 	],
 	['flashcards.starter.knownSkipped', {}, '1 known word skipped', '2 known words skipped'],
 	['flashcards.system.characters', {}, '1 character', '2 characters'],
-	['flashcards.system.levels', {}, '(1 level)', '(2 levels)'],
 	[
 		'flashcards.system.serverNewer',
 		{},

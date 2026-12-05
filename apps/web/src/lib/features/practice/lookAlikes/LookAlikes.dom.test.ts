@@ -92,21 +92,21 @@ describe('the look-alike drill on the Practice list', () => {
 	it('lists the sets of the studied characters (Chinese)', async () => {
 		open('zh', ['未来']);
 		show('');
-		const heading = await screen.findByRole('heading', { level: 2, name: 'Look-alike characters' });
+		const heading = await screen.findByRole('link', { name: /^Look-alike characters/ });
 		expect(within(heading.closest('li')!).getByText('1 new')).toBeTruthy();
 	});
 
 	it('has nothing to practise in Chinese before a character is studied', async () => {
 		open('zh', []);
 		show('');
-		const heading = await screen.findByRole('heading', { level: 2, name: 'Look-alike characters' });
+		const heading = await screen.findByRole('link', { name: /^Look-alike characters/ });
 		expect(within(heading.closest('li')!).getByText('Nothing to practise in this drill yet.')).toBeTruthy();
 	});
 
 	it('always has the kana sets in Japanese', async () => {
 		open('ja', []);
 		show('');
-		const heading = await screen.findByRole('heading', { level: 2, name: 'Look-alike characters' });
+		const heading = await screen.findByRole('link', { name: /^Look-alike characters/ });
 		expect(within(heading.closest('li')!).queryByText('Nothing to practise in this drill yet.')).toBeNull();
 	});
 });

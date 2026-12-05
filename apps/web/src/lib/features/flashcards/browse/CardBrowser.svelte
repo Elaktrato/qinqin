@@ -458,6 +458,9 @@
 	const LEECHES_ID = 'builtin:leeches';
 	const selectedSaved = $derived(currentSaved?.id ?? (canonical === LEECHES_QUERY ? LEECHES_ID : ''));
 
+	// The saved filters to choose from in the filters (#360 CardFilters board): the built-in leeches first.
+	const savedChoices = $derived([{ id: LEECHES_ID, name: t('flashcards.browse.saved.leeches') }, ...saved.map((f) => ({ id: f.id, name: f.name }))]);
+
 	function applySaved(id: string): void {
 		if (id === LEECHES_ID) {
 			const next = parseQuery(LEECHES_QUERY);
@@ -545,33 +548,48 @@
 				{/if}
 			</div>
 
-			<div class="saved">
-				<Select
-					label={t('flashcards.browse.saved.label')}
-					value={selectedSaved}
-					onchange={(e) => applySaved((e.currentTarget as HTMLSelectElement).value)}
-					options={[
-						{ value: '', label: saved.length === 0 ? t('flashcards.browse.saved.none') : t('flashcards.browse.saved.choose') },
-						{ value: LEECHES_ID, label: t('flashcards.browse.saved.leeches') },
-						...saved.map((f) => ({ value: f.id, label: f.name }))
-					]}
-				/>
-				<Button onclick={() => openDialog('save')}>{t('flashcards.browse.saved.save')}</Button>
-				{#if currentSaved !== null}
-					<Button tone="danger" onclick={deleteSaved} aria-label={t('flashcards.browse.saved.deleteNamed', { name: currentSaved.name })}
-						>{t('flashcards.browse.saved.delete')}</Button
-					>
-				{/if}
-			</div>
-
 			{#if wide}
 				<details class="wide-filters" open>
 					<summary>{filterCount > 0 ? t('flashcards.browse.filtersCount', { count: filterCount }) : t('flashcards.browse.filters')}</summary>
-					<FilterPanel {query} decks={deckList} {kinds} {levels} {tags} {showReading} onchange={setQuery} />
+					<FilterPanel
+						{query}
+						decks={deckList}
+						{kinds}
+						{levels}
+						{tags}
+						{showReading}
+						onchange={setQuery}
+						saved={savedChoices}
+						{selectedSaved}
+						savedName={currentSaved?.name ?? null}
+						onapplysaved={applySaved}
+						onsave={() => openDialog('save')}
+						ondeletesaved={deleteSaved}
+						count={filtered.length}
+					/>
 				</details>
 			{:else}
-				<Sheet bind:open={filtersOpen} label={t('flashcards.browse.filters')}>
-					<FilterPanel {query} decks={deckList} {kinds} {levels} {tags} {showReading} onchange={setQuery} />
+				<Sheet bind:open={filtersOpen} label={t('flashcards.browse.filters')} title={t('flashcards.browse.filters')}>
+					<FilterPanel
+						{query}
+						decks={deckList}
+						{kinds}
+						{levels}
+						{tags}
+						{showReading}
+						onchange={setQuery}
+						saved={savedChoices}
+						{selectedSaved}
+						savedName={currentSaved?.name ?? null}
+						onapplysaved={applySaved}
+						onsave={() => {
+							filtersOpen = false;
+							openDialog('save');
+						}}
+						ondeletesaved={deleteSaved}
+						count={filtered.length}
+						onshow={() => (filtersOpen = false)}
+					/>
 				</Sheet>
 			{/if}
 
@@ -645,7 +663,7 @@
 		{/if}
 
 		{#if openRow !== null}
-			<Dialog bind:open={panelOpen} title={openRow.written} onclose={closeCard}>
+			<Sheet bind:open={panelOpen} label={openRow.written} onclose={closeCard}>
 				<CardPanel
 					row={openRow}
 					{history}
@@ -661,10 +679,7 @@
 					ontag={(tag) => void run({ type: 'tag', tag }, [openRow.card.id])}
 					onuntag={(tag) => void run({ type: 'untag', tag }, [openRow.card.id])}
 				/>
-				{#snippet actions()}
-					<Button onclick={closeCard}>{t('common.action.close')}</Button>
-				{/snippet}
-			</Dialog>
+			</Sheet>
 		{/if}
 
 		{#if exportOpen && data !== null}
@@ -767,7 +782,6 @@
 	}
 
 	.toolbar,
-	.saved,
 	.bar {
 		display: flex;
 		flex-wrap: wrap;
@@ -781,10 +795,6 @@
 		min-width: 0;
 	}
 
-	.saved :global(.field) {
-		flex: 1 1 12rem;
-		min-width: 0;
-	}
 
 	.bar {
 		align-items: center;

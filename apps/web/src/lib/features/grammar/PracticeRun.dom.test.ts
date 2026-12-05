@@ -67,7 +67,7 @@ afterEach(() => {
 describe('grammar practice in the lighter look (#106)', () => {
 	it('has no primary before the answer, then Next is the one primary, then Retry', async () => {
 		render(PracticeRun, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
-		await screen.findByRole('heading', { name: 'The は particle' });
+		await screen.findByRole('heading', { name: /^The は particle/ });
 		expect(primaryActions(document.body)).toHaveLength(0);
 		await fireEvent.click(screen.getByRole('button', { name: '学生' }));
 		const next = await screen.findByRole('button', { name: 'Finish' });
@@ -80,7 +80,7 @@ describe('grammar practice in the lighter look (#106)', () => {
 
 	it('records the finished run as an event with the progress before it, and shows the best score (#277)', async () => {
 		render(PracticeRun, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
-		await screen.findByRole('heading', { name: 'The は particle' });
+		await screen.findByRole('heading', { name: /^The は particle/ });
 		await fireEvent.click(screen.getByRole('button', { name: '学生' }));
 		await fireEvent.click(await screen.findByRole('button', { name: 'Finish' }));
 		await screen.findByText('Best so far: 1/1');

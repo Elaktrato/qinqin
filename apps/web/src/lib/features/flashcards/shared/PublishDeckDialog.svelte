@@ -1,6 +1,8 @@
 <script lang="ts">
 	// Share a deck (#142): publish it as a list of its words (no progress, no notes, no glosses) under a chosen
 	// licence, to the whole server or one of the learner's groups. Publishing the same deck again updates it.
+	// v0.11.0 DeckPublish board (#360): a bottom sheet — the fields as underlines, who can find it as a radio list,
+	// what stays private, one wide Share.
 	//
 	// API: <PublishDeckDialog bind:open workspaceId deckId deckName />
 	import { errorText } from '#lib/api/apiErrors.ts';
@@ -8,7 +10,7 @@
 	import { publishDeck, type SharedDeck } from '#lib/api/sharedDecks.ts';
 	import { useApp } from '#lib/context/context.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { Button, Dialog, Field, Select } from '#lib/ui/index.ts';
+	import { Button, Field, RadioList, Select, Sheet } from '#lib/ui/index.ts';
 	import { flashcardsHref } from '../route';
 	import { LICENCES, LIMITS } from './deckFile';
 	import { licenceLabel } from './sharedView';
@@ -53,8 +55,8 @@
 		...LICENCES.map((l) => ({ value: l, label: licenceLabel(l) }))
 	]);
 	const groupOptions = $derived([
-		{ value: '', label: t('flashcards.publish.everyone') },
-		...groups.map((g) => ({ value: String(g.id), label: g.name }))
+		{ value: '', label: t('flashcards.publish.everyone'), sub: t('flashcards.publish.everyoneSub') },
+		...groups.map((g) => ({ value: String(g.id), label: g.name, sub: t('flashcards.publish.groupSub') }))
 	]);
 	const ready = $derived(name.trim() !== '' && author.trim() !== '' && licence !== '');
 
@@ -82,7 +84,7 @@
 	}
 </script>
 
-<Dialog bind:open title={t('flashcards.publish.title')} dismissible={!busy}>
+<Sheet bind:open label={t('flashcards.publish.title')} title={t('flashcards.publish.titleNamed', { name: deckName })}>
 	{#if published !== null}
 		<p role="status">
 			{published.status === 'pending' ? t('flashcards.publish.doneWaiting') : t('flashcards.publish.done', { version: published.version })}
@@ -90,27 +92,21 @@
 		{#if published.id !== undefined}
 			<p><a href={flashcardsHref({ view: 'shared-deck', id: published.id })}>{t('flashcards.publish.view')}</a></p>
 		{/if}
+		<Button variant="primary" wide onclick={() => (open = false)}>{t('flashcards.publish.close')}</Button>
 	{:else}
-		<form id="publish-deck-form" class="form" onsubmit={(e) => void submit(e)}>
-			<p class="hint">{t('flashcards.publish.privacy')}</p>
+		<form class="form" onsubmit={(e) => void submit(e)}>
 			<Field label={t('flashcards.publish.name')} bind:value={name} maxlength={LIMITS.name} required />
-			<Field label={t('flashcards.publish.description')} multiline bind:value={description} maxlength={LIMITS.description} />
-			<Field label={t('flashcards.publish.level')} hint={t('flashcards.publish.levelHint')} bind:value={level} maxlength={LIMITS.level} />
-			<Select label={t('flashcards.publish.licence')} hint={t('flashcards.publish.licenceHint')} options={licenceOptions} bind:value={licence} required />
+			<Field label={t('flashcards.publish.description')} bind:value={description} maxlength={LIMITS.description} />
+			<Field label={t('flashcards.publish.level')} placeholder={t('flashcards.publish.levelHint')} bind:value={level} maxlength={LIMITS.level} />
 			<Field label={t('flashcards.publish.author')} bind:value={author} maxlength={LIMITS.author} required />
-			<Select label={t('flashcards.publish.audience')} options={groupOptions} bind:value={group} />
+			<Select label={t('flashcards.publish.licence')} hint={t('flashcards.publish.licenceHint')} options={licenceOptions} bind:value={licence} required />
+			<RadioList label={t('flashcards.publish.audience')} bind:value={group} options={groupOptions} />
+			<p class="hint">{t('flashcards.publish.privacy')}</p>
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
+			<Button variant="primary" wide type="submit" disabled={!ready || busy} {busy}>{t('flashcards.publish.submit')}</Button>
 		</form>
 	{/if}
-	{#snippet actions()}
-		{#if published !== null}
-			<Button variant="primary" onclick={() => (open = false)}>{t('flashcards.publish.close')}</Button>
-		{:else}
-			<Button disabled={busy} onclick={() => (open = false)}>{t('common.action.cancel')}</Button>
-			<Button variant="primary" type="submit" form="publish-deck-form" disabled={!ready || busy} {busy}>{t('flashcards.publish.submit')}</Button>
-		{/if}
-	{/snippet}
-</Dialog>
+</Sheet>
 
 <style>
 	.form {
@@ -119,7 +115,9 @@
 	}
 
 	.hint {
+		margin: 0;
 		color: var(--readable-muted);
+		font-size: var(--font-size-label);
 	}
 
 	.error {

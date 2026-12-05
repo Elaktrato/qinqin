@@ -1,9 +1,10 @@
 <script lang="ts">
-	// How a Hangul syllable block is built: first consonant + vowel (+ final consonant, the batchim).
+	// How a Hangul syllable block is built: first consonant + vowel (+ final consonant, the batchim). Its own page
+	// (/scripts/hangul/build; v0.11.0 HangulBuild board, #360): the three parts in slots, the block they make in the
+	// accent with its romanisation and voice, then the jamo to choose from as grids of keys.
 	import { t } from '#lib/i18n/index.ts';
 	import PlayButton from '#lib/components/PlayButton.svelte';
-	import Section from '#lib/ui/Section.svelte';
-	import Select from '#lib/ui/Select.svelte';
+	import { KeyGrid, SectionHeading } from '#lib/ui/index.ts';
 	import { composeSyllable, FINALS, INITIALS, MEDIALS, romanSyllable } from './hangul';
 	import type { ScriptSystem } from './types';
 
@@ -14,47 +15,102 @@
 	let final = $state('');
 
 	const jamo = (list: readonly string[]) => list.map((j) => ({ value: j, label: j }));
-	const finals = $derived([{ value: '', label: t('scripts.build.finalNone') }, ...jamo(FINALS)]);
+	const finals = $derived([{ value: '', label: '∅', name: t('scripts.build.finalNone') }, ...jamo(FINALS)]);
 	const block = $derived(composeSyllable(initial, medial, final === '' ? null : final));
 	const roman = $derived(romanSyllable(block) ?? '');
 </script>
 
-<Section title={t('scripts.build.title')}>
-	<p class="intro">{t('scripts.build.intro')}</p>
-	<div class="pickers" lang={system.language}>
-		<Select label={t('scripts.build.initial')} options={jamo(INITIALS)} bind:value={initial} />
-		<Select label={t('scripts.build.vowel')} options={jamo(MEDIALS)} bind:value={medial} />
-		<Select label={t('scripts.build.final')} options={finals} bind:value={final} />
-	</div>
-	<p class="result">
-		<span class="block" lang={system.language}>{block}</span>
-		<span>{t('scripts.build.result', { roman })}</span>
-		<PlayButton clips={[]} speakText={block} lang={system.language} {deviceVoice} label={block} />
-	</p>
-</Section>
+<p class="intro">{t('scripts.build.intro')}</p>
+
+<div class="result" aria-live="polite">
+	<ol class="slots" aria-label={t('scripts.build.parts')} lang={system.language}>
+		<li><span class="visually-hidden">{t('scripts.build.initial')}: </span>{initial}</li>
+		<li><span class="visually-hidden">{t('scripts.build.vowel')}: </span>{medial}</li>
+		<li class:empty={final === ''}>
+			<span class="visually-hidden">{t('scripts.build.final')}: </span>{final === '' ? '' : final}{#if final === ''}<span class="visually-hidden"
+					>{t('scripts.build.finalNone')}</span
+				>{/if}
+		</li>
+	</ol>
+	<span class="equals" aria-hidden="true">=</span>
+	<span class="block" lang={system.language}>{block}</span>
+</div>
+<p class="roman">
+	<span>{t('scripts.build.result', { roman })}</span>
+	<PlayButton clips={[]} speakText={block} lang={system.language} {deviceVoice} label={block} />
+</p>
+
+<SectionHeading text={t('scripts.build.initial')} />
+<KeyGrid label={t('scripts.build.initial')} bind:value={initial} options={jamo(INITIALS)} lang={system.language} />
+<SectionHeading text={t('scripts.build.vowel')} />
+<KeyGrid label={t('scripts.build.vowel')} bind:value={medial} options={jamo(MEDIALS)} lang={system.language} />
+<SectionHeading text={t('scripts.build.final')} />
+<KeyGrid label={t('scripts.build.final')} bind:value={final} options={finals} lang={system.language} />
 
 <style>
 	.intro {
-		margin: 0 0 var(--space-3);
+		margin: 0;
 		color: var(--readable-muted);
-		font-size: var(--font-size-s);
-	}
-
-	.pickers {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-		gap: var(--space-3);
-		max-width: 32rem;
 	}
 
 	.result {
 		display: flex;
 		align-items: center;
+		justify-content: center;
 		gap: var(--space-3);
-		margin: var(--space-3) 0 0;
+		margin-top: var(--space-4);
+	}
+
+	.slots {
+		display: flex;
+		gap: var(--space-2);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.slots li {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 3.5rem;
+		height: 3.5rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		font-size: var(--font-size-xl);
+	}
+
+	.slots li.empty {
+		border-style: dashed;
+	}
+
+	.equals {
+		color: var(--readable-muted);
+		font-size: var(--font-size-l);
 	}
 
 	.block {
-		font-size: var(--font-size-xxl);
+		color: var(--reading-accent);
+		font-size: calc(2 * var(--font-size-xl));
+		font-weight: var(--weight-strong);
+		line-height: 1;
+	}
+
+	.roman {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-2);
+		margin: var(--space-1) 0 var(--space-3);
+		font-weight: var(--weight-bold);
+	}
+
+	.visually-hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 </style>

@@ -125,19 +125,20 @@ async function open(): Promise<void> {
 describe('SystemDeckDetail', () => {
 	it('has one primary Add to my decks; the target deck is a Select', async () => {
 		render(SystemDeckDetail, { props: { route: { view: 'system-level', packId: 'hsk-words', level: 'HSK 1' } }, context: ctx.context });
-		await screen.findByRole('heading', { level: 1 });
+		await screen.findByRole('button', { name: /^Add (the \d+ )?to my decks$/ });
 		expect(primaryActions(document.body)).toHaveLength(1);
-		expect(screen.getByRole('button', { name: 'Add to my decks' }).className).toContain('primary');
+		expect(screen.getByRole('button', { name: /^Add (the \d+ )?to my decks$/ }).className).toContain('primary');
 		expect(screen.getByLabelText('Add to').closest('.field')).toBeTruthy();
 	});
 
-	it('lists the items with the learner state, or Not studied', async () => {
+	it('lists the items not in the decks yet, then the rest with the learner state (#360 LevelDeck)', async () => {
 		await open();
 		await screen.findByText('词1');
 		const row1 = screen.getByText('词1').closest('li') as HTMLElement;
 		expect(row1.textContent).toContain('Learning');
-		expect((screen.getByText('词2').closest('li') as HTMLElement).textContent).toContain('Not studied');
-		expect(screen.getByText('1 of 3 in your decks')).toBeTruthy();
+		expect(screen.getByRole('region', { name: 'In your decks' }).contains(row1)).toBe(true);
+		expect(screen.getByRole('region', { name: 'Not in your decks yet' }).contains(screen.getByText('词2'))).toBe(true);
+		expect(screen.getByText('3 words · 1 in your decks · 2 not yet')).toBeTruthy();
 	});
 
 	it('Study starts a level session of this level', async () => {
@@ -155,7 +156,7 @@ describe('SystemDeckDetail', () => {
 
 	it('adds the level into a new owned deck with the deterministic id, then says nothing new on the second add', async () => {
 		await open();
-		await fireEvent.click(await screen.findByRole('button', { name: 'Add to my decks' }));
+		await fireEvent.click(await screen.findByRole('button', { name: /^Add (the \d+ )?to my decks$/ }));
 		await screen.findByText('Added 3 words to HSK words · HSK 1');
 		const rows = keyed(vi.mocked(pushStudy).mock.calls[0][2]);
 		expect(rows.map((r) => r.key)).toEqual([
@@ -171,7 +172,7 @@ describe('SystemDeckDetail', () => {
 		// The word that was elsewhere joined; the new ones were created.
 		expect(cards.find((c) => c.id === 'c-vocab-1')?.deckIds).toEqual(['general', DECK_ID]);
 
-		await fireEvent.click(screen.getByRole('button', { name: 'Add to my decks' }));
+		await fireEvent.click(screen.getByRole('button', { name: /^Add (the \d+ )?to my decks$/ }));
 		await screen.findByText('Nothing new to add to HSK words · HSK 1');
 		expect(pushStudy).toHaveBeenCalledTimes(1);
 	});
@@ -179,7 +180,7 @@ describe('SystemDeckDetail', () => {
 	it('adds into a chosen existing deck without writing a deck row', async () => {
 		await open();
 		await fireEvent.change(await screen.findByLabelText('Add to'), { target: { value: 'd1' } });
-		await fireEvent.click(screen.getByRole('button', { name: 'Add to my decks' }));
+		await fireEvent.click(screen.getByRole('button', { name: /^Add (the \d+ )?to my decks$/ }));
 		await screen.findByText('Added 3 words to Verbs');
 		const keys = keyed(vi.mocked(pushStudy).mock.calls[0][2]).map((r) => r.key);
 		expect(keys.some((k) => k.startsWith('deck:'))).toBe(false);
@@ -189,7 +190,7 @@ describe('SystemDeckDetail', () => {
 	it('a failure says how much landed and the retry adds only the rest', async () => {
 		failAfter = 2; // the deck row and the first card
 		await open();
-		await fireEvent.click(await screen.findByRole('button', { name: 'Add to my decks' }));
+		await fireEvent.click(await screen.findByRole('button', { name: /^Add (the \d+ )?to my decks$/ }));
 		const alert = await screen.findByRole('alert');
 		expect(alert.textContent).toContain('Added 1; try again to add the rest');
 		await fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
@@ -202,7 +203,7 @@ describe('SystemDeckDetail', () => {
 		const partly = new PartialPushError('2 rows were not written because the server holds newer data for them. Try again.', 1, 2);
 		vi.mocked(pushStudy).mockRejectedValueOnce(partly);
 		await open();
-		await fireEvent.click(await screen.findByRole('button', { name: 'Add to my decks' }));
+		await fireEvent.click(await screen.findByRole('button', { name: /^Add (the \d+ )?to my decks$/ }));
 		const alert = await screen.findByRole('alert');
 		expect(alert.textContent).toContain('2 rows were not written');
 		await fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
@@ -214,7 +215,7 @@ describe('SystemDeckDetail', () => {
 		const partly = new PartialPushError('2 rows were not written because the server holds newer data for them. Try again.', 1, 2);
 		vi.mocked(pushStudy).mockRejectedValue(partly);
 		await open();
-		await fireEvent.click(await screen.findByRole('button', { name: 'Add to my decks' }));
+		await fireEvent.click(await screen.findByRole('button', { name: /^Add (the \d+ )?to my decks$/ }));
 		await fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
 		await waitFor(() => expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull());
 		expect(screen.getByRole('alert').textContent).toContain('keeps newer data');
@@ -223,7 +224,7 @@ describe('SystemDeckDetail', () => {
 	it('hands the known server times of the rows to the writer', async () => {
 		knownAt.set('cards:c-vocab-1', '2026-03-10T12:00:09.000Z');
 		await open();
-		await fireEvent.click(await screen.findByRole('button', { name: 'Add to my decks' }));
+		await fireEvent.click(await screen.findByRole('button', { name: /^Add (the \d+ )?to my decks$/ }));
 		await screen.findByText('Added 3 words to HSK words · HSK 1');
 		const rows = keyed(vi.mocked(pushStudy).mock.calls[0][2]);
 		expect(rows.find((r) => r.key === 'card:c-vocab-1')?.knownAt).toBe('2026-03-10T12:00:09.000Z');
@@ -234,7 +235,7 @@ describe('SystemDeckDetail', () => {
 		await open();
 		await fireEvent.change(await screen.findByLabelText('Add to'), { target: { value: 'd1' } });
 		decks = []; // removed meanwhile
-		await fireEvent.click(screen.getByRole('button', { name: 'Add to my decks' }));
+		await fireEvent.click(screen.getByRole('button', { name: /^Add (the \d+ )?to my decks$/ }));
 		expect((await screen.findByRole('alert')).textContent).toContain('That deck was removed — pick another');
 		expect(pushStudy).not.toHaveBeenCalled();
 		expect((screen.getByLabelText('Add to') as HTMLSelectElement).value).toBe('new');
@@ -245,7 +246,7 @@ describe('SystemDeckDetail', () => {
 		await open();
 		const option = await screen.findByRole('option', { name: 'Existing copy: My HSK 1' });
 		expect(option).toBeTruthy();
-		await fireEvent.click(screen.getByRole('button', { name: 'Add to my decks' }));
+		await fireEvent.click(screen.getByRole('button', { name: /^Add (the \d+ )?to my decks$/ }));
 		await screen.findByText('Added 3 words to My HSK 1');
 		const keys = keyed(vi.mocked(pushStudy).mock.calls[0][2]).map((r) => r.key);
 		expect(keys.some((k) => k.startsWith('deck:'))).toBe(false);
@@ -260,7 +261,7 @@ describe('SystemDeckDetail', () => {
 			apply(keyed(rows));
 		});
 		await open();
-		await fireEvent.click(await screen.findByRole('button', { name: 'Add to my decks' }));
+		await fireEvent.click(await screen.findByRole('button', { name: /^Add (the \d+ )?to my decks$/ }));
 		expect((await screen.findByRole('status', { name: 'Adding' })).textContent).toBe('Adding 1 of 3…');
 		release();
 		await screen.findByText('Added 3 words to HSK words · HSK 1');

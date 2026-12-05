@@ -67,6 +67,6 @@ test('an importer rates and comments on a shared deck; its author replies', asyn
 	await expect(page.getByText('Thank you')).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the author view of a shared deck');
 	await page.goto('/flashcards/shared');
-	await page.getByLabel(msg('flashcards.shared.sort.label')).selectOption('rating');
-	await expect(page.getByRole('link', { name: `Water ${tag}` })).toBeVisible();
+	await page.getByRole('tab', { name: msg('flashcards.shared.sort.rating') }).click();
+	await expect(page.getByRole('link', { name: new RegExp(`^Water ${tag}`) })).toBeVisible();
 });

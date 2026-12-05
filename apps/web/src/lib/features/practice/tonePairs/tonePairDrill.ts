@@ -12,6 +12,7 @@ import { loadPairItems, TONE_PAIRS_DRILL, type PairItemData } from './words';
 
 export const tonePairDrill: DrillDef = {
 	id: TONE_PAIRS_DRILL,
+	icon: 'sound',
 	get title() {
 		return t('practice.tonePairs.title');
 	},

@@ -2,6 +2,7 @@
 	// The translation pages of the Practice area (#307): the exercise page and one past exercise. Loads what both
 	// need: whether the learner's AI can be used (and why not), the journal's explanation language, and the exercise.
 	import { t } from '#lib/i18n/index.ts';
+	import { IconButton, Skeleton, StateNote } from '#lib/ui/index.ts';
 	import { getAiStatus } from '#lib/api/ai.ts';
 	import { aiBanner as bannerOf } from '#lib/settings/aiSettingsView.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
@@ -59,24 +60,23 @@
 {#if exerciseId === null}
 	<TranslatePage workspaceId={workspace.id} studyLang={lang} {aiAvailable} {aiBanner} />
 {:else}
-	<h1>{t('practice.translation.exerciseTitle')}</h1>
+	<div class="back"><IconButton icon="back" label={t('practice.translation.pageTitle')} href={practiceHref({ view: 'translate' })} tooltip={false} /></div>
 	{#if status === 'loading'}
-		<p role="status">{t('common.loading')}</p>
+		<h1 class="visually-hidden">{t('practice.translation.exerciseTitle')}</h1>
+		<Skeleton shape="text" count={4} />
 	{:else if status === 'gone'}
-		<p>{t('practice.translation.gone')}</p>
-		<p><a href={practiceHref({ view: 'translate' })}>{t('practice.translation.pageTitle')}</a></p>
+		<StateNote kind="not-found" level={1} text={t('practice.translation.gone')} action={{ label: t('practice.translation.pageTitle'), href: practiceHref({ view: 'translate' }) }} />
 	{:else if status === 'error' || exercise === null}
-		<p role="alert">{t('practice.translation.loadFailed')}</p>
+		<StateNote kind="error" level={1} text={t('practice.translation.loadFailed')} />
 	{:else}
 		{#key exercise.id}
 			<ExerciseView workspaceId={workspace.id} {exercise} studyLang={lang} {explanationLang} {aiAvailable} {aiBanner} />
 		{/key}
 	{/if}
 {/if}
-<p class="back"><a href={practiceHref({ view: 'list' })}>{t('practice.translation.backToPractice')}</a></p>
 
 <style>
 	.back {
-		margin-top: var(--space-4);
+		margin-inline-start: calc(-1 * var(--space-2));
 	}
 </style>

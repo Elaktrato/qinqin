@@ -10,7 +10,8 @@
 	import { loadProgress, progressKey, recordRun } from './progress';
 	import { isLearned } from '#lib/studycore/grammarReview.ts';
 	import { grammarHref } from './route';
-	import { Button } from '#lib/ui/index.ts';
+	import { Button, PageHead, ProgressLine, ResultHead, Skeleton, StateNote } from '#lib/ui/index.ts';
+	import { pointGlyph } from './browse';
 	import type { Progress } from './types';
 	import { useSession } from '#lib/context/context.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
@@ -126,30 +127,43 @@
 		saveError = '';
 	}
 
+	// The best run before this one, for the line under the progress (GrammarPractice board, #360).
+	let bestBefore = $state<Progress | null>(null);
+	$effect(() => {
+		const ws = session.workspaces.current;
+		if (ws === null) return;
+		void loadProgress(session, ws.id).then(
+			(map) => (bestBefore = map.get(progressKey(pack, lessonId)) ?? null),
+			() => (bestBefore = null)
+		);
+	});
+	const best = $derived(saved ?? bestBefore);
+	const headTitle = $derived(data === null ? t('grammar.title') : t('grammar.practice.title', { point: pointGlyph(data.lesson.title, data.lesson.summary).glyph ?? data.lesson.title }));
+	const lessonHref = $derived(grammarHref({ view: 'lesson', pack, lesson: lessonId }));
+
 	const parts = $derived(
 		current && current.kind === 'cloze' ? clozeParts(current.example.text, current.example.focus) : null
 	);
 </script>
 
 <div class="page-body practice">
-	<p class="back"><a href={grammarHref({ view: 'lesson', pack, lesson: lessonId })}>{t('grammar.practice.back')}</a></p>
+	<PageHead title={headTitle} back={lessonHref} backLabel={t('grammar.practice.backToLesson')} />
 
 	{#if status === 'loading'}
-		<p role="status">{t('common.loading')}</p>
+		<Skeleton shape="text" count={4} />
 	{:else if status === 'error'}
-		<p class="error" role="alert">{t('grammar.lesson.loadFailed')}</p>
+		<StateNote kind="error" text={t('grammar.lesson.loadFailed')} />
 	{:else if status === 'missing' || data === null}
-		<p>{t('grammar.lesson.gone')}</p>
-		<p><a href={grammarHref({ view: 'browse' })}>{t('grammar.lesson.backToLessons')}</a></p>
+		<StateNote kind="not-found" text={t('grammar.lesson.gone')} action={{ label: t('grammar.lesson.backToLessons'), href: grammarHref({ view: 'browse' }) }} />
 	{:else if finished}
-		<h1>{data.lesson.title}</h1>
-		<section aria-label={t('grammar.practice.result')}>
-			<p class="score" role="status">
-				{t('grammar.practice.score', { score, total: exercises.length })}
-			</p>
-			{#if saved}
-				<p>{t('grammar.practice.best', { best: saved.best, total: saved.total })}</p>
-			{/if}
+		<section class="done" aria-label={t('grammar.practice.result')}>
+			<ResultHead
+				level={2}
+				title={isLearned(score, exercises.length) ? t('grammar.practice.learnedTitle') : t('grammar.practice.doneTitle')}
+				line={saved ? t('grammar.practice.best', { best: saved.best, total: saved.total }) : undefined}
+				score={{ value: score, max: exercises.length, text: t('grammar.practice.score', { score, total: exercises.length }) }}
+			/>
+			<p class="score" role="status">{t('grammar.practice.score', { score, total: exercises.length })}</p>
 			{#if isLearned(score, exercises.length)}
 				<p class="learned">{t('grammar.practice.learned')}</p>
 			{/if}
@@ -157,22 +171,23 @@
 				<p class="error" role="alert">{saveError}</p>
 			{/if}
 			<div class="actions">
-				<Button variant="primary" onclick={retry}>{t('grammar.practice.retry')}</Button>
-				<Button href={grammarHref({ view: 'lesson', pack, lesson: lessonId })}
-					>{t('grammar.practice.backToLesson')}</Button
-				>
 				{#if data.view.next}
-					<Button href={grammarHref({ view: 'lesson', pack, lesson: data.view.next })}
-						>{t('grammar.practice.nextLesson')}</Button
-					>
+					<Button variant="primary" wide href={grammarHref({ view: 'lesson', pack, lesson: data.view.next })}>{t('grammar.practice.nextLesson')}</Button>
+					<Button variant="plain" onclick={retry}>{t('grammar.practice.retry')}</Button>
+				{:else}
+					<Button variant="primary" wide onclick={retry}>{t('grammar.practice.retry')}</Button>
 				{/if}
+				<Button variant="plain" href={lessonHref}>{t('grammar.practice.backToLesson')}</Button>
 			</div>
 		</section>
 	{:else if current === null}
-		<p>{t('grammar.practice.noExercises')}</p>
+		<StateNote kind="empty" title={t('grammar.practice.noneTitle')} text={t('grammar.practice.noExercises')} action={{ label: t('grammar.practice.backToLesson'), href: lessonHref }} />
 	{:else}
-		<h1>{data.lesson.title}</h1>
-		<p class="progress" aria-live="polite">{t('grammar.practice.progress', { n: index + 1, total: exercises.length })}</p>
+		<ProgressLine label={t('grammar.practice.progress', { n: index + 1, total: exercises.length })} value={index} max={exercises.length} />
+		<p class="progress" aria-live="polite">
+			{t('grammar.practice.progress', { n: index + 1, total: exercises.length })}{#if best}
+				· {t('grammar.practice.bestLine', { best: best.best, total: best.total })}{/if}
+		</p>
 
 		{#key `${attempt}:${index}`}
 			{#if current.kind === 'cloze' && parts}
@@ -190,7 +205,7 @@
 				<p class="instruction" tabindex="-1" bind:this={instruction}>{t('grammar.practice.order')}</p>
 				<p class="translation">{current.example.translation}</p>
 				{#if tokens === null}
-					<p role="status">{t('grammar.practice.preparing')}</p>
+					<Skeleton shape="text" count={2} label={t('grammar.practice.preparing')} />
 				{:else}
 					<WordSaladBoard
 						solution={tokens}
@@ -208,33 +223,25 @@
 				<p class="sentence" lang={textLang}>{current.example.text}</p>
 				{#if roman.text(current.example.reading, language)}<p class="reading">{current.example.reading}</p>{/if}
 			</section>
-			<Button variant="primary" bind:element={nextButton} onclick={() => void advance()}>
-				{index + 1 >= exercises.length ? t('grammar.practice.finish') : t('grammar.practice.next')}
-			</Button>
+			<div class="dock">
+				<Button variant="primary" wide bind:element={nextButton} onclick={() => void advance()}>
+					{index + 1 >= exercises.length ? t('grammar.practice.finish') : t('grammar.practice.next')}
+				</Button>
+			</div>
 		{/if}
 	{/if}
 </div>
 
 <style>
-		/* No second page container: .page-body owns the column (#106). */
-	.back a {
-		display: inline-flex;
-		align-items: center;
-		min-height: var(--hit);
-	}
-
-	.back a:focus-visible {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
-	}
-
-	h1 {
-		margin-block: var(--space-1);
-	}
-
 	.progress,
-	.reading {
+	.reading,
+	.learned {
 		color: var(--readable-muted);
+	}
+
+	.progress {
+		margin: var(--space-2) 0 0;
+		font-size: var(--font-size-label);
 	}
 
 	.instruction:focus {
@@ -242,8 +249,10 @@
 	}
 
 	.instruction {
-		margin-block: var(--space-4) var(--space-1);
-		font-weight: var(--weight-medium);
+		margin-block: var(--space-5) var(--space-1);
+		color: var(--readable-muted);
+		font-size: var(--font-size-label);
+		font-weight: var(--weight-bold);
 	}
 
 	.translation {
@@ -263,21 +272,43 @@
 		font-size: var(--font-size-xl);
 	}
 
+	.dock {
+		position: sticky;
+		bottom: 0;
+		padding-block: var(--space-2) var(--space-3);
+		background: var(--panel);
+	}
+
+	.done {
+		display: flex;
+		flex-direction: column;
+		min-height: calc(100dvh - 10rem);
+	}
+
 	.score {
-		font-size: var(--font-size-xl);
-		font-weight: var(--weight-strong);
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.learned {
+		margin: var(--space-2) 0 0;
+		text-align: center;
 	}
 
 	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
+		display: grid;
+		justify-items: center;
+		gap: var(--space-1);
+		margin-top: auto;
+		padding-top: var(--space-4);
 	}
 
 	.error {
 		color: var(--readable-bad);
 		font-weight: var(--weight-medium);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
 	}
 </style>

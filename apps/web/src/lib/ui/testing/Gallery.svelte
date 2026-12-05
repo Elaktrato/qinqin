@@ -78,6 +78,9 @@
 	import ActionBar from '../ActionBar.svelte';
 	import StreamStep from '../StreamStep.svelte';
 	import ChoiceList from '../ChoiceList.svelte';
+	import ResultHead from '../ResultHead.svelte';
+	import KeyGrid from '../KeyGrid.svelte';
+	import GradeTrail from '../GradeTrail.svelte';
 	import { rippleDelays, seeded } from '../water';
 	import CharTile from '../CharTile.svelte';
 	import MemoryLine from '../MemoryLine.svelte';
@@ -906,6 +909,31 @@
 			<StreamStep label="Grammar: 了" state="open" icon="grammar" stateLabel="open" href="#grammar" />
 			<StreamStep label="Reading" state="locked" stateLabel="locked" />
 			<StreamStep label="Unit test" state="test" stateLabel="to take" href="#test" />
+		</div>
+	</section>
+
+	<section data-gallery="ResultHead">
+		<SectionHeading text="Head of a result" />
+		<div class="phone">
+			<ResultHead title="Round done" line="Tone pairs · 16 of 20 right" score={{ value: 16, max: 20, text: '16 of 20 right' }} />
+			<ResultHead title="Passed · 85 %" kicker="Unit 4 test" line="17 of 20 right. Unit 5 is open." align="start" />
+		</div>
+	</section>
+
+	<section data-gallery="KeyGrid">
+		<SectionHeading text="Grid of keys" />
+		<div class="phone">
+			<KeyGrid label="Consonants" value="ㅎ" lang="ko" options={'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'.split('').map((j) => ({ value: j, label: j }))} />
+		</div>
+	</section>
+
+	<section data-gallery="GradeTrail">
+		<SectionHeading text="A card's last reviews" />
+		<div class="phone">
+			<GradeTrail
+				label="Last 12 reviews, oldest first"
+				reviews={([1, 3, 3, 1, 2, 3, 1, 3, 4, 1, 3, 3] as const).map((grade, i) => ({ grade, name: `Review ${i + 1}: ${['Again', 'Hard', 'Good', 'Easy'][grade - 1]}` }))}
+			/>
 		</div>
 	</section>
 

@@ -26,6 +26,23 @@ export interface DueRange {
 	to: number | null;
 }
 
+/** The due choice of the card filters (#360 CardFilters board): no range, or a range from no limit to a day. */
+export const DUE_PRESETS = ['any', 'overdue', 'today', 'week', 'custom'] as const;
+export type DuePreset = (typeof DUE_PRESETS)[number];
+const PRESET_TO: Record<Exclude<DuePreset, 'any' | 'custom'>, number> = { overdue: -1, today: 0, week: 7 };
+
+/** dueOfPreset: the range a preset stands for; Any (and Custom, which keeps its own) is none. */
+export function dueOfPreset(preset: DuePreset): DueRange | null {
+	return preset === 'any' || preset === 'custom' ? null : { from: null, to: PRESET_TO[preset] };
+}
+
+/** duePreset: the preset a range is, or custom. */
+export function duePreset(due: DueRange | null): DuePreset {
+	if (due === null) return 'any';
+	if (due.from === null) for (const [p, to] of Object.entries(PRESET_TO)) if (due.to === to) return p as DuePreset;
+	return 'custom';
+}
+
 export interface BrowseQuery {
 	q: string;
 	decks: string[];

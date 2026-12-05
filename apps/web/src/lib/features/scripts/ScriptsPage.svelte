@@ -9,7 +9,7 @@
 	import { readAudioSettings } from '#lib/audio/settings.ts';
 	import { newUlid } from '#lib/events/ulid.ts';
 	import type { StudyEventBody } from '#lib/api/types.ts';
-	import { Button, PageHead } from '#lib/ui/index.ts';
+	import { Button, PageHead, Skeleton, StateNote } from '#lib/ui/index.ts';
 	import { scriptPayload } from './events';
 	import { systemLabel } from './labels';
 	import { systemsFor } from './packs';
@@ -18,6 +18,7 @@
 	import { parseScriptsRoute, scriptsHref } from './route';
 	import ScriptsOverview from './ScriptsOverview.svelte';
 	import ScriptsPracticeRun from './ScriptsPracticeRun.svelte';
+	import SyllableBuilder from './SyllableBuilder.svelte';
 	import type { Question } from './types';
 
 	let { rest }: { rest: string } = $props();
@@ -96,6 +97,11 @@
 	}
 
 	const title = $derived(system === undefined ? '' : systemLabel(system.id));
+	// The head: Scripts on the chart; the system in a round (its modes are the tabs under it); the builder's own title.
+	const headTitle = $derived(
+		route.view === 'build' ? t('scripts.build.title') : route.view === 'practice' && system !== undefined ? systemLabel(system.id) : t('scripts.title')
+	);
+	const headBack = $derived(route.view !== 'overview' && system !== undefined ? scriptsHref({ view: 'overview', system: system.id }) : '/study');
 </script>
 
 <svelte:head>
@@ -103,10 +109,7 @@
 </svelte:head>
 
 <div class="page-body scripts">
-	<PageHead
-		title={t('scripts.title')}
-		back={route.view === 'practice' && system !== undefined ? scriptsHref({ view: 'overview', system: system.id }) : '/study'}
-	/>
+	<PageHead title={headTitle} back={headBack} />
 
 	{#if dropped > 0 && workspace !== null}
 		<p class="warn" role="alert" data-testid="scripts-pending-dropped">
@@ -116,19 +119,21 @@
 	{/if}
 
 	{#if workspace === null}
-		<p>{t('scripts.chooseWorkspace')}</p>
+		<StateNote kind="no-workspace" text={t('scripts.chooseWorkspace')} />
 	{:else if system === undefined}
-		<p>{t('scripts.noSystems')}</p>
+		<StateNote kind="empty" title={t('scripts.noSystemsTitle')} text={t('scripts.noSystems')} />
 	{:else}
 		{#if status === 'error'}
 			<p class="notice" role="status">{t('scripts.loadFailed')}</p>
 		{/if}
 		{#if status === 'loading'}
-			<p role="status">{t('common.loading')}</p>
+			<Skeleton shape="grid" count={10} />
 		{:else if route.view === 'practice'}
 			{#key `${system.id}/${route.mode}`}
 				<ScriptsPracticeRun {system} mode={route.mode} {progress} {deviceVoice} onanswer={answer} />
 			{/key}
+		{:else if route.view === 'build'}
+			<SyllableBuilder {system} {deviceVoice} />
 		{:else}
 			<ScriptsOverview {system} {systems} {progress} {deviceVoice} />
 		{/if}

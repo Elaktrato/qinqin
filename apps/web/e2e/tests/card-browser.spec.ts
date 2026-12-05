@@ -90,6 +90,8 @@ test('filters in the address, a saved filter, a bulk tag with undo, a reset and 
 	await page.getByRole('button', { name: '学校', exact: true }).click();
 	await expect(page).toHaveURL(new RegExp(`card=c-vocab-${school}`));
 	const panel = page.getByRole('dialog', { name: '学校' });
+	// Every review is one tap below the grade trail (#360 CardDetail board).
+	await panel.locator('details.all summary').click();
 	await expect(panel.getByText(msg('flashcards.browse.panel.beforeReset'))).toBeVisible();
 	await page.goBack();
 	await expect(panel).toBeHidden();

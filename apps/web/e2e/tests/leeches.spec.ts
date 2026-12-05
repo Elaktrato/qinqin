@@ -57,7 +57,8 @@ test('the eighth lapse makes a leech: tagged, said in the session, listed in the
 
 	// The Leeches view: the built-in saved filter.
 	await page.goto('/flashcards/cards');
-	await page.getByLabel(msg('flashcards.browse.saved.label')).selectOption({ label: msg('flashcards.browse.saved.leeches') });
+	// The saved filters are a radio list in the filters (#360 CardFilters board).
+	await page.getByRole('radio', { name: msg('flashcards.browse.saved.leeches') }).click();
 	await expect(page).toHaveURL(/[?&]leech=1/);
 	await expect(page.getByText(msg('flashcards.browse.count', { count: 1, shown: '1' }))).toBeVisible();
 });

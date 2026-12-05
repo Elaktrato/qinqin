@@ -14,6 +14,7 @@ const primary = (language: string) => language.trim().toLowerCase().split(/[-_]/
 
 export const lookAlikeDrill: DrillDef = {
 	id: LOOK_ALIKES_DRILL,
+	icon: 'eye',
 	get title() {
 		return t('practice.lookAlikes.title');
 	},

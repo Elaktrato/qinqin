@@ -105,7 +105,7 @@ describe('the conjugation drill', () => {
 	it('is listed for Japanese with one item per word and family switched on', async () => {
 		open();
 		show('');
-		expect(await screen.findByRole('heading', { level: 2, name: 'Conjugation' })).toBeTruthy();
+		expect(await screen.findByRole('link', { name: /^Conjugation/ })).toBeTruthy();
 		// The five beginner families of 食べる.
 		expect(screen.getByText('5 new')).toBeTruthy();
 	});
@@ -223,7 +223,7 @@ describe('the conjugation drill', () => {
 	it('has no items with every family off', async () => {
 		open({ conjugation: { families: { polite: false, 'polite-past': false, negative: false, past: false, 'te-form': false } } });
 		show('');
-		const heading = await screen.findByRole('heading', { level: 2, name: 'Conjugation' });
+		const heading = await screen.findByRole('link', { name: /^Conjugation/ });
 		// Within the conjugation drill (the counter drills of #179 are listed too).
 		expect(within(heading.closest('li')!).getByText('Nothing to practise in this drill yet.')).toBeTruthy();
 	});

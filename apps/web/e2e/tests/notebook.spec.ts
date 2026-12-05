@@ -25,16 +25,17 @@ test('the notebook gathers mistakes, practises them and takes one out by hand', 
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
 
 	// The deck list's link went with #360 (the Study place has the notebook's tile).
+	// The items under kind tabs (#360 Notebook board): All, Words, Tones.
 	await page.goto('/notebook');
-	const words = page.getByRole('region', { name: 'Words' });
-	await expect(words.getByText('你好')).toBeVisible();
-	await expect(words.getByText('Answered Again')).toBeVisible();
-	const tones = page.getByRole('region', { name: 'Tones' });
-	await expect(tones.getByText('Tone pairs')).toBeVisible();
-	await expect(page.getByText('1 drill item to practise.')).toBeVisible();
+	await expect(page.getByRole('tab', { name: 'All · 2' })).toBeVisible();
+	await page.getByRole('tab', { name: 'Words' }).click();
+	await expect(page.getByRole('link', { name: /^你好 Answered Again/ })).toBeVisible();
+	await page.getByRole('tab', { name: 'Tones' }).click();
+	await expect(page.getByRole('link', { name: /Tone pairs/ })).toBeVisible();
+	await expect(page.getByRole('link', { name: /^你好/ })).toHaveCount(0);
 	await expectNoSidewaysScroll(page, '/notebook');
 
-	await page.getByRole('link', { name: 'Practise my mistakes' }).click();
+	await page.getByRole('link', { name: 'Practise my mistakes · 1' }).click();
 	await expect(page).toHaveURL(/\/notebook\/practise$/);
 	await expect(page.getByText('Question 1 of 1')).toBeVisible();
 	await expect(page.locator('.written')).toHaveText('学习');
@@ -52,16 +53,18 @@ test('the notebook gathers mistakes, practises them and takes one out by hand', 
 		.toBe(true);
 
 	await page.goto('/notebook');
-	await expect(page.getByRole('region', { name: 'Tones' }).getByText('1 of 3 right in a row')).toBeVisible();
+	await expect(page.getByText(/1 of 3 right in a row/)).toBeVisible();
 	await page.getByRole('button', { name: 'Remove 你好 from the notebook' }).click();
 	await expect(page.getByText('Removed 你好 from the notebook.')).toBeVisible();
-	await expect(page.getByRole('region', { name: 'Words' })).toHaveCount(0);
+	// One kind left: no tabs, and no word row.
+	await expect(page.getByRole('tab', { name: 'Words' })).toHaveCount(0);
+	await expect(page.getByRole('link', { name: /^你好/ })).toHaveCount(0);
 
 	// The mark is an event the server keeps: a reload still has the card out.
 	await expect
 		.poll(async () => (await learner.api.events(ws)).filter((e) => e.type === 'notebook').map((e) => e.payload))
 		.toEqual([{ action: 'remove', item: `card:c-vocab-${entry}` }]);
 	await page.reload();
-	await expect(page.getByRole('region', { name: 'Tones' })).toBeVisible();
-	await expect(page.getByRole('region', { name: 'Words' })).toHaveCount(0);
+	await expect(page.getByRole('link', { name: /Tone pairs/ })).toBeVisible();
+	await expect(page.getByRole('link', { name: /^你好/ })).toHaveCount(0);
 });

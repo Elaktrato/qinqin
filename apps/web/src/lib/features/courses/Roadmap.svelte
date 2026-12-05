@@ -10,7 +10,7 @@
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
-	import { Button, CourseStream, KoiField, PageHead, Row, SectionHeading, Select, Skeleton, StateNote, StreamStep } from '#lib/ui/index.ts';
+	import { Button, ResultHead, CourseStream, KoiField, PageHead, Row, SectionHeading, Select, Skeleton, StateNote, StreamStep } from '#lib/ui/index.ts';
 	import { formatNumber } from '#lib/i18n/format.ts';
 	import { STREAM_WIDTH, streamLayout, streamSteps } from './stream';
 	import { addCourseCards, markCourseKnown, uncardedMetWords } from './cards';
@@ -154,6 +154,16 @@
 		{#if view.stale}<p class="quiet" role="status">{t('courses.roadmap.stale')}</p>{/if}
 		{#if message}<p role="status">{message}</p>{/if}
 
+		{#if guide !== null}
+			<section class="graduation" aria-labelledby="graduation-title" data-testid="course-graduation">
+				<ResultHead level={2} title={t('courses.graduation.done')} line={t('courses.graduation.line', { count: map.sections.reduce((n, sec) => n + sec.units.length, 0) })} />
+				<SectionHeading id="graduation-title" text={t('courses.graduation.title')} />
+				{#each guide as item (item.href)}
+					<Row href={item.href} label={item.title} sub={item.text} />
+				{/each}
+			</section>
+		{/if}
+
 		{#if shown}
 			<section class="unit-stream" aria-labelledby="unit-{shown.unit.id}">
 				<p class="where">{shown.section.title}{#if shown.section.levelName} · {shown.section.levelName}{/if}</p>
@@ -188,15 +198,6 @@
 			</p>
 		{/if}
 
-		{#if guide !== null}
-			<section class="graduation" aria-labelledby="graduation-title" data-testid="course-graduation">
-				<SectionHeading id="graduation-title" text={t('courses.graduation.title')} />
-				<p class="quiet">{t('courses.graduation.text')}</p>
-				{#each guide as item (item.href)}
-					<Row href={item.href} label={item.title} sub={item.text} />
-				{/each}
-			</section>
-		{/if}
 
 		{#each map.sections as section (section.id)}
 			<section class="section" aria-labelledby="section-{section.id}">

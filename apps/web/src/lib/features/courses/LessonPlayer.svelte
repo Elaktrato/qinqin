@@ -36,7 +36,7 @@
 	import { courseHref, type CourseRoute } from './route';
 	import { FlowRun } from './run.svelte';
 	import { buildSectionExam, buildUnitTest, decide, judge, placementNext, reviewOf, wordsToLoad, type GapItem, type PlacementStep, type Review } from './tests';
-	import TestReview from './TestReview.svelte';
+	import PlayerResult from './PlayerResult.svelte';
 	import WordCard from './WordCard.svelte';
 
 	let { route }: { route: Exclude<CourseRoute, { view: 'roadmap' }> } = $props();
@@ -271,13 +271,10 @@
 		}
 	}
 
-	const sectionTitle = (id: string | null) => {
-		const s = view?.course?.sections.find((x) => x.id === id);
-		return s ? titleText(s.title, getLanguage()) : (id ?? '');
-	};
 	const stoppedEarly = $derived(route.view === 'placement' && summary !== null && summary.total < testSteps.length);
 	const nextStep = $derived(view?.course && view.state && summary ? roadmap(view.course, view.state, getLanguage()).next : null);
 	const step = $derived(run?.step ?? null);
+	const isTest = $derived(route.view !== 'lesson');
 	const lang = $derived(studyLang(language) ?? language);
 	const reached = $derived.by(() => {
 		const course = view?.course;
@@ -312,13 +309,26 @@
 </svelte:head>
 
 <div class="player">
-	{#if !showStart}
+	{#if !showStart && !summary}
 		<header class="top">
 			<IconButton icon="close" label={t('courses.player.close')} href={back} tooltip={false} />
-			<div class="line">
-				<ProgressLine label={t('courses.player.progress')} value={Math.round((summary ? 1 : (run?.progress ?? 0)) * 100)} max={100} />
-			</div>
+			{#if isTest && found}
+				<span class="test-title" aria-hidden="true">{found.title}</span>
+			{:else}
+				<div class="line">
+					<ProgressLine label={t('courses.player.progress')} value={Math.round((run?.progress ?? 0) * 100)} max={100} />
+				</div>
+			{/if}
 		</header>
+		{#if isTest && run && step}
+			<div class="test-line">
+				<ProgressLine label={t('courses.player.question', { n: run.position.n, of: run.position.of })} value={run.position.n - 1} max={run.position.of} />
+				<p class="meta">
+					{t('courses.player.question', { n: run.position.n, of: run.position.of })}{#if passPercent > 0}
+						· {t('courses.player.passWith', { percent: passPercent })}{/if}
+				</p>
+			</div>
+		{/if}
 	{/if}
 
 	<div class="stage">
@@ -343,44 +353,27 @@
 		{:else if showStart && opening && found}
 			<LessonStart title={found.title} kicker={opening.kicker} {back} {language} words={opening.words} grammar={opening.grammar} parts={opening.parts} onstart={() => void begin()} />
 		{:else if summary}
-			<h1 tabindex="-1" bind:this={stepHeading}>
-				{summary.passed === null ? t('courses.summary.done') : summary.passed ? t('courses.summary.passed') : t('courses.summary.notPassed')}
-			</h1>
-			<p class="title">{found?.title}</p>
-			{#if summary.total > 0}
-				<p class="score">
-					{summary.passed === null ? t('courses.summary.score', { score: summary.score, total: summary.total }) : t('courses.summary.testScore', { score: summary.score, total: summary.total })}
-				</p>
-			{/if}
-			{#if stoppedEarly}<p>{t('courses.summary.stoppedEarly')}</p>{/if}
-			{#if summary.passed === false}
-				<p>{t('courses.summary.passMark', { percent: passPercent })}</p>
-				<p>{t('courses.summary.kept')}</p>
-			{/if}
-			{#if summary.skipped && !(placement && 'next' in placement && placement.next !== null)}<p>{t('courses.summary.skipped')}</p>{/if}
-			{#if placement}
-				{#if 'place' in placement}
-					<p>{t('courses.placement.placed', { section: sectionTitle(placement.place) })}</p>
-				{:else if placement.next === null}
-					<p>{t('courses.placement.allPassed')}</p>
-				{/if}
-			{/if}
-			{#if review && view?.course && view.state}
-				<TestReview {review} course={view.course} state={view.state} {info} grammar={grammarItems} />
-			{/if}
-			{#if words.length > 0}
-				<p>{t('courses.summary.words', { count: words.length })}</p>
-				<ul class="learnt" {lang}>
-					{#each words as key (key)}<li>{info.get(key)?.form ?? key}</li>{/each}
-				</ul>
-				{#if summary.added > 0}
-					<p>
-						{t('courses.summary.cards', { count: summary.added })}
-						<a href="/flashcards/deck/{encodeURIComponent(courseDeckId(view?.course?.id ?? ''))}">{view?.course ? titleText(view.course.title, getLanguage()) : ''}</a>
-					</p>
-				{/if}
-			{/if}
-			{#if summary.error}<p class="error" role="alert">{summary.error}</p>{/if}
+			<PlayerResult
+				bind:heading={stepHeading}
+				kind={route.view}
+				title={found?.title ?? ''}
+				{summary}
+				{passPercent}
+				{stoppedEarly}
+				{placement}
+				{review}
+				course={view?.course ?? null}
+				state={view?.state ?? null}
+				{info}
+				grammar={grammarItems}
+				{words}
+				deck={summary.added > 0 && view?.course ? { href: `/flashcards/deck/${encodeURIComponent(courseDeckId(view.course.id))}`, name: titleText(view.course.title, getLanguage()) } : null}
+				next={nextStep}
+				{saving}
+				{back}
+				onretry={() => void retry()}
+				onstarthere={(section) => void startHere(section)}
+			/>
 		{:else if run && step}
 			<h1 class="visually-hidden" tabindex="-1" bind:this={stepHeading}>{found?.title}</h1>
 			{#if route.view === 'placement' && run.progress === 0}<p class="intro">{t('courses.placement.intro')}</p>{/if}
@@ -425,25 +418,9 @@
 			<Button href={back}>{t('courses.player.backToCourse')}</Button>
 		</footer>
 	{/if}
-	{#if status === 'ready' && !showStart}
+	{#if status === 'ready' && !showStart && !summary}
 		<footer class="dock">
-			{#if summary}
-				{#if placement && 'next' in placement && placement.next !== null && view?.course}
-					<Button variant="primary" href={courseHref({ view: 'placement', course: view.course.id, section: placement.next })}>
-						{t('courses.placement.next', { section: sectionTitle(placement.next) })}
-					</Button>
-					{#if placement.start}
-						{@const start = placement.start}
-						<Button busy={saving} disabled={saving} onclick={() => void startHere(start)}>{t('courses.placement.startHere')}</Button>
-					{/if}
-				{:else if nextStep}
-					<Button variant="primary" href={nextStep.href}>{t('courses.roadmap.continue', { lesson: nextStep.label })}</Button>
-				{/if}
-				{#if summary.passed === false && route.view !== 'placement'}
-					<Button onclick={() => void retry()}>{t('courses.summary.tryAgain')}</Button>
-				{/if}
-				<Button href={back}>{t('courses.player.backToCourse')}</Button>
-			{:else if run && step && step.kind !== 'grammar'}
+			{#if run && step && step.kind !== 'grammar'}
 				<Button variant="primary" bind:element={continueButton} disabled={!run.canContinue || saving} busy={saving} onclick={() => void next()}>
 					{step.kind === 'say' ? t('courses.player.saidIt') : t('courses.player.continue')}
 				</Button>
@@ -493,17 +470,29 @@
 		overflow-wrap: anywhere;
 	}
 
-	.title,
-	.intro {
+	.intro,
+	.meta {
 		color: var(--readable-muted);
 	}
 
-	.score {
-		font-size: var(--font-size-xl);
-		font-weight: var(--weight-strong);
+	.test-title {
+		flex: 1;
+		min-inline-size: 0;
+		font-size: var(--font-size-m);
+		font-weight: var(--weight-heavy);
+		overflow-wrap: anywhere;
 	}
 
-	.learnt,
+	.test-line {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.meta {
+		margin: 0;
+		font-size: var(--font-size-label);
+	}
+
 	.links {
 		display: flex;
 		flex-wrap: wrap;

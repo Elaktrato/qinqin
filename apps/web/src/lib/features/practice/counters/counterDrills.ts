@@ -21,6 +21,7 @@ const nounLabel = (item: DrillItem) => {
 
 export const measureWordsDrill: DrillDef = {
 	id: MEASURE_WORDS_DRILL,
+	icon: 'contents',
 	get title() {
 		return t('practice.measureWords.title');
 	},
@@ -41,6 +42,7 @@ export const measureWordsDrill: DrillDef = {
 
 export const countersDrill: DrillDef = {
 	id: COUNTERS_DRILL,
+	icon: 'contents',
 	get title() {
 		return t('practice.counters.title');
 	},
@@ -59,6 +61,7 @@ export const countersDrill: DrillDef = {
 
 export const counterReadingsDrill: DrillDef = {
 	id: READINGS_DRILL,
+	icon: 'sound',
 	get title() {
 		return t('practice.counterReadings.title');
 	},
