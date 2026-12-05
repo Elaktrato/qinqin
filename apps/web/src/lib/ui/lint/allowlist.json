@@ -181,5 +181,19 @@
 		"text": ".play .ring",
 		"count": 1,
 		"reason": "The server rings before their animation starts (#357): hidden decorative circles, not text."
+	},
+	{
+		"rule": "opacity",
+		"file": "lib/ui/KoiField.svelte",
+		"text": ".on-accent svg",
+		"count": 1,
+		"reason": "The koi pond inside the Study all fill (#358): a faint decorative graphic behind the button text, not text."
+	},
+	{
+		"rule": "opacity",
+		"file": "lib/ui/StudyAllButton.svelte",
+		"text": ".logo",
+		"count": 1,
+		"reason": "The logo mark in the Study place's Study all fill (#358, Study board at 16 %): a faint decorative graphic, not text."
 	}
 ]

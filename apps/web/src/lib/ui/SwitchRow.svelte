@@ -3,15 +3,23 @@
 	// with an optional sub line, and the 44×26 track with a 20px knob at the end: the accent with --on-accent knob
 	// when on, --line with a --panel knob when off. The knob's side says the state too (never colour alone).
 	//
-	// API: <SwitchRow label sub? bind:checked disabled? onchange? />
+	// API: <SwitchRow label sub? value? bind:checked disabled? onchange? />
+	//   value  a short muted value before the switch (Start's mix-in counts: "58"), part of the switch's name
 	let {
 		label,
 		sub,
+		value,
 		checked = $bindable(false),
 		disabled = false,
 		onchange
-	}: { label: string; sub?: string; checked?: boolean; disabled?: boolean; onchange?: (checked: boolean) => void } =
-		$props();
+	}: {
+		label: string;
+		sub?: string;
+		value?: string;
+		checked?: boolean;
+		disabled?: boolean;
+		onchange?: (checked: boolean) => void;
+	} = $props();
 
 	function toggle(): void {
 		if (disabled) return;
@@ -25,6 +33,7 @@
 		<span class="label">{label}</span>
 		{#if sub}<span class="sub">{sub}</span>{/if}
 	</span>
+	{#if value}<span class="value">{value}</span>{/if}
 	<span class="track" aria-hidden="true"><span class="knob"></span></span>
 </button>
 
@@ -63,6 +72,13 @@
 	.sub {
 		font-size: var(--font-size-xs);
 		line-height: var(--line-body);
+		color: var(--readable-muted);
+	}
+	.value {
+		flex: none;
+		font-size: var(--font-size-s);
+		font-weight: var(--weight-strong);
+		font-variant-numeric: tabular-nums;
 		color: var(--readable-muted);
 	}
 	.track {
