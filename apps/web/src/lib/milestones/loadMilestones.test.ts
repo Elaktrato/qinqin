@@ -139,6 +139,23 @@ describe('loadMilestones', () => {
 		expect(fetchSchemeCharacters).not.toHaveBeenCalled();
 	});
 
+	it('next up: the log families closest to their next threshold, at most three (#363)', async () => {
+		const view = await loadMilestones(ctx.session, WS, { states: ctx.session.features, scope: 'home', now: NOW, language: 'zh' });
+		const next = view.next ?? [];
+		expect(next.length).toBeGreaterThan(0);
+		expect(next.length).toBeLessThanOrEqual(3);
+		// 100 reviews reached: the next is 500, at 100 / 500.
+		const reviews = next.find((n) => n.family === 'reviews');
+		if (reviews !== undefined) expect(reviews).toMatchObject({ id: 'reviews:500', value: 100, threshold: 500, left: 400 });
+		expect([...next].sort((a, b) => b.share - a.share)).toEqual(next);
+	});
+
+	it('plugin states not ready: nothing next up', async () => {
+		states([], 'loading');
+		const view = await loadMilestones(ctx.session, WS, { states: ctx.session.features, scope: 'home', now: NOW, language: 'zh' });
+		expect(view.next).toEqual([]);
+	});
+
 	it('an event of another workspace is never counted', async () => {
 		const view = await loadMilestones(ctx.session, WS, { states: ctx.session.features, scope: 'home', now: NOW, language: 'zh' });
 		expect(ids(view.reached)).not.toContain('journal-entries:10');

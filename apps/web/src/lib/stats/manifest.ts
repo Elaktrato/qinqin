@@ -1,5 +1,5 @@
 // Stats as a core feature (#295, lib/features): its widgets, on Home only while Stats is on. The pages are Progress
-// (#363: /stats, /stats/characters, /stats/forecast and /stats/week), which FeatureGate guards in
+// (#363: /stats, /stats/characters, /stats/forecast, /stats/goals, /stats/week and /stats/milestones), which FeatureGate guards in
 // routes/stats/+layout.svelte; Progress draws its own views, not widgets. The components stay in lib/widgets.
 import type { FeatureDef } from '#lib/features/index.ts';
 import { t } from '#lib/i18n/index.ts';

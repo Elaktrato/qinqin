@@ -167,7 +167,7 @@
 
 			<section aria-labelledby="month-heading">
 				<SectionHeading id="month-heading" text={monthName}>
-					{#snippet actions()}<span class="meta">{line}</span>{/snippet}
+					{#snippet actions()}<a class="link" href="/stats/milestones">{t('stats.overview.monthLink', { line })}</a>{/snippet}
 				</SectionHeading>
 				<MonthDots
 					label={t('stats.overview.monthLabel', { month: monthName, line })}

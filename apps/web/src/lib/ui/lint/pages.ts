@@ -56,6 +56,8 @@ export const PAGES: PageEntry[] = [
 	{ route: '/stats', files: ['routes/stats/+page.svelte', 'routes/stats/+layout.svelte'], owner: '#105', views: ['overview'] },
 	{ route: '/stats/characters', files: ['routes/stats/characters/+page.svelte', 'lib/stats/map/GradingSheet.svelte'], owner: '#105', views: ['characters'] },
 	{ route: '/stats/forecast', files: ['routes/stats/forecast/+page.svelte'], owner: '#105', views: ['forecast'] },
+	{ route: '/stats/goals', files: ['routes/stats/goals/+page.svelte', 'lib/goals/GoalSheet.svelte'], owner: '#105', views: ['goals', 'no goal'] },
+	{ route: '/stats/milestones', files: ['routes/stats/milestones/+page.svelte'], owner: '#105', views: ['milestones', 'no milestones'] },
 	{ route: '/stats/week', files: ['routes/stats/week/+page.svelte'], owner: '#105', views: ['week'] },
 	{ route: '/plan', files: ['routes/plan/+page.svelte', 'lib/studyplan/PlanPage.svelte'], owner: 'none', views: ['no target', 'plan', 'target unavailable'] },
 	{ route: '/community', files: ['routes/community/+page.svelte', 'lib/community/CommunityPlace.svelte', 'lib/community/ActivityTab.svelte', 'lib/community/SharedTab.svelte', 'lib/friends/FriendsTab.svelte', 'lib/groups/MyGroups.svelte'], owner: 'none', views: ['activity', 'groups', 'friends', 'shared'] },

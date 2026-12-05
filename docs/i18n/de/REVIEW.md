@@ -1301,3 +1301,19 @@ the screens described. **Agent reviews only; no person has reviewed these string
 - R1 only, taken: `stats.map.showAll` / `showFewer` with „anzeigen“; `stats.map.sheet.label` „Zeichenübersicht“.
 - R2 only, taken: „Auf Kurs“ for `stats.forecast.plan.onTrack` and `onTrackJust` („Im Plan“ collides with Lernplan).
 - `stats.map.head` „{set} · {down} von {total} sicher“: both OK („sicher“ covers Gefestigt and Gemeistert).
+
+## Progress: goals, the goal sheet, your plan, your week and milestones (2026-12-05, #363 part 2)
+Seventy keys (`stats.tabs.goals`, `settings.goal.moved`, `goals.sheet.*`, `goals.page.*`, `study.plan.headTitle`,
+`study.plan.noneTitle`, `study.plan.unavailableTitle`, `study.plan.headSub`, `study.plan.shareLabel`, `study.plan.takes`,
+`study.plan.row.*`, `study.plan.thisWeek`, `study.plan.day.*`, `weekly.page.headline`, `headlineDays`, `byDay`,
+`compared`, `comparedBefore`, `value`, `reached`, `reachedPast`, `milestones.page.*`, `milestones.next.*`,
+`stats.overview.monthLink`), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools)
+with the screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `goals.page.done` „Geschafft“ (as in `doneLeft`); `goals.page.daysLeft` with a capital „Noch“ (it starts a line);
+  `goals.page.openPlan` „Lernplan öffnen“; `study.plan.unavailableTitle` „Prüfungsziel …“ („Ziel“ is the daily goal);
+  `study.plan.takes` „Was dafür nötig ist“; `weekly.page.byDay` „Aktivität pro Tag“; `weekly.page.reachedPast` with a
+  preposition (R2's „In der Woche vom {range} erreicht“).
+- R1 only, taken: `goals.sheet.countLabel` „Was gezählt wird“; `goals.page.newerTitle` „In einer neueren Version
+  festgelegt“; `study.plan.headSub` „… des Wegs“ (started, not finished).
+- R2 only, taken: `goals.page.othersCount` „{n} von max. {max}“; `study.plan.shareLabel` „Begonnener Anteil am
+  Prüfungsziel“; `milestones.page.noWorkspace` „… um die Meilensteine zu sehen“.

@@ -59,7 +59,7 @@ export interface CoreFeature {
 	appliesTo?: (language: string) => boolean;
 	/**
 	 * The page, which routes `rest` itself (FeaturePage). Absent: the feature's pages are routes of their own whose
-	 * layout guards them with FeatureGate (Stats: /stats, /stats/week, /stats/characters).
+	 * layout guards them with FeatureGate (Stats: /stats and its views; /stats/goals stays open with Stats off, #363).
 	 */
 	component?: Component<{ rest: string }>;
 }

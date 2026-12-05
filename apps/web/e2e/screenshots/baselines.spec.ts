@@ -71,6 +71,7 @@ const SCREENS: Screen[] = [
 	{ name: 'community', path: async () => '/community' },
 	{ name: 'progress-characters', path: async () => '/stats/characters' },
 	{ name: 'progress-forecast', path: async () => '/stats/forecast' },
+	{ name: 'progress-goals', path: async () => '/stats/goals' },
 	{ name: 'settings', path: async () => '/settings?tab=appearance' }
 ];
 

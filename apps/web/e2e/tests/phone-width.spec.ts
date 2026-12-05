@@ -130,6 +130,8 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 		'/practice/translation/new',
 		'/stats',
 		'/stats/week',
+		'/stats/goals',
+		'/stats/milestones',
 		'/stats/characters',
 		'/stats/forecast',
 		'/courses',
@@ -866,7 +868,7 @@ test('five daily goals fit a 360 px phone: the list on Home, the forms in Settin
 	});
 	await check(page, '/');
 	await expect(page.getByRole('list', { name: msg('widgets.goal.others') }).getByRole('listitem')).toHaveCount(4);
-	await check(page, '/settings?tab=study');
+	await check(page, '/stats/goals');
 	await expect(page.getByText(msg('settings.goal.full', { max: 5 }))).toBeVisible();
 	await check(page, '/stats/week');
 });
