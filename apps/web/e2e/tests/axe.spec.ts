@@ -1,11 +1,12 @@
 // axe checks on every route (#369): each page of the app, signed in as a learner (and as the administrator for the
-// admin area and a group's admin tools), at phone and desktop width, in qinqin Day; every route again at phone width
+// admin area), at phone and desktop width, in qinqin Day; every route again at phone width
 // in qinqin Night, and the core screens in the other house themes (Deep, the two high-contrast themes). A serious or
 // critical axe violation fails the test. The rules that run are WCAG 2.0/2.1/2.2 A and AA; a rule left out needs a
 // written ruling (docs/superpowers/plans/2026-12-05-369-lastpass.md, "Rulings") — none is left out today.
 //
 // A new route adds its path to ROUTES (or ADMIN_ROUTES); the route manifest (lib/ui/lint/pages.ts) lists them all.
 
+import { writeFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import type { Page, TestInfo } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
@@ -103,6 +104,11 @@ const ROUTES = (ids: Ids): string[] => [
 	`/groups/${ids.group}/activity`,
 	`/groups/${ids.group}/feed`,
 	`/groups/${ids.group}/class`,
+	// The learner is the group's admin: its admin pages and tools.
+	`/groups/${ids.group}/admin`,
+	`/groups/${ids.group}/manage`,
+	`/groups/${ids.group}/invites`,
+	...['announcements', 'permissions', 'defaults', 'dictionaries', 'reports', 'corrections'].map((t) => `/groups/${ids.group}/admin/${t}`),
 	'/challenges',
 	'/challenges/999999',
 	'/assignments',
@@ -125,15 +131,11 @@ const ROUTES = (ids: Ids): string[] => [
 /** The learner's Settings screens (lib/settings/tabs.ts). */
 const SETTINGS_SCREENS = ['account', 'password', 'twostep', 'tokens', 'signin', 'files', 'yourdata', 'privacy', 'study', 'known', 'timeoff', 'scheduling', 'studymore', 'display', 'aids', 'sound', 'features', 'ai', 'appearance', 'access', 'layout', 'notifications', 'keyboard', 'workspaces', 'data', 'dictionary-add', 'about'];
 
-/** The admin area (lib/admin/sections.ts) and a group's admin pages, as the administrator. */
+/** The admin area (lib/admin/sections.ts), as the administrator. */
 const ADMIN_ROUTES = (ids: Ids): string[] => [
 	'/settings?tab=admin',
 	...['dashboard', 'audit', 'users', 'user-new', 'overview', 'roles', 'groups', 'signups', 'security', 'signin', 'email', 'backup', 'updates', 'health', 'defaults', 'storage', 'reports', 'announcements', 'inactivity', 'languages', 'ai', 'packs'].map((s) => `/settings?tab=admin&section=${s}`),
-	`/settings?tab=admin&section=user&id=${ids.me}`,
-	`/groups/${ids.group}/admin`,
-	`/groups/${ids.group}/manage`,
-	`/groups/${ids.group}/invites`,
-	...['announcements', 'permissions', 'defaults', 'dictionaries', 'reports', 'corrections'].map((t) => `/groups/${ids.group}/admin/${t}`)
+	`/settings?tab=admin&section=user&id=${ids.me}`
 ];
 
 /** The pages a signed-out visitor sees. */
@@ -160,6 +162,15 @@ async function audit(page: Page, path: string, scheme: Scheme | null): Promise<F
 	const found: Finding[] = [];
 	// Every page, whatever state it is in, has one visible title the outline starts at (WCAG 1.3.1, 2.4.6).
 	if ((await page.locator('h1:visible').count()) === 0) found.push(`${path} [serious] page-has-h1: no visible h1`);
+	// Bars fixed or sticky over the page (the phone's bottom bar, a screen's action bar at the bottom): a target the page
+	// has scrolled under one is not a small target (Ruling 5 of the plan). For the check they sit in the flow; their own
+	// targets are checked there. Dialogs and sheets stay as they are.
+	await page.evaluate(() => {
+		for (const el of document.querySelectorAll<HTMLElement>('body *')) {
+			if (el.closest('dialog, [role="dialog"]')) continue;
+			if (['fixed', 'sticky'].includes(getComputedStyle(el).position)) el.style.position = 'static';
+		}
+	});
 	const result = await new AxeBuilder({ page }).withTags(TAGS).analyze();
 	return found.concat(
 		result.violations
@@ -175,7 +186,10 @@ async function auditAll(page: Page, paths: string[], scheme: Scheme | null, info
 			all.push(...(await audit(page, path, scheme)));
 		});
 	}
-	await info.attach('axe', { body: all.join('\n') || 'none', contentType: 'text/plain' });
+	// The whole list as a file (the failure message shortens long arrays).
+	const file = info.outputPath('axe.txt');
+	writeFileSync(file, `${all.join('\n')}\n`);
+	await info.attach('axe', { path: file, contentType: 'text/plain' });
 	expect(all, 'serious or critical axe violations').toEqual([]);
 }
 
@@ -209,7 +223,7 @@ for (const width of ['phone', 'desktop'] as const) {
 			await auditAll(page, ROUTES(ids), 'light', info);
 		});
 
-		test(`the admin area and a group's admin pages in qinqin Day (${width})`, async ({ page, learner, admin }, info) => {
+		test(`the admin area in qinqin Day (${width})`, async ({ page, learner, admin }, info) => {
 			const ids = await seed(learner, admin);
 			await useTheme(admin, DAY);
 			await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
