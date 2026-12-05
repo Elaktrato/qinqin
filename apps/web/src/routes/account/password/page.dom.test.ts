@@ -48,3 +48,15 @@ describe('the forced password change in the lighter look (#106)', () => {
 		expect(goto).toHaveBeenCalledWith('/', { replace: true });
 	});
 });
+
+describe('the ForcedPassword board (#368)', () => {
+	it('logo head, the rules under the new password, and "Sign out instead" signs out', async () => {
+		const logout = vi.spyOn(ctx.app.auth, 'logout').mockImplementation(() => undefined);
+		render(Page, { context: ctx.context });
+		expect(screen.getByRole('heading', { level: 1, name: 'Choose a new password' })).toBeTruthy();
+		expect(screen.getByRole('list', { name: 'Password rules' })).toBeTruthy();
+		expect(screen.getAllByRole('button', { name: 'Show password' }).length).toBeGreaterThanOrEqual(2);
+		await fireEvent.click(screen.getByRole('button', { name: 'Sign out instead' }));
+		expect(logout).toHaveBeenCalled();
+	});
+});

@@ -3,7 +3,6 @@
 	import { goto } from '$app/navigation';
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import Msg from '#lib/ui/Msg.svelte';
 	import { authErrorMessage } from '#lib/api/authErrors.ts';
 	import { checkReset, getAuthOptions, useReset } from '#lib/api/account.ts';
 	import { resetRequest } from '#lib/api/mfa.ts';
@@ -11,7 +10,8 @@
 	import { stepFor } from '#lib/account/loginFlow.ts';
 	import { DEFAULT_POLICY, confirmProblem, loadPasswordPolicy, passwordProblem, type PasswordPolicy } from '#lib/account/passwordRules.ts';
 	import PasswordRules from '#lib/account/PasswordRules.svelte';
-	import { Button, Field } from '#lib/ui/index.ts';
+	import { Button, Field, Icon, PasswordField } from '#lib/ui/index.ts';
+	import AuthScreen from '#lib/account/AuthScreen.svelte';
 	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
@@ -41,15 +41,21 @@
 				problem = authErrorMessage(err, t('auth.reset.linkInvalid'), 'reset');
 			}
 		}
-		if (!token) {
-			try {
-				mailReset = (await getAuthOptions()).passwordReset;
-			} catch {
-				mailReset = false;
-			}
+		// Whether mail can send a link: the request form, and "Send a new link" when a link no longer works.
+		try {
+			mailReset = (await getAuthOptions()).passwordReset;
+		} catch {
+			mailReset = false;
 		}
 		loaded = true;
 	});
+
+	/** A dead link: ask for a new one (the request form), without the old token. */
+	function askAgain() {
+		token = '';
+		problem = '';
+		error = '';
+	}
 
 	async function request(event: SubmitEvent) {
 		event.preventDefault();
@@ -95,65 +101,106 @@
 	<title>{pageTitle(t('auth.reset.title'))}</title>
 </svelte:head>
 
-<div class="page-body auth">
-	<h1>{t('auth.reset.title')}</h1>
-	{#if !loaded}
+{#if !loaded}
+	<AuthScreen title={t('auth.reset.title')} back={{ href: '/login', label: t('auth.mfa.backToSignIn') }}>
 		<p class="hint" role="status">{t('auth.reset.checking')}</p>
-	{:else if problem}
+	</AuthScreen>
+{:else if problem}
+	<AuthScreen title={t('auth.reset.linkGone')} back={{ href: '/login', label: t('auth.mfa.backToSignIn') }}>
 		<p class="error" role="alert">{problem}</p>
-		<p class="hint"><a href="/login">{t('auth.mfa.backToSignIn')}</a></p>
-	{:else if passwordChanged}
+		{#if mailReset}
+			<Button variant="primary" wide onclick={askAgain}>{t('auth.reset.sendNew')}</Button>
+		{:else}
+			<p class="hint">{t('auth.reset.askAdmin')}</p>
+		{/if}
+	</AuthScreen>
+{:else if passwordChanged}
+	<AuthScreen title={t('auth.reset.title')} back={{ href: '/login', label: t('auth.mfa.backToSignIn') }}>
 		<p role="status">{t('auth.reset.changed')}</p>
-		<p class="hint"><a href="/login">{t('auth.reset.goToSignIn')}</a></p>
-	{:else if token}
+		<Button variant="primary" wide href="/login">{t('auth.reset.goToSignIn')}</Button>
+	</AuthScreen>
+{:else if token}
+	<AuthScreen title={t('auth.forced.passwordTitle')} sub={t('auth.reset.forUser', { username })}>
 		<form onsubmit={submit}>
-			<p>
-				<Msg key="auth.reset.chooseFor" args={{ username }}>{#snippet strong(text: string)}<strong>{text}</strong>{/snippet}</Msg>
-			</p>
-			<Field
-				label={t('auth.reset.newPassword')}
-				type="password"
-				autocomplete="new-password"
-				aria-describedby="reset-password-rules"
-				bind:value={password}
-				required
-			/>
-			<PasswordRules id="reset-password-rules" {password} {username} {policy} />
-			<Field
-				label={t('auth.reset.repeat')}
-				type="password"
-				autocomplete="new-password"
-				bind:value={confirm}
-				required
-			/>
+			<div class="password">
+				<PasswordField
+					label={t('auth.reset.newPassword')}
+					autocomplete="new-password"
+					aria-describedby="reset-password-rules"
+					bind:value={password}
+					required
+				/>
+				<PasswordRules id="reset-password-rules" {password} {username} {policy} />
+			</div>
+			<PasswordField label={t('auth.reset.repeat')} autocomplete="new-password" bind:value={confirm} required />
+			<p class="hint">{t('auth.reset.signsOut')}</p>
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
-			<Button type="submit" variant="primary" busy={busy}
+			<Button type="submit" variant="primary" wide busy={busy}
 				>{busy ? t('auth.reset.saving') : t('auth.reset.submit')}</Button
 			>
 		</form>
-	{:else if mailReset}
+	</AuthScreen>
+{:else if mailReset}
+	<AuthScreen
+		title={t('auth.reset.forgotTitle')}
+		sub={requested ? undefined : t('auth.reset.requestIntro')}
+		back={{ href: '/login', label: t('auth.mfa.backToSignIn') }}
+	>
 		{#if requested}
-			<p role="status">{t('auth.reset.requested')}</p>
-			<p class="hint"><a href="/login">{t('auth.mfa.backToSignIn')}</a></p>
+			<div class="sent" role="status">
+				<Icon name="mail" size="l" />
+				<p>
+					<strong>{t('auth.reset.sentTitle')}</strong>
+					<span>{t('auth.reset.requested')}</span>
+				</p>
+			</div>
 		{:else}
 			<form onsubmit={request}>
-				<p>{t('auth.reset.requestIntro')}</p>
 				<Field
 					label={t('auth.emailLogin.login')}
 					name="login"
 					autocomplete="username"
+					autocapitalize="off"
+					spellcheck="false"
 					bind:value={login}
 					required
 				/>
 				{#if error}<p class="error" role="alert">{error}</p>{/if}
-				<Button type="submit" variant="primary" busy={busy}
+				<Button type="submit" variant="primary" wide busy={busy}
 					>{busy ? t('auth.emailLogin.sending') : t('auth.reset.send')}</Button
 				>
 			</form>
-			<p class="hint"><a href="/login">{t('auth.mfa.backToSignIn')}</a></p>
 		{/if}
-	{:else}
+	</AuthScreen>
+{:else}
+	<AuthScreen title={t('auth.reset.forgotTitle')} back={{ href: '/login', label: t('auth.mfa.backToSignIn') }}>
 		<p>{t('auth.reset.askAdmin')}</p>
-		<p class="hint"><a href="/login">{t('auth.mfa.backToSignIn')}</a></p>
-	{/if}
-</div>
+	</AuthScreen>
+{/if}
+
+<style>
+	.password {
+		display: grid;
+		gap: var(--space-2);
+	}
+	.hint {
+		font-size: var(--font-size-s);
+	}
+	.sent {
+		display: flex;
+		gap: var(--space-3);
+		padding-top: var(--space-4);
+		border-top: 1px solid var(--hair);
+		color: var(--readable-grade-good);
+	}
+	.sent p {
+		display: grid;
+		gap: var(--space-1);
+		color: var(--text);
+	}
+	.sent span {
+		font-size: var(--font-size-s);
+		line-height: var(--line-body);
+		color: var(--readable-muted);
+	}
+</style>
