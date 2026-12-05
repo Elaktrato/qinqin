@@ -67,5 +67,6 @@ bar. Either of you can end it; it ends with the week.
 - An administrator can switch friends off for the whole server or for a group with the **Friends** permission, and
   can limit members to contacting only their group admins with **Contact other members**; see
   [Users, registration and invites](Admin-users-and-registration#permissions-per-group).
-- Deleting your account removes your profile, friendships, requests, nudges and shared goals. They are not part of a
-  personal export.
+- Deleting your account removes your profile, friendships, requests, nudges and shared goals. Your profile (what you
+  wrote and who sees each part) is listed in your personal export for your information; restoring a backup never
+  changes it. Friendships, requests, nudges and shared goals are not part of the export.

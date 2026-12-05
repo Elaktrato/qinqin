@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"strings"
 	"testing"
+
+	"qinqin/internal/lang"
 )
 
 // The notification inbox (#365, docs/contracts/notifications/). groupEnv:
@@ -202,4 +204,58 @@ func init() {
 			}
 		}
 	}
+}
+
+// Deleting a group takes the inbox items about its challenges, announcements,
+// shared decks and shared notes with it (#365): they would open what no longer
+// exists and name a group that is gone.
+func TestDeletingAGroupForgetsItsInboxItems(t *testing.T) {
+	e := newGroupEnv(t)
+	if _, err := e.db.Exec(`INSERT INTO challenges (id, group_id, user_id, name, start_date, end_date, ranking, created_at)
+		VALUES (41, ?, ?, 'Reach your unit', '2020-01-01', '2099-12-31', 0, 't')`, e.group, e.annID); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := e.db.Exec(`INSERT INTO announcements (id, audience, group_id, severity, lang, title, body, starts_at, created_by, created_at, updated_at)
+		VALUES (42, 'groups', ?, 'info', 'en', 'Group news', 'b', '2020-01-01T00:00:00Z', ?, 't', 't')`, e.group, e.annID); err != nil {
+		t.Fatal(err)
+	}
+	e.db.Exec(`INSERT INTO announcement_groups (announcement_id, group_id) VALUES (42, ?)`, e.group)
+	in := inboxOf(t, e.url, e.ben)
+	if kindOf(in, "challenge") == nil {
+		t.Fatalf("no challenge item before %+v", in)
+	}
+	// A friend request item stays: it is not about the group.
+	e.want("POST", "/api/friend-requests", e.cat, map[string]any{"name": "ben"}, 202)
+	e.want("DELETE", "/api/admin/groups/"+e.group, e.root, map[string]any{"confirm": "Class 3B", "currentPassword": "Secret-pass-1-root"}, 204)
+	var left int
+	e.db.QueryRow(`SELECT COUNT(*) FROM notifications WHERE kind IN ('challenge', 'announcement') AND ref IN (41, 42)`).Scan(&left)
+	if left != 0 {
+		t.Errorf("%d items about the deleted group are left", left)
+	}
+	if fr := kindOf(inboxOf(t, e.url, e.ben), "friendRequest"); fr == nil {
+		t.Error("the friend request item went with the group")
+	}
+}
+
+// A deleted workspace's language leaves the profile (#364): a profile never
+// shows a language the person no longer studies.
+func TestDeletingAWorkspaceTakesItsLanguageOffTheProfile(t *testing.T) {
+	e := newGroupEnv(t)
+	lang.Register(lang.Zh{})
+	lang.Register(lang.Ja{})
+	zh := newWorkspace(t, e.url, e.ben, "zh", "Chinesisch")
+	newWorkspace(t, e.url, e.ben, "ja", "Japanisch")
+	e.want("PUT", "/api/profile", e.ben, map[string]any{"name": "Ben", "about": "", "languages": []string{"zh", "ja"}}, 200)
+	e.want("DELETE", "/api/workspaces/"+itoa(zh), e.ben, nil, 204)
+	me := e.profile(e.ben, "/api/profile", 200)
+	if len(me.Profile.Languages) != 1 || me.Profile.Languages[0] != "ja" {
+		t.Errorf("languages after deleting the Chinese workspace: %v", me.Profile.Languages)
+	}
+	// Another person sees the same (the about part shown to friends and groups; ann leads ben's group).
+	e.want("PUT", "/api/profile/privacy", e.ben, privacyBody("groups", "me", "me", "me", "me", true), 200)
+	if p := e.profile(e.ann, "/api/people/"+itoa(e.benID), 200); len(p.Profile.Languages) != 1 || p.Profile.Languages[0] != "ja" {
+		t.Errorf("ann sees languages %v", p.Profile.Languages)
+	}
+	// What is left can still be saved as it is.
+	e.want("PUT", "/api/profile", e.ben, map[string]any{"name": "Ben", "about": "", "languages": me.Profile.Languages}, 200)
 }

@@ -15,6 +15,9 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`reminders/settings.json`**: the row gains `people` (`friendRequests`, `cheers`, `social`, `journal`; a boolean,
   else `true`): which items are pushed; `journal` also governs #59's journal push and email. The push payload gains
   the kind `inbox` (`count` = unread, `route` `/notifications`).
+- **`backup/`**: `account.json` gains the optional `notifications` (each item without ids, the other person by user
+  name), for information only. Deleting an account removes the items it is the other person of; deleting a group
+  removes the items about its challenges, announcements, shared decks and notes.
 
 ## #364 — profiles: your page, another person's page, an audience per part (contract 146)
 
@@ -26,6 +29,9 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`friends/`**: the four switches are now the audiences of their parts (a stored 0 or 1 keeps its meaning);
   `PUT /api/friends/sharing` on keeps a wider audience; candidates leave out people with `groupRequests` off.
 - **`group-permissions/keys.json`**: `GET /api/people/{id}` under `social`.
+- **`backup/`**: `account.json` gains the optional `profile` (the fields and the audience of each part), for
+  information only: a restore never writes it. A profile shows only languages of the person's current workspaces (a
+  deleted workspace's language leaves it). `sample-v2/account.json` carries one.
 
 ## #361 — shared notes: share a mnemonic with all my groups (contract 142)
 

@@ -67,4 +67,6 @@ block probe); the caller's own routes reach nobody and are not gated.
 
 `friend_sharing` (migration 092) holds the audiences in its `streak`, `goal`, `week`, `course` columns and the new
 `about` and `group_requests` (migration 116). `profiles`: name, about, tint, languages; user data, removed with the
-account, not in a personal export yet (#364 ruling), kept on restore.
+account. Both are in the personal export's `account.json` (`profile`, `backup/README.md`) for information only and
+never restored: what other people see changes only by the person's own hand. The languages shown are those of the
+person's current workspaces (a deleted workspace's language leaves the profile).

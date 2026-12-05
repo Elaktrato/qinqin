@@ -23,7 +23,12 @@ account.json             {username, timeZones [{zone, from, createdAt}], feature
                          (i18n/language-tags.json); ownThemes optional (#311): your themes, each in the theme file's form;
                          groups optional (#313): [{name, role member|groupAdmin, status active|pending, joinedAt|null}], for information only;
                          blocks optional (#329): [{username, blockedAt}]; warnings optional (#329): [{source server|group,
-                         group name|null, reason, message, createdAt, seenAt|null}], both for information only
+                         group name|null, reason, message, createdAt, seenAt|null}], both for information only;
+                         profile optional (#364): {name, about, tint|null, languages, privacy {about, streak, goal, week,
+                         course: me|friends|groups|everyone, groupRequests}}; notifications optional (#365): [{kind, at,
+                         read, actor username|null, subject, detail, phase, count}], newest first; both for information
+                         only: a restore never writes them (what others see changes only by the person's own hand;
+                         the inbox names this server's people)
 account/avatar.jpg       optional (#189): the profile picture, its 256 px JPEG (manifest count `avatar`, 0 or 1)
 refs/entries.json        [{id, language, kind, extKey, written}]   entries any exported row refers to (cards, notes, edits, events)
 refs/dictionaries.json   [{id, packId}]                              dictionaries named by hiddenDictionaries

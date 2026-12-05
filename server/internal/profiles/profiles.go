@@ -246,7 +246,8 @@ func (s *Store) SetPrivacy(ctx context.Context, userID int64, p Privacy) error {
 	return nil
 }
 
-// FieldsOf reads what a person wrote (empty without a row).
+// FieldsOf reads what a person wrote (empty without a row); the languages
+// shown are those of their current workspaces.
 func (s *Store) FieldsOf(ctx context.Context, userID int64) (Fields, error) {
 	f := Fields{Languages: []string{}}
 	var tint sql.NullInt64
@@ -263,8 +264,20 @@ func (s *Store) FieldsOf(ctx context.Context, userID int64) (Fields, error) {
 		v := int(tint.Int64)
 		f.Tint = &v
 	}
-	if err := json.Unmarshal([]byte(langs), &f.Languages); err != nil || f.Languages == nil {
-		f.Languages = []string{}
+	var stored []string
+	if err := json.Unmarshal([]byte(langs), &stored); err != nil {
+		stored = nil
+	}
+	// Only languages the person still has a workspace in: a deleted
+	// workspace's language leaves the profile with it.
+	have, err := s.WorkspaceLanguages(ctx, userID)
+	if err != nil {
+		return Fields{}, err
+	}
+	for _, l := range stored {
+		if slices.Contains(have, l) {
+			f.Languages = append(f.Languages, l)
+		}
 	}
 	return f, nil
 }

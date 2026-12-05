@@ -62,4 +62,6 @@ declared social (#329's guard: the actors, with a block probe).
 ## Stored data
 
 `notifications` and `notification_push` (held, last sent): user data, removed with the account (an item whose actor is
-removed goes too); never in a personal export, never restored.
+removed goes too). Deleting a group removes the items about its challenges, announcements, shared decks and shared
+notes (`notify.ForgetGroup`). The items are in the personal export's `account.json` (`notifications`, without ids, the
+other person by user name) for information only, never restored; the push state is not exported.

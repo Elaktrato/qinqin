@@ -463,6 +463,14 @@ func TestExportAndRestoreDecisionsPerTable(t *testing.T) {
 			if tb.Export != auth.ExportRows || tb.Restore != auth.RestoreKeep {
 				t.Errorf("%s: exported for information, kept on restore", tb.Name)
 			}
+		case tb.Name == "profiles" || tb.Name == "friend_sharing" || tb.Name == "notifications":
+			// #364, #365: the profile, its audiences and the inbox are listed in
+			// account.json for information; a restore never writes them (what
+			// others see changes only by the person's own hand; the inbox names
+			// this server's people).
+			if tb.Export != auth.ExportRows || tb.Restore != auth.RestoreKeep {
+				t.Errorf("%s: exported for information, kept on restore", tb.Name)
+			}
 		case tb.Name == "library_deletions":
 			if tb.Export != auth.ExportSkip || tb.Restore != auth.RestoreDrop {
 				t.Errorf("library_deletions: skip export (sync bookkeeping), drop on restore")
@@ -658,5 +666,32 @@ func TestReenableRestartsInactivityClock(t *testing.T) {
 	}
 	if !clock.Valid || clock.String < "2026" || gone != 1 {
 		t.Errorf("after re-enabling: clock_from %v, state cleared %d", clock, gone)
+	}
+}
+
+// An inbox item whose other person is deleted goes with them (#365): the
+// deleted account must not stay named in someone else's inbox.
+func TestDeleteUserRemovesTheirItemsFromOthersInboxes(t *testing.T) {
+	sqlDB, users := usersFixture(t)
+	ctx := context.Background()
+	admin := mkUser(t, sqlDB, "alice", true)
+	a := mkUser(t, sqlDB, "doomed", false)
+	b := mkUser(t, sqlDB, "stays", false)
+	for _, q := range []string{
+		`INSERT INTO notifications (user_id, kind, actor_id, dedupe, created_at) VALUES (?2, 'cheer', ?1, 'cheer:a', 't')`,
+		`INSERT INTO notifications (user_id, kind, actor_id, dedupe, created_at) VALUES (?2, 'cheer', ?3, 'cheer:admin', 't')`,
+	} {
+		if _, err := sqlDB.Exec(q, a, b, admin); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := users.DeleteUser(ctx, admin, a, t.TempDir()); err != nil {
+		t.Fatal(err)
+	}
+	var mine, other int
+	sqlDB.QueryRow(`SELECT COUNT(*) FROM notifications WHERE actor_id = ?`, a).Scan(&mine)
+	sqlDB.QueryRow(`SELECT COUNT(*) FROM notifications WHERE user_id = ?`, b).Scan(&other)
+	if mine != 0 || other != 1 {
+		t.Errorf("after deleting the actor: %d of their items left, %d items of the other person (want 0 and 1)", mine, other)
 	}
 }
