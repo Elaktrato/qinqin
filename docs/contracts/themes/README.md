@@ -158,7 +158,7 @@ values. The person's adjustments scale two of them: `--radius` (corners: 4 / 10 
 | `--ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` — every transition |
 | `--focus-ring` | `2px solid var(--focus-colour)` — every `:focus-visible` outline (forced colours: `Highlight`) |
 | `--focus-ring-offset` | `2px` |
-| `--hit` | `2.75rem` — the smallest touch target (44px) on coarse pointers |
+| `--hit` | `clamp(44px, 2.75rem, 56px)` — the smallest touch target: 44px, growing with the text size up to 56px (#369) |
 | `--control-primary` | `3.25rem` — the one primary button of a view, 52px high (v0.11.0 design §5) |
 | `--control-secondary` | `3rem` — secondary buttons, 48px high |
 | `--row-min` | `2.875rem` — the lowest row (46px; rows are 46–58px with a 1px `--hair` under each) |

@@ -65,7 +65,9 @@
 	/* Focus, touch targets, stacking. */
 	--focus-ring: 2px solid var(--focus-colour);
 	--focus-ring-offset: 2px;
-	--hit: 2.75rem;
+	/* A touch target: 44px, growing with the text size up to 56px (#369: five tab-bar items and the top bar's three
+	   buttons still fit a 360px phone at 200 % text). */
+	--hit: clamp(44px, 2.75rem, 56px);
 	/* The v0.11.0 type and sizes (design §5, #354): titles and big numbers up
 	   to 800, upper-case 12px section headings, the 52px primary and 48px
 	   secondary buttons, 46px rows; button and sheet corners follow the
@@ -135,6 +137,13 @@ body {
 	/* A word longer than its box breaks instead of pushing the page sideways (#296): German compounds
 	   ("Grammatikwiederholung") are wider than a 360 px heading (#144). */
 	overflow-wrap: break-word;
+}
+
+/* A link that brings no style of its own (#369): the readable accent, underlined — never the browser's blue and
+   purple, which fail the contrast check on the dark themes. Zero specificity, so every component's own link style
+   wins. */
+:where(a:link, a:visited) {
+	color: var(--reading-accent);
 }
 
 /* The element SvelteKit mounts into (app.html): no box of its own. A class rule, not an inline style attribute, which

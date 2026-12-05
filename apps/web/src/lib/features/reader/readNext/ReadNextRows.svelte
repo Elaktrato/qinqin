@@ -3,7 +3,7 @@
 	// words", a band chip on a fallback row, and a link — or, for a graded reader not in the library yet, Read (added,
 	// then opened). No reading is printed (plan, Ruling 19).
 	import { t } from '#lib/i18n/index.ts';
-	import { Button, Chip } from '#lib/ui/index.ts';
+	import { Button, Tag } from '#lib/ui/index.ts';
 	import type { ReadNextCandidate } from './api';
 	import type { Ranked } from './suggest';
 	import { bandText, candidateHref, figuresText, whereText } from './display';
@@ -33,7 +33,7 @@
 				<span class="where">{whereText(candidate)}</span>
 				<span class="figures">
 					{figuresText(candidate)}
-					{#if band !== 'right'}<Chip>{bandText(band)}</Chip>{/if}
+					{#if band !== 'right'}<Tag>{bandText(band)}</Tag>{/if}
 				</span>
 				{#if candidate.sampled}<span class="where">{t('reader.readNext.sampled')}</span>{/if}
 			</div>

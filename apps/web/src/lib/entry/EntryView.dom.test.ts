@@ -522,7 +522,7 @@ describe('the Entry and Character boards (#361)', () => {
 		const tree = await screen.findByRole('group', { name: 'Parts of 故' });
 		expect(within(tree).getByRole('link', { name: '古, old' }).getAttribute('href')).toBe('/entry/2');
 		const words = await screen.findByRole('list', { name: 'Words starting with 故' });
-		expect(within(words).getByRole('link', { name: '故乡' }).getAttribute('href')).toBe('/entry/9');
+		expect(within(words).getByRole('link', { name: /^故乡/ }).getAttribute('href')).toBe('/entry/9');
 		expect(vi.mocked(search)).toHaveBeenCalledWith('zh', '故', expect.objectContaining({ kind: 'word' }));
 	});
 });

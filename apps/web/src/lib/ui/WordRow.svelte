@@ -1,8 +1,9 @@
 <script lang="ts">
 	// A dictionary row (v0.11.0 design §5, §9, §12; Dictionary, Lookups, Character boards; #361): the word large,
 	// beside it the reading in the accent, the first meaning (one line, muted) and the tags (TagList: level first, at
-	// most three, "+n"), and the small mastery ring at the end. The whole row is one link (or button) named by the
-	// word; the reading, meaning, tags and ring describe it, so a screen reader hears the word first.
+	// most three, "+n"), and the small mastery ring at the end. The whole row is one link (or button) named by what it
+	// shows, the word first, then the reading, meaning, tags and ring (#369: the visible text is the name, WCAG 2.5.3, so
+	// a voice user can say the meaning too).
 	//
 	// API: <WordRow word href? onclick? reading? readingLang? gloss? tags? ring? lang? selected? id? tabindex? onkeydown? />
 	//   word         the written form; lang its language (zh-Hans, ja, …)
@@ -48,11 +49,6 @@
 	} = $props();
 
 	const uid = $props.id();
-	const described = $derived(
-		[reading ? `${uid}-r` : '', gloss ? `${uid}-g` : '', tags.length > 0 ? `${uid}-t` : '', ring ? `${uid}-m` : '']
-			.filter(Boolean)
-			.join(' ') || undefined
-	);
 </script>
 
 {#snippet inner()}
@@ -73,8 +69,6 @@
 		{href}
 		{id}
 		{tabindex}
-		aria-label={word}
-		aria-describedby={described}
 		aria-current={selected ? 'true' : undefined}
 		{onclick}
 		{onkeydown}
@@ -90,8 +84,6 @@
 		class:selected
 		{id}
 		{tabindex}
-		aria-label={word}
-		aria-describedby={described}
 		{onclick}
 		{onkeydown}>{@render inner()}</button
 	>
@@ -123,8 +115,8 @@
 		padding-inline: var(--space-3);
 	}
 	.word {
-		flex: 0 0 auto;
-		min-width: 4rem;
+		flex: 0 1 auto;
+		min-width: min(4rem, 30%);
 		font-family: var(--font-hanzi);
 		font-size: calc(var(--font-size-xl) * 1.08 * min(var(--study-scale, 1), 1.5));
 		font-weight: var(--weight-medium);
@@ -137,7 +129,10 @@
 		flex-direction: column;
 		gap: calc(var(--space-1) - 1px);
 	}
+	/* At 200 % text the line gives way, not the screen (#369): the reading wraps, the tags are clipped (TagList's
+	   "+n" already says there are more). */
 	.reading {
+		overflow-wrap: anywhere;
 		color: var(--reading-accent);
 		font-size: var(--font-size-m);
 		font-weight: var(--weight-bold);
@@ -151,6 +146,7 @@
 	}
 	.tags {
 		margin-top: calc(var(--space-1) - 1px);
+		overflow: hidden;
 	}
 	.ring {
 		flex: 0 0 auto;

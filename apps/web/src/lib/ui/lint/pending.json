@@ -2,19 +2,8 @@
 	"colour": [],
 	"opacity": [],
 	"weight": [],
-	"caps": [
-		"lib/entry/EntryEditForm.svelte"
-	],
-	"border": [
-		"lib/features/journal/EntryEditor.svelte",
-		"lib/features/reader/BookView.svelte",
-		"lib/features/reader/PopupFrameView.svelte",
-		"lib/features/reader/ReaderRail.svelte",
-		"lib/notes/NoteAnswer.svelte",
-		"lib/weekly/WeekStrip.svelte"
-	],
-	"shadow": [
-		"lib/activity/ActivityHeatmap.svelte"
-	],
+	"caps": [],
+	"border": [],
+	"shadow": [],
 	"control": []
 }

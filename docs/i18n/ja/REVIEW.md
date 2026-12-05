@@ -1,5 +1,21 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## The last pass: theme editor, scheduling page, signed-in devices (2026-12-05, #369)
+
+Three new keys (`settings.themeEditor.defaultAccentChoice`, `study.sched.backToSettings`,
+`settings.account.sessions.signOutNamed`), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort
+high`, no tools) with their screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `study.sched.backToSettings` 「スケジュール設定に戻る」 (the usual compound).
+- `defaultAccentChoice` 「既定のアクセント」 and `signOutNamed` 「{device}からログアウト」: OK from both (既定 is the
+  catalogue's word, 28 uses against 4 of デフォルト). R1's optional space before から is not taken: the device label
+  is the browser's, which may end in kana.
+- Nine retired keys deleted from every catalogue (as in de).
+- Second round (the same day): `reader.entry.masteryStats`, `search.parts.intro`, `search.parts.greyed`, read by two
+  more reviewer runs (R1, R2). Both: `search.parts.greyed` 「グレーの部品を加えると、該当する文字がなくなります。」
+  (shorter, condition and result stated directly). R2 taken for `search.parts.intro` 「文字の中に見える部品を選んで
+  ください。選ぶほど候補が絞られます。」 (見えている alone can read as "shown on screen"; R1 had it OK).
+  `masteryStats`: OK from both.
+
 ## Server admin, part 2: the sections, Packs, Languages, AI, Moderation (2026-12-05, #367)
 
 Sixty-one new or changed keys of the restyled admin sections and the new activity-log actions, read by two

@@ -15,7 +15,7 @@
 	import { formatSize } from '#lib/admin/storageView.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { Button, Section } from '#lib/ui/index.ts';
+	import { Button, ConfirmSheet, Row, Section, Select } from '#lib/ui/index.ts';
 
 	let { groupId, canAdd = true }: { groupId?: number; canAdd?: boolean } = $props();
 
@@ -27,7 +27,8 @@
 	let file = $state<File | null>(null);
 	let fileInput = $state<HTMLInputElement | null>(null);
 	let busy = $state(false);
-	let confirming = $state<number | null>(null);
+	let confirming = $state<ScopedDictionary | null>(null);
+	let removeError = $state('');
 
 	async function load(): Promise<void> {
 		try {
@@ -64,19 +65,21 @@
 	async function remove(id: number): Promise<void> {
 		if (busy) return;
 		busy = true;
-		error = '';
+		removeError = '';
 		try {
 			await removeScopedDictionary(base, id);
 			confirming = null;
 			await load();
 		} catch (err) {
-			error = errorText(err, t('packs.scoped.removeError'));
+			removeError = errorText(err, t('packs.scoped.removeError'));
 		} finally {
 			busy = false;
 		}
 	}
 </script>
 
+<!-- A group's dictionaries (#318) in open style (#369): the dictionaries as rows, removing one as red text confirmed in
+     the sheet, adding as a file, its language and one filled action. -->
 <Section title={groupId === undefined ? t('packs.scoped.mineTitle') : t('packs.scoped.groupTitle')}>
 	<p class="hint">{groupId === undefined ? t('packs.scoped.mineHint') : t('packs.scoped.groupHint')}</p>
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
@@ -84,31 +87,29 @@
 		{#if list.length === 0}
 			<p class="hint" data-testid="scoped-dictionaries-empty">{t('packs.scoped.empty')}</p>
 		{:else}
-			<ul class="rows" data-testid="scoped-dictionaries">
+			<div class="rows" data-testid="scoped-dictionaries">
 				{#each list as d (d.id)}
-					<li>
-						<div class="what">
-							<strong>{d.name}</strong>
-							<span class="hint">{languageLabel(d.language)} · {formatSize(d.bytes)}</span>
-							{#if d.attribution}<span class="hint">{t('packs.scoped.credit', { attribution: d.attribution, license: d.license })}</span>{/if}
-						</div>
-						{#if confirming === d.id}
-							<span class="confirm">
-								<Button tone="danger" disabled={busy} onclick={() => remove(d.id)}>{t('packs.scoped.removeConfirm')}</Button>
-								<Button variant="secondary" disabled={busy} onclick={() => (confirming = null)}>{t('packs.scoped.keep')}</Button>
-							</span>
-						{:else}
-							<Button variant="secondary" disabled={busy} onclick={() => (confirming = d.id)}>{t('packs.scoped.remove')}</Button>
-						{/if}
-					</li>
+					<Row
+						label={d.name}
+						sub={[`${languageLabel(d.language)} · ${formatSize(d.bytes)}`, d.attribution ? t('packs.scoped.credit', { attribution: d.attribution, license: d.license }) : '']
+							.filter(Boolean)
+							.join(' · ')}
+					>
+						{#snippet trail()}
+							<Button variant="plain" tone="danger" disabled={busy} onclick={() => ((confirming = d), (removeError = ''))}
+								>{t('packs.scoped.remove')}</Button
+							>
+						{/snippet}
+					</Row>
 				{/each}
-			</ul>
+			</div>
 		{/if}
 	{/if}
 	{#if canAdd}
 		<form class="add" onsubmit={add}>
-			<label>
-				<span>{t('packs.scoped.file')}</span>
+			<label class="file">
+				<span class="file-label">{t('packs.scoped.file')}</span>
+				{#if file}<span class="file-name">{file.name}</span>{/if}
 				<input
 					bind:this={fileInput}
 					type="file"
@@ -117,66 +118,78 @@
 					onchange={(e) => (file = (e.currentTarget as HTMLInputElement).files?.[0] ?? null)}
 				/>
 			</label>
-			<label>
-				<span>{t('packs.upload.language')}</span>
-				<select bind:value={language} disabled={busy}>
-					<option value="">{t('packs.upload.languageFromFile')}</option>
-					{#each languages as code (code)}
-						<option value={code}>{languageLabel(code)}</option>
-					{/each}
-				</select>
-			</label>
-			<Button type="submit" disabled={!file || busy}>{busy ? t('packs.scoped.adding') : t('packs.scoped.add')}</Button>
+			<Select
+				label={t('packs.upload.language')}
+				bind:value={language}
+				disabled={busy}
+				options={[{ value: '', label: t('packs.upload.languageFromFile') }, ...languages.map((code) => ({ value: code, label: languageLabel(code) }))]}
+			/>
+			<div><Button type="submit" variant="filled" busy={busy} disabled={!file}>{busy ? t('packs.scoped.adding') : t('packs.scoped.add')}</Button></div>
 		</form>
 	{:else if groupId === undefined}
 		<p class="hint" data-testid="scoped-dictionaries-denied">{t('packs.scoped.denied')}</p>
 	{/if}
 </Section>
 
+<ConfirmSheet
+	open={confirming !== null}
+	title={t('settings.dictionary.removeTitle', { name: confirming?.name ?? '' })}
+	text={t('settings.dictionary.removeText')}
+	confirmLabel={t('packs.scoped.removeConfirm')}
+	busy={busy}
+	error={removeError}
+	oncancel={() => (confirming = null)}
+	onconfirm={() => confirming && void remove(confirming.id)}
+/>
+
 <style>
 	.rows {
-		list-style: none;
 		margin: 0 0 var(--space-3);
-		padding: 0;
-	}
-	.rows li {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-2);
-		padding: var(--space-2) 0;
-		border-bottom: 1px solid var(--hair);
-	}
-	.what {
-		display: flex;
-		flex-direction: column;
-		min-width: 0;
-		overflow-wrap: anywhere;
-	}
-	.confirm {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
 	}
 	.add {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: end;
+		display: grid;
 		gap: var(--space-3);
+		max-width: 30rem;
 	}
-	.add label {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-1);
-		min-width: 0;
-		max-width: 100%;
+	/* A file picker as a row (#369): the native input stays, visually hidden inside its label, so the row is the
+	   target and the input keeps its name; focus shows on the row. */
+	.file {
+		position: relative;
+		display: grid;
+		gap: calc(var(--space-1) / 2);
+		min-height: var(--row-min);
+		align-content: center;
+		padding-block: var(--space-2);
+		border-bottom: 1px solid var(--hair);
+		cursor: pointer;
 	}
-	.add input {
-		max-width: 100%;
+	.file:focus-within {
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
+	}
+	.file input {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		width: 100%;
+		cursor: pointer;
+	}
+	.file-label {
+		font-weight: var(--weight-strong);
+		color: var(--reading-accent);
+	}
+	.file-name {
+		font-size: var(--font-size-xs);
+		color: var(--readable-muted);
+		overflow-wrap: anywhere;
 	}
 	.hint {
+		margin: 0;
 		color: var(--readable-muted);
-		font-size: var(--font-size-label);
+	}
+	.error {
+		color: var(--readable-bad);
+		padding-inline-start: var(--space-2);
+		border-inline-start: 3px solid var(--bad);
 	}
 </style>

@@ -83,9 +83,11 @@ describe('pages keep clear of the bar (phone frame, bar showing)', () => {
 	});
 
 	it('fixed toasts at the bottom of a page rise above the bar', () => {
-		for (const path of ['lib/features/flashcards/browse/CardBrowser.svelte', 'routes/study/scheduling/+page.svelte']) {
+		for (const path of ['lib/features/flashcards/browse/CardBrowser.svelte', 'lib/ui/UndoStrip.svelte']) {
 			expect(read(path)).toContain('max(var(--bottom-bar-space, 0px), env(safe-area-inset-bottom, 0px))');
 		}
+		// The scheduling page's undo is the library's strip (#369).
+		expect(read('routes/study/scheduling/+page.svelte')).toContain('<UndoStrip');
 	});
 });
 

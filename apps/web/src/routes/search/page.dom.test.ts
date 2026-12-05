@@ -232,7 +232,7 @@ describe('search page', () => {
 		searchMock.mockResolvedValue([hit(7, '勤奋')]);
 		setUrl('/search?q=qin');
 		render(Page, { context: ctx.context });
-		const link = await screen.findByRole('link', { name: '勤奋' });
+		const link = await screen.findByRole('link', { name: /^勤奋/ });
 		await fireEvent.click(link);
 		expect(vi.mocked(goto).mock.calls[0][0]).toBe('/search?q=qin&e=7');
 		expect(recordLookup).toHaveBeenCalledTimes(1);
@@ -243,7 +243,7 @@ describe('search page', () => {
 		getEntryMock.mockResolvedValue(entry(7, '勤奋'));
 		setUrl('/search?q=qin');
 		render(Page, { context: ctx.context });
-		const link = await screen.findByRole('link', { name: '勤奋' });
+		const link = await screen.findByRole('link', { name: /^勤奋/ });
 		await fireEvent.click(link);
 		expect(vi.mocked(goto).mock.calls[0][1]).toEqual({
 			replace: false,
@@ -261,7 +261,7 @@ describe('search page', () => {
 		searchMock.mockResolvedValue([hit(7, '勤奋')]);
 		setUrl('/search?q=qin');
 		render(Page, { context: ctx.context });
-		const link = await screen.findByRole('link', { name: '勤奋' });
+		const link = await screen.findByRole('link', { name: /^勤奋/ });
 		link.focus();
 		await fireEvent.click(link);
 		expect(vi.mocked(goto).mock.calls[0][1]).toEqual({
@@ -275,7 +275,7 @@ describe('search page', () => {
 		searchMock.mockResolvedValue([hit(1, 'a'), hit(2, 'b'), hit(3, 'c')]);
 		setUrl('/search?q=x');
 		render(Page, { context: ctx.context });
-		const rows = await screen.findAllByRole('link', { name: /^[abc]$/ });
+		const rows = await screen.findAllByRole('link', { name: /^[abc]\b/ });
 		expect(rows.map((r) => r.getAttribute('tabindex'))).toEqual(['0', '-1', '-1']);
 		rows[0].focus();
 		await fireEvent.keyDown(rows[0], { key: 'ArrowDown' });
@@ -300,7 +300,7 @@ describe('search page', () => {
 		// Follow the link as the browser would.
 		setUrl('/search?q=qin');
 		await tick();
-		const row = await screen.findByRole('link', { name: '勤劳' });
+		const row = await screen.findByRole('link', { name: /^勤劳/ });
 		await waitFor(() => expect(document.activeElement).toBe(row));
 	});
 
@@ -311,7 +311,7 @@ describe('search page', () => {
 		render(Page, { context: ctx.context });
 		const status = await screen.findByRole('status');
 		await waitFor(() => expect(status.textContent).toBe('2 results for “qin”.'));
-		await fireEvent.click(await screen.findByRole('link', { name: '勤奋' }));
+		await fireEvent.click(await screen.findByRole('link', { name: /^勤奋/ }));
 		expect(status.textContent).toBe('2 results for “qin”.');
 	});
 
@@ -575,7 +575,7 @@ describe('the search layout switch (#104)', () => {
 		searchMock.mockResolvedValue([hit(7, '勤奋')]);
 		setUrl('/search?q=qin');
 		render(Page, { context: ctx.context });
-		await screen.findByRole('link', { name: '勤奋' });
+		await screen.findByRole('link', { name: /^勤奋/ });
 		await new Promise((r) => setTimeout(r, 0));
 		expect(getEntryMock).not.toHaveBeenCalled();
 	});
@@ -639,8 +639,8 @@ describe('the Dictionary views (#361)', () => {
 		expect(within(strip).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/entry/1', '/entry/2', '/entry/4']);
 		const words = screen.getByRole('list', { name: 'Words' });
 		// 安顾 does not start with gu.
-		expect(within(words).queryByRole('link', { name: '安顾' })).toBeNull();
-		expect(within(words).getByRole('link', { name: '故乡' })).toBeTruthy();
+		expect(within(words).queryByRole('link', { name: /^安顾/ })).toBeNull();
+		expect(within(words).getByRole('link', { name: /^故乡/ })).toBeTruthy();
 	});
 
 	it('a syllable with a tone (gu4) keeps that tone; the URL tone 0 shows all', async () => {

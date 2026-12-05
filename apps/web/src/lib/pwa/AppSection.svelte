@@ -95,7 +95,7 @@
 		{#if view.storageLine}<p class="hint">{view.storageLine}</p>{/if}
 		{#if view.showClear}
 			<p>
-				<Button tone="danger" onclick={() => void clear()} disabled={busy}>{t('pwa.app.clear')}</Button>
+				<Button variant="plain" tone="danger" onclick={() => void clear()} disabled={busy}>{t('pwa.app.clear')}</Button>
 			</p>
 			<p class="hint" role="status">
 				{cleared ? t('pwa.app.cleared') : ''}

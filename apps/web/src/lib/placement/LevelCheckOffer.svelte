@@ -5,7 +5,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { getStudyData } from '#lib/studycore/data.ts';
-	import { Button, Chip } from '#lib/ui/index.ts';
+	import { Button, Tag } from '#lib/ui/index.ts';
 	import { declarableSchemes } from './levels';
 	import { isLevelCheckDismissed, setLevelCheckDismissed, shouldOfferLevelCheck } from './levelCheckOffer';
 
@@ -50,7 +50,7 @@
 
 {#if show && workspace}
 	<section class="offer" aria-labelledby="level-check-offer-title" data-testid="level-check-offer">
-		<h2 id="level-check-offer-title">{t('app.home.levelCheckTitle')} <Chip tone="accent">{t('settings.levelCheck.experimental')}</Chip></h2>
+		<h2 id="level-check-offer-title">{t('app.home.levelCheckTitle')} <Tag tone="accent">{t('settings.levelCheck.experimental')}</Tag></h2>
 		<p>{t('app.home.levelCheckText')}</p>
 		<div class="row">
 			<a class="open" href="/settings?tab=known#level-check">{t('app.home.levelCheckAction')}</a>

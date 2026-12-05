@@ -8,7 +8,7 @@
 	import { tick } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang, wordReadingLang } from '#lib/i18n/lang.ts';
-	import { Chip } from '#lib/ui/index.ts';
+	import { Tag } from '#lib/ui/index.ts';
 	import type { RomanisationView } from '#lib/languages/useRomanisation.ts';
 	import type { BrowseRow } from './browseRows';
 	import type { SortDir, SortKey } from './query';
@@ -261,7 +261,7 @@
 								<button type="button" class="open word" lang={studyLang(language)} onclick={(e) => activate(e, row, index)} onkeydown={(e) => rowKey(e, index)}
 									>{row.written}</button
 								>
-								{#if row.suspended}<Chip>{t('flashcards.browse.state.suspended')}</Chip>{/if}
+								{#if row.suspended}<Tag>{t('flashcards.browse.state.suspended')}</Tag>{/if}
 							</span>
 							{#if showReading}
 								<span role="cell" class="c-reading muted" lang={wordReadingLang(language)}>{roman.text(row.reading, language)}</span>

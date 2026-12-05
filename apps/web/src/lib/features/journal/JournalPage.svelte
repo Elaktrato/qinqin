@@ -275,12 +275,18 @@
 			display: inline-block;
 		}
 	}
+	/* Desktop (#369): the entries 16rem wide so their rows do not wrap word by word; the list view shows its page
+	   again between the entries and the margin (it was hidden from 45rem on and never came back, which left the
+	   third column empty). */
 	@media (min-width: 62.5rem) {
 		.journal-grid.list {
-			grid-template-columns: 13rem minmax(0, 1fr) 16rem;
+			grid-template-columns: 16rem minmax(0, 1fr) 16rem;
+		}
+		.journal-grid.list .empty-page {
+			display: grid;
 		}
 		.journal-grid.entry {
-			grid-template-columns: 13rem minmax(0, 1fr);
+			grid-template-columns: 16rem minmax(0, 1fr);
 		}
 		.journal-grid.list .entries-col,
 		.journal-grid.entry .entries-col {

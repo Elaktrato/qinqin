@@ -44,6 +44,7 @@
 	import HintShown from '../face/HintShown.svelte';
 	import { usePrimary } from '../face/cardFace.svelte';
 	import ShadowControl from '#lib/speaking/ShadowControl.svelte';
+	import { prefersReducedMotion } from '#lib/ui/water.ts';
 
 	interface Props {
 		item: FlowItem;
@@ -157,7 +158,8 @@
 	function keepInView(): void {
 		const el = field;
 		if (!el) return;
-		const centre = () => el.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
+		// Reduced motion (#369): the jump is instant.
+		const centre = () => el.scrollIntoView?.({ block: 'center', behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
 		setTimeout(centre, 300);
 		const vv = typeof window === 'undefined' ? undefined : window.visualViewport;
 		if (!vv) return;

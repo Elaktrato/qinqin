@@ -296,8 +296,9 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 2.125rem;
-		height: 2.125rem;
+		/* Never wider than its seventh of the row (200 % text, #369). */
+		width: min(2.125rem, 100%);
+		aspect-ratio: 1;
 	}
 	.date {
 		display: flex;
@@ -315,13 +316,15 @@
 	}
 	.study-row {
 		display: flex;
+		/* The quick icons go under Study all when the row does not fit (200 % text, #369). */
+		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--space-2);
 		padding: var(--space-4) 0;
 	}
 	.study-all {
 		flex: 1;
-		min-width: 0;
+		min-width: min(100%, 8rem);
 	}
 	.level {
 		display: grid;

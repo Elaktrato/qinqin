@@ -15,7 +15,7 @@
 	import { languageName } from '#lib/i18n/format.ts';
 	import { SUPPORTED_LANGUAGES } from '#lib/i18n/negotiate.ts';
 	import { keyedData } from '#lib/sync/keyed.ts';
-	import { Button, Field, Section, SectionHeading, Select, Tag } from '#lib/ui/index.ts';
+	import { Button, CheckRow, Field, Section, SectionHeading, Select, Tag } from '#lib/ui/index.ts';
 	import { captureAppearance, captureStudy, fieldsSet, withDeck, withFeature, withWorkspace, withWorkspaceChange, withoutWorkspace } from './editor';
 	import { deckKey, FIELDS, parseProfile, type Deck, type Field as ApplyField, type Profile } from './profile';
 	const DECK_STARTER = 'starter';
@@ -351,17 +351,12 @@
 		{#if setFields.length === 0}
 			<p class="muted">{t('groups.defaults.apply.nothing')}</p>
 		{:else}
-			<ul class="rows" aria-describedby={`${uid}-apply`}>
+			<div role="group" aria-describedby={`${uid}-apply`}>
 				{#each setFields as field (field)}
-					<li>
-						<label class="check">
-							<input type="checkbox" checked={applyFields.includes(field)} disabled={busy}
-								onchange={(e) => toggleField(field, e.currentTarget.checked)} />
-							<span>{t(FIELD_LABEL[field])}</span>
-						</label>
-					</li>
+					<CheckRow label={t(FIELD_LABEL[field])} checked={applyFields.includes(field)} disabled={busy}
+						onchange={(on) => toggleField(field, on)} />
 				{/each}
-			</ul>
+			</div>
 			{#if preview !== null}<p role="status">{t('groups.defaults.apply.count', { count: preview })}</p>{/if}
 			<div class="actions">
 				<Button disabled={busy || applyFields.length === 0} onclick={() => runApply(true)}>{t('groups.defaults.apply.preview')}</Button>
@@ -420,13 +415,6 @@
 		gap: var(--space-2);
 		align-items: end;
 		min-width: 0;
-	}
-
-	.check {
-		display: flex;
-		gap: var(--space-2);
-		align-items: center;
-		min-height: 44px;
 	}
 
 	.muted {

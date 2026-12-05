@@ -27,7 +27,7 @@
 	import { fallbackTheme } from '#lib/theme/fallback.ts';
 	import type { Theme } from '#lib/theme/types.ts';
 	import { saveFile } from '#lib/native/files.ts';
-	import { Button, Dialog, Field, Section, Select } from '#lib/ui/index.ts';
+	import { Button, ConfirmSheet, Field, InlineChoice, PageHead, Section, Select } from '#lib/ui/index.ts';
 	import { useApp } from '#lib/context/context.ts';
 	import type { ThemeStore } from '#lib/theme/store.svelte.ts';
 	import ColorField from './ColorField.svelte';
@@ -225,11 +225,12 @@
 	} as const;
 </script>
 
-<div class="editor">
+<div class="page-body editor">
+	<!-- SettingsTheme board (#369): the screen head with the way back to Appearance, the preview, then the controls in
+	     open sections; deleting is red text at the end, confirmed in a sheet. -->
 	<header class="intro">
-		<h1>{t('settings.themeEditor.title')}</h1>
+		<PageHead title={t('settings.themeEditor.title')} back="/settings?tab=appearance" backLabel={t('settings.themeEditor.back')} />
 		<p class="hint">{t('settings.themeEditor.hint')}</p>
-		<p><a href="/settings?tab=appearance">{t('settings.themeEditor.back')}</a></p>
 	</header>
 
 	<div class="preview-column">
@@ -248,41 +249,50 @@
 
 		<Field label={t('settings.themeEditor.name')} bind:value={draft.name} oninput={clearMessages} error={nameOK ? '' : t('settings.themeEditor.badName')} maxlength={64} />
 
-		<fieldset class="scheme">
-			<legend>{t('settings.themeEditor.scheme')}</legend>
-			<label><input type="radio" name="theme-scheme" value="light" checked={draft.scheme === 'light'} onchange={() => edit({ ...draft, scheme: 'light' })} /><span>{t('settings.appearance.slot.light')}</span></label>
-			<label><input type="radio" name="theme-scheme" value="dark" checked={draft.scheme === 'dark'} onchange={() => edit({ ...draft, scheme: 'dark' })} /><span>{t('settings.appearance.slot.dark')}</span></label>
-		</fieldset>
+		<InlineChoice
+			label={t('settings.themeEditor.scheme')}
+			value={draft.scheme}
+			options={[
+				{ value: 'light', label: t('settings.appearance.slot.light') },
+				{ value: 'dark', label: t('settings.appearance.slot.dark') }
+			]}
+			onchange={(v) => edit({ ...draft, scheme: v === 'dark' ? 'dark' : 'light' })}
+		/>
 
 		{#each TOKEN_GROUPS as group (group.id)}
-			<fieldset class="group">
-				<legend>{t(GROUP_LABELS[group.id])}</legend>
-				{#each group.keys as key (key)}
-					<ColorField label={t(TOKEN_LABELS[key])} value={draft.colors[key]} onchange={(hex) => edit(withColor(draft, key, hex))} />
-				{/each}
-			</fieldset>
+			<Section title={t(GROUP_LABELS[group.id])} level={2}>
+				<div class="group">
+					{#each group.keys as key (key)}
+						<ColorField label={t(TOKEN_LABELS[key])} value={draft.colors[key]} onchange={(hex) => edit(withColor(draft, key, hex))} />
+					{/each}
+				</div>
+			</Section>
 		{/each}
 
-		<fieldset class="group">
-			<legend>{t('settings.themeEditor.group.accents')}</legend>
-			<p class="hint">{t('settings.themeEditor.accentsHint')}</p>
-			{#each accentKeys as key (key)}
-				<div class="accent">
-					<ColorField label={t('settings.themeEditor.token.accentNamed', { name: key })} value={draft.accents[key]} onchange={(hex) => edit(withAccent(draft, key, hex))} />
-					<div class="accent-actions">
-						<label class="default"
-							><input type="radio" name="theme-default-accent" value={key} checked={draft.defaultAccent === key} onchange={() => edit({ ...draft, defaultAccent: key })} /><span
-								>{t('settings.themeEditor.defaultAccent')}</span
-							></label
-						>
+		<Section title={t('settings.themeEditor.group.accents')} level={2}>
+			<div class="group">
+				<p class="hint">{t('settings.themeEditor.accentsHint')}</p>
+				{#each accentKeys as key (key)}
+					<div class="accent">
+						<ColorField label={t('settings.themeEditor.token.accentNamed', { name: key })} value={draft.accents[key]} onchange={(hex) => edit(withAccent(draft, key, hex))} />
 						{#if accentKeys.length > 1}
-							<Button variant="plain" onclick={() => edit(removeAccent(draft, key))}>{t('settings.themeEditor.removeAccent', { name: key })}</Button>
+							<div class="accent-actions">
+								<Button variant="plain" tone="danger" onclick={() => edit(removeAccent(draft, key))}>{t('settings.themeEditor.removeAccent', { name: key })}</Button>
+							</div>
 						{/if}
 					</div>
-				</div>
-			{/each}
-			<Button disabled={accentKeys.length >= ACCENT_LIMIT} onclick={() => edit(addAccent(draft))}>{t('settings.themeEditor.addAccent')}</Button>
-		</fieldset>
+				{/each}
+				{#if accentKeys.length > 1}
+					<InlineChoice
+						label={t('settings.themeEditor.defaultAccentChoice')}
+						value={draft.defaultAccent}
+						options={accentKeys.map((key) => ({ value: key, label: key }))}
+						onchange={(v) => edit({ ...draft, defaultAccent: v })}
+					/>
+				{/if}
+				<div><Button variant="plain" icon="add" disabled={accentKeys.length >= ACCENT_LIMIT} onclick={() => edit(addAccent(draft))}>{t('settings.themeEditor.addAccent')}</Button></div>
+			</div>
+		</Section>
 
 		<details class="derived">
 			<summary>{t('settings.themeEditor.derived.title')}</summary>
@@ -332,28 +342,32 @@
 			>
 		</Section>
 
-		{#if editingId !== null}
-			<div class="actions">
-				<Button tone="danger" disabled={busy} onclick={() => (confirmDelete = true)}>{t('settings.themeEditor.delete')}</Button>
-			</div>
-		{/if}
-
 		<p class="status" role="status">{status}</p>
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
+
+		{#if editingId !== null}
+			<div class="destructive">
+				<Button variant="plain" tone="danger" disabled={busy} onclick={() => (confirmDelete = true)}>{t('settings.themeEditor.delete')}</Button>
+			</div>
+		{/if}
 	</div>
 </div>
 
-<Dialog bind:open={confirmDelete} title={t('settings.themeEditor.deleteTitle', { name: draft.name })} description={t('settings.themeEditor.deleteHint')}>
-	{#snippet actions()}
-		<Button disabled={busy} onclick={() => (confirmDelete = false)}>{t('settings.themeEditor.keep')}</Button>
-		<Button tone="danger" busy={busy} onclick={remove}>{t('settings.themeEditor.delete')}</Button>
-	{/snippet}
-</Dialog>
+<ConfirmSheet
+	bind:open={confirmDelete}
+	title={t('settings.themeEditor.deleteTitle', { name: draft.name })}
+	text={t('settings.themeEditor.deleteHint')}
+	confirmLabel={t('settings.themeEditor.delete')}
+	busy={busy}
+	onconfirm={() => remove()}
+/>
 
 <style>
 	/* Phone first: the preview on top, the controls below; wide screens put them side by side with the preview
 	   staying in view. */
+	/* The page column (.page-body: its gutters, #369), wider on a desktop for the preview beside the controls. */
 	.editor {
+		max-width: 72rem;
 		display: grid;
 		gap: var(--space-5);
 		grid-template-columns: minmax(0, 1fr);
@@ -364,7 +378,6 @@
 		display: grid;
 		gap: var(--space-2);
 	}
-	.intro h1,
 	.intro p {
 		margin: 0;
 	}
@@ -393,43 +406,13 @@
 		margin: 0;
 		color: var(--readable-muted);
 	}
-	fieldset {
-		margin: 0;
-		padding: var(--space-4) 0 0;
-		border: 0;
-		border-top: 1px solid var(--hair);
+	.group {
 		display: grid;
 		gap: var(--space-3);
 		min-width: 0;
 	}
-	legend {
-		font-weight: var(--weight-strong);
-		padding: 0;
-		margin-bottom: var(--space-2);
-	}
-	.scheme {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-	}
-	.scheme label,
-	.default {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
-		padding: var(--space-1) var(--space-3);
-		border-radius: var(--radius);
-		background: var(--raised);
-		cursor: pointer;
-	}
-	.scheme label:has(input:checked),
-	.default:has(input:checked) {
-		background: var(--selected-wash);
-	}
-	.scheme label:has(input:focus-visible),
-	.default:has(input:focus-visible) {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
+	.intro .hint {
+		padding-inline: var(--space-1);
 	}
 	.accent {
 		display: grid;
@@ -487,6 +470,9 @@
 	}
 	.import input {
 		max-width: 100%;
+	}
+	.destructive {
+		margin-top: var(--space-4);
 	}
 	.error {
 		margin: 0;

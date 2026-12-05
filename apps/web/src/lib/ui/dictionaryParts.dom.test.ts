@@ -12,7 +12,7 @@ import { createRawSnippet } from 'svelte';
 import SearchField from './SearchField.svelte';
 
 describe('WordRow', () => {
-	it('is one link named by the word, described by the reading, meaning, tags and ring', async () => {
+	it('is one link named by what it shows, the word first, then the reading, meaning, tags and ring (WCAG 2.5.3)', async () => {
 		const onclick = vi.fn((e: MouseEvent) => e.preventDefault());
 		render(WordRow, {
 			word: '故乡',
@@ -27,13 +27,9 @@ describe('WordRow', () => {
 			ring: { value: 74, stage: 'mature' },
 			onclick
 		});
-		const link = screen.getByRole('link', { name: '故乡' });
+		const link = screen.getByRole('link', { name: /^故乡 gùxiāng hometown; native place/ });
 		expect(link.getAttribute('href')).toBe('/entry/1');
-		const description = link.getAttribute('aria-describedby')!.split(' ');
-		expect(description).toHaveLength(4);
-		const texts = description.map((id) => document.getElementById(id)!.textContent!.trim());
-		expect(texts[0]).toBe('gùxiāng');
-		expect(texts[1]).toBe('hometown; native place');
+		expect(link.getAttribute('aria-label')).toBeNull();
 		// TagList orders: the level first.
 		expect(screen.getAllByRole('listitem').map((li) => li.textContent!.trim())).toEqual(['HSK 3', 'Note']);
 		expect(screen.getByRole('img', { name: /74/ })).toBeTruthy();
@@ -43,7 +39,7 @@ describe('WordRow', () => {
 
 	it('without href it is a button; without a ring there is no image; selected is aria-current', () => {
 		const a = render(WordRow, { word: '鼓', onclick: vi.fn() });
-		expect(screen.getByRole('button', { name: '鼓' })).toBeTruthy();
+		expect(screen.getByRole('button', { name: /^鼓/ })).toBeTruthy();
 		expect(screen.queryByRole('img')).toBeNull();
 		a.unmount();
 		render(WordRow, { word: '鼓', href: '/x', selected: true });

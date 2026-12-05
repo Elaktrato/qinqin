@@ -1962,7 +1962,8 @@
 		height: 0.5rem;
 		border-radius: 50%;
 		background: var(--bad);
-		border: 2px solid var(--panel);
+		/* A --panel ring keeps the dot apart from the icon under it. */
+		outline: 2px solid var(--panel);
 		pointer-events: none;
 	}
 

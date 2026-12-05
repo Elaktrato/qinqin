@@ -110,7 +110,7 @@ describe('AddToStudy in the entry header (#104)', () => {
 		vi.mocked(hasCard).mockReturnValueOnce(true);
 		render(AddToStudy, { props: { entryId: 11, written: '学', kind: 'character' }, context: ctx.context });
 		const chip = await screen.findByText('In study deck');
-		expect(chip.closest('.chip')?.textContent).toContain('In study deck');
+		expect(chip.closest('.tag')?.textContent).toContain('In study deck');
 		expect(screen.queryByRole('button', { name: 'Add to deck' })).toBeNull();
 	});
 });

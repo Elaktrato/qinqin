@@ -20,7 +20,7 @@
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import BlockDialog from '#lib/safety/BlockDialog.svelte';
 	import ReportDialog from '#lib/safety/ReportDialog.svelte';
-	import { Button } from '#lib/ui/index.ts';
+	import { Button, CheckRow, Field, RadioList, Section, Select, Sheet, Skeleton, StateNote } from '#lib/ui/index.ts';
 	import { cleanSharedText, copyIntoNote, orderByLocale, SHARED_NOTE_LIMITS } from './sharedNotes';
 	import { loadNote, NoteTooLongError, saveNote } from './store';
 
@@ -54,6 +54,12 @@
 	const chars = $derived(Array.from(text).length);
 	const cleaned = $derived(cleanSharedText(text));
 	const audienceGroup = $derived(groups.find((g) => String(g.id) === audience) ?? null);
+	const audienceOptions = $derived([
+		{ value: 'server', label: t('notes.shared.everyone') },
+		...(groups.length > 0 || audience === 'groups' ? [{ value: 'groups', label: t('notes.shared.allGroups') }] : []),
+		...groups.map((g) => ({ value: String(g.id), label: t('notes.shared.group', { name: g.name }) }))
+	]);
+	const formOpen = $derived(editing !== null);
 
 	function languageName(tag: string): string {
 		try {
@@ -148,71 +154,76 @@
 		}, t('notes.shared.copied'));
 </script>
 
-<section class="shared-notes" aria-labelledby="{uid}-heading">
-	<h2 id="{uid}-heading">{t('notes.shared.title')}</h2>
-	{#if view === 'loading'}
-		<p class="hint">{t('notes.shared.loading')}</p>
-	{:else if view === 'error'}
-		<p class="hint">{t('notes.shared.loadFailed')}</p>
-		<Button onclick={load}>{t('common.action.retry')}</Button>
-	{:else}
-		{#if ordered.length === 0}
-			<p class="hint">{t('notes.shared.none')}</p>
+<!-- MnemonicsShared and MnemonicShare boards (#369): the mnemonics as open rows with their actions as quiet text
+     (withdrawing in red), sharing one in a bottom sheet: the text, its language, who can see it, the name or not. -->
+<div class="shared-notes">
+	<Section title={t('notes.shared.title')} headingId="{uid}-heading">
+		{#if view === 'loading'}
+			<Skeleton count={2} label={t('notes.shared.loading')} />
+		{:else if view === 'error'}
+			<StateNote kind="error" layout="inline" text={t('notes.shared.loadFailed')} action={{ label: t('common.action.retry'), onclick: () => void load() }} />
 		{:else}
-			<ul class="list">
-				{#each ordered as n (n.id)}
-					<li id="shared-note-{n.id}">
-						<p class="text" lang={n.language}>{n.text}</p>
-						<p class="meta">
-							{n.author && !n.anonymous ? t('notes.shared.by', { name: n.author.username }) : t('notes.shared.anonymous')}
-							· {n.group ? t('notes.shared.group', { name: n.group.name }) : n.allGroups ? (n.mine ? t('notes.shared.allGroups') : t('notes.shared.sharedGroups')) : t('notes.shared.everyone')}
-							· {languageName(n.language)}
-							· {t('notes.shared.votes', { count: n.votes })}
-						</p>
-						{#if n.mine && n.anonymous}<p class="meta">{t('notes.shared.mineAnonymous')}</p>{/if}
-						{#if n.hidden}<p class="meta warn">{t('notes.shared.hidden')}</p>{/if}
-						<div class="buttons">
-							{#if !n.mine}
-								<Button aria-pressed={n.voted} disabled={busy} onclick={() => vote(n)}>{t('notes.shared.upvote')}</Button>
-							{/if}
-							<Button disabled={busy} onclick={() => copy(n)}>{t('notes.shared.copy')}</Button>
-							{#if n.mine}
-								{#if confirming === n.id}
-									<span class="confirm">{t('notes.shared.confirmWithdraw')}</span>
-									<Button tone="danger" disabled={busy} onclick={() => withdraw(n.id)}>{t('notes.shared.withdraw')}</Button>
-									<Button disabled={busy} onclick={() => (confirming = null)}>{t('common.action.cancel')}</Button>
+			{#if ordered.length === 0}
+				<p class="hint">{t('notes.shared.none')}</p>
+			{:else}
+				<ul class="list">
+					{#each ordered as n (n.id)}
+						<li id="shared-note-{n.id}">
+							<p class="text" lang={n.language}>{n.text}</p>
+							<p class="meta">
+								{n.author && !n.anonymous ? t('notes.shared.by', { name: n.author.username }) : t('notes.shared.anonymous')}
+								· {n.group ? t('notes.shared.group', { name: n.group.name }) : n.allGroups ? (n.mine ? t('notes.shared.allGroups') : t('notes.shared.sharedGroups')) : t('notes.shared.everyone')}
+								· {languageName(n.language)}
+								· {t('notes.shared.votes', { count: n.votes })}
+							</p>
+							{#if n.mine && n.anonymous}<p class="meta">{t('notes.shared.mineAnonymous')}</p>{/if}
+							{#if n.hidden}<p class="meta warn">{t('notes.shared.hidden')}</p>{/if}
+							<div class="buttons">
+								{#if !n.mine}
+									<Button variant="plain" icon={n.voted ? 'check' : undefined} aria-pressed={n.voted} disabled={busy} onclick={() => vote(n)}>{t('notes.shared.upvote')}</Button>
+								{/if}
+								<Button variant="plain" disabled={busy} onclick={() => copy(n)}>{t('notes.shared.copy')}</Button>
+								{#if n.mine}
+									{#if confirming === n.id}
+										<span class="confirm">{t('notes.shared.confirmWithdraw')}</span>
+										<Button variant="plain" tone="danger" disabled={busy} onclick={() => withdraw(n.id)}>{t('notes.shared.withdraw')}</Button>
+										<Button variant="plain" tone="muted" disabled={busy} onclick={() => (confirming = null)}>{t('common.action.cancel')}</Button>
+									{:else}
+										<Button variant="plain" disabled={busy} onclick={() => openForm(n)}>{t('notes.shared.edit')}</Button>
+										<Button variant="plain" tone="danger" disabled={busy} onclick={() => (confirming = n.id)}>{t('notes.shared.withdraw')}</Button>
+									{/if}
 								{:else}
-									<Button disabled={busy} onclick={() => openForm(n)}>{t('notes.shared.edit')}</Button>
-									<Button tone="danger" disabled={busy} onclick={() => (confirming = n.id)}>{t('notes.shared.withdraw')}</Button>
+									<Button variant="plain" tone="muted" disabled={busy} onclick={() => (reporting = n)}>{t('notes.shared.report')}</Button>
+									{#if n.author && !n.anonymous}
+										<Button variant="plain" tone="muted" disabled={busy} onclick={() => (blocking = n)}>{t('notes.shared.block')}</Button>
+									{/if}
 								{/if}
-							{:else}
-								<Button disabled={busy} onclick={() => (reporting = n)}>{t('notes.shared.report')}</Button>
-								{#if n.author && !n.anonymous}
-									<Button disabled={busy} onclick={() => (blocking = n)}>{t('notes.shared.block')}</Button>
-								{/if}
-							{/if}
-						</div>
-					</li>
-				{/each}
-			</ul>
+							</div>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+			<Button variant="plain" icon="add" onclick={() => openForm(null)}>{t('notes.shared.share')}</Button>
 		{/if}
+		<p class="notice" role="status">{notice}</p>
+		{#if error && !formOpen}<p class="error" role="alert">{error}</p>{/if}
+	</Section>
+</div>
 
-		{#if editing !== null}
-			<form class="form" onsubmit={submit}>
-				<label for="{uid}-text">{t('notes.shared.form.text')}</label>
-				<textarea id="{uid}-text" bind:value={text} rows="4" aria-describedby="{uid}-plain {uid}-count"></textarea>
-				<p id="{uid}-plain" class="hint">{t('notes.shared.form.plain')}</p>
-				<p id="{uid}-count" class="hint" class:over={chars > SHARED_NOTE_LIMITS.maxChars}>{chars} / {SHARED_NOTE_LIMITS.maxChars}</p>
-				<label for="{uid}-lang">{t('notes.shared.form.language')}</label>
-				<select id="{uid}-lang" bind:value={language}>
-					{#each languageChoices as tag (tag)}<option value={tag}>{languageName(tag)}</option>{/each}
-				</select>
-				<label for="{uid}-who">{t('notes.shared.form.audience')}</label>
-				<select id="{uid}-who" bind:value={audience}>
-					<option value="server">{t('notes.shared.everyone')}</option>
-					{#if groups.length > 0 || audience === 'groups'}<option value="groups">{t('notes.shared.allGroups')}</option>{/if}
-					{#each groups as g (g.id)}<option value={String(g.id)}>{t('notes.shared.group', { name: g.name })}</option>{/each}
-				</select>
+{#if formOpen}
+	<Sheet open label={t('notes.shared.share')} title={t('notes.shared.share')} onclose={() => (editing = null)}>
+		<form class="form" onsubmit={submit}>
+			<Field
+				multiline
+				label={t('notes.shared.form.text')}
+				bind:value={text}
+				hint={`${t('notes.shared.form.plain')} ${chars} / ${SHARED_NOTE_LIMITS.maxChars}`}
+				error={chars > SHARED_NOTE_LIMITS.maxChars ? `${chars} / ${SHARED_NOTE_LIMITS.maxChars}` : undefined}
+			/>
+			<Select label={t('notes.shared.form.language')} bind:value={language} options={languageChoices.map((tag) => ({ value: tag, label: languageName(tag) }))} />
+			<div>
+				<p class="label">{t('notes.shared.form.audience')}</p>
+				<RadioList label={t('notes.shared.form.audience')} bind:value={audience} options={audienceOptions} />
 				<p class="hint">
 					{audienceGroup
 						? t('notes.shared.form.whoGroup', { name: audienceGroup.name })
@@ -220,20 +231,14 @@
 							? t('notes.shared.form.whoAllGroups')
 							: t('notes.shared.form.whoServer')}
 				</p>
-				<label class="check"><input type="checkbox" bind:checked={anonymous} /> {t('notes.shared.form.anonymous')}</label>
-				<p class="hint">{anonymous ? t('notes.shared.form.anonymousHint') : t('notes.shared.form.namedHint')}</p>
-				<div class="buttons">
-					<Button type="submit" disabled={busy || cleaned === null}>{editing === 0 ? t('notes.shared.form.publish') : t('common.action.save')}</Button>
-					<Button disabled={busy} onclick={() => (editing = null)}>{t('common.action.cancel')}</Button>
-				</div>
-			</form>
-		{:else}
-			<Button onclick={() => openForm(null)}>{t('notes.shared.share')}</Button>
-		{/if}
-	{/if}
-	<p class="notice" role="status">{notice}</p>
-	{#if error}<p class="error" role="alert">{error}</p>{/if}
-</section>
+			</div>
+			<CheckRow label={t('notes.shared.form.anonymous')} bind:checked={anonymous}
+				sub={anonymous ? t('notes.shared.form.anonymousHint') : t('notes.shared.form.namedHint')} />
+			{#if error}<p class="error" role="alert">{error}</p>{/if}
+			<Button type="submit" variant="primary" wide busy={busy} disabled={cleaned === null}>{editing === 0 ? t('notes.shared.form.publish') : t('common.action.save')}</Button>
+		</form>
+	</Sheet>
+{/if}
 
 {#if reporting}
 	<ReportDialog
@@ -258,65 +263,57 @@
 {/if}
 
 <style>
-	.shared-notes {
-		margin-top: 1.5rem;
-	}
 	.list {
 		list-style: none;
 		padding: 0;
-		margin: 0 0 var(--space-3);
-		display: grid;
-		gap: var(--space-3);
+		margin: 0 0 var(--space-2);
+	}
+	.list li {
+		padding: var(--space-3) 0 var(--space-1);
+		border-bottom: 1px solid var(--hair);
 	}
 	.text {
 		white-space: pre-wrap;
 		overflow-wrap: anywhere;
-		margin: 0 0 0.25rem;
+		margin: 0 0 var(--space-1);
 	}
 	.meta,
 	.hint {
 		color: var(--readable-muted);
-		font-size: 0.9rem;
-		margin: 0 0 0.25rem;
+		font-size: var(--font-size-s);
+		margin: 0 0 var(--space-1);
 		overflow-wrap: anywhere;
 	}
-	.warn,
-	.over {
+	.warn {
 		color: var(--readable-bad);
 	}
 	.buttons {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.5rem;
+		gap: 0 var(--space-3);
 		align-items: center;
+	}
+	.confirm {
+		color: var(--text);
 	}
 	.form {
 		display: grid;
-		gap: 0.35rem;
-		margin-top: var(--space-2);
+		gap: var(--space-4);
+		padding-bottom: var(--space-4);
 	}
-	textarea,
-	select {
-		width: 100%;
-		box-sizing: border-box;
-		font: inherit;
-		padding: 0.5rem;
-		border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
-		border-radius: 0.4rem;
-		background: transparent;
-		color: inherit;
-	}
-	.check {
-		display: flex;
-		gap: 0.5rem;
-		align-items: center;
+	.label {
+		margin: 0 0 var(--space-1);
+		font-size: var(--font-size-label);
+		font-weight: var(--weight-strong);
+		color: var(--readable-muted);
 	}
 	.notice:empty {
 		display: none;
 	}
 	.error {
+		margin: 0;
 		color: var(--readable-bad);
-		font-weight: 600;
+		font-weight: var(--weight-strong);
 		padding-inline-start: var(--space-2);
 		border-inline-start: 3px solid var(--bad);
 	}

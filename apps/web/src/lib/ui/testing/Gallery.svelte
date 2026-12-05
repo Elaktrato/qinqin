@@ -38,7 +38,6 @@
 	import UndoStrip from '../UndoStrip.svelte';
 	import type { ReauthOffer } from '../reauth';
 	import type { Stage } from '#lib/stages/stages.ts';
-	import Chip from '../Chip.svelte';
 	import Tag from '../Tag.svelte';
 	import Dialog from '../Dialog.svelte';
 	import Drawer from '../Drawer.svelte';
@@ -451,7 +450,7 @@
 		</div>
 	</section>
 
-	<section data-gallery="Tag TagList Chip">
+	<section data-gallery="Tag TagList">
 		<SectionHeading text="Tags" />
 		<div class="phone">
 			<TagList tags={[{ kind: 'own', label: 'Travel' }, { kind: 'wordKind', label: 'noun' }, { kind: 'level', label: '≈ HSK 3' }]} label="Tags" />
@@ -467,7 +466,6 @@
 			<div class="row">
 				<Tag>new</Tag>
 				<Tag tone="accent">Travel</Tag>
-				<Chip>HSK 1 (old chip)</Chip>
 			</div>
 		</div>
 	</section>

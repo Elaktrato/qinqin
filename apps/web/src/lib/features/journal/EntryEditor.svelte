@@ -856,7 +856,7 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--space-2) var(--space-4);
-		border-inline-start: 2px solid var(--warn);
+		border-inline-start: 3px solid var(--warn);
 		padding: var(--space-1) var(--space-3);
 	}
 	.outdated p {

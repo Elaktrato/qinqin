@@ -10,7 +10,8 @@
 	import { answerEmailChangeLink } from '#lib/api/account.ts';
 	import { readFragment } from '#lib/account/fragment.ts';
 	import { linkOutcomeText } from '#lib/account/emailChangeView.ts';
-	import { Button } from '#lib/ui/index.ts';
+	import AuthScreen from '#lib/account/AuthScreen.svelte';
+	import { Button, StateNote } from '#lib/ui/index.ts';
 
 	let token = $state('');
 	let loaded = $state(false);
@@ -49,16 +50,33 @@
 	<title>{pageTitle(t('account.emailChange.title'))}</title>
 </svelte:head>
 
-<div class="page-body auth">
-	<h1>{t('account.emailChange.title')}</h1>
+<!-- Undrawn (#369): the sign-in screens' column with the logo (AuthScreen); agreeing is the one primary, cancelling
+     the change is red text at the bottom (design §5). -->
+<AuthScreen title={t('account.emailChange.title')} logo>
 	{#if loaded && !token}
-		<p class="error" role="alert">{t('account.emailChange.noLink')}</p>
+		<StateNote kind="not-found" layout="inline" text={t('account.emailChange.noLink')} />
 	{:else if outcome}
 		<p role="status">{outcome}</p>
 	{:else if loaded}
 		<p>{t('account.emailChange.intro')}</p>
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 		<Button variant="primary" wide busy={busy} onclick={() => answer('confirm')}>{t('account.emailChange.agree')}</Button>
-		<Button variant="secondary" tone="danger" wide disabled={busy} onclick={() => answer('cancel')}>{t('account.emailChange.cancel')}</Button>
+		<div class="out">
+			<Button variant="plain" tone="danger" disabled={busy} onclick={() => answer('cancel')}>{t('account.emailChange.cancel')}</Button>
+		</div>
 	{/if}
-</div>
+</AuthScreen>
+
+<style>
+	.out {
+		display: flex;
+		justify-content: center;
+		margin-top: var(--space-4);
+	}
+
+	.error {
+		color: var(--readable-bad);
+		padding-inline-start: var(--space-2);
+		border-inline-start: 3px solid var(--bad);
+	}
+</style>

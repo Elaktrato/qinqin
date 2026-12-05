@@ -8,7 +8,7 @@
 	import { getStudyData, hasCard } from '#lib/studycore/data.ts';
 	import type { Deck, StudyCard } from '#lib/studycore/types.ts';
 	import Button from '#lib/ui/Button.svelte';
-	import Chip from '#lib/ui/Chip.svelte';
+	import Tag from '#lib/ui/Tag.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Menu from '#lib/ui/Menu.svelte';
 	import MenuItem from '#lib/ui/MenuItem.svelte';
@@ -158,10 +158,10 @@
 <div class="add-to-study">
 	<div class="actions">
 		{#if inDeck === true}
-			<span class="in-study"><Chip tone="good"><Icon name="check" size="s" />{t('entry.study.inDeck')}</Chip></span>
+			<span class="in-study"><Tag tone="accent"><Icon name="check" size="s" />{t('entry.study.inDeck')}</Tag></span>
 			{#if wordCards.length > 0}
 				{#if suspended}
-					<Chip>{t('entry.study.suspended')}</Chip>
+					<Tag>{t('entry.study.suspended')}</Tag>
 					<Button variant="plain" disabled={suspending} onclick={() => void setSuspended(false)}
 						>{t('entry.study.unsuspend')}</Button
 					>

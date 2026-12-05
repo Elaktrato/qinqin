@@ -14,7 +14,6 @@ export { default as CheckTile } from './CheckTile.svelte';
 export { default as ChoiceGrid } from './ChoiceGrid.svelte';
 export { default as ChoiceList } from './ChoiceList.svelte';
 export { default as CommentRow } from './CommentRow.svelte';
-export { default as Chip } from './Chip.svelte';
 export { default as ConfirmSheet } from './ConfirmSheet.svelte';
 export { default as CourseStream } from './CourseStream.svelte';
 export { default as DateMark } from './DateMark.svelte';

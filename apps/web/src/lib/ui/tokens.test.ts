@@ -48,7 +48,7 @@ const NEW_TOKENS: Record<string, string> = {
 	'--ease-standard': 'cubic-bezier(0.2, 0, 0, 1)',
 	'--focus-ring': '2px solid var(--focus-colour)',
 	'--focus-ring-offset': '2px',
-	'--hit': '2.75rem',
+	'--hit': 'clamp(44px, 2.75rem, 56px)',
 	'--layer-float': '50',
 	'--layer-modal': '100',
 	'--weight-bold': '700',

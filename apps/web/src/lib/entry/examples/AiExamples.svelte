@@ -27,6 +27,7 @@
 	import { newUlid } from '#lib/events/ulid.ts';
 	import ExampleActions from './ExampleActions.svelte';
 	import { aiLabel, generatedText, generateErrorText, levelLabel, needsExamples, runGenerate } from './examples';
+	import SectionHeading from '#lib/ui/SectionHeading.svelte';
 
 	let {
 		entry,
@@ -160,7 +161,7 @@
 
 {#if shown}
 	<section class="ai-examples" aria-labelledby="ai-examples-heading">
-		<h2 id="ai-examples-heading" tabindex="-1">{t('entry.examples.heading')}</h2>
+		<SectionHeading id="ai-examples-heading" focusable text={t('entry.examples.heading')} />
 		{#if drafts.length === 0}<p class="intro">{t('entry.examples.intro')}</p>{/if}
 		{#if available === false && denied}
 			<p class="hint">{t('groups.permissions.off.aiOwnKey')}</p>
@@ -200,14 +201,12 @@
 		gap: var(--space-2);
 	}
 
-	.ai-examples h2,
 	.ai-examples h3,
 	.ai-examples p,
 	.ai-examples ul {
 		margin: 0;
 	}
 
-	.ai-examples h2,
 	.ai-examples h3 {
 		font-size: var(--font-size-label);
 		font-weight: var(--weight-medium);

@@ -195,7 +195,7 @@
 							<Button
 								variant="plain"
 								disabled={busy}
-								aria-label={t('settings.account.sessions.revokeNamed', { device: row.deviceLabel })}
+								aria-label={t('settings.account.sessions.signOutNamed', { device: row.deviceLabel })}
 								onclick={() => revokeOne(row.id)}>{t('settings.account.sessions.signOut')}</Button
 							>
 						{/if}

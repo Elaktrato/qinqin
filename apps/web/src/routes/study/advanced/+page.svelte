@@ -41,7 +41,7 @@
 	import { deckOrdersOf } from '#lib/features/flashcards/session/sessionOrder.ts';
 	import { parseTypeOrder, typeOrderChoices } from '#lib/features/flashcards/session/typeOrderView.ts';
 	import { CARD_KINDS, GENERAL_DECK_ID, OPT_IN_KINDS, OWN_KINDS, UNCHECKABLE_KINDS, type OptInKind, type StudyCardKind } from '#lib/studycore/types.ts';
-	import { Button, Field, Section, Select } from '#lib/ui/index.ts';
+	import { Button, Field, InlineChoice, PageHead, Section, Select, Skeleton, StateNote, Tag } from '#lib/ui/index.ts';
 
 	const session = useSession();
 	const app = useApp();
@@ -371,8 +371,9 @@
 </svelte:head>
 
 <div class="page-body setup">
-	<p class="back"><Button variant="plain" icon="back" href={from} onclick={backToStudy}>{t('study.advanced.back')}</Button></p>
-	<h1>{t('study.advanced.title')}</h1>
+	<!-- StudyCustom's full setup (#369): the screen head with the way back to Study all, the states in the content's
+	     place, the source as an underline choice. -->
+	<PageHead title={t('study.advanced.title')} back={from} backLabel={t('study.advanced.back')} onback={backToStudy} />
 
 	{#if vacationText !== null}
 		<p class="vacation" role="status">{vacationText}. <a href="/settings?tab=study">{t('study.setup.change')}</a></p>
@@ -386,13 +387,13 @@
 	{#if entry?.saveError}<p class="error" role="alert">{errorText(entry.saveError, t('study.modal.notSaved'))}</p>{/if}
 
 	{#if data.status === 'error'}
-		<p class="error" role="alert">{data.error}</p>
+		<StateNote kind="error" text={data.error} />
 	{:else if data.status === 'no-workspace' || setup === null || plan === null}
-		<p class="hint" role="status">{t('study.guide.noWorkspace')}</p>
+		<StateNote kind="no-workspace" />
 	{:else if !ready || !entry?.known}
 		<!-- The controls wait for the saved setup (the server's answer or the device's copy), so a change
 		     never starts from the defaults. -->
-		<p class="hint" role="status">{t('study.guide.loading')}</p>
+		<Skeleton count={4} label={t('study.guide.loading')} />
 	{:else}
 		<Section title={t('study.summary.title')} headingId="summary-heading">
 			{#if vacationText === null}
@@ -482,16 +483,16 @@
 		</Section>
 
 		<Section title={t('study.setup.source')} headingId="mode-heading">
-			<div class="modes" role="radiogroup" aria-labelledby="mode-heading">
-				<label class="inline">
-					<input type="radio" name="session-mode" value="decks" checked={setup.mode === 'decks'} onchange={() => selectMode('decks')} />
-					{t('study.setup.myDecks')}
-				</label>
-				<label class="inline">
-					<input type="radio" name="session-mode" value="levels" checked={setup.mode === 'levels'} onchange={() => selectMode('levels')} />
-					{t('study.setup.byLevel')}
-				</label>
-			</div>
+			<InlineChoice
+				label={t('study.setup.source')}
+				hideLabel
+				value={setup.mode}
+				options={[
+					{ value: 'decks', label: t('study.setup.myDecks') },
+					{ value: 'levels', label: t('study.setup.byLevel') }
+				]}
+				onchange={(v) => selectMode(v === 'levels' ? 'levels' : 'decks')}
+			/>
 		</Section>
 
 		{#if setup.mode === 'decks'}
@@ -509,7 +510,7 @@
 							<label class="deck-choice">
 								<input type="checkbox" checked={ticked} disabled={ticked && deckIds.length === 1} onchange={() => toggleDeck(deck.id)} />
 								<span class="deck-name">{deck.name}</span>
-								{#if deck.id === GENERAL_DECK_ID}<span class="tag">{t('study.decks.default')}</span>{/if}
+								{#if deck.id === GENERAL_DECK_ID}<Tag>{t('study.decks.default')}</Tag>{/if}
 							</label>
 						</li>
 					{/each}
@@ -613,15 +614,6 @@
 
 <style>
 	/* .page-body is the only page column (#106); the setup brings no second one. */
-	h1 {
-		margin-bottom: var(--space-2);
-	}
-
-	.back {
-		margin: 0 0 var(--space-2);
-	}
-
-	.modes,
 	.decks,
 	.levels,
 	.limits,
@@ -647,7 +639,6 @@
 		font-weight: var(--weight-medium);
 	}
 
-	.inline,
 	.deck-choice,
 	.type-choice {
 		display: flex;

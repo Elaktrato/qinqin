@@ -293,6 +293,14 @@
 		margin: 0;
 		text-align: end;
 	}
+	/* A value that opens its section is a 44px target (#369), however short its text ("On"). */
+	.pairs dd a {
+		display: inline-flex;
+		align-items: center;
+		justify-content: flex-end;
+		min-width: var(--hit);
+		min-height: var(--hit);
+	}
 	.plain {
 		list-style: none;
 		margin: var(--space-2) 0 0;

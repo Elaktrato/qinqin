@@ -6,7 +6,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { useSession } from '#lib/context/context.ts';
-	import { Button, Chip } from '#lib/ui/index.ts';
+	import { Button, Tag } from '#lib/ui/index.ts';
 	import { onStudyChange, touches } from '#lib/studycore/data.ts';
 	import { onCourseChange } from '#lib/features/courses/courseData.ts';
 	import { onContextStale } from '#lib/studycore/currentContext.ts';
@@ -86,7 +86,7 @@
 					{@const projected = projectedText(pace)}
 					{@const week = weekText(pace.week, characters)}
 					<p class="target">{targetTitle(view.target.levelName, view.target.row.date)}</p>
-					<p><Chip tone={statusTone(pace.status)}>{statusText(pace.status)}</Chip></p>
+					<p><Tag tone={statusTone(pace.status)}>{statusText(pace.status)}</Tag></p>
 					{#if pace.words.perDay !== null && pace.status !== 'reached'}<p class="lead">{wordsPerDayText(pace.words.perDay, characters)}</p>{/if}
 					{#if week !== null && pace.status !== 'reached'}<p>{week}</p>{/if}
 					{#if projected !== null && !compact}<p class="hint">{projected}</p>{/if}

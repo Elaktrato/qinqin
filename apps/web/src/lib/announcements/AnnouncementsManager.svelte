@@ -14,7 +14,7 @@
 	} from '#lib/api/announcements.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { formatDateTime } from '#lib/i18n/format.ts';
-	import { Button, Chip, Section } from '#lib/ui/index.ts';
+	import { Button, Section, Tag } from '#lib/ui/index.ts';
 	import AnnouncementBody from './AnnouncementBody.svelte';
 	import AnnouncementEditor from './AnnouncementEditor.svelte';
 	import { emptyForm, formOf, inputOf, type AnnouncementForm } from './editor';
@@ -116,9 +116,9 @@
 					<div class="head">
 						<span class="name" lang={a.lang}>{a.title}</span>
 						<div class="tags">
-							<Chip>{stateLabel(st)}</Chip>
-							{#if a.severity === 'important'}<Chip>{t('announcements.severity.important')}</Chip>{/if}
-							{#if a.email}<Chip>{a.mailDone ? t('announcements.manage.mailed') : t('announcements.manage.mailing')}</Chip>{/if}
+							<Tag>{stateLabel(st)}</Tag>
+							{#if a.severity === 'important'}<Tag>{t('announcements.severity.important')}</Tag>{/if}
+							{#if a.email}<Tag>{a.mailDone ? t('announcements.manage.mailed') : t('announcements.manage.mailing')}</Tag>{/if}
 						</div>
 					</div>
 					<div lang={a.lang}><AnnouncementBody text={a.body} /></div>

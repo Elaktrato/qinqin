@@ -14,6 +14,7 @@
 	import { Button } from '#lib/ui/index.ts';
 	import { useVisualAids } from './useAids';
 	import { branchName, buildWordMap, wordMapText, type CompoundGroup, type MapBranch, type WordMapInput } from './wordMap';
+	import SectionHeading from '#lib/ui/SectionHeading.svelte';
 
 	let {
 		entryId,
@@ -66,7 +67,7 @@
 
 {#if branches.length > 0}
 	<section class="section word-map" aria-labelledby="{uid}-t" data-testid="word-map">
-		<h2 id="{uid}-t">{t('study.aids.wordMap.title')}</h2>
+		<SectionHeading id="{uid}-t" text={t('study.aids.wordMap.title')} />
 		<div class="map">
 			<p class="hub" {lang}>{entry.written}</p>
 			<ul class="branches">
@@ -111,9 +112,6 @@
 		justify-items: start;
 		gap: var(--space-1);
 		max-width: 100%;
-	}
-	h2 {
-		margin: 0;
 	}
 	.map {
 		max-width: 100%;

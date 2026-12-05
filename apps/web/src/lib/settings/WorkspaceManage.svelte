@@ -150,7 +150,7 @@
 			{/if}
 			{#if list.length > 1}
 				<div class="end">
-					<Button variant="plain" tone="danger" onclick={() => (deleting = ws)} aria-label={t('settings.workspaces.deleteOf', { workspace: workspaceName(ws) })}>
+					<Button variant="plain" tone="danger" onclick={() => (deleting = ws)}>
 						{t('settings.workspaces.delete')}
 					</Button>
 				</div>

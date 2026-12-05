@@ -2,7 +2,6 @@ import { render, screen } from '@testing-library/svelte';
 import { describe, expect, it } from 'vitest';
 import Stat from './Stat.svelte';
 import LayoutHarness from './testing/LayoutHarness.svelte';
-import chipSource from './Chip.svelte?raw';
 import statSource from './Stat.svelte?raw';
 import sectionSource from './Section.svelte?raw';
 import panelSource from './Panel.svelte?raw';
@@ -30,19 +29,6 @@ describe('Section and Panel', () => {
 		expect(panel.className).toContain('panel');
 		expect(css(panelSource)).toMatch(/background: var\(--panel\)/);
 		expect(css(panelSource)).toMatch(/border-radius: var\(--radius-large\)/);
-	});
-});
-
-describe('Chip', () => {
-	it('says its meaning in text; the good tone adds a dot (a shape), never colour alone', () => {
-		render(LayoutHarness);
-		const good = screen.getByText('In 2 decks').closest('.chip')!;
-		expect(good.querySelector('.dot')!.getAttribute('aria-hidden')).toBe('true');
-		expect(screen.getByText('HSK 1').closest('.chip')!.querySelector('.dot')).toBeNull();
-		expect(css(chipSource)).not.toMatch(/border:/);
-		expect(css(chipSource)).toMatch(/background: var\(--raised\)/);
-		expect(css(chipSource)).toMatch(/color: var\(--reading-accent\)/);
-		expect(css(chipSource)).toMatch(/var\(--font-size-label\)/);
 	});
 });
 
