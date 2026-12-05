@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { GoalDay } from '#lib/goals/progress.ts';
-import { dayMark, monthDays, monthLine, reviewAverage, weekTime } from './overview';
+import { dayMark, monthDays, monthLine, reviewAverage, weekTime } from '#lib/stats/overview.ts';
 
 describe('reviewAverage', () => {
 	it('the mean over every day of the window, rounded; none is 0', () => {

@@ -10,7 +10,7 @@ import type { LimitRows } from '#lib/studycore/studyContext.ts';
 import type { ReviewEvent } from '#lib/studycore/types.ts';
 import { isVacationDay, type Run } from '#lib/studycore/vacation.ts';
 import { addDays } from '#lib/time/studyDay.ts';
-import { totalOf, type ForecastDay } from './forecast';
+import { totalOf, type ForecastDay } from '#lib/stats/forecast.ts';
 
 /** Fewer timed reviews than this in the window: no minutes are shown. */
 export const MIN_TIMED_REVIEWS = 10;

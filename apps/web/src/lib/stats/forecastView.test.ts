@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ReviewEvent } from '#lib/studycore/types.ts';
-import type { ForecastDay } from './forecast';
+import type { ForecastDay } from '#lib/stats/forecast.ts';
 import {
 	areaTotals,
 	forecastNumbers,
@@ -10,7 +10,7 @@ import {
 	secondsPerReview,
 	whatIf,
 	withNewPerDay
-} from './forecastView';
+} from '#lib/stats/forecastView.ts';
 
 const day = (d: string, parts: Partial<ForecastDay> = {}): ForecastDay => ({
 	day: d,
@@ -114,13 +114,13 @@ describe('newPerDayOptions', () => {
 describe('withNewPerDay', () => {
 	it('the workspace allows that many new cards a day and no deck overrides it; reviews unchanged', () => {
 		const rows = {
-			workspace: { new: 20, review: 200 },
-			decks: { a: { new: 3, review: 50 }, b: { new: 5 } },
+			workspace: { new: 20, reviews: 200 },
+			decks: { a: { new: 3, reviews: 50 }, b: { new: 5 } },
 			existingDecks: new Set(['general', 'a', 'b'])
 		};
 		const next = withNewPerDay(rows, 7);
-		expect(next.workspace).toEqual({ new: 7, review: 200 });
-		expect(next.decks).toEqual({ a: { review: 50 }, b: {} });
+		expect(next.workspace).toEqual({ new: 7, reviews: 200 });
+		expect(next.decks).toEqual({ a: { reviews: 50 }, b: {} });
 		expect(next.existingDecks).toBe(rows.existingDecks);
 		expect(withNewPerDay({ workspace: null, decks: {}, existingDecks: null }, 5).workspace).toEqual({ new: 5 });
 	});

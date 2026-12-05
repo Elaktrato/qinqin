@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/stats/what-if.json';
-import { whatIf } from './forecastView';
+import { whatIf } from '#lib/stats/forecastView.ts';
 
 interface Case {
 	name: string;
