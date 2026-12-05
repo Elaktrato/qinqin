@@ -80,3 +80,9 @@ export function dueState(a: Pick<Assignment, 'dueDate' | 'done'>, day: string): 
 	if (a.dueDate < day) return 'overdue';
 	return a.dueDate === day ? 'today' : null;
 }
+
+/** splitDone: Assigned to me in two sections (#364 part 2): still to do and done, each in sortMine's order. */
+export function splitDone<T extends Pick<Assignment, 'id' | 'dueDate' | 'done'>>(list: readonly T[]): { todo: T[]; done: T[] } {
+	const sorted = sortMine(list);
+	return { todo: sorted.filter((a) => a.done === null), done: sorted.filter((a) => a.done !== null) };
+}

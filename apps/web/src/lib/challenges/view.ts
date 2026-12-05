@@ -70,3 +70,17 @@ export function noticeText(c: Pick<Challenge, 'name' | 'notice'>): string {
 	if (c.notice === 'endsSoon') return t('challenges.notice.endsSoon', { name: c.name });
 	return '';
 }
+
+/** splitChallenges: running and upcoming (in the server's order) apart from finished (the latest end first). */
+export function splitChallenges<T extends Pick<Challenge, 'start' | 'end'>>(list: readonly T[], today: string): { running: T[]; finished: T[] } {
+	const running = list.filter((c) => stateOn(c, today) !== 'ended');
+	const finished = list.filter((c) => stateOn(c, today) === 'ended').sort((a, b) => (a.end < b.end ? 1 : a.end > b.end ? -1 : 0));
+	return { running, finished };
+}
+
+/** daysLeft: the learner days from today to end, both counted (0 once it ended). */
+export function daysLeft(end: string, today: string): number {
+	const day = (s: string) => Date.UTC(Number(s.slice(0, 4)), Number(s.slice(5, 7)) - 1, Number(s.slice(8, 10)));
+	const n = Math.round((day(end) - day(today)) / 86_400_000) + 1;
+	return Math.max(0, n);
+}
