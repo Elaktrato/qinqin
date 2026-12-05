@@ -33,6 +33,16 @@ accounts, the contact rule, and the owner's `social` permission): out of reach i
 |---|---|
 | `about` | the name, the photo, the about text, the face colour, the joined month and the languages shown |
 | `streak`, `goal`, `week`, `course` | #236's shared numbers (`friends/README.md` "The shared view"), computed on request |
+| `shared` | the decks and named mnemonics the person shared (#364 part 2, contract 152), as `sharedItems` |
+
+**The Shared part** (`sharedItems`, null while the audience keeps it from the viewer): `{decks, notes, noteCount}`. The
+decks are the person's published decks that the viewer sees in the shared-deck listing (`shared-decks/`: no group or
+a group the viewer is an active member of, never a hidden one), newest first, at most 10; the notes are their **named**
+mnemonics (an anonymous one is never on a profile, also not on the owner's own page) that the viewer sees
+(`shared-notes/` "Who sees a note", never a hidden one; both need `shareNotes`), most votes first, at most 5, each as
+`{id, entryId, headword, votes}` (the entry shows the text), and `noteCount` counts them all. The preview has no real
+viewer: it lists only the server-wide items. Nothing new is shown: every item is one the viewer already sees in the
+shared lists, and the part starts at "only me".
 
 The user name is always shown to whoever can open the profile. **Groups you share** lists the active groups of both in
 which one of them is a group admin (what #313 shows them already); the owner sees all their active groups; the preview
@@ -55,7 +65,7 @@ person's own workspaces, no repeats, at most 12). The user name itself does not 
 |---|---|
 | `GET /api/profile` | `{profile, privacy, workspaceLanguages}`: the caller's own page (every part), their audience table, the languages they may show |
 | `PUT /api/profile {name, about, tint?, languages}` | the same answer; 422 `invalid_request` for a value out of range |
-| `PUT /api/profile/privacy {about, streak, goal, week, course, groupRequests}` | `{privacy}`; every member required; an audience is a name above (else 422) |
+| `PUT /api/profile/privacy {about, streak, goal, week, course, shared?, groupRequests}` | `{privacy}`; every member required but `shared` (absent: the stored audience stays); an audience is a name above (else 422) |
 | `GET /api/profile/preview?as=friend\|group\|requester` | `{profile}`: the caller's page as that relation sees it (400 for another `as`) |
 | `GET /api/people/{id}` | `{profile}`: another person's page as far as their audiences allow; 404 for unknown, out of reach or not linked |
 
@@ -65,8 +75,8 @@ block probe); the caller's own routes reach nobody and are not gated.
 
 ## Stored data
 
-`friend_sharing` (migration 092) holds the audiences in its `streak`, `goal`, `week`, `course` columns and the new
-`about` and `group_requests` (migration 116). `profiles`: name, about, tint, languages; user data, removed with the
+`friend_sharing` (migration 092) holds the audiences in its `streak`, `goal`, `week`, `course` columns, the new
+`about` and `group_requests` (migration 116) and `shared` (migration 121, default 0). `profiles`: name, about, tint, languages; user data, removed with the
 account. Both are in the personal export's `account.json` (`profile`, `backup/README.md`) for information only and
 never restored: what other people see changes only by the person's own hand. The languages shown are those of the
 person's current workspaces (a deleted workspace's language leaves the profile).

@@ -48,8 +48,9 @@ func ValidKind(k string) bool { return slices.Contains(Kinds, k) }
 
 // PushSwitch is the reminders row's people switch that lets a kind be told
 // by push; "" for a kind that is never pushed (the journal's own notices
-// push already, #59; challenges and announcements reach the inbox by the
-// sweep; an accepted correction waits for the app).
+// push already, #59; announcements reach the inbox by the sweep; an accepted
+// correction waits for the app). A challenge phase is pushed by the Pusher's
+// pass (#364 part 2).
 func PushSwitch(kind string) string {
 	switch kind {
 	case FriendRequest:
@@ -58,6 +59,8 @@ func PushSwitch(kind string) string {
 		return "cheers"
 	case Upvote, DeckComment, DeckReply:
 		return "social"
+	case Challenge:
+		return "challenges"
 	}
 	return ""
 }
@@ -176,16 +179,23 @@ func (s *Store) Add(ctx context.Context, userID int64, e Event) (first bool, err
 // Ensure stores an item for an event that has no moment of its own (a sweep):
 // added once, never made unread again.
 func (s *Store) Ensure(ctx context.Context, userID int64, e Event, at time.Time) error {
+	_, err := s.ensure(ctx, userID, e, at)
+	return err
+}
+
+// ensure is Ensure, reporting whether the item is new.
+func (s *Store) ensure(ctx context.Context, userID int64, e Event, at time.Time) (bool, error) {
 	if !ValidKind(e.Kind) {
-		return ErrKind
+		return false, ErrKind
 	}
-	_, err := s.DB.ExecContext(ctx, `INSERT INTO notifications (user_id, kind, ref, subject, detail, phase, count, dedupe, created_at)
+	res, err := s.DB.ExecContext(ctx, `INSERT INTO notifications (user_id, kind, ref, subject, detail, phase, count, dedupe, created_at)
 		VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT (user_id, dedupe) DO NOTHING`,
 		userID, e.Kind, e.Ref, e.Subject, e.Detail, e.Phase, e.key(), at.UTC().Format(time.RFC3339))
 	if err != nil {
-		return fmt.Errorf("notify: ensure: %w", err)
+		return false, fmt.Errorf("notify: ensure: %w", err)
 	}
-	return nil
+	n, err := res.RowsAffected()
+	return n > 0, err
 }
 
 // prune drops a person's items older than KeepDays and past the newest

@@ -372,3 +372,91 @@ func Lookup(ctx context.Context, q safety.Queryer, viewer, id int64) (safety.Con
 	}
 	return c, nil
 }
+
+// MaxForWords caps ForWords.
+const MaxForWords = 20
+
+// WordNote is a note on one of the viewer's words, with the word as their
+// card writes it.
+type WordNote struct {
+	Note
+	Headword string `json:"headword"`
+}
+
+// ForWords is the notes other people shared on the entries of viewer's live
+// word cards in workspace (#364, the Shared tab's "Mnemonics for your words"):
+// only notes viewer sees (visibleSQL) and keep allows per author, never
+// viewer's own; most votes first, then newest, then the higher id; at most
+// MaxForWords. A workspace that is not viewer's has no cards of theirs, so it
+// lists nothing.
+func (s *Store) ForWords(ctx context.Context, viewer, workspace int64, keep func(author int64) bool) ([]WordNote, error) {
+	rows, err := s.DB.QueryContext(ctx, `SELECT * FROM (`+selectSQL+`
+		WHERE n.user_id <> ?1 AND `+visibleSQL("n", "?1")+`
+		AND n.entry_id IN (SELECT c.entry_id FROM study_cards c WHERE c.user_id = ?1 AND c.workspace_id = ?2
+			AND c.deleted_at IS NULL AND c.entry_kind IS NULL)) x
+		ORDER BY 11 DESC, 14 DESC, 1 DESC`, viewer, workspace)
+	if err != nil {
+		return nil, fmt.Errorf("notes for words: %w", err)
+	}
+	var list []Note
+	for rows.Next() {
+		n, err := scan(rows, viewer)
+		if err != nil {
+			rows.Close()
+			return nil, fmt.Errorf("scan note: %w", err)
+		}
+		list = append(list, n)
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	out := []WordNote{}
+	for _, n := range list {
+		if !keep(n.author) {
+			continue
+		}
+		var head string
+		err := s.DB.QueryRowContext(ctx, `SELECT COALESCE(MIN(written), '') FROM study_cards
+			WHERE user_id = ? AND workspace_id = ? AND entry_id = ? AND deleted_at IS NULL AND entry_kind IS NULL`,
+			viewer, workspace, n.EntryID).Scan(&head)
+		if err != nil {
+			return nil, fmt.Errorf("notes for words: headword: %w", err)
+		}
+		out = append(out, WordNote{Note: n, Headword: head})
+		if len(out) == MaxForWords {
+			break
+		}
+	}
+	return out, nil
+}
+
+// ByAuthor is author's named notes (never an anonymous one, never a hidden
+// one) that viewer sees, most votes first, then newest, at most limit, and
+// how many there are; serverOnly keeps only the server-wide ones (#364
+// part 2: a profile's Shared part; the preview has no real viewer). The
+// per-person checks (reach, shareNotes) are the caller's.
+func (s *Store) ByAuthor(ctx context.Context, viewer, author int64, serverOnly bool, limit int) ([]Note, int, error) {
+	where := `n.user_id = ?2 AND n.anonymous = 0 AND ` + safety.NotHiddenSQL(KindNote, "n.id") + ` AND ` + visibleSQL("n", "?1")
+	if serverOnly {
+		where += ` AND n.group_id IS NULL AND n.all_groups = 0`
+	}
+	var total int
+	if err := s.DB.QueryRowContext(ctx, `SELECT COUNT(*) FROM shared_notes n WHERE `+where, viewer, author).Scan(&total); err != nil {
+		return nil, 0, fmt.Errorf("notes by author: %w", err)
+	}
+	rows, err := s.DB.QueryContext(ctx, selectSQL+` WHERE `+where+` ORDER BY 11 DESC, n.created_at DESC, n.id DESC LIMIT ?3`, viewer, author, limit)
+	if err != nil {
+		return nil, 0, fmt.Errorf("notes by author: %w", err)
+	}
+	defer rows.Close()
+	out := []Note{}
+	for rows.Next() {
+		n, err := scan(rows, viewer)
+		if err != nil {
+			return nil, 0, fmt.Errorf("scan note: %w", err)
+		}
+		out = append(out, n)
+	}
+	return out, total, rows.Err()
+}

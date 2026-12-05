@@ -835,6 +835,7 @@ func (s *server) routes() []route {
 		// social. {id} of a shared-notes route is a note the caller sees (vote)
 		// or their own (edit, withdraw).
 		{"GET /api/entries/{id}/shared-notes", s.handleSharedNotes, accUser, nil, noTok, ownSelf},
+		{"GET /api/shared-notes", s.handleNotesForWords, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/entries/{id}/shared-notes", s.handlePublishSharedNote, accUser, nil, noTok, ownSelf},
 		{"PUT /api/shared-notes/{id}", s.handleUpdateSharedNote, accUser, nil, noTok, ownObject},
 		{"DELETE /api/shared-notes/{id}", s.handleWithdrawSharedNote, accUser, nil, noTok, ownObject},

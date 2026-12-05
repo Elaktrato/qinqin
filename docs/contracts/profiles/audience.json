@@ -4,8 +4,8 @@
  "note": "Who sees a part of a profile (#364, README.md). audiences: the four levels in order (stored 0..3). relations: how the viewer stands to the profile's owner. visible: audience x relation -> shown. A viewer with relation none cannot open the profile at all. Go: server/internal/profiles/contract_test.go; web: apps/web/src/lib/profiles/view.test.ts.",
  "audiences": ["me", "friends", "groups", "everyone"],
  "relations": ["self", "friend", "group", "requester", "none"],
- "parts": ["about", "streak", "goal", "week", "course"],
- "defaults": {"about": "me", "streak": "me", "goal": "me", "week": "me", "course": "me", "groupRequests": true},
+ "parts": ["about", "streak", "goal", "week", "course", "shared"],
+ "defaults": {"about": "me", "streak": "me", "goal": "me", "week": "me", "course": "me", "shared": "me", "groupRequests": true},
  "cases": [
   {"name": "self sees every part", "audience": "me", "relation": "self", "visible": true},
   {"name": "only me hides from a friend", "audience": "me", "relation": "friend", "visible": false},

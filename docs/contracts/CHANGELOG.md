@@ -5,6 +5,22 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #364 and #365, part 2 — the rest of Community: the profile's Shared part, mnemonics for your words, a push for challenge phases (contract 152)
+
+- **`profiles/`**: a sixth part `shared` (the decks and named mnemonics a person shared), default `me`; `PUT
+  /api/profile/privacy` takes `shared` as an optional member (absent: the stored audience stays, for an older client);
+  the profile answer gains `sharedItems` (`{decks, notes, noteCount}`, or null while the audience keeps it from the
+  viewer): only what the viewer already sees in the shared lists, never an anonymous or hidden mnemonic, the preview only
+  the server-wide items. Migration 121 (`friend_sharing.shared`). `backup/`: the profile's `privacy` gains the optional
+  `shared`, for information only.
+- **`shared-notes/`**: `GET /api/shared-notes?workspace=<id>` — the notes other people shared on the entries of the
+  caller's cards in one of their workspaces (at most 20, most votes first, each with the card's `headword`); gated by
+  `shareNotes`, declared social (each author's reach).
+- **`reminders/settings.json`**: `people` gains `challenges` (a boolean, else `true`).
+- **`notifications/`**: the `challenge` kind is pushed under the `challenges` switch: the server's pass (every 5
+  minutes) sweeps in a new phase for people with push on and `social` allowed and tells about it by the push rule (the
+  first unread item, held by the quiet hours).
+
 ## #363 — stats: Progress, the overview and the forecast view (contract 148)
 
 - **New `stats/what-if.json`**: the forecast's "new cards a day" what-if: reviews settle at the recent reviews a study

@@ -102,6 +102,7 @@ var gatedRoutes = map[string]permissions.Key{
 
 	// Shared mnemonics and notes (#332): every route.
 	"GET /api/entries/{id}/shared-notes":  permissions.ShareNotes,
+	"GET /api/shared-notes":               permissions.ShareNotes,
 	"POST /api/entries/{id}/shared-notes": permissions.ShareNotes,
 	"PUT /api/shared-notes/{id}":          permissions.ShareNotes,
 	"DELETE /api/shared-notes/{id}":       permissions.ShareNotes,

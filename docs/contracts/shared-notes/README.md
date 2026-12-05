@@ -29,6 +29,7 @@ guard (`safety/`). Fixtures: `api.json` (answers, limits), `rules.json` (text, l
 | `PUT /api/shared-notes/{id}` `{text, language, groupId?, allGroups?, anonymous}` | edit one's own note (another's: 404); votes stay |
 | `DELETE /api/shared-notes/{id}` | withdraw one's own note (204) with its votes, reports and hidden mark |
 | `PUT /api/shared-notes/{id}/vote` `{voted}` | upvote or take it back: `{votes, voted}`; one vote per person; one's own note: 422 |
+| `GET /api/shared-notes?workspace=<id>` | `{notes}`: the notes **other people** shared on the entries of the caller's live word cards in that workspace (#364 part 2, the Community Shared tab's "Mnemonics for your words"), each note as above plus `headword` (the word as the caller's card writes it); only notes the caller sees, authors in reach; at most **20**, most votes first, then newest. A workspace that is not the caller's: 404; none or not a number: 400 |
 
 Bodies are strict (an unknown member is 400). Vote counts are visible to everyone who sees the note.
 

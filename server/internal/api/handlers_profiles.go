@@ -4,9 +4,13 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"strings"
 
 	"qinqin/internal/friends"
+	"qinqin/internal/lexicon"
+	"qinqin/internal/pack"
 	"qinqin/internal/profiles"
+	"qinqin/internal/shareddecks"
 )
 
 // Profiles (#364, docs/contracts/profiles/): the caller's own profile, what
@@ -63,7 +67,57 @@ func (s *server) profileView(ctx context.Context, viewer, owner int64, st profil
 			return v, err
 		}
 	}
+	if profiles.Visible(p.Shared, st.Relation) {
+		if v.SharedItems, err = s.sharedItemsOf(ctx, viewer, owner, !groups); err != nil {
+			return v, err
+		}
+	}
 	return v, nil
+}
+
+// sharedItemsOf is the profile's Shared part (#364 part 2): owner's decks and
+// named mnemonics as viewer already sees them in the shared lists; serverOnly
+// (the preview, which has no real viewer) keeps only the server-wide ones.
+// The mnemonics need shareNotes for both (noteReach); one on an entry the
+// viewer cannot open (a local dictionary they may not see) is left out.
+func (s *server) sharedItemsOf(ctx context.Context, viewer, owner int64, serverOnly bool) (*profiles.SharedItems, error) {
+	out := &profiles.SharedItems{Decks: []profiles.SharedDeck{}, Notes: []profiles.SharedNote{}}
+	decks, err := shareddecks.ByAuthor(ctx, s.db, viewer, owner, serverOnly, profiles.SharedDecksMax)
+	if err != nil {
+		return nil, err
+	}
+	for _, d := range decks {
+		out.Decks = append(out.Decks, profiles.SharedDeck{ID: d.ID, Name: d.Name, Language: d.Language, Words: d.WordCount,
+			RatingAverage: d.RatingAverage, RatingCount: d.RatingCount})
+	}
+	ok, err := s.noteReach(ctx, viewer, owner)
+	if err != nil || !ok {
+		return out, err
+	}
+	notes, total, err := s.sharedNotesStore().ByAuthor(ctx, viewer, owner, serverOnly, profiles.SharedNotesMax)
+	if err != nil {
+		return nil, err
+	}
+	out.NoteCount = total
+	lx := lexicon.Store{DB: s.db}
+	for _, n := range notes {
+		e, err := lx.Get(ctx, n.EntryID)
+		if errors.Is(err, lexicon.ErrNotFound) {
+			continue
+		}
+		if err != nil {
+			return nil, err
+		}
+		if pack.LocalHidden(ctx) && strings.HasPrefix(e.Key, lexicon.LocalKeyPrefix) {
+			continue
+		}
+		head := e.Key
+		if len(e.Forms) > 0 {
+			head = e.Forms[0].Text
+		}
+		out.Notes = append(out.Notes, profiles.SharedNote{ID: n.ID, EntryID: n.EntryID, Headword: head, Votes: n.Votes})
+	}
+	return out, nil
 }
 
 // mineAnswer is the caller's own profile with their audience table.
@@ -156,6 +210,7 @@ func (s *server) handlePutProfilePrivacy(w http.ResponseWriter, r *http.Request)
 		Goal          *string `json:"goal"`
 		Week          *string `json:"week"`
 		Course        *string `json:"course"`
+		Shared        *string `json:"shared"`
 		GroupRequests *bool   `json:"groupRequests"`
 	}
 	if !readAccountBodyStrict(w, r, &in) {
@@ -166,6 +221,23 @@ func (s *server) handlePutProfilePrivacy(w http.ResponseWriter, r *http.Request)
 		return
 	}
 	p := profiles.Privacy{GroupRequests: *in.GroupRequests}
+	// shared is optional (#364 part 2): a client that does not know the part
+	// keeps the stored audience.
+	if in.Shared == nil {
+		cur, err := s.profilesStore().PrivacyOf(r.Context(), u.ID)
+		if err != nil {
+			writeInternal(w, r)
+			return
+		}
+		p.Shared = cur.Shared
+	} else {
+		a, ok := profiles.ParseAudience(*in.Shared)
+		if !ok {
+			writeError(w, http.StatusUnprocessableEntity, "invalid_request", "An audience is me, friends, groups or everyone.")
+			return
+		}
+		p.Shared = a
+	}
 	for _, f := range []struct {
 		raw *string
 		to  *profiles.Audience

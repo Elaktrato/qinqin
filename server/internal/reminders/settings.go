@@ -67,12 +67,13 @@ func (k KindSwitches) On(kind Kind) bool {
 type PeopleSwitches struct {
 	FriendRequests bool `json:"friendRequests"`
 	Cheers         bool `json:"cheers"`
-	Social         bool `json:"social"`  // replies, comments and upvotes
-	Journal        bool `json:"journal"` // journal corrections and comments (#59's push and email)
+	Social         bool `json:"social"`     // replies, comments and upvotes
+	Journal        bool `json:"journal"`    // journal corrections and comments (#59's push and email)
+	Challenges     bool `json:"challenges"` // a group challenge's start, halfway and last day (#364 part 2)
 }
 
 // PeopleSwitchNames lists the switch names in their order.
-var PeopleSwitchNames = []string{"friendRequests", "cheers", "social", "journal"}
+var PeopleSwitchNames = []string{"friendRequests", "cheers", "social", "journal", "challenges"}
 
 // On reports a switch by its name (unknown: off).
 func (p PeopleSwitches) On(name string) bool {
@@ -85,6 +86,8 @@ func (p PeopleSwitches) On(name string) bool {
 		return p.Social
 	case "journal":
 		return p.Journal
+	case "challenges":
+		return p.Challenges
 	}
 	return false
 }
@@ -105,7 +108,7 @@ func DefaultSettings() Settings {
 		Kinds:  KindSwitches{true, true, true},
 		Times:  []string{"18:00"},
 		Quiet:  &Quiet{Start: "22:00", End: "08:00"},
-		People: PeopleSwitches{true, true, true, true},
+		People: PeopleSwitches{true, true, true, true, true},
 	}
 }
 
@@ -213,7 +216,7 @@ func ParseSettings(raw json.RawMessage) Settings {
 	}
 	if p := objectOf(m["people"]); p != nil {
 		s.People = PeopleSwitches{boolOr(p, "friendRequests", true), boolOr(p, "cheers", true), boolOr(p, "social", true),
-			boolOr(p, "journal", true)}
+			boolOr(p, "journal", true), boolOr(p, "challenges", true)}
 	}
 	return s
 }

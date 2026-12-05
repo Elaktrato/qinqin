@@ -96,6 +96,8 @@ type apiFixture struct {
 		AboutMax     int `json:"aboutMax"`
 		Tints        int `json:"tints"`
 		LanguagesMax int `json:"languagesMax"`
+		SharedDecks  int `json:"sharedDecksMax"`
+		SharedNotes  int `json:"sharedNotesMax"`
 	} `json:"limits"`
 	Mine struct {
 		Answer json.RawMessage `json:"answer"`
@@ -124,13 +126,13 @@ func TestAPIFixture(t *testing.T) {
 	var f apiFixture
 	read(t, "api.json", &f)
 	if f.Limits.NameMax != profiles.NameMax || f.Limits.AboutMax != profiles.AboutMax || f.Limits.Tints != profiles.Tints ||
-		f.Limits.LanguagesMax != profiles.LanguagesMax {
+		f.Limits.LanguagesMax != profiles.LanguagesMax || f.Limits.SharedDecks != profiles.SharedDecksMax || f.Limits.SharedNotes != profiles.SharedNotesMax {
 		t.Errorf("limits %+v", f.Limits)
 	}
 	var mine profiles.MineAnswer
 	strict(t, f.Mine.Answer, &mine)
-	if mine.Profile.Relation != profiles.Self {
-		t.Errorf("mine relation %q", mine.Profile.Relation)
+	if mine.Profile.Relation != profiles.Self || mine.Profile.SharedItems == nil || mine.Privacy.Shared != profiles.Groups {
+		t.Errorf("mine relation %q, shared items %+v, shared audience %v", mine.Profile.Relation, mine.Profile.SharedItems, mine.Privacy.Shared)
 	}
 	strict(t, f.Save.Put, &profiles.Fields{})
 	var p profiles.Privacy

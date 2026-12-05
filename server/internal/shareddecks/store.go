@@ -409,3 +409,29 @@ func init() {
 		return safety.Content{Owner: d.UserID, GroupID: d.GroupID, Visible: visible}, err
 	}})
 }
+
+// ByAuthor is author's published decks that viewer sees in the listing (the
+// listing rule, also when viewer is the author: a hidden deck never shows),
+// newest first, at most limit; serverOnly keeps only the decks of no group
+// (#364 part 2: a profile's Shared part; the preview has no real viewer).
+// Blocks and reach are the caller's checks.
+func ByAuthor(ctx context.Context, q Queryer, viewer, author int64, serverOnly bool, limit int) ([]Deck, error) {
+	where := `d.user_id = ?2 AND ` + visibleSQL
+	if serverOnly {
+		where += ` AND d.group_id IS NULL`
+	}
+	rows, err := q.QueryContext(ctx, `SELECT `+deckColumns+deckFrom+` WHERE `+where+` ORDER BY d.updated_at DESC, d.id DESC LIMIT ?3`, viewer, author, limit)
+	if err != nil {
+		return nil, fmt.Errorf("shared decks by author: %w", err)
+	}
+	defer rows.Close()
+	out := []Deck{}
+	for rows.Next() {
+		d, err := scanDeck(rows, false)
+		if err != nil {
+			return nil, fmt.Errorf("shared decks by author: %w", err)
+		}
+		out = append(out, d)
+	}
+	return out, rows.Err()
+}

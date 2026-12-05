@@ -24,7 +24,7 @@ text; `ref` is the object's id; `request` is a friend request still open (else n
 | `deckReply` | the deck's author replied to your comment | actor, subject, ref | `social` | the shared deck |
 | `journalComment` | a comment or reply on your shared journal entry (#59) | actor, ref (share), count | — (#59's push, `journal`) | the shared entry |
 | `journalCorrection` | a peer correction on your shared journal entry | actor, ref, count | — (#59's push, `journal`) | the shared entry |
-| `challenge` | a group challenge of yours reaches its start, halfway or last day (the sweep) | subject (challenge), detail (group), ref, phase | — | the challenge |
+| `challenge` | a group challenge of yours reaches its start, halfway or last day (the sweep; the server's pass for push) | subject (challenge), detail (group), ref, phase | `challenges` (#364 part 2) | the challenge |
 | `announcement` | an announcement you see is active (the sweep) | subject (title), ref | — | the announcements |
 | `correctionAccepted` | your dictionary correction was approved | subject (headword), detail (the group, or empty for the server), ref (correction) | — | your corrections |
 
@@ -44,8 +44,14 @@ A new item is pushed when **all** hold: reminders `enabled`, the `push` channel 
 `people` member on (`reminders/settings.json`), and it is the person's **first unread item** (one push per batch of
 news). Inside the quiet hours (the row's `quiet`, on the person's local clock of their current zone) the push is
 **held** and sent by the server's pass (every 5 minutes) once they end, while something is still unread. Kinds without
-a switch are never pushed by the inbox: the journal's notices already push (#59), the sweep's kinds have no moment, an
-accepted correction waits for the app. Payload: `{"v": 1, "kind": "inbox", "count": <unread>, "route":
+a switch are never pushed by the inbox: the journal's notices already push (#59), an announcement has no moment, an
+accepted correction waits for the app.
+
+**Challenge phases** (#364 part 2, contract 152) have no event of their own: the same pass (every 5 minutes) looks at the
+people who could be told — an active member of a group with a running challenge, with a push subscription, reminders
+`enabled`, the `push` channel and the `challenges` switch on, and `social` allowed by their groups — sweeps in their
+current phase, and tells about a **new** item by the rule above (the first unread item; held by the quiet hours). A
+phase already swept in by reading the inbox is not pushed (the person saw it). Payload: `{"v": 1, "kind": "inbox", "count": <unread>, "route":
 "/notifications"}`, no text and no names (the lock screen shows "Something new"). No email and no device notification.
 
 ## Routes
