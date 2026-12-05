@@ -139,7 +139,7 @@
 			<p class="line muted">{t('study.choose.levelNote')}</p>
 			{#if data.levelError}<p class="line error" role="alert">{data.levelError}</p>{/if}
 		{/if}
-		<p class="line"><a href={advancedHref} onclick={onadvanced}>{t('study.choose.advanced')}</a></p>
+		<Row label={t('study.choose.advanced')} href={advancedHref} onclick={onadvanced} />
 	{/if}
 	<div class="done"><Button variant="primary" wide onclick={ondone}>{t('study.choose.done')}</Button></div>
 </div>
