@@ -874,7 +874,19 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/people/{id}",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/pitch-packs",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/profile",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/profile/preview",
 			"class": "read"
 		},
 		{
@@ -1863,6 +1875,14 @@
 		},
 		{
 			"pattern": "PUT /api/me/time-zone",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/profile",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/profile/privacy",
 			"class": "write"
 		},
 		{

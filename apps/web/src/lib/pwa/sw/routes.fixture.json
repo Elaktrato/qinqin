@@ -872,8 +872,20 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/people/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/pitch-packs",
 		"access": "public"
+	},
+	{
+		"pattern": "GET /api/profile",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/profile/preview",
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/push/subscriptions",
@@ -1861,6 +1873,14 @@
 	},
 	{
 		"pattern": "PUT /api/me/time-zone",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/profile",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/profile/privacy",
 		"access": "user"
 	},
 	{

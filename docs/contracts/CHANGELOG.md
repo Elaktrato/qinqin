@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #364 — profiles: your page, another person's page, an audience per part (contract 146)
+
+- **New `profiles/`** (`audience.json`, `api.json`): the four audiences `me`, `friends`, `groups`, `everyone`, the
+  relation of a viewer (`self`, `friend`, `group`, `requester`, `none`: only people already linked can open a
+  profile), the parts (`about`, `streak`, `goal`, `week`, `course`) and their defaults (every part `me`,
+  `groupRequests` true). Routes `GET /api/profile`, `PUT /api/profile`, `PUT /api/profile/privacy`,
+  `GET /api/profile/preview?as=`, `GET /api/people/{id}` (gated by `social`, declared social). Migration 116.
+- **`friends/`**: the four switches are now the audiences of their parts (a stored 0 or 1 keeps its meaning);
+  `PUT /api/friends/sharing` on keeps a wider audience; candidates leave out people with `groupRequests` off.
+- **`group-permissions/keys.json`**: `GET /api/people/{id}` under `social`.
+
 ## #361 — shared notes: share a mnemonic with all my groups (contract 142)
 
 - **`shared-notes/api.json`** version 2: `POST /api/entries/{id}/shared-notes` and `PUT /api/shared-notes/{id}`

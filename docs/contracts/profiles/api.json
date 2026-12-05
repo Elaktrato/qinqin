@@ -1,0 +1,62 @@
+{
+ "version": 1,
+ "rule": "profiles/api",
+ "note": "The answers of the profile routes (#364, README.md). Decoded strictly by Go (server/internal/profiles/contract_test.go: every member is a member of the server's answer types) and by the web (apps/web/src/lib/api/profiles.test.ts). A part the viewer may not see is null (shared items) or empty (name, about, languages, tint, avatarUrl, joined).",
+ "limits": {"nameMax": 40, "aboutMax": 160, "tints": 4, "languagesMax": 12},
+ "mine": {
+  "route": "GET /api/profile",
+  "answer": {
+   "profile": {
+    "userId": 3, "username": "elak", "name": "Elak", "about": "Learning for trips to Taipei and Osaka.",
+    "languages": ["zh", "ja"], "tint": 0, "avatarUrl": null, "joined": "2026-06",
+    "relation": "self", "friendsSince": null, "request": null,
+    "shared": {
+     "streak": {"current": 23, "todayDone": true},
+     "goal": {"workspaces": [{"language": "zh", "metric": "flashcards:studyTime", "target": 15, "amount": 15, "unit": "minutes", "met": true}]},
+     "week": {"from": "2026-11-30", "daysActive": 6, "reviews": 320, "studyMinutes": 95},
+     "course": {"title": {"en": "Chinese from zero"}, "section": {"en": "First steps"}, "level": 1}
+    },
+    "groups": [{"id": 4, "name": "Book club"}]
+   },
+   "privacy": {"about": "everyone", "streak": "friends", "goal": "me", "week": "groups", "course": "me", "groupRequests": true},
+   "workspaceLanguages": ["zh", "ja", "de"]
+  }
+ },
+ "save": {
+  "route": "PUT /api/profile",
+  "put": {"name": "Elak", "about": "Learning for trips to Taipei and Osaka.", "tint": 0, "languages": ["zh", "ja"]},
+  "answerLike": "mine"
+ },
+ "privacy": {
+  "route": "PUT /api/profile/privacy",
+  "put": {"about": "everyone", "streak": "friends", "goal": "me", "week": "groups", "course": "me", "groupRequests": false},
+  "answer": {"privacy": {"about": "everyone", "streak": "friends", "goal": "me", "week": "groups", "course": "me", "groupRequests": false}}
+ },
+ "preview": {
+  "route": "GET /api/profile/preview?as=friend",
+  "as": ["friend", "group", "requester"],
+  "answerLike": "person"
+ },
+ "person": {
+  "route": "GET /api/people/{id}",
+  "answer": {
+   "profile": {
+    "userId": 7, "username": "mei", "name": "", "about": "", "languages": [], "tint": null, "avatarUrl": null, "joined": "",
+    "relation": "friend", "friendsSince": "2026-03-02T10:00:00Z", "request": null,
+    "shared": {"streak": {"current": 41, "todayDone": false}, "goal": null, "week": null, "course": null},
+    "groups": [{"id": 4, "name": "Book club"}]
+   }
+  }
+ },
+ "requester": {
+  "route": "GET /api/people/{id}",
+  "answer": {
+   "profile": {
+    "userId": 12, "username": "lena", "name": "Lena", "about": "", "languages": ["zh"], "tint": 3, "avatarUrl": "/api/avatars/12/3f2a9c", "joined": "2026-09",
+    "relation": "requester", "friendsSince": null, "request": {"id": 31, "incoming": true},
+    "shared": {"streak": null, "goal": null, "week": null, "course": null},
+    "groups": []
+   }
+  }
+ }
+}

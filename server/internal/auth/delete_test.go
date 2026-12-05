@@ -92,7 +92,9 @@ var seedSQL = map[string][]string{
 	"friend_requests": {`INSERT INTO friend_requests (user_id, target_id, label, created_at) SELECT ?1, MIN(id), 'x', 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},
 	"friends":         {`INSERT INTO friends (user_id, target_id, created_at) SELECT ?1, MIN(id), 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},
 	"friend_sharing":  {`INSERT INTO friend_sharing (user_id, streak, updated_at) VALUES (?1, 1, 't')`},
-	"friend_nudges":   {`INSERT INTO friend_nudges (user_id, target_id, kind, created_at) SELECT ?1, MIN(id), 'keepGoing', 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},
+	// #364: the user's profile.
+	"profiles":      {`INSERT INTO profiles (user_id, name, about, updated_at) VALUES (?1, 'n', 'a', 't')`},
+	"friend_nudges": {`INSERT INTO friend_nudges (user_id, target_id, kind, created_at) SELECT ?1, MIN(id), 'keepGoing', 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},
 	// #59: a share of the user's own (missing) entry with one target, a comment and a notice on it.
 	"journal_shares":         {`INSERT INTO journal_shares (user_id, workspace_id, entry_id, created_at) SELECT ?1, MIN(id), 'seed', 't' FROM workspaces WHERE user_id = ?1`},
 	"journal_share_targets":  {`INSERT INTO journal_share_targets (share_id, user_id, group_id, created_at) SELECT id, ?1, 1, 't' FROM journal_shares WHERE user_id = ?1`},

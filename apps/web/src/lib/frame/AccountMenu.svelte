@@ -1,7 +1,7 @@
 <script lang="ts">
-	// The account menu of the frame (design §9, §10): the avatar opens it — the profile's place until #364
-	// builds the profile page (#356). First level: the user's name (the label of the item group, not an
-	// item), Settings, Theme · <current> (a drill-in level inside the same popup, plan Ruling), Sources,
+	// The account menu of the frame (design §9, §10): the avatar opens it (#356); its first item is your
+	// profile (#364). First level: the user's name (the label of the item group, not an
+	// item), Your profile, Settings, Theme · <current> (a drill-in level inside the same popup, plan Ruling), Sources,
 	// Sign out. Admin is in Settings (its Admin tab); Announcements and Assigned are in Community (#356). The
 	// theme level: Back, the painted slot's themes, Appearance settings…;
 	// ArrowLeft or Back returns to the first level with focus on Theme,
@@ -86,6 +86,8 @@
 				<div class="who"><Avatar {name} size="l" src={picture} /><b id="{uid}-who">{name}</b></div>
 				<MenuItem separator />
 				{#if !restricted}
+					<!-- Your profile (#364; design §8: the avatar opens your profile, which has the Settings gear). -->
+					<MenuItem href="/profile" icon="user">{t('profile.mine')}</MenuItem>
 					<MenuItem href="/settings" icon="settings">{t('nav.settings')}</MenuItem>
 					{#if themeAllowed}
 					<MenuItem

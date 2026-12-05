@@ -45,7 +45,7 @@ const MEMBER_ICONS: Record<string, string> = {
 /** The features that are places of their own (Read, Progress); every other feature is a member of Study. */
 const PLACE_FEATURES = new Set(['reader', 'stats']);
 /** The community pages (the Community place, #356; each also reachable from its own links). */
-export const COMMUNITY_PATHS = ['/community', '/friends', '/groups', '/challenges', '/assignments', '/shared-journal', '/announcements'];
+export const COMMUNITY_PATHS = ['/community', '/friends', '/groups', '/challenges', '/assignments', '/shared-journal', '/announcements', '/people'];
 
 /** iconOf maps an icon name to the icon set; unknown or absent names get the generic `plugin` icon. */
 export function iconOf(name: string | undefined): IconName {

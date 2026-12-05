@@ -227,6 +227,13 @@ var userTables = []UserTable{
 		PreviewKey: "friends", Count: `SELECT COUNT(*) FROM friends WHERE user_id = ?1`, Export: ExportSkip, ExportReason: skipFriends, Restore: RestoreKeep},
 	{Name: "friend_sharing", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM friend_sharing WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: skipFriends, Restore: RestoreKeep},
+	// Profiles (#364, migration 116): what the person wrote on their profile
+	// (name, about, face colour, languages shown). Removed with the account;
+	// shown to other people of this server by the audience table, not part of
+	// the personal export yet (plan ruling), kept on restore like the
+	// account's identity.
+	{Name: "profiles", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM profiles WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: "the profile shown to other people of this server (#364); not in the personal export yet", Restore: RestoreKeep},
 	{Name: "friend_nudges", Columns: []string{"user_id", "target_id"},
 		Statements: []string{`DELETE FROM friend_nudges WHERE user_id = ?1 OR target_id = ?1`},
 		Export:     ExportSkip, ExportReason: skipFriends, Restore: RestoreKeep},

@@ -1413,10 +1413,28 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/people/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "shared"
+		},
+		{
 			"pattern": "GET /api/pitch-packs",
 			"access": "public",
 			"token": null,
 			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/profile",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/profile/preview",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "GET /api/push/subscriptions",
@@ -3006,6 +3024,18 @@
 		},
 		{
 			"pattern": "PUT /api/me/time-zone",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/profile",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/profile/privacy",
 			"access": "user",
 			"token": null,
 			"owner": "self"

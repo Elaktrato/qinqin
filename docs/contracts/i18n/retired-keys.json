@@ -202,6 +202,22 @@
     "journal.list.new",
     "journal.list.reviewed",
     "journal.list.upload",
-    "journal.editor.deleteText"
+    "journal.editor.deleteText",
+    "friends.error.load",
+    "friends.intro",
+    "friends.mute",
+    "friends.nudge.keepGoing",
+    "friends.nudge.sendNamed",
+    "friends.remove",
+    "friends.removeNamed",
+    "friends.sharing.course",
+    "friends.sharing.goal",
+    "friends.sharing.hint",
+    "friends.sharing.saved",
+    "friends.sharing.streak",
+    "friends.sharing.title",
+    "friends.sharing.week",
+    "friends.unmute",
+    "friends.unmuteNamed"
   ]
 }

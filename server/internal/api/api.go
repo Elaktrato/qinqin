@@ -635,6 +635,14 @@ func (s *server) routes() []route {
 		{"POST /api/friends/nudges/{id}/seen", s.handleSeeFriendNudge, accUser, nil, noTok, ownObject},
 		{"PUT /api/friends/{userId}/goal", s.handlePutFriendGoal, accUser, nil, noTok, ownSelf},
 		{"DELETE /api/friends/{userId}/goal", s.handleEndFriendGoal, accUser, nil, noTok, ownSelf},
+		// Profiles (#364, docs/contracts/profiles/): the caller's own profile
+		// and audience table (ownSelf), and another person's profile, open
+		// only to people linked to them (gated by social, declared social).
+		{"GET /api/profile", s.handleGetProfile, accUser, nil, noTok, ownSelf},
+		{"PUT /api/profile", s.handlePutProfile, accUser, nil, noTok, ownSelf},
+		{"PUT /api/profile/privacy", s.handlePutProfilePrivacy, accUser, nil, noTok, ownSelf},
+		{"GET /api/profile/preview", s.handleProfilePreview, accUser, nil, noTok, ownSelf},
+		{"GET /api/people/{id}", s.handleGetPerson, accUser, nil, noTok, ownShared},
 		{"GET /api/admin/reports", s.handleAdminReports, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/reports/{id}/actions", s.handleAdminReportAction, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/groups/{id}/reports", s.handleGroupReports, accGroupAdmin, nil, noTok, ownGroup},

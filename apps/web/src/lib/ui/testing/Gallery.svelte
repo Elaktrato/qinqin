@@ -726,6 +726,10 @@
 				{#snippet actions()}<IconButton icon="download" label="Export this deck" /><IconButton icon="filters" label="Deck settings" />{/snippet}
 			</PageHead>
 			<PageHead title="At the market" back="#course" big kicker="Unit 4 · lesson 6" sub="6 new words · 1 grammar point" />
+			<PageHead title="Mei" back="#community" big sub="@mei · friends since March 2026">
+				{#snippet lead()}<Face name="Mei" size="xl" />{/snippet}
+				{#snippet actions()}<IconButton icon="more" label="More for Mei" />{/snippet}
+			</PageHead>
 		</div>
 	</section>
 
