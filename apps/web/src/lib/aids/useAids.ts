@@ -8,6 +8,7 @@ import { roleStyle } from './diagrams';
 import { toneColors } from './tones';
 import { NO_AIDS, readVisualAids, type VisualAids } from './visualAids';
 import type { PictureCache } from './pictures';
+import type { PitchCache } from '#lib/pitch/cache.ts';
 
 export interface VisualAidsView {
 	/** The switches (reactive: reads the current workspace's settings). */
@@ -18,6 +19,8 @@ export interface VisualAidsView {
 	readonly roleStyle: string;
 	/** The session's picture cache, or null without a session. */
 	readonly pictures: PictureCache | null;
+	/** The session's pitch-accent cache (#281), or null without a session. */
+	readonly pitch: PitchCache | null;
 }
 
 export function useVisualAids(): VisualAidsView {
@@ -42,6 +45,9 @@ export function useVisualAids(): VisualAidsView {
 		},
 		get pictures(): PictureCache | null {
 			return app?.session?.caches.pictures ?? null;
+		},
+		get pitch(): PitchCache | null {
+			return app?.session?.caches.pitch ?? null;
 		}
 	};
 }
