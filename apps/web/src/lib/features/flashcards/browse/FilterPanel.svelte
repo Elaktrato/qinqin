@@ -1,13 +1,13 @@
 <script lang="ts">
-	// The card browser's filters (#305): decks, card types, states, the due
-	// range, lapses, levels, tags and the sort. Above the table when the
-	// browser is wide, in a sheet on a phone; the same controls either way.
-	// Every change goes straight to the address (onchange); numbers on change
+	// The card browser's filters (#305; v0.11.0 CardFilters board, #360): the saved filters, states, decks, card
+	// types, the due choice (Any, Overdue, Today, This week, or a custom day range), lapses, leeches, levels, tags and
+	// the sort. Above the table when the browser is wide, in a sheet on a phone with "Show n cards" to close it; the
+	// same controls either way. Every change goes straight to the address (onchange); the day numbers on change
 	// (Enter or leaving the field), not per key.
 	import { t } from '#lib/i18n/index.ts';
-	import { Button, Select } from '#lib/ui/index.ts';
+	import { Button, CheckGrid, Field, InlineChoice, RadioList, SectionHeading, Select, Stepper, SwitchRow } from '#lib/ui/index.ts';
 	import type { StudyCardKind } from '#lib/studycore/types.ts';
-	import { BROWSE_STATES, SORT_KEYS, emptyQuery, type BrowseQuery, type SortKey } from './query';
+	import { BROWSE_STATES, DUE_PRESETS, SORT_KEYS, dueOfPreset, duePreset, emptyQuery, type BrowseQuery, type DuePreset, type SortKey } from './query';
 	import { columnLabel, kindLabel, levelLabel, stateLabel } from './browseView';
 
 	let {
@@ -17,7 +17,15 @@
 		levels,
 		tags,
 		showReading,
-		onchange
+		onchange,
+		saved = [],
+		selectedSaved = '',
+		savedName = null,
+		onapplysaved,
+		onsave,
+		ondeletesaved,
+		count,
+		onshow
 	}: {
 		query: BrowseQuery;
 		decks: readonly { id: string; name: string }[];
@@ -29,13 +37,21 @@
 		tags: readonly string[];
 		showReading: boolean;
 		onchange: (next: BrowseQuery) => void;
+		/** The saved filters to choose from (the built-in leeches first). */
+		saved?: readonly { id: string; name: string }[];
+		selectedSaved?: string;
+		/** The name of the saved filter shown now (it can be deleted), or null. */
+		savedName?: string | null;
+		onapplysaved?: (id: string) => void;
+		onsave?: () => void;
+		ondeletesaved?: () => void;
+		/** How many cards the filters show. */
+		count: number;
+		/** On a phone: close the sheet (Show n cards). */
+		onshow?: () => void;
 	} = $props();
 
 	const uid = $props.id();
-
-	function toggle<T>(list: readonly T[], value: T): T[] {
-		return list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
-	}
 
 	function set(patch: Partial<BrowseQuery>): void {
 		onchange({ ...query, ...patch });
@@ -52,10 +68,20 @@
 		set({ due: next.from === null && next.to === null ? null : next });
 	}
 
-	function setLapses(raw: string): void {
-		const value = intOrNull(raw);
-		set({ lapses: value !== null && value >= 1 ? value : null });
+	// Custom shows the day fields; the other presets set the range.
+	let custom = $state(false);
+	const preset = $derived<DuePreset>(custom ? 'custom' : duePreset(query.due));
+	function setPreset(value: string): void {
+		custom = value === 'custom';
+		if (!custom) set({ due: dueOfPreset(value as DuePreset) });
 	}
+	const PRESET_LABELS: Record<DuePreset, () => string> = {
+		any: () => t('flashcards.browse.filter.dueAny'),
+		overdue: () => t('flashcards.browse.filter.dueOverdue'),
+		today: () => t('flashcards.browse.filter.dueToday'),
+		week: () => t('flashcards.browse.filter.dueWeek'),
+		custom: () => t('flashcards.browse.filter.dueCustom')
+	};
 
 	const sortKeys = $derived(SORT_KEYS.filter((k) => k !== 'reading' || showReading));
 
@@ -65,204 +91,176 @@
 </script>
 
 <div class="filters">
-	<fieldset>
-		<legend>{t('flashcards.browse.filter.deck')}</legend>
-		{#each decks as deck (deck.id)}
-			<label class="check"
-				><input type="checkbox" checked={query.decks.includes(deck.id)} onchange={() => set({ decks: toggle(query.decks, deck.id) })} />
-				{deck.name}</label
-			>
-		{/each}
-	</fieldset>
+	{#if onapplysaved}
+		<section>
+			<SectionHeading text={t('flashcards.browse.saved.label')} />
+			<RadioList label={t('flashcards.browse.saved.label')} value={selectedSaved} options={saved.map((f) => ({ value: f.id, label: f.name }))} onchange={onapplysaved} />
+			<div class="links">
+				{#if onsave}<Button variant="plain" onclick={onsave}>{t('flashcards.browse.saved.save')}</Button>{/if}
+				{#if savedName !== null && ondeletesaved}
+					<Button variant="plain" tone="danger" onclick={ondeletesaved} aria-label={t('flashcards.browse.saved.deleteNamed', { name: savedName })}
+						>{t('flashcards.browse.saved.delete')}</Button
+					>
+				{/if}
+			</div>
+		</section>
+	{/if}
 
-	<fieldset>
-		<legend>{t('flashcards.browse.filter.kind')}</legend>
-		{#each kinds as kind (kind)}
-			<label class="check"
-				><input type="checkbox" checked={query.kinds.includes(kind)} onchange={() => set({ kinds: toggle(query.kinds, kind) })} />
-				{kindLabel(kind)}</label
-			>
-		{/each}
-	</fieldset>
-
-	<fieldset>
-		<legend>{t('flashcards.browse.filter.state')}</legend>
-		{#each BROWSE_STATES as state (state)}
-			<label class="check"
-				><input type="checkbox" checked={query.states.includes(state)} onchange={() => set({ states: toggle(query.states, state) })} />
-				{stateLabel(state)}</label
-			>
-		{/each}
-	</fieldset>
-
-	<fieldset>
-		<legend>{t('flashcards.browse.filter.due')}</legend>
-		<div class="pair">
-			<label class="num" for={`${uid}-from`}>{t('flashcards.browse.filter.dueFrom')}</label>
-			<input
-				id={`${uid}-from`}
-				type="number"
-				inputmode="numeric"
-				step="1"
-				value={query.due?.from ?? ''}
-				aria-describedby={`${uid}-due-hint`}
-				onchange={(e) => setDue('from', e.currentTarget.value)}
-			/>
-			<label class="num" for={`${uid}-to`}>{t('flashcards.browse.filter.dueTo')}</label>
-			<input
-				id={`${uid}-to`}
-				type="number"
-				inputmode="numeric"
-				step="1"
-				value={query.due?.to ?? ''}
-				aria-describedby={`${uid}-due-hint`}
-				onchange={(e) => setDue('to', e.currentTarget.value)}
-			/>
-		</div>
-		<p class="hint" id={`${uid}-due-hint`}>{t('flashcards.browse.filter.dueHint')}</p>
-	</fieldset>
-
-	<fieldset>
-		<legend>{t('flashcards.browse.filter.lapses')}</legend>
-		<label class="num" for={`${uid}-lapses`}>{t('flashcards.browse.filter.lapsesAtLeast')}</label>
-		<input
-			id={`${uid}-lapses`}
-			type="number"
-			inputmode="numeric"
-			min="1"
-			step="1"
-			value={query.lapses ?? ''}
-			onchange={(e) => setLapses(e.currentTarget.value)}
+	<section>
+		<SectionHeading text={t('flashcards.browse.filter.state')} />
+		<CheckGrid
+			label={t('flashcards.browse.filter.state')}
+			values={[...query.states]}
+			options={BROWSE_STATES.map((state) => ({ value: state, label: stateLabel(state) }))}
+			onchange={(values) => set({ states: BROWSE_STATES.filter((s) => values.includes(s)) })}
 		/>
-		<label class="check"
-			><input type="checkbox" checked={query.leech} onchange={() => set({ leech: !query.leech })} data-leech-filter />
-			{t('flashcards.browse.filter.leech')}</label
-		>
-	</fieldset>
+		<InlineChoice label={t('flashcards.browse.filter.due')} value={preset} options={DUE_PRESETS.map((p) => ({ value: p, label: PRESET_LABELS[p]() }))} onchange={setPreset} />
+		{#if preset === 'custom'}
+			<div class="pair">
+				<Field
+					label={t('flashcards.browse.filter.dueFrom')}
+					type="number"
+					inputmode="numeric"
+					step="1"
+					value={String(query.due?.from ?? '')}
+					aria-describedby={`${uid}-due-hint`}
+					onchange={(e) => setDue('from', (e.currentTarget as HTMLInputElement).value)}
+				/>
+				<Field
+					label={t('flashcards.browse.filter.dueTo')}
+					type="number"
+					inputmode="numeric"
+					step="1"
+					value={String(query.due?.to ?? '')}
+					aria-describedby={`${uid}-due-hint`}
+					onchange={(e) => setDue('to', (e.currentTarget as HTMLInputElement).value)}
+				/>
+			</div>
+			<p class="hint" id={`${uid}-due-hint`}>{t('flashcards.browse.filter.dueHint')}</p>
+		{/if}
+		<Stepper
+			label={t('flashcards.browse.filter.lapsesAtLeastRow')}
+			value={query.lapses ?? 0}
+			min={0}
+			max={99}
+			lessLabel={t('settings.deckLimits.less')}
+			moreLabel={t('settings.deckLimits.more')}
+			onchange={(n) => set({ lapses: n >= 1 ? n : null })}
+		/>
+		<SwitchRow label={t('flashcards.browse.filter.leech')} checked={query.leech} onchange={(on) => set({ leech: on })} />
+	</section>
+
+	{#if decks.length > 1}
+		<section>
+			<SectionHeading text={t('flashcards.browse.filter.deck')} />
+			<CheckGrid
+				label={t('flashcards.browse.filter.deck')}
+				values={[...query.decks]}
+				options={decks.map((d) => ({ value: d.id, label: d.name }))}
+				onchange={(values) => set({ decks: decks.map((d) => d.id).filter((id) => values.includes(id)) })}
+			/>
+		</section>
+	{/if}
+
+	{#if kinds.length > 1}
+		<section>
+			<SectionHeading text={t('flashcards.browse.filter.kind')} />
+			<CheckGrid
+				label={t('flashcards.browse.filter.kind')}
+				values={[...query.kinds]}
+				options={kinds.map((k) => ({ value: k, label: kindLabel(k) }))}
+				onchange={(values) => set({ kinds: kinds.filter((k) => values.includes(k)) })}
+			/>
+		</section>
+	{/if}
 
 	{#if levels.length > 0}
-		<fieldset>
-			<legend>{t('flashcards.browse.filter.level')}</legend>
-			{#each levels as level (level)}
-				<label class="check"
-					><input type="checkbox" checked={query.levels.includes(level)} onchange={() => set({ levels: toggle(query.levels, level) })} />
-					{levelLabel(level)}</label
-				>
-			{/each}
-		</fieldset>
+		<section>
+			<SectionHeading text={t('flashcards.browse.filter.level')} />
+			<CheckGrid
+				label={t('flashcards.browse.filter.level')}
+				values={[...query.levels]}
+				options={levels.map((l) => ({ value: l, label: levelLabel(l) }))}
+				onchange={(values) => set({ levels: levels.filter((l) => values.includes(l)) })}
+			/>
+		</section>
 	{/if}
 
 	{#if tags.length > 0 || query.tags.length > 0}
-		<fieldset>
-			<legend>{t('flashcards.browse.filter.tags')}</legend>
-			{#each [...new Set([...tags, ...query.tags])] as tag (tag)}
-				<label class="check"
-					><input
-						type="checkbox"
-						checked={query.tags.some((q) => q.toLowerCase() === tag.toLowerCase())}
-						onchange={() =>
-							set({
-								tags: query.tags.some((q) => q.toLowerCase() === tag.toLowerCase())
-									? query.tags.filter((q) => q.toLowerCase() !== tag.toLowerCase())
-									: [...query.tags, tag]
-							})}
-					/>
-					{tag}</label
-				>
-			{/each}
-		</fieldset>
+		{@const all = [...new Set([...tags, ...query.tags])]}
+		<section>
+			<SectionHeading text={t('flashcards.browse.filter.tags')} />
+			<CheckGrid
+				label={t('flashcards.browse.filter.tags')}
+				values={all.filter((tag) => query.tags.some((q) => q.toLowerCase() === tag.toLowerCase()))}
+				options={all.map((tag) => ({ value: tag, label: tag }))}
+				onchange={(values) => set({ tags: values })}
+			/>
+		</section>
 	{/if}
 
-	<fieldset class="sorting">
-		<legend>{t('flashcards.browse.filter.sort')}</legend>
+	<section class="sorting">
+		<SectionHeading text={t('flashcards.browse.filter.sort')} />
 		<Select
 			label={t('flashcards.browse.filter.sortBy')}
 			value={query.sort}
 			onchange={(e) => set({ sort: (e.currentTarget as HTMLSelectElement).value as SortKey })}
 			options={sortKeys.map((k) => ({ value: k, label: columnLabel(k) }))}
 		/>
-		<Select
+		<InlineChoice
 			label={t('flashcards.browse.filter.order')}
 			value={query.dir}
-			onchange={(e) => set({ dir: (e.currentTarget as HTMLSelectElement).value === 'asc' ? 'asc' : 'desc' })}
 			options={[
 				{ value: 'asc', label: t('flashcards.browse.filter.asc') },
 				{ value: 'desc', label: t('flashcards.browse.filter.desc') }
 			]}
+			onchange={(dir) => set({ dir: dir === 'asc' ? 'asc' : 'desc' })}
 		/>
-	</fieldset>
+	</section>
 
 	<div class="actions">
-		<Button onclick={clear}>{t('flashcards.browse.filter.clear')}</Button>
+		{#if onshow}
+			<Button variant="primary" wide onclick={onshow}>{t('flashcards.browse.filter.show', { count })}</Button>
+		{/if}
+		<Button variant="plain" onclick={clear}>{t('flashcards.browse.filter.clear')}</Button>
 	</div>
 </div>
 
 <style>
 	.filters {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
-		gap: 0.75rem 1.25rem;
-	}
-
-	fieldset {
-		border: none;
-		margin: 0;
-		padding: 0;
+		gap: var(--space-4);
 		min-width: 0;
+	}
+
+	.links {
 		display: flex;
-		flex-direction: column;
-		gap: 0.1rem;
-	}
-
-	legend {
-		font-weight: 600;
-		font-size: 0.9rem;
-		padding: 0 0 0.25rem;
-	}
-
-	.check {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		min-height: 2.75rem;
-		overflow-wrap: anywhere;
-	}
-
-	.check input {
-		width: 1.2rem;
-		height: 1.2rem;
-		flex: none;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--space-1);
 	}
 
 	.pair {
 		display: grid;
-		grid-template-columns: auto minmax(0, 6rem);
-		align-items: center;
-		gap: 0.4rem 0.6rem;
-	}
-
-	.num {
-		font-size: 0.9rem;
-	}
-
-	input[type='number'] {
-		min-height: 2.75rem;
-		max-width: 8rem;
-		font: inherit;
-		background: transparent;
-		color: inherit;
-		border: none;
-		border-bottom: 1px solid var(--hair);
+		grid-template-columns: 1fr 1fr;
+		gap: var(--space-3);
+		margin-top: var(--space-2);
 	}
 
 	.hint {
-		margin: 0.25rem 0 0;
-		font-size: 0.8rem;
+		margin: var(--space-1) 0 0;
+		font-size: var(--font-size-label);
 		color: var(--readable-muted);
 	}
 
+	.sorting {
+		display: grid;
+		gap: var(--space-2);
+	}
+
 	.actions {
-		display: flex;
-		align-items: end;
+		display: grid;
+		justify-items: center;
+		gap: var(--space-1);
 	}
 </style>
