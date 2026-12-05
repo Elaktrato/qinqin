@@ -35,14 +35,8 @@ export default defineConfig({
 			// Font pack slices (#97) are served by the server from <data>/fonts.
 			'/fonts/': 'http://127.0.0.1:8080'
 		}
-	},
-	build: {
-		rolldownOptions: {
-			output: {
-				// ASCII-only, hash-only asset names: go:embed rejects some
-				// non-Latin file names, so no asset name may carry source text.
-				assetFileNames: 'assets/[hash][extname]'
-			}
-		}
 	}
+	// No build.rolldownOptions.output.assetFileNames: SvelteKit names the client assets itself
+	// ([name].[hash]) and overrides it. The ASCII names go:embed needs are checked on the build output
+	// (tests/repo/bundleSize.test.ts).
 });
