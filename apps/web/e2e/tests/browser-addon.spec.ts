@@ -126,7 +126,7 @@ test('Shift+hover on any page opens the reader popup, and Add to deck keeps the 
 		const box = (await add.boundingBox())!;
 		await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 8 });
 		await add.click();
-		await expect(popup.getByText('In study')).toBeVisible();
+		await expect(popup.getByRole('button', { name: '水 is in study' })).toBeVisible();
 
 		const entryId = await learner.entryId('ja', '水');
 		// A pull round ships rows stamped before its `until` (a whole second, docs/contracts/sync): poll for the card.

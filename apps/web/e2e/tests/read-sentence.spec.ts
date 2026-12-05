@@ -41,7 +41,7 @@ test('a book sentence becomes a Read the sentence card, studied with its AI tran
 	await expect(page.getByText(SENTENCE)).toBeVisible();
 	await tapIn(page, SENTENCE, '水');
 	const sheet = page.getByRole('dialog', { name: /水/ });
-	await expect(sheet.getByText('In study')).toBeVisible();
+	await expect(sheet.getByRole('button', { name: '水 is in study' })).toBeVisible();
 	const make = sheet.getByRole('button', { name: 'Make a Read the sentence card of the sentence with 水' });
 	await expect(make).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the reader sheet with Reading card');

@@ -114,6 +114,13 @@
     "study.modal.summaryLevel",
     "study.summary.start",
     "study.summary.startAll",
-    "study.modal.title"
+    "study.modal.title",
+    "reader.entry.open",
+    "reader.study.addToDeck",
+    "reader.study.chooseDeck",
+    "reader.study.saveSentence",
+    "reader.study.inStudy",
+    "reader.entry.frequency",
+    "reader.entry.inflection"
   ]
 }

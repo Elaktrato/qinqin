@@ -18,6 +18,7 @@
 	//   badge       short text ("48")
 	//   badgeLabel  the badge in words for the accessible name ("48 due")
 	import Icon from './Icon.svelte';
+	import type { HTMLAttributes } from 'svelte/elements';
 	import type { IconName } from './icons/lucide';
 
 	let {
@@ -31,7 +32,8 @@
 		size = 'large',
 		tone = 'accent',
 		disabled = false,
-		element = $bindable()
+		element = $bindable(),
+		...rest
 	}: {
 		label: string;
 		href?: string;
@@ -44,7 +46,7 @@
 		tone?: 'accent' | 'muted';
 		disabled?: boolean;
 		element?: HTMLElement;
-	} = $props();
+	} & Omit<HTMLAttributes<HTMLElement>, 'onclick' | 'class'> = $props();
 
 	const spoken = $derived(name ?? (badge ? `${label}, ${badgeLabel ?? badge}` : undefined));
 </script>
@@ -58,11 +60,12 @@
 {/snippet}
 
 {#if href !== undefined}
-	<a bind:this={element} class="icon-tile" class:small={size === 'small'} class:muted={tone === 'muted'} {href} {onclick} aria-label={spoken}
+	<a {...rest} bind:this={element} class="icon-tile" class:small={size === 'small'} class:muted={tone === 'muted'} {href} {onclick} aria-label={spoken}
 		>{@render inner()}</a
 	>
 {:else}
 	<button
+		{...rest}
 		bind:this={element}
 		type="button"
 		class="icon-tile"
@@ -112,7 +115,8 @@
 	.muted .art {
 		color: var(--readable-muted);
 	}
-	.icon-tile:disabled {
+	.icon-tile:disabled,
+	.icon-tile[aria-disabled='true'] {
 		cursor: not-allowed;
 		opacity: 0.55;
 	}

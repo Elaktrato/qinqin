@@ -1,3 +1,4 @@
+import { LOOKUP_SHEET_HEIGHT_PCT } from './lookupSheet';
 import { testContext, type TestContext } from '$lib/testing/context';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/svelte';
 import { tick } from 'svelte';
@@ -95,10 +96,13 @@ describe('the lookup on the phone (#102)', () => {
 		expect(within(sheet).getByRole('group', { name: /Highlight/ })).toBeTruthy();
 	});
 
-	it('the lookup sheet is capped at 55 % of the screen; entries, actions and the highlight bar scroll inside it (#282)', async () => {
+	it('the lookup sheet is always 55 % of the screen (50–60 %, #282, #362); entries, actions and the highlight bar scroll inside it', async () => {
+		expect(LOOKUP_SHEET_HEIGHT_PCT).toBeGreaterThanOrEqual(50);
+		expect(LOOKUP_SHEET_HEIGHT_PCT).toBeLessThanOrEqual(60);
 		stubPhone(true);
 		mount('selection');
 		const sheet = screen.getByRole('dialog', { name: 'Dictionary: 故乡' });
+		expect(sheet.style.getPropertyValue('--sheet-height')).toBe('55dvh');
 		expect(sheet.style.getPropertyValue('--sheet-max-height')).toBe('55dvh');
 		const body = sheet.querySelector('.body') as HTMLElement;
 		expect(within(body).getByText('hometown')).toBeTruthy();
