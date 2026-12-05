@@ -32,5 +32,5 @@ test('import a text export from Anki into a deck, then again without duplicates'
 
 	// The deck list shows the new deck once a pull round has shipped it (the same-second rule).
 	await page.getByRole('link', { name: msg('flashcards.anki.back') }).click();
-	await expect(page.getByRole('link', { name: 'my words', exact: true })).toBeVisible();
+	await expect(page.getByRole('link', { name: /^my words / })).toBeVisible();
 });
