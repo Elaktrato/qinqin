@@ -2,11 +2,11 @@
 	// The shared journal (#59, docs/contracts/journal-sharing/): the caller's unseen notices, the entries friends and
 	// groups share with them, and the entries they share. Each opens /shared-journal/{id}.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { seeShareNotices, shareNotices, sharedJournal, type ListedShare, type ShareNotice } from '$lib/api/journalShare';
-	import { t } from '$lib/i18n';
-	import { formatDay } from '$lib/i18n/format';
-	import { Button, Section } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { seeShareNotices, shareNotices, sharedJournal, type ListedShare, type ShareNotice } from '#lib/api/journalShare.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDay } from '#lib/i18n/format.ts';
+	import { Button, Section } from '#lib/ui/index.ts';
 	import { noticeLine } from './view';
 
 	let withMe = $state<ListedShare[] | null>(null);

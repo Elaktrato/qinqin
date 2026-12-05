@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { deleteVacation, saveVacation } from '$lib/studycore/commands/keyed';
-	import { saveWorkspaceLimits } from '$lib/features/flashcards/commands/settings';
+	import { t } from '#lib/i18n/index.ts';
+	import { deleteVacation, saveVacation } from '#lib/studycore/commands/keyed.ts';
+	import { saveWorkspaceLimits } from '#lib/features/flashcards/commands/settings.ts';
 	import GoalSettings from './GoalSettings.svelte';
 	import LimitField from './LimitField.svelte';
 	import NoteSettings from './NoteSettings.svelte';
 	import { workspaceFieldFrom, workspaceRowFrom, type FieldState } from './limitsForm';
-	import { getStudyData } from '$lib/studycore/data';
-	import { newUlid } from '$lib/events/ulid';
+	import { getStudyData } from '#lib/studycore/data.ts';
+	import { newUlid } from '#lib/events/ulid.ts';
 	import {
 		parseVacation,
 		planCancel,
@@ -17,9 +17,9 @@
 		type Draft,
 		type VacationPeriod,
 		type VacationWrite
-	} from '$lib/studycore/vacation';
-	import { onContextStale } from '$lib/studycore/currentContext';
-	import { workspaceDisplay } from '$lib/languages';
+	} from '#lib/studycore/vacation.ts';
+	import { onContextStale } from '#lib/studycore/currentContext.ts';
+	import { workspaceDisplay } from '#lib/languages/index.ts';
 	import {
 		describePeriod,
 		errorText,
@@ -27,8 +27,8 @@
 		reviewedTodayIn,
 		startNowNote
 	} from './vacationForm';
-	import { Button, Field, Section } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
+	import { Button, Field, Section } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 
 
 	const session = useSession();

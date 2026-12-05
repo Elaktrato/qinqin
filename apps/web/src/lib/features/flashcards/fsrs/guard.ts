@@ -1,7 +1,7 @@
 // Small checks the scheduling page makes before it trusts what it holds.
 
-import { t } from '$lib/i18n';
-import { weightsKey, type FsrsState } from '$lib/studycore/fsrsParams';
+import { t } from '#lib/i18n/index.ts';
+import { weightsKey, type FsrsState } from '#lib/studycore/fsrsParams.ts';
 
 /** sameWeights compares two weight lists by value. */
 export function sameWeights(a: readonly number[], b: readonly number[]): boolean {

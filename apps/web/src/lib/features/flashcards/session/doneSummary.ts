@@ -2,10 +2,10 @@
 // the minutes, what comes next and the two follow-up sessions. Every number comes from the session's own log (the
 // answers it recorded, regrades included: Back replaces an answer in the log) and the workspace's schedule. Pure.
 
-import { isBuriedOn } from '$lib/studycore/bury';
-import type { StudyCard } from '$lib/studycore/types';
-import type { StudyDay } from '$lib/time/studyDay';
-import { addDays } from '$lib/time/studyDay';
+import { isBuriedOn } from '#lib/studycore/bury.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
+import type { StudyDay } from '#lib/time/studyDay.ts';
+import { addDays } from '#lib/time/studyDay.ts';
 import { newSessionSeed, type StudySessionConfig } from './session';
 import { practiceSessionConfig } from './practiceSession';
 

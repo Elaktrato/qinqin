@@ -1,10 +1,10 @@
 <script lang="ts">
 	// The Practice area (docs/contracts/drills/): the drills that apply to the workspace language, a drill's round and
 	// the round across drills. The page loads the answers and the items; the views only show and ask.
-	import { t } from '$lib/i18n';
-	import { errorText } from '$lib/api/apiErrors';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { useSession } from '$lib/context/context';
+	import { t } from '#lib/i18n/index.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { useSession } from '#lib/context/context.ts';
 	import { answerEvent } from './answer';
 	import { availableDrills, deviceStorage } from './drills';
 	import { loadPractice, type PracticeData } from './load';

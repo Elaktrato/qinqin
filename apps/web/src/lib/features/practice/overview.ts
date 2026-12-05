@@ -1,8 +1,8 @@
 // What the Practice list shows of a drill, and the rounds: the core's picks (lib/studycore/drills.ts) over the items
 // the drills give.
 
-import { isDrillDue, pickRound, pickWeakest, stateOf, type DrillStates } from '$lib/studycore/drills';
-import type { StudyClock } from '$lib/studycore/studyClock';
+import { isDrillDue, pickRound, pickWeakest, stateOf, type DrillStates } from '#lib/studycore/drills.ts';
+import type { StudyClock } from '#lib/studycore/studyClock.ts';
 import type { DrillItem, RoundEntry } from './types';
 
 export interface DrillSummary {

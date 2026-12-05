@@ -5,10 +5,10 @@
 	// phone keyboard stays up and Enter moves on. Kana is always shown beside a kanji form; romaji only through the
 	// romanisation setting (#284).
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { studyLang } from '$lib/i18n/lang';
-	import { Button, ChoiceGrid, Field } from '$lib/ui';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { t } from '#lib/i18n/index.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { Button, ChoiceGrid, Field } from '#lib/ui/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { DrillQuestionProps } from '../types';
 	import { checkTyped, normaliseAnswer, produceChoices, recogniseChoices, shownAnswer, type Verdict } from './check';
 	import { submitsAnswer } from './ime';

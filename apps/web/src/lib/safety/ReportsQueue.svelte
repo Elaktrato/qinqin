@@ -5,11 +5,11 @@
 	// allows.
 	//
 	// API: <ReportsQueue scope level? />
-	import { errorText } from '$lib/api/apiErrors';
-	import { actOnReport, listReports, type Report, type ReportScope } from '$lib/api/safety';
-	import { t } from '$lib/i18n';
-	import { formatDate } from '$lib/i18n/format';
-	import { Button, Chip, Section, Tabs } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { actOnReport, listReports, type Report, type ReportScope } from '#lib/api/safety.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDate } from '#lib/i18n/format.ts';
+	import { Button, Chip, Section, Tabs } from '#lib/ui/index.ts';
 	import ModerationDialog from './ModerationDialog.svelte';
 	import { actionLabel, actionsFor, reasonLabel, resolutionLabel, targetLabel, type Action } from './rules';
 

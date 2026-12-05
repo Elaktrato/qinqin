@@ -23,8 +23,8 @@
 // The study cache belongs to the session (StudyState, record 0009): every
 // function here takes the session's study state first.
 
-import type { Api, Timers } from '$lib/context/deps';
-import { fetchFullLog, type EventLog, type StudyEvent } from '$lib/events';
+import type { Api, Timers } from '#lib/context/deps.ts';
+import { fetchFullLog, type EventLog, type StudyEvent } from '#lib/events/index.ts';
 import { createStudyCache, type StudyCache } from './cache';
 import type { ReviewOutbox } from './events';
 import { recentSentReviews } from './recentSent';

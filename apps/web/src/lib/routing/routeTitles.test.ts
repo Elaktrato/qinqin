@@ -1,9 +1,9 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { APP_NAME } from '$lib/frame/app';
-import { coreFeatures } from '$lib/features';
-import { featurePageImports, setsTitle } from '$lib/testing/routeTitles';
+import { APP_NAME } from '#lib/frame/app.ts';
+import { coreFeatures } from '#lib/features/index.ts';
+import { featurePageImports, setsTitle } from '#lib/testing/routeTitles.ts';
 
 // Route-walk (#12): every page in the route tree sets a document title
 // with pageTitle(), itself or through an ancestor +layout.svelte, and so

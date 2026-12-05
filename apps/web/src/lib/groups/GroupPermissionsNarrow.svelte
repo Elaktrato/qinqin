@@ -2,10 +2,10 @@
 	// A group admin's narrowing (#319): per permission, on as far as this group decides, or turned off for the
 	// group. What the server administrator does not give stays off and cannot be turned on here; the server accepts
 	// nothing but narrowings from a group admin.
-	import { errorText } from '$lib/api/apiErrors';
-	import { groupPermissions, narrowGroupPermissions, type GroupPermissions, type PermissionKey } from '$lib/api/permissions';
-	import { t } from '$lib/i18n';
-	import { Section } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { groupPermissions, narrowGroupPermissions, type GroupPermissions, type PermissionKey } from '#lib/api/permissions.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Section } from '#lib/ui/index.ts';
 	import { narrowRows } from './permissionsView';
 
 	let { groupId }: { groupId: number } = $props();

@@ -2,11 +2,11 @@
 // board's order, each with its count, and the line under Study all. Pure: the counts come from the session builder
 // (setupPlan's queue for the cards, the grammar review round, the drill states, the mistake notebook).
 
-import type { FrameSection } from '$lib/frame/sections';
-import { t } from '$lib/i18n';
-import { formatNumber } from '$lib/i18n/format';
-import { isDrillDue, type DrillStates } from '$lib/studycore/drills';
-import type { IconName } from '$lib/ui';
+import type { FrameSection } from '#lib/frame/sections.ts';
+import { t } from '#lib/i18n/index.ts';
+import { formatNumber } from '#lib/i18n/format.ts';
+import { isDrillDue, type DrillStates } from '#lib/studycore/drills.ts';
+import type { IconName } from '#lib/ui/index.ts';
 
 /** The counts behind the badges; null while unknown (no badge). */
 export interface HubCounts {

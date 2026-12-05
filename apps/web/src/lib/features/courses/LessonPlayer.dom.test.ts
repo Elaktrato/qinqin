@@ -1,10 +1,10 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
-vi.mock('$lib/api/courses', async (importOriginal) => ({ ...(await importOriginal<typeof import('$lib/api/courses')>()), courses: vi.fn(), course: vi.fn() }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({ ...(await importOriginal<typeof import('$lib/studycore/data')>()), loadStudyHistory: vi.fn() }));
+vi.mock('#lib/api/courses.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/courses.ts')>()), courses: vi.fn(), course: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/studycore/data.ts')>()), loadStudyHistory: vi.fn() }));
 vi.mock('./cards', async (importOriginal) => ({
 	...(await importOriginal<typeof import('./cards')>()),
 	addCourseCards: vi.fn(async () => [{ id: 'c-vocab-101', kind: 'vocab', entryId: 101, deckIds: ['d-course-zh-test'], createdAt: '' }]),
@@ -17,11 +17,11 @@ vi.mock('./lessonData', async (importOriginal) => ({
 	loadGrammarItems: vi.fn(async () => new Map())
 }));
 
-import { course, courses } from '$lib/api/courses';
-import type { StudyEventBody } from '$lib/api/types';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { testContext, type TestContext } from '$lib/testing/context';
-import { history } from '$lib/testing/study';
+import { course, courses } from '#lib/api/courses.ts';
+import type { StudyEventBody } from '#lib/api/types.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { history } from '#lib/testing/study.ts';
 import { addCourseCards, recordFirstReviews } from './cards';
 import { loadGrammarItems, loadWordInfo } from './lessonData';
 import LessonPlayer from './LessonPlayer.svelte';

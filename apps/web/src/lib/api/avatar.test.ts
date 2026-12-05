@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../docs/contracts/auth/avatar.json';
-import { AvatarCache } from '$lib/context/caches';
+import { AvatarCache } from '#lib/context/caches.ts';
 import { API_ERROR_KEYS } from './apiErrors';
 import { avatarObjectUrl, removeAvatar, removeUserAvatar, uploadAvatar } from './avatar';
 

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { createCardActions, UNDO_MS, type CardActionsDeps } from './cardActions';
 import { PartialCardsError } from '../commands/cards';
-import type { StudyCard } from '$lib/studycore/types';
+import type { StudyCard } from '#lib/studycore/types.ts';
 
 function row(entryId: number, kind: StudyCard['kind'] = 'vocab'): StudyCard {
 	return { id: `c-${kind}-${entryId}`, kind, entryId, deckIds: ['general'], createdAt: '2026-01-01T00:00:00.000Z' };

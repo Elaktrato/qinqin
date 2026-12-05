@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { defaultSetup, type StudySetup } from './setup';
-import type { OptInKind } from '$lib/studycore/types';
+import type { OptInKind } from '#lib/studycore/types.ts';
 import { chipPatch, hiddenTypesText, noteText, startLength, toggleChip, visibleChips, whatLine } from './studyModalView';
 
 const none = new Set<OptInKind>();

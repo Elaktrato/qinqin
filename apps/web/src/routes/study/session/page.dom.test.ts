@@ -1,82 +1,82 @@
-import { StudyDays } from '$lib/time/studyDays';
+import { StudyDays } from '#lib/time/studyDays.ts';
 import type { MockInstance } from 'vitest';
-import { studyDay as studyDayOf } from '$lib/time/studyDay';
+import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Entry, Scheme } from '$lib/api/types';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
+import type { Entry, Scheme } from '#lib/api/types.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
-vi.mock('$lib/api/entries', () => ({ getEntry: vi.fn() }));
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
-vi.mock('$lib/api/audio', () => ({ resolveAudio: vi.fn(async () => ({})) }));
-vi.mock('$lib/api/images', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/images')>()),
+vi.mock('#lib/api/entries.ts', () => ({ getEntry: vi.fn() }));
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
+vi.mock('#lib/api/audio.ts', () => ({ resolveAudio: vi.fn(async () => ({})) }));
+vi.mock('#lib/api/images.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/images.ts')>()),
 	entryPicture: vi.fn(async () => null)
 }));
 // The session's outbox, faked (record 0009: the page records through useSession().outbox).
 const outboxFakes = vi.hoisted(() => ({
 	flush: vi.fn(async () => {}),
-	recordReview: vi.fn<import('$lib/studycore/events').ReviewOutbox['recordReview']>(async () => null),
-	recordReplacement: vi.fn<import('$lib/studycore/events').ReviewOutbox['recordReplacement']>(async () => null),
-	recordPractice: vi.fn<import('$lib/studycore/events').ReviewOutbox['recordPractice']>(async () => null)
+	recordReview: vi.fn<import('#lib/studycore/events.ts').ReviewOutbox['recordReview']>(async () => null),
+	recordReplacement: vi.fn<import('#lib/studycore/events.ts').ReviewOutbox['recordReplacement']>(async () => null),
+	recordPractice: vi.fn<import('#lib/studycore/events.ts').ReviewOutbox['recordPractice']>(async () => null)
 }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyData: vi.fn()
 }));
-vi.mock('$lib/features/flashcards/commands/cards', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/features/flashcards/commands/cards')>()),
+vi.mock('#lib/features/flashcards/commands/cards.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/features/flashcards/commands/cards.ts')>()),
 	addCard: vi.fn()
 }));
-vi.mock('$lib/exercises/writing', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/exercises/writing')>()),
+vi.mock('#lib/exercises/writing.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/exercises/writing.ts')>()),
 	usableChars: vi.fn()
 }));
 const { fakeCard } = vi.hoisted(() => ({
-	fakeCard: async () => ({ default: (await import('$lib/testing/FakeCard.svelte')).default })
+	fakeCard: async () => ({ default: (await import('#lib/testing/FakeCard.svelte')).default })
 }));
-vi.mock('$lib/features/flashcards/cards/WritingCard.svelte', fakeCard);
-vi.mock('$lib/features/flashcards/cards/SentenceCard.svelte', fakeCard);
-vi.mock('$lib/features/flashcards/cards/ToneCard.svelte', fakeCard);
-vi.mock('$lib/features/flashcards/cards/ReverseCard.svelte', fakeCard);
-vi.mock('$lib/features/flashcards/cards/ClozeCard.svelte', fakeCard);
-vi.mock('$lib/api/segment', () => ({ segmentBatch: vi.fn(async () => []) }));
-vi.mock('$lib/notes/store', () => ({
+vi.mock('#lib/features/flashcards/cards/WritingCard.svelte', fakeCard);
+vi.mock('#lib/features/flashcards/cards/SentenceCard.svelte', fakeCard);
+vi.mock('#lib/features/flashcards/cards/ToneCard.svelte', fakeCard);
+vi.mock('#lib/features/flashcards/cards/ReverseCard.svelte', fakeCard);
+vi.mock('#lib/features/flashcards/cards/ClozeCard.svelte', fakeCard);
+vi.mock('#lib/api/segment.ts', () => ({ segmentBatch: vi.fn(async () => []) }));
+vi.mock('#lib/notes/store.ts', () => ({
 	loadNotes: vi.fn(async () => new Map()),
 	loadNoteCfg: vi.fn(async () => ({ onAnswer: true, extra: {} }))
 }));
-vi.mock('$lib/features/flashcards/Mascot.svelte', () => ({ default: () => ({}) }));
-vi.mock('$lib/features/grammar/review/ReviewRound.svelte', async () => ({ default: (await import('$lib/testing/FakeGrammarReview.svelte')).default }));
-vi.mock('$lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
-vi.mock('$lib/features/flashcards/session/sessionMix', async (importOriginal) => {
-	const real = await importOriginal<typeof import('$lib/features/flashcards/session/sessionMix')>();
+vi.mock('#lib/features/flashcards/Mascot.svelte', () => ({ default: () => ({}) }));
+vi.mock('#lib/features/grammar/review/ReviewRound.svelte', async () => ({ default: (await import('#lib/testing/FakeGrammarReview.svelte')).default }));
+vi.mock('#lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
+vi.mock('#lib/features/flashcards/session/sessionMix.ts', async (importOriginal) => {
+	const real = await importOriginal<typeof import('#lib/features/flashcards/session/sessionMix.ts')>();
 	return { ...real, mixFlowQueue: vi.fn(real.mixFlowQueue) };
 });
 
-import { getEntry } from '$lib/api/entries';
-import { entryPicture } from '$lib/api/images';
-import { loadNoteCfg, loadNotes } from '$lib/notes/store';
-import { getSchemeEntries, getSchemes } from '$lib/api/schemes';
+import { getEntry } from '#lib/api/entries.ts';
+import { entryPicture } from '#lib/api/images.ts';
+import { loadNoteCfg, loadNotes } from '#lib/notes/store.ts';
+import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
 const { recordPractice, recordReplacement, recordReview } = outboxFakes;
-import { SESSION_CONFIG_KEY } from '$lib/features/flashcards/session/session';
-import { mixFlowQueue } from '$lib/features/flashcards/session/sessionMix';
-import { addCard } from '$lib/features/flashcards/commands/cards';
-import { loadStudyData } from '$lib/studycore/data';
-import { usableChars } from '$lib/exercises/writing';
-import { studyDay } from '$lib/time/studyDay';
+import { SESSION_CONFIG_KEY } from '#lib/features/flashcards/session/session.ts';
+import { mixFlowQueue } from '#lib/features/flashcards/session/sessionMix.ts';
+import { addCard } from '#lib/features/flashcards/commands/cards.ts';
+import { loadStudyData } from '#lib/studycore/data.ts';
+import { usableChars } from '#lib/exercises/writing.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
 import Page from './+page.svelte';
 import { goto } from '$app/navigation';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { shortInterval } from '$lib/features/flashcards/session/intervalText';
-import { scheduleFor } from '$lib/studycore/scheduler';
-import { IDENTITY_CLOCK } from '$lib/studycore/studyClock';
-import * as build from '$lib/testing/study';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { shortInterval } from '#lib/features/flashcards/session/intervalText.ts';
+import { scheduleFor } from '#lib/studycore/scheduler.ts';
+import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
+import * as build from '#lib/testing/study.ts';
 
 // The session's StudyDays (record 0009): its methods, faked on the class.
 let currentStudyDay!: MockInstance<StudyDays['day']>;
@@ -703,7 +703,7 @@ describe('order of card types (#132)', () => {
 	});
 
 	it('mixed follows the session seed, Recognise first for a new word', async () => {
-		const { mixFlowQueue: real } = await vi.importActual<typeof import('$lib/features/flashcards/session/sessionMix')>('$lib/features/flashcards/session/sessionMix');
+		const { mixFlowQueue: real } = await vi.importActual<typeof import('#lib/features/flashcards/session/sessionMix.ts')>('#lib/features/flashcards/session/sessionMix.ts');
 		const first = (seed: number) => real(plan, [], { seed, order: 'mixed', vocabFirst: true })[0];
 		const seeds = Array.from({ length: 60 }, (_, i) => i + 1);
 		// A new word's writing card waits for its vocab card: the first card is always a vocab card.
@@ -979,7 +979,7 @@ describe('leaving the session (the study modal)', () => {
 
 	it('without a running session it opens the study modal in place of the old address', async () => {
 		render(Page, { context: ctx.context });
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/study', { replaceState: true }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/study', { replace: true }));
 	});
 
 	it('an empty session goes back where it was started and opens the modal', async () => {

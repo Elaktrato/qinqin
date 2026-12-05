@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { ListedTheme } from '$lib/api/themes';
-import { DEFAULT_APPEARANCE, parseAppearance } from '$lib/theme/appearance';
-import { FALLBACK_THEMES } from '$lib/theme/fallback';
+import type { ListedTheme } from '#lib/api/themes.ts';
+import { DEFAULT_APPEARANCE, parseAppearance } from '#lib/theme/appearance.ts';
+import { FALLBACK_THEMES } from '#lib/theme/fallback.ts';
 import { accentOptions, changeFrom, isDirty, previewOf, slotThemeGroups } from './appearanceForm';
 
 const t = (id: string, scheme: 'light' | 'dark', family: string, name = id): ListedTheme => ({

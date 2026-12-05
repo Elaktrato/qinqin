@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import api from '../../../../../docs/contracts/shared-notes/api.json';
 import rules from '../../../../../docs/contracts/shared-notes/rules.json';
 import { cleanSharedText, copyIntoNote, orderByLocale, SHARED_NOTE_LIMITS, validLanguage } from './sharedNotes';
-import type { SharedNote } from '$lib/api/sharedNotes';
+import type { SharedNote } from '#lib/api/sharedNotes.ts';
 
 // docs/contracts/shared-notes/ (replayed by Go too): the limits, the text and language rules, the interface
 // language first and copy into my note; every answer has exactly the members the client's types read.

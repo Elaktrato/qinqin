@@ -7,8 +7,8 @@ import { render, within, type ByRoleMatcher } from '@testing-library/svelte';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { cssVariables, derive } from '$lib/theme/derive';
-import type { Theme } from '$lib/theme/types';
+import { cssVariables, derive } from '#lib/theme/derive.ts';
+import type { Theme } from '#lib/theme/types.ts';
 import Gallery from './testing/Gallery.svelte';
 
 const web = join(__dirname, '..', '..', '..');

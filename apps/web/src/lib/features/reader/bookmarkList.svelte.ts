@@ -3,11 +3,11 @@
 // that arrive after the reader switched books are dropped (a sequence
 // number per loaded book). The API is injected, so this is testable
 // without a server.
-import { t } from '$lib/i18n';
-import { ApiError } from '$lib/api/client';
+import { t } from '#lib/i18n/index.ts';
+import { ApiError } from '#lib/api/client.ts';
 import { bookmarkAt, bookmarkName, type Bookmark } from './bookmarks';
 import { apiErrorMessage } from './errors';
-import { defaultMatcher } from '$lib/shortcuts/bindings';
+import { defaultMatcher } from '#lib/shortcuts/bindings.ts';
 
 export interface BookmarkApi {
 	list(bookId: number): Promise<Bookmark[]>;

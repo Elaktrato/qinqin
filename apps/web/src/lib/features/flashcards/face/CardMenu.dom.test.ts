@@ -2,8 +2,8 @@
 // context-menu key or the options button; it offers only what can act now.
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Entry } from '$lib/api/types';
-import { LONG_PRESS_MS } from '$lib/ui/longPress';
+import type { Entry } from '#lib/api/types.ts';
+import { LONG_PRESS_MS } from '#lib/ui/longPress.ts';
 import CardMenu from './CardMenu.svelte';
 import CardHarness from './testing/CardHarness.svelte';
 import PrimaryCard from './testing/PrimaryCard.svelte';

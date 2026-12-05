@@ -17,7 +17,7 @@ import { CLAMP_PARAMETERS } from 'ts-fsrs';
 import type { Dataset } from './dataset';
 import { evaluate } from './evaluate';
 import { numberNum, replay, retrievability, type Step } from './model';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 import { mulberry32 } from './synthetic';
 import { Tape, tapeNum, type Var } from './tape';
 

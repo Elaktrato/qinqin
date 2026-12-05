@@ -2,14 +2,14 @@
 	// "Add the Starter words" (#214): copies the Starter set of the workspace's language into the learner's own deck
 	// and, when asked, switches Starter mode on. Used by Settings and by Home's offer, so both do the same thing.
 	// Renders nothing when the server ships no set for the language.
-	import { errorText } from '$lib/api/apiErrors';
-	import { starterSets, type StarterSetInfo } from '$lib/api/starter';
-	import { t } from '$lib/i18n';
-	import { useSession } from '$lib/context/context';
-	import { addStarterSet, starterSetTarget } from '$lib/features/flashcards/decks/starterSet';
-	import { flashcardsHref } from '$lib/features/flashcards/route';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { starterSets, type StarterSetInfo } from '#lib/api/starter.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { addStarterSet, starterSetTarget } from '#lib/features/flashcards/decks/starterSet.ts';
+	import { flashcardsHref } from '#lib/features/flashcards/route.ts';
 	import { starterPatch } from './starter';
-	import { Button } from '$lib/ui';
+	import { Button } from '#lib/ui/index.ts';
 
 	let {
 		language,

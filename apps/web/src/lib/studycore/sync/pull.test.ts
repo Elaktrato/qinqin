@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { STUDY_COLLECTIONS, cardRow } from '../rows';
-import { StudyServer } from '$lib/testing/studyServer';
-import * as build from '$lib/testing/study';
+import { StudyServer } from '#lib/testing/studyServer.ts';
+import * as build from '#lib/testing/study.ts';
 import { STUDY_PULL_COLLECTIONS, pullStudyRound } from './pull';
 
 const WS = 7;

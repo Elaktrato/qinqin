@@ -3,10 +3,10 @@
 // overrides, or extends this module; it does not spell out a row literal of
 // its own, so a change to a study row's shape changes this file only.
 
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { scheduleFor } from '$lib/studycore/scheduler';
-import { IDENTITY_CLOCK } from '$lib/studycore/studyClock';
-import type { ReviewEvent, ReviewGrade, ReviewMeta, StudyCard, StudyCardKind, StudyHistory } from '$lib/studycore/types';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { scheduleFor } from '#lib/studycore/scheduler.ts';
+import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
+import type { ReviewEvent, ReviewGrade, ReviewMeta, StudyCard, StudyCardKind, StudyHistory } from '#lib/studycore/types.ts';
 
 /** The default card creation instant. */
 export const CREATED_AT = '2026-01-01T00:00:00.000Z';

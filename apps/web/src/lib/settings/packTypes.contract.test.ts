@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/packages/pack-types.json';
-import { PACK_TYPE_LABELS, groupPacks } from '$lib/settings/packsView';
-import type { InstalledPack, PackType } from '$lib/api/packs';
+import { PACK_TYPE_LABELS, groupPacks } from '#lib/settings/packsView.ts';
+import type { InstalledPack, PackType } from '#lib/api/packs.ts';
 
 // docs/contracts/packages/pack-types.json: the web knows every pack type the
 // server has (#172).

@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { untrack } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { getSharedEntry } from '$lib/api/entries';
-	import { buildPatch, updateEntry, type EntryPatchReading } from '$lib/api/edit';
-	import type { EntryDetail } from '$lib/api/types';
-	import { useSession } from '$lib/context/context';
+	import { t } from '#lib/i18n/index.ts';
+	import { getSharedEntry } from '#lib/api/entries.ts';
+	import { buildPatch, updateEntry, type EntryPatchReading } from '#lib/api/edit.ts';
+	import type { EntryDetail } from '#lib/api/types.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	interface ReadingRow extends EntryPatchReading {

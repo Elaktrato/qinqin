@@ -1,6 +1,6 @@
 // The add-on's browser calls (lib/features/reader/addon/browserApi.ts) over the WebExtension API: `browser.*` where
 // it exists (Firefox, promises), else `chrome.*` (Chromium; Manifest V3 returns promises too).
-import { ICON_PATH, ICON_SIZES, dimPixels, type AddonBrowser, type ToolbarAction } from '$lib/features/reader/addon';
+import { ICON_PATH, ICON_SIZES, dimPixels, type AddonBrowser, type ToolbarAction } from '#lib/features/reader/addon/index.ts';
 
 const SETTINGS = 'settings';
 /** The toolbar panel's on/off switch (#372), apart from the settings: the options page writes those whole. */

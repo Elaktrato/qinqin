@@ -4,9 +4,9 @@
 // the second measures it. Buttons sit on `panel` (transparent backgrounds show it).
 import { describe, expect, it } from 'vitest';
 import source from './Button.svelte?raw';
-import { MIN_GRAPH, MIN_TEXT, ratio } from '$lib/theme/contrast';
-import { accentChoices, cssVariables, derive, type TokenName } from '$lib/theme/derive';
-import { BUILTIN_THEMES, over } from '$lib/theme/testing/builtinThemes';
+import { MIN_GRAPH, MIN_TEXT, ratio } from '#lib/theme/contrast.ts';
+import { accentChoices, cssVariables, derive, type TokenName } from '#lib/theme/derive.ts';
+import { BUILTIN_THEMES, over } from '#lib/theme/testing/builtinThemes.ts';
 
 const css = source.slice(source.indexOf('<style>'), source.indexOf('@media'));
 

@@ -2,12 +2,12 @@
 	// Deleting a group (#313): says what goes (the memberships and the group's invite links, never anyone's
 	// account or study data), asks for the group's name to be typed and the administrator's own password.
 	import { tick } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { apiErrorBody } from '$lib/api/client';
-	import { adminDeleteGroup } from '$lib/api/groups';
-	import { useApp } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { Button, Dialog, Field } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { apiErrorBody } from '#lib/api/client.ts';
+	import { adminDeleteGroup } from '#lib/api/groups.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Dialog, Field } from '#lib/ui/index.ts';
 	import ReauthFields from './ReauthFields.svelte';
 	import { reauthBody, reauthError, reauthFocus, reauthNeedsCode, reauthReady } from './reauth';
 

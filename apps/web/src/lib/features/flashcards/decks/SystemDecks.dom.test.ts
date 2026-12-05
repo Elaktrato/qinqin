@@ -1,12 +1,12 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
 vi.mock('./addDeckFromOverview', () => ({ addDeckFromOverview: vi.fn() }));
 
-import { getSchemeEntries, getSchemes } from '$lib/api/schemes';
-import type { EntryBase, Scheme } from '$lib/api/types';
+import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
+import type { EntryBase, Scheme } from '#lib/api/types.ts';
 import { addDeckFromOverview } from './addDeckFromOverview';
 import { ownedLevelDeckId } from './systemDecks';
 

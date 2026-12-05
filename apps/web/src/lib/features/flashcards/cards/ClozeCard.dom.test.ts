@@ -1,8 +1,8 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Entry, Sentence } from '$lib/api/types';
+import type { Entry, Sentence } from '#lib/api/types.ts';
 import type { FlowItem } from '../session/cardFlow';
-import { clozePrompt } from '$lib/exercises/cloze';
+import { clozePrompt } from '#lib/exercises/cloze.ts';
 
 import ClozeCard from './ClozeCard.svelte';
 import CardHarness from '../face/testing/CardHarness.svelte';
@@ -225,7 +225,7 @@ describe('ClozeCard on the open page (#101)', () => {
 
 describe('ClozeCard with pinyin hidden (#284)', () => {
 	it('the answer shows no sentence pinyin while pinyin is hidden, and shows it by default', async () => {
-		const { testContext, updateWorkspaces } = await import('$lib/testing/context');
+		const { testContext, updateWorkspaces } = await import('#lib/testing/context.ts');
 		const ctx = testContext();
 		const ws = { id: 4, language: 'zh', name: '', settings: { romanisation: { pinyin: 'never' } }, updatedAt: 't' };
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));

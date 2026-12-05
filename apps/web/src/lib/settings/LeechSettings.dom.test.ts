@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { testContext } from '$lib/testing/context';
+import { testContext } from '#lib/testing/context.ts';
 import LeechSettings from './LeechSettings.svelte';
 import { thresholdChoices } from './leechForm';
 

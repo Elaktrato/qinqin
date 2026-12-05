@@ -3,10 +3,10 @@
 // the rest: the list, the rounds, the events, the schedules and the counting.
 
 import type { Component } from 'svelte';
-import type { Session } from '$lib/context/session.svelte';
-import type { StudyHistory, ReviewGrade } from '$lib/studycore/types';
-import type { Workspace } from '$lib/api/types';
-import type { DrillAnswer, DrillStates } from '$lib/studycore/drills';
+import type { Session } from '#lib/context/session.svelte.ts';
+import type { StudyHistory, ReviewGrade } from '#lib/studycore/types.ts';
+import type { Workspace } from '#lib/api/types.ts';
+import type { DrillAnswer, DrillStates } from '#lib/studycore/drills.ts';
 
 /** One item a drill can ask: its item key and whatever the drill's question needs. */
 export interface DrillItem<Data = unknown> {

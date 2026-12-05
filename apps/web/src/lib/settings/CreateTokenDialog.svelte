@@ -1,18 +1,18 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import Dialog from '$lib/ui/Dialog.svelte';
-	import Field from '$lib/ui/Field.svelte';
-	import IconButton from '$lib/ui/IconButton.svelte';
-	import Panel from '$lib/ui/Panel.svelte';
-	import Select from '$lib/ui/Select.svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { apiErrorBody } from '$lib/api/client';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { createToken } from '$lib/api/tokens';
-	import PasskeyConfirm from '$lib/account/PasskeyConfirm.svelte';
-	import { DEFAULT_LIFETIME, expiryChoices, exampleCommand, scopeText, validateTokenForm, type TokenDto, type TokenLifetime } from '$lib/account/tokensView';
+	import Button from '#lib/ui/Button.svelte';
+	import Dialog from '#lib/ui/Dialog.svelte';
+	import Field from '#lib/ui/Field.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
+	import Panel from '#lib/ui/Panel.svelte';
+	import Select from '#lib/ui/Select.svelte';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { apiErrorBody } from '#lib/api/client.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { createToken } from '#lib/api/tokens.ts';
+	import PasskeyConfirm from '#lib/account/PasskeyConfirm.svelte';
+	import { DEFAULT_LIFETIME, expiryChoices, exampleCommand, scopeText, validateTokenForm, type TokenDto, type TokenLifetime } from '#lib/account/tokensView.ts';
 
 	// "New token": the form, then a one-time view of the token. The token
 	// lives in this component's state only; closing drops it (it is never

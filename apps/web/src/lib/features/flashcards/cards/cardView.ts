@@ -5,10 +5,10 @@
 // glosses last, folded behind "more"). Building this separately from the
 // page keeps the reveal rules testable.
 
-import type { Entry, Sentence } from '$lib/api/types';
-import { shownWritten } from '$lib/entry/displayForm';
-import { entrySenses, unitsOf } from '$lib/entry/entrySenses';
-import type { SenseMark } from '$lib/entry/senseDisplay';
+import type { Entry, Sentence } from '#lib/api/types.ts';
+import { shownWritten } from '#lib/entry/displayForm.ts';
+import { entrySenses, unitsOf } from '#lib/entry/entrySenses.ts';
+import type { SenseMark } from '#lib/entry/senseDisplay.ts';
 
 /**
  * withShownWritten is the entry a card is drawn with: its written form is

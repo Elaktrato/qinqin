@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { LookupResult } from '$lib/api/types';
+import type { LookupResult } from '#lib/api/types.ts';
 import { startNote, lookupSelection, selectionSpanTarget } from './selectionLookup';
 
 type Dictionary = Record<string, LookupResult['kind']>;

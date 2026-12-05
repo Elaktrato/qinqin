@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/health/report.json';
-import type { HealthAnswer, HealthFinding } from '$lib/api/adminHealth';
+import type { HealthAnswer, HealthFinding } from '#lib/api/adminHealth.ts';
 import { AREA_LABELS, FINDING_KEYS, REPAIR_LABELS, areas, findingText, fixOf, summaryLine } from './healthView';
 
 // docs/contracts/health/report.json: the checks, codes and answers the server sends.

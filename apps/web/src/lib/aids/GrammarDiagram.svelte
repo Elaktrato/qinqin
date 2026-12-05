@@ -4,8 +4,8 @@
 	// the only cue. The parts are hand-written in the grammar pack; one that does not fit its sentence shows nothing.
 	// "Show as text" prints the blocks as a line of text. No motion. Opt out: Settings > Study > Visual aids.
 	// Rules: lib/aids/diagrams.ts, docs/contracts/aids/diagrams.json.
-	import { t } from '$lib/i18n';
-	import { Button } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button } from '#lib/ui/index.ts';
 	import { ROLE_STYLES, diagramOf, diagramText, roleName, type DiagramPart } from './diagrams';
 	import { useVisualAids } from './useAids';
 

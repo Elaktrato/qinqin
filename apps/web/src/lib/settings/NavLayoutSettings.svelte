@@ -9,8 +9,8 @@
 	// frame follows navLayoutStore); saves queue one at a time and a failed
 	// save says so and offers Retry / Discard.
 	import { onDestroy, onMount, tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { barItems, MORE } from '$lib/frame/barItems';
+	import { t } from '#lib/i18n/index.ts';
+	import { barItems, MORE } from '#lib/frame/barItems.ts';
 	import {
 		BAR_MAX_ITEMS,
 		DEFAULT_BAR,
@@ -22,14 +22,14 @@
 		toggleInBar,
 		type NavLayoutChange,
 		type PhoneMode
-	} from '$lib/frame/navLayout';
-	import { type NavLayoutStore } from '$lib/frame/navLayoutStore.svelte';
-	import { frameSections, homeSection, type FrameSection } from '$lib/frame/sections';
-	import type { MessageKey } from '$lib/i18n';
-	import Icon from '$lib/ui/Icon.svelte';
-	import { Button, Panel, Section } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
-	import { useApp } from '$lib/context/context';
+	} from '#lib/frame/navLayout.ts';
+	import { type NavLayoutStore } from '#lib/frame/navLayoutStore.svelte.ts';
+	import { frameSections, homeSection, type FrameSection } from '#lib/frame/sections.ts';
+	import type { MessageKey } from '#lib/i18n/index.ts';
+	import Icon from '#lib/ui/Icon.svelte';
+	import { Button, Panel, Section } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 	const session = useSession();
 

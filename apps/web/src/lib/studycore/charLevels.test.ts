@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CharRow } from '$lib/api/types';
+import type { CharRow } from '#lib/api/types.ts';
 import { LEVEL_ALL, levelOf, parseLevelValue } from './charLevels';
 
 describe('parseLevelValue', () => {

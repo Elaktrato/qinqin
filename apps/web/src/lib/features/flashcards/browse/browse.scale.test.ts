@@ -5,7 +5,7 @@
 // measured by browse.bench.ts (`npx vitest bench`) and recorded in the #305 plan.
 import { describe, expect, it } from 'vitest';
 
-import { BIG_CARDS, bigEnv, bigWorkspace } from '$lib/testing/bigWorkspace';
+import { BIG_CARDS, bigEnv, bigWorkspace } from '#lib/testing/bigWorkspace.ts';
 import { buildRows, cardFacts } from './browseRows';
 import { filterRows, parseQuery } from './query';
 import type { RowSchedule } from './browseRows';

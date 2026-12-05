@@ -1,13 +1,13 @@
-import { StudyDays } from '$lib/time/studyDays';
+import { StudyDays } from '#lib/time/studyDays.ts';
 import type { MockInstance } from 'vitest';
-import { studyDay as studyDayOf } from '$lib/time/studyDay';
+import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
-import { newSession, studyContext, type TestContext } from '$lib/testing/context';
+import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
 }));
 vi.mock('../api/stats', () => ({ fetchActivity: vi.fn() }));
@@ -15,12 +15,12 @@ vi.mock('../stats/characterMap', () => ({ loadCharacterMapData: vi.fn(), withLeg
 
 import { fetchActivity, type ActivityResponse } from '../api/stats';
 import { loadCharacterMapData, withLegacyWritten } from '../stats/characterMap';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { IDENTITY_CLOCK } from '$lib/studycore/studyClock';
-import type { ReviewEvent, StudyCard, StudyHistory } from '$lib/studycore/types';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
+import type { ReviewEvent, StudyCard, StudyHistory } from '#lib/studycore/types.ts';
 import { loadWeek, loadWeekCharacters } from './loadWeek';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 // The session's StudyDays (record 0009): its methods, faked on the class.
 beforeEach(() => {

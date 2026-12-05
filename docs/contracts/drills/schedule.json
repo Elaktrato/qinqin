@@ -2,7 +2,7 @@
  "version": 1,
  "rule": "drills/schedule",
  "generator": "scripts/contracts/gen-drills-fixtures.mjs",
- "tsFsrs": "5.4.2",
+ "tsFsrs": "6.0.1",
  "note": "Each drill item's schedule, replayed from its answers in workspace 7 as a card's reviews are (default weights, the study clock), and its retrievability at `now`. `clock` lists frozen runs {a: start instant, days}. Compare `due` exactly and the numbers to 8 decimals. Decoded by the web (FSRS is client-side).",
  "weights": [
   0.212,

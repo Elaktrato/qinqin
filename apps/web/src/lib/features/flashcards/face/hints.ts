@@ -9,8 +9,8 @@
 // `romanisation` kind, revealed last and never stored (its mode follows the reading kind's: `never` stays `never`,
 // `always` and `hint` become `hint`, so asking for it always counts as a hint).
 
-import { CARD_KINDS, type ReviewGrade, type ReviewMeta, type StudyCardKind } from '$lib/studycore/types';
-import { ROMANISATION_DEFAULTS, hiddenReadings, shownReadings, type Romanisation } from '$lib/languages/romanisation';
+import { CARD_KINDS, type ReviewGrade, type ReviewMeta, type StudyCardKind } from '#lib/studycore/types.ts';
+import { ROMANISATION_DEFAULTS, hiddenReadings, shownReadings, type Romanisation } from '#lib/languages/romanisation.ts';
 
 export const HINT_KINDS = ['reading', 'picture', 'written', 'romanisation'] as const;
 export type HintKind = (typeof HINT_KINDS)[number];

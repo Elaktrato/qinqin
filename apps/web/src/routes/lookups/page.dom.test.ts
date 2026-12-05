@@ -1,28 +1,28 @@
-import { StudyDays } from '$lib/time/studyDays';
+import { StudyDays } from '#lib/time/studyDays.ts';
 import type { MockInstance } from 'vitest';
-import { studyDay as studyDayOf } from '$lib/time/studyDay';
+import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { EntryBase } from '$lib/api/types';
-import type { LookupHistory, LookupItem, LookupState } from '$lib/lookups/lookups';
-import type { PageData } from '$lib/lookups/pageData';
+import type { EntryBase } from '#lib/api/types.ts';
+import type { LookupHistory, LookupItem, LookupState } from '#lib/lookups/lookups.ts';
+import type { PageData } from '#lib/lookups/pageData.ts';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
-vi.mock('$lib/lookups/pageData', () => ({ loadPage: vi.fn(), addEntries: vi.fn() }));
-vi.mock('$lib/lookups/store', () => ({
+vi.mock('#lib/lookups/pageData.ts', () => ({ loadPage: vi.fn(), addEntries: vi.fn() }));
+vi.mock('#lib/lookups/store.ts', () => ({
 	removeFromHistory: vi.fn(),
 	clearHistory: vi.fn(),
 	saveLookupCfg: vi.fn(async () => {}),
 	repairAfterClear: vi.fn(async () => false)
 }));
 
-import { addEntries, loadPage } from '$lib/lookups/pageData';
-import { clearHistory, removeFromHistory, saveLookupCfg } from '$lib/lookups/store';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { addEntries, loadPage } from '#lib/lookups/pageData.ts';
+import { clearHistory, removeFromHistory, saveLookupCfg } from '#lib/lookups/store.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import Page from './+page.svelte';
 import source from './+page.svelte?raw';
 

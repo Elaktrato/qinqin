@@ -1,12 +1,12 @@
 // The lookup history page model (#72): pure, so the Svelte page stays thin.
 // Words and titles are returned as plain strings for text interpolation.
 
-import { readingBeside } from '$lib/entry/displayForm';
-import { t } from '$lib/i18n';
-import { formatDay, formatList } from '$lib/i18n/format';
-import type { EntryBase } from '$lib/api/types';
-import { GENERAL_DECK_ID } from '$lib/studycore/types';
-import type { Deck } from '$lib/studycore/types';
+import { readingBeside } from '#lib/entry/displayForm.ts';
+import { t } from '#lib/i18n/index.ts';
+import { formatDay, formatList } from '#lib/i18n/format.ts';
+import type { EntryBase } from '#lib/api/types.ts';
+import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+import type { Deck } from '#lib/studycore/types.ts';
 import type { LookupHistory, LookupItem, LookupState } from './lookups';
 
 export const PAGE_SIZE = 50;

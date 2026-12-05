@@ -3,7 +3,7 @@
 // the only thing the browser adds is each reviewed card's schedule (the
 // server has no FSRS). Pure.
 
-import { CARD_KINDS, type StudyCardKind } from '$lib/studycore/types';
+import { CARD_KINDS, type StudyCardKind } from '#lib/studycore/types.ts';
 import type { BrowseRow } from './browseRows';
 
 /** The card kinds an Anki package holds; every other kind is CSV only. */

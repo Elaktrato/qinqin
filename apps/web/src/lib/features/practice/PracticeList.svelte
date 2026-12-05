@@ -1,11 +1,11 @@
 <script lang="ts">
 	// The Practice list: "Practise weakest" across the drills, then each drill with its counts and a round.
-	import { t } from '$lib/i18n';
-	import { Button, Section } from '$lib/ui';
-	import { formatNumber } from '$lib/i18n/format';
-	import { NOTEBOOK_HREF } from '$lib/notebook/href';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Section } from '#lib/ui/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import { NOTEBOOK_HREF } from '#lib/notebook/href.ts';
 	import { practiceHref } from './route';
-	import type { DrillAnswer, DrillStates } from '$lib/studycore/drills';
+	import type { DrillAnswer, DrillStates } from '#lib/studycore/drills.ts';
 	import type { DrillSummary } from './overview';
 	import type { DrillDef, DrillItem } from './types';
 

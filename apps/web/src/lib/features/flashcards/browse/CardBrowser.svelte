@@ -9,18 +9,18 @@
 	import { onDestroy, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { api } from '$lib/api/client';
-	import { errorText } from '$lib/api/apiErrors';
-	import { loadEntryBases } from '$lib/api/entryBases';
-	import { useApp, useSession } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { formatNumber } from '$lib/i18n/format';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { onContextStale } from '$lib/studycore/currentContext';
-	import { CARD_KINDS, GENERAL_DECK_ID } from '$lib/studycore/types';
-	import { normalizeTag } from '$lib/studycore/tags';
-	import { keyedData } from '$lib/sync/keyed';
-	import { Button, Dialog, Field, Select, Sheet } from '$lib/ui';
+	import { api } from '#lib/api/client.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { loadEntryBases } from '#lib/api/entryBases.ts';
+	import { useApp, useSession } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { onContextStale } from '#lib/studycore/currentContext.ts';
+	import { CARD_KINDS, GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+	import { normalizeTag } from '#lib/studycore/tags.ts';
+	import { keyedData } from '#lib/sync/keyed.ts';
+	import { Button, Dialog, Field, Select, Sheet } from '#lib/ui/index.ts';
 	import { bulkCards, bulkRestore, type BulkChange } from '../commands/bulk';
 	import { catchUpLeeches } from '../commands/leeches';
 	import { LEECHES_QUERY } from '../session/leechStep';
@@ -38,7 +38,7 @@
 	import { cramSelection } from './cram';
 	import { searchTextAfter } from './searchText';
 	import { saveConfig } from '../session/session';
-	import { here } from '$lib/routing/here';
+	import { here } from '#lib/routing/here.ts';
 	import { doneText } from './browseView';
 	import { activeFilters, filterRows, parseQuery, rowState, writeQuery, type BrowseQuery, type QueryEnv, type SortKey } from './query';
 	import {
@@ -170,7 +170,7 @@
 
 	function setQuery(next: BrowseQuery): void {
 		sentQ = next.q;
-		void goto(hrefOf(next, openId), { replaceState: true, keepFocus: true, noScroll: true });
+		void goto(hrefOf(next, openId), { replace: true, reset: false });
 	}
 
 	// The search field: the address follows after a short pause.
@@ -210,7 +210,7 @@
 
 	function openCard(row: BrowseRow): void {
 		pushedCard = true;
-		void goto(hrefOf(query, row.card.id), { keepFocus: true, noScroll: true });
+		void goto(hrefOf(query, row.card.id), { reset: false });
 	}
 
 	function closeCard(): void {
@@ -223,7 +223,7 @@
 			pushedCard = false;
 			window.history.back();
 		} else {
-			void goto(hrefOf(query, null), { replaceState: true, keepFocus: true, noScroll: true });
+			void goto(hrefOf(query, null), { replace: true, reset: false });
 		}
 	}
 
@@ -265,7 +265,7 @@
 	let busy = $state(false);
 	let progress = $state<{ done: number; total: number } | null>(null);
 	let error = $state('');
-	let undo = $state<{ ws: number; rows: import('$lib/studycore/types').StudyCard[]; revive: boolean; text: string } | null>(null);
+	let undo = $state<{ ws: number; rows: import('#lib/studycore/types.ts').StudyCard[]; revive: boolean; text: string } | null>(null);
 	let undoTimer: ReturnType<typeof setTimeout> | undefined;
 	let undoPaused = false;
 

@@ -4,26 +4,26 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { goto } = vi.hoisted(() => ({ goto: vi.fn(() => Promise.resolve()) }));
 vi.mock('$app/navigation', () => ({ goto }));
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(async () => []), getSchemeEntries: vi.fn(async () => []) }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(async () => []), getSchemeEntries: vi.fn(async () => []) }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
 }));
 
 const { loadReview } = vi.hoisted(() => ({ loadReview: vi.fn() }));
-vi.mock('$lib/features/grammar/review/review', () => ({ loadReview }));
+vi.mock('#lib/features/grammar/review/review.ts', () => ({ loadReview }));
 
-import { getSchemes } from '$lib/api/schemes';
-import type { Scheme } from '$lib/api/types';
-import { loadStudyHistory } from '$lib/studycore/data';
+import { getSchemes } from '#lib/api/schemes.ts';
+import type { Scheme } from '#lib/api/types.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
 import { SESSION_CONFIG_KEY } from '../session/session';
 import { defaultSetup, type StudySetup } from './setup';
 import { StudySetups } from './setupStore.svelte';
-import { ApiError } from '$lib/api/client';
-import { t } from '$lib/i18n';
-import { testContext, type TestContext } from '$lib/testing/context';
-import * as build from '$lib/testing/study';
-import { studyDay } from '$lib/time/studyDay';
+import { ApiError } from '#lib/api/client.ts';
+import { t } from '#lib/i18n/index.ts';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import * as build from '#lib/testing/study.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
 import StudyModal from './StudyModal.svelte';
 
 let ctx: TestContext;

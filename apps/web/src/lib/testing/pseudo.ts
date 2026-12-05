@@ -1,12 +1,12 @@
 // Pseudo-locale rendering for DOM tests (spec Ruling, src/lib/i18n/pseudo.dom.test.ts): render a component with
 // the en-XA catalogue installed and list the interface text that is still plain ASCII English. Call
-// `resetCatalogue()` from `$lib/i18n` in afterEach.
+// `resetCatalogue()` from `#lib/i18n/index.ts` in afterEach.
 import { render } from '@testing-library/svelte';
 import { testContext } from './context';
 import type { Component } from 'svelte';
-import { installCatalogue } from '$lib/i18n';
-import en from '$lib/i18n/messages/en.json';
-import { pseudoCatalogue } from '$lib/i18n/pseudo';
+import { installCatalogue } from '#lib/i18n/index.ts';
+import en from '#lib/i18n/messages/en.json';
+import { pseudoCatalogue } from '#lib/i18n/pseudo.ts';
 
 const ENGLISH = /[A-Za-z]{2,}/;
 const TEXT_ATTRIBUTES = ['aria-label', 'title', 'placeholder', 'alt'];

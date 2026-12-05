@@ -6,7 +6,7 @@
 // recovery code when the second step is a passkey (#330 review accounts-1).
 // The server decides; these rules only shape the form.
 
-import { t, type MessageKey } from '$lib/i18n';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 
 export type Reauth = { currentPassword: string; code?: string } | { passkeyConfirmation: string };
 

@@ -7,13 +7,13 @@
 	//
 	// API: <CardMenu bind:open word wordLang line entry? undo? editHref? entryHref? canBury canSuspend canReport
 	//                onundo onbury onsuspend onreported />
-	import type { Entry } from '$lib/api/types';
-	import SuggestCorrection from '$lib/corrections/SuggestCorrection.svelte';
-	import { t } from '$lib/i18n';
-	import Icon from '$lib/ui/Icon.svelte';
-	import Row from '$lib/ui/Row.svelte';
-	import Sheet from '$lib/ui/Sheet.svelte';
-	import type { IconName } from '$lib/ui/icons/lucide';
+	import type { Entry } from '#lib/api/types.ts';
+	import SuggestCorrection from '#lib/corrections/SuggestCorrection.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import Icon from '#lib/ui/Icon.svelte';
+	import Row from '#lib/ui/Row.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
+	import type { IconName } from '#lib/ui/icons/lucide.ts';
 
 	let {
 		open = $bindable(false),

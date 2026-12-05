@@ -2,9 +2,9 @@
 	// The visual aids of a card's answer (#212): the entry's picture (unless the Picture hint already shows it)
 	// and, for the writing card, the parts of each character. Each is switched off in Settings > Study > Visual
 	// aids and draws nothing when there is no data.
-	import Anatomy from '$lib/aids/Anatomy.svelte';
-	import EntryPicture from '$lib/aids/EntryPicture.svelte';
-	import type { Entry } from '$lib/api/types';
+	import Anatomy from '#lib/aids/Anatomy.svelte';
+	import EntryPicture from '#lib/aids/EntryPicture.svelte';
+	import type { Entry } from '#lib/api/types.ts';
 	import { useCardHints } from './cardHints.svelte';
 
 	let { entry, chars = [] }: { entry: Pick<Entry, 'id' | 'language'>; chars?: readonly string[] } = $props();

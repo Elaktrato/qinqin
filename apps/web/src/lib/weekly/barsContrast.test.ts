@@ -5,8 +5,8 @@
 // minimum 3.03 Dracula). The visible chart stays decorative; the screen-reader
 // list and the titles keep every number.
 import { describe, expect, it } from 'vitest';
-import { ratio } from '$lib/theme/contrast';
-import { BUILTIN_THEMES } from '$lib/theme/testing/builtinThemes';
+import { ratio } from '#lib/theme/contrast.ts';
+import { BUILTIN_THEMES } from '#lib/theme/testing/builtinThemes.ts';
 import bars from './WeekBars.svelte?raw';
 
 const styleOf = (source: string): string => source.slice(source.indexOf('<style>'));

@@ -1,7 +1,7 @@
 // The card export (#141, docs/contracts/export/): POST /api/export/cards
 // answers a single-use download link; the browser then navigates to it (a
 // navigation cannot send the bearer token, so the ticket is the credential).
-import type { ExportRequest } from '$lib/features/flashcards/browse/exportRequest';
+import type { ExportRequest } from '#lib/features/flashcards/browse/exportRequest.ts';
 import { api } from './client';
 
 export interface CardExportReply {

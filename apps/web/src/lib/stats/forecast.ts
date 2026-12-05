@@ -6,10 +6,10 @@
 // forecast.json). `forecastDays` is the rule on given schedules (pure);
 // `reviewForecast` adds the card filters and the replay a due count uses.
 
-import { allowedReal, vocabEntryIds } from '$lib/features/flashcards/session/cardFlow';
-import { buriedNow } from '$lib/features/flashcards/session/siblings';
-import { skipKindsByEntry } from '$lib/features/flashcards/session/sessionQueue';
-import type { DeckSettings } from '$lib/studycore/deckSettings';
+import { allowedReal, vocabEntryIds } from '#lib/features/flashcards/session/cardFlow.ts';
+import { buriedNow } from '#lib/features/flashcards/session/siblings.ts';
+import { skipKindsByEntry } from '#lib/features/flashcards/session/sessionQueue.ts';
+import type { DeckSettings } from '#lib/studycore/deckSettings.ts';
 import {
 	admit,
 	dayCountsCached,
@@ -17,15 +17,15 @@ import {
 	limitsOf,
 	type Candidate,
 	type DayCounts
-} from '$lib/studycore/limits';
-import { compareById, instantOf, isValidReview } from '$lib/studycore/reviewOrder';
-import { scheduleFor, type Schedule } from '$lib/studycore/scheduler';
-import type { LimitRows, StudyContext } from '$lib/studycore/studyContext';
-import { isSuspended } from '$lib/studycore/suspend';
-import type { ReviewEvent, StudyCard, StudyCardKind, Suspension } from '$lib/studycore/types';
-import { isVacationDay, type Run } from '$lib/studycore/vacation';
-import { addDays, type StudyDay } from '$lib/time/studyDay';
-import { wordStage } from '$lib/stages/stages';
+} from '#lib/studycore/limits.ts';
+import { compareById, instantOf, isValidReview } from '#lib/studycore/reviewOrder.ts';
+import { scheduleFor, type Schedule } from '#lib/studycore/scheduler.ts';
+import type { LimitRows, StudyContext } from '#lib/studycore/studyContext.ts';
+import { isSuspended } from '#lib/studycore/suspend.ts';
+import type { ReviewEvent, StudyCard, StudyCardKind, Suspension } from '#lib/studycore/types.ts';
+import { isVacationDay, type Run } from '#lib/studycore/vacation.ts';
+import { addDays, type StudyDay } from '#lib/time/studyDay.ts';
+import { wordStage } from '#lib/stages/stages.ts';
 
 /** The ranges the Stats widget offers, in days from today (today included). */
 export const FORECAST_RANGES = [7, 30, 90] as const;

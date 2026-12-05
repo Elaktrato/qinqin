@@ -5,10 +5,10 @@
 	// answer, so the phone keyboard stays up and Enter moves on. Pinyin, bopomofo and romaji show only through the
 	// romanisation setting (#284); kana always shows.
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { studyLang } from '$lib/i18n/lang';
-	import { Button, ChoiceGrid, Field } from '$lib/ui';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { t } from '#lib/i18n/index.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { Button, ChoiceGrid, Field } from '#lib/ui/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { submitsAnswer } from '../conjugation/ime';
 	import type { DrillQuestionProps } from '../types';
 	import { checkMeasure, nounChoices, type Verdict } from './check';

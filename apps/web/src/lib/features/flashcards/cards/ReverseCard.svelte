@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
-	import ReadingTable from '$lib/features/flashcards/cards/ReadingTable.svelte';
-	import { studyLang } from '$lib/i18n/lang';
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { isImeKey } from '#lib/ui/ime.ts';
+	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { onMount } from 'svelte';
-	import type { Entry } from '$lib/api/types';
-	import PlayButton from '$lib/components/PlayButton.svelte';
-	import { creditLine } from '$lib/audio/button';
-	import type { CardAudio } from '$lib/audio/cue';
+	import type { Entry } from '#lib/api/types.ts';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import { creditLine } from '#lib/audio/button.ts';
+	import type { CardAudio } from '#lib/audio/cue.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import { buildVocabFaces } from './cardView';
 	import CardGlosses from './CardGlosses.svelte';
@@ -17,9 +17,9 @@
 		buildReverseFront,
 		suggestReverseGrade
 	} from './reverse';
-	import type { ReviewMeta } from '$lib/studycore/types';
-	import Field from '$lib/ui/Field.svelte';
-	import Icon from '$lib/ui/Icon.svelte';
+	import type { ReviewMeta } from '#lib/studycore/types.ts';
+	import Field from '#lib/ui/Field.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
 	import AnswerAids from '../face/AnswerAids.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';

@@ -4,7 +4,7 @@ import { canonicalCards, newCardId } from './canonical';
 import canonicalFixture from '../../../../../docs/contracts/study/canonical.json';
 import { cardKey } from './reviewParse';
 import type { ReviewEvent, ReviewGrade, StudyCard, StudyCardKind } from './types';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 function card(
 	id: string,

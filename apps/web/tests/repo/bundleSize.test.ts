@@ -23,10 +23,9 @@ describe('stroke data is not bundled', () => {
 		expect(pkg.dependencies['hanzi-writer-data']).toBeUndefined();
 		expect(pkg.devDependencies['hanzi-writer-data']).toBeDefined();
 	});
-	it('the vite and svelte configs know no per-character assets', () => {
-		for (const f of ['vite.config.ts', 'svelte.config.js']) {
-			expect(readFileSync(join(web, f), 'utf8'), f).not.toMatch(/hanzi\//);
-		}
+	it('the vite config (which holds the SvelteKit options since Kit 3) knows no per-character assets', () => {
+		expect(existsSync(join(web, 'svelte.config.js'))).toBe(false);
+		expect(readFileSync(join(web, 'vite.config.ts'), 'utf8')).not.toMatch(/hanzi\//);
 		expect(readFileSync(join(web, 'vite.config.ts'), 'utf8')).toContain("'/hanzi': 'http://127.0.0.1:8080'");
 	});
 	// Runs over the output of `npm run build` (skipped when there is none).
@@ -36,5 +35,12 @@ describe('stroke data is not bundled', () => {
 		const size = (dir: string): number =>
 			readdirSync(dir, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? size(join(dir, e.name)) : statSync(join(dir, e.name)).size), 0);
 		expect(size(build)).toBeLessThan(20 * 1024 * 1024);
+	});
+	// go:embed rejects some non-Latin file names, so no built file may be named after source text. SvelteKit names
+	// the assets itself ([name].[hash]; a Vite assetFileNames is overridden), so this checks the output (#428).
+	it.skipIf(!existsSync(build))('every built file name is printable ASCII', () => {
+		const names = (dir: string): string[] =>
+			readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? [e.name, ...names(join(dir, e.name))] : [e.name]));
+		expect(names(build).filter((n) => !/^[\x21-\x7e]+$/.test(n))).toEqual([]);
 	});
 });

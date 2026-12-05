@@ -1,7 +1,7 @@
 // The session-done summary (#359, SessionDone board): every number from the session's own log.
 import { describe, expect, it } from 'vitest';
-import { studyDay } from '$lib/time/studyDay';
-import type { StudyCard } from '$lib/studycore/types';
+import { studyDay } from '#lib/time/studyDay.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
 import { gradeSplit, hardOnesConfig, minutesOf, moreCardsConfig, nextDue, troubleCards } from './doneSummary';
 import type { StudySessionConfig } from './session';
 

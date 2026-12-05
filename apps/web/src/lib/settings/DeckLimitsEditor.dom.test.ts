@@ -1,18 +1,18 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	getStudyData: vi.fn()
 }));
-vi.mock('$lib/features/flashcards/commands/settings', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/features/flashcards/commands/settings')>()),
+vi.mock('#lib/features/flashcards/commands/settings.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/features/flashcards/commands/settings.ts')>()),
 	saveDeckLimits: vi.fn(() => Promise.resolve())
 }));
 
-import { saveDeckLimits } from '$lib/features/flashcards/commands/settings';
-import { getStudyData } from '$lib/studycore/data';
+import { saveDeckLimits } from '#lib/features/flashcards/commands/settings.ts';
+import { getStudyData } from '#lib/studycore/data.ts';
 import DeckLimitsEditor from './DeckLimitsEditor.svelte';
 
 let ctx: TestContext = testContext();

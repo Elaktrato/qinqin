@@ -3,7 +3,7 @@
 // level's count always agrees with the map: the best form of a glyph per
 // cell (variants included), learned = score >= MASTERY_THRESHOLD.
 
-import type { CharRow } from '$lib/api/types';
+import type { CharRow } from '#lib/api/types.ts';
 import {
 	buildSections,
 	cellStates,

@@ -3,8 +3,8 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../docs/contracts/study/bury.json';
-import { buriedNow } from '$lib/features/flashcards/session/siblings';
-import { studyDay } from '$lib/time/studyDay';
+import { buriedNow } from '#lib/features/flashcards/session/siblings.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
 import { BURIED_MEMBER, parseBury, withBury, type Bury } from './bury';
 import { cardOf, cardRow, type CardBody } from './rows';
 import type { StudyCard } from './types';

@@ -1,7 +1,7 @@
 // Pitch accent (#182, contract 128, docs/contracts/pitch/): an entry's pitch (GET
 // /api/entries/{id}/pitch, signed in) and the installed packs' credits (GET /api/pitch-packs, public).
 import { api } from './client';
-import { decodePitchAnswer, type ReadingPitch } from '$lib/pitch/answer';
+import { decodePitchAnswer, type ReadingPitch } from '#lib/pitch/answer.ts';
 
 /** getEntryPitch is the pitch of the entry's readings; [] when none (or the answer is malformed). */
 export async function getEntryPitch(entryId: number): Promise<ReadingPitch[]> {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ShareComment } from '$lib/api/journalShare';
+import type { ShareComment } from '#lib/api/journalShare.ts';
 import { codePointSpan, noticeLine, placeCorrections } from './view';
 
 const corr = (id: number, quote: string, prefix: string, suffix: string): ShareComment => ({

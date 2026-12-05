@@ -7,7 +7,7 @@
 	// `extras` (#359 Ruling) is the place under the answer kept for what speaking and sound add to a card: the pitch
 	// lines of a Japanese word (#281) and the "say it" control of speaking practice (#136, #134). Empty today.
 	import type { Snippet } from 'svelte';
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 
 	let { children, extras }: { children: Snippet; extras?: Snippet } = $props();
 	const uid = $props.id();

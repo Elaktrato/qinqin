@@ -2,7 +2,7 @@
   "version": 1,
   "rule": "scheduler/fsrs",
   "generator": "scripts/contracts/gen-scheduler-fixtures.mjs",
-  "tsFsrs": "5.4.2",
+  "tsFsrs": "6.0.1",
   "parameters": {
     "request_retention": 0.9,
     "maximum_interval": 36500,
@@ -1136,7 +1136,7 @@
       ],
       "points": [
         {
-          "due": "2026-01-05T09:06:00Z",
+          "due": "2026-01-05T09:05:30Z",
           "stability": 1.2931,
           "difficulty": 5.11217071,
           "state": 1,
@@ -1146,7 +1146,7 @@
           "learning_steps": 0
         },
         {
-          "due": "2026-01-05T09:12:00Z",
+          "due": "2026-01-05T09:11:30Z",
           "stability": 1.2931,
           "difficulty": 6.74045952,
           "state": 1,
@@ -1825,12 +1825,12 @@
         },
         {
           "id": "01KA0000000000000000000008",
-          "ts": "2217-10-17T09:00:00Z",
+          "ts": "2217-10-15T09:00:00Z",
           "grade": 4
         },
         {
           "id": "01KA0000000000000000000009",
-          "ts": "2317-09-25T09:00:00Z",
+          "ts": "2317-09-21T09:00:00Z",
           "grade": 4
         }
       ],
@@ -1907,33 +1907,33 @@
           "learning_steps": 0
         },
         {
-          "due": "2217-10-17T09:00:00Z",
+          "due": "2217-10-15T09:00:00Z",
           "stability": 36500,
           "difficulty": 1,
           "state": 2,
           "reps": 7,
           "lapses": 0,
-          "scheduled_days": 36502,
+          "scheduled_days": 36500,
           "learning_steps": 0
         },
         {
-          "due": "2317-09-25T09:00:00Z",
+          "due": "2317-09-21T09:00:00Z",
           "stability": 36500,
           "difficulty": 1,
           "state": 2,
           "reps": 8,
           "lapses": 0,
-          "scheduled_days": 36502,
+          "scheduled_days": 36500,
           "learning_steps": 0
         },
         {
-          "due": "2417-09-02T09:00:00Z",
+          "due": "2417-08-27T09:00:00Z",
           "stability": 36500,
           "difficulty": 1,
           "state": 2,
           "reps": 9,
           "lapses": 0,
-          "scheduled_days": 36502,
+          "scheduled_days": 36500,
           "learning_steps": 0
         }
       ]
@@ -2075,7 +2075,7 @@
       ],
       "points": [
         {
-          "due": "2026-01-05T09:06:00Z",
+          "due": "2026-01-05T09:05:30Z",
           "stability": 1.2931,
           "difficulty": 5.11217071,
           "state": 1,

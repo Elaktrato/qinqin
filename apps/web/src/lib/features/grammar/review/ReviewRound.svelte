@@ -3,12 +3,12 @@
 	// point after another, each with the exercises of its review; a finished point is one `grammar` event of mode
 	// `review`. On its own page (`/grammar/review`) it ends with a summary; inside a study session (`embedded`) it
 	// hands its runs to the session and the session shows the summary.
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { untrack } from 'svelte';
-	import { formatDateTime } from '$lib/i18n/format';
-	import { splitPoint, type GrammarRun } from '$lib/studycore/grammarRuns';
-	import { Button, ProgressLine, Section } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
+	import { formatDateTime } from '#lib/i18n/format.ts';
+	import { splitPoint, type GrammarRun } from '#lib/studycore/grammarRuns.ts';
+	import { Button, ProgressLine, Section } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 	import { loadDisplayLesson, type DisplayLesson } from '../lessonData';
 	import { grammarHref } from '../route';
 	import type { Exercise } from '../exercises';

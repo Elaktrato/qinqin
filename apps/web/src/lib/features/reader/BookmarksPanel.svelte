@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
-	import { ariaKeys } from '$lib/shortcuts/labels';
-	import { useShortcuts } from '$lib/shortcuts/store.svelte';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { formatDate } from '$lib/i18n/format';
+	import { isImeKey } from '#lib/ui/ime.ts';
+	import { ariaKeys } from '#lib/shortcuts/labels.ts';
+	import { useShortcuts } from '#lib/shortcuts/store.svelte.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { formatDate } from '#lib/i18n/format.ts';
 	import { tick } from 'svelte';
 	import type { BookmarkList } from './bookmarkList.svelte';
 	import { MAX_LABEL_RUNES, sortForPanel, type Bookmark } from './bookmarks';

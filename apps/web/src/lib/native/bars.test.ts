@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FALLBACK_THEMES } from '$lib/theme/fallback';
+import { FALLBACK_THEMES } from '#lib/theme/fallback.ts';
 import { barStyle } from './bars';
 
 describe('barStyle', () => {

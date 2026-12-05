@@ -2,7 +2,7 @@
 // popups count as a lookup. The DOM mapping and the lookup itself are
 // mocked; HoverLookup is captured so a test can show a hover popup.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { LookupResult } from '$lib/api/types';
+import type { LookupResult } from '#lib/api/types.ts';
 import type { HoverDeps, HoverShown } from './hoverLookup';
 
 const hover = vi.hoisted(() => ({ deps: null as HoverDeps | null }));

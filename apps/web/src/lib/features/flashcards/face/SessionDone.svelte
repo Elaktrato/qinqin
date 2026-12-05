@@ -6,14 +6,14 @@
 	// was started) and the quiet follow-ups: ten more cards, practise the hard ones, change the last grade. The
 	// numbers come from the session page (doneSummary.ts); this file only draws them.
 	import type { Snippet } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { formatNumber } from '$lib/i18n/format';
-	import Button from '$lib/ui/Button.svelte';
-	import DoneCheck from '$lib/ui/DoneCheck.svelte';
-	import GradeSplit from '$lib/ui/GradeSplit.svelte';
-	import ProgressLine from '$lib/ui/ProgressLine.svelte';
-	import Row from '$lib/ui/Row.svelte';
-	import SectionHeading from '$lib/ui/SectionHeading.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import DoneCheck from '#lib/ui/DoneCheck.svelte';
+	import GradeSplit from '#lib/ui/GradeSplit.svelte';
+	import ProgressLine from '#lib/ui/ProgressLine.svelte';
+	import Row from '#lib/ui/Row.svelte';
+	import SectionHeading from '#lib/ui/SectionHeading.svelte';
 	import type { GradeCounts, TroubleRow } from '../session/doneSummary';
 
 	let {

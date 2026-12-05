@@ -1,17 +1,17 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { Field } from '$lib/ui';
-	import Msg from '$lib/ui/Msg.svelte';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Field } from '#lib/ui/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
 	import { onMount, tick } from 'svelte';
-	import { apiErrorBody } from '$lib/api/client';
-	import { deleteUser, deletionPreview, type DeletionPreview } from '$lib/api/adminUsers';
+	import { apiErrorBody } from '#lib/api/client.ts';
+	import { deleteUser, deletionPreview, type DeletionPreview } from '#lib/api/adminUsers.ts';
 	import { previewLines } from './deleteView';
 	import ReauthFields from './ReauthFields.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import Dialog from '$lib/ui/Dialog.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import Dialog from '#lib/ui/Dialog.svelte';
 	import { reauthBody, reauthError, reauthFocus, reauthNeedsCode, reauthReady } from './reauth';
-	import { useApp } from '$lib/context/context';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	// Confirmation for deleting someone else's account: says exactly what

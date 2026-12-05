@@ -3,11 +3,11 @@
 // session (the decks view shares them). Unit filter as the level decks: a
 // character scheme yields characters, every other scheme words.
 
-import type { EntryBase, Scheme } from '$lib/api/types';
-import type { LevelItemsCache } from '$lib/context/caches';
-import { loadLevelItems } from '$lib/features/flashcards/decks/systemDeckItems';
-import { levelDecks } from '$lib/features/flashcards/decks/systemDecks';
-import { isSampleScheme } from '$lib/studycore/charGroups';
+import type { EntryBase, Scheme } from '#lib/api/types.ts';
+import type { LevelItemsCache } from '#lib/context/caches.ts';
+import { loadLevelItems } from '#lib/features/flashcards/decks/systemDeckItems.ts';
+import { levelDecks } from '#lib/features/flashcards/decks/systemDecks.ts';
+import { isSampleScheme } from '#lib/studycore/charGroups.ts';
 import type { LevelMembers } from './declare';
 
 export interface SchemeLevels {

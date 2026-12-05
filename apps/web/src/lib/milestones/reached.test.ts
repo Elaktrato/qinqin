@@ -1,15 +1,15 @@
 import { describe, expect, it, beforeEach } from 'vitest';
 import fixture from '../../../../../docs/contracts/milestones/reached.json';
-import type { StudyEvent } from '$lib/events';
-import { dailyStreak } from '$lib/studycore/exp';
-import { GENERAL_DECK_ID } from '$lib/studycore/types';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
-import { studyDay } from '$lib/time/studyDay';
-import { readSeconds } from '$lib/stats/readingTime';
+import type { StudyEvent } from '#lib/events/index.ts';
+import { dailyStreak } from '#lib/studycore/exp.ts';
+import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
+import { readSeconds } from '#lib/stats/readingTime.ts';
 import { FAMILIES, enabledFamilies, milestoneId, type MilestoneFamily, type ThresholdFamily } from './catalogue';
 import { journalEntryId, reachedFromLog, reachedStats, type LogInputs, type Reached } from './reached';
 import { asFixture, decodeCase, expectedOf, type ReachedCase } from './testing/reachedCase';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 // A fresh memo per test (record 0009: the session owns one).
 let reachedMemo = new Map<string, Reached[]>();

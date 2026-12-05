@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/pitch/answer.json';
 import { accentPatterns, decodePitchAnswer } from './answer';
-import { accentKind, patternPitches } from '$lib/speaking/japanese';
+import { accentKind, patternPitches } from '#lib/speaking/japanese.ts';
 
 // Contract 128 (docs/contracts/pitch/answer.json): GET /api/entries/{id}/pitch.
 describe('pitch/answer', () => {

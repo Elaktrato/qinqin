@@ -2,7 +2,7 @@
 // (docs/contracts/reminders/README.md "The plan"); the client only shows or schedules the slots it is given.
 
 import { api } from '../api/client';
-import type { MessageKey } from '$lib/i18n';
+import type { MessageKey } from '#lib/i18n/index.ts';
 import type { ReminderKind } from './settings';
 
 export interface PlanSlot {

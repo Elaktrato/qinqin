@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { EntryBase } from '$lib/api/types';
-import type { Deck, StudyCard } from '$lib/studycore/types';
+import type { EntryBase } from '#lib/api/types.ts';
+import type { Deck, StudyCard } from '#lib/studycore/types.ts';
 import { addWords, allNew, markWords } from './wordActions';
-import { type StudyWrite } from '$lib/studycore/plan';
-import { toLegacy } from '$lib/testing/legacyCodec';
+import { type StudyWrite } from '#lib/studycore/plan.ts';
+import { toLegacy } from '#lib/testing/legacyCodec.ts';
 
 const base = (id: number): EntryBase => ({ id, language: 'zh', kind: 'word', written: `w${id}`, readings: [], attrs: {}, radicalId: null });
 

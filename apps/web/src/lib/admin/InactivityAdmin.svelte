@@ -3,11 +3,11 @@
 	// sets the steps, sees a dry run of exactly these rules, and only then switches the policy on with the strong
 	// re-authentication (password plus second step, or a passkey). Accounts can be exempted one by one.
 	import { onMount, tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { formatDate } from '$lib/i18n/format';
-	import { errorText } from '$lib/api/apiErrors';
-	import { apiErrorBody } from '$lib/api/client';
-	import { adminGroups } from '$lib/api/groups';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDate } from '#lib/i18n/format.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { apiErrorBody } from '#lib/api/client.ts';
+	import { adminGroups } from '#lib/api/groups.ts';
 	import {
 		getInactivity,
 		inactivityRule,
@@ -17,10 +17,10 @@
 		type InactivityPreview,
 		type InactivityProof,
 		type InactivityView
-	} from '$lib/api/inactivity';
-	import PasskeyConfirm from '$lib/account/PasskeyConfirm.svelte';
-	import { Button, Field, Section } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	} from '#lib/api/inactivity.ts';
+	import PasskeyConfirm from '#lib/account/PasskeyConfirm.svelte';
+	import { Button, Field, Section } from '#lib/ui/index.ts';
+	import { useApp } from '#lib/context/context.ts';
 	import ReauthFields from './ReauthFields.svelte';
 	import { bulkNeedsCode } from './bulkView';
 	import { reauthError, reauthFocus, reauthReady } from './reauth';

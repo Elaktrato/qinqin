@@ -2,7 +2,7 @@
 // and the drill event of an exercise, the translation drill's candidates and the lenient read of an exercise.
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../../docs/contracts/translation/translation.json';
-import { DRILL_IDS } from '$lib/studycore/drills';
+import { DRILL_IDS } from '#lib/studycore/drills.ts';
 import {
 	ANSWER_RUNES,
 	PROMPT_CANDIDATES,

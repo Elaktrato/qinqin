@@ -1,7 +1,7 @@
 // The signed-in user's warnings from moderators (#329): owned by the session (record 0009). Loaded once when the
 // session starts; each shows once as a banner until the person closes it, which tells the server.
-import type { Warning } from '$lib/api/safety';
-import type { Api } from '$lib/context/deps';
+import type { Warning } from '#lib/api/safety.ts';
+import type { Api } from '#lib/context/deps.ts';
 
 export interface WarningsDeps {
 	api: Api;

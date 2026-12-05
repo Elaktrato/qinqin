@@ -1,7 +1,7 @@
 // Pure logic of Settings -> Admin -> Dashboard (#338, docs/contracts/dashboard/): server-wide totals only.
-import { labelRecord, t, type MessageKey } from '$lib/i18n';
-import { formatNumber } from '$lib/i18n/format';
-import type { DashboardDay } from '$lib/api/dashboard';
+import { labelRecord, t, type MessageKey } from '#lib/i18n/index.ts';
+import { formatNumber } from '#lib/i18n/format.ts';
+import type { DashboardDay } from '#lib/api/dashboard.ts';
 
 export type UsageMetric = 'activeUsers' | 'reviews' | 'signUps' | 'journalEntries';
 

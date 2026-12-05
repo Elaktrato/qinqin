@@ -1,8 +1,8 @@
 // The words and small rules of the challenge pages (#334, docs/contracts/challenges/): a kind's label, a progress
 // line, the bar, a whole-number amount in a kind's range, the challenge's state by date and the notice text. Pure: the
 // pages stay thin.
-import type { Challenge, ChallengeKind, KindSpec } from '$lib/api/challenges';
-import { t, type MessageKey } from '$lib/i18n';
+import type { Challenge, ChallengeKind, KindSpec } from '#lib/api/challenges.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 
 export const KIND_LABELS: Record<ChallengeKind, MessageKey> = {
 	reviews: 'challenges.kind.reviews',

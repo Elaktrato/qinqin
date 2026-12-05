@@ -2,7 +2,7 @@
  "version": 1,
  "rule": "grammar/review",
  "generator": "scripts/contracts/gen-grammar-review-fixtures.mjs",
- "tsFsrs": "5.4.2",
+ "tsFsrs": "6.0.1",
  "note": "The spaced review of grammar points (#181), over workspace 7's `grammar` runs: `learned` and `grade` (a run's score to an FSRS grade), `build` (the review payload), `states` (each learned point replayed from its runs as a card's reviews: default weights, the study clock; `clock` lists frozen runs {a, days}), `round` (the due points and the new points under the daily cap; `zone` is the learner's zone, `candidates` the installed points in lesson order), `pick` (the examples a review asks). Compare `due` as an instant and the numbers to 8 decimals. Decoded by the web (FSRS is client-side).",
  "constants": {
   "learnedPercent": 80,

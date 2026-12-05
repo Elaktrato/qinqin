@@ -2,13 +2,13 @@
 	// Settings -> Admin -> Storage -> Quotas (#317): the server default, group quotas and user overrides. Quotas are
 	// off by default; a quota only refuses new uploads and never deletes anything.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { EMPTY_LIMITS } from './quotaView';
-	import { getQuotas, putQuota, type QuotaLimits, type QuotaScope, type QuotasAnswer } from '$lib/api/adminStorage';
-	import { adminGroups, type AdminGroup } from '$lib/api/groups';
-	import { listUsers, type AdminUserDto } from '$lib/api/adminUsers';
-	import { t } from '$lib/i18n';
-	import { Button, Select } from '$lib/ui';
+	import { getQuotas, putQuota, type QuotaLimits, type QuotaScope, type QuotasAnswer } from '#lib/api/adminStorage.ts';
+	import { adminGroups, type AdminGroup } from '#lib/api/groups.ts';
+	import { listUsers, type AdminUserDto } from '#lib/api/adminUsers.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Select } from '#lib/ui/index.ts';
 	import QuotaForm from './QuotaForm.svelte';
 	import { limitsLine } from './quotaView';
 

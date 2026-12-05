@@ -2,13 +2,13 @@
 	import { onMount, tick } from 'svelte';
 	import ReauthFields from './ReauthFields.svelte';
 	import { reauthBody, reauthError, reauthFocus, reauthNeedsCode, reauthReady } from './reauth';
-	import { ApiError, apiErrorBody } from '$lib/api/client';
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { Button, Field, Section, Select } from '$lib/ui';
-	import { deleteSmtp, getSmtp, putSmtp, testSmtp, type SmtpSettings } from '$lib/api/adminSettings';
+	import { ApiError, apiErrorBody } from '#lib/api/client.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Field, Section, Select } from '#lib/ui/index.ts';
+	import { deleteSmtp, getSmtp, putSmtp, testSmtp, type SmtpSettings } from '#lib/api/adminSettings.ts';
 	import { plainWarning, draftFrom, passwordNote, payloadFrom, portForMode, testFailure, type SmtpDraft, type TlsMode } from './smtpForm';
-	import { useApp } from '$lib/context/context';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	let saved = $state<SmtpSettings | null>(null);

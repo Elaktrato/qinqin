@@ -1,6 +1,6 @@
 // The words of the trainer's ids: catalogue text for each writing system, chart group, mastery and mode.
 
-import { labelRecord } from '$lib/i18n';
+import { labelRecord } from '#lib/i18n/index.ts';
 import type { Mastery } from './chart';
 import type { Mode, SystemId } from './types';
 

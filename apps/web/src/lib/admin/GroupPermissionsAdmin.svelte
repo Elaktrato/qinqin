@@ -2,17 +2,17 @@
 	// A group's permissions as the server administrator sets them (#319): per permission the server default, allow
 	// or deny; a group admin's narrowing is shown and can be lifted. Several groups: one group's deny wins, else one
 	// allow is enough (docs/contracts/group-permissions/).
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		adminGroupPermissions,
 		setAdminGroupPermissions,
 		type GroupPermissions,
 		type PermissionKey,
 		type PermissionValue
-	} from '$lib/api/permissions';
-	import { adminGroupRows } from '$lib/groups/permissionsView';
-	import { t } from '$lib/i18n';
-	import { Button, Chip, Section, Select } from '$lib/ui';
+	} from '#lib/api/permissions.ts';
+	import { adminGroupRows } from '#lib/groups/permissionsView.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Chip, Section, Select } from '#lib/ui/index.ts';
 
 	let { groupId }: { groupId: number } = $props();
 

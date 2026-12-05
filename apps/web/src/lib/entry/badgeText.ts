@@ -1,4 +1,4 @@
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 
 /** BadgeQualifier is a qualifier a badge keeps: shown short, spoken in full. */
 export interface BadgeQualifier {

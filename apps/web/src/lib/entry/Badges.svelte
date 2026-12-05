@@ -2,9 +2,9 @@
 	// The entry's level badges as chips (#104): no section heading, no
 	// bordered pills; a derived badge keeps "≈" (badgeText) and its
 	// explanation title.
-	import type { Badge } from '$lib/api/types';
-	import { t } from '$lib/i18n';
-	import Chip from '$lib/ui/Chip.svelte';
+	import type { Badge } from '#lib/api/types.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Chip from '#lib/ui/Chip.svelte';
 	import { badgeSchemeParts } from './badgeText';
 
 	let { badges }: { badges: Badge[] } = $props();

@@ -1,12 +1,12 @@
 <script lang="ts">
 	// The translation pages of the Practice area (#307): the exercise page and one past exercise. Loads what both
 	// need: whether the learner's AI can be used (and why not), the journal's explanation language, and the exercise.
-	import { t } from '$lib/i18n';
-	import { getAiStatus } from '$lib/api/ai';
-	import { aiBanner as bannerOf } from '$lib/settings/aiSettingsView';
-	import { studyLang } from '$lib/i18n/lang';
-	import { getJournalSettings } from '$lib/features/journal/store';
-	import type { Workspace } from '$lib/api/types';
+	import { t } from '#lib/i18n/index.ts';
+	import { getAiStatus } from '#lib/api/ai.ts';
+	import { aiBanner as bannerOf } from '#lib/settings/aiSettingsView.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { getJournalSettings } from '#lib/features/journal/store.ts';
+	import type { Workspace } from '#lib/api/types.ts';
 	import { practiceHref } from '../route';
 	import { getExercise } from './api';
 	import type { Exercise } from './exercise';

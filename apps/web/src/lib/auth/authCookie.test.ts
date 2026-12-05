@@ -6,11 +6,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 vi.mock('$app/navigation', () => ({ goto }));
 const { reloadPage } = vi.hoisted(() => ({ reloadPage: vi.fn() }));
-vi.mock('$lib/i18n/reloadPage', () => ({ reloadPage }));
+vi.mock('#lib/i18n/reloadPage.ts', () => ({ reloadPage }));
 
-import { clearToken } from '$lib/api/client';
-import { createAppContext, type AppContext } from '$lib/context/app.svelte';
-import { fakeDeps } from '$lib/testing/context';
+import { clearToken } from '#lib/api/client.ts';
+import { createAppContext, type AppContext } from '#lib/context/app.svelte.ts';
+import { fakeDeps } from '#lib/testing/context.ts';
 
 const K = 'c'.repeat(32);
 const user = {

@@ -8,7 +8,7 @@
 	//   shape  'rows' (default) | 'text' | 'grid'
 	//   count  how many rows, lines or tiles (default 3)
 	//   label  the announced text (default "Loading…")
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 
 	let { shape = 'rows', count = 3, label }: { shape?: 'rows' | 'text' | 'grid'; count?: number; label?: string } = $props();
 

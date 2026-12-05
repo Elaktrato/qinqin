@@ -1,17 +1,17 @@
 <script lang="ts">
-	import Msg from '$lib/ui/Msg.svelte';
+	import Msg from '#lib/ui/Msg.svelte';
 	import { tick, untrack } from 'svelte';
 	// Settings → Study: the workspace's daily goal. The rules live in
 	// lib/goals (row, texts) and ./goalForm.ts (form view model).
-	import { fetchActivity, type ActivitySource } from '$lib/api/stats';
-	import { t } from '$lib/i18n';
-	import { BUILTIN_SOURCES } from '$lib/goals/builtinSources';
-	import { MAX_GOALS, PRIMARY_GOAL, goalsOn, type GoalMetric, type GoalsRow } from '$lib/goals/goals';
-	import { goalName, metricOptions, type MetricOption } from '$lib/goals/goalText';
-	import { onContextStale } from '$lib/studycore/currentContext';
-	import { effectiveLimits } from '$lib/studycore/limits';
-	import { saveGoals } from '$lib/studycore/commands/keyed';
-	import { getStudyData, onStudyChange, touches } from '$lib/studycore/data';
+	import { fetchActivity, type ActivitySource } from '#lib/api/stats.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { BUILTIN_SOURCES } from '#lib/goals/builtinSources.ts';
+	import { MAX_GOALS, PRIMARY_GOAL, goalsOn, type GoalMetric, type GoalsRow } from '#lib/goals/goals.ts';
+	import { goalName, metricOptions, type MetricOption } from '#lib/goals/goalText.ts';
+	import { onContextStale } from '#lib/studycore/currentContext.ts';
+	import { effectiveLimits } from '#lib/studycore/limits.ts';
+	import { saveGoals } from '#lib/studycore/commands/keyed.ts';
+	import { getStudyData, onStudyChange, touches } from '#lib/studycore/data.ts';
 	import {
 		formFrom,
 		limitHint,
@@ -25,8 +25,8 @@
 		type OtherGoalFormState
 	} from './goalForm';
 	import OtherGoalForm from './OtherGoalForm.svelte';
-	import { Button, Field, Section, Select } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
+	import { Button, Field, Section, Select } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 
 	const session = useSession();
 

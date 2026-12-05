@@ -4,9 +4,9 @@
 // linked provider (#337, `confirmOwn`); administrator routes today a password (+ code) or a passkey confirmation
 // (admin-reauth.json; #367 adds the provider). The server decides; this only shapes the sheet.
 
-import type { Reauth } from '$lib/admin/reauth';
-import type { ProviderProof } from '$lib/api/oidc';
-import type { ReauthOffer, ReauthProof } from '$lib/ui/reauth';
+import type { Reauth } from '#lib/admin/reauth.ts';
+import type { ProviderProof } from '#lib/api/oidc.ts';
+import type { ReauthOffer, ReauthProof } from '#lib/ui/reauth.ts';
 import { browserPasskeys, PasskeyCancelled, passkeyConfirm, type PasskeyDeps } from './passkeyFlow';
 
 export type { ReauthOffer, ReauthProof };

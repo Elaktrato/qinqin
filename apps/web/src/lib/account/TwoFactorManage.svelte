@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { apiErrorBody } from '$lib/api/client';
-	import type { AuthOptions } from '$lib/api/account';
-	import { newRecoveryCodes, setEmailMethod, totpDisable } from '$lib/api/mfa';
-	import { t } from '$lib/i18n';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { apiErrorBody } from '#lib/api/client.ts';
+	import type { AuthOptions } from '#lib/api/account.ts';
+	import { newRecoveryCodes, setEmailMethod, totpDisable } from '#lib/api/mfa.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { recoveryWarning, stateSentence, twoFactorChoices } from './mfaView';
 	import RecoveryCodes from './RecoveryCodes.svelte';
 	import TwoFactorSetup from './TwoFactorSetup.svelte';
 	import PasskeyConfirm from './PasskeyConfirm.svelte';
-	import { Button, Field, Section } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	import { Button, Field, Section } from '#lib/ui/index.ts';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	// Settings, Account: the two-factor state and its changes.

@@ -1,8 +1,8 @@
 // The study plan's two offers (#226, docs/contracts/studyplan/ "Adjusting"): the words a day as the daily goal, and a
 // workspace new-card limit raised to them. Pure; the page shows an offer, asks, and only then writes.
 
-import { MAX_COUNT_TARGET, type Goal } from '$lib/goals/goals';
-import { MAX_LIMIT } from '$lib/studycore/limits';
+import { MAX_COUNT_TARGET, type Goal } from '#lib/goals/goals.ts';
+import { MAX_LIMIT } from '#lib/studycore/limits.ts';
 import type { PlanPace } from './pace';
 
 type Paced = Pick<PlanPace, 'status' | 'words'>;

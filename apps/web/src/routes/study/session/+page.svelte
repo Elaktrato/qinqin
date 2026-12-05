@@ -1,48 +1,48 @@
 <script lang="ts">
-	import { loadStrokeData } from '$lib/writing/strokeData';
-	import { errorText } from '$lib/api/apiErrors';
-	import { UserError } from '$lib/api/userError';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { t } from '$lib/i18n';
+	import { loadStrokeData } from '#lib/writing/strokeData.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { UserError } from '#lib/api/userError.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { onMount, tick, untrack } from 'svelte';
-	import { keepAwake } from '$lib/native/awake';
-	import { buzzOnGrade } from '$lib/native/haptics';
+	import { keepAwake } from '#lib/native/awake.ts';
+	import { buzzOnGrade } from '#lib/native/haptics.ts';
 	import { goto } from '$app/navigation';
-	import { resolveAudio, type AudioResolution } from '$lib/api/audio';
-	import { getEntry } from '$lib/api/entries';
-	import { segmentBatch } from '$lib/api/segment';
-	import { activate, canSound, headwordClips } from '$lib/audio/button';
-	import { withShownWritten } from '$lib/features/flashcards/cards/cardView';
-	import { readAudioSettings } from '$lib/audio/settings';
-	import { autoplayDue, cardAudio, preloadClips } from '$lib/audio/cue';
-	import { useShortcutScope } from '$lib/shortcuts/store.svelte';
-	import { suspendedNote } from '$lib/features/flashcards/session/suspendNote';
-	import { ariaKeys, keyLabel } from '$lib/shortcuts/labels';
-	import { SHORTCUTS } from '$lib/shortcuts/registry';
-	import { getSchemeEntries, getSchemes } from '$lib/api/schemes';
-	import type { Entry, EntryBase, SegmentMatch, Sentence } from '$lib/api/types';
-	import ClozeCard from '$lib/features/flashcards/cards/ClozeCard.svelte';
-	import ReverseCard from '$lib/features/flashcards/cards/ReverseCard.svelte';
-	import SentenceCard from '$lib/features/flashcards/cards/SentenceCard.svelte';
-	import ReadCard from '$lib/features/flashcards/cards/ReadCard.svelte';
-	import ListeningCard from '$lib/features/flashcards/cards/ListeningCard.svelte';
-	import DictationCard from '$lib/features/flashcards/cards/DictationCard.svelte';
-	import { DICTATION_SLOW, dictationHintEntry, readDictationSettings } from '$lib/features/flashcards/cards/dictation';
+	import { resolveAudio, type AudioResolution } from '#lib/api/audio.ts';
+	import { getEntry } from '#lib/api/entries.ts';
+	import { segmentBatch } from '#lib/api/segment.ts';
+	import { activate, canSound, headwordClips } from '#lib/audio/button.ts';
+	import { withShownWritten } from '#lib/features/flashcards/cards/cardView.ts';
+	import { readAudioSettings } from '#lib/audio/settings.ts';
+	import { autoplayDue, cardAudio, preloadClips } from '#lib/audio/cue.ts';
+	import { useShortcutScope } from '#lib/shortcuts/store.svelte.ts';
+	import { suspendedNote } from '#lib/features/flashcards/session/suspendNote.ts';
+	import { ariaKeys, keyLabel } from '#lib/shortcuts/labels.ts';
+	import { SHORTCUTS } from '#lib/shortcuts/registry.ts';
+	import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
+	import type { Entry, EntryBase, SegmentMatch, Sentence } from '#lib/api/types.ts';
+	import ClozeCard from '#lib/features/flashcards/cards/ClozeCard.svelte';
+	import ReverseCard from '#lib/features/flashcards/cards/ReverseCard.svelte';
+	import SentenceCard from '#lib/features/flashcards/cards/SentenceCard.svelte';
+	import ReadCard from '#lib/features/flashcards/cards/ReadCard.svelte';
+	import ListeningCard from '#lib/features/flashcards/cards/ListeningCard.svelte';
+	import DictationCard from '#lib/features/flashcards/cards/DictationCard.svelte';
+	import { DICTATION_SLOW, dictationHintEntry, readDictationSettings } from '#lib/features/flashcards/cards/dictation.ts';
 	import {
 		listeningAudio,
 		listeningSound,
 		voiceReady,
 		type ListeningSound,
 		type NoSound
-	} from '$lib/features/flashcards/cards/listening';
-	import { getHomophones, type Homophone } from '$lib/api/homophones';
-	import type { CardAudio } from '$lib/audio/cue';
-	import { readSentenceOf } from '$lib/features/flashcards/cards/readSentence';
-	import { scheduleIndex } from '$lib/features/flashcards/decks/deckStats';
-	import { EMPTY_KNOWN_INDEX, knownIndex, type KnownIndex } from '$lib/studycore/known';
-	import ToneCard from '$lib/features/flashcards/cards/ToneCard.svelte';
-	import VocabCard from '$lib/features/flashcards/cards/VocabCard.svelte';
-	import WritingCard from '$lib/features/flashcards/cards/WritingCard.svelte';
+	} from '#lib/features/flashcards/cards/listening.ts';
+	import { getHomophones, type Homophone } from '#lib/api/homophones.ts';
+	import type { CardAudio } from '#lib/audio/cue.ts';
+	import { readSentenceOf } from '#lib/features/flashcards/cards/readSentence.ts';
+	import { scheduleIndex } from '#lib/features/flashcards/decks/deckStats.ts';
+	import { EMPTY_KNOWN_INDEX, knownIndex, type KnownIndex } from '#lib/studycore/known.ts';
+	import ToneCard from '#lib/features/flashcards/cards/ToneCard.svelte';
+	import VocabCard from '#lib/features/flashcards/cards/VocabCard.svelte';
+	import WritingCard from '#lib/features/flashcards/cards/WritingCard.svelte';
 	import {
 		buryAfterAnswer,
 		cardedSentenceIds,
@@ -60,7 +60,7 @@
 		tierForCard,
 		type CardResult,
 		type FlowItem
-	} from '$lib/features/flashcards/session/cardFlow';
+	} from '#lib/features/flashcards/session/cardFlow.ts';
 	import {
 		backFrom,
 		dropUpcoming,
@@ -71,8 +71,8 @@
 		suspendInQueue,
 		unsuspendInQueue,
 		type GradedStep
-	} from '$lib/features/flashcards/session/regrade';
-	import { companionEntryIds } from '$lib/features/flashcards/session/eligibility.svelte';
+	} from '#lib/features/flashcards/session/regrade.ts';
+	import { companionEntryIds } from '#lib/features/flashcards/session/eligibility.svelte.ts';
 	import {
 		acceptedClozeAnswers,
 		clozeCandidates,
@@ -81,46 +81,46 @@
 		resolveClozeShowing,
 		type ClozeMode,
 		type ClozePrompt
-	} from '$lib/exercises/cloze';
-	import { buriedLevelEntries, buriedNow } from '$lib/features/flashcards/session/siblings';
-import { contextForData } from '$lib/studycore/currentContext';
-import { IDENTITY_CLOCK, type StudyClock } from '$lib/studycore/studyClock';
-import type { Run } from '$lib/studycore/vacation';
-	import { LESSON_RUN_XP, dailyStreak, levelProgress, xpByKind, xpFromReviews } from '$lib/studycore/exp';
-	import type { GrammarRun } from '$lib/studycore/grammarRuns';
-	import ReviewRound from '$lib/features/grammar/review/ReviewRound.svelte';
-	import { GRAMMAR_ID, featureEnabled } from '$lib/features';
-	import type { CourseStep } from '$lib/studycore/courseCounting';
-	import type { DrillAnswer } from '$lib/studycore/drills';
-	import { gradeItem } from '$lib/features/flashcards/session/grade';
-	import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-	import { buildLevelPlan, type LevelUnit } from '$lib/features/flashcards/session/levelQueue';
-	import { MAX_RESHOWS, applyGrade, progressOf, removeAt } from '$lib/features/flashcards/session/requeue';
-	import { SESSION_CONFIG_KEY, loadConfig, saveConfig, type StudySessionConfig } from '$lib/features/flashcards/session/session';
-	import { gradeSplit, hardOnesConfig, minutesOf, moreCardsConfig, nextDue, troubleCards, type TroubleRow } from '$lib/features/flashcards/session/doneSummary';
-	import SessionDone from '$lib/features/flashcards/face/SessionDone.svelte';
-	import CardMenu from '$lib/features/flashcards/face/CardMenu.svelte';
-	import { loadGoalStatus } from '$lib/goals/loadGoal';
-	import { progressText } from '$lib/goals/goalText';
-	import { shortGloss } from '$lib/features/courses/flow';
-	import { focusRequestOf, practiceRequestOf, recordsPractice } from '$lib/features/flashcards/session/practiceSession';
-	import { planPractice } from '$lib/features/flashcards/session/practicePlan';
-	import { planFocus } from '$lib/features/flashcards/session/focusPlan';
-	import { safeFrom } from '$lib/routing/here';
-	import { companionNote, plansOffline, sessionStartError, showCompanionNote } from '$lib/features/flashcards/session/sessionStart';
-	import { addCard, buryCards, restoreCards, suspendCards, unsuspendCards } from '$lib/features/flashcards/commands/cards';
-	import { catchUpLeeches, markLeeches } from '$lib/features/flashcards/commands/leeches';
-	import { LEECHES_QUERY, leechAtAnswer, leechNote as leechNoteText, sessionCopy, withMarks } from '$lib/features/flashcards/session/leechStep';
-	import { DEFAULT_LEECH_POLICY, type LeechPolicy } from '$lib/studycore/leech';
-	import { flashcardsHref } from '$lib/features/flashcards/route';
-	import { loadStudyData, withStudy } from '$lib/studycore/data';
-	import { activeWeights } from '$lib/studycore/readModel';
-	import { getFrequencyPacks } from '$lib/api/frequency';
-	import { loadRanks } from '$lib/features/flashcards/session/frequencyRanks';
-	import { loadLevelKeys } from '$lib/features/flashcards/session/levelKeys';
-	import { sessionNewOrder, sessionSeedOf, sessionTypeOrder } from '$lib/features/flashcards/session/session';
-	import { candidateNewEntries, deckOrdersOf, sessionNewKey } from '$lib/features/flashcards/session/sessionOrder';
-	import { mixFlowQueue } from '$lib/features/flashcards/session/sessionMix';
+	} from '#lib/exercises/cloze.ts';
+	import { buriedLevelEntries, buriedNow } from '#lib/features/flashcards/session/siblings.ts';
+import { contextForData } from '#lib/studycore/currentContext.ts';
+import { IDENTITY_CLOCK, type StudyClock } from '#lib/studycore/studyClock.ts';
+import type { Run } from '#lib/studycore/vacation.ts';
+	import { LESSON_RUN_XP, dailyStreak, levelProgress, xpByKind, xpFromReviews } from '#lib/studycore/exp.ts';
+	import type { GrammarRun } from '#lib/studycore/grammarRuns.ts';
+	import ReviewRound from '#lib/features/grammar/review/ReviewRound.svelte';
+	import { GRAMMAR_ID, featureEnabled } from '#lib/features/index.ts';
+	import type { CourseStep } from '#lib/studycore/courseCounting.ts';
+	import type { DrillAnswer } from '#lib/studycore/drills.ts';
+	import { gradeItem } from '#lib/features/flashcards/session/grade.ts';
+	import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+	import { buildLevelPlan, type LevelUnit } from '#lib/features/flashcards/session/levelQueue.ts';
+	import { MAX_RESHOWS, applyGrade, progressOf, removeAt } from '#lib/features/flashcards/session/requeue.ts';
+	import { SESSION_CONFIG_KEY, loadConfig, saveConfig, type StudySessionConfig } from '#lib/features/flashcards/session/session.ts';
+	import { gradeSplit, hardOnesConfig, minutesOf, moreCardsConfig, nextDue, troubleCards, type TroubleRow } from '#lib/features/flashcards/session/doneSummary.ts';
+	import SessionDone from '#lib/features/flashcards/face/SessionDone.svelte';
+	import CardMenu from '#lib/features/flashcards/face/CardMenu.svelte';
+	import { loadGoalStatus } from '#lib/goals/loadGoal.ts';
+	import { progressText } from '#lib/goals/goalText.ts';
+	import { shortGloss } from '#lib/features/courses/flow.ts';
+	import { focusRequestOf, practiceRequestOf, recordsPractice } from '#lib/features/flashcards/session/practiceSession.ts';
+	import { planPractice } from '#lib/features/flashcards/session/practicePlan.ts';
+	import { planFocus } from '#lib/features/flashcards/session/focusPlan.ts';
+	import { safeFrom } from '#lib/routing/here.ts';
+	import { companionNote, plansOffline, sessionStartError, showCompanionNote } from '#lib/features/flashcards/session/sessionStart.ts';
+	import { addCard, buryCards, restoreCards, suspendCards, unsuspendCards } from '#lib/features/flashcards/commands/cards.ts';
+	import { catchUpLeeches, markLeeches } from '#lib/features/flashcards/commands/leeches.ts';
+	import { LEECHES_QUERY, leechAtAnswer, leechNote as leechNoteText, sessionCopy, withMarks } from '#lib/features/flashcards/session/leechStep.ts';
+	import { DEFAULT_LEECH_POLICY, type LeechPolicy } from '#lib/studycore/leech.ts';
+	import { flashcardsHref } from '#lib/features/flashcards/route.ts';
+	import { loadStudyData, withStudy } from '#lib/studycore/data.ts';
+	import { activeWeights } from '#lib/studycore/readModel.ts';
+	import { getFrequencyPacks } from '#lib/api/frequency.ts';
+	import { loadRanks } from '#lib/features/flashcards/session/frequencyRanks.ts';
+	import { loadLevelKeys } from '#lib/features/flashcards/session/levelKeys.ts';
+	import { sessionNewOrder, sessionSeedOf, sessionTypeOrder } from '#lib/features/flashcards/session/session.ts';
+	import { candidateNewEntries, deckOrdersOf, sessionNewKey } from '#lib/features/flashcards/session/sessionOrder.ts';
+	import { mixFlowQueue } from '#lib/features/flashcards/session/sessionMix.ts';
 	import {
 		CARD_KINDS,
 		type AnswerEvent,
@@ -130,22 +130,22 @@ import type { Run } from '$lib/studycore/vacation';
 		type ReviewMeta,
 		type StudyCard,
 		type StudyCardKind
-	} from '$lib/studycore/types';
-	import { shuffleTokens, type SaladTier } from '$lib/exercises/wordSalad';
-	import { usableChars } from '$lib/exercises/writing';
-	import { hasStrokeData } from '$lib/writing/strokeIndex';
-	import { newUlid } from '$lib/events/ulid';
-	import NoteAnswer from '$lib/notes/NoteAnswer.svelte';
-	import { loadNoteCfg, loadNotes } from '$lib/notes/store';
-	import StudyFace from '$lib/features/flashcards/face/StudyFace.svelte';
-	import GradeBar from '$lib/features/flashcards/face/GradeBar.svelte';
-	import { provideCardFace } from '$lib/features/flashcards/face/cardFace.svelte';
-	import type { CardHints } from '$lib/features/flashcards/face/cardHints.svelte';
-	import HintScope from '$lib/features/flashcards/face/HintScope.svelte';
-	import { pictureFor } from '$lib/aids/pictures';
-	import { readVisualAids } from '$lib/aids/visualAids';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { applyHints, EMPTY_PLAN, hintsForEntry, readHintSettings, resolveHints, type HintKind, type HintMode } from '$lib/features/flashcards/face/hints';
+	} from '#lib/studycore/types.ts';
+	import { shuffleTokens, type SaladTier } from '#lib/exercises/wordSalad.ts';
+	import { usableChars } from '#lib/exercises/writing.ts';
+	import { hasStrokeData } from '#lib/writing/strokeIndex.ts';
+	import { newUlid } from '#lib/events/ulid.ts';
+	import NoteAnswer from '#lib/notes/NoteAnswer.svelte';
+	import { loadNoteCfg, loadNotes } from '#lib/notes/store.ts';
+	import StudyFace from '#lib/features/flashcards/face/StudyFace.svelte';
+	import GradeBar from '#lib/features/flashcards/face/GradeBar.svelte';
+	import { provideCardFace } from '#lib/features/flashcards/face/cardFace.svelte.ts';
+	import type { CardHints } from '#lib/features/flashcards/face/cardHints.svelte.ts';
+	import HintScope from '#lib/features/flashcards/face/HintScope.svelte';
+	import { pictureFor } from '#lib/aids/pictures.ts';
+	import { readVisualAids } from '#lib/aids/visualAids.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { applyHints, EMPTY_PLAN, hintsForEntry, readHintSettings, resolveHints, type HintKind, type HintMode } from '#lib/features/flashcards/face/hints.ts';
 	import {
 		readStarterSettings,
 		replayStarter,
@@ -157,18 +157,18 @@ import type { Run } from '$lib/studycore/vacation';
 		usuallyKanaOf,
 		type StarterFront,
 		type StarterReview
-	} from '$lib/starter/starter';
-	import { KIND_TASK_LABELS } from '$lib/features/flashcards/face/kinds';
-	import { nextIntervals } from '$lib/studycore/scheduler';
-	import { longInterval } from '$lib/features/flashcards/session/intervalText';
-	import { formatNumber } from '$lib/i18n/format';
-	import Button from '$lib/ui/Button.svelte';
-	import Tag from '$lib/ui/Tag.svelte';
-	import StateNote from '$lib/ui/StateNote.svelte';
-	import Skeleton from '$lib/ui/Skeleton.svelte';
-	import UndoStrip from '$lib/ui/UndoStrip.svelte';
-	import { useApp } from '$lib/context/context';
-	import { useSession } from '$lib/context/context';
+	} from '#lib/starter/starter.ts';
+	import { KIND_TASK_LABELS } from '#lib/features/flashcards/face/kinds.ts';
+	import { nextIntervals } from '#lib/studycore/scheduler.ts';
+	import { longInterval } from '#lib/features/flashcards/session/intervalText.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import Tag from '#lib/ui/Tag.svelte';
+	import StateNote from '#lib/ui/StateNote.svelte';
+	import Skeleton from '#lib/ui/Skeleton.svelte';
+	import UndoStrip from '#lib/ui/UndoStrip.svelte';
+	import { useApp } from '#lib/context/context.ts';
+	import { useSession } from '#lib/context/context.ts';
 
 	const session = useSession();
 	const app = useApp();
@@ -1975,7 +1975,7 @@ import type { Run } from '$lib/studycore/vacation';
 	}
 
 	onMount(() => {
-		if (missingConfig) void goto('/study', { replaceState: true });
+		if (missingConfig) void goto('/study', { replace: true });
 	});
 
 	// The screen stays on while cards are being studied; it may sleep again at the end of the session and when

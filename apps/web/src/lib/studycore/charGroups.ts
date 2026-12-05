@@ -3,10 +3,10 @@
 // per-glyph mastery becomes one state per cell. A cell shares its score
 // with its variant forms (a card written 愛 lights 爱), taking the maximum.
 
-import type { CharRow, Scheme } from '$lib/api/types';
-import { t, type MessageKey } from '$lib/i18n';
+import type { CharRow, Scheme } from '#lib/api/types.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 import { MASTERY_THRESHOLD, type CharMastery } from './mastery';
-import { charStage, type Stage } from '$lib/stages/stages';
+import { charStage, type Stage } from '#lib/stages/stages.ts';
 
 export type { Stage };
 

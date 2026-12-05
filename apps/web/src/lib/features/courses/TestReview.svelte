@@ -2,13 +2,13 @@
 	// What to review after a unit test or section exam (#224, Ruling 11): the words missed with their reading (through
 	// the romanisation setting) and meaning, the grammar lessons missed (to the Grammar page), and for an exam the
 	// units with misses, each linked to its practice lesson while that lesson is open.
-	import type { Course } from '$lib/api/courses';
-	import { getLanguage, t } from '$lib/i18n';
-	import { studyLang } from '$lib/i18n/lang';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import type { CourseState } from '$lib/studycore/courseProgress';
-	import { splitPoint } from '$lib/studycore/grammarRuns';
-	import { grammarHref } from '$lib/features/grammar/route';
+	import type { Course } from '#lib/api/courses.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import type { CourseState } from '#lib/studycore/courseProgress.ts';
+	import { splitPoint } from '#lib/studycore/grammarRuns.ts';
+	import { grammarHref } from '#lib/features/grammar/route.ts';
 	import type { WordInfo } from './flow';
 	import { titleText } from './roadmap';
 	import { courseHref } from './route';

@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { memoryStorage } from '$lib/testing/context';
+import { memoryStorage } from '#lib/testing/context.ts';
 import { StudySetups } from './setupStore.svelte';
 import SetupRefresh from './SetupRefresh.test.svelte';
 

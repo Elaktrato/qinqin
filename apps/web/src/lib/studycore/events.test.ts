@@ -4,16 +4,16 @@ const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 
 vi.mock('$app/navigation', () => ({ goto }));
 
-import { api } from '$lib/api/client';
-import { browserTimers } from '$lib/context/deps';
-import { studyDay } from '$lib/time/studyDay';
-import { EventLog } from '$lib/events';
-import { webStorage } from '$lib/context/deps';
-import { Notices } from '$lib/frame/notices.svelte';
-import { Connectivity } from '$lib/pwa/offlineState.svelte';
+import { api } from '#lib/api/client.ts';
+import { browserTimers } from '#lib/context/deps.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
+import { EventLog } from '#lib/events/index.ts';
+import { webStorage } from '#lib/context/deps.ts';
+import { Notices } from '#lib/frame/notices.svelte.ts';
+import { Connectivity } from '#lib/pwa/offlineState.svelte.ts';
 import { PENDING_REVIEWS_KEY, ReviewOutbox } from './events';
 import { recentSentReviews, rememberSent } from './recentSent';
-import { newUlid, ulidTime } from '$lib/events/ulid';
+import { newUlid, ulidTime } from '#lib/events/ulid.ts';
 
 // A fresh outbox per test (record 0009): the session's user and token are
 // these two variables, the window and document whatever the test stubs.

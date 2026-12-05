@@ -2,8 +2,8 @@
 // vacation runs, the amounts a day and a week, the recent pace, the projected date, the status, the expected reviews
 // a day and this week's line. Pure. Rule and fixture: docs/contracts/studyplan/ (pace.json).
 
-import { addDays, daysBetweenDates } from '$lib/time/studyDay';
-import { isVacationDay, type Run } from '$lib/studycore/vacation';
+import { addDays, daysBetweenDates } from '#lib/time/studyDay.ts';
+import { isVacationDay, type Run } from '#lib/studycore/vacation.ts';
 import type { KindCount } from './progress';
 
 /** The learner days before today the recent pace looks at. */

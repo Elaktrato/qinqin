@@ -1,10 +1,10 @@
-import { testContext, updateWorkspaces, type TestContext } from '$lib/testing/context';
+import { testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Workspace } from '$lib/api/types';
+import type { Workspace } from '#lib/api/types.ts';
 
 const { getCompounds } = vi.hoisted(() => ({ getCompounds: vi.fn() }));
-vi.mock('$lib/api/compounds', () => ({ getCompounds }));
+vi.mock('#lib/api/compounds.ts', () => ({ getCompounds }));
 
 import WordMap from './WordMap.svelte';
 

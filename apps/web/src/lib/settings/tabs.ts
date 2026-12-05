@@ -1,6 +1,6 @@
 // The Settings page's tabs and their `?tab=` deep links.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 
 export const SETTINGS_TABS = [
 	'workspaces',
@@ -176,4 +176,4 @@ export function settingsTabHref(tab: SettingsTab): string {
 }
 
 // One tablist key handler for Stats and Settings (lib/stats/statsTabs.ts).
-export { tabKeyTarget } from '$lib/stats/statsTabs';
+export { tabKeyTarget } from '#lib/stats/statsTabs.ts';

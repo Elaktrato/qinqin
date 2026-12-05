@@ -1,11 +1,11 @@
 // Translation exercises in the Practice area (#307): the drill on the list with the way to a new exercise, the
 // exercise page (a prompt, the answer, the AI check, the drill event with the exercise's id), a past exercise with its
 // corrections, translations, original and Tatoeba credit, and the drill's self-graded question.
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(async () => {}) }));
 vi.mock('./api', async (importOriginal) => ({
 	...(await importOriginal<typeof import('./api')>()),
@@ -15,25 +15,25 @@ vi.mock('./api', async (importOriginal) => ({
 	getExercise: vi.fn(),
 	createExercise: vi.fn()
 }));
-vi.mock('$lib/api/ai', async (importOriginal) => ({ ...(await importOriginal<typeof import('$lib/api/ai')>()), getAiStatus: vi.fn() }));
-vi.mock('$lib/features/journal/store', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/features/journal/store')>()),
+vi.mock('#lib/api/ai.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/ai.ts')>()), getAiStatus: vi.fn() }));
+vi.mock('#lib/features/journal/store.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/features/journal/store.ts')>()),
 	getJournalSettings: vi.fn(async () => ({ guidance: '', explanationLanguage: 'de' }))
 }));
-vi.mock('$lib/features/journal/followups/api', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/features/journal/followups/api')>()),
+vi.mock('#lib/features/journal/followups/api.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/features/journal/followups/api.ts')>()),
 	getFollowups: vi.fn(async () => null)
 }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
 }));
 
 import { goto } from '$app/navigation';
-import type { StudyEventBody, Workspace } from '$lib/api/types';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { setUrl } from '$lib/testing/appState.svelte';
-import { getAiStatus } from '$lib/api/ai';
+import type { StudyEventBody, Workspace } from '#lib/api/types.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { setUrl } from '#lib/testing/appState.svelte.ts';
+import { getAiStatus } from '#lib/api/ai.ts';
 import PracticePage from '../PracticePage.svelte';
 import { createExercise, getExercise, listDrafts, listExercises, listPrompts } from './api';
 import { parseCandidate, parseExercise, type Exercise, type Prompt } from './exercise';

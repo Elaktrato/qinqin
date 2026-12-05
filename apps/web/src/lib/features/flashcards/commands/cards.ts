@@ -1,21 +1,21 @@
-import type { StudyState } from '$lib/studycore/data';
+import type { StudyState } from '#lib/studycore/data.ts';
 // Card commands (#193): add, delete, restore, move, and the per-word card kind
 // switches (skipKinds). Each plans against the workspace's view (data.ts) and
 // writes through commands/write.ts; multi-row writes report what landed with
 // PartialCardsError.
 
-import { errorText } from '$lib/api/apiErrors';
-import { ShownError } from '$lib/api/userError';
-import { t } from '$lib/i18n';
-import { cleanSkipKinds, compareCanonical } from '$lib/studycore/canonical';
-import { cardKey } from '$lib/studycore/reviewParse';
-import { cardRow } from '$lib/studycore/rows';
-import { GENERAL_DECK_ID, type StudyCard, type StudyCardKind } from '$lib/studycore/types';
-import { extraOf, freshCardId, studyDelete, studyWrite, type StudySnapshot } from '$lib/studycore/plan';
-import { planningView } from '$lib/studycore/data';
-import { withSuspension, type SuspendReason } from '$lib/studycore/suspend';
-import { withBury } from '$lib/studycore/bury';
-import { pushOptional, pushStudy, replanned, requireWorkspaceArg } from '$lib/studycore/commands/write';
+import { errorText } from '#lib/api/apiErrors.ts';
+import { ShownError } from '#lib/api/userError.ts';
+import { t } from '#lib/i18n/index.ts';
+import { cleanSkipKinds, compareCanonical } from '#lib/studycore/canonical.ts';
+import { cardKey } from '#lib/studycore/reviewParse.ts';
+import { cardRow } from '#lib/studycore/rows.ts';
+import { GENERAL_DECK_ID, type StudyCard, type StudyCardKind } from '#lib/studycore/types.ts';
+import { extraOf, freshCardId, studyDelete, studyWrite, type StudySnapshot } from '#lib/studycore/plan.ts';
+import { planningView } from '#lib/studycore/data.ts';
+import { withSuspension, type SuspendReason } from '#lib/studycore/suspend.ts';
+import { withBury } from '#lib/studycore/bury.ts';
+import { pushOptional, pushStudy, replanned, requireWorkspaceArg } from '#lib/studycore/commands/write.ts';
 
 /**
  * addCard stores a new card (vocab unless `kind` says otherwise) and

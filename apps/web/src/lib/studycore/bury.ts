@@ -4,7 +4,7 @@
 // it back. A bury of any other day is over (or not yet): the sibling rule's buriedNow reads it for today only.
 // Contract: docs/contracts/study/bury.json ("Buried cards" in docs/contracts/study/README.md). Pure.
 
-import { isDay } from '$lib/time/studyDay';
+import { isDay } from '#lib/time/studyDay.ts';
 import type { Bury, StudyCard } from './types';
 
 export type { Bury };

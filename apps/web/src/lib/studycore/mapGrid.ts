@@ -3,10 +3,10 @@
 // "Group by" choice and finding a character to jump to. charGroups.ts owns
 // the grouping and mastery logic; this module only shapes the page.
 
-import type { CharRow } from '$lib/api/types';
-import { t } from '$lib/i18n';
-import { STAGE_INFO } from '$lib/stages/stages';
-import { formatNumber } from '$lib/i18n/format';
+import type { CharRow } from '#lib/api/types.ts';
+import { t } from '#lib/i18n/index.ts';
+import { STAGE_INFO } from '#lib/stages/stages.ts';
+import { formatNumber } from '#lib/i18n/format.ts';
 import {
 	buildSections,
 	dataGap,

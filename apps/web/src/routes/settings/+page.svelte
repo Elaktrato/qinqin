@@ -1,49 +1,49 @@
 <script lang="ts">
-	import BlockedPeople from '$lib/safety/BlockedPeople.svelte';
-	import { isImeKey } from '$lib/ui/ime';
-	import { errorText } from '$lib/api/apiErrors';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { t } from '$lib/i18n';
+	import BlockedPeople from '#lib/safety/BlockedPeople.svelte';
+	import { isImeKey } from '#lib/ui/ime.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { onMount, tick } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { ApiError, api } from '$lib/api/client';
-	import { getSchemes } from '$lib/api/schemes';
-	import type { Dictionary, Scheme, Workspace } from '$lib/api/types';
-	import { coverage, dictionaryHint, levelsHint } from '$lib/languages/coverage';
-	import DeleteWorkspaceDialog from '$lib/workspace/DeleteWorkspaceDialog.svelte';
-	import WorkspaceCreateForm from '$lib/workspace/WorkspaceCreateForm.svelte';
-	import WorkspaceLabel from '$lib/workspace/WorkspaceLabel.svelte';
-	import { languageLabel } from '$lib/languages';
-	import WorkspaceDictionaries from '$lib/settings/WorkspaceDictionaries.svelte';
-	import AccountSettings from '$lib/settings/AccountSettings.svelte';
-	import AdminSettings from '$lib/settings/AdminSettings.svelte';
-	import AiSettings from '$lib/settings/AiSettings.svelte';
-	import AudioSettings from '$lib/settings/AudioSettings.svelte';
-	import AiVoiceSettings from '$lib/settings/AiVoiceSettings.svelte';
-	import FeedbackSettings from '$lib/settings/FeedbackSettings.svelte';
-	import HintSettings from '$lib/settings/HintSettings.svelte';
-	import LeechSettings from '$lib/settings/LeechSettings.svelte';
-	import StarterSettings from '$lib/starter/StarterSettings.svelte';
-	import VisualAidsSettings from '$lib/settings/VisualAidsSettings.svelte';
-	import RomanisationSettings from '$lib/settings/RomanisationSettings.svelte';
-	import WorkspaceLanguageSettings from '$lib/settings/WorkspaceLanguageSettings.svelte';
-	import ToneSettings from '$lib/settings/ToneSettings.svelte';
-	import DictationSettings from '$lib/settings/DictationSettings.svelte';
-	import ConjugationSettings from '$lib/settings/ConjugationSettings.svelte';
-	import AppearanceSettings from '$lib/settings/AppearanceSettings.svelte';
-	import ShortcutSettings from '$lib/settings/ShortcutSettings.svelte';
-	import HomeLayoutEditor from '$lib/settings/HomeLayoutEditor.svelte';
-	import NavLayoutSettings from '$lib/settings/NavLayoutSettings.svelte';
-	import StudyDaySettings from '$lib/settings/StudyDaySettings.svelte';
-	import KnownSettings from '$lib/placement/KnownSettings.svelte';
-	import LevelCheck from '$lib/placement/LevelCheck.svelte';
-	import NotificationSettings from '$lib/settings/NotificationSettings.svelte';
-	import StudySettings from '$lib/settings/StudySettings.svelte';
-	import LanguageManager from '$lib/settings/LanguageManager.svelte';
-	import PackManager from '$lib/settings/PackManager.svelte';
-	import ScopedDictionaries from '$lib/settings/ScopedDictionaries.svelte';
-	import FeatureSettings from '$lib/settings/FeatureSettings.svelte';
+	import { ApiError, api } from '#lib/api/client.ts';
+	import { getSchemes } from '#lib/api/schemes.ts';
+	import type { Dictionary, Scheme, Workspace } from '#lib/api/types.ts';
+	import { coverage, dictionaryHint, levelsHint } from '#lib/languages/coverage.ts';
+	import DeleteWorkspaceDialog from '#lib/workspace/DeleteWorkspaceDialog.svelte';
+	import WorkspaceCreateForm from '#lib/workspace/WorkspaceCreateForm.svelte';
+	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import WorkspaceDictionaries from '#lib/settings/WorkspaceDictionaries.svelte';
+	import AccountSettings from '#lib/settings/AccountSettings.svelte';
+	import AdminSettings from '#lib/settings/AdminSettings.svelte';
+	import AiSettings from '#lib/settings/AiSettings.svelte';
+	import AudioSettings from '#lib/settings/AudioSettings.svelte';
+	import AiVoiceSettings from '#lib/settings/AiVoiceSettings.svelte';
+	import FeedbackSettings from '#lib/settings/FeedbackSettings.svelte';
+	import HintSettings from '#lib/settings/HintSettings.svelte';
+	import LeechSettings from '#lib/settings/LeechSettings.svelte';
+	import StarterSettings from '#lib/starter/StarterSettings.svelte';
+	import VisualAidsSettings from '#lib/settings/VisualAidsSettings.svelte';
+	import RomanisationSettings from '#lib/settings/RomanisationSettings.svelte';
+	import WorkspaceLanguageSettings from '#lib/settings/WorkspaceLanguageSettings.svelte';
+	import ToneSettings from '#lib/settings/ToneSettings.svelte';
+	import DictationSettings from '#lib/settings/DictationSettings.svelte';
+	import ConjugationSettings from '#lib/settings/ConjugationSettings.svelte';
+	import AppearanceSettings from '#lib/settings/AppearanceSettings.svelte';
+	import ShortcutSettings from '#lib/settings/ShortcutSettings.svelte';
+	import HomeLayoutEditor from '#lib/settings/HomeLayoutEditor.svelte';
+	import NavLayoutSettings from '#lib/settings/NavLayoutSettings.svelte';
+	import StudyDaySettings from '#lib/settings/StudyDaySettings.svelte';
+	import KnownSettings from '#lib/placement/KnownSettings.svelte';
+	import LevelCheck from '#lib/placement/LevelCheck.svelte';
+	import NotificationSettings from '#lib/settings/NotificationSettings.svelte';
+	import StudySettings from '#lib/settings/StudySettings.svelte';
+	import LanguageManager from '#lib/settings/LanguageManager.svelte';
+	import PackManager from '#lib/settings/PackManager.svelte';
+	import ScopedDictionaries from '#lib/settings/ScopedDictionaries.svelte';
+	import FeatureSettings from '#lib/settings/FeatureSettings.svelte';
 	import {
 		RENAMED_TABS,
 		SETTINGS_TAB_LABELS,
@@ -52,10 +52,10 @@
 		settingsTitleParts,
 		visibleSettingsTabs,
 		type SettingsTab
-	} from '$lib/settings/tabs';
-	import { Button, Chip, Field, IconButton, Section, Tabs } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
-	import { useSession } from '$lib/context/context';
+	} from '#lib/settings/tabs.ts';
+	import { Button, Chip, Field, IconButton, Section, Tabs } from '#lib/ui/index.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { useSession } from '#lib/context/context.ts';
 
 	const session = useSession();
 	const app = useApp();
@@ -72,12 +72,12 @@
 	$effect(() => {
 		const raw = page.url.searchParams.get('tab');
 		if (raw !== null && Object.hasOwn(RENAMED_TABS, raw)) {
-			void goto(`${settingsTabHref(RENAMED_TABS[raw])}${page.url.hash}`, { replaceState: true, keepFocus: true, noScroll: true });
+			void goto(`${settingsTabHref(RENAMED_TABS[raw])}${page.url.hash}`, { replace: true, reset: false });
 		}
 	});
 	async function selectTab(tab: SettingsTab): Promise<void> {
 		if (tab !== activeTab) {
-			await goto(settingsTabHref(tab), { replaceState: true, keepFocus: true, noScroll: true });
+			await goto(settingsTabHref(tab), { replace: true, reset: false });
 		}
 	}
 

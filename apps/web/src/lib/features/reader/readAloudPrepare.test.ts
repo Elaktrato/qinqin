@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { SpeakEnd, VoiceSource } from '$lib/audio/voice';
+import type { SpeakEnd, VoiceSource } from '#lib/audio/voice.ts';
 import { planRange } from './readAloud';
 import { ReadAloudPlayer } from './readAloudPlayer.svelte';
 

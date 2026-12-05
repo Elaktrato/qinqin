@@ -4,9 +4,9 @@
 	// "+n") and the session's status tags (tier, re-show, new: `Tag`s from the session's `chips`). Kinds are not
 	// colour-coded.
 	import type { Snippet } from 'svelte';
-	import Tag from '$lib/ui/Tag.svelte';
-	import TagList from '$lib/ui/TagList.svelte';
-	import type { TagItem } from '$lib/ui/tags';
+	import Tag from '#lib/ui/Tag.svelte';
+	import TagList from '#lib/ui/TagList.svelte';
+	import type { TagItem } from '#lib/ui/tags.ts';
 
 	let {
 		kindLabel,

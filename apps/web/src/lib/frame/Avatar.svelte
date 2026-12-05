@@ -5,9 +5,9 @@
 	// it fails to load or to show. Without a session or a picture: the letter.
 	//
 	// API: <Avatar name size? src? alt? tint? />  (src: the picture's API path)
-	import { avatarObjectUrl } from '$lib/api/avatar';
-	import { existingApp } from '$lib/context/context';
-	import Face from '$lib/ui/Face.svelte';
+	import { avatarObjectUrl } from '#lib/api/avatar.ts';
+	import { existingApp } from '#lib/context/context.ts';
+	import Face from '#lib/ui/Face.svelte';
 	import { AVATAR_PX, avatarSrc, type AvatarSize } from './avatarImage';
 
 	let {

@@ -4,10 +4,10 @@
 // highlight still opens the editor and looks nothing up. The chapter text,
 // the controller and the sheet are real; the layout (which jsdom does not
 // compute) and the server lookup are faked.
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { LookupResult } from '$lib/api/types';
+import type { LookupResult } from '#lib/api/types.ts';
 
 const layout = vi.hoisted(() => ({ caret: null as { node: Node; offset: number } | null }));
 vi.mock('./dom', async (orig) => ({
@@ -16,8 +16,8 @@ vi.mock('./dom', async (orig) => ({
 	rangeContainsPoint: () => true,
 	rangeForSpan: () => ({ getBoundingClientRect: () => new DOMRect(40, 100, 20, 30) }) as unknown as Range
 }));
-vi.mock('$lib/api/lookup', async (orig) => ({
-	...(await orig<typeof import('$lib/api/lookup')>()),
+vi.mock('#lib/api/lookup.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/api/lookup.ts')>()),
 	lookupAt: async (_lang: string, text: string): Promise<LookupResult[]> =>
 		text.startsWith('水')
 			? [
@@ -29,8 +29,8 @@ vi.mock('$lib/api/lookup', async (orig) => ({
 				]
 			: []
 }));
-vi.mock('$lib/studycore/data', async (orig) => ({
-	...(await orig<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/studycore/data.ts')>()),
 	getStudyData: vi.fn(async () => ({ decks: [], cards: [] })),
 	hasCard: vi.fn(() => false)
 }));

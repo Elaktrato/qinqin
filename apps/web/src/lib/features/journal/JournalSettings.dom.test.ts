@@ -6,8 +6,8 @@ vi.mock('./store', () => ({
 	saveJournalSettings: vi.fn(async () => {})
 }));
 
-import type { Workspace } from '$lib/api/types';
-import { primaryActions } from '$lib/ui/testing/primary';
+import type { Workspace } from '#lib/api/types.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import JournalSettings from './JournalSettings.svelte';
 
 const workspace = { id: 1, language: 'zh', name: 'Chinese', settings: {}, updatedAt: '' } as Workspace;

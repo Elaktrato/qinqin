@@ -3,11 +3,11 @@
 	// address; Next asks the server for a preview (title, language, format, chapters), the confirm step lets the
 	// title be changed and imports. The input is sent again for the import: the server keeps nothing in between.
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { Button, Field, Tabs } from '$lib/ui';
-	import { importText, previewImport, type ImportKind, type ImportPreview } from '$lib/api/library';
-	import type { Book } from '$lib/api/types';
-	import { languageLabel } from '$lib/languages';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Field, Tabs } from '#lib/ui/index.ts';
+	import { importText, previewImport, type ImportKind, type ImportPreview } from '#lib/api/library.ts';
+	import type { Book } from '#lib/api/types.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
 	import { apiErrorMessage } from './errors';
 	import { bookHref } from './route';
 	import { IMPORT_ACCEPT, formatLabel, importProblem, languageConflict } from './textImport';

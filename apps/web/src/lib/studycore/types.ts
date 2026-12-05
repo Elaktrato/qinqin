@@ -2,18 +2,18 @@
 // typed study rows (docs/contracts/study/: decks and cards); review history and scheduling are separate (events, never
 // stored schedules).
 
-import type { ParsedStudyPlan } from '$lib/studyplan/row';
-import type { ParsedGoals } from '$lib/goals/goals';
+import type { ParsedStudyPlan } from '#lib/studyplan/row.ts';
+import type { ParsedGoals } from '#lib/goals/goals.ts';
 import type { DeckSettings } from './deckSettings';
 import type { FsrsState } from './fsrsParams';
 import type { CourseStep } from './courseCounting';
 import type { DrillAnswer } from './drills';
 import type { GrammarRun } from './grammarRuns';
-import type { StudyEvent } from '$lib/events';
+import type { StudyEvent } from '#lib/events/index.ts';
 import type { KnownBatch } from './knownMarks';
 import type { LimitPair } from './limits';
 import type { NotebookMark } from './notebook';
-import type { SeenMilestone } from '$lib/milestones/seen';
+import type { SeenMilestone } from '#lib/milestones/seen.ts';
 import type { VacationPeriod } from './vacation';
 
 /** Where an owned copy of a system deck came from (decks view, "Add to my decks"). */

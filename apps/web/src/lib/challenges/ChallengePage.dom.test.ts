@@ -1,20 +1,20 @@
-import { testContext, updateWorkspaces, type TestContext } from '$lib/testing/context';
+import { testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fx from '../../../../../docs/contracts/challenges/api.json';
 
-vi.mock('$lib/api/challenges', async (orig) => {
-	const real = await orig<typeof import('$lib/api/challenges')>();
+vi.mock('#lib/api/challenges.ts', async (orig) => {
+	const real = await orig<typeof import('#lib/api/challenges.ts')>();
 	return { ...real, loadChallenge: vi.fn(), joinChallenge: vi.fn(), leaveChallenge: vi.fn(), deleteChallenge: vi.fn(), seeChallengeNotice: vi.fn() };
 });
-vi.mock('$lib/api/courses', async (orig) => {
-	const real = await orig<typeof import('$lib/api/courses')>();
+vi.mock('#lib/api/courses.ts', async (orig) => {
+	const real = await orig<typeof import('#lib/api/courses.ts')>();
 	return { ...real, courses: vi.fn(), course: vi.fn() };
 });
 
-import * as api from '$lib/api/challenges';
-import * as coursesApi from '$lib/api/courses';
-import type { Workspace } from '$lib/api/types';
+import * as api from '#lib/api/challenges.ts';
+import * as coursesApi from '#lib/api/courses.ts';
+import type { Workspace } from '#lib/api/types.ts';
 import ChallengePage from './ChallengePage.svelte';
 import { isoDate } from './view';
 

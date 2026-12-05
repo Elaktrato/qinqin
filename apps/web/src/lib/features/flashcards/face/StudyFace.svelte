@@ -12,7 +12,7 @@
 	import ActionDock from './ActionDock.svelte';
 	import FaceHeader from './FaceHeader.svelte';
 	import SessionTop from './SessionTop.svelte';
-	import { longPress } from '$lib/ui/longPress';
+	import { longPress } from '#lib/ui/longPress.ts';
 
 	let {
 		kindLabel,

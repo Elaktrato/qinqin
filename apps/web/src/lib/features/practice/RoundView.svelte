@@ -6,9 +6,9 @@
 	// the drill as the accent tag, the question centred and a docked wide Next. A drill keeps its own answer check and
 	// Next, no grade row (a drill answer feeds no scheduler).
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { formatNumber } from '$lib/i18n/format';
-	import { Button, IconButton, ProgressLine, Tag } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import { Button, IconButton, ProgressLine, Tag } from '#lib/ui/index.ts';
 	import { PracticeRound, type RecordAnswer } from './round.svelte';
 	import type { DrillAnswerInput, DrillDef, RoundEntry } from './types';
 

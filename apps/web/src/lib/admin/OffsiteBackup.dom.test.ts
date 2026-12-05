@@ -1,19 +1,19 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 import fixture from '../../../../../docs/contracts/offsite-backup/offsite-backup.json';
-import type { OffsiteAnswer } from '$lib/api/adminOffsite';
+import type { OffsiteAnswer } from '#lib/api/adminOffsite.ts';
 
-vi.mock('$lib/api/adminOffsite', () => ({
+vi.mock('#lib/api/adminOffsite.ts', () => ({
 	getOffsite: vi.fn(),
 	putOffsite: vi.fn(),
 	newOffsiteKey: vi.fn(),
 	runOffsite: vi.fn(),
 	testOffsiteRestore: vi.fn()
 }));
-import * as api from '$lib/api/adminOffsite';
-import { primaryActions } from '$lib/ui/testing/primary';
+import * as api from '#lib/api/adminOffsite.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import OffsiteBackup from './OffsiteBackup.svelte';
 
 const answer = () => structuredClone(fixture.answer) as unknown as OffsiteAnswer;

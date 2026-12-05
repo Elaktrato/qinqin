@@ -2,11 +2,11 @@
 // The statistics widgets (heatmap, character map, summary, reviews per day)
 // belong to the Stats feature since #295 (lib/stats/manifest.ts).
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import DailyGoalWidget from './DailyGoalWidget.svelte';
 import WeeklySummaryWidget from './WeeklySummaryWidget.svelte';
-import StudyPlanHome from '$lib/studyplan/StudyPlanHome.svelte';
-import StudyPlanWidget from '$lib/studyplan/StudyPlanWidget.svelte';
+import StudyPlanHome from '#lib/studyplan/StudyPlanHome.svelte';
+import StudyPlanWidget from '#lib/studyplan/StudyPlanWidget.svelte';
 import type { WidgetDef } from './types';
 
 export const coreWidgets: WidgetDef[] = [

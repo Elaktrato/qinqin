@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ALL_SENT_MS } from '$lib/pwa/offlineState.svelte';
-import { browserTimers } from '$lib/context/deps';
-import { testContext, type TestContext } from '$lib/testing/context';
+import { ALL_SENT_MS } from '#lib/pwa/offlineState.svelte.ts';
+import { browserTimers } from '#lib/context/deps.ts';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 
 let ctx: TestContext;
 

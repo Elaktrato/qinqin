@@ -168,7 +168,8 @@ function common(svelte) {
 		mode: 'production',
 		resolve: {
 			alias: {
-				$lib: join(webRoot, 'src', 'lib'),
+				// The add-on's own files have no package.json with the `#lib` subpath import of apps/web.
+				'#lib': join(webRoot, 'src', 'lib'),
 				// The web modules the pages bundle may import SvelteKit's; the add-on has no routes (src/kit/).
 				'$app/navigation': join(extRoot, 'src', 'kit', 'navigation.ts'),
 				'$app/state': join(extRoot, 'src', 'kit', 'state.ts')
@@ -220,7 +221,7 @@ export async function build({ out = join(extRoot, 'dist'), version } = {}) {
 			emptyOutDir: false,
 			target: 'es2022',
 			modulePreload: false,
-			rollupOptions: {
+			rolldownOptions: {
 				input: { frame: join(extRoot, 'frame.html'), options: join(extRoot, 'options.html'), popup: join(extRoot, 'popup.html') },
 				treeshake,
 				output: { assetFileNames: 'assets/[hash][extname]', chunkFileNames: 'assets/[hash].js', entryFileNames: 'assets/[name]-[hash].js' }
@@ -238,7 +239,8 @@ export async function build({ out = join(extRoot, 'dist'), version } = {}) {
 				target: 'es2022',
 				cssCodeSplit: false,
 				lib: { entry: join(extRoot, 'src', `${name}.ts`), formats: ['iife'], name: 'qinqinAddon', fileName: () => `${name}.js` },
-				rollupOptions: { treeshake, output: { inlineDynamicImports: true } }
+				// An IIFE library build is one chunk (Vite 8 sets rolldown's codeSplitting: false for it).
+				rolldownOptions: { treeshake }
 			}
 		});
 	}

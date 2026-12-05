@@ -2,7 +2,7 @@
 // the 64 px square while it covers the drawn size in device pixels, else the
 // 256 px one. Pure: the caller passes the device pixel ratio.
 
-import { FACE_PX, type FaceSize } from '$lib/ui/faceSize';
+import { FACE_PX, type FaceSize } from '#lib/ui/faceSize.ts';
 
 /** The drawn sizes in CSS pixels: the library face's sizes (lib/ui/faceSize). */
 export const AVATAR_PX = FACE_PX;

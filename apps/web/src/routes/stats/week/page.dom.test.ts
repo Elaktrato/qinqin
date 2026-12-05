@@ -1,30 +1,30 @@
-import { EventLog } from '$lib/events';
+import { EventLog } from '#lib/events/index.ts';
 import type { MockInstance } from 'vitest';
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
-vi.mock('$lib/weekly/loadWeek', () => ({ loadWeek: vi.fn(), loadWeekCharacters: vi.fn() }));
-vi.mock('$lib/milestones/loadMilestones', () => ({ loadMilestones: vi.fn(), markSeen: vi.fn() }));
-vi.mock('$lib/studycore/currentContext', () => ({ onContextStale: vi.fn(() => () => {}) }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/weekly/loadWeek.ts', () => ({ loadWeek: vi.fn(), loadWeekCharacters: vi.fn() }));
+vi.mock('#lib/milestones/loadMilestones.ts', () => ({ loadMilestones: vi.fn(), markSeen: vi.fn() }));
+vi.mock('#lib/studycore/currentContext.ts', () => ({ onContextStale: vi.fn(() => () => {}) }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	onStudyChange: vi.fn(() => () => {})
 }));
 
 import { goto } from '$app/navigation';
 import { fireEvent, within } from '@testing-library/svelte';
-import { loadMilestones, markSeen, type MilestonesView } from '$lib/milestones/loadMilestones';
-import { givenTimelines } from '$lib/weekly/replay';
-import { onContextStale } from '$lib/studycore/currentContext';
-import { onStudyChange } from '$lib/studycore/data';
-import { setUrl } from '$lib/testing/appState.svelte';
-import { loadWeek, loadWeekCharacters, type WeekView } from '$lib/weekly/loadWeek';
-import type { WeekSummary } from '$lib/weekly/summary';
-import { oldestWeek } from '$lib/weekly/week';
+import { loadMilestones, markSeen, type MilestonesView } from '#lib/milestones/loadMilestones.ts';
+import { givenTimelines } from '#lib/weekly/replay.ts';
+import { onContextStale } from '#lib/studycore/currentContext.ts';
+import { onStudyChange } from '#lib/studycore/data.ts';
+import { setUrl } from '#lib/testing/appState.svelte.ts';
+import { loadWeek, loadWeekCharacters, type WeekView } from '#lib/weekly/loadWeek.ts';
+import type { WeekSummary } from '#lib/weekly/summary.ts';
+import { oldestWeek } from '#lib/weekly/week.ts';
 import Page from './+page.svelte';
 
 // The session's event log (record 0009): its methods, faked on the class.
@@ -138,9 +138,9 @@ describe('Stats week page', () => {
 		expect((prev as HTMLButtonElement).disabled).toBe(false);
 		expect((next as HTMLButtonElement).disabled).toBe(false);
 		await fireEvent.click(next);
-		expect(goto).toHaveBeenCalledWith('/stats/week', { keepFocus: true, noScroll: true });
+		expect(goto).toHaveBeenCalledWith('/stats/week', { reset: false });
 		await fireEvent.click(prev);
-		expect(goto).toHaveBeenCalledWith('/stats/week?week=2026-11-02', { keepFocus: true, noScroll: true });
+		expect(goto).toHaveBeenCalledWith('/stats/week?week=2026-11-02', { reset: false });
 	});
 
 	it('pressing Previous goes to ?week=<monday−7> and asks goto to keep the focus', async () => {
@@ -149,7 +149,7 @@ describe('Stats week page', () => {
 		const prev = screen.getByRole('button', { name: 'Previous week' }) as HTMLButtonElement;
 		prev.focus();
 		await fireEvent.click(prev);
-		expect(goto).toHaveBeenCalledWith('/stats/week?week=2026-11-09', { keepFocus: true, noScroll: true });
+		expect(goto).toHaveBeenCalledWith('/stats/week?week=2026-11-09', { reset: false });
 		expect(document.activeElement).toBe(prev);
 	});
 
@@ -162,7 +162,7 @@ describe('Stats week page', () => {
 		setUrl(`/stats/week?week=${param}`);
 		render(Page, { context: ctx.context });
 		await waitFor(() => expect(goto).toHaveBeenCalled());
-		expect(vi.mocked(goto).mock.calls[0]).toEqual([href, { replaceState: true, keepFocus: true, noScroll: true }]);
+		expect(vi.mocked(goto).mock.calls[0]).toEqual([href, { replace: true, reset: false }]);
 	});
 
 	it('disables Previous on the oldest browsable week', async () => {

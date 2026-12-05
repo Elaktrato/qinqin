@@ -1,9 +1,9 @@
 // The maintenance panel's pure rules (#340): the form's expected end in the
 // device's own time (an <input type="datetime-local"> value) to and from the
 // server's RFC 3339, the limits, and the status line.
-import { t } from '$lib/i18n';
-import { formatDateTime } from '$lib/i18n/format';
-import type { AdminMaintenance, MaintenanceChange } from '$lib/api/adminMaintenance';
+import { t } from '#lib/i18n/index.ts';
+import { formatDateTime } from '#lib/i18n/format.ts';
+import type { AdminMaintenance, MaintenanceChange } from '#lib/api/adminMaintenance.ts';
 
 export const MAX_MESSAGE = 500;
 

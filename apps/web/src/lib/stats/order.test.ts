@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Component } from 'svelte';
-import type { WidgetDef } from '$lib/widgets/types';
+import type { WidgetDef } from '#lib/widgets/types.ts';
 import { STATS_ORDER, statsOrder } from './order';
 
 const component = null as unknown as Component;

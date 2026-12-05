@@ -3,9 +3,9 @@
 	// study modal open; `onend`), the 6px progress line (lib/ui ProgressLine), the count in bold and, with `onmenu`,
 	// the card's options (the long-press menu, #359: a press cannot be discovered, so it has a button too). The link
 	// to /study works without the handler too.
-	import { t } from '$lib/i18n';
-	import IconButton from '$lib/ui/IconButton.svelte';
-	import ProgressLine from '$lib/ui/ProgressLine.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import IconButton from '#lib/ui/IconButton.svelte';
+	import ProgressLine from '#lib/ui/ProgressLine.svelte';
 
 	let {
 		progress,

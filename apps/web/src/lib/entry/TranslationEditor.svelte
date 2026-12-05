@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { glossLang } from '$lib/i18n/lang';
-	import { errorText } from '$lib/api/apiErrors';
-	import { aiMark } from '$lib/api/examples';
-	import { putSentenceTranslation, translateSentenceWithAI } from '$lib/api/entries';
-	import type { Sentence } from '$lib/api/types';
-	import { MAX_TRANSLATION_RUNES, cleanTranslation } from '$lib/features/flashcards/cards/readSentence';
-	import Button from '$lib/ui/Button.svelte';
-	import Field from '$lib/ui/Field.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { glossLang } from '#lib/i18n/lang.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { aiMark } from '#lib/api/examples.ts';
+	import { putSentenceTranslation, translateSentenceWithAI } from '#lib/api/entries.ts';
+	import type { Sentence } from '#lib/api/types.ts';
+	import { MAX_TRANSLATION_RUNES, cleanTranslation } from '#lib/features/flashcards/cards/readSentence.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import Field from '#lib/ui/Field.svelte';
 
 	// The translation of one of the learner's own sentences (#184): shown with
 	// "Translated by AI" when an AI wrote it; typed by the learner (Edit, Add a

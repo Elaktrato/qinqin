@@ -1,15 +1,15 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn() }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	getStudyData: vi.fn()
 }));
 
-import { getSchemes } from '$lib/api/schemes';
-import { getStudyData } from '$lib/studycore/data';
+import { getSchemes } from '#lib/api/schemes.ts';
+import { getStudyData } from '#lib/studycore/data.ts';
 import LevelCheckOffer from './LevelCheckOffer.svelte';
 
 const cards = (n: number) => Array.from({ length: n }, (_, i) => ({ id: `c${i}` }) as never);

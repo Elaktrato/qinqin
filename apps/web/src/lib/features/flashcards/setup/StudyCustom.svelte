@@ -5,13 +5,13 @@
 	// (PracticeView, FocusView), then Back as text. The decks or level and the card types stay the modal's.
 	//
 	// API: <StudyCustom cards reviews practice weights ctx scope kinds characters initial ready onstart onback />
-	import { t } from '$lib/i18n';
-	import { Button, RadioList } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, RadioList } from '#lib/ui/index.ts';
 	import type { FocusSource } from '../session/focusPlan';
 	import type { PracticeScope } from '../session/practicePlan';
 	import type { PracticeConfig } from '../session/practiceSession';
-	import type { StudyContext } from '$lib/studycore/studyContext';
-	import type { PracticeEvent, ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
+	import type { StudyContext } from '#lib/studycore/studyContext.ts';
+	import type { PracticeEvent, ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
 	import FocusView from './FocusView.svelte';
 	import PracticeView from './PracticeView.svelte';
 

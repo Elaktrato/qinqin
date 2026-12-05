@@ -1,7 +1,7 @@
 // The drill's items: the learner's studied Japanese words × the families switched on, and how each is asked.
 import { describe, expect, it } from 'vitest';
-import type { DrillAnswer } from '$lib/studycore/drills';
-import type { StudyHistory } from '$lib/studycore/types';
+import type { DrillAnswer } from '#lib/studycore/drills.ts';
+import type { StudyHistory } from '#lib/studycore/types.ts';
 import { conjugationItems, itemKey, parseItemKey, questionOf, studiedEntryIds } from './items';
 import type { ConjugationWord } from './words';
 

@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { readingLang, studyLang } from '$lib/i18n/lang';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { segmentWithReadings } from '$lib/api/segment';
-	import type { Entry, Sentence } from '$lib/api/types';
-	import type { KnownIndex } from '$lib/studycore/known';
-	import AiTag from '$lib/components/AiTag.svelte';
-	import SentenceSource from '$lib/entry/SentenceSource.svelte';
-	import TranslationEditor from '$lib/entry/TranslationEditor.svelte';
-	import PopupStackView from '$lib/features/reader/PopupStackView.svelte';
-	import { LookupController } from '$lib/features/reader/useLookup.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { segmentWithReadings } from '#lib/api/segment.ts';
+	import type { Entry, Sentence } from '#lib/api/types.ts';
+	import type { KnownIndex } from '#lib/studycore/known.ts';
+	import AiTag from '#lib/components/AiTag.svelte';
+	import SentenceSource from '#lib/entry/SentenceSource.svelte';
+	import TranslationEditor from '#lib/entry/TranslationEditor.svelte';
+	import PopupStackView from '#lib/features/reader/PopupStackView.svelte';
+	import { LookupController } from '#lib/features/reader/useLookup.svelte.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';

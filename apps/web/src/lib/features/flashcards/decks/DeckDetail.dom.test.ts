@@ -1,11 +1,11 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 vi.mock('$app/navigation', () => ({ goto }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn(),
 	invalidateStudyHistory: vi.fn()
 }));
@@ -18,11 +18,11 @@ vi.mock('../commands/cards', async (importOriginal) => ({
 	skipKind: vi.fn(),
 	unskipKind: vi.fn()
 }));
-vi.mock('$lib/api/entryBases', () => ({ loadEntryBases: vi.fn() }));
+vi.mock('#lib/api/entryBases.ts', () => ({ loadEntryBases: vi.fn() }));
 
-import { loadEntryBases } from '$lib/api/entryBases';
-import type { EntryBase } from '$lib/api/types';
-import { loadStudyHistory } from '$lib/studycore/data';
+import { loadEntryBases } from '#lib/api/entryBases.ts';
+import type { EntryBase } from '#lib/api/types.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
 import {
 	deleteCards,
 	dropSiblingCards,
@@ -33,8 +33,8 @@ import {
 } from '../commands/cards';
 import { SESSION_CONFIG_KEY } from '../session/session';
 import { defaultSetup } from '../setup/setup';
-import type { Deck, StudyCard } from '$lib/studycore/types';
-import { primaryActions } from '$lib/ui/testing/primary';
+import type { Deck, StudyCard } from '#lib/studycore/types.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import DeckDetail from './DeckDetail.svelte';
 
 let ctx: TestContext = testContext();

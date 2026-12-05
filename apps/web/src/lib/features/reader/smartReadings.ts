@@ -3,8 +3,8 @@
 // the shared predicate of studycore/known.ts: the learner's manual mark, or the
 // best vocab card of an entry has a memory score (cardScore) at or above
 // the reader's threshold.
-import type { SegmentMatch } from '$lib/api/types';
-import { isKnownEntry, type KnownIndex } from '$lib/studycore/known';
+import type { SegmentMatch } from '#lib/api/types.ts';
+import { isKnownEntry, type KnownIndex } from '#lib/studycore/known.ts';
 import type { ReaderDisplay } from './displaySettings';
 import { alignFurigana, fold } from './furigana';
 import type { Run } from './paragraphText';

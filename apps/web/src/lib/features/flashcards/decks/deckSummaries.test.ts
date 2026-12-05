@@ -1,11 +1,11 @@
-import { UTC_CONTEXT } from '$lib/studycore/studyContext';
+import { UTC_CONTEXT } from '#lib/studycore/studyContext.ts';
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import type { Deck, StudyCard } from '$lib/studycore/types';
-import { addDays } from '$lib/time/studyDay';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import type { Deck, StudyCard } from '#lib/studycore/types.ts';
+import { addDays } from '#lib/time/studyDay.ts';
 import { summarizeDecks } from './deckSummaries';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 const NOW = new Date('2026-03-10T12:00:00.000Z');
 const day = { dayOf: (ms: number) => new Date(ms).toISOString().slice(0, 10), today: () => '2026-03-10' };

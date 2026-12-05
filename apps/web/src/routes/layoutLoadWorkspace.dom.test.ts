@@ -3,13 +3,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 // An offline start in a workspace with its own interface language (#297): the root layout's load picks the
 // remembered workspace's mirrored setting before any request. A fake second catalogue `xx` is mocked in, and the
 // catalogue loader records what it was asked to install.
-vi.mock('$lib/i18n/negotiate', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/i18n/negotiate')>()),
+vi.mock('#lib/i18n/negotiate.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/i18n/negotiate.ts')>()),
 	SUPPORTED_LANGUAGES: ['en', 'xx']
 }));
 const { loadCatalogue } = vi.hoisted(() => ({ loadCatalogue: vi.fn(async () => undefined) }));
-vi.mock('$lib/i18n', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/i18n')>()),
+vi.mock('#lib/i18n/index.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/i18n/index.ts')>()),
 	loadCatalogue
 }));
 

@@ -2,7 +2,7 @@
 // page (edge to edge), so the colour behind them is the page's `--chrome`; what the shell needs from the page
 // is that colour (for the window behind a WebView that does not paint under the bars) and whether the icons
 // on it must be dark or light.
-import { ratio } from '$lib/theme/contrast';
+import { ratio } from '#lib/theme/contrast.ts';
 import { shellPlugin } from './shell';
 
 export interface BarStyle {

@@ -7,8 +7,8 @@
 	// API: <GradeSplit items label? />
 	//   items  { tone, label, count }[] in grade order — tone 'again' | 'hard' | 'good' | 'easy'
 	//   label  the image's name (default: the counts in words)
-	import { formatList, formatNumber } from '$lib/i18n/format';
-	import { t } from '$lib/i18n';
+	import { formatList, formatNumber } from '#lib/i18n/format.ts';
+	import { t } from '#lib/i18n/index.ts';
 
 	type Item = { tone: 'again' | 'hard' | 'good' | 'easy'; label: string; count: number };
 	let { items, label }: { items: Item[]; label?: string } = $props();

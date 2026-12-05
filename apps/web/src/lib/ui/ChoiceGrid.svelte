@@ -11,7 +11,7 @@
 	//   right     the right value (marked once answered); picked the person's pick
 	//   columns   2 (default) | 3
 	//   big       the choices are words in the studied language (20px)
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import Icon from './Icon.svelte';
 
 	type Choice = { value: string; label?: string; lang?: string; key?: { key: string; text: string } };

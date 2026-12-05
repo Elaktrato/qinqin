@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { tick } from 'svelte';
-	import { isCorrect, shuffleTokens } from '$lib/exercises/wordSalad';
-	import { insertAt, insertionIndex, isDrag, moveTo, step } from '$lib/exercises/saladOrder';
-	import Button from '$lib/ui/Button.svelte';
-	import Icon from '$lib/ui/Icon.svelte';
+	import { isCorrect, shuffleTokens } from '#lib/exercises/wordSalad.ts';
+	import { insertAt, insertionIndex, isDrag, moveTo, step } from '#lib/exercises/saladOrder.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
 	import { useOptionalCardFace } from '../face/cardFace.svelte';
-	import { useShortcutScope } from '$lib/shortcuts/store.svelte';
+	import { useShortcutScope } from '#lib/shortcuts/store.svelte.ts';
 
 	interface Props {
 		/** The order the learner must rebuild. */

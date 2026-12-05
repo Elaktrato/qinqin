@@ -2,9 +2,9 @@
 	// The answer of a look-alike question (#228): every member of the set, drawn with the strokes that make the
 	// difference highlighted, its readings (romanisation settings, #284), meaning, example word and note; the member
 	// asked and the one chosen are marked in words.
-	import { t } from '$lib/i18n';
-	import { studyLang } from '$lib/i18n/lang';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { t } from '#lib/i18n/index.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { exampleOf, meaningOf, soundsOf } from './labels';
 	import type { LookAlikeSet, SetsFile } from './sets';
 	import LookAlikeGlyph from './LookAlikeGlyph.svelte';

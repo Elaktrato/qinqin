@@ -1,7 +1,7 @@
 // How a key reads (#306): ⌥ and ⇧ on Apple devices, Alt and Shift elsewhere; the named keys in the
 // interface language; arrows as arrows with a spoken name for screen readers.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import { keyParts } from './keys';
 
 export interface KeyLabel {

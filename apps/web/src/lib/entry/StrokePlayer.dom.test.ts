@@ -1,4 +1,4 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -11,10 +11,10 @@ const writer = {
 	pauseAnimation: vi.fn(() => Promise.resolve())
 };
 vi.mock('hanzi-writer', () => ({ default: { create: vi.fn(() => writer) } }));
-vi.mock('$lib/writing/strokeData', () => ({ fetchStrokeData: vi.fn() }));
+vi.mock('#lib/writing/strokeData.ts', () => ({ fetchStrokeData: vi.fn() }));
 
 import HanziWriter from 'hanzi-writer';
-import { fetchStrokeData } from '$lib/writing/strokeData';
+import { fetchStrokeData } from '#lib/writing/strokeData.ts';
 import StrokePlayer from './StrokePlayer.svelte';
 
 let ctx: TestContext = testContext();

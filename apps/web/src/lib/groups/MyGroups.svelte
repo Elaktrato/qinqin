@@ -3,10 +3,10 @@
 	// an invite link or code. A link `/groups#join=<token>` opens the join step with the code filled in; the
 	// fragment never reaches a server and is dropped from the address once read.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { acceptGroup, checkJoin, joinGroup, leaveGroup, myGroups, type GroupView } from '$lib/api/groups';
-	import { t } from '$lib/i18n';
-	import { Button, Chip, Field, Section } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { acceptGroup, checkJoin, joinGroup, leaveGroup, myGroups, type GroupView } from '#lib/api/groups.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Chip, Field, Section } from '#lib/ui/index.ts';
 	import { adminNames, joinToken, roleLabel } from './rules';
 
 	let groups = $state<GroupView[]>([]);

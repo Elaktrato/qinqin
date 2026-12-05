@@ -1,11 +1,11 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/frequency', () => ({ getFrequencyPacks: vi.fn(), getStarterEntries: vi.fn() }));
+vi.mock('#lib/api/frequency.ts', () => ({ getFrequencyPacks: vi.fn(), getStarterEntries: vi.fn() }));
 vi.mock('./addDeckFromOverview', () => ({ addDeckFromOverview: vi.fn() }));
 
-import { getFrequencyPacks, getStarterEntries } from '$lib/api/frequency';
+import { getFrequencyPacks, getStarterEntries } from '#lib/api/frequency.ts';
 import { addDeckFromOverview } from './addDeckFromOverview';
 import { starterTarget, starterDecks } from './starterDecks';
 import StarterDecks from './StarterDecks.svelte';

@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { authErrorMessage } from '$lib/api/authErrors';
-	import { startProviderSignIn, type ProviderButton } from '$lib/api/oidc';
-	import { t } from '$lib/i18n';
-	import { isShell } from '$lib/native/shell';
-	import { Button } from '$lib/ui';
+	import { authErrorMessage } from '#lib/api/authErrors.ts';
+	import { startProviderSignIn, type ProviderButton } from '#lib/api/oidc.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { isShell } from '#lib/native/shell.ts';
+	import { Button } from '#lib/ui/index.ts';
 	import { flowStorage, goToProvider, providerButtons } from './oidcFlow';
 
 	// One button per sign-in provider (#337): sign in, or sign up where the

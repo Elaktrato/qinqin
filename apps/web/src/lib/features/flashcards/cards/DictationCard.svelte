@@ -5,21 +5,21 @@
 	// marks the typed characters against the closest written form. Without any sound the card says so and offers Skip
 	// (the listening card's rule); there is then nothing to transcribe, so no field.
 	import { onMount } from 'svelte';
-	import ReadingTable from '$lib/features/flashcards/cards/ReadingTable.svelte';
-	import PlayButton from '$lib/components/PlayButton.svelte';
-	import HandwritingInput from '$lib/components/HandwritingInput.svelte';
-	import { usesHan } from '$lib/languages';
-	import Button from '$lib/ui/Button.svelte';
-	import Field from '$lib/ui/Field.svelte';
-	import Icon from '$lib/ui/Icon.svelte';
-	import { isImeKey } from '$lib/ui/ime';
-	import { studyLang } from '$lib/i18n/lang';
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import type { Entry } from '$lib/api/types';
-	import { creditLine } from '$lib/audio/button';
-	import { joinSentences } from '$lib/stats/forecast';
-	import type { CardAudio } from '$lib/audio/cue';
+	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import HandwritingInput from '#lib/components/HandwritingInput.svelte';
+	import { usesHan } from '#lib/languages/index.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import Field from '#lib/ui/Field.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
+	import { isImeKey } from '#lib/ui/ime.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import type { Entry } from '#lib/api/types.ts';
+	import { creditLine } from '#lib/audio/button.ts';
+	import { joinSentences } from '#lib/stats/forecast.ts';
+	import type { CardAudio } from '#lib/audio/cue.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import { buildVocabFaces } from './cardView';
 	import { buildReverseFront } from './reverse';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Entry, Reading, SenseGroup, SenseView, Sentence } from '$lib/api/types';
+import type { Entry, Reading, SenseGroup, SenseView, Sentence } from '#lib/api/types.ts';
 import { buildVocabFaces, withShownWritten } from './cardView';
 
 function reading(type: string, value: string, ord = 0): Reading {

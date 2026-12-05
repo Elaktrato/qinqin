@@ -1,17 +1,17 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { readingBeside } from '$lib/entry/displayForm';
-	import { getFrequencyPacks } from '$lib/api/frequency';
-	import type { StarterEntry } from '$lib/api/frequency';
-	import { WORD_STATES } from '$lib/stats/wordStates';
-	import { wordStage } from '$lib/stages/stages';
-	import { errorText } from '$lib/api/apiErrors';
-	import { knownEntries } from '$lib/studycore/known';
-	import { PartialPushError } from '$lib/sync/push';
-	import { loadRawStudyData } from '$lib/studycore/data';
-	import { pushStudy } from '$lib/studycore/commands/write';
-	import { GENERAL_DECK_ID } from '$lib/studycore/types';
-	import { glossLang, studyLang, wordReadingLang, readingLang } from '$lib/i18n/lang';
+	import { t } from '#lib/i18n/index.ts';
+	import { readingBeside } from '#lib/entry/displayForm.ts';
+	import { getFrequencyPacks } from '#lib/api/frequency.ts';
+	import type { StarterEntry } from '#lib/api/frequency.ts';
+	import { WORD_STATES } from '#lib/stats/wordStates.ts';
+	import { wordStage } from '#lib/stages/stages.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { knownEntries } from '#lib/studycore/known.ts';
+	import { PartialPushError } from '#lib/sync/push.ts';
+	import { loadRawStudyData } from '#lib/studycore/data.ts';
+	import { pushStudy } from '#lib/studycore/commands/write.ts';
+	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+	import { glossLang, studyLang, wordReadingLang, readingLang } from '#lib/i18n/lang.ts';
 	import { flashcardsHref, type FlashcardsRoute } from '../route';
 	import { addPlanRows, planAddToDeck } from './addToDeck';
 	import { createDecksData } from './decksData.svelte';
@@ -26,10 +26,10 @@
 		duplicateGlosses,
 		type StarterDeck
 	} from './starterDecks';
-	import { Button } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
+	import { Button } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	const roman = useRomanisation();
 
 	// A starter deck (#75): the pack's top words as the server resolves them,

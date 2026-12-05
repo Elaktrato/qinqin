@@ -2,7 +2,7 @@
 // 2026-11-18). The map's grading, study set and Level focus are Stats' (#163, lib/stats/mapGrading.ts,
 // lib/stats/mapView.ts). Pure helpers.
 
-import type { CharRow } from '$lib/api/types';
+import type { CharRow } from '#lib/api/types.ts';
 import type { SchemeLevelMembers } from './charGroups';
 
 export const LEVEL_ALL = 'all';

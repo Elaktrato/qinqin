@@ -5,10 +5,10 @@
 	// one joins the entry's examples (onkept). Logic: examples.ts; routes:
 	// $lib/api/examples.ts; contract: docs/contracts/examples/.
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { Button, Select } from '$lib/ui';
-	import { studyLang, readingLang, glossLang } from '$lib/i18n/lang';
-	import { getAiStatus } from '$lib/api/ai';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Select } from '#lib/ui/index.ts';
+	import { studyLang, readingLang, glossLang } from '#lib/i18n/lang.ts';
+	import { getAiStatus } from '#lib/api/ai.ts';
 	import {
 		discardExample,
 		EXAMPLE_LEVELS,
@@ -19,12 +19,12 @@
 		type ExampleLevel,
 		type ExamplesView,
 		type ReportReason
-	} from '$lib/api/examples';
-	import type { Sentence } from '$lib/api/types';
-	import { useSession } from '$lib/context/context';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { loadProviderNames } from '$lib/features/journal/providerNames';
-	import { newUlid } from '$lib/events/ulid';
+	} from '#lib/api/examples.ts';
+	import type { Sentence } from '#lib/api/types.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { loadProviderNames } from '#lib/features/journal/providerNames.ts';
+	import { newUlid } from '#lib/events/ulid.ts';
 	import ExampleActions from './ExampleActions.svelte';
 	import { aiLabel, generatedText, generateErrorText, levelLabel, needsExamples, runGenerate } from './examples';
 
