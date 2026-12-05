@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor, within } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
@@ -14,6 +14,7 @@ import { loadStudyHistory } from '$lib/studycore/data';
 import { testContext, type TestContext } from '$lib/testing/context';
 import { history } from '$lib/testing/study';
 import { addCourseCards, markCourseKnown } from './cards';
+import { primaryActions } from '$lib/ui/testing/primary';
 import Roadmap from './Roadmap.svelte';
 import { testCourse } from './testing/course';
 
@@ -35,20 +36,25 @@ afterEach(() => {
 });
 
 describe('the course roadmap (#222)', () => {
-	it('shows the course, the next lesson one tap away and every section and unit with its state', async () => {
+	it('shows the course, the current unit as a stream with Continue as the one primary, and every section and unit with its state', async () => {
 		render(Roadmap, { props: { courseId: null }, context: ctx.context });
 		await screen.findByRole('heading', { level: 1, name: 'Test course' });
 		expect(screen.getByText('0 of 5 words met')).toBeTruthy();
 		const go = screen.getByRole('link', { name: 'Continue: Listening' });
 		expect(go.getAttribute('href')).toBe('/courses/play/zh-test/sounds/listening');
-		expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent?.trim())).toEqual(['Start', 'Level 1 1', 'Level 2 2']);
-		const current = document.querySelector('[aria-current="step"].unit') as HTMLElement;
-		expect(within(current).getByRole('heading', { level: 3 }).textContent).toBe('sounds');
-		// A locked unit offers its test; its lessons are summed up.
-		const hello = screen.getByRole('heading', { level: 3, name: 'hello' }).closest('li')!;
-		expect(within(hello).getByText('Locked')).toBeTruthy();
-		expect(within(hello).getByRole('link', { name: 'Take the unit test' }).getAttribute('href')).toBe('/courses/play/zh-test/hello/test');
-		expect(within(hello).getByText('5 lessons · 2 words')).toBeTruthy();
+		expect(primaryActions(document.body)).toEqual([go]);
+		expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent?.trim())).toEqual(['sounds', 'Start', 'Level 1 · 1', 'Level 2 · 2']);
+		// The current unit's steps on the stream, named with their state; the current one is the step.
+		const step = screen.getByRole('link', { name: 'Listening, Next' });
+		expect(step.getAttribute('aria-current')).toBe('step');
+		expect(step.getAttribute('href')).toBe('/courses/play/zh-test/sounds/listening');
+		// A locked unit: its row shows it on the stream, where its test can be taken.
+		const hello = screen.getByRole('button', { name: /^hello/ });
+		expect(hello.textContent).toContain('Locked');
+		expect(hello.textContent).toContain('5 lessons · 2 words');
+		await fireEvent.click(hello);
+		expect(await screen.findByRole('heading', { level: 2, name: 'hello' })).toBeTruthy();
+		expect(screen.getByRole('link', { name: 'Unit test, Not taken yet' }).getAttribute('href')).toBe('/courses/play/zh-test/hello/test');
 		expect(screen.getAllByRole('link', { name: 'Take the section exam' })).toHaveLength(2);
 		// A fresh learner may find their place (#224).
 		expect(screen.getByRole('link', { name: 'Already know some? Find your place' }).getAttribute('href')).toBe('/courses/play/zh-test/section/level-1/placement');
@@ -60,7 +66,7 @@ describe('the course roadmap (#222)', () => {
 		render(Roadmap, { props: { courseId: null }, context: ctx.context });
 		const guide = await screen.findByTestId('course-graduation');
 		expect(within(guide).getByRole('heading', { level: 2, name: 'What comes next' })).toBeTruthy();
-		expect(within(guide).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
+		expect(within(guide).getAllByRole('link').map((a) => [a.querySelector('.label')?.textContent?.trim(), a.getAttribute('href')])).toEqual([
 			['Your decks', '/flashcards'],
 			['Level sessions', '/study'],
 			['Grammar', '/grammar']
@@ -85,9 +91,10 @@ describe('the course roadmap (#222)', () => {
 		await screen.findByRole('heading', { level: 1, name: 'Test course' });
 		await waitFor(() => expect(markCourseKnown).toHaveBeenCalledTimes(1));
 		expect(vi.mocked(markCourseKnown).mock.calls[0][3]).toEqual(['你好', '谢谢', '学习']);
-		const hello = screen.getByRole('heading', { level: 3, name: 'hello' }).closest('li')!;
-		expect(within(hello).getByText('Skipped')).toBeTruthy();
-		within(hello).getByRole('button', { name: 'Add these as cards' }).click();
+		const hello = screen.getByRole('button', { name: /^hello/ });
+		expect(hello.textContent).toContain('Skipped');
+		await fireEvent.click(hello);
+		(await screen.findByRole('button', { name: 'Add these as cards' })).click();
 		await waitFor(() => expect(addCourseCards).toHaveBeenCalledTimes(1));
 		expect(vi.mocked(addCourseCards).mock.calls[0][3].map((w) => (w as unknown as { key: string }).key)).toEqual(['你好', '谢谢']);
 		await screen.findByText('These words already have cards.');

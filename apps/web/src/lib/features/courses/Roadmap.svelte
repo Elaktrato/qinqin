@@ -1,5 +1,7 @@
 <script lang="ts">
-	// The course roadmap (#222): the path of sections and units, the next step one tap away, the unit tests and
+	// The course roadmap (#222; the Course board, #360): the shown unit's lessons as steps on the stream (design §7) —
+	// the current unit unless the learner picks another from the sections below —, the sections and their units as
+	// rows, and Continue as the one primary at the bottom. The course roadmap (#222): the path of sections and units, the next step one tap away, the unit tests and
 	// section exams to skip ahead, placement for a learner who knows some already (#224), the words of skipped units to add as cards, and the word marks along the way. The
 	// model is roadmap.ts; loading is CourseView.
 	import { goto } from '$app/navigation';
@@ -8,7 +10,9 @@
 	import { useApp, useSession } from '$lib/context/context';
 	import { getLanguage, t } from '$lib/i18n';
 	import { pageTitle } from '$lib/routing/pageTitle';
-	import { Button, KoiField, Select, Tag } from '$lib/ui';
+	import { Button, CourseStream, KoiField, PageHead, Row, SectionHeading, Select, Skeleton, StateNote, StreamStep } from '$lib/ui';
+	import { formatNumber } from '$lib/i18n/format';
+	import { STREAM_WIDTH, streamLayout, streamSteps } from './stream';
 	import { addCourseCards, markCourseKnown, uncardedMetWords } from './cards';
 	import type { CourseWord } from '$lib/api/courses';
 	import { pickCourse } from './courseData';
@@ -37,6 +41,21 @@
 	let message = $state('');
 	let marking = false;
 
+	// The unit drawn on the stream: the one the learner picked, else the current one, else the first.
+	let picked = $state<string | null>(null);
+	const units = $derived(map?.sections.flatMap((s) => s.units.map((u) => ({ unit: u, section: s }))) ?? []);
+	const shown = $derived(units.find((x) => x.unit.id === picked) ?? units.find((x) => x.unit.current) ?? units[0] ?? null);
+	const steps = $derived(shown ? streamSteps(shown.unit) : []);
+	const layout = $derived(streamLayout(steps.length));
+	const doneCount = $derived(shown ? shown.unit.lessons.filter((l) => l.status === 'done').length : 0);
+	let streamTop = $state<HTMLElement | null>(null);
+
+	function show(unit: string): void {
+		picked = unit;
+		streamTop?.focus();
+		streamTop?.scrollIntoView?.({ block: 'start' });
+	}
+
 	const STATUS = {
 		done: 'courses.status.done',
 		current: 'courses.status.current',
@@ -44,11 +63,12 @@
 		locked: 'courses.status.locked'
 	} as const;
 
-	const LESSON_STATUS = {
+	const STEP_STATUS = {
 		done: 'courses.lessonStatus.done',
-		next: 'courses.lessonStatus.next',
-		unlocked: 'courses.lessonStatus.unlocked',
-		locked: 'courses.lessonStatus.locked'
+		current: 'courses.lessonStatus.next',
+		open: 'courses.lessonStatus.unlocked',
+		locked: 'courses.lessonStatus.locked',
+		test: 'courses.stream.toTake'
 	} as const;
 
 	onMount(() => {
@@ -114,122 +134,116 @@
 
 <div class="page-body roadmap">
 	{#if look.koi}<KoiField seed={11} count={9} height={560} still={!look.waterMotion} />{/if}
+	<PageHead title={view?.course ? titleText(view.course.title, language) : t('features.courses.title')} back="/study">
+		{#snippet actions()}
+			{#if map}<span class="met">{t('courses.roadmap.words', { met: formatNumber(map.met), total: formatNumber(map.total) })}</span>{/if}
+		{/snippet}
+	</PageHead>
 	{#if view === null}
-		<h1>{t('features.courses.title')}</h1>
-		<p>{t('courses.roadmap.noWorkspace')}</p>
+		<StateNote kind="no-workspace" text={t('courses.roadmap.noWorkspace')} />
 	{:else if view.status === 'loading'}
-		<h1>{t('features.courses.title')}</h1>
-		<p role="status">{t('common.loading')}</p>
+		<Skeleton count={4} />
 	{:else if view.status === 'error'}
-		<h1>{t('features.courses.title')}</h1>
-		<p class="error" role="alert">{t('courses.roadmap.loadFailed')}</p>
+		<StateNote kind="error" text={t('courses.roadmap.loadFailed')} />
 	{:else if view.status === 'none'}
-		<h1>{t('features.courses.title')}</h1>
-		<p>{t('courses.roadmap.none')}</p>
+		<StateNote kind="empty" title={t('courses.roadmap.noneTitle')} text={t('courses.roadmap.none')} />
 	{:else if view.status === 'missing' || !map || !view.course}
-		<h1>{t('features.courses.title')}</h1>
-		<p>{t('courses.roadmap.missing')}</p>
-		<p><a href={courseHref({ view: 'roadmap', course: null })}>{t('courses.roadmap.backToCourse')}</a></p>
+		<StateNote kind="not-found" text={t('courses.roadmap.missing')} action={{ label: t('courses.roadmap.backToCourse'), href: courseHref({ view: 'roadmap', course: null }) }} />
 	{:else}
 		{@const course = view.course}
-		<header class="head">
-			<h1>{titleText(course.title, language)}</h1>
-			<p class="count">{t('courses.roadmap.words', { met: map.met, total: map.total })}</p>
-			{#if map.next}
-				<Button variant="primary" href={map.next.href}>{t('courses.roadmap.continue', { lesson: map.next.label })}</Button>
-			{:else}
-				<p role="status">{t('courses.roadmap.finished')}</p>
-			{/if}
-			{#if map.placement}
-				<Button href={map.placement}>{t('courses.roadmap.findPlace')}</Button>
-			{/if}
-			{#if view.stale}<p class="quiet" role="status">{t('courses.roadmap.stale')}</p>{/if}
-			{#if message}<p role="status">{message}</p>{/if}
-			{#if uncarded.length > 0}
-				<p class="quiet">{t('courses.roadmap.uncarded', { count: uncarded.length })}</p>
-				<Button busy={adding === 'met'} onclick={() => void addCards('met', uncarded)}>{t('courses.roadmap.addCards')}</Button>
-			{/if}
-			{#if guide !== null}
-				<section class="graduation" aria-labelledby="graduation-title" data-testid="course-graduation">
-					<h2 id="graduation-title">{t('courses.graduation.title')}</h2>
-					<p>{t('courses.graduation.text')}</p>
-					<ul>
-						{#each guide as item (item.href)}
-							<li><a href={item.href}>{item.title}</a> <span class="quiet">{item.text}</span></li>
-						{/each}
-					</ul>
-				</section>
-			{/if}
-			{#if view.list.length > 1}
+		{#if view.stale}<p class="quiet" role="status">{t('courses.roadmap.stale')}</p>{/if}
+		{#if message}<p role="status">{message}</p>{/if}
+
+		{#if shown}
+			<section class="unit-stream" aria-labelledby="unit-{shown.unit.id}">
+				<p class="where">{shown.section.title}{#if shown.section.levelName} · {shown.section.levelName}{/if}</p>
+				<div class="unit-head">
+					<h2 id="unit-{shown.unit.id}" tabindex="-1" bind:this={streamTop}>{shown.unit.title}</h2>
+					<span class="count">{t('courses.stream.done', { done: doneCount, total: shown.unit.lessons.length })}</span>
+				</div>
+				<ol class="stream" style:height="{layout.height}px" style:width="{STREAM_WIDTH}px">
+					<li class="water" aria-hidden="true"><CourseStream points={layout.points} width={STREAM_WIDTH} height={layout.height} /></li>
+					{#each steps as item, i (item.key)}
+						<li class="step" class:big={item.state === 'current'} style:left="{layout.points[i].x}px" style:top="{layout.points[i].y}px">
+							<StreamStep label={item.label} state={item.state} stateLabel={t(STEP_STATUS[item.state])} href={item.href} icon={item.icon} />
+						</li>
+					{/each}
+				</ol>
+				{#if shown.unit.skippedWords.length > 0}
+					<Button busy={adding === shown.unit.id} onclick={() => void addUnitCards(shown.unit)}>{t('courses.roadmap.addCards')}</Button>
+				{/if}
+				{#each shown.unit.milestones as mark (mark.words)}
+					<p class="milestone" class:reached={mark.reached}>{t('courses.roadmap.milestone', { count: mark.words })}</p>
+				{/each}
+			</section>
+		{/if}
+
+		{#if map.placement}
+			<p><Button variant="plain" href={map.placement}>{t('courses.roadmap.findPlace')}</Button></p>
+		{/if}
+		{#if uncarded.length > 0}
+			<p class="quiet">
+				{t('courses.roadmap.uncarded', { count: uncarded.length })}
+				<Button variant="plain" busy={adding === 'met'} onclick={() => void addCards('met', uncarded)}>{t('courses.roadmap.addCards')}</Button>
+			</p>
+		{/if}
+
+		{#if guide !== null}
+			<section class="graduation" aria-labelledby="graduation-title" data-testid="course-graduation">
+				<SectionHeading id="graduation-title" text={t('courses.graduation.title')} />
+				<p class="quiet">{t('courses.graduation.text')}</p>
+				{#each guide as item (item.href)}
+					<Row href={item.href} label={item.title} sub={item.text} />
+				{/each}
+			</section>
+		{/if}
+
+		{#each map.sections as section (section.id)}
+			<section class="section" aria-labelledby="section-{section.id}">
+				<SectionHeading id="section-{section.id}" text={section.levelName ? `${section.title} · ${section.levelName}` : section.title}>
+					{#snippet actions()}<span class="status">{t(STATUS[section.status])}</span>{/snippet}
+				</SectionHeading>
+				<ul class="units">
+					{#each section.units as unit (unit.id)}
+						<li>
+							<Row
+								label={unit.title}
+								sub={`${t('courses.roadmap.lessonCount', { count: unit.lessons.length })} · ${t('courses.roadmap.wordCount', { count: unit.words })}`}
+								value={unit.skipped ? t('courses.status.skipped') : t(STATUS[unit.status])}
+								tone={unit.current ? 'accent' : 'muted'}
+								onclick={() => show(unit.id)}
+							/>
+						</li>
+					{/each}
+				</ul>
+				{#if section.exam}
+					<Row href={section.exam} label={t('courses.roadmap.takeExam')} />
+				{/if}
+			</section>
+		{/each}
+
+		{#if view.list.length > 1}
+			<div class="pick">
 				<Select
 					label={t('courses.roadmap.pick')}
 					value={course.id}
 					options={view.list.map((c) => ({ value: c.id, label: titleText(c.title, language) }))}
 					onchange={(e: Event) => choose((e.currentTarget as HTMLSelectElement).value)}
 				/>
-			{/if}
-		</header>
-
-		{#each map.sections as section (section.id)}
-			<section class="section {section.status}" aria-labelledby="section-{section.id}">
-				<h2 id="section-{section.id}">
-					{section.title}
-					{#if section.levelName}<span class="level">{section.levelName}</span>{/if}
-				</h2>
-				<p class="section-status"><Tag tone={section.status === 'current' ? 'accent' : 'neutral'}>{t(STATUS[section.status])}</Tag></p>
-				<ol class="path">
-					{#each section.units as unit (unit.id)}
-						<li class="unit {unit.status}" class:current={unit.current} aria-current={unit.current ? 'step' : undefined}>
-							<div class="unit-head">
-								<h3>{unit.title}</h3>
-								<Tag tone={unit.current ? 'accent' : 'neutral'}>{unit.skipped ? t('courses.status.skipped') : t(STATUS[unit.status])}</Tag>
-							</div>
-							{#if unit.status === 'current' || unit.status === 'unlocked'}
-								<ol class="lessons">
-									{#each unit.lessons as lesson (lesson.id)}
-										<li class="lesson {lesson.status}">
-											{#if lesson.href}
-												<a href={lesson.href} aria-current={lesson.status === 'next' ? 'step' : undefined}>{lesson.label}</a>
-											{:else}
-												<span>{lesson.label}</span>
-											{/if}
-											<span class="lesson-status">{t(LESSON_STATUS[lesson.status])}</span>
-										</li>
-									{/each}
-								</ol>
-							{:else}
-								<p class="quiet">{t('courses.roadmap.lessonCount', { count: unit.lessons.length })} · {t('courses.roadmap.wordCount', { count: unit.words })}</p>
-							{/if}
-							{#if unit.catchUp.length > 0}
-								<ul class="lessons">
-									{#each unit.catchUp as lesson (lesson.id)}
-										<li class="lesson next"><a href={lesson.href}>{lesson.label}</a></li>
-									{/each}
-								</ul>
-							{/if}
-							<div class="unit-actions">
-								{#if unit.test}
-									<Button href={unit.test}>{t('courses.roadmap.takeTest')}</Button>
-								{/if}
-								{#if unit.skippedWords.length > 0}
-									<Button busy={adding === unit.id} onclick={() => void addUnitCards(unit)}>{t('courses.roadmap.addCards')}</Button>
-								{/if}
-							</div>
-							{#each unit.milestones as mark (mark.words)}
-								<p class="milestone" class:reached={mark.reached}>{t('courses.roadmap.milestone', { count: mark.words })}</p>
-							{/each}
-						</li>
-					{/each}
-				</ol>
-				{#if section.exam}
-					<p class="exam"><Button href={section.exam}>{t('courses.roadmap.takeExam')}</Button></p>
-				{/if}
-			</section>
-		{/each}
+			</div>
+		{/if}
 
 		<footer class="credits">
 			<p>{course.name} · {course.license}{course.attribution ? ` · ${course.attribution}` : ''}</p>
 		</footer>
+
+		<div class="dock">
+			{#if map.next}
+				<Button variant="primary" wide href={map.next.href}>{t('courses.roadmap.continue', { lesson: map.next.label })}</Button>
+			{:else}
+				<p class="quiet" role="status">{t('courses.roadmap.finished')}</p>
+			{/if}
+		</div>
 	{/if}
 </div>
 
@@ -239,169 +253,88 @@
 		position: relative;
 		isolation: isolate;
 	}
-
-	.graduation {
-		display: grid;
-		gap: var(--space-2);
-	}
-	.graduation h2,
-	.graduation p,
-	.graduation ul {
-		margin: 0;
-	}
-	.graduation ul {
-		padding-inline-start: var(--space-4);
-		display: grid;
-		gap: var(--space-1);
-	}
-	.graduation li {
-		overflow-wrap: anywhere;
-	}
-	.head {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: var(--space-2);
-		margin-block-end: var(--space-4);
-	}
-
-	h1,
-	h2,
-	h3 {
-		margin: 0;
-		overflow-wrap: anywhere;
-	}
-
-	.count,
+	.met,
 	.quiet,
+	.where,
+	.count,
+	.status,
 	.credits,
-	.lesson-status,
-	.level {
+	.milestone {
 		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
-
-	.level {
-		margin-inline-start: var(--space-2);
-		font-size: var(--font-size-label);
-		font-weight: var(--weight-regular);
+	.met,
+	.status {
+		font-size: var(--font-size-xs);
+		font-weight: var(--weight-bold);
 	}
-
-	.section {
-		margin-block: var(--space-4);
-	}
-
-	.section-status {
-		margin-block: var(--space-1) var(--space-2);
-	}
-
-	.path {
-		list-style: none;
+	p {
 		margin: 0;
-		padding: 0;
-		border-inline-start: 1px solid var(--hair);
+		overflow-wrap: anywhere;
 	}
-
-	.unit {
-		position: relative;
-		margin: 0 0 var(--space-3);
-		padding-inline-start: var(--space-3);
-	}
-
-	.unit::before {
-		content: '';
-		position: absolute;
-		inset-inline-start: -6px;
-		top: 0.45em;
-		width: 12px;
-		height: 12px;
-		border-radius: 50%;
-		border: 1px solid var(--hair);
-		background: var(--panel);
-	}
-
-	.unit.done::before {
-		background: var(--readable-muted);
-		border-color: var(--readable-muted);
-	}
-
-	.unit.current::before {
-		background: var(--accent);
-		border-color: var(--accent);
-	}
-
-	.unit.locked h3 {
-		color: var(--readable-muted);
-	}
-
 	.unit-head {
 		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-2);
-	}
-
-	.lessons {
-		list-style: none;
-		margin: var(--space-1) 0 0;
-		padding: 0;
-	}
-
-	.lesson {
-		display: flex;
-		flex-wrap: wrap;
+		align-items: baseline;
 		justify-content: space-between;
 		gap: var(--space-2);
-		min-height: var(--hit);
-		align-items: center;
-		border-block-end: 1px solid var(--hair);
+		padding-bottom: var(--space-2);
+		border-bottom: 1px solid var(--hair);
 	}
-
-	.lesson a {
-		display: inline-flex;
-		align-items: center;
-		min-height: var(--hit);
+	.unit-head h2 {
+		margin: 0;
+		font-size: var(--font-size-l);
+		font-weight: var(--weight-heavy);
 		overflow-wrap: anywhere;
 	}
-
-	.lesson.next a {
-		font-weight: var(--weight-strong);
+	.unit-head h2:focus {
+		outline: none;
 	}
-
-	.lesson a:focus-visible {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
+	.count {
+		color: var(--reading-accent);
+		font-weight: var(--weight-bold);
 	}
-
-	.unit-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		margin-block-start: var(--space-2);
+	/* The stream: the steps sit on its path, each centred on its point (stream.ts). */
+	.stream {
+		position: relative;
+		list-style: none;
+		margin: var(--space-4) auto;
+		padding: 0;
+		max-width: 100%;
 	}
-
-	.unit-actions:empty {
-		display: none;
+	.water {
+		position: absolute;
+		inset: 0;
 	}
-
-	.milestone {
-		margin-block: var(--space-2) 0;
-		font-size: var(--font-size-label);
-		color: var(--readable-muted);
+	.step {
+		position: absolute;
+		transform: translate(-50%, -1.625rem);
 	}
-
+	.step.big {
+		transform: translate(-50%, -2.125rem);
+	}
 	.milestone.reached {
 		color: var(--text);
 		font-weight: var(--weight-medium);
 	}
-
+	.units {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.pick {
+		max-width: 20rem;
+		margin-top: var(--space-4);
+	}
 	.credits {
-		margin-block-start: var(--space-5);
-		font-size: var(--font-size-label);
+		margin-top: var(--space-5);
+		font-size: var(--font-size-xs);
 		overflow-wrap: anywhere;
 	}
-
-	.error {
-		color: var(--readable-bad);
-		font-weight: var(--weight-medium);
+	.dock {
+		position: sticky;
+		bottom: var(--bottom-bar-space, 0);
+		margin-top: var(--space-4);
+		padding-block: var(--space-3);
+		background: var(--panel);
 	}
 </style>
