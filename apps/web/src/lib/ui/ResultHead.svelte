@@ -5,7 +5,8 @@
 	// optional score line (a ProgressLine with its value in words). Centred for a done view, at the start for a result
 	// that is read like a page.
 	//
-	// API: <ResultHead title kicker? line? score? align? bind:heading? />
+	// API: <ResultHead title kicker? line? score? align? level? bind:heading? />
+	//   level    the title's heading level: 1 (default, the view's heading) | 2 (a result inside a page: CourseNext)
 	//   score    { value, max, text } — the line's value and its words ("16 of 20 right")
 	//   align    'center' (default) | 'start'
 	//   heading  bindable: the h1 (tabindex -1), so a view change can move focus to it
@@ -17,6 +18,7 @@
 		line,
 		score,
 		align = 'center',
+		level = 1,
 		heading = $bindable()
 	}: {
 		title: string;
@@ -24,13 +26,14 @@
 		line?: string;
 		score?: { value: number; max: number; text: string };
 		align?: 'center' | 'start';
-		heading?: HTMLElement;
+		level?: 1 | 2;
+		heading?: HTMLElement | null;
 	} = $props();
 </script>
 
 <header class="result-head" class:start={align === 'start'}>
 	{#if kicker}<p class="kicker">{kicker}</p>{/if}
-	<h1 class="title" tabindex="-1" bind:this={heading}>{title}</h1>
+	<svelte:element this={level === 2 ? 'h2' : 'h1'} class="title" tabindex="-1" bind:this={heading}>{title}</svelte:element>
 	{#if line}<p class="line">{line}</p>{/if}
 	{#if score}
 		<div class="score"><ProgressLine label={title} value={score.value} max={score.max} text={score.text} /></div>

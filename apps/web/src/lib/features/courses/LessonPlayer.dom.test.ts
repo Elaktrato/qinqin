@@ -102,7 +102,8 @@ describe('the lesson player (#222)', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
 		await answerAll();
 		await screen.findByRole('heading', { level: 1, name: 'Lesson done' });
-		expect(screen.getByText('4 of 4 right the first time')).toBeTruthy();
+		expect(screen.getByText(/· 4 of 4 right the first time$/)).toBeTruthy();
+		expect(screen.getByRole('region', { name: 'Words you met' })).toBeTruthy();
 		expect(recorded.map((e) => (e.payload as { kind: string }).kind)).toEqual(['lesson-started', 'lesson-finished']);
 		expect(recorded[1].payload).toMatchObject({ unit: 'hello', lesson: 'words-1', score: 4, total: 4, words: ['你好', '谢谢'] });
 		expect(addCourseCards).toHaveBeenCalledTimes(1);
@@ -120,7 +121,7 @@ describe('the lesson player (#222)', () => {
 		render(LessonPlayer, { props: { route: { view: 'test', course: 'zh-test', unit: 'hello' } }, context: ctx.context });
 		await waitFor(() => expect(document.querySelector('.question')).not.toBeNull());
 		await answerAll();
-		await screen.findByRole('heading', { level: 1, name: 'Passed' });
+		await screen.findByRole('heading', { level: 1, name: /^Passed/ });
 		await waitFor(() => expect(recorded).toHaveLength(1));
 		// Two words, two questions each, and the unit's grammar point.
 		expect(recorded[0].payload).toEqual({ kind: 'unit-test', course: 'zh-test', unit: 'hello', score: 5, total: 5, passed: true, early: true });
@@ -134,24 +135,22 @@ describe('the lesson player (#222)', () => {
 		render(LessonPlayer, { props: { route: { view: 'test', course: 'zh-test', unit: 'hello' } }, context: ctx.context });
 		await waitFor(() => expect(document.querySelector('.question')).not.toBeNull());
 		await answerAll({ right: false });
-		await screen.findByRole('heading', { level: 1, name: 'Not passed yet' });
+		await screen.findByRole('heading', { level: 1, name: /^Not passed yet/ });
 		expect(screen.getByText('0 of 5 right')).toBeTruthy();
 		expect(screen.getByText(/You need 80 % to pass/)).toBeTruthy();
 		expect(screen.getByText(/Your progress is kept/)).toBeTruthy();
 		const review = screen.getByRole('region', { name: 'What to review' });
-		const words = within(review.querySelector<HTMLElement>('.words')!);
-		expect(words.getByText('你好')).toBeTruthy();
-		expect(words.getByText('hello')).toBeTruthy();
-		expect(words.getByText('nǐ hǎo')).toBeTruthy();
+		expect(within(review).getByText('你好')).toBeTruthy();
+		expect(within(review).getByText('nǐ hǎo · hello')).toBeTruthy();
 		// The unit's practice lesson is still locked: the unit is named without a link.
-		expect(within(review).getByRole('heading', { name: 'Units to go back to' })).toBeTruthy();
-		expect(screen.getByRole('link', { name: 'The verb 是' }).getAttribute('href')).toBe('/grammar/g/shi');
+		expect(within(review).queryByRole('link', { name: /^Practise:/ })).toBeNull();
+		expect(screen.getByRole('link', { name: /^The verb 是/ }).getAttribute('href')).toBe('/grammar/g/shi');
 		await waitFor(() => expect(recorded).toHaveLength(1));
 		expect(recorded[0].payload).toMatchObject({ kind: 'unit-test', passed: false, score: 0, total: 5 });
 		await fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
 		await waitFor(() => expect(document.querySelector('.question')).not.toBeNull());
 		await answerAll();
-		await screen.findByRole('heading', { level: 1, name: 'Passed' });
+		await screen.findByRole('heading', { level: 1, name: /^Passed/ });
 		await waitFor(() => expect(recorded).toHaveLength(2));
 		expect(recorded[1].payload).toMatchObject({ kind: 'unit-test', passed: true });
 	});
@@ -164,7 +163,7 @@ describe('the lesson player (#222)', () => {
 		});
 		render(LessonPlayer, { props: { route: { view: 'test', course: 'zh-test', unit: 'study' } }, context: ctx.context });
 		await screen.findByText(/could not load/);
-		expect(screen.queryByRole('heading', { name: 'Passed' })).toBeNull();
+		expect(screen.queryByRole('heading', { name: /^Passed/ })).toBeNull();
 		expect(recorded).toEqual([]);
 		// Back online: Try again builds the test.
 		vi.mocked(loadWordInfo).mockImplementation(async (words) => new Map(words.map((w) => [w.key, { key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: GLOSS[w.key] ?? null }])));
@@ -183,7 +182,7 @@ describe('the lesson player (#222)', () => {
 	it('a test that truly has nothing to ask still passes (Ruling 9)', async () => {
 		vi.mocked(loadWordInfo).mockImplementation(async (words) => new Map(words.map((w) => [w.key, { key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: null }])));
 		render(LessonPlayer, { props: { route: { view: 'test', course: 'zh-test', unit: 'study' } }, context: ctx.context });
-		await screen.findByRole('heading', { level: 1, name: 'Passed' });
+		await screen.findByRole('heading', { level: 1, name: /^Passed/ });
 		await waitFor(() => expect(recorded).toHaveLength(1));
 		expect(recorded[0].payload).toMatchObject({ kind: 'unit-test', unit: 'study', score: 0, total: 0, passed: true });
 	});
@@ -192,11 +191,11 @@ describe('the lesson player (#222)', () => {
 		render(LessonPlayer, { props: { route: { view: 'placement', course: 'zh-test', section: 'level-1' } }, context: ctx.context });
 		await screen.findByText(/Placement asks the section exams/);
 		await answerAll();
-		await screen.findByRole('heading', { level: 1, name: 'Passed' });
+		await screen.findByRole('heading', { level: 1, name: /^Passed/ });
 		await waitFor(() => expect(recorded).toHaveLength(1));
 		expect(recorded[0].payload).toMatchObject({ kind: 'section-exam', section: 'level-1', passed: true });
 		expect(screen.getByRole('link', { name: 'Next: the Level 2 exam' }).getAttribute('href')).toBe('/courses/play/zh-test/section/level-2/placement');
-		await fireEvent.click(screen.getByRole('button', { name: 'Start here' }));
+		await fireEvent.click(screen.getByRole('button', { name: /^Start at .+ instead$/ }));
 		await waitFor(() => expect(recorded).toHaveLength(2));
 		expect(recorded[1].payload).toEqual({ kind: 'placement', course: 'zh-test', section: 'level-2' });
 		cleanup();
@@ -204,11 +203,10 @@ describe('the lesson player (#222)', () => {
 		render(LessonPlayer, { props: { route: { view: 'placement', course: 'zh-test', section: 'level-1' } }, context: ctx.context });
 		await waitFor(() => expect(document.querySelector('.question')).not.toBeNull());
 		const asked = await answerAll({ right: false });
-		await screen.findByRole('heading', { level: 1, name: 'Not passed yet' });
+		await screen.findByRole('heading', { level: 1, name: 'Start at Start' });
 		// Decided early: 3 words, at most 6 questions, and a fail is certain after two wrong answers.
 		expect(asked).toBeLessThan(6);
 		expect(screen.getByText(/stopped early/)).toBeTruthy();
-		expect(screen.getByText('Your place in the course: Start')).toBeTruthy();
 		await waitFor(() => expect(recorded).toHaveLength(2));
 		expect(recorded.map((e) => e.payload)).toEqual([
 			{ kind: 'section-exam', course: 'zh-test', section: 'level-1', score: 0, total: asked, passed: false },

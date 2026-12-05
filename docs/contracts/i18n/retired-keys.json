@@ -376,6 +376,13 @@
     "study.notebook.action.grammar",
     "study.notebook.action.lesson",
     "study.notebook.action.test",
-    "study.notebook.action.word"
+    "study.notebook.action.word",
+    "courses.placement.placed",
+    "courses.placement.startHere",
+    "courses.summary.words",
+    "courses.review.words",
+    "courses.review.grammar",
+    "courses.review.units",
+    "courses.graduation.text"
   ]
 }

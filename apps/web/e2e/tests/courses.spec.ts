@@ -98,10 +98,10 @@ test('a learner who knows some finds their place through the section exams (#224
 	await expectNoSidewaysScroll(page, 'a placement exam');
 
 	await answerTest(page, true);
-	await expect(page.getByRole('heading', { level: 1, name: 'Passed' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: /^Passed/ })).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the placement summary');
 	await expect(page.getByRole('link', { name: 'Next: the Level 2 exam' })).toBeVisible();
-	await page.getByRole('button', { name: 'Start here' }).click();
+	await page.getByRole('button', { name: /^Start at .+ instead$/ }).click();
 
 	// Back on the roadmap: level 1 is skipped (its words marked known), the learner starts in level 2.
 	await expect(page).toHaveURL(/\/courses$/);
@@ -115,7 +115,7 @@ test('a failed unit test shows what to review, keeps progress and can be taken a
 	await page.goto('/courses/play/e2e-zh-course/first/test');
 	await expect(page.locator('.question')).toBeVisible();
 	await answerTest(page, false);
-	await expect(page.getByRole('heading', { level: 1, name: 'Not passed yet' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: /^Not passed yet/ })).toBeVisible();
 	await expect(page.getByText('You need 80 % to pass. Try again whenever you are ready.')).toBeVisible();
 	await expect(page.getByText(/Your progress is kept/)).toBeVisible();
 	const review = page.getByRole('region', { name: 'What to review' });
@@ -125,7 +125,7 @@ test('a failed unit test shows what to review, keeps progress and can be taken a
 	await page.getByRole('button', { name: 'Try again' }).click();
 	await expect(page.locator('.question')).toBeVisible();
 	await answerTest(page, true);
-	await expect(page.getByRole('heading', { level: 1, name: 'Passed' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: /^Passed/ })).toBeVisible();
 	await page.getByRole('link', { name: 'Back to the course' }).click();
 	await expect(page.getByRole('button', { name: /^First words/ })).toContainText('Skipped');
 });
