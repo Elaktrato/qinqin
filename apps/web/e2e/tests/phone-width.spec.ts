@@ -26,8 +26,8 @@ test.describe.configure({ timeout: 120_000 });
 
 /** The learner's Settings tabs (lib/settings/tabs.ts; Admin is the administrator's; Data holds one's own dictionaries, #318). */
 const LEARNER_TABS = ['workspaces', 'layout', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account', 'privacy', 'data'];
-/** The Admin tab's sections (ADMIN_SECTIONS in lib/settings/tabs.ts). */
-const ADMIN_SECTIONS = ['dashboard', 'users', 'groups', 'announcements', 'reports', 'invites', 'signups', 'email', 'security', 'signin', 'backup', 'storage', 'health', 'updates', 'maintenance'];
+/** The admin area's pages (ADMIN_SECTIONS in lib/admin/sections.ts, #367; '' is the home; user needs an id). */
+const ADMIN_SECTIONS = ['', 'dashboard', 'audit', 'users', 'user-new', 'overview', 'roles', 'groups', 'signups', 'security', 'signin', 'email', 'backup', 'updates', 'health', 'defaults', 'storage', 'reports', 'announcements', 'inactivity'];
 
 /** A run of 120 characters with no break opportunity. */
 const LONG = 'x'.repeat(120);
@@ -569,7 +569,8 @@ test('Settings → Data with a long pack, and every Admin section, fit a 360 px 
 		await expect(page.getByText(`lexicon.zh-${'x'.repeat(109)}`)).toBeVisible();
 		await expectNoSidewaysScroll(page, 'Settings → Data');
 	});
-	for (const section of ADMIN_SECTIONS) await check(page, `/settings?tab=admin&section=${section}`);
+	for (const section of ADMIN_SECTIONS) await check(page, section ? `/settings?tab=admin&section=${section}` : '/settings?tab=admin');
+	await check(page, `/settings?tab=admin&section=user&id=${(await admin.get<{ id: number }>('/api/auth/me')).id}`);
 	// #316: the bulk dialog (counts, options, re-authentication) at phone width; nothing is applied.
 	await test.step('the sign-everyone-out dialog', async () => {
 		await open(page, '/settings?tab=admin&section=security');

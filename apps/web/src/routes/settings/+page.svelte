@@ -441,7 +441,6 @@
 			</div>
 			{#if admin}
 				<div class="group" hidden={activeTab !== 'admin'}>
-					<h2>{t('settings.adminPanel.title')}</h2>
 					{#if activeTab === 'admin'}<AdminSettings />{/if}
 				</div>
 			{/if}

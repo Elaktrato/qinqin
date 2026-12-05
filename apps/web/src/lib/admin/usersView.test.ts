@@ -1,7 +1,7 @@
 import { DEFAULT_POLICY, failedRules } from '#lib/account/passwordRules.ts';
 import { describe, expect, it } from 'vitest';
 import type { AdminUserDto } from '#lib/api/adminUsers.ts';
-import { lastAdminReason, actionNeedsReauth, generateTempPassword, lastSeenLabel, sampleChars, userRows } from './usersView';
+import { USER_FILTERS, accountView, actionNeedsReauth, generateTempPassword, lastAdminReason, lastSeenLabel, sampleChars, userListRows, type UserFilter } from './usersView';
 
 const u = (id: number, o: Partial<AdminUserDto> = {}): AdminUserDto => ({
 	id,
@@ -16,83 +16,59 @@ const u = (id: number, o: Partial<AdminUserDto> = {}): AdminUserDto => ({
 	...o
 });
 const now = new Date('2026-11-15T12:00:00Z');
-const ids = (row: { actions: { id: string }[] }) => row.actions.map((a) => a.id);
 
-describe('userRows', () => {
-	it('offers Reset two-step sign-in only for another user who has a second step', () => {
-		const rows = userRows(
-			[
-				u(1, { admin: true, mfa: { totp: true, email: false } }),
-				u(2, { mfa: { totp: true, email: false } }),
-				u(3, { mfa: { totp: false, email: true } }),
-				u(4, { mfa: { totp: false, email: false } }),
-				u(5)
-			],
-			1,
-			now
-		);
-		expect(ids(rows[0])).not.toContain('resetMfa'); // own row: Settings, Account
-		expect(rows[1].actions.find((a) => a.id === 'resetMfa')).toEqual({ id: 'resetMfa', label: 'Reset two-step sign-in', disabled: false });
-		expect(ids(rows[2])).toContain('resetMfa');
-		expect(ids(rows[3])).not.toContain('resetMfa');
-		expect(ids(rows[4])).not.toContain('resetMfa');
+describe('userListRows (#367, AdminUsers)', () => {
+	const users = [
+		u(1, { username: 'elak', admin: true, lastSeenAt: '2026-11-15T11:59:50Z', mfa: { totp: true, email: false } }),
+		u(2, { username: 'mei', admin: true, mfa: { totp: false, email: false, passkeys: 1 } }),
+		u(3, { username: 'ana', email: 'ana@example.org', mfa: { totp: true, email: false } }),
+		u(4, { username: 'sam', disabled: true, mfa: { totp: true, email: false } }),
+		u(5, { username: 'lena', mfa: { totp: false, email: false } }),
+		u(6, { username: 'tomas', mustChangePassword: true, mfa: { totp: true, email: false } })
+	];
+
+	it('names the role and when they were last seen, the own row marked', () => {
+		const rows = userListRows(users, 'all', '', 1, now);
+		expect(rows[0]).toMatchObject({ id: 1, username: 'elak', self: true, sub: 'Admin · Just now' });
+		expect(rows[2].sub).toBe('Member · Never');
 	});
 
-	it('gives the own row no disable and no delete', () => {
-		const rows = userRows([u(1, { admin: true }), u(2, { admin: true })], 1, now);
-		// Every row, the own one included, opens the user's groups (#313).
-		for (const r of rows) expect(ids(r)).toContain('groups');
-		expect(ids(rows[0])).not.toContain('disable');
-		expect(ids(rows[0])).not.toContain('delete');
-		expect(ids(rows[1])).toEqual(expect.arrayContaining(['disable', 'delete', 'removeAdmin']));
-		expect(rows[0].self).toBe(true);
+	it('flags what needs attention in words', () => {
+		const flag = (id: number) => userListRows(users, 'all', '', 1, now).find((r) => r.id === id)?.flag;
+		expect(flag(4)).toBe('Disabled');
+		expect(flag(5)).toBe('No two-step sign-in');
+		expect(flag(6)).toBe('Must choose a new password');
+		expect(flag(3)).toBeUndefined();
 	});
 
-	it('disables Remove admin, Disable and Delete for the last active admin, with the reason', () => {
-		const rows = userRows([u(1, { admin: true }), u(2, { admin: true, disabled: true }), u(3)], 3, now);
-		const last = rows[0];
-		for (const id of ['removeAdmin', 'disable', 'delete']) {
-			const a = last.actions.find((x) => x.id === id)!;
-			expect(a.disabled).toBe(true);
-			expect(a.reason).toBe(lastAdminReason());
-		}
-		// the disabled admin is not counted, and is no last admin
-		expect(rows[1].actions.find((x) => x.id === 'removeAdmin')!.disabled).toBe(false);
-	});
-
-	it('leaves everything enabled while two admins are active', () => {
-		const rows = userRows([u(1, { admin: true }), u(2, { admin: true })], 9, now);
-		expect(rows.flatMap((r) => r.actions).every((a) => !a.disabled)).toBe(true);
-	});
-
-	it('offers Enable for a disabled user and Make admin for a plain one', () => {
-		const rows = userRows([u(1, { admin: true }), u(2, { disabled: true })], 1, now);
-		expect(ids(rows[1])).toContain('enable');
-		expect(ids(rows[1])).toContain('makeAdmin');
-	});
-
-	it('words the status as text', () => {
-		const rows = userRows([u(1, { admin: true }), u(2, { disabled: true, mustChangePassword: true })], 1, now);
-		expect(rows[0].status).toEqual(['Active']);
-		expect(rows[1].status).toEqual(['Disabled', 'Must change password']);
-		expect(rows[0].role).toBe('Administrator');
+	it('filters and searches by user name or address', () => {
+		const ids = (f: UserFilter, q = '') => userListRows(users, f, q, 1, now).map((r) => r.id);
+		expect(ids('admins')).toEqual([1, 2]);
+		expect(ids('disabled')).toEqual([4]);
+		expect(ids('noTwoStep')).toEqual([5]);
+		expect(ids('all', 'AN')).toEqual([3]);
+		expect(ids('all', 'example.org')).toEqual([3]);
+		expect(USER_FILTERS).toEqual(['all', 'admins', 'disabled', 'noTwoStep']);
 	});
 });
 
-describe('userRows: profile pictures (#189)', () => {
-	const pic = '/api/avatars/2/0123456789abcdef0123456789abcdef';
-	it('carries each user\'s picture and offers Remove profile picture only for one who has one', () => {
-		const rows = userRows([u(1, { admin: true, avatarUrl: '/api/avatars/1/aa' }), u(2, { avatarUrl: pic }), u(3, { avatarUrl: null }), u(4)], 1, now);
-		expect(rows.map((r) => r.avatarUrl)).toEqual(['/api/avatars/1/aa', pic, null, null]);
-		expect(rows[1].actions.find((a) => a.id === 'removePicture')).toEqual({ id: 'removePicture', label: 'Remove profile picture', disabled: false });
-		expect(ids(rows[0])).toContain('removePicture'); // an administrator may remove their own here too
-		expect(ids(rows[2])).not.toContain('removePicture');
-		expect(ids(rows[3])).not.toContain('removePicture');
+describe('accountView (#367, AdminUser)', () => {
+	it('keeps the own account out of disable, delete and the two-step reset', () => {
+		const v = accountView(u(1, { admin: true, mfa: { totp: true, email: false } }), [u(1, { admin: true }), u(2, { admin: true })], 1);
+		expect(v).toMatchObject({ self: true, canDisable: false, canDelete: false, canResetMfa: false, lastAdmin: false });
 	});
 
-	it('removes a picture without asking for the password (moderation, audited)', () => {
-		expect(actionNeedsReauth('removePicture', { admin: false, self: false })).toBe(false);
-		expect(actionNeedsReauth('removePicture', { admin: true, self: false })).toBe(false);
+	it('guards the last active administrator with the reason', () => {
+		const v = accountView(u(1, { admin: true }), [u(1, { admin: true }), u(2)], 2);
+		expect(v.lastAdmin).toBe(true);
+		expect(v.lastAdminReason).toBe(lastAdminReason());
+	});
+
+	it('offers the two-step reset only to someone who has a second step, Remove picture only with a picture', () => {
+		expect(accountView(u(3), [u(3)], 1).canResetMfa).toBe(false);
+		expect(accountView(u(3, { mfa: { totp: false, email: true } }), [u(3)], 1).canResetMfa).toBe(true);
+		expect(accountView(u(3), [u(3)], 1).hasPicture).toBe(false);
+		expect(accountView(u(3, { avatarUrl: '/api/avatars/3/x' }), [u(3)], 1).hasPicture).toBe(true);
 	});
 });
 
@@ -123,7 +99,7 @@ describe('generateTempPassword', () => {
 		});
 		expect(pw).toBe('ABABABABABABABAB');
 	});
-	// The regression behind the OOM in UsersAdmin.dom.test.ts: a random source that keeps giving the same byte made
+	// The regression behind an OOM in the old accounts test (UsersAdmin, before #367): a random source that keeps giving the same byte made
 	// the old "draw again until every class is there" loop run forever, allocating each round.
 	it('always ends, with every character class, even when the random source repeats one byte', () => {
 		for (const byte of [0, 3, 30, 56, 227]) {
@@ -138,23 +114,16 @@ describe('generateTempPassword', () => {
 	});
 });
 
-describe('password-gated actions', () => {
-	it('names exactly the sensitive ones and offers revoking a pending link', () => {
+describe('password-gated actions (admin-reauth.json, contract 149)', () => {
+	it('re-authenticates every action that locks someone out, signs them out or removes their data', () => {
 		const admin = { admin: true, self: false };
 		const plain = { admin: false, self: false };
 		const own = { admin: true, self: true };
-		for (const id of ['makeAdmin', 'resetLink', 'delete'] as const) expect(actionNeedsReauth(id, plain)).toBe(true);
-		// taking another administrator out of the way re-authenticates too
-		expect(actionNeedsReauth('removeAdmin', admin)).toBe(true);
-		expect(actionNeedsReauth('disable', admin)).toBe(true);
-		expect(actionNeedsReauth('removeAdmin', own)).toBe(false);
-		expect(actionNeedsReauth('disable', plain)).toBe(false);
-		for (const id of ['enable', 'requirePasswordChange', 'revokeResetLink', 'signOutEverywhere'] as const) {
-			expect(actionNeedsReauth(id, admin)).toBe(false);
+		for (const id of ['makeAdmin', 'resetLink', 'delete', 'disable', 'requirePasswordChange', 'signOutEverywhere', 'removePicture', 'resetMfa'] as const) {
+			expect(actionNeedsReauth(id, plain)).toBe(true);
 		}
-		// the two-step reset has its own dialog with the same fields
-		expect(actionNeedsReauth('resetMfa', plain)).toBe(false);
-		const rows = userRows([u(1, { admin: true }), u(2)], 1, now);
-		expect(rows[1].actions.map((a) => a.id)).toContain('revokeResetLink');
+		expect(actionNeedsReauth('removeAdmin', admin)).toBe(true);
+		expect(actionNeedsReauth('removeAdmin', own)).toBe(false);
+		for (const id of ['enable', 'revokeResetLink'] as const) expect(actionNeedsReauth(id, admin)).toBe(false);
 	});
 });

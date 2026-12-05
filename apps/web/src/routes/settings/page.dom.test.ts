@@ -164,6 +164,6 @@ describe('settings page titles', () => {
 		ctx.app.auth.set({ token: 't', user: { id: 1, username: 'root', admin: true } as never });
 		setUrl('/settings?tab=admin&section=email');
 		render(Page, { context: ctx.context });
-		await waitFor(() => expect(document.title).toBe('Email · Admin · Settings · qinqin'));
+		await waitFor(() => expect(document.title).toBe('Email · Server admin · Settings · qinqin'));
 	});
 });

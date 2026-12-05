@@ -45,10 +45,11 @@ test('a group denies uploads and a group admin turns the theme off; the member s
 	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${kim.id}`, { role: 'groupAdmin', currentPassword: ADMIN.password });
 	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${lee.id}`, { role: 'member' });
 
-	// The server administrator: Settings → Admin → Groups → the group → Permissions.
+	// The server administrator: Server admin → Roles (the server's defaults, #367), then Groups → the group → Permissions.
 	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
-	await page.goto('/settings?tab=admin&section=groups');
+	await page.goto('/settings?tab=admin&section=roles');
 	await expect(page.getByRole('heading', { name: msg('groups.permissions.defaults.heading') })).toBeVisible();
+	await page.goto('/settings?tab=admin&section=groups');
 	await page.getByRole('button', { name: msg('admin.groups.manageNamed', { name }) }).click();
 	await expect(page.getByRole('heading', { name: msg('groups.permissions.heading') })).toBeVisible();
 	await page.getByLabel(msg('groups.permissions.key.uploadTexts.label')).selectOption('deny');

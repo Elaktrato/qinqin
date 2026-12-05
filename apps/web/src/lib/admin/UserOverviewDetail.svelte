@@ -6,7 +6,7 @@
 	import { getUserOverviewDetail, type OverviewDetail } from '#lib/api/overview.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDate, formatDateTime } from '#lib/i18n/format.ts';
-	import { adminSectionHref } from '#lib/settings/tabs.ts';
+	import { adminSectionHref } from './sections';
 	import { Button, Dialog } from '#lib/ui/index.ts';
 	import { formatSize } from './storageView';
 	import { chartBars, reviewsLine, sinceLabel, twoStepLabel } from './overviewView';

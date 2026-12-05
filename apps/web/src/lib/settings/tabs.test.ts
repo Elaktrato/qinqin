@@ -150,15 +150,9 @@ describe('the Admin tab', () => {
 		expect(parseSettingsTab('admin', false)).toBe('workspaces');
 		expect(SETTINGS_TAB_LABELS.admin).toBe('Admin');
 	});
-	it('has the sections Users, Invites, Email, Security with Users as the default', () => {
-		expect([...ADMIN_SECTIONS]).toEqual(['dashboard', 'users', 'overview', 'groups', 'announcements', 'reports', 'corrections', 'invites', 'signups', 'email', 'security', 'signin', 'inactivity', 'backup', 'storage', 'health', 'updates', 'maintenance']);
-		expect(parseAdminSection('health')).toBe('health');
-		expect(parseAdminSection('dashboard')).toBe('dashboard');
-		expect(parseAdminSection(null)).toBe('users');
-		expect(parseAdminSection('invites')).toBe('invites');
-		expect(parseAdminSection('storage')).toBe('storage');
-		expect(parseAdminSection('email')).toBe('email');
-		expect(parseAdminSection('nope')).toBe('users');
+	it('re-exports the admin sections (#367, lib/admin/sections.test.ts has the rest)', () => {
+		expect(ADMIN_SECTIONS[0]).toBe('home');
+		expect(parseAdminSection(null)).toBe('home');
 		expect(adminSectionHref('security')).toBe('/settings?tab=admin&section=security');
 	});
 });
@@ -169,14 +163,14 @@ describe('settingsTitleParts', () => {
 		expect(settingsTitleParts('ai', 'users')).toEqual(['AI', 'Settings']);
 	});
 
-	it('puts the Admin section first', () => {
-		expect(settingsTitleParts('admin', 'users')).toEqual(['Users', 'Admin', 'Settings']);
-		expect(settingsTitleParts('admin', 'backup')).toEqual(['Backup', 'Admin', 'Settings']);
+	it('puts the admin section first (#367)', () => {
+		expect(settingsTitleParts('admin', 'users')).toEqual(['Accounts', 'Server admin', 'Settings']);
+		expect(settingsTitleParts('admin', 'backup')).toEqual(['Backups', 'Server admin', 'Settings']);
 	});
 
-	it('reads a missing or unknown section as Users, like the Admin tab', () => {
-		expect(settingsTitleParts('admin', null)).toEqual(['Users', 'Admin', 'Settings']);
-		expect(settingsTitleParts('admin', 'nope')).toEqual(['Users', 'Admin', 'Settings']);
+	it('reads a missing or unknown section as the admin home', () => {
+		expect(settingsTitleParts('admin', null)).toEqual(['Server admin', 'Settings']);
+		expect(settingsTitleParts('admin', 'nope')).toEqual(['Server admin', 'Settings']);
 	});
 });
 

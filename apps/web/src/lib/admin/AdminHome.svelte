@@ -1,0 +1,104 @@
+<script lang="ts">
+	// The server admin home (#367; AdminHome board): the server's totals (people, active this week, storage, open
+	// reports; the dashboard's answer, docs/contracts/dashboard/ — counts only, never a person), then the admin area as
+	// an icon grid in three groups with the same totals as badges (lib/admin/sections.ts). The activity log is in the
+	// head; every server total behind "All totals".
+	//
+	// API: <AdminHome />
+	import { getDashboard, type DashboardAnswer } from '#lib/api/dashboard.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import { Button, IconTile, PageHead, SectionHeading, Skeleton, Stat, resource } from '#lib/ui/index.ts';
+	import { adminSectionHref, adminTiles, type AdminTotals } from './sections';
+	import { formatSize } from './storageView';
+
+	const dashboard = resource<DashboardAnswer>(() => getDashboard(30));
+
+	const totals = $derived<AdminTotals | null>(
+		dashboard.value
+			? {
+					people: dashboard.value.users.total,
+					waitingSignUps: dashboard.value.queues.waitingSignUps,
+					openReports: dashboard.value.queues.openReports,
+					healthToCheck: dashboard.value.health.warning + dashboard.value.health.problem,
+					storageBytes: dashboard.value.storage?.totalBytes ?? null
+				}
+			: null
+	);
+	const groups = $derived(adminTiles(totals));
+</script>
+
+<PageHead title={t('admin.section.home')} back="/settings" backLabel={t('settings.title')}>
+	{#snippet actions()}
+		<Button variant="plain" href={adminSectionHref('audit')}>{t('admin.home.log')}</Button>
+	{/snippet}
+</PageHead>
+
+<div class="admin-home">
+	<section class="totals" aria-label={t('admin.home.totals')}>
+		{#if dashboard.value}
+			{@const d = dashboard.value}
+			<div class="stats">
+				<Stat value={formatNumber(d.users.total)} label={t('admin.home.stat.people')} />
+				<Stat value={formatNumber(d.users.active7)} label={t('admin.home.stat.active7')} />
+				<Stat value={d.storage ? formatSize(d.storage.totalBytes) : '–'} label={t('admin.home.stat.storage')} />
+				<Stat value={formatNumber(d.queues.openReports)} label={t('admin.home.stat.reports')} />
+			</div>
+			<p class="more"><a href={adminSectionHref('dashboard')}>{t('admin.home.allTotals')}</a></p>
+		{:else if dashboard.phase === 'loading'}
+			<Skeleton shape="text" count={1} />
+		{:else}
+			<p class="muted">{t('admin.home.totalsUnavailable')}</p>
+		{/if}
+	</section>
+
+	{#each groups as group (group.id)}
+		<section class="group" aria-labelledby="admin-group-{group.id}">
+			<SectionHeading text={group.label} id="admin-group-{group.id}" />
+			<ul class="tiles">
+				{#each group.tiles as tile (tile.id)}
+					<li>
+						<IconTile label={tile.label} href={tile.href} icon={tile.icon} badge={tile.badge} badgeLabel={tile.badgeLabel} />
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/each}
+</div>
+
+<style>
+	.admin-home {
+		display: grid;
+		gap: var(--space-5);
+	}
+	.stats {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: var(--space-2);
+	}
+	.more,
+	.muted {
+		margin: var(--space-2) 0 0;
+		font-size: var(--font-size-s);
+	}
+	.muted {
+		color: var(--readable-muted);
+	}
+	.group {
+		display: grid;
+		gap: var(--space-3);
+	}
+	.tiles {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	@media (min-width: 720px) {
+		.tiles {
+			grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+		}
+	}
+</style>

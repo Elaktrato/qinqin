@@ -3,16 +3,14 @@
 	import { apiErrorBody } from '#lib/api/client.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { t, type MessageKey } from '#lib/i18n/index.ts';
-	import { formatDateTime } from '#lib/i18n/format.ts';
 	import type { EmailPolicy, Registration } from '#lib/api/adminSettings.ts';
 	import {
 		getAuthSettings,
-		listAudit,
 		patchAuthSettings,
-		type AuditEvent,
 		type AuthSettings
 	} from '#lib/api/adminSettings.ts';
-	import { EMAIL_CHOICES, REGISTRATION_CHOICES, auditLine, switchStates } from './securityView';
+	import { EMAIL_CHOICES, REGISTRATION_CHOICES, switchStates } from './securityView';
+	import { adminSectionHref } from './sections';
 	import ReauthFields from './ReauthFields.svelte';
 	import BulkActionsDialog from './BulkActionsDialog.svelte';
 	import { doneText } from './bulkView';
@@ -32,9 +30,6 @@
 	let bulkOpen = $state(false);
 	let bulkOpener = $state<HTMLElement>();
 
-	let events = $state<AuditEvent[]>([]);
-	let next = $state<number | null>(null);
-	let auditError = $state('');
 
 	const switches = $derived(settings ? switchStates(settings) : null);
 
@@ -71,31 +66,18 @@
 		required: 'admin.security.saved.email.required'
 	};
 
-	async function loadAudit(before?: number): Promise<void> {
-		try {
-			const page = await listAudit(before);
-			events = before === undefined ? page.events : [...events, ...page.events];
-			next = page.next;
-			auditError = '';
-		} catch (err) {
-			auditError = message(err, t('admin.security.error.log'));
-		}
-	}
-
 	onMount(async () => {
 		try {
 			settings = await getAuthSettings();
 		} catch (err) {
 			error = message(err, t('admin.security.error.load'));
 		}
-		await loadAudit();
 	});
 
 	async function closeBulk(result: BulkResult | null): Promise<void> {
 		bulkOpen = false;
 		if (result) {
 			status = doneText(result);
-			await loadAudit();
 		}
 		await tick();
 		bulkOpener?.focus();
@@ -271,20 +253,7 @@
 	<Button bind:element={bulkOpener} tone="danger" disabled={busy} onclick={() => (bulkOpen = true)}>{t('admin.bulk.everyone.open')}</Button>
 	{#if bulkOpen}<BulkActionsDialog scope={{ all: true }} onclose={closeBulk} />{/if}
 
-	<h3>{t('admin.security.activity')}</h3>
-	{#if auditError}<p class="error" role="alert">{auditError}</p>{/if}
-	{#if events.length > 0}
-		<ul class="audit" aria-label={t('admin.security.recentActivity')}>
-			{#each events as e (e.id)}
-				<li><time datetime={e.at}>{formatDateTime(e.at)}</time> {auditLine(e)}</li>
-			{/each}
-		</ul>
-		{#if next !== null}
-			<Button onclick={() => loadAudit(next ?? undefined)}>{t('admin.security.loadOlder')}</Button>
-		{/if}
-	{:else}
-		<p class="hint">{t('admin.security.nothingYet')}</p>
-	{/if}
+	<p><a href={adminSectionHref('audit')}>{t('admin.security.openLog')}</a></p>
 </Section>
 
 <style>
@@ -315,19 +284,6 @@
 		margin: var(--space-5) 0 var(--space-2);
 		font-size: var(--font-size-l);
 		font-weight: var(--weight-strong);
-	}
-
-	.audit {
-		list-style: none;
-		margin: 0 0 var(--space-4);
-		padding: 0;
-		display: grid;
-		gap: var(--space-1);
-	}
-
-	time {
-		color: var(--readable-muted);
-		margin-right: var(--space-2);
 	}
 
 	.hint {

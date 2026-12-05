@@ -9,7 +9,7 @@ import NoteAnswer from '#lib/notes/NoteAnswer.svelte';
 import MapStageBar from '#lib/stats/map/MapStageBar.svelte';
 import LimitField from '#lib/settings/LimitField.svelte';
 import CreateTokenDialog from '#lib/settings/CreateTokenDialog.svelte';
-import ResetMfaDialog from '#lib/admin/ResetMfaDialog.svelte';
+import QuotaForm from '#lib/admin/QuotaForm.svelte';
 import DeckStatsPanel from '#lib/features/flashcards/decks/DeckStatsPanel.svelte';
 import HighlightBar from '#lib/features/reader/HighlightBar.svelte';
 import OverallReview from '#lib/features/journal/OverallReview.svelte';
@@ -51,9 +51,9 @@ const SAMPLES: Sample[] = [
 	},
 	// admin (Task 17)
 	{
-		name: 'ResetMfaDialog',
-		component: ResetMfaDialog,
-		props: { id: 2, username: '李明', mfa: { totp: true, email: true }, onclose: () => {}, ongone: () => {} }
+		name: 'QuotaForm',
+		component: QuotaForm,
+		props: { limits: { total: 5_000_000_000 }, busy: false, onsave: () => {} }
 	},
 	// flashcards and milestones (Task 18)
 	{

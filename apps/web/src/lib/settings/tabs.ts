@@ -65,76 +65,9 @@ export function visibleSettingsTabs(admin: boolean): SettingsTab[] {
 	return SETTINGS_TABS.filter((tab) => admin || !ADMIN_ONLY.includes(tab));
 }
 
-/** The sections of the Admin tab (`?tab=admin&section=`). Email arrives with the mail settings. */
-export const ADMIN_SECTIONS = ['dashboard', 'users', 'overview', 'groups', 'announcements', 'reports', 'corrections', 'invites', 'signups', 'email', 'security', 'signin', 'inactivity', 'backup', 'storage', 'health', 'updates', 'maintenance'] as const;
-export type AdminSection = (typeof ADMIN_SECTIONS)[number];
-
-export const ADMIN_SECTION_LABELS: Readonly<Record<AdminSection, string>> = {
-	get users() {
-		return t('settings.admin.users');
-	},
-	get dashboard() {
-		return t('settings.admin.dashboard');
-	},
-	get overview() {
-		return t('settings.admin.overview');
-	},
-	get groups() {
-		return t('settings.admin.groups');
-	},
-	get announcements() {
-		return t('settings.admin.announcements');
-	},
-	get reports() {
-		return t('settings.admin.reports');
-	},
-	get invites() {
-		return t('settings.admin.invites');
-	},
-	get corrections() {
-		return t('settings.admin.corrections');
-	},
-	get signups() {
-		return t('settings.admin.signups');
-	},
-	get email() {
-		return t('settings.admin.email');
-	},
-	get security() {
-		return t('settings.admin.security');
-	},
-	get inactivity() {
-		return t('settings.admin.inactivity');
-	},
-	get signin() {
-		return t('settings.admin.signin');
-	},
-	get backup() {
-		return t('settings.admin.backup');
-	},
-	get storage() {
-		return t('settings.admin.storage');
-	},
-	get health() {
-		return t('settings.admin.health');
-	},
-	get updates() {
-		return t('settings.admin.updates');
-	},
-	get maintenance() {
-		return t('settings.admin.maintenance');
-	}
-};
-
-/** The Sign-ups tab label with the number of waiting sign-ups (#321): the in-app notice for administrators. */
-export function signupsLabel(waiting: number): string {
-	return waiting > 0 ? t('settings.admin.signupsWaiting', { waiting }) : ADMIN_SECTION_LABELS.signups;
-}
-
-/** parseAdminSection reads `?section=`; anything unknown is Users. */
-export function parseAdminSection(value: string | null): AdminSection {
-	return (ADMIN_SECTIONS as readonly string[]).includes(value ?? '') ? (value as AdminSection) : 'users';
-}
+// The admin area's sections and addresses live with the admin screens (#367).
+export { ADMIN_SECTIONS, ADMIN_SECTION_LABELS, adminSectionHref, parseAdminSection, type AdminSection } from '#lib/admin/sections.ts';
+import { adminTitleParts, parseAdminSection } from '#lib/admin/sections.ts';
 
 /**
  * settingsTitleParts is the document title of a Settings view, most
@@ -142,13 +75,8 @@ export function parseAdminSection(value: string | null): AdminSection {
  * adds the app name). `section` is the raw `?section=` value.
  */
 export function settingsTitleParts(tab: SettingsTab, section: string | null): string[] {
-	if (tab === 'admin') return [ADMIN_SECTION_LABELS[parseAdminSection(section)], SETTINGS_TAB_LABELS.admin, t('settings.title')];
+	if (tab === 'admin') return [...adminTitleParts(parseAdminSection(section)), t('settings.title')];
 	return [SETTINGS_TAB_LABELS[tab], t('settings.title')];
-}
-
-/** adminSectionHref is the URL of an Admin section. */
-export function adminSectionHref(section: AdminSection): string {
-	return `/settings?tab=admin&section=${section}`;
 }
 
 /**
