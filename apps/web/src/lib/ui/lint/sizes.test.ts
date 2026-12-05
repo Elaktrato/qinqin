@@ -21,7 +21,7 @@ import { lowerBaseline, SIZE_RULES, sizeFindings, type SizeFinding, type SizeRul
 const SIZE_TOTAL: Record<SizeRule, number> = {
 	'font-size': 175,
 	radius: 62,
-	spacing: 329
+	spacing: 328
 };
 
 const src = resolve(__dirname, '../../..');

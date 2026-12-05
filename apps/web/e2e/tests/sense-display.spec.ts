@@ -20,7 +20,7 @@ test('the card back folds the slang meaning behind a button', async ({ page, lea
 	await useWorkspace(page, learner, 'zh');
 	await addCards(learner, 'zh', [{ kind: 'vocab', written: '鸡' }]);
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: 'Start studying' }).click();
+	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 	await page.getByRole('button', { name: 'Show answer' }).click();
 

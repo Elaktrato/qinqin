@@ -215,7 +215,7 @@
 		"lib/widgets/ReadingTimeWidget.svelte": 8,
 		"lib/widgets/ReviewForecastWidget.svelte": 5,
 		"lib/widgets/ReviewsPerDayWidget.svelte": 2,
-		"lib/widgets/WidgetCard.svelte": 4,
+		"lib/widgets/WidgetCard.svelte": 3,
 		"lib/widgets/WordStatesWidget.svelte": 9,
 		"lib/workspace/DeleteWorkspaceDialog.svelte": 3,
 		"lib/workspace/WorkspaceLabel.svelte": 1,

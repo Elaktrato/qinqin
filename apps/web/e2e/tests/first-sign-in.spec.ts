@@ -57,7 +57,7 @@ test('the first sign-in settles: no long task, no request storm, a route change 
 	await collect();
 	await page.reload();
 	await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true);
-	await expect(page.getByRole('heading', { level: 1, name: /^Good (morning|afternoon|evening)$/ })).toBeVisible({ timeout: 30_000 });
+	await expect(page.getByRole('region', { name: 'Your streak' })).toBeVisible({ timeout: 30_000 });
 	const homeAt = Date.now();
 
 	// Home goes quiet: no API request for QUIET_MS (a refresh loop never does).
@@ -73,12 +73,10 @@ test('the first sign-in settles: no long task, no request storm, a route change 
 	const longest = Math.max(0, ...longTasks.map((t) => t.ms));
 	expect(longest, `the longest main-thread task (ms); all: ${JSON.stringify(longTasks)}`).toBeLessThan(MAX_TASK_MS);
 
-	// A route change, as a shared text opens the lookup (a client-side navigation).
+	// A route change (a client-side navigation): Home's 28-day strip opens Stats.
 	const routeAt = Date.now();
-	const search = page.getByTestId('home-search');
-	await search.fill('学校');
-	await search.press('Enter');
-	await expect(page).toHaveURL(/\/search\?q=/, { timeout: 5000 });
+	await page.getByRole('link', { name: /^The last 28 days/ }).click();
+	await expect(page).toHaveURL(/\/stats$/, { timeout: 5000 });
 	await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 5000 });
 	const routeMs = Date.now() - routeAt;
 
@@ -144,7 +142,7 @@ test('a long session at 4x CPU: route changes answer, nothing piles up, Home goe
 	});
 
 	await page.goto('/');
-	await expect(page.getByRole('heading', { level: 1, name: /^Good (morning|afternoon|evening)$/ })).toBeVisible({ timeout: 30_000 });
+	await expect(page.getByRole('region', { name: 'Your streak' })).toBeVisible({ timeout: 30_000 });
 	// After a garbage collection: listeners of pages that were left only count while something still holds them.
 	const listeners = async () => {
 		await cdp.send('HeapProfiler.collectGarbage');

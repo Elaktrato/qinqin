@@ -29,7 +29,13 @@ export default defineConfig({
 		video: 'retain-on-failure',
 		// A browser other than the one this Playwright version installs (a local
 		// pre-installed Chromium): QINQIN_E2E_CHROMIUM=/path/to/chrome.
-		launchOptions: process.env.QINQIN_E2E_CHROMIUM ? { executablePath: process.env.QINQIN_E2E_CHROMIUM } : {}
+		// The font flags pin how text is drawn (#402): without them Chromium takes hinting from its own default, which
+		// differs between a stock install and a pre-installed browser that sets them, and the screenshot baselines
+		// came out 2-3 % apart (narrower glyph advances on the runner).
+		launchOptions: {
+			args: ['--font-render-hinting=none', '--disable-lcd-text', '--force-color-profile=srgb'],
+			...(process.env.QINQIN_E2E_CHROMIUM ? { executablePath: process.env.QINQIN_E2E_CHROMIUM } : {})
+		}
 	},
 	projects: [
 		{ name: 'chromium' },

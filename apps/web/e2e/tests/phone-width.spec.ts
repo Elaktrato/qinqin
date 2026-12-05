@@ -16,7 +16,7 @@ import { expect, test } from '../support/fixtures';
 import { PHONE, expectNoSidewaysScroll, sidewaysOverflow } from '../support/layout';
 import { addBook, addBookChapters, addCards, putRow } from '../support/study';
 import { ulid, signInPage } from '../support/api';
-import { interfaceLang, msg, msgPattern } from '../support/messages';
+import { interfaceLang, msg, msgPattern, startButton } from '../support/messages';
 import { fakeVoice } from '../support/voice';
 import { ADMIN } from '../support/build';
 
@@ -199,7 +199,7 @@ test('Home and the roadmap with a course fit a 360 px phone: the start card, the
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
 	// A fresh Chinese workspace: the start card and the widget.
 	await check(page, '/');
-	await expect(page.getByTestId('course-start-offer')).toBeVisible();
+	await expect(page.getByTestId('start-offer')).toBeVisible();
 	await expect(page.getByTestId('course-widget')).toBeVisible();
 	// The last exam passed: the course is done, the roadmap shows what comes next and Home says so.
 	await learner.api.post('/api/events/batch', {
@@ -256,7 +256,7 @@ test('a Read the sentence card and the entry page that makes one fit a 360 px ph
 	await check(page, `/entry/${entry}`);
 	await test.step('/study/session with a Read the sentence card', async () => {
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+		await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
 		await page.getByRole('button', { name: msg('flashcards.read.showMeaning') }).click();
 		await expect(page.getByText(LONG)).toBeVisible();
 		await expectNoSidewaysScroll(page, '/study/session (Read the sentence, back)');
@@ -277,7 +277,7 @@ test('a listening card without a sound, its answer and the deck switches fit a 3
 	await check(page, '/flashcards/deck/general/settings');
 	await test.step('/study/session with a listening card', async () => {
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+		await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
 		await expect(page.getByRole('button', { name: msg('flashcards.listening.skip') })).toBeVisible();
 		await expectNoSidewaysScroll(page, '/study/session (listening, no sound)');
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
@@ -300,7 +300,7 @@ test('a dictation card, its marked answer and its settings fit a 360 px phone (#
 	);
 	await test.step('/study/session with a dictation card', async () => {
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+		await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
 		const field = page.getByRole('textbox', { name: msg('flashcards.dictation.field') });
 		await expect(field).toBeVisible();
 		await expect(page.getByRole('button', { name: msg('flashcards.dictation.slower') })).toBeVisible();
@@ -354,7 +354,7 @@ test('a suspended word fits a 360 px phone: the entry page, the decks, the card 
 	});
 	await test.step('/study/session with the card menu, Suspend and Back on a suspended card', async () => {
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+		await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
 		await page.getByRole('button', { name: msg('study.menu.open') }).click();
 		await expectNoSidewaysScroll(page, '/study/session (the card menu)');
 		await page.getByRole('button', { name: new RegExp(`^${msg('study.menu.suspend')}`) }).click();
@@ -378,7 +378,7 @@ test('a new leech fits a 360 px phone: the note in the session, the summary, the
 	await learner.api.post('/api/sync/push', { events });
 	await test.step('/study/session: the leech note, then the summary', async () => {
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+		await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
 		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.again')}[,、]`) }).click();
 		await expect(page.locator('[data-leech-note]')).toHaveText(msg('study.session.leech.tagged', { count: 8 }));
@@ -418,7 +418,7 @@ test('the practice choices and a cram session fit a 360 px phone (#303)', async 
 		{ kind: 'vocab', written: '水' }
 	]);
 	await open(page, '/study');
-	const dialog = page.getByRole('dialog', { name: msg('study.modal.title') });
+	const dialog = page.getByRole('dialog', { name: msg('study.start.title') });
 	await dialog.getByRole('button', { name: msg('study.practice.open') }).click();
 	await dialog.getByRole('radio', { name: msg('study.practice.otherDays') }).check();
 	await expect(dialog.getByLabel(msg('study.practice.daysInput'))).toBeVisible();
@@ -441,7 +441,7 @@ test('the focus choices, a focus session and the entry on Home fit a 360 px phon
 	await expect(page.getByRole('button', { name: msg('flashcards.widget.focus') })).toBeVisible();
 	await expectNoSidewaysScroll(page, '/ (focus entry)');
 	await page.getByRole('button', { name: msg('flashcards.widget.focus') }).click();
-	const dialog = page.getByRole('dialog', { name: msg('study.modal.title') });
+	const dialog = page.getByRole('dialog', { name: msg('study.start.title') });
 	await expect(dialog.locator('[data-focus-count]')).toContainText(msg('study.focus.weakCount', { count: 2 }));
 	await expectNoSidewaysScroll(page, '/ (focus choices, weakest characters)');
 	await dialog.getByRole('radio', { name: msg('study.focus.sourceLeeches') }).check();
@@ -886,7 +886,7 @@ test('the largest reading settings fit a 360 px phone: 150 % interface, 200 % st
 	expect(test.info().errors).toEqual([]);
 	await test.step('/study/session at the largest sizes', async () => {
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+		await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
 		await expect(page.getByRole('button', { name: msg('flashcards.card.showAnswer') })).toBeVisible();
 		await expectNoSidewaysScroll(page, '/study/session (largest reading settings)');
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();

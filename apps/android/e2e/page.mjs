@@ -5,8 +5,20 @@ import { adb, dismissAnr, sleep, waitFor } from './lib.mjs';
 
 const J = (s) => JSON.stringify(s);
 
-/** The visible bottom bar / drawer navigation (the desktop bar is another `nav` named Main, hidden on a phone). */
+/**
+ * The visible bottom bar (#356): the five places Study, Read, Dictionary, Progress, Community, or four and More when
+ * the person pinned more. The desktop top bar's places are another `nav` named Main, hidden on a phone.
+ */
 export const NAV = "[...document.querySelectorAll('nav[aria-label=Main]')].find((n) => n.getClientRects().length > 0)";
+
+/** The bottom bar's link named `label` (a place, or a pinned section). */
+export const barLink = (label) => find.named(label, 'nav[aria-label=Main] a');
+
+/** The logo in the top bar: it goes Home (Home is not in the bar since #356). */
+export const LOGO = "[...document.querySelectorAll('header a[href=\"/\"], [role=banner] a[href=\"/\"]')].find((x) => x.getClientRects().length > 0)";
+
+/** The workspace sheet's row for `label` (the flag in the top bar opens it on a phone, #356). */
+export const workspaceRow = (label) => find.named(label, '[role=dialog] button, dialog[open] button');
 
 export const bodyText = (cdp) => cdp.eval('document.body ? document.body.innerText : ""');
 

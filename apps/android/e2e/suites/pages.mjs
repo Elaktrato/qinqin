@@ -4,7 +4,7 @@
 // page, header text not clipped, tap targets of the bar and the top bar at least 44 px (other small targets are
 // listed in the summary, not failed). The theme is switched with the real control (Settings, Appearance).
 import { screenshot, sleep, waitFor } from '../lib.mjs';
-import { clickNamed, click, collectErrors, find, waitText, NAV } from '../page.mjs';
+import { clickNamed, click, collectErrors, find, waitText, workspaceRow, NAV } from '../page.mjs';
 import { addBook, addCards, setMode, useLearner } from './common.mjs';
 
 const SETTINGS_TABS = ['workspaces', 'layout', 'appearance', 'study', 'features', 'notifications', 'ai', 'account', 'data', 'admin'];
@@ -127,21 +127,23 @@ export async function run(ctx) {
 			return { visited: seen.length, of: routes().length };
 		});
 
-		await rec.step(`pages (${theme}): overlays (More sheet, account menu, study modal, session card)`, async () => {
+		await rec.step(`pages (${theme}): overlays (workspace sheet, account menu, study modal, session card)`, async () => {
 			const views = [];
 			await ctx.cdp.eval("location.assign('/')");
 			await waitFor('Home', () => ctx.cdp.eval(`!!${NAV}`), { timeout: 30_000 });
 			await sleep(800);
-			await click(ctx.cdp, find.named('More', 'nav[aria-label=Main] button'));
-			await waitFor('the sheet', () => ctx.cdp.eval(`!!(${find.css('dialog[open], [role=dialog]')})`), { timeout: 10_000 });
-			await inspect(theme, 'overlay-more-sheet');
+			// The bottom bar holds the five places, so no More (#356): the sheet seen here is the workspace flag's.
+			await clickNamed(ctx.cdp, 'Workspace:');
+			await waitFor('the sheet', () => ctx.cdp.eval(`!!(${find.dialog('Workspaces')}) && !!(${workspaceRow('Japanese')})`), { timeout: 10_000 });
+			await inspect(theme, 'overlay-workspace-sheet');
 			await ctx.cdp.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
 			await ctx.cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
 			await sleep(500);
 			await clickNamed(ctx.cdp, 'Account menu');
 			await waitFor('the menu', () => ctx.cdp.eval(`!!(${find.css('[role=menu]')})`), { timeout: 10_000 });
 			await inspect(theme, 'overlay-account-menu');
-			views.push('more', 'account');
+			views.push('workspaces', 'account');
+			// A direct visit to the Study place opens the study modal over it (#356).
 			await ctx.cdp.eval("location.assign('/study')");
 			await waitFor('the study dialog', () => ctx.cdp.eval(`!!(${find.dialog('Study')})`), { timeout: 30_000 });
 			await inspect(theme, 'overlay-study-modal');

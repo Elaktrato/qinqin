@@ -19,7 +19,7 @@ test('a learner signs in, lands on Home, and signs out again', async ({ page, le
 	await page.getByRole('button', { name: 'Sign in' }).click();
 	await expect(page).toHaveURL(/\/$/);
 	await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
-	await expect(page.getByRole('searchbox', { name: /search/i }).or(page.getByPlaceholder(/search entries/i))).toBeVisible();
+	await expect(page.getByRole('region', { name: 'Your streak' })).toBeVisible();
 
 	// A reload keeps the session.
 	await page.reload();

@@ -1,5 +1,30 @@
 # Review record: German interface catalogue (de, #144)
 
+## Home and the Study hub (2026-12-05, #358)
+
+The 62 new keys of Home's head (`app.home.streak.*`, `app.home.day.*`, `app.home.strip.label`, `app.home.level.*`,
+`app.home.studying.*`, `app.home.area.*`, `app.home.studyAllName`, `app.home.minutesToday`, `app.home.load*`), the
+start offer (`app.home.start.*`), the Study all sheet (`study.start.*`), "What to study" (`study.choose.*`) and the
+Study place's counts (`study.place.{due,toPractise,cards,grammar,nothingDue}`), read by two native-German teacher
+agents (R1, R2, `claude -p --effort high`, no tools) with each place described and the glossary. **Agent reviews
+only; no person has reviewed these strings.** Applied, agreed by both unless named:
+
+- Glossary terms: `area.drills` „Übungen“, `area.flashcards` „Lernkarten“; the XP level is „das Level“ (`level.*`:
+  „Level {level}“, „Dein Level“, „Fortschritt zum nächsten Level“, „Noch {xp} XP bis Level {level}“); the course
+  placement is „Einstieg finden“ (`start.check` „Erst meinen Einstieg finden“, `checkSub` „Ein paar kurze Tests
+  zeigen, wo du im Kurs einsteigst.“); unit = Einheit (`courseSub` „Einheit für Einheit, von den ersten Lauten an.“).
+- „Einheit“ is the course unit, so studied items are „Lerninhalte“ (`day.studied`, `studying.totals` „Alle
+  Lerninhalte nach Phase“, with the glossary's „Phase“ for the stages).
+- „Alles Fällige“ would name both the sheet and its „All due“ length: the sheet title and Home's spoken button are
+  „Alles lernen“ (`study.start.title`, `studyAllName`).
+- „What to study“: `study.choose.title` „Was möchtest du lernen?“, `from` „Quelle“ with the nominative „Eine Stufe“
+  (R1 must, R2 improve), `levelNote` „Du lernst die Wörter der Stufe, auch wenn sie in keinem deiner Decks sind.“
+- `study.place.grammar`: „3 Grammatik“ is wrong; a plural „# Grammatikpunkt(e)“ (the English became a plural message
+  too).
+- One reviewer, applied: `study.start.planned` „Plan für heute · {count}“, `study.start.length` „Umfang“ (R2).
+- Not applied (one reviewer, improve): `start.course` „Mit dem Kurs lernen“ (R1), `strip.label` shortened (R2),
+  `loading` „Dein Lernverlauf wird geladen“ (R2). The rest OK from both.
+
 ## Community, moderation and admin strings (2026-12-03, #376)
 
 ### Who reviewed

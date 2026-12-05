@@ -16,6 +16,7 @@
 		workspaceId,
 		label,
 		enableMode = false,
+		wide = false,
 		onadded
 	}: {
 		language: string;
@@ -23,6 +24,8 @@
 		label?: string;
 		/** Also turn Starter mode on for the workspace when the words are added. */
 		enableMode?: boolean;
+		/** The button fills the width (the start offer's one primary, #358). */
+		wide?: boolean;
 		onadded?: () => void;
 	} = $props();
 
@@ -86,7 +89,7 @@
 			{t('flashcards.starterSet.size', { count: set.wordCount })}{#if !set.humanReviewed}
 				{' '}{t('flashcards.starterSet.reviewedByAgents')}{/if}
 		</p>
-		<Button variant="primary" disabled={busy} onclick={add}>{label ?? t('flashcards.starterSet.add')}</Button>
+		<Button variant="primary" {wide} disabled={busy} onclick={add}>{label ?? t('flashcards.starterSet.add')}</Button>
 		{#if result}
 			<span role="status">{result}</span>
 			<a href={deckHref}>{t('flashcards.starter.openCopy')}</a>

@@ -61,6 +61,8 @@
 	import CourseStream from '../CourseStream.svelte';
 	import DoneCheck from '../DoneCheck.svelte';
 	import KoiField from '../KoiField.svelte';
+	import StudyAllButton from '../StudyAllButton.svelte';
+	import StageTotals from '../StageTotals.svelte';
 	import LotusMark from '../LotusMark.svelte';
 	import RippleMark from '../RippleMark.svelte';
 	import ServerRings from '../ServerRings.svelte';
@@ -351,7 +353,7 @@
 		</div>
 	</section>
 
-	<section data-gallery="StageMark StageKey MasteryRing StageBar Donut Tokens">
+	<section data-gallery="StageMark StageKey MasteryRing StageBar StageTotals Donut Tokens">
 		<SectionHeading text="Stages: marks, rings, bars and the donut" />
 		<div class="phone">
 			<StageKey label="Stages" stages={['none', 'new', 'learning', 'young', 'mature', 'mastered']} />
@@ -369,6 +371,7 @@
 			<StageBar label="HSK 1" counts={{ new: 40, learning: 60, young: 90, mature: 150, mastered: 60, none: 100 }} height={4} />
 			<StageBar label="HSK 2" counts={{ learning: 10, young: 5 }} total={300} />
 			<StageBar label="HSK 3" counts={{}} />
+			<StageTotals label="What you're studying" counts={{ new: 335, learning: 1190, young: 559, mature: 370, mastered: 20 }} />
 			<div class="row">
 				<Donut
 					label="Characters: 412 of 900 in HSK 1–3 at Mature or better"
@@ -462,6 +465,20 @@
 			<IconTile label="Journal" icon="journal" href="#journal" />
 			<IconTile label="Progress" icon="stats" href="#progress" />
 			<IconTile label="Settings" icon="settings" href="#settings" />
+		</div>
+		<div class="row">
+			<IconTile label="Course" icon="map" href="#course" size="small" />
+			<IconTile label="Drills" icon="repeat" href="#drills" size="small" />
+			<IconTile label="Cards" icon="study" href="#cards" size="small" />
+		</div>
+	</section>
+
+	<section data-gallery="StudyAllButton">
+		<SectionHeading text="Study all, with the koi in its fill" />
+		<div class="phone">
+			<StudyAllButton label="Study all" count="64" name="Study all, 64 cards" onclick={noop} />
+			<StudyAllButton label="Study all" size="hub" sub="48 cards · 6 drills · 3 grammar" onclick={noop} still logo="M540 90a450 450 0 1 0 0.1 0z" />
+			<StudyAllButton label="Study all" count="0" name="Study all, nothing due" onclick={noop} koi={false} disabled />
 		</div>
 	</section>
 
@@ -639,6 +656,7 @@
 		<div class="row ponds">
 			<div class="pond"><KoiField seed={7} count={6} height={400} /></div>
 			<div class="pond"><KoiField seed={11} count={9} height={400} still /></div>
+			<div class="pond accent"><KoiField seed={3} count={3} height={120} tone="on-accent" still /></div>
 		</div>
 	</section>
 
@@ -772,6 +790,10 @@
 		width: 24.375rem;
 		height: 25rem;
 		border: 1px dashed var(--hair);
+	}
+	.pond.accent {
+		height: 7.5rem;
+		background: var(--accent);
 	}
 	.water-small {
 		align-items: center;

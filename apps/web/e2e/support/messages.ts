@@ -58,3 +58,9 @@ export function msgPattern(key: string): RegExp {
 	const branches = [...plural[2].matchAll(/(?:zero|one|two|few|many|other)\s*\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/g)].map((m) => pattern(m[1]));
 	return new RegExp('^(?:' + branches.join('|') + ')$');
 }
+
+/** The study sheet's Start button whatever its count ("Start · 12"), in the project's language (#358). */
+export function startButton(): RegExp {
+	const prefix = msg('study.start.start', { count: 0 }).replace(/0$/, '');
+	return new RegExp(`^${prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
+}

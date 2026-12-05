@@ -7,7 +7,7 @@
 // probe of the screen edge (the back gesture zone) is recorded.
 import { adb, screenshot, sleep, waitFor } from '../lib.mjs';
 import { addCards, useLearner } from './common.mjs';
-import { bodyText, calibrate, click, clickNamed, find, resumedActivity, stroke, swipe, waitText, where, NAV } from '../page.mjs';
+import { bodyText, calibrate, click, clickNamed, find, resumedActivity, stroke, swipe, waitText, where, workspaceRow, NAV } from '../page.mjs';
 
 /** Counters on one element and on the page, read with read(). */
 const INSTRUMENT = (sel) => `(() => {
@@ -108,8 +108,9 @@ export async function run(ctx) {
 	await rec.step('tone pad: a finger swipe up and to the right sets tone 2 on both pads; Check marks it right', async () => {
 		await ctx.cdp.eval("location.assign('/')");
 		await waitFor('Home', () => ctx.cdp.eval(`!!${NAV}`), { timeout: 30_000 });
+		// The flag opens the workspace sheet on a phone (#356); its rows are buttons.
 		await clickNamed(ctx.cdp, 'Workspace:');
-		await click(ctx.cdp, find.named('Chinese', '[role=menuitemradio], [role=menuitem]'));
+		await click(ctx.cdp, workspaceRow('Chinese'));
 		await waitFor('the Chinese workspace', () => ctx.cdp.eval(`!!(${find.named('Workspace: Chinese')})`), { timeout: 15_000 });
 		await ctx.cdp.eval("location.assign('/study')");
 		await waitFor('the study dialog', () => ctx.cdp.eval(`!!(${find.dialog('Study')})`), { timeout: 40_000 });

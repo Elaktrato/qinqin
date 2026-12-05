@@ -22,6 +22,7 @@ vi.mock('$lib/activity/viewPrefs', async (importOriginal) => ({
 import { HEATMAP_DAYS } from '$lib/activity/activity';
 import { fetchActivity, type ActivityResponse } from '$lib/api/stats';
 import ActivityHeatmap from '$lib/activity/ActivityHeatmap.svelte';
+import { claimRipples } from '$lib/activity/rippleDay';
 import { loadStudyHistory, getStudyData } from '$lib/studycore/data';
 import { addDays, studyDay } from '$lib/time/studyDay';
 
@@ -173,59 +174,15 @@ describe('the ripples on the week (#357)', () => {
 		vi.mocked(fetchActivity).mockImplementation(async (from, to) => reply(from, to, CELLS));
 	});
 
-	it('studied days ripple by their level; the rings play on the first Home open of the day only', async () => {
-		const first = render(ActivityHeatmap, { props: { layout: 'week' }, context: ctx.context });
+	it("studied days ripple by their level, still: Home's 28-day strip plays the day's ripples (#358)", async () => {
+		render(ActivityHeatmap, { props: { layout: 'week' }, context: ctx.context });
 		await waitFor(() => expect(marks()).toBe(2));
 		// Mon (60 points) is a full day with three rings, Tue (3 points) a light one.
 		const [mon, tue] = [...document.querySelectorAll('.week-days .ripple-mark')];
 		expect(mon.querySelectorAll('.rip')).toHaveLength(3);
 		expect(tue.querySelectorAll('.rip').length).toBeLessThan(3);
-		expect(played()).toBe(2);
-		first.unmount();
-		render(ActivityHeatmap, { props: { layout: 'week' }, context: ctx.context });
-		await waitFor(() => expect(marks()).toBe(2));
 		expect(played()).toBe(0);
-	});
-
-	it('plays again once the learner’s day has changed (an injected clock, no timers)', async () => {
-		const first = render(ActivityHeatmap, { props: { layout: 'week' }, context: ctx.context });
-		await waitFor(() => expect(played()).toBe(2));
-		first.unmount();
-		vi.setSystemTime(new Date('2026-11-18T23:59:00Z'));
-		const second = render(ActivityHeatmap, { props: { layout: 'week' }, context: ctx.context });
-		await waitFor(() => expect(marks()).toBe(2));
-		expect(played()).toBe(0);
-		second.unmount();
-		vi.setSystemTime(new Date('2026-11-19T00:01:00Z'));
-		render(ActivityHeatmap, { props: { layout: 'week' }, context: ctx.context });
-		await waitFor(() => expect(marks()).toBe(3));
-		expect(played()).toBe(3);
-	});
-
-	it('still with "Ripples and movement" off', async () => {
-		ctx.app.theme.setPreview({ ...ctx.app.theme.appearance, waterMotion: false });
-		render(ActivityHeatmap, { props: { layout: 'week' }, context: ctx.context });
-		await waitFor(() => expect(marks()).toBe(2));
-		expect(played()).toBe(0);
-		ctx.app.theme.setPreview(null);
-	});
-
-	it('still under reduced motion', async () => {
-		vi.stubGlobal('matchMedia', (q: string) => ({ matches: q === '(prefers-reduced-motion: reduce)', media: q, addEventListener() {}, removeEventListener() {} }));
-		try {
-			render(ActivityHeatmap, { props: { layout: 'week' }, context: ctx.context });
-			await waitFor(() => expect(marks()).toBe(2));
-			expect(played()).toBe(0);
-		} finally {
-			vi.unstubAllGlobals();
-		}
-	});
-
-	it('the garden never claims the day (the week still plays on its first open)', async () => {
-		const garden = render(ActivityHeatmap, { props: { layout: 'garden' }, context: ctx.context });
-		await waitFor(() => expect(document.querySelector('.tile')).not.toBeNull());
-		garden.unmount();
-		render(ActivityHeatmap, { props: { layout: 'week' }, context: ctx.context });
-		await waitFor(() => expect(played()).toBe(2));
+		// The week never claims the day: Home's first open still plays it.
+		expect(claimRipples(localStorage, ctx.session.user, '2026-11-18')).toBe(true);
 	});
 });

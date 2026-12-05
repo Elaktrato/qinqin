@@ -9,7 +9,7 @@ import type { Api } from '../support/api';
 import { signInPage } from '../support/api';
 import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
-import { msg } from '../support/messages';
+import { msg, startButton } from '../support/messages';
 import { addCards } from '../support/study';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
@@ -57,8 +57,8 @@ test('reviews given during maintenance wait on the device and are sent once afte
 		await expect(banner(page)).toContainText(MESSAGE);
 		await expectNoSidewaysScroll(page, 'the study page with the maintenance banner');
 
-		const modal = page.getByRole('dialog', { name: msg('study.modal.title') });
-		await modal.getByRole('button', { name: msg('study.summary.start') }).click();
+		const modal = page.getByRole('dialog', { name: msg('study.start.title') });
+		await modal.getByRole('button', { name: startButton() }).click();
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
 		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.good')}\\b`) }).click();
 		await expect(page.getByText(msg('study.done.title'))).toBeVisible();

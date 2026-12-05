@@ -1,5 +1,5 @@
-// /study, the Study place (#356): Study all, the members as tiles, and the study modal on a direct or programmatic
-// open (not on a link or Back).
+// /study, the Study place (#356, #358 Study board): Study all, the members as tiles in the board's order with their
+// counts, the pond below them, and the study modal on a direct or programmatic open (not on a link or Back).
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -34,19 +34,31 @@ function mount(navigated = true) {
 }
 
 describe('/study', () => {
-	it('is the Study place: a heading, Study all and the members as tiles with the notebook', () => {
+	it('is the Study place: a hidden heading, Study all and the members as tiles in the board order, the notebook last', () => {
 		mount();
-		expect(screen.getByRole('heading', { level: 1, name: 'Study' })).toBeTruthy();
+		const h1 = screen.getByRole('heading', { level: 1, name: 'Study' });
+		expect(h1.classList.contains('visually-hidden')).toBe(true);
 		const tiles = within(screen.getByRole('list', { name: 'Ways to study' })).getAllByRole('link');
-		expect(tiles.map((a) => a.textContent?.trim())).toContain('Decks');
-		expect(tiles.map((a) => a.textContent?.trim())).toContain('Grammar');
+		expect(tiles.map((a) => a.textContent?.trim())).toEqual(['Courses', 'Decks', 'Grammar', 'Journal', 'Mistake notebook']);
 		expect(tiles.at(-1)?.getAttribute('href')).toBe('/notebook');
-		expect(tiles.map((a) => a.textContent?.trim())).not.toContain('Reader');
+	});
+
+	it('the koi pond is a band below the tiles, never behind them; the setting hides it', () => {
+		const ctx = mount();
+		const pond = document.querySelector('.pond') as HTMLElement;
+		expect(pond.getAttribute('aria-hidden')).toBe('true');
+		expect(screen.getByRole('list', { name: 'Ways to study' }).compareDocumentPosition(pond) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		expect(pond.querySelector('.koi-field')).not.toBeNull();
+		cleanup();
+		ctx.app.theme.setPreview({ ...ctx.app.theme.appearance, koi: false });
+		render(Page, { context: ctx.context });
+		expect(document.querySelector('.pond')).toBeNull();
+		expect(document.querySelector('.koi-field')).toBeNull();
 	});
 
 	it('Study all opens the study modal', async () => {
 		const ctx = mount();
-		await fireEvent.click(screen.getByRole('button', { name: 'Study all' }));
+		await fireEvent.click(screen.getByRole('button', { name: /^Study all/ }));
 		expect(ctx.session.studyModal.open).toBe(true);
 	});
 
