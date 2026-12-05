@@ -11,7 +11,7 @@
 	import { followInterfaceLanguage } from '#lib/i18n/interfaceLanguage.ts';
 	import { reloadPage } from '#lib/i18n/reloadPage.ts';
 	import { rememberedWorkspace } from '#lib/workspace/workspaces.svelte.ts';
-	import WorkspaceCreateForm from '#lib/workspace/WorkspaceCreateForm.svelte';
+	import FirstWorkspace from '#lib/starter/FirstWorkspace.svelte';
 	import AccountMenu from '#lib/frame/AccountMenu.svelte';
 	import { currentSection, frameSections, homeSection } from '#lib/frame/sections.ts';
 	import { barHiddenOn } from '#lib/frame/barItems.ts';
@@ -474,15 +474,13 @@
 			<!-- The one main landmark of every page (the skip link's target):
 			     pages bring plain containers, never their own <main>. -->
 			<main class="content" id="main-content" tabindex="-1">
-				{#if signedIn && !restricted && noWorkspaces}
-					<section class="empty-workspaces" aria-labelledby="empty-workspaces-heading">
-						<h2 id="empty-workspaces-heading">{t('app.workspaces.emptyTitle')}</h2>
-						<p>{t('app.workspaces.emptyText')}</p>
-						<WorkspaceCreateForm idPrefix="empty-new" />
-					</section>
+				<!-- No workspace yet (#368, FirstWorkspace board): Home is the way into Setup; other pages show their own
+				     no-workspace state. -->
+				{#if signedIn && !restricted && noWorkspaces && path === '/'}
+					<FirstWorkspace />
+				{:else}
+					{@render children()}
 				{/if}
-
-				{@render children()}
 			</main>
 		</div>
 
@@ -632,16 +630,6 @@
 		padding: var(--space-2) var(--space-4);
 		background: var(--primary-wash);
 		border-bottom: 1px solid var(--hair);
-	}
-
-	.empty-workspaces {
-		margin: 2rem auto 0;
-		max-width: 28rem;
-		padding: 1.25rem 1.5rem;
-	}
-
-	.empty-workspaces h2 {
-		margin-top: 0;
 	}
 
 	.phone {
