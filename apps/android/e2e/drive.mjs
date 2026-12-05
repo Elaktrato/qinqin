@@ -671,7 +671,12 @@ async function shellSuite() {
 			await waitFor(`${name} button`, () => clickButton(cdp, name), { timeout: 15_000, interval: 200 });
 		}
 		if (seen.size !== WORDS.length) throw new Error(`only ${seen.size} words were graded`);
-		const saved = await waitFor('the unsent-reviews line', async () => (await bodyText(cdp)).match(/(\d+) reviews? (?:are|is) saved on this device/)?.[0], { timeout: 15_000 });
+		const saved = await waitFor('the unsent-reviews line', async () => (await bodyText(cdp)).match(/(\d+) reviews? (?:are|is) saved on this device/)?.[0], { timeout: 15_000 }).catch(async (e) => {
+			// Say what the page shows instead: the offline note and the start of the page text.
+			const note = await cdp.eval('document.querySelector("[data-offline-note]")?.innerText ?? "(no offline note)"');
+			screenshot('06-offline-session-done-failed');
+			throw new Error(`${e.message}; offline note: ${JSON.stringify(note)}; page: ${JSON.stringify((await bodyText(cdp)).slice(0, 300))}`);
+		});
 		screenshot('06-offline-session-done');
 		const onServer = (await fetch(`${HOST}/healthz`).then(() => true, () => false));
 		if (onServer) throw new Error('server came back');
