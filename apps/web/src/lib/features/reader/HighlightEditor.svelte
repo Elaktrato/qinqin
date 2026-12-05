@@ -259,7 +259,6 @@
 		<Field
 			label={t('reader.editor.note')}
 			multiline
-			rows={3}
 			id="hl-editor-note-{id}"
 			bind:element={noteField}
 			bind:value={draft}
