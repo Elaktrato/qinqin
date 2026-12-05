@@ -10,7 +10,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
-import { Api, login } from '../support/api';
+import { Api, login, sessionState } from '../support/api';
 import { repoRoot } from '../support/build';
 import { test as base, expect, seedRandom, type Learner } from '../support/fixtures';
 import { PHONE } from '../support/layout';
@@ -87,7 +87,8 @@ const test = base.extend<{}, { baselineLearner: Learner }>({
 				if (!hit) throw new Error(`no ${language} entry ${written} in the fixture packs`);
 				return hit.id;
 			};
-			await use({ username, password, api, workspaces, entryId });
+			const browserState = await sessionState(server.url, username, password);
+			await use({ username, password, api, workspaces, entryId, browserState });
 		},
 		{ scope: 'worker' }
 	],
