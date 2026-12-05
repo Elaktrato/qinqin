@@ -63,7 +63,7 @@ Check the container log first (Portainer: Containers, `qinqin`, Logs; or `docker
 | Symptom | Cause and fix |
 |---|---|
 | Locked out of an account | A recovery code, an administrator's reset link or **Reset two-step sign-in**, or `qinqin recover` ([Accounts and sign-in](Accounts-and-sign-in)) |
-| Nobody can register | The default registration mode is `closed`: create accounts or invite links in Settings → Admin |
+| Nobody can register | The default registration mode is `closed`: create accounts or invite links in Server admin → Sign-up |
 | AI says "Turned off by the server" or is unavailable | The provider is not in `QINQIN_AI_PROVIDERS`, no key is stored, or the secret is missing; Settings → AI shows the reason |
 | "Read offline" is unavailable | The image was built without Tesseract (`WITH_OCR=0`), or the workspace language has no offline model ([AI providers and offline OCR](Admin-AI-and-OCR#offline-photo-reading-ocr)) |
 | "Vertical Japanese" is unavailable | The server's Tesseract has no `jpn_vert` model (a self-build or a host install without it; [AI providers and offline OCR](Admin-AI-and-OCR#offline-photo-reading-ocr)) |

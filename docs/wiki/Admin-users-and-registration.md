@@ -1,6 +1,6 @@
 # Users, registration and invites
 
-All of this lives in **Settings → Admin** (`/settings?tab=admin`), which only administrators see. Its sections are Users, Overview, Groups, Invites, Sign-ups, Email, Security, Sign-in, Backup, Storage and Updates (`/settings?tab=admin&section=users` and so on).
+All of this lives in **Settings → Server admin** (`/settings?tab=admin`), which only administrators see. Its sections are Users, Overview, Groups, Invites, Sign-ups, Email, Security, Sign-in, Backup, Storage and Updates (`/settings?tab=admin&section=users` and so on).
 
 ## The first administrator
 
@@ -19,7 +19,7 @@ The **email policy** decides whether addresses are collected: `off` (the default
 
 Opening registration (closed → invite → with approval → open, any step up) or lowering the email policy asks for your own password again (see "Re-authentication" below); tightening does not.
 
-Account rules the server enforces: usernames are 3 to 32 letters, digits, dots, underscores or hyphens, unique regardless of case and width (`Bob`, `bob` and a fullwidth `Ｂob` are one name; a name mixing Latin with Cyrillic or Greek letters is refused). New passwords follow the password policy: at least 12 characters (an administrator may ask for more) with a number, an uppercase and a lowercase letter and a special character, not the username and, when a list is installed, not a common password (at most 256 characters). Settings → Admin → Security → Passwords raises the minimum length (12 to 128) and sets an optional maximum age (off by default; a sign-in after it asks for a new password). The policy applies to new passwords; existing ones are checked only when you require new passwords or the maximum age passes. Email domains are stored in their ASCII (punycode) form, so `bücher.de` and `xn--bcher-kva.de` are one address; a part before the `@` with non-ASCII letters is refused.
+Account rules the server enforces: usernames are 3 to 32 letters, digits, dots, underscores or hyphens, unique regardless of case and width (`Bob`, `bob` and a fullwidth `Ｂob` are one name; a name mixing Latin with Cyrillic or Greek letters is refused). New passwords follow the password policy: at least 12 characters (an administrator may ask for more) with a number, an uppercase and a lowercase letter and a special character, not the username and, when a list is installed, not a common password (at most 256 characters). Settings → Server admin → Security → Passwords raises the minimum length (12 to 128) and sets an optional maximum age (off by default; a sign-in after it asks for a new password). The policy applies to new passwords; existing ones are checked only when you require new passwords or the maximum age passes. Email domains are stored in their ASCII (punycode) form, so `bücher.de` and `xn--bcher-kva.de` are one address; a part before the `@` with non-ASCII letters is refused.
 
 ## Invites (Admin → Invites)
 
@@ -39,7 +39,7 @@ With registration set to **With approval** (#321), a person who fills in the reg
 
 ## The user overview (Admin → Overview)
 
-Settings → Admin → **Overview** (`/settings?tab=admin&section=overview`, #315) helps you see who is studying and who
+Server admin → **Who needs help** (`/settings?tab=admin&section=overview`, #315) helps you see who is studying and who
 might need help. **Only numbers are shown**, never anyone's decks, cards, journal, notes, books, searches or study
 history. Per person:
 

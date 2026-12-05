@@ -1,6 +1,6 @@
 # Updates and the release check
 
-Settings → Admin → **Updates** shows which qinqin you run and whether a newer release exists, and can apply it through a deployment provider you set up ([Applying an update](#applying-an-update)). Without one you update the container yourself ([Upgrading](Admin-upgrading)); the page shows the exact steps.
+Server admin → **Updates** shows which qinqin you run and whether a newer release exists, and can apply it through a deployment provider you set up ([Applying an update](#applying-an-update)). Without one you update the container yourself ([Upgrading](Admin-upgrading)); the page shows the exact steps.
 
 ## What the page shows
 
@@ -45,7 +45,7 @@ A running container cannot replace its own image: something outside it pulls the
 ### What happens when you press Update
 
 1. The release check must be on and know a newer release; you confirm that you read the release notes and that the server restarts. **If the notes ask for new environment variables or volumes, change the stack first**: the button only replaces the image.
-2. A **server backup from the last hour** (Settings → Admin → Backup) is required, or you tick **Update without a recent backup** (recorded). Database migrations are one-way: that backup and the previous image are the only way back. Backups made with `qinqin backup` on the command line are not seen by this check.
+2. A **server backup from the last hour** (Server admin → Backups) is required, or you tick **Update without a recent backup** (recorded). Database migrations are one-way: that backup and the previous image are the only way back. Backups made with `qinqin backup` on the command line are not seen by this check.
 3. Your password, and a code if you use an authenticator.
 4. The attempt is logged and qinqin calls the provider. One update at a time; at most three requests an hour.
 5. The page waits up to 10 minutes (a first start can seed packs) and reloads when the new version answers. Sessions survive the restart; reviews made meanwhile wait on the device and are sent afterwards.

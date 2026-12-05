@@ -3,7 +3,7 @@
 What is wrong with your server, and how to fix it. Useful before and after an update, and whenever something behaves
 oddly. The same checks run in two places:
 
-- **Settings → Admin → Health** runs the *quick* checks: a summary, then per area what needs attention with its fix
+- **Server admin → Health check** runs the *quick* checks: a summary, then per area what needs attention with its fix
   (a command to run on the server, a link to the right Admin section, or a **Repair** button), and the passed checks
   folded away.
 - **`qinqin doctor`** on the server runs the *full* checks: SQLite's complete `integrity_check`, every audio clip,
