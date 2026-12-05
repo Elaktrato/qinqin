@@ -14,10 +14,12 @@ import { vacationRuns } from '#lib/studycore/vacation.ts';
 import { addDays } from '../time/studyDay';
 import { NO_AMOUNTS, activityAmounts, amountsOf, flashcardAmounts } from './amounts';
 import { activityType, goalOn, goalsOn, metricsBetween, otherSlots, slotRow, type GoalsRow } from './goals';
-import { goalDay, goalStreak, type GoalDay, type GoalStreak, type UnitOf } from './progress';
+import { goalDay, goalDays, goalStreak, type GoalDay, type GoalStreak, type UnitOf } from './progress';
 
 /** Days before today the goal streak looks back (the activity route's 366-day cap). */
 export const STREAK_WINDOW_DAYS = 365;
+/** The days Progress → Goals draws as rings (#363): today and the six before it. */
+export const WEEK_DAYS = 7;
 
 export interface GoalView {
 	row: GoalsRow | null;
@@ -25,6 +27,8 @@ export interface GoalView {
 	newer: boolean;
 	today: GoalDay;
 	streak: GoalStreak | null;
+	/** The main goal on each of the last seven learner days, oldest first, today last (#363). */
+	week: GoalDay[];
 	sources: ActivitySource[];
 	/** The workspace's effective daily new-card limit (deck overrides not considered); null = unlimited. */
 	limitsNew: number | null;
@@ -50,12 +54,14 @@ async function load(session: Session, workspaceId: number, now: number, force: b
 	const parsed = data.goals ?? null;
 	const limitsNew = effectiveLimits(data.limits?.workspace ?? null, null).new;
 	const vacation = vacationRuns(data.vacations ?? [], workspaceId, today);
+	const weekStart = addDays(today, -(WEEK_DAYS - 1));
 	if (parsed === null || parsed === 'newer') {
 		return {
 			row: null,
 			newer: parsed === 'newer',
 			today: goalDay(null, today, today, NO_AMOUNTS, vacation, () => null),
 			streak: null,
+			week: goalDays(null, weekStart, today, today, () => NO_AMOUNTS, vacation, () => null),
 			sources: [],
 			limitsNew,
 			others: [],
@@ -63,7 +69,7 @@ async function load(session: Session, workspaceId: number, now: number, force: b
 		};
 	}
 	const withStreak = parsed.showStreak && goalOn(parsed, today) !== null;
-	const windowStart = withStreak ? addDays(today, -STREAK_WINDOW_DAYS) : today;
+	const windowStart = withStreak ? addDays(today, -STREAK_WINDOW_DAYS) : weekStart;
 	// Only an activity goal needs the server; flashcards goals are counted
 	// from the local log, so they keep working offline.
 	// Other goals have no streak: only today's matter for them.
@@ -87,6 +93,7 @@ async function load(session: Session, workspaceId: number, now: number, force: b
 		newer: false,
 		today: goalDay(parsed, today, today, of(today), vacation, unitOf),
 		streak: withStreak ? goalStreak(parsed, today, windowStart, of, vacation, unitOf) : null,
+		week: goalDays(parsed, weekStart, today, today, of, vacation, unitOf),
 		sources,
 		limitsNew,
 		others: otherSlots(parsed).flatMap((slot) => {

@@ -110,8 +110,8 @@ describe('loadGoalStatus', () => {
 		};
 		vi.mocked(loadStudyHistory).mockResolvedValue(history({ goals: row, reviews }));
 		const view = await loadGoalStatus(ctx.session, 3, { now: NOW });
-		// A flashcards primary without a streak needs the activity only for the other goal of today.
-		expect(fetchActivity).toHaveBeenCalledWith('2026-11-16', '2026-11-16', 3);
+		// A flashcards primary without a streak needs the activity only for the week's rings and the other goal of today.
+		expect(fetchActivity).toHaveBeenCalledWith('2026-11-10', '2026-11-16', 3);
 		expect(view.today).toMatchObject({ metric: 'flashcards:new', amount: 1, status: 'open' });
 		expect(view.others.map((o) => [o.id, o.day.metric, o.day.status, o.day.amount])).toEqual([
 			['b', 'activity:review', 'met', 2],
@@ -131,11 +131,30 @@ describe('loadGoalStatus', () => {
 		expect(view.others).toHaveLength(1);
 	});
 
-	it('asks only for today without the streak', async () => {
+	it('asks only for the last seven days without the streak (#363: the week rings)', async () => {
 		vi.mocked(loadStudyHistory).mockResolvedValue(history({ goals: goalRow(false) }));
 		const view = await loadGoalStatus(ctx.session, 3, { now: NOW });
-		expect(fetchActivity).toHaveBeenCalledWith('2026-11-16', '2026-11-16', 3);
+		expect(fetchActivity).toHaveBeenCalledWith('2026-11-10', '2026-11-16', 3);
 		expect(view.streak).toBeNull();
+	});
+
+	it('gives the main goal on each of the last seven days, today last (#363)', async () => {
+		const reviews = [
+			build.review({ id: 'r1', ts: '2026-11-14T09:00:00Z', cardId: 'c1', workspaceId: 3 }),
+			build.review({ id: 'r2', ts: '2026-11-16T09:00:00Z', cardId: 'c2', workspaceId: 3 })
+		];
+		const row = { ...goalRow(false), history: [{ from: '2026-11-12', metric: 'flashcards:new' as const, target: 1 }] };
+		vi.mocked(loadStudyHistory).mockResolvedValue(history({ goals: row, reviews }));
+		const view = await loadGoalStatus(ctx.session, 3, { now: NOW });
+		expect(view.week.map((d) => [d.day, d.status])).toEqual([
+			['2026-11-10', 'none'],
+			['2026-11-11', 'none'],
+			['2026-11-12', 'missed'],
+			['2026-11-13', 'missed'],
+			['2026-11-14', 'met'],
+			['2026-11-15', 'missed'],
+			['2026-11-16', 'met']
+		]);
 	});
 
 	it('has no goal and no streak without a row', async () => {

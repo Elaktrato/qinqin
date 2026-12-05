@@ -34,6 +34,7 @@ const NO_GOAL: GoalView = {
 		unavailable: false
 	},
 	streak: null,
+	week: [],
 	sources: [],
 	limitsNew: 20,
 	others: [],
@@ -57,6 +58,7 @@ const WITH_GOAL: GoalView = {
 		unavailable: false
 	},
 	streak: { current: 4, todayMet: false, capped: false },
+	week: [],
 	sources: [
 		{
 			type: 'review',

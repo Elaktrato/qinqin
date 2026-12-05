@@ -49,6 +49,7 @@ function view(partial: Partial<GoalView> = {}): GoalView {
 		newer: false,
 		today: today(),
 		streak: { current: 4, todayMet: false, capped: false },
+		week: [],
 		sources: SOURCES,
 		limitsNew: 20,
 		others: [],
