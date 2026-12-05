@@ -357,6 +357,11 @@
     "journal.settings.back",
     "journal.settings.aiLink",
     "reader.display.threshold",
-    "reader.share.close"
+    "reader.share.close",
+    "reader.addon.popup.on",
+    "reader.addon.popup.off",
+    "reader.addon.popup.search",
+    "reader.addon.popup.search.submit",
+    "reader.addon.popup.search.hint"
   ]
 }

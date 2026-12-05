@@ -1,20 +1,18 @@
 <script lang="ts">
-	import { tick } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import type { MessageKey } from '#lib/i18n/index.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
-	import { Button, Field, Icon, Select } from '#lib/ui/index.ts';
-	import { hintOf, type NotSetUpReason } from './popup';
+	import Logo from '#lib/frame/Logo.svelte';
+	import { Button, InlineChoice, SearchField, SwitchRow } from '#lib/ui/index.ts';
+	import { hintOf, serverHost, type NotSetUpReason } from './popup';
 	import type { PopupModel } from './popupModel.svelte';
 
-	// The add-on's toolbar panel (#372): the lookup workspace, the big on/off switch for every page, the trigger key,
-	// and Settings, Search and Help. Everything it shows and does is the model's (popupModel.svelte.ts); it never has
-	// the token in its markup.
+	// The add-on's toolbar panel (#372): the lookup workspace, the on/off switch for every page, the trigger key's
+	// hint, the search field, and Settings, Open qinqin and Help. Everything it shows and does is the model's
+	// (popupModel.svelte.ts); it never has the token in its markup.
 	let { model }: { model: PopupModel } = $props();
 
-	let searching = $state(false);
 	let query = $state('');
-	let searchField = $state<HTMLInputElement | HTMLTextAreaElement | undefined>();
 
 	const view = $derived(model.view);
 	const NOT_SET_UP: Record<NotSetUpReason, MessageKey> = {
@@ -38,14 +36,7 @@
 	);
 	const workspaceValue = $derived(view.kind === 'ready' && view.workspaceId !== null ? String(view.workspaceId) : '');
 	const canSearch = $derived(view.kind === 'ready');
-
-	async function toggleSearch(): Promise<void> {
-		searching = !searching;
-		if (searching) {
-			await tick();
-			searchField?.focus();
-		}
-	}
+	const host = $derived(serverHost(model.server));
 
 	// The browser closes the panel itself when the new tab takes the focus.
 	async function submitSearch(event: SubmitEvent): Promise<void> {
@@ -54,8 +45,16 @@
 	}
 </script>
 
+<!-- #362 part 2 (AddonPopup board): the logo with "qinqin" and the server; the lookups switch with its hint; the
+     workspace as an underline choice; the search field; Settings, Open qinqin and Help as text actions at the foot. -->
 <div class="popup">
-	<h1>{t('reader.addon.options.title')}</h1>
+	<header class="head">
+		<span class="logo"><Logo size={34} /></span>
+		<span class="names">
+			<h1>{t('reader.addon.options.title')}</h1>
+			{#if view.kind === 'ready' && host !== ''}<span class="sub">{t('reader.addon.popup.signedIn', { server: host })}</span>{/if}
+		</span>
+	</header>
 
 	{#if view.kind === 'checking'}
 		<p class="muted" role="status">{t('reader.addon.popup.checking')}</p>
@@ -63,7 +62,7 @@
 		<section class="not-set-up" aria-labelledby="not-set-up-title">
 			<h2 id="not-set-up-title">{t('reader.addon.popup.notSetUp.title')}</h2>
 			<p>{t(NOT_SET_UP[view.reason])}</p>
-			<Button variant="primary" icon="settings" onclick={() => void model.openSettings()}>{t('reader.addon.popup.openSettings')}</Button>
+			<Button variant="primary" wide onclick={() => void model.openSettings()}>{t('reader.addon.popup.openSettings')}</Button>
 		</section>
 	{:else}
 		{#if view.problem}
@@ -71,55 +70,34 @@
 				{t(view.problem === 'unreachable' ? 'reader.addon.popup.unreachable' : 'reader.addon.options.problem.other')}
 			</p>
 		{/if}
+		<SwitchRow label={t('reader.addon.popup.switch')} checked={model.enabled} onchange={() => void model.toggle()} />
+		<p class="hint" id="popup-hint">{hintText}</p>
 		{#if workspaceOptions.length > 0}
-			<Select
+			<InlineChoice
 				label={t('reader.addon.options.workspace.label')}
 				value={workspaceValue}
 				options={workspaceOptions}
-				onchange={(e) => void model.selectWorkspace(Number(e.currentTarget.value))}
+				onchange={(v) => void model.selectWorkspace(Number(v))}
 			/>
 		{/if}
-		<label class="switch" class:on={model.enabled}>
-			<input type="checkbox" role="switch" checked={model.enabled} aria-describedby="popup-hint" onchange={() => void model.toggle()} />
-			<span class="words">
-				<span class="name">{t('reader.addon.popup.switch')}</span>
-				<span class="state" aria-hidden="true">{model.enabled ? t('reader.addon.popup.on') : t('reader.addon.popup.off')}</span>
-			</span>
-			<span class="track" aria-hidden="true"></span>
-		</label>
-		<p class="hint" id="popup-hint">{hintText}</p>
 	{/if}
 
-	{#if searching && canSearch}
+	{#if canSearch}
 		<form class="search" onsubmit={submitSearch}>
-			<div class="query">
-				<Field
-					label={t('reader.addon.popup.search.label')}
-					hint={t('reader.addon.popup.search.hint')}
-					bind:value={query}
-					bind:element={searchField}
-					type="search"
-					autocomplete="off"
-					enterkeyhint="search"
-				/>
-			</div>
-			<Button type="submit" variant="primary" disabled={query.trim() === ''}>{t('reader.addon.popup.search.submit')}</Button>
+			<SearchField
+				label={t('reader.addon.popup.search.label')}
+				placeholder={t('reader.addon.popup.search.label')}
+				bind:value={query}
+				autocomplete="off"
+				enterkeyhint="search"
+			/>
 		</form>
 	{/if}
 
 	<nav class="actions" aria-label={t('reader.addon.options.title')}>
-		<button type="button" class="action" onclick={() => void model.openSettings()}>
-			<Icon name="settings" />
-			<span>{t('reader.addon.popup.settings')}</span>
-		</button>
-		<button type="button" class="action" aria-expanded={searching} disabled={!canSearch} onclick={toggleSearch}>
-			<Icon name="search" />
-			<span>{t('reader.addon.popup.search')}</span>
-		</button>
-		<button type="button" class="action" onclick={() => void model.openHelp()}>
-			<Icon name="help" />
-			<span>{t('reader.addon.popup.help')}</span>
-		</button>
+		<Button variant="plain" onclick={() => void model.openSettings()}>{t('reader.addon.popup.settings')}</Button>
+		{#if model.server !== ''}<Button variant="plain" onclick={() => void model.openServer()}>{t('reader.addon.popup.open')}</Button>{/if}
+		<Button variant="plain" tone="muted" onclick={() => void model.openHelp()}>{t('reader.addon.popup.help')}</Button>
 	</nav>
 </div>
 
@@ -128,23 +106,43 @@
 		box-sizing: border-box;
 		width: 20rem;
 		max-width: 100%;
-		padding: var(--space-4);
+		padding: 0 var(--space-5) var(--space-4);
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-3);
+		gap: var(--space-2);
 		color: var(--text);
 		background: var(--chrome);
 		font-family: var(--font-ui);
 	}
+	.head {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		padding: var(--space-5) 0 var(--space-3);
+		border-bottom: 1px solid var(--line);
+	}
+	.logo {
+		color: var(--accent);
+	}
+	.names {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
 	h1 {
 		margin: 0;
 		font-size: var(--font-size-m);
-		font-weight: var(--weight-strong);
+		font-weight: var(--weight-heavy);
+	}
+	.sub {
+		font-size: var(--font-size-xs);
+		color: var(--readable-muted);
+		overflow-wrap: anywhere;
 	}
 	h2 {
 		margin: 0 0 var(--space-1);
 		font-size: var(--font-size-m);
-		font-weight: var(--weight-medium);
+		font-weight: var(--weight-strong);
 	}
 	p {
 		margin: 0;
@@ -152,11 +150,8 @@
 	.not-set-up {
 		display: flex;
 		flex-direction: column;
-		align-items: flex-start;
 		gap: var(--space-2);
-		padding: var(--space-3);
-		border-radius: var(--radius);
-		background: var(--raised);
+		padding-top: var(--space-2);
 	}
 	.not-set-up p,
 	.muted,
@@ -168,124 +163,13 @@
 		color: var(--readable-bad);
 		font-size: var(--font-size-s);
 	}
-	/* The big switch: the whole row is the target; the house switch's track on the end. */
-	.switch {
-		position: relative;
-		display: flex;
-		align-items: center;
-		gap: var(--space-3);
-		padding: var(--space-3) var(--space-4);
-		border: 1px solid var(--line);
-		border-radius: var(--radius-large);
-		background: var(--panel);
-		cursor: pointer;
-		transition:
-			background var(--motion-fast) var(--ease-standard),
-			border-color var(--motion-fast) var(--ease-standard);
-	}
-	.switch.on {
-		border-color: var(--accent);
-		background: var(--primary-wash);
-	}
-	.switch input {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		margin: 0;
-		opacity: 0;
-		cursor: pointer;
-	}
-	.switch:has(input:focus-visible) {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
-	}
-	.words {
-		display: flex;
-		flex-direction: column;
-		flex: 1;
-		min-width: 0;
-	}
-	.name {
-		font-size: var(--font-size-s);
-		color: var(--readable-muted);
-	}
-	.state {
-		font-size: var(--font-size-xl);
-		font-weight: var(--weight-strong);
-		line-height: var(--line-tight);
-	}
-	.track {
-		position: relative;
-		flex: none;
-		width: 3rem;
-		height: 1.7rem;
-		border-radius: 999px;
-		background: var(--line);
-		transition: background var(--motion-fast) var(--ease-standard);
-	}
-	.track::after {
-		content: '';
-		position: absolute;
-		top: 0.2rem;
-		left: 0.2rem;
-		width: 1.3rem;
-		height: 1.3rem;
-		border-radius: 50%;
-		background: var(--panel);
-		transition: transform var(--motion-fast) var(--ease-standard);
-	}
-	.switch.on .track {
-		background: var(--accent);
-	}
-	.switch.on .track::after {
-		transform: translateX(1.3rem);
-	}
-	.query {
-		align-self: stretch;
-	}
 	.search {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: var(--space-2);
+		margin-top: var(--space-1);
 	}
 	.actions {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--space-2);
-		padding-top: var(--space-3);
-		border-top: 1px solid var(--hair);
-	}
-	.action {
 		display: flex;
-		flex-direction: column;
-		align-items: center;
+		justify-content: space-between;
 		gap: var(--space-1);
-		min-height: var(--hit);
-		padding: var(--space-2) var(--space-1);
-		border: 0;
-		border-radius: var(--radius);
-		background: transparent;
-		color: var(--text);
-		font: inherit;
-		font-size: var(--font-size-xs);
-		cursor: pointer;
-	}
-	.action:hover:not(:disabled),
-	.action[aria-expanded='true'] {
-		background: var(--raised);
-	}
-	.action:focus-visible {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
-	}
-	.action:disabled {
-		color: var(--readable-muted);
-		cursor: default;
-	}
-	.action span {
-		overflow-wrap: anywhere;
-		text-align: center;
+		padding-top: var(--space-2);
 	}
 </style>

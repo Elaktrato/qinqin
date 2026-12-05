@@ -70,7 +70,7 @@ async function signIn(ctx: BrowserContext, server: string, token: string, worksp
 	await options.getByLabel('Access token').fill(token);
 	await options.getByRole('button', { name: 'Check' }).click();
 	await expect(options.getByText('Connected.')).toBeVisible();
-	await options.getByLabel('Workspace').selectOption({ label: workspace });
+	await options.getByRole('radiogroup', { name: 'Workspace' }).getByRole('radio', { name: workspace }).click();
 	await options.getByRole('button', { name: 'Save' }).click();
 	await expect(options.getByText('Saved.')).toBeVisible();
 	return options;
@@ -282,7 +282,7 @@ test('the toolbar panel: not set up, then its switch stops lookups on open pages
 
 		await signIn(ctx, server.url, token);
 		await panel.reload();
-		await expect(panel.getByLabel('Workspace')).toHaveValue(String(learner.workspaces.ja));
+		await expect(panel.getByRole('radiogroup', { name: 'Workspace' }).getByRole('radio', { checked: true })).toContainText('Japanese');
 		const toggle = panel.getByRole('switch', { name: 'Look up words' });
 		await expect(toggle).toBeChecked();
 		await expect(panel.getByText('Hold Shift and point at a word to look it up.')).toBeVisible();
@@ -326,7 +326,6 @@ test('the toolbar panel: not set up, then its switch stops lookups on open pages
 		expect(lookups.slice(whileOff).filter((w) => /^[私は学]/.test(w))).toEqual([]);
 
 		// Search opens the word on the server in a new tab.
-		await panel.getByRole('button', { name: 'Search' }).click();
 		await panel.getByLabel('Word to look up').fill('水');
 		const results = ctx.waitForEvent('page');
 		await panel.getByLabel('Word to look up').press('Enter');
