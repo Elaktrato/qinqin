@@ -5,7 +5,7 @@
 	import { loadErrorText } from '#lib/api/apiErrors.ts';
 	import { getSharedDeck, type SharedPreview } from '#lib/api/sharedDecks.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { LoadState, resource } from '#lib/ui/index.ts';
+	import { LoadState, PageHead, resource } from '#lib/ui/index.ts';
 	import { flashcardsHref } from '../route';
 	import SharedDeckPreview from './SharedDeckPreview.svelte';
 
@@ -14,8 +14,7 @@
 	const preview = resource<SharedPreview>(() => getSharedDeck(id), { key: () => id });
 </script>
 
-<p class="back"><a href={flashcardsHref({ view: 'shared' })}>{t('flashcards.shared.back')}</a></p>
-<h1>{t('flashcards.title.sharedDeck')}</h1>
+<PageHead title={t('flashcards.title.sharedDeck')} back={flashcardsHref({ view: 'shared' })} backLabel={t('flashcards.title.shared')} />
 <LoadState resource={preview} shape="text" count={4} errorText={loadErrorText}>
 	{#snippet children(deck)}
 		<SharedDeckPreview preview={deck} source={{ kind: 'server', id }} onremoved={() => void goto(flashcardsHref({ view: 'shared' }))} />
