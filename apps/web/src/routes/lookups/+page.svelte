@@ -1,4 +1,8 @@
 <script lang="ts">
+	// The lookup history of the current workspace (#72; the Lookups board, #361): what the learner looked up, by
+	// when (Today, This week, All), each word a row that selects; the selection is added to a deck (chosen in a
+	// sheet) or forgotten. The recording switch and Clear history are at the bottom. The rules live in
+	// #lib/lookups; nothing here is kept in browser storage.
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { onDestroy, tick } from 'svelte';
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
@@ -6,28 +10,36 @@
 	import {
 		PAGE_SIZE,
 		addResultText,
-		dayLabel,
 		deckOptions,
 		historyCountText,
 		historyRows,
+		rowSub,
 		stateLabel,
-		type HistoryFilter
+		type HistoryFilter,
+		type HistoryWhen
 	} from '#lib/lookups/historyView.ts';
 	import { promptItems } from '#lib/lookups/lookups.ts';
 	import { addEntries, loadPage, type PageData } from '#lib/lookups/pageData.ts';
 	import { clearHistory, removeFromHistory, saveLookupCfg } from '#lib/lookups/store.ts';
 	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
-	import { glossLang, studyLang, wordReadingLang, readingLang } from '#lib/i18n/lang.ts';
-	import { Button, Section, Select } from '#lib/ui/index.ts';
+	import { glossLang, studyLang } from '#lib/i18n/lang.ts';
+	import {
+		ActionPair,
+		Button,
+		CheckRow,
+		ConfirmSheet,
+		IconButton,
+		PageHead,
+		RadioList,
+		Sheet,
+		Skeleton,
+		StateNote,
+		SwitchRow,
+		Tabs
+	} from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
-	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 
 	const session = useSession();
-	const roman = useRomanisation();
-
-	// The lookup history of the current workspace (#72): what the learner
-	// looked up, add to a deck, remove, clear, and the recording switch. The
-	// rules live in $lib/lookups; nothing here is kept in browser storage.
 
 	const ws = $derived(session.workspaces.current);
 	const wsId = $derived(ws?.id ?? null);
@@ -36,9 +48,11 @@
 	let data = $state<PageData | null>(null);
 	let loadError = $state('');
 	let filter = $state<HistoryFilter>('all');
+	let when = $state<HistoryWhen>('all');
 	let shown = $state(PAGE_SIZE);
 	let selected = $state<number[]>([]);
 	let deckId = $state(GENERAL_DECK_ID);
+	let deckSheet = $state(false);
 	let busy = $state(false);
 	let status = $state('');
 	let actionError = $state('');
@@ -78,22 +92,50 @@
 	const day = session.zone.day();
 	const today = day.today();
 	const dayOf = (iso: string) => day.dayOf(Date.parse(iso));
-	const rows = $derived(data ? historyRows(data.history, data.bases, data.books, data.stateOf, dayOf, filter) : []);
+	const lang = $derived(studyLang(ws?.language));
+	const rows = $derived(data ? historyRows(data.history, data.bases, data.books, data.stateOf, dayOf, filter, when, today) : []);
+	/** The words of the "when" tab before the no-card filter: what the count line counts against. */
+	const inTab = $derived(data ? historyRows(data.history, data.bases, data.books, data.stateOf, dayOf, 'all', when, today).length : 0);
 	const visible = $derived(rows.slice(0, shown));
 	const decks = $derived(deckOptions(data?.decks ?? []));
 	const deck = $derived(decks.find((d) => d.id === deckId) ?? decks[0]);
-	const prompt = $derived(
-		data ? promptItems(data.history, data.stateOf).filter((i) => data?.bases.has(i.entryId)) : []
+	const often = $derived(
+		data ? promptItems(data.history, data.stateOf).filter((i) => data?.bases.has(i.entryId)).map((i) => i.entryId) : []
 	);
-	const written = (id: number) => data?.bases.get(id)?.written ?? '';
+	const oftenUnpicked = $derived(often.some((id) => !selected.includes(id)));
 
-	// What a screen reader hears after the filter changes (the visible count
-	// above the list also follows Add and Remove, silently).
+	/** The empty tab's title: every word already has a card, or nothing was looked up in this span. */
+	const emptyTitle = $derived(
+		filter === 'nocard' && inTab > 0
+			? t('lookups.allCarded')
+			: when === 'today'
+				? t('lookups.when.emptyToday')
+				: t('lookups.when.emptyWeek')
+	);
+
+	const whenTabs = $derived([
+		{ id: 'today', label: t('lookups.when.today') },
+		{ id: 'week', label: t('lookups.when.week') },
+		{ id: 'all', label: t('lookups.when.all') }
+	]);
+
+	// What a screen reader hears after the filter changes (the visible count also follows Add and Forget, silently).
 	let filterAnnouncement = $state('');
 
 	async function announceFilter(): Promise<void> {
 		await tick();
-		filterAnnouncement = data ? historyCountText(rows.length, data.history.items.length, filter) : '';
+		filterAnnouncement = data ? historyCountText(rows.length, inTab, filter) : '';
+	}
+
+	function toggleFilter(): void {
+		filter = filter === 'all' ? 'nocard' : 'all';
+		void announceFilter();
+	}
+
+	function pickWhen(id: string): void {
+		when = id as HistoryWhen;
+		shown = PAGE_SIZE;
+		void announceFilter();
 	}
 
 	function toggle(id: number, on: boolean): void {
@@ -118,6 +160,7 @@
 		return act(async () => {
 			const id = wsId as number;
 			const target = deck;
+			deckSheet = false;
 			const result = await addEntries(session, id, ids, target);
 			status = addResultText(result, target.name);
 			selected = [];
@@ -125,7 +168,7 @@
 		});
 	}
 
-	function remove(ids: number[]): Promise<void> {
+	function forget(ids: number[]): Promise<void> {
 		return act(async () => {
 			const history = await removeFromHistory(session.lookups, wsId as number, ids);
 			if (data) data = { ...data, history };
@@ -162,9 +205,14 @@
 
 	function setRecord(on: boolean): Promise<void> {
 		return act(async () => {
-			await saveLookupCfg(session.lookups, on);
-			record = on;
-			offerClear = !on && (data?.history.items.length ?? 0) > 0;
+			try {
+				await saveLookupCfg(session.lookups, on);
+				record = on;
+				offerClear = !on && (data?.history.items.length ?? 0) > 0;
+			} catch (err) {
+				record = !on;
+				throw err;
+			}
 		});
 	}
 </script>
@@ -174,156 +222,151 @@
 </svelte:head>
 
 <div class="page-body lookups-page">
-	<h1>{t('lookups.title')}</h1>
-
-	<div class="switch-row">
-		<Button
-			role="switch"
-			aria-checked={record}
-			aria-describedby="record-hint"
-			class="switch"
-			disabled={busy || data === null}
-			onclick={() => setRecord(!record)}>{t('lookups.record')}</Button
-		>
-		<p id="record-hint" class="hint">{t('lookups.recordHint')}</p>
-	</div>
-	{#if offerClear}
-		<p class="offer">
-			{t('lookups.recordingOff')}
-			<Button tone="danger" onclick={() => ((confirming = true), (offerClear = false))}
-				>{t('lookups.clearToo')}</Button
-			>
-		</p>
-	{/if}
+	<PageHead title={t('lookups.title')} back="/search" backLabel={t('search.backToDictionary')} />
 
 	{#if wsId === null}
-		<p class="hint">{t('lookups.noWorkspace')}</p>
+		<StateNote kind="no-workspace" text={t('lookups.noWorkspace')} />
 	{:else if loadError}
-		<p role="alert">{loadError} <Button onclick={() => wsId !== null && load(wsId)}>{t('common.action.retry')}</Button></p>
+		<StateNote kind="error" text={loadError} action={{ label: t('common.action.retry'), onclick: () => wsId !== null && void load(wsId) }} />
 	{:else if data === null}
-		<p role="status">{t('common.loading')}</p>
+		<Skeleton shape="rows" count={5} label={t('common.loading')} />
+	{:else if data.history.items.length === 0}
+		<StateNote kind="empty" title={t('lookups.emptyTitle')} text={t('lookups.emptyText')} />
 	{:else}
-		{#if prompt.length > 0}
-			<Section title={t('lookups.prompt.title')}>
-				<p class="words">
-					{#each prompt as p, i (p.entryId)}{i > 0 ? '、' : ''}<a href={`/entry/${p.entryId}`}>{written(p.entryId)}</a
-						> <span class="count">×{p.count}</span>{/each}
-				</p>
-				<Button variant="primary" disabled={busy} onclick={() => add(prompt.map((p) => p.entryId))}
-					>{t('lookups.prompt.add', { count: prompt.length, deck: deck.name })}</Button
-				>
-			</Section>
-		{/if}
+		<Tabs label={t('lookups.when.label')} tabs={whenTabs} bind:selected={when} onselect={pickWhen} />
 
-		<div class="toolbar" role="group" aria-label={t('lookups.toolbar')}>
-			<div class="deck-pick">
-				<Select label={t('lookups.deck')} bind:value={deckId} disabled={busy} options={decks.map((d) => ({ value: d.id, label: d.name }))} />
-			</div>
-			<Button disabled={busy || selected.length === 0} onclick={() => add([...selected])}
-				>{t('lookups.addSelected', { count: selected.length })}</Button
-			>
-			<Button disabled={busy || selected.length === 0} onclick={() => remove([...selected])}
-				>{t('lookups.removeSelected', { count: selected.length })}</Button
-			>
-			<fieldset class="filter" onchange={announceFilter}>
-				<legend class="visually-hidden">{t('lookups.filter.show')}</legend>
-				<label><input type="radio" name="filter" value="all" bind:group={filter} /> {t('lookups.filter.all')}</label>
-				<label><input type="radio" name="filter" value="nocard" bind:group={filter} /> {t('lookups.filter.noCard')}</label>
-			</fieldset>
-			<Button
-				tone="danger"
-				disabled={busy || data.history.items.length === 0}
-				onclick={() => (confirming = true)}>{t('lookups.clear')}</Button
-			>
+		<div class="count-line">
+			<p class="history-count">{historyCountText(rows.length, inTab, filter)}</p>
+			<Button variant="plain" aria-pressed={filter === 'nocard'} onclick={toggleFilter}>{t('lookups.filter.noCard')}</Button>
 		</div>
-
-		{#if confirming}
-			<div class="confirm" role="group" aria-label={t('lookups.clearLabel')}>
-				<p>{t('lookups.clearConfirm', { workspace: wsName })}</p>
-				<Button variant="primary" tone="danger" disabled={busy} onclick={clearAll}>{t('common.action.delete')}</Button>
-				<Button disabled={busy} onclick={() => (confirming = false)}>{t('notes.keep')}</Button>
-			</div>
+		<!-- Read out only when the filter changes: Add and Forget have their own status. -->
+		<p class="filter-live visually-hidden" aria-live="polite">{filterAnnouncement}</p>
+		{#if often.length > 0 && oftenUnpicked}
+			<Button variant="plain" onclick={() => (selected = [...new Set([...selected, ...often])])}
+				>{t('lookups.selectOften', { count: often.length })}</Button
+			>
 		{/if}
 
 		<p role="status" class="status">{status}</p>
-		{#if actionError}<p role="alert">{actionError}</p>{/if}
+		{#if actionError}<p role="alert" class="error">{actionError}</p>{/if}
 
-		<p class="history-count">{historyCountText(rows.length, data.history.items.length, filter)}</p>
-		<!-- Read out only when the filter changes: Add and Remove have their own status. -->
-		<p class="filter-live visually-hidden" aria-live="polite">{filterAnnouncement}</p>
-
-		{#if data.history.items.length === 0}
-			<p class="hint">{t('lookups.empty')}</p>
-		{:else if rows.length === 0}
-			<p class="hint">{t('lookups.allCarded')}</p>
+		{#if rows.length === 0}
+			<StateNote kind="empty" layout="inline" title={emptyTitle} />
 		{:else}
 			<ul class="list" aria-label={t('lookups.list')}>
 				{#each visible as row (row.entryId)}
-					<li class="row">
-						{#if row.missing}
-							<span class="word missing">{t('lookups.missing')}</span>
-						{:else}
-							<input
-								type="checkbox"
-								aria-label={t('lookups.select', { word: row.written ?? '' })}
-								checked={selected.includes(row.entryId)}
-								onchange={(e) => toggle(row.entryId, e.currentTarget.checked)}
-							/>
-							<a class="word" href={`/entry/${row.entryId}`} lang={studyLang(ws?.language)}>{row.written}</a>
-							{#if roman.text(row.reading, ws?.language ?? '')}<span class="reading" lang={wordReadingLang(ws?.language)}>{row.reading}</span>{/if}
-						{/if}
-						<span class="count">×{row.count}</span>
-						<span class="when">{t('lookups.last', { day: dayLabel(row.lastDay, today) })}</span>
-						{#if row.where}<span class="where">{row.where}</span>{/if}
-						{#if !row.missing}<span class="chip" data-state={row.state}>{stateLabel(row.state)}</span>{/if}
-						<span class="actions">
-							{#if !row.missing}
-								<Button disabled={busy} aria-label={t('lookups.addWord', { word: row.written ?? '' })} onclick={() => add([row.entryId])}
-									>{t('lookups.add')}</Button
-								>
-							{/if}
-							<Button
-								disabled={busy}
-								aria-label={t('lookups.removeWord', { word: row.written ?? t('lookups.thisWord') })}
-								onclick={() => remove([row.entryId])}>{t('common.action.remove')}</Button
-							>
-						</span>
+					<li>
+						<CheckRow
+							label={row.missing ? t('lookups.missing') : (row.written ?? '')}
+							word={!row.missing}
+							lang={row.missing ? undefined : lang}
+							text={row.gloss || undefined}
+							sub={rowSub(row, today)}
+							value={row.missing ? undefined : stateLabel(row.state)}
+							tone={row.state === 'new' ? 'accent' : 'muted'}
+							checked={selected.includes(row.entryId)}
+							disabled={busy}
+							onchange={(on) => toggle(row.entryId, on)}
+						>
+							{#snippet trail()}
+								{#if !row.missing}
+									<IconButton label={t('lookups.open', { word: row.written ?? '' })} icon="entry" href={`/entry/${row.entryId}`} />
+								{/if}
+							{/snippet}
+						</CheckRow>
 					</li>
 				{/each}
 			</ul>
 			{#if rows.length > shown}
-				<Button onclick={() => (shown += PAGE_SIZE)}>{t('lookups.showMore')}</Button>
+				<Button variant="plain" onclick={() => (shown += PAGE_SIZE)}>{t('lookups.showMore')}</Button>
 			{/if}
 		{/if}
+
+		{#if selected.length > 0}
+			<div class="selection" role="group" aria-label={t('lookups.selection', { count: selected.length })}>
+				<Button variant="primary" disabled={busy} onclick={() => (deckSheet = true)} aria-haspopup="dialog"
+					>{t('lookups.addTo', { count: selected.length })}</Button
+				>
+				<Button disabled={busy} onclick={() => forget([...selected])}>{t('lookups.forget', { count: selected.length })}</Button>
+			</div>
+		{/if}
+	{/if}
+
+	{#if wsId !== null}
+		<div class="settings">
+			<SwitchRow
+				label={t('lookups.record')}
+				sub={t('lookups.recordHint')}
+				checked={record}
+				disabled={busy || data === null}
+				onchange={(on) => void setRecord(on)}
+			/>
+			{#if offerClear}
+				<p class="offer">
+					{t('lookups.recordingOff')}
+					<Button variant="plain" tone="danger" onclick={() => ((confirming = true), (offerClear = false))}
+						>{t('lookups.clearToo')}</Button
+					>
+				</p>
+			{/if}
+			{#if data !== null && data.history.items.length > 0}
+				<ActionPair danger={{ label: t('lookups.clear'), onclick: () => (confirming = true), disabled: busy }} />
+			{/if}
+		</div>
 	{/if}
 </div>
 
+<Sheet bind:open={deckSheet} label={t('lookups.deckSheet.title')} title={t('lookups.deckSheet.title')}>
+	<RadioList label={t('lookups.deck')} bind:value={deckId} options={decks.map((d) => ({ value: d.id, label: d.name }))} />
+	<div class="sheet-action">
+		<Button variant="primary" wide disabled={busy} onclick={() => add([...selected])}
+			>{t('lookups.deckSheet.add', { deck: deck.name })}</Button
+		>
+	</div>
+</Sheet>
+
+<ConfirmSheet
+	bind:open={confirming}
+	title={t('lookups.clearLabel')}
+	text={t('lookups.clearConfirm', { workspace: wsName })}
+	confirmLabel={t('common.action.delete')}
+	{busy}
+	onconfirm={() => void clearAll()}
+/>
+
 <style>
-	.hint {
+	.lookups-page {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.count-line {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-2);
+		margin-top: var(--space-2);
+	}
+
+	.history-count {
+		margin: 0;
+		font-size: var(--font-size-s);
 		color: var(--readable-muted);
+	}
+
+	.status:empty {
+		display: none;
+	}
+
+	.status,
+	.error {
+		margin: var(--space-2) 0 0;
 		font-size: var(--font-size-s);
 	}
 
-	.toolbar {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		align-items: end;
-		margin-block: var(--space-4) var(--space-2);
-	}
-
-	.deck-pick {
-		flex: 0 1 14rem;
-	}
-
-	.filter {
-		display: flex;
-		gap: var(--space-2);
-		border: 0;
-		margin: 0;
-		padding: 0;
-		align-items: center;
-		min-height: var(--hit);
+	.error {
+		color: var(--readable-bad);
 	}
 
 	.visually-hidden {
@@ -341,43 +384,34 @@
 		padding: 0;
 	}
 
-	.row {
+	/* The board's pair at the bottom of the view: sticky above the phone's bottom bar while words are selected. */
+	.selection {
+		position: sticky;
+		bottom: var(--bottom-bar-space, 0);
 		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-3);
+		gap: var(--space-3);
 		align-items: center;
-		padding-block: var(--space-2);
-		border-bottom: 1px solid var(--hair);
-		overflow-wrap: anywhere;
+		margin-top: var(--space-4);
+		padding-block: var(--space-3);
+		background: var(--panel);
 	}
 
-	.word {
-		font-size: var(--font-size-l);
-		font-family: var(--font-hanzi);
+	.selection :global(.button.primary) {
+		flex: 1 1 0;
+		min-width: 0;
 	}
 
-	.missing {
-		font-size: var(--font-size-label);
-		font-style: italic;
+	.settings {
+		margin-top: var(--space-6);
 	}
 
-	.history-count {
-		margin-block: var(--space-2);
-		font-size: var(--font-size-label);
+	.offer {
+		margin: var(--space-2) 0 0;
+		font-size: var(--font-size-s);
 		color: var(--readable-muted);
 	}
 
-	.reading,
-	.when,
-	.where,
-	.count {
-		font-size: var(--font-size-label);
-		color: var(--readable-muted);
-	}
-
-	.actions {
-		margin-inline-start: auto;
-		display: flex;
-		gap: var(--space-1);
+	.sheet-action {
+		margin-top: var(--space-4);
 	}
 </style>

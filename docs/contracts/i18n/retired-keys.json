@@ -352,6 +352,19 @@
     "stats.map.variantsTitle",
     "stats.map.loadFailed",
     "stats.map.retry",
-    "stats.forecast.note"
+    "stats.forecast.note",
+    "lookups.add",
+    "lookups.addSelected",
+    "lookups.addWord",
+    "lookups.removeSelected",
+    "lookups.removeWord",
+    "lookups.thisWord",
+    "lookups.toolbar",
+    "lookups.prompt.title",
+    "lookups.prompt.add",
+    "lookups.filter.all",
+    "lookups.filter.show",
+    "lookups.empty",
+    "lookups.select"
   ]
 }
