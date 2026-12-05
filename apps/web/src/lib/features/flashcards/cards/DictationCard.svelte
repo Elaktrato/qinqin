@@ -41,6 +41,7 @@
 	import HintControl from '../face/HintControl.svelte';
 	import HintShown from '../face/HintShown.svelte';
 	import { usePrimary } from '../face/cardFace.svelte';
+	import ShadowControl from './ShadowControl.svelte';
 
 	interface Props {
 		item: FlowItem;
@@ -62,9 +63,11 @@
 		onPlay: (rate: number) => void;
 		/** Skip for now: the card leaves this session, nothing is recorded, it stays due. */
 		onSkip?: () => void;
+		/** The word's audio pack clip, to compare a shadowing take with (Say it, #136). */
+		loadModel?: () => Promise<Blob | null>;
 	}
 
-	let { item, entry, revealed, language, onDone, audio, sound, noSound = null, settings, onPlay, onSkip }: Props = $props();
+	let { item, entry, revealed, language, onDone, audio, sound, noSound = null, settings, onPlay, onSkip, loadModel }: Props = $props();
 	const roman = useRomanisation();
 
 	// A card pinned to a reading (#346) shows only that reading's meanings and accepts that reading only.
@@ -165,7 +168,7 @@
 	<section class="front" aria-label={t('flashcards.dictation.front')}>
 		<p class="fp-sub">{t('flashcards.dictation.prompt')}</p>
 		{#if sound !== 'none'}
-			<div class="plays">
+			<div class="listen-controls">
 				<button type="button" class="listen" data-testid="dictation-play" onclick={() => play(mainRate)}>
 					<Icon name="sound" size="l" />
 					<span>{plays > 0 ? t('flashcards.listening.playAgain') : t('flashcards.listening.play')}</span>
@@ -296,6 +299,7 @@
 		{#if faces.glosses.length > 0}
 			{#key entry.id}<CardGlosses glosses={faces.glosses} folded={faces.folded} />{/key}
 		{/if}
+		<ShadowControl {entry} {sound} onPlayModel={() => onPlay(1)} {loadModel} />
 		{#if credit}
 			<p class="credit fa-source">{credit}</p>
 		{/if}
@@ -316,7 +320,7 @@
 		text-align: center;
 		width: 100%;
 	}
-	.plays {
+	.listen-controls {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
