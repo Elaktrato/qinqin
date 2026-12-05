@@ -1,7 +1,8 @@
 <script module lang="ts">
-	/** niceMax: the top of the scale, the smallest 1, 2 or 5 × 10ⁿ at or above the largest value (at least 1). */
+	/** niceMax: the top of the scale, the smallest 1, 2 or 5 × 10ⁿ at or above the largest value (at least 10, so the
+	 *  middle value is a whole number). */
 	export function niceMax(value: number): number {
-		if (!Number.isFinite(value) || value <= 1) return 1;
+		if (!Number.isFinite(value) || value <= 10) return 10;
 		const power = 10 ** Math.floor(Math.log10(value));
 		for (const step of [1, 2, 5, 10]) if (step * power >= value) return step * power;
 		return 10 * power;

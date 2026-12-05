@@ -29,9 +29,11 @@ describe('TrendLine', () => {
 		expect(container.querySelector('.last')).not.toBeNull();
 	});
 
-	it('scales to 1, 2 or 5 times a power of ten', () => {
-		expect(niceMax(0)).toBe(1);
+	it('scales to 1, 2 or 5 times a power of ten, at least 10', () => {
+		expect(niceMax(0)).toBe(10);
+		expect(niceMax(1)).toBe(10);
 		expect(niceMax(7)).toBe(10);
+		expect(niceMax(11)).toBe(20);
 		expect(niceMax(81)).toBe(100);
 		expect(niceMax(120)).toBe(200);
 		expect(niceMax(400)).toBe(500);
