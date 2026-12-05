@@ -69,14 +69,17 @@ describe('hanzi.css: study text by its lang', () => {
 
 	it('the cascade in the DOM: a study lang element gets its script stack', () => {
 		const style = document.createElement('style');
-		style.textContent = css;
+		// Computed values substitute var() (as browsers do), so the stacks hanzi.ts sets are stood in for by names.
+		style.textContent = `:root { --font-ui: ui-stack; --font-hanzi-hans: hans-stack; --font-hanzi-hant: hant-stack; --font-hanzi-jpan: jpan-stack; }\n${css}`;
 		document.head.append(style);
 		document.body.innerHTML = `<p lang="zh-Hant">漢字</p><p lang="zh-TW">漢字</p><p lang="ja">漢字</p><p lang="zh-Latn-pinyin">hàn</p>`;
 		const [hant, tw, ja, pinyin] = [...document.body.querySelectorAll('p')].map((p) => getComputedStyle(p));
-		expect(hant.getPropertyValue('--font-hanzi').trim()).toBe('var(--font-hanzi-hant)');
-		expect(tw.getPropertyValue('--font-hanzi').trim()).toBe('var(--font-hanzi-hant)');
-		expect(ja.getPropertyValue('--font-hanzi').trim()).toBe('var(--font-hanzi-jpan)');
-		expect(pinyin.getPropertyValue('font-family')).toBe('var(--font-ui)');
+		expect(hant.getPropertyValue('--font-hanzi').trim()).toBe('hant-stack');
+		expect(hant.getPropertyValue('font-family')).toBe('hant-stack');
+		expect(tw.getPropertyValue('--font-hanzi').trim()).toBe('hant-stack');
+		expect(ja.getPropertyValue('--font-hanzi').trim()).toBe('jpan-stack');
+		expect(ja.getPropertyValue('font-family')).toBe('jpan-stack');
+		expect(pinyin.getPropertyValue('font-family')).toBe('ui-stack');
 		style.remove();
 		document.body.innerHTML = '';
 	});
