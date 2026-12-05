@@ -16,7 +16,7 @@
 	import { readAudioSettings } from '#lib/audio/settings.ts';
 	import { clipObjectUrl } from '#lib/audio/source.ts';
 	import { existingApp } from '#lib/context/context.ts';
-	import { listeningSound, voiceReady, type ListeningSound } from '#lib/features/flashcards/cards/listening.ts';
+	import { listeningSound, listeningSpeakText, voiceReady, type ListeningSound } from '#lib/features/flashcards/cards/listening.ts';
 	import { profileOf } from '#lib/languages/profiles.ts';
 	import { accentPatterns } from '#lib/pitch/answer.ts';
 
@@ -86,7 +86,9 @@
 				]);
 				// The AI voice (#301) only online, as on the listening card.
 				const ai = (session?.aiVoice.on ?? false) && online;
-				const next: CardAudio = { clips, speakText: text, lang: language, deviceVoice: settings.deviceVoice, ...(ai ? { ai } : {}) };
+				// A word is spoken as the listening card speaks it (Japanese from its kana reading); a sentence as written.
+				const speakText = entryId === null ? text : listeningSpeakText({ written: text, language, readings });
+				const next: CardAudio = { clips, speakText, lang: language, deviceVoice: settings.deviceVoice, ...(ai ? { ai } : {}) };
 				const voice = clips.length === 0 && next.deviceVoice ? await voiceReady(language) : false;
 				audio = next;
 				accents = found;
