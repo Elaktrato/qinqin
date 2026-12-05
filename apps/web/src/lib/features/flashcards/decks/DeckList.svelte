@@ -3,19 +3,19 @@
 	// what is due and their stage bar, New deck in a sheet, then the ways to more cards (words you looked up, ready-made
 	// decks, shared decks, the Anki import). With no deck and no card, the empty state (DecksEmpty) offers the same
 	// ways in. Studying, renaming, settings and deleting live on the deck's own page.
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { formatNumber } from '$lib/i18n/format';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
 	import { goto } from '$app/navigation';
 	import { createDeck } from '../commands/decks';
 	import { summarizeDecks } from './deckSummaries';
 	import { createDecksData } from './decksData.svelte';
-	import { Button, DeckRow, Field, Icon, PageHead, Row, SearchField, SectionHeading, Sheet, Skeleton, StateNote } from '$lib/ui';
+	import { Button, DeckRow, Field, Icon, PageHead, Row, SearchField, SectionHeading, Sheet, Skeleton, StateNote } from '#lib/ui/index.ts';
 	import { sessionKinds } from './studyStart';
-	import { onContextStale } from '$lib/studycore/currentContext';
-	import { onStudyChange, touches } from '$lib/studycore/data';
+	import { onContextStale } from '#lib/studycore/currentContext.ts';
+	import { onStudyChange, touches } from '#lib/studycore/data.ts';
 	import { flashcardsHref } from '../route';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 	import type { DeckNumbers } from './deckStats';
 	const session = useSession();
 

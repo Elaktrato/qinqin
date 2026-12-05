@@ -1,8 +1,8 @@
 // The inactive account policy's form and dry run (#341, docs/contracts/inactivity/): the draft's rules (the same as
 // the server's, policy.json), whether the shown dry run belongs to the draft, and one line per account.
-import type { InactivityDraft, InactivityPolicy, InactivityPreview, InactivityPreviewItem } from '$lib/api/inactivity';
-import { t, type MessageKey } from '$lib/i18n';
-import { formatDate } from '$lib/i18n/format';
+import type { InactivityDraft, InactivityPolicy, InactivityPreview, InactivityPreviewItem } from '#lib/api/inactivity.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
+import { formatDate } from '#lib/i18n/format.ts';
 
 export const MAX_MONTHS = 120;
 export const MAX_EXEMPT_GROUPS = 100;

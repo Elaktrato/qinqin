@@ -6,7 +6,7 @@
 // and is removed at sign-out (context/session.svelte.ts). An answer that lands
 // after the session ended is not kept (record 0009).
 
-import type { Session } from '$lib/context/session.svelte';
+import type { Session } from '#lib/context/session.svelte.ts';
 import { loadLayout, parseLayout, serializeLayout } from './layout';
 import { loadWidgetOptions, parseWidgetOptions, withHeatmapLayout, type HeatmapLayout, type WidgetOptions } from './options';
 

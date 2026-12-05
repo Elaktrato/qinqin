@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import rowsFixture from '../../../../../docs/contracts/scheduler/limits-rows.json';
 import fixture from '../../../../../docs/contracts/scheduler/daily-limits.json';
-import { studyDay } from '$lib/time/studyDay';
+import { studyDay } from '#lib/time/studyDay.ts';
 import {
 	DEFAULT_LIMITS,
 	NO_LIMIT,

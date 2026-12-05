@@ -5,8 +5,8 @@
 // each rule as met before submit. `notCommon` is checked by the server only, so the checklist shows it as "checked
 // when you save".
 
-import { getAuthOptions, type PasswordPolicy } from '$lib/api/account';
-import { t, type MessageKey } from '$lib/i18n';
+import { getAuthOptions, type PasswordPolicy } from '#lib/api/account.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 
 export type PasswordRuleId = 'length' | 'maxLength' | 'digit' | 'upper' | 'lower' | 'special' | 'notUsername' | 'notCommon';
 

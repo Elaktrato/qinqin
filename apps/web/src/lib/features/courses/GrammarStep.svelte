@@ -3,18 +3,18 @@
 	// (grammar's lesson data), then its fill-the-gap exercises with grammar's ClozeChoice. A finished run is a grammar
 	// run (#277) as on the Grammar page; the player records the course lesson. Word order is left out (its board is
 	// the flashcards feature's).
-	import GrammarDiagram from '$lib/aids/GrammarDiagram.svelte';
+	import GrammarDiagram from '#lib/aids/GrammarDiagram.svelte';
 	import { tick } from 'svelte';
-	import { useSession } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { splitPoint } from '$lib/studycore/grammarRuns';
-	import { Button, SectionHeading } from '$lib/ui';
-	import ClozeChoice from '$lib/features/grammar/ClozeChoice.svelte';
-	import { buildExercises, clozeParts } from '$lib/features/grammar/exercises';
-	import { loadDisplayLesson, type DisplayLesson } from '$lib/features/grammar/lessonData';
-	import { recordRun } from '$lib/features/grammar/progress';
-	import { grammarHref } from '$lib/features/grammar/route';
+	import { useSession } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { splitPoint } from '#lib/studycore/grammarRuns.ts';
+	import { Button, SectionHeading } from '#lib/ui/index.ts';
+	import ClozeChoice from '#lib/features/grammar/ClozeChoice.svelte';
+	import { buildExercises, clozeParts } from '#lib/features/grammar/exercises.ts';
+	import { loadDisplayLesson, type DisplayLesson } from '#lib/features/grammar/lessonData.ts';
+	import { recordRun } from '#lib/features/grammar/progress.ts';
+	import { grammarHref } from '#lib/features/grammar/route.ts';
 
 	let { point, available, workspaceId, ondone }: { point: string; available: boolean; workspaceId: number; ondone: (score: number, total: number) => void } = $props();
 

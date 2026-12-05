@@ -1,11 +1,11 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/classes', () => ({ myAssignments: vi.fn(), markAssignment: vi.fn() }));
+vi.mock('#lib/api/classes.ts', () => ({ myAssignments: vi.fn(), markAssignment: vi.fn() }));
 
-import * as api from '$lib/api/classes';
-import type { Assignment } from '$lib/api/classes';
+import * as api from '#lib/api/classes.ts';
+import type { Assignment } from '#lib/api/classes.ts';
 import AssignedToMe from './AssignedToMe.svelte';
 
 let ctx: TestContext = testContext();

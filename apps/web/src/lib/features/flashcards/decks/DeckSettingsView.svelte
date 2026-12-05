@@ -1,22 +1,22 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { goto } from '$app/navigation';
 	import type { Component } from 'svelte';
 	import { tick, untrack } from 'svelte';
-	import DeckCardTypes from '$lib/features/flashcards/decks/DeckCardTypes.svelte';
+	import DeckCardTypes from '#lib/features/flashcards/decks/DeckCardTypes.svelte';
 	import { deleteDeck, renameDeck, saveDeckNewOrder } from '../commands/decks';
-	import { GENERAL_DECK_ID } from '$lib/studycore/types';
-	import { getFrequencyPacks } from '$lib/api/frequency';
-	import { getSchemes } from '$lib/api/schemes';
-	import type { FrequencyPack, Scheme } from '$lib/api/types';
+	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+	import { getFrequencyPacks } from '#lib/api/frequency.ts';
+	import { getSchemes } from '#lib/api/schemes.ts';
+	import type { FrequencyPack, Scheme } from '#lib/api/types.ts';
 	import { decodeOrder, deckOrderControl } from '../session/newOrderView';
 	import { flashcardsHref } from '../route';
-	import { Button, Field, Section, Select } from '$lib/ui';
+	import { Button, Field, Section, Select } from '#lib/ui/index.ts';
 	import { deleteDeckText } from './deleteText';
 	import { createDecksData } from './decksData.svelte';
 	import { deckLimitsEditor, type DeckLimitsEditorProps } from './DeckLimitsSlot';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	// `limitsEditor` is 4b's per-deck limits control (DeckLimitsSlot.ts); a test passes a stub.

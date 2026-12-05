@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../../docs/contracts/cards/session-mix.json';
 import type { FlowItem } from './cardFlow';
-import type { ReviewEvent, StudyCardKind } from '$lib/studycore/types';
-import { spaceOutReference } from '$lib/testing/spaceOutReference';
+import type { ReviewEvent, StudyCardKind } from '#lib/studycore/types.ts';
+import { spaceOutReference } from '#lib/testing/spaceOutReference.ts';
 import { fnv1a32, mixFlowQueue, mixKey, mixSession, spaceOut, typeGap, type TypeOrder } from './sessionMix';
 
 describe('docs/contracts/cards/session-mix.json keys', () => {

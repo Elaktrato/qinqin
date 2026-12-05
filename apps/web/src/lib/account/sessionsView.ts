@@ -1,8 +1,8 @@
 // What the Sessions table of Settings → Account shows, derived from
 // GET /api/account/sessions. Pure: the clock is passed in.
 
-import { t } from '$lib/i18n';
-import { formatDate, formatRelative } from '$lib/i18n/format';
+import { t } from '#lib/i18n/index.ts';
+import { formatDate, formatRelative } from '#lib/i18n/format.ts';
 
 export interface SessionDto {
 	id: number;

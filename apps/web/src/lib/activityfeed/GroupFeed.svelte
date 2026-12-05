@@ -5,7 +5,7 @@
 	// Shown only when the session may use the feed (#319 shareActivity, checked by the page).
 	//
 	// API: <GroupFeed groupId />
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		feedPreview,
 		groupFeed,
@@ -15,12 +15,12 @@
 		type FeedItem,
 		type FeedKinds,
 		type FeedSharing
-	} from '$lib/api/activityFeed';
-	import { useApp } from '$lib/context/context';
-	import { getLanguage, t, type MessageKey } from '$lib/i18n';
-	import { formatDay, languageName } from '$lib/i18n/format';
-	import PersonSafety from '$lib/safety/PersonSafety.svelte';
-	import { Button, Section } from '$lib/ui';
+	} from '#lib/api/activityFeed.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { getLanguage, t, type MessageKey } from '#lib/i18n/index.ts';
+	import { formatDay, languageName } from '#lib/i18n/format.ts';
+	import PersonSafety from '#lib/safety/PersonSafety.svelte';
+	import { Button, Section } from '#lib/ui/index.ts';
 	import { FEED_KINDS, itemMessage, noKinds, visibleItems } from './feed';
 
 	let { groupId }: { groupId: number } = $props();

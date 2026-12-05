@@ -2,10 +2,10 @@
 	// The contrast check of the theme editor (#311, docs/contracts/themes/contrast.json): every review pair with its
 	// ratio, the minimum and the result in words (never by colour alone). A failing text pair (4.5:1) blocks saving; a
 	// failing 3:1 pair (grades, accents) is a warning. Live: it follows the draft as it changes.
-	import { t } from '$lib/i18n';
-	import { formatNumber } from '$lib/i18n/format';
-	import type { Check } from '$lib/theme/contrast';
-	import { MIN_TEXT } from '$lib/theme/contrast';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import type { Check } from '#lib/theme/contrast.ts';
+	import { MIN_TEXT } from '#lib/theme/contrast.ts';
 	import { tokenLabel } from './labels';
 
 	let { checks }: { checks: readonly Check[] } = $props();

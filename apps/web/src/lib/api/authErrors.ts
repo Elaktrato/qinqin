@@ -1,5 +1,5 @@
-import { ApiError, apiErrorBody } from "$lib/api/client";
-import { t } from "$lib/i18n";
+import { ApiError, apiErrorBody } from "#lib/api/client.ts";
+import { t } from "#lib/i18n/index.ts";
 import { apiErrorText, errorText } from "./apiErrors";
 
 /** Which form asks: sign-in says "sign-in attempts", the others "attempts" (rate_limited wording). */

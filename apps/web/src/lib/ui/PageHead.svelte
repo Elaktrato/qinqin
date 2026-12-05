@@ -15,7 +15,7 @@
 	//   focusable  the title takes script focus (tabindex="-1"), for a view change
 	//   actions    a snippet at the end of the bar
 	import type { Snippet } from 'svelte';
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import IconButton from './IconButton.svelte';
 
 	let {

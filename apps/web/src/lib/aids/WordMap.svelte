@@ -5,13 +5,13 @@
 	// links: a compound to its page, any other to the search. "Show as text" prints the map as lines. No motion.
 	// Readings follow the romanisation settings. Opt out: Settings > Study > Visual aids.
 	// Rules: lib/aids/wordMap.ts, docs/contracts/aids/word-map.json.
-	import { getCompounds } from '$lib/api/compounds';
-	import { existingApp } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { glossLang, readingLang, studyLang } from '$lib/i18n/lang';
-	import type { Confusion } from '$lib/features/practice/lookAlikes/confused';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { Button } from '$lib/ui';
+	import { getCompounds } from '#lib/api/compounds.ts';
+	import { existingApp } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { glossLang, readingLang, studyLang } from '#lib/i18n/lang.ts';
+	import type { Confusion } from '#lib/features/practice/lookAlikes/confused.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { Button } from '#lib/ui/index.ts';
 	import { useVisualAids } from './useAids';
 	import { branchName, buildWordMap, wordMapText, type CompoundGroup, type MapBranch, type WordMapInput } from './wordMap';
 

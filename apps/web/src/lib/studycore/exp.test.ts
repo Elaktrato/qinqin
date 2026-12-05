@@ -16,11 +16,11 @@ import {
 } from './exp';
 import streakFixture from '../../../../../docs/contracts/scheduler/streak.json';
 import xpFixture from '../../../../../docs/contracts/scheduler/xp.json';
-import { studyDay, type ZoneChange } from '$lib/time/studyDay';
+import { studyDay, type ZoneChange } from '#lib/time/studyDay.ts';
 import type { ReviewEvent, ReviewGrade, StudyCardKind } from './types';
-import { grammarPayload } from '$lib/events/eventPayloads';
+import { grammarPayload } from '#lib/events/eventPayloads.ts';
 import { parseGrammarRun, type GrammarRun } from './grammarRuns';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 // Read with JSON.parse, not imported: a JSON import turns 1e999 into null, the
 // fixture means Infinity (what JSON.parse makes of a stored 1e999).

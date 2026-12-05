@@ -4,9 +4,9 @@
 // link the plan started from, so the missing words are added rather than taken for words the learner took out. A
 // second skip is the PartialPushError it is.
 
-import { loadRawStudyData, type StudyState } from '$lib/studycore/data';
-import { pushStudy } from '$lib/studycore/commands/write';
-import { PartialPushError } from '$lib/sync/push';
+import { loadRawStudyData, type StudyState } from '#lib/studycore/data.ts';
+import { pushStudy } from '#lib/studycore/commands/write.ts';
+import { PartialPushError } from '#lib/sync/push.ts';
 import { planSharedImport, type ImportPlan, type SharedImportSource } from './sharedImport';
 
 export async function pushSharedImport(study: StudyState, workspaceId: number, source: SharedImportSource, plan: ImportPlan): Promise<void> {

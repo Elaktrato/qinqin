@@ -59,7 +59,7 @@ export async function run(ctx) {
 	await rec.step('study: grade a card, go BACK, regrade it; the server holds the replacement exactly once', async () => {
 		// A direct visit to the Study place opens the study modal over it (#356).
 		await ctx.cdp.eval("location.assign('/study')");
-		await clickNamed(ctx.cdp, 'Start studying', { timeout: 40_000 });
+		await clickNamed(ctx.cdp, 'Start · ', { timeout: 40_000 });
 		await waitFor('the session', async () => (await where(ctx.cdp)).path === '/study/session', { timeout: 20_000 });
 		const seen = [];
 		const next = async () => {

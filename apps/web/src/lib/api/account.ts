@@ -1,5 +1,5 @@
 import { api } from './client';
-import type { SessionDto } from '$lib/account/sessionsView';
+import type { SessionDto } from '#lib/account/sessionsView.ts';
 import type { LoginBody } from './mfa';
 
 export interface ChangePasswordBody {

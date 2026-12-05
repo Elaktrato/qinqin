@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { downloadUrl } from '$lib/native/files';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { apiErrorBody } from '$lib/api/client';
-	import { createServerBackup } from '$lib/api/backup';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { downloadUrl } from '#lib/native/files.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { apiErrorBody } from '#lib/api/client.ts';
+	import { createServerBackup } from '#lib/api/backup.ts';
 	import { PARTS, backupError, canCreate, includeBody, restoreSteps, securityNote } from './serverBackupView';
 	import { tick } from 'svelte';
 	import ReauthFields from './ReauthFields.svelte';
 	import { reauthBody, reauthFocus, reauthNeedsCode } from './reauth';
-	import { Button, Section } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	import { Button, Section } from '#lib/ui/index.ts';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	let { assign = (u: string) => void downloadUrl(u, 'qinqin-server-backup.tar.gz') }: { assign?: (url: string) => void } = $props();

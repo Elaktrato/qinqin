@@ -3,9 +3,9 @@
 // here the way CSS `color-mix(in srgb, …)` does, and measured.
 import { describe, expect, it } from 'vitest';
 import source from './Face.svelte?raw';
-import { MIN_TEXT, ratio } from '$lib/theme/contrast';
-import { cssVariables, derive, type TokenName } from '$lib/theme/derive';
-import { BUILTIN_THEMES, over } from '$lib/theme/testing/builtinThemes';
+import { MIN_TEXT, ratio } from '#lib/theme/contrast.ts';
+import { cssVariables, derive, type TokenName } from '#lib/theme/derive.ts';
+import { BUILTIN_THEMES, over } from '#lib/theme/testing/builtinThemes.ts';
 
 const css = source.slice(source.indexOf('<style>'));
 

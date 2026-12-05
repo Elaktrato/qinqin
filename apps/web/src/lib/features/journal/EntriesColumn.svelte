@@ -3,18 +3,18 @@
 	// the list), the entries as hairline rows with their date and title, a
 	// dot for a reviewed entry, Ideas for today, the conversation partner, and the photo/settings
 	// actions at the bottom. The list is the cached per-workspace store.
-	import { t } from '$lib/i18n';
-	import { formatDay } from '$lib/i18n/format';
-	import { studyLang } from '$lib/i18n/lang';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDay } from '#lib/i18n/format.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
 	import { onMount } from 'svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import IconButton from '$lib/ui/IconButton.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
 	import { photoObjectUrl } from './api';
 	import { entryLabel } from './entryLabel';
 	import { journalEntriesFor } from './journalEntries.svelte';
 	import { clearDraft, loadDraft } from './photoDraftStore';
 	import { journalHref } from './route';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	let {

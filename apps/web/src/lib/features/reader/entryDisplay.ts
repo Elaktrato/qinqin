@@ -1,12 +1,12 @@
 // What an entry card in the lookup popup shows, derived from one lookup
 // result. Pure, so the display rules are tested without rendering.
-import { t } from '$lib/i18n';
-import { parseSenseRich, richGlossesFor, type RichInfo, type RichNode } from '$lib/entry/richGloss';
-import { formatNumber } from '$lib/i18n/format';
-import type { LookupResult } from '$lib/api/types';
-import { formatReading } from '$lib/languages/format';
-import { MARK_TAGS, unitsOf } from '$lib/entry/entrySenses';
-import { TAG_ANTONYM, TAG_READING, TAG_SHORT, type SenseMark } from '$lib/entry/senseDisplay';
+import { t } from '#lib/i18n/index.ts';
+import { parseSenseRich, richGlossesFor, type RichInfo, type RichNode } from '#lib/entry/richGloss.ts';
+import { formatNumber } from '#lib/i18n/format.ts';
+import type { LookupResult } from '#lib/api/types.ts';
+import { formatReading } from '#lib/languages/format.ts';
+import { MARK_TAGS, unitsOf } from '#lib/entry/entrySenses.ts';
+import { TAG_ANTONYM, TAG_READING, TAG_SHORT, type SenseMark } from '#lib/entry/senseDisplay.ts';
 import { SENSES_VISIBLE } from './showMore';
 
 type Sense = LookupResult['senses'][number];

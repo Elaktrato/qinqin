@@ -1,11 +1,11 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 vi.mock('$app/navigation', () => ({ goto }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn(),
 	invalidateStudyHistory: vi.fn(),
 	getStudyData: vi.fn(() => Promise.resolve({ decks: [], cards: [] }))
@@ -17,18 +17,18 @@ vi.mock('../commands/decks', async (importOriginal) => ({
 	saveDeckCardTypes: vi.fn(),
 	saveDeckNewOrder: vi.fn()
 }));
-vi.mock('$lib/api/frequency', () => ({ getFrequencyPacks: vi.fn(async () => []) }));
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(async () => []) }));
+vi.mock('#lib/api/frequency.ts', () => ({ getFrequencyPacks: vi.fn(async () => []) }));
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(async () => []) }));
 
-import { loadStudyHistory } from '$lib/studycore/data';
-import { getFrequencyPacks } from '$lib/api/frequency';
-import { getSchemes } from '$lib/api/schemes';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { getFrequencyPacks } from '#lib/api/frequency.ts';
+import { getSchemes } from '#lib/api/schemes.ts';
 import { deleteDeck, renameDeck, saveDeckCardTypes, saveDeckNewOrder } from '../commands/decks';
-import type { Deck, StudyCard } from '$lib/studycore/types';
-import { primaryActions } from '$lib/ui/testing/primary';
+import type { Deck, StudyCard } from '#lib/studycore/types.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import DeckSettingsView from './DeckSettingsView.svelte';
 import LimitsStub from './testing/LimitsStub.svelte';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 let ctx: TestContext = testContext();
 beforeEach(() => {

@@ -13,6 +13,18 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   (known, `knownBox`), 4 `mature`, 5 `mastered`. Web `grammarStage`, `scriptStage`; Go `stages.Grammar`,
   `stages.Script`. Nothing stored changes.
 
+## #428 — scheduler: ts-fsrs 6.0.1, still FSRS-6 (contract 139)
+
+- **`scheduler/fsrs.json`, `next-intervals.json`, `optimizer-steps.json`, `vacation-schedule.json`,
+  `drills/schedule.json`, `drills/pick.json`, `grammar/review.json`** are regenerated from ts-fsrs 6.0.1 (`tsFsrs`),
+  used as before (`fsrs({w})`, the FSRS-6 model, fuzz off). Two answers change, stability and difficulty do not:
+  - **Hard on a new card** is due after 5 min 30 s (330 000 ms), the mean of the 1 m and 10 m learning steps to the
+    second; ts-fsrs 5.4.2 rounded it to 6 min. Its short label stays `6m` (half up).
+  - **The maximum interval** is enforced exactly: a card at the cap gets `scheduled_days` 36500 and every grade
+    gives 36 500 days; 5.4.2 reported 36502 (and 36501/36502 for Good/Easy in `next-intervals.json`).
+- Weight migration is ts-fsrs 6's `clipFSRS6Parameters` then `migrateFSRS6Parameters` (ts-fsrs 5's
+  `migrateParameters` split in two; same results), retrievability its FSRS-6 `forgettingCurve`.
+
 ## #356 — settings, keyed: the five places and the workspace order (contract 138)
 
 - **`settings/nav-layout.json`**: the new default bar is the five places `study`, `reader`, `search`, `stats`,

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { EntryBase } from '$lib/api/types';
+import type { EntryBase } from '#lib/api/types.ts';
 import { loadEntryExtras } from './extras';
 
 const char = (id: number, written: string): EntryBase =>

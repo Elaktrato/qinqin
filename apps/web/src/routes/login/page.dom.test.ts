@@ -1,15 +1,15 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 
 const fakes = vi.hoisted(() => ({ signIn: vi.fn(), completeMfa: vi.fn(), completeEmailLogin: vi.fn() }));
-vi.mock('$lib/api/account', () => ({ getAuthOptions: vi.fn() }));
-vi.mock('$lib/api/mfa', () => ({ mfaSendEmail: vi.fn(), emailLoginStart: vi.fn() }));
+vi.mock('#lib/api/account.ts', () => ({ getAuthOptions: vi.fn() }));
+vi.mock('#lib/api/mfa.ts', () => ({ mfaSendEmail: vi.fn(), emailLoginStart: vi.fn() }));
 
 const { signIn: login } = fakes;
-import { getAuthOptions } from '$lib/api/account';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { getAuthOptions } from '#lib/api/account.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import Page from './+page.svelte';
 
 let ctx: TestContext = testContext({ user: null });

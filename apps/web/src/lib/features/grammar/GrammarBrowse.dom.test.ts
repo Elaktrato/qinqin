@@ -1,15 +1,15 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(async () => []) }));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(async () => []) }));
 vi.mock('./review/review', () => ({ loadReview: vi.fn() }));
 vi.mock('./browse', async (orig) => ({ ...(await orig<typeof import('./browse')>()), browseView: vi.fn() }));
 
 import { browseView } from './browse';
 import { loadReview } from './review/review';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import GrammarBrowse from './GrammarBrowse.svelte';
 
 let ctx: TestContext = testContext();

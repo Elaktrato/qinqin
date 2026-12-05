@@ -1,11 +1,11 @@
 // "Practise my mistakes" (#227): the notebook's cards that are due now become a flashcards session limited to them
 // (a card is never asked before it is due: FSRS would count it as a review and spend its spacing).
 
-import { DEFAULT_CONFIG, newSessionSeed, type StudySessionConfig } from '$lib/features/flashcards/session/session';
-import { scheduleFor } from '$lib/studycore/scheduler';
-import { isDueNow, type StudyContext } from '$lib/studycore/studyContext';
-import { isSuspended } from '$lib/studycore/suspend';
-import { CARD_KINDS, type ReviewEvent, type StudyCard } from '$lib/studycore/types';
+import { DEFAULT_CONFIG, newSessionSeed, type StudySessionConfig } from '#lib/features/flashcards/session/session.ts';
+import { scheduleFor } from '#lib/studycore/scheduler.ts';
+import { isDueNow, type StudyContext } from '#lib/studycore/studyContext.ts';
+import { isSuspended } from '#lib/studycore/suspend.ts';
+import { CARD_KINDS, type ReviewEvent, type StudyCard } from '#lib/studycore/types.ts';
 
 /**
  * dueCardIds: the cards of the list whose schedule is due at `now` (none on a

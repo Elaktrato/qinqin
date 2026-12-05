@@ -7,7 +7,7 @@
 // (no list, a bad descriptor, a slice that does not load) leaves the system
 // stack that follows the pack family in hanziStack: silent by design.
 
-import { getFonts, type FontList, type InstalledFontFace } from '$lib/api/fonts';
+import { getFonts, type FontList, type InstalledFontFace } from '#lib/api/fonts.ts';
 import { installedFaces, packFamily, type InstalledFaces } from './hanzi';
 
 /** The slice of a FontFaceSet (document.fonts) used here. */

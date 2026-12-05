@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
-	import { errorText } from '$lib/api/apiErrors';
+	import { isImeKey } from '#lib/ui/ime.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { onMount, tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import type { Dictionary, Workspace } from '$lib/api/types';
-	import { dictionaryHint } from '$lib/languages/coverage';
-	import { HIDDEN_DICTIONARIES_KEY, hiddenDictionaries } from '$lib/workspace/dictionaryVisibility';
-	import { languageLabel } from '$lib/languages';
-	import { Button } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
+	import { t } from '#lib/i18n/index.ts';
+	import type { Dictionary, Workspace } from '#lib/api/types.ts';
+	import { dictionaryHint } from '#lib/languages/coverage.ts';
+	import { HIDDEN_DICTIONARIES_KEY, hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { Button } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	// Inline panel choosing which dictionaries of the workspace's language

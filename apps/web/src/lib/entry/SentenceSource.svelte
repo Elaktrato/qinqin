@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import type { SentenceSource } from '$lib/api/types';
+	import { t } from '#lib/i18n/index.ts';
+	import type { SentenceSource } from '#lib/api/types.ts';
 	import { sourceLabel, sourceText } from './sentenceSource';
 
 	/**

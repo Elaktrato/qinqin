@@ -1,9 +1,9 @@
-import { IDENTITY_CLOCK } from '$lib/studycore/studyClock';
+import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import type { Schedule } from '$lib/studycore/scheduler';
-import type { Deck, ReviewEvent, ReviewGrade, StudyCard, StudyCardKind } from '$lib/studycore/types';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import type { Schedule } from '#lib/studycore/scheduler.ts';
+import type { Deck, ReviewEvent, ReviewGrade, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
 import {
 	WORD_STATES,
 	emptyCounts,
@@ -11,7 +11,7 @@ import {
 	wordStateShares,
 	wordStateSummary
 } from './wordStates';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 const NOW = new Date('2026-11-14T12:00:00.000Z');
 

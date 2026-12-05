@@ -1,10 +1,10 @@
 // The training and evaluation input: each canonical card's valid reviews
 // in replay order, reduced to (days since the previous review, grade).
 
-import { isValidReview, sortedReviews } from '$lib/studycore/scheduler';
-import type { ReviewEvent } from '$lib/studycore/types';
+import { isValidReview, sortedReviews } from '#lib/studycore/scheduler.ts';
+import type { ReviewEvent } from '#lib/studycore/types.ts';
 import { dateDiffInDays } from 'ts-fsrs';
-import { feedInstants, type StudyClock } from '$lib/studycore/studyClock';
+import { feedInstants, type StudyClock } from '#lib/studycore/studyClock.ts';
 import type { Step } from './model';
 
 export interface Dataset {

@@ -1,9 +1,9 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/adminUsers', () => ({
+vi.mock('#lib/api/adminUsers.ts', () => ({
 	listUsers: vi.fn(),
 	createUser: vi.fn(),
 	patchUser: vi.fn(),
@@ -14,11 +14,11 @@ vi.mock('$lib/api/adminUsers', () => ({
 	deleteUser: vi.fn(),
 	resetUserMfa: vi.fn()
 }));
-vi.mock('$lib/api/account', () => ({ getAuthOptions: vi.fn() }));
+vi.mock('#lib/api/account.ts', () => ({ getAuthOptions: vi.fn() }));
 
-import * as adminUsers from '$lib/api/adminUsers';
-import { getAuthOptions } from '$lib/api/account';
-import { primaryActions } from '$lib/ui/testing/primary';
+import * as adminUsers from '#lib/api/adminUsers.ts';
+import { getAuthOptions } from '#lib/api/account.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import UsersAdmin from './UsersAdmin.svelte';
 
 let ctx: TestContext = testContext();
@@ -442,14 +442,14 @@ describe('UsersAdmin: taking another administrator out of the way', () => {
 	});
 });
 
-vi.mock('$lib/api/avatar', () => ({ removeUserAvatar: vi.fn(async () => undefined), avatarObjectUrl: vi.fn(async () => 'blob:pic') }));
+vi.mock('#lib/api/avatar.ts', () => ({ removeUserAvatar: vi.fn(async () => undefined), avatarObjectUrl: vi.fn(async () => 'blob:pic') }));
 
 describe('UsersAdmin: profile pictures (#189)', () => {
 	const pic = '/api/avatars/2/0123456789abcdef0123456789abcdef';
 
 	it('shows each picture beside the name and the letter without one', async () => {
 		vi.mocked(adminUsers.listUsers).mockResolvedValue([dto(1, { admin: true }), dto(2, { avatarUrl: pic })] as never);
-		const { avatarObjectUrl } = await import('$lib/api/avatar');
+		const { avatarObjectUrl } = await import('#lib/api/avatar.ts');
 		render(UsersAdmin, { context: ctx.context });
 		const row2 = (await screen.findByRole('rowheader', { name: /user2/ })).closest('tr')!;
 		await waitFor(() => expect(row2.querySelector('img')?.getAttribute('src')).toBe('blob:pic'));
@@ -460,7 +460,7 @@ describe('UsersAdmin: profile pictures (#189)', () => {
 
 	it('removes a picture after the confirmation, says so and reloads the list', async () => {
 		vi.mocked(adminUsers.listUsers).mockResolvedValue([dto(1, { admin: true }), dto(2, { avatarUrl: pic })] as never);
-		const { removeUserAvatar } = await import('$lib/api/avatar');
+		const { removeUserAvatar } = await import('#lib/api/avatar.ts');
 		render(UsersAdmin, { context: ctx.context });
 		const row = (await screen.findByRole('rowheader', { name: /user2/ })).closest('tr')!;
 		await fireEvent.click(within(row).getByRole('button', { name: 'Remove profile picture' }));
@@ -475,7 +475,7 @@ describe('UsersAdmin: removing a picture asks first', () => {
 	const pic = '/api/avatars/2/0123456789abcdef0123456789abcdef';
 	it('confirms before it removes, and Cancel removes nothing', async () => {
 		vi.mocked(adminUsers.listUsers).mockResolvedValue([dto(1, { admin: true }), dto(2, { avatarUrl: pic })] as never);
-		const { removeUserAvatar } = await import('$lib/api/avatar');
+		const { removeUserAvatar } = await import('#lib/api/avatar.ts');
 		render(UsersAdmin, { context: ctx.context });
 		const row = (await screen.findByRole('rowheader', { name: /user2/ })).closest('tr')!;
 		await fireEvent.click(within(row).getByRole('button', { name: 'Remove profile picture' }));

@@ -1,32 +1,32 @@
 import type { MockInstance } from 'vitest';
-import { studyDay as studyDayOf } from '$lib/time/studyDay';
+import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
-import { EventLog } from '$lib/events';
-import { testContext, type TestContext } from '$lib/testing/context';
+import { EventLog } from '#lib/events/index.ts';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
-vi.mock('$lib/widgets/layout', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/widgets/layout')>()),
+vi.mock('#lib/widgets/layout.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/widgets/layout.ts')>()),
 	loadLayout: vi.fn(async () => null)
 }));
-vi.mock('$lib/widgets/registry', () => ({ allWidgets: vi.fn(() => []) }));
-vi.mock('$lib/api/account', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/account')>()),
+vi.mock('#lib/widgets/registry.ts', () => ({ allWidgets: vi.fn(() => []) }));
+vi.mock('#lib/api/account.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/account.ts')>()),
 	getAuthOptions: vi.fn(() => Promise.reject(new Error('offline')))
 }));
-vi.mock('$lib/milestones/loadMilestones', () => ({ loadMilestones: vi.fn(), markSeen: vi.fn() }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/milestones/loadMilestones.ts', () => ({ loadMilestones: vi.fn(), markSeen: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	onStudyChange: vi.fn(() => () => {})
 }));
 
-import { allWidgets } from '$lib/widgets/registry';
-import { loadMilestones, markSeen, type MilestonesView } from '$lib/milestones/loadMilestones';
-import { onStudyChange } from '$lib/studycore/data';
+import { allWidgets } from '#lib/widgets/registry.ts';
+import { loadMilestones, markSeen, type MilestonesView } from '#lib/milestones/loadMilestones.ts';
+import { onStudyChange } from '#lib/studycore/data.ts';
 import Page from './+page.svelte';
 
 // The session's event log (record 0009): its methods, faked on the class.
@@ -176,7 +176,7 @@ describe('home heading (#358 Main board)', () => {
 
 describe('home with a feature switched off', () => {
 	it('shows no widget of a switched-off feature', async () => {
-		const actual = await vi.importActual<typeof import('$lib/widgets/registry')>('$lib/widgets/registry');
+		const actual = await vi.importActual<typeof import('#lib/widgets/registry.ts')>('#lib/widgets/registry.ts');
 		vi.mocked(allWidgets).mockImplementation((states, language) =>
 			actual.allWidgets(states, language, [])
 		);
@@ -193,7 +193,7 @@ describe('home with a feature switched off', () => {
 	});
 
 	it('shows no Stats widget while Stats is switched off; the other features stay (#295)', async () => {
-		const actual = await vi.importActual<typeof import('$lib/widgets/registry')>('$lib/widgets/registry');
+		const actual = await vi.importActual<typeof import('#lib/widgets/registry.ts')>('#lib/widgets/registry.ts');
 		vi.mocked(allWidgets).mockImplementation((states, language) => actual.allWidgets(states, language, []));
 		const on = [{ id: 'flashcards', enabled: true }];
 		ctx.session.features.set({ list: [...on, { id: 'stats', enabled: true }], status: 'ready' });

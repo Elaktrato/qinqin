@@ -1,11 +1,11 @@
 <script lang="ts">
 	// A check question of a lesson or test (#222, #224): the prompt (a word to give the meaning of, a meaning to give
 	// the word of, a word to hear, a word to give the reading of, or a sentence with a gap to fill) and its choices. The run (run.svelte.ts) holds the answer; this shows it.
-	import PlayButton from '$lib/components/PlayButton.svelte';
-	import { ChoiceList } from '$lib/ui';
-	import { studyLang } from '$lib/i18n/lang';
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import { ChoiceList } from '#lib/ui/index.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { Question, WordInfo } from './flow';
 
 	let {

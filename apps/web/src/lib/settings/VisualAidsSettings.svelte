@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { useSession } from '$lib/context/context';
-	import { readingLang, studyLang } from '$lib/i18n/lang';
-	import GrammarDiagram from '$lib/aids/GrammarDiagram.svelte';
-	import ToneText from '$lib/aids/ToneText.svelte';
-	import type { DiagramPart } from '$lib/aids/diagrams';
-	import WordMap from '$lib/aids/WordMap.svelte';
-	import type { MapBranch } from '$lib/aids/wordMap';
-	import { AID_KEYS, readVisualAids, visualAidPatch, type AidKey } from '$lib/aids/visualAids';
-	import Section from '$lib/ui/Section.svelte';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
+	import GrammarDiagram from '#lib/aids/GrammarDiagram.svelte';
+	import ToneText from '#lib/aids/ToneText.svelte';
+	import type { DiagramPart } from '#lib/aids/diagrams.ts';
+	import WordMap from '#lib/aids/WordMap.svelte';
+	import type { MapBranch } from '#lib/aids/wordMap.ts';
+	import { AID_KEYS, readVisualAids, visualAidPatch, type AidKey } from '#lib/aids/visualAids.ts';
+	import Section from '#lib/ui/Section.svelte';
 
 	// Settings > Study > Visual aids (#212, #276): one switch per aid, with a preview. Stored in the workspace's
 	// settings (synced and part of a backup); the rules are in lib/aids/visualAids.ts.

@@ -2,13 +2,13 @@
 	// Settings → Admin → Groups (#313): every group of the server with its counts (a group without a group admin
 	// says so), a form to make one, and the group's management view.
 	import { onMount, tick } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { adminCreateGroup, adminGroups, type AdminGroup } from '$lib/api/groups';
-	import { t } from '$lib/i18n';
-	import { Button, Chip, Field, Section } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { adminCreateGroup, adminGroups, type AdminGroup } from '#lib/api/groups.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Chip, Field, Section } from '#lib/ui/index.ts';
 	import GroupAdminDetail from './GroupAdminDetail.svelte';
 	import PermissionDefaults from './PermissionDefaults.svelte';
-	import DefaultsEditor from '$lib/groups/defaults/DefaultsEditor.svelte';
+	import DefaultsEditor from '#lib/groups/defaults/DefaultsEditor.svelte';
 
 	let groups = $state<AdminGroup[]>([]);
 	let loaded = $state(false);

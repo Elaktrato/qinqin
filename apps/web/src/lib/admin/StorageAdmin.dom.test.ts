@@ -1,12 +1,12 @@
-import { testContext } from '$lib/testing/context';
+import { testContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../docs/contracts/storage/storage.json';
 import quotas from '../../../../../docs/contracts/storage/quotas.json';
-import type { OrphansAnswer, QuotasAnswer, StorageAnswer, StorageFilesPage } from '$lib/api/adminStorage';
+import type { OrphansAnswer, QuotasAnswer, StorageAnswer, StorageFilesPage } from '#lib/api/adminStorage.ts';
 
-vi.mock('$lib/api/adminStorage', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/adminStorage')>()),
+vi.mock('#lib/api/adminStorage.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/adminStorage.ts')>()),
 	getStorage: vi.fn(),
 	refreshStorage: vi.fn(),
 	getStorageUsers: vi.fn(),
@@ -18,9 +18,9 @@ vi.mock('$lib/api/adminStorage', async (importOriginal) => ({
 	getOrphans: vi.fn(async () => structuredClone(quotas.answers.orphans.answer)),
 	removeOrphans: vi.fn(async () => structuredClone(quotas.answers.removeOrphans.answer))
 }));
-vi.mock('$lib/api/groups', () => ({ adminGroups: vi.fn(async () => [{ id: 7, name: 'Family' }]) }));
-vi.mock('$lib/api/adminUsers', () => ({ listUsers: vi.fn(async () => [{ id: 5, username: 'alice' }, { id: 6, username: 'carol' }]) }));
-import * as api from '$lib/api/adminStorage';
+vi.mock('#lib/api/groups.ts', () => ({ adminGroups: vi.fn(async () => [{ id: 7, name: 'Family' }]) }));
+vi.mock('#lib/api/adminUsers.ts', () => ({ listUsers: vi.fn(async () => [{ id: 5, username: 'alice' }, { id: 6, username: 'carol' }]) }));
+import * as api from '#lib/api/adminStorage.ts';
 import StorageAdmin from './StorageAdmin.svelte';
 
 const answer = structuredClone(fixture.answer) as unknown as StorageAnswer;

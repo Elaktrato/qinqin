@@ -4,15 +4,15 @@
 	// (naming the other shortcut) and saves the rest to the user-global row `shortcuts`
 	// (docs/contracts/shortcuts/). Reset puts one shortcut back to its defaults, Reset all every one.
 	// Fixed shortcuts (widget conventions) are listed but can't be changed.
-	import { t } from '$lib/i18n';
-	import { useApp } from '$lib/context/context';
-	import { learnerKeys } from '$lib/shortcuts/bindings';
-	import { keyOfEvent, RESERVED_PRESS } from '$lib/shortcuts/keys';
-	import { keyLabel, pressLabel } from '$lib/shortcuts/labels';
-	import { SCOPES, SHORTCUTS, shortcutDef, type ShortcutDef } from '$lib/shortcuts/registry';
-	import ShortcutKeys from '$lib/shortcuts/ShortcutKeys.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import Section from '$lib/ui/Section.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { learnerKeys } from '#lib/shortcuts/bindings.ts';
+	import { keyOfEvent, RESERVED_PRESS } from '#lib/shortcuts/keys.ts';
+	import { keyLabel, pressLabel } from '#lib/shortcuts/labels.ts';
+	import { SCOPES, SHORTCUTS, shortcutDef, type ShortcutDef } from '#lib/shortcuts/registry.ts';
+	import ShortcutKeys from '#lib/shortcuts/ShortcutKeys.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import Section from '#lib/ui/Section.svelte';
 
 	const store = useApp().shortcuts;
 	const uid = $props.id();

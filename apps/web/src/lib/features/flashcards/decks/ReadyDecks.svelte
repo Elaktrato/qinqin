@@ -2,14 +2,14 @@
 	// Ready-made decks (#360, Decks board "Ready-made decks"): the starter decks of the most common words and the level
 	// decks of the installed packs, which the deck list used to carry under its own decks. They keep their own
 	// components; the page gives them a head and the learner's cards to compare with.
-	import { t } from '$lib/i18n';
-	import { knownEntries } from '$lib/studycore/known';
+	import { t } from '#lib/i18n/index.ts';
+	import { knownEntries } from '#lib/studycore/known.ts';
 	import { createDecksData } from './decksData.svelte';
-	import { PageHead, Skeleton, StateNote } from '$lib/ui';
+	import { PageHead, Skeleton, StateNote } from '#lib/ui/index.ts';
 	import SystemDecks from './SystemDecks.svelte';
 	import StarterDecks from './StarterDecks.svelte';
 	import { flashcardsHref } from '../route';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	const store = createDecksData(session);

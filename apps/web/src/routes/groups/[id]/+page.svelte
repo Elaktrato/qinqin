@@ -1,9 +1,9 @@
 <script lang="ts">
 	// One group (#313): its members' view, and its group admins' tools.
 	import { page } from '$app/state';
-	import { t } from '$lib/i18n';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import GroupPage from '$lib/groups/GroupPage.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import GroupPage from '#lib/groups/GroupPage.svelte';
 
 	function parseId(raw: string | undefined): number | null {
 		if (!raw || !/^\d+$/.test(raw)) return null;

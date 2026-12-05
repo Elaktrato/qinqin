@@ -1,7 +1,7 @@
 // User groups (#313, docs/contracts/groups/): the caller's groups, the group
 // admins' routes and the server administrator's.
 import { api } from './client';
-import type { Reauth } from '$lib/admin/reauth';
+import type { Reauth } from '#lib/admin/reauth.ts';
 import type { InviteDto } from './adminSettings';
 
 export type GroupRole = 'member' | 'groupAdmin';

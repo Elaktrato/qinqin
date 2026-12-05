@@ -5,7 +5,7 @@
 	// reported (#329). Plain text only: rendered with text interpolation, never as HTML.
 	//
 	// API: <DeckFeedback deckId mine imported rating imports myRating authorName groupId? />
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		addDeckComment,
 		deckComments,
@@ -15,12 +15,12 @@
 		unrateSharedDeck,
 		type DeckComment,
 		type DeckRating
-	} from '$lib/api/sharedDecks';
-	import { useApp } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { formatDate } from '$lib/i18n/format';
-	import ReportDialog from '$lib/safety/ReportDialog.svelte';
-	import { Button } from '$lib/ui';
+	} from '#lib/api/sharedDecks.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDate } from '#lib/i18n/format.ts';
+	import ReportDialog from '#lib/safety/ReportDialog.svelte';
+	import { Button } from '#lib/ui/index.ts';
 	import { cleanComment, COMMENT_MAX, formatRating, STARS } from './feedback';
 
 	let {

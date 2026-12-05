@@ -1,5 +1,5 @@
-import type { AuditEvent, AuthSettings, EmailPolicy, Registration } from '$lib/api/adminSettings';
-import { t, type MessageKey } from '$lib/i18n';
+import type { AuditEvent, AuthSettings, EmailPolicy, Registration } from '#lib/api/adminSettings.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 
 type Choice<V> = { value: V; readonly label: string; readonly hint: string };
 

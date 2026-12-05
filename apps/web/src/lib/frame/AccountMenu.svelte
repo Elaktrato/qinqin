@@ -8,16 +8,16 @@
 	// Escape closes the whole menu. A restricted session (forced password
 	// change, MFA enrolment) gets Sources (an open page) and Sign out only.
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { requestSignOut } from '$lib/account/signOut';
-	import { canChangeServer, changeServer } from '$lib/native';
-	import { type ThemeStore } from '$lib/theme/store.svelte';
-	import Icon from '$lib/ui/Icon.svelte';
-	import Menu from '$lib/ui/Menu.svelte';
-	import MenuItem from '$lib/ui/MenuItem.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { requestSignOut } from '#lib/account/signOut.ts';
+	import { canChangeServer, changeServer } from '#lib/native/index.ts';
+	import { type ThemeStore } from '#lib/theme/store.svelte.ts';
+	import Icon from '#lib/ui/Icon.svelte';
+	import Menu from '#lib/ui/Menu.svelte';
+	import MenuItem from '#lib/ui/MenuItem.svelte';
 	import Avatar from './Avatar.svelte';
 	import ThemeMenuItems from './ThemeMenuItems.svelte';
-	import { useApp, useOptionalSession } from '$lib/context/context';
+	import { useApp, useOptionalSession } from '#lib/context/context.ts';
 	const app = useApp();
 	// #319: no quick theme switch when the caller's groups fix the theme.
 	const optionalSession = useOptionalSession();

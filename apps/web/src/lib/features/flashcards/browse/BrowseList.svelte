@@ -6,10 +6,10 @@
 	// in selection mode (a long press, or the Select button) a tap toggles it
 	// and every row shows a checkbox; Shift-click selects a range.
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { studyLang, wordReadingLang } from '$lib/i18n/lang';
-	import { Chip } from '$lib/ui';
-	import type { RomanisationView } from '$lib/languages/useRomanisation';
+	import { t } from '#lib/i18n/index.ts';
+	import { studyLang, wordReadingLang } from '#lib/i18n/lang.ts';
+	import { Chip } from '#lib/ui/index.ts';
+	import type { RomanisationView } from '#lib/languages/useRomanisation.ts';
 	import type { BrowseRow } from './browseRows';
 	import type { SortDir, SortKey } from './query';
 	import { columnLabel, dueText, intervalText, kindLabel, lastText, levelLabel, type DayEnv } from './browseView';

@@ -1,8 +1,8 @@
 // The course stream (#360, Course board; design §7): a unit's lessons and its test as steps along the stream, and
 // where each step sits. Pure; the roadmap draws it with the library's CourseStream and StreamStep.
 
-import type { IconName } from '$lib/ui';
-import { t } from '$lib/i18n';
+import type { IconName } from '#lib/ui/index.ts';
+import { t } from '#lib/i18n/index.ts';
 import type { RoadmapLesson, RoadmapUnit } from './roadmap';
 
 export type StreamState = 'done' | 'current' | 'open' | 'locked' | 'test';

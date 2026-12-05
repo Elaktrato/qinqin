@@ -3,11 +3,11 @@
 // vocabulary (the same card ids and history as any word) and Starter mode is only a display rule over them.
 // Idempotent: a word that already has a card joins the deck, a second run adds nothing.
 
-import { starterSet, type StarterSetEntry } from '$lib/api/starter';
-import { loadRawStudyData, getStudyData } from '$lib/studycore/data';
-import { pushStudy } from '$lib/studycore/commands/write';
-import { starterSetDeckId } from '$lib/starter/starter';
-import type { useSession } from '$lib/context/context';
+import { starterSet, type StarterSetEntry } from '#lib/api/starter.ts';
+import { loadRawStudyData, getStudyData } from '#lib/studycore/data.ts';
+import { pushStudy } from '#lib/studycore/commands/write.ts';
+import { starterSetDeckId } from '#lib/starter/starter.ts';
+import type { useSession } from '#lib/context/context.ts';
 import { addPlanRows, planAddToDeck, type AddItem, type AddPlan } from './addToDeck';
 
 /** The deck a set is copied into: a plain deck (no `source`, so no deck row shape changes) with a fixed id. */

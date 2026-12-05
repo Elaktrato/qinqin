@@ -2,7 +2,7 @@
 	// A class's assignments (#187, docs/contracts/classes/): every active member sees them with their own done state
 	// and marks them; the group admins (the teachers) assign, edit and delete, and see how many students are done.
 	// Never a score, a time or study content.
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		createAssignment,
 		deleteAssignment,
@@ -11,10 +11,10 @@
 		markAssignment,
 		type Assignment,
 		type AssignmentKind
-	} from '$lib/api/classes';
-	import { getLanguage, t } from '$lib/i18n';
-	import { formatDay } from '$lib/i18n/format';
-	import { Button, Chip, Field, Section, Select } from '$lib/ui';
+	} from '#lib/api/classes.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
+	import { formatDay } from '#lib/i18n/format.ts';
+	import { Button, Chip, Field, Section, Select } from '#lib/ui/index.ts';
 	import { KINDS, LIMITS, assignmentHref, displayTitle, dueState, today, validDueDate } from './assignments';
 	import { kindLabel, noTargets } from './labels';
 	import { loadTargets, type TargetGroup } from './targets';

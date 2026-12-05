@@ -4,12 +4,12 @@
 	// component in it; a feature whose pages are routes of their own wraps its layout (Stats, #295).
 	import type { Snippet } from 'svelte';
 	import { onMount } from 'svelte';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import Skeleton from '$lib/ui/Skeleton.svelte';
-	import StateNote from '$lib/ui/StateNote.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import Skeleton from '#lib/ui/Skeleton.svelte';
+	import StateNote from '#lib/ui/StateNote.svelte';
 	import { featureEnabled, switchedOffTitle } from './index';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	let { id, children }: { id: string; children: Snippet } = $props();

@@ -1,7 +1,7 @@
 <script lang="ts">
 	// The learner's note on a revealed flashcard. Plain text only: text
 	// interpolation, never HTML.
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 
 	let { text }: { text: string | undefined } = $props();
 </script>

@@ -1,7 +1,7 @@
 // The trainer's progress: derived from the workspace's `script` events, never stored (spec 2026-11-26). One
 // Leitner-style box per item. It is not FSRS and not a flashcard: the study queue never sees it.
 
-import { SCRIPT_KNOWN_BOX } from '$lib/stages/stages';
+import { SCRIPT_KNOWN_BOX } from '#lib/stages/stages.ts';
 import { parseScriptEvent } from './events';
 import type { ScriptItem } from './types';
 

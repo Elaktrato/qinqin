@@ -2,13 +2,13 @@
 	// Admin → Storage (#318): the group and personal dictionaries, metadata only — scope, owner, name, language,
 	// size and date. Their content is their owners' alone: no glosses, no licence texts, no remove action here.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { listAdminScopedDictionaries, type AdminScopedDictionary } from '$lib/api/dictionaries';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { listAdminScopedDictionaries, type AdminScopedDictionary } from '#lib/api/dictionaries.ts';
 	import { formatSize } from './storageView';
-	import { formatDate } from '$lib/i18n/format';
-	import { languageLabel } from '$lib/languages';
-	import { t } from '$lib/i18n';
-	import { Section } from '$lib/ui';
+	import { formatDate } from '#lib/i18n/format.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Section } from '#lib/ui/index.ts';
 
 	let list = $state<AdminScopedDictionary[] | null>(null);
 	let error = $state('');

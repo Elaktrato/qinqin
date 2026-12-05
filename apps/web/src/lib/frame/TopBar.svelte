@@ -3,8 +3,8 @@
 	// (and any other top-level section) centred as icon-only links with tooltips — the current one in the accent on
 	// the soft pill, aria-current="page" — and on the right the same items as the phone: the bell, the workspace
 	// flag (a menu of the workspaces in the person's order, #398) and the avatar. No pills at rest, no borders (§5).
-	import { t } from '$lib/i18n';
-	import IconButton from '$lib/ui/IconButton.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import IconButton from '#lib/ui/IconButton.svelte';
 	import AccountMenu from './AccountMenu.svelte';
 	import Bell from './Bell.svelte';
 	import BrandLink from './BrandLink.svelte';

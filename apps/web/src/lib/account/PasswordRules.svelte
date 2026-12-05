@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { DEFAULT_POLICY, ruleChecklist, type PasswordPolicy } from './passwordRules';
 
 	// The password policy as a checklist under a new-password field (#316): each rule ticks as it is met. The

@@ -10,12 +10,12 @@
 	// toggles (aria-pressed) and the chosen one says "your grade".
 	//
 	// API: <GradeBar intervals suggested chosen? busy ongrade bind:buttons />
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { longInterval, shortInterval } from '../session/intervalText';
-	import type { ReviewGrade } from '$lib/studycore/types';
-	import { keyLabel } from '$lib/shortcuts/labels';
-	import { useShortcuts } from '$lib/shortcuts/store.svelte';
-	import GradeRow from '$lib/ui/GradeRow.svelte';
+	import type { ReviewGrade } from '#lib/studycore/types.ts';
+	import { keyLabel } from '#lib/shortcuts/labels.ts';
+	import { useShortcuts } from '#lib/shortcuts/store.svelte.ts';
+	import GradeRow from '#lib/ui/GradeRow.svelte';
 
 	type Source = 'click' | 'activation';
 

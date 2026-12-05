@@ -4,9 +4,9 @@
 	// accounts ask for the administrator's own password first: docs/contracts/groups/reauth.json); adding any
 	// account at once; deleting the group.
 	import { onMount, tick } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { apiErrorBody } from '$lib/api/client';
-	import { listUsers, type AdminUserDto } from '$lib/api/adminUsers';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { apiErrorBody } from '#lib/api/client.ts';
+	import { listUsers, type AdminUserDto } from '#lib/api/adminUsers.ts';
 	import {
 		adminGetGroup,
 		adminPatchGroup,
@@ -15,16 +15,16 @@
 		type AdminGroup,
 		type GroupMember,
 		type GroupRole
-	} from '$lib/api/groups';
-	import { useApp } from '$lib/context/context';
-	import { groupPatchNeedsReauth, memberRoleNeedsReauth, roleLabel, statusLabel } from '$lib/groups/rules';
-	import { t } from '$lib/i18n';
-	import { Button, Chip, Field, Section, Select } from '$lib/ui';
+	} from '#lib/api/groups.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { groupPatchNeedsReauth, memberRoleNeedsReauth, roleLabel, statusLabel } from '#lib/groups/rules.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Chip, Field, Section, Select } from '#lib/ui/index.ts';
 	import DeleteGroupDialog from './DeleteGroupDialog.svelte';
 	import BulkActionsDialog from './BulkActionsDialog.svelte';
 	import { doneText } from './bulkView';
 	import GroupPermissionsAdmin from './GroupPermissionsAdmin.svelte';
-	import DefaultsEditor from '$lib/groups/defaults/DefaultsEditor.svelte';
+	import DefaultsEditor from '#lib/groups/defaults/DefaultsEditor.svelte';
 	import ReauthFields from './ReauthFields.svelte';
 	import { reauthBody, reauthError, reauthFocus, reauthNeedsCode, reauthReady, type Reauth } from './reauth';
 

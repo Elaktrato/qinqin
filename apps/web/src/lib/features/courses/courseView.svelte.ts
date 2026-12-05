@@ -2,11 +2,11 @@
 // learner's path state, shown from what is held at once and refreshed behind (#290, Rulings 6–8). The roadmap and the
 // player create one for their lifetime (record 0009); an answer that lands after the session ended changes nothing.
 
-import type { Course, CourseInfo } from '$lib/api/courses';
-import type { Session } from '$lib/context/session.svelte';
-import type { CourseState } from '$lib/studycore/courseProgress';
-import { loadStudyHistory } from '$lib/studycore/data';
-import type { StudyHistory } from '$lib/studycore/types';
+import type { Course, CourseInfo } from '#lib/api/courses.ts';
+import type { Session } from '#lib/context/session.svelte.ts';
+import type { CourseState } from '#lib/studycore/courseProgress.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import type { StudyHistory } from '#lib/studycore/types.ts';
 import { chosenCourse, heldCourse, heldCourseList, refreshCourse, refreshCourseList } from './courseData';
 import { courseState } from './progress';
 

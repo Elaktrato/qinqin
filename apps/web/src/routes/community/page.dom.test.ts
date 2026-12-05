@@ -1,7 +1,7 @@
 // /community, the Community place (#356): the community pages as tiles; Friends and Challenges follow `social`.
 import { cleanup, render, screen, within } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
-import { testContext } from '$lib/testing/context';
+import { testContext } from '#lib/testing/context.ts';
 import Page from './+page.svelte';
 
 afterEach(() => cleanup());

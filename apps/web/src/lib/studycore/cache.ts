@@ -20,8 +20,8 @@
 // instance and clears it at the session end (#173). #196 moves that instance
 // into the per-session app context.
 
-import { ApiError } from '$lib/api/client';
-import type { KeyedRow } from '$lib/sync/keyed';
+import { ApiError } from '#lib/api/client.ts';
+import type { KeyedRow } from '#lib/sync/keyed.ts';
 import {
 	copyRows,
 	sameContent,

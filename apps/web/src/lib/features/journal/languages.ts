@@ -1,7 +1,7 @@
 // The languages the AI may explain in; the same list as the server's
 // journal.ExplanationLanguages (an unknown stored value reads as English).
 // Labels are the languages' names in the interface language ("Chinese (Simplified)").
-import { languageName } from '$lib/i18n/format';
+import { languageName } from '#lib/i18n/format.ts';
 
 function language(code: string): { code: string; readonly label: string } {
 	return {

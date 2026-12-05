@@ -12,7 +12,7 @@
 // studied, 1–24 New, 25–49 Learning, 50–64 Young, 65–79 Mature, 80 and up
 // Mastered. 80 is also the deck "mastered" edge (MASTERY_THRESHOLD).
 
-import { t, type MessageKey } from '$lib/i18n';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 
 export type Stage = 'none' | 'new' | 'learning' | 'young' | 'mature' | 'mastered';
 /** A stage of something studied (every stage but 'none'). */

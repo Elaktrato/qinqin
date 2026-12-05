@@ -9,9 +9,9 @@
 	//   total   the whole (default: the sum); a larger total leaves an empty track at the end
 	//   height  3 (default) | 4 | 6 px
 	//   label   the accessible name's start ("HSK 1"); the counts follow
-	import { t } from '$lib/i18n';
-	import { formatList } from '$lib/i18n/format';
-	import { STAGES, stageLabel, type Stage } from '$lib/stages/stages';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatList } from '#lib/i18n/format.ts';
+	import { STAGES, stageLabel, type Stage } from '#lib/stages/stages.ts';
 
 	let {
 		counts,

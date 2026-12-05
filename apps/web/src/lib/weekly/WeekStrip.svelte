@@ -4,7 +4,7 @@
 	// ("Monday 16 November: active, 42 reviews") is the item's text for
 	// screen readers and its tooltip. Words: weekText.ts.
 	import type { DayState, WeekDay } from './summary';
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { dayName, dayShort } from './weekText';
 
 	interface Props {

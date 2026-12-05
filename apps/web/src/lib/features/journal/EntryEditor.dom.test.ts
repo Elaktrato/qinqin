@@ -1,14 +1,14 @@
-import { StudyDays } from '$lib/time/studyDays';
+import { StudyDays } from '#lib/time/studyDays.ts';
 import type { MockInstance } from 'vitest';
-import { studyDay as studyDayOf } from '$lib/time/studyDay';
+import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { JournalEntry, Review } from './types';
 import { textHash } from './textHash';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn(async () => {}), beforeNavigate: vi.fn() }));
 vi.mock('$app/state', () => ({ page: { url: new URL('http://localhost/journal/e/e1') } }));
@@ -26,7 +26,7 @@ vi.mock('./api', () => ({ requestReview: vi.fn() }));
 vi.mock('./journalEntries.svelte', () => ({
 	journalEntriesFor: vi.fn(() => ({ upsert: vi.fn(), remove: vi.fn(), markReviewed: vi.fn() }))
 }));
-vi.mock('$lib/features/journal/providerNames', () => ({ loadProviderNames: vi.fn(async () => new Map()) }));
+vi.mock('#lib/features/journal/providerNames.ts', () => ({ loadProviderNames: vi.fn(async () => new Map()) }));
 
 import EntryEditor from './EntryEditor.svelte';
 import { getEntry, getReview, saveEntry, deleteEntry } from './store';

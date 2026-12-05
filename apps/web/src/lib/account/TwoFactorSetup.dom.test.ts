@@ -1,9 +1,9 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 
-vi.mock('$lib/api/mfa', () => ({
+vi.mock('#lib/api/mfa.ts', () => ({
 	totpSetup: vi.fn(),
 	totpConfirm: vi.fn(),
 	setEmailMethod: vi.fn(),
@@ -11,12 +11,12 @@ vi.mock('$lib/api/mfa', () => ({
 	confirmEmailMethod: vi.fn(),
 	resendEmailCode: vi.fn()
 }));
-vi.mock('$lib/api/account', () => ({ putEmail: vi.fn() }));
+vi.mock('#lib/api/account.ts', () => ({ putEmail: vi.fn() }));
 
-import { putEmail, type AuthOptions } from '$lib/api/account';
-import { confirmEmailMethod, setEmailMethod, totpConfirm, totpSetup } from '$lib/api/mfa';
+import { putEmail, type AuthOptions } from '#lib/api/account.ts';
+import { confirmEmailMethod, setEmailMethod, totpConfirm, totpSetup } from '#lib/api/mfa.ts';
 import { encode } from 'uqr';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import TwoFactorSetup from './TwoFactorSetup.svelte';
 
 const bobby = { id: 1, username: 'bobby', email: null, emailVerified: false };
@@ -131,7 +131,7 @@ describe('settings enrolment', () => {
 
 describe('email method path', () => {
 	it('adds an address, confirms it with the code, then turns the method on', async () => {
-		const { verifyEmailCode } = await import('$lib/api/mfa');
+		const { verifyEmailCode } = await import('#lib/api/mfa.ts');
 		vi.mocked(putEmail).mockResolvedValue({ email: 'b@example.org', emailVerified: false, verification: 'sent', emailChange: null });
 		vi.mocked(verifyEmailCode).mockResolvedValue({ emailVerified: true, emailChange: null });
 		vi.mocked(setEmailMethod).mockResolvedValue({ email: true });

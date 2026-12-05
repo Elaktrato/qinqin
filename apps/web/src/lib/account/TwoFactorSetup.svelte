@@ -1,19 +1,19 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { tick } from 'svelte';
-	import { apiErrorBody } from '$lib/api/client';
-	import { putEmail, type AuthOptions } from '$lib/api/account';
-	import { confirmEmailMethod, setEmailMethod, totpConfirm, totpSetup, type TotpSetup } from '$lib/api/mfa';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { Button, Field } from '$lib/ui';
+	import { apiErrorBody } from '#lib/api/client.ts';
+	import { putEmail, type AuthOptions } from '#lib/api/account.ts';
+	import { confirmEmailMethod, setEmailMethod, totpConfirm, totpSetup, type TotpSetup } from '#lib/api/mfa.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { Button, Field } from '#lib/ui/index.ts';
 	import PasskeyConfirm from './PasskeyConfirm.svelte';
 	import { codeFailure, otpAttrs, otpComplete, reconcileOtp } from './otpInput';
 	import { groupSecret, twoFactorChoices } from './mfaView';
 	import EmailVerify from './EmailVerify.svelte';
 	import QrCode from './QrCode.svelte';
 	import RecoveryCodes from './RecoveryCodes.svelte';
-	import { useApp } from '$lib/context/context';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	// One component for the forced enrolment page and for Settings, Account.

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { IconButton, Sheet, Tabs, type IconName } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { IconButton, Sheet, Tabs, type IconName } from '#lib/ui/index.ts';
 	import { tick, type Snippet } from 'svelte';
 	import { tabKeyTarget, type RailMode, type RailTab } from './railState';
 

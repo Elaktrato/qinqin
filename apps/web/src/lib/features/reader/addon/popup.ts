@@ -2,7 +2,7 @@
 // check (options.ts checkServer), the trigger hint, and where Search and Help lead. Pure; popupModel.svelte.ts holds
 // the state and AddonPopup.svelte draws it.
 
-import type { Workspace } from '$lib/api/types';
+import type { Workspace } from '#lib/api/types.ts';
 import { pickWorkspace, type CheckResult } from './options';
 import { readSettings, type AddonSettings, type TriggerKey } from './settings';
 

@@ -1,11 +1,11 @@
-import { testContext } from '$lib/testing/context';
+import { testContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../docs/contracts/health/report.json';
-import type { HealthAnswer } from '$lib/api/adminHealth';
+import type { HealthAnswer } from '#lib/api/adminHealth.ts';
 
-vi.mock('$lib/api/adminHealth', () => ({ getHealth: vi.fn(), runRepair: vi.fn() }));
-import * as api from '$lib/api/adminHealth';
+vi.mock('#lib/api/adminHealth.ts', () => ({ getHealth: vi.fn(), runRepair: vi.fn() }));
+import * as api from '#lib/api/adminHealth.ts';
 import HealthAdmin from './HealthAdmin.svelte';
 
 const answer = structuredClone(fixture.answer) as unknown as HealthAnswer;

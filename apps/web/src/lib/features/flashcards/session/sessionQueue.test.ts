@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../../../docs/contracts/cards/session-queue.json';
-import { NO_LIMIT, type Candidate, type DayCounts, type LimitPair } from '$lib/studycore/limits';
+import { NO_LIMIT, type Candidate, type DayCounts, type LimitPair } from '#lib/studycore/limits.ts';
 import {
 	admitSession,
 	backfillLimit,
@@ -10,7 +10,7 @@ import {
 	skipKindsByEntry,
 	type QueueContext
 } from './sessionQueue';
-import type { StudyCard } from '$lib/studycore/types';
+import type { StudyCard } from '#lib/studycore/types.ts';
 
 const EMPTY: DayCounts = { newDone: new Map(), reviewDone: new Map(), reviewedToday: new Set(), firstDay: new Map() };
 

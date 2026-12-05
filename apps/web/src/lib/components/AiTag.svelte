@@ -2,8 +2,8 @@
 	// The "AI-written" mark of a sentence an AI wrote (#186): on the entry page
 	// and on every card that shows a sentence. `label` replaces the short text
 	// (the entry page names the model and provider). Nothing for other sentences.
-	import { t } from '$lib/i18n';
-	import { aiMark } from '$lib/api/examples';
+	import { t } from '#lib/i18n/index.ts';
+	import { aiMark } from '#lib/api/examples.ts';
 
 	let { ai, label }: { ai: unknown; label?: string } = $props();
 	const mark = $derived(aiMark(ai));

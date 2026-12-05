@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { analyse, MAX_TAKE_SECONDS } from './analyse';
 import { handleMessage } from './pitch.worker';
 import { createAnalyser } from './worker';
-import { concat, silence, tone } from '$lib/testing/speechSignals';
+import { concat, silence, tone } from '#lib/testing/speechSignals.ts';
 
 const take = (rate: number) => concat(silence(rate, 0.1), tone({ sampleRate: rate, seconds: 0.4, f0: 180 }), silence(rate, 0.1));
 

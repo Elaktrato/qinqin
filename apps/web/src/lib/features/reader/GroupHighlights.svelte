@@ -4,9 +4,9 @@
 	// author, and the reader's own switch to show theirs (off by default). Nothing at all when the sharer has not
 	// allowed them, when the book is not shared, or when the session may not share texts (#319 shareTexts).
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { loadGroupHighlights, showMyHighlights, type AuthoredHighlight, type GroupHighlights } from '$lib/api/libraryShare';
-	import { t } from '$lib/i18n';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { loadGroupHighlights, showMyHighlights, type AuthoredHighlight, type GroupHighlights } from '#lib/api/libraryShare.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { chapterTitle } from './position';
 
 	let {

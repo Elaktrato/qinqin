@@ -6,21 +6,21 @@
 	// model is roadmap.ts; loading is CourseView.
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { useApp, useSession } from '$lib/context/context';
-	import { getLanguage, t } from '$lib/i18n';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { Button, CourseStream, KoiField, PageHead, Row, SectionHeading, Select, Skeleton, StateNote, StreamStep } from '$lib/ui';
-	import { formatNumber } from '$lib/i18n/format';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { useApp, useSession } from '#lib/context/context.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { Button, CourseStream, KoiField, PageHead, Row, SectionHeading, Select, Skeleton, StateNote, StreamStep } from '#lib/ui/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
 	import { STREAM_WIDTH, streamLayout, streamSteps } from './stream';
 	import { addCourseCards, markCourseKnown, uncardedMetWords } from './cards';
-	import type { CourseWord } from '$lib/api/courses';
+	import type { CourseWord } from '#lib/api/courses.ts';
 	import { pickCourse } from './courseData';
 	import { CourseView } from './courseView.svelte';
 	import { loadWordInfo } from './lessonData';
 	import { roadmap as buildRoadmap, titleText, type RoadmapUnit } from './roadmap';
 	import { freeStudyGuide, graduated } from './graduation';
-	import { featureKnownOff } from '$lib/features';
+	import { featureKnownOff } from '#lib/features/index.ts';
 	import { courseHref } from './route';
 
 	let { courseId }: { courseId: string | null } = $props();

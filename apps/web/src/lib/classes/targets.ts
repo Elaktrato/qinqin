@@ -1,11 +1,11 @@
 // What a group admin can assign to the group (#187), from the lists the app already has: published decks for
 // everyone or this group (#142), books shared with this group (#322), installed grammar lessons and course units.
 // The server checks the choice again (assignment_target_unknown).
-import type { AssignmentKind } from '$lib/api/classes';
-import { course, courses } from '$lib/api/courses';
-import { loadSharedBooks } from '$lib/api/libraryShare';
-import { listSharedDecks } from '$lib/api/sharedDecks';
-import { listGrammar } from '$lib/features/grammar/api';
+import type { AssignmentKind } from '#lib/api/classes.ts';
+import { course, courses } from '#lib/api/courses.ts';
+import { loadSharedBooks } from '#lib/api/libraryShare.ts';
+import { listSharedDecks } from '#lib/api/sharedDecks.ts';
+import { listGrammar } from '#lib/features/grammar/api.ts';
 
 export interface TargetOption {
 	value: string;

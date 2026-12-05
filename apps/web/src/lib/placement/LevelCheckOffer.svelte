@@ -1,11 +1,11 @@
 <script lang="ts">
 	// Home: a quiet note that the (experimental) level check exists, for a learner who has started (#82). It links to
 	// Settings → Study, where the check lives; nothing runs here. Quiet on any failure: the offer is a nicety.
-	import { getSchemes } from '$lib/api/schemes';
-	import { t } from '$lib/i18n';
-	import { useSession } from '$lib/context/context';
-	import { getStudyData } from '$lib/studycore/data';
-	import { Button, Chip } from '$lib/ui';
+	import { getSchemes } from '#lib/api/schemes.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { getStudyData } from '#lib/studycore/data.ts';
+	import { Button, Chip } from '#lib/ui/index.ts';
 	import { declarableSchemes } from './levels';
 	import { isLevelCheckDismissed, setLevelCheckDismissed, shouldOfferLevelCheck } from './levelCheckOffer';
 

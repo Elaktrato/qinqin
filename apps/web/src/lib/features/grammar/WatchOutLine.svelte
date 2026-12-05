@@ -5,12 +5,12 @@
 	// with the journal switched on, and only when something matches; nothing at all when nothing
 	// matches, offline or when the request fails (the lesson does not depend on it). The quote and
 	// the correction are the learner's text and the model's: plain text only. No romanisation.
-	import { t } from '$lib/i18n';
-	import { formatDay } from '$lib/i18n/format';
-	import Msg from '$lib/ui/Msg.svelte';
-	import SectionHeading from '$lib/ui/SectionHeading.svelte';
-	import { useSession } from '$lib/context/context';
-	import { journalHref } from '$lib/features/journal/route';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDay } from '#lib/i18n/format.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import SectionHeading from '#lib/ui/SectionHeading.svelte';
+	import { useSession } from '#lib/context/context.ts';
+	import { journalHref } from '#lib/features/journal/route.ts';
 	import { loadWatchOut, type WatchOut, type WatchOutItem } from './watchOut';
 
 	let { pack, lessonId, language, textLang }: { pack: string; lessonId: string; language: string; textLang: string } =

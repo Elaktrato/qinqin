@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../../../docs/contracts/export/cards.json';
-import type { StudyCard } from '$lib/studycore/types';
+import type { StudyCard } from '#lib/studycore/types.ts';
 import { makeRow } from './browseRows';
 import { APKG_KINDS, MAX_EXPORT_CARDS, csvOnlyKinds, exportBody, exportItem } from './exportRequest';
 

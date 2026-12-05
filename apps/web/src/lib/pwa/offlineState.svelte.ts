@@ -4,7 +4,7 @@
 // many reviews wait to be sent, and what offline preparation last saved. The
 // queued and prepared counts belong to a session and are reset when it ends.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import type { EventSource, Timers } from '../context/deps';
 
 export interface OfflineState {

@@ -1,8 +1,8 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushSync } from 'svelte';
-import type { SpeakEnd, VoiceCheck, VoiceSource } from '$lib/audio/voice';
+import type { SpeakEnd, VoiceCheck, VoiceSource } from '#lib/audio/voice.ts';
 import ReadAloudBar from './ReadAloudBar.svelte';
 import { planRange } from './readAloud';
 import { ReadAloudPlayer } from './readAloudPlayer.svelte';

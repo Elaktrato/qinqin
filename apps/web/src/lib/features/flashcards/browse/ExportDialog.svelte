@@ -4,11 +4,11 @@
 	// history. The server builds the file; this asks for the single-use link
 	// and starts the download. It says which cards an Anki file leaves out,
 	// that audio and pictures stay out, and what happens to the credits.
-	import { downloadCardExport } from '$lib/api/cardExport';
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { formatList } from '$lib/i18n/format';
-	import { Button, RadioList, Sheet, SwitchRow } from '$lib/ui';
+	import { downloadCardExport } from '#lib/api/cardExport.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatList } from '#lib/i18n/format.ts';
+	import { Button, RadioList, Sheet, SwitchRow } from '#lib/ui/index.ts';
 	import type { BrowseRow } from './browseRows';
 	import { kindLabel } from './browseView';
 	import { MAX_EXPORT_CARDS, csvOnlyKinds, exportBody, type ExportFormat } from './exportRequest';

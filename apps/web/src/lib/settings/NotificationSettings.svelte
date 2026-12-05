@@ -5,15 +5,15 @@
 	// save one at a time; a failed save says so and offers Retry. Messages carry counts only, and nothing is
 	// sent when nothing is due; the text says both.
 	import { onMount } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { Button, Field, Section } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
-	import { isShell } from '$lib/native/shell';
-	import { api as defaultApi } from '$lib/api/client';
-	import { fetchPlan, type ReminderPlan } from '$lib/reminders/plan';
-	import { sendReminderTest, type TestChannel } from '$lib/reminders/test';
-	import { notifyRemindersChanged } from '$lib/reminders/runtime';
-	import { devicePort, type DevicePort, type PermissionState } from '$lib/reminders/device/port';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Field, Section } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { isShell } from '#lib/native/shell.ts';
+	import { api as defaultApi } from '#lib/api/client.ts';
+	import { fetchPlan, type ReminderPlan } from '#lib/reminders/plan.ts';
+	import { sendReminderTest, type TestChannel } from '#lib/reminders/test.ts';
+	import { notifyRemindersChanged } from '#lib/reminders/runtime.ts';
+	import { devicePort, type DevicePort, type PermissionState } from '#lib/reminders/device/port.ts';
 	import {
 		MAX_TIMES,
 		REMINDER_KINDS,
@@ -25,7 +25,7 @@
 		type ReminderChange,
 		type ReminderKind,
 		type ReminderSettings
-	} from '$lib/reminders/settings';
+	} from '#lib/reminders/settings.ts';
 	import {
 		browserPushEnv,
 		disablePush,
@@ -36,8 +36,8 @@
 		thisDeviceSubscribed,
 		type PushDevice,
 		type PushEnv
-	} from '$lib/pwa/push';
-	import type { MessageKey } from '$lib/i18n';
+	} from '#lib/pwa/push.ts';
+	import type { MessageKey } from '#lib/i18n/index.ts';
 
 	const session = useSession();
 	const uid = $props.id();

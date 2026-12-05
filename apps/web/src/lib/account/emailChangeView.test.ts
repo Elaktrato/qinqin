@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/auth/email-change.json';
-import type { EmailChange, EmailChangeLinkResult, EmailChangeState, PutEmailResult } from '$lib/api/account';
+import type { EmailChange, EmailChangeLinkResult, EmailChangeState, PutEmailResult } from '#lib/api/account.ts';
 import { emailChangeSteps, linkOutcomeText } from './emailChangeView';
 
 // docs/contracts/auth/email-change.json (#378): the web types decode every case.

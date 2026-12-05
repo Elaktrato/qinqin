@@ -4,8 +4,8 @@
 // then figures and the list for any familiarity function, so a review or a
 // mark recomputes them without a request. Contract:
 // docs/contracts/reader/coverage.json.
-import type { SegmentMatch } from '$lib/api/types';
-import type { Familiarity } from '$lib/studycore/known';
+import type { SegmentMatch } from '#lib/api/types.ts';
+import type { Familiarity } from '#lib/studycore/known.ts';
 import { isWordChar, isWordToken } from './wordRanges';
 
 export interface Occurrence {

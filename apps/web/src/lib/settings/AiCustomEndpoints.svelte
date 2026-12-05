@@ -6,11 +6,11 @@
 		updateCustomProvider,
 		type ProviderInfo,
 		type Structured
-	} from '$lib/api/ai';
-	import { apiErrorBody } from '$lib/api/client';
-	import { aiErrorView } from '$lib/features/journal/aiErrors';
-	import { t } from '$lib/i18n';
-	import { Button, Field, Select } from '$lib/ui';
+	} from '#lib/api/ai.ts';
+	import { apiErrorBody } from '#lib/api/client.ts';
+	import { aiErrorView } from '#lib/features/journal/aiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Field, Select } from '#lib/ui/index.ts';
 
 	let {
 		endpoints,

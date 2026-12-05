@@ -9,7 +9,7 @@
 	//   due     something is due: the value in the accent
 	//   counts  the StageBar's counts (Partial<Record<Stage, number>>)
 	//   lang    the name's language (a deck named in the studied language)
-	import type { Stage } from '$lib/stages/stages';
+	import type { Stage } from '#lib/stages/stages.ts';
 	import StageBar from './StageBar.svelte';
 
 	let {

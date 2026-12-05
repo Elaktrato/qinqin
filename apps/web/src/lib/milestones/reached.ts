@@ -6,18 +6,18 @@
 // at the first event at which its quantity reaches the threshold. Pure and
 // memoised. Rule and fixtures: docs/contracts/milestones/ (reached.json).
 
-import type { StudyEvent } from '$lib/events';
-import { readSeconds } from '$lib/stats/readingTime';
-import { streakRuns } from '$lib/studycore/exp';
-import { courseStepOf } from '$lib/studycore/courseCounting';
-import { drillOfType, parseDrillAnswer } from '$lib/studycore/drills';
-import { parseGrammarRun } from '$lib/studycore/grammarRuns';
-import { PRACTICE_EVENT, parsePractice } from '$lib/studycore/practice';
-import { isValidReview } from '$lib/studycore/scheduler';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
-import { isVacationDay, type Run } from '$lib/studycore/vacation';
-import type { StudyDay } from '$lib/time/studyDay';
-import { reviewsKey } from '$lib/weekly/replay';
+import type { StudyEvent } from '#lib/events/index.ts';
+import { readSeconds } from '#lib/stats/readingTime.ts';
+import { streakRuns } from '#lib/studycore/exp.ts';
+import { courseStepOf } from '#lib/studycore/courseCounting.ts';
+import { drillOfType, parseDrillAnswer } from '#lib/studycore/drills.ts';
+import { parseGrammarRun } from '#lib/studycore/grammarRuns.ts';
+import { PRACTICE_EVENT, parsePractice } from '#lib/studycore/practice.ts';
+import { isValidReview } from '#lib/studycore/scheduler.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+import { isVacationDay, type Run } from '#lib/studycore/vacation.ts';
+import type { StudyDay } from '#lib/time/studyDay.ts';
+import { reviewsKey } from '#lib/weekly/replay.ts';
 import { FAMILIES, compareIds, type MilestoneFamily, type ThresholdFamily } from './catalogue';
 
 /** One reached milestone: `at` the instant (epoch ms), `day` its learner day. */

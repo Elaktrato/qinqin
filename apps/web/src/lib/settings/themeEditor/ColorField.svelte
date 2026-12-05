@@ -3,9 +3,9 @@
 	// Android WebView) and a hex field beside it. Only a lower-case #rrggbb ever leaves this field (normalizeHex
 	// reads #rgb, upper case and a missing #); anything else stays in the field with an error and changes nothing.
 	import { untrack } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { normalizeHex } from '$lib/theme/editor';
-	import { Field } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { normalizeHex } from '#lib/theme/editor.ts';
+	import { Field } from '#lib/ui/index.ts';
 
 	let { label, value, onchange }: { label: string; value: string; onchange: (hex: string) => void } = $props();
 

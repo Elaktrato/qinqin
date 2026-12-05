@@ -3,7 +3,7 @@
 // the learner's study (Japanese kana sets always). The sets are bundled (lookAlikes/data, CC BY 4.0, reviewed by
 // agents acting as teachers) and loaded when the drill needs them.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import type { DrillDef } from '../types';
 import { loadSetsFile } from './data';
 import { lookAlikeItems, type LookAlikeItemData } from './items';

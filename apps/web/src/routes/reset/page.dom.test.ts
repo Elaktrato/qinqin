@@ -1,18 +1,18 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 
 const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 vi.mock('$app/navigation', () => ({ goto }));
 const fakes = vi.hoisted(() => ({ completeLogin: vi.fn(async () => ({ kind: 'session' })) }));
-vi.mock('$lib/api/account', () => ({ checkReset: vi.fn(), useReset: vi.fn(), getAuthOptions: vi.fn() }));
-vi.mock('$lib/api/mfa', () => ({ resetRequest: vi.fn() }));
+vi.mock('#lib/api/account.ts', () => ({ checkReset: vi.fn(), useReset: vi.fn(), getAuthOptions: vi.fn() }));
+vi.mock('#lib/api/mfa.ts', () => ({ resetRequest: vi.fn() }));
 
 const { completeLogin } = fakes;
-import { checkReset, getAuthOptions, useReset } from '$lib/api/account';
-import { resetRequest } from '$lib/api/mfa';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { checkReset, getAuthOptions, useReset } from '#lib/api/account.ts';
+import { resetRequest } from '#lib/api/mfa.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import Page from './+page.svelte';
 
 let ctx: TestContext = testContext({ user: null });

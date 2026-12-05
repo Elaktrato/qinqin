@@ -1,6 +1,6 @@
 // The words of the trainer's ids: catalogue text for each writing system, chart group and mode.
 
-import { labelRecord } from '$lib/i18n';
+import { labelRecord } from '#lib/i18n/index.ts';
 import type { Mode, SystemId } from './types';
 
 export const systemLabel = (id: string): string => (Object.hasOwn(SYSTEMS, id) ? SYSTEMS[id as SystemId] : id);

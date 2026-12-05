@@ -1,5 +1,5 @@
 // Mirrors the journal documents of the server (journal/docs.go).
-import type { AiStatus } from '$lib/api/ai';
+import type { AiStatus } from '#lib/api/ai.ts';
 
 export interface JournalEntry {
 	id: string;

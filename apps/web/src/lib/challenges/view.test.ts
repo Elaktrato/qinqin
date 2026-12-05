@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import kinds from '../../../../../docs/contracts/challenges/kinds.json';
-import type { ChallengeKind, KindSpec } from '$lib/api/challenges';
+import type { ChallengeKind, KindSpec } from '#lib/api/challenges.ts';
 import { bar, isoDate, KIND_LABELS, kindLabel, noticeText, progressLine, stateOn, validAmount } from './view';
 
 describe('challenge view', () => {

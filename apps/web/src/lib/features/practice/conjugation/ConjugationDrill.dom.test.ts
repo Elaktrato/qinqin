@@ -2,19 +2,19 @@
 // forms, a recognise question, a typed produce question (Enter during IME composition never checks; the field
 // keeps its focus after the answer and Enter moves on), the choice fallback (Hard), hidden romaji, and the
 // drill.conjugation events through the outbox.
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
 }));
 
-import type { StudyEventBody, Workspace } from '$lib/api/types';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { drillAnswersOf } from '$lib/studycore/drills';
-import type { StudyEvent } from '$lib/events';
+import type { StudyEventBody, Workspace } from '#lib/api/types.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { drillAnswersOf } from '#lib/studycore/drills.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
 import PracticePage from '../PracticePage.svelte';
 
 const NOW = Date.parse('2026-11-28T12:00:00Z');

@@ -1,11 +1,11 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('./lessonData', () => ({ loadDisplayLesson: vi.fn() }));
 vi.mock('./watchOut', () => ({ loadWatchOut: vi.fn() }));
-vi.mock('$lib/features/reader/useLookup.svelte', () => ({
+vi.mock('#lib/features/reader/useLookup.svelte.ts', () => ({
 	LookupController: class {
 		attach(): () => void {
 			return () => {};
@@ -16,13 +16,13 @@ vi.mock('$lib/features/reader/useLookup.svelte', () => ({
 		}
 	}
 }));
-vi.mock('$lib/features/reader/PopupStackView.svelte', async () => ({
+vi.mock('#lib/features/reader/PopupStackView.svelte', async () => ({
 	default: (await import('./EmptyStub.test.svelte')).default
 }));
 
 import { loadDisplayLesson } from './lessonData';
 import { loadWatchOut } from './watchOut';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import LessonView from './LessonView.svelte';
 
 let ctx: TestContext = testContext();

@@ -3,18 +3,18 @@ import fixture from '../../../../../docs/contracts/weekly/week-summary.json';
 import type { ActivityCell, ActivitySource } from '../api/stats';
 import type { CharRow } from '../api/types';
 import { parseGoalsRow, type GoalsRow } from '../goals/goals';
-import { usesHan } from '$lib/languages';
-import { GENERAL_DECK_ID } from '$lib/studycore/types';
-import type { Run } from '$lib/studycore/vacation';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
+import { usesHan } from '#lib/languages/index.ts';
+import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+import type { Run } from '#lib/studycore/vacation.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
 import { addDays, studyDay, type ZoneChange } from '../time/studyDay';
 import { charactersLearned, givenTimelines, wordsReachingMature } from './replay';
 import { weekSummary, type WeekInputs, type WeekPasses } from './summary';
 import { oldestWeek } from './week';
-import { drillPayload, grammarPayload } from '$lib/events/eventPayloads';
-import { parseGrammarRun, type GrammarRun } from '$lib/studycore/grammarRuns';
-import { parseDrillAnswer, type DrillAnswer } from '$lib/studycore/drills';
-import { courseStepOf, type CourseStep } from '$lib/studycore/courseCounting';
+import { drillPayload, grammarPayload } from '#lib/events/eventPayloads.ts';
+import { parseGrammarRun, type GrammarRun } from '#lib/studycore/grammarRuns.ts';
+import { parseDrillAnswer, type DrillAnswer } from '#lib/studycore/drills.ts';
+import { courseStepOf, type CourseStep } from '#lib/studycore/courseCounting.ts';
 
 // A fresh memo per test (record 0009: the session owns one).
 let weekPasses = new Map() as WeekPasses;

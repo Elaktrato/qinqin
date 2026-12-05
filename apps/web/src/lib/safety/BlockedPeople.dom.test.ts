@@ -3,12 +3,12 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/safety', async (orig) => {
-	const real = await orig<typeof import('$lib/api/safety')>();
+vi.mock('#lib/api/safety.ts', async (orig) => {
+	const real = await orig<typeof import('#lib/api/safety.ts')>();
 	return { ...real, listBlocks: vi.fn(), unblockPerson: vi.fn() };
 });
 
-import * as api from '$lib/api/safety';
+import * as api from '#lib/api/safety.ts';
 import BlockedPeople from './BlockedPeople.svelte';
 
 describe('BlockedPeople', () => {

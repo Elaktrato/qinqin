@@ -16,7 +16,7 @@ import {
 	type PhotoState
 } from './photoFlow';
 import type { AiErrorView } from './aiErrors';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 
 const view: AiErrorView = { text: 'x', settingsLink: false, offlineInstead: true, poll: false };
 const MIB = 1024 * 1024;

@@ -1,17 +1,17 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { getSchemes } from '$lib/api/schemes';
-	import { languageLabel } from '$lib/languages';
-	import { formatNumber } from '$lib/i18n/format';
-	import { studyLang } from '$lib/i18n/lang';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { getSchemes } from '#lib/api/schemes.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
 	import { browseView, pointGlyph, topicsOf } from './browse';
 	import { topicLabel } from './topics';
 	import { grammarHref } from './route';
 	import { loadReview, type ReviewData } from './review/review';
-	import type { Scheme } from '$lib/api/types';
-	import { Button, PageHead, Row, SearchField, SectionHeading, Select, StageMark, Skeleton, StateNote } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
+	import type { Scheme } from '#lib/api/types.ts';
+	import { Button, PageHead, Row, SearchField, SectionHeading, Select, StageMark, Skeleton, StateNote } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	const workspace = $derived(session.workspaces.current);

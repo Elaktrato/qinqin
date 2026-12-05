@@ -4,12 +4,12 @@ const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 
 vi.mock('$app/navigation', () => ({ goto }));
 const { reloadPage } = vi.hoisted(() => ({ reloadPage: vi.fn() }));
-vi.mock('$lib/i18n/reloadPage', () => ({ reloadPage }));
+vi.mock('#lib/i18n/reloadPage.ts', () => ({ reloadPage }));
 
-import { getToken, notifyUnauthorized } from '$lib/api/client';
-import { createAppContext, type AppContext } from '$lib/context/app.svelte';
-import type { SessionEndReason } from '$lib/context/session.svelte';
-import { fakeDeps } from '$lib/testing/context';
+import { getToken, notifyUnauthorized } from '#lib/api/client.ts';
+import { createAppContext, type AppContext } from '#lib/context/app.svelte.ts';
+import type { SessionEndReason } from '#lib/context/session.svelte.ts';
+import { fakeDeps } from '#lib/testing/context.ts';
 
 let app: AppContext = createAppContext(fakeDeps());
 let stop: () => void = () => undefined;

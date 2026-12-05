@@ -1,9 +1,9 @@
 // What Settings, Account, Linked accounts shows (#337). Pure; the component
 // renders it.
 
-import type { LinkedAccount, LinkedAccounts } from '$lib/api/oidc';
-import { t } from '$lib/i18n';
-import { formatDate } from '$lib/i18n/format';
+import type { LinkedAccount, LinkedAccounts } from '#lib/api/oidc.ts';
+import { t } from '#lib/i18n/index.ts';
+import { formatDate } from '#lib/i18n/format.ts';
 import { relativeTime } from './sessionsView';
 
 export interface LinkedRow {

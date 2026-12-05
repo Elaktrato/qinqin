@@ -3,8 +3,8 @@
 	// of each note type that holds the word and its reading, where the cards go), import. The same File goes to the
 	// preview and to the import; the server keeps nothing between them. #360 restyles this screen with the Cards
 	// redesign; it is built from today's components only.
-	import { t } from '$lib/i18n';
-	import { errorText } from '$lib/api/apiErrors';
+	import { t } from '#lib/i18n/index.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		ANKI_MAX_BYTES,
 		previewAnkiImport,
@@ -12,11 +12,11 @@
 		type AnkiMapping,
 		type AnkiPreview,
 		type AnkiResult
-	} from '$lib/api/ankiImport';
-	import { getStudyData } from '$lib/studycore/data';
-	import { GENERAL_DECK_ID } from '$lib/studycore/types';
-	import { useSession } from '$lib/context/context';
-	import { Button, PageHead, Row, SectionHeading, Select, StateNote } from '$lib/ui';
+	} from '#lib/api/ankiImport.ts';
+	import { getStudyData } from '#lib/studycore/data.ts';
+	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { Button, PageHead, Row, SectionHeading, Select, StateNote } from '#lib/ui/index.ts';
 	import { flashcardsHref } from '../route';
 	import { ankiDeckOptions, mappingOptions, sampleWord } from './ankiView';
 

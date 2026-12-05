@@ -2,14 +2,14 @@
 	// The writing-system trainer (#204, kana #63): the chart of a writing system and its practice rounds. The page
 	// owns the progress of the workspace (derived from its `script` events, plus answers still waiting to be sent)
 	// and records each answer; the views only show and ask.
-	import { t } from '$lib/i18n';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { useSession } from '$lib/context/context';
-	import { writingSystemsOf } from '$lib/languages/profiles';
-	import { readAudioSettings } from '$lib/audio/settings';
-	import { newUlid } from '$lib/events/ulid';
-	import type { StudyEventBody } from '$lib/api/types';
-	import { Button, PageHead } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { writingSystemsOf } from '#lib/languages/profiles.ts';
+	import { readAudioSettings } from '#lib/audio/settings.ts';
+	import { newUlid } from '#lib/events/ulid.ts';
+	import type { StudyEventBody } from '#lib/api/types.ts';
+	import { Button, PageHead } from '#lib/ui/index.ts';
 	import { scriptPayload } from './events';
 	import { systemLabel } from './labels';
 	import { systemsFor } from './packs';

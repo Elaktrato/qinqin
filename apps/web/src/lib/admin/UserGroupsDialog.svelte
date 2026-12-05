@@ -3,11 +3,11 @@
 	// and adding them to another as a member (a group admin is made in the group's own view, which asks for the
 	// administrator's password).
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { adminGroups, adminRemoveMember, adminSetMember, adminUserGroups, type AdminGroup, type UserGroup } from '$lib/api/groups';
-	import { roleLabel, statusLabel } from '$lib/groups/rules';
-	import { t } from '$lib/i18n';
-	import { Button, Chip, Dialog, Select } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { adminGroups, adminRemoveMember, adminSetMember, adminUserGroups, type AdminGroup, type UserGroup } from '#lib/api/groups.ts';
+	import { roleLabel, statusLabel } from '#lib/groups/rules.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Chip, Dialog, Select } from '#lib/ui/index.ts';
 
 	let { id, username, onclose }: { id: number; username: string; onclose: () => void } = $props();
 

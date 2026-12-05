@@ -1,16 +1,16 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { authErrorMessage } from '$lib/api/authErrors';
-	import { checkInvite, getAuthOptions, type AuthOptions } from '$lib/api/account';
-	import ProviderButtons from '$lib/account/ProviderButtons.svelte';
-	import { readFragment } from '$lib/account/fragment';
-	import { DEFAULT_POLICY, type PasswordPolicy } from '$lib/account/passwordRules';
-	import PasswordRules from '$lib/account/PasswordRules.svelte';
-	import { Button, Field } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { authErrorMessage } from '#lib/api/authErrors.ts';
+	import { checkInvite, getAuthOptions, type AuthOptions } from '#lib/api/account.ts';
+	import ProviderButtons from '#lib/account/ProviderButtons.svelte';
+	import { readFragment } from '#lib/account/fragment.ts';
+	import { DEFAULT_POLICY, type PasswordPolicy } from '#lib/account/passwordRules.ts';
+	import PasswordRules from '#lib/account/PasswordRules.svelte';
+	import { Button, Field } from '#lib/ui/index.ts';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	let username = $state('');

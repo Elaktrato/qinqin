@@ -3,12 +3,12 @@
 // the progress of each lesson (best score, last run) is replayed from the
 // workspace's events (lib/studycore/grammarRuns.ts), never stored.
 
-import type { StudyEventBody } from '$lib/api/types';
-import type { Session } from '$lib/context/session.svelte';
-import { grammarPayload } from '$lib/events/eventPayloads';
-import { newUlid } from '$lib/events/ulid';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { GRAMMAR_EVENT, applyRun, grammarPoint, grammarProgress } from '$lib/studycore/grammarRuns';
+import type { StudyEventBody } from '#lib/api/types.ts';
+import type { Session } from '#lib/context/session.svelte.ts';
+import { grammarPayload } from '#lib/events/eventPayloads.ts';
+import { newUlid } from '#lib/events/ulid.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { GRAMMAR_EVENT, applyRun, grammarPoint, grammarProgress } from '#lib/studycore/grammarRuns.ts';
 import type { Progress } from './types';
 
 /** progressKey: the map key of a lesson's progress (its grammar point). */

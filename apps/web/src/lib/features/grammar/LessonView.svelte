@@ -1,21 +1,21 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import PopupStackView from '$lib/features/reader/PopupStackView.svelte';
-	import { LookupController } from '$lib/features/reader/useLookup.svelte';
-	import { recordLookup } from '$lib/lookups/sink';
+	import { t } from '#lib/i18n/index.ts';
+	import PopupStackView from '#lib/features/reader/PopupStackView.svelte';
+	import { LookupController } from '#lib/features/reader/useLookup.svelte.ts';
+	import { recordLookup } from '#lib/lookups/sink.ts';
 	import { loadDisplayLesson, type DisplayLesson } from './lessonData';
 	import { browserReadingsStorage, loadReadings, saveReadings } from './readings';
 	import { grammarHref } from './route';
-	import { Button, PageHead, SectionHeading, Skeleton, StageBar, StateNote, TagList, type TagItem } from '$lib/ui';
-	import { grammarStage, stageLabel } from '$lib/stages/stages';
-	import { formatDate } from '$lib/i18n/format';
-	import { grammarPoint } from '$lib/studycore/grammarRuns';
+	import { Button, PageHead, SectionHeading, Skeleton, StageBar, StateNote, TagList, type TagItem } from '#lib/ui/index.ts';
+	import { grammarStage, stageLabel } from '#lib/stages/stages.ts';
+	import { formatDate } from '#lib/i18n/format.ts';
+	import { grammarPoint } from '#lib/studycore/grammarRuns.ts';
 	import { loadReview, pointStatus, type ReviewData } from './review/review';
 	import { topicLabel } from './topics';
 	import WatchOutLine from './WatchOutLine.svelte';
-	import GrammarDiagram from '$lib/aids/GrammarDiagram.svelte';
-	import { useSession } from '$lib/context/context';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import GrammarDiagram from '#lib/aids/GrammarDiagram.svelte';
+	import { useSession } from '#lib/context/context.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	const session = useSession();
 
 	let { pack, lessonId }: { pack: string; lessonId: string } = $props();

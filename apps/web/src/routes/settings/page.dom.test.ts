@@ -1,18 +1,18 @@
-import { testContext, type TestContext, workspacesState } from '$lib/testing/context';
+import { testContext, type TestContext, workspacesState } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
-vi.mock('$lib/api/client', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/client')>()),
+vi.mock('#lib/api/client.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/client.ts')>()),
 	api: vi.fn()
 }));
 
 import { goto } from '$app/navigation';
-import { api } from '$lib/api/client';
-import { setUrl } from '$lib/testing/appState.svelte';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { api } from '#lib/api/client.ts';
+import { setUrl } from '#lib/testing/appState.svelte.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import Page from './+page.svelte';
 
 let ctx: TestContext = testContext();
@@ -76,7 +76,7 @@ describe('the settings tab row in the lighter look (#106)', () => {
 		render(Page, { context: ctx.context });
 		expect(screen.getByRole('tab', { name: 'Layout' }).getAttribute('aria-selected')).toBe('true');
 		await waitFor(() =>
-			expect(goto).toHaveBeenCalledWith('/settings?tab=layout#bottom-bar', { replaceState: true, keepFocus: true, noScroll: true })
+			expect(goto).toHaveBeenCalledWith('/settings?tab=layout#bottom-bar', { replace: true, reset: false })
 		);
 	});
 

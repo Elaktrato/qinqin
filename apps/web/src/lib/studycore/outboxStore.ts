@@ -16,7 +16,7 @@
 // mirror and says so through `kind`.
 
 import type { OutboxItem } from './outbox';
-import type { StudyEventBody } from '$lib/api/types';
+import type { StudyEventBody } from '#lib/api/types.ts';
 
 /** The pre-v3 queue: a JSON array in localStorage. Migrated once, then removed. */
 export const OUTBOX_KEY_V2 = 'qinqin.study.pending.v2';

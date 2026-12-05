@@ -2,7 +2,7 @@
 // docs/contracts/reminders/ (settings.json). Parsing is lenient and total; a write re-reads the row first,
 // keeps every key it does not know and never overwrites a row written by a newer version.
 
-import { keyedData, type KeyedScope } from '$lib/sync/keyed';
+import { keyedData, type KeyedScope } from '#lib/sync/keyed.ts';
 
 export const REMINDERS_KEY = 'reminders';
 export const REMINDER_KINDS = ['due', 'goal', 'streak'] as const;

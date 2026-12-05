@@ -3,7 +3,7 @@
 	// name (`{#snippet link(text)}<a href="/sources">{text}</a>{/snippet}`); a tag without a snippet renders as
 	// its text. Plain messages use `t()` instead.
 	import type { Snippet } from 'svelte';
-	import { tParts, type MessageArgs, type MessageKey } from '$lib/i18n';
+	import { tParts, type MessageArgs, type MessageKey } from '#lib/i18n/index.ts';
 
 	interface Props {
 		key: MessageKey;

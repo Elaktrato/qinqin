@@ -3,9 +3,9 @@
 	// what it brings (new words, a grammar point), YOU'LL LEARN (its words with their meaning, and its grammar point
 	// as a row to the Grammar page), STEPS (its parts in order) and Start lesson as the one primary. The player shows
 	// it before a lesson's run; tests and exams start at once.
-	import { t } from '$lib/i18n';
-	import { studyLang } from '$lib/i18n/lang';
-	import { Button, PageHead, Row, SectionHeading } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { Button, PageHead, Row, SectionHeading } from '#lib/ui/index.ts';
 	import type { WordInfo } from './flow';
 	import type { LessonPart } from './lessonStart';
 

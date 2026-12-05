@@ -9,9 +9,9 @@
 // latest value per field wins) that is sent when the request in flight
 // settles. Edits of a highlight whose add is still pending wait for the
 // add and then go to its real id; a remove waits the same way.
-import { t } from '$lib/i18n';
-import { ApiError } from '$lib/api/client';
-import { HighlightOverlapError, type NewHighlight } from '$lib/api/library';
+import { t } from '#lib/i18n/index.ts';
+import { ApiError } from '#lib/api/client.ts';
+import { HighlightOverlapError, type NewHighlight } from '#lib/api/library.ts';
 import { snippetAt } from './bookmarks';
 import { apiErrorMessage } from './errors';
 import { overlaps, type Highlight, type HighlightColor } from './highlights';

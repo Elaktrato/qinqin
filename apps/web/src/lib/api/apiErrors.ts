@@ -2,7 +2,7 @@
 // for developers and logs; the interface shows the catalogue text of the `error` code. Every code of
 // docs/contracts/auth/errors.json has a key (apiErrors.test.ts reads the file); a code this version does not know
 // (a newer server) shows `apiError.unknown` with the code.
-import { t, type MessageKey } from '$lib/i18n';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 import { ApiError } from './client';
 import { ShownError, UserError } from './userError';
 

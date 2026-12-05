@@ -4,19 +4,19 @@
 	// and remove commands; a kind the deck makes later is checked until switched off), the word's own Read the sentence
 	// cards, a link to the word's page (its reading and meaning are edited there) and Delete — this word's cards in
 	// this deck — at the bottom with a confirm sheet. Resetting progress stays in the card browser.
-	import { withStudy } from '$lib/studycore/data';
-	import { readingBeside } from '$lib/entry/displayForm';
-	import { t, type MessageKey } from '$lib/i18n';
+	import { withStudy } from '#lib/studycore/data.ts';
+	import { readingBeside } from '#lib/entry/displayForm.ts';
+	import { t, type MessageKey } from '#lib/i18n/index.ts';
 	import { goto } from '$app/navigation';
 	import { onDestroy, untrack } from 'svelte';
-	import { loadEntryBases } from '$lib/api/entryBases';
-	import type { EntryBase } from '$lib/api/types';
-	import { enabledKinds } from '$lib/studycore/deckSettings';
-	import { OPT_IN_KINDS, GENERAL_DECK_ID, type StudyCardKind } from '$lib/studycore/types';
-	import { studyLang, wordReadingLang } from '$lib/i18n/lang';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { useSession } from '$lib/context/context';
-	import { Button, CheckGrid, ConfirmSheet, PageHead, Row, SectionHeading, Skeleton, StateNote } from '$lib/ui';
+	import { loadEntryBases } from '#lib/api/entryBases.ts';
+	import type { EntryBase } from '#lib/api/types.ts';
+	import { enabledKinds } from '#lib/studycore/deckSettings.ts';
+	import { OPT_IN_KINDS, GENERAL_DECK_ID, type StudyCardKind } from '#lib/studycore/types.ts';
+	import { studyLang, wordReadingLang } from '#lib/i18n/lang.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { Button, CheckGrid, ConfirmSheet, PageHead, Row, SectionHeading, Skeleton, StateNote } from '#lib/ui/index.ts';
 	import { deleteCards, dropSiblingCards, moveCards, restoreCards, skipKind, suspendCards, unskipKind, unsuspendCards } from '../commands/cards';
 	import { flashcardsHref } from '../route';
 	import { createCardActions, type CardActionsState } from './cardActions';

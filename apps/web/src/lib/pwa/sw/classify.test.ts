@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import routes from './routes.fixture.json';
 import permissions from '../../../../../../docs/contracts/auth/permissions.json';
 import { CACHEABLE_PULL_COLLECTIONS, classify, normalizeUrl, type ReqLike } from './classify';
-import { STUDY_COLLECTIONS } from '$lib/studycore/rows';
+import { STUDY_COLLECTIONS } from '#lib/studycore/rows.ts';
 
 const ORIGIN = 'https://qinqin.example';
 const ctx = { origin: ORIGIN, shellUrls: new Set(['/_app/immutable/entry/start.abc.js', '/_app/version.json']) };

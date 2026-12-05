@@ -6,8 +6,8 @@
 // change of the threshold, the known index or a setting re-applies the
 // rules without a request. Segment requests always ask for readings, so
 // switching readings on later costs no second segmentation.
-import type { SegmentMatch } from '$lib/api/types';
-import type { KnownIndex } from '$lib/studycore/known';
+import type { SegmentMatch } from '#lib/api/types.ts';
+import type { KnownIndex } from '#lib/studycore/known.ts';
 import { createAnnotationLoader, type SegmentFn } from './annotations';
 import type { ReaderDisplay } from './displaySettings';
 import { paragraphString, type Run } from './paragraphText';

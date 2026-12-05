@@ -4,7 +4,7 @@
 	// map under them. Sticky at the viewport's bottom; a --hair line shows
 	// only while content scrolls under it.
 	import type { Snippet } from 'svelte';
-	import Button from '$lib/ui/Button.svelte';
+	import Button from '#lib/ui/Button.svelte';
 	import { useCardFace } from './cardFace.svelte';
 
 	// `aux` (#131): the session's Back controls, beside the actions.

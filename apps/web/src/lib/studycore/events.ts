@@ -8,11 +8,11 @@
 // listeners stop when the session ends, and it only ever sends the
 // session's own user's items with the session's token.
 
-import type { StudyEventBody } from '$lib/api/types';
-import { ApiError, getToken, isRestrictionResponse, isWorkspaceGoneResponse } from '$lib/api/client';
-import type { EventSource, Timers, VisibilitySource } from '$lib/context/deps';
-import { t } from '$lib/i18n';
-import { newUlid, ulidTime } from '$lib/events/ulid';
+import type { StudyEventBody } from '#lib/api/types.ts';
+import { ApiError, getToken, isRestrictionResponse, isWorkspaceGoneResponse } from '#lib/api/client.ts';
+import type { EventSource, Timers, VisibilitySource } from '#lib/context/deps.ts';
+import { t } from '#lib/i18n/index.ts';
+import { newUlid, ulidTime } from '#lib/events/ulid.ts';
 import { flushable, settle, type OutboxItem } from './outbox';
 import { createOutboxStore, OUTBOX_KEY_V2, type OutboxStore } from './outboxStore';
 import { PRACTICE_EVENT, practicePayload } from './practice';

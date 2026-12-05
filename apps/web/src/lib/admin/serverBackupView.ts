@@ -1,5 +1,5 @@
 // Pure logic of Settings -> Admin -> Backup.
-import { t, type MessageKey } from '$lib/i18n';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 
 function part(id: string, label: MessageKey, hint: MessageKey): { id: string; readonly label: string; readonly hint: string } {
 	return {

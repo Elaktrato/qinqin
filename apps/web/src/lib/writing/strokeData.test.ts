@@ -1,4 +1,4 @@
-import { StrokeCache } from '$lib/context/caches';
+import { StrokeCache } from '#lib/context/caches.ts';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { fetchStrokeData, loadStrokeData, strokeUrl } from './strokeData';
 

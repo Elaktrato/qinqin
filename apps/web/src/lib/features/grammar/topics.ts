@@ -1,6 +1,6 @@
 // The labels of the grammar topic tags (#373): OpenJLPT's controlled vocabulary (its schema/grammar.schema.json),
 // as the Grammar list's topic filter and a lesson page show them. A tag without a label shows its id.
-import { labelRecord } from '$lib/i18n';
+import { labelRecord } from '#lib/i18n/index.ts';
 
 const LABELS: Readonly<Record<string, string>> = labelRecord({
 	particle: 'grammar.tag.particle',

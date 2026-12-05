@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../docs/contracts/reader/smart-readings.json';
-import { cardScore, MASTERY_THRESHOLD } from '$lib/studycore/mastery';
-import type { Schedule } from '$lib/studycore/scheduler';
-import type { StudyCard } from '$lib/studycore/types';
-import type { SegmentMatch } from '$lib/api/types';
-import { knownIndex, type KnownIndex } from '$lib/studycore/known';
+import { cardScore, MASTERY_THRESHOLD } from '#lib/studycore/mastery.ts';
+import type { Schedule } from '#lib/studycore/scheduler.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
+import type { SegmentMatch } from '#lib/api/types.ts';
+import { knownIndex, type KnownIndex } from '#lib/studycore/known.ts';
 import { annotateParagraph, isKnown } from './smartReadings';
 
 describe('the score the rule uses', () => {

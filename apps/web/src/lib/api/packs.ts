@@ -1,7 +1,7 @@
 import { ApiError, api } from './client';
 import { uploadWithProgress, type UploadProgress } from './upload';
 
-import type { Check } from '$lib/theme/contrast';
+import type { Check } from '#lib/theme/contrast.ts';
 
 export type PackType =
 	| 'dictionary'

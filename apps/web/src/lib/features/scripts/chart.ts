@@ -1,6 +1,6 @@
 // The chart view's model: the items of a system by group, each with its stage (#360) and whether it is due.
 
-import { scriptStage, type Stage } from '$lib/stages/stages';
+import { scriptStage, type Stage } from '#lib/stages/stages.ts';
 import { isDue, isKnown, type ItemState } from './progress';
 import type { ScriptItem, ScriptSystem } from './types';
 

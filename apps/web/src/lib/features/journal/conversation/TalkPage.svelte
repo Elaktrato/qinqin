@@ -3,18 +3,18 @@
 	// the start form (an optional topic, from the journal's topic ideas or
 	// typed, and a level) and the open conversations. Logic: talk.ts,
 	// conversations.ts.
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { goto } from '$app/navigation';
-	import { formatDate } from '$lib/i18n/format';
-	import { errorText } from '$lib/api/apiErrors';
-	import { Button, Field, Select } from '$lib/ui';
+	import { formatDate } from '#lib/i18n/format.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { Button, Field, Select } from '#lib/ui/index.ts';
 	import IdeasPanel from '../IdeasPanel.svelte';
 	import type { AiGate } from '../editorLogic';
 	import { entryTitle } from '../editorLogic';
 	import { journalHref } from '../route';
 	import { LEVELS, LIMITS, listConversations, startConversation } from './conversations';
 	import { defaultLevel, levelLabel, startBody, turnErrorText } from './talk';
-	import { ApiError } from '$lib/api/client';
+	import { ApiError } from '#lib/api/client.ts';
 	import type { ConversationSummary, Level } from './types';
 
 	let {

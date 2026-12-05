@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import policyFx from '../../../../../docs/contracts/inactivity/policy.json';
 import fx from '../../../../../docs/contracts/inactivity/inactivity.json';
-import type { InactivityPolicy, InactivityPreview, InactivityPreviewItem } from '$lib/api/inactivity';
+import type { InactivityPolicy, InactivityPreview, InactivityPreviewItem } from '#lib/api/inactivity.ts';
 import { canSave, draftKey, draftOf, formOf, policyRule, previewLines, reasonText, ruleText, saveNeedsReauth, stepLine } from './inactivityView';
 
 describe('policy.json: the form checks a draft like the server', () => {

@@ -7,7 +7,7 @@
 // that XML reads one way and HTML another (a comment closed by "<!-->") has no
 // way through, because the nodes are created, not parsed from markup.
 
-import { inertMarkup } from '$lib/security/trustedTypes';
+import { inertMarkup } from '#lib/security/trustedTypes.ts';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const XLINK_NS = 'http://www.w3.org/1999/xlink';

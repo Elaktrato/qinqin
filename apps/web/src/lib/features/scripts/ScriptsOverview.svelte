@@ -1,13 +1,13 @@
 <script lang="ts">
 	// One writing system: its progress, the practice modes and the chart. A cell opens its detail (sound, key,
 	// notes); Hangul also shows how a syllable block is built.
-	import { t } from '$lib/i18n';
-	import { useSession } from '$lib/context/context';
-	import { fetchStrokeData } from '$lib/writing/strokeData';
-	import { formatNumber } from '$lib/i18n/format';
-	import PlayButton from '$lib/components/PlayButton.svelte';
-	import { Button, Row, SectionHeading, StageKey, StageMark, Tabs } from '$lib/ui';
-	import { stageLabel } from '$lib/stages/stages';
+	import { t } from '#lib/i18n/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { fetchStrokeData } from '#lib/writing/strokeData.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import { Button, Row, SectionHeading, StageKey, StageMark, Tabs } from '#lib/ui/index.ts';
+	import { stageLabel } from '#lib/stages/stages.ts';
 	import { chartGroups, type ChartCell } from './chart';
 	import { groupLabel, keyboardNote, modeHint, modeLabel, systemLabel } from './labels';
 	import { summarise, type ItemState } from './progress';
@@ -15,7 +15,7 @@
 	import SyllableBuilder from './SyllableBuilder.svelte';
 	import { canWrite, MODES, type ScriptItem, type ScriptSystem } from './types';
 	import { hidesRomaji, practiceModes } from './romaji';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 
 	let {
 		system,

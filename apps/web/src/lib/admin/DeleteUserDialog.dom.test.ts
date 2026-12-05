@@ -1,12 +1,12 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/adminUsers', () => ({ deletionPreview: vi.fn(), deleteUser: vi.fn() }));
+vi.mock('#lib/api/adminUsers.ts', () => ({ deletionPreview: vi.fn(), deleteUser: vi.fn() }));
 
-import { deleteUser, deletionPreview } from '$lib/api/adminUsers';
-import { ApiError } from '$lib/api/client';
-import { deferred, escape, pressEnter } from '$lib/ui/testing/dialogForm';
+import { deleteUser, deletionPreview } from '#lib/api/adminUsers.ts';
+import { ApiError } from '#lib/api/client.ts';
+import { deferred, escape, pressEnter } from '#lib/ui/testing/dialogForm.ts';
 import DeleteUserDialog from './DeleteUserDialog.svelte';
 
 let ctx: TestContext = testContext();

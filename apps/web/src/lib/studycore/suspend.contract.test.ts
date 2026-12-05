@@ -3,9 +3,9 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../docs/contracts/study/suspend.json';
-import { planCompanions } from '$lib/features/flashcards/session/companions';
-import { buildLevelPlan, type LevelUnit } from '$lib/features/flashcards/session/levelQueue';
-import { queueCandidates } from '$lib/features/flashcards/session/queue';
+import { planCompanions } from '#lib/features/flashcards/session/companions.ts';
+import { buildLevelPlan, type LevelUnit } from '#lib/features/flashcards/session/levelQueue.ts';
+import { queueCandidates } from '#lib/features/flashcards/session/queue.ts';
 import { DEFAULT_W } from './fsrsParams';
 import { NO_LIMIT } from './limits';
 import { cardOf, cardRow, type CardBody } from './rows';
@@ -13,7 +13,7 @@ import type { Schedule } from './scheduler';
 import { UTC_CONTEXT } from './studyContext';
 import { isSuspended, parseSuspension, SUSPEND_REASONS, type Suspension } from './suspend';
 import type { ReviewEvent, StudyCard, StudyCardKind } from './types';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 type FixtureCard = StudyCard & { schedule?: Schedule | null; reviews?: { ts: string; grade: number }[] };
 

@@ -14,8 +14,8 @@ import {
 	type GradedStep
 } from './regrade';
 import { MAX_RESHOWS, requeueAfterGrade } from './requeue';
-import type { ReviewEvent, ReviewGrade } from '$lib/studycore/types';
-import * as build from '$lib/testing/study';
+import type { ReviewEvent, ReviewGrade } from '#lib/studycore/types.ts';
+import * as build from '#lib/testing/study.ts';
 
 function item(id: string, extra: Partial<FlowItem> = {}): FlowItem {
 	return { cardId: id, kind: 'vocab', entryId: 1, virtual: false, card: null, ...extra };

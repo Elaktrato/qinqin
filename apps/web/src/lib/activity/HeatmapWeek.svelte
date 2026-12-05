@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { formatWeekday } from '$lib/i18n/format';
-	import { LotusMark, RippleMark } from '$lib/ui';
-	import { rippleDelays } from '$lib/ui/water';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatWeekday } from '#lib/i18n/format.ts';
+	import { LotusMark, RippleMark } from '#lib/ui/index.ts';
+	import { rippleDelays } from '#lib/ui/water.ts';
 	import type { HeatCell } from './cells';
 	import HeatmapDayList from './HeatmapDayList.svelte';
 

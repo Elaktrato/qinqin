@@ -8,7 +8,7 @@
 	//   choices   string[] (each is its own value and text)
 	//   answered  the question is over: buttons disabled, the right and the picked marked
 	//   lang      the choices' language (a sentence or word in the studied language)
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 
 	let {
 		label,

@@ -1,27 +1,27 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
-	import { apiErrorBody } from '$lib/api/client';
-	import { errorText } from '$lib/api/apiErrors';
-	import { t, type MessageKey } from '$lib/i18n';
-	import { formatDateTime } from '$lib/i18n/format';
-	import type { EmailPolicy, Registration } from '$lib/api/adminSettings';
+	import { apiErrorBody } from '#lib/api/client.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t, type MessageKey } from '#lib/i18n/index.ts';
+	import { formatDateTime } from '#lib/i18n/format.ts';
+	import type { EmailPolicy, Registration } from '#lib/api/adminSettings.ts';
 	import {
 		getAuthSettings,
 		listAudit,
 		patchAuthSettings,
 		type AuditEvent,
 		type AuthSettings
-	} from '$lib/api/adminSettings';
+	} from '#lib/api/adminSettings.ts';
 	import { EMAIL_CHOICES, REGISTRATION_CHOICES, auditLine, switchStates } from './securityView';
 	import ReauthFields from './ReauthFields.svelte';
 	import BulkActionsDialog from './BulkActionsDialog.svelte';
 	import { doneText } from './bulkView';
 	import { maxAgeChoices, minLengthChoices } from './securityView';
-	import type { BulkResult } from '$lib/api/adminUsers';
+	import type { BulkResult } from '#lib/api/adminUsers.ts';
 	import { settingsPatchNeedsReauth, type SettingsPatch } from './adminReauthRules';
 	import { reauthBody, reauthError, reauthFocus, reauthNeedsCode, reauthReady, type Reauth } from './reauth';
-	import { Button, Section, Select } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	import { Button, Section, Select } from '#lib/ui/index.ts';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	let settings = $state<AuthSettings | null>(null);

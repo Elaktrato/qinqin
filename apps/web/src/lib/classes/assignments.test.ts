@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import rules from '../../../../../docs/contracts/classes/rules.json';
-import type { Assignment, AssignmentKind } from '$lib/api/classes';
+import type { Assignment, AssignmentKind } from '#lib/api/classes.ts';
 import { KINDS, LIMITS, assignmentHref, displayTitle, dueState, sortMine, today, validDueDate, validTarget } from './assignments';
 
 describe('class assignments (contract classes/rules.json)', () => {

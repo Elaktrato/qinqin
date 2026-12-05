@@ -2,7 +2,7 @@
 // docs/contracts/studyplan/ (row.json). The level is stored by the list's pack id and the level's `ord` (as the mastery
 // map's grading, #163), so the row means the same on every server and after a restore.
 
-import { isDay } from '$lib/time/studyDay';
+import { isDay } from '#lib/time/studyDay.ts';
 
 export const STUDY_PLAN_KEY = 'study-plan';
 const VERSION = 1;

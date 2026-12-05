@@ -5,7 +5,7 @@
 // workspace list is loading. Call it while the component is initialised (it reads
 // the context); its getters are reactive.
 
-import { existingApp } from '$lib/context/context';
+import { existingApp } from '#lib/context/context.ts';
 import {
 	ROMANISATION_DEFAULTS,
 	hiddenReadings,

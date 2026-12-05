@@ -79,7 +79,7 @@ describe('hidden romanisation guard (#284)', () => {
 	it('finds a planted component that prints a reading without the helper', () => {
 		const bypass = '<script lang="ts">let { s } = $props();</script>\n<p class="pinyin">{s.pinyin}</p>';
 		const viaHelper =
-			"<script lang=\"ts\">import { useRomanisation } from '$lib/languages/useRomanisation';\nconst roman = useRomanisation();</script>\n<p>{roman.text(s.pinyin, 'zh')}</p>";
+			"<script lang=\"ts\">import { useRomanisation } from '#lib/languages/useRomanisation.ts';\nconst roman = useRomanisation();</script>\n<p>{roman.text(s.pinyin, 'zh')}</p>";
 		expect(romanisationFindings([{ path: 'lib/new/Drill.svelte', source: bypass }], [], {})[0].problem).toMatch(/not in RENDERERS/);
 		expect(romanisationFindings([{ path: 'lib/new/Drill.svelte', source: bypass }], ['lib/new/Drill.svelte'], {})[0].problem).toMatch(
 			/without asking/

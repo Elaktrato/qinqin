@@ -1,9 +1,9 @@
 // The Stats page's views and their URLs. Pure, so the language rule and
 // the keyboard model of the tablist are tested without rendering.
 
-import { hasCharacterMap } from '$lib/languages/profiles';
-import { t, type MessageKey } from '$lib/i18n';
-import { normalizePath } from '$lib/routing/routeAccess';
+import { hasCharacterMap } from '#lib/languages/profiles.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
+import { normalizePath } from '#lib/routing/routeAccess.ts';
 
 export type StatsTabId = 'overview' | 'week' | 'characters';
 
