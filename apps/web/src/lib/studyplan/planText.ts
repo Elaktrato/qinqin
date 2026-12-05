@@ -33,9 +33,8 @@ export function statusText(status: PlanStatus): string {
 	return STATUS[status]();
 }
 
-/** statusTone: how the verdict is coloured (a Chip tone). */
-export function statusTone(status: PlanStatus): 'good' | 'accent' | 'neutral' {
-	if (status === 'reached' || status === 'ahead' || status === 'on-track') return 'good';
+/** statusTone: how the verdict's tag is drawn (a Tag tone): the accent while the plan needs a look, else muted. */
+export function statusTone(status: PlanStatus): 'accent' | 'neutral' {
 	return status === 'behind' || status === 'passed' ? 'accent' : 'neutral';
 }
 

@@ -9,7 +9,7 @@ describe('planText', () => {
 		expect(targetTitle('HSK 4', '2027-06-30', 'en-GB')).toBe('HSK 4 by 30 Jun 2027');
 		expect(statusText('on-track')).toBe('On track');
 		expect(statusText('unknown')).toBe('Not enough study yet');
-		expect(statusTone('ahead')).toBe('good');
+		expect(statusTone('ahead')).toBe('neutral');
 		expect(statusTone('behind')).toBe('accent');
 		expect(statusTone('unknown')).toBe('neutral');
 	});

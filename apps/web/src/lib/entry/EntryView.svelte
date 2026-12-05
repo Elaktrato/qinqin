@@ -39,7 +39,7 @@
 	import SharedNotes from '#lib/notes/SharedNotes.svelte';
 	import EntryCorrections from '#lib/corrections/EntryCorrections.svelte';
 	import { joinForms, otherForms } from '#lib/features/reader/entryDisplay.ts';
-	import Chip from '#lib/ui/Chip.svelte';
+	import Tag from '#lib/ui/Tag.svelte';
 	import MasteryRing from '#lib/ui/MasteryRing.svelte';
 	import PartsTree from '#lib/ui/PartsTree.svelte';
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
@@ -592,7 +592,7 @@
 			<div class="chips">
 				<TagList {tags} max={4} label={t('entry.tags.label')} />
 				{#if entry.language !== session.workspaces.current?.language}
-					<Chip>{languageLabel(entry.language)}</Chip>
+					<Tag>{languageLabel(entry.language)}</Tag>
 				{/if}
 			</div>
 			{#key entry.id}<EntryPicture entryId={entry.id} size={8} />{/key}

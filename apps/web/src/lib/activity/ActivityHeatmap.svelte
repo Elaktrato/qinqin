@@ -682,7 +682,8 @@
 	/* Today: a --panel gap inside an accent ring, so the ring shows on the
 	   accent-filled level-4 tile too (#100 review). */
 	.heatmap :global(.tile.today) {
-		box-shadow: 0 0 0 1.5px var(--panel), 0 0 0 3px var(--accent);
+		outline: var(--outline-width) solid var(--accent);
+		outline-offset: 1.5px;
 	}
 
 	/* A day still to come: a dashed outline, so it never reads as an empty past day. */

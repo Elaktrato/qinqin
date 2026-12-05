@@ -191,7 +191,7 @@
 	/* Nested popups (Shift+hover): an accent line at the start edge, a shape
 	   that says "opened from the one below". */
 	.popup:not(.depth-1) {
-		border-inline-start: 3px solid var(--accent);
+		box-shadow: inset 2px 0 0 var(--accent), var(--shadow-float);
 	}
 
 	/* Shift held: what Shift+hover can look up stands out. */

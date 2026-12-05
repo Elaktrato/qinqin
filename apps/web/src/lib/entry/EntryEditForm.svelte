@@ -6,6 +6,7 @@
 	import { buildPatch, updateEntry, type EntryPatchReading } from '#lib/api/edit.ts';
 	import type { EntryDetail } from '#lib/api/types.ts';
 	import { useSession } from '#lib/context/context.ts';
+	import { Button, Field, IconButton, SectionHeading } from '#lib/ui/index.ts';
 	const session = useSession();
 
 	interface ReadingRow extends EntryPatchReading {
@@ -155,22 +156,19 @@
 </script>
 
 <form class="editor" aria-label={t('entry.editor.title')} onsubmit={save} oninput={clearMessages}>
-	<h2>{t('entry.editor.title')}</h2>
+	<SectionHeading text={t('entry.editor.title')} />
 
 	{#if baselineError}
 		<p class="error" role="alert">{baselineError}</p>
-		<button type="button" class="retry" onclick={() => baselineAttempt++}>{t('common.action.retry')}</button>
+		<Button variant="plain" onclick={() => baselineAttempt++}>{t('common.action.retry')}</Button>
 	{:else if baseline === null}
 		<p class="hint" aria-live="polite">{t('entry.editor.preparing')}</p>
 	{/if}
 
-	<label class="written-field">
-		<span>{t('entry.editor.written')}</span>
-		<input bind:value={written} name="written" autocomplete="off" required />
-		{#if blankWritten}
-			<span class="hint" role="status">{t('entry.editor.writtenEmpty')}</span>
-		{/if}
-	</label>
+	<div class="written">
+		<Field label={t('entry.editor.written')} bind:value={written} name="written" autocomplete="off" required
+			hint={blankWritten ? t('entry.editor.writtenEmpty') : undefined} />
+	</div>
 
 	<fieldset class="readings">
 		<legend>{t('entry.editor.readings')}</legend>
@@ -180,47 +178,32 @@
 		<ul class="rows">
 			{#each rows as row, index (row.key)}
 				<li class="row">
-					<input
-						class="type"
-						aria-label={t('entry.editor.readingType', { n: index + 1 })}
-						placeholder={t('entry.editor.typePlaceholder')}
-						autocomplete="off"
-						bind:value={row.type}
-					/>
-					<input
-						class="value"
-						aria-label={t('entry.editor.readingValue', { n: index + 1 })}
-						placeholder={t('entry.editor.valuePlaceholder')}
-						autocomplete="off"
-						bind:value={row.value}
-					/>
-					<button
-						type="button"
-						class="remove"
-						aria-label={t('entry.editor.removeReading', { n: index + 1 })}
-						onclick={() => removeRow(row.key)}
-					>
-						{t('common.action.remove')}
-					</button>
+					<span class="type">
+						<Field label={t('entry.editor.readingType', { n: index + 1 })} hideLabel
+							placeholder={t('entry.editor.typePlaceholder')} autocomplete="off" bind:value={row.type} />
+					</span>
+					<span class="value">
+						<Field label={t('entry.editor.readingValue', { n: index + 1 })} hideLabel
+							placeholder={t('entry.editor.valuePlaceholder')} autocomplete="off" bind:value={row.value} />
+					</span>
+					<IconButton icon="close" label={t('entry.editor.removeReading', { n: index + 1 })} onclick={() => removeRow(row.key)} />
 				</li>
 			{/each}
 		</ul>
-		<button type="button" class="add" onclick={addRow}>{t('entry.editor.addReading')}</button>
+		<Button variant="plain" icon="add" onclick={addRow}>{t('entry.editor.addReading')}</Button>
 		{#if blankReading}
 			<p class="hint" role="status">{t('entry.editor.readingBlank')}</p>
 		{/if}
 	</fieldset>
 
 	<div class="actions">
-		<button type="submit" class="save" disabled={saving || !hasChanges || blankReading || blankWritten}>
+		<Button type="submit" variant="primary" busy={saving} disabled={!hasChanges || blankReading || blankWritten}>
 			{saving ? t('common.state.saving') : t('common.action.save')}
-		</button>
+		</Button>
 		{#if differsFromShared}
-			<button type="button" class="revert" onclick={revertToShared} disabled={saving}>
-				{t('entry.editor.revert')}
-			</button>
+			<Button variant="plain" onclick={revertToShared} disabled={saving}>{t('entry.editor.revert')}</Button>
 		{/if}
-		<button type="button" class="cancel" onclick={onCancel} disabled={saving}>{t('common.action.cancel')}</button>
+		<Button variant="plain" tone="muted" onclick={onCancel} disabled={saving}>{t('common.action.cancel')}</Button>
 	</div>
 	{#if differsFromShared && !hasChanges}
 		<!-- A saved personal edit becomes a suggestion for everyone in one step (#333). -->
@@ -236,58 +219,36 @@
 </form>
 
 <style>
+	/* Open style (design §5): a heading with its rule, underline fields, no box around the editor. */
 	.editor {
-		margin-top: 1.5rem;
-		padding: 1rem;
-		border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
-		border-radius: 0.5rem;
-	}
-
-	.editor h2 {
-		margin: 0 0 0.75rem;
-		font-size: 0.8rem;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--readable-muted);
-	}
-
-	.written-field {
 		display: grid;
-		gap: 0.25rem;
+		gap: var(--space-3);
+		margin-top: var(--space-5);
+		max-width: 34rem;
+	}
+
+	.written {
 		max-width: 20rem;
 	}
 
-	.written-field span,
+	.readings {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		display: grid;
+		gap: var(--space-2);
+	}
+
 	.readings legend {
-		font-size: 0.8rem;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		padding: 0;
+		margin-bottom: var(--space-2);
+		font-size: var(--font-size-label);
+		font-weight: var(--weight-strong);
 		color: var(--readable-muted);
 	}
 
-	.written-field input,
-	.row input {
-		font: inherit;
-		padding: 0.4rem 0.55rem;
-		border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
-		border-radius: 0.4rem;
-		background: transparent;
-		color: inherit;
-	}
-
-	.readings {
-		margin: 1rem 0 0;
-		padding: 0;
-		border: 0;
-	}
-
-	.readings legend {
-		padding: 0;
-		margin-bottom: 0.5rem;
-	}
-
 	.hint {
-		margin: 0 0 0.5rem;
+		margin: 0;
 		color: var(--readable-muted);
 	}
 
@@ -296,17 +257,18 @@
 		padding: 0;
 		margin: 0;
 		display: grid;
-		gap: 0.4rem;
-		max-width: 34rem;
+		gap: var(--space-1);
 	}
 
 	.row {
 		display: flex;
-		gap: 0.4rem;
+		align-items: end;
+		gap: var(--space-2);
 	}
 
 	.row .type {
 		flex: 0 1 9rem;
+		min-width: 0;
 	}
 
 	.row .value {
@@ -314,58 +276,22 @@
 		min-width: 0;
 	}
 
-	.add,
-	.remove,
-	.save,
-	.revert,
-	.retry,
-	.cancel {
-		font: inherit;
-		font-size: 0.9rem;
-		padding: 0.4rem 0.75rem;
-		border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
-		border-radius: 0.4rem;
-		background: transparent;
-		color: inherit;
-		cursor: pointer;
-	}
-
-	.add {
-		margin-top: 0.6rem;
-	}
-
-	.remove {
-		font-size: 0.8rem;
-	}
-
 	.actions {
 		display: flex;
-		gap: 0.5rem;
-		margin-top: 1rem;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2) var(--space-3);
 	}
 
-	.save {
-		font-weight: 600;
-		border-color: var(--accent);
-		color: var(--reading-accent);
-	}
-
-	button:hover:not(:disabled),
-	button:focus-visible {
-		border-color: var(--accent);
-		color: var(--reading-accent);
-	}
-
-	button:disabled {
-		opacity: 0.5;
-		cursor: default;
+	.suggest {
+		margin: 0;
 	}
 
 	/* Success: --text with a --good dot as the shape cue. */
 	.saved {
-		margin: 0.75rem 0 0;
+		margin: 0;
 		color: var(--text);
-		font-weight: 600;
+		font-weight: var(--weight-strong);
 	}
 	.saved::before {
 		content: '';
@@ -379,9 +305,9 @@
 	}
 
 	.error {
-		margin: 0.75rem 0 0;
+		margin: 0;
 		color: var(--readable-bad);
-		font-weight: 600;
+		font-weight: var(--weight-strong);
 		padding-inline-start: var(--space-2);
 		border-inline-start: 3px solid var(--bad);
 	}

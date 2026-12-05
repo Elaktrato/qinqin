@@ -4,7 +4,7 @@
 	// weekText.ts (summaryLines); this component only lays them out.
 	import { t } from '#lib/i18n/index.ts';
 	import Button from '#lib/ui/Button.svelte';
-	import Chip from '#lib/ui/Chip.svelte';
+	import Tag from '#lib/ui/Tag.svelte';
 	import type { WeekView } from './loadWeek';
 	import WeekStrip from './WeekStrip.svelte';
 	import { compareWindowText, offlineText, summaryLines } from './weekText';
@@ -26,8 +26,8 @@
 <div class="week-summary compact">
 	{#if view.summary.inProgress || view.summary.allVacation}
 		<p class="labels">
-			{#if view.summary.inProgress}<Chip>{t('weekly.badge.inProgress')}</Chip>{/if}
-			{#if view.summary.allVacation}<Chip>{t('weekly.badge.allVacation')}</Chip>{/if}
+			{#if view.summary.inProgress}<Tag>{t('weekly.badge.inProgress')}</Tag>{/if}
+			{#if view.summary.allVacation}<Tag>{t('weekly.badge.allVacation')}</Tag>{/if}
 		</p>
 	{/if}
 	{#if offline !== null}

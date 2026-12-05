@@ -54,7 +54,7 @@
 		justify-items: center;
 		gap: 0.15rem;
 		padding: 0.3rem 0;
-		border: 2px solid color-mix(in srgb, currentColor 60%, transparent);
+		border: var(--outline-width) solid color-mix(in srgb, currentColor 60%, transparent);
 		border-radius: 0.4rem;
 		font-size: 0.75rem;
 	}

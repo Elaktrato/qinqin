@@ -18,7 +18,7 @@
 	   no fill; the label in --text, the note in --readable-muted. */
 	.note-answer {
 		padding-inline-start: var(--space-3);
-		border-inline-start: 2px solid color-mix(in srgb, var(--warn) 60%, transparent);
+		border-inline-start: 3px solid var(--warn);
 		text-align: start;
 	}
 	h3 {

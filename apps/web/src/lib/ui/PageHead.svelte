@@ -8,6 +8,7 @@
 	// API: <PageHead title back? backLabel? big? sub? focusable? actions? />
 	//   back       the back link's href (none: no back link, the title starts the bar)
 	//   backLabel  its accessible name (default "Back")
+	//   onback     runs on the back link's click (it may cancel the navigation and go its own way)
 	//   big        the title under the bar in the large size
 	//   sub        a muted line under a big title
 	//   kicker     with big, a line in the bar where the title would be ("Unit 4 · lesson 6"); not a heading
@@ -23,6 +24,7 @@
 		title,
 		back,
 		backLabel,
+		onback,
 		big = false,
 		sub,
 		kicker,
@@ -34,6 +36,7 @@
 		title: string;
 		back?: string;
 		backLabel?: string;
+		onback?: (event: MouseEvent) => void;
 		big?: boolean;
 		sub?: string;
 		kicker?: string;
@@ -46,7 +49,7 @@
 
 <header class="page-head" class:big>
 	<div class="bar" class:with-back={back !== undefined}>
-		{#if back}<IconButton icon="back" label={backLabel ?? t('common.action.back')} href={back} tooltip={false} />{/if}
+		{#if back}<IconButton icon="back" label={backLabel ?? t('common.action.back')} href={back} tooltip={false} onclick={onback} />{/if}
 		{#if !big}<!-- svelte-ignore a11y_no_noninteractive_tabindex --><h1 class="title" {lang} tabindex={focusable ? -1 : undefined}>{title}</h1>{:else}<span class="grow kicker">{kicker ?? ''}</span>{/if}
 		{#if actions}<div class="actions">{@render actions()}</div>{/if}
 	</div>
