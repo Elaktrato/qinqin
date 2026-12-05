@@ -20,7 +20,7 @@ RUN node /src/scripts/prepare-strokes-pack.mjs --out /out/strokes/hanzi-writer-s
 COPY apps/web/ ./
 RUN npm run build
 
-# Builder: Go >= 1.26 is required (modernc.org/sqlite floor). Pure Go, no CGO,
+# Builder: Go >= 1.27.4 is required (server/go.mod). Pure Go, no CGO,
 # so the binary is static.
 FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
 WORKDIR /src
