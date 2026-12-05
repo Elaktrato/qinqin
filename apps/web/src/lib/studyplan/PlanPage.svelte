@@ -177,6 +177,8 @@
 			return t('study.plan.adjust.limitDone', { n: formatNumber(n) });
 		}, t('study.plan.adjust.failed'));
 
+	const offerTitle = $derived(confirm === 'goal' ? t('study.plan.adjust.goalTitle') : t('study.plan.adjust.limitTitle'));
+
 	const narrow = (day: string): string => formatWeekday(day, 'narrow');
 	function dayTip(day: string, studied: boolean, vacation: boolean): string {
 		const name = formatDay(day, { weekday: 'long' });
@@ -307,8 +309,8 @@
 {#if (confirm === 'goal' && goal !== null) || (confirm === 'limit' && limit !== null)}
 	<Sheet
 		open={true}
-		label={confirm === 'goal' ? t('study.plan.adjust.goalTitle') : t('study.plan.adjust.limitTitle')}
-		title={confirm === 'goal' ? t('study.plan.adjust.goalTitle') : t('study.plan.adjust.limitTitle')}
+		label={offerTitle}
+		title={offerTitle}
 		onclose={() => (confirm = null)}
 	>
 		<div class="offer">

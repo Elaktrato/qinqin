@@ -3419,6 +3419,7 @@
 	"goals.page.doneLeft": "{done} geschafft · noch {left}",
 	"goals.page.edit": "Hauptziel ändern",
 	"goals.page.met": "{count, plural, one {An {met} von # Tag erreicht} other {An {met} von # Tagen erreicht}}",
+	"goals.page.metStreak": "{met} · {streak}",
 	"goals.page.newerTitle": "In einer neueren Version festgelegt",
 	"goals.page.noneTitle": "Noch kein Tagesziel",
 	"goals.page.onBreak": "Pause",

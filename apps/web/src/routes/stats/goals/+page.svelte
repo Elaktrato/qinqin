@@ -125,6 +125,7 @@
 		return t('goals.progress.amountOfTarget', { amount: formatNumber(day.amount), target: formatNumber(day.target ?? 0) });
 	}
 
+	const NO_TARGET = 'none';
 	const narrow = (day: string): string => formatDay(day, { weekday: 'narrow' });
 </script>
 
@@ -144,7 +145,7 @@
 						<RingMeter
 							label={ariaText(today, goal.sources)}
 							value={today.fraction}
-							text={today.status === 'vacation' || today.unavailable ? '–' : undefined}
+							text={today.status === 'vacation' || today.unavailable ? '' : undefined}
 						/>
 						<div class="main-text">
 							<h2 id="main-goal" class="kicker">{t('settings.goal.main')}</h2>
@@ -169,9 +170,9 @@
 					</ul>
 					<div class="met">
 						<p>
-							{#if met !== null}{t('goals.page.met', { count: met.of, met: formatNumber(met.met) })}{/if}
-							{#if met !== null && goal.streak !== null} · {/if}
-							{#if goal.streak !== null}{streakText(goal.streak)}{/if}
+							{#if met !== null && goal.streak !== null}{t('goals.page.metStreak', { met: t('goals.page.met', { count: met.of, met: formatNumber(met.met) }), streak: streakText(goal.streak) })}
+							{:else if met !== null}{t('goals.page.met', { count: met.of, met: formatNumber(met.met) })}
+							{:else if goal.streak !== null}{streakText(goal.streak)}{/if}
 						</p>
 						<a class="link" href="/settings?tab=study#vacation">{t('goals.page.break')}</a>
 					</div>
@@ -228,7 +229,7 @@
 						{#snippet lead()}<Icon name="flag" size={20} />{/snippet}
 					</BarRow>
 				{:else}
-					<Row label={view.plan?.kind === 'newer' || view.plan?.kind === 'unavailable' ? t('goals.page.openPlan') : t('goals.page.setTarget')} href={PLAN_HREF} />
+					<Row label={view.plan === null || view.plan.kind === NO_TARGET ? t('goals.page.setTarget') : t('goals.page.openPlan')} href={PLAN_HREF} />
 				{/if}
 			</section>
 

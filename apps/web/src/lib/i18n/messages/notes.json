@@ -1363,6 +1363,7 @@
 	"goals.page.dayNone": "A small ring's name on a day without a goal.",
 	"goals.page.doneLeft": "Today's progress under the main goal; the numbers are in the goal's unit (reviews, minutes …).",
 	"goals.page.met": "The main goal over the last seven days; vacation days are not counted.",
+	"goals.page.metStreak": "{met}: \"Met on 5 of 7 days\"; {streak}: \"Goal streak: 12 days\".",
 	"goals.page.othersCount": "How many more goals besides the main one, of the most allowed (\"2 of 4 more\").",
 	"goals.page.targetSub": "{status}: \"On track\", \"Behind plan\" …; {pace}: \"13 new words a day\".",
 	"goals.progress.newCards": "{amount} is today's count; # is the target, which the plural follows (\"32 of 50 new cards today\").",

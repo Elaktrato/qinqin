@@ -3419,6 +3419,7 @@
 	"goals.page.doneLeft": "完了{done}・残り{left}",
 	"goals.page.edit": "メインの目標を変更",
 	"goals.page.met": "{count, plural, other {#日中{met}日達成}}",
+	"goals.page.metStreak": "{met}・{streak}",
 	"goals.page.newerTitle": "新しいバージョンで設定済み",
 	"goals.page.noneTitle": "1日の目標はまだありません",
 	"goals.page.onBreak": "休み中",

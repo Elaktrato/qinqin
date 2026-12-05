@@ -3419,6 +3419,7 @@
 	"goals.page.doneLeft": "{done} done · {left} to go",
 	"goals.page.edit": "Change the main goal",
 	"goals.page.met": "{count, plural, one {Met on {met} of # day} other {Met on {met} of # days}}",
+	"goals.page.metStreak": "{met} · {streak}",
 	"goals.page.newerTitle": "Set by a newer version",
 	"goals.page.noneTitle": "No daily goal yet",
 	"goals.page.onBreak": "On a break",

@@ -37,7 +37,6 @@
 		"lib/notes/EntryNote.svelte": 1,
 		"lib/notes/SharedNotes.svelte": 1,
 		"lib/placement/SelfAssessQuestion.svelte": 1,
-		"lib/settings/GoalSettings.svelte": 1,
 		"lib/settings/VisualAidsSettings.svelte": 2,
 		"lib/stats/map/CellTip.svelte": 3,
 		"lib/studyplan/StudyPlanWidget.svelte": 2,
@@ -63,7 +62,6 @@
 		"lib/ui/Tabs.svelte": 1,
 		"lib/ui/Tag.svelte": 1,
 		"lib/weekly/WeekStrip.svelte": 2,
-		"lib/weekly/WeekSummary.svelte": 1,
 		"lib/widgets/CharacterMapSummary.svelte": 3,
 		"lib/widgets/DailyGoalWidget.svelte": 5,
 		"lib/widgets/ReadingTimeWidget.svelte": 5,
@@ -71,8 +69,7 @@
 		"lib/widgets/WidgetCard.svelte": 2,
 		"lib/widgets/WordStatesWidget.svelte": 6,
 		"routes/search/parts/+page.svelte": 4,
-		"routes/sources/+page.svelte": 9,
-		"routes/stats/week/+page.svelte": 1
+		"routes/sources/+page.svelte": 9
 	},
 	"radius": {
 		"lib/activity/ActivityHeatmap.svelte": 1,
@@ -109,7 +106,6 @@
 		"lib/ui/StageMark.svelte": 1,
 		"lib/ui/SwitchRow.svelte": 1,
 		"lib/ui/UndoStrip.svelte": 2,
-		"lib/weekly/WeekBars.svelte": 2,
 		"lib/weekly/WeekStrip.svelte": 1,
 		"lib/widgets/CharacterMapSummary.svelte": 1,
 		"lib/widgets/ReviewForecastWidget.svelte": 1,
@@ -167,8 +163,6 @@
 		"lib/settings/NoteSettings.svelte": 2,
 		"lib/settings/NotificationSettings.svelte": 1,
 		"lib/stats/map/CellTip.svelte": 4,
-		"lib/studyplan/PlanPage.svelte": 1,
-		"lib/studyplan/PlanWeekLine.svelte": 1,
 		"lib/studyplan/StudyPlanWidget.svelte": 2,
 		"lib/ui/Banner.svelte": 4,
 		"lib/ui/ChatThread.svelte": 2,
@@ -191,7 +185,6 @@
 		"lib/ui/Tag.svelte": 1,
 		"lib/ui/TagList.svelte": 1,
 		"lib/ui/UndoStrip.svelte": 1,
-		"lib/weekly/WeekBars.svelte": 1,
 		"lib/weekly/WeekStrip.svelte": 4,
 		"lib/weekly/WeekSummary.svelte": 5,
 		"lib/widgets/CharacterMapSummary.svelte": 5,
@@ -204,7 +197,6 @@
 		"lib/workspace/WorkspaceLabel.svelte": 1,
 		"routes/+layout.svelte": 4,
 		"routes/search/parts/+page.svelte": 8,
-		"routes/sources/+page.svelte": 13,
-		"routes/stats/week/+page.svelte": 4
+		"routes/sources/+page.svelte": 13
 	}
 }
