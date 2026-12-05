@@ -75,6 +75,25 @@ describe('hrefs and the way back', () => {
 		expect(screenParentHref('dictionary')).toBe('/settings?tab=data');
 		expect(screenParentHref('dictionary-add')).toBe('/settings?tab=data');
 	});
+
+	it('the account’s, appearance’s and study’s own screens go back to them (#366 part 2)', () => {
+		for (const s of ['password', 'twostep', 'tokens', 'signin', 'files', 'yourdata'] as const)
+			expect(screenParentHref(s)).toBe('/settings?tab=account');
+		expect(screenParentHref('access')).toBe('/settings?tab=appearance');
+		for (const s of ['known', 'timeoff', 'scheduling'] as const) expect(screenParentHref(s)).toBe('/settings?tab=study');
+		expect(['password', 'twostep', 'tokens', 'signin', 'files', 'yourdata', 'access', 'known', 'timeoff', 'scheduling'].map((s) => screenLabel(s as never))).toEqual([
+			'Password',
+			'Two-step sign-in',
+			'Access tokens',
+			'Ways to sign in',
+			'Your files',
+			'Your data',
+			'Easier reading',
+			'What you already know',
+			'Time off',
+			'Scheduling and leeches'
+		]);
+	});
 });
 
 describe('the Admin sections', () => {

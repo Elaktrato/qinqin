@@ -10,6 +10,15 @@
 	import { PageHead, Row, Section, StateNote } from '#lib/ui/index.ts';
 	import BlockedPeople from '#lib/safety/BlockedPeople.svelte';
 	import AccountSettings from '#lib/settings/AccountSettings.svelte';
+	import AccountDelete from '#lib/settings/AccountDelete.svelte';
+	import AccountEmail from '#lib/settings/AccountEmail.svelte';
+	import AccountPassword from '#lib/settings/AccountPassword.svelte';
+	import AccountStorage from '#lib/settings/AccountStorage.svelte';
+	import AccessTokens from '#lib/settings/AccessTokens.svelte';
+	import LinkedAccounts from '#lib/account/LinkedAccounts.svelte';
+	import Passkeys from '#lib/account/Passkeys.svelte';
+	import TwoFactorManage from '#lib/account/TwoFactorManage.svelte';
+	import YourData from '#lib/account/YourData.svelte';
 	import AdminSettings from '#lib/settings/AdminSettings.svelte';
 	import AiSettings from '#lib/settings/AiSettings.svelte';
 	import AiVoiceSettings from '#lib/settings/AiVoiceSettings.svelte';
@@ -48,10 +57,10 @@
 	const screen = $derived(parseSettingsScreen(page.url.searchParams.get('tab'), admin));
 	const dictionaryId = $derived(Number(page.url.searchParams.get('id')) || 0);
 
-	// The rows that open a screen under another one (Account → Privacy, Study → More, Reading aids → Visual aids,
-	// Appearance → Home and navigation).
+	// The rows that open a screen under another one (Study → What you know, Scheduling, Time off and More; Reading
+	// aids → Visual aids); Account and Appearance list their own.
 	const child = (s: SettingsScreen) => ({ label: screenLabel(s), href: settingsHref(s) });
-	const below = { privacy: child('privacy'), studymore: child('studymore'), aids: child('aids'), layout: child('layout') };
+	const below = { known: child('known'), scheduling: child('scheduling'), timeoff: child('timeoff'), studymore: child('studymore'), aids: child('aids') };
 
 	// A renamed tab's old link (`?tab=home`) lands on the new screen, and the URL follows (the fragment kept).
 	$effect(() => {
@@ -79,19 +88,42 @@
 				<div class="body">
 					{#if screen === 'account'}
 						<AccountSettings />
-						<Section>
-							<Row {...below.privacy} />
-						</Section>
+					{:else if screen === 'password'}
+						<AccountPassword />
+					{:else if screen === 'twostep'}
+						<TwoFactorManage />
+					{:else if screen === 'tokens'}
+						<AccessTokens />
+					{:else if screen === 'signin'}
+						<Passkeys />
+						<LinkedAccounts />
+						<AccountEmail />
+					{:else if screen === 'files'}
+						<AccountStorage />
+					{:else if screen === 'yourdata'}
+						<YourData />
+						<AccountDelete />
 					{:else if screen === 'privacy'}
 						<BlockedPeople />
 					{:else if screen === 'study'}
+						<StudySettings part="study" />
 						<StudyDaySettings />
-						<StudySettings />
+						<Section>
+							<Row {...below.known} />
+							<Row {...below.scheduling} />
+							<Row {...below.timeoff} />
+							<Row {...below.studymore} />
+						</Section>
+					{:else if screen === 'known'}
 						<KnownSettings />
 						<LevelCheck />
+					{:else if screen === 'timeoff'}
+						<StudySettings part="timeoff" />
+					{:else if screen === 'scheduling'}
 						<LeechSettings />
-						<Section>
-							<Row {...below.studymore} />
+						<Section title={t('settings.scheduling.fsrsTitle')}>
+							<p class="hint">{t('settings.scheduling.fsrsHint')}</p>
+							<Row label={t('settings.scheduling.fsrsOpen')} href="/study/scheduling" />
 						</Section>
 					{:else if screen === 'studymore'}
 						<HintSettings />
@@ -126,10 +158,9 @@
 					{:else if screen === 'ai'}
 						<AiSettings />
 					{:else if screen === 'appearance'}
-						<AppearanceSettings />
-						<Section>
-							<Row {...below.layout} />
-						</Section>
+						<AppearanceSettings part="look" />
+					{:else if screen === 'access'}
+						<AppearanceSettings part="reading" />
 					{:else if screen === 'layout'}
 						<HomeLayoutEditor />
 						<NavLayoutSettings />
@@ -179,6 +210,12 @@
 
 	.screen {
 		min-width: 0;
+	}
+
+	.hint {
+		margin: 0;
+		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
 
 	@media (min-width: 64rem) {

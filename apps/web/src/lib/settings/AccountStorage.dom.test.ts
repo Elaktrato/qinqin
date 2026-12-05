@@ -24,14 +24,14 @@ describe('Settings → Account → Storage (#317)', () => {
 		render(AccountStorage, { context: testContext().context });
 		expect((await screen.findByTestId('my-storage-total')).textContent).toContain('1 MB of 1 MB');
 		expect(screen.getByTestId('storage-notice').textContent).toContain("You're close to your storage quota");
-		expect(screen.getByRole('link', { name: 'Books and texts' }).getAttribute('href')).toBe('/reader');
+		expect(screen.getByRole('link', { name: /Books and texts/ }).getAttribute('href')).toBe('/reader');
 		expect(screen.getAllByText('not counted')).toHaveLength(2);
 	});
 
 	it('shows no notice and no limit without a quota (the default)', async () => {
 		vi.mocked(api.getMyStorage).mockResolvedValue({ ...mine, totalLimitBytes: 0, near: [], full: [] });
 		render(AccountStorage, { context: testContext().context });
-		expect((await screen.findByTestId('my-storage-total')).textContent).toBe('Your files: 1 MB');
+		expect((await screen.findByTestId('my-storage-total')).textContent).toBe('1 MB');
 		expect(screen.queryByTestId('storage-notice')).toBeNull();
 	});
 });

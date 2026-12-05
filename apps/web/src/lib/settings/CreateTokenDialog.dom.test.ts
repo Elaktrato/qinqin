@@ -29,7 +29,7 @@ afterEach(() => {
 });
 
 describe('CreateTokenDialog', () => {
-	it('name, password, workspace and expiry are base controls; the token sits in a raised Panel', async () => {
+	it('name, password, workspace and expiry are base controls; the token sits in a plain read-only field, no box (#366)', async () => {
 		vi.mocked(createToken).mockResolvedValue(created as never);
 		const f = setup();
 		expect(screen.getByLabelText('Name').closest('.field')).toBeTruthy();
@@ -41,7 +41,7 @@ describe('CreateTokenDialog', () => {
 		await fireEvent.input(f.password, { target: { value: 'pw' } });
 		await fireEvent.click(f.submit);
 		const token = await screen.findByLabelText('Your new access token', { selector: 'input' });
-		expect(token.closest('.panel.raised')).toBeTruthy();
+		expect(token.closest('.panel')).toBeNull();
 		expect(screen.getByRole('button', { name: 'Copy' }).className).toContain('icon-button');
 	});
 

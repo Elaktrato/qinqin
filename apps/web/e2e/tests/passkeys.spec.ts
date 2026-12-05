@@ -53,7 +53,7 @@ async function signOut(page: Page): Promise<void> {
 
 test('a learner adds a passkey, signs in with it, confirms with it and removes it', async ({ page, learner }) => {
 	await virtualAuthenticator(page);
-	await page.goto('/settings?tab=account');
+	await page.goto('/settings?tab=signin');
 	const section = page.getByRole('region', { name: 'Passkeys' });
 	await expect(section.getByText('You have no passkeys yet.')).toBeVisible();
 
@@ -95,7 +95,7 @@ test('a learner adds a passkey, signs in with it, confirms with it and removes i
 	await expect(page).toHaveURL(/\/$/);
 
 	// A passkey confirms creating an access token instead of the password.
-	await page.goto('/settings?tab=account');
+	await page.goto('/settings?tab=signin');
 	await page.getByRole('button', { name: /new token/i }).click();
 	const dialog = page.getByRole('dialog');
 	await dialog.getByLabel('Name').fill('sync');

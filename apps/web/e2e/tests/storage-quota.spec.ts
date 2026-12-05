@@ -31,9 +31,9 @@ test('an upload over a quota is refused and the learner sees why', async ({ page
 	const books = await learner.api.get<unknown[]>(`/api/library/books?workspace=${learner.workspaces.ja}`);
 	expect(books, 'the first book stays, the second was not stored').toHaveLength(1);
 
-	await page.goto('/settings?tab=account');
-	await expect(page.getByRole('heading', { name: msg('settings.account.storage.title'), exact: true })).toBeVisible();
+	await page.goto('/settings?tab=files');
+	await expect(page.getByRole('heading', { level: 1, name: msg('settings.screens.files'), exact: true })).toBeVisible();
 	await expect(page.getByTestId('storage-notice')).toHaveAttribute('role', 'alert');
 	await expect(page.getByTestId('storage-notice')).toContainText(msg('admin.storage.quota.key.total'));
-	await expectNoSidewaysScroll(page, 'Settings → Account → Storage over the quota');
+	await expectNoSidewaysScroll(page, 'Settings → Account → Your files over the quota');
 });

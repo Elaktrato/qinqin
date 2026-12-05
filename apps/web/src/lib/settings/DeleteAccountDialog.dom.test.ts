@@ -44,12 +44,13 @@ afterEach(() => {
 });
 
 describe('DeleteAccountDialog', () => {
-	it('password and confirmation are Field underlines; the confirm is a danger primary', () => {
+	it('password and confirmation are Field underlines; the confirm is red text, not a big red button (#366)', () => {
 		const f = setup();
 		expect(f.password.closest('.field')).toBeTruthy();
 		expect(f.typed.closest('.field')).toBeTruthy();
 		expect(f.submit.className).toContain('danger');
-		expect(f.submit.className).toContain('primary');
+		expect(f.submit.className).toContain('plain');
+		expect(f.submit.className).not.toContain('primary');
 	});
 
 	it('starts in the password field, described by what goes', () => {

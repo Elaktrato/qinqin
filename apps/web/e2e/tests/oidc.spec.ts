@@ -64,7 +64,7 @@ test('the administrator adds a provider; a learner links it and signs in with it
 
 	// The learner links it.
 	idp.signInAs(`sub-${learner.username}`, `${learner.username}@corp.example`);
-	await page.goto('/settings?tab=account');
+	await page.goto('/settings?tab=signin');
 	const linked = page.getByRole('region', { name: 'Linked accounts' });
 	await expect(linked.getByText('Not linked')).toBeVisible();
 	await linked.getByRole('button', { name: 'Link Keycloak' }).click();
