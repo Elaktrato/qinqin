@@ -84,3 +84,11 @@ export function daysLeft(end: string, today: string): number {
 	const n = Math.round((day(end) - day(today)) / 86_400_000) + 1;
 	return Math.max(0, n);
 }
+
+/** leftText words the days left of a running challenge ("4 days left", "Last day", "Ended"). */
+export function leftText(end: string, today: string): string {
+	const n = daysLeft(end, today);
+	if (n === 0) return t('challenges.card.ended');
+	if (n === 1) return t('challenges.card.lastDay');
+	return t('challenges.card.left', { count: n });
+}

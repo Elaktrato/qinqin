@@ -43,19 +43,17 @@ afterEach(() => {
 	vi.clearAllMocks();
 });
 
-describe('ChallengePage', () => {
+describe('ChallengePage (#364 ChallengePage board)', () => {
 	it('shows the total and each participant as numbers', async () => {
 		render(ChallengePage, { props: { id: 12 }, context: ctx.context });
-		const people = await screen.findByRole('list', { name: 'Participants' });
-		expect(people.textContent).toContain('mei');
-		expect(people.textContent).toContain('480 of 500 reviews');
-		expect(people.textContent).toContain('tom (you)');
-		expect(screen.getByText('790 of 2000 reviews')).toBeTruthy();
-		expect(screen.getByRole('progressbar', { name: 'Shared total' })).toBeTruthy();
-		expect(screen.getByRole('progressbar', { name: 'Progress of mei' })).toBeTruthy();
+		expect(await screen.findByRole('heading', { level: 1, name: 'December sprint' })).toBeTruthy();
+		expect(screen.getByRole('heading', { name: 'Everyone' })).toBeTruthy();
+		expect(screen.getByRole('progressbar', { name: 'Shared total' }).getAttribute('aria-valuetext')).toBe('790 of 2000 reviews');
+		expect(screen.getByRole('progressbar', { name: /^mei/ }).getAttribute('aria-valuetext')).toContain('480 of 500 reviews');
+		expect(screen.getByText(/^tom \(you\)/)).toBeTruthy();
 	});
 
-	it('hides the people from a member who has not joined, and joins with a target', async () => {
+	it('hides the people from a member who has not joined, and joins with a target on the stepper', async () => {
 		vi.mocked(api.loadChallenge).mockResolvedValue(
 			detail((d) => {
 				d.challenge.me = null;
@@ -65,29 +63,19 @@ describe('ChallengePage', () => {
 		);
 		render(ChallengePage, { props: { id: 12 }, context: ctx.context });
 		expect(await screen.findByText("Join to see the other participants' progress.")).toBeTruthy();
-		const join = screen.getByRole('button', { name: 'Join' });
-		await fireEvent.input(screen.getByRole('spinbutton', { name: 'Your target' }), { target: { value: '100001' } });
-		await fireEvent.click(join);
-		expect(await screen.findByText(/^Enter a whole number from 1 to 100.?000\.$/)).toBeTruthy();
-		await fireEvent.input(screen.getByRole('spinbutton', { name: 'Your target' }), { target: { value: '300' } });
-		await fireEvent.click(join);
-		await waitFor(() => expect(api.joinChallenge).toHaveBeenCalledWith(12, { workspaceId: 5, kind: 'reviews', amount: 300 }));
+		await fireEvent.click(screen.getByRole('button', { name: /^More/ }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Join' }));
+		await waitFor(() => expect(api.joinChallenge).toHaveBeenCalledWith(12, { workspaceId: 5, kind: 'reviews', amount: 20 }));
 	});
 
-	it('leaves, dismisses a notice and deletes', async () => {
-		vi.mocked(api.loadChallenge).mockResolvedValue(
-			detail((d) => {
-				d.challenge.notice = 'met';
-				d.challenge.canDelete = true;
-			})
-		);
+	it('leaves, and deletes after a confirm sheet', async () => {
+		vi.mocked(api.loadChallenge).mockResolvedValue(detail((d) => (d.challenge.canDelete = true)));
 		render(ChallengePage, { props: { id: 12 }, context: ctx.context });
-		expect(await screen.findByText('You met your target in “December sprint”.')).toBeTruthy();
-		await fireEvent.click(screen.getByRole('button', { name: 'Close' }));
-		await waitFor(() => expect(api.seeChallengeNotice).toHaveBeenCalledWith(12, 'met'));
-		await fireEvent.click(screen.getByRole('button', { name: 'Leave challenge' }));
+		await fireEvent.click(await screen.findByRole('button', { name: 'Leave challenge' }));
 		await waitFor(() => expect(api.leaveChallenge).toHaveBeenCalledWith(12));
 		await fireEvent.click(await screen.findByRole('button', { name: 'Delete challenge' }));
+		const sheet = await screen.findByRole('dialog', { name: 'Delete “December sprint”?' });
+		await fireEvent.click(sheet.querySelector('button.danger, button[class*="danger"]') ?? screen.getAllByRole('button', { name: 'Delete challenge' }).at(-1)!);
 		await waitFor(() => expect(api.deleteChallenge).toHaveBeenCalledWith(12));
 		expect(await screen.findByText('The challenge was deleted.')).toBeTruthy();
 	});
