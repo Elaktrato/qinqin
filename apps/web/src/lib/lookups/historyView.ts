@@ -7,17 +7,23 @@ import { formatDay, formatList } from '#lib/i18n/format.ts';
 import type { EntryBase } from '#lib/api/types.ts';
 import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 import type { Deck } from '#lib/studycore/types.ts';
+import { weekOf } from '#lib/weekly/week.ts';
 import type { LookupHistory, LookupItem, LookupState } from './lookups';
 
 export const PAGE_SIZE = 50;
 
 export type HistoryFilter = 'all' | 'nocard';
 
+/** The page's "when" tabs (#361b, the Lookups board): the learner's today, this ISO week (Monday first), or all. */
+export type HistoryWhen = 'today' | 'week' | 'all';
+
 export interface HistoryRow {
 	entryId: number;
 	/** null: the dictionary no longer has the entry. */
 	written: string | null;
 	reading: string;
+	/** The first gloss the entry base came with ('' without one). */
+	gloss: string;
 	count: number;
 	/** The learner's day of the last lookup, YYYY-MM-DD. */
 	lastDay: string;
@@ -51,31 +57,51 @@ export function dayLabel(day: string, today: string): string {
 	return formatDay(day, sameYear ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+/** inWhen: whether a lookup's last day (YYYY-MM-DD) falls in the "when" tab, seen from the learner's today. */
+export function inWhen(day: string, when: HistoryWhen, today: string): boolean {
+	if (when === 'all') return true;
+	if (when === 'today') return day === today;
+	return weekOf(day) === weekOf(today);
+}
+
 export function historyRows(
 	h: LookupHistory,
 	bases: ReadonlyMap<number, EntryBase>,
 	books: ReadonlyMap<number, string>,
 	stateOf: (id: number) => LookupState,
 	dayOf: (iso: string) => string,
-	filter: HistoryFilter
+	filter: HistoryFilter,
+	when: HistoryWhen = 'all',
+	today = ''
 ): HistoryRow[] {
 	const rows: HistoryRow[] = [];
 	for (const item of h.items) {
 		const base = bases.get(item.entryId);
 		const state = stateOf(item.entryId);
 		if (filter === 'nocard' && (base === undefined || state !== 'new')) continue;
+		const lastDay = dayOf(item.lastAt);
+		if (!inWhen(lastDay, when, today)) continue;
+		// The bases are asked with glosses (BASE_EXTRAS); EntryBase does not declare them.
+		const glosses = (base as (EntryBase & { glosses?: readonly string[] }) | undefined)?.glosses;
 		rows.push({
 			entryId: item.entryId,
 			written: base?.written ?? null,
 			reading: base === undefined ? '' : readingBeside(base.written, base.readings),
+			gloss: glosses?.[0] ?? '',
 			count: item.count,
-			lastDay: dayOf(item.lastAt),
+			lastDay,
 			where: whereText(item, books),
 			state,
 			missing: base === undefined
 		});
 	}
 	return rows;
+}
+
+/** rowSub: the row's muted line — where it was looked up, how often (from twice) and the last day. */
+export function rowSub(row: Pick<HistoryRow, 'where' | 'count' | 'lastDay'>, today: string): string {
+	const parts = [row.where, row.count > 1 ? `×${row.count}` : '', t('lookups.last', { day: dayLabel(row.lastDay, today) })];
+	return parts.filter(Boolean).join(' · ');
 }
 
 export function stateLabel(state: LookupState): string {

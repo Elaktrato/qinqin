@@ -150,6 +150,12 @@ describe('Progress → Characters (#363)', () => {
 		expect(marks.every((cell) => cell.querySelector('.bar')?.getAttribute('aria-hidden') === 'true')).toBe(true);
 	});
 
+	it("a cell opens the character's stats page (#399; the tip is a tooltip and holds no link)", async () => {
+		const container = await ready();
+		const marks = [...container.querySelectorAll<HTMLAnchorElement>('.cell')];
+		expect(marks.every((cell) => /^\/entry\/\d+\/stats$/.test(cell.getAttribute('href') ?? ''))).toBe(true);
+	});
+
 	it('the key names every stage, not yet studied first', async () => {
 		await ready();
 		const key = screen.getByRole('list', { name: 'Stages' });

@@ -1357,3 +1357,12 @@ with the screens described. **Agent reviews only; no person has reviewed these s
 - R2 only, taken: `settings.goal.moved` 「…で設定できます」; `goals.page.doneLeft` 「完了{done}・残り{left}」;
   `weekly.page.comparedBefore` 「前週との比較」; `milestones.page.next` 「次のマイルストーン」 (もうすぐ is wrong for
   distant ones); `goals.page.aDay` 「1日あたり{goal}」 (both noted 1日 could read as ついたち).
+## Dictionary leftovers: the lookup history, the draw page, the map's way to the stats (2026-12-05, #361b)
+Seventeen keys (`lookups.when.*`, `lookups.emptyTitle`, `lookups.emptyText`, `lookups.open`, `lookups.selectOften`,
+`lookups.addTo`, `lookups.forget`, `lookups.selection`, `lookups.deckSheet.*`, `search.backToDictionary`,
+`stats.map.tapAgainStats`), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools)
+- Both: `lookups.when.label` 「期間」; `lookups.forget` 「履歴から削除」 (the 漢語 action names beside 追加 and 選択);
+  `lookups.emptyTitle` apart from the tabs' empty states (R2's 「履歴はまだありません」); `lookups.emptyText` as an
+  explanation, not a request (R2's 「…または検索結果を開くと、ここに記録されます。」).
+- R1 only, taken: `lookups.open` 「{word}を辞書で開く」; `lookups.deckSheet.add` 「「{deck}」に追加」;
+  `stats.map.tapAgainStats` 「もう一度タップすると、この字の統計を開きます。」.

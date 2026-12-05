@@ -77,3 +77,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Notifications (#365).** The bell opens an inbox of what happened: friend requests (accept right there), cheers,
   upvotes, comments and replies, journal corrections, group challenges, announcements and accepted corrections. Push
   follows Settings → Notifications (a switch per kind, held during quiet hours). Contract 146, migration 117.
+
+- **The lookup history, drawing a character, the map's stats (#361, #399).** The lookup history has the tabs Today,
+  This week and All; tap words to select them, then add them to a deck (chosen in a sheet) or forget them. Drawing a
+  character lists its matches with your stage under each. On Progress → Characters a character now opens its stats
+  page, which links on to the entry. No contract change, no migration.

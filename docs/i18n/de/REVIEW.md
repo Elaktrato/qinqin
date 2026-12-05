@@ -1358,3 +1358,17 @@ with the screens described. **Agent reviews only; no person has reviewed these s
   festgelegt“; `study.plan.headSub` „… des Wegs“ (started, not finished).
 - R2 only, taken: `goals.page.othersCount` „{n} von max. {max}“; `study.plan.shareLabel` „Begonnener Anteil am
   Prüfungsziel“; `milestones.page.noWorkspace` „… um die Meilensteine zu sehen“.
+## Dictionary leftovers: the lookup history, the draw page, the map's way to the stats (2026-12-05, #361b)
+Seventeen keys (the lookup history's tabs, empty states, selection and deck sheet `lookups.when.*`,
+`lookups.emptyTitle`, `lookups.emptyText`, `lookups.open`, `lookups.selectOften`, `lookups.addTo`, `lookups.forget`,
+`lookups.selection`, `lookups.deckSheet.*`; `search.backToDictionary`; `stats.map.tapAgainStats`), read by two
+native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with the screens described. **Agent
+reviews only; no person has reviewed these strings.** Applied:
+- Both: `lookups.when.label` „Zeitraum“ (a noun names the tab group); `lookups.emptyText` with „markiere es – oder
+  öffne …“; `lookups.selectOften` with a noun after the number (R2's „# oft nachgeschlagene Wörter auswählen“, which
+  keeps `#` in both forms); `lookups.forget` not „Vergessen“ (reads like the review answer „vergessen“) — both proposed
+  „Aus Verlauf entfernen“, taken in its short form „Entfernen“ (R2's fallback) so the pair fits a 360 px phone.
+- `lookups.addTo`: R1 asked for the noun after the number; taken in R1's short form „# Wörter hinzufügen“ (the sheet's
+  title names the deck).
+- R1 only, taken: `lookups.deckSheet.add` „Zu „{deck}“ hinzufügen“; `stats.map.tapAgainStats` „Tippe noch einmal für die
+  Statistik dieses Zeichens.“

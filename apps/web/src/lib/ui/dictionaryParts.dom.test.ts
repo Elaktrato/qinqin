@@ -3,6 +3,7 @@
 import { fireEvent, render, screen } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
 import CharTile from './CharTile.svelte';
+import CheckRow from './CheckRow.svelte';
 import MemoryLine from './MemoryLine.svelte';
 import MeterRow from './MeterRow.svelte';
 import PartsTree from './PartsTree.svelte';
@@ -129,5 +130,41 @@ describe('SearchField attributes and trail', () => {
 		expect(box.disabled).toBe(true);
 		expect(box.dataset.testid).toBe('search-input');
 		expect(screen.getByRole('button', { name: 'Draw a character' })).toBeTruthy();
+	});
+});
+
+describe('CheckRow', () => {
+	it('is one checkbox named by its label, described by the line, the sub line and the value (#361b, Lookups)', async () => {
+		const onchange = vi.fn();
+		const { container } = render(CheckRow, {
+			label: '讨价还价',
+			lang: 'zh-Hans',
+			word: true,
+			text: 'to haggle',
+			sub: 'reader · ×3',
+			value: 'No card',
+			tone: 'accent',
+			onchange
+		});
+		const box = screen.getByRole('checkbox', { name: '讨价还价' });
+		expect(box.getAttribute('aria-checked') ?? String((box as HTMLInputElement).checked)).toBe('false');
+		const described = (box.getAttribute('aria-describedby') ?? '').split(' ').map((id) => container.querySelector(`[id="${id}"]`)?.textContent);
+		expect(described).toEqual(['to haggle', 'reader · ×3', 'No card']);
+		expect(container.querySelector('.label')?.getAttribute('lang')).toBe('zh-Hans');
+		expect(container.querySelector('.value')?.classList.contains('accent')).toBe(true);
+		// A tap anywhere on the row toggles it.
+		await fireEvent.click(container.querySelector('.text') as HTMLElement);
+		expect((box as HTMLInputElement).checked).toBe(true);
+		expect(onchange).toHaveBeenCalledWith(true);
+	});
+
+	it('keeps the trail outside the checkbox and can be disabled', () => {
+		const trail = createRawSnippet(() => ({ render: () => '<a href="/entry/1">Open</a>' }));
+		const { container } = render(CheckRow, { label: 'x', checked: true, disabled: true, trail });
+		const box = screen.getByRole('checkbox', { name: 'x' }) as HTMLInputElement;
+		expect(box.checked).toBe(true);
+		expect(box.disabled).toBe(true);
+		expect(container.querySelector('label a')).toBeNull();
+		expect(screen.getByRole('link', { name: 'Open' })).toBeTruthy();
 	});
 });

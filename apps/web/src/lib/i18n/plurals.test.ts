@@ -119,7 +119,10 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 	['lookups.count.all', {}, '1 word', '2 words'],
 	['lookups.count.noCard', { shown: 1 }, '1 of 1 word with no card yet', '1 of 2 words with no card yet'],
 	['lookups.removed', {}, 'Removed 1 word from the history.', 'Removed 2 words from the history.'],
-	['lookups.prompt.add', { deck: '汉' }, 'Add this 1 to 汉', 'Add these 2 to 汉'],
+	['lookups.addTo', {}, 'Add 1 to a deck', 'Add 2 to a deck'],
+	['lookups.forget', {}, 'Forget it', 'Forget them'],
+	['lookups.selectOften', {}, 'Select the 1 you keep looking up', 'Select the 2 you keep looking up'],
+	['lookups.selection', {}, '1 selected', '2 selected'],
 	[
 		'widgets.characters.unresolved',
 		{},
