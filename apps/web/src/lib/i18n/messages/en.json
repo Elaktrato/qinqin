@@ -5159,6 +5159,8 @@
 	"search.rowKindLevel": "{kind} · {level}",
 	"search.searching": "Searching…",
 	"search.submit": "Search",
+	"search.tags.inDecks": "{count, plural, one {In # deck} other {In # decks}}",
+	"search.tags.note": "Note",
 	"search.title": "Search",
 	"settings.account.avatar.camera": "Take a photo",
 	"settings.account.avatar.choose": "Choose a picture",

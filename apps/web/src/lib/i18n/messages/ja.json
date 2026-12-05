@@ -5159,6 +5159,8 @@
 	"search.rowKindLevel": "{kind}・{level}",
 	"search.searching": "検索中…",
 	"search.submit": "検索",
+	"search.tags.inDecks": "{count, plural, one {In # deck} other {In # decks}}",
+	"search.tags.note": "Note",
 	"search.title": "検索",
 	"settings.account.avatar.camera": "写真を撮る",
 	"settings.account.avatar.choose": "画像を選ぶ",

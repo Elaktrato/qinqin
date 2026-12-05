@@ -1926,6 +1926,8 @@
 	"search.own.source.note": "Filter button and group heading: matches in the learner's personal notes on dictionary entries.",
 	"search.own.source.sentence": "Filter button and group heading: matches in the learner's own sentences (added, saved from the reader, kept AI examples).",
 	"search.parts.radicalName": "Accessible name of a chip; {char} is the radical glyph, {n} its Kangxi number.",
+	"search.tags.inDecks": "A tag on a dictionary result: how many of the learner's decks hold the word.",
+	"search.tags.note": "A tag on a dictionary result: the learner has a personal note on the word.",
 	"settings.account.challenges.hint": "Account settings hint (#334).",
 	"settings.account.challenges.open": "Account settings link (#334).",
 	"settings.account.challenges.title": "Account settings section: group challenges (#334).",
