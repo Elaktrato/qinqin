@@ -6,7 +6,7 @@
 	import type { Variant } from './variants';
 	import type { WritingMode } from './vertical';
 	import type { HanziFont } from '#lib/theme/appearance.ts';
-	import Select from '#lib/ui/Select.svelte';
+	import { Button, InlineChoice, RadioList, SectionHeading, SliderRow, SwitchRow } from '#lib/ui/index.ts';
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { STATS_ID, featureKnownOff } from '#lib/features/index.ts';
 	const app = useApp();
@@ -70,16 +70,18 @@
 	]);
 </script>
 
+<!-- #362 part 2 (ReaderDisplay board): the reader's own settings in the library's parts — underline choices for the
+     script, readings, ruby size and writing direction, switches for the book's ruby, marking words and saving
+     sentences, the known-from score as a slider row, the font as a radio list. -->
 <div class="display">
 	<div id="{id}-panel" class="panel" role="group" aria-label={t('reader.display.panel')}>
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 		{#if notice}<p class="notice" role="status">{notice}</p>{/if}
 		{#if script}
 			<div class="script">
-				<Select
+				<InlineChoice
 					label={t('reader.book.script')}
-					value={script.value}
-					onchange={(event) => script.onchange(event.currentTarget.value as Variant)}
+					bind:value={() => script.value, (v) => script.onchange(v as Variant)}
 					options={[
 						{ value: 'original', label: t('reader.book.original') },
 						{ value: 'simplified', label: t('reader.book.simplified') },
@@ -90,62 +92,45 @@
 			</div>
 		{/if}
 		{#if hasBookRuby}
-			<label class="row">
-				<input
-					type="checkbox"
-					checked={display.bookRuby}
-					onchange={(e) => onchange({ bookRuby: e.currentTarget.checked })}
-				/>
-				{t('reader.display.bookRuby')}
-			</label>
-		{/if}
-
-		<fieldset>
-			<legend>{t('reader.display.readings')}</legend>
-			{#each MODES as mode (mode.value)}
-				<label class="row">
-					<input
-						type="radio"
-						name="{id}-readings"
-						value={mode.value}
-						checked={display.readings === mode.value}
-						onchange={() => onchange({ readings: mode.value })}
-					/>
-					{mode.label}
-				</label>
-			{/each}
-		</fieldset>
-
-		<label class="row">
-			<input
-				type="checkbox"
-				checked={display.highlightWords}
-				aria-describedby={display.highlightWords ? `${id}-legend` : undefined}
-				onchange={(e) => onchange({ highlightWords: e.currentTarget.checked })}
+			<SwitchRow
+				label={t('reader.display.bookRuby')}
+				bind:checked={() => display.bookRuby, (on) => onchange({ bookRuby: on })}
 			/>
-			{t('reader.display.markWords')}
-		</label>
-		{#if display.highlightWords}
-			<ul id="{id}-legend" class="legend">
-				<li><span class="w-new w-end" aria-hidden="true">字</span> {t('reader.display.legendNew')}</li>
-				<li><span class="w-learning w-end" aria-hidden="true">字</span> {t('reader.display.legendLearning')}</li>
-				<li class="hint">{t('reader.display.legendKnown')}</li>
-			</ul>
 		{/if}
+
+		<InlineChoice
+			label={t('reader.display.readings')}
+			bind:value={() => display.readings, (v) => onchange({ readings: v as ReadingsMode })}
+			options={MODES}
+		/>
+		{#if display.readings === 'smart'}
+			<span class="show-all"
+				><Button variant="plain" aria-pressed={showAll} onclick={ontoggleAll}>{t('reader.display.showAll')}</Button></span
+			>
+		{/if}
+
+		<div class="mark-words">
+			<SwitchRow
+				label={t('reader.display.markWords')}
+				bind:checked={() => display.highlightWords, (on) => onchange({ highlightWords: on })}
+			/>
+			{#if display.highlightWords}
+				<ul id="{id}-legend" class="legend">
+					<li><span class="w-new w-end" aria-hidden="true">字</span> {t('reader.display.legendNew')}</li>
+					<li><span class="w-learning w-end" aria-hidden="true">字</span> {t('reader.display.legendLearning')}</li>
+					<li class="hint">{t('reader.display.legendKnown')}</li>
+				</ul>
+			{/if}
+		</div>
 
 		{#if display.readings === 'smart' || display.highlightWords}
 			<div class="threshold">
-				<label for="{id}-threshold">{t('reader.display.threshold', { score: display.smartThreshold })}</label
-				>
-				<input
-					id="{id}-threshold"
-					type="range"
+				<SliderRow
+					label={t('reader.display.knownScore')}
+					bind:value={() => display.smartThreshold, (v) => onchange({ smartThreshold: v })}
 					min={THRESHOLD_MIN}
 					max={THRESHOLD_MAX}
-					step="5"
-					value={display.smartThreshold}
-					aria-describedby="{id}-hint"
-					oninput={(e) => onchange({ smartThreshold: Number(e.currentTarget.value) })}
+					step={5}
 				/>
 				<p id="{id}-hint" class="hint">
 					{#if display.readings === 'smart'}
@@ -157,75 +142,42 @@
 				</p>
 			</div>
 		{/if}
-		{#if display.readings === 'smart'}
-			<button type="button" aria-pressed={showAll} onclick={ontoggleAll}>{t('reader.display.showAll')}</button>
-		{/if}
 
-		<fieldset>
-			<legend>{t('reader.display.rubySize')}</legend>
-			{#each RUBY_SCALES as scale, i (scale)}
-				<label class="row">
-					<input
-						type="radio"
-						name="{id}-size"
-						value={scale}
-						checked={display.rubyScale === scale}
-						onchange={() => onchange({ rubyScale: scale })}
-					/>
-					{SIZE_NAMES[i]}
-				</label>
-			{/each}
-		</fieldset>
+		<InlineChoice
+			label={t('reader.display.rubySize')}
+			bind:value={() => String(display.rubyScale), (v) => onchange({ rubyScale: Number(v) })}
+			options={RUBY_SCALES.map((scale, i) => ({ value: String(scale), label: SIZE_NAMES[i] }))}
+		/>
 
-		<fieldset>
-			<legend>{t('reader.display.font')}</legend>
-			{#each FONTS as font (font.value)}
-				<label class="row">
-					<input
-						type="radio"
-						name="{id}-font"
-						value={font.value}
-						checked={display.font === font.value}
-						onchange={() => onchange({ font: font.value })}
-					/>
-					{font.label}
-				</label>
-			{/each}
-		</fieldset>
+		<div class="font">
+			<SectionHeading text={t('reader.display.font')} level={3} />
+			<RadioList
+				label={t('reader.display.font')}
+				bind:value={() => display.font, (v) => onchange({ font: v as ReaderFont })}
+				options={FONTS}
+			/>
+		</div>
 
 		{#if writing}
-			<fieldset>
-				<legend>{t('reader.display.writing')}</legend>
-				{#each [{ value: 'horizontal', label: t('reader.display.horizontal') }, { value: 'vertical', label: t('reader.display.vertical') }] as w (w.value)}
-					<label class="row">
-						<input
-							type="radio"
-							name="{id}-writing"
-							value={w.value}
-							checked={writing.mode === w.value}
-							aria-describedby={writing.declared ? `${id}-writing-hint` : undefined}
-							onchange={() => writing.onchange(w.value as WritingMode)}
-						/>
-						{w.label}
-					</label>
-				{/each}
+			<div class="writing">
+				<InlineChoice
+					label={t('reader.display.writing')}
+					bind:value={() => writing.mode, (v) => writing.onchange(v as WritingMode)}
+					options={[
+						{ value: 'horizontal', label: t('reader.display.horizontal') },
+						{ value: 'vertical', label: t('reader.display.vertical') }
+					]}
+				/>
 				{#if writing.declared}<p id="{id}-writing-hint" class="hint">{t('reader.display.declaredVertical')}</p>{/if}
-			</fieldset>
+			</div>
 		{/if}
 
 		<!-- Saved sentences (#279): off by default; the popup's Save this sentence works either way. -->
-		<div class="save-sentences">
-			<label class="row">
-				<input
-					type="checkbox"
-					checked={display.saveSentences}
-					aria-describedby="{id}-save-hint"
-					onchange={(e) => onchange({ saveSentences: e.currentTarget.checked })}
-				/>
-				{t('reader.display.saveSentences')}
-			</label>
-			<p id="{id}-save-hint" class="hint">{t('reader.display.saveSentencesHint')}</p>
-		</div>
+		<SwitchRow
+			label={t('reader.display.saveSentences')}
+			sub={t('reader.display.saveSentencesHint')}
+			bind:checked={() => display.saveSentences, (on) => onchange({ saveSentences: on })}
+		/>
 	</div>
 </div>
 
@@ -235,67 +187,39 @@
 		max-width: 100%;
 	}
 
-	/* A rail panel (design §5): no box; groups separated by hairlines. */
+	/* A rail panel (design §5): no box; the rows bring their own hairlines. */
 	.panel {
 		box-sizing: border-box;
 		max-width: 100%;
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-3);
-		font-size: var(--font-size-s);
-	}
-
-	.panel > :global(* + fieldset),
-	.panel > :global(* + .threshold),
-	.panel > :global(* + .save-sentences) {
-		padding-top: var(--space-3);
-		border-top: 1px solid var(--hair);
-	}
-
-	fieldset {
-		margin: 0;
-		padding: 0;
-		border: 0;
-		min-width: 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-4);
-	}
-
-	legend,
-	.row {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
-		min-height: 2rem;
-		overflow-wrap: anywhere;
-	}
-
-	.threshold,
-	.save-sentences {
-		display: flex;
-		flex-direction: column;
 		gap: var(--space-1);
 	}
 
-	.threshold input[type='range'] {
-		width: 100%;
-		min-height: 2rem;
+	.font,
+	.threshold {
+		margin-top: var(--space-2);
+	}
+
+	.show-all {
+		display: flex;
+		justify-content: flex-end;
 	}
 
 	.hint {
-		margin: 0;
+		margin: var(--space-1) 0;
 		font-size: var(--font-size-xs);
 		color: var(--readable-muted);
 	}
 
 	.legend {
-		margin: 0;
+		margin: var(--space-1) 0;
 		padding: 0;
 		list-style: none;
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-1) var(--space-4);
+		font-size: var(--font-size-xs);
 	}
 
 	.error {

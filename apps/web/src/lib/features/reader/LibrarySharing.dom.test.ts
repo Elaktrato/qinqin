@@ -53,13 +53,13 @@ afterEach(() => {
 
 describe('BookSharePanel', () => {
 	it('says who is responsible, shares with an active group with highlights off by default, then stops', async () => {
-		render(BookSharePanel, { props: { bookId: 41, onclose: () => {} }, context: ctx.context });
+		render(BookSharePanel, { props: { bookId: 41 }, context: ctx.context });
 		const group = await screen.findByRole('checkbox', { name: 'Class 3B' });
 		expect(screen.getByText(/you are responsible for this/)).toBeTruthy();
 		expect(screen.queryByRole('checkbox', { name: 'Asked' })).toBeNull();
 		await fireEvent.click(group);
-		const highlights = screen.getByRole('checkbox', { name: "Readers in Class 3B may see each other's highlights" }) as HTMLInputElement;
-		expect(highlights.checked).toBe(false);
+		const highlights = screen.getByRole('switch', { name: "Readers in Class 3B may see each other's highlights" });
+		expect(highlights.getAttribute('aria-checked')).toBe('false');
 		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 		await waitFor(() => expect(api.putBookShare).toHaveBeenCalledWith(41, [{ id: 3, highlights: false }]));
 		expect(await screen.findByText('Saved.')).toBeTruthy();
@@ -111,8 +111,8 @@ describe('GroupHighlights', () => {
 		await fireEvent.click(await screen.findByRole('button', { name: 'Go to this highlight by tom' }));
 		expect(onjump).toHaveBeenCalledWith(expect.objectContaining({ chapter: 0, paragraph: 2 }));
 		expect(screen.getByText('a mountain')).toBeTruthy();
-		const mine = screen.getByRole('checkbox', { name: 'Show my highlights and notes to the group' }) as HTMLInputElement;
-		expect(mine.checked).toBe(false);
+		const mine = screen.getByRole('switch', { name: 'Show my highlights and notes to the group' });
+		expect(mine.getAttribute('aria-checked')).toBe('false');
 		await fireEvent.click(mine);
 		await waitFor(() => expect(api.showMyHighlights).toHaveBeenCalledWith(77, true));
 	});

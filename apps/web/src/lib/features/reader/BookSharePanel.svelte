@@ -8,10 +8,9 @@
 	import { myGroups, type GroupView } from '#lib/api/groups.ts';
 	import { getBookShare, putBookShare, stopSharingBook, type BookShare, type ShareChoice } from '#lib/api/libraryShare.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { Button } from '#lib/ui/index.ts';
+	import { Button, CheckGrid, SectionHeading, SwitchRow } from '#lib/ui/index.ts';
 
-	let { bookId, onclose }: { bookId: number; onclose: () => void } = $props();
-	const uid = $props.id();
+	let { bookId }: { bookId: number } = $props();
 
 	let share = $state<BookShare | null>(null);
 	let groups = $state<GroupView[]>([]);
@@ -38,8 +37,9 @@
 
 	const choiceOf = (id: number) => chosen.find((c) => c.id === id);
 
-	function toggle(id: number, on: boolean): void {
-		chosen = on ? [...chosen.filter((c) => c.id !== id), { id, highlights: false }] : chosen.filter((c) => c.id !== id);
+	/** The checked groups: a newly chosen one starts with highlights off; an unchecked one drops its choice. */
+	function pick(ids: number[]): void {
+		chosen = ids.map((id) => chosen.find((c) => c.id === id) ?? { id, highlights: false });
 	}
 
 	function setHighlights(id: number, on: boolean): void {
@@ -69,87 +69,53 @@
 		}, t('reader.share.stopped'));
 </script>
 
-<section class="book-share" aria-labelledby="{uid}-title">
-	<h3 id="{uid}-title">{t('reader.share.title')}</h3>
+<!-- #362 part 2 (BookShare board): in the Read place's sheet (its title says what): the groups as a check grid, under
+     each chosen group a switch for its readers' highlights, the note lines, Save as the one primary, Stop sharing
+     as red text. -->
+<section class="book-share" aria-label={t('reader.share.title')}>
 	<p class="hint">{t('reader.share.hint')}</p>
-	<p class="hint copyright">{t('reader.share.copyright')}</p>
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	<p class="notice" role="status">{notice}</p>
 	{#if loaded}
-		<fieldset>
-			<legend>{t('reader.share.groups')}</legend>
+		<SectionHeading text={t('reader.share.groups')} level={3} />
+		{#if groups.length > 0}
+			<CheckGrid
+				label={t('reader.share.groups')}
+				columns={1}
+				bind:values={() => chosen.map((c) => String(c.id)), (v) => pick(v.map(Number))}
+				options={groups.map((g) => ({ value: String(g.id), label: g.name }))}
+			/>
 			{#each groups as g (g.id)}
 				{@const c = choiceOf(g.id)}
-				<label class="check"
-					><input type="checkbox" checked={c !== undefined} onchange={(e) => toggle(g.id, e.currentTarget.checked)} />
-					<span>{g.name}</span></label
-				>
 				{#if c}
-					<label class="check sub"
-						><input type="checkbox" checked={c.highlights} onchange={(e) => setHighlights(g.id, e.currentTarget.checked)} />
-						<span>{t('reader.share.highlights', { group: g.name })}</span></label
-					>
+					<SwitchRow label={t('reader.share.highlights', { group: g.name })} checked={c.highlights} onchange={(on) => setHighlights(g.id, on)} />
 				{/if}
-			{:else}
-				<p class="hint">{t('reader.share.noGroups')}</p>
 			{/each}
-		</fieldset>
+		{:else}
+			<p class="hint">{t('reader.share.noGroups')}</p>
+		{/if}
+		<p class="hint copyright">{t('reader.share.copyright')}</p>
 		<div class="actions">
-			<Button variant="primary" disabled={busy} onclick={save}>{t('reader.share.save')}</Button>
-			{#if share}<Button disabled={busy} onclick={stop}>{t('reader.share.stop')}</Button>{/if}
-			<Button onclick={onclose}>{t('reader.share.close')}</Button>
+			<Button variant="primary" wide disabled={busy} onclick={save}>{t('reader.share.save')}</Button>
+			{#if share}<Button variant="plain" tone="danger" disabled={busy} onclick={stop}>{t('reader.share.stop')}</Button>{/if}
 		</div>
 	{/if}
 </section>
 
 <style>
 	.book-share {
-		flex-basis: 100%;
 		min-width: 0;
-		padding: var(--space-3);
-		border: 1px solid var(--hair);
-		border-radius: var(--radius-large);
-	}
-
-	h3 {
-		margin: 0 0 var(--space-2);
-		font-size: var(--font-size-m);
-	}
-
-	fieldset {
-		border: 0;
-		margin: 0 0 var(--space-3);
-		padding: 0;
-		display: grid;
-		gap: var(--space-2);
-	}
-
-	legend {
-		font-weight: var(--weight-strong);
-		padding: 0;
-		margin-block-end: var(--space-2);
-	}
-
-	.check {
-		display: flex;
-		gap: var(--space-2);
-		align-items: center;
-		overflow-wrap: anywhere;
-	}
-
-	.sub {
-		padding-inline-start: var(--space-5);
-		font-size: var(--font-size-s);
 	}
 
 	.actions {
-		display: flex;
-		flex-wrap: wrap;
+		display: grid;
+		justify-items: center;
 		gap: var(--space-2);
+		margin-top: var(--space-4);
 	}
 
 	.hint {
-		font-size: var(--font-size-s);
+		font-size: var(--font-size-label);
 		color: var(--readable-muted);
 	}
 

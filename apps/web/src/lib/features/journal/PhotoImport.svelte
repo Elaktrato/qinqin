@@ -368,7 +368,7 @@
 				multiline
 				lang={language}
 				value={flow.text}
-				oninput={(e) => dispatch({ type: 'edit', text: (e.currentTarget as HTMLTextAreaElement).value })}
+				oninput={(e) => dispatch({ type: 'edit', text: e.currentTarget.value })}
 			/>
 		</div>
 	</div>

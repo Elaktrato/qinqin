@@ -7,6 +7,7 @@
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { loadGroupHighlights, showMyHighlights, type AuthoredHighlight, type GroupHighlights } from '#lib/api/libraryShare.ts';
 	import { t } from '#lib/i18n/index.ts';
+	import { Face, SectionHeading, SwitchRow } from '#lib/ui/index.ts';
 	import { chapterTitle } from './position';
 
 	let {
@@ -51,25 +52,28 @@
 	}
 </script>
 
+<!-- #362 part 2 (GroupHighlights board): the section heading, the reader's own switch, each highlight with its
+     author's face, the quoted text (a button that jumps there) and "author · chapter" with the note. -->
 {#if view?.enabled}
+	{@const shown = view}
 	<section class="group-highlights" aria-labelledby="{uid}-title">
-		<h3 id="{uid}-title">{t('reader.groupHighlights.title')}</h3>
-		<label class="check"
-			><input type="checkbox" checked={view.show} disabled={busy} onchange={(e) => void toggle(e.currentTarget.checked)} />
-			<span>{t('reader.groupHighlights.show')}</span></label
-		>
+		<SectionHeading id="{uid}-title" text={t('reader.groupHighlights.title')} level={3} />
+		<SwitchRow label={t('reader.groupHighlights.show')} checked={shown.show} disabled={busy} onchange={(on) => void toggle(on)} />
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
-		{#if view.highlights.length === 0}
+		{#if shown.highlights.length === 0}
 			<p class="hint">{t('reader.groupHighlights.none')}</p>
 		{:else}
 			<ul>
-				{#each view.highlights as h, i (i)}
+				{#each shown.highlights as h, i (i)}
 					<li>
-						<span class="where">{h.author.username} · {chapterTitle(titles[h.chapter] ?? '', h.chapter)}</span>
-						<button type="button" class="text" {lang} aria-label={t('reader.groupHighlights.jump', { name: h.author.username })} onclick={() => onjump(h)}
-							>{h.text}</button
-						>
-						{#if h.note}<p class="note">{h.note}</p>{/if}
+						<Face name={h.author.username} size="s" />
+						<span class="body">
+							<button type="button" class="text" {lang} aria-label={t('reader.groupHighlights.jump', { name: h.author.username })} onclick={() => onjump(h)}
+								>“{h.text}”</button
+							>
+							<span class="where">{h.author.username} · {chapterTitle(titles[h.chapter] ?? '', h.chapter)}</span>
+							{#if h.note}<span class="note">{h.note}</span>{/if}
+						</span>
 					</li>
 				{/each}
 			</ul>
@@ -79,58 +83,49 @@
 
 <style>
 	.group-highlights {
-		margin-top: var(--space-4);
-		padding-top: var(--space-3);
-		border-top: 1px solid var(--hair);
-	}
-
-	h3 {
-		margin: 0 0 var(--space-2);
-		font-size: var(--font-size-m);
-	}
-
-	.check {
-		display: flex;
-		gap: var(--space-2);
-		align-items: center;
+		margin-top: var(--space-5);
 	}
 
 	ul {
 		list-style: none;
 		padding: 0;
-		margin: var(--space-2) 0 0;
-		display: grid;
-		gap: var(--space-2);
+		margin: 0;
 	}
 
 	li {
-		padding-inline-start: var(--space-2);
-		border-inline-start: 1px solid var(--hair);
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-3);
+		padding-block: var(--space-3);
+		border-bottom: 1px solid var(--hair);
 		overflow-wrap: anywhere;
+	}
+
+	.body {
+		display: grid;
+		gap: var(--space-1);
+		min-width: 0;
 	}
 
 	.where,
 	.hint {
-		font-size: var(--font-size-s);
+		font-size: var(--font-size-xs);
 		color: var(--readable-muted);
-	}
-
-	.where {
-		display: block;
 	}
 
 	.text {
 		all: unset;
+		min-height: var(--hit);
+		font-size: var(--font-size-m);
 		cursor: pointer;
-		text-decoration: underline;
 	}
 
 	.text:focus-visible {
-		outline: 2px solid currentColor;
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.note {
-		margin: var(--space-1) 0 0;
 		font-size: var(--font-size-s);
 		white-space: pre-wrap;
 	}

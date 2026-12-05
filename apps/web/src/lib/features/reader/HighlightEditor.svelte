@@ -7,6 +7,7 @@
 	import { HIGHLIGHT_COLORS, MAX_NOTE_RUNES, type HighlightColor } from './highlights';
 	import { COLOR_NAMES } from './highlightUi';
 	import { placePopup } from './placement';
+	import { Button, Field, IconButton } from '#lib/ui/index.ts';
 
 	// A small non-modal editor for one highlight, placed next to what
 	// opened it (the highlight in the text, or its row in the panel):
@@ -62,7 +63,7 @@
 	} = $props();
 
 	let box = $state<HTMLElement | null>(null);
-	let noteField = $state<HTMLTextAreaElement | null>(null);
+	let noteField = $state<HTMLInputElement | HTMLTextAreaElement | undefined>(undefined);
 	let size = $state({ width: 0, height: 0 });
 	let rect = $state({ x: 0, y: 0, w: 0, h: 0 });
 	let confirming = $state(false);
@@ -236,7 +237,7 @@
 					>{snippetAt(view.text, 60)}</span
 				>
 			</p>
-			<button type="button" class="close" aria-label={t('reader.editor.close')} onclick={() => close()}>×</button>
+			<span class="close"><IconButton label={t('reader.editor.close')} icon="close" size="s" placement="start" onclick={() => close()} /></span>
 		</div>
 		{#if failed}
 			<p class="notice failure">{t('reader.editor.noteKept', { failure: sentence(failure || t('reader.editor.failed')) })}</p>
@@ -255,18 +256,19 @@
 			{/each}
 		</div>
 
-		<label class="note-label" for="hl-editor-note-{id}">{t('reader.editor.note')}</label>
-		<textarea
-			bind:this={noteField}
+		<Field
+			label={t('reader.editor.note')}
+			multiline
+			rows={3}
 			id="hl-editor-note-{id}"
-			rows="4"
+			bind:element={noteField}
 			bind:value={draft}
+			error={tooLong ? t('reader.editor.tooLong', { max: MAX_NOTE_RUNES }) : undefined}
 			onblur={() => void saveNote()}
 			onkeydown={noteKey}
 			oninput={() => (status = '')}
-			aria-invalid={tooLong}
 			aria-describedby="hl-editor-note-help-{id}"
-		></textarea>
+		/>
 		<p class="help" id="hl-editor-note-help-{id}">
 			<span class="count" class:over={tooLong}>{runes}/{MAX_NOTE_RUNES}</span>
 			{#if !failed}<span>{t('reader.editor.help')}</span>{/if}
@@ -280,17 +282,18 @@
 					: list.error || t('reader.editor.saveFailed')}{/if}
 		</p>
 
+		<!-- #362 part 2 (HighlightEdit board): Delete as red text at the start, Done as the accent text at the end. -->
 		<div class="actions">
 			{#if failed}
-				<button type="button" class="retry" disabled={tooLong} onclick={() => onretry?.(draft)}>{t('reader.editor.tryAgain')}</button>
-				<button type="button" onclick={() => close(true)}>{t('reader.editor.discard')}</button>
+				<Button variant="plain" tone="muted" onclick={() => close(true)}>{t('reader.editor.discard')}</Button>
+				<Button variant="plain" class="retry" disabled={tooLong} onclick={() => onretry?.(draft)}>{t('reader.editor.tryAgain')}</Button>
 			{:else if confirming}
-				<span>{t('reader.editor.deleteQuestion')}</span>
-				<button type="button" class="yes" onclick={confirmDelete}>{t('reader.editor.yesDelete')}</button>
-				<button type="button" class="cancel" onclick={() => void cancelDelete()}>{t('common.action.cancel')}</button>
+				<span class="question">{t('reader.editor.deleteQuestion')}</span>
+				<Button variant="plain" tone="muted" class="cancel" onclick={() => void cancelDelete()}>{t('common.action.cancel')}</Button>
+				<Button variant="plain" tone="danger" class="yes" onclick={confirmDelete}>{t('reader.editor.yesDelete')}</Button>
 			{:else}
-				<button type="button" class="delete" onclick={() => void askDelete()}>{t('reader.editor.delete')}</button>
-				<button type="button" onclick={() => close()}>{t('reader.editor.done')}</button>
+				<Button variant="plain" tone="danger" class="delete" onclick={() => void askDelete()}>{t('reader.editor.delete')}</Button>
+				<Button variant="plain" onclick={() => close()}>{t('reader.editor.done')}</Button>
 			{/if}
 		</div>
 	</div>
@@ -306,7 +309,7 @@
 		overscroll-behavior: contain;
 		padding: 0.5rem 0.8rem 0.7rem;
 		border: 1px solid var(--hair);
-		border-radius: var(--radius-large);
+		border-radius: var(--radius-button);
 		background: var(--panel);
 		color: var(--text);
 		box-shadow: var(--shadow-float);
@@ -349,14 +352,8 @@
 	}
 
 	.close {
-		font: inherit;
-		font-size: 1.1rem;
-		line-height: 1;
-		padding: 0.1rem 0.3rem;
-		border: none;
-		background: transparent;
-		color: inherit;
-		cursor: pointer;
+		display: inline-flex;
+		margin-inline-end: calc(-1 * var(--space-2));
 	}
 
 	.colors[hidden] {
@@ -376,52 +373,57 @@
 
 	.colors {
 		display: flex;
-		gap: 0.45rem;
-		margin: 0.5rem 0;
+		gap: var(--space-1);
+		margin: var(--space-2) 0;
 	}
 
+	/* 28px circles in 44px targets, as in the selection's bar; the current colour ringed in its own colour. */
 	.swatch {
 		box-sizing: border-box;
-		width: 1.75rem;
-		height: 1.75rem;
+		display: inline-grid;
+		place-items: center;
+		width: var(--hit);
+		height: var(--hit);
 		padding: 0;
+		border: 0;
 		border-radius: 50%;
-		border: 1px solid var(--line);
+		background: transparent;
 		cursor: pointer;
 	}
 
-	.swatch.current {
-		outline: 2px solid currentColor;
-		outline-offset: 1px;
+	.swatch::before {
+		content: '';
+		width: 1.75rem;
+		height: 1.75rem;
+		border-radius: 50%;
+		border: 1px solid var(--line);
+		background: var(--swatch);
+	}
+
+	.swatch.current::before {
+		outline: 2px solid var(--text);
+		outline-offset: 2px;
+	}
+
+	.swatch:focus-visible {
+		outline: var(--focus-ring);
+		outline-offset: calc(-1 * var(--space-1));
 	}
 
 	.swatch.yellow {
-		background: var(--highlight-yellow);
+		--swatch: var(--highlight-yellow);
 	}
 
 	.swatch.green {
-		background: var(--highlight-green);
+		--swatch: var(--highlight-green);
 	}
 
 	.swatch.blue {
-		background: var(--highlight-blue);
+		--swatch: var(--highlight-blue);
 	}
 
 	.swatch.pink {
-		background: var(--highlight-pink);
-	}
-
-	.note-label {
-		display: block;
-		font-weight: 600;
-		margin-bottom: 0.2rem;
-	}
-
-	textarea {
-		box-sizing: border-box;
-		width: 100%;
-		font: inherit;
-		resize: vertical;
+		--swatch: var(--highlight-pink);
 	}
 
 	.help {
@@ -453,14 +455,26 @@
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.4rem;
+		justify-content: space-between;
+		gap: var(--space-1);
 		align-items: center;
-		margin-top: 0.4rem;
+		margin-top: var(--space-1);
 	}
 
-	.delete,
-	.yes {
-		color: var(--readable-bad);
+	.question {
+		flex-basis: 100%;
+		font-weight: var(--weight-strong);
+	}
+
+	.snippet {
+		font-size: var(--font-size-m);
+	}
+
+	@media (forced-colors: active) {
+		.swatch::before {
+			forced-color-adjust: none;
+			border-color: CanvasText;
+		}
 	}
 
 	.visually-hidden {

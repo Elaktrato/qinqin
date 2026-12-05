@@ -355,6 +355,8 @@
     "stats.forecast.note",
     "journal.talk.keep",
     "journal.settings.back",
-    "journal.settings.aiLink"
+    "journal.settings.aiLink",
+    "reader.display.threshold",
+    "reader.share.close"
   ]
 }

@@ -56,6 +56,16 @@ describe('ReadAloudBar', () => {
 		expect(player.current?.text).toBe('二。');
 	});
 
+	it('says which sentence is read, as words and a line; Pause is the filled control (#362 part 2)', async () => {
+		const { player } = await mount();
+		const line = screen.getByRole('progressbar', { name: 'Read aloud' });
+		expect(line.getAttribute('aria-valuetext')).toBe('Sentence 1 of 2');
+		expect(screen.getByRole('button', { name: 'Pause' }).className).toContain('filled');
+		await fireEvent.click(screen.getByRole('button', { name: 'Next sentence' }));
+		expect(player.index).toBe(1);
+		expect(screen.getByRole('progressbar', { name: 'Read aloud' }).getAttribute('aria-valuetext')).toBe('Sentence 2 of 2');
+	});
+
 	it('offers the speed steps and the shadowing switch with its explanation', async () => {
 		const { onrate, onshadowing } = await mount();
 		const speed = screen.getByRole('combobox', { name: 'Speed' }) as HTMLSelectElement;

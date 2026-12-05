@@ -158,9 +158,9 @@
 {/if}
 
 <style>
-	/* The lookup popup (design §9 "Reader"): a floating layer below the word
-	   (placePopup; above only when there is no room below), entries
-	   separated by hairlines. */
+	/* The lookup popup (design §9 "Reader"; AddonFrame board, #362 part 2): a floating card below the word
+	   (placePopup; above only when there is no room below), 18px corners and the float shadow, no outline;
+	   entries separated by hairlines. The same card on a web page (the add-on) and on a wide reader. */
 	.popup {
 		position: fixed;
 		width: 18.75rem;
@@ -168,9 +168,9 @@
 		box-sizing: border-box;
 		overflow-y: auto;
 		overscroll-behavior: contain;
-		padding: var(--space-1) var(--space-4) var(--space-2);
-		border: 1px solid var(--hair);
-		border-radius: var(--radius-large);
+		padding: var(--space-2) var(--space-4) var(--space-3);
+		border: 1px solid transparent;
+		border-radius: var(--radius-button);
 		background: var(--panel);
 		color: var(--text);
 		box-shadow: var(--shadow-float);
