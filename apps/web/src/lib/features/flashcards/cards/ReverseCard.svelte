@@ -124,7 +124,7 @@
 </FaceWork>
 
 {#if revealed}
-	<FaceAnswer>
+	<FaceAnswer pitch={{ entryId: entry.id, language: entry.language, reading: item.card?.reading }}>
 		{#if verdict !== null}
 			<p class="feedback" class:bad={verdict === 'wrong'} role="status" aria-live="polite">
 				<Icon name={verdict === 'right' ? 'check' : 'close'} size="s" />

@@ -122,7 +122,7 @@
 </FaceWork>
 
 {#if revealed}
-	<FaceAnswer>
+	<FaceAnswer pitch={{ entryId: entry.id, language: entry.language, reading: item.card?.reading }}>
 		<p class="fa-word" lang={studyLang(entry.language)}>{faces.written}</p>
 		<AnswerAids {entry} />
 		{#if hasReadings || (audio && sound !== 'none')}

@@ -14,6 +14,7 @@
 	import Anatomy from '#lib/aids/Anatomy.svelte';
 	import CharacterOrigin from '#lib/aids/CharacterOrigin.svelte';
 	import EntryPicture from '#lib/aids/EntryPicture.svelte';
+	import EntryPitch from '#lib/aids/EntryPitch.svelte';
 	import WordMap from '#lib/aids/WordMap.svelte';
 	import { chineseScript } from '#lib/features/practice/lookAlikes/sets.ts';
 	import AddToStudy from '#lib/entry/AddToStudy.svelte';
@@ -583,6 +584,7 @@
 					label={entry.written}
 				/>
 			</div>
+			{#key entry.id}<EntryPitch entryId={entry.id} language={entry.language} />{/key}
 			{#if credit}<p class="credit">{credit}</p>{/if}
 			<div class="chips">
 				<TagList {tags} max={4} label={t('entry.tags.label')} />

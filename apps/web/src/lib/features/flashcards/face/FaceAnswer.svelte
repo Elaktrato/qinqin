@@ -5,18 +5,34 @@
 	// button in the accent), .fa-source (small, muted), .fa-example (the example sentence, 17px, muted).
 	//
 	// `extras` (#359 Ruling) is the place under the answer kept for what speaking and sound add to a card: the pitch
-	// lines of a Japanese word (#281) and the "say it" control of speaking practice (#136, #134). Empty today.
+	// lines of a Japanese word (#281: `pitch`, drawn first, nothing unless the aid is on and a pitch pack has the word)
+	// and the "say it" control of speaking practice (#136, #134: the `extras` snippet).
 	import type { Snippet } from 'svelte';
+	import EntryPitch from '#lib/aids/EntryPitch.svelte';
 	import { t } from '#lib/i18n/index.ts';
 
-	let { children, extras }: { children: Snippet; extras?: Snippet } = $props();
+	let {
+		children,
+		extras,
+		pitch
+	}: {
+		children: Snippet;
+		extras?: Snippet;
+		/** The word whose pitch-accent lines to draw (#281); `reading` keeps the reading a card is pinned to. */
+		pitch?: { entryId: number; language: string; reading?: string | null };
+	} = $props();
 	const uid = $props.id();
 </script>
 
 <section class="face-answer" aria-labelledby="{uid}-h">
 	<h2 id="{uid}-h" class="visually-hidden">{t('flashcards.card.answer')}</h2>
 	{@render children()}
-	{#if extras}<div class="fa-extras">{@render extras()}</div>{/if}
+	{#if extras || pitch}
+		<div class="fa-extras">
+			{#if pitch}<EntryPitch entryId={pitch.entryId} language={pitch.language} reading={pitch.reading ?? null} />{/if}
+			{#if extras}{@render extras()}{/if}
+		</div>
+	{/if}
 </section>
 
 <style>

@@ -31,6 +31,7 @@
 	import { markLabel } from '#lib/entry/entrySenses.ts';
 	import RichGloss from '#lib/entry/RichGloss.svelte';
 	import RichInfo from '#lib/entry/RichInfo.svelte';
+	import EntryPitch from '#lib/aids/EntryPitch.svelte';
 
 	// One dictionary entry of a lookup popup. Text that Shift+hover can look
 	// up (cross-reference headwords, glosses with Han or kana, rich ones of a
@@ -158,6 +159,8 @@
 			/>
 		{/if}
 	</header>
+
+	{#key result.entryId}<EntryPitch entryId={Number(result.entryId)} language={lang} />{/key}
 
 	{#if tags.length > 0}<TagList {tags} label={t('reader.entry.tags')} />{/if}
 
