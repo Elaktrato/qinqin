@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #363 — milestones: next up, the Milestones page (contract 150)
+
+- **New `milestones/next-up.json`**: the Milestones page's "Next up": of the log families (reviews, words studied, the
+  current streak, days active, reading hours, journal entries), at most three with a total above 0 closest to their
+  next threshold by share, ties in catalogue order. The current streak is the run of the last study date while that
+  date is today or the nearest non-vacation date before today. Web `lib/milestones/nextUp.ts`, `reached.ts`
+  (`logTotals`).
+- **`milestones/README.md`**: the history lives on Progress → Milestones (`/stats/milestones`); `/stats/week#milestones`
+  leads there. Nothing stored changes.
+
 ## #367 part 2 — admin: every destructive admin action re-authenticates (contract 149)
 
 - **`auth/admin-reauth.json`** gains `routes` (every route that always re-authenticates, the report action with

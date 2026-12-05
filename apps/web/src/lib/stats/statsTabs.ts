@@ -5,8 +5,8 @@ import { hasCharacterMap } from '#lib/languages/profiles.ts';
 import { t, type MessageKey } from '#lib/i18n/index.ts';
 import { normalizePath } from '#lib/routing/routeAccess.ts';
 
-/** The views of Progress; `week` (your week) is a page of its own under the place, not a tab. */
-export type StatsTabId = 'overview' | 'characters' | 'forecast' | 'week';
+/** The views of Progress; `week` (your week) and `milestones` are pages of their own under the place, not tabs. */
+export type StatsTabId = 'overview' | 'characters' | 'forecast' | 'goals' | 'week' | 'milestones';
 
 export interface StatsTab {
 	id: StatsTabId;
@@ -27,36 +27,37 @@ function tab(id: StatsTabId, label: MessageKey, href: string): StatsTab {
 const OVERVIEW: StatsTab = tab('overview', 'stats.tabs.overview', '/stats');
 const CHARACTERS: StatsTab = tab('characters', 'stats.tabs.characters', '/stats/characters');
 const FORECAST: StatsTab = tab('forecast', 'stats.tabs.forecast', '/stats/forecast');
+const GOALS: StatsTab = tab('goals', 'stats.tabs.goals', '/stats/goals');
 const WEEK: StatsTab = tab('week', 'stats.week.title', '/stats/week');
+const MILESTONES: StatsTab = tab('milestones', 'milestones.section', '/stats/milestones');
+const VIEWS = [OVERVIEW, CHARACTERS, FORECAST, GOALS, WEEK, MILESTONES];
 
 /**
  * statsTabs lists the views of Progress for the workspace language (#363): Overview always; Characters (the
- * character map) for languages whose profile offers it; Forecast while flashcards are on. With no workspace chosen
- * there is no map or forecast to show. Your week is reached from the overview, not a tab.
+ * character map) for languages whose profile offers it; Forecast while flashcards are on; Goals (the daily goals).
+ * With no workspace chosen there is no map, forecast or goal to show. Your week and milestones are reached from the
+ * views, not tabs.
  */
 export function statsTabs(language: string | null, flashcards: boolean): StatsTab[] {
 	if (language === null) return [OVERVIEW];
-	return [OVERVIEW, ...(hasCharacterMap(language) ? [CHARACTERS] : []), ...(flashcards ? [FORECAST] : [])];
+	return [OVERVIEW, ...(hasCharacterMap(language) ? [CHARACTERS] : []), ...(flashcards ? [FORECAST] : []), GOALS];
 }
 
 /** activeStatsTab is the view a pathname shows, or null outside Progress. */
 export function activeStatsTab(path: string): StatsTabId | null {
 	const normalized = normalizePath(path);
-	for (const view of [OVERVIEW, CHARACTERS, FORECAST, WEEK]) if (normalized === view.href) return view.id;
+	for (const view of VIEWS) if (normalized === view.href) return view.id;
 	return null;
 }
 
-/** isStatsTab: the view is one of the tabs (your week is a page with its own head). */
+/** isStatsTab: the view is one of the tabs (your week and milestones are pages with their own head). */
 export function isStatsTab(id: StatsTabId | null): boolean {
-	return id !== null && id !== 'week';
+	return id !== null && id !== 'week' && id !== 'milestones';
 }
 
 /** statsPanelLabel names the panel (and the page title) of a view. */
 export function statsPanelLabel(id: StatsTabId | null): string {
-	if (id === 'week') return WEEK.label;
-	if (id === 'characters') return CHARACTERS.label;
-	if (id === 'forecast') return FORECAST.label;
-	return OVERVIEW.label;
+	return (VIEWS.find((view) => view.id === id) ?? OVERVIEW).label;
 }
 
 /**

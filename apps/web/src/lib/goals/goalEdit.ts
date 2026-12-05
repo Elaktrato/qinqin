@@ -1,5 +1,5 @@
-// Settings → Study → Daily goal: the forms' view model (the main goal and
-// the other goals, #162). Pure but for newGoalId; the row rules are
+// Progress → Goals: the goal sheet's view model (the main goal and
+// the other goals, #162; the sheet since #363). Pure but for newGoalId; the row rules are
 // lib/goals/goals.ts (planGoalEdit, planGoalsEdit), the metric list goalText.ts.
 
 import { t } from '#lib/i18n/index.ts';
@@ -19,8 +19,8 @@ import {
 	type GoalsEdit,
 	type GoalsEditError,
 	type GoalsRow
-} from '#lib/goals/goals.ts';
-import type { MetricOption } from '#lib/goals/goalText.ts';
+} from './goals';
+import type { MetricOption } from './goalText';
 
 export interface GoalFormState {
 	/** '' = no daily goal. */

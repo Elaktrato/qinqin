@@ -109,7 +109,7 @@ afterEach(() => {
 	vi.useRealTimers();
 });
 
-const firstValue = () => document.querySelector('.stats .value')?.textContent;
+const firstValue = () => document.querySelector('.week-body .row .value')?.textContent;
 
 describe('Stats week page', () => {
 	it('shows the current week without a parameter; Previous is enabled and Next disabled, both named and tooltipped', async () => {
@@ -263,8 +263,44 @@ describe('Stats week page', () => {
 		expect(screen.getByRole('button', { name: 'Retry' })).toBeTruthy();
 	});
 
+	it('an old link to the milestone history goes to Milestones (#363)', async () => {
+		setUrl('/stats/week#milestones');
+		render(Page, { context: ctx.context });
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/stats/milestones', { replace: true }));
+	});
+
+	it('the headline, the time compared, the day bars and every row with its comparison (#363)', async () => {
+		const seven = ['16', '17', '18', '19', '20', '21', '22'].map((d, i) => ({
+			date: `2026-11-${d}`,
+			state: (i < 2 ? 'active' : i === 2 ? 'inactive' : 'upcoming') as 'active' | 'inactive' | 'upcoming',
+			reviews: i < 2 ? 5 : null,
+			points: i < 2 ? 10 * (i + 1) : i === 2 ? 0 : null
+		}));
+		vi.mocked(loadWeek).mockImplementation(async (_study, _ws, monday) => {
+			const v = view(monday);
+			v.summary = {
+				...v.summary,
+				days: seven,
+				nothingToCompare: false,
+				rows: [
+					{ key: 'reviews', value: 12, previous: 2, unit: 'count' },
+					{ key: 'studyTime', value: 1800, previous: 600, unit: 'seconds' },
+					{ key: 'reading', value: 600, previous: 0, unit: 'seconds' }
+				]
+			};
+			return v;
+		});
+		render(Page, { context: ctx.context });
+		await waitFor(() => expect(document.querySelector('.headline')?.textContent?.trim()).toBe('1 of 3 days · 40 min'));
+		expect(document.querySelector('.change')?.textContent).toBe('30 min more than last week');
+		const bars = screen.getByRole('list', { name: 'Activity by day' });
+		expect(within(bars).getAllByRole('listitem')).toHaveLength(7);
+		const compared = screen.getByRole('heading', { level: 3, name: 'Compared with last week' }).closest('section')!;
+		expect(compared.querySelector('.row .value')?.textContent).toBe('12 · 10 more than last week');
+	});
+
 	describe('milestones', () => {
-		it('loads every family with the tab\'s timelines and universe: card above the summary, history below', async () => {
+		it('loads every family with the page\'s timelines and universe: the card above the week, the week\'s milestones as rows to Milestones', async () => {
 			const timelines = givenTimelines({});
 			const universe = { chars: [{ i: 1, c: '好' }], cards: [], timelines };
 			vi.mocked(loadWeek).mockImplementation(async (_study, _ws, monday) => ({ ...view(monday), timelines }));
@@ -281,21 +317,13 @@ describe('Stats week page', () => {
 				week: { timelines, chars: universe.chars, cards: universe.cards }
 			});
 			const card = document.querySelector('.milestone-card')!;
-			const summary = document.querySelector('.week-summary')!;
-			expect(card.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-			const history = document.getElementById('milestones')!;
-			expect(history.querySelector('h2')?.textContent).toBe('Milestones');
-			const items = [...history.querySelectorAll('ol li')].map((li) => ({
-				title: li.querySelector('.title')?.textContent,
-				date: li.querySelector('.date')?.textContent,
-				isNew: li.querySelector('.new')?.textContent ?? null
-			}));
-			expect(items).toEqual([
-				{ title: '100 reviews', date: 'reached 17 November 2026', isNew: 'New' },
-				{ title: '3-day streak', date: 'reached 2 November 2026', isNew: null }
-			]);
-			// The week's own line: only the item of the shown week.
-			expect(document.querySelector('.milestone-line')?.textContent).toBe('Milestone this week: 100 reviews');
+			const body = document.querySelector('.week-body')!;
+			expect(card.compareDocumentPosition(body) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+			// Only the item of the shown week, linking to Milestones; the history is a page of its own (#363).
+			const reached = screen.getByRole('heading', { level: 3, name: 'Reached this week' }).closest('section')!;
+			const links = within(reached).getAllByRole('link');
+			expect(links.map((a) => [a.textContent?.replace(/\s+/g, ' ').trim(), a.getAttribute('href')])).toEqual([['100 reviews Tuesday New', '/stats/milestones']]);
+			expect(document.getElementById('milestones')).toBeNull();
 		});
 
 		it('the status region is there before the week loads; the card sits outside it', async () => {
@@ -329,8 +357,8 @@ describe('Stats week page', () => {
 			await fireEvent.click(button);
 			expect(markSeen).toHaveBeenCalledWith(expect.anything(), ms);
 			expect(screen.queryByRole('heading', { name: 'Milestone reached' })).toBeNull();
-			// The history stays.
-			expect(document.getElementById('milestones')).not.toBeNull();
+			// The week's milestones stay.
+			expect(screen.getByRole('heading', { level: 3, name: 'Reached this week' })).toBeTruthy();
 		});
 
 		it('a workspace switch removes the old card at once', async () => {

@@ -16,7 +16,8 @@
 	// links pick it; the tabs are links, not ARIA tabs (the Tabs route form). Your week is a page under the place,
 	// reached from the overview: it has the back head instead of the tabs. A direct visit to a view that is not
 	// offered keeps its region and the view's own note. The place has no visible title (the top bar has the logo);
-	// its h1 is for the outline. Stats is a feature (#295): switched off, every page shows the notice (FeatureGate).
+	// its h1 is for the outline. Stats is a feature (#295): switched off, every page shows the notice (FeatureGate) but
+	// Goals: the daily goals moved here from Settings (#363), so with Stats off Goals is a page with a back head to Home.
 	const flashcards = $derived(
 		session.features.status === 'ready' ? featureEnabled(FLASHCARDS_ID, session.features.list) : true
 	);
@@ -25,12 +26,26 @@
 	const tabbed = $derived(isStatsTab(active) || active === null);
 	const panelLabel = $derived(statsPanelLabel(active));
 	const tabItems = $derived(tabs.map((tab) => ({ id: tab.id, label: tab.label, href: tab.href })));
+	const statsOn = $derived(session.features.status !== 'ready' || featureEnabled(STATS_ID, session.features.list));
+	const goalsAlone = $derived(active === 'goals' && !statsOn);
 </script>
 
 <svelte:head>
 	<title>{pageTitle(panelLabel, t('nav.progress'))}</title>
 </svelte:head>
 
+{#snippet panel()}
+	<div id="stats-panel" class="panel" role="region" aria-label={panelLabel}>
+		{@render children()}
+	</div>
+{/snippet}
+
+{#if goalsAlone}
+	<div class="page-body progress">
+		<PageHead title={panelLabel} back="/" />
+		{@render panel()}
+	</div>
+{:else}
 <FeatureGate id={STATS_ID}>
 	<div class="page-body progress">
 		{#if tabbed}
@@ -42,11 +57,10 @@
 			<PageHead title={panelLabel} back="/stats" backLabel={t('stats.backToProgress')} />
 		{/if}
 
-		<div id="stats-panel" class="panel" role="region" aria-label={panelLabel}>
-			{@render children()}
-		</div>
+		{@render panel()}
 	</div>
 </FeatureGate>
+{/if}
 
 <style>
 	.progress {

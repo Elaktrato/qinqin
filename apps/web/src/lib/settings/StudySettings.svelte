@@ -3,7 +3,6 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { deleteVacation, saveVacation } from '#lib/studycore/commands/keyed.ts';
 	import { saveWorkspaceLimits } from '#lib/features/flashcards/commands/settings.ts';
-	import GoalSettings from './GoalSettings.svelte';
 	import LimitField from './LimitField.svelte';
 	import NoteSettings from './NoteSettings.svelte';
 	import { workspaceFieldFrom, workspaceRowFrom, type FieldState } from './limitsForm';
@@ -27,7 +26,7 @@
 		reviewedTodayIn,
 		startNowNote
 	} from './vacationForm';
-	import { Button, Field, Section } from '#lib/ui/index.ts';
+	import { Button, Field, Row, Section } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 
 
@@ -206,9 +205,12 @@
 	}
 </script>
 
-<GoalSettings />
+<!-- The daily goals live in Progress → Goals (#363); this row keeps Settings → Study's way there. -->
+<Section title={t('settings.goal.title')}>
+	<Row label={t('settings.goal.title')} sub={t('settings.goal.moved')} href="/stats/goals" />
+</Section>
 
-<Section title={t('settings.vacation.title')}>
+<Section title={t('settings.vacation.title')} headingId="vacation">
 	<p class="hint">{t('settings.vacation.hint')}</p>
 
 	<form

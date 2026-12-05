@@ -15,7 +15,7 @@
 	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
-	const SETTINGS = '/settings?tab=study';
+	const GOALS = '/stats/goals';
 
 	// The last goal of this workspace shows at once on a revisit (#290).
 	const shown = new WidgetLoad<GoalView>(session, 'daily-goal', session.workspaces.current?.id ?? null);
@@ -79,7 +79,7 @@
 	onretry={() => void load(workspaceId, true)}
 >
 	{#snippet actions()}
-		{#if hasGoal}<a class="edit" href={SETTINGS}>{t('widgets.goal.edit')}</a>{/if}
+		{#if hasGoal}<a class="edit" href={GOALS}>{t('widgets.goal.edit')}</a>{/if}
 	{/snippet}
 
 	{#if goal !== null}
@@ -87,7 +87,7 @@
 			<p class="hint">{t('widgets.goal.newer')}</p>
 		{:else if !hasGoal}
 			<p class="hint">{t('widgets.goal.pick')}</p>
-			<a class="set" href={SETTINGS}>{t('widgets.goal.set')}</a>
+			<a class="set" href={GOALS}>{t('widgets.goal.set')}</a>
 		{:else}
 			<div class="body">
 				<GoalRing day={goal.today} sources={goal.sources} />

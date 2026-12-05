@@ -79,10 +79,11 @@ test('a tone-pair round in the Chinese workspace counts as activity', async ({ p
 	await page.goBack();
 	await expect(page).toHaveURL(/\/practice$/);
 
-	// The drill is a goal choice and a source of the heatmap.
-	await page.goto('/settings?tab=study');
-	await expect(page.locator('#goal-metric option', { hasText: 'Tone pairs' })).toHaveCount(1);
+	// The drill is a goal choice (the goal sheet, #363) and a source of the heatmap.
+	await page.goto('/stats/goals');
+	await page.getByRole('button', { name: 'Add a goal' }).or(page.getByRole('button', { name: 'Set a daily goal' })).first().click();
+	await expect(page.getByRole('dialog').getByRole('radio', { name: 'Tone pairs' })).toHaveCount(1);
 	// The weekly summary has an activity row for it.
 	await page.goto('/stats/week');
-	await expect(page.getByRole('region', { name: 'Your week' }).getByRole('term').filter({ hasText: 'Tone pairs' })).toBeVisible();
+	await expect(page.getByRole('region', { name: 'Your week' }).getByText('Tone pairs', { exact: true })).toBeVisible();
 });

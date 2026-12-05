@@ -1318,3 +1318,21 @@ reviews only; no person has reviewed these strings.** Applied:
   revoked (R1) and 「使えません」 (R2, as in the workspace line).
 - R2 only, taken: `reader.addon.options.setup.title` 「サーバーに接続」 (a heading without する);
   `reader.addon.options.trouble.insecure` 「https:// で始めてください（http:// は自分のネットワーク内のサーバーのみ可）」.
+
+## Progress: goals, the goal sheet, your plan, your week and milestones (2026-12-05, #363 part 2)
+Seventy keys (`stats.tabs.goals`, `settings.goal.moved`, `goals.sheet.*`, `goals.page.*`, `study.plan.headTitle`,
+`study.plan.noneTitle`, `study.plan.unavailableTitle`, `study.plan.headSub`, `study.plan.shareLabel`, `study.plan.takes`,
+`study.plan.row.*`, `study.plan.thisWeek`, `study.plan.day.*`, `weekly.page.headline`, `headlineDays`, `byDay`,
+`compared`, `comparedBefore`, `value`, `reached`, `reachedPast`, `milestones.page.*`, `milestones.next.*`,
+`stats.overview.monthLink`), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools)
+with the screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `goals.sheet.unitMinutes` 「分（1日あたり）」; `study.plan.noneTitle` 「目標試験が設定されていません」;
+  `study.plan.unavailableTitle` 「目標試験を利用できません」; `study.plan.headSub` 「進捗{percent}」 (started, not
+  achieved); `study.plan.shareLabel` 「目標のうち学習を始めた割合」; `study.plan.row.youDo` 「最近は」;
+  `study.plan.row.charactersPerDay` / `charactersToGo` with 漢字 (the map tab's word); `milestones.page.emptyText` with
+  達成; `goals.page.break` and `goals.page.othersCount` reworded (R1's 「休みを設定」, R2's 「{n}件（最大{max}件）」);
+  `goals.sheet.countLabel` 「数える対象」 (R2).
+- R1 only, taken: `goals.sheet.aDayLabel` 「1日あたりの目標数」; `goals.page.day` 「メインの目標を{percent}達成」.
+- R2 only, taken: `settings.goal.moved` 「…で設定できます」; `goals.page.doneLeft` 「完了{done}・残り{left}」;
+  `weekly.page.comparedBefore` 「前週との比較」; `milestones.page.next` 「次のマイルストーン」 (もうすぐ is wrong for
+  distant ones); `goals.page.aDay` 「1日あたり{goal}」 (both noted 1日 could read as ついたち).

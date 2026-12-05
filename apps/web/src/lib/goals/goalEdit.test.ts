@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseGoalsRow, type GoalsRow } from '#lib/goals/goals.ts';
 import type { MetricOption } from '#lib/goals/goalText.ts';
-import { formFrom, limitHint, newGoalId, optionsFor, planForm, planOther, planOtherAction, validateForm } from './goalForm';
+import { formFrom, limitHint, newGoalId, optionsFor, planForm, planOther, planOtherAction, validateForm } from './goalEdit';
 
 const OPTIONS: MetricOption[] = [
 	{ metric: 'activity:review', label: 'Flashcard reviews', unit: 'count' },

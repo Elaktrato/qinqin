@@ -85,6 +85,9 @@
 	import ShareBar from '../ShareBar.svelte';
 	import TrendLine from '../TrendLine.svelte';
 	import DayStack from '../DayStack.svelte';
+	import RingMeter from '../RingMeter.svelte';
+	import DayBars from '../DayBars.svelte';
+	import BarRow from '../BarRow.svelte';
 	import MeterRow from '../MeterRow.svelte';
 	import PartsTree from '../PartsTree.svelte';
 	import WordRow from '../WordRow.svelte';
@@ -339,6 +342,7 @@
 				moreLabel="More"
 			/>
 			<Stepper label="At the lower end" value={0} min={0} max={10} lessLabel="Fewer" moreLabel="More" />
+			<Stepper big label="Reviews a day" sub="reviews" value={50} min={1} max={9999} step={10} lessLabel="Less" moreLabel="More" />
 			<SliderRow label="How much to remember" bind:value={retention} min={80} max={97} format={(n) => `${n}%`} note="Fewer reviews, a little more forgetting" />
 			<InlineChoice
 				label="New cards come"
@@ -615,6 +619,22 @@
 			<DayStack label="Reviews due a day for the next 14 days; busiest 71; the exam is on day 12" offLabel="off" keyLabel="Key"
 				names={{ mature: 'Mature', young: 'Young', learning: 'Learning', fresh: 'New' }} marker={{ key: 'd11', label: 'Exam' }}
 				days={Array.from({ length: 14 }, (_, i) => ({ key: `d${i}`, label: i === 0 ? 'Today' : ['T', 'F', 'S', 'S', 'M', 'T', 'W'][i % 7], tip: `day ${i}`, today: i === 0, vacation: i === 9 || i === 10, mature: 30 - i, young: 22 - i, learning: i % 3, fresh: 10 }))} />
+		</div>
+	</section>
+
+	<section data-gallery="RingMeter DayBars BarRow">
+		<SectionHeading text="Goals, your week and milestones: rings, day bars and bar rows" />
+		<div class="phone">
+			<div style="display: flex; align-items: center; gap: 12px">
+				<RingMeter label="Main goal: 34 of 50 reviews" value={0.68} />
+				{#each [1, 1, 0.6, 1, 0, 1, 0.68] as v, i (i)}<RingMeter size="s" label={`Day ${i + 1}: ${Math.round(v * 100)}% of the main goal`} value={v} off={i === 4} />{/each}
+			</div>
+			<DayBars label="Activity this week by day"
+				days={[32, 48, 0, 41, 26, 55, 30].map((value, i) => ({ key: `d${i}`, label: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i], tip: `Day ${i + 1}: ${value} points`, value, today: i === 6 }))} />
+			<BarRow label="Read 20 minutes" value="12 of 20 min" share={0.6} onclick={noop} />
+			<BarRow label="1 journal entry" value="Done" tone="good" share={1} onclick={noop} />
+			<BarRow label="HSK 4 by 21 December" value="24 days left" share={0.81} sub="1,284 of 1,584 words · 13 new a day would make it" href="#plan" />
+			<BarRow label="30-day streak" value="6 days to go" share={0.8} />
 		</div>
 	</section>
 

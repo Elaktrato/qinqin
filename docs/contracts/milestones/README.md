@@ -40,6 +40,9 @@ Owner code (web): `apps/web/src/lib/milestones/` (`catalogue.ts`, `reached.ts`, 
   `seen.test.ts`.
 - `seen-merge.json` — two devices (`union`), the write plan of a dismiss (`writePlan`), seen = live ∪ pending
   (`seen`), the push answer (`push`), pruning the pending list (`prune`). Decoded by `seen.test.ts`.
+- `next-up.json` — cases `{name, note, enabled, totals, expect}`: the log totals (reading in seconds) and the
+  enabled families; `expect` lists the next-up items `{id, value, threshold, left}` in order. Decoded by
+  `nextUp.test.ts`.
 - `show-plan.json` — the card plan (`card`), the history list (`history`) and the week's items (`week`).
   Decoded by `plan.test.ts`.
 - `backup/remap.json` — two `row` cases (`milestone:reviews:1000`, `milestone:level-complete:<id>`):
@@ -261,7 +264,7 @@ ties in catalogue order: family order, then the higher threshold first, level id
   ones. Following the card's link marks them too. Nothing else marks.
 - Home computes the log families only (reviews, words studied, streak, days active, reading, journal); Stats →
   Week computes every family (it already has the replay and the character universe).
-- History (Stats → Week, `#milestones`): every seen milestone (stored `reachedDay`, else the derived day, else
+- History (Progress → Milestones, `/stats/milestones`, #363; `/stats/week#milestones` leads there): every seen milestone (stored `reachedDay`, else the derived day, else
   `seenAt`'s learner day, else left out) plus every unseen reached one (derived day, marked "New"), newest day
   first, then catalogue order; unknown ids left out. The week's summary lists the history items whose day lies
   in the shown week.
@@ -274,6 +277,26 @@ ties in catalogue order: family order, then the higher threshold first, level id
 - Ruling: replay families (mature, characters, levels) are detected on Stats → Week only — home must not add the
   character universe and a second replay to every load — cost: a "500 mature words" card first appears on Stats →
   Week, not on home.
+
+## Next up (#363, `next-up.json`)
+
+The Milestones page lists, under the history's count, up to three milestones the learner is closest to.
+
+- The totals are the log pass's running values at `now` (the quantities of the table above, the same pass that
+  finds the reached log milestones): valid reviews, words studied, days active, reading **seconds**, journal
+  entries, and the **current** streak: the run of the last study date when that date is today, or the nearest
+  non-vacation date before today (yesterday, or earlier across vacation dates); else 0.
+- For each enabled family of `reviews`, `words-studied`, `streak`, `days-active`, `reading-hours`,
+  `journal-entries` (catalogue order) with a total above 0: the first threshold above the total (reading:
+  `n × 3600` seconds). A family with no threshold left is skipped. `share` = total / threshold, `left` = threshold
+  − total, both in the family's measure.
+- Sorted by share descending, ties in catalogue order; at most three.
+
+- Ruling: only the log families are "next up" — the replay families (mature words, characters, levels) and the course
+  families need the schedule replay or the course, and a level has no running count — cost: "500 mature words" is
+  never shown as close.
+- Ruling: a family with nothing yet is not next up — "0 of 100 reviews" is no milestone a learner is close to —
+  cost: a new learner sees no list until the first study.
 
 ## Backup and restore
 

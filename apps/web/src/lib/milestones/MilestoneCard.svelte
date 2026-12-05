@@ -60,7 +60,7 @@
 				{#if plan.kind === 'summary'}
 					{#if plan.more > 0}<p class="more">{moreText(plan.more, locale)}</p>{/if}
 					{#if historyLink}
-						<p class="more"><a href="/stats/week#milestones" onclick={ondismiss}>{MILESTONE_TEXT.seeAll}</a></p>
+						<p class="more"><a href="/stats/milestones" onclick={ondismiss}>{MILESTONE_TEXT.seeAll}</a></p>
 					{/if}
 				{/if}
 				<div class="dismiss">

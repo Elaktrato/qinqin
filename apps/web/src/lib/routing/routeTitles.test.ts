@@ -55,7 +55,7 @@ describe('document titles on every route', () => {
 	it('only the pinned pages rely on a layout title', () => {
 		// A page that takes its title from a layout must be added here deliberately.
 		const viaLayout = all.filter((p) => !setsTitle(readFileSync(p, 'utf8'))).map((p) => relative(routes, p));
-		expect(viaLayout).toEqual(['stats/+page.svelte', 'stats/characters/+page.svelte', 'stats/forecast/+page.svelte', 'stats/week/+page.svelte']);
+		expect(viaLayout).toEqual(['stats/+page.svelte', 'stats/characters/+page.svelte', 'stats/forecast/+page.svelte', 'stats/goals/+page.svelte', 'stats/milestones/+page.svelte', 'stats/week/+page.svelte']);
 	});
 
 	const featuresFile = resolve(web, 'src/lib/features/index.ts');
