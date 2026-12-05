@@ -65,6 +65,11 @@
 	import RippleMark from '../RippleMark.svelte';
 	import ServerRings from '../ServerRings.svelte';
 	import { rippleDelays, seeded } from '../water';
+	import CharTile from '../CharTile.svelte';
+	import MemoryLine from '../MemoryLine.svelte';
+	import MeterRow from '../MeterRow.svelte';
+	import PartsTree from '../PartsTree.svelte';
+	import WordRow from '../WordRow.svelte';
 
 	const icons = Object.keys(LUCIDE_NAMES) as IconName[];
 	const places: { id: string; label: string; href: string; icon: IconName }[] = [
@@ -452,6 +457,28 @@
 			<IconTile label="Course" icon="map" href="#course" size="small" />
 			<IconTile label="Drills" icon="repeat" href="#drills" size="small" />
 			<IconTile label="Cards" icon="study" href="#cards" size="small" />
+		</div>
+	</section>
+
+	<section data-gallery="WordRow CharTile PartsTree MemoryLine MeterRow">
+		<SectionHeading text="Dictionary: rows, the character strip, parts and stats" />
+		<div class="phone">
+			<WordRow word="故乡" lang="zh-Hans" href="#entry" reading="gùxiāng" gloss="hometown; native place" ring={{ value: 74, stage: 'mature' }}
+				tags={[{ kind: 'level', label: 'HSK 3' }, { kind: 'frequency', label: '#2,140' }, { kind: 'own', label: 'In 2 decks' }, { kind: 'own', label: 'Note' }]} />
+			<WordRow word="古巷" lang="zh-Hans" href="#entry" reading="gǔxiàng" gloss="old lane; ancient alley" ring={{ value: 0, stage: 'none' }} tags={[{ kind: 'frequency', label: '#31,870' }]} />
+			<div class="row">
+				<CharTile glyph="故" reading="gù" stage="mature" href="#c" lang="zh-Hans" />
+				<CharTile glyph="古" reading="gǔ" stage="young" href="#c" lang="zh-Hans" />
+				<CharTile glyph="顾" reading="gù" stage="new" href="#c" lang="zh-Hans" />
+				<CharTile glyph="鼓" reading="gǔ" stage="none" href="#c" lang="zh-Hans" />
+			</div>
+			<PartsTree root="故" label="Parts of 故" lang="zh-Hans"
+				parts={[{ glyph: '古', meaning: 'old', href: '#p', parts: [{ glyph: '十', meaning: 'ten', href: '#p' }, { glyph: '口', meaning: 'mouth', href: '#p' }] }, { glyph: '攵', meaning: 'tap', href: '#p' }]} />
+			<MemoryLine label="Memory rose from 20 to 86 percent, with two lapses"
+				points={[20, 34, 45, 52, 30, 48, 60, 68, 74, 55, 70, 79, 83, 86].map((value, i) => ({ value, lapse: i === 4 || i === 9 }))} />
+			<MeterRow label="Reading" value={95} stage="mastered" valueText="95%" />
+			<MeterRow label="Tone" value={52} stage="young" valueText="52%" />
+			<MeterRow label="故意" lang="zh-Hans" value={41} stage="learning" valueText="41% · Learning" href="#entry" />
 		</div>
 	</section>
 
