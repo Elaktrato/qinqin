@@ -575,7 +575,7 @@ describe('the open page (#101)', () => {
 		await screen.findByLabelText('Recognise card');
 		const head = document.querySelector('.face-head')!;
 		expect(head.querySelector('.kind')?.textContent).toBe('Recognise');
-		expect([...head.querySelectorAll('[data-tag]')].map((el) => el.textContent)).toEqual(['JLPT kanji N5']);
+		expect([...head.querySelectorAll('[data-tag]')].map((el) => el.textContent)).toEqual(['Recognise', 'JLPT kanji N5']);
 	});
 });
 
@@ -599,8 +599,9 @@ describe('deck and level tags in a deck session (#101, #286)', () => {
 		await screen.findByLabelText('Recognise card');
 		await waitFor(() =>
 			expect([...document.querySelectorAll('.face-head [data-tag]')].map((el) => [el.textContent, el.getAttribute('data-tag')])).toEqual([
-				['Kanji', 'neutral'],
-				['JLPT kanji N5', 'accent']
+				['Recognise', 'accent'],
+				['JLPT kanji N5', 'neutral'],
+				['Kanji', 'accent']
 			])
 		);
 	});
@@ -880,13 +881,13 @@ describe('Back: change a misclicked grade (#131)', () => {
 		history([word(11)], []);
 		render(Page, { context: ctx.context });
 		await gradeShown(/^Good/);
-		expect(await screen.findByText('Session complete')).toBeTruthy();
+		expect(await screen.findByText('Done for now')).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: 'Change the last grade' }));
 		expect(await screen.findByText('Graded Good')).toBeTruthy();
 		await fireEvent.click(gradeButton('Again'));
 		await waitFor(() => expect(recordReplacement).toHaveBeenCalledWith(recorded[0], 1));
 		expect(await screen.findByText('Again, look 2 of 4')).toBeTruthy();
-		expect(screen.queryByText('Session complete')).toBeNull();
+		expect(screen.queryByText('Done for now')).toBeNull();
 	});
 
 	it('Z typed into a field or a card input never goes back (review fix 3)', async () => {
@@ -924,17 +925,18 @@ describe('Back: change a misclicked grade (#131)', () => {
 		await gradeShown(/^Good/);
 		expect(await screen.findByText('月')).toBeTruthy();
 		await gradeShown(/^Good/);
-		expect(await screen.findByText('Session complete')).toBeTruthy();
+		expect(await screen.findByText('Done for now')).toBeTruthy();
 		// Two Good vocab reviews: 2 x (10 + 5) + the daily bonus 10.
-		expect(screen.getByText('+40')).toBeTruthy();
+		expect(document.querySelector('.session-done .xp')?.textContent).toMatch(/^\+40 XP · level 1, \d+ % to 2 · daily bonus \+10$/);
 		await fireEvent.click(screen.getByRole('button', { name: 'Change the last grade' }));
 		await fireEvent.click(gradeButton('Easy'));
 		await waitFor(() => expect(recordReplacement).toHaveBeenCalledWith(recorded[1], 4));
-		expect(await screen.findByText('Session complete')).toBeTruthy();
+		expect(await screen.findByText('Done for now')).toBeTruthy();
 		// Easy replaces Good: + 5 more, still two reviews.
-		expect(screen.getByText('+45')).toBeTruthy();
-		expect(screen.getByText('+35')).toBeTruthy();
-		expect(screen.getByText('2')).toBeTruthy();
+		expect(document.querySelector('.session-done .xp')?.textContent).toMatch(/^\+45 XP/);
+		expect(document.querySelector('.session-done .line')?.textContent).toMatch(/^2 cards in 1 minute/);
+		// How it went: one Good, one Easy (the change replaced the Good).
+		expect(screen.getByRole('img', { name: /Good 1 and Easy 1/ })).toBeTruthy();
 	});
 
 	it('a grade whose review was not kept is changed in the session only (review fix 8)', async () => {
@@ -993,8 +995,8 @@ describe('leaving the session (the study modal)', () => {
 		history([word(11)], []);
 		render(Page, { context: ctx.context });
 		await gradeShown(/^Good/);
-		expect(await screen.findByText('Session complete')).toBeTruthy();
-		await fireEvent.click(screen.getByRole('link', { name: 'Done' }));
+		expect(await screen.findByText('Done for now')).toBeTruthy();
+		await fireEvent.click(screen.getByRole('link', { name: 'Back home' }));
 		expect(goto).toHaveBeenCalledWith('/flashcards/deck/d1');
 		await Promise.resolve();
 		expect(ctx.session.studyModal.open).toBe(false);
@@ -1181,9 +1183,10 @@ describe('grammar review in a session (#181)', () => {
 		await fireEvent.click(await screen.findByRole('button', { name: 'Show answer' }));
 		await fireEvent.click(screen.getByRole('button', { name: /^Good/ }));
 		await fireEvent.click(await screen.findByRole('button', { name: 'Finish grammar' }));
-		expect(await screen.findByText('Session complete')).toBeTruthy();
-		expect(screen.getByText('grammar point')).toBeTruthy();
-		expect(screen.getByRole('list', { name: 'XP by card type' }).textContent).toContain('Grammar +20');
+		expect(await screen.findByText('Done for now')).toBeTruthy();
+		expect(screen.getByText('1 grammar point reviewed')).toBeTruthy();
+		// One Good vocab review (15), the grammar run (20) and the daily bonus (10).
+		expect(document.querySelector('.session-done .xp')?.textContent).toMatch(/^\+45 XP/);
 	});
 
 	it('runs the round when no card is due', async () => {
@@ -1193,7 +1196,7 @@ describe('grammar review in a session (#181)', () => {
 		render(Page, { context: ctx.context });
 		expect(await screen.findByRole('heading', { name: 'Grammar review', level: 1 })).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: 'Finish grammar' }));
-		expect(await screen.findByText('Session complete')).toBeTruthy();
+		expect(await screen.findByText('Done for now')).toBeTruthy();
 	});
 
 	it('runs no round when the setup leaves it out or the grammar feature is off', async () => {
@@ -1263,11 +1266,11 @@ describe('practice sessions: review ahead and cram (#303)', () => {
 		expect(await screen.findByText('Good. Your schedule stays as it is.')).toBeTruthy();
 		await gradeShown(/^Good/);
 		await gradeShown(/^Easy/);
-		expect(await screen.findByText('Session complete')).toBeTruthy();
+		expect(await screen.findByText('Done for now')).toBeTruthy();
 		expect(recordReview).not.toHaveBeenCalled();
-		expect(screen.getByText('practice answers')).toBeTruthy();
+		expect(document.querySelector('.session-done .line')?.textContent).toMatch(/^3 cards in/);
 		// 3 x 5 + Good 5 + Good 5 + Easy 10 = 35, no daily bonus.
-		expect(screen.getAllByText('+35').length).toBeGreaterThan(0);
+		expect(document.querySelector('.session-done .xp')?.textContent).toMatch(/^\+35 XP · level \d+, \d+ % to \d+$/);
 		expect(screen.getByText('Practice only: your schedule has not changed.')).toBeTruthy();
 	});
 

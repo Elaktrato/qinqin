@@ -33,8 +33,6 @@
 		"lib/features/flashcards/cards/WordSaladBoard.svelte": 1,
 		"lib/features/flashcards/decks/DeckDetail.svelte": 4,
 		"lib/features/flashcards/decks/StarterDecks.svelte": 1,
-		"lib/features/flashcards/face/FaceAnswer.svelte": 1,
-		"lib/features/flashcards/face/FacePrompt.svelte": 1,
 		"lib/features/flashcards/face/HintShown.svelte": 1,
 		"lib/features/flashcards/shared/DeckFeedback.svelte": 1,
 		"lib/features/grammar/ClozeChoice.svelte": 3,
@@ -105,7 +103,6 @@
 		"lib/features/flashcards/browse/CardBrowser.svelte": 1,
 		"lib/features/flashcards/cards/WordSaladBoard.svelte": 1,
 		"lib/features/flashcards/decks/DeckDetail.svelte": 1,
-		"lib/features/flashcards/face/SessionTop.svelte": 2,
 		"lib/features/grammar/ClozeChoice.svelte": 1,
 		"lib/features/journal/PhotoImport.svelte": 2,
 		"lib/features/reader/ChapterText.svelte": 2,
@@ -143,8 +140,7 @@
 		"lib/widgets/ReviewsPerDayWidget.svelte": 1,
 		"lib/widgets/WordStatesWidget.svelte": 1,
 		"routes/search/parts/+page.svelte": 2,
-		"routes/stats/characters/+page.svelte": 2,
-		"routes/study/session/+page.svelte": 1
+		"routes/stats/characters/+page.svelte": 2
 	},
 	"spacing": {
 		"app.css": 2,

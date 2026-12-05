@@ -89,7 +89,7 @@ test('the mastery map starts a focus session of the weakest characters; its answ
 	await expect(page).toHaveURL(/\/study\/session$/);
 	await expect(page.getByText(msg('study.focus.tag'), { exact: true })).toBeVisible();
 	await gradeGood(page);
-	await expect(page.getByText(msg('study.session.complete'))).toBeVisible();
+	await expect(page.getByText(msg('study.done.title'))).toBeVisible();
 
 	await expect.poll(async () => (await events(learner, ws)).filter((e) => e.type === 'review').length).toBe(2);
 	expect((await events(learner, ws)).filter((e) => e.type === 'practice')).toHaveLength(0);
@@ -111,7 +111,7 @@ test('the home widget opens the focus view; the leeches are a session of their o
 
 	await expect(page.getByText(msg('study.focus.tag'), { exact: true })).toBeVisible();
 	await gradeGood(page);
-	await expect(page.getByText(msg('study.session.complete'))).toBeVisible();
+	await expect(page.getByText(msg('study.done.title'))).toBeVisible();
 	await expect
 		.poll(async () => (await events(learner, ws)).filter((e) => e.type === 'review' && e.payload.cardId === id).length)
 		.toBe(2);

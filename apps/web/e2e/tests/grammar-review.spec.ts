@@ -114,7 +114,7 @@ test('a study session that includes grammar review runs the round after the card
 		await page.getByRole('button', { name: focus, exact: true }).tap();
 		await page.getByRole('button', { name: i === 2 ? 'Finish' : 'Next' }).tap();
 	}
-	await expect(page.getByText('Session complete')).toBeVisible();
+	await expect(page.getByText('Done for now')).toBeVisible();
 	await expect(page.getByRole('list', { name: 'XP by card type' })).toContainText('Grammar +20');
 	await expectNoSidewaysScroll(page, 'the session summary with grammar');
 	await expect

@@ -139,9 +139,9 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 		'1 related card is buried until tomorrow',
 		'2 related cards are buried until tomorrow'
 	],
-	['study.session.reviews', {}, 'review', 'reviews'],
-	['study.session.reshows', {}, 're-show (practice, not counted)', 're-shows (practice, not counted)'],
-	['study.session.streakDays', {}, 'day', 'days'],
+	['study.done.reshown', {}, '1 card shown again for practice, not counted', '2 cards shown again for practice, not counted'],
+	['study.done.streak', {}, 'day 1 of your streak', 'day 2 of your streak'],
+	['study.done.minutes', {}, '1 minute', '2 minutes'],
 	// stats and weekly (Task 14)
 	['weekly.day.reviews', {}, '1 review', '2 reviews'],
 	['weekly.daysActive.text', { active: 1 }, 'Active on 1 of 1 day', 'Active on 1 of 2 days'],

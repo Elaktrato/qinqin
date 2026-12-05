@@ -42,7 +42,7 @@ test('reviews graded offline are sent once when the browser is back online', asy
 	// Each word gets its own grade the first time. A card graded Again comes back
 	// once as practice (graded Good, not recorded).
 	const expected = new Map<string, number[]>();
-	const done = page.getByText('Session complete');
+	const done = page.getByText('Done for now');
 	const showAnswer = page.getByRole('button', { name: 'Show answer' });
 	let lastGrade = 0;
 	for (let shown = 0; ; shown++) {
@@ -125,7 +125,7 @@ test('a reverse card the decks switch on is saved for offline study too', async 
 		await page.getByRole('button', { name: 'Show answer' }).click();
 		await page.getByRole('button', { name: /^Good\b/ }).click();
 	}
-	await expect(page.getByText('Session complete')).toBeVisible();
+	await expect(page.getByText('Done for now')).toBeVisible();
 	expect(seen.sort()).toEqual(['Recall card', 'Recognise card']);
 
 	await context.setOffline(false);

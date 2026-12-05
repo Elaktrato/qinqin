@@ -152,7 +152,7 @@ test('a mixed session: both card types interleave, Z and Back change a grade', a
 			await grade(page, 'Good');
 		}
 	}
-	await expect(page.getByText('Session complete')).toBeVisible();
+	await expect(page.getByText('Done for now')).toBeVisible();
 	expect(typedZ, 'the session had a Recall card').toBe(true);
 
 	// #132: both types in one session, interleaved rather than one block each.

@@ -51,7 +51,7 @@ test('review ahead practises a card due later without changing the review log; a
 	await expect(page).toHaveURL(/\/study\/session$/);
 	await expect(page.getByText(msg('study.practice.ahead'), { exact: true })).toBeVisible();
 	await gradeGood(page);
-	await expect(page.getByText(msg('study.session.complete'))).toBeVisible();
+	await expect(page.getByText(msg('study.done.title'))).toBeVisible();
 	await expect(page.getByText(msg('study.session.practiceUnchanged'))).toBeVisible();
 
 	await expect.poll(async () => (await events(learner, ws)).filter((e) => e.type === 'practice').length).toBe(1);
@@ -85,7 +85,7 @@ test('cram takes every card of the decks, new ones included, and records practic
 	await expect(page.getByText(msg('study.practice.cram'), { exact: true })).toBeVisible();
 	await gradeGood(page);
 	await gradeGood(page);
-	await expect(page.getByText(msg('study.session.complete'))).toBeVisible();
+	await expect(page.getByText(msg('study.done.title'))).toBeVisible();
 
 	await expect.poll(async () => (await events(learner, ws)).filter((e) => e.type === 'practice').length).toBe(2);
 	const log = await events(learner, ws);
