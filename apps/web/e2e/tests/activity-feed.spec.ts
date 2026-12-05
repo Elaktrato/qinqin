@@ -37,20 +37,20 @@ test('a member shares a streak with the group; another member sees it and applau
 		storageState: await sessionState(baseURL!, username, password)
 	});
 	const matePage = await ctx.newPage();
-	await matePage.goto(`/groups/${group.id}`);
-	await expect(matePage.getByRole('heading', { name: msg('groups.feed.title'), exact: true })).toBeVisible();
+	await matePage.goto(`/groups/${group.id}/feed`);
+	await matePage.getByRole('tab', { name: msg('groups.feed.mine.title') }).click();
 	await matePage.getByRole('checkbox', { name: msg('groups.feed.kind.streak'), exact: true }).check();
 	const line = msg('groups.feed.item.streak', { name: username, n: 7 });
-	await expect(matePage.getByRole('list', { name: msg('groups.feed.preview.title') }).getByText(line)).toBeVisible();
-	await matePage.getByRole('checkbox', { name: msg('groups.feed.mine.group'), exact: true }).check();
+	await expect(matePage.getByRole('region', { name: msg('groups.feed.preview.title') }).getByText(line)).toBeVisible();
+	await matePage.getByRole('switch', { name: msg('groups.feed.mine.group') }).click();
 	await matePage.getByRole('button', { name: msg('groups.feed.mine.save'), exact: true }).click();
 	await expect(matePage.getByRole('status').filter({ hasText: msg('groups.feed.mine.saved') })).toBeVisible();
-	await expectNoSidewaysScroll(matePage, 'the group page with the feed and the sharing form');
+	await expectNoSidewaysScroll(matePage, 'the milestones page with the sharing form');
 	await ctx.close();
 
 	// The learner sees it and applauds once.
 	await page.goto(`/groups/${group.id}`);
-	await expect(page.getByRole('list', { name: msg('groups.feed.title') }).getByText(line)).toBeVisible();
+	await expect(page.getByRole('region', { name: msg('groups.feed.latest') }).getByText(line)).toBeVisible();
 	await page.getByRole('button', { name: msg('groups.feed.clapNamed', { name: username, count: 0 }) }).click();
 	await expect(page.getByRole('button', { name: msg('groups.feed.clapNamed', { name: username, count: 1 }) })).toHaveAttribute('aria-pressed', 'true');
 	await expectNoSidewaysScroll(page, 'the group feed');

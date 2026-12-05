@@ -58,7 +58,7 @@ test('a group denies uploads and a group admin turns the theme off; the member s
 
 	// The group admin narrows: the theme is turned off for the group.
 	const kimPage = await signedInPage(browser, baseURL!, kim);
-	await kimPage.goto(`/groups/${group.id}`);
+	await kimPage.goto(`/groups/${group.id}/admin/permissions`);
 	const theme = kimPage.getByRole('checkbox', { name: msg('groups.permissions.key.changeTheme.label') });
 	await expect(theme).toBeChecked();
 	await expect(kimPage.getByRole('checkbox', { name: msg('groups.permissions.key.uploadTexts.label') })).toBeDisabled();

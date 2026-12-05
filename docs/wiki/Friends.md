@@ -29,6 +29,7 @@ you write; the user name stays as it is.
 |---|---|
 | Name, photo, about you and languages | Only me · Friends · Friends and groups · Everyone |
 | Streak, Today's goal, Days this week, Your course | the same four |
+| Decks and mnemonics you shared | the same four |
 
 - **Friends**: your friends. **Friends and groups**: also your group admins, and for a group admin the members of the
   group (the people a group already shows each other; two plain members never see each other this way).
@@ -38,11 +39,16 @@ you write; the user name stays as it is.
 - **Friend requests from group members**: on (as before), your group admins and members can ask you from their list;
   off, only someone who knows your exact user name or email can ask.
 - **See your profile as** shows your page as a friend, someone from your groups or someone who asked sees it.
+- **Decks and mnemonics you shared** lists, for whoever may see the part, only the decks and the mnemonics with your
+  name that they can already see in the shared lists (never an anonymous mnemonic); a preview shows the ones shared with
+  the whole server.
+- **Community → Friends → Change what you share** (`/community/sharing`) holds the shared goals with your friends,
+  who may nudge you (one switch per friend) and the four sharing switches.
 - The four sharing switches of earlier versions are the same setting: a part you shared with friends stays shared with
   friends, and nobody sees more after the update.
 
-Your friends never see your decks, cards, journal, notes or study history, except the journal entries you share with
-them ([Journal sharing](Journal-sharing)). The numbers are worked out by the server when someone opens your page;
+Your friends never see your cards, journal, notes or study history, nor a deck you did not share, except the journal
+entries you share with them ([Journal sharing](Journal-sharing)). The numbers are worked out by the server when someone opens your page;
 vacation days are not taken into account there.
 
 ## Cheers

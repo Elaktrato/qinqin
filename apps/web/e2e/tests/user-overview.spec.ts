@@ -81,12 +81,12 @@ test('the administrator sees numbers only; a group admin sees the group activity
 		storageState: learner.browserState
 	});
 	const gpage = await ctx.newPage();
-	await gpage.goto(`/groups/${group.id}`);
-	await expect(gpage.getByRole('heading', { name: msg('groups.activity.title') })).toBeVisible();
+	await gpage.goto(`/groups/${group.id}/activity`);
+	await expect(gpage.getByRole('heading', { level: 1, name: msg('groups.sub.title', { name, what: msg('groups.sub.activity') }) })).toBeVisible();
 	const activity = gpage.getByTestId('group-activity');
 	await expect(activity).toContainText(tom.username);
 	await expect(activity).toContainText(msg('admin.overview.since.never'));
-	await expect(activity).toContainText(msg('admin.overview.reviews', { week: '1', month: '1' }));
+	await expect(activity).toContainText(msg('groups.activity.numbers', { week: '1', month: '1' }));
 	await expectNoSidewaysScroll(gpage, 'the group activity');
 
 	// A plain member is refused; someone outside the group does not learn it exists; the overview is the admin's.

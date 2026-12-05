@@ -26,16 +26,18 @@ test('report and block a group admin, the queues, a warning', async ({ page, bro
 	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${user.id}`, { role: 'groupAdmin', currentPassword: ADMIN.password });
 	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${me.id}`, { role: 'member' });
 
-	// The member reports the teacher and blocks them in the same step.
+	// The member reports the teacher from the group's Members tab and blocks them in the same step (the report sheet).
 	await page.goto(`/groups/${group.id}`);
-	await page.getByRole('button', { name: msg('safety.person.reportNamed', { name: teacher }) }).click();
+	await page.getByRole('tab', { name: msg('groups.page.tab.members') }).click();
+	await page.getByRole('button', { name: msg('safety.person.more', { name: teacher }) }).click();
+	await page.getByRole('menuitem', { name: msg('safety.person.report') }).click();
 	const dialog = page.getByRole('dialog', { name: msg('safety.report.titleNamed', { name: teacher }) });
 	await expect(dialog).toContainText(msg('safety.report.whoGroup'));
 	await expect(dialog).toContainText(msg('safety.report.private'));
-	await expectNoSidewaysScroll(page, 'the report dialog');
-	await dialog.getByRole('combobox', { name: msg('safety.report.reason') }).selectOption('harassment');
+	await expectNoSidewaysScroll(page, 'the report sheet');
+	await dialog.getByRole('radio', { name: msg('safety.reason.harassment') }).click();
 	await dialog.getByRole('textbox', { name: msg('safety.report.note') }).fill(`Rude ${tag}`);
-	await dialog.getByRole('checkbox', { name: msg('safety.report.alsoBlockNamed', { name: teacher }) }).check();
+	await dialog.getByRole('switch', { name: new RegExp(msg('safety.report.alsoBlockNamed', { name: teacher })) }).click();
 	await dialog.getByRole('button', { name: msg('safety.report.send') }).click();
 	await expect(page.getByText(msg('safety.report.sentBlocked', { name: teacher }))).toBeVisible();
 
@@ -61,7 +63,7 @@ test('report and block a group admin, the queues, a warning', async ({ page, bro
 	await expectNoSidewaysScroll(adminPage, 'Admin → Reports');
 	await adminPage.getByRole('button', { name: msg('safety.queue.actionNamed', { action: msg('safety.action.warn'), name: teacher }) }).first().click();
 	const warn = adminPage.getByRole('dialog', { name: msg('safety.queue.warnTitle', { name: teacher }) });
-	await warn.getByRole('textbox', { name: msg('safety.queue.message') }).fill(`Please be kind ${tag}`);
+	await warn.getByRole('textbox', { name: msg('safety.queue.messageTo', { name: teacher }) }).fill(`Please be kind ${tag}`);
 	await warn.getByRole('button', { name: msg('safety.action.warn') }).click();
 	await expect(adminPage.getByText(msg('safety.queue.noneOpen'))).toBeVisible();
 	await adminCtx.close();
@@ -70,7 +72,7 @@ test('report and block a group admin, the queues, a warning', async ({ page, bro
 	const teacherCtx = await browser.newContext({ viewport: PHONE, storageState: await sessionState(baseURL!, teacher, password) });
 	const teacherPage = await teacherCtx.newPage();
 	await teacherPage.goto('/');
-	const banner = teacherPage.locator('.safety-warnings section');
+	const banner = teacherPage.getByRole('region', { name: msg('safety.warning.title') });
 	await expect(banner).toContainText(`Please be kind ${tag}`);
 	await expect(banner).toContainText(msg('safety.warning.fromServer'));
 	await expect(banner).not.toContainText(me.username);
@@ -79,6 +81,6 @@ test('report and block a group admin, the queues, a warning', async ({ page, bro
 	await expect(banner).toHaveCount(0);
 	await teacherPage.reload();
 	await expect(teacherPage.getByRole('heading', { level: 1 }).first()).toBeVisible();
-	await expect(teacherPage.locator('.safety-warnings section')).toHaveCount(0);
+	await expect(teacherPage.getByRole('region', { name: msg('safety.warning.title') })).toHaveCount(0);
 	await teacherCtx.close();
 });
