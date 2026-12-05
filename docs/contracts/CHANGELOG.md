@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #136 — study: speaking cards (contract 143)
+## #136 — study: speaking cards (contract 144)
 
 - **New card kind `speaking`** (#136, `cards/README.md` "Speaking"): last in kind order, opt-in per deck, ids
   `c-speaking-<entryId>`, `speaking:<entryId>`, `companion:speaking:<entryId>`; buries and is buried as every opt-in
@@ -15,7 +15,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `study/setup.json`, `scheduler/xp.json`, `decks/char-mastery.json`, `languages/profiles.json` (every language),
   `backup/study-rows.json`, `shared-decks/deck-file.json` (a deck may carry it), and the new **`cards/speaking.json`**
   (`feedback`: what a take is compared with and judged on; `advice`: the line the card shows). Recordings stay on the
-  device: no route, no stored member, nothing in a backup. Clients from contracts 61–142 protect a speaking card as a
+  device: no route, no stored member, nothing in a backup. Clients from contracts 61–143 protect a speaking card as a
   foreign kind.
 
 ## #361 — shared notes: share a mnemonic with all my groups (contract 142)

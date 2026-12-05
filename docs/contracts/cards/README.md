@@ -482,5 +482,5 @@ the microphone is asked for only when a speaking card first needs it). Web: `lib
 - **Counts:** reviews, EXP 10 (as `vocab`, so a client that reads the mode as `vocab` counts the same), the streak, the
   heatmap and the optimizer; never mastery. Suspend (#302), practice sessions (#303) and leeches (#66) treat it as any
   card.
-- **Clients from before contract 143** protect a speaking card as a foreign kind (contract 61) and keep `speaking` in
+- **Clients from before contract 144** protect a speaking card as a foreign kind (contract 61) and keep `speaking` in
   `skipKinds` and `cardTypes`.
