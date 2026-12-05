@@ -1,37 +1,21 @@
 <script lang="ts">
+	// Home (v0.11.0 Main board, #358): the start offer for a fresh workspace, the head (streak and 28-day strip, Study
+	// all with the koi, the level, what you're studying), then the user's widgets.
 	import { pageTitle } from '$lib/routing/pageTitle';
 	import { onMount } from 'svelte';
-	import { goto } from '$app/navigation';
 	import { t } from '$lib/i18n';
-	import { formatDay } from '$lib/i18n/format';
-	import Button from '$lib/ui/Button.svelte';
-	import Field from '$lib/ui/Field.svelte';
 	import Msg from '$lib/ui/Msg.svelte';
 	import EmailBanner from '$lib/account/EmailBanner.svelte';
-	import PlacementOffer from '$lib/placement/PlacementOffer.svelte';
-	import StarterOffer from '$lib/starter/StarterOffer.svelte';
 	import StartOffer from '$lib/starter/StartOffer.svelte';
 	import LevelCheckOffer from '$lib/placement/LevelCheckOffer.svelte';
 	import HomeMilestones from '$lib/milestones/HomeMilestones.svelte';
+	import HomeHead from '$lib/home/HomeHead.svelte';
 	import { homeEmptyReason, placeWidgets, resolveLayout } from '$lib/widgets/layout';
 	import { heldLayout, refreshLayout } from '$lib/widgets/homeData';
 	import { allWidgets } from '$lib/widgets/registry';
 	import { useSession } from '$lib/context/context';
 
-
 	const session = useSession();
-	let query = $state('');
-	// Where the workspace's language has a course, its start card stands in for the Starter and placement offers
-	// (#225); they wait until it has settled, so they never flash in first. null: not settled yet.
-	let courseStart = $state<boolean | null>(null);
-
-	// The greeting follows the device's hour; the date line is the learner's
-	// today (their study-day zone), which can differ near midnight.
-	const now = new Date();
-	const hour = now.getHours();
-	const greeting =
-		hour < 12 ? t('app.home.greeting.morning') : hour < 18 ? t('app.home.greeting.afternoon') : t('app.home.greeting.evening');
-	const dateLine = formatDay(session.zone.day().today(now.getTime()), { weekday: 'long', day: 'numeric', month: 'long' });
 
 	// The user's home layout (null = none stored, so the default). Nothing
 	// renders until it is known, so a custom order never flashes as the
@@ -64,11 +48,6 @@
 			layoutReady = true;
 		}
 	});
-
-	async function search(event: SubmitEvent): Promise<void> {
-		event.preventDefault();
-		await goto(`/search?q=${encodeURIComponent(query.trim())}`);
-	}
 </script>
 
 <svelte:head>
@@ -76,33 +55,12 @@
 </svelte:head>
 
 <div class="page-body home">
-	<header class="greet">
-		<h1>{greeting}</h1>
-		<p class="date">{dateLine}</p>
-	</header>
+	<h1 class="visually-hidden">{t('nav.home')}</h1>
 
 	<EmailBanner />
-	<StartOffer onsettle={(applies) => (courseStart = applies)} />
-	{#if courseStart === false}
-		<PlacementOffer />
-		<StarterOffer />
-	{/if}
+	<StartOffer />
+	<HomeHead />
 	<LevelCheckOffer />
-
-	<form class="search" role="search" onsubmit={search}>
-		<div class="search-field">
-			<Field
-				label={t('app.home.searchLabel')}
-				hideLabel
-				type="search"
-				name="q"
-				data-testid="home-search"
-				bind:value={query}
-				placeholder={t('app.home.searchPlaceholder')}
-			/>
-		</div>
-		<Button type="submit" variant="plain">{t('app.home.searchButton')}</Button>
-	</form>
 
 	<!-- Not a widget: a stored layout must never hide it (milestones contract). -->
 	<HomeMilestones />
@@ -133,38 +91,6 @@
 </div>
 
 <style>
-	.greet {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: var(--space-1) var(--space-3);
-		margin-bottom: var(--space-5);
-	}
-
-	.greet h1 {
-		margin: 0;
-		font-size: var(--font-size-xl);
-		font-weight: var(--weight-strong);
-		letter-spacing: -0.01em;
-	}
-
-	.date {
-		margin: 0;
-		color: var(--readable-muted);
-	}
-
-	.search {
-		display: flex;
-		align-items: flex-end;
-		gap: var(--space-2);
-		max-width: 32rem;
-	}
-
-	.search-field {
-		flex: 1;
-		min-width: 0;
-	}
-
 	/* One column on phones, two from ~900 px; wide widgets and a normal
 	   one without a partner span the row (placeWidgets). */
 	.widgets {

@@ -51,8 +51,7 @@
 	import WidgetCard from '$lib/widgets/WidgetCard.svelte';
 	import { heldValue, holdValue } from '$lib/widgets/widgetLoad.svelte';
 	import type { WidgetStatus } from '$lib/widgets/types';
-	import { useApp, useSession } from '$lib/context/context';
-	import { claimRipples } from '$lib/activity/rippleDay';
+	import { useSession } from '$lib/context/context';
 
 
 	const session = useSession();
@@ -146,11 +145,8 @@
 	// The learner's today: state, not derived, so a tab left open overnight moves
 	// on (a minute tick, a zone change and each load set it; #100 review).
 	let today = $state(untrack(() => studyDay.today(Date.now())));
-	// The water (#357): Home's week ripples only on the first open of the learner's day, and only with "Ripples and
-	// movement" on (Settings → Appearance); every later open that day shows them still.
-	const app = useApp();
-	const firstOpenToday = untrack(() => layout === 'week' && claimRipples(session.deps.local(), session.user, today));
-	const ripplesPlay = $derived(firstOpenToday && (app.theme.preview ?? app.theme.appearance).waterMotion);
+	// The water (#357, #358): the week's ripples stay still; Home's 28-day strip (lib/home/HomeHead.svelte) plays the
+	// day's ripples on its first open.
 	/** syncToday moves `today` to the clock's learner day; true when it changed. */
 	function syncToday(): boolean {
 		const now = studyDay.today(Date.now());
@@ -466,7 +462,7 @@
 				<p class="month-loading" aria-live="polite">{t('stats.activity.loading')}</p>
 			{/if}
 		{:else if layout === 'week'}
-			<HeatmapWeek cells={weekCells} summary={weekSummary} animate={ripplesPlay} />
+			<HeatmapWeek cells={weekCells} summary={weekSummary} />
 		{:else}
 			<HeatmapGarden {cells} {weeks} />
 			<p class="visually-hidden">{summary}</p>

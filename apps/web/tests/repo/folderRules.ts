@@ -63,6 +63,7 @@ export const FEATURE_FOLDERS = [
 	'goals',
 	'journalshare',
 	'groups',
+	'home',
 	'lookups',
 	'maintenance',
 	'milestones',
