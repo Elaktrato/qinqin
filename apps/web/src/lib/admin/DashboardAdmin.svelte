@@ -6,7 +6,7 @@
 	import { getDashboard, type DashboardAnswer, type DashboardDays } from '#lib/api/dashboard.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDateTime, formatNumber } from '#lib/i18n/format.ts';
-	import { ADMIN_SECTION_LABELS, adminSectionHref, type AdminSection } from '#lib/settings/tabs.ts';
+	import { ADMIN_SECTION_LABELS, adminSectionHref, type AdminSection } from './sections';
 	import { Button, Section, Select, Stat } from '#lib/ui/index.ts';
 	import { METRIC_LABELS, USAGE_METRICS, runResult, updateResult, usageBars, usageTotal, type UsageMetric } from './dashboardView';
 	import { LEVEL_LABELS } from './healthView';
@@ -152,7 +152,7 @@
 				<h3 id="dash-jobs">{t('admin.dashboard.jobs')}</h3>
 				<dl class="pairs">
 					<dt>{t('admin.dashboard.maintenance')}</dt>
-					<dd><a href={adminSectionHref('maintenance')}>{onOff(answer.jobs.maintenance)}</a></dd>
+					<dd><a href={adminSectionHref('announcements')}>{onOff(answer.jobs.maintenance)}</a></dd>
 					<dt>{t('admin.dashboard.inactivity')}</dt>
 					<dd><a href={adminSectionHref('inactivity')}>{onOff(answer.jobs.inactivityPolicy)}</a></dd>
 					<dt>{t('admin.dashboard.mailQueue')}</dt>

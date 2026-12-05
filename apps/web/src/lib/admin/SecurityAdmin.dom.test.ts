@@ -5,8 +5,7 @@ import { ApiError } from '#lib/api/client.ts';
 
 vi.mock('#lib/api/adminSettings.ts', () => ({
 	getAuthSettings: vi.fn(),
-	patchAuthSettings: vi.fn(),
-	listAudit: vi.fn()
+	patchAuthSettings: vi.fn()
 }));
 
 import * as api from '#lib/api/adminSettings.ts';
@@ -23,11 +22,9 @@ const me = { set: (user: Record<string, unknown>) => ctx.app.auth.set({ token: '
 const settings = (o: object = {}) => ({
 	registration: 'closed', emailPolicy: 'off', mfaEnforced: false, emailCodeLogin: false, mail: { configured: false }, ...o
 });
-const ev = (id: number) => ({ id, at: '2026-11-15T10:00:00Z', action: 'user_created', actor: { id: 1, name: 'alice' }, target: { id: 2, name: 'bobby' }, detail: {} });
 
 beforeEach(() => {
 	vi.mocked(api.getAuthSettings).mockResolvedValue(settings() as never);
-	vi.mocked(api.listAudit).mockResolvedValue({ events: [ev(9), ev(8)], next: 8 } as never);
 });
 afterEach(() => {
 	cleanup();
@@ -58,16 +55,10 @@ describe('SecurityAdmin', () => {
 		expect(await screen.findByRole('checkbox', { name: /Require two-factor/ })).toBeTruthy();
 	});
 
-	it('pages the audit list with Load older', async () => {
-		vi.mocked(api.listAudit).mockResolvedValueOnce({ events: [ev(9), ev(8)], next: 8 } as never);
-		vi.mocked(api.listAudit).mockResolvedValueOnce({ events: [ev(7)], next: null } as never);
+	it('links to the activity log, its own page since #367', async () => {
 		render(SecurityAdmin, { context: ctx.context });
-		const list = await screen.findByRole('list', { name: 'Recent activity' });
-		expect(list.querySelectorAll('li')).toHaveLength(2);
-		await fireEvent.click(screen.getByRole('button', { name: 'Load older' }));
-		await waitFor(() => expect(list.querySelectorAll('li')).toHaveLength(3));
-		expect(api.listAudit).toHaveBeenLastCalledWith(8);
-		expect(screen.queryByRole('button', { name: 'Load older' })).toBeNull();
+		const link = await screen.findByRole('link', { name: 'Open the activity log' });
+		expect(link.getAttribute('href')).toBe('/settings?tab=admin&section=audit');
 	});
 });
 

@@ -1,6 +1,7 @@
 package api
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"net/http"
@@ -36,37 +37,83 @@ func writeUserError(w http.ResponseWriter, err error) bool {
 	return true
 }
 
+// adminProof is the acting administrator's re-authentication, embedded in the
+// body of every re-authenticated admin route: a passkey confirmation; or the
+// password plus the second step as code; or (#367, design §12) a fresh
+// sign-in at the administrator's linked account plus the same code unless
+// that provider is trusted for two-step sign-in.
+type adminProof struct {
+	CurrentPassword      string `json:"currentPassword"`
+	Code                 string `json:"code"` // authenticator or recovery code, for admins who have one
+	PasskeyConfirmation  string `json:"passkeyConfirmation"`
+	ProviderConfirmation string `json:"providerConfirmation"`
+}
+
+// readAdminProof reads a body that carries nothing but the proof; an empty
+// body is no proof (422 password_required follows), a malformed one a 400.
+func readAdminProof(w http.ResponseWriter, r *http.Request) (adminProof, bool) {
+	var proof adminProof
+	body, ok := readAuthBody(w, r)
+	if !ok {
+		return proof, false
+	}
+	if len(bytes.TrimSpace(body)) == 0 {
+		return proof, true
+	}
+	if err := json.Unmarshal(body, &proof); err != nil {
+		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+		return proof, false
+	}
+	return proof, true
+}
+
 // requireAdminReauth re-authenticates the acting administrator before a
 // destructive action (granting admin, creating an administrator, deleting
-// another user, issuing a reset link, resetting another user's two-step
-// sign-in, a server backup, the bulk actions): a stolen admin session alone,
-// or with a phished password, cannot do these. Either a passkey confirmation
-// of this session (403 confirmation_invalid), or first the password: empty is
-// 422 password_required (nothing counted), wrong is 403 wrong_password
-// through the reauth limiter, which a right password refunds. Then the
-// account's second step, whatever it is (#330 review accounts-1): for an
-// administrator with an authenticator a current authenticator or unused
-// recovery code, for one whose second step is a passkey an unused recovery
-// code (403 code_invalid, both through the per-user "reauth-code" budget,
-// separate from the sign-in code budget). An administrator whose only second
-// step is the emailed code, or who has none, gives the password alone
-// (sending a code here would make the mailbox the proof). False: a response
-// was written.
-func (s *server) requireAdminReauth(w http.ResponseWriter, r *http.Request, adminID int64, password, code, passkeyConfirmation string) bool {
-	if passkeyConfirmation != "" {
+// another user, disabling an account, requiring a new password, signing an
+// account out, removing a picture or a group member, issuing a reset link,
+// resetting another user's two-step sign-in, a server backup, the bulk
+// actions): a stolen admin session alone, or with a phished password, cannot
+// do these. A passkey confirmation of this session (403
+// confirmation_invalid); or a linked-account confirmation of this session
+// (403 confirmation_invalid), with the second step below unless the provider
+// is trusted for two-step sign-in; or first the password: empty is 422
+// password_required (nothing counted), wrong is 403 wrong_password through
+// the reauth limiter, which a right password refunds. Then the account's
+// second step, whatever it is (#330 review accounts-1): for an administrator
+// with an authenticator a current authenticator or unused recovery code, for
+// one whose second step is a passkey an unused recovery code (403
+// code_invalid, both through the per-user "reauth-code" budget, separate from
+// the sign-in code budget). An administrator whose only second step is the
+// emailed code, or who has none, gives the password alone (sending a code
+// here would make the mailbox the proof). False: a response was written.
+func (s *server) requireAdminReauth(w http.ResponseWriter, r *http.Request, adminID int64, proof adminProof) bool {
+	if proof.PasskeyConfirmation != "" || proof.ProviderConfirmation != "" {
 		p := s.requirePrincipal(w, r)
 		if p == nil {
 			return false
 		}
 		if p.User.ID != adminID {
-			writeError(w, http.StatusForbidden, "confirmation_invalid", "The passkey confirmation has expired or was already used. Confirm again.")
+			writeError(w, http.StatusForbidden, "confirmation_invalid", "The confirmation has expired or was already used. Confirm again.")
 			return false
 		}
-		return s.takePasskeyConfirmation(w, p, passkeyConfirmation)
+		if proof.PasskeyConfirmation != "" {
+			return s.takePasskeyConfirmation(w, p, proof.PasskeyConfirmation)
+		}
+		twoFactor, ok := s.takeProviderConfirmation(w, p, proof.ProviderConfirmation)
+		if !ok {
+			return false
+		}
+		return twoFactor || s.adminSecondStep(w, r, adminID, proof.Code)
 	}
-	if !s.requireAdminPassword(w, r, adminID, password) {
+	if !s.requireAdminPassword(w, r, adminID, proof.CurrentPassword) {
 		return false
 	}
+	return s.adminSecondStep(w, r, adminID, proof.Code)
+}
+
+// adminSecondStep is the second step of requireAdminReauth: true for an
+// administrator without an authenticator or passkey.
+func (s *server) adminSecondStep(w http.ResponseWriter, r *http.Request, adminID int64, code string) bool {
 	st, err := auth.LoadMFAState(r.Context(), s.db, adminID)
 	if err != nil {
 		writeInternal(w, r)
@@ -181,9 +228,7 @@ func (s *server) handleAdminCreateUser(w http.ResponseWriter, r *http.Request) {
 		Email    *string `json:"email"`
 		Admin    bool    `json:"admin"`
 		// Creating an administrator is granting admin: re-authentication.
-		CurrentPassword     string `json:"currentPassword"`
-		Code                string `json:"code"`
-		PasskeyConfirmation string `json:"passkeyConfirmation"`
+		adminProof // the acting administrator's re-authentication
 	}
 	if !readAccountBody(w, r, &req) {
 		return
@@ -207,7 +252,7 @@ func (s *server) handleAdminCreateUser(w http.ResponseWriter, r *http.Request) {
 	if !s.checkNewPassword(w, r, req.Username, req.Password) {
 		return
 	}
-	if req.Admin && !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
+	if req.Admin && !s.requireAdminReauth(w, r, admin.ID, req.adminProof) {
 		return
 	}
 	set, err := auth.LoadSettings(r.Context(), s.db)
@@ -260,13 +305,11 @@ func (s *server) handleAdminPatchUser(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req struct {
-		Admin               *bool           `json:"admin"`
-		Disabled            *bool           `json:"disabled"`
-		Email               json.RawMessage `json:"email"`
-		MustChangePassword  *bool           `json:"mustChangePassword"`
-		CurrentPassword     string          `json:"currentPassword"`
-		Code                string          `json:"code"` // authenticator or recovery code, for admins who have one
-		PasskeyConfirmation string          `json:"passkeyConfirmation"`
+		Admin              *bool           `json:"admin"`
+		Disabled           *bool           `json:"disabled"`
+		Email              json.RawMessage `json:"email"`
+		MustChangePassword *bool           `json:"mustChangePassword"`
+		adminProof                         // the acting administrator's re-authentication
 	}
 	if !readAccountBodyStrict(w, r, &req) {
 		return
@@ -314,8 +357,9 @@ func (s *server) handleAdminPatchUser(w http.ResponseWriter, r *http.Request) {
 			writeInternal(w, r)
 		}
 	}
-	if userPatchNeedsReauth(target.Admin, id == admin.ID, userPatchChange{Admin: req.Admin, Disabled: req.Disabled, SetEmail: setEmail}) &&
-		!s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
+	if userPatchNeedsReauth(target.Admin, id == admin.ID, userPatchChange{Admin: req.Admin, Disabled: req.Disabled, SetEmail: setEmail,
+		ForceReset: req.MustChangePassword != nil && *req.MustChangePassword}) &&
+		!s.requireAdminReauth(w, r, admin.ID, req.adminProof) {
 		return
 	}
 	// Every field in one transaction: a refusal changes nothing.
@@ -333,7 +377,9 @@ func (s *server) handleAdminPatchUser(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, u)
 }
 
-// handleAdminRevokeSessions serves POST /api/admin/users/{id}/sessions/revoke.
+// handleAdminRevokeSessions serves POST /api/admin/users/{id}/sessions/revoke
+// {adminProof}: signing an account out everywhere re-authenticates the acting
+// administrator (#367, design §12), like every action that signs someone out.
 func (s *server) handleAdminRevokeSessions(w http.ResponseWriter, r *http.Request) {
 	admin := s.requireAdmin(w, r)
 	if admin == nil {
@@ -341,6 +387,10 @@ func (s *server) handleAdminRevokeSessions(w http.ResponseWriter, r *http.Reques
 	}
 	id, ok := userTarget(w, r)
 	if !ok {
+		return
+	}
+	proof, ok := readAdminProof(w, r)
+	if !ok || !s.requireAdminReauth(w, r, admin.ID, proof) {
 		return
 	}
 	n, err := s.users.RevokeAllSessions(r.Context(), admin.ID, id)
@@ -371,9 +421,7 @@ func (s *server) handleAdminResetMFA(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req struct {
-		CurrentPassword     string `json:"currentPassword"`
-		Code                string `json:"code"` // authenticator or recovery code, for admins who have one
-		PasskeyConfirmation string `json:"passkeyConfirmation"`
+		adminProof // the acting administrator's re-authentication
 	}
 	if !readAccountBody(w, r, &req) {
 		return
@@ -382,7 +430,7 @@ func (s *server) handleAdminResetMFA(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusConflict, "self_target", "You cannot reset your own two-factor authentication here. Use Settings, Account.")
 		return
 	}
-	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
+	if !s.requireAdminReauth(w, r, admin.ID, req.adminProof) {
 		return
 	}
 	if err := s.users.ResetUserMFA(r.Context(), admin.ID, id); err != nil {
@@ -431,10 +479,8 @@ func (s *server) handleAdminDeleteUser(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req struct {
-		Confirm             string `json:"confirm"`
-		CurrentPassword     string `json:"currentPassword"`
-		Code                string `json:"code"` // authenticator or recovery code, for admins who have one
-		PasskeyConfirmation string `json:"passkeyConfirmation"`
+		Confirm    string `json:"confirm"`
+		adminProof        // the acting administrator's re-authentication
 	}
 	if !readAccountBody(w, r, &req) {
 		return
@@ -454,7 +500,7 @@ func (s *server) handleAdminDeleteUser(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusUnprocessableEntity, "confirm_mismatch", "Type the username exactly to confirm.")
 		return
 	}
-	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
+	if !s.requireAdminReauth(w, r, admin.ID, req.adminProof) {
 		return
 	}
 	if err := s.users.DeleteUser(r.Context(), admin.ID, id, s.dataDir); err != nil {

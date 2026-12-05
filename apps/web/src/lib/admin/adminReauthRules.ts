@@ -1,6 +1,7 @@
 // When a PATCH of an administrator route needs the acting administrator's
 // re-authentication. Mirrors server/internal/api/admin_reauth_rules.go;
-// both are pinned by docs/contracts/auth/admin-reauth.json. (Granting admin,
+// both are pinned by docs/contracts/auth/admin-reauth.json. (Signing an
+// account out, removing a picture or a group member (#367), granting admin,
 // creating an administrator, deleting a user, reset links, the two-step
 // reset, the mail settings and the server backup always need it.)
 import type { AuthSettings } from '#lib/api/adminSettings.ts';
@@ -16,7 +17,9 @@ export interface UserPatchChange {
 export function userPatchNeedsReauth(targetAdmin: boolean, self: boolean, p: UserPatchChange): boolean {
 	if (p.admin === true) return true;
 	if ('email' in p) return true;
-	return targetAdmin && !self && (p.admin === false || p.disabled === true);
+	// #367 (design §12): locking anyone out or signing them out (a required new password does) re-authenticates.
+	if (p.disabled === true || p.mustChangePassword === true) return true;
+	return targetAdmin && !self && p.admin === false;
 }
 
 export type SettingsPatch = Partial<Pick<AuthSettings, 'registration' | 'emailPolicy' | 'mfaEnforced' | 'emailCodeLogin' | 'passwordMinLength' | 'passwordMaxAgeDays'>> & {

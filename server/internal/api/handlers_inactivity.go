@@ -93,9 +93,7 @@ func (s *server) handleAdminSaveInactivity(w http.ResponseWriter, r *http.Reques
 	}
 	var req struct {
 		inactivityPolicyBody
-		CurrentPassword     string `json:"currentPassword"`
-		Code                string `json:"code"`
-		PasskeyConfirmation string `json:"passkeyConfirmation"`
+		adminProof // the acting administrator's re-authentication
 	}
 	if !readAccountBodyStrict(w, r, &req) {
 		return
@@ -105,7 +103,7 @@ func (s *server) handleAdminSaveInactivity(w http.ResponseWriter, r *http.Reques
 		writeInactivityError(w, verr)
 		return
 	}
-	if p.Enabled && !s.requireAdminReauth(w, r, ap.User.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
+	if p.Enabled && !s.requireAdminReauth(w, r, ap.User.ID, req.adminProof) {
 		return
 	}
 	if _, err := inactivity.Save(r.Context(), s.db, ap.User.ID, p, time.Now()); err != nil {

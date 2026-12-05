@@ -73,7 +73,8 @@
 
 	{#if screen !== null}
 		<div class="screen">
-			<PageHead title={screenLabel(screen)} back={screenParentHref(screen)} />
+			<!-- The admin area brings its own head per page (#367). -->
+			{#if screen !== 'admin'}<PageHead title={screenLabel(screen)} back={screenParentHref(screen)} />{/if}
 			{#key screen}
 				<div class="body">
 					{#if screen === 'account'}

@@ -1208,4 +1208,22 @@ tools) with the screens described. **Agent reviews only; no person has reviewed 
   `list.adminValue` 「管理者権限あり」.
 - R2 taken: `earlier`/`later` 「繰り上げ」「繰り下げ」 (a pair), `useSub` (the lookup sub line's shape),
   `removeTitle` with 「」, `scopeServer` 「全ユーザー」, `list.accountSub` 「アカウント、パスワード、ログイン」 (shorter).
+## Server admin (2026-12-05, #367)
+144 new or changed keys (the admin home `admin.home.*`, the section names `admin.section.*`, one account
+`admin.user.*`, the accounts list `admin.users.*`, the activity log `admin.audit.*`, `admin.groups.confirm.remove`,
+`admin.security.openLog`), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools)
+with the source, the notes and the house style. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `admin.home.badge.waiting` 「承認待ち #件」; `admin.home.log` 「操作記録」; `admin.section.defaults`
+  「デフォルト設定」 (初期設定 reads as first-run setup); `admin.user.delete.title` 「{name}のアカウントとすべてのデータを…」;
+  `admin.user.delete.type` 「確認のため「{name}」と入力」; `admin.user.removeGroup.text` 「…を利用できなくなります。」;
+  `admin.user.resetMfa.sub` 「認証アプリの登録、…」 (not the app itself); `admin.user.signOut.text` 「…すべての端末から
+  ログアウトされ、すべてのアクセストークンが無効になります。」 (devices do not stop working); `admin.user.since` 「{date}に作成」;
+  `admin.user.twoStep.email` 「メールで届くコード」; `admin.users.filter.noTwoStep` 「2段階認証なし」;
+  `admin.user.resetLink.shown` without the doubled だけ (R2's wording).
+- R1 only, taken: 「{name}のアカウントを無効に…」 in `disable.title` and `disabled`; `admin.user.notFound`
+  「アカウントが見つかりません」.
+- R2 only, taken: `admin.home.allTotals` 「すべての集計」; `admin.home.stat.active7` 「今週アクティブ」;
+  `admin.user.new.adminSub` 「あなた自身の本人確認が必要です」; `admin.user.newPassword.sub` 「今すぐログアウトされ、次回ログイン時に
+  設定します」; `admin.user.removeAdmin.text` with が.
+- `admin.audit.readOnly` gained 「記録は180日間保存されます。」 after the reviews (the server's retention); not re-read.
 - The rest OK from both.

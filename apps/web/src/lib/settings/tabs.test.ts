@@ -78,13 +78,11 @@ describe('hrefs and the way back', () => {
 });
 
 describe('the Admin sections', () => {
-	it('has the sections with Users as the default', () => {
-		expect([...ADMIN_SECTIONS]).toEqual(['dashboard', 'users', 'overview', 'groups', 'announcements', 'reports', 'corrections', 'invites', 'signups', 'email', 'security', 'signin', 'inactivity', 'backup', 'storage', 'health', 'updates', 'maintenance']);
+	it('re-exports the admin sections, the home first (#367, lib/admin/sections.test.ts has the rest)', () => {
+		expect(ADMIN_SECTIONS[0]).toBe('home');
+		expect(parseAdminSection(null)).toBe('home');
 		expect(parseAdminSection('health')).toBe('health');
-		expect(parseAdminSection(null)).toBe('users');
-		expect(parseAdminSection('nope')).toBe('users');
 		expect(adminSectionHref('security')).toBe('/settings?tab=admin&section=security');
-		expect(adminSectionHref('reports')).toBe('/settings?tab=admin&section=reports');
 	});
 });
 
@@ -95,9 +93,13 @@ describe('settingsTitleParts', () => {
 		expect(settingsTitleParts('ai', 'users')).toEqual(['AI', 'Settings']);
 	});
 
-	it('puts the Admin section first; a missing or unknown one is Users', () => {
-		expect(settingsTitleParts('admin', 'backup')).toEqual(['Backup', 'Server admin', 'Settings']);
-		expect(settingsTitleParts('admin', null)).toEqual(['Users', 'Server admin', 'Settings']);
-		expect(settingsTitleParts('admin', 'nope')).toEqual(['Users', 'Server admin', 'Settings']);
+	it('puts the admin section first (#367)', () => {
+		expect(settingsTitleParts('admin', 'users')).toEqual(['Accounts', 'Server admin', 'Settings']);
+		expect(settingsTitleParts('admin', 'backup')).toEqual(['Backups', 'Server admin', 'Settings']);
+	});
+
+	it('reads a missing or unknown admin section as the admin home', () => {
+		expect(settingsTitleParts('admin', null)).toEqual(['Server admin', 'Settings']);
+		expect(settingsTitleParts('admin', 'nope')).toEqual(['Server admin', 'Settings']);
 	});
 });

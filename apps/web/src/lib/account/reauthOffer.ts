@@ -1,8 +1,8 @@
 // The ways the confirm sheet (lib/ui/ConfirmSheet) offers to confirm a sensitive action (#355,
 // docs/contracts/auth/reauth-offer.json): what the route accepts crossed with what the person has and where they are.
 // Own-account routes take a password (+ the second step), a passkey confirmation (#156) or a fresh sign-in at a
-// linked provider (#337, `confirmOwn`); administrator routes today a password (+ code) or a passkey confirmation
-// (admin-reauth.json; #367 adds the provider). The server decides; this only shapes the sheet.
+// linked provider (#337, `confirmOwn`); administrator routes the same three since contract 149 (#367,
+// admin-reauth.json). The server decides; this only shapes the sheet.
 
 import type { Reauth } from '#lib/admin/reauth.ts';
 import type { ProviderProof } from '#lib/api/oidc.ts';
@@ -19,8 +19,8 @@ export interface ReauthRoute {
 
 /** An own-account route (`confirmOwn`): every way. */
 export const ACCOUNT_ROUTE: ReauthRoute = { password: true, passkey: true, provider: true };
-/** An administrator route (`requireAdminReauth`): a password or a passkey, no provider confirmation yet. */
-export const ADMIN_ROUTE: ReauthRoute = { password: true, passkey: true, provider: false };
+/** An administrator route (`requireAdminReauth`): every way too since contract 149 (#367). */
+export const ADMIN_ROUTE: ReauthRoute = { password: true, passkey: true, provider: true };
 
 export interface ReauthPerson {
 	hasPassword: boolean;
@@ -61,10 +61,10 @@ export function ownProofBody(proof: ReauthProof): ProviderProof {
 	return { password: proof.password, ...codeOf(proof.code) };
 }
 
-/** The body of an administrator route (`currentPassword`); a provider confirmation is not accepted there yet. */
+/** The body of an administrator route (`currentPassword`, `passkeyConfirmation` or `providerConfirmation`). */
 export function adminReauthBody(proof: ReauthProof): Reauth {
 	if (proof.kind === 'passkey') return { passkeyConfirmation: proof.confirmation };
-	if (proof.kind === 'provider') throw new Error('administrator routes take no provider confirmation');
+	if (proof.kind === 'provider') return { providerConfirmation: proof.confirmation, ...codeOf(proof.code) };
 	return { currentPassword: proof.password, ...codeOf(proof.code) };
 }
 

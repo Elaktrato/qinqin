@@ -1,7 +1,7 @@
 <script lang="ts">
 	// One group, as the server administrator manages it (#313): name, description, lock and whether its group
-	// admins' invites may create accounts; the members with their roles (making a group admin and allowing new
-	// accounts ask for the administrator's own password first: docs/contracts/groups/reauth.json); adding any
+	// admins' invites may create accounts; the members with their roles (making a group admin, removing a member and
+	// allowing new accounts ask for the administrator's own password first: docs/contracts/groups/reauth.json); adding any
 	// account at once; deleting the group.
 	import { onMount, tick } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
@@ -170,8 +170,14 @@
 		addUser = '';
 	}
 
+	// Taking someone out of a group re-authenticates (#367, contract 149).
 	const remove = (m: GroupMember) =>
-		act(async () => adminRemoveMember(id, m.id), t('groups.members.removed', { name: m.username }));
+		maybeAsk(
+			true,
+			t('admin.groups.confirm.remove', { name: m.username }),
+			async (r) => adminRemoveMember(id, m.id, r ?? { currentPassword: '' }),
+			t('groups.members.removed', { name: m.username })
+		);
 </script>
 
 <div class="detail">

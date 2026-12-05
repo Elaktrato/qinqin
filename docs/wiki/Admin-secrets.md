@@ -120,7 +120,7 @@ If the secret of the server that made a backup is lost, the restore still works,
   subscribes their browser to the new key), and empties the SMTP password, the off-site credential and sign-in provider client secrets. It
   never removes an authenticator: it names those users instead.
 - **Users with an authenticator app cannot pass the second step with it**: they sign in with a passkey or a recovery
-  code (hashed, so unaffected), or an administrator resets their two-step sign-in (Settings → Admin → Users).
+  code (hashed, so unaffected), or an administrator resets their two-step sign-in (Settings → Server admin → Accounts).
 - Passwords, sessions, access tokens and passkeys do not depend on the secret and keep working (a passkey also
   needs the same `QINQIN_PUBLIC_URL`); see
   [Restoring a server backup](Admin-backup-and-recovery#restoring-a-server-backup-offline) for signing everyone out.

@@ -8,7 +8,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDateTime } from '#lib/i18n/format.ts';
 	import { saveFile } from '#lib/native/files.ts';
-	import { adminSectionHref } from '#lib/settings/tabs.ts';
+	import { adminSectionHref } from './sections';
 	import { Button, Chip, Field, Section, Select } from '#lib/ui/index.ts';
 	import { formatSize } from './storageView';
 	import UserOverviewDetail from './UserOverviewDetail.svelte';

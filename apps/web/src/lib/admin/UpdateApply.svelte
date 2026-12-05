@@ -14,7 +14,7 @@
 	import { useApp } from '#lib/context/context.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDateTime, formatList } from '#lib/i18n/format.ts';
-	import { adminSectionHref } from '#lib/settings/tabs.ts';
+	import { adminSectionHref } from './sections';
 	import { Button } from '#lib/ui/index.ts';
 	import ReauthFields from './ReauthFields.svelte';
 	import { reauthBody, reauthFocus, reauthNeedsCode } from './reauth';

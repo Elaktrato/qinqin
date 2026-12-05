@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #367 — admin: every account action re-authenticates; a linked account confirms too (contract 146)
+
+- **`auth/admin-reauth.json`** `userPatch`: disabling any account and requiring a password change (which signs the
+  account out) now need the acting administrator's re-authentication, also for a plain user (design §12: every
+  destructive admin action). **`auth/admin-users.json`**, **`auth/avatar.json`**: `POST
+  /api/admin/users/{id}/sessions/revoke` and `DELETE /api/admin/users/{id}/avatar` always re-authenticate (their
+  requests carry the proof; an empty body is `422 password_required`); so does `DELETE
+  /api/admin/groups/{id}/members/{userId}`. Every re-authenticated admin route also takes a `providerConfirmation`
+  (a fresh sign-in at the administrator's linked account, #337) with `code` unless the provider is trusted for
+  two-step sign-in. Every such action is in the activity log, as before. No migration.
+
 ## #397 — settings: the person's names and order of their dictionaries (contract 145)
 
 - **New `settings/dictionary-prefs.json`**: the workspace-settings keys `dictionaryOrder` (ids: which dictionary

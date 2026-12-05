@@ -4,6 +4,7 @@
 
 import type { AvatarCache } from '#lib/context/caches.ts';
 import { api, apiBlob, isOwnApiPath } from './client';
+import type { Reauth } from '#lib/admin/reauth.ts';
 
 /** uploadAvatar sends the (already cropped) picture; the server answers its new avatarUrl. */
 export async function uploadAvatar(picture: Blob): Promise<string> {
@@ -18,9 +19,9 @@ export async function removeAvatar(): Promise<void> {
 	await api('/api/account/avatar', { method: 'DELETE' });
 }
 
-/** removeUserAvatar: an administrator removes user `id`'s picture (audited). */
-export async function removeUserAvatar(id: number): Promise<void> {
-	await api(`/api/admin/users/${id}/avatar`, { method: 'DELETE' });
+/** removeUserAvatar: an administrator removes user `id`'s picture (audited; re-authenticated, #367). */
+export async function removeUserAvatar(id: number, reauth: Reauth): Promise<void> {
+	await api(`/api/admin/users/${id}/avatar`, { method: 'DELETE', body: { ...reauth } });
 }
 
 /** The picture a path names, without the size: `/api/avatars/{user}/{hash}`. */

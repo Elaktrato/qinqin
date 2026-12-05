@@ -1212,3 +1212,25 @@ with the screens described. **Agent reviews only; no person has reviewed these s
 - R2 taken: `settings.dictionary.positionSub` „Kleinere Zahlen kommen zuerst“ (shorter), `removeText` „… bleiben
   erhalten“.
 - Not applied: R2's „Verfügbarkeit“ (R1's wording says it plainly). The rest OK from both.
+## Server admin (2026-12-05, #367)
+144 new or changed keys (the admin home `admin.home.*`, the section names `admin.section.*`, one account
+`admin.user.*`, the accounts list `admin.users.*`, the activity log `admin.audit.*`, `admin.groups.confirm.remove`,
+`admin.security.openLog`), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools)
+with the source, the notes and the house style. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: „entfernen“ for taking someone out of a group (`admin.groups.confirm.remove`, `admin.user.removeGroup.*`;
+  „nehmen“ is colloquial) and `removeGroup.text` „Die Person verliert den Zugriff auf alles, was die Gruppe … teilt“
+  (the old text read as if the shared things vanished for everyone); `admin.home.group.people` „Personen“;
+  `admin.user.delete.title` „alle zugehörigen Daten“ (scope); „Konto entsperren“ for enable and „entsperrst“ in the
+  disable lines („freigeben“ collides with approving sign-ups); `admin.user.madeAdmin` „ist jetzt Server-Admin“;
+  `admin.user.new.adminSub` „Du musst bestätigen, dass du es bist“; `admin.user.removeAdmin.text`,
+  `removePicture.text` with the person as subject; „Link für neues Passwort“ in `resetLink` and `revokeLink`
+  („Zurücksetzen“ alone collides with the two-step reset; „ungültig machen“ says what revoking does);
+  `admin.user.signOut.text` „Alle Geräte werden abgemeldet …“ (devices do not stop working); `admin.home.badge.health`
+  „# auffällige Prüfung(en)“ (R1; it is a count, not an imperative); `admin.audit.older`, `emptyFilter`,
+  `resetLink.shown` with „anzeigen“; `admin.users.noMatch` „Keine passenden Konten.“
+- R1 only, taken: `admin.user.newPassword.sub` „Sofort abgemeldet; neues Passwort bei der nächsten Anmeldung“;
+  `resetLink.text` „Wer den Link hat, …“.
+- R2 only, taken: `resetMfa.sub` „Authenticator-App“; `admin.users.create.generate` „Neu erzeugen“ (it makes a new
+  temporary password).
+- `admin.audit.readOnly` gained „Wird 180 Tage aufbewahrt.“ after the reviews (the server's retention); not re-read.
+- The rest OK from both.

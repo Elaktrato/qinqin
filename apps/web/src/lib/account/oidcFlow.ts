@@ -17,7 +17,9 @@ export type PendingAction =
 	| { kind: 'link'; slug: string }
 	| { kind: 'confirm'; then: 'link'; slug: string }
 	| { kind: 'confirm'; then: 'unlink'; linkId: number }
-	| { kind: 'confirm'; then: 'password' };
+	| { kind: 'confirm'; then: 'password' }
+	/** An admin action waiting on its confirm sheet (#367): `back` is the admin page, `action` the sheet to reopen. */
+	| { kind: 'confirm'; then: 'admin'; back: string; action: string; provider: string };
 
 export interface FlowStorage {
 	getItem(key: string): string | null;

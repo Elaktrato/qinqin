@@ -240,7 +240,10 @@ an unknown `status` as "not signed in".
 ## Administration (web only in v0.4.0)
 Email addresses are validated as: one `@`, an ASCII local part (non-ASCII is `422 invalid_email`), an IDNA domain
 stored in punycode, at most 254 bytes. Administrator re-authentication (one rule for every route below, #330 review
-accounts-1, contract 120): a `passkeyConfirmation` of this session (`403 confirmation_invalid`), or the acting
+accounts-1, contract 120): a `passkeyConfirmation` of this session (`403 confirmation_invalid`); or (#367, contract
+149) a `providerConfirmation` from a fresh sign-in at the administrator's linked account (`POST
+/api/account/oidc/{slug}/confirm`, #337; `403 confirmation_invalid` when spent, unknown or another session's) plus the
+same second step as below unless that provider is trusted for two-step sign-in; or the acting
 administrator's own `currentPassword` (`422 password_required`, `403 wrong_password`) plus the second step, whatever
 it is: from an administrator with an authenticator a `code` (authenticator or unused recovery code), from one whose
 second step is a passkey an unused recovery code as `code` (`403 code_invalid`, checked after the password, its own
@@ -249,7 +252,10 @@ alone. Exactly these actions need it:
 
 | Route | When |
 |---|---|
-| `PATCH /api/admin/users/{id}` | `admin: true`; any `email` key (set or removed, also one's own); `admin: false` or `disabled: true` on another administrator |
+| `PATCH /api/admin/users/{id}` | `admin: true`; any `email` key (set or removed, also one's own); `disabled: true` and `mustChangePassword: true` on anyone (#367); `admin: false` on another administrator |
+| `POST /api/admin/users/{id}/sessions/revoke` | always (#367) |
+| `DELETE /api/admin/users/{id}/avatar` | always (#367) |
+| `DELETE /api/admin/groups/{id}/members/{userId}` | always (#367) |
 | `POST /api/admin/users` | `admin: true` |
 | `DELETE /api/admin/users/{id}` | always |
 | `POST /api/admin/users/{id}/reset-link` | always |
