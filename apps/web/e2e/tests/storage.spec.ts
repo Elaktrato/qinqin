@@ -8,6 +8,7 @@ import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { addBook } from '../support/study';
 import { msg, msgPattern } from '../support/messages';
+import { confirmAsAdmin } from '../support/adminConfirm';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
@@ -18,7 +19,7 @@ test('an administrator sees where the disk space goes', async ({ page, admin, le
 	await admin.post('/api/admin/storage/refresh', {});
 	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	await page.goto('/settings?tab=admin&section=storage');
-	await expect(page.getByRole('heading', { name: msg('admin.storage.title'), exact: true }).first()).toBeVisible();
+	await expect(page.getByRole('heading', { name: msg('admin.section.storage'), level: 1 })).toBeVisible();
 
 	// The page polls the running scan until the report is there.
 	const scan = page.getByTestId('storage-scan');
@@ -44,7 +45,8 @@ test('an administrator sees where the disk space goes', async ({ page, admin, le
 	await expect(scan).toHaveText(msgPattern('admin.storage.scan.done'), { timeout: 30_000 });
 
 	// Nobody restored anything: there is no older copy to remove.
-	await page.getByRole('button', { name: msg('admin.storage.prune') }).click();
+	await page.getByRole('button', { name: new RegExp(`^${msg('admin.storage.prune')}`) }).click();
+	await confirmAsAdmin(page, msg('admin.storage.prune.title'), msg('admin.storage.prune'));
 	await expect(page.getByRole('status').filter({ hasText: msg('admin.storage.prunedNone') })).toBeVisible();
 	await expectNoSidewaysScroll(page, 'Settings → Admin → Storage after the actions');
 });

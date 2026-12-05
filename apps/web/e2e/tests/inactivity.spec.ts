@@ -6,6 +6,7 @@ import { expect, test } from '../support/fixtures';
 import { signInPage } from '../support/api';
 import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
+import { confirmAsAdmin } from '../support/adminConfirm';
 import { msg } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
@@ -17,11 +18,11 @@ test('preview first, exempt a learner, switch on with the password', async ({ pa
 	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	try {
 		await page.goto('/settings?tab=admin&section=inactivity');
-		await expect(page.getByRole('heading', { name: msg('admin.inactivity.title'), exact: true }).first()).toBeVisible();
-		await expect(page.getByTestId('inactivity-state')).toHaveText(msg('admin.inactivity.state.off'));
+		await expect(page.getByRole('heading', { name: msg('admin.section.inactivity'), level: 1 })).toBeVisible();
+		await expect(page.getByTestId('inactivity-state')).toContainText(msg('admin.inactivity.state.off'));
 
 		// Switching on needs a preview of these steps first.
-		await page.getByRole('checkbox', { name: msg('admin.inactivity.enabled') }).check();
+		await page.getByRole('switch', { name: msg('admin.inactivity.enabled') }).click();
 		await expect(page.getByTestId('inactivity-preview-first')).toBeVisible();
 		const save = page.getByRole('button', { name: msg('admin.inactivity.save'), exact: true });
 		await expect(save).toBeDisabled();
@@ -37,12 +38,12 @@ test('preview first, exempt a learner, switch on with the password', async ({ pa
 		await page.getByRole('button', { name: msg('admin.inactivity.exemptNamed', { name: learner.username }) }).click();
 		await expect(page.getByTestId('inactivity-exempt')).toContainText(learner.username);
 
-		// Switch on with the administrator's own password.
-		await page.getByLabel(msg('admin.reauth.ownPassword'), { exact: true }).fill(ADMIN.password);
+		// Switch on, confirmed with the administrator's own password in the confirm sheet.
 		await expect(save).toBeEnabled();
 		await save.click();
+		await confirmAsAdmin(page, msg('admin.inactivity.confirmTitle'), msg('admin.inactivity.save'));
 		await expect(page.getByRole('status').filter({ hasText: msg('admin.inactivity.saved.on') })).toBeVisible();
-		await expect(page.getByTestId('inactivity-state')).not.toHaveText(msg('admin.inactivity.state.off'));
+		await expect(page.getByTestId('inactivity-state')).not.toContainText(msg('admin.inactivity.state.off'));
 		await expectNoSidewaysScroll(page, 'Settings → Admin → Inactive accounts');
 	} finally {
 		await admin.call('PUT', '/api/admin/inactivity', OFF);

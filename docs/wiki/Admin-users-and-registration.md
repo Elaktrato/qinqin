@@ -171,7 +171,7 @@ The same list applies when an administrator deletes someone and when people dele
 
 ### Re-authentication
 
-These actions ask for **your own password again** plus your second step: with an authenticator app a current code from it or an unused recovery code, with a passkey as your second step an unused recovery code. Or press **Confirm with a passkey instead** and use your passkey alone, or **Confirm with** your linked sign-in account (a fresh sign-in there, plus your code unless that provider is trusted for two-step sign-in; #367; on an account's page):
+These actions ask for **your own password again** plus your second step: with an authenticator app a current code from it or an unused recovery code, with a passkey as your second step an unused recovery code. Or press **Confirm with a passkey instead** and use your passkey alone, or **Confirm with** your linked sign-in account (a fresh sign-in there, plus your code unless that provider is trusted for two-step sign-in; #367). Every one of them opens the same confirm sheet, which says that the action is noted in the activity log; the linked-account way is not offered while the form holds a secret you typed (a client secret, a mail password, a backup passphrase) or a dry run:
 
 - making someone an administrator (also by creating them as one);
 - removing admin from another administrator;
@@ -184,7 +184,8 @@ These actions ask for **your own password again** plus your second step: with an
 - a Security change that lowers a protection (turning required two-step sign-in off, allowing sign-in by emailed code, opening registration, lowering the email policy) or signs everyone else out;
 - a server backup;
 - making someone a group admin, allowing a group's invite links to create accounts, deleting a group;
-- the bulk actions, saving the inactive account policy switched on, the off-site backup settings and key, applying an update, adding, changing or removing a sign-in provider.
+- the bulk actions, saving the inactive account policy switched on, the off-site backup settings and key, applying an update, adding, changing or removing a sign-in provider;
+- uninstalling a pack, a dictionary, a level scheme or a sentence pack, removing a study language, pruning the safety copies, removing orphaned files, clearing a person's AI voice clips, taking a shared deck down, disabling an account from a report, and removing a shared AI endpoint (#367, contract 154). Hiding reported content, warning and dismissing stay one tap: a hide is undone by Unhide.
 
 An administrator whose only second step is an emailed code gives the password alone, so give administrators an authenticator app. Wrong codes here have their own budget (10 per 15 minutes, 30 a day) and do not lock you out of signing in. The exact rules are in `docs/contracts/auth/README.md` ("Administration") and `admin-reauth.json`.
 

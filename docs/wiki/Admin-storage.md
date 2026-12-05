@@ -18,7 +18,7 @@ no file names, no dates of an item. Items are named by their kind and their owne
   database is an **estimate** from their share of the rows; their files are measured exactly.
 - **By pack**: every installed pack, largest first, and pack folders left on disk after an uninstall (*Not
   installed*). Packs that `qinqin seed` installed from the image keep no files in the data directory, so their size is
-  their share of the database. **Manage packs** opens Settings → Data.
+  their share of the database. **Manage packs** opens Server admin → Packs. Clearing a person's AI voice clips, removing orphaned files and removing the older safety copies ask for your own password again (#367).
 - **Largest items**: the 20 largest books, journal photos, backups, profile pictures and AI audio caches.
 - **Files of deleted accounts**: folders of accounts that no longer exist; the server removes them when it starts.
 

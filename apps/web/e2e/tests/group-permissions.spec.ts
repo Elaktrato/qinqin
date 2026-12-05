@@ -50,7 +50,7 @@ test('a group denies uploads and a group admin turns the theme off; the member s
 	await page.goto('/settings?tab=admin&section=roles');
 	await expect(page.getByRole('heading', { name: msg('groups.permissions.defaults.heading') })).toBeVisible();
 	await page.goto('/settings?tab=admin&section=groups');
-	await page.getByRole('button', { name: msg('admin.groups.manageNamed', { name }) }).click();
+	await page.getByRole('link', { name: new RegExp(`^${name}`) }).click();
 	await expect(page.getByRole('heading', { name: msg('groups.permissions.heading') })).toBeVisible();
 	await page.getByLabel(msg('groups.permissions.key.uploadTexts.label')).selectOption('deny');
 	await expect(page.getByRole('status').filter({ hasText: msg('groups.permissions.saved') })).toBeVisible();

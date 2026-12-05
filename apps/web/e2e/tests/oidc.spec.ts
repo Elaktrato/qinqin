@@ -48,7 +48,7 @@ test('the administrator adds a provider; a learner links it and signs in with it
 	});
 	const admin = await adminContext.newPage();
 	await admin.goto('/settings?tab=admin&section=signin');
-	const section = admin.getByRole('region', { name: 'Sign-in services' });
+	const section = admin.getByRole('main');
 	await expect(section.getByText(`${server.url}/api/auth/oidc/callback`)).toBeVisible();
 	await section.getByRole('button', { name: 'Add a sign-in service' }).click();
 	await section.getByLabel('Button name').fill('Keycloak');
@@ -56,8 +56,10 @@ test('the administrator adds a provider; a learner links it and signs in with it
 	await section.getByLabel('Issuer URL').fill(idp.issuer);
 	await section.getByLabel('Client ID').fill(idp.clientId);
 	await section.getByLabel('Client secret').fill(idp.clientSecret);
-	await section.getByLabel('Your own password').fill(ADMIN.password);
 	await section.getByRole('button', { name: 'Save' }).click();
+	const sheet = admin.getByRole('dialog', { name: 'Add this provider?' });
+	await sheet.getByLabel('Your own password, to confirm').fill(ADMIN.password);
+	await sheet.getByRole('button', { name: 'Save' }).click();
 	await expect(section.getByText('Sign-in service added.')).toBeVisible();
 	await expect(section.getByText(idp.issuer)).toBeVisible();
 	await adminContext.close();

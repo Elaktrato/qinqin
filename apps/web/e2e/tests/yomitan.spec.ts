@@ -43,7 +43,7 @@ function fixtureZip(): Buffer {
 
 test('a Yomitan zip is picked, installed and shown at phone width', async ({ page, admin }) => {
 	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
-	await page.goto('/settings?tab=data');
+	await page.goto('/settings?tab=admin&section=packs');
 	await page.getByLabel('Pack zip').setInputFiles({ name: 'fixture-yomitan.zip', mimeType: 'application/zip', buffer: fixtureZip() });
 	await page.getByRole('button', { name: 'Upload', exact: true }).click();
 
@@ -52,7 +52,7 @@ test('a Yomitan zip is picked, installed and shown at phone width', async ({ pag
 	await expect(review).toContainText('yomitan-qinqin-fixture-yomitan-dictionary');
 	await expect(review).toContainText('Your own copy: the terms are those its attribution states');
 	await expectNoSidewaysScroll(page, 'Settings → Data reviewing a Yomitan dictionary');
-	await review.getByRole('checkbox').check();
+	await review.getByRole('switch').click();
 	await review.getByRole('button', { name: 'Install' }).click();
 	await expect(page.getByText(/Installed qinqin fixture Yomitan dictionary: 7 entries, 9 senses/)).toBeVisible({ timeout: 30_000 });
 	await expectNoSidewaysScroll(page, 'Settings → Data with a Yomitan dictionary');
