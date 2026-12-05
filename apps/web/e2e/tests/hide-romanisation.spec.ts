@@ -31,7 +31,7 @@ async function noHorizontalScroll(page: Page): Promise<void> {
 
 async function startStudying(page: Page): Promise<void> {
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: 'Start studying' }).click();
+	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 }
 

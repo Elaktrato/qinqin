@@ -1,5 +1,30 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## Home and the Study hub (2026-12-05, #358)
+
+The 62 new keys of Home's head (`app.home.*`), the start offer (`app.home.start.*`), the Study all sheet
+(`study.start.*`), "What to study" (`study.choose.*`) and the Study place's counts
+(`study.place.{due,toPractise,cards,grammar,nothingDue}`), read by two native-Japanese teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with each place described and the glossary. **Agent reviews only; no person has
+reviewed these strings.** Applied, agreed by both unless named:
+
+- Glossary terms: カード / 単語カード (`area.flashcards`), 聞き取り (`area.listening`); HSK and course levels are 級
+  (`study.choose.level` 級別 (R2; R1 級), `levelNote`, `whatLevelNone` 級を選択, `start.knownSub` 「知っている級を既知と
+  して登録します。」), the placement is 開始位置を決める (`start.check` 「まず開始位置を決める」, `checkSub` R1's wording);
+  「Not now」 is あとで; buttons take 開始.
+- Due is 復習 / 復習予定, never 期限 (deadline): `place.due` 「復習 {count}」, `deckDue`, `deckNothing`, `nothingDue`
+  「今は復習予定なし」 (R2), `start.all` 「復習予定すべて・{count}」.
+- Never あなた: `level.title` 現在のレベル (R2; R1 レベル). 学習中 is the Learning stage: `studying.title` 学習している
+  内容 (R1; R2 学習対象).
+- `start.known` 「すでに少し知っている」 (もう少し means "a little more").
+- Counters: カード#枚 (`place.cards`, `studyAllName`), 文法#件, マイデッキ・{total}個中{count}個.
+- Improve, applied: `loading` 〜中…, `progressText` without the stray space, `courseSub` and `starterSub` as full
+  ます sentences, `length` 学習量, `mixIn` 出題に含める (R1; R2 含める項目), `day.studied` 〜を学習 (R2),
+  `minutesToday` 今日{count}分学習 (R2).
+- Noted (R1, R2): `study.start.whatLevel` shows the level name as the server has it (HSK「3」, JLPT「N5」); no 級 is
+  added, since 「N5級」 would be wrong. Not applied: `start.kicker` separators (one reviewer each, different
+  proposals). The rest OK from both.
+
 ## The v0.10.0 string review (2026-12-03, #376)
 
 ### Who reviewed

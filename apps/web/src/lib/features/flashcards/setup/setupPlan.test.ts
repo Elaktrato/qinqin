@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { EntryBase, Scheme } from '$lib/api/types';
 import * as build from '$lib/testing/study';
 import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { planSetup, type SetupPlanInput } from './setupPlan';
+import { deckDue, planSetup, type SetupPlanInput } from './setupPlan';
 import { UTC_CONTEXT } from '$lib/studycore/studyContext';
 
 const NOW = new Date('2026-03-01T12:00:00Z');
@@ -137,6 +137,13 @@ describe('planSetup, levels', () => {
 });
 
 describe('planSetup on a vacation day', () => {
+	it('deckDue: each deck alone, due and new together; nothing before the data is ready (#358)', () => {
+		const reviewed = build.review({ cardId: 'c-vocab-1', ts: '2026-02-01T10:00:00Z', grade: 3 });
+		const cards = [vocab(1), vocab(2), vocab(3, ['d9']), vocab(4, ['d9', 'general'])];
+		expect(deckDue(input({ cards, reviews: [reviewed] }), ['general', 'd9', 'gone'], NOW)).toEqual({ general: 3, d9: 2, gone: 0 });
+		expect(deckDue(input({ status: 'loading', cards }), ['general'], NOW)).toEqual({});
+	});
+
 	it('counts nothing', () => {
 		const ctx = { ...UTC_CONTEXT, vacationToday: true };
 		const plan = planSetup(input({ cards: [vocab(1)], ctx }), NOW);
@@ -210,6 +217,28 @@ describe('planSetup, the card types with something to study (#289)', () => {
 		const loading = planSetup(input({ status: 'loading', cards, skip: new Set(['sentence:1']) }), NOW);
 		expect(loading.hidden).toEqual([]);
 		expect(loading.available).toEqual(['vocab', 'sentence', 'writing']);
+	});
+
+	it('counts what Study all holds of each offered kind, selected or not (Start\'s mix-in rows, #358)', () => {
+		const cards = [han(1, '学校'), han(2, '水')];
+		const skip = new Set(['sentence:1', 'sentence:2', 'cloze:1', 'cloze:2', 'writing:2']);
+		// Only Vocab is selected; Writing and Tone still count what they would add.
+		const plan = planSetup(input({ cards, skip, language: 'zh', kinds: ['vocab'] }), NOW);
+		expect(plan.kindCounts.vocab).toBe(2);
+		expect(plan.kindCounts.writing).toBe(1);
+		expect(plan.kindCounts.tone).toBe(2);
+		expect(plan.kindCounts.sentence).toBeUndefined();
+		const modal = planSetup(input({ cards, skip, language: 'zh', deckSettings: reverseOn }), NOW);
+		expect(modal.kindCounts.reverse).toBe(2);
+		expect(planSetup(input({ status: 'loading', cards, language: 'zh' }), NOW).kindCounts).toEqual({});
+	});
+
+	it('a level session counts each kind it offers', () => {
+		const level = { scheme: charScheme, levelName: 'N5', schemesLoaded: true, schemeError: '', schemeCount: 1, entries: glyphs, loading: false, error: '' };
+		const plan = planSetup(input({ mode: 'levels', level }), NOW);
+		expect(plan.kindCounts.vocab).toBe(3);
+		expect(plan.kindCounts.writing).toBeGreaterThan(0);
+		expect(plan.kindCounts.sentence).toBeUndefined();
 	});
 
 	it('a level session offers only what its unit studies', () => {

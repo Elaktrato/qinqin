@@ -25,7 +25,7 @@ export interface PageEntry {
 }
 
 export const PAGES: PageEntry[] = [
-	{ route: '/', files: ['routes/+page.svelte', 'lib/widgets/ActivityHome.svelte', 'lib/widgets/WidgetCard.svelte'], owner: '#100', views: ['home', 'empty home'] },
+	{ route: '/', files: ['routes/+page.svelte', 'lib/widgets/ActivityHome.svelte', 'lib/widgets/WidgetCard.svelte', 'lib/home/HomeHead.svelte', 'lib/starter/StartOffer.svelte'], owner: '#100', views: ['home', 'empty home'] },
 	{ route: '/login', files: ['routes/login/+page.svelte'], owner: '#106', views: ['password', 'two-step code', 'email start', 'email code'] },
 	{ route: '/register', files: ['routes/register/+page.svelte'], owner: '#106', views: ['register'] },
 	{ route: '/reset', files: ['routes/reset/+page.svelte'], owner: '#106', views: ['request link', 'set password'] },

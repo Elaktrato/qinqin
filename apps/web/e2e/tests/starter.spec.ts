@@ -9,7 +9,7 @@ import { addCards } from '../support/study';
 
 async function openSession(page: import('@playwright/test').Page): Promise<void> {
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: 'Start studying' }).click();
+	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 }
 
@@ -48,11 +48,11 @@ test('a new word shows romaji first, and switching Starter mode off shows the no
 	await expect(page.locator('.face-prompt')).toContainText('私');
 });
 
-test('the Starter offer on Home is quiet once the workspace has a card', async ({ page, learner }) => {
+test('the start offer on Home is quiet once the workspace has a card', async ({ page, learner }) => {
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '私' }]);
 	await page.goto('/');
-	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-	await expect(page.getByTestId('starter-offer')).toHaveCount(0);
+	await expect(page.getByRole('region', { name: 'Your streak' })).toBeVisible();
+	await expect(page.getByTestId('start-offer')).toHaveCount(0);
 });
 
 test.describe('at phone width', () => {
@@ -67,12 +67,12 @@ test.describe('at phone width', () => {
 		const ja = sets.find((s) => s.language === 'ja')!;
 		const note = `${ja.wordCount} everyday words with pictures. Reviewed by agents acting as native-speaker teachers, not yet by a person.`;
 
-		// Home offers it to the brand-new workspace, saying how large it is.
+		// Home's start offer (#358) offers it to the brand-new workspace, saying how large it is.
 		await page.goto('/');
-		const offer = page.getByTestId('starter-offer');
-		await expect(offer).toBeVisible();
+		const offer = page.getByTestId('start-offer');
+		await expect(offer.getByRole('radio', { name: /^Start with the most useful words/ })).toHaveAttribute('aria-checked', 'true');
 		await expect(offer.getByTestId('starter-set-note')).toHaveText(note);
-		await expectNoSidewaysScroll(page, 'Home with the Starter offer');
+		await expectNoSidewaysScroll(page, 'Home with the start offer');
 
 		// Settings → Study offers the same set; adding it copies what the installed dictionaries have.
 		await page.goto('/settings?tab=study');

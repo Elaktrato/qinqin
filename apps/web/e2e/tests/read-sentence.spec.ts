@@ -50,7 +50,7 @@ test('a book sentence becomes a Read the sentence card, studied with its AI tran
 	await expect.poll(async () => (await readCards(learner)).map((c) => c.entryId)).toEqual([entryId]);
 
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: 'Start studying' }).click();
+	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 	const card = page.getByRole('article', { name: /^Read the sentence card/ });
 	await expect(card.getByText(SENTENCE, { exact: true })).toBeVisible();

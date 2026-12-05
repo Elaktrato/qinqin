@@ -96,23 +96,18 @@ export function chipPatch(
 	return isUncheckable(id) ? { unchecked: next.unchecked } : { cardTypes: next.cardTypes };
 }
 
-export function summaryLine(input: {
-	mode: StudySessionMode;
-	due: number;
-	fresh: number;
-	decks: number;
-	scheme: string | null;
-	level: string | null;
-}): string {
-	if (input.mode === 'levels') {
-		return t('study.modal.summaryLevel', { scheme: input.scheme ?? '', level: input.level ?? '', due: input.due, fresh: input.fresh });
-	}
-	return t('study.modal.summaryDecks', { due: input.due, fresh: input.fresh, decks: input.decks });
+/** whatLine: the What row's value — "My decks · 3 of 4" (every deck: "All my decks"), or "HSK 3.0 · 3" for a level. */
+export function whatLine(input: { mode: StudySessionMode; decks: number; allDecks: number; scheme: string | null; level: string | null }): string {
+	if (input.mode === 'levels') return input.scheme === null || input.level === null ? t('study.start.whatLevelNone') : t('study.start.whatLevel', { scheme: input.scheme, level: input.level });
+	return input.decks >= input.allDecks ? t('study.start.whatAllDecks') : t('study.start.whatDecks', { count: input.decks, total: input.allDecks });
 }
 
-/** todayLine: the cards Start plans, or why it cannot start. */
-export function todayLine(session: number, guidance: string): string {
-	return guidance !== '' ? guidance : t('study.modal.session', { count: session });
+/** startLength: LENGTH's two choices, today's plan under the limits and all of it, each with its count. */
+export function startLength(planned: number, all: number): { value: 'planned' | 'all'; label: string }[] {
+	return [
+		{ value: 'planned', label: t('study.start.planned', { count: planned }) },
+		{ value: 'all', label: t('study.start.all', { count: all }) }
+	];
 }
 
 const NOTE_KEYS: Record<SetupNote, MessageKey> = {

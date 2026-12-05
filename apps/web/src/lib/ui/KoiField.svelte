@@ -8,7 +8,10 @@
 	// parent sets `position: relative; isolation: isolate`). The koi keep their size: a wider parent gets a wider
 	// pond, drawn for its measured width (the same seed and size always draw the same pond).
 	//
-	// API: <KoiField seed count? width? height? place? still? art? />
+	// `tone="on-accent"` draws the pond in the --on-accent colour for a pond inside an accent fill (the Study all
+	// button, #358): koi swim in the button's own fill, so they are never behind another control.
+	//
+	// API: <KoiField seed count? width? height? place? still? art? tone? />
 	//   seed           any number; the same seed draws the same pond
 	//   count          koi, 0–24 (default 6)
 	//   width          the pond's width before it is measured (default 390, the board's phone)
@@ -25,7 +28,8 @@
 		height = 400,
 		place = 'top',
 		still = false,
-		art
+		art,
+		tone = 'pond'
 	}: {
 		seed: number;
 		count?: number;
@@ -34,6 +38,7 @@
 		place?: 'top' | 'bottom';
 		still?: boolean;
 		art?: readonly string[];
+		tone?: 'pond' | 'on-accent';
 	} = $props();
 
 	let box = $state<HTMLDivElement>();
@@ -65,7 +70,7 @@
 	const BODY = 'M0 -32C10 -30 13 -14 11 0C9 12 5 20 0 26C-5 20 -9 12 -11 0C-13 -14 -10 -30 0 -32Z';
 </script>
 
-<div class="koi-field {place}" class:swim aria-hidden="true" data-koi-seed={seed} style:height="{height}px" bind:this={box}>
+<div class="koi-field {place}" class:on-accent={tone === 'on-accent'} class:swim aria-hidden="true" data-koi-seed={seed} style:height="{height}px" bind:this={box}>
 	<svg viewBox="0 0 {w} {height}" preserveAspectRatio="xMidYMid slice" focusable="false">
 		{#each field.rings as ring, i (i)}
 			<circle class="pond-ring" cx={ring.x} cy={ring.y} r={ring.d / 2} opacity={ring.opacity} />
@@ -129,6 +134,20 @@
 	}
 	.kind-2 .fill {
 		fill: var(--muted);
+	}
+	/* Inside an accent fill: the koi and rings in the fill's text colour at half their pond strength (the board's
+	   16 % logo mark), the spots cut back to the fill, so the button's text stays clear over them. */
+	.on-accent svg {
+		opacity: 0.5;
+	}
+	.on-accent .pond-ring {
+		stroke: var(--on-accent);
+	}
+	.on-accent .koi .fill {
+		fill: var(--on-accent);
+	}
+	.on-accent .koi .spot {
+		fill: var(--accent);
 	}
 	.swim .body {
 		animation: koi-swim var(--swim-duration) ease-in-out var(--swim-delay) infinite alternate;
