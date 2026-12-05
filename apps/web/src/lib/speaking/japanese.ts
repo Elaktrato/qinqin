@@ -3,6 +3,7 @@
 // lib/pitch/answer.ts makes this shape from a reading's pitch): the mora after which the pitch falls.
 
 import type { Contour } from './contour';
+import type { StrictThresholds } from './strictness';
 import { splitMorae } from '#lib/pitch/pitch.ts';
 
 export interface PitchAccentPattern {
@@ -59,6 +60,8 @@ export interface AccentFeedback {
 /** A fall of at least this many semitones is a downstep; below NO_FALL there is none; between, unsure. */
 const DOWNSTEP = 3;
 const NO_FALL = 2;
+/** #213's tuned values (How strict's Strict). */
+export const TUNED_ACCENT = { downstep: DOWNSTEP, noFall: NO_FALL } as const;
 /** The fall is measured from the highest point before to the lowest after, each within this many frames. */
 const REACH = 8;
 const MIN_VOICED = 10;
@@ -84,7 +87,11 @@ function bridged(contour: Contour): number[] {
  * the last half mora is the voice trailing off and is ignored, so an odaka word, whose fall comes only on a following
  * particle, cannot be told from heiban: it gets no verdict.
  */
-export function judgeAccent(contour: Contour, pattern: PitchAccentPattern): AccentFeedback {
+export function judgeAccent(
+	contour: Contour,
+	pattern: PitchAccentPattern,
+	thresholds: Pick<StrictThresholds, 'accentWrongFall' | 'accentWrongFlat'> = { accentWrongFall: DOWNSTEP, accentWrongFlat: NO_FALL }
+): AccentFeedback {
 	const voiced = contour.points.filter((p) => p.st !== null).length;
 	if (voiced < MIN_VOICED || pattern.morae < 1) return { expected: pattern, heard: null, match: null, sure: false, fall: null };
 	const st = bridged(contour);
@@ -117,11 +124,15 @@ export function judgeAccent(contour: Contour, pattern: PitchAccentPattern): Acce
 		heard = Math.min(pattern.morae, Math.max(1, Math.round(((at - contour.start) / span) * pattern.morae)));
 	}
 	const odakaUnheard = pattern.downstep >= pattern.morae && pattern.downstep > 0 && heard === 0;
-	const judged = sure && !odakaUnheard;
+	// A mistake is named only when it is as clear as the level asks (How strict): a downstep the word does not have
+	// by a fall of at least accentWrongFall, a missing one by a fall under accentWrongFlat.
+	const right = heard === pattern.downstep;
+	const named = right || (heard > 0 ? best >= thresholds.accentWrongFall : best < thresholds.accentWrongFlat);
+	const judged = sure && !odakaUnheard && named;
 	return {
 		expected: pattern,
 		heard,
-		match: judged ? heard === pattern.downstep : null,
+		match: judged ? right : null,
 		sure: judged,
 		fall
 	};

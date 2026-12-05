@@ -4,8 +4,9 @@
 	// with a 2.5px underline and weight 700, the rest muted. Also the segmented control of the library. A
 	// radiogroup with roving focus (arrow keys move and choose). Wraps under the label when it does not fit.
 	//
-	// API: <InlineChoice label bind:value options onchange? hideLabel? />
+	// API: <InlineChoice label bind:value options onchange? hideLabel? sub? />
 	//   label      the row's label and the group's accessible name
+	//   sub        a sub line under the label (12px, muted, as Row's), the group's description
 	//   options    { value, label }[]
 	//   hideLabel  no visible label (the choice stands alone, e.g. under a heading)
 	type Option = { value: string; label: string };
@@ -14,8 +15,9 @@
 		value = $bindable(''),
 		options,
 		hideLabel = false,
+		sub,
 		onchange
-	}: { label: string; value?: string; options: Option[]; hideLabel?: boolean; onchange?: (value: string) => void } =
+	}: { label: string; value?: string; options: Option[]; hideLabel?: boolean; sub?: string; onchange?: (value: string) => void } =
 		$props();
 
 	const uid = $props.id();
@@ -43,12 +45,19 @@
 </script>
 
 <div class="inline-choice" class:bare={hideLabel}>
-	{#if !hideLabel}<span class="label" id="{uid}-l">{label}</span>{/if}
+	{#if !hideLabel}
+		{#if sub}
+			<span class="head"><span class="label" id="{uid}-l">{label}</span><span class="sub" id="{uid}-s">{sub}</span></span>
+		{:else}
+			<span class="label" id="{uid}-l">{label}</span>
+		{/if}
+	{/if}
 	<div
 		class="options"
 		role="radiogroup"
 		aria-label={hideLabel ? label : undefined}
 		aria-labelledby={hideLabel ? undefined : `${uid}-l`}
+		aria-describedby={sub && !hideLabel ? `${uid}-s` : undefined}
 		tabindex="-1"
 		{onkeydown}
 	>
@@ -82,6 +91,18 @@
 	.label {
 		font-size: 0.9375rem;
 		font-weight: var(--weight-strong);
+	}
+	.head {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		padding-block: var(--space-1);
+	}
+	.sub {
+		overflow-wrap: anywhere;
+		font-size: var(--font-size-xs);
+		line-height: var(--line-body);
+		color: var(--readable-muted);
 	}
 	.options {
 		display: flex;

@@ -7,6 +7,7 @@
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { Entry } from '#lib/api/types.ts';
 	import PlayButton from '#lib/components/PlayButton.svelte';
+	import SayIt from '#lib/speaking/SayIt.svelte';
 	import { creditLine } from '#lib/audio/button.ts';
 	import type { CardAudio } from '#lib/audio/cue.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
@@ -118,6 +119,10 @@
 
 {#if revealed}
 	<FaceAnswer pitch={pitchOf}>
+		{#snippet extras()}
+			<!-- Say it (#136, the FaceAnswer extras of #359): shadow the word; no grade changes, nothing kept. -->
+			<SayIt text={entry.written} language={entry.language} readings={entry.readings} entryId={entry.id} align="center" />
+		{/snippet}
 		<AnswerAids {entry} />
 		{#if hasReadings || audio}
 			<div class="fa-readings">

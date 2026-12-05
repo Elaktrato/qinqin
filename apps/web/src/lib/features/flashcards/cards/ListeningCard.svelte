@@ -31,7 +31,7 @@
 	import HintShown from '../face/HintShown.svelte';
 	import { usePrimary } from '../face/cardFace.svelte';
 	import { DICTATION_SLOW } from './dictation';
-	import ShadowControl from './ShadowControl.svelte';
+	import ShadowControl from '#lib/speaking/ShadowControl.svelte';
 
 	interface Props {
 		item: FlowItem;

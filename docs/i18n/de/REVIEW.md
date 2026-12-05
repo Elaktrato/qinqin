@@ -1386,3 +1386,17 @@ only; no person has reviewed these strings.** Applied:
   without „entspricht deinem Gedächtnis“; `settings.scheduling.fsrsOpen` „Parametersätze“ („Sätze“ reads as sentences).
 - R2 only, taken: `settings.account.sessions.title` „Angemeldete Geräte“; `settings.account.sessions.logoutOthers` „Auf allen
   anderen Geräten abmelden“.
+## How strict and Say it outside a card (2026-12-05, #136 part 2)
+Seven new keys (`settings.speaking.strict.*`: How strict, its guide line and the three levels;
+`study.speaking.privacy.practice`, `study.speaking.noModelPractice` for Say it on the entry page, the vocab answer, the
+reader selection and grammar examples), read by two native-German teacher agents (R1, R2, `claude -p --effort high`,
+no tools) with the screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `privacy.practice` „… und wird beim Schließen gelöscht.“ („das hier schließt“ is vague, „ist weg“ too casual
+  for a privacy line; „beim Schließen“ fits all four places); `strict.sub` without „musst du“ (it sounds like a duty).
+- R1 taken for `strict.sub`: „Die Bewertung liegt bei dir.“ (R2's „Du bewertest dich selbst“ reads as grading
+  yourself as a person).
+- R2 taken: `noModelPractice` „Lies es einfach laut vor.“ (the learner reads silently; works for a word and a sentence).
+- Locker · Normal · Streng and „Wie streng“: OK from both.
+- Second round (the same day): three advice lines for Say it outside a card, which has no grade
+  (`study.speaking.advice.practiceBefore`, `practiceCompare`, `practiceSelf`: the card's lines without "grade
+  yourself"), read by two more reviewer runs (R1, R2): all three OK from both, as drafted.

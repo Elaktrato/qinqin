@@ -163,6 +163,7 @@
 	let sandhi = $state(false);
 	let role = $state('member');
 	let order = $state('mixed');
+	let strict = $state('normal');
 	let kinds = $state(['word', 'meaning', 'tones']);
 	let query = $state('');
 	let password = $state('correct-horse-7!');
@@ -356,6 +357,16 @@
 					{ value: 'mixed', label: 'Mixed' },
 					{ value: 'after', label: 'After reviews' },
 					{ value: 'before', label: 'Before' }
+				]}
+			/>
+			<InlineChoice
+				label="How strict"
+				sub="The feedback is a guide: you grade yourself"
+				bind:value={strict}
+				options={[
+					{ value: 'easy', label: 'Easy' },
+					{ value: 'normal', label: 'Normal' },
+					{ value: 'strict', label: 'Strict' }
 				]}
 			/>
 			<SwitchRow label="Colour the tones" sub="Pinyin and characters in four tone colours" bind:checked={toneColours} />

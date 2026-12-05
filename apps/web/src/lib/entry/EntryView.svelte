@@ -15,6 +15,7 @@
 	import CharacterOrigin from '#lib/aids/CharacterOrigin.svelte';
 	import EntryPicture from '#lib/aids/EntryPicture.svelte';
 	import EntryPitch from '#lib/aids/EntryPitch.svelte';
+	import SayIt from '#lib/speaking/SayIt.svelte';
 	import WordMap from '#lib/aids/WordMap.svelte';
 	import { chineseScript } from '#lib/features/practice/lookAlikes/sets.ts';
 	import AddToStudy from '#lib/entry/AddToStudy.svelte';
@@ -585,6 +586,8 @@
 				/>
 			</div>
 			{#key entry.id}<EntryPitch entryId={entry.id} language={entry.language} />{/key}
+			<!-- Say it (#136): shadow the word; nothing kept, nothing counted. -->
+			{#key entry.id}<SayIt text={entry.written} language={entry.language} readings={entry.readings} entryId={entry.id} />{/key}
 			{#if credit}<p class="credit">{credit}</p>{/if}
 			<div class="chips">
 				<TagList {tags} max={4} label={t('entry.tags.label')} />

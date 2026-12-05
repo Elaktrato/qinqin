@@ -14,11 +14,13 @@
 	import { topicLabel } from './topics';
 	import WatchOutLine from './WatchOutLine.svelte';
 	import GrammarDiagram from '#lib/aids/GrammarDiagram.svelte';
+	import SayIt from '#lib/speaking/SayIt.svelte';
 	import { useSession } from '#lib/context/context.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	const session = useSession();
 
 	let { pack, lessonId }: { pack: string; lessonId: string } = $props();
+	const uid = $props.id();
 
 	let data = $state<DisplayLesson | null>(null);
 	let status = $state<'loading' | 'ready' | 'missing' | 'error'>('loading');
@@ -156,7 +158,7 @@
 				{#each lesson.examples as example, i (example.id)}
 					{@const at = example.focus ? example.text.indexOf(example.focus) : -1}
 					<li>
-						<p class="text" lang={textLang} data-p={exampleStart + i}>
+						<p class="text" id="{uid}-ex-{i}" lang={textLang} data-p={exampleStart + i}>
 							<span data-r="0"
 								>{#if at >= 0}{example.text.slice(0, at)}<span class="target">{example.focus}</span>{example.text.slice(
 										at + example.focus.length
@@ -166,6 +168,8 @@
 						{#if showReadings && roman.text(example.reading, language)}<p class="reading">{example.reading}</p>{/if}
 						<p class="translation">{example.translation}</p>
 						<GrammarDiagram text={example.text} parts={example.diagram} lang={textLang} />
+						<!-- Say it (#136): shadow the example; the voice is the model, nothing kept, nothing counted. -->
+						<SayIt text={example.text} {language} describedBy="{uid}-ex-{i}" />
 					</li>
 				{/each}
 			</ul>

@@ -30,6 +30,7 @@ import { fetchEligibility } from '#lib/api/eligibility.ts';
 import { STUDY_SETUP_KEY } from '#lib/features/flashcards/setup/setup.ts';
 import { keyedData } from '../sync/keyed';
 import { KeptRecordings } from '#lib/speaking/kept.svelte.ts';
+import { SpeakingStrictness } from '#lib/speaking/strictness.svelte.ts';
 import { WorkspaceRecovery } from '#lib/workspace/workspaceGone.ts';
 import { Workspaces } from '#lib/workspace/workspaces.svelte.ts';
 import { createPlayer, type Player } from '../audio/player';
@@ -97,6 +98,8 @@ export class Session {
 	readonly eligibility: EligibilityIndex;
 	/** Keep my recordings (#136): this person's speaking takes kept on this device, if they chose to. */
 	readonly recordings: KeptRecordings;
+	/** How strict the speaking feedback is, for this person on this device (#136). */
+	readonly speakingStrictness: SpeakingStrictness;
 
 	constructor(deps: SessionDeps, user: number | null) {
 		this.deps = deps;
@@ -170,6 +173,7 @@ export class Session {
 		});
 		this.eligibility = new EligibilityIndex({ fetch: (ids) => fetchEligibility(api, ids), now });
 		this.recordings = new KeptRecordings({ indexedDB: deps.indexedDB ?? null, local, user: () => this.#user });
+		this.speakingStrictness = new SpeakingStrictness({ local, user: () => this.#user });
 		this.aiVoice = new AiVoice({
 			settings: () => this.workspaces.current?.settings,
 			clips: this.caches.clips,

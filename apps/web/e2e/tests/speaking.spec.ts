@@ -8,7 +8,7 @@
 import type { Page, Request } from '@playwright/test';
 import { expect, seedRandom, test, type Learner } from '../support/fixtures';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
-import { addCards } from '../support/study';
+import { addBook, addCards } from '../support/study';
 import { fakeVoice, type Spoken } from '../support/voice';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
@@ -225,4 +225,126 @@ test('a listening card plays slower, and its answer offers Say it', async ({ pag
 	await card.getByRole('button', { name: 'Stop recording' }).click();
 	await expect(card.getByRole('img', { name: 'Pitch of your recording' })).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the listening answer with Say it open');
+});
+
+// --- #136 part 2: Say it outside a speaking card, and How strict ---
+
+/** Records a short take in an open Say it panel and waits for the learner's pitch line. */
+async function takeOne(page: Page, scope: ReturnType<Page['locator']>): Promise<void> {
+	await scope.getByRole('button', { name: 'Record', exact: true }).click();
+	await expect(scope.getByRole('status').filter({ hasText: 'Recording…' })).toBeVisible();
+	await speakAWhile(page);
+	await scope.getByRole('button', { name: 'Stop recording' }).click();
+	await expect(scope.getByRole('img', { name: 'Pitch of your recording' })).toBeVisible();
+}
+
+const spokenTexts = (page: Page) => page.evaluate(() => (window as unknown as { __spoken: Spoken[] }).__spoken.map((s) => s.text));
+const micAsked = (page: Page) => page.evaluate(() => (window as unknown as { __micAsked: string[] }).__micAsked);
+
+test('Say it on the entry page and on a vocab answer: practice that keeps nothing, sends nothing and counts nothing', async ({ page, learner }) => {
+	await fakeVoice(page, true);
+	await fakeMicrophone(page, true);
+	await addCards(learner, 'ja', [{ kind: 'vocab', written: '水' }]);
+	await seedRandom(page, 1362);
+	const ws = learner.workspaces.ja;
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
+	const before = (await learner.api.reviews(ws)).length;
+	const uploads = watchUploads(page);
+
+	await page.goto(`/entry/${await learner.entryId('ja', '水')}`);
+	const head = page.locator('header.head');
+	await head.getByRole('button', { name: 'Say it', exact: true }).click();
+	const panel = head.getByRole('group', { name: 'Say it and compare' });
+	await expect(panel.getByText('Your recording stays on this device and is gone when you close this.')).toBeVisible();
+	expect(await micAsked(page)).toEqual([]);
+	await panel.getByRole('button', { name: 'Play the model' }).click();
+	await expect.poll(() => spokenTexts(page)).toEqual(['みず']);
+	await takeOne(page, panel);
+	await expect(panel.getByTestId('speak-advice')).not.toHaveText('');
+	await expectNoSidewaysScroll(page, 'the entry page with Say it open');
+
+	// The vocab card's answer (FaceAnswer extras).
+	await page.goto('/study');
+	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
+	await page.getByRole('button', { name: 'Show answer' }).click();
+	const answer = page.getByRole('region', { name: 'Answer' });
+	await answer.getByRole('button', { name: 'Say it', exact: true }).click();
+	await takeOne(page, answer.getByRole('group', { name: 'Say it and compare' }));
+	await expectNoSidewaysScroll(page, 'the vocab answer with Say it open');
+	// Practice is not a review: the card is graded once, by the learner.
+	await page.getByRole('button', { name: /^Good\b/ }).click();
+	await expect.poll(async () => (await learner.api.reviews(ws)).length - before).toBe(1);
+	expect((await learner.api.reviews(ws)).at(-1)!.payload).toMatchObject({ mode: 'vocab', grade: 3 });
+	expect(uploads.map((r) => `${r.method()} ${r.url()}`)).toEqual([]);
+});
+
+test('Say it on a selection in the reader, with the voice as the model', async ({ page, learner }) => {
+	await fakeVoice(page, true);
+	await fakeMicrophone(page, true);
+	const bookId = await addBook(learner, 'ja', '水の本', ['私は水を飲みます。']);
+	const uploads = watchUploads(page);
+	await page.goto(`/reader/book/${bookId}/0`);
+	const paragraph = page.getByText('私は水を飲みます。');
+	await expect(paragraph).toBeVisible();
+	await paragraph.evaluate((el) => {
+		const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+		const node = walker.nextNode() as Text;
+		const range = document.createRange();
+		range.setStart(node, 0);
+		range.setEnd(node, node.data.length);
+		const selection = window.getSelection()!;
+		selection.removeAllRanges();
+		selection.addRange(range);
+	});
+	const sheet = page.getByRole('dialog').filter({ has: page.getByRole('button', { name: 'Say it', exact: true }) });
+	await sheet.getByRole('button', { name: 'Say it', exact: true }).click();
+	const panel = sheet.getByRole('group', { name: 'Say it and compare' });
+	await panel.getByRole('button', { name: 'Play the model' }).click();
+	// The selection as the popup looked it up (the full stop is trimmed).
+	await expect.poll(() => spokenTexts(page)).toEqual(['私は水を飲みます']);
+	await takeOne(page, panel);
+	await expectNoSidewaysScroll(page, 'the reader selection with Say it open');
+	expect(uploads.map((r) => `${r.method()} ${r.url()}`)).toEqual([]);
+});
+
+test('Say it under a grammar example, told apart by its sentence', async ({ page, learner }) => {
+	await fakeVoice(page, true);
+	await fakeMicrophone(page, true);
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
+	// The suite installs no grammar pack: a planted lesson with two examples.
+	const pack = { packId: 'e2e-say', name: 'E2E grammar', version: '1', language: 'ja', license: 'CC BY 4.0', attribution: 'qinqin tests', notice: '', levels: [{ id: 'n5', name: 'N5', schemeLevels: [] }] };
+	const example = (id: string, text: string, translation: string) => ({ id, text, reading: '', translation, focus: '', distractors: [], diagram: [] });
+	const lesson = {
+		id: 'wa',
+		level: 'n5',
+		title: 'The topic particle は',
+		summary: 'X は Y です',
+		pattern: ['X は Y です'],
+		body: ['は marks the topic.'],
+		examples: [example('e1', '私は学生です。', 'I am a student.'), example('e2', '水は冷たいです。', 'The water is cold.')]
+	};
+	await page.route(/\/api\/grammar\/e2e-say\/wa$/, (route) => route.fulfill({ json: { pack, lesson, prev: '', next: '' } }));
+	await page.goto('/grammar/e2e-say/wa');
+	const buttons = page.getByRole('button', { name: 'Say it', exact: true });
+	await expect(buttons).toHaveCount(2);
+	await expect(buttons.nth(1)).toHaveAccessibleDescription('水は冷たいです。');
+	await buttons.nth(1).click();
+	const panel = page.getByRole('group', { name: 'Say it and compare' });
+	await panel.getByRole('button', { name: 'Play the model' }).click();
+	await expect.poll(() => spokenTexts(page)).toEqual(['水は冷たいです。']);
+	await takeOne(page, panel);
+	await expectNoSidewaysScroll(page, 'a grammar example with Say it open');
+});
+
+test('How strict in Settings: Normal by default, a guide, kept for this person on this device', async ({ page, learner }) => {
+	await page.goto('/settings?tab=sound');
+	const group = page.getByRole('radiogroup', { name: 'How strict' });
+	await expect(group).toHaveAccessibleDescription('The feedback is only a guide. You grade yourself.');
+	await expect(group.getByRole('radio', { name: 'Normal' })).toBeChecked();
+	await group.getByRole('radio', { name: 'Easy' }).click();
+	const me = await learner.api.get<{ id: number }>('/api/auth/me');
+	expect(await page.evaluate((id) => localStorage.getItem(`qinqin.speaking.strict.${id}`), me.id)).toBe('easy');
+	await page.reload();
+	await expect(page.getByRole('radiogroup', { name: 'How strict' }).getByRole('radio', { name: 'Easy' })).toBeChecked();
+	await expectNoSidewaysScroll(page, 'Settings → Sound and speaking with How strict');
 });

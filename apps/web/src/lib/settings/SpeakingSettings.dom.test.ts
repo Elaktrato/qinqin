@@ -26,6 +26,22 @@ describe('Settings → Sound and speaking: Speaking (#136, SettingsSound)', () =
 		expect(keep().getAttribute('aria-checked')).toBe('false');
 	});
 
+	it('How strict: Normal by default, said to be a guide; a pick holds for this person on this device', async () => {
+		render(SpeakingSettings, { props: { permission: 'granted' }, context: ctx.context });
+		const group = screen.getByRole('radiogroup', { name: 'How strict' });
+		expect(group.getAttribute('aria-describedby')).toBeTruthy();
+		expect(document.getElementById(group.getAttribute('aria-describedby')!)?.textContent).toBe(
+			'The feedback is only a guide. You grade yourself.'
+		);
+		const radios = screen.getAllByRole('radio');
+		expect(radios.map((r) => r.textContent?.trim())).toEqual(['Easy', 'Normal', 'Strict']);
+		expect(screen.getByRole('radio', { name: 'Normal' }).getAttribute('aria-checked')).toBe('true');
+		expect(ctx.session.speakingStrictness.level).toBe('normal');
+		await fireEvent.click(screen.getByRole('radio', { name: 'Strict' }));
+		expect(ctx.session.speakingStrictness.level).toBe('strict');
+		expect(screen.getByRole('radio', { name: 'Strict' }).getAttribute('aria-checked')).toBe('true');
+	});
+
 	it('a microphone not asked for yet says when it will be', () => {
 		render(SpeakingSettings, { props: { permission: 'prompt' }, context: ctx.context });
 		expect(screen.getByText('Asked the first time you record')).toBeTruthy();

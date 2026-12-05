@@ -65,6 +65,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | written form (hint on listening cards) | die Schreibung | the hint label is „Schreibung“ |
 | Dictation (card type and session task, #229) | Diktat / die Diktat-Karte | the same word for the card type and the task (as Hören); compounds „Diktat-Karte“, in prose lists „Hören- und Diktat-Karten“; the learner's input is „eintippen“ („Tipp das Wort ein“), not „schreiben“/„aufschreiben“ (that is the Schreiben card) |
 | Speaking (card type and session task, #136) | Sprechen / die Sprechen-Karte | the same word for the card type and the task; the model pronunciation is „die Vorlage“ (never „Vorbild“: a role model); Say it on a listening answer (shadowing) is „Nachsprechen“; „Aufnahme“ for a recording of the learner |
+| How strict (speaking feedback, #136) Easy / Normal / Strict | Wie streng: Locker / Normal / Streng | „Locker“, not „Leicht“/„Einfach“ (tolerance, not difficulty); the feedback is „ein Anhaltspunkt“ |
 | replay (play the word again, dictation) | erneut abspielen / das Abspielen | never „Wiederholung“ (that is a flashcard review): „Jedes weitere Abspielen zählt als Hinweis.“ |
 | slow playback / normal speed | langsam abspielen / normales Tempo | button „Langsamer“; 0,75× with a decimal comma |
 | Word Salad (card type: unscramble a sentence) | Wortsalat | real German idiom for jumbled words, exactly the game; keep capital W as a name |

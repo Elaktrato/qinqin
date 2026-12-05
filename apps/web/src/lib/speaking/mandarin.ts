@@ -6,6 +6,7 @@
 import { parsePinyin, tonePadLabels, type Tone } from '#lib/exercises/tones.ts';
 import { spokenTones } from '#lib/exercises/toneSandhi.ts';
 import type { Contour } from './contour';
+import type { StrictThresholds } from './strictness';
 
 export interface ExpectedSyllable {
 	/** The syllable as written, with its tone mark. */
@@ -45,6 +46,8 @@ export interface ToneReading {
 	sure: boolean;
 	/** End minus start, in semitones. */
 	change: number;
+	/** How far the deciding measure clears its threshold, in semitones (How strict reads it). */
+	margin: number;
 }
 
 export interface ClassifyOptions {
@@ -57,8 +60,9 @@ const RISE = 2;
 const FALL = 2;
 const DIP_DEPTH = 1;
 const DIP_RISE = 2;
-/** A shape is sure when its deciding measure clears the threshold by this much. */
+/** A shape is sure when its deciding measure clears the threshold by this much (#213's tuned value: How strict's Strict). */
 const MARGIN = 0.5;
+export const TUNED_TONE_MARGIN = MARGIN;
 /** A piece needs this many voiced frames (80 ms) to be judged. */
 const MIN_FRAMES = 8;
 /** A piece in the lowest third of the range is low. */
@@ -108,7 +112,7 @@ export function classifyTone(st: readonly number[], options: ClassifyOptions = {
 	let low: boolean | null = null;
 	const range = options.range;
 	if (range && range[1] - range[0] >= MIN_RANGE) low = (mean(core) - range[0]) / (range[1] - range[0]) <= LOW_SHARE;
-	return { shape, low, change, sure: n >= MIN_FRAMES && margin >= MARGIN };
+	return { shape, low, change, margin, sure: n >= MIN_FRAMES && margin >= MARGIN };
 }
 
 /** The tone a reading sounds like: a low level or low fall is a (half) 3rd tone. */
@@ -234,8 +238,16 @@ function percentile(xs: readonly number[], q: number): number {
 	return s[Math.min(s.length - 1, Math.max(0, Math.round(q * (s.length - 1))))];
 }
 
-/** judgeTones: a verdict for each expected syllable from the learner's contour. */
-export function judgeTones(contour: Contour, expected: readonly ExpectedSyllable[]): ToneFeedback {
+/**
+ * judgeTones: a verdict for each expected syllable from the learner's contour. A right tone needs #213's certainty;
+ * a wrong one is named only when its shape clears the threshold by the level's `toneWrongMargin` (How strict),
+ * otherwise it is not judged and the syllable is unsure. Without thresholds: #213's (Strict).
+ */
+export function judgeTones(
+	contour: Contour,
+	expected: readonly ExpectedSyllable[],
+	thresholds: Pick<StrictThresholds, 'toneWrongMargin'> = { toneWrongMargin: MARGIN }
+): ToneFeedback {
 	const seg = segmentSyllables(contour, expected.length);
 	const blank = (e: ExpectedSyllable): SyllableVerdict => ({
 		text: e.text,
@@ -260,6 +272,8 @@ export function judgeTones(contour: Contour, expected: readonly ExpectedSyllable
 		const line = pts.flatMap((x) => (x.st === null ? [] : [x.st]));
 		const r = classifyTone(line, { range });
 		const heard = heardTone(r);
+		const named = heard === e.spoken || r.margin >= thresholds.toneWrongMargin;
+		const sure = r.sure && named;
 		return {
 			text: e.text,
 			expected: e.spoken,
@@ -267,8 +281,8 @@ export function judgeTones(contour: Contour, expected: readonly ExpectedSyllable
 			heard,
 			shape: r.shape,
 			low: r.low,
-			match: e.spoken === 5 || !r.sure ? null : heard === e.spoken,
-			sure: r.sure,
+			match: e.spoken === 5 || !sure ? null : heard === e.spoken,
+			sure,
 			span: { start: pts[0].time, end: pts[pts.length - 1].time },
 			line
 		};

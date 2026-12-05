@@ -5,6 +5,7 @@
 	import EntryCard from './EntryCard.svelte';
 	import { IconButton } from '#lib/ui/index.ts';
 	import HighlightBar from './HighlightBar.svelte';
+	import SayIt from '#lib/speaking/SayIt.svelte';
 	import type { HighlightActions } from './highlightUi';
 	import { moreLabel } from './entryDisplay';
 	import { placePopup } from './placement';
@@ -101,6 +102,8 @@
 		{#if !sheet || (isRoot && info.mode === 'selection')}
 		<div class="bar">
 			{#if isRoot && info.mode === 'selection'}<span class="selected" lang={info.textLang}>{frame.text}</span>{/if}
+			<!-- Say it (#136): shadow the selected line, beside it; the voice is the model, nothing kept, nothing counted. -->
+			{#if isRoot && info.mode === 'selection' && highlighter}{#key frame.text}<SayIt text={frame.text} language={info.lang} compact />{/key}{/if}
 			{#if !sheet}<span class="close"
 					><IconButton label={t('reader.popup.close')} icon="close" size="s" placement="start" onclick={() => lookup.closeFrame(frame.id)} /></span
 				>{/if}
@@ -203,6 +206,7 @@
 
 	.bar {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--space-2);
 		min-height: 2rem;
