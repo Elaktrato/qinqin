@@ -1,14 +1,15 @@
 <script lang="ts">
-	// The mistake notebook (#227): what the learner got wrong in the current workspace, by group, newest first, and
-	// "Practise my mistakes" (the notebook's drill items in one round, its due cards as a flashcards session, grammar
-	// and course items through their own lesson or test). The rules are the core's (lib/studycore/notebook.ts); the
+	// The mistake notebook (#227; v0.11.0 Notebook board, #360): what the learner got wrong in the current workspace,
+	// as rows under underline tabs by kind (All, then each group that has items), newest first; "Practise my mistakes
+	// · n" (the notebook's drill items in one round) as the one primary, its due cards as a flashcards session, grammar
+	// and course items through their own row; Clear the notebook as text at the bottom. The rules are the core's (lib/studycore/notebook.ts); the
 	// words and links are view.ts; this component only shows and records the marks.
 	import { goto } from '$app/navigation';
 	import { t } from '#lib/i18n/index.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import { useSession } from '#lib/context/context.ts';
-	import { Button, Dialog, Section } from '#lib/ui/index.ts';
+	import { Button, ConfirmSheet, IconButton, PageHead, Row, Skeleton, StateNote, Tabs } from '#lib/ui/index.ts';
 	import { saveConfig } from '#lib/features/flashcards/session/session.ts';
 	import RoundView from '#lib/features/practice/RoundView.svelte';
 	import { answerEvent } from '#lib/features/practice/answer.ts';
@@ -18,7 +19,7 @@
 	import { markEvent } from './marks';
 	import { cardSessionConfig } from './practise';
 	import { LEAVE_AFTER } from '#lib/studycore/notebook.ts';
-	import { NOTEBOOK_HREF, PRACTISE_HREF, linkedItems, notebookCardIds, notebookSections, parseNotebookRoute, practiseRound } from './view';
+	import { NOTEBOOK_HREF, PRACTISE_HREF, notebookSections, notebookTabs, parseNotebookRoute, practiseRound, tabRows, type NotebookTab } from './view';
 
 	let { rest }: { rest: string } = $props();
 
@@ -59,8 +60,13 @@
 
 	const sections = $derived(data === null ? [] : notebookSections(data.items, data.ctx));
 	const round = $derived(data === null ? [] : practiseRound(data.items, data.ctx));
-	const cardCount = $derived(data === null ? 0 : notebookCardIds(data.items).length);
-	const linked = $derived(data === null ? 0 : linkedItems(data.items).length);
+	const tabs = $derived(notebookTabs(sections));
+	let tab = $state<NotebookTab['id']>('all');
+	const rows = $derived(tabRows(sections, tab));
+	// A tab whose last item left (removed, or right enough times) gives way to All.
+	$effect(() => {
+		if (!tabs.some((x) => x.id === tab)) tab = 'all';
+	});
 	const title = $derived(route.view === 'practise' ? t('study.notebook.practise.title') : t('study.notebook.title'));
 
 	async function mark(payload: NotebookPayload, done: string): Promise<void> {
@@ -115,103 +121,83 @@
 
 <div class="page-body notebook">
 	{#if workspace === null}
-		<h1>{t('study.notebook.title')}</h1>
-		<p>{t('study.notebook.chooseWorkspace')}</p>
+		<PageHead title={t('study.notebook.title')} back="/study" />
+		<StateNote kind="no-workspace" text={t('study.notebook.chooseWorkspace')} />
 	{:else if error}
-		<h1>{title}</h1>
-		<p class="error" role="alert">{error}</p>
+		<PageHead {title} back={route.view === 'practise' ? NOTEBOOK_HREF : '/study'} />
+		<StateNote kind="error" text={error} action={{ label: t('common.action.retry'), onclick: () => (generation += 1) }} />
 	{:else if data === null}
-		<h1>{title}</h1>
-		<p role="status">{t('common.loading')}</p>
+		<PageHead {title} back={route.view === 'practise' ? NOTEBOOK_HREF : '/study'} />
+		<Skeleton count={5} />
 	{:else if route.view === 'practise'}
 		{#key generation}
 			<RoundView {title} entries={round} drills={[...data.ctx.drills.values()]} {record} backHref={NOTEBOOK_HREF} onAgain={practiseAgain} />
 		{/key}
 	{:else}
-		<h1>{title}</h1>
-		<p class="muted">{t('study.notebook.intro', { n: LEAVE_AFTER })}</p>
+		<PageHead {title} back="/study" />
+		<p class="intro">{t('study.notebook.intro', { n: LEAVE_AFTER })}</p>
 		<p class="status" role="status">{status}</p>
 		{#if actionError}<p class="error" role="alert">{actionError}</p>{/if}
 		{#if data.items.length === 0}
-			<p>{t('study.notebook.empty')}</p>
+			<StateNote kind="empty" title={t('study.notebook.emptyTitle')} text={t('study.notebook.empty')} />
 		{:else}
-			<Section title={t('study.notebook.practise.title')}>
-				<div class="practise">
-					{#if round.length > 0}
-						<p>{t('study.notebook.practise.drills', { count: round.length })}</p>
-						<Button variant="primary" href={PRACTISE_HREF}>{t('study.notebook.practise.start')}</Button>
-					{/if}
-					{#if data.dueCards.length > 0}
-						<p>{t('study.notebook.practise.cardsDue', { count: data.dueCards.length })}</p>
-						<Button onclick={reviewCards}>{t('study.notebook.practise.reviewCards')}</Button>
-					{/if}
-					{#if cardCount > data.dueCards.length}
-						<p class="muted">{t('study.notebook.practise.cardsLater')}</p>
-					{/if}
-					{#if linked > 0}
-						<p class="muted">{t('study.notebook.practise.linked')}</p>
-					{/if}
-				</div>
-			</Section>
-			{#each sections as section (section.group)}
-				<Section title={section.title}>
-					<ul class="items">
-						{#each section.rows as row (row.key)}
-							<li class="item">
-								<div class="what">
-									<span class="title" lang={row.inStudyLanguage ? workspace.language : undefined}>{row.title}</span>
-									<span class="muted">{row.source}</span>
-								</div>
-								<p class="facts">
-									<span>{row.wrong}</span>
-									<span>{row.mistakes}</span>
-									<span>{row.last}</span>
-									{#if row.progress}<span class="progress">{row.progress}</span>{/if}
-								</p>
-								<div class="actions">
-									{#if row.href}<Button variant="plain" href={row.href}>{row.hrefLabel}</Button>{/if}
-									<Button
-										variant="plain"
-										disabled={busy}
-										aria-label={t('study.notebook.removeLabel', { item: row.title })}
-										onclick={() => remove(row.key, row.title)}>{t('common.action.remove')}</Button
-									>
-								</div>
-							</li>
-						{/each}
-					</ul>
-				</Section>
-			{/each}
-			<div class="clear">
-				<Button tone="danger" disabled={busy} onclick={() => (confirmClear = true)}>{t('study.notebook.clear')}</Button>
+			{#if tabs.length > 2}
+				<Tabs label={t('study.notebook.tabs')} tabs={tabs.map((x) => ({ id: x.id, label: x.label }))} bind:selected={tab} />
+			{/if}
+			<ul class="items">
+				{#each rows as row (row.key)}
+					<li class="item">
+						<div class="row">
+							<Row
+								href={row.href ?? undefined}
+								label={row.wrong}
+								sub={[row.source, row.progress ?? row.last].join(' · ')}
+								value={row.mistakes}
+								tone="bad"
+								chevron={false}
+							>
+								{#snippet lead()}<span class="what" lang={row.inStudyLanguage ? workspace.language : undefined}>{row.title}</span>{/snippet}
+							</Row>
+						</div>
+						<IconButton icon="close" disabled={busy} label={t('study.notebook.removeLabel', { item: row.title })} onclick={() => remove(row.key, row.title)} />
+					</li>
+				{/each}
+			</ul>
+			<div class="actions">
+				{#if round.length > 0}
+					<Button variant="primary" wide href={PRACTISE_HREF}>{t('study.notebook.practise.button', { count: round.length })}</Button>
+				{/if}
+				{#if data.dueCards.length > 0}
+					<Button variant={round.length > 0 ? 'secondary' : 'primary'} wide onclick={reviewCards}
+						>{t('study.notebook.practise.reviewCardsCount', { count: data.dueCards.length })}</Button
+					>
+				{/if}
+				<Button variant="plain" tone="muted" disabled={busy} onclick={() => (confirmClear = true)}>{t('study.notebook.clear')}</Button>
 			</div>
 		{/if}
 	{/if}
 </div>
 
-<Dialog bind:open={confirmClear} title={t('study.notebook.clearTitle')} description={t('study.notebook.clearText')}>
-	{#snippet actions()}
-		<Button onclick={() => (confirmClear = false)}>{t('common.action.cancel')}</Button>
-		<Button variant="primary" tone="danger" onclick={clear}>{t('study.notebook.clearYes')}</Button>
-	{/snippet}
-</Dialog>
+<ConfirmSheet
+	bind:open={confirmClear}
+	title={t('study.notebook.clearTitle')}
+	text={t('study.notebook.clearText')}
+	confirmLabel={t('study.notebook.clearYes')}
+	onconfirm={clear}
+	oncancel={() => (confirmClear = false)}
+/>
 
 <style>
-	.muted {
+	.intro {
+		margin: 0 0 var(--space-2);
 		color: var(--readable-muted);
+		overflow-wrap: anywhere;
 	}
 	.status:empty {
 		display: none;
 	}
-	.practise {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: var(--space-2);
-	}
-	.practise p {
-		margin: 0;
-		overflow-wrap: anywhere;
+	.error {
+		color: var(--readable-bad);
 	}
 	.items {
 		list-style: none;
@@ -219,35 +205,30 @@
 		padding: 0;
 	}
 	.item {
-		padding-block: var(--space-3);
+		display: flex;
+		align-items: center;
+		gap: var(--space-1);
+		border-bottom: 1px solid var(--hair);
+	}
+	.row {
+		flex: 1;
 		min-width: 0;
 	}
-	.item + .item {
-		border-top: 1px solid var(--hair);
+	/* The Row's own hairline is the item's, under the remove button too. */
+	.row :global(.row) {
+		border-bottom: 0;
 	}
 	.what {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: var(--space-1) var(--space-3);
-	}
-	.title {
+		display: inline-block;
+		min-width: 3.5rem;
+		font-family: var(--font-hanzi);
 		font-size: var(--font-size-l);
 		overflow-wrap: anywhere;
 	}
-	.facts {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-3);
-		margin: var(--space-1) 0;
-		overflow-wrap: anywhere;
-	}
 	.actions {
-		display: flex;
-		flex-wrap: wrap;
+		display: grid;
+		justify-items: center;
 		gap: var(--space-2);
-	}
-	.clear {
-		margin-top: var(--space-4);
+		margin-top: var(--space-5);
 	}
 </style>

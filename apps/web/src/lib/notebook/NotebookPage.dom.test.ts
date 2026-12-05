@@ -67,25 +67,26 @@ afterEach(() => {
 const show = (rest = '') => render(NotebookPage, { props: { rest }, context: ctx.context });
 
 describe('the mistake notebook', () => {
-	it('lists the wrong answers by group, newest first, with what went wrong and a link', async () => {
+	it('lists the wrong answers under the kind tabs, newest first, each row opening its item (#360 Notebook board)', async () => {
 		show();
 		expect(screen.getByRole('heading', { level: 1, name: 'Mistake notebook' })).toBeTruthy();
-		const words = await screen.findByRole('region', { name: 'Words' });
-		const items = within(words).getAllByRole('listitem');
+		const list = await screen.findByRole('list');
+		const items = within(list).getAllByRole('listitem');
 		// The drill item (two days ago) before the card (three days ago).
 		expect(items[0].textContent).toContain('sample-2');
 		expect(items[0].textContent).toContain('Answered wrong');
 		expect(items[1].textContent).toContain('学习');
 		expect(items[1].textContent).toContain('Card: Recognise');
 		expect(items[1].textContent).toContain('Answered Again');
-		expect(within(items[1]).getByRole('link', { name: 'Open the word' }).getAttribute('href')).toBe('/entry/1');
-		expect(within(items[0]).getByRole('link', { name: 'Practise' }).getAttribute('href')).toBe('/practice/sample');
+		expect(within(items[1]).getByRole('link', { name: /^学习 Answered Again/ }).getAttribute('href')).toBe('/entry/1');
+		expect(within(items[0]).getByRole('link', { name: /^sample-2/ }).getAttribute('href')).toBe('/practice/sample');
 	});
 
 	it('says so when there is nothing to go over', async () => {
 		useHistory([]);
 		show();
 		expect(await screen.findByText(/No mistakes to go over/)).toBeTruthy();
+		expect(screen.getByRole('heading', { level: 2, name: 'No mistakes' })).toBeTruthy();
 		expect(screen.queryByRole('button', { name: 'Clear the notebook' })).toBeNull();
 	});
 
@@ -102,7 +103,7 @@ describe('the mistake notebook', () => {
 	it('Clear asks first, then writes a clear mark', async () => {
 		show();
 		await fireEvent.click(await screen.findByRole('button', { name: 'Clear the notebook' }));
-		const dialog = await screen.findByRole('dialog', { name: 'Clear the mistake notebook?' });
+		const dialog = await screen.findByRole('dialog', { name: /Clear the mistake notebook\?/ });
 		await fireEvent.click(within(dialog).getByRole('button', { name: 'Clear' }));
 		await waitFor(() => expect(recorded).toHaveLength(1));
 		expect(JSON.stringify(recorded[0].payload)).toBe('{"action":"clear"}');
@@ -110,10 +111,10 @@ describe('the mistake notebook', () => {
 
 	it('offers the round of its drill items and a session of its due cards, limited to them', async () => {
 		show();
-		expect((await screen.findByRole('link', { name: 'Practise my mistakes' })).getAttribute('href')).toBe('/notebook/practise');
-		expect(screen.getByText('1 drill item to practise.')).toBeTruthy();
-		expect(screen.getByText('1 card is due now.')).toBeTruthy();
-		await fireEvent.click(screen.getByRole('button', { name: 'Review the due cards' }));
+		const primary = await screen.findByRole('link', { name: 'Practise my mistakes · 1' });
+		expect(primary.getAttribute('href')).toBe('/notebook/practise');
+		expect(primary.classList.contains('primary')).toBe(true);
+		await fireEvent.click(screen.getByRole('button', { name: 'Review the due cards · 1' }));
 		const saved = JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) ?? 'null');
 		expect(saved).toMatchObject({ mode: 'decks', deckIds: ['general'], cardIds: ['c-vocab-1'], studyAll: true, from: '/notebook' });
 		expect(goto).toHaveBeenCalledWith('/study/session');

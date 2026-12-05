@@ -22,7 +22,7 @@ async function answer(page: Page, tones: string): Promise<void> {
 test('a tone-pair round in the Chinese workspace counts as activity', async ({ page, learner }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
 	await page.goto('/practice');
-	await expect(page.getByRole('heading', { level: 2, name: 'Tone pairs' })).toBeVisible();
+	await expect(page.getByRole('link', { name: /^Tone pairs/ })).toBeVisible();
 	await expect(page.getByText('3 new')).toBeVisible();
 	const grid = page.getByRole('region', { name: 'Your tone pairs' });
 	await expect(grid.locator('[data-pair]')).toHaveCount(20);
@@ -34,7 +34,7 @@ test('a tone-pair round in the Chinese workspace counts as activity', async ({ p
 	await expect(page.getByRole('list', { name: 'Ways to study' }).getByRole('link', { name: 'Practice' })).toBeVisible();
 	await page.goBack();
 
-	await page.getByRole('link', { name: 'Practise', exact: true }).click();
+	await page.click();
 	await expect(page).toHaveURL(/\/practice\/tone-pairs$/);
 	await expect(page.getByText('Question 1 of 3')).toBeVisible();
 	await expect(page.locator('.written')).toHaveText('中国');

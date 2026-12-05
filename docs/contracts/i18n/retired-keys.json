@@ -364,6 +364,18 @@
     "practice.translation.intro",
     "practice.translation.answerHint",
     "practice.translation.prompt",
-    "study.notebook.link"
+    "study.notebook.link",
+    "study.notebook.practise.drills",
+    "study.notebook.practise.cardsDue",
+    "study.notebook.practise.cardsLater",
+    "study.notebook.practise.linked",
+    "study.notebook.practise.start",
+    "study.notebook.practise.reviewCards",
+    "study.notebook.action.drill",
+    "study.notebook.action.exam",
+    "study.notebook.action.grammar",
+    "study.notebook.action.lesson",
+    "study.notebook.action.test",
+    "study.notebook.action.word"
   ]
 }

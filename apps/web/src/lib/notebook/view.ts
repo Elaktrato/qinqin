@@ -58,7 +58,6 @@ export interface NotebookRow {
 	last: string;
 	/** Where to open or practise it; null when nothing applies here (a drill of another language). */
 	href: string | null;
-	hrefLabel: string;
 }
 
 export interface NotebookSection {
@@ -129,8 +128,7 @@ export function rowOf(item: NotebookItem, ctx: NotebookContext): NotebookRow {
 				inStudyLanguage: card?.written !== undefined,
 				source: t('study.notebook.source.card', { kind: t(KIND_LABELS[ref.kind]) }),
 				wrong: t('study.notebook.wrong.again'),
-				href: `/entry/${ref.entryId}`,
-				hrefLabel: t('study.notebook.action.word')
+				href: `/entry/${ref.entryId}`
 			};
 		}
 		case 'drill': {
@@ -142,8 +140,7 @@ export function rowOf(item: NotebookItem, ctx: NotebookContext): NotebookRow {
 				inStudyLanguage: true,
 				source: def?.title ?? ref.drill,
 				wrong: t('study.notebook.wrong.drill'),
-				href: def === undefined ? null : practiceHref({ view: 'drill', drill: ref.drill }),
-				hrefLabel: t('study.notebook.action.drill')
+				href: def === undefined ? null : practiceHref({ view: 'drill', drill: ref.drill })
 			};
 		}
 		case 'grammar': {
@@ -154,8 +151,7 @@ export function rowOf(item: NotebookItem, ctx: NotebookContext): NotebookRow {
 				inStudyLanguage: false,
 				source: t('study.notebook.source.grammar'),
 				wrong: scoreText(item.wrong.score, item.wrong.total),
-				href: parts === null ? null : grammarHref({ view: 'lesson', pack: parts.packId, lesson: parts.lessonId }),
-				hrefLabel: t('study.notebook.action.grammar')
+				href: parts === null ? null : grammarHref({ view: 'lesson', pack: parts.packId, lesson: parts.lessonId })
 			};
 		}
 		case 'course': {
@@ -171,8 +167,7 @@ export function rowOf(item: NotebookItem, ctx: NotebookContext): NotebookRow {
 					...inCourse,
 					source,
 					wrong: scoreText(item.wrong.score, item.wrong.total),
-					href: courseHref({ view: 'lesson', course: ref.course, unit: ref.unit, lesson: ref.lesson }),
-					hrefLabel: t('study.notebook.action.lesson')
+					href: courseHref({ view: 'lesson', course: ref.course, unit: ref.unit, lesson: ref.lesson })
 				};
 			}
 			if (ref.check === 'unit') {
@@ -182,8 +177,7 @@ export function rowOf(item: NotebookItem, ctx: NotebookContext): NotebookRow {
 					...inCourse,
 					source,
 					wrong: t('study.notebook.wrong.notPassed', { score: item.wrong.score ?? 0, total: item.wrong.total ?? 0 }),
-					href: courseHref({ view: 'test', course: ref.course, unit: ref.unit }),
-					hrefLabel: t('study.notebook.action.test')
+					href: courseHref({ view: 'test', course: ref.course, unit: ref.unit })
 				};
 			}
 			return {
@@ -192,8 +186,7 @@ export function rowOf(item: NotebookItem, ctx: NotebookContext): NotebookRow {
 				...inCourse,
 				source,
 				wrong: t('study.notebook.wrong.notPassed', { score: item.wrong.score ?? 0, total: item.wrong.total ?? 0 }),
-				href: courseHref({ view: 'exam', course: ref.course, section: ref.section }),
-				hrefLabel: t('study.notebook.action.exam')
+				href: courseHref({ view: 'exam', course: ref.course, section: ref.section })
 			};
 		}
 	}
@@ -206,6 +199,27 @@ export function notebookSections(items: readonly NotebookItem[], ctx: NotebookCo
 		title: t(GROUP_TITLES[group]),
 		rows: items.filter((item) => item.group === group).map((item) => rowOf(item, ctx))
 	})).filter((section) => section.rows.length > 0);
+}
+
+/** A tab of the notebook (#360 Notebook board): All, or one group that has items. */
+export interface NotebookTab {
+	id: 'all' | NotebookGroup;
+	label: string;
+	count: number;
+}
+
+/** notebookTabs: All with its count, then each group of `sections` (they have items) in the notebook's order. */
+export function notebookTabs(sections: readonly NotebookSection[]): NotebookTab[] {
+	const all = sections.reduce((n, s) => n + s.rows.length, 0);
+	return [
+		{ id: 'all', label: t('study.notebook.tab.all', { count: all }), count: all },
+		...sections.map((s) => ({ id: s.group, label: s.title, count: s.rows.length }))
+	];
+}
+
+/** tabRows: the rows a tab shows, in the notebook's order; a group without items shows none. */
+export function tabRows(sections: readonly NotebookSection[], tab: NotebookTab['id']): NotebookRow[] {
+	return sections.filter((s) => tab === 'all' || s.group === tab).flatMap((s) => s.rows);
 }
 
 /**
