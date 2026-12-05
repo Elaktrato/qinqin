@@ -1315,3 +1315,6 @@ no tools) with the screens described. **Agent reviews only; no person has review
   yourself as a person).
 - R2 taken: `noModelPractice` „Lies es einfach laut vor.“ (the learner reads silently; works for a word and a sentence).
 - Locker · Normal · Streng and „Wie streng“: OK from both.
+- Second round (the same day): three advice lines for Say it outside a card, which has no grade
+  (`study.speaking.advice.practiceBefore`, `practiceCompare`, `practiceSelf`: the card's lines without "grade
+  yourself"), read by two more reviewer runs (R1, R2): all three OK from both, as drafted.

@@ -1305,3 +1305,6 @@ tools) with the screens described. **Agent reviews only; no person has reviewed 
   decides when a mistake is pointed out); `noModelPractice` 「自分で読んで、声に出してみてください。」 (読んだとおりに
   reads as "as you just read it"; gentler and fits a sentence).
 - 甘め・標準・厳しめ and `privacy.practice` OK from both.
+- Second round (the same day): three advice lines for Say it outside a card, which has no grade
+  (`study.speaking.advice.practiceBefore`, `practiceCompare`, `practiceSelf`: the card's lines without "grade
+  yourself"), read by two more reviewer runs (R1, R2): all three OK from both, as drafted.

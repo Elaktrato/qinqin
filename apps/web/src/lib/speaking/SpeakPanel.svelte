@@ -106,7 +106,7 @@
 			case 'tone':
 				return t('study.speaking.advice.tone', { syllable: a.syllable, heard: a.heard, expected: a.expected });
 			case 'before':
-				return t('study.speaking.advice.before');
+				return practice ? t('study.speaking.advice.practiceBefore') : t('study.speaking.advice.before');
 			case 'unsure':
 				return t('study.speaking.advice.unsure');
 			case 'tonesRight':
@@ -116,9 +116,9 @@
 			case 'accentRight':
 				return t('study.speaking.advice.accentRight');
 			case 'compare':
-				return t('study.speaking.advice.compare');
+				return practice ? t('study.speaking.advice.practiceCompare') : t('study.speaking.advice.compare');
 			case 'self':
-				return t('study.speaking.advice.self');
+				return practice ? t('study.speaking.advice.practiceSelf') : t('study.speaking.advice.self');
 		}
 	}
 

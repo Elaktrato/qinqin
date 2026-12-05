@@ -134,6 +134,8 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 	it('as free practice says the take is gone when it closes', () => {
 		setup({ samples: word(level(0.3)), sampleRate: RATE }, { practice: true, model: 'none' });
 		expect(screen.getByText('Your recording stays on this device and is gone when you close this.')).not.toBeNull();
+		// No grade outside a card: the advice does not ask for one.
+		expect(screen.getByTestId('speak-advice').textContent).toBe('Listen, then say it.');
 		expect(screen.getByTestId('speak-no-model').textContent).toBe('There’s no model to listen to on this device. Say it as you read it.');
 	});
 });
