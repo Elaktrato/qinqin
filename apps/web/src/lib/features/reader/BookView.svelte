@@ -1831,11 +1831,14 @@
 		white-space: nowrap;
 	}
 
+	/* Wraps: on a narrow phone at a large interface size, Read aloud and the rail button (in this row since #356)
+	   go to a line of their own rather than past the screen's edge. */
 	.top-row {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		gap: var(--space-3);
+		gap: var(--space-2) var(--space-3);
 		margin-bottom: var(--space-3);
 		font-size: var(--font-size-s);
 	}
@@ -1846,6 +1849,9 @@
 
 	.top-actions {
 		display: inline-flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		min-width: 0;
 		align-items: center;
 		gap: var(--space-2);
 		margin-inline-start: auto;

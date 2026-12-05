@@ -104,7 +104,8 @@
 	.pill {
 		display: grid;
 		place-items: center;
-		width: 3.5rem;
+		/* 56px, narrower when the item is (five items at a large interface size on a 360px phone). */
+		width: min(3.5rem, 100%);
 		height: 1.875rem;
 		border-radius: 0.9375rem;
 		transition: background-color var(--motion-fast) var(--ease-standard);

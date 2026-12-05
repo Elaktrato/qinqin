@@ -72,7 +72,8 @@ test('a chip is saved for the workspace: kept after a reload and in another brow
 		await second.goto('/study');
 		const there = second.getByRole('dialog', { name: 'Study' });
 		await expect(there).toBeVisible();
-		await expect(second).toHaveURL(/\/$/);
+		// The modal opens over the Study place (#356), where it used to open over Home.
+		await expect(second).toHaveURL(/\/study$/);
 		await expect(there.getByRole('checkbox', { name: 'Word Salad' })).toBeChecked();
 		await expect(there.getByRole('checkbox', { name: 'Vocab' })).toBeChecked();
 	} finally {
@@ -83,7 +84,8 @@ test('a chip is saved for the workspace: kept after a reload and in another brow
 test('Advanced settings: a change there shows in the modal when the learner comes back', async ({ page, learner }) => {
 	await addCards(learner, 'ja', WORDS.map((written) => ({ kind: 'vocab' as const, written })));
 	await page.goto('/flashcards');
-	await page.getByRole('link', { name: 'Study', exact: true }).click();
+	// The page's Study button, not the Study place in the top bar (#356).
+	await page.getByRole('main').getByRole('link', { name: 'Study', exact: true }).click();
 	const modal = page.getByRole('dialog', { name: 'Study' });
 	await expect(modal).toContainText('This session: 4 cards');
 	await modal.getByRole('link', { name: /Advanced settings/ }).click();

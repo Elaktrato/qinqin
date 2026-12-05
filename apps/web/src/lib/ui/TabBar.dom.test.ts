@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
 import TabBar from './TabBar.svelte';
+import tabBarSource from './TabBar.svelte?raw';
 import IconButton from './IconButton.svelte';
 
 const places = [
@@ -38,6 +39,10 @@ describe('TabBar', () => {
 		await fireEvent.click(more);
 		expect(onclick).toHaveBeenCalledOnce();
 		expect(screen.getAllByRole('listitem')).toHaveLength(4);
+	});
+
+	it('the soft pill never outgrows its item (five items at 150 % interface size on a 360 px phone, #234)', () => {
+		expect(tabBarSource.slice(tabBarSource.indexOf('<style>'))).toMatch(/\.pill \{[^}]*width: min\(3\.5rem, 100%\)/);
 	});
 });
 
