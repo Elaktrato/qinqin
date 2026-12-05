@@ -75,6 +75,10 @@
 	import { rippleDelays, seeded } from '../water';
 	import CharTile from '../CharTile.svelte';
 	import MemoryLine from '../MemoryLine.svelte';
+	import MonthDots from '../MonthDots.svelte';
+	import ShareBar from '../ShareBar.svelte';
+	import TrendLine from '../TrendLine.svelte';
+	import DayStack from '../DayStack.svelte';
 	import MeterRow from '../MeterRow.svelte';
 	import PartsTree from '../PartsTree.svelte';
 	import WordRow from '../WordRow.svelte';
@@ -516,6 +520,23 @@
 			<MeterRow label="Reading" value={95} stage="mastered" valueText="95%" />
 			<MeterRow label="Tone" value={52} stage="young" valueText="52%" />
 			<MeterRow label="故意" lang="zh-Hans" value={41} stage="learning" valueText="41% · Learning" href="#entry" />
+		</div>
+	</section>
+
+	<section data-gallery="TrendLine ShareBar MonthDots DayStack">
+		<SectionHeading text="Progress: reviews, time, the month and the forecast" />
+		<div class="phone">
+			<TrendLine label="Reviews a day over 30 days, from 0 to 81, 46 on average" average={46}
+				points={[38, 52, 0, 41, 66, 58, 30, 45, 61, 49, 0, 55, 72, 44, 39, 50, 63, 81, 47, 35, 0, 58, 66, 52, 44, 40, 61, 57, 49, 34].map((value, i) => ({ value, tip: `${30 - i} days ago: ${value} reviews` }))} />
+			<ShareBar label="Time this week by area"
+				parts={[{ label: 'Flashcards', value: 118, text: '1 h 58 min' }, { label: 'Reading', value: 64, text: '1 h 4 min' }, { label: 'Grammar', value: 28, text: '28 min' }, { label: 'Journal', value: 22, text: '22 min' }]} />
+			<MonthDots label="November: goal met on 22 of 27 days" weekdays={['M', 'T', 'W', 'T', 'F', 'S', 'S']}
+				cells={[-2, -2, -2, -2, -2, 1, 0.8, 0, 0.6, 1, 1, 0.3, 0, 0.9, 1, 0.5, 1, 0.7, 0, 1, 1, 0.4, 0.9, 1, 0, 0.6, 1, 1, 0.8, -1, 1, 0.66, -3, -3, -3].map((v, i) => ({
+					day: v <= -2 && i < 5 ? null : `2026-11-${String(i - 4).padStart(2, '0')}`, future: v === -3, today: i === 31, vacation: v === -1, share: Math.max(0, v), tip: `${Math.round(Math.max(0, v) * 100)}% of the goal`
+				}))} />
+			<DayStack label="Reviews due a day for the next 14 days; busiest 71; the exam is on day 12" offLabel="off" keyLabel="Key"
+				names={{ mature: 'Mature', young: 'Young', learning: 'Learning', fresh: 'New' }} marker={{ key: 'd11', label: 'Exam' }}
+				days={Array.from({ length: 14 }, (_, i) => ({ key: `d${i}`, label: i === 0 ? 'Today' : ['T', 'F', 'S', 'S', 'M', 'T', 'W'][i % 7], tip: `day ${i}`, today: i === 0, vacation: i === 9 || i === 10, mature: 30 - i, young: 22 - i, learning: i % 3, fresh: 10 }))} />
 		</div>
 	</section>
 

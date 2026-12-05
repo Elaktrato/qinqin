@@ -273,6 +273,10 @@ frame's (#356).
 | `MasteryRing` | `value`, `stage?`, `size?` (`l`/`s`), `href?`, `onclick?`, `label?` | the score as a ring in its stage colour; named with the percent and the stage |
 | `StageBar` | `counts`, `total?`, `height?`, `label?` | the stacked stage bar; named with the counts in words |
 | `Donut` | `segments` (`{label, value, tone}`: a stage or `chart-1…4`), `total?`, `value?`, `caption?`, `label`, `href?` | the donut; the caller names it in words |
+| `TrendLine` | `points` (`{value, tip}`, oldest first), `label`, `average?` | one series of daily counts: accent line over `--selected-wash`, `--hair` grid with its top and middle values (1, 2 or 5 × 10ⁿ), dashed average, the last day marked; one image named in words (#363) |
+| `ShareBar` | `parts` (`{label, value, text}`, up to four), `label` | a 12px bar of up to four series in `--chart-1…4` by order, with its legend (swatch, name, value); the legend is the text (#363) |
+| `MonthDots` | `cells` (`{day, future, today, vacation, share, tip}`, whole weeks, Monday first), `weekdays`, `label` | the month as accent dots sized and deepened by their share, `--hair` for nothing, an outline for vacation, a ring on today; one image named in words (#363) |
+| `DayStack` | `days` (`{key, label, tip, today, vacation, mature, young, learning, fresh}`), `label`, `offLabel`, `names`, `keyLabel`, `marker?` | its key (each colour named), then stacked day bars in the stage colours, new as an accent outline; the busiest day's number, vacation "off" and faded, one dashed `--warn` marker with its label; one image (#363) |
 | `GradeRow` | `items` (`{id, tone, label, detail?, name?, note?}`), `suggested?`, `chosen?`, `busy?`, `onpick`, `label` | four grades: a dot in the grade colour, the name and the interval; the suggestion underlined |
 | `Face` | `name`, `size?` (`xs`…`xxl`), `picture?`, `alt?`, `tint?` | a ready picture or the initial on one of four tints (`frame/Avatar` loads a profile picture into it) |
 | `FaceStack` | `people`, `label`, `max?` | overlapping faces and "+n"; one named image |
