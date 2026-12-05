@@ -27,7 +27,7 @@ test.describe.configure({ timeout: 120_000 });
 /** The learner's Settings screens (lib/settings/tabs.ts SETTINGS_SCREENS; Admin is the administrator's; the dictionary page needs an id). */
 const LEARNER_TABS = ['account', 'privacy', 'study', 'studymore', 'display', 'aids', 'sound', 'features', 'ai', 'appearance', 'layout', 'notifications', 'keyboard', 'workspaces', 'data', 'dictionary-add', 'about'];
 /** The admin area's pages (ADMIN_SECTIONS in lib/admin/sections.ts, #367; '' is the home; user needs an id). */
-const ADMIN_SECTIONS = ['', 'dashboard', 'audit', 'users', 'user-new', 'overview', 'roles', 'groups', 'signups', 'security', 'signin', 'email', 'backup', 'updates', 'health', 'defaults', 'storage', 'reports', 'announcements', 'inactivity'];
+const ADMIN_SECTIONS = ['', 'dashboard', 'audit', 'users', 'user-new', 'overview', 'roles', 'groups', 'signups', 'security', 'signin', 'email', 'backup', 'updates', 'health', 'defaults', 'storage', 'reports', 'announcements', 'inactivity', 'languages', 'ai'];
 
 /** A run of 120 characters with no break opportunity. */
 const LONG = 'x'.repeat(120);
@@ -542,7 +542,7 @@ test.describe('signed out', () => {
 	});
 });
 
-test('Settings → Data with a long pack, and every Admin section, fit a 360 px phone', async ({ page, admin }) => {
+test('Server admin → Packs with a long pack, and every Admin section, fit a 360 px phone', async ({ page, admin }) => {
 	// The administrator's session instead of the learner's, before the first page loads.
 	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	// One more pack in the server's real answers, 120 characters without a space in its id,
@@ -576,20 +576,20 @@ test('Settings → Data with a long pack, and every Admin section, fit a 360 px 
 		await route.fulfill({ response, json: catalogue });
 	});
 
-	await test.step('/settings?tab=data', async () => {
-		await open(page, '/settings?tab=data');
-		await expect(page.getByText(packId, { exact: true })).toBeVisible();
+	await test.step('/settings?tab=admin&section=packs', async () => {
+		await open(page, '/settings?tab=admin&section=packs');
+		await expect(page.getByText(packId)).toBeVisible();
 		await expect(page.getByText(`lexicon.zh-${'x'.repeat(109)}`)).toBeVisible();
-		await expectNoSidewaysScroll(page, 'Settings → Data');
+		await expectNoSidewaysScroll(page, 'Server admin → Packs');
 	});
 	for (const section of ADMIN_SECTIONS) await check(page, section ? `/settings?tab=admin&section=${section}` : '/settings?tab=admin');
 	await check(page, `/settings?tab=admin&section=user&id=${(await admin.get<{ id: number }>('/api/auth/me')).id}`);
 	// #316: the bulk dialog (counts, options, re-authentication) at phone width; nothing is applied.
 	await test.step('the sign-everyone-out dialog', async () => {
 		await open(page, '/settings?tab=admin&section=security');
-		await page.getByRole('button', { name: msg('admin.bulk.everyone.open') }).click();
+		await page.getByRole('button', { name: new RegExp(`^${msg('admin.bulk.everyone.open')}`) }).click();
 		const dialog = page.getByRole('dialog', { name: msg('admin.bulk.dialog.titleAll') });
-		await expect(dialog.getByLabel(msg('admin.bulk.option.requireChange'))).toBeVisible();
+		await expect(dialog.getByRole('switch', { name: new RegExp(`^${msg('admin.bulk.option.requireChange')}`) })).toBeVisible();
 		await expectNoSidewaysScroll(page, 'the sign-everyone-out dialog');
 		await dialog.getByRole('button', { name: msg('common.action.cancel') }).click();
 	});

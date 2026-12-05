@@ -121,6 +121,6 @@ test('the server administrator manages a group in Settings → Admin → Groups'
 	await dialog.getByLabel(msg('admin.groups.delete.typeToConfirm', { name })).fill(name);
 	await dialog.getByLabel(msg('common.confirm.password')).fill(ADMIN.password);
 	await dialog.getByRole('button', { name: msg('admin.groups.delete.submit') }).click();
-	await expect(page.getByRole('heading', { name: msg('admin.groups.title') })).toBeVisible();
+	await expect(page.getByRole('heading', { name: msg('admin.groups.title'), level: 2 })).toBeVisible();
 	await expect(page.getByText(name)).toHaveCount(0);
 });

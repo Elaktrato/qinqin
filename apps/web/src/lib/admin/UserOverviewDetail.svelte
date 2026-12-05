@@ -7,7 +7,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDate, formatDateTime } from '#lib/i18n/format.ts';
 	import { adminUserHref } from './sections';
-	import { Button, Sheet } from '#lib/ui/index.ts';
+	import { Sheet } from '#lib/ui/index.ts';
 	import { formatSize } from './storageView';
 	import { chartBars, reviewsLine, sinceLabel, twoStepLabel } from './overviewView';
 
@@ -92,7 +92,6 @@
 	{:else if !error}
 		<p role="status">{t('common.loading')}</p>
 	{/if}
-	<Button variant="plain" tone="muted" wide onclick={onclose}>{t('common.action.close')}</Button>
 </Sheet>
 
 <style>
