@@ -1,5 +1,34 @@
 # Review record: German interface catalogue (de, #144)
 
+## Read and Journal (2026-12-05, #362)
+
+The 37 new or changed keys of the Read place (`reader.places.*`, `reader.library.{continue,bookSub,moreNamed,deleteText,emptyHintAdd}`),
+the Import page (`reader.import.{own,libraries}`), the word popup (`reader.study.{actions,deckShort,sentenceShort,inStudyNamed}`,
+`reader.entry.{entryShort,openNamed,mastery,tags,inDecks}`), the reader's top row (`reader.rail.marks`,
+`reader.book.progress*`) and the journal list and entry (`journal.list.{idea,write,talk,photo,entries,chars,count}`,
+`journal.status.*`, `journal.editor.{back,deleteWhy}`), read by two native-German teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with each place described (four tiles in a 360 px grid) and the glossary.
+**Agent reviews only; no person has reviewed these strings.** Applied, agreed by both unless named:
+
+- Glossary: `reader.entry.tags` „Kennzeichen“ (the glossary's term for an entry's labels, not „Merkmale“).
+- `reader.entry.mastery` „{term}: Lernstand {percent} Prozent, {stage}. Eintrag öffnen“ (R2): „zu 100 Prozent
+  beherrscht, Beherrscht“ repeated the stage name.
+- `reader.library.moreNamed` „Weitere Aktionen für {title}“ (R1; R2 „Optionen für“): „Mehr zu“ reads as more
+  information.
+- `reader.library.deleteText` with „samt“ (R2's wording, with the glossary's spaced dash).
+- `reader.places.graded` „Stufen­lektüre“ with a soft hyphen (both: 13 letters do not fit a tile on one line);
+  `reader.places.addText` „Neuer Text“ (R1: shorter, a noun like the other tiles); `reader.places.label`
+  „Lesebereiche“ (R1; R2 „Bereiche zum Lesen“): „Orte“ sounds like physical places.
+- `reader.import.own` „Eigener Text“; `journal.list.photo` „Aus einem Seitenfoto“ (R2; R1 „Von einer fotografierten
+  Seite“); `journal.list.talk` „Darüber sprechen“ (R2: „üben“ clashed with the Üben area).
+- Source changes both asked for, made in English too: `reader.book.progressLabel` „Reading progress“ /
+  „Lesefortschritt“ (a screen reader said „Kapitel, Kapitel 3 von 12“); `reader.library.moreNamed` „More actions
+  for {title}“; `reader.library.deleteText` „is removed from … along with …“; the Library tile is „Libraries“ /
+  „Bibliotheken“ (it is the free libraries, not the workspace's own library).
+- Not applied, left for the owner: „Talk it through“ has no referent for „it“ in English (both); `journal.list.idea`
+  is singular over an ideas button (R2); `{n}` and `{chapter}` name the same value in two keys (R2).
+- The rest OK from both.
+
 ## Home and the Study hub (2026-12-05, #358)
 
 The 62 new keys of Home's head (`app.home.streak.*`, `app.home.day.*`, `app.home.strip.label`, `app.home.level.*`,

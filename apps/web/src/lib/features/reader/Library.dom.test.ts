@@ -65,7 +65,7 @@ describe('the Read place (#362)', () => {
 		render(Library, { context: ctx.context });
 		const places = await screen.findByRole('navigation', { name: 'Places to read' });
 		const href = (name: string) => within(places).getByRole('link', { name }).getAttribute('href');
-		expect(href('Library')).toBe('/reader/sources');
+		expect(href('Libraries')).toBe('/reader/sources');
 		expect(href('Graded')).toBe('/reader/sources?source=graded');
 		expect(href('Journal')).toBe('/journal');
 		expect(href('Add text')).toBe('/reader/import');
@@ -95,7 +95,7 @@ describe('the Read place (#362)', () => {
 	it("a book's menu deletes it after the confirm sheet", async () => {
 		vi.mocked(deleteBook).mockResolvedValue(undefined as never);
 		render(Library, { context: ctx.context });
-		await fireEvent.click(await screen.findByRole('button', { name: 'More for Book 1' }));
+		await fireEvent.click(await screen.findByRole('button', { name: 'More actions for Book 1' }));
 		await fireEvent.click(await screen.findByRole('menuitem', { name: 'Delete' }));
 		const sheet = await screen.findByRole('dialog', { name: 'Delete this book?' });
 		expect(deleteBook).not.toHaveBeenCalled();
