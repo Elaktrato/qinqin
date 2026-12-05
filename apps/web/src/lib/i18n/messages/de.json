@@ -5353,6 +5353,7 @@
 	"scripts.keyboard.katakana": "Nutze eine japanische Eingabemethode im Katakana-Modus und tippe den Laut in Romaji.",
 	"scripts.letter.apart": "So unterscheidest du es",
 	"scripts.letter.keyboard": "Auf der Tastatur",
+	"scripts.letter.romajiHidden": "Romaji sind in der Tabelle ausgeblendet; dieses Zeichen zeigt seinen Laut, weil du es geöffnet hast.",
 	"scripts.letter.write": "Schreiben",
 	"scripts.loadFailed": "Dein Fortschritt ließ sich nicht laden.",
 	"scripts.mode.read": "Lesen",

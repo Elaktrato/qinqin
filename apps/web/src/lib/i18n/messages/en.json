@@ -5353,6 +5353,7 @@
 	"scripts.keyboard.katakana": "Use a Japanese input method set to katakana and type the sound in romaji.",
 	"scripts.letter.apart": "Tell it apart",
 	"scripts.letter.keyboard": "On the keyboard",
+	"scripts.letter.romajiHidden": "Romaji are hidden in the chart; this letter shows its sound because you opened it.",
 	"scripts.letter.write": "Write it",
 	"scripts.loadFailed": "Your progress could not be loaded.",
 	"scripts.mode.read": "Read",

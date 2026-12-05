@@ -8,7 +8,9 @@
 	import PlayButton from '#lib/components/PlayButton.svelte';
 	import { stageLabel, type Stage } from '#lib/stages/stages.ts';
 	import { Button, Row, SectionHeading, Sheet } from '#lib/ui/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { systemLabel } from './labels';
+	import { hidesRomaji } from './romaji';
 	import type { ScriptItem, ScriptSystem } from './types';
 
 	let {
@@ -26,13 +28,16 @@
 		writeHref?: string | null;
 		deviceVoice: boolean;
 	} = $props();
+
+	const roman = useRomanisation();
+	const hidden = $derived(hidesRomaji(system.id, roman.shows));
 </script>
 
 <Sheet bind:open label={item.glyph}>
 	<div class="letter">
 		<span class="big" lang={system.language}>{item.lower === undefined ? item.glyph : `${item.glyph} ${item.lower}`}</span>
 		<div class="about">
-			<span class="sound">{item.roman}</span>
+			<span class="sound" title={hidden ? t('scripts.letter.romajiHidden') : undefined}>{item.roman}</span>
 			<span class="meta">{systemLabel(system.id)} · {stageLabel(stage)}</span>
 			<PlayButton clips={[]} speakText={item.sound} lang={system.language} {deviceVoice} label={item.glyph} />
 		</div>

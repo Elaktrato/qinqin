@@ -5353,6 +5353,7 @@
 	"scripts.keyboard.katakana": "日本語入力をカタカナに設定し、音をローマ字で入力してください。",
 	"scripts.letter.apart": "見分け方",
 	"scripts.letter.keyboard": "キーボードでは",
+	"scripts.letter.romajiHidden": "表ではローマ字を隠しています。開いた文字だけ読みを表示します。",
 	"scripts.letter.write": "書いてみる",
 	"scripts.loadFailed": "進み具合を読み込めませんでした。",
 	"scripts.mode.read": "読む",
