@@ -51,6 +51,7 @@ export const PAGES: PageEntry[] = [
 	{ route: '/search/parts', files: ['routes/search/parts/+page.svelte'], owner: '#106', views: ['radical and parts'] },
 	{ route: '/search/draw', files: ['routes/search/draw/+page.svelte'], owner: '#104', views: ['handwriting pad and matches'] },
 	{ route: '/entry/[id]', files: ['routes/entry/[id]/+page.svelte'], owner: '#104', views: ['entry'] },
+	{ route: '/entry/[id]/stats', files: ['routes/entry/[id]/stats/+page.svelte'], owner: '#104', views: ['stats', 'not studied', 'not found'] },
 	{ route: '/stats', files: ['routes/stats/+page.svelte', 'routes/stats/+layout.svelte'], owner: '#105', views: ['overview'] },
 	{ route: '/stats/characters', files: ['routes/stats/characters/+page.svelte'], owner: '#105', views: ['characters'] },
 	{ route: '/stats/week', files: ['routes/stats/week/+page.svelte'], owner: '#105', views: ['week'] },

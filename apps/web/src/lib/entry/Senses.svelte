@@ -7,6 +7,7 @@
 	import { licenseUrl } from '$lib/sources/licenses';
 	import { useSession } from '$lib/context/context';
 	import { Tag } from '$lib/ui';
+	import { dictionaryOrder, orderByDictionary } from './dictionaryOrder';
 	import { entrySenses, markLabel, pageGroups, scopeLabelKey } from './entrySenses';
 	import { parseSenseRich, richGlossesFor } from './richGloss';
 	import { tagTitle } from './richView';
@@ -38,7 +39,8 @@
 	const page = $derived(
 		pageGroups(entrySenses({ senses, senseGroups }), hiddenDictionaries(session.workspaces.current), revealed)
 	);
-	const groups = $derived(page.groups);
+	// The person's dictionary order (#397 sets it; #361 reads it): their dictionaries first, the rest after.
+	const groups = $derived(orderByDictionary(page.groups, dictionaryOrder(session.workspaces.current)));
 
 	interface AttributionPart {
 		text: string;

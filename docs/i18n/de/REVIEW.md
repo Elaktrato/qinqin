@@ -1077,3 +1077,23 @@ by both:
 - `study.place.tools`: „Lernmöglichkeiten“ — „Bereich“ already names the places.
 - `pwa.offline.unreachableSince`: both against the inverted word order; R2's „Gespeicherte Daten werden angezeigt
   (Stand: {time} Uhr).“, which cannot be read as „from 14:02 on“.
+
+## The Dictionary, entries, characters and their stats (2026-12-05, #361, #399)
+
+Fifty-four new keys (the Dictionary's tabs, tone choice, character strip, sections, built-with and "more ways" links
+`search.*`; the entry's tags, "Kenne ich", parts tree and words `entry.known.*`, `entry.parts.*`, `entry.tags.label`,
+`entry.wordsWith.*`; the character stats page `entry.stats.*`; sharing to all one's groups `notes.shared.allGroups`,
+`notes.shared.sharedGroups`, `notes.shared.form.whoAllGroups`), read by two native-German teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with the screens described. **Agent reviews only; no person has reviewed these
+strings.** Applied:
+
+- Both: `entry.known.failed` „„Kenne ich“ konnte nicht gespeichert werden. Versuch es noch einmal.“ (passive, names
+  the button); `entry.stats.memoryLabel` „nach # Wiederholungen“ (R1; R2 „in“) — „über #“ reads as „more than #“;
+  `search.builtWithAll` „Alle {count} in der Bestandteilsuche“ (shorter on a phone); `search.moreWays` „Weitere
+  Suchmöglichkeiten“; `entry.stats.firstSeen` „Erste Wiederholung“ (R1; R2 „Erstmals gelernt“), which pairs with
+  „Nächste Wiederholung“.
+- R1 only, taken: `entry.stats.emptyTitle` „Du hast {char} noch nicht geübt“ („gelernt“ sounds like mastered).
+- R2 only, taken: `search.tabs.label` „Ergebnisse anzeigen“ (a bare „Anzeigen“ can be heard as the noun „ads“).
+- Not applied: R1's „Lernstand“ for „Gedächtnis“ (optional). Both checked „Deck“ and „sie“ (Eselsbrücke) against the
+  other strings: consistent.
+- The rest OK from both.

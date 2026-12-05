@@ -23,6 +23,13 @@
 	} from '$lib/radicals/selection';
 	import { partsHref, selectionFromParams } from '$lib/radicals/url';
 	import { Button, Field, Section } from '$lib/ui';
+	import StageMark from '$lib/ui/StageMark.svelte';
+	import type { Stage } from '$lib/stages/stages';
+	import { studyLang } from '$lib/i18n/lang';
+	import { loadStudyHistory } from '$lib/studycore/data';
+	import { activeWeights } from '$lib/studycore/readModel';
+	import { contextForData } from '$lib/studycore/currentContext';
+	import { masteryForChars } from '$lib/studycore/mastery';
 	import { useApp } from '$lib/context/context';
 	import { useSession } from '$lib/context/context';
 	const session = useSession();
@@ -68,6 +75,28 @@
 	const index = $derived(buildIndex(chars ?? [], comps.chars));
 	const result = $derived(lookup(index, sel, { cap: showAllResults ? Infinity : RESULT_CAP }));
 	const table = $derived(radicalTable(lang ?? ''));
+
+	// Each result is a stage mark (#361): your stage of the character, from the shared mastery (the map's).
+	let stages = $state.raw<Map<string, Stage>>(new Map());
+	$effect(() => {
+		const glyphs = result.groups.flatMap((g) => g.cells.map((c) => c.c));
+		const ws = session.workspaces.current?.id;
+		stages = new Map();
+		if (glyphs.length === 0 || ws === undefined || !app.auth.token) return;
+		let live = true;
+		void loadStudyHistory(session.study, ws).then(
+			(history) => {
+				if (!live) return;
+				const clock = contextForData(session.zone, history, ws).clock;
+				const scores = masteryForChars(glyphs, history.cards, history.reviews, new Date(), activeWeights(history), clock);
+				stages = new Map([...scores].map(([c, m]) => [c, m.stage]));
+			},
+			() => {}
+		);
+		return () => {
+			live = false;
+		};
+	});
 	const picker = $derived(pickerParts(comps.parts, result.availableParts, showAllParts));
 	const strokeChips = $derived(
 		sel.s !== undefined && !result.availableStrokes.includes(sel.s)
@@ -241,7 +270,9 @@
 							<h3 class="result-label">{strokesLabel(group.s)}</h3>
 							<ul class="cells">
 								{#each group.cells as cell (cell.i)}
-									<li><a class="cell" href={`/entry/${cell.i}`} title={cell.m ?? ''}>{cell.c}</a></li>
+									<li class="cell">
+										<StageMark glyph={cell.c} stage={stages.get(cell.c) ?? 'none'} lang={studyLang(lang ?? undefined)} href={`/entry/${cell.i}`} size={22} />
+									</li>
 								{/each}
 							</ul>
 						</li>
@@ -318,10 +349,6 @@
 		cursor: default;
 	}
 
-	.cell:focus-visible {
-		outline: 2px solid var(--focus-colour);
-		outline-offset: 2px;
-	}
 
 	.status {
 		margin-top: 1.25rem;
@@ -349,21 +376,9 @@
 
 	.cell {
 		display: flex;
-		align-items: center;
 		justify-content: center;
-		aspect-ratio: 1;
-		min-height: 2.75rem;
-		border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
-		border-radius: 0.3rem;
-		font-size: 1.3rem;
-		line-height: 1;
-		text-decoration: none;
-		color: inherit;
 	}
 
-	.cell:hover {
-		border-color: currentColor;
-	}
 
 	.hint,
 	.note {

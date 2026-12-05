@@ -114,6 +114,19 @@
     "study.modal.summaryLevel",
     "study.summary.start",
     "study.summary.startAll",
-    "study.modal.title"
+    "study.modal.title",
+    "entry.badges.derivedTitle",
+    "entry.badges.title",
+    "search.count",
+    "search.filters.all",
+    "search.filters.characters",
+    "search.filters.kind",
+    "search.filters.label",
+    "search.filters.words",
+    "search.kind.character",
+    "search.kind.word",
+    "search.results",
+    "search.rowKindLevel",
+    "search.submit"
   ]
 }
