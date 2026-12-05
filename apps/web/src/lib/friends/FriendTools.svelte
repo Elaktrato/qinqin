@@ -7,13 +7,14 @@
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { endPairGoal, loadFriends, muteFriend, setPairGoal, type Friend } from '#lib/api/friends.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { Button, Field, SectionHeading, SwitchRow } from '#lib/ui/index.ts';
-	import { goalBar, validMinutes } from './view.ts';
+	import { Button, ProgressRow, SectionHeading, SwitchRow } from '#lib/ui/index.ts';
+	import SharedGoalSheet from './SharedGoalSheet.svelte';
+	import { goalBar } from './view.ts';
 
 	let { userId, name }: { userId: number; name: string } = $props();
 
 	let friend = $state<Friend | null>(null);
-	let minutes = $state('20');
+	let proposing = $state(false);
 	let busy = $state(false);
 	let notice = $state('');
 	let error = $state('');
@@ -46,13 +47,8 @@
 		}
 	}
 
-	async function propose(value: string): Promise<void> {
-		const n = validMinutes(value);
-		if (n === null) {
-			error = t('friends.goal.invalid');
-			return;
-		}
-		await act(() => setPairGoal(userId, n), t('friends.goal.saved', { name }));
+	async function accept(minutes: number): Promise<void> {
+		await act(() => setPairGoal(userId, minutes), t('friends.goal.saved', { name }));
 	}
 </script>
 
@@ -61,21 +57,18 @@
 	<section class="tools" aria-labelledby="friend-goal">
 		<SectionHeading id="friend-goal" text={t('friends.goal.title')} />
 		{#if goal === null}
-			<form
-				class="row"
-				onsubmit={(e) => {
-					e.preventDefault();
-					void propose(minutes);
-				}}
-			>
-				<Field label={t('friends.goal.minutes')} type="number" inputmode="numeric" min="5" max="240" bind:value={minutes} />
-				<Button type="submit" disabled={busy} aria-label={t('friends.goal.proposeNamed', { name })}>{t('friends.goal.propose')}</Button>
-			</form>
-			<p class="quiet">{t('friends.goal.privacy')}</p>
+			<span><Button icon="add" disabled={busy} aria-label={t('friends.goal.proposeNamed', { name })} onclick={() => (proposing = true)}
+					>{t('friends.goal.proposeOne')}</Button
+				></span>
+			<SharedGoalSheet bind:open={proposing} friends={[{ userId, username: name }]} chosen={[userId]}
+				onproposed={() => {
+					notice = t('friends.goal.saved', { name });
+					void load();
+				}} />
 		{:else if goal.accepted}
 			{@const bar = goalBar(goal)}
-			<p>{t('friends.goal.progress', { minutes: goal.minutes, me: goal.me?.days ?? 0, name, friend: goal.friend?.days ?? 0 })}</p>
-			<progress max={bar.of} value={bar.done} aria-label={t('friends.goal.barNamed', { name })}></progress>
+			<ProgressRow label={t('friends.goal.barNamed', { name })} sub={t('friends.goal.progress', { minutes: goal.minutes, me: goal.me?.days ?? 0, name, friend: goal.friend?.days ?? 0 })}
+				value={bar.done} max={bar.of} valueText={t('friends.goal.days', { done: bar.done, of: bar.of })} />
 			<Button variant="plain" tone="muted" disabled={busy} onclick={() => act(() => endPairGoal(userId), t('friends.goal.ended'))}
 				>{t('friends.goal.end')}</Button
 			>
@@ -89,15 +82,15 @@
 			<p class="quiet">{t('friends.goal.privacy')}</p>
 			<div class="row">
 				<Button disabled={busy} onclick={() => act(() => endPairGoal(userId), t('friends.goal.ended'))}>{t('friends.goal.decline')}</Button>
-				<Button variant="filled" disabled={busy} onclick={() => propose(String(goal.minutes))}>{t('friends.goal.accept')}</Button>
+				<Button variant="filled" disabled={busy} onclick={() => accept(goal.minutes)}>{t('friends.goal.accept')}</Button>
 			</div>
 		{/if}
 
 		<SwitchRow
-			label={t('friends.muteNamed', { name })}
-			checked={friend.muted}
+			label={t('friends.nudges.may', { name })}
+			checked={!friend.muted}
 			disabled={busy}
-			onchange={(on) => void act(() => muteFriend(userId, on), t(on ? 'friends.muted' : 'friends.unmuted', { name }))}
+			onchange={(on) => void act(() => muteFriend(userId, !on), t(on ? 'friends.unmuted' : 'friends.muted', { name }))}
 		/>
 		<p class="status" role="status">{notice}</p>
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
@@ -117,10 +110,6 @@
 		flex-wrap: wrap;
 		gap: var(--space-2);
 		align-items: end;
-	}
-	progress {
-		width: 100%;
-		accent-color: var(--accent);
 	}
 	.quiet,
 	.status {
