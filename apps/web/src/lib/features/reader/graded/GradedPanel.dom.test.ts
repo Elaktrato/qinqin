@@ -49,13 +49,11 @@ describe('GradedPanel (#231)', () => {
 	it('filters by level', async () => {
 		open();
 		await screen.findByTestId('graded-texts');
-		const select = screen.getByLabelText('Level') as HTMLSelectElement;
+		const group = screen.getByRole('radiogroup', { name: 'Level' });
 		const levels = [...new Set(ZH.map((t) => t.level))];
-		expect([...select.options].map((o) => o.textContent)).toEqual([
-			'All levels',
-			...levels.map((l) => ZH.find((t) => t.level === l)!.levelName)
-		]);
-		await fireEvent.change(select, { target: { value: String(levels[1]) } });
+		const names = levels.map((l) => ZH.find((t) => t.level === l)!.levelName);
+		expect(within(group).getAllByRole('radio').map((o) => o.textContent)).toEqual(['All levels', ...names]);
+		await fireEvent.click(within(group).getByRole('radio', { name: names[1] }));
 		const list = screen.getByTestId('graded-texts');
 		const titles = within(list)
 			.getAllByRole('listitem')

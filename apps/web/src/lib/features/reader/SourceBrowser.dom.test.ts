@@ -53,14 +53,14 @@ afterEach(() => {
 });
 
 describe('SourceBrowser in the lighter look (#106)', () => {
-	it('uses base tabs and a Field search, hairline result rows and no primary', async () => {
+	it('uses base tabs and a search field, hairline result rows with quiet actions and no primary', async () => {
 		render(SourceBrowser, { context: ctx.context });
 		expect(await screen.findByRole('tab', { name: 'Project Gutenberg' })).toBeTruthy();
 		await screen.findByText('故乡');
 		expect(primaryActions(document.body)).toHaveLength(0);
 		expect(screen.getByRole('searchbox').closest('.field')).toBeTruthy();
 		const row = screen.getByText('故乡').closest('li') as HTMLElement;
-		expect(row.querySelector('.button.secondary')).toBeTruthy();
+		expect(row.querySelector('.button.plain')).toBeTruthy();
 	});
 });
 
