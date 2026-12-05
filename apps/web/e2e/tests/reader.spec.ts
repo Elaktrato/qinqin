@@ -170,6 +170,30 @@ test.describe('on a phone', () => {
 	});
 });
 
+test.describe('on a small phone (#362)', () => {
+	test.use({ viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true });
+
+	test('the popup is always 55 % of the screen, a short entry too, with its three actions on screen', async ({ page, learner }) => {
+		const filler = Array.from({ length: 8 }, () => '私は学校に行きます。');
+		const bookId = await addBook(learner, 'ja', '小さい本', [...filler, '私は水を飲みます。', ...filler]);
+		await page.goto(`/reader/book/${bookId}/0`);
+		const paragraph = page.getByText('私は水を飲みます。');
+		await expect(paragraph).toBeVisible();
+		await paragraph.evaluate((el) => window.scrollBy(0, el.getBoundingClientRect().top - window.innerHeight * 0.3));
+		const word = await centreOf(paragraph, '水');
+		await page.touchscreen.tap(word.x, word.y);
+		const sheet = page.getByRole('dialog', { name: /水/ });
+		await expect(sheet).toContainText('water');
+		await page.waitForTimeout(400);
+		const share = await sheet.evaluate((el) => el.getBoundingClientRect().height / window.innerHeight);
+		expect(share, `the popup's share of the screen: ${share}`).toBeGreaterThanOrEqual(0.5);
+		expect(share).toBeLessThanOrEqual(0.6);
+		const actions = sheet.getByRole('toolbar', { name: 'Word actions' });
+		await expect(actions).toBeInViewport();
+		await expectAboveSheet(page, sheet, paragraph, '水');
+	});
+});
+
 /**
  * Once the sheet has slid in, the word's box ends above its top edge, is
  * still on the screen, and is still marked as the looked-up word.

@@ -125,8 +125,8 @@
 					<Row label={t('reader.import.sizeTerm')} value={t('reader.import.characters', { count: preview.characters })} />
 				</div>
 			</div>
-			<SectionHeading text={t('reader.library.chapters', { count: preview.chapterCount })} level={4} />
-			<ol class="chapters" lang={preview.language}>
+			<SectionHeading id="import-chapters-heading" text={t('reader.library.chapters', { count: preview.chapterCount })} level={4} />
+			<ol class="chapters" lang={preview.language} aria-labelledby="import-chapters-heading">
 				{#each preview.chapters.slice(0, SHOWN) as chapter, i (i)}
 					<li>{chapter.title || t('reader.chapter', { n: i + 1 })}</li>
 				{/each}

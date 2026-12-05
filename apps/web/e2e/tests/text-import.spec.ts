@@ -21,7 +21,7 @@ test('a pasted text with chapters is previewed, imported under a new title and r
 	const confirm = page.getByRole('region', { name: msg('reader.import.confirmHeading') });
 	await expect(confirm).toBeVisible();
 	await expect(confirm.getByLabel(msg('reader.import.titleLabel'))).toHaveValue('前書き');
-	await expect(confirm.getByRole('listitem')).toHaveText([msg('reader.chapter', { n: 1 }), '第一章 学校', '第二章 水']);
+	await expect(confirm.getByRole('list', { name: /chapters?$/ }).getByRole('listitem')).toHaveText([msg('reader.chapter', { n: 1 }), '第一章 学校', '第二章 水']);
 	await expect(confirm).toContainText(msg('reader.import.format.text'));
 
 	await confirm.getByLabel(msg('reader.import.titleLabel')).fill('学校と水');
@@ -53,7 +53,7 @@ test('a subtitle file becomes a book of its cues in ten-minute chapters', async 
 
 	const confirm = page.getByRole('region', { name: msg('reader.import.confirmHeading') });
 	await expect(confirm.getByLabel(msg('reader.import.titleLabel'))).toHaveValue('第一集');
-	await expect(confirm.getByRole('listitem')).toHaveText(['0:00:00', '0:10:00']);
+	await expect(confirm.getByRole('list', { name: /chapters?$/ }).getByRole('listitem')).toHaveText(['0:00:00', '0:10:00']);
 	await expect(confirm).toContainText(msg('reader.import.format.srt'));
 	await confirm.getByRole('button', { name: msg('reader.import.import') }).click();
 
