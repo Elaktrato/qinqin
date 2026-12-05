@@ -1871,7 +1871,8 @@
 	}
 
 	.book-title {
-		flex: 1 1 8rem;
+		/* One line with the icons on a phone (back, a short title, four icons); a large interface wraps the icons. */
+		flex: 1 1 5rem;
 		min-width: 0;
 		margin: 0;
 		overflow: hidden;
@@ -1884,9 +1885,8 @@
 
 	.top-actions {
 		display: inline-flex;
-		flex-wrap: wrap;
+		flex: none;
 		justify-content: flex-end;
-		min-width: 0;
 		align-items: center;
 		margin-inline-start: auto;
 		color: var(--readable-muted);

@@ -184,10 +184,10 @@ test.describe('on a small phone (#362)', () => {
 		await page.touchscreen.tap(word.x, word.y);
 		const sheet = page.getByRole('dialog', { name: /水/ });
 		await expect(sheet).toContainText('water');
-		await page.waitForTimeout(400);
-		const share = await sheet.evaluate((el) => el.getBoundingClientRect().height / window.innerHeight);
-		expect(share, `the popup's share of the screen: ${share}`).toBeGreaterThanOrEqual(0.5);
-		expect(share).toBeLessThanOrEqual(0.6);
+		// Once the sheet has slid in, it is 50–60 % of the screen.
+		const share = () => sheet.evaluate((el) => el.getBoundingClientRect().height / window.innerHeight);
+		await expect.poll(share).toBeGreaterThanOrEqual(0.5);
+		expect(await share()).toBeLessThanOrEqual(0.6);
 		const actions = sheet.getByRole('toolbar', { name: 'Word actions' });
 		await expect(actions).toBeInViewport();
 		await expectAboveSheet(page, sheet, paragraph, '水');
