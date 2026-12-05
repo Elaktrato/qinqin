@@ -152,7 +152,7 @@ describe('Settings → AI', () => {
 		expect(within(r[0]).getByText('Active')).toBeTruthy();
 		expect(within(r[1]).queryByText('Active')).toBeNull();
 		expect(within(r[0]).getByText('Reads photos')).toBeTruthy();
-		expect(within(r[0]).getByText('GPT-6 Astra')).toBeTruthy();
+		expect(within(r[0]).getByText(/GPT-6 Astra/)).toBeTruthy();
 	});
 
 	it('adding a key calls saveAiKey with the selected provider and clears the field', async () => {
@@ -227,11 +227,11 @@ describe('Settings → AI', () => {
 		await screen.findByRole('list', { name: 'Your providers' });
 		const remove = within(rows()[1]).getByRole('button', { name: /Remove OpenAI key/ });
 		await fireEvent.click(remove);
-		const group = within(rows()[1]).getByRole('group', { name: /Remove the OpenAI key\?/ });
+		const sheet = await screen.findByRole('dialog', { name: /Remove the OpenAI key\?/ });
 		expect(m.deleteAiKey).not.toHaveBeenCalled();
-		await fireEvent.keyDown(group, { key: 'Escape' });
-		await waitFor(() => expect(within(rows()[1]).queryByRole('group')).toBeNull());
-		expect(document.activeElement).toBe(within(rows()[1]).getByRole('button', { name: /Remove OpenAI key/ }));
+		await fireEvent.keyDown(sheet, { key: 'Escape' });
+		await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+		await waitFor(() => expect(document.activeElement).toBe(within(rows()[1]).getByRole('button', { name: /Remove OpenAI key/ })));
 		await fireEvent.click(within(rows()[1]).getByRole('button', { name: /Remove OpenAI key/ }));
 		m.deleteAiKey.mockResolvedValue(undefined);
 		m.getAiStatus.mockResolvedValue(status({ keys: [key('anthropic', 'claude-opus-5-5')], active: active('anthropic', 'Anthropic', 'claude-opus-5-5'), available: true, reason: '' }));

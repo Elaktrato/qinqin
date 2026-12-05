@@ -98,7 +98,7 @@ const ready = () => screen.findByRole('switch', { name: 'Send me reminders' });
 describe('NotificationSettings', () => {
 	it('starts off by default and explains that nothing is sent when nothing is due', async () => {
 		setup();
-		expect(((await ready()) as HTMLInputElement).checked).toBe(false);
+		expect((await ready()).getAttribute('aria-checked')).toBe('false');
 		expect(screen.getByText(/nothing is sent when nothing is due/)).toBeTruthy();
 		expect(screen.getByText(/counts only/)).toBeTruthy();
 	});
