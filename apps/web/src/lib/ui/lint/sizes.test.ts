@@ -19,9 +19,9 @@ import { lowerBaseline, SIZE_RULES, sizeFindings, type SizeFinding, type SizeRul
 
 /** The pinned totals of sizes.json: each restyle lowers them, none raises them. */
 const SIZE_TOTAL: Record<SizeRule, number> = {
-	'font-size': 156,
-	radius: 49,
-	spacing: 277
+	'font-size': 145,
+	radius: 45,
+	spacing: 237
 };
 
 const src = resolve(__dirname, '../../..');
