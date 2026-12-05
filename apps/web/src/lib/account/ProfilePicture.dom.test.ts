@@ -77,7 +77,9 @@ describe('ProfilePicture', () => {
 		await fireEvent.keyDown(area, { key: '+' });
 		expect(Number(zoom.value)).toBeGreaterThan(1);
 		await fireEvent.input(zoom, { target: { value: '3' } });
-		expect(img.style.width).toBe(`${(240 / 600) * 3 * 800}px`);
+		// Inline styles keep 6 significant digits, as in browsers (jsdom 31): 960.0000000000001px reads 960px.
+		expect(img.style.width).toMatch(/px$/);
+		expect(parseFloat(img.style.width)).toBeCloseTo((240 / 600) * 3 * 800, 3);
 		await fireEvent.keyDown(area, { key: 'Escape' });
 		expect(container.querySelector('.crop')).toBeNull();
 		await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Choose a picture' })));

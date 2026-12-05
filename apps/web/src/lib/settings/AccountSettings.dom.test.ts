@@ -254,7 +254,8 @@ describe('Settings → Account: interface language', () => {
 	});
 
 	it('a save that cannot be mirrored (storage blocked) does not reload, which would drop the session', async () => {
-		const setItem = vi.spyOn(localStorage, 'setItem').mockImplementation(() => {
+		// On the prototype: jsdom's Storage keeps a property set on the instance as an item, not a method.
+		const setItem = vi.spyOn(Object.getPrototypeOf(localStorage) as Storage, 'setItem').mockImplementation(() => {
 			throw new Error('denied');
 		});
 		try {
