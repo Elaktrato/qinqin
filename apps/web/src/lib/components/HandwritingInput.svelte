@@ -3,6 +3,9 @@
 	// study language after every stroke (stroke order does not matter: lib/handwriting/recognise.ts). Used by the
 	// search's draw page (a result is a link) and the dictation card's Write button (a result is typed into the
 	// answer). The candidates come from GET /api/stroke-shapes, loaded once per language for the session.
+	// Look (the DictionaryDraw board, #361): an open pad with a rule under it, Undo and Clear as quiet text, the
+	// matches under a section heading in a five-column grid — stage marks (lib/ui/StageMark, your stage from the
+	// caller's `stages`) on the draw page, plain glyph buttons on the dictation card.
 	import { onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { fetchStrokeShapes, type StrokeShapes } from '#lib/api/strokeShapes.ts';
@@ -10,7 +13,10 @@
 	import { recognise, type Hit } from '#lib/handwriting/recognise.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
+	import type { Stage } from '#lib/stages/stages.ts';
 	import Button from '#lib/ui/Button.svelte';
+	import SectionHeading from '#lib/ui/SectionHeading.svelte';
+	import StageMark from '#lib/ui/StageMark.svelte';
 	import { appendInk, createPalmGate, toPadUnit } from '#lib/writing/ink.ts';
 	import type { Pt } from '#lib/writing/strokes.ts';
 
@@ -23,9 +29,12 @@
 		onpick?: (char: string) => void;
 		/** How many results are shown. */
 		limit?: number;
+		/** The person's stage of each match (the shared mastery); with `href` the matches are stage marks. */
+		stages?: (chars: readonly string[]) => ReadonlyMap<string, Stage>;
 	}
 
-	let { language, href, onpick, limit = 10 }: Props = $props();
+	let { language, href, onpick, limit = 10, stages }: Props = $props();
+	const uid = $props.id();
 	const session = useSession();
 
 	let shapes = $state.raw<StrokeShapes | null>(null);
@@ -63,6 +72,7 @@
 	}
 
 	const hits = $derived(rank(strokes, shapes));
+	const stageOf = $derived(stages && hits.length > 0 ? stages(hits.map((h) => h.char)) : new Map<string, Stage>());
 	const empty = $derived(shapes !== null && shapes.candidates.chars.length === 0);
 	const glyphLang = $derived(studyLang(language));
 	const status = $derived(
@@ -215,8 +225,12 @@
 		></canvas>
 	</div>
 	<div class="actions">
-		<Button disabled={strokes.length === 0} onclick={undo} data-testid="handwriting-undo">{t('search.handwriting.undo')}</Button>
-		<Button disabled={strokes.length === 0} onclick={clear} data-testid="handwriting-clear">{t('search.handwriting.clear')}</Button>
+		<Button variant="plain" tone="muted" disabled={strokes.length === 0} onclick={undo} data-testid="handwriting-undo"
+			>{t('search.handwriting.undo')}</Button
+		>
+		<Button variant="plain" tone="muted" disabled={strokes.length === 0} onclick={clear} data-testid="handwriting-clear"
+			>{t('search.handwriting.clear')}</Button
+		>
 	</div>
 
 	<p class="visually-hidden" role="status" aria-live="polite">{status}</p>
@@ -232,17 +246,26 @@
 	{:else if hits.length === 0}
 		<p class="hint">{t('search.handwriting.noMatch')}</p>
 	{:else}
-		<ul class="results" aria-label={t('search.handwriting.results')} lang={glyphLang} data-testid="handwriting-results">
-			{#each hits as hit (hit.char)}
-				<li>
-					{#if onpick}
-						<button type="button" class="cell" onclick={() => pick(hit.char)}>{hit.char}</button>
-					{:else}
-						<a class="cell" href={href?.(hit.char) ?? `/search?q=${encodeURIComponent(hit.char)}`}>{hit.char}</a>
-					{/if}
-				</li>
-			{/each}
-		</ul>
+		<div class="matches">
+			<SectionHeading text={t('search.handwriting.results')} id="{uid}-results" />
+			<ul class="results" aria-labelledby="{uid}-results" lang={glyphLang} data-testid="handwriting-results">
+				{#each hits as hit (hit.char)}
+					<li>
+						{#if onpick}
+							<button type="button" class="cell" onclick={() => pick(hit.char)}>{hit.char}</button>
+						{:else}
+							<StageMark
+								glyph={hit.char}
+								stage={stageOf.get(hit.char) ?? 'none'}
+								lang={glyphLang}
+								href={href?.(hit.char) ?? `/search?q=${encodeURIComponent(hit.char)}`}
+								size={30}
+							/>
+						{/if}
+					</li>
+				{/each}
+			</ul>
+		</div>
 	{/if}
 </div>
 
@@ -254,13 +277,14 @@
 		min-width: 0;
 	}
 
+	/* An open pad (no box): the guide lines and a rule under it. */
 	.pad {
 		position: relative;
-		width: min(100%, 20rem);
+		width: min(100%, 22rem);
+		justify-self: center;
 		aspect-ratio: 1;
 		box-sizing: border-box;
-		border: 1px solid var(--hair);
-		border-radius: var(--radius);
+		border-bottom: 1px solid var(--line);
 		color: var(--text);
 		touch-action: none;
 		user-select: none;
@@ -297,34 +321,44 @@
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-2);
+		justify-content: flex-end;
+		gap: var(--space-3);
+		justify-self: stretch;
 	}
 
+	.matches {
+		justify-self: stretch;
+	}
+
+	/* Five columns on a phone (the board), more on a wider screen. */
 	.results {
 		margin: 0;
-		padding: 0;
+		padding: var(--space-2) 0 0;
 		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(max(var(--hit), 18%), 1fr));
+		row-gap: var(--space-1);
+	}
+
+	.results li {
 		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-1);
-		max-width: 100%;
+		justify-content: center;
 	}
 
 	.cell {
 		display: inline-grid;
 		place-items: center;
-		min-width: 2.75rem;
-		min-height: 2.75rem;
-		padding: 0.2rem 0.35rem;
-		box-sizing: border-box;
+		min-width: var(--hit);
+		min-height: var(--hit);
+		padding: 0;
 		font: inherit;
-		font-size: 1.5rem;
+		font-family: var(--font-hanzi);
+		font-size: var(--font-size-xxl);
 		line-height: 1;
-		border: 1px solid var(--hair);
+		border: 0;
 		border-radius: var(--radius);
 		background: transparent;
 		color: var(--text);
-		text-decoration: none;
 		cursor: pointer;
 	}
 
@@ -348,8 +382,7 @@
 	}
 
 	@media (forced-colors: active) {
-		.pad,
-		.cell {
+		.pad {
 			border-color: ButtonText;
 		}
 	}

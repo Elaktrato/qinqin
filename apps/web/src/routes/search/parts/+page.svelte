@@ -22,14 +22,11 @@
 		type TypedOption
 	} from '#lib/radicals/selection.ts';
 	import { partsHref, selectionFromParams } from '#lib/radicals/url.ts';
-	import { Button, Field, Section } from '#lib/ui/index.ts';
+	import { Button, Field, PageHead, Section } from '#lib/ui/index.ts';
 	import StageMark from '#lib/ui/StageMark.svelte';
+	import { charStager, type StagesOf } from '#lib/search/charStages.ts';
 	import type { Stage } from '#lib/stages/stages.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
-	import { loadStudyHistory } from '#lib/studycore/data.ts';
-	import { activeWeights } from '#lib/studycore/readModel.ts';
-	import { contextForData } from '#lib/studycore/currentContext.ts';
-	import { masteryForChars } from '#lib/studycore/mastery.ts';
 	import { useApp } from '#lib/context/context.ts';
 	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
@@ -77,19 +74,15 @@
 	const table = $derived(radicalTable(lang ?? ''));
 
 	// Each result is a stage mark (#361): your stage of the character, from the shared mastery (the map's).
-	let stages = $state.raw<Map<string, Stage>>(new Map());
+	let stagesOf = $state.raw<StagesOf | null>(null);
 	$effect(() => {
-		const glyphs = result.groups.flatMap((g) => g.cells.map((c) => c.c));
 		const ws = session.workspaces.current?.id;
-		stages = new Map();
-		if (glyphs.length === 0 || ws === undefined || !app.auth.token) return;
+		stagesOf = null;
+		if (ws === undefined || !app.auth.token) return;
 		let live = true;
-		void loadStudyHistory(session.study, ws).then(
-			(history) => {
-				if (!live) return;
-				const clock = contextForData(session.zone, history, ws).clock;
-				const scores = masteryForChars(glyphs, history.cards, history.reviews, new Date(), activeWeights(history), clock);
-				stages = new Map([...scores].map(([c, m]) => [c, m.stage]));
+		void charStager(session, ws).then(
+			(of) => {
+				if (live) stagesOf = of;
 			},
 			() => {}
 		);
@@ -97,6 +90,7 @@
 			live = false;
 		};
 	});
+	const stages = $derived(stagesOf ? stagesOf(result.groups.flatMap((g) => g.cells.map((c) => c.c))) : new Map<string, Stage>());
 	const picker = $derived(pickerParts(comps.parts, result.availableParts, showAllParts));
 	const strokeChips = $derived(
 		sel.s !== undefined && !result.availableStrokes.includes(sel.s)
@@ -130,8 +124,7 @@
 </svelte:head>
 
 <div class="page-body parts-page">
-	<h1>{t('search.parts.heading')}</h1>
-	<p><a href="/search">{t('search.parts.back')}</a></p>
+	<PageHead title={t('search.parts.heading')} back="/search" backLabel={t('search.backToDictionary')} />
 
 	{#if lang === null}
 		{#if session.workspaces.loaded}
