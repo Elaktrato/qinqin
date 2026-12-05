@@ -51,7 +51,7 @@ const RENDERERS: readonly string[] = [
 	'lib/settings/AppearanceSettings.svelte',
 	'lib/stats/map/CellTip.svelte',
 	'routes/lookups/+page.svelte',
-	'routes/search/ResultRow.svelte'
+	'routes/search/+page.svelte'
 ];
 
 /** file -> why it may print a reading whatever the setting. */
