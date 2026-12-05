@@ -9,13 +9,13 @@ test('a learner signs in, lands on Home, and signs out again', async ({ page, le
 	await expect(page).toHaveURL(/\/login$/);
 
 	await page.getByLabel('Username').fill(learner.username);
-	await page.getByLabel('Password').fill('not-the-password');
+	await page.getByLabel('Password', { exact: true }).fill('not-the-password');
 	await page.getByRole('button', { name: 'Sign in' }).click();
 	// The error is a sentence from the error catalogue, never raw JSON (#168).
 	await expect(page.getByRole('alert')).toContainText(/username or password/i);
 	await expect(page).toHaveURL(/\/login$/);
 
-	await page.getByLabel('Password').fill(learner.password);
+	await page.getByLabel('Password', { exact: true }).fill(learner.password);
 	await page.getByRole('button', { name: 'Sign in' }).click();
 	await expect(page).toHaveURL(/\/$/);
 	await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();

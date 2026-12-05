@@ -42,7 +42,7 @@ async function toSecondStep(methods = ['totp', 'recovery'], hint: string | null 
 	await fireEvent.input(screen.getByLabelText('Username'), { target: { value: 'owner' } });
 	await fireEvent.input(screen.getByLabelText('Password'), { target: { value: 'pw' } });
 	await fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
-	await screen.findByRole('heading', { name: 'Two-step check' });
+	await screen.findByRole('heading', { name: 'One more step' });
 	await screen.findByRole('button', { name: 'Continue' });
 }
 
@@ -51,7 +51,7 @@ describe('two-step sign-in', () => {
 		await toSecondStep();
 		// one primary action per view (#106): the code step verifies
 		expect(primaryActions(document.body).map((b) => b.textContent?.trim())).toEqual(['Continue']);
-		const heading = screen.getByRole('heading', { name: 'Two-step check' });
+		const heading = screen.getByRole('heading', { name: 'One more step' });
 		await waitFor(() => expect(document.activeElement).toBe(heading));
 		const input = screen.getByLabelText('Code from your authenticator app') as HTMLInputElement;
 		expect(input.getAttribute('inputmode')).toBe('numeric');
@@ -108,11 +108,21 @@ describe('two-step sign-in', () => {
 		expect((await screen.findByRole('status')).textContent).toContain('Enter your details again');
 	});
 
+	it('lists the other ways under OTHER WAYS, with the masked address under the emailed code', async () => {
+		await toSecondStep(['totp', 'recovery', 'email'], 'b•••@e•••.org');
+		expect(screen.getByRole('heading', { name: 'Other ways' })).toBeTruthy();
+		expect(screen.getByRole('button', { name: /^Email me a code/ }).textContent).toContain('To b•••@e•••.org');
+		expect(screen.getByRole('button', { name: 'Use a recovery code' })).toBeTruthy();
+		// The back chevron returns to the password step.
+		await fireEvent.click(screen.getByRole('button', { name: 'Back to sign in' }));
+		await screen.findByRole('heading', { name: 'Sign in' });
+	});
+
 	it('offers an emailed code, shows the masked address and a 60 s resend countdown', async () => {
 		vi.useFakeTimers({ shouldAdvanceTime: true });
 		await toSecondStep(['totp', 'recovery', 'email'], 'b•••@e•••.org');
 		vi.mocked(mfaSendEmail).mockResolvedValue({ resendAfter: 60 });
-		await fireEvent.click(screen.getByRole('button', { name: 'Email me a code instead' }));
+		await fireEvent.click(screen.getByRole('button', { name: /^Email me a code/ }));
 		await waitFor(() => expect(mfaSendEmail).toHaveBeenCalledWith('chal_example'));
 		expect(await screen.findByText('b•••@e•••.org')).toBeTruthy();
 		expect(screen.getByText(/ask for a new code in 60 seconds/)).toBeTruthy();
@@ -128,11 +138,11 @@ describe('sign-in by emailed code', () => {
 	it('offers the link only when the instance allows it', async () => {
 		render(Page, { context: ctx.context });
 		await screen.findByRole('heading', { name: 'Sign in' });
-		expect(screen.queryByRole('button', { name: 'Email me a sign-in code' })).toBeNull();
+		expect(screen.queryByRole('button', { name: 'Email me a code' })).toBeNull();
 		cleanup();
 		vi.mocked(getAuthOptions).mockResolvedValue(opts({ emailCodeLogin: true }));
 		render(Page, { context: ctx.context });
-		expect(await screen.findByRole('button', { name: 'Email me a sign-in code' })).toBeTruthy();
+		expect(await screen.findByRole('button', { name: 'Email me a code' })).toBeTruthy();
 	});
 
 	it('asks for the identifier, then the code, and signs in', async () => {
@@ -140,14 +150,14 @@ describe('sign-in by emailed code', () => {
 		vi.mocked(emailLoginStart).mockResolvedValue({ challenge: 'el_example', resendAfter: 60, expiresAt: 'x' });
 		vi.mocked(completeEmailLogin).mockResolvedValue({ kind: 'session' } as never);
 		render(Page, { context: ctx.context });
-		await fireEvent.click(await screen.findByRole('button', { name: 'Email me a sign-in code' }));
+		await fireEvent.click(await screen.findByRole('button', { name: 'Email me a code' }));
 		// the email start step: one primary action and a Field for the identifier
 		expect(primaryActions(document.body).map((b) => b.textContent?.trim())).toEqual(['Email me a code']);
 		const login = screen.getByLabelText('Username or email address');
 		expect(login.closest('.field')).not.toBeNull();
 		await fireEvent.input(login, { target: { value: ' owner ' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
-		await screen.findByRole('heading', { name: 'Enter your code' });
+		await screen.findByRole('heading', { name: 'Check your email' });
 		// the email code step: one primary action (the submit, still busy here)
 		expect(primaryActions(document.body)).toHaveLength(1);
 		expect(emailLoginStart).toHaveBeenCalledWith('owner');
@@ -163,19 +173,19 @@ describe('sign-in by emailed code', () => {
 		vi.mocked(emailLoginStart).mockResolvedValue({ challenge: 'el_example', resendAfter: 60, expiresAt: 'x' });
 		vi.mocked(completeEmailLogin).mockResolvedValue(challenge(['totp', 'recovery']) as never);
 		render(Page, { context: ctx.context });
-		await fireEvent.click(await screen.findByRole('button', { name: 'Email me a sign-in code' }));
+		await fireEvent.click(await screen.findByRole('button', { name: 'Email me a code' }));
 		await fireEvent.input(screen.getByLabelText('Username or email address'), { target: { value: 'owner' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
 		await fireEvent.input(await screen.findByLabelText('Code from the email'), { target: { value: '654321' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
-		await screen.findByRole('heading', { name: 'Two-step check' });
+		await screen.findByRole('heading', { name: 'One more step' });
 	});
 
 	it('shows the server sentence for a rate limit on the start', async () => {
 		vi.mocked(getAuthOptions).mockResolvedValue(opts({ emailCodeLogin: true }));
 		vi.mocked(emailLoginStart).mockRejectedValue(new ApiError(429, JSON.stringify({ error: 'rate_limited', message: 'Too many requests. Try again in 5 minutes.' }), 300));
 		render(Page, { context: ctx.context });
-		await fireEvent.click(await screen.findByRole('button', { name: 'Email me a sign-in code' }));
+		await fireEvent.click(await screen.findByRole('button', { name: 'Email me a code' }));
 		await fireEvent.input(screen.getByLabelText('Username or email address'), { target: { value: 'owner' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
 		expect((await screen.findByRole('alert')).textContent).toContain('Try again in 5 minutes');

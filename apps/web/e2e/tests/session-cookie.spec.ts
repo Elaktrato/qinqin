@@ -12,7 +12,7 @@ const SESSION_COOKIE = /^(__Host-)?qinqin_session$/;
 test('signing in sets an HttpOnly cookie the page cannot read; signing out clears it', async ({ page, context, baseURL, learner }) => {
 	await page.goto('/login');
 	await page.getByLabel('Username').fill(learner.username);
-	await page.getByLabel('Password').fill(learner.password);
+	await page.getByLabel('Password', { exact: true }).fill(learner.password);
 	await page.getByRole('button', { name: 'Sign in' }).click();
 	await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
 
@@ -94,7 +94,7 @@ test('a password reset link signs in with the cookie', async ({ page, context, a
 	const fresh = `Reset-pass-${Date.now()}-x`;
 	await page.getByLabel('New password', { exact: true }).fill(fresh);
 	await page.getByLabel('Repeat the new password').fill(fresh);
-	await page.getByRole('button', { name: 'Set password and sign in' }).click();
+	await page.getByRole('button', { name: 'Save and sign in' }).click();
 	await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
 	expect((await context.cookies()).filter((c) => SESSION_COOKIE.test(c.name) && c.httpOnly)).toHaveLength(1);
 	expect(await page.evaluate(() => localStorage.getItem('qinqin.sessionKey'))).toMatch(/^[0-9a-f]{32}$/);
