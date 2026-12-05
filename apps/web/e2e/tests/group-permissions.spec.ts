@@ -52,18 +52,22 @@ test('a group denies uploads and a group admin turns the theme off; the member s
 	await page.goto('/settings?tab=admin&section=groups');
 	await page.getByRole('link', { name: new RegExp(`^${name}`) }).click();
 	await expect(page.getByRole('heading', { name: msg('groups.permissions.heading') })).toBeVisible();
-	await page.getByLabel(msg('groups.permissions.key.uploadTexts.label')).selectOption('deny');
-	await expect(page.getByRole('status').filter({ hasText: msg('groups.permissions.saved') })).toBeVisible();
+	const adminSection = page.getByRole('region', { name: msg('groups.permissions.heading') });
+	await adminSection.getByLabel(msg('groups.permissions.key.uploadTexts.label')).selectOption('deny');
+	// The section's own status, word for word ("Saved." is also the start of other statuses on the page).
+	await expect(adminSection.getByRole('status')).toHaveText(msg('groups.permissions.saved'));
 	await expectNoSidewaysScroll(page, 'a group’s permissions as the server administrator');
 
 	// The group admin narrows: the theme is turned off for the group.
 	const kimPage = await signedInPage(browser, baseURL!, kim);
 	await kimPage.goto(`/groups/${group.id}/admin/permissions`);
-	const theme = kimPage.getByRole('checkbox', { name: msg('groups.permissions.key.changeTheme.label') });
-	await expect(theme).toBeChecked();
-	await expect(kimPage.getByRole('checkbox', { name: msg('groups.permissions.key.uploadTexts.label') })).toBeDisabled();
-	await theme.uncheck();
-	await expect(kimPage.getByRole('status').filter({ hasText: msg('groups.permissions.saved') })).toBeVisible();
+	const kimSection = kimPage.getByRole('region', { name: msg('groups.permissions.heading') });
+	const theme = kimSection.getByRole('switch', { name: new RegExp(`^${msg('groups.permissions.key.changeTheme.label')}`) });
+	await expect(theme).toHaveAttribute('aria-checked', 'true');
+	await expect(kimSection.getByRole('switch', { name: new RegExp(`^${msg('groups.permissions.key.uploadTexts.label')}`) })).toBeDisabled();
+	await theme.click();
+	await expect(theme).toHaveAttribute('aria-checked', 'false');
+	await expect(kimSection.getByRole('status')).toHaveText(msg('groups.permissions.saved'));
 	await expectNoSidewaysScroll(kimPage, 'a group’s permissions as its group admin');
 
 	// The member: notes instead of the controls, and the server refuses.

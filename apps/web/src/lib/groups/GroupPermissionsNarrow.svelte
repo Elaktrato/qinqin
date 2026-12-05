@@ -5,7 +5,7 @@
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { groupPermissions, narrowGroupPermissions, type GroupPermissions, type PermissionKey } from '#lib/api/permissions.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { CheckRow, Section } from '#lib/ui/index.ts';
+	import { Section, SwitchRow } from '#lib/ui/index.ts';
 	import { narrowRows } from './permissionsView';
 
 	let { groupId }: { groupId: number } = $props();
@@ -16,23 +16,33 @@
 	let busy = $state(false);
 	const rows = $derived(data ? narrowRows(data) : []);
 
+	// Bumped by every save: a load that answers after a save is older than what the save returned and is dropped, so
+	// it can never put back the state the person just changed (#369).
+	let writes = 0;
+
 	$effect(() => {
 		const id = groupId;
+		const at = writes;
 		groupPermissions(id).then(
-			(d) => (data = d),
-			(err) => (error = errorText(err, t('groups.permissions.loadFailed')))
+			(d) => {
+				if (at === writes) data = d;
+			},
+			(err) => {
+				if (at === writes) error = errorText(err, t('groups.permissions.loadFailed'));
+			}
 		);
 	});
 
 	async function toggle(key: PermissionKey, on: boolean): Promise<void> {
 		if (busy) return;
 		busy = true;
+		writes++;
 		error = '';
-		notice = '';
 		try {
 			data = await narrowGroupPermissions(groupId, { [key]: !on });
 			notice = t('groups.permissions.saved');
 		} catch (err) {
+			notice = '';
 			error = errorText(err, t('groups.permissions.saveFailed'));
 		} finally {
 			busy = false;
@@ -46,7 +56,7 @@
 	<p class="notice" role="status">{notice}</p>
 	<div class="rows">
 		{#each rows as row (row.key)}
-			<CheckRow
+			<SwitchRow
 				label={row.label}
 				checked={row.on}
 				sub={row.note ? `${row.hint} ${row.note}` : row.hint}
@@ -58,7 +68,7 @@
 </Section>
 
 <style>
-	/* Open style (design §5, #369): the permissions as check rows with their hint as the sub line. */
+	/* Open style (design §5, #369): the permissions as switch rows with their hint as the sub line. */
 	.muted {
 		color: var(--readable-muted);
 	}

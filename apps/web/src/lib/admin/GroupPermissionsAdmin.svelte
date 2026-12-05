@@ -22,23 +22,32 @@
 	let busy = $state(false);
 	const rows = $derived(data ? adminGroupRows(data) : []);
 
+	// Bumped by every save: a load that answers after a save is dropped (it is older than what the save returned).
+	let writes = 0;
+
 	$effect(() => {
 		const id = groupId;
+		const at = writes;
 		adminGroupPermissions(id).then(
-			(d) => (data = d),
-			(err) => (error = errorText(err, t('groups.permissions.loadFailed')))
+			(d) => {
+				if (at === writes) data = d;
+			},
+			(err) => {
+				if (at === writes) error = errorText(err, t('groups.permissions.loadFailed'));
+			}
 		);
 	});
 
 	async function save(change: Parameters<typeof setAdminGroupPermissions>[1]): Promise<void> {
 		if (busy) return;
 		busy = true;
+		writes++;
 		error = '';
-		notice = '';
 		try {
 			data = await setAdminGroupPermissions(groupId, change);
 			notice = t('groups.permissions.saved');
 		} catch (err) {
+			notice = '';
 			error = errorText(err, t('groups.permissions.saveFailed'));
 		} finally {
 			busy = false;
