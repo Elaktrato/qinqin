@@ -20,6 +20,7 @@
 	import AdminSettings from '#lib/settings/AdminSettings.svelte';
 	import AiSettings from '#lib/settings/AiSettings.svelte';
 	import AudioSettings from '#lib/settings/AudioSettings.svelte';
+	import SpeakingSettings from '#lib/settings/SpeakingSettings.svelte';
 	import AiVoiceSettings from '#lib/settings/AiVoiceSettings.svelte';
 	import FeedbackSettings from '#lib/settings/FeedbackSettings.svelte';
 	import HintSettings from '#lib/settings/HintSettings.svelte';
@@ -363,6 +364,8 @@
 						await session.workspaces.setSettings(active.id, patch);
 					}}
 				/>
+				<!-- Speaking (#136): the microphone and Keep my recordings, settings of this device. -->
+				<SpeakingSettings />
 			</Section>
 		{/if}
 
