@@ -101,6 +101,7 @@
 				</SectionHeading>
 				{#each level.groups as group (group.packId)}
 					{#if level.groups.length > 1}<h3 class="pack">{group.packName}</h3>{/if}
+					{@const marked = group.lessons.some((l) => pointGlyph(l.title, l.summary).glyph !== null)}
 					<ul class="lessons">
 						{#each group.lessons as lesson (lesson.id)}
 							{@const mark = pointGlyph(lesson.title, lesson.summary)}
@@ -114,7 +115,7 @@
 									chevron={false}
 								>
 									{#snippet lead()}
-										<span class="mark">
+										<span class:mark={marked}>
 											{#if mark.glyph}<StageMark glyph={mark.glyph} stage={lesson.stage} {lang} size={17} />{/if}
 										</span>
 									{/snippet}
