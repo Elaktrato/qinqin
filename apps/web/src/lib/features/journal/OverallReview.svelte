@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { onMount } from 'svelte';
 	import { answeredBy } from './answeredBy';
 	import { loadProviderNames } from './providerNames';
 	import type { Review } from './types';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	let {

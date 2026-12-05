@@ -6,8 +6,8 @@
 	//
 	// API: <CharTile glyph stage href reading? readingLang? lang? />
 	//   stage  from lib/stages (charStage), never computed here
-	import { t } from '$lib/i18n';
-	import { stageLabel, type Stage } from '$lib/stages/stages';
+	import { t } from '#lib/i18n/index.ts';
+	import { stageLabel, type Stage } from '#lib/stages/stages.ts';
 
 	let {
 		glyph,

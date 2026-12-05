@@ -1,9 +1,9 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import GradeBar from './GradeBar.svelte';
-import { testContext } from '$lib/testing/context';
-import { ShortcutStore } from '$lib/shortcuts/store.svelte';
-import source from '$lib/ui/GradeRow.svelte?raw';
+import { testContext } from '#lib/testing/context.ts';
+import { ShortcutStore } from '#lib/shortcuts/store.svelte.ts';
+import source from '#lib/ui/GradeRow.svelte?raw';
 
 afterEach(cleanup);
 

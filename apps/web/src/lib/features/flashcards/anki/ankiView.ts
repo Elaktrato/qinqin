@@ -1,7 +1,7 @@
 // Pure helpers of the Anki import screen (#60): the field choices, the sample word and the deck choices.
-import { t } from '$lib/i18n';
-import type { AnkiMapping, AnkiNoteType } from '$lib/api/ankiImport';
-import { GENERAL_DECK_ID } from '$lib/studycore/types';
+import { t } from '#lib/i18n/index.ts';
+import type { AnkiMapping, AnkiNoteType } from '#lib/api/ankiImport.ts';
+import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 
 /** The written-form and reading choices of a note type: every field by its position. */
 export function mappingOptions(fields: readonly string[]): { written: { value: string; label: string }[] } {

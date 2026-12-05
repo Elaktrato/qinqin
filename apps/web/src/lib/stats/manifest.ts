@@ -1,16 +1,16 @@
 // Stats as a core feature (#295, lib/features): its widgets, on Stats and Home only while Stats is on. The pages
 // are the routes /stats, /stats/week and /stats/characters, which FeatureGate guards in routes/stats/+layout.svelte.
 // The components stay in lib/widgets.
-import type { FeatureDef } from '$lib/features';
-import { t } from '$lib/i18n';
-import { hasCharacterMap } from '$lib/languages/profiles';
-import ActivityHeatmap from '$lib/activity/ActivityHeatmap.svelte';
-import ActivityHome from '$lib/widgets/ActivityHome.svelte';
-import CharacterMapSummary from '$lib/widgets/CharacterMapSummary.svelte';
-import ReviewsPerDayWidget from '$lib/widgets/ReviewsPerDayWidget.svelte';
-import ReviewForecastWidget from '$lib/widgets/ReviewForecastWidget.svelte';
-import ReviewForecastHome from '$lib/widgets/ReviewForecastHome.svelte';
-import SummaryWidget from '$lib/widgets/SummaryWidget.svelte';
+import type { FeatureDef } from '#lib/features/index.ts';
+import { t } from '#lib/i18n/index.ts';
+import { hasCharacterMap } from '#lib/languages/profiles.ts';
+import ActivityHeatmap from '#lib/activity/ActivityHeatmap.svelte';
+import ActivityHome from '#lib/widgets/ActivityHome.svelte';
+import CharacterMapSummary from '#lib/widgets/CharacterMapSummary.svelte';
+import ReviewsPerDayWidget from '#lib/widgets/ReviewsPerDayWidget.svelte';
+import ReviewForecastWidget from '#lib/widgets/ReviewForecastWidget.svelte';
+import ReviewForecastHome from '#lib/widgets/ReviewForecastHome.svelte';
+import SummaryWidget from '#lib/widgets/SummaryWidget.svelte';
 
 export const statsDef: FeatureDef = {
 	widgets: [

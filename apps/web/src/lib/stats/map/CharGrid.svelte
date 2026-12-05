@@ -1,5 +1,5 @@
 <script module lang="ts">
-	import { nextBatchOwner } from '$lib/studycore/mapGrid';
+	import { nextBatchOwner } from '#lib/studycore/mapGrid.ts';
 
 	interface BatchJob {
 		order: number;
@@ -39,15 +39,15 @@
 
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import type { CellState } from '$lib/studycore/charGroups';
+	import { t } from '#lib/i18n/index.ts';
+	import type { CellState } from '#lib/studycore/charGroups.ts';
 	import {
 		STAGE_INFO,
 		columnCount,
 		gridMove,
 		renderedCount,
 		type TipRequest
-	} from '$lib/studycore/mapGrid';
+	} from '#lib/studycore/mapGrid.ts';
 
 	let {
 		sectionId,

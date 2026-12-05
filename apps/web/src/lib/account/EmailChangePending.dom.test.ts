@@ -1,11 +1,11 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/account', () => ({ cancelEmailChange: vi.fn() }));
-vi.mock('$lib/api/mfa', () => ({ verifyEmailCode: vi.fn(), resendEmailCode: vi.fn() }));
-import { cancelEmailChange, type EmailChange } from '$lib/api/account';
-import { verifyEmailCode } from '$lib/api/mfa';
+vi.mock('#lib/api/account.ts', () => ({ cancelEmailChange: vi.fn() }));
+vi.mock('#lib/api/mfa.ts', () => ({ verifyEmailCode: vi.fn(), resendEmailCode: vi.fn() }));
+import { cancelEmailChange, type EmailChange } from '#lib/api/account.ts';
+import { verifyEmailCode } from '#lib/api/mfa.ts';
 import EmailChangePending from './EmailChangePending.svelte';
 
 // The pending change of a confirmed address on the account screen (#378).

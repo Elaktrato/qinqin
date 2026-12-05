@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ListedTheme, ThemesAnswer } from '$lib/api/themes';
+import type { ListedTheme, ThemesAnswer } from '#lib/api/themes.ts';
 import { LAST_TOKENS_KEY, THEME_ANIM_CLASS, loadLastTokens } from './apply';
 import { FALLBACK_THEMES } from './fallback';
 import { createThemeStore, type ThemeStoreDeps } from './store.svelte';

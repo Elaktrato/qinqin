@@ -4,8 +4,8 @@
 	// default, the owner's decision; never on a vacation day). The decks or level and the card types are the
 	// modal's. Start practice hands the choice to the modal, which starts the session. Phone first: every group
 	// wraps; no romanised text is shown.
-	import { t } from '$lib/i18n';
-	import { Button, Field } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Field } from '#lib/ui/index.ts';
 	import { scheduleIndex } from '../decks/deckStats';
 	import {
 		DEFAULT_PRACTICE_SIZE,
@@ -18,8 +18,8 @@
 		type PracticeScope
 	} from '../session/practicePlan';
 	import type { PracticeConfig } from '../session/practiceSession';
-	import type { StudyContext } from '$lib/studycore/studyContext';
-	import type { PracticeEvent, ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
+	import type { StudyContext } from '#lib/studycore/studyContext.ts';
+	import type { PracticeEvent, ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
 
 	interface Props {
 		cards: readonly StudyCard[];

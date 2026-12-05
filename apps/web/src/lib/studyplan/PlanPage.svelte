@@ -3,18 +3,18 @@
 	// needs, whether the learner is on track, and the two offers (the daily goal, the new-card limit), each asked first.
 	// The rules are progress.ts and pace.ts (docs/contracts/studyplan/); the words are planText.ts; the load is
 	// load.ts. This component lays them out and writes the target, the goal and the limit when the learner says so.
-	import { t } from '$lib/i18n';
-	import { formatDay, formatNumber } from '$lib/i18n/format';
-	import { errorText } from '$lib/api/apiErrors';
-	import { getSchemes } from '$lib/api/schemes';
-	import type { Scheme } from '$lib/api/types';
-	import { useSession } from '$lib/context/context';
-	import { Button, Chip, Dialog, Field, Section, Select } from '$lib/ui';
-	import { saveWorkspaceLimits } from '$lib/features/flashcards/commands/settings';
-	import { planGoalEdit } from '$lib/goals/goals';
-	import { deleteStudyPlan, saveGoals, saveStudyPlan } from '$lib/studycore/commands/keyed';
-	import { getStudyData, onStudyChange, touches } from '$lib/studycore/data';
-	import { onContextStale } from '$lib/studycore/currentContext';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDay, formatNumber } from '#lib/i18n/format.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { getSchemes } from '#lib/api/schemes.ts';
+	import type { Scheme } from '#lib/api/types.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { Button, Chip, Dialog, Field, Section, Select } from '#lib/ui/index.ts';
+	import { saveWorkspaceLimits } from '#lib/features/flashcards/commands/settings.ts';
+	import { planGoalEdit } from '#lib/goals/goals.ts';
+	import { deleteStudyPlan, saveGoals, saveStudyPlan } from '#lib/studycore/commands/keyed.ts';
+	import { getStudyData, onStudyChange, touches } from '#lib/studycore/data.ts';
+	import { onContextStale } from '#lib/studycore/currentContext.ts';
 	import { initialChoice, levelOptions, listOptions, type FormChoice } from './form';
 	import { loadStudyPlan, type PlanView } from './load';
 	import { goalOffer, limitOffer } from './offers';

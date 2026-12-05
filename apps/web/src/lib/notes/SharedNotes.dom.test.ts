@@ -1,14 +1,14 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { SharedNote } from '$lib/api/sharedNotes';
+import type { SharedNote } from '#lib/api/sharedNotes.ts';
 
 // The entry page's shared mnemonics (#332): order, anonymity, votes, copy into my note, sharing, withdrawing.
-vi.mock('$lib/api/sharedNotes', async (orig) => {
-	const real = await orig<typeof import('$lib/api/sharedNotes')>();
+vi.mock('#lib/api/sharedNotes.ts', async (orig) => {
+	const real = await orig<typeof import('#lib/api/sharedNotes.ts')>();
 	return { ...real, loadSharedNotes: vi.fn(), publishSharedNote: vi.fn(), editSharedNote: vi.fn(), withdrawSharedNote: vi.fn(), voteSharedNote: vi.fn() };
 });
-vi.mock('$lib/api/groups', async (orig) => {
-	const real = await orig<typeof import('$lib/api/groups')>();
+vi.mock('#lib/api/groups.ts', async (orig) => {
+	const real = await orig<typeof import('#lib/api/groups.ts')>();
 	return { ...real, myGroups: vi.fn() };
 });
 vi.mock('./store', async (orig) => {
@@ -16,8 +16,8 @@ vi.mock('./store', async (orig) => {
 	return { ...real, loadNote: vi.fn(), saveNote: vi.fn() };
 });
 
-import * as api from '$lib/api/sharedNotes';
-import * as groups from '$lib/api/groups';
+import * as api from '#lib/api/sharedNotes.ts';
+import * as groups from '#lib/api/groups.ts';
 import { loadNote, saveNote } from './store';
 import SharedNotes from './SharedNotes.svelte';
 

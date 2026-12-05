@@ -10,7 +10,7 @@
 	//   ring         { value, stage } from lib/entry/entryMastery (stage module); absent: no ring
 	//   selected     the row whose entry is open beside the list (aria-current)
 	//   onclick      also runs on a link row (the caller may cancel the navigation)
-	import type { Stage } from '$lib/stages/stages';
+	import type { Stage } from '#lib/stages/stages.ts';
 	import MasteryRing from './MasteryRing.svelte';
 	import TagList from './TagList.svelte';
 	import type { TagItem } from './tags';

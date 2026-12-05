@@ -1,29 +1,29 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { readingBeside } from '$lib/entry/displayForm';
+	import { t } from '#lib/i18n/index.ts';
+	import { readingBeside } from '#lib/entry/displayForm.ts';
 	import { goto } from '$app/navigation';
-	import { getSchemes } from '$lib/api/schemes';
-	import type { EntryBase } from '$lib/api/types';
-	import { WORD_STATES } from '$lib/stats/wordStates';
-	import { wordStage } from '$lib/stages/stages';
-	import { errorText } from '$lib/api/apiErrors';
+	import { getSchemes } from '#lib/api/schemes.ts';
+	import type { EntryBase } from '#lib/api/types.ts';
+	import { WORD_STATES } from '#lib/stats/wordStates.ts';
+	import { wordStage } from '#lib/stages/stages.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { saveConfig } from '../session/session';
-	import { here } from '$lib/routing/here';
-	import { PartialPushError } from '$lib/sync/push';
-	import { loadRawStudyData } from '$lib/studycore/data';
-	import { pushStudy } from '$lib/studycore/commands/write';
-	import { GENERAL_DECK_ID } from '$lib/studycore/types';
-	import { glossLang, studyLang, wordReadingLang, readingLang } from '$lib/i18n/lang';
+	import { here } from '#lib/routing/here.ts';
+	import { PartialPushError } from '#lib/sync/push.ts';
+	import { loadRawStudyData } from '#lib/studycore/data.ts';
+	import { pushStudy } from '#lib/studycore/commands/write.ts';
+	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+	import { glossLang, studyLang, wordReadingLang, readingLang } from '#lib/i18n/lang.ts';
 	import { flashcardsHref, type FlashcardsRoute } from '../route';
 	import { addPlanRows, planAddToDeck } from './addToDeck';
 	import { createDecksData } from './decksData.svelte';
 	import { loadLevelItems } from './systemDeckItems';
 	import { levelDecks, ownedLevelDeckId, type LevelDeck } from './systemDecks';
 	import { levelSessionConfig, loadedSetup } from './studyStart';
-	import { Button, Select } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
+	import { Button, Select } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	const roman = useRomanisation();
 
 	// A read-only level deck: its items with the learner's state, a level

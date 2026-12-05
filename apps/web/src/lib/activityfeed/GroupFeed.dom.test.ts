@@ -1,8 +1,8 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/activityFeed', () => ({
+vi.mock('#lib/api/activityFeed.ts', () => ({
 	groupFeed: vi.fn(),
 	feedPreview: vi.fn(),
 	loadFeedSharing: vi.fn(),
@@ -10,8 +10,8 @@ vi.mock('$lib/api/activityFeed', () => ({
 	reactToItem: vi.fn()
 }));
 
-import * as api from '$lib/api/activityFeed';
-import type { FeedItem } from '$lib/api/activityFeed';
+import * as api from '#lib/api/activityFeed.ts';
+import type { FeedItem } from '#lib/api/activityFeed.ts';
 import GroupFeed from './GroupFeed.svelte';
 
 let ctx: TestContext = testContext();

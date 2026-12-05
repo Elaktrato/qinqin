@@ -2,9 +2,9 @@
 // state, each unit's lessons with a label and a link while open, the actions on a unit (the unit test, "Add these as
 // cards" for a skipped unit), the section exam, and the word-count milestones along the path (Ruling 26). Pure.
 
-import type { Course, CourseLesson, CourseTitle } from '$lib/api/courses';
-import { t } from '$lib/i18n';
-import { NEXT_TEST, type CourseState, type LessonStatus, type Status } from '$lib/studycore/courseProgress';
+import type { Course, CourseLesson, CourseTitle } from '#lib/api/courses.ts';
+import { t } from '#lib/i18n/index.ts';
+import { NEXT_TEST, type CourseState, type LessonStatus, type Status } from '#lib/studycore/courseProgress.ts';
 import { courseHref } from './route';
 import { placementFirst } from './tests';
 

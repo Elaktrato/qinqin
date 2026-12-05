@@ -3,12 +3,12 @@
 // importer took out, flags with a tag what the author removed (never deleting it), and writes the deck row's
 // `shared` member (kept in the row's extra) so the next update knows what the last import put in.
 
-import type { ResolvedWord } from '$lib/api/sharedDecks';
-import { cardRow, deckRow, settingsRow, studyKey } from '$lib/studycore/rows';
-import { extraOf, studyWrite, type StudySnapshot, type StudyWrite } from '$lib/studycore/plan';
-import { addTag, hasTag, removeTag } from '$lib/studycore/tags';
-import type { Deck, OptInKind, StudyCard } from '$lib/studycore/types';
-import type { DeckSettings } from '$lib/studycore/deckSettings';
+import type { ResolvedWord } from '#lib/api/sharedDecks.ts';
+import { cardRow, deckRow, settingsRow, studyKey } from '#lib/studycore/rows.ts';
+import { extraOf, studyWrite, type StudySnapshot, type StudyWrite } from '#lib/studycore/plan.ts';
+import { addTag, hasTag, removeTag } from '#lib/studycore/tags.ts';
+import type { Deck, OptInKind, StudyCard } from '#lib/studycore/types.ts';
+import type { DeckSettings } from '#lib/studycore/deckSettings.ts';
 import { addPlanRows, planAddToDeck, type AddItem } from '../decks/addToDeck';
 import { cleanCardTypes, type DeckWord } from './deckFile';
 

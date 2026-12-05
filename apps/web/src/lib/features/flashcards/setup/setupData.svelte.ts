@@ -7,19 +7,19 @@
 // session's eligibility index knows the words too (#288): the counts then only
 // promise cards the session shows.
 
-import type { Session } from '$lib/context/session.svelte';
-import { errorText } from '$lib/api/apiErrors';
-import { getSchemeEntries, getSchemes } from '$lib/api/schemes';
-import type { EntryBase, Scheme } from '$lib/api/types';
-import { t } from '$lib/i18n';
-import { contextForData, currentContext } from '$lib/studycore/currentContext';
-import { loadStudyData, loadStudyHistory } from '$lib/studycore/data';
-import type { DeckSettings } from '$lib/studycore/deckSettings';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { activeWeights } from '$lib/studycore/readModel';
-import type { StudyContext } from '$lib/studycore/studyContext';
-import type { Deck, PracticeEvent, ReviewEvent, StudyCard, StudyHistory } from '$lib/studycore/types';
-import type { VacationPeriod } from '$lib/studycore/vacation';
+import type { Session } from '#lib/context/session.svelte.ts';
+import { errorText } from '#lib/api/apiErrors.ts';
+import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
+import type { EntryBase, Scheme } from '#lib/api/types.ts';
+import { t } from '#lib/i18n/index.ts';
+import { contextForData, currentContext } from '#lib/studycore/currentContext.ts';
+import { loadStudyData, loadStudyHistory } from '#lib/studycore/data.ts';
+import type { DeckSettings } from '#lib/studycore/deckSettings.ts';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { activeWeights } from '#lib/studycore/readModel.ts';
+import type { StudyContext } from '#lib/studycore/studyContext.ts';
+import type { Deck, PracticeEvent, ReviewEvent, StudyCard, StudyHistory } from '#lib/studycore/types.ts';
+import type { VacationPeriod } from '#lib/studycore/vacation.ts';
 import { companionEntryIds } from '../session/eligibility.svelte';
 
 export type SetupDataStatus = 'no-workspace' | 'loading' | 'ready' | 'error';

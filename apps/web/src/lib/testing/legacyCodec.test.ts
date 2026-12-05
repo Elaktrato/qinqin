@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../docs/contracts/backup/study-rows.json';
-import { foreignCard, parseRow, bodyOf, type StudyCollection } from '$lib/studycore/rows';
+import { foreignCard, parseRow, bodyOf, type StudyCollection } from '#lib/studycore/rows.ts';
 import { fromLegacy, legacyFamily, toLegacy, typedPull } from './legacyCodec';
 
 interface Case {

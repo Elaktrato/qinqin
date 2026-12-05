@@ -80,7 +80,7 @@ mapped back with `inverse`), with the **default FSRS weights** `default_w` (neve
 set). The result: `due`, `stability`, `difficulty`, `state` (0 New, 1 Learning, 2 Review, 3 Relearning) and the
 number of `answers`.
 
-**Retrievability** at `now`: `forgetting_curve(w, elapsed, stability)` (ts-fsrs) with
+**Retrievability** at `now`: `forgettingCurve(w, elapsed, stability)` (ts-fsrs, `ts-fsrs/models/fsrs-6`) with
 `elapsed = max(0, v(now) − f_last) / 86 400 000` days, `f_last` the study-clock instant of the last answer as fed.
 
 The fixture is generated from plain ts-fsrs by an oracle that shares no code with the web module

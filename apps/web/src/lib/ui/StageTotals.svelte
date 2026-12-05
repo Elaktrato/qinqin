@@ -6,8 +6,8 @@
 	// API: <StageTotals counts label />
 	//   counts  Record<StudiedStage, number>
 	//   label   the list's accessible name
-	import { formatNumber } from '$lib/i18n/format';
-	import { STUDIED_STAGES, stageLabel, type StudiedStage } from '$lib/stages/stages';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import { STUDIED_STAGES, stageLabel, type StudiedStage } from '#lib/stages/stages.ts';
 
 	let { counts, label }: { counts: Readonly<Record<StudiedStage, number>>; label: string } = $props();
 </script>

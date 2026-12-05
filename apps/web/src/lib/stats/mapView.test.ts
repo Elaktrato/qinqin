@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { CharRow, Scheme } from '$lib/api/types';
-import type { SchemeLevelMembers } from '$lib/studycore/charGroups';
+import type { CharRow, Scheme } from '#lib/api/types.ts';
+import type { SchemeLevelMembers } from '#lib/studycore/charGroups.ts';
 import { readMasteryMap } from './mapGrading';
 import { FOCUS_OUTSIDE, focusOptions, mapChars, outsideSectionLabel, readFocus, studyLevels, withOutsideLabel } from './mapView';
 

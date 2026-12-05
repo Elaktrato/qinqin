@@ -1,13 +1,13 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/account', () => ({ accountDeletionPreview: vi.fn(), deleteAccount: vi.fn() }));
-vi.mock('$lib/api/backup', () => ({ downloadMyData: vi.fn() }));
+vi.mock('#lib/api/account.ts', () => ({ accountDeletionPreview: vi.fn(), deleteAccount: vi.fn() }));
+vi.mock('#lib/api/backup.ts', () => ({ downloadMyData: vi.fn() }));
 
-import { accountDeletionPreview, deleteAccount } from '$lib/api/account';
-import { ApiError } from '$lib/api/client';
-import { deferred, escape, pressEnter } from '$lib/ui/testing/dialogForm';
+import { accountDeletionPreview, deleteAccount } from '#lib/api/account.ts';
+import { ApiError } from '#lib/api/client.ts';
+import { deferred, escape, pressEnter } from '#lib/ui/testing/dialogForm.ts';
 import DeleteAccountDialog from './DeleteAccountDialog.svelte';
 
 let ctx: TestContext = testContext();

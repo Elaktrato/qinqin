@@ -3,8 +3,8 @@
 	// the close button or a drag down closes it) listing the shortcuts of the scopes the current screen
 	// entered, then the ones that work everywhere, each with the learner's own keys, and a link to
 	// Settings → Keyboard. The root layout opens it on `?` and from the account menu.
-	import { t } from '$lib/i18n';
-	import Sheet from '$lib/ui/Sheet.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import Sheet from '#lib/ui/Sheet.svelte';
 	import ShortcutKeys from './ShortcutKeys.svelte';
 	import { SHORTCUTS, scopeDef, type ScopeId } from './registry';
 	import type { ShortcutStore } from './store.svelte';

@@ -1,29 +1,29 @@
-import type { Timelines } from '$lib/weekly/replay';
+import type { Timelines } from '#lib/weekly/replay.ts';
 import type { Reached } from './reached';
-import { StudyDays } from '$lib/time/studyDays';
+import { StudyDays } from '#lib/time/studyDays.ts';
 import type { MockInstance } from 'vitest';
-import { studyDay as studyDayOf } from '$lib/time/studyDay';
+import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
-import { EventLog } from '$lib/events';
-import { newSession, studyContext, type TestContext } from '$lib/testing/context';
+import { EventLog } from '#lib/events/index.ts';
+import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
 import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
 }));
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(async () => []), getSchemeEntries: vi.fn(), fetchSchemeCharacters: vi.fn() }));
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(async () => []), getSchemeEntries: vi.fn(), fetchSchemeCharacters: vi.fn() }));
 
-import type { CharRow } from '$lib/api/types';
-import type { StudyEvent } from '$lib/events';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { GENERAL_DECK_ID } from '$lib/studycore/types';
-import { IDENTITY_CLOCK } from '$lib/studycore/studyClock';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
-import { studyDay } from '$lib/time/studyDay';
-import { replayStats, timelinesFor } from '$lib/weekly/replay';
+import type { CharRow } from '#lib/api/types.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
+import { replayStats, timelinesFor } from '#lib/weekly/replay.ts';
 import { enabledFamilies } from './catalogue';
 import { loadMilestones } from './loadMilestones';
 import { reachedFromLog, reachedStats } from './reached';

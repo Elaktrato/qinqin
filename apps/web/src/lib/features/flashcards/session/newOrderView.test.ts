@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { FrequencyPack, Scheme } from '$lib/api/types';
+import type { FrequencyPack, Scheme } from '#lib/api/types.ts';
 import {
 	mixedNote,
 	offlineNote,

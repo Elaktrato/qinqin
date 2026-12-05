@@ -7,8 +7,8 @@
 	//
 	// API: <SharedNotes entryId entryLanguage workspaceId oncopied />
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { myGroups, type GroupView } from '$lib/api/groups';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { myGroups, type GroupView } from '#lib/api/groups.ts';
 	import {
 		editSharedNote,
 		loadSharedNotes,
@@ -16,11 +16,11 @@
 		voteSharedNote,
 		withdrawSharedNote,
 		type SharedNote
-	} from '$lib/api/sharedNotes';
-	import { getLanguage, t } from '$lib/i18n';
-	import BlockDialog from '$lib/safety/BlockDialog.svelte';
-	import ReportDialog from '$lib/safety/ReportDialog.svelte';
-	import { Button } from '$lib/ui';
+	} from '#lib/api/sharedNotes.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
+	import BlockDialog from '#lib/safety/BlockDialog.svelte';
+	import ReportDialog from '#lib/safety/ReportDialog.svelte';
+	import { Button } from '#lib/ui/index.ts';
 	import { cleanSharedText, copyIntoNote, orderByLocale, SHARED_NOTE_LIMITS } from './sharedNotes';
 	import { loadNote, NoteTooLongError, saveNote } from './store';
 

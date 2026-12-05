@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onDestroy, onMount, tick } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { ApiError } from '$lib/api/client';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { ApiError } from '#lib/api/client.ts';
 	import {
 		applyUpdate,
 		getApplyStatus,
@@ -9,13 +9,13 @@
 		testUpdateProvider,
 		type ApplyStatus,
 		type UpdateAttempt
-	} from '$lib/api/adminUpdate';
-	import { getVersion } from '$lib/api/version';
-	import { useApp } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { formatDateTime, formatList } from '$lib/i18n/format';
-	import { adminSectionHref } from '$lib/settings/tabs';
-	import { Button } from '$lib/ui';
+	} from '#lib/api/adminUpdate.ts';
+	import { getVersion } from '#lib/api/version.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDateTime, formatList } from '#lib/i18n/format.ts';
+	import { adminSectionHref } from '#lib/settings/tabs.ts';
+	import { Button } from '#lib/ui/index.ts';
 	import ReauthFields from './ReauthFields.svelte';
 	import { reauthBody, reauthFocus, reauthNeedsCode } from './reauth';
 	import {

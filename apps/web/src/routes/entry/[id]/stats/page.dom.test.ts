@@ -1,29 +1,29 @@
 // The character stats page (#399, CharStats board): the ring, the counts, memory over time, the score per card kind
 // and the words that carry the character; an empty state for a character never studied.
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { CharStats } from '$lib/entry/charStats';
+import type { CharStats } from '#lib/entry/charStats.ts';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
-vi.mock('$lib/api/entries', () => ({ getEntry: vi.fn() }));
-vi.mock('$lib/studycore/data', async (orig) => ({
-	...(await orig<typeof import('$lib/studycore/data')>()),
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
+vi.mock('#lib/api/entries.ts', () => ({ getEntry: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn(async () => ({ cards: [], reviews: [] }))
 }));
-vi.mock('$lib/studycore/readModel', async (orig) => ({
-	...(await orig<typeof import('$lib/studycore/readModel')>()),
+vi.mock('#lib/studycore/readModel.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/studycore/readModel.ts')>()),
 	activeWeights: vi.fn(() => [])
 }));
-vi.mock('$lib/studycore/currentContext', async (orig) => ({
-	...(await orig<typeof import('$lib/studycore/currentContext')>()),
+vi.mock('#lib/studycore/currentContext.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/studycore/currentContext.ts')>()),
 	contextForData: vi.fn(() => ({ clock: {} }))
 }));
-vi.mock('$lib/entry/charStats', () => ({ charStats: vi.fn() }));
+vi.mock('#lib/entry/charStats.ts', () => ({ charStats: vi.fn() }));
 
-import { getEntry } from '$lib/api/entries';
-import { charStats } from '$lib/entry/charStats';
-import { page } from '$lib/testing/appState.svelte';
+import { getEntry } from '#lib/api/entries.ts';
+import { charStats } from '#lib/entry/charStats.ts';
+import { page } from '#lib/testing/appState.svelte.ts';
 import Page from './+page.svelte';
 
 let ctx: TestContext = testContext();

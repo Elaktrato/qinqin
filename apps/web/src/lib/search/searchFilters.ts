@@ -1,5 +1,5 @@
-import type { Scheme } from '$lib/api/types';
-import type { Tone } from '$lib/exercises/tones';
+import type { Scheme } from '#lib/api/types.ts';
+import type { Tone } from '#lib/exercises/tones.ts';
 import type { DictionaryTab } from './dictionaryView';
 
 /** The filters of the search page, mirrored in the URL. '' means unset. */
@@ -13,7 +13,7 @@ export const KINDS = ['character', 'word'] as const;
 /** The URL's kinds: the server's two, and `notes` (the My notes tab, #361), never sent to the server. */
 const URL_KINDS: readonly string[] = [...KINDS, 'notes'];
 
-export function filtersFromParams(params: URLSearchParams): SearchFilters {
+export function filtersFromParams(params: Pick<URLSearchParams, 'get'>): SearchFilters {
 	const rawKind = params.get('kind') ?? '';
 	const kind = URL_KINDS.includes(rawKind) ? rawKind : '';
 	const scheme = params.get('scheme') ?? '';
@@ -66,7 +66,7 @@ export function filterHref(q: string, f: SearchFilters, entryId?: number | null)
 }
 
 /** selectedFromParams: the `e` entry id, or null when it is not a positive safe integer. */
-export function selectedFromParams(params: URLSearchParams): number | null {
+export function selectedFromParams(params: Pick<URLSearchParams, 'get'>): number | null {
 	const raw = params.get('e');
 	if (raw === null || !/^[1-9]\d*$/.test(raw)) return null;
 	const n = Number(raw);
@@ -109,7 +109,7 @@ export function kindOfTab(tab: DictionaryTab): string {
 }
 
 /** toneFromParams: the chosen tone of a syllable search (1–5), 0 for every tone, null when the URL has none. */
-export function toneFromParams(params: URLSearchParams): Tone | 0 | null {
+export function toneFromParams(params: Pick<URLSearchParams, 'get'>): Tone | 0 | null {
 	const raw = params.get('tone');
 	return raw !== null && /^[0-5]$/.test(raw) ? (Number(raw) as Tone | 0) : null;
 }

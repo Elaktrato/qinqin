@@ -5,9 +5,9 @@
 // and record the means in docs/superpowers/plans/2026-11-30-305-card-browser.md.
 import { describe, test } from 'vitest';
 
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { IDENTITY_CLOCK } from '$lib/studycore/studyClock';
-import { bigEnv, bigWorkspace } from '$lib/testing/bigWorkspace';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
+import { bigEnv, bigWorkspace } from '#lib/testing/bigWorkspace.ts';
 import { scheduleIndex } from '../decks/deckStats';
 import { buildRows, cardFacts } from './browseRows';
 import { filterRows, parseQuery } from './query';

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import words from '../../../../../../../docs/contracts/counters/words.json';
-import { romanisationView } from '$lib/languages/useRomanisation';
-import { ROMANISATION_DEFAULTS } from '$lib/languages/romanisation';
+import { romanisationView } from '#lib/languages/useRomanisation.ts';
+import { ROMANISATION_DEFAULTS } from '#lib/languages/romanisation.ts';
 import { parseWords } from './words';
 import { measureAnswer, nounItems, otherAnswers, phraseOf } from './nounItems';
 

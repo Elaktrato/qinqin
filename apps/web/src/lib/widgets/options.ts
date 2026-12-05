@@ -5,7 +5,7 @@
 // first so keys another device wrote meanwhile survive.
 // Contract: docs/contracts/settings/README.md, widget-options.json.
 
-import { keyedData } from '$lib/sync/keyed';
+import { keyedData } from '#lib/sync/keyed.ts';
 
 export const WIDGET_OPTIONS_KEY = 'widget-options';
 export const HEATMAP_LAYOUTS = ['garden', 'month', 'week'] as const;

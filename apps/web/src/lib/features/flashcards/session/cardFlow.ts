@@ -2,15 +2,15 @@
 // an item can be shown, and the small derived values the card components
 // need. Kept out of the Svelte pages so they are covered by tests.
 
-import { profileOf } from '$lib/languages/profiles';
-import type { StudyContext } from '$lib/studycore/studyContext';
-import type { StudyClock } from '$lib/studycore/studyClock';
+import { profileOf } from '#lib/languages/profiles.ts';
+import type { StudyContext } from '#lib/studycore/studyContext.ts';
+import type { StudyClock } from '#lib/studycore/studyClock.ts';
 import { planCompanions } from './companions';
 import type { LevelQueueItem } from './levelQueue';
-import { scheduleFor } from '$lib/studycore/scheduler';
+import { scheduleFor } from '#lib/studycore/scheduler.ts';
 import { queueCandidates } from './queue';
-import { dayCountsCached } from '$lib/studycore/limits';
-import type { ClozeMode } from '$lib/exercises/cloze';
+import { dayCountsCached } from '#lib/studycore/limits.ts';
+import type { ClozeMode } from '#lib/exercises/cloze.ts';
 import {
 	admitSession,
 	buildSessionQueue,
@@ -19,11 +19,11 @@ import {
 	type QueueEntry
 } from './sessionQueue';
 
-import { enabledKinds, type DeckSettings } from '$lib/studycore/deckSettings';
+import { enabledKinds, type DeckSettings } from '#lib/studycore/deckSettings.ts';
 import { buriedNow, buries, type Buried } from './siblings';
-import { eligibleForTone, pinyinReadings } from '$lib/exercises/tones';
-import { tierFor, type SaladTier } from '$lib/exercises/wordSalad';
-import { writableChars } from '$lib/exercises/writing';
+import { eligibleForTone, pinyinReadings } from '#lib/exercises/tones.ts';
+import { tierFor, type SaladTier } from '#lib/exercises/wordSalad.ts';
+import { writableChars } from '#lib/exercises/writing.ts';
 import {
 	GENERAL_DECK_ID,
 	OPT_IN_KINDS,
@@ -33,7 +33,7 @@ import {
 	type ReviewMeta,
 	type StudyCard,
 	type StudyCardKind
-} from '$lib/studycore/types';
+} from '#lib/studycore/types.ts';
 
 /**
  * What a card component reports when the learner has finished it: the

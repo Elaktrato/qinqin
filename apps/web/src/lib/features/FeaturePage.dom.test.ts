@@ -1,15 +1,15 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
 
-import { primaryActions } from '$lib/ui/testing/primary';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import FeaturePage from './FeaturePage.svelte';
 import FeatureStub from './FeatureStub.test.svelte';
 import { FLASHCARDS_ID, READER_ID } from './index';
 import source from './FeatureGate.svelte?raw';
-import stateSource from '$lib/ui/StateNote.svelte?raw';
+import stateSource from '#lib/ui/StateNote.svelte?raw';
 
 let ctx: TestContext = testContext();
 beforeEach(() => {

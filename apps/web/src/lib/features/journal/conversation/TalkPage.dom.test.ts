@@ -1,4 +1,4 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -11,7 +11,7 @@ vi.mock('./conversations', async (importOriginal) => ({
 vi.mock('../IdeasPanel.svelte', async () => ({ default: (await import('./EmptyStub.test.svelte')).default }));
 
 import { goto } from '$app/navigation';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import { listConversations, startConversation } from './conversations';
 import TalkPage from './TalkPage.svelte';
 
@@ -59,7 +59,7 @@ describe('TalkPage', () => {
 
 	it('shows a refused start by its error code', async () => {
 		vi.mocked(listConversations).mockResolvedValue([]);
-		const { ApiError } = await import('$lib/api/client');
+		const { ApiError } = await import('#lib/api/client.ts');
 		vi.mocked(startConversation).mockRejectedValue(new ApiError(409, JSON.stringify({ error: 'conversation_limit', message: 'x' })));
 		render(TalkPage, { props: { workspaceId: 3, gate, studyLang: 'zh-Hans' }, context: ctx.context });
 		expect(await screen.findByText('No open conversations.')).toBeTruthy();

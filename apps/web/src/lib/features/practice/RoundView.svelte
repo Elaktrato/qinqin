@@ -3,8 +3,8 @@
 	// across items (a typed answer keeps focus); after an answer the Next button takes the focus only when the focus
 	// was lost (the answer buttons went away), never from a field.
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { Button } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button } from '#lib/ui/index.ts';
 	import { PracticeRound, type RecordAnswer } from './round.svelte';
 	import type { DrillAnswerInput, DrillDef, RoundEntry } from './types';
 

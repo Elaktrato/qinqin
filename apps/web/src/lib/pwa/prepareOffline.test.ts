@@ -1,16 +1,16 @@
 import { describe, expect, it, vi } from 'vitest';
-import { STUDY_PULL_COLLECTIONS } from '$lib/studycore/sync/pull';
+import { STUDY_PULL_COLLECTIONS } from '#lib/studycore/sync/pull.ts';
 import classifyFixtureRoutes from './sw/routes.fixture.json';
 import { classify } from './sw/classify';
-import { defaultSetup } from '$lib/features/flashcards/setup/setup';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { UTC_CONTEXT, type StudyContext } from '$lib/studycore/studyContext';
-import type { ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
-import { STUDY_COLLECTIONS } from '$lib/studycore/rows';
+import { defaultSetup } from '#lib/features/flashcards/setup/setup.ts';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { UTC_CONTEXT, type StudyContext } from '#lib/studycore/studyContext.ts';
+import type { ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
+import { STUDY_COLLECTIONS } from '#lib/studycore/rows.ts';
 import { firstPageUrl, nextPageUrl } from '../sync/pager';
-import { fullLogPath } from '$lib/events';
+import { fullLogPath } from '#lib/events/index.ts';
 import { entryPath } from '../api/entries';
-import { strokeUrl } from '$lib/writing/strokeData';
+import { strokeUrl } from '#lib/writing/strokeData.ts';
 import {
 	OFFLINE_API_PATHS,
 	PREPARE_THROTTLE_MS,
@@ -21,7 +21,7 @@ import {
 	receiptKey,
 	type PrepareDeps
 } from './prepareOffline';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 // The first page of the study pull the web makes (v=2, store.ts).
 const SYNC_PULL_PATH = firstPageUrl({ collections: STUDY_PULL_COLLECTIONS, workspace: 3, tombstones: true });

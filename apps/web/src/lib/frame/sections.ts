@@ -11,10 +11,10 @@
 // fixed order. Before the switches are loaded only the places that need no switch show (Dictionary, Community),
 // so a switched-off feature never flashes in.
 
-import { t } from '$lib/i18n';
-import { coreFeatures, featureEnabled } from '$lib/features';
-import type { FeatureSwitchesValue } from '$lib/features/switches.svelte';
-import { ICONS, type IconName } from '$lib/ui/icons/lucide';
+import { t } from '#lib/i18n/index.ts';
+import { coreFeatures, featureEnabled } from '#lib/features/index.ts';
+import type { FeatureSwitchesValue } from '#lib/features/switches.svelte.ts';
+import { ICONS, type IconName } from '#lib/ui/icons/lucide.ts';
 
 export interface FrameSection {
 	/** Stable id: a feature slug, `study`, `search`, `community`, `home`. */

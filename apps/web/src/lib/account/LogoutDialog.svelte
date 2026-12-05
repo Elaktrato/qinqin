@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import Button from '$lib/ui/Button.svelte';
-	import Dialog from '$lib/ui/Dialog.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import Dialog from '#lib/ui/Dialog.svelte';
 	import { signOutAndDelete, staySignedIn } from './signOut';
 	import { unsentText } from './logoutFlow';
-	import { useApp } from '$lib/context/context';
+	import { useApp } from '#lib/context/context.ts';
 
 	const app = useApp();
 

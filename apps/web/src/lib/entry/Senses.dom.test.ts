@@ -1,7 +1,7 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, beforeEach } from 'vitest';
-import type { SenseGroup, SenseView } from '$lib/api/types';
+import type { SenseGroup, SenseView } from '#lib/api/types.ts';
 import Senses from './Senses.svelte';
 
 let ctx: TestContext = testContext();

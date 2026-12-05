@@ -2,12 +2,12 @@
 	// Settings → Admin → Sign-ups (#321): the sign-ups waiting for approval, with Approve and Deny. A waiting
 	// sign-up is no account: nothing exists for the person until it is approved.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { getAuthSettings } from '$lib/api/adminSettings';
-	import { adminGroups, type AdminGroup } from '$lib/api/groups';
-	import { listRegistrations, type RegistrationRequest } from '$lib/api/registrations';
-	import { t } from '$lib/i18n';
-	import { Button, Section } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { getAuthSettings } from '#lib/api/adminSettings.ts';
+	import { adminGroups, type AdminGroup } from '#lib/api/groups.ts';
+	import { listRegistrations, type RegistrationRequest } from '#lib/api/registrations.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Section } from '#lib/ui/index.ts';
 	import DecideSignUpDialog from './DecideSignUpDialog.svelte';
 	import { decidedText, registrationRows } from './registrationsView';
 

@@ -1,10 +1,10 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', async () => {
-	const state = await import('$lib/testing/appState.svelte');
+	const state = await import('#lib/testing/appState.svelte.ts');
 	return {
 		goto: vi.fn((href: string) => {
 			state.setUrl(href);
@@ -12,30 +12,30 @@ vi.mock('$app/navigation', async () => {
 		})
 	};
 });
-vi.mock('$lib/api/characters', () => ({ fetchCharacters: vi.fn() }));
-vi.mock('$lib/api/components', () => ({ fetchComponents: vi.fn() }));
-vi.mock('$lib/studycore/data', async (orig) => ({
-	...(await orig<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/api/characters.ts', () => ({ fetchCharacters: vi.fn() }));
+vi.mock('#lib/api/components.ts', () => ({ fetchComponents: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn(async () => ({ cards: [], reviews: [] }))
 }));
-vi.mock('$lib/studycore/readModel', async (orig) => ({
-	...(await orig<typeof import('$lib/studycore/readModel')>()),
+vi.mock('#lib/studycore/readModel.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/studycore/readModel.ts')>()),
 	activeWeights: vi.fn(() => [])
 }));
-vi.mock('$lib/studycore/currentContext', async (orig) => ({
-	...(await orig<typeof import('$lib/studycore/currentContext')>()),
+vi.mock('#lib/studycore/currentContext.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/studycore/currentContext.ts')>()),
 	contextForData: vi.fn(() => ({ clock: {} }))
 }));
-vi.mock('$lib/studycore/mastery', async (orig) => ({
-	...(await orig<typeof import('$lib/studycore/mastery')>()),
+vi.mock('#lib/studycore/mastery.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/studycore/mastery.ts')>()),
 	masteryForChars: vi.fn(() => new Map([['河', { score: 80, stage: 'mature' }]]))
 }));
 
-import { fetchCharacters } from '$lib/api/characters';
-import { fetchComponents } from '$lib/api/components';
-import type { CharRow } from '$lib/api/types';
-import { page, setUrl } from '$lib/testing/appState.svelte';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { fetchCharacters } from '#lib/api/characters.ts';
+import { fetchComponents } from '#lib/api/components.ts';
+import type { CharRow } from '#lib/api/types.ts';
+import { page, setUrl } from '#lib/testing/appState.svelte.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import Page from './+page.svelte';
 
 let ctx: TestContext = testContext();

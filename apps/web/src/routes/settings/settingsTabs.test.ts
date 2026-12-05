@@ -22,7 +22,7 @@ describe('settings tabs in the lighter look', () => {
 	});
 
 	it('delegates the tab row to the base Tabs component', () => {
-		expect(page).toMatch(/import \{[^}]*\bTabs\b[^}]*\} from '\$lib\/ui'/);
+		expect(page).toMatch(/import \{[^}]*\bTabs\b[^}]*\} from '#lib\/ui\/index\.ts'/);
 		expect(page).not.toMatch(/role="tablist"/);
 		expect(page).not.toMatch(/role="tabpanel"/);
 	});

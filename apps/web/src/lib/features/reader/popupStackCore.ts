@@ -1,4 +1,4 @@
-import type { LookupResult } from '$lib/api/types';
+import type { LookupResult } from '#lib/api/types.ts';
 
 /** Deepest allowed popup nesting. */
 export const MAX_DEPTH = 4;

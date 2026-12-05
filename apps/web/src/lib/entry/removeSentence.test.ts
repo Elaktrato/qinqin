@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { StudyCard } from '$lib/studycore/types';
+import type { StudyCard } from '#lib/studycore/types.ts';
 import { removeOwnSentence, sentenceCardIds, type RemoveDeps } from './removeSentence';
 
 const card = (over: Partial<StudyCard>): StudyCard => ({ id: 'x', kind: 'sentence', entryId: 7, deckIds: ['general'], createdAt: '2026-11-01T00:00:00Z', ...over });

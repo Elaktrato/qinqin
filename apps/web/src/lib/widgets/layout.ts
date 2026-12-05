@@ -3,7 +3,7 @@
 // (docs/contracts/keyed/), so every device shares it and sync
 // carries it. A missing row means the default layout; last write wins.
 
-import { keyedData } from '$lib/sync/keyed';
+import { keyedData } from '#lib/sync/keyed.ts';
 import type { WidgetDef, WidgetSurface } from './types';
 
 export const LAYOUT_KEY = 'home-layout';

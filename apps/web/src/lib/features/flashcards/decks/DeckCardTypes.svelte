@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { cleanCardTypes, type DeckSettings } from '$lib/studycore/deckSettings';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { cleanCardTypes, type DeckSettings } from '#lib/studycore/deckSettings.ts';
 	import { saveDeckCardTypes } from '../commands/decks';
-	import type { OptInKind } from '$lib/studycore/types';
-	import { useSession } from '$lib/context/context';
+	import type { OptInKind } from '#lib/studycore/types.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	interface Props {

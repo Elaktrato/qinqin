@@ -3,8 +3,8 @@
 // involved. Pure and derived from the review log; nothing is rescheduled
 // or written. Rule and fixtures: docs/contracts/cards/.
 
-import type { StudyDay } from '$lib/time/studyDay';
-import { CARD_KINDS, OPT_IN_KINDS, type OptInKind, type ReviewEvent, type StudyCard, type StudyCardKind } from '$lib/studycore/types';
+import type { StudyDay } from '#lib/time/studyDay.ts';
+import { CARD_KINDS, OPT_IN_KINDS, type OptInKind, type ReviewEvent, type StudyCard, type StudyCardKind } from '#lib/studycore/types.ts';
 
 /** Whether answering `answered` buries a card of kind `other` (same word). */
 export function buries(answered: StudyCardKind, other: StudyCardKind): boolean {

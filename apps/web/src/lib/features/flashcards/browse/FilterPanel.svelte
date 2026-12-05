@@ -4,9 +4,9 @@
 	// browser is wide, in a sheet on a phone; the same controls either way.
 	// Every change goes straight to the address (onchange); numbers on change
 	// (Enter or leaving the field), not per key.
-	import { t } from '$lib/i18n';
-	import { Button, Select } from '$lib/ui';
-	import type { StudyCardKind } from '$lib/studycore/types';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Select } from '#lib/ui/index.ts';
+	import type { StudyCardKind } from '#lib/studycore/types.ts';
 	import { BROWSE_STATES, SORT_KEYS, emptyQuery, type BrowseQuery, type SortKey } from './query';
 	import { columnLabel, kindLabel, levelLabel, stateLabel } from './browseView';
 

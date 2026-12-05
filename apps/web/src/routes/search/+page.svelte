@@ -5,18 +5,18 @@
 	// (yours first); a character that is a part of others adds the characters built with it. Rows carry the mastery
 	// ring and the tags. On a wide screen the chosen entry opens beside the list (master–detail); on a phone it opens
 	// in place and Back returns to the list.
-	import { errorText } from '$lib/api/apiErrors';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { t, type MessageKey } from '$lib/i18n';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { t, type MessageKey } from '#lib/i18n/index.ts';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { search } from '$lib/api/search';
-	import type { Scheme, SearchHit } from '$lib/api/types';
-	import { recordLookup } from '$lib/lookups/sink';
-	import { getSchemes } from '$lib/api/schemes';
-	import { getEntryRanks } from '$lib/api/frequency';
-	import { fetchComponents } from '$lib/api/components';
-	import { fetchCharacters } from '$lib/api/characters';
+	import { search } from '#lib/api/search.ts';
+	import type { Scheme, SearchHit } from '#lib/api/types.ts';
+	import { recordLookup } from '#lib/lookups/sink.ts';
+	import { getSchemes } from '#lib/api/schemes.ts';
+	import { getEntryRanks } from '#lib/api/frequency.ts';
+	import { fetchComponents } from '#lib/api/components.ts';
+	import { fetchCharacters } from '#lib/api/characters.ts';
 	import {
 		clearFilters,
 		filtersFromParams,
@@ -33,44 +33,44 @@
 		tabOf,
 		toneFromParams,
 		type SearchFilters
-	} from '$lib/search/searchFilters';
-	import { builtWith, dictionaryView, hitTags, queryShape, type BuiltWithChar, type DictionaryTab } from '$lib/search/dictionaryView';
-	import { firstGloss } from '$lib/search/rowText';
+	} from '#lib/search/searchFilters.ts';
+	import { builtWith, dictionaryView, hitTags, queryShape, type BuiltWithChar, type DictionaryTab } from '#lib/search/dictionaryView.ts';
+	import { firstGloss } from '#lib/search/rowText.ts';
 	import { onMount, tick } from 'svelte';
-	import { listLanguages } from '$lib/api/languages';
-	import { dictionaryHint } from '$lib/languages/coverage';
-	import { hiddenDictionaries } from '$lib/workspace/dictionaryVisibility';
-	import { languageLabel, usesHan } from '$lib/languages';
-	import { FRAME_PHONE_BREAKPOINT, PHONE_MEDIA_QUERY } from '$lib/frame/breakpoint';
-	import { readingLang, studyLang } from '$lib/i18n/lang';
-	import { formatNumber } from '$lib/i18n/format';
-	import { markedSyllable, type Tone } from '$lib/exercises/tones';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { partsHref } from '$lib/radicals/url';
-	import { loadStudyHistory } from '$lib/studycore/data';
-	import { activeWeights } from '$lib/studycore/readModel';
-	import { contextForData } from '$lib/studycore/currentContext';
-	import { masteryForChars } from '$lib/studycore/mastery';
-	import { decksContaining } from '$lib/entry/decks';
-	import { masteryIndex, NOT_STUDIED, type RingValue } from '$lib/entry/entryMastery';
-	import { loadNotes } from '$lib/notes/store';
-	import { charStage } from '$lib/stages/stages';
-	import Button from '$lib/ui/Button.svelte';
-	import CharTile from '$lib/ui/CharTile.svelte';
-	import IconButton from '$lib/ui/IconButton.svelte';
-	import InlineChoice from '$lib/ui/InlineChoice.svelte';
-	import Menu from '$lib/ui/Menu.svelte';
-	import MenuItem from '$lib/ui/MenuItem.svelte';
-	import SearchField from '$lib/ui/SearchField.svelte';
-	import SectionHeading from '$lib/ui/SectionHeading.svelte';
-	import Skeleton from '$lib/ui/Skeleton.svelte';
-	import StageMark from '$lib/ui/StageMark.svelte';
-	import StateNote from '$lib/ui/StateNote.svelte';
-	import Tabs from '$lib/ui/Tabs.svelte';
-	import WordRow from '$lib/ui/WordRow.svelte';
-	import OwnResults from '$lib/search/own/OwnResults.svelte';
-	import EntryView from '$lib/entry/EntryView.svelte';
-	import { useApp, useSession } from '$lib/context/context';
+	import { listLanguages } from '#lib/api/languages.ts';
+	import { dictionaryHint } from '#lib/languages/coverage.ts';
+	import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
+	import { languageLabel, usesHan } from '#lib/languages/index.ts';
+	import { FRAME_PHONE_BREAKPOINT, PHONE_MEDIA_QUERY } from '#lib/frame/breakpoint.ts';
+	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import { markedSyllable, type Tone } from '#lib/exercises/tones.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { partsHref } from '#lib/radicals/url.ts';
+	import { loadStudyHistory } from '#lib/studycore/data.ts';
+	import { activeWeights } from '#lib/studycore/readModel.ts';
+	import { contextForData } from '#lib/studycore/currentContext.ts';
+	import { masteryForChars } from '#lib/studycore/mastery.ts';
+	import { decksContaining } from '#lib/entry/decks.ts';
+	import { masteryIndex, NOT_STUDIED, type RingValue } from '#lib/entry/entryMastery.ts';
+	import { loadNotes } from '#lib/notes/store.ts';
+	import { charStage } from '#lib/stages/stages.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import CharTile from '#lib/ui/CharTile.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
+	import InlineChoice from '#lib/ui/InlineChoice.svelte';
+	import Menu from '#lib/ui/Menu.svelte';
+	import MenuItem from '#lib/ui/MenuItem.svelte';
+	import SearchField from '#lib/ui/SearchField.svelte';
+	import SectionHeading from '#lib/ui/SectionHeading.svelte';
+	import Skeleton from '#lib/ui/Skeleton.svelte';
+	import StageMark from '#lib/ui/StageMark.svelte';
+	import StateNote from '#lib/ui/StateNote.svelte';
+	import Tabs from '#lib/ui/Tabs.svelte';
+	import WordRow from '#lib/ui/WordRow.svelte';
+	import OwnResults from '#lib/search/own/OwnResults.svelte';
+	import EntryView from '#lib/entry/EntryView.svelte';
+	import { useApp, useSession } from '#lib/context/context.ts';
 	const session = useSession();
 	const app = useApp();
 	const roman = useRomanisation();
@@ -231,7 +231,7 @@
 		return searchHref(urlQuery.trim(), next, selected, tone);
 	}
 	function applyFilters(next: SearchFilters): void {
-		goto(filterHrefOf(next, urlTone), { keepFocus: true, noScroll: true }).catch(() => {});
+		goto(filterHrefOf(next, urlTone), { reset: false }).catch(() => {});
 	}
 
 	const tabs = $derived(
@@ -259,7 +259,7 @@
 		toneValue = String(view.tone ?? 0);
 	});
 	function chooseTone(value: string): void {
-		goto(searchHref(urlQuery.trim(), filters, selected, Number(value)), { keepFocus: true, noScroll: true }).catch(() => {});
+		goto(searchHref(urlQuery.trim(), filters, selected, Number(value)), { reset: false }).catch(() => {});
 	}
 
 	// After a workspace/language switch, a scheme or level of another language must not stay as a hidden filter.
@@ -267,7 +267,7 @@
 		if (!schemesLoaded || lang === null) return;
 		const next = reconcileFilters(filters, schemes);
 		if (next !== filters) {
-			goto(filterHrefOf(next, urlTone), { replaceState: true, keepFocus: true, noScroll: true }).catch(() => {});
+			goto(filterHrefOf(next, urlTone), { replace: true, reset: false }).catch(() => {});
 		}
 	});
 
@@ -287,7 +287,7 @@
 		activeId = entryId;
 		const isWide = typeof window.matchMedia !== 'function' || !window.matchMedia(PHONE_MEDIA_QUERY).matches;
 		focusDetail = !isWide;
-		void goto(searchHref(activeQuery, filters, entryId, urlTone), { replaceState: isWide, keepFocus: isWide, noScroll: isWide });
+		void goto(searchHref(activeQuery, filters, entryId, urlTone), { replace: isWide, reset: !isWide });
 	}
 
 	const announcement = $derived.by(() => {

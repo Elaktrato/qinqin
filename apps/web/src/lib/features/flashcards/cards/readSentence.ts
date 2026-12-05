@@ -4,9 +4,9 @@
 // learner's own key), the readings of the words not known yet and where it was
 // read. Pure: the card component and the entry page call these.
 
-import type { SegmentMatch } from '$lib/api/types';
-import { familiarity, type KnownIndex } from '$lib/studycore/known';
-import { MASTERY_THRESHOLD } from '$lib/studycore/mastery';
+import type { SegmentMatch } from '#lib/api/types.ts';
+import { familiarity, type KnownIndex } from '#lib/studycore/known.ts';
+import { MASTERY_THRESHOLD } from '#lib/studycore/mastery.ts';
 
 /** The most code points a translation keeps (the contract's limits.translationRunes). */
 export const MAX_TRANSLATION_RUNES = 400;

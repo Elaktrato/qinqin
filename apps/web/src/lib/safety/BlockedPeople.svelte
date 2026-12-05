@@ -2,11 +2,11 @@
 	// Settings → Privacy → Blocked people (#329): who the person blocked, with Unblock. Blocking happens where a
 	// person is shown (a group's page, later friends and comments); it works both ways and the other person is never
 	// told. Loading, the load error and the empty list are the States pattern (LoadState, #403).
-	import { errorText, loadErrorText } from '$lib/api/apiErrors';
-	import { listBlocks, unblockPerson, type BlockedPerson } from '$lib/api/safety';
-	import { t } from '$lib/i18n';
-	import { formatDate } from '$lib/i18n/format';
-	import { Button, LoadState, resource, Section } from '$lib/ui';
+	import { errorText, loadErrorText } from '#lib/api/apiErrors.ts';
+	import { listBlocks, unblockPerson, type BlockedPerson } from '#lib/api/safety.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDate } from '#lib/i18n/format.ts';
+	import { Button, LoadState, resource, Section } from '#lib/ui/index.ts';
 
 	const blocked = resource<BlockedPerson[]>(() => listBlocks());
 	let error = $state('');

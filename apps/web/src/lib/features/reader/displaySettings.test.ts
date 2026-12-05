@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import settingsFixture from '../../../../../../docs/contracts/settings/workspace-settings.json';
 import fixture from '../../../../../../docs/contracts/reader/display-settings.json';
-import { hanziStack, installedFaces } from '$lib/fonts/hanzi';
+import { hanziStack, installedFaces } from '#lib/fonts/hanzi.ts';
 import { DEFAULT_DISPLAY, displayPatch, fontStack, parseDisplay, READER_FONTS, RUBY_SCALES } from './displaySettings';
 
 describe('parseDisplay (contract)', () => {

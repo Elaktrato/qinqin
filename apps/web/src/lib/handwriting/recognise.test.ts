@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/handwriting/match.json';
 import { HANDWRITING } from './params';
 import { buildCandidates, recognise } from './recognise';
-import type { Pt } from '$lib/writing/strokes';
+import type { Pt } from '#lib/writing/strokes.ts';
 
 // Contract 69 (docs/contracts/handwriting/match.json): the order-free matcher of the handwriting lookup.
 type Expect = { first?: string; within?: number; char?: string; strokes?: [number, number]; empty?: boolean };

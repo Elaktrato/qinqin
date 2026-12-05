@@ -1,21 +1,21 @@
-import { testContext } from '$lib/testing/context';
+import { testContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../docs/contracts/user-overview/overview.json';
-import type { OverviewDetail, OverviewMembersPage, OverviewUsersPage } from '$lib/api/overview';
+import type { OverviewDetail, OverviewMembersPage, OverviewUsersPage } from '#lib/api/overview.ts';
 
-vi.mock('$lib/api/overview', async (orig) => ({
-	...(await orig<typeof import('$lib/api/overview')>()),
+vi.mock('#lib/api/overview.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/api/overview.ts')>()),
 	getUserOverview: vi.fn(),
 	getUserOverviewDetail: vi.fn(),
 	getGroupOverview: vi.fn()
 }));
-vi.mock('$lib/api/groups', () => ({ adminGroups: vi.fn().mockResolvedValue([{ id: 1, name: 'Class 3B' }]) }));
-vi.mock('$lib/native/files', () => ({ saveFile: vi.fn().mockResolvedValue('saved') }));
-import * as api from '$lib/api/overview';
-import { saveFile } from '$lib/native/files';
+vi.mock('#lib/api/groups.ts', () => ({ adminGroups: vi.fn().mockResolvedValue([{ id: 1, name: 'Class 3B' }]) }));
+vi.mock('#lib/native/files.ts', () => ({ saveFile: vi.fn().mockResolvedValue('saved') }));
+import * as api from '#lib/api/overview.ts';
+import { saveFile } from '#lib/native/files.ts';
 import UserOverview from './UserOverview.svelte';
-import GroupActivity from '$lib/groups/GroupActivity.svelte';
+import GroupActivity from '#lib/groups/GroupActivity.svelte';
 
 const page = structuredClone(fixture.adminPage.answer) as unknown as OverviewUsersPage;
 const detail = structuredClone(fixture.adminDetail.answer) as unknown as OverviewDetail;

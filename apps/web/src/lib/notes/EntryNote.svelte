@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
+	import { isImeKey } from '#lib/ui/ime.ts';
 	// "Your note" on the entry page: one plain-text note per entry in the
 	// current workspace. Rendered with text interpolation only, never as HTML.
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import type { Note } from './notes';
 	import { canSave, counterText, isOverCap, type NoteView } from './noteEditor';
 	import { deleteNote, loadNote, saveNote } from './store';

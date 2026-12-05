@@ -2,7 +2,7 @@
 // workspace settings (docs/contracts/reader/). Parsing is per field and
 // forgiving; unknown keys are kept on write so a newer client's fields
 // survive an older one saving.
-import { hanziScript, hanziStack, installedFaces, type InstalledFaces } from '$lib/fonts/hanzi';
+import { hanziScript, hanziStack, installedFaces, type InstalledFaces } from '#lib/fonts/hanzi.ts';
 
 /** The reader's font setting; the stacks are the app-wide hanzi font's ($lib/fonts/hanzi, #97). */
 export type ReaderFont = 'default' | 'sans' | 'serif' | 'kai';

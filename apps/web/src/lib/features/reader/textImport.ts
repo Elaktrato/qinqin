@@ -1,9 +1,9 @@
 // Importing your own text into the library (#69, docs/contracts/library/import.json): the limits the page checks
 // before sending, and the labels of sources and formats.
 
-import { t } from '$lib/i18n';
-import { languageLabel } from '$lib/languages';
-import type { ImportKind, ImportPreview } from '$lib/api/library';
+import { t } from '#lib/i18n/index.ts';
+import { languageLabel } from '#lib/languages/index.ts';
+import type { ImportKind, ImportPreview } from '#lib/api/library.ts';
 
 /** IMPORT_MAX_BYTES caps one file, one paste and one fetched page (import.json `maxBytes`). */
 export const IMPORT_MAX_BYTES = 20 * 1024 * 1024;

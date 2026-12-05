@@ -3,9 +3,9 @@
 // are read from Tag.svelte's <style>, so a change of token is measured here.
 import { describe, expect, it } from 'vitest';
 import source from './Tag.svelte?raw';
-import { MIN_GRAPH, MIN_TEXT, ratio } from '$lib/theme/contrast';
-import { accentChoices, cssVariables, derive, type TokenName } from '$lib/theme/derive';
-import { BUILTIN_THEMES, over } from '$lib/theme/testing/builtinThemes';
+import { MIN_GRAPH, MIN_TEXT, ratio } from '#lib/theme/contrast.ts';
+import { accentChoices, cssVariables, derive, type TokenName } from '#lib/theme/derive.ts';
+import { BUILTIN_THEMES, over } from '#lib/theme/testing/builtinThemes.ts';
 
 const css = source.slice(source.indexOf('<style>'), source.indexOf('@media'));
 

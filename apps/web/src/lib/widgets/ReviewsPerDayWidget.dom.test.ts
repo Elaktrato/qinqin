@@ -1,28 +1,28 @@
-import { EventLog } from '$lib/events';
-import { installCatalogue, resetCatalogue } from '$lib/i18n';
-import ja from '$lib/i18n/messages/ja.json';
+import { EventLog } from '#lib/events/index.ts';
+import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
+import ja from '#lib/i18n/messages/ja.json';
 import type { MockInstance } from 'vitest';
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn(),
 	onStudyChange: vi.fn(() => () => {})
 }));
-vi.mock('$lib/stats/summary', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/stats/summary')>()),
+vi.mock('#lib/stats/summary.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/stats/summary.ts')>()),
 	reviewsPerDay: vi.fn()
 }));
-vi.mock('$lib/studycore/currentContext', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/currentContext')>()),
+vi.mock('#lib/studycore/currentContext.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/currentContext.ts')>()),
 	onContextStale: vi.fn(() => () => {})
 }));
 
-import { loadStudyHistory } from '$lib/studycore/data';
-import { reviewsPerDay, type ReviewDay } from '$lib/stats/summary';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { reviewsPerDay, type ReviewDay } from '#lib/stats/summary.ts';
 import ReviewsPerDayWidget from './ReviewsPerDayWidget.svelte';
 
 // The session's event log (record 0009): its methods, faked on the class.

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../docs/contracts/search/results.json';
 import { ownHref, segments, groups } from './own';
-import type { OwnAnswer } from '$lib/api/ownSearch';
+import type { OwnAnswer } from '#lib/api/ownSearch.ts';
 
 describe('docs/contracts/search/results.json', () => {
 	it('names its rule', () => {

@@ -1,28 +1,28 @@
 <script lang="ts">
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
 	import { onMount } from 'svelte';
-	import { api } from '$lib/api/client';
-	import { Button } from '$lib/ui';
-	import type { ComponentPack, Dictionary, FrequencyPack, LemmaPack, Scheme, StrokePack } from '$lib/api/types';
-	import { getComponentPacks, getLemmaPacks } from '$lib/api/components';
-	import { getOriginPacks, type OriginPack } from '$lib/api/origins';
-	import { getPitchPacks, type PitchPack } from '$lib/api/pitch';
-	import { getStrokePacks } from '$lib/api/packages';
-	import { imagePacks, type ImagePackInfo } from '$lib/api/images';
-	import { imagesSection } from '$lib/sources/imagesSection';
-	import { getFonts, type FontList } from '$lib/api/fonts';
-	import { audioSection, type AudioPackInfo } from '$lib/sources/audioSection';
-	import { languageLabel } from '$lib/languages';
-	import { coreFeatures } from '$lib/features';
-	import { listGrammar } from '$lib/features/grammar/api';
-	import type { PackInfo } from '$lib/features/grammar/types';
-	import { coreCredits } from '$lib/sources/coreCredits';
-	import { cjkLang, scriptRuns, type NoticeParagraph } from '$lib/sources/notice';
-	import { listSentencePacks, type SentencePack } from '$lib/api/packs';
-	import { getThemes, type ThemesAnswer } from '$lib/api/themes';
+	import { api } from '#lib/api/client.ts';
+	import { Button } from '#lib/ui/index.ts';
+	import type { ComponentPack, Dictionary, FrequencyPack, LemmaPack, Scheme, StrokePack } from '#lib/api/types.ts';
+	import { getComponentPacks, getLemmaPacks } from '#lib/api/components.ts';
+	import { getOriginPacks, type OriginPack } from '#lib/api/origins.ts';
+	import { getPitchPacks, type PitchPack } from '#lib/api/pitch.ts';
+	import { getStrokePacks } from '#lib/api/packages.ts';
+	import { imagePacks, type ImagePackInfo } from '#lib/api/images.ts';
+	import { imagesSection } from '#lib/sources/imagesSection.ts';
+	import { getFonts, type FontList } from '#lib/api/fonts.ts';
+	import { audioSection, type AudioPackInfo } from '#lib/sources/audioSection.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { coreFeatures } from '#lib/features/index.ts';
+	import { listGrammar } from '#lib/features/grammar/api.ts';
+	import type { PackInfo } from '#lib/features/grammar/types.ts';
+	import { coreCredits } from '#lib/sources/coreCredits.ts';
+	import { cjkLang, scriptRuns, type NoticeParagraph } from '#lib/sources/notice.ts';
+	import { listSentencePacks, type SentencePack } from '#lib/api/packs.ts';
+	import { getThemes, type ThemesAnswer } from '#lib/api/themes.ts';
 	import {
 		componentsSection,
 		lemmaSection,
@@ -37,7 +37,7 @@
 		themesSection,
 		type CreditView,
 		type PackTable
-	} from '$lib/sources/sections';
+	} from '#lib/sources/sections.ts';
 
 	// Credits declared in code: the app's own, and each core feature's.
 	const coreViews = coreCredits.map(creditView);

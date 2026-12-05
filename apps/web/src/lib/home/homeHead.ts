@@ -4,16 +4,16 @@
 // and every stage the shared stage module's (lib/stages, wordStage); nothing here defines a rule of its own except
 // how full a day looks on the strip.
 
-import { flashcardAmounts } from '$lib/goals/amounts';
-import { STUDIED_STAGES, wordStage, type StudiedStage } from '$lib/stages/stages';
-import type { CourseStep } from '$lib/studycore/courseCounting';
-import type { DrillAnswer } from '$lib/studycore/drills';
-import { dailyStreak } from '$lib/studycore/exp';
-import type { GrammarRun } from '$lib/studycore/grammarRuns';
-import { isValidReview } from '$lib/studycore/scheduler';
-import type { PracticeEvent, ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
-import { isVacationDay, type Run } from '$lib/studycore/vacation';
-import { addDays, type StudyDay } from '$lib/time/studyDay';
+import { flashcardAmounts } from '#lib/goals/amounts.ts';
+import { STUDIED_STAGES, wordStage, type StudiedStage } from '#lib/stages/stages.ts';
+import type { CourseStep } from '#lib/studycore/courseCounting.ts';
+import type { DrillAnswer } from '#lib/studycore/drills.ts';
+import { dailyStreak } from '#lib/studycore/exp.ts';
+import type { GrammarRun } from '#lib/studycore/grammarRuns.ts';
+import { isValidReview } from '#lib/studycore/scheduler.ts';
+import type { PracticeEvent, ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
+import { isVacationDay, type Run } from '#lib/studycore/vacation.ts';
+import { addDays, type StudyDay } from '#lib/time/studyDay.ts';
 
 /** What a learner day's study is made of: the items that keep the streak (exp.ts dailyStreak). */
 export interface StudyItems {

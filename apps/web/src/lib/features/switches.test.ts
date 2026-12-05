@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/client', async (importOriginal) => ({ ...(await importOriginal<typeof import('$lib/api/client')>()), api: vi.fn() }));
+vi.mock('#lib/api/client.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/client.ts')>()), api: vi.fn() }));
 
-import { api } from '$lib/api/client';
+import { api } from '#lib/api/client.ts';
 import { FeatureSwitches } from './switches.svelte';
 import { coreFeatures, featureEnabled } from './index';
 

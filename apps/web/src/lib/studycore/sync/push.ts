@@ -3,7 +3,7 @@
 // the time the server holds for the row (stampOf) — last write wins on it. A
 // tombstone carries the stored row's last data and `deletedAt`.
 
-import { pushChunks, sendPush, skippedOf, stampOf, type ChunkOptions } from '$lib/sync/push';
+import { pushChunks, sendPush, skippedOf, stampOf, type ChunkOptions } from '#lib/sync/push.ts';
 import type { StudyWrite } from '../plan';
 
 /** typedBody: the push body of `writes`, each stamped at `nowMs` or just after what the server holds. */

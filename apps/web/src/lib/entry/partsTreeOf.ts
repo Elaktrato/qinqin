@@ -2,9 +2,9 @@
 // parts — two levels, from the installed components packs (#71) and the character universe (anatomyOf, #212). A part
 // the dictionary has links to its entry; any other opens find by parts with it picked (there is no part page).
 
-import { anatomyOf, meaningIndex } from '$lib/aids/anatomy';
-import { partsHref } from '$lib/radicals/url';
-import type { TreePart } from '$lib/ui/partsTree';
+import { anatomyOf, meaningIndex } from '#lib/aids/anatomy.ts';
+import { partsHref } from '#lib/radicals/url.ts';
+import type { TreePart } from '#lib/ui/partsTree.ts';
 
 /** partsTreeOf: the tree under `char` (empty when the packs do not split it). */
 export function partsTreeOf(

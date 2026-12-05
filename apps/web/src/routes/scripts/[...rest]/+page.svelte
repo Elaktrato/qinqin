@@ -1,9 +1,9 @@
 <script lang="ts">
 	// The writing-system trainer; FeaturePage shows it or its switched-off notice.
 	import { page } from '$app/state';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import FeaturePage from '$lib/features/FeaturePage.svelte';
-	import { SCRIPTS_ID, featureById } from '$lib/features';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import FeaturePage from '#lib/features/FeaturePage.svelte';
+	import { SCRIPTS_ID, featureById } from '#lib/features/index.ts';
 
 	const feature = featureById(SCRIPTS_ID);
 </script>

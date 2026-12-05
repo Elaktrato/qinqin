@@ -3,12 +3,12 @@
 // the time spent, its memory over time, its score per card kind and the words you study that carry it. Everything is
 // derived from the review history of the cards whose written form contains it; nothing new is collected.
 
-import { cardScore, cardStrength, masteryForChars, MASTERY_KINDS } from '$lib/studycore/mastery';
-import { liveReviews } from '$lib/studycore/replaced';
-import { scheduleAt, scheduleFor, scheduleTimeline } from '$lib/studycore/scheduler';
-import type { StudyClock } from '$lib/studycore/studyClock';
-import type { ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
-import { charStage, wordStage, type Stage } from '$lib/stages/stages';
+import { cardScore, cardStrength, masteryForChars, MASTERY_KINDS } from '#lib/studycore/mastery.ts';
+import { liveReviews } from '#lib/studycore/replaced.ts';
+import { scheduleAt, scheduleFor, scheduleTimeline } from '#lib/studycore/scheduler.ts';
+import type { StudyClock } from '#lib/studycore/studyClock.ts';
+import type { ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
+import { charStage, wordStage, type Stage } from '#lib/stages/stages.ts';
 
 export interface MemoryPoint {
 	ts: string;

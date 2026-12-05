@@ -1,17 +1,17 @@
-import { testContext } from '$lib/testing/context';
+import { testContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import oidc from '../../../../../docs/contracts/auth/oidc.json';
 
 // Settings, Admin, Sign-in (#337): the callback URL, the list, and the
 // administrator's password exactly when the rule asks for it.
-vi.mock('$lib/api/oidc', () => ({
+vi.mock('#lib/api/oidc.ts', () => ({
 	adminListProviders: vi.fn(),
 	adminCreateProvider: vi.fn(),
 	adminUpdateProvider: vi.fn(),
 	adminDeleteProvider: vi.fn()
 }));
-import { adminListProviders, adminUpdateProvider } from '$lib/api/oidc';
+import { adminListProviders, adminUpdateProvider } from '#lib/api/oidc.ts';
 import SignInAdmin from './SignInAdmin.svelte';
 
 afterEach(() => {

@@ -1,22 +1,22 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
-vi.mock('$lib/widgets/layout', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/widgets/layout')>()),
+vi.mock('#lib/widgets/layout.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/widgets/layout.ts')>()),
 	loadLayout: vi.fn(),
 	saveLayout: vi.fn(() => Promise.resolve())
 }));
-vi.mock('$lib/widgets/options', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/widgets/options')>()),
+vi.mock('#lib/widgets/options.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/widgets/options.ts')>()),
 	loadWidgetOptions: vi.fn(),
 	saveHeatmapLayout: vi.fn()
 }));
 
-import { loadLayout } from '$lib/widgets/layout';
-import { loadWidgetOptions, saveHeatmapLayout } from '$lib/widgets/options';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { loadLayout } from '#lib/widgets/layout.ts';
+import { loadWidgetOptions, saveHeatmapLayout } from '#lib/widgets/options.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import HomeLayoutEditor from './HomeLayoutEditor.svelte';
 
 let ctx: TestContext = testContext();

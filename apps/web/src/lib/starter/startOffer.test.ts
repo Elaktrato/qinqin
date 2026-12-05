@@ -6,7 +6,7 @@ import {
 	startWays,
 	type StartFacts
 } from './startOffer';
-import { memoryStorage } from '$lib/testing/context';
+import { memoryStorage } from '#lib/testing/context.ts';
 
 describe('the course start card on Home (#225)', () => {
 	it('remembers Not now per workspace on this device; denied storage forgets quietly', () => {

@@ -1,10 +1,10 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fx from '../../../../../docs/contracts/friends/api.json';
 
-vi.mock('$lib/api/friends', async (orig) => {
-	const real = await orig<typeof import('$lib/api/friends')>();
+vi.mock('#lib/api/friends.ts', async (orig) => {
+	const real = await orig<typeof import('#lib/api/friends.ts')>();
 	return {
 		...real,
 		loadFriends: vi.fn(),
@@ -21,7 +21,7 @@ vi.mock('$lib/api/friends', async (orig) => {
 	};
 });
 
-import * as api from '$lib/api/friends';
+import * as api from '#lib/api/friends.ts';
 import FriendsPage from './FriendsPage.svelte';
 
 let ctx: TestContext = testContext();

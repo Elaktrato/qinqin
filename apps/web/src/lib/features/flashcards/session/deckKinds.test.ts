@@ -1,14 +1,14 @@
-import { UTC_CONTEXT } from '$lib/studycore/studyContext';
+import { UTC_CONTEXT } from '#lib/studycore/studyContext.ts';
 import { describe, expect, it } from 'vitest';
 
 import { buildLevelQueue, levelPlanCounts } from './levelQueue';
 import { deckSessionItems, deckSessionPlan, levelSessionItems } from './cardFlow';
-import type { DeckSettings } from '$lib/studycore/deckSettings';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
+import type { DeckSettings } from '#lib/studycore/deckSettings.ts';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 import { buriedLevelEntries, buriedNow } from './siblings';
-import { studyDay } from '$lib/time/studyDay';
-import type { OptInKind, ReviewEvent, ReviewGrade, StudyCard, StudyCardKind } from '$lib/studycore/types';
-import * as build from '$lib/testing/study';
+import { studyDay } from '#lib/time/studyDay.ts';
+import type { OptInKind, ReviewEvent, ReviewGrade, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
+import * as build from '#lib/testing/study.ts';
 
 const NOW = new Date('2026-03-01T12:00:00Z');
 

@@ -3,13 +3,13 @@
 	// groups (#313) who may read it, comment and suggest corrections; save, stop sharing, or open the shared view.
 	// Shown only when the session may share journals (#319 shareJournal) and the entry exists on the server.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { loadFriends, type Friend } from '$lib/api/friends';
-	import { myGroups, type GroupView } from '$lib/api/groups';
-	import { getEntryShare, putEntryShare, stopSharing, type EntryShare } from '$lib/api/journalShare';
-	import { useSession } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { Button, Section } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { loadFriends, type Friend } from '#lib/api/friends.ts';
+	import { myGroups, type GroupView } from '#lib/api/groups.ts';
+	import { getEntryShare, putEntryShare, stopSharing, type EntryShare } from '#lib/api/journalShare.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Section } from '#lib/ui/index.ts';
 
 	let { workspaceId, entryId }: { workspaceId: number; entryId: string } = $props();
 	const session = useSession();

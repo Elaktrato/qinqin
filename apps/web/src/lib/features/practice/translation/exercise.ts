@@ -2,12 +2,12 @@
 // its grade and its drill event, and the translation drill's candidates. The server reviews and stores; the client
 // records the event and derives the rest.
 
-import type { StudyEventBody } from '$lib/api/types';
-import { drillPayload } from '$lib/events/eventPayloads';
-import { drillEventType } from '$lib/studycore/drills';
-import type { ReviewGrade } from '$lib/studycore/types';
-import { parseAnnotation } from '$lib/features/journal/review';
-import type { Annotation } from '$lib/features/journal/types';
+import type { StudyEventBody } from '#lib/api/types.ts';
+import { drillPayload } from '#lib/events/eventPayloads.ts';
+import { drillEventType } from '#lib/studycore/drills.ts';
+import type { ReviewGrade } from '#lib/studycore/types.ts';
+import { parseAnnotation } from '#lib/features/journal/review.ts';
+import type { Annotation } from '#lib/features/journal/types.ts';
 
 export const TRANSLATION_DRILL = 'translation';
 /** The modes of a drill answer: an AI-reviewed exercise, or the drill's own self-graded question. */

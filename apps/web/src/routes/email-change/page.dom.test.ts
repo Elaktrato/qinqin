@@ -1,11 +1,11 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 
-vi.mock('$lib/api/account', () => ({ answerEmailChangeLink: vi.fn() }));
-import { answerEmailChangeLink } from '$lib/api/account';
-import { primaryActions } from '$lib/ui/testing/primary';
+vi.mock('#lib/api/account.ts', () => ({ answerEmailChangeLink: vi.fn() }));
+import { answerEmailChangeLink } from '#lib/api/account.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import Page from './+page.svelte';
 
 // The old address's link of an address change (#378).

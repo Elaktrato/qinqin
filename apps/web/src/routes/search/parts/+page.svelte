@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { goto } from '$app/navigation';
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { page } from '$app/state';
-	import { fetchCharacters } from '$lib/api/characters';
-	import { fetchComponents, type ComponentIndex } from '$lib/api/components';
-	import type { CharRow } from '$lib/api/types';
-	import { dictionaryHint } from '$lib/languages/coverage';
-	import { languageLabel, usesHan } from '$lib/languages';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { primaryLanguage, radicalTable } from '$lib/radicals/kangxi';
-	import { buildIndex, isEmpty, lookup, pickerParts, RESULT_CAP, type Selection } from '$lib/radicals/lookup';
+	import { fetchCharacters } from '#lib/api/characters.ts';
+	import { fetchComponents, type ComponentIndex } from '#lib/api/components.ts';
+	import type { CharRow } from '#lib/api/types.ts';
+	import { dictionaryHint } from '#lib/languages/coverage.ts';
+	import { languageLabel, usesHan } from '#lib/languages/index.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { primaryLanguage, radicalTable } from '#lib/radicals/kangxi.ts';
+	import { buildIndex, isEmpty, lookup, pickerParts, RESULT_CAP, type Selection } from '#lib/radicals/lookup.ts';
 	import {
 		selectionChips,
 		statusLine,
@@ -20,18 +20,18 @@
 		toggleStrokes,
 		typedOptions,
 		type TypedOption
-	} from '$lib/radicals/selection';
-	import { partsHref, selectionFromParams } from '$lib/radicals/url';
-	import { Button, Field, Section } from '$lib/ui';
-	import StageMark from '$lib/ui/StageMark.svelte';
-	import type { Stage } from '$lib/stages/stages';
-	import { studyLang } from '$lib/i18n/lang';
-	import { loadStudyHistory } from '$lib/studycore/data';
-	import { activeWeights } from '$lib/studycore/readModel';
-	import { contextForData } from '$lib/studycore/currentContext';
-	import { masteryForChars } from '$lib/studycore/mastery';
-	import { useApp } from '$lib/context/context';
-	import { useSession } from '$lib/context/context';
+	} from '#lib/radicals/selection.ts';
+	import { partsHref, selectionFromParams } from '#lib/radicals/url.ts';
+	import { Button, Field, Section } from '#lib/ui/index.ts';
+	import StageMark from '#lib/ui/StageMark.svelte';
+	import type { Stage } from '#lib/stages/stages.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { loadStudyHistory } from '#lib/studycore/data.ts';
+	import { activeWeights } from '#lib/studycore/readModel.ts';
+	import { contextForData } from '#lib/studycore/currentContext.ts';
+	import { masteryForChars } from '#lib/studycore/mastery.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 	const app = useApp();
 
@@ -107,7 +107,7 @@
 
 	function go(next: Selection): void {
 		showAllResults = false;
-		goto(partsHref(next), { keepFocus: true, noScroll: true }).catch(() => {});
+		goto(partsHref(next), { reset: false }).catch(() => {});
 	}
 
 	function submitTyped(event: SubmitEvent): void {

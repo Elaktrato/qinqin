@@ -2,9 +2,9 @@
 // then the lab. Developer-only; never part of the app build.
 import { mount } from 'svelte';
 import '../src/app.css';
-import { cssVariables, derive } from '$lib/theme/derive';
-import type { Theme } from '$lib/theme/types';
-import SpeakingLab from '$lib/testing/SpeakingLab.svelte';
+import { cssVariables, derive } from '#lib/theme/derive.ts';
+import type { Theme } from '#lib/theme/types.ts';
+import SpeakingLab from '#lib/testing/SpeakingLab.svelte';
 import themes from '../../../server/internal/themes/builtin/catppuccin/themes.json';
 
 const dark = matchMedia('(prefers-color-scheme: dark)').matches;

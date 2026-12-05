@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
-import { testContext } from '$lib/testing/context';
+import { testContext } from '#lib/testing/context.ts';
 import AnnouncementBanners from './AnnouncementBanners.svelte';
 
 afterEach(cleanup);

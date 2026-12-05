@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { saveFile } from '$lib/native/files';
-	import { Button, Panel } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { saveFile } from '#lib/native/files.ts';
+	import { Button, Panel } from '#lib/ui/index.ts';
 	import { recoveryClipboard, recoveryFileName, recoveryText } from './recoveryCodes';
 
 	// The recovery codes, shown once: copy, download, and confirm they are saved.

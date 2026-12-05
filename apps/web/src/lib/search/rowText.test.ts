@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { SearchHit } from '$lib/api/types';
+import type { SearchHit } from '#lib/api/types.ts';
 import { firstGloss } from './rowText';
 
 function hit(over: Partial<SearchHit> = {}): SearchHit {

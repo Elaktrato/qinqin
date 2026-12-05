@@ -7,7 +7,7 @@
 	//   stage      from lib/stages (charStage, wordStage), never computed here
 	//   valueText  what the end says ("88%", "88% · Mature")
 	//   lang       the label's language (a word in the studied language)
-	import type { Stage } from '$lib/stages/stages';
+	import type { Stage } from '#lib/stages/stages.ts';
 
 	let {
 		label,

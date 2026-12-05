@@ -1,7 +1,7 @@
 // Pure logic of Settings -> Admin -> Storage (#310, docs/contracts/storage/). Sizes and counts only: an item is named
 // by its kind and its owner, never by a file, a title or a date.
-import { labelRecord, t } from '$lib/i18n';
-import { formatDateTime, formatNumber } from '$lib/i18n/format';
+import { labelRecord, t } from '#lib/i18n/index.ts';
+import { formatDateTime, formatNumber } from '#lib/i18n/format.ts';
 import type {
 	Share,
 	StorageAnswer,
@@ -12,7 +12,7 @@ import type {
 	StorageUser,
 	Usage,
 	UserCategory
-} from '$lib/api/adminStorage';
+} from '#lib/api/adminStorage.ts';
 
 export const CATEGORY_LABELS: Readonly<Record<StorageCategory, string>> = labelRecord({
 	database: 'admin.storage.cat.database',

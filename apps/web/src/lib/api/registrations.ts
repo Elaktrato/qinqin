@@ -1,6 +1,6 @@
 // The registration approval queue (#321, docs/contracts/auth/registrations.json).
 import { api } from './client';
-import type { User } from '$lib/auth/auth.svelte';
+import type { User } from '#lib/auth/auth.svelte.ts';
 
 export interface RegistrationRequest {
 	id: number;

@@ -1,7 +1,7 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { FLASHCARDS_ID, READER_ID } from '$lib/features';
+import { FLASHCARDS_ID, READER_ID } from '#lib/features/index.ts';
 import { currentSection, frameSections } from './sections';
 import TopBar from './TopBar.svelte';
 

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { IDENTITY_CLOCK } from '$lib/studycore/studyClock';
-import { cardScore } from '$lib/studycore/mastery';
-import { scheduleFor } from '$lib/studycore/scheduler';
-import { charStage, wordStage } from '$lib/stages/stages';
-import * as build from '$lib/testing/study';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
+import { cardScore } from '#lib/studycore/mastery.ts';
+import { scheduleFor } from '#lib/studycore/scheduler.ts';
+import { charStage, wordStage } from '#lib/stages/stages.ts';
+import * as build from '#lib/testing/study.ts';
 import { masteryIndex } from './entryMastery';
 
 const NOW = new Date('2026-06-01T00:00:00Z');

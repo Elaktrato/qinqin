@@ -4,9 +4,9 @@
 // loadStudyData, so duplicates of one word (added on two devices before
 // card ids were deterministic) count once. Nothing here is cached.
 
-import type { StudyState } from '$lib/studycore/data';
+import type { StudyState } from '#lib/studycore/data.ts';
 import { listBooks } from './library';
-import { loadStudyData } from '$lib/studycore/data';
+import { loadStudyData } from '#lib/studycore/data.ts';
 
 export interface WorkspaceContents {
 	books: number;

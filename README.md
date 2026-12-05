@@ -158,7 +158,7 @@ The full documentation is the [qinqin wiki](https://github.com/Elaktrato/qinqin/
 
 ## Development
 
-Go 1.26+ and Node.js 24+. Run the server from `server/` with `go run ./cmd/qinqin` (seed it with
+Go 1.27.4+ and Node.js 24+. Run the server from `server/` with `go run ./cmd/qinqin` (seed it with
 `go run ./cmd/qinqin seed --packs ../plugins/data`), and the web app's dev server with
 `npm --prefix apps/web install && npm --prefix apps/web run dev` (it proxies `/api` to `127.0.0.1:8080`).
 

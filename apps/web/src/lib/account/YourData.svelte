@@ -1,18 +1,18 @@
 <script lang="ts">
 	import { onDestroy, tick } from 'svelte';
-	import { apiErrorBody } from '$lib/api/client';
+	import { apiErrorBody } from '#lib/api/client.ts';
 	import {
 		applyRestore, discardRestore, downloadMyData, restoreStatus, safetyExportTicket, uploadRestore
-	} from '$lib/api/backup';
-	import { t } from '$lib/i18n';
-	import { downloadUrl } from '$lib/native/files';
-	import Msg from '$lib/ui/Msg.svelte';
+	} from '#lib/api/backup.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { downloadUrl } from '#lib/native/files.ts';
+	import Msg from '#lib/ui/Msg.svelte';
 	import {
 		canApply, clearLocalAfterRestore, errorText, formatBytes, needsDropAck, nextPollDelay, replaceSentence,
 		restoreSentence, skippedKey, stageProblem, unresolvedLines, type StageView
 	} from './backupView';
-	import { Button, Field, Section } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	import { Button, Field, Section } from '#lib/ui/index.ts';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	/** A browser navigates to the ticket; the Android app fetches it and opens the save screen (lib/native). */

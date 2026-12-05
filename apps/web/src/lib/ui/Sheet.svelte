@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
+	import { isImeKey } from '#lib/ui/ime.ts';
 	// The bottom sheet (v0.11.0 design §5, §9): focused choices (start a group,
 	// share a mnemonic, the long-press menu, export), the reader's lookup and the
 	// journal's corrections. Rounded 28px top corners (--radius-sheet), a grab
@@ -23,7 +23,7 @@
 	//                 The content scrolls inside; dragging up never grows the sheet.
 	import type { Snippet } from 'svelte';
 	import { onDestroy } from 'svelte';
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import IconButton from './IconButton.svelte';
 	import { modal, wrapTab } from './modal';
 

@@ -3,19 +3,19 @@
 	// starts with, and applying them to existing members (only what nobody chose, with a count first). Used in
 	// Settings → Admin → Groups (the server's), the admin's group view and a group admin's group page.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { applyDefaults, getDefaults, putDefaults, type DefaultsScope } from '$lib/api/defaults';
-	import { listLanguages } from '$lib/api/languages';
-	import { getSchemes } from '$lib/api/schemes';
-	import type { Language, Scheme } from '$lib/api/types';
-	import { useSession } from '$lib/context/context';
-	import { coreFeatures } from '$lib/features';
-	import { levelDecks, type LevelDeck } from '$lib/features/flashcards/decks/systemDecks';
-	import { t, type MessageKey } from '$lib/i18n';
-	import { languageName } from '$lib/i18n/format';
-	import { SUPPORTED_LANGUAGES } from '$lib/i18n/negotiate';
-	import { keyedData } from '$lib/sync/keyed';
-	import { Button, Chip, Field, Section, Select } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { applyDefaults, getDefaults, putDefaults, type DefaultsScope } from '#lib/api/defaults.ts';
+	import { listLanguages } from '#lib/api/languages.ts';
+	import { getSchemes } from '#lib/api/schemes.ts';
+	import type { Language, Scheme } from '#lib/api/types.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { coreFeatures } from '#lib/features/index.ts';
+	import { levelDecks, type LevelDeck } from '#lib/features/flashcards/decks/systemDecks.ts';
+	import { t, type MessageKey } from '#lib/i18n/index.ts';
+	import { languageName } from '#lib/i18n/format.ts';
+	import { SUPPORTED_LANGUAGES } from '#lib/i18n/negotiate.ts';
+	import { keyedData } from '#lib/sync/keyed.ts';
+	import { Button, Chip, Field, Section, Select } from '#lib/ui/index.ts';
 	import { captureAppearance, captureStudy, fieldsSet, withDeck, withFeature, withWorkspace, withWorkspaceChange, withoutWorkspace } from './editor';
 	import { deckKey, FIELDS, parseProfile, type Deck, type Field as ApplyField, type Profile } from './profile';
 	const DECK_STARTER = 'starter';

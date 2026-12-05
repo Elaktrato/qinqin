@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { listedCells, type HeatCell } from './cells';
 
 	// The accessible form of every heatmap layout: one item per day with

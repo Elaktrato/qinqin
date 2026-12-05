@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { SearchHit } from '$lib/api/types';
+import type { SearchHit } from '#lib/api/types.ts';
 import { builtWith, dictionaryView, hitTags, queryShape, stripOrder } from './dictionaryView';
 
 let next = 1;

@@ -3,7 +3,7 @@
 // initials, the finals each initial group takes and the zero-initial spellings (y, w), not listed by hand; a test
 // checks them against the readings of the bundled Chinese test dictionary.
 
-import type { Tone } from '$lib/exercises/tones';
+import type { Tone } from '#lib/exercises/tones.ts';
 
 export interface QuerySyllable {
 	/** The syllable without its tone, lower case, ü kept. */

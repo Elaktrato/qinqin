@@ -3,12 +3,12 @@
 // characters first, by mastery, then the most common (the server's order); a query that is one character (a radical
 // or another part) shows the Characters section, which the page fills with the characters built with it. Pure.
 
-import type { SearchHit } from '$lib/api/types';
-import type { Tone } from '$lib/exercises/tones';
-import { isHan } from '$lib/exercises/writing';
-import { t } from '$lib/i18n';
-import { formatNumber } from '$lib/i18n/format';
-import type { TagItem } from '$lib/ui/tags';
+import type { SearchHit } from '#lib/api/types.ts';
+import type { Tone } from '#lib/exercises/tones.ts';
+import { isHan } from '#lib/exercises/writing.ts';
+import { t } from '#lib/i18n/index.ts';
+import { formatNumber } from '#lib/i18n/format.ts';
+import type { TagItem } from '#lib/ui/tags.ts';
 import { readingSyllables, readPinyinQuery, type QuerySyllable } from './pinyinQuery';
 
 export type DictionaryTab = 'all' | 'words' | 'characters' | 'notes';

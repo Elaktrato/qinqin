@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onDestroy, onMount, tick } from 'svelte';
-	import { errorText, packErrorDetail } from '$lib/api/apiErrors';
+	import { errorText, packErrorDetail } from '#lib/api/apiErrors.ts';
 	import {
 		discardStaged,
 		installStaged,
@@ -10,14 +10,14 @@
 		waitForImport,
 		type InstalledPack,
 		type StagedPack
-	} from '$lib/api/packs';
-	import { getCatalogue, type Catalogue } from '$lib/api/packages';
-	import type { UploadProgress } from '$lib/api/upload';
-	import { languageLabel } from '$lib/languages';
-	import { listLanguages } from '$lib/api/languages';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { Button, Dialog, Panel, Section } from '$lib/ui';
+	} from '#lib/api/packs.ts';
+	import { getCatalogue, type Catalogue } from '#lib/api/packages.ts';
+	import type { UploadProgress } from '#lib/api/upload.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { listLanguages } from '#lib/api/languages.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { Button, Dialog, Panel, Section } from '#lib/ui/index.ts';
 	import {
 		groupPacks,
 		licenceCaution,

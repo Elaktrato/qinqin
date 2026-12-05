@@ -1,7 +1,7 @@
-import { ApiError } from '$lib/api/client';
-import { languageLabel } from '$lib/languages';
-import { API_ERROR_KEYS } from '$lib/api/apiErrors';
-import { t, type MessageKey } from '$lib/i18n';
+import { ApiError } from '#lib/api/client.ts';
+import { languageLabel } from '#lib/languages/index.ts';
+import { API_ERROR_KEYS } from '#lib/api/apiErrors.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 
 export type ErrorContext =
 	| 'textImport'

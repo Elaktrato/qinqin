@@ -6,9 +6,9 @@
 // Contract: docs/contracts/cards/README.md (Session mix), session-mix.json.
 
 import type { FlowItem } from './cardFlow';
-import { randomKey } from '$lib/studycore/newOrder';
-import { isValidReview } from '$lib/studycore/scheduler';
-import { CARD_KINDS, type ReviewEvent, type StudyCardKind } from '$lib/studycore/types';
+import { randomKey } from '#lib/studycore/newOrder.ts';
+import { isValidReview } from '#lib/studycore/scheduler.ts';
+import { CARD_KINDS, type ReviewEvent, type StudyCardKind } from '#lib/studycore/types.ts';
 
 /** How a session orders its card types: interleaved (the default) or one type after another. */
 export type TypeOrder = 'mixed' | 'grouped';

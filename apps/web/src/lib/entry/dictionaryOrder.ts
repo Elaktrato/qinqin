@@ -2,7 +2,7 @@
 // are grouped by dictionary in the person's order, each group named. Dictionaries the order does not name follow in
 // the server's order; without an order the server's order stays.
 
-import type { Workspace } from '$lib/api/types';
+import type { Workspace } from '#lib/api/types.ts';
 
 /** The workspace settings key holding the dictionary ids in the person's order (written by #397's settings). */
 export const DICTIONARY_ORDER_KEY = 'dictionaryOrder';

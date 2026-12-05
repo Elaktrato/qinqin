@@ -1,18 +1,18 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { UserError } from '$lib/api/userError';
-	import { t } from '$lib/i18n';
-	import { addCard, suspendCards, unsuspendCards } from '$lib/features/flashcards/commands/cards';
-	import { isSuspended } from '$lib/studycore/suspend';
-	import { GENERAL_DECK_ID } from '$lib/studycore/types';
-	import { getStudyData, hasCard } from '$lib/studycore/data';
-	import type { Deck, StudyCard } from '$lib/studycore/types';
-	import Button from '$lib/ui/Button.svelte';
-	import Chip from '$lib/ui/Chip.svelte';
-	import Icon from '$lib/ui/Icon.svelte';
-	import Menu from '$lib/ui/Menu.svelte';
-	import MenuItem from '$lib/ui/MenuItem.svelte';
-	import { useSession } from '$lib/context/context';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { UserError } from '#lib/api/userError.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { addCard, suspendCards, unsuspendCards } from '#lib/features/flashcards/commands/cards.ts';
+	import { isSuspended } from '#lib/studycore/suspend.ts';
+	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+	import { getStudyData, hasCard } from '#lib/studycore/data.ts';
+	import type { Deck, StudyCard } from '#lib/studycore/types.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import Chip from '#lib/ui/Chip.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
+	import Menu from '#lib/ui/Menu.svelte';
+	import MenuItem from '#lib/ui/MenuItem.svelte';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	// `written` is snapshotted onto the card; `sentenceId` is the example

@@ -4,8 +4,8 @@
 
 import { parseMilestoneId, type CourseFamily, type ThresholdFamily } from './catalogue';
 import type { CardPlan } from './plan';
-import { labelRecord, t, type MessageKey } from '$lib/i18n';
-import { formatDay, formatNumber } from '$lib/i18n/format';
+import { labelRecord, t, type MessageKey } from '#lib/i18n/index.ts';
+import { formatDay, formatNumber } from '#lib/i18n/format.ts';
 
 /** Titles per family: `{n}` the threshold, `{level}` the level's name (catalogue.json `titles`). */
 const TITLES: Record<ThresholdFamily, MessageKey> = {

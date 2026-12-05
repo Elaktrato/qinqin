@@ -5,7 +5,7 @@
 	// API: <StageKey stages? label? />
 	//   stages  which to show (default: the five studied stages)
 	//   label   the list's accessible name
-	import { STUDIED_STAGES, stageLabel, type Stage } from '$lib/stages/stages';
+	import { STUDIED_STAGES, stageLabel, type Stage } from '#lib/stages/stages.ts';
 
 	let { stages = STUDIED_STAGES, label }: { stages?: readonly Stage[]; label?: string } = $props();
 </script>

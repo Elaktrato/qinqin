@@ -4,11 +4,11 @@
 	// sharing. Says that the sharer is responsible for the right to share. Shown only when the session may share
 	// texts (#319 shareTexts), for a book that is not itself a shared copy.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { myGroups, type GroupView } from '$lib/api/groups';
-	import { getBookShare, putBookShare, stopSharingBook, type BookShare, type ShareChoice } from '$lib/api/libraryShare';
-	import { t } from '$lib/i18n';
-	import { Button } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { myGroups, type GroupView } from '#lib/api/groups.ts';
+	import { getBookShare, putBookShare, stopSharingBook, type BookShare, type ShareChoice } from '#lib/api/libraryShare.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button } from '#lib/ui/index.ts';
 
 	let { bookId, onclose }: { bookId: number; onclose: () => void } = $props();
 	const uid = $props.id();

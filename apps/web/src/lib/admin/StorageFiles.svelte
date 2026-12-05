@@ -1,11 +1,11 @@
 <script lang="ts">
 	// Settings -> Admin -> Storage -> Files (#317): the users' items of the last scan, by kind, owner, size and date.
 	// Metadata only: no name, title or content, and nothing to open (admins never see a user's photos or books).
-	import { errorText } from '$lib/api/apiErrors';
-	import { getStorageFiles, type StorageFile, type UserCategory } from '$lib/api/adminStorage';
-	import { t } from '$lib/i18n';
-	import { formatDateTime } from '$lib/i18n/format';
-	import { Button, Select } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { getStorageFiles, type StorageFile, type UserCategory } from '#lib/api/adminStorage.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDateTime } from '#lib/i18n/format.ts';
+	import { Button, Select } from '#lib/ui/index.ts';
 	import { CATEGORY_LABELS, USER_CATEGORIES, formatSize } from './storageView';
 
 	type Props = { computedAt: string };

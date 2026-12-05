@@ -1,30 +1,30 @@
-import { StudyDays } from '$lib/time/studyDays';
+import { StudyDays } from '#lib/time/studyDays.ts';
 import type { MockInstance } from 'vitest';
-import { studyDay as studyDayOf } from '$lib/time/studyDay';
+import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/stats', () => ({ fetchActivity: vi.fn() }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/api/stats.ts', () => ({ fetchActivity: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	getStudyData: vi.fn(),
 	loadStudyHistory: vi.fn()
 }));
-vi.mock('$lib/activity/viewPrefs', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/activity/viewPrefs')>()),
+vi.mock('#lib/activity/viewPrefs.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/activity/viewPrefs.ts')>()),
 	loadActivityView: vi.fn(() => Promise.resolve({ scope: 'workspace', hidden: [] })),
 	saveActivityView: vi.fn(() => Promise.resolve())
 }));
 
-import { HEATMAP_DAYS } from '$lib/activity/activity';
-import { fetchActivity, type ActivityResponse } from '$lib/api/stats';
-import ActivityHeatmap from '$lib/activity/ActivityHeatmap.svelte';
-import { claimRipples } from '$lib/activity/rippleDay';
-import { loadStudyHistory, getStudyData } from '$lib/studycore/data';
-import { addDays, studyDay } from '$lib/time/studyDay';
+import { HEATMAP_DAYS } from '#lib/activity/activity.ts';
+import { fetchActivity, type ActivityResponse } from '#lib/api/stats.ts';
+import ActivityHeatmap from '#lib/activity/ActivityHeatmap.svelte';
+import { claimRipples } from '#lib/activity/rippleDay.ts';
+import { loadStudyHistory, getStudyData } from '#lib/studycore/data.ts';
+import { addDays, studyDay } from '#lib/time/studyDay.ts';
 
 // The session's StudyDays (record 0009): its methods, faked on the class.
 let currentStudyDay!: MockInstance<StudyDays['day']>;

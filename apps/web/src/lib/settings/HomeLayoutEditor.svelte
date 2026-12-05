@@ -7,10 +7,10 @@
 	// right now (lib/widgets/editor.ts). Saves are optimistic: the change
 	// shows at once, a failed save says so and offers Retry.
 	import { onMount, tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { errorText } from '$lib/api/apiErrors';
-	import { languageLabel } from '$lib/languages';
-	import { coreFeatures, widgetOffFeature } from '$lib/features';
+	import { t } from '#lib/i18n/index.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { coreFeatures, widgetOffFeature } from '#lib/features/index.ts';
 	import {
 		displayItems,
 		editableLayout,
@@ -19,21 +19,21 @@
 		resetLayout,
 		toggleWidget,
 		type EditorItem
-	} from '$lib/widgets/editor';
-	import { DEFAULT_LAYOUT, loadLayout, placeWidgets, resolveLayout, saveLayout } from '$lib/widgets/layout';
-	import { coreWidgets } from '$lib/widgets/core';
+	} from '#lib/widgets/editor.ts';
+	import { DEFAULT_LAYOUT, loadLayout, placeWidgets, resolveLayout, saveLayout } from '#lib/widgets/layout.ts';
+	import { coreWidgets } from '#lib/widgets/core.ts';
 	import {
 		DEFAULT_HEATMAP_LAYOUT,
 		HEATMAP_LAYOUTS,
 		loadWidgetOptions,
 		saveHeatmapLayout,
 		type HeatmapLayout
-	} from '$lib/widgets/options';
-	import type { MessageKey } from '$lib/i18n';
-	import { allWidgets } from '$lib/widgets/registry';
-	import { Button, Chip, Panel, Section } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
-	import { rememberHeatmapLayout, rememberLayout } from '$lib/widgets/homeData';
+	} from '#lib/widgets/options.ts';
+	import type { MessageKey } from '#lib/i18n/index.ts';
+	import { allWidgets } from '#lib/widgets/registry.ts';
+	import { Button, Chip, Panel, Section } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { rememberHeatmapLayout, rememberLayout } from '#lib/widgets/homeData.ts';
 
 	const session = useSession();
 

@@ -1,29 +1,29 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
-vi.mock('$lib/api/starter', () => ({ starterSets: vi.fn(), starterSet: vi.fn() }));
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn() }));
-vi.mock('$lib/api/courses', async (importOriginal) => ({ ...(await importOriginal<typeof import('$lib/api/courses')>()), courses: vi.fn(), course: vi.fn() }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/api/starter.ts', () => ({ starterSets: vi.fn(), starterSet: vi.fn() }));
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn() }));
+vi.mock('#lib/api/courses.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/courses.ts')>()), courses: vi.fn(), course: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn(),
 	onStudyChange: vi.fn(() => () => undefined)
 }));
-vi.mock('$lib/features/flashcards/decks/starterSet', () => ({
+vi.mock('#lib/features/flashcards/decks/starterSet.ts', () => ({
 	addStarterSet: vi.fn(),
 	starterSetTarget: (s: { language: string; name: string }) => ({ id: `d-starter-${s.language}`, name: s.name })
 }));
 
 import { goto } from '$app/navigation';
-import { starterSets } from '$lib/api/starter';
-import { getSchemes } from '$lib/api/schemes';
-import { course, courses } from '$lib/api/courses';
-import { loadStudyHistory, onStudyChange } from '$lib/studycore/data';
-import { testCourse } from '$lib/features/courses/testing/course';
-import { history } from '$lib/testing/study';
-import * as build from '$lib/testing/study';
+import { starterSets } from '#lib/api/starter.ts';
+import { getSchemes } from '#lib/api/schemes.ts';
+import { course, courses } from '#lib/api/courses.ts';
+import { loadStudyHistory, onStudyChange } from '#lib/studycore/data.ts';
+import { testCourse } from '#lib/features/courses/testing/course.ts';
+import { history } from '#lib/testing/study.ts';
+import * as build from '#lib/testing/study.ts';
 import StartOffer from './StartOffer.svelte';
 
 let ctx: TestContext;

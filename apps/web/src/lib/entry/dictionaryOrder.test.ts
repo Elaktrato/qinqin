@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DICTIONARY_ORDER_KEY, dictionaryOrder, orderByDictionary } from './dictionaryOrder';
-import type { Workspace } from '$lib/api/types';
+import type { Workspace } from '#lib/api/types.ts';
 
 const ws = (settings: Record<string, unknown>) => ({ id: 1, settings }) as unknown as Workspace;
 

@@ -2,11 +2,11 @@
 // from its schedule through the shared stage module (wordStage) and the fill from the card's own score; a character's
 // is the character mastery the map shows (masteryForChars, charStage). Nothing is stored; no stage is computed here.
 
-import { scheduleFor } from '$lib/studycore/scheduler';
-import { cardScore, masteryForChars } from '$lib/studycore/mastery';
-import type { StudyClock } from '$lib/studycore/studyClock';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
-import { wordStage, type Stage } from '$lib/stages/stages';
+import { scheduleFor } from '#lib/studycore/scheduler.ts';
+import { cardScore, masteryForChars } from '#lib/studycore/mastery.ts';
+import type { StudyClock } from '#lib/studycore/studyClock.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+import { wordStage, type Stage } from '#lib/stages/stages.ts';
 
 export interface RingValue {
 	/** 0–100. */

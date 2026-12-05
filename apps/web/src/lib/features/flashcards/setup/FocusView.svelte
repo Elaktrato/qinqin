@@ -3,8 +3,8 @@
 	// cards or of the leeches, 20 cards by default. Its answers are ordinary reviews (the schedule and the mastery map
 	// follow them), so it is not offered on a vacation day. The card types are the modal's; every deck counts. Start
 	// hands the choice to the modal, which starts the session. Phone first: every group wraps; no romanised text.
-	import { t } from '$lib/i18n';
-	import { Button } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button } from '#lib/ui/index.ts';
 	import { scheduleIndex } from '../decks/deckStats';
 	import { flashcardsHref } from '../route';
 	import {
@@ -17,8 +17,8 @@
 	} from '../session/focusPlan';
 	import { LEECHES_QUERY } from '../session/leechStep';
 	import type { PracticeConfig } from '../session/practiceSession';
-	import type { StudyContext } from '$lib/studycore/studyContext';
-	import type { ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
+	import type { StudyContext } from '#lib/studycore/studyContext.ts';
+	import type { ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
 
 	interface Props {
 		cards: readonly StudyCard[];

@@ -5,10 +5,10 @@
 // and one member of BrowseQuery. Pure; rule:
 // docs/contracts/study/card-browser.json ("Card browser" in study/README.md).
 
-import { daysBetweenDates } from '$lib/time/studyDay';
-import { CARD_KINDS, type StudyCardKind } from '$lib/studycore/types';
-import { normalizeTag, tagKey, hasTag } from '$lib/studycore/tags';
-import { isLeech } from '$lib/studycore/leech';
+import { daysBetweenDates } from '#lib/time/studyDay.ts';
+import { CARD_KINDS, type StudyCardKind } from '#lib/studycore/types.ts';
+import { normalizeTag, tagKey, hasTag } from '#lib/studycore/tags.ts';
+import { isLeech } from '#lib/studycore/leech.ts';
 import { fold, type BrowseRow } from './browseRows';
 
 /** The card states the state filter offers, in their canonical order. */
@@ -225,7 +225,7 @@ export const FILTERS: readonly FilterDef[] = [
 const WRITE_ORDER = ['q', 'deck', 'kind', 'state', 'due', 'lapses', 'leech', 'level', 'tag'];
 
 /** parseQuery reads an address query (with or without '?'); unknown parameters and values are dropped. */
-export function parseQuery(search: string | URLSearchParams): BrowseQuery {
+export function parseQuery(search: string | Pick<URLSearchParams, 'get' | 'getAll'>): BrowseQuery {
 	const params = typeof search === 'string' ? new URLSearchParams(search.startsWith('?') ? search.slice(1) : search) : search;
 	const q = emptyQuery();
 	for (const filter of FILTERS) filter.read(params.getAll(filter.param), q);

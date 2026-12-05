@@ -1,29 +1,29 @@
-import { EventLog } from '$lib/events';
+import { EventLog } from '#lib/events/index.ts';
 import type { MockInstance } from 'vitest';
-import { testContext, type TestContext } from '$lib/testing/context';
-import * as build from '$lib/testing/study';
-import { installCatalogue, resetCatalogue } from '$lib/i18n';
-import ja from '$lib/i18n/messages/ja.json';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import * as build from '#lib/testing/study.ts';
+import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
+import ja from '#lib/i18n/messages/ja.json';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn(),
 	onStudyChange: vi.fn(() => () => {})
 }));
-vi.mock('$lib/stats/forecast', async (importOriginal) => {
-	const actual = await importOriginal<typeof import('$lib/stats/forecast')>();
+vi.mock('#lib/stats/forecast.ts', async (importOriginal) => {
+	const actual = await importOriginal<typeof import('#lib/stats/forecast.ts')>();
 	return { ...actual, reviewForecast: vi.fn(actual.reviewForecast) };
 });
-vi.mock('$lib/studycore/currentContext', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/currentContext')>()),
+vi.mock('#lib/studycore/currentContext.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/currentContext.ts')>()),
 	onContextStale: vi.fn(() => () => {})
 }));
 
-import { loadStudyHistory } from '$lib/studycore/data';
-import { addDays } from '$lib/time/studyDay';
-import { reviewForecast, type Forecast, type ForecastDay } from '$lib/stats/forecast';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { addDays } from '#lib/time/studyDay.ts';
+import { reviewForecast, type Forecast, type ForecastDay } from '#lib/stats/forecast.ts';
 import ReviewForecastWidget from './ReviewForecastWidget.svelte';
 
 let onEventLogChange!: MockInstance<EventLog['onChange']>;

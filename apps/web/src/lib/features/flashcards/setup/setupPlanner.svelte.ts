@@ -4,14 +4,14 @@
 // initialisation (it runs effects); `active` says when it loads and follows changes (the sheet while open, a page
 // while shown).
 
-import type { AppContext } from '$lib/context/app.svelte';
-import type { Session } from '$lib/context/session.svelte';
-import { GRAMMAR_ID, featureEnabled } from '$lib/features';
-import { loadReview } from '$lib/features/grammar/review/review';
-import { onContextStale } from '$lib/studycore/currentContext';
-import { onStudyChange, touches } from '$lib/studycore/data';
-import { enabledKinds } from '$lib/studycore/deckSettings';
-import type { StudyCardKind } from '$lib/studycore/types';
+import type { AppContext } from '#lib/context/app.svelte.ts';
+import type { Session } from '#lib/context/session.svelte.ts';
+import { GRAMMAR_ID, featureEnabled } from '#lib/features/index.ts';
+import { loadReview } from '#lib/features/grammar/review/review.ts';
+import { onContextStale } from '#lib/studycore/currentContext.ts';
+import { onStudyChange, touches } from '#lib/studycore/data.ts';
+import { enabledKinds } from '#lib/studycore/deckSettings.ts';
+import type { StudyCardKind } from '#lib/studycore/types.ts';
 import { plansOffline } from '../session/sessionStart';
 import { repairSetup, setupDeckIds, setupKinds } from './setup';
 import { createSetupData } from './setupData.svelte';

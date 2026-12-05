@@ -1,7 +1,7 @@
 // Pure logic of applying an update from Settings -> Admin -> Updates (#153, #155, docs/contracts/updates/). The
 // provider's address and token never reach the client: only its kind and whether it can be used.
-import { t, type MessageKey } from '$lib/i18n';
-import { formatDateTime, formatRelativeFrom } from '$lib/i18n/format';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
+import { formatDateTime, formatRelativeFrom } from '#lib/i18n/format.ts';
 import type {
 	ApplyBlocked,
 	ApplyStatus,
@@ -9,7 +9,7 @@ import type {
 	ProviderFailure,
 	ProviderProblem,
 	UpdateAttempt
-} from '$lib/api/adminUpdate';
+} from '#lib/api/adminUpdate.ts';
 import { reauthError, reauthReady } from './reauth';
 
 /** The image repository when QINQIN_IMAGE is not known. */

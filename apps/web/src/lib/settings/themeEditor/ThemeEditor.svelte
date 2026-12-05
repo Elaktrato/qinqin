@@ -4,12 +4,12 @@
 	// your account. A failing text check (4.5:1) blocks saving; 3:1 checks warn. Export as a theme file (imports
 	// back) or as a theme pack an administrator installs; import a theme file through the server's intake. The
 	// rules live in lib/theme/editor.ts; this component only wires them to the controls.
-	import { t } from '$lib/i18n';
-	import { errorText } from '$lib/api/apiErrors';
-	import { deleteOwnTheme, exportOwnTheme, importThemeFile, MAX_THEME_FILE, saveOwnTheme } from '$lib/api/ownThemes';
-	import type { ListedTheme } from '$lib/api/themes';
-	import { review } from '$lib/theme/contrast';
-	import { derive } from '$lib/theme/derive';
+	import { t } from '#lib/i18n/index.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { deleteOwnTheme, exportOwnTheme, importThemeFile, MAX_THEME_FILE, saveOwnTheme } from '#lib/api/ownThemes.ts';
+	import type { ListedTheme } from '#lib/api/themes.ts';
+	import { review } from '#lib/theme/contrast.ts';
+	import { derive } from '#lib/theme/derive.ts';
 	import {
 		ACCENT_LIMIT,
 		TOKEN_GROUPS,
@@ -23,13 +23,13 @@
 		warningChecks,
 		withAccent,
 		withColor
-	} from '$lib/theme/editor';
-	import { fallbackTheme } from '$lib/theme/fallback';
-	import type { Theme } from '$lib/theme/types';
-	import { saveFile } from '$lib/native/files';
-	import { Button, Dialog, Field, Section, Select } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
-	import type { ThemeStore } from '$lib/theme/store.svelte';
+	} from '#lib/theme/editor.ts';
+	import { fallbackTheme } from '#lib/theme/fallback.ts';
+	import type { Theme } from '#lib/theme/types.ts';
+	import { saveFile } from '#lib/native/files.ts';
+	import { Button, Dialog, Field, Section, Select } from '#lib/ui/index.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import type { ThemeStore } from '#lib/theme/store.svelte.ts';
 	import ColorField from './ColorField.svelte';
 	import ContrastList from './ContrastList.svelte';
 	import ThemePreview from './ThemePreview.svelte';

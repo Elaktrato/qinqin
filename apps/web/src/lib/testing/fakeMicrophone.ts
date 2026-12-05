@@ -1,7 +1,7 @@
 // A microphone test double for speaking (#213): plays a prepared take, or stands for a problem, through the same
 // interface as the real one (lib/speaking/microphone.ts), with the same state sequence.
 
-import type { Microphone, MicrophoneProblem, MicrophoneState, Take } from '$lib/speaking/microphone';
+import type { Microphone, MicrophoneProblem, MicrophoneState, Take } from '#lib/speaking/microphone.ts';
 
 export type FakeTake = { samples: Float32Array; sampleRate: number } | { problem: MicrophoneProblem };
 

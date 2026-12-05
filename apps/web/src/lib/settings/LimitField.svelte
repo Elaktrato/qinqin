@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import type { FieldState } from './limitsForm';
-	import Field from '$lib/ui/Field.svelte';
+	import Field from '#lib/ui/Field.svelte';
 
 	// One limit field: "use workspace" (decks only), an own number, or unlimited.
 	let {

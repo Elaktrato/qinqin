@@ -2,10 +2,10 @@
 // limits the map first (its levels; the characters outside the pack only while included), then the Level focus
 // narrows within it (all study levels, one of them, or Outside). Pure, so the order of the two is tested.
 
-import type { CharRow, Scheme } from '$lib/api/types';
-import { t } from '$lib/i18n';
-import type { SchemeLevelMembers, Section } from '$lib/studycore/charGroups';
-import { LEVEL_ALL, levelOf, levelValue, parseLevelValue } from '$lib/studycore/charLevels';
+import type { CharRow, Scheme } from '#lib/api/types.ts';
+import { t } from '#lib/i18n/index.ts';
+import type { SchemeLevelMembers, Section } from '#lib/studycore/charGroups.ts';
+import { LEVEL_ALL, levelOf, levelValue, parseLevelValue } from '#lib/studycore/charLevels.ts';
 import { studySet, type MasteryMapSettings } from './mapGrading';
 
 /** The Level focus of the characters outside the grading. */

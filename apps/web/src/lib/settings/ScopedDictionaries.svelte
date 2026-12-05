@@ -3,19 +3,19 @@
 	// its group admins), adding a plain Yomitan zip and removing one. A personal dictionary is seen by nobody else,
 	// administrators included; a group's by its members. Nothing here is ever shared further.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		addScopedDictionary,
 		dictionariesBase,
 		listScopedDictionaries,
 		removeScopedDictionary,
 		type ScopedDictionary
-	} from '$lib/api/dictionaries';
-	import { listLanguages } from '$lib/api/languages';
-	import { formatSize } from '$lib/admin/storageView';
-	import { languageLabel } from '$lib/languages';
-	import { t } from '$lib/i18n';
-	import { Button, Section } from '$lib/ui';
+	} from '#lib/api/dictionaries.ts';
+	import { listLanguages } from '#lib/api/languages.ts';
+	import { formatSize } from '#lib/admin/storageView.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Section } from '#lib/ui/index.ts';
 
 	let { groupId, canAdd = true }: { groupId?: number; canAdd?: boolean } = $props();
 

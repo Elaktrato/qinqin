@@ -6,16 +6,16 @@
 // (bulkRestore). A failure half way throws PartialCardsError with the rows
 // that landed, so that part stays undoable.
 
-import { errorText } from '$lib/api/apiErrors';
-import { t, type MessageKey } from '$lib/i18n';
-import { planningView, type StudyState } from '$lib/studycore/data';
-import { extraOf, studyDelete, studyWrite, type StudyWrite } from '$lib/studycore/plan';
-import { cardRow } from '$lib/studycore/rows';
-import { withSuspension } from '$lib/studycore/suspend';
-import { addTag, normalizeTag, removeTag } from '$lib/studycore/tags';
-import { GENERAL_DECK_ID, type StudyCard } from '$lib/studycore/types';
-import { PartialPushError } from '$lib/sync/push';
-import { pushStudy, requireWorkspaceArg } from '$lib/studycore/commands/write';
+import { errorText } from '#lib/api/apiErrors.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
+import { planningView, type StudyState } from '#lib/studycore/data.ts';
+import { extraOf, studyDelete, studyWrite, type StudyWrite } from '#lib/studycore/plan.ts';
+import { cardRow } from '#lib/studycore/rows.ts';
+import { withSuspension } from '#lib/studycore/suspend.ts';
+import { addTag, normalizeTag, removeTag } from '#lib/studycore/tags.ts';
+import { GENERAL_DECK_ID, type StudyCard } from '#lib/studycore/types.ts';
+import { PartialPushError } from '#lib/sync/push.ts';
+import { pushStudy, requireWorkspaceArg } from '#lib/studycore/commands/write.ts';
 import { PartialCardsError, rowsOfKeys } from './cards';
 
 /** The changes the bulk bar offers. #303 adds its cram session beside them (not a row write). */

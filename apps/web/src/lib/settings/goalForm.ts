@@ -2,7 +2,7 @@
 // the other goals, #162). Pure but for newGoalId; the row rules are
 // lib/goals/goals.ts (planGoalEdit, planGoalsEdit), the metric list goalText.ts.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import {
 	MAX_COUNT_TARGET,
 	MAX_GOALS,
@@ -19,8 +19,8 @@ import {
 	type GoalsEdit,
 	type GoalsEditError,
 	type GoalsRow
-} from '$lib/goals/goals';
-import type { MetricOption } from '$lib/goals/goalText';
+} from '#lib/goals/goals.ts';
+import type { MetricOption } from '#lib/goals/goalText.ts';
 
 export interface GoalFormState {
 	/** '' = no daily goal. */

@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { studyDay } from '$lib/time/studyDay';
+import { studyDay } from '#lib/time/studyDay.ts';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { ReviewEvent, ReviewGrade } from './types';
@@ -27,7 +27,7 @@ import {
 	sortedReviews,
 	xpFromReviews
 } from './scheduler';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 // Read with JSON.parse, not imported: a JSON import turns 1e999 into null, the
 // fixture means Infinity (what JSON.parse makes of a stored 1e999).

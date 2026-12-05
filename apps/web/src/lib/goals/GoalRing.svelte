@@ -2,8 +2,8 @@
 	// The daily goal's progress ring. Words and geometry live in goalText.ts
 	// and ring.ts; this only draws them. Without a goal it renders nothing; on
 	// vacation or for an activity that is no longer counted only a status line.
-	import type { ActivitySource } from '$lib/api/stats';
-	import { t } from '$lib/i18n';
+	import type { ActivitySource } from '#lib/api/stats.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { ariaText, shortText, statusLine } from './goalText';
 	import type { GoalDay } from './progress';
 	import { ringArc } from './ring';

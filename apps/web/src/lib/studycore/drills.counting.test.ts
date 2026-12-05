@@ -3,10 +3,10 @@
 import { describe, expect, it } from 'vitest';
 
 import countingFixture from '../../../../../docs/contracts/drills/counting.json';
-import type { StudyEvent } from '$lib/events';
-import { grammarPayload } from '$lib/events/eventPayloads';
-import { studyDay, type ZoneChange } from '$lib/time/studyDay';
-import * as build from '$lib/testing/study';
+import type { StudyEvent } from '#lib/events/index.ts';
+import { grammarPayload } from '#lib/events/eventPayloads.ts';
+import { studyDay, type ZoneChange } from '#lib/time/studyDay.ts';
+import * as build from '#lib/testing/study.ts';
 import { DRILL_ANSWER_XP, drillAnswersOf } from './drills';
 import { GRADE_BONUS, dailyStreak, xpFromReviews } from './exp';
 import { parseGrammarRun, type GrammarRun } from './grammarRuns';

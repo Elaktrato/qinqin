@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { t } from '$lib/i18n';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { page } from '$app/state';
-	import { activeStatsTab, statsPanelLabel, statsTabs } from '$lib/stats/statsTabs';
-	import Tabs from '$lib/ui/Tabs.svelte';
-	import FeatureGate from '$lib/features/FeatureGate.svelte';
-	import { STATS_ID } from '$lib/features';
-	import { useSession } from '$lib/context/context';
+	import { activeStatsTab, statsPanelLabel, statsTabs } from '#lib/stats/statsTabs.ts';
+	import Tabs from '#lib/ui/Tabs.svelte';
+	import FeatureGate from '#lib/features/FeatureGate.svelte';
+	import { STATS_ID } from '#lib/features/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 	let { children } = $props();
 

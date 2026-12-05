@@ -6,12 +6,12 @@
 	// save, replace or remove. The cropped square is drawn on a canvas and
 	// uploaded; the server decodes it and stores fresh files.
 	import { tick } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { removeAvatar, uploadAvatar } from '$lib/api/avatar';
-	import { useApp } from '$lib/context/context';
-	import Avatar from '$lib/frame/Avatar.svelte';
-	import { t } from '$lib/i18n';
-	import { Button } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { removeAvatar, uploadAvatar } from '#lib/api/avatar.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import Avatar from '#lib/frame/Avatar.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button } from '#lib/ui/index.ts';
 	import {
 		MAX_ZOOM,
 		imageBox,

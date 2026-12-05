@@ -1,19 +1,19 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import type { Component } from 'svelte';
-import { englishText, renderPseudo } from '$lib/testing/pseudo';
+import { englishText, renderPseudo } from '#lib/testing/pseudo.ts';
 import { resetCatalogue } from './index';
 import PseudoStub from './PseudoStub.test.svelte';
-import AppSection from '$lib/pwa/AppSection.svelte';
-import EmailVerify from '$lib/account/EmailVerify.svelte';
-import NoteAnswer from '$lib/notes/NoteAnswer.svelte';
-import MapStageBar from '$lib/stats/map/MapStageBar.svelte';
-import LimitField from '$lib/settings/LimitField.svelte';
-import CreateTokenDialog from '$lib/settings/CreateTokenDialog.svelte';
-import ResetMfaDialog from '$lib/admin/ResetMfaDialog.svelte';
-import DeckStatsPanel from '$lib/features/flashcards/decks/DeckStatsPanel.svelte';
-import HighlightBar from '$lib/features/reader/HighlightBar.svelte';
-import OverallReview from '$lib/features/journal/OverallReview.svelte';
-import PlayButton from '$lib/components/PlayButton.svelte';
+import AppSection from '#lib/pwa/AppSection.svelte';
+import EmailVerify from '#lib/account/EmailVerify.svelte';
+import NoteAnswer from '#lib/notes/NoteAnswer.svelte';
+import MapStageBar from '#lib/stats/map/MapStageBar.svelte';
+import LimitField from '#lib/settings/LimitField.svelte';
+import CreateTokenDialog from '#lib/settings/CreateTokenDialog.svelte';
+import ResetMfaDialog from '#lib/admin/ResetMfaDialog.svelte';
+import DeckStatsPanel from '#lib/features/flashcards/decks/DeckStatsPanel.svelte';
+import HighlightBar from '#lib/features/reader/HighlightBar.svelte';
+import OverallReview from '#lib/features/journal/OverallReview.svelte';
+import PlayButton from '#lib/components/PlayButton.svelte';
 
 // The pseudo-locale sample (spec Ruling): each extraction task adds one component of its area to SAMPLES; the
 // test renders it in en-XA and fails on any text node that is still plain ASCII English (a missed string, or

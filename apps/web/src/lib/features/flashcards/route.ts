@@ -1,5 +1,5 @@
 // Routing inside /flashcards: `rest` is what follows the slug.
-import { t, type MessageKey } from '$lib/i18n';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 
 export type FlashcardsRoute =
 	| { view: 'list' }

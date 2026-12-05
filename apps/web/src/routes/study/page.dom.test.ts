@@ -7,8 +7,8 @@ type Nav = { type: string };
 const { hooks } = vi.hoisted(() => ({ hooks: [] as ((nav: Nav) => void)[] }));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()), afterNavigate: (fn: (nav: Nav) => void) => hooks.push(fn) }));
 
-import { FLASHCARDS_ID, READER_ID } from '$lib/features';
-import { testContext } from '$lib/testing/context';
+import { FLASHCARDS_ID, READER_ID } from '#lib/features/index.ts';
+import { testContext } from '#lib/testing/context.ts';
 import Page from './+page.svelte';
 
 afterEach(() => {

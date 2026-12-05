@@ -4,16 +4,16 @@
 	// "Workspaces" that lists them in the person's order (#398) — flag, name, the language under a named one, and
 	// "Current" on the one in use — then "Add a language" and, at the bottom, "Manage workspaces". Choosing one
 	// switches and closes the sheet; the links close it as they leave.
-	import { t } from '$lib/i18n';
-	import Flag from '$lib/components/Flag.svelte';
-	import { workspaceDisplay } from '$lib/languages';
-	import type { Workspace } from '$lib/api/types';
-	import Button from '$lib/ui/Button.svelte';
-	import Icon from '$lib/ui/Icon.svelte';
-	import Row from '$lib/ui/Row.svelte';
-	import Sheet from '$lib/ui/Sheet.svelte';
-	import Tooltip from '$lib/ui/Tooltip.svelte';
-	import { useSession } from '$lib/context/context';
+	import { t } from '#lib/i18n/index.ts';
+	import Flag from '#lib/components/Flag.svelte';
+	import { workspaceDisplay } from '#lib/languages/index.ts';
+	import type { Workspace } from '#lib/api/types.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
+	import Row from '#lib/ui/Row.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
+	import Tooltip from '#lib/ui/Tooltip.svelte';
+	import { useSession } from '#lib/context/context.ts';
 
 	const session = useSession();
 	const uid = $props.id();

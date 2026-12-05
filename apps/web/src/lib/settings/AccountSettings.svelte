@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { apiErrorBody } from '$lib/api/client';
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { putInterfaceLanguage } from '$lib/api/interfaceLanguage';
-	import { SUPPORTED_LANGUAGES } from '$lib/i18n/negotiate';
-	import { resolveInterfaceLanguage, switchInterfaceLanguage } from '$lib/i18n/interfaceLanguage';
-	import { languageName } from '$lib/i18n/format';
-	import { reloadPage } from '$lib/i18n/reloadPage';
+	import { apiErrorBody } from '#lib/api/client.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { putInterfaceLanguage } from '#lib/api/interfaceLanguage.ts';
+	import { SUPPORTED_LANGUAGES } from '#lib/i18n/negotiate.ts';
+	import { resolveInterfaceLanguage, switchInterfaceLanguage } from '#lib/i18n/interfaceLanguage.ts';
+	import { languageName } from '#lib/i18n/format.ts';
+	import { reloadPage } from '#lib/i18n/reloadPage.ts';
 	import {
 		changePassword,
 		getAuthOptions,
@@ -19,32 +19,32 @@
 		revokeSessions,
 		type AuthOptions,
 		type EmailChange
-	} from '$lib/api/account';
-	import EmailBanner from '$lib/account/EmailBanner.svelte';
-	import { emailSection } from '$lib/account/emailView';
+	} from '#lib/api/account.ts';
+	import EmailBanner from '#lib/account/EmailBanner.svelte';
+	import { emailSection } from '#lib/account/emailView.ts';
 	import DeleteAccountDialog from './DeleteAccountDialog.svelte';
-	import YourData from '$lib/account/YourData.svelte';
+	import YourData from '#lib/account/YourData.svelte';
 	import AccountStorage from './AccountStorage.svelte';
-	import ProfilePicture from '$lib/account/ProfilePicture.svelte';
-	import TwoFactorManage from '$lib/account/TwoFactorManage.svelte';
-	import Passkeys from '$lib/account/Passkeys.svelte';
-	import LinkedAccounts from '$lib/account/LinkedAccounts.svelte';
-	import EmailVerify from '$lib/account/EmailVerify.svelte';
-	import EmailChangePending from '$lib/account/EmailChangePending.svelte';
-	import PasskeyConfirm from '$lib/account/PasskeyConfirm.svelte';
-	import { mailAvailable } from '$lib/account/mfaView';
-	import { DEFAULT_POLICY, confirmProblem, passwordProblem, type PasswordPolicy } from '$lib/account/passwordRules';
-	import PasswordRules from '$lib/account/PasswordRules.svelte';
+	import ProfilePicture from '#lib/account/ProfilePicture.svelte';
+	import TwoFactorManage from '#lib/account/TwoFactorManage.svelte';
+	import Passkeys from '#lib/account/Passkeys.svelte';
+	import LinkedAccounts from '#lib/account/LinkedAccounts.svelte';
+	import EmailVerify from '#lib/account/EmailVerify.svelte';
+	import EmailChangePending from '#lib/account/EmailChangePending.svelte';
+	import PasskeyConfirm from '#lib/account/PasskeyConfirm.svelte';
+	import { mailAvailable } from '#lib/account/mfaView.ts';
+	import { DEFAULT_POLICY, confirmProblem, passwordProblem, type PasswordPolicy } from '#lib/account/passwordRules.ts';
+	import PasswordRules from '#lib/account/PasswordRules.svelte';
 	import {
 		logoutEverywhereConfirm,
 		sessionRows,
 		type SessionDto
-	} from '$lib/account/sessionsView';
-	import AppSection from '$lib/pwa/AppSection.svelte';
+	} from '#lib/account/sessionsView.ts';
+	import AppSection from '#lib/pwa/AppSection.svelte';
 	import AccessTokens from './AccessTokens.svelte';
-	import { containmentNote } from '$lib/account/tokensView';
-	import { Button, Field, Section, Select } from '$lib/ui';
-	import { useApp, useOptionalSession } from '$lib/context/context';
+	import { containmentNote } from '#lib/account/tokensView.ts';
+	import { Button, Field, Section, Select } from '#lib/ui/index.ts';
+	import { useApp, useOptionalSession } from '#lib/context/context.ts';
 	const app = useApp();
 	// #319: the caller's groups may fix the interface language (the server refuses a change).
 	const optionalSession = useOptionalSession();

@@ -6,23 +6,23 @@
 // the timelines and the character universe it already loaded. Rule:
 // docs/contracts/milestones/.
 
-import { getLanguage } from '$lib/i18n';
-import type { Session } from '$lib/context/session.svelte';
-import { fetchSchemeCharacters, getSchemeEntries, getSchemes } from '$lib/api/schemes';
-import type { CharRow } from '$lib/api/types';
+import { getLanguage } from '#lib/i18n/index.ts';
+import type { Session } from '#lib/context/session.svelte.ts';
+import { fetchSchemeCharacters, getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
+import type { CharRow } from '#lib/api/types.ts';
 
-import { COURSES_ID, FLASHCARDS_ID, JOURNAL_ID, READER_ID, featureEnabled } from '$lib/features';
-import { workspaceCourse } from '$lib/features/courses/courseData';
-import { levelDecks, levelItems, ownedLevelDeckId } from '$lib/features/flashcards/decks/systemDecks';
-import { usesHan } from '$lib/languages';
-import type { FeatureSwitchesValue } from '$lib/features/switches.svelte';
-import { buildSections } from '$lib/studycore/charGroups';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { saveSeenMilestones } from '$lib/studycore/commands/keyed';
-import { GENERAL_DECK_ID } from '$lib/studycore/types';
-import type { StudyCard } from '$lib/studycore/types';
-import { vacationRuns } from '$lib/studycore/vacation';
-import type { Timelines } from '$lib/weekly/replay';
+import { COURSES_ID, FLASHCARDS_ID, JOURNAL_ID, READER_ID, featureEnabled } from '#lib/features/index.ts';
+import { workspaceCourse } from '#lib/features/courses/courseData.ts';
+import { levelDecks, levelItems, ownedLevelDeckId } from '#lib/features/flashcards/decks/systemDecks.ts';
+import { usesHan } from '#lib/languages/index.ts';
+import type { FeatureSwitchesValue } from '#lib/features/switches.svelte.ts';
+import { buildSections } from '#lib/studycore/charGroups.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { saveSeenMilestones } from '#lib/studycore/commands/keyed.ts';
+import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
+import { vacationRuns } from '#lib/studycore/vacation.ts';
+import type { Timelines } from '#lib/weekly/replay.ts';
 import { MILESTONE_KEY_PREFIX, courseFamilies, enabledFamilies, logFamilies } from './catalogue';
 import { courseNames, reachedFromCourse } from './courseReached';
 import { milestoneTitle } from './milestoneText';

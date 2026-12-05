@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
-	import { apiErrorBody } from '$lib/api/client';
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { formatDateTime } from '$lib/i18n/format';
-	import { getAuthOptions, type AuthOptions } from '$lib/api/account';
+	import { apiErrorBody } from '#lib/api/client.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { formatDateTime } from '#lib/i18n/format.ts';
+	import { getAuthOptions, type AuthOptions } from '#lib/api/account.ts';
 	import {
 		createUser,
 		issueResetLink,
@@ -14,11 +14,11 @@
 		patchUser,
 		revokeUserSessions,
 		type AdminUserDto
-	} from '$lib/api/adminUsers';
-	import { DEFAULT_POLICY, type PasswordPolicy } from '$lib/account/passwordRules';
-	import PasswordRules from '$lib/account/PasswordRules.svelte';
-	import { removeUserAvatar } from '$lib/api/avatar';
-	import Avatar from '$lib/frame/Avatar.svelte';
+	} from '#lib/api/adminUsers.ts';
+	import { DEFAULT_POLICY, type PasswordPolicy } from '#lib/account/passwordRules.ts';
+	import PasswordRules from '#lib/account/PasswordRules.svelte';
+	import { removeUserAvatar } from '#lib/api/avatar.ts';
+	import Avatar from '#lib/frame/Avatar.svelte';
 	import DeleteUserDialog from './DeleteUserDialog.svelte';
 	import ResetMfaDialog from './ResetMfaDialog.svelte';
 	import UserGroupsDialog from './UserGroupsDialog.svelte';
@@ -26,11 +26,11 @@
 	import ReauthFields from './ReauthFields.svelte';
 	import BulkActionsDialog from './BulkActionsDialog.svelte';
 	import { doneText } from './bulkView';
-	import type { BulkResult } from '$lib/api/adminUsers';
+	import type { BulkResult } from '#lib/api/adminUsers.ts';
 	import { reauthBody, reauthError, reauthFocus, reauthNeedsCode, reauthReady, type Reauth } from './reauth';
 	import { actionNeedsReauth, generateTempPassword, userRows, type UserActionId } from './usersView';
-	import { Button, Chip, Field, IconButton, Panel, Section } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	import { Button, Chip, Field, IconButton, Panel, Section } from '#lib/ui/index.ts';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	let users = $state<AdminUserDto[]>([]);

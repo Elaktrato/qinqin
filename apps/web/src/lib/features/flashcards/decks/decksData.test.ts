@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
 }));
 
-import { loadStudyHistory } from '$lib/studycore/data';
-import { testContext, type TestContext } from '$lib/testing/context';
-import * as build from '$lib/testing/study';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import * as build from '#lib/testing/study.ts';
 import { createDecksData } from './decksData.svelte';
 
 let ctx: TestContext;

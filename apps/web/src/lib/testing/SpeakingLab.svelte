@@ -3,16 +3,16 @@
 	// #136). Run with `npm run speaking-lab` (apps/web/speaking-lab/); it never ships (no route imports it) and
 	// sends nothing anywhere. English only: it is a developer's page, not the app.
 	import { untrack } from 'svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import Field from '$lib/ui/Field.svelte';
-	import Select from '$lib/ui/Select.svelte';
-	import PitchLines from '$lib/speaking/PitchLines.svelte';
-	import { compareContours, type Comparison } from '$lib/speaking/compare';
-	import type { Contour } from '$lib/speaking/contour';
-	import { expectedTones, judgeTones, type ToneFeedback } from '$lib/speaking/mandarin';
-	import { judgeAccent, type AccentFeedback } from '$lib/speaking/japanese';
-	import { browserMicrophone, decodeTake, queryMicrophone, type Microphone, type MicrophoneState } from '$lib/speaking/microphone';
-	import { createAnalyser } from '$lib/speaking/worker';
+	import Button from '#lib/ui/Button.svelte';
+	import Field from '#lib/ui/Field.svelte';
+	import Select from '#lib/ui/Select.svelte';
+	import PitchLines from '#lib/speaking/PitchLines.svelte';
+	import { compareContours, type Comparison } from '#lib/speaking/compare.ts';
+	import type { Contour } from '#lib/speaking/contour.ts';
+	import { expectedTones, judgeTones, type ToneFeedback } from '#lib/speaking/mandarin.ts';
+	import { judgeAccent, type AccentFeedback } from '#lib/speaking/japanese.ts';
+	import { browserMicrophone, decodeTake, queryMicrophone, type Microphone, type MicrophoneState } from '#lib/speaking/microphone.ts';
+	import { createAnalyser } from '#lib/speaking/worker.ts';
 
 	let { microphone }: { microphone?: Microphone } = $props();
 

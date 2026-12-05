@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Scheme } from '$lib/api/types';
+import type { Scheme } from '#lib/api/types.ts';
 import {
 	clearFilters,
 	filtersFromParams,

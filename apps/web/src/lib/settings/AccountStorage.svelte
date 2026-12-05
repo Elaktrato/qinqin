@@ -2,12 +2,12 @@
 	// Settings -> Account -> Storage (#317): the user's own files by kind, the limits that apply (quotas are off by
 	// default) and a notice near or at one, with links to where each kind is managed.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { getMyStorage, type MyStorage } from '$lib/api/adminStorage';
-	import { t } from '$lib/i18n';
-	import { Section } from '$lib/ui';
-	import { CATEGORY_LABELS } from '$lib/admin/storageView';
-	import { manageLink, usageLine, usageNotice } from '$lib/admin/quotaView';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { getMyStorage, type MyStorage } from '#lib/api/adminStorage.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Section } from '#lib/ui/index.ts';
+	import { CATEGORY_LABELS } from '#lib/admin/storageView.ts';
+	import { manageLink, usageLine, usageNotice } from '#lib/admin/quotaView.ts';
 
 	let mine = $state<MyStorage | null>(null);
 	let error = $state('');

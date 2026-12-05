@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 import { API_ERROR_KEYS, apiErrorText, errorText, loadErrorText } from './apiErrors';
 import { authErrorMessage } from './authErrors';
-import en from '$lib/i18n/messages/en.json';
+import en from '#lib/i18n/messages/en.json';
 
 // API errors are shown by code from the catalogue (spec "Server-side text"): the server's `message` stays an
 // English sentence for developers and logs; the client never shows it. The code list is the contract's

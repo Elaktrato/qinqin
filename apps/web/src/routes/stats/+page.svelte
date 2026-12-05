@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { placeWidgets } from '$lib/widgets/layout';
-	import { allWidgets } from '$lib/widgets/registry';
-	import { statsOrder } from '$lib/stats/order';
-	import { useSession } from '$lib/context/context';
+	import { t } from '#lib/i18n/index.ts';
+	import { placeWidgets } from '#lib/widgets/layout.ts';
+	import { allWidgets } from '#lib/widgets/registry.ts';
+	import { statsOrder } from '#lib/stats/order.ts';
+	import { useSession } from '#lib/context/context.ts';
 
 	const session = useSession();
 	// The design's default arrangement first, then every other available

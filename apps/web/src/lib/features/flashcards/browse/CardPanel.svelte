@@ -3,12 +3,12 @@
 	// suspension, its schedule and its review history (the reviews before a
 	// reset marked). Suspend, Unsuspend, Reset and the tags act on this card
 	// through the browser's bulk commands, so they are undoable from its toast.
-	import { t } from '$lib/i18n';
-	import { formatDateTime, formatDay, formatNumber } from '$lib/i18n/format';
-	import { studyLang, wordReadingLang } from '$lib/i18n/lang';
-	import { Button, Chip, Field } from '$lib/ui';
-	import type { RomanisationView } from '$lib/languages/useRomanisation';
-	import { normalizeTag } from '$lib/studycore/tags';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDateTime, formatDay, formatNumber } from '#lib/i18n/format.ts';
+	import { studyLang, wordReadingLang } from '#lib/i18n/lang.ts';
+	import { Button, Chip, Field } from '#lib/ui/index.ts';
+	import type { RomanisationView } from '#lib/languages/useRomanisation.ts';
+	import { normalizeTag } from '#lib/studycore/tags.ts';
 	import type { BrowseRow } from './browseRows';
 	import type { HistoryLine } from './cardHistory';
 	import { dueText, gradeLabel, intervalText, kindLabel, lastText, levelLabel, stateLabel, type DayEnv } from './browseView';

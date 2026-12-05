@@ -11,9 +11,9 @@
 //   box → filled patch) where the 14 % fill is faint (Solarized Dark).
 import { describe, expect, it } from 'vitest';
 import source from './ActivityHeatmap.svelte?raw';
-import { MIN_GRAPH, ratio } from '$lib/theme/contrast';
-import { accentChoices, cssVariables, derive, type TokenName } from '$lib/theme/derive';
-import { BUILTIN_THEMES, over } from '$lib/theme/testing/builtinThemes';
+import { MIN_GRAPH, ratio } from '#lib/theme/contrast.ts';
+import { accentChoices, cssVariables, derive, type TokenName } from '#lib/theme/derive.ts';
+import { BUILTIN_THEMES, over } from '#lib/theme/testing/builtinThemes.ts';
 
 const css = source.slice(source.indexOf('<style>'), source.indexOf('@media (forced-colors'));
 

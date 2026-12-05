@@ -1,41 +1,41 @@
-import { StudyDays } from '$lib/time/studyDays';
+import { StudyDays } from '#lib/time/studyDays.ts';
 import type { MockInstance } from 'vitest';
-import { studyDay as studyDayOf } from '$lib/time/studyDay';
+import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
-import { EventLog } from '$lib/events';
-import { newSession, studyContext, type TestContext } from '$lib/testing/context';
+import { EventLog } from '#lib/events/index.ts';
+import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
 }));
-vi.mock('$lib/studycore/commands/keyed', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/commands/keyed')>()),
+vi.mock('#lib/studycore/commands/keyed.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/commands/keyed.ts')>()),
 	saveSeenMilestones: vi.fn()
 }));
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn(), fetchSchemeCharacters: vi.fn() }));
-vi.mock('$lib/features/courses/courseData', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/features/courses/courseData')>()),
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn(), fetchSchemeCharacters: vi.fn() }));
+vi.mock('#lib/features/courses/courseData.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/features/courses/courseData.ts')>()),
 	workspaceCourse: vi.fn()
 }));
 
-import type { CharRow, Scheme } from '$lib/api/types';
-import type { FeatureSwitch } from '$lib/features/switches.svelte';
-import { fetchSchemeCharacters, getSchemeEntries, getSchemes } from '$lib/api/schemes';
-import type { StudyEvent } from '$lib/events';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { PartialPushError } from '$lib/sync/push';
-import { saveSeenMilestones } from '$lib/studycore/commands/keyed';
-import type { ReviewEvent, StudyCard, StudyHistory } from '$lib/studycore/types';
-import { givenTimelines, replayStats } from '$lib/weekly/replay';
-import { workspaceCourse } from '$lib/features/courses/courseData';
-import { testCourse } from '$lib/features/courses/testing/course';
+import type { CharRow, Scheme } from '#lib/api/types.ts';
+import type { FeatureSwitch } from '#lib/features/switches.svelte.ts';
+import { fetchSchemeCharacters, getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { PartialPushError } from '#lib/sync/push.ts';
+import { saveSeenMilestones } from '#lib/studycore/commands/keyed.ts';
+import type { ReviewEvent, StudyCard, StudyHistory } from '#lib/studycore/types.ts';
+import { givenTimelines, replayStats } from '#lib/weekly/replay.ts';
+import { workspaceCourse } from '#lib/features/courses/courseData.ts';
+import { testCourse } from '#lib/features/courses/testing/course.ts';
 import { levelMilestoneId } from './catalogue';
 import { flushOnOnline, loadMilestones, markSeen } from './loadMilestones';
 import { addPending, readPending } from './seen';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 // The session's StudyDays (record 0009): its methods, faked on the class.
 beforeEach(() => {

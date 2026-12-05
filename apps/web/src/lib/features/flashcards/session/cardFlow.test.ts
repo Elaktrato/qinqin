@@ -1,10 +1,10 @@
-import { IDENTITY_CLOCK } from '$lib/studycore/studyClock';
-import { contextFor, NO_LIMIT_ROWS, UTC_CONTEXT, type LimitRows, type StudyContext } from '$lib/studycore/studyContext';
+import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
+import { contextFor, NO_LIMIT_ROWS, UTC_CONTEXT, type LimitRows, type StudyContext } from '#lib/studycore/studyContext.ts';
 import { describe, expect, it } from 'vitest';
 
 import deckSessionFixture from '../../../../../../../docs/contracts/cards/deck-session.json';
-import { studyDay, type ZoneChange } from '$lib/time/studyDay';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
+import { studyDay, type ZoneChange } from '#lib/time/studyDay.ts';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 import {
 	cardedSentenceIds,
 	deckSessionItems,
@@ -26,11 +26,11 @@ import {
 } from './cardFlow';
 import { backfillLimit } from './sessionQueue';
 import type { DeckSessionOptions, DeckSessionPlan, EligibilityContext, EntryLike, FlowItem } from './cardFlow';
-import type { LimitPair } from '$lib/studycore/limits';
-import type { Run } from '$lib/studycore/vacation';
+import type { LimitPair } from '#lib/studycore/limits.ts';
+import type { Run } from '#lib/studycore/vacation.ts';
 import type { LevelQueueItem } from './levelQueue';
-import type { OptInKind, ReviewEvent, ReviewGrade, StudyCard, StudyCardKind } from '$lib/studycore/types';
-import * as build from '$lib/testing/study';
+import type { OptInKind, ReviewEvent, ReviewGrade, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
+import * as build from '#lib/testing/study.ts';
 
 function card(
 	id: string,

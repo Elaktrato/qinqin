@@ -1,14 +1,14 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/goals/loadGoal', () => ({ loadGoalStatus: vi.fn() }));
+vi.mock('#lib/goals/loadGoal.ts', () => ({ loadGoalStatus: vi.fn() }));
 
-import type { ActivitySource } from '$lib/api/stats';
-import type { GoalView } from '$lib/goals/loadGoal';
-import { loadGoalStatus } from '$lib/goals/loadGoal';
-import type { GoalDay } from '$lib/goals/progress';
+import type { ActivitySource } from '#lib/api/stats.ts';
+import type { GoalView } from '#lib/goals/loadGoal.ts';
+import { loadGoalStatus } from '#lib/goals/loadGoal.ts';
+import type { GoalDay } from '#lib/goals/progress.ts';
 import DailyGoalWidget from './DailyGoalWidget.svelte';
 
 let ctx: TestContext = testContext();

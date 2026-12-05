@@ -1,19 +1,19 @@
 // The Practice area end to end in the DOM, with the sample drill behind the developer flag: the list, a round whose
 // answers go through the session's outbox as drill.sample events, the result, and the weakest round from the
 // answers in the history (docs/contracts/drills/).
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
 }));
 
-import type { StudyEventBody } from '$lib/api/types';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { drillAnswersOf } from '$lib/studycore/drills';
-import type { StudyEvent } from '$lib/events';
+import type { StudyEventBody } from '#lib/api/types.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { drillAnswersOf } from '#lib/studycore/drills.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
 import { DEV_DRILLS_KEY } from './drills';
 import PracticePage from './PracticePage.svelte';
 

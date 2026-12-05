@@ -3,26 +3,26 @@
 	// score per card kind and the words you study that carry it — all derived from the review history
 	// (lib/entry/charStats). The entry's ring links here. A character never studied gets an empty state.
 	import { page } from '$app/state';
-	import { getEntry } from '$lib/api/entries';
-	import { errorText } from '$lib/api/apiErrors';
-	import { useApp, useSession } from '$lib/context/context';
-	import { charStats, type CharStats } from '$lib/entry/charStats';
-	import { t, type MessageKey } from '$lib/i18n';
-	import { formatDate, formatDuration, formatNumber, formatPercent } from '$lib/i18n/format';
-	import { studyLang } from '$lib/i18n/lang';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { stageLabel } from '$lib/stages/stages';
-	import { contextForData } from '$lib/studycore/currentContext';
-	import { loadStudyHistory } from '$lib/studycore/data';
-	import { activeWeights } from '$lib/studycore/readModel';
-	import type { StudyCardKind } from '$lib/studycore/types';
-	import MasteryRing from '$lib/ui/MasteryRing.svelte';
-	import MemoryLine from '$lib/ui/MemoryLine.svelte';
-	import MeterRow from '$lib/ui/MeterRow.svelte';
-	import SectionHeading from '$lib/ui/SectionHeading.svelte';
-	import Skeleton from '$lib/ui/Skeleton.svelte';
-	import Stat from '$lib/ui/Stat.svelte';
-	import StateNote from '$lib/ui/StateNote.svelte';
+	import { getEntry } from '#lib/api/entries.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { useApp, useSession } from '#lib/context/context.ts';
+	import { charStats, type CharStats } from '#lib/entry/charStats.ts';
+	import { t, type MessageKey } from '#lib/i18n/index.ts';
+	import { formatDate, formatDuration, formatNumber, formatPercent } from '#lib/i18n/format.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { stageLabel } from '#lib/stages/stages.ts';
+	import { contextForData } from '#lib/studycore/currentContext.ts';
+	import { loadStudyHistory } from '#lib/studycore/data.ts';
+	import { activeWeights } from '#lib/studycore/readModel.ts';
+	import type { StudyCardKind } from '#lib/studycore/types.ts';
+	import MasteryRing from '#lib/ui/MasteryRing.svelte';
+	import MemoryLine from '#lib/ui/MemoryLine.svelte';
+	import MeterRow from '#lib/ui/MeterRow.svelte';
+	import SectionHeading from '#lib/ui/SectionHeading.svelte';
+	import Skeleton from '#lib/ui/Skeleton.svelte';
+	import Stat from '#lib/ui/Stat.svelte';
+	import StateNote from '#lib/ui/StateNote.svelte';
 
 	const app = useApp();
 	const session = useSession();

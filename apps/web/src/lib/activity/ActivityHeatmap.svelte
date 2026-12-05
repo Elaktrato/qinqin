@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { activityLabel } from '$lib/activity/sources';
-	import { fetchActivity, type ActivityResponse } from '$lib/api/stats';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { activityLabel } from '#lib/activity/sources.ts';
+	import { fetchActivity, type ActivityResponse } from '#lib/api/stats.ts';
 	import {
 		HEATMAP_DAYS,
 		dayTooltip,
@@ -15,20 +15,20 @@
 		windowStart,
 		windowSummary,
 		type DayActivity
-	} from '$lib/activity/activity';
-	import type { HeatCell } from '$lib/activity/cells';
-	import HeatmapGarden from '$lib/activity/HeatmapGarden.svelte';
-	import HeatmapMonth from '$lib/activity/HeatmapMonth.svelte';
-	import HeatmapWeek from '$lib/activity/HeatmapWeek.svelte';
-	import { earliestMonth, monthOf, monthWindow, nextMonth, prevMonth, weekDays, windowMonth, type Month } from '$lib/activity/calendar';
-	import { toGoText } from '$lib/goals/goalText';
-	import { stageAmounts, stagesFor, type DayStage } from '$lib/activity/stages';
-	import type { GoalsRow } from '$lib/goals/goals';
-	import { formatNumber } from '$lib/i18n/format';
-	import { loadStudyHistory, getStudyData } from '$lib/studycore/data';
-	import type { ReviewEvent } from '$lib/studycore/types';
-	import { vacationRuns } from '$lib/studycore/vacation';
-	import type { HeatmapLayout } from '$lib/widgets/options';
+	} from '#lib/activity/activity.ts';
+	import type { HeatCell } from '#lib/activity/cells.ts';
+	import HeatmapGarden from '#lib/activity/HeatmapGarden.svelte';
+	import HeatmapMonth from '#lib/activity/HeatmapMonth.svelte';
+	import HeatmapWeek from '#lib/activity/HeatmapWeek.svelte';
+	import { earliestMonth, monthOf, monthWindow, nextMonth, prevMonth, weekDays, windowMonth, type Month } from '#lib/activity/calendar.ts';
+	import { toGoText } from '#lib/goals/goalText.ts';
+	import { stageAmounts, stagesFor, type DayStage } from '#lib/activity/stages.ts';
+	import type { GoalsRow } from '#lib/goals/goals.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import { loadStudyHistory, getStudyData } from '#lib/studycore/data.ts';
+	import type { ReviewEvent } from '#lib/studycore/types.ts';
+	import { vacationRuns } from '#lib/studycore/vacation.ts';
+	import type { HeatmapLayout } from '#lib/widgets/options.ts';
 	import {
 		activityViewFor,
 		chipLabel,
@@ -40,18 +40,18 @@
 		prefsChanged,
 		prefsLoaded,
 		toggleHidden
-	} from '$lib/activity/heatmapState';
+	} from '#lib/activity/heatmapState.ts';
 	import {
 		loadActivityView,
 		saveActivityView,
 		type StoredActivityView
-	} from '$lib/activity/viewPrefs';
-	import type { VacationPeriod } from '$lib/studycore/vacation';
-	import { workspaceDisplay } from '$lib/languages';
-	import WidgetCard from '$lib/widgets/WidgetCard.svelte';
-	import { heldValue, holdValue } from '$lib/widgets/widgetLoad.svelte';
-	import type { WidgetStatus } from '$lib/widgets/types';
-	import { useSession } from '$lib/context/context';
+	} from '#lib/activity/viewPrefs.ts';
+	import type { VacationPeriod } from '#lib/studycore/vacation.ts';
+	import { workspaceDisplay } from '#lib/languages/index.ts';
+	import WidgetCard from '#lib/widgets/WidgetCard.svelte';
+	import { heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
+	import type { WidgetStatus } from '#lib/widgets/types.ts';
+	import { useSession } from '#lib/context/context.ts';
 
 
 	const session = useSession();

@@ -2,8 +2,8 @@
 // replies, peer corrections in the review's annotation shape, and notices. Every route needs the `shareJournal`
 // permission; the server answers people and shares out of reach like unknown ones.
 import { api } from './client';
-import { parseAnnotation } from '$lib/features/journal/review';
-import type { Annotation } from '$lib/features/journal/types';
+import { parseAnnotation } from '#lib/features/journal/review.ts';
+import type { Annotation } from '#lib/features/journal/types.ts';
 
 export interface Person {
 	userId: number;
