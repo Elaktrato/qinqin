@@ -399,6 +399,7 @@
     "settings.ai.title",
     "settings.reminders.title",
     "settings.vacation.title",
-    "settings.home.moved"
+    "settings.home.moved",
+    "settings.known.title"
   ]
 }

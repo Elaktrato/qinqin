@@ -123,7 +123,7 @@
 	function go(): void {
 		if (choice === 'course' && course !== null) void goto(course.start);
 		else if (choice === 'check' && course?.placement) void goto(course.placement);
-		else if (choice === 'known') void goto('/settings?tab=study#known');
+		else if (choice === 'known') void goto('/settings?tab=known#known');
 	}
 
 	function later(): void {

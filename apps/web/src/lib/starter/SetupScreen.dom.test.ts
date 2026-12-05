@@ -118,7 +118,7 @@ describe('Setup', () => {
 		expect(screen.queryByRole('switch', { name: /^Decks/ })).toBeNull();
 		await fireEvent.click(screen.getByRole('switch', { name: /^Journal/ }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Start studying' }));
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/settings?tab=study#known'));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/settings?tab=known#known'));
 		expect(deps.saveFeature.mock.calls).toEqual([['journal', false]]);
 	});
 });

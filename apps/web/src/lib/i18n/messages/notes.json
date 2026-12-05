@@ -2356,6 +2356,7 @@
 	"settings.keyboard.listening": "Shown on the Change button while it waits for the new key.",
 	"settings.keyboard.reserved": "{key} is the key the learner pressed, e.g. \"Tab\" or \"Ctrl+S\".",
 	"settings.keyboard.saved": "{action} is a shortcut name (e.g. \"Show a hint\"); {key} is its new key.",
+	"settings.known.markTitle": "Section heading on Settings → Study → What you already know (#366 SettingsKnown board); the screen head already says 'What you already know'.",
 	"settings.leeches.action": "Label of the select of what happens to a new leech.",
 	"settings.leeches.action.off": "Option: leeches are neither tagged nor suspended.",
 	"settings.leeches.action.suspend": "Option: tag the card “leech” and suspend it (out of every session until unsuspended).",

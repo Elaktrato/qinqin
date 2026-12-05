@@ -1,5 +1,5 @@
 // The way back to an admin action after a fresh sign-in at the administrator's linked account (#367, #337). The
-// server always returns a confirmation to the account page (/settings?tab=account#oidc=…); that page completes the
+// server always returns a confirmation to the account page (/settings?tab=account#oidc=…), which hands it to Ways to sign in (#366); that page completes the
 // flow and, for a pending admin action, keeps the confirmation for this tab only (sessionStorage, never sent
 // anywhere but the action's route) and goes back to the admin page, which reopens its confirm sheet confirmed.
 // The confirmation itself is short-lived and bound to this session by the server.

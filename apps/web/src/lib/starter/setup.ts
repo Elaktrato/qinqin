@@ -90,7 +90,7 @@ export function stepWrites(input: StepInput): SetupWrite[] {
 /** endTarget: where "Start studying" leads: the placement test of the first workspace to check, else Home. */
 export function endTarget(s: SetupState): { href: string; workspace: number | null } {
 	const first = s.check[0];
-	return first === undefined ? { href: '/', workspace: null } : { href: '/settings?tab=study#known', workspace: first };
+	return first === undefined ? { href: '/', workspace: null } : { href: '/settings?tab=known#known', workspace: first };
 }
 
 /** The features Setup offers to switch off: every core feature but Flashcards, where a chosen language takes it. */

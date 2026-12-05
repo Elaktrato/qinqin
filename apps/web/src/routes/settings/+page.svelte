@@ -63,7 +63,13 @@
 	const below = { known: child('known'), scheduling: child('scheduling'), timeoff: child('timeoff'), studymore: child('studymore'), aids: child('aids') };
 
 	// A renamed tab's old link (`?tab=home`) lands on the new screen, and the URL follows (the fragment kept).
+	// A sign-in provider's answer (#337: the server sends it to `?tab=account#oidc=…` or `#oidc-error=…`) is completed
+	// by Ways to sign in, where the linked accounts are now (#366): it goes there with its fragment.
 	$effect(() => {
+		if (page.url.searchParams.get('tab') === 'account' && page.url.hash.startsWith('#oidc')) {
+			void goto(`${settingsHref('signin')}${page.url.hash}`, { replace: true, reset: false });
+			return;
+		}
 		const raw = page.url.searchParams.get('tab');
 		if (raw !== null && Object.hasOwn(RENAMED_TABS, raw)) {
 			void goto(`${settingsHref(RENAMED_TABS[raw])}${page.url.hash}`, { replace: true, reset: false });

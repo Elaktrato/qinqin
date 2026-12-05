@@ -70,7 +70,7 @@ describe('the start offer on Home (#225, #358 StartOffer board)', () => {
 		expect(goto).toHaveBeenLastCalledWith('/courses/play/zh-test/section/level-1/placement');
 		await fireEvent.click(within(group).getByRole('radio', { name: /I know some already/ }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Start' }));
-		expect(goto).toHaveBeenLastCalledWith('/settings?tab=study#known');
+		expect(goto).toHaveBeenLastCalledWith('/settings?tab=known#known');
 	});
 
 	it('Not now hides it and remembers the older offers too', async () => {

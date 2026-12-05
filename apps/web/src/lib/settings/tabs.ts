@@ -72,6 +72,9 @@ const PARENT: Readonly<Record<SettingsScreen, SettingsScreen | null>> = {
 
 const ADMIN_ONLY: readonly SettingsScreen[] = ['admin'];
 
+/** The Account screen's own screens: the list marks the account row while one of them is open. */
+export const ACCOUNT_SCREENS: readonly SettingsScreen[] = SETTINGS_SCREENS.filter((s) => PARENT[s] === 'account');
+
 /** screenLabel: the screen's name — its row in the list and its head. */
 export function screenLabel(screen: SettingsScreen): string {
 	switch (screen) {
