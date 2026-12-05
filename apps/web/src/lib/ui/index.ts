@@ -1,11 +1,13 @@
 // The component library (#98; the v0.11.0 parts of design §9, #355). APIs: the header comment of each file and
 // docs/contracts/themes/README.md "Design rules and base components". Every export has a gallery entry
 // (testing/Gallery.svelte, gallery.gallery.test.ts) in qinqin Day and Night.
+export { default as ActionBar } from './ActionBar.svelte';
 export { default as ActionPair } from './ActionPair.svelte';
 export { default as Banner } from './Banner.svelte';
 export { default as Button } from './Button.svelte';
 export { default as ChatThread } from './ChatThread.svelte';
 export { default as CheckGrid } from './CheckGrid.svelte';
+export { default as ChoiceList } from './ChoiceList.svelte';
 export { default as Chip } from './Chip.svelte';
 export { default as ConfirmSheet } from './ConfirmSheet.svelte';
 export { default as CourseStream } from './CourseStream.svelte';
@@ -28,6 +30,7 @@ export { default as MasteryRing } from './MasteryRing.svelte';
 export { default as Menu } from './Menu.svelte';
 export { default as MenuItem } from './MenuItem.svelte';
 export { default as Notice } from './Notice.svelte';
+export { default as PageHead } from './PageHead.svelte';
 export { default as Panel } from './Panel.svelte';
 export { default as ProgressLine } from './ProgressLine.svelte';
 export { default as RadioList } from './RadioList.svelte';
@@ -48,6 +51,7 @@ export { default as StageTotals } from './StageTotals.svelte';
 export { default as Stat } from './Stat.svelte';
 export { default as StateNote } from './StateNote.svelte';
 export { default as Stepper } from './Stepper.svelte';
+export { default as StreamStep } from './StreamStep.svelte';
 export { default as StudyAllButton } from './StudyAllButton.svelte';
 export { default as SwitchRow } from './SwitchRow.svelte';
 export { default as TabBar } from './TabBar.svelte';
