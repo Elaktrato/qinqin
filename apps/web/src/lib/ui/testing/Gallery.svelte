@@ -43,6 +43,9 @@
 	import Dialog from '../Dialog.svelte';
 	import Drawer from '../Drawer.svelte';
 	import Field from '../Field.svelte';
+	import PasswordField from '../PasswordField.svelte';
+	import OtpField from '../OtpField.svelte';
+	import CheckTile from '../CheckTile.svelte';
 	import Flag from '#lib/components/Flag.svelte';
 	import Icon from '../Icon.svelte';
 	import IconButton from '../IconButton.svelte';
@@ -152,6 +155,8 @@
 	let kinds = $state(['word', 'meaning', 'tones']);
 	let query = $state('');
 	let password = $state('correct-horse-7!');
+	let otp = $state('481');
+	let learning = $state({ zh: true, ja: false });
 	const marks: [string, Stage][] = [
 		['学', 'mastered'],
 		['习', 'mature'],
@@ -394,6 +399,19 @@
 			<Select label="Group by" bind:value={grouping} options={groupings} />
 			<Select label="Sort" value="a" options={[{ value: 'a', label: 'A' }]} error="Choose a sort order" />
 			<Select label="Disabled" value="a" options={[{ value: 'a', label: 'A' }]} disabled />
+		</div>
+	</section>
+
+	<section data-gallery="PasswordField OtpField CheckTile">
+		<SectionHeading text="Sign in and setup" />
+		<div class="phone">
+			<PasswordField label="Password" bind:value={password} autocomplete="current-password" />
+			<OtpField label="Code from your authenticator app" bind:value={otp} />
+			<OtpField label="Code from the email" value="270" error="That code is not right. 2 attempts left." />
+			<div class="tiles" role="group" aria-label="What are you learning?">
+				<CheckTile label="Chinese" bind:checked={learning.zh}>{#snippet lead()}<Flag code="zh" size={34} decorative />{/snippet}</CheckTile>
+				<CheckTile label="Japanese" bind:checked={learning.ja}>{#snippet lead()}<Flag code="ja" size={34} decorative />{/snippet}</CheckTile>
+			</div>
 		</div>
 	</section>
 
@@ -871,6 +889,11 @@
 		display: grid;
 		gap: var(--space-2);
 		max-width: 24.375rem;
+	}
+	.tiles {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--space-3);
 	}
 	.row {
 		display: flex;

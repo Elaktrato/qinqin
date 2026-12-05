@@ -54,9 +54,33 @@ describe('the sign-in views in the lighter look (#106)', () => {
 			passwordMinLength: 10
 		} as never);
 		render(Page, { context: ctx.context });
-		const email = await screen.findByRole('button', { name: 'Email me a sign-in code' });
+		const email = await screen.findByRole('button', { name: 'Email me a code' });
 		expect(email.className).toContain('plain');
 		expect(screen.getByRole('link', { name: 'Forgot password?' })).toBeTruthy();
+	});
+});
+
+describe('the Login board (#368)', () => {
+	it('logo head, a show-password eye, the forgot link by the field and the register line at the foot', async () => {
+		vi.mocked(getAuthOptions).mockResolvedValue({
+			registration: 'approval',
+			emailPolicy: 'off',
+			passwordReset: true,
+			emailCodeLogin: false,
+			passwordMinLength: 10
+		} as never);
+		const { container } = render(Page, { context: ctx.context });
+		expect(screen.getByRole('heading', { level: 1, name: 'Sign in' })).toBeTruthy();
+		expect(container.querySelector('.logo-head svg')).not.toBeNull();
+		const eye = screen.getByRole('button', { name: 'Show password' });
+		await fireEvent.click(eye);
+		expect((screen.getByLabelText('Password') as HTMLInputElement).type).toBe('text');
+		expect(await screen.findByRole('link', { name: 'Forgot password?' })).toBeTruthy();
+		// The approval mode's form is open too: the foot links to it.
+		const create = await screen.findByRole('link', { name: 'Create an account' });
+		expect(create.closest('.footer')).not.toBeNull();
+		// No server line in a browser: the page is on its server.
+		expect(screen.queryByRole('button', { name: 'Change server' })).toBeNull();
 	});
 });
 
@@ -113,22 +137,22 @@ describe('login page links follow the instance options', () => {
 		vi.mocked(getAuthOptions).mockResolvedValue(opts({ bootstrap: true }) as never);
 		render(Page, { context: ctx.context });
 		await screen.findByText(/Ask your administrator for a reset link/);
-		expect(screen.queryByRole('link', { name: 'Create one' })).toBeNull();
+		expect(screen.queryByRole('link', { name: 'Create an account' })).toBeNull();
 		cleanup();
 		vi.mocked(getAuthOptions).mockResolvedValue(opts({ registration: 'open' }) as never);
 		render(Page, { context: ctx.context });
-		expect(await screen.findByRole('link', { name: 'Create one' })).toBeTruthy();
+		expect(await screen.findByRole('link', { name: 'Create an account' })).toBeTruthy();
 	});
 	it('tells invite-only visitors to open their link, and offers nothing when closed', async () => {
 		vi.mocked(getAuthOptions).mockResolvedValue(opts({ registration: 'invite' }) as never);
 		render(Page, { context: ctx.context });
 		expect(await screen.findByText('Have an invite link? Open it to register.')).toBeTruthy();
-		expect(screen.queryByRole('link', { name: 'Create one' })).toBeNull();
+		expect(screen.queryByRole('link', { name: 'Create an account' })).toBeNull();
 		cleanup();
 		vi.mocked(getAuthOptions).mockResolvedValue(opts({}) as never);
 		render(Page, { context: ctx.context });
 		await screen.findByText(/Ask your administrator for a reset link/);
-		expect(screen.queryByRole('link', { name: 'Create one' })).toBeNull();
+		expect(screen.queryByRole('link', { name: 'Create an account' })).toBeNull();
 		expect(screen.queryByText(/invite link/)).toBeNull();
 	});
 	it('shows Forgot password only when mail can reset passwords', async () => {

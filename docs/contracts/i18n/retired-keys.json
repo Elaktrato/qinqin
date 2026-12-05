@@ -202,6 +202,9 @@
     "journal.list.new",
     "journal.list.reviewed",
     "journal.list.upload",
-    "journal.editor.deleteText"
+    "journal.editor.deleteText",
+    "auth.reset.chooseFor",
+    "account.setup.key",
+    "auth.register.signIn"
   ]
 }

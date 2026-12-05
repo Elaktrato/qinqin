@@ -1227,3 +1227,25 @@ with the source, the notes and the house style. **Agent reviews only; no person 
   設定します」; `admin.user.removeAdmin.text` with が.
 - `admin.audit.readOnly` gained 「記録は180日間保存されます。」 after the reviews (the server's retention); not re-read.
 - The rest OK from both.
+## Getting started, Setup and the Android first run (2026-12-05, #368, #405)
+102 new or changed keys (as in the German entry), read by two native-Japanese teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with the screens described. **Agent reviews only; no person has reviewed these
+- Both: `auth.mfa.title` 「2段階認証」 (the glossary's rule for "a second step"); `auth.reset.linkGone`
+  「このリンクは無効です」; `account.setup.scanStep1–3` (「このQRコード」, full-width colon, 「確認コード」);
+  `account.recovery.title` 「リカバリーコードを保存」; `app.setup.failed` 「操作に失敗しました。…」 (binding rule);
+  `app.setup.finish` 「学習を開始」; `app.setup.languages.appLanguage` 「表示言語」; `app.setup.start.check` (not 調べる,
+  the glossary's look-up); `app.setup.start.knownNote` 「既知として登録」; `app.setup.goal.title` 「1日の目標は？」; the
+  three paces with full-width parentheses; `app.setup.goal.remindAt` 「{time}に通知」; `app.setup.features.title`
+  「どの機能を使いますか？」; `app.setup.features.courses` 「ユニット」 (glossary); `app.workspaces.chooseLanguage`
+  「言語を選択」; `app.firstRun.checking` 「サーバーを確認中…」; `app.firstRun.cleartext`; `app.firstRun.errorTitle`
+  「サーバーを開けませんでした」; full-width parentheses and colons in the first-run messages; `app.firstRun.saved.webview`.
+- R1 only, taken: `auth.signIn.passkey`/`auth.mfa.usePasskey` 「パスキーを使用」; `auth.emailLogin.usePassword`
+  「パスワードでログイン」; `app.setup.languages.title` 「どの言語を学びますか？」; `app.setup.start.upTo`
+  「既知とする上限の級」; `app.workspaces.emptyTitle` 「最初のワークスペースを作成」; `app.firstRun.useAddress`
+  「{address}を使用」; `app.firstRun.problem.scheme`/`insecurePublic` 「ローカルネットワーク内」.
+- R2 only, taken: `app.setup.title`/`progress` 「セットアップ」 (初期設定 is the glossary's "default for new accounts",
+  #314); `app.setup.stepOf` 「全{total}ステップ中{n}ステップ目」 (spoken; a screen reader reads 「/」); `app.setup.start.where`,
+  `someSub`, `checkSub`; `app.workspaces.emptyText`; `app.firstRun.droppedPath`; `app.firstRun.failure.unreachable`
+  (not つづり for an address).
+- Not applied: R1's 「自分の級を判定する」 (R2's shorter 「実力を測る」 taken). The source changes listed in the German
+  entry apply here too (the Practice line, the certificate help, „Ask whoever runs it“).

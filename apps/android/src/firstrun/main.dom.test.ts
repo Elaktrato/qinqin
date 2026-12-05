@@ -22,7 +22,12 @@ const { shell, http, app } = vi.hoisted(() => ({
 vi.mock('@capacitor/core', () => ({ CapacitorHttp: http, registerPlugin: () => shell }));
 vi.mock('@capacitor/app', () => ({ App: app }));
 
-const page = readFileSync(join(process.cwd(), 'src/firstrun/index.html'), 'utf8');
+import { inlineMessages, pickMessages } from './generate';
+
+// The page as build-first-run.mjs makes it: the web catalogue's first-run messages inlined (#405).
+const catalogue = (lang: string) => JSON.parse(readFileSync(join(process.cwd(), `../web/src/lib/i18n/messages/${lang}.json`), 'utf8'));
+const messages = pickMessages({ en: catalogue('en'), de: catalogue('de'), ja: catalogue('ja') });
+const page = inlineMessages(readFileSync(join(process.cwd(), 'src/firstrun/index.html'), 'utf8'), messages);
 const answer = { app: 'qinqin', version: '0.7.0', contract: 2, bridge: { level: 1, features: [] } };
 
 async function load(search = ''): Promise<void> {
@@ -50,7 +55,7 @@ beforeEach(() => {
 describe('first-run screen', () => {
 	it('is labelled, and the field is a labelled url input', async () => {
 		await load();
-		expect(text('title')).toBe('Connect to your server');
+		expect(text('title')).toBe('Welcome to qinqin');
 		expect(document.querySelector('label[for="address"]')!.textContent).toBe('Server address');
 		const input = document.getElementById('address') as HTMLInputElement;
 		expect(input.getAttribute('inputmode')).toBe('url');
@@ -64,8 +69,10 @@ describe('first-run screen', () => {
 		await enter('q.example.org/study?x=1');
 		await vi.waitFor(() => expect(buttons()).toEqual(['Open qinqin']));
 		expect(http.get.mock.calls[0][0]).toMatchObject({ url: 'https://q.example.org/api/version' });
-		expect(text('notes')).toContain('Found qinqin 0.7.0.');
+		expect(text('notes')).toContain('Found qinqin 0.7.0. Secure connection');
 		expect(text('notes')).toContain('Only the server');
+		// One primary: Open takes Continue's place.
+		expect(document.getElementById('connect')!.hidden).toBe(true);
 		expect(shell.setServer).not.toHaveBeenCalled();
 		document.querySelector<HTMLButtonElement>('#actions button')!.click();
 		expect(shell.setServer).toHaveBeenCalledWith({ url: 'https://q.example.org' });
@@ -88,13 +95,13 @@ describe('first-run screen', () => {
 		await load();
 		await enter('http://10.0.2.2:8085');
 		await vi.waitFor(() => expect(buttons()).toEqual(['Open qinqin']));
-		expect(text('notes')).toContain('plain http');
+		expect(text('notes')).toMatch(/plain HTTP/i);
 	});
 
 	it('a public http address is refused before any request', async () => {
 		await load();
 		await enter('http://example.com');
-		expect(text('problem')).toContain('must use https');
+		expect(text('problem')).toContain('must use HTTPS');
 		expect(document.getElementById('problem')!.hidden).toBe(false);
 		expect(document.getElementById('address')!.getAttribute('aria-invalid')).toBe('true');
 		expect(http.get).not.toHaveBeenCalled();
@@ -103,7 +110,7 @@ describe('first-run screen', () => {
 	it.each([
 		[{ code: 'SocketTimeoutException', message: 'x' }, 'did not answer in time'],
 		[{ code: 'SSLHandshakeException', message: 'x' }, 'certificate'],
-		[{ code: 'UnknownHostException', message: 'x' }, 'Could not reach the server']
+		[{ code: 'UnknownHostException', message: 'x' }, 'No qinqin server answered at that address']
 	])('names the failure %j', async (err, words) => {
 		http.get.mockRejectedValue(err);
 		await load();
@@ -132,7 +139,7 @@ describe('first-run screen', () => {
 		await load();
 		await enter('https://q.example.org');
 		await vi.waitFor(() => expect(text('notes')).toContain('older than the server expects'));
-		expect(text('notes')).toContain('Missing in this app: secure-storage.');
+		expect(text('notes')).toContain('Missing in this app: secure-storage');
 		expect(buttons()).toEqual(['Open qinqin']);
 	});
 
@@ -153,7 +160,10 @@ describe('first-run screen', () => {
 describe('first-run screen as the error screen of a saved server', () => {
 	it('names the failure and offers Try again and Change server', async () => {
 		await load('?error=unreachable&server=https%3A%2F%2Fq.example.org');
-		expect(text('notes')).toContain('Could not reach https://q.example.org');
+		expect(text('notes')).toContain('That didn’t work');
+		expect(text('notes')).toContain('Can’t reach https://q.example.org');
+		expect(document.getElementById('head')!.hidden).toBe(true);
+		expect(document.getElementById('connect')!.hidden).toBe(true);
 		expect(buttons()).toEqual(['Try again', 'Change server']);
 		expect((document.getElementById('form') as HTMLFormElement).hidden).toBe(true);
 		document.querySelectorAll<HTMLButtonElement>('#actions button')[0].click();
@@ -175,5 +185,34 @@ describe('first-run screen as the error screen of a saved server', () => {
 		expect((document.getElementById('form') as HTMLFormElement).hidden).toBe(false);
 		expect((document.getElementById('address') as HTMLInputElement).value).toBe('https://q.example.org');
 		expect(shell.setServer).not.toHaveBeenCalled();
+	});
+});
+
+describe('first-run screen in the phone’s language (#405)', () => {
+	it('speaks German on a German phone and Japanese on a Japanese one; English elsewhere', async () => {
+		const languages = vi.spyOn(navigator, 'languages', 'get');
+		languages.mockReturnValue(['de-DE']);
+		await load();
+		expect(text('title')).toBe('Willkommen bei qinqin');
+		expect(document.documentElement.lang).toBe('de');
+		languages.mockReturnValue(['ja-JP']);
+		await load();
+		expect(text('title')).toBe('qinqinへようこそ');
+		languages.mockReturnValue(['fr-FR']);
+		await load();
+		expect(text('title')).toBe('Welcome to qinqin');
+		languages.mockRestore();
+	});
+
+	it('changing a checked address brings Continue back', async () => {
+		http.get.mockResolvedValue({ status: 200, url: 'https://q.example.org/api/version', data: answer });
+		await load();
+		await enter('q.example.org');
+		await vi.waitFor(() => expect(buttons()).toEqual(['Open qinqin']));
+		const input = document.getElementById('address') as HTMLInputElement;
+		input.value = 'q2.example.org';
+		input.dispatchEvent(new Event('input'));
+		expect(buttons()).toEqual([]);
+		expect(document.getElementById('connect')!.hidden).toBe(false);
 	});
 });

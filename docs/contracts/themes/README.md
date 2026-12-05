@@ -258,6 +258,7 @@ frame's (#356).
 | `SwitchRow` | `label`, `sub?`, `bind:checked`, `disabled?`, `onchange?` | the whole row is one `switch`; 44×26 track |
 | `RadioList` | `label`, `bind:value`, `options` (`{value, label, sub?, disabled?}`), `onchange?` | a radiogroup of rows, roving focus, arrow keys |
 | `CheckGrid` | `label`, `bind:values`, `options`, `columns?`, `onchange?` | native checkboxes in a fieldset, two columns |
+| `CheckTile` | `label`, `bind:checked`, `disabled?`, `onchange?`, `lead?`, `lang?` | a 112px tile checkbox; on: a 2px accent ring, `--raised` and a tick badge (#368) |
 | `InlineChoice` | `label`, `bind:value`, `options`, `hideLabel?`, `onchange?` | the inline underline choice (also the segmented control); a radiogroup |
 | `Stepper` | `label`, `sub?`, `bind:value`, `min`, `max`, `step?`, `format?`, `lessLabel`, `moreLabel`, `onchange?` | named minus/plus around a live number |
 | `SortList` | `items`, `key`, `name`, `label`, `onmove(key, index)`, `row` snippet | a list in the person's own order: Move up / Move down (named, focus kept, the place announced) and a pointer-only grip to drag (#366) |
@@ -265,6 +266,8 @@ frame's (#356).
 | `Tabs` | `label`, `tabs` (`{id, label, href?}`), `bind:selected`, `onselect?`, `panel?`, `fill?` | underline tabs; APG tabs, or links with `aria-current` for routes |
 | `TabBar` | `label`, `items` (`{id, label, href, icon}`), `current?`, `more?` (`{label, expanded, controls?, onclick}`) | the bottom bar (#356): icon over a 12px label, the current place in the readable accent at 700 on a 56×30 `raised` pill, `aria-current="page"`; More opens the caller's sheet |
 | `Field` | `label`, `bind:value`, `type?`, `hint?`, `error?`, `hideLabel?`, `multiline?`, `start?`, `end?` | an underline; 2.5px accent on focus; hint and error linked; error has a `bad` bar |
+| `PasswordField` | `label`, `bind:value`, `hint?`, `error?`, …input attributes | a `Field` with a named eye (`aria-pressed`) that shows and hides the password; the autocomplete hint stays (#368) |
+| `OtpField` | `label`, `bind:value`, `length?`, `clean?`, `error?`, …input attributes | one-time-code cells: one real input under the drawn cells (paste, autofill, IME), the next cell in the accent (#368) |
 | `SearchField` | `label`, `bind:value`, `placeholder?`, `id?`, `onkeydown?` | an underline with a magnifier; `type="search"` |
 | `Select` | `label`, `bind:value`, `options` (`{value, label}[]`), `hint?`, `error?`, `hideLabel?` | an underline like `Field`, the native arrow kept |
 | `Tag` | `tone?` (`neutral`/`accent`), `lang?`, `label?` | a 1.5px outline and no fill, rounded ends, 13px; outline and text in one readable colour (text 4.5:1, outline 3:1 on `panel`) |

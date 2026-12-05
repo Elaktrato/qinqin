@@ -1,0 +1,124 @@
+// Setup's four steps on screen (#368): each Continue writes what the starter flow writes, through the injected
+// writers, and moves the address on.
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+const { goto } = vi.hoisted(() => ({ goto: vi.fn(async () => undefined) }));
+vi.mock('$app/navigation', () => ({ goto }));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
+vi.mock('#lib/api/languages.ts', () => ({
+	listLanguages: vi.fn(async () => [
+		{ code: 'zh', name: 'Chinese', installed: true },
+		{ code: 'ja', name: 'Japanese', installed: true }
+	])
+}));
+
+import { setUrl } from '#lib/testing/appState.svelte.ts';
+import { testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
+import type { Workspace } from '#lib/api/types.ts';
+import SetupScreen from './SetupScreen.svelte';
+
+const ws = (id: number, language: string): Workspace => ({ id, language, name: '' }) as Workspace;
+
+let ctx: TestContext;
+let deps: Record<string, ReturnType<typeof vi.fn>>;
+beforeEach(() => {
+	ctx = testContext();
+	updateWorkspaces(ctx.session.workspaces, () => ({ list: [], current: null }));
+	ctx.session.features.set({ list: [], status: 'ready' });
+	deps = {
+		createWorkspace: vi.fn(async (language: string) => {
+			const made = ws(language === 'zh' ? 12 : 13, language);
+			updateWorkspaces(ctx.session.workspaces, (s) => ({ list: [...s.list, made], current: made }));
+			return made;
+		}),
+		setAppLanguage: vi.fn(async () => true),
+		levelsOf: vi.fn(async () => ({
+			scheme: { id: 1, name: 'HSK' },
+			data: { levels: [1, 2, 3].map((n) => ({ id: n, name: `HSK ${n}`, entryIds: [n * 10, n * 10 + 1] })) }
+		})),
+		knownIds: vi.fn(async () => new Set([10])),
+		setKnown: vi.fn(async () => undefined),
+		saveGoal: vi.fn(async () => undefined),
+		remind: vi.fn(async () => undefined),
+		saveFeature: vi.fn(async () => undefined),
+		today: vi.fn(() => '2026-12-05'),
+		languageOf: vi.fn((id: number) => ctx.session.workspaces.list.find((w) => w.id === id)?.language ?? null)
+	};
+});
+afterEach(() => {
+	cleanup();
+	vi.clearAllMocks();
+});
+
+const show = () => render(SetupScreen, { props: { deps }, context: ctx.context });
+
+describe('Setup', () => {
+	it('step 1: one workspace per chosen language, then step 2 with the workspaces in the address', async () => {
+		setUrl('/setup');
+		show();
+		expect(screen.getByRole('heading', { level: 1, name: 'What are you learning?' })).toBeTruthy();
+		expect(screen.getByRole('progressbar', { name: 'Setup' }).getAttribute('aria-valuetext')).toBe('Step 1 of 4');
+		const go = screen.getByRole('button', { name: 'Continue' }) as HTMLButtonElement;
+		expect(go.disabled).toBe(true);
+		await fireEvent.click(await screen.findByRole('checkbox', { name: 'Chinese' }));
+		await fireEvent.click(screen.getByRole('checkbox', { name: 'Japanese' }));
+		await fireEvent.click(go);
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=2&ws=12,13', { replace: true }));
+		expect(deps.createWorkspace.mock.calls.map((c) => c[0])).toEqual(['zh', 'ja']);
+		// The app language was left as it is: nothing written, no reload.
+		expect(deps.setAppLanguage).not.toHaveBeenCalled();
+	});
+
+	it('step 1: a new app language is written after the address moved on (the reload lands on step 2)', async () => {
+		setUrl('/setup');
+		show();
+		await fireEvent.click(await screen.findByRole('checkbox', { name: 'Chinese' }));
+		await fireEvent.click(screen.getByRole('radio', { name: 'Deutsch' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await waitFor(() => expect(deps.setAppLanguage).toHaveBeenCalledWith('de'));
+		expect(goto.mock.invocationCallOrder[0]).toBeLessThan(deps.setAppLanguage.mock.invocationCallOrder[0]);
+	});
+
+	it('step 2: "I know some already" declares the levels up to the chosen one as known; "Find my level" waits for the end', async () => {
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh'), ws(13, 'ja')], current: ws(12, 'zh') }));
+		setUrl('/setup?step=2&ws=12,13');
+		show();
+		const zh = await screen.findByRole('radiogroup', { name: 'Where you start in Chinese' });
+		await fireEvent.click(await within(zh).findByRole('radio', { name: /I know some already/ }));
+		const ja = await screen.findByRole('radiogroup', { name: 'Where you start in Japanese' });
+		await fireEvent.click(await within(ja).findByRole('radio', { name: /Find my level/ }));
+		await fireEvent.click(await screen.findByRole('radio', { name: 'HSK 2' }));
+		expect(screen.getByText(/Words up to and including HSK 2 count as known/)).toBeTruthy();
+		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=3&ws=12,13&check=13'));
+		// HSK 1 and 2 minus the one already known; one batch with the scheme's scope.
+		expect(deps.setKnown).toHaveBeenCalledWith(12, [11, 20, 21], expect.objectContaining({ source: 'range', scope: 'HSK · HSK 2' }));
+		expect(deps.setKnown).toHaveBeenCalledTimes(1);
+	});
+
+	it('step 3: the daily goal for each new workspace; no reminder outside the Android app', async () => {
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
+		setUrl('/setup?step=3&ws=12');
+		show();
+		expect(screen.queryByRole('switch', { name: /Remind me/ })).toBeNull();
+		await fireEvent.click(screen.getByRole('radio', { name: 'Serious · 40 min' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=4&ws=12'));
+		expect(deps.saveGoal).toHaveBeenCalledWith(12, expect.objectContaining({ version: 1 }));
+		const row = deps.saveGoal.mock.calls[0][1];
+		expect(JSON.stringify(row)).toContain('"metric":"flashcards:studyTime","target":40');
+		expect(deps.remind).not.toHaveBeenCalled();
+	});
+
+	it('step 4: a feature switched off is written off; Start studying ends on Home (or the placement test)', async () => {
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
+		setUrl('/setup?step=4&ws=12&check=12');
+		show();
+		expect(screen.queryByRole('switch', { name: /^Decks/ })).toBeNull();
+		await fireEvent.click(screen.getByRole('switch', { name: /^Journal/ }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Start studying' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/settings?tab=study#known'));
+		expect(deps.saveFeature.mock.calls).toEqual([['journal', false]]);
+	});
+});

@@ -69,6 +69,9 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 
 	const paths = [
 		'/',
+		// Setup (#368): step 1 (the language tiles and the app language) and step 4 (the feature switches).
+		'/setup',
+		`/setup?step=4&ws=${learner.workspaces.zh}`,
 		'/flashcards',
 		'/flashcards/cards',
 		// Ready-made decks (#360).

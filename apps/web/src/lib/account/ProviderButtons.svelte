@@ -8,7 +8,9 @@
 
 	// One button per sign-in provider (#337): sign in, or sign up where the
 	// registration mode and the provider allow it (an invite goes along). The
-	// buttons name the provider as the administrator did; no logos.
+	// buttons name the provider as the administrator did; no logos. The Login
+	// board's look (#368): an "or" rule, then full-width secondary buttons; the
+	// group is named by `heading`.
 	let {
 		providers,
 		invite = '',
@@ -40,11 +42,11 @@
 
 {#if shown.length > 0}
 	<section class="providers" aria-label={heading}>
-		<p class="hint">{heading}</p>
+		<p class="or" aria-hidden="true">{t('auth.oidc.or')}</p>
 		<ul>
 			{#each shown as p (p.slug)}
 				<li>
-					<Button disabled={disabled || busy !== ''} busy={busy === p.slug} onclick={() => go(p.slug)}
+					<Button wide disabled={disabled || busy !== ''} busy={busy === p.slug} onclick={() => go(p.slug)}
 						>{t('auth.oidc.continueWith', { provider: p.name })}</Button
 					>
 				</li>
@@ -55,6 +57,20 @@
 {/if}
 
 <style>
+	.or {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		margin: var(--space-2) 0 var(--space-3);
+		font-size: var(--font-size-xs);
+		color: var(--readable-muted);
+	}
+	.or::before,
+	.or::after {
+		content: '';
+		flex: 1;
+		border-top: 1px solid var(--hair);
+	}
 	.providers ul {
 		list-style: none;
 		padding: 0;
@@ -67,6 +83,9 @@
 		overflow-wrap: anywhere;
 	}
 	.error {
+		margin: var(--space-2) 0 0;
+		padding-inline-start: var(--space-2);
+		border-inline-start: 3px solid var(--bad);
 		color: var(--readable-bad);
 	}
 </style>

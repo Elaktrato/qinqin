@@ -18,6 +18,17 @@ Rules for new accounts: a password of at least 12 characters (an administrator m
 
 If you have forgotten your password and the server has email set up, the sign-in page offers a reset link by mail. Otherwise ask an administrator for a reset link.
 
+## Setup
+
+A new account goes on to **Setup**, four short steps (you can change everything later in Settings):
+
+1. **What are you learning?** Pick one or more languages; each is its own workspace. Pick the app's language too.
+2. **Where are you starting?** For each language: *Brand new*, *I know some already* (choose the level you know: its words and the levels below count as known, as under Settings → Study → What you already know) or *Find my level* (the placement test opens when Setup ends).
+3. **How much a day?** A daily goal of 10, 20 or 40 minutes of study. In the Android app you can also turn on a reminder on that phone.
+4. **What do you want to use?** Switch off the features you do not need (Settings → Features). Decks, the dictionary and Community stay on.
+
+An account whose workspaces are all gone sees **Make your first workspace** on the home page, which opens Setup.
+
 ## The home page and the menus
 
 After signing in you land on the home page: a greeting, today's date, a search box and your widgets. A new account shows the activity heatmap, the flashcards summary, the daily goal and this week; choose and order them under Settings → Home. A widget that does not apply to the current workspace's language is left out.

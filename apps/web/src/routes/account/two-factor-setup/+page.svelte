@@ -6,6 +6,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import TwoFactorSetup from '#lib/account/TwoFactorSetup.svelte';
 	import { Button } from '#lib/ui/index.ts';
+	import AuthScreen from '#lib/account/AuthScreen.svelte';
 	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
@@ -29,9 +30,17 @@
 	<title>{pageTitle(t('account.mfa.setUp'))}</title>
 </svelte:head>
 
-<div class="page-body auth">
-	<h1>{t('auth.forced.mfaTitle')}</h1>
-	<p>{t('auth.forced.mfaIntro')}</p>
+<!-- TwoStepSetup board (#368): the enrolment a restricted session must finish; "Sign out instead" is its way out. -->
+<AuthScreen title={t('auth.forced.mfaTitle')} sub={t('auth.forced.mfaIntro')} logo>
 	<TwoFactorSetup {options} forced onfinished={finished} />
-	<p class="hint"><Button variant="plain" onclick={() => app.auth.logout()}>{t('auth.forced.signOutInstead')}</Button></p>
-</div>
+	<div class="out">
+		<Button variant="plain" tone="muted" onclick={() => app.auth.logout()}>{t('auth.forced.signOutInstead')}</Button>
+	</div>
+</AuthScreen>
+
+<style>
+	.out {
+		display: flex;
+		justify-content: center;
+	}
+</style>

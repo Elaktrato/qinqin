@@ -25,8 +25,8 @@ export interface PageEntry {
 }
 
 export const PAGES: PageEntry[] = [
-	{ route: '/', files: ['routes/+page.svelte', 'lib/widgets/ActivityHome.svelte', 'lib/widgets/WidgetCard.svelte', 'lib/home/HomeHead.svelte', 'lib/starter/StartOffer.svelte'], owner: '#100', views: ['home', 'empty home'] },
-	{ route: '/login', files: ['routes/login/+page.svelte'], owner: '#106', views: ['password', 'two-step code', 'email start', 'email code'] },
+	{ route: '/', files: ['routes/+page.svelte', 'lib/widgets/ActivityHome.svelte', 'lib/widgets/WidgetCard.svelte', 'lib/home/HomeHead.svelte', 'lib/starter/StartOffer.svelte', 'lib/starter/FirstWorkspace.svelte'], owner: '#100', views: ['home', 'empty home'] },
+	{ route: '/login', files: ['routes/login/+page.svelte', 'lib/account/AuthScreen.svelte'], owner: '#106', views: ['password', 'two-step code', 'email start', 'email code'] },
 	{ route: '/register', files: ['routes/register/+page.svelte'], owner: '#106', views: ['register'] },
 	{ route: '/reset', files: ['routes/reset/+page.svelte'], owner: '#106', views: ['request link', 'set password'] },
 	{ route: '/email-change', files: ['routes/email-change/+page.svelte'], owner: '#106', views: ['agree or cancel'] },
@@ -35,6 +35,7 @@ export const PAGES: PageEntry[] = [
 	{ route: '/settings/themes', files: ['routes/settings/themes/+page.svelte', 'lib/settings/themeEditor/ThemeEditor.svelte', 'lib/settings/themeEditor/ThemePreview.svelte'], owner: 'none', views: ['editor'] },
 	{ route: '/settings', files: ['routes/settings/+page.svelte', 'lib/settings/tabs.ts', 'lib/settings/SettingsList.svelte', 'lib/settings/WorkspaceManage.svelte', 'lib/settings/DictionarySettings.svelte', 'lib/settings/DictionaryDetail.svelte', 'lib/settings/DictionaryAdd.svelte', 'lib/settings/SettingsAbout.svelte'], owner: '#106', views: ['list', 'account', 'privacy', 'study', 'studymore', 'display', 'aids', 'sound', 'features', 'ai', 'appearance', 'layout', 'notifications', 'keyboard', 'workspaces', 'data', 'dictionary', 'dictionary-add', 'admin', 'about'] },
 	{ route: '/flashcards/[...rest]', files: ['routes/flashcards/[...rest]/+page.svelte', 'lib/features/flashcards/FlashcardsPage.svelte'], owner: '#106', views: ['decks view'] },
+	{ route: '/setup', files: ['routes/setup/+page.svelte', 'lib/starter/SetupScreen.svelte'], owner: 'none', views: ['languages', 'start', 'daily goal', 'features'] },
 	{ route: '/study', files: ['routes/study/+page.svelte'], owner: 'none', views: ['study place'] },
 	{ route: '/study/advanced', files: ['routes/study/advanced/+page.svelte'], owner: '#106', views: ['advanced study setup'] },
 	{ route: '/study/map', files: ['routes/study/map/+page.ts'], owner: 'none', views: ['redirect'] },

@@ -11,7 +11,10 @@
 	import { browserPasskeys, PasskeyCancelled, passkeySecondStep, passkeySignIn } from '#lib/account/passkeyFlow.ts';
 	import { conditionalSupported, passkeysSupported } from '#lib/account/webauthn.ts';
 	import { codeFailure, otpAttrs, otpComplete, resendText, reconcileOtp } from '#lib/account/otpInput.ts';
-	import { Button, Field } from '#lib/ui/index.ts';
+	import { Button, Field, OtpField, PasswordField, Row, SectionHeading } from '#lib/ui/index.ts';
+	import AuthScreen from '#lib/account/AuthScreen.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
+	import { canChangeServer, changeServer } from '#lib/native/index.ts';
 	import type { SignInResult } from '#lib/auth/auth.svelte.ts';
 	import { useApp } from '#lib/context/context.ts';
 	import ProviderButtons from '#lib/account/ProviderButtons.svelte';
@@ -40,7 +43,10 @@
 	let sentTo = $state('');
 	let resendLeft = $state(0);
 	let live = $state('');
-	let heading: HTMLHeadingElement | undefined = $state();
+	let screenRef: AuthScreen | undefined = $state();
+	// The Android shell has a server to change (the Login board's server line); a browser is on its server.
+	const shellServer = typeof window !== 'undefined' && canChangeServer() ? location.host : '';
+	const secure = typeof window !== 'undefined' && location.protocol === 'https:';
 	let timer: ReturnType<typeof setInterval> | undefined;
 
 	const attrs = $derived(otpAttrs(method));
@@ -163,7 +169,7 @@
 		error = '';
 		code = '';
 		await tick();
-		heading?.focus();
+		await screenRef?.focusTitle();
 	}
 
 	async function settled(result: SignInResult) {
@@ -248,8 +254,19 @@
 		void run(async () => settled(await app.auth.completeEmailLogin(codeChallenge, code)), t('account.verify.checkFailed'));
 	}
 
-	function oninput(event: Event, as: MfaMethod) {
-		code = reconcileOtp(event.currentTarget as HTMLInputElement, as, (event as InputEvent).isComposing === true);
+	const cleanFor = (as: MfaMethod) => (input: HTMLInputElement, composing: boolean) => reconcileOtp(input, as, composing);
+
+	function otherLabel(other: MfaMethod): string {
+		if (other === 'recovery') return t('auth.mfa.useRecovery');
+		if (other === 'email') return t('auth.mfa.useEmail');
+		if (other === 'passkey') return t('auth.mfa.usePasskey');
+		return t('auth.mfa.useApp');
+	}
+
+	function otherSub(other: MfaMethod): string | undefined {
+		if (other === 'passkey') return t('auth.mfa.passkeySub');
+		if (other === 'email' && mfa?.emailHint) return t('auth.mfa.emailSub', { address: mfa.emailHint });
+		return undefined;
 	}
 </script>
 
@@ -257,28 +274,39 @@
 	<title>{pageTitle(t('auth.signIn.title'))}</title>
 </svelte:head>
 
-<div class="page-body auth">
-	<PublicAnnouncements />
-	{#if view === 'password'}
-		<h1 tabindex="-1" bind:this={heading}>{t('auth.signIn.title')}</h1>
-
+{#if view === 'password'}
+	<AuthScreen bind:this={screenRef} title={t('auth.signIn.title')} logo>
+		{#snippet under()}
+			{#if shellServer}
+				<p class="server">
+					{#if secure}<Icon name="lock" size="s" />{/if}<span>{shellServer}</span><span aria-hidden="true">·</span>
+					<Button variant="plain" onclick={() => void changeServer()} aria-label={t('nav.account.changeServer')}>{t('auth.signIn.changeServer')}</Button>
+				</p>
+			{/if}
+		{/snippet}
+		<PublicAnnouncements />
 		<form onsubmit={submitPassword}>
 			<Field
 				label={t('auth.signIn.username')}
 				name="username"
 				autocomplete={canPasskey ? 'username webauthn' : 'username'}
+				autocapitalize="off"
+				spellcheck="false"
 				bind:value={username}
 				required
 			/>
-
-			<Field
-				label={t('account.field.password')}
-				name="password"
-				type="password"
-				autocomplete="current-password"
-				bind:value={password}
-				required
-			/>
+			<div class="password">
+				<PasswordField
+					label={t('account.field.password')}
+					name="password"
+					autocomplete="current-password"
+					bind:value={password}
+					required
+				/>
+				{#if options?.passwordReset}
+					<a class="forgot" href="/reset">{t('auth.signIn.forgot')}</a>
+				{/if}
+			</div>
 
 			{#if notice}
 				<p class="hint" role="status">{notice}</p>
@@ -287,144 +315,190 @@
 				<p class="error" role="alert">{error}</p>
 			{/if}
 
-			<Button type="submit" variant="primary" busy={busy}
+			<Button type="submit" variant="primary" wide busy={busy}
 				>{busy ? t('auth.signIn.signingIn') : t('auth.signIn.submit')}</Button
 			>
 		</form>
 
-		{#if canPasskey}
-			<p class="hint"><Button disabled={busy} onclick={signInWithPasskey}>{t('auth.signIn.passkey')}</Button></p>
+		{#if options?.emailCodeLogin || canPasskey}
+			<div class="ways">
+				{#if options?.emailCodeLogin}
+					<Button variant="plain" onclick={() => enter('emailStart')}>{t('auth.signIn.emailCodeLink')}</Button>
+				{/if}
+				{#if canPasskey}
+					<Button variant="plain" disabled={busy} onclick={signInWithPasskey}>{t('auth.signIn.passkey')}</Button>
+				{/if}
+			</div>
 		{/if}
-		{#if options?.emailCodeLogin}
-			<p class="hint"><Button variant="plain" onclick={() => enter('emailStart')}>{t('auth.signIn.emailCodeLink')}</Button></p>
+		{#if options && !options.passwordReset}
+			<p class="hint">{t('auth.signIn.forgotAsk')}</p>
 		{/if}
 		<ProviderButtons providers={options?.providers} disabled={busy} heading={t('auth.oidc.orSignInWith')} onstart={stopAutofill} />
-	{:else if view === 'mfa' && mfa}
-		<h1 tabindex="-1" bind:this={heading}>{t('auth.mfa.title')}</h1>
-		{#if method === 'passkey'}
-			<p>{t('auth.mfa.passkeyIntro')}</p>
-			{#if error}
-				<p class="error" role="alert">{error}</p>
-			{/if}
-			<Button variant="primary" busy={busy} onclick={answerWithPasskey}>{t('auth.mfa.passkeySubmit')}</Button>
-		{:else}
-		<form onsubmit={submitCode}>
-			{#if method === 'email'}
+
+		{#snippet footer()}
+			{#if options?.registration === 'open' || options?.registration === 'approval'}
 				<p>
-					<Msg key="auth.mfa.emailedTo" args={{ address: mfa.emailHint ?? t('auth.mfa.yourAddress') }}
-						>{#snippet strong(text: string)}<strong>{text}</strong>{/snippet}</Msg
-					>
-					{sentTo ? '' : t('auth.mfa.sending')}
+					<Msg key="auth.signIn.noAccount">{#snippet link(text: string)}<a href="/register">{text}</a>{/snippet}</Msg>
 				</p>
-			{:else if method === 'recovery'}
-				<p>{t('auth.mfa.recoveryIntro')}</p>
-			{:else}
-				<p>{t('auth.mfa.appIntro')}</p>
+			{:else if options?.registration === 'invite'}
+				<p>{t('auth.signIn.invite')}</p>
 			{/if}
-			<label>
-				{attrs.label}
-				<input
-					name="code"
-					inputmode={attrs.inputmode}
-					autocomplete={attrs.autocomplete}
-					maxlength={attrs.maxlength}
-					value={code}
-					oninput={(e) => oninput(e, method)}
-					oncompositionend={(e) => (code = reconcileOtp(e.currentTarget, method, false))}
-					required
-				/>
-			</label>
+		{/snippet}
+	</AuthScreen>
+{:else if view === 'mfa' && mfa}
+	<AuthScreen
+		bind:this={screenRef}
+		title={t('auth.mfa.title')}
+		sub={method === 'passkey' ? t('auth.mfa.passkeyIntro') : method === 'recovery' ? t('auth.mfa.recoveryIntro') : method === 'email' ? undefined : t('auth.mfa.appIntro')}
+		back={{ onclick: () => backToStart(''), label: t('auth.mfa.backToSignIn') }}
+	>
+		{#if method === 'passkey'}
 			{#if error}
 				<p class="error" role="alert">{error}</p>
 			{/if}
-			<Button type="submit" variant="primary" busy={busy} disabled={!otpComplete(code, method)}
-				>{busy ? t('auth.mfa.checking') : t('common.action.continue')}</Button
-			>
-		</form>
+			<Button variant="primary" wide busy={busy} onclick={answerWithPasskey}>{t('auth.mfa.passkeySubmit')}</Button>
+		{:else}
+			<form onsubmit={submitCode}>
+				{#if method === 'email'}
+					<p class="intro">
+						<Msg key="auth.mfa.emailedTo" args={{ address: mfa.emailHint ?? t('auth.mfa.yourAddress') }}
+							>{#snippet strong(text: string)}<strong>{text}</strong>{/snippet}</Msg
+						>
+						{sentTo ? '' : t('auth.mfa.sending')}
+					</p>
+				{/if}
+				{#if method === 'recovery'}
+					<Field
+						label={attrs.label}
+						name="code"
+						inputmode={attrs.inputmode}
+						autocomplete={attrs.autocomplete}
+						maxlength={attrs.maxlength}
+						autocapitalize="characters"
+						spellcheck="false"
+						value={code}
+						oninput={(e) => (code = reconcileOtp(e.currentTarget as HTMLInputElement, 'recovery', (e as unknown as InputEvent).isComposing === true))}
+						oncompositionend={(e) => (code = reconcileOtp(e.currentTarget as HTMLInputElement, 'recovery', false))}
+						required
+					/>
+				{:else}
+					<OtpField label={attrs.label} name="code" bind:value={code} clean={cleanFor(method)} required />
+				{/if}
+				{#if error}
+					<p class="error" role="alert">{error}</p>
+				{/if}
+				<Button type="submit" variant="primary" wide busy={busy} disabled={!otpComplete(code, method)}
+					>{busy ? t('auth.mfa.checking') : t('common.action.continue')}</Button
+				>
+			</form>
 		{/if}
 		{#if method === 'email'}
-			<p class="hint">
-				{resendText(resendLeft)}
+			<p class="resend">
+				<span class="hint">{resendText(resendLeft)}</span>
 				<Button variant="plain" disabled={busy || resendLeft > 0} onclick={sendMfaEmail}>{t('account.verify.sendNew')}</Button>
 			</p>
 		{/if}
-		<p class="hint">
-			{#each others as other (other)}
-				<Button variant="plain" onclick={() => pick(other)}>
-					{other === 'recovery'
-						? t('auth.mfa.useRecovery')
-						: other === 'email'
-							? t('auth.mfa.useEmail')
-							: other === 'passkey'
-								? t('auth.mfa.usePasskey')
-								: t('auth.mfa.useApp')}
-				</Button>
-			{/each}
-			<Button variant="plain" onclick={() => backToStart('')}>{t('auth.mfa.backToSignIn')}</Button>
-		</p>
+		{#if others.length > 0}
+			<section aria-labelledby="other-ways">
+				<SectionHeading id="other-ways" text={t('auth.mfa.otherWays')} />
+				{#each others as other (other)}
+					<Row label={otherLabel(other)} sub={otherSub(other)} onclick={() => pick(other)} />
+				{/each}
+			</section>
+		{/if}
 		<p class="sr-only" aria-live="polite">{live}</p>
-	{:else if view === 'emailStart'}
-		<h1 tabindex="-1" bind:this={heading}>{t('auth.emailLogin.title')}</h1>
+	</AuthScreen>
+{:else if view === 'emailStart'}
+	<AuthScreen
+		bind:this={screenRef}
+		title={t('auth.emailLogin.title')}
+		back={{ onclick: () => enter('password'), label: t('auth.mfa.backToSignIn') }}
+	>
 		<form onsubmit={startEmailLogin}>
 			<Field
 				label={t('auth.emailLogin.login')}
 				name="login"
 				autocomplete="username"
+				autocapitalize="off"
+				spellcheck="false"
 				bind:value={emailLogin}
 				required
 			/>
 			{#if error}
 				<p class="error" role="alert">{error}</p>
 			{/if}
-			<Button type="submit" variant="primary" busy={busy}
+			<Button type="submit" variant="primary" wide busy={busy}
 				>{busy ? t('auth.emailLogin.sending') : t('auth.emailLogin.submit')}</Button
 			>
 		</form>
-		<p class="hint"><Button variant="plain" onclick={() => enter('password')}>{t('auth.mfa.backToSignIn')}</Button></p>
-	{:else if view === 'emailCode'}
-		<h1 tabindex="-1" bind:this={heading}>{t('auth.emailLogin.codeTitle')}</h1>
+	</AuthScreen>
+{:else if view === 'emailCode'}
+	<AuthScreen
+		bind:this={screenRef}
+		title={t('auth.emailLogin.codeTitle')}
+		sub={t('auth.emailLogin.sentIntro')}
+		back={{ onclick: () => backToStart(''), label: t('auth.mfa.backToSignIn') }}
+	>
 		<form onsubmit={submitEmailLogin}>
-			<p>{t('auth.emailLogin.sentIntro')}</p>
-			<label>
-				{t('account.otp.emailCode')}
-				<input
-					name="code"
-					inputmode="numeric"
-					autocomplete="one-time-code"
-					maxlength="6"
-					value={code}
-					oninput={(e) => oninput(e, 'email')}
-					oncompositionend={(e) => (code = reconcileOtp(e.currentTarget, 'email', false))}
-					required
-				/>
-			</label>
+			<OtpField label={t('account.otp.emailCode')} name="code" bind:value={code} clean={cleanFor('email')} required />
 			{#if error}
 				<p class="error" role="alert">{error}</p>
 			{/if}
-			<Button type="submit" variant="primary" busy={busy} disabled={!otpComplete(code, 'email')}
+			<Button type="submit" variant="primary" wide busy={busy} disabled={!otpComplete(code, 'email')}
 				>{busy ? t('auth.mfa.checking') : t('auth.signIn.submit')}</Button
 			>
 		</form>
-		<p class="hint">
-			{resendText(resendLeft)}
+		<div class="quiet">
+			<span class="hint">{resendText(resendLeft)}</span>
 			<Button variant="plain" disabled={busy || resendLeft > 0} onclick={() => startEmailLogin()}>{t('account.verify.sendNew')}</Button>
-		</p>
-		<p class="hint"><Button variant="plain" onclick={() => backToStart('')}>{t('auth.mfa.backToSignIn')}</Button></p>
+			<Button variant="plain" tone="muted" onclick={() => backToStart('')}>{t('auth.emailLogin.usePassword')}</Button>
+		</div>
 		<p class="sr-only" aria-live="polite">{live}</p>
-	{/if}
+	</AuthScreen>
+{/if}
 
-	{#if view === 'password' && options}
-		{#if options.registration === 'open'}
-			<p class="hint">
-				<Msg key="auth.signIn.noAccount">{#snippet link(text: string)}<a href="/register">{text}</a>{/snippet}</Msg>
-			</p>
-		{:else if options.registration === 'invite'}
-			<p class="hint">{t('auth.signIn.invite')}</p>
-		{/if}
-		{#if options.passwordReset}
-			<p class="hint"><a href="/reset">{t('auth.signIn.forgot')}</a></p>
-		{:else}
-			<p class="hint">{t('auth.signIn.forgotAsk')}</p>
-		{/if}
-	{/if}
-</div>
+<style>
+	.server {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-1);
+		margin: 0;
+		font-size: var(--font-size-s);
+		color: var(--readable-muted);
+	}
+	.password {
+		display: grid;
+		gap: var(--space-2);
+	}
+	.forgot {
+		justify-self: end;
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--hit);
+		font-size: var(--font-size-s);
+		font-weight: var(--weight-bold);
+		color: var(--accent);
+		text-decoration: none;
+	}
+	.forgot:hover {
+		text-decoration: underline;
+	}
+	.ways {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--space-2);
+	}
+	.resend,
+	.quiet {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-1);
+		text-align: center;
+	}
+	.intro {
+		color: var(--readable-muted);
+	}
+</style>

@@ -208,7 +208,7 @@
 		"lib/widgets/WordStatesWidget.svelte": 9,
 		"lib/workspace/DeleteWorkspaceDialog.svelte": 3,
 		"lib/workspace/WorkspaceLabel.svelte": 1,
-		"routes/+layout.svelte": 6,
+		"routes/+layout.svelte": 4,
 		"routes/search/parts/+page.svelte": 8,
 		"routes/sources/+page.svelte": 13,
 		"routes/stats/week/+page.svelte": 4

@@ -1,11 +1,13 @@
 // The first-run screen (bundled in the APK, shown at https://localhost): ask for the server address, check it,
 // save it natively and let the shell load the server's web app. It is also the error screen: when the saved
 // server could not be reached the shell comes back here with ?error=<kind>&server=<address>.
-// The decisions are in address.ts and verify.ts (tested); this file is the DOM and the plugin calls.
+// The decisions are in address.ts and verify.ts (tested); this file is the DOM and the plugin calls. The words are
+// the web catalogue's (#405: messages.ts, inlined by build-first-run.mjs), the look the ServerEntry and ServerErrors
+// boards (#368).
 import { CapacitorHttp, registerPlugin } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { normalizeAddress } from './address';
-import { S } from './strings';
+import { readMessages, translator } from './messages';
 import { verifyServer, type HttpFn, type VerifyResult } from './verify';
 
 interface ShellPlugin {
@@ -27,6 +29,9 @@ const http: HttpFn = async (url) => {
 	return { status: answer.status, url: answer.url, data: answer.data, headers: answer.headers };
 };
 
+const { lang, t } = translator(readMessages(document), typeof navigator === 'undefined' ? [] : (navigator.languages ?? [navigator.language]));
+document.documentElement.lang = lang;
+
 const el = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
 const form = el<HTMLFormElement>('form');
 const input = el<HTMLInputElement>('address');
@@ -35,6 +40,7 @@ const status = el('status');
 const notes = el('notes');
 const actions = el('actions');
 const connect = el<HTMLButtonElement>('connect');
+const what = el<HTMLDetailsElement>('what');
 
 function note(kind: 'warn' | 'good' | 'bad', text: string): void {
 	const p = document.createElement('p');
@@ -58,24 +64,55 @@ function clear(): void {
 	status.textContent = '';
 	notes.replaceChildren();
 	actions.replaceChildren();
+	actions.classList.remove('pair');
+	connect.hidden = false;
 }
 
 function showForm(visible: boolean): void {
 	form.hidden = !visible;
 	el('title').hidden = !visible;
 	el('intro').hidden = !visible;
+	el('head').hidden = !visible;
+	connect.hidden = !visible;
+	what.hidden = !visible;
 }
 
 function failureText(r: Extract<VerifyResult, { ok: false }>): string {
-	if (r.kind === 'redirect') return S.failure.redirect(r.target);
-	return S.failure[r.kind];
+	switch (r.kind) {
+		case 'redirect':
+			return t('app.firstRun.failure.redirect', { target: r.target });
+		case 'unreachable':
+			return t('app.firstRun.failure.unreachable');
+		case 'timeout':
+			return t('app.firstRun.failure.timeout');
+		case 'tls':
+			return t('app.firstRun.failure.tls');
+		case 'notQinqin':
+			return t('app.firstRun.failure.notQinqin');
+	}
 }
+
+const PROBLEM = {
+	empty: 'app.firstRun.problem.empty',
+	invalid: 'app.firstRun.problem.invalid',
+	scheme: 'app.firstRun.problem.scheme',
+	credentials: 'app.firstRun.problem.credentials',
+	insecurePublic: 'app.firstRun.problem.insecurePublic'
+} as const;
+
+const SAVED = {
+	unreachable: 'app.firstRun.saved.unreachable',
+	timeout: 'app.firstRun.saved.timeout',
+	tls: 'app.firstRun.saved.tls',
+	notQinqin: 'app.firstRun.saved.notQinqin',
+	webview: 'app.firstRun.saved.webview'
+} as const;
 
 async function submit(): Promise<void> {
 	clear();
 	const a = normalizeAddress(input.value);
 	if (!a.ok) {
-		problem.textContent = S.problem[a.reason];
+		problem.textContent = t(PROBLEM[a.reason]);
 		problem.hidden = false;
 		input.setAttribute('aria-invalid', 'true');
 		input.focus();
@@ -83,10 +120,10 @@ async function submit(): Promise<void> {
 	}
 	input.removeAttribute('aria-invalid');
 	input.value = a.url;
-	if (a.cleartext) note('warn', S.cleartextWarning);
-	if (a.droppedPath) note('warn', S.droppedPath(a.url));
+	if (a.cleartext) note('warn', t('app.firstRun.cleartext'));
+	if (a.droppedPath) note('warn', t('app.firstRun.droppedPath', { address: a.url }));
 	connect.disabled = true;
-	status.textContent = S.checking;
+	status.textContent = t('app.firstRun.checking');
 	const r = await verifyServer(a.url, http);
 	connect.disabled = false;
 	status.textContent = '';
@@ -96,7 +133,7 @@ async function submit(): Promise<void> {
 			const target = normalizeAddress(r.target);
 			if (target.ok) {
 				actions.append(
-					button(S.useAddress(target.url), () => {
+					button(t('app.firstRun.useAddress', { address: target.url }), () => {
 						input.value = target.url;
 						void submit();
 					})
@@ -106,20 +143,21 @@ async function submit(): Promise<void> {
 		input.focus();
 		return;
 	}
-	note('good', S.connected(r.version));
+	note('good', a.cleartext ? t('app.firstRun.found', { version: r.version }) : `${t('app.firstRun.found', { version: r.version })} ${t('app.firstRun.secure')}`);
 	if (r.compat.status === 'shellOutdated') {
-		note('warn', S.compat.shellOutdated);
-		if (r.compat.missing.length > 0) note('warn', S.compat.missing(r.compat.missing.join(', ')));
+		note('warn', t('app.firstRun.compat.shellOutdated'));
+		if (r.compat.missing.length > 0) note('warn', t('app.firstRun.compat.missing', { features: r.compat.missing.join(', ') }));
 	} else if (r.compat.status === 'serverOutdated') {
-		note('warn', S.compat.serverOutdated);
+		note('warn', t('app.firstRun.compat.serverOutdated'));
 	}
 	const open = button(
-		S.open,
+		t('app.firstRun.open'),
 		() => {
 			// The shell refuses what it does not allow (a different, native check): say so instead of doing nothing.
 			Shell.setServer({ url: a.url }).catch(() => {
 				actions.replaceChildren();
-				problem.textContent = S.problem.invalid;
+				connect.hidden = false;
+				problem.textContent = t('app.firstRun.problem.invalid');
 				problem.hidden = false;
 				input.setAttribute('aria-invalid', 'true');
 				input.focus();
@@ -127,16 +165,20 @@ async function submit(): Promise<void> {
 		},
 		true
 	);
+	// One primary per view: Open takes Continue's place until the address changes.
+	connect.hidden = true;
 	actions.append(open);
 	open.focus();
 }
 
 function labels(): void {
-	el('title').textContent = S.title;
-	el('intro').textContent = S.intro;
-	el('address-label').textContent = S.addressLabel;
-	el('hint').textContent = S.addressHint;
-	connect.textContent = S.connect;
+	el('title').textContent = t('app.firstRun.title');
+	el('intro').textContent = t('app.firstRun.intro');
+	el('address-label').textContent = t('app.firstRun.address');
+	input.placeholder = t('app.firstRun.placeholder');
+	connect.textContent = t('app.firstRun.connect');
+	el('what-summary').textContent = t('app.firstRun.whatServer');
+	el('what-text').textContent = t('app.firstRun.whatServerText');
 }
 
 async function start(): Promise<void> {
@@ -157,20 +199,29 @@ async function start(): Promise<void> {
 		e.preventDefault();
 		void submit();
 	});
+	// A changed address needs a new check: Continue comes back in place of Open.
+	input.addEventListener('input', () => {
+		if (connect.hidden && !form.hidden) clear();
+	});
 	// Back from the first-run screen leaves the app (there is nothing behind it).
 	void App.addListener('backButton', () => void App.minimizeApp());
 	if (server && (error === 'unreachable' || error === 'timeout' || error === 'tls' || error === 'notQinqin' || error === 'webview')) {
 		showForm(false);
 		const h = document.createElement('h1');
-		h.textContent = 'qinqin';
+		h.className = 'error-title';
+		h.textContent = t('app.firstRun.errorTitle');
 		notes.append(h);
-		note('bad', S.savedFailure[error](server));
-		const retry = button(S.retry, () => void Shell.retry(), true);
-		actions.append(retry, button(S.changeServer, () => {
-			clear();
-			showForm(true);
-			input.focus();
-		}));
+		note('bad', t(SAVED[error], { address: server }));
+		const retry = button(t('app.firstRun.retry'), () => void Shell.retry(), true);
+		actions.classList.add('pair');
+		actions.append(
+			retry,
+			button(t('app.firstRun.changeServer'), () => {
+				clear();
+				showForm(true);
+				input.focus();
+			})
+		);
 		retry.focus();
 	}
 }

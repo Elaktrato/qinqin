@@ -19,6 +19,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changes
 
+- **Getting started in the new look (#368, #405).** Sign in, sign up, the second sign-in step, the emailed code, the
+  password reset and the forced password change, two-step setup and the recovery codes, and the level check follow
+  the new design (an eye shows the password, one-time codes in six cells, the server's password rules in two columns).
+  A new account goes on to **Setup**: the languages and the app language, where you start (brand new, the levels you
+  know, or the placement test), a daily goal (and a reminder in the Android app) and the features — it writes what
+  Settings would. The Android app's first screen takes the house colours and speaks English, German or Japanese.
+
 - **The study session's new look (#359).** Every card kind, the grammar review and the drills follow the new design:
   a thin progress line, the task as a coloured tag, answer choices as underlined buttons that say in words which one
   was right. A long press on a card (or its options button) opens a menu: undo the last grade, edit the card, open

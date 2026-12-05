@@ -157,6 +157,8 @@ export const ROUTE_FEATURES: Record<string, string> = {
 	scripts: 'features/scripts',
 	search: 'search',
 	settings: 'settings',
+	// Setup (#368): the first-run steps of the starter flow.
+	setup: 'starter',
 	sources: 'sources',
 	stats: 'stats',
 	study: 'features/flashcards'

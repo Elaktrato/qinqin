@@ -84,4 +84,8 @@ describe('barHiddenOn', () => {
 		expect(barHiddenOn('/courses/zh-course')).toBe(false);
 		expect(barHiddenOn('/courses/player')).toBe(false);
 	});
+	it('hides it in Setup (#368)', () => {
+		expect(barHiddenOn('/setup')).toBe(true);
+		expect(barHiddenOn('/settings')).toBe(false);
+	});
 });

@@ -72,6 +72,7 @@ export const WANTED = {
 	'expand-down': 'chevron-down',
 	'expand-up': 'chevron-up',
 	external: 'external-link',
+	eye: 'eye',
 	'eye-off': 'eye-off',
 	file: 'file-up',
 	filters: 'sliders-horizontal',

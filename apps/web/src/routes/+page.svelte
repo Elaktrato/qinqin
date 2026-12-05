@@ -14,6 +14,8 @@
 	import { heldLayout, refreshLayout } from '#lib/widgets/homeData.ts';
 	import { allWidgets } from '#lib/widgets/registry.ts';
 	import { useSession } from '#lib/context/context.ts';
+	import { goto } from '$app/navigation';
+	import { tabStorage, takeSetupNext } from '#lib/starter/setupNext.ts';
 
 	const session = useSession();
 
@@ -39,6 +41,11 @@
 	const notRefreshed = $derived(session.workspaces.current !== null && session.study.refresh.failed(session.workspaces.current.id));
 
 	onMount(async () => {
+		// A new account goes on to Setup once (#368).
+		if (takeSetupNext(tabStorage())) {
+			void goto('/setup', { replace: true });
+			return;
+		}
 		try {
 			stored = await refreshLayout(session);
 		} catch {

@@ -63,14 +63,14 @@ test('a learner adds a passkey, signs in with it, confirms with it and removes i
 	await section.getByRole('button', { name: 'Create passkey' }).click();
 	// The account's first second step: recovery codes, shown once.
 	await expect(section.getByText(/first passkey turns on two-step sign-in/)).toBeVisible();
-	await section.getByLabel('I have saved these codes').check();
+	await section.getByRole('switch', { name: 'I have saved these codes' }).click();
 	await section.getByRole('button', { name: 'Continue' }).click();
 	await expect(section.getByText('Laptop')).toBeVisible();
 	await expect(section.getByText(/only at http:\/\/localhost:\d+/)).toBeVisible();
 
 	// The passkey alone signs in (the button).
 	await signOut(page);
-	await page.getByRole('button', { name: 'Sign in with a passkey' }).click();
+	await page.getByRole('button', { name: 'Use a passkey' }).click();
 	await expect(page).toHaveURL(/\/$/);
 	await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
 
@@ -88,7 +88,7 @@ test('a learner adds a passkey, signs in with it, confirms with it and removes i
 	// The password now asks for the second step, which the passkey answers.
 	await signOut(page);
 	await page.getByLabel('Username').fill(learner.username);
-	await page.getByLabel('Password').fill(learner.password);
+	await page.getByLabel('Password', { exact: true }).fill(learner.password);
 	await page.getByRole('button', { name: 'Sign in', exact: true }).click();
 	await expect(page.getByText(/Confirm with your passkey/)).toBeVisible();
 	await page.getByRole('button', { name: 'Use passkey' }).click();

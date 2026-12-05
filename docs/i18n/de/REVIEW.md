@@ -1234,3 +1234,31 @@ with the source, the notes and the house style. **Agent reviews only; no person 
   temporary password).
 - `admin.audit.readOnly` gained „Wird 180 Tage aufbewahrt.“ after the reviews (the server's retention); not re-read.
 - The rest OK from both.
+## Getting started, Setup and the Android first run (2026-12-05, #368, #405)
+102 new or changed keys (sign-in, the second step and the emailed code `auth.signIn.*`, `auth.mfa.*`,
+`auth.emailLogin.*`; reset `auth.reset.*`; two-step setup `account.setup.scanStep*`, `account.recovery.title`; the eye
+button `common.password.show`; Setup `app.setup.*`; the first workspace `app.workspaces.*`; the Android first-run
+screen `app.firstRun.*`, which the APK now takes from this catalogue), read by two native-German teacher agents (R1,
+R2, `claude -p --effort high`, no tools) with the screens described. **Agent reviews only; no person has reviewed
+these strings.** Applied:
+- Both: `auth.signIn.emailCodeLink`/`auth.mfa.useEmail` „Code per E-Mail senden“ (an action takes the infinitive);
+  `auth.reset.linkGone` „Dieser Link ist nicht mehr gültig“; `account.setup.scanStep2` „Scannen nicht möglich? Gib
+  diesen Schlüssel ein:“; `account.recovery.title` „Bewahre diese Codes gut auf“ („sichern“ is the backup verb);
+  `app.setup.failed` and `app.firstRun.errorTitle` „Das ist fehlgeschlagen“ (the glossary's fallback); `app.setup.finish`
+  „Lernen starten“ (R1; R2 „Mit dem Lernen beginnen“); `app.setup.languages.sub` „Wähle …“;
+  `app.setup.languages.appLanguage` „Anzeigesprache“ (glossary); `app.setup.start.someSub` „Wähle deine Stufe“;
+  `app.setup.start.checkSub` „Kurzer Einstufungstest nach der Einrichtung“; `app.setup.goal.sub` „durchhältst …
+  aufgibst“; `app.setup.goal.steady` „Normal“; `app.setup.goal.remindAt` „… {time} Uhr“; `app.setup.goal.remindSub`
+  „Mitteilung“ (glossary); `app.workspaces.emptyText`; `app.firstRun.intro`/`whatServerText` (the agreement of „du …
+  betreibt“); `app.firstRun.checking` without the space before „…“; HTTPS in capitals; `app.firstRun.retry` „Noch einmal
+  versuchen“; `app.firstRun.saved.notQinqin` with „etwa“; `app.firstRun.failure.redirect` „leitet zu {target} weiter“.
+- R1 only, taken: `auth.mfa.otherWays` „Weitere Möglichkeiten“; `app.setup.start.new` „Ohne Vorkenntnisse“ and
+  `newSub` „Ganz am Anfang beginnen“; `app.setup.start.knownNote` „bis einschließlich“ (the English now says „up to and
+  including“ too); `app.setup.features.reader`; `app.workspaces.emptyTitle` „Dein erster Arbeitsbereich“ (shorter);
+  `app.firstRun.failure.notQinqin`; `app.firstRun.compat.shellOutdated`.
+- R2 only, taken: `auth.reset.sendNew` „Neuen Link anfordern“ (the English is now „Request a new link“: the button opens
+  the form); `account.setup.scanStep1`/`scanStep3`; `app.setup.features.note` „eingeschaltet“;
+  `app.firstRun.compat.serverOutdated`/`missing`.
+- Source changes from both: the Practice line is generic now („Kurze Übungen zu kniffligen Punkten“: tone pairs are
+  Chinese only); the certificate help names the phone's security settings instead of a menu path that differs by
+  vendor; no full stop after `{address}`/`{features}`.
