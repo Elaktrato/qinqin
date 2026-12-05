@@ -23,7 +23,7 @@ async function openPractice(page: Page): Promise<ReturnType<Page['getByRole']>> 
 	await page.goto('/study');
 	const dialog = page.getByRole('dialog', { name: msg('study.modal.title') });
 	await dialog.getByRole('button', { name: msg('study.practice.open') }).click();
-	await expect(dialog.getByRole('heading', { name: msg('study.practice.title') })).toBeVisible();
+	await expect(dialog.getByRole('heading', { name: msg('study.custom.title') })).toBeVisible();
 	return dialog;
 }
 
@@ -42,7 +42,7 @@ test('review ahead practises a card due later without changing the review log; a
 	expect(before).toHaveLength(1);
 
 	const dialog = await openPractice(page);
-	await expect(dialog.getByRole('checkbox', { name: msg('study.practice.real') })).not.toBeChecked();
+	await expect(dialog.getByRole('switch', { name: new RegExp(`^${msg('study.practice.real')}`) })).not.toBeChecked();
 	await dialog.getByRole('radio', { name: msg('study.practice.otherDays') }).check();
 	await dialog.getByLabel(msg('study.practice.daysInput')).fill('90');
 	await expect(dialog.getByText(msg('study.practice.count', { count: 1 }), { exact: false })).toBeVisible();
@@ -77,7 +77,7 @@ test('cram takes every card of the decks, new ones included, and records practic
 
 	const dialog = await openPractice(page);
 	await dialog.getByRole('radio', { name: msg('study.practice.cram') }).check();
-	await expect(dialog.getByRole('checkbox', { name: msg('study.practice.real') })).toHaveCount(0);
+	await expect(dialog.getByRole('switch', { name: new RegExp(`^${msg('study.practice.real')}`) })).toHaveCount(0);
 	await dialog.getByRole('radio', { name: msg('study.practice.sizeAll') }).check();
 	await expect(dialog.getByText(msg('study.practice.count', { count: 2 }), { exact: false })).toBeVisible();
 	await dialog.getByRole('button', { name: msg('study.practice.start') }).click();

@@ -1,10 +1,10 @@
 <script lang="ts">
 	// The study modal (design 2026-11-25-study-modal-design.md, 4.1): the
 	// summary, this session's size, the card-type chips, Start and Study all,
-	// the way to Advanced settings and to practice (#303: review ahead or cram,
-	// PracticeView.svelte, shown in place of the rest; #76: focus sessions,
-	// FocusView.svelte, likewise, also opened straight from the mastery map and
-	// the home widget through show({focus})). It starts the
+	// the way to Advanced settings and to more ways to study (StudyCustom.svelte,
+	// #359: review ahead or cram, #303, and focus sessions, #76, shown in place of
+	// the rest, also opened straight from the mastery map and the home widget
+	// through show({focus})). It starts the
 	// workspace's saved setup (session.setups); a chip saves it at once. A
 	// dialog on the desktop frame, the bottom sheet on the phone frame
 	// (lib/frame/breakpoint.ts); both are on the dismiss stack, so the Android
@@ -26,8 +26,7 @@
 	import type { StudyCardKind } from '$lib/studycore/types';
 	import { Button, Dialog, IconButton, KoiField, Sheet } from '$lib/ui';
 	import UnreadableRowsNotice from '../UnreadableRowsNotice.svelte';
-	import PracticeView from './PracticeView.svelte';
-	import FocusView from './FocusView.svelte';
+	import StudyCustom from './StudyCustom.svelte';
 	import type { FocusSource } from '../session/focusPlan';
 	import { hasCharacterMap } from '$lib/languages/profiles';
 	import type { PracticeConfig } from '../session/practiceSession';
@@ -250,21 +249,8 @@
 	<div class="study-modal" onkeydown={() => (touched = true)} onpointerdown={() => (touched = true)}>
 		{#if look.koi}<KoiField seed={3} count={4} height={220} place="bottom" still={!look.waterMotion} />{/if}
 		{#if withTitle}<h2 class="title">{t('study.modal.title')}</h2>{/if}
-		{#if focusSource !== null && setup !== null}
-			<FocusView
-				cards={data.cards}
-				reviews={data.reviews}
-				weights={data.weights}
-				ctx={data.ctx}
-				{kinds}
-				characters={hasCharacterMap(language)}
-				initial={focusSource}
-				{ready}
-				onstart={startPractice}
-				onback={() => (focusSource = null)}
-			/>
-		{:else if practiceOpen && setup !== null}
-			<PracticeView
+		{#if (focusSource !== null || practiceOpen) && setup !== null}
+			<StudyCustom
 				cards={data.cards}
 				reviews={data.reviews}
 				practice={data.practice}
@@ -272,9 +258,15 @@
 				ctx={data.ctx}
 				scope={practiceScope}
 				{kinds}
-				ready={ready && (setup.mode !== 'levels' || !data.levelLoading)}
+				characters={hasCharacterMap(language)}
+				initial={focusSource ?? 'ahead'}
+				{ready}
+				practiceReady={ready && (setup.mode !== 'levels' || !data.levelLoading)}
 				onstart={startPractice}
-				onback={() => (practiceOpen = false)}
+				onback={() => {
+					focusSource = null;
+					practiceOpen = false;
+				}}
 			/>
 		{:else if plan === null || setup === null}
 			<p class="line" role="status">{t('study.guide.noWorkspace')}</p>
