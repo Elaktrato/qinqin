@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onDestroy, onMount, tick } from 'svelte';
+	import { onDestroy, onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { ApiError } from '#lib/api/client.ts';
 	import {
@@ -15,9 +15,9 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDateTime, formatList } from '#lib/i18n/format.ts';
 	import { adminSectionHref } from './sections';
-	import { Button } from '#lib/ui/index.ts';
-	import ReauthFields from './ReauthFields.svelte';
-	import { reauthBody, reauthFocus, reauthNeedsCode } from './reauth';
+	import { Button, SwitchRow } from '#lib/ui/index.ts';
+	import AdminConfirmSheet from './AdminConfirmSheet.svelte';
+	import { ActionFailed, AdminConfirm, type AdminAction } from './adminConfirm.svelte.ts';
 	import {
 		FAILURE_TEXT,
 		applyErrorText,
@@ -44,16 +44,10 @@
 	let loadError = $state('');
 	let testing = $state(false);
 	let testLine = $state('');
-	let open = $state(false);
 	let confirm = $state(false);
 	let skipBackup = $state(false);
-	let password = $state('');
-	let code = $state('');
-	let passkey = $state('');
-	let sawCodeInvalid = $state(false);
 	let busy = $state(false);
-	let formError = $state('');
-	let fields = $state<ReturnType<typeof ReauthFields> | null>(null);
+	const sheet = new AdminConfirm({ here: () => adminSectionHref('updates'), mfa: () => app.auth.user?.mfa });
 	let phase = $state<'idle' | 'waiting' | 'back' | 'timeout'>('idle');
 	let waitingFor = $state('');
 	let backVersion = $state('');
@@ -61,7 +55,6 @@
 	let seedLine = $state('');
 	const stop = new AbortController();
 
-	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa, sawCodeInvalid));
 	const configured = $derived(status?.provider.configured ?? false);
 	const manualSteps = $derived(
 		status !== null &&
@@ -84,6 +77,7 @@
 		void load().then(() => {
 			// A reload while an update is under way keeps waiting for it.
 			if (status?.running && phase === 'idle') void wait(status.running.target, status.installed);
+			sheet.resume(applyAction);
 		});
 	});
 	onDestroy(() => stop.abort());
@@ -126,40 +120,42 @@
 		}
 	}
 
-	async function submit(event: SubmitEvent): Promise<void> {
-		event.preventDefault();
-		if (!status?.target) return;
-		const form = { confirm, skipBackup, password, code, passkey, needsCode, busy };
-		if (!canSubmit(status, form)) return;
-		busy = true;
-		formError = '';
-		const from = status.installed;
-		const target = status.target.version;
-		try {
-			await applyUpdate({ target, confirm: true, ...reauthBody(password, needsCode, code, passkey), skipBackup: skipBackup && !status.backup.fresh });
-			password = '';
-			code = '';
-			passkey = '';
-			open = false;
-			busy = false;
-			await load();
-			void wait(target, from);
-		} catch (err) {
-			const body = err instanceof ApiError ? (err.body ?? {}) : {};
-			const errCode = err instanceof ApiError ? err.code : undefined;
-			formError = applyErrorText(errCode, body);
-			if (errCode === 'code_invalid') sawCodeInvalid = true;
-			passkey = '';
-			const f = reauthFocus(errCode);
-			if (f.clear === 'code') code = '';
-			if (f.clear === 'password') password = '';
-			busy = false;
-			await load();
-			if (f.clear) {
-				await tick();
-				fields?.focusField(f.focus);
+	/** Updating ("apply"), also for the way back from a linked-account sign-in. */
+	function applyAction(id: string): AdminAction | null {
+		if (id !== 'apply' || !status?.target) return null;
+		return {
+			id,
+			title: t('admin.update.apply.start', { version: status.target.version }),
+			confirmLabel: t('admin.update.apply.submit'),
+			reauth: true,
+			failed: t('admin.update.apply.error.generic'),
+			run: async (proof) => {
+				const s = status;
+				if (!s?.target || !canSubmit(s, { confirm, skipBackup, busy })) return;
+				const from = s.installed;
+				const target = s.target.version;
+				busy = true;
+				try {
+					await applyUpdate({ target, confirm: true, ...(proof ?? { currentPassword: '' }), skipBackup: skipBackup && !s.backup.fresh });
+				} catch (err) {
+					const code = err instanceof ApiError ? err.code : undefined;
+					if (code && ['wrong_password', 'password_required', 'code_invalid', 'rate_limited', 'confirmation_invalid', 'busy'].includes(code)) throw err;
+					void load();
+					throw new ActionFailed(applyErrorText(code, err instanceof ApiError ? (err.body ?? {}) : {}));
+				} finally {
+					busy = false;
+				}
+				await load();
+				void wait(target, from);
 			}
-		}
+		};
+	}
+
+	function openApply(): void {
+		confirm = false;
+		skipBackup = false;
+		const a = applyAction('apply');
+		if (a) sheet.ask(a);
 	}
 
 	async function seed(): Promise<void> {
@@ -221,33 +217,7 @@
 		{#if configured && status.blocked === '' && status.target && phase === 'idle'}
 			<p>{backupLine(status.backup)}</p>
 			{#if !status.backup.fresh}<p><a href={adminSectionHref('backup')}>{t('admin.update.apply.backup.make')}</a></p>{/if}
-			{#if !open}
-				<Button variant="primary" onclick={() => (open = true)}>{t('admin.update.apply.start', { version: status.target.version })}</Button>
-			{:else}
-				<form class="stack" onsubmit={submit}>
-					<p>{t('admin.update.apply.restartNote')}</p>
-					<p>{t('admin.update.apply.oneWay')}</p>
-					<p>{t('admin.update.apply.composeNote')}</p>
-					<label class="choice">
-						<input type="checkbox" bind:checked={confirm} />
-						<span>{t('admin.update.apply.confirm')}</span>
-					</label>
-					{#if !status.backup.fresh}
-						<label class="choice">
-							<input type="checkbox" bind:checked={skipBackup} />
-							<span>{t('admin.update.apply.skipBackup')} <span class="hint">{t('admin.update.apply.skipBackupWarning')}</span></span>
-						</label>
-					{/if}
-					<ReauthFields bind:this={fields} bind:password bind:code bind:passkey {needsCode} />
-					<p class="row">
-						<Button type="submit" variant="primary" disabled={!canSubmit(status, { confirm, skipBackup, password, code, needsCode, busy })}
-							>{busy ? t('admin.update.apply.submitting') : t('admin.update.apply.submit')}</Button
-						>
-						<Button disabled={busy} onclick={() => (open = false)}>{t('admin.update.apply.cancel')}</Button>
-					</p>
-					{#if formError}<p role="alert">{formError}</p>{/if}
-				</form>
-			{/if}
+			<Button variant="primary" wide onclick={openApply}>{t('admin.update.apply.start', { version: status.target.version })}</Button>
 		{/if}
 
 		{#if failed && last}
@@ -287,6 +257,16 @@
 	{/if}
 </section>
 
+<AdminConfirmSheet confirm={sheet} canConfirm={status !== null && canSubmit(status, { confirm, skipBackup, busy })}>
+	<p class="hint">{t('admin.update.apply.restartNote')}</p>
+	<p class="hint">{t('admin.update.apply.oneWay')}</p>
+	<p class="hint">{t('admin.update.apply.composeNote')}</p>
+	<SwitchRow label={t('admin.update.apply.confirm')} bind:checked={confirm} />
+	{#if status && !status.backup.fresh}
+		<SwitchRow label={t('admin.update.apply.skipBackup')} sub={t('admin.update.apply.skipBackupWarning')} bind:checked={skipBackup} />
+	{/if}
+</AdminConfirmSheet>
+
 <style>
 	.apply {
 		margin-top: var(--space-5);
@@ -317,17 +297,6 @@
 		flex-wrap: wrap;
 		gap: var(--space-2);
 		align-items: center;
-	}
-	.stack {
-		display: grid;
-		gap: var(--space-3);
-		max-width: 32rem;
-	}
-	.choice {
-		display: flex;
-		gap: var(--space-2);
-		align-items: flex-start;
-		min-height: var(--hit);
 	}
 	.hint {
 		color: var(--readable-muted);

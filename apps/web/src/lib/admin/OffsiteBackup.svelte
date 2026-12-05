@@ -1,16 +1,19 @@
 <script lang="ts">
-	// Settings -> Admin -> Backup -> Off-site backups (#233, docs/contracts/offsite-backup/), below the download (which keeps the
-	// one primary action of the section, #106). The secret, the passphrase
-	// and the own password are typed in, sent once and cleared; no answer carries them.
-	import { onDestroy, onMount, tick } from 'svelte';
-	import ReauthFields from './ReauthFields.svelte';
-	import { reauthBody, reauthError, reauthFocus, reauthNeedsCode, reauthReady } from './reauth';
+	// Server admin → Backups → Off-site, on a schedule (#233, docs/contracts/offsite-backup/; AdminBackup board, #367),
+	// below the download (which keeps the one primary of the section). The secret and the passphrase are typed in,
+	// sent once and cleared; no answer carries them. Saving the settings and making a new key go through the confirm
+	// sheet with the administrator's re-authentication (admin-reauth.json), without the linked-account way while the
+	// form holds a secret.
+	import { onDestroy, onMount } from 'svelte';
 	import { ApiError } from '#lib/api/client.ts';
 	import { getOffsite, newOffsiteKey, putOffsite, runOffsite, testOffsiteRestore, type OffsiteAnswer } from '#lib/api/adminOffsite.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDateTime } from '#lib/i18n/format.ts';
 	import Msg from '#lib/ui/Msg.svelte';
-	import { Button, Field, Section, Select } from '#lib/ui/index.ts';
+	import { Button, Field, InlineChoice, Row, SectionHeading, Select, Stepper, SwitchRow } from '#lib/ui/index.ts';
+	import AdminConfirmSheet from './AdminConfirmSheet.svelte';
+	import { ActionFailed, AdminConfirm } from './adminConfirm.svelte.ts';
+	import { adminSectionHref } from './sections';
 	import { useApp } from '#lib/context/context.ts';
 	import { pollDelay } from './storageView';
 	import {
@@ -38,16 +41,7 @@
 	let pass = $state('');
 	let passAgain = $state('');
 	let testPass = $state('');
-	let ownPassword = $state('');
-	let ownCode = $state('');
-	let ownPasskey = $state('');
-	let keyPassword = $state('');
-	let keyCode = $state('');
-	let keyPasskey = $state('');
-	let sawCodeInvalid = $state(false);
-	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa, sawCodeInvalid));
-	let saveFields = $state<ReturnType<typeof ReauthFields> | null>(null);
-	let keyFields = $state<ReturnType<typeof ReauthFields> | null>(null);
+	const confirm = new AdminConfirm({ here: () => adminSectionHref('backup'), mfa: () => app.auth.user?.mfa });
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	let polls = 0;
 	let gone = false;
@@ -82,64 +76,73 @@
 		if (timer) clearTimeout(timer);
 	});
 
-	/** Runs an action; a refused re-authentication focuses its field. */
-	async function act(fn: () => Promise<void>, fallback: string, fields?: () => ReturnType<typeof ReauthFields> | null, clear?: (which: 'password' | 'code') => void): Promise<void> {
+	/** Runs an action that needs no re-authentication. */
+	async function act(fn: () => Promise<void>, fallback: string): Promise<void> {
 		if (busy) return;
 		busy = true;
 		error = notice = '';
-		let refused = '';
 		try {
 			await fn();
 		} catch (err) {
-			const code = err instanceof ApiError ? err.code : undefined;
-			if (fields && code && ['wrong_password', 'code_invalid', 'rate_limited', 'password_required', 'confirmation_invalid'].includes(code)) {
-				refused = code;
-				error = reauthError(refused);
-			} else {
-				error = offsiteError(code, err instanceof ApiError ? err.body : undefined, fallback);
-			}
+			error = offsiteError(err instanceof ApiError ? err.code : undefined, err instanceof ApiError ? err.body : undefined, fallback);
 		} finally {
 			busy = false;
-			ownPasskey = keyPasskey = ''; // a confirmation is spent by the attempt
 		}
-		if (refused && fields) {
-			if (refused === 'code_invalid') sawCodeInvalid = true;
-			const f = reauthFocus(refused);
-			if (f.clear) clear?.(f.clear);
-			await tick();
-			fields()?.focusField(f.focus);
-		}
+	}
+
+	/** A refusal that is not about the proof, in the offsite sentences (the sheet says the proof's own). */
+	function offsiteFailure(err: unknown, fallback: string): never {
+		const code = err instanceof ApiError ? err.code : undefined;
+		if (code && ['wrong_password', 'code_invalid', 'rate_limited', 'password_required', 'confirmation_invalid', 'busy'].includes(code)) throw err;
+		throw new ActionFailed(offsiteError(code, err instanceof ApiError ? err.body : undefined, fallback));
 	}
 
 	const setKey = (event: SubmitEvent) => {
 		event.preventDefault();
-		if (passphraseProblem(pass, passAgain) || !reauthReady(keyPassword, needsCode, keyCode, keyPasskey)) return;
-		void act(
-			async () => {
-				answer = await newOffsiteKey({ passphrase: pass, ...reauthBody(keyPassword, needsCode, keyCode, keyPasskey) });
-				pass = passAgain = keyPassword = keyCode = keyPasskey = '';
+		if (passphraseProblem(pass, passAgain)) return;
+		error = notice = '';
+		confirm.ask({
+			id: 'offsite-key',
+			title: t('admin.offsite.keyTitle'),
+			text: t('admin.offsite.passphrase.warning'),
+			confirmLabel: t('admin.offsite.passphrase.save'),
+			reauth: true,
+			staysOnPage: true,
+			failed: t('admin.offsite.actionError'),
+			run: async (proof) => {
+				try {
+					answer = await newOffsiteKey({ passphrase: pass, ...(proof ?? { currentPassword: '' }) });
+				} catch (err) {
+					offsiteFailure(err, t('admin.offsite.actionError'));
+				}
+				pass = passAgain = '';
 				notice = t('admin.offsite.passphrase.saved');
-			},
-			t('admin.offsite.actionError'),
-			() => keyFields,
-			(w) => (w === 'code' ? (keyCode = '') : (keyPassword = ''))
-		);
+			}
+		});
 	};
 
 	const save = (event: SubmitEvent) => {
 		event.preventDefault();
-		if (!draft || !reauthReady(ownPassword, needsCode, ownCode, ownPasskey)) return;
-		void act(
-			async () => {
-				answer = await putOffsite({ ...payloadFrom(draft!), ...reauthBody(ownPassword, needsCode, ownCode, ownPasskey) });
-				draft = draftFrom(answer.settings);
-				ownPassword = ownCode = ownPasskey = '';
+		if (!draft) return;
+		error = notice = '';
+		confirm.ask({
+			id: 'offsite-save',
+			title: t('admin.offsite.saveTitle'),
+			text: t('admin.offsite.intro'),
+			confirmLabel: t('admin.offsite.save'),
+			reauth: true,
+			staysOnPage: true,
+			failed: t('admin.offsite.saveError'),
+			run: async (proof) => {
+				try {
+					answer = await putOffsite({ ...payloadFrom(draft!), ...(proof ?? { currentPassword: '' }) });
+				} catch (err) {
+					offsiteFailure(err, t('admin.offsite.saveError'));
+				}
+				draft = draftFrom(answer!.settings);
 				notice = t('admin.offsite.saved');
-			},
-			t('admin.offsite.saveError'),
-			() => saveFields,
-			(w) => (w === 'code' ? (ownCode = '') : (ownPassword = ''))
-		);
+			}
+		});
 	};
 
 	const runNow = () =>
@@ -161,16 +164,17 @@
 	};
 </script>
 
-<Section title={t('admin.offsite.title')}>
+<section aria-labelledby="offsite-head">
+	<SectionHeading text={t('admin.offsite.title')} id="offsite-head" />
 	<p class="hint">{t('admin.offsite.intro')}</p>
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	<p class="ok" role="status">{notice}</p>
 	{#if answer && draft}
-		<h3>{t('admin.offsite.status.title')}</h3>
+		<SectionHeading text={t('admin.offsite.status.title')} level={3} />
 		<ul class="lines" data-testid="offsite-status">
 			{#each statusLines(answer) as line (line)}<li>{line}</li>{/each}
 		</ul>
-		<Button disabled={busy || !!answer.status.running} onclick={runNow}>{t('admin.offsite.run')}</Button>
+		<div><Button disabled={busy || !!answer.status.running} onclick={runNow}>{t('admin.offsite.run')}</Button></div>
 		{#if answer.runs.length > 0}
 			<details>
 				<summary>{t('admin.offsite.runs.title')}</summary>
@@ -180,7 +184,7 @@
 			</details>
 		{/if}
 
-		<h3>{t('admin.offsite.passphrase.title')}</h3>
+		<SectionHeading text={t('admin.offsite.passphrase.title')} level={3} />
 		{#if answer.settings.key}
 			<p>{t('admin.offsite.passphrase.set', { id: answer.settings.key.id, date: formatDateTime(answer.settings.key.createdAt) })}</p>
 			<p class="hint">{t('admin.offsite.passphrase.change')}</p>
@@ -197,24 +201,18 @@
 				error={passphraseText(passProblem)}
 				bind:value={passAgain}
 			/>
-			<ReauthFields bind:this={keyFields} bind:password={keyPassword} bind:code={keyCode} bind:passkey={keyPasskey} {needsCode} passwordLabel={t('admin.offsite.ownPasswordKey')} />
 			<div class="actions">
-				<Button type="submit" disabled={busy || pass === '' || passphraseProblem(pass, passAgain) !== '' || !reauthReady(keyPassword, needsCode, keyCode, keyPasskey)}
-					>{t('admin.offsite.passphrase.save')}</Button
-				>
+				<Button type="submit" disabled={busy || pass === '' || passphraseProblem(pass, passAgain) !== ''}>{t('admin.offsite.passphrase.save')}</Button>
 			</div>
 		</form>
 
 		<form class="stack" onsubmit={save}>
-			<fieldset>
-				<legend>{t('admin.offsite.target.title')}</legend>
-				{#each ['s3', 'webdav', 'local'] as const as target (target)}
-					<label class="choice">
-						<input type="radio" name="offsite-target" value={target} checked={draft.target === target} onchange={() => (draft!.target = target)} />
-						{TARGET_LABELS[target]}
-					</label>
-				{/each}
-			</fieldset>
+			<InlineChoice
+				label={t('admin.offsite.target.title')}
+				value={draft.target}
+				onchange={(v) => (draft!.target = v as 's3' | 'webdav' | 'local')}
+				options={(['s3', 'webdav', 'local'] as const).map((target) => ({ value: target, label: TARGET_LABELS[target] }))}
+			/>
 			{#if draft.target === 'local'}
 				<p class="hint">{answer.environment.localDir ? t('admin.offsite.local.on') : t('admin.offsite.local.off')}</p>
 			{:else}
@@ -224,10 +222,7 @@
 					<Field label={t('admin.offsite.s3.region')} name="region" spellcheck="false" autocapitalize="off" bind:value={draft.s3.region} required />
 					<Field label={t('admin.offsite.s3.bucket')} name="bucket" spellcheck="false" autocapitalize="off" bind:value={draft.s3.bucket} required />
 					<Field label={t('admin.offsite.s3.prefix')} name="prefix" spellcheck="false" autocapitalize="off" bind:value={draft.s3.prefix} />
-					<label class="choice">
-						<input type="checkbox" checked={draft.s3.pathStyle} onchange={(e) => (draft!.s3.pathStyle = e.currentTarget.checked)} />
-						{t('admin.offsite.s3.pathStyle')}
-					</label>
+					<SwitchRow label={t('admin.offsite.s3.pathStyle')} checked={draft.s3.pathStyle} onchange={(on) => (draft!.s3.pathStyle = on)} />
 					<Field label={t('admin.offsite.s3.accessKey')} name="accessKeyId" autocomplete="off" spellcheck="false" autocapitalize="off" bind:value={draft.s3.accessKeyId} required />
 				{:else}
 					<Field label={t('admin.offsite.webdav.url')} name="url" type="url" placeholder="https://cloud.example.org/remote.php/dav/files/you/qinqin/" bind:value={draft.webdav.url} required />
@@ -235,8 +230,8 @@
 				{/if}
 				{#if answer.settings.secret === 'undecryptable'}<p class="warn" role="note">{t('admin.offsite.secret.undecryptable')}</p>{/if}
 				{#if draft.secretChoice === 'keep' && !secretAgain}
-					<p>{t('admin.offsite.secret.set')}</p>
-					<Button onclick={() => (draft!.secretChoice = 'replace')}>{t('admin.offsite.secret.replace')}</Button>
+					<Row label={t('admin.offsite.secret.set')} />
+					<div><Button variant="plain" onclick={() => (draft!.secretChoice = 'replace')}>{t('admin.offsite.secret.replace')}</Button></div>
 				{:else}
 					{#if secretAgain && draft.secretChoice === 'keep'}<p class="hint">{t('admin.offsite.secret.again')}</p>{/if}
 					<Field
@@ -248,18 +243,14 @@
 						oninput={() => (draft!.secretChoice = 'replace')}
 					/>
 					{#if answer.settings.secret === 'set' && !secretAgain}
-						<Button onclick={() => ((draft!.secretChoice = 'keep'), (draft!.secret = ''))}>{t('admin.offsite.secret.keep')}</Button>
+						<div><Button variant="plain" onclick={() => ((draft!.secretChoice = 'keep'), (draft!.secret = ''))}>{t('admin.offsite.secret.keep')}</Button></div>
 					{/if}
 				{/if}
 			{/if}
 
-			<fieldset>
-				<legend>{t('admin.offsite.schedule.title')}</legend>
-				<label class="choice">
-					<input type="checkbox" checked={draft.enabled} onchange={(e) => (draft!.enabled = e.currentTarget.checked)} />
-					{t('admin.offsite.enabled')}
-				</label>
-				<Select
+			<div class="group" role="group" aria-label={t('admin.offsite.schedule.title')}>
+				<SwitchRow label={t('admin.offsite.enabled')} checked={draft.enabled} onchange={(on) => (draft!.enabled = on)} />
+				<InlineChoice
 					label={t('admin.offsite.frequency')}
 					bind:value={draft.frequency}
 					options={[
@@ -277,24 +268,22 @@
 				{/if}
 				<Field label={t('admin.offsite.time')} type="time" bind:value={draft.time} required />
 				<Select label={t('admin.offsite.timeZone')} bind:value={draft.timeZone} options={zones} />
-				<Field
+				<Stepper
 					label={t('admin.offsite.keep')}
-					type="number"
+					sub={t('admin.offsite.keepHint')}
+					bind:value={draft.keep}
 					min={1}
 					max={KEEP_MAX}
-					hint={t('admin.offsite.keepHint')}
-					value={String(draft.keep)}
-					oninput={(e) => (draft!.keep = Number(e.currentTarget.value))}
-					required
+					lessLabel={t('admin.offsite.keepFewer')}
+					moreLabel={t('admin.offsite.keepMore')}
 				/>
-			</fieldset>
-			<ReauthFields bind:this={saveFields} bind:password={ownPassword} bind:code={ownCode} bind:passkey={ownPasskey} {needsCode} passwordLabel={t('admin.offsite.ownPassword')} />
+			</div>
 			<div class="actions">
-				<Button type="submit" disabled={busy || !reauthReady(ownPassword, needsCode, ownCode, ownPasskey)}>{t('admin.offsite.save')}</Button>
+				<Button type="submit" disabled={busy}>{t('admin.offsite.save')}</Button>
 			</div>
 		</form>
 
-		<h3>{t('admin.offsite.test.title')}</h3>
+		<SectionHeading text={t('admin.offsite.test.title')} level={3} />
 		<p class="hint">{t('admin.offsite.test.intro')}</p>
 		<form class="stack" onsubmit={restoreTest}>
 			<Field label={t('admin.offsite.test.passphrase')} type="password" autocomplete="off" bind:value={testPass} />
@@ -306,52 +295,44 @@
 			<Msg key="admin.offsite.restoreHelp">{#snippet code(text: string)}<code>{text}</code>{/snippet}</Msg>
 		</p>
 	{/if}
-</Section>
+</section>
+
+<AdminConfirmSheet {confirm} />
 
 <style>
+	section {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-2);
+	}
+
 	.stack {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-3);
-		max-width: 28rem;
-		margin-top: var(--space-3);
+		max-width: 32rem;
+		margin-top: var(--space-2);
 	}
 
-	fieldset {
+	.group {
 		display: grid;
 		gap: var(--space-2);
-		min-width: 0;
-		margin: 0;
-		padding: 0;
-		border: 0;
-	}
-
-	legend {
-		margin-bottom: var(--space-2);
-		font-weight: var(--weight-strong);
-	}
-
-	.choice {
-		display: flex;
-		gap: var(--space-2);
-		align-items: baseline;
-		min-height: var(--hit);
-	}
-
-	h3 {
-		margin: var(--space-5) 0 var(--space-2);
-		font-size: var(--font-size-l);
-		font-weight: var(--weight-strong);
 	}
 
 	.lines {
-		margin: 0 0 var(--space-3);
+		margin: 0;
 		padding-left: var(--space-4);
 		overflow-wrap: anywhere;
+		font-size: var(--font-size-s);
+	}
+
+	p {
+		margin: 0;
 	}
 
 	.hint {
 		color: var(--readable-muted);
-		font-size: var(--font-size-label);
+		font-size: var(--font-size-s);
 	}
 
 	.actions {
@@ -361,8 +342,7 @@
 	}
 
 	.error {
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
+		color: var(--readable-bad);
 	}
 
 	.warn {

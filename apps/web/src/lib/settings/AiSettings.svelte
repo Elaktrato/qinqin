@@ -13,7 +13,6 @@
 	} from '#lib/api/ai.ts';
 	import { aiErrorView } from '#lib/features/journal/aiErrors.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import AiCustomEndpoints from './AiCustomEndpoints.svelte';
 	import AiProviderForm from './AiProviderForm.svelte';
 	import { aiSettingsView, modelSuggestions } from './aiSettingsView';
 	import { Button, Chip, Field, Section } from '#lib/ui/index.ts';
@@ -106,12 +105,6 @@
 		if (ok) editingModel = null;
 	}
 
-	/** Reloads after the endpoint list changed; the caller handles a failure. */
-	async function reloadRegistry(): Promise<void> {
-		[status, registry] = await Promise.all([getAiStatus(), getAiProviders()]);
-	}
-
-	const customEndpoints = $derived(registry ? registry.providers.filter((p) => p.custom) : []);
 </script>
 
 <Section title={t('settings.ai.title')}>
@@ -233,11 +226,7 @@
 		{/if}
 
 		{#if view.canManageCustom}
-			<AiCustomEndpoints
-				endpoints={customEndpoints}
-				privateAllowed={registry.privateAllowed}
-				onchanged={reloadRegistry}
-			/>
+			<p><a href="/settings?tab=admin&amp;section=ai">{t('settings.ai.custom.title')}</a></p>
 		{/if}
 
 		<p class="note">{t('settings.ai.note')}</p>

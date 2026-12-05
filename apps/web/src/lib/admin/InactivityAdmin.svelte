@@ -1,12 +1,12 @@
 <script lang="ts">
-	// Settings → Admin → Inactive accounts (#341, docs/contracts/inactivity/): off by default. The administrator
-	// sets the steps, sees a dry run of exactly these rules, and only then switches the policy on with the strong
-	// re-authentication (password plus second step, or a passkey). Accounts can be exempted one by one.
-	import { onMount, tick } from 'svelte';
+	// Server admin → Inactive accounts (#341, docs/contracts/inactivity/; AdminInactivity board, #367): off by default.
+	// The administrator sets the steps, sees a dry run of exactly these rules, and only then switches the policy on,
+	// confirmed in the confirm sheet with the administrator's re-authentication (admin-reauth.json; the dry run stays
+	// on the page, so the linked-account way is not offered). Accounts can be exempted one by one.
+	import { onMount } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDate } from '#lib/i18n/format.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
-	import { apiErrorBody } from '#lib/api/client.ts';
 	import { adminGroups } from '#lib/api/groups.ts';
 	import {
 		getInactivity,
@@ -18,12 +18,11 @@
 		type InactivityProof,
 		type InactivityView
 	} from '#lib/api/inactivity.ts';
-	import PasskeyConfirm from '#lib/account/PasskeyConfirm.svelte';
-	import { Button, Field, Section } from '#lib/ui/index.ts';
+	import { Button, Field, Row, SectionHeading, SwitchRow } from '#lib/ui/index.ts';
 	import { useApp } from '#lib/context/context.ts';
-	import ReauthFields from './ReauthFields.svelte';
-	import { bulkNeedsCode } from './bulkView';
-	import { reauthError, reauthFocus, reauthReady } from './reauth';
+	import AdminConfirmSheet from './AdminConfirmSheet.svelte';
+	import { ActionFailed, AdminConfirm } from './adminConfirm.svelte.ts';
+	import { adminSectionHref } from './sections';
 	import {
 		accountFacts,
 		canSave,
@@ -41,28 +40,22 @@
 
 	const app = useApp();
 	const uid = $props.id();
+	const confirm = new AdminConfirm({ here: () => adminSectionHref('inactivity'), mfa: () => app.auth.user?.mfa });
 
 	let view = $state<InactivityView | null>(null);
 	let groups = $state<{ id: number; name: string }[]>([]);
 	let form = $state<InactivityForm | null>(null);
 	let preview = $state<InactivityPreview | null>(null);
 	let previewed = $state<string | null>(null);
-	let password = $state('');
-	let code = $state('');
-	let sawCodeInvalid = $state(false);
 	let busy = $state(false);
 	let error = $state('');
 	let notice = $state('');
-	let fields = $state<ReturnType<typeof ReauthFields> | null>(null);
 
 	const draft = $derived(form ? draftOf(form) : null);
 	const rule = $derived(draft ? policyRule(draft) : null);
 	const needsReauth = $derived(draft ? saveNeedsReauth(draft) : false);
-	const needsCode = $derived(bulkNeedsCode(app.auth.user?.mfa, sawCodeInvalid));
 	const stale = $derived(draft !== null && preview !== null && previewed !== draftKey(draft));
-	const ready = $derived(
-		!busy && draft !== null && canSave(draft, previewed) && (!needsReauth || reauthReady(password, needsCode, code))
-	);
+	const ready = $derived(!busy && draft !== null && canSave(draft, previewed));
 
 	async function load(): Promise<void> {
 		try {
@@ -105,36 +98,47 @@
 		}
 	}
 
-	async function save(proof: InactivityProof): Promise<void> {
-		if (!draft || !canSave(draft, previewed)) return;
-		busy = true;
-		error = notice = '';
-		try {
-			view = await saveInactivity(draft, needsReauth ? proof : {});
-			form = formOf(view.policy, view.suggested);
-			password = code = '';
-			notice = view.policy.enabled ? t('admin.inactivity.saved.on') : t('admin.inactivity.saved.off');
-		} catch (err) {
-			const kind = apiErrorBody(err)?.error;
-			const r = inactivityRule(err);
-			error = r ? ruleText(r) : reauthError(kind, errorText(err, t('admin.inactivity.error.save')));
-			if (kind === 'code_invalid') sawCodeInvalid = true;
-			const f = reauthFocus(kind);
-			if (f.clear === 'code') code = '';
-			if (f.clear === 'password') password = '';
-			busy = false;
-			await tick();
-			if (needsReauth) fields?.focusField(f.focus);
-			return;
-		}
-		busy = false;
+	async function store(proof: InactivityProof): Promise<void> {
+		if (!draft) return;
+		view = await saveInactivity(draft, proof);
+		form = formOf(view.policy, view.suggested);
+		notice = view.policy.enabled ? t('admin.inactivity.saved.on') : t('admin.inactivity.saved.off');
 	}
 
-	function submit(event: SubmitEvent): void {
+	async function submit(event: SubmitEvent): Promise<void> {
 		event.preventDefault();
-		if (!ready) return;
-		const c = code.trim();
-		void save(needsCode && c ? { currentPassword: password, code: c } : { currentPassword: password });
+		if (!ready || !draft) return;
+		error = notice = '';
+		if (needsReauth) {
+			confirm.ask({
+				id: 'inactivity',
+				title: t('admin.inactivity.confirmTitle'),
+				text: t('admin.inactivity.confirmText'),
+				confirmLabel: t('admin.inactivity.save'),
+				reauth: true,
+				staysOnPage: true,
+				failed: t('admin.inactivity.error.save'),
+				run: async (proof) => {
+					try {
+						await store(proof ?? { currentPassword: '' });
+					} catch (err) {
+						const r = inactivityRule(err);
+						if (r) throw new ActionFailed(ruleText(r));
+						throw err;
+					}
+				}
+			});
+			return;
+		}
+		busy = true;
+		try {
+			await store({});
+		} catch (err) {
+			const r = inactivityRule(err);
+			error = r ? ruleText(r) : errorText(err, t('admin.inactivity.error.save'));
+		} finally {
+			busy = false;
+		}
 	}
 
 	async function exempt(userId: number, on: boolean): Promise<void> {
@@ -155,33 +159,30 @@
 	}
 </script>
 
-<Section title={t('admin.inactivity.title')}>
+<div class="page">
 	<p class="hint">{t('admin.inactivity.intro')}</p>
 	{#if view && !view.mail}<p class="hint" data-testid="inactivity-no-mail">{t('admin.inactivity.noMail')}</p>{/if}
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	{#if notice}<p class="notice" role="status">{notice}</p>{/if}
 
 	{#if view && form}
-		<p class="state" data-testid="inactivity-state">
-			{view.policy.enabled && view.policy.enabledAt
-				? t('admin.inactivity.state.onSince', { date: formatDate(view.policy.enabledAt, { dateStyle: 'medium' }) })
-				: t('admin.inactivity.state.off')}
-		</p>
+		<div data-testid="inactivity-state">
+			<Row
+				label={t('admin.inactivity.title')}
+				value={view.policy.enabled && view.policy.enabledAt
+					? t('admin.inactivity.state.onSince', { date: formatDate(view.policy.enabledAt, { dateStyle: 'medium' }) })
+					: t('admin.inactivity.state.off')}
+			/>
+		</div>
 		<form id="{uid}-form" class="policy" onsubmit={submit}>
 			<fieldset disabled={busy}>
-				<legend>{t('admin.inactivity.steps')}</legend>
+				<legend><SectionHeading text={t('admin.inactivity.steps')} level={3} /></legend>
 				<Field label={t('admin.inactivity.warnMonths')} hint={t('admin.inactivity.warnHint')} type="number" inputmode="numeric" min="1" max="120" bind:value={form.warnMonths} />
-				<label class="choice">
-					<input type="checkbox" bind:checked={form.disableOn} />
-					<span>{t('admin.inactivity.disableStep')}</span>
-				</label>
+				<SwitchRow label={t('admin.inactivity.disableStep')} bind:checked={form.disableOn} />
 				{#if form.disableOn}
 					<Field label={t('admin.inactivity.disableMonths')} type="number" inputmode="numeric" min="1" max="120" bind:value={form.disableMonths} />
 				{/if}
-				<label class="choice">
-					<input type="checkbox" bind:checked={form.deleteOn} />
-					<span>{t('admin.inactivity.deleteStep')}</span>
-				</label>
+				<SwitchRow label={t('admin.inactivity.deleteStep')} bind:checked={form.deleteOn} />
 				{#if form.deleteOn}
 					<Field label={t('admin.inactivity.deleteMonths')} hint={t('admin.inactivity.deleteHint')} type="number" inputmode="numeric" min="1" max="120" bind:value={form.deleteMonths} />
 				{/if}
@@ -190,17 +191,11 @@
 			</fieldset>
 
 			<fieldset disabled={busy}>
-				<legend>{t('admin.inactivity.exemptions')}</legend>
+				<legend><SectionHeading text={t('admin.inactivity.exemptions')} level={3} /></legend>
 				<p class="hint">{t('admin.inactivity.alwaysExempt')}</p>
-				<label class="choice">
-					<input type="checkbox" bind:checked={form.exemptTokenHolders} />
-					<span>{t('admin.inactivity.exemptTokenHolders')}</span>
-				</label>
+				<SwitchRow label={t('admin.inactivity.exemptTokenHolders')} bind:checked={form.exemptTokenHolders} />
 				{#each groups as g (g.id)}
-					<label class="choice">
-						<input type="checkbox" checked={form.exemptGroups.includes(g.id)} onchange={(e) => toggleGroup(g.id, e.currentTarget.checked)} />
-						<span>{t('admin.inactivity.exemptGroup', { name: g.name })}</span>
-					</label>
+					<SwitchRow label={t('admin.inactivity.exemptGroup', { name: g.name })} checked={form.exemptGroups.includes(g.id)} onchange={(on) => toggleGroup(g.id, on)} />
 				{/each}
 			</fieldset>
 
@@ -212,7 +207,7 @@
 
 			{#if preview}
 				<div class="preview" data-testid="inactivity-preview" aria-live="polite">
-					<h3>{t('admin.inactivity.preview.title')}</h3>
+					<SectionHeading text={t('admin.inactivity.preview.title')} level={3} />
 					{#if stale}<p class="hint">{t('admin.inactivity.preview.stale')}</p>{/if}
 					{#each previewLines(preview) as line (line)}<p>{line}</p>{/each}
 					{#if preview.accounts.length > 0}
@@ -240,25 +235,18 @@
 			{/if}
 
 			<fieldset disabled={busy} class="switch">
-				<legend>{t('admin.inactivity.apply')}</legend>
-				<label class="choice">
-					<input type="checkbox" bind:checked={form.enabled} />
-					<span>{t('admin.inactivity.enabled')}</span>
-				</label>
+				<legend><SectionHeading text={t('admin.inactivity.apply')} level={3} /></legend>
+				<SwitchRow label={t('admin.inactivity.enabled')} bind:checked={form.enabled} />
 				{#if draft && draft.enabled && previewed !== draftKey(draft)}
 					<p class="hint" data-testid="inactivity-preview-first">{t('admin.inactivity.previewFirst')}</p>
 				{/if}
-				{#if needsReauth && draft && previewed === draftKey(draft)}
-					<ReauthFields bind:this={fields} bind:password bind:code {needsCode} offerPasskey={false} />
-					<PasskeyConfirm disabled={busy || !canSave(draft, previewed)} onconfirmed={(c) => save({ passkeyConfirmation: c })} />
-				{/if}
 			</fieldset>
 			<div class="actions">
-				<Button type="submit" variant="primary" tone={draft?.enabled ? 'danger' : undefined} disabled={!ready} {busy}>{t('admin.inactivity.save')}</Button>
+				<Button type="submit" variant="primary" wide disabled={!ready} {busy}>{t('admin.inactivity.save')}</Button>
 			</div>
 		</form>
 
-		<h3>{t('admin.inactivity.marked')}</h3>
+		<SectionHeading text={t('admin.inactivity.marked')} />
 		{#if view.exemptAccounts.length === 0}
 			<p class="hint">{t('admin.inactivity.markedNone')}</p>
 		{:else}
@@ -274,9 +262,17 @@
 			</ul>
 		{/if}
 	{/if}
-</Section>
+</div>
+
+<AdminConfirmSheet {confirm} />
 
 <style>
+	.page {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-3);
+	}
+
 	.policy {
 		display: grid;
 		gap: var(--space-3);
@@ -297,12 +293,6 @@
 		margin-bottom: var(--space-2);
 	}
 
-	.choice {
-		display: flex;
-		gap: var(--space-2);
-		align-items: flex-start;
-		min-height: var(--hit);
-	}
 
 	p {
 		margin: 0;
@@ -332,10 +322,6 @@
 		gap: var(--space-2);
 	}
 
-	h3 {
-		margin: var(--space-3) 0 var(--space-1);
-		font-size: var(--text-md, 1rem);
-	}
 
 	ul {
 		list-style: none;

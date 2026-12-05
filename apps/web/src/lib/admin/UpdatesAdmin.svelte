@@ -4,7 +4,7 @@
 	import { checkUpdateNow, getUpdateStatus, patchUpdateSettings, type UpdateStatus } from '#lib/api/adminUpdate.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDateTime } from '#lib/i18n/format.ts';
-	import { Button, Section } from '#lib/ui/index.ts';
+	import { Button, Section, SectionHeading, SwitchRow } from '#lib/ui/index.ts';
 	import { canCheck, errorNote, safeReleaseUrl, statusLine } from './updateView';
 	import UpdateApply from './UpdateApply.svelte';
 
@@ -61,31 +61,25 @@
 		>
 
 		{#if status.check.latest?.notes}
-			<h3>{t('admin.update.notes')}</h3>
+			<SectionHeading text={t('admin.update.notes')} level={3} />
 			<pre class="notes">{status.check.latest.notes}</pre>
 		{/if}
 		{#if url}<p><a href={url} rel="noopener noreferrer">{t('admin.update.openRelease')}</a></p>{/if}
 
-		<fieldset>
-			<label class="choice">
-				<input
-					type="checkbox"
-					checked={status.settings.enabled}
-					disabled={busy}
-					onchange={(e) => run(() => patchUpdateSettings({ enabled: e.currentTarget.checked }), t('admin.update.saveError'), true)}
-				/>
-				<span>{t('admin.update.enabled')} <span class="hint">{t('admin.update.enabledHint')}</span></span>
-			</label>
-			<label class="choice">
-				<input
-					type="checkbox"
-					checked={status.settings.prereleases}
-					disabled={busy || !status.settings.enabled}
-					onchange={(e) => run(() => patchUpdateSettings({ prereleases: e.currentTarget.checked }), t('admin.update.saveError'), true)}
-				/>
-				<span>{t('admin.update.prereleases')}</span>
-			</label>
-		</fieldset>
+		<SectionHeading text={t('admin.update.checking.title')} level={3} />
+		<SwitchRow
+			label={t('admin.update.enabled')}
+			sub={t('admin.update.enabledHint')}
+			checked={status.settings.enabled}
+			disabled={busy}
+			onchange={(on) => run(() => patchUpdateSettings({ enabled: on }), t('admin.update.saveError'), true)}
+		/>
+		<SwitchRow
+			label={t('admin.update.prereleases')}
+			checked={status.settings.prereleases}
+			disabled={busy || !status.settings.enabled}
+			onchange={(on) => run(() => patchUpdateSettings({ prereleases: on }), t('admin.update.saveError'), true)}
+		/>
 		{#if saved}<p class="hint" role="status">{t('admin.update.saved')}</p>{/if}
 		<p class="hint">{t('admin.update.howTo')}</p>
 		<!-- Re-read after the release check changed: the target and what blocks it follow it. -->

@@ -1,6 +1,12 @@
 <script lang="ts">
+	// Server admin → Sign-in providers (#337; AdminSignIn board, #367): OpenID Connect providers. The providers as rows
+	// (state, issuer, linked accounts) that open their form; "Add a provider"; the callback URL each needs at the
+	// provider. Creating and deleting a provider, and turning on what opens a way in, go through the confirm sheet with
+	// the administrator's re-authentication (admin-reauth.json oidcProvider); delete is red text at the end of the
+	// form. The client secret is never shown, and the linked-account way is not offered while a form holds one.
+	//
+	// API: <SignInAdmin />
 	import { onMount } from 'svelte';
-	import { ApiError } from '#lib/api/client.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		adminCreateProvider,
@@ -11,35 +17,25 @@
 		type AdminProviders
 	} from '#lib/api/oidc.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { Button, Chip, Field, Section } from '#lib/ui/index.ts';
+	import { Button, Field, Icon, Row, SectionHeading, SwitchRow } from '#lib/ui/index.ts';
 	import { useApp } from '#lib/context/context.ts';
-	import ReauthFields from './ReauthFields.svelte';
-	import { reauthBody, reauthError, reauthNeedsCode } from './reauth';
+	import AdminConfirmSheet from './AdminConfirmSheet.svelte';
+	import { AdminConfirm, type AdminAction } from './adminConfirm.svelte.ts';
+	import { adminSectionHref } from './sections';
 	import { availabilityKey, blankDraft, draftOf, providerCreate, providerReauthNeeded, providerUpdate, type ProviderDraft } from './signInAdminView';
+
 	const app = useApp();
+	const confirm = new AdminConfirm({ here: () => adminSectionHref('signin'), mfa: () => app.auth.user?.mfa });
 
-	// Settings, Admin, Sign-in (#337): OpenID Connect providers. Each needs an
-	// app registration at the provider with the callback URL shown here.
-	// Creating and deleting a provider, and turning on what opens a way in,
-	// ask for the administrator's own password (and code).
-
-	type Mode = { kind: 'none' } | { kind: 'add' } | { kind: 'edit'; p: AdminProvider } | { kind: 'delete'; p: AdminProvider };
+	type Mode = { kind: 'none' } | { kind: 'add' } | { kind: 'edit'; p: AdminProvider };
 	let list = $state<AdminProviders | null>(null);
 	let mode = $state<Mode>({ kind: 'none' });
 	let draft = $state<ProviderDraft>(blankDraft());
-	let password = $state('');
-	let code = $state('');
-	let passkey = $state('');
-	let sawCodeInvalid = $state(false);
 	let error = $state('');
 	let notice = $state('');
 	let busy = $state(false);
 
-	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa, sawCodeInvalid));
 	const unavailable = $derived(list ? availabilityKey(list) : null);
-	const askReauth = $derived(
-		mode.kind === 'add' || mode.kind === 'delete' || (mode.kind === 'edit' && providerReauthNeeded(mode.p, providerUpdate(mode.p, draft)))
-	);
 
 	async function load() {
 		try {
@@ -48,221 +44,256 @@
 			error = errorText(err, t('admin.signin.loadFailed'));
 		}
 	}
-	onMount(load);
+
+	onMount(() => {
+		void load().then(() => confirm.resume(deleteAction));
+	});
 
 	function open(next: Mode) {
 		mode = next;
 		draft = next.kind === 'edit' ? draftOf(next.p) : blankDraft();
-		password = code = error = notice = '';
+		error = notice = '';
 	}
 
-	async function act(fn: () => Promise<void>, done: string) {
-		if (busy) return;
+	function done(text: string): void {
+		mode = { kind: 'none' };
+		notice = text;
+		void load();
+	}
+
+	/** Deleting `id` ("delete:<provider>"), also for the way back from a linked-account sign-in. */
+	function deleteAction(id: string): AdminAction | null {
+		const p = list?.providers.find((x) => `delete:${x.id}` === id);
+		if (!p) return null;
+		return {
+			id,
+			title: t('admin.signin.deleteTitle', { provider: p.name }),
+			text: t('admin.signin.deleteConfirm', { provider: p.name }),
+			confirmLabel: t('common.action.delete'),
+			reauth: true,
+			failed: t('admin.signin.saveFailed'),
+			run: async (proof) => {
+				await adminDeleteProvider(p.id, proof ?? { currentPassword: '' });
+				done(t('admin.signin.deleted'));
+			}
+		};
+	}
+
+	async function save(event: SubmitEvent): Promise<void> {
+		event.preventDefault();
+		const m = mode;
+		if (busy || m.kind === 'none') return;
+		const run =
+			m.kind === 'add'
+				? async (proof: object) => void (await adminCreateProvider({ ...providerCreate(draft), ...proof }))
+				: async (proof: object) => void (await adminUpdateProvider(m.p.id, { ...providerUpdate(m.p, draft), ...proof }));
+		const saved = m.kind === 'add' ? t('admin.signin.added') : t('admin.signin.saved');
+		const needsReauth = m.kind === 'add' || providerReauthNeeded(m.p, providerUpdate(m.p, draft));
+		if (needsReauth) {
+			confirm.ask({
+				id: m.kind === 'add' ? 'add' : `edit:${m.p.id}`,
+				title: m.kind === 'add' ? t('admin.signin.addTitle') : t('admin.signin.saveTitle', { provider: m.p.name }),
+				text: t('admin.signin.reauthText'),
+				confirmLabel: t('common.action.save'),
+				reauth: true,
+				staysOnPage: true,
+				failed: t('admin.signin.saveFailed'),
+				run: async (proof) => {
+					await run(proof ?? {});
+					done(saved);
+				}
+			});
+			return;
+		}
 		busy = true;
 		error = '';
 		try {
-			await fn();
-			mode = { kind: 'none' };
-			notice = done;
-			await load();
+			await run({});
+			done(saved);
 		} catch (err) {
-			const c = err instanceof ApiError ? err.code : undefined;
-			if (c === 'code_invalid') sawCodeInvalid = true;
-			error = c && ['wrong_password', 'password_required', 'code_invalid', 'rate_limited', 'confirmation_invalid'].includes(c) ? reauthError(c) : errorText(err, t('admin.signin.saveFailed'));
+			error = errorText(err, t('admin.signin.saveFailed'));
 		} finally {
 			busy = false;
-			passkey = ''; // a confirmation is spent by the attempt
 		}
 	}
 
-	function submit(event: SubmitEvent) {
-		event.preventDefault();
-		const reauth = askReauth ? reauthBody(password, needsCode, code, passkey) : {};
-		const m = mode;
-		if (m.kind === 'add') void act(async () => void (await adminCreateProvider({ ...providerCreate(draft), ...reauth })), t('admin.signin.added'));
-		else if (m.kind === 'edit') void act(async () => void (await adminUpdateProvider(m.p.id, { ...providerUpdate(m.p, draft), ...reauth })), t('admin.signin.saved'));
-		else if (m.kind === 'delete') void act(() => adminDeleteProvider(m.p.id, reauthBody(password, needsCode, code, passkey)), t('admin.signin.deleted'));
+	function stateLine(p: AdminProvider): string {
+		return [
+			p.issuer,
+			p.allowSignup ? t('admin.signin.signupOn') : '',
+			p.trustMfa ? t('admin.signin.trustOn') : '',
+			p.secret === 'undecryptable' ? t('admin.signin.secretUnreadable') : '',
+			p.links > 0 ? t('admin.signin.links', { count: p.links }) : '',
+			p.onlyMethod > 0 ? t('admin.signin.onlyMethod', { count: p.onlyMethod }) : ''
+		]
+			.filter(Boolean)
+			.join(' · ');
 	}
 </script>
 
-<Section title={t('admin.signin.title')}>
-	<p>{t('admin.signin.intro')}</p>
-	{#if unavailable}
-		<p class="warn" role="status">{t(unavailable)}</p>
-	{/if}
-	{#if list?.callbackUrl}
-		<p>{t('admin.signin.callback')}</p>
-		<p><code class="url">{list.callbackUrl}</code></p>
-	{/if}
-	{#if list && !list.secretsAvailable}
-		<p class="hint">{t('admin.signin.noSecret')}</p>
-	{/if}
-	<details class="help">
-		<summary>{t('admin.signin.help.title')}</summary>
-		<ul>
-			<li>{t('admin.signin.help.keycloak')}</li>
-			<li>{t('admin.signin.help.authentik')}</li>
-			<li>{t('admin.signin.help.authelia')}</li>
-			<li>{t('admin.signin.help.google')}</li>
-			<li>{t('admin.signin.help.microsoft')}</li>
-			<li>{t('admin.signin.help.private')}</li>
-		</ul>
-	</details>
+<p class="hint">{t('admin.signin.intro')}</p>
+{#if unavailable}<p class="warn" role="status">{t(unavailable)}</p>{/if}
+{#if list && !list.secretsAvailable}<p class="hint">{t('admin.signin.noSecret')}</p>{/if}
+<p class="ok" role="status">{notice}</p>
+{#if error && mode.kind === 'none'}<p class="error" role="alert">{error}</p>{/if}
 
-	{#if list}
+{#if list}
+	<section aria-labelledby="signin-providers">
+		<SectionHeading text={t('admin.signin.providers')} id="signin-providers" />
 		{#if list.providers.length === 0}
 			<p class="hint">{t('admin.signin.none')}</p>
 		{:else}
-			<ul class="providers">
+			<ul class="rows">
 				{#each list.providers as p (p.id)}
 					<li>
-						<div class="what">
-							<strong>{p.name}</strong>
-							<span class="hint">{p.issuer}</span>
-							<span class="chips">
-								<Chip>{p.enabled ? t('admin.signin.enabled') : t('admin.signin.disabled')}</Chip>
-								{#if p.allowSignup}<Chip>{t('admin.signin.signupOn')}</Chip>{/if}
-								{#if p.trustMfa}<Chip>{t('admin.signin.trustOn')}</Chip>{/if}
-								{#if p.secret === 'undecryptable'}<Chip>{t('admin.signin.secretUnreadable')}</Chip>{/if}
-							</span>
-							{#if p.links > 0}<span class="hint">{t('admin.signin.links', { count: p.links })}</span>{/if}
-							{#if p.onlyMethod > 0}
-								<span class="hint">{t('admin.signin.onlyMethod', { count: p.onlyMethod })}</span>
-							{/if}
-						</div>
-						{#if mode.kind === 'none'}
-							<div class="actions">
-								<Button variant="plain" onclick={() => open({ kind: 'edit', p })} aria-label={t('admin.signin.editOf', { provider: p.name })}
-									>{t('admin.signin.edit')}</Button
-								>
-								<Button
-									variant="plain"
-									tone="danger"
-									disabled={p.links > 0}
-									onclick={() => open({ kind: 'delete', p })}
-									aria-label={t('admin.signin.deleteOf', { provider: p.name })}>{t('common.action.delete')}</Button
-								>
-							</div>
-						{/if}
+						<Row
+							label={p.name}
+							sub={stateLine(p)}
+							value={p.enabled ? t('admin.signin.enabled') : t('admin.signin.disabled')}
+							tone={p.enabled ? 'good' : 'muted'}
+							onclick={() => open(mode.kind === 'edit' && mode.p.id === p.id ? { kind: 'none' } : { kind: 'edit', p })}
+						/>
 					</li>
 				{/each}
 			</ul>
 		{/if}
-		{#if notice}<p class="hint" role="status">{notice}</p>{/if}
-		{#if error && mode.kind === 'none'}<p class="error" role="alert">{error}</p>{/if}
-
 		{#if mode.kind === 'none'}
-			<Button onclick={() => open({ kind: 'add' })}>{t('admin.signin.add')}</Button>
-		{:else}
-			<form class="stack" onsubmit={submit}>
-				{#if mode.kind === 'delete'}
-					<p>{t('admin.signin.deleteConfirm', { provider: mode.p.name })}</p>
-				{:else}
-					<Field label={t('admin.signin.field.name')} hint={t('admin.signin.field.nameHint')} maxlength={64} bind:value={draft.name} required />
-					{#if mode.kind === 'add'}
-						<Field
-							label={t('admin.signin.field.slug')}
-							hint={t('admin.signin.field.slugHint')}
-							maxlength={32}
-							autocapitalize="off"
-							spellcheck="false"
-							bind:value={draft.slug}
-							required
-						/>
-						<Field
-							label={t('admin.signin.field.issuer')}
-							hint={t('admin.signin.field.issuerHint')}
-							type="url"
-							spellcheck="false"
-							bind:value={draft.issuer}
-							required
-						/>
-					{:else}
-						<p class="hint">{t('admin.signin.field.issuerFixed', { issuer: mode.p.issuer })}</p>
-					{/if}
-					<Field label={t('admin.signin.field.clientId')} spellcheck="false" autocapitalize="off" bind:value={draft.clientId} required />
-					<Field
-						label={t('admin.signin.field.clientSecret')}
-						hint={mode.kind === 'edit' && mode.p.secret !== 'none' ? t('admin.signin.field.secretKeep') : t('admin.signin.field.secretHint')}
-						type="password"
-						autocomplete="off"
-						bind:value={draft.clientSecret}
-					/>
-					{#if mode.kind === 'edit' && mode.p.secret !== 'none'}
-						<label class="check">
-							<input type="checkbox" bind:checked={draft.removeSecret} />
-							<span>{t('admin.signin.field.removeSecret')}</span>
-						</label>
-					{/if}
-					<Field label={t('admin.signin.field.scopes')} hint={t('admin.signin.field.scopesHint')} spellcheck="false" bind:value={draft.scopes} />
-					<label class="check">
-						<input type="checkbox" bind:checked={draft.enabled} />
-						<span>{t('admin.signin.field.enabled')}</span>
-					</label>
-					<label class="check">
-						<input type="checkbox" bind:checked={draft.allowSignup} />
-						<span>{t('admin.signin.field.allowSignup')}</span>
-					</label>
-					<p class="hint">{t('admin.signin.field.allowSignupHint')}</p>
-					<label class="check">
-						<input type="checkbox" bind:checked={draft.trustMfa} />
-						<span>{t('admin.signin.field.trustMfa')}</span>
-					</label>
-					<p class="hint">{t('admin.signin.field.trustMfaHint')}</p>
-				{/if}
-				{#if askReauth}
-					<ReauthFields bind:password bind:code bind:passkey {needsCode} />
-				{/if}
-				{#if error}<p class="error" role="alert">{error}</p>{/if}
-				<div class="actions">
-					<Button type="submit" variant="primary" tone={mode.kind === 'delete' ? 'danger' : 'default'} {busy} disabled={busy}>
-						{mode.kind === 'delete' ? t('common.action.delete') : busy ? t('common.state.saving') : t('common.action.save')}
-					</Button>
-					<Button onclick={() => open({ kind: 'none' })} disabled={busy}>{t('common.action.cancel')}</Button>
-				</div>
-			</form>
+			<Row label={t('admin.signin.add')} onclick={() => open({ kind: 'add' })}>
+				{#snippet lead()}<span class="add"><Icon name="add" /></span>{/snippet}
+			</Row>
 		{/if}
+	</section>
+
+	{#if mode.kind !== 'none'}
+		{@const editing = mode.kind === 'edit' ? mode.p : null}
+		<section aria-labelledby="signin-form">
+			<SectionHeading text={editing ? editing.name : t('admin.signin.new')} id="signin-form" />
+			<form class="stack" onsubmit={save}>
+				<Field label={t('admin.signin.field.name')} hint={t('admin.signin.field.nameHint')} maxlength={64} bind:value={draft.name} required />
+				{#if !editing}
+					<Field
+						label={t('admin.signin.field.slug')}
+						hint={t('admin.signin.field.slugHint')}
+						maxlength={32}
+						autocapitalize="off"
+						spellcheck="false"
+						bind:value={draft.slug}
+						required
+					/>
+					<Field label={t('admin.signin.field.issuer')} hint={t('admin.signin.field.issuerHint')} type="url" spellcheck="false" bind:value={draft.issuer} required />
+				{:else}
+					<Row label={t('admin.signin.field.issuer')} sub={editing.issuer} />
+				{/if}
+				<Field label={t('admin.signin.field.clientId')} spellcheck="false" autocapitalize="off" bind:value={draft.clientId} required />
+				<Field
+					label={t('admin.signin.field.clientSecret')}
+					hint={editing && editing.secret !== 'none' ? t('admin.signin.field.secretKeep') : t('admin.signin.field.secretHint')}
+					type="password"
+					autocomplete="off"
+					bind:value={draft.clientSecret}
+				/>
+				{#if editing && editing.secret !== 'none'}
+					<SwitchRow label={t('admin.signin.field.removeSecret')} bind:checked={draft.removeSecret} />
+				{/if}
+				<Field label={t('admin.signin.field.scopes')} hint={t('admin.signin.field.scopesHint')} spellcheck="false" bind:value={draft.scopes} />
+				<SwitchRow label={t('admin.signin.field.enabled')} bind:checked={draft.enabled} />
+				<SwitchRow label={t('admin.signin.field.allowSignup')} sub={t('admin.signin.field.allowSignupHint')} bind:checked={draft.allowSignup} />
+				<SwitchRow label={t('admin.signin.field.trustMfa')} sub={t('admin.signin.field.trustMfaHint')} bind:checked={draft.trustMfa} />
+				{#if error}<p class="error" role="alert">{error}</p>{/if}
+				<Button type="submit" variant="primary" wide {busy}>{busy ? t('common.state.saving') : t('common.action.save')}</Button>
+				<Button variant="plain" tone="muted" wide disabled={busy} onclick={() => open({ kind: 'none' })}>{t('common.action.cancel')}</Button>
+			</form>
+			{#if editing}
+				<div class="end">
+					<Button
+						variant="plain"
+						tone="danger"
+						disabled={editing.links > 0 || busy}
+						onclick={() => {
+							const a = deleteAction(`delete:${editing.id}`);
+							if (a) confirm.ask(a);
+						}}
+						aria-label={t('admin.signin.deleteOf', { provider: editing.name })}>{t('common.action.delete')}</Button
+					>
+				</div>
+			{/if}
+		</section>
 	{/if}
-</Section>
+
+	<section aria-labelledby="signin-setup">
+		<SectionHeading text={t('admin.signin.setup')} id="signin-setup" />
+		{#if list.callbackUrl}
+			<Row label={t('admin.signin.callback')} />
+			<p><code class="url">{list.callbackUrl}</code></p>
+		{/if}
+		<details class="help">
+			<summary>{t('admin.signin.help.title')}</summary>
+			<ul>
+				<li>{t('admin.signin.help.keycloak')}</li>
+				<li>{t('admin.signin.help.authentik')}</li>
+				<li>{t('admin.signin.help.authelia')}</li>
+				<li>{t('admin.signin.help.google')}</li>
+				<li>{t('admin.signin.help.microsoft')}</li>
+				<li>{t('admin.signin.help.private')}</li>
+			</ul>
+		</details>
+	</section>
+{/if}
+
+<AdminConfirmSheet {confirm} />
 
 <style>
-	.providers {
+	section {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-2);
+		margin-bottom: var(--space-5);
+	}
+	.rows {
 		list-style: none;
 		padding: 0;
 		margin: 0;
+	}
+	.stack {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-3);
+		max-width: 32rem;
 	}
-	.providers li {
+	.end {
 		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: var(--space-2);
+		justify-content: flex-end;
 	}
-	.what {
-		display: grid;
-		gap: var(--space-1);
-		min-width: 0;
-		overflow-wrap: anywhere;
-	}
-	.chips,
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
+	.add {
+		display: inline-flex;
+		color: var(--accent);
 	}
 	.url {
 		overflow-wrap: anywhere;
 		user-select: all;
 	}
-	.check {
+	summary {
+		min-height: var(--hit);
 		display: flex;
-		gap: var(--space-2);
 		align-items: center;
-		min-height: 44px;
+		cursor: pointer;
+		color: var(--reading-accent);
+		font-weight: var(--weight-bold);
 	}
 	.help ul {
+		margin: 0;
 		padding-inline-start: var(--space-4);
+		font-size: var(--font-size-s);
+	}
+	p {
+		margin: 0;
+	}
+	.hint {
+		color: var(--readable-muted);
+		font-size: var(--font-size-s);
+	}
+	.ok:empty {
+		display: none;
 	}
 	.warn,
 	.error {

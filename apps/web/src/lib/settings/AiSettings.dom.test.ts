@@ -124,25 +124,18 @@ describe('Settings → AI key field and progress', () => {
 		await waitFor(() => expect(screen.getByRole('status').textContent).toContain('works'));
 	});
 
-	it('a failed reload after a successful endpoint creation is not reported as a failure', async () => {
-		setup(configured, providers({ canManageCustom: true }));
-		await fireEvent.input(await screen.findByLabelText('Name'), { target: { value: 'Local' } });
-		await fireEvent.input(screen.getByLabelText('Base URL'), { target: { value: 'https://llm.example.com/v1' } });
-		await fireEvent.input(screen.getByLabelText('Default model'), { target: { value: 'llama3' } });
-		m.createCustomProvider.mockResolvedValue(CUSTOM);
-		m.getAiProviders.mockRejectedValue(new Error('offline'));
-		await fireEvent.click(screen.getByRole('button', { name: 'Add endpoint' }));
-		await waitFor(() => expect(m.createCustomProvider).toHaveBeenCalled());
-		await waitFor(() => expect(m.getAiProviders).toHaveBeenCalledTimes(2));
-		await waitFor(() => expect(screen.getByText(/Endpoint added/)).toBeTruthy());
-		expect(screen.queryByText(/Something went wrong/)).toBeNull();
-		expect(screen.getByText(/could not refresh the list/i)).toBeTruthy();
-		// The add form was reset: the endpoint exists.
-		expect((screen.getByLabelText('Name') as HTMLInputElement).value).toBe('');
-	});
 });
 
 describe('Settings → AI', () => {
+	it('links an administrator to the shared endpoints in Server admin (#367)', async () => {
+		setup(configured);
+		await screen.findByRole('list', { name: 'Your providers' });
+		expect(screen.queryByRole('link', { name: 'Custom endpoints' })).toBeNull();
+		cleanup();
+		setup(configured, providers({ canManageCustom: true }));
+		expect((await screen.findByRole('link', { name: 'Custom endpoints' })).getAttribute('href')).toBe('/settings?tab=admin&section=ai');
+	});
+
 	it('renders configured rows with Active first', async () => {
 		setup(status({ ...configured, active: active('openai', 'OpenAI', 'gpt-6-astra') }));
 		await screen.findByRole('list', { name: 'Your providers' });
@@ -238,44 +231,6 @@ describe('Settings → AI', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Yes, remove' }));
 		await waitFor(() => expect(m.deleteAiKey).toHaveBeenCalledWith('openai'));
 		await waitFor(() => expect(rows()).toHaveLength(1));
-	});
-
-	it('custom endpoint form hidden for non-admins and shown for admins', async () => {
-		setup(configured);
-		await screen.findByRole('list', { name: 'Your providers' });
-		expect(screen.queryByRole('heading', { name: 'Custom endpoints' })).toBeNull();
-		cleanup();
-		setup(configured, providers({ canManageCustom: true }));
-		expect(await screen.findByRole('heading', { name: 'Custom endpoints' })).toBeTruthy();
-		expect(screen.getByLabelText('Base URL')).toBeTruthy();
-	});
-
-	it('endpoint_blocked message is linked to the URL field', async () => {
-		setup(configured, providers({ canManageCustom: true }));
-		await fireEvent.input(await screen.findByLabelText('Name'), { target: { value: 'Local' } });
-		const url = screen.getByLabelText('Base URL') as HTMLInputElement;
-		await fireEvent.input(url, { target: { value: 'http://169.254.169.254/v1' } });
-		await fireEvent.input(screen.getByLabelText('Default model'), { target: { value: 'm' } });
-		m.createCustomProvider.mockRejectedValue(new ApiError(422, JSON.stringify({ error: 'endpoint_blocked', message: 'That address is never allowed.' })));
-		await fireEvent.click(screen.getByRole('button', { name: 'Add endpoint' }));
-		const msg = await screen.findByText('That address is not allowed.');
-		expect(msg.id).toBeTruthy();
-		expect(url.getAttribute('aria-describedby')).toContain(msg.id);
-		expect(url.getAttribute('aria-invalid')).toBe('true');
-	});
-
-	it('creating an endpoint sends the form and reloads', async () => {
-		setup(configured, providers({ canManageCustom: true }));
-		await fireEvent.input(await screen.findByLabelText('Name'), { target: { value: 'Local' } });
-		await fireEvent.input(screen.getByLabelText('Base URL'), { target: { value: 'https://llm.example.com/v1' } });
-		await fireEvent.input(screen.getByLabelText('Default model'), { target: { value: 'llama3' } });
-		await fireEvent.click(screen.getByLabelText('Reads photos'));
-		m.createCustomProvider.mockResolvedValue(CUSTOM);
-		await fireEvent.click(screen.getByRole('button', { name: 'Add endpoint' }));
-		await waitFor(() => expect(m.createCustomProvider).toHaveBeenCalledWith({
-			name: 'Local', baseUrl: 'https://llm.example.com/v1', defaultModel: 'llama3', vision: true, keyRequired: true, structured: 'json_object'
-		}));
-		await waitFor(() => expect(m.getAiProviders).toHaveBeenCalledTimes(2));
 	});
 
 	it('privacy note names the chosen provider and links to the key page', async () => {

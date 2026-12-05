@@ -1,5 +1,9 @@
 <script lang="ts">
-	// Settings -> Admin -> Storage (#310, docs/contracts/storage/): where the disk space goes. Sizes and counts only.
+	// Server admin → Storage (#310, #317, #318; AdminStorage and AdminData boards, #367): where the disk space goes —
+	// the total, the categories, by person, the packs, the largest items, the file browser, then "Clean up" (orphaned
+	// files, the older safety copies) and the quotas. Sizes, counts and owners only, never a file's content or name.
+	// Clearing a person's AI voice clips, removing orphaned files and pruning the safety copies remove data: each goes
+	// through the confirm sheet with the administrator's re-authentication (admin-reauth.json, contract 154).
 	import { onDestroy, onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
@@ -8,44 +12,40 @@
 		getStorageUsers,
 		pruneSafetyExports,
 		refreshStorage,
+		removeOrphans,
 		type StorageAnswer,
 		type StorageUser
 	} from '#lib/api/adminStorage.ts';
+	import { useApp } from '#lib/context/context.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { formatNumber } from '#lib/i18n/format.ts';
 	import { PACK_TYPE_LABELS } from '#lib/settings/packsView.ts';
-	import { Button, Section, Tag } from '#lib/ui/index.ts';
+	import { Button, Row, SectionHeading } from '#lib/ui/index.ts';
+	import AdminConfirmSheet from './AdminConfirmSheet.svelte';
+	import { AdminConfirm, type AdminAction } from './adminConfirm.svelte.ts';
+	import { adminSectionHref } from './sections';
 	import StorageFiles from './StorageFiles.svelte';
 	import StorageOrphans from './StorageOrphans.svelte';
 	import StorageQuotas from './StorageQuotas.svelte';
 	import ScopedDictionariesAdmin from './ScopedDictionariesAdmin.svelte';
-	import {
-		canClearAIAudio,
-		categoryRows,
-		formatSize,
-		groupRows,
-		itemLine,
-		packTitle,
-		pollDelay,
-		scanLine,
-		userParts
-	} from './storageView';
+	import { canClearAIAudio, categoryRows, formatSize, groupRows, itemLine, packTitle, pollDelay, scanLine, userParts } from './storageView';
 
 	const PAGE = 50;
+	const app = useApp();
 
 	let answer = $state<StorageAnswer | null>(null);
 	let error = $state('');
 	let busy = $state(false);
 	let allUsers = $state<StorageUser[] | null>(null);
 	let allTotal = $state(0);
-	let confirming = $state<number | null>(null);
 	let notice = $state('');
+	let orphansKey = $state(0);
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	let polls = 0;
 	let gone = false;
 
 	const report = $derived(answer?.report ?? null);
 	const users = $derived(allUsers ?? report?.users ?? []);
+	const confirm = new AdminConfirm({ here: () => adminSectionHref('storage'), mfa: () => app.auth.user?.mfa });
 
 	function schedule(): void {
 		if (timer) clearTimeout(timer);
@@ -96,75 +96,155 @@
 		}
 	}
 
-	async function clearAudio(u: StorageUser): Promise<void> {
-		busy = true;
-		notice = '';
-		try {
-			const r = await clearUserAIAudio(u.id);
-			confirming = null;
-			notice = t('admin.storage.cleared', { name: u.username, size: formatSize(r.bytes) });
-			await load();
-		} catch (err) {
-			error = errorText(err, t('admin.storage.actionError'));
-		} finally {
-			busy = false;
+	/** Every confirmed action of this page by its id (also for the way back from a linked-account sign-in). */
+	function actionFor(id: string): AdminAction | null {
+		if (id === 'prune') {
+			return {
+				id,
+				title: t('admin.storage.prune.title'),
+				text: t('admin.storage.backupsHint'),
+				confirmLabel: t('admin.storage.prune'),
+				reauth: true,
+				failed: t('admin.storage.actionError'),
+				run: async (proof) => {
+					const r = await pruneSafetyExports(proof ?? { currentPassword: '' });
+					notice = r.files > 0 ? t('admin.storage.pruned', { count: r.files, size: formatSize(r.bytes) }) : t('admin.storage.prunedNone');
+					await load();
+				}
+			};
 		}
+		if (id === 'orphans') {
+			// Back from a linked-account sign-in: the list is measured again when the removal runs.
+			return {
+				id,
+				title: t('admin.storage.orphanFiles.removeTitle'),
+				text: t('admin.storage.orphanFiles.intro'),
+				confirmLabel: t('admin.storage.orphanFiles.remove'),
+				reauth: true,
+				failed: t('admin.storage.actionError'),
+				run: async (proof) => {
+					const r = await removeOrphans(proof ?? { currentPassword: '' });
+					notice = t('admin.storage.orphanFiles.removed', { count: r.files, size: formatSize(r.bytes) });
+					orphansKey++;
+					await refresh();
+				}
+			};
+		}
+		const m = /^clear:(\d+)$/.exec(id);
+		const u = m ? users.find((x) => x.id === Number(m[1])) : undefined;
+		if (!u) return null;
+		return {
+			id,
+			title: t('admin.storage.clear.title', { name: u.username }),
+			text: t('admin.storage.clearConfirm', { name: u.username, size: formatSize(u.aiAudio.bytes) }),
+			confirmLabel: t('admin.storage.clear'),
+			reauth: true,
+			failed: t('admin.storage.actionError'),
+			run: async (proof) => {
+				const r = await clearUserAIAudio(u.id, proof ?? { currentPassword: '' });
+				notice = t('admin.storage.cleared', { name: u.username, size: formatSize(r.bytes) });
+				await load();
+			}
+		};
 	}
 
-	async function prune(): Promise<void> {
-		busy = true;
+	function ask(id: string): void {
 		notice = '';
-		try {
-			const r = await pruneSafetyExports();
-			notice = r.files > 0 ? t('admin.storage.pruned', { count: r.files, size: formatSize(r.bytes) }) : t('admin.storage.prunedNone');
-			await load();
-		} catch (err) {
-			error = errorText(err, t('admin.storage.actionError'));
-		} finally {
-			busy = false;
-		}
+		const a = actionFor(id);
+		if (a) confirm.ask(a);
 	}
 
-	onMount(() => void load());
+	onMount(() => {
+		void load().then(() => confirm.resume(actionFor));
+	});
 	onDestroy(() => {
 		gone = true;
 		if (timer) clearTimeout(timer);
 	});
 </script>
 
-<Section title={t('admin.storage.title')}>
-	<p class="hint">{t('admin.storage.intro')}</p>
-	{#if error}<p class="error" role="alert">{error}</p>{/if}
-	{#if answer}
-		<div class="status">
-			<p aria-live="polite" data-testid="storage-scan">{scanLine(answer)}</p>
-			<Button disabled={busy || answer.scan.running} onclick={refresh}>{t('admin.storage.refresh')}</Button>
-		</div>
-	{/if}
-	{#if notice}<p role="status" class="notice">{notice}</p>{/if}
+{#if error}<p class="error" role="alert">{error}</p>{/if}
+{#if answer}
+	<div class="status">
+		<p aria-live="polite" data-testid="storage-scan">{scanLine(answer)}</p>
+		<Button variant="plain" disabled={busy || answer.scan.running} onclick={refresh}>{t('admin.storage.refresh')}</Button>
+	</div>
+{/if}
+<p role="status" class="notice">{notice}</p>
 
-	{#if report}
-		<dl class="facts">
-			<dt>{t('admin.storage.total')}</dt>
-			<dd data-testid="storage-total">{formatSize(report.totalBytes)}</dd>
-			{#if report.disk}
-				<dt>{t('admin.storage.diskFree')}</dt>
-				<dd>{t('admin.storage.diskFreeOf', { free: formatSize(report.disk.freeBytes), total: formatSize(report.disk.totalBytes) })}</dd>
-			{/if}
-		</dl>
+{#if report}
+	<div class="total">
+		<strong data-testid="storage-total">{formatSize(report.totalBytes)}</strong>
+		{#if report.disk}
+			<span>{t('admin.storage.diskFreeOf', { free: formatSize(report.disk.freeBytes), total: formatSize(report.disk.totalBytes) })}</span>
+		{/if}
+	</div>
+	<ul class="bars" data-testid="storage-categories">
+		{#each categoryRows(report.categories, report.totalBytes) as row (row.id)}
+			<li>
+				<span class="name">{row.label}</span>
+				<span class="size">{row.size}</span>
+				<span class="bar" aria-hidden="true"><span style:width="{Math.max(row.share * 100, 0.5)}%"></span></span>
+			</li>
+		{/each}
+	</ul>
 
-		<h3>{t('admin.storage.categories')}</h3>
-		<ul class="bars" data-testid="storage-categories">
-			{#each categoryRows(report.categories, report.totalBytes) as row (row.id)}
+	<section aria-labelledby="storage-people">
+		<SectionHeading text={t('admin.storage.users')} id="storage-people" />
+		<ul class="rows" data-testid="storage-users">
+			{#each users as u (u.id)}
 				<li>
-					<span class="name">{row.label}</span>
-					<span class="size">{row.size}</span>
-					<span class="bar" aria-hidden="true"><span style:width="{Math.max(row.share * 100, 0.5)}%"></span></span>
+					<Row label={u.username} sub={userParts(u).map((p) => `${p.label} ${p.size}`).join(' · ')} value={formatSize(u.totalBytes)} />
+					{#if canClearAIAudio(u)}
+						<Button variant="plain" tone="danger" aria-label={t('admin.storage.clearNamed', { name: u.username })} disabled={busy} onclick={() => ask(`clear:${u.id}`)}
+							>{t('admin.storage.clearAIAudio')}</Button
+						>
+					{/if}
 				</li>
 			{/each}
 		</ul>
+		{#if allUsers === null && report.userCount > report.users.length}
+			<Button variant="plain" disabled={busy} onclick={showAll}>{t('admin.storage.showAll', { count: report.userCount })}</Button>
+		{:else if allUsers !== null && allUsers.length < allTotal}
+			<Button variant="plain" disabled={busy} onclick={showAll}>{t('admin.storage.more')}</Button>
+		{/if}
+	</section>
 
-		<h3>{t('admin.storage.database')}</h3>
+	<section aria-labelledby="storage-packs">
+		<SectionHeading text={t('admin.storage.packs')} id="storage-packs" />
+		<ul class="rows" data-testid="storage-packs">
+			{#each report.packs as p (p.type + '/' + p.packId)}
+				<li>
+					<Row
+						label={packTitle(p)}
+						sub={[
+							PACK_TYPE_LABELS[p.type as keyof typeof PACK_TYPE_LABELS] ?? p.type,
+							p.local ? t('admin.storage.pack.local') : '',
+							p.installed ? '' : t('admin.storage.pack.notInstalled')
+						]
+							.filter(Boolean)
+							.join(' · ')}
+						value={formatSize(p.totalBytes)}
+					/>
+				</li>
+			{/each}
+		</ul>
+		<Row label={t('admin.storage.openPacks')} href={adminSectionHref('packs')} />
+	</section>
+
+	{#if report.largest.length > 0}
+		<section aria-labelledby="storage-largest">
+			<SectionHeading text={t('admin.storage.largest')} id="storage-largest" />
+			<ul class="rows" data-testid="storage-largest">
+				{#each report.largest as it, i (i)}
+					<li><Row label={itemLine(it)} value={formatSize(it.bytes)} /></li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
+
+	<section aria-labelledby="storage-database">
+		<SectionHeading text={t('admin.storage.database')} id="storage-database" />
 		<p class="hint">{t('admin.storage.databaseFiles', { file: formatSize(report.database.fileBytes), wal: formatSize(report.database.walBytes) })}</p>
 		<ul class="bars">
 			{#each groupRows(report.database.groups, report.database.pageBytes) as row (row.id)}
@@ -178,105 +258,67 @@
 		{#if report.database.tables.length > 0}
 			<details>
 				<summary>{t('admin.storage.tables')}</summary>
-				<ul class="plain">
+				<ul class="rows">
 					{#each report.database.tables as tb (tb.name)}
-						<li><code>{tb.name}</code> <span class="size">{formatSize(tb.bytes)} · {t('admin.storage.rows', { count: tb.rows })}</span></li>
+						<li><Row label={tb.name} value={`${formatSize(tb.bytes)} · ${t('admin.storage.rows', { count: tb.rows })}`} /></li>
 					{/each}
 				</ul>
 			</details>
 		{/if}
+	</section>
 
-		<h3>{t('admin.storage.users')}</h3>
-		<p class="hint">{t('admin.storage.usersHint')}</p>
-		<ul class="cards" data-testid="storage-users">
-			{#each users as u (u.id)}
-				<li>
-					<div class="head"><strong>{u.username}</strong> <span class="size">{formatSize(u.totalBytes)}</span></div>
-					<p class="parts">{userParts(u).map((p) => `${p.label} ${p.size}`).join(' · ')}</p>
-					{#if canClearAIAudio(u)}
-						{#if confirming === u.id}
-							<p>{t('admin.storage.clearConfirm', { name: u.username, size: formatSize(u.aiAudio.bytes) })}</p>
-							<div class="actions">
-								<Button tone="danger" disabled={busy} onclick={() => clearAudio(u)}>{t('admin.storage.clear')}</Button>
-								<Button disabled={busy} onclick={() => (confirming = null)}>{t('admin.storage.cancel')}</Button>
-							</div>
-						{:else}
-							<Button disabled={busy} onclick={() => (confirming = u.id)}>{t('admin.storage.clearAIAudio')}</Button>
-						{/if}
-					{/if}
-				</li>
-			{/each}
-		</ul>
-		{#if allUsers === null && report.userCount > report.users.length}
-			<Button disabled={busy} onclick={showAll}>{t('admin.storage.showAll', { count: report.userCount })}</Button>
-		{:else if allUsers !== null && allUsers.length < allTotal}
-			<Button disabled={busy} onclick={showAll}>{t('admin.storage.more')}</Button>
-		{/if}
+	<StorageFiles computedAt={report.computedAt} />
+{/if}
 
-		<h3>{t('admin.storage.packs')}</h3>
-		<p><a href="/settings?tab=data">{t('admin.storage.openPacks')}</a></p>
-		<ul class="cards" data-testid="storage-packs">
-			{#each report.packs as p (p.type + '/' + p.packId)}
-				<li>
-					<div class="head">
-						<strong>{packTitle(p)}</strong>
-						<span class="size">{formatSize(p.totalBytes)}</span>
-					</div>
-					<p class="parts">
-						{PACK_TYPE_LABELS[p.type as keyof typeof PACK_TYPE_LABELS] ?? p.type}
-						{#if p.local}<Tag>{t('admin.storage.pack.local')}</Tag>{/if}
-						{#if !p.installed}<Tag>{t('admin.storage.pack.notInstalled')}</Tag>{/if}
-					</p>
-				</li>
-			{/each}
-		</ul>
+<section aria-labelledby="storage-cleanup">
+	<SectionHeading text={t('admin.storage.cleanup')} id="storage-cleanup" />
+	{#key orphansKey}<StorageOrphans {confirm} onchange={refresh} />{/key}
+	<Row label={t('admin.storage.prune')} sub={t('admin.storage.backups')} onclick={() => ask('prune')} />
+</section>
 
-		{#if report.largest.length > 0}
-			<h3>{t('admin.storage.largest')}</h3>
-			<ul class="plain" data-testid="storage-largest">
-				{#each report.largest as it, i (i)}
-					<li>{itemLine(it)} <span class="size">{formatSize(it.bytes)}</span></li>
-				{/each}
-			</ul>
-		{/if}
+<StorageQuotas />
+<ScopedDictionariesAdmin />
+<p class="hint">{t('admin.storage.intro')}</p>
 
-		<StorageFiles computedAt={report.computedAt} />
-
-		<h3>{t('admin.storage.backups')}</h3>
-		<p class="hint">{t('admin.storage.backupsHint')}</p>
-		<Button disabled={busy} onclick={prune}>{t('admin.storage.prune')}</Button>
-		<p class="hint">{t('admin.storage.took', { seconds: formatNumber(report.durationMs / 1000, { maximumFractionDigits: 1 }) })}</p>
-	{/if}
-	<StorageOrphans onchange={refresh} />
-	<StorageQuotas />
-	<ScopedDictionariesAdmin />
-</Section>
+<AdminConfirmSheet {confirm} />
 
 <style>
-	.status {
+	.status,
+	.total {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-2);
-		align-items: center;
+		align-items: baseline;
 		justify-content: space-between;
 	}
-	.facts {
-		display: grid;
-		grid-template-columns: max-content 1fr;
-		gap: var(--space-1) var(--space-3);
-	}
-	dd {
+	.status p {
 		margin: 0;
+		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
-	h3 {
-		margin: var(--space-5) 0 var(--space-2);
-		font-size: var(--font-size-l);
-		font-weight: var(--weight-strong);
+	.total strong {
+		font-size: var(--font-size-xl);
+		font-weight: var(--weight-heavy);
+	}
+	.total span {
+		color: var(--readable-muted);
+		font-size: var(--font-size-s);
+	}
+	section {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-2);
+		margin-top: var(--space-4);
 	}
 	ul {
 		list-style: none;
 		margin: 0;
 		padding: 0;
+	}
+	.rows > li {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: start;
 	}
 	.bars li {
 		display: grid;
@@ -289,7 +331,7 @@
 		display: block;
 		height: 0.375rem;
 		border-radius: 999px;
-		background: var(--line);
+		background: var(--hair);
 		overflow: hidden;
 	}
 	.bar span {
@@ -297,44 +339,28 @@
 		height: 100%;
 		background: var(--accent);
 	}
-	.cards li {
-		padding: var(--space-2) 0;
-		border-bottom: 1px solid var(--hair);
-	}
-	.head {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: var(--space-2);
-	}
-	.parts {
-		margin: var(--space-1) 0;
-		color: var(--readable-muted);
-		font-size: var(--font-size-label);
-		overflow-wrap: anywhere;
-	}
-	.plain li {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: var(--space-2);
-		padding: var(--space-1) 0;
-		overflow-wrap: anywhere;
-	}
 	.size {
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;
 	}
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-	}
-	.hint {
+	.hint,
+	.notice {
+		margin: 0;
 		color: var(--readable-muted);
-		font-size: var(--font-size-label);
+		font-size: var(--font-size-s);
 	}
-	code {
-		overflow-wrap: anywhere;
+	.notice {
+		color: inherit;
+	}
+	.notice:empty {
+		display: none;
+	}
+	summary {
+		min-height: var(--hit);
+		display: flex;
+		align-items: center;
+		cursor: pointer;
+		color: var(--reading-accent);
+		font-weight: var(--weight-bold);
 	}
 </style>

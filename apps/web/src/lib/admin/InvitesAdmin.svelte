@@ -1,8 +1,12 @@
 <script lang="ts">
+	// Server admin → Sign-up → Invite codes (#321; AdminSignup board, #367): the invite links as rows (note, group,
+	// state, uses, until) with Stop as text, then "New invite link" with its form. A new link is shown once.
+	//
+	// API: <InvitesAdmin />
 	import { onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { Button, Chip, Field, IconButton, Panel, Section, Select } from '#lib/ui/index.ts';
+	import { Button, Field, IconButton, Panel, Row, SectionHeading, Select } from '#lib/ui/index.ts';
 	import {
 		createInvite,
 		getAuthSettings,
@@ -92,10 +96,40 @@
 	}
 </script>
 
-<Section title={t('admin.invites.title')}>
+<section aria-labelledby="invites-head">
+	<SectionHeading text={t('admin.invites.title')} id="invites-head" />
 	{#if closed}<p class="note" role="note">{closedNote()}</p>{/if}
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
+	{#if loaded && rows.length > 0}
+		<ul class="rows" aria-label={t('admin.invites.title')}>
+			{#each rows as row (row.id)}
+				<li>
+					<Row label={row.note} sub={[row.group, row.state, row.uses, row.expires].filter(Boolean).join(' · ')} />
+					{#if row.canRevoke}
+						<Button variant="plain" tone="danger" disabled={busy} aria-label={t('admin.invites.revokeNamed', { note: row.note })} onclick={() => revoke(row.id)}
+							>{t('admin.invites.revoke')}</Button
+						>
+					{/if}
+				</li>
+			{/each}
+		</ul>
+	{/if}
 
+	{#if created}
+		<div class="link" role="group" aria-label={t('admin.invites.newLink')}>
+			<Panel raised>
+				<p>{t('admin.invites.shownOnce')}</p>
+				<Field label={t('admin.invites.link')} readonly value={created} onfocus={(e) => e.currentTarget.select()} />
+				<div class="actions">
+					<IconButton icon="copy" label={t('common.action.copy')} onclick={copy} />
+					<Button variant="plain" onclick={() => (created = null)}>{t('admin.invites.close')}</Button>
+					<span role="status">{copied ? t('common.action.copied') : ''}</span>
+				</div>
+			</Panel>
+		</div>
+	{/if}
+
+	<SectionHeading text={t('admin.invites.new')} level={3} />
 	<form onsubmit={create} class="stack">
 		<Field
 			label={t('admin.invites.uses.label')}
@@ -106,111 +140,53 @@
 			oninput={(event) => (maxUses = Number(event.currentTarget.value))}
 			required
 		/>
-		<Select
-			label={t('admin.invites.expires')}
-			bind:value={expiry}
-			options={EXPIRY_CHOICES.map((c) => ({ value: String(c.days), label: c.label }))}
-		/>
+		<Select label={t('admin.invites.expires')} bind:value={expiry} options={EXPIRY_CHOICES.map((c) => ({ value: String(c.days), label: c.label }))} />
 		<Field label={t('admin.invites.note')} bind:value={note} maxlength={100} autocomplete="off" />
-		<Button type="submit" variant="primary" disabled={busy}>{t('admin.invites.create')}</Button>
+		<Button type="submit" disabled={busy}>{t('admin.invites.create')}</Button>
 	</form>
-
-	{#if created}
-		<div class="link" role="group" aria-label={t('admin.invites.newLink')}>
-			<Panel raised>
-				<p>{t('admin.invites.shownOnce')}</p>
-				<Field
-					label={t('admin.invites.link')}
-					readonly
-					value={created}
-					onfocus={(e) => e.currentTarget.select()}
-				/>
-				<div class="actions">
-					<IconButton icon="copy" label={t('common.action.copy')} onclick={copy} />
-					<Button onclick={() => (created = null)}>{t('admin.invites.close')}</Button>
-					<span role="status">{copied ? t('common.action.copied') : ''}</span>
-				</div>
-			</Panel>
-		</div>
-	{/if}
-
-	{#if loaded && rows.length > 0}
-		<!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrolling region is keyboard reachable, WCAG 2.1.1) -->
-		<div class="ui-table-scroll" tabindex="0" role="region" aria-label={t('admin.invites.title')}>
-			<table class="ui-table" aria-label={t('admin.invites.title')}>
-				<thead>
-					<tr>
-						<th scope="col">{t('admin.invites.colNote')}</th>
-						<th scope="col">{t('admin.invites.colState')}</th>
-						<th scope="col">{t('admin.invites.colUses')}</th>
-						<th scope="col">{t('admin.invites.colExpires')}</th>
-						<th scope="col"><span class="visually-hidden">{t('admin.invites.colActions')}</span></th>
-					</tr>
-				</thead>
-				<tbody>
-					{#each rows as row (row.id)}
-						<tr>
-							<th scope="row">{row.note}{#if row.group}<span class="group"><Chip>{row.group}</Chip></span>{/if}</th>
-							<td><Chip>{row.state}</Chip></td>
-							<td>{row.uses}</td>
-							<td>{row.expires}</td>
-							<td>
-								{#if row.canRevoke}
-									<Button disabled={busy} aria-label={t('admin.invites.revokeNamed', { note: row.note })}
-										onclick={() => revoke(row.id)}>{t('admin.invites.revoke')}</Button
-									>
-								{/if}
-							</td>
-						</tr>
-					{/each}
-				</tbody>
-			</table>
-		</div>
-	{:else if loaded}
-		<p class="hint">{t('admin.invites.none')}</p>
-	{/if}
-</Section>
+</section>
 
 <style>
+	section {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-2);
+		margin-bottom: var(--space-5);
+	}
+	.rows {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.rows > li {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: end;
+	}
+	.rows > li > :global(:first-child) {
+		justify-self: stretch;
+	}
 	.stack {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-3);
-		max-width: 22rem;
-		margin-bottom: var(--space-4);
+		max-width: 28rem;
 	}
-
-	.link {
-		margin-bottom: var(--space-4);
-	}
-
-	.link :global(.panel) {
-		display: grid;
-		gap: var(--space-2);
-	}
-
-	.link p {
-		margin: 0;
-	}
-
 	.actions {
 		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
 		align-items: center;
+		gap: var(--space-2);
 	}
-
-	.group {
-		margin-inline-start: var(--space-2);
+	.link p {
+		margin: 0 0 var(--space-2);
 	}
-
-	.hint,
 	.note {
+		margin: 0;
 		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
-
 	.error {
+		margin: 0;
 		color: var(--readable-bad);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
 	}
 </style>

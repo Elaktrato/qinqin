@@ -6,7 +6,7 @@
 	import { adminPermissions, setPermissionDefaults, type AdminPermissions, type PermissionKey } from '#lib/api/permissions.ts';
 	import { defaultRows } from '#lib/groups/permissionsView.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { Section } from '#lib/ui/index.ts';
+	import { Section, SwitchRow } from '#lib/ui/index.ts';
 
 	let data = $state<AdminPermissions | null>(null);
 	let error = $state('');
@@ -44,12 +44,7 @@
 	<ul class="rows">
 		{#each rows as row (row.key)}
 			<li>
-				<label class="check">
-					<input type="checkbox" checked={row.allowed} disabled={busy} aria-describedby={`perm-default-${row.key}`}
-						onchange={(e) => toggle(row.key, e.currentTarget.checked)} />
-					<span>{row.label}</span>
-				</label>
-				<p class="muted" id={`perm-default-${row.key}`}>{row.hint}</p>
+				<SwitchRow label={row.label} sub={row.hint} checked={row.allowed} disabled={busy} onchange={(on) => toggle(row.key, on)} />
 			</li>
 		{/each}
 	</ul>
@@ -61,20 +56,8 @@
 		margin: 0;
 		padding: 0;
 		display: grid;
-		gap: var(--space-3);
 	}
 
-	.check {
-		display: flex;
-		gap: var(--space-2);
-		align-items: center;
-		min-height: 44px;
-	}
-
-	.rows p {
-		margin: 0;
-		padding-inline-start: calc(var(--space-2) + 1.25rem);
-	}
 
 	.muted {
 		color: var(--readable-muted);

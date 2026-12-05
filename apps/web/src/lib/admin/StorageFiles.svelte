@@ -5,7 +5,7 @@
 	import { getStorageFiles, type StorageFile, type UserCategory } from '#lib/api/adminStorage.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDateTime } from '#lib/i18n/format.ts';
-	import { Button, Select } from '#lib/ui/index.ts';
+	import { Button, Row, SectionHeading, Select } from '#lib/ui/index.ts';
 	import { CATEGORY_LABELS, USER_CATEGORIES, formatSize } from './storageView';
 
 	type Props = { computedAt: string };
@@ -42,7 +42,8 @@
 	});
 </script>
 
-<h3>{t('admin.storage.browser.title')}</h3>
+<section aria-labelledby="storage-files-head">
+<SectionHeading text={t('admin.storage.browser.title')} id="storage-files-head" />
 <p class="hint">{t('admin.storage.browser.intro')}</p>
 <div class="filters">
 	<Select
@@ -67,22 +68,27 @@
 		<ul class="plain" data-testid="storage-files">
 			{#each files as f, i (i)}
 				<li>
-					<span>{CATEGORY_LABELS[f.category]} · {f.username || t('admin.storage.browser.goneUser')}</span>
-					<span class="size">{formatSize(f.bytes)} · {t('admin.storage.files', { count: f.files })} · {formatDateTime(f.modifiedAt)}</span>
+					<Row
+						label={f.username || t('admin.storage.browser.goneUser')}
+						sub={`${CATEGORY_LABELS[f.category]} · ${t('admin.storage.files', { count: f.files })} · ${formatDateTime(f.modifiedAt)}`}
+						value={formatSize(f.bytes)}
+					/>
 				</li>
 			{/each}
 		</ul>
 		{#if files.length < total}
-			<Button disabled={busy} onclick={() => load(true)}>{t('admin.storage.more')}</Button>
+			<Button variant="plain" disabled={busy} onclick={() => load(true)}>{t('admin.storage.more')}</Button>
 		{/if}
 	{/if}
 {/if}
+</section>
 
 <style>
-	h3 {
-		margin: var(--space-5) 0 var(--space-2);
-		font-size: var(--font-size-l);
-		font-weight: var(--weight-strong);
+	section {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-2);
+		margin-top: var(--space-4);
 	}
 	.filters {
 		display: grid;
@@ -95,20 +101,9 @@
 		margin: 0;
 		padding: 0;
 	}
-	.plain li {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: var(--space-2);
-		padding: var(--space-1) 0;
-		overflow-wrap: anywhere;
-	}
-	.size {
-		font-variant-numeric: tabular-nums;
-		color: var(--readable-muted);
-	}
 	.hint {
 		color: var(--readable-muted);
-		font-size: var(--font-size-label);
+		font-size: var(--font-size-s);
+		margin: 0;
 	}
 </style>

@@ -5,7 +5,7 @@
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { getHealth, runRepair, type HealthAnswer, type HealthFinding, type HealthRepair } from '#lib/api/adminHealth.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { Button, Section } from '#lib/ui/index.ts';
+	import { Button, Section, SectionHeading } from '#lib/ui/index.ts';
 	import { LEVEL_LABELS, REPAIR_LABELS, areas, findingText, fixOf, summaryLine, tookLine } from './healthView';
 
 	let answer = $state<HealthAnswer | null>(null);
@@ -71,7 +71,7 @@
 	{#if answer}
 		<div data-testid="health-attention">
 			{#each attention as area (area.id)}
-				<h3>{area.label}</h3>
+				<SectionHeading text={area.label} level={3} />
 				<ul class="findings">
 					{#each area.attention as f, i (f.check + f.code + i)}
 						{@const fix = fixOf(f)}
@@ -120,11 +120,6 @@
 		gap: var(--space-2);
 		align-items: center;
 		justify-content: space-between;
-	}
-	h3 {
-		margin: var(--space-5) 0 var(--space-2);
-		font-size: var(--font-size-l);
-		font-weight: var(--weight-strong);
 	}
 	.findings {
 		list-style: none;

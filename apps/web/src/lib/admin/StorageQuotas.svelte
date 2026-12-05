@@ -8,7 +8,7 @@
 	import { adminGroups, type AdminGroup } from '#lib/api/groups.ts';
 	import { listUsers, type AdminUserDto } from '#lib/api/adminUsers.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { Button, Select } from '#lib/ui/index.ts';
+	import { Row, SectionHeading, Select } from '#lib/ui/index.ts';
 	import QuotaForm from './QuotaForm.svelte';
 	import { limitsLine } from './quotaView';
 
@@ -56,40 +56,32 @@
 	onMount(() => void load());
 </script>
 
-<h3>{t('admin.storage.quota.title')}</h3>
+<section aria-labelledby="storage-quotas-head">
+<SectionHeading text={t('admin.storage.quota.title')} id="storage-quotas-head" />
 <p class="hint">{t('admin.storage.quota.intro')}</p>
 {#if error}<p class="error" role="alert">{error}</p>{/if}
 {#if notice}<p role="status" class="notice">{notice}</p>{/if}
 {#if answer}
 	<ul class="cards" data-testid="storage-quotas">
 		<li>
-			<div class="head"><strong>{t('admin.storage.quota.server')}</strong></div>
-			<p class="parts">{limitsLine(answer.server)}</p>
+			<Row label={t('admin.storage.quota.server')} sub={limitsLine(answer.server)} value={t('admin.storage.quota.edit')} onclick={() => (editing = editing === 'server' ? null : 'server')} disabled={busy} />
 			{#if editing === 'server'}
 				<QuotaForm limits={answer.server} {busy} onsave={(l) => save('server', 0, l)} testid="quota-form-server" />
-			{:else}
-				<Button disabled={busy} onclick={() => (editing = 'server')}>{t('admin.storage.quota.edit')}</Button>
 			{/if}
 		</li>
 		{#each answer.groups as q (q.id)}
 			<li>
-				<div class="head"><strong>{q.name}</strong> <span class="kind">{t('admin.storage.quota.group')}</span></div>
-				<p class="parts">{limitsLine(q.limits)}</p>
+				<Row label={q.name} sub={`${t('admin.storage.quota.group')} · ${limitsLine(q.limits)}`} value={t('admin.storage.quota.edit')} onclick={() => (editing = editing === `group:${q.id}` ? null : `group:${q.id}`)} disabled={busy} />
 				{#if editing === `group:${q.id}`}
 					<QuotaForm limits={q.limits} {busy} onsave={(l) => save('group', q.id, l)} />
-				{:else}
-					<Button disabled={busy} onclick={() => (editing = `group:${q.id}`)}>{t('admin.storage.quota.edit')}</Button>
 				{/if}
 			</li>
 		{/each}
 		{#each answer.users as q (q.id)}
 			<li>
-				<div class="head"><strong>{q.name}</strong> <span class="kind">{t('admin.storage.quota.user')}</span></div>
-				<p class="parts">{limitsLine(q.limits)}</p>
+				<Row label={q.name} sub={`${t('admin.storage.quota.user')} · ${limitsLine(q.limits)}`} value={t('admin.storage.quota.edit')} onclick={() => (editing = editing === `user:${q.id}` ? null : `user:${q.id}`)} disabled={busy} />
 				{#if editing === `user:${q.id}`}
 					<QuotaForm limits={q.limits} {busy} onsave={(l) => save('user', q.id, l)} />
-				{:else}
-					<Button disabled={busy} onclick={() => (editing = `user:${q.id}`)}>{t('admin.storage.quota.edit')}</Button>
 				{/if}
 			</li>
 		{/each}
@@ -113,12 +105,14 @@
 		<QuotaForm limits={EMPTY_LIMITS} {busy} onsave={(l) => save(addScope, Number(addId), l)} testid="quota-form-add" />
 	{/if}
 {/if}
+</section>
 
 <style>
-	h3 {
-		margin: var(--space-5) 0 var(--space-2);
-		font-size: var(--font-size-l);
-		font-weight: var(--weight-strong);
+	section {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-2);
+		margin-top: var(--space-4);
 	}
 	ul {
 		list-style: none;
@@ -127,21 +121,11 @@
 	}
 	.cards li {
 		display: grid;
-		gap: var(--space-1);
-		padding: var(--space-2) 0;
-		border-bottom: 1px solid var(--hair);
-	}
-	.head {
-		display: flex;
-		flex-wrap: wrap;
 		gap: var(--space-2);
-		overflow-wrap: anywhere;
 	}
-	.kind,
-	.parts,
 	.hint {
 		color: var(--readable-muted);
-		font-size: var(--font-size-label);
+		font-size: var(--font-size-s);
 		margin: 0;
 		overflow-wrap: anywhere;
 	}

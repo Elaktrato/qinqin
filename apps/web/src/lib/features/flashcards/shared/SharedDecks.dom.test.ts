@@ -1,5 +1,5 @@
 import { testContext, type TestContext } from '#lib/testing/context.ts';
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
 import en from '#lib/i18n/messages/en.json';
@@ -38,11 +38,9 @@ vi.mock('./sharedImport', async (importOriginal) => ({
 }));
 
 import {
-	approveSharedDeck,
 	listSharedDecks,
 	resolveDeckFile,
 	sharedDecksAdmin,
-	setRequireApproval,
 	type SharedDeck,
 	type SharedPreview
 } from '#lib/api/sharedDecks.ts';
@@ -155,19 +153,13 @@ describe('SharedDecks', () => {
 		expect(screen.queryByRole('button', { name: 'Download deck file' })).toBeNull();
 	});
 
-	it('a server admin sees the approval switch and the queue', async () => {
+	it("a server admin's approval queue is not here: it is in Server admin → Moderation (#367)", async () => {
 		ctx = testContext({ user: { admin: true } });
 		ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'zh', name: 'zh' } as never });
-		vi.mocked(sharedDecksAdmin).mockResolvedValue({ requireApproval: false, pending: [deck({ id: 9, name: 'Queued', status: 'pending' })] });
-		vi.mocked(setRequireApproval).mockResolvedValue({ requireApproval: true });
-		vi.mocked(approveSharedDeck).mockResolvedValue({ deck: deck({ id: 9 }) });
 		render(SharedDecks, { context: ctx.context });
-		const toggle = await screen.findByRole('checkbox', { name: 'New and updated decks wait for my approval' });
-		const queue = await screen.findByRole('list', { name: 'Waiting for approval' });
-		await fireEvent.click(within(queue).getByRole('button', { name: 'Approve' }));
-		await waitFor(() => expect(approveSharedDeck).toHaveBeenCalledWith(9));
-		await fireEvent.click(toggle);
-		await waitFor(() => expect(setRequireApproval).toHaveBeenCalledWith(true));
+		await screen.findByRole('link', { name: 'Animals' });
+		expect(screen.queryByRole('list', { name: 'Waiting for approval' })).toBeNull();
+		expect(sharedDecksAdmin).not.toHaveBeenCalled();
 	});
 });
 

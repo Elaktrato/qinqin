@@ -10,7 +10,7 @@ import type {
 	ProviderProblem,
 	UpdateAttempt
 } from '#lib/api/adminUpdate.ts';
-import { reauthError, reauthReady } from './reauth';
+import { reauthError } from './reauth';
 
 /** The image repository when QINQIN_IMAGE is not known. */
 export const DEFAULT_REPO = 'ghcr.io/elaktrato/qinqin';
@@ -92,15 +92,11 @@ export function backupLine(b: ApplyStatus['backup']): string {
 	return b.fresh ? line : `${line} ${need}`;
 }
 
+/** The apply sheet's own choices; the administrator's proof is the confirm sheet's (#367). */
 export interface ApplyForm {
 	confirm: boolean;
 	skipBackup: boolean;
-	password: string;
-	code: string;
-	needsCode: boolean;
 	busy: boolean;
-	/** A passkey confirmation instead of the password and code. */
-	passkey?: string;
 }
 
 /** Whether "Update now" may be pressed; the server checks everything again. */
@@ -110,8 +106,7 @@ export function canSubmit(s: ApplyStatus, f: ApplyForm): boolean {
 		s.target !== null &&
 		f.confirm &&
 		!f.busy &&
-		(s.backup.fresh || f.skipBackup) &&
-		reauthReady(f.password, f.needsCode, f.code, f.passkey)
+		(s.backup.fresh || f.skipBackup)
 	);
 }
 

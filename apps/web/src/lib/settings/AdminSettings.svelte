@@ -14,14 +14,15 @@
 	import AnnouncementsAdmin from '#lib/admin/AnnouncementsAdmin.svelte';
 	import DashboardAdmin from '#lib/admin/DashboardAdmin.svelte';
 	import EmailAdmin from '#lib/admin/EmailAdmin.svelte';
+	import GroupAdminDetail from '#lib/admin/GroupAdminDetail.svelte';
 	import GroupsAdmin from '#lib/admin/GroupsAdmin.svelte';
 	import HealthAdmin from '#lib/admin/HealthAdmin.svelte';
 	import InactivityAdmin from '#lib/admin/InactivityAdmin.svelte';
-	import InvitesAdmin from '#lib/admin/InvitesAdmin.svelte';
 	import MaintenanceAdmin from '#lib/admin/MaintenanceAdmin.svelte';
+	import ModerationAdmin from '#lib/admin/ModerationAdmin.svelte';
 	import OffsiteBackup from '#lib/admin/OffsiteBackup.svelte';
 	import PermissionDefaults from '#lib/admin/PermissionDefaults.svelte';
-	import RegistrationsAdmin from '#lib/admin/RegistrationsAdmin.svelte';
+	import SignupAdmin from '#lib/admin/SignupAdmin.svelte';
 	import SecurityAdmin from '#lib/admin/SecurityAdmin.svelte';
 	import ServerBackup from '#lib/admin/ServerBackup.svelte';
 	import SignInAdmin from '#lib/admin/SignInAdmin.svelte';
@@ -29,9 +30,10 @@
 	import UpdatesAdmin from '#lib/admin/UpdatesAdmin.svelte';
 	import UserOverview from '#lib/admin/UserOverview.svelte';
 	import { ADMIN_SECTION_LABELS, adminHomeHref, parseAdminSection } from '#lib/admin/sections.ts';
-	import CorrectionQueue from '#lib/corrections/CorrectionQueue.svelte';
+	import AiCustomEndpoints from '#lib/settings/AiCustomEndpoints.svelte';
+	import LanguageManager from '#lib/settings/LanguageManager.svelte';
+	import PackManager from '#lib/settings/PackManager.svelte';
 	import DefaultsEditor from '#lib/groups/defaults/DefaultsEditor.svelte';
-	import ReportsQueue from '#lib/safety/ReportsQueue.svelte';
 
 	const section = $derived(parseAdminSection(page.url.searchParams.get('section')));
 	const userId = $derived(Number(page.url.searchParams.get('id')));
@@ -48,6 +50,8 @@
 		<AdminUserNew />
 	{:else if section === 'audit'}
 		<AdminAudit />
+	{:else if section === 'groups' && userId > 0}
+		{#key userId}<GroupAdminDetail id={userId} />{/key}
 	{:else}
 		<PageHead title={ADMIN_SECTION_LABELS[section]} back={adminHomeHref()} backLabel={t('admin.section.home')} />
 		{#if section === 'dashboard'}
@@ -59,8 +63,7 @@
 		{:else if section === 'groups'}
 			<GroupsAdmin />
 		{:else if section === 'signups'}
-			<RegistrationsAdmin />
-			<InvitesAdmin />
+			<SignupAdmin />
 		{:else if section === 'security'}
 			<SecurityAdmin />
 		{:else if section === 'signin'}
@@ -79,13 +82,18 @@
 		{:else if section === 'storage'}
 			<StorageAdmin />
 		{:else if section === 'reports'}
-			<ReportsQueue scope={{ kind: 'server' }} />
-			<CorrectionQueue scope={{ kind: 'server' }} />
+			<ModerationAdmin />
 		{:else if section === 'announcements'}
 			<AnnouncementsAdmin />
 			<MaintenanceAdmin />
 		{:else if section === 'inactivity'}
 			<InactivityAdmin />
+		{:else if section === 'packs'}
+			<PackManager />
+		{:else if section === 'languages'}
+			<LanguageManager />
+		{:else if section === 'ai'}
+			<AiCustomEndpoints />
 		{/if}
 	{/if}
 </div>
