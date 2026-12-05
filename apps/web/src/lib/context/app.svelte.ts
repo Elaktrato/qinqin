@@ -39,6 +39,9 @@ export class AppContext {
 	readonly fonts: PackFaces;
 	/** The number of unsent reviews the sign-out dialog is asking about; null = no dialog. */
 	logoutPrompt = $state<number | null>(null);
+	/** True once a client-side navigation has happened in this visit; false while the visit's first page shows. The
+	 * first page mounts after the app boots, so its own afterNavigate misses the 'enter' (#356: /study). */
+	navigated = $state(false);
 	#session = $state.raw<Session | null>(null);
 	// The stop of the running start(); null while not started.
 	#stop: (() => void) | null = null;

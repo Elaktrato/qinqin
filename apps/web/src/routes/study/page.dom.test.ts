@@ -17,8 +17,10 @@ afterEach(() => {
 	vi.clearAllMocks();
 });
 
-function mount() {
+// navigated: a client navigation has already happened in this visit (the usual case for these tests).
+function mount(navigated = true) {
 	const ctx = testContext();
+	ctx.app.navigated = navigated;
 	ctx.session.features.set({
 		list: [
 			{ id: FLASHCARDS_ID, enabled: true },
@@ -61,5 +63,12 @@ describe('/study', () => {
 			cleanup();
 			hooks.length = 0;
 		}
+	});
+
+	it('the first page of a visit (mounted after the app booted, so its afterNavigate misses "enter") shows the modal', () => {
+		expect(testContext().app.navigated).toBe(false);
+		expect(mount(false).session.studyModal.open).toBe(true);
+		cleanup();
+		expect(mount(true).session.studyModal.open).toBe(false);
 	});
 });

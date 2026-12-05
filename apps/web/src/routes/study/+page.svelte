@@ -6,21 +6,28 @@
 	// A direct visit (a bookmark, a reminder, a push or email link) or a programmatic open (the session's
 	// missing-setup redirect, `goto('/study')`) still opens the study modal, now over this page; following the
 	// Study place from the bar or Back does not.
+	import { onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
-	import { useSession } from '$lib/context/context';
+	import { useApp, useSession } from '$lib/context/context';
 	import { frameSections, membersOf, STUDY_ID } from '$lib/frame/sections';
 	import { t } from '$lib/i18n';
 	import { pageTitle } from '$lib/routing/pageTitle';
 	import { Button, IconTile } from '$lib/ui';
 
+	const app = useApp();
 	const session = useSession();
 
 	const sections = $derived(frameSections(session.features, session.workspaces.current?.language ?? null));
 	const members = $derived(membersOf(STUDY_ID, sections));
 	const canStudy = $derived(members.some((m) => m.id === 'flashcards'));
 
+	// A later navigation here: afterNavigate runs after the layout's, which closes the modal on every navigation.
 	afterNavigate(({ type }) => {
 		if ((type === 'enter' || type === 'goto') && session.alive) session.studyModal.show();
+	});
+	// The visit's first page: it mounts after the app boots, when the 'enter' has already gone by.
+	onMount(() => {
+		if (!app.navigated && session.alive) session.studyModal.show();
 	});
 </script>
 

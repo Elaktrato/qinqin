@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { errorText } from '$lib/api/apiErrors';
 	import { onDestroy, onMount, untrack } from 'svelte';
-	import { afterNavigate, goto } from '$app/navigation';
+	import { afterNavigate, beforeNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { APP_NAME } from '$lib/frame/app';
 	import { isShell, startIncoming, startNative, type IncomingHandle } from '$lib/native';
@@ -135,6 +135,9 @@
 	// elsewhere) closes it; the modal's own navigations close it first and
 	// reopen it once they land (session.studyModal.show after goto).
 	afterNavigate(() => app.session?.studyModal.hide());
+	beforeNavigate(({ type }) => {
+		if (type !== 'leave') app.navigated = true;
+	});
 	// The announcements (#320): a full session loads them once and again when the tab comes back into view.
 	$effect(() => {
 		const s = signedIn && !restricted ? session : null;
