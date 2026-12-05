@@ -129,4 +129,16 @@ No new strings.
 
 ## Execution record
 
-(filled in at the end)
+- Commits: plan; server (cookie gate, cookie-mode sign-in, move route, route walk); contract 138; web (client,
+  store, worker, add-on, e2e plumbing); wiki + Android flush; reset page fix; token split + review fixes (server,
+  contract); web follow-up (32-hex key, no stored token, locked move); docs; second-review fixes; e2e fix.
+- Red phases seen: Go cookie tests and the route walk before the gate existed; 19 web failures against the old
+  client; the reset DOM test against the old page; the split (compile failures in auth/api tests, then 2 contract
+  cases); 6 web failures (32-hex partition, refused token answer, locked move, warned refusal). Not seen red: the
+  second-review tests (crowded `__Host-` cookie, `private, no-cache`, `LiveSession`): they first ran after the fix,
+  because the Go lock was busy.
+- The route walk was checked by mutation (letting `same-site` through): 1567 failures.
+- Security review 1 (14 findings, no critical or high): 1, 2, 3, 4, 5, 7, 8, 9, 10, 13, 14 fixed; 6 by the same change
+  as 2; 11 and 12 ruled. Review 2 (7 findings, no critical or high): 1, 2, 3, 6 fixed; 4 release note; 5 by the
+  single query; 7 ruled.
+- Local follow-up stays: the Android shell was not built or run here.

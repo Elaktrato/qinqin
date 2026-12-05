@@ -36,13 +36,6 @@ test('signing in sets an HttpOnly cookie the page cannot read; signing out clear
 	expect(asKey.status).toBe(401);
 	const asBearer = await fetch(`${baseURL}/api/auth/me`, { headers: { authorization: `Bearer ${cookies[0].value}` } });
 	expect(asBearer.status).toBe(401);
-	// A page script that signs in without the header still gets no token (Sec-Fetch-Site: same-origin).
-	const scripted = await page.evaluate(async ([u, p]) => {
-		const res = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: u, password: p }) });
-		return Object.keys(await res.json());
-	}, [learner.username, learner.password]);
-	expect(scripted).toContain('session');
-	expect(scripted).not.toContain('token');
 
 	await page.reload();
 	await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
@@ -52,6 +45,14 @@ test('signing in sets an HttpOnly cookie the page cannot read; signing out clear
 	await expect(page).toHaveURL(/\/login$/);
 	await expect.poll(async () => (await context.cookies()).filter((c) => SESSION_COOKIE.test(c.name)).length).toBe(0);
 	expect(await page.evaluate(() => localStorage.getItem('qinqin.sessionKey'))).toBeNull();
+
+	// A page script that signs in without the header still gets no token (Sec-Fetch-Site: same-origin).
+	const scripted = await page.evaluate(async ([u, p]) => {
+		const res = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: u, password: p }) });
+		return Object.keys(await res.json());
+	}, [learner.username, learner.password]);
+	expect(scripted).toContain('session');
+	expect(scripted).not.toContain('token');
 });
 
 test('a session kept by an earlier version moves to the cookie without signing in again', async ({ browser, baseURL, learner }) => {
