@@ -1,12 +1,10 @@
-// The words of the trainer's ids: catalogue text for each writing system, chart group, mastery and mode.
+// The words of the trainer's ids: catalogue text for each writing system, chart group and mode.
 
 import { labelRecord } from '#lib/i18n/index.ts';
-import type { Mastery } from './chart';
 import type { Mode, SystemId } from './types';
 
 export const systemLabel = (id: string): string => (Object.hasOwn(SYSTEMS, id) ? SYSTEMS[id as SystemId] : id);
 export const groupLabel = (id: string): string => (Object.hasOwn(GROUPS, id) ? GROUPS[id] : id);
-export const masteryLabel = (m: Mastery): string => MASTERY[m];
 export const modeLabel = (m: Mode): string => MODES[m];
 export const modeHint = (m: Mode): string => MODE_HINTS[m];
 export const keyboardNote = (id: string): string => (Object.hasOwn(KEYBOARD, id) ? KEYBOARD[id as SystemId] : '');
@@ -29,12 +27,6 @@ const GROUPS: Readonly<Record<string, string>> = labelRecord({
 	vowel: 'scripts.group.vowel',
 	compound: 'scripts.group.compound',
 	signs: 'scripts.group.signs'
-} as const);
-
-const MASTERY = labelRecord({
-	unseen: 'scripts.mastery.unseen',
-	learning: 'scripts.mastery.learning',
-	known: 'scripts.mastery.known'
 } as const);
 
 const MODES = labelRecord({

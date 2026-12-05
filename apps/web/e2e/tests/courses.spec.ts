@@ -51,6 +51,11 @@ test('a learner finishes the first word lesson of the course and the path moves 
 	await expect(page).toHaveURL(/\/courses\/play\/e2e-zh-course\/first\/words-1$/);
 	// Full screen: no bottom bar.
 	await expect(page.getByRole('navigation', { name: 'Main' })).toHaveCount(0);
+	// The lesson's start page (#360): its words and parts, then Start lesson.
+	await expect(page.getByRole('heading', { level: 1, name: 'New words 1' })).toBeVisible();
+	await expect(page.getByRole('region', { name: "You'll learn" })).toBeVisible();
+	await expectNoSidewaysScroll(page, 'the lesson start');
+	await page.getByRole('button', { name: 'Start lesson' }).click();
 	await expect(page.getByRole('progressbar', { name: 'Lesson progress' })).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the lesson player');
 
@@ -101,8 +106,7 @@ test('a learner who knows some finds their place through the section exams (#224
 	// Back on the roadmap: level 1 is skipped (its words marked known), the learner starts in level 2.
 	await expect(page).toHaveURL(/\/courses$/);
 	await expect(page.getByRole('link', { name: 'Continue: New words 1' })).toHaveAttribute('href', '/courses/play/e2e-zh-course/second/words-1');
-	const first = page.getByRole('heading', { level: 3, name: 'First words' }).locator('xpath=ancestor::li[1]');
-	await expect(first.getByText('Skipped')).toBeVisible();
+	await expect(page.getByRole('button', { name: /^First words/ })).toContainText('Skipped');
 	await expect(page.getByRole('link', { name: 'Already know some? Find your place' })).toHaveCount(0);
 });
 
@@ -123,6 +127,5 @@ test('a failed unit test shows what to review, keeps progress and can be taken a
 	await answerTest(page, true);
 	await expect(page.getByRole('heading', { level: 1, name: 'Passed' })).toBeVisible();
 	await page.getByRole('link', { name: 'Back to the course' }).click();
-	const first = page.getByRole('heading', { level: 3, name: 'First words' }).locator('xpath=ancestor::li[1]');
-	await expect(first.getByText('Skipped')).toBeVisible();
+	await expect(page.getByRole('button', { name: /^First words/ })).toContainText('Skipped');
 });

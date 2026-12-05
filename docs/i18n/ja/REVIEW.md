@@ -1,5 +1,31 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## Course lessons, decks and cards, grammar, scripts (2026-12-05, #360)
+
+The 82 new or changed keys of the course stream and a lesson's start (`courses.stream.*`, `courses.start.*`,
+`courses.roadmap.noneTitle`), the answer rows (`common.answer.*`), `common.action.done`, the grammar list and point
+(`grammar.browse.*`, `grammar.lesson.*`), the scripts chart's actions (`scripts.practice.*`), the deck list
+(`flashcards.list.*`), one deck's page (`flashcards.deck.*`), one word's cards (`flashcards.word.*`) and the tab titles
+(`flashcards.title.*`). Two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) read them, with
+each place described and the glossary. **Agent reviews only; no person has reviewed these strings.** Applied (both
+reviewers agreed unless a name is given):
+
+- Glossary terms: 不正解 beside 正解 (`common.answer.notQuite`); lesson is レッスン, not 課 (`start.learn`,
+  `start.grammarPoint`, `start.where` 「{unit}／レッスン{n}」); suspended is 出題停止中 (`deck.due.suspended`,
+  `deck.tab.suspended`); エクスポート (`deck.export`); フィルター (`deck.filters`); 級別デッキ (`list.readySub`); due is
+  復習予定 (`deck.tab.due`, `list.nothingDue`, `browse.due`).
+- Spacing: no space around counters or Latin text, full-width ・ and ： (`start.grammar`, `start.words`, `deck.kinds`,
+  `deck.meta` 「{words}・{cards}・復習予定{due}枚」, `deck.metaVacation`, `list.searchAll` 「全{n}枚のカードを検索」,
+  `list.ankiSub`, `lesson.nextReview` 「次回：{when}」).
+- `scripts.practice.startDue` 「{mode}・復習{count}件」 (the word for due was missing).
+- `start.begin` 「レッスンを開始」; `start.part.say` 「単語を発音する」; `stream.toTake` 「未受講」; `deck.due.now` 「今すぐ」;
+  `word.deleteQuestion`, `word.gone`, `word.make` 「作成するカード」; `practice.more` 「ほかの練習方法」.
+- Where they differed: `start.part.meet`, `start.part.characters` 「単語を覚える」, 「文字を覚える」 (R1; R2 「〜を知る」);
+  `list.emptyText` 「自分の級に合ったデッキ…」 (R1; R2 「今の実力に合った」); `word.inDeck` 「「{deck}」内」 (R2);
+  `lesson.dueNow` 「今すぐ復習」 (R2; R1 「復習予定」).
+- One reviewer, applied: `list.ready`, `list.readyAction`, `title.ready` 「用意されたデッキ」 (R1); `browse.emptyTitle`
+  (R1); `start.part.read` 「本文を読む」, `deck.deleteDeckText`, `deck.emptyText` (R2). The rest OK from both.
+
 ## Home and the Study hub (2026-12-05, #358)
 
 The 62 new keys of Home's head (`app.home.*`), the start offer (`app.home.start.*`), the Study all sheet

@@ -85,7 +85,19 @@ describe('the lesson player (#222)', () => {
 			] })
 		);
 		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'words-1' } }, context: ctx.context });
+		// The start page (#360, LessonStart): where the lesson sits, its words with their meaning, its parts.
+		expect(await screen.findByRole('heading', { level: 1, name: 'New words 1' })).toBeTruthy();
+		expect(document.querySelector('.lesson-start .bar')?.textContent).toContain('hello · lesson 2');
+		expect(screen.getByText('2 new words')).toBeTruthy();
+		const learn = screen.getByRole('region', { name: "You'll learn" });
+		expect([...learn.querySelectorAll('li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim())).toEqual(['你好 hello', '谢谢 thanks']);
+		const steps = screen.getByRole('region', { name: 'Steps' });
+		expect([...steps.querySelectorAll('li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim())).toEqual(['1 Meet the words', '2 Practise']);
+		expect(screen.queryByRole('progressbar')).toBeNull();
+		expect(recorded.map((e) => (e.payload as { kind: string }).kind)).toEqual(['lesson-started']);
+		await fireEvent.click(screen.getByRole('button', { name: 'Start lesson' }));
 		await screen.findByLabelText('New word');
+		expect(screen.getByRole('progressbar', { name: 'Lesson progress' })).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
 		await answerAll();

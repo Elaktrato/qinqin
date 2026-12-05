@@ -1,5 +1,28 @@
 # Review record: German interface catalogue (de, #144)
 
+## Course lessons, decks and cards, grammar, scripts (2026-12-05, #360)
+
+The 82 new or changed keys of the course stream and a lesson's start (`courses.stream.*`, `courses.start.*`,
+`courses.roadmap.noneTitle`), the answer rows (`common.answer.*`), `common.action.done`, the grammar list and point
+(`grammar.browse.*`, `grammar.lesson.*`), the scripts chart's actions (`scripts.practice.*`), the deck list
+(`flashcards.list.*`), one deck's page (`flashcards.deck.*`), one word's cards (`flashcards.word.*`) and the tab titles
+(`flashcards.title.*`). Two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) read them, with
+each place described and the glossary. **Agent reviews only; no person has reviewed these strings.** Applied (both
+reviewers agreed unless a name is given):
+
+- Glossary terms: suspended is „ausgesetzt“ (`deck.due.suspended`, `deck.tab.suspended`); level is „Stufe“ and level
+  decks are „Stufendecks“ (`list.emptyText`, `list.readySub`).
+- `word.deleteText`: a sentence-initial „Ihr“ reads as Sie, so the text is now „Der Fortschritt dieser Karten …“.
+- `grammar.lesson.nextReview`: „nächste Wiederholung: {when}“ (the bare adjective had no noun).
+- `courses.stream.toTake`: „Noch offen“ (both rejected „abgelegt“ for a lesson; R1 „Noch offen“, R2 „Noch nicht
+  begonnen“).
+- `deck.deleteDeckText` names the deck „Allgemein“ in quotes; `list.ankiSub` „mit deinen bisherigen Wiederholungen“;
+  `title.word` „Karten zum Wort“; `start.part.say` „Die Wörter aussprechen“; `browse.noMatch` „Kein passender
+  Grammatikpunkt.“; `browse.searchPlaceholder` „… oder „bevor““; `practice.more` „Weitere Übungsarten“.
+- One reviewer, applied: `list.ready`, `list.readyAction`, `title.ready` „Vorgefertigte Decks“ (R2: „Fertige“ can
+  mean finished).
+- Not applied: `list.shared` „Geteiltes Deck finden“ (R1, improve). The rest OK from both.
+
 ## Home and the Study hub (2026-12-05, #358)
 
 The 62 new keys of Home's head (`app.home.streak.*`, `app.home.day.*`, `app.home.strip.label`, `app.home.level.*`,

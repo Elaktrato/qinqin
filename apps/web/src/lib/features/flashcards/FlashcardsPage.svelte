@@ -9,6 +9,8 @@
 	import SharedDecks from './shared/SharedDecks.svelte';
 	import SharedDeckDetail from './shared/SharedDeckDetail.svelte';
 	import AnkiImport from './anki/AnkiImport.svelte';
+	import ReadyDecks from './decks/ReadyDecks.svelte';
+	import WordCards from './decks/WordCards.svelte';
 	import { flashcardsTitle, parseDecodedFlashcardsRoute } from './route';
 
 	let { rest }: { rest: string } = $props();
@@ -28,6 +30,8 @@
 			<CardBrowser />
 		{:else if route.view === 'deck'}
 			<DeckDetail deckId={route.deckId} />
+		{:else if route.view === 'word'}
+			<WordCards deckId={route.deckId} entryId={route.entryId} />
 		{:else if route.view === 'settings'}
 			<DeckSettingsView deckId={route.deckId} />
 		{:else if route.view === 'system-level'}
@@ -40,6 +44,8 @@
 			<SharedDeckDetail id={route.id} />
 		{:else if route.view === 'anki'}
 			<AnkiImport />
+		{:else if route.view === 'ready'}
+			<ReadyDecks />
 		{:else}
 			<DeckList />
 		{/if}

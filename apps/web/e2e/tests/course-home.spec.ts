@@ -29,6 +29,7 @@ test('a new learner starts the course from Home and comes back to the next lesso
 
 	await start.getByRole('button', { name: 'Start', exact: true }).click();
 	await expect(page).toHaveURL(/\/courses\/play\/e2e-zh-course\/first\/words-1$/);
+	await page.getByRole('button', { name: 'Start lesson' }).click();
 	for (let i = 0; i < 2; i++) {
 		await expect(page.getByLabel('New word')).toBeVisible();
 		await page.getByRole('button', { name: 'Continue' }).click();

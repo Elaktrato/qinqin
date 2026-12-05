@@ -59,7 +59,7 @@ test('export the shown cards as CSV and read it back; the selection as an Anki p
 	const dialog = page.getByRole('dialog', { name: msg('flashcards.browse.export.title', { count: 3 }) });
 	await expect(dialog).toBeVisible();
 	await expect(dialog.getByRole('radio', { name: new RegExp(msg('flashcards.browse.export.csv')) })).toBeChecked();
-	await dialog.getByRole('checkbox', { name: new RegExp(msg('flashcards.browse.export.scheduling')) }).check();
+	await dialog.getByRole('switch', { name: new RegExp(msg('flashcards.browse.export.scheduling')) }).click();
 	const csvDownload = page.waitForEvent('download');
 	await dialog.getByRole('button', { name: msg('flashcards.browse.export.confirm') }).click();
 	const csv = await csvDownload;
@@ -84,7 +84,7 @@ test('export the shown cards as CSV and read it back; the selection as an Anki p
 	await page.getByLabel(msg('flashcards.browse.selectAll', { count: 3 })).check();
 	await page.getByRole('button', { name: msg('flashcards.browse.export.open') }).click();
 	const anki = page.getByRole('dialog', { name: msg('flashcards.browse.export.title', { count: 3 }) });
-	await anki.getByRole('radio', { name: new RegExp(msg('flashcards.browse.export.apkg').replace(/[().]/g, '\\$&')) }).check();
+	await anki.getByRole('radio', { name: new RegExp(msg('flashcards.browse.export.apkg').replace(/[().]/g, '\\$&')) }).click();
 	await expect(anki.locator('[data-export-note]')).toHaveText(
 		msg('flashcards.browse.export.csvOnly', { count: 1, kinds: msg('study.cardType.listening') })
 	);

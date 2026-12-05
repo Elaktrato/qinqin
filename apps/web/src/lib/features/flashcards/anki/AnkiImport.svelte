@@ -16,7 +16,7 @@
 	import { getStudyData } from '#lib/studycore/data.ts';
 	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 	import { useSession } from '#lib/context/context.ts';
-	import { Button, Section, Select } from '#lib/ui/index.ts';
+	import { Button, PageHead, Row, SectionHeading, Select, StateNote } from '#lib/ui/index.ts';
 	import { flashcardsHref } from '../route';
 	import { ankiDeckOptions, mappingOptions, sampleWord } from './ankiView';
 
@@ -113,29 +113,28 @@
 	const deckOptions = $derived(ankiDeckOptions(decks));
 </script>
 
-<h1>{t('flashcards.anki.title')}</h1>
+<PageHead title={t('flashcards.anki.title')} back={flashcardsHref({ view: 'list' })} />
 <p class="muted">{t('flashcards.anki.hint')}</p>
 
 {#if workspaceId === null}
-	<p role="status">{t('flashcards.deck.noWorkspace')}</p>
+	<StateNote kind="no-workspace" text={t('flashcards.deck.noWorkspace')} />
 {:else if result !== null}
-	<Section title={t('flashcards.anki.doneTitle')}>
-		<dl class="done" role="status">
-			<dt>{t('flashcards.anki.doneCreated')}</dt>
-			<dd>{result.cardsCreated}</dd>
-			{#if result.cardsJoined > 0}<dt>{t('flashcards.anki.doneJoined')}</dt><dd>{result.cardsJoined}</dd>{/if}
-			{#if result.cardsAlready > 0}<dt>{t('flashcards.anki.doneAlready')}</dt><dd>{result.cardsAlready}</dd>{/if}
-			<dt>{t('flashcards.anki.doneReviews')}</dt>
-			<dd>{result.reviewsAdded}</dd>
-		</dl>
-		<div class="actions">
-			<Button href={flashcardsHref({ view: 'list' })} variant="primary">{t('flashcards.anki.back')}</Button>
+	<section aria-labelledby="anki-done">
+		<SectionHeading id="anki-done" text={t('flashcards.anki.doneTitle')} />
+		<div role="status">
+			<Row label={t('flashcards.anki.doneCreated')} value={String(result.cardsCreated)} />
+			{#if result.cardsJoined > 0}<Row label={t('flashcards.anki.doneJoined')} value={String(result.cardsJoined)} />{/if}
+			{#if result.cardsAlready > 0}<Row label={t('flashcards.anki.doneAlready')} value={String(result.cardsAlready)} />{/if}
+			<Row label={t('flashcards.anki.doneReviews')} value={String(result.reviewsAdded)} />
+		</div>
+		<div class="dock">
+			<Button href={flashcardsHref({ view: 'list' })} variant="primary" wide>{t('flashcards.anki.back')}</Button>
 			<Button variant="plain" onclick={again}>{t('flashcards.anki.another')}</Button>
 		</div>
-	</Section>
+	</section>
 {:else}
 	<label class="file">
-		<span>{t('flashcards.anki.file')}</span>
+		<span class="file-label">{t('flashcards.anki.file')}</span>
 		<input type="file" accept=".apkg,.colpkg,.csv,.tsv,.txt" disabled={busy !== ''} onchange={pick} />
 	</label>
 	{#if busy === 'reading'}<p role="status">{t('flashcards.anki.reading')}</p>{/if}
@@ -143,7 +142,8 @@
 
 	{#if preview !== null}
 		{@const c = preview.counts}
-		<Section title={t('flashcards.anki.found', { matched: c.matched, notes: c.notes })}>
+		<section aria-labelledby="anki-found">
+			<SectionHeading id="anki-found" text={t('flashcards.anki.found', { matched: c.matched, notes: c.notes })} />
 			{#if c.reviews > 0}<p>{t('flashcards.anki.reviews', { count: c.reviews })}</p>{/if}
 			{#if c.matched === 0}<p class="muted">{t('flashcards.anki.nothing')}</p>{/if}
 			{#if preview.unmatched.length > 0}
@@ -155,12 +155,13 @@
 			{#if c.withoutHistory > 0}<p class="small muted">{t('flashcards.anki.withoutHistory', { count: c.withoutHistory })}</p>{/if}
 			{#if c.otherCards > 0}<p class="small muted">{t('flashcards.anki.otherCards', { count: c.otherCards })}</p>{/if}
 			{#if c.media > 0}<p class="small muted">{t('flashcards.anki.media', { count: c.media })}</p>{/if}
-		</Section>
+		</section>
 
 		{#each preview.noteTypes as nt (nt.id)}
 			{@const m = mappings[nt.id] ?? nt.mapping}
 			{@const opts = mappingOptions(nt.fields)}
-			<Section title={nt.name} level={3}>
+			<section aria-labelledby="anki-nt-{nt.id}">
+				<SectionHeading id="anki-nt-{nt.id}" text={nt.name} level={3} />
 				<p class="small muted">{t('flashcards.anki.notes', { count: nt.notes })}</p>
 				<div class="mapping">
 					<Select
@@ -181,26 +182,20 @@
 					{/if}
 				</div>
 				{#if sampleWord(nt, m) !== ''}<p class="small">{t('flashcards.anki.sample', { word: sampleWord(nt, m) })}</p>{/if}
-			</Section>
+			</section>
 		{/each}
 
-		<Section>
-			<Select
-				label={t('flashcards.anki.into')}
-				bind:value={deck}
-				options={deckOptions}
-				disabled={busy !== ''}
-				onchange={() => void read()}
-			/>
+		<section class="into">
+			<Select label={t('flashcards.anki.into')} bind:value={deck} options={deckOptions} disabled={busy !== ''} onchange={() => void read()} />
 			{#if deck === 'anki' && preview.decks.length > 0}
 				<p class="small muted">{preview.decks.map((d) => d.name).join(' · ')}</p>
 			{/if}
-			<div class="actions">
-				<Button variant="primary" disabled={busy !== '' || c.matched === 0} onclick={() => void importNow()}>
-					{busy === 'importing' ? t('flashcards.anki.importing') : t('flashcards.anki.import', { count: c.matched })}
-				</Button>
-			</div>
-		</Section>
+		</section>
+		<div class="dock">
+			<Button variant="primary" wide busy={busy === 'importing'} disabled={busy !== '' || c.matched === 0} onclick={() => void importNow()}>
+				{busy === 'importing' ? t('flashcards.anki.importing') : t('flashcards.anki.import', { count: c.matched })}
+			</Button>
+		</div>
 	{/if}
 {/if}
 
@@ -208,63 +203,51 @@
 	.muted {
 		color: var(--readable-muted);
 	}
-
 	.small {
-		font-size: var(--font-size-label);
+		font-size: var(--font-size-xs);
 	}
-
+	p {
+		margin: var(--space-2) 0;
+	}
 	.file {
-		display: flex;
-		flex-wrap: wrap;
+		display: grid;
 		gap: var(--space-2);
-		align-items: center;
-		min-height: 44px;
+		min-height: var(--hit);
 		margin-block: var(--space-3);
+		padding-block: var(--space-2);
+		border-bottom: 1px solid var(--hair);
 	}
-
+	.file-label {
+		font-weight: var(--weight-strong);
+	}
 	.file input {
 		max-width: 100%;
 	}
-
 	.mapping {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
 		gap: var(--space-3);
 	}
-
 	.words {
 		overflow-wrap: anywhere;
 	}
-
 	summary {
-		min-height: 44px;
+		min-height: var(--hit);
 		display: flex;
 		align-items: center;
 		cursor: pointer;
 	}
-
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		align-items: center;
-		margin-top: var(--space-3);
+	.into {
+		margin-top: var(--space-4);
 	}
-
-	.done {
+	.dock {
 		display: grid;
-		grid-template-columns: auto auto;
-		justify-content: start;
-		gap: var(--space-1) var(--space-4);
-		margin: 0;
+		justify-items: center;
+		gap: var(--space-2);
+		margin-top: var(--space-4);
 	}
-
-	.done dd {
-		margin: 0;
-		font-weight: var(--weight-strong);
-	}
-
 	.error {
 		color: var(--readable-bad);
+		font-weight: var(--weight-strong);
 	}
 </style>

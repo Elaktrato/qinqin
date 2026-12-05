@@ -102,12 +102,23 @@ export function wordSuspended(row: Pick<DeckRow, 'vocab' | 'siblings'>): boolean
 	return cards.length > 0 && cards.every(isSuspended);
 }
 
+/** rowDue: what a word row says at its end (#360, DeckMine): suspended, not started yet, due now, or when. */
+export type RowDue = { kind: 'suspended' } | { kind: 'notStarted' } | { kind: 'now' } | { kind: 'later'; at: string };
+
+export function rowDue(row: DeckRow, now: Date): RowDue {
+	if (wordSuspended(row)) return { kind: 'suspended' };
+	if (row.nextDue === null) return { kind: 'notStarted' };
+	return instant(row.nextDue) <= now.getTime() ? { kind: 'now' } : { kind: 'later', at: row.nextDue };
+}
+
 export interface RowQuery {
 	text: string;
 	state: WordState | 'all';
 	kind: StudyCardKind | 'all';
 	dueNow: boolean;
 	sort: 'added' | 'due' | 'state';
+	/** Only words with a suspended card (the deck page's Suspended tab, #360). */
+	suspended?: boolean;
 }
 
 const STATE_ORDER = new Map(WORD_STATES.map(({ state }, i) => [state, i]));
@@ -125,7 +136,8 @@ export function filterRows(rows: readonly DeckRow[], q: RowQuery, now: Date): De
 			(needle === '' || row.search.includes(needle)) &&
 			(q.state === 'all' || row.state === q.state) &&
 			(q.kind === 'all' || hasKind(row, q.kind)) &&
-			(!q.dueNow || (row.nextDue !== null && instant(row.nextDue) <= nowMs))
+			(!q.dueNow || (row.nextDue !== null && instant(row.nextDue) <= nowMs)) &&
+			(!q.suspended || row.suspended > 0)
 	);
 	const byId = (a: DeckRow, b: DeckRow) => a.entryId - b.entryId;
 	switch (q.sort) {

@@ -10,6 +10,9 @@ import {
 	STAGES,
 	STAGE_INFO,
 	charStage,
+	grammarStage,
+	scriptStage,
+	SCRIPT_KNOWN_BOX,
 	isMatureOrBeyond,
 	stageToken,
 	wordStage,
@@ -60,5 +63,26 @@ describe('stages (stages/stages.json)', () => {
 		for (const stage of STAGES) {
 			expect(isMatureOrBeyond(stage), stage).toBe(fixture.matureOrBeyond[stage]);
 		}
+	});
+
+	for (const c of fixture.grammar.cases) {
+		it(`grammar points: ${c.name}`, () => {
+			expect(grammarStage(c.practised, c.schedule)).toBe(c.expect);
+		});
+	}
+
+	it('script letters: the known box', () => {
+		expect(SCRIPT_KNOWN_BOX).toBe(fixture.scripts.knownBox);
+	});
+
+	for (const c of fixture.scripts.cases) {
+		it(`script letters: box ${c.box}`, () => {
+			expect(scriptStage(c.box)).toBe(c.expect);
+		});
+	}
+
+	it('script letters: a box past the last is Mastered, a negative one New', () => {
+		expect(scriptStage(9)).toBe('mastered');
+		expect(scriptStage(-1)).toBe('new');
 	});
 });

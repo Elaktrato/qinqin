@@ -1,5 +1,6 @@
 <script lang="ts">
-	// The watch-out line of a grammar point (#375): the learner's own journal corrections that
+	// The watch-out line of a grammar point (#375; restyled for the GrammarPoint board, #360: a section heading, the
+	// learner's own sentence struck through, the correction and the entry under it): the learner's own journal corrections that
 	// match the point, each linked to its entry. Shown only in a workspace of the lesson's language
 	// with the journal switched on, and only when something matches; nothing at all when nothing
 	// matches, offline or when the request fails (the lesson does not depend on it). The quote and
@@ -7,6 +8,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDay } from '#lib/i18n/format.ts';
 	import Msg from '#lib/ui/Msg.svelte';
+	import SectionHeading from '#lib/ui/SectionHeading.svelte';
 	import { useSession } from '#lib/context/context.ts';
 	import { journalHref } from '#lib/features/journal/route.ts';
 	import { loadWatchOut, type WatchOut, type WatchOutItem } from './watchOut';
@@ -52,77 +54,67 @@
 </script>
 
 {#if data && data.items.length > 0}
-	<aside class="watch-out" aria-labelledby="grammar-watch-out">
-		<h2 id="grammar-watch-out">{t('grammar.watchOut.title')}</h2>
-		<p class="intro">{t('grammar.watchOut.intro')}</p>
+	<section class="watch-out" aria-labelledby="grammar-watch-out">
+		<SectionHeading id="grammar-watch-out" text={t('grammar.watchOut.title')} />
 		<ul>
 			{#each data.items as item (item.entryId + ':' + item.annotationId)}
 				<li>
+					<p class="quote" lang={textLang}>{item.quote}</p>
 					<p class="fix">
 						<Msg key="grammar.watchOut.fix" args={{ quote: item.quote, correction: item.correction }}>
-							{#snippet quote(text: string)}<span class="quote" lang={textLang}>{text}</span>{/snippet}
+							{#snippet quote(text: string)}<span lang={textLang}>{text}</span>{/snippet}
 							{#snippet correction(text: string)}<span class="correction" lang={textLang}>{text}</span>{/snippet}
 						</Msg>
+						· <a href={journalHref({ view: 'entry', id: item.entryId })}>{entryName(item)}</a>
 					</p>
-					<a href={journalHref({ view: 'entry', id: item.entryId })}>{entryName(item)}</a>
 				</li>
 			{/each}
 		</ul>
 		{#if data.more > 0}
 			<p class="more">{t('grammar.watchOut.more', { count: data.more })}</p>
 		{/if}
-	</aside>
+	</section>
 {/if}
 
 <style>
-	/* The current design: a rule in the warning colour, as the pattern has one in the accent (#106); no box. */
-	.watch-out {
-		margin-block: 0 var(--space-4);
-		padding-inline-start: var(--space-3);
-		box-shadow: inset 2px 0 0 var(--warn);
-	}
-
-	h2 {
-		margin-block: 0 var(--space-1);
-		font-size: var(--font-size-m);
-	}
-
-	.intro,
-	.more {
-		margin-block: 0 var(--space-1);
-		font-size: var(--font-size-s);
-		color: var(--readable-muted);
-	}
-
 	ul {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
 
-	li + li {
-		margin-top: var(--space-2);
+	li {
+		padding-block: var(--space-3);
+		border-bottom: 1px solid var(--hair);
 	}
 
-	.fix {
+	p {
 		margin: 0;
 		overflow-wrap: anywhere;
 	}
 
 	.quote {
+		font-size: var(--font-size-l);
 		text-decoration: line-through;
 		text-decoration-color: var(--readable-muted);
 	}
 
+	.fix,
+	.more {
+		font-size: var(--font-size-s);
+		color: var(--readable-muted);
+	}
+
+	.more {
+		margin-top: var(--space-2);
+	}
+
 	.correction {
-		font-weight: var(--weight-medium);
+		color: var(--text);
+		font-weight: var(--weight-bold);
 	}
 
 	a {
-		display: inline-flex;
-		align-items: center;
-		min-height: var(--hit);
-		font-size: var(--font-size-s);
 		overflow-wrap: anywhere;
 	}
 

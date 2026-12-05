@@ -1,24 +1,20 @@
-// The chart view's model: the items of a system by group, each with how well it is known.
+// The chart view's model: the items of a system by group, each with its stage (#360) and whether it is due.
 
+import { scriptStage, type Stage } from '#lib/stages/stages.ts';
 import { isDue, isKnown, type ItemState } from './progress';
 import type { ScriptItem, ScriptSystem } from './types';
 
-export type Mastery = 'unseen' | 'learning' | 'known';
-
 export interface ChartCell {
 	item: ScriptItem;
-	mastery: Mastery;
+	/** The letter's stage from its box (lib/stages scriptStage, #360). */
+	stage: Stage;
+	known: boolean;
 	due: boolean;
 }
 
 export interface ChartGroup {
 	id: string;
 	cells: ChartCell[];
-}
-
-export function masteryOf(state: ItemState | undefined): Mastery {
-	if (state === undefined) return 'unseen';
-	return isKnown(state) ? 'known' : 'learning';
 }
 
 /** chartGroups: the system's groups in order (an empty one is left out), their cells in chart order. */
@@ -28,7 +24,10 @@ export function chartGroups(system: ScriptSystem, map: ReadonlyMap<string, ItemS
 			id,
 			cells: system.items
 				.filter((item) => item.group === id)
-				.map((item) => ({ item, mastery: masteryOf(map.get(item.id)), due: isDue(map.get(item.id), now) }))
+				.map((item) => {
+					const state = map.get(item.id);
+					return { item, stage: scriptStage(state?.box ?? null), known: isKnown(state), due: isDue(state, now) };
+				})
 		}))
 		.filter((g) => g.cells.length > 0);
 }

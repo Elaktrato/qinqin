@@ -1,5 +1,5 @@
 // Flow: suspending cards (#302, docs/contracts/study/suspend.json). In a session S (or the card menu, #359) takes the card out
-// and Back (Z) undoes it with Unsuspend; the entry page suspends the word; the decks list counts it apart; the card
+// and Back (Z) undoes it with Unsuspend; the entry page suspends the word; the deck page counts it apart; the card
 // browser (#305) unsuspends a selection. Each step checks the card row the server holds: `extra.suspended`.
 
 import { expect, test } from '../support/fixtures';
@@ -56,7 +56,7 @@ test('suspend a card in a session, then undo it from Back', async ({ page, learn
 	await expect(page.getByText(msg('study.session.count', { position: 1, total: 2 }))).toBeVisible();
 });
 
-test('the entry page suspends a word, the decks list counts it, the card browser brings it back', async ({ page, learner }) => {
+test('the entry page suspends a word, the deck page counts it, the card browser brings it back', async ({ page, learner }) => {
 	await addCards(learner, 'ja', [
 		{ kind: 'vocab', written: '学校', reviewedDaysAgo: 3 },
 		{ kind: 'vocab', written: '水' }
@@ -70,7 +70,8 @@ test('the entry page suspends a word, the decks list counts it, the card browser
 	await expect(page.getByRole('button', { name: msg('entry.study.unsuspend') })).toBeVisible();
 	await expect.poll(() => suspendedIds(learner, ws)).toEqual([`c-vocab-${entry}`]);
 
-	await page.goto('/flashcards');
+	// The deck's own page counts it (#360: the deck list shows what is due only).
+	await page.goto('/flashcards/deck/general');
 	await expect(page.getByText(msg('flashcards.deck.suspendedCount', { count: 1 })).first()).toBeVisible();
 
 	// The card browser (#305): the Suspended filter lists the card; Unsuspend brings it back, undoable from the toast.

@@ -57,23 +57,23 @@ describe('the writing-system trainer page', () => {
 		open('ja');
 		render(ScriptsPage, { props: { rest: '' }, context: ctx.context });
 		expect(await screen.findByRole('link', { name: 'Katakana' })).toBeTruthy();
-		expect(screen.getByRole('button', { name: 'あ, a, Not seen yet' })).toBeTruthy();
+		expect(screen.getByRole('button', { name: 'あ, a, Not studied' })).toBeTruthy();
 		expect(screen.getByRole('heading', { name: 'With dakuten' })).toBeTruthy();
-		for (const mode of ['Recognise', 'Recall', 'Read', 'Type']) expect(screen.getByRole('link', { name: mode })).toBeTruthy();
+		for (const mode of ['Recognise', 'Recall', 'Read', 'Type']) expect(screen.getByRole('link', { name: new RegExp(`^${mode}`) })).toBeTruthy();
 		expect(primaryActions(document.body)).toHaveLength(1);
 	});
 
 	it('marks what the event log says is known', async () => {
 		open('ja', known('hiragana:あ'));
 		render(ScriptsPage, { props: { rest: '' }, context: ctx.context });
-		expect(await screen.findByRole('button', { name: /^あ, a, Known/ })).toBeTruthy();
-		expect(screen.getByText('1 / 104')).toBeTruthy();
+		expect(await screen.findByRole('button', { name: /^あ, a, Young/ })).toBeTruthy();
+		expect(screen.getByText('1 of 104 known')).toBeTruthy();
 	});
 
 	it('shows the katakana chart by its route', async () => {
 		open('ja');
 		render(ScriptsPage, { props: { rest: 'katakana' }, context: ctx.context });
-		expect(await screen.findByRole('button', { name: 'ア, a, Not seen yet' })).toBeTruthy();
+		expect(await screen.findByRole('button', { name: 'ア, a, Not studied' })).toBeTruthy();
 	});
 
 	it('opens the detail of a cell', async () => {
@@ -195,11 +195,11 @@ describe('the kana trainer with romaji hidden (#284)', () => {
 	it('the chart has no romaji labels, a tap shows the romaji, and the romaji-answer modes are gone', async () => {
 		openHidden();
 		const { container } = render(ScriptsPage, { props: { rest: '' }, context: ctx.context });
-		const cell = await screen.findByRole('button', { name: 'あ, Not seen yet' });
+		const cell = await screen.findByRole('button', { name: 'あ, Not studied' });
 		expect(container.querySelector('.cell .roman')).toBeNull();
-		expect(screen.queryByRole('link', { name: 'Recognise' })).toBeNull();
-		expect(screen.queryByRole('link', { name: 'Read' })).toBeNull();
-		expect(screen.getByRole('link', { name: 'Recall' })).toBeTruthy();
+		expect(screen.queryByRole('link', { name: /^Recognise/ })).toBeNull();
+		expect(screen.queryByRole('link', { name: /^Read/ })).toBeNull();
+		expect(screen.getByRole('link', { name: /^Recall/ })).toBeTruthy();
 		expect(screen.getByTestId('romaji-hidden')).toBeTruthy();
 		await fireEvent.click(cell);
 		expect(container.querySelector('.detail .sound')?.textContent).toBe('a');

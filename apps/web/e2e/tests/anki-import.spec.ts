@@ -9,7 +9,7 @@ const csv = 'Word,Reading,Meaning\n学校,がっこう,school\n水,みず,water\
 
 test('import a text export from Anki into a deck, then again without duplicates', async ({ page }) => {
 	await page.goto('/flashcards');
-	await page.getByRole('link', { name: msg('flashcards.anki.link') }).click();
+	await page.getByRole('link', { name: new RegExp(`^${msg('flashcards.anki.title')}`) }).click();
 	await expect(page.getByRole('heading', { level: 1, name: msg('flashcards.anki.title') })).toBeVisible();
 
 	const file = { name: 'my words.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) };
@@ -32,5 +32,5 @@ test('import a text export from Anki into a deck, then again without duplicates'
 
 	// The deck list shows the new deck once a pull round has shipped it (the same-second rule).
 	await page.getByRole('link', { name: msg('flashcards.anki.back') }).click();
-	await expect(page.getByRole('link', { name: 'my words', exact: true })).toBeVisible();
+	await expect(page.getByRole('link', { name: /^my words / })).toBeVisible();
 });

@@ -19,23 +19,23 @@ vi.mock('../commands/cards', async (importOriginal) => ({
 	unskipKind: vi.fn()
 }));
 vi.mock('#lib/api/entryBases.ts', () => ({ loadEntryBases: vi.fn() }));
+vi.mock('../commands/decks', async (importOriginal) => ({
+	...(await importOriginal<typeof import('../commands/decks')>()),
+	renameDeck: vi.fn(),
+	deleteDeck: vi.fn()
+}));
 
 import { loadEntryBases } from '#lib/api/entryBases.ts';
 import type { EntryBase } from '#lib/api/types.ts';
 import { loadStudyHistory } from '#lib/studycore/data.ts';
-import {
-	deleteCards,
-	dropSiblingCards,
-	moveCards,
-	restoreCards,
-	skipKind,
-	unskipKind
-} from '../commands/cards';
+import { deleteCards, dropSiblingCards, moveCards, restoreCards, skipKind, unskipKind } from '../commands/cards';
+import { deleteDeck, renameDeck } from '../commands/decks';
 import { SESSION_CONFIG_KEY } from '../session/session';
 import { defaultSetup } from '../setup/setup';
 import type { Deck, StudyCard } from '#lib/studycore/types.ts';
 import { primaryActions } from '#lib/ui/testing/primary.ts';
 import DeckDetail from './DeckDetail.svelte';
+import WordCards from './WordCards.svelte';
 
 let ctx: TestContext = testContext();
 beforeEach(() => {
@@ -136,33 +136,28 @@ afterEach(() => {
 
 async function open(deckId = 'd1'): Promise<void> {
 	render(DeckDetail, { props: { deckId }, context: ctx.context });
-	await screen.findByRole('link', { name: '好' });
+	await screen.findByRole('heading', { level: 1, name: deckId === 'd1' ? 'Verbs' : /./ });
 }
 const wordRows = () => [...document.querySelectorAll('li[data-entry]')];
 const written = () => wordRows().map((li) => li.getAttribute('data-entry'));
+const rowOf = (entry: number) => document.querySelector(`li[data-entry="${entry}"]`) as HTMLElement;
 
-describe('DeckDetail', () => {
-	it('has one primary Study; filters and move are base underlines', async () => {
-		await open();
-		expect(primaryActions(document.body)).toHaveLength(1);
-		expect(screen.getByRole('button', { name: 'Study' }).className).toContain('primary');
-		expect(screen.getByRole('searchbox', { name: 'Search words' }).closest('.field')).toBeTruthy();
-		expect(screen.getByLabelText('State').closest('.field')).toBeTruthy();
-		expect(screen.getByLabelText('Kind').closest('.field')).toBeTruthy();
-		expect(screen.getByLabelText('Sort').closest('.field')).toBeTruthy();
-		expect(screen.getByLabelText('Move to').closest('.field')).toBeTruthy();
-	});
+async function selectMode(): Promise<void> {
+	await fireEvent.click(screen.getByRole('button', { name: 'Select' }));
+	await screen.findByRole('toolbar');
+}
 
-	it('shows the deck header with its numbers, Study and Settings', async () => {
+describe('one deck (#360, DeckMine board)', () => {
+	it('the name large with its numbers, the icon actions, and Study this deck as the one primary', async () => {
 		await open();
-		expect(screen.getByRole('heading', { level: 1, name: 'Verbs' })).toBeTruthy();
-		const header = screen.getByRole('region', { name: 'Verbs numbers' });
-		expect(header.textContent).toContain('3 words');
+		expect(primaryActions(document.body)).toEqual([screen.getByRole('button', { name: 'Study this deck' })]);
+		expect(document.querySelector('.page-head .sub')?.textContent).toBe('3 words · 4 cards · 0 due now');
 		expect(screen.getByRole('link', { name: 'Settings' }).getAttribute('href')).toBe('/flashcards/deck/d1/settings');
-		await fireEvent.click(screen.getByRole('button', { name: 'Study' }));
+		expect(screen.getByRole('button', { name: 'Export this deck' })).toBeTruthy();
+		expect(screen.getByRole('region', { name: 'Verbs numbers' }).textContent).toContain('3');
+		await fireEvent.click(screen.getByRole('button', { name: 'Study this deck' }));
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/study/session'));
 		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string)).toMatchObject({ mode: 'decks', deckIds: ['d1'], from: location.pathname });
-		expect(goto).toHaveBeenCalledWith('/study/session');
 	});
 
 	it('loads the history and the bases once per view', async () => {
@@ -172,33 +167,40 @@ describe('DeckDetail', () => {
 		expect(loadEntryBases).toHaveBeenCalledTimes(1);
 	});
 
-	it('links each word to its entry and names every checkbox', async () => {
+	it('word rows: a stage mark, the reading, its kinds of card and when it is due; each opens the word\'s cards', async () => {
 		await open();
-		expect(screen.getByRole('link', { name: '好' }).getAttribute('href')).toBe('/entry/1');
-		expect(screen.getByRole('checkbox', { name: 'Select 喜欢' })).toBeTruthy();
-		expect(screen.getByRole('checkbox', { name: 'Select all 3 shown' })).toBeTruthy();
+		await waitFor(() => expect(rowOf(1).textContent).toContain('hǎo'));
+		const link = within(rowOf(1)).getByRole('link');
+		expect(link.getAttribute('href')).toBe('/flashcards/deck/d1/word/1');
+		expect(link.querySelector('[data-stage="new"]')).toBeTruthy();
+		expect(link.textContent).toContain('2 kinds of card');
+		expect(link.textContent).toContain('not started');
 	});
 
 	it('search narrows the rows after a short pause, by reading too, and announces the count', async () => {
 		await open();
-		expect(screen.getByText('3 of 3 words').getAttribute('aria-live')).toBe('polite');
+		expect(screen.getByText('3 of 3 words').closest('[aria-live]')?.getAttribute('aria-live')).toBe('polite');
 		await fireEvent.input(screen.getByRole('searchbox', { name: 'Search words' }), { target: { value: 'xihuan' } });
 		await waitFor(() => expect(written()).toEqual(['2']));
 		expect(screen.getByText('1 of 3 words')).toBeTruthy();
 	});
 
-	it('filters by state, kind and due now', async () => {
+	it('the tabs All, Due, New and Suspended; kind and order in the filters sheet', async () => {
+		cards = [...cards.slice(0, 3), vocab(3, '你', { suspended: { at: '2026-01-05T00:00:00Z', reason: 'manual' } } as Partial<StudyCard>)];
+		install();
 		await open();
-		await fireEvent.change(screen.getByLabelText('Kind'), { target: { value: 'reverse' } });
-		expect(written()).toEqual(['1']);
-		await fireEvent.change(screen.getByLabelText('Kind'), { target: { value: 'all' } });
-		await fireEvent.change(screen.getByLabelText('State'), { target: { value: 'mature' } });
+		await fireEvent.click(screen.getByRole('tab', { name: 'Suspended' }));
+		expect(written()).toEqual(['3']);
+		await fireEvent.click(screen.getByRole('tab', { name: 'Due' }));
 		expect(written()).toEqual([]);
 		expect(screen.getByText('No words match.')).toBeTruthy();
-		await fireEvent.change(screen.getByLabelText('State'), { target: { value: 'new' } });
+		await fireEvent.click(screen.getByRole('tab', { name: 'New' }));
 		expect(written()).toEqual(['1', '2', '3']);
-		await fireEvent.click(screen.getByLabelText('Due now'));
-		expect(written()).toEqual([]);
+		await fireEvent.click(screen.getByRole('tab', { name: 'All' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
+		const sheet = await screen.findByRole('dialog', { name: 'Filters' });
+		await fireEvent.change(within(sheet).getByLabelText('Kind'), { target: { value: 'reverse' } });
+		expect(written()).toEqual(['1']);
 	});
 
 	it('renders 100 rows at a time', async () => {
@@ -209,60 +211,6 @@ describe('DeckDetail', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Show 30 more' }));
 		expect(wordRows()).toHaveLength(130);
 		expect(screen.queryByRole('button', { name: /Show .* more/ })).toBeNull();
-	});
-
-	it('moves the selected words to another deck and undoes it', async () => {
-		await open();
-		await fireEvent.click(screen.getByRole('checkbox', { name: 'Select 好' }));
-		await fireEvent.click(screen.getByRole('checkbox', { name: 'Select 喜欢' }));
-		await fireEvent.change(screen.getByLabelText('Move to'), { target: { value: 'd2' } });
-		await fireEvent.click(screen.getByRole('button', { name: 'Move' }));
-		const dialog = screen.getByRole('alertdialog', { name: 'Confirm move' });
-		expect(dialog.textContent).toContain('Move 2 words to Nouns?');
-		expect(dialog.textContent).toContain('Moves the word out of every other deck too');
-		expect(moveCards).not.toHaveBeenCalled();
-		await fireEvent.click(within(dialog).getByRole('button', { name: 'Move 2 words' }));
-		await waitFor(() => expect(written()).toEqual(['3']));
-		// Focus returns to a row, like after a delete.
-		await waitFor(() => expect(document.activeElement?.classList.contains('pick')).toBe(true));
-		expect(moveCards).toHaveBeenCalledWith(expect.anything(), 1, ['c-vocab-1', 'c-vocab-2'], 'd2');
-		await fireEvent.click(await screen.findByRole('button', { name: 'Undo' }));
-		await waitFor(() => expect(written()).toEqual(['1', '2', '3']));
-		expect(vi.mocked(restoreCards).mock.calls[0][3]).toEqual({ onlyLive: true });
-	});
-
-	it('Cancel on the move dialog moves nothing', async () => {
-		await open();
-		await fireEvent.click(screen.getByRole('checkbox', { name: 'Select 好' }));
-		await fireEvent.change(screen.getByLabelText('Move to'), { target: { value: 'd2' } });
-		await fireEvent.click(screen.getByRole('button', { name: 'Move' }));
-		await fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Cancel' }));
-		expect(screen.queryByRole('alertdialog')).toBeNull();
-		expect(moveCards).not.toHaveBeenCalled();
-	});
-
-	it('a word-less row acts on all its remaining cards when deleted or moved', async () => {
-		const stray = (kind: 'reverse' | 'cloze'): StudyCard => ({
-			id: `c-${kind}-9`,
-			kind,
-			entryId: 9,
-			written: '走',
-			deckIds: ['d1'],
-			createdAt: '2026-01-09T00:00:00.000Z'
-		});
-		cards = [...cards, stray('reverse'), stray('cloze')];
-		await open();
-		await fireEvent.click(screen.getByRole('checkbox', { name: 'Select 走' }));
-		await fireEvent.change(screen.getByLabelText('Move to'), { target: { value: 'd2' } });
-		await fireEvent.click(screen.getByRole('button', { name: 'Move' }));
-		await fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Move 1 word' }));
-		await waitFor(() => expect(moveCards).toHaveBeenCalledWith(expect.anything(), 1, ['c-reverse-9', 'c-cloze-9'], 'd2'));
-		await fireEvent.click(await screen.findByRole('button', { name: 'Undo' }));
-		await waitFor(() => expect(document.querySelector('li[data-entry="9"]')).not.toBeNull());
-		await fireEvent.click(screen.getByRole('checkbox', { name: 'Select 走' }));
-		await fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
-		await fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Delete 1 word' }));
-		await waitFor(() => expect(deleteCards).toHaveBeenCalledWith(expect.anything(), 1, ['c-reverse-9', 'c-cloze-9']));
 	});
 
 	it('shows where a copied deck came from', async () => {
@@ -281,57 +229,115 @@ describe('DeckDetail', () => {
 		expect(await screen.findByText('Copied from hsk-words · HSK 1')).toBeTruthy();
 	});
 
+	it('says when the deck does not exist', async () => {
+		render(DeckDetail, { props: { deckId: 'nope' }, context: ctx.context });
+		expect(await screen.findByText('Deck not found.')).toBeTruthy();
+	});
+});
+
+describe('select mode (#360, DeckSelect board)', () => {
+	it('checkboxes named by their word, "n selected" and All n in the head, the action bar at the bottom', async () => {
+		await open();
+		await selectMode();
+		expect(screen.getByRole('checkbox', { name: 'Select 喜欢' })).toBeTruthy();
+		await fireEvent.click(screen.getByRole('button', { name: 'All 3' }));
+		expect(screen.getByRole('heading', { level: 1, name: '3 selected' })).toBeTruthy();
+		const bar = screen.getByRole('toolbar', { name: '3 selected' });
+		expect([...bar.querySelectorAll('button')].map((b) => b.textContent?.trim())).toEqual(['Move', 'Suspend', 'Delete']);
+		await fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+		expect(screen.queryByRole('toolbar')).toBeNull();
+	});
+
+	it('moves the selected words to another deck and undoes it', async () => {
+		await open();
+		await selectMode();
+		await fireEvent.click(screen.getByRole('checkbox', { name: 'Select 好' }));
+		await fireEvent.click(screen.getByRole('checkbox', { name: 'Select 喜欢' }));
+		await fireEvent.click(within(screen.getByRole('toolbar')).getByRole('button', { name: 'Move' }));
+		const sheet = await screen.findByRole('dialog', { name: 'Confirm move' });
+		await fireEvent.click(within(sheet).getByRole('radio', { name: 'Nouns' }));
+		expect(within(sheet).getByRole('heading', { name: 'Move 2 words to Nouns?' })).toBeTruthy();
+		expect(sheet.textContent).toContain('Moves the word out of every other deck too');
+		expect(moveCards).not.toHaveBeenCalled();
+		await fireEvent.click(within(sheet).getByRole('button', { name: 'Move 2 words' }));
+		await waitFor(() => expect(written()).toEqual(['3']));
+		expect(moveCards).toHaveBeenCalledWith(expect.anything(), 1, ['c-vocab-1', 'c-vocab-2'], 'd2');
+		await fireEvent.click(await screen.findByRole('button', { name: 'Undo' }));
+		await waitFor(() => expect(written()).toEqual(['1', '2', '3']));
+		expect(vi.mocked(restoreCards).mock.calls[0][3]).toEqual({ onlyLive: true });
+	});
+
+	it('a word-less row acts on all its remaining cards when deleted or moved', async () => {
+		const stray = (kind: 'reverse' | 'cloze'): StudyCard => ({ id: `c-${kind}-9`, kind, entryId: 9, written: '走', deckIds: ['d1'], createdAt: '2026-01-09T00:00:00.000Z' });
+		cards = [...cards, stray('reverse'), stray('cloze')];
+		await open();
+		await selectMode();
+		await fireEvent.click(screen.getByRole('checkbox', { name: 'Select 走' }));
+		await fireEvent.click(within(screen.getByRole('toolbar')).getByRole('button', { name: 'Move' }));
+		const sheet = await screen.findByRole('dialog');
+		await fireEvent.click(within(sheet).getByRole('radio', { name: 'Nouns' }));
+		await fireEvent.click(within(sheet).getByRole('button', { name: 'Move 1 word' }));
+		await waitFor(() => expect(moveCards).toHaveBeenCalledWith(expect.anything(), 1, ['c-reverse-9', 'c-cloze-9'], 'd2'));
+		await fireEvent.click(await screen.findByRole('button', { name: 'Undo' }));
+		await waitFor(() => expect(document.querySelector('li[data-entry="9"]')).not.toBeNull());
+		await fireEvent.click(screen.getByRole('checkbox', { name: 'Select 走' }));
+		await fireEvent.click(within(screen.getByRole('toolbar')).getByRole('button', { name: 'Delete' }));
+		await fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Delete 1 word' }));
+		await waitFor(() => expect(deleteCards).toHaveBeenCalledWith(expect.anything(), 1, ['c-reverse-9', 'c-cloze-9']));
+	});
+
 	it('deletes after a confirmation and undoes it', async () => {
 		await open();
+		await selectMode();
 		await fireEvent.click(screen.getByRole('checkbox', { name: 'Select 你' }));
-		await fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
-		const dialog = screen.getByRole('alertdialog');
-		expect(dialog.textContent).toContain('Delete 1 word from every deck');
+		await fireEvent.click(within(screen.getByRole('toolbar')).getByRole('button', { name: 'Delete' }));
+		const sheet = await screen.findByRole('dialog');
+		expect(sheet.textContent).toContain('Delete 1 word from every deck');
 		expect(deleteCards).not.toHaveBeenCalled();
-		await fireEvent.click(within(dialog).getByRole('button', { name: /^Delete 1 word/ }));
+		await fireEvent.click(within(sheet).getByRole('button', { name: 'Delete 1 word' }));
 		await waitFor(() => expect(written()).toEqual(['1', '2']));
 		await fireEvent.click(await screen.findByRole('button', { name: 'Undo' }));
 		await waitFor(() => expect(written()).toEqual(['1', '2', '3']));
 	});
+});
 
-	it('removes and restores a reverse card from a row', async () => {
-		await open();
-		const row = screen.getByRole('link', { name: '好' }).closest('li') as HTMLElement;
-		expect(within(row).getByText('Reverse')).toBeTruthy();
-		await fireEvent.click(within(row).getByRole('button', { name: 'Cards of 好' }));
-		await fireEvent.click(within(row).getByRole('button', { name: 'Remove Reverse' }));
-		expect(dropSiblingCards).toHaveBeenCalledWith(expect.anything(), 1, ['c-reverse-1']);
-		await waitFor(() => expect(within(row).getByText('Reverse off')).toBeTruthy());
-		await fireEvent.click(within(row).getByRole('button', { name: 'Turn Reverse back on' }));
-		expect(unskipKind).toHaveBeenCalledWith(expect.anything(), 1, 1, 'reverse');
-		await waitFor(() => expect(within(row).queryByText('Reverse off')).toBeNull());
-	});
-
-	it('lists a word\'s Read the sentence cards (#184) and removes them without the word', async () => {
-		cards = [...cards, { id: 'c-read-2', kind: 'read', entryId: 2, sentenceId: 9, deckIds: ['d1'], createdAt: '2026-01-05T00:00:00.000Z' }];
+describe('rename and delete the deck (#360, DeckDelete board)', () => {
+	it('General can be neither renamed nor deleted', async () => {
+		cards = cards.map((c) => ({ ...c, deckIds: ['general'] }));
 		install();
-		await open();
-		const row = screen.getByRole('link', { name: '喜欢' }).closest('li') as HTMLElement;
-		expect(within(row).getByText('Read the sentence')).toBeTruthy();
-		await fireEvent.click(within(row).getByRole('button', { name: 'Cards of 喜欢' }));
-		expect(within(row).getByText('1 Read the sentence card')).toBeTruthy();
-		await fireEvent.click(within(row).getByRole('button', { name: 'Remove Read the sentence' }));
-		expect(deleteCards).toHaveBeenCalledWith(expect.anything(), 1, ['c-read-2']);
-		expect(dropSiblingCards).not.toHaveBeenCalled();
+		render(DeckDetail, { props: { deckId: 'general' }, context: ctx.context });
+		await screen.findByRole('heading', { level: 1, name: 'General' });
+		expect(screen.queryByRole('button', { name: 'Rename deck' })).toBeNull();
+		expect(screen.queryByRole('button', { name: 'Delete deck' })).toBeNull();
 	});
 
-	it('offers Remove for a kind the deck enables even before its card exists', async () => {
+	it('renames the deck in a sheet', async () => {
+		vi.mocked(renameDeck).mockResolvedValue(undefined as never);
 		await open();
-		const row = screen.getByRole('link', { name: '喜欢' }).closest('li') as HTMLElement;
-		await fireEvent.click(within(row).getByRole('button', { name: 'Cards of 喜欢' }));
-		await fireEvent.click(within(row).getByRole('button', { name: 'Remove Reverse' }));
-		expect(skipKind).toHaveBeenCalledWith(expect.anything(), 1, 2, 'reverse');
-		expect(within(row).queryByRole('button', { name: 'Remove Cloze' })).toBeNull();
+		await fireEvent.click(screen.getByRole('button', { name: 'Rename deck' }));
+		const sheet = await screen.findByRole('dialog', { name: 'Rename deck' });
+		const field = within(sheet).getByLabelText('New name for Verbs');
+		await fireEvent.input(field, { target: { value: '' } });
+		await fireEvent.click(within(sheet).getByRole('button', { name: 'Save' }));
+		expect(renameDeck).not.toHaveBeenCalled();
+		expect(within(sheet).getByRole('alert').textContent).toContain('cannot be empty');
+		await fireEvent.input(field, { target: { value: 'Action words' } });
+		await fireEvent.click(within(sheet).getByRole('button', { name: 'Save' }));
+		expect(renameDeck).toHaveBeenCalledWith(expect.anything(), 1, 'd1', 'Action words');
 	});
 
-	it('says when the deck does not exist', async () => {
-		render(DeckDetail, { props: { deckId: 'nope' }, context: ctx.context });
-		expect(await screen.findByText('Deck not found.')).toBeTruthy();
+	it('deletes the deck after the confirm sheet and goes back to the list', async () => {
+		vi.mocked(deleteDeck).mockResolvedValue(undefined as never);
+		await open();
+		const del = screen.getByRole('button', { name: 'Delete deck' });
+		expect(del.className).toContain('danger');
+		await fireEvent.click(del);
+		const sheet = await screen.findByRole('dialog', { name: 'Delete “Verbs”?' });
+		expect(sheet.textContent).toContain('move to General with their progress');
+		expect(deleteDeck).not.toHaveBeenCalled();
+		await fireEvent.click(within(sheet).getByRole('button', { name: 'Delete deck' }));
+		await waitFor(() => expect(deleteDeck).toHaveBeenCalledWith(expect.anything(), 1, 'd1'));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/flashcards'));
 	});
 });
 
@@ -349,7 +355,7 @@ describe('DeckDetail daily limits and vacation', () => {
 		expect(await screen.findByText('2 new · 0 reviews left today')).toBeTruthy();
 	});
 
-	it('says "On vacation" instead of due and new', async () => {
+	it('says "On vacation" instead of what is due', async () => {
 		const today = ctx.session.zone.day().today();
 		vi.mocked(loadStudyHistory).mockImplementation(async () => ({
 			decks: [verbs, nouns],
@@ -360,9 +366,9 @@ describe('DeckDetail daily limits and vacation', () => {
 			vacations: [{ version: 1, id: 'V', start: today, end: null, scope: 'all', createdDay: today, createdAt: `${today}T00:00:00Z` }]
 		}));
 		await open();
-		const numbers = document.querySelector('.numbers p') as HTMLElement;
-		expect(numbers.textContent).toMatch(/On vacation/);
-		expect(numbers.textContent).not.toMatch(/ due/);
+		const sub = document.querySelector('.page-head .sub') as HTMLElement;
+		expect(sub.textContent).toMatch(/On vacation/);
+		expect(sub.textContent).not.toMatch(/ due/);
 	});
 });
 
@@ -379,10 +385,63 @@ describe('DeckDetail Study and the saved setup (review)', () => {
 		});
 		await open();
 		expect(refresh).toHaveBeenCalledWith(1);
-		await fireEvent.click(screen.getByRole('button', { name: 'Study' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Study this deck' }));
 		expect(goto).not.toHaveBeenCalledWith('/study/session');
 		release();
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/study/session'));
 		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string)).toMatchObject({ newLimit: 7, reviewLimit: 33 });
+	});
+});
+
+describe("a word's cards in a deck (#360, CardEdit board)", () => {
+	async function openWord(entryId: number): Promise<HTMLElement> {
+		render(WordCards, { props: { deckId: 'd1', entryId }, context: ctx.context });
+		await screen.findByRole('heading', { level: 1, name: 'Edit cards' });
+		return screen.findByRole('group', { name: 'Make these cards' });
+	}
+
+	it('the word large in its deck, its kinds of card as checkboxes; unchecking removes, checking turns back on', async () => {
+		const grid = await openWord(1);
+		expect(screen.getByText('in Verbs')).toBeTruthy();
+		const reverse = within(grid).getByRole('checkbox', { name: 'Reverse' }) as HTMLInputElement;
+		expect(reverse.checked).toBe(true);
+		await fireEvent.click(reverse);
+		await waitFor(() => expect(dropSiblingCards).toHaveBeenCalledWith(expect.anything(), 1, ['c-reverse-1']));
+		await waitFor(() => expect((within(grid).getByRole('checkbox', { name: 'Reverse' }) as HTMLInputElement).checked).toBe(false));
+		await fireEvent.click(within(grid).getByRole('checkbox', { name: 'Reverse' }));
+		await waitFor(() => expect(unskipKind).toHaveBeenCalledWith(expect.anything(), 1, 1, 'reverse'));
+	});
+
+	it('a kind the deck makes later is skipped when unchecked before its card exists', async () => {
+		const grid = await openWord(2);
+		await fireEvent.click(within(grid).getByRole('checkbox', { name: 'Reverse' }));
+		await waitFor(() => expect(skipKind).toHaveBeenCalledWith(expect.anything(), 1, 2, 'reverse'));
+		expect(within(grid).queryByRole('checkbox', { name: 'Cloze' })).toBeNull();
+	});
+
+	it("lists the word's Read the sentence cards (#184) and removes them without the word", async () => {
+		cards = [...cards, { id: 'c-read-2', kind: 'read', entryId: 2, sentenceId: 9, deckIds: ['d1'], createdAt: '2026-01-05T00:00:00.000Z' }];
+		install();
+		await openWord(2);
+		expect(screen.getByText('1 Read the sentence card')).toBeTruthy();
+		await fireEvent.click(screen.getByRole('button', { name: 'Remove Read the sentence' }));
+		expect(deleteCards).toHaveBeenCalledWith(expect.anything(), 1, ['c-read-2']);
+		expect(dropSiblingCards).not.toHaveBeenCalled();
+	});
+
+	it("Delete at the bottom removes the word's cards after a confirm sheet and goes back to the deck", async () => {
+		await openWord(3);
+		expect(screen.getByRole('link', { name: /^Edit reading and meaning/ }).getAttribute('href')).toBe('/entry/3');
+		await fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+		const sheet = await screen.findByRole('dialog');
+		expect(deleteCards).not.toHaveBeenCalled();
+		await fireEvent.click(within(sheet).getByRole('button', { name: 'Delete' }));
+		await waitFor(() => expect(deleteCards).toHaveBeenCalledWith(expect.anything(), 1, ['c-vocab-3']));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/flashcards/deck/d1'));
+	});
+
+	it('says so when the word has no card in the deck', async () => {
+		render(WordCards, { props: { deckId: 'd1', entryId: 99 }, context: ctx.context });
+		expect(await screen.findByText('This word has no cards in this deck.')).toBeTruthy();
 	});
 });

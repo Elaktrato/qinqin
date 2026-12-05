@@ -71,6 +71,8 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 		'/',
 		'/flashcards',
 		'/flashcards/cards',
+		// Ready-made decks (#360).
+		'/flashcards/ready',
 		// Shared decks (#142): the browse list, the deck file import and the publish link.
 		'/flashcards/shared',
 		// The Anki import (#60).
@@ -328,7 +330,7 @@ test('a suspended word fits a 360 px phone: the entry page, the decks, the card 
 	await page.getByRole('button', { name: msg('entry.study.suspendLabel') }).click();
 	await expect(page.getByRole('button', { name: msg('entry.study.unsuspend') })).toBeVisible();
 	await expectNoSidewaysScroll(page, `/entry/${entry} (suspended)`);
-	for (const path of ['/flashcards', '/flashcards/deck/general', '/stats']) await check(page, path);
+	for (const path of ['/flashcards', '/flashcards/deck/general', `/flashcards/deck/general/word/${entry}`, '/stats']) await check(page, path);
 	await test.step('/flashcards/cards: the filter sheet, a selection with its bulk bar, the card panel', async () => {
 		await open(page, '/flashcards/cards');
 		await page.getByRole('button', { name: msg('flashcards.browse.filters'), exact: true }).click();
@@ -347,8 +349,8 @@ test('a suspended word fits a 360 px phone: the entry page, the decks, the card 
 		// The export dialog (#141) with the Anki choice and its notes.
 		await page.getByRole('button', { name: msg('flashcards.browse.export.open') }).click();
 		const exportDialog = page.getByRole('dialog', { name: msg('flashcards.browse.export.title', { count: 3 }) });
-		await exportDialog.locator('[data-export-format="apkg"]').check();
-		await exportDialog.locator('[data-export-scheduling]').check();
+		await exportDialog.getByRole('radio', { name: new RegExp(msg('flashcards.browse.export.apkg').replace(/[().]/g, '\\$&')) }).click();
+		await exportDialog.getByRole('switch', { name: new RegExp(msg('flashcards.browse.export.scheduling')) }).click();
 		await expectNoSidewaysScroll(page, '/flashcards/cards (export dialog)');
 		await page.keyboard.press('Escape');
 	});
@@ -800,22 +802,21 @@ test('two grammar packs as one list per level, the topic filter and a lesson\'s 
 	);
 
 	await check(page, '/grammar');
-	await expect(page.getByRole('navigation', { name: msg('grammar.browse.levels') })).toBeVisible();
 	await expect(page.getByRole('heading', { name: points.name })).toBeVisible();
-	await expect(page.getByText(msg('grammar.browse.alsoIn', { pack: points.name }))).toBeVisible();
-	await expect(page.getByRole('link', { name: '〜ませんか' })).toBeVisible();
+	await expect(page.getByRole('link', { name: /〜でしょう/ })).toBeVisible();
 	await expect(page.getByText(msg('grammar.browse.sameAs', { title: ownLessons[1].title, level: levels[1].name }))).toBeVisible();
 
 	// The topic filter (#373): one topic keeps its rows and fits the phone.
 	await page.getByRole('combobox', { name: msg('grammar.browse.topic') }).selectOption('obligation');
 	await expect(page.getByRole('link', { name: /〜なければならない/ })).toBeVisible();
-	await expect(page.getByRole('link', { name: '〜ませんか' })).toHaveCount(0);
+	await expect(page.getByRole('link', { name: /〜でしょう/ })).toHaveCount(0);
 	await expectNoSidewaysScroll(page, '/grammar (topic filter)');
 
 	await check(page, '/grammar/e2e-own/n5-mashou');
 	await expect(page.getByRole('heading', { name: msg('grammar.lesson.related') })).toBeVisible();
 	await expect(page.getByRole('link', { name: '〜ましょうか' })).toBeVisible();
-	await expect(page.getByText(msg('grammar.tag.invitation'))).toBeVisible();
+	// Level first, at most three tags (#360): the level, the first topic and +2.
+	await expect(page.getByText(msg('grammar.tag.suggestion'))).toBeVisible();
 });
 
 test('the watch-out line from your own journal corrections fits a 360 px phone, light and dark (#375)', async ({ page, learner }) => {
@@ -830,7 +831,7 @@ test('the watch-out line from your own journal corrections fits a 360 px phone, 
 	for (const scheme of ['light', 'dark'] as const) {
 		await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
 		await check(page, '/grammar/e2e-watch/tame-ni');
-		const box = page.getByRole('complementary', { name: msg('grammar.watchOut.title') });
+		const box = page.getByRole('region', { name: msg('grammar.watchOut.title') });
 		await expect(box).toBeVisible();
 		await expect(box.getByRole('link')).toHaveCount(2);
 		await expect(box.getByText(msg('grammar.watchOut.more', { count: 4 }))).toBeVisible();

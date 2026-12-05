@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { EntryBase } from '#lib/api/types.ts';
 import type { Schedule } from '#lib/studycore/scheduler.ts';
 import type { StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
-import { PAGE_SIZE, deckRows, filterRows, visibleCount, wordSuspended, type RowQuery } from './deckRows';
+import { PAGE_SIZE, deckRows, filterRows, rowDue, visibleCount, wordSuspended, type RowQuery } from './deckRows';
 import type { ScheduleIndex } from './deckStats';
 import * as build from '#lib/testing/study.ts';
 
@@ -110,6 +110,12 @@ describe('suspended words (#302)', () => {
 		expect([all, some, none, withRead].map(wordSuspended)).toEqual([true, false, false, true]);
 		expect(some.suspended).toBe(1);
 	});
+
+	it('the Suspended tab (#360) keeps the words with a suspended card', () => {
+		const rows = deckRows([card('vocab', 1, ['d1'], { suspended: at }), card('vocab', 2), card('vocab', 3), card('writing', 3, ['d1'], { suspended: at })], 'd1', new Map());
+		expect(filterRows(rows, { ...ALL, suspended: true }, NOW).map((r) => r.entryId)).toEqual([1, 3]);
+		expect(filterRows(rows, ALL, NOW)).toHaveLength(3);
+	});
 });
 
 describe('filterRows', () => {
@@ -182,5 +188,22 @@ describe('visibleCount', () => {
 		expect(visibleCount(250, 3)).toBe(250);
 		expect(visibleCount(40, 1)).toBe(40);
 		expect(visibleCount(0, 1)).toBe(0);
+	});
+});
+
+describe('rowDue: what a word row says at its end (#360, DeckMine)', () => {
+	const at = { at: '2026-03-01T00:00:00Z', reason: 'manual' };
+	it('suspended, not started, now, or the next due instant', () => {
+		const index: ScheduleIndex = new Map([
+			['c-vocab-2', sched(2, 30, '2026-03-09T00:00:00.000Z')],
+			['c-vocab-3', sched(2, 30, '2026-03-20T00:00:00.000Z')]
+		]);
+		const rows = deckRows([card('vocab', 1), card('vocab', 2), card('vocab', 3), card('vocab', 4, ['d1'], { suspended: at })], 'd1', index);
+		expect(rows.map((r) => rowDue(r, NOW))).toEqual([
+			{ kind: 'notStarted' },
+			{ kind: 'now' },
+			{ kind: 'later', at: '2026-03-20T00:00:00.000Z' },
+			{ kind: 'suspended' }
+		]);
 	});
 });

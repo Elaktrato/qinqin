@@ -24,10 +24,8 @@ test('the notebook gathers mistakes, practises them and takes one out by hand', 
 	});
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
 
-	// From the Decks page.
-	await page.goto('/flashcards');
-	await page.getByRole('link', { name: 'Mistake notebook' }).click();
-	await expect(page).toHaveURL(/\/notebook$/);
+	// The deck list's link went with #360 (the Study place has the notebook's tile).
+	await page.goto('/notebook');
 	const words = page.getByRole('region', { name: 'Words' });
 	await expect(words.getByText('你好')).toBeVisible();
 	await expect(words.getByText('Answered Again')).toBeVisible();

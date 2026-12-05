@@ -9,13 +9,13 @@
 	import { readAudioSettings } from '#lib/audio/settings.ts';
 	import { newUlid } from '#lib/events/ulid.ts';
 	import type { StudyEventBody } from '#lib/api/types.ts';
-	import { Button } from '#lib/ui/index.ts';
+	import { Button, PageHead } from '#lib/ui/index.ts';
 	import { scriptPayload } from './events';
 	import { systemLabel } from './labels';
 	import { systemsFor } from './packs';
 	import { clearDropped, flushPending, mergeLog, readDropped, readPending, withoutSent, writePending } from './pending';
 	import { applyAnswer, deriveProgress, type ItemState } from './progress';
-	import { parseScriptsRoute } from './route';
+	import { parseScriptsRoute, scriptsHref } from './route';
 	import ScriptsOverview from './ScriptsOverview.svelte';
 	import ScriptsPracticeRun from './ScriptsPracticeRun.svelte';
 	import type { Question } from './types';
@@ -103,7 +103,10 @@
 </svelte:head>
 
 <div class="page-body scripts">
-	<h1>{t('scripts.title')}</h1>
+	<PageHead
+		title={t('scripts.title')}
+		back={route.view === 'practice' && system !== undefined ? scriptsHref({ view: 'overview', system: system.id }) : '/study'}
+	/>
 
 	{#if dropped > 0 && workspace !== null}
 		<p class="warn" role="alert" data-testid="scripts-pending-dropped">

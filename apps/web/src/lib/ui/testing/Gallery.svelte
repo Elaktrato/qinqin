@@ -66,6 +66,11 @@
 	import LotusMark from '../LotusMark.svelte';
 	import RippleMark from '../RippleMark.svelte';
 	import ServerRings from '../ServerRings.svelte';
+	import PageHead from '../PageHead.svelte';
+	import DeckRow from '../DeckRow.svelte';
+	import ActionBar from '../ActionBar.svelte';
+	import StreamStep from '../StreamStep.svelte';
+	import ChoiceList from '../ChoiceList.svelte';
 	import { rippleDelays, seeded } from '../water';
 
 	const icons = Object.keys(LUCIDE_NAMES) as IconName[];
@@ -666,6 +671,70 @@
 			<DoneCheck label="Done" />
 			<div class="server"><ServerRings size={200} still><span class="logo-dot" role="img" aria-label="qinqin"></span></ServerRings></div>
 			<CourseStream points={streamPoints} width={390} height={400} />
+		</div>
+	</section>
+
+	<section data-gallery="PageHead">
+		<SectionHeading text="Page heads" />
+		<div class="phone">
+			<PageHead title="Cards" back="#study">
+				{#snippet actions()}<Button variant="plain" href="#import">Import</Button>{/snippet}
+			</PageHead>
+			<PageHead title="HSK 3 words" back="#cards" big sub="600 words · 1,580 cards · 31 due now">
+				{#snippet actions()}<IconButton icon="download" label="Export this deck" /><IconButton icon="filters" label="Deck settings" />{/snippet}
+			</PageHead>
+			<PageHead title="At the market" back="#course" big kicker="Unit 4 · lesson 6" sub="6 new words · 1 grammar point" />
+		</div>
+	</section>
+
+	<section data-gallery="DeckRow">
+		<SectionHeading text="Deck rows" />
+		<div class="phone">
+			<DeckRow name="HSK 3 words" href="#deck" value="31 due" due counts={{ new: 120, learning: 90, young: 160, mature: 60, mastered: 40, none: 130 }} sub="600 words · 1,580 cards" />
+			<DeckRow name="Market words" href="#deck" value="Nothing due" counts={{ new: 20, learning: 8, none: 56 }} sub="84 words" />
+		</div>
+	</section>
+
+	<section data-gallery="ActionBar">
+		<SectionHeading text="Action bar of a selection" />
+		<div class="phone">
+			<ActionBar
+				label="4 selected"
+				actions={[
+					{ id: 'move', label: 'Move', icon: 'move', onclick: noop },
+					{ id: 'tag', label: 'Tag', icon: 'tag', onclick: noop },
+					{ id: 'suspend', label: 'Suspend', icon: 'suspend', onclick: noop },
+					{ id: 'reset', label: 'Reset', icon: 'reset', onclick: noop, disabled: true },
+					{ id: 'delete', label: 'Delete', icon: 'delete', onclick: noop, danger: true }
+				]}
+			/>
+		</div>
+	</section>
+
+	<section data-gallery="StreamStep">
+		<SectionHeading text="Steps on the course stream" />
+		<div class="row">
+			<StreamStep label="Words" state="done" stateLabel="done" href="#words" />
+			<StreamStep label="New words" state="current" stateLabel="next" href="#new" />
+			<StreamStep label="Grammar: 了" state="open" icon="grammar" stateLabel="open" href="#grammar" />
+			<StreamStep label="Reading" state="locked" stateLabel="locked" />
+			<StreamStep label="Unit test" state="test" stateLabel="to take" href="#test" />
+		</div>
+	</section>
+
+	<section data-gallery="ChoiceList">
+		<SectionHeading text="Answer choices as a list" />
+		<div class="phone">
+			<ChoiceList label="Before the answer" choices={['我把苹果吃了。', '我把吃苹果了。']} lang="zh-Hans" onpick={noop} />
+			<ChoiceList
+				label="After a wrong answer"
+				choices={['我把苹果吃了。', '我把吃苹果了。', '我吃把苹果了。']}
+				answered
+				right="我把苹果吃了。"
+				picked="我把吃苹果了。"
+				lang="zh-Hans"
+				onpick={noop}
+			/>
 		</div>
 	</section>
 

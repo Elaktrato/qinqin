@@ -6,12 +6,10 @@
 	import { fetchStrokeData } from '#lib/writing/strokeData.ts';
 	import { formatNumber } from '#lib/i18n/format.ts';
 	import PlayButton from '#lib/components/PlayButton.svelte';
-	import Button from '#lib/ui/Button.svelte';
-	import Section from '#lib/ui/Section.svelte';
-	import Stat from '#lib/ui/Stat.svelte';
-	import Tabs from '#lib/ui/Tabs.svelte';
+	import { Button, Row, SectionHeading, StageKey, StageMark, Tabs } from '#lib/ui/index.ts';
+	import { stageLabel } from '#lib/stages/stages.ts';
 	import { chartGroups, type ChartCell } from './chart';
-	import { groupLabel, keyboardNote, masteryLabel, modeHint, modeLabel, systemLabel } from './labels';
+	import { groupLabel, keyboardNote, modeHint, modeLabel, systemLabel } from './labels';
 	import { summarise, type ItemState } from './progress';
 	import { scriptsHref } from './route';
 	import SyllableBuilder from './SyllableBuilder.svelte';
@@ -33,6 +31,9 @@
 
 	const session = useSession();
 
+	// One writing system (#204, kana #63; the Scripts board, #360): the systems as underline tabs, "n of m known", the
+	// chart as stage marks (lib/stages scriptStage) with the sound under each unless romaji are hidden, a cell's detail
+	// under the chart, and the practice modes at the bottom — the first one the view's primary.
 	// The write mode needs the server's Japanese stroke pack (KanjiVG): ask for the first letter once and offer
 	// the mode only when it is there. Until the answer is known the mode is not shown; a failed ask counts as no.
 	let strokesReady = $state<boolean | null>(null);
@@ -71,12 +72,16 @@
 
 	const cellLabel = (c: ChartCell): string =>
 		noRomaji
-			? t(c.due ? 'scripts.cell.labelDueNoRomaji' : 'scripts.cell.labelNoRomaji', { glyph: c.item.glyph, mastery: masteryLabel(c.mastery) })
+			? t(c.due ? 'scripts.cell.labelDueNoRomaji' : 'scripts.cell.labelNoRomaji', { glyph: c.item.glyph, mastery: stageLabel(c.stage) })
 			: t(c.due ? 'scripts.cell.labelDue' : 'scripts.cell.label', {
 					glyph: c.item.glyph,
 					roman: c.item.roman,
-					mastery: masteryLabel(c.mastery)
+					mastery: stageLabel(c.stage)
 				});
+	const first = $derived(modes[0]);
+	const second = $derived(modes[1]);
+	const rest = $derived(modes.slice(2));
+	const modeHref = (mode: (typeof modes)[number]) => scriptsHref({ view: 'practice', system: system.id, mode });
 
 	function toggle(item: ScriptItem): void {
 		openId = openId === item.id ? null : item.id;
@@ -87,52 +92,26 @@
 	<Tabs label={t('scripts.systems.label')} {tabs} selected={system.id} />
 {/if}
 
-<div class="summary">
-	<Stat value={`${formatNumber(summary.known)} / ${formatNumber(summary.total)}`} label={t('scripts.summary.known', { known: formatNumber(summary.known), total: formatNumber(summary.total) })} />
-	{#if summary.due > 0}
-		<p class="due">{t('scripts.summary.due', { count: summary.due })}</p>
-	{/if}
-</div>
+<p class="summary">
+	<strong>{t('scripts.summary.known', { known: formatNumber(summary.known), total: formatNumber(summary.total) })}</strong>
+	{#if summary.due > 0}<span class="due">{t('scripts.summary.due', { count: summary.due })}</span>{/if}
+</p>
 
-<Section title={t('scripts.practice.title')}>
-	<ul class="modes">
-		{#each modes as mode (mode)}
-			<li>
-				<Button variant={mode === modes[0] ? 'primary' : 'secondary'} href={scriptsHref({ view: 'practice', system: system.id, mode })}>{modeLabel(mode)}</Button>
-				<span class="hint">{modeHint(mode)}</span>
-			</li>
-		{/each}
-	</ul>
-	{#if writeMissing}
-		<p class="hint">{t('scripts.mode.writeMissing')}</p>
-	{/if}
-	{#if noRomaji}
-		<p class="hint" data-testid="romaji-hidden">{t('scripts.mode.romajiHidden')}</p>
-	{/if}
-	<p class="hint">{keyboardNote(system.id)}</p>
-</Section>
-
-<Section title={t('scripts.chart.title')}>
-	<ul class="legend">
-		{#each ['unseen', 'learning', 'known'] as const as m (m)}
-			<li data-mastery={m}><span class="mark" aria-hidden="true">{m === 'known' ? '✓' : m === 'learning' ? '·' : ''}</span>{masteryLabel(m)}</li>
-		{/each}
-	</ul>
-
+<section class="chart" aria-label={t('scripts.chart.title')}>
 	{#each groups as group (group.id)}
-		<h3 class="group">{groupLabel(group.id)}</h3>
+		{#if groups.length > 1}<SectionHeading text={groupLabel(group.id)} />{/if}
 		<ul class="cells">
 			{#each group.cells as cell (cell.item.id)}
 				<li>
-					<button type="button" class="cell" data-mastery={cell.mastery} data-due={cell.due} aria-pressed={openId === cell.item.id} aria-label={cellLabel(cell)} lang={system.language} onclick={() => toggle(cell.item)}>
-						<span class="glyph" aria-hidden="true">{cell.item.glyph}</span>
+					<button type="button" class="cell" data-stage={cell.stage} data-due={cell.due} aria-pressed={openId === cell.item.id} aria-label={cellLabel(cell)} onclick={() => toggle(cell.item)}>
+						<span aria-hidden="true"><StageMark glyph={cell.item.glyph} stage={cell.stage} lang={system.language} size={22} /></span>
 						{#if !noRomaji}<span class="roman" aria-hidden="true">{cell.item.roman}</span>{/if}
-						<span class="mark" aria-hidden="true">{cell.mastery === 'known' ? '✓' : cell.mastery === 'learning' ? '·' : ''}</span>
 					</button>
 				</li>
 			{/each}
 		</ul>
 	{/each}
+	<div class="key"><StageKey /></div>
 
 	{#if open}
 		<div class="detail" role="region" aria-live="polite" aria-label={open.glyph}>
@@ -141,124 +120,94 @@
 			<PlayButton clips={[]} speakText={open.sound} lang={system.language} {deviceVoice} label={open.glyph} />
 			{#if open.key}<p class="note">{t('scripts.detail.keyboard', { key: open.key })}</p>{/if}
 			{#if open.lookalike}<p class="note">{t('scripts.detail.lookalike')}</p>{/if}
-			{#if open.note}<p class="note" >{open.note}</p>{/if}
+			{#if open.note}<p class="note">{open.note}</p>{/if}
 		</div>
 	{/if}
-</Section>
+</section>
 
 {#if system.id === 'hangul'}
 	<SyllableBuilder {system} {deviceVoice} />
 {/if}
 
+{#if rest.length > 0}
+	<section aria-labelledby="scripts-more-modes">
+		<SectionHeading id="scripts-more-modes" text={t('scripts.practice.more')} />
+		{#each rest as mode (mode)}
+			<Row href={modeHref(mode)} label={modeLabel(mode)} sub={mode === 'type' ? keyboardNote(system.id) || modeHint(mode) : modeHint(mode)} />
+		{/each}
+	</section>
+{/if}
+{#if writeMissing}
+	<p class="note">{t('scripts.mode.writeMissing')}</p>
+{/if}
+{#if noRomaji}
+	<p class="note" data-testid="romaji-hidden">{t('scripts.mode.romajiHidden')}</p>
+{/if}
+
+{#if first}
+	<div class="dock">
+		<Button variant="primary" wide href={modeHref(first)}
+			>{summary.due > 0 ? t('scripts.practice.startDue', { mode: modeLabel(first), count: summary.due }) : modeLabel(first)}</Button
+		>
+		{#if second}<Button wide href={modeHref(second)}>{modeLabel(second)}</Button>{/if}
+	</div>
+{/if}
+
 <style>
 	.summary {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: baseline;
-		gap: var(--space-4);
-		margin-block: var(--space-3);
+		justify-content: space-between;
+		gap: var(--space-2);
+		margin: var(--space-3) 0;
 	}
-
+	.summary strong {
+		font-weight: var(--weight-heavy);
+	}
 	.due,
-	.hint,
-	.note {
-		margin: 0;
+	.note,
+	.roman {
 		color: var(--readable-muted);
 		font-size: var(--font-size-s);
 	}
-
-	.modes,
-	.legend,
+	.note {
+		margin: var(--space-2) 0 0;
+	}
 	.cells {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: var(--space-1);
 		list-style: none;
-		margin: 0;
+		margin: var(--space-2) 0 0;
 		padding: 0;
 	}
-
-	.modes li {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-3);
-		padding-block: var(--space-1);
-	}
-
-	.legend {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-4);
-		font-size: var(--font-size-s);
-		color: var(--readable-muted);
-	}
-
-	.group {
-		margin-block: var(--space-4) var(--space-2);
-		font-size: var(--font-size-m);
-	}
-
-	.cells {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(4.25rem, 1fr));
-		gap: var(--space-2);
-	}
-
 	.cell {
-		position: relative;
 		display: grid;
 		justify-items: center;
+		gap: 0;
 		width: 100%;
 		min-height: var(--hit);
-		padding: var(--space-2) var(--space-1);
-		border: 1px solid var(--hair);
+		padding: var(--space-1) 0;
+		border: 0;
 		border-radius: var(--radius);
-		background: transparent;
+		background: none;
 		color: inherit;
 		cursor: pointer;
 	}
-
-	.cell[data-mastery='known'] {
-		background: var(--primary-wash);
-	}
-
-	.cell[data-mastery='learning'] {
-		border-style: dashed;
-	}
-
-	.cell[data-due='true'] {
-		border-color: var(--text);
-	}
-
 	.cell[aria-pressed='true'] {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
+		background: var(--raised);
 	}
-
 	.cell:focus-visible {
 		outline: var(--focus-ring);
 		outline-offset: var(--focus-ring-offset);
 	}
-
-	.glyph {
-		font-size: var(--font-size-xl);
-		line-height: var(--line-tight);
-	}
-
 	.roman {
 		font-size: var(--font-size-xs);
-		color: var(--readable-muted);
 	}
-
-	.mark {
-		margin-inline-end: var(--space-1);
+	.key {
+		margin-top: var(--space-3);
 	}
-
-	.cell .mark {
-		position: absolute;
-		inset-block-start: 0;
-		inset-inline-end: var(--space-1);
-		margin: 0;
-		color: var(--good);
-	}
-
 	.detail {
 		display: flex;
 		flex-wrap: wrap;
@@ -268,16 +217,27 @@
 		padding-block-start: var(--space-3);
 		border-top: 1px solid var(--hair);
 	}
-
 	.detail .note {
 		flex-basis: 100%;
+		margin: 0;
 	}
-
 	.big {
 		font-size: var(--font-size-xxl);
 	}
-
 	.sound {
 		font-size: var(--font-size-l);
+	}
+	.dock {
+		position: sticky;
+		bottom: var(--bottom-bar-space, 0);
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--space-2);
+		margin-top: var(--space-4);
+		padding-block: var(--space-3);
+		background: var(--panel);
+	}
+	.dock :global(:only-child) {
+		grid-column: 1 / -1;
 	}
 </style>

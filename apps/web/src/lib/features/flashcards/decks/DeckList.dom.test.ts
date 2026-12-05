@@ -18,20 +18,15 @@ vi.mock('../commands/decks', async (importOriginal) => ({
 }));
 
 import { loadStudyHistory } from '#lib/studycore/data.ts';
-import { createDeck, deleteDeck, renameDeck } from '../commands/decks';
-import { SESSION_CONFIG_KEY } from '../session/session';
-import { defaultSetup } from '../setup/setup';
+import { createDeck } from '../commands/decks';
 import type { Deck, ReviewEvent, StudyCard, StudyHistory } from '#lib/studycore/types.ts';
 import { primaryActions } from '#lib/ui/testing/primary.ts';
 import DeckList from './DeckList.svelte';
-import { StudySetups } from '../setup/setupStore.svelte';
 import * as build from '#lib/testing/study.ts';
 
 let ctx: TestContext = testContext();
-let update: ReturnType<typeof vi.spyOn>;
 beforeEach(() => {
 	ctx = testContext();
-	update = vi.spyOn(StudySetups.prototype, 'update');
 });
 
 const verbs: Deck = { id: 'd1', name: 'Verbs', createdAt: '2026-01-01T00:00:00.000Z' };
@@ -63,146 +58,83 @@ afterEach(() => {
 	vi.clearAllMocks();
 });
 
-describe('DeckList', () => {
-	it('has one primary Study; rows are hairlines and the new-deck name a Field', async () => {
-		render(DeckList, { context: ctx.context });
-		await screen.findByRole('link', { name: 'Verbs' });
-		expect(primaryActions(document.body)).toHaveLength(1);
-		expect(screen.getByRole('link', { name: 'Study' }).className).toContain('primary');
-		expect(screen.getByRole('button', { name: 'Study Verbs' }).className).toContain('secondary');
-		const row = screen.getByRole('link', { name: 'Verbs' }).closest('li') as HTMLElement;
-		expect(screen.getByLabelText('New deck name').closest('.field')).toBeTruthy();
-		expect(screen.getByRole('region', { name: 'Overall' })).toBeTruthy();
-	});
+const deckLink = (name: string) => screen.findByRole('link', { name: new RegExp(`^${name} `) });
 
-	it('shows loading, then the overall numbers and one row per deck', async () => {
+async function openNewDeck(): Promise<HTMLElement> {
+	await fireEvent.click(screen.getByRole('button', { name: 'New deck' }));
+	return screen.findByRole('dialog', { name: 'New deck' });
+}
+
+describe('the deck list (#360, Decks board)', () => {
+	it('has no primary: a search over every card, deck rows with what is due and a stage bar, then the ways to more cards', async () => {
 		render(DeckList, { context: ctx.context });
-		expect(screen.getByRole('status').textContent).toContain('Loading');
-		await screen.findByRole('link', { name: 'Verbs' });
-		const general = screen.getByRole('link', { name: 'General' });
+		const verbs = await deckLink('Verbs');
+		expect(primaryActions(document.body)).toHaveLength(0);
+		expect(screen.getByRole('heading', { level: 1, name: 'Decks' })).toBeTruthy();
+		expect(screen.getByRole('link', { name: 'Import' }).getAttribute('href')).toBe('/flashcards/anki');
+		expect(verbs.getAttribute('href')).toBe('/flashcards/deck/d1');
+		expect(verbs.textContent).toContain('2 words · 2 cards');
+		expect(within(verbs).getByText('Nothing due')).toBeTruthy();
+		expect(within(verbs).getByRole('img').getAttribute('aria-label')).toBe('Verbs: New: 2');
+		const general = await deckLink('General');
 		expect(general.getAttribute('href')).toBe('/flashcards/deck/general');
-		expect(screen.getByRole('link', { name: 'Verbs' }).getAttribute('href')).toBe('/flashcards/deck/d1');
-		const row = screen.getByRole('link', { name: 'Verbs' }).closest('li') as HTMLElement;
-		expect(row.textContent).toContain('2 words · 2 cards');
-		expect(within(row).getByText('0 due')).toBeTruthy();
-		expect(within(row).getByText('2 new')).toBeTruthy();
-		const panel = screen.getByRole('region', { name: 'Overall' });
-		expect(panel.textContent).toContain('3');
+		expect(within(general).getByText('1 due')).toBeTruthy();
+		for (const [name, href] of [
+			['Words you looked up', '/lookups'],
+			['Ready-made decks', '/flashcards/ready'],
+			['Find a shared deck', '/flashcards/shared'],
+			['Bring cards from Anki', '/flashcards/anki']
+		])
+			expect(screen.getByRole('link', { name: new RegExp(`^${name}`) }).getAttribute('href')).toBe(href);
 	});
 
-	it('loads the history once, not on every render (the load must not retrigger its own effect)', async () => {
+	it('the search opens the card browser with the words typed', async () => {
 		render(DeckList, { context: ctx.context });
-		await screen.findByRole('link', { name: 'Verbs' });
+		await deckLink('Verbs');
+		const box = screen.getByRole('searchbox', { name: 'Search all cards' });
+		expect(box.getAttribute('placeholder')).toBe('Search all 3 cards');
+		await fireEvent.input(box, { target: { value: '学' } });
+		await fireEvent.keyDown(box, { key: 'Enter' });
+		expect(goto).toHaveBeenCalledWith('/flashcards/cards?q=%E5%AD%A6');
+	});
+
+	it('shows loading, then the rows; loads the history once', async () => {
+		render(DeckList, { context: ctx.context });
+		expect(document.querySelector('.skeleton')).toBeTruthy();
+		await deckLink('Verbs');
 		await new Promise((resolve) => setTimeout(resolve, 30));
 		expect(loadStudyHistory).toHaveBeenCalledTimes(1);
-	});
-
-	it('ends with the section of level and plugin decks', async () => {
-		render(DeckList, { context: ctx.context });
-		await screen.findByRole('link', { name: 'Verbs' });
-		expect(await screen.findByRole('heading', { level: 2, name: 'Level decks' })).toBeTruthy();
-	});
-
-	it('gives each bar a text alternative', async () => {
-		render(DeckList, { context: ctx.context });
-		await screen.findByRole('link', { name: 'Verbs' });
-		const verbsRow = screen.getByRole('link', { name: 'Verbs' }).closest('li') as HTMLElement;
-		expect(within(verbsRow).getByRole('img').getAttribute('aria-label')).toBe('2 words: 0 mastered, 0 studied');
-		const generalRow = screen.getByRole('link', { name: 'General' }).closest('li') as HTMLElement;
-		expect(within(generalRow).getByRole('img').getAttribute('aria-label')).toBe('1 word: 0 mastered, 1 studied');
 	});
 
 	it('lists General only when it holds cards', async () => {
 		vi.mocked(loadStudyHistory).mockResolvedValue(history({ cards: [card(2, ['d1'])] }));
 		render(DeckList, { context: ctx.context });
-		await screen.findByRole('link', { name: 'Verbs' });
-		expect(screen.queryByRole('link', { name: 'General' })).toBeNull();
+		await deckLink('Verbs');
+		expect(screen.queryByRole('link', { name: /^General / })).toBeNull();
 	});
 
-	it('Study writes a session over this deck only and goes to the session', async () => {
+	it('with no deck and no card: the empty state, ready-made decks as the one primary', async () => {
+		vi.mocked(loadStudyHistory).mockResolvedValue(history({ decks: [], cards: [], reviews: [] }));
 		render(DeckList, { context: ctx.context });
-		const study = await screen.findByRole('button', { name: 'Study Verbs' });
-		await fireEvent.click(study);
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/study/session'));
-		const saved = JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string);
-		expect(saved).toMatchObject({ mode: 'decks', deckIds: ['d1'], cardTypes: ['vocab', 'read'], from: location.pathname });
-		expect(goto).toHaveBeenCalledWith('/study/session');
-		// A one-off start never narrows the saved setup (4.4a).
-		expect(update).not.toHaveBeenCalled();
+		expect(await screen.findByRole('heading', { name: 'No cards yet' })).toBeTruthy();
+		const ready = screen.getByRole('link', { name: 'See the ready-made decks' });
+		expect(ready.getAttribute('href')).toBe('/flashcards/ready');
+		expect(primaryActions(document.body)).toEqual([ready]);
+		expect(screen.getByRole('link', { name: 'Find a shared deck' }).getAttribute('href')).toBe('/flashcards/shared');
+		expect(screen.getByRole('link', { name: 'Bring cards from Anki' }).getAttribute('href')).toBe('/flashcards/anki');
+		expect(screen.queryByRole('searchbox')).toBeNull();
 	});
 
-	it('includes the opt-in kinds a deck enables and says more cards appear while studying', async () => {
+	it('says "On vacation" where what is due would be', async () => {
+		const today = ctx.session.zone.day().today();
 		vi.mocked(loadStudyHistory).mockResolvedValue(
-			history({ deckSettings: { d1: { deckId: 'd1', cardTypes: ['reverse'], extra: {} } } })
+			history({
+				vacations: [{ version: 1, id: 'V', start: today, end: null, scope: 'all', createdDay: today, createdAt: `${today}T00:00:00Z` }]
+			})
 		);
 		render(DeckList, { context: ctx.context });
-		const row = (await screen.findByRole('link', { name: 'Verbs' })).closest('li') as HTMLElement;
-		expect(row.textContent).toContain('+ reverse, cloze, listening and dictation cards as you study');
-		await fireEvent.click(within(row).getByRole('button', { name: 'Study Verbs' }));
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/study/session'));
-		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string).cardTypes).toEqual(['vocab', 'reverse', 'read']);
-	});
-
-	it('studies the kinds of the saved setup: an unchecked Reverse is left out', async () => {
-		vi.mocked(loadStudyHistory).mockResolvedValue(
-			history({ deckSettings: { d1: { deckId: 'd1', cardTypes: ['reverse'], extra: {} } } })
-		);
-		vi.spyOn(StudySetups.prototype, 'of').mockReturnValue({
-			setup: { ...defaultSetup(), unchecked: ['reverse'] },
-			raw: null,
-			loaded: true,
-			known: true,
-			saveError: null
-		});
-		render(DeckList, { context: ctx.context });
-		const row = (await screen.findByRole('link', { name: 'Verbs' })).closest('li') as HTMLElement;
-		await fireEvent.click(within(row).getByRole('button', { name: 'Study Verbs' }));
-		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string).cardTypes).toEqual(['vocab', 'read']);
-	});
-
-	it('links Settings per deck', async () => {
-		render(DeckList, { context: ctx.context });
-		const row = (await screen.findByRole('link', { name: 'Verbs' })).closest('li') as HTMLElement;
-		expect(within(row).getByRole('link', { name: 'Settings for Verbs' }).getAttribute('href')).toBe(
-			'/flashcards/deck/d1/settings'
-		);
-	});
-
-	it('New deck creates and lists it', async () => {
-		vi.mocked(createDeck).mockResolvedValue({ id: 'd2', name: 'Nouns', createdAt: '2026-02-01T00:00:00.000Z' });
-		render(DeckList, { context: ctx.context });
-		await screen.findByRole('link', { name: 'Verbs' });
-		vi.mocked(loadStudyHistory).mockResolvedValue(
-			history({ decks: [verbs, { id: 'd2', name: 'Nouns', createdAt: '2026-02-01T00:00:00.000Z' }] })
-		);
-		await fireEvent.input(screen.getByLabelText('New deck name'), { target: { value: 'Nouns' } });
-		await fireEvent.click(screen.getByRole('button', { name: 'Create deck' }));
-		expect(createDeck).toHaveBeenCalledWith(expect.anything(), 1, 'Nouns');
-		await screen.findByRole('link', { name: 'Nouns' });
-	});
-
-	it('after a workspace switch, the created deck does not reload the old workspace into the view (#174)', async () => {
-		let finish: (d: unknown) => void = () => undefined;
-		vi.mocked(createDeck).mockImplementation(() => new Promise((r) => (finish = r)) as never);
-		render(DeckList, { context: ctx.context });
-		await screen.findByRole('link', { name: 'Verbs' });
-		await fireEvent.input(screen.getByLabelText('New deck name'), { target: { value: 'Nouns' } });
-		await fireEvent.click(screen.getByRole('button', { name: 'Create deck' }));
-		expect(createDeck).toHaveBeenCalledWith(expect.anything(), 1, 'Nouns');
-		ctx.session.workspaces.set({ list: [], current: { id: 2, language: 'zh', name: 'zh2' } as never });
-		await waitFor(() => expect(loadStudyHistory).toHaveBeenCalledWith(expect.anything(), 2, expect.anything()));
-		vi.mocked(loadStudyHistory).mockClear();
-		finish({ id: 'd2', name: 'Nouns', createdAt: '2026-02-01T00:00:00.000Z' });
-		await new Promise((r) => setTimeout(r, 0));
-		expect(vi.mocked(loadStudyHistory).mock.calls.filter(([, ws]) => ws === 1)).toEqual([]);
-	});
-
-	it('refuses an empty deck name', async () => {
-		render(DeckList, { context: ctx.context });
-		await screen.findByRole('link', { name: 'Verbs' });
-		await fireEvent.click(screen.getByRole('button', { name: 'Create deck' }));
-		expect(createDeck).not.toHaveBeenCalled();
-		expect((await screen.findByRole('alert')).textContent).toContain('name');
+		const verbs = await deckLink('Verbs');
+		expect(within(verbs).getByText('On vacation')).toBeTruthy();
 	});
 
 	it('shows a load error with Try again', async () => {
@@ -211,109 +143,55 @@ describe('DeckList', () => {
 		const alert = await screen.findByRole('alert');
 		expect(alert.textContent).toContain('Could not load your decks.');
 		await fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
-		await screen.findByRole('link', { name: 'Verbs' });
+		await deckLink('Verbs');
 	});
 
 	it('asks for a workspace when none is selected', async () => {
 		ctx.session.workspaces.set({ list: [], current: null });
 		render(DeckList, { context: ctx.context });
-		await waitFor(() => expect(screen.getByRole('status').textContent).toContain('workspace'));
+		await waitFor(() => expect(document.body.textContent).toContain('workspace'));
 	});
 });
 
-describe('DeckList daily limits and vacation', () => {
-	it('shows what is left today beside due and new', async () => {
-		vi.mocked(loadStudyHistory).mockResolvedValue(
-			history({ limits: { workspace: { new: 1 }, decks: {} } })
-		);
+describe('New deck (#360, DeckNew board)', () => {
+	it('a sheet with the name and Create makes the deck and lists it', async () => {
+		vi.mocked(createDeck).mockResolvedValue({ id: 'd2', name: 'Nouns', createdAt: '2026-02-01T00:00:00.000Z' });
 		render(DeckList, { context: ctx.context });
-		const verbsRow = (await screen.findByRole('link', { name: 'Verbs' })).closest('li') as HTMLElement;
-		expect(within(verbsRow).getByText('1 new · 0 reviews left today')).toBeTruthy();
+		await deckLink('Verbs');
+		vi.mocked(loadStudyHistory).mockResolvedValue(history({ decks: [verbs, { id: 'd2', name: 'Nouns', createdAt: '2026-02-01T00:00:00.000Z' }] }));
+		const sheet = await openNewDeck();
+		await fireEvent.input(within(sheet).getByLabelText('New deck name'), { target: { value: 'Nouns' } });
+		const create = within(sheet).getByRole('button', { name: 'Create deck' });
+		expect(create.className).toContain('primary');
+		await fireEvent.click(create);
+		expect(createDeck).toHaveBeenCalledWith(expect.anything(), 1, 'Nouns');
+		await deckLink('Nouns');
+		await waitFor(() => expect(screen.queryByRole('dialog', { name: 'New deck' })).toBeNull());
 	});
 
-	it('shows nothing for an unlimited deck', async () => {
-		vi.mocked(loadStudyHistory).mockResolvedValue(
-			history({ limits: { workspace: { new: null, reviews: null }, decks: {} } })
-		);
+	it('refuses an empty deck name', async () => {
 		render(DeckList, { context: ctx.context });
-		await screen.findByRole('link', { name: 'Verbs' });
-		expect(document.querySelector('.left')).toBeNull();
+		await deckLink('Verbs');
+		const sheet = await openNewDeck();
+		await fireEvent.click(within(sheet).getByRole('button', { name: 'Create deck' }));
+		expect(createDeck).not.toHaveBeenCalled();
+		expect((await within(sheet).findByRole('alert')).textContent).toContain('name');
 	});
 
-	it('says "On vacation" where the numbers are', async () => {
-		const today = ctx.session.zone.day().today();
-		vi.mocked(loadStudyHistory).mockResolvedValue(
-			history({
-				vacations: [{ version: 1, id: 'V', start: today, end: null, scope: 'all', createdDay: today, createdAt: `${today}T00:00:00Z` }]
-			})
-		);
+	it('after a workspace switch, the created deck does not reload the old workspace into the view (#174)', async () => {
+		let finish: (d: unknown) => void = () => undefined;
+		vi.mocked(createDeck).mockImplementation(() => new Promise((r) => (finish = r)) as never);
 		render(DeckList, { context: ctx.context });
-		const verbsRow = (await screen.findByRole('link', { name: 'Verbs' })).closest('li') as HTMLElement;
-		expect(within(verbsRow).getByText('On vacation')).toBeTruthy();
-		expect(within(verbsRow).queryByText(/ due$/)).toBeNull();
-	});
-});
-
-describe('DeckList Study (all decks)', () => {
-	it('opens the study modal', async () => {
-		render(DeckList, { context: ctx.context });
-		await screen.findByRole('link', { name: 'Verbs' });
-		const study = screen.getAllByRole('link', { name: 'Study' })[0];
-		expect(study.getAttribute('href')).toBe('/study');
-		await fireEvent.click(study);
-		expect(ctx.session.studyModal.open).toBe(true);
-	});
-});
-
-describe('DeckList rename and delete (moved from the study page)', () => {
-	async function verbsRow(): Promise<HTMLElement> {
-		render(DeckList, { context: ctx.context });
-		return (await screen.findByRole('link', { name: 'Verbs' })).closest('li') as HTMLElement;
-	}
-
-	it('General can be neither renamed nor deleted', async () => {
-		await verbsRow();
-		const general = screen.getByRole('link', { name: 'General' }).closest('li') as HTMLElement;
-		expect(within(general).queryByRole('button', { name: /Rename/ })).toBeNull();
-		expect(within(general).queryByRole('button', { name: /Delete/ })).toBeNull();
-	});
-
-	it('renames a deck inline and reloads the list', async () => {
-		vi.mocked(renameDeck).mockResolvedValue({ ...verbs, name: 'Actions' });
-		const row = await verbsRow();
-		await fireEvent.click(within(row).getByRole('button', { name: 'Rename Verbs' }));
-		const field = within(row).getByLabelText('New name for Verbs') as HTMLInputElement;
-		await fireEvent.input(field, { target: { value: '  Actions ' } });
-		await fireEvent.click(within(row).getByRole('button', { name: 'Save' }));
-		await waitFor(() => expect(renameDeck).toHaveBeenCalledWith(ctx.session.study, 1, 'd1', 'Actions'));
-		await waitFor(() => expect(loadStudyHistory).toHaveBeenCalledTimes(2));
-	});
-
-	it('refuses an empty name', async () => {
-		const row = await verbsRow();
-		await fireEvent.click(within(row).getByRole('button', { name: 'Rename Verbs' }));
-		await fireEvent.input(within(row).getByLabelText('New name for Verbs'), { target: { value: '   ' } });
-		await fireEvent.click(within(row).getByRole('button', { name: 'Save' }));
-		expect(await within(row).findByRole('alert')).toHaveProperty('textContent', 'Deck name cannot be empty.');
-		expect(renameDeck).not.toHaveBeenCalled();
-	});
-
-	it('deletes a deck after the same confirmation, and not without it', async () => {
-		const confirm = vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true);
-		const row = await verbsRow();
-		await fireEvent.click(within(row).getByRole('button', { name: 'Delete Verbs' }));
-		expect(confirm).toHaveBeenCalledWith('Delete "Verbs"? Its cards stay in your other decks, or move to General.');
-		expect(deleteDeck).not.toHaveBeenCalled();
-		await fireEvent.click(within(row).getByRole('button', { name: 'Delete Verbs' }));
-		await waitFor(() => expect(deleteDeck).toHaveBeenCalledWith(ctx.session.study, 1, 'd1'));
-		confirm.mockRestore();
-	});
-
-	it('a failed delete says so', async () => {
-		vi.spyOn(window, 'confirm').mockReturnValue(true);
-		vi.mocked(deleteDeck).mockRejectedValue(new Error('down'));
-		const row = await verbsRow();
-		await fireEvent.click(within(row).getByRole('button', { name: 'Delete Verbs' }));
-		expect((await screen.findByText('Could not delete the deck.'))).toBeTruthy();
+		await deckLink('Verbs');
+		const sheet = await openNewDeck();
+		await fireEvent.input(within(sheet).getByLabelText('New deck name'), { target: { value: 'Nouns' } });
+		await fireEvent.click(within(sheet).getByRole('button', { name: 'Create deck' }));
+		expect(createDeck).toHaveBeenCalledWith(expect.anything(), 1, 'Nouns');
+		ctx.session.workspaces.set({ list: [], current: { id: 2, language: 'zh', name: 'zh2' } as never });
+		await waitFor(() => expect(loadStudyHistory).toHaveBeenCalledWith(expect.anything(), 2, expect.anything()));
+		vi.mocked(loadStudyHistory).mockClear();
+		finish({ id: 'd2', name: 'Nouns', createdAt: '2026-02-01T00:00:00.000Z' });
+		await new Promise((r) => setTimeout(r, 0));
+		expect(vi.mocked(loadStudyHistory).mock.calls.filter(([, ws]) => ws === 1)).toEqual([]);
 	});
 });

@@ -1,7 +1,7 @@
 {
- "version": 1,
+ "version": 2,
  "rule": "stages/stages",
- "_doc": "The five study stages and 'not studied' (docs/contracts/stages/README.md). Words: the vocab card's derived FSRS schedule (state 0 new, 1 learning, 2 review, 3 relearning; stability in days). Characters: the 0-100 mastery score of decks/char-mastery.json.",
+ "_doc": "The five study stages and 'not studied' (docs/contracts/stages/README.md). Words: the vocab card's derived FSRS schedule (state 0 new, 1 learning, 2 review, 3 relearning; stability in days). Characters: the 0-100 mastery score of decks/char-mastery.json. Grammar points (#360): a learned point's FSRS schedule through the word rule; practised, not learned = new; never practised = none. Script letters (#360): the trainer's Leitner box 0-5; unseen = none.",
  "order": [
   "none",
   "new",
@@ -191,5 +191,99 @@
   "young": false,
   "mature": true,
   "mastered": true
+ },
+ "grammar": {
+  "cases": [
+   {
+    "name": "never practised",
+    "practised": false,
+    "schedule": null,
+    "expect": "none"
+   },
+   {
+    "name": "practised, not learned",
+    "practised": true,
+    "schedule": null,
+    "expect": "new"
+   },
+   {
+    "name": "learned, in learning",
+    "practised": true,
+    "schedule": {
+     "state": 1,
+     "stability": 2
+    },
+    "expect": "learning"
+   },
+   {
+    "name": "learned, review, young",
+    "practised": true,
+    "schedule": {
+     "state": 2,
+     "stability": 20.9
+    },
+    "expect": "young"
+   },
+   {
+    "name": "learned, review, mature",
+    "practised": true,
+    "schedule": {
+     "state": 2,
+     "stability": 21
+    },
+    "expect": "mature"
+   },
+   {
+    "name": "learned, review, mastered",
+    "practised": true,
+    "schedule": {
+     "state": 2,
+     "stability": 180
+    },
+    "expect": "mastered"
+   },
+   {
+    "name": "learned, relearning",
+    "practised": true,
+    "schedule": {
+     "state": 3,
+     "stability": 200
+    },
+    "expect": "learning"
+   }
+  ]
+ },
+ "scripts": {
+  "knownBox": 3,
+  "cases": [
+   {
+    "box": null,
+    "expect": "none"
+   },
+   {
+    "box": 0,
+    "expect": "new"
+   },
+   {
+    "box": 1,
+    "expect": "learning"
+   },
+   {
+    "box": 2,
+    "expect": "learning"
+   },
+   {
+    "box": 3,
+    "expect": "young"
+   },
+   {
+    "box": 4,
+    "expect": "mature"
+   },
+   {
+    "box": 5,
+    "expect": "mastered"
+   }
+  ]
  }
 }

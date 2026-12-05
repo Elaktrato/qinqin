@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #360 — stages: grammar points and script letters (contract 141)
+
+- **`stages/stages.json`** (version 2) gains `grammar` and `scripts` cases. A grammar point's stage is its learned
+  review schedule through the word rule; practised but not learned is `new`; never practised is `none`. A script
+  letter's stage comes from the scripts trainer's box: unseen `none`, box 0 `new`, 1–2 `learning`, 3 `young`
+  (known, `knownBox`), 4 `mature`, 5 `mastered`. Web `grammarStage`, `scriptStage`; Go `stages.Grammar`,
+  `stages.Script`. Nothing stored changes.
+
 ## #359 — study: "Not today" buries a card until tomorrow (contract 140)
 
 - **New `study/bury.json`**: the client member `extra.buried = {"day": "YYYY-MM-DD"}` of a card row, written by the
