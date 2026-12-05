@@ -25,8 +25,8 @@ describe('PasswordRules', () => {
 	});
 
 	it('follows the server policy: a rule the server does not ask for is not listed', () => {
-		render(PasswordRules, { props: { id: 'r', password: '', policy: { ...DEFAULT_POLICY, minLength: 10, digit: false, upper: false, lower: false, special: false, notUsername: false, notCommon: false } } });
+		render(PasswordRules, { props: { id: 'r', password: '', policy: { ...DEFAULT_POLICY, minLength: 14, digit: false, upper: false, lower: false, special: false, notUsername: false, notCommon: false } } });
 		const items = [...screen.getByRole('list', { name: 'Password rules' }).querySelectorAll('li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim());
-		expect(items).toEqual(['· Not yet: At least 10 characters']);
+		expect(items).toEqual(['· Not yet: At least 14 characters']);
 	});
 });

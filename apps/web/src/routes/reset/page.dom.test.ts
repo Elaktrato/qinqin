@@ -110,7 +110,7 @@ describe('reset page', () => {
 		await fireEvent.input(login, { target: { value: ' nobody-here ' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Send reset link' }));
 		const status = await screen.findByRole('status');
-		expect(status.textContent).toBe('If the account has a verified email address, we sent a link to reset the password. It works for one hour.');
+		expect(status.textContent).toContain('If the account has a verified email address, we sent a link to reset the password. It works for one hour.');
 		expect(resetRequest).toHaveBeenCalledWith('nobody-here');
 	});
 

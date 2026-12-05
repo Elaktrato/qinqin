@@ -164,7 +164,7 @@ describe('sign-in by emailed code', () => {
 		// the same sentence whoever the account is
 		expect(screen.getByText(/If the account has a confirmed email address/)).toBeTruthy();
 		await fireEvent.input(screen.getByLabelText('Code from the email'), { target: { value: '654321' } });
-		await fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+		await fireEvent.click(await screen.findByRole('button', { name: 'Sign in' }));
 		await waitFor(() => expect(completeEmailLogin).toHaveBeenCalledWith('el_example', '654321'));
 	});
 
@@ -177,7 +177,7 @@ describe('sign-in by emailed code', () => {
 		await fireEvent.input(screen.getByLabelText('Username or email address'), { target: { value: 'owner' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
 		await fireEvent.input(await screen.findByLabelText('Code from the email'), { target: { value: '654321' } });
-		await fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+		await fireEvent.click(await screen.findByRole('button', { name: 'Sign in' }));
 		await screen.findByRole('heading', { name: 'One more step' });
 	});
 
