@@ -22,6 +22,8 @@
 	import type { CardAudio } from '#lib/audio/cue.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import { buildVocabFaces } from './cardView';
+	import { existingApp } from '#lib/context/context.ts';
+	import { dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
 	import { buildReverseFront } from './reverse';
 	import CardGlosses from './CardGlosses.svelte';
 	import type { ListeningSound, NoSound } from './listening';
@@ -73,7 +75,10 @@
 	// A card pinned to a reading (#346) shows only that reading's meanings and accepts that reading only.
 	const pinned = $derived(item.card?.reading);
 	const front = $derived(buildReverseFront(entry, pinned));
-	const faces = $derived(buildVocabFaces(entry, null, language, pinned).back);
+	// The person's own dictionary names and order on the source line (#397).
+	const cardSession = existingApp()?.session;
+	const prefs = $derived(dictionaryPrefs(cardSession?.workspaces.current));
+	const faces = $derived(buildVocabFaces(entry, null, language, pinned, prefs).back);
 	const hasReadings = $derived(roman.shown(faces.readings).length > 0);
 	const credit = $derived(audio && sound === 'clip' ? creditLine(audio.clips) : '');
 	const mainRate = $derived(settings.slow ? DICTATION_SLOW : 1);

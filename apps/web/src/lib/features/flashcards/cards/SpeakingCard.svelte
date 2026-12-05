@@ -13,6 +13,8 @@
 	import type { Entry } from '#lib/api/types.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import { buildVocabFaces } from './cardView';
+	import { existingApp } from '#lib/context/context.ts';
+	import { dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
 	import CardGlosses from './CardGlosses.svelte';
 	import type { ListeningSound } from './listening';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
@@ -64,7 +66,10 @@
 		playTake
 	}: Props = $props();
 
-	const faces = $derived(buildVocabFaces(entry, null, entry.language, item.card?.reading).back);
+	// The person's own dictionary names and order on the source line (#397).
+	const cardSession = existingApp()?.session;
+	const prefs = $derived(dictionaryPrefs(cardSession?.workspaces.current));
+	const faces = $derived(buildVocabFaces(entry, null, entry.language, item.card?.reading, prefs).back);
 
 	function finish(): void {
 		if (!revealed) onDone({ suggested: null, meta: {} });

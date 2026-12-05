@@ -12,6 +12,8 @@
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import type { StarterFront } from '#lib/starter/starter.ts';
 	import { buildVocabFaces } from './cardView';
+	import { existingApp } from '#lib/context/context.ts';
+	import { dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
 	import CardGlosses from './CardGlosses.svelte';
 	import AnswerAids from '../face/AnswerAids.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
@@ -52,7 +54,10 @@
 				: (entry.sentences.find((candidate) => candidate.id === item.card?.sentenceId) ?? null)
 	);
 	// A card pinned to a reading (#346, a Starter word's) shows only that reading's meanings.
-	const faces = $derived(buildVocabFaces(entry, shownSentence, entry.language, item.card?.reading));
+	// The person's own dictionary names and order on the source line (#397).
+	const cardSession = existingApp()?.session;
+	const prefs = $derived(dictionaryPrefs(cardSession?.workspaces.current));
+	const faces = $derived(buildVocabFaces(entry, shownSentence, entry.language, item.card?.reading, prefs));
 
 	// The prompt is the word alone; its readings and example sentence belong
 	// to the answer, below the hairline (design §9, #101).

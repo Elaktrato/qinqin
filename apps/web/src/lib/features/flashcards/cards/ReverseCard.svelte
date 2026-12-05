@@ -11,6 +11,8 @@
 	import type { CardAudio } from '#lib/audio/cue.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import { buildVocabFaces } from './cardView';
+	import { existingApp } from '#lib/context/context.ts';
+	import { dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
 	import CardGlosses from './CardGlosses.svelte';
 	import {
 		acceptedReverseAnswers,
@@ -44,7 +46,10 @@
 
 	// A card pinned to a reading (#346) shows only that reading's meanings.
 	const front = $derived(buildReverseFront(entry, item.card?.reading));
-	const faces = $derived(buildVocabFaces(entry, null, language, item.card?.reading).back);
+	// The person's own dictionary names and order on the source line (#397).
+	const cardSession = existingApp()?.session;
+	const prefs = $derived(dictionaryPrefs(cardSession?.workspaces.current));
+	const faces = $derived(buildVocabFaces(entry, null, language, item.card?.reading, prefs).back);
 	const accepted = $derived(acceptedReverseAnswers(entry));
 	const credit = $derived(audio ? creditLine(audio.clips) : '');
 
