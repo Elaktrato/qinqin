@@ -14,6 +14,7 @@ import { GENERAL_DECK_ID, type StudyCard, type StudyCardKind } from '$lib/studyc
 import { extraOf, freshCardId, studyDelete, studyWrite, type StudySnapshot } from '$lib/studycore/plan';
 import { planningView } from '$lib/studycore/data';
 import { withSuspension, type SuspendReason } from '$lib/studycore/suspend';
+import { withBury } from '$lib/studycore/bury';
 import { pushOptional, pushStudy, replanned, requireWorkspaceArg } from '$lib/studycore/commands/write';
 
 /**
@@ -339,6 +340,34 @@ export async function unsuspendCards(
 ): Promise<StudyCard[]> {
 	requireWorkspaceArg(workspaceId, 'unsuspendCards');
 	return setSuspension(study, workspaceId, ids, opts, false, (row) => withSuspension(row, null));
+}
+
+/**
+ * buryCards buries cards until the learner's next day (#359, "Not today"; docs/contracts/study/bury.json): each
+ * card's own key (the card and its stored duplicates) gains `extra.buried = {day}`; `day` null takes the bury away
+ * (Undo). Rows already in that state are not rewritten. Returns the rows as they were; a failure throws
+ * PartialCardsError with the rows already written.
+ */
+export async function buryCards(
+	study: StudyState,
+	workspaceId: number,
+	ids: readonly string[],
+	day: string | null,
+): Promise<StudyCard[]> {
+	requireWorkspaceArg(workspaceId, 'buryCards');
+	if (ids.length === 0) return [];
+	const { data: { cards }, snapshot: snap } = await planningView(study, workspaceId);
+	const changed: StudyCard[] = [];
+	for (const row of rowsOfKeys(cards, ids).filter((candidate) => (candidate.buried?.day ?? null) !== day)) {
+		try {
+			const write = studyWrite(snap, 'cards', cardRow(withBury(row, day), extraOf(snap, 'cards', row.id)));
+			if (write !== null) await pushStudy(study, workspaceId, [write]);
+			changed.push(row);
+		} catch (err) {
+			throw new PartialCardsError(errorText(err, t('study.store.updateFailed')), changed, err);
+		}
+	}
+	return changed;
 }
 
 /**

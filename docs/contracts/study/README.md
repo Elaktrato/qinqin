@@ -20,6 +20,9 @@ Fixtures:
 - `suspend.json` — suspended cards (#302): reading and writing `extra.suspended`, what a planner leaves out, and
   resuming (see Suspended cards below; web: `apps/web/src/lib/studycore/suspend.contract.test.ts`; Go:
   `server/internal/study/rows/suspend_contract_test.go`, the written rows decode strictly and survive the backup codec).
+- `bury.json` — a card buried until tomorrow (#359, "Not today" in the card menu): reading and writing `extra.buried`
+  and which cards are buried on a learner day (see Buried cards below; web: `apps/web/src/lib/studycore/bury.contract.test.ts`;
+  Go: `server/internal/study/rows/bury_contract_test.go`, the written rows decode strictly and survive the backup codec).
 - `card-browser.json` — the card browser (#305): card tags (`extra.tags`), the reset mark (`extra.reset`) and what it
   detaches from a card's history, lapses, the filter query (parse, canonical form, matching, sorting) and the saved
   filters row `card-filters` (see Card browser below; web: `apps/web/src/lib/features/flashcards/browse/*.contract.test.ts`;
@@ -111,7 +114,26 @@ typed value always wins: the server drops `extra` members shadowed by a set type
 Members of `extra` a client reads (written by clients, never by the server): `reading` on a card (#346), a string,
 the reading the card is pinned to (the Starter add flow writes it from the set's `reading`); its back shows only that
 reading's meanings (`senses/README.md`). Anything else (not a string, empty) is no pin. `suspended` on a card (#302): see
-Suspended cards below.
+Suspended cards below. `buried` on a card (#359): see Buried cards below.
+
+## Buried cards (`bury.json`, #359)
+
+"Not today" in the session's card menu buries one card until the learner's next day: it stays a card with its row,
+reviews and schedule, but no session, due count or forecast plans it for the rest of that learner day. The state is
+the client member `extra.buried` of the card row, written by clients and kept verbatim by the server like the rest of
+`extra`.
+
+```jsonc
+"extra": {"buried": {"day": "2026-12-05"}}   // the learner day (docs/contracts/study-day/) it is buried for
+```
+
+- **Read** (`parse`): an object whose `day` is a `YYYY-MM-DD` date that exists; other members are ignored; anything
+  else is no bury.
+- **Write** (`write`): a buried card writes the member; a card without one drops a readable member (Undo) and keeps one
+  this version cannot read. Duplicates merged at read time keep the latest day.
+- **Buried** (`buried`): a card is buried while the learner day of `now` equals its `day`; an earlier or later day
+  buries nothing. Only the card itself: the word's other cards keep their own state (the sibling rule,
+  `cards/burying.json`, adds its own). The web reads both through `buriedNow`.
 
 ## Suspended cards (`suspend.json`, #302)
 

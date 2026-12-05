@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #359 — study: "Not today" buries a card until tomorrow (contract 140)
+
+- **New `study/bury.json`**: the client member `extra.buried = {"day": "YYYY-MM-DD"}` of a card row, written by the
+  card menu's "Not today" (#359): the card is out of every session, count and forecast for that learner day only,
+  its schedule untouched. Read (`parse`: a day that exists, other members ignored), write (a card without a bury
+  drops a readable member, keeps one this version cannot read) and `buried` (the learner day of `now` decides; the
+  word's other cards are not buried). The server stores it verbatim; no route, no migration.
+- **`cards/burying.json`** is unchanged: `buriedNow` adds the learner's own buries to the sibling rule's.
+
 ## #356 — settings, keyed: the five places and the workspace order (contract 138)
 
 - **`settings/nav-layout.json`**: the new default bar is the five places `study`, `reader`, `search`, `stats`,
