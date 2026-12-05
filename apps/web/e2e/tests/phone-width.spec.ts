@@ -131,6 +131,7 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 		'/stats',
 		'/stats/week',
 		'/stats/characters',
+		'/stats/forecast',
 		'/courses',
 		'/courses/e2e-zh-course',
 		'/courses/play/e2e-zh-course/first/words-1',
@@ -480,15 +481,15 @@ test('the review forecast fits a 360 px phone: 90 days, a long deck name and the
 		{ kind: 'vocab', written: '本', reviewedDaysAgo: 20 },
 		{ kind: 'vocab', written: '水' }
 	]);
-	await open(page, '/stats');
-	const widget = page.getByRole('region', { name: msg('widgets.forecast.title') });
+	await open(page, '/stats/forecast');
+	const widget = page.getByRole('region', { name: msg('stats.tabs.forecast') });
 	await expect(widget.getByTestId('forecast-summary')).toBeVisible();
 	await expect(widget.getByRole('combobox', { name: msg('stats.forecast.deck') }).locator('option', { hasText: deckName })).toBeAttached();
 	await widget.getByRole('radio', { name: msg('stats.forecast.rangeDays', { count: 90 }) }).check();
-	await expect(widget.locator('.chart [data-day]')).toHaveCount(90);
+	await expect(widget.locator('.column')).toHaveCount(90);
 	await widget.getByText(msg('stats.forecast.showTable')).click();
 	await expect(widget.getByRole('table', { name: msg('stats.forecast.caption') })).toBeVisible();
-	await expectNoSidewaysScroll(page, '/stats (forecast, 90 days, table open)');
+	await expectNoSidewaysScroll(page, '/stats/forecast (90 days, table open)');
 });
 
 test('a reviewed journal entry and a conversation with follow-up questions fit a 360 px phone (#298)', async ({ page, learner }) => {

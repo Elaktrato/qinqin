@@ -19,7 +19,7 @@ export const readerDef: FeatureDef = {
 			},
 			owner: 'reader',
 			size: 'normal',
-			surfaces: ['stats', 'home'],
+			surfaces: ['home'],
 			component: ReadingTimeWidget
 		},
 		{

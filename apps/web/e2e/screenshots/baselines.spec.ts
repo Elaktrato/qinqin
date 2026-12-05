@@ -69,6 +69,8 @@ const SCREENS: Screen[] = [
 	{ name: 'journal', path: async () => '/journal' },
 	{ name: 'progress', path: async () => '/stats' },
 	{ name: 'community', path: async () => '/community' },
+	{ name: 'progress-characters', path: async () => '/stats/characters' },
+	{ name: 'progress-forecast', path: async () => '/stats/forecast' },
 	{ name: 'settings', path: async () => '/settings?tab=appearance' }
 ];
 

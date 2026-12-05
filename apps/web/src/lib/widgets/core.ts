@@ -35,7 +35,7 @@ export const coreWidgets: WidgetDef[] = [
 		owner: 'core',
 		size: 'normal',
 		// Home shows it once a target is set (#226); Stats always, with "Set a target" while there is none.
-		surfaces: ['home', 'stats'],
+		surfaces: ['home'],
 		component: StudyPlanWidget,
 		homeComponent: StudyPlanHome
 	},

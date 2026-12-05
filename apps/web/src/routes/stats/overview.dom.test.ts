@@ -1,73 +1,99 @@
+// Progress → Overview (#363, Progress board): the donut on the map's set with three numbers, reviews as a line, time
+// this week by area and the month as dots; each chart is named in words.
 import { testContext, type TestContext } from '#lib/testing/context.ts';
-import { cleanup, render } from '@testing-library/svelte';
+import { cleanup, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Component } from 'svelte';
-import type { WidgetDef } from '#lib/widgets/types.ts';
 
-vi.mock('#lib/widgets/registry.ts', () => ({ allWidgets: vi.fn(() => []) }));
+vi.mock('#lib/stats/loadOverview.ts', () => ({ loadOverview: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
+	onStudyChange: vi.fn(() => () => {})
+}));
 
-import { allWidgets } from '#lib/widgets/registry.ts';
-import StubWidget from './StubWidget.svelte';
+import { loadOverview, type OverviewView } from '#lib/stats/loadOverview.ts';
+import { monthDays } from '#lib/stats/overview.ts';
 import Page from './+page.svelte';
 
 let ctx: TestContext = testContext();
-beforeEach(() => {
-	ctx = testContext();
-});
 
-const component = StubWidget as unknown as Component;
-
-function widget(id: string, owner: string, extra: Partial<WidgetDef> = {}): WidgetDef {
+function view(over: Partial<OverviewView> = {}): OverviewView {
+	const series = Array.from({ length: 30 }, (_, i) => ({ day: `2026-11-${String(i + 1).padStart(2, '0')}`, count: i === 29 ? 0 : i % 5, today: i === 29 }));
 	return {
-		id,
-		title: id,
-		description: id,
-		owner,
-		size: 'normal',
-		surfaces: ['stats', 'home'],
-		component,
-		...extra
+		workspaceId: 1,
+		today: '2026-12-03',
+		numbers: { streak: 12, wordsKnown: 1284, recall: { share: 0.91, base: 400 }, studiedSeconds: 0 },
+		reviews: { series, average: 2 },
+		donut: { label: 'HSK 1–3', stats: { total: 900, learned: 238, byStage: { none: 230, new: 41, learning: 96, young: 121, mature: 174, mastered: 238 } } },
+		week: { areas: [{ area: 'flashcards', seconds: 7080 }, { area: 'reading', seconds: 3840 }], total: 10_920 },
+		month: {
+			month: '2026-12',
+			cells: monthDays({ month: '2026-12', today: '2026-12-03', markOf: (d) => ({ vacation: false, share: d === '2026-12-02' ? 0 : 1, done: d !== '2026-12-02' }) }),
+			line: { done: 2, of: 3 },
+			goal: true
+		},
+		activityFailed: false,
+		...over
 	};
 }
 
-const registry: WidgetDef[] = [
-	widget('activity-heatmap', 'core', { size: 'wide' }),
-	widget('character-map-summary', 'core'),
-	widget('summary-numbers', 'core', { size: 'wide' }),
-	widget('word-states', 'flashcards'),
-	widget('flashcards-summary', 'flashcards'),
-	widget('reviews-per-day', 'core', { size: 'wide' }),
-	widget('reading-time', 'reader'),
-	widget('plugin-widget', 'qinqin-plugin')
-];
-
-const ids = () => [...document.querySelectorAll<HTMLElement>('[data-widget]')].map((el) => el.dataset.widget);
-
 beforeEach(() => {
-	ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'zh', name: 'Chinese' } as never });
-	ctx.session.features.set({ list: [], status: 'ready' });
-	vi.mocked(allWidgets).mockReturnValue(registry);
+	ctx = testContext();
+	ctx.session.features.set({ list: [{ id: 'stats', enabled: true }, { id: 'flashcards', enabled: true }], status: 'ready' });
+	ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'zh', name: 'w1', settings: {} } as never });
+	vi.mocked(loadOverview).mockResolvedValue(view());
 });
 afterEach(() => {
 	cleanup();
 	vi.clearAllMocks();
-	ctx.session.workspaces.set({ list: [], current: null });
-	ctx.session.features.set({ list: [], status: 'idle' });
 });
 
-describe('Stats → Overview', () => {
-	it('renders summary-numbers first and reviews-per-day after the flashcards summary', () => {
+describe('Progress → Overview', () => {
+	it('the donut opens the map and says its numbers in words; beside it streak, words known and recall', async () => {
 		render(Page, { context: ctx.context });
-
-		expect(ids()).toEqual([
-			'summary-numbers',
-			'word-states',
-			'flashcards-summary',
-			'reviews-per-day',
-			'activity-heatmap',
-			'character-map-summary',
-			'reading-time',
-			'plugin-widget'
+		const donut = await screen.findByRole('link', { name: 'Characters: 412 of 900 in HSK 1–3 at Mature or better. Open the map' });
+		expect(donut.getAttribute('href')).toBe('/stats/characters');
+		expect(screen.getByText('Characters · HSK 1–3')).toBeTruthy();
+		const terms = [...document.querySelectorAll('dl div')].map((d) => [d.querySelector('dt')?.textContent, d.querySelector('dd')?.textContent]);
+		expect(terms).toEqual([
+			['Day streak', '12 days'],
+			['Words known', '1,284'],
+			['Recall, last 30 days', '91%']
 		]);
+	});
+
+	it('reviews as a named line with its average; time this week by area with its legend; the month as dots', async () => {
+		render(Page, { context: ctx.context });
+		expect(await screen.findByRole('img', { name: 'Reviews a day over the last 30 days, from 0 to 4, 2 on average' })).toBeTruthy();
+		expect(screen.getByText('Last 30 days · 2 a day on average')).toBeTruthy();
+		expect(screen.getByRole('link', { name: '3 h 02 min · your week' }).getAttribute('href')).toBe('/stats/week');
+		const legend = screen.getByRole('list', { name: 'Time this week by area' });
+		expect([...legend.querySelectorAll('li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim())).toEqual([
+			'Flashcards 1 h 58 min',
+			'Reading 1 h 04 min'
+		]);
+		expect(screen.getByRole('img', { name: 'December: Goal met on 2 of 3 days' })).toBeTruthy();
+	});
+
+	it('flashcards off: no reviews line and no numbers; not Han: no donut', async () => {
+		vi.mocked(loadOverview).mockResolvedValue(view({ numbers: null, reviews: null, donut: null }));
+		render(Page, { context: ctx.context });
+		await screen.findByRole('img', { name: /December/ });
+		expect(screen.queryByRole('heading', { name: 'Reviews' })).toBeNull();
+		expect(screen.queryByRole('link', { name: /Open the map/ })).toBeNull();
+	});
+
+	it('no reviews in 30 days says so instead of a flat line; a failed activity read is said quietly', async () => {
+		const empty = view().reviews!.series.map((d) => ({ ...d, count: 0 }));
+		vi.mocked(loadOverview).mockResolvedValue(view({ reviews: { series: empty, average: 0 }, activityFailed: true }));
+		render(Page, { context: ctx.context });
+		expect(await screen.findByText('No reviews in the last 30 days')).toBeTruthy();
+		expect(screen.getByText('Reading time and the month’s activity could not be loaded.')).toBeTruthy();
+	});
+
+	it('with no workspace it says how to choose one', async () => {
+		ctx.session.workspaces.set({ list: [], current: null });
+		render(Page, { context: ctx.context });
+		expect(await screen.findByText('Choose a workspace in the header to see your progress.')).toBeTruthy();
+		expect(loadOverview).not.toHaveBeenCalled();
 	});
 });

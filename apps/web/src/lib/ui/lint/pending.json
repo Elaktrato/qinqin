@@ -15,8 +15,7 @@
 		"lib/weekly/WeekStrip.svelte"
 	],
 	"shadow": [
-		"lib/activity/ActivityHeatmap.svelte",
-		"lib/stats/map/CharGrid.svelte"
+		"lib/activity/ActivityHeatmap.svelte"
 	],
 	"control": []
 }

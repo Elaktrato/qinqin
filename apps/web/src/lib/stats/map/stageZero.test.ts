@@ -4,8 +4,8 @@
 // as the contract says -- no fill, an outline -- and the outline carries a
 // shape cue. Its colour is --muted, at least 3:1 on the panel in every
 // built-in theme; --line is a 1.33-2.79:1 hairline in 14 of 15 (Dracula 3.03).
-// The map cell is the
-// design's 1px solid outline (mock .mc.m0), the legend/bar swatches dashed.
+// The map cell is a stage mark (#363: a muted glyph, no bar); the legend/bar
+// swatches are dashed.
 import { describe, expect, it } from 'vitest';
 import { ratio } from '#lib/theme/contrast.ts';
 import { BUILTIN_THEMES } from '#lib/theme/testing/builtinThemes.ts';
@@ -13,7 +13,6 @@ import grid from './CharGrid.svelte?raw';
 import bar from './MapStageBar.svelte?raw';
 import summary from '#lib/widgets/CharacterMapSummary.svelte?raw';
 import tip from './CellTip.svelte?raw';
-import page from '../../../routes/stats/characters/+page.svelte?raw';
 
 /** The declarations of the rules whose selector ends in `.st-none`. */
 function unknown(src: string): string {
@@ -22,10 +21,8 @@ function unknown(src: string): string {
 }
 
 describe.each([
-	['CharGrid', grid],
 	['MapStageBar', bar],
-	['CellTip', tip],
-	['stats/characters', page]
+	['CellTip', tip]
 ])('%s', (_name, src) => {
 	it('draws stage 0 without the ramp fill', () => {
 		const d = unknown(src);
@@ -40,15 +37,14 @@ describe.each([
 });
 
 describe('the map cell and its legend cues', () => {
-	it('the cell is the design’s 1px inset outline, in the ≥ 3:1 --muted edge', () => {
-		expect(unknown(grid)).toMatch(/box-shadow:\s*inset 0 0 0 1px var\(--muted\)/);
+	it('the map cell (a stage mark, #363) is a muted glyph with no bar', () => {
+		expect(unknown(grid)).toMatch(/color:\s*var\(--readable-muted\)/);
+		expect(grid).not.toMatch(/\.st-none \.bar/);
 	});
 
 	it.each([
-		['CharGrid', grid],
 		['MapStageBar', bar],
-		['CellTip', tip],
-		['stats/characters', page]
+		['CellTip', tip]
 	])('%s’s stage-0 outline names --muted', (_name, src) => {
 		expect(unknown(src)).toMatch(/--muted/);
 	});
@@ -68,8 +64,7 @@ describe('the map cell and its legend cues', () => {
 
 	it.each([
 		['MapStageBar', bar],
-		['CharacterMapSummary', summary],
-		['stats/characters', page]
+		['CharacterMapSummary', summary]
 	])('%s keeps a dashed stage-0 swatch', (_name, src) => {
 		expect(unknown(src)).toMatch(/dashed/);
 	});

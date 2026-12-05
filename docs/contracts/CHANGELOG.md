@@ -5,6 +5,19 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #363 — stats: Progress, the overview and the forecast view (contract 148)
+
+- **New `stats/what-if.json`**: the forecast's "new cards a day" what-if: reviews settle at the recent reviews a study
+  day plus 5 for each new card a day above the recent pace (the study plan's rule), the waiting new cards' study days,
+  and the study plan target's line (on track with days to spare, or the pace that would make it). Web
+  `lib/stats/forecastView.ts`.
+- **`stats/README.md`**: Progress → Overview replaces the widget grid; its default arrangement (`statsOrder`) is
+  retired. The donut counts the character map's set at Mature or better (the map's head says the same); the reviews
+  line's average is over all 30 days; time this week is flashcards and reading time from Monday; the month draws a
+  day by its share of the goal (or its activity level without one). The forecast view's numbers (today, average,
+  busiest), minutes from the mean answer time (10 timed reviews at least), and by area (flashcards, grammar, drills).
+  Nothing stored changes.
+
 ## #365 — notifications: the inbox behind the bell (contract 147)
 
 - **New `notifications/`** (`items.json`): the notification items (ten kinds: friend requests, cheers, upvotes, deck

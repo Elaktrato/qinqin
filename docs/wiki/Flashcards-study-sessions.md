@@ -41,7 +41,7 @@ Choose **Grouped by type** to drill one type at a time: reviews first, then the 
 
 ### Level sessions
 
-Choose **By level**, pick an installed scheme (HSK, JLPT, Jōyō grades, 通用规范汉字表) and one of its levels; each level shows how far you are ("HSK 2 — 3 of 80 learned", by the same rule as Stats → Characters). A word that already has a card reuses it; the rest get a card in the General deck when you first grade them, so abandoning a level session creates nothing.
+Choose **By level**, pick an installed scheme (HSK, JLPT, Jōyō grades, 通用规范汉字表) and one of its levels; each level shows how far you are ("HSK 2 — 3 of 80 learned", by the same rule as Progress → Characters). A word that already has a card reuses it; the rest get a card in the General deck when you first grade them, so abandoning a level session creates nothing.
 
 - **Word levels** study vocab cards only; the other card types apply to deck sessions.
 - **Character levels** (JLPT kanji, Jōyō grades, 通用规范汉字表) have two cards per character: **Vocab** (recognition: the glyph alone, then its readings and meanings) and **Writing** (the readings and meanings, then write the glyph). A character's writing card joins a session only from the learner day after its recognition card was first reviewed; a writing-only session has no such wait. Characters without stroke data or meanings get no writing card, and neither does a character whose writing card you removed (as in deck sessions). The new-card limit counts cards, not characters.
@@ -224,7 +224,7 @@ A **leech** is a card you keep forgetting. A lapse is an **Again** on a card you
 
 ## More ways to study
 
-**Review ahead or cram…** and **Focus session…** in the study window open one view, **More ways to study**: pick the way (Review ahead, Cram, Weakest characters, Leeches) and its choices appear under it. **Practise weak characters** on the mastery map (Stats → Characters) and **Practise weak spots** on the home flashcards widget open it on the focus ways.
+**Review ahead or cram…** and **Focus session…** in the study window open one view, **More ways to study**: pick the way (Review ahead, Cram, Weakest characters, Leeches) and its choices appear under it. **Practise weak characters** on the mastery map (Progress → Characters) and **Practise weak spots** on the home flashcards widget open it on the focus ways.
 
 ## Focus sessions
 
