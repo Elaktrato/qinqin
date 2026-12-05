@@ -29,6 +29,7 @@ export const PAGES: PageEntry[] = [
 	{ route: '/login', files: ['routes/login/+page.svelte'], owner: '#106', views: ['password', 'two-step code', 'email start', 'email code'] },
 	{ route: '/register', files: ['routes/register/+page.svelte'], owner: '#106', views: ['register'] },
 	{ route: '/reset', files: ['routes/reset/+page.svelte'], owner: '#106', views: ['request link', 'set password'] },
+	{ route: '/email-change', files: ['routes/email-change/+page.svelte'], owner: '#106', views: ['agree or cancel'] },
 	{ route: '/account/password', files: ['routes/account/password/+page.svelte'], owner: '#106', views: ['forced password'] },
 	{ route: '/account/two-factor-setup', files: ['routes/account/two-factor-setup/+page.svelte', 'lib/account/TwoFactorSetup.svelte', 'lib/account/QrCode.svelte', 'lib/account/RecoveryCodes.svelte'], owner: '#106', views: ['two-step setup'] },
 	{ route: '/settings/themes', files: ['routes/settings/themes/+page.svelte', 'lib/settings/themeEditor/ThemeEditor.svelte', 'lib/settings/themeEditor/ThemePreview.svelte'], owner: 'none', views: ['editor'] },

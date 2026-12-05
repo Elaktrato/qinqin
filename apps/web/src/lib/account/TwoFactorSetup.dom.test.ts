@@ -132,8 +132,8 @@ describe('settings enrolment', () => {
 describe('email method path', () => {
 	it('adds an address, confirms it with the code, then turns the method on', async () => {
 		const { verifyEmailCode } = await import('$lib/api/mfa');
-		vi.mocked(putEmail).mockResolvedValue({ email: 'b@example.org', emailVerified: false, verification: 'sent' });
-		vi.mocked(verifyEmailCode).mockResolvedValue({ emailVerified: true });
+		vi.mocked(putEmail).mockResolvedValue({ email: 'b@example.org', emailVerified: false, verification: 'sent', emailChange: null });
+		vi.mocked(verifyEmailCode).mockResolvedValue({ emailVerified: true, emailChange: null });
 		vi.mocked(setEmailMethod).mockResolvedValue({ email: true });
 		const onfinished = vi.fn();
 		render(TwoFactorSetup, { props: { options: options(), forced: true, onfinished }, context: ctx.context });

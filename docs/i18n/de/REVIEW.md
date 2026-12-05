@@ -1013,3 +1013,23 @@ Five new keys (`settings.appearance.water.title`, `.koi.label`, `.koi.sub`, `.wa
 read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with the place described. All
 five OK by both: „Kois“ is the Duden plural (both), „Wellen“ is the everyday word for the ripples, and „still“ fits the
 water. Kept as written; R1's „verlangt“ for „wünscht“ was offered only as a more neutral option.
+
+## Email-change confirmation (2026-12-05, #378)
+
+The 19 new keys `account.emailChange.*` (the pending-change box on the account screen and the public `/email-change`
+link page) and the two mails to the old address (`mail.emailChangeConfirm.*`, `mail.emailRemoveConfirm.*`), read by
+two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with each place described, the related
+`settings.account.email.*` and `mail.emailChanged` strings and the glossary. Applied (builder's decisions):
+
+- Agreed by both: the notice titles without „wartet“ (a change does not wait in German), with the glossary's
+  „… ausstehend“ as in „Freigabe ausstehend“; R2's parallel forms, which also make clear that {address} is the new
+  one: `changeTitle` „Neue Adresse {address} – Bestätigung ausstehend“, `removeTitle` „Entfernen der Adresse –
+  Bestätigung ausstehend“.
+- Not applied (one reviewer each, improve): „Jemand anderes kennt es“ in `cancelledByLink` and the mails, and „in
+  deinem Konto bei {site} angemeldet“ in both mails (R1); `confirmed` „wird erst wirksam, wenn …“ (R2); `intro`
+  „– die Adresse, an die wir diesen Link geschickt haben“ for „– diese hier –“, since the page shows no address (R2;
+  R1 proposed only „in einem qinqin-Konto“ there). Left for the owner's review.
+- Both noted a source point: `done` („… wurde geändert“) and the link page's `cancel` („Änderung abbrechen“) are also
+  shown for a removal, while the removal mail says „brich das Entfernen ab“. The English has the same mismatch; a
+  removal variant would be „Die E-Mail-Adresse wurde entfernt.“ / „Entfernen abbrechen“.
+- The rest OK from both, the mails included.

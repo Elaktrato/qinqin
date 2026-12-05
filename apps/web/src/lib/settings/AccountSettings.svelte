@@ -12,11 +12,13 @@
 	import {
 		changePassword,
 		getAuthOptions,
+		getEmailChange,
 		listSessions,
 		putEmail,
 		revokeSession,
 		revokeSessions,
-		type AuthOptions
+		type AuthOptions,
+		type EmailChange
 	} from '$lib/api/account';
 	import EmailBanner from '$lib/account/EmailBanner.svelte';
 	import { emailSection } from '$lib/account/emailView';
@@ -28,6 +30,7 @@
 	import Passkeys from '$lib/account/Passkeys.svelte';
 	import LinkedAccounts from '$lib/account/LinkedAccounts.svelte';
 	import EmailVerify from '$lib/account/EmailVerify.svelte';
+	import EmailChangePending from '$lib/account/EmailChangePending.svelte';
 	import PasskeyConfirm from '$lib/account/PasskeyConfirm.svelte';
 	import { mailAvailable } from '$lib/account/mfaView';
 	import { DEFAULT_POLICY, confirmProblem, passwordProblem, type PasswordPolicy } from '$lib/account/passwordRules';
@@ -91,6 +94,8 @@
 	let emailBusy = $state(false);
 	let optionsAll = $state<AuthOptions | null>(null);
 	let verifying = $state(false);
+	// A pending change of a confirmed address (#378): it waits for the old address's link and the new one's code.
+	let emailChange = $state<EmailChange | null>(null);
 	let deleting = $state(false);
 	const emailView = $derived(emailSection(emailPolicy, app.auth.user?.email ?? null));
 
@@ -107,9 +112,13 @@
 			const res = passkeyConfirmation
 				? await putEmail(next, undefined, undefined, passkeyConfirmation)
 				: await putEmail(next, emailPassword, emailCode.trim() || undefined);
-			verifying = res.verification === 'sent';
-			emailDone =
-				next === null
+			emailChange = res.emailChange ?? null;
+			verifying = !emailChange && res.verification === 'sent';
+			emailDone = emailChange
+				? emailChange.newEmail === null
+					? t('account.emailChange.removeStarted')
+					: t('account.emailChange.started')
+				: next === null
 					? t('settings.account.email.removed')
 					: verifying
 						? t('settings.account.email.savedConfirm')
@@ -161,6 +170,10 @@
 
 	onMount(() => {
 		void loadSessions();
+		getEmailChange().then(
+			(s) => (emailChange = s.emailChange),
+			() => undefined
+		);
 		getAuthOptions().then(
 			(o) => ((emailPolicy = o.emailPolicy), (optionsAll = o), (policy = o.passwordPolicy ?? DEFAULT_POLICY)),
 			() => undefined
@@ -295,6 +308,17 @@
 				{/if}
 			</div>
 		</form>
+		{#if emailChange && app.auth.user?.email}
+			<EmailChangePending
+				change={emailChange}
+				current={app.auth.user.email}
+				onchanged={async (next, status) => {
+					emailChange = next;
+					if (status) emailDone = status;
+					await app.auth.loadMe();
+				}}
+			/>
+		{/if}
 		{#if app.auth.user?.email && !app.auth.user.emailVerified && mailAvailable(optionsAll)}
 			{#if verifying}
 				<EmailVerify address={app.auth.user.email} onverified={async () => { verifying = false; await app.auth.loadMe(); }} />

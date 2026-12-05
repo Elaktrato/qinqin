@@ -26,6 +26,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   request from another site counts as signed out.
   Contract 136; new route `POST /api/auth/session/cookie`.
 
+- **Changing a confirmed email address needs both addresses (#378).** Settings, Account no longer replaces a
+  confirmed address after the password alone: the current address gets a link to agree or cancel, the new one a code,
+  and the address changes only when both agree (24 hours). Without a mail server a confirmed address is changed by an
+  administrator. Every step is audited. Contract 137, migration 107.
+
 - Speaking feedback groundwork (#213): the pitch of a recording is tracked on the device (nothing is uploaded) and
   compared with the model clip, Mandarin tones per syllable and the Japanese downstep. The card screens follow.
 

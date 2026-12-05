@@ -20,6 +20,15 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "DELETE /api/account/email/change",
+			"access": "session",
+			"allow": [
+				"mfa_enrollment"
+			],
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "DELETE /api/account/mfa/totp",
 			"access": "user",
 			"token": null,
@@ -412,6 +421,15 @@
 		{
 			"pattern": "GET /api/account/dictionaries",
 			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/account/email/change",
+			"access": "session",
+			"allow": [
+				"mfa_enrollment"
+			],
 			"token": null,
 			"owner": "self"
 		},
@@ -2125,6 +2143,18 @@
 			"access": "user",
 			"token": null,
 			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/auth/email-change/cancel",
+			"access": "public",
+			"token": null,
+			"owner": "ticket"
+		},
+		{
+			"pattern": "POST /api/auth/email-change/confirm",
+			"access": "public",
+			"token": null,
+			"owner": "ticket"
 		},
 		{
 			"pattern": "POST /api/auth/email-login/start",

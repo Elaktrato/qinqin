@@ -2,6 +2,7 @@
 // Every route here answers {error, message} on failure (docs/contracts/auth).
 
 import { api } from './client';
+import type { EmailChange } from './account';
 import type { OwnProof } from './passkeys';
 
 /** A login-shaped answer: a session (`session`: the cookie's key; `token` for a bearer sign-in), or `mfa_required` with a challenge. */
@@ -70,7 +71,8 @@ export function setEmailMethod(enabled: boolean, password?: string): Promise<{ e
 	return api('/api/account/mfa/email', { method: 'POST', body: { enabled, ...(password ? { password } : {}) } });
 }
 
-export function verifyEmailCode(code: string): Promise<{ emailVerified: boolean }> {
+/** `emailChange`: the pending change of a confirmed address after this code (#378), null when none is left. */
+export function verifyEmailCode(code: string): Promise<{ emailVerified: boolean; emailChange: EmailChange | null }> {
 	return api('/api/account/email/verify', { method: 'POST', body: { code } });
 }
 

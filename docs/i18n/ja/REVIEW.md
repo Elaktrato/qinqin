@@ -1009,3 +1009,27 @@ read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, n
 - `water.title` 「水の演出」 (R2; R1 offered it if the bare 「水」 reads too bare): a settings heading should say it is
   decoration.
 - `waterMotion.label` 「波紋と鯉の動き」 (R2): 「波紋と動き」 read as switching the ripples themselves on and off.
+
+## Email-change confirmation (2026-12-05, #378)
+
+The 19 new keys `account.emailChange.*` (the pending-change box on the account screen and the public `/email-change`
+link page) and the two mails to the old address (`mail.emailChangeConfirm.*`, `mail.emailRemoveConfirm.*`), read by
+two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with each place described, the
+related `settings.account.email.*` and `mail.emailChanged` strings and the glossary. Applied (builder's decisions):
+
+- Agreed by both: 「第三者にパスワードを知られています。」 stood as its own sentence after the advice and read as an
+  unconditional claim to an owner who did ask; it now sits under the condition, before the action, in
+  `cancelledByLink` and both mail bodies (R2's wording, which keeps the existing phrase: 「お心当たりがない場合は、
+  第三者にパスワードを知られています。リンクを開いて…を取り消してから、パスワードを変更してください。」); the notice
+  titles as noun phrases without です: `changeTitle` 「{address}への変更手続き中」, `removeTitle`
+  「アドレスの削除手続き中」 (R2; R1 had メールアドレス); `confirmed` without the double passive
+  「新しいアドレスの確認も済むと、変更が完了します。」 (R2's form, keeping も); `removeStarted` with 承認 as on the link
+  page and in `oldWaiting` 「現在のアドレスに送信したリンクを開いて、削除を承認してください。」.
+- One reviewer, applied: `agree` 「承認」 (R2, error: the glossary's button rule, verb stems; approve = 承認). R1 had
+  noted the same rule but kept 「承認する」.
+- Not applied: `intro` 「このリンクが届いたメールアドレス」 for このメールアドレス, since the page shows no address (R2,
+  improve). Left for the owner's review, with the pair 「承認」 / 「変更を取り消す」 on the link page (the cancel key is
+  shared with the account screen; neither reviewer flagged it).
+- Both noted a source point: `done` and the shared `cancel` say "change" also for a removal; the English has the
+  same mismatch.
+- The rest OK from both; subjects OK.
