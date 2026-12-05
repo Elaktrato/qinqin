@@ -29,6 +29,7 @@ beforeEach(() => {
 	ctx.session.workspaces.loadError = '';
 	vi.mocked(api).mockImplementation((async (url: string) => {
 		if (url === '/api/features') return [journal];
+		if (url === '/api/account/oidc') return { available: false, providers: [], links: [], hasPassword: true, passkeys: 0 };
 		if (url.startsWith('/api/ai/providers')) return { providers: [], canManageCustom: false, privateAllowed: false };
 		if (url.startsWith('/api/ai')) return { key: null, keys: [], active: null, fake: false, models: [], available: false, reason: '', usage: { callsLastHour: 0, limitPerHour: 10, inputTokens: 0, outputTokens: 0 } };
 		return [];
