@@ -2288,8 +2288,6 @@
 	"settings.speaking.onDevice": "Sub line of the Microphone row: nothing is uploaded.",
 	"settings.speaking.title": "Section heading in Settings → Sound and speaking (SettingsSound board).",
 	"settings.speaking.unavailable": "Shown instead of the Keep switch's effect where the browser has no storage for it (IndexedDB missing or blocked).",
-	"settings.tabs.layout": "Settings tab holding the home page widgets and the phone navigation. One short word.",
-	"settings.tabs.privacy": "Settings tab (#329): who can reach you; holds Blocked people.",
 	"settings.themeEditor.badHex": "Under a hex colour field; {example} is a colour such as #1e1e2e.",
 	"settings.themeEditor.blocked": "Shown above the contrast list while text colours fail 4.5:1; saving is disabled until they pass.",
 	"settings.themeEditor.check.blocks": "Result of one contrast pair in the list: the ratio is below the text minimum (4.5:1), so the theme cannot be saved.",
