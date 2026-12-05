@@ -22,8 +22,9 @@ describe('StudyAllButton', () => {
 	});
 
 	it('hub: the sub line; koi off leaves the pond out; still keeps them still', () => {
-		const { container, unmount } = render(StudyAllButton, { label: 'Study all', size: 'hub', sub: '48 cards · 3 grammar', onclick: vi.fn(), still: true });
+		const { container, unmount } = render(StudyAllButton, { label: 'Study all', size: 'hub', sub: '48 cards · 3 grammar', onclick: vi.fn(), still: true, logo: 'M0 0h10v10z' });
 		expect(screen.getByRole('button').textContent).toContain('48 cards · 3 grammar');
+		expect(container.querySelector('.logo path')?.getAttribute('d')).toBe('M0 0h10v10z');
 		expect(container.querySelector('.koi-field.swim')).toBeNull();
 		unmount();
 		const off = render(StudyAllButton, { label: 'Study all', onclick: vi.fn(), koi: false });

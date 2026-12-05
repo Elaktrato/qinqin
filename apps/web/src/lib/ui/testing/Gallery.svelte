@@ -459,7 +459,7 @@
 		<SectionHeading text="Study all, with the koi in its fill" />
 		<div class="phone">
 			<StudyAllButton label="Study all" count="64" name="Study all, 64 cards" onclick={noop} />
-			<StudyAllButton label="Study all" size="hub" sub="48 cards · 6 drills · 3 grammar" onclick={noop} still />
+			<StudyAllButton label="Study all" size="hub" sub="48 cards · 6 drills · 3 grammar" onclick={noop} still logo="M540 90a450 450 0 1 0 0.1 0z" />
 			<StudyAllButton label="Study all" count="0" name="Study all, nothing due" onclick={noop} koi={false} disabled />
 		</div>
 	</section>

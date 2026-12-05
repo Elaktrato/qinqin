@@ -7,11 +7,11 @@
 	//         (the Study place)
 	// The koi follow the person's water switches: `koi` false leaves them out, `still` keeps them still.
 	//
-	// API: <StudyAllButton label onclick size? count? sub? name? koi? still? disabled? />
+	// API: <StudyAllButton label onclick size? count? sub? name? koi? still? disabled? logo? />
 	//   count  the short count at the end (home), e.g. "64"
 	//   sub    the line under the label (hub)
 	//   name   the accessible name when the visible text needs words ("Study all, 64 cards")
-	import source from '$lib/assets/qinqin-logo.svg?raw';
+	//   logo   hub: the app logo's outline (an SVG path in a 1080 box; lib/ui does not import the app's assets)
 	import Icon from './Icon.svelte';
 	import KoiField from './KoiField.svelte';
 
@@ -24,7 +24,8 @@
 		name,
 		koi = true,
 		still = false,
-		disabled = false
+		disabled = false,
+		logo
 	}: {
 		label: string;
 		onclick: (e: MouseEvent) => void;
@@ -35,14 +36,14 @@
 		koi?: boolean;
 		still?: boolean;
 		disabled?: boolean;
+		logo?: string;
 	} = $props();
 
-	const logo = /<path d="([^"]+)"/.exec(source)?.[1] ?? '';
 </script>
 
 <button type="button" class="study-all {size}" aria-label={name} {disabled} {onclick}>
 	{#if koi}<KoiField seed={3} count={size === 'hub' ? 3 : 2} height={size === 'hub' ? 76 : 52} tone="on-accent" {still} />{/if}
-	{#if size === 'hub'}
+	{#if size === 'hub' && logo}
 		<svg class="logo" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false"><path d={logo} /></svg>
 	{/if}
 	<span class="play"><Icon name="play" size={size === 'hub' ? 26 : 24} /></span>
@@ -104,6 +105,9 @@
 		min-width: 0;
 		font-size: var(--font-size-m);
 		font-weight: var(--weight-bold);
+	}
+	.home .label {
+		white-space: nowrap;
 	}
 	.count {
 		flex: none;
