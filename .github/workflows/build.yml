@@ -159,6 +159,10 @@ jobs:
         env:
           QINQIN_E2E_REUSE_BUILD: "1"
         run: npm run e2e
+      - name: Where the screenshot baselines differ
+        if: failure()
+        working-directory: apps/web
+        run: node e2e/screenshots/diff-report.mjs e2e/test-results
       - name: Upload the failure artifacts
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
