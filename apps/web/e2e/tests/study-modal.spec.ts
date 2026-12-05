@@ -1,6 +1,6 @@
 // Flow: the study modal (docs/superpowers/specs/2026-11-25-study-modal-design.md).
-// Every Study button opens one small modal that starts the workspace's saved
-// setup; a chip is saved to the account at once, so a reload and another
+// Every Study button opens one small modal (the Study all sheet, #358) that starts the workspace's saved
+// setup; a switch is saved to the account at once, so a reload and another
 // browser show it; Advanced settings is the full page and returns to the
 // modal; on a phone the modal is the bottom sheet.
 
@@ -32,9 +32,9 @@ test('the Study button opens the modal and Start studies', async ({ page, learne
 	await addCards(learner, 'ja', WORDS.map((written) => ({ kind: 'vocab' as const, written })));
 	const modal = await openFromHome(page);
 	await expect(page).toHaveURL(/\/$/);
-	await expect(modal).toContainText('0 due · 4 new · 1 deck');
-	await expect(modal).toContainText('This session: 4 cards');
-	const start = modal.getByRole('button', { name: 'Start studying' });
+	await expect(modal).toContainText('All due · 4');
+	await expect(modal).toContainText('Start · 4');
+	const start = modal.getByRole('button', { name: /^Start · / });
 	await expect(start).toBeFocused();
 	await start.click();
 	await expect(page).toHaveURL(/\/study\/session$/);
@@ -55,15 +55,15 @@ test('a chip is saved for the workspace: kept after a reload and in another brow
 	// A sentence, so Word Salad has a card to offer (#289: a type without cards is not offered).
 	await learner.api.post(`/api/entries/${await learner.entryId('ja', '学校')}/sentences`, { hanzi: '学校に行く。' });
 	const modal = await openFromHome(page);
-	const salad = modal.getByRole('checkbox', { name: 'Word Salad' });
+	const salad = modal.getByRole('switch', { name: /^Word Salad/ });
 	await expect(salad).not.toBeChecked();
-	await salad.check();
+	await salad.click();
 	await expect(salad).toBeChecked();
 	await expect.poll(async () => (await savedSetup(learner))?.cardTypes).toEqual(['vocab', 'sentence']);
 
 	await page.reload();
 	await page.getByRole('region', { name: 'Flashcards' }).getByRole('link', { name: 'Study' }).click();
-	await expect(page.getByRole('dialog', { name: 'Study' }).getByRole('checkbox', { name: 'Word Salad' })).toBeChecked();
+	await expect(page.getByRole('dialog', { name: 'Study' }).getByRole('switch', { name: /^Word Salad/ })).toBeChecked();
 
 	// Another browser (no shared storage): the setup comes from the account.
 	const other = await browser.newContext({ storageState: signedInState(baseURL!, learner) });
@@ -74,8 +74,8 @@ test('a chip is saved for the workspace: kept after a reload and in another brow
 		await expect(there).toBeVisible();
 		// The modal opens over the Study place (#356), where it used to open over Home.
 		await expect(second).toHaveURL(/\/study$/);
-		await expect(there.getByRole('checkbox', { name: 'Word Salad' })).toBeChecked();
-		await expect(there.getByRole('checkbox', { name: 'Vocab' })).toBeChecked();
+		await expect(there.getByRole('switch', { name: /^Word Salad/ })).toBeChecked();
+		await expect(there.getByRole('switch', { name: /^Vocab/ })).toBeChecked();
 	} finally {
 		await other.close();
 	}
@@ -87,8 +87,10 @@ test('Advanced settings: a change there shows in the modal when the learner come
 	// The page's Study button, not the Study place in the top bar (#356).
 	await page.getByRole('main').getByRole('link', { name: 'Study', exact: true }).click();
 	const modal = page.getByRole('dialog', { name: 'Study' });
-	await expect(modal).toContainText('This session: 4 cards');
-	await modal.getByRole('link', { name: /Advanced settings/ }).click();
+	await expect(modal).toContainText('Start · 4');
+	// What opens "What to study"; its Advanced link opens the full page (#358).
+	await modal.getByRole('button', { name: /^What/ }).click();
+	await modal.getByRole('link', { name: /^Advanced/ }).click();
 	await expect(page).toHaveURL(/\/study\/advanced\?from=%2Fflashcards$/);
 	await expect(page.getByRole('dialog', { name: 'Study' })).toHaveCount(0);
 
@@ -99,7 +101,7 @@ test('Advanced settings: a change there shows in the modal when the learner come
 
 	await page.getByRole('link', { name: 'Back to study' }).click();
 	await expect(page).toHaveURL(/\/flashcards$/);
-	await expect(page.getByRole('dialog', { name: 'Study' })).toContainText('This session: 3 cards');
+	await expect(page.getByRole('dialog', { name: 'Study' })).toContainText('Start · 3');
 });
 
 test.describe('on a phone', () => {
@@ -111,8 +113,8 @@ test.describe('on a phone', () => {
 		await page.goto('/study');
 		const sheet = page.getByRole('dialog', { name: 'Study' });
 		await expect(sheet).toBeVisible();
-		await expect(sheet.getByRole('heading', { name: 'Study' })).toBeVisible();
-		await expect(sheet).toContainText('This session: 4 cards');
+		await expect(sheet.getByRole('heading', { name: 'Study all' })).toBeVisible();
+		await expect(sheet).toContainText('Start · 4');
 		// Anchored to the bottom edge of the screen, as wide as the screen, once it has slid in.
 		await expect
 			.poll(async () => {
@@ -120,7 +122,7 @@ test.describe('on a phone', () => {
 				return box === null ? null : { bottomGap: Math.round(Math.abs(box.y + box.height - PHONE.height)), width: Math.round(box.width) };
 			})
 			.toEqual({ bottomGap: 0, width: PHONE.width });
-		await sheet.getByRole('button', { name: 'Start studying' }).click();
+		await sheet.getByRole('button', { name: /^Start · / }).click();
 		await expect(page).toHaveURL(/\/study\/session$/);
 	});
 });

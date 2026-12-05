@@ -6,7 +6,7 @@
 import { expect, test } from '../support/fixtures';
 import type { Learner } from '../support/fixtures';
 import { ulid } from '../support/api';
-import { msg } from '../support/messages';
+import { msg, startButton } from '../support/messages';
 import { addCards } from '../support/study';
 
 const DAY = 86_400_000;
@@ -42,7 +42,7 @@ test('the eighth lapse makes a leech: tagged, said in the session, listed in the
 	const id = await forget(learner, 'ja', '水', 7);
 
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+	await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 	// Seven lapses: not a leech yet.
 	expect((await pulledCard(learner, ws, id))?.extra.tags).toBeUndefined();
@@ -84,7 +84,7 @@ test('Settings → Leeches: a lowered threshold with suspend applies at the next
 
 	// The session start suspends the card as a leech before planning: nothing is left to study.
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+	await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
 	await expect.poll(async () => (await pulledCard(learner, ws, id))?.extra.suspended?.reason).toBe('leech');
 	const row = await pulledCard(learner, ws, id);
 	expect(row?.extra.tags).toEqual(['leech']);

@@ -14,7 +14,7 @@ test('a failed first import of the app reloads the page instead of leaving it bl
 		return route.continue();
 	});
 	await page.goto('/');
-	await expect(page.getByRole('heading', { level: 1, name: /^Good (morning|afternoon|evening)$/ })).toBeVisible({ timeout: 20_000 });
+	await expect(page.getByRole('region', { name: 'Your streak' })).toBeVisible({ timeout: 20_000 });
 	expect(failed, 'the entry failed once').toBe(1);
 	// The retry handler (static/boot/retry.js) counts its reload in sessionStorage only after it matched the import
 	// failure. The page error itself is not asserted: the handler reloads in the same tick, and the error event of

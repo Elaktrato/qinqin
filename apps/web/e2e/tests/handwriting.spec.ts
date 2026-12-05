@@ -68,8 +68,8 @@ test('dictation: Write by hand types the chosen character into the answer', asyn
 	await serveStrokeShapes(page, 'ja');
 	await page.goto('/study');
 	const modal = page.getByRole('dialog', { name: 'Study' });
-	await expect(modal.getByRole('checkbox', { name: 'Dictation' })).toBeChecked();
-	await modal.getByRole('button', { name: 'Start studying' }).click();
+	await expect(modal.getByRole('switch', { name: /^Dictation/ })).toBeChecked();
+	await modal.getByRole('button', { name: /^Start · / }).click();
 
 	const card = page.getByRole('article', { name: /^Listen and type card/ });
 	const field = card.getByRole('textbox', { name: 'Type what you hear' });

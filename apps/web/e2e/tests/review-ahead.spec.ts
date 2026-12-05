@@ -21,7 +21,7 @@ async function events(learner: Learner, ws: number): Promise<LoggedEvent[]> {
 
 async function openPractice(page: Page): Promise<ReturnType<Page['getByRole']>> {
 	await page.goto('/study');
-	const dialog = page.getByRole('dialog', { name: msg('study.modal.title') });
+	const dialog = page.getByRole('dialog', { name: msg('study.start.title') });
 	await dialog.getByRole('button', { name: msg('study.practice.open') }).click();
 	await expect(dialog.getByRole('heading', { name: msg('study.practice.title') })).toBeVisible();
 	return dialog;
@@ -95,6 +95,6 @@ test('cram takes every card of the decks, new ones included, and records practic
 	// Both cards are still new: Start studies them as new cards.
 	await page.goto('/study');
 	await expect(
-		page.getByRole('dialog', { name: msg('study.modal.title') }).getByText(msg('study.modal.summaryDecks', { due: 0, fresh: 2, decks: 1 }))
+		page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('radio', { name: msg('study.start.all', { count: 2 }) })
 	).toBeVisible();
 });

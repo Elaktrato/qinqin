@@ -101,10 +101,11 @@ test('a study session that includes grammar review runs the round after the card
 	await page.getByRole('region', { name: 'Flashcards' }).getByRole('link', { name: 'Study' }).tap();
 	const modal = page.getByRole('dialog', { name: 'Study' });
 	// No card at all: only the grammar point is due once the setup includes it.
-	const chip = modal.getByRole('checkbox', { name: 'Grammar review · 1' });
+	const chip = modal.getByRole('switch', { name: /^Grammar review/ });
 	await expect(chip).toBeEnabled();
-	await chip.check();
-	const start = modal.getByRole('button', { name: 'Start studying' });
+	await expect(chip).toContainText('1');
+	await chip.tap();
+	const start = modal.getByRole('button', { name: /^Start · / });
 	await expect(start).toBeEnabled();
 	await expectNoSidewaysScroll(page, 'the study modal with grammar review');
 	await start.tap();

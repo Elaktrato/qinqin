@@ -91,8 +91,8 @@ test('a listening card on a device without a voice speaks with the AI voice', as
 	await seedRandom(page, 301);
 	await page.goto('/study');
 	const modal = page.getByRole('dialog', { name: 'Study' });
-	await expect(modal.getByRole('checkbox', { name: 'Listening' })).toBeChecked();
-	await modal.getByRole('button', { name: 'Start studying' }).click();
+	await expect(modal.getByRole('switch', { name: /^Listening/ })).toBeChecked();
+	await modal.getByRole('button', { name: /^Start · / }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 
 	const card = page.getByRole('article', { name: /^Listen card/ });

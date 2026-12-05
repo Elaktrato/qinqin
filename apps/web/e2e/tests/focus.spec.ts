@@ -76,7 +76,7 @@ test('the mastery map starts a focus session of the weakest characters; its answ
 
 	await page.goto('/stats/characters');
 	await page.getByRole('button', { name: msg('stats.map.practiseWeak') }).click();
-	const dialog = page.getByRole('dialog', { name: msg('study.modal.title') });
+	const dialog = page.getByRole('dialog', { name: msg('study.start.title') });
 	await expect(dialog.getByRole('heading', { name: msg('study.focus.title') })).toBeVisible();
 	await expect(dialog.getByRole('radio', { name: msg('study.focus.sourceWeak') })).toBeChecked();
 	await expect(dialog.getByRole('radio', { name: '20' })).toBeChecked();
@@ -102,7 +102,7 @@ test('the home widget opens the focus view; the leeches are a session of their o
 
 	await page.goto('/');
 	await page.getByRole('button', { name: msg('flashcards.widget.focus') }).click();
-	const dialog = page.getByRole('dialog', { name: msg('study.modal.title') });
+	const dialog = page.getByRole('dialog', { name: msg('study.start.title') });
 	await expect(dialog.getByRole('heading', { name: msg('study.focus.title') })).toBeVisible();
 	await dialog.getByRole('radio', { name: msg('study.focus.sourceLeeches') }).check();
 	await expect(dialog.locator('[data-focus-count]')).toContainText(msg('study.focus.count', { count: 1 }));

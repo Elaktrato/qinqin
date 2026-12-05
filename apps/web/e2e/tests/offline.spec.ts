@@ -35,9 +35,9 @@ test('reviews graded offline are sent once when the browser is back online', asy
 	// when the page noticed the failed requests before the browser's offline event.
 	await expect(page.locator('[data-offline-note]').filter({ hasText: /You’re offline|Can’t reach the server/ })).toBeVisible();
 	const modal = page.getByRole('dialog', { name: 'Study' });
-	await expect(modal).toContainText(/0 due · 4 new/);
+	await expect(modal).toContainText('All due · 4');
 	const sessionStart = Date.now();
-	await modal.getByRole('button', { name: 'Start studying' }).click();
+	await modal.getByRole('button', { name: /^Start · / }).click();
 
 	// Each word gets its own grade the first time. A card graded Again comes back
 	// once as practice (graded Good, not recorded).
@@ -89,7 +89,7 @@ test('reviews graded offline are sent once when the browser is back online', asy
 	// back from the server (no new cards left: all four were reviewed), the
 	// server still holds the same reviews.
 	await page.goto('/study');
-	await expect(page.getByRole('dialog', { name: 'Study' })).toContainText(/\d+ due · 0 new/);
+	await expect(page.getByRole('dialog', { name: 'Study' })).toContainText(/All due · \d+/);
 	await expect(page.getByRole('status').filter({ hasText: /reviews are saved on this device/ })).toHaveCount(0);
 	const after = await learner.api.reviews(ws);
 	expect(after.map((r) => r.id).sort()).toEqual(sent.map((r) => r.id).sort());
@@ -114,8 +114,8 @@ test('a reverse card the decks switch on is saved for offline study too', async 
 	await context.setOffline(true);
 	await page.goto('/study');
 	const modal = page.getByRole('dialog', { name: 'Study' });
-	await expect(modal).toContainText(/0 due · 2 new/);
-	await modal.getByRole('button', { name: 'Start studying' }).click();
+	await expect(modal).toContainText('All due · 2');
+	await modal.getByRole('button', { name: /^Start · / }).click();
 	const seen: string[] = [];
 	for (let n = 1; n <= 2; n++) {
 		await expect(page.getByText(new RegExp(`^${n} / 2`))).toBeVisible();

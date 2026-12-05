@@ -4,7 +4,7 @@
 
 import { expect, test } from '../support/fixtures';
 import type { Learner } from '../support/fixtures';
-import { msg } from '../support/messages';
+import { msg, startButton } from '../support/messages';
 import { addCards } from '../support/study';
 
 interface PulledCard {
@@ -32,7 +32,7 @@ test('suspend a card in a session, then undo it from Back', async ({ page, learn
 	const ws = learner.workspaces.ja;
 
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+	await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 	const suspend = page.getByRole('button', { name: msg('study.session.suspendLabel') });
 	await expect(suspend).toBeEnabled();

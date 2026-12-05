@@ -49,12 +49,12 @@ async function startWriting(page: Page): Promise<void> {
 	await page.goto('/study');
 	const modal = page.getByRole('dialog', { name: 'Study' });
 	await expect(modal).toBeVisible();
-	const writing = modal.getByRole('checkbox', { name: 'Writing' });
-	await writing.check();
-	await modal.getByRole('checkbox', { name: 'Vocab' }).uncheck();
+	const writing = modal.getByRole('switch', { name: /^Writing/ });
+	await writing.click();
+	await modal.getByRole('switch', { name: /^Vocab/ }).click();
 	// The writing card is counted once the eligibility answer is in.
-	await expect(modal).toContainText('This session: 1 card');
-	await modal.getByRole('button', { name: 'Start studying' }).click();
+	await expect(modal).toContainText('Start · 1');
+	await modal.getByRole('button', { name: /^Start · / }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 	await expect(page.getByRole('article', { name: /^Write card$/ })).toBeVisible();
 }

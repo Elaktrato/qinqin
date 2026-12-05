@@ -12,7 +12,7 @@ test('asking for a hint suggests Hard and is recorded in meta.hints', async ({ p
 	const before = (await learner.api.reviews(ws)).length;
 
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: 'Start studying' }).click();
+	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 
 	const card = page.getByRole('article', { name: /^Recognise card$/ });
@@ -47,7 +47,7 @@ test('turning the reading hint off in Settings removes the Hint button', async (
 	await expect(page.getByLabel('Reading on Recognise cards')).toHaveValue('never');
 
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: 'Start studying' }).click();
+	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 	await expect(page.getByRole('button', { name: 'Hint' })).toHaveCount(0);
 	await page.keyboard.press('h');
