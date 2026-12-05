@@ -121,6 +121,8 @@ export const ROUTE_FEATURES: Record<string, string> = {
 	'+page.svelte': 'widgets',
 	account: 'account',
 	announcements: 'announcements',
+	// The Community place (#356): tiles of the community pages, part of the frame.
+	community: 'frame',
 	assignments: 'classes',
 	challenges: 'challenges',
 	corrections: 'corrections',
