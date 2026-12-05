@@ -186,6 +186,7 @@
 	}
 </script>
 
+<div class="page-body plan-page">
 <PageHead title={t('study.plan.headTitle')} back="/stats/goals" backLabel={t('stats.backToProgress')} />
 
 <LoadState resource={plan} count={5} errorText={loadErrorText} noWorkspace={{ text: t('study.plan.noWorkspace') }}>
@@ -272,7 +273,7 @@
 
 			{#if row !== null}
 				<div class="bottom">
-					<Button variant="plain" disabled={busy} onclick={openForm}>{t('study.plan.form.change')}</Button>
+					{#if view.kind === 'ready'}<Button variant="plain" disabled={busy} onclick={openForm}>{t('study.plan.form.change')}</Button>{:else}<span></span>{/if}
 					<ActionPair quiet={{ label: t('study.plan.remove.action'), disabled: busy, onclick: () => (confirm = 'remove') }} />
 				</div>
 			{/if}
@@ -280,6 +281,7 @@
 		</div>
 	{/snippet}
 </LoadState>
+</div>
 
 <Sheet bind:open={formOpen} label={row === null ? t('study.plan.form.title') : t('study.plan.form.change')} title={row === null ? t('study.plan.form.title') : t('study.plan.form.change')}>
 	<form
@@ -329,6 +331,9 @@
 {/if}
 
 <style>
+	.plan-page {
+		max-width: 40rem;
+	}
 	.plan {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
