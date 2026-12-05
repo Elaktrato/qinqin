@@ -17,6 +17,8 @@ export const repoRoot = resolve(webRoot, '..', '..');
 export const fixturePacks = resolve(here, '..', 'fixtures', 'packs');
 /** A small images pack only the offline pictures spec installs (#274). */
 export const fixtureImages = resolve(here, '..', 'fixtures', 'images');
+/** A small pitch-accent pack (#281) only the pitch-accent spec installs. */
+export const fixturePitch = resolve(here, '..', 'fixtures', 'pitch');
 /** A small JMdict-format pack of verbs and adjectives only the conjugation spec installs (#178). */
 export const fixtureConjugation = resolve(here, '..', 'fixtures', 'conjugation');
 /** Small CC-CEDICT and JMdict packs of nouns only the measure-word and counter spec installs (#179). */
