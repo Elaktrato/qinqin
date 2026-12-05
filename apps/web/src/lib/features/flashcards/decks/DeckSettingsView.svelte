@@ -3,7 +3,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { goto } from '$app/navigation';
 	import type { Component } from 'svelte';
-	import { tick, untrack } from 'svelte';
+	import { untrack } from 'svelte';
 	import DeckCardTypes from '#lib/features/flashcards/decks/DeckCardTypes.svelte';
 	import { deleteDeck, renameDeck, saveDeckNewOrder } from '../commands/decks';
 	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
@@ -12,7 +12,8 @@
 	import type { FrequencyPack, Scheme } from '#lib/api/types.ts';
 	import { decodeOrder, deckOrderControl } from '../session/newOrderView';
 	import { flashcardsHref } from '../route';
-	import { Button, Field, Section, Select } from '#lib/ui/index.ts';
+	import { Button, ConfirmSheet, Field, PageHead, Row, SectionHeading, Select, Skeleton, StateNote } from '#lib/ui/index.ts';
+	import PublishDeckDialog from '../shared/PublishDeckDialog.svelte';
 	import { deleteDeckText } from './deleteText';
 	import { createDecksData } from './decksData.svelte';
 	import { deckLimitsEditor, type DeckLimitsEditorProps } from './DeckLimitsSlot';
@@ -96,7 +97,9 @@
 	let error = $state('');
 	let busy = $state(false);
 	let confirming = $state(false);
-	let root: HTMLElement | undefined = $state();
+	// Sharing (#142): a deck of the learner's own, when their groups allow publishing.
+	let publishing = $state(false);
+	const canPublish = $derived(!isGeneral && session.permissions.can('publishDecks'));
 
 	async function rename(event: SubmitEvent): Promise<void> {
 		event.preventDefault();
@@ -121,11 +124,6 @@
 		}
 	}
 
-	function openConfirm(): void {
-		confirming = true;
-		void tick().then(() => root?.querySelector<HTMLElement>('.confirm .secondary')?.focus());
-	}
-
 	async function remove(): Promise<void> {
 		message = '';
 		error = '';
@@ -142,50 +140,41 @@
 			busy = false;
 		}
 	}
-
-	function confirmKey(event: KeyboardEvent): void {
-		if (event.key === 'Escape') {
-			// Handled: the shell's back button reads this as "closed something" and does not also go back.
-			event.preventDefault();
-			event.stopPropagation();
-			confirming = false;
-		}
-	}
 </script>
 
-<div bind:this={root}>
+<div>
 	{#if store.status === 'loading'}
-		<p role="status">{t('flashcards.deck.loading')}</p>
+		<PageHead title={t('flashcards.settings.generalTitle')} back={flashcardsHref({ view: 'deck', deckId })} />
+		<Skeleton count={6} />
 	{:else if store.status === 'no-workspace'}
-		<p role="status">{t('flashcards.deck.noWorkspace')}</p>
+		<StateNote kind="no-workspace" level={1} text={t('flashcards.deck.noWorkspace')} />
 	{:else if store.status === 'error'}
-		<p role="alert">{store.error}</p>
-		<Button onclick={() => void store.load(workspaceId, true)}>{t('flashcards.deck.tryAgain')}</Button>
+		<StateNote kind="error" level={1} text={store.error} action={{ label: t('flashcards.deck.tryAgain'), onclick: () => void store.load(workspaceId, true) }} />
 	{:else if deck === null || data === null}
-		<p role="status">{t('flashcards.deck.notFound')}</p>
-		<a href={flashcardsHref({ view: 'list' })}>{t('flashcards.deck.backToDecks')}</a>
+		<StateNote kind="not-found" level={1} text={t('flashcards.deck.notFound')} action={{ label: t('flashcards.deck.backToDecks'), href: flashcardsHref({ view: 'list' }) }} />
 	{:else}
-		<p class="back">
-			<a href={flashcardsHref({ view: 'deck', deckId })}>{t('flashcards.settings.back', { name: deck.name })}</a>
-		</p>
-		<h1>{isGeneral ? t('flashcards.settings.generalTitle') : t('flashcards.settings.title', { name: deck.name })}</h1>
+		<PageHead title={isGeneral ? t('flashcards.settings.generalTitle') : t('flashcards.settings.title', { name: deck.name })} back={flashcardsHref({ view: 'deck', deckId })} backLabel={deck.name} />
 
 		{#if !isGeneral}
-			<Section title={t('flashcards.settings.name')}>
-				<form class="row" onsubmit={rename}>
-					<Field
-						label={t('flashcards.settings.deckName')}
-						bind:value={name}
-						maxlength={80}
-						autocomplete="off"
-					/>
-					<Button type="submit" variant="primary" disabled={busy}>{t('flashcards.settings.saveName')}</Button>
-				</form>
-			</Section>
+			<form class="name" onsubmit={rename}>
+				<Field label={t('flashcards.settings.deckName')} bind:value={name} maxlength={80} autocomplete="off" enterkeyhint="done">
+					{#snippet end()}
+						{#if name.trim() !== deck.name}<Button variant="plain" type="submit" disabled={busy}>{t('flashcards.settings.saveName')}</Button>{/if}
+					{/snippet}
+				</Field>
+			</form>
 		{/if}
 
-		<Section title={t('flashcards.settings.cardTypes')}>
-			<p class="hint">{t('flashcards.settings.cardTypesHint')}</p>
+		{#if limitsEditor !== null}
+			{@const Editor = limitsEditor}
+			<section aria-labelledby="deck-limits">
+				<SectionHeading id="deck-limits" text={t('flashcards.settings.dailyLimits')} />
+				<Editor {deckId} deckName={deck.name} />
+			</section>
+		{/if}
+
+		<section aria-labelledby="deck-kinds">
+			<SectionHeading id="deck-kinds" text={t('flashcards.settings.cardTypes')} />
 			<DeckCardTypes
 				workspaceId={data.workspaceId}
 				{deckId}
@@ -193,9 +182,11 @@
 				cardTypes={data.deckSettings[deckId]?.cardTypes ?? []}
 				onSaved={() => void store.load(workspaceId, true)}
 			/>
-		</Section>
+			<p class="hint">{t('flashcards.settings.cardTypesHint')}</p>
+		</section>
 
-		<Section title={t('flashcards.settings.newCards')}>
+		<section aria-labelledby="deck-new">
+			<SectionHeading id="deck-new" text={t('flashcards.settings.newCards')} />
 			<Select
 				label={t('flashcards.settings.order')}
 				value={orderControl.value}
@@ -210,75 +201,66 @@
 			{#if orderControl.hint !== null}
 				<p class="hint">{orderControl.hint}</p>
 			{/if}
-		</Section>
+		</section>
 
-		{#if limitsEditor !== null}
-			{@const Editor = limitsEditor}
-			<Section title={t('flashcards.settings.dailyLimits')}>
-				<Editor {deckId} deckName={deck.name} />
-			</Section>
-		{/if}
-
-		{#if !isGeneral}
-			<Section title={t('flashcards.settings.delete')}>
-				<Button tone="danger" disabled={busy} onclick={openConfirm}>{t('flashcards.settings.deleteDeck')}</Button>
-				{#if confirming}
-					<div class="confirm" role="alertdialog" aria-label={t('flashcards.deck.confirmDelete')} tabindex="-1" onkeydown={confirmKey}>
-						<p>{deleteDeckText(deck, data.cards, data.decks)}</p>
-						<Button variant="primary" tone="danger" disabled={busy} onclick={remove}
-							>{t('flashcards.settings.deleteNamed', { name: deck.name })}</Button
-						>
-						<Button onclick={() => (confirming = false)}>{t('common.action.cancel')}</Button>
-					</div>
-				{/if}
-			</Section>
+		{#if canPublish && data.workspaceId !== null}
+			<section aria-labelledby="deck-sharing">
+				<SectionHeading id="deck-sharing" text={t('flashcards.settings.sharing')} />
+				<Row label={t('flashcards.settings.publish')} sub={t('flashcards.settings.publishSub')} onclick={() => (publishing = true)} chevron />
+			</section>
+			<PublishDeckDialog bind:open={publishing} workspaceId={data.workspaceId} {deckId} deckName={deck.name} />
 		{/if}
 
 		{#if message}
-			<p role="status">{message}</p>
+			<p class="status" role="status">{message}</p>
 		{/if}
 		{#if error}
 			<p class="error" role="alert">{error}</p>
+		{/if}
+
+		{#if !isGeneral}
+			<div class="danger">
+				<Button variant="plain" tone="danger" disabled={busy} onclick={() => (confirming = true)}>{t('flashcards.settings.deleteDeck')}</Button>
+			</div>
+			<ConfirmSheet
+				bind:open={confirming}
+				title={t('flashcards.deck.deleteDeckQuestion', { deck: deck.name })}
+				text={deleteDeckText(deck, data.cards, data.decks)}
+				confirmLabel={t('flashcards.deck.deleteDeck')}
+				{busy}
+				onconfirm={() => void remove()}
+				oncancel={() => (confirming = false)}
+			/>
 		{/if}
 	{/if}
 </div>
 
 <style>
-	.row {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		align-items: end;
-		max-width: 32rem;
+	.name {
+		margin-bottom: var(--space-2);
 	}
 
-	.row :global(.field) {
-		flex: 1 1 16rem;
-	}
-
-	.confirm {
-		margin-top: var(--space-3);
-		padding-block: var(--space-3);
-		border-top: 1px solid var(--hair);
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		align-items: center;
-	}
-
-	.confirm p {
-		flex-basis: 100%;
-		margin: 0;
-	}
-
-	.error {
-		color: var(--readable-bad);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
+	section {
+		margin-top: var(--space-4);
 	}
 
 	.hint {
 		color: var(--readable-muted);
-		margin: var(--space-1) 0;
+		font-size: var(--font-size-label);
+		margin: var(--space-2) 0 0;
+	}
+
+	.status {
+		color: var(--readable-muted);
+	}
+
+	.error {
+		color: var(--readable-bad);
+	}
+
+	.danger {
+		display: flex;
+		justify-content: flex-end;
+		margin-top: var(--space-6);
 	}
 </style>
