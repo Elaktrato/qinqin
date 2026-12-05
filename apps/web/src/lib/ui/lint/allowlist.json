@@ -195,5 +195,26 @@
 		"text": ".logo",
 		"count": 1,
 		"reason": "The logo mark in the Study place's Study all fill (#358, Study board at 16 %): a faint decorative graphic, not text."
+	},
+	{
+		"rule": "border",
+		"file": "lib/aids/PitchAccentLine.svelte",
+		"text": "border-top: 2px solid transparent",
+		"count": 1,
+		"reason": "The pitch-accent line over the kana (#281) is the drawing itself, not a box edge: a 2px line over the high morae, the drop hook and the dashed particle slot; a 1px hairline is too faint to read as the pitch line over 20px kana."
+	},
+	{
+		"rule": "border",
+		"file": "lib/aids/PitchAccentLine.svelte",
+		"text": "border-inline-end: 2px solid currentColor",
+		"count": 1,
+		"reason": "The pitch-accent line over the kana (#281) is the drawing itself, not a box edge: a 2px line over the high morae, the drop hook and the dashed particle slot; a 1px hairline is too faint to read as the pitch line over 20px kana."
+	},
+	{
+		"rule": "border",
+		"file": "lib/aids/PitchAccentLine.svelte",
+		"text": "border-top: 2px dashed transparent",
+		"count": 1,
+		"reason": "The pitch-accent line over the kana (#281) is the drawing itself, not a box edge: a 2px line over the high morae, the drop hook and the dashed particle slot; a 1px hairline is too faint to read as the pitch line over 20px kana."
 	}
 ]
