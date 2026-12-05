@@ -53,19 +53,23 @@ describe('Progress → Overview', () => {
 		const donut = await screen.findByRole('link', { name: 'Characters: 412 of 900 in HSK 1–3 at Mature or better. Open the map' });
 		expect(donut.getAttribute('href')).toBe('/stats/characters');
 		expect(screen.getByText('Characters · HSK 1–3')).toBeTruthy();
-		const terms = [...document.querySelectorAll('dl div')].map((d) => d.textContent?.replace(/\s+/g, ' ').trim());
-		expect(terms).toEqual(['Day streak 12 days', 'Words known 1,284', 'Recall, last 30 days 91%']);
+		const terms = [...document.querySelectorAll('dl div')].map((d) => [d.querySelector('dt')?.textContent, d.querySelector('dd')?.textContent]);
+		expect(terms).toEqual([
+			['Day streak', '12 days'],
+			['Words known', '1,284'],
+			['Recall, last 30 days', '91%']
+		]);
 	});
 
 	it('reviews as a named line with its average; time this week by area with its legend; the month as dots', async () => {
 		render(Page, { context: ctx.context });
 		expect(await screen.findByRole('img', { name: 'Reviews a day over the last 30 days, from 0 to 4, 2 on average' })).toBeTruthy();
 		expect(screen.getByText('Last 30 days · 2 a day on average')).toBeTruthy();
-		expect(screen.getByRole('link', { name: '3 h 2 min · your week' }).getAttribute('href')).toBe('/stats/week');
+		expect(screen.getByRole('link', { name: '3 h 02 min · your week' }).getAttribute('href')).toBe('/stats/week');
 		const legend = screen.getByRole('list', { name: 'Time this week by area' });
 		expect([...legend.querySelectorAll('li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim())).toEqual([
 			'Flashcards 1 h 58 min',
-			'Reading 1 h 4 min'
+			'Reading 1 h 04 min'
 		]);
 		expect(screen.getByRole('img', { name: 'December: Goal met on 2 of 3 days' })).toBeTruthy();
 	});

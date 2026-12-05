@@ -145,7 +145,7 @@ describe('Progress → Forecast (#304, #363)', () => {
 		await fireEvent.click(within(choice).getByRole('radio', { name: '5' }));
 		await waitFor(() => expect(vi.mocked(reviewForecast).mock.lastCall?.[0].ctx.limits.workspace).toMatchObject({ new: 5 }));
 		expect(screen.getByText(/At 5 new a day, reviews settle around 25 a day\./)).toBeTruthy();
-		expect(screen.getByText(/2 new cards are waiting: all started in 1 day\./)).toBeTruthy();
+		expect(screen.getByText(/2 new cards are waiting\. At this pace they are all started in 1 day\./)).toBeTruthy();
 		expect(save).not.toHaveBeenCalled();
 	});
 

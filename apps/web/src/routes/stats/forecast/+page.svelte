@@ -341,9 +341,8 @@
 											reviews: formatNumber(shown.projection.reviewsPerDay),
 											minutes: formatNumber(minutesFor(shown.projection.reviewsPerDay, shown.secondsPer))
 										}),
-								shown.projection.waitingDays === null
-									? ''
-									: t('stats.forecast.whatIf.waiting', { count: shown.waiting, days: shown.projection.waitingDays })
+								shown.projection.waitingDays === null ? '' : t('stats.forecast.whatIf.waiting', { count: shown.waiting }),
+								shown.projection.waitingDays === null ? '' : t('stats.forecast.whatIf.waitingDays', { count: shown.projection.waitingDays })
 							])}
 						</p>
 						<p class="note">{t('stats.forecast.whatIf.note')}</p>

@@ -96,31 +96,31 @@ describe('allWidgets', () => {
 		expect(ids(allWidgets([state('flashcards'), state('stats')], 'zh'))).toContain('word-states');
 	});
 
-	it('summary-numbers is Stats\', wide, on Stats and Home, not in the default home layout', () => {
+	it('summary-numbers is Stats\', wide, on Home (Progress draws its own views), not in the default home layout', () => {
 		const list = allWidgets([state('flashcards'), state('stats')], 'zh');
 		const summary = list.find((w) => w.id === 'summary-numbers')!;
 		expect(summary).toMatchObject({
 			title: 'Summary',
 			owner: 'stats',
 			size: 'wide',
-			surfaces: ['stats', 'home']
+			surfaces: ['home']
 		});
 		expect(DEFAULT_LAYOUT).not.toContain('summary-numbers');
 	});
 
-	it('reviews-per-day is Stats\', wide, on Stats and Home, not in the default home layout', () => {
+	it('reviews-per-day is Stats\', wide, on Home, not in the default home layout', () => {
 		const list = allWidgets([state('flashcards'), state('stats')], 'zh');
 		const reviews = list.find((w) => w.id === 'reviews-per-day')!;
 		expect(reviews).toMatchObject({
 			title: 'Reviews per day',
 			owner: 'stats',
 			size: 'wide',
-			surfaces: ['stats', 'home']
+			surfaces: ['home']
 		});
 		expect(DEFAULT_LAYOUT).not.toContain('reviews-per-day');
 	});
 
-	it('review-forecast is Stats\', wide, needs flashcards, on Stats and Home with a strip, not in the default home layout (#304)', () => {
+	it('review-forecast is Stats\', wide, needs flashcards, the Home strip, not in the default home layout (#304, #363)', () => {
 		const list = allWidgets([state('flashcards'), state('stats')], 'zh');
 		const forecast = list.find((w) => w.id === 'review-forecast')!;
 		expect(forecast).toMatchObject({
@@ -128,9 +128,9 @@ describe('allWidgets', () => {
 			owner: 'stats',
 			requires: ['flashcards'],
 			size: 'wide',
-			surfaces: ['stats', 'home']
+			surfaces: ['home']
 		});
-		expect(forecast.homeComponent).toBeDefined();
+		expect(forecast.homeComponent).toBeUndefined();
 		expect(DEFAULT_LAYOUT).not.toContain('review-forecast');
 		expect(ids(allWidgets([state('flashcards', false), state('stats')], 'zh'))).not.toContain('review-forecast');
 		expect(ids(allWidgets([state('flashcards'), state('stats', false)], 'zh'))).not.toContain('review-forecast');
