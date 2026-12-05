@@ -31,7 +31,7 @@ An account whose workspaces are all gone sees **Make your first workspace** on t
 
 ## The home page and the menus
 
-After signing in you land on the home page: a greeting, today's date, a search box and your widgets. A new account shows the activity heatmap, the flashcards summary, the daily goal and this week; choose and order them under Settings → Home. A widget that does not apply to the current workspace's language is left out.
+After signing in you land on the home page: a greeting, today's date, a search box and your widgets. A new account shows the activity heatmap, the flashcards summary, the daily goal and this week; choose and order them under Settings → Appearance and layout → Home and navigation. A widget that does not apply to the current workspace's language is left out.
 
 The top bar (on a phone, the menu) leads to Search, Decks, Reader, Journal, Grammar and Stats; the flag switches workspace and your avatar opens Settings, the theme switch, Sources and Sign out. [Finding your way](Finding-your-way) describes the frame in detail.
 
@@ -42,5 +42,5 @@ The top bar (on a phone, the menu) leads to Search, Decks, Reader, Journal, Gram
 2. Press **Study** on a deck, or **Study** on the home page's flashcards widget, keep the defaults and press **Start studying** in the study modal ([Flashcards: study sessions](Flashcards-study-sessions)).
 3. Open a book in the [Reader](Reader), or a lesson in [Grammar](Grammar-lessons), and look words up as you go.
 4. Optional: check your time zone under Settings → Study, so that "today" matches your day ([Settings tour](Settings-tour#study)).
-5. Optional: pick your colours under Settings → Appearance ([Appearance and themes](Appearance-and-themes)) and your interface language under Settings → Account → Language.
+5. Optional: pick your colours under Settings → Appearance and layout ([Appearance and themes](Appearance-and-themes)) and your interface language under Settings → Account → Language.
 6. Optional: add an authenticator app for two-step sign-in ([Accounts and sign-in](Accounts-and-sign-in)).

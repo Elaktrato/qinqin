@@ -1,7 +1,7 @@
 # Group challenges
 
 Time-limited goals for a group (#334), such as "everyone does their reviews this week" or "Anna reaches unit 3 and
-Ben unit 6". Open them from **Settings → Account → Group challenges** (`/challenges`). Each person sets their own
+Ben unit 6". Open them from **Community → Activity → Group challenges** (`/challenges`). Each person sets their own
 target, in one of their own workspaces, so one challenge can mix Japanese, Chinese and other languages.
 
 ## Making a challenge

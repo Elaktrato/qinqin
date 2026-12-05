@@ -13,7 +13,7 @@
 
 ## Widgets on the home page
 
-These widgets are on the home page only (add them in Settings → Home); Progress draws its own views.
+These widgets are on the home page only (add them in Settings → Appearance and layout → Home and navigation); Progress draws its own views.
 
 | Widget | What it shows | Languages |
 |---|---|---|
@@ -49,7 +49,7 @@ One cell per day over the last 52 weeks, coloured by points. A flashcard review 
 
 ### Layouts on the home page
 
-On the home page the heatmap has three layouts; choose one under **Settings → Home** (on the Activity row). 
+On the home page the heatmap has three layouts; choose one under **Settings → Appearance and layout → Home and navigation** (on the Activity row). 
 
 - **Garden grid**: the last 52 weeks, one small tile per day (the default).
 - **Month calendar**: one month with dates and bigger tiles. **Previous month** / **Next month** page through the last year; a line says on how many days of the month you reached your daily goal.

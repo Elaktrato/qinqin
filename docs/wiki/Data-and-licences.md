@@ -88,7 +88,7 @@ The radical lookup uses data already bundled: Unihan's radical numbers (Chinese)
 
 ## Hanzi and kanji font packs
 
-Font packs (Sans, Serif and Kai faces: Noto Sans/Serif SC, TC and JP, LXGW WenKai, Klee One, all SIL Open Font License 1.1) are never committed or built into the image. An administrator builds one with `npm --prefix scripts/fonts ci` and then `node scripts/prepare-font-pack.mjs --source <id> --out plugins/data-fonts/<id>`, from a pinned upstream file whose hash and licence text the script checks, and installs it like any pack (upload in Settings → Data, or `qinqin seed --packs plugins/data-fonts`). The slices are modified versions under the OFL, so they are renamed `qinqin <Face> <SC|TC|JP>`; each pack carries the original licence text and an attribution, and the Sources page credits it. Details: `docs/sources.md`, "Hanzi and kanji font packs".
+Font packs (Sans, Serif and Kai faces: Noto Sans/Serif SC, TC and JP, LXGW WenKai, Klee One, all SIL Open Font License 1.1) are never committed or built into the image. An administrator builds one with `npm --prefix scripts/fonts ci` and then `node scripts/prepare-font-pack.mjs --source <id> --out plugins/data-fonts/<id>`, from a pinned upstream file whose hash and licence text the script checks, and installs it like any pack (upload in Settings → Dictionaries and packs, or `qinqin seed --packs plugins/data-fonts`). The slices are modified versions under the OFL, so they are renamed `qinqin <Face> <SC|TC|JP>`; each pack carries the original licence text and an attribution, and the Sources page credits it. Details: `docs/sources.md`, "Hanzi and kanji font packs".
 
 ## Example sentences (Tatoeba)
 

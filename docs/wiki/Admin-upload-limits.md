@@ -8,7 +8,7 @@ deadlines for every upload. This page lists them for administrators; the exact r
 
 | Upload | Where | Largest file | Accepted content | Time allowed |
 |---|---|---|---|---|
-| Data pack or Yomitan dictionary | Settings → Data packs (admins) | 128 MiB | a zip | 30 minutes |
+| Data pack or Yomitan dictionary | Settings → Dictionaries and packs (admins) | 128 MiB | a zip | 30 minutes |
 | Dictionary pack (older route) | `POST /api/admin/dictionaries` (admins) | 128 MiB | a zip | 30 minutes |
 | Book (epub) | Library → Upload | 20 MiB | an epub (a zip) | 5 minutes |
 | Your own text | Library → Import | 20 MiB | text (UTF-8, UTF-16, Shift_JIS, EUC-JP, GB18030, Big5), subtitles (srt, vtt, ass), an epub; a web page through the network guard | 5 minutes |

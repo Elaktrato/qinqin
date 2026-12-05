@@ -144,7 +144,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `download_busy` | 429 | GET /api/packages/{id}/{revision}: two package downloads of this account (sessions and tokens together) are already running. Unlike rate_limited this may be retried automatically after Retry-After (5 seconds); resume with Range. |
 | `token_limit` | 409 | 20 live access tokens already; revoke one first. Expired tokens do not count. |
 | `invalid_token_request` | 422 | Name (1-64 characters), scope (read or write) or expiry (1-365 days) out of range; the message names the field. |
-| `no_key` | 409 | AI routes: no API key is stored for the active provider. Add one in Settings, AI. |
+| `no_key` | 409 | AI routes: no API key is stored for the active provider. Add one in Settings → AI. |
 | `no_selection` | 409 | AI routes: no provider is chosen (several keys, none active). |
 | `provider_disabled` | 409 | AI routes: the chosen provider is turned off on this server (QINQIN_AI_PROVIDERS). |
 | `ai_disabled` | 409 | AI routes: QINQIN_SECRET is missing or invalid, or the server's AI provider setting is invalid; no key can be stored or used. |

@@ -33,7 +33,7 @@ after the minute you chose, or leave out those due just before it. It is a count
 
 ## Email
 
-Needs a **verified email address** (Settings, Account) and an administrator who has set up
+Needs a **verified email address** (Settings → Account → Ways to sign in → Email) and an administrator who has set up
 [email](Admin-email-and-security). The kinds that are due at the same time arrive as **one** email. The subject never
 names your study; the body has counts, a link to qinqin and **one-click unsubscribe**: the link in every message, and
 the unsubscribe button of mail apps that show one. Unsubscribing only turns the email channel off; turn it on again in
@@ -44,7 +44,7 @@ twice). The same holds for web push.
 ## Web push (browser or installed web app)
 
 Web push sends a notification to a device through its browser's push service, even when qinqin is not open. In
-Settings, Notifications, **turn it on for this device** (the browser asks for permission; only after your click).
+Settings → Notifications, **turn it on for this device** (the browser asks for permission; only after your click).
 Every device that did so is listed there and can be removed. Limits:
 
 - It needs **HTTPS**; a plain-HTTP address on your network cannot receive push.

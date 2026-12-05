@@ -42,13 +42,13 @@ The first screen ("Welcome to qinqin") asks for your server's address; it speaks
 
 Everything below is the same web app; the app only lends it the phone's parts. In a browser the same buttons do what the browser can (or nothing).
 
-- **Device voice.** When a word has no recording and "Use device voice" is on (Settings, Workspaces, Audio), the app speaks with Android's own text-to-speech: Chinese with a zh-CN voice (else zh-TW or zh-HK), Japanese with a ja-JP voice, slightly slower than normal. If your phone has no voice for a language, Settings, Audio says so with an **Open voice settings** button: install a voice pack there (Android's text-to-speech settings, your engine, Install voice data). Without a voice no play button is shown rather than one that stays silent.
+- **Device voice.** When a word has no recording and "Use device voice" is on (Settings → Sound and speaking), the app speaks with Android's own text-to-speech: Chinese with a zh-CN voice (else zh-TW or zh-HK), Japanese with a ja-JP voice, slightly slower than normal. If your phone has no voice for a language, Settings, Audio says so with an **Open voice settings** button: install a voice pack there (Android's text-to-speech settings, your engine, Install voice data). Without a voice no play button is shown rather than one that stays silent.
 - **Speaking cards.** The app asks Android for the microphone the first time you press **Record** on a speaking card (the system's own prompt, once). Refused, the card says so and still works; allow it later in Android's settings for qinqin, Permissions. Recordings stay on the phone ([Speaking cards](Flashcards-study-sessions#speaking-cards)).
 - **Photos for the journal.** **Take a photo** opens your camera app; **Choose a photo** opens the system picker. The app has no camera permission of its own: the camera app takes the picture. The web app still shrinks big photos before uploading.
-- **Saving backups.** **Download** in Settings, Account, Your data (and the server backup, and the recovery codes) opens Android's save screen: pick the folder (Downloads is the usual one) and confirm. Cancel there and nothing is saved. A very large backup is held in memory while it is saved; on a phone with little memory prefer downloading it on a computer.
+- **Saving backups.** **Download** in Settings → Account → Your data (and the server backup, and the recovery codes) opens Android's save screen: pick the folder (Downloads is the usual one) and confirm. Cancel there and nothing is saved. A very large backup is held in memory while it is saved; on a phone with little memory prefer downloading it on a computer.
 - **Share.** Entry pages and example sentences have a **Share** button (the system share sheet; a browser uses its own share or copies the text). An entry shares its word and first reading only, no dictionary text. Going the other way: **Share** from another app to qinqin, or select a text anywhere and choose **Look up in qinqin**: the lookup opens with that text (up to 200 characters, plain text). If you are not signed in yet it waits until you are.
 - **Screen stays on** while a study session runs, and may sleep again at the end of the session or when you leave it.
-- **Vibration on grading** (Settings, Study, Feedback, on by default, per workspace): a short buzz for a grade, a longer one for "Again". Also in phone browsers that support it.
+- **Vibration on grading** (Settings → Study → More study options → Feedback, on by default, per workspace): a short buzz for a grade, a longer one for "Again". Also in phone browsers that support it.
 
 ## Offline
 
@@ -64,7 +64,7 @@ The outbox is sent when the app opens, when it returns to the front and when the
 
 ## Notifications
 
-Study reminders are optional and off until you turn them on (Settings, Notifications): the app schedules them on the phone from the server's plan, with no Google service involved, and asks for the Android notification permission only then. See [Reminders](Reminders).
+Study reminders are optional and off until you turn them on (Settings → Notifications): the app schedules them on the phone from the server's plan, with no Google service involved, and asks for the Android notification permission only then. See [Reminders](Reminders).
 
 ## For the person running the server
 
