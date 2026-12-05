@@ -11,7 +11,7 @@
 import type { StudyCardKind } from '#lib/studycore/types.ts';
 
 /** The kinds the server decides, in kind order. */
-export const SERVER_KINDS = ['sentence', 'writing', 'tone', 'reverse', 'cloze', 'listening', 'dictation'] as const;
+export const SERVER_KINDS = ['sentence', 'writing', 'tone', 'reverse', 'cloze', 'listening', 'dictation', 'speaking'] as const;
 export type ServerKind = (typeof SERVER_KINDS)[number];
 
 /** Entries are asked again after this long (a pack or a sentence may have arrived). */

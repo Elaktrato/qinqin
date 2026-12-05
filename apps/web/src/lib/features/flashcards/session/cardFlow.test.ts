@@ -468,7 +468,7 @@ describe('sessionCounts', () => {
 		expect(sessionCounts(items, reviews)).toEqual({
 			due: 1,
 			fresh: 3,
-			byKind: { vocab: 2, sentence: 0, writing: 0, tone: 2, reverse: 0, cloze: 0, read: 0, listening: 0, dictation: 0 }
+			byKind: { vocab: 2, sentence: 0, writing: 0, tone: 2, reverse: 0, cloze: 0, read: 0, listening: 0, dictation: 0, speaking: 0 }
 		});
 	});
 });

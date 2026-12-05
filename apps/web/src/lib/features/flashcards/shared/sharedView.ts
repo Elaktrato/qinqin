@@ -18,7 +18,8 @@ const KIND_LABELS: Record<string, MessageKey> = {
 	reverse: 'study.cardType.reverse',
 	cloze: 'study.cardType.cloze',
 	listening: 'study.cardType.listening',
-	dictation: 'study.cardType.dictation'
+	dictation: 'study.cardType.dictation',
+	speaking: 'study.cardType.speaking'
 };
 
 /** cardKindsText: "Words" plus the deck's extra card kinds, in kind order. */

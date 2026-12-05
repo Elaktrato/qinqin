@@ -46,7 +46,8 @@
 		cloze: t('study.session.kind.cloze'),
 		read: t('study.session.kind.read'),
 		listening: t('study.session.kind.listening'),
-		dictation: t('study.session.kind.dictation')
+		dictation: t('study.session.kind.dictation'),
+		speaking: t('study.session.kind.speaking')
 	};
 	// A card kind no hint applies to (Read the sentence, #184) has no row.
 	const HINTED_CARDS = CARD_KINDS.filter((card) => STORED_HINT_KINDS.some((kind) => hintApplies(kind, card)));

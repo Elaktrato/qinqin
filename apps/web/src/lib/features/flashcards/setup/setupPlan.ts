@@ -113,7 +113,7 @@ export interface SetupPlan {
 	levelSelected: boolean;
 }
 
-const NO_KINDS: Record<StudyCardKind, number> = { vocab: 0, sentence: 0, writing: 0, tone: 0, reverse: 0, cloze: 0, read: 0, listening: 0, dictation: 0 };
+const NO_KINDS: Record<StudyCardKind, number> = { vocab: 0, sentence: 0, writing: 0, tone: 0, reverse: 0, cloze: 0, read: 0, listening: 0, dictation: 0, speaking: 0 };
 
 function isOptIn(kind: StudyCardKind): boolean {
 	return OPT_IN_KINDS.includes(kind as OptInKind);
@@ -369,7 +369,7 @@ export function planSetup(input: SetupPlanInput, now: Date): SetupPlan {
 		kindCounts: availability.counts,
 		byKind: plan.byKind,
 		companions:
-			plan.byKind.sentence + plan.byKind.writing + plan.byKind.tone + plan.byKind.reverse + plan.byKind.cloze + plan.byKind.listening + plan.byKind.dictation,
+			plan.byKind.sentence + plan.byKind.writing + plan.byKind.tone + plan.byKind.reverse + plan.byKind.cloze + plan.byKind.listening + plan.byKind.dictation + plan.byKind.speaking,
 		warnings,
 		guidance,
 		noDailyLimit:

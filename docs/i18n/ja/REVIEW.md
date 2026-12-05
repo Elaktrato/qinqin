@@ -1163,3 +1163,22 @@ strings.** Applied:
   `search.tabs.notes` 「マイノート」 (メモ is also one of its sources and the note tag).
 - Not applied: R2's 「#デッキに収録」 for `search.tags.inDecks` — kept 「#個のデッキに収録」 as `entry.chips.inDecks` has it.
 - The rest OK from both.
+
+## Speaking cards, Say it and Keep my recordings (2026-12-05, #134, #136)
+
+Fifty-five new keys (the speaking card, the recorder `study.speaking.*`, Slower and Say it on the listening card,
+Settings `settings.speaking.*`) and three changed lists of the opt-in kinds, read by two native-Japanese teacher agents
+(R1, R2, `claude -p --effort high`, no tools) with the screens described. **Agent reviews only; no person has reviewed
+these strings.** Applied:
+
+- Both: Say it 「発音練習」 (a noun phrase; 練習 says nothing is graded); status lines in the 〜中… form
+  (「マイクを準備中…」, 「録音を分析中…」); `problem.denied` names its object (「このサイトのマイクを許可して」);
+  `settings.speaking.onDevice` 「録音は端末の外に送信されません」 (残ります wrongly suggests keeping); `settings.speaking.keep`
+  「録音を保存」 (no 〜する on a label); Record again not 「もう一度録音」 beside the grade もう一度: R2's 「再録音」 (as 再試行).
+- R1 only, taken: `advice.tonesRight` / `accentRight` 「…は合っているようです。」 (advice, not a verdict); `advice.self`
+  「録音を聞き返して、…」; `privacy.memory` 「録音はこの端末の外に送られず、カードを離れると消えます。」;
+  `settings.speaking.kept` 「#件保存済み」 (not a command).
+- R2 only, taken: `study.speaking.panel` 「発音して聞き比べ」; 「停止」 in brackets in the recording line; `problem.busy` が;
+  `advice.unsure` 「この録音では判断が難しいです。…」.
+- Not applied (outside this change, noted for #369): both flagged `study.types.intro` (並べ替え for sentence cards, 作られます
+  vs 作成されます). Card type and task 発音 OK from both. The rest OK.

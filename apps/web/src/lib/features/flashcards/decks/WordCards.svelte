@@ -63,7 +63,8 @@
 		cloze: 'study.cardType.cloze',
 		read: 'study.cardType.read',
 		listening: 'study.cardType.listening',
-		dictation: 'study.cardType.dictation'
+		dictation: 'study.cardType.dictation',
+		speaking: 'study.cardType.speaking'
 	};
 
 	const siblingIds = (r: DeckRow, k: StudyCardKind): string[] => r.siblings.filter((card) => card.kind === k).map((card) => card.id);

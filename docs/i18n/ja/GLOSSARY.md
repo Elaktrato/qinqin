@@ -54,6 +54,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | homophones / Sounds the same (listening answer) | 同じ発音の単語 | heading; avoid technical 同音異義語 in the UI |
 | written form (hint on listening cards) | 表記 | hint kind; row label 「聞き取りカードの表記」 |
 | dictation (card type / session task, #229) | 書き取り | card: 書き取りカード; both the card type and the task name, like 聞き取り; the learner types, so the action is 入力 (never 書く); not the Writing card (手書きカード); the writing pad's own text (pad label, hints, #70) uses 書く, only the card's action stays 入力 |
+| speaking (card type / session task, #136) | 発音 | card: 発音カード; both the card type and the task name; the model pronunciation is お手本; Say it (shadowing on a listening answer) is 発音練習; Record again is 再録音 (not もう一度録音, beside the grade もう一度) |
 | replay (play the word again, dictation) | もう一度再生 / 再生 | "counts as a hint" = ヒント1回として数えます |
 | slow playback / normal speed | ゆっくり再生 / 普通の速さで再生 | 0.75倍 |
 | text-to-speech voice (next to 録音・音声パック) | 読み上げ音声 | elsewhere 端末の音声 |

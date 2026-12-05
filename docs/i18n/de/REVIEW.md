@@ -1163,3 +1163,23 @@ strings.** Applied:
 - Not applied: R1's „Lernstand“ for „Gedächtnis“ (optional). Both checked „Deck“ and „sie“ (Eselsbrücke) against the
   other strings: consistent.
 - The rest OK from both.
+
+## Speaking cards, Say it and Keep my recordings (2026-12-05, #134, #136)
+
+Fifty-five new keys (the speaking card `flashcards.speaking.*`, `study.cardType.speaking`, `study.session.kind.speaking`,
+`study.setup.info.speaking`, `study.session.keys.speaking`; the recorder `study.speaking.*`; Slower and Say it on the
+listening card `flashcards.listening.slower`, `flashcards.listening.sayIt`; Settings `settings.speaking.*`) and three
+changed lists of the opt-in kinds (`flashcards.deck.optInHint`, `flashcards.settings.cardTypesHint`,
+`study.types.intro`), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with the
+screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+
+- Both: the model pronunciation is „die Vorlage“, not „das Vorbild“ (a role model): `study.speaking.playModel`
+  „Vorlage abspielen“, `legend.model`, `lines.both`, `noModel`, `study.session.keys.speaking` (glossary row added);
+  Say it is „Nachsprechen“ (shadowing in German teaching); status lines without a dropped subject and with the
+  glossary's unspaced ellipsis („Warten auf das Mikrofon…“, „Aufnahme läuft…“, „Deine Aufnahme wird ausgewertet…“);
+  `problem.denied` „Der Mikrofonzugriff ist nicht erlaubt …“; `firstTry` „… vom {date} …“ (the date rule);
+  `mic.prompt` „abgefragt“; `mic.denied` a capital after the colon; `mic.insecure` „Sichere Verbindung (https) nötig“.
+- R1 only, taken: `advice.accent` „Hör noch einmal: Wo fällt die Tonhöhe?“.
+- R2 only, taken: `settings.speaking.keep` „Aufnahmen aufbewahren“ (no „Meine“ in the du-voice), `keepSub` „So hörst
+  du später deine Fortschritte. Nur auf diesem Gerät.“.
+- The card type and task stay „Sprechen“ / „Sprechen-Karte“ (both). The rest OK from both.

@@ -127,7 +127,7 @@ describe('StudyFace (#101)', () => {
 		expect(screen.getByLabelText('Recognise card').tagName).toBe('ARTICLE');
 	});
 
-	it('names the seven tasks with the design words', () => {
+	it('names the tasks with the design words', () => {
 		expect(KIND_TASK_LABELS).toEqual({
 			vocab: 'Recognise',
 			reverse: 'Recall',
@@ -137,7 +137,8 @@ describe('StudyFace (#101)', () => {
 			tone: 'Tones',
 			read: 'Read the sentence',
 			listening: 'Listen',
-			dictation: 'Listen and type'
+			dictation: 'Listen and type',
+			speaking: 'Say it'
 		});
 	});
 
