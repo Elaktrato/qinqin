@@ -2,6 +2,7 @@
 	// A check question of a lesson or test (#222, #224): the prompt (a word to give the meaning of, a meaning to give
 	// the word of, a word to hear, a word to give the reading of, or a sentence with a gap to fill) and its choices. The run (run.svelte.ts) holds the answer; this shows it.
 	import PlayButton from '$lib/components/PlayButton.svelte';
+	import { ChoiceList } from '$lib/ui';
 	import { studyLang } from '$lib/i18n/lang';
 	import { t } from '$lib/i18n';
 	import { useRomanisation } from '$lib/languages/useRomanisation';
@@ -54,26 +55,15 @@
 		<p class="prompt" lang={question.type === 'form' ? undefined : lang}>{question.prompt}</p>
 	{/if}
 	{#if reading}<p class="reading">{word?.form} · {reading}</p>{/if}
-	<ul class="choices">
-		{#each question.choices as choice (choice)}
-			{@const right = answered && choice === question.answer}
-			{@const wrong = answered && choice === chosen && choice !== question.answer}
-			<li>
-				<button
-					type="button"
-					class="choice"
-					class:right
-					class:wrong
-					lang={choiceLang}
-					disabled={answered}
-					aria-pressed={choice === chosen}
-					onclick={() => onchoose(choice)}
-				>
-					{choice}{#if right}<span class="mark"> · {t('courses.question.right')}</span>{:else if wrong}<span class="mark"> · {t('courses.question.wrong')}</span>{/if}
-				</button>
-			</li>
-		{/each}
-	</ul>
+	<ChoiceList
+		label={t(ASK[question.type])}
+		choices={question.choices}
+		{answered}
+		right={question.answer}
+		picked={chosen}
+		lang={choiceLang}
+		onpick={onchoose}
+	/>
 </section>
 
 <style>
@@ -88,13 +78,18 @@
 		overflow-wrap: anywhere;
 	}
 
-	.ask,
+	.ask {
+		font-weight: var(--weight-bold);
+	}
+
 	.reading,
 	.translation {
 		color: var(--readable-muted);
 	}
 
 	.again {
+		color: var(--readable-muted);
+		font-weight: var(--weight-regular);
 		margin-inline-start: var(--space-2);
 		font-size: var(--font-size-label);
 	}
@@ -114,51 +109,5 @@
 		min-inline-size: 2em;
 		border-block-end: 1px solid var(--accent);
 		text-align: center;
-	}
-
-	.choices {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: var(--space-2);
-	}
-
-	.choice {
-		width: 100%;
-		min-height: var(--hit);
-		padding: var(--space-2) var(--space-3);
-		border: 1px solid var(--hair);
-		border-radius: var(--radius);
-		background: var(--panel);
-		color: var(--text);
-		font: inherit;
-		font-size: var(--font-size-l);
-		text-align: start;
-		overflow-wrap: anywhere;
-		cursor: pointer;
-	}
-
-	.choice:disabled {
-		cursor: default;
-	}
-
-	.choice:focus-visible {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
-	}
-
-	.choice.right {
-		border-color: var(--good);
-		border-width: 2px;
-	}
-
-	.choice.wrong {
-		border-color: var(--bad);
-		border-width: 2px;
-	}
-
-	.mark {
-		font-size: var(--font-size-label);
 	}
 </style>

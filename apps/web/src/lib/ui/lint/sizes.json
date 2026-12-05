@@ -100,7 +100,6 @@
 		"lib/admin/UserOverviewDetail.svelte": 1,
 		"lib/components/Flag.svelte": 1,
 		"lib/entry/EntryEditForm.svelte": 3,
-		"lib/features/courses/LessonPlayer.svelte": 1,
 		"lib/features/flashcards/FlashcardsWidget.svelte": 1,
 		"lib/features/flashcards/browse/CardBrowser.svelte": 1,
 		"lib/features/flashcards/cards/WordSaladBoard.svelte": 1,

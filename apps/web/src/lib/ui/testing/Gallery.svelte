@@ -664,6 +664,7 @@
 			<PageHead title="HSK 3 words" back="#cards" big sub="600 words · 1,580 cards · 31 due now">
 				{#snippet actions()}<IconButton icon="download" label="Export this deck" /><IconButton icon="filters" label="Deck settings" />{/snippet}
 			</PageHead>
+			<PageHead title="At the market" back="#course" big kicker="Unit 4 · lesson 6" sub="6 new words · 1 grammar point" />
 		</div>
 	</section>
 

@@ -828,7 +828,7 @@ test('the watch-out line from your own journal corrections fits a 360 px phone, 
 	for (const scheme of ['light', 'dark'] as const) {
 		await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
 		await check(page, '/grammar/e2e-watch/tame-ni');
-		const box = page.getByRole('complementary', { name: msg('grammar.watchOut.title') });
+		const box = page.getByRole('region', { name: msg('grammar.watchOut.title') });
 		await expect(box).toBeVisible();
 		await expect(box.getByRole('link')).toHaveCount(2);
 		await expect(box.getByText(msg('grammar.watchOut.more', { count: 4 }))).toBeVisible();

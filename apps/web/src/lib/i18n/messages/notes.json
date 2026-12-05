@@ -844,6 +844,7 @@
 	"common.state.off.text": "Under \"<feature> is switched off\"; Settings → Features is the path in the app's own menus.",
 	"common.tags.more": "Accessible name of the \"+2\" pill at the end of a word's tags: the tags not shown.",
 	"courses.player.testUnavailable": "Shown instead of a unit test, section exam or placement exam when some of its words or grammar lessons failed to load (offline or a server error). The test counts as neither passed nor failed; a Try again button follows.",
+	"courses.start.where": "The bar of a lesson's start page: the unit's title and the lesson's number in it.",
 	"entry.corrections.actionFailed": "Error after withdrawing a suggestion failed (#333).",
 	"entry.corrections.applied": "Accessible name of the list of corrections applied to the entry (#333).",
 	"entry.corrections.correctedGroup": "Tag on a meaning a group's approved correction changed or added (#333).",

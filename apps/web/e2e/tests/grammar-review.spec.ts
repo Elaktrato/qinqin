@@ -57,11 +57,12 @@ test('a learned grammar point comes back for review and its review is an event',
 	await learnPoint(learner);
 
 	await page.goto('/grammar');
-	await expect(page.getByText('1 grammar point to review')).toBeVisible();
-	await expect(page.getByText(/Due for review\s*·\s*learned/)).toBeVisible();
+	// The list (#360): Review with its count in the head, the row marked due.
+	await expect(page.getByRole('link', { name: 'Review 1' })).toBeVisible();
+	await expect(page.getByRole('link', { name: new RegExp(`${LESSON.title}.*due`) })).toBeVisible();
 	await expectNoSidewaysScroll(page, '/grammar (a point due)');
 
-	await page.getByRole('link', { name: 'Review now' }).tap();
+	await page.getByRole('link', { name: 'Review 1' }).tap();
 	await expect(page).toHaveURL(/\/grammar\/review$/);
 	await expect(page.getByRole('heading', { level: 1, name: 'Grammar review' })).toBeVisible();
 	await expect(page.getByRole('heading', { level: 2, name: LESSON.title })).toBeVisible();
@@ -86,12 +87,13 @@ test('a learned grammar point comes back for review and its review is an event',
 			{ point: 'e2e-grammar:wa', mode: 'review', score: 3, total: 3 }
 		]);
 
-	// Reviewed: no longer due; the page says when it comes back, and the row when it was last reviewed.
+	// Reviewed: no longer due; the point's page says when it comes back.
 	await page.getByRole('link', { name: 'Done' }).tap();
 	await expect(page).toHaveURL(/\/grammar$/);
-	await expect(page.getByText(/^Next review: /)).toBeVisible();
-	await expect(page.getByText(/·\s*last reviewed/)).toBeVisible();
-	await expect(page.getByRole('link', { name: 'Review now' })).toHaveCount(0);
+	await expect(page.getByRole('link', { name: /^Review \d/ })).toHaveCount(0);
+	await expect(page.getByRole('link', { name: new RegExp(`${LESSON.title}.*due`) })).toHaveCount(0);
+	await page.getByRole('link', { name: new RegExp(LESSON.title) }).tap();
+	await expect(page.getByText(/· next /)).toBeVisible();
 });
 
 test('a study session that includes grammar review runs the round after the cards', async ({ page, learner }) => {

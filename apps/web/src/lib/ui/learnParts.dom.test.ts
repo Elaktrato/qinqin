@@ -25,6 +25,12 @@ describe('PageHead', () => {
 		expect(container.querySelector('.sub')?.textContent).toBe('600 words');
 		expect(screen.queryByRole('link')).toBeNull();
 	});
+
+	it('big with a kicker: the kicker in the bar is no heading, the title stays the h1', () => {
+		const { container } = render(PageHead, { title: 'At the market', big: true, kicker: 'Unit 4 · lesson 6', back: '/courses' });
+		expect(container.querySelector('.bar')?.textContent).toContain('Unit 4 · lesson 6');
+		expect(screen.getAllByRole('heading').map((h) => h.textContent)).toEqual(['At the market']);
+	});
 });
 
 describe('ActionBar', () => {

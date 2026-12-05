@@ -130,6 +130,8 @@
     "scripts.mastery.known",
     "scripts.mastery.learning",
     "scripts.mastery.unseen",
-    "scripts.practice.title"
+    "scripts.practice.title",
+    "courses.question.right",
+    "courses.question.wrong"
   ]
 }

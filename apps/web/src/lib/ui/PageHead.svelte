@@ -10,6 +10,7 @@
 	//   backLabel  its accessible name (default "Back")
 	//   big        the title under the bar in the large size
 	//   sub        a muted line under a big title
+	//   kicker     with big, a line in the bar where the title would be ("Unit 4 · lesson 6"); not a heading
 	//   lang       the title's language (a deck named in the studied language)
 	//   focusable  the title takes script focus (tabindex="-1"), for a view change
 	//   actions    a snippet at the end of the bar
@@ -23,6 +24,7 @@
 		backLabel,
 		big = false,
 		sub,
+		kicker,
 		lang,
 		focusable = false,
 		actions
@@ -32,6 +34,7 @@
 		backLabel?: string;
 		big?: boolean;
 		sub?: string;
+		kicker?: string;
 		lang?: string;
 		focusable?: boolean;
 		actions?: Snippet;
@@ -41,7 +44,7 @@
 <header class="page-head" class:big>
 	<div class="bar" class:with-back={back !== undefined}>
 		{#if back}<IconButton icon="back" label={backLabel ?? t('common.action.back')} href={back} tooltip={false} />{/if}
-		{#if !big}<!-- svelte-ignore a11y_no_noninteractive_tabindex --><h1 class="title" {lang} tabindex={focusable ? -1 : undefined}>{title}</h1>{:else}<span class="grow"></span>{/if}
+		{#if !big}<!-- svelte-ignore a11y_no_noninteractive_tabindex --><h1 class="title" {lang} tabindex={focusable ? -1 : undefined}>{title}</h1>{:else}<span class="grow kicker">{kicker ?? ''}</span>{/if}
 		{#if actions}<div class="actions">{@render actions()}</div>{/if}
 	</div>
 	{#if big}
@@ -78,6 +81,12 @@
 	}
 	.grow {
 		flex: 1;
+	}
+	.kicker {
+		min-width: 0;
+		font-size: var(--font-size-m);
+		font-weight: var(--weight-heavy);
+		overflow-wrap: anywhere;
 	}
 	.actions {
 		display: flex;

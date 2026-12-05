@@ -16,7 +16,9 @@
 	import { contextForData } from '$lib/studycore/currentContext';
 	import { EMPTY_KNOWN_INDEX } from '$lib/studycore/known';
 	import { pageTitle } from '$lib/routing/pageTitle';
-	import { Button } from '$lib/ui';
+	import { Button, IconButton, ProgressLine } from '$lib/ui';
+	import { splitPoint } from '$lib/studycore/grammarRuns';
+	import { grammarHref } from '$lib/features/grammar/route';
 	import { systemLabel } from '$lib/features/scripts/labels';
 	import { scriptsHref } from '$lib/features/scripts/route';
 	import type { CourseLesson, CourseUnit } from '$lib/api/courses';
@@ -26,6 +28,8 @@
 	import { buildLessonFlow, scoreOf, wordGrades, type Step, type WordInfo } from './flow';
 	import GrammarStep from './GrammarStep.svelte';
 	import { courseKnownIndex, loadCharacterInfo, loadGrammarItems, loadWordInfo } from './lessonData';
+	import LessonStart from './LessonStart.svelte';
+	import { lessonParts, lessonWords } from './lessonStart';
 	import { courseEvent, recordCourseEvent } from './progress';
 	import ReadingStep from './ReadingStep.svelte';
 	import { lessonLabel, roadmap, titleText } from './roadmap';
@@ -66,6 +70,9 @@
 	let saving = $state(false);
 	let stepHeading = $state<HTMLElement | null>(null);
 	let continueButton = $state<HTMLElement | undefined>(undefined);
+	// A lesson opens on its start page (#360, LessonStart); tests and exams start at once.
+	let begun = $state(false);
+	let planned = $state.raw<Step[]>([]);
 	const language = $derived(view?.course?.language ?? workspace?.language ?? '');
 
 	onMount(() => {
@@ -140,6 +147,7 @@
 			void recordCourseEvent(session, courseEvent(view.workspaceId, { kind: 'lesson-started', course: course.id, unit: unit.id, lesson: lesson.id })).catch(() => undefined);
 		}
 		const total = steps.length;
+		planned = steps;
 		run = new FlowRun(steps, {
 			retry: route.view === 'lesson',
 			// A placement exam stops once decided (Ruling 14).
@@ -147,6 +155,13 @@
 		});
 		status = 'ready';
 		if (run.done) await finish();
+		await tick();
+		if (showStart) document.querySelector<HTMLElement>('.lesson-start h1')?.focus();
+		else stepHeading?.focus();
+	}
+
+	async function begin(): Promise<void> {
+		begun = true;
 		await tick();
 		stepHeading?.focus();
 	}
@@ -274,6 +289,22 @@
 		return ids;
 	});
 	const unitText = $derived(found?.unit?.text ?? null);
+	const showStart = $derived(route.view === 'lesson' && !begun && status === 'ready' && run !== null && summary === null);
+	// The start page's content: where the lesson sits, its words or characters, its grammar point and its parts.
+	const opening = $derived.by(() => {
+		const unit = found?.unit;
+		const lesson = found?.lesson;
+		if (!showStart || !unit || !lesson || run === null) return null;
+		const unitTitle = titleText(unit.title, getLanguage());
+		const n = unit.lessons.findIndex((l) => l.id === lesson.id);
+		const point = lesson.kind === 'grammar' && lesson.available ? splitPoint(lesson.point) : null;
+		return {
+			kicker: n < 0 ? unitTitle : t('courses.start.where', { unit: unitTitle, n: n + 1 }),
+			words: lesson.kind === 'script' ? lessonWords(lesson.characters, characters) : lessonWords(words, info),
+			grammar: point ? grammarHref({ view: 'lesson', pack: point.packId, lesson: point.lessonId }) : null,
+			parts: lessonParts(planned)
+		};
+	});
 </script>
 
 <svelte:head>
@@ -281,19 +312,14 @@
 </svelte:head>
 
 <div class="player">
-	<header class="top">
-		<a class="close" href={back} aria-label={t('courses.player.close')}>✕</a>
-		<div
-			class="line"
-			role="progressbar"
-			aria-label={t('courses.player.progress')}
-			aria-valuemin="0"
-			aria-valuemax="100"
-			aria-valuenow={Math.round((summary ? 1 : (run?.progress ?? 0)) * 100)}
-		>
-			<span style:inline-size="{(summary ? 1 : (run?.progress ?? 0)) * 100}%"></span>
-		</div>
-	</header>
+	{#if !showStart}
+		<header class="top">
+			<IconButton icon="close" label={t('courses.player.close')} href={back} tooltip={false} />
+			<div class="line">
+				<ProgressLine label={t('courses.player.progress')} value={Math.round((summary ? 1 : (run?.progress ?? 0)) * 100)} max={100} />
+			</div>
+		</header>
+	{/if}
 
 	<div class="stage">
 		{#if status === 'loading'}
@@ -314,6 +340,8 @@
 			<h1 tabindex="-1">{found?.title}</h1>
 			<p>{t('courses.player.locked')}</p>
 			<Button href={back}>{t('courses.player.backToCourse')}</Button>
+		{:else if showStart && opening && found}
+			<LessonStart title={found.title} kicker={opening.kicker} {back} {language} words={opening.words} grammar={opening.grammar} parts={opening.parts} onstart={() => void begin()} />
 		{:else if summary}
 			<h1 tabindex="-1" bind:this={stepHeading}>
 				{summary.passed === null ? t('courses.summary.done') : summary.passed ? t('courses.summary.passed') : t('courses.summary.notPassed')}
@@ -397,7 +425,7 @@
 			<Button href={back}>{t('courses.player.backToCourse')}</Button>
 		</footer>
 	{/if}
-	{#if status === 'ready'}
+	{#if status === 'ready' && !showStart}
 		<footer class="dock">
 			{#if summary}
 				{#if placement && 'next' in placement && placement.next !== null && view?.course}
@@ -442,35 +470,9 @@
 		padding-block: var(--space-2);
 	}
 
-	.close {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		min-inline-size: var(--hit);
-		min-block-size: var(--hit);
-		color: var(--text);
-		text-decoration: none;
-		font-size: var(--font-size-l);
-	}
-
-	.close:focus-visible {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
-	}
-
 	.line {
 		flex: 1;
-		block-size: 4px;
-		border-radius: 2px;
-		background: var(--hair);
-		overflow: hidden;
-	}
-
-	.line span {
-		display: block;
-		block-size: 100%;
-		background: var(--accent);
-		transition: inline-size var(--motion-fast) var(--ease-standard);
+		min-inline-size: 0;
 	}
 
 	.stage {
