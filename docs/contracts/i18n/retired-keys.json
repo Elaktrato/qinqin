@@ -121,6 +121,9 @@
     "reader.study.saveSentence",
     "reader.study.inStudy",
     "reader.entry.frequency",
-    "reader.entry.inflection"
+    "reader.entry.inflection",
+    "reader.rail.open",
+    "reader.book.bookmarkedHere",
+    "reader.highlights.note"
   ]
 }

@@ -74,7 +74,7 @@
 	import PopupStackView from './PopupStackView.svelte';
 	import ReaderRail from './ReaderRail.svelte';
 	import ContentsPanel from './ContentsPanel.svelte';
-	import { Button, Icon, IconButton } from '$lib/ui';
+	import { IconButton, ProgressLine } from '$lib/ui';
 	import {
 		loadRailState,
 		railMode,
@@ -1521,14 +1521,17 @@
 	{#if book && mode === 'sheet'}
 		<span class="rail-button">
 			<IconButton
-				label={railAlert ? `${t('reader.rail.open')} ${t('reader.rail.attention')}` : t('reader.rail.open')}
+				label={railAlert ? `${t('reader.rail.marks')} ${t('reader.rail.attention')}` : t('reader.rail.marks')}
 				icon="contents"
 				placement="below-end"
 				aria-haspopup="dialog"
 				aria-expanded={drawerOpen}
 				aria-controls="reader-rail-sheet"
 				bind:element={() => undefined, bind}
-				onclick={() => (drawerOpen = true)}
+				onclick={() => {
+					if (activeTab === 'display') selectTab('contents');
+					drawerOpen = true;
+				}}
 			/>
 			{#if railAlert}<span class="dot" aria-hidden="true"></span>{/if}
 		</span>
@@ -1556,17 +1559,55 @@
 
 <div class="page-body book" class:column={book !== null && mode === 'column'}>
 	<div class="reading">
+		<!-- The reader's top row (Reader board): back to Read, the book's title, then the bookmark of the place at the
+		     top of the screen, read aloud, and on a phone the contents (bookmarks, highlights, words) and display
+		     sheets; under it the book's progress by chapter. -->
 		<div class="top-row">
-			<a class="back" href={LIBRARY_HREF}>{t('reader.sources.back')}</a>
+			<IconButton href={LIBRARY_HREF} label={t('reader.sources.back')} icon="back" />
+			{#if book}<h1 class="book-title" lang={book.language}>{book.title}</h1>{:else}<span class="book-title"></span>{/if}
 			<span class="top-actions">
+				{#if book && content}
+					<IconButton
+						label={hereBookmark ? t('reader.bookmarks.remove') : t('reader.bookmarks.addHere')}
+						icon="bookmark"
+						pressed={hereBookmark !== null}
+						disabled={!canToggle && !bookmarksFailed}
+						placement="below-end"
+						onclick={toggleBookmark}
+					/>
+				{/if}
 				{#if canReadAloud && !aloud.open}
-					<Button variant="plain" icon="sound" bind:element={aloudButton} onclick={() => startAloud(selectionNow())}
-						>{t('reader.aloud.start')}</Button
-					>
+					<IconButton
+						label={t('reader.aloud.start')}
+						icon="sound"
+						placement="below-end"
+						bind:element={aloudButton}
+						onclick={() => startAloud(selectionNow())}
+					/>
 				{/if}
 				<span class="page-rail-button">{@render railButton((el) => (pageButton = el))}</span>
+				{#if book && mode === 'sheet' && hasDisplay}
+					<IconButton
+						label={t('reader.rail.display')}
+						icon="display"
+						placement="below-end"
+						aria-haspopup="dialog"
+						onclick={() => {
+							selectTab('display');
+							drawerOpen = true;
+						}}
+					/>
+				{/if}
 			</span>
 		</div>
+		{#if book && chapterCount > 1}
+			<ProgressLine
+				label={t('reader.book.progressLabel')}
+				value={chapter + 1}
+				max={chapterCount}
+				text={t('reader.book.progress', { n: chapter + 1, count: chapterCount })}
+			/>
+		{/if}
 
 		{#if bookError}
 			<p class="error" role="alert">{bookError}</p>
@@ -1574,18 +1615,6 @@
 		{:else if !book}
 			<p aria-live="polite">{t('reader.book.loading')}</p>
 		{:else}
-			<!-- The book line (design §9): title · author in the book's script, and
-			     whether the paragraph in view is bookmarked. -->
-			<header class="book-line">
-				<h1 lang={book.language}>{book.title}</h1>
-				{#if book.author}<span class="sep" aria-hidden="true">·</span><span class="author" lang={book.language}
-						>{book.author}</span
-					>{/if}
-				{#if hereBookmark}
-					<span class="here-mark" role="img" aria-label={t('reader.book.bookmarkedHere')}><Icon name="bookmark" size="s" /></span>
-				{/if}
-			</header>
-
 			{#if variantError}<p class="error" role="alert">{variantError}</p>{/if}
 
 			{#if displayNotice}<p class="error" role="alert">{displayNotice}</p>{/if}
@@ -1831,20 +1860,26 @@
 		white-space: nowrap;
 	}
 
-	/* Wraps: on a narrow phone at a large interface size, Read aloud and the rail button (in this row since #356)
-	   go to a line of their own rather than past the screen's edge. */
+	/* The top row (Reader board): 44px icon buttons around the title, which takes the room left and is cut with an
+	   ellipsis; on a narrow phone at a large interface size the actions wrap to a line of their own. */
 	.top-row {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-2) var(--space-3);
-		margin-bottom: var(--space-3);
-		font-size: var(--font-size-s);
+		gap: var(--space-1);
+		margin-bottom: var(--space-2);
 	}
 
-	.back {
-		color: var(--readable-muted);
+	.book-title {
+		flex: 1 1 8rem;
+		min-width: 0;
+		margin: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-family: var(--font-hanzi);
+		font-size: var(--font-size-m);
+		font-weight: var(--weight-bold);
 	}
 
 	.top-actions {
@@ -1853,44 +1888,12 @@
 		justify-content: flex-end;
 		min-width: 0;
 		align-items: center;
-		gap: var(--space-2);
 		margin-inline-start: auto;
-	}
-
-	/* The book line: small, the title and author in the book's script. */
-	.book-line {
-		display: flex;
-		align-items: center;
-		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-2);
-		margin-bottom: var(--space-2);
-		font-size: var(--font-size-s);
-	}
-
-	.book-line h1 {
-		margin: 0;
-		font-size: inherit;
-		font-weight: var(--weight-strong);
-		font-family: var(--font-hanzi);
-	}
-
-	.sep,
-	.author {
 		color: var(--readable-muted);
 	}
 
-	.author {
-		font-family: var(--font-hanzi);
-	}
-
-	.here-mark {
-		display: inline-flex;
-		margin-inline-start: auto;
-		color: var(--accent);
-	}
-
 	.chapter-title {
-		margin: 0 0 var(--space-4);
+		margin: var(--space-4) 0;
 		font-size: var(--font-size-m);
 		font-weight: var(--weight-medium);
 		color: var(--readable-muted);
