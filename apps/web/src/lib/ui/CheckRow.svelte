@@ -56,7 +56,7 @@
 				aria-describedby={described}
 				onchange={() => onchange?.(checked)}
 			/>
-			{#if checked}<span class="tick" aria-hidden="true"><Icon name="check" size="s" /></span>{/if}
+			{#if checked}<span class="tick" aria-hidden="true"><Icon name="check" size={14} /></span>{/if}
 		</span>
 		<span class="label" class:word {lang}>{label}</span>
 		<span class="text">
@@ -112,7 +112,10 @@
 	input {
 		position: absolute;
 		inset: -0.75rem;
+		inline-size: auto;
+		block-size: auto;
 		margin: 0;
+		border: 0;
 		appearance: none;
 		opacity: 0;
 		cursor: inherit;
@@ -163,8 +166,16 @@
 		color: var(--reading-accent);
 	}
 	.tick {
+		position: absolute;
+		inset: 0;
 		display: flex;
+		align-items: center;
+		justify-content: center;
 		pointer-events: none;
+	}
+	/* A bolder tick than the interface icons: at 14px their 1.5 stroke is under a pixel. */
+	.tick :global(svg) {
+		stroke-width: 3.5;
 	}
 	.trail {
 		flex: none;

@@ -280,7 +280,7 @@
 	/* An open pad (no box): the guide lines and a rule under it. */
 	.pad {
 		position: relative;
-		width: min(100%, 22rem);
+		width: min(100%, 17rem);
 		justify-self: center;
 		aspect-ratio: 1;
 		box-sizing: border-box;
