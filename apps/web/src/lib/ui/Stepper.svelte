@@ -3,7 +3,12 @@
 	// drawn, 44px to touch) around a big number (17px, 800). The number is a live region, so a change is read out;
 	// the buttons are named ("Fewer: New words a day"), disabled at the ends. Arrow keys on a button step too.
 	//
-	// API: <Stepper label sub? bind:value min max step? format? lessLabel moreLabel onchange? />
+	// With `big` (ProgressGoalEdit board) the row is a centred block: the minus and plus as 48px rings around the number
+	// in 36px (800) with the sub line (the unit, "reviews") under it; the label names the group only (the section
+	// heading above says it).
+	//
+	// API: <Stepper label sub? bind:value min max step? format? lessLabel moreLabel onchange? big? onstep? />
+	//   onstep     (dir) => the next value, for steps that are not `step` (a goal's "next multiple"); default value ± step
 	//   format     how the number reads (default: the number); also its accessible text
 	//   lessLabel  the minus button's name (t(…), e.g. "Fewer"); the label is appended for context
 	//   moreLabel  the plus button's name
@@ -19,7 +24,9 @@
 		format = (n: number) => String(n),
 		lessLabel,
 		moreLabel,
-		onchange
+		onchange,
+		big = false,
+		onstep
 	}: {
 		label: string;
 		sub?: string;
@@ -31,7 +38,11 @@
 		lessLabel: string;
 		moreLabel: string;
 		onchange?: (value: number) => void;
+		big?: boolean;
+		onstep?: (dir: 1 | -1) => number;
 	} = $props();
+
+	const by = (dir: 1 | -1): number => (onstep ? onstep(dir) : value + dir * step);
 
 	const uid = $props.id();
 
@@ -43,33 +54,44 @@
 	}
 
 	function onkeydown(e: KeyboardEvent): void {
-		if (e.key === 'ArrowUp' || e.key === 'ArrowRight') set(value + step);
-		else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') set(value - step);
+		if (e.key === 'ArrowUp' || e.key === 'ArrowRight') set(by(1));
+		else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') set(by(-1));
 		else return;
 		e.preventDefault();
 	}
 </script>
 
-<div class="stepper" role="group" aria-labelledby="{uid}-l">
-	<span class="text">
-		<span class="label" id="{uid}-l">{label}</span>
-		{#if sub}<span class="sub">{sub}</span>{/if}
-	</span>
+<div class="stepper" class:big role="group" aria-labelledby="{uid}-l">
+	{#if big}
+		<span class="visually-hidden" id="{uid}-l">{label}</span>
+	{:else}
+		<span class="text">
+			<span class="label" id="{uid}-l">{label}</span>
+			{#if sub}<span class="sub">{sub}</span>{/if}
+		</span>
+	{/if}
 	<button
 		type="button"
 		class="step"
 		aria-label="{lessLabel}: {label}"
 		disabled={value <= min}
-		onclick={() => set(value - step)}
+		onclick={() => set(by(-1))}
 		{onkeydown}><Icon name="minus" size="m" /></button
 	>
-	<output class="value" aria-live="polite" aria-atomic="true">{format(value)}</output>
+	{#if big}
+		<span class="amount">
+			<output class="value" aria-live="polite" aria-atomic="true">{format(value)}</output>
+			{#if sub}<span class="sub">{sub}</span>{/if}
+		</span>
+	{:else}
+		<output class="value" aria-live="polite" aria-atomic="true">{format(value)}</output>
+	{/if}
 	<button
 		type="button"
 		class="step"
 		aria-label="{moreLabel}: {label}"
 		disabled={value >= max}
-		onclick={() => set(value + step)}
+		onclick={() => set(by(1))}
 		{onkeydown}><Icon name="add" size="m" /></button
 	>
 </div>
@@ -135,6 +157,29 @@
 		font-weight: var(--weight-heavy);
 		font-variant-numeric: tabular-nums;
 		text-align: center;
+	}
+	.big {
+		justify-content: center;
+		gap: var(--space-5);
+		padding: var(--space-3) 0 var(--space-1);
+		border-bottom: 0;
+	}
+	.big .step {
+		width: calc(var(--hit) + var(--space-1));
+		height: calc(var(--hit) + var(--space-1));
+	}
+	.big .step::before {
+		inset: 0;
+	}
+	.amount {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		min-width: 7rem;
+	}
+	.big .value {
+		font-size: var(--font-size-xxl);
+		line-height: var(--line-tight);
 	}
 	@media (forced-colors: active) {
 		.step::before {
