@@ -95,9 +95,11 @@ func (s *Store) stamp() string {
 
 // Input is what an author writes.
 type Input struct {
-	Text      string
-	Language  string
-	GroupID   *int64 // nil: the whole server
+	Text     string
+	Language string
+	GroupID  *int64 // nil: the whole server, or all groups (AllGroups)
+	// AllGroups: every group the author is an active member of, when the note is read (#361); never with GroupID.
+	AllGroups bool
 	Anonymous bool
 }
 
@@ -119,7 +121,8 @@ type Note struct {
 	EntryID   int64     `json:"entryId"`
 	Text      string    `json:"text"`
 	Language  string    `json:"language"`
-	Group     *GroupRef `json:"group"`     // null: the whole server
+	Group     *GroupRef `json:"group"`     // null: the whole server, or all groups (AllGroups)
+	AllGroups bool      `json:"allGroups"` // shared with all the author's groups (#361)
 	Anonymous bool      `json:"anonymous"` // the author chose to be anonymous
 	Author    *Person   `json:"author"`    // null for another's anonymous note
 	Mine      bool      `json:"mine"`
@@ -143,6 +146,9 @@ func (s *Store) check(ctx context.Context, q safety.Queryer, user int64, in *Inp
 	in.Text = text
 	if !ValidLanguage(in.Language) {
 		return fmt.Errorf("%w: language is not a language tag", ErrInput)
+	}
+	if in.AllGroups && in.GroupID != nil {
+		return fmt.Errorf("%w: allGroups and groupId exclude each other", ErrInput)
 	}
 	if in.GroupID != nil {
 		var n int
@@ -181,8 +187,8 @@ func (s *Store) Publish(ctx context.Context, user, entry int64, in Input) (Note,
 		return Note{}, fmt.Errorf("%w: at most %d shared notes per entry", ErrInput, MaxPerEntry)
 	}
 	at := s.stamp()
-	res, err := tx.ExecContext(ctx, `INSERT INTO shared_notes (user_id, entry_id, group_id, language, text, anonymous, created_at, updated_at)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, user, entry, in.GroupID, in.Language, in.Text, boolInt(in.Anonymous), at, at)
+	res, err := tx.ExecContext(ctx, `INSERT INTO shared_notes (user_id, entry_id, group_id, all_groups, language, text, anonymous, created_at, updated_at)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`, user, entry, in.GroupID, boolInt(in.AllGroups), in.Language, in.Text, boolInt(in.Anonymous), at, at)
 	if err != nil {
 		return Note{}, fmt.Errorf("insert note: %w", err)
 	}
@@ -198,8 +204,8 @@ func (s *Store) Update(ctx context.Context, user, id int64, in Input) (Note, err
 	if err := s.check(ctx, s.DB, user, &in); err != nil {
 		return Note{}, err
 	}
-	res, err := s.DB.ExecContext(ctx, `UPDATE shared_notes SET group_id = ?, language = ?, text = ?, anonymous = ?, updated_at = ?
-		WHERE id = ? AND user_id = ?`, in.GroupID, in.Language, in.Text, boolInt(in.Anonymous), s.stamp(), id, user)
+	res, err := s.DB.ExecContext(ctx, `UPDATE shared_notes SET group_id = ?, all_groups = ?, language = ?, text = ?, anonymous = ?, updated_at = ?
+		WHERE id = ? AND user_id = ?`, in.GroupID, boolInt(in.AllGroups), in.Language, in.Text, boolInt(in.Anonymous), s.stamp(), id, user)
 	if err != nil {
 		return Note{}, fmt.Errorf("update note: %w", err)
 	}
@@ -235,17 +241,20 @@ func (s *Store) Withdraw(ctx context.Context, user, id int64) error {
 
 // visibleSQL is the condition that note n (a table alias) is seen by viewer
 // (an SQL expression): its own author always; anyone else when it is not
-// hidden and it is server-wide or both are active members of its group.
+// hidden and it is server-wide, or both are active members of its group, or
+// it is for all the author's groups and both are active members of one group.
 // The per-person checks (blocks, permissions) are the caller's.
 func visibleSQL(n, viewer string) string {
-	return `(` + n + `.user_id = ` + viewer + ` OR ((` + n + `.group_id IS NULL OR (
+	return `(` + n + `.user_id = ` + viewer + ` OR (((` + n + `.group_id IS NULL AND ` + n + `.all_groups = 0) OR (` + n + `.all_groups = 1 AND EXISTS (
+		SELECT 1 FROM group_members mv JOIN group_members ma ON ma.group_id = mv.group_id
+		WHERE mv.user_id = ` + viewer + ` AND mv.status = 'active' AND ma.user_id = ` + n + `.user_id AND ma.status = 'active')) OR (
 		EXISTS (SELECT 1 FROM group_members mv WHERE mv.group_id = ` + n + `.group_id AND mv.user_id = ` + viewer + ` AND mv.status = 'active')
 		AND EXISTS (SELECT 1 FROM group_members ma WHERE ma.group_id = ` + n + `.group_id AND ma.user_id = ` + n + `.user_id AND ma.status = 'active')))
 		AND ` + safety.NotHiddenSQL(KindNote, n+".id") + `))`
 }
 
 // selectSQL reads notes as viewer ?1 sees them.
-const selectSQL = `SELECT n.id, n.entry_id, n.text, n.language, n.group_id, COALESCE(g.name, ''), n.anonymous, n.user_id, u.username,
+const selectSQL = `SELECT n.id, n.entry_id, n.text, n.language, n.group_id, COALESCE(g.name, ''), n.all_groups, n.anonymous, n.user_id, u.username,
 	(SELECT COUNT(*) FROM shared_note_votes v WHERE v.note_id = n.id),
 	EXISTS (SELECT 1 FROM shared_note_votes v WHERE v.note_id = n.id AND v.user_id = ?1),
 	EXISTS (SELECT 1 FROM hidden_content hc WHERE hc.content_kind = 'note' AND hc.content_id = n.id),
@@ -256,7 +265,7 @@ func scan(sc interface{ Scan(...any) error }, viewer int64) (Note, error) {
 	var n Note
 	var group sql.NullInt64
 	var groupName, username string
-	if err := sc.Scan(&n.ID, &n.EntryID, &n.Text, &n.Language, &group, &groupName, &n.Anonymous, &n.author, &username,
+	if err := sc.Scan(&n.ID, &n.EntryID, &n.Text, &n.Language, &group, &groupName, &n.AllGroups, &n.Anonymous, &n.author, &username,
 		&n.Votes, &n.Voted, &n.Hidden, &n.CreatedAt, &n.UpdatedAt); err != nil {
 		return Note{}, err
 	}
@@ -293,7 +302,7 @@ func (s *Store) Get(ctx context.Context, viewer, id int64) (Note, error) {
 // most votes first, then newest, then the higher id; at most MaxList.
 func (s *Store) List(ctx context.Context, viewer, entry int64, keep func(author int64) bool) ([]Note, error) {
 	rows, err := s.DB.QueryContext(ctx, selectSQL+` WHERE n.entry_id = ?2 AND `+visibleSQL("n", "?1")+`
-		ORDER BY 10 DESC, n.created_at DESC, n.id DESC`, viewer, entry)
+		ORDER BY 11 DESC, n.created_at DESC, n.id DESC`, viewer, entry)
 	if err != nil {
 		return nil, fmt.Errorf("list notes: %w", err)
 	}

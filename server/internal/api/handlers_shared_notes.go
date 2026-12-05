@@ -50,6 +50,7 @@ type sharedNoteBody struct {
 	Text      *string `json:"text"`
 	Language  *string `json:"language"`
 	GroupID   *int64  `json:"groupId"`
+	AllGroups bool    `json:"allGroups"`
 	Anonymous bool    `json:"anonymous"`
 }
 
@@ -63,7 +64,11 @@ func readNoteInput(w http.ResponseWriter, r *http.Request) (sharednotes.Input, b
 		writeError(w, http.StatusBadRequest, "bad_request", "text and language are required.")
 		return sharednotes.Input{}, false
 	}
-	return sharednotes.Input{Text: *in.Text, Language: *in.Language, GroupID: in.GroupID, Anonymous: in.Anonymous}, true
+	if in.AllGroups && in.GroupID != nil {
+		writeError(w, http.StatusBadRequest, "bad_request", "allGroups and groupId exclude each other.")
+		return sharednotes.Input{}, false
+	}
+	return sharednotes.Input{Text: *in.Text, Language: *in.Language, GroupID: in.GroupID, AllGroups: in.AllGroups, Anonymous: in.Anonymous}, true
 }
 
 // noteAuthors is the list's reach decision per author after blockedPeers,
@@ -122,7 +127,7 @@ func (s *server) handleSharedNotes(w http.ResponseWriter, r *http.Request) {
 }
 
 // handlePublishSharedNote serves POST /api/entries/{id}/shared-notes {text,
-// language, groupId?, anonymous}: 201 with the note. Nobody is reached here:
+// language, groupId?, allGroups?, anonymous}: 201 with the note. Nobody is reached here:
 // every reader's list checks reach (the guard's check is blockedPeers).
 func (s *server) handlePublishSharedNote(w http.ResponseWriter, r *http.Request) {
 	u := s.requireUser(w, r)

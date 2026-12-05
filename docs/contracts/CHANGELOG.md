@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #361 — shared notes: share a mnemonic with all my groups (contract 142)
+
+- **`shared-notes/api.json`** version 2: `POST /api/entries/{id}/shared-notes` and `PUT /api/shared-notes/{id}`
+  take `allGroups` (with `groupId`: 400); every note answer carries `allGroups`. A note for all groups is seen by
+  whoever is an active member of a group its author is also an active member of, decided when it is read; its
+  `group` is null and its reports go to the server administrators. New case `publishAllGroups`. Migration 111
+  (`shared_notes.all_groups`).
+
 ## #356 — settings, keyed: the five places and the workspace order (contract 138)
 
 - **`settings/nav-layout.json`**: the new default bar is the five places `study`, `reader`, `search`, `stats`,

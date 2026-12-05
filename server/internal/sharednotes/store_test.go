@@ -282,3 +282,47 @@ func TestGroupDeleteTakesItsNotes(t *testing.T) {
 		}
 	}
 }
+
+// A note for all my groups (#361, design §12) is seen by whoever shares an active group with its author when it is
+// read, and by nobody else; it names no group and its reports go to the server administrators.
+func TestAllMyGroups(t *testing.T) {
+	w := newWorld(t)
+	club, err := w.g.Create(ctx, w.root, "Club", "")
+	must(t, err)
+	_, _, err = w.g.SetMember(ctx, w.root, club.ID, w.cat, groups.RoleMember)
+	must(t, err)
+	_, _, err = w.g.SetMember(ctx, w.root, club.ID, w.ann, groups.RoleMember)
+	must(t, err)
+	n, err := w.s.Publish(ctx, w.ann, entry, sharednotes.Input{Text: "groups", Language: "en", AllGroups: true})
+	must(t, err)
+	if !n.AllGroups || n.Group != nil {
+		t.Fatalf("note = %+v, want allGroups and no group", n)
+	}
+	for _, viewer := range []int64{w.ann, w.ben, w.cat} {
+		if got := texts(w.list(t, viewer)); got != "groups" {
+			t.Errorf("viewer %d sees %q, want the note", viewer, got)
+		}
+	}
+	if got := texts(w.list(t, w.root)); got != "" {
+		t.Errorf("root (in no group with ann) sees %q", got)
+	}
+	// Leaving the shared group hides it again: membership is read with the note.
+	must(t, w.g.Leave(ctx, w.cat, club.ID))
+	if got := texts(w.list(t, w.cat)); got != "" {
+		t.Errorf("cat after leaving sees %q", got)
+	}
+	c, err := sharednotes.Lookup(ctx, w.db, w.ben, n.ID)
+	must(t, err)
+	if c.GroupID != nil {
+		t.Errorf("report group = %v, want none (server administrators)", *c.GroupID)
+	}
+	if _, err := w.s.Publish(ctx, w.ann, entry, sharednotes.Input{Text: "x", Language: "en", AllGroups: true, GroupID: &w.class}); !errors.Is(err, sharednotes.ErrInput) {
+		t.Errorf("all groups with a group: err = %v, want ErrInput", err)
+	}
+	// Editing back to the whole server clears it.
+	n, err = w.s.Update(ctx, w.ann, n.ID, sharednotes.Input{Text: "groups", Language: "en"})
+	must(t, err)
+	if n.AllGroups {
+		t.Errorf("after edit allGroups stayed")
+	}
+}
