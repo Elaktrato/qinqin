@@ -1,14 +1,11 @@
 import { testContext, type TestContext } from '#lib/testing/context.ts';
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
+import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
-vi.mock('./addDeckFromOverview', () => ({ addDeckFromOverview: vi.fn() }));
 
 import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
 import type { EntryBase, Scheme } from '#lib/api/types.ts';
-import { addDeckFromOverview } from './addDeckFromOverview';
-import { ownedLevelDeckId } from './systemDecks';
 
 import SystemDecks from './SystemDecks.svelte';
 
@@ -58,46 +55,26 @@ afterEach(() => {
 });
 
 describe('SystemDecks', () => {
-	it('lists the schemes of the workspace language, collapsed, without loading levels', async () => {
-		render(SystemDecks, { props: { language: 'zh', ownedEntryIds: new Set([1]) }, context: ctx.context });
-		const toggle = await screen.findByRole('button', { name: /HSK words/ });
-		expect(toggle.getAttribute('aria-expanded')).toBe('false');
-		expect(screen.queryByRole('button', { name: /JLPT/ })).toBeNull();
-		expect(getSchemeEntries).not.toHaveBeenCalled();
-	});
-
-	it('expanding loads each level once, two at a time, and counts what is already yours', async () => {
+	it('a section per scheme of the workspace language, a row per level counting what is already yours (#360 LevelDecks)', async () => {
 		render(SystemDecks, { props: { language: 'zh', ownedEntryIds: new Set([1, 3, 4]) }, context: ctx.context });
-		await fireEvent.click(await screen.findByRole('button', { name: /HSK words/ }));
-		const level1 = (await screen.findByRole('link', { name: 'HSK 1' })).closest('li') as HTMLElement;
-		await waitFor(() => expect(within(level1).getByText('1 of 2 in your decks')).toBeTruthy());
-		const level2 = screen.getByRole('link', { name: 'HSK 2' }).closest('li') as HTMLElement;
-		await waitFor(() => expect(within(level2).getByText('1 of 1 in your decks')).toBeTruthy());
-		const level3 = screen.getByRole('link', { name: 'HSK 3' }).closest('li') as HTMLElement;
-		await waitFor(() => expect(within(level3).getByText('1 of 3 in your decks')).toBeTruthy());
+		expect(await screen.findByRole('heading', { level: 2, name: 'Levels · HSK words' })).toBeTruthy();
+		expect(screen.queryByRole('heading', { name: /JLPT/ })).toBeNull();
+		const level1 = await screen.findByRole('link', { name: /^HSK 1/ });
+		await waitFor(() => expect(level1.textContent).toContain('2 words · 1 in your decks'));
+		await waitFor(() => expect(level1.textContent).toContain('50%'));
+		const level2 = screen.getByRole('link', { name: /^HSK 2/ });
+		await waitFor(() => expect(level2.textContent).toContain('1 in your decks'));
+		expect(level2.querySelector('.value.good')).not.toBeNull();
+		const level3 = screen.getByRole('link', { name: /^HSK 3/ });
+		await waitFor(() => expect(level3.textContent).toContain('3 words · 1 in your decks'));
 		expect(getSchemeEntries).toHaveBeenCalledTimes(3);
 		expect(maxActive).toBeLessThanOrEqual(2);
-		expect(screen.getByRole('link', { name: 'HSK 1' }).getAttribute('href')).toBe(
-			'/flashcards/system/level/hsk-words/HSK%201'
-		);
-	});
-
-	it('collapsing and expanding again does not load again', async () => {
-		render(SystemDecks, { props: { language: 'zh', ownedEntryIds: new Set<number>() }, context: ctx.context });
-		const toggle = await screen.findByRole('button', { name: /HSK words/ });
-		await fireEvent.click(toggle);
-		await screen.findByText('0 of 2 in your decks');
-		await fireEvent.click(toggle);
-		expect(screen.queryByRole('link', { name: 'HSK 1' })).toBeNull();
-		await fireEvent.click(toggle);
-		await screen.findByText('0 of 2 in your decks');
-		expect(getSchemeEntries).toHaveBeenCalledTimes(3);
+		expect(level1.getAttribute('href')).toBe('/flashcards/system/level/hsk-words/HSK%201');
 	});
 
 	it('shows an error for a level that could not load', async () => {
 		vi.mocked(getSchemeEntries).mockRejectedValue(new Error('offline'));
 		render(SystemDecks, { props: { language: 'zh', ownedEntryIds: new Set<number>() }, context: ctx.context });
-		await fireEvent.click(await screen.findByRole('button', { name: /HSK words/ }));
 		expect((await screen.findAllByText('Could not load')).length).toBeGreaterThan(0);
 	});
 
@@ -106,47 +83,10 @@ describe('SystemDecks', () => {
 		expect(await screen.findByText(/No level decks/)).toBeTruthy();
 	});
 
-	it('has no edit controls', async () => {
+	it('has no edit controls: the level page adds and studies', async () => {
 		render(SystemDecks, { props: { language: 'zh', ownedEntryIds: new Set<number>() }, context: ctx.context });
-		await fireEvent.click(await screen.findByRole('button', { name: /HSK words/ }));
-		await screen.findByRole('link', { name: 'HSK 1' });
+		await screen.findByRole('link', { name: /^HSK 1/ });
 		expect(screen.queryByRole('textbox')).toBeNull();
-		expect(screen.queryByRole('button', { name: /delete|rename|remove/i })).toBeNull();
-	});
-
-	it('Add copies a level from the overview', async () => {
-		const onchanged = vi.fn();
-		vi.mocked(addDeckFromOverview).mockResolvedValue({
-			deck: null,
-			writes: [],
-			created: 2,
-			joined: 0,
-			skipped: 0
-		});
-		render(SystemDecks, { props: {
-			language: 'zh',
-			ownedEntryIds: new Set<number>(),
-			workspaceId: 2,
-			deckIds: new Set<string>(),
-			onchanged
-		}, context: ctx.context });
-		await fireEvent.click(await screen.findByRole('button', { name: /HSK words/ }));
-		const row = (await screen.findByRole('link', { name: 'HSK 1' })).closest('li')!;
-		await fireEvent.click(await within(row).findByRole('button', { name: /^Add/ }));
-		await waitFor(() => expect(addDeckFromOverview).toHaveBeenCalledOnce());
-		expect(addDeckFromOverview).toHaveBeenCalledWith(expect.anything(), {
-			workspaceId: 2,
-			items: [
-				{ entryId: 1, written: 'w1' },
-				{ entryId: 2, written: 'w2' }
-			],
-			target: {
-				id: ownedLevelDeckId('hsk-words', 'HSK 1'),
-				name: 'HSK words · HSK 1',
-				source: { type: 'level', packId: 'hsk-words', level: 'HSK 1' }
-			}
-		});
-		expect(onchanged).toHaveBeenCalled();
-		expect(await screen.findByText('Added 2 words to HSK words · HSK 1')).toBeTruthy();
+		expect(screen.queryByRole('button')).toBeNull();
 	});
 });

@@ -1,9 +1,8 @@
 <script lang="ts">
-	// Ready-made decks (#360, Decks board "Ready-made decks"): the starter decks of the most common words and the level
-	// decks of the installed packs, which the deck list used to carry under its own decks. They keep their own
-	// components; the page gives them a head and the learner's cards to compare with.
+	// Ready-made decks (#360, LevelDecks board): the level decks of the installed packs and the starter decks of the
+	// most common words, each a section of rows with how much of it is already in the learner's decks; a row opens
+	// the deck, which adds it or studies it.
 	import { t } from '#lib/i18n/index.ts';
-	import { knownEntries } from '#lib/studycore/known.ts';
 	import { createDecksData } from './decksData.svelte';
 	import { PageHead, Skeleton, StateNote } from '#lib/ui/index.ts';
 	import SystemDecks from './SystemDecks.svelte';
@@ -26,12 +25,6 @@
 		const ids = new Set(['general', ...data.decks.map((d) => d.id)]);
 		return new Set(data.cards.filter((card) => card.kind === 'vocab' && card.deckIds.some((id) => ids.has(id))).map((card) => card.entryId));
 	});
-	const deckIds = $derived(new Set((store.data?.decks ?? []).map((deck) => deck.id)));
-	const knownIds = $derived.by(() => {
-		const data = store.data;
-		if (data === null) return new Set<number>();
-		return knownEntries(data.cards, (id) => data.index.get(id) ?? null, data.known ?? []);
-	});
 	const reload = () => void store.load(workspaceId, true);
 </script>
 
@@ -44,6 +37,18 @@
 {:else if store.status === 'error'}
 	<StateNote kind="error" text={store.error} action={{ label: t('flashcards.deck.tryAgain'), onclick: reload }} />
 {:else}
-	<StarterDecks {language} {ownedEntryIds} {workspaceId} {deckIds} {knownIds} onchanged={reload} />
-	<SystemDecks {language} {ownedEntryIds} {workspaceId} {deckIds} onchanged={reload} />
+	<p class="intro">{t('flashcards.ready.intro')}</p>
+	<SystemDecks {language} {ownedEntryIds} />
+	<div class="starter"><StarterDecks {language} {ownedEntryIds} /></div>
 {/if}
+
+<style>
+	.intro {
+		margin: 0 0 var(--space-3);
+		color: var(--readable-muted);
+		font-size: var(--font-size-label);
+	}
+	.starter {
+		margin-top: var(--space-4);
+	}
+</style>
