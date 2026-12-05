@@ -1,11 +1,13 @@
 <script lang="ts">
-	// A group's activity feed (#335, docs/contracts/activity-feed/): the milestones members chose to share with this
-	// group, newest first, with one reaction (👏) and Report / Block for the person; no comments. Below, "What I share":
-	// the learner's own switches (all off until switched on) and a live preview of exactly what the group will see.
-	// Shown only when the session may use the feed (#319 shareActivity, checked by the page).
+	// A group's milestones (#335, docs/contracts/activity-feed/; #364 GroupFeed board): the milestones members chose to
+	// share with this group, newest first, with one clap and the person's ⋯ menu; no comments. Two forms:
+	//   `latest`   the newest three under "Latest" on the group page, with "See all" (nothing while there is none)
+	//   the page   underline tabs Feed and Your sharing: the kinds you share (all off until switched on, for every
+	//              group you share with), whether this group gets them, and a preview of exactly what it sees
+	// Shown only when the session may use the feed (#319 shareActivity, checked by the caller).
 	//
-	// API: <GroupFeed groupId />
-	import { errorText } from '$lib/api/apiErrors';
+	// API: <GroupFeed groupId latest? />
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		feedPreview,
 		groupFeed,
@@ -13,17 +15,17 @@
 		reactToItem,
 		saveFeedSharing,
 		type FeedItem,
-		type FeedKinds,
+		type FeedKind,
 		type FeedSharing
-	} from '$lib/api/activityFeed';
-	import { useApp } from '$lib/context/context';
-	import { getLanguage, t, type MessageKey } from '$lib/i18n';
-	import { formatDay, languageName } from '$lib/i18n/format';
-	import PersonSafety from '$lib/safety/PersonSafety.svelte';
-	import { Button, Section } from '$lib/ui';
+	} from '#lib/api/activityFeed.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { getLanguage, t, type MessageKey } from '#lib/i18n/index.ts';
+	import { formatDay, languageName } from '#lib/i18n/format.ts';
+	import { Button, CheckGrid, Row, Section, StateNote, SwitchRow, Tabs } from '#lib/ui/index.ts';
+	import FeedRow from './FeedRow.svelte';
 	import { FEED_KINDS, itemMessage, noKinds, visibleItems } from './feed';
 
-	let { groupId }: { groupId: number } = $props();
+	let { groupId, latest = false }: { groupId: number; latest?: boolean } = $props();
 	const app = useApp();
 	const language = getLanguage();
 	const me = $derived(app.auth.user?.id ?? null);
@@ -31,22 +33,27 @@
 	let items = $state<FeedItem[]>([]);
 	let preview = $state<FeedItem[]>([]);
 	let sharing = $state<FeedSharing | null>(null);
-	let kinds = $state<FeedKinds>(noKinds());
+	let kinds = $state<string[]>([]);
 	let shareHere = $state(false);
 	let loaded = $state(false);
 	let error = $state('');
 	let saveError = $state('');
 	let notice = $state('');
 	let busy = $state(false);
+	let tab = $state('feed');
 
 	async function load(): Promise<void> {
 		try {
-			const [feed, mine, own] = await Promise.all([groupFeed(groupId), loadFeedSharing(), feedPreview(groupId)]);
-			items = feed;
-			sharing = mine;
-			preview = own;
-			kinds = { ...mine.kinds };
-			shareHere = mine.groups.includes(groupId);
+			if (latest) {
+				items = await groupFeed(groupId);
+			} else {
+				const [feed, mine, own] = await Promise.all([groupFeed(groupId), loadFeedSharing(), feedPreview(groupId)]);
+				items = feed;
+				sharing = mine;
+				preview = own;
+				kinds = FEED_KINDS.filter((k) => mine.kinds[k]);
+				shareHere = mine.groups.includes(groupId);
+			}
 			error = '';
 		} catch (err) {
 			error = errorText(err, t('groups.feed.loadFailed'));
@@ -59,14 +66,16 @@
 		void load();
 	});
 
-	const shown = $derived(visibleItems(preview, kinds));
+	const kindSet = $derived({ ...noKinds(), ...Object.fromEntries(kinds.map((k) => [k, true])) });
+	const shown = $derived(visibleItems(preview, kindSet));
+	const list = $derived(latest ? items.slice(0, 3) : items);
 
 	function text(item: FeedItem): string {
 		const m = itemMessage(item, language);
 		return t(m.key, m.args);
 	}
 
-	const kindLabel: Record<string, MessageKey> = {
+	const KIND_LABEL: Record<FeedKind, MessageKey> = {
 		streak: 'groups.feed.kind.streak',
 		unit: 'groups.feed.kind.unit',
 		section: 'groups.feed.kind.section',
@@ -96,7 +105,7 @@
 		notice = '';
 		const others = sharing.groups.filter((g) => g !== groupId);
 		try {
-			sharing = await saveFeedSharing({ kinds: { ...kinds }, groups: shareHere ? [...others, groupId] : others });
+			sharing = await saveFeedSharing({ kinds: { ...kindSet }, groups: shareHere ? [...others, groupId] : others });
 			notice = t('groups.feed.mine.saved');
 			items = await groupFeed(groupId);
 		} catch (err) {
@@ -107,133 +116,76 @@
 	}
 </script>
 
-<Section title={t('groups.feed.title')} level={2}>
-	<p class="muted">{t('groups.feed.intro')}</p>
+{#snippet feed()}
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
-	{#if loaded && items.length === 0 && !error}
-		<p class="muted">{t('groups.feed.none')}</p>
-	{/if}
-	{#if items.length > 0}
-		<ul class="rows" aria-label={t('groups.feed.title')}>
-			{#each items as item (`${item.userId}:${item.id}`)}
-				<li>
-					<p class="what">{text(item)}</p>
-					<div class="actions">
-						<span class="muted">{formatDay(item.day)} · {languageName(item.language)}</span>
-						{#if item.userId === me}
-							<span class="muted">{t('groups.feed.clap', { count: item.reactions })}</span>
-						{:else}
-							<Button
-								aria-pressed={item.reacted}
-								aria-label={t('groups.feed.clapNamed', { name: item.username, count: item.reactions })}
-								disabled={busy}
-								onclick={() => react(item)}>{t('groups.feed.clap', { count: item.reactions })}</Button
-							>
-							<PersonSafety userId={item.userId} name={item.username} {groupId} />
-						{/if}
-					</div>
-				</li>
-			{/each}
-		</ul>
-	{/if}
+	{#each list as item (`${item.userId}:${item.id}`)}
+		<FeedRow {item} text={text(item)} {busy} {me} {groupId} onclap={() => void react(item)} />
+	{/each}
+{/snippet}
 
-	{#if sharing !== null}
-		<Section title={t('groups.feed.mine.title')} level={3}>
-			<form class="stack" onsubmit={save} aria-label={t('groups.feed.mine.title')}>
-				<label class="check">
-					<input type="checkbox" bind:checked={shareHere} />
-					<span>{t('groups.feed.mine.group')}</span>
-				</label>
-				<fieldset>
-					<legend>{t('groups.feed.mine.kinds')}</legend>
-					{#each FEED_KINDS as kind (kind)}
-						<label class="check">
-							<input type="checkbox" bind:checked={kinds[kind]} />
-							<span>{t(kindLabel[kind])}</span>
-						</label>
-					{/each}
-					<p class="muted">{t('groups.feed.mine.kindsHint')}</p>
-				</fieldset>
-				<div class="actions">
-					<Button type="submit" disabled={busy}>{t('groups.feed.mine.save')}</Button>
-				</div>
-				{#if saveError}<p class="error" role="alert">{saveError}</p>{/if}
-				<p class="notice" role="status">{notice}</p>
-			</form>
-			<h4>{t('groups.feed.preview.title')}</h4>
-			{#if !shareHere}<p class="muted">{t('groups.feed.preview.off')}</p>{/if}
-			{#if shown.length === 0}
-				<p class="muted">{t('groups.feed.preview.none')}</p>
-			{:else}
-				<ul class="rows" aria-label={t('groups.feed.preview.title')}>
-					{#each shown as item (item.id)}
-						<li>
-							<p class="what">{text(item)}</p>
-							<span class="muted">{formatDay(item.day)} · {languageName(item.language)}</span>
-						</li>
-					{/each}
-				</ul>
-			{/if}
+{#if latest}
+	{#if list.length > 0}
+		<Section title={t('groups.feed.latest')}>
+			{@render feed()}
+			<Row label={t('groups.feed.seeAll')} href={`/groups/${groupId}/feed`} />
 		</Section>
 	{/if}
-</Section>
+{:else}
+	<Tabs label={t('groups.feed.title')} tabs={[{ id: 'feed', label: t('groups.feed.tab.feed') }, { id: 'mine', label: t('groups.feed.mine.title') }]} bind:selected={tab}>
+		{#snippet panel(which)}
+			<div class="panel">
+				{#if which === 'feed'}
+					{#if loaded && items.length === 0 && !error}
+						<StateNote kind="empty" layout="inline" title={t('groups.feed.none')} text={t('groups.feed.intro')} />
+					{:else}
+						{@render feed()}
+					{/if}
+				{:else if sharing !== null}
+					<form class="mine" onsubmit={save} aria-label={t('groups.feed.mine.title')}>
+						<p class="quiet">{t('groups.feed.mine.kindsHint')}</p>
+						<CheckGrid label={t('groups.feed.mine.kinds')} bind:values={kinds} columns={1} options={FEED_KINDS.map((k) => ({ value: k, label: t(KIND_LABEL[k]) }))} />
+						<SwitchRow label={t('groups.feed.mine.group')} bind:checked={shareHere} />
+						{#if saveError}<p class="error" role="alert">{saveError}</p>{/if}
+						<p class="status" role="status">{notice}</p>
+						<Button type="submit" variant="primary" wide {busy}>{t('groups.feed.mine.save')}</Button>
+					</form>
+					<Section title={t('groups.feed.preview.title')}>
+						{#if !shareHere}<p class="quiet">{t('groups.feed.preview.off')}</p>{/if}
+						{#each shown as item (item.id)}
+							<Row label={text(item)} sub={`${formatDay(item.day)} · ${languageName(item.language)}`} />
+						{:else}
+							<p class="quiet">{t('groups.feed.preview.none')}</p>
+						{/each}
+					</Section>
+				{/if}
+			</div>
+		{/snippet}
+	</Tabs>
+{/if}
 
 <style>
-	.stack {
+	.panel,
+	.mine {
 		display: grid;
-		gap: var(--space-3);
-		max-width: 26rem;
-		margin-bottom: var(--space-4);
+		gap: var(--space-4);
 	}
-	fieldset {
-		border: 0;
+	.panel {
+		padding-block-start: var(--space-3);
+	}
+	.quiet,
+	.status,
+	.error {
 		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: var(--space-2);
+		font-size: var(--font-size-s);
 	}
-	legend {
-		font-weight: var(--weight-strong);
-		margin-bottom: var(--space-2);
-	}
-	.check {
-		display: flex;
-		gap: var(--space-2);
-		align-items: flex-start;
-	}
-	.rows {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: var(--space-2);
-	}
-	.rows li {
-		padding: var(--space-2) 0;
-		border-bottom: 1px solid var(--hair);
-	}
-	.what {
-		margin: 0 0 var(--space-1);
-		overflow-wrap: anywhere;
-	}
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		align-items: center;
-	}
-	h4 {
-		margin: var(--space-3) 0 var(--space-2);
-	}
-	.muted {
+	.quiet,
+	.status {
 		color: var(--readable-muted);
 	}
-	.notice:empty {
+	.status:empty {
 		display: none;
 	}
 	.error {
 		color: var(--readable-bad);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
 	}
 </style>

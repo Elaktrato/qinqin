@@ -1,10 +1,10 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { FeatureSwitch } from '$lib/features/switches.svelte';
-import { FLASHCARDS_ID, READER_ID } from '$lib/features';
-import { DEFAULT_BAR, type NavLayout, type NavLayoutChange } from '$lib/frame/navLayout';
-import { createNavLayoutStore } from '$lib/frame/navLayoutStore.svelte';
+import type { FeatureSwitch } from '#lib/features/switches.svelte.ts';
+import { FLASHCARDS_ID, READER_ID } from '#lib/features/index.ts';
+import { DEFAULT_BAR, type NavLayout, type NavLayoutChange } from '#lib/frame/navLayout.ts';
+import { createNavLayoutStore } from '#lib/frame/navLayoutStore.svelte.ts';
 import NavLayoutSettings from './NavLayoutSettings.svelte';
 
 let ctx: TestContext = testContext();
@@ -13,10 +13,8 @@ beforeEach(() => {
 });
 
 const state = (id: string, _order: number, enabled = true): FeatureSwitch => ({ id, enabled });
-// Home, Search, Decks, Reader, Journal, Grammar, Stats: seven sections.
+// The five places (Study through Community), Home and the Study members Decks, Journal, Grammar, Courses.
 const seven = [state(FLASHCARDS_ID, 0), state(READER_ID, 0), state('journal', 0), state('grammar', 1)];
-// Home, Search, Decks, Reader, Stats: five fit.
-const five = [state(FLASHCARDS_ID, 0), state(READER_ID, 0), state('journal', 0, false), state('grammar', 1, false), state('courses', 1, false)];
 
 let saved: NavLayoutChange[];
 
@@ -34,8 +32,9 @@ function setup(initial: NavLayout = { phone: 'bar', bar: [...DEFAULT_BAR] }, sav
 	return { store, save, ...view };
 }
 
-const rowNames = () =>
-	[...document.querySelectorAll('.items > li')].map((li) => li.querySelector('strong')?.textContent);
+const rowNames = () => [...document.querySelectorAll('[data-section] [role="switch"] .label')].map((el) => el.textContent);
+const placeSwitch = (name: string) =>
+	document.querySelector<HTMLElement>(`[data-section="${{ Study: 'study', Read: 'reader', Journal: 'journal', Grammar: 'grammar' }[name] ?? name}"] [role="switch"]`)!;
 const previewNames = () =>
 	within(screen.getByRole('list', { name: 'The bottom bar on a phone' }))
 		.getAllByRole('listitem')
@@ -53,11 +52,12 @@ afterEach(() => {
 describe('Settings → Layout: phone navigation', () => {
 	it('two choices, Bottom bar checked by default, each with a one-line description', () => {
 		setup();
-		const bar = screen.getByRole('radio', { name: 'Bottom bar' }) as HTMLInputElement;
-		const drawer = screen.getByRole('radio', { name: 'Side menu' }) as HTMLInputElement;
-		expect(bar.checked).toBe(true);
-		expect(drawer.checked).toBe(false);
-		expect(document.getElementById(drawer.getAttribute('aria-describedby')!)?.textContent).toMatch(/slides in/);
+		const bar = screen.getByRole('radio', { name: 'Bottom bar' });
+		const drawer = screen.getByRole('radio', { name: 'Side menu' });
+		expect(bar.getAttribute('aria-checked')).toBe('true');
+		expect(drawer.getAttribute('aria-checked')).toBe('false');
+		// The chosen one's description shows under the choice.
+		expect(screen.queryByText(/slides in/)).toBeNull();
 	});
 
 	it('choosing Side menu shows at once (the frame follows the store) and saves only phone', async () => {
@@ -70,63 +70,59 @@ describe('Settings → Layout: phone navigation', () => {
 });
 
 describe('Settings → Layout: the bottom bar', () => {
-	it('lists the visible sections: pins first in bar order, then the others in frame order', () => {
+	it('lists Home, the places and the members: pins first in bar order, then the others in frame order', () => {
 		setup();
-		expect(rowNames()).toEqual(['Home', 'Decks', 'Reader', 'Search', 'Journal', 'Grammar', 'Courses', 'Stats']);
-		expect((screen.getByRole('switch', { name: 'In the bar Reader' }) as HTMLInputElement).checked).toBe(true);
-		expect((screen.getByRole('switch', { name: 'In the bar Journal' }) as HTMLInputElement).checked).toBe(false);
+		expect(rowNames()).toEqual(['Study', 'Read', 'Dictionary', 'Progress', 'Community', 'Home', 'Decks', 'Journal', 'Grammar', 'Courses']);
+		expect(placeSwitch('Read').getAttribute('aria-checked')).toBe('true');
+		expect(placeSwitch('Journal').getAttribute('aria-checked')).toBe('false');
 	});
 
-	it('explains the five-item rule in one line: four then More, or all when they fit', () => {
+	it('explains the five-item rule in one line: all when they fit, else four then More', async () => {
 		setup();
+		expect(screen.getByText('All your places fit, so the bar shows them all.')).toBeTruthy();
+		expect(previewNames()).toEqual(['Study', 'Read', 'Dictionary', 'Progress', 'Community']);
+		await fireEvent.click(placeSwitch('Journal'));
 		expect(screen.getByText('Up to four sections, then More with the rest.')).toBeTruthy();
-		cleanup();
-		ctx.session.features.set({ list: five, status: 'ready' });
-		setup();
-		expect(screen.getByText('All your sections fit, so the bar shows them all.')).toBeTruthy();
-		expect(previewNames()).toEqual(['Home', 'Decks', 'Reader', 'Search', 'Stats']);
+		expect(previewNames()).toEqual(['Study', 'Read', 'Dictionary', 'Progress', 'More']);
+		expect(screen.getAllByText('Under More')).toHaveLength(2);
 	});
 
-	it('the live preview follows the switches; a fifth pin goes under More', async () => {
+	it('the live preview follows the switches; an unpinned place still shows after the pins', async () => {
 		const { store } = setup();
-		expect(previewNames()).toEqual(['Home', 'Decks', 'Reader', 'Search', 'More']);
-		await fireEvent.click(screen.getByRole('switch', { name: 'In the bar Journal' }));
+		await fireEvent.click(placeSwitch('Journal'));
 		expect(store.bar).toEqual([...DEFAULT_BAR, 'journal']);
-		expect(screen.getByText('Under More')).toBeTruthy();
-		await fireEvent.click(screen.getByRole('switch', { name: 'In the bar Decks' }));
-		expect(previewNames()).toEqual(['Home', 'Reader', 'Search', 'Journal', 'More']);
-		await waitFor(() => expect(saved.at(-1)).toEqual({ bar: ['home', 'reader', 'search', 'journal'] }));
+		await fireEvent.click(placeSwitch('Read'));
+		expect(previewNames()).toEqual(['Study', 'Dictionary', 'Progress', 'Community', 'More']);
+		await waitFor(() => expect(saved.at(-1)).toEqual({ bar: ['study', 'search', 'stats', 'community', 'journal'] }));
 		// The switch keeps focus after its row moves between the groups.
-		expect(document.activeElement).toBe(screen.getByRole('switch', { name: 'In the bar Decks' }));
+		expect(document.activeElement).toBe(placeSwitch('Read'));
 	});
 
 	it('Move up / Move down reorder the pins (named per section), disabled at the ends, focus kept', async () => {
 		const { store } = setup();
-		expect((screen.getByRole('button', { name: 'Move Home up' }) as HTMLButtonElement).disabled).toBe(true);
-		expect((screen.getByRole('button', { name: 'Move Search down' }) as HTMLButtonElement).disabled).toBe(true);
-		const up = screen.getByRole('button', { name: 'Move Search up' });
-		await fireEvent.click(up);
-		expect(store.bar).toEqual(['home', 'flashcards', 'search', 'reader']);
-		expect(screen.getByText('Search moved to position 3 of 4.')).toBeTruthy();
-		await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Move Search up' })));
-		// Sections not in the bar have no move buttons.
+		expect((screen.getByRole('button', { name: 'Move Study up' }) as HTMLButtonElement).disabled).toBe(true);
+		expect((screen.getByRole('button', { name: 'Move Community down' }) as HTMLButtonElement).disabled).toBe(true);
+		await fireEvent.click(screen.getByRole('button', { name: 'Move Dictionary up' }));
+		expect(store.bar).toEqual(['study', 'search', 'reader', 'stats', 'community']);
+		expect(await screen.findByText('Dictionary is now 2 of 5.')).toBeTruthy();
+		await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Move Dictionary up' })));
+		// Items not in the bar have no move buttons.
 		expect(screen.queryByRole('button', { name: 'Move Journal up' })).toBeNull();
 	});
 
 	it('a pin of a switched-off section stays stored when the bar is edited', async () => {
 		const { store } = setup({ phone: 'bar', bar: ['home', 'cards-plus', 'reader'] });
-		await fireEvent.click(screen.getByRole('button', { name: 'Move Reader up' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Move Read up' }));
 		expect(store.bar).toEqual(['reader', 'cards-plus', 'home']);
 	});
 
-	it('Reset to default goes back to Home, Decks, Reader, Search; disabled when already default', async () => {
+	it('Reset to default goes back to the five places; gone when already default', async () => {
 		const { store } = setup({ phone: 'drawer', bar: ['stats'] });
-		const reset = screen.getByRole('button', { name: 'Reset to default' }) as HTMLButtonElement;
-		expect(reset.disabled).toBe(false);
-		await fireEvent.click(reset);
+		await fireEvent.click(screen.getByRole('button', { name: 'Reset to default' }));
 		expect(store.layout).toEqual({ phone: 'drawer', bar: [...DEFAULT_BAR] });
 		await waitFor(() => expect(saved).toEqual([{ bar: [...DEFAULT_BAR] }]));
-		expect(reset.disabled).toBe(true);
+		// Already the default: no reset to offer.
+		expect(screen.queryByRole('button', { name: 'Reset to default' })).toBeNull();
 	});
 
 	it('the side menu is chosen: a note says the choices apply to the bottom bar', () => {
@@ -169,10 +165,10 @@ describe('Settings → Layout: the bottom bar', () => {
 			return { phone: 'bar', bar: [...DEFAULT_BAR] };
 		});
 		await fireEvent.click(screen.getByRole('radio', { name: 'Side menu' }));
-		await fireEvent.click(screen.getByRole('switch', { name: 'In the bar Stats' }));
+		await fireEvent.click(placeSwitch('Grammar'));
 		release();
 		await waitFor(() => expect(saved).toHaveLength(2));
-		expect(saved[1]).toEqual({ bar: [...DEFAULT_BAR, 'stats'] });
+		expect(saved[1]).toEqual({ bar: [...DEFAULT_BAR, 'grammar'] });
 	});
 
 	it('leaving Settings with an unsaved change re-reads the row, so the frame shows what is saved', async () => {

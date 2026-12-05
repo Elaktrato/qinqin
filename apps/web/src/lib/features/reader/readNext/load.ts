@@ -1,20 +1,20 @@
 // Loading "read next" for a workspace (#183): the known entries (the reader's own predicate at the workspace's reader
 // threshold, so the figures are the Words panel's), the server's counted candidates, and — for course texts — only
 // the units of the workspace's course whose reading lesson is open and not done (docs/contracts/readnext/README.md).
-import type { Session } from '$lib/context/session.svelte';
-import type { Workspace } from '$lib/api/types';
-import { scheduleIndex } from '$lib/features/flashcards/decks/deckStats';
-import { workspaceCourse } from '$lib/features/courses/courseData';
-import { courseState } from '$lib/features/courses/progress';
-import type { CourseState } from '$lib/studycore/courseProgress';
-import { contextForData } from '$lib/studycore/currentContext';
-import { loadStudyHistory } from '$lib/studycore/data';
-import type { StudyHistory } from '$lib/studycore/types';
-import { familiarity, knownIndex, type KnownIndex } from '$lib/studycore/known';
-import { activeWeights } from '$lib/studycore/readModel';
+import type { Session } from '#lib/context/session.svelte.ts';
+import type { Workspace } from '#lib/api/types.ts';
+import { scheduleIndex } from '#lib/features/flashcards/decks/deckStats.ts';
+import { workspaceCourse } from '#lib/features/courses/courseData.ts';
+import { courseState } from '#lib/features/courses/progress.ts';
+import type { CourseState } from '#lib/studycore/courseProgress.ts';
+import { contextForData } from '#lib/studycore/currentContext.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import type { StudyHistory } from '#lib/studycore/types.ts';
+import { familiarity, knownIndex, type KnownIndex } from '#lib/studycore/known.ts';
+import { activeWeights } from '#lib/studycore/readModel.ts';
 import { parseDisplay } from '../displaySettings';
-import { ApiError } from '$lib/api/client';
-import { importFromSource, listBooks } from '$lib/api/library';
+import { ApiError } from '#lib/api/client.ts';
+import { importFromSource, listBooks } from '#lib/api/library.ts';
 import { fetchReadNext, type ReadNextAnswer, type ReadNextCandidate } from './api';
 
 /** The lesson id of a unit's reading text (docs/contracts/courses/README.md, Lessons). */

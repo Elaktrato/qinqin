@@ -1,0 +1,338 @@
+<script lang="ts">
+	// Setup (#368; the Setup, Setup2, Setup3 and Setup4 boards): first open to first study in four steps. Each
+	// Continue writes its step (setup.ts stepWrites, setupRun.ts) and moves the address on, so a reload — the new app
+	// language reloads the app — lands on the next step. It writes what the starter flow writes: a workspace per
+	// language, the interface language, the levels declared known, the daily goal, the reminder, the feature switches.
+	//
+	// Props: `deps` replaces the real writers (tests).
+	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
+	import { onMount } from 'svelte';
+	import { listLanguages } from '#lib/api/languages.ts';
+	import { putInterfaceLanguage } from '#lib/api/interfaceLanguage.ts';
+	import type { Language } from '#lib/api/types.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import AuthScreen from '#lib/account/AuthScreen.svelte';
+	import Flag from '#lib/components/Flag.svelte';
+	import { useSession } from '#lib/context/context.ts';
+	import { coreFeatures, featureEnabled } from '#lib/features/index.ts';
+	import { getLanguage, t, type MessageKey } from '#lib/i18n/index.ts';
+	import { languageName } from '#lib/i18n/format.ts';
+	import { resolveInterfaceLanguage, switchInterfaceLanguage } from '#lib/i18n/interfaceLanguage.ts';
+	import { SUPPORTED_LANGUAGES } from '#lib/i18n/negotiate.ts';
+	import { reloadPage } from '#lib/i18n/reloadPage.ts';
+	import { languageLabel, languageOptions } from '#lib/languages/index.ts';
+	import { isShell } from '#lib/native/shell.ts';
+	import { nonEmptyLevels } from '#lib/placement/declare.ts';
+	import { devicePort } from '#lib/reminders/device/port.ts';
+	import { notifyRemindersChanged } from '#lib/reminders/runtime.ts';
+	import { DEFAULT_TIME, saveReminderSettings } from '#lib/reminders/settings.ts';
+	import { saveGoals, setKnownMarks } from '#lib/studycore/commands/keyed.ts';
+	import { getStudyData } from '#lib/studycore/data.ts';
+	import { Button, CheckTile, InlineChoice, ProgressLine, RadioList, SectionHeading, Skeleton, SwitchRow } from '#lib/ui/index.ts';
+	import {
+		LAST_STEP,
+		PACES,
+		endTarget,
+		featureChoices,
+		parseSetupUrl,
+		setupHref,
+		stepWrites,
+		type StartChoice
+	} from './setup';
+	import { firstSchemeLevels, loadSchemeLevels, runWrites, type SetupDeps } from './setupRun';
+
+	const session = useSession();
+	let { deps: given }: { deps?: Partial<SetupDeps> } = $props();
+
+	const shell = isShell();
+	const setup = $derived(parseSetupUrl(page.url.searchParams));
+	const step = $derived(setup.step);
+
+	const deps: SetupDeps = $derived({
+		createWorkspace: (language) => session.workspaces.create(language, ''),
+		async setAppLanguage(language) {
+			const res = await putInterfaceLanguage(language);
+			let storage: Storage | null = null;
+			try {
+				storage = localStorage;
+			} catch {
+				storage = null;
+			}
+			const browser = typeof navigator === 'undefined' ? [] : (navigator.languages ?? [navigator.language]);
+			return switchInterfaceLanguage(resolveInterfaceLanguage(res.language, browser), { storage, reload: reloadPage });
+		},
+		levelsOf: (language) => firstSchemeLevels(language, (scheme) => loadSchemeLevels(session.caches.levelItems, scheme)),
+		knownIds: async (ws) => new Set((await getStudyData(session.study, ws, { force: true })).known ?? []),
+		setKnown: (ws, ids, batch) => setKnownMarks(session.study, ws, ids, true, { batch }),
+		saveGoal: (ws, row) => saveGoals(session.study, ws, row),
+		async remind(time) {
+			// The phone's own notifications: nothing is sent to the server or a push service.
+			const permission = await devicePort.requestPermission().catch(() => 'unsupported' as const);
+			if (permission !== 'granted') return;
+			await saveReminderSettings({ enabled: true, times: [time], channels: { device: true } });
+			notifyRemindersChanged();
+		},
+		saveFeature: (id, enabled) => session.features.save(id, enabled),
+		today: () => session.zone.day().today(),
+		languageOf: (ws) => session.workspaces.list.find((w) => w.id === ws)?.language ?? null,
+		...given
+	});
+
+	let busy = $state(false);
+	let error = $state('');
+	let screenRef: AuthScreen | undefined = $state();
+
+	// Step 1: the languages (one workspace each) and the app language.
+	let installed = $state.raw<Language[] | null>(null);
+	let languagesFailed = $state(false);
+	let chosen = $state<string[]>([]);
+	const appLanguages = SUPPORTED_LANGUAGES.map((code) => ({ value: code, label: languageName(code, code) }));
+	let appLanguage = $state(getLanguage());
+	// Every language of the server: a new account already has a workspace for each (the server's defaults); the
+	// ones picked here are the ones Setup sets up, a missing one is made. Setup never deletes a workspace.
+	const languages = $derived(installed === null ? [] : languageOptions(installed, session.workspaces.list));
+
+	// Step 2: where each new workspace starts.
+	type Start = { choice: StartChoice; upTo: string; levels: { value: string; label: string }[] | null };
+	let starts = $state<Record<number, Start>>({});
+	const mine = $derived(setup.workspaces.map((id) => session.workspaces.list.find((w) => w.id === id)).filter((w) => w !== undefined));
+
+	// Step 3: the daily goal and the reminder.
+	let pace = $state(String(PACES.find((p) => p.default)?.minutes ?? 20));
+	let remind = $state(false);
+
+	// Step 4: the features, each as it is now (no row = on).
+	const offered = $derived(featureChoices(coreFeatures, mine.map((w) => w.language)));
+	let on = $state<Record<string, boolean>>({});
+
+	const TITLES: Record<number, [MessageKey, MessageKey]> = {
+		1: ['app.setup.languages.title', 'app.setup.languages.sub'],
+		2: ['app.setup.start.title', 'app.setup.start.sub'],
+		3: ['app.setup.goal.title', 'app.setup.goal.sub'],
+		4: ['app.setup.features.title', 'app.setup.features.sub']
+	};
+	const PACE_LABEL: Record<(typeof PACES)[number]['id'], MessageKey> = {
+		light: 'app.setup.goal.light',
+		steady: 'app.setup.goal.steady',
+		serious: 'app.setup.goal.serious'
+	};
+	const FEATURE_SUB: Record<string, MessageKey> = {
+		reader: 'app.setup.features.reader',
+		journal: 'app.setup.features.journal',
+		grammar: 'app.setup.features.grammar',
+		scripts: 'app.setup.features.scripts',
+		practice: 'app.setup.features.practice',
+		courses: 'app.setup.features.courses',
+		stats: 'app.setup.features.stats'
+	};
+
+	onMount(() => {
+		listLanguages().then(
+			(list) => (installed = list),
+			() => (languagesFailed = true)
+		);
+	});
+
+	// The levels of each new workspace's language (the first declarable scheme), once per workspace.
+	$effect(() => {
+		if (step !== 2) return;
+		for (const ws of mine) {
+			if (starts[ws.id] !== undefined) continue;
+			starts[ws.id] = { choice: 'new', upTo: '', levels: null };
+			deps.levelsOf(ws.language).then(
+				(found) => {
+					const levels = found === null ? [] : nonEmptyLevels(found.data.levels).map((l, i) => ({ value: String(i + 1), label: l.name }));
+					starts[ws.id] = { ...starts[ws.id], levels, upTo: levels.length > 0 ? String(Math.min(2, levels.length)) : '' };
+				},
+				() => (starts[ws.id] = { ...starts[ws.id], levels: [] })
+			);
+		}
+	});
+
+	$effect(() => {
+		if (step !== 4 || session.features.status !== 'ready') return;
+		for (const f of offered) if (on[f.id] === undefined) on[f.id] = featureEnabled(f.id, session.features.list);
+	});
+
+	function startOptions(start: Start): { value: string; label: string; sub: string }[] {
+		const out = [{ value: 'new', label: t('app.setup.start.new'), sub: t('app.setup.start.newSub') }];
+		if (start.levels !== null && start.levels.length > 0) {
+			out.push({ value: 'some', label: t('app.setup.start.some'), sub: t('app.setup.start.someSub') });
+			out.push({ value: 'check', label: t('app.setup.start.check'), sub: t('app.setup.start.checkSub') });
+		}
+		return out;
+	}
+
+	async function next(): Promise<void> {
+		if (busy) return;
+		busy = true;
+		error = '';
+		try {
+			if (step === 1) {
+				const writes = stepWrites({
+					step: 1,
+					languages: chosen,
+					existing: session.workspaces.list.map((w) => w.language),
+					appLanguage,
+					currentAppLanguage: getLanguage()
+				});
+				const made = await runWrites(writes.filter((w) => w.kind !== 'appLanguage'), deps);
+				const ids = chosen
+					.map((code) => [...session.workspaces.list, ...made.created].find((w) => w.language.toLowerCase() === code)?.id)
+					.filter((id): id is number => id !== undefined);
+				if (ids[0] !== undefined) session.workspaces.select(ids[0]);
+				await goto(setupHref({ step: 2, workspaces: ids, check: [] }), { replace: true });
+				const language = writes.find((w) => w.kind === 'appLanguage');
+				// The app reloads in the new language and opens step 2 again.
+				if (language?.kind === 'appLanguage') await deps.setAppLanguage(language.language);
+			} else if (step === 2) {
+				const list = mine.map((w) => ({ workspace: w.id, choice: starts[w.id]?.choice ?? 'new', upTo: Number(starts[w.id]?.upTo || 0) }));
+				await runWrites(stepWrites({ step: 2, starts: list }), deps);
+				await goto(setupHref({ step: 3, workspaces: setup.workspaces, check: list.filter((s) => s.choice === 'check').map((s) => s.workspace) }));
+			} else if (step === 3) {
+				await runWrites(stepWrites({ step: 3, workspaces: setup.workspaces, minutes: Number(pace), remind: shell && remind }), deps);
+				await goto(setupHref({ ...setup, step: 4 }));
+			} else {
+				const off = offered.filter((f) => on[f.id] === false && featureEnabled(f.id, session.features.list)).map((f) => f.id);
+				await runWrites(stepWrites({ step: 4, off }), deps);
+				const end = endTarget(setup);
+				if (end.workspace !== null) session.workspaces.select(end.workspace);
+				await goto(end.href);
+			}
+			await screenRef?.focusTitle();
+		} catch (err) {
+			error = errorText(err, t('app.setup.failed'));
+		} finally {
+			busy = false;
+		}
+	}
+
+	const back = $derived(step === 1 ? { href: '/', label: t('common.action.back') } : { href: setupHref({ ...setup, step: step - 1 }), label: t('common.action.back') });
+	const canGo = $derived(step === 1 ? chosen.length > 0 : true);
+</script>
+
+<AuthScreen bind:this={screenRef} title={t(TITLES[step][0])} sub={t(TITLES[step][1])} {back}>
+	{#snippet bar()}
+		<ProgressLine label={t('app.setup.progress')} value={step} max={LAST_STEP} steps dots text={t('app.setup.stepOf', { n: step, total: LAST_STEP })} />
+	{/snippet}
+
+	{#if step === 1}
+		{#if languagesFailed}
+			<p class="error" role="alert">{t('app.workspaces.create.languagesFailed')}</p>
+		{:else if installed === null}
+			<Skeleton shape="grid" count={2} label={t('common.loading')} />
+		{:else if languages.length === 0}
+			<p class="hint">{t('app.workspaces.create.nothingInstalled')}</p>
+		{:else}
+			<div class="tiles" role="group" aria-label={t('app.setup.languages.title')}>
+				{#each languages as l (l.code)}
+					<CheckTile
+						label={l.hasDictionary ? l.label : t('app.workspaces.create.noDictionary', { language: l.label })}
+						checked={chosen.includes(l.code)}
+						onchange={(c) => (chosen = c ? [...chosen, l.code] : chosen.filter((x) => x !== l.code))}
+					>
+						{#snippet lead()}<Flag code={l.code} size={34} decorative />{/snippet}
+					</CheckTile>
+				{/each}
+			</div>
+		{/if}
+		<section aria-labelledby="setup-app-language">
+			<SectionHeading id="setup-app-language" text={t('app.setup.languages.appLanguage')} />
+			<InlineChoice label={t('app.setup.languages.appLanguage')} hideLabel bind:value={appLanguage} options={appLanguages} />
+			<p class="hint">{t('app.setup.languages.note')}</p>
+		</section>
+	{:else if step === 2}
+		{#each mine as ws (ws.id)}
+			{@const start = starts[ws.id]}
+			<section class="start" aria-labelledby="setup-start-{ws.id}">
+				<h2 id="setup-start-{ws.id}" class="language"><Flag code={ws.language} size={20} decorative />{languageLabel(ws.language)}</h2>
+				{#if start === undefined || start.levels === null}
+					<Skeleton shape="rows" count={2} label={t('common.loading')} />
+				{:else}
+					<RadioList
+						label={t('app.setup.start.where', { language: languageLabel(ws.language) })}
+						value={start.choice}
+						options={startOptions(start)}
+						onchange={(v) => (starts[ws.id] = { ...start, choice: v as StartChoice })}
+					/>
+					{#if start.choice === 'some' && start.levels.length > 0}
+						<InlineChoice
+							label={t('app.setup.start.upTo')}
+							value={start.upTo}
+							options={start.levels}
+							onchange={(v) => (starts[ws.id] = { ...start, upTo: v })}
+						/>
+						<p class="hint">
+							{t('app.setup.start.knownNote', { level: start.levels.find((l) => l.value === start.upTo)?.label ?? '' })}
+						</p>
+					{/if}
+				{/if}
+			</section>
+		{/each}
+	{:else if step === 3}
+		<RadioList
+			label={t('app.setup.goal.title')}
+			bind:value={pace}
+			options={PACES.map((p) => ({ value: String(p.minutes), label: t(PACE_LABEL[p.id], { minutes: p.minutes }) }))}
+		/>
+		{#if shell}
+			<section aria-labelledby="setup-reminder">
+				<SectionHeading id="setup-reminder" text={t('app.setup.goal.reminder')} />
+				<SwitchRow label={t('app.setup.goal.remindAt', { time: DEFAULT_TIME })} sub={t('app.setup.goal.remindSub')} bind:checked={remind} />
+			</section>
+		{/if}
+	{:else}
+		<div class="switches">
+			{#each offered as f (f.id)}
+				<SwitchRow
+					label={f.title}
+					sub={FEATURE_SUB[f.id] ? t(FEATURE_SUB[f.id]) : undefined}
+					checked={on[f.id] ?? true}
+					onchange={(c) => (on[f.id] = c)}
+				/>
+			{/each}
+		</div>
+		<p class="hint">{t('app.setup.features.note')}</p>
+	{/if}
+
+	{#if error}<p class="error" role="alert">{error}</p>{/if}
+
+	{#snippet footer()}
+		<Button variant="primary" wide busy={busy} disabled={!canGo} onclick={next}>
+			{step === LAST_STEP ? t('app.setup.finish') : t('common.action.continue')}
+		</Button>
+	{/snippet}
+</AuthScreen>
+
+<style>
+	.tiles {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-3);
+	}
+	.hint {
+		margin: var(--space-2) 0 0;
+		font-size: var(--font-size-xs);
+		line-height: var(--line-body);
+		color: var(--readable-muted);
+	}
+	.start {
+		display: grid;
+		gap: var(--space-2);
+	}
+	.language {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		margin: 0;
+		font-size: var(--font-size-m);
+		font-weight: var(--weight-heavy);
+	}
+	.error {
+		margin: 0;
+		padding-inline-start: var(--space-2);
+		border-inline-start: 3px solid var(--bad);
+		color: var(--readable-bad);
+	}
+</style>

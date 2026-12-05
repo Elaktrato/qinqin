@@ -3,13 +3,13 @@
 // review run, recorded as a `grammar` event of mode `review` through the session's outbox. The rules live in the
 // study core (lib/studycore/grammarReview.ts).
 
-import type { StudyEventBody, Workspace } from '$lib/api/types';
-import type { Session } from '$lib/context/session.svelte';
-import { grammarPayload } from '$lib/events/eventPayloads';
-import { newUlid } from '$lib/events/ulid';
-import { shuffleTokens } from '$lib/exercises/wordSalad';
-import { contextForData } from '$lib/studycore/currentContext';
-import { loadStudyHistory } from '$lib/studycore/data';
+import type { StudyEventBody, Workspace } from '#lib/api/types.ts';
+import type { Session } from '#lib/context/session.svelte.ts';
+import { grammarPayload } from '#lib/events/eventPayloads.ts';
+import { newUlid } from '#lib/events/ulid.ts';
+import { shuffleTokens } from '#lib/exercises/wordSalad.ts';
+import { contextForData } from '#lib/studycore/currentContext.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
 import {
 	REVIEW_MODE,
 	grammarPointStates,
@@ -18,8 +18,8 @@ import {
 	reviewPick,
 	type GrammarPointState,
 	type GrammarRound
-} from '$lib/studycore/grammarReview';
-import { GRAMMAR_EVENT, grammarPoint, grammarProgress, parseGrammarRun, type GrammarProgress, type GrammarRun } from '$lib/studycore/grammarRuns';
+} from '#lib/studycore/grammarReview.ts';
+import { GRAMMAR_EVENT, grammarPoint, grammarProgress, parseGrammarRun, type GrammarProgress, type GrammarRun } from '#lib/studycore/grammarRuns.ts';
 import { listGrammar } from '../api';
 import { hasCloze, type Exercise } from '../exercises';
 import type { Lesson, PackInfo } from '../types';

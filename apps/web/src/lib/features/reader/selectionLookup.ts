@@ -1,8 +1,8 @@
 // Resolves a text selection to dictionary results. DOM-free: the caller
 // maps the selection to code-point offsets in the displayed paragraph and
 // injects the lookup function (lookupAt, usually through a cache).
-import { t } from '$lib/i18n';
-import type { LookupResult } from '$lib/api/types';
+import { t } from '#lib/i18n/index.ts';
+import type { LookupResult } from '#lib/api/types.ts';
 import { selectionTarget, type LookupKind } from './lookup';
 import type { LookupFn } from './lookupCache';
 import { sliceCodePoints } from './paragraphText';

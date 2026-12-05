@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { browseView, orderPacks, shortLevelName, topicsOf } from './browse';
+import { browseView, orderPacks, pointGlyph, shortLevelName, topicsOf } from './browse';
 import type { PackInfo, Progress } from './types';
 
 const pack: PackInfo = {
@@ -215,5 +215,48 @@ describe('shortLevelName', () => {
 	it('drops the subtitle', () => {
 		expect(shortLevelName('Level N5 · First sentences')).toBe('Level N5');
 		expect(shortLevelName('Part 1')).toBe('Part 1');
+	});
+});
+
+describe('pointGlyph (#360)', () => {
+	it('takes the form before the colon when it is written in the language', () => {
+		expect(pointGlyph('是: A is B')).toEqual({ glyph: '是', label: 'A is B' });
+		expect(pointGlyph('です and だ: A is B')).toEqual({ glyph: null, label: 'です and だ: A is B' });
+		expect(pointGlyph('在…呢: doing right now')).toEqual({ glyph: '在…呢', label: 'doing right now' });
+	});
+	it('a title written wholly in the language is the glyph; the summary is the label', () => {
+		expect(pointGlyph('〜は', 'Topic marker')).toEqual({ glyph: '〜は', label: 'Topic marker' });
+		expect(pointGlyph('〜が（subject）', 'Subject marker')).toEqual({ glyph: '〜が（subject）', label: 'Subject marker' });
+	});
+	it('a title in the interface language has no glyph', () => {
+		expect(pointGlyph('Modal verbs: 会 能 想 要 可以')).toEqual({ glyph: null, label: 'Modal verbs: 会 能 想 要 可以' });
+		expect(pointGlyph('Prefixes 小- and 第-')).toEqual({ glyph: null, label: 'Prefixes 小- and 第-' });
+		expect(pointGlyph('')).toEqual({ glyph: null, label: '' });
+	});
+	it('a long form before the colon is not a glyph', () => {
+		expect(pointGlyph('虽然……但是……还是……: although')).toEqual({ glyph: null, label: '虽然……但是……还是……: although' });
+	});
+});
+
+describe('browseView stages and counts (#360)', () => {
+	const learned = { point: 'p:a', due: '2026-01-10T00:00:00Z', stability: 30, difficulty: 5, state: 2, learnedAt: '', reviews: 2, lastReviewed: null, firstReviewAt: null };
+	it('gives each row its stage from the shared module and each level its learned count', () => {
+		const progress = new Map([
+			['p:a', done],
+			['p:b', done]
+		]);
+		const v = browseView([pack], [], progress, new Map([['p:a', learned]]), Date.parse('2026-01-01T00:00:00Z'));
+		expect(rowsOf(v).map((r) => r.stage)).toEqual(['mature', 'new']);
+		expect(v.levels.map((l) => [l.learned, l.total])).toEqual([
+			[1, 1],
+			[0, 1]
+		]);
+		expect(rowsOf(browseView([pack], [], new Map())).map((r) => r.stage)).toEqual(['none', 'none']);
+	});
+	it('searches the titles and summaries', () => {
+		const p = { ...pack, lessons: [{ ...pack.lessons![0], title: '了: done', summary: 'Completed action' }, pack.lessons![1]] };
+		expect(rowsOf(browseView([p], [], new Map(), new Map(), 0, '', '了')).map((r) => r.id)).toEqual(['a']);
+		expect(rowsOf(browseView([p], [], new Map(), new Map(), 0, '', 'COMPLETED')).map((r) => r.id)).toEqual(['a']);
+		expect(browseView([p], [], new Map(), new Map(), 0, '', 'zzz').levels).toEqual([]);
 	});
 });

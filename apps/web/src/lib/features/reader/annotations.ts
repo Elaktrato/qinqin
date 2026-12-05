@@ -2,7 +2,7 @@
 // characters per request, visible paragraph first, at most two requests in
 // flight, a small LRU so reopening a chapter costs nothing. Memory only:
 // the readings depend on mastery, which changes with every review.
-import type { SegmentMatch } from '$lib/api/types';
+import type { SegmentMatch } from '#lib/api/types.ts';
 
 /** One slice of a paragraph inside a chunk's text. All offsets are code points. */
 export interface ChunkPart {

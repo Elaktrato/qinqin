@@ -1,5 +1,136 @@
 # Review record: German interface catalogue (de, #144)
 
+## Server admin, part 2: the sections, Packs, Languages, AI, Moderation (2026-12-05, #367)
+
+Sixty-one new or changed keys of the restyled admin sections (the confirm sheets' titles and texts
+`admin.*.confirmTitle`, `admin.*.saveTitle`, `admin.storage.*`, `admin.review.*`, `admin.signin.*`, `admin.signups.*`,
+`admin.security.*`, `packs.tab.*`, `settings.ai.custom.*`, `settings.languages.*`) and the new activity-log actions
+(`admin.audit.action.*`), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with
+the glossary. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `admin.backup.confirmTitle` „Serversicherung“ (the glossary's one word); `admin.signin.reauthText` „Zugang zu
+  Konten“ (R2's sentence); `admin.update.checking.title` „Update-Prüfung“ (a heading needs a noun, not the button
+  infinitive).
+- R1 only, taken: `admin.security.providersSub` „Beliebige …“; `settings.ai.custom.removeText` names the people's own
+  KI-Schlüssel; `settings.languages.intro` „eine Sprache, die noch genutzt wird“.
+- The rest OK from both.
+## Study, second part: practice, notebook, course results, scripts, decks (2026-12-05, #360)
+The 79 new keys of #360's second PR: the practice list and a round's end (`practice.*`, `practice.translation.*`), the
+notebook's tabs and buttons (`study.notebook.*`), the course's test line and results (`courses.player.*`,
+`courses.summary.met`, `courses.placement.*`, `courses.graduation.*`, `courses.reading.kicker`), the script trainer
+(`scripts.*`), grammar practice (`grammar.practice.*`), deck settings and publishing (`flashcards.settings.*`,
+`flashcards.publish.*`, `settings.deckLimits.*`), ready-made decks (`flashcards.ready.*`, `flashcards.system.*`), a
+card's details and filters (`flashcards.browse.*`) and shared decks (`flashcards.shared.*`). Two native-German teacher
+agents (R1, R2, `claude -p --effort high`, no tools) read them with the glossary. **Agent reviews only; no person has
+reviewed these strings.** Applied (both agreed unless named):
+- Glossary terms: lapses „vergessen“ (`browse.filter.lapsesAtLeastRow` „Mindestens so oft vergessen“), „Intervall“
+  (`browse.panel.interval`), meet a word „kennenlernen“ (`summary.met` „Kennengelernte Wörter“), Practise weakest
+  „Schwächen üben · {count}“, the area name „Üben“ (`grammar.practice.title`), „Wiederholen“ kept for flashcard reviews
+  (`translation.again` „Sätze für einen neuen Versuch“), „die Administration … freigeben“ (`publish.everyoneSub`).
+- Buttons in the infinitive and instructions in the du-imperative: `browse.filter.show` „… anzeigen“,
+  `placement.startAt` „Bei {section} beginnen“, `scripts.build.hint` „Setz … zusammen“.
+- Meaning: `scripts.letter.apart` „So unterscheidest du es“ (not „gut zu unterscheiden“), `grammar.practice.doneTitle`
+  „Übung abgeschlossen“, `practice.weakest.line` with „das, was …“.
+- One reviewer, applied: `ready.intro` „unverändert lernen“ (R1); `deckLimits.own` „Eigenes Limit“ (R2).
+- Not as proposed: R2's `system.addCount` „# Deck …“ (the count is words, not decks). The rest OK from both.
+
+## Community and You, the inbox (2026-12-05, #364, #365)
+
+The 117 new keys of the profile pages and the privacy table (`profile.*`), the Community place's tabs
+(`nav.community.*`), the friends tab (`friends.requests.{wants,notNow,waiting}`, `friends.sharing.{note,change}`,
+`friends.goal.title`), `groups.start`, the inbox (`inbox.*`), the People switches (`settings.reminders.people.*`) and
+the inbox push (`settings.reminders.notify.inbox.*`). Two native-German teacher agents (R1, R2, `claude -p --effort
+high`, no tools) read them with the glossary. **Agent reviews only; no person has reviewed these strings.** Applied
+(both agreed unless named):
+
+- Glossary terms: no masculine singular „Freund“ (`profile.action.add` „Freundschaftsanfrage senden“,
+  `profile.preview.friend` „Eine befreundete Person“); „als hilfreich markieren“, never „hochstimmen“
+  (`inbox.item.upvote`); day streak „Tage in Folge“ (`profile.stat.streak`); notification „Mitteilung“
+  (`notify.inbox.body`, `people.hint`); the fallback error „Das ist fehlgeschlagen. Versuch es noch einmal.“
+  (`profile.error.action`); „Speichern fehlgeschlagen. …“ (`privacy.error`); „Person“ not „Leute“
+  (`audience.everyoneSub`); the address is „E-Mail-Adresse“ (`privacy.exact`, `groupRequestsOff`).
+- `inbox.item.cheer` past tense; `studyTogether` „… lernen wollt“; `requests.waiting` „Antwort steht noch aus“;
+  `sharing.note` one sentence with a dash; `profile.more` „Weitere Aktionen für {name}“; `notFound.text`,
+  `edit.nameHint`, `edit.usernameFixed`, `privacy.intro` (gender-neutral), `privacy.exactSub`, `part.about` (the field
+  name in quotes), `privacy.sheet` „Sichtbarkeit: {part}“, `people.journal` „Korrekturen im Tagebuch“.
+- One reviewer, applied: `challengeHalfway` „Halbzeit bei …“ (R2); `edit.colourAuto` „Nach meinem Namen“ (R1);
+  `people.legend` „Von anderen“ (R2; R1 „Andere Lernende“).
+- Not as proposed: `profile.preview.title` both proposed „So sieht es {who}“; with the capitalised labels this reads
+  „So sieht es Eine befreundete Person“, so it is „Vorschau: {who}“ (builder). The rest OK from both.
+
+## Course lessons, decks and cards, grammar, scripts (2026-12-05, #360)
+
+The 82 new or changed keys of the course stream and a lesson's start (`courses.stream.*`, `courses.start.*`,
+`courses.roadmap.noneTitle`), the answer rows (`common.answer.*`), `common.action.done`, the grammar list and point
+(`grammar.browse.*`, `grammar.lesson.*`), the scripts chart's actions (`scripts.practice.*`), the deck list
+(`flashcards.list.*`), one deck's page (`flashcards.deck.*`), one word's cards (`flashcards.word.*`) and the tab titles
+(`flashcards.title.*`). Two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) read them, with
+each place described and the glossary. **Agent reviews only; no person has reviewed these strings.** Applied (both
+reviewers agreed unless a name is given):
+
+- Glossary terms: suspended is „ausgesetzt“ (`deck.due.suspended`, `deck.tab.suspended`); level is „Stufe“ and level
+  decks are „Stufendecks“ (`list.emptyText`, `list.readySub`).
+- `word.deleteText`: a sentence-initial „Ihr“ reads as Sie, so the text is now „Der Fortschritt dieser Karten …“.
+- `grammar.lesson.nextReview`: „nächste Wiederholung: {when}“ (the bare adjective had no noun).
+- `courses.stream.toTake`: „Noch offen“ (both rejected „abgelegt“ for a lesson; R1 „Noch offen“, R2 „Noch nicht
+  begonnen“).
+- `deck.deleteDeckText` names the deck „Allgemein“ in quotes; `list.ankiSub` „mit deinen bisherigen Wiederholungen“;
+  `title.word` „Karten zum Wort“; `start.part.say` „Die Wörter aussprechen“; `browse.noMatch` „Kein passender
+  Grammatikpunkt.“; `browse.searchPlaceholder` „… oder „bevor““; `practice.more` „Weitere Übungsarten“.
+- One reviewer, applied: `list.ready`, `list.readyAction`, `title.ready` „Vorgefertigte Decks“ (R2: „Fertige“ can
+  mean finished).
+- Not applied: `list.shared` „Geteiltes Deck finden“ (R1, improve). The rest OK from both.
+## Read and Journal (2026-12-05, #362)
+The 37 new or changed keys of the Read place (`reader.places.*`, `reader.library.{continue,bookSub,moreNamed,deleteText,emptyHintAdd}`),
+the Import page (`reader.import.{own,libraries}`), the word popup (`reader.study.{actions,deckShort,sentenceShort,inStudyNamed}`,
+`reader.entry.{entryShort,openNamed,mastery,tags,inDecks}`), the reader's top row (`reader.rail.marks`,
+`reader.book.progress*`) and the journal list and entry (`journal.list.{idea,write,talk,photo,entries,chars,count}`,
+`journal.status.*`, `journal.editor.{back,deleteWhy}`), read by two native-German teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with each place described (four tiles in a 360 px grid) and the glossary.
+**Agent reviews only; no person has reviewed these strings.** Applied, agreed by both unless named:
+- Glossary: `reader.entry.tags` „Kennzeichen“ (the glossary's term for an entry's labels, not „Merkmale“).
+- `reader.entry.mastery` „{term}: Lernstand {percent} Prozent, {stage}. Eintrag öffnen“ (R2): „zu 100 Prozent
+  beherrscht, Beherrscht“ repeated the stage name.
+- `reader.library.moreNamed` „Weitere Aktionen für {title}“ (R1; R2 „Optionen für“): „Mehr zu“ reads as more
+  information.
+- `reader.library.deleteText` with „samt“ (R2's wording, with the glossary's spaced dash).
+- `reader.places.graded` „Stufen­lektüre“ with a soft hyphen (both: 13 letters do not fit a tile on one line);
+  `reader.places.addText` „Neuer Text“ (R1: shorter, a noun like the other tiles); `reader.places.label`
+  „Lesebereiche“ (R1; R2 „Bereiche zum Lesen“): „Orte“ sounds like physical places.
+- `reader.import.own` „Eigener Text“; `journal.list.photo` „Aus einem Seitenfoto“ (R2; R1 „Von einer fotografierten
+  Seite“); `journal.list.talk` „Darüber sprechen“ (R2: „üben“ clashed with the Üben area).
+- Source changes both asked for, made in English too: `reader.book.progressLabel` „Reading progress“ /
+  „Lesefortschritt“ (a screen reader said „Kapitel, Kapitel 3 von 12“); `reader.library.moreNamed` „More actions
+  for {title}“; `reader.library.deleteText` „is removed from … along with …“; the Library tile is „Libraries“ /
+  „Bibliotheken“ (it is the free libraries, not the workspace's own library).
+- Not applied, left for the owner: „Talk it through“ has no referent for „it“ in English (both); `journal.list.idea`
+  is singular over an ideas button (R2); `{n}` and `{chapter}` name the same value in two keys (R2).
+- The rest OK from both.
+
+## Home and the Study hub (2026-12-05, #358)
+
+The 62 new keys of Home's head (`app.home.streak.*`, `app.home.day.*`, `app.home.strip.label`, `app.home.level.*`,
+`app.home.studying.*`, `app.home.area.*`, `app.home.studyAllName`, `app.home.minutesToday`, `app.home.load*`), the
+start offer (`app.home.start.*`), the Study all sheet (`study.start.*`), "What to study" (`study.choose.*`) and the
+Study place's counts (`study.place.{due,toPractise,cards,grammar,nothingDue}`), read by two native-German teacher
+agents (R1, R2, `claude -p --effort high`, no tools) with each place described and the glossary. **Agent reviews
+only; no person has reviewed these strings.** Applied, agreed by both unless named:
+
+- Glossary terms: `area.drills` „Übungen“, `area.flashcards` „Lernkarten“; the XP level is „das Level“ (`level.*`:
+  „Level {level}“, „Dein Level“, „Fortschritt zum nächsten Level“, „Noch {xp} XP bis Level {level}“); the course
+  placement is „Einstieg finden“ (`start.check` „Erst meinen Einstieg finden“, `checkSub` „Ein paar kurze Tests
+  zeigen, wo du im Kurs einsteigst.“); unit = Einheit (`courseSub` „Einheit für Einheit, von den ersten Lauten an.“).
+- „Einheit“ is the course unit, so studied items are „Lerninhalte“ (`day.studied`, `studying.totals` „Alle
+  Lerninhalte nach Phase“, with the glossary's „Phase“ for the stages).
+- „Alles Fällige“ would name both the sheet and its „All due“ length: the sheet title and Home's spoken button are
+  „Alles lernen“ (`study.start.title`, `studyAllName`).
+- „What to study“: `study.choose.title` „Was möchtest du lernen?“, `from` „Quelle“ with the nominative „Eine Stufe“
+  (R1 must, R2 improve), `levelNote` „Du lernst die Wörter der Stufe, auch wenn sie in keinem deiner Decks sind.“
+- `study.place.grammar`: „3 Grammatik“ is wrong; a plural „# Grammatikpunkt(e)“ (the English became a plural message
+  too).
+- One reviewer, applied: `study.start.planned` „Plan für heute · {count}“, `study.start.length` „Umfang“ (R2).
+- Not applied (one reviewer, improve): `start.course` „Mit dem Kurs lernen“ (R1), `strip.label` shortened (R2),
+  `loading` „Dein Lernverlauf wird geladen“ (R2). The rest OK from both.
+
 ## Community, moderation and admin strings (2026-12-03, #376)
 
 ### Who reviewed
@@ -975,3 +1106,317 @@ One new key, `admin.bulk.preview.passwordless`, read by two native-teacher agent
 no tools). Both proposed a rewrite; applied as they agreed (German: both the same text, the passive „wird abgemeldet“
 and „Anmeldung über einen Anmeldedienst“, since an account does not sign itself in; Japanese: 「該当するアカウント」 for
 any count, and R2's 「ログイン用サービスを利用しています」 against the doubled ログイン).
+
+## Study stages (2026-12-04, #354)
+
+Seven new keys (`study.stage.none|new|learning|young|mature|mastered`, `stats.wordStateSummary.mastered`) and two
+summary fragments for context, read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools)
+with the stage key described. Both: everything OK, Gefestigt and Beherrscht clearly apart. Applied: `study.stage.learning`
+„In Lernphase“ (R1; R2 if there is room): a bare „Lernen“ reads as an action among the adjectives of the key. The
+summary fragment was already „{count} in Lernphase“.
+
+## Pitch accent (2026-12-04, #182)
+
+Four new keys (`packs.type.pitch`, `packs.uninstall.pitch`, `sources.error.pitch`, `sources.pitch.title`), read by two
+native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with the analogous character-origin strings.
+Both found „Tonhöhenakzent“ the right term and the uninstall text fine. Applied: R2's `sources.error.pitch` „Die
+Nachweise zum Tonhöhenakzent ließen sich nicht laden.“ (the genitive plural read as credits for single accents; „zum“
+matches the heading). R1 had found the old wording OK.
+
+## Component library: states, confirm sheet, stage names (2026-12-04, #355)
+
+Seventeen new keys (`common.state.*`, `common.confirm.*`, `common.stage.*`, `common.mastery.label`,
+`common.tags.more`), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with each
+place described. Twelve OK by both. Applied:
+
+- Agreed by both: menu paths with „unter“ (`confirm.noWay`, `state.off.text`); `state.off.text` with „das“, which
+  fits after any feature title (an „es“ only after a neuter one); `mastery.label` „Zu {percent} Prozent beherrscht,
+  {stage}“ (a noun stack read aloud otherwise); `state.noWorkspace.text` names the studied language, not a working
+  one — R2's „Dafür brauchst du eine Sprache, die du lernst.“; `state.notFound.title` without „gibt es nicht mehr“
+  (it contradicts „verschoben“) — R2's „Das ist nicht mehr da“.
+- `confirm.noWay`: R2's sentence (one verb, „anlegen“ for both).
+- `tags.more`: both warned that „1 weiterer Tag“ is read as „one more day“; the app says „Tags“ everywhere, so the
+  neuter „# weiteres Tag / # weitere Tags“ (das Tag) keeps the term and loses the day.
+
+## Water switches (2026-12-04, #357)
+
+Five new keys (`settings.appearance.water.title`, `.koi.label`, `.koi.sub`, `.waterMotion.label`, `.waterMotion.sub`),
+read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with the place described. All
+five OK by both: „Kois“ is the Duden plural (both), „Wellen“ is the everyday word for the ripples, and „still“ fits the
+water. Kept as written; R1's „verlangt“ for „wünscht“ was offered only as a more neutral option.
+
+## Email-change confirmation (2026-12-05, #378)
+
+The 19 new keys `account.emailChange.*` (the pending-change box on the account screen and the public `/email-change`
+link page) and the two mails to the old address (`mail.emailChangeConfirm.*`, `mail.emailRemoveConfirm.*`), read by
+two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with each place described, the related
+`settings.account.email.*` and `mail.emailChanged` strings and the glossary. Applied (builder's decisions):
+
+- Agreed by both: the notice titles without „wartet“ (a change does not wait in German), with the glossary's
+  „… ausstehend“ as in „Freigabe ausstehend“; R2's parallel forms, which also make clear that {address} is the new
+  one: `changeTitle` „Neue Adresse {address} – Bestätigung ausstehend“, `removeTitle` „Entfernen der Adresse –
+  Bestätigung ausstehend“.
+- Not applied (one reviewer each, improve): „Jemand anderes kennt es“ in `cancelledByLink` and the mails, and „in
+  deinem Konto bei {site} angemeldet“ in both mails (R1); `confirmed` „wird erst wirksam, wenn …“ (R2); `intro`
+  „– die Adresse, an die wir diesen Link geschickt haben“ for „– diese hier –“, since the page shows no address (R2;
+  R1 proposed only „in einem qinqin-Konto“ there). Left for the owner's review.
+- Both noted a source point: `done` („… wurde geändert“) and the link page's `cancel` („Änderung abbrechen“) are also
+  shown for a removal, while the removal mail says „brich das Entfernen ab“. The English has the same mismatch; a
+  removal variant would be „Die E-Mail-Adresse wurde entfernt.“ / „Entfernen abbrechen“.
+- The rest OK from both, the mails included.
+
+## The frame and navigation, the workspace order (2026-12-04, #356, #398)
+
+Twenty-two new or changed keys (the five places `nav.study`, `nav.read`, `nav.dictionary`, `nav.progress`,
+`nav.community`; the bell `nav.bell`, `nav.bell.new`; the workspace sheet `nav.workspaces.add`,
+`nav.workspaces.current`; the offline note `pwa.offline.*`; the Study place `study.place.*`; the workspace order
+`settings.workspaces.move*`, `settings.workspaces.moved`; `settings.navLayout.ruleFits`), read by two native-German
+teacher agents (R1, R2, `claude -p --effort high`, no tools) with the frame described (five labels side by side on a
+360 px phone). Fifteen OK by both. **Agent reviews only; no person has reviewed these strings.** Applied, all agreed
+by both:
+
+- `nav.bell.new`: „Benachrichtigungen, # neue“ (a bare „neu“ after the number sounds clipped read aloud).
+- `settings.workspaces.moveUp`/`moveDown`: „verschieben“, the usual verb for reordering.
+- `settings.navLayout.ruleFits`: „Alle deine Bereiche passen in die Leiste, daher werden sie alle angezeigt.“ (R2).
+- `study.place.all`: „Alles Fällige lernen“ — „Alles lernen“ reads as „learn everything“; the button studies the due
+  cards.
+- `study.place.tools`: „Lernmöglichkeiten“ — „Bereich“ already names the places.
+- `pwa.offline.unreachableSince`: both against the inverted word order; R2's „Gespeicherte Daten werden angezeigt
+  (Stand: {time} Uhr).“, which cannot be read as „from 14:02 on“.
+
+## The study session, the card menu, the session end, More ways to study (2026-12-05, #359)
+
+Forty-eight new keys (the card menu `study.menu.*`; the session end `study.done.*`; More ways to study
+`study.custom.*`; the answer choices' names `common.choice.right`/`wrong`; the grade split's name
+`common.grade.count`), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with
+the screens described (a bottom sheet of rows with sub lines on a 360 px phone; the end-of-session screen). Thirty-five
+kept. **Agent reviews only; no person has reviewed these strings.** Applied:
+
+- Both: `study.custom.title` „Weitere Lernmodi“, `study.custom.way` „Lernmodus“ („Lernweg“ sounds like a curriculum);
+  `study.done.title` „Fürs Erste fertig“ („Fertig für jetzt“ is a calque); `study.done.hardOnes` „Schwierige Karten
+  üben“; `study.menu.suspendSub` „Aussetzen; du findest sie im Stapel wieder“ (the glossary's „Stapel“).
+- `study.done.trouble`: both against „Schwierig heute“; R2's „Schwierige Karten“ (R1: „Hier hakte es“), which matches
+  the hard-ones link.
+- `study.done.level`: „Level {level}, {percent} % bis Level {next}“ (R1; {next} is a bare number).
+- `study.menu.entrySub` „Wörterbuchseite zu {word}“ (both; no article, like the other sub lines); `study.menu.edit`
+  „Karte bearbeiten“ (R2); `study.menu.reportSub` „Fehler bei Audio, Bedeutung oder Lesung“ (R2: the source means the
+  recording); `study.done.reshown` „nicht gewertet“ (R2).
+- `study.done.gradeAgain`/`gradeHard`: „# Mal „Nochmal““ / „# Mal „Schwer““ — the bare „# Mal Nochmal“ reads as the adverb
+  (R1, as polish; R2 proposed „# ×“); R1's quotes taken.
+## The Dictionary, entries, characters and their stats (2026-12-05, #361, #399)
+Fifty-four new keys (the Dictionary's tabs, tone choice, character strip, sections, built-with and "more ways" links
+`search.*`; the entry's tags, "Kenne ich", parts tree and words `entry.known.*`, `entry.parts.*`, `entry.tags.label`,
+`entry.wordsWith.*`; the character stats page `entry.stats.*`; sharing to all one's groups `notes.shared.allGroups`,
+`notes.shared.sharedGroups`, `notes.shared.form.whoAllGroups`), read by two native-German teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with the screens described. **Agent reviews only; no person has reviewed these
+strings.** Applied:
+- Both: `entry.known.failed` „„Kenne ich“ konnte nicht gespeichert werden. Versuch es noch einmal.“ (passive, names
+  the button); `entry.stats.memoryLabel` „nach # Wiederholungen“ (R1; R2 „in“) — „über #“ reads as „more than #“;
+  `search.builtWithAll` „Alle {count} in der Bestandteilsuche“ (shorter on a phone); `search.moreWays` „Weitere
+  Suchmöglichkeiten“; `entry.stats.firstSeen` „Erste Wiederholung“ (R1; R2 „Erstmals gelernt“), which pairs with
+  „Nächste Wiederholung“.
+- R1 only, taken: `entry.stats.emptyTitle` „Du hast {char} noch nicht geübt“ („gelernt“ sounds like mastered).
+- R2 only, taken: `search.tabs.label` „Ergebnisse anzeigen“ (a bare „Anzeigen“ can be heard as the noun „ads“).
+- Not applied: R1's „Lernstand“ for „Gedächtnis“ (optional). Both checked „Deck“ and „sie“ (Eselsbrücke) against the
+  other strings: consistent.
+- The rest OK from both.
+## Pitch-accent lines (2026-12-05, #281)
+Twelve new keys (the Visual aids switch `settings.aids.pitchAccent`, `settings.aids.pitchAccentNote`; the line's
+screen-reader name, kinds, drop and credit `study.aids.pitch.*`), read by two native-German teacher agents (R1, R2,
+`claude -p --effort high --tools ""`) with the screens described. **Agent reviews only; no person has reviewed these
+strings.** Applied:
+- Both: `settings.aids.pitchAccentNote` „… wo die Tonhöhe fällt …, auf der Antwortseite einer Karte …, sofern …“
+  (Tonhöhe as in the names; „des Lesers“ reads as the person, so „im Nachschlage-Popup beim Lesen“, the app's
+  „Lesen“ and „Nachschlage-“); `study.aids.pitch.noDrop` „fällt nicht“ („Abfall“ is also rubbish read aloud, and
+  it parallels „fällt nach More {n}“).
+- Not applied: R1's ordinal „fällt nach der {n}. More“ for `study.aids.pitch.dropAfter`: R2 keeps „nach More {n}“,
+  which does not rely on a screen reader reading „2.“ as an ordinal.
+- The rest OK from both (the kinds as capitalised nouns, the name, the credit, the title).
+
+## Speaking cards, Say it and Keep my recordings (2026-12-05, #134, #136)
+
+Fifty-five new keys (the speaking card `flashcards.speaking.*`, `study.cardType.speaking`, `study.session.kind.speaking`,
+`study.setup.info.speaking`, `study.session.keys.speaking`; the recorder `study.speaking.*`; Slower and Say it on the
+listening card `flashcards.listening.slower`, `flashcards.listening.sayIt`; Settings `settings.speaking.*`) and three
+changed lists of the opt-in kinds (`flashcards.deck.optInHint`, `flashcards.settings.cardTypesHint`,
+`study.types.intro`), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with the
+screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+
+- Both: the model pronunciation is „die Vorlage“, not „das Vorbild“ (a role model): `study.speaking.playModel`
+  „Vorlage abspielen“, `legend.model`, `lines.both`, `noModel`, `study.session.keys.speaking` (glossary row added);
+  Say it is „Nachsprechen“ (shadowing in German teaching); status lines without a dropped subject and with the
+  glossary's unspaced ellipsis („Warten auf das Mikrofon…“, „Aufnahme läuft…“, „Deine Aufnahme wird ausgewertet…“);
+  `problem.denied` „Der Mikrofonzugriff ist nicht erlaubt …“; `firstTry` „… vom {date} …“ (the date rule);
+  `mic.prompt` „abgefragt“; `mic.denied` a capital after the colon; `mic.insecure` „Sichere Verbindung (https) nötig“.
+- R1 only, taken: `advice.accent` „Hör noch einmal: Wo fällt die Tonhöhe?“.
+- R2 only, taken: `settings.speaking.keep` „Aufnahmen aufbewahren“ (no „Meine“ in the du-voice), `keepSub` „So hörst
+  du später deine Fortschritte. Nur auf diesem Gerät.“.
+- The card type and task stay „Sprechen“ / „Sprechen-Karte“ (both). The rest OK from both.
+## Settings, dictionary names and order, the workspace order (2026-12-05, #366, #397, #398)
+Seventy new or changed keys (the Settings list and screen names `settings.screens.*`, `settings.list.*`; the reorder
+buttons `common.sort.*`; the dictionary list, page and add screen `settings.dictionaryList.*`,
+`settings.dictionary.*`, `settings.dictionaryAdd.*`; About `settings.about.*`; `settings.workspaces.hint`,
+`settings.workspaces.delete`), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools)
+with the screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `common.sort.moved` „auf Platz {position}“; `settings.about.data` „Herkunft der Wörterbuchdaten“;
+  `settings.dictionary.earlier`/`later` „Nach vorn“/„Nach hinten“; `settings.dictionary.lookup` „Im Reader und beim
+  Nachschlagen per Maus“; `settings.dictionary.packName` „Originalname: …“; `settings.dictionary.saveFailed` (names the
+  change); `settings.dictionaryAdd.chooseSub`, `formats` „Unterstützte Formate“, `note` („angerechnet“);
+  `settings.dictionaryList.label` „Reihenfolge deiner Wörterbücher“; `settings.screens.sound` „Audio und
+  Sprachausgabe“.
+- R1 taken: `settings.dictionary.who` „Wer es nutzen kann“ (and `dictionaryAdd.details` with it), `useSub`,
+  `dictionaryList.hint`, `dictionaryList.off` „Aus“, `settings.workspaces.hint` „im Arbeitsbereichsmenü“.
+- R2 taken: `settings.dictionary.positionSub` „Kleinere Zahlen kommen zuerst“ (shorter), `removeText` „… bleiben
+  erhalten“.
+- Not applied: R2's „Verfügbarkeit“ (R1's wording says it plainly). The rest OK from both.
+## Server admin (2026-12-05, #367)
+144 new or changed keys (the admin home `admin.home.*`, the section names `admin.section.*`, one account
+`admin.user.*`, the accounts list `admin.users.*`, the activity log `admin.audit.*`, `admin.groups.confirm.remove`,
+`admin.security.openLog`), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools)
+with the source, the notes and the house style. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: „entfernen“ for taking someone out of a group (`admin.groups.confirm.remove`, `admin.user.removeGroup.*`;
+  „nehmen“ is colloquial) and `removeGroup.text` „Die Person verliert den Zugriff auf alles, was die Gruppe … teilt“
+  (the old text read as if the shared things vanished for everyone); `admin.home.group.people` „Personen“;
+  `admin.user.delete.title` „alle zugehörigen Daten“ (scope); „Konto entsperren“ for enable and „entsperrst“ in the
+  disable lines („freigeben“ collides with approving sign-ups); `admin.user.madeAdmin` „ist jetzt Server-Admin“;
+  `admin.user.new.adminSub` „Du musst bestätigen, dass du es bist“; `admin.user.removeAdmin.text`,
+  `removePicture.text` with the person as subject; „Link für neues Passwort“ in `resetLink` and `revokeLink`
+  („Zurücksetzen“ alone collides with the two-step reset; „ungültig machen“ says what revoking does);
+  `admin.user.signOut.text` „Alle Geräte werden abgemeldet …“ (devices do not stop working); `admin.home.badge.health`
+  „# auffällige Prüfung(en)“ (R1; it is a count, not an imperative); `admin.audit.older`, `emptyFilter`,
+  `resetLink.shown` with „anzeigen“; `admin.users.noMatch` „Keine passenden Konten.“
+- R1 only, taken: `admin.user.newPassword.sub` „Sofort abgemeldet; neues Passwort bei der nächsten Anmeldung“;
+  `resetLink.text` „Wer den Link hat, …“.
+- R2 only, taken: `resetMfa.sub` „Authenticator-App“; `admin.users.create.generate` „Neu erzeugen“ (it makes a new
+  temporary password).
+- `admin.audit.readOnly` gained „Wird 180 Tage aufbewahrt.“ after the reviews (the server's retention); not re-read.
+- The rest OK from both.
+## Getting started, Setup and the Android first run (2026-12-05, #368, #405)
+102 new or changed keys (sign-in, the second step and the emailed code `auth.signIn.*`, `auth.mfa.*`,
+`auth.emailLogin.*`; reset `auth.reset.*`; two-step setup `account.setup.scanStep*`, `account.recovery.title`; the eye
+button `common.password.show`; Setup `app.setup.*`; the first workspace `app.workspaces.*`; the Android first-run
+screen `app.firstRun.*`, which the APK now takes from this catalogue), read by two native-German teacher agents (R1,
+R2, `claude -p --effort high`, no tools) with the screens described. **Agent reviews only; no person has reviewed
+these strings.** Applied:
+- Both: `auth.signIn.emailCodeLink`/`auth.mfa.useEmail` „Code per E-Mail senden“ (an action takes the infinitive);
+  `auth.reset.linkGone` „Dieser Link ist nicht mehr gültig“; `account.setup.scanStep2` „Scannen nicht möglich? Gib
+  diesen Schlüssel ein:“; `account.recovery.title` „Bewahre diese Codes gut auf“ („sichern“ is the backup verb);
+  `app.setup.failed` and `app.firstRun.errorTitle` „Das ist fehlgeschlagen“ (the glossary's fallback); `app.setup.finish`
+  „Lernen starten“ (R1; R2 „Mit dem Lernen beginnen“); `app.setup.languages.sub` „Wähle …“;
+  `app.setup.languages.appLanguage` „Anzeigesprache“ (glossary); `app.setup.start.someSub` „Wähle deine Stufe“;
+  `app.setup.start.checkSub` „Kurzer Einstufungstest nach der Einrichtung“; `app.setup.goal.sub` „durchhältst …
+  aufgibst“; `app.setup.goal.steady` „Normal“; `app.setup.goal.remindAt` „… {time} Uhr“; `app.setup.goal.remindSub`
+  „Mitteilung“ (glossary); `app.workspaces.emptyText`; `app.firstRun.intro`/`whatServerText` (the agreement of „du …
+  betreibt“); `app.firstRun.checking` without the space before „…“; HTTPS in capitals; `app.firstRun.retry` „Noch einmal
+  versuchen“; `app.firstRun.saved.notQinqin` with „etwa“; `app.firstRun.failure.redirect` „leitet zu {target} weiter“.
+- R1 only, taken: `auth.mfa.otherWays` „Weitere Möglichkeiten“; `app.setup.start.new` „Ohne Vorkenntnisse“ and
+  `newSub` „Ganz am Anfang beginnen“; `app.setup.start.knownNote` „bis einschließlich“ (the English now says „up to and
+  including“ too); `app.setup.features.reader`; `app.workspaces.emptyTitle` „Dein erster Arbeitsbereich“ (shorter);
+  `app.firstRun.failure.notQinqin`; `app.firstRun.compat.shellOutdated`.
+- R2 only, taken: `auth.reset.sendNew` „Neuen Link anfordern“ (the English is now „Request a new link“: the button opens
+  the form); `account.setup.scanStep1`/`scanStep3`; `app.setup.features.note` „eingeschaltet“;
+  `app.firstRun.compat.serverOutdated`/`missing`.
+- Source changes from both: the Practice line is generic now („Kurze Übungen zu kniffligen Punkten“: tone pairs are
+  Chinese only); the certificate help names the phone's security settings instead of a menu path that differs by
+  vendor; no full stop after `{address}`/`{features}`.
+## Progress: the place, the overview, the character map and the forecast (2026-12-05, #363)
+Sixty-four keys (the view tabs and the place `stats.tabs.forecast`, `stats.tabsLabel`, `stats.backToProgress`,
+`stats.week.title`; the overview `stats.overview.*`; the map's head, groups and Change sheet `stats.map.head`,
+`stats.map.change`, `stats.map.groupDown`, `stats.map.showAll`, `stats.map.showFewer`, `stats.map.noneTitle`,
+`stats.map.sheet.*`; the forecast's numbers, key, areas, what-if and exam row `stats.forecast.*`;
+`widgets.forecast.open`), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with
+the screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: „Lernkarten“ (the glossary term) for the flashcards area and `stats.forecast.offTitle`; the donut's link
+  „… Zeichenübersicht öffnen“ („Zur Übersicht“ clashed with the Overview tab); `stats.forecast.busiest` „Spitzentag“
+  („Meiste“ has no noun); `stats.forecast.whatIf.waiting` as a du-sentence („In # Tagen hast du alle begonnen“);
+  `stats.map.sheet.outsideOff` with a capital after the colon (R1's wording); `stats.forecast.plan.onTrackJust`
+  „gerade noch rechtzeitig“.
+- R1 only, taken: `stats.map.showAll` / `showFewer` with „anzeigen“; `stats.map.sheet.label` „Zeichenübersicht“.
+- R2 only, taken: „Auf Kurs“ for `stats.forecast.plan.onTrack` and `onTrackJust` („Im Plan“ collides with Lernplan).
+- `stats.map.head` „{set} · {down} von {total} sicher“: both OK („sicher“ covers Gefestigt and Gemeistert).
+## Read and Journal, part 2, and the browser add-on (2026-12-05, #362 part 2)
+Seventeen keys (the photo's Read with `journal.photo.engineAi`/`engineOffline`; journal settings
+`journal.settings.corrections`/`aiRow`; the talk's length `journal.talk.count`; the add-on's first run and its four
+problems `reader.addon.options.setup.*`, `reader.addon.options.trouble.*`; the panel's `reader.addon.popup.open` and
+`signedIn`; read aloud `reader.aloud.position`; the reader's `reader.display.knownScore` and `reader.words.list`), read
+by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with each key's context. **Agent
+reviews only; no person has reviewed these strings.** Both approved every key. Applied: `reader.display.knownScore`
+„Bekannt ab Gedächtniswert“ (both: the app's own noun for the memory score, as in `reader.display.hideReadings`).
+
+## Progress: goals, the goal sheet, your plan, your week and milestones (2026-12-05, #363 part 2)
+Seventy keys (`stats.tabs.goals`, `settings.goal.moved`, `goals.sheet.*`, `goals.page.*`, `study.plan.headTitle`,
+`study.plan.noneTitle`, `study.plan.unavailableTitle`, `study.plan.headSub`, `study.plan.shareLabel`, `study.plan.takes`,
+`study.plan.row.*`, `study.plan.thisWeek`, `study.plan.day.*`, `weekly.page.headline`, `headlineDays`, `byDay`,
+`compared`, `comparedBefore`, `value`, `reached`, `reachedPast`, `milestones.page.*`, `milestones.next.*`,
+`stats.overview.monthLink`), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools)
+with the screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `goals.page.done` „Geschafft“ (as in `doneLeft`); `goals.page.daysLeft` with a capital „Noch“ (it starts a line);
+  `goals.page.openPlan` „Lernplan öffnen“; `study.plan.unavailableTitle` „Prüfungsziel …“ („Ziel“ is the daily goal);
+  `study.plan.takes` „Was dafür nötig ist“; `weekly.page.byDay` „Aktivität pro Tag“; `weekly.page.reachedPast` with a
+  preposition (R2's „In der Woche vom {range} erreicht“).
+- R1 only, taken: `goals.sheet.countLabel` „Was gezählt wird“; `goals.page.newerTitle` „In einer neueren Version
+  festgelegt“; `study.plan.headSub` „… des Wegs“ (started, not finished).
+- R2 only, taken: `goals.page.othersCount` „{n} von max. {max}“; `study.plan.shareLabel` „Begonnener Anteil am
+  Prüfungsziel“; `milestones.page.noWorkspace` „… um die Meilensteine zu sehen“.
+## Dictionary leftovers: the lookup history, the draw page, the map's way to the stats (2026-12-05, #361b)
+Seventeen keys (the lookup history's tabs, empty states, selection and deck sheet `lookups.when.*`,
+`lookups.emptyTitle`, `lookups.emptyText`, `lookups.open`, `lookups.selectOften`, `lookups.addTo`, `lookups.forget`,
+`lookups.selection`, `lookups.deckSheet.*`; `search.backToDictionary`; `stats.map.tapAgainStats`), read by two
+native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with the screens described. **Agent
+reviews only; no person has reviewed these strings.** Applied:
+- Both: `lookups.when.label` „Zeitraum“ (a noun names the tab group); `lookups.emptyText` with „markiere es – oder
+  öffne …“; `lookups.selectOften` with a noun after the number (R2's „# oft nachgeschlagene Wörter auswählen“, which
+  keeps `#` in both forms); `lookups.forget` not „Vergessen“ (reads like the review answer „vergessen“) — both proposed
+  „Aus Verlauf entfernen“, taken in its short form „Entfernen“ (R2's fallback) so the pair fits a 360 px phone.
+- `lookups.addTo`: R1 asked for the noun after the number; taken in R1's short form „# Wörter hinzufügen“ (the sheet's
+  title names the deck).
+- R1 only, taken: `lookups.deckSheet.add` „Zu „{deck}“ hinzufügen“; `stats.map.tapAgainStats` „Tippe noch einmal für die
+  Statistik dieses Zeichens.“
+## Settings, part 2: the account's screens, Easier reading, time off, scheduling, adding a dictionary (2026-12-05, #366)
+Sixty-seven keys (the new screens `settings.screens.*`, the Account rows `settings.account.rows.*`, the devices list
+`settings.account.sessions.*`, the password switch, two-step sign-in `account.mfa.*`, `settings.tokens.yours`, Your files
+`settings.account.storage.uses`, Back up, Appearance `layout`/`more`, `settings.navLayout.onPhone`, Scheduling
+`settings.scheduling.*`, Time off `settings.vacation.dates`, Add a dictionary `settings.dictionaryAdd.*`), read by two
+native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with the screens described. **Agent reviews
+only; no person has reviewed these strings.** Applied:
+- Both: `account.mfa.codesLeft` „Verbleibende Codes“; `account.mfa.recoveryNote` split so the codes do not read as
+  working only after a lost phone (R2's wording; the English is now two sentences too); `settings.account.password.signOutOthers`
+  „Auf anderen Geräten abmelden“ (no first person); `settings.account.storage.uses` with an object (R2 „Was Speicherplatz
+  belegt“); `settings.dictionaryAdd.packSub` „In einem … – installiert von der Serveradministration“ (R2); the FSRS hint
+  without „entspricht deinem Gedächtnis“; `settings.scheduling.fsrsOpen` „Parametersätze“ („Sätze“ reads as sentences).
+- R2 only, taken: `settings.account.sessions.title` „Angemeldete Geräte“; `settings.account.sessions.logoutOthers` „Auf allen
+  anderen Geräten abmelden“.
+## How strict and Say it outside a card (2026-12-05, #136 part 2)
+Seven new keys (`settings.speaking.strict.*`: How strict, its guide line and the three levels;
+`study.speaking.privacy.practice`, `study.speaking.noModelPractice` for Say it on the entry page, the vocab answer, the
+reader selection and grammar examples), read by two native-German teacher agents (R1, R2, `claude -p --effort high`,
+no tools) with the screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `privacy.practice` „… und wird beim Schließen gelöscht.“ („das hier schließt“ is vague, „ist weg“ too casual
+  for a privacy line; „beim Schließen“ fits all four places); `strict.sub` without „musst du“ (it sounds like a duty).
+- R1 taken for `strict.sub`: „Die Bewertung liegt bei dir.“ (R2's „Du bewertest dich selbst“ reads as grading
+  yourself as a person).
+- R2 taken: `noModelPractice` „Lies es einfach laut vor.“ (the learner reads silently; works for a word and a sentence).
+- Locker · Normal · Streng and „Wie streng“: OK from both.
+- Second round (the same day): three advice lines for Say it outside a card, which has no grade
+  (`study.speaking.advice.practiceBefore`, `practiceCompare`, `practiceSelf`: the card's lines without "grade
+  yourself"), read by two more reviewer runs (R1, R2): all three OK from both, as drafted.
+## Community, part 2: groups, challenges, classes, safety sheets, banners (2026-12-05, #364 and #365)
+161 keys (the group page and its tools `groups.page.*`, `groups.admin.*`, `groups.manage.*`, `groups.sub.*`,
+`groups.members.*`, `groups.invites.*`, `groups.join.*`, `groups.new.*`; challenges `challenges.card.*`,
+`challenges.create.*`, `challenges.page.*`, `challenges.tab.*`, `challenges.list.*`; classes `groups.class.*`; the safety
+sheets `safety.*`; friends' sharing and shared goal `friends.*`; Community `community.*`; the profile's Shared part
+`profile.*`; the banner queue `banners.*`; corrections tabs `entry.corrections.tab.*`; `announcements.now/earlier`;
+`settings.reminders.people.challenges`), read by two native-German teacher agents (R1, R2, `claude -p --effort high`)
+- Both: `community.lately` „Kürzlich“; `friends.goal.sent` „Vorschlag an {names} gesendet.“; `friends.goal.sheetTitle`
+  without the article; `friends.off` „… lassen keine Freundschaften zu“; `groups.activity.short`; `groups.admin.feedSub`
+  „Was Mitglieder geteilt haben“; `groups.admin.needs` „Wartet auf dich“; `groups.admin.permissionsSub` „Strenger als die
+  Servervorgaben“; `groups.class.page.students` „Lernende“ (like „Lehrkräfte“); `groups.feed.tab.feed` „Meilensteine“
+  („Verlauf“ means history elsewhere); `groups.join.how` „gib den Code ein“; „entfernen“ for removing a member
+  (`groups.members.removeTitle`, `groups.manage.canLeaveSub`); `groups.members.removeText` without „Sie“;
+  `profile.note.otherShared` „dieser Person“; `profile.sharedItems.rating` „★ {average} ({count})“;
+  `safety.person.more` „Weitere Aktionen für {name}“; `challenges.create.placeholder`; `challenges.list.how` „legt … fest“
+  (R2's order); `challenges.page.deleteText` „der Fortschritt geht verloren“; `groups.class.mine.privacy` (R2's wording).
+- R1 only, taken: `groups.invite.noThanks` „Nein, danke“; `groups.page.tab.now` „Aktuell“.
+- R2 only, taken: `announcements.earlier` „Ältere“; `challenges.create.length` „Dauer“; `groups.class.assign.dueNone`
+  „Kein Datum“; `groups.class.page.deleteTitle` „Aufgabe „{title}“ zurückziehen?“; `groups.class.page.deleteText`;
+  `groups.new.next` as two sentences.

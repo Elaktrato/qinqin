@@ -1,14 +1,14 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { SharedNote } from '$lib/api/sharedNotes';
+import type { SharedNote } from '#lib/api/sharedNotes.ts';
 
 // The entry page's shared mnemonics (#332): order, anonymity, votes, copy into my note, sharing, withdrawing.
-vi.mock('$lib/api/sharedNotes', async (orig) => {
-	const real = await orig<typeof import('$lib/api/sharedNotes')>();
+vi.mock('#lib/api/sharedNotes.ts', async (orig) => {
+	const real = await orig<typeof import('#lib/api/sharedNotes.ts')>();
 	return { ...real, loadSharedNotes: vi.fn(), publishSharedNote: vi.fn(), editSharedNote: vi.fn(), withdrawSharedNote: vi.fn(), voteSharedNote: vi.fn() };
 });
-vi.mock('$lib/api/groups', async (orig) => {
-	const real = await orig<typeof import('$lib/api/groups')>();
+vi.mock('#lib/api/groups.ts', async (orig) => {
+	const real = await orig<typeof import('#lib/api/groups.ts')>();
 	return { ...real, myGroups: vi.fn() };
 });
 vi.mock('./store', async (orig) => {
@@ -16,8 +16,8 @@ vi.mock('./store', async (orig) => {
 	return { ...real, loadNote: vi.fn(), saveNote: vi.fn() };
 });
 
-import * as api from '$lib/api/sharedNotes';
-import * as groups from '$lib/api/groups';
+import * as api from '#lib/api/sharedNotes.ts';
+import * as groups from '#lib/api/groups.ts';
 import { loadNote, saveNote } from './store';
 import SharedNotes from './SharedNotes.svelte';
 
@@ -27,6 +27,7 @@ const base: SharedNote = {
 	text: '',
 	language: 'en',
 	group: null,
+	allGroups: false,
 	anonymous: false,
 	author: null,
 	mine: false,
@@ -120,5 +121,39 @@ describe('SharedNotes', () => {
 		await fireEvent.click(within(li).getByRole('button', { name: 'Withdraw' }));
 		await waitFor(() => expect(screen.queryByText('my own')).toBeNull());
 		expect(api.withdrawSharedNote).toHaveBeenCalledWith(13);
+	});
+});
+
+describe('SharedNotes to all my groups (#361, contract 142)', () => {
+	it('offers All my groups when you are in a group, says who sees it and publishes allGroups', async () => {
+		vi.mocked(api.publishSharedNote).mockImplementation(async (_e, input) => ({ ...base, id: 21, text: input.text, mine: true, allGroups: true }));
+		render(SharedNotes, { entryId: 5, entryLanguage: 'zh', workspaceId: 3 });
+		await items();
+		await fireEvent.click(screen.getByRole('button', { name: 'Share a mnemonic' }));
+		await fireEvent.input(screen.getByRole('textbox', { name: 'Your mnemonic' }), { target: { value: 'gu = old + tap' } });
+		await fireEvent.change(screen.getByRole('combobox', { name: 'Who can see it' }), { target: { value: 'groups' } });
+		expect(screen.getByText('The members of all your groups can see it, upvote it and copy it.')).toBeTruthy();
+		await fireEvent.click(screen.getByRole('button', { name: 'Share' }));
+		await waitFor(() => expect(api.publishSharedNote).toHaveBeenCalled());
+		expect(api.publishSharedNote).toHaveBeenCalledWith(5, { text: 'gu = old + tap', language: 'en', anonymous: false, allGroups: true });
+		const item = (await screen.findByText('gu = old + tap')).closest('li')!;
+		expect(within(item).getByText(/All my groups/)).toBeTruthy();
+	});
+
+	it('editing an all-groups note keeps that audience', async () => {
+		vi.mocked(api.loadSharedNotes).mockResolvedValue([{ ...mine, allGroups: true }]);
+		render(SharedNotes, { entryId: 5, entryLanguage: 'zh', workspaceId: 3 });
+		await screen.findByText('my own');
+		await fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+		expect((screen.getByRole('combobox', { name: 'Who can see it' }) as HTMLSelectElement).value).toBe('groups');
+	});
+});
+
+describe('an all-groups note seen by another member', () => {
+	it('says it is shared with groups you share with the author', async () => {
+		vi.mocked(api.loadSharedNotes).mockResolvedValue([{ ...named, allGroups: true }]);
+		render(SharedNotes, { entryId: 5, entryLanguage: 'zh', workspaceId: 3 });
+		const item = (await screen.findByText('Frau <b>und</b> Kind')).closest('li')!;
+		expect(within(item).getByText(/Groups you share/)).toBeTruthy();
 	});
 });

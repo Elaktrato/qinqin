@@ -2,8 +2,8 @@
 // bookmarks panel. A bookmark's position uses the reading-position format
 // of position.ts ("<chapter>:<paragraph>"); its label is a short snippet
 // of the paragraph it was set on, editable afterwards.
-import { t } from '$lib/i18n';
-import type { Bookmark } from '$lib/api/types';
+import { t } from '#lib/i18n/index.ts';
+import type { Bookmark } from '#lib/api/types.ts';
 import { parsePosition, type Position } from './position';
 
 export type { Bookmark };

@@ -201,7 +201,7 @@ func TestCustomDeleteRemovesKeysAndSelection(t *testing.T) {
 	if st := statusOf(t, e.ts, e.bob); st.Active == nil || st.Active.Provider != sp.ID || !st.Available {
 		t.Fatalf("bob status = %+v", st)
 	}
-	resp := doJSON(t, http.MethodDelete, e.ts.URL, "/api/ai/custom-providers/"+sp.ID, e.admin, nil)
+	resp := doJSON(t, http.MethodDelete, e.ts.URL, "/api/ai/custom-providers/"+sp.ID, e.admin, proofOf("root"))
 	if resp.StatusCode != http.StatusNoContent {
 		t.Fatalf("DELETE: %d %s", resp.StatusCode, aiBodyOf(t, resp))
 	}
@@ -224,7 +224,7 @@ func TestCustomDeleteRemovesKeysAndSelection(t *testing.T) {
 	if st := statusOf(t, e.ts, e.admin); st.Reason != "no_selection" || len(st.Keys) != 1 || st.Keys[0].Provider != "openai" {
 		t.Errorf("admin status = %+v (the openai key stays, no automatic switch)", st)
 	}
-	if r := doJSON(t, http.MethodDelete, e.ts.URL, "/api/ai/custom-providers/"+sp.ID, e.admin, nil); r.StatusCode != http.StatusNotFound {
+	if r := doJSON(t, http.MethodDelete, e.ts.URL, "/api/ai/custom-providers/"+sp.ID, e.admin, proofOf("root")); r.StatusCode != http.StatusNotFound {
 		t.Errorf("second DELETE: %d", r.StatusCode)
 	}
 }

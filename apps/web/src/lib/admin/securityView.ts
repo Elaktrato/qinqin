@@ -1,5 +1,5 @@
-import type { AuditEvent, AuthSettings, EmailPolicy, Registration } from '$lib/api/adminSettings';
-import { t, type MessageKey } from '$lib/i18n';
+import type { AuditEvent, AuthSettings, EmailPolicy, Registration } from '#lib/api/adminSettings.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 
 type Choice<V> = { value: V; readonly label: string; readonly hint: string };
 
@@ -101,7 +101,12 @@ const ACTION_TEXT: Record<string, MessageKey> = {
 	inactivity_exempt_set: 'admin.audit.action.inactivityExemptSet',
 	maintenance_started: 'admin.audit.action.maintenanceStarted',
 	maintenance_updated: 'admin.audit.action.maintenanceUpdated',
-	maintenance_ended: 'admin.audit.action.maintenanceEnded'
+	maintenance_ended: 'admin.audit.action.maintenanceEnded',
+	pack_uninstalled: 'admin.audit.action.packUninstalled',
+	language_removed: 'admin.audit.action.languageRemoved',
+	ai_endpoint_removed: 'admin.audit.action.aiEndpointRemoved',
+	shared_deck_removed: 'admin.audit.action.sharedDeckRemoved',
+	report_action: 'admin.audit.action.reportAction'
 };
 
 /** The minimum lengths offered (12 to 128, #316), with the stored one even when it is not a usual step. */

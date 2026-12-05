@@ -8,14 +8,19 @@
 // another device wrote meanwhile survive.
 // Contract: docs/contracts/settings/README.md, nav-layout.json.
 
-import { moveWidgetTo } from '$lib/widgets/editor';
-import { keyedData } from '$lib/sync/keyed';
+import { moveWidgetTo } from '#lib/widgets/editor.ts';
+import { keyedData } from '#lib/sync/keyed.ts';
 
 export const NAV_LAYOUT_KEY = 'nav-layout';
 export const PHONE_MODES = ['bar', 'drawer'] as const;
 export type PhoneMode = (typeof PHONE_MODES)[number];
-/** The bar's pins when nothing is stored: Home (there is no logo to tap), Decks, Reader, Search. */
-export const DEFAULT_BAR: readonly string[] = Object.freeze(['home', 'flashcards', 'reader', 'search']);
+/** The bar's pins when nothing is stored: the five places (v0.11.0 design §8, #356). */
+export const DEFAULT_BAR: readonly string[] = Object.freeze(['study', 'reader', 'search', 'stats', 'community']);
+/**
+ * The v0.10 default (Home, Decks, Reader, Search). A stored bar that is exactly this list is the person still on
+ * the old default: it reads as DEFAULT_BAR. Every other stored bar is the person's own and stays (#356).
+ */
+export const OLD_DEFAULT_BAR: readonly string[] = Object.freeze(['home', 'flashcards', 'reader', 'search']);
 /** The five-item rule: at most five items; four pins and More when the sections do not fit. */
 export const BAR_MAX_ITEMS = 5;
 
@@ -51,17 +56,23 @@ export function defaultNavLayout(): NavLayout {
 	return { phone: 'bar', bar: [...DEFAULT_BAR] };
 }
 
+function sameIds(a: readonly string[], b: readonly string[]): boolean {
+	return a.length === b.length && a.every((id, i) => id === b[i]);
+}
+
 /**
  * parseNavLayout reads a stored value. No row, or a row that is not an
  * object with an integer `version` ≥ 1, is the defaults; a newer version is
- * read leniently. An unknown `phone` is the bar; a missing or non-list `bar`
- * is the default pins; an empty `bar` stays empty.
+ * read leniently. An unknown `phone` is the bar; a missing or non-list `bar`,
+ * or the old default (OLD_DEFAULT_BAR), is the default pins; an empty `bar`
+ * stays empty.
  */
 export function parseNavLayout(value: unknown): NavLayout {
 	if (!isRecord(value) || !validVersion(value.version)) return defaultNavLayout();
+	const bar = Array.isArray(value.bar) ? cleanIds(value.bar) : null;
 	return {
 		phone: isPhoneMode(value.phone) ? value.phone : 'bar',
-		bar: Array.isArray(value.bar) ? cleanIds(value.bar) : [...DEFAULT_BAR]
+		bar: bar === null || sameIds(bar, OLD_DEFAULT_BAR) ? [...DEFAULT_BAR] : bar
 	};
 }
 

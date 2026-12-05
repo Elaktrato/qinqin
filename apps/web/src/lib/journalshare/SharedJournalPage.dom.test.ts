@@ -1,14 +1,14 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fx from '../../../../../docs/contracts/journal-sharing/api.json';
 
-vi.mock('$lib/api/journalShare', async (orig) => {
-	const real = await orig<typeof import('$lib/api/journalShare')>();
+vi.mock('#lib/api/journalShare.ts', async (orig) => {
+	const real = await orig<typeof import('#lib/api/journalShare.ts')>();
 	return { ...real, sharedJournal: vi.fn(), shareNotices: vi.fn(), seeShareNotices: vi.fn() };
 });
 
-import * as api from '$lib/api/journalShare';
+import * as api from '#lib/api/journalShare.ts';
 import SharedJournalPage from './SharedJournalPage.svelte';
 
 let ctx: TestContext = testContext();
@@ -31,6 +31,7 @@ describe('SharedJournalPage', () => {
 		const withMe = screen.getByRole('list', { name: 'Shared with you' });
 		expect(withMe.querySelector('a')?.getAttribute('href')).toBe('/shared-journal/14');
 		expect(withMe.textContent).toContain('2 comments');
+		await fireEvent.click(screen.getByRole('tab', { name: 'You share' }));
 		expect(screen.getByRole('list', { name: 'You share' }).textContent).toContain('Mein Wochenende');
 		await fireEvent.click(screen.getByRole('button', { name: 'Mark all as seen' }));
 		await waitFor(() => expect(api.seeShareNotices).toHaveBeenCalledWith());

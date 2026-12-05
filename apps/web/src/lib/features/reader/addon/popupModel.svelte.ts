@@ -32,6 +32,11 @@ export class PopupModel {
 		return this.#settings.trigger;
 	}
 
+	/** The stored server's origin ('' when none is set). */
+	get server(): string {
+		return this.#settings.server;
+	}
+
 	/**
 	 * load reads the stored state and checks the token; a stored workspace the server no longer lists is replaced. A
 	 * change of the workspace or the trigger alone (the same server and token) keeps the last check, so the select
@@ -91,6 +96,14 @@ export class PopupModel {
 
 	async openHelp(): Promise<void> {
 		await this.#deps.browser.openTab(HELP_URL);
+	}
+
+	/** openServer opens the learner's server in a new tab ("Open qinqin"); false (nothing opened) without one. */
+	async openServer(): Promise<boolean> {
+		const server = this.#settings.server;
+		if (server === '') return false;
+		await this.#deps.browser.openTab(`${server}/`);
+		return true;
 	}
 
 	/** search opens the word on the learner's server in a new tab; false (nothing opened) for a blank word. */

@@ -1,6 +1,6 @@
-import type { InviteDto } from '$lib/api/adminSettings';
-import { t, type MessageKey } from '$lib/i18n';
-import { formatDate } from '$lib/i18n/format';
+import type { InviteDto } from '#lib/api/adminSettings.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
+import { formatDate } from '#lib/i18n/format.ts';
 
 function choice(days: number): { readonly label: string; days: number } {
 	return {

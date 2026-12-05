@@ -1,15 +1,16 @@
 # Group challenges
 
 Time-limited goals for a group (#334), such as "everyone does their reviews this week" or "Anna reaches unit 3 and
-Ben unit 6". Open them from **Settings → Account → Group challenges** (`/challenges`). Each person sets their own
+Ben unit 6". Open them from **Community → Activity → Challenges** (`/challenges`): **Running** and **Finished**, and
+the challenge you are in that ends first shows on the Activity tab and on its group's page. Each person sets their own
 target, in one of their own workspaces, so one challenge can mix Japanese, Chinese and other languages.
 
 ## Making a challenge
 
-- **Group admins** make challenges for their groups. Under **Who may make challenges** a group admin can let the
-  group's **members** make them too (off at first).
-- A challenge has a name, a start and an end date (at most 92 days), an optional **shared total** (for example 500
-  reviews together) and an optional **ranking** (off at first). A group can have up to 20 challenges that have not
+- **Group admins** make challenges for their groups (**Start a challenge**). On the group's **Members and settings**
+  page a group admin can let the group's **members** start them too (**Members can: Start challenges**, off at first).
+- A challenge has a name, a length from today (a week, two weeks or a month), an optional **shared total** (for example
+  500 reviews together) and an optional **ranking** (off at first). A group can have up to 20 challenges that have not
   ended.
 - The person who made a challenge and the group's group admins can delete it. A challenge cannot be edited: delete
   it and make a new one.
@@ -43,4 +44,6 @@ devices.
 ## Notices
 
 When you met your target, or two days before the end while your target is still open, a banner tells you once. Close
-it and it does not come back. There is no push notification or email for challenges.
+it and it does not come back. The bell tells you when a challenge of your groups starts, reaches its middle and has its
+last day; with reminders and push on, **Settings → Notifications → Group challenges** (on at first) also sends a push
+for each (held by your quiet hours, like every push). There is no email for challenges.

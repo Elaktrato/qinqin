@@ -4,7 +4,7 @@
 // are tombstoned in every workspace given (those of the entry's language).
 // Reviews stay in the log.
 
-import type { StudyCard } from '$lib/studycore/types';
+import type { StudyCard } from '#lib/studycore/types.ts';
 
 /** The ids of the word's sentence and read cards on that sentence. */
 export function sentenceCardIds(cards: readonly StudyCard[], entryId: number, sentenceId: number): string[] {

@@ -2,9 +2,9 @@
 // and the clock's now (docs/contracts/drills/README.md, "Adding a drill").
 import { cleanup, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
-import { drillAnswersOf, drillStates } from '$lib/studycore/drills';
-import { IDENTITY_CLOCK } from '$lib/studycore/studyClock';
-import { testContext } from '$lib/testing/context';
+import { drillAnswersOf, drillStates } from '#lib/studycore/drills.ts';
+import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
+import { testContext } from '#lib/testing/context.ts';
 import OverviewStub from './OverviewStub.test.svelte';
 import PracticeList from './PracticeList.svelte';
 import { sampleDrill } from './sample/sampleDrill';

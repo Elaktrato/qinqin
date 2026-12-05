@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { getToken } from '$lib/api/client';
-	import { t } from '$lib/i18n';
-	import { Button, Section } from '$lib/ui';
+	import { getToken } from '#lib/api/client.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Section } from '#lib/ui/index.ts';
 	import { appSectionView, clearOfflineData } from './appSectionView';
 	import { ownPartition } from './partitions';
 	import { currentIos, currentStandalone } from './install';
 	import { readReceipt } from './prepareOffline';
-	import { useApp } from '$lib/context/context';
-	import { useSession } from '$lib/context/context';
+	import { useApp } from '#lib/context/context.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 	const app = useApp();
 

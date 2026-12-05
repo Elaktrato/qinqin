@@ -1,5 +1,5 @@
-import type { DeletionPreview } from '$lib/api/adminUsers';
-import { t, type MessageKey } from '$lib/i18n';
+import type { DeletionPreview } from '#lib/api/adminUsers.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 
 const LINES: [keyof DeletionPreview, MessageKey][] = [
 	['workspaces', 'admin.delete.preview.workspaces'],

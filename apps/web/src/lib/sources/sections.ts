@@ -2,13 +2,14 @@
 // notes from the API, the feature credits from the core features (lib/features),
 // and the app's own credits. The page only renders what this returns.
 
-import type { SentencePack } from '$lib/api/packs';
-import type { ThemePack } from '$lib/api/themes';
-import type { ComponentPack, LemmaPack, StrokePack } from '$lib/api/types';
-import type { OriginPack } from '$lib/api/origins';
-import type { FontList } from '$lib/api/fonts';
-import { t } from '$lib/i18n';
-import { licenseUrl } from '$lib/sources/licenses';
+import type { SentencePack } from '#lib/api/packs.ts';
+import type { ThemePack } from '#lib/api/themes.ts';
+import type { ComponentPack, LemmaPack, StrokePack } from '#lib/api/types.ts';
+import type { OriginPack } from '#lib/api/origins.ts';
+import type { PitchPack } from '#lib/api/pitch.ts';
+import type { FontList } from '#lib/api/fonts.ts';
+import { t } from '#lib/i18n/index.ts';
+import { licenseUrl } from '#lib/sources/licenses.ts';
 import { localLicensePath, type LicenseText, type SourceCredit } from './credits';
 import { cjkLang, parseNotice, safeHref, type NoticeParagraph } from './notice';
 
@@ -65,6 +66,26 @@ export function componentsSection(list: ComponentPack[], error: string): { show:
 export function lemmaSection(list: LemmaPack[], error: string): { show: boolean; table: PackTable } {
 	const table = packTable(
 		'lemma',
+		list.map((p, i) => ({
+			id: i,
+			name: p.name,
+			language: p.language,
+			version: p.version,
+			license: p.license,
+			attribution: p.attribution,
+			notice: p.notice
+		}))
+	);
+	return { show: error !== '' || list.length > 0, table };
+}
+
+/**
+ * pitchSection is the Sources page's "Pitch accent" block (#182): the table of GET /api/pitch-packs with
+ * each pack's notice. It shows only while a pack is installed, or on a load error (so the retry is reachable).
+ */
+export function pitchSection(list: PitchPack[], error: string): { show: boolean; table: PackTable } {
+	const table = packTable(
+		'pitch',
 		list.map((p, i) => ({
 			id: i,
 			name: p.name,

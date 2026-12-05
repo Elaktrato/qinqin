@@ -1,17 +1,17 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../../docs/contracts/search/results.json';
-import { testContext, updateWorkspaces } from '$lib/testing/context';
-import type { Workspace } from '$lib/api/types';
-import { ApiError } from '$lib/api/client';
-import type { OwnAnswer } from '$lib/api/ownSearch';
+import { testContext, updateWorkspaces } from '#lib/testing/context.ts';
+import type { Workspace } from '#lib/api/types.ts';
+import { ApiError } from '#lib/api/client.ts';
+import type { OwnAnswer } from '#lib/api/ownSearch.ts';
 
-vi.mock('$lib/api/ownSearch', async (orig) => ({
-	...(await orig<typeof import('$lib/api/ownSearch')>()),
+vi.mock('#lib/api/ownSearch.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/api/ownSearch.ts')>()),
 	searchOwn: vi.fn()
 }));
 
-import { searchOwn } from '$lib/api/ownSearch';
+import { searchOwn } from '#lib/api/ownSearch.ts';
 import OwnResults from './OwnResults.svelte';
 
 const searchMock = vi.mocked(searchOwn);

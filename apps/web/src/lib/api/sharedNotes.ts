@@ -8,8 +8,10 @@ export interface SharedNote {
 	entryId: number;
 	text: string;
 	language: string;
-	/** null: the whole server. */
+	/** null: the whole server, or all the author's groups (allGroups). */
 	group: { id: number; name: string } | null;
+	/** Shared with all the author's groups (#361). */
+	allGroups: boolean;
 	anonymous: boolean;
 	/** null for another user's anonymous note. */
 	author: { userId: number; username: string } | null;
@@ -26,6 +28,8 @@ export interface SharedNoteInput {
 	text: string;
 	language: string;
 	groupId?: number;
+	/** All the author's groups (#361); never with groupId. */
+	allGroups?: boolean;
 	anonymous: boolean;
 }
 
@@ -47,4 +51,26 @@ export function withdrawSharedNote(id: number): Promise<void> {
 
 export function voteSharedNote(id: number, voted: boolean): Promise<{ votes: number; voted: boolean }> {
 	return api<{ votes: number; voted: boolean }>(`/api/shared-notes/${id}/vote`, { method: 'PUT', body: { voted } });
+}
+
+/** A note on one of the caller's words (#364 part 2), with the word as their card writes it. */
+export interface WordNote extends SharedNote {
+	headword: string;
+}
+
+/** The most notes GET /api/shared-notes?workspace= answers. */
+export const WORD_NOTES_MAX = 20;
+
+/** decodeWordNotes reads GET /api/shared-notes?workspace= leniently: a note without an id is left out. */
+export function decodeWordNotes(raw: unknown): WordNote[] {
+	const notes = raw !== null && typeof raw === 'object' ? (raw as { notes?: unknown }).notes : undefined;
+	if (!Array.isArray(notes)) return [];
+	return notes
+		.filter((n): n is Record<string, unknown> => n !== null && typeof n === 'object' && typeof (n as { id?: unknown }).id === 'number')
+		.map((n) => ({ ...(n as unknown as SharedNote), headword: typeof n.headword === 'string' ? n.headword : '' }));
+}
+
+/** loadNotesForWords: the notes other people shared on the caller's words in a workspace (Community → Shared). */
+export async function loadNotesForWords(workspace: number): Promise<WordNote[]> {
+	return decodeWordNotes(await api<unknown>(`/api/shared-notes?workspace=${workspace}`));
 }

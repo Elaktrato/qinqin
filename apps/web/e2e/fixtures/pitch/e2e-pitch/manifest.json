@@ -1,0 +1,10 @@
+{
+  "id": "e2e-pitch",
+  "name": "End-to-end test pitch accents",
+  "version": "1",
+  "type": "pitch",
+  "language": "ja",
+  "license": "CC0-1.0",
+  "attribution": "Qinqin project — hand-written test data",
+  "format": "pitch-tsv"
+}

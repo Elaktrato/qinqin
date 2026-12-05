@@ -15,8 +15,8 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 	[
 		'pwa.offline.queued',
 		{},
-		"You're offline. 1 review is saved on this device and will be sent when you're back online.",
-		"You're offline. 2 reviews are saved on this device and will be sent when you're back online."
+		'1 review is saved on this device and will be sent when you’re back online.',
+		'2 reviews are saved on this device and will be sent when you’re back online.'
 	],
 	// auth and account (Task 10)
 	[
@@ -119,7 +119,10 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 	['lookups.count.all', {}, '1 word', '2 words'],
 	['lookups.count.noCard', { shown: 1 }, '1 of 1 word with no card yet', '1 of 2 words with no card yet'],
 	['lookups.removed', {}, 'Removed 1 word from the history.', 'Removed 2 words from the history.'],
-	['lookups.prompt.add', { deck: '汉' }, 'Add this 1 to 汉', 'Add these 2 to 汉'],
+	['lookups.addTo', {}, 'Add 1 to a deck', 'Add 2 to a deck'],
+	['lookups.forget', {}, 'Forget it', 'Forget them'],
+	['lookups.selectOften', {}, 'Select the 1 you keep looking up', 'Select the 2 you keep looking up'],
+	['lookups.selection', {}, '1 selected', '2 selected'],
 	[
 		'widgets.characters.unresolved',
 		{},
@@ -139,9 +142,9 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 		'1 related card is buried until tomorrow',
 		'2 related cards are buried until tomorrow'
 	],
-	['study.session.reviews', {}, 'review', 'reviews'],
-	['study.session.reshows', {}, 're-show (practice, not counted)', 're-shows (practice, not counted)'],
-	['study.session.streakDays', {}, 'day', 'days'],
+	['study.done.reshown', {}, '1 card shown again for practice, not counted', '2 cards shown again for practice, not counted'],
+	['study.done.streak', {}, 'day 1 of your streak', 'day 2 of your streak'],
+	['study.done.minutes', {}, '1 minute', '2 minutes'],
 	// stats and weekly (Task 14)
 	['weekly.day.reviews', {}, '1 review', '2 reviews'],
 	['weekly.daysActive.text', { active: 1 }, 'Active on 1 of 1 day', 'Active on 1 of 2 days'],
@@ -170,7 +173,6 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 		'1 card could not be resolved, so this map may under-report mastery.',
 		'2 cards could not be resolved, so this map may under-report mastery.'
 	],
-	['stats.map.sections', {}, '1 section', '2 sections'],
 	// settings, part 1 (Task 15)
 	['settings.zone.matches', {}, '1 time zone matches.', '2 time zones match.'],
 	[
@@ -254,7 +256,6 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 	],
 	['flashcards.starter.knownSkipped', {}, '1 known word skipped', '2 known words skipped'],
 	['flashcards.system.characters', {}, '1 character', '2 characters'],
-	['flashcards.system.levels', {}, '(1 level)', '(2 levels)'],
 	[
 		'flashcards.system.serverNewer',
 		{},

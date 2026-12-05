@@ -44,12 +44,12 @@ test('a measure-word round: typed through the IME, then chosen, the answers on t
 	const apple = await learner.entryId('zh', '苹果');
 
 	await page.goto('/practice');
-	const drill = page.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 2, name: 'Measure words' }) });
+	const drill = page.getByRole('link', { name: /^Measure words/ });
 	await expect(drill).toBeVisible();
 	await expect(drill.getByText('2 new')).toBeVisible();
 	await expectNoSidewaysScroll(page, '/practice with the measure-word drill');
 
-	await drill.getByRole('link', { name: 'Practise', exact: true }).click();
+	await drill.click();
 	await expect(page).toHaveURL(/\/practice\/measure-words$/);
 	await expect(page.getByText('Question 1 of 2')).toBeVisible();
 	await expect(page.getByText('car', { exact: true })).toBeVisible();
@@ -71,7 +71,7 @@ test('a measure-word round: typed through the IME, then chosen, the answers on t
 
 	await expect(page.getByText('Question 2 of 2')).toBeVisible();
 	await page.getByRole('button', { name: 'Show choices' }).click();
-	await expect(page.getByRole('group', { name: 'Choose the measure word' }).getByRole('button')).toHaveCount(4);
+	await expect(page.getByRole('list', { name: 'Choose the measure word' }).getByRole('button')).toHaveCount(4);
 	await expectNoSidewaysScroll(page, '/practice/measure-words (choices)');
 	await page.getByRole('button', { name: '个', exact: true }).click();
 	await expect(verdict).toContainText('Right: 个');
@@ -103,8 +103,8 @@ test('Japanese: a counter typed in kana, and a counter reading through the IME',
 	const paper = await learner.entryId('ja', '紙');
 
 	await page.goto('/practice');
-	await expect(page.getByRole('heading', { level: 2, name: 'Counters' })).toBeVisible();
-	await expect(page.getByRole('heading', { level: 2, name: 'Counter readings' })).toBeVisible();
+	await expect(page.getByRole('link', { name: /^Counters/ })).toBeVisible();
+	await expect(page.getByRole('link', { name: /^Counter readings/ })).toBeVisible();
 
 	const verdict = page.getByRole('status').filter({ hasText: /Right|Not quite/ });
 	await page.goto('/practice/counters');

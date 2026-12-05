@@ -5,6 +5,282 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #364 and #365, part 2 — the rest of Community: the profile's Shared part, mnemonics for your words, a push for challenge phases (contract 152)
+
+- **`profiles/`**: a sixth part `shared` (the decks and named mnemonics a person shared), default `me`; `PUT
+  /api/profile/privacy` takes `shared` as an optional member (absent: the stored audience stays, for an older client);
+  the profile answer gains `sharedItems` (`{decks, notes, noteCount}`, or null while the audience keeps it from the
+  viewer): only what the viewer already sees in the shared lists, never an anonymous or hidden mnemonic, the preview only
+  the server-wide items. Migration 118 (`friend_sharing.shared`). `backup/`: the profile's `privacy` gains the optional
+  `shared`, for information only.
+- **`shared-notes/`**: `GET /api/shared-notes?workspace=<id>` — the notes other people shared on the entries of the
+  caller's cards in one of their workspaces (at most 20, most votes first, each with the card's `headword`); gated by
+  `shareNotes`, declared social (each author's reach).
+- **`reminders/settings.json`**: `people` gains `challenges` (a boolean, else `true`).
+- **`notifications/`**: the `challenge` kind is pushed under the `challenges` switch: the server's pass (every 5
+  minutes) sweeps in a new phase for people with push on and `social` allowed and tells about it by the push rule (the
+  first unread item, held by the quiet hours).
+
+## #366 part 2 — dictionaries: the read-back before adding one (contract 151)
+
+- **New routes `POST /api/account/dictionaries/check` and `POST /api/groups/{id}/dictionaries/check`**
+  (`yomitan/README.md`, Scopes): a dry run of the personal and group Yomitan import. The same upload, gate
+  (`importDictionaries`; the group's group admins) and checks, every row parsed; it answers the format, name, version,
+  language and the file's own language, licence, attribution, the term and kanji counts, the bytes it would count and
+  whether they fit the quota. It stores nothing. `auth/permissions.json`, `maintenance/routes.json` (class `read`),
+  `group-permissions/keys.json` and the service worker's route fixture list them.
+
+## #363 — milestones: next up, the Milestones page (contract 150)
+
+- **New `milestones/next-up.json`**: the Milestones page's "Next up": of the log families (reviews, words studied, the
+  current streak, days active, reading hours, journal entries), at most three with a total above 0 closest to their
+  next threshold by share, ties in catalogue order. The current streak is the run of the last study date while that
+  date is today or the nearest non-vacation date before today. Web `lib/milestones/nextUp.ts`, `reached.ts`
+  (`logTotals`).
+- **`milestones/README.md`**: the history lives on Progress → Milestones (`/stats/milestones`); `/stats/week#milestones`
+  leads there. Nothing stored changes.
+
+## #367 part 2 — admin: every destructive admin action re-authenticates (contract 149)
+
+- **`auth/admin-reauth.json`** gains `routes` (every route that always re-authenticates, the report action with
+  `when: {action: "suspend"}`) and the new routes join it: `DELETE /api/admin/packs/{type}/{packId}`,
+  `/api/admin/dictionaries/{id}`, `/api/admin/schemes/{id}`, `/api/admin/sentences/{pack}`,
+  `/api/admin/languages/{code}`, `/api/admin/storage/users/{id}/ai-audio`, `/api/admin/shared-decks/{id}`,
+  `/api/ai/custom-providers/{id}`, `POST /api/admin/storage/backups/prune`, `/api/admin/storage/orphans/remove`, and
+  `POST /api/admin/reports/{id}/actions` with `action: "suspend"`. Their body carries the administrator's proof
+  (`currentPassword` + `code`, `passkeyConfirmation` or `providerConfirmation` + `code`), checked before the action:
+  `422 password_required`, `403 wrong_password` / `code_invalid` / `confirmation_invalid` as on every other
+  re-authenticated admin route.
+- **Activity log:** new actions `pack_uninstalled` (`kind`: the pack type, `packId`), `language_removed`
+  (`language`), `ai_endpoint_removed` (`provider`: the endpoint's server-made id); a takedown through the admin route
+  is logged `shared_deck_removed` also for one's own deck. The detail vocabulary gains `packId` and `language`.
+- **Web:** the shared-deck approval and takedown move from Flashcards → Shared decks to Server admin → Moderation.
+
+## #363 — stats: Progress, the overview and the forecast view (contract 148)
+
+- **New `stats/what-if.json`**: the forecast's "new cards a day" what-if: reviews settle at the recent reviews a study
+  day plus 5 for each new card a day above the recent pace (the study plan's rule), the waiting new cards' study days,
+  and the study plan target's line (on track with days to spare, or the pace that would make it). Web
+  `lib/stats/forecastView.ts`.
+- **`stats/README.md`**: Progress → Overview replaces the widget grid; its default arrangement (`statsOrder`) is
+  retired. The donut counts the character map's set at Mature or better (the map's head says the same); the reviews
+  line's average is over all 30 days; time this week is flashcards and reading time from Monday; the month draws a
+  day by its share of the goal (or its activity level without one). The forecast view's numbers (today, average,
+  busiest), minutes from the mean answer time (10 timed reviews at least), and by area (flashcards, grammar, drills).
+  Nothing stored changes.
+
+## #365 — notifications: the inbox behind the bell (contract 147)
+
+- **New `notifications/`** (`items.json`): the notification items (ten kinds: friend requests, cheers, upvotes, deck
+  comments and replies, journal comments and corrections, challenge phases, announcements, accepted corrections), what
+  each fills, the routes `GET /api/notifications`, `GET /api/notifications/unread`, `POST /api/notifications/read`, the
+  sweep (announcements and challenge phases), the challenge phase rule and the push rule (first unread item, held by
+  the quiet hours). Migration 117.
+- **`reminders/settings.json`**: the row gains `people` (`friendRequests`, `cheers`, `social`, `journal`; a boolean,
+  else `true`): which items are pushed; `journal` also governs #59's journal push and email. The push payload gains
+  the kind `inbox` (`count` = unread, `route` `/notifications`).
+- **`backup/`**: `account.json` gains the optional `notifications` (each item without ids, the other person by user
+  name), for information only. Deleting an account removes the items it is the other person of; deleting a group
+  removes the items about its challenges, announcements, shared decks and notes.
+
+## #364 — profiles: your page, another person's page, an audience per part (contract 147)
+
+- **New `profiles/`** (`audience.json`, `api.json`): the four audiences `me`, `friends`, `groups`, `everyone`, the
+  relation of a viewer (`self`, `friend`, `group`, `requester`, `none`: only people already linked can open a
+  profile), the parts (`about`, `streak`, `goal`, `week`, `course`) and their defaults (every part `me`,
+  `groupRequests` true). Routes `GET /api/profile`, `PUT /api/profile`, `PUT /api/profile/privacy`,
+  `GET /api/profile/preview?as=`, `GET /api/people/{id}` (gated by `social`, declared social). Migration 116.
+- **`friends/`**: the four switches are now the audiences of their parts (a stored 0 or 1 keeps its meaning);
+  `PUT /api/friends/sharing` on keeps a wider audience; candidates leave out people with `groupRequests` off.
+- **`group-permissions/keys.json`**: `GET /api/people/{id}` under `social`.
+- **`backup/`**: `account.json` gains the optional `profile` (the fields and the audience of each part), for
+  information only: a restore never writes it. A profile shows only languages of the person's current workspaces (a
+  deleted workspace's language leaves it). `sample-v2/account.json` carries one.
+
+## #367 — admin: every account action re-authenticates; a linked account confirms too (contract 146)
+
+- **`auth/admin-reauth.json`** `userPatch`: disabling any account and requiring a password change (which signs the
+  account out) now need the acting administrator's re-authentication, also for a plain user (design §12: every
+  destructive admin action). **`auth/admin-users.json`**, **`auth/avatar.json`**: `POST
+  /api/admin/users/{id}/sessions/revoke` and `DELETE /api/admin/users/{id}/avatar` always re-authenticate (their
+  requests carry the proof; an empty body is `422 password_required`); so does `DELETE
+  /api/admin/groups/{id}/members/{userId}`. Every re-authenticated admin route also takes a `providerConfirmation`
+  (a fresh sign-in at the administrator's linked account, #337) with `code` unless the provider is trusted for
+  two-step sign-in. Every such action is in the activity log, as before. No migration.
+
+## #397 — settings: the person's names and order of their dictionaries (contract 145)
+
+- **New `settings/dictionary-prefs.json`**: the workspace-settings keys `dictionaryOrder` (ids: which dictionary
+  answers first; the entry and the popup follow it), `dictionaryNames` (`{"<id>": name}`: a name for oneself, shown
+  on the entry, the popup and in Settings) and `lookupHiddenDictionaries` (ids left out of the reader popup and hover
+  lookup; the full entry keeps them). Per workspace, by merge patch; nothing changes a dictionary for anyone else.
+- **`settings/workspace-settings.json`** lists the three keys. **`backup/remap.json`**: a restore remaps the
+  dictionary ids of all three (and of `hiddenDictionaries`, as before) by pack id, unknown ones dropped; the export's
+  `refs/dictionaries.json` names every dictionary they refer to. Members of another shape are kept as stored. No
+  route, no migration.
+
+## #136 — study: speaking cards (contract 144)
+
+- **New card kind `speaking`** (#136, `cards/README.md` "Speaking"): last in kind order, opt-in per deck, ids
+  `c-speaking-<entryId>`, `speaking:<entryId>`, `companion:speaking:<entryId>`; buries and is buried as every opt-in
+  kind; eligible for a `word` entry with a gloss (`POST /api/study/eligibility` answers `speaking` after `dictation`);
+  EXP 10, never mastery. Fixtures: `cards/card-ids.json`, `burying.json`, `deck-session.json`, `eligibility.json`,
+  `hints.json` (reading `always`, picture `never`, written not applicable on a speaking card), `study/rows.json`,
+  `study/setup.json`, `scheduler/xp.json`, `decks/char-mastery.json`, `languages/profiles.json` (every language),
+  `backup/study-rows.json`, `shared-decks/deck-file.json` (a deck may carry it), and the new **`cards/speaking.json`**
+  (`feedback`: what a take is compared with and judged on; `advice`: the line the card shows). Recordings stay on the
+  device: no route, no stored member, nothing in a backup. Clients from contracts 61–143 protect a speaking card as a
+  foreign kind.
+
+## #281 — visual aids: Japanese pitch-accent lines (contract 143)
+
+- **`aids/visual-aids.json`**: a seventh aid, `pitchAccent`, default on; parse cases "the pitch-accent lines off
+  alone" and the all-off case include it, and the unknown-member case now uses `genderColors`. A client that does not
+  know the key keeps it on a merge patch (unchanged rule).
+- **`aids/README.md`** "Pitch-accent lines": how a line is drawn from contract 128's `pattern` (a line over the high
+  morae, the drop as a hook, the particle slot), its text name, the credit per source pack, and where it shows (entry
+  page, the answer of the word cards, the reader popup). No route, no migration, no new data.
+
+## #361 — shared notes: share a mnemonic with all my groups (contract 142)
+
+- **`shared-notes/api.json`** version 2: `POST /api/entries/{id}/shared-notes` and `PUT /api/shared-notes/{id}`
+  take `allGroups` (with `groupId`: 400); every note answer carries `allGroups`. A note for all groups is seen by
+  whoever is an active member of a group its author is also an active member of, decided when it is read; its
+  `group` is null and its reports go to the server administrators. New case `publishAllGroups`. Migration 111
+  (`shared_notes.all_groups`).
+
+## #360 — stages: grammar points and script letters (contract 141)
+
+- **`stages/stages.json`** (version 2) gains `grammar` and `scripts` cases. A grammar point's stage is its learned
+  review schedule through the word rule; practised but not learned is `new`; never practised is `none`. A script
+  letter's stage comes from the scripts trainer's box: unseen `none`, box 0 `new`, 1–2 `learning`, 3 `young`
+  (known, `knownBox`), 4 `mature`, 5 `mastered`. Web `grammarStage`, `scriptStage`; Go `stages.Grammar`,
+  `stages.Script`. Nothing stored changes.
+
+## #359 — study: "Not today" buries a card until tomorrow (contract 140)
+
+- **New `study/bury.json`**: the client member `extra.buried = {"day": "YYYY-MM-DD"}` of a card row, written by the
+  card menu's "Not today" (#359): the card is out of every session, count and forecast for that learner day only,
+  its schedule untouched. Read (`parse`: a day that exists, other members ignored), write (a card without a bury
+  drops a readable member, keeps one this version cannot read) and `buried` (the learner day of `now` decides; the
+  word's other cards are not buried). The server stores it verbatim; no route, no migration.
+- **`cards/burying.json`** is unchanged: `buriedNow` adds the learner's own buries to the sibling rule's.
+
+## #428 — scheduler: ts-fsrs 6.0.1, still FSRS-6 (contract 139)
+
+- **`scheduler/fsrs.json`, `next-intervals.json`, `optimizer-steps.json`, `vacation-schedule.json`,
+  `drills/schedule.json`, `drills/pick.json`, `grammar/review.json`** are regenerated from ts-fsrs 6.0.1 (`tsFsrs`),
+  used as before (`fsrs({w})`, the FSRS-6 model, fuzz off). Two answers change, stability and difficulty do not:
+  - **Hard on a new card** is due after 5 min 30 s (330 000 ms), the mean of the 1 m and 10 m learning steps to the
+    second; ts-fsrs 5.4.2 rounded it to 6 min. Its short label stays `6m` (half up).
+  - **The maximum interval** is enforced exactly: a card at the cap gets `scheduled_days` 36500 and every grade
+    gives 36 500 days; 5.4.2 reported 36502 (and 36501/36502 for Good/Easy in `next-intervals.json`).
+- Weight migration is ts-fsrs 6's `clipFSRS6Parameters` then `migrateFSRS6Parameters` (ts-fsrs 5's
+  `migrateParameters` split in two; same results), retrievability its FSRS-6 `forgettingCurve`.
+
+## #356 — settings, keyed: the five places and the workspace order (contract 138)
+
+- **`settings/nav-layout.json`**: the new default bar is the five places `study`, `reader`, `search`, `stats`,
+  `community` (Study, Read, Dictionary, Progress, Community); `oldDefault` (`home`, `flashcards`, `reader`,
+  `search`) reads as the new default, every other stored bar is kept; `parents` (the Study members) and new `items`
+  cases: the bar lists the pins, then the unpinned top-level sections but Home; members only when pinned or under
+  More; a member's page marks its place.
+- **New `settings/workspace-order.json`** and the user-global keyed family `workspace-order` (#398,
+  `keyed/families.json`): the person's workspace order — read, write, apply, move and move-to. No server route, no
+  migration.
+
+## #378 — auth: a confirmed address changes only with the old address's consent (contract 137)
+
+- **`PUT /api/account/email`** for an account with a confirmed address starts a pending change instead of
+  replacing the address: the old address gets a confirm-or-cancel link, the new one its code; the answer keeps
+  the old `email` and adds `emailChange`. Without mail: `409 mail_unavailable`. Three requests an hour per
+  account. Accepts `providerConfirmation` as re-authentication. The direct answer adds `emailChange: null`.
+- **New routes** `GET` and `DELETE /api/account/email/change` (session), `POST /api/auth/email-change/confirm`
+  and `/cancel {token}` (public, per-client throttle). `POST /api/account/email/verify` answers
+  `{emailVerified, emailChange}`; `/resend` serves the pending new address.
+- **New fixture** `auth/email-change.json`; `auth/errors.json` meanings of `email_taken`, `mail_unavailable`,
+  `nothing_to_verify`, `token_invalid`. New mails `email_change_confirm`, `email_remove_confirm`. Audit
+  actions `email_change_requested`, `email_change_new_confirmed`, `email_change_old_confirmed`,
+  `email_changed`, `email_change_cancelled`, `email_change_expired`. Migration 107 `email_changes`.
+
+## #377 — auth: the web app's session moves to an HttpOnly cookie (contract 136)
+
+- **Session cookie** (new `auth/session-cookie.json`, README "Session cookie"): a sign-in that sends `X-Qinqin-Csrf`
+  (or that a browser marks `Sec-Fetch-Site: same-origin`) splits the token: its first half is the cookie
+  `qinqin_session` (`__Host-qinqin_session` with `Secure` when the request came over https), `HttpOnly`,
+  `SameSite=Strict`; the answer carries the second half as `session` (the session key) instead of `token`. Cookie +
+  key in `X-Qinqin-Csrf` is the session, never from another site; otherwise the request is anonymous. Requests that
+  end their own session clear the cookie; cookie answers are `Cache-Control: private`.
+- **New route** `POST /api/auth/session/cookie` (maintenance: write): a bearer session moves to the cookie (its token
+  replaced in place).
+- **Unchanged:** a sign-in without the header still answers the bearer token (`login-responses.json`); access tokens
+  and the add-on (which never sends the header).
+- **Service worker:** a cookie session's partition is the digest of `Session <key>`.
+
+## #357 — themes: the water parts and the water switches (contract 135)
+
+- **The `appearance` row** (`themes/README.md`, `themes/appearance.json`): two new members, `koi` (the koi pond behind
+  Study and the course) and `waterMotion` (whether the water moves), each a boolean, default `true`; anything else
+  parses to the default. Fixture: the defaults, the example row, three parse cases and a write case.
+- **Design rules and base components** (`themes/README.md`): the water parts `RippleMark`, `LotusMark`, `KoiField`,
+  `DoneCheck`, `ServerRings` and `CourseStream` join the component table; every water part is still under
+  `prefers-reduced-motion` and with `waterMotion` off.
+
+## #355 — themes, auth: the component library's rules, the tag order and the confirm sheet (contract 134)
+
+- **Design rules and base components** (`themes/README.md`): the v0.11.0 rules (design §5) replace the 2026-11-16
+  ones — the 52px filled primary and the 48px outlined secondary button, destructive actions as text, upper-case
+  section headings, 2.5px underline tabs and inline choices, 1.5px outline tags, underline fields with a 2.5px focus
+  line, 44px round icon buttons, the bottom sheet's 28px corners, the one States pattern, four face tints per theme.
+  The component table lists the library (`apps/web/src/lib/ui`).
+- **Tag order** (new `themes/tags.json`): level, frequency, word kind, own; at most three pills, the last place "+n".
+- **Re-authentication offer** (new `auth/reauth-offer.json`): which ways the confirm sheet offers — password (+ code
+  or recovery code), passkey, linked-account confirmation — from the route and the person; no server change.
+
+## #60 — Anki import (contract 133)
+
+- **New folder `anki-import/`**: `POST /api/import/anki/preview` and `POST /api/import/anki` read an Anki package or
+  a text export, match notes to dictionary entries and write cards, decks, deck settings and review events (fixtures
+  `fields.json`, `csv.json`, `reviews.json`, `event-ids.json`, `preview.json`, `result.json`).
+- **Uploads** (`uploads/intake.json`): the rule `anki` and the archive kind `anki`.
+- **Errors** (`auth/errors.json`): `anki_import_running`, `anki_import_unsupported`, `anki_import_unreadable`,
+  `anki_import_empty`, `anki_import_too_large`.
+- **Export** (`export/README.md`): the Anki package's `col.conf` names `schedVer: 2` (its learning rows use four
+  buttons; without it a reader takes the v1 scheduler).
+
+## #182 — pitch: Japanese pitch accent (contract 132)
+
+- **New `pitch/`** (`pitch/README.md`): mora segmentation and the reading key (`morae.json`), the downstep → H/L
+  pattern and kind (`patterns.json`), the accents column with several accents and tags (`accents.json`), the
+  `pitch-tsv` pack file (`pack.json`), which rows belong to an entry and the answer of
+  **`GET /api/entries/{id}/pitch`** (`answer.json`); **`GET /api/pitch-packs`** lists the packs' credits.
+- **Packages** (`packages/pack-types.json`, `catalogue.json`, `schemas.json`): the pack type `pitch` (registry
+  `pitch_packs`, one language, uploadable, format `pitch-tsv`) and its data package `pitch.<packId>` with the table
+  `pitch (term, reading, key, accents)`.
+
+## #354 — themes, stages: v0.11.0 tokens, house themes and the study stages (contract 131)
+
+- **Stages** (new `stages/README.md`, `stages/stages.json`): one scale for words and characters — not studied, New,
+  Learning, Young, Mature, Mastered. Words: Mastered = Review with stability ≥ 180 days. Characters: 1–24 New,
+  25–49 Learning, 50–64 Young (new), 65–79 Mature, 80+ Mastered (was 50–79 mature, 80+ learned). Stage ids
+  `unknown`, `fresh`, `learned` become `none`, `new`, `mastered` (`decks/char-mastery.json`; its `stages` cases moved
+  to `stages/stages.json`). Deck numbers' `states` gain `mastered` (`decks/deck-stats.json`); the deck `mastered`
+  count (score ≥ 80) is unchanged; the forecast, the weekly summary and milestones count Mastered as mature.
+- **Derived tokens** (`themes/README.md`, `themes/derive.json`): `mastery` is replaced by `stages` (`none` … `mastered`,
+  `--stage-*`), with Mastered = the accent mixed toward text (`mix`); new `charts` (`--chart-1` … `--chart-4`, fixed per
+  scheme); `hair` follows the scheme (`alpha(line, 41)` light, `alpha(muted, 16)` dark, `alpha(line, 55)` when `line`
+  reaches 7:1). `--mastery-0` … `--mastery-4` are gone.
+- **Built-in themes**: qinqin Day (chrome `#ffffff`, softened grades) and Night (panel `#201533`, raised `#252446`,
+  softened grades) take the v0.11.0 canvas values.
+- **Fixed scale tokens**: `--weight-bold`, `--weight-heavy`, `--font-size-section`, `--tracking-section`,
+  `--control-primary`, `--control-secondary`, `--row-min`, `--outline-width`, `--radius-button`, `--radius-sheet`.
+
+## #213 — headers: the microphone for speaking practice (contract 130)
+
+- **`Permissions-Policy`** (`headers/README.md`, `headers/policy.json`): `microphone=(self)` instead of
+  `microphone=()`, so the app's own pages may ask for the microphone (speaking practice; the pitch is analysed on the
+  device and nothing is uploaded). Other origins and frames still may not; the browser still asks the person.
+
 ## #330 review — backup, storage: a restore's books keep the books quota (contract 126)
 
 - **Personal restore** (`backup/README.md`, `storage/README.md`, `auth/errors.json`): a book file must be a list of

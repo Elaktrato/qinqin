@@ -1,11 +1,11 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
-import { testContext, memoryStorage, type TestContext } from '$lib/testing/context';
-import { defaultReminderSettings, type ReminderSettings } from '$lib/reminders/settings';
-import type { ReminderPlan } from '$lib/reminders/plan';
-import { fakePort } from '$lib/reminders/device/port';
-import { deviceIdKey, type PushEnv } from '$lib/pwa/push';
+import { ApiError } from '#lib/api/client.ts';
+import { testContext, memoryStorage, type TestContext } from '#lib/testing/context.ts';
+import { defaultReminderSettings, type ReminderSettings } from '#lib/reminders/settings.ts';
+import type { ReminderPlan } from '#lib/reminders/plan.ts';
+import { fakePort } from '#lib/reminders/device/port.ts';
+import { deviceIdKey, type PushEnv } from '#lib/pwa/push.ts';
 import NotificationSettings from './NotificationSettings.svelte';
 
 let ctx: TestContext;
@@ -98,7 +98,7 @@ const ready = () => screen.findByRole('switch', { name: 'Send me reminders' });
 describe('NotificationSettings', () => {
 	it('starts off by default and explains that nothing is sent when nothing is due', async () => {
 		setup();
-		expect(((await ready()) as HTMLInputElement).checked).toBe(false);
+		expect((await ready()).getAttribute('aria-checked')).toBe('false');
 		expect(screen.getByText(/nothing is sent when nothing is due/)).toBeTruthy();
 		expect(screen.getByText(/counts only/)).toBeTruthy();
 	});
@@ -115,6 +115,15 @@ describe('NotificationSettings', () => {
 		await ready();
 		await fireEvent.click(screen.getByRole('switch', { name: 'My daily goal' }));
 		await waitFor(() => expect(save).toHaveBeenCalledWith({ kinds: { goal: false } }));
+	});
+
+	it('the People switches (#365) say what is pushed; the bell gets everything', async () => {
+		const { save } = setup();
+		await ready();
+		expect(screen.getByText(/also show in the bell inside the app/)).toBeTruthy();
+		await fireEvent.click(screen.getByRole('switch', { name: 'Cheers' }));
+		await waitFor(() => expect(save).toHaveBeenCalledWith({ people: { cheers: false } }));
+		expect(screen.getByRole('switch', { name: 'Friend requests' }).getAttribute('aria-checked')).toBe('true');
 	});
 
 	it('edits, adds and removes times (one to three), saving the cleaned list', async () => {

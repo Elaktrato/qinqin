@@ -34,7 +34,8 @@ var gatedRoutes = map[string]permissions.Key{
 	"POST /api/library/upload": permissions.UploadTexts,
 	"POST /api/library/import": permissions.UploadTexts,
 
-	"POST /api/account/dictionaries": permissions.ImportDictionaries,
+	"POST /api/account/dictionaries":       permissions.ImportDictionaries,
+	"POST /api/account/dictionaries/check": permissions.ImportDictionaries,
 
 	"POST /api/shared-decks": permissions.PublishDecks,
 
@@ -64,6 +65,7 @@ var gatedRoutes = map[string]permissions.Key{
 
 	// Friends (#236): every route; the server default is the administrator's switch.
 	"GET /api/friends":                      permissions.Social,
+	"GET /api/people/{id}":                  permissions.Social,
 	"PUT /api/friends/sharing":              permissions.Social,
 	"GET /api/friends/candidates":           permissions.Social,
 	"POST /api/friend-requests":             permissions.Social,
@@ -101,6 +103,7 @@ var gatedRoutes = map[string]permissions.Key{
 
 	// Shared mnemonics and notes (#332): every route.
 	"GET /api/entries/{id}/shared-notes":  permissions.ShareNotes,
+	"GET /api/shared-notes":               permissions.ShareNotes,
 	"POST /api/entries/{id}/shared-notes": permissions.ShareNotes,
 	"PUT /api/shared-notes/{id}":          permissions.ShareNotes,
 	"DELETE /api/shared-notes/{id}":       permissions.ShareNotes,

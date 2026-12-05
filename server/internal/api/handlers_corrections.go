@@ -8,6 +8,7 @@ import (
 	"qinqin/internal/corrections"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/model"
+	"qinqin/internal/notify"
 	"qinqin/internal/pack"
 )
 
@@ -227,6 +228,14 @@ func (s *server) correctionDecision(w http.ResponseWriter, r *http.Request, me *
 	if err != nil {
 		correctionFail(w, r, err)
 		return
+	}
+	if d.Action == corrections.ActionApprove && it.Status == corrections.StatusApproved && it.AuthorID() != 0 {
+		// The inbox (#365): the author hears their correction was accepted.
+		detail := ""
+		if it.Group != nil {
+			detail = it.Group.Name
+		}
+		s.inboxAdd(r.Context(), it.AuthorID(), notify.Event{Kind: notify.CorrectionAccepted, Ref: it.ID, Subject: it.Entry.Written, Detail: detail})
 	}
 	writeJSON(w, http.StatusOK, it)
 }

@@ -2,10 +2,10 @@
 // reader's script setting (Chinese only) before tiles are cut or a gap
 // is found.
 
-import { profileOf } from '$lib/languages/profiles';
-import { studyLang } from '$lib/i18n/lang';
-import { prepareVariant, convertText, type Variant } from '$lib/features/reader/variants';
-import { browserStorage, loadPrefs } from '$lib/features/reader/prefs';
+import { profileOf } from '#lib/languages/profiles.ts';
+import { studyLang } from '#lib/i18n/lang.ts';
+import { prepareVariant, convertText, type Variant } from '#lib/features/reader/variants.ts';
+import { browserStorage, loadPrefs } from '#lib/features/reader/prefs.ts';
 import { loadLesson } from './api';
 import { convertLesson } from './exercises';
 import type { Lesson, LessonView } from './types';

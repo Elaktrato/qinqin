@@ -1,16 +1,21 @@
 <script lang="ts">
-	// A text button (design §5): one primary action per view in the soft accent
-	// tint (--primary-wash behind --text); secondary actions a hairline outline or plain text; a filled accent
-	// only where a fill is the needed cue (rare).
+	// A text button (v0.11.0 design §5, #355): one primary action per view, 52px high, filled accent with
+	// --on-accent text; secondary 48px with a 1.5px --line outline; quiet actions are accent text links (`plain`);
+	// destructive actions are text (`tone="danger"`, usually `plain`, at the bottom of a view: ActionPair), never a
+	// big red button. Corners follow the person's corner setting (--radius-button, 18px by default).
 	//
-	// API: <Button variant? tone? type? href? disabled? busy? icon? onclick? …rest>text</Button>
+	// API: <Button variant? tone? type? href? disabled? busy? icon? wide? onclick? …rest>text</Button>
 	//   variant  'secondary' (default) | 'primary' | 'plain' | 'filled'
-	//   tone     'default' | 'danger' (destructive: --readable-bad text, --bad line)
+	//            filled: the same fill as primary at the secondary height, for a second filled action that is not
+	//            the view's primary (rare)
+	//   tone     'default' | 'danger' (destructive: --readable-bad text; secondary keeps a --bad outline) | 'muted'
+//            (a quiet text action beside a destructive one: --readable-muted, e.g. "Leave")
 	//   type     'button' (default) | 'submit' | 'reset'
 	//   form     the id of the form a submit button belongs to (a Dialog action outside its form)
 	//   href     renders a link styled as the button
 	//   busy     aria-busy + disabled while an action runs
 	//   icon     a decorative IconName before the text
+	//   wide     fills the width of its container (the primary at the bottom of a phone view or a sheet)
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 	import Icon from './Icon.svelte';
@@ -18,13 +23,14 @@
 
 	type Props = {
 		variant?: 'primary' | 'secondary' | 'plain' | 'filled';
-		tone?: 'default' | 'danger';
+		tone?: 'default' | 'danger' | 'muted';
 		type?: 'button' | 'submit' | 'reset';
 		form?: string;
 		href?: string;
 		disabled?: boolean;
 		busy?: boolean;
 		icon?: IconName;
+		wide?: boolean;
 		onclick?: (e: MouseEvent) => void;
 		element?: HTMLElement;
 		children: Snippet;
@@ -39,6 +45,7 @@
 		disabled = false,
 		busy = false,
 		icon,
+		wide = false,
 		onclick,
 		element = $bindable(),
 		children,
@@ -47,7 +54,7 @@
 	}: Props = $props();
 
 	const classes = $derived(
-		`button ${variant}${tone === 'danger' ? ' danger' : ''}${className ? ` ${className}` : ''}`
+		`button ${variant}${tone === 'default' ? '' : ` ${tone}`}${wide ? ' wide' : ''}${className ? ` ${className}` : ''}`
 	);
 </script>
 
@@ -75,15 +82,17 @@
 		justify-content: center;
 		gap: var(--space-2);
 		box-sizing: border-box;
-		min-height: 2.25rem;
-		padding: var(--space-2) var(--space-4);
-		border: 1px solid transparent;
-		border-radius: var(--radius);
+		min-height: var(--control-secondary);
+		padding: var(--space-2) var(--space-5);
+		border: var(--outline-width) solid transparent;
+		border-radius: var(--radius-button);
 		background: transparent;
 		color: var(--text);
 		font: inherit;
-		font-weight: var(--weight-medium);
+		font-size: 0.9375rem;
+		font-weight: var(--weight-bold);
 		line-height: var(--line-tight);
+		text-align: center;
 		text-decoration: none;
 		cursor: pointer;
 		transition:
@@ -102,29 +111,39 @@
 		text-underline-offset: 0.2em;
 	}
 	.primary {
-		background: var(--primary-wash);
-		color: var(--text);
-		font-weight: var(--weight-strong);
+		min-height: var(--control-primary);
+		background: var(--accent);
+		color: var(--on-accent);
+		font-size: var(--font-size-m);
 	}
 	.secondary {
-		border-color: var(--hair);
-	}
-	.secondary:hover:not(:disabled) {
 		border-color: var(--line);
 	}
+	.secondary:hover:not(:disabled) {
+		border-color: var(--text);
+	}
+	/* A quiet action: accent text, no box, still a 44px target. */
 	.plain {
+		min-height: var(--hit);
 		padding-inline: var(--space-2);
+		color: var(--reading-accent);
 	}
 	.filled {
 		background: var(--accent);
 		color: var(--on-accent);
-		font-weight: var(--weight-strong);
 	}
 	.danger {
 		color: var(--readable-bad);
 	}
+	.muted {
+		color: var(--readable-muted);
+	}
 	.secondary.danger {
 		border-color: var(--bad);
+	}
+	.wide {
+		display: flex;
+		width: 100%;
 	}
 	.button:disabled {
 		background: transparent;
@@ -137,11 +156,6 @@
 	}
 	.button[aria-busy='true'] {
 		cursor: progress;
-	}
-	@media (pointer: coarse) {
-		.button {
-			min-height: var(--hit);
-		}
 	}
 	@media (forced-colors: active) {
 		.button {

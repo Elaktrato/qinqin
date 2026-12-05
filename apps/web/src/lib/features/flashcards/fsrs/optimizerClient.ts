@@ -1,11 +1,11 @@
 // Starts the optimizer worker and turns its messages into a promise.
 
-import { UserError } from '$lib/api/userError';
+import { UserError } from '#lib/api/userError.ts';
 import type { Dataset } from './dataset';
 import type { OptimizeResult } from './optimize';
 import type { Preview } from './preview';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
-import type { StudyContext } from '$lib/studycore/studyContext';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+import type { StudyContext } from '#lib/studycore/studyContext.ts';
 
 export interface RunOptions {
 	onProgress?: (fraction: number) => void;

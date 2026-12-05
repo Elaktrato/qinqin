@@ -2,6 +2,7 @@ package themes
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
 	"strings"
 	"testing"
@@ -237,5 +238,32 @@ func TestHighContrastThemesReachAAA(t *testing.T) {
 	}
 	if found != 2 {
 		t.Fatalf("%d high-contrast themes, want %s and %s", found, HighContrastLight, HighContrastDark)
+	}
+}
+
+// The stage scale (#354): every built-in theme's Mastered colour is the
+// accent mixed toward text (never the text fallback), at least 3:1 on panel
+// with every accent the picker offers. The chart series are measured on
+// panel and logged (design §6: validated for Day and Night; a chart never
+// relies on colour alone).
+func TestBuiltinStageAndChartTokens(t *testing.T) {
+	for _, p := range Builtin() {
+		for _, th := range p.Themes {
+			for _, key := range AccentChoices(th) {
+				d := Derive(th, key)
+				if d.Stages.Mastered == th.Colors.Text {
+					t.Errorf("%s/%s: Mastered fell back to text", th.ID, key)
+				}
+				if r := Ratio(d.Stages.Mastered, th.Colors.Panel); r < MinGraph {
+					t.Errorf("%s/%s: Mastered %s is %.2f:1 on panel", th.ID, key, d.Stages.Mastered, r)
+				}
+			}
+			d := Derive(th, "")
+			var ratios []string
+			for _, c := range d.Charts {
+				ratios = append(ratios, fmt.Sprintf("%s %.2f", c, Ratio(c, th.Colors.Panel)))
+			}
+			t.Logf("%s charts on panel: %s", th.ID, strings.Join(ratios, ", "))
+		}
 	}
 }

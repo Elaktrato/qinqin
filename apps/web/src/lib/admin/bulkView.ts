@@ -1,7 +1,8 @@
 // The bulk account actions dialog (#316, docs/contracts/auth/admin-bulk.json): what the options mean, what the
 // confirmation says and what goes to the server. The server decides; this only shapes the form.
-import type { BulkPreview, BulkRequest, BulkResult, BulkScope } from '$lib/api/adminUsers';
-import { t } from '$lib/i18n';
+import type { BulkPreview, BulkRequest, BulkResult, BulkScope } from '#lib/api/adminUsers.ts';
+import { t } from '#lib/i18n/index.ts';
+import type { Reauth } from './reauth';
 
 export interface BulkOptions {
 	requireChange: boolean;
@@ -22,18 +23,10 @@ export function canApply(o: BulkOptions): boolean {
 	return o.requireChange || o.signOut;
 }
 
-/**
- * Whether the confirmation asks for a code: the administrator has an authenticator, or a passkey as the second
- * step (then a recovery code), or the server already said code_invalid. Stricter than other admin actions.
- */
-export function bulkNeedsCode(mfa: { totp?: boolean; passkeys?: number } | undefined, sawCodeInvalid: boolean): boolean {
-	return !!mfa?.totp || (mfa?.passkeys ?? 0) > 0 || sawCodeInvalid;
-}
-
 export function bulkRequest(
 	scope: BulkScope,
 	o: BulkOptions,
-	proof: { currentPassword: string; code?: string } | { passkeyConfirmation: string },
+	proof: Reauth,
 	mailConfigured: boolean
 ): BulkRequest {
 	const e = effectiveOptions(o);

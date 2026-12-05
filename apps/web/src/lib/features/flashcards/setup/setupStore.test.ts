@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
-import { memoryStorage } from '$lib/testing/context';
+import { ApiError } from '#lib/api/client.ts';
+import { memoryStorage } from '#lib/testing/context.ts';
 import { defaultSetup } from './setup';
 import { StudySetups, setupCacheKey, setupCacheWorkspace, type StudySetupsDeps } from './setupStore.svelte';
 

@@ -22,19 +22,19 @@ async function answer(page: Page, tones: string): Promise<void> {
 test('a tone-pair round in the Chinese workspace counts as activity', async ({ page, learner }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
 	await page.goto('/practice');
-	await expect(page.getByRole('heading', { level: 2, name: 'Tone pairs' })).toBeVisible();
+	await expect(page.getByRole('link', { name: /^Tone pairs/ })).toBeVisible();
 	await expect(page.getByText('3 new')).toBeVisible();
 	const grid = page.getByRole('region', { name: 'Your tone pairs' });
 	await expect(grid.locator('[data-pair]')).toHaveCount(20);
 	await expect(grid.getByLabel('3-3: not practised yet')).toBeVisible();
 	await expectNoSidewaysScroll(page, '/practice (tone pairs)');
 
-	// Practice is in the navigation of a Chinese workspace.
-	await page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'More' }).click();
-	await expect(page.getByRole('dialog').getByRole('link', { name: 'Practice' })).toBeVisible();
-	await page.keyboard.press('Escape');
+	// Practice is in the Study place of a Chinese workspace (#356).
+	await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Study' }).click();
+	await expect(page.getByRole('list', { name: 'Ways to study' }).getByRole('link', { name: 'Practice' })).toBeVisible();
+	await page.goBack();
 
-	await page.getByRole('link', { name: 'Practise', exact: true }).click();
+	await page.getByRole('link', { name: /^Tone pairs/ }).click();
 	await expect(page).toHaveURL(/\/practice\/tone-pairs$/);
 	await expect(page.getByText('Question 1 of 3')).toBeVisible();
 	await expect(page.locator('.written')).toHaveText('中国');
@@ -68,7 +68,7 @@ test('a tone-pair round in the Chinese workspace counts as activity', async ({ p
 	expect(activity.cells.filter((c) => c.type === 'drill.tone-pairs').reduce((n, c) => n + c.points, 0)).toBe(3);
 
 	// The grid shows each pair's accuracy; the weakest pairs come first in their own round.
-	await page.getByRole('link', { name: 'Back to the drills' }).click();
+	await page.getByRole('link', { name: 'Back to the drills' }).last().click();
 	await expect(grid.getByLabel('2-2: 0% right in the last answer, weak')).toBeVisible();
 	await expect(grid.getByLabel('1-2: 100% right in the last answer, strong')).toBeVisible();
 	await page.getByRole('link', { name: 'Practise my weakest pairs' }).click();
@@ -79,12 +79,11 @@ test('a tone-pair round in the Chinese workspace counts as activity', async ({ p
 	await page.goBack();
 	await expect(page).toHaveURL(/\/practice$/);
 
-	// The drill is a goal choice and a source of the heatmap.
-	await page.goto('/settings?tab=study');
-	await expect(page.locator('#goal-metric option', { hasText: 'Tone pairs' })).toHaveCount(1);
-	await page.goto('/stats');
-	await expect(page.getByText('Tone pairs').first()).toBeVisible();
+	// The drill is a goal choice (the goal sheet, #363) and a source of the heatmap.
+	await page.goto('/stats/goals');
+	await page.getByRole('button', { name: 'Add a goal' }).or(page.getByRole('button', { name: 'Set a daily goal' })).first().click();
+	await expect(page.getByRole('dialog').getByRole('radio', { name: 'Tone pairs' })).toHaveCount(1);
 	// The weekly summary has an activity row for it.
 	await page.goto('/stats/week');
-	await expect(page.getByRole('region', { name: 'Week' }).getByRole('term').filter({ hasText: 'Tone pairs' })).toBeVisible();
+	await expect(page.getByRole('region', { name: 'Your week' }).getByText('Tone pairs', { exact: true })).toBeVisible();
 });

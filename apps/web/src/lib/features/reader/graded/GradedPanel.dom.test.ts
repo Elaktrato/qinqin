@@ -1,11 +1,11 @@
-import { testContext, updateWorkspaces } from '$lib/testing/context';
+import { testContext, updateWorkspaces } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/library', () => ({ gradedCatalogue: vi.fn() }));
+vi.mock('#lib/api/library.ts', () => ({ gradedCatalogue: vi.fn() }));
 
-import { gradedCatalogue } from '$lib/api/library';
-import type { Book, GradedText, Workspace } from '$lib/api/types';
+import { gradedCatalogue } from '#lib/api/library.ts';
+import type { Book, GradedText, Workspace } from '#lib/api/types.ts';
 import fixture from '../../../../../../../docs/contracts/graded/catalogue.json';
 import GradedPanel from './GradedPanel.svelte';
 
@@ -49,13 +49,11 @@ describe('GradedPanel (#231)', () => {
 	it('filters by level', async () => {
 		open();
 		await screen.findByTestId('graded-texts');
-		const select = screen.getByLabelText('Level') as HTMLSelectElement;
+		const group = screen.getByRole('radiogroup', { name: 'Level' });
 		const levels = [...new Set(ZH.map((t) => t.level))];
-		expect([...select.options].map((o) => o.textContent)).toEqual([
-			'All levels',
-			...levels.map((l) => ZH.find((t) => t.level === l)!.levelName)
-		]);
-		await fireEvent.change(select, { target: { value: String(levels[1]) } });
+		const names = levels.map((l) => ZH.find((t) => t.level === l)!.levelName);
+		expect(within(group).getAllByRole('radio').map((o) => o.textContent)).toEqual(['All levels', ...names]);
+		await fireEvent.click(within(group).getByRole('radio', { name: names[1] }));
 		const list = screen.getByTestId('graded-texts');
 		const titles = within(list)
 			.getAllByRole('listitem')

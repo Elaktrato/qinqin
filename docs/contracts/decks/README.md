@@ -9,8 +9,9 @@ Scope: a deck = the live cards whose `deckIds` contain it; overall = the cards i
 deck (General always exists), each counted once.
 
 - `words` = vocab cards of the scope; `cards` = all cards of the scope.
-- State per word = the state of its vocab card's derived schedule: New (never reviewed or FSRS New),
-  Learning (any other non-review state), Young (review, stability < 21 days), Mature (>= 21).
+- State per word = the stage of its vocab card's derived schedule (`stages/README.md`): New (never reviewed or
+  FSRS New), Learning (any other non-review state), Young (review, stability < 21 days), Mature (>= 21),
+  Mastered (>= 180). `states` is `{new, learning, young, mature, mastered, total}`.
 - `studied` = words whose state is not New. `mastered` = words whose card score >= 80 where
   `score = round(100 * log2(1 + stability) / log2(366))` (stability clamped to 0..365 inside the log).
   Reverse and cloze cards never change states, studied or mastered.
@@ -53,7 +54,7 @@ first; a response with `dataSkipped` or `dataRefused` > 0 is a failure.
 ## Character mastery (`char-mastery.json`)
 
 The character map scores every glyph from the cards that contain it (web: `lib/studycore/mastery.ts`
-`masteryFromSchedules`, `stageOf`; `lib/studycore/charGroups.ts` `cellStates`; decoded by `mastery.test.ts` and
+`masteryFromSchedules`; `lib/stages/stages.ts` `charStage`; `lib/studycore/charGroups.ts` `cellStates`; decoded by `mastery.test.ts` and
 `charGroups.test.ts`). Nothing is stored; no server code.
 
 - A card counts for a glyph when its kind is one of `masteryKinds` (`vocab`, `sentence`, `writing`, `tone`;
@@ -63,10 +64,10 @@ The character map scores every glyph from the cards that contain it (web: `lib/s
   counts the card once. The empty string never matches.
 - Card strength = `min(1, log2(1 + max(0, stability)) / log2(1 + 365))` (non-finite stability: 0); the glyph's
   `score` = `round(100 · mean strength)` over its counted cards, `reviewedCards` = their number. A glyph with
-  no counted card is `{score: 0, stage: "unknown", reviewedCards: 0}`; a counted card of stability 0 also
-  gives score 0 and stage `unknown`, with the card counted.
-- Stages (`stages` cases): `0` unknown, `< 25` fresh, `< 50` learning, `< 80` mature, else learned (80 is the
-  mastered threshold, as in `deck-stats.json`).
+  no counted card is `{score: 0, stage: "none", reviewedCards: 0}`; a counted card of stability 0 also
+  gives score 0 and stage `none`, with the card counted.
+- Stages: the score's stage of `stages/stages.json` — `0` none (not studied), 1–24 new, 25–49 learning, 50–64
+  young, 65–79 mature, 80 and up mastered (80 is the mastered threshold, as in `deck-stats.json`).
 - Cells (`cells` cases): a map cell shows the **best** form among its glyph `c` and its variant glyphs `v` —
   the highest score, never a sum; on equal scores the larger `reviewedCards`; that form's card count is shown.
   A form missing from the scores counts as 0.

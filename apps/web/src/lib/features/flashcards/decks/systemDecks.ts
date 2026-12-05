@@ -3,8 +3,8 @@
 // an owned deck uses the deterministic ids below, which every client
 // derives identically (docs/contracts/decks/system-deck-ids.json).
 
-import type { EntryBase, Scheme } from '$lib/api/types';
-import type { DeckSource } from '$lib/studycore/types';
+import type { EntryBase, Scheme } from '#lib/api/types.ts';
+import type { DeckSource } from '#lib/studycore/types.ts';
 
 export interface LevelDeck {
 	kind: 'level';

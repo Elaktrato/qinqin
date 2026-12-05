@@ -43,9 +43,9 @@ docker exec <container> qinqin backup --out /data/backups/qinqin-$(date +%F).tar
 Copying the whole volume of a stopped container also works, without the app. A book added while the backup ran may be left as an orphan file, a book deleted during it may lack its text.
 
 Restoring without the same secret loses the sealed values (the start log counts them; see [Restoring with a
-different `QINQIN_SECRET`](Admin-secrets#restoring-with-a-different-qinqin_secret)): users enter AI keys again, the admin re-enters the SMTP password, and **users with an authenticator can no longer pass the second step**: they sign in with a recovery code, or you reset their two-step sign-in (Settings → Admin → Users).
+different `QINQIN_SECRET`](Admin-secrets#restoring-with-a-different-qinqin_secret)): users enter AI keys again, the admin re-enters the SMTP password, and **users with an authenticator can no longer pass the second step**: they sign in with a recovery code, or you reset their two-step sign-in (Settings → Server admin → Accounts).
 
-A server backup is a copy of everything at that moment, so sessions and [access tokens](API-Access-tokens) revoked after it was taken come back with it. After restoring one, sign everyone out: in Settings → Admin → Users choose **Sign out everywhere** for each user (it ends their sessions and revokes their access tokens), yourself last; or turn on **Require two-factor authentication for everyone** with **Sign everyone else out now**, which ends every other session and revokes every access token (yours too) in one step. People then sign in again and make new tokens.
+A server backup is a copy of everything at that moment, so sessions and [access tokens](API-Access-tokens) revoked after it was taken come back with it. After restoring one, sign everyone out: in Settings → Server admin → Accounts choose **Sign out everywhere** for each user (it ends their sessions and revokes their access tokens), yourself last; or turn on **Require two-factor authentication for everyone** with **Sign everyone else out now**, which ends every other session and revokes every access token (yours too) in one step. People then sign in again and make new tokens.
 
 ## Off-site backups
 

@@ -50,6 +50,17 @@ export function ulid(time) {
 	return head + tail;
 }
 
+/**
+ * A separate session for the app (#377): the web app moves a token it finds in localStorage to the session cookie, and
+ * the move replaces that token. Handing the app the driver's own token would sign the driver's API calls out.
+ */
+export async function appSessionToken(host, username, password) {
+	const res = await fetch(`${host}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username, password, deviceName: 'android-e2e-app' }) });
+	const body = await res.json();
+	if (body.status !== 'ok' || !body.token) throw new Error(`app login ${username}: ${JSON.stringify({ ...body, token: undefined })}`);
+	return body.token;
+}
+
 /** Logs a learner in through the API; returns { token, ws: {ja, zh}, api }. */
 export async function apiLogin(ctx, user) {
 	const res = await fetch(`${ctx.HOST}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: user.username, password: user.password, deviceName: 'android-e2e-api' }) });
@@ -124,6 +135,15 @@ export async function setCardTypes(user, language, cardTypes) {
 	await user.api('/api/sync/push', { cards: [], deckSettings: [{ workspaceId: user.ws[language], deckId: 'general', cardTypes, newOrder: null, extra: {}, updatedAt: stamp, deletedAt: null }], events: [] });
 }
 
+/**
+ * Writes the person's bottom bar (the user-global `nav-layout` row, docs/contracts/settings/nav-layout.json): `bar`
+ * is the pinned sections, shown first; [] is the default five places. A page load reads it.
+ */
+export async function setBar(ctx, user, bar) {
+	const res = await ctx.rawApi(user.token)('/api/rows/nav-layout', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ version: 1, phone: 'bar', bar }) });
+	if (!res.ok) throw new Error(`nav-layout: ${res.status} ${(await res.text()).slice(0, 200)}`);
+}
+
 /** Retries `fn` after relaunching the app when the page died (Google Play services may kill it on the emulator image). */
 export async function resilient(ctx, label, fn, { attempts = 2 } = {}) {
 	let last;
@@ -152,7 +172,7 @@ export async function useLearner(ctx, user) {
 	await ctx.cdp.eval(`(async () => {
 		localStorage.clear();
 		for (const d of (await indexedDB.databases?.()) || []) indexedDB.deleteDatabase(d.name);
-		localStorage.setItem('qinqin.token', ${JSON.stringify(user.token)});
+		localStorage.setItem('qinqin.token', ${JSON.stringify(await appSessionToken(ctx.HOST, user.username, user.password))});
 		location.assign('/');
 	})()`);
 	await sleep(1500);

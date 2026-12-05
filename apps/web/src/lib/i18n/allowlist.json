@@ -146,6 +146,11 @@
 	},
 	{
 		"file": "lib/pwa/sw/pushTexts.ts",
+		"text": "Something new",
+		"reason": "The service worker's English fallback for a push notification when the page has stored no texts (docs/contracts/pwa/README.md, Push notifications); pushTexts.test.ts pins it to messages/en.json."
+	},
+	{
+		"file": "lib/pwa/sw/pushTexts.ts",
 		"text": "Your daily goal",
 		"reason": "The service worker's English fallback for a push notification when the page has stored no texts (docs/contracts/pwa/README.md, Push notifications); pushTexts.test.ts pins it to messages/en.json."
 	},

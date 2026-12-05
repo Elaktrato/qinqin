@@ -170,7 +170,7 @@ func TestAccountsContractFixturesMatchTheServer(t *testing.T) {
 			return st, body
 		},
 		"sessions_revoke": func() (int, any) {
-			return callJSON(t, ts, "POST", "/api/admin/users/"+id()+"/sessions/revoke", alice, nil)
+			return callJSON(t, ts, "POST", "/api/admin/users/"+id()+"/sessions/revoke", alice, map[string]any{"currentPassword": "Secret-pass-1-alice"})
 		},
 		"deletion_preview": func() (int, any) {
 			return callJSON(t, ts, "GET", "/api/admin/users/"+id()+"/deletion-preview", alice, nil)

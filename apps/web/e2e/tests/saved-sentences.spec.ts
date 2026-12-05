@@ -43,7 +43,7 @@ test('a studied word saves its book sentence as a card, and the entry page remov
 	const bookId = await addBook(learner, 'ja', '水の本', [SENTENCE]);
 
 	const sheet = await tapWater(page, bookId);
-	await expect(sheet.getByText('In study')).toBeVisible();
+	await expect(sheet.getByRole('button', { name: '水 is in study' })).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the reader sheet with Save this sentence');
 	await sheet.getByRole('button', { name: 'Save this sentence for 水' }).click();
 	await expect(sheet.getByText('Sentence saved as a new card.')).toBeVisible();

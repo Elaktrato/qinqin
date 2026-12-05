@@ -5,7 +5,8 @@ on:
     branches: [main, develop]
     tags: ["v*"]
   pull_request:
-    branches: [main, develop]
+    # feature/**: the integration branches (feature/v0.11.0), so every issue PR into one runs the same checks (#406).
+    branches: [main, develop, "feature/**"]
 
 # Least privilege by default; the image job asks for packages: write itself.
 permissions:
@@ -21,7 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
           cache: npm
@@ -121,7 +122,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
           cache: npm
@@ -158,6 +159,14 @@ jobs:
         env:
           QINQIN_E2E_REUSE_BUILD: "1"
         run: npm run e2e
+      - name: Where the screenshot baselines differ
+        if: failure()
+        working-directory: apps/web
+        run: |
+          node e2e/screenshots/diff-report.mjs e2e/test-results
+          # One actual shot as base64, so the runner's rendering can be compared without the artifact.
+          f=$(find e2e/test-results -path '*qinqin-day*' -name 'home.phone-actual.png' | head -1)
+          if [ -n "$f" ]; then echo "BEGIN-SHOT $f"; base64 -w 0 "$f"; echo; echo "END-SHOT"; fi
       - name: Upload the failure artifacts
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -169,8 +178,74 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+  # The browser add-on's gate (#406): a named check of its own on every PR, so a redesign PR that breaks the add-on
+  # (a renamed lib/ui part, a token, a module behind lib/features/reader/addon/index.ts) fails here by name. The
+  # add-on's unit tests and the folder rule that keeps it on its entry point, the build test (two builds,
+  # byte-identical zips; it must run, not skip), and the end-to-end spec with the unpacked add-on in Chromium.
+  addon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - name: Install web dependencies
+        working-directory: apps/web
+        run: |
+          npm ci
+          npx svelte-kit sync
+      - name: Add-on unit tests and its entry point rule
+        working-directory: apps/web
+        run: npx vitest run src/lib/features/reader/addon tests/repo/folderRules.test.ts
+      - name: Add-on build test
+        run: |
+          node --test --test-reporter=spec scripts/build-extension.test.mjs | tee addon-build-test.log
+          grep -q 'skipped 0' addon-build-test.log || { echo "::error::the add-on build test was skipped"; exit 1; }
+      - name: Playwright version
+        id: playwright
+        working-directory: apps/web
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - name: Install Chromium
+        working-directory: apps/web
+        run: |
+          npx playwright install chromium
+          npx playwright install-deps chromium
+      - name: Build web
+        working-directory: apps/web
+        run: npm run build
+      - name: Add-on end-to-end test
+        working-directory: apps/web
+        env:
+          QINQIN_E2E_REUSE_BUILD: "1"
+        run: npx playwright test -c e2e --project=chromium tests/browser-addon.spec.ts
+      - name: Upload the failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: addon-failure
+          path: |
+            apps/web/e2e/test-results/
+            apps/web/e2e/playwright-report/
+          retention-days: 7
+          if-no-files-found: ignore
+
   image:
-    needs: [test, e2e]
+    needs: [test, e2e, addon]
     # Develop pushes are test-only; images publish from main and release tags.
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: ubuntu-latest
@@ -241,7 +316,7 @@ jobs:
             BUILD_DATE=${{ steps.build.outputs.date }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
       - name: Trivy's ignore file from the exceptions
@@ -251,7 +326,7 @@ jobs:
       - name: Scan the image
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          version: v0.70.0
+          version: v0.77.0
           scan-type: image
           image-ref: qinqin:release-scan
           scanners: vuln
@@ -279,7 +354,7 @@ jobs:
       - name: SBOM (SPDX)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          version: v0.70.0
+          version: v0.77.0
           skip-setup-trivy: true
           scan-type: image
           image-ref: qinqin:release-scan
@@ -288,7 +363,7 @@ jobs:
       - name: SBOM (CycloneDX)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          version: v0.70.0
+          version: v0.77.0
           skip-setup-trivy: true
           scan-type: image
           image-ref: qinqin:release-scan

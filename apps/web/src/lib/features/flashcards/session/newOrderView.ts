@@ -5,10 +5,10 @@
 // administrator's Settings, Data page and the licence page — never to a
 // download. Components stay thin: every decision is here.
 
-import type { FrequencyPack, Scheme } from '$lib/api/types';
-import { t } from '$lib/i18n';
-import { languageLabel } from '$lib/languages';
-import { ADDED, parseNewOrder, type NewOrder, type SessionNewOrder } from '$lib/studycore/newOrder';
+import type { FrequencyPack, Scheme } from '#lib/api/types.ts';
+import { t } from '#lib/i18n/index.ts';
+import { languageLabel } from '#lib/languages/index.ts';
+import { ADDED, parseNewOrder, type NewOrder, type SessionNewOrder } from '#lib/studycore/newOrder.ts';
 
 export interface OrderChoice {
 	value: string;

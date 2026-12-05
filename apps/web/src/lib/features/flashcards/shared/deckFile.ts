@@ -13,7 +13,7 @@ export const LIMITS = {
 	fileBytes: 1048576
 } as const;
 export const LICENCES = ['CC-BY-4.0', 'CC-BY-SA-4.0', 'CC0-1.0'] as const;
-export const CARD_TYPES = ['reverse', 'cloze', 'listening', 'dictation'] as const;
+export const CARD_TYPES = ['reverse', 'cloze', 'listening', 'dictation', 'speaking'] as const;
 
 export interface DeckWord {
 	written: string;

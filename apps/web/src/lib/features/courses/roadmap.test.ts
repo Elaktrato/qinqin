@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { StudyEvent } from '$lib/events';
+import type { StudyEvent } from '#lib/events/index.ts';
 import { courseState } from './progress';
 import { MILESTONE_WORDS, lessonLabel, roadmap, titleText } from './roadmap';
 import { testCourse } from './testing/course';

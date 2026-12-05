@@ -62,21 +62,53 @@ func (k KindSwitches) On(kind Kind) bool {
 	return false
 }
 
+// PeopleSwitches say which notification items (#365, docs/contracts/notifications/)
+// are told outside the app, through the push channel; the inbox gets every item.
+type PeopleSwitches struct {
+	FriendRequests bool `json:"friendRequests"`
+	Cheers         bool `json:"cheers"`
+	Social         bool `json:"social"`     // replies, comments and upvotes
+	Journal        bool `json:"journal"`    // journal corrections and comments (#59's push and email)
+	Challenges     bool `json:"challenges"` // a group challenge's start, halfway and last day (#364 part 2)
+}
+
+// PeopleSwitchNames lists the switch names in their order.
+var PeopleSwitchNames = []string{"friendRequests", "cheers", "social", "journal", "challenges"}
+
+// On reports a switch by its name (unknown: off).
+func (p PeopleSwitches) On(name string) bool {
+	switch name {
+	case "friendRequests":
+		return p.FriendRequests
+	case "cheers":
+		return p.Cheers
+	case "social":
+		return p.Social
+	case "journal":
+		return p.Journal
+	case "challenges":
+		return p.Challenges
+	}
+	return false
+}
+
 // Settings is the parsed `reminders` row.
 type Settings struct {
-	Enabled  bool         `json:"enabled"`
-	Kinds    KindSwitches `json:"kinds"`
-	Times    []string     `json:"times"`
-	Quiet    *Quiet       `json:"quiet"`
-	Channels Channels     `json:"channels"`
+	Enabled  bool           `json:"enabled"`
+	Kinds    KindSwitches   `json:"kinds"`
+	Times    []string       `json:"times"`
+	Quiet    *Quiet         `json:"quiet"`
+	Channels Channels       `json:"channels"`
+	People   PeopleSwitches `json:"people"`
 }
 
 // DefaultSettings are what no row, or a row that is not understood, reads as.
 func DefaultSettings() Settings {
 	return Settings{
-		Kinds: KindSwitches{true, true, true},
-		Times: []string{"18:00"},
-		Quiet: &Quiet{Start: "22:00", End: "08:00"},
+		Kinds:  KindSwitches{true, true, true},
+		Times:  []string{"18:00"},
+		Quiet:  &Quiet{Start: "22:00", End: "08:00"},
+		People: PeopleSwitches{true, true, true, true, true},
 	}
 }
 
@@ -181,6 +213,10 @@ func ParseSettings(raw json.RawMessage) Settings {
 	}
 	if c := objectOf(m["channels"]); c != nil {
 		s.Channels = Channels{boolOr(c, "email", false), boolOr(c, "push", false), boolOr(c, "device", false)}
+	}
+	if p := objectOf(m["people"]); p != nil {
+		s.People = PeopleSwitches{boolOr(p, "friendRequests", true), boolOr(p, "cheers", true), boolOr(p, "social", true),
+			boolOr(p, "journal", true), boolOr(p, "challenges", true)}
 	}
 	return s
 }

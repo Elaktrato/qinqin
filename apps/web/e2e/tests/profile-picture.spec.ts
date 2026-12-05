@@ -48,7 +48,7 @@ function png(w: number, h: number): Buffer {
 }
 
 test('a learner uploads a profile picture and sees it in the top bar', async ({ page, learner, server }) => {
-	await page.goto('/settings?tab=account');
+	await page.goto('/profile/edit');
 	const accountMenu = page.getByRole('button', { name: 'Account menu' });
 	await expect(accountMenu).toContainText(learner.username[0].toUpperCase());
 	await expect(accountMenu.locator('img')).toHaveCount(0);

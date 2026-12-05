@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { goto } from '$app/navigation';
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { page } from '$app/state';
-	import { fetchCharacters } from '$lib/api/characters';
-	import { fetchComponents, type ComponentIndex } from '$lib/api/components';
-	import type { CharRow } from '$lib/api/types';
-	import { dictionaryHint } from '$lib/languages/coverage';
-	import { languageLabel, usesHan } from '$lib/languages';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { primaryLanguage, radicalTable } from '$lib/radicals/kangxi';
-	import { buildIndex, isEmpty, lookup, pickerParts, RESULT_CAP, type Selection } from '$lib/radicals/lookup';
+	import { fetchCharacters } from '#lib/api/characters.ts';
+	import { fetchComponents, type ComponentIndex } from '#lib/api/components.ts';
+	import type { CharRow } from '#lib/api/types.ts';
+	import { dictionaryHint } from '#lib/languages/coverage.ts';
+	import { languageLabel, usesHan } from '#lib/languages/index.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { primaryLanguage, radicalTable } from '#lib/radicals/kangxi.ts';
+	import { buildIndex, isEmpty, lookup, pickerParts, RESULT_CAP, type Selection } from '#lib/radicals/lookup.ts';
 	import {
 		selectionChips,
 		statusLine,
@@ -20,11 +20,15 @@
 		toggleStrokes,
 		typedOptions,
 		type TypedOption
-	} from '$lib/radicals/selection';
-	import { partsHref, selectionFromParams } from '$lib/radicals/url';
-	import { Button, Field, Section } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
-	import { useSession } from '$lib/context/context';
+	} from '#lib/radicals/selection.ts';
+	import { partsHref, selectionFromParams } from '#lib/radicals/url.ts';
+	import { Button, Field, PageHead, Section } from '#lib/ui/index.ts';
+	import StageMark from '#lib/ui/StageMark.svelte';
+	import { charStager, type StagesOf } from '#lib/search/charStages.ts';
+	import type { Stage } from '#lib/stages/stages.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 	const app = useApp();
 
@@ -68,6 +72,25 @@
 	const index = $derived(buildIndex(chars ?? [], comps.chars));
 	const result = $derived(lookup(index, sel, { cap: showAllResults ? Infinity : RESULT_CAP }));
 	const table = $derived(radicalTable(lang ?? ''));
+
+	// Each result is a stage mark (#361): your stage of the character, from the shared mastery (the map's).
+	let stagesOf = $state.raw<StagesOf | null>(null);
+	$effect(() => {
+		const ws = session.workspaces.current?.id;
+		stagesOf = null;
+		if (ws === undefined || !app.auth.token) return;
+		let live = true;
+		void charStager(session, ws).then(
+			(of) => {
+				if (live) stagesOf = of;
+			},
+			() => {}
+		);
+		return () => {
+			live = false;
+		};
+	});
+	const stages = $derived(stagesOf ? stagesOf(result.groups.flatMap((g) => g.cells.map((c) => c.c))) : new Map<string, Stage>());
 	const picker = $derived(pickerParts(comps.parts, result.availableParts, showAllParts));
 	const strokeChips = $derived(
 		sel.s !== undefined && !result.availableStrokes.includes(sel.s)
@@ -78,7 +101,7 @@
 
 	function go(next: Selection): void {
 		showAllResults = false;
-		goto(partsHref(next), { keepFocus: true, noScroll: true }).catch(() => {});
+		goto(partsHref(next), { reset: false }).catch(() => {});
 	}
 
 	function submitTyped(event: SubmitEvent): void {
@@ -101,8 +124,7 @@
 </svelte:head>
 
 <div class="page-body parts-page">
-	<h1>{t('search.parts.heading')}</h1>
-	<p><a href="/search">{t('search.parts.back')}</a></p>
+	<PageHead title={t('search.parts.heading')} back="/search" backLabel={t('search.backToDictionary')} />
 
 	{#if lang === null}
 		{#if session.workspaces.loaded}
@@ -241,7 +263,9 @@
 							<h3 class="result-label">{strokesLabel(group.s)}</h3>
 							<ul class="cells">
 								{#each group.cells as cell (cell.i)}
-									<li><a class="cell" href={`/entry/${cell.i}`} title={cell.m ?? ''}>{cell.c}</a></li>
+									<li class="cell">
+										<StageMark glyph={cell.c} stage={stages.get(cell.c) ?? 'none'} lang={studyLang(lang ?? undefined)} href={`/entry/${cell.i}`} size={22} />
+									</li>
 								{/each}
 							</ul>
 						</li>
@@ -318,10 +342,6 @@
 		cursor: default;
 	}
 
-	.cell:focus-visible {
-		outline: 2px solid var(--focus-colour);
-		outline-offset: 2px;
-	}
 
 	.status {
 		margin-top: 1.25rem;
@@ -349,21 +369,9 @@
 
 	.cell {
 		display: flex;
-		align-items: center;
 		justify-content: center;
-		aspect-ratio: 1;
-		min-height: 2.75rem;
-		border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
-		border-radius: 0.3rem;
-		font-size: 1.3rem;
-		line-height: 1;
-		text-decoration: none;
-		color: inherit;
 	}
 
-	.cell:hover {
-		border-color: currentColor;
-	}
 
 	.hint,
 	.note {

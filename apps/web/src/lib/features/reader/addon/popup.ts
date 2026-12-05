@@ -2,7 +2,7 @@
 // check (options.ts checkServer), the trigger hint, and where Search and Help lead. Pure; popupModel.svelte.ts holds
 // the state and AddonPopup.svelte draws it.
 
-import type { Workspace } from '$lib/api/types';
+import type { Workspace } from '#lib/api/types.ts';
 import { pickWorkspace, type CheckResult } from './options';
 import { readSettings, type AddonSettings, type TriggerKey } from './settings';
 
@@ -54,6 +54,16 @@ export function searchUrl(server: string, query: string): string | null {
 	const q = query.trim();
 	if (q === '' || server === '') return null;
 	return `${server}/search?q=${encodeURIComponent(q)}`;
+}
+
+/** serverHost: the stored server's host for the panel's head line ("qinqin.example.org"); '' without a server. */
+export function serverHost(server: string): string {
+	if (server === '') return '';
+	try {
+		return new URL(server).host;
+	} catch {
+		return '';
+	}
 }
 
 /** withWorkspace: the stored settings with another workspace, everything else kept as it is read. */

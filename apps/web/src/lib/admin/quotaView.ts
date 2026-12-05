@@ -1,7 +1,7 @@
 // Pure logic of the storage quotas (#317, docs/contracts/storage/quotas.json): the admin's quota forms and the
 // user's own usage. Limits are bytes; the forms edit them in megabytes (decimal, as formatSize shows them).
-import { labelRecord, t } from '$lib/i18n';
-import { QUOTA_KEYS, type MyStorage, type QuotaKey, type QuotaLimits } from '$lib/api/adminStorage';
+import { labelRecord, t } from '#lib/i18n/index.ts';
+import { QUOTA_KEYS, type MyStorage, type QuotaKey, type QuotaLimits } from '#lib/api/adminStorage.ts';
 import { formatSize } from './storageView';
 
 export const QUOTA_KEY_LABELS: Readonly<Record<QuotaKey, string>> = labelRecord({

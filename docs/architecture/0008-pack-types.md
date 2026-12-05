@@ -15,7 +15,7 @@ the types; the type's behaviour, the manifest, pack loading and the not-found er
 manifest, `packs` held a twelve-way `errors.Is` chain, and the registry rows were written in three different
 ways (some rewrote every row on every import). #192 made one pack system; the plan is
 `docs/superpowers/plans/2026-11-24-pack-system.md`. #179 (measure words) and #182 (pitch accent) may add
-types. #179 decided against a pack type (its plan's Ruling): the Chinese measure words are read from the installed CC-CEDICT at request time, and the Japanese counters table is project data embedded in `server/internal/counters`, like the Starter lists. #216 added `images` (pictures and a word mapping) as the last row, the way the record asks of a type that only adds; #274 gave it its data package (`images`), steps 6 and 7 below; #221 appended `course` (one course's skeleton, no data package) after it, and #230 `origins` (character origins, no data package, served per entry) after that.
+types. #179 decided against a pack type (its plan's Ruling): the Chinese measure words are read from the installed CC-CEDICT at request time, and the Japanese counters table is project data embedded in `server/internal/counters`, like the Starter lists. #216 added `images` (pictures and a word mapping) as the last row, the way the record asks of a type that only adds; #274 gave it its data package (`images`), steps 6 and 7 below; #221 appended `course` (one course's skeleton, no data package) after it, and #230 `origins` (character origins, no data package, served per entry) after that. #182 appended `pitch` (Japanese pitch accent, format `pitch-tsv`, served per entry and as the data package `pitch`) last.
 
 ## Decision
 

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "rule": "anki-import/fields",
+  "limits": { "maxWordRunes": 64 },
+  "clean": [
+    { "name": "plain text is trimmed", "html": true, "input": "  学习 ", "expect": "学习" },
+    { "name": "tags are removed, entities decoded", "html": true, "input": "<b>学习</b> &amp; <i>复习</i>", "expect": "学习 & 复习" },
+    { "name": "a line break or block tag is a space", "html": true, "input": "猫<br>ねこ<div>cat</div>", "expect": "猫 ねこ cat" },
+    { "name": "script and style blocks go with their content", "html": true, "input": "<style>.a{}</style>水<script>alert(1)</script>", "expect": "水" },
+    { "name": "ruby annotations go: the base stays", "html": true, "input": "<ruby>漢<rp>(</rp><rt>かん</rt><rp>)</rp></ruby>字", "expect": "漢字" },
+    { "name": "sound references are removed", "html": true, "input": "水[sound:shui3.mp3]", "expect": "水" },
+    { "name": "image tags are removed", "html": true, "input": "<img src=\"cat.jpg\">猫", "expect": "猫" },
+    { "name": "non-breaking and ideographic spaces fold into one space", "html": true, "input": "a&nbsp;&nbsp;b\u3000c", "expect": "a b c" },
+    { "name": "control and bidi characters are removed", "html": true, "input": "水\u0007\u202e火", "expect": "水火" },
+    { "name": "text is NFC", "html": false, "input": "cafe\u0301", "expect": "café" },
+    { "name": "without html, tags stay text", "html": false, "input": "a<b>c", "expect": "a<b>c" },
+    { "name": "without html, sound references still go", "html": false, "input": "猫 [sound:neko.mp3]", "expect": "猫" }
+  ],
+  "furigana": [
+    { "name": "one bracket", "input": "日本[にほん]", "written": "日本", "reading": "にほん" },
+    { "name": "okurigana after the bracket", "input": "食[た]べる", "written": "食べる", "reading": "たべる" },
+    { "name": "a space starts a new base and is dropped", "input": "日本[にほん] 語[ご]", "written": "日本語", "reading": "にほんご" },
+    { "name": "Anki's rule: the base runs back to the last space", "input": "これは日本[にほん]", "written": "これは日本", "reading": "にほん" },
+    { "name": "no brackets: no furigana", "input": "日本", "written": "日本", "reading": null },
+    { "name": "an empty bracket is no furigana", "input": "日本[]", "written": "日本[]", "reading": null }
+  ],
+  "cloze": [
+    { "name": "the c1 text", "input": "我{{c1::学习}}中文", "answer": "学习" },
+    { "name": "a hint is not the answer", "input": "{{c1::猫::animal}}がいる", "answer": "猫" },
+    { "name": "c2 alone has no c1", "input": "{{c2::水}}", "answer": null },
+    { "name": "the first c1 wins", "input": "{{c1::<b>水</b>}} and {{c1::火}}", "answer": "<b>水</b>" },
+    { "name": "no cloze", "input": "水", "answer": null }
+  ],
+  "guess": [
+    { "name": "Expression and Reading", "fields": ["Expression", "Meaning", "Reading"], "sortField": 0, "cloze": false, "written": 0, "reading": 2 },
+    { "name": "names compare without case and spaces", "fields": ["English", " hanzi ", "PINYIN"], "sortField": 0, "cloze": false, "written": 1, "reading": 2 },
+    { "name": "Front and Back: Front, no reading", "fields": ["Front", "Back"], "sortField": 0, "cloze": false, "written": 0, "reading": null },
+    { "name": "unknown names: the sort field", "fields": ["A", "B", "C"], "sortField": 1, "cloze": false, "written": 1, "reading": null },
+    { "name": "the first written name in the list wins over a later field", "fields": ["Front", "Word"], "sortField": 0, "cloze": false, "written": 1, "reading": null },
+    { "name": "a cloze note type: Text", "fields": ["Back Extra", "Text"], "sortField": 0, "cloze": true, "written": 1, "reading": null },
+    { "name": "Japanese field names", "fields": ["単語", "読み", "意味"], "sortField": 0, "cloze": false, "written": 0, "reading": 1 },
+    { "name": "qinqin's own CSV columns", "fields": ["card_id", "entry_id", "kind", "written", "reading", "meaning"], "sortField": 0, "cloze": false, "written": 3, "reading": 4 }
+  ],
+  "writtenNames": ["word", "expression", "vocab", "vocabulary", "kanji", "hanzi", "simplified", "traditional", "written", "term", "headword", "japanese", "chinese", "単語", "語彙", "漢字", "词", "单词", "詞", "單詞", "front"],
+  "readingNames": ["reading", "pinyin", "kana", "furigana", "hiragana", "yomi", "pronunciation", "zhuyin", "読み", "よみ", "かな", "拼音", "注音"]
+}

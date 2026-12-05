@@ -3,12 +3,12 @@
 // study data.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { newSession, studyContext, type TestContext } from '$lib/testing/context';
-import { loadStudyData } from '$lib/studycore/data';
-import { DEFAULT_LEECH_POLICY, LEECH_POLICY_KEY } from '$lib/studycore/leech';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
-import * as build from '$lib/testing/study';
-import { WORKSPACE_ID, card, deck, isPush, itemsOf, jsonResponse, pluginRow, rawResponse, useStudyStoreMocks, writtenRows } from '$lib/testing/studyFetch';
+import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
+import { loadStudyData } from '#lib/studycore/data.ts';
+import { DEFAULT_LEECH_POLICY, LEECH_POLICY_KEY } from '#lib/studycore/leech.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+import * as build from '#lib/testing/study.ts';
+import { WORKSPACE_ID, card, deck, isPush, itemsOf, jsonResponse, pluginRow, rawResponse, useStudyStoreMocks, writtenRows } from '#lib/testing/studyFetch.ts';
 import { catchUpLeeches, lapsesByCard, markLeeches } from './leeches';
 
 let ctx: TestContext = studyContext();

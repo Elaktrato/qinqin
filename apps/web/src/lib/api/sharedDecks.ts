@@ -1,6 +1,7 @@
 // Shared decks (#142, docs/contracts/shared-decks/): publish a deck as a list of words, browse and preview what
 // others shared, import it (the copy is planned here and pushed through sync), the deck file, unpublish, and a
 // server administrator's approval queue and takedown.
+import type { Reauth } from '#lib/admin/reauth.ts';
 import { api } from './client';
 
 export type SharedDeckStatus = 'published' | 'pending' | 'file';
@@ -122,8 +123,9 @@ export function approveSharedDeck(id: number): Promise<{ deck: SharedDeck }> {
 	return api(`/api/admin/shared-decks/${id}/approve`, { method: 'POST' });
 }
 
-export function takeDownSharedDeck(id: number): Promise<void> {
-	return api(`/api/admin/shared-decks/${id}`, { method: 'DELETE' });
+/** A server admin takes a deck down; re-authenticated (#367). */
+export function takeDownSharedDeck(id: number, reauth: Reauth): Promise<void> {
+	return api(`/api/admin/shared-decks/${id}`, { method: 'DELETE', body: { ...reauth } });
 }
 
 // Ratings and comments (#336, docs/contracts/shared-decks/README.md): only people who imported a deck here rate

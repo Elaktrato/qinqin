@@ -4,7 +4,7 @@
 
 import { randomBytes } from 'node:crypto';
 import { expect, test } from '../support/fixtures';
-import { Api } from '../support/api';
+import { Api, sessionState } from '../support/api';
 import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
@@ -37,19 +37,19 @@ test('a teacher assigns a text; a student marks it done; the teacher sees who is
 	const book = (await imported.json()) as { id: number };
 	await learner.api.call('PUT', `/api/library/books/${book.id}/share`, { groups: [{ id: group.id, highlights: false }] });
 
-	// The teacher assigns it on the group page.
-	await page.goto(`/groups/${group.id}`);
-	await expect(page.getByRole('heading', { name: msg('groups.class.title'), exact: true })).toBeVisible();
-	await page.getByRole('combobox', { name: msg('groups.class.assign.kind'), exact: true }).selectOption('text');
-	await page.getByRole('combobox', { name: msg('groups.class.assign.target'), exact: true }).selectOption({ label: title });
-	await page.getByLabel(msg('groups.class.field.due'), { exact: true }).fill('2099-01-10');
+	// The teacher assigns it on the class page, in the sheet.
+	await page.goto(`/groups/${group.id}/class`);
+	await expect(page.getByRole('heading', { level: 1, name: msg('groups.class.page.title', { name }) })).toBeVisible();
+	await page.getByRole('button', { name: msg('groups.class.page.assignNew') }).click();
+	const sheet = page.getByRole('dialog', { name: msg('groups.class.assign.titleNamed', { name }) });
+	await sheet.getByRole('radio', { name: msg('groups.class.kind.text'), exact: true }).click();
+	await sheet.getByRole('radio', { name: title }).click();
+	await sheet.getByRole('radio', { name: msg('groups.class.assign.dueDate'), exact: true }).click();
+	await sheet.getByLabel(msg('groups.class.field.due'), { exact: true }).fill('2099-01-10');
 	// Leave the field first: on a touch screen a focused field counts as the keyboard being open and the bottom bar
-	// steps aside (lib/frame/keyboard.ts). A click straight from the field blurs it on mousedown, the bar comes back
-	// over the Assign button before mouseup, and the click never reaches the button.
+	// steps aside (lib/frame/keyboard.ts).
 	await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-	await expect(page.locator('html')).not.toHaveAttribute('data-keyboard');
-	await page.getByRole('button',{ name: msg('groups.class.assign.submit'), exact: true }).click();
-	await expect(page.getByRole('status').filter({ hasText: msg('groups.class.assign.done') })).toBeVisible();
+	await sheet.getByRole('button', { name: msg('groups.class.assign.submit'), exact: true }).click();
 	await expect(page.getByText(msg('groups.class.doneCount', { done: 0, total: 1 }))).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the class page as its teacher');
 
@@ -58,12 +58,12 @@ test('a teacher assigns a text; a student marks it done; the teacher sees who is
 		viewport: PHONE,
 		hasTouch: true,
 		isMobile: true,
-		storageState: { cookies: [], origins: [{ origin: baseURL!, localStorage: [{ name: 'qinqin.token', value: stu.token }] }] }
+		storageState: await sessionState(baseURL!, username, password)
 	});
 	const stuPage = await ctx.newPage();
 	await stuPage.goto('/assignments');
 	await expect(stuPage.getByRole('heading', { level: 1, name: msg('groups.class.mine.title') })).toBeVisible();
-	await expect(stuPage.getByRole('link', { name: title })).toHaveAttribute('href', '/reader');
+	await expect(stuPage.getByRole('link', { name: new RegExp(title) })).toHaveAttribute('href', '/reader');
 	await expectNoSidewaysScroll(stuPage, 'Assigned to me');
 	await stuPage.getByRole('button', { name: msg('groups.class.markNamed', { title }) }).click();
 	await expect(stuPage.getByText(msg('groups.class.marked', { title }))).toBeVisible();
@@ -72,5 +72,5 @@ test('a teacher assigns a text; a student marks it done; the teacher sees who is
 	// The teacher sees one of one done.
 	await page.reload();
 	await expect(page.getByText(msg('groups.class.doneCount', { done: 1, total: 1 }))).toBeVisible();
-	await expect(page.getByTestId('class-progress')).toContainText(username);
+	await expect(page.getByText(username)).toBeVisible();
 });

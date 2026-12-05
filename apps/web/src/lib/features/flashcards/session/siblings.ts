@@ -3,8 +3,9 @@
 // involved. Pure and derived from the review log; nothing is rescheduled
 // or written. Rule and fixtures: docs/contracts/cards/.
 
-import type { StudyDay } from '$lib/time/studyDay';
-import { CARD_KINDS, OPT_IN_KINDS, type OptInKind, type ReviewEvent, type StudyCard, type StudyCardKind } from '$lib/studycore/types';
+import type { StudyDay } from '#lib/time/studyDay.ts';
+import { isBuriedOn } from '#lib/studycore/bury.ts';
+import { CARD_KINDS, OPT_IN_KINDS, type OptInKind, type ReviewEvent, type StudyCard, type StudyCardKind } from '#lib/studycore/types.ts';
 
 /** Whether answering `answered` buries a card of kind `other` (same word). */
 export function buries(answered: StudyCardKind, other: StudyCardKind): boolean {
@@ -60,10 +61,13 @@ export function answeredEntriesToday(input: BuryInput): Map<number, StudyCardKin
 	return out;
 }
 
-/** buriedNow: the cards (and virtual `kind:entry` keys) buried at `now`. */
+/** buriedNow: the cards (and virtual `kind:entry` keys) buried at `now`: by a sibling's answer today or by the learner. */
 export function buriedNow(input: BuryInput): Buried {
 	const cardIds = new Set<string>();
 	const keys = new Set<string>();
+	// Cards the learner buried for today ("Not today", #359; docs/contracts/study/bury.json): only the card itself.
+	const today = input.studyDay.dayOf(input.now.getTime());
+	for (const card of input.cards) if (isBuriedOn(card, today)) cardIds.add(card.id);
 	const answered = answeredToday(input);
 	if (answered.size === 0) return { cardIds, keys };
 	for (const card of input.cards) {

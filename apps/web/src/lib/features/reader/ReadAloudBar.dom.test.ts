@@ -1,8 +1,8 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushSync } from 'svelte';
-import type { SpeakEnd, VoiceCheck, VoiceSource } from '$lib/audio/voice';
+import type { SpeakEnd, VoiceCheck, VoiceSource } from '#lib/audio/voice.ts';
 import ReadAloudBar from './ReadAloudBar.svelte';
 import { planRange } from './readAloud';
 import { ReadAloudPlayer } from './readAloudPlayer.svelte';
@@ -54,6 +54,16 @@ describe('ReadAloudBar', () => {
 		expect(screen.getByText('Paused')).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: 'Next sentence' }));
 		expect(player.current?.text).toBe('二。');
+	});
+
+	it('says which sentence is read, as words and a line; Pause is the filled control (#362 part 2)', async () => {
+		const { player } = await mount();
+		const line = screen.getByRole('progressbar', { name: 'Read aloud' });
+		expect(line.getAttribute('aria-valuetext')).toBe('Sentence 1 of 2');
+		expect(screen.getByRole('button', { name: 'Pause' }).className).toContain('filled');
+		await fireEvent.click(screen.getByRole('button', { name: 'Next sentence' }));
+		expect(player.index).toBe(1);
+		expect(screen.getByRole('progressbar', { name: 'Read aloud' }).getAttribute('aria-valuetext')).toBe('Sentence 2 of 2');
 	});
 
 	it('offers the speed steps and the shadowing switch with its explanation', async () => {

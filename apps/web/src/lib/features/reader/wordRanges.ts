@@ -4,8 +4,8 @@
 // character produce nothing, and neither do function words (particles, the
 // copula: `function`, docs/contracts/segment/). Contract:
 // docs/contracts/reader/coverage.json (the token rule) and word-states.json.
-import type { SegmentMatch } from '$lib/api/types';
-import { familiarity, type KnownIndex } from '$lib/studycore/known';
+import type { SegmentMatch } from '#lib/api/types.ts';
+import { familiarity, type KnownIndex } from '#lib/studycore/known.ts';
 
 export type WordState = 'new' | 'learning';
 

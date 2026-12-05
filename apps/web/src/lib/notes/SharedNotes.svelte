@@ -7,8 +7,8 @@
 	//
 	// API: <SharedNotes entryId entryLanguage workspaceId oncopied />
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { myGroups, type GroupView } from '$lib/api/groups';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { myGroups, type GroupView } from '#lib/api/groups.ts';
 	import {
 		editSharedNote,
 		loadSharedNotes,
@@ -16,11 +16,11 @@
 		voteSharedNote,
 		withdrawSharedNote,
 		type SharedNote
-	} from '$lib/api/sharedNotes';
-	import { getLanguage, t } from '$lib/i18n';
-	import BlockDialog from '$lib/safety/BlockDialog.svelte';
-	import ReportDialog from '$lib/safety/ReportDialog.svelte';
-	import { Button } from '$lib/ui';
+	} from '#lib/api/sharedNotes.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
+	import BlockDialog from '#lib/safety/BlockDialog.svelte';
+	import ReportDialog from '#lib/safety/ReportDialog.svelte';
+	import { Button } from '#lib/ui/index.ts';
 	import { cleanSharedText, copyIntoNote, orderByLocale, SHARED_NOTE_LIMITS } from './sharedNotes';
 	import { loadNote, NoteTooLongError, saveNote } from './store';
 
@@ -100,7 +100,7 @@
 		editing = n ? n.id : 0;
 		text = n?.text ?? '';
 		language = n?.language ?? languageChoices[0];
-		audience = n?.group ? String(n.group.id) : 'server';
+		audience = n?.group ? String(n.group.id) : n?.allGroups ? 'groups' : 'server';
 		anonymous = n?.anonymous ?? false;
 		error = '';
 		notice = '';
@@ -113,7 +113,12 @@
 	const submit = (event: SubmitEvent) => {
 		event.preventDefault();
 		if (cleaned === null || editing === null) return;
-		const input = { text: cleaned, language, anonymous, ...(audienceGroup ? { groupId: audienceGroup.id } : {}) };
+		const input = {
+			text: cleaned,
+			language,
+			anonymous,
+			...(audienceGroup ? { groupId: audienceGroup.id } : audience === 'groups' ? { allGroups: true } : {})
+		};
 		const id = editing;
 		void run(async () => {
 			replace(id === 0 ? await publishSharedNote(entryId, input) : await editSharedNote(id, input));
@@ -160,7 +165,7 @@
 						<p class="text" lang={n.language}>{n.text}</p>
 						<p class="meta">
 							{n.author && !n.anonymous ? t('notes.shared.by', { name: n.author.username }) : t('notes.shared.anonymous')}
-							· {n.group ? t('notes.shared.group', { name: n.group.name }) : t('notes.shared.everyone')}
+							· {n.group ? t('notes.shared.group', { name: n.group.name }) : n.allGroups ? (n.mine ? t('notes.shared.allGroups') : t('notes.shared.sharedGroups')) : t('notes.shared.everyone')}
 							· {languageName(n.language)}
 							· {t('notes.shared.votes', { count: n.votes })}
 						</p>
@@ -205,10 +210,15 @@
 				<label for="{uid}-who">{t('notes.shared.form.audience')}</label>
 				<select id="{uid}-who" bind:value={audience}>
 					<option value="server">{t('notes.shared.everyone')}</option>
+					{#if groups.length > 0 || audience === 'groups'}<option value="groups">{t('notes.shared.allGroups')}</option>{/if}
 					{#each groups as g (g.id)}<option value={String(g.id)}>{t('notes.shared.group', { name: g.name })}</option>{/each}
 				</select>
 				<p class="hint">
-					{audienceGroup ? t('notes.shared.form.whoGroup', { name: audienceGroup.name }) : t('notes.shared.form.whoServer')}
+					{audienceGroup
+						? t('notes.shared.form.whoGroup', { name: audienceGroup.name })
+						: audience === 'groups'
+							? t('notes.shared.form.whoAllGroups')
+							: t('notes.shared.form.whoServer')}
 				</p>
 				<label class="check"><input type="checkbox" bind:checked={anonymous} /> {t('notes.shared.form.anonymous')}</label>
 				<p class="hint">{anonymous ? t('notes.shared.form.anonymousHint') : t('notes.shared.form.namedHint')}</p>

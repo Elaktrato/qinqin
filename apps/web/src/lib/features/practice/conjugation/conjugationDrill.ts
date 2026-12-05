@@ -2,8 +2,8 @@
 // studies. An item is word × form family (`<entryId>:<family>`); the server conjugates (POST
 // /api/drills/conjugation/words), the workspace setting `conjugation` chooses the families.
 
-import { t } from '$lib/i18n';
-import { enabledFamilies } from '$lib/exercises/conjugationSettings';
+import { t } from '#lib/i18n/index.ts';
+import { enabledFamilies } from '#lib/exercises/conjugationSettings.ts';
 import type { DrillDef, DrillItem } from '../types';
 import ConjugationQuestion from './ConjugationQuestion.svelte';
 import { CONJUGATION_DRILL, conjugationItems, studiedEntryIds, type ConjugationItemData } from './items';
@@ -12,6 +12,7 @@ import { loadConjugationWords } from './words';
 
 export const conjugationDrill: DrillDef = {
 	id: CONJUGATION_DRILL,
+	icon: 'repeat',
 	get title() {
 		return t('practice.conjugation.title');
 	},

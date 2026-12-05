@@ -1,11 +1,11 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Review } from './types';
 
-vi.mock('$lib/api/ai', () => ({ getAiProviders: vi.fn() }));
+vi.mock('#lib/api/ai.ts', () => ({ getAiProviders: vi.fn() }));
 
-import { getAiProviders } from '$lib/api/ai';
+import { getAiProviders } from '#lib/api/ai.ts';
 
 import OverallReview from './OverallReview.svelte';
 

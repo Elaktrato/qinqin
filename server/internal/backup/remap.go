@@ -274,27 +274,73 @@ func (m *Maps) Event(e Event) (Event, bool) {
 	return e, false
 }
 
-// WorkspaceSettings remaps settings.hiddenDictionaries (by dictionary pack,
-// through Dicts); ids this server has no dictionary for are dropped.
+// dictionaryListKeys are the workspace-settings keys holding a list of
+// dictionary ids: hiddenDictionaries, and the person's order and lookup
+// switch (#397, docs/contracts/settings/dictionary-prefs.json).
+var dictionaryListKeys = []string{"hiddenDictionaries", "dictionaryOrder", "lookupHiddenDictionaries"}
+
+// numericIDs reads a JSON list's integer members (strings and fractions are
+// skipped); ok is false when raw is not a list.
+func numericIDs(raw json.RawMessage) (ids []int64, ok bool) {
+	var list []json.RawMessage
+	if json.Unmarshal(raw, &list) != nil {
+		return nil, false
+	}
+	for _, item := range list {
+		if id, err := strconv.ParseInt(string(item), 10, 64); err == nil {
+			ids = append(ids, id)
+		}
+	}
+	return ids, true
+}
+
+// dictionaryNamesKey holds the person's own dictionary names by id (#397).
+const dictionaryNamesKey = "dictionaryNames"
+
+// WorkspaceSettings remaps the dictionary ids of a workspace's settings (by
+// dictionary pack, through Dicts): hiddenDictionaries, dictionaryOrder and
+// lookupHiddenDictionaries, and the keys of dictionaryNames. Ids this server
+// has no dictionary for are dropped; a member of another shape is kept as
+// stored (readers treat it as not set).
 func (m *Maps) WorkspaceSettings(raw json.RawMessage) json.RawMessage {
-	v, ok := member(raw, "hiddenDictionaries")
-	if !ok {
-		return raw
-	}
-	var ids []json.Number
-	if json.Unmarshal(v, &ids) != nil {
-		return raw
-	}
-	mapped := []int64{}
-	for _, n := range ids {
-		if id, err := n.Int64(); err == nil {
+	repl := map[string]json.RawMessage{}
+	for _, key := range dictionaryListKeys {
+		v, ok := member(raw, key)
+		if !ok {
+			continue
+		}
+		ids, ok := numericIDs(v)
+		if !ok {
+			continue
+		}
+		mapped := []int64{}
+		for _, id := range ids {
 			if nd, found := m.Dicts[id]; found {
 				mapped = append(mapped, nd)
 			}
 		}
+		b, _ := json.Marshal(mapped)
+		repl[key] = b
 	}
-	b, _ := json.Marshal(mapped)
-	return rewriteObject(raw, map[string]json.RawMessage{"hiddenDictionaries": b})
+	if v, ok := member(raw, dictionaryNamesKey); ok {
+		var names map[string]json.RawMessage
+		if json.Unmarshal(v, &names) == nil && names != nil {
+			mapped := map[string]json.RawMessage{}
+			for key, name := range names {
+				if id, err := strconv.ParseInt(key, 10, 64); err == nil {
+					if nd, found := m.Dicts[id]; found {
+						mapped[strconv.FormatInt(nd, 10)] = name
+					}
+				}
+			}
+			b, _ := json.Marshal(mapped)
+			repl[dictionaryNamesKey] = b
+		}
+	}
+	if len(repl) == 0 {
+		return raw
+	}
+	return rewriteObject(raw, repl)
 }
 
 // vacationScope remaps scope.workspaces of a vacation row. "all" is kept; a

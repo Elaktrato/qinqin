@@ -1,20 +1,19 @@
 <script lang="ts">
-	// The phone drawer's content (design §9): the workspaces as a row of
-	// flags (tap to switch, + to add) with the current one named under it,
-	// the sections with icon and label (Home first: there is no logo to
-	// tap), and the account at the bottom (the avatar opens the same account
-	// menu as on desktop). Following a link or switching closes the drawer
-	// (onnavigate).
-	import { t } from '$lib/i18n';
-	import Flag from '$lib/components/Flag.svelte';
-	import { workspaceDisplay } from '$lib/languages';
-	import Icon from '$lib/ui/Icon.svelte';
-	import IconButton from '$lib/ui/IconButton.svelte';
-	import Tooltip from '$lib/ui/Tooltip.svelte';
-	import AccountMenu from './AccountMenu.svelte';
-	import { homeSection, type FrameSection } from './sections';
-	import { useApp } from '$lib/context/context';
-	import { useSession } from '$lib/context/context';
+	// The side menu's content (side-menu mode; v0.11.0 SideMenu board, #356): the workspaces as a row of flags in
+	// the person's order (#398; tap to switch, + to add a language) with the current one named under it; Home and
+	// the places with icon and label (a member's page marks its place); Notifications (the bell's page, with its
+	// unread dot); and at the bottom the person — face, name and a Settings link. Following a link or switching
+	// closes the menu (onnavigate).
+	import { t } from '#lib/i18n/index.ts';
+	import Flag from '#lib/components/Flag.svelte';
+	import { workspaceDisplay } from '#lib/languages/index.ts';
+	import Icon from '#lib/ui/Icon.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
+	import Tooltip from '#lib/ui/Tooltip.svelte';
+	import Avatar from './Avatar.svelte';
+	import { homeSection, placeOf, topSections, type FrameSection } from './sections';
+	import { useApp } from '#lib/context/context.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 	const app = useApp();
 
@@ -27,7 +26,10 @@
 	const list = $derived(session.workspaces.list);
 	const active = $derived(session.workspaces.current);
 	const activeDisplay = $derived(active ? workspaceDisplay(list, active) : null);
-	const rows = $derived([homeSection(), ...sections]);
+	const rows = $derived([homeSection(), ...topSections(sections)]);
+	const mark = $derived(placeOf(current, sections) ?? current);
+	const unread = $derived(session.announcements.banner.length);
+	const user = $derived(app.auth.user);
 
 	function flagName(workspace: (typeof list)[number]): string {
 		const d = workspaceDisplay(list, workspace);
@@ -77,17 +79,20 @@
 
 <nav class="sections" aria-label={t('nav.main')}>
 	{#each rows as row (row.id)}
-		<a href={row.href} aria-current={current === row.id ? 'page' : undefined} onclick={onnavigate}
+		<a href={row.href} aria-current={mark === row.id ? 'page' : undefined} onclick={onnavigate}
 			><Icon name={row.icon} /><span>{row.label}</span></a
 		>
 	{/each}
+	<a href="/announcements" aria-label={unread > 0 ? t('nav.bell.new', { count: unread }) : undefined} onclick={onnavigate}
+		><Icon name="bell" /><span>{t('nav.bell')}</span>{#if unread > 0}<span class="dot" aria-hidden="true"></span>{/if}</a
+	>
 </nav>
 
-{#if app.auth.user}
+{#if user}
 	<div class="account">
-		<AccountMenu direction="up" align="start" />
-		<span class="who">{app.auth.user.username}</span>
-		<IconButton href="/settings" label={t('nav.settings')} icon="settings" placement="above" onclick={onnavigate} />
+		<Avatar name={user.username} size="m" src={user.avatarUrl ?? null} />
+		<span class="who">{user.username}</span>
+		<a class="settings" href="/settings" onclick={onnavigate}>{t('nav.settings')}</a>
 	</div>
 {/if}
 
@@ -164,20 +169,36 @@
 		outline: var(--focus-ring);
 		outline-offset: calc(-1 * var(--focus-ring-offset));
 	}
-	/* The current place: accent icon and a short accent bar at the start. */
-	.sections a[aria-current='page'],
-	.sections a[aria-current='page'] :global(svg) {
-		color: var(--accent);
+	/* The current place: the accent, 700, on the soft pill (a shape cue as well as the colour; TabBar's). */
+	.sections a[aria-current='page'] {
+		margin-inline: var(--space-2);
+		padding-inline: var(--space-2);
+		border-radius: var(--radius-button);
+		background: var(--raised);
+		color: var(--reading-accent);
+		font-weight: var(--weight-bold);
 	}
-	.sections a[aria-current='page']::before {
-		content: '';
-		position: absolute;
-		inset-inline-start: 0;
-		top: 25%;
-		bottom: 25%;
-		width: 2px;
-		border-radius: 1px;
+	.sections a[aria-current='page'] :global(svg) {
+		color: inherit;
+	}
+	.dot {
+		width: 8px;
+		height: 8px;
+		margin-inline-start: auto;
+		border-radius: 50%;
 		background: var(--accent);
+	}
+	.settings {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--hit);
+		padding-inline: var(--space-2);
+		color: var(--reading-accent);
+		font-weight: var(--weight-strong);
+	}
+	.settings:focus-visible {
+		outline: var(--focus-ring);
+		outline-offset: calc(-1 * var(--focus-ring-offset));
 	}
 	.account {
 		display: flex;
@@ -198,11 +219,11 @@
 		.ws[aria-current='true'] {
 			border-color: Highlight;
 		}
-		.sections a[aria-current='page'],
-		.sections a[aria-current='page'] :global(svg) {
+		.sections a[aria-current='page'] {
 			color: Highlight;
+			outline: 2px solid Highlight;
 		}
-		.sections a[aria-current='page']::before {
+		.dot {
 			background: Highlight;
 			forced-color-adjust: none;
 		}

@@ -20,6 +20,15 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "DELETE /api/account/email/change",
+			"access": "session",
+			"allow": [
+				"mfa_enrollment"
+			],
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "DELETE /api/account/mfa/totp",
 			"access": "user",
 			"token": null,
@@ -412,6 +421,15 @@
 		{
 			"pattern": "GET /api/account/dictionaries",
 			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/account/email/change",
+			"access": "session",
+			"allow": [
+				"mfa_enrollment"
+			],
 			"token": null,
 			"owner": "self"
 		},
@@ -936,6 +954,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/entries/{id}/pitch",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/entries/{id}/shared-notes",
 			"access": "user",
 			"token": null,
@@ -1365,6 +1389,18 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "GET /api/notifications",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/notifications/unread",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "GET /api/origin-packs",
 			"access": "public",
 			"token": null,
@@ -1387,6 +1423,30 @@
 				"workspace": "any"
 			},
 			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/people/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "shared"
+		},
+		{
+			"pattern": "GET /api/pitch-packs",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/profile",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/profile/preview",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "GET /api/push/subscriptions",
@@ -1525,6 +1585,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "shared"
+		},
+		{
+			"pattern": "GET /api/shared-notes",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
 		},
 		{
 			"pattern": "GET /api/starter-sets",
@@ -1729,6 +1795,12 @@
 		},
 		{
 			"pattern": "POST /api/account/dictionaries",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/dictionaries/check",
 			"access": "user",
 			"token": null,
 			"owner": "self"
@@ -2115,6 +2187,18 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "POST /api/auth/email-change/cancel",
+			"access": "public",
+			"token": null,
+			"owner": "ticket"
+		},
+		{
+			"pattern": "POST /api/auth/email-change/confirm",
+			"access": "public",
+			"token": null,
+			"owner": "ticket"
+		},
+		{
 			"pattern": "POST /api/auth/email-login/start",
 			"access": "public",
 			"token": null,
@@ -2219,6 +2303,16 @@
 			"access": "public",
 			"token": null,
 			"owner": "ticket"
+		},
+		{
+			"pattern": "POST /api/auth/session/cookie",
+			"access": "session",
+			"allow": [
+				"mfa_enrollment",
+				"password_change"
+			],
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "POST /api/challenges/{id}/seen",
@@ -2392,6 +2486,12 @@
 			"owner": "group"
 		},
 		{
+			"pattern": "POST /api/groups/{id}/dictionaries/check",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
 			"pattern": "POST /api/groups/{id}/invites",
 			"access": "group-admin",
 			"token": null,
@@ -2420,6 +2520,18 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/import/anki",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/import/anki/preview",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
 		},
 		{
 			"pattern": "POST /api/journal/conversations",
@@ -2543,6 +2655,12 @@
 				"workspace": "refused"
 			},
 			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/notifications/read",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "POST /api/push/subscriptions",
@@ -2942,6 +3060,18 @@
 		},
 		{
 			"pattern": "PUT /api/me/time-zone",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/profile",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/profile/privacy",
 			"access": "user",
 			"token": null,
 			"owner": "self"

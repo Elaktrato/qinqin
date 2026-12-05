@@ -28,7 +28,7 @@ import (
 )
 
 // The kinds this package answers, in the card kind order
-// (vocab, sentence, writing, tone, reverse, cloze, read, listening, dictation).
+// (vocab, sentence, writing, tone, reverse, cloze, read, listening, dictation, speaking).
 const (
 	Sentence  = "sentence"
 	Writing   = "writing"
@@ -37,6 +37,7 @@ const (
 	Cloze     = "cloze"
 	Listening = "listening"
 	Dictation = "dictation"
+	Speaking  = "speaking"
 )
 
 // ClozeCandidates is how many of an entry's non-blank sentences a cloze card
@@ -111,6 +112,9 @@ func Kinds(ctx context.Context, e Entry, seg SegmentFunc) ([]string, error) {
 		// homophones apart, so it needs a gloss too; the sound is the
 		// client's call, as for listening.
 		kinds = append(kinds, Dictation)
+		// Speaking (#136) shows the meaning once the word is said; the
+		// model sound and the microphone are the client's call.
+		kinds = append(kinds, Speaking)
 	}
 	return kinds, nil
 }

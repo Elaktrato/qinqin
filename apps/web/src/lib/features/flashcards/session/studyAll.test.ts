@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { deckSessionItems, deckSessionPlan, sessionCounts } from './cardFlow';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 import { buildLevelPlan, levelPlanCounts, type LevelEntry } from './levelQueue';
-import { contextFor, UTC_CONTEXT, type LimitRows, type StudyContext } from '$lib/studycore/studyContext';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
+import { contextFor, UTC_CONTEXT, type LimitRows, type StudyContext } from '#lib/studycore/studyContext.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
 
 // One Study all behaviour (#175): the same words give the same session in a
 // deck session and in a word-level session, whatever the limit rows say, and

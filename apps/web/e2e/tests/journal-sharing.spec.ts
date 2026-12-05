@@ -45,7 +45,8 @@ test('share an entry, get a correction, accept it and reply', async ({ page, bas
 	await expect(page.getByRole('heading', { level: 1, name: msg('journalShare.title') })).toBeVisible();
 	await expect(page.getByRole('list', { name: msg('journalShare.notices.heading') })).toContainText(msg('journalShare.notice.correction', { name: friend, title: '学校' }));
 	await expectNoSidewaysScroll(page, 'the shared journal');
-	await page.getByRole('list', { name: msg('journalShare.list.mine') }).getByRole('link', { name: '学校' }).click();
+	await page.getByRole('tab', { name: msg('journalShare.list.mine') }).click();
+	await page.getByRole('list', { name: msg('journalShare.list.mine') }).getByRole('link', { name: /学校/ }).click();
 	const corrections = page.getByRole('list', { name: msg('journalShare.corrections.title') });
 	await expect(corrections).toContainText('に');
 	await expectNoSidewaysScroll(page, 'a shared entry');

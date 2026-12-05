@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { mdAnchors } from '$lib/testing/mdAnchors';
+import { mdAnchors } from '#lib/testing/mdAnchors.ts';
 
 // Doc check for the architecture records in docs/architecture (#191): every record follows the template of
 // docs/architecture/README.md, carries a known status, is listed once in the README's index with its own title and

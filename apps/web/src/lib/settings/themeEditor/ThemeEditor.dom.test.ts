@@ -1,10 +1,10 @@
-import { testContext } from '$lib/testing/context';
+import { testContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ListedTheme } from '$lib/api/themes';
-import { FALLBACK_THEMES } from '$lib/theme/fallback';
-import { createThemeStore, type ThemeStore } from '$lib/theme/store.svelte';
-import { primaryActions } from '$lib/ui/testing/primary';
+import type { ListedTheme } from '#lib/api/themes.ts';
+import { FALLBACK_THEMES } from '#lib/theme/fallback.ts';
+import { createThemeStore, type ThemeStore } from '#lib/theme/store.svelte.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 
 const api = vi.hoisted(() => ({
 	saveOwnTheme: vi.fn(async () => {}),
@@ -12,9 +12,9 @@ const api = vi.hoisted(() => ({
 	importThemeFile: vi.fn(),
 	exportOwnTheme: vi.fn(async () => new Blob(['[]']))
 }));
-vi.mock('$lib/api/ownThemes', async (orig) => ({ ...(await orig<typeof import('$lib/api/ownThemes')>()), ...api }));
+vi.mock('#lib/api/ownThemes.ts', async (orig) => ({ ...(await orig<typeof import('#lib/api/ownThemes.ts')>()), ...api }));
 const files = vi.hoisted(() => ({ saveFile: vi.fn(async () => 'saved' as const) }));
-vi.mock('$lib/native/files', async (orig) => ({ ...(await orig<typeof import('$lib/native/files')>()), ...files }));
+vi.mock('#lib/native/files.ts', async (orig) => ({ ...(await orig<typeof import('#lib/native/files.ts')>()), ...files }));
 
 import ThemeEditor from './ThemeEditor.svelte';
 

@@ -1,9 +1,9 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ListedTheme } from '$lib/api/themes';
-import { FALLBACK_THEMES } from '$lib/theme/fallback';
-import { createThemeStore, type ThemeStore, type ThemeStoreDeps } from '$lib/theme/store.svelte';
+import type { ListedTheme } from '#lib/api/themes.ts';
+import { FALLBACK_THEMES } from '#lib/theme/fallback.ts';
+import { createThemeStore, type ThemeStore, type ThemeStoreDeps } from '#lib/theme/store.svelte.ts';
 import ThemeMenuHarness from './testing/ThemeMenuHarness.svelte';
 
 let ctx: TestContext = testContext();
@@ -117,7 +117,7 @@ describe('theme menu items (the quick theme switch)', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Theme: qinqin Night' }));
 		await fireEvent.click(screen.getByRole('menuitemradio', { name: 'Nord' }));
 		expect((await screen.findByRole('alert')).textContent).toBe('Could not change the theme. Try again.');
-		expect(root.style.getPropertyValue('--panel')).toBe('#252446');
+		expect(root.style.getPropertyValue('--panel')).toBe('#201533');
 	});
 
 	it('without the saved row, offers only the settings link', async () => {

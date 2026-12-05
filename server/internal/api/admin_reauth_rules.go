@@ -10,19 +10,26 @@ import "qinqin/internal/auth"
 type userPatchChange struct {
 	Admin, Disabled *bool
 	SetEmail        bool // email present: set or removed
+	ForceReset      bool // mustChangePassword: true
 }
 
 // userPatchNeedsReauth: granting admin; setting or removing an address (a
 // reset link goes there; on one's own account it would hand over the
-// password this check asks for); demoting or disabling another
-// administrator (taking the other administrators out of the way).
+// password this check asks for); disabling any account and requiring a new
+// password, which signs the account out (#367, design §12: every action that
+// locks someone out or signs them out); demoting another administrator
+// (taking the other administrators out of the way).
 func userPatchNeedsReauth(targetAdmin, self bool, p userPatchChange) bool {
 	switch {
 	case p.Admin != nil && *p.Admin:
 		return true
 	case p.SetEmail:
 		return true
-	case targetAdmin && !self && ((p.Admin != nil && !*p.Admin) || (p.Disabled != nil && *p.Disabled)):
+	case p.Disabled != nil && *p.Disabled:
+		return true
+	case p.ForceReset:
+		return true
+	case targetAdmin && !self && p.Admin != nil && !*p.Admin:
 		return true
 	}
 	return false

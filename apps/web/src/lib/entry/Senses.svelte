@@ -1,12 +1,13 @@
 <script lang="ts">
-	import { glossLang } from '$lib/i18n/lang';
-	import type { SenseGroup, SenseView } from '$lib/api/types';
+	import { glossLang } from '#lib/i18n/lang.ts';
+	import type { SenseGroup, SenseView } from '#lib/api/types.ts';
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { hiddenDictionaries } from '$lib/workspace/dictionaryVisibility';
-	import { licenseUrl } from '$lib/sources/licenses';
-	import { useSession } from '$lib/context/context';
-	import { Tag } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
+	import { licenseUrl } from '#lib/sources/licenses.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { Tag } from '#lib/ui/index.ts';
+	import { dictionaryPrefs, entrySenses as ownView, orderByDictionary } from '#lib/workspace/dictionaryPrefs.ts';
 	import { entrySenses, markLabel, pageGroups, scopeLabelKey } from './entrySenses';
 	import { parseSenseRich, richGlossesFor } from './richGloss';
 	import { tagTitle } from './richView';
@@ -35,10 +36,17 @@
 	// Every sense of the full entry, in the order of the sense display rule (#345, docs/contracts/senses): the
 	// slang, vulgar and derogatory ones last in their dictionary and marked. Dictionaries the current workspace
 	// hides collapse behind a button.
+	// The person's names and order of the dictionaries (#397, per workspace): their names on the groups, their
+	// dictionaries first, the rest after.
+	const prefs = $derived(dictionaryPrefs(session.workspaces.current));
 	const page = $derived(
-		pageGroups(entrySenses({ senses, senseGroups }), hiddenDictionaries(session.workspaces.current), revealed)
+		pageGroups(
+			entrySenses({ senses: ownView(senses, prefs), senseGroups: ownView(senseGroups, prefs) }),
+			hiddenDictionaries(session.workspaces.current),
+			revealed
+		)
 	);
-	const groups = $derived(page.groups);
+	const groups = $derived(orderByDictionary(page.groups, prefs.order));
 
 	interface AttributionPart {
 		text: string;

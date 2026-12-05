@@ -1,0 +1,142 @@
+{
+ "version": 1,
+ "rule": "milestones/next-up",
+ "note": "nextUp(totals, enabled): for each enabled log family in catalogue order (reviews, words-studied, streak, days-active, reading-hours, journal-entries), the first threshold above its total (reading-hours in seconds against n × 3600); a family with a total of 0 or no threshold left is skipped. Sorted by share (total / threshold) descending, ties in catalogue order; at most three. value, threshold and left are in the family's measure (seconds for reading-hours). The totals are the log pass's running values at now (reached.json's quantities); streak is the current run (README 'Next up').",
+ "cases": [
+  {
+   "name": "the three closest by share, ties in catalogue order",
+   "note": "reviews 900/1000 = 0.9; words 940/1000 = 0.94; streak 24/30 = 0.8; days 45/50 = 0.9; reading 3 h of 5 h = 0.6; journal 9/10 = 0.9. Sorted: words 0.94, then the 0.9s in catalogue order (reviews, days-active, journal-entries): three are kept.",
+   "enabled": [
+    "reviews",
+    "words-studied",
+    "streak",
+    "days-active",
+    "reading-hours",
+    "journal-entries"
+   ],
+   "totals": {
+    "reviews": 900,
+    "words-studied": 940,
+    "streak": 24,
+    "days-active": 45,
+    "reading-hours": 10800,
+    "journal-entries": 9
+   },
+   "expect": [
+    {
+     "id": "words-studied:1000",
+     "value": 940,
+     "threshold": 1000,
+     "left": 60
+    },
+    {
+     "id": "reviews:1000",
+     "value": 900,
+     "threshold": 1000,
+     "left": 100
+    },
+    {
+     "id": "days-active:50",
+     "value": 45,
+     "threshold": 50,
+     "left": 5
+    }
+   ]
+  },
+  {
+   "name": "nothing yet is never next up; a finished family is left out",
+   "note": "reviews 0 (no share); words 10000 is the last threshold (nothing next); streak 2/3; journal 1 reached, next 10 (1/10).",
+   "enabled": [
+    "reviews",
+    "words-studied",
+    "streak",
+    "days-active",
+    "reading-hours",
+    "journal-entries"
+   ],
+   "totals": {
+    "reviews": 0,
+    "words-studied": 10000,
+    "streak": 2,
+    "days-active": 0,
+    "reading-hours": 0,
+    "journal-entries": 1
+   },
+   "expect": [
+    {
+     "id": "streak:3",
+     "value": 2,
+     "threshold": 3,
+     "left": 1
+    },
+    {
+     "id": "journal-entries:10",
+     "value": 1,
+     "threshold": 10,
+     "left": 9
+    }
+   ]
+  },
+  {
+   "name": "a value on a threshold aims at the next one",
+   "note": "reviews 500 reached 500: next 1000 (0.5).",
+   "enabled": [
+    "reviews"
+   ],
+   "totals": {
+    "reviews": 500
+   },
+   "expect": [
+    {
+     "id": "reviews:1000",
+     "value": 500,
+     "threshold": 1000,
+     "left": 500
+    }
+   ]
+  },
+  {
+   "name": "reading counts seconds against hours",
+   "note": "5400 s = 1.5 h: 1 h reached, next 5 h = 18000 s; share 0.3; left 12600 s.",
+   "enabled": [
+    "reading-hours"
+   ],
+   "totals": {
+    "reading-hours": 5400
+   },
+   "expect": [
+    {
+     "id": "reading-hours:5",
+     "value": 5400,
+     "threshold": 18000,
+     "left": 12600
+    }
+   ]
+  },
+  {
+   "name": "only the enabled families",
+   "note": "flashcards off: reviews, words and streak are not offered even with totals.",
+   "enabled": [
+    "days-active",
+    "reading-hours",
+    "journal-entries"
+   ],
+   "totals": {
+    "reviews": 990,
+    "words-studied": 99,
+    "streak": 29,
+    "days-active": 8,
+    "reading-hours": 0,
+    "journal-entries": 0
+   },
+   "expect": [
+    {
+     "id": "days-active:10",
+     "value": 8,
+     "threshold": 10,
+     "left": 2
+    }
+   ]
+  }
+ ]
+}

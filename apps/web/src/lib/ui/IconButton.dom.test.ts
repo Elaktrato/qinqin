@@ -1,5 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/svelte';
 import { tick } from 'svelte';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import IconButton from './IconButton.svelte';
 import TooltipHarness from './testing/TooltipHarness.svelte';
@@ -107,6 +109,18 @@ describe('IconButton', () => {
 		expect(button.className).toContain('extra');
 		expect(button.getAttribute('aria-haspopup')).toBe('menu');
 		expect(button.getAttribute('aria-expanded')).toBe('false');
+	});
+
+	it('draws the card\'s round buttons (#136): a 52px soft fill and a 52px record ring, both from tokens', () => {
+		render(IconButton, { label: 'Play the model', icon: 'sound', tone: 'soft' });
+		render(IconButton, { label: 'Record', icon: 'mic', tone: 'record' });
+		expect(screen.getByRole('button', { name: 'Play the model' }).classList.contains('soft')).toBe(true);
+		expect(screen.getByRole('button', { name: 'Record' }).classList.contains('record')).toBe(true);
+		const css = readFileSync(join(__dirname, 'IconButton.svelte'), 'utf8');
+		const soft = css.slice(css.indexOf('.soft,\n\t.record {'));
+		expect(soft).toMatch(/min-width: calc\(var\(--hit\) \+ var\(--space-2\)\)/);
+		expect(soft).toMatch(/border: var\(--outline-width\) solid var\(--bad\)/);
+		expect(soft).not.toMatch(/#[0-9a-f]{3,8}\b/i);
 	});
 });
 

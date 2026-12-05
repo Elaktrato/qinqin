@@ -9,18 +9,18 @@
 	import { onDestroy, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { api } from '$lib/api/client';
-	import { errorText } from '$lib/api/apiErrors';
-	import { loadEntryBases } from '$lib/api/entryBases';
-	import { useApp, useSession } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { formatNumber } from '$lib/i18n/format';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { onContextStale } from '$lib/studycore/currentContext';
-	import { CARD_KINDS, GENERAL_DECK_ID } from '$lib/studycore/types';
-	import { normalizeTag } from '$lib/studycore/tags';
-	import { keyedData } from '$lib/sync/keyed';
-	import { Button, Dialog, Field, Select, Sheet } from '$lib/ui';
+	import { api } from '#lib/api/client.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { loadEntryBases } from '#lib/api/entryBases.ts';
+	import { useApp, useSession } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { onContextStale } from '#lib/studycore/currentContext.ts';
+	import { CARD_KINDS, GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+	import { normalizeTag } from '#lib/studycore/tags.ts';
+	import { keyedData } from '#lib/sync/keyed.ts';
+	import { Button, Dialog, Field, Select, Sheet } from '#lib/ui/index.ts';
 	import { bulkCards, bulkRestore, type BulkChange } from '../commands/bulk';
 	import { catchUpLeeches } from '../commands/leeches';
 	import { LEECHES_QUERY } from '../session/leechStep';
@@ -38,7 +38,7 @@
 	import { cramSelection } from './cram';
 	import { searchTextAfter } from './searchText';
 	import { saveConfig } from '../session/session';
-	import { here } from '$lib/routing/here';
+	import { here } from '#lib/routing/here.ts';
 	import { doneText } from './browseView';
 	import { activeFilters, filterRows, parseQuery, rowState, writeQuery, type BrowseQuery, type QueryEnv, type SortKey } from './query';
 	import {
@@ -170,7 +170,7 @@
 
 	function setQuery(next: BrowseQuery): void {
 		sentQ = next.q;
-		void goto(hrefOf(next, openId), { replaceState: true, keepFocus: true, noScroll: true });
+		void goto(hrefOf(next, openId), { replace: true, reset: false });
 	}
 
 	// The search field: the address follows after a short pause.
@@ -210,7 +210,7 @@
 
 	function openCard(row: BrowseRow): void {
 		pushedCard = true;
-		void goto(hrefOf(query, row.card.id), { keepFocus: true, noScroll: true });
+		void goto(hrefOf(query, row.card.id), { reset: false });
 	}
 
 	function closeCard(): void {
@@ -223,7 +223,7 @@
 			pushedCard = false;
 			window.history.back();
 		} else {
-			void goto(hrefOf(query, null), { replaceState: true, keepFocus: true, noScroll: true });
+			void goto(hrefOf(query, null), { replace: true, reset: false });
 		}
 	}
 
@@ -265,7 +265,7 @@
 	let busy = $state(false);
 	let progress = $state<{ done: number; total: number } | null>(null);
 	let error = $state('');
-	let undo = $state<{ ws: number; rows: import('$lib/studycore/types').StudyCard[]; revive: boolean; text: string } | null>(null);
+	let undo = $state<{ ws: number; rows: import('#lib/studycore/types.ts').StudyCard[]; revive: boolean; text: string } | null>(null);
 	let undoTimer: ReturnType<typeof setTimeout> | undefined;
 	let undoPaused = false;
 
@@ -458,6 +458,9 @@
 	const LEECHES_ID = 'builtin:leeches';
 	const selectedSaved = $derived(currentSaved?.id ?? (canonical === LEECHES_QUERY ? LEECHES_ID : ''));
 
+	// The saved filters to choose from in the filters (#360 CardFilters board): the built-in leeches first.
+	const savedChoices = $derived([{ id: LEECHES_ID, name: t('flashcards.browse.saved.leeches') }, ...saved.map((f) => ({ id: f.id, name: f.name }))]);
+
 	function applySaved(id: string): void {
 		if (id === LEECHES_ID) {
 			const next = parseQuery(LEECHES_QUERY);
@@ -545,33 +548,48 @@
 				{/if}
 			</div>
 
-			<div class="saved">
-				<Select
-					label={t('flashcards.browse.saved.label')}
-					value={selectedSaved}
-					onchange={(e) => applySaved((e.currentTarget as HTMLSelectElement).value)}
-					options={[
-						{ value: '', label: saved.length === 0 ? t('flashcards.browse.saved.none') : t('flashcards.browse.saved.choose') },
-						{ value: LEECHES_ID, label: t('flashcards.browse.saved.leeches') },
-						...saved.map((f) => ({ value: f.id, label: f.name }))
-					]}
-				/>
-				<Button onclick={() => openDialog('save')}>{t('flashcards.browse.saved.save')}</Button>
-				{#if currentSaved !== null}
-					<Button tone="danger" onclick={deleteSaved} aria-label={t('flashcards.browse.saved.deleteNamed', { name: currentSaved.name })}
-						>{t('flashcards.browse.saved.delete')}</Button
-					>
-				{/if}
-			</div>
-
 			{#if wide}
 				<details class="wide-filters" open>
 					<summary>{filterCount > 0 ? t('flashcards.browse.filtersCount', { count: filterCount }) : t('flashcards.browse.filters')}</summary>
-					<FilterPanel {query} decks={deckList} {kinds} {levels} {tags} {showReading} onchange={setQuery} />
+					<FilterPanel
+						{query}
+						decks={deckList}
+						{kinds}
+						{levels}
+						{tags}
+						{showReading}
+						onchange={setQuery}
+						saved={savedChoices}
+						{selectedSaved}
+						savedName={currentSaved?.name ?? null}
+						onapplysaved={applySaved}
+						onsave={() => openDialog('save')}
+						ondeletesaved={deleteSaved}
+						count={filtered.length}
+					/>
 				</details>
 			{:else}
-				<Sheet bind:open={filtersOpen} label={t('flashcards.browse.filters')}>
-					<FilterPanel {query} decks={deckList} {kinds} {levels} {tags} {showReading} onchange={setQuery} />
+				<Sheet bind:open={filtersOpen} label={t('flashcards.browse.filters')} title={t('flashcards.browse.filters')}>
+					<FilterPanel
+						{query}
+						decks={deckList}
+						{kinds}
+						{levels}
+						{tags}
+						{showReading}
+						onchange={setQuery}
+						saved={savedChoices}
+						{selectedSaved}
+						savedName={currentSaved?.name ?? null}
+						onapplysaved={applySaved}
+						onsave={() => {
+							filtersOpen = false;
+							openDialog('save');
+						}}
+						ondeletesaved={deleteSaved}
+						count={filtered.length}
+						onshow={() => (filtersOpen = false)}
+					/>
 				</Sheet>
 			{/if}
 
@@ -645,7 +663,7 @@
 		{/if}
 
 		{#if openRow !== null}
-			<Dialog bind:open={panelOpen} title={openRow.written} onclose={closeCard}>
+			<Sheet bind:open={panelOpen} label={openRow.written} onclose={closeCard}>
 				<CardPanel
 					row={openRow}
 					{history}
@@ -661,10 +679,7 @@
 					ontag={(tag) => void run({ type: 'tag', tag }, [openRow.card.id])}
 					onuntag={(tag) => void run({ type: 'untag', tag }, [openRow.card.id])}
 				/>
-				{#snippet actions()}
-					<Button onclick={closeCard}>{t('common.action.close')}</Button>
-				{/snippet}
-			</Dialog>
+			</Sheet>
 		{/if}
 
 		{#if exportOpen && data !== null}
@@ -767,7 +782,6 @@
 	}
 
 	.toolbar,
-	.saved,
 	.bar {
 		display: flex;
 		flex-wrap: wrap;
@@ -781,10 +795,6 @@
 		min-width: 0;
 	}
 
-	.saved :global(.field) {
-		flex: 1 1 12rem;
-		min-width: 0;
-	}
 
 	.bar {
 		align-items: center;

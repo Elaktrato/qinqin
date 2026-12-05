@@ -1,15 +1,15 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fx from '../../../../../docs/contracts/group-permissions/api.json';
 
-vi.mock('$lib/api/permissions', () => ({
+vi.mock('#lib/api/permissions.ts', () => ({
 	groupPermissions: vi.fn(),
 	narrowGroupPermissions: vi.fn()
 }));
 
-import * as api from '$lib/api/permissions';
-import type { GroupPermissions } from '$lib/api/permissions';
+import * as api from '#lib/api/permissions.ts';
+import type { GroupPermissions } from '#lib/api/permissions.ts';
 import GroupPermissionsNarrow from './GroupPermissionsNarrow.svelte';
 
 let ctx: TestContext = testContext();

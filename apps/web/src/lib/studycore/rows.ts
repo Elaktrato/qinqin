@@ -11,6 +11,7 @@ import { validWeights, type ParamSet } from './fsrsParams';
 import type { LimitPair } from './limits';
 import { parseNewOrder, type NewOrder } from './newOrder';
 import { parseSuspension, suspendedExtra, SUSPENDED_MEMBER } from './suspend';
+import { BURIED_MEMBER, buriedExtra, parseBury } from './bury';
 import { parseTags, tagsExtra, TAGS_MEMBER } from './tags';
 import { parseReset, resetExtra, RESET_MEMBER } from './reset';
 import { leechMarkExtra, parseLeechMark, LEECH_MARK_MEMBER } from './leech';
@@ -436,6 +437,9 @@ export function cardOf(r: CardBody): StudyCard {
 	// So is the suspension (#302).
 	const suspended = parseSuspension(r.extra[SUSPENDED_MEMBER]);
 	if (suspended !== null) card.suspended = suspended;
+	// And the bury until tomorrow (#359).
+	const buried = parseBury(r.extra[BURIED_MEMBER]);
+	if (buried !== null) card.buried = buried;
 	// And the tags and the reset (#305).
 	const tags = parseTags(r.extra[TAGS_MEMBER]);
 	if (tags.length > 0) card.tags = tags;
@@ -462,6 +466,7 @@ function orderCard(card: StudyCard): StudyCard {
 		createdAt,
 		reading,
 		suspended,
+		buried,
 		tags,
 		reset,
 		leech
@@ -479,6 +484,7 @@ function orderCard(card: StudyCard): StudyCard {
 		createdAt,
 		...(reading === undefined ? {} : { reading }),
 		...(suspended === undefined ? {} : { suspended }),
+		...(buried === undefined ? {} : { buried }),
 		...(tags === undefined ? {} : { tags }),
 		...(reset === undefined ? {} : { reset }),
 		...(leech === undefined ? {} : { leech })
@@ -506,7 +512,10 @@ export function cardRow(c: StudyCard, extra: Extra = {}): CardBody {
 		extra: {}
 	};
 	const kept = leechMarkExtra(
-		resetExtra(tagsExtra(suspendedExtra(c.reading === undefined ? extra : { ...extra, reading: c.reading }, c.suspended), c.tags), c.reset),
+		resetExtra(
+			tagsExtra(buriedExtra(suspendedExtra(c.reading === undefined ? extra : { ...extra, reading: c.reading }, c.suspended), c.buried), c.tags),
+			c.reset
+		),
 		c.leech
 	);
 	body.extra = withoutShadowed('cards', { ...body, extra: kept });

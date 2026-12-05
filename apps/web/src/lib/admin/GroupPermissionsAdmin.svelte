@@ -2,17 +2,17 @@
 	// A group's permissions as the server administrator sets them (#319): per permission the server default, allow
 	// or deny; a group admin's narrowing is shown and can be lifted. Several groups: one group's deny wins, else one
 	// allow is enough (docs/contracts/group-permissions/).
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		adminGroupPermissions,
 		setAdminGroupPermissions,
 		type GroupPermissions,
 		type PermissionKey,
 		type PermissionValue
-	} from '$lib/api/permissions';
-	import { adminGroupRows } from '$lib/groups/permissionsView';
-	import { t } from '$lib/i18n';
-	import { Button, Chip, Section, Select } from '$lib/ui';
+	} from '#lib/api/permissions.ts';
+	import { adminGroupRows } from '#lib/groups/permissionsView.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Section, Select, Tag } from '#lib/ui/index.ts';
 
 	let { groupId }: { groupId: number } = $props();
 
@@ -59,7 +59,7 @@
 				<Select label={row.label} hint={row.hint} value={row.value} options={row.options} disabled={busy}
 					onchange={(e) => setValue(row.key, e.currentTarget.value)} />
 				<div class="state">
-					<Chip>{row.summary}</Chip>
+					<Tag>{row.summary}</Tag>
 					{#if row.narrowed}
 						<Button disabled={busy} onclick={() => lift(row.key)} aria-label={t('groups.permissions.liftNamed', { name: row.label })}
 							>{t('groups.permissions.lift')}</Button

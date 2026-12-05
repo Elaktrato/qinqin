@@ -27,8 +27,9 @@ test('without a drill for the language, /practice answers and Practice stays out
 	await page.goto('/practice');
 	await expect(page.getByText('No drills for this language yet.')).toBeVisible();
 	await expectNoSidewaysScroll(page, '/practice (no drill)');
-	const bar = page.getByRole('navigation', { name: 'Main' });
-	await bar.getByRole('button', { name: 'More' }).click();
-	await expect(page.getByRole('dialog').getByRole('link', { name: 'Grammar' })).toBeVisible();
-	await expect(page.getByRole('dialog').getByRole('link', { name: 'Practice' })).toHaveCount(0);
+	// The Study place lists the Study members: Grammar, not Practice (#356).
+	await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Study' }).click();
+	const tools = page.getByRole('list', { name: 'Ways to study' });
+	await expect(tools.getByRole('link', { name: 'Grammar' })).toBeVisible();
+	await expect(tools.getByRole('link', { name: 'Practice' })).toHaveCount(0);
 });

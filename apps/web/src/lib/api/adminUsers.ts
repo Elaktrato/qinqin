@@ -1,5 +1,5 @@
 import { api } from './client';
-import type { Reauth } from '$lib/admin/reauth';
+import type { Reauth } from '#lib/admin/reauth.ts';
 
 export interface AdminUserDto {
 	id: number;
@@ -91,10 +91,11 @@ export function createUser(body: {
 	password: string;
 	email?: string;
 	admin: boolean;
-	/** Creating an administrator: the acting administrator's own password (and code). */
+	/** Creating an administrator: the acting administrator's re-authentication. */
 	currentPassword?: string;
 	code?: string;
 	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }): Promise<AdminUserDto> {
 	return api('/api/admin/users', { method: 'POST', body });
 }
@@ -106,17 +107,19 @@ export function patchUser(
 		disabled?: boolean;
 		mustChangePassword?: true;
 		email?: string | null;
-		/** The acting administrator's own password (and code); needed to grant admin. */
+		/** The acting administrator's re-authentication (admin-reauth.json says when). */
 		currentPassword?: string;
 		code?: string;
 		passkeyConfirmation?: string;
+		providerConfirmation?: string;
 	}
 ): Promise<AdminUserDto> {
 	return api(`/api/admin/users/${id}`, { method: 'PATCH', body });
 }
 
-export function revokeUserSessions(id: number): Promise<{ revoked: number }> {
-	return api(`/api/admin/users/${id}/sessions/revoke`, { method: 'POST', body: {} });
+/** Signs an account out on every device; re-authenticated (#367, contract 146). */
+export function revokeUserSessions(id: number, reauth: Reauth): Promise<{ revoked: number }> {
+	return api(`/api/admin/users/${id}/sessions/revoke`, { method: 'POST', body: { ...reauth } });
 }
 
 export function issueResetLink(
@@ -175,6 +178,7 @@ export interface BulkRequest {
 	currentPassword?: string;
 	code?: string;
 	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 
 export interface BulkResult {

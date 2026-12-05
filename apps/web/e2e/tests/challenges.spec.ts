@@ -10,7 +10,7 @@ import { msg } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-test('make a challenge, join with a target, see the numbers, allow members', async ({ page, admin, learner }) => {
+test('start a challenge in the sheet, join with a target, see the numbers, allow members', async ({ page, admin, learner }) => {
 	const tag = randomBytes(3).toString('hex');
 	const groupName = `Class ${tag}`;
 	const { group } = await admin.post<{ group: { id: number } }>('/api/admin/groups', { name: groupName, description: '' });
@@ -20,28 +20,28 @@ test('make a challenge, join with a target, see the numbers, allow members', asy
 		const name = `Sprint ${tag}`;
 		await page.goto('/challenges');
 		await expect(page.getByRole('heading', { level: 1, name: msg('challenges.title') })).toBeVisible();
-		await page.getByRole('textbox', { name: msg('challenges.create.name') }).fill(name);
-		await page.getByRole('combobox', { name: msg('challenges.create.total') }).selectOption('reviews');
-		await page.getByRole('spinbutton', { name: msg('challenges.create.totalAmount') }).fill('50');
-		await page.getByRole('button', { name: msg('challenges.create.submit') }).click();
-		await expect(page.getByText(msg('challenges.create.done', { name }))).toBeVisible();
-		const list = page.getByRole('list', { name: msg('challenges.list.title') });
-		await expect(list).toContainText(name);
+		await page.getByRole('button', { name: msg('challenges.create.title') }).click();
+		const sheet = page.getByRole('dialog', { name: msg('challenges.create.title') });
+		await sheet.getByRole('textbox', { name: msg('challenges.create.name') }).fill(name);
+		await sheet.getByRole('radio', { name: msg('challenges.kind.reviews') }).click();
+		await sheet.getByRole('button', { name: msg('challenges.create.submit') }).click();
+		await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+		await expectNoSidewaysScroll(page, 'a challenge page');
+
+		await page.getByRole('button', { name: new RegExp(`^${msg('challenges.create.more')}`) }).click();
+		await page.getByRole('button', { name: msg('challenges.join.submit'), exact: true }).click();
+		await expect(page.getByText(msg('challenges.join.done'))).toBeVisible();
+		await expect(page.getByRole('progressbar', { name: new RegExp(msg('challenges.people.me', { name: me.username }).replace(/[()]/g, '\\$&')) })).toBeVisible();
+		await expect(page.getByRole('progressbar', { name: msg('challenges.total.bar') })).toHaveAttribute('aria-valuetext', msg('challenges.progress.reviews', { amount: 0, target: 500 }));
+
+		await page.goto('/challenges');
+		await expect(page.getByRole('link', { name: new RegExp(name) })).toBeVisible();
 		await expectNoSidewaysScroll(page, 'the challenges page');
 
-		await page.getByRole('checkbox', { name: msg('challenges.settings.membersCreate', { group: groupName }) }).check();
+		// Who may start challenges is on the group's manage page.
+		await page.goto(`/groups/${group.id}/manage`);
+		await page.getByRole('switch', { name: new RegExp(msg('groups.manage.startChallenges')) }).click();
 		await expect(page.getByText(msg('challenges.settings.on'))).toBeVisible();
-
-		await list.getByRole('link', { name }).click();
-		await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
-		await page.getByRole('spinbutton', { name: msg('challenges.join.amount') }).fill('10');
-		await page.getByRole('button', { name: msg('challenges.join.submit') }).click();
-		await expect(page.getByText(msg('challenges.join.done'))).toBeVisible();
-		const people = page.getByRole('list', { name: msg('challenges.people.title') });
-		await expect(people).toContainText(msg('challenges.people.me', { name: me.username }));
-		await expect(people).toContainText(msg('challenges.progress.reviews', { amount: 0, target: 10 }));
-		await expect(page.getByRole('progressbar', { name: msg('challenges.total.bar') })).toBeVisible();
-		await expectNoSidewaysScroll(page, 'a challenge page');
 	} finally {
 		await admin.call('DELETE', `/api/admin/groups/${group.id}`, { confirm: groupName, currentPassword: ADMIN.password });
 	}

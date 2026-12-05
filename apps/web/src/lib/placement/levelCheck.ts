@@ -15,7 +15,7 @@
 // level whose not-yet-known entries were all asked is exact. No I/O, no
 // clock, no Math.random.
 
-import { familiarity, type KnownIndex } from '$lib/studycore/known';
+import { familiarity, type KnownIndex } from '#lib/studycore/known.ts';
 import type { LevelMembers } from './declare';
 import { pick } from './placement';
 

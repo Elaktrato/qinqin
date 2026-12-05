@@ -1,14 +1,19 @@
 <script lang="ts">
-	// Find a character by drawing it (#70): the handwriting pad over the study language's stroke data; a result
-	// opens the character's entry (its id from the character universe), else a search for it.
-	import { fetchCharacters } from '$lib/api/characters';
-	import HandwritingInput from '$lib/components/HandwritingInput.svelte';
-	import { useSession } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { usesHan } from '$lib/languages';
-	import { pageTitle } from '$lib/routing/pageTitle';
+	// Find a character by drawing it (#70; the DictionaryDraw board, #361): the handwriting pad over the study
+	// language's stroke data; a result is a stage mark (your stage of it, the shared mastery) that opens the
+	// character's entry (its id from the character universe), else a search for it.
+	import { fetchCharacters } from '#lib/api/characters.ts';
+	import HandwritingInput from '#lib/components/HandwritingInput.svelte';
+	import { useSession } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { usesHan } from '#lib/languages/index.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { charStager, type StagesOf } from '#lib/search/charStages.ts';
+	import { PageHead, StateNote } from '#lib/ui/index.ts';
+	import { useApp } from '#lib/context/context.ts';
 
 	const session = useSession();
+	const app = useApp();
 	const lang = $derived(session.workspaces.language);
 	const supported = $derived(lang !== null && usesHan(lang));
 
@@ -34,6 +39,25 @@
 		);
 	});
 
+	// Your stage of each match, from the workspace's study history (loaded once; no stages while it loads or fails).
+	let stagesOf = $state.raw<StagesOf | null>(null);
+	$effect(() => {
+		const ws = session.workspaces.current?.id;
+		stagesOf = null;
+		if (ws === undefined || !supported || !app.auth.token) return;
+		let live = true;
+		void charStager(session, ws).then(
+			(of) => {
+				if (live) stagesOf = of;
+			},
+			() => {}
+		);
+		return () => {
+			live = false;
+		};
+	});
+	const stages = $derived(stagesOf ?? undefined);
+
 	function href(char: string): string {
 		const id = entries.get(char);
 		return id !== undefined ? `/entry/${id}` : `/search?q=${encodeURIComponent(char)}`;
@@ -45,29 +69,24 @@
 </svelte:head>
 
 <div class="page-body draw-page">
-	<h1>{t('search.draw.heading')}</h1>
-	<p><a href="/search">{t('search.parts.back')}</a></p>
+	<PageHead title={t('search.draw.title')} back="/search" backLabel={t('search.backToDictionary')} />
 
 	{#if lang === null}
 		{#if session.workspaces.loaded}
-			<p class="hint">{t('search.parts.noWorkspace')}</p>
+			<StateNote kind="no-workspace" text={t('search.parts.noWorkspace')} />
 		{/if}
 	{:else if !supported}
-		<p class="hint">{t('search.draw.unsupported')}</p>
+		<StateNote kind="empty" icon="draw" title={t('search.draw.title')} text={t('search.draw.unsupported')} />
 	{:else}
-		<p class="hint">{t('search.draw.intro')}</p>
-		<HandwritingInput language={lang} {href} />
+		<p class="intro">{t('search.draw.intro')}</p>
+		<HandwritingInput language={lang} {href} {stages} />
 	{/if}
 </div>
 
 <style>
-	.hint {
+	.intro {
+		margin: 0 0 var(--space-3);
+		font-size: var(--font-size-s);
 		color: var(--readable-muted);
-	}
-
-	p a {
-		color: var(--reading-accent);
-		text-decoration: underline;
-		text-underline-offset: 0.15em;
 	}
 </style>

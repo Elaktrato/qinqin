@@ -2,21 +2,21 @@
 // typed answer (Enter during IME composition never checks; the field keeps its focus and Enter moves on), 个 as the
 // fallback (Hard), the choices (Hard), hidden pinyin; Japanese counters and the counter readings (kanji from the IME
 // is not graded), hidden romaji; the drill.* events through the outbox.
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
 }));
 // The tone-pair drill (Chinese) reads the level lists and the entry bases; none here.
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(async () => []), getSchemeEntries: vi.fn(async () => []) }));
-vi.mock('$lib/api/entryBases', () => ({ loadEntryBases: vi.fn(async () => new Map()) }));
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(async () => []), getSchemeEntries: vi.fn(async () => []) }));
+vi.mock('#lib/api/entryBases.ts', () => ({ loadEntryBases: vi.fn(async () => new Map()) }));
 
-import type { StudyEventBody, Workspace } from '$lib/api/types';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { drillAnswersOf } from '$lib/studycore/drills';
+import type { StudyEventBody, Workspace } from '#lib/api/types.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { drillAnswersOf } from '#lib/studycore/drills.ts';
 import words from '../../../../../../../docs/contracts/counters/words.json';
 import readings from '../../../../../../../docs/contracts/counters/readings.json';
 import PracticePage from '../PracticePage.svelte';
@@ -79,9 +79,9 @@ describe('the measure-word drill (Chinese)', () => {
 	it('is listed for Chinese with one item per studied noun that has a measure word', async () => {
 		open('zh', [1, 2, 3]);
 		show('');
-		expect(await screen.findByRole('heading', { level: 2, name: 'Measure words' })).toBeTruthy();
+		expect(await screen.findByRole('link', { name: /^Measure words/ })).toBeTruthy();
 		expect(screen.getByText('3 new')).toBeTruthy();
-		expect(screen.queryByRole('heading', { level: 2, name: 'Counters' })).toBeNull();
+		expect(screen.queryByRole('link', { name: /^Counters/ })).toBeNull();
 	});
 
 	it('typed: Enter while composing never checks; a right answer is Good and the field keeps its focus', async () => {
@@ -132,7 +132,7 @@ describe('the measure-word drill (Chinese)', () => {
 		expect((await screen.findByRole('alert')).textContent).toBe('Type a measure word first.');
 		expect(recorded).toHaveLength(0);
 		await fireEvent.click(screen.getByRole('button', { name: 'Show choices' }));
-		const choices = screen.getByRole('group', { name: 'Choose the measure word' });
+		const choices = screen.getByRole('list', { name: 'Choose the measure word' });
 		expect(choices.querySelectorAll('button')).toHaveLength(4);
 		await fireEvent.click(screen.getByRole('button', { name: '本' }));
 		await waitFor(() => expect(recorded[0]?.payload).toEqual({ item: '1', mode: 'choose', grade: 2 }));
@@ -153,9 +153,9 @@ describe('the counter drills (Japanese)', () => {
 	it('lists Counters and Counter readings for Japanese', async () => {
 		open('ja', [11, 12]);
 		show('');
-		expect(await screen.findByRole('heading', { level: 2, name: 'Counters' })).toBeTruthy();
-		expect(screen.getByRole('heading', { level: 2, name: 'Counter readings' })).toBeTruthy();
-		expect(screen.queryByRole('heading', { level: 2, name: 'Measure words' })).toBeNull();
+		expect(await screen.findByRole('link', { name: /^Counters/ })).toBeTruthy();
+		expect(screen.getByRole('link', { name: /^Counter readings/ })).toBeTruthy();
+		expect(screen.queryByRole('link', { name: /^Measure words/ })).toBeNull();
 	});
 
 	it('counters: a counter typed in kana is right; what it counts is shown', async () => {

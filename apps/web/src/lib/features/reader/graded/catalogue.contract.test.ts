@@ -1,7 +1,7 @@
 // docs/contracts/graded/catalogue.json: the answer of GET /api/library/graded, and what the Sources page derives from it.
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../../docs/contracts/graded/catalogue.json';
-import type { GradedText } from '$lib/api/types';
+import type { GradedText } from '#lib/api/types.ts';
 import { KIND_KEYS, levelChoices, textsAt } from './catalogue';
 
 const texts = fixture.answer.texts as GradedText[];

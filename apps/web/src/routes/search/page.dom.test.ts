@@ -1,17 +1,17 @@
-import { EventLog } from '$lib/events';
+import { EventLog } from '#lib/events/index.ts';
 import type { MockInstance } from 'vitest';
-import { testContext, type TestContext, workspacesState } from '$lib/testing/context';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
+import { testContext, type TestContext, workspacesState } from '#lib/testing/context.ts';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Entry, SearchHit } from '$lib/api/types';
+import type { Entry, SearchHit } from '#lib/api/types.ts';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
-vi.mock('$lib/api/search', () => ({ search: vi.fn() }));
+vi.mock('#lib/api/search.ts', () => ({ search: vi.fn() }));
 // The own-content section (#308) has its own tests (lib/search/own); here it finds nothing.
-vi.mock('$lib/api/ownSearch', async (orig) => ({
-	...(await orig<typeof import('$lib/api/ownSearch')>()),
+vi.mock('#lib/api/ownSearch.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/api/ownSearch.ts')>()),
 	searchOwn: vi.fn(async () => ({
 		query: '',
 		expanded: [],
@@ -20,31 +20,41 @@ vi.mock('$lib/api/ownSearch', async (orig) => ({
 		results: []
 	}))
 }));
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(() => Promise.resolve([])) }));
-vi.mock('$lib/api/entries', () => ({
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(() => Promise.resolve([])) }));
+vi.mock('#lib/api/entries.ts', () => ({
 	getEntry: vi.fn(),
 	getCharsUnderRadical: vi.fn(async () => []),
 	getSharedEntry: vi.fn()
 }));
-vi.mock('$lib/lookups/sink', () => ({ recordLookup: vi.fn() }));
-vi.mock('$lib/entry/AddToStudy.svelte', () => ({ default: () => ({}) }));
-vi.mock('$lib/entry/StrokePlayer.svelte', () => ({ default: () => ({}) }));
-vi.mock('$lib/notes/store', async (orig) => ({
-	...(await orig<typeof import('$lib/notes/store')>()),
+vi.mock('#lib/api/components.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/api/components.ts')>()),
+	fetchComponents: vi.fn(async () => ({ chars: {} }))
+}));
+vi.mock('#lib/api/characters.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/api/characters.ts')>()),
+	fetchCharacters: vi.fn(async () => ({ chars: [] }))
+}));
+vi.mock('#lib/lookups/sink.ts', () => ({ recordLookup: vi.fn() }));
+vi.mock('#lib/entry/AddToStudy.svelte', () => ({ default: () => ({}) }));
+vi.mock('#lib/entry/StrokePlayer.svelte', () => ({ default: () => ({}) }));
+vi.mock('#lib/notes/store.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/notes/store.ts')>()),
 	loadNote: vi.fn(async () => null)
 }));
-vi.mock('$lib/api/audio', () => ({ getEntryAudio: vi.fn(async () => ({ terms: [], syllables: null })) }));
-vi.mock('$lib/api/frequency', () => ({
+vi.mock('#lib/api/audio.ts', () => ({ getEntryAudio: vi.fn(async () => ({ terms: [], syllables: null })) }));
+vi.mock('#lib/api/frequency.ts', () => ({
 	getEntryRanks: vi.fn(async () => ({ pack: null, ranks: [] }))
 }));
 
 import { goto } from '$app/navigation';
-import { getEntry } from '$lib/api/entries';
-import { recordLookup } from '$lib/lookups/sink';
-import { search } from '$lib/api/search';
-import { getSchemes } from '$lib/api/schemes';
-import { PHONE_MEDIA_QUERY, FRAME_PHONE_BREAKPOINT } from '$lib/frame/breakpoint';
-import { setUrl } from '$lib/testing/appState.svelte';
+import { getEntry } from '#lib/api/entries.ts';
+import { recordLookup } from '#lib/lookups/sink.ts';
+import { search } from '#lib/api/search.ts';
+import { getSchemes } from '#lib/api/schemes.ts';
+import { PHONE_MEDIA_QUERY, FRAME_PHONE_BREAKPOINT } from '#lib/frame/breakpoint.ts';
+import { setUrl } from '#lib/testing/appState.svelte.ts';
+import { fetchComponents } from '#lib/api/components.ts';
+import { fetchCharacters } from '#lib/api/characters.ts';
 import Page from './+page.svelte';
 
 // The session's event log (record 0009): its methods, faked on the class.
@@ -236,9 +246,8 @@ describe('search page', () => {
 		const link = await screen.findByRole('link', { name: '勤奋' });
 		await fireEvent.click(link);
 		expect(vi.mocked(goto).mock.calls[0][1]).toEqual({
-			replaceState: false,
-			keepFocus: false,
-			noScroll: false
+			replace: false,
+			reset: true
 		});
 		// The goto itself is mocked: follow its URL as the browser would.
 		setUrl('/search?q=qin&e=7');
@@ -256,9 +265,8 @@ describe('search page', () => {
 		link.focus();
 		await fireEvent.click(link);
 		expect(vi.mocked(goto).mock.calls[0][1]).toEqual({
-			replaceState: true,
-			keepFocus: true,
-			noScroll: true
+			replace: true,
+			reset: false
 		});
 		expect(document.activeElement).toBe(link);
 	});
@@ -414,7 +422,6 @@ describe('search page', () => {
 			'Select a workspace to search'
 		);
 		expect((screen.getByLabelText('Search entries') as HTMLInputElement).disabled).toBe(true);
-		expect((screen.getByRole('button', { name: 'Search' }) as HTMLButtonElement).disabled).toBe(true);
 	});
 
 	it('links the radical and part lookup in ja and zh workspaces only', async () => {
@@ -449,10 +456,8 @@ describe('search page', () => {
 
 	it('links the lookup history', async () => {
 		render(Page, { context: ctx.context });
-		expect(screen.getByRole('link', { name: 'Lookup history' }).getAttribute('href')).toBe('/lookups');
-		const source = (await import('./+page.svelte?raw')).default as string;
-		expect(source).toMatch(/\.parts-link a\s*\{[^}]*color:\s*var\(--reading-accent\)/);
-		expect(source).toMatch(/\.parts-link a\s*\{[^}]*text-decoration:\s*underline/);
+		const nav = screen.getByRole('navigation', { name: 'More ways to search' });
+		expect(within(nav).getByRole('link', { name: 'Lookup history' }).getAttribute('href')).toBe('/lookups');
 	});
 
 	it('a middle-click open records too; a right-button auxclick does not', async () => {
@@ -494,27 +499,30 @@ describe('the search field and filters (#104)', () => {
 		}
 	];
 
-	it('is an underline field with a named submit IconButton and a By parts IconButton', async () => {
+	it('is the library search field with a named Draw icon link (Han languages)', async () => {
 		render(Page, { context: ctx.context });
 		const form = screen.getByRole('search');
-		const input = screen.getByLabelText('Search entries');
+		const input = screen.getByRole('searchbox', { name: 'Search entries' });
 		expect(form.contains(input)).toBe(true);
-		const submit = screen.getByRole('button', { name: 'Search' });
-		expect(submit.closest('form')).toBe(form);
-		expect(submit.className).not.toContain('primary');
-		const parts = await screen.findByRole('link', { name: 'By parts' });
-		expect(parts.parentElement?.querySelector('[role="tooltip"]')?.textContent).toBe('By parts');
+		expect((input as HTMLInputElement).name).toBe('q');
+		const draw = await screen.findByRole('link', { name: 'Draw a character' });
+		expect(draw.getAttribute('href')).toBe('/search/draw');
+		expect(form.contains(draw)).toBe(true);
 	});
 
-	it('All, Words and Characters are text buttons with aria-pressed; All clears the kind', async () => {
+	it('All, Words, Characters and My notes are underline tabs (links); the current one is aria-current', async () => {
 		searchMock.mockResolvedValue([]);
 		setUrl('/search?q=x&kind=word');
 		render(Page, { context: ctx.context });
-		const all = await screen.findByRole('button', { name: 'All' });
-		expect(all.getAttribute('aria-pressed')).toBe('false');
-		expect(screen.getByRole('button', { name: 'Words' }).getAttribute('aria-pressed')).toBe('true');
-		await fireEvent.click(all);
-		expect(vi.mocked(goto).mock.calls[0][0]).toBe('/search?q=x');
+		const nav = await screen.findByRole('navigation', { name: 'Show' });
+		const links = within(nav).getAllByRole('link');
+		expect(links.map((l) => l.textContent?.trim())).toEqual(['All', 'Words', 'Characters', 'My notes']);
+		expect(links[1].getAttribute('aria-current')).toBe('page');
+		expect(links[0].getAttribute('href')).toBe('/search?q=x');
+		expect(links[2].getAttribute('href')).toBe('/search?q=x&kind=character');
+		expect(links[3].getAttribute('href')).toBe('/search?q=x&kind=notes');
+		// The server narrows Words to words.
+		expect(searchMock).toHaveBeenCalledWith('zh', 'x', expect.objectContaining({ kind: 'word' }));
 	});
 
 	it('Level: any opens a Menu with Any level and the schemes levels; a pick sets both and keeps e', async () => {
@@ -539,20 +547,18 @@ describe('the search field and filters (#104)', () => {
 		expect(document.activeElement).toBe(trigger);
 	});
 
-	it('shows Clear filters only when a filter is set', async () => {
+	it('shows Clear filters only when a level is set (the tabs are not filters)', async () => {
+		vi.mocked(getSchemes).mockResolvedValue(schemes as never);
+		setUrl('/search?q=x&kind=word');
 		render(Page, { context: ctx.context });
+		await screen.findByRole('button', { name: /Level: any/ });
 		expect(screen.queryByRole('button', { name: 'Clear filters' })).toBeNull();
 		cleanup();
-		setUrl('/search?q=x&kind=word');
+		setUrl('/search?q=x&scheme=hsk&level=1');
 		render(Page, { context: ctx.context });
 		expect(await screen.findByRole('button', { name: 'Clear filters' })).toBeTruthy();
 	});
 
-	it('draws the filters as text with a 1.5px accent underline, no border', async () => {
-		const source = (await import('./+page.svelte?raw')).default as string;
-		expect(source).toMatch(/\.chip\[aria-pressed='true'\]\s*\{[^}]*box-shadow:\s*inset 0 -1\.5px 0 var\(--accent\)/);
-		expect(source).toMatch(/\.chip,[\s\S]*?border:\s*0/);
-	});
 });
 
 
@@ -577,7 +583,7 @@ describe('the search layout switch (#104)', () => {
 
 	it('links the detail not-found state back to the current search URL (#104)', async () => {
 		searchMock.mockResolvedValue([hit(7, '勤奋')]);
-		getEntryMock.mockRejectedValue(new (await import('$lib/api/client')).ApiError(404, 'not found'));
+		getEntryMock.mockRejectedValue(new (await import('#lib/api/client.ts')).ApiError(404, 'not found'));
 		setUrl('/search?q=qin&kind=word&e=999');
 		render(Page, { context: ctx.context });
 		expect(await screen.findByRole('heading', { level: 2, name: 'Entry not found' })).toBeTruthy();
@@ -590,8 +596,7 @@ describe('the search layout switch (#104)', () => {
 describe('search page a11y names (#104)', () => {
 	it('names every icon-only button and gives it a tooltip', async () => {
 		render(Page, { context: ctx.context });
-		const iconButtons = screen
-			.getAllByRole('button')
+		const iconButtons = [...screen.queryAllByRole('button'), ...screen.getAllByRole('link')]
 			.filter((b) => (b.textContent ?? '').trim() === '');
 		expect(iconButtons.length).toBeGreaterThan(0);
 		for (const button of iconButtons) {
@@ -600,5 +605,90 @@ describe('search page a11y names (#104)', () => {
 				button.getAttribute('aria-label')
 			);
 		}
+	});
+});
+
+/** zhHit: a Chinese hit with a numbered pinyin reading. */
+function zhHit(id: number, written: string, kind: 'word' | 'character', pinyin: string): SearchHit {
+	return {
+		id,
+		written,
+		kind,
+		language: 'zh',
+		source: 'written',
+		readings: [{ type: 'pinyin', value: pinyin, plain: pinyin.replace(/[0-9 ]/g, ''), ord: 0 }],
+		senses: [{ glosses: [{ text: 'x' }] }]
+	} as unknown as SearchHit;
+}
+
+describe('the Dictionary views (#361)', () => {
+	it('a syllable (gu) chooses a tone and shows the character strip of its first syllable only', async () => {
+		searchMock.mockResolvedValue([
+			zhHit(1, '故', 'character', 'gu4'),
+			zhHit(2, '古', 'character', 'gu3'),
+			zhHit(3, '故乡', 'word', 'gu4 xiang1'),
+			zhHit(4, '咕', 'character', 'gu1'),
+			zhHit(5, '辜负', 'word', 'gu1 fu4'),
+			zhHit(6, '安顾', 'word', 'an1 gu4')
+		]);
+		setUrl('/search?q=gu');
+		render(Page, { context: ctx.context });
+		const choice = await screen.findByRole('radiogroup', { name: 'Tone' });
+		expect(within(choice).getAllByRole('radio').map((r) => r.textContent?.trim())).toEqual(['All', 'gū', 'gǔ', 'gù']);
+		const strip = screen.getByRole('heading', { name: /Characters · 3/ }).closest('section')!;
+		expect(within(strip).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/entry/1', '/entry/2', '/entry/4']);
+		const words = screen.getByRole('list', { name: 'Words' });
+		// 安顾 does not start with gu.
+		expect(within(words).queryByRole('link', { name: '安顾' })).toBeNull();
+		expect(within(words).getByRole('link', { name: '故乡' })).toBeTruthy();
+	});
+
+	it('a syllable with a tone (gu4) keeps that tone; the URL tone 0 shows all', async () => {
+		searchMock.mockResolvedValue([zhHit(1, '故', 'character', 'gu4'), zhHit(2, '古', 'character', 'gu3')]);
+		setUrl('/search?q=gu4');
+		render(Page, { context: ctx.context });
+		const strip = (await screen.findByRole('heading', { name: /Characters · 1/ })).closest('section')!;
+		expect(within(strip).getAllByRole('link')).toHaveLength(1);
+		cleanup();
+		setUrl('/search?q=gu4&tone=0');
+		render(Page, { context: ctx.context });
+		await screen.findByRole('heading', { name: /Characters · 2/ });
+	});
+
+	it('a pinyin word (guxiang) shows words only', async () => {
+		searchMock.mockResolvedValue([zhHit(3, '故乡', 'word', 'gu4 xiang1'), zhHit(1, '故', 'character', 'gu4')]);
+		setUrl('/search?q=guxiang');
+		render(Page, { context: ctx.context });
+		await screen.findByRole('heading', { name: /Words · 1/ });
+		expect(screen.queryByRole('heading', { name: /Characters/ })).toBeNull();
+		expect(screen.queryByRole('radiogroup')).toBeNull();
+	});
+
+	it('the My notes tab shows your own results, not the dictionary list', async () => {
+		searchMock.mockResolvedValue([zhHit(3, '故乡', 'word', 'gu4 xiang1')]);
+		setUrl('/search?q=gu&kind=notes');
+		render(Page, { context: ctx.context });
+		const nav = await screen.findByRole('navigation', { name: 'Show' });
+		expect(within(nav).getByRole('link', { name: 'My notes' }).getAttribute('aria-current')).toBe('page');
+		await tick();
+		expect(screen.queryByRole('list', { name: 'Words' })).toBeNull();
+	});
+
+	it('one character that is a part adds the characters built with it, linking to find by parts', async () => {
+		vi.mocked(fetchComponents).mockResolvedValue({ chars: { 故: ['古', '攵'], 姑: ['女', '古'], 古: ['十', '口'] } } as never);
+		vi.mocked(fetchCharacters).mockResolvedValue({
+			chars: [
+				{ i: 1, c: '故', r: 'gù', m: '' },
+				{ i: 2, c: '古', r: 'gǔ', m: '' },
+				{ i: 7, c: '姑', r: 'gū', m: '' }
+			]
+		} as never);
+		searchMock.mockResolvedValue([zhHit(2, '古', 'character', 'gu3')]);
+		setUrl('/search?q=古');
+		render(Page, { context: ctx.context });
+		await screen.findByText('Built with 古');
+		expect(screen.getByRole('heading', { name: /Characters · 3/ })).toBeTruthy();
+		const marks = screen.getByText('Built with 古').nextElementSibling!;
+		expect([...marks.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(['/entry/1', '/entry/7']);
 	});
 });

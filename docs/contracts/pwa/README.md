@@ -133,7 +133,7 @@ Nothing about it is cached: the worker's cache never stores a push payload, `/ap
   same kind) and `data: {route}`. `route` is kept only when it starts with a single `/` (no `//`, no scheme, no
   backslash, no control character); anything else is `/study`.
 - **Text**: the worker cannot use the page's catalogue. The page stores the raw catalogue messages of the
-  `settings.reminders.notify.*` keys (title and body of `due`, `goal`, `streak`, `test`, `generic`; `{count}` and
+  `settings.reminders.notify.*` keys (title and body of `due`, `goal`, `streak`, `test`, `journal`, `inbox` (#365), `generic`; `{count}` and
   plurals as in the catalogue) and its format locale as JSON in the Cache API: cache `qinqin-push-texts-v1`, entry
   `https://push-texts.invalid/v1` (never fetched). The worker formats them with the same message formatter. With no
   stored map it uses an English constant (`ENGLISH_FALLBACK`, `lib/pwa/sw/pushTexts.ts`); a test pins that constant

@@ -1,7 +1,7 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { FLASHCARDS_ID, READER_ID } from '$lib/features';
+import { FLASHCARDS_ID, READER_ID } from '#lib/features/index.ts';
 import { currentSection, frameSections } from './sections';
 import TopBar from './TopBar.svelte';
 
@@ -43,17 +43,17 @@ describe('TopBar', () => {
 		expect(logo.getAttribute('href')).toBe('/');
 		expect(logo.getAttribute('aria-current')).toBe('page');
 		expect(logo.hasAttribute('title')).toBe(false);
-		expect(logo.querySelector('svg')?.getAttribute('width')).toBe('40');
+		expect(logo.querySelector('svg')?.getAttribute('width')).toBe('46');
 		expect(logo.parentElement?.querySelector('[role="tooltip"]')?.textContent).toBe('Home');
 		expect(container.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
 	});
 
-	it('sections render as icon-only links with tooltips, in frameSections order', () => {
+	it('the places render as icon-only links with tooltips (members are reached through their place)', () => {
 		mount('/settings');
 		const nav = screen.getByRole('navigation', { name: 'Main' });
 		const links = within(nav).getAllByRole('link');
-		expect(links.map((l) => l.getAttribute('aria-label'))).toEqual(['Search', 'Decks', 'Reader', 'Journal', 'Grammar', 'Courses', 'Stats']);
-		expect(links.map((l) => l.getAttribute('href'))).toEqual(['/search', '/flashcards', '/reader', '/journal', '/grammar', '/courses', '/stats']);
+		expect(links.map((l) => l.getAttribute('aria-label'))).toEqual(['Study', 'Read', 'Dictionary', 'Progress', 'Community']);
+		expect(links.map((l) => l.getAttribute('href'))).toEqual(['/study', '/reader', '/search', '/stats', '/community']);
 		for (const link of links) {
 			expect(link.textContent?.trim()).toBe('');
 			expect(link.querySelector('svg')).not.toBeNull();
@@ -63,32 +63,45 @@ describe('TopBar', () => {
 		expect(screen.getByRole('link', { name: 'qinqin, home' }).hasAttribute('aria-current')).toBe(false);
 	});
 
-	it('the current section has aria-current="page" and the dot', () => {
+	it('the current place has aria-current="page" and the soft pill', () => {
 		mount('/stats/week');
 		const nav = screen.getByRole('navigation', { name: 'Main' });
-		const current = within(nav).getByRole('link', { name: 'Stats' });
+		const current = within(nav).getByRole('link', { name: 'Progress' });
 		expect(current.getAttribute('aria-current')).toBe('page');
-		const dots = nav.querySelectorAll('.dot');
-		expect(dots).toHaveLength(1);
-		expect(dots[0].getAttribute('aria-hidden')).toBe('true');
-		expect(current.closest('.section')?.contains(dots[0])).toBe(true);
+		expect(nav.querySelectorAll('.section.current')).toHaveLength(1);
+		expect(current.closest('.section')?.classList.contains('current')).toBe(true);
 	});
 
-	it('flag and avatar sit after the nav, in that order', () => {
+	it("a member's page marks its place (Grammar → Study)", () => {
+		mount('/grammar');
+		const nav = screen.getByRole('navigation', { name: 'Main' });
+		expect(within(nav).getByRole('link', { name: 'Study' }).getAttribute('aria-current')).toBe('page');
+		expect(nav.querySelectorAll('[aria-current]')).toHaveLength(1);
+	});
+
+	it('bell, flag and avatar sit after the nav, in that order', () => {
 		const { container } = mount('/');
 		const nav = screen.getByRole('navigation', { name: 'Main' });
+		const bell = screen.getByRole('link', { name: 'Notifications' });
 		const flag = screen.getByRole('button', { name: /^Workspace:/ });
 		const avatar = screen.getByRole('button', { name: 'Account menu' });
 		const order = [...container.querySelectorAll('a, button')];
-		expect(order.indexOf(flag)).toBeGreaterThan(order.indexOf(nav.querySelector('a:last-of-type') as Element));
+		const lastPlace = within(nav).getAllByRole('link').at(-1) as Element;
+		expect(order.indexOf(bell)).toBeGreaterThan(order.indexOf(lastPlace));
+		expect(order.indexOf(flag)).toBeGreaterThan(order.indexOf(bell));
 		expect(order.indexOf(avatar)).toBeGreaterThan(order.indexOf(flag));
+		expect(bell.getAttribute('href')).toBe('/notifications');
 		expect(nav.contains(flag)).toBe(false);
 	});
 
 	it('the flag and avatar tooltips open toward the start (never past the window edge)', () => {
 		mount('/');
-		for (const name of [/^Workspace:/, /^Account menu$/]) {
-			const tip = screen.getByRole('button', { name }).parentElement?.querySelector('[role="tooltip"]');
+		for (const control of [
+			screen.getByRole('link', { name: 'Notifications' }),
+			screen.getByRole('button', { name: /^Workspace:/ }),
+			screen.getByRole('button', { name: /^Account menu$/ })
+		]) {
+			const tip = control.parentElement?.querySelector('[role="tooltip"]');
 			expect(tip?.classList.contains('below-end')).toBe(true);
 		}
 	});

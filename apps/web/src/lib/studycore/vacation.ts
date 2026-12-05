@@ -1,7 +1,7 @@
 // Vacation periods: keyed rows -> runs of dates, and the edits the UI may
 // make. Pure. Rule and fixtures: docs/contracts/scheduler/.
 
-import { addDays, daysBetweenDates, isDay } from '$lib/time/studyDay';
+import { addDays, daysBetweenDates, isDay } from '#lib/time/studyDay.ts';
 
 export const VACATION_PREFIX = 'vacation:';
 const MAX_DATES = 366;

@@ -73,13 +73,22 @@ const KindJournal Kind = "journal"
 // each of the user's subscriptions and reports how many were delivered;
 // gone subscriptions are deleted.
 func SendNotice(ctx context.Context, db *sql.DB, sender PushSender, userID int64, kind Kind, route string, now time.Time) (delivered, total int, err error) {
+	return sendTo(ctx, db, sender, userID, payloadTo(kind, nil, route), now)
+}
+
+// SendCount is SendNotice with a count (the inbox's unread items, #365).
+func SendCount(ctx context.Context, db *sql.DB, sender PushSender, userID int64, kind Kind, count int, route string, now time.Time) (delivered, total int, err error) {
+	return sendTo(ctx, db, sender, userID, payloadTo(kind, &count, route), now)
+}
+
+func sendTo(ctx context.Context, db *sql.DB, sender PushSender, userID int64, payload []byte, now time.Time) (delivered, total int, err error) {
 	subs, err := subscriptionsOf(ctx, db, userID)
 	if err != nil {
 		return 0, 0, err
 	}
 	for _, s := range subs {
 		total++
-		serr := sender.Send(ctx, s.sub, payloadTo(kind, nil, route), webpush.Options{TTL: time.Hour, Urgency: "normal"})
+		serr := sender.Send(ctx, s.sub, payload, webpush.Options{TTL: time.Hour, Urgency: "normal"})
 		switch {
 		case serr == nil:
 			delivered++

@@ -4,8 +4,8 @@
 
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/stats/forecast.json';
-import { studyDay } from '$lib/time/studyDay';
-import type { LimitPair } from '$lib/studycore/limits';
+import { studyDay } from '#lib/time/studyDay.ts';
+import type { LimitPair } from '#lib/studycore/limits.ts';
 import { forecastDays, joinSentences, type ForecastCard } from './forecast';
 
 describe('joinSentences (the forecast summary line)', () => {

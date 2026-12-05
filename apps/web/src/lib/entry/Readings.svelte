@@ -1,11 +1,11 @@
 <script lang="ts">
-	import ReadingText from '$lib/components/ReadingText.svelte';
-	import { studyLang } from '$lib/i18n/lang';
-	import type { Reading } from '$lib/api/types';
-	import type { AudioClip } from '$lib/api/audio';
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import PlayButton from '$lib/components/PlayButton.svelte';
+	import ReadingText from '#lib/components/ReadingText.svelte';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import type { Reading } from '#lib/api/types.ts';
+	import type { AudioClip } from '#lib/api/audio.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import PlayButton from '#lib/components/PlayButton.svelte';
 
 	let {
 		readings,

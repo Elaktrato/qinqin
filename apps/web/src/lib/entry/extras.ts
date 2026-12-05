@@ -1,4 +1,4 @@
-import type { EntryBase } from '$lib/api/types';
+import type { EntryBase } from '#lib/api/types.ts';
 
 /** The entry page's optional sections: characters under a radical, the radical's written form. */
 export interface EntryExtras {

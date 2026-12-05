@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import type { ReviewEvent } from '$lib/studycore/types';
+import type { ReviewEvent } from '#lib/studycore/types.ts';
 import steps from '../../../../../../../docs/contracts/scheduler/optimizer-steps.json';
 import { buildDataset } from './dataset';
-import { clockFromRuns, IDENTITY_CLOCK } from '$lib/studycore/studyClock';
-import * as build from '$lib/testing/study';
+import { clockFromRuns, IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
+import * as build from '#lib/testing/study.ts';
 
 let n = 0;
 function review(cardId: string, grade: number, ts: string, id?: string): ReviewEvent {

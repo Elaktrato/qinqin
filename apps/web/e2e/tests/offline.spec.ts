@@ -19,7 +19,7 @@ async function prepareOffline(page: Page, cards: number): Promise<void> {
 	});
 	await page.reload();
 	await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true);
-	await page.goto('/settings?tab=account');
+	await page.goto('/settings?tab=about');
 	await expect(page.getByText(new RegExp(`Offline: ready - ${cards} cards? saved`))).toBeVisible({ timeout: 30_000 });
 }
 
@@ -31,18 +31,18 @@ test('reviews graded offline are sent once when the browser is back online', asy
 	// Offline: the study page and the session come from the saved copies.
 	await context.setOffline(true);
 	await page.goto('/study');
-	// The line at the top says so: "You're offline…", or "Can't reach the server…"
+	// The note at the top says so: "You’re offline", or "Can’t reach the server"
 	// when the page noticed the failed requests before the browser's offline event.
-	await expect(page.getByRole('status').filter({ hasText: /You're offline|Can't reach the server/ })).toBeVisible();
+	await expect(page.locator('[data-offline-note]').filter({ hasText: /You’re offline|Can’t reach the server/ })).toBeVisible();
 	const modal = page.getByRole('dialog', { name: 'Study' });
-	await expect(modal).toContainText(/0 due · 4 new/);
+	await expect(modal).toContainText('All due · 4');
 	const sessionStart = Date.now();
-	await modal.getByRole('button', { name: 'Start studying' }).click();
+	await modal.getByRole('button', { name: /^Start · / }).click();
 
 	// Each word gets its own grade the first time. A card graded Again comes back
 	// once as practice (graded Good, not recorded).
 	const expected = new Map<string, number[]>();
-	const done = page.getByText('Session complete');
+	const done = page.getByText('Done for now');
 	const showAnswer = page.getByRole('button', { name: 'Show answer' });
 	let lastGrade = 0;
 	for (let shown = 0; ; shown++) {
@@ -58,7 +58,8 @@ test('reviews graded offline are sent once when the browser is back online', asy
 	}
 	expect([...expected.keys()].sort()).toEqual([...WORDS].sort());
 	const total = [...expected.values()].flat().length;
-	await expect(page.getByText(`You're offline. ${total} reviews are saved on this device`)).toBeVisible();
+	await expect(page.locator('[data-offline-note]')).toContainText('You’re offline');
+	await expect(page.getByText(`${total} reviews are saved on this device`)).toBeVisible();
 	// Nothing reached the server while offline.
 	expect(await learner.api.reviews(ws)).toHaveLength(0);
 
@@ -88,7 +89,7 @@ test('reviews graded offline are sent once when the browser is back online', asy
 	// back from the server (no new cards left: all four were reviewed), the
 	// server still holds the same reviews.
 	await page.goto('/study');
-	await expect(page.getByRole('dialog', { name: 'Study' })).toContainText(/\d+ due · 0 new/);
+	await expect(page.getByRole('dialog', { name: 'Study' })).toContainText(/All due · \d+/);
 	await expect(page.getByRole('status').filter({ hasText: /reviews are saved on this device/ })).toHaveCount(0);
 	const after = await learner.api.reviews(ws);
 	expect(after.map((r) => r.id).sort()).toEqual(sent.map((r) => r.id).sort());
@@ -113,8 +114,8 @@ test('a reverse card the decks switch on is saved for offline study too', async 
 	await context.setOffline(true);
 	await page.goto('/study');
 	const modal = page.getByRole('dialog', { name: 'Study' });
-	await expect(modal).toContainText(/0 due · 2 new/);
-	await modal.getByRole('button', { name: 'Start studying' }).click();
+	await expect(modal).toContainText('All due · 2');
+	await modal.getByRole('button', { name: /^Start · / }).click();
 	const seen: string[] = [];
 	for (let n = 1; n <= 2; n++) {
 		await expect(page.getByText(new RegExp(`^${n} / 2`))).toBeVisible();
@@ -124,7 +125,7 @@ test('a reverse card the decks switch on is saved for offline study too', async 
 		await page.getByRole('button', { name: 'Show answer' }).click();
 		await page.getByRole('button', { name: /^Good\b/ }).click();
 	}
-	await expect(page.getByText('Session complete')).toBeVisible();
+	await expect(page.getByText('Done for now')).toBeVisible();
 	expect(seen.sort()).toEqual(['Recall card', 'Recognise card']);
 
 	await context.setOffline(false);

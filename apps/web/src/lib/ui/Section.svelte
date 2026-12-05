@@ -1,16 +1,16 @@
 <script lang="ts">
-	// A titled group without a box (design §5: "a box needs a reason"): a
-	// small sentence-case heading, space, and a --hair line above the next
-	// Section. A region named by its heading; untitled Sections are plain
-	// groups.
+	// A titled group without a box (design §5: "no boxes"): the upper-case section heading (SectionHeading, v0.11.0
+	// design §5) with its 1px rule, then the content; sections are separated by space and that rule. A region named
+	// by its heading; untitled Sections are plain groups with a --hair line above the next one.
 	//
 	// API: <Section title? level? actions? headingId? focusable?>content</Section>
-	//   title      the heading (t(…)); sentence case, never all caps
+	//   title      the heading (t(…)); sentence case in the catalogue, shown upper case
 	//   level      the heading level 2 (default) | 3 | 4 — follow the page outline
 	//   actions    a snippet shown at the heading's end (plain or IconButtons)
 	//   headingId  the heading's id (else generated); a page may focus it
 	//   focusable  the heading takes script focus (tabindex="-1"), for a view change
 	import type { Snippet } from 'svelte';
+	import SectionHeading from './SectionHeading.svelte';
 
 	let {
 		title,
@@ -31,45 +31,35 @@
 	const uid = $props.id();
 </script>
 
-<section class="section qq-section" aria-labelledby={title ? (headingId ?? `${uid}-h`) : undefined}>
-	{#if title || actions}
-		<div class="head">
-			{#if title}<svelte:element
-					this={`h${level}`}
-					id={headingId ?? `${uid}-h`}
-					class="title"
-					tabindex={focusable ? -1 : undefined}>{title}</svelte:element
-				>{/if}
-			{#if actions}<div class="actions">{@render actions()}</div>{/if}
-		</div>
+<section
+	class="section qq-section"
+	class:untitled={!title}
+	aria-labelledby={title ? (headingId ?? `${uid}-h`) : undefined}
+>
+	{#if title}
+		<SectionHeading text={title} {level} id={headingId ?? `${uid}-h`} {focusable} {actions} />
+	{:else if actions}
+		<div class="head">{@render actions()}</div>
 	{/if}
 	{@render children()}
 </section>
 
 <style>
 	.section {
-		padding-block: var(--space-4);
+		padding-block: 0 var(--space-4);
 	}
-	/* Sections are separate component instances: the sibling rule is global. */
-	:global(.qq-section + .qq-section) {
+	.section :global(.section-heading) {
+		margin-bottom: var(--space-2);
+	}
+	/* Untitled sections keep the hairline between them (separate instances: global). */
+	:global(.qq-section.untitled + .qq-section.untitled) {
 		border-top: 1px solid var(--hair);
+		padding-top: var(--space-4);
 	}
 	.head {
 		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-2);
-		margin-bottom: var(--space-2);
-	}
-	.title {
-		margin: 0;
-		font-size: var(--font-size-s);
-		font-weight: var(--weight-strong);
-		line-height: var(--line-tight);
-		color: var(--text);
-	}
-	.actions {
-		display: flex;
+		justify-content: flex-end;
 		gap: var(--space-1);
+		margin-bottom: var(--space-2);
 	}
 </style>

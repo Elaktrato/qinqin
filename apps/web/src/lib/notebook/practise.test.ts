@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { validateConfig } from '$lib/features/flashcards/session/session';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { UTC_CONTEXT } from '$lib/studycore/studyContext';
-import type { ReviewEvent } from '$lib/studycore/types';
+import { validateConfig } from '#lib/features/flashcards/session/session.ts';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { UTC_CONTEXT } from '#lib/studycore/studyContext.ts';
+import type { ReviewEvent } from '#lib/studycore/types.ts';
 import { cardSessionConfig, dueCardIds } from './practise';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 function review(n: number, cardId: string, ts: string, grade: 1 | 3): ReviewEvent {
 	return { id: `01JREVIEW${String(n).padStart(17, '0')}`, workspaceId: 1, device: 'web', ts, type: 'review', payload: { cardId, mode: 'vocab', grade } };
@@ -36,7 +36,7 @@ describe("practising the notebook's cards", () => {
 	it('the session is a valid deck session limited to the cards, over their decks, without daily limits', () => {
 		const config = cardSessionConfig(['general', 'd1'], ['a'], '/notebook', 7);
 		expect(config).toMatchObject({ mode: 'decks', deckIds: ['general', 'd1'], cardIds: ['a'], studyAll: true, seed: 7, from: '/notebook' });
-		expect(config.cardTypes).toEqual(['vocab', 'sentence', 'writing', 'tone', 'reverse', 'cloze', 'read', 'listening', 'dictation']);
+		expect(config.cardTypes).toEqual(['vocab', 'sentence', 'writing', 'tone', 'reverse', 'cloze', 'read', 'listening', 'dictation', 'speaking']);
 		expect(validateConfig(config)).toEqual([]);
 	});
 });

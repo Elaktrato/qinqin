@@ -3,19 +3,19 @@
 	// starts with, and applying them to existing members (only what nobody chose, with a count first). Used in
 	// Settings → Admin → Groups (the server's), the admin's group view and a group admin's group page.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { applyDefaults, getDefaults, putDefaults, type DefaultsScope } from '$lib/api/defaults';
-	import { listLanguages } from '$lib/api/languages';
-	import { getSchemes } from '$lib/api/schemes';
-	import type { Language, Scheme } from '$lib/api/types';
-	import { useSession } from '$lib/context/context';
-	import { coreFeatures } from '$lib/features';
-	import { levelDecks, type LevelDeck } from '$lib/features/flashcards/decks/systemDecks';
-	import { t, type MessageKey } from '$lib/i18n';
-	import { languageName } from '$lib/i18n/format';
-	import { SUPPORTED_LANGUAGES } from '$lib/i18n/negotiate';
-	import { keyedData } from '$lib/sync/keyed';
-	import { Button, Chip, Field, Section, Select } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { applyDefaults, getDefaults, putDefaults, type DefaultsScope } from '#lib/api/defaults.ts';
+	import { listLanguages } from '#lib/api/languages.ts';
+	import { getSchemes } from '#lib/api/schemes.ts';
+	import type { Language, Scheme } from '#lib/api/types.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { coreFeatures } from '#lib/features/index.ts';
+	import { levelDecks, type LevelDeck } from '#lib/features/flashcards/decks/systemDecks.ts';
+	import { t, type MessageKey } from '#lib/i18n/index.ts';
+	import { languageName } from '#lib/i18n/format.ts';
+	import { SUPPORTED_LANGUAGES } from '#lib/i18n/negotiate.ts';
+	import { keyedData } from '#lib/sync/keyed.ts';
+	import { Button, Field, Section, SectionHeading, Select, Tag } from '#lib/ui/index.ts';
 	import { captureAppearance, captureStudy, fieldsSet, withDeck, withFeature, withWorkspace, withWorkspaceChange, withoutWorkspace } from './editor';
 	import { deckKey, FIELDS, parseProfile, type Deck, type Field as ApplyField, type Profile } from './profile';
 	const DECK_STARTER = 'starter';
@@ -261,10 +261,10 @@
 				{#each profile.workspaces ?? [] as ws, i (`${ws.language}\u0000${ws.name}`)}
 					{@const title = ws.name ? t('groups.defaults.workspaces.named', { language: languageLabel(ws.language), name: ws.name }) : languageLabel(ws.language)}
 					<section class="workspace" aria-label={title}>
-						<h4>{title}</h4>
+						<SectionHeading text={title} level={4} />
 						<div class="chips">
 							{#each ws.decks ?? [] as deck (deckKey(deck))}
-								<Chip>{deckLabel(deck)}</Chip>
+								<Tag>{deckLabel(deck)}</Tag>
 								<Button
 									disabled={busy}
 									aria-label={t('groups.defaults.decks.removeNamed', {
@@ -298,9 +298,9 @@
 
 						<p class="muted">{t('groups.defaults.study.label')}</p>
 						<div class="chips">
-							{#if ws.settings}<Chip>{t('groups.defaults.study.settings')}</Chip>{/if}
-							{#if ws.studySetup}<Chip>{t('groups.defaults.study.setup')}</Chip>{/if}
-							{#if ws.goal}<Chip>{t('groups.defaults.study.goal')}</Chip>{/if}
+							{#if ws.settings}<Tag>{t('groups.defaults.study.settings')}</Tag>{/if}
+							{#if ws.studySetup}<Tag>{t('groups.defaults.study.setup')}</Tag>{/if}
+							{#if ws.goal}<Tag>{t('groups.defaults.study.goal')}</Tag>{/if}
 							{#if !ws.settings && !ws.studySetup && !ws.goal}<span class="muted">{t('groups.defaults.none')}</span>{/if}
 						</div>
 						{#if myWorkspaces(ws.language).length > 0}
@@ -411,10 +411,6 @@
 		min-width: 0;
 	}
 
-	.workspace h4 {
-		margin: 0;
-		overflow-wrap: anywhere;
-	}
 
 	.chips,
 	.actions,

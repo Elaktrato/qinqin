@@ -49,12 +49,12 @@ async function startWriting(page: Page): Promise<void> {
 	await page.goto('/study');
 	const modal = page.getByRole('dialog', { name: 'Study' });
 	await expect(modal).toBeVisible();
-	const writing = modal.getByRole('checkbox', { name: 'Writing' });
-	await writing.check();
-	await modal.getByRole('checkbox', { name: 'Vocab' }).uncheck();
+	const writing = modal.getByRole('switch', { name: /^Writing/ });
+	await writing.click();
+	await modal.getByRole('switch', { name: /^Vocab/ }).click();
 	// The writing card is counted once the eligibility answer is in.
-	await expect(modal).toContainText('This session: 1 card');
-	await modal.getByRole('button', { name: 'Start studying' }).click();
+	await expect(modal).toContainText('Start · 1');
+	await modal.getByRole('button', { name: /^Start · / }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 	await expect(page.getByRole('article', { name: /^Write card$/ })).toBeVisible();
 }
@@ -111,8 +111,9 @@ test.describe('on a phone', () => {
 		const { box, contentWidth, feedbackBottom, dockTop } = await layout(page);
 		expect(Math.abs(box.width - box.height)).toBeLessThanOrEqual(1);
 		// At 740 px the prompt (word, readings, gloss) leaves less height than width: the pad stops where the
-		// feedback line meets the dock, larger than the old 200 px.
-		expect(box.width).toBeGreaterThan(240);
+		// feedback line meets the dock, larger than the old 200 px (the 64 px top bar of #356 and the face's tag row
+		// and 52 px dock of #359 take their share; #359 Ruling).
+		expect(box.width).toBeGreaterThan(200);
 		expect(box.width).toBeLessThanOrEqual(contentWidth);
 		expect(feedbackBottom).toBeLessThanOrEqual(dockTop + 1);
 		expect(dockTop - feedbackBottom).toBeLessThan(4);

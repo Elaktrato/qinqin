@@ -1,11 +1,11 @@
-import { testContext } from '$lib/testing/context';
+import { testContext } from '#lib/testing/context.ts';
 import { cleanup, render, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../docs/contracts/origins/answer.json';
-import { decodeOriginAnswer } from '$lib/origins/answer';
+import { decodeOriginAnswer } from '#lib/origins/answer.ts';
 
 const { getEntryOrigin } = vi.hoisted(() => ({ getEntryOrigin: vi.fn() }));
-vi.mock('$lib/api/origins', async (original) => ({ ...(await original<typeof import('$lib/api/origins')>()), getEntryOrigin }));
+vi.mock('#lib/api/origins.ts', async (original) => ({ ...(await original<typeof import('#lib/api/origins.ts')>()), getEntryOrigin }));
 
 import CharacterOrigin from './CharacterOrigin.svelte';
 

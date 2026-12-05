@@ -1,31 +1,17 @@
 <script lang="ts">
 	// Settings → Privacy → Blocked people (#329): who the person blocked, with Unblock. Blocking happens where a
 	// person is shown (a group's page, later friends and comments); it works both ways and the other person is never
-	// told.
-	import { errorText } from '$lib/api/apiErrors';
-	import { listBlocks, unblockPerson, type BlockedPerson } from '$lib/api/safety';
-	import { t } from '$lib/i18n';
-	import { formatDate } from '$lib/i18n/format';
-	import { Button, Section } from '$lib/ui';
+	// told. Loading, the load error and the empty list are the States pattern (LoadState, #403).
+	import { errorText, loadErrorText } from '#lib/api/apiErrors.ts';
+	import { listBlocks, unblockPerson, type BlockedPerson } from '#lib/api/safety.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDate } from '#lib/i18n/format.ts';
+	import { Button, LoadState, resource, Section } from '#lib/ui/index.ts';
 
-	let list = $state<BlockedPerson[]>([]);
-	let phase = $state<'loading' | 'ready' | 'error'>('loading');
+	const blocked = resource<BlockedPerson[]>(() => listBlocks());
 	let error = $state('');
 	let notice = $state('');
 	let busy = $state(false);
-
-	async function load(): Promise<void> {
-		try {
-			list = await listBlocks();
-			phase = 'ready';
-		} catch (err) {
-			error = errorText(err, t('safety.blocked.loadError'));
-			phase = 'error';
-		}
-	}
-	$effect(() => {
-		void load();
-	});
 
 	async function unblock(p: BlockedPerson): Promise<void> {
 		if (busy) return;
@@ -34,7 +20,7 @@
 		notice = '';
 		try {
 			await unblockPerson(p.userId);
-			list = list.filter((x) => x.userId !== p.userId);
+			blocked.update((list) => list.filter((x) => x.userId !== p.userId));
 			notice = t('safety.blocked.unblocked', { name: p.username });
 		} catch (err) {
 			error = errorText(err, t('safety.blocked.unblockError'));
@@ -46,15 +32,8 @@
 
 <Section title={t('safety.blocked.title')} level={3}>
 	<p class="muted">{t('safety.blocked.intro')}</p>
-	{#if phase === 'loading'}
-		<p role="status">{t('safety.blocked.loading')}</p>
-	{:else if phase === 'error'}
-		<p class="error" role="alert">{error}</p>
-		<Button onclick={() => ((phase = 'loading'), void load())}>{t('common.action.retry')}</Button>
-	{:else}
-		{#if list.length === 0}
-			<p>{t('safety.blocked.none')}</p>
-		{:else}
+	<LoadState resource={blocked} layout="inline" level={4} errorText={loadErrorText} empty={{ title: t('safety.blocked.none') }}>
+		{#snippet children(list)}
 			<ul class="rows" aria-label={t('safety.blocked.title')}>
 				{#each list as p (p.userId)}
 					<li>
@@ -66,10 +45,10 @@
 					</li>
 				{/each}
 			</ul>
-		{/if}
-		{#if error}<p class="error" role="alert">{error}</p>{/if}
-		<p class="notice" role="status">{notice}</p>
-	{/if}
+			{#if error}<p class="error" role="alert">{error}</p>{/if}
+		{/snippet}
+	</LoadState>
+	<p class="notice" role="status">{notice}</p>
 </Section>
 
 <style>

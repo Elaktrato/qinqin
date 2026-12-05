@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
 import { COMPANION_PREFIX, isCompanionId, planCompanions } from './companions';
-import { studyDay } from '$lib/time/studyDay';
-import type { StudyCard, StudyCardKind } from '$lib/studycore/types';
-import * as build from '$lib/testing/study';
+import { studyDay } from '#lib/time/studyDay.ts';
+import type { StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
+import * as build from '#lib/testing/study.ts';
 
 function card(
 	id: string,

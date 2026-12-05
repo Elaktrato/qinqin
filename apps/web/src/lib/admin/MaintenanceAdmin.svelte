@@ -3,11 +3,11 @@
 	// and an expected end, change them, end it. The server refuses every change while it is on; this panel
 	// is one of the few things that keep working.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { getAdminMaintenance, putAdminMaintenance, type AdminMaintenance, type MaintenanceChange } from '$lib/api/adminMaintenance';
-	import { useApp } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { Button, Field, Section } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { getAdminMaintenance, putAdminMaintenance, type AdminMaintenance, type MaintenanceChange } from '#lib/api/adminMaintenance.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Field, Section } from '#lib/ui/index.ts';
 	import { MAX_MESSAGE, formError, localInputValue, messageLength, startChange, statusLine } from './maintenanceView';
 
 	const app = useApp();
@@ -84,16 +84,16 @@
 				error={messageLength(message) <= MAX_MESSAGE && problem !== '' ? problem : undefined}
 			/>
 			<div class="actions">
-				<Button type="submit" variant="primary" disabled={busy || problem !== ''}>
+				<Button type="submit" disabled={busy || problem !== ''}>
 					{current.active ? t('admin.maintenance.save') : t('admin.maintenance.start')}
 				</Button>
 				{#if current.active && !current.forced}
-					<Button type="button" disabled={busy} onclick={() => void send({ active: false }, t('admin.maintenance.ended'))}>
+					<Button type="button" variant="plain" disabled={busy} onclick={() => void send({ active: false }, t('admin.maintenance.ended'))}>
 						{t('admin.maintenance.end')}
 					</Button>
 				{/if}
 				{#if current.active}
-					<Button type="button" disabled={busy} onclick={() => void load()}>{t('admin.maintenance.refresh')}</Button>
+					<Button type="button" variant="plain" disabled={busy} onclick={() => void load()}>{t('admin.maintenance.refresh')}</Button>
 				{/if}
 			</div>
 		</form>
@@ -114,6 +114,7 @@
 	}
 	.hint {
 		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
 	.error {
 		color: var(--readable-bad);

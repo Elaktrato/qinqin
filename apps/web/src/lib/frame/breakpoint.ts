@@ -1,9 +1,9 @@
-// The frame's one layout switch (#99): the phone frame (menu button, title,
-// flag; the drawer) below 720px, the desktop frame (top bar, raised panel)
-// at and above. Script that follows the switch imports it from here instead
+// The frame's one layout switch (#99): the phone frame (the phone top bar and
+// the bottom bar or the side menu) below 720px, the desktop frame (the top bar
+// with the places, raised panel) at and above. Script that follows the switch imports it from here instead
 // of repeating the number: PhoneBar closes its drawer through
 // onLeavePhoneFrame. CSS cannot import: routes/+layout.svelte writes the
-// same query, and pageFrame.test.ts holds the two together; a page that
+// same query, and breakpoint.test.ts holds the two together; a page that
 // changes its own layout with the frame should do the same.
 
 /** The first desktop width, in CSS px. */

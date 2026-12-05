@@ -1,33 +1,37 @@
 <script lang="ts">
-	// Home: "How would you like to start?" for a fresh workspace whose language has a course (#225, startOffer.ts).
-	// "I'm new" starts the course and can add the Starter words with Starter mode (the course has no place for the
-	// Starter base set, #223); "I know some already" finds the learner's place in the course (#224) or declares levels
-	// (#74). Where a course applies it stands in for the Starter and placement offers: `onsettle` tells Home whether
-	// it does. Quiet on any failure: the card is a nicety.
-	import { t } from '$lib/i18n';
-	import { useSession } from '$lib/context/context';
-	import { COURSES_ID, featureEnabled } from '$lib/features';
-	import { onCourseChange, workspaceCourse } from '$lib/features/courses/courseData';
-	import { courseHome } from '$lib/features/courses/home';
-	import { courseState } from '$lib/features/courses/progress';
-	import { courseHref } from '$lib/features/courses/route';
-	import { placementFirst } from '$lib/features/courses/tests';
-	import { languageLabel } from '$lib/languages';
-	import { loadStudyHistory, onStudyChange, touches } from '$lib/studycore/data';
-	import { Button } from '$lib/ui';
+	// Home: "How would you like to start?" for a fresh workspace (v0.11.0 StartOffer board, #358; startOffer.ts
+	// startWays). One choice, one Start: follow the course (#225), the Starter words with Starter mode (#214), find my
+	// place in the course (#224) or declare the levels I know (#74). It took the place of the separate course-start,
+	// Starter and placement offers; their "Not now" keys still count. Quiet on any failure: the offer is a nicety.
+	import { goto } from '$app/navigation';
+	import { getSchemes } from '#lib/api/schemes.ts';
+	import { starterSets } from '#lib/api/starter.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { COURSES_ID, featureEnabled } from '#lib/features/index.ts';
+	import { onCourseChange, workspaceCourse } from '#lib/features/courses/courseData.ts';
+	import { courseHome } from '#lib/features/courses/home.ts';
+	import { courseState } from '#lib/features/courses/progress.ts';
+	import { courseHref } from '#lib/features/courses/route.ts';
+	import { placementFirst } from '#lib/features/courses/tests.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { declarableSchemes } from '#lib/placement/levels.ts';
+	import { isDismissed, setDismissed } from '#lib/placement/offer.ts';
+	import { loadStudyHistory, onStudyChange, touches } from '#lib/studycore/data.ts';
+	import { Button, RadioList } from '#lib/ui/index.ts';
+	import { isStarterDismissed, setStarterDismissed } from './offer';
 	import { readStarterSettings, starterProfile } from './starter';
-	import { courseStartApplies, isCourseStartDismissed, setCourseStartDismissed, shouldOfferCourseStart } from './startOffer';
+	import { isCourseStartDismissed, setCourseStartDismissed, startWays, type StartWay } from './startOffer';
 	import StarterAdd from './StarterAdd.svelte';
-
-	/** onsettle: true when a course applies (the older offers stay away), false when not, null while deciding. */
-	let { onsettle }: { onsettle?: (applies: boolean | null) => void } = $props();
 
 	const session = useSession();
 
-	let offer = $state.raw<{ start: string; placement: string | null } | null>(null);
+	let ways = $state.raw<StartWay[]>([]);
+	let course = $state.raw<{ start: string; placement: string | null } | null>(null);
+	let choice = $state<string>('');
 	let seq = 0;
-	// Bumped when this workspace's study data or event log changes (a write, a background refresh): the card is
-	// decided again, so levels marked known or a first card after a reload of held data take it away (#225).
+	// Bumped when this workspace's study data or event log changes (a write, a background refresh): the offer is
+	// decided again, so levels marked known or a first card take it away (#225).
 	let changes = $state(0);
 	const workspace = $derived(session.workspaces.current);
 	const featuresReady = $derived(session.features.status === 'ready' || session.features.status === 'error');
@@ -59,126 +63,116 @@
 		};
 	});
 
+	async function quiet<T>(p: Promise<T>, fallback: T): Promise<T> {
+		try {
+			return await p;
+		} catch {
+			return fallback;
+		}
+	}
+
 	$effect(() => {
 		const ws = workspace;
 		const on = coursesOn;
 		const ready = featuresReady;
+		const starterMode = starterOn;
 		void changes;
 		const mine = ++seq;
-		offer = null;
-		// Deciding again (another workspace, the switches arrived): Home keeps the older offers back meanwhile, so they
-		// never flash in before this card. Without a workspace they have nothing to offer either.
-		onsettle?.(null);
+		ways = [];
 		if (ws === undefined || ws === null || !ready) return;
-		if (!on) {
-			onsettle?.(false);
-			return;
-		}
 		void (async () => {
-			const course = await workspaceCourse(session, { id: ws.id, language: ws.language });
-			if (mine !== seq) return;
-			if (course === null) {
-				onsettle?.(false);
-				return;
+			const code = ws.language.toLowerCase().split('-')[0];
+			const [history, found, sets, schemes] = await Promise.all([
+				quiet(loadStudyHistory(session.study, ws.id), null),
+				on ? quiet(workspaceCourse(session, { id: ws.id, language: ws.language }), null) : Promise.resolve(null),
+				quiet(starterSets(), []),
+				quiet(getSchemes(), [])
+			]);
+			if (mine !== seq || history === null) return;
+			let start: { start: string; placement: string | null } | null = null;
+			if (found !== null) {
+				const first = placementFirst(found.sections);
+				start = {
+					start: courseHome(found, courseState(found, history)).next?.href ?? courseHref({ view: 'roadmap', course: null }),
+					placement: first === null ? null : courseHref({ view: 'placement', course: found.id, section: first })
+				};
 			}
-			let history;
-			try {
-				history = await loadStudyHistory(session.study, ws.id);
-			} catch {
-				if (mine === seq) onsettle?.(true);
-				return;
-			}
-			if (mine !== seq) return;
-			const facts = {
-				coursesOn: on,
-				hasCourse: true,
-				cards: history.cards.length,
-				marks: history.known?.length ?? 0,
-				courseEvents: history.courseEvents.length,
-				dismissed: isCourseStartDismissed(storage(), ws.id)
-			};
-			onsettle?.(courseStartApplies(facts));
-			if (!shouldOfferCourseStart(facts)) return;
-			const next = courseHome(course, courseState(course, history)).next;
-			const first = placementFirst(course.sections);
-			offer = {
-				start: next?.href ?? courseHref({ view: 'roadmap', course: null }),
-				placement: first === null ? null : courseHref({ view: 'placement', course: course.id, section: first })
-			};
+			const next = startWays({
+				fresh: history.cards.length === 0 && (history.known?.length ?? 0) === 0 && history.courseEvents.length === 0,
+				course: start,
+				courseDismissed: isCourseStartDismissed(storage(), ws.id),
+				starterSet: !starterMode && starterProfile(ws.language) !== null && (Array.isArray(sets) ? sets : []).some((s) => s.language === code),
+				starterDismissed: isStarterDismissed(storage(), ws.id),
+				schemes: declarableSchemes(ws.language, Array.isArray(schemes) ? schemes : []).length,
+				placementDismissed: isDismissed(storage(), ws.id)
+			});
+			course = start;
+			ways = next;
+			if (!next.includes(choice as StartWay)) choice = next[0] ?? '';
 		})();
 	});
 
+	const OPTION: Record<StartWay, { label: () => string; sub: () => string }> = {
+		course: { label: () => t('app.home.start.course'), sub: () => t('app.home.start.courseSub') },
+		starter: { label: () => t('app.home.start.starter'), sub: () => t('app.home.start.starterSub') },
+		check: { label: () => t('app.home.start.check'), sub: () => t('app.home.start.checkSub') },
+		known: { label: () => t('app.home.start.known'), sub: () => t('app.home.start.knownSub') }
+	};
+	const options = $derived(ways.map((way) => ({ value: way, label: OPTION[way].label(), sub: OPTION[way].sub() })));
+
+	function go(): void {
+		if (choice === 'course' && course !== null) void goto(course.start);
+		else if (choice === 'check' && course?.placement) void goto(course.placement);
+		else if (choice === 'known') void goto('/settings?tab=known#known');
+	}
+
 	function later(): void {
-		if (workspace) setCourseStartDismissed(storage(), workspace.id);
-		offer = null;
+		const ws = workspace;
+		if (ws) {
+			if (course !== null) setCourseStartDismissed(storage(), ws.id);
+			setStarterDismissed(storage(), ws.id);
+			setDismissed(storage(), ws.id);
+		}
+		ways = [];
 	}
 </script>
 
-{#if offer !== null && workspace}
-	<section class="offer" aria-labelledby="course-start-title" data-testid="course-start-offer">
-		<h2 id="course-start-title">{t('app.home.courseStart.title')}</h2>
-		<div class="paths">
-			<div class="path">
-				<h3>{t('app.home.courseStart.newTitle', { language: languageLabel(workspace.language) })}</h3>
-				<p>{t('app.home.courseStart.newText')}</p>
-				<div class="row">
-					<Button variant="primary" href={offer.start}>{t('app.home.courseStart.newAction')}</Button>
-					{#if !starterOn && starterProfile(workspace.language) !== null}
-						<StarterAdd language={workspace.language} workspaceId={workspace.id} label={t('app.home.courseStart.starterAction')} enableMode />
-					{/if}
-				</div>
-			</div>
-			<div class="path">
-				<h3>{t('app.home.courseStart.someTitle')}</h3>
-				<p>{t('app.home.courseStart.someText')}</p>
-				<div class="row">
-					{#if offer.placement !== null}
-						<Button variant="primary" href={offer.placement}>{t('app.home.courseStart.someAction')}</Button>
-					{/if}
-					<Button variant="plain" href="/settings?tab=study#known">{t('app.home.courseStart.levelsAction')}</Button>
-				</div>
-			</div>
+{#if ways.length > 0 && workspace}
+	<section class="start" aria-labelledby="start-offer-title" data-testid="start-offer">
+		<p class="kicker">{t('app.home.start.kicker', { language: languageLabel(workspace.language) })}</p>
+		<h2 id="start-offer-title">{t('app.home.start.title')}</h2>
+		<RadioList label={t('app.home.start.title')} bind:value={choice} {options} />
+		<div class="actions">
+			{#if choice === 'starter'}
+				<StarterAdd language={workspace.language} workspaceId={workspace.id} label={t('app.home.start.go')} enableMode wide onadded={() => (ways = [])} />
+			{:else}
+				<Button variant="primary" wide onclick={go}>{t('app.home.start.go')}</Button>
+			{/if}
+			<Button variant="plain" tone="muted" onclick={later}>{t('app.home.start.later')}</Button>
 		</div>
-		<Button variant="plain" onclick={later}>{t('app.home.courseStart.later')}</Button>
 	</section>
 {/if}
 
 <style>
-	.offer {
-		margin: var(--space-3) 0;
-		padding: 0 0 var(--space-3);
-		border-bottom: 1px solid var(--hair);
+	.start {
+		display: grid;
+		gap: var(--space-2);
+		margin: 0 0 var(--space-5);
+	}
+	.kicker {
+		margin: 0;
+		font-size: var(--font-size-s);
+		color: var(--readable-muted);
 	}
 	h2 {
-		margin: 0 0 var(--space-2);
-		font-size: var(--font-size-s);
-		font-weight: var(--weight-strong);
+		margin: 0;
+		font-size: var(--font-size-xl);
+		font-weight: var(--weight-heavy);
 	}
-	h3 {
-		margin: 0 0 var(--space-1);
-		font-size: var(--font-size-s);
-		font-weight: var(--weight-strong);
-	}
-	p {
-		margin: 0 0 var(--space-2);
-	}
-	.paths {
+	.actions {
 		display: grid;
-		gap: var(--space-4);
-		margin-bottom: var(--space-2);
-	}
-	@media (min-width: 720px) {
-		.paths {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-	.path {
-		min-width: 0;
-	}
-	.row {
-		display: flex;
-		gap: var(--space-2);
-		flex-wrap: wrap;
-		align-items: center;
+		justify-items: center;
+		gap: var(--space-1);
+		margin-top: var(--space-3);
 	}
 </style>

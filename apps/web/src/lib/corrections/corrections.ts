@@ -1,7 +1,7 @@
 // The rules of dictionary corrections (#333, docs/contracts/corrections/): the licence a suggestion is shared under,
 // the senses a suggestion can correct or add to, the patch a suggest form makes and the text of a value in a diff.
-import type { CorrectionBase, CorrectionKind, CorrectionPatch, ReadingValue } from '$lib/api/corrections';
-import type { SenseGroup } from '$lib/api/types';
+import type { CorrectionBase, CorrectionKind, CorrectionPatch, ReadingValue } from '#lib/api/corrections.ts';
+import type { SenseGroup } from '#lib/api/types.ts';
 
 export const CORRECTION_LIMITS = {
 	reason: 500,

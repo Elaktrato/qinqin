@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { listAllBooks } from '$lib/api/library';
-	import { t } from '$lib/i18n';
-	import { errorText } from '$lib/api/apiErrors';
-	import { formatDuration, readingTotals, topBooks, type ReadingTotals } from '$lib/stats/readingTime';
-	import Button from '$lib/ui/Button.svelte';
+	import { listAllBooks } from '#lib/api/library.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { formatDuration, readingTotals, topBooks, type ReadingTotals } from '#lib/stats/readingTime.ts';
+	import Button from '#lib/ui/Button.svelte';
 	import WidgetCard from './WidgetCard.svelte';
 	import { WidgetLoad } from './widgetLoad.svelte';
 	import type { WidgetStatus } from './types';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 
 
 	const session = useSession();

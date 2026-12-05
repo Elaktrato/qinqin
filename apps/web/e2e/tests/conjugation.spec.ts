@@ -43,18 +43,15 @@ test('a conjugation round: produce through the IME, recognise, the answers on th
 	});
 
 	await page.goto('/practice');
-	await expect(page.getByRole('heading', { level: 2, name: 'Conjugation' })).toBeVisible();
+	await expect(page.getByRole('link', { name: /^Conjugation/ })).toBeVisible();
 	// Within the conjugation drill (Japanese also lists the counter drills, #179, and the look-alike kana sets, #228).
-	const drill = page.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 2, name: 'Conjugation' }) });
-	await expect(drill.getByText('9 new', { exact: true })).toBeVisible();
+	const drill = page.getByRole('link', { name: /^Conjugation/ });
+	// The row shows what is due first (#360 Practice board).
 	await expect(drill.getByText('1 due', { exact: true })).toBeVisible();
 	await expectNoSidewaysScroll(page, '/practice with the conjugation drill');
 
 	// Japanese lists the counter drills too (#179): the conjugation drill's own entry.
-	await page
-		.getByRole('listitem')
-		.filter({ has: page.getByRole('heading', { level: 2, name: 'Conjugation' }) })
-		.getByRole('link', { name: 'Practise', exact: true })
+	await page.getByRole('link', { name: /^Conjugation/ })
 		.click();
 	await expect(page).toHaveURL(/\/practice\/conjugation$/);
 	await expect(page.getByText('Question 1 of 10')).toBeVisible();
@@ -109,13 +106,13 @@ test('Settings > Study > Conjugation switches a family on, and the drill offers 
 	const ws = learner.workspaces.ja;
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '書く', reviewedDaysAgo: 3 }]);
-	await page.goto('/settings?tab=study');
+	await page.goto('/settings?tab=studymore');
 	const passive = page.getByRole('checkbox', { name: 'Passive' });
 	await expect(passive).not.toBeChecked();
 	const saved = page.waitForResponse((r) => r.request().method() === 'PUT' && /\/api\/workspaces\/\d+$/.test(r.url()));
 	await passive.check();
 	await saved;
-	await expectNoSidewaysScroll(page, '/settings?tab=study with Conjugation');
+	await expectNoSidewaysScroll(page, '/settings?tab=studymore with Conjugation');
 	await page.goto('/practice');
 	// 書く: the five beginner families and the passive.
 	await expect(page.getByText('6 new')).toBeVisible();

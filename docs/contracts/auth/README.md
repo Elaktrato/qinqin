@@ -21,19 +21,23 @@ examples of its throttling subset and a test checks that both agree on every cod
 | `admin-users.json` | `AdminUser` (with `avatarUrl`), create / patch, last-admin and self-target refusals, reset link, deletion preview and delete, the re-authentication refusals |
 | `admin-settings.json` | Re-authentication of the Security and Email settings routes (PATCH settings/auth, PUT and DELETE settings/smtp) |
 | `admin-reauth.json` | The rule for when PATCH users/{id} and PATCH settings/auth need re-authentication, as cases (decoded by Go and web tests) |
+| `reauth-offer.json` | Which ways the confirm sheet offers to re-authenticate (#355): the route's accepted proofs crossed with the person's password, two-step state and linked accounts, and the Android shell (decoded by the web test `lib/account/reauthOffer.test.ts`) |
 | `mfa-login.json` | `mfa_required`, the second step, `mfa_enrollment_required`, sign-in by emailed code |
 | `mfa-setup.json` | Authenticator setup and confirm (secret and recovery codes shown once) |
 | `passkeys.json` | Passkeys (WebAuthn, #156): sign-in, the second step, register, list, rename, remove, confirmation of sensitive actions and every refusal (decoded by Go and web tests) |
 | `oidc.json` | Sign-in providers (OpenID Connect, #337): start, the callback's redirect, completion (sign-in, link, confirmation), linked accounts, unlinking, the admin provider routes and every refusal (decoded by Go and web tests) |
 | `reset.json` | Reset link check and use (a login-shaped answer) |
+| `email-change.json` | Changing or removing a confirmed address (#378): the pending change, the new address's code, the old address's confirm and cancel link, the session's cancel and the refusals (replayed by Go, decoded by the web test) |
 | `tokens.json` | Personal access tokens: create (the token is shown once), list, revoke one / all, and every refusal of the token gate |
 | `permissions.json` | GENERATED from the route table: the permission table (rule `auth/permissions`, below): every route with its access, the restrictions it accepts, its access token rule and the ownership it enforces |
 | `tokens-routes.json` | GENERATED from the route table: every route an access token may use, its scope and how a workspace-limited token fares (`any`, `query`, `refused`) |
 | `tokens-format.json` | The access token string: prefix, scanner regex, valid and invalid examples, hint, the stored SHA-256 of a fixed test string |
+| `session-cookie.json` | The web app's session cookie (#377): names, how the token splits into cookie and key, when the cookie is Secure, the Set-Cookie lines, a cookie-mode sign-in, moving a bearer session to the cookie, and which requests the cookie authenticates |
 
 ## Tokens
 - A bearer token is 64 hex characters, returned once by login. Treat it as opaque; never log it,
-  never show it, keep it in secure storage (the web app: `localStorage` key `qinqin.token`).
+  never show it, keep it in secure storage. The web app holds no token at all: it signs in with the session
+  cookie (below, #377).
 - The server stores only its SHA-256. A session unused for 90 days stops working; each use refreshes
   it (at most one write per 5 minutes). A session ends 365 days after sign-in however often it is
   used (#325): the client then answers the 401 like any other and shows sign-in.
@@ -125,7 +129,8 @@ Unauthenticated-or-restricted callers get the same anonymous view on optional-au
 
 ## Login (`POST /api/auth/login {username, password, deviceName?}`)
 - `200 {"status":"ok"|"password_change_required","token","user"}`. Both statuses carry a usable
-  token. `password_change_required` means: go to the change-password screen.
+  token. `password_change_required` means: go to the change-password screen. A request with `X-Qinqin-Csrf` gets the
+  session cookie and `session` instead of `token` (Session cookie, below); so does a browser's same-origin request.
 - `401 bad_credentials` (unknown user, wrong password, and a disabled user with a wrong password),
   `403 account_disabled` (right password, disabled account), `403 account_pending` (right password of a sign-up
   that waits for approval, #321: no session), `429 rate_limited`, `503 busy`.
@@ -154,6 +159,42 @@ with the temporary password may omit it (a forced change deletes every other ses
 the temporary session is recognised by a session-id watermark, not a timestamp). A forced change always
 signs the other sessions out. Wrong current password: 403 `wrong_password`; repeated wrong ones:
 429 (5 per 15 minutes, a right password gives its token back).
+
+## Session cookie (#377, `session-cookie.json`)
+In cookie mode the 64-hex session token is split in two: its first 32 characters are an `HttpOnly` cookie no page
+script can read, its last 32 the **session key** the page keeps (`localStorage` key `qinqin.sessionKey`) and sends as
+`X-Qinqin-Csrf` on every request. Only both together are the session: a service on another port of the same host
+(cookies ignore the port) sees only the cookie, a page script only the key. The cookie is `qinqin_session`, or
+`__Host-qinqin_session` with `Secure` when the request reached the site over https (TLS, a trusted proxy's
+`X-Forwarded-Proto: https`, an `https://` `Origin`, or, without an `Origin`, the host of an https `QINQIN_PUBLIC_URL`;
+a request over plain http, such as the Android shell on a LAN address of a site with an https public URL, gets no
+`Secure`, which a browser would refuse to store there). `SameSite=Strict`, `Path=/`, `Max-Age` the rest of the
+session's 365 days.
+- **Cookie mode.** A sign-in that sends `X-Qinqin-Csrf` (any value; the web app sends `-` while signed out), or that a
+  browser marks `Sec-Fetch-Site: same-origin`, gets the cookie, and its answer carries `session` (the key) instead of
+  `token`: a script in the page never gets a bearer token. Other sign-ins answer the bearer token as before, so
+  scripts that sign in with a password keep working.
+- **Which requests the cookie authenticates.** Cookie + key, only when `Sec-Fetch-Site` is absent, `same-origin` or
+  `none`; a request with any `Authorization` header never reads the cookie. Otherwise the cookie is ignored and the
+  request is anonymous (never an error): a forged request from another site or a sibling subdomain can neither send
+  the header (CORS never allows it) nor know the key, so it cannot act as the user, on reads or writes, and cannot
+  plant a session (it cannot ask for cookie mode). Of several session cookies (one planted by another service on the
+  host), the one that makes a live session with the key counts.
+- **Cache.** A cookie-authenticated answer carries `Cache-Control: private` (unless the route sets its own) and
+  `Vary: Cookie, X-Qinqin-Csrf`.
+- **Clearing.** The answer clears the cookie (both names, `Max-Age=0`) when a cookie-authenticated state-changing
+  request ended its own session (logout, revoking the current session, `scope: "all"`, deleting the account). A 401
+  clears nothing: a dead pair cannot tell a stale key (another tab signed in anew) from a dead cookie, and a cookie
+  without its key is nothing.
+- **Moving a bearer session** (`POST /api/auth/session/cookie`, bearer session token, cookie mode): the server
+  replaces the token in place by a fresh one (same session: id, level, device, creation time), sets its cookie half
+  and answers `{session}` (its key half); the old token stops working. Refused during maintenance (`503`). The web app does this once, at start, for a token an earlier version
+  kept in `localStorage` (`qinqin.token`), one tab at a time; until it reaches the server it keeps using that token
+  as a bearer. The web app never stores a token a sign-in answers.
+- **Service worker.** A request's cache partition is the digest of its `Authorization` header or, for a cookie
+  session, of `Session <key>`; a request with neither (or `-`) is never cached.
+- Access tokens (the browser add-on, scripts) and bearer session tokens are unchanged; the add-on never sends
+  `X-Qinqin-Csrf`.
 
 ## Sessions
 `GET /api/account/sessions` -> `{"sessions":[{id,device,createdAt,lastUsedAt,current}]}` newest use
@@ -199,7 +240,10 @@ an unknown `status` as "not signed in".
 ## Administration (web only in v0.4.0)
 Email addresses are validated as: one `@`, an ASCII local part (non-ASCII is `422 invalid_email`), an IDNA domain
 stored in punycode, at most 254 bytes. Administrator re-authentication (one rule for every route below, #330 review
-accounts-1, contract 120): a `passkeyConfirmation` of this session (`403 confirmation_invalid`), or the acting
+accounts-1, contract 120): a `passkeyConfirmation` of this session (`403 confirmation_invalid`); or (#367, contract
+149) a `providerConfirmation` from a fresh sign-in at the administrator's linked account (`POST
+/api/account/oidc/{slug}/confirm`, #337; `403 confirmation_invalid` when spent, unknown or another session's) plus the
+same second step as below unless that provider is trusted for two-step sign-in; or the acting
 administrator's own `currentPassword` (`422 password_required`, `403 wrong_password`) plus the second step, whatever
 it is: from an administrator with an authenticator a `code` (authenticator or unused recovery code), from one whose
 second step is a passkey an unused recovery code as `code` (`403 code_invalid`, checked after the password, its own
@@ -208,7 +252,10 @@ alone. Exactly these actions need it:
 
 | Route | When |
 |---|---|
-| `PATCH /api/admin/users/{id}` | `admin: true`; any `email` key (set or removed, also one's own); `admin: false` or `disabled: true` on another administrator |
+| `PATCH /api/admin/users/{id}` | `admin: true`; any `email` key (set or removed, also one's own); `disabled: true` and `mustChangePassword: true` on anyone (#367); `admin: false` on another administrator |
+| `POST /api/admin/users/{id}/sessions/revoke` | always (#367) |
+| `DELETE /api/admin/users/{id}/avatar` | always (#367) |
+| `DELETE /api/admin/groups/{id}/members/{userId}` | always (#367) |
 | `POST /api/admin/users` | `admin: true` |
 | `DELETE /api/admin/users/{id}` | always |
 | `POST /api/admin/users/{id}/reset-link` | always |
@@ -217,8 +264,17 @@ alone. Exactly these actions need it:
 | `POST /api/admin/users/bulk` | always; see `admin-bulk.json` |
 | `PUT` and `DELETE /api/admin/settings/smtp` | always (a new `publicUrl` also needs the stored mail password again) |
 | `POST /api/admin/backup` | always |
+| `DELETE /api/admin/packs/{type}/{packId}`, `DELETE /api/admin/dictionaries/{id}`, `DELETE /api/admin/schemes/{id}`, `DELETE /api/admin/sentences/{pack}` | always (#367, contract 149); the body is the proof alone; logged `pack_uninstalled` (`kind`, `packId`) |
+| `DELETE /api/admin/languages/{code}` | always (#367); logged `language_removed` (`language`) |
+| `POST /api/admin/storage/backups/prune`, `POST /api/admin/storage/orphans/remove` | always (#367); logged as before |
+| `DELETE /api/admin/storage/users/{id}/ai-audio` | always (#367); logged `ai_audio_cleared` |
+| `DELETE /api/admin/shared-decks/{id}` | always (#367); logged `shared_deck_removed`, also for one's own deck |
+| `POST /api/admin/reports/{id}/actions` | `action: "suspend"` (#367), the proof beside `action` |
+| `DELETE /api/ai/custom-providers/{id}` | always (#367); logged `ai_endpoint_removed` (`provider`: the endpoint's id) |
 
-The conditional rules are pinned as cases in `admin-reauth.json`.
+The proof is checked before the action: a missing or wrong proof leaves nothing changed (an unknown pack or language
+is still `404` after the proof). The conditional rules are pinned as cases in `admin-reauth.json`; its `routes` lists
+every always-re-authenticated route.
 
 Bulk actions (#316, `admin-bulk.json`): `POST /api/admin/users/bulk/preview {scope}` counts what an action would
 reach; `POST /api/admin/users/bulk` requires a password change at the next sign-in and/or signs people out (with
@@ -232,7 +288,14 @@ admin screens; an account's own settings use the routes above, `PUT /api/account
 exact list is on the wiki page `docs/wiki/Admin-users-and-registration.md`, "What deleting an account removes").
 
 ## Client rules
-Send `deviceName`; treat the token as opaque; on 401 drop the token and show sign-in; on a 403 with a
+A sensitive action confirms in the confirm sheet (v0.11.0, #355) with the ways `reauth-offer.json` lists: the
+password (+ an authenticator code, or a recovery code when the second step is passkeys alone), a passkey
+confirmation, or a fresh sign-in at a linked provider where the route takes `providerConfirmation` (own-account
+routes; administrator routes not yet, #367). One proof goes to the route in its own shape (`password` or
+`currentPassword`).
+
+Send `deviceName`; treat the token as opaque; on 401 drop the token (the web app: its session key, when it is still
+the one the request sent) and show sign-in; on a 403 with a
 restriction code show that screen; never retry a 429 or 503 automatically; never log tokens or passwords.
 
 
@@ -271,6 +334,37 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
   ever go to the account that verified the address. Administrators still see `409 email_taken` (an address
   they enter counts as verified). A client shows `email_taken` on the verify step as "this address is
   already in use on another account: use another address".
+- **Changing a confirmed address (#378, `email-change.json`).** When the account's address is confirmed
+  (verified), `PUT /api/account/email` with another address, or with `null`, does not replace it: after the
+  usual re-authentication (password and the second step, a passkey confirmation, or a linked-account
+  confirmation `providerConfirmation`) it starts a **pending change** and answers `200` with the unchanged
+  `email`, `emailVerified: true`, `verification` (`sent`: a code went to the new address; `none` for a removal)
+  and `emailChange`. The change applies only when **both** sides agree:
+  - the **old address** consents: it gets a link `/email-change#t=<token>` (256-bit, only its SHA-256 stored,
+    24 hours). The page posts `POST /api/auth/email-change/confirm {token}` (`200 {status: "confirmed"}` while
+    the new address is still to be proven, `{status: "changed"}` when the change applied) or
+    `POST /api/auth/email-change/cancel {token}` (`200 {status: "cancelled"}`). The link confirms once; it can
+    still cancel until the change applies. Unknown, expired, replaced, cancelled or applied: `400
+    token_invalid`. Both are public routes (no session), throttled per client like reset links. The token
+    stays in the fragment, so it never reaches a server log or a mail scanner's request.
+  - the **new address** is proven with the six-digit code mailed to it, entered in the session that asked
+    (`POST /api/account/email/verify {code}`, the same challenge rules; answers `{emailVerified: true,
+    emailChange}`; `409 email_taken` drops the change when another account proved the address first).
+    `POST /api/account/email/resend` sends the pending address a new code. A removal needs no code.
+  Until then the account keeps its old address for everything (reset links, sign-in and second-step codes).
+  Completion stores the new address as verified (or removes it), drops pending reset links and mails the
+  old address the "address changed" notice. `GET /api/account/email/change` answers `{emailChange: {newEmail,
+  newConfirmed, oldConfirmed, createdAt, expiresAt} | null}` (`newEmail: null`: a removal); `DELETE` cancels
+  the session's own change (`204`, also when there is none). One pending change per account: a new request
+  replaces it (the old link stops working). It ends after 24 hours, and with every containment action
+  (password change or reset, signing out, a two-step reset, disabling), when the address is set directly
+  (an administrator, or saving the current address again) and with the account. **Without mail** a
+  confirmed address does not change: `409 mail_unavailable` (an administrator can set it). At most three
+  requests an hour per account (`429 rate_limited`). An unconfirmed or missing address still changes
+  directly, as before. Audit actions (no address, no token): `email_change_requested` (`to`: an address or a
+  removal), `email_change_new_confirmed`, `email_change_old_confirmed`, `email_changed` (`to`),
+  `email_change_cancelled` (`reason`: `session`, `old_address`, `replaced`, `containment`, `address_set`,
+  `taken`, `address_changed`), `email_change_expired`.
 - The client never computes TOTP and never stores a challenge beyond its screen.
 
 ## Passkeys (WebAuthn, #156; `passkeys.json`)

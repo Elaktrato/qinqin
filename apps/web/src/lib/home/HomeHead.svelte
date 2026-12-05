@@ -1,0 +1,368 @@
+<script lang="ts">
+	// Home's head (v0.11.0 design §7, §10; Main board; #358): the streak (current, best, last studied) over the last
+	// 28 learner days as water — a studied day ripples (one to three rings by how full it was), a vacation day is a
+	// dashed ring, today is the lotus — with the date and today's minutes; Study all with the koi in its fill and the
+	// quick icons; the level line; and "What you're studying", the study stages by area (the shared stage module).
+	// The ripples play on the first Home open of the learner's day with "Ripples and movement" on (#357,
+	// rippleDay.ts); later opens show them still. The workspace's history is read once (the shared cache) and held
+	// for the session (#290): a revisit shows it at once and refreshes it behind.
+	import { untrack } from 'svelte';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { useApp, useSession } from '#lib/context/context.ts';
+	import { createSetupPlanner } from '#lib/features/flashcards/setup/setupPlanner.svelte.ts';
+	import { scheduleIndex } from '#lib/features/flashcards/decks/deckStats.ts';
+	import { frameSections, membersOf, STUDY_ID } from '#lib/frame/sections.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDay, formatNumber } from '#lib/i18n/format.ts';
+	import { claimRipples } from '#lib/activity/rippleDay.ts';
+	import { contextForData, onContextStale } from '#lib/studycore/currentContext.ts';
+	import { loadStudyHistory, onStudyChange, touches } from '#lib/studycore/data.ts';
+	import { drillStates } from '#lib/studycore/drills.ts';
+	import { levelProgress, xpFromReviews } from '#lib/studycore/exp.ts';
+	import { grammarPointStates } from '#lib/studycore/grammarReview.ts';
+	import { activeWeights } from '#lib/studycore/readModel.ts';
+	import { WidgetLoad } from '#lib/widgets/widgetLoad.svelte.ts';
+	import { IconTile, LotusMark, ProgressLine, RippleMark, SectionHeading, Skeleton, StageBar, StageTotals, StateNote, StudyAllButton } from '#lib/ui/index.ts';
+	import { rippleDelays } from '#lib/ui/water.ts';
+	import { minutesToday, stageTotals, streakStats, stripDays, studyAreas, studyDayCounts, type AreaStages, type StreakStats, type StripDay, type StudyArea } from './homeHead';
+
+	const app = useApp();
+	const session = useSession();
+	const look = $derived(app.theme.preview ?? app.theme.appearance);
+
+	interface Head {
+		streak: StreakStats;
+		strip: StripDay[];
+		today: string;
+		minutes: number;
+		xp: number;
+		areas: AreaStages[];
+	}
+
+	const workspaceId = $derived(session.workspaces.current?.id ?? null);
+	const shown = new WidgetLoad<Head>(session, 'home-head', untrack(() => workspaceId));
+
+	async function load(ws: number | null, force = false): Promise<void> {
+		if (ws === null) {
+			shown.clear();
+			return;
+		}
+		await shown.run(
+			ws,
+			async () => {
+				const history = await loadStudyHistory(session.study, ws, { force });
+				const now = Date.now();
+				const ctx = contextForData(session.zone, history, ws, now);
+				const day = ctx.day;
+				const today = day.today(now);
+				const items = {
+					reviews: history.reviews,
+					grammarRuns: history.grammarRuns,
+					drillAnswers: history.drillAnswers ?? [],
+					courseSteps: history.courseSteps ?? [],
+					practice: history.practice ?? []
+				};
+				const schedules = scheduleIndex(history.cards, history.reviews, activeWeights(history), ctx.clock);
+				return {
+					streak: streakStats(items, now, day, ctx.vacation),
+					strip: stripDays(studyDayCounts(items, day.dayOf), today, ctx.vacation),
+					today,
+					minutes: minutesToday(history.reviews, day.dayOf, today),
+					xp: xpFromReviews(history.reviews, day.dayOf, history.grammarRuns, items.drillAnswers, items.courseSteps, items.practice),
+					areas: studyAreas({
+						cards: history.cards,
+						schedule: (card) => schedules.get(card.id) ?? null,
+						drills: drillStates(items.drillAnswers, ctx.clock).values(),
+						grammar: grammarPointStates(history.grammarRuns, ctx.clock).values()
+					})
+				};
+			},
+			(err) => errorText(err, t('app.home.loadFailed'))
+		);
+	}
+
+	$effect(() => void load(workspaceId));
+	$effect(() => onContextStale(session.zone, () => void load(workspaceId)));
+	// A write, a background refresh or a posted answer changes the numbers: only this workspace loads again.
+	$effect(() => {
+		const id = workspaceId;
+		const again = (touched: number): void => {
+			if (touches(touched, id)) void load(id);
+		};
+		const offLog = session.events.onChange(again);
+		const offWrite = onStudyChange(session.study, again);
+		return () => {
+			offLog();
+			offWrite();
+		};
+	});
+
+	// The ripples: the first Home open of the learner's day plays them (claimed once, when the head first has days).
+	let firstOpen: boolean | null = null;
+	const animate = $derived.by(() => {
+		const head = shown.value;
+		if (head === null) return false;
+		if (firstOpen === null) firstOpen = untrack(() => claimRipples(session.deps.local(), session.user, head.today));
+		return firstOpen && look.waterMotion;
+	});
+	const delays = rippleDelays(28);
+
+	// Study all: what Start plans today (the study sheet's own rule), and the quick icons of the members that are on.
+	const planner = createSetupPlanner(session, app, { active: () => workspaceId !== null });
+	const cardsToday = $derived(planner.cardsToday);
+	const sections = $derived(frameSections(session.features, session.workspaces.current?.language ?? null));
+	const quick = $derived(membersOf(STUDY_ID, sections).filter((m) => ['courses', 'practice', 'flashcards'].includes(m.id)));
+	const QUICK_ORDER = ['courses', 'practice', 'flashcards'];
+	const quickSorted = $derived([...quick].sort((a, b) => QUICK_ORDER.indexOf(a.id) - QUICK_ORDER.indexOf(b.id)));
+	const canStudy = $derived(membersOf(STUDY_ID, sections).some((m) => m.id === 'flashcards'));
+
+	const progress = $derived(shown.value === null ? null : levelProgress(shown.value.xp));
+	const AREA_LABELS: Record<StudyArea, () => string> = {
+		flashcards: () => t('app.home.area.flashcards'),
+		drills: () => t('app.home.area.drills'),
+		grammar: () => t('app.home.area.grammar'),
+		listening: () => t('app.home.area.listening')
+	};
+
+	function dayLabel(d: StripDay): string {
+		const date = formatDay(d.day, { weekday: 'short', day: 'numeric', month: 'short' });
+		if (d.vacation) return t('app.home.day.vacation', { date });
+		return d.count > 0 ? t('app.home.day.studied', { date, count: d.count }) : t('app.home.day.none', { date });
+	}
+	const stripLabel = $derived.by(() => {
+		const head = shown.value;
+		if (head === null) return '';
+		return t('app.home.strip.label', { count: head.strip.filter((d) => d.count > 0).length, total: head.strip.length });
+	});
+	const lastStudied = $derived.by(() => {
+		const last = shown.value?.streak.lastStudied ?? null;
+		if (last === null) return t('app.home.streak.never');
+		if (last === shown.value?.today) return t('app.home.streak.today');
+		return formatDay(last, { day: 'numeric', month: 'short' });
+	});
+</script>
+
+{#if workspaceId === null}
+	<StateNote kind="no-workspace" layout="inline" />
+{:else if shown.value === null}
+	{#if shown.error}
+		<StateNote kind="error" layout="inline" text={shown.error} action={{ label: t('common.action.retry'), onclick: () => void load(workspaceId, true) }} />
+	{:else}
+		<Skeleton shape="text" count={4} label={t('app.home.loading')} />
+	{/if}
+{:else}
+	{@const head = shown.value}
+	<section class="streak" aria-label={t('app.home.streak.title')}>
+		<dl class="stats">
+			<div>
+				<dt>{t('app.home.streak.current')}</dt>
+				<dd>{formatNumber(head.streak.current)}<span class="unit">{t('app.home.streak.days', { count: head.streak.current })}</span></dd>
+			</div>
+			<div>
+				<dt>{t('app.home.streak.best')}</dt>
+				<dd>{formatNumber(head.streak.best)}<span class="unit">{t('app.home.streak.days', { count: head.streak.best })}</span></dd>
+			</div>
+			<div>
+				<dt>{t('app.home.streak.last')}</dt>
+				<dd>{lastStudied}</dd>
+			</div>
+		</dl>
+		<a class="strip" href="/stats" aria-label={stripLabel}>
+			<span class="days" aria-hidden="true">
+				{#each head.strip as d, i (d.day)}
+					<span class="day" title={dayLabel(d)}>
+						{#if d.today}
+							<LotusMark />
+						{:else}
+							<RippleMark strength={d.strength} vacation={d.vacation} {animate} delay={delays[i] ?? 0} />
+						{/if}
+					</span>
+				{/each}
+			</span>
+		</a>
+		<p class="date">
+			<span>{formatDay(head.today, { weekday: 'short', day: 'numeric', month: 'long' })}</span>
+			<span>{t('app.home.minutesToday', { count: head.minutes })}</span>
+		</p>
+		{#if shown.stale}<p class="stale" role="status">{t('common.notRefreshed')}</p>{/if}
+	</section>
+
+	{#if canStudy}
+		<div class="study-row">
+			<div class="study-all">
+				<StudyAllButton
+					label={t('study.place.all')}
+					count={cardsToday === null ? undefined : formatNumber(cardsToday)}
+					name={cardsToday === null ? undefined : t('app.home.studyAllName', { count: cardsToday })}
+					koi={look.koi}
+					still={!look.waterMotion}
+					onclick={() => session.studyModal.show()}
+				/>
+			</div>
+			{#each quickSorted as q (q.id)}
+				<IconTile label={q.label} href={q.href} icon={q.icon} size="small" />
+			{/each}
+		</div>
+	{/if}
+
+	{#if progress !== null}
+		<section class="level" aria-label={t('app.home.level.title')}>
+			<p class="level-line">
+				<span>{t('app.home.level.level', { level: progress.level })}</span>
+				<span class="to-next">{t('app.home.level.toNext', { xp: formatNumber(progress.xpForNext - progress.xpInto), level: progress.level + 1 })}</span>
+			</p>
+			<ProgressLine
+				label={t('app.home.level.progress')}
+				value={progress.xpInto}
+				max={progress.xpForNext}
+				text={t('app.home.level.progressText', { into: formatNumber(progress.xpInto), next: formatNumber(progress.xpForNext) })}
+			/>
+		</section>
+	{/if}
+
+	{#if head.areas.length > 0}
+		<section class="studying" aria-labelledby="home-studying">
+			<SectionHeading id="home-studying" text={t('app.home.studying.title')} />
+			<StageTotals label={t('app.home.studying.totals')} counts={stageTotals(head.areas)} />
+			<ul class="areas">
+				{#each head.areas as area (area.area)}
+					<li>
+						<span class="area">{AREA_LABELS[area.area]()}</span>
+						<StageBar counts={area.counts} height={6} label={AREA_LABELS[area.area]()} />
+						<span class="total">{formatNumber(area.total)}</span>
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
+{/if}
+
+<style>
+	.streak {
+		position: relative;
+		display: grid;
+		gap: var(--space-3);
+		padding-bottom: var(--space-4);
+		border-bottom: 1px solid var(--hair);
+	}
+	.stats {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		margin: 0;
+		text-align: center;
+	}
+	.stats div {
+		display: flex;
+		flex-direction: column-reverse;
+		gap: calc(var(--space-1) / 2);
+	}
+	.stats dt {
+		font-size: var(--font-size-xs);
+		font-weight: var(--weight-strong);
+		color: var(--readable-muted);
+	}
+	.stats dd {
+		margin: 0;
+		font-size: var(--font-size-xl);
+		font-weight: var(--weight-heavy);
+		letter-spacing: -0.02em;
+		font-variant-numeric: tabular-nums;
+	}
+	.unit {
+		margin-inline-start: calc(var(--space-1) / 2);
+		font-size: var(--font-size-s);
+		font-weight: var(--weight-bold);
+		color: var(--readable-muted);
+	}
+	.strip {
+		display: block;
+		color: inherit;
+		text-decoration: none;
+		border-radius: var(--radius);
+	}
+	.strip:focus-visible {
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
+	}
+	.days {
+		display: grid;
+		grid-template-columns: repeat(7, minmax(0, 1fr));
+		gap: var(--space-2);
+		justify-items: center;
+		max-width: 26rem;
+		margin: 0 auto;
+	}
+	.day {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.125rem;
+		height: 2.125rem;
+	}
+	.date {
+		display: flex;
+		justify-content: space-between;
+		gap: var(--space-2);
+		margin: 0;
+		font-size: var(--font-size-s);
+		font-weight: var(--weight-strong);
+		color: var(--readable-muted);
+	}
+	.stale {
+		margin: 0;
+		font-size: var(--font-size-xs);
+		color: var(--readable-muted);
+	}
+	.study-row {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		padding: var(--space-4) 0;
+	}
+	.study-all {
+		flex: 1;
+		min-width: 0;
+	}
+	.level {
+		display: grid;
+		gap: var(--space-2);
+	}
+	.level-line {
+		display: flex;
+		justify-content: space-between;
+		gap: var(--space-2);
+		margin: 0;
+		font-size: var(--font-size-s);
+		font-weight: var(--weight-bold);
+	}
+	.to-next {
+		font-weight: var(--weight-strong);
+		color: var(--readable-muted);
+	}
+	.studying {
+		margin-top: var(--space-5);
+	}
+	.areas {
+		display: grid;
+		gap: var(--space-2);
+		margin: 0;
+		padding: var(--space-2) 0 0;
+		list-style: none;
+	}
+	.areas li {
+		display: grid;
+		grid-template-columns: 5.25rem 1fr 2.5rem;
+		align-items: center;
+		gap: var(--space-3);
+	}
+	.area,
+	.total {
+		font-size: var(--font-size-s);
+		font-weight: var(--weight-bold);
+	}
+	.total {
+		text-align: end;
+		color: var(--readable-muted);
+		font-variant-numeric: tabular-nums;
+	}
+</style>

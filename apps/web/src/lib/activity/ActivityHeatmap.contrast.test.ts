@@ -6,14 +6,14 @@
 // Thresholds:
 // - level 0 vs level 4 ≥ 3:1 (WCAG 1.4.11 non-text; the plan's bar).
 // - the level 0 → 1 step: level 0 is an empty tile drawn by a hairline ring
-//   (`--hair` over `panel`, ≥ 1.15:1 on panel), level 1 a ring-less filled
+//   (`--line` on `panel`, ≥ 1.15:1 on panel), level 1 a ring-less filled
 //   tile (fill ≥ 1.05:1 on panel). The step is carried by the shape (outlined
 //   box → filled patch) where the 14 % fill is faint (Solarized Dark).
 import { describe, expect, it } from 'vitest';
 import source from './ActivityHeatmap.svelte?raw';
-import { MIN_GRAPH, ratio } from '$lib/theme/contrast';
-import { accentChoices, cssVariables, derive, type TokenName } from '$lib/theme/derive';
-import { BUILTIN_THEMES, over } from '$lib/theme/testing/builtinThemes';
+import { MIN_GRAPH, ratio } from '#lib/theme/contrast.ts';
+import { accentChoices, cssVariables, derive, type TokenName } from '#lib/theme/derive.ts';
+import { BUILTIN_THEMES, over } from '#lib/theme/testing/builtinThemes.ts';
 
 const css = source.slice(source.indexOf('<style>'), source.indexOf('@media (forced-colors'));
 
@@ -30,7 +30,7 @@ function decls(selector: string): Record<string, string> {
 }
 
 const LEVELS: { background: TokenName; ring: TokenName | null }[] = [
-	{ background: '--panel', ring: '--hair' },
+	{ background: '--panel', ring: '--line' },
 	{ background: '--accent-14', ring: null },
 	{ background: '--accent-32', ring: null },
 	{ background: '--accent-58', ring: null },

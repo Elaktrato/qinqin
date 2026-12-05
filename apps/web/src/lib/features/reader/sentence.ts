@@ -144,7 +144,7 @@ export function bookSentence(paragraph: string, start: number, end: number): str
 	return sentence === word ? '' : sentence;
 }
 
-import type { SentenceSourceRequest } from '$lib/api/types';
+import type { SentenceSourceRequest } from '#lib/api/types.ts';
 import { normalizeSentence } from './savedSentences';
 // The contract's rule (reader/saved-sentences.json): whitespace runs become one space, the ends are trimmed.
 export { normalizeSentence };

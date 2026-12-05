@@ -1,4 +1,4 @@
-import type { Scheme } from '$lib/api/types';
+import type { Scheme } from '#lib/api/types.ts';
 
 /**
  * levelAttributionLine is the credit line the character map shows under

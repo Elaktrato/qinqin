@@ -2,8 +2,8 @@
 // for DeckSettingsView and the "left today" numbers of the list and detail.
 
 import type { Component } from 'svelte';
-import DeckLimitsEditor from '$lib/settings/DeckLimitsEditor.svelte';
-import type { StudyCardKind } from '$lib/studycore/types';
+import DeckLimitsEditor from '#lib/settings/DeckLimitsEditor.svelte';
+import type { StudyCardKind } from '#lib/studycore/types.ts';
 import { deckLeftToday, type LeftInput } from './deckLimits';
 
 export interface DeckLimitsEditorProps {

@@ -1,11 +1,12 @@
 <script lang="ts">
-	// The Practice list: "Practise weakest" across the drills, then each drill with its counts and a round.
-	import { t } from '$lib/i18n';
-	import { Button, Section } from '$lib/ui';
-	import { formatNumber } from '$lib/i18n/format';
-	import { NOTEBOOK_HREF } from '$lib/notebook/href';
+	// The Practice list (v0.11.0 Practice board, #360): "Practise my weakest · n" across the drills as the one primary,
+	// then each drill as a row (its icon, name and description, what is due or new) to its round, then the drills'
+	// own overviews (the tone-pair grid).
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Icon, PageHead, Row, SectionHeading, StateNote } from '#lib/ui/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
 	import { practiceHref } from './route';
-	import type { DrillAnswer, DrillStates } from '$lib/studycore/drills';
+	import type { DrillAnswer, DrillStates } from '#lib/studycore/drills.ts';
 	import type { DrillSummary } from './overview';
 	import type { DrillDef, DrillItem } from './types';
 
@@ -20,73 +21,75 @@
 		states: DrillStates;
 		now: number;
 	} = $props();
+
+	function countOf(summary: DrillSummary): { text: string; tone: 'accent' | 'muted' } | null {
+		if (summary.due > 0) return { text: t('practice.drill.due', { n: formatNumber(summary.due) }), tone: 'accent' };
+		if (summary.fresh > 0) return { text: t('practice.drill.fresh', { n: formatNumber(summary.fresh) }), tone: 'muted' };
+		return null;
+	}
 </script>
 
-<h1>{t('practice.title')}</h1>
+<PageHead title={t('practice.title')} back="/study" />
 {#if summaries.length === 0}
-	<p>{t('practice.none')}</p>
+	<StateNote kind="empty" title={t('practice.noneTitle')} text={t('practice.none')} />
 {:else}
-	<p class="intro">{t('practice.intro')}</p>
-	<p><a href={NOTEBOOK_HREF}>{t('study.notebook.link')}</a></p>
-	<Section title={t('practice.weakest.title')}>
+	<div class="weakest">
 		{#if weakestCount > 0}
-			<p>{t('practice.weakest.text', { count: weakestCount })}</p>
-			<Button variant="primary" href={practiceHref({ view: 'weakest' })}>{t('practice.weakest.start')}</Button>
+			<Button variant="primary" wide href={practiceHref({ view: 'weakest' })}>{t('practice.weakest.button', { count: weakestCount })}</Button>
+			<p class="line">{t('practice.weakest.line')}</p>
 		{:else}
-			<p class="muted">{t('practice.weakest.empty')}</p>
+			<p class="line">{t('practice.weakest.empty')}</p>
 		{/if}
-	</Section>
-	<ul class="drills">
-		{#each summaries as { drill, summary, items, answers } (drill.id)}
-			<li class="drill">
-				<h2>{drill.title}</h2>
-				<p class="muted">{drill.description}</p>
-				{#if summary.total === 0}
-					<p class="muted">{t('practice.drill.noItems')}</p>
-				{:else}
-					<p class="counts">
-						<span>{t('practice.drill.due', { n: formatNumber(summary.due) })}</span>
-						<span>{t('practice.drill.fresh', { n: formatNumber(summary.fresh) })}</span>
-						<span>{t('practice.drill.seen', { n: formatNumber(summary.seen) })}</span>
-					</p>
-					<Button href={practiceHref({ view: 'drill', drill: drill.id })}>{t('practice.drill.start')}</Button>
-				{/if}
-				{#if drill.overview !== undefined}
-					{@const Overview = drill.overview}
-					<Overview {drill} {items} {answers} {states} {now} />
-				{/if}
-			</li>
-		{/each}
-	</ul>
+	</div>
+
+	<section aria-labelledby="practice-drills">
+		<SectionHeading id="practice-drills" text={t('practice.drills')} />
+		<ul class="drills">
+			{#each summaries as { drill, summary } (drill.id)}
+				{@const count = countOf(summary)}
+				<li>
+					<Row
+						href={drill.href ?? practiceHref({ view: 'drill', drill: drill.id })}
+						label={drill.title}
+						sub={summary.total === 0 && drill.href === undefined ? t('practice.drill.noItems') : drill.description}
+						value={count?.text}
+						tone={count?.tone}
+					>
+						{#snippet lead()}<span class="icon"><Icon name={drill.icon ?? 'study'} size={22} /></span>{/snippet}
+					</Row>
+				</li>
+			{/each}
+		</ul>
+	</section>
+
+	{#each summaries as { drill, items, answers } (drill.id)}
+		{#if drill.overview !== undefined}
+			{@const Overview = drill.overview}
+			<Overview {drill} {items} {answers} {states} {now} />
+		{/if}
+	{/each}
 {/if}
 
 <style>
-	.intro,
-	.muted {
+	.weakest {
+		display: grid;
+		gap: var(--space-1);
+		margin-bottom: var(--space-4);
+	}
+	.line {
+		margin: 0;
 		color: var(--readable-muted);
+		font-size: var(--font-size-label);
+		text-align: center;
+		overflow-wrap: anywhere;
 	}
 	.drills {
 		list-style: none;
-		margin: var(--space-4) 0 0;
+		margin: 0;
 		padding: 0;
 	}
-	.drill + .drill {
-		border-top: 1px solid var(--hair);
-	}
-	.drill {
-		padding-block: var(--space-3);
-	}
-	.drill h2 {
-		margin: 0;
-		font-size: var(--font-size-l);
-		overflow-wrap: anywhere;
-	}
-	.drill p {
-		overflow-wrap: anywhere;
-	}
-	.counts {
+	.icon {
 		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-3);
+		color: var(--reading-accent);
 	}
 </style>

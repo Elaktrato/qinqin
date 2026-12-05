@@ -1,11 +1,11 @@
-import { testContext, updateWorkspaces, type TestContext } from '$lib/testing/context';
+import { testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { EntryPicture as Picture } from '$lib/api/images';
-import type { Workspace } from '$lib/api/types';
+import type { EntryPicture as Picture } from '#lib/api/images.ts';
+import type { Workspace } from '#lib/api/types.ts';
 
 const { entryPicture } = vi.hoisted(() => ({ entryPicture: vi.fn() }));
-vi.mock('$lib/api/images', async (original) => ({ ...(await original<typeof import('$lib/api/images')>()), entryPicture }));
+vi.mock('#lib/api/images.ts', async (original) => ({ ...(await original<typeof import('#lib/api/images.ts')>()), entryPicture }));
 
 import EntryPicture from './EntryPicture.svelte';
 

@@ -34,7 +34,7 @@ test('filters in the address, a saved filter, a bulk tag with undo, a reset and 
 	const school = await learner.entryId('ja', '学校');
 
 	await page.goto('/flashcards');
-	await page.getByRole('link', { name: msg('flashcards.browse.link') }).click();
+	await page.getByRole('searchbox', { name: msg('flashcards.list.search') }).press('Enter');
 	await expect(page).toHaveURL(/\/flashcards\/cards$/);
 	await expect(page.getByText(msg('flashcards.browse.count', { count: 3, shown: '3' }))).toBeVisible();
 
@@ -90,6 +90,8 @@ test('filters in the address, a saved filter, a bulk tag with undo, a reset and 
 	await page.getByRole('button', { name: '学校', exact: true }).click();
 	await expect(page).toHaveURL(new RegExp(`card=c-vocab-${school}`));
 	const panel = page.getByRole('dialog', { name: '学校' });
+	// Every review is one tap below the grade trail (#360 CardDetail board).
+	await panel.locator('details.all summary').click();
 	await expect(panel.getByText(msg('flashcards.browse.panel.beforeReset'))).toBeVisible();
 	await page.goBack();
 	await expect(panel).toBeHidden();
@@ -111,7 +113,7 @@ test('the search field follows Back and Forward', async ({ page, learner }) => {
 	const search = page.getByLabel(msg('flashcards.browse.search'));
 	await expect(search).toHaveValue('水');
 	await page.getByRole('link', { name: msg('flashcards.deck.back') }).click();
-	await page.getByRole('link', { name: msg('flashcards.browse.link') }).click();
+	await page.getByRole('searchbox', { name: msg('flashcards.list.search') }).press('Enter');
 	await expect(page).toHaveURL(/\/flashcards\/cards$/);
 	await expect(search).toHaveValue('');
 	await page.goBack();

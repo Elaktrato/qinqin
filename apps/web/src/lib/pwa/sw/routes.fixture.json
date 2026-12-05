@@ -12,6 +12,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/account/email/change",
+		"access": "session"
+	},
+	{
 		"pattern": "DELETE /api/account/mfa/totp",
 		"access": "user"
 	},
@@ -266,6 +270,10 @@
 	{
 		"pattern": "GET /api/account/dictionaries",
 		"access": "user"
+	},
+	{
+		"pattern": "GET /api/account/email/change",
+		"access": "session"
 	},
 	{
 		"pattern": "GET /api/account/export/{ticket}",
@@ -592,6 +600,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/entries/{id}/pitch",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/entries/{id}/shared-notes",
 		"access": "user"
 	},
@@ -848,6 +860,14 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/notifications",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/notifications/unread",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/origin-packs",
 		"access": "public"
 	},
@@ -857,6 +877,22 @@
 	},
 	{
 		"pattern": "GET /api/packages/{id}/{revision}",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/people/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/pitch-packs",
+		"access": "public"
+	},
+	{
+		"pattern": "GET /api/profile",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/profile/preview",
 		"access": "user"
 	},
 	{
@@ -933,6 +969,10 @@
 	},
 	{
 		"pattern": "GET /api/shared-decks/{id}/file",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/shared-notes",
 		"access": "user"
 	},
 	{
@@ -1061,6 +1101,10 @@
 	},
 	{
 		"pattern": "POST /api/account/dictionaries",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/account/dictionaries/check",
 		"access": "user"
 	},
 	{
@@ -1304,6 +1348,14 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/auth/email-change/cancel",
+		"access": "public"
+	},
+	{
+		"pattern": "POST /api/auth/email-change/confirm",
+		"access": "public"
+	},
+	{
 		"pattern": "POST /api/auth/email-login/start",
 		"access": "public"
 	},
@@ -1370,6 +1422,10 @@
 	{
 		"pattern": "POST /api/auth/reset/check",
 		"access": "public"
+	},
+	{
+		"pattern": "POST /api/auth/session/cookie",
+		"access": "session"
 	},
 	{
 		"pattern": "POST /api/challenges/{id}/seen",
@@ -1480,6 +1536,10 @@
 		"access": "group-admin"
 	},
 	{
+		"pattern": "POST /api/groups/{id}/dictionaries/check",
+		"access": "group-admin"
+	},
+	{
 		"pattern": "POST /api/groups/{id}/invites",
 		"access": "group-admin"
 	},
@@ -1497,6 +1557,14 @@
 	},
 	{
 		"pattern": "POST /api/images/reports",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/import/anki",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/import/anki/preview",
 		"access": "user"
 	},
 	{
@@ -1573,6 +1641,10 @@
 	},
 	{
 		"pattern": "POST /api/library/upload",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/notifications/read",
 		"access": "user"
 	},
 	{
@@ -1825,6 +1897,14 @@
 	},
 	{
 		"pattern": "PUT /api/me/time-zone",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/profile",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/profile/privacy",
 		"access": "user"
 	},
 	{

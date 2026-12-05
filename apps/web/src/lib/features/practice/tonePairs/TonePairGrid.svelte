@@ -1,13 +1,14 @@
 <script lang="ts">
-	// The tone-pair grid on the Practice list (#180): the 20 pairs, a row per first tone, each with its accuracy over
-	// its last answers and its band in words (new, weak, fair, strong), so weak pairs stand out without colour; a pair
-	// without words is dimmed. "Practise my weakest pairs" is the drill's own weakest round. Tone numbers only, no
-	// reading.
-	import { t } from '$lib/i18n';
-	import { formatPercent } from '$lib/i18n/format';
-	import { Button } from '$lib/ui';
-	import { pairAccuracy, pairTones, TONE_PAIRS, ACCURACY_WINDOW, type PairBand } from '$lib/exercises/tonePairs';
-	import { TONE_GLYPHS } from '$lib/exercises/tones';
+	// The tone-pair grid on the Practice list (#180; v0.11.0 Practice board, #360): the 20 pairs, a row per first
+	// tone and a column per second tone, each cell its accuracy over its last answers, deeper in the accent the
+	// surer it is; the band is in each cell's name (new, weak, fair, strong) and a weak cell's number is red and bold,
+	// so weak pairs stand out without colour alone; a pair without words is dashed. "Practise my weakest pairs" is the
+	// drill's own weakest round. Tone numbers only, no reading.
+	import { t } from '#lib/i18n/index.ts';
+	import { formatPercent } from '#lib/i18n/format.ts';
+	import { Button, SectionHeading } from '#lib/ui/index.ts';
+	import { pairAccuracy, pairTones, TONE_PAIRS, ACCURACY_WINDOW, type PairBand } from '#lib/exercises/tonePairs.ts';
+	import { TONE_GLYPHS } from '#lib/exercises/tones.ts';
 	import { practiceHref } from '../route';
 	import type { DrillOverviewProps } from '../types';
 
@@ -48,16 +49,19 @@
 </script>
 
 <section class="grid" aria-labelledby="tone-pair-grid">
-	<h3 id="tone-pair-grid">{t('practice.tonePairs.grid.title')}</h3>
+	<SectionHeading id="tone-pair-grid" text={t('practice.tonePairs.grid.title')} />
+	<div class="cols" aria-hidden="true">
+		<span></span>
+		{#each rows[0] as cell (cell.key)}<span>{cell.tones[1]}{TONE_GLYPHS[cell.tones[1]]}</span>{/each}
+	</div>
 	<ul class="rows">
 		{#each rows as row, r (r)}
-			<li>
+			<li class="row-line">
+				<span class="first" aria-hidden="true">{r + 1}{TONE_GLYPHS[row[0].tones[0]]}</span>
 				<ul class="row" aria-label={t('practice.tonePairs.grid.row', { tone: r + 1 })}>
 					{#each row as cell (cell.key)}
 						<li class="cell band-{cell.band}" class:none={!cell.has} aria-label={cellLabel(cell)} data-pair={cell.key}>
-							<span class="pair" aria-hidden="true">{cell.tones[0]}{TONE_GLYPHS[cell.tones[0]]}{cell.tones[1]}{TONE_GLYPHS[cell.tones[1]]}</span>
-							<span class="value" aria-hidden="true">{cell.has ? (cell.accuracy === null ? BAND.new() : percent(cell.accuracy)) : '–'}</span>
-							{#if cell.has && cell.accuracy !== null}<span class="band" aria-hidden="true">{BAND[cell.band]()}</span>{/if}
+							<span class="value" aria-hidden="true">{cell.has ? (cell.accuracy === null ? '·' : percent(cell.accuracy)) : '–'}</span>
 						</li>
 					{/each}
 				</ul>
@@ -66,17 +70,27 @@
 	</ul>
 	<p class="legend">{t('practice.tonePairs.grid.legend', { n: ACCURACY_WINDOW })}</p>
 	{#if answered}
-		<Button href={practiceHref({ view: 'drillWeakest', drill: drill.id })}>{t('practice.tonePairs.weakest')}</Button>
+		<Button variant="plain" href={practiceHref({ view: 'drillWeakest', drill: drill.id })}>{t('practice.tonePairs.weakest')}</Button>
 	{/if}
 </section>
 
 <style>
 	.grid {
-		margin-top: var(--space-3);
+		margin-top: var(--space-4);
 	}
-	h3 {
-		margin: 0 0 var(--space-2);
-		font-size: var(--font-size-m);
+	.cols,
+	.row-line {
+		display: grid;
+		grid-template-columns: 1.75rem minmax(0, 1fr);
+		align-items: center;
+		gap: var(--space-1);
+	}
+	.cols {
+		grid-template-columns: 1.75rem repeat(5, minmax(0, 1fr));
+		margin-top: var(--space-2);
+		color: var(--readable-muted);
+		font-size: var(--font-size-xs);
+		text-align: center;
 	}
 	.rows,
 	.row {
@@ -87,58 +101,56 @@
 	.rows {
 		display: grid;
 		gap: var(--space-1);
+		margin-top: var(--space-1);
 	}
 	.row {
 		display: grid;
 		grid-template-columns: repeat(5, minmax(0, 1fr));
 		gap: var(--space-1);
 	}
-	.cell {
-		display: grid;
-		justify-items: center;
-		align-content: center;
-		gap: 0.125rem;
-		min-width: 0;
-		min-height: 3.5rem;
-		padding: var(--space-1) 0.125rem;
-		border: 1px solid var(--hair);
-		border-radius: var(--radius);
-		text-align: center;
-		overflow-wrap: anywhere;
-	}
-	.pair {
-		font-weight: var(--weight-strong);
-		white-space: nowrap;
-	}
-	.value,
-	.band {
-		font-size: var(--font-size-xs);
-	}
-	.band {
+	.first {
 		color: var(--readable-muted);
+		font-size: var(--font-size-xs);
+		font-weight: var(--weight-bold);
+		text-align: center;
+	}
+	.cell {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 0;
+		min-height: 1.75rem;
+		border-radius: var(--radius);
+		background: var(--hair);
+		font-size: var(--font-size-xs);
+		font-weight: var(--weight-strong);
+		font-variant-numeric: tabular-nums;
 	}
 	.cell.band-weak {
-		border-color: var(--bad);
-		border-width: 2px;
-	}
-	.cell.band-weak .band {
+		background: color-mix(in srgb, var(--accent) 12%, var(--panel));
 		color: var(--readable-bad);
-		font-weight: var(--weight-strong);
+		font-weight: var(--weight-heavy);
+	}
+	.cell.band-fair {
+		background: color-mix(in srgb, var(--accent) 32%, var(--panel));
 	}
 	.cell.band-strong {
-		border-color: var(--good);
+		background: var(--accent);
+		color: var(--on-accent);
 	}
 	.cell.none {
+		background: transparent;
+		border: 1px dashed var(--line);
 		color: var(--readable-muted);
-		border-style: dashed;
 	}
 	.legend {
+		margin: var(--space-2) 0;
 		color: var(--readable-muted);
-		font-size: var(--font-size-s);
+		font-size: var(--font-size-label);
 	}
 	@media (forced-colors: active) {
 		.cell.band-weak {
-			border: 3px solid Highlight;
+			outline: 2px solid Highlight;
 		}
 	}
 </style>

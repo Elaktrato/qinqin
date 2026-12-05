@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { AddonBrowser } from './browserApi';
-import { HELP_URL, hintOf, popupView, searchUrl, withWorkspace } from './popup';
+import { HELP_URL, hintOf, popupView, searchUrl, serverHost, withWorkspace } from './popup';
 import { PopupModel } from './popupModel.svelte';
 import { readSettings } from './settings';
 
@@ -36,6 +36,15 @@ describe('popupView', () => {
 		expect(popupView(readSettings(SET_UP), { ok: true, workspaces: list })).toEqual({ kind: 'ready', workspaces: list, workspaceId: 5, problem: null });
 		expect(popupView(readSettings({ ...SET_UP, workspaceId: 9 }), { ok: true, workspaces: list })).toMatchObject({ workspaceId: 3 });
 		expect(popupView(readSettings({ ...SET_UP, workspaceId: null }), { ok: true, workspaces: list })).toMatchObject({ workspaceId: 3 });
+	});
+});
+
+describe('serverHost (#362 part 2: the panel’s head line)', () => {
+	it('is the stored server’s host, without the scheme; empty without a server', () => {
+		expect(serverHost('https://qinqin.example.org')).toBe('qinqin.example.org');
+		expect(serverHost('http://localhost:8080')).toBe('localhost:8080');
+		expect(serverHost('')).toBe('');
+		expect(serverHost('not a url')).toBe('');
 	});
 });
 
@@ -164,6 +173,20 @@ describe('PopupModel', () => {
 		expect(await model.search('水')).toBe(true);
 		await model.openHelp();
 		expect(browser.openTab.mock.calls.map((c) => c[0])).toEqual(['https://q.example/search?q=%E6%B0%B4', HELP_URL]);
+	});
+
+	it('Open qinqin opens the stored server in a new tab, and nothing without one (#362 part 2)', async () => {
+		const { browser } = fakeBrowser({ settings: SET_UP });
+		const model = new PopupModel({ browser, fetchFn: (async () => answer(200, [ws(5, 'ja')])) as unknown as typeof fetch });
+		await model.load();
+		expect(model.server).toBe('https://q.example');
+		expect(await model.openServer()).toBe(true);
+		expect(browser.openTab).toHaveBeenLastCalledWith('https://q.example/');
+		const bare = fakeBrowser({});
+		const none = new PopupModel({ browser: bare.browser, fetchFn: (async () => answer(200, [])) as unknown as typeof fetch });
+		await none.load();
+		expect(await none.openServer()).toBe(false);
+		expect(bare.browser.openTab).not.toHaveBeenCalled();
 	});
 
 	it('follows a change made elsewhere (the options page, another window) while open', async () => {

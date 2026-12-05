@@ -2,9 +2,9 @@
 // read leniently (exercise.ts). An exercise's AI call is retried after `in_flight` and, when its answer was lost on
 // the way (the server finishes a paid call anyway), found again by polling for its id.
 
-import { ApiError, api } from '$lib/api/client';
-import { aiErrorView } from '$lib/features/journal/aiErrors';
-import { pollUntil, sendRetryingInFlight, type PollOptions } from '$lib/features/journal/reviewPoll';
+import { ApiError, api } from '#lib/api/client.ts';
+import { aiErrorView } from '#lib/features/journal/aiErrors.ts';
+import { pollUntil, sendRetryingInFlight, type PollOptions } from '#lib/features/journal/reviewPoll.ts';
 import { parseCandidate, parseDraft, parseExercise, type Draft, type Exercise, type Prompt } from './exercise';
 
 const q = (workspaceId: number): string => `?workspace=${workspaceId}`;

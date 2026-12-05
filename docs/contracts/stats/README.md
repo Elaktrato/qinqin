@@ -1,4 +1,4 @@
-# Stats contract: the summary numbers, reviews per day and the review forecast
+# Stats contract: the summary numbers, reviews per day, the review forecast and Progress
 
 Issue #105 (Stats in the lighter look), in-app only. Rule source:
 `docs/superpowers/specs/2026-11-16-visual-rework-design.md` §9 "Stats"; every number is a reuse of a rule
@@ -9,7 +9,7 @@ implements the same numbers and runs `summary-numbers.json`. Fixture format: see
 The server is unchanged: no Go decoder reads this folder.
 
 The numbers are **never stored**: no row, no row key, no cached statistic. They are derived from the event
-log and the live rows every time Stats → Overview is shown.
+log and the live rows every time Progress is shown.
 
 ## The four summary numbers
 
@@ -62,8 +62,8 @@ studies, reverse and cloze cards only where a deck of the scope switches them on
    open-ended period ends today) holds nothing; a card whose day falls on one moves to the next date that is not.
    Due instants come from the study clock and so never fall inside a run; only cards overdue from before a run, and
    every card while today is a vacation date, move.
-4. The card's **series** is its word state now (`classifySchedule`, the word states of Stats): `learning` (state
-   learning or relearning), `young` (review, stability < 21 days), `mature` (review, stability >= 21 days).
+4. The card's **series** is its stage now (`stages/`, `wordStage`): `learning` (state learning or relearning),
+   `young` (review, stability < 21 days), `mature` (review, stability >= 21 days: Mature and Mastered together).
 5. **New cards**: the never-reviewed cards in the session's new order (`createdAt`, then id). Each day that is not a
    vacation date admits, from the cards earlier days left, what `admit()` (`scheduler/` "Limits") lets through with
    no session cap: every existing deck of the card needs new-card allowance, each admission uses one slot of each.
@@ -82,9 +82,9 @@ dates with something on them as `{learning, young, mature, new}` (every other da
 the reviews up to each day equal what a due count at the last instant of that day finds, and each day's new cards
 what the daily limits admit then.
 
-The Stats widget (`review-forecast`, Stats, requires flashcards) draws the days as stacked bars with a table as the
-text alternative; the Home variant (only when added in the widget editor) shows this week (today and the next six
-days).
+Progress → Forecast (requires flashcards; "The forecast view" below) draws the days as stacked bars with a table
+as the text alternative; the Home widget (`review-forecast`, only when added in the widget editor) shows this week
+(today and the next six days).
 
 ## A workspace only
 
@@ -94,30 +94,55 @@ workspaces are never counted in any of the four numbers or the series.
 
 ## When flashcards are off
 
-The two core widgets read flashcards data, so with the feature switched off both say
-"Switch on flashcards in Settings → Features to see these numbers." and the reviews chart is left out (no
-reviews can be made; historical counts are not shown). The Stats → Overview page keeps its widget grid;
-the features' widgets stay after the default arrangement.
+The summary numbers and the reviews line read flashcards data, so with the feature switched off Progress →
+Overview leaves the reviews line out (no reviews can be made; historical counts are not shown) and the Forecast view
+is not offered; the donut, the time of reading this week and the month stay.
 
-## The default arrangement (`statsOrder`)
+## The overview (#363)
 
-Stats → Overview shows the design's default arrangement first, then every other available widget in registry
-order (core, then the features'; a feature widget is never dropped):
+Progress → Overview (the v0.11.0 redesign) shows four parts; the widget grid of v0.10.0 and its default arrangement
+(`statsOrder`) are retired: the widgets stay on Home, chosen in the widget editor.
 
-1. `summary-numbers`
-2. `word-states`
-3. `flashcards-summary`
-4. `reviews-per-day`
-5. `review-forecast` (#304)
-6. `activity-heatmap`
-7. `character-map-summary`
-8. `reading-time`
+- **The donut** counts the character map's set (`settings/mastery-map.json`: the grading, its study levels, the
+  characters outside it only while included) by stage (`stages/`, `charStage` of each character's mastery). Its
+  number is the characters at **Mature or better** (`isMatureOrBeyond`: Mature and Mastered), "of" the set's size;
+  the map's head says the same two numbers, so the donut and the map always agree. Beside it: the streak, words known
+  and recall of "The four summary numbers" (studied this month is not shown: the time is in the next two parts).
+- **Reviews** is the 30-day series of "Reviews per day" as a line; its **average** is the series' sum over all 30
+  days (days without reviews count), rounded.
+- **Time this week** is the study time of the learner days from this week's Monday through today, by area: flashcards
+  (`studySeconds`, `goals/` amounts) and reading (the `read` activity cells' seconds, this workspace). The other
+  areas count items, not time, and are not in it. An area with no time is left out.
+- **The month** is the current calendar month, Monday first. A day with a daily goal (`goals/`, the goal in effect
+  that day) is drawn by its share of the goal (`fraction`) and is done when met; a day without one by its activity
+  level (`levelFor` of its points: a quarter a level) and is done when it has any. A vacation day is neither. The line
+  says the done days of the days so far that are not vacation ("22 of 27 days").
 
-A widget whose id is in the list but unavailable (the character map in a Spanish workspace, a switched-off
-feature) is simply absent; the rest keep their relative order. A client may place unknown widgets after the
-default arrangement.
+## The forecast view (#363)
+
+Progress → Forecast draws the review forecast (above) with:
+
+- **The numbers:** today (everything today holds), the average of the days of the range that are not vacation
+  (rounded) and the busiest day (the first of equals; none when nothing is due).
+- **Minutes:** a count becomes minutes with the learner's mean answer time over the last 30 days (each answer capped
+  at a minute, as the goal's study time), rounded and at least one; with fewer than 10 timed reviews no minutes are
+  shown.
+- **By area:** what falls due by the end of the range's last learner day: flashcards (the range's total), grammar
+  points and drill items (their replayed schedules, `grammar/`, `drills/`; overdue ones count). Grammar and drills
+  only when something is due.
+- **New cards a day (the what-if, `what-if.json`):** the choices 5, 10, 20, 30 and the workspace's own positive
+  limit (chosen first; 10 without one). A choice re-runs the forecast with the workspace allowing that many new cards
+  a day and no deck overriding it; nothing is stored. The projection: reviews settle at the recent reviews a study day
+  plus `REVIEWS_PER_NEW_WORD` (5, `studyplan/`) for each new card a day above the recent new cards a study day (the
+  14 learner days before today, vacation days not counted); the waiting (never reviewed) cards of the scope are all
+  started after `ceil(waiting / perDay)` study days; with a study plan target (`studyplan/`), its words left take
+  `ceil(left / perDay)` of its study days left: on track (with the days to spare) or behind (with
+  `ceil(left / daysLeft)` a day, the pace that would make it). A plan whose date has passed has no line.
+- **The exam:** a study plan target whose date falls in the range is marked on its day.
 
 ## Fixtures
+
+`what-if.json`: cases `{name, perDay, rates, waiting, plan, expect}` (web: `lib/stats/whatIf.contract.test.ts`).
 
 `summary-numbers.json`: cases
 `{name, note, now, zone, history?, cards, reviews, marks, vacation, schedules?, expect}`.

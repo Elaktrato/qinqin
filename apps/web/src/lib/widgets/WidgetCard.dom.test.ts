@@ -23,12 +23,12 @@ describe('WidgetCard (design §5: a box needs a reason)', () => {
 		expect(card).not.toMatch(/box-shadow/);
 	});
 
-	it('the heading is a small sentence-case section heading', () => {
-		const h2 = rule('h2');
-		expect(h2).toMatch(/font-size:\s*var\(--font-size-s\)/);
-		expect(h2).not.toMatch(/text-transform/);
-		const weight = /font-weight:\s*var\(--weight-(\w+)\)/.exec(h2)?.[1];
-		expect(['regular', 'medium', 'strong']).toContain(weight);
+	it("the heading is the library's section heading, labelling the card (HomeWidgets board, #358)", () => {
+		render(WidgetCard, { title: 'Activity', headingId: 'h', status: 'empty' });
+		const heading = screen.getByRole('heading', { level: 2, name: 'Activity' });
+		expect(heading.closest('.section-heading')).not.toBeNull();
+		expect(screen.getByRole('region', { name: 'Activity' })).toBeTruthy();
+		expect(rule('h2')).toBe('');
 	});
 
 	it('keeps its states: loading, error with Try again, empty', async () => {

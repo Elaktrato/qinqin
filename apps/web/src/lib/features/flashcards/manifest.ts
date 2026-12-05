@@ -1,9 +1,9 @@
 // The flashcards feature's widgets (lib/features).
-import type { FeatureDef } from '$lib/features';
-import { t } from '$lib/i18n';
+import type { FeatureDef } from '#lib/features/index.ts';
+import { t } from '#lib/i18n/index.ts';
 import FlashcardsWidget from './FlashcardsWidget.svelte';
-import WordStatesHome from '$lib/widgets/WordStatesHome.svelte';
-import WordStatesWidget from '$lib/widgets/WordStatesWidget.svelte';
+import WordStatesHome from '#lib/widgets/WordStatesHome.svelte';
+import WordStatesWidget from '#lib/widgets/WordStatesWidget.svelte';
 
 export const flashcardsDef: FeatureDef = {
 	widgets: [
@@ -17,7 +17,7 @@ export const flashcardsDef: FeatureDef = {
 			},
 			owner: 'flashcards',
 			size: 'normal',
-			surfaces: ['stats', 'home'],
+			surfaces: ['home'],
 			component: FlashcardsWidget
 		},
 		{
@@ -32,7 +32,7 @@ export const flashcardsDef: FeatureDef = {
 			// A Stats widget too: it hides with Stats switched off (#295).
 			requires: ['stats'],
 			size: 'normal',
-			surfaces: ['stats', 'home'],
+			surfaces: ['home'],
 			component: WordStatesWidget,
 			homeComponent: WordStatesHome
 		}

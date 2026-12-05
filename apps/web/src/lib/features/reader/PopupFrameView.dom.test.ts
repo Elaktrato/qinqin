@@ -1,4 +1,4 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import PopupFrameView from './PopupFrameView.svelte';
@@ -54,12 +54,12 @@ describe('PopupFrameView (#102)', () => {
 		expect(screen.getByRole('dialog', { name: 'Dictionary: 你好' })).toBeTruthy();
 	});
 
-	it('sits on --panel with a --hair outline, --shadow-float and --radius-large; no Canvas, no literal colours', () => {
+	it('sits on --panel as a card: --shadow-float and --radius-button, no outline (#362 part 2, AddonFrame); no Canvas, no literal colours', () => {
 		const popup = style.slice(style.indexOf('.popup {'), style.indexOf('}', style.indexOf('.popup {')));
 		expect(popup).toMatch(/background:\s*var\(--panel\)/);
-		expect(popup).toMatch(/border:\s*1px solid var\(--hair\)/);
+		expect(popup).toMatch(/border:\s*1px solid transparent/);
 		expect(popup).toMatch(/box-shadow:\s*var\(--shadow-float\)/);
-		expect(popup).toMatch(/border-radius:\s*var\(--radius-large\)/);
+		expect(popup).toMatch(/border-radius:\s*var\(--radius-button\)/);
 		expect(popup).toMatch(/width:\s*18\.75rem/);
 		expect(style).not.toMatch(/\bCanvas\b(?!Text)/);
 		expect(style).not.toMatch(/currentColor \d+%/);

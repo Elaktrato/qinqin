@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { FALLBACK_THEMES } from '$lib/theme/fallback';
+import { FALLBACK_THEMES } from '#lib/theme/fallback.ts';
 import { barStyle } from './bars';
 
 describe('barStyle', () => {
 	it('qinqin Day (light chrome) gets dark icons, qinqin Night (dark chrome) light icons', () => {
 		const [day, night] = FALLBACK_THEMES;
-		expect(barStyle(day.colors.chrome)).toEqual({ background: '#e3f4fa', darkIcons: true });
+		expect(barStyle(day.colors.chrome)).toEqual({ background: '#ffffff', darkIcons: true });
 		expect(barStyle(night.colors.chrome)).toEqual({ background: '#201533', darkIcons: false });
 	});
 

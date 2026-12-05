@@ -1,0 +1,11 @@
+{
+  "id": "unidic-pitch",
+  "name": "UniDic accent types",
+  "version": "2.1.2",
+  "type": "pitch",
+  "language": "ja",
+  "license": "BSD-3-Clause",
+  "attribution": "UniDic 2.1.2, © The UniDic Consortium (NINJAL); accent types (aType) extracted by qinqin",
+  "notice": "The pitch accents are the accent types (aType) of [UniDic](https://clrd.ninjal.ac.jp/unidic/) 2.1.2, copyright The UniDic Consortium, which UniDic offers under the GPL, the LGPL or the BSD licence; this pack uses the BSD 3-clause licence (its text is in the pack). Only dictionary forms are taken, proper nouns and symbols are left out, and the number is the mora before the pitch falls (0: no fall), the usual accent first. UniDic describes the Tokyo accent of 2013; a word can have other accents.",
+  "format": "pitch-tsv"
+}

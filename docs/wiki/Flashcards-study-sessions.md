@@ -41,7 +41,7 @@ Choose **Grouped by type** to drill one type at a time: reviews first, then the 
 
 ### Level sessions
 
-Choose **By level**, pick an installed scheme (HSK, JLPT, Jōyō grades, 通用规范汉字表) and one of its levels; each level shows how far you are ("HSK 2 — 3 of 80 learned", by the same rule as Stats → Characters). A word that already has a card reuses it; the rest get a card in the General deck when you first grade them, so abandoning a level session creates nothing.
+Choose **By level**, pick an installed scheme (HSK, JLPT, Jōyō grades, 通用规范汉字表) and one of its levels; each level shows how far you are ("HSK 2 — 3 of 80 learned", by the same rule as Progress → Characters). A word that already has a card reuses it; the rest get a card in the General deck when you first grade them, so abandoning a level session creates nothing.
 
 - **Word levels** study vocab cards only; the other card types apply to deck sessions.
 - **Character levels** (JLPT kanji, Jōyō grades, 通用规范汉字表) have two cards per character: **Vocab** (recognition: the glyph alone, then its readings and meanings) and **Writing** (the readings and meanings, then write the glyph). A character's writing card joins a session only from the learner day after its recognition card was first reviewed; a writing-only session has no such wait. Characters without stroke data or meanings get no writing card, and neither does a character whose writing card you removed (as in deck sessions). The new-card limit counts cards, not characters.
@@ -65,7 +65,7 @@ Choose **By level**, pick an installed scheme (HSK, JLPT, Jōyō grades, 通用�
 - **Joined strokes**: you may draw strokes that flow into each other in one motion, as many people do: き's third and fourth strokes, さ's last two, こ, い, the dots of 心. A join is accepted where a stroke ends near the next one's start or ends pointing at it (its hook or flick leads there); drawing the strokes one by one works as before, and the order still counts.
 - **The writing pad** grows with the screen: on a phone it takes the full width where the height allows, and shrinks just enough to keep the feedback line above the buttons at the bottom; on a computer it is a little larger than before. Turning the phone resizes it, also in the middle of a character. The scripts trainer's Write mode uses the same pad.
 - **Tone** swipes: up = 1; up-right or right = 2; down then back up = 3; down-right, down, down-left or left = 4; a tap = neutral (5). A character with several readings accepts any of them (行 can be háng or xíng).
-- **Tone sandhi** (#300): words are checked against the dictionary's tones, and the tone a syllable is spoken with is right too. In 不客气 the dictionary says bù kè qi, but 不 before a fourth tone is spoken bú, so both 4-4-neutral and 2-4-neutral are right; the same for 一 (一个 yí gè, 一起 yì qǐ; it stays yī alone, at the end, in 第一 and in numbers like 十一) and for third tones in a row (你好 ní hǎo, 展览馆 zhán lán guǎn). The answer shows both where they differ: **bù → bú** (with pinyin hidden, the tone numbers and contours). Settings → Study → **Tones** has two switches per workspace: **Show tone sandhi** (on; off shows only the dictionary's tones) and **Grade spoken tones** (off; on, only the spoken tones are right, and the card says so).
+- **Tone sandhi** (#300): words are checked against the dictionary's tones, and the tone a syllable is spoken with is right too. In 不客气 the dictionary says bù kè qi, but 不 before a fourth tone is spoken bú, so both 4-4-neutral and 2-4-neutral are right; the same for 一 (一个 yí gè, 一起 yì qǐ; it stays yī alone, at the end, in 第一 and in numbers like 十一) and for third tones in a row (你好 ní hǎo, 展览馆 zhán lán guǎn). The answer shows both where they differ: **bù → bú** (with pinyin hidden, the tone numbers and contours). Settings → Reading aids → **Tones** has two switches per workspace: **Show tone sandhi** (on; off shows only the dictionary's tones) and **Grade spoken tones** (off; on, only the spoken tones are right, and the card says so).
 
 ### Companion cards
 
@@ -76,6 +76,21 @@ Sentence (Word Salad), writing and tone cards are **companions** of the vocab ca
 ### Reverse and cloze cards
 
 They appear once in the setup's **Card types** list. Checking one enables it on every deck at once; **Advanced settings → Per-deck card types** has the switches for a single deck. A deck with neither enabled behaves as before. They are created the first time you grade them, at most one reverse or cloze card per word and session (reverse first). After you answer a reverse or cloze card of a word, the word's other cards are buried until your next learner day, and the other way round ("2 related cards are buried until tomorrow"): they stay due but are left out of the queue and counts. Vocab, sentence, writing and tone cards do not bury each other. Reverse and cloze reviews give XP and count for streaks and the heatmap but not for character mastery.
+
+### Speaking cards
+
+A **Speaking** card (on the card: **Say it**) shows a word and its reading; you say it and grade yourself. Switch it on like Reverse and Cloze (the setup's **Card types**, or a deck's card types); it is planned as a companion of the word's vocab card, at most one opt-in card per word and session, and buries the word's other cards until tomorrow like them. The three round buttons: **Play the model** (the word's recording, the AI voice or the device voice; **P** plays it too), **Record** and **Play your recording**.
+
+- **The microphone** is asked for the first time you press **Record**, never before. While recording, the button turns into **Stop recording** and a line says "Recording…"; a take stops by itself after 20 seconds. The microphone is released as soon as the take ends.
+- **After a take** the grades show, with your pitch line (and the model's, dashed, when the word has a recording from an audio pack: a voice cannot be measured), one line of advice and the meaning. Mandarin words get the tone of each syllable checked ("xiāng: that sounded like tone 3, not tone 1"), Japanese words where the pitch fall is when a pitch-accent pack is installed. The advice never grades for you: the pitch tracking is tuned on synthetic voices and may be wrong for yours. **Record again** as often as you like.
+- **How strict** (Settings → Sound and speaking: Easy, Normal, Strict; Normal by default, a setting of this browser for your account) decides how clear a mistake must be before the advice names it. Strict names a wrong tone or pitch fall as soon as the measurement allows; Normal and Easy wait for a clearer one and otherwise say it is hard to tell. "Sounds right" needs the same certainty at every level. The feedback is a guide: you grade yourself.
+- **No microphone** (refused, missing or busy) or **no model**: the card says why and still works. **Grade without recording** is always there.
+- **Your recordings stay on your device.** Nothing is uploaded and the pitch is measured on the device. By default a take is only in memory and gone when you leave the card. With **Keep my recordings** on (Settings → Sound and speaking, off by default, a setting of this browser for your account), the last take of each graded speaking card is kept in this browser (the first take of a word and its two latest, 40 MB at most), and the card offers **Play your first try** so you hear how you improved. Turning it off (after asking) or signing out deletes them. They are not in a backup and never on the server.
+- Reviews count for XP (10), streaks, the heatmap and goals, not for character mastery.
+
+**Listening** cards have **Slower** next to the play button (three quarters speed). On the answer of a listening, a dictation or a vocab card, **Say it** opens the same recorder to repeat the word after the model (shadowing). It changes no grade, keeps nothing and is not counted in your statistics.
+
+**Say it** is also on a word's dictionary page (under its readings), in the reader when you select a line (in the selection's popup) and under each example of a grammar lesson. A word is compared with its recording and checked as on a speaking card; a sentence is spoken by the AI voice or the device voice and you see your pitch line, without tone or pitch verdicts (they are tuned on words). Nothing asks for audio or the microphone until you press it, and the take is gone when you close it.
 
 ## The session screen
 
@@ -91,6 +106,9 @@ The session names each exercise by what you do; settings, decks and the XP break
 | Build the sentence | Word Salad |
 | Write | Writing |
 | Tones | Tone |
+| Listen | Listening |
+| Listen and type | Dictation |
+| Say it | Speaking |
 
 The actions sit at the bottom of the screen. Before the answer there is one button: **Show answer** (Recognise; Recall while the field is empty; Fill the gap when choosing, where picking a choice is the answer), **Check** (Recall once something is typed, Fill the gap when typing, Build the sentence, Tones) or **Show strokes** (Write; only once the character's stroke data has loaded). After the answer the four grade buttons take its place. **End session** stops early; what you graded is kept.
 
@@ -107,14 +125,15 @@ The actions sit at the bottom of the screen. Before the answer there is one butt
 | Every card with a hint left | H asks for the next hint (Alt+H inside a text field, where H is a letter) |
 | Every card, once one was graded | Z goes back to the card graded before (see [Changing a grade](#changing-a-grade)); there 1 to 4 change its grade and Esc returns |
 | Every card you already have | S suspends it (see [Suspending a card](#suspending-a-card)) |
+| Every card | a long press on the card, or **Card options** (⋯) at the top, opens the card menu (see [The card menu](#the-card-menu)) |
 
 ## Hints
 
 Every card can offer a small **Hint** button (and the H key) that shows one more piece of help each time you press it, in a fixed order: the word's **reading** (kana, pinyin or zhuyin, above the word like furigana), then its **picture**. The picture is offered only for words that have one (a bundled picture set is installed on the server) and while the **Pictures** visual aid is on ([Settings tour](Settings-tour)). The answer of a Recognise, Recall or writing card also shows the picture, with its credit, unless the hint already showed it. The Hint button disappears when no hint is left, and after you answer.
 
-What a card offers is set in Settings → Study → **Hints**, for each kind of hint and each card type: **Always shown** (part of the front), **As a hint** (hidden until you ask) or **Never**. By default the reading is a hint on Recognise, Build the sentence, Recall and Fill the gap cards, always shown on Write cards (as before) and not offered on Tones (it would be the answer).
+What a card offers is set in Settings → Study → More study options → **Hints**, for each kind of hint and each card type: **Always shown** (part of the front), **As a hint** (hidden until you ask) or **Never**. By default the reading is a hint on Recognise, Build the sentence, Recall and Fill the gap cards, always shown on Write cards (as before) and not offered on Tones (it would be the answer).
 
-With a romanisation hidden (Settings → Study → **Romanisation**), the reading hint shows only the readings you see (kana; zhuyin when only pinyin is hidden), and the hidden romanisation is the **last** hint step: it counts as a hint like the others, and it is never shown on the front or the back unasked. Tones cards with pinyin hidden name each pad by its character and show the answer as the tone number and its contour. In Starter mode a Japanese word starts at the kana (no romaji under it), and a Chinese word is introduced by its picture, sound and characters (zhuyin stands in for pinyin when it is shown).
+With a romanisation hidden (Settings → Reading aids → **Romanisation**), the reading hint shows only the readings you see (kana; zhuyin when only pinyin is hidden), and the hidden romanisation is the **last** hint step: it counts as a hint like the others, and it is never shown on the front or the back unasked. Tones cards with pinyin hidden name each pad by its character and show the answer as the tone number and its contour. In Starter mode a Japanese word starts at the kana (no romaji under it), and a Chinese word is introduced by its picture, sound and characters (zhuyin stands in for pinyin when it is shown).
 
 Asking for a hint costs a little: the suggested grade goes down one step (Easy to Good, Good to Hard; a card you grade yourself is suggested Hard, and Hard and Again stay as they are). One hint or three, the suggestion drops once. You can still press any grade. Hints that are always shown do not count, and neither does the extra help a card has always had (the stroke hint on Write cards, the translation on Build the sentence). The number of hints you used is stored with the review.
 
@@ -135,7 +154,7 @@ Loanwords show katakana where hiragana is used above. Words that are normally wr
 
 A word moves up when you answer it **Good or Easy on a different day** (at least twelve hours after the last answer that counted): one step for the first answer, then at 2, 3, 5 and 7 such answers for Japanese (1, 2, 4 and 6 for Chinese). **Hard** keeps the word where it is, and **Again** drops it one stage. The first time a word reaches a new stage its card says what changed ("New: now with hiragana").
 
-Turn it on in Settings → Study → **Starter mode**, or accept the offer on Home when a workspace has nothing in it yet. The same place adds the Starter words to your decks (deck "Starter words") and lets you apply the mode to **the Starter words only** or to **all your vocabulary cards**. Switch it off and every card shows normally; nothing is lost. The Starter words are about 150 everyday words per language with pictures (people, numbers, school, the body, food and drink, home, clothes, transport, places, colours, nature, animals and a few actions), in an order meant for the first weeks; the offer and Settings say how many there are. They were reviewed by agents acting as native-speaker teachers, not yet by a person.
+Turn it on in Settings → Study → More study options → **Starter mode**, or accept the offer on Home when a workspace has nothing in it yet. The same place adds the Starter words to your decks (deck "Starter words") and lets you apply the mode to **the Starter words only** or to **all your vocabulary cards**. Switch it off and every card shows normally; nothing is lost. The Starter words are about 150 everyday words per language with pictures (people, numbers, school, the body, food and drink, home, clothes, transport, places, colours, nature, animals and a few actions), in an order meant for the first weeks; the offer and Settings say how many there are. They were reviewed by agents acting as native-speaker teachers, not yet by a person.
 
 ## Your notes on the answer side
 
@@ -155,7 +174,7 @@ After a check the exercise suggests a grade: the suggested button gets a faint w
 
 ## Changing a grade
 
-Clicked **Again** when you meant **Good**? Press **Back** (next to the grade buttons, or the key Z) and the card you graded last comes back with its answer showing, your grade marked ("your grade") and the suggested grade as before; the exercise itself is not repeated. Press Back again to go further: up to the last 20 cards of this session. Choose another grade and it replaces the old one, then you are back on the card you were on; choosing the same grade, or **Return to the current card** (Esc), changes nothing. The card you were on starts again when you come back: an answer you had already revealed stays revealed, but a half-typed answer, half-placed tiles or tones, or a half-drawn character are cleared. On the summary screen **Change the last grade** does the same for the last card.
+Clicked **Again** when you meant **Good**? Press **Back** (next to the grade buttons, or the key Z) and the card you graded last comes back with its answer showing, your grade marked ("your grade") and the suggested grade as before; the exercise itself is not repeated. Press Back again to go further: up to the last 20 cards of this session. Choose another grade and it replaces the old one, then you are back on the card you were on; choosing the same grade, or **Return to the current card** (Esc), changes nothing. The card you were on starts again when you come back: an answer you had already revealed stays revealed, but a half-typed answer, half-placed tiles or tones, or a half-drawn character are cleared. At the end of the session **Change the last grade** does the same for the last card, and the card menu's **Undo the last grade** does it from any card.
 
 A changed grade undoes what the old one did in the session: an Again card's re-show is taken out again (unless you already saw it), and changing to Again queues one, a few cards later. The schedule, XP, streak, the daily counts, the heatmap, goals, milestones, Stats and the optimizer's training data all count the card once, with the new grade, and on the same day as before. Burying and the daily limits do not depend on the grade, so they stay as they were.
 
@@ -165,11 +184,23 @@ Back belongs to the open session: after a reload, a workspace switch or a new se
 
 A card you never want to see again for now, but do not want to delete, can be **suspended**: no session plans it, it is never due or new, and a suspended word plans no sentence, writing, tone, reverse or cloze card. Its reviews and schedule are kept, so **Unsuspend** brings it back where it was: due at its old due date (at once if that has passed), never as a new card.
 
-- **In a session:** **Suspend** next to Back, or the key S, suspends the card on screen (only that card; a card that does not exist yet, such as a new companion, cannot be suspended, and an offline session offers no Suspend). The next card comes up. Back (Z) shows the suspended card with **Unsuspend** in place of the grades; it then comes again after the card you are on.
+- **In a session:** **Stop showing it** in the card menu, or the key S, suspends the card on screen (only that card; a card that does not exist yet, such as a new companion, cannot be suspended, and an offline session offers neither). The next card comes up. Back (Z) shows the suspended card with **Unsuspend** in place of the grades; it then comes again after the card you are on.
 - **On a word's page:** **Suspend** next to "In study deck" suspends all of the word's cards; a "Suspended" chip and **Unsuspend** show while any of them is.
 - **Card browser** (**Flashcards → Browse cards**): select cards and press **Suspend** or **Unsuspend**; the toast undoes it. The **State** filter has **Suspended**. A deck's page does the same for whole words.
 
 The decks list, a deck's page and Stats say how many cards are suspended. Due and new counts, retention ("Recall") and reminders leave suspended cards out; words, cards, word states and mastered words still count them, and on the mastery map a character whose reviewed cards are all suspended keeps its colour with a dashed outline. Suspending syncs with your other devices and is in backups.
+
+## The card menu
+
+A long press on a card, or **Card options** (⋯) next to the count at the top, opens a sheet with the word and what the card is ("Recognise · seen 9 times"):
+
+- **Undo the last grade**: the same as Back (Z), named with the grade and the word ("Good on 苹果").
+- **Edit this card**: the word's page with its editor open. **Open the entry**: the word's dictionary page.
+- **Not today**: the card is buried until your next learner day and leaves this session; **Undo** in the strip that appears puts it back. Buried cards stay due; the card browser's **Buried until tomorrow** state shows them. It syncs with your other devices.
+- **Stop showing it**: suspends the card (see [Suspending a card](#suspending-a-card)).
+- **Report a problem**: the correction form for the word (wrong audio, meaning or reading), inside the sheet.
+
+A card that does not exist yet (a new companion) has no Not today or Stop showing it; offline, only Undo and Open the entry are offered.
 
 ## The card browser
 
@@ -186,17 +217,21 @@ Tags are one word each (up to 40 characters, at most 20 per card) and are not ca
 
 ## Leeches
 
-A **leech** is a card you keep forgetting. A lapse is an **Again** on a card you had already reviewed (answers in review ahead and cram sessions never count). When a card reaches **8 lapses** it becomes a leech: by default it gets the tag `leech` and keeps coming up. The session says so under the card ("Leech: you have forgotten this card 8 times. It is tagged “leech”."), and the end of the session counts the new leeches with a **Show leeches** link.
+A **leech** is a card you keep forgetting. A lapse is an **Again** on a card you had already reviewed (answers in review ahead and cram sessions never count). When a card reaches **8 lapses** it becomes a leech: by default it gets the tag `leech` and keeps coming up. The session says so under the card ("Leech: you have forgotten this card 8 times. It is tagged “leech”."), and the end of the session counts the new leeches with a **see them** link.
 
-- **Settings → Study → Leeches** sets after how many lapses (3 to 20) a card is a leech and what happens then: **Tag it “leech”** (the default), **Tag it “leech” and suspend it**, or **Do nothing**. The setting is yours, for every workspace, and syncs. Cards that already have that many lapses are marked at your next study session.
+- **Settings → Study → Scheduling and leeches** sets after how many lapses (3 to 20) a card is a leech and what happens then: **Tag it “leech”** (the default), **Tag it “leech” and suspend it**, or **Do nothing**. The setting is yours, for every workspace, and syncs. Cards that already have that many lapses are marked at your next study session.
 - **The card browser** has a **Leeches** entry at the top of its saved filters and **Leeches only** in its filters (next to Lapses): cards tagged `leech` or suspended as leeches. From there you can cram them, edit the word's note, unsuspend them, remove the tag or delete them.
 - A card you keep failing after you removed the tag is flagged again every 4 further lapses (half the threshold). A card whose schedule was reset starts over.
 - **Back** on the answer that made a card a leech and a grade other than Again takes the leech back.
 - **Offline**, the session still tells you; the tag (or the suspension) is written at your next online session or when you open the card browser.
 
+## More ways to study
+
+**Review ahead or cram…** and **Focus session…** in the study window open one view, **More ways to study**: pick the way (Review ahead, Cram, Weakest characters, Leeches) and its choices appear under it. **Practise weak characters** on the mastery map (Progress → Characters) and **Practise weak spots** on the home flashcards widget open it on the focus ways.
+
 ## Focus sessions
 
-One tap to practise what needs it most. **Focus session…** in the study window, **Practise weak characters** on the mastery map (Stats → Characters) and **Practise weak spots** on the home flashcards widget open the focus choices:
+One tap to practise what needs it most:
 
 - **Weakest characters:** the characters of the mastery map below the learned mark (80), weakest first. For each, the session takes the weakest card of every word that contains it, one card per word.
 - **Leeches:** the cards tagged `leech` (see Leeches above). Suspended leeches are left out; the choices say how many there are and link to them.
@@ -205,7 +240,7 @@ One tap to practise what needs it most. **Focus session…** in the study window
 
 ## Review ahead and cram
 
-Before an exam or a trip you can practise without the extra answers changing your schedule. In the study window, **Review ahead or cram…** opens the practice choices; they use the decks (or the level) and the card types chosen there.
+Before an exam or a trip you can practise without the extra answers changing your schedule. In the study window, **Review ahead or cram…** opens the practice choices in **More ways to study**; they use the decks (or the level) and the card types chosen there.
 
 - **Review ahead:** the cards due in the next 1, 3 or 7 days (or a number you type, up to 365), soonest first. Cards already due are left out: **Start studying** has those.
 - **Cram:** any of your cards, as often as you like: every card of the chosen decks or level (new cards included), or the cards you answered **Again** in the last days. A selection from the card browser can be crammed too.
@@ -217,7 +252,7 @@ In review ahead you can switch on **Count these as real reviews** (off every tim
 
 ## The end of a session
 
-**Session complete** shows the reviews you made (in review ahead and cram: the practice answers, with a line saying the schedule has not changed) (and re-shows, which are practice and not counted), the grammar points reviewed when the session included grammar review, the XP this session by card type (and Grammar) and the daily bonus, the progress to your next level and your streak. **Done** returns to the page the session was started from. A session with nothing to study, or one that could not load, has **Back to study** instead, which returns there with the study modal open.
+**Done for now** shows how many cards in how many minutes and your streak day, the XP of the session with your level and the daily bonus, **How it went** (how many answers got each grade), today's goal when one is set, **Gave you trouble** (up to five cards you graded Again or Hard, each linking to its word), and what comes next (cards still due, due later today, tomorrow) with the new leeches. Lines below say when the answers were practice (the schedule has not changed), how many grammar points were reviewed and how many re-shows were not counted. **Back home** returns to the page the session was started from; **10 more cards** starts a cram of ten more from the same decks and card types (practice, the schedule stays as it is), and **Practise the hard ones** crams the trouble cards. A session with nothing to study, or one that could not load, has **Back to study** instead, which returns there with the study modal open.
 
 ## Scheduling, XP and streaks
 

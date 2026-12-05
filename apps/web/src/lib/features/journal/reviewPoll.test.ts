@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 import { IN_FLIGHT_BACKOFF_MS, pollForReview, sendRetryingInFlight } from './reviewPoll';
 import type { Review } from './types';
 

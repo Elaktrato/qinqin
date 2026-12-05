@@ -50,10 +50,11 @@ const MaxLimit = 9999
 // "read" (Read the sentence, #184) is made only by the learner, one card per
 // sentence, so it carries its sentence (docs/contracts/cards/README.md).
 // "listening" (#135) plays the word and asks its meaning; "dictation" (#229)
-// plays it and asks for it typed; both opt-in per deck.
+// plays it and asks for it typed; "speaking" (#136) shows it and the learner
+// says it, recorded on the device only; all three opt-in per deck.
 var (
-	CardKinds  = []string{"vocab", "sentence", "writing", "tone", "reverse", "cloze", "read", "listening", "dictation"}
-	OptInKinds = []string{"reverse", "cloze", "listening", "dictation"}
+	CardKinds  = []string{"vocab", "sentence", "writing", "tone", "reverse", "cloze", "read", "listening", "dictation", "speaking"}
+	OptInKinds = []string{"reverse", "cloze", "listening", "dictation", "speaking"}
 )
 
 // kindToken is the shape of every card kind, known or not (contract 61).

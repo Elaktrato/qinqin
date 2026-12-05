@@ -22,7 +22,8 @@ if (!existsSync(tsfsrsDir)) {
 	console.error('ts-fsrs not found: run `npm --prefix apps/web ci` first');
 	process.exit(2);
 }
-const { createEmptyCard, fsrs, Rating, default_w, forgetting_curve } = await import(pathToFileURL(join(tsfsrsDir, 'dist', 'index.mjs')).href);
+const { createEmptyCard, fsrs, Rating, default_w } = await import(pathToFileURL(join(tsfsrsDir, 'dist', 'index.mjs')).href);
+const { forgettingCurve } = await import(pathToFileURL(join(tsfsrsDir, 'dist', 'models', 'fsrs-6.mjs')).href);
 const version = JSON.parse(readFileSync(join(tsfsrsDir, 'package.json'), 'utf8')).version;
 
 const DAY = 86_400_000;
@@ -93,7 +94,7 @@ function states(events, clock) {
 }
 function retrievability(s, now, clock) {
 	const elapsed = Math.max(0, clock.v(now) - s.fed) / DAY;
-	return forgetting_curve([...default_w], elapsed, s.card.stability);
+	return forgettingCurve([...default_w], elapsed, s.card.stability);
 }
 function view(s, now, clock) {
 	return {

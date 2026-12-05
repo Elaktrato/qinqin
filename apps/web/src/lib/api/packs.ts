@@ -1,7 +1,8 @@
+import type { Reauth } from '#lib/admin/reauth.ts';
 import { ApiError, api } from './client';
 import { uploadWithProgress, type UploadProgress } from './upload';
 
-import type { Check } from '$lib/theme/contrast';
+import type { Check } from '#lib/theme/contrast.ts';
 
 export type PackType =
 	| 'dictionary'
@@ -17,7 +18,8 @@ export type PackType =
 	| 'theme'
 	| 'images'
 	| 'course'
-	| 'origins';
+	| 'origins'
+	| 'pitch';
 
 /** One theme of a staged theme pack with its measured contrast (docs/contracts/themes/README.md, Contrast). */
 export interface StagedTheme {
@@ -155,8 +157,9 @@ export async function discardStaged(token: string): Promise<void> {
 	await api(`/api/admin/packs/staged/${encodeURIComponent(token)}`, { method: 'DELETE' });
 }
 
-export async function uninstallPack(type: PackType, packId: string): Promise<void> {
-	await api(`/api/admin/packs/${encodeURIComponent(type)}/${encodeURIComponent(packId)}`, { method: 'DELETE' });
+/** uninstallPack removes an installed pack; the administrator re-authenticates (#367, admin-reauth.json). */
+export async function uninstallPack(type: PackType, packId: string, reauth: Reauth): Promise<void> {
+	await api(`/api/admin/packs/${encodeURIComponent(type)}/${encodeURIComponent(packId)}`, { method: 'DELETE', body: { ...reauth } });
 }
 
 /** listSentencePacks queries the public GET /api/sentence-packs for the Sources page. */

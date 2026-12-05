@@ -5,11 +5,11 @@
 	// reader can report one (#329). Shown only when the session may share texts (#319 shareTexts).
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { errorText } from '$lib/api/apiErrors';
-	import { loadSharedBooks, openSharedBook, removeGroupBook, type ListedBook } from '$lib/api/libraryShare';
-	import { t } from '$lib/i18n';
-	import ReportDialog from '$lib/safety/ReportDialog.svelte';
-	import { Button } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { loadSharedBooks, openSharedBook, removeGroupBook, type ListedBook } from '#lib/api/libraryShare.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import ReportDialog from '#lib/safety/ReportDialog.svelte';
+	import { Button, SectionHeading } from '#lib/ui/index.ts';
 	import { bookHref } from './route';
 
 	let { workspaceId, language }: { workspaceId: number; language: string } = $props();
@@ -66,8 +66,7 @@
 </script>
 
 <section class="shared" aria-labelledby="shared-heading">
-	<h2 id="shared-heading">{t('reader.shared.heading')}</h2>
-	<p class="hint">{t('reader.shared.intro')}</p>
+	<SectionHeading id="shared-heading" text={t('reader.shared.heading')} />
 	<p class="status" role="status">{status}</p>
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	{#if loaded}
@@ -110,10 +109,6 @@
 {/if}
 
 <style>
-	.shared {
-		margin-top: var(--space-6);
-	}
-
 	ul {
 		list-style: none;
 		padding: 0;

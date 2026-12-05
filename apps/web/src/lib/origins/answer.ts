@@ -2,7 +2,7 @@
 // with its components' entries and its source, and the view the origin section draws from it. The decode is
 // lenient: unknown keys are ignored, and anything malformed is no origin (the page then shows nothing).
 
-import type { MessageKey } from '$lib/i18n';
+import type { MessageKey } from '#lib/i18n/index.ts';
 import { decodeOrigin, originPageUrl, type CharacterOrigin, type OriginKind, type OriginRole } from './origin';
 
 export interface OriginSource {

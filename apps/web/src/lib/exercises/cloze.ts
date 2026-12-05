@@ -3,7 +3,7 @@
 // Offsets are code points (as /api/segment returns them), never UTF-16.
 // Rule and fixture: docs/contracts/cards/.
 
-import type { ReviewGrade } from '$lib/studycore/types';
+import type { ReviewGrade } from '#lib/studycore/types.ts';
 import { shuffleTokens, type SaladTier } from './wordSalad';
 
 /** A half-open range of code points. */

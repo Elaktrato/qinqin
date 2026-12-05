@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../../docs/contracts/shared-decks/merge.json';
 import { FLAG_TAG, SHARED_DECK_PREFIX, planSharedMerge, planSharedImport, sharedLinkOf } from './sharedImport';
-import type { StudyCard } from '$lib/studycore/types';
+import type { StudyCard } from '#lib/studycore/types.ts';
 
 describe('shared-decks/merge', () => {
 	it('names the deck prefix and the flag tag of the contract', () => {

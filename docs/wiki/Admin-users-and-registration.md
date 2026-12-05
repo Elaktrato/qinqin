@@ -145,13 +145,19 @@ Accounts that are not used for a long time can be warned by email, then disabled
 - A disabled account cannot sign in: re-enable it under Users, which starts its count again.
 - The policy runs every hour. Every step is in the audit log ("System sent a warning about the unused account", and so on); the email address and the dates are not.
 
-## Users (Admin → Users)
+## Accounts (Server admin → Accounts)
 
-- **Create user**: username, an optional email, a temporary password (**Generate** makes one) and the **Administrator** box. The new user must choose their own password at the first sign-in; their session can do nothing else until then. Ticking Administrator asks for your own password as well.
+Settings → **Server admin** opens the admin home: the server's totals (people, active this week, storage, open
+reports; never a name) and every admin section as an icon grid in three groups, People, Server and Content (#367).
+**Log** in its head opens the activity log. **Accounts** lists everyone with a search, the filters All, Admins,
+Disabled and No two-step, and **Select** for the bulk actions; **New** makes an account; each row opens the
+account's page with every action below. Destructive actions open a confirm sheet at the bottom of the screen.
+
+- **New account**: user name, an optional email, a temporary password (**New** makes one), the role (Member or Server admin) and the groups to add them to. The new user must choose their own password at the first sign-in; their session can do nothing else until then. Creating a server admin asks you to confirm it's you.
 - **Reset link**: shown once, valid 24 hours by default (1 to 168), usable once, one live link per user. Using it sets the password, signs the person out of every device and signs them in on that one. **Revoke reset link** cancels a pending one. Pending links also die with every containment action: a password change, a forced change, disabling, signing out everywhere, `qinqin recover`, using a link.
 - **Require password change**, **Disable** / **Enable**, **Make admin** / **Remove admin**, **Sign out everywhere** (ends the user's sessions and revokes their [access tokens](API-Access-tokens)). Disabling deletes the account's sessions; enabling never brings them back. Forcing a password change signs the user out everywhere.
 - **Reset two-step sign-in**: for someone who lost their authenticator and recovery codes. The action appears only for another user who has a second step (an authenticator app or emailed codes); your own are in Settings → Account. The dialog says what happens: their authenticator app and all its recovery codes are removed, emailed codes are turned off, they are signed out on every device, their personal access tokens are revoked and pending reset links stop working. They then sign in with the password alone, or set up a second step again if the server requires one. Make sure the request really comes from them.
-- **Remove profile picture**: for a user who has one (the list shows each picture beside the name). It asks you to confirm (no password needed) and is recorded in the audit log ("removed the profile picture"); the user can upload a new one.
+- **Remove profile picture**: for a user who has one (the list shows each picture beside the name). It asks you to confirm it's you and is recorded in the audit log ("removed the profile picture"); the user can upload a new one.
 - **Delete**: a preview lists what goes (below).
 - **The last active administrator** cannot be demoted, disabled or deleted ("The last administrator cannot be removed"); the server enforces this even when two administrators act at the same moment.
 
@@ -165,11 +171,12 @@ The same list applies when an administrator deletes someone and when people dele
 
 ### Re-authentication
 
-These actions ask for **your own password again** plus your second step: with an authenticator app a current code from it or an unused recovery code, with a passkey as your second step an unused recovery code. Or press **Confirm with a passkey instead** and use your passkey alone:
+These actions ask for **your own password again** plus your second step: with an authenticator app a current code from it or an unused recovery code, with a passkey as your second step an unused recovery code. Or press **Confirm with a passkey instead** and use your passkey alone, or **Confirm with** your linked sign-in account (a fresh sign-in there, plus your code unless that provider is trusted for two-step sign-in; #367). Every one of them opens the same confirm sheet, which says that the action is noted in the activity log; the linked-account way is not offered while the form holds a secret you typed (a client secret, a mail password, a backup passphrase) or a dry run:
 
 - making someone an administrator (also by creating them as one);
-- removing admin from, or disabling, another administrator;
-- setting or removing anyone's email address in Admin → Users (your own too);
+- removing admin from another administrator;
+- disabling any account, requiring a new password (it signs them out), signing an account out everywhere, removing a profile picture, taking someone out of a group (#367: every action that locks someone out, signs them out or removes their data);
+- setting or removing anyone's email address in Server admin → Accounts (your own too);
 - deleting another user;
 - issuing a reset link;
 - resetting someone's two-step sign-in;
@@ -177,13 +184,14 @@ These actions ask for **your own password again** plus your second step: with an
 - a Security change that lowers a protection (turning required two-step sign-in off, allowing sign-in by emailed code, opening registration, lowering the email policy) or signs everyone else out;
 - a server backup;
 - making someone a group admin, allowing a group's invite links to create accounts, deleting a group;
-- the bulk actions, saving the inactive account policy switched on, the off-site backup settings and key, applying an update, adding, changing or removing a sign-in provider.
+- the bulk actions, saving the inactive account policy switched on, the off-site backup settings and key, applying an update, adding, changing or removing a sign-in provider;
+- uninstalling a pack, a dictionary, a level scheme or a sentence pack, removing a study language, pruning the safety copies, removing orphaned files, clearing a person's AI voice clips, taking a shared deck down, disabling an account from a report, and removing a shared AI endpoint (#367, contract 149). Hiding reported content, warning and dismissing stay one tap: a hide is undone by Unhide.
 
 An administrator whose only second step is an emailed code gives the password alone, so give administrators an authenticator app. Wrong codes here have their own budget (10 per 15 minutes, 30 a day) and do not lock you out of signing in. The exact rules are in `docs/contracts/auth/README.md` ("Administration") and `admin-reauth.json`.
 
-## Audit log (Admin → Security, Recent activity)
+## Activity log (Server admin → Log)
 
-Lists who did what, newest first (**Load older** pages back), never a password, token or address. An hourly janitor drops rows older than 180 days.
+Lists who did what, newest first and by day, under the filters All, Admin actions, Sign-ins and Reports (**Show older entries** pages back), never a password, token, address or IP. Nobody can edit or delete an entry; an hourly janitor drops rows older than 180 days.
 
 ## Locked out as administrator
 
@@ -197,9 +205,9 @@ Run `qinqin recover` in the container ([Backup, recovery and the command line](A
 
 Safety for the social features (#329). Everything starts private; these are the tools against abuse.
 
-- **Blocking**: anyone can block a person they can see (a group admin of their group; a group admin the group's members; an administrator anyone). A block works both ways and is silent: neither reaches the other (friend requests, comments, shares as those features arrive) or sees what the other shares. Each person manages their list in Settings → Privacy → Blocked people. Blocks are not in the audit log.
+- **Blocking**: anyone can block a person they can see (a group admin of their group; a group admin the group's members; an administrator anyone). A block works both ways and is silent: neither reaches the other (friend requests, comments, shares as those features arrive) or sees what the other shares. Each person manages their list in Settings → Account → Privacy and blocked people. Blocks are not in the audit log.
 - **Reporting**: Report next to a person (and later on shared content) opens a dialog with a reason (spam, harassment, hate, sexual content, violence, self-harm, personal information, impersonation, something else) and an optional note. The dialog says who reads it; the reported person is never told who reported. The app always says "sent", whether or not the report was kept (a report about someone the reporter cannot see is dropped), so a report never confirms that an account exists. 20 reports per person per day.
-- **Admin → Reports**: every report, open or closed, with who reported. **Dismiss**, **Hide** (content only: hidden from everyone but its owner, kept for review), **Show again**, **Warn** (the person sees the reason and your optional message once as a banner, from "the server's administrators") and **Disable account** (as Admin → Users → Disable: signed out everywhere; never an administrator).
+- **Admin → Reports**: every report, open or closed, with who reported. **Dismiss**, **Hide** (content only: hidden from everyone but its owner, kept for review), **Show again**, **Warn** (the person sees the reason and your optional message once as a banner, from "the server's administrators") and **Disable account** (as Server admin → Accounts → Disable: signed out everywhere; never an administrator).
 - **Group admins** see the reports filed in their group on the group's page, without who reported, and never a report about themselves (that one only reaches you). They can dismiss, hide, show again and warn; disabling accounts is yours. **Show again** lifts only their group's own hide: content you hid (or another group's admins hid, for example a book shared with several groups) stays hidden until you show it again, which lifts every hide.
 - **Audit log**: `report_created` (the reporter, the report's id) and `report_action` (who, about whom, what), never a note or a message.
 - **Delete rules**: a deleted account's blocks (either side) and warnings go; reports about it go; reports it made stay without the reporter. A deleted group leaves its reports with you. The server backup holds all of it; a personal backup lists the person's blocks and warnings for information only.

@@ -1,5 +1,5 @@
-// The component gallery (#98): every base component renders, with a name
-// for everything interactive. With QINQIN_UI_GALLERY=<dir> the rendered
+// The component gallery (#98; the v0.11.0 library, #355): every exported library component renders, with a name
+// for everything interactive and for every image (marks, rings, bars). With QINQIN_UI_GALLERY=<dir> the rendered
 // gallery is written to <dir>/gallery.html — self-contained (app.css, the
 // components' CSS, the interface font inlined, three themes' tokens) — for
 // the Playwright screenshots of the plan's Task A14. Nothing here ships.
@@ -7,8 +7,8 @@ import { render, within, type ByRoleMatcher } from '@testing-library/svelte';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { cssVariables, derive } from '$lib/theme/derive';
-import type { Theme } from '$lib/theme/types';
+import { cssVariables, derive } from '#lib/theme/derive.ts';
+import type { Theme } from '#lib/theme/types.ts';
 import Gallery from './testing/Gallery.svelte';
 
 const web = join(__dirname, '..', '..', '..');
@@ -24,7 +24,10 @@ function builtinTheme(pack: string, id: string): Theme {
 	return themes.find((th: Theme) => th.id === id);
 }
 
+// qinqin Day and Night first (the v0.11.0 library, #355, shows every part in both), then three others.
 const THEMES: [string, string][] = [
+	['qinqin', 'qinqin-day'],
+	['qinqin', 'qinqin-night'],
 	['catppuccin', 'catppuccin-latte'],
 	['catppuccin', 'catppuccin-mocha'],
 	['gruvbox', 'gruvbox']
@@ -47,7 +50,28 @@ describe('component gallery', () => {
 	it('gives every interactive element an accessible name', () => {
 		const { container } = render(Gallery);
 		const view = within(container);
-		const roles: ByRoleMatcher[] = ['button', 'link', 'textbox', 'searchbox', 'tab', 'tablist', 'tabpanel', 'menu', 'menuitem', 'menuitemradio', 'dialog'];
+		const roles: ByRoleMatcher[] = [
+			'button',
+			'link',
+			'textbox',
+			'searchbox',
+			'tab',
+			'tablist',
+			'tabpanel',
+			'menu',
+			'menuitem',
+			'menuitemradio',
+			'dialog',
+			'switch',
+			'radio',
+			'radiogroup',
+			'checkbox',
+			'slider',
+			'progressbar',
+			'img',
+			'log',
+			'group'
+		];
 		let total = 0;
 		for (const role of roles) {
 			const all = view.queryAllByRole(role);
@@ -55,7 +79,34 @@ describe('component gallery', () => {
 			expect(named.length, `${role}: ${all.length - named.length} without a name`).toBe(all.length);
 			total += all.length;
 		}
-		expect(total).toBeGreaterThan(30);
+		expect(total).toBeGreaterThan(100);
+	}, 20_000);
+
+	it('shows every part of design §9 that the library owns (the frame is #356)', () => {
+		const { container } = render(Gallery);
+		const shown = new Set(
+			[...container.querySelectorAll('[data-gallery]')].flatMap((el) => el.getAttribute('data-gallery')!.split(' '))
+		);
+		const parts = ['SectionHeading', 'Row', 'SwitchRow', 'RadioList', 'CheckGrid', 'InlineChoice', 'Stepper', 'SliderRow', 'Tabs', 'Field', 'SearchField', 'Button', 'ActionPair', 'Sheet', 'ConfirmSheet', 'Tag', 'TagList', 'StageMark', 'MasteryRing', 'StageBar', 'Donut', 'GradeRow', 'Face', 'FaceStack', 'DateMark', 'IconTile', 'ChatThread', 'ProgressLine', 'StateNote', 'Skeleton', 'Notice', 'UndoStrip', 'Banner', 'RippleMark', 'LotusMark', 'KoiField', 'DoneCheck', 'ServerRings', 'CourseStream', 'LoadState', 'ProgressRow', 'StarRating', 'CommentRow'];
+		expect(parts.filter((p) => !shown.has(p))).toEqual([]);
+		// The States board: every kind of state, and loading as grey lines.
+		const kinds = [...container.querySelectorAll('[data-state]')].map((el) => el.getAttribute('data-state'));
+		expect(new Set(kinds)).toEqual(new Set(['empty', 'error', 'off', 'no-workspace', 'not-found']));
+		expect(container.querySelector('.skeleton[role="status"]')).not.toBeNull();
+	});
+
+	it('shows LoadState in every state (#403)', () => {
+		const { container } = render(Gallery);
+		const section = container.querySelector('[data-gallery="LoadState"]')!;
+		const kinds = [...section.querySelectorAll('[data-state]')].map((el) => el.getAttribute('data-state'));
+		expect(kinds).toEqual(['empty', 'error', 'off', 'no-workspace', 'not-found']);
+		expect(section.querySelector('.skeleton[role="status"]')).not.toBeNull();
+		expect(section.textContent).toContain('学习 · 故乡 · 你好');
+		expect(section.textContent).toContain('Could not refresh. Showing what was loaded last.');
+	});
+
+	it('paints qinqin Day and Night first (the two themes of the screenshots)', () => {
+		expect(THEMES.slice(0, 2).map(([, id]) => id)).toEqual(['qinqin-day', 'qinqin-night']);
 	});
 
 	it.runIf(!!process.env.QINQIN_UI_GALLERY)('writes gallery.html for the screenshots', () => {

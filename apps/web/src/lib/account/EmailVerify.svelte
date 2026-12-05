@@ -1,11 +1,12 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { onDestroy, onMount } from 'svelte';
-	import { apiErrorBody } from '$lib/api/client';
-	import { resendEmailCode, verifyEmailCode } from '$lib/api/mfa';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { Button } from '$lib/ui';
+	import { apiErrorBody } from '#lib/api/client.ts';
+	import { resendEmailCode, verifyEmailCode } from '#lib/api/mfa.ts';
+	import type { EmailChange } from '#lib/api/account.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { Button } from '#lib/ui/index.ts';
 	import { codeFailure, otpAttrs, otpComplete, resendText, reconcileOtp } from './otpInput';
 
 	// Confirms a self-entered address with the six-digit code the server mailed
@@ -20,7 +21,8 @@
 	}: {
 		address: string;
 		resendAfter?: number;
-		onverified: () => void;
+		/** The verify answer; `emailChange` is the pending change of a confirmed address after this code (#378). */
+		onverified: (result?: { emailChange?: EmailChange | null }) => void;
 		verify?: (code: string) => Promise<unknown>;
 		resend?: () => Promise<{ resendAfter?: number }>;
 		submitLabel?: string;
@@ -55,8 +57,8 @@
 		busy = true;
 		error = '';
 		try {
-			await verify(code);
-			onverified();
+			const res = await verify(code);
+			onverified((res ?? undefined) as { emailChange?: EmailChange | null } | undefined);
 		} catch (err) {
 			error = codeFailure(apiErrorBody(err), t('account.verify.checkFailed')).text;
 		} finally {

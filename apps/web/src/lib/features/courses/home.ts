@@ -1,7 +1,7 @@
 // Home's "Continue course" widget (#225, docs/contracts/courses/home.json): what the workspace's course shows on Home
 // — where the learner is, the next lesson one tap away, and how far along the course is. Pure.
 
-import { NEXT_TEST, type CourseState, type DeriveCourse } from '$lib/studycore/courseProgress';
+import { NEXT_TEST, type CourseState, type DeriveCourse } from '#lib/studycore/courseProgress.ts';
 import { courseHref } from './route';
 
 /** What the widget reads of a filled course (`Course` of lib/api/courses.ts has it all). */

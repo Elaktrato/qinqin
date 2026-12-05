@@ -38,7 +38,7 @@ Each finding is **ok**, a **warning** or a **problem**, with one line and its fi
   and builds every stale package again.
 - **Rebuild the search index**: indexes the learners' texts again.
 
-Each repair is logged and shows in the audit log (Settings → Admin → Security). Folders of deleted accounts are removed
+Each repair is logged and shows in the audit log (Settings → Server admin → Log). Folders of deleted accounts are removed
 only with the explicit `qinqin doctor --remove-orphans` (the server also removes them at every start).
 
 ## Notes

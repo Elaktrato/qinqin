@@ -183,6 +183,49 @@ type Account struct {
 	// people). Absent when empty and in older archives.
 	Blocks   []BlockedPerson  `json:"blocks,omitempty"`
 	Warnings []AccountWarning `json:"warnings,omitempty"`
+	// Profile (#364) is what the person wrote on their profile and who sees
+	// each part; Notifications (#365) their inbox, the other person by user
+	// name. Both for information only: a restore never reads them (what
+	// others see changes only by the person's own hand; another server's
+	// people are not this one's). Absent when there is none and in older
+	// archives.
+	Profile       *AccountProfile       `json:"profile,omitempty"`
+	Notifications []AccountNotification `json:"notifications,omitempty"`
+}
+
+// AccountProfile is account.json's profile: the fields and the audience
+// table (docs/contracts/profiles/).
+type AccountProfile struct {
+	Name      string         `json:"name"`
+	About     string         `json:"about"`
+	Tint      *int           `json:"tint"`
+	Languages []string       `json:"languages"`
+	Privacy   ProfilePrivacy `json:"privacy"`
+}
+
+// ProfilePrivacy is the audience of each part (me | friends | groups |
+// everyone) and the friend-requests-from-group-members switch.
+type ProfilePrivacy struct {
+	About         string `json:"about"`
+	Streak        string `json:"streak"`
+	Goal          string `json:"goal"`
+	Week          string `json:"week"`
+	Course        string `json:"course"`
+	Shared        string `json:"shared,omitempty"` // #364 part 2; absent in older archives
+	GroupRequests bool   `json:"groupRequests"`
+}
+
+// AccountNotification is one inbox item (docs/contracts/notifications/):
+// never an id of this server; the other person by user name (null: none).
+type AccountNotification struct {
+	Kind    string  `json:"kind"`
+	At      string  `json:"at"`
+	Read    bool    `json:"read"`
+	Actor   *string `json:"actor"`
+	Subject string  `json:"subject"`
+	Detail  string  `json:"detail"`
+	Phase   string  `json:"phase"`
+	Count   int     `json:"count"`
 }
 
 // BlockedPerson is one line of account.json's blocks.

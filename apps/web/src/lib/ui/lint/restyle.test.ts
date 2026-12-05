@@ -4,13 +4,14 @@ import { stalePending, restyleFindings } from './restyle';
 const css = (body: string): string => `<style>${body}</style>`;
 
 describe('restyle rules (#106)', () => {
-	it('weight flags 650, 700, bold and bolder, not 600 or a token', () => {
-		expect(restyleFindings(css('.a{font-weight:650}'), 'svelte').map((f) => f.rule)).toEqual(['weight']);
-		expect(restyleFindings(css('.a{font-weight:700}'), 'svelte')).toHaveLength(1);
-		expect(restyleFindings(css('.a{font-weight:bold}'), 'svelte')).toHaveLength(1);
+	it('weight flags type above 800 and bolder, not 700, 800, bold or a token (v0.11.0, design §5)', () => {
+		expect(restyleFindings(css('.a{font-weight:900}'), 'svelte').map((f) => f.rule)).toEqual(['weight']);
+		expect(restyleFindings(css('.a{font-weight:850}'), 'svelte')).toHaveLength(1);
 		expect(restyleFindings(css('.a{font-weight:bolder}'), 'svelte')).toHaveLength(1);
-		expect(restyleFindings(css('.a{font-weight:600}'), 'svelte')).toEqual([]);
-		expect(restyleFindings(css('.a{font-weight:var(--weight-strong)}'), 'svelte')).toEqual([]);
+		expect(restyleFindings(css('.a{font-weight:800}'), 'svelte')).toEqual([]);
+		expect(restyleFindings(css('.a{font-weight:700}'), 'svelte')).toEqual([]);
+		expect(restyleFindings(css('.a{font-weight:bold}'), 'svelte')).toEqual([]);
+		expect(restyleFindings(css('.a{font-weight:var(--weight-heavy)}'), 'svelte')).toEqual([]);
 	});
 
 	it('caps flags uppercase, capitalize and small-caps', () => {
@@ -25,6 +26,13 @@ describe('restyle rules (#106)', () => {
 		expect(restyleFindings(css('.a:focus-visible{border:2px solid currentColor}'), 'svelte')).toEqual([]);
 		expect(restyleFindings(css('.a[aria-current="page"]{border:2px solid currentColor}'), 'svelte')).toEqual([]);
 		expect(restyleFindings(css('.a{border-bottom:1px solid var(--hair)}'), 'svelte')).toEqual([]);
+	});
+
+	it('border allows the outline token and checked or pressed states (v0.11.0, design §5)', () => {
+		expect(restyleFindings(css('.a{border:var(--outline-width) solid var(--line)}'), 'svelte')).toEqual([]);
+		expect(restyleFindings(css(".a[aria-checked='true']{border-bottom:2.5px solid var(--accent)}"), 'svelte')).toEqual([]);
+		expect(restyleFindings(css(".a[aria-pressed='true']{border:2px solid var(--accent)}"), 'svelte')).toEqual([]);
+		expect(restyleFindings(css('.a{border:1.5px solid var(--line)}'), 'svelte')).toHaveLength(1);
 	});
 
 	it('border exempts the semantic 3px inline-start bar and forced-colour state borders', () => {

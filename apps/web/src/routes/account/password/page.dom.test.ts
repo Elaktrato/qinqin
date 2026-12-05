@@ -3,14 +3,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { goto } = vi.hoisted(() => ({ goto: vi.fn(() => Promise.resolve()) }));
 vi.mock('$app/navigation', () => ({ goto }));
-vi.mock('$lib/api/client', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/client')>()),
+vi.mock('#lib/api/client.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/client.ts')>()),
 	api: vi.fn(async () => ({}))
 }));
 
-import { api } from '$lib/api/client';
-import { testContext, type TestContext } from '$lib/testing/context';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { api } from '#lib/api/client.ts';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import Page from './+page.svelte';
 
 let ctx: TestContext;
@@ -45,6 +45,18 @@ describe('the forced password change in the lighter look (#106)', () => {
 				body: { newPassword: 'Brand-new-password1', signOutOthers: true, currentPassword: 'old-password-1' }
 			})
 		);
-		expect(goto).toHaveBeenCalledWith('/', { replaceState: true });
+		expect(goto).toHaveBeenCalledWith('/', { replace: true });
+	});
+});
+
+describe('the ForcedPassword board (#368)', () => {
+	it('logo head, the rules under the new password, and "Sign out instead" signs out', async () => {
+		const logout = vi.spyOn(ctx.app.auth, 'logout').mockImplementation(() => undefined);
+		render(Page, { context: ctx.context });
+		expect(screen.getByRole('heading', { level: 1, name: 'Choose a new password' })).toBeTruthy();
+		expect(screen.getByRole('list', { name: 'Password rules' })).toBeTruthy();
+		expect(screen.getAllByRole('button', { name: 'Show password' }).length).toBeGreaterThanOrEqual(2);
+		await fireEvent.click(screen.getByRole('button', { name: 'Sign out instead' }));
+		expect(logout).toHaveBeenCalled();
 	});
 });

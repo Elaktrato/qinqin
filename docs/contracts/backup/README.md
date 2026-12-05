@@ -23,10 +23,15 @@ account.json             {username, timeZones [{zone, from, createdAt}], feature
                          (i18n/language-tags.json); ownThemes optional (#311): your themes, each in the theme file's form;
                          groups optional (#313): [{name, role member|groupAdmin, status active|pending, joinedAt|null}], for information only;
                          blocks optional (#329): [{username, blockedAt}]; warnings optional (#329): [{source server|group,
-                         group name|null, reason, message, createdAt, seenAt|null}], both for information only
+                         group name|null, reason, message, createdAt, seenAt|null}], both for information only;
+                         profile optional (#364): {name, about, tint|null, languages, privacy {about, streak, goal, week,
+                         course, shared (optional, #364 part 2): me|friends|groups|everyone, groupRequests}}; notifications optional (#365): [{kind, at,
+                         read, actor username|null, subject, detail, phase, count}], newest first; both for information
+                         only: a restore never writes them (what others see changes only by the person's own hand;
+                         the inbox names this server's people)
 account/avatar.jpg       optional (#189): the profile picture, its 256 px JPEG (manifest count `avatar`, 0 or 1)
 refs/entries.json        [{id, language, kind, extKey, written}]   entries any exported row refers to (cards, notes, edits, events)
-refs/dictionaries.json   [{id, packId}]                              dictionaries named by hiddenDictionaries
+refs/dictionaries.json   [{id, packId}]                              dictionaries named by the workspace settings (#397)
 refs/sentences.json      [{id, entryId, own, sourcePack, hanzi}]    sentences cards point at
 workspaces.json          [{id, language, name, settings, updatedAt}]
 events/NNNNNN.jsonl      {id, workspaceId, device, ts, type, payload, updatedAt}
@@ -187,7 +192,8 @@ history under `orphan:<oldId>`. `read` events: `payload.bookId` through the book
 new ULID, and every restored `review` whose `replaces` (a changed grade, `events/review-replace.json`) names such
 an id is rewritten to the new id (other members byte for byte), so the replaced review stays replaced; only the
 restoring user's rows are read or written (Go: `restore_test.go` `TestRestoreKeepsReplacementLinks`). Workspace ids inside `vacation:*` rows
-(`scope.workspaces`) and `hiddenDictionaries` (by dictionary pack id) are remapped; a vacation whose
+(`scope.workspaces`) and the workspace settings' dictionary ids (by dictionary pack id: `hiddenDictionaries`,
+`dictionaryOrder`, `lookupHiddenDictionaries` and the keys of `dictionaryNames`, #397; unknown ones dropped) are remapped; a vacation whose
 workspace list becomes empty is dropped (`"all"` stays). Workspace and book ids are always new.
 
 Personal notes (rows `note:<entryId>` whose key number equals `data.entryId`,

@@ -177,14 +177,14 @@ func TestSchemeRoutes(t *testing.T) {
 
 	// Unknown and malformed ids are 404.
 	for _, id := range []string{"999999", "NaN"} {
-		if resp := doJSON(t, http.MethodDelete, ts.URL, "/api/admin/schemes/"+id, admin, nil); resp.StatusCode != http.StatusNotFound {
+		if resp := doJSON(t, http.MethodDelete, ts.URL, "/api/admin/schemes/"+id, admin, proofOf("admin")); resp.StatusCode != http.StatusNotFound {
 			t.Errorf("DELETE scheme %s: status = %d, want %d", id, resp.StatusCode, http.StatusNotFound)
 		}
 	}
 
 	// Uninstall soft-deletes the scheme and its memberships; the
 	// entries survive without badges.
-	if resp := doJSON(t, http.MethodDelete, ts.URL, schemePath, admin, nil); resp.StatusCode != http.StatusNoContent {
+	if resp := doJSON(t, http.MethodDelete, ts.URL, schemePath, admin, proofOf("admin")); resp.StatusCode != http.StatusNoContent {
 		t.Fatalf("DELETE scheme: status = %d, want %d", resp.StatusCode, http.StatusNoContent)
 	}
 	if list := listSchemes(t, ts.URL); len(list) != 0 {
@@ -198,7 +198,7 @@ func TestSchemeRoutes(t *testing.T) {
 			resp.StatusCode, http.StatusOK)
 	}
 	// The already-uninstalled scheme is 404.
-	if resp := doJSON(t, http.MethodDelete, ts.URL, schemePath, admin, nil); resp.StatusCode != http.StatusNotFound {
+	if resp := doJSON(t, http.MethodDelete, ts.URL, schemePath, admin, proofOf("admin")); resp.StatusCode != http.StatusNotFound {
 		t.Errorf("DELETE uninstalled scheme: status = %d, want %d", resp.StatusCode, http.StatusNotFound)
 	}
 }

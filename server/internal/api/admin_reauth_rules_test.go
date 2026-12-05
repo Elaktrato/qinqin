@@ -53,6 +53,9 @@ func TestAdminReauthRulesMatchTheContract(t *testing.T) {
 			p.Disabled = new(bool)
 			json.Unmarshal(v, p.Disabled)
 		}
+		if v, ok := c.Patch["mustChangePassword"]; ok {
+			json.Unmarshal(v, &p.ForceReset)
+		}
 		_, p.SetEmail = c.Patch["email"]
 		if got := userPatchNeedsReauth(c.Target.Admin, c.Self, p); got != c.Reauth {
 			t.Errorf("userPatch %q: reauth %v, fixture says %v", c.Name, got, c.Reauth)

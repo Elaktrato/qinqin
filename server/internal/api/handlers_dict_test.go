@@ -249,7 +249,7 @@ func TestDictionaryRoutes(t *testing.T) {
 	// Uninstall: the dictionary and its senses are soft-deleted; the
 	// entries survive.
 	if resp := doJSON(t, http.MethodDelete, ts.URL,
-		"/api/admin/dictionaries/"+strconv.FormatInt(installed.ID, 10), admin, nil); resp.StatusCode != http.StatusNoContent {
+		"/api/admin/dictionaries/"+strconv.FormatInt(installed.ID, 10), admin, proofOf("admin")); resp.StatusCode != http.StatusNoContent {
 		t.Fatalf("DELETE dictionary: status = %d, want %d", resp.StatusCode, http.StatusNoContent)
 	}
 	if list := listDictionaries(t, ts.URL); len(list) != 0 {
@@ -269,7 +269,7 @@ func TestDictionaryRoutes(t *testing.T) {
 
 	// Unknown, malformed, and already-uninstalled ids are 404.
 	for _, id := range []string{"999999", "NaN", strconv.FormatInt(installed.ID, 10)} {
-		if resp := doJSON(t, http.MethodDelete, ts.URL, "/api/admin/dictionaries/"+id, admin, nil); resp.StatusCode != http.StatusNotFound {
+		if resp := doJSON(t, http.MethodDelete, ts.URL, "/api/admin/dictionaries/"+id, admin, proofOf("admin")); resp.StatusCode != http.StatusNotFound {
 			t.Errorf("DELETE %s: status = %d, want %d", id, resp.StatusCode, http.StatusNotFound)
 		}
 	}

@@ -1,12 +1,12 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Entry } from '$lib/api/types';
-import type { Homophone } from '$lib/api/homophones';
-import type { CardAudio } from '$lib/audio/cue';
+import type { Entry } from '#lib/api/types.ts';
+import type { Homophone } from '#lib/api/homophones.ts';
+import type { CardAudio } from '#lib/audio/cue.ts';
 import type { FlowItem } from '../session/cardFlow';
 import type { HintPlan } from '../face/hints';
 
-vi.mock('$lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
+vi.mock('#lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
 
 import ListeningCard from './ListeningCard.svelte';
 import CardHarness from '../face/testing/CardHarness.svelte';
@@ -97,6 +97,35 @@ describe('ListeningCard front', () => {
 	});
 });
 
+describe('ListeningCard play controls (#134, CardListening)', () => {
+	it('Slower plays the word at 0.75 and only before the answer', async () => {
+		const { onPlay } = setup();
+		await fireEvent.click(screen.getByRole('button', { name: 'Slower' }));
+		expect(onPlay).toHaveBeenCalledWith(0.75);
+		cleanup();
+		setup({ revealed: true });
+		expect(screen.queryByRole('button', { name: 'Slower' })).toBeNull();
+	});
+
+	it('the answer offers Say it, which opens the recorder without asking for the microphone', async () => {
+		setup({ revealed: true });
+		const say = screen.getByRole('button', { name: 'Say it' });
+		expect(say.getAttribute('aria-expanded')).toBe('false');
+		expect(screen.queryByRole('group', { name: 'Say it and compare' })).toBeNull();
+		await fireEvent.click(say);
+		expect(say.getAttribute('aria-expanded')).toBe('true');
+		expect(screen.getByRole('group', { name: 'Say it and compare' })).toBeTruthy();
+		expect(screen.getByRole('button', { name: 'Record' })).toBeTruthy();
+		// Shadowing keeps nothing.
+		expect(screen.getByText('Your recording stays on this device and is gone when you leave the card.')).toBeTruthy();
+	});
+
+	it('no Say it before the answer', () => {
+		setup();
+		expect(screen.queryByRole('button', { name: 'Say it' })).toBeNull();
+	});
+});
+
 describe('ListeningCard without a sound', () => {
 	it('says why, offers Skip and no play button', async () => {
 		const { onSkip } = setup({ sound: 'none', noSound: { offline: false, voiceOff: true } });
@@ -141,5 +170,20 @@ describe('ListeningCard answer', () => {
 	it('no homophone list when none are known', () => {
 		setup({ revealed: true, homophones: [] });
 		expect(screen.queryByRole('region', { name: 'Sounds the same' })).toBeNull();
+	});
+});
+
+describe('ListeningCard: hidden romanisation (#284, #359)', () => {
+	it('the answer shows no pinyin while pinyin is hidden, and shows it by default', async () => {
+		const { testContext, updateWorkspaces } = await import('#lib/testing/context.ts');
+		const ctx = testContext();
+		const ws = { id: 4, language: 'zh', name: '', settings: { romanisation: { pinyin: 'never' } }, updatedAt: 't' };
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
+		const props = { item: card, entry: entry(), revealed: true, onDone: vi.fn(), audio, sound: 'voice', onPlay: vi.fn(), onSkip: vi.fn() };
+		const hidden = render(CardHarness, { props: { card: ListeningCard, kindLabel: 'Card', cardProps: props, done: true }, context: ctx.context });
+		expect(hidden.container.textContent).not.toContain('gōng shì');
+		cleanup();
+		const shown = render(CardHarness, { card: ListeningCard, kindLabel: 'Card', cardProps: props, done: true });
+		expect(shown.container.textContent).toContain('gōng shì');
 	});
 });

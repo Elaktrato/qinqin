@@ -5,7 +5,7 @@
 // Day boundaries are the learner's day (lib/time/studyDay.ts), recomputed
 // for the whole log, so every device agrees on what "today" is.
 
-import { addDays, type StudyDay } from '$lib/time/studyDay';
+import { addDays, type StudyDay } from '#lib/time/studyDay.ts';
 import { isVacationDay, type Run } from './vacation';
 import { COURSE_STEP_XP, type CourseStep } from './courseCounting';
 import type { DrillAnswer } from './drills';
@@ -24,7 +24,8 @@ export const BASE_XP: Record<StudyCardKind, number> = {
 	// The same as vocab: a client from before #135 reads a listening review as vocab and counts the same EXP.
 	listening: 10,
 	// The same as vocab, for the same reason (#229).
-	dictation: 10
+	dictation: 10,
+	speaking: 10
 };
 
 export const GRADE_BONUS: Record<ReviewGrade, number> = { 1: 0, 2: 0, 3: 5, 4: 10 };
@@ -121,7 +122,8 @@ export function xpByKind(reviews: readonly ReviewEvent[]): Record<StudyCardKind,
 		cloze: 0,
 		read: 0,
 		listening: 0,
-		dictation: 0
+		dictation: 0,
+		speaking: 0
 	};
 	for (const review of validReviews(reviews)) {
 		out[review.mode] += BASE_XP[review.mode] + GRADE_BONUS[review.grade];

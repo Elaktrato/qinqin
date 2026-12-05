@@ -1,13 +1,10 @@
-import { testContext, type TestContext } from '$lib/testing/context';
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/frequency', () => ({ getFrequencyPacks: vi.fn(), getStarterEntries: vi.fn() }));
-vi.mock('./addDeckFromOverview', () => ({ addDeckFromOverview: vi.fn() }));
+vi.mock('#lib/api/frequency.ts', () => ({ getFrequencyPacks: vi.fn(), getStarterEntries: vi.fn() }));
 
-import { getFrequencyPacks, getStarterEntries } from '$lib/api/frequency';
-import { addDeckFromOverview } from './addDeckFromOverview';
-import { starterTarget, starterDecks } from './starterDecks';
+import { getFrequencyPacks, getStarterEntries } from '#lib/api/frequency.ts';
 import StarterDecks from './StarterDecks.svelte';
 
 let ctx: TestContext = testContext();
@@ -50,82 +47,24 @@ afterEach(() => {
 });
 
 describe('StarterDecks', () => {
-	it('without a pack for the language: the hint, no group', async () => {
+	it('without a pack for the language: the hint, no section', async () => {
 		render(StarterDecks, { props: { language: 'zh', ownedEntryIds: new Set<number>() }, context: ctx.context });
 		await screen.findByText(
 			'No frequency list is installed for Chinese. An administrator can add one in Settings, Data; see Data and licences.'
 		);
-		expect(screen.queryByRole('button', { name: /Starter decks/ })).toBeNull();
+		expect(screen.queryByRole('heading', { name: /Starter decks/ })).toBeNull();
 	});
 
-	it('a collapsed group per pack with the licence line; expanding loads one size', async () => {
+	it('a section per pack with its licence line, a row per size loaded once (#360 LevelDecks)', async () => {
 		render(StarterDecks, { props: { language: 'ja', ownedEntryIds: new Set([2]) }, context: ctx.context });
-		const toggle = await screen.findByRole('button', {
-			name: /Starter decks · Jiten frequency list/
-		});
-		expect(toggle.getAttribute('aria-expanded')).toBe('false');
-		expect(toggle.className).toContain('button');
-		expect(toggle.className).toContain('secondary');
+		expect(await screen.findByRole('heading', { level: 2, name: 'Starter decks · Jiten frequency list' })).toBeTruthy();
 		expect(screen.getByText('From Jiten frequency list · CC BY-SA 4.0')).toBeTruthy();
-		expect(getStarterEntries).not.toHaveBeenCalled();
-		await fireEvent.click(toggle);
 		const links = screen.getAllByRole('link', { name: /^Top / });
-		expect(links.map((a) => a.textContent)).toEqual(['Top 500', 'Top 1000', 'Top 2000']);
-		expect(links[0].getAttribute('href')).toBe(
-			'/flashcards/system/frequency/jiten-frequency/500'
-		);
-		await waitFor(() => expect(screen.getAllByText('1 of 5 in your decks')).toHaveLength(3));
+		expect(links.map((a) => a.querySelector('.label')?.textContent)).toEqual(['Top 500', 'Top 1000', 'Top 2000']);
+		expect(links[0].getAttribute('href')).toBe('/flashcards/system/frequency/jiten-frequency/500');
+		await waitFor(() => expect(screen.getAllByText('5 words · 1 in your decks')).toHaveLength(3));
 		expect(getStarterEntries).toHaveBeenCalledTimes(1);
 		expect(getStarterEntries).toHaveBeenCalledWith(3, 2000);
-	});
-
-	it('Add copies the deck from the overview and says what it added', async () => {
-		const onchanged = vi.fn();
-		vi.mocked(addDeckFromOverview).mockResolvedValue({
-			deck: null,
-			writes: [],
-			created: 5,
-			joined: 0,
-			skipped: 0,
-			known: 2
-		});
-		render(StarterDecks, { props: {
-			language: 'ja',
-			ownedEntryIds: new Set<number>(),
-			workspaceId: 2,
-			deckIds: new Set<string>(),
-			knownIds: new Set([2, 3]),
-			onchanged
-		}, context: ctx.context });
-		await fireEvent.click(await screen.findByRole('button', { name: /Starter decks/ }));
-		const add = (await screen.findAllByRole('button', { name: /^Add/ }))[0];
-		await fireEvent.click(add);
-		await waitFor(() => expect(addDeckFromOverview).toHaveBeenCalledOnce());
-		const deck = starterDecks([jiten], 'ja').find((d) => d.size === 500)!;
-		expect(addDeckFromOverview).toHaveBeenCalledWith(expect.anything(), 
-			expect.objectContaining({
-				workspaceId: 2,
-				exclude: new Set([2, 3]),
-				target: starterTarget(deck),
-				settings: { newOrder: { by: 'frequency' } }
-			})
-		);
-		expect(onchanged).toHaveBeenCalled();
-		expect(await screen.findByText(/Added 5 words; 2 you know were skipped/)).toBeTruthy();
-	});
-
-	it('an existing copy opens instead of offering Add', async () => {
-		const deck = starterDecks([jiten], 'ja').find((d) => d.size === 500)!;
-		render(StarterDecks, { props: {
-			language: 'ja',
-			ownedEntryIds: new Set<number>(),
-			workspaceId: 2,
-			deckIds: new Set([starterTarget(deck).id])
-		}, context: ctx.context });
-		await fireEvent.click(await screen.findByRole('button', { name: /Starter decks/ }));
-		const row = (await screen.findByRole('link', { name: 'Top 500' })).closest('li')!;
-		const open = within(row).getByRole('link', { name: /^Open my copy/ });
-		expect(open.getAttribute('href')).toContain(starterTarget(deck).id);
-		expect(within(row).queryByRole('button', { name: /^Add/ })).toBeNull();
+		expect(screen.queryByRole('button')).toBeNull();
 	});
 });

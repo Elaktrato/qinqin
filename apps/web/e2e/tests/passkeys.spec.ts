@@ -53,7 +53,7 @@ async function signOut(page: Page): Promise<void> {
 
 test('a learner adds a passkey, signs in with it, confirms with it and removes it', async ({ page, learner }) => {
 	await virtualAuthenticator(page);
-	await page.goto('/settings?tab=account');
+	await page.goto('/settings?tab=signin');
 	const section = page.getByRole('region', { name: 'Passkeys' });
 	await expect(section.getByText('You have no passkeys yet.')).toBeVisible();
 
@@ -63,14 +63,14 @@ test('a learner adds a passkey, signs in with it, confirms with it and removes i
 	await section.getByRole('button', { name: 'Create passkey' }).click();
 	// The account's first second step: recovery codes, shown once.
 	await expect(section.getByText(/first passkey turns on two-step sign-in/)).toBeVisible();
-	await section.getByLabel('I have saved these codes').check();
+	await section.getByRole('switch', { name: 'I have saved these codes' }).click();
 	await section.getByRole('button', { name: 'Continue' }).click();
 	await expect(section.getByText('Laptop')).toBeVisible();
 	await expect(section.getByText(/only at http:\/\/localhost:\d+/)).toBeVisible();
 
 	// The passkey alone signs in (the button).
 	await signOut(page);
-	await page.getByRole('button', { name: 'Sign in with a passkey' }).click();
+	await page.getByRole('button', { name: 'Use a passkey' }).click();
 	await expect(page).toHaveURL(/\/$/);
 	await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
 
@@ -88,14 +88,14 @@ test('a learner adds a passkey, signs in with it, confirms with it and removes i
 	// The password now asks for the second step, which the passkey answers.
 	await signOut(page);
 	await page.getByLabel('Username').fill(learner.username);
-	await page.getByLabel('Password').fill(learner.password);
+	await page.getByLabel('Password', { exact: true }).fill(learner.password);
 	await page.getByRole('button', { name: 'Sign in', exact: true }).click();
 	await expect(page.getByText(/Confirm with your passkey/)).toBeVisible();
 	await page.getByRole('button', { name: 'Use passkey' }).click();
 	await expect(page).toHaveURL(/\/$/);
 
 	// A passkey confirms creating an access token instead of the password.
-	await page.goto('/settings?tab=account');
+	await page.goto('/settings?tab=tokens');
 	await page.getByRole('button', { name: /new token/i }).click();
 	const dialog = page.getByRole('dialog');
 	await dialog.getByLabel('Name').fill('sync');
@@ -104,8 +104,9 @@ test('a learner adds a passkey, signs in with it, confirms with it and removes i
 	await dialog.getByRole('button', { name: 'Done' }).click();
 
 	// Removing it with a passkey confirmation; the password alone signs in again afterwards.
+	await page.goto('/settings?tab=signin');
 	await page.setViewportSize(PHONE);
-	await expectNoSidewaysScroll(page, '/settings?tab=account (passkeys)');
+	await expectNoSidewaysScroll(page, '/settings?tab=signin (passkeys)');
 	await section.getByRole('button', { name: 'Remove' }).click();
 	await section.getByRole('button', { name: 'Confirm with a passkey instead' }).click();
 	await expect(section.getByText('Passkey removed.')).toBeVisible();

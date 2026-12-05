@@ -3,8 +3,10 @@
 // test with the passphrase. The passphrase and the own password never come back in an answer.
 
 import { expect, test } from '../support/fixtures';
+import { signInPage } from '../support/api';
 import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
+import { confirmAsAdmin } from '../support/adminConfirm';
 import { msg, msgPattern } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
@@ -12,7 +14,7 @@ test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 const PASSPHRASE = 'e2e passphrase of the admin';
 
 test('an administrator backs up to the server directory and tests the restore', async ({ page, admin }) => {
-	await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
+	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	await page.goto('/settings?tab=admin&section=backup');
 	await expect(page.getByRole('heading', { name: msg('admin.offsite.title'), exact: true })).toBeVisible();
 	await expect(page.getByTestId('offsite-status')).toContainText(msg('admin.offsite.status.never'));
@@ -20,15 +22,15 @@ test('an administrator backs up to the server directory and tests the restore', 
 	// The passphrase, twice, with the own password.
 	await page.getByLabel(msg('admin.offsite.passphrase.new'), { exact: true }).fill(PASSPHRASE);
 	await page.getByLabel(msg('admin.offsite.passphrase.again'), { exact: true }).fill(PASSPHRASE);
-	await page.getByLabel(msg('admin.offsite.ownPasswordKey'), { exact: true }).fill(ADMIN.password);
 	await page.getByRole('button', { name: msg('admin.offsite.passphrase.save') }).click();
+	await confirmAsAdmin(page, msg('admin.offsite.keyTitle'), msg('admin.offsite.passphrase.save'));
 	await expect(page.getByRole('status').filter({ hasText: msg('admin.offsite.passphrase.saved') })).toBeVisible();
 
 	// The target: the directory on the server.
-	await page.getByLabel(msg('admin.offsite.target.local')).check();
+	await page.getByRole('radio', { name: msg('admin.offsite.target.local') }).click();
 	await expect(page.getByText(msg('admin.offsite.local.on'))).toBeVisible();
-	await page.getByLabel(msg('admin.offsite.ownPassword'), { exact: true }).fill(ADMIN.password);
 	await page.getByRole('button', { name: msg('admin.offsite.save'), exact: true }).click();
+	await confirmAsAdmin(page, msg('admin.offsite.saveTitle'), msg('admin.offsite.save'));
 	await expect(page.getByRole('status').filter({ hasText: msg('admin.offsite.saved') })).toBeVisible();
 
 	// Back up now: the page follows the run until it is done.

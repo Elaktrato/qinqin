@@ -3,7 +3,7 @@
 // answer reads, and a pair's accuracy. Pure, no UI; the grading itself is the tone card's (`toneVerdict`, the tone
 // contract's sandhi rules).
 
-import type { ReviewGrade } from '$lib/studycore/types';
+import type { ReviewGrade } from '#lib/studycore/types.ts';
 import { cleanReadings, parsePinyin, pinyinReadings, tonePadLabels, type Tone } from './tones';
 
 /** The 20 items in grid order (first tone 1–4, second 1–5), which is also the order new pairs are introduced. */

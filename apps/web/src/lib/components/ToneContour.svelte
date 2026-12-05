@@ -1,7 +1,7 @@
 <script lang="ts">
 	// A tone's contour (the Chao tone letters as a line; the neutral tone a dot), drawn in the current colour at the
 	// text's size. Decorative: the tone is named in text beside it. The tone card's answer and the tone-pair drill.
-	import { TONE_CONTOURS, type Tone } from '$lib/exercises/tones';
+	import { TONE_CONTOURS, type Tone } from '#lib/exercises/tones.ts';
 
 	let { tone }: { tone: Tone } = $props();
 </script>

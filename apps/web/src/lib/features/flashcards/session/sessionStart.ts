@@ -1,14 +1,14 @@
 // The words around starting a study session without a connection.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import type { StudySessionMode } from './session';
-import type { StudyCardKind } from '$lib/studycore/types';
+import type { StudyCardKind } from '#lib/studycore/types.ts';
 
 export function companionNote(): string {
 	return t('study.offline.companion');
 }
 
-export const COMPANION_KINDS: readonly StudyCardKind[] = ['sentence', 'writing', 'tone', 'reverse', 'cloze', 'listening', 'dictation'];
+export const COMPANION_KINDS: readonly StudyCardKind[] = ['sentence', 'writing', 'tone', 'reverse', 'cloze', 'listening', 'dictation', 'speaking'];
 
 /**
  * plansOffline: a session started now plans offline (real cards only, no companions): the device is offline or the

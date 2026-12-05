@@ -6,6 +6,7 @@
 // the class as a type, so a test that mocks that module still gets a session.
 
 import { PictureCache } from '../aids/pictures';
+import { PitchCache } from '../pitch/cache';
 import type { AudioResolution } from '../api/audio';
 import type { CharacterList, Pending } from '../api/characters';
 import type { Course, CourseInfo } from '../api/courses';
@@ -15,9 +16,9 @@ import type { StarterEntry } from '../api/frequency';
 import type { EntryBase } from '../api/types';
 import type { Slot } from '../audio/source';
 import type { JournalEntries } from '../features/journal/journalEntries.svelte';
-import type { SchemeLevelMembers } from '$lib/studycore/charGroups';
-import type { LanguageRanks } from '$lib/features/flashcards/session/frequencyRanks';
-import type { StrokeResult } from '$lib/writing/strokeData';
+import type { SchemeLevelMembers } from '#lib/studycore/charGroups.ts';
+import type { LanguageRanks } from '#lib/features/flashcards/session/frequencyRanks.ts';
+import type { StrokeResult } from '#lib/writing/strokeData.ts';
 import type { SeenMilestone } from '../milestones/seen';
 import type { Reached } from '../milestones/reached';
 import type { Timelines } from '../weekly/replay';
@@ -290,6 +291,8 @@ export class SessionCaches {
 	readonly strokes = new StrokeCache();
 	/** The pictures of entries for the visual aids (aids/pictures.ts). */
 	readonly pictures = new PictureCache();
+	/** The pitch accents of entries for the pitch-accent lines (pitch/cache.ts, #281). */
+	readonly pitch = new PitchCache();
 	/** Home's layout and widget options (widgets/homeData.ts). */
 	readonly home = new HomeCache();
 	/** The widgets' last values (widgets/widgetLoad.svelte.ts). */
@@ -323,6 +326,7 @@ export class SessionCaches {
 			this.ranks,
 			this.strokes,
 			this.pictures,
+			this.pitch,
 			this.home,
 			this.held,
 			this.courses

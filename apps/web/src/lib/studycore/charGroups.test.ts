@@ -1,8 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { CharRow, Scheme } from '$lib/api/types';
+import type { CharRow, Scheme } from '#lib/api/types.ts';
 import type { CharMastery } from './mastery';
 import charMasteryFixture from '../../../../../docs/contracts/decks/char-mastery.json';
-import { MASTERY_THRESHOLD as MASTERY_SOURCE, stageOf } from './mastery';
+import { MASTERY_THRESHOLD as MASTERY_SOURCE } from './mastery';
+import { charStage as stageOf } from '#lib/stages/stages.ts';
 import {
 	MASTERY_THRESHOLD,
 	buildSections,
@@ -10,7 +11,6 @@ import {
 	dataGap,
 	filterCells,
 	groupOptions,
-	variantFormCount,
 	HIDDEN_GROUPING_PACK_IDS,
 	masteryGlyphs,
 	sectionStats,
@@ -411,7 +411,7 @@ describe('cellStates and masteryGlyphs', () => {
 		]);
 		const [cell] = cellStates(chars, map);
 		expect(cell.score).toBe(85);
-		expect(cell.stage).toBe('learned');
+		expect(cell.stage).toBe('mastered');
 		expect(cell.reviewedCards).toBe(2);
 		expect(cell.char).toBe(chars[0]);
 	});
@@ -431,7 +431,7 @@ describe('cellStates and masteryGlyphs', () => {
 
 	it('treats a glyph missing from the mastery map as unknown', () => {
 		const [cell] = cellStates([row(1, '龘')], new Map());
-		expect(cell).toMatchObject({ score: 0, stage: 'unknown', reviewedCards: 0 });
+		expect(cell).toMatchObject({ score: 0, stage: 'none', reviewedCards: 0 });
 	});
 
 	it('property: score is the max of the per-glyph scores', () => {
@@ -458,15 +458,15 @@ function cell(c: string, score: number, extra: Partial<CharRow> = {}): CellState
 
 describe('sectionStats', () => {
 	it('counts learned at the threshold and every stage', () => {
-		const cells = [cell('a', 0), cell('b', 10), cell('c', 30), cell('d', 79), cell('e', 80), cell('f', 100)];
+		const cells = [cell('a', 0), cell('b', 10), cell('c', 30), cell('g', 64), cell('d', 79), cell('e', 80), cell('f', 100)];
 		expect(MASTERY_THRESHOLD).toBe(80);
 		expect(MASTERY_THRESHOLD).toBe(MASTERY_SOURCE);
-		expect(stageOf(MASTERY_SOURCE)).toBe('learned');
+		expect(stageOf(MASTERY_SOURCE)).toBe('mastered');
 		expect(stageOf(MASTERY_SOURCE - 1)).toBe('mature');
 		expect(sectionStats(cells)).toEqual({
-			total: 6,
+			total: 7,
 			learned: 2,
-			byStage: { unknown: 1, fresh: 1, learning: 1, mature: 1, learned: 2 }
+			byStage: { none: 1, new: 1, learning: 1, young: 1, mature: 1, mastered: 2 }
 		});
 	});
 
@@ -474,7 +474,7 @@ describe('sectionStats', () => {
 		expect(sectionStats([])).toEqual({
 			total: 0,
 			learned: 0,
-			byStage: { unknown: 0, fresh: 0, learning: 0, mature: 0, learned: 0 }
+			byStage: { none: 0, new: 0, learning: 0, young: 0, mature: 0, mastered: 0 }
 		});
 	});
 
@@ -492,7 +492,7 @@ describe('sectionStats', () => {
 				expect(stats.total).toBe(section.chars.length);
 				const stageSum = Object.values(stats.byStage).reduce((a, b) => a + b, 0);
 				expect(stageSum).toBe(stats.total);
-				expect(stats.learned).toBe(stats.byStage.learned);
+				expect(stats.learned).toBe(stats.byStage.mastered);
 				overall += stats.total;
 			}
 			expect(overall).toBe(chars.length);
@@ -615,15 +615,6 @@ describe('dataGap', () => {
 	it('is false for an empty list and for scheme groupings', () => {
 		expect(dataGap([], 'grade')).toBe(false);
 		expect(dataGap(fill(100, 0, {}), 'scheme:2')).toBe(false);
-	});
-});
-
-describe('variantFormCount', () => {
-	it('counts rows whose own glyph is not in the level', () => {
-		const rows = [row(1, '爱'), row(2, '愛', { v: ['爱'] }), row(3, '汉')];
-		expect(variantFormCount(rows, new Set(['爱', '汉']))).toBe(1);
-		expect(variantFormCount(rows, new Set(['爱', '汉', '愛']))).toBe(0);
-		expect(variantFormCount(rows, undefined)).toBe(0);
 	});
 });
 

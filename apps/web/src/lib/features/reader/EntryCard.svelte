@@ -1,19 +1,25 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { tick } from 'svelte';
-	import type { LookupResult } from '$lib/api/types';
-	import { partitionSenses } from '$lib/workspace/dictionaryVisibility';
+	import type { LookupResult } from '#lib/api/types.ts';
+	import { partitionSenses } from '#lib/workspace/dictionaryVisibility.ts';
+	import { dictionaryPrefs, lookupSenses } from '#lib/workspace/dictionaryPrefs.ts';
 	import AddToStudyButtons from './AddToStudyButtons.svelte';
 	import type { BookPlace } from './useLookup.svelte';
-	import { Chip } from '$lib/ui';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { MasteryRing, TagList } from '#lib/ui/index.ts';
+	import { existingApp } from '#lib/context/context.ts';
+	import { loadStudyHistory, onStudyChange } from '#lib/studycore/data.ts';
+	import { activeWeights } from '#lib/studycore/readModel.ts';
+	import { contextForData } from '#lib/studycore/currentContext.ts';
+	import { scheduleFor } from '#lib/studycore/scheduler.ts';
+	import { stageLabel } from '#lib/stages/stages.ts';
+	import { popupStudy, popupTags, reviewsOfCards, type PopupStudy } from './popupStudy';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import {
 		dictionaryNames,
 		firstVisible,
-		frequencyLabel,
 		hasCjk,
 		joinForms,
-		levelChips,
 		moreLabel,
 		otherForms,
 		parseXref,
@@ -23,9 +29,10 @@
 		shownSenses
 	} from './entryDisplay';
 	import { SENSES_VISIBLE, visibleCount } from './showMore';
-	import { markLabel } from '$lib/entry/entrySenses';
-	import RichGloss from '$lib/entry/RichGloss.svelte';
-	import RichInfo from '$lib/entry/RichInfo.svelte';
+	import { markLabel } from '#lib/entry/entrySenses.ts';
+	import RichGloss from '#lib/entry/RichGloss.svelte';
+	import RichInfo from '#lib/entry/RichInfo.svelte';
+	import EntryPitch from '#lib/aids/EntryPitch.svelte';
 
 	// One dictionary entry of a lookup popup. Text that Shift+hover can look
 	// up (cross-reference headwords, glosses with Han or kana, rich ones of a
@@ -67,9 +74,57 @@
 	const roman = useRomanisation();
 	const reading = $derived(readingLine(result, lang, roman.shows));
 	const forms = $derived(otherForms(result));
-	const sources = $derived(dictionaryNames(result));
-	const levels = $derived(levelChips(result));
-	const allSenses = $derived(shownSenses(result, hidden));
+	// The ring and the deck count (#362, design §12): from the book's workspace study history, refreshed when it
+	// changes (the Deck action adds the card). Nothing without a workspace to study in.
+	// Optional: an entry shown without a session (a test, a static page) has no ring.
+	const session = existingApp()?.session ?? null;
+	// The person's names and order of the dictionaries in the book's workspace (#397): the first meaning comes from
+	// their first dictionary; a dictionary they keep out of lookups is left out (shown on the full entry).
+	const own = $derived.by((): LookupResult => {
+		const list = session?.workspaces.list ?? [];
+		const ws = list.find((w) => w.id === study?.workspaceId) ?? session?.workspaces.current ?? null;
+		return { ...result, senses: lookupSenses(result.senses, dictionaryPrefs(ws)) };
+	});
+	const sources = $derived(dictionaryNames(own));
+	let known = $state<PopupStudy>({ mastery: null, decks: 0 });
+	$effect(() => {
+		const ws = study?.workspaceId;
+		const looked = { entryId: result.entryId, kind: result.kind, term: result.term };
+		known = { mastery: null, decks: 0 };
+		if (ws === undefined || session === null) return;
+		let stale = false;
+		const load = (): void => {
+			loadStudyHistory(session.study, ws).then(
+				(data) => {
+					if (stale) return;
+					const clock = contextForData(session.zone, data, ws).clock;
+					const w = activeWeights(data);
+					const ids = new Set(data.cards.map((c) => c.id));
+					const reviews = reviewsOfCards(data.reviews, ids);
+					const byCard = new Map<string, typeof reviews>();
+					for (const r of reviews) byCard.set(r.payload.cardId, [...(byCard.get(r.payload.cardId) ?? []), r]);
+					const now = new Date();
+					known = popupStudy(looked, data.cards, (id) => {
+						const history = byCard.get(id);
+						return history === undefined ? null : scheduleFor(id, history, now, w, clock);
+					});
+				},
+				() => {
+					if (!stale) known = { mastery: null, decks: 0 };
+				}
+			);
+		};
+		load();
+		const off = onStudyChange(session.study, (changed) => {
+			if (changed === ws) load();
+		});
+		return () => {
+			stale = true;
+			off();
+		};
+	});
+	const tags = $derived(popupTags(result, known.decks));
+	const allSenses = $derived(shownSenses(own, hidden));
 	const partition = $derived(partitionSenses(allSenses, hidden));
 	let revealed = $state(false);
 	let sensesList = $state<HTMLOListElement | null>(null);
@@ -87,36 +142,35 @@
 	const more = $derived(senses.length - visible);
 </script>
 
-<!-- One entry (design §9 "Reader"): term, reading, chips (levels first,
-     then frequency and tags), numbered glosses, the source line, actions.
-     Entries are separated by hairlines, never boxed. -->
+<!-- One entry (Reader board): the word and its reading with the mastery ring at the end, the tags (level first,
+     at most three, "+n"), the numbered meanings, the dictionaries they come from, the actions. Entries are
+     separated by hairlines, never boxed. -->
 <article class="entry">
 	<header>
-		<span class="term" lang={textLang}>
-			{#if ruby}<ruby>{result.term}<rt>{ruby}</rt></ruby>{:else}{result.term}{/if}
+		<span class="word">
+			<span class="term" lang={textLang}>
+				{#if ruby}<ruby>{result.term}<rt>{ruby}</rt></ruby>{:else}{result.term}{/if}
+			</span>
+			{#if reading}<span class="reading accent" lang={textLang}>{reading}</span>{/if}
+			{#if forms.length > 0}<span class="forms" lang={textLang}>{joinForms(forms, lang)}</span>{/if}
 		</span>
-		{#if reading}<span class="reading accent" lang={textLang}>{reading}</span>{/if}
-		{#if forms.length > 0}<span class="forms" lang={textLang}>{joinForms(forms, lang)}</span>{/if}
+		{#if known.mastery}
+			<MasteryRing
+				value={known.mastery.value}
+				stage={known.mastery.stage}
+				href={`/entry/${Number(result.entryId)}`}
+				label={t('reader.entry.mastery', {
+					term: result.term,
+					percent: known.mastery.value,
+					stage: stageLabel(known.mastery.stage)
+				})}
+			/>
+		{/if}
 	</header>
 
-	{#if levels.length > 0 || result.reasons.length > 0 || result.tags.length > 0 || result.frequencies.length > 0}
-		<ul class="chips">
-			{#each levels as level, i (i)}
-				<li class="level"><Chip>{level}</Chip></li>
-			{/each}
-			{#each result.frequencies as f (f.packId)}
-				<li class="frequency" title={t('reader.entry.frequency', { pack: f.packName })}>
-					<Chip><span class="pack">{f.packName}</span> {frequencyLabel(f)}</Chip>
-				</li>
-			{/each}
-			{#if result.reasons.length > 0}
-				<li class="inflection" title={t('reader.entry.inflection')}><Chip>{result.reasons.join(' → ')}</Chip></li>
-			{/if}
-			{#each result.tags as tag, i (i)}
-				<li><Chip>{tag}</Chip></li>
-			{/each}
-		</ul>
-	{/if}
+	{#key result.entryId}<EntryPitch entryId={Number(result.entryId)} language={lang} />{/key}
+
+	{#if tags.length > 0}<TagList {tags} label={t('reader.entry.tags')} />{/if}
 
 	{#if senses.length > 0}
 		<ol class="senses" bind:this={sensesList} tabindex="-1">
@@ -163,7 +217,7 @@
 	{/if}
 	{#if sources.length > 0 || result.matched !== result.term}
 		<p class="source">
-			{sources.join(', ')}{#if result.matched !== result.term}{#if sources.length > 0}&ensp;·&ensp;{/if}{t('reader.entry.matched')}
+			{sources.join(' · ')}{#if result.matched !== result.term}{#if sources.length > 0}&ensp;·&ensp;{/if}{t('reader.entry.matched')}
 				<span lang={textLang}>{result.matched}</span>{/if}
 		</p>
 	{/if}
@@ -179,7 +233,6 @@
 			{first}
 		/>
 	{/if}
-	<p class="open"><a href={`/entry/${Number(result.entryId)}`}>{t('reader.entry.open')}</a></p>
 </article>
 
 <style>
@@ -195,17 +248,24 @@
 
 	header {
 		display: flex;
-		align-items: baseline;
-		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-2);
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--space-2);
+	}
+
+	.word {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-1);
+		min-width: 0;
 	}
 
 	.term {
 		font-family: var(--font-hanzi);
 		/* The study text size (#234). */
-		font-size: calc(var(--font-size-xl) * var(--study-scale, 1));
-		font-weight: var(--weight-regular);
-		line-height: 1.5;
+		font-size: calc(var(--font-size-xxl) * var(--study-scale, 1));
+		font-weight: var(--weight-strong);
+		line-height: 1.15;
 	}
 
 	/* A Japanese word's reading is ruby (Task 9: reading --reading-accent,
@@ -219,24 +279,12 @@
 	/* The reading in the readable accent (design §9). */
 	.reading.accent {
 		color: var(--reading-accent);
-		font-weight: var(--weight-medium);
+		font-size: var(--font-size-l);
+		font-weight: var(--weight-strong);
 	}
 
 	.forms,
 	.source {
-		color: var(--readable-muted);
-	}
-
-	.chips {
-		list-style: none;
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-1);
-		margin: 0;
-		padding: 0;
-	}
-
-	.pack {
 		color: var(--readable-muted);
 	}
 
@@ -252,6 +300,7 @@
 	.source {
 		margin: 0;
 		font-size: var(--font-size-xs);
+		font-weight: var(--weight-strong);
 	}
 
 	.senses {
@@ -259,7 +308,8 @@
 		padding-inline-start: 1.2em;
 		display: grid;
 		gap: 2px;
-		font-size: var(--font-size-s);
+		font-size: var(--font-size-m);
+		line-height: var(--line-body);
 	}
 
 	.xrefs {
@@ -296,8 +346,4 @@
 		min-height: var(--hit);
 	}
 
-	.open {
-		margin: 0;
-		font-size: var(--font-size-xs);
-	}
 </style>

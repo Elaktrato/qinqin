@@ -15,7 +15,8 @@ export type PackageType =
 	| 'grammar'
 	| 'strokes'
 	| 'lemma-rules'
-	| 'images';
+	| 'images'
+	| 'pitch';
 export type PackageState = 'building' | 'ready' | 'failed' | 'deleted';
 
 export interface PackageSource {
@@ -69,12 +70,13 @@ export const PACKAGE_TYPES: readonly PackageType[] = [
 	'grammar',
 	'strokes',
 	'lemma-rules',
-	'images'
+	'images',
+	'pitch'
 ];
 const TYPES: readonly string[] = PACKAGE_TYPES;
 const STATES: readonly string[] = ['building', 'ready', 'failed', 'deleted'];
 /** The package id grammar (catalogue.json idPattern). */
-export const PACKAGE_ID = /^(lexicon\.[a-z]{2,3}(-[a-z0-9]+)*|(levels|sentences|frequency|components|audio|grammar|strokes|lemma-rules|images)\.[a-z][a-z0-9]*(-[a-z0-9]+)*)$/;
+export const PACKAGE_ID = /^(lexicon\.[a-z]{2,3}(-[a-z0-9]+)*|(levels|sentences|frequency|components|audio|grammar|strokes|lemma-rules|images|pitch)\.[a-z][a-z0-9]*(-[a-z0-9]+)*)$/;
 const ID = PACKAGE_ID;
 const ULID = /^[0-9A-HJKMNP-TV-Z]{26}$/;
 const TIME = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/;

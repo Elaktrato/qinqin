@@ -1,34 +1,26 @@
-// The Characters tab's contrast: the mastery ramp is a fill, so a glyph on
-// the 14-100 % tint cannot reach 4.5:1 with either text token (the 58 %
-// step is 2.76-4.17 in the built-in themes). The cell therefore backs the
-// glyph with a --panel tile and writes it in --text: the effective pair is
-// the theme contract's own text/panel check. Stage 0's outline and the
-// legend/bar swatches use --muted, which is at least 3:1 on --panel.
+// The Characters view's contrast (#363): a cell is a stage mark — the glyph in --text on the page, its stage in a
+// bar under it — so the glyph's pair is the theme contract's own text/panel check. Not studied is a muted glyph
+// (--readable-muted); the tip and the bar swatches use --muted, which is at least 3:1 on --panel.
 import { describe, expect, it } from 'vitest';
-import { ratio } from '$lib/theme/contrast';
-import { BUILTIN_THEMES } from '$lib/theme/testing/builtinThemes';
+import { ratio } from '#lib/theme/contrast.ts';
+import { BUILTIN_THEMES } from '#lib/theme/testing/builtinThemes.ts';
 import grid from './CharGrid.svelte?raw';
-import bar from './StageBar.svelte?raw';
+import bar from './MapStageBar.svelte?raw';
 import tip from './CellTip.svelte?raw';
-import page from '../../../routes/stats/characters/+page.svelte?raw';
 
 const styleOf = (source: string): string => source.slice(source.indexOf('<style>'));
 const mapSources: [string, string][] = [
 	['CharGrid', grid],
-	['StageBar', bar],
-	['CellTip', tip],
-	['stats/characters', page]
+	['MapStageBar', bar],
+	['CellTip', tip]
 ];
 
 describe('mastery text contrast (the plan’s m0-m4 ≥ 4.5:1 check)', () => {
-	it('backs the glyph with --panel and writes it in --text', () => {
+	it('writes the glyph in --text on the page, its stage in the bar under it', () => {
 		const css = styleOf(grid);
-		expect(grid).toMatch(/<span class="glyph">\{cell\.char\.c\}<\/span>/);
-		expect(css).toMatch(/\.glyph\s*\{[^}]*background:\s*var\(--panel\)/);
-		for (const stage of ['fresh', 'learning', 'mature', 'learned']) {
-			expect(css).toMatch(new RegExp(`\\.st-${stage}\\s*\\{[^}]*color:\\s*var\\(--text\\)`));
-		}
-		expect(css).not.toMatch(/\.st-mature\s*\{[^}]*--on-accent/);
+		expect(grid).toMatch(/<span class="glyph">\{cell\.char\.c\}<\/span><span class="bar" aria-hidden="true"><\/span>/);
+		expect(css).toMatch(/\.cell\s*\{[^}]*color:\s*var\(--text\)/);
+		expect(css).not.toMatch(/\.glyph\s*\{[^}]*background/);
 	});
 
 	it('every built-in theme’s text on panel is at least 4.5:1 (the glyph’s effective pair)', () => {
@@ -40,9 +32,9 @@ describe('mastery text contrast (the plan’s m0-m4 ≥ 4.5:1 check)', () => {
 		}
 	});
 
-	it('stage 0 keeps no ramp fill: its outlined tile is transparent', () => {
-		expect(styleOf(grid)).toMatch(/\.st-unknown\s*\{[^}]*background:\s*transparent/);
-		expect(styleOf(grid)).toMatch(/\.st-unknown\s+\.glyph\s*\{[^}]*background:\s*transparent/);
+	it('stage 0 is a muted glyph with no bar', () => {
+		expect(styleOf(grid)).toMatch(/\.st-none\s*\{[^}]*color:\s*var\(--readable-muted\)/);
+		expect(styleOf(grid)).not.toMatch(/\.st-none \.bar/);
 	});
 
 	it('the stage-0 outlines use --muted, at least 3:1 on every built-in panel', () => {
@@ -57,10 +49,10 @@ describe('mastery text contrast (the plan’s m0-m4 ≥ 4.5:1 check)', () => {
 		}
 	});
 
-	it('gives each 30 px phone cell a --hit target on coarse pointers', () => {
+	it('gives each 34 px cell a --hit target on coarse pointers', () => {
 		const css = styleOf(grid);
 		expect(css).toMatch(/@media \(pointer: coarse\)/);
 		expect(css).toMatch(/--hit/);
-		expect(css).toMatch(/\.glyph::before\s*\{[^}]*inset:/);
+		expect(css).toMatch(/\.cell::before\s*\{[^}]*inset:/);
 	});
 });

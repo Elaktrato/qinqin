@@ -76,6 +76,7 @@ var Inventory = []Entry{
 	{"password_resets", "token_hash", Hashed, "SHA-256 of a 256-bit reset link token"},
 	{"auth_challenges", "token_hash", Hashed, "SHA-256 of a 256-bit sign-in challenge token"},
 	{"auth_challenges", "code_hash", Hashed, "SHA-256 of an emailed one-time code (10 minutes, 5 tries)"},
+	{"email_changes", "token_hash", Hashed, "SHA-256 of the 256-bit token of the link mailed to the old address of a pending address change (#378, 24 hours)"},
 	{"mfa_recovery_codes", "code_hash", Hashed, "SHA-256 (domain-separated) of a single-use recovery code of 80 random bits: too many to try even offline, so no slow hash is needed"},
 
 	// Encrypted with something else.
@@ -94,6 +95,7 @@ var Inventory = []Entry{
 	{"passkey_handles", "handle", NotSecret, "the WebAuthn user handle, a random id (no personal data); it signs nothing"},
 	{"permission_defaults", "perm_key", NotSecret, "a permission's name such as aiOwnKey (#319), not a key"},
 	{"group_permissions", "perm_key", NotSecret, "a permission's name such as aiOwnKey (#319), not a key"},
+	{"pitch_accents", "key", NotSecret, "a pitch-accent pack row's lookup key: the reading in hiragana (#182), not a key"},
 	{"auth_settings", "password_min_length", NotSecret, "the password policy's minimum length (#316), a number"},
 	{"inactivity_policy", "exempt_token_holders", NotSecret, "whether holders of an access token are exempt from the inactive account policy (#341), a flag"},
 	{"auth_settings", "password_max_age_days", NotSecret, "the password policy's maximum age in days (#316), a number"},

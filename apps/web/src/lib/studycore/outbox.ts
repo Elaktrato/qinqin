@@ -3,7 +3,7 @@
 // here (events.ts reads and writes); the same cases are the contract fixture
 // docs/contracts/pwa/outbox-v3.json.
 
-import type { StudyEventBody } from '$lib/api/types';
+import type { StudyEventBody } from '#lib/api/types.ts';
 
 /** Items of another user are kept this long, never sent for anyone else. */
 export const OTHER_USER_EXPIRY_MS = 30 * 24 * 60 * 60 * 1000;

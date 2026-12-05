@@ -2,13 +2,13 @@
 // (docs/contracts/tones/pairs.json `words`), the learner's deck words first, then the installed HSK word list read
 // through the server, level by level. Nothing is bundled.
 
-import { getSchemeEntries, getSchemes } from '$lib/api/schemes';
-import { loadEntryBases } from '$lib/api/entryBases';
-import type { EntryBase, Reading, Scheme } from '$lib/api/types';
-import { pairKeyOf, TONE_PAIRS } from '$lib/exercises/tonePairs';
-import type { DrillAnswer } from '$lib/studycore/drills';
-import type { StudyCard } from '$lib/studycore/types';
-import type { Session } from '$lib/context/session.svelte';
+import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
+import { loadEntryBases } from '#lib/api/entryBases.ts';
+import type { EntryBase, Reading, Scheme } from '#lib/api/types.ts';
+import { pairKeyOf, TONE_PAIRS } from '#lib/exercises/tonePairs.ts';
+import type { DrillAnswer } from '#lib/studycore/drills.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
+import type { Session } from '#lib/context/session.svelte.ts';
 import type { DrillItem } from '../types';
 
 export const TONE_PAIRS_DRILL = 'tone-pairs';

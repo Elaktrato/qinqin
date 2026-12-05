@@ -1,24 +1,24 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn(async () => {}) }));
-vi.mock('$lib/api/examples', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/examples')>()),
+vi.mock('#lib/api/examples.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/examples.ts')>()),
 	getExamples: vi.fn(),
 	generateExamples: vi.fn(),
 	keepExample: vi.fn(),
 	discardExample: vi.fn()
 }));
-vi.mock('$lib/api/ai', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/ai')>()),
+vi.mock('#lib/api/ai.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/ai.ts')>()),
 	getAiStatus: vi.fn(),
 	getAiProviders: vi.fn(async () => ({ providers: [{ id: 'anthropic', name: 'Anthropic' }], canManageCustom: false, privateAllowed: false }))
 }));
 
-import { getAiStatus } from '$lib/api/ai';
-import { discardExample, generateExamples, getExamples, keepExample, type ExampleDraft } from '$lib/api/examples';
-import type { Sentence } from '$lib/api/types';
+import { getAiStatus } from '#lib/api/ai.ts';
+import { discardExample, generateExamples, getExamples, keepExample, type ExampleDraft } from '#lib/api/examples.ts';
+import type { Sentence } from '#lib/api/types.ts';
 import AiExamples from './AiExamples.svelte';
 
 let ctx: TestContext = testContext();
@@ -190,7 +190,7 @@ describe('AiExamples', () => {
 
 	it('words a refused generation by its code', async () => {
 		vi.mocked(getExamples).mockResolvedValue({ drafts: [], defaultLevel: 'beginner', lastRequest: null });
-		const { ApiError } = await import('$lib/api/client');
+		const { ApiError } = await import('#lib/api/client.ts');
 		vi.mocked(generateExamples).mockRejectedValue(new ApiError(409, JSON.stringify({ error: 'examples_full', message: 'x' })));
 		mount([]);
 		const button = await screen.findByRole('button', { name: 'Generate examples' });

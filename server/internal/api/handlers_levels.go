@@ -80,6 +80,10 @@ func (s *server) handleUninstallScheme(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusNotFound, "not_found", "Scheme not found.")
 		return
 	}
+	// The acting administrator re-authenticates; audited pack_uninstalled (#367).
+	if !s.requireAdminReauthBody(w, r, u.ID) {
+		return
+	}
 	s.packMu.Lock()
 	defer s.packMu.Unlock()
 	// The pack the change hook names; an unknown id is refused just below.
@@ -93,6 +97,10 @@ func (s *server) handleUninstallScheme(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.packChanged(pack.TypeLevels, packID, language)
+	if err := s.auditUninstall(r, u.ID, pack.TypeLevels, packID); err != nil {
+		writeInternal(w, r)
+		return
+	}
 	w.WriteHeader(http.StatusNoContent)
 }
 

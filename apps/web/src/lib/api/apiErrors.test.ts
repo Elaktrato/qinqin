@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ApiError } from '$lib/api/client';
-import { API_ERROR_KEYS, apiErrorText, errorText } from './apiErrors';
+import { ApiError } from '#lib/api/client.ts';
+import { API_ERROR_KEYS, apiErrorText, errorText, loadErrorText } from './apiErrors';
 import { authErrorMessage } from './authErrors';
-import en from '$lib/i18n/messages/en.json';
+import en from '#lib/i18n/messages/en.json';
 
 // API errors are shown by code from the catalogue (spec "Server-side text"): the server's `message` stays an
 // English sentence for developers and logs; the client never shows it. The code list is the contract's
@@ -74,5 +74,13 @@ describe('apiError catalogue', () => {
 		);
 		expect(errorText(new ApiError(500, 'plain text'), 'Could not save.')).toBe('Could not save.');
 		expect(errorText(new TypeError('Failed to fetch'), 'Could not save.')).toBe('Could not save.');
+	});
+});
+
+describe('loadErrorText (#403)', () => {
+	it('words a known code from the catalogue and anything else with the States error line', () => {
+		expect(loadErrorText(new ApiError(429, json('rate_limited', 'slow down')))).toBe(en['apiError.rateLimited']);
+		expect(loadErrorText(new ApiError(500, 'Internal Server Error'))).toBe(en['common.state.error.text']);
+		expect(loadErrorText(new TypeError('Failed to fetch'))).toBe('Check your connection and try again.');
 	});
 });

@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import Msg from '$lib/ui/Msg.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import Msg from '#lib/ui/Msg.svelte';
 	import { onMount, tick } from 'svelte';
-	import { ApiError } from '$lib/api/client';
+	import { ApiError } from '#lib/api/client.ts';
 	import {
 		SOURCE_SEARCH_LIMIT,
 		browseSource,
@@ -11,20 +11,23 @@
 		listBooks,
 		listSources,
 		searchSource
-	} from '$lib/api/library';
-	import type { Book, GradedText, SourceInfo, SourceResult } from '$lib/api/types';
+	} from '#lib/api/library.ts';
+	import type { Book, GradedText, SourceInfo, SourceResult } from '#lib/api/types.ts';
 	import { goto } from '$app/navigation';
 	import GradedPanel from './graded/GradedPanel.svelte';
 	import { GRADED_SOURCE } from './graded/catalogue';
-	import WorkspaceLabel from '$lib/workspace/WorkspaceLabel.svelte';
-	import { languageLabel } from '$lib/languages';
+	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
+	import { languageLabel } from '#lib/languages/index.ts';
 	import { browseSeed, shuffleSeed } from './browse';
 	import { apiErrorMessage } from './errors';
 	import { libraryKey } from './libraryKey';
 	import { LIBRARY_HREF, bookHref } from './route';
 	import { resultCountText } from './sourceResults';
-	import { Button, Field, Tabs } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
+	import { Button, PageHead, SearchField, SectionHeading, StateNote, SwitchRow, Tabs } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+
+	// initial: the source tab a link asked for (?source=, #362), when the server lists it.
+	let { initial = null }: { initial?: string | null } = $props();
 
 	const session = useSession();
 
@@ -96,6 +99,10 @@
 		sourcesError = '';
 		try {
 			sources = await listSources();
+			if (!userPicked && initial !== null && sources.some((s) => s.id === initial)) {
+				active = initial;
+				userPicked = true;
+			}
 			// A retry keeps the tab the user picked, if that source is still there.
 			if (!userPicked || !sources.some((s) => s.id === active)) {
 				const lang = language;
@@ -275,7 +282,7 @@
 	{@const other = !!result.language && result.language !== language}
 	<li>
 		<div class="info">
-			<strong lang={result.language || undefined}>{result.title}</strong>
+			<strong class="title" lang={result.language || undefined}>{result.title}</strong>
 			<span class="meta">
 				<span lang={result.language || undefined}>{result.author || t('reader.library.unknownAuthor')}</span
 				>{result.language ? ` · ${languageLabel(result.language)}` : ''}{result.note
@@ -292,7 +299,7 @@
 		</div>
 		{#if done}
 			<span class="in-library">
-				{t('reader.sources.inLibrary')}
+				<span class="meta">{t('reader.sources.inLibrary')}</span>
 				{#if inLibrary[key]}
 					<a href={bookHref(inLibrary[key]!.id, 0)}>{t('reader.sources.open')}</a>
 				{/if}
@@ -301,6 +308,7 @@
 			<span class="meta">{t('reader.sources.needs', { language: languageLabel(result.language) })}</span>
 		{:else}
 			<Button
+				variant="plain"
 				disabled={importing !== null || workspaceId === null}
 				onclick={() => doImport(result)}
 			>
@@ -310,12 +318,15 @@
 	</li>
 {/snippet}
 
+<!-- #362 part 2 (SourcesSearch board): the head with the workspace, the libraries as underline tabs, a search
+     field, the suggestions under their heading with Shuffle as a quiet action, each book a row with Add (or Open it)
+     as accent text, the attribution at the foot. -->
 <div class="page-body sources">
-	<p><a href={LIBRARY_HREF}>{t('reader.sources.back')}</a></p>
-	<h1 class="heading">
-		{t('reader.sources.title')}
-		{#if workspace}<WorkspaceLabel {workspace} list={session.workspaces.list} size={18} />{/if}
-	</h1>
+	<PageHead title={t('reader.sources.title')} back={LIBRARY_HREF} backLabel={t('reader.sources.back')}>
+		{#snippet actions()}
+			{#if workspace}<WorkspaceLabel {workspace} list={session.workspaces.list} size={18} />{/if}
+		{/snippet}
+	</PageHead>
 	{#if workspace}
 		<p class="hint">{t('reader.sources.importsGo', { language: languageLabel(language) })}</p>
 	{/if}
@@ -323,8 +334,7 @@
 	{#if loadingSources}
 		<p>{t('reader.sources.loading')}</p>
 	{:else if sourcesError}
-		<p class="error" role="alert">{sourcesError}</p>
-		<Button onclick={loadSources}>{t('reader.sources.retry')}</Button>
+		<StateNote kind="error" layout="inline" text={sourcesError} action={{ label: t('reader.sources.retry'), onclick: loadSources }} />
 	{:else if sources.length === 0}
 		<p>{t('reader.sources.none')}</p>
 	{:else}
@@ -350,16 +360,15 @@
 			{:else}
 			<form onsubmit={search} role="search">
 				<div class="query">
-					<Field
+					<SearchField
 						label={activeSource ? t('reader.sources.searchNamed', { name: activeSource.name }) : t('reader.sources.searchSource')}
 						id="source-query"
 						data-testid="source-search"
-						type="search"
 						placeholder={t('reader.sources.placeholder')}
 						bind:value={query}
 					/>
 				</div>
-				<Button type="submit" disabled={searching || !query.trim()}>{t('reader.sources.search')}</Button>
+				<Button variant="plain" type="submit" disabled={searching || !query.trim()}>{t('reader.sources.search')}</Button>
 				{#if showingSearch}
 					<Button variant="plain" onclick={clearSearch}>{t('reader.sources.backToSuggestions')}</Button>
 				{/if}
@@ -368,9 +377,7 @@
 			{#if showingSearch}
 				<section aria-labelledby="results-heading">
 					<h2 id="results-heading" class="visually-hidden">{t('reader.sources.results')}</h2>
-					<label class="toggle">
-						<input type="checkbox" bind:checked={showAll} /> {t('reader.sources.allLanguages')}
-					</label>
+					<SwitchRow label={t('reader.sources.allLanguages')} bind:checked={showAll} />
 					<p role="status" aria-live="polite">
 						{#if searching}{t('reader.sources.searching')}{:else if searched && !searchError}{resultCountText(
 								visible.length,
@@ -389,14 +396,15 @@
 				</section>
 			{:else}
 				<section aria-labelledby="browse-heading">
-					<div class="browse-head">
-						<h2 id="browse-heading">{t('reader.sources.suggestions')}</h2>
-						{#if servesLanguage}
-							<Button onclick={() => (seed = shuffleSeed())} disabled={browsing}>
-								{t('reader.sources.shuffle')}
-							</Button>
-						{/if}
-					</div>
+					<SectionHeading id="browse-heading" text={t('reader.sources.suggestions')}>
+						{#snippet actions()}
+							{#if servesLanguage}
+								<Button variant="plain" onclick={() => (seed = shuffleSeed())} disabled={browsing}>
+									{t('reader.sources.shuffle')}
+								</Button>
+							{/if}
+						{/snippet}
+					</SectionHeading>
 					{#if !workspace}
 						<p class="hint">{t('reader.sources.chooseWorkspace')}</p>
 					{:else if !servesLanguage}
@@ -406,8 +414,7 @@
 							{t('reader.sources.loadingSuggestions')}
 						</p>
 					{:else if browseError}
-						<p class="error" role="alert">{browseError}</p>
-						<Button onclick={() => browseAttempt++}>{t('reader.sources.retry')}</Button>
+						<StateNote kind="error" layout="inline" text={browseError} action={{ label: t('reader.sources.retry'), onclick: () => browseAttempt++ }} />
 					{:else if suggestions.length === 0}
 						<p class="hint">
 							{t('reader.sources.noSuggestions')}
@@ -442,13 +449,6 @@
 		white-space: nowrap;
 	}
 
-	.heading {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-2);
-	}
-
 	.hint {
 		color: var(--readable-muted);
 	}
@@ -459,26 +459,13 @@
 
 	form {
 		display: flex;
-		flex-wrap: wrap;
 		gap: var(--space-2);
 		align-items: end;
+		margin-bottom: var(--space-4);
 	}
 
 	.query {
 		flex: 1 1 18rem;
-	}
-
-	.browse-head {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: var(--space-1) var(--space-3);
-		margin-block: var(--space-2);
-	}
-
-	.browse-head h2 {
-		font-size: var(--font-size-l);
-		margin: 0;
 	}
 
 	.results {
@@ -486,12 +473,16 @@
 		padding: 0;
 	}
 
+	.results {
+		margin: 0;
+	}
+
 	.results li {
 		display: flex;
-		flex-wrap: wrap;
 		justify-content: space-between;
 		align-items: center;
-		gap: var(--space-2);
+		gap: var(--space-3);
+		min-height: var(--row-min);
 		padding-block: var(--space-2);
 		border-bottom: 1px solid var(--hair);
 	}
@@ -499,6 +490,13 @@
 	.info {
 		display: flex;
 		flex-direction: column;
+		gap: var(--space-1);
+		min-width: 0;
+	}
+
+	.title {
+		font-size: var(--font-size-m);
+		overflow-wrap: anywhere;
 	}
 
 	.meta,
@@ -510,8 +508,22 @@
 
 	.in-library {
 		display: inline-flex;
-		gap: var(--space-2);
-		align-items: baseline;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: var(--space-1);
+		flex: none;
+	}
+
+	.in-library a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--hit);
+		color: var(--reading-accent);
+		font-weight: var(--weight-bold);
+	}
+
+	.attribution {
+		margin-top: var(--space-6);
 	}
 
 	.error {
