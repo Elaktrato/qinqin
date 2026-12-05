@@ -24,7 +24,7 @@ func TestSharedNoteAnswersMatchTheContract(t *testing.T) {
 		t.Fatal(err)
 	}
 	f := map[string]map[string]any{}
-	for _, k := range []string{"list", "publish", "publishAllGroups", "vote"} {
+	for _, k := range []string{"list", "publish", "publishAllGroups", "vote", "forWords"} {
 		var m map[string]any
 		if err := json.Unmarshal(raw[k], &m); err != nil {
 			t.Fatal(k, err)
@@ -54,4 +54,11 @@ func TestSharedNoteAnswersMatchTheContract(t *testing.T) {
 	notes := e.sharedNotes(e.cat)
 	compare("list", e.want("GET", "/api/entries/7001/shared-notes", e.cat, nil, 200))
 	compare("vote", e.want("PUT", "/api/shared-notes/"+itoa(notes[0].ID)+"/vote", e.cat, map[string]any{"voted": true}, 200))
+	// #364 part 2: cat studies the word; ben's note is among the notes on her words.
+	ws := e.libraryWorkspace(e.cat)
+	if _, err := e.db.Exec(`INSERT INTO study_cards (user_id, workspace_id, id, kind, entry_id, written, created_at, version, updated_at, modified_at)
+		VALUES (?, ?, 'c1', 'vocab', 7001, '好', 't', 1, 't', 't')`, e.catID, ws); err != nil {
+		t.Fatal(err)
+	}
+	compare("forWords", e.want("GET", "/api/shared-notes?workspace="+itoa(ws), e.cat, nil, 200))
 }
