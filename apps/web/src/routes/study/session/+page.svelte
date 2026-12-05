@@ -1812,7 +1812,7 @@ import type { Run } from '#lib/studycore/vacation.ts';
 	}
 
 	onMount(() => {
-		if (missingConfig) void goto('/study', { replaceState: true });
+		if (missingConfig) void goto('/study', { replace: true });
 	});
 
 	// The screen stays on while cards are being studied; it may sleep again at the end of the session and when

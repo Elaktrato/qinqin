@@ -62,13 +62,13 @@ afterEach(() => {
 describe('layout auth guard', () => {
 	it('sends a signed-out visitor from a private page to /login without rendering it', async () => {
 		const { queryByText } = mountAt('/search', null);
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/login', { replaceState: true }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/login', { replace: true }));
 		expect(queryByText('page body')).toBeNull();
 	});
 
 	it('sends a signed-in user from /login home', async () => {
 		const { queryByText } = mountAt('/login', 'tok');
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/', { replaceState: true }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/', { replace: true }));
 		expect(queryByText('page body')).toBeNull();
 	});
 
@@ -215,7 +215,7 @@ describe('layout auth guard', () => {
 		const { findByText, queryByText } = mountAt('/search', 'tok');
 		await findByText('page body');
 		app.auth.set({ token: null, user: null });
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/login', { replaceState: true }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/login', { replace: true }));
 		await waitFor(() => expect(queryByText('page body')).toBeNull());
 	});
 });
@@ -285,7 +285,7 @@ describe('layout restricted sessions', () => {
 
 	it('sends a password-change session from a private page to /account/password', async () => {
 		const { queryByText } = mountRestricted('/study', 'password_change');
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/account/password', { replaceState: true }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/account/password', { replace: true }));
 		expect(queryByText('page body')).toBeNull();
 	});
 
@@ -317,7 +317,7 @@ describe('layout restricted sessions', () => {
 	it('sends an enrolment session to its setup page', async () => {
 		mountRestricted('/', 'mfa_enrollment');
 		await waitFor(() =>
-			expect(goto).toHaveBeenCalledWith('/account/two-factor-setup', { replaceState: true })
+			expect(goto).toHaveBeenCalledWith('/account/two-factor-setup', { replace: true })
 		);
 	});
 

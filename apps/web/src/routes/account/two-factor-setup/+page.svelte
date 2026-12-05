@@ -21,7 +21,7 @@
 	});
 
 	async function finished() {
-		await goto('/', { replaceState: true });
+		await goto('/', { replace: true });
 	}
 </script>
 

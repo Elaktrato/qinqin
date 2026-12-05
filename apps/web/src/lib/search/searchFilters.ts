@@ -9,7 +9,7 @@ export interface SearchFilters {
 
 export const KINDS = ['character', 'word'] as const;
 
-export function filtersFromParams(params: URLSearchParams): SearchFilters {
+export function filtersFromParams(params: Pick<URLSearchParams, 'get'>): SearchFilters {
 	const rawKind = params.get('kind') ?? '';
 	const kind = (KINDS as readonly string[]).includes(rawKind) ? rawKind : '';
 	const scheme = params.get('scheme') ?? '';
@@ -61,7 +61,7 @@ export function filterHref(q: string, f: SearchFilters, entryId?: number | null)
 }
 
 /** selectedFromParams: the `e` entry id, or null when it is not a positive safe integer. */
-export function selectedFromParams(params: URLSearchParams): number | null {
+export function selectedFromParams(params: Pick<URLSearchParams, 'get'>): number | null {
 	const raw = params.get('e');
 	if (raw === null || !/^[1-9]\d*$/.test(raw)) return null;
 	const n = Number(raw);

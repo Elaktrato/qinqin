@@ -1,5 +1,5 @@
-// One build, one id. SvelteKit evaluates svelte.config.js several times in a
-// single `vite build` (once per vite environment, then again for the
+// One build, one id. Vite evaluates its config, and with it build-id.js, several
+// times in a single `vite build` (once per vite environment, then again for the
 // postbuild analysis and prerender, each import cache-busted with a query).
 // When each evaluation minted its own `Date.now()` id, index.html carried a
 // different `__sveltekit_<hash>` global than the chunks did and the served
@@ -11,15 +11,15 @@ import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 const web = join(__dirname, '..', '..', '..');
-const configUrl = pathToFileURL(join(web, 'svelte.config.js')).href;
+const moduleUrl = pathToFileURL(join(web, 'build-id.js')).href;
 
-/** Evaluates the config twice in one fresh node process, as SvelteKit does. */
+/** Evaluates the module twice in one fresh node process, as a build does. */
 function twoEvaluations(env: NodeJS.ProcessEnv): [string, string] {
 	const script = `
-		const url = ${JSON.stringify(configUrl)};
-		const a = (await import(url + '?a')).default.kit.version.name;
+		const url = ${JSON.stringify(moduleUrl)};
+		const a = (await import(url + '?a')).buildId();
 		const until = Date.now() + 5; while (Date.now() < until);
-		const b = (await import(url + '?b')).default.kit.version.name;
+		const b = (await import(url + '?b')).buildId();
 		console.log(JSON.stringify([a, b]));
 	`;
 	const out = execFileSync(process.execPath, ['--input-type=module', '-e', script], { cwd: web, env });
@@ -32,7 +32,10 @@ function envWithout(...names: string[]): NodeJS.ProcessEnv {
 	return env;
 }
 
-describe('svelte.config.js build id', () => {
+describe('build-id.js build id', () => {
+	it('vite.config.ts names the build id as the SvelteKit version', () => {
+		expect(readFileSync(join(web, 'vite.config.ts'), 'utf8')).toMatch(/version: \{ name: buildId\(\)/);
+	});
 	it('every evaluation in one process gets the same id', () => {
 		const [a, b] = twoEvaluations(envWithout('QINQIN_BUILD_ID'));
 		expect(a).toMatch(/^[0-9a-z]+\.[0-9a-z]+$/);

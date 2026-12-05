@@ -23,10 +23,9 @@ describe('stroke data is not bundled', () => {
 		expect(pkg.dependencies['hanzi-writer-data']).toBeUndefined();
 		expect(pkg.devDependencies['hanzi-writer-data']).toBeDefined();
 	});
-	it('the vite and svelte configs know no per-character assets', () => {
-		for (const f of ['vite.config.ts', 'svelte.config.js']) {
-			expect(readFileSync(join(web, f), 'utf8'), f).not.toMatch(/hanzi\//);
-		}
+	it('the vite config (which holds the SvelteKit options since Kit 3) knows no per-character assets', () => {
+		expect(existsSync(join(web, 'svelte.config.js'))).toBe(false);
+		expect(readFileSync(join(web, 'vite.config.ts'), 'utf8')).not.toMatch(/hanzi\//);
 		expect(readFileSync(join(web, 'vite.config.ts'), 'utf8')).toContain("'/hanzi': 'http://127.0.0.1:8080'");
 	});
 	// Runs over the output of `npm run build` (skipped when there is none).

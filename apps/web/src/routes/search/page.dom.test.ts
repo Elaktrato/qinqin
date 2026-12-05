@@ -236,9 +236,8 @@ describe('search page', () => {
 		const link = await screen.findByRole('link', { name: '勤奋' });
 		await fireEvent.click(link);
 		expect(vi.mocked(goto).mock.calls[0][1]).toEqual({
-			replaceState: false,
-			keepFocus: false,
-			noScroll: false
+			replace: false,
+			reset: true
 		});
 		// The goto itself is mocked: follow its URL as the browser would.
 		setUrl('/search?q=qin&e=7');
@@ -256,9 +255,8 @@ describe('search page', () => {
 		link.focus();
 		await fireEvent.click(link);
 		expect(vi.mocked(goto).mock.calls[0][1]).toEqual({
-			replaceState: true,
-			keepFocus: true,
-			noScroll: true
+			replace: true,
+			reset: false
 		});
 		expect(document.activeElement).toBe(link);
 	});

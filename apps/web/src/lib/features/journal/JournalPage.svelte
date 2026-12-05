@@ -67,7 +67,7 @@
 		const id = workspace?.id;
 		if (route.view === 'entry' || route.view === 'new' || route.view === 'photo' || route.view === 'conversation') {
 			if (openedIn !== undefined && id !== undefined && id !== openedIn) {
-				void goto(journalHref({ view: 'list' }), { replaceState: true });
+				void goto(journalHref({ view: 'list' }), { replace: true });
 			}
 			openedIn = id;
 		} else {

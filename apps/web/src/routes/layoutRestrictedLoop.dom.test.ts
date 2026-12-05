@@ -99,6 +99,6 @@ describe('layout with a restricted session and the real api client', () => {
 		await findByText('page body');
 		meBody = restrictedMe;
 		await expect(api('/api/something')).rejects.toMatchObject({ status: 403 });
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/account/password', { replaceState: true }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/account/password', { replace: true }));
 	});
 });

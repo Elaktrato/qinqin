@@ -208,9 +208,8 @@
 				internalNav = true;
 				try {
 					await goto(journalHref({ view: 'entry', id: saved.id }), {
-						replaceState: true,
-						keepFocus: true,
-						noScroll: true
+						replace: true,
+						reset: false
 					});
 				} finally {
 					internalNav = false;

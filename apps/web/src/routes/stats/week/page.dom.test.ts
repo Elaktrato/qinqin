@@ -138,9 +138,9 @@ describe('Stats week page', () => {
 		expect((prev as HTMLButtonElement).disabled).toBe(false);
 		expect((next as HTMLButtonElement).disabled).toBe(false);
 		await fireEvent.click(next);
-		expect(goto).toHaveBeenCalledWith('/stats/week', { keepFocus: true, noScroll: true });
+		expect(goto).toHaveBeenCalledWith('/stats/week', { reset: false });
 		await fireEvent.click(prev);
-		expect(goto).toHaveBeenCalledWith('/stats/week?week=2026-11-02', { keepFocus: true, noScroll: true });
+		expect(goto).toHaveBeenCalledWith('/stats/week?week=2026-11-02', { reset: false });
 	});
 
 	it('pressing Previous goes to ?week=<monday−7> and asks goto to keep the focus', async () => {
@@ -149,7 +149,7 @@ describe('Stats week page', () => {
 		const prev = screen.getByRole('button', { name: 'Previous week' }) as HTMLButtonElement;
 		prev.focus();
 		await fireEvent.click(prev);
-		expect(goto).toHaveBeenCalledWith('/stats/week?week=2026-11-09', { keepFocus: true, noScroll: true });
+		expect(goto).toHaveBeenCalledWith('/stats/week?week=2026-11-09', { reset: false });
 		expect(document.activeElement).toBe(prev);
 	});
 
@@ -162,7 +162,7 @@ describe('Stats week page', () => {
 		setUrl(`/stats/week?week=${param}`);
 		render(Page, { context: ctx.context });
 		await waitFor(() => expect(goto).toHaveBeenCalled());
-		expect(vi.mocked(goto).mock.calls[0]).toEqual([href, { replaceState: true, keepFocus: true, noScroll: true }]);
+		expect(vi.mocked(goto).mock.calls[0]).toEqual([href, { replace: true, reset: false }]);
 	});
 
 	it('disables Previous on the oldest browsable week', async () => {

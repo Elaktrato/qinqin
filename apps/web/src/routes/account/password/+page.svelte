@@ -50,7 +50,7 @@
 			});
 			// The session is a full one now; the layout guard lets it in.
 			await app.auth.loadMe();
-			await goto('/', { replaceState: true });
+			await goto('/', { replace: true });
 		} catch (err) {
 			const body = apiErrorBody(err);
 			if (body?.error === 'wrong_password' || body?.error === 'current_password_required') {

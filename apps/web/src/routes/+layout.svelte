@@ -154,7 +154,7 @@
 	// again (a trap that also swallows the page before /login).
 	async function navigate(target: string): Promise<void> {
 		try {
-			await goto(target, { replaceState: true });
+			await goto(target, { replace: true });
 		} catch {
 			// A redirect from the API layer is already in flight.
 		}

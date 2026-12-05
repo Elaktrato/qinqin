@@ -45,6 +45,6 @@ describe('the forced password change in the lighter look (#106)', () => {
 				body: { newPassword: 'Brand-new-password1', signOutOthers: true, currentPassword: 'old-password-1' }
 			})
 		);
-		expect(goto).toHaveBeenCalledWith('/', { replaceState: true });
+		expect(goto).toHaveBeenCalledWith('/', { replace: true });
 	});
 });

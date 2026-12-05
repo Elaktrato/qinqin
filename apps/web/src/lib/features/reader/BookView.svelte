@@ -577,7 +577,7 @@
 		} else {
 			// Arm the restore only once the jump has landed; the decision
 			// below drops it if the reader has meanwhile gone elsewhere.
-			goto(bookHref(loaded.id, plan.target.chapter), { replaceState: true, noScroll: true })
+			goto(bookHref(loaded.id, plan.target.chapter), { replace: true, reset: false })
 				.then(tick)
 				.then(
 					() => (restoreTo = plan.target),
@@ -743,7 +743,7 @@
 		// Like the restore on opening: stop saving positions while the other
 		// chapter loads, so its top is not saved on the way to the bookmark.
 		tracking = false;
-		goto(bookHref(id, plan.target.chapter), { noScroll: true })
+		goto(bookHref(id, plan.target.chapter), { reset: false })
 			.then(tick)
 			.then(
 				() => (restoreTo = plan.target),

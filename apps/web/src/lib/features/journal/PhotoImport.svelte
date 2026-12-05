@@ -245,7 +245,7 @@
 			await recordJournalEvent(session.events, ws, saved.id, now).catch(() => undefined);
 			dispatch({ type: 'saved' });
 			if (destroyed) return;
-			await goto(journalHref({ view: 'entry', id: saved.id }), { replaceState: true });
+			await goto(journalHref({ view: 'entry', id: saved.id }), { replace: true });
 		} catch {
 			saveError = t('journal.photo.saveFailed');
 			saving = false;

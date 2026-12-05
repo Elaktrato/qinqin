@@ -170,7 +170,7 @@
 
 	function setQuery(next: BrowseQuery): void {
 		sentQ = next.q;
-		void goto(hrefOf(next, openId), { replaceState: true, keepFocus: true, noScroll: true });
+		void goto(hrefOf(next, openId), { replace: true, reset: false });
 	}
 
 	// The search field: the address follows after a short pause.
@@ -210,7 +210,7 @@
 
 	function openCard(row: BrowseRow): void {
 		pushedCard = true;
-		void goto(hrefOf(query, row.card.id), { keepFocus: true, noScroll: true });
+		void goto(hrefOf(query, row.card.id), { reset: false });
 	}
 
 	function closeCard(): void {
@@ -223,7 +223,7 @@
 			pushedCard = false;
 			window.history.back();
 		} else {
-			void goto(hrefOf(query, null), { replaceState: true, keepFocus: true, noScroll: true });
+			void goto(hrefOf(query, null), { replace: true, reset: false });
 		}
 	}
 

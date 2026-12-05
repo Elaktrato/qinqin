@@ -294,7 +294,7 @@
 	function closeEditor(): void {
 		const id = requestedId;
 		if (id === null) return;
-		void goto(`/entry/${id}`, { replaceState: true, noScroll: true, keepFocus: true });
+		void goto(`/entry/${id}`, { replace: true, reset: false });
 	}
 
 	function handleSaved(updated: EntryDetail): void {

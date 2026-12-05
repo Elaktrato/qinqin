@@ -195,7 +195,7 @@
 	// Chips act on the committed search (the URL query), not on text still
 	// being typed: a chip never silently submits a half-typed query.
 	function applyFilters(next: SearchFilters): void {
-		goto(searchHref(urlQuery.trim(), next, selected), { keepFocus: true, noScroll: true }).catch(() => {});
+		goto(searchHref(urlQuery.trim(), next, selected), { reset: false }).catch(() => {});
 	}
 
 	// After a workspace/language switch, a scheme or level of another
@@ -205,9 +205,8 @@
 		const next = reconcileFilters(filters, schemes);
 		if (next !== filters) {
 			goto(searchHref(urlQuery.trim(), next, selected), {
-				replaceState: true,
-				keepFocus: true,
-				noScroll: true
+				replace: true,
+				reset: false
 			}).catch(() => {});
 		}
 	});
@@ -240,9 +239,8 @@
 		// it loads; a wide selection keeps the reader's place on the row.
 		focusDetail = !wide;
 		void goto(searchHref(activeQuery, filters, entryId), {
-			replaceState: wide,
-			keepFocus: wide,
-			noScroll: wide
+			replace: wide,
+			reset: !wide
 		});
 	}
 

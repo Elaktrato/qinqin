@@ -60,7 +60,7 @@ describe('layout with the real api client', () => {
 		const { findByText } = render(Layout, { props: { children }, context: freshApp() });
 		await findByText('page body');
 		await expect(api('/api/expired')).rejects.toMatchObject({ status: 401 });
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/login', { replaceState: true }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/login', { replace: true }));
 		expect(localStorage.getItem('qinqin.token')).toBeNull();
 		expect(localStorage.getItem('qinqin.workspace')).toBe('4');
 		expect(goto).toHaveBeenCalledTimes(1);

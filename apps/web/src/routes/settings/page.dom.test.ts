@@ -76,7 +76,7 @@ describe('the settings tab row in the lighter look (#106)', () => {
 		render(Page, { context: ctx.context });
 		expect(screen.getByRole('tab', { name: 'Layout' }).getAttribute('aria-selected')).toBe('true');
 		await waitFor(() =>
-			expect(goto).toHaveBeenCalledWith('/settings?tab=layout#bottom-bar', { replaceState: true, keepFocus: true, noScroll: true })
+			expect(goto).toHaveBeenCalledWith('/settings?tab=layout#bottom-bar', { replace: true, reset: false })
 		);
 	});
 

@@ -72,12 +72,12 @@
 	$effect(() => {
 		const raw = page.url.searchParams.get('tab');
 		if (raw !== null && Object.hasOwn(RENAMED_TABS, raw)) {
-			void goto(`${settingsTabHref(RENAMED_TABS[raw])}${page.url.hash}`, { replaceState: true, keepFocus: true, noScroll: true });
+			void goto(`${settingsTabHref(RENAMED_TABS[raw])}${page.url.hash}`, { replace: true, reset: false });
 		}
 	});
 	async function selectTab(tab: SettingsTab): Promise<void> {
 		if (tab !== activeTab) {
-			await goto(settingsTabHref(tab), { replaceState: true, keepFocus: true, noScroll: true });
+			await goto(settingsTabHref(tab), { replace: true, reset: false });
 		}
 	}
 

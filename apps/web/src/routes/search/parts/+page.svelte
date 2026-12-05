@@ -78,7 +78,7 @@
 
 	function go(next: Selection): void {
 		showAllResults = false;
-		goto(partsHref(next), { keepFocus: true, noScroll: true }).catch(() => {});
+		goto(partsHref(next), { reset: false }).catch(() => {});
 	}
 
 	function submitTyped(event: SubmitEvent): void {

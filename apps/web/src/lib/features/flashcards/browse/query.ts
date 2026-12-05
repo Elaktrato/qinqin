@@ -225,7 +225,7 @@ export const FILTERS: readonly FilterDef[] = [
 const WRITE_ORDER = ['q', 'deck', 'kind', 'state', 'due', 'lapses', 'leech', 'level', 'tag'];
 
 /** parseQuery reads an address query (with or without '?'); unknown parameters and values are dropped. */
-export function parseQuery(search: string | URLSearchParams): BrowseQuery {
+export function parseQuery(search: string | Pick<URLSearchParams, 'get' | 'getAll'>): BrowseQuery {
 	const params = typeof search === 'string' ? new URLSearchParams(search.startsWith('?') ? search.slice(1) : search) : search;
 	const q = emptyQuery();
 	for (const filter of FILTERS) filter.read(params.getAll(filter.param), q);

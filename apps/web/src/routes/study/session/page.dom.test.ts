@@ -977,7 +977,7 @@ describe('leaving the session (the study modal)', () => {
 
 	it('without a running session it opens the study modal in place of the old address', async () => {
 		render(Page, { context: ctx.context });
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/study', { replaceState: true }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/study', { replace: true }));
 	});
 
 	it('an empty session goes back where it was started and opens the modal', async () => {

@@ -135,14 +135,14 @@
 	}
 
 	function go(target: string): void {
-		// keepFocus: the arrow is still there after the week changed, so focus
+		// reset: false: the arrow is still there after the week changed, so focus
 		// stays on it instead of falling to the page.
-		void goto(weekHref(target, today), { keepFocus: true, noScroll: true }).catch(() => {});
+		void goto(weekHref(target, today), { reset: false }).catch(() => {});
 	}
 
 	$effect(() => {
 		const href = weekRedirect(param, today);
-		if (href !== null) void goto(href, { replaceState: true, keepFocus: true, noScroll: true }).catch(() => {});
+		if (href !== null) void goto(href, { replace: true, reset: false }).catch(() => {});
 	});
 	$effect(() => {
 		void load(workspaceId, language, monday);
