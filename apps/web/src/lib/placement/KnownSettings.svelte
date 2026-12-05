@@ -191,7 +191,7 @@
 	const day = (iso: string): string => (iso === '' ? '' : formatDay(iso.slice(0, 10)));
 </script>
 
-<Section title={t('settings.known.title')} headingId="known" focusable>
+<Section title={t('settings.known.markTitle')} headingId="known" focusable>
 	<p class="hint">{t('settings.known.hint')}</p>
 
 	{#if loadFailed}

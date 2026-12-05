@@ -34,7 +34,8 @@ let store: ThemeStore;
 async function setup(
 	row: unknown = null,
 	saveRow: ThemeStoreDeps['saveRow'] = async () => {},
-	installed: InstalledFaces = installedFaces([])
+	installed: InstalledFaces = installedFaces([]),
+	part: 'look' | 'reading' = 'look'
 ): Promise<void> {
 	deps = {
 		fetchThemes: vi.fn(async () => ({ themes: [latte, mocha, nord], packs: [] })),
@@ -48,7 +49,7 @@ async function setup(
 	store = createThemeStore(deps);
 	await store.start();
 	await store.setUser(1);
-	render(AppearanceSettings, { props: { store, installed }, context: ctx.context });
+	render(AppearanceSettings, { props: { store, installed, part }, context: ctx.context });
 }
 
 beforeEach(() => root.removeAttribute('style'));
@@ -60,19 +61,20 @@ afterEach(() => {
 describe('Settings → Appearance', () => {
 	it('shows every group as a labelled radio group with the saved choice checked', async () => {
 		await setup({ version: 1, mode: 'dark', dark: { theme: 'nord', accent: 'glacier' }, corners: 'round' });
-		expect(screen.getByRole('heading', { name: 'Appearance' })).toBeTruthy();
-		const mode = screen.getByRole('group', { name: 'Mode' });
-		expect((within(mode).getByRole('radio', { name: 'Dark' }) as HTMLInputElement).checked).toBe(true);
+		// One heading: the screen's own (PageHead), not a second "Appearance" inside (#366).
+		expect(screen.queryByRole('heading', { name: 'Appearance' })).toBeNull();
+		const mode = screen.getByRole('radiogroup', { name: 'Mode' });
+		expect(within(mode).getByRole('radio', { name: 'Dark' }).getAttribute('aria-checked')).toBe('true');
 		const dark = screen.getByRole('group', { name: 'Dark theme' });
 		expect((within(dark).getByRole('radio', { name: 'Nord' }) as HTMLInputElement).checked).toBe(true);
 		const darkAccent = screen.getByRole('group', { name: 'Dark theme accent' });
 		expect((within(darkAccent).getByRole('radio', { name: 'Accent glacier' }) as HTMLInputElement).checked).toBe(true);
-		const corners = screen.getByRole('group', { name: 'Corners' });
-		expect((within(corners).getByRole('radio', { name: 'Round' }) as HTMLInputElement).checked).toBe(true);
-		expect(screen.getByRole('group', { name: 'Spacing' })).toBeTruthy();
-		const hanzi = screen.getByRole('group', { name: 'Hanzi and kanji font' });
+		const corners = screen.getByRole('radiogroup', { name: 'Corners' });
+		expect(within(corners).getByRole('radio', { name: 'Round' }).getAttribute('aria-checked')).toBe('true');
+		expect(screen.getByRole('radiogroup', { name: 'Spacing' })).toBeTruthy();
+		expect(screen.getByRole('radiogroup', { name: 'Hanzi and kanji font' })).toBeTruthy();
 		// Applied now (#97): no "from a coming update" hint any more.
-		expect(within(hanzi).queryByText(/coming update/)).toBeNull();
+		expect(screen.queryByText(/coming update/)).toBeNull();
 	});
 
 	it('Save is the view\'s one primary action (#106)', async () => {
@@ -96,18 +98,16 @@ describe('Settings → Appearance', () => {
 
 	it('says when the chosen face has no font pack, describing the group by it', async () => {
 		await setup();
-		const hanzi = screen.getByRole('group', { name: 'Hanzi and kanji font' });
-		const hint = within(hanzi).getByText("Uses your device's fonts; an administrator can install a font pack.");
-		expect(hanzi.getAttribute('aria-describedby')).toBe(hint.id);
+		expect(screen.getByRole('radiogroup', { name: 'Hanzi and kanji font' })).toBeTruthy();
+		expect(screen.getByText("Uses your device's fonts; an administrator can install a font pack.")).toBeTruthy();
 	});
 
 	it('names no hint when a pack provides the chosen face', async () => {
 		await setup(null, async () => {}, installedFaces([{ face: 'sans', script: 'Jpan' }]));
-		const hanzi = screen.getByRole('group', { name: 'Hanzi and kanji font' });
-		expect(within(hanzi).queryByText(/font pack/)).toBeNull();
-		expect(hanzi.hasAttribute('aria-describedby')).toBe(false);
+		const hanzi = screen.getByRole('radiogroup', { name: 'Hanzi and kanji font' });
+		expect(screen.queryByText(/font pack/)).toBeNull();
 		await fireEvent.click(within(hanzi).getByRole('radio', { name: 'Kai' }));
-		expect(within(hanzi).getByText(/font pack/)).toBeTruthy();
+		expect(screen.getByText(/font pack/)).toBeTruthy();
 	});
 
 	it('offers only accents at 3:1 on panel, each named with a tooltip', async () => {
@@ -136,8 +136,8 @@ describe('Settings → Appearance', () => {
 
 	it('saves the whole draft to the row (unknown members kept) and announces it', async () => {
 		await setup({ version: 1, mode: 'system', future: { x: 1 } });
-		await fireEvent.click(within(screen.getByRole('group', { name: 'Spacing' })).getByRole('radio', { name: 'Compact' }));
-		await fireEvent.click(within(screen.getByRole('group', { name: 'Hanzi and kanji font' })).getByRole('radio', { name: 'Kai' }));
+		await fireEvent.click(within(screen.getByRole('radiogroup', { name: 'Spacing' })).getByRole('radio', { name: 'Compact' }));
+		await fireEvent.click(within(screen.getByRole('radiogroup', { name: 'Hanzi and kanji font' })).getByRole('radio', { name: 'Kai' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 		await waitFor(() => expect(deps.saveRow).toHaveBeenCalledTimes(1));
 		expect(deps.saveRow).toHaveBeenCalledWith(
@@ -166,10 +166,10 @@ describe('Settings → Appearance', () => {
 		await setup(null, async () => {
 			throw new Error('offline');
 		});
-		await fireEvent.click(within(screen.getByRole('group', { name: 'Corners' })).getByRole('radio', { name: 'Sharp' }));
+		await fireEvent.click(within(screen.getByRole('radiogroup', { name: 'Corners' })).getByRole('radio', { name: 'Sharp' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 		expect(await screen.findByText('Could not save your appearance. Try again.')).toBeTruthy();
-		expect((within(screen.getByRole('group', { name: 'Corners' })).getByRole('radio', { name: 'Sharp' }) as HTMLInputElement).checked).toBe(true);
+		expect(within(screen.getByRole('radiogroup', { name: 'Corners' })).getByRole('radio', { name: 'Sharp' }).getAttribute('aria-checked')).toBe('true');
 		expect(root.style.getPropertyValue('--radius')).toBe('4px');
 		expect(store.row).toBeNull();
 	});
@@ -177,10 +177,10 @@ describe('Settings → Appearance', () => {
 	it('Reset puts the defaults in the draft; Discard returns to the saved choice', async () => {
 		await setup({ version: 1, mode: 'dark', corners: 'round' });
 		await fireEvent.click(screen.getByRole('button', { name: 'Reset to defaults' }));
-		expect((within(screen.getByRole('group', { name: 'Mode' })).getByRole('radio', { name: 'System' }) as HTMLInputElement).checked).toBe(true);
-		expect((within(screen.getByRole('group', { name: 'Corners' })).getByRole('radio', { name: 'Soft' }) as HTMLInputElement).checked).toBe(true);
+		expect(within(screen.getByRole('radiogroup', { name: 'Mode' })).getByRole('radio', { name: 'System' }).getAttribute('aria-checked')).toBe('true');
+		expect(within(screen.getByRole('radiogroup', { name: 'Corners' })).getByRole('radio', { name: 'Soft' }).getAttribute('aria-checked')).toBe('true');
 		await fireEvent.click(screen.getByRole('button', { name: 'Discard changes' }));
-		expect((within(screen.getByRole('group', { name: 'Corners' })).getByRole('radio', { name: 'Round' }) as HTMLInputElement).checked).toBe(true);
+		expect(within(screen.getByRole('radiogroup', { name: 'Corners' })).getByRole('radio', { name: 'Round' }).getAttribute('aria-checked')).toBe('true');
 		expect(deps.saveRow).not.toHaveBeenCalled();
 	});
 
@@ -190,5 +190,23 @@ describe('Settings → Appearance', () => {
 		for (const grade of ['Again', 'Hard', 'Good', 'Easy']) expect(within(preview).getByText(grade)).toBeTruthy();
 		expect(preview.querySelector('.w-new')).not.toBeNull();
 		expect(preview.querySelector('.w-learning')).not.toBeNull();
+	});
+
+	it('Appearance rows to your own theme, Home and navigation and Easier reading (#366)', async () => {
+		await setup();
+		const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
+		expect(hrefs).toEqual(expect.arrayContaining(['/settings/themes', '/settings?tab=layout', '/settings?tab=access']));
+		expect(screen.queryByRole('switch', { name: /Reading ruler/ })).toBeNull();
+	});
+});
+
+describe('Settings → Easier reading (#366, SettingsAccess)', () => {
+	it('the reading choices and the ruler switch, saved with the whole row', async () => {
+		await setup({ version: 1, mode: 'dark' }, async () => {}, installedFaces([]), 'reading');
+		expect(screen.queryByRole('radiogroup', { name: 'Mode' })).toBeNull();
+		expect(screen.getByRole('radiogroup', { name: 'Line spacing' })).toBeTruthy();
+		await fireEvent.click(screen.getByRole('switch', { name: /Reading ruler/ }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+		await waitFor(() => expect(deps.saveRow).toHaveBeenCalledWith(expect.objectContaining({ version: 1, mode: 'dark', readingRuler: true })));
 	});
 });

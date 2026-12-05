@@ -5,7 +5,7 @@
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { getMyStorage, type MyStorage } from '#lib/api/adminStorage.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { Section } from '#lib/ui/index.ts';
+	import { Row, Section } from '#lib/ui/index.ts';
 	import { CATEGORY_LABELS } from '#lib/admin/storageView.ts';
 	import { manageLink, usageLine, usageNotice } from '#lib/admin/quotaView.ts';
 
@@ -24,52 +24,53 @@
 	});
 </script>
 
-<Section title={t('settings.account.storage.title')}>
-	{#if error}<p class="error" role="alert">{error}</p>{/if}
-	{#if mine}
-		{#if notice}
-			<p class={notice.level} role={notice.level === 'full' ? 'alert' : 'status'} data-testid="storage-notice">{notice.text}</p>
-		{/if}
-		<p data-testid="my-storage-total">{t('settings.account.storage.total', { size: usageLine(mine.totalBytes, mine.totalLimitBytes) })}</p>
-		<ul>
-			{#each mine.categories as c (c.id)}
-				{@const label = c.id === 'dictionaries' ? t('settings.account.storage.dictionaries') : CATEGORY_LABELS[c.id]}
-				<li>
-					<span>
-						{#if manageLink(c.id)}<a href={manageLink(c.id)}>{label}</a>{:else}{label}{/if}
-						{#if !c.counted}<span class="muted">{t('settings.account.storage.notCounted')}</span>{/if}
-					</span>
-					<span class="size">{usageLine(c.bytes, c.limitBytes)}</span>
-				</li>
-			{/each}
-		</ul>
-		<p class="muted">{t('settings.account.storage.hint')}</p>
+<!-- Settings → Account → Your files (#366, the AccountFiles board): the total in large, then "What uses it" as rows
+     (each kind's size, a link where it is managed). -->
+{#if error}<p class="error" role="alert">{error}</p>{/if}
+{#if mine}
+	<p class="total" data-testid="my-storage-total">{usageLine(mine.totalBytes, mine.totalLimitBytes)}</p>
+	{#if notice}
+		<p class="notice {notice.level}" role={notice.level === 'full' ? 'alert' : 'status'} data-testid="storage-notice">{notice.text}</p>
 	{/if}
-</Section>
+	<Section title={t('settings.account.storage.uses')}>
+		{#each mine.categories as c (c.id)}
+			{@const label = c.id === 'dictionaries' ? t('settings.account.storage.dictionaries') : CATEGORY_LABELS[c.id]}
+			<Row
+				{label}
+				sub={c.counted ? undefined : t('settings.account.storage.notCounted')}
+				value={usageLine(c.bytes, c.limitBytes)}
+				href={manageLink(c.id) ?? undefined}
+			/>
+		{/each}
+	</Section>
+	<p class="hint">{t('settings.account.storage.hint')}</p>
+{/if}
 
 <style>
-	ul {
-		list-style: none;
-		margin: 0;
-		padding: 0;
+	.total {
+		margin: 0 0 var(--space-3);
+		font-size: var(--font-size-xl);
+		font-weight: var(--weight-heavy);
 	}
-	li {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: var(--space-2);
-		padding: var(--space-1) 0;
-		overflow-wrap: anywhere;
+
+	.notice {
+		margin: 0 0 var(--space-3);
+		padding-inline-start: var(--space-2);
+		border-inline-start: 3px solid var(--warn);
 	}
-	.size {
-		font-variant-numeric: tabular-nums;
+
+	.notice.full {
+		border-inline-start-color: var(--bad);
 	}
-	.muted {
+
+	.hint {
+		margin: var(--space-3) 0 0;
 		color: var(--readable-muted);
-		font-size: var(--font-size-label);
+		font-size: var(--font-size-s);
 	}
-	.near,
-	.full {
-		font-weight: var(--weight-strong);
+
+	.error {
+		margin: 0;
+		color: var(--readable-bad);
 	}
 </style>

@@ -4,7 +4,7 @@ How qinqin looks is yours to choose: a colour theme for light and one for dark, 
 
 ## Where to change it
 
-- **Settings → Appearance** (`/settings?tab=appearance`) holds every option.
+- **Settings → Appearance and layout** (`/settings?tab=appearance`) holds the look: mode, themes, accents, the water, corners, spacing and the hanzi and kanji font; its row **Easier reading** (`/settings?tab=access`) holds the reading settings below. Each screen saves the whole choice with **Save**; **Reset to defaults** and **Discard changes** are text at the bottom.
 - **Theme** in the account menu (your avatar, top right; in the phone drawer at the bottom) is a quick switch: it opens a list of the themes of the mode you see right now, each with a small swatch of its colours, plus **Appearance settings…**. Picking one saves it at once and keeps your accent when the new theme offers it. **Back** (or the left arrow key) returns to the account menu; Escape closes it.
 
 ## Mode, light theme and dark theme
@@ -40,7 +40,7 @@ A fresh account starts on **qinqin Day** (accent azure) and **qinqin Night** (ac
 
 ## Reading
 
-Settings for reading comfort, for example with dyslexia or low vision (#234). Like everything on this page they belong to your account and apply on every device.
+Settings for reading comfort, for example with dyslexia or low vision (#234), on Settings → Appearance and layout → **Easier reading**. Like everything on this page they belong to your account and apply on every device.
 
 - **Interface text size**: 100 %, 115 %, 130 % or 150 % of your browser's own text size: menus, buttons, meanings, everything. Browser zoom still works on top.
 - **Study text size**: 100 % to 200 %, for the Chinese and Japanese text you read: the reader, the study cards, the word in the lookup popup and on entry pages. A headword that is already large (a card's word, an entry page's head) grows at most 1.5 times. Lists and tags follow the interface size.
@@ -67,7 +67,7 @@ A theme switch you make fades the colours over briefly; with reduced motion aske
 
 ## Your own themes
 
-**Settings → Appearance → Make your own theme** opens the theme editor (`/settings/themes`).
+**Settings → Appearance and layout → Make your own theme** opens the theme editor (`/settings/themes`).
 
 - **Start from** any theme: one of yours is changed in place; any other becomes a new copy ("Nord (my copy)").
 - Change each colour with the colour picker or by typing six hex digits (`#1e1e2e`; `#abc` and capitals are read too).

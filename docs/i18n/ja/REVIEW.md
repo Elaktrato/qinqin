@@ -1366,3 +1366,15 @@ Seventeen keys (`lookups.when.*`, `lookups.emptyTitle`, `lookups.emptyText`, `lo
   explanation, not a request (R2's 「…または検索結果を開くと、ここに記録されます。」).
 - R1 only, taken: `lookups.open` 「{word}を辞書で開く」; `lookups.deckSheet.add` 「「{deck}」に追加」;
   `stats.map.tapAgainStats` 「もう一度タップすると、この字の統計を開きます。」.
+## Settings, part 2: the account's screens, Easier reading, time off, scheduling, adding a dictionary (2026-12-05, #366)
+The same sixty-seven keys as de, read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no
+tools). **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `account.mfa.codesLeft` 「残りのコード数」; `account.mfa.emailCodes` 「メール認証コード」; `account.mfa.recoveryNote` in
+  separate sentences; `settings.account.password.signOutOthers` without する; `settings.account.sessions.sub` with a colon
+  before {lastActive}; `settings.account.storage.uses` 「使用容量の内訳」 (R2); `settings.dictionaryAdd.entries` as ICU plural
+  (R2's 件); `holdsBoth`/`holdsTerms` 「単語」; `languageNeeded` ending 「言語を選択してください」; `noRoom` in two sentences
+  (R2); `packSub` 「qinqin辞書パック形式・全員向け。…」 (R2); `settings.screens.twostep` 「2段階認証」 (the term used across the
+  catalogue); `settings.tokens.yours` 「発行済みのトークン」; `settings.screens.files`/`yourdata` without あなた (R2's 自分の,
+  matching 「自分」 for Me); `settings.screens.known` 「既習の範囲」 (R1).
+- R1 only, taken: `signOutOthersSub` 「…おそれがある場合におすすめです」; the FSRS hint with 「復習履歴」「記憶の傾向」.
+- R2 only, not taken: `settings.account.password.forgot` as a question — kept as a link label.

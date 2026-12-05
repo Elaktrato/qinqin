@@ -53,7 +53,7 @@
 		<h2 id="level-check-offer-title">{t('app.home.levelCheckTitle')} <Chip tone="accent">{t('settings.levelCheck.experimental')}</Chip></h2>
 		<p>{t('app.home.levelCheckText')}</p>
 		<div class="row">
-			<a class="open" href="/settings?tab=study#level-check">{t('app.home.levelCheckAction')}</a>
+			<a class="open" href="/settings?tab=known#level-check">{t('app.home.levelCheckAction')}</a>
 			<Button variant="plain" onclick={later}>{t('app.home.levelCheckLater')}</Button>
 		</div>
 	</section>

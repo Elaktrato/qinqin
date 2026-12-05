@@ -25,7 +25,7 @@ test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 test.describe.configure({ timeout: 120_000 });
 
 /** The learner's Settings screens (lib/settings/tabs.ts SETTINGS_SCREENS; Admin is the administrator's; the dictionary page needs an id). */
-const LEARNER_TABS = ['account', 'privacy', 'study', 'studymore', 'display', 'aids', 'sound', 'features', 'ai', 'appearance', 'layout', 'notifications', 'keyboard', 'workspaces', 'data', 'dictionary-add', 'about'];
+const LEARNER_TABS = ['account', 'password', 'twostep', 'tokens', 'signin', 'files', 'yourdata', 'privacy', 'study', 'known', 'timeoff', 'scheduling', 'studymore', 'display', 'aids', 'sound', 'features', 'ai', 'appearance', 'access', 'layout', 'notifications', 'keyboard', 'workspaces', 'data', 'dictionary-add', 'about'];
 /** The admin area's pages (ADMIN_SECTIONS in lib/admin/sections.ts, #367; '' is the home; user needs an id). */
 const ADMIN_SECTIONS = ['', 'dashboard', 'audit', 'users', 'user-new', 'overview', 'roles', 'groups', 'signups', 'security', 'signin', 'email', 'backup', 'updates', 'health', 'defaults', 'storage', 'reports', 'announcements', 'inactivity', 'languages', 'ai'];
 
@@ -423,10 +423,10 @@ test('a new leech fits a 360 px phone: the note in the session, the summary, the
 		await expectNoSidewaysScroll(page, '/flashcards/cards?leech=1 (filters)');
 		await page.keyboard.press('Escape');
 	});
-	await test.step('/settings?tab=study: the leech settings', async () => {
-		await open(page, '/settings?tab=study');
+	await test.step('/settings?tab=scheduling: the leech settings', async () => {
+		await open(page, '/settings?tab=scheduling');
 		await expect(page.locator('[data-leech-settings]').getByLabel(msg('settings.leeches.threshold'))).toBeVisible();
-		await expectNoSidewaysScroll(page, '/settings?tab=study (leeches)');
+		await expectNoSidewaysScroll(page, '/settings?tab=scheduling (leeches)');
 	});
 });
 

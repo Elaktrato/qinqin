@@ -91,7 +91,7 @@
 				onchange={(e) => (picked = e.currentTarget.value)}
 			/>
 		</div>
-		<Button variant="primary" disabled={busy || selected === current} onclick={() => apply(selected)}
+		<Button disabled={busy || selected === current} onclick={() => apply(selected)}
 			>{t('settings.studyDay.change')}</Button
 		>
 	</div>

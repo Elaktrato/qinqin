@@ -116,7 +116,7 @@ describe('YourData', () => {
 		await fireEvent.input(screen.getByLabelText(/Type your username/), { target: { value: 'alice' } });
 		const restore = screen.getByRole('button', { name: 'Restore' }) as HTMLButtonElement;
 		expect(restore.disabled).toBe(true);
-		await fireEvent.click(screen.getByLabelText(/Drop them and restore the rest/));
+		await fireEvent.click(screen.getByRole('switch', { name: /Drop them and restore the rest/ }));
 		expect(restore.disabled).toBe(true);
 		await fireEvent.input(screen.getByLabelText(/Authenticator or recovery code/), { target: { value: '123456' } });
 		expect(restore.disabled).toBe(false);

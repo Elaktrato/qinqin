@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #366 part 2 — dictionaries: the read-back before adding one (contract 151)
+
+- **New routes `POST /api/account/dictionaries/check` and `POST /api/groups/{id}/dictionaries/check`**
+  (`yomitan/README.md`, Scopes): a dry run of the personal and group Yomitan import. The same upload, gate
+  (`importDictionaries`; the group's group admins) and checks, every row parsed; it answers the format, name, version,
+  language and the file's own language, licence, attribution, the term and kanji counts, the bytes it would count and
+  whether they fit the quota. It stores nothing. `auth/permissions.json`, `maintenance/routes.json` (class `read`),
+  `group-permissions/keys.json` and the service worker's route fixture list them.
+
 ## #363 — milestones: next up, the Milestones page (contract 150)
 
 - **New `milestones/next-up.json`**: the Milestones page's "Next up": of the log families (reviews, words studied, the

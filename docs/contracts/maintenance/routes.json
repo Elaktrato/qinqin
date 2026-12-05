@@ -1102,6 +1102,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/account/dictionaries/check",
+			"class": "read"
+		},
+		{
 			"pattern": "POST /api/account/email/resend",
 			"class": "write"
 		},
@@ -1528,6 +1532,10 @@
 		{
 			"pattern": "POST /api/groups/{id}/dictionaries",
 			"class": "write"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/dictionaries/check",
+			"class": "read"
 		},
 		{
 			"pattern": "POST /api/groups/{id}/invites",

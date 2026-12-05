@@ -41,7 +41,7 @@ Each deck admits at most N new cards (default 20) and N reviews (default 200) pe
 
 ## Vacation mode
 
-Settings, Study, Vacation freezes your reviews while you are away. On a vacation day nothing is due and no new cards are offered, your streak is neither extended nor broken, and when you come back there is no pile of overdue cards: the scheduler measures the time since your last review without the vacation days. Your review log is never rewritten, and ending a vacation early only changes its end date.
+Settings → Study → Time off freezes your reviews while you are away. On a vacation day nothing is due and no new cards are offered, your streak is neither extended nor broken, and when you come back there is no pile of overdue cards: the scheduler measures the time since your last review without the vacation days. Your review log is never rewritten, and ending a vacation early only changes its end date.
 
 - A vacation applies to all workspaces or the ones you choose, starts now or on a date, and ends on a date or when you end it.
 - "Start now" after you studied today starts tomorrow, so what you did today stays as recorded.
@@ -50,7 +50,7 @@ Settings, Study, Vacation freezes your reviews while you are away. On a vacation
 - A [daily goal](Daily-goals) and its goal streak are paused on vacation days, like the review streak.
 - The [weekly summary](Weekly-summary) marks vacation days in its day strip and leaves them out of days active and goal days; what you did on them still counts in the totals.
 
-All days here are your learner's day in your time zone (Settings, Study); see [Settings tour](Settings-tour).
+All days here are your learner's day in your time zone (Settings → Study); see [Settings tour](Settings-tour).
 
 ## For client implementers
 

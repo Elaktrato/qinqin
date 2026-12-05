@@ -4,7 +4,7 @@
 	import Dialog from '#lib/ui/Dialog.svelte';
 	import Field from '#lib/ui/Field.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
-	import Panel from '#lib/ui/Panel.svelte';
+	import InlineChoice from '#lib/ui/InlineChoice.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { apiErrorBody } from '#lib/api/client.ts';
@@ -39,7 +39,8 @@
 	let passwordInput = $state<HTMLInputElement | undefined>(undefined);
 	let codeInput = $state<HTMLInputElement | undefined>(undefined);
 	let name = $state('');
-	let scope = $state<'read' | 'write'>('read');
+	let scopeValue = $state('read');
+	const scope = $derived<'read' | 'write'>(scopeValue === 'write' ? 'write' : 'read');
 	let workspace = $state('');
 	// The form starts at the server's default lifetime; it is read once.
 	// svelte-ignore state_referenced_locally
@@ -120,7 +121,7 @@
 >
 	{#if token}
 		<div class="stack">
-			<Panel raised class="token-panel">
+			<div class="token">
 				<Field
 					label={t('settings.tokens.created.title')}
 					readonly
@@ -131,7 +132,7 @@
 					<IconButton icon="copy" label={t('common.action.copy')} onclick={copy} />
 					<span role="status">{copied ? t('common.action.copied') : ''}</span>
 				</div>
-			</Panel>
+			</div>
 			<p class="warn">
 				<Msg key="settings.tokens.created.once">{#snippet strong(text: string)}<strong>{text}</strong>{/snippet}</Msg>
 			</p>
@@ -148,11 +149,14 @@
 				maxlength={64}
 				autocomplete="off"
 			/>
-			<fieldset>
-				<legend>{t('settings.tokens.colAccess')}</legend>
-				<label class="check"><input type="radio" name="{uid}-scope" value="read" bind:group={scope} /> {scopeText('read')}</label>
-				<label class="check"><input type="radio" name="{uid}-scope" value="write" bind:group={scope} /> {scopeText('write')}</label>
-			</fieldset>
+			<InlineChoice
+				label={t('settings.tokens.colAccess')}
+				bind:value={scopeValue}
+				options={[
+					{ value: 'read', label: scopeText('read') },
+					{ value: 'write', label: scopeText('write') }
+				]}
+			/>
 			<Select
 				label={t('settings.tokens.create.workspace')}
 				bind:value={workspace}
@@ -197,7 +201,7 @@
 		{#if token}
 			<Button variant="primary" onclick={finish}>{t('settings.tokens.created.done')}</Button>
 		{:else}
-			<Button onclick={finish} disabled={busy}>{t('common.action.cancel')}</Button>
+			<Button variant="plain" tone="muted" onclick={finish} disabled={busy}>{t('common.action.cancel')}</Button>
 			<Button type="submit" form="{uid}-form" variant="primary" {busy}
 				>{busy ? t('settings.tokens.create.creating') : t('settings.tokens.create.submit')}</Button
 			>
@@ -211,16 +215,9 @@
 		gap: var(--space-3);
 	}
 
-	label.check {
-		display: flex;
-		gap: var(--space-2);
-		align-items: center;
-		min-height: var(--hit);
-	}
-
-	fieldset {
+	.token {
 		display: grid;
-		gap: var(--space-1);
+		gap: var(--space-2);
 	}
 
 	.mono {

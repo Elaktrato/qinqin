@@ -10,7 +10,7 @@
 	import Avatar from '#lib/frame/Avatar.svelte';
 	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
 	import { Button, Row, Section } from '#lib/ui/index.ts';
-	import { SETTINGS_LIST, screenLabel, settingsHref, type SettingsScreen } from './tabs';
+	import { ACCOUNT_SCREENS, SETTINGS_LIST, screenLabel, settingsHref, type SettingsScreen } from './tabs';
 
 	let { current = null, heading = 1 }: { current?: SettingsScreen | null; heading?: 1 | 2 } = $props();
 
@@ -33,7 +33,7 @@
 
 <div class="settings-list">
 	<svelte:element this={`h${heading}`} class="title">{t('settings.title')}</svelte:element>
-	<Row label={name} sub={t('settings.list.accountSub')} href={settingsHref('account')} current={current === 'account' || current === 'privacy'}>
+	<Row label={name} sub={t('settings.list.accountSub')} href={settingsHref('account')} current={current !== null && (current === 'account' || ACCOUNT_SCREENS.includes(current))}>
 		{#snippet lead()}<Avatar {name} size="l" src={picture} />{/snippet}
 	</Row>
 	{#each SETTINGS_LIST(admin) as section (section.id)}

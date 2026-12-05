@@ -10,6 +10,7 @@ vi.mock('#lib/i18n/reloadPage.ts', () => ({ reloadPage: vi.fn() }));
 
 import { ApiError, api } from '#lib/api/client.ts';
 import { primaryActions } from '#lib/ui/testing/primary.ts';
+import AccountPassword from './AccountPassword.svelte';
 import AccountSettings from './AccountSettings.svelte';
 import { reloadPage } from '#lib/i18n/reloadPage.ts';
 import { MIRROR_KEY } from '#lib/i18n/interfaceLanguage.ts';
@@ -51,6 +52,7 @@ beforeEach(() => {
 		if (url === '/api/account/storage') return { categories: [], totalBytes: 0, totalLimitBytes: 0, near: [], full: [] };
 		if (url.startsWith('/api/account/sessions/') && opts?.method === 'DELETE') return undefined;
 		if (url === '/api/account/sessions/revoke') return { revoked: 1 };
+		if (url === '/api/account/email/change') return { emailChange: null };
 		if (url === '/api/account/tokens' && !opts?.method) return { accessTokens: tokens };
 		if (url === '/api/me/interface-language' && opts?.method === 'PUT') return (opts as { body: unknown }).body;
 		throw new Error(`unexpected ${url}`);
@@ -69,11 +71,10 @@ async function fillPassword(current: string, next: string, confirm: string) {
 
 describe('Settings → Account: password', () => {
 	it('signs out other sessions by default', async () => {
-		render(AccountSettings, { context: ctx.context });
-		expect((screen.getByLabelText('Sign out my other sessions') as HTMLInputElement).checked).toBe(true);
+		render(AccountPassword, { context: ctx.context });
+		expect(screen.getByRole('switch', { name: /Sign out on other devices/ }).getAttribute('aria-checked')).toBe('true');
 		await fillPassword('secret-pass-alice', 'A-new-long-password1', 'A-new-long-password1');
 		await fireEvent.click(screen.getByRole('button', { name: 'Change password' }));
-		// The profile picture has a status line of its own: find the password's.
 		await waitFor(() => expect(screen.getAllByRole('status').some((s) => s.textContent?.includes('Password changed'))).toBe(true));
 		const call = vi.mocked(api).mock.calls.find(([u]) => u === '/api/account/password');
 		expect(call?.[1]).toMatchObject({
@@ -83,8 +84,8 @@ describe('Settings → Account: password', () => {
 	});
 
 	it('can keep the other sessions', async () => {
-		render(AccountSettings, { context: ctx.context });
-		await fireEvent.click(screen.getByLabelText('Sign out my other sessions'));
+		render(AccountPassword, { context: ctx.context });
+		await fireEvent.click(screen.getByRole('switch', { name: /Sign out on other devices/ }));
 		await fillPassword('secret-pass-alice', 'A-new-long-password1', 'A-new-long-password1');
 		await fireEvent.click(screen.getByRole('button', { name: 'Change password' }));
 		await waitFor(() => expect(vi.mocked(api).mock.calls.some(([u]) => u === '/api/account/password')).toBe(true));
@@ -96,10 +97,11 @@ describe('Settings → Account: password', () => {
 		vi.mocked(api).mockImplementation((async (url: string) => {
 			if (url === '/api/account/sessions') return list;
 			if (url === '/api/account/tokens') return { accessTokens: [] };
+			if (url === '/api/auth/options') return { emailPolicy: 'off' };
 			if (url === '/api/account/storage') return { categories: [], totalBytes: 0, totalLimitBytes: 0, near: [], full: [] };
 			throw new ApiError(403, JSON.stringify({ error: 'wrong_password', message: 'x' }));
 		}) as never);
-		render(AccountSettings, { context: ctx.context });
+		render(AccountPassword, { context: ctx.context });
 		await fillPassword('nope', 'A-new-long-password1', 'A-new-long-password1');
 		await fireEvent.click(screen.getByRole('button', { name: 'Change password' }));
 		expect((await screen.findByRole('alert')).textContent).toBe('The current password is wrong.');
@@ -108,52 +110,55 @@ describe('Settings → Account: password', () => {
 	});
 
 	it('checks the new password locally and sends nothing', async () => {
-		render(AccountSettings, { context: ctx.context });
+		render(AccountPassword, { context: ctx.context });
 		await fillPassword('secret-pass-alice', 'short', 'short');
 		await fireEvent.click(screen.getByRole('button', { name: 'Change password' }));
 		expect((await screen.findByRole('alert')).textContent).toBe('Use at least 12 characters.');
 		expect(vi.mocked(api).mock.calls.some(([u]) => u === '/api/account/password')).toBe(false);
 	});
-});
 
-describe('Settings → Account: sections in the lighter look (#106)', () => {
-	it('has one primary per saving section and underline fields', () => {
-		render(AccountSettings, { context: ctx.context });
-		const password = screen.getByRole('region', { name: 'Password' });
-		expect(primaryActions(password)).toHaveLength(1);
-		expect(within(password).getByRole('button', { name: 'Change password' }).className).toContain('primary');
+	it('has one primary and underline fields; says the access tokens go too when there are any', async () => {
+		tokens = [{ id: 1, name: 'cron', hint: 'abcdef', scope: 'read', workspaceId: null, createdAt: 't', expiresAt: null, lastUsedAt: null, expired: false }];
+		const { container } = render(AccountPassword, { context: ctx.context });
+		expect(primaryActions(container)).toHaveLength(1);
 		expect(screen.getByLabelText('Current password').closest('.field')).toBeTruthy();
-		expect(screen.getByLabelText('New password').closest('.field')).toBeTruthy();
-		const language = screen.getByRole('region', { name: 'Language' });
-		expect(primaryActions(language)).toHaveLength(1);
-		expect(screen.getByLabelText('Interface language').closest('.field')).toBeTruthy();
-		const deleteSection = screen.getByRole('region', { name: 'Delete account' });
-		const open = within(deleteSection).getByRole('button', { name: 'Delete my account…' });
-		expect(open.className).toContain('danger');
-		expect(open.className).not.toContain('primary');
-	});
-
-	it('renders the session list as a .ui-table', async () => {
-		render(AccountSettings, { context: ctx.context });
-		const table = await screen.findByRole('table', { name: 'Signed-in devices' });
-		expect(table.className).toContain('ui-table');
+		expect(await screen.findByText('Your access tokens are revoked too.')).toBeTruthy();
 	});
 });
 
-describe('Settings → Account: sessions', () => {
-	it('lists sessions in an accessible table and hides revoke on this device', async () => {
+describe('Settings → Account: the list (#366 SettingsAccount board)', () => {
+	it('rows to the account’s own screens; the address shortened', async () => {
+		ctx.app.auth.set({ token: 'tok', user: { ...me, email: 'alice@example.org', emailVerified: true } });
+		vi.mocked(api).mockImplementation((async (url: string) => {
+			if (url === '/api/auth/options') return { emailPolicy: 'optional' };
+			if (url === '/api/account/sessions') return list;
+			if (url === '/api/account/tokens') return { accessTokens: tokens };
+			if (url === '/api/account/email/change') return { emailChange: null };
+			throw new Error(`unexpected ${url}`);
+		}) as never);
 		render(AccountSettings, { context: ctx.context });
-		const table = await screen.findByRole('table', { name: 'Signed-in devices' });
-		for (const h of ['Device', 'Signed in', 'Last active']) {
-			expect(within(table).getByRole('columnheader', { name: h }).getAttribute('scope')).toBe('col');
-		}
-		const rows = within(table).getAllByRole('row').slice(1);
+		const email = await screen.findByRole('link', { name: /^Email/ });
+		expect(email.getAttribute('href')).toBe('/settings?tab=signin#email');
+		expect(email.textContent).toContain('al…@example.org');
+		expect(email.textContent).not.toContain('alice@');
+		const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
+		for (const h of ['/profile/edit', '/settings?tab=password', '/settings?tab=twostep', '/settings?tab=tokens', '/settings?tab=files', '/settings?tab=privacy', '/settings?tab=signin', '/settings?tab=yourdata'])
+			expect(hrefs).toContain(h);
+	});
+});
+
+describe('Settings → Account: signed in on', () => {
+	it('lists the devices; this one is marked and has no Sign out', async () => {
+		render(AccountSettings, { context: ctx.context });
+		const devices = await screen.findByRole('list', { name: 'Signed in on' });
+		await waitFor(() => expect(within(devices).getAllByRole('listitem')).toHaveLength(2));
+		const rows = within(devices).getAllByRole('listitem');
 		expect(within(rows[0]).getByText('This device')).toBeTruthy();
 		expect(within(rows[0]).queryByRole('button')).toBeNull();
 		expect(within(rows[1]).getByRole('button', { name: 'Revoke Safari on iOS' })).toBeTruthy();
 	});
 
-	it('revoking a row removes it', async () => {
+	it('signing one device out removes it', async () => {
 		render(AccountSettings, { context: ctx.context });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Revoke Safari on iOS' }));
 		await waitFor(() => expect(screen.queryByText('Safari on iOS')).toBeNull());
@@ -161,64 +166,38 @@ describe('Settings → Account: sessions', () => {
 		expect(del).toBeTruthy();
 	});
 
-	it('"Log out everywhere else" asks the server for the others', async () => {
+	it('"Sign out everywhere else" asks the server for the others', async () => {
 		render(AccountSettings, { context: ctx.context });
-		await fireEvent.click(await screen.findByRole('button', { name: 'Log out everywhere else' }));
+		await fireEvent.click(await screen.findByRole('button', { name: 'Sign out everywhere else' }));
 		await waitFor(() => {
 			const call = vi.mocked(api).mock.calls.find(([u]) => u === '/api/account/sessions/revoke');
 			expect(call?.[1]).toMatchObject({ method: 'POST', body: { scope: 'others' } });
 		});
 	});
 
-	it('"Log out everywhere" confirms first, then signs this device out too', async () => {
+	it('"Sign out everywhere" confirms first, then signs this device out too; with tokens it says they go too', async () => {
+		tokens = [{ id: 1, name: 'cron', hint: 'abcdef', scope: 'read', workspaceId: null, createdAt: 't', expiresAt: null, lastUsedAt: null, expired: false }];
 		render(AccountSettings, { context: ctx.context });
-		await fireEvent.click(await screen.findByRole('button', { name: 'Log out everywhere' }));
-		expect(screen.getByText('Log out everywhere? Every device, including this one, will need to sign in again.')).toBeTruthy();
+		await screen.findByText('1');
+		await fireEvent.click(await screen.findByRole('button', { name: 'Sign out everywhere' }));
+		const sheet = await screen.findByRole('dialog', { name: 'Sign out everywhere?' });
+		expect(sheet.textContent).toContain('Every device, including this one, will need to sign in again.');
+		expect(sheet.textContent).toContain('Your access tokens are revoked too.');
 		expect(vi.mocked(api).mock.calls.some(([u]) => u === '/api/account/sessions/revoke')).toBe(false);
-		await fireEvent.click(screen.getByRole('button', { name: 'Yes, log out everywhere' }));
+		await fireEvent.click(within(sheet).getByRole('button', { name: 'Sign out everywhere' }));
 		await waitFor(() => expect(ctx.app.auth.logout).toHaveBeenCalled());
 		const call = vi.mocked(api).mock.calls.find(([u]) => u === '/api/account/sessions/revoke');
 		expect(call?.[1]).toMatchObject({ body: { scope: 'all' } });
 	});
 
-	it('can back out of logging out everywhere', async () => {
+	it('can back out of signing out everywhere; no tokens, no word about them', async () => {
 		render(AccountSettings, { context: ctx.context });
-		await fireEvent.click(await screen.findByRole('button', { name: 'Log out everywhere' }));
-		await fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
-		expect(screen.queryByText(/will need to sign in again/)).toBeNull();
+		await fireEvent.click(await screen.findByRole('button', { name: 'Sign out everywhere' }));
+		const sheet = await screen.findByRole('dialog', { name: 'Sign out everywhere?' });
+		expect(sheet.textContent).not.toContain('Your access tokens are revoked too.');
+		await fireEvent.click(within(sheet).getByRole('button', { name: 'Cancel' }));
+		await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
 		expect(ctx.app.auth.logout).not.toHaveBeenCalled();
-	});
-});
-
-describe('Settings → Account: access tokens and containment', () => {
-	const token = {
-		id: 1, name: 'cron', hint: 'abcdef', scope: 'read', workspaceId: null,
-		createdAt: '2026-11-01T00:00:00Z', expiresAt: '2099-01-01T00:00:00Z', lastUsedAt: null, expired: false
-	};
-
-	it('shows the Access tokens section', async () => {
-		render(AccountSettings, { context: ctx.context });
-		expect(await screen.findByRole('heading', { name: 'Access tokens' })).toBeTruthy();
-		await screen.findByText('No access tokens yet.');
-	});
-
-	it('says tokens are revoked too, where the user has any', async () => {
-		tokens = [token];
-		render(AccountSettings, { context: ctx.context });
-		await screen.findByRole('table', { name: 'Access tokens' });
-		const pw = screen.getByRole('region', { name: 'Password' });
-		expect(pw.textContent).toContain('Your access tokens are revoked too.');
-		const sess = screen.getByRole('region', { name: 'Sessions' });
-		expect(sess.textContent).toContain('Your access tokens are revoked too.');
-		await fireEvent.click(screen.getByRole('button', { name: 'Log out everywhere' }));
-		const confirm = screen.getByRole('group', { name: 'Confirm log out everywhere' });
-		expect(confirm.textContent).toContain('Your access tokens are revoked too.');
-	});
-
-	it('says nothing about tokens when there are none', async () => {
-		render(AccountSettings, { context: ctx.context });
-		await screen.findByText('No access tokens yet.');
-		expect(document.body.textContent).not.toContain('Your access tokens are revoked too.');
 	});
 });
 

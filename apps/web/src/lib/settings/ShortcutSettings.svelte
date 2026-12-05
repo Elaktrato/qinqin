@@ -97,12 +97,14 @@
 	}
 </script>
 
-<Section title={t('app.shortcuts.title')} level={3}>
+<!-- Settings → Keyboard and lookup (#366, the SettingsShortcuts and KeyRebind boards): the keys by place as rows,
+     each changed in place (press the new key; a clash or a key the browser keeps is said), Reset all as quiet text. -->
+<Section title={t('app.shortcuts.title')}>
 	<p class="note">{t('settings.keyboard.intro')}</p>
 	{#if touchOnly && !store.keyboardSeen}<p class="note">{t('settings.keyboard.needsKeyboard')}</p>{/if}
 	{#each sections as section (section.scope.id)}
-		<section class="scope" aria-labelledby="{uid}-{section.scope.id}" data-scope={section.scope.id}>
-			<h4 id="{uid}-{section.scope.id}">{section.scope.label()}</h4>
+		<div class="scope" data-scope={section.scope.id}>
+		<Section title={section.scope.label()} level={3} headingId="{uid}-{section.scope.id}">
 			<ul>
 				{#each section.items as item (item.id)}
 					<li data-shortcut={item.id}>
@@ -116,7 +118,7 @@
 								<span class="note">{t('settings.keyboard.fixed')}</span>
 							{:else}
 								<Button
-									variant={listening === item.id ? 'primary' : 'secondary'}
+									variant={listening === item.id ? 'filled' : 'plain'}
 									aria-label={listening === item.id
 										? t('settings.keyboard.listeningLabel', { action: item.label() })
 										: t('settings.keyboard.changeLabel', { action: item.label() })}
@@ -142,12 +144,13 @@
 					</li>
 				{/each}
 			</ul>
-		</section>
+		</Section>
+		</div>
 	{/each}
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	<p class="status" role="status">{status}</p>
 	<div>
-		<Button disabled={!anyChanged || busy} onclick={() => void reset(null)} data-testid="shortcut-reset-all">{t('settings.keyboard.resetAll')}</Button>
+		<Button variant="plain" tone="muted" disabled={!anyChanged || busy} onclick={() => void reset(null)} data-testid="shortcut-reset-all">{t('settings.keyboard.resetAll')}</Button>
 	</div>
 </Section>
 
@@ -158,10 +161,6 @@
 	}
 	.scope {
 		margin-block-start: var(--space-3);
-	}
-	h4 {
-		margin: 0 0 var(--space-1);
-		font-size: var(--font-size-m);
 	}
 	ul {
 		display: grid;

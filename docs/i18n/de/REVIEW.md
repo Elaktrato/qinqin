@@ -1372,3 +1372,17 @@ reviews only; no person has reviewed these strings.** Applied:
   title names the deck).
 - R1 only, taken: `lookups.deckSheet.add` „Zu „{deck}“ hinzufügen“; `stats.map.tapAgainStats` „Tippe noch einmal für die
   Statistik dieses Zeichens.“
+## Settings, part 2: the account's screens, Easier reading, time off, scheduling, adding a dictionary (2026-12-05, #366)
+Sixty-seven keys (the new screens `settings.screens.*`, the Account rows `settings.account.rows.*`, the devices list
+`settings.account.sessions.*`, the password switch, two-step sign-in `account.mfa.*`, `settings.tokens.yours`, Your files
+`settings.account.storage.uses`, Back up, Appearance `layout`/`more`, `settings.navLayout.onPhone`, Scheduling
+`settings.scheduling.*`, Time off `settings.vacation.dates`, Add a dictionary `settings.dictionaryAdd.*`), read by two
+native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with the screens described. **Agent reviews
+only; no person has reviewed these strings.** Applied:
+- Both: `account.mfa.codesLeft` „Verbleibende Codes“; `account.mfa.recoveryNote` split so the codes do not read as
+  working only after a lost phone (R2's wording; the English is now two sentences too); `settings.account.password.signOutOthers`
+  „Auf anderen Geräten abmelden“ (no first person); `settings.account.storage.uses` with an object (R2 „Was Speicherplatz
+  belegt“); `settings.dictionaryAdd.packSub` „In einem … – installiert von der Serveradministration“ (R2); the FSRS hint
+  without „entspricht deinem Gedächtnis“; `settings.scheduling.fsrsOpen` „Parametersätze“ („Sätze“ reads as sentences).
+- R2 only, taken: `settings.account.sessions.title` „Angemeldete Geräte“; `settings.account.sessions.logoutOthers` „Auf allen
+  anderen Geräten abmelden“.

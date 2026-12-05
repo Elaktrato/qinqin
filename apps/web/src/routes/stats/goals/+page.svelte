@@ -174,7 +174,7 @@
 							{:else if met !== null}{t('goals.page.met', { count: met.of, met: formatNumber(met.met) })}
 							{:else if goal.streak !== null}{streakText(goal.streak)}{/if}
 						</p>
-						<a class="link" href="/settings?tab=study#vacation">{t('goals.page.break')}</a>
+						<a class="link" href="/settings?tab=timeoff">{t('goals.page.break')}</a>
 					</div>
 				{:else}
 					<StateNote

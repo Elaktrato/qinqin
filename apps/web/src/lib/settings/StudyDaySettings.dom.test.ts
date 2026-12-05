@@ -98,10 +98,10 @@ describe('StudyDaySettings', () => {
 		expect(options).toEqual(['Europe/Berlin']);
 	});
 
-	it('has one primary action; the search and zone are Field and Select underlines', async () => {
+	it('has no primary of its own (the Study screen’s is the goal’s Save); the search and zone are Field and Select underlines', async () => {
 		setup([{ zone: 'Europe/Berlin', from: null }], 'Europe/Berlin');
-		expect(primaryActions(document.body)).toHaveLength(1);
-		expect(screen.getByRole('button', { name: 'Change time zone' }).className).toContain('primary');
+		expect(primaryActions(document.body)).toHaveLength(0);
+		expect(screen.getByRole('button', { name: 'Change time zone' }).className).toContain('secondary');
 		expect(screen.getByRole('searchbox', { name: 'Search time zones' }).closest('.field')).toBeTruthy();
 		expect(screen.getByLabelText('Time zone').closest('.field')).toBeTruthy();
 	});

@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Settings > Study: the learner's leech policy (#66, docs/contracts/study/leeches.json): after how many
+	// Settings → Study → Scheduling and leeches (#366, the SettingsScheduling board): the learner's leech policy (#66, docs/contracts/study/leeches.json): after how many
 	// lapses a card is a leech and what happens then. One user-global row (`leech-policy`) for every
 	// workspace; read fresh before each write so another device's change is kept.
 	import { onMount } from 'svelte';
@@ -14,6 +14,7 @@
 	import { thresholdChoices } from './leechForm';
 	import Section from '#lib/ui/Section.svelte';
 	import Select from '#lib/ui/Select.svelte';
+	import Row from '#lib/ui/Row.svelte';
 
 	const session = useSession();
 	let {
@@ -76,7 +77,7 @@
 	}
 </script>
 
-<Section title={t('settings.leeches.title')} level={4}>
+<Section title={t('settings.leeches.title')}>
 	<div class="leeches" data-leech-settings>
 		<p class="note">{t('settings.leeches.intro')}</p>
 		{#if loadFailed}
@@ -99,7 +100,7 @@
 				/>
 			</div>
 			<p class="note">{t('settings.leeches.hint')}</p>
-			<p><a class="show" href={`${flashcardsHref({ view: 'cards' })}?${LEECHES_QUERY}`}>{t('settings.leeches.show')}</a></p>
+			<Row label={t('settings.leeches.show')} href={`${flashcardsHref({ view: 'cards' })}?${LEECHES_QUERY}`} />
 		{/if}
 		<p class="visually-hidden" role="status" aria-live="polite">{status}</p>
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
@@ -123,11 +124,6 @@
 	.note {
 		color: var(--readable-muted);
 		font-size: var(--font-size-s);
-	}
-	.show {
-		display: inline-flex;
-		align-items: center;
-		min-height: var(--hit);
 	}
 	.error {
 		color: var(--readable-bad);

@@ -35,7 +35,7 @@ describe('LevelCheckOffer', () => {
 		render(LevelCheckOffer, { context: ctx.context });
 		const offer = await screen.findByTestId('level-check-offer');
 		expect(offer.textContent).toContain('Experimental');
-		expect(offer.querySelector('a')?.getAttribute('href')).toBe('/settings?tab=study#level-check');
+		expect(offer.querySelector('a')?.getAttribute('href')).toBe('/settings?tab=known#level-check');
 	});
 
 	it('Not now hides it and is remembered', async () => {

@@ -24,7 +24,7 @@
 {#if show}
 	<p class="banner" role="note">
 		{emailBannerText()}
-		{#if link}<a href="/settings?tab=account">{t('account.email.openSettings')}</a>{/if}
+		{#if link}<a href="/settings?tab=signin#email">{t('account.email.openSettings')}</a>{/if}
 	</p>
 {/if}
 

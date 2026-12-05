@@ -6,7 +6,7 @@
 	// sent when nothing is due; the text says both.
 	import { onMount } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
-	import { Button, Field, Section, SwitchRow } from '#lib/ui/index.ts';
+	import { Button, Field, Row, Section, SwitchRow } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { isShell } from '#lib/native/shell.ts';
 	import { api as defaultApi } from '#lib/api/client.ts';
@@ -287,7 +287,8 @@
 	const pushAvailable = $derived(plan === null || plan.available.push);
 </script>
 
-<h2 id="{uid}-title">{t('settings.reminders.title')}</h2>
+<!-- Settings → Notifications (#366, the SettingsNotify and NotifyChannels boards; #365 the People rows): one heading,
+     the screen's own; every on/off is the library's switch row, its one line of why under it. -->
 <p class="hint">{t('settings.reminders.intro')}</p>
 
 <p class="sr-only" role="status">{announcement}</p>
@@ -309,39 +310,16 @@
 		</div>
 	{/if}
 
-	<Section title={t('settings.reminders.enabled.label')} level={3}>
-		<label class="switch">
-			<input
-				type="checkbox"
-				role="switch"
-				id="{uid}-enabled"
-				checked={settings.enabled}
-				disabled={readOnly}
-				aria-describedby="{uid}-enabled-hint"
-				onchange={(event) => apply({ enabled: event.currentTarget.checked })}
-			/>
-			<span class="track" aria-hidden="true"></span>
-			<span>{t('settings.reminders.enabled.label')}</span>
-		</label>
-		<p class="hint" id="{uid}-enabled-hint">{t('settings.reminders.enabled.hint')}</p>
+	<Section>
+		<SwitchRow label={t('settings.reminders.enabled.label')} checked={settings.enabled} disabled={readOnly} onchange={(on) => apply({ enabled: on })} />
+		<p class="hint">{t('settings.reminders.enabled.hint')}</p>
 	</Section>
 
-	<fieldset>
-		<legend>{t('settings.reminders.kinds.legend')}</legend>
+	<Section title={t('settings.reminders.kinds.legend')} level={3}>
 		{#each REMINDER_KINDS as kind (kind)}
-			<label class="switch">
-				<input
-					type="checkbox"
-					role="switch"
-					checked={settings.kinds[kind]}
-					disabled={readOnly}
-					onchange={(event) => apply({ kinds: { [kind]: event.currentTarget.checked } })}
-				/>
-				<span class="track" aria-hidden="true"></span>
-				<span>{t(KIND_LABELS[kind])}</span>
-			</label>
+			<SwitchRow label={t(KIND_LABELS[kind])} checked={settings.kinds[kind]} disabled={readOnly} onchange={(on) => apply({ kinds: { [kind]: on } })} />
 		{/each}
-	</fieldset>
+	</Section>
 
 	<Section title={t('settings.reminders.people.legend')} level={3}>
 		{#each PEOPLE_SWITCHES as p (p)}
@@ -357,8 +335,7 @@
 		<p class="hint">{t('settings.reminders.people.hint')}</p>
 	</Section>
 
-	<fieldset>
-		<legend>{t('settings.reminders.times.legend')}</legend>
+	<Section title={t('settings.reminders.times.legend')} level={3}>
 		<p class="hint">{t('settings.reminders.times.hint')}</p>
 		<ul class="times">
 			{#each timeDrafts as _, index (index)}
@@ -377,55 +354,40 @@
 			{/each}
 		</ul>
 		{#if timeDrafts.length < MAX_TIMES}
-			<Button disabled={readOnly} onclick={addTime}>{t('settings.reminders.times.add')}</Button>
+			<Button variant="plain" disabled={readOnly} onclick={addTime}>{t('settings.reminders.times.add')}</Button>
 		{/if}
-	</fieldset>
+	</Section>
 
-	<fieldset>
-		<legend>{t('settings.reminders.quiet.legend')}</legend>
-		<label class="switch">
-			<input
-				type="checkbox"
-				role="switch"
-				checked={settings.quiet !== null}
-				disabled={readOnly}
-				aria-describedby="{uid}-quiet-hint"
-				onchange={(event) => apply({ quiet: event.currentTarget.checked ? { start: '22:00', end: '08:00' } : null })}
-			/>
-			<span class="track" aria-hidden="true"></span>
-			<span>{t('settings.reminders.quiet.use')}</span>
-		</label>
-		<p class="hint" id="{uid}-quiet-hint">{t('settings.reminders.quiet.hint')}</p>
+	<Section title={t('settings.reminders.quiet.legend')} level={3}>
+		<SwitchRow
+			label={t('settings.reminders.quiet.use')}
+			checked={settings.quiet !== null}
+			disabled={readOnly}
+			onchange={(on) => apply({ quiet: on ? { start: '22:00', end: '08:00' } : null })}
+		/>
+		<p class="hint">{t('settings.reminders.quiet.hint')}</p>
 		{#if settings.quiet !== null}
 			<div class="quiet">
 				<Field label={t('settings.reminders.quiet.start')} type="time" value={settings.quiet.start} disabled={readOnly} onchange={(event) => setQuiet('start', event.currentTarget.value)} />
 				<Field label={t('settings.reminders.quiet.end')} type="time" value={settings.quiet.end} disabled={readOnly} onchange={(event) => setQuiet('end', event.currentTarget.value)} />
 			</div>
 		{/if}
-	</fieldset>
+	</Section>
 
-	<fieldset>
-		<legend>{t('settings.reminders.channels.legend')}</legend>
+	<Section title={t('settings.reminders.channels.legend')} level={3}>
 
 		<div class="channel">
-			<label class="switch">
-				<input
-					type="checkbox"
-					role="switch"
-					id="{uid}-email"
-					checked={settings.channels.email}
-					disabled={readOnly || (!emailAvailable && !settings.channels.email)}
-					aria-describedby="{uid}-email-hint"
-					onchange={(event) => apply({ channels: { email: event.currentTarget.checked } })}
-				/>
-				<span class="track" aria-hidden="true"></span>
-				<span>{t('settings.reminders.channels.email.label')}</span>
-			</label>
+			<SwitchRow
+				label={t('settings.reminders.channels.email.label')}
+				checked={settings.channels.email}
+				disabled={readOnly || (!emailAvailable && !settings.channels.email)}
+				onchange={(on) => apply({ channels: { email: on } })}
+			/>
 			<p class="hint" id="{uid}-email-hint">
 				{emailAvailable ? t('settings.reminders.channels.email.hint') : t('settings.reminders.channels.email.unavailable')}
 			</p>
 			{#if settings.channels.email && emailAvailable}
-				<Button disabled={tests.email.busy} aria-describedby="{uid}-email-test" onclick={() => test('email')}>{t('settings.reminders.test.button')}</Button>
+				<Button variant="plain" disabled={tests.email.busy} aria-describedby="{uid}-email-test" onclick={() => test('email')}>{t('settings.reminders.test.button')}</Button>
 			{/if}
 			<p id="{uid}-email-test" class:error={tests.email.failed} role="status">{tests.email.text}</p>
 		</div>
@@ -433,19 +395,12 @@
 		{#if !shell}
 			<div class="channel">
 				{#if support.ok}
-					<label class="switch">
-						<input
-							type="checkbox"
-							role="switch"
-							id="{uid}-push"
-							checked={thisSubscribed}
-							disabled={readOnly || pushBusy || (!pushAvailable && !thisSubscribed)}
-							aria-describedby="{uid}-push-hint"
-							onchange={(event) => void togglePush(event.currentTarget.checked)}
-						/>
-						<span class="track" aria-hidden="true"></span>
-						<span>{t('settings.reminders.channels.push.label')}</span>
-					</label>
+					<SwitchRow
+						label={t('settings.reminders.channels.push.label')}
+						checked={thisSubscribed}
+						disabled={readOnly || pushBusy || (!pushAvailable && !thisSubscribed)}
+						onchange={(on) => void togglePush(on)}
+					/>
 					<p class="hint" id="{uid}-push-hint">
 						{pushAvailable ? t('settings.reminders.channels.push.hint') : t('settings.reminders.channels.push.serverUnavailable')}
 					</p>
@@ -456,20 +411,25 @@
 				{#if pushMessage !== ''}<p class="error" role="alert">{t(pushMessage)}</p>{/if}
 				{#if support.ok && permission === 'denied' && !thisSubscribed}<p class="hint">{t('settings.reminders.push.denied')}</p>{/if}
 				{#if settings.channels.push && devices.length > 0 && pushAvailable}
-					<Button disabled={tests.push.busy} aria-describedby="{uid}-push-test" onclick={() => test('push')}>{t('settings.reminders.test.button')}</Button>
+					<Button variant="plain" disabled={tests.push.busy} aria-describedby="{uid}-push-test" onclick={() => test('push')}>{t('settings.reminders.test.button')}</Button>
 				{/if}
 				<p id="{uid}-push-test" class:error={tests.push.failed} role="status">{tests.push.text}</p>
 
 				{#if support.ok}
-					<h3 id="{uid}-devices">{t('settings.reminders.push.devices')}</h3>
+					<h4 class="devices-title" id="{uid}-devices">{t('settings.reminders.push.devices')}</h4>
 					{#if devices.length === 0}
 						<p class="hint">{t('settings.reminders.push.noDevices')}</p>
 					{:else}
 						<ul class="devices" aria-labelledby="{uid}-devices">
 							{#each devices as device (device.id)}
 								<li>
-									<span>{device.label}{#if device.current} <em>({t('settings.reminders.push.thisDevice')})</em>{/if}</span>
-									<Button variant="plain" aria-label={t('settings.reminders.push.removeLabel', { label: device.label })} onclick={() => remove(device)}>{t('settings.reminders.push.remove')}</Button>
+									<Row label={device.label} value={device.current ? `(${t('settings.reminders.push.thisDevice')})` : undefined}>
+										{#snippet trail()}
+											<Button variant="plain" aria-label={t('settings.reminders.push.removeLabel', { label: device.label })} onclick={() => remove(device)}
+												>{t('settings.reminders.push.remove')}</Button
+											>
+										{/snippet}
+									</Row>
 								</li>
 							{/each}
 						</ul>
@@ -480,38 +440,30 @@
 
 		{#if shell}
 			<div class="channel">
-				<label class="switch">
-					<input
-						type="checkbox"
-						role="switch"
-						id="{uid}-device"
-						checked={settings.channels.device}
-						disabled={readOnly}
-						aria-describedby="{uid}-device-hint"
-						onchange={(event) => void toggleDevice(event.currentTarget.checked)}
-					/>
-					<span class="track" aria-hidden="true"></span>
-					<span>{t('settings.reminders.channels.device.label')}</span>
-				</label>
+				<SwitchRow
+					label={t('settings.reminders.channels.device.label')}
+					checked={settings.channels.device}
+					disabled={readOnly}
+					onchange={(on) => void toggleDevice(on)}
+				/>
 				<p class="hint" id="{uid}-device-hint">{t('settings.reminders.channels.device.hint')}</p>
 				{#if deviceMessage !== ''}<p class="error" role="alert">{t(deviceMessage)}</p>{/if}
 			</div>
 		{/if}
-	</fieldset>
+	</Section>
 {/if}
 
 <style>
-	h2 {
-		margin-top: var(--space-6);
-	}
-	h3 {
+	.devices-title {
 		font-size: var(--font-size-label);
-		font-weight: var(--weight-regular);
+		font-weight: var(--weight-strong);
 		color: var(--readable-muted);
-		margin: var(--space-3) 0 var(--space-1);
+		margin: var(--space-3) 0 0;
 	}
 	.hint {
+		margin: 0;
 		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
 	.error {
 		color: var(--readable-bad);
@@ -527,19 +479,6 @@
 		min-height: 1.5rem;
 		color: var(--readable-muted);
 	}
-	fieldset {
-		margin: var(--space-4) 0 0;
-		padding: var(--space-3) 0 0;
-		border: 0;
-		border-top: 1px solid var(--hair);
-		display: grid;
-		gap: var(--space-2);
-	}
-	legend {
-		padding: 0;
-		font-size: var(--font-size-label);
-		color: var(--readable-muted);
-	}
 	.times,
 	.devices {
 		list-style: none;
@@ -548,16 +487,11 @@
 		display: grid;
 		gap: var(--space-2);
 	}
-	.times li,
-	.devices li {
+	.times li {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: flex-end;
 		gap: var(--space-2) var(--space-3);
-	}
-	.devices li {
-		align-items: center;
-		justify-content: space-between;
 	}
 	.quiet {
 		display: flex;
@@ -569,70 +503,12 @@
 		gap: var(--space-1);
 		padding-block: var(--space-2);
 	}
-	.channel + .channel {
-		border-top: 1px solid var(--hair);
-	}
-	.switch {
-		position: relative;
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
-		min-height: var(--hit);
-		cursor: pointer;
-	}
-	.switch input {
-		position: absolute;
-		top: 50%;
-		left: 0;
-		transform: translateY(-50%);
-		width: 2.5rem;
-		height: 1.4rem;
-		margin: 0;
-		opacity: 0;
-		cursor: pointer;
-	}
-	.track {
-		position: relative;
-		flex: none;
-		width: 2.5rem;
-		height: 1.4rem;
-		border-radius: 999px;
-		background: var(--line);
-		transition: background var(--motion-fast) var(--ease-standard);
-	}
-	.track::after {
-		content: '';
-		position: absolute;
-		top: 0.15rem;
-		left: 0.15rem;
-		width: 1.1rem;
-		height: 1.1rem;
-		border-radius: 50%;
-		background: var(--panel);
-		transition: transform var(--motion-fast) var(--ease-standard);
-	}
-	.switch input:checked + .track {
-		background: var(--accent);
-	}
-	.switch input:checked + .track::after {
-		transform: translateX(1.1rem);
-	}
-	.switch input:disabled + .track {
-		opacity: 0.5;
-	}
-	.switch input:focus-visible + .track {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
-	}
 	.sr-only {
 		position: absolute;
 		width: 1px;
 		height: 1px;
-		margin: -1px;
-		padding: 0;
 		overflow: hidden;
-		clip: rect(0 0 0 0);
+		clip-path: inset(50%);
 		white-space: nowrap;
-		border: 0;
 	}
 </style>

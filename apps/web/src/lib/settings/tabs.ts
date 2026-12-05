@@ -6,8 +6,17 @@ import { t } from '#lib/i18n/index.ts';
 
 export const SETTINGS_SCREENS = [
 	'account',
+	'password',
+	'twostep',
+	'tokens',
+	'signin',
+	'files',
+	'yourdata',
 	'privacy',
 	'study',
+	'known',
+	'timeoff',
+	'scheduling',
 	'studymore',
 	'display',
 	'aids',
@@ -15,6 +24,7 @@ export const SETTINGS_SCREENS = [
 	'features',
 	'ai',
 	'appearance',
+	'access',
 	'layout',
 	'notifications',
 	'keyboard',
@@ -30,8 +40,17 @@ export type SettingsScreen = (typeof SETTINGS_SCREENS)[number];
 /** Each screen's parent: its back link goes there (null: the list). */
 const PARENT: Readonly<Record<SettingsScreen, SettingsScreen | null>> = {
 	account: null,
+	password: 'account',
+	twostep: 'account',
+	tokens: 'account',
+	signin: 'account',
+	files: 'account',
+	yourdata: 'account',
 	privacy: 'account',
 	study: null,
+	known: 'study',
+	timeoff: 'study',
+	scheduling: 'study',
 	studymore: 'study',
 	display: null,
 	aids: 'display',
@@ -39,6 +58,7 @@ const PARENT: Readonly<Record<SettingsScreen, SettingsScreen | null>> = {
 	features: null,
 	ai: null,
 	appearance: null,
+	access: 'appearance',
 	layout: 'appearance',
 	notifications: null,
 	keyboard: null,
@@ -52,13 +72,34 @@ const PARENT: Readonly<Record<SettingsScreen, SettingsScreen | null>> = {
 
 const ADMIN_ONLY: readonly SettingsScreen[] = ['admin'];
 
+/** The Account screen's own screens: the list marks the account row while one of them is open. */
+export const ACCOUNT_SCREENS: readonly SettingsScreen[] = SETTINGS_SCREENS.filter((s) => PARENT[s] === 'account');
+
 /** screenLabel: the screen's name — its row in the list and its head. */
 export function screenLabel(screen: SettingsScreen): string {
 	switch (screen) {
 		case 'account':
 			return t('settings.screens.account');
+		case 'password':
+			return t('settings.screens.password');
+		case 'twostep':
+			return t('settings.screens.twostep');
+		case 'tokens':
+			return t('settings.screens.tokens');
+		case 'signin':
+			return t('settings.screens.signin');
+		case 'files':
+			return t('settings.screens.files');
+		case 'yourdata':
+			return t('settings.screens.yourdata');
 		case 'privacy':
 			return t('settings.screens.privacy');
+		case 'known':
+			return t('settings.screens.known');
+		case 'timeoff':
+			return t('settings.screens.timeoff');
+		case 'scheduling':
+			return t('settings.screens.scheduling');
 		case 'study':
 			return t('settings.screens.study');
 		case 'studymore':
@@ -75,6 +116,8 @@ export function screenLabel(screen: SettingsScreen): string {
 			return t('settings.screens.ai');
 		case 'appearance':
 			return t('settings.screens.appearance');
+		case 'access':
+			return t('settings.screens.access');
 		case 'layout':
 			return t('settings.screens.layout');
 		case 'notifications':

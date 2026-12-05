@@ -4,11 +4,11 @@ qinqin is an installable web app (PWA). The Android app is this same web app in 
 
 ## Requirements
 
-HTTPS, or `http://localhost` on the same machine. Over plain HTTP (including a LAN address such as `http://192.168.1.20:8080`) browsers do not allow installing or offline use: the site works as before, without installing or offline use, and Settings → Account → App says so ("This server is reached over plain HTTP, so qinqin works as an ordinary website here."). Ask your administrator for an HTTPS address ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)).
+HTTPS, or `http://localhost` on the same machine. Over plain HTTP (including a LAN address such as `http://192.168.1.20:8080`) browsers do not allow installing or offline use: the site works as before, without installing or offline use, and Settings → About and licences says so ("This server is reached over plain HTTP, so qinqin works as an ordinary website here."). Ask your administrator for an HTTPS address ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)).
 
 ## Installing
 
-- Chrome or Edge (Android, desktop): Settings → Account → App, **Install qinqin**, or the browser's own install entry.
+- Chrome or Edge (Android, desktop): Settings → About and licences, **Install qinqin**, or the browser's own install entry.
 - iPhone and iPad (Safari): Share, then Add to Home Screen. Safari has no install button, so the app has none.
 - Firefox for Android: menu, Install. Firefox on the desktop cannot install web apps.
 
@@ -40,7 +40,7 @@ If your session was revoked while you were offline (it expired, you ended it on 
 
 A new version downloads in the background and a bar says "A new version of qinqin is available. Reload". Nothing changes under an open page until you press Reload.
 
-## Settings → Account → App
+## Settings → About and licences
 
 Shows the install button (or "qinqin is installed on this device"; on iPhone and iPad the Share hint), what is saved for offline use ("Offline: ready - 70 cards saved at 09:12", or "not prepared yet"), the storage in use, and **Clear offline data** (saved copies only; waiting reviews are kept).
 

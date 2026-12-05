@@ -54,7 +54,7 @@ describe('the layout keeps the page across a reload of `me`', () => {
 			expect(app.session?.user).toBe(1);
 			return app.session;
 		});
-		await fireEvent.click(await findByRole('button', { name: 'New recovery codes' }));
+		await fireEvent.click(await findByRole('button', { name: /^New recovery codes/ }));
 		await fireEvent.input(await findByLabelText('Your password'), { target: { value: 'pw' } });
 		await fireEvent.input(await findByLabelText('Code from your app, or a recovery code'), { target: { value: '123456' } });
 		await fireEvent.click(await findByRole('button', { name: 'Make new recovery codes' }));

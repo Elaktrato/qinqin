@@ -66,7 +66,7 @@ generous quota among their groups, then the server default.
 An upload that would go over a limit is refused with "This upload doesn't fit your storage quota", and so is a book
 imported from Aozora or Gutenberg. Nothing is ever
 deleted because of a quota, also not when you lower one below what someone already stores. People see their own usage,
-their limits and a notice when they are close to a limit in Settings → Account → Storage. Every quota change is in
+their limits and a notice when they are close to a limit in Settings → Account → Your files. Every quota change is in
 the audit log. Pack, dictionary and backup uploads are not limited.
 
 ## For scripts

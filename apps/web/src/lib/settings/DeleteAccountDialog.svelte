@@ -108,17 +108,14 @@
 			autocomplete="off"
 		/>
 		{#if app.auth.user?.mfa?.totp || (app.auth.user?.mfa?.passkeys ?? 0) > 0}
-			<label>
-				{t('settings.account.email.code')}
-				<input name="code" autocomplete="one-time-code" bind:value={code} />
-			</label>
+			<Field label={t('settings.account.email.code')} name="code" autocomplete="one-time-code" spellcheck="false" autocapitalize="off" bind:value={code} />
 		{/if}
 		<PasskeyConfirm disabled={busy || typed !== username} onconfirmed={(c) => submit(null, c)} />
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 	</form>
 	{#snippet actions()}
-		<Button onclick={finish} disabled={busy}>{t('common.action.cancel')}</Button>
-		<Button type="submit" form="{uid}-form" variant="primary" tone="danger" disabled={!ready} {busy}
+		<Button variant="plain" tone="muted" onclick={finish} disabled={busy}>{t('common.action.cancel')}</Button>
+		<Button type="submit" form="{uid}-form" variant="plain" tone="danger" disabled={!ready} {busy}
 			>{busy ? t('settings.account.delete.deleting') : t('settings.account.delete.submit')}</Button
 		>
 	{/snippet}

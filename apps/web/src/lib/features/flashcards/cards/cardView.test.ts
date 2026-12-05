@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Entry, Reading, SenseGroup, SenseView, Sentence } from '#lib/api/types.ts';
+import { dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
 import { buildVocabFaces, withShownWritten } from './cardView';
 
 function reading(type: string, value: string, ord = 0): Reading {
@@ -132,6 +133,21 @@ describe('buildVocabFaces', () => {
 			{ dictionaryName: 'Gamma', glosses: [plain('greetings')] }
 		]);
 		expect(faces.back.folded).toEqual([]);
+	});
+
+	it('shows the person’s own dictionary names in their order (#397)', () => {
+		const prefs = dictionaryPrefs({ settings: { dictionaryOrder: [3, 1], dictionaryNames: { '1': 'Everyday' } } } as never);
+		const faces = buildVocabFaces(
+			entry({ senses: [sense('Alpha', 'hello', 1), sense('Beta', 'hi', 2), sense('Gamma', 'greetings', 3)] }),
+			null,
+			'zh',
+			undefined,
+			prefs
+		);
+		expect(faces.back.glosses.map((g) => g.dictionaryName)).toEqual(['Gamma', 'Everyday', 'Beta']);
+		// Grouped senses (the entry's senseGroups) follow the same names and order.
+		const grouped = buildVocabFaces(entry({ senseGroups: [group('Alpha', ['hello'], 1), group('Gamma', ['greetings'], 3)] }), null, 'zh', undefined, prefs);
+		expect(grouped.back.glosses.map((g) => g.dictionaryName)).toEqual(['Gamma', 'Everyday']);
 	});
 
 	it('folds slang and vulgar glosses behind the others (#345, senses/display.json)', () => {

@@ -105,7 +105,7 @@ describe('Progress → Goals (#363)', () => {
 		expect(names[4]).toMatch(/: on a break$/);
 		expect(names[6]).toBe('Today: 68% of the main goal');
 		expect(screen.getByText(/Met on 4 of 6 days/).textContent).toContain('Goal streak: 12 days');
-		expect(screen.getByRole('link', { name: 'Plan a break' }).getAttribute('href')).toBe('/settings?tab=study#vacation');
+		expect(screen.getByRole('link', { name: 'Plan a break' }).getAttribute('href')).toBe('/settings?tab=timeoff');
 	});
 
 	it('also today lists the other goals; a target row leads to the plan', async () => {

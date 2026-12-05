@@ -88,7 +88,7 @@ describe('what each step writes', () => {
 describe('the end and the features offered', () => {
 	it('"Find my level" ends on the placement test of the first workspace to check, else Home', () => {
 		expect(endTarget({ ...base, step: 4, workspaces: [12, 13], check: [] })).toEqual({ href: '/', workspace: null });
-		expect(endTarget({ ...base, step: 4, workspaces: [12, 13], check: [13] })).toEqual({ href: '/settings?tab=study#known', workspace: 13 });
+		expect(endTarget({ ...base, step: 4, workspaces: [12, 13], check: [13] })).toEqual({ href: '/settings?tab=known#known', workspace: 13 });
 	});
 
 	it('offers every core feature but Flashcards, each only where one of the languages takes it', () => {

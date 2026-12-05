@@ -8,6 +8,8 @@ vi.mock('#lib/api/client.ts', async (importOriginal) => ({
 }));
 
 import { ApiError, api } from '#lib/api/client.ts';
+import AccountDelete from './AccountDelete.svelte';
+import AccountEmail from './AccountEmail.svelte';
 import AccountSettings from './AccountSettings.svelte';
 
 let ctx: TestContext = testContext();
@@ -53,15 +55,14 @@ afterEach(() => {
 
 describe('Account → profile email', () => {
 	it('is hidden while the policy is off', async () => {
-		render(AccountSettings, { context: ctx.context });
-		await screen.findByText('Profile');
+		render(AccountEmail, { context: ctx.context });
 		await waitFor(() => expect(api).toHaveBeenCalledWith('/api/auth/options', expect.anything()));
 		expect(screen.queryByLabelText(/^Email/)).toBeNull();
 	});
 
 	it('is optional and sends the address with the password under optional', async () => {
 		policy = 'optional';
-		render(AccountSettings, { context: ctx.context });
+		render(AccountEmail, { context: ctx.context });
 		const field = await screen.findByLabelText('Email (optional)');
 		await fireEvent.input(field, { target: { value: 'a@example.org' } });
 		await fireEvent.input(screen.getAllByLabelText('Your password')[0], { target: { value: 'secret-pass-alice' } });
@@ -79,7 +80,7 @@ describe('Account → profile email', () => {
 	it('shows a pending change of a confirmed address after saving, and on opening', async () => {
 		policy = 'optional';
 		ctx.app.auth.set({ token: 'tok', user: { ...me('old@example.org'), emailVerified: true } });
-		render(AccountSettings, { context: ctx.context });
+		render(AccountEmail, { context: ctx.context });
 		const field = await screen.findByLabelText('Email (optional)');
 		emailChange = { newEmail: 'new@example.org', newConfirmed: false, oldConfirmed: false, createdAt: 't', expiresAt: 't' };
 		await fireEvent.input(field, { target: { value: 'new@example.org' } });
@@ -88,22 +89,25 @@ describe('Account → profile email', () => {
 		expect(await screen.findByText('Waiting to change your address to new@example.org')).toBeTruthy();
 		expect((await screen.findAllByRole('status')).map((n) => n.textContent).join(' ')).toContain('Confirm the change from both addresses');
 		cleanup();
-		render(AccountSettings, { context: ctx.context });
+		render(AccountEmail, { context: ctx.context });
 		expect(await screen.findByText('Waiting to change your address to new@example.org')).toBeTruthy();
 	});
 
 	it('cannot be removed under required, shows the banner when missing', async () => {
 		policy = 'required';
-		render(AccountSettings, { context: ctx.context });
-		expect(await screen.findByLabelText('Email')).toBeTruthy();
-		expect(screen.getByRole('note').textContent).toContain('asks everyone to add an email address');
+		render(AccountEmail, { context: ctx.context });
+		expect(await screen.findByLabelText('Email', { selector: 'input' })).toBeTruthy();
 		expect(screen.queryByRole('button', { name: 'Remove email' })).toBeNull();
+		cleanup();
+		// The Account list carries the banner.
+		render(AccountSettings, { context: ctx.context });
+		expect((await screen.findByRole('note')).textContent).toContain('asks everyone to add an email address');
 	});
 });
 
 describe('Account → delete account', () => {
 	async function openDialog() {
-		render(AccountSettings, { context: ctx.context });
+		render(AccountDelete, { context: ctx.context });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Delete my account…' }));
 		const dialog = await screen.findByRole('dialog', { hidden: true });
 		await waitFor(() => expect(dialog.textContent).toContain('2 workspaces'));

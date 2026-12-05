@@ -96,7 +96,7 @@ Every screen fits a 360 px phone without scrolling sideways (#296). The guard is
 text reaches past the screen's left or right edge. Content inside a box that scrolls or clips sideways is
 bounded by that box (an absolutely positioned element only by its containing block), so a wide table in its own
 scroller is fine; the page root's `overflow-x: hidden` does not hide anything. `tests/phone-width.spec.ts` runs
-it over every main page, every Settings tab and Admin section, the sign-in pages and Settings → Data with a
+it over every main page, every Settings tab and Admin section, the sign-in pages and Settings → Dictionaries and packs with a
 pack whose id, attribution and package line are 120 characters without a space, and shows that a planted
 overflow fails it.
 
@@ -111,7 +111,7 @@ overflow fails it.
 ### Screenshot baselines
 
 `apps/web/e2e/screenshots/baselines.spec.ts` (#402, the Playwright project `screenshots`) photographs the core
-screens (Home, Study, Cards, Read, Search, an entry, Journal, Progress, Settings → Appearance) in qinqin Day and
+screens (Home, Study, Cards, Read, Search, an entry, Journal, Progress, Settings → Appearance and layout) in qinqin Day and
 Night, and Home in every other theme of the qinqin pack and the first theme of each other bundled pack, at the
 360 × 740 phone and at 1280 × 800, and compares each with its PNG in
 `apps/web/e2e/screenshots/baselines/<theme>/<screen>.<width>.png`. `npm run e2e` runs them with the rest; CI's
@@ -146,7 +146,7 @@ no stale lookup) and from a selection (phone sheet), and on a phone a long entry
 inside, with the word above it; offline study after the service worker cached the app and
 today's cards (a deck's reverse cards included), and the sync of each review exactly once, with its grade and
 grading time, when back online and after a reload; the phone bottom bar at 360 px (the five places, the Study place and its tiles, on the bottom edge while a
-long page scrolls), the top bar's logo link to Home on every page in bottom-bar mode with the page's one h1, and the side menu option of Settings → Layout, kept for the account, and back; a
+long page scrolls), the top bar's logo link to Home on every page in bottom-bar mode with the page's one h1, and the side menu option of Settings → Appearance and layout → Home and navigation, kept for the account, and back; a
 journal conversation with the fake AI partner (its opening, the lookup popup on a reply, corrections in the
 margin, saving it as an entry); AI example sentences on an entry with the fake provider (generating them, the
 one without the word left out, keeping one, reporting one, the AI-written mark after a reload); no sideways

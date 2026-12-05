@@ -63,7 +63,7 @@ test('the bottom bar navigates; the side menu option replaces it and the choice 
 	await expect(bar.getByRole('link', { name: 'Read' })).not.toHaveAttribute('aria-current', 'page');
 
 	await page.goto('/settings?tab=layout#bottom-bar');
-	await expect(page.getByRole('switch', { name: 'In the bar Read' })).toBeVisible();
+	await expect(page.locator('[data-section="reader"]').getByRole('switch', { name: /^Read/ })).toBeVisible();
 
 	// A page longer than the screen: the bar stays on the bottom edge mid-page and at the end.
 	await scrollPageTo(page, 0.5);

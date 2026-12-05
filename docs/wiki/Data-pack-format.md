@@ -93,7 +93,7 @@ users only. For `qinqin seed`, put a `manifest.json` with `"format": "yomitan"` 
 
 ### For everyone, for a group or just for yourself (#318)
 
-A Yomitan dictionary can also be added **for yourself** (Server admin → Packs → My dictionaries, if your groups allow
+A Yomitan dictionary can also be added **for yourself** (Settings → Dictionaries and packs → Add a dictionary, if your groups allow
 "Add own dictionaries") or **for a group** (the group page, by its group admins). Such a dictionary is seen only by
 you, or by the group's members: in lookups, search and on entry pages, where its meanings carry a "Personal
 dictionary" or "Group dictionary" label. Nobody else sees it — administrators included, who see only its name, owner

@@ -68,7 +68,7 @@ test('Settings → Leeches: a lowered threshold with suspend applies at the next
 	const ws = learner.workspaces.ja;
 	const id = await forget(learner, 'ja', '水', 4);
 
-	await page.goto('/settings?tab=study');
+	await page.goto('/settings?tab=scheduling');
 	const section = page.locator('[data-leech-settings]');
 	await section.getByLabel(msg('settings.leeches.threshold')).selectOption('4');
 	await expect(section.getByRole('status')).toHaveText(msg('settings.leeches.saved'));

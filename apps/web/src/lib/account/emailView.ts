@@ -29,3 +29,12 @@ export function emailSection(policy: AuthOptions['emailPolicy'] | null, email: s
 		banner: policy === 'required' && !email
 	};
 }
+
+/** maskEmail: an address as the Account list shows it — two letters of the name (one when it is short), "…", the domain. */
+export function maskEmail(address: string): string {
+	const parts = address.split('@');
+	if (parts.length !== 2) return address === '' ? '' : `${[...address].slice(0, 2).join('')}…`;
+	const [name, domain] = parts;
+	const chars = [...name];
+	return `${chars.slice(0, chars.length > 2 ? 2 : 1).join('')}…@${domain}`;
+}
