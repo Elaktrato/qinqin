@@ -72,7 +72,7 @@
 			<span>{status}</span>
 		</div>
 		{#if tip.via === 'tap'}
-			<div class="more">{t('stats.map.tapAgain')}</div>
+			<div class="more">{t('stats.map.tapAgainStats')}</div>
 		{/if}
 	{/if}
 </div>

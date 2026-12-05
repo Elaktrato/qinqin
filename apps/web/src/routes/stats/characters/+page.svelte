@@ -5,7 +5,7 @@
 	// better — the overview's donut counts the same set. "Change" opens the grading sheet (GradingSheet), whose
 	// choices are saved as the workspace's `masteryMap` setting. A group shows its first two rows until "Show all";
 	// a stage choice or a search narrows every group. Hovering, focusing or tapping a cell shows its tip (CellTip);
-	// a cell opens the entry.
+	// a cell opens the character's stats page (#399; the stats page links on to the entry).
 	import { profileOf, hasCharacterMap } from '#lib/languages/profiles.ts';
 	import { errorText, loadErrorText } from '#lib/api/apiErrors.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';

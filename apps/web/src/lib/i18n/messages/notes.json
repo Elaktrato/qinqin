@@ -2505,6 +2505,7 @@
 	"stats.map.sheet.outsideOn": "Sub line of the switch \"Include characters outside HSK\" when on.",
 	"stats.map.showAll": "Button under a level group showing only its first two rows.",
 	"stats.map.showFewer": "Button that folds a level group back to its first two rows.",
+	"stats.map.tapAgainStats": "Last line of the character map tooltip after a first tap on a touch screen: a second tap opens the stats page of that character.",
 	"stats.overview.activityFailed": "Quiet line under the overview when the server's activity could not be read (offline).",
 	"stats.overview.area.flashcards": "Area name in the time bar: time spent reviewing cards.",
 	"stats.overview.area.reading": "Area name in the time bar: time with a book open in the reader.",

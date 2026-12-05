@@ -203,7 +203,7 @@
 		const hit = cellAt(event.target);
 		if (hit === null) return;
 		// Touch has no hover: the first tap shows the popover, the second
-		// one on the same cell opens the entry.
+		// one on the same cell opens the character's stats (#399).
 		if (lastPointer === 'touch' && tipId !== cells[hit.index].char.i) {
 			event.preventDefault();
 			active = hit.index;
@@ -232,7 +232,7 @@
 >
 	{#each visible as cell, i (cell.char.i)}
 		<a
-			href="/entry/{cell.char.i}"
+			href="/entry/{cell.char.i}/stats"
 			class="cell st-{cell.stage}"
 			class:paused={cell.paused === true}
 			data-i={i}

@@ -365,6 +365,9 @@
     "lookups.filter.all",
     "lookups.filter.show",
     "lookups.empty",
-    "lookups.select"
+    "lookups.select",
+    "search.parts.back",
+    "search.draw.heading",
+    "stats.map.tapAgain"
   ]
 }
