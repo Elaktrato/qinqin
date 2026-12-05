@@ -75,6 +75,7 @@
 <style>
 	.day {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-1);
 		margin-top: var(--space-4);
 	}
@@ -85,7 +86,7 @@
 	}
 	.events li {
 		display: grid;
-		grid-template-columns: auto 1fr auto;
+		grid-template-columns: auto minmax(0, 1fr) auto;
 		align-items: center;
 		gap: var(--space-3);
 		min-height: var(--row-min);

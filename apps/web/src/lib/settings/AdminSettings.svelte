@@ -93,6 +93,8 @@
 <style>
 	.admin {
 		display: grid;
+		/* minmax(0, 1fr): a wide table scrolls inside its own region instead of widening the page */
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-4);
 	}
 </style>

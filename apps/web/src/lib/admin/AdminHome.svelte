@@ -44,7 +44,7 @@
 				<Stat value={d.storage ? formatSize(d.storage.totalBytes) : '–'} label={t('admin.home.stat.storage')} />
 				<Stat value={formatNumber(d.queues.openReports)} label={t('admin.home.stat.reports')} />
 			</div>
-			<p class="more"><a href={adminSectionHref('dashboard')}>{t('admin.home.allTotals')}</a></p>
+			<p class="more"><Button variant="plain" href={adminSectionHref('dashboard')}>{t('admin.home.allTotals')}</Button></p>
 		{:else if dashboard.phase === 'loading'}
 			<Skeleton shape="text" count={1} />
 		{:else}
@@ -69,6 +69,7 @@
 <style>
 	.admin-home {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-5);
 	}
 	.stats {
@@ -80,6 +81,9 @@
 	.muted {
 		margin: var(--space-2) 0 0;
 		font-size: var(--font-size-s);
+	}
+	.more :global(.button) {
+		padding-inline: 0;
 	}
 	.muted {
 		color: var(--readable-muted);

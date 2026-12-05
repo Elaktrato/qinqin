@@ -15,7 +15,7 @@ test('the administrator sees the admin home and the server totals on a phone, to
 	await page.goto('/settings?tab=admin');
 	await expect(page.getByRole('heading', { name: msg('admin.section.home'), level: 1 })).toBeVisible();
 	for (const group of ['people', 'server', 'content'] as const) {
-		await expect(page.getByRole('heading', { name: msg(`admin.home.group.${group}`) })).toBeVisible();
+		await expect(page.getByRole('heading', { name: msg(`admin.home.group.${group}`), exact: true })).toBeVisible();
 	}
 	await expect(page.getByRole('link', { name: new RegExp(`^${msg('admin.section.users')}`) })).toBeVisible();
 	const totals = page.getByRole('region', { name: msg('admin.home.totals') });

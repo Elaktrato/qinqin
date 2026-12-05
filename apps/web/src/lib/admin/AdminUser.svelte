@@ -236,14 +236,11 @@
 			<StateNote kind="not-found" title={t('admin.user.notFound')} action={{ label: t('admin.section.users'), href: adminSectionHref('users') }} />
 		{:else}
 			{@const u = user}
-			<PageHead
-				title={view.self ? t('admin.users.you', { name: u.username }) : u.username}
-				back={adminSectionHref('users')}
-				backLabel={t('admin.section.users')}
-				big
-				sub={[u.email ?? '', t('admin.user.since', { date: formatDate(u.createdAt) })].filter(Boolean).join(' · ')}
-			/>
-			<div class="who"><Avatar name={u.username} src={u.avatarUrl ?? null} size="xl" /></div>
+			<PageHead title={view.self ? t('admin.users.you', { name: u.username }) : u.username} back={adminSectionHref('users')} backLabel={t('admin.section.users')} />
+			<div class="who">
+				<Avatar name={u.username} src={u.avatarUrl ?? null} size="xl" />
+				<p>{[u.email ?? '', t('admin.user.since', { date: formatDate(u.createdAt) })].filter(Boolean).join(' · ')}</p>
+			</div>
 
 			<p class="notice" role="status">{notice}</p>
 
@@ -375,10 +372,20 @@
 
 <style>
 	.who {
-		margin-top: calc(-1 * var(--space-2));
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+	}
+	.who p {
+		margin: 0;
+		min-width: 0;
+		overflow-wrap: anywhere;
+		font-size: var(--font-size-s);
+		color: var(--readable-muted);
 	}
 	section {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-2);
 		margin-top: var(--space-5);
 	}
@@ -408,6 +415,7 @@
 	}
 	.link {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-2);
 	}
 	.link-actions {
