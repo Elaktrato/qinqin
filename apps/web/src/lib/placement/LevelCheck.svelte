@@ -4,7 +4,8 @@
 	// yet, and see how much of that level's vocabulary you cover, what that
 	// suggests, and what to study next. It estimates vocabulary and character
 	// knowledge only and writes nothing. The maths is pure (./levelCheck.ts,
-	// docs/superpowers/specs/2026-11-26-level-check-design.md).
+	// docs/superpowers/specs/2026-11-26-level-check-design.md). The LevelCheck and LevelResult boards (#368): the
+	// question with its progress line, the result's big line, "By level" with a bar each, one primary.
 	import { goto } from '$app/navigation';
 	import { getSchemes } from '#lib/api/schemes.ts';
 	import type { Scheme } from '#lib/api/types.ts';
@@ -14,7 +15,7 @@
 	import { formatPercent } from '#lib/i18n/format.ts';
 	import { here } from '#lib/routing/here.ts';
 	import { saveConfig } from '#lib/features/flashcards/session/session.ts';
-	import { Button, Chip, Section, Select } from '#lib/ui/index.ts';
+	import { Button, ProgressLine, Row, Section, SectionHeading, Select, Tag } from '#lib/ui/index.ts';
 	import { nonEmptyLevels } from './declare';
 	import { loadKnownIndex } from './knownIndexLoad';
 	import { SAMPLE_SIZE, checkEstimate, planCheck, type CheckPlan, type Readiness } from './levelCheck';
@@ -155,8 +156,7 @@
 </script>
 
 <Section title={t('settings.levelCheck.title')} headingId="level-check" focusable>
-	<p class="badge"><Chip tone="accent">{t('settings.levelCheck.experimental')}</Chip></p>
-	<p class="warn" data-testid="level-check-limits">{t('settings.levelCheck.limits')}</p>
+	<p class="badge"><Tag tone="accent">{t('settings.levelCheck.experimental')}</Tag></p>
 
 	{#if loadFailed}
 		<p class="error" role="alert">{t('settings.known.loadFailed')}</p>
@@ -167,6 +167,7 @@
 	{:else}
 		<div class="form">
 			{#if mode === 'idle' || mode === 'loading'}
+				<p class="hint" data-testid="level-check-limits">{t('settings.levelCheck.limits')}</p>
 				<Select label={t('settings.known.scheme')} bind:value={schemeId} options={schemeOptions} disabled={mode === 'loading'} />
 				{#if levelsFailed}
 					<p class="error" role="alert">{t('settings.known.loadFailed')}</p>
@@ -175,13 +176,17 @@
 				{:else}
 					<Select label={t('settings.levelCheck.target')} bind:value={target} options={levelOptions} disabled={mode === 'loading'} />
 					<p class="hint">{t('settings.levelCheck.how', { count: SAMPLE_SIZE })}</p>
-					<div class="row">
-						<Button variant="primary" busy={mode === 'loading'} disabled={target === ''} onclick={start} data-testid="level-check-start">
-							{t('settings.levelCheck.start')}
-						</Button>
-					</div>
+					<Button variant="primary" wide busy={mode === 'loading'} disabled={target === ''} onclick={start} data-testid="level-check-start">
+						{t('settings.levelCheck.start')}
+					</Button>
 				{/if}
 			{:else if mode === 'ask' && plan !== null && entry}
+				<ProgressLine
+					label={t('settings.levelCheck.title')}
+					value={answers.length}
+					max={plan.sample.length}
+					text={t('settings.levelCheck.progress', { n: answers.length + 1, total: plan.sample.length })}
+				/>
 				<SelfAssessQuestion
 					written={entry.written}
 					{language}
@@ -192,9 +197,10 @@
 					onreply={reply}
 					oncancel={() => (mode = 'idle')}
 				/>
+				<p class="hint">{t('settings.levelCheck.limits')}</p>
 			{:else if mode === 'result' && plan !== null && estimate !== null}
 				<div class="result" data-testid="level-check-result">
-					<h4 class="result-title">{t('settings.levelCheck.resultTitle', { level: targetName })}</h4>
+					<SectionHeading text={t('settings.levelCheck.resultTitle', { level: targetName })} level={4} />
 					<p class="headline" data-testid="level-check-estimate">
 						{t('settings.levelCheck.estimate', { share: pct(estimate.share), level: targetName })}
 					</p>
@@ -205,48 +211,48 @@
 					{/if}
 					<p>{bandText(estimate.band)}</p>
 
-					<h5 class="list-title">{t('settings.levelCheck.coverageTitle')}</h5>
-					<ul class="coverage" data-testid="level-check-coverage">
-						<li>{t('settings.levelCheck.known', { count: plan.total.known })}</li>
-						<li>{t('settings.levelCheck.learning', { count: plan.total.learning })}</li>
-						<li>{t('settings.levelCheck.unseen', { count: plan.total.unseen })}</li>
-					</ul>
-					<p class="hint">{t('settings.levelCheck.coverageNote', { total: plan.total.total })}</p>
-
-					<h5 class="list-title">{t('settings.levelCheck.perLevel')}</h5>
+					<SectionHeading text={t('settings.levelCheck.perLevel')} level={4} />
 					<ul class="levels">
 						{#each estimate.perLevel as row (row.name)}
 							<li>
-								<span>{row.name}</span>
-								<span>
-									{pct(row.share)}
-									{#if row.pooled}
-										<small>{t('settings.levelCheck.levelPooled')}</small>
-									{:else if !row.exact}
-										<small>{t('settings.levelCheck.levelRange', { low: pct(row.low), high: pct(row.high), count: row.asked })}</small>
-									{/if}
-								</span>
+								<span class="level-line"
+									><b>{row.name}</b><span class="note"
+										>{pct(row.share)}
+										{#if row.pooled}
+											{t('settings.levelCheck.levelPooled')}
+										{:else if !row.exact}
+											{t('settings.levelCheck.levelRange', { low: pct(row.low), high: pct(row.high), count: row.asked })}
+										{/if}</span
+									></span
+								>
+								<ProgressLine label={row.name} value={Math.round(row.share * 100)} max={100} text={pct(row.share)} />
 							</li>
 						{/each}
 					</ul>
 
-					<h5 class="list-title">{t('settings.levelCheck.nextTitle')}</h5>
+					<SectionHeading text={t('settings.levelCheck.coverageTitle')} level={4} />
+					<div data-testid="level-check-coverage">
+						<Row label={t('settings.levelCheck.known', { count: plan.total.known })} />
+						<Row label={t('settings.levelCheck.learning', { count: plan.total.learning })} />
+						<Row label={t('settings.levelCheck.unseen', { count: plan.total.unseen })} />
+					</div>
+					<p class="hint">{t('settings.levelCheck.coverageNote', { total: plan.total.total })}</p>
+
+					<SectionHeading text={t('settings.levelCheck.nextTitle')} level={4} />
 					{#if estimate.next !== null}
 						{@const next = estimate.next}
 						<p>{t('settings.levelCheck.nextText', { level: next.name })}</p>
-						<div class="row">
-							<Button variant="primary" onclick={() => studyNext(next.position)} data-testid="level-check-study">
-								{t('settings.levelCheck.study', { level: next.name })}
-							</Button>
-						</div>
+						<Button variant="primary" wide onclick={() => studyNext(next.position)} data-testid="level-check-study">
+							{t('settings.levelCheck.study', { level: next.name })}
+						</Button>
 					{:else}
 						<p>{t('settings.levelCheck.nextNone')}</p>
 					{/if}
 
-					<p class="warn">{t('settings.levelCheck.limits')}</p>
-					<div class="row">
-						<Button onclick={start}>{t('settings.levelCheck.again')}</Button>
-						<Button variant="plain" onclick={() => (mode = 'idle')}>{t('settings.levelCheck.close')}</Button>
+					<p class="hint">{t('settings.levelCheck.limits')}</p>
+					<div class="quiet">
+						<Button variant="plain" onclick={start}>{t('settings.levelCheck.again')}</Button>
+						<Button variant="plain" tone="muted" onclick={() => (mode = 'idle')}>{t('settings.levelCheck.close')}</Button>
 					</div>
 				</div>
 			{/if}
@@ -263,49 +269,53 @@
 		margin: 0;
 		color: var(--readable-muted);
 		font-size: var(--font-size-s);
-	}
-	.warn {
-		margin: 0 0 var(--space-2);
-		font-size: var(--font-size-s);
+		line-height: var(--line-body);
 	}
 	.form,
 	.result {
 		display: grid;
-		gap: var(--space-2);
+		gap: var(--space-3);
 		max-width: 28rem;
 		margin-top: var(--space-2);
 	}
 	.result p {
 		margin: 0;
 	}
-	.row {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-	}
 	.error {
 		margin: var(--space-2) 0 0;
+		padding-inline-start: var(--space-2);
+		border-inline-start: 3px solid var(--bad);
 		color: var(--readable-bad);
 	}
-	.result-title,
-	.list-title {
-		margin: var(--space-2) 0 0;
-		font-size: var(--font-size-s);
-		font-weight: var(--weight-strong);
-	}
 	.headline {
-		font-size: var(--font-size-l, 1.25rem);
+		font-size: var(--font-size-xl);
+		font-weight: var(--weight-heavy);
+		line-height: var(--line-tight);
 	}
-	.coverage,
 	.levels {
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		display: grid;
-		gap: var(--space-1);
 	}
 	.levels li {
+		display: grid;
+		gap: var(--space-1);
+		padding: var(--space-2) 0;
+		border-bottom: 1px solid var(--hair);
+	}
+	.level-line {
 		display: flex;
+		justify-content: space-between;
+		gap: var(--space-2);
+		font-size: var(--font-size-s);
+	}
+	.note {
+		text-align: end;
+		color: var(--readable-muted);
+	}
+	.quiet {
+		display: flex;
+		flex-wrap: wrap;
 		justify-content: space-between;
 		gap: var(--space-2);
 	}
