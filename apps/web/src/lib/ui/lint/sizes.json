@@ -147,7 +147,6 @@
 		"lib/features/journal/OverallReview.svelte": 2,
 		"lib/features/journal/PhotoImport.svelte": 7,
 		"lib/features/journal/ReviewText.svelte": 1,
-		"lib/features/practice/tonePairs/TonePairGrid.svelte": 1,
 		"lib/features/reader/BookmarksPanel.svelte": 9,
 		"lib/features/reader/ChapterText.svelte": 2,
 		"lib/features/reader/ContentsPanel.svelte": 1,

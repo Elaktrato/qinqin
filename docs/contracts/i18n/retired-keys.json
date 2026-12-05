@@ -352,6 +352,18 @@
     "stats.map.variantsTitle",
     "stats.map.loadFailed",
     "stats.map.retry",
-    "stats.forecast.note"
+    "stats.forecast.note",
+    "practice.intro",
+    "practice.weakest.title",
+    "practice.weakest.text",
+    "practice.weakest.start",
+    "practice.drill.start",
+    "practice.drill.seen",
+    "practice.translation.start",
+    "practice.translation.backToPractice",
+    "practice.translation.intro",
+    "practice.translation.answerHint",
+    "practice.translation.prompt",
+    "study.notebook.link"
   ]
 }

@@ -65,12 +65,11 @@ const show = (rest: string) => render(PracticePage, { props: { rest }, context: 
 describe('the Practice list', () => {
 	it('lists the sample drill with its counts; nothing is weak before an answer', async () => {
 		show('');
-		expect(await screen.findByRole('heading', { level: 2, name: 'Sample drill' })).toBeTruthy();
-		expect(screen.getByText('5 new')).toBeTruthy();
-		expect(screen.getByText('0 due')).toBeTruthy();
+		const row = await screen.findByRole('link', { name: /^Sample drill/ });
+		expect(row.getAttribute('href')).toBe('/practice/sample');
+		expect(row.textContent).toContain('5 new');
 		expect(screen.getByText(/Answer a few questions first/)).toBeTruthy();
-		expect(screen.getByRole('link', { name: 'Practise' }).getAttribute('href')).toBe('/practice/sample');
-		expect(screen.queryByRole('link', { name: 'Practise weakest' })).toBeNull();
+		expect(screen.queryByRole('link', { name: /Practise my weakest/ })).toBeNull();
 	});
 
 	it('says so when no drill applies (no developer flag, no registered drill of the language)', async () => {
@@ -83,10 +82,10 @@ describe('the Practice list', () => {
 	it('offers the weakest round once an item has an answer', async () => {
 		vi.mocked(loadStudyHistory).mockResolvedValue(history([answer(1, 'sample-2', 1, 30), answer(2, 'sample-1', 3, 1)]));
 		show('');
-		expect(await screen.findByText('Your 2 weakest items, from every drill.')).toBeTruthy();
-		expect(screen.getByRole('link', { name: 'Practise weakest' }).getAttribute('href')).toBe('/practice/weakest');
-		expect(screen.getByText('3 new')).toBeTruthy();
-		expect(screen.getByText('2 practised')).toBeTruthy();
+		const weakest = await screen.findByRole('link', { name: 'Practise my weakest · 2' });
+		expect(weakest.getAttribute('href')).toBe('/practice/weakest');
+		expect(weakest.classList.contains('primary')).toBe(true);
+		expect(screen.getByRole('link', { name: /^Sample drill/ }).textContent).toMatch(/\d+ (due|new)/);
 	});
 
 	it('shows the load error', async () => {
@@ -126,10 +125,11 @@ describe('a round', () => {
 		expect(recorded[1].payload).toMatchObject({ grade: 1 });
 
 		await fireEvent.click(screen.getByRole('button', { name: 'See results' }));
-		expect(screen.getByRole('heading', { name: 'Round done' })).toBeTruthy();
-		expect(screen.getByText('4 of 5 right')).toBeTruthy();
-		expect(screen.getByRole('listitem').textContent).toBe('sample-2');
-		expect(screen.getByRole('link', { name: 'Back to the drills' }).getAttribute('href')).toBe('/practice');
+		expect(screen.getByRole('heading', { level: 1, name: 'Round done' })).toBeTruthy();
+		expect(screen.getByText('Sample drill · 4 of 5 right')).toBeTruthy();
+		expect(screen.getByRole('progressbar', { name: 'Round done' }).getAttribute('aria-valuetext')).toBe('4 of 5 right');
+		expect(screen.getByRole('listitem').textContent?.trim()).toBe('sample-2');
+		expect(screen.getAllByRole('link', { name: 'Back to the drills' }).map((a) => a.getAttribute('href'))).toEqual(['/practice', '/practice']);
 
 		// Practise again: a fresh round from the history as it is now.
 		vi.mocked(loadStudyHistory).mockResolvedValue(history(recorded as StudyEvent[]));
@@ -164,7 +164,7 @@ describe('a round', () => {
 
 	it('a drill that does not apply is the list', async () => {
 		show('tone-pairs');
-		expect(await screen.findByRole('heading', { level: 2, name: 'Sample drill' })).toBeTruthy();
+		expect(await screen.findByRole('link', { name: /^Sample drill/ })).toBeTruthy();
 		expect(screen.getByRole('heading', { level: 1, name: 'Practice' })).toBeTruthy();
 	});
 });

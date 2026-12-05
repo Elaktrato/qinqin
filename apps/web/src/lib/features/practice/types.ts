@@ -7,6 +7,7 @@ import type { Session } from '#lib/context/session.svelte.ts';
 import type { StudyHistory, ReviewGrade } from '#lib/studycore/types.ts';
 import type { Workspace } from '#lib/api/types.ts';
 import type { DrillAnswer, DrillStates } from '#lib/studycore/drills.ts';
+import type { IconName } from '#lib/ui/index.ts';
 
 /** One item a drill can ask: its item key and whatever the drill's question needs. */
 export interface DrillItem<Data = unknown> {
@@ -68,8 +69,12 @@ export interface DrillDef {
 	/** A short name of an item for the round's summary (no reading unless through the romanisation settings). */
 	label: (item: DrillItem) => string;
 	question: Component<DrillQuestionProps>;
-	/** Optional: what the Practice list shows under the drill (its own overview, such as the tone-pair grid). */
+	/** Optional: what the Practice list shows under the drills (its own overview, such as the tone-pair grid). */
 	overview?: Component<DrillOverviewProps>;
+	/** The drill's icon on the Practice list (v0.11.0 Practice board); none: the study icon. */
+	icon?: IconName;
+	/** Optional: where the drill's row on the Practice list goes instead of its round (the translation page). */
+	href?: string;
 }
 
 /** One question of a round. */

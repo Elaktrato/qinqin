@@ -105,16 +105,17 @@ describe('translation exercises', () => {
 	it('lists the drill with the prompt it struggled with and a way to a new exercise', async () => {
 		open();
 		show('');
-		expect(await screen.findByRole('heading', { level: 2, name: 'Translation' })).toBeTruthy();
-		expect(screen.getByText('1 new')).toBeTruthy();
-		expect(screen.getByRole('link', { name: 'Translate a sentence' }).getAttribute('href')).toBe('/practice/translation/new');
+		// The drill's row opens the exercise page (#360 Practice board); its count is the prompts to try again.
+		const row = await screen.findByRole('link', { name: /^Translation/ });
+		expect(row.getAttribute('href')).toBe('/practice/translation/new');
+		expect(row.textContent).toContain('1 new');
 	});
 
 	it('sends a translation of a chosen prompt, records the drill answer with the exercise id and opens the exercise', async () => {
 		open();
 		setUrl('/practice/translation/new');
 		show('translation/new');
-		await fireEvent.click(await screen.findByRole('button', { name: 'How are you?' }));
+		await fireEvent.click(await screen.findByRole('radio', { name: 'How are you?' }));
 		const field = (await screen.findByLabelText('Your translation')) as HTMLInputElement;
 		expect(screen.getByRole('link', { name: /Tatoeba · cat/ })).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: 'Check my translation' }));
@@ -138,7 +139,7 @@ describe('translation exercises', () => {
 		expect(await screen.findByText('No 是 before an adjective.')).toBeTruthy();
 		expect(screen.getByText('1 mistake')).toBeTruthy();
 		expect(screen.getByText('我挺好的。')).toBeTruthy();
-		expect(screen.getByText('The original sentence')).toBeTruthy();
+		expect(screen.getByText('The original sentence:')).toBeTruthy();
 		const credit = screen.getByRole('link', { name: /Tatoeba · ann/ });
 		expect(credit.getAttribute('href')).toBe('https://tatoeba.org/en/sentences/show/101');
 		expect(screen.getByText('Almost right.').getAttribute('lang')).toBe('de');
