@@ -1288,3 +1288,20 @@ with the screens described. **Agent reviews only; no person has reviewed these s
   `stats.map.showFewer` 「折りたたむ」.
 - R2 only, taken: `stats.forecast.offTitle` 「単語カードはオフです」.
 - Not applied: R2's suggestion to replace the " · " separator with ・ (it is a visual separator here, as elsewhere).
+
+## How strict, Say it outside a card, and `study.types.intro` (2026-12-05, #136 part 2)
+
+Seven new keys (`settings.speaking.strict.*`: How strict, its guide line and the three levels;
+`study.speaking.privacy.practice`, `study.speaking.noModelPractice`) and the fix of `study.types.intro` that both
+reviewers of #134/#136 flagged, read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no
+tools) with the screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+
+- Both: `study.types.intro` with 作成されます (the standard verb for what the app makes) and 「もとに」 (the draft had
+  dropped "made from the words"); 並べ替え kept — it is the picker's own label for Sentence (Word Salad), and both
+  checked that the intro must match the picker. R1's wording taken: two sentences, so 調整できます no longer reads as a
+  property of the five kinds only.
+- R1 taken: `strict.sub` 「評価は自分でつけます」 (評価をつける pairs with grading a card).
+- R2 taken: `strict.label` 「指摘の厳しさ」 (判定 suggests pass/fail grading, against the guide line; the setting only
+  decides when a mistake is pointed out); `noModelPractice` 「自分で読んで、声に出してみてください。」 (読んだとおりに
+  reads as "as you just read it"; gentler and fits a sentence).
+- 甘め・標準・厳しめ and `privacy.practice` OK from both.

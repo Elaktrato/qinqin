@@ -1301,3 +1301,17 @@ the screens described. **Agent reviews only; no person has reviewed these string
 - R1 only, taken: `stats.map.showAll` / `showFewer` with „anzeigen“; `stats.map.sheet.label` „Zeichenübersicht“.
 - R2 only, taken: „Auf Kurs“ for `stats.forecast.plan.onTrack` and `onTrackJust` („Im Plan“ collides with Lernplan).
 - `stats.map.head` „{set} · {down} von {total} sicher“: both OK („sicher“ covers Gefestigt and Gemeistert).
+
+## How strict and Say it outside a card (2026-12-05, #136 part 2)
+
+Seven new keys (`settings.speaking.strict.*`: How strict, its guide line and the three levels;
+`study.speaking.privacy.practice`, `study.speaking.noModelPractice` for Say it on the entry page, the vocab answer, the
+reader selection and grammar examples), read by two native-German teacher agents (R1, R2, `claude -p --effort high`,
+no tools) with the screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+
+- Both: `privacy.practice` „… und wird beim Schließen gelöscht.“ („das hier schließt“ is vague, „ist weg“ too casual
+  for a privacy line; „beim Schließen“ fits all four places); `strict.sub` without „musst du“ (it sounds like a duty).
+- R1 taken for `strict.sub`: „Die Bewertung liegt bei dir.“ (R2's „Du bewertest dich selbst“ reads as grading
+  yourself as a person).
+- R2 taken: `noModelPractice` „Lies es einfach laut vor.“ (the learner reads silently; works for a word and a sentence).
+- Locker · Normal · Streng and „Wie streng“: OK from both.
