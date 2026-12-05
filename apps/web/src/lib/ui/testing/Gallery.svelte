@@ -629,6 +629,12 @@
 			<div class="frame">
 				<ConfirmSheet open title="Reset two-step sign-in?" confirmLabel="Reset" offer={offerNone} onconfirm={noop} />
 			</div>
+			<div class="frame">
+				<ConfirmSheet open title="Delete Jonas and their data?" confirmLabel="Delete" offer={offerPassword} canConfirm={false} onconfirm={noop}>
+					<p>3 workspaces, 1,240 cards and 12 books go.</p>
+					<Field label="Type jonas to confirm" value="" />
+				</ConfirmSheet>
+			</div>
 		</div>
 	</section>
 

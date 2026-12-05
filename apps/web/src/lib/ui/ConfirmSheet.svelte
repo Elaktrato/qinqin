@@ -11,14 +11,17 @@
 	// linked-account sign-in leaves the page: `onprovider(slug)` starts it, and the caller reopens the sheet with
 	// `providerConfirmed` when the browser comes back.
 	//
-	// API: <ConfirmSheet bind:open title text? confirmLabel offer? providerConfirmed? note? busy? error?
-	//        onconfirm oncancel? onprovider? confirmPasskey? />
+	// API: <ConfirmSheet bind:open title text? confirmLabel offer? providerConfirmed? note? busy? error? canConfirm?
+	//        onconfirm oncancel? onprovider? confirmPasskey?>children?</ConfirmSheet>
+	//   children           content between the text and the fields (what a deletion removes, a field to type the
+	//                      name into: AdminUser's delete, #367)
+	//   canConfirm         false keeps the action off until the children are complete (default true)
 	//   offer              null/undefined: a plain confirmation
 	//   providerConfirmed  { name, confirmation } — a provider sign-in already done for this action
 	//   note               a small line under the fields ("It's noted in the activity log")
 	//   confirmPasskey     runs the passkey ceremony: its token, or null when cancelled (lib/account/reauthOffer's
 	//                      passkeyConfirmer); without it the sheet offers no passkey
-	import { tick } from 'svelte';
+	import { tick, type Snippet } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import type { ReauthOffer, ReauthProof } from './reauth';
 	import ActionPair from './ActionPair.svelte';
@@ -39,7 +42,9 @@
 		onconfirm,
 		oncancel,
 		onprovider,
-		confirmPasskey
+		confirmPasskey,
+		canConfirm = true,
+		children
 	}: {
 		open?: boolean;
 		title: string;
@@ -54,6 +59,8 @@
 		oncancel?: () => void;
 		onprovider?: (slug: string) => void;
 		confirmPasskey?: () => Promise<string | null>;
+		canConfirm?: boolean;
+		children?: Snippet;
 	} = $props();
 
 	const uid = $props.id();
@@ -79,6 +86,7 @@
 	const withPasskeyOffered = $derived(!!offer?.passkey && !!confirmPasskey);
 	const ready = $derived(
 		!busy &&
+			canConfirm &&
 			!!offer &&
 			(viaProvider || (offer.password && password !== '')) &&
 			(!askCode || code.trim() !== '')
@@ -97,7 +105,7 @@
 	}
 
 	async function withPasskey(): Promise<void> {
-		if (passkeyBusy || busy || !confirmPasskey) return;
+		if (passkeyBusy || busy || !confirmPasskey || !canConfirm) return;
 		passkeyBusy = true;
 		passkeyError = '';
 		try {
@@ -122,6 +130,7 @@
 
 <Sheet bind:open label={title} {title} onclose={() => oncancel?.()} initialFocus={offer?.password ? `#${uid}-password` : undefined}>
 	{#if text}<p class="text">{text}</p>{/if}
+	{#if children}<div class="extra">{@render children()}</div>{/if}
 	{#if offer}
 		<form class="reauth" onsubmit={submit}>
 			{#if !offer.available}
@@ -175,7 +184,7 @@
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 		<ActionPair
 			quiet={{ label: t('common.action.cancel'), onclick: close, disabled: busy }}
-			danger={{ label: confirmLabel, onclick: () => onconfirm(null), disabled: busy }}
+			danger={{ label: confirmLabel, onclick: () => onconfirm(null), disabled: busy || !canConfirm }}
 		/>
 	{/if}
 </Sheet>
@@ -186,6 +195,11 @@
 		font-size: var(--font-size-s);
 		line-height: var(--line-body);
 		color: var(--readable-muted);
+	}
+	.extra {
+		display: grid;
+		gap: var(--space-3);
+		margin-top: var(--space-3);
 	}
 	.reauth {
 		display: grid;

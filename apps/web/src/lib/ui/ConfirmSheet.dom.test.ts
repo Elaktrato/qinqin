@@ -4,6 +4,7 @@ import { fireEvent, render, screen } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
 import type { ReauthOffer } from '#lib/ui/reauth.ts';
 import ConfirmSheet from './ConfirmSheet.svelte';
+import ConfirmSheetHarness from './testing/ConfirmSheetHarness.svelte';
 
 const offer = (o: Partial<ReauthOffer>): ReauthOffer => ({ password: true, code: 'none', passkey: false, providers: [], available: true, ...o });
 
@@ -18,6 +19,28 @@ describe('ConfirmSheet', () => {
 		expect(document.querySelector('.button.primary')).toBeNull();
 		await fireEvent.click(del);
 		expect(onconfirm).toHaveBeenCalledWith(null);
+	});
+
+	it('content of its own keeps the action off until it is complete (#367)', async () => {
+		const onconfirm = vi.fn();
+		render(ConfirmSheetHarness, { offer: offer({}), onconfirm });
+		expect(screen.getByText('3 workspaces go.')).toBeTruthy();
+		await fireEvent.input(screen.getByLabelText('Your own password, to confirm'), { target: { value: 'pw' } });
+		const del = screen.getByRole('button', { name: 'Delete' }) as HTMLButtonElement;
+		expect(del.disabled).toBe(true);
+		await fireEvent.input(screen.getByLabelText('Type jonas to confirm'), { target: { value: 'jonas' } });
+		expect(del.disabled).toBe(false);
+		await fireEvent.click(del);
+		expect(onconfirm).toHaveBeenCalledWith({ kind: 'password', password: 'pw', code: undefined });
+	});
+
+	it('a plain confirmation with content waits too', async () => {
+		const onconfirm = vi.fn();
+		render(ConfirmSheetHarness, { onconfirm });
+		const del = screen.getByRole('button', { name: 'Delete' }) as HTMLButtonElement;
+		expect(del.disabled).toBe(true);
+		await fireEvent.input(screen.getByLabelText('Type jonas to confirm'), { target: { value: 'jonas' } });
+		expect(del.disabled).toBe(false);
 	});
 
 	it('password and code: Confirm waits for both, then hands one proof', async () => {
