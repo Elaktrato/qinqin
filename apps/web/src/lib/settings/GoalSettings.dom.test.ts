@@ -1,29 +1,29 @@
-import { StudyDays } from '$lib/time/studyDays';
+import { StudyDays } from '#lib/time/studyDays.ts';
 import type { MockInstance } from 'vitest';
-import { studyDay as studyDayOf } from '$lib/time/studyDay';
+import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	getStudyData: vi.fn()
 }));
-vi.mock('$lib/studycore/commands/keyed', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/commands/keyed')>()),
+vi.mock('#lib/studycore/commands/keyed.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/commands/keyed.ts')>()),
 	saveGoals: vi.fn(() => Promise.resolve())
 }));
-vi.mock('$lib/api/stats', () => ({ fetchActivity: vi.fn() }));
+vi.mock('#lib/api/stats.ts', () => ({ fetchActivity: vi.fn() }));
 
-import { fetchActivity, type ActivitySource } from '$lib/api/stats';
-import { saveGoals } from '$lib/studycore/commands/keyed';
-import { getStudyData } from '$lib/studycore/data';
-import type { StudyData } from '$lib/studycore/types';
-import { studyDay } from '$lib/time/studyDay';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { fetchActivity, type ActivitySource } from '#lib/api/stats.ts';
+import { saveGoals } from '#lib/studycore/commands/keyed.ts';
+import { getStudyData } from '#lib/studycore/data.ts';
+import type { StudyData } from '#lib/studycore/types.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import GoalSettings from './GoalSettings.svelte';
 
 // The session's StudyDays (record 0009): its methods, faked on the class.

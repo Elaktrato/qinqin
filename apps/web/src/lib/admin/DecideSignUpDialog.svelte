@@ -1,11 +1,11 @@
 <script lang="ts">
 	// Approve or deny one waiting sign-up (#321): approval may add the new account to groups; either may send an
 	// optional message with the decision mail (never stored). Says when no mail can go out, and why.
-	import { errorText } from '$lib/api/apiErrors';
-	import { approveRegistration, denyRegistration, type RegistrationRequest } from '$lib/api/registrations';
-	import type { AdminGroup } from '$lib/api/groups';
-	import { t } from '$lib/i18n';
-	import { Button, Dialog, Field } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { approveRegistration, denyRegistration, type RegistrationRequest } from '#lib/api/registrations.ts';
+	import type { AdminGroup } from '#lib/api/groups.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Dialog, Field } from '#lib/ui/index.ts';
 	import { MAX_MESSAGE, noMailReason, preselectedGroups } from './registrationsView';
 
 	let {

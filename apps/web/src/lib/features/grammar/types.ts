@@ -1,8 +1,8 @@
 // TypeScript mirrors of the grammar API (server/internal/grammar). The
 // server always sends `pattern`, `distractors` and `schemeLevels` as arrays.
 
-import type { DiagramPart } from '$lib/aids/diagrams';
-import type { GrammarProgress } from '$lib/studycore/grammarRuns';
+import type { DiagramPart } from '#lib/aids/diagrams.ts';
+import type { GrammarProgress } from '#lib/studycore/grammarRuns.ts';
 
 export interface SchemeLevel {
 	scheme: string;

@@ -3,11 +3,11 @@
 // virtual item, and the real card is created on its first grade (see
 // gradeItem). Planning is pure; it never writes.
 
-import { studyDay as utcDay, type StudyDay } from '$lib/time/studyDay';
-import { enabledKinds, type DeckSettings } from '$lib/studycore/deckSettings';
-import { isValidReview, sortedReviews } from '$lib/studycore/scheduler';
-import { isSuspended } from '$lib/studycore/suspend';
-import { OPT_IN_KINDS, type OptInKind, type ReviewEvent, type StudyCard, type StudyCardKind } from '$lib/studycore/types';
+import { studyDay as utcDay, type StudyDay } from '#lib/time/studyDay.ts';
+import { enabledKinds, type DeckSettings } from '#lib/studycore/deckSettings.ts';
+import { isValidReview, sortedReviews } from '#lib/studycore/scheduler.ts';
+import { isSuspended } from '#lib/studycore/suspend.ts';
+import { OPT_IN_KINDS, type OptInKind, type ReviewEvent, type StudyCard, type StudyCardKind } from '#lib/studycore/types.ts';
 
 export const COMPANION_PREFIX = 'companion:';
 

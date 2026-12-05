@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { AUDIO_AUTOPLAY_KEY, AUDIO_DEVICE_VOICE_KEY, readAudioSettings } from '$lib/audio/settings';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { AUDIO_AUTOPLAY_KEY, AUDIO_DEVICE_VOICE_KEY, readAudioSettings } from '#lib/audio/settings.ts';
 	import { onMount } from 'svelte';
-	import { languageLabel } from '$lib/languages';
-	import { openVoiceSettings, probeVoice, nativeSpeech } from '$lib/native/speech';
-	import Section from '$lib/ui/Section.svelte';
-	import Button from '$lib/ui/Button.svelte';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { openVoiceSettings, probeVoice, nativeSpeech } from '#lib/native/speech.ts';
+	import Section from '#lib/ui/Section.svelte';
+	import Button from '#lib/ui/Button.svelte';
 
 	let {
 		settings,

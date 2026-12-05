@@ -9,14 +9,14 @@
 // were studied.
 
 import { describe, expect, it } from 'vitest';
-import { dueCounts, leftToday } from '$lib/features/flashcards/session/dueCounts';
-import type { DeckSettings } from '$lib/studycore/deckSettings';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { contextFor, type LimitRows } from '$lib/studycore/studyContext';
-import type { ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
-import { vacationRuns, type VacationPeriod } from '$lib/studycore/vacation';
-import * as build from '$lib/testing/study';
-import { addDays, studyDay, type ZoneChange } from '$lib/time/studyDay';
+import { dueCounts, leftToday } from '#lib/features/flashcards/session/dueCounts.ts';
+import type { DeckSettings } from '#lib/studycore/deckSettings.ts';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { contextFor, type LimitRows } from '#lib/studycore/studyContext.ts';
+import type { ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
+import { vacationRuns, type VacationPeriod } from '#lib/studycore/vacation.ts';
+import * as build from '#lib/testing/study.ts';
+import { addDays, studyDay, type ZoneChange } from '#lib/time/studyDay.ts';
 import { reviewForecast, reviewsOf } from './forecast';
 
 const HISTORY: ZoneChange[] = [{ zone: 'Europe/Berlin', from: null }];

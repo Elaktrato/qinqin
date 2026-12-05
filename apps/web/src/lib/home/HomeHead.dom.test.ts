@@ -1,22 +1,22 @@
 // Home's head (v0.11.0 Main board, #358): the streak, the 28-day strip (a link to Stats), the date and today's
 // minutes, Study all with the koi in its fill and the quick icons, the level and what you're studying.
-import { EventLog } from '$lib/events';
-import { testContext, type TestContext } from '$lib/testing/context';
+import { EventLog } from '#lib/events/index.ts';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn(),
 	onStudyChange: vi.fn(() => () => {})
 }));
-vi.mock('$lib/studycore/currentContext', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/currentContext')>()),
+vi.mock('#lib/studycore/currentContext.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/currentContext.ts')>()),
 	onContextStale: vi.fn(() => () => {})
 }));
 
-import { loadStudyHistory } from '$lib/studycore/data';
-import * as build from '$lib/testing/study';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import * as build from '#lib/testing/study.ts';
 import HomeHead from './HomeHead.svelte';
 
 let ctx: TestContext;

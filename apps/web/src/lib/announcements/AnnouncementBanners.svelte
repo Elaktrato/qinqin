@@ -1,10 +1,10 @@
 <script lang="ts">
 	// The announcements' banners at the top of the page (#320): active ones the reader has not dismissed, important
 	// first, each in the reader's interface language when a translation exists. Dismissing is per user.
-	import { errorText } from '$lib/api/apiErrors';
-	import { getLanguage, t } from '$lib/i18n';
-	import type { Session } from '$lib/context/session.svelte';
-	import { Banner } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
+	import type { Session } from '#lib/context/session.svelte.ts';
+	import { Banner } from '#lib/ui/index.ts';
 	import AnnouncementBody from './AnnouncementBody.svelte';
 	import { pickText } from './rules';
 

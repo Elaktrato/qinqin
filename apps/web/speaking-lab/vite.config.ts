@@ -9,6 +9,5 @@ const web = fileURLToPath(new URL('..', import.meta.url));
 export default defineConfig({
 	root: fileURLToPath(new URL('.', import.meta.url)),
 	plugins: [svelte()],
-	resolve: { alias: { $lib: `${web}src/lib` } },
 	server: { fs: { allow: [`${web}..`] } }
 });

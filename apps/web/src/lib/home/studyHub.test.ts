@@ -1,7 +1,7 @@
 // The Study place's tiles and counts (#358, Study board).
 import { describe, expect, it } from 'vitest';
-import type { FrameSection } from '$lib/frame/sections';
-import type { DrillItemState } from '$lib/studycore/drills';
+import type { FrameSection } from '#lib/frame/sections.ts';
+import type { DrillItemState } from '#lib/studycore/drills.ts';
 import { drillsDue, studyAllSub, studyTiles } from './studyHub';
 
 const member = (id: string, label: string): FrameSection => ({ id, label, href: `/${id}`, icon: 'study', match: [`/${id}`], parent: 'study' });

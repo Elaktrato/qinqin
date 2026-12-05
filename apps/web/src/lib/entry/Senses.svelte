@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { glossLang } from '$lib/i18n/lang';
-	import type { SenseGroup, SenseView } from '$lib/api/types';
+	import { glossLang } from '#lib/i18n/lang.ts';
+	import type { SenseGroup, SenseView } from '#lib/api/types.ts';
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { hiddenDictionaries } from '$lib/workspace/dictionaryVisibility';
-	import { licenseUrl } from '$lib/sources/licenses';
-	import { useSession } from '$lib/context/context';
-	import { Tag } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
+	import { licenseUrl } from '#lib/sources/licenses.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { Tag } from '#lib/ui/index.ts';
 	import { entrySenses, markLabel, pageGroups, scopeLabelKey } from './entrySenses';
 	import { parseSenseRich, richGlossesFor } from './richGloss';
 	import { tagTitle } from './richView';

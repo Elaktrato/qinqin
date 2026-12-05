@@ -10,13 +10,13 @@
 		testAiKey,
 		type AiStatus,
 		type ProvidersResponse
-	} from '$lib/api/ai';
-	import { aiErrorView } from '$lib/features/journal/aiErrors';
-	import { t } from '$lib/i18n';
+	} from '#lib/api/ai.ts';
+	import { aiErrorView } from '#lib/features/journal/aiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import AiCustomEndpoints from './AiCustomEndpoints.svelte';
 	import AiProviderForm from './AiProviderForm.svelte';
 	import { aiSettingsView, modelSuggestions } from './aiSettingsView';
-	import { Button, Chip, Field, Section } from '$lib/ui';
+	import { Button, Chip, Field, Section } from '#lib/ui/index.ts';
 
 	let status = $state<AiStatus | null>(null);
 	let registry = $state<ProvidersResponse | null>(null);

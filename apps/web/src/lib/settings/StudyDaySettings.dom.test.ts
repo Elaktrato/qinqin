@@ -1,16 +1,16 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/time/zone', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/time/zone')>()),
+vi.mock('#lib/time/zone.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/time/zone.ts')>()),
 	browserZone: vi.fn()
 }));
 
-import { ApiError } from '$lib/api/client';
-import { studyDay } from '$lib/time/studyDay';
-import * as zone from '$lib/time/zone';
-import { testContext, type TestContext } from '$lib/testing/context';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { ApiError } from '#lib/api/client.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
+import * as zone from '#lib/time/zone.ts';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import StudyDaySettings from './StudyDaySettings.svelte';
 
 let ctx: TestContext;

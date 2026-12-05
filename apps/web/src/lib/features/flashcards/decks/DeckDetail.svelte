@@ -1,17 +1,17 @@
 <script lang="ts">
-	import { withStudy } from '$lib/studycore/data';
-	import { readingBeside } from '$lib/entry/displayForm';
-	import { t, type MessageKey } from '$lib/i18n';
+	import { withStudy } from '#lib/studycore/data.ts';
+	import { readingBeside } from '#lib/entry/displayForm.ts';
+	import { t, type MessageKey } from '#lib/i18n/index.ts';
 	import { goto } from '$app/navigation';
 	import { onDestroy, tick, untrack } from 'svelte';
-	import { loadEntryBases } from '$lib/api/entryBases';
-	import type { EntryBase } from '$lib/api/types';
-	import type { Deck } from '$lib/studycore/types';
-	import { WORD_STATES, type WordState } from '$lib/stats/wordStates';
+	import { loadEntryBases } from '#lib/api/entryBases.ts';
+	import type { EntryBase } from '#lib/api/types.ts';
+	import type { Deck } from '#lib/studycore/types.ts';
+	import { WORD_STATES, type WordState } from '#lib/stats/wordStates.ts';
 	import { createCardActions, type CardActionsState } from './cardActions';
-	import { enabledKinds } from '$lib/studycore/deckSettings';
+	import { enabledKinds } from '#lib/studycore/deckSettings.ts';
 	import { saveConfig } from '../session/session';
-	import { here } from '$lib/routing/here';
+	import { here } from '#lib/routing/here.ts';
 	import {
 		deleteCards,
 		dropSiblingCards,
@@ -22,9 +22,9 @@
 		unskipKind,
 		unsuspendCards
 	} from '../commands/cards';
-	import { isSuspended } from '$lib/studycore/suspend';
-	import { CARD_KINDS, OPT_IN_KINDS, type StudyCardKind, GENERAL_DECK_ID } from '$lib/studycore/types';
-	import { glossLang, studyLang, wordReadingLang, readingLang } from '$lib/i18n/lang';
+	import { isSuspended } from '#lib/studycore/suspend.ts';
+	import { CARD_KINDS, OPT_IN_KINDS, type StudyCardKind, GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+	import { glossLang, studyLang, wordReadingLang, readingLang } from '#lib/i18n/lang.ts';
 	import { flashcardsHref } from '../route';
 	import {
 		PAGE_SIZE,
@@ -38,15 +38,15 @@
 	import { copiedFrom } from './systemDecks';
 	import { deckNumbers } from './deckStats';
 	import { createDecksData } from './decksData.svelte';
-	import { onContextStale } from '$lib/studycore/currentContext';
+	import { onContextStale } from '#lib/studycore/currentContext.ts';
 	import { deckLeftText } from '../session/limitsText';
 	import { limitsLeftToday } from './DeckLimitsSlot';
 	import { deckSessionConfig, loadedSetup, sessionKinds } from './studyStart';
-	import { Button, Chip, Field, Select } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
+	import { Button, Chip, Field, Select } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 	import PublishDeckDialog from '../shared/PublishDeckDialog.svelte';
 	const session = useSession();
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	const roman = useRomanisation();
 
 	let { deckId }: { deckId: string } = $props();

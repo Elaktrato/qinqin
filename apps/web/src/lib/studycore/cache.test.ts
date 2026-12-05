@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ApiError } from '$lib/api/client';
-import { StudyServer } from '$lib/testing/studyServer';
-import * as build from '$lib/testing/study';
+import { ApiError } from '#lib/api/client.ts';
+import { StudyServer } from '#lib/testing/studyServer.ts';
+import * as build from '#lib/testing/study.ts';
 import { cardRow, deckRow, type StudyRow } from './rows';
 import { pullStudyRound } from './sync/pull';
 import { StudyCache, type StudyCacheDeps } from './cache';

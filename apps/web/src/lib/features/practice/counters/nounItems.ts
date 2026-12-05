@@ -2,7 +2,7 @@
 // order of their first review (item: the entry id), each with the pool of wrong choices of its language; and the
 // words of an answer (the measure word with its reading where the romanisation setting shows it).
 
-import type { RomanisationView } from '$lib/languages/useRomanisation';
+import type { RomanisationView } from '#lib/languages/useRomanisation.ts';
 import type { DrillItem } from '../types';
 import type { CounterMeasure, CounterNoun, WordsAnswer } from './words';
 

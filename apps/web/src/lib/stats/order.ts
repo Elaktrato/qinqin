@@ -2,7 +2,7 @@
 // every other available widget in registry order. The widget surface
 // contract is untouched; a feature widget is never dropped.
 
-import type { WidgetDef } from '$lib/widgets/types';
+import type { WidgetDef } from '#lib/widgets/types.ts';
 
 /** The design's default order (`docs/contracts/stats/`). */
 export const STATS_ORDER: readonly string[] = [

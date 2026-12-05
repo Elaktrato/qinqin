@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import type { EntryBase, Scheme } from '$lib/api/types';
-import * as build from '$lib/testing/study';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
+import type { EntryBase, Scheme } from '#lib/api/types.ts';
+import * as build from '#lib/testing/study.ts';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 import { deckDue, planSetup, type SetupPlanInput } from './setupPlan';
-import { UTC_CONTEXT } from '$lib/studycore/studyContext';
+import { UTC_CONTEXT } from '#lib/studycore/studyContext.ts';
 
 const NOW = new Date('2026-03-01T12:00:00Z');
 

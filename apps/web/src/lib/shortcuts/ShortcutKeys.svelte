@@ -2,7 +2,7 @@
 	// The keys of one shortcut as the learner has them (#306): each key in <kbd> (⌥ on Apple devices),
 	// "or" between them, the text-field variant of the hint, "Hold Shift" for a held key, "No key" when a
 	// later default lost its key to one of the learner's.
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { keyLabel } from './labels';
 	import type { ShortcutDef } from './registry';
 

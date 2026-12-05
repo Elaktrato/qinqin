@@ -7,9 +7,9 @@
 	// Side-menu mode (the person's `nav-layout`, Settings → Home and navigation): a menu button before the logo
 	// opens the side menu (NavDrawer in lib/ui Drawer), which closes itself when the page changes.
 	import { page } from '$app/state';
-	import { t } from '$lib/i18n';
-	import Drawer from '$lib/ui/Drawer.svelte';
-	import IconButton from '$lib/ui/IconButton.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import Drawer from '#lib/ui/Drawer.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
 	import { onLeavePhoneFrame } from './breakpoint';
 	import NavDrawer from './NavDrawer.svelte';
 	import AccountMenu from './AccountMenu.svelte';

@@ -4,7 +4,7 @@
  * package under /hanzi/ with codepoint names (U597D.json, upper-case hex), so
  * the URL is computed rather than shipped as a map. It is not in the web bundle.
  */
-import type { StrokeCache } from '$lib/context/caches';
+import type { StrokeCache } from '#lib/context/caches.ts';
 
 /**
  * usableLang is the language code the route accepts (two or three lower-case letters), else null: a profile

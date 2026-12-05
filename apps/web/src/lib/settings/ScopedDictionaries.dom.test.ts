@@ -1,17 +1,17 @@
 // Group and personal dictionaries (#318): the list, adding a Yomitan zip, removing with a confirmation, and the
 // note shown when a group denies importDictionaries.
-import { testContext } from '$lib/testing/context';
+import { testContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/languages', () => ({ listLanguages: vi.fn().mockResolvedValue([{ code: 'ja' }]) }));
-vi.mock('$lib/api/dictionaries', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/dictionaries')>()),
+vi.mock('#lib/api/languages.ts', () => ({ listLanguages: vi.fn().mockResolvedValue([{ code: 'ja' }]) }));
+vi.mock('#lib/api/dictionaries.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/dictionaries.ts')>()),
 	listScopedDictionaries: vi.fn(),
 	addScopedDictionary: vi.fn(),
 	removeScopedDictionary: vi.fn()
 }));
-import * as api from '$lib/api/dictionaries';
+import * as api from '#lib/api/dictionaries.ts';
 import ScopedDictionaries from './ScopedDictionaries.svelte';
 
 const jitendex = {

@@ -4,16 +4,16 @@
 	// the places with icon and label (a member's page marks its place); Notifications (the bell's page, with its
 	// unread dot); and at the bottom the person — face, name and a Settings link. Following a link or switching
 	// closes the menu (onnavigate).
-	import { t } from '$lib/i18n';
-	import Flag from '$lib/components/Flag.svelte';
-	import { workspaceDisplay } from '$lib/languages';
-	import Icon from '$lib/ui/Icon.svelte';
-	import IconButton from '$lib/ui/IconButton.svelte';
-	import Tooltip from '$lib/ui/Tooltip.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import Flag from '#lib/components/Flag.svelte';
+	import { workspaceDisplay } from '#lib/languages/index.ts';
+	import Icon from '#lib/ui/Icon.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
+	import Tooltip from '#lib/ui/Tooltip.svelte';
 	import Avatar from './Avatar.svelte';
 	import { homeSection, placeOf, topSections, type FrameSection } from './sections';
-	import { useApp } from '$lib/context/context';
-	import { useSession } from '$lib/context/context';
+	import { useApp } from '#lib/context/context.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 	const app = useApp();
 

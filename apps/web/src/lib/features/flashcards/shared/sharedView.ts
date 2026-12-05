@@ -1,5 +1,5 @@
 // Texts of the shared-deck screens (#142) that do not belong in a component.
-import { t, type MessageKey } from '$lib/i18n';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 import { CARD_TYPES } from './deckFile';
 import type { MergeResult } from './sharedImport';
 

@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { getAuthOptions, type AuthOptions } from '$lib/api/account';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { t } from '$lib/i18n';
-	import TwoFactorSetup from '$lib/account/TwoFactorSetup.svelte';
-	import { Button } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	import { getAuthOptions, type AuthOptions } from '#lib/api/account.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import TwoFactorSetup from '#lib/account/TwoFactorSetup.svelte';
+	import { Button } from '#lib/ui/index.ts';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	// Where a session that must enrol a second factor lands (the layout guard
@@ -21,7 +21,7 @@
 	});
 
 	async function finished() {
-		await goto('/', { replaceState: true });
+		await goto('/', { replace: true });
 	}
 </script>
 

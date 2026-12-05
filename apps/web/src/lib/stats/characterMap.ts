@@ -4,17 +4,17 @@
 // The map page itself keeps its own loading, because it also needs the
 // level schemes and paints progressively.
 
-import type { Session } from '$lib/context/session.svelte';
-import { fetchCharacters, type CharacterList } from '$lib/api/characters';
-import type { CharRow } from '$lib/api/types';
-import { cellStates, masteryGlyphs, sectionStats, type SectionStats } from '$lib/studycore/charGroups';
-import { fillMissingWritten } from '$lib/studycore/entriesCache';
-import { masteryForChars } from '$lib/studycore/mastery';
-import type { StudyClock } from '$lib/studycore/studyClock';
-import { contextForData } from '$lib/studycore/currentContext';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { activeWeights } from '$lib/studycore/readModel';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
+import type { Session } from '#lib/context/session.svelte.ts';
+import { fetchCharacters, type CharacterList } from '#lib/api/characters.ts';
+import type { CharRow } from '#lib/api/types.ts';
+import { cellStates, masteryGlyphs, sectionStats, type SectionStats } from '#lib/studycore/charGroups.ts';
+import { fillMissingWritten } from '#lib/studycore/entriesCache.ts';
+import { masteryForChars } from '#lib/studycore/mastery.ts';
+import type { StudyClock } from '#lib/studycore/studyClock.ts';
+import { contextForData } from '#lib/studycore/currentContext.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { activeWeights } from '#lib/studycore/readModel.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
 
 /** characterSummary counts the characters per mastery stage and those learned. */
 export function characterSummary(

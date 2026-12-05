@@ -7,23 +7,23 @@
 	// rippleDay.ts); later opens show them still. The workspace's history is read once (the shared cache) and held
 	// for the session (#290): a revisit shows it at once and refreshes it behind.
 	import { untrack } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { useApp, useSession } from '$lib/context/context';
-	import { createSetupPlanner } from '$lib/features/flashcards/setup/setupPlanner.svelte';
-	import { scheduleIndex } from '$lib/features/flashcards/decks/deckStats';
-	import { frameSections, membersOf, STUDY_ID } from '$lib/frame/sections';
-	import { t } from '$lib/i18n';
-	import { formatDay, formatNumber } from '$lib/i18n/format';
-	import { claimRipples } from '$lib/activity/rippleDay';
-	import { contextForData, onContextStale } from '$lib/studycore/currentContext';
-	import { loadStudyHistory, onStudyChange, touches } from '$lib/studycore/data';
-	import { drillStates } from '$lib/studycore/drills';
-	import { levelProgress, xpFromReviews } from '$lib/studycore/exp';
-	import { grammarPointStates } from '$lib/studycore/grammarReview';
-	import { activeWeights } from '$lib/studycore/readModel';
-	import { WidgetLoad } from '$lib/widgets/widgetLoad.svelte';
-	import { IconTile, LotusMark, ProgressLine, RippleMark, SectionHeading, Skeleton, StageBar, StageTotals, StateNote, StudyAllButton } from '$lib/ui';
-	import { rippleDelays } from '$lib/ui/water';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { useApp, useSession } from '#lib/context/context.ts';
+	import { createSetupPlanner } from '#lib/features/flashcards/setup/setupPlanner.svelte.ts';
+	import { scheduleIndex } from '#lib/features/flashcards/decks/deckStats.ts';
+	import { frameSections, membersOf, STUDY_ID } from '#lib/frame/sections.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDay, formatNumber } from '#lib/i18n/format.ts';
+	import { claimRipples } from '#lib/activity/rippleDay.ts';
+	import { contextForData, onContextStale } from '#lib/studycore/currentContext.ts';
+	import { loadStudyHistory, onStudyChange, touches } from '#lib/studycore/data.ts';
+	import { drillStates } from '#lib/studycore/drills.ts';
+	import { levelProgress, xpFromReviews } from '#lib/studycore/exp.ts';
+	import { grammarPointStates } from '#lib/studycore/grammarReview.ts';
+	import { activeWeights } from '#lib/studycore/readModel.ts';
+	import { WidgetLoad } from '#lib/widgets/widgetLoad.svelte.ts';
+	import { IconTile, LotusMark, ProgressLine, RippleMark, SectionHeading, Skeleton, StageBar, StageTotals, StateNote, StudyAllButton } from '#lib/ui/index.ts';
+	import { rippleDelays } from '#lib/ui/water.ts';
 	import { minutesToday, stageTotals, streakStats, stripDays, studyAreas, studyDayCounts, type AreaStages, type StreakStats, type StripDay, type StudyArea } from './homeHead';
 
 	const app = useApp();

@@ -1,5 +1,5 @@
-import type { AuthOptions } from '$lib/api/account';
-import { t } from '$lib/i18n';
+import type { AuthOptions } from '#lib/api/account.ts';
+import { t } from '#lib/i18n/index.ts';
 
 export interface EmailSection {
 	/** Show the email field at all (policy off: hidden, nothing personal is collected). */

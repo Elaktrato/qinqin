@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { Dataset } from './dataset';
 import { evaluate } from './evaluate';
 import { retrievability, numberNum } from './model';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 
 function mulberry32(seed: number): () => number {
 	let a = seed >>> 0;

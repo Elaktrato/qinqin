@@ -1,11 +1,11 @@
-import { testContext } from '$lib/testing/context';
+import { testContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Settings, Account, Linked accounts (#337): an account without a password
 // confirms with its linked service (leaving the page), comes back with the
 // confirmation and finishes the form it was for.
-vi.mock('$lib/api/oidc', () => ({
+vi.mock('#lib/api/oidc.ts', () => ({
 	listLinkedAccounts: vi.fn(),
 	completeProvider: vi.fn(),
 	setFirstPassword: vi.fn(),
@@ -13,9 +13,9 @@ vi.mock('$lib/api/oidc', () => ({
 	startProviderConfirm: vi.fn(),
 	unlinkAccount: vi.fn()
 }));
-vi.mock('$lib/native/shell', () => ({ isShell: () => false }));
+vi.mock('#lib/native/shell.ts', () => ({ isShell: () => false }));
 
-import { completeProvider, listLinkedAccounts, setFirstPassword, startProviderConfirm } from '$lib/api/oidc';
+import { completeProvider, listLinkedAccounts, setFirstPassword, startProviderConfirm } from '#lib/api/oidc.ts';
 import { OIDC_FLOW_KEY } from './oidcFlow';
 import LinkedAccounts from './LinkedAccounts.svelte';
 

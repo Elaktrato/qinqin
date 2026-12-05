@@ -3,7 +3,7 @@
 // "variant" when the script cannot be told. Japanese forms are never
 // variants (they stay in the "Also written" line).
 
-import { profileOf } from '$lib/languages/profiles';
+import { profileOf } from '#lib/languages/profiles.ts';
 
 export type VariantLabel = 'traditional' | 'simplified' | 'variant';
 

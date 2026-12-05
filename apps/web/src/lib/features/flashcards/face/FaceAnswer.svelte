@@ -5,7 +5,7 @@
 	// .fa-reading (--reading-accent, 500), .fa-word (CJK 2.5rem), .fa-glosses,
 	// .fa-play (the round play button in the accent), .fa-source (small, muted).
 	import type { Snippet } from 'svelte';
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 
 	let { children }: { children: Snippet } = $props();
 	const uid = $props.id();

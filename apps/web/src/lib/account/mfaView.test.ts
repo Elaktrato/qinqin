@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AuthOptions } from '$lib/api/account';
+import type { AuthOptions } from '#lib/api/account.ts';
 import { emailUnavailableText, totpUnavailableText, groupSecret, mailAvailable, recoveryWarning, stateSentence, twoFactorChoices } from './mfaView';
 
 const base: AuthOptions = {

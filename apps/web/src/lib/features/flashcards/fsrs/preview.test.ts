@@ -1,11 +1,11 @@
-import { UTC_CONTEXT } from '$lib/studycore/studyContext';
+import { UTC_CONTEXT } from '#lib/studycore/studyContext.ts';
 import { describe, expect, it } from 'vitest';
 
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 import type { HeldOut } from './optimize';
 import { canApply, isSurge, previewChange } from './preview';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 const NOW = new Date('2026-06-01T00:00:00.000Z');
 

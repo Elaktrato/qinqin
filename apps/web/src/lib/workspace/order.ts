@@ -5,8 +5,8 @@
 // last). Moving one rewrites the whole order of the workspaces shown, so deleted ids fall out on the next move.
 // Pure, apart from the two store calls at the end; Workspaces (workspaces.svelte.ts) holds the order in a session.
 
-import { keyedData } from '$lib/sync/keyed';
-import type { Api } from '$lib/context/deps';
+import { keyedData } from '#lib/sync/keyed.ts';
+import type { Api } from '#lib/context/deps.ts';
 
 export const WORKSPACE_ORDER_KEY = 'workspace-order';
 

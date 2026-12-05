@@ -7,8 +7,8 @@
 	// user-global `appearance` row; leaving unsaved returns to the saved look.
 	// Native radio groups: arrow keys move within a group.
 	import { onDestroy } from 'svelte';
-	import { t, type MessageKey } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
+	import { t, type MessageKey } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
 	import {
 		CONTRASTS,
 		CORNERS,
@@ -33,16 +33,16 @@
 		type Slot,
 		type Spacing,
 		type TextSpacing
-	} from '$lib/theme/appearance';
-	import { UI_FONT_STACK, latinStack } from '$lib/theme/reading';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { fallbackTheme } from '$lib/theme/fallback';
-	import { type ThemeStore } from '$lib/theme/store.svelte';
-	import { HANZI_SAMPLES, READING_SAMPLE, hasPackFace, type HanziScript, type InstalledFaces } from '$lib/fonts/hanzi';
-	import { readingLang, studyLang } from '$lib/i18n/lang';
+	} from '#lib/theme/appearance.ts';
+	import { UI_FONT_STACK, latinStack } from '#lib/theme/reading.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { fallbackTheme } from '#lib/theme/fallback.ts';
+	import { type ThemeStore } from '#lib/theme/store.svelte.ts';
+	import { HANZI_SAMPLES, READING_SAMPLE, hasPackFace, type HanziScript, type InstalledFaces } from '#lib/fonts/hanzi.ts';
+	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 	import { accentOptions, changeFrom, isDirty, previewOf, slotThemeGroups } from './appearanceForm';
-	import { Button, Panel, Section, SwitchRow } from '$lib/ui';
-	import { useApp, useOptionalSession } from '$lib/context/context';
+	import { Button, Panel, Section, SwitchRow } from '#lib/ui/index.ts';
+	import { useApp, useOptionalSession } from '#lib/context/context.ts';
 	const app = useApp();
 	// #319: the caller's groups may fix the theme choice (mode, themes, accents); the reading and accessibility
 	// settings below stay free (the server compares the theme choice only).

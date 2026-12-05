@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import Dialog from '$lib/ui/Dialog.svelte';
-	import Field from '$lib/ui/Field.svelte';
-	import { downloadMyData } from '$lib/api/backup';
-	import { accountDeletionPreview, deleteAccount, type SelfDeletionPreview } from '$lib/api/account';
-	import { apiErrorBody } from '$lib/api/client';
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { previewLines } from '$lib/admin/deleteView';
-	import PasskeyConfirm from '$lib/account/PasskeyConfirm.svelte';
-	import { useApp } from '$lib/context/context';
+	import Button from '#lib/ui/Button.svelte';
+	import Dialog from '#lib/ui/Dialog.svelte';
+	import Field from '#lib/ui/Field.svelte';
+	import { downloadMyData } from '#lib/api/backup.ts';
+	import { accountDeletionPreview, deleteAccount, type SelfDeletionPreview } from '#lib/api/account.ts';
+	import { apiErrorBody } from '#lib/api/client.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { previewLines } from '#lib/admin/deleteView.ts';
+	import PasskeyConfirm from '#lib/account/PasskeyConfirm.svelte';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	// Deleting your own account: what goes (the server's counts), your

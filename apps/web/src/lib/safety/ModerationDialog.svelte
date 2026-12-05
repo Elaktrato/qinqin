@@ -4,9 +4,9 @@
 	// API: <ModerationDialog action name onconfirm onclose />
 	//   action     'warn' | 'suspend'
 	//   onconfirm  called with the message; resolves when done (it throws to show the error)
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { Button, Dialog, Field } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Dialog, Field } from '#lib/ui/index.ts';
 	import { MESSAGE_MAX, textProblem } from './rules';
 
 	let {

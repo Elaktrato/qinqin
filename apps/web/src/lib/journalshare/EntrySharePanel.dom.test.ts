@@ -1,24 +1,24 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fx from '../../../../../docs/contracts/journal-sharing/api.json';
 
-vi.mock('$lib/api/journalShare', async (orig) => {
-	const real = await orig<typeof import('$lib/api/journalShare')>();
+vi.mock('#lib/api/journalShare.ts', async (orig) => {
+	const real = await orig<typeof import('#lib/api/journalShare.ts')>();
 	return { ...real, getEntryShare: vi.fn(), putEntryShare: vi.fn(), stopSharing: vi.fn() };
 });
-vi.mock('$lib/api/friends', async (orig) => {
-	const real = await orig<typeof import('$lib/api/friends')>();
+vi.mock('#lib/api/friends.ts', async (orig) => {
+	const real = await orig<typeof import('#lib/api/friends.ts')>();
 	return { ...real, loadFriends: vi.fn() };
 });
-vi.mock('$lib/api/groups', async (orig) => {
-	const real = await orig<typeof import('$lib/api/groups')>();
+vi.mock('#lib/api/groups.ts', async (orig) => {
+	const real = await orig<typeof import('#lib/api/groups.ts')>();
 	return { ...real, myGroups: vi.fn() };
 });
 
-import * as api from '$lib/api/journalShare';
-import * as friends from '$lib/api/friends';
-import * as groups from '$lib/api/groups';
+import * as api from '#lib/api/journalShare.ts';
+import * as friends from '#lib/api/friends.ts';
+import * as groups from '#lib/api/groups.ts';
 import EntrySharePanel from './EntrySharePanel.svelte';
 
 let ctx: TestContext = testContext();

@@ -1,6 +1,6 @@
 import { render } from '@testing-library/svelte';
 import { describe, expect, it } from 'vitest';
-import source from '$lib/assets/qinqin-logo.svg?raw';
+import source from '#lib/assets/qinqin-logo.svg?raw';
 import Logo from './Logo.svelte';
 
 describe('Logo', () => {

@@ -2,21 +2,21 @@
 // typed answer (Enter during IME composition never checks; the field keeps its focus and Enter moves on), 个 as the
 // fallback (Hard), the choices (Hard), hidden pinyin; Japanese counters and the counter readings (kanji from the IME
 // is not graded), hidden romaji; the drill.* events through the outbox.
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
 }));
 // The tone-pair drill (Chinese) reads the level lists and the entry bases; none here.
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(async () => []), getSchemeEntries: vi.fn(async () => []) }));
-vi.mock('$lib/api/entryBases', () => ({ loadEntryBases: vi.fn(async () => new Map()) }));
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(async () => []), getSchemeEntries: vi.fn(async () => []) }));
+vi.mock('#lib/api/entryBases.ts', () => ({ loadEntryBases: vi.fn(async () => new Map()) }));
 
-import type { StudyEventBody, Workspace } from '$lib/api/types';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { drillAnswersOf } from '$lib/studycore/drills';
+import type { StudyEventBody, Workspace } from '#lib/api/types.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { drillAnswersOf } from '#lib/studycore/drills.ts';
 import words from '../../../../../../../docs/contracts/counters/words.json';
 import readings from '../../../../../../../docs/contracts/counters/readings.json';
 import PracticePage from '../PracticePage.svelte';

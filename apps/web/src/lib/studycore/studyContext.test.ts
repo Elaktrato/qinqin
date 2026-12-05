@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/scheduler/due-today.json';
-import { studyDay } from '$lib/time/studyDay';
-import { buildQueue } from '$lib/features/flashcards/session/queue';
-import { dueCounts } from '$lib/features/flashcards/session/dueCounts';
-import { deckSessionItems } from '$lib/features/flashcards/session/cardFlow';
-import { buildLevelQueue } from '$lib/features/flashcards/session/levelQueue';
-import { previewChange } from '$lib/features/flashcards/fsrs/preview';
+import { studyDay } from '#lib/time/studyDay.ts';
+import { buildQueue } from '#lib/features/flashcards/session/queue.ts';
+import { dueCounts } from '#lib/features/flashcards/session/dueCounts.ts';
+import { deckSessionItems } from '#lib/features/flashcards/session/cardFlow.ts';
+import { buildLevelQueue } from '#lib/features/flashcards/session/levelQueue.ts';
+import { previewChange } from '#lib/features/flashcards/fsrs/preview.ts';
 import { DEFAULT_W } from './fsrsParams';
 import { clockFromRuns } from './studyClock';
 import { contextFor, isDueNow, UTC_CONTEXT, type StudyContext } from './studyContext';
 import type { ReviewEvent, StudyCard } from './types';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 const NOW = new Date('2026-06-10T12:00:00Z');
 const VAC: StudyContext = { ...UTC_CONTEXT, vacationToday: true };

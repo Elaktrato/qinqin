@@ -1,11 +1,11 @@
-import { testContext, updateWorkspaces, type TestContext } from '$lib/testing/context';
+import { testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Workspace } from '$lib/api/types';
+import type { Workspace } from '#lib/api/types.ts';
 
 const { fetchComponents, fetchCharacters } = vi.hoisted(() => ({ fetchComponents: vi.fn(), fetchCharacters: vi.fn() }));
-vi.mock('$lib/api/components', async (original) => ({ ...(await original<typeof import('$lib/api/components')>()), fetchComponents }));
-vi.mock('$lib/api/characters', async (original) => ({ ...(await original<typeof import('$lib/api/characters')>()), fetchCharacters }));
+vi.mock('#lib/api/components.ts', async (original) => ({ ...(await original<typeof import('#lib/api/components.ts')>()), fetchComponents }));
+vi.mock('#lib/api/characters.ts', async (original) => ({ ...(await original<typeof import('#lib/api/characters.ts')>()), fetchCharacters }));
 
 import Anatomy from './Anatomy.svelte';
 

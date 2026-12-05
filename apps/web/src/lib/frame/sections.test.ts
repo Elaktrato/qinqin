@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-import { memoryStorage } from '$lib/testing/context';
-import { FLASHCARDS_ID, GRAMMAR_ID, JOURNAL_ID, READER_ID, STATS_ID } from '$lib/features';
-import type { FeatureSwitch } from '$lib/features/switches.svelte';
-import { DEV_DRILLS_KEY } from '$lib/features/practice/drills';
+import { memoryStorage } from '#lib/testing/context.ts';
+import { FLASHCARDS_ID, GRAMMAR_ID, JOURNAL_ID, READER_ID, STATS_ID } from '#lib/features/index.ts';
+import type { FeatureSwitch } from '#lib/features/switches.svelte.ts';
+import { DEV_DRILLS_KEY } from '#lib/features/practice/drills.ts';
 import { currentSection, frameSections, homeSection, iconOf, membersOf, placeOf, topSections } from './sections';
 
 function state(id: string, enabled = true): FeatureSwitch {

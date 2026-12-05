@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { errorText } from '$lib/api/apiErrors';
-	import { formatPercent } from '$lib/i18n/format';
-	import { Button, Select, Stat } from '$lib/ui';
-	import type { Deck } from '$lib/studycore/types';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { formatPercent } from '#lib/i18n/format.ts';
+	import { Button, Select, Stat } from '#lib/ui/index.ts';
+	import type { Deck } from '#lib/studycore/types.ts';
 	import type { Coverage, UnknownItem } from './coverage';
 	import { allNew, type AddWordsResult } from './wordActions';
 	import {

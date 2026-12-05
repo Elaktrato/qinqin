@@ -2,10 +2,10 @@
 // the sort and the list read precomputed once per load (and per arriving
 // chunk of entry bases), so filtering 20,000 rows is a plain scan. Pure.
 
-import type { EntryBase } from '$lib/api/types';
-import { isSuspended } from '$lib/studycore/suspend';
-import type { Schedule } from '$lib/studycore/scheduler';
-import type { StudyCard } from '$lib/studycore/types';
+import type { EntryBase } from '#lib/api/types.ts';
+import { isSuspended } from '#lib/studycore/suspend.ts';
+import type { Schedule } from '#lib/studycore/scheduler.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
 import { cardFacts, type CardFacts } from './facts';
 
 const DAY_MS = 86_400_000;

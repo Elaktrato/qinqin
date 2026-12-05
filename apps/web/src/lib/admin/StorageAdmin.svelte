@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Settings -> Admin -> Storage (#310, docs/contracts/storage/): where the disk space goes. Sizes and counts only.
 	import { onDestroy, onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		clearUserAIAudio,
 		getStorage,
@@ -10,11 +10,11 @@
 		refreshStorage,
 		type StorageAnswer,
 		type StorageUser
-	} from '$lib/api/adminStorage';
-	import { t } from '$lib/i18n';
-	import { formatNumber } from '$lib/i18n/format';
-	import { PACK_TYPE_LABELS } from '$lib/settings/packsView';
-	import { Button, Section, Tag } from '$lib/ui';
+	} from '#lib/api/adminStorage.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import { PACK_TYPE_LABELS } from '#lib/settings/packsView.ts';
+	import { Button, Section, Tag } from '#lib/ui/index.ts';
 	import StorageFiles from './StorageFiles.svelte';
 	import StorageOrphans from './StorageOrphans.svelte';
 	import StorageQuotas from './StorageQuotas.svelte';

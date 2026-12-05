@@ -1,8 +1,8 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AiStatus, ProviderInfo, ProvidersResponse, StoredKey } from '$lib/api/ai';
+import type { AiStatus, ProviderInfo, ProvidersResponse, StoredKey } from '#lib/api/ai.ts';
 
-vi.mock('$lib/api/ai', () => ({
+vi.mock('#lib/api/ai.ts', () => ({
 	getAiStatus: vi.fn(),
 	getAiProviders: vi.fn(),
 	saveAiKey: vi.fn(),
@@ -15,9 +15,9 @@ vi.mock('$lib/api/ai', () => ({
 	deleteCustomProvider: vi.fn()
 }));
 
-import * as ai from '$lib/api/ai';
-import { ApiError } from '$lib/api/client';
-import { primaryActions } from '$lib/ui/testing/primary';
+import * as ai from '#lib/api/ai.ts';
+import { ApiError } from '#lib/api/client.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import AiSettings from './AiSettings.svelte';
 
 const m = vi.mocked(ai);

@@ -9,7 +9,7 @@
 	//   duration     ms before it leaves on its own (default 6000; 0 = stays)
 	//   floating     fixed at the bottom of the window (default); false: in the flow (the gallery, a sheet)
 	import { onDestroy } from 'svelte';
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 
 	let {
 		message,

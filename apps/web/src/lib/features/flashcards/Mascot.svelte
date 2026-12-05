@@ -32,7 +32,7 @@
 
 <script lang="ts">
 	import { mascotState, type MascotMood } from './mascot';
-	import { t, type MessageKey } from '$lib/i18n';
+	import { t, type MessageKey } from '#lib/i18n/index.ts';
 
 	let {
 		level,

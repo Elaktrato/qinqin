@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { checkUpdateNow, getUpdateStatus, patchUpdateSettings, type UpdateStatus } from '$lib/api/adminUpdate';
-	import { t } from '$lib/i18n';
-	import { formatDateTime } from '$lib/i18n/format';
-	import { Button, Section } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { checkUpdateNow, getUpdateStatus, patchUpdateSettings, type UpdateStatus } from '#lib/api/adminUpdate.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDateTime } from '#lib/i18n/format.ts';
+	import { Button, Section } from '#lib/ui/index.ts';
 	import { canCheck, errorNote, safeReleaseUrl, statusLine } from './updateView';
 	import UpdateApply from './UpdateApply.svelte';
 

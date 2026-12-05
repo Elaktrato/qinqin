@@ -1,7 +1,7 @@
 // The bulk account actions dialog (#316, docs/contracts/auth/admin-bulk.json): what the options mean, what the
 // confirmation says and what goes to the server. The server decides; this only shapes the form.
-import type { BulkPreview, BulkRequest, BulkResult, BulkScope } from '$lib/api/adminUsers';
-import { t } from '$lib/i18n';
+import type { BulkPreview, BulkRequest, BulkResult, BulkScope } from '#lib/api/adminUsers.ts';
+import { t } from '#lib/i18n/index.ts';
 
 export interface BulkOptions {
 	requireChange: boolean;

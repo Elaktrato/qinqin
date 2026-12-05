@@ -3,8 +3,8 @@
 // is described by its shape, and the shape is compared with the expected spoken tone (after tone sandhi, contract
 // tones). Feedback is only given as surely as the signal allows: unsure pieces and the neutral tone get no verdict.
 
-import { parsePinyin, tonePadLabels, type Tone } from '$lib/exercises/tones';
-import { spokenTones } from '$lib/exercises/toneSandhi';
+import { parsePinyin, tonePadLabels, type Tone } from '#lib/exercises/tones.ts';
+import { spokenTones } from '#lib/exercises/toneSandhi.ts';
 import type { Contour } from './contour';
 
 export interface ExpectedSyllable {

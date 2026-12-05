@@ -1,19 +1,19 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { tick } from 'svelte';
-	import { segmentBatch } from '$lib/api/segment';
-	import { loadTokens } from '$lib/exercises/wordSalad';
-	import WordSaladBoard from '$lib/features/flashcards/cards/WordSaladBoard.svelte';
-	import ClozeChoice from '$lib/features/grammar/ClozeChoice.svelte';
+	import { segmentBatch } from '#lib/api/segment.ts';
+	import { loadTokens } from '#lib/exercises/wordSalad.ts';
+	import WordSaladBoard from '#lib/features/flashcards/cards/WordSaladBoard.svelte';
+	import ClozeChoice from '#lib/features/grammar/ClozeChoice.svelte';
 	import { buildExercises, clozeParts, firstTry, type Exercise } from './exercises';
 	import { loadDisplayLesson, type DisplayLesson } from './lessonData';
 	import { loadProgress, progressKey, recordRun } from './progress';
-	import { isLearned } from '$lib/studycore/grammarReview';
+	import { isLearned } from '#lib/studycore/grammarReview.ts';
 	import { grammarHref } from './route';
-	import { Button } from '$lib/ui';
+	import { Button } from '#lib/ui/index.ts';
 	import type { Progress } from './types';
-	import { useSession } from '$lib/context/context';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { useSession } from '#lib/context/context.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	const session = useSession();
 	// (attempt 0 keeps the plain lesson seed; a retry shuffles anew)
 

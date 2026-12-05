@@ -1,15 +1,15 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/adminSettings', () => ({
+vi.mock('#lib/api/adminSettings.ts', () => ({
 	listInvites: vi.fn(),
 	createInvite: vi.fn(),
 	revokeInvite: vi.fn(),
 	getAuthSettings: vi.fn()
 }));
 
-import * as api from '$lib/api/adminSettings';
-import { primaryActions } from '$lib/ui/testing/primary';
+import * as api from '#lib/api/adminSettings.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import InvitesAdmin from './InvitesAdmin.svelte';
 
 const invite = (o: object = {}) => ({

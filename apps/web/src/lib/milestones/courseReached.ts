@@ -3,10 +3,10 @@
 // events of its course with the derivation's own replay (studycore/courseProgress.ts CourseReplay), checking after
 // each event what now holds. Pure.
 
-import type { StudyEvent } from '$lib/events';
-import { systemLabel } from '$lib/features/scripts/labels';
-import { CourseReplay, courseEventsOf, type DeriveCourse } from '$lib/studycore/courseProgress';
-import type { StudyDay } from '$lib/time/studyDay';
+import type { StudyEvent } from '#lib/events/index.ts';
+import { systemLabel } from '#lib/features/scripts/labels.ts';
+import { CourseReplay, courseEventsOf, type DeriveCourse } from '#lib/studycore/courseProgress.ts';
+import type { StudyDay } from '#lib/time/studyDay.ts';
 import { FAMILIES, compareIds, courseMilestoneId } from './catalogue';
 import type { Reached } from './reached';
 

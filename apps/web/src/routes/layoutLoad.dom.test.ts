@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { getLanguage, resetCatalogue } from '$lib/i18n';
+import { getLanguage, resetCatalogue } from '#lib/i18n/index.ts';
 import { load } from './+layout';
 
 // The root layout's load installs the interface catalogue and sets <html lang>/dir before the app mounts (spec

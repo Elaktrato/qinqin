@@ -4,12 +4,12 @@
 	// the empty list are the States pattern (LoadState, #403).
 	//
 	// API: <MyCorrections />
-	import { errorText, loadErrorText } from '$lib/api/apiErrors';
-	import { myCorrections, withdrawCorrection, type Correction } from '$lib/api/corrections';
-	import { t } from '$lib/i18n';
-	import { formatDate } from '$lib/i18n/format';
-	import { studyLang } from '$lib/i18n/lang';
-	import { Button, Chip, LoadState, resource } from '$lib/ui';
+	import { errorText, loadErrorText } from '#lib/api/apiErrors.ts';
+	import { myCorrections, withdrawCorrection, type Correction } from '#lib/api/corrections.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDate } from '#lib/i18n/format.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { Button, Chip, LoadState, resource } from '#lib/ui/index.ts';
 	import { valueText } from './corrections';
 	import { kindLabel, scopeLabel, statusLabel } from './labels';
 

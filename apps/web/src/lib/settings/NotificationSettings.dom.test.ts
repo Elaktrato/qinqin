@@ -1,11 +1,11 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
-import { testContext, memoryStorage, type TestContext } from '$lib/testing/context';
-import { defaultReminderSettings, type ReminderSettings } from '$lib/reminders/settings';
-import type { ReminderPlan } from '$lib/reminders/plan';
-import { fakePort } from '$lib/reminders/device/port';
-import { deviceIdKey, type PushEnv } from '$lib/pwa/push';
+import { ApiError } from '#lib/api/client.ts';
+import { testContext, memoryStorage, type TestContext } from '#lib/testing/context.ts';
+import { defaultReminderSettings, type ReminderSettings } from '#lib/reminders/settings.ts';
+import type { ReminderPlan } from '#lib/reminders/plan.ts';
+import { fakePort } from '#lib/reminders/device/port.ts';
+import { deviceIdKey, type PushEnv } from '#lib/pwa/push.ts';
 import NotificationSettings from './NotificationSettings.svelte';
 
 let ctx: TestContext;

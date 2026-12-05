@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { onDestroy, onMount, untrack } from 'svelte';
 	import { beforeNavigate, goto } from '$app/navigation';
-	import { ApiError } from '$lib/api/client';
+	import { ApiError } from '#lib/api/client.ts';
 	import { aiErrorView } from './aiErrors';
 	import { deletePhoto, keepPhotoAlive, photoObjectUrl, transcribe, uploadPhoto } from './api';
 	import { clearDraft, loadDraft, saveDraft } from './photoDraftStore';
@@ -28,7 +28,7 @@
 	import { journalHref } from './route';
 	import { newEntry, recordJournalEvent, saveEntry } from './store';
 	import type { Capabilities } from './types';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 
 	const session = useSession();
 
@@ -245,7 +245,7 @@
 			await recordJournalEvent(session.events, ws, saved.id, now).catch(() => undefined);
 			dispatch({ type: 'saved' });
 			if (destroyed) return;
-			await goto(journalHref({ view: 'entry', id: saved.id }), { replaceState: true });
+			await goto(journalHref({ view: 'entry', id: saved.id }), { replace: true });
 		} catch {
 			saveError = t('journal.photo.saveFailed');
 			saving = false;

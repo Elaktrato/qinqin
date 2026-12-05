@@ -1,12 +1,12 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fx from '../../../../../../docs/contracts/library-sharing/api.json';
 
 // The shared library's components (#322): the share panel, the Shared with you section and the group highlights.
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
-vi.mock('$lib/api/libraryShare', async (orig) => {
-	const real = await orig<typeof import('$lib/api/libraryShare')>();
+vi.mock('#lib/api/libraryShare.ts', async (orig) => {
+	const real = await orig<typeof import('#lib/api/libraryShare.ts')>();
 	return {
 		...real,
 		getBookShare: vi.fn(),
@@ -19,15 +19,15 @@ vi.mock('$lib/api/libraryShare', async (orig) => {
 		showMyHighlights: vi.fn()
 	};
 });
-vi.mock('$lib/api/groups', async (orig) => {
-	const real = await orig<typeof import('$lib/api/groups')>();
+vi.mock('#lib/api/groups.ts', async (orig) => {
+	const real = await orig<typeof import('#lib/api/groups.ts')>();
 	return { ...real, myGroups: vi.fn() };
 });
 
 import { goto } from '$app/navigation';
-import * as api from '$lib/api/libraryShare';
-import * as groups from '$lib/api/groups';
-import type { Book } from '$lib/api/types';
+import * as api from '#lib/api/libraryShare.ts';
+import * as groups from '#lib/api/groups.ts';
+import type { Book } from '#lib/api/types.ts';
 import BookSharePanel from './BookSharePanel.svelte';
 import GroupHighlights from './GroupHighlights.svelte';
 import SharedBooks from './SharedBooks.svelte';

@@ -6,9 +6,9 @@
 
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../../docs/contracts/cards/eligibility.json';
-import { clozeCandidates, resolveClozeShowing, type SegmentLike } from '$lib/exercises/cloze';
+import { clozeCandidates, resolveClozeShowing, type SegmentLike } from '#lib/exercises/cloze.ts';
 import { SERVER_KINDS } from './eligibility.svelte';
-import { writableChars } from '$lib/exercises/writing';
+import { writableChars } from '#lib/exercises/writing.ts';
 import { isEligible, pickSentence, type EntryLike } from './cardFlow';
 
 interface Case {

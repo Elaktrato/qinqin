@@ -2,11 +2,11 @@
 	// Settings → Study → Daily goal: the form of one other goal (#162), or of
 	// a new one. The parent plans and writes the row (goalForm.ts); this only
 	// holds what is typed.
-	import { t } from '$lib/i18n';
-	import type { GoalMetric } from '$lib/goals/goals';
-	import type { MetricOption } from '$lib/goals/goalText';
+	import { t } from '#lib/i18n/index.ts';
+	import type { GoalMetric } from '#lib/goals/goals.ts';
+	import type { MetricOption } from '#lib/goals/goalText.ts';
 	import { limitHint, type OtherGoalFormState } from './goalForm';
-	import { Button, Field, Select } from '$lib/ui';
+	import { Button, Field, Select } from '#lib/ui/index.ts';
 
 	interface Props {
 		/** Prefix of the field ids, unique on the page. */

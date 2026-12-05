@@ -4,7 +4,7 @@
 	// they sent, and what they share themselves (four switches, all off). The server computes every number; a request
 	// answers alike whether or not it reached anyone.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		acceptRequest,
 		askFriend,
@@ -22,10 +22,10 @@
 		type FriendsView,
 		type NudgeKind,
 		type SharingItem
-	} from '$lib/api/friends';
-	import { t, type MessageKey } from '$lib/i18n';
-	import PersonSafety from '$lib/safety/PersonSafety.svelte';
-	import { Button, Field, Section } from '$lib/ui';
+	} from '#lib/api/friends.ts';
+	import { t, type MessageKey } from '#lib/i18n/index.ts';
+	import PersonSafety from '#lib/safety/PersonSafety.svelte';
+	import { Button, Field, Section } from '#lib/ui/index.ts';
 	import { goalBar, sharedLines, validMinutes } from './view';
 
 	let view = $state<FriendsView | null>(null);

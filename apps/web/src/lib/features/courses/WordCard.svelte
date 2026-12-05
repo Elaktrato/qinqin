@@ -2,11 +2,11 @@
 	// A word (or character) introduced in a lesson (#222, Ruling 13): its form, its reading as the workspace's
 	// romanisation setting allows (#284), its gloss and the device voice; a single character also shows its
 	// origin (#230), without links out of the lesson.
-	import CharacterOrigin from '$lib/aids/CharacterOrigin.svelte';
-	import PlayButton from '$lib/components/PlayButton.svelte';
-	import { studyLang } from '$lib/i18n/lang';
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import CharacterOrigin from '#lib/aids/CharacterOrigin.svelte';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { WordInfo } from './flow';
 
 	let { word, language, deviceVoice, heading }: { word: WordInfo; language: string; deviceVoice: boolean; heading: string } = $props();

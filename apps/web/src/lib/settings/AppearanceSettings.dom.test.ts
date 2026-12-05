@@ -1,11 +1,11 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ListedTheme } from '$lib/api/themes';
-import { FALLBACK_THEMES } from '$lib/theme/fallback';
-import { createThemeStore, type ThemeStore, type ThemeStoreDeps } from '$lib/theme/store.svelte';
-import { installedFaces, type InstalledFaces } from '$lib/fonts/hanzi';
-import { primaryActions } from '$lib/ui/testing/primary';
+import type { ListedTheme } from '#lib/api/themes.ts';
+import { FALLBACK_THEMES } from '#lib/theme/fallback.ts';
+import { createThemeStore, type ThemeStore, type ThemeStoreDeps } from '#lib/theme/store.svelte.ts';
+import { installedFaces, type InstalledFaces } from '#lib/fonts/hanzi.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import AppearanceSettings from './AppearanceSettings.svelte';
 
 let ctx: TestContext = testContext();

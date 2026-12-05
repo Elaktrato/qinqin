@@ -1,7 +1,7 @@
 // The library's "Read next" section (#183): the texts at the target with their figures, Show more, the fallback,
 // what is still counted, the target select (a workspace-settings patch) and Read for a graded reader not in the
 // library; nothing for a language without word counts.
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -9,7 +9,7 @@ const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 vi.mock('$app/navigation', () => ({ goto }));
 vi.mock('./load', async (orig) => ({ ...(await orig<typeof import('./load')>()), loadReadNext: vi.fn(), addGraded: vi.fn() }));
 
-import type { Workspace } from '$lib/api/types';
+import type { Workspace } from '#lib/api/types.ts';
 import type { ReadNextAnswer, ReadNextCandidate } from './api';
 import { addGraded, loadReadNext } from './load';
 import ReadNextSection from './ReadNextSection.svelte';

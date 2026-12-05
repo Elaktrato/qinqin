@@ -2,15 +2,15 @@
 // the journal's margin list, the default level, who answered, and when a turn
 // may be sent.
 
-import { t } from '$lib/i18n';
-import { ApiError } from '$lib/api/client';
+import { t } from '#lib/i18n/index.ts';
+import { ApiError } from '#lib/api/client.ts';
 import { aiErrorView } from '../aiErrors';
 import { anchorAnnotations, type Placed } from '../anchor';
 import type { Correction, CorrectionState } from '../corrections';
 import { annotationKind } from '../review';
 import { entryTitle, plainText, type AiGate } from '../editorLogic';
 import type { Annotation, JournalEntry } from '../types';
-import { formatNumber } from '$lib/i18n/format';
+import { formatNumber } from '#lib/i18n/format.ts';
 import { pollUntil, sendRetryingInFlight, type PollOptions } from '../reviewPoll';
 import { LEVELS, LIMITS } from './conversations';
 import type { Conversation, ConversationSummary, Level, Message } from './types';

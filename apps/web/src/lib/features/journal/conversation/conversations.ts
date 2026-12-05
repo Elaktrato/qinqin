@@ -1,7 +1,7 @@
 // The conversation partner's routes (docs/contracts/journal/README.md#conversations):
 // every answer is decoded leniently here (conversations.json `reads`).
 
-import { ApiError, api } from '$lib/api/client';
+import { ApiError, api } from '#lib/api/client.ts';
 import { parseEntry } from '../store';
 import { parseAnnotation } from '../review';
 import type { Annotation, JournalEntry } from '../types';

@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { placePopup } from '$lib/features/reader/placement';
-	import { t } from '$lib/i18n';
-	import { glossLang, readingLang, studyLang } from '$lib/i18n/lang';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { STAGE_INFO, type TipRequest } from '$lib/studycore/mapGrid';
+	import { placePopup } from '#lib/features/reader/placement.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { glossLang, readingLang, studyLang } from '#lib/i18n/lang.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { STAGE_INFO, type TipRequest } from '#lib/studycore/mapGrid.ts';
 
 	let { tip, id, lang }: { tip: TipRequest | null; id: string; lang: string } = $props();
 

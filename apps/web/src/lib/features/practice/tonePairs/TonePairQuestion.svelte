@@ -5,19 +5,19 @@
 	// sandhi" is on. The component is not remounted between items: the field keeps the focus (the phone keyboard stays
 	// up), is read-only once answered and empty for the next word. Pinyin letters only while pinyin shows (#284).
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { studyLang } from '$lib/i18n/lang';
-	import { getEntryAudio } from '$lib/api/audio';
-	import { headwordClips } from '$lib/audio/button';
-	import { readAudioSettings } from '$lib/audio/settings';
-	import type { AudioClip } from '$lib/api/audio';
-	import PlayButton from '$lib/components/PlayButton.svelte';
-	import ToneContour from '$lib/components/ToneContour.svelte';
-	import { useSession } from '$lib/context/context';
-	import { readToneSettings } from '$lib/exercises/toneSettings';
-	import { markedSyllable, TONE_GLYPHS, type Tone } from '$lib/exercises/tones';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { Button } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { getEntryAudio } from '#lib/api/audio.ts';
+	import { headwordClips } from '#lib/audio/button.ts';
+	import { readAudioSettings } from '#lib/audio/settings.ts';
+	import type { AudioClip } from '#lib/api/audio.ts';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import ToneContour from '#lib/components/ToneContour.svelte';
+	import { useSession } from '#lib/context/context.ts';
+	import { readToneSettings } from '#lib/exercises/toneSettings.ts';
+	import { markedSyllable, TONE_GLYPHS, type Tone } from '#lib/exercises/tones.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { Button } from '#lib/ui/index.ts';
 	import type { DrillQuestionProps } from '../types';
 	import { checkPair, PAIR_MODE, slotsOf, textOf, type PairCheck } from './answer';
 	import type { PairItemData } from './words';

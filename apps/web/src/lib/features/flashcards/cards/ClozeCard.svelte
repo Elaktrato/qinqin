@@ -1,17 +1,17 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { isImeKey } from '#lib/ui/ime.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { onMount } from 'svelte';
-	import type { Entry, Sentence } from '$lib/api/types';
-	import AiTag from '$lib/components/AiTag.svelte';
-	import { choiceKey, choiceOfKey } from '$lib/shortcuts/choices';
-	import { useShortcuts } from '$lib/shortcuts/store.svelte';
+	import type { Entry, Sentence } from '#lib/api/types.ts';
+	import AiTag from '#lib/components/AiTag.svelte';
+	import { choiceKey, choiceOfKey } from '#lib/shortcuts/choices.ts';
+	import { useShortcuts } from '#lib/shortcuts/store.svelte.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
-	import { normalizeAnswer, suggestClozeGrade, type ClozeMode, type ClozePrompt } from '$lib/exercises/cloze';
-	import Button from '$lib/ui/Button.svelte';
-	import Field from '$lib/ui/Field.svelte';
-	import Icon from '$lib/ui/Icon.svelte';
+	import { normalizeAnswer, suggestClozeGrade, type ClozeMode, type ClozePrompt } from '#lib/exercises/cloze.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import Field from '#lib/ui/Field.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
 	import HintControl from '../face/HintControl.svelte';

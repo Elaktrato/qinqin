@@ -2,7 +2,7 @@
 // in step with saves, deletes and reviews without reloading. Reviews are
 // read only for the reviewed dot, at most 40 newest entries, four at a time.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import { getReview, listEntries } from './store';
 import type { JournalEntry, Review } from './types';
 import type { JournalEntriesCache } from '../../context/caches';

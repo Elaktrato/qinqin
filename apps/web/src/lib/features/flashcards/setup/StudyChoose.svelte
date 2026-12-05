@@ -3,15 +3,15 @@
 	// my decks (each with what it holds today) or a level (the scheme and the level); every choice is saved at once
 	// to the setup (session.setups), as on /study/advanced, which the Advanced link opens for the limits, the order
 	// and the card kinds per deck. Done returns to Start.
-	import { t } from '$lib/i18n';
-	import { useSession } from '$lib/context/context';
-	import type { Level } from '$lib/api/types';
-	import { GENERAL_DECK_ID } from '$lib/studycore/types';
+	import { t } from '#lib/i18n/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import type { Level } from '#lib/api/types.ts';
+	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 	import type { StudySessionMode } from '../session/session';
 	import type { SetupPatch } from './setupStore.svelte';
 	import type { SetupPlanner } from './setupPlanner.svelte';
 	import { deckDue } from './setupPlan';
-	import { Button, CheckGrid, InlineChoice, Row } from '$lib/ui';
+	import { Button, CheckGrid, InlineChoice, Row } from '#lib/ui/index.ts';
 
 	let {
 		planner,

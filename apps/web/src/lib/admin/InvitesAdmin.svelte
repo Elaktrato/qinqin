@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { Button, Chip, Field, IconButton, Panel, Section, Select } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Chip, Field, IconButton, Panel, Section, Select } from '#lib/ui/index.ts';
 	import {
 		createInvite,
 		getAuthSettings,
 		listInvites,
 		revokeInvite,
 		type InviteDto
-	} from '$lib/api/adminSettings';
+	} from '#lib/api/adminSettings.ts';
 	import {
 		closedNote,
 		DEFAULT_EXPIRY_DAYS,

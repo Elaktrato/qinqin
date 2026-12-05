@@ -1,7 +1,7 @@
 // Journal AI and photo routes (server: handlers_journal*.go). Photos are
 // temporary: nothing here stores one.
 
-import { ApiError, api, apiBlob } from '$lib/api/client';
+import { ApiError, api, apiBlob } from '#lib/api/client.ts';
 import { parseReview } from './review';
 import type { Capabilities, Review, Suggestions } from './types';
 

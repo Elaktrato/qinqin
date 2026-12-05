@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { SegmentMatch } from '$lib/api/types';
+import type { SegmentMatch } from '#lib/api/types.ts';
 import { readingParts, unreachedEntries } from './readingText';
 
 const m = (surface: string, start: number, id: number, reading?: { type: string; value: string }): SegmentMatch => ({

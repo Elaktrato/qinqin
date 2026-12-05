@@ -1,17 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyData: vi.fn(),
 	loadStudyHistory: vi.fn()
 }));
 
-import { getSchemeEntries, getSchemes } from '$lib/api/schemes';
-import type { Scheme } from '$lib/api/types';
-import { loadStudyData, loadStudyHistory } from '$lib/studycore/data';
-import { testContext, type TestContext } from '$lib/testing/context';
-import * as build from '$lib/testing/study';
+import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
+import type { Scheme } from '#lib/api/types.ts';
+import { loadStudyData, loadStudyHistory } from '#lib/studycore/data.ts';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import * as build from '#lib/testing/study.ts';
 import { createSetupData } from './setupData.svelte';
 
 let ctx: TestContext;

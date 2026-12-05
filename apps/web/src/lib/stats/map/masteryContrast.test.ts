@@ -5,8 +5,8 @@
 // the theme contract's own text/panel check. Stage 0's outline and the
 // legend/bar swatches use --muted, which is at least 3:1 on --panel.
 import { describe, expect, it } from 'vitest';
-import { ratio } from '$lib/theme/contrast';
-import { BUILTIN_THEMES } from '$lib/theme/testing/builtinThemes';
+import { ratio } from '#lib/theme/contrast.ts';
+import { BUILTIN_THEMES } from '#lib/theme/testing/builtinThemes.ts';
 import grid from './CharGrid.svelte?raw';
 import bar from './MapStageBar.svelte?raw';
 import tip from './CellTip.svelte?raw';

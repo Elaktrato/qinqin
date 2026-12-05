@@ -2,7 +2,7 @@
 // typed answer reads, and a pair's accuracy.
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/tones/pairs.json';
-import { validItemKey } from '$lib/studycore/drills';
+import { validItemKey } from '#lib/studycore/drills.ts';
 import {
 	ACCURACY_WINDOW,
 	STRONG_FROM,

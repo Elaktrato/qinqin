@@ -1,31 +1,31 @@
-import { testContext, updateWorkspaces, type TestContext } from '$lib/testing/context';
+import { testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import popupFixture from '../../../../../../docs/contracts/reader/popup-written.json';
 import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
-import type { LookupResult, Workspace } from '$lib/api/types';
+import type { LookupResult, Workspace } from '#lib/api/types.ts';
 
-vi.mock('$lib/api/entries', () => ({ addSentence: vi.fn(), getEntry: vi.fn() }));
-vi.mock('$lib/features/flashcards/commands/cards', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/features/flashcards/commands/cards')>()),
+vi.mock('#lib/api/entries.ts', () => ({ addSentence: vi.fn(), getEntry: vi.fn() }));
+vi.mock('#lib/features/flashcards/commands/cards.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/features/flashcards/commands/cards.ts')>()),
 	addCard: vi.fn(async () => ({}))
 }));
-vi.mock('$lib/studycore/commands/keyed', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/commands/keyed')>()),
+vi.mock('#lib/studycore/commands/keyed.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/commands/keyed.ts')>()),
 	setKnownMark: vi.fn(async () => {})
 }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	getStudyData: vi.fn(async () => ({ decks: [], cards: [] })),
 	hasCard: vi.fn(() => false)
 }));
 
 
-import { LookupRecorder } from '$lib/lookups/recorder';
-import { addSentence, getEntry } from '$lib/api/entries';
-import { addCard } from '$lib/features/flashcards/commands/cards';
-import { setKnownMark } from '$lib/studycore/commands/keyed';
-import { getStudyData, hasCard } from '$lib/studycore/data';
+import { LookupRecorder } from '#lib/lookups/recorder.ts';
+import { addSentence, getEntry } from '#lib/api/entries.ts';
+import { addCard } from '#lib/features/flashcards/commands/cards.ts';
+import { setKnownMark } from '#lib/studycore/commands/keyed.ts';
+import { getStudyData, hasCard } from '#lib/studycore/data.ts';
 import AddToStudyButtons from './AddToStudyButtons.svelte';
 
 let ctx: TestContext = testContext();

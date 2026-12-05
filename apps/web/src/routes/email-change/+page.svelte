@@ -3,14 +3,14 @@
 	// `/email-change#t=<token>`. Nothing happens on opening it (mail scanners follow links); the person agrees or
 	// cancels with a button. No session needed: the token is the credential, read from the fragment and stripped.
 	import { onMount } from 'svelte';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { t } from '$lib/i18n';
-	import { apiErrorBody } from '$lib/api/client';
-	import { errorText } from '$lib/api/apiErrors';
-	import { answerEmailChangeLink } from '$lib/api/account';
-	import { readFragment } from '$lib/account/fragment';
-	import { linkOutcomeText } from '$lib/account/emailChangeView';
-	import { Button } from '$lib/ui';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { apiErrorBody } from '#lib/api/client.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { answerEmailChangeLink } from '#lib/api/account.ts';
+	import { readFragment } from '#lib/account/fragment.ts';
+	import { linkOutcomeText } from '#lib/account/emailChangeView.ts';
+	import { Button } from '#lib/ui/index.ts';
 
 	let token = $state('');
 	let loaded = $state(false);

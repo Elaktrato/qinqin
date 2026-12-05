@@ -15,7 +15,7 @@
 	//   icon     an IconName instead of the kind's own
 	//   An error is announced (role alert); the others are plain content.
 	import type { Snippet } from 'svelte';
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import Button from './Button.svelte';
 	import Icon from './Icon.svelte';
 	import type { IconName } from './icons/lucide';

@@ -3,16 +3,16 @@
 	// as known, take the placement test, and undo a declaration. A declaration
 	// is a set of the reader's `known:` marks with a batch id (lib/studycore/
 	// knownMarks.ts); it creates no card and changes no review history.
-	import { getSchemes } from '$lib/api/schemes';
-	import type { Scheme } from '$lib/api/types';
-	import { newUlid } from '$lib/events/ulid';
-	import { t } from '$lib/i18n';
-	import { formatDay } from '$lib/i18n/format';
-	import { useSession } from '$lib/context/context';
-	import { setKnownMarks } from '$lib/studycore/commands/keyed';
-	import { getStudyData } from '$lib/studycore/data';
-	import type { KnownBatch } from '$lib/studycore/knownMarks';
-	import { Button, Section, Select } from '$lib/ui';
+	import { getSchemes } from '#lib/api/schemes.ts';
+	import type { Scheme } from '#lib/api/types.ts';
+	import { newUlid } from '#lib/events/ulid.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDay } from '#lib/i18n/format.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { setKnownMarks } from '#lib/studycore/commands/keyed.ts';
+	import { getStudyData } from '#lib/studycore/data.ts';
+	import type { KnownBatch } from '#lib/studycore/knownMarks.ts';
+	import { Button, Section, Select } from '#lib/ui/index.ts';
 	import {
 		declarations,
 		newMarks,

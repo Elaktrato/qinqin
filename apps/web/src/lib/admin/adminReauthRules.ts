@@ -3,7 +3,7 @@
 // both are pinned by docs/contracts/auth/admin-reauth.json. (Granting admin,
 // creating an administrator, deleting a user, reset links, the two-step
 // reset, the mail settings and the server backup always need it.)
-import type { AuthSettings } from '$lib/api/adminSettings';
+import type { AuthSettings } from '#lib/api/adminSettings.ts';
 
 export interface UserPatchChange {
 	admin?: boolean;

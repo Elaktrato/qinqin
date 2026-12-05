@@ -1,10 +1,10 @@
-import { LevelItemsCache } from '$lib/context/caches';
+import { LevelItemsCache } from '#lib/context/caches.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/schemes', () => ({ getSchemeEntries: vi.fn(), getSchemes: vi.fn() }));
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemeEntries: vi.fn(), getSchemes: vi.fn() }));
 
-import { getSchemeEntries } from '$lib/api/schemes';
-import type { EntryBase } from '$lib/api/types';
+import { getSchemeEntries } from '#lib/api/schemes.ts';
+import type { EntryBase } from '#lib/api/types.ts';
 import { loadLevelItems } from './systemDeckItems';
 import type { LevelDeck } from './systemDecks';
 

@@ -2,14 +2,14 @@
 	// Settings -> Admin -> Overview (#315, docs/contracts/user-overview/): who is active and who might need help.
 	// Numbers only: never anyone's decks, cards, journal, notes, books or study history.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { adminGroups, type AdminGroup } from '$lib/api/groups';
-	import { getUserOverview, type AdminSort, type OverviewQuery, type OverviewUser } from '$lib/api/overview';
-	import { t } from '$lib/i18n';
-	import { formatDateTime } from '$lib/i18n/format';
-	import { saveFile } from '$lib/native/files';
-	import { adminSectionHref } from '$lib/settings/tabs';
-	import { Button, Chip, Field, Section, Select } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { adminGroups, type AdminGroup } from '#lib/api/groups.ts';
+	import { getUserOverview, type AdminSort, type OverviewQuery, type OverviewUser } from '#lib/api/overview.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDateTime } from '#lib/i18n/format.ts';
+	import { saveFile } from '#lib/native/files.ts';
+	import { adminSectionHref } from '#lib/settings/tabs.ts';
+	import { Button, Chip, Field, Section, Select } from '#lib/ui/index.ts';
 	import { formatSize } from './storageView';
 	import UserOverviewDetail from './UserOverviewDetail.svelte';
 	import {

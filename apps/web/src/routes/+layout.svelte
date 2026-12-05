@@ -1,54 +1,54 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { onDestroy, onMount, untrack } from 'svelte';
 	import { afterNavigate, beforeNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { APP_NAME } from '$lib/frame/app';
-	import { isShell, startIncoming, startNative, type IncomingHandle } from '$lib/native';
-	import { setDevicePort } from '$lib/reminders/device/port';
-	import { shellPort } from '$lib/reminders/device/shellPort';
-	import { catalogueLanguage, getLanguage, t } from '$lib/i18n';
-	import { followInterfaceLanguage } from '$lib/i18n/interfaceLanguage';
-	import { reloadPage } from '$lib/i18n/reloadPage';
-	import { rememberedWorkspace } from '$lib/workspace/workspaces.svelte';
-	import WorkspaceCreateForm from '$lib/workspace/WorkspaceCreateForm.svelte';
-	import AccountMenu from '$lib/frame/AccountMenu.svelte';
-	import { currentSection, frameSections, homeSection } from '$lib/frame/sections';
-	import { barHiddenOn } from '$lib/frame/barItems';
-	import BottomBar from '$lib/frame/BottomBar.svelte';
-	import PhoneBar from '$lib/frame/PhoneBar.svelte';
-	import TopBar from '$lib/frame/TopBar.svelte';
-	import Icon from '$lib/ui/Icon.svelte';
+	import { APP_NAME } from '#lib/frame/app.ts';
+	import { isShell, startIncoming, startNative, type IncomingHandle } from '#lib/native/index.ts';
+	import { setDevicePort } from '#lib/reminders/device/port.ts';
+	import { shellPort } from '#lib/reminders/device/shellPort.ts';
+	import { catalogueLanguage, getLanguage, t } from '#lib/i18n/index.ts';
+	import { followInterfaceLanguage } from '#lib/i18n/interfaceLanguage.ts';
+	import { reloadPage } from '#lib/i18n/reloadPage.ts';
+	import { rememberedWorkspace } from '#lib/workspace/workspaces.svelte.ts';
+	import WorkspaceCreateForm from '#lib/workspace/WorkspaceCreateForm.svelte';
+	import AccountMenu from '#lib/frame/AccountMenu.svelte';
+	import { currentSection, frameSections, homeSection } from '#lib/frame/sections.ts';
+	import { barHiddenOn } from '#lib/frame/barItems.ts';
+	import BottomBar from '#lib/frame/BottomBar.svelte';
+	import PhoneBar from '#lib/frame/PhoneBar.svelte';
+	import TopBar from '#lib/frame/TopBar.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
 	import {
 		allowed as routeAllowed,
 		normalizePath,
 		redirectTarget,
 		restrictedTarget,
 		routeAccess
-	} from '$lib/routing/routeAccess';
-	import UpdateBanner from '$lib/pwa/UpdateBanner.svelte';
-	import OfflineNote from '$lib/frame/OfflineNote.svelte';
-	import MaintenanceBanner from '$lib/maintenance/MaintenanceBanner.svelte';
-	import AnnouncementBanners from '$lib/announcements/AnnouncementBanners.svelte';
-	import SafetyWarnings from '$lib/safety/SafetyWarnings.svelte';
-	import FriendNudges from '$lib/friends/FriendNudges.svelte';
-	import ChallengeNotices from '$lib/challenges/ChallengeNotices.svelte';
-	import ShareNotices from '$lib/journalshare/ShareNotices.svelte';
-	import { persistOnceNow } from '$lib/pwa/install';
-	import { prepareActiveWorkspace } from '$lib/pwa/prepareRuntime';
-	import { startReminders } from '$lib/reminders/runtime';
-	import { flushPending } from '$lib/features/scripts/pending';
-	import BrandLink from '$lib/frame/BrandLink.svelte';
-	import LogoutDialog from '$lib/account/LogoutDialog.svelte';
-	import StudyModal from '$lib/features/flashcards/setup/StudyModal.svelte';
-	import ShortcutsOverlay from '$lib/shortcuts/ShortcutsOverlay.svelte';
-	import { applyHanziVars, hanziVars } from '$lib/fonts/hanziVars';
-	import { applyReading, readingVars, saveLastReading } from '$lib/theme/reading';
+	} from '#lib/routing/routeAccess.ts';
+	import UpdateBanner from '#lib/pwa/UpdateBanner.svelte';
+	import OfflineNote from '#lib/frame/OfflineNote.svelte';
+	import MaintenanceBanner from '#lib/maintenance/MaintenanceBanner.svelte';
+	import AnnouncementBanners from '#lib/announcements/AnnouncementBanners.svelte';
+	import SafetyWarnings from '#lib/safety/SafetyWarnings.svelte';
+	import FriendNudges from '#lib/friends/FriendNudges.svelte';
+	import ChallengeNotices from '#lib/challenges/ChallengeNotices.svelte';
+	import ShareNotices from '#lib/journalshare/ShareNotices.svelte';
+	import { persistOnceNow } from '#lib/pwa/install.ts';
+	import { prepareActiveWorkspace } from '#lib/pwa/prepareRuntime.ts';
+	import { startReminders } from '#lib/reminders/runtime.ts';
+	import { flushPending } from '#lib/features/scripts/pending.ts';
+	import BrandLink from '#lib/frame/BrandLink.svelte';
+	import LogoutDialog from '#lib/account/LogoutDialog.svelte';
+	import StudyModal from '#lib/features/flashcards/setup/StudyModal.svelte';
+	import ShortcutsOverlay from '#lib/shortcuts/ShortcutsOverlay.svelte';
+	import { applyHanziVars, hanziVars } from '#lib/fonts/hanziVars.ts';
+	import { applyReading, readingVars, saveLastReading } from '#lib/theme/reading.ts';
 	import '../app.css';
-	import '$lib/fonts/hanzi.css';
-	import { existingApp, provideApp } from '$lib/context/context';
-	import { createAppContext } from '$lib/context/app.svelte';
-	import { browserDeps } from '$lib/context/deps';
+	import '#lib/fonts/hanzi.css';
+	import { existingApp, provideApp } from '#lib/context/context.ts';
+	import { createAppContext } from '#lib/context/app.svelte.ts';
+	import { browserDeps } from '#lib/context/deps.ts';
 
 	// The tab's app context (record 0009): a test may provide one; otherwise
 	// the root layout creates it and disposes it when it unmounts.
@@ -154,7 +154,7 @@
 	// again (a trap that also swallows the page before /login).
 	async function navigate(target: string): Promise<void> {
 		try {
-			await goto(target, { replaceState: true });
+			await goto(target, { replace: true });
 		} catch {
 			// A redirect from the API layer is already in flight.
 		}
@@ -219,7 +219,7 @@
 		void loadShellWorkspaces().then(() => {
 			if (!current.alive || !current.workspaces.loaded) return;
 			// Loaded on demand: the add-to-deck plan stays out of the first page's bundle.
-			void import('$lib/groups/defaults/sessionDecks').then((m) => m.copyDefaultDecks(current)).catch(() => undefined);
+			void import('#lib/groups/defaults/sessionDecks.ts').then((m) => m.copyDefaultDecks(current)).catch(() => undefined);
 		});
 	});
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../../../docs/contracts/cards/listening.json';
-import type { AudioClip } from '$lib/api/audio';
+import type { AudioClip } from '#lib/api/audio.ts';
 import { listeningSound, listeningSpeakText } from './listening';
 
 // docs/contracts/cards/listening.json: what the device voice says and what the front can play (#135).

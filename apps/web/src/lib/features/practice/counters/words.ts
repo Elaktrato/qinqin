@@ -3,7 +3,7 @@
 // pools of wrong choices) in chunks of 500, and GET /api/drills/counters (the counters with the readings of every
 // number asked). The server derives everything; this reads its answers defensively (what it cannot read is left out).
 
-import type { api as apiFn } from '$lib/api/client';
+import type { api as apiFn } from '#lib/api/client.ts';
 
 type Api = typeof apiFn;
 

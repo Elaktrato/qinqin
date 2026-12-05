@@ -1,13 +1,13 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/workspaceContents', () => ({ fetchWorkspaceContents: vi.fn() }));
+vi.mock('#lib/api/workspaceContents.ts', () => ({ fetchWorkspaceContents: vi.fn() }));
 
-import { fetchWorkspaceContents } from '$lib/api/workspaceContents';
-import { ApiError } from '$lib/api/client';
-import type { Workspace } from '$lib/api/types';
-import { deferred, escape, pressEnter } from '$lib/ui/testing/dialogForm';
+import { fetchWorkspaceContents } from '#lib/api/workspaceContents.ts';
+import { ApiError } from '#lib/api/client.ts';
+import type { Workspace } from '#lib/api/types.ts';
+import { deferred, escape, pressEnter } from '#lib/ui/testing/dialogForm.ts';
 import DeleteWorkspaceDialog from './DeleteWorkspaceDialog.svelte';
 
 let ctx: TestContext = testContext();

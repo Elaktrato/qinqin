@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { formatNumber } from '$lib/i18n/format';
-	import { Button, IconButton } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import { Button, IconButton } from '#lib/ui/index.ts';
 	import { RATES } from './readAloud';
 	import type { ReadAloudPlayer } from './readAloudPlayer.svelte';
 	import { problemText } from './readAloudText';

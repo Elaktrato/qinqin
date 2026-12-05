@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { FakeCacheStorage } from '$lib/testing/fakeCaches';
-import { notifyUnauthorized } from '$lib/api/client';
-import { createAppContext, type AppContext } from '$lib/context/app.svelte';
-import { fakeDeps } from '$lib/testing/context';
+import { FakeCacheStorage } from '#lib/testing/fakeCaches.ts';
+import { notifyUnauthorized } from '#lib/api/client.ts';
+import { createAppContext, type AppContext } from '#lib/context/app.svelte.ts';
+import { fakeDeps } from '#lib/testing/context.ts';
 
 let fake: FakeCacheStorage;
 let app: AppContext;

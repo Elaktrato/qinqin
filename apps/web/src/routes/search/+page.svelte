@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { t } from '$lib/i18n';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { search } from '$lib/api/search';
-	import type { SearchHit } from '$lib/api/types';
-	import { recordLookup } from '$lib/lookups/sink';
-	import { getSchemes } from '$lib/api/schemes';
-	import type { Scheme } from '$lib/api/types';
+	import { search } from '#lib/api/search.ts';
+	import type { SearchHit } from '#lib/api/types.ts';
+	import { recordLookup } from '#lib/lookups/sink.ts';
+	import { getSchemes } from '#lib/api/schemes.ts';
+	import type { Scheme } from '#lib/api/types.ts';
 	import {
 		KINDS,
 		clearFilters,
@@ -23,24 +23,24 @@
 		setScheme,
 		submitHref,
 		type SearchFilters
-	} from '$lib/search/searchFilters';
+	} from '#lib/search/searchFilters.ts';
 	import { onMount, tick } from 'svelte';
-	import { listLanguages } from '$lib/api/languages';
-	import { dictionaryHint } from '$lib/languages/coverage';
-	import { hiddenDictionaries } from '$lib/workspace/dictionaryVisibility';
-	import { languageLabel, usesHan } from '$lib/languages';
-	import { FRAME_PHONE_BREAKPOINT, PHONE_MEDIA_QUERY } from '$lib/frame/breakpoint';
-	import Field from '$lib/ui/Field.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import Icon from '$lib/ui/Icon.svelte';
-	import IconButton from '$lib/ui/IconButton.svelte';
-	import Menu from '$lib/ui/Menu.svelte';
-	import MenuItem from '$lib/ui/MenuItem.svelte';
+	import { listLanguages } from '#lib/api/languages.ts';
+	import { dictionaryHint } from '#lib/languages/coverage.ts';
+	import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
+	import { languageLabel, usesHan } from '#lib/languages/index.ts';
+	import { FRAME_PHONE_BREAKPOINT, PHONE_MEDIA_QUERY } from '#lib/frame/breakpoint.ts';
+	import Field from '#lib/ui/Field.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
+	import Menu from '#lib/ui/Menu.svelte';
+	import MenuItem from '#lib/ui/MenuItem.svelte';
 	import ResultRow from './ResultRow.svelte';
-	import OwnResults from '$lib/search/own/OwnResults.svelte';
-	import EntryView from '$lib/entry/EntryView.svelte';
-	import { useApp } from '$lib/context/context';
-	import { useSession } from '$lib/context/context';
+	import OwnResults from '#lib/search/own/OwnResults.svelte';
+	import EntryView from '#lib/entry/EntryView.svelte';
+	import { useApp } from '#lib/context/context.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 	const app = useApp();
 
@@ -195,7 +195,7 @@
 	// Chips act on the committed search (the URL query), not on text still
 	// being typed: a chip never silently submits a half-typed query.
 	function applyFilters(next: SearchFilters): void {
-		goto(searchHref(urlQuery.trim(), next, selected), { keepFocus: true, noScroll: true }).catch(() => {});
+		goto(searchHref(urlQuery.trim(), next, selected), { reset: false }).catch(() => {});
 	}
 
 	// After a workspace/language switch, a scheme or level of another
@@ -205,9 +205,8 @@
 		const next = reconcileFilters(filters, schemes);
 		if (next !== filters) {
 			goto(searchHref(urlQuery.trim(), next, selected), {
-				replaceState: true,
-				keepFocus: true,
-				noScroll: true
+				replace: true,
+				reset: false
 			}).catch(() => {});
 		}
 	});
@@ -240,9 +239,8 @@
 		// it loads; a wide selection keeps the reader's place on the row.
 		focusDetail = !wide;
 		void goto(searchHref(activeQuery, filters, entryId), {
-			replaceState: wide,
-			keepFocus: wide,
-			noScroll: wide
+			replace: wide,
+			reset: !wide
 		});
 	}
 

@@ -2,8 +2,8 @@
 	// One self-assessed question, shared by the placement test (#74) and the
 	// level check (#82): a written form, "I know it" or "Not sure", and a way
 	// out. The caller counts, stores and decides; this only asks.
-	import { t } from '$lib/i18n';
-	import { Button } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button } from '#lib/ui/index.ts';
 
 	let {
 		written,

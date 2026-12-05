@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { t, type MessageKey } from '$lib/i18n';
+	import { t, type MessageKey } from '#lib/i18n/index.ts';
 	import type { ReaderDisplay, ReadingsMode } from './displaySettings';
 	import { RUBY_SCALES, THRESHOLD_MAX, THRESHOLD_MIN } from './displaySettings';
 	import type { ReaderFont } from './displaySettings';
 	import type { Variant } from './variants';
 	import type { WritingMode } from './vertical';
-	import type { HanziFont } from '$lib/theme/appearance';
-	import Select from '$lib/ui/Select.svelte';
-	import { useApp, useSession } from '$lib/context/context';
-	import { STATS_ID, featureKnownOff } from '$lib/features';
+	import type { HanziFont } from '#lib/theme/appearance.ts';
+	import Select from '#lib/ui/Select.svelte';
+	import { useApp, useSession } from '#lib/context/context.ts';
+	import { STATS_ID, featureKnownOff } from '#lib/features/index.ts';
 	const app = useApp();
 	const session = useSession();
 

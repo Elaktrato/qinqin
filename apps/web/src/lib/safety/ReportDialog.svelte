@@ -10,10 +10,10 @@
 	//   groupId  the group it happened in: its group admins read the report too
 	//   onclose  called with what happened: { sent, blocked }
 	import { tick } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { blockPerson, sendReport, type ReportTarget } from '$lib/api/safety';
-	import { t } from '$lib/i18n';
-	import { Button, Dialog, Field, Select } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { blockPerson, sendReport, type ReportTarget } from '#lib/api/safety.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Dialog, Field, Select } from '#lib/ui/index.ts';
 	import { NOTE_MAX, REASONS, reasonLabel, textProblem } from './rules';
 
 	let {

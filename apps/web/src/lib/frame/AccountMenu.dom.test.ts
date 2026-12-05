@@ -1,14 +1,14 @@
-import type { User } from '$lib/auth/auth.svelte';
-import { testContext, type TestContext } from '$lib/testing/context';
+import type { User } from '#lib/auth/auth.svelte.ts';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/account/signOut', () => ({ requestSignOut: vi.fn(() => Promise.resolve()) }));
+vi.mock('#lib/account/signOut.ts', () => ({ requestSignOut: vi.fn(() => Promise.resolve()) }));
 
-import { requestSignOut } from '$lib/account/signOut';
-import type { ListedTheme } from '$lib/api/themes';
-import { FALLBACK_THEMES } from '$lib/theme/fallback';
-import { createThemeStore, type ThemeStore } from '$lib/theme/store.svelte';
+import { requestSignOut } from '#lib/account/signOut.ts';
+import type { ListedTheme } from '#lib/api/themes.ts';
+import { FALLBACK_THEMES } from '#lib/theme/fallback.ts';
+import { createThemeStore, type ThemeStore } from '#lib/theme/store.svelte.ts';
 import AccountMenu from './AccountMenu.svelte';
 
 let ctx: TestContext = testContext();

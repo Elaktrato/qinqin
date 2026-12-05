@@ -1,12 +1,12 @@
 // The Android shell's notification module as the reminders' device port (#137, #36): the one adapter between
 // lib/native/notifications (one notification at a time) and the scheduler's batch interface.
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import {
 	cancelAllNotifications,
 	notificationPermission,
 	requestNotificationPermission,
 	scheduleNotification
-} from '$lib/native/notifications';
+} from '#lib/native/notifications.ts';
 import type { DevicePort } from './port';
 
 const CHANNEL_ID = 'reminders';

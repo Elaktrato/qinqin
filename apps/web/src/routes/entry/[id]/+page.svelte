@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { t } from '$lib/i18n';
-	import EntryView from '$lib/entry/EntryView.svelte';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import EntryView from '#lib/entry/EntryView.svelte';
 
 	function parseEntryId(raw: string | undefined): number | null {
 		if (!raw || !/^\d+$/.test(raw)) return null;

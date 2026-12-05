@@ -1,38 +1,38 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 vi.mock('$app/navigation', () => ({ goto }));
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn(),
 	invalidateStudyHistory: vi.fn(),
 	loadRawStudyData: vi.fn()
 }));
-vi.mock('$lib/studycore/commands/write', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/commands/write')>()),
+vi.mock('#lib/studycore/commands/write.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/commands/write.ts')>()),
 	pushStudy: vi.fn()
 }));
 
-import { getSchemeEntries, getSchemes } from '$lib/api/schemes';
-import type { EntryBase, Scheme } from '$lib/api/types';
+import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
+import type { EntryBase, Scheme } from '#lib/api/types.ts';
 import { SESSION_CONFIG_KEY } from '../session/session';
 import { defaultSetup } from '../setup/setup';
-import { PartialPushError } from '$lib/sync/push';
-import { loadRawStudyData, loadStudyHistory } from '$lib/studycore/data';
-import { pushStudy } from '$lib/studycore/commands/write';
-import { toLegacy } from '$lib/testing/legacyCodec';
-import { type StudyWrite } from '$lib/studycore/plan';
+import { PartialPushError } from '#lib/sync/push.ts';
+import { loadRawStudyData, loadStudyHistory } from '#lib/studycore/data.ts';
+import { pushStudy } from '#lib/studycore/commands/write.ts';
+import { toLegacy } from '#lib/testing/legacyCodec.ts';
+import { type StudyWrite } from '#lib/studycore/plan.ts';
 
 /** The typed writes as the legacy rows they stand for (test codec). */
 function keyed(writes: readonly StudyWrite[]): { key: string; data: unknown; knownAt?: string }[] {
 	return writes.map((w) => ({ ...toLegacy(w.collection, w.row), ...(w.knownAt === undefined ? {} : { knownAt: w.knownAt }) }));
 }
-import type { Deck, ReviewEvent, StudyCard } from '$lib/studycore/types';
+import type { Deck, ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
 
-import { primaryActions } from '$lib/ui/testing/primary';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import SystemDeckDetail from './SystemDeckDetail.svelte';
 
 let ctx: TestContext = testContext();

@@ -2,9 +2,9 @@
 	// The announcement form (#320), shared by Settings → Admin → Announcements and a group's page: title, text (plain
 	// text; web addresses become links), language, importance, start and end, translations, and for the server
 	// administrator the audience (everyone or groups) and email.
-	import type { AnnouncementText } from '$lib/api/announcements';
-	import { t } from '$lib/i18n';
-	import { Button, Field, Select } from '$lib/ui';
+	import type { AnnouncementText } from '#lib/api/announcements.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Field, Select } from '#lib/ui/index.ts';
 	import { MAX_BODY, MAX_TITLE, MAX_TRANSLATIONS, formProblem, type AnnouncementForm } from './editor';
 
 	let {

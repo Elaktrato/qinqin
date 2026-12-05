@@ -1,10 +1,10 @@
 <script lang="ts">
 	// Settings -> Admin -> Storage -> Orphaned files (#317): files no entry points to (folders of deleted accounts,
 	// books and journal photos without their entry). Measured on request, removed in one confirmed, audited step.
-	import { errorText } from '$lib/api/apiErrors';
-	import { getOrphans, removeOrphans, type OrphansAnswer } from '$lib/api/adminStorage';
-	import { t } from '$lib/i18n';
-	import { Button } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { getOrphans, removeOrphans, type OrphansAnswer } from '#lib/api/adminStorage.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button } from '#lib/ui/index.ts';
 	import { CATEGORY_LABELS, formatSize } from './storageView';
 
 	type Props = { onchange?: () => void };

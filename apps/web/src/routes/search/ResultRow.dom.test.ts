@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
-import type { SearchHit } from '$lib/api/types';
+import type { SearchHit } from '#lib/api/types.ts';
 import ResultRow from './ResultRow.svelte';
 import source from './ResultRow.svelte?raw';
 

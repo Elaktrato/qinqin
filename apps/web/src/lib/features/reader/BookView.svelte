@@ -1,18 +1,18 @@
 <script lang="ts">
-	import { useShortcutScope } from '$lib/shortcuts/store.svelte';
-	import { hasReadings } from '$lib/languages/profiles';
-	import { profileOf } from '$lib/languages/profiles';
-	import { UserError } from '$lib/api/userError';
-	import { studyLang } from '$lib/i18n/lang';
-	import { t } from '$lib/i18n';
+	import { useShortcutScope } from '#lib/shortcuts/store.svelte.ts';
+	import { hasReadings } from '#lib/languages/profiles.ts';
+	import { profileOf } from '#lib/languages/profiles.ts';
+	import { UserError } from '#lib/api/userError.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { onDestroy, onMount, tick, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { readPayload } from '$lib/events/eventPayloads';
-	import { segmentWithReadings } from '$lib/api/segment';
+	import { readPayload } from '#lib/events/eventPayloads.ts';
+	import { segmentWithReadings } from '#lib/api/segment.ts';
 	import { scheduleIndex } from '../flashcards/decks/deckStats';
-	import { onStudyChange, loadRawStudyData, loadStudyHistory, withStudy } from '$lib/studycore/data';
-	import { activeWeights } from '$lib/studycore/readModel';
-	import { contextForData } from '$lib/studycore/currentContext';
+	import { onStudyChange, loadRawStudyData, loadStudyHistory, withStudy } from '#lib/studycore/data.ts';
+	import { activeWeights } from '#lib/studycore/readModel.ts';
+	import { contextForData } from '#lib/studycore/currentContext.ts';
 	import { createReadingTimer } from './readingTimer';
 	import { workspaceForBook } from './readingWorkspace';
 	import {
@@ -28,8 +28,8 @@
 		setPosition,
 		updateHighlight,
 		type NewHighlight
-	} from '$lib/api/library';
-	import type { Book, Chapter } from '$lib/api/types';
+	} from '#lib/api/library.ts';
+	import type { Book, Chapter } from '#lib/api/types.ts';
 	import BookmarksPanel from './BookmarksPanel.svelte';
 	import ChapterText from './ChapterText.svelte';
 	import ReadingRuler from './ReadingRuler.svelte';
@@ -38,11 +38,11 @@
 	import { DEFAULT_DISPLAY } from './displaySettings';
 	import { ReadingsController } from './readings.svelte';
 	import { createReveal, revealKey } from './reveal';
-	import { EMPTY_KNOWN_INDEX, familiarity, knownIndex, type KnownIndex } from '$lib/studycore/known';
-	import { loadEntryBases } from '$lib/api/entryBases';
-	import { pushStudy } from '$lib/studycore/commands/write';
-	import { setKnownMarks } from '$lib/studycore/commands/keyed';
-	import type { Deck } from '$lib/studycore/types';
+	import { EMPTY_KNOWN_INDEX, familiarity, knownIndex, type KnownIndex } from '#lib/studycore/known.ts';
+	import { loadEntryBases } from '#lib/api/entryBases.ts';
+	import { pushStudy } from '#lib/studycore/commands/write.ts';
+	import { setKnownMarks } from '#lib/studycore/commands/keyed.ts';
+	import type { Deck } from '#lib/studycore/types.ts';
 	import WordsPanel from './WordsPanel.svelte';
 	import { stateLineText, wordCountsSupported } from './wordsPanel';
 	import { createLatestLoad, type LatestLoad } from './latestLoad';
@@ -74,7 +74,7 @@
 	import PopupStackView from './PopupStackView.svelte';
 	import ReaderRail from './ReaderRail.svelte';
 	import ContentsPanel from './ContentsPanel.svelte';
-	import { Button, Icon, IconButton } from '$lib/ui';
+	import { Button, Icon, IconButton } from '#lib/ui/index.ts';
 	import {
 		loadRailState,
 		railMode,
@@ -95,12 +95,12 @@
 	import { browserStorage, loadPrefs, saveFurigana, saveVariant } from './prefs';
 	import { LIBRARY_HREF, bookHref, safeHttpUrl, type SourcePlace } from './route';
 	import { LookupController } from './useLookup.svelte';
-	import { recordLookup } from '$lib/lookups/sink';
+	import { recordLookup } from '#lib/lookups/sink.ts';
 	import { prepareVariant, type Variant } from './variants';
-	import { useApp, useSession } from '$lib/context/context';
-	import { aiVoiceSource, deviceVoice, withFallback, type VoiceSource } from '$lib/audio/voice';
-	import { keepAwake } from '$lib/native/awake';
-	import { languageLabel } from '$lib/languages';
+	import { useApp, useSession } from '#lib/context/context.ts';
+	import { aiVoiceSource, deviceVoice, withFallback, type VoiceSource } from '#lib/audio/voice.ts';
+	import { keepAwake } from '#lib/native/awake.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
 	import ReadAloudBar from './ReadAloudBar.svelte';
 	import { ReadAloudPlayer } from './readAloudPlayer.svelte';
 	import { liveText } from './readAloudText';
@@ -577,7 +577,7 @@
 		} else {
 			// Arm the restore only once the jump has landed; the decision
 			// below drops it if the reader has meanwhile gone elsewhere.
-			goto(bookHref(loaded.id, plan.target.chapter), { replaceState: true, noScroll: true })
+			goto(bookHref(loaded.id, plan.target.chapter), { replace: true, reset: false })
 				.then(tick)
 				.then(
 					() => (restoreTo = plan.target),
@@ -743,7 +743,7 @@
 		// Like the restore on opening: stop saving positions while the other
 		// chapter loads, so its top is not saved on the way to the bookmark.
 		tracking = false;
-		goto(bookHref(id, plan.target.chapter), { noScroll: true })
+		goto(bookHref(id, plan.target.chapter), { reset: false })
 			.then(tick)
 			.then(
 				() => (restoreTo = plan.target),

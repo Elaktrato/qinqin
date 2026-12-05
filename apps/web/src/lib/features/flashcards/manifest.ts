@@ -1,9 +1,9 @@
 // The flashcards feature's widgets (lib/features).
-import type { FeatureDef } from '$lib/features';
-import { t } from '$lib/i18n';
+import type { FeatureDef } from '#lib/features/index.ts';
+import { t } from '#lib/i18n/index.ts';
 import FlashcardsWidget from './FlashcardsWidget.svelte';
-import WordStatesHome from '$lib/widgets/WordStatesHome.svelte';
-import WordStatesWidget from '$lib/widgets/WordStatesWidget.svelte';
+import WordStatesHome from '#lib/widgets/WordStatesHome.svelte';
+import WordStatesWidget from '#lib/widgets/WordStatesWidget.svelte';
 
 export const flashcardsDef: FeatureDef = {
 	widgets: [

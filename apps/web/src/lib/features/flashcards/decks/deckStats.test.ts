@@ -1,14 +1,14 @@
-import { UTC_CONTEXT } from '$lib/studycore/studyContext';
-import { IDENTITY_CLOCK } from '$lib/studycore/studyClock';
+import { UTC_CONTEXT } from '#lib/studycore/studyContext.ts';
+import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../../../docs/contracts/decks/deck-stats.json';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import type { DeckSettings } from '$lib/studycore/deckSettings';
-import { scheduleFor, type Schedule } from '$lib/studycore/scheduler';
-import type { Deck, OptInKind, ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
-import { wordStateCounts } from '$lib/stats/wordStates';
-import { addDays } from '$lib/time/studyDay';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import type { DeckSettings } from '#lib/studycore/deckSettings.ts';
+import { scheduleFor, type Schedule } from '#lib/studycore/scheduler.ts';
+import type { Deck, OptInKind, ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
+import { wordStateCounts } from '#lib/stats/wordStates.ts';
+import { addDays } from '#lib/time/studyDay.ts';
 import { dueCounts } from '../session/dueCounts';
 import {
 	RETENTION_MIN_REVIEWS,
@@ -19,7 +19,7 @@ import {
 	type DeckNumbers,
 	type ScheduleIndex
 } from './deckStats';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 interface FixtureCard {
 	id: string;

@@ -5,9 +5,9 @@
 // a different ranking pack (re-installed) drops the older ranks. A
 // failure rejects and is not cached; chunks that succeeded stay.
 
-import { UserError } from '$lib/api/userError';
-import { getEntryRanks } from '$lib/api/frequency';
-import type { RanksCache } from '$lib/context/caches';
+import { UserError } from '#lib/api/userError.ts';
+import { getEntryRanks } from '#lib/api/frequency.ts';
+import type { RanksCache } from '#lib/context/caches.ts';
 
 
 export const RANKS_CHUNK = 500;

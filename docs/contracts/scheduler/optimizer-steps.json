@@ -2,7 +2,7 @@
   "version": 1,
   "rule": "scheduler/optimizer-steps",
   "generator": "scripts/contracts/gen-scheduler-fixtures.mjs",
-  "tsFsrs": "5.4.2",
+  "tsFsrs": "6.0.1",
   "cases": [
     {
       "name": "no vacation: identical to plain ts-fsrs",

@@ -3,11 +3,11 @@
 	// its last answers and its band in words (new, weak, fair, strong), so weak pairs stand out without colour; a pair
 	// without words is dimmed. "Practise my weakest pairs" is the drill's own weakest round. Tone numbers only, no
 	// reading.
-	import { t } from '$lib/i18n';
-	import { formatPercent } from '$lib/i18n/format';
-	import { Button } from '$lib/ui';
-	import { pairAccuracy, pairTones, TONE_PAIRS, ACCURACY_WINDOW, type PairBand } from '$lib/exercises/tonePairs';
-	import { TONE_GLYPHS } from '$lib/exercises/tones';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatPercent } from '#lib/i18n/format.ts';
+	import { Button } from '#lib/ui/index.ts';
+	import { pairAccuracy, pairTones, TONE_PAIRS, ACCURACY_WINDOW, type PairBand } from '#lib/exercises/tonePairs.ts';
+	import { TONE_GLYPHS } from '#lib/exercises/tones.ts';
 	import { practiceHref } from '../route';
 	import type { DrillOverviewProps } from '../types';
 

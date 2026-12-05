@@ -1,11 +1,11 @@
 // Read aloud in the reader (#232): BookView with a stand-in speech synthesis.
-import { EventLog } from '$lib/events';
-import { testContext, type TestContext } from '$lib/testing/context';
+import { EventLog } from '#lib/events/index.ts';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn(async () => undefined) }));
-vi.mock('$lib/api/library', () => ({
+vi.mock('#lib/api/library.ts', () => ({
 	getBook: vi.fn(),
 	getChapter: vi.fn(),
 	listBookmarks: vi.fn(async () => []),
@@ -18,10 +18,10 @@ vi.mock('$lib/api/library', () => ({
 	updateHighlight: vi.fn(),
 	deleteHighlight: vi.fn()
 }));
-vi.mock('$lib/api/segment', () => ({ segmentWithReadings: vi.fn(async () => []), segmentAt: vi.fn(async () => null), segmentBatch: vi.fn() }));
+vi.mock('#lib/api/segment.ts', () => ({ segmentWithReadings: vi.fn(async () => []), segmentAt: vi.fn(async () => null), segmentBatch: vi.fn() }));
 
 import { goto } from '$app/navigation';
-import { getBook, getChapter } from '$lib/api/library';
+import { getBook, getChapter } from '#lib/api/library.ts';
 import BookView from './BookView.svelte';
 
 class Utterance {

@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 
 vi.mock('./avatarPicture', () => ({ OUTPUT_PX: 512, cropToBlob: vi.fn(async () => new Blob(['png'], { type: 'image/png' })) }));
 

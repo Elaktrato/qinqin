@@ -7,14 +7,14 @@
 	// decorative: the summary, the legend and "Show as table" carry every
 	// number (design §9, "never colour alone"). `compact` is the Home strip:
 	// this week (today and the next six days), totals under the bars.
-	import { stageLabel } from '$lib/stages/stages';
-	import { errorText } from '$lib/api/apiErrors';
-	import { useSession } from '$lib/context/context';
-	import { featureEnabled, FLASHCARDS_ID } from '$lib/features';
-	import { scheduleIndex, type ScheduleIndex } from '$lib/features/flashcards/decks/deckStats';
-	import { sessionKinds } from '$lib/features/flashcards/decks/studyStart';
-	import { t } from '$lib/i18n';
-	import { formatDay, formatWeekday } from '$lib/i18n/format';
+	import { stageLabel } from '#lib/stages/stages.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { featureEnabled, FLASHCARDS_ID } from '#lib/features/index.ts';
+	import { scheduleIndex, type ScheduleIndex } from '#lib/features/flashcards/decks/deckStats.ts';
+	import { sessionKinds } from '#lib/features/flashcards/decks/studyStart.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDay, formatWeekday } from '#lib/i18n/format.ts';
 	import {
 		DEFAULT_FORECAST_RANGE,
 		FORECAST_RANGES,
@@ -25,14 +25,14 @@
 		totalOf,
 		type ForecastDay,
 		type ForecastRange
-	} from '$lib/stats/forecast';
-	import { contextForData, onContextStale } from '$lib/studycore/currentContext';
-	import { loadStudyHistory, onStudyChange, touches } from '$lib/studycore/data';
-	import { activeWeights } from '$lib/studycore/readModel';
-	import type { StudyContext } from '$lib/studycore/studyContext';
-	import { isSuspended } from '$lib/studycore/suspend';
-	import { GENERAL_DECK_ID, type StudyHistory } from '$lib/studycore/types';
-	import Select from '$lib/ui/Select.svelte';
+	} from '#lib/stats/forecast.ts';
+	import { contextForData, onContextStale } from '#lib/studycore/currentContext.ts';
+	import { loadStudyHistory, onStudyChange, touches } from '#lib/studycore/data.ts';
+	import { activeWeights } from '#lib/studycore/readModel.ts';
+	import type { StudyContext } from '#lib/studycore/studyContext.ts';
+	import { isSuspended } from '#lib/studycore/suspend.ts';
+	import { GENERAL_DECK_ID, type StudyHistory } from '#lib/studycore/types.ts';
+	import Select from '#lib/ui/Select.svelte';
 	import WidgetCard from './WidgetCard.svelte';
 	import { WidgetLoad } from './widgetLoad.svelte';
 	import type { WidgetStatus } from './types';

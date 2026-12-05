@@ -1,10 +1,10 @@
 <script lang="ts">
 	// A class's progress for its group admins (#187): per student how many assignments they finished and which.
 	// Done or not only: never a score, a time or study content (docs/contracts/classes/README.md).
-	import { errorText } from '$lib/api/apiErrors';
-	import { assignmentProgress, type Assignment, type StudentProgress } from '$lib/api/classes';
-	import { getLanguage, t } from '$lib/i18n';
-	import { Section } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { assignmentProgress, type Assignment, type StudentProgress } from '#lib/api/classes.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
+	import { Section } from '#lib/ui/index.ts';
 	import { displayTitle } from './assignments';
 	import { kindLabel } from './labels';
 

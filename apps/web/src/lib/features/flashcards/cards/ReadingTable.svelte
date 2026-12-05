@@ -4,10 +4,10 @@
 	// side by side, separated by " | ". Kinds keep the order they first appear in.
 	// Each value carries the reading's own language; the separator is hidden from
 	// screen readers, which move through the values one by one.
-	import ToneText from '$lib/aids/ToneText.svelte';
-	import { readingLabel } from '$lib/languages/format';
-	import { readingLang } from '$lib/i18n/lang';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import ToneText from '#lib/aids/ToneText.svelte';
+	import { readingLabel } from '#lib/languages/format.ts';
+	import { readingLang } from '#lib/i18n/lang.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 
 	interface Reading {
 		type: string;

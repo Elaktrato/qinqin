@@ -1,12 +1,12 @@
 <script lang="ts">
 	// Find a character by drawing it (#70): the handwriting pad over the study language's stroke data; a result
 	// opens the character's entry (its id from the character universe), else a search for it.
-	import { fetchCharacters } from '$lib/api/characters';
-	import HandwritingInput from '$lib/components/HandwritingInput.svelte';
-	import { useSession } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { usesHan } from '$lib/languages';
-	import { pageTitle } from '$lib/routing/pageTitle';
+	import { fetchCharacters } from '#lib/api/characters.ts';
+	import HandwritingInput from '#lib/components/HandwritingInput.svelte';
+	import { useSession } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { usesHan } from '#lib/languages/index.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
 
 	const session = useSession();
 	const lang = $derived(session.workspaces.language);

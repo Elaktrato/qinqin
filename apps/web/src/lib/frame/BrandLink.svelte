@@ -3,8 +3,8 @@
 	// link (tooltip "Home"), in a 52px target. Painted in the accent (azure in Day, cyan in Night: the canvas logos
 	// are this one shape in the accent). Signed out on an open page it leads to sign-in instead (`href`, `label`,
 	// `title`).
-	import { t } from '$lib/i18n';
-	import Tooltip from '$lib/ui/Tooltip.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import Tooltip from '#lib/ui/Tooltip.svelte';
 	import { APP_NAME } from './app';
 	import Logo from './Logo.svelte';
 

@@ -2,10 +2,10 @@
 	// Stats → Week's study plan line (#226): for the current week, the new words started since Monday of the planned
 	// ones, the status and a link to /plan. Nothing without a target, for a past week, or when the plan cannot be read
 	// (the week stays as it is).
-	import { t } from '$lib/i18n';
-	import { useSession } from '$lib/context/context';
-	import { Chip } from '$lib/ui';
-	import { onStudyChange, touches } from '$lib/studycore/data';
+	import { t } from '#lib/i18n/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { Chip } from '#lib/ui/index.ts';
+	import { onStudyChange, touches } from '#lib/studycore/data.ts';
 	import { loadStudyPlan, type PlanView } from './load';
 	import { PLAN_HREF, itemsAreCharacters, statusText, statusTone, weekText } from './planText';
 

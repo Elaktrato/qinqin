@@ -2,19 +2,19 @@
 	// The listening card (#135): the front is the word's sound, the learner recalls its meaning and grades
 	// themselves. The written form and the reading are hints (HintShown); the answer shows the written form, the
 	// reading, the meaning and the words that sound the same. Without any sound the card says so and offers Skip.
-	import ReadingTable from '$lib/features/flashcards/cards/ReadingTable.svelte';
-	import ReadingText from '$lib/components/ReadingText.svelte';
-	import PlayButton from '$lib/components/PlayButton.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import Icon from '$lib/ui/Icon.svelte';
-	import { studyLang } from '$lib/i18n/lang';
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import type { Entry } from '$lib/api/types';
-	import type { Homophone } from '$lib/api/homophones';
-	import { creditLine } from '$lib/audio/button';
-	import { joinSentences } from '$lib/stats/forecast';
-	import type { CardAudio } from '$lib/audio/cue';
+	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
+	import ReadingText from '#lib/components/ReadingText.svelte';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import type { Entry } from '#lib/api/types.ts';
+	import type { Homophone } from '#lib/api/homophones.ts';
+	import { creditLine } from '#lib/audio/button.ts';
+	import { joinSentences } from '#lib/stats/forecast.ts';
+	import type { CardAudio } from '#lib/audio/cue.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import { buildVocabFaces } from './cardView';
 	import CardGlosses from './CardGlosses.svelte';

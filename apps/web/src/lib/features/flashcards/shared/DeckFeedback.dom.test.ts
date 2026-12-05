@@ -1,10 +1,10 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { installCatalogue, resetCatalogue } from '$lib/i18n';
-import en from '$lib/i18n/messages/en.json';
+import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
+import en from '#lib/i18n/messages/en.json';
 
-vi.mock('$lib/api/sharedDecks', () => ({
+vi.mock('#lib/api/sharedDecks.ts', () => ({
 	deckComments: vi.fn(),
 	addDeckComment: vi.fn(),
 	editDeckComment: vi.fn(),
@@ -13,7 +13,7 @@ vi.mock('$lib/api/sharedDecks', () => ({
 	unrateSharedDeck: vi.fn()
 }));
 
-import { addDeckComment, deckComments, deleteDeckComment, rateSharedDeck, unrateSharedDeck, type DeckComment } from '$lib/api/sharedDecks';
+import { addDeckComment, deckComments, deleteDeckComment, rateSharedDeck, unrateSharedDeck, type DeckComment } from '#lib/api/sharedDecks.ts';
 import DeckFeedback from './DeckFeedback.svelte';
 
 const comment = (over: Partial<DeckComment> = {}): DeckComment => ({

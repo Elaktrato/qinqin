@@ -4,8 +4,8 @@
 	// its username, remove plain members), their activity numbers (#315) and the invite links. Nothing here shows
 	// anyone's study data.
 	import { tick } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { ApiError } from '$lib/api/client';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { ApiError } from '#lib/api/client.ts';
 	import {
 		acceptGroup,
 		askToJoin,
@@ -16,22 +16,22 @@
 		removeGroupMember,
 		type GroupMember,
 		type GroupView
-	} from '$lib/api/groups';
-	import { useApp } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { formatDate } from '$lib/i18n/format';
-	import { Button, Chip, Field, Section } from '$lib/ui';
+	} from '#lib/api/groups.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDate } from '#lib/i18n/format.ts';
+	import { Button, Chip, Field, Section } from '#lib/ui/index.ts';
 	import GroupActivity from './GroupActivity.svelte';
 	import GroupInvites from './GroupInvites.svelte';
-	import AnnouncementsManager from '$lib/announcements/AnnouncementsManager.svelte';
+	import AnnouncementsManager from '#lib/announcements/AnnouncementsManager.svelte';
 	import GroupPermissionsNarrow from './GroupPermissionsNarrow.svelte';
-	import ScopedDictionaries from '$lib/settings/ScopedDictionaries.svelte';
-	import PersonSafety from '$lib/safety/PersonSafety.svelte';
-	import ReportsQueue from '$lib/safety/ReportsQueue.svelte';
-	import CorrectionQueue from '$lib/corrections/CorrectionQueue.svelte';
-	import DefaultsEditor from '$lib/groups/defaults/DefaultsEditor.svelte';
-	import GroupAssignments from '$lib/classes/GroupAssignments.svelte';
-	import GroupFeed from '$lib/activityfeed/GroupFeed.svelte';
+	import ScopedDictionaries from '#lib/settings/ScopedDictionaries.svelte';
+	import PersonSafety from '#lib/safety/PersonSafety.svelte';
+	import ReportsQueue from '#lib/safety/ReportsQueue.svelte';
+	import CorrectionQueue from '#lib/corrections/CorrectionQueue.svelte';
+	import DefaultsEditor from '#lib/groups/defaults/DefaultsEditor.svelte';
+	import GroupAssignments from '#lib/classes/GroupAssignments.svelte';
+	import GroupFeed from '#lib/activityfeed/GroupFeed.svelte';
 	import { adminNames, groupCan, leaveOffered, removable, roleLabel, standingOf, statusLabel } from './rules';
 
 	let { id, onname }: { id: number; onname?: (name: string) => void } = $props();

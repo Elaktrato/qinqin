@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { hiddenFor } from '$lib/workspace/dictionaryVisibility';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { hiddenFor } from '#lib/workspace/dictionaryVisibility.ts';
 	import EntryCard from './EntryCard.svelte';
-	import { IconButton } from '$lib/ui';
+	import { IconButton } from '#lib/ui/index.ts';
 	import HighlightBar from './HighlightBar.svelte';
 	import type { HighlightActions } from './highlightUi';
 	import { moreLabel } from './entryDisplay';
@@ -12,7 +12,7 @@
 	import { ENTRIES_VISIBLE, visibleCount } from './showMore';
 	import type { PopupHost } from './popupHost';
 	import type { StackInfo } from './useLookup.svelte';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	// One popup of the stack: a non-modal dialog placed at its frame's

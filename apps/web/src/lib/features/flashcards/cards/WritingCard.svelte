@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { entrySenses, shownGlosses, unitsOf } from '$lib/entry/entrySenses';
-	import { studyLang } from '$lib/i18n/lang';
-	import { t } from '$lib/i18n';
+	import { entrySenses, shownGlosses, unitsOf } from '#lib/entry/entrySenses.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { untrack } from 'svelte';
-	import type { Entry } from '$lib/api/types';
+	import type { Entry } from '#lib/api/types.ts';
 	import { type CardResult, type FlowItem } from '../session/cardFlow';
-	import { loadStrokeData } from '$lib/writing/strokeData';
-	import { suggestWritingGrade, type CharOutcome, maskWritten } from '$lib/exercises/writing';
-	import { parseStrokeData, type CharStrokes } from '$lib/writing/strokes';
-	import { fitPad } from '$lib/writing/padSize';
+	import { loadStrokeData } from '#lib/writing/strokeData.ts';
+	import { suggestWritingGrade, type CharOutcome, maskWritten } from '#lib/exercises/writing.ts';
+	import { parseStrokeData, type CharStrokes } from '#lib/writing/strokes.ts';
+	import { fitPad } from '#lib/writing/padSize.ts';
 	import WritingPad from './WritingPad.svelte';
-	import Button from '$lib/ui/Button.svelte';
+	import Button from '#lib/ui/Button.svelte';
 	import AnswerAids from '../face/AnswerAids.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
@@ -18,7 +18,7 @@
 	import HintControl from '../face/HintControl.svelte';
 	import HintShown from '../face/HintShown.svelte';
 	import { usePrimary } from '../face/cardFace.svelte';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	interface Props {

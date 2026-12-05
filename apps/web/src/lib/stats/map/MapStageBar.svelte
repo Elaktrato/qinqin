@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Stage } from '$lib/studycore/charGroups';
-	import { STAGE_INFO, formatCount, stageSegments } from '$lib/studycore/mapGrid';
+	import type { Stage } from '#lib/studycore/charGroups.ts';
+	import { STAGE_INFO, formatCount, stageSegments } from '#lib/studycore/mapGrid.ts';
 
 	let {
 		byStage,

@@ -4,22 +4,22 @@
 	// days and time studied this month. Every number is computed by
 	// lib/stats/summary.ts from the shared study history; the widget only
 	// formats and lays them out (design §9, §5).
-	import { featureEnabled, FLASHCARDS_ID } from '$lib/features';
-	import { RETENTION_MIN_REVIEWS } from '$lib/features/flashcards/decks/deckStats';
-	import { t } from '$lib/i18n';
-	import { formatNumber, formatPercent } from '$lib/i18n/format';
-	import { errorText } from '$lib/api/apiErrors';
-	import { formatDuration } from '$lib/stats/readingTime';
-	import { summaryNumbers, type SummaryNumbers } from '$lib/stats/summary';
-	import { isSuspended } from '$lib/studycore/suspend';
-	import { contextForData, onContextStale } from '$lib/studycore/currentContext';
-	import { ALL_WORKSPACES, onStudyChange, loadStudyHistory } from '$lib/studycore/data';
-	import { activeWeights } from '$lib/studycore/readModel';
-	import Stat from '$lib/ui/Stat.svelte';
+	import { featureEnabled, FLASHCARDS_ID } from '#lib/features/index.ts';
+	import { RETENTION_MIN_REVIEWS } from '#lib/features/flashcards/decks/deckStats.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber, formatPercent } from '#lib/i18n/format.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { formatDuration } from '#lib/stats/readingTime.ts';
+	import { summaryNumbers, type SummaryNumbers } from '#lib/stats/summary.ts';
+	import { isSuspended } from '#lib/studycore/suspend.ts';
+	import { contextForData, onContextStale } from '#lib/studycore/currentContext.ts';
+	import { ALL_WORKSPACES, onStudyChange, loadStudyHistory } from '#lib/studycore/data.ts';
+	import { activeWeights } from '#lib/studycore/readModel.ts';
+	import Stat from '#lib/ui/Stat.svelte';
 	import WidgetCard from './WidgetCard.svelte';
 	import { WidgetLoad } from './widgetLoad.svelte';
 	import type { WidgetStatus } from './types';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 
 
 	const session = useSession();

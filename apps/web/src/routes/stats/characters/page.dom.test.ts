@@ -1,29 +1,29 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/characters', () => ({ fetchCharacters: vi.fn() }));
-vi.mock('$lib/api/schemes', () => ({ fetchSchemeCharacters: vi.fn(), getSchemes: vi.fn() }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/api/characters.ts', () => ({ fetchCharacters: vi.fn() }));
+vi.mock('#lib/api/schemes.ts', () => ({ fetchSchemeCharacters: vi.fn(), getSchemes: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyData: vi.fn()
 }));
-vi.mock('$lib/studycore/entriesCache', () => ({
+vi.mock('#lib/studycore/entriesCache.ts', () => ({
 	fillMissingWrittenProgressively: vi.fn(async (cards: unknown[]) => ({ cards, unresolvedCards: 0 }))
 }));
-vi.mock('$lib/studycore/mastery', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/mastery')>()),
+vi.mock('#lib/studycore/mastery.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/mastery.ts')>()),
 	masteryForChars: vi.fn()
 }));
 
-import { fetchCharacters } from '$lib/api/characters';
-import { fetchSchemeCharacters, getSchemes } from '$lib/api/schemes';
-import { masteryForChars, type CharMastery } from '$lib/studycore/mastery';
-import { loadStudyData } from '$lib/studycore/data';
+import { fetchCharacters } from '#lib/api/characters.ts';
+import { fetchSchemeCharacters, getSchemes } from '#lib/api/schemes.ts';
+import { masteryForChars, type CharMastery } from '#lib/studycore/mastery.ts';
+import { loadStudyData } from '#lib/studycore/data.ts';
 import CharactersPage from './+page.svelte';
-import charGrid from '$lib/stats/map/CharGrid.svelte?raw';
-import cellTip from '$lib/stats/map/CellTip.svelte?raw';
-import stageBar from '$lib/stats/map/MapStageBar.svelte?raw';
+import charGrid from '#lib/stats/map/CharGrid.svelte?raw';
+import cellTip from '#lib/stats/map/CellTip.svelte?raw';
+import stageBar from '#lib/stats/map/MapStageBar.svelte?raw';
 import pageSource from './+page.svelte?raw';
 
 let ctx: TestContext = testContext();

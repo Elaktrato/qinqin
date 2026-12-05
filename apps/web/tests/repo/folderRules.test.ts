@@ -109,12 +109,12 @@ describe('the web folder rules hold on apps/web/src', () => {
 describe('each check fails on a planted violation', () => {
 	it('lib/ui importing a feature, lib/components or a domain module', () => {
 		const planted = [
-			file('lib/ui/Button.svelte', imp('$lib/features/reader/BookView.svelte')),
+			file('lib/ui/Button.svelte', imp('#lib/features/reader/BookView.svelte')),
 			file('lib/ui/Chip.svelte', imp('../components/Flag.svelte')),
-			file('lib/ui/menu.ts', "import { api } from '$lib/api/client';\nimport { t } from '$lib/i18n';"),
-			file('lib/ui/testing/Gallery.svelte', imp('$lib/components/Flag.svelte')),
-			file('lib/ui/Tabs.svelte', "<script>const m = import(`$lib/api/client`); import x from '$lib/api/client.js';</script>"),
-			file('lib/ui/Sheet.svelte', "<script>// import X from '$lib/api/client';\n/* import Y from '$lib/api/client'; */</script>"),
+			file('lib/ui/menu.ts', "import { api } from '#lib/api/client.ts';\nimport { t } from '#lib/i18n/index.ts';"),
+			file('lib/ui/testing/Gallery.svelte', imp('#lib/components/Flag.svelte')),
+			file('lib/ui/Tabs.svelte', "<script>const m = import(`#lib/api/client.ts`); import x from '#lib/api/client.js';</script>"),
+			file('lib/ui/Sheet.svelte', "<script>// import X from '#lib/api/client.ts';\n/* import Y from '#lib/api/client.ts'; */</script>"),
 			file('lib/features/reader/BookView.svelte'),
 			file('lib/components/Flag.svelte'),
 			file('lib/api/client.ts'),
@@ -135,9 +135,9 @@ describe('each check fails on a planted violation', () => {
 			file('lib/components/Single.svelte'),
 			file('lib/components/Unused.ts'),
 			file('lib/components/Single.dom.test.ts', imp('./Unused')),
-			file('lib/entry/EntryView.svelte', imp('$lib/components/Shared.svelte') + imp('$lib/components/Single.svelte')),
-			file('routes/entry/[id]/+page.svelte', imp('$lib/components/Single.svelte')),
-			file('routes/study/+page.svelte', imp('$lib/components/Shared.svelte'))
+			file('lib/entry/EntryView.svelte', imp('#lib/components/Shared.svelte') + imp('#lib/components/Single.svelte')),
+			file('routes/entry/[id]/+page.svelte', imp('#lib/components/Single.svelte')),
+			file('routes/study/+page.svelte', imp('#lib/components/Shared.svelte'))
 		];
 		expect(sharedComponentFindings(planted)).toEqual([
 			'lib/components/Single.svelte is used by only entry',
@@ -148,15 +148,15 @@ describe('each check fails on a planted violation', () => {
 	it('only features count as users: not logic folders, ui, lib/features itself, root files, logic routes or comments', () => {
 		const planted = [
 			file('lib/components/Lonely.svelte'),
-			file('lib/entry/Use.svelte', imp('$lib/components/Lonely.svelte')),
-			file('lib/features/journal/Note.svelte', "<script>// import L from '$lib/components/Lonely.svelte'\n</script>"),
-			file('lib/studycore/reexport.ts', "export { default as L } from '$lib/components/Lonely.svelte';"),
-			file('lib/ui/Chip.svelte', imp('$lib/components/Lonely.svelte')),
-			file('lib/features/index.ts', "import '$lib/components/Lonely.svelte';"),
-			file('lib/features/FeaturePage.svelte', imp('$lib/components/Lonely.svelte')),
-			file('hooks.client.ts', "import '$lib/components/Lonely.svelte';"),
-			file('routes/p/[plugin]/+page.ts', "import '$lib/components/Lonely.svelte';"),
-			file('lib/features/reader/Words.svelte', '<!-- <Lonely /> import L from "$lib/components/Lonely.svelte" -->')
+			file('lib/entry/Use.svelte', imp('#lib/components/Lonely.svelte')),
+			file('lib/features/journal/Note.svelte', "<script>// import L from '#lib/components/Lonely.svelte'\n</script>"),
+			file('lib/studycore/reexport.ts', "export { default as L } from '#lib/components/Lonely.svelte';"),
+			file('lib/ui/Chip.svelte', imp('#lib/components/Lonely.svelte')),
+			file('lib/features/index.ts', "import '#lib/components/Lonely.svelte';"),
+			file('lib/features/FeaturePage.svelte', imp('#lib/components/Lonely.svelte')),
+			file('hooks.client.ts', "import '#lib/components/Lonely.svelte';"),
+			file('routes/p/[plugin]/+page.ts', "import '#lib/components/Lonely.svelte';"),
+			file('lib/features/reader/Words.svelte', '<!-- <Lonely /> import L from "#lib/components/Lonely.svelte" -->')
 		];
 		expect(sharedComponentFindings(planted)).toEqual(['lib/components/Lonely.svelte is used by only entry']);
 	});
@@ -164,8 +164,8 @@ describe('each check fails on a planted violation', () => {
 	it('the frame and a core feature count as users', () => {
 		const planted = [
 			file('lib/components/Flag.svelte'),
-			file('lib/frame/NavDrawer.svelte', imp('$lib/components/Flag.svelte')),
-			file('lib/features/reader/Library.svelte', imp('$lib/components/Flag.svelte'))
+			file('lib/frame/NavDrawer.svelte', imp('#lib/components/Flag.svelte')),
+			file('lib/features/reader/Library.svelte', imp('#lib/components/Flag.svelte'))
 		];
 		expect(sharedComponentFindings(planted)).toEqual([]);
 	});
@@ -173,14 +173,14 @@ describe('each check fails on a planted violation', () => {
 	it('an import that names no file (a moved or misspelt path; .js names the .ts)', () => {
 		const planted = [
 			file('lib/api/client.ts'),
-			file('lib/entry/EntryView.svelte', imp('$lib/entry/Gone.svelte') + imp('./missing') + imp('$lib/api/client.js')),
+			file('lib/entry/EntryView.svelte', imp('#lib/entry/Gone.svelte') + imp('./missing') + imp('#lib/api/client.js')),
 			file('lib/entry/lazy.ts', 'const m = import(`./alsoGone`);'),
 			file('lib/entry/fixture.test.ts', "import x from './notHere';"),
 			file('lib/entry/data.ts', "import d from '../../../../docs/contracts/x.json';"),
 			file('routes/study/map/+page.ts', "import type { PageLoad } from './$types';")
 		];
 		expect(unresolvedImportFindings(planted)).toEqual([
-			'lib/entry/EntryView.svelte: $lib/entry/Gone.svelte names no file',
+			'lib/entry/EntryView.svelte: #lib/entry/Gone.svelte names no file',
 			'lib/entry/EntryView.svelte: ./missing names no file',
 			'lib/entry/lazy.ts: ./alsoGone names no file'
 		]);
@@ -188,23 +188,23 @@ describe('each check fails on a planted violation', () => {
 
 	it('the study core or the exercises importing the flashcards feature (a test may; the other way is fine)', () => {
 		const planted = [
-			file('lib/features/flashcards/session/cardFlow.ts', "import { scheduleFor } from '$lib/studycore/scheduler';"),
+			file('lib/features/flashcards/session/cardFlow.ts', "import { scheduleFor } from '#lib/studycore/scheduler.ts';"),
 			file('lib/features/flashcards/face/hints.ts'),
 			file('lib/features/flashcards/mascot.ts'),
 			file('lib/features/flashcards/commands/cards.ts'),
 			file('lib/goals/goals.ts'),
 			file('routes/study/session/+page.svelte'),
 			file('lib/studycore/scheduler.ts'),
-			file('lib/studycore/known.ts', "import { cardFlow } from '$lib/features/flashcards/session/cardFlow';"),
+			file('lib/studycore/known.ts', "import { cardFlow } from '#lib/features/flashcards/session/cardFlow.ts';"),
 			file('lib/exercises/cloze.ts', "export { HINT_KINDS } from '../features/flashcards/face/hints.js';"),
-			file('lib/studycore/data.test.ts', "import { addCard } from '$lib/features/flashcards/commands/cards';"),
-			file('lib/studycore/mastery.ts', 'const m = import(`$lib/features/flashcards/mascot`);'),
+			file('lib/studycore/data.test.ts', "import { addCard } from '#lib/features/flashcards/commands/cards.ts';"),
+			file('lib/studycore/mastery.ts', 'const m = import(`#lib/features/flashcards/mascot.ts`);'),
 			file('lib/studycore/page.ts', "import P from '../../routes/study/session/+page.svelte';"),
 			file('lib/studycore/types.ts', "import type { ParsedGoals } from '../goals/goals';"),
-			file('lib/studycore/exp.ts', "// import { x } from '$lib/features/flashcards/mascot';"),
-			file('lib/features/courses/cards.ts', "import { addCard } from '$lib/features/flashcards/commands/cards';"),
-			file('lib/features/courses/cards.test.ts', "import { addCard } from '$lib/features/flashcards/commands/cards';"),
-			file('routes/courses/[...rest]/+page.svelte', "import { cardFlow } from '$lib/features/flashcards/session/cardFlow';")
+			file('lib/studycore/exp.ts', "// import { x } from '#lib/features/flashcards/mascot.ts';"),
+			file('lib/features/courses/cards.ts', "import { addCard } from '#lib/features/flashcards/commands/cards.ts';"),
+			file('lib/features/courses/cards.test.ts', "import { addCard } from '#lib/features/flashcards/commands/cards.ts';"),
+			file('routes/courses/[...rest]/+page.svelte', "import { cardFlow } from '#lib/features/flashcards/session/cardFlow.ts';")
 		];
 		expect(studyCoreImportFindings(planted)).toEqual([
 			'lib/studycore/known.ts imports lib/features/flashcards/session/cardFlow.ts',
@@ -222,19 +222,19 @@ describe('each check fails on a planted violation', () => {
 			file('lib/fonts/hanzi.css'),
 			file('lib/theme/apply.ts'),
 			file(ADDON_ENTRY, "export { startFrame } from './frame';"),
-			file('lib/features/reader/addon/frame.ts', "import { applyStartupTheme } from '$lib/theme/apply';"),
+			file('lib/features/reader/addon/frame.ts', "import { applyStartupTheme } from '#lib/theme/apply.ts';"),
 			file('lib/features/reader/addon/worker.ts', "import { readEnabled } from './settings';"),
 			file('lib/features/reader/addon/settings.ts'),
 			file('lib/features/reader/addon/frame.dom.test.ts', "import { startFrame } from './frame';"),
-			file('lib/features/reader/Library.svelte', imp('./addon/settings') + imp('$lib/features/reader/addon')),
-			file('lib/settings/Addon.svelte', "<script>const w = import('$lib/features/reader/addon/worker.js');</script>"),
-			file('lib/studycore/x.ts', "// import { readEnabled } from '$lib/features/reader/addon/settings';")
+			file('lib/features/reader/Library.svelte', imp('./addon/settings') + imp('#lib/features/reader/addon/index.ts')),
+			file('lib/settings/Addon.svelte', "<script>const w = import('#lib/features/reader/addon/worker.js');</script>"),
+			file('lib/studycore/x.ts', "// import { readEnabled } from '#lib/features/reader/addon/settings.ts';")
 		];
 		const ext = [
-			file('apps/extension/src/frame.ts', "import '../../web/src/app.css';\nimport '$lib/fonts/hanzi.css';\nimport { startFrame } from '$lib/features/reader/addon';"),
-			file('apps/extension/src/background.ts', "import { readEnabled } from '$lib/features/reader/addon/settings';\nimport { ext } from './browser';"),
-			file('apps/extension/src/content.ts', "import { applyStartupTheme } from '$lib/theme/apply';\nimport { x } from '../../web/src/lib/features/reader/addon/worker';"),
-			file('apps/extension/src/options.ts', "import { gone } from '$lib/features/reader/addon/gone';\nimport { mount } from 'svelte';"),
+			file('apps/extension/src/frame.ts', "import '../../web/src/app.css';\nimport '#lib/fonts/hanzi.css';\nimport { startFrame } from '#lib/features/reader/addon/index.ts';"),
+			file('apps/extension/src/background.ts', "import { readEnabled } from '#lib/features/reader/addon/settings.ts';\nimport { ext } from './browser';"),
+			file('apps/extension/src/content.ts', "import { applyStartupTheme } from '#lib/theme/apply.ts';\nimport { x } from '../../web/src/lib/features/reader/addon/worker';"),
+			file('apps/extension/src/options.ts', "import { gone } from '#lib/features/reader/addon/gone';\nimport { mount } from 'svelte';"),
 			file('apps/extension/src/kit/navigation.ts', "import { y } from '../browser';"),
 			file('apps/extension/src/browser.ts')
 		];
@@ -244,7 +244,7 @@ describe('each check fails on a planted violation', () => {
 			'apps/extension/src/background.ts imports lib/features/reader/addon/settings.ts, not the add-on entry',
 			'apps/extension/src/content.ts imports lib/theme/apply.ts, not the add-on entry',
 			'apps/extension/src/content.ts imports lib/features/reader/addon/worker.ts, not the add-on entry',
-			'apps/extension/src/options.ts: $lib/features/reader/addon/gone names no file'
+			'apps/extension/src/options.ts: #lib/features/reader/addon/gone names no file'
 		]);
 	});
 

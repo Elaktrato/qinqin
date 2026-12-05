@@ -1,14 +1,14 @@
-import { testContext } from '$lib/testing/context';
+import { testContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import quotas from '../../../../../docs/contracts/storage/quotas.json';
-import type { MyStorage } from '$lib/api/adminStorage';
+import type { MyStorage } from '#lib/api/adminStorage.ts';
 
-vi.mock('$lib/api/adminStorage', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/adminStorage')>()),
+vi.mock('#lib/api/adminStorage.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/adminStorage.ts')>()),
 	getMyStorage: vi.fn()
 }));
-import * as api from '$lib/api/adminStorage';
+import * as api from '#lib/api/adminStorage.ts';
 import AccountStorage from './AccountStorage.svelte';
 
 const mine = structuredClone(quotas.answers.mine.answer) as MyStorage;

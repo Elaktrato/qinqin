@@ -1,18 +1,18 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { authErrorMessage } from '$lib/api/authErrors';
-	import { checkReset, getAuthOptions, useReset } from '$lib/api/account';
-	import { resetRequest } from '$lib/api/mfa';
-	import { readFragment } from '$lib/account/fragment';
-	import { stepFor } from '$lib/account/loginFlow';
-	import { DEFAULT_POLICY, confirmProblem, loadPasswordPolicy, passwordProblem, type PasswordPolicy } from '$lib/account/passwordRules';
-	import PasswordRules from '$lib/account/PasswordRules.svelte';
-	import { Button, Field } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { authErrorMessage } from '#lib/api/authErrors.ts';
+	import { checkReset, getAuthOptions, useReset } from '#lib/api/account.ts';
+	import { resetRequest } from '#lib/api/mfa.ts';
+	import { readFragment } from '#lib/account/fragment.ts';
+	import { stepFor } from '#lib/account/loginFlow.ts';
+	import { DEFAULT_POLICY, confirmProblem, loadPasswordPolicy, passwordProblem, type PasswordPolicy } from '#lib/account/passwordRules.ts';
+	import PasswordRules from '#lib/account/PasswordRules.svelte';
+	import { Button, Field } from '#lib/ui/index.ts';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	let token = $state('');

@@ -1,19 +1,19 @@
 <script lang="ts">
-	import { hasCharacterMap } from '$lib/languages/profiles';
-	import MapStageBar from '$lib/stats/map/MapStageBar.svelte';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { onContextStale } from '$lib/studycore/currentContext';
-	import { characterSummary, loadCharacterMapData, withLegacyWritten } from '$lib/stats/characterMap';
-	import { errorText } from '$lib/api/apiErrors';
-	import type { SectionStats } from '$lib/studycore/charGroups';
-	import { STAGE_INFO, formatCount, learnedSummary } from '$lib/studycore/mapGrid';
-	import { MASTERY_THRESHOLD } from '$lib/studycore/mastery';
-	import Button from '$lib/ui/Button.svelte';
+	import { hasCharacterMap } from '#lib/languages/profiles.ts';
+	import MapStageBar from '#lib/stats/map/MapStageBar.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { onContextStale } from '#lib/studycore/currentContext.ts';
+	import { characterSummary, loadCharacterMapData, withLegacyWritten } from '#lib/stats/characterMap.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import type { SectionStats } from '#lib/studycore/charGroups.ts';
+	import { STAGE_INFO, formatCount, learnedSummary } from '#lib/studycore/mapGrid.ts';
+	import { MASTERY_THRESHOLD } from '#lib/studycore/mastery.ts';
+	import Button from '#lib/ui/Button.svelte';
 	import WidgetCard from './WidgetCard.svelte';
 	import { WidgetLoad } from './widgetLoad.svelte';
 	import type { WidgetStatus } from './types';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	// The character map's summary tile (core, Han languages only): how

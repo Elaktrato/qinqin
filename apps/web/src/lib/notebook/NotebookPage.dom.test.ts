@@ -1,27 +1,27 @@
 // The mistake notebook (#227) in the DOM: the groups from the history's wrong answers, the marks (Remove, Clear)
 // written through the session's outbox, the due cards' flashcards session, and the round of its drill items (the
 // sample drill behind the developer flag).
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
 }));
 // The tone-pair drill (Chinese) reads the level lists and the entry bases; none here.
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(async () => []), getSchemeEntries: vi.fn(async () => []) }));
-vi.mock('$lib/api/entryBases', () => ({ loadEntryBases: vi.fn(async () => new Map()) }));
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(async () => []), getSchemeEntries: vi.fn(async () => []) }));
+vi.mock('#lib/api/entryBases.ts', () => ({ loadEntryBases: vi.fn(async () => new Map()) }));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(async () => {}) }));
 
 import { goto } from '$app/navigation';
-import type { StudyEventBody } from '$lib/api/types';
-import type { StudyEvent } from '$lib/events';
-import { DEV_DRILLS_KEY } from '$lib/features/practice/drills';
-import { SESSION_CONFIG_KEY } from '$lib/features/flashcards/session/session';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { historyOf } from '$lib/studycore/readModel';
-import type { StudyCard } from '$lib/studycore/types';
+import type { StudyEventBody } from '#lib/api/types.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
+import { DEV_DRILLS_KEY } from '#lib/features/practice/drills.ts';
+import { SESSION_CONFIG_KEY } from '#lib/features/flashcards/session/session.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { historyOf } from '#lib/studycore/readModel.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
 import NotebookPage from './NotebookPage.svelte';
 
 const NOW = Date.parse('2026-11-28T12:00:00Z');

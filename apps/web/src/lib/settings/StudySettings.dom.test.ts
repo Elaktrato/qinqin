@@ -1,43 +1,43 @@
-import { StudyDays } from '$lib/time/studyDays';
+import { StudyDays } from '#lib/time/studyDays.ts';
 import type { MockInstance } from 'vitest';
-import { studyDay as studyDayOf } from '$lib/time/studyDay';
+import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
-import { EventLog } from '$lib/events';
-import type { WorkspacesState } from '$lib/workspace/workspaces.svelte';
-import { testContext, type TestContext, updateWorkspaces } from '$lib/testing/context';
+import { EventLog } from '#lib/events/index.ts';
+import type { WorkspacesState } from '#lib/workspace/workspaces.svelte.ts';
+import { testContext, type TestContext, updateWorkspaces } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	getStudyData: vi.fn()
 }));
-vi.mock('$lib/studycore/commands/keyed', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/commands/keyed')>()),
+vi.mock('#lib/studycore/commands/keyed.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/commands/keyed.ts')>()),
 	saveVacation: vi.fn(() => Promise.resolve()),
 	deleteVacation: vi.fn(() => Promise.resolve())
 }));
-vi.mock('$lib/features/flashcards/commands/settings', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/features/flashcards/commands/settings')>()),
+vi.mock('#lib/features/flashcards/commands/settings.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/features/flashcards/commands/settings.ts')>()),
 	saveWorkspaceLimits: vi.fn(() => Promise.resolve())
 }));
-vi.mock('$lib/api/stats', () => ({
+vi.mock('#lib/api/stats.ts', () => ({
 	fetchActivity: vi.fn(() => Promise.resolve({ from: '', to: '', timeZone: 'UTC', sources: [], cells: [] }))
 }));
 
-vi.mock('$lib/notes/store', () => ({
+vi.mock('#lib/notes/store.ts', () => ({
 	loadNoteCfg: vi.fn(() => Promise.resolve({ onAnswer: true, extra: {} })),
 	saveNoteCfg: vi.fn(() => Promise.resolve())
 }));
 
-import { loadNoteCfg, saveNoteCfg } from '$lib/notes/store';
-import { deleteVacation, saveVacation } from '$lib/studycore/commands/keyed';
-import { saveWorkspaceLimits } from '$lib/features/flashcards/commands/settings';
-import { getStudyData } from '$lib/studycore/data';
-import type { VacationPeriod } from '$lib/studycore/vacation';
-import { studyDay } from '$lib/time/studyDay';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { loadNoteCfg, saveNoteCfg } from '#lib/notes/store.ts';
+import { deleteVacation, saveVacation } from '#lib/studycore/commands/keyed.ts';
+import { saveWorkspaceLimits } from '#lib/features/flashcards/commands/settings.ts';
+import { getStudyData } from '#lib/studycore/data.ts';
+import type { VacationPeriod } from '#lib/studycore/vacation.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import StudySettings from './StudySettings.svelte';
 
 // The session's StudyDays (record 0009): its methods, faked on the class.

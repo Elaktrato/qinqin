@@ -6,12 +6,12 @@
 // (notifyRemindersChanged), the app coming back to the foreground or online, once a day (the device replan).
 // Facts go first, then the device replan.
 
-import type { Session } from '$lib/context/session.svelte';
-import type { EventSource, Timers, VisibilitySource } from '$lib/context/deps';
-import { getFormatLocale, rawMessage, t } from '$lib/i18n';
-import { onStudyChange } from '$lib/studycore/data';
-import { clearPushTexts, pushTextsOf, writePushTexts } from '$lib/pwa/sw/pushTexts';
-import { isShell } from '$lib/native/shell';
+import type { Session } from '#lib/context/session.svelte.ts';
+import type { EventSource, Timers, VisibilitySource } from '#lib/context/deps.ts';
+import { getFormatLocale, rawMessage, t } from '#lib/i18n/index.ts';
+import { onStudyChange } from '#lib/studycore/data.ts';
+import { clearPushTexts, pushTextsOf, writePushTexts } from '#lib/pwa/sw/pushTexts.ts';
+import { isShell } from '#lib/native/shell.ts';
 import { devicePort, type DevicePort } from './device/port';
 import { createDeviceScheduler } from './device/scheduler';
 import { publishFacts } from './facts';
