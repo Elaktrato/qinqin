@@ -96,6 +96,8 @@
 	}
 
 	.wd {
+		max-width: 100%;
+		overflow: hidden;
 		font-size: var(--font-size-xs);
 		color: var(--readable-muted);
 		text-align: center;

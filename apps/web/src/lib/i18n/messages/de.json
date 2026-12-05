@@ -5653,7 +5653,7 @@
 	"search.parts.count": "{count, plural, one {# Zeichen} other {# Zeichen}}",
 	"search.parts.greyed": "Ausgegraute Teile ergeben mit deiner Auswahl keinen Treffer.",
 	"search.parts.heading": "Zeichen nach Radikal oder Bestandteil finden",
-	"search.parts.intro": "Wähle die Teile, die du siehst. Mit jedem Teil werden es weniger Treffer.",
+	"search.parts.intro": "Wähle die Teile, die du im Zeichen siehst. Jede Auswahl grenzt die Treffer weiter ein.",
 	"search.parts.loadFailed": "Laden fehlgeschlagen.",
 	"search.parts.matching": "Passende Zeichen",
 	"search.parts.noComponents": "Für diese Sprache sind keine Zeichenbestandteile installiert; wähle ein Radikal oder eine Strichzahl.",

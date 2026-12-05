@@ -225,7 +225,7 @@
 	} as const;
 </script>
 
-<div class="editor">
+<div class="page-body editor">
 	<!-- SettingsTheme board (#369): the screen head with the way back to Appearance, the preview, then the controls in
 	     open sections; deleting is red text at the end, confirmed in a sheet. -->
 	<header class="intro">
@@ -365,7 +365,9 @@
 <style>
 	/* Phone first: the preview on top, the controls below; wide screens put them side by side with the preview
 	   staying in view. */
+	/* The page column (.page-body: its gutters, #369), wider on a desktop for the preview beside the controls. */
 	.editor {
+		max-width: 72rem;
 		display: grid;
 		gap: var(--space-5);
 		grid-template-columns: minmax(0, 1fr);

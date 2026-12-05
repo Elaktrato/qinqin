@@ -59,6 +59,8 @@
 <style>
 	.community {
 		display: grid;
+		/* One column that never grows past the screen (minmax(0, …): 200 % text, #369). */
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-3);
 	}
 	h1 {

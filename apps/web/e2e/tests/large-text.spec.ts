@@ -11,16 +11,14 @@ import { addBook, addCards } from '../support/study';
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
 test.describe.configure({ timeout: 300_000 });
 
-/** Doubles the root font size before the app paints (the app's own text-size setting scales from it). */
-async function largeText(page: Page): Promise<void> {
-	// Through the CSSOM: the content security policy refuses a <style> element, not a property set from script.
-	await page.addInitScript(() => document.documentElement.style.setProperty('font-size', '200%', 'important'));
-}
 
 async function findings(page: Page, path: string): Promise<string[]> {
 	await page.goto(path);
 	await expect(page.locator('h1').first()).toBeVisible();
 	await page.waitForLoadState('networkidle');
+	// After the app has painted: its theme writes the root's inline style when it starts (the text-size setting).
+	await page.evaluate(() => document.documentElement.style.setProperty('font-size', '200%', 'important'));
+	await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 	expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize), 'the root font size').toBe('32px');
 	const report = await sidewaysOverflow(page);
 	const out = report.offenders.map((o) => `${path}: ${o}`);
@@ -37,7 +35,6 @@ test('every place at 200 % text fits a 360 px phone', async ({ page, learner }) 
 	const book = await addBook(learner, 'ja', '学校の本', ['私は学校に行きます。', '水を飲みます。']);
 	const entry = await learner.entryId('ja', '学校');
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
-	await largeText(page);
 	const paths = [
 		'/',
 		'/study',
@@ -75,7 +72,6 @@ test('every place at 200 % text fits a 360 px phone', async ({ page, learner }) 
 test.describe('signed out', () => {
 	test.use({ signedIn: false });
 	test('the sign-in page at 200 % text fits a 360 px phone', async ({ page }) => {
-		await largeText(page);
-		expect(await findings(page, '/login')).toEqual([]);
+			expect(await findings(page, '/login')).toEqual([]);
 	});
 });

@@ -59,6 +59,15 @@
 		font-size: 0.75rem;
 	}
 
+	/* A seventh of the row at most (200 % text, #369): the short weekday is clipped, the item's text says the day. */
+	.day {
+		min-width: 0;
+	}
+	.wd {
+		max-width: 100%;
+		overflow: hidden;
+	}
+
 	.mark {
 		font-weight: var(--weight-strong);
 		font-size: 0.85rem;

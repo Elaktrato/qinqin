@@ -13,6 +13,10 @@ no tools) with their screens described. **Agent reviews only; no person has revi
 - Seven retired keys (`settings.themeEditor.defaultAccent`, `settings.themeEditor.keep`, `study.sched.back`,
   `study.sched.noWorkspace`, `packs.scoped.keep`, `notes.keep`, `notes.editShort`) and two more
   (`settings.account.sessions.revokeNamed`, `settings.workspaces.deleteOf`) deleted from every catalogue.
+- Second round (the same day): `reader.entry.masteryStats` (the reader ring of a single character opens its stats),
+  `search.parts.intro`, `search.parts.greyed` (find by parts), read by two more reviewer runs (R1, R2). Both:
+  `search.parts.intro` „Wähle die Teile, die du im Zeichen siehst. Jede Auswahl grenzt die Treffer weiter ein.“
+  („eingrenzen“ is the usual word; „im Zeichen“ says where to look). `masteryStats` and `greyed`: OK from both.
 
 ## Server admin, part 2: the sections, Packs, Languages, AI, Moderation (2026-12-05, #367)
 

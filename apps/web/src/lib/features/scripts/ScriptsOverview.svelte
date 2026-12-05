@@ -210,7 +210,7 @@
 		position: sticky;
 		bottom: var(--bottom-bar-space, 0);
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--space-2);
 		margin-top: var(--space-4);
 		padding-block: var(--space-3);
@@ -218,5 +218,10 @@
 	}
 	.dock :global(:only-child) {
 		grid-column: 1 / -1;
+	}
+	/* Two buttons side by side: their padding gives way before the screen does (200 % text, #369). */
+	.dock :global(.button) {
+		min-width: 0;
+		padding-inline: var(--space-2);
 	}
 </style>

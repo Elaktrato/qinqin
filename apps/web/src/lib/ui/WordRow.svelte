@@ -115,8 +115,8 @@
 		padding-inline: var(--space-3);
 	}
 	.word {
-		flex: 0 0 auto;
-		min-width: 4rem;
+		flex: 0 1 auto;
+		min-width: min(4rem, 30%);
 		font-family: var(--font-hanzi);
 		font-size: calc(var(--font-size-xl) * 1.08 * min(var(--study-scale, 1), 1.5));
 		font-weight: var(--weight-medium);
@@ -129,7 +129,10 @@
 		flex-direction: column;
 		gap: calc(var(--space-1) - 1px);
 	}
+	/* At 200 % text the line gives way, not the screen (#369): the reading wraps, the tags are clipped (TagList's
+	   "+n" already says there are more). */
 	.reading {
+		overflow-wrap: anywhere;
 		color: var(--reading-accent);
 		font-size: var(--font-size-m);
 		font-weight: var(--weight-bold);
@@ -143,6 +146,7 @@
 	}
 	.tags {
 		margin-top: calc(var(--space-1) - 1px);
+		overflow: hidden;
 	}
 	.ring {
 		flex: 0 0 auto;

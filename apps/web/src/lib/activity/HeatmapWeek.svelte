@@ -86,7 +86,15 @@
 		display: grid;
 		gap: var(--space-1);
 		justify-items: center;
+		min-width: 0;
 		text-align: center;
+	}
+
+	/* A seventh of the row at most: at 200 % text a weekday's short name is clipped, not pushed out (#369; the link's
+	   name says the week). */
+	.wd {
+		max-width: 100%;
+		overflow: hidden;
 	}
 
 	.wd,

@@ -29,6 +29,8 @@
 	.section-heading {
 		display: flex;
 		align-items: center;
+		/* The actions go under the heading when both do not fit (200 % text, #369). */
+		flex-wrap: wrap;
 		justify-content: space-between;
 		gap: var(--space-2);
 		min-height: 1.5rem;
@@ -37,6 +39,7 @@
 		border-bottom: 1px solid var(--line);
 	}
 	.text {
+		min-width: 0;
 		margin: 0;
 		font-size: var(--font-size-section);
 		font-weight: var(--weight-bold);
@@ -51,6 +54,8 @@
 	}
 	.actions {
 		display: flex;
+		flex-wrap: wrap;
+		min-width: 0;
 		align-items: center;
 		gap: var(--space-1);
 		margin-block: calc(-1 * var(--space-3));
