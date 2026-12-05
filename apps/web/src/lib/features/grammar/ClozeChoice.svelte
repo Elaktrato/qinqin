@@ -4,6 +4,7 @@
 	import { t } from '$lib/i18n';
 	import { choiceKey, choiceOfKey } from '$lib/shortcuts/choices';
 	import { useShortcutScope } from '$lib/shortcuts/store.svelte';
+	import ChoiceGrid from '$lib/ui/ChoiceGrid.svelte';
 
 	interface Props {
 		/** A plain string, or parts where `{ gap: true }` is an extra gap. */
@@ -66,25 +67,16 @@
 		>{#each afterParts as part, i (i)}{#if typeof part === 'string'}{part}{:else}{@render gap(part.answer)}{/if}{/each}
 	</p>
 
-	<ul class="choices" aria-label={t('entry.cloze.choices')}>
-		{#each choices as choice, i (choice)}
-			<li>
-				<button
-					type="button"
-					class="choice"
-					class:right={finished && choice === answer}
-					class:wrong={choice === picked && choice !== answer}
-					disabled={finished}
-					aria-keyshortcuts={choiceKey(shortcuts, i)?.key}
-					lang={language}
-					onclick={() => pick(choice)}
-				>
-					{#if choiceKey(shortcuts, i)}<kbd aria-hidden="true">{choiceKey(shortcuts, i)?.text}</kbd>{/if}
-					{choice}
-				</button>
-			</li>
-		{/each}
-	</ul>
+	<ChoiceGrid
+		label={t('entry.cloze.choices')}
+		choices={choices.map((choice, i) => ({ value: choice, key: choiceKey(shortcuts, i) ?? undefined }))}
+		answered={finished}
+		right={answer}
+		{picked}
+		big
+		lang={language}
+		onpick={pick}
+	/>
 
 	<p class="feedback" class:bad={finished && !correct} role="status" aria-live="polite">
 		{#if !finished}
@@ -100,20 +92,23 @@
 <style>
 	.cloze {
 		display: grid;
-		gap: 1rem;
+		gap: var(--space-4);
 	}
 
 	.sentence {
 		margin: 0;
-		font-size: 1.6rem;
+		font-family: var(--font-hanzi);
+		font-size: var(--font-size-xl);
+		line-height: 1.6;
 	}
 
 	.gap {
 		position: relative;
 		display: inline-block;
-		min-width: 2rem;
-		margin: 0 0.15rem;
-		border-bottom: 2px solid color-mix(in srgb, currentColor 50%, transparent);
+		min-width: 2em;
+		margin: 0 calc(var(--space-1) / 2);
+		box-shadow: inset 0 -2px 0 var(--accent);
+		color: var(--reading-accent);
 		text-align: center;
 	}
 
@@ -130,71 +125,18 @@
 	}
 
 	.gap.right {
-		border-color: var(--good);
+		box-shadow: inset 0 -2px 0 var(--good);
 	}
 
 	.gap.wrong {
 		color: var(--readable-bad);
-		border-color: var(--bad);
-	}
-
-	.choices {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-	}
-
-	.choice {
-		min-width: 44px;
-		min-height: 44px;
-		padding: 0.4rem 0.9rem;
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
-		border-radius: 0.4rem;
-		background: color-mix(in srgb, currentColor 6%, transparent);
-		color: inherit;
-		font: inherit;
-		font-size: 1.25rem;
-		cursor: pointer;
-	}
-
-	kbd {
-		font-size: 0.75rem;
-		color: var(--readable-muted);
-	}
-
-	.choice:hover:not(:disabled) {
-		border-color: var(--accent);
-	}
-
-	.choice:focus-visible {
-		outline: 2px solid var(--focus-colour);
-		outline-offset: 2px;
-	}
-
-	.choice:disabled {
-		cursor: default;
-	}
-
-	.choice.right {
-		border-color: var(--good);
-		background: color-mix(in srgb, var(--good) 14%, transparent);
-	}
-
-	.choice.wrong {
-		border-color: var(--bad);
-		background: color-mix(in srgb, var(--bad) 14%, transparent);
+		box-shadow: inset 0 -2px 0 var(--bad);
 	}
 
 	.feedback {
 		min-height: 1.4rem;
 		margin: 0;
-		font-weight: 600;
+		font-weight: var(--weight-bold);
 		color: var(--text);
 	}
 

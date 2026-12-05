@@ -87,7 +87,7 @@
 		<p class="sentence" lang={textLang}>{exercise.example.text}</p>
 		{#if roman.text(exercise.example.reading, language)}<p class="reading">{exercise.example.reading}</p>{/if}
 	</section>
-	<Button variant="primary" bind:element={nextButton} onclick={() => onNext(result === true)}>
+	<Button variant="primary" wide bind:element={nextButton} onclick={() => onNext(result === true)}>
 		{last ? t('grammar.practice.finish') : t('grammar.practice.next')}
 	</Button>
 {/if}

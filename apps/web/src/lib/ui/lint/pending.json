@@ -6,7 +6,6 @@
 		"lib/entry/EntryEditForm.svelte"
 	],
 	"border": [
-		"lib/features/grammar/ClozeChoice.svelte",
 		"lib/features/journal/EntryEditor.svelte",
 		"lib/features/journal/PhotoImport.svelte",
 		"lib/features/reader/BookView.svelte",

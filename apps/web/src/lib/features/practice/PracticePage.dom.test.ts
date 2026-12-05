@@ -108,6 +108,13 @@ describe('a round', () => {
 		const next = screen.getByRole('button', { name: 'Next' });
 		// The answer buttons went away: the focus goes to Next.
 		await waitFor(() => expect(document.activeElement).toBe(next));
+		// The session look (#359): close back to the drills, the progress line, the drill as the accent tag (the
+		// heading) and one wide docked Next.
+		expect(screen.getByRole('link', { name: 'Back to the drills' }).getAttribute('href')).toBeTruthy();
+		expect(screen.getByRole('progressbar', { name: 'Question 1 of 5' })).toBeTruthy();
+		expect(screen.getByRole('heading', { level: 1 }).querySelector('[data-tag="accent"]')).not.toBeNull();
+		expect(next.closest('.dock')).not.toBeNull();
+		expect(next.classList.contains('primary')).toBe(true);
 
 		for (const [i, choice] of ['I did not', 'I knew it', 'I knew it', 'I knew it'].entries()) {
 			await fireEvent.click(screen.getByRole('button', { name: /Next|See results/ }));

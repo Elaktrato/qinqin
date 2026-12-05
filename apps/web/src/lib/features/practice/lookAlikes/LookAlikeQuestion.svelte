@@ -104,7 +104,7 @@
 		font-synthesis: none;
 	}
 	.shown {
-		font-size: clamp(4rem, 22vw, 6rem);
+		font-size: clamp(calc(var(--font-size-xxl) * 2), 22vw, calc(var(--font-size-xxl) * 3));
 		text-align: center;
 	}
 	.gap {
@@ -136,14 +136,13 @@
 	.choice {
 		display: inline-block;
 		min-inline-size: 1em;
-		font-size: 3.5rem;
+		font-size: calc(var(--font-size-xxl) * 1.75);
 	}
 	.verdict {
 		margin: 0;
 		overflow-wrap: anywhere;
 	}
 	.verdict.wrong {
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
+		color: var(--readable-bad);
 	}
 </style>

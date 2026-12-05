@@ -228,7 +228,7 @@
 	.written {
 		margin: 0;
 		font-family: var(--font-hanzi);
-		font-size: 2.5rem;
+		font-size: calc(var(--font-size-xxl) * 1.25);
 		line-height: 1.1;
 	}
 	.ask,
@@ -282,7 +282,7 @@
 	}
 	.char {
 		font-family: var(--font-hanzi);
-		font-size: 1.875rem;
+		font-size: calc(var(--font-size-xxl) * 0.9375);
 		line-height: 1;
 	}
 	.chosen {
@@ -295,12 +295,12 @@
 	}
 	.tone-buttons {
 		display: flex;
-		gap: 0.125rem;
+		gap: calc(var(--space-1) / 2);
 	}
 	.tone-buttons button {
 		min-width: 1.5rem;
 		min-height: 1.75rem;
-		padding: 0 0.125rem;
+		padding: 0 calc(var(--space-1) / 2);
 		border: 0;
 		border-radius: 0;
 		background: transparent;
