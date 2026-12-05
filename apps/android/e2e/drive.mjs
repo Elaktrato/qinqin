@@ -416,7 +416,7 @@ async function main() {
 		await cdp.eval('location.reload()');
 		await waitFor('the worker controlling', () => cdp.eval('navigator.serviceWorker.controller !== null'), { timeout: 30_000 });
 		// Signed in for real: Home with its greeting (the later steps need a signed-in app with its workspaces).
-		await waitOnPage('signIn', 'Home, signed in', () => cdp.eval('location.pathname === "/" && !!document.querySelector(".greet h1")'), { timeout: 45_000 });
+		await waitOnPage('signIn', 'Home, signed in', () => cdp.eval('location.pathname === "/" && !!document.querySelector(".home > h1")'), { timeout: 45_000 });
 		const sw = await cdp.eval(SW_STATE);
 		num.serviceWorker = { registrations: sw.registrations.length, active: sw.registrations[0]?.active, controller: sw.controller };
 		num.userAgent = sw.ua;
