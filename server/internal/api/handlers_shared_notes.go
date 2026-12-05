@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"database/sql"
 	"errors"
 	"net/http"
 	"strconv"
@@ -11,6 +10,7 @@ import (
 	"qinqin/internal/notify"
 	"qinqin/internal/permissions"
 	"qinqin/internal/sharednotes"
+	"qinqin/internal/workspaces"
 )
 
 // Shared mnemonics and notes on entries (#332, docs/contracts/shared-notes/):
@@ -275,13 +275,11 @@ func (s *server) handleNotesForWords(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "bad_request", "workspace must be a workspace id.")
 		return
 	}
-	var owner int64
-	if err := s.db.QueryRowContext(r.Context(), `SELECT user_id FROM workspaces WHERE id = ?`, ws).Scan(&owner); err != nil || owner != u.ID {
-		if err != nil && !errors.Is(err, sql.ErrNoRows) {
-			writeInternal(w, r)
-			return
-		}
-		writeError(w, http.StatusNotFound, "not_found", "Not found.")
+	if _, err := workspaces.Language(r.Context(), s.db, u.ID, ws); errors.Is(err, workspaces.ErrNotFound) {
+		writeError(w, http.StatusNotFound, "workspace_not_found", "No such workspace.")
+		return
+	} else if err != nil {
+		writeInternal(w, r)
 		return
 	}
 	blocked, err := s.blockedPeers(r, u)

@@ -49,7 +49,7 @@ test('a group admin invites people; members see the group, not its members', asy
 	await page.getByRole('textbox', { name: msg('groups.members.username'), exact: true }).fill(tom.username);
 	await page.getByRole('button', { name: msg('groups.members.ask'), exact: true }).click();
 	await expect(page.getByRole('status').filter({ hasText: msg('groups.members.asked', { name: tom.username }) })).toBeVisible();
-	await expect(page.getByText(tom.username)).toBeVisible();
+	await expect(page.getByText(tom.username, { exact: true })).toBeVisible();
 	await expect(page.getByText(msg('groups.status.pending')).first()).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the members and settings page');
 
