@@ -41,7 +41,7 @@
 	import HintControl from '../face/HintControl.svelte';
 	import HintShown from '../face/HintShown.svelte';
 	import { usePrimary } from '../face/cardFace.svelte';
-	import ShadowControl from './ShadowControl.svelte';
+	import ShadowControl from '#lib/speaking/ShadowControl.svelte';
 
 	interface Props {
 		item: FlowItem;

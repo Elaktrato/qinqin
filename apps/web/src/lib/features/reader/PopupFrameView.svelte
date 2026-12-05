@@ -5,6 +5,7 @@
 	import EntryCard from './EntryCard.svelte';
 	import { IconButton } from '#lib/ui/index.ts';
 	import HighlightBar from './HighlightBar.svelte';
+	import SayIt from '#lib/speaking/SayIt.svelte';
 	import type { HighlightActions } from './highlightUi';
 	import { moreLabel } from './entryDisplay';
 	import { placePopup } from './placement';
@@ -107,6 +108,8 @@
 		</div>
 		{/if}
 		{#if isRoot && info.mode === 'selection' && highlighter}<HighlightBar actions={highlighter} live={sheet} />{/if}
+		<!-- Say it (#136): shadow the selected line beside it; the voice is the model, nothing kept, nothing counted. -->
+		{#if isRoot && info.mode === 'selection' && highlighter}{#key frame.text}<SayIt text={frame.text} language={info.lang} />{/key}{/if}
 		<div class="content" aria-live="polite">
 			{#if isRoot && info.note}<p class="note">{info.note}</p>{/if}
 			{#if frame.error}

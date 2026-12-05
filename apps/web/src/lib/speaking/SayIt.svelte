@@ -1,0 +1,131 @@
+<script lang="ts">
+	// Say it outside a speaking card (#136 part 2): on the entry page, the vocab card's answer, the reader selection
+	// and grammar examples. One "Say it" control (ShadowControl) that opens the recorder; it resolves its model only
+	// when first opened, never at page load: a word's audio-pack clip (online; a clip is compared with), else the AI
+	// voice (online) or the device voice, else none (the panel still records and plays back). A word with readings is
+	// judged as on a speaking card (tones, the downstep from its pitch accents); a sentence gets the pitch line only.
+	// Free practice: no grade, no review, no statistic, nothing kept, nothing sent.
+	import { onDestroy } from 'svelte';
+	import ShadowControl from './ShadowControl.svelte';
+	import type { PitchAccentPattern } from './japanese';
+	import { getEntryAudio } from '#lib/api/audio.ts';
+	import { getEntryPitch } from '#lib/api/pitch.ts';
+	import type { Reading } from '#lib/api/types.ts';
+	import { activate, headwordClips } from '#lib/audio/button.ts';
+	import type { CardAudio } from '#lib/audio/cue.ts';
+	import { readAudioSettings } from '#lib/audio/settings.ts';
+	import { clipObjectUrl } from '#lib/audio/source.ts';
+	import { existingApp } from '#lib/context/context.ts';
+	import { listeningSound, voiceReady, type ListeningSound } from '#lib/features/flashcards/cards/listening.ts';
+	import { profileOf } from '#lib/languages/profiles.ts';
+	import { accentPatterns } from '#lib/pitch/answer.ts';
+
+	let {
+		text,
+		language,
+		readings = [],
+		entryId = null,
+		align = 'start',
+		describedBy
+	}: {
+		/** What is said: a word or a sentence. */
+		text: string;
+		/** The study language (zh, ja, …). */
+		language: string;
+		/** A word's readings (tones are judged on clean toned pinyin); none for a sentence. */
+		readings?: readonly Pick<Reading, 'type' | 'value'>[];
+		/** The word's entry: its audio-pack clip and pitch accents. Absent for a sentence. */
+		entryId?: number | null;
+		align?: 'center' | 'start';
+		/** The id of the sentence this control says (in a list). */
+		describedBy?: string;
+	} = $props();
+
+	const app = existingApp();
+	let sound = $state<ListeningSound>('none');
+	let audio = $state.raw<CardAudio | null>(null);
+	let accents = $state.raw<PitchAccentPattern[]>([]);
+	let resolving: Promise<void> | null = null;
+	let pending = $state(false);
+	let mine = false;
+
+	const entry = $derived({ written: text, language, readings: readings as Reading[] });
+
+	async function clipsOf(id: number): Promise<CardAudio['clips']> {
+		const session = app?.session;
+		if (!session || !app?.offline.online || !app.auth.token) return [];
+		try {
+			return headwordClips(await getEntryAudio(session.caches.audio, id));
+		} catch {
+			return [];
+		}
+	}
+
+	async function accentsOf(id: number): Promise<PitchAccentPattern[]> {
+		if (!profileOf(language).kana || !app?.offline.online || !app.auth.token) return [];
+		try {
+			const pitch = await getEntryPitch(id);
+			const said = pitch.find((r) => readings.some((x) => x.value === r.reading)) ?? pitch[0];
+			return said ? accentPatterns(said) : [];
+		} catch {
+			return [];
+		}
+	}
+
+	/** On the first open: what the model is, and a word's accents. */
+	function resolve(): void {
+		resolving ??= (async () => {
+			pending = true;
+			try {
+				const session = app?.session ?? null;
+				const online = app?.offline.online ?? false;
+				const settings = readAudioSettings(session?.workspaces.current?.settings);
+				const [clips, found] = await Promise.all([
+					entryId === null ? Promise.resolve([]) : clipsOf(entryId),
+					entryId === null ? Promise.resolve([]) : accentsOf(entryId)
+				]);
+				// The AI voice (#301) only online, as on the listening card.
+				const ai = (session?.aiVoice.on ?? false) && online;
+				const next: CardAudio = { clips, speakText: text, lang: language, deviceVoice: settings.deviceVoice, ...(ai ? { ai } : {}) };
+				const voice = clips.length === 0 && next.deviceVoice ? await voiceReady(language) : false;
+				audio = next;
+				accents = found;
+				sound = listeningSound(next, voice);
+			} finally {
+				pending = false;
+			}
+		})();
+	}
+
+	function playModel(): void {
+		const session = app?.session;
+		if (!session || !audio) return;
+		mine = true;
+		void activate(session.player, audio, language);
+	}
+
+	async function loadModel(): Promise<Blob | null> {
+		const clip = audio?.clips[0];
+		const session = app?.session;
+		if (!clip || !session) return null;
+		const url = await clipObjectUrl(session.caches.clips, clip.url);
+		return (await fetch(url)).blob();
+	}
+
+	onDestroy(() => {
+		if (mine) app?.session?.player.stop();
+	});
+</script>
+
+<ShadowControl
+	{entry}
+	{sound}
+	{accents}
+	{align}
+	{describedBy}
+	{pending}
+	practice
+	onPlayModel={playModel}
+	{loadModel}
+	onOpen={resolve}
+/>
