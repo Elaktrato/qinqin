@@ -58,7 +58,7 @@ describe('DeckLimitsEditor', () => {
 
 	it('Own starts from the value that applies now', async () => {
 		setup({ workspace: { new: 12 }, decks: {} });
-		await fireEvent.click(await screen.findByRole('radio', { name: 'Own' }));
+		await fireEvent.click((await screen.findAllByRole('radio', { name: 'Own' }))[0]);
 		expect(screen.getByRole('group', { name: 'New cards per day' }).querySelector('output')?.textContent).toBe('12');
 	});
 
