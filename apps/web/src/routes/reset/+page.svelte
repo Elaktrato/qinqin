@@ -8,7 +8,7 @@
 	import { checkReset, getAuthOptions, useReset } from '$lib/api/account';
 	import { resetRequest } from '$lib/api/mfa';
 	import { readFragment } from '$lib/account/fragment';
-	import { hasSession, stepFor } from '$lib/account/loginFlow';
+	import { stepFor } from '$lib/account/loginFlow';
 	import { DEFAULT_POLICY, confirmProblem, loadPasswordPolicy, passwordProblem, type PasswordPolicy } from '$lib/account/passwordRules';
 	import PasswordRules from '$lib/account/PasswordRules.svelte';
 	import { Button, Field } from '$lib/ui';
@@ -80,9 +80,8 @@
 				passwordChanged = true;
 				return;
 			}
-			if (!hasSession(step) || !res.token) throw new Error('This sign-in step is not supported by this app version.');
-			// A successful reset replaces whatever session this browser had.
-			await app.auth.signInWithToken(res.token);
+			// A successful reset replaces whatever session this browser had: the cookie's key (#377), or a bearer.
+			await app.auth.completeLogin(res);
 			await goto('/');
 		} catch (err) {
 			error = authErrorMessage(err, t('auth.reset.failed'), 'reset');

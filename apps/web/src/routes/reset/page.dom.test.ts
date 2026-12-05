@@ -5,11 +5,11 @@ import { ApiError } from '$lib/api/client';
 
 const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 vi.mock('$app/navigation', () => ({ goto }));
-const fakes = vi.hoisted(() => ({ signInWithToken: vi.fn() }));
+const fakes = vi.hoisted(() => ({ completeLogin: vi.fn(async () => ({ kind: 'session' })) }));
 vi.mock('$lib/api/account', () => ({ checkReset: vi.fn(), useReset: vi.fn(), getAuthOptions: vi.fn() }));
 vi.mock('$lib/api/mfa', () => ({ resetRequest: vi.fn() }));
 
-const { signInWithToken } = fakes;
+const { completeLogin } = fakes;
 import { checkReset, getAuthOptions, useReset } from '$lib/api/account';
 import { resetRequest } from '$lib/api/mfa';
 import { primaryActions } from '$lib/ui/testing/primary';
@@ -33,10 +33,10 @@ afterEach(() => {
 });
 
 describe('reset page', () => {
-	it('with a token: form, then signs in with the new session and goes home', async () => {
+	it('with a token: form, then signs in with the new session (the cookie, #377) and goes home', async () => {
 		location.hash = '#t=reset-token';
 		vi.mocked(checkReset).mockResolvedValue({ username: 'bobby', expiresAt: 'x' });
-		vi.mocked(useReset).mockResolvedValue({ status: 'ok', token: 'new-session' });
+		vi.mocked(useReset).mockResolvedValue({ status: 'ok', session: 'k'.repeat(32) });
 		render(Page, { context: ctx.context });
 		await screen.findByText('bobby');
 		expect(history.replaceState).toHaveBeenCalled();
@@ -49,7 +49,7 @@ describe('reset page', () => {
 		await fireEvent.input(screen.getByLabelText('New password'), { target: { value: 'Brand-new-password1' } });
 		await fireEvent.input(screen.getByLabelText('Repeat the new password'), { target: { value: 'Brand-new-password1' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Set password and sign in' }));
-		await waitFor(() => expect(signInWithToken).toHaveBeenCalledWith('new-session'));
+		await waitFor(() => expect(completeLogin).toHaveBeenCalledWith({ status: 'ok', session: 'k'.repeat(32) }));
 		expect(useReset).toHaveBeenCalledWith('reset-token', 'Brand-new-password1');
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/'));
 	});
@@ -113,7 +113,7 @@ describe('reset page', () => {
 		await fireEvent.input(screen.getByLabelText('Repeat the new password'), { target: { value: 'Brand-new-password1' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Set password and sign in' }));
 		expect((await screen.findByRole('status')).textContent).toContain('second step');
-		expect(signInWithToken).not.toHaveBeenCalled();
+		expect(completeLogin).not.toHaveBeenCalled();
 		expect(screen.getByRole('link', { name: 'Go to sign in' })).toBeTruthy();
 	});
 
@@ -127,6 +127,6 @@ describe('reset page', () => {
 		await fireEvent.input(screen.getByLabelText('Repeat the new password'), { target: { value: 'Brand-new-password1' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Set password and sign in' }));
 		expect((await screen.findByRole('status')).textContent).toContain('second step');
-		expect(signInWithToken).not.toHaveBeenCalled();
+		expect(completeLogin).not.toHaveBeenCalled();
 	});
 });

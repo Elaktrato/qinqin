@@ -3,7 +3,6 @@ package auth
 import (
 	"context"
 	"database/sql"
-	"encoding/hex"
 	"errors"
 	"fmt"
 	"log"
@@ -68,7 +67,7 @@ func NewSession(ctx context.Context, sqlDB *sql.DB, userID int64, o LoginOptions
 	if level != LevelFull && level != LevelEnroll {
 		return "", fmt.Errorf("new session: unknown level %q", level)
 	}
-	token := hex.EncodeToString(randomBytes(32))
+	token := randomToken()
 	at := now()
 	tx, err := sqlDB.BeginTx(ctx, nil)
 	if err != nil {
@@ -134,11 +133,12 @@ func MustChangePassword(ctx context.Context, q querier, userID int64) (bool, err
 	return must != 0, nil
 }
 
-// Authenticate resolves the bearer token of r. nil, nil means the request
-// is not authenticated (no token, unknown, idle too long, older than
+// Authenticate resolves the session token of r: its bearer token, or the
+// session cookie's token the API's cookie gate accepted (session_cookie.go).
+// nil, nil means the request is not authenticated (no token, unknown, idle too long, older than
 // SessionMaxAge, or the user is disabled); an error means the lookup failed.
 func Authenticate(r *http.Request, sqlDB *sql.DB) (*Principal, error) {
-	token := bearerToken(r)
+	token := sessionToken(r)
 	// An access token is never looked up as a session (and the reverse:
 	// AuthenticateToken refuses anything not shaped like a token).
 	if token == "" || strings.HasPrefix(token, TokenPrefix) {

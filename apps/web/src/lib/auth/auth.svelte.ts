@@ -1,5 +1,5 @@
-// The tab's auth state (record 0009): the bearer token and the user it belongs
-// to, a runes class owned by the app context (lib/context/app.svelte.ts). The
+// The tab's auth state (record 0009): the session (its key, docs/contracts/auth/session-cookie.json; or a legacy
+// bearer token not yet moved to the cookie) and the user it belongs to, a runes class owned by the app context (lib/context/app.svelte.ts). The
 // app context follows it: a session exists while a token does and ends when it
 // goes, or when another user signs in under this tab.
 
@@ -11,7 +11,7 @@ import { cleanupPartitions, ownPartition } from '$lib/pwa/partitions';
 import { clearPackages } from '$lib/packages/store';
 import { clearReceipts } from '$lib/pwa/prepareOffline';
 import { browserPushEnv, forgetThisDevice } from '$lib/pwa/push';
-import { TOKEN_KEY, clearToken, getToken, setToken } from '$lib/api/client';
+import { ApiError, SESSION_KEY, TOKEN_KEY, clearToken, getLegacyToken, getToken, setSessionKey } from '$lib/api/client';
 import type { AppDeps } from '$lib/context/deps';
 import type { SessionEndReason } from '$lib/context/session.svelte';
 
@@ -120,7 +120,7 @@ export class Auth {
 
 	/**
 	 * followTabs: another tab signed in, out or as someone else. localStorage
-	 * holds the one token, so this tab follows at once (a stale tab would
+	 * holds the one session key (the cookie is shared too), so this tab follows at once (a stale tab would
 	 * otherwise act, and send queued reviews, as the user it last knew).
 	 * Returns the unsubscribe.
 	 */
@@ -129,7 +129,7 @@ export class Auth {
 		if (target === null) return () => undefined;
 		const onStorage = (event: Event): void => {
 			const key = (event as StorageEvent).key;
-			if (key !== TOKEN_KEY && key !== null) return;
+			if (key !== SESSION_KEY && key !== TOKEN_KEY && key !== null) return;
 			const stored = getToken();
 			if (stored === this.#state.token) return;
 			if (stored === null) {
@@ -148,7 +148,9 @@ export class Auth {
 	 * the API.
 	 */
 	async loadMe(known?: string): Promise<User | null> {
-		// A token the caller just received wins over storage, which may be blocked.
+		// A bearer token of an earlier version moves to the cookie first (#377).
+		if (known === undefined && getLegacyToken() !== null) await this.#moveToCookie();
+		// A session the caller just received wins over storage, which may be blocked.
 		const stored = known ?? getToken();
 		if (!stored) {
 			this.set(SIGNED_OUT);
@@ -175,8 +177,8 @@ export class Auth {
 	}
 
 	/**
-	 * signIn exchanges credentials for a bearer token (stored under
-	 * `qinqin.token`) and loads its user, or, for a user with a second factor,
+	 * signIn exchanges credentials for a session (the cookie; its key stored
+	 * under `qinqin.sessionKey`) and loads its user, or, for a user with a second factor,
 	 * returns the challenge to answer: no token exists before that step. Status
 	 * `password_change_required` and `mfa_enrollment_required` are signed-in
 	 * sessions too: `me` reports the restriction and the layout guard sends the
@@ -214,12 +216,12 @@ export class Auth {
 	}
 
 	/**
-	 * signInWithToken stores a token the server just issued (login, reset link)
-	 * and loads its user. A token without a user is no session: when `me` fails
-	 * the token is forgotten (a 401 already did) so the page can show the error.
+	 * #signInWithKey stores the session the server just issued (a cookie sign-in: the cookie is set, the page keeps
+	 * the session key, #377) and loads its user. A session without a user is no session: when `me` fails it is
+	 * forgotten (a 401 already did) so the page can show the error.
 	 */
-	async signInWithToken(token: string): Promise<User> {
-		setToken(token);
+	async #signInWithKey(token: string): Promise<User> {
+		setSessionKey(token);
 		try {
 			const me = await this.loadMe(token);
 			if (!me) throw new Error('login did not return a user');
@@ -278,8 +280,31 @@ export class Auth {
 		const step = stepFor(response.status, response);
 		// A status this client does not know must not store a session.
 		if (step.kind === 'mfa') return { kind: 'mfa', mfa: step.mfa };
-		if (!hasSession(step) || !response.token) throw new UserError('auth.error.stepUnsupported');
-		return { kind: 'session', user: await this.signInWithToken(response.token), step };
+		if (!hasSession(step)) throw new UserError('auth.error.stepUnsupported');
+		// The web app signs in in cookie mode only (#377): it never stores a bearer token a sign-in answers.
+		if (!response.session) throw new UserError('auth.error.stepUnsupported');
+		return { kind: 'session', user: await this.#signInWithKey(response.session), step };
+	}
+
+	/**
+	 * Moves a legacy bearer session to the HttpOnly cookie (POST /api/auth/session/cookie): the server replaces the
+	 * token and answers the session key, which replaces the token in storage. A 401 has already signed out (or, when
+	 * another tab moved it first, left that tab's key in place); any other failure keeps the bearer for now. Tabs
+	 * take turns (a browser-wide lock where there is one): a tab that finds the token already moved sends nothing.
+	 */
+	async #moveToCookie(): Promise<void> {
+		const move = async () => {
+			if (getLegacyToken() === null) return;
+			try {
+				const out = await this.#deps.api<{ session?: unknown }>('/api/auth/session/cookie', { method: 'POST', body: {} });
+				if (typeof out?.session === 'string' && out.session !== '') setSessionKey(out.session);
+			} catch (err) {
+				if (!(err instanceof ApiError) || err.status !== 401) console.warn('session: the move to the cookie waits', err);
+			}
+		};
+		const locks = typeof navigator === 'undefined' ? undefined : navigator.locks;
+		if (locks?.request) await locks.request('qinqin-session-move', move);
+		else await move();
 	}
 
 	/** Offline copies of the API (all partitions), the kept packages (#274) and the "prepared" receipts. Best effort. */

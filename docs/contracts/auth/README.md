@@ -31,10 +31,12 @@ examples of its throttling subset and a test checks that both agree on every cod
 | `permissions.json` | GENERATED from the route table: the permission table (rule `auth/permissions`, below): every route with its access, the restrictions it accepts, its access token rule and the ownership it enforces |
 | `tokens-routes.json` | GENERATED from the route table: every route an access token may use, its scope and how a workspace-limited token fares (`any`, `query`, `refused`) |
 | `tokens-format.json` | The access token string: prefix, scanner regex, valid and invalid examples, hint, the stored SHA-256 of a fixed test string |
+| `session-cookie.json` | The web app's session cookie (#377): names, how the token splits into cookie and key, when the cookie is Secure, the Set-Cookie lines, a cookie-mode sign-in, moving a bearer session to the cookie, and which requests the cookie authenticates |
 
 ## Tokens
 - A bearer token is 64 hex characters, returned once by login. Treat it as opaque; never log it,
-  never show it, keep it in secure storage (the web app: `localStorage` key `qinqin.token`).
+  never show it, keep it in secure storage. The web app holds no token at all: it signs in with the session
+  cookie (below, #377).
 - The server stores only its SHA-256. A session unused for 90 days stops working; each use refreshes
   it (at most one write per 5 minutes). A session ends 365 days after sign-in however often it is
   used (#325): the client then answers the 401 like any other and shows sign-in.
@@ -126,7 +128,8 @@ Unauthenticated-or-restricted callers get the same anonymous view on optional-au
 
 ## Login (`POST /api/auth/login {username, password, deviceName?}`)
 - `200 {"status":"ok"|"password_change_required","token","user"}`. Both statuses carry a usable
-  token. `password_change_required` means: go to the change-password screen.
+  token. `password_change_required` means: go to the change-password screen. A request with `X-Qinqin-Csrf` gets the
+  session cookie and `session` instead of `token` (Session cookie, below); so does a browser's same-origin request.
 - `401 bad_credentials` (unknown user, wrong password, and a disabled user with a wrong password),
   `403 account_disabled` (right password, disabled account), `403 account_pending` (right password of a sign-up
   that waits for approval, #321: no session), `429 rate_limited`, `503 busy`.
@@ -155,6 +158,42 @@ with the temporary password may omit it (a forced change deletes every other ses
 the temporary session is recognised by a session-id watermark, not a timestamp). A forced change always
 signs the other sessions out. Wrong current password: 403 `wrong_password`; repeated wrong ones:
 429 (5 per 15 minutes, a right password gives its token back).
+
+## Session cookie (#377, `session-cookie.json`)
+In cookie mode the 64-hex session token is split in two: its first 32 characters are an `HttpOnly` cookie no page
+script can read, its last 32 the **session key** the page keeps (`localStorage` key `qinqin.sessionKey`) and sends as
+`X-Qinqin-Csrf` on every request. Only both together are the session: a service on another port of the same host
+(cookies ignore the port) sees only the cookie, a page script only the key. The cookie is `qinqin_session`, or
+`__Host-qinqin_session` with `Secure` when the request reached the site over https (TLS, a trusted proxy's
+`X-Forwarded-Proto: https`, an `https://` `Origin`, or, without an `Origin`, the host of an https `QINQIN_PUBLIC_URL`;
+a request over plain http, such as the Android shell on a LAN address of a site with an https public URL, gets no
+`Secure`, which a browser would refuse to store there). `SameSite=Strict`, `Path=/`, `Max-Age` the rest of the
+session's 365 days.
+- **Cookie mode.** A sign-in that sends `X-Qinqin-Csrf` (any value; the web app sends `-` while signed out), or that a
+  browser marks `Sec-Fetch-Site: same-origin`, gets the cookie, and its answer carries `session` (the key) instead of
+  `token`: a script in the page never gets a bearer token. Other sign-ins answer the bearer token as before, so
+  scripts that sign in with a password keep working.
+- **Which requests the cookie authenticates.** Cookie + key, only when `Sec-Fetch-Site` is absent, `same-origin` or
+  `none`; a request with any `Authorization` header never reads the cookie. Otherwise the cookie is ignored and the
+  request is anonymous (never an error): a forged request from another site or a sibling subdomain can neither send
+  the header (CORS never allows it) nor know the key, so it cannot act as the user, on reads or writes, and cannot
+  plant a session (it cannot ask for cookie mode). Of several session cookies (one planted by another service on the
+  host), the one that makes a live session with the key counts.
+- **Cache.** A cookie-authenticated answer carries `Cache-Control: private` (unless the route sets its own) and
+  `Vary: Cookie, X-Qinqin-Csrf`.
+- **Clearing.** The answer clears the cookie (both names, `Max-Age=0`) when a cookie-authenticated state-changing
+  request ended its own session (logout, revoking the current session, `scope: "all"`, deleting the account). A 401
+  clears nothing: a dead pair cannot tell a stale key (another tab signed in anew) from a dead cookie, and a cookie
+  without its key is nothing.
+- **Moving a bearer session** (`POST /api/auth/session/cookie`, bearer session token, cookie mode): the server
+  replaces the token in place by a fresh one (same session: id, level, device, creation time), sets its cookie half
+  and answers `{session}` (its key half); the old token stops working. Refused during maintenance (`503`). The web app does this once, at start, for a token an earlier version
+  kept in `localStorage` (`qinqin.token`), one tab at a time; until it reaches the server it keeps using that token
+  as a bearer. The web app never stores a token a sign-in answers.
+- **Service worker.** A request's cache partition is the digest of its `Authorization` header or, for a cookie
+  session, of `Session <key>`; a request with neither (or `-`) is never cached.
+- Access tokens (the browser add-on, scripts) and bearer session tokens are unchanged; the add-on never sends
+  `X-Qinqin-Csrf`.
 
 ## Sessions
 `GET /api/account/sessions` -> `{"sessions":[{id,device,createdAt,lastUsedAt,current}]}` newest use
@@ -239,7 +278,8 @@ confirmation, or a fresh sign-in at a linked provider where the route takes `pro
 routes; administrator routes not yet, #367). One proof goes to the route in its own shape (`password` or
 `currentPassword`).
 
-Send `deviceName`; treat the token as opaque; on 401 drop the token and show sign-in; on a 403 with a
+Send `deviceName`; treat the token as opaque; on 401 drop the token (the web app: its session key, when it is still
+the one the request sent) and show sign-in; on a 403 with a
 restriction code show that screen; never retry a 429 or 503 automatically; never log tokens or passwords.
 
 

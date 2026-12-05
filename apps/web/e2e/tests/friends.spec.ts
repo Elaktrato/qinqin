@@ -4,6 +4,7 @@
 
 import { randomBytes } from 'node:crypto';
 import { expect, test } from '../support/fixtures';
+import { sessionState } from '../support/api';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
 
@@ -44,7 +45,7 @@ test('ask, accept, share, nudge and a shared goal', async ({ page, browser, base
 	await expect(page.getByText(msg('friends.goal.proposed', { minutes: 20, name: friend }))).toBeVisible();
 
 	// The friend sees the nudge once and accepts the goal.
-	const ctx = await browser.newContext({ viewport: PHONE, storageState: { cookies: [], origins: [{ origin: baseURL!, localStorage: [{ name: 'qinqin.token', value: token }] }] } });
+	const ctx = await browser.newContext({ viewport: PHONE, storageState: await sessionState(baseURL!, friend, password) });
 	const other = await ctx.newPage();
 	await other.goto('/');
 	const banner = other.locator('.friend-nudges section');

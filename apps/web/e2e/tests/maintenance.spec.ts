@@ -6,6 +6,8 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
 import type { Api } from '../support/api';
+import { signInPage } from '../support/api';
+import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
 import { addCards } from '../support/study';
@@ -24,7 +26,7 @@ function banner(page: Page) {
 
 test('the administrator starts and ends maintenance in Settings; the banner shows the message', async ({ page, admin }) => {
 	try {
-		await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
+		await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 		await page.goto('/settings?tab=admin&section=maintenance');
 		await expect(page.getByTestId('maintenance-status')).toHaveText(msg('admin.maintenance.statusOff'));
 		await page.getByLabel(msg('admin.maintenance.message')).fill(MESSAGE);

@@ -2,6 +2,8 @@
 // worker may do with it. Everything not named here is `bypass` (the worker
 // does not touch it), so a new route is never cached by accident.
 
+import { requestCredential } from './partition';
+
 export type Kind = 'shell' | 'navigate' | 'hanzi' | 'font' | 'api' | 'bypass';
 
 export interface ReqLike {
@@ -149,7 +151,7 @@ export function classify(req: ReqLike, ctx: ClassifyCtx): Kind {
 
 	if (pathname.startsWith('/api/') || pathname === '/api') {
 		// An API response is stored only for the credential that asked for it.
-		if (req.mode === 'navigate' || !req.headers.get('authorization')) return 'bypass';
+		if (req.mode === 'navigate' || requestCredential(req.headers) === null) return 'bypass';
 		return apiAllowed(url) ? 'api' : 'bypass';
 	}
 	if (req.mode === 'navigate') return 'navigate';

@@ -351,7 +351,7 @@ func (s *server) handler() http.Handler {
 		mux.HandleFunc(rt.pattern, s.tokenGate(rt))
 		rules[rt.pattern] = rt.token
 	}
-	return recoverPanics(s.cors(mux, rules, codedUnmatched(mux)))
+	return recoverPanics(s.cookieGate(s.cors(mux, rules, codedUnmatched(mux))))
 }
 
 // withRevokeHook lets every credential revocation a request causes also drop
@@ -523,6 +523,9 @@ func (s *server) routes() []route {
 		{"POST /api/auth/email-login/start", s.handleEmailLoginStart, accPublic, nil, noTok, ownServer},
 		{"POST /api/auth/email-login/verify", s.handleEmailLoginVerify, accPublic, nil, noTok, ownServer},
 		{"POST /api/auth/logout", s.handleLogout, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment}, noTok, ownSelf},
+		// #377: a bearer session of the web app moves to the HttpOnly cookie
+		// (docs/contracts/auth/session-cookie.json).
+		{"POST /api/auth/session/cookie", s.handleSessionCookie, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment}, noTok, ownSelf},
 		{"POST /api/account/password", s.handleChangePassword, accSession, []string{restrictionPasswordChange}, noTok, ownSelf},
 		{"GET /api/account/sessions", s.handleListSessions, accUser, nil, noTok, ownSelf},
 		{"DELETE /api/account/sessions/{id}", s.handleRevokeSession, accUser, nil, noTok, ownObject},

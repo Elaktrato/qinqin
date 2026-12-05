@@ -4,6 +4,7 @@
 
 import { randomBytes } from 'node:crypto';
 import { expect, test } from '../support/fixtures';
+import { sessionState } from '../support/api';
 import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
@@ -58,7 +59,7 @@ test('banners, dismissal, the list, and a group admin writing to the group', asy
 		await admin.post('/api/auth/register', { username, password });
 		const res = await fetch(`${baseURL}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username, password }) });
 		const { token } = (await res.json()) as { token: string };
-		const ctx = await browser.newContext({ viewport: PHONE, storageState: { cookies: [], origins: [{ origin: baseURL!, localStorage: [{ name: 'qinqin.token', value: token }] }] } });
+		const ctx = await browser.newContext({ viewport: PHONE, storageState: await sessionState(baseURL!, username, password) });
 		const other = await ctx.newPage();
 		await other.goto('/announcements');
 		const theirs = other.getByRole('list', { name: msg('announcements.title') });

@@ -5,6 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #377 — auth: the web app's session moves to an HttpOnly cookie (contract 136)
+
+- **Session cookie** (new `auth/session-cookie.json`, README "Session cookie"): a sign-in that sends `X-Qinqin-Csrf`
+  (or that a browser marks `Sec-Fetch-Site: same-origin`) splits the token: its first half is the cookie
+  `qinqin_session` (`__Host-qinqin_session` with `Secure` when the request came over https), `HttpOnly`,
+  `SameSite=Strict`; the answer carries the second half as `session` (the session key) instead of `token`. Cookie +
+  key in `X-Qinqin-Csrf` is the session, never from another site; otherwise the request is anonymous. Requests that
+  end their own session clear the cookie; cookie answers are `Cache-Control: private`.
+- **New route** `POST /api/auth/session/cookie` (maintenance: write): a bearer session moves to the cookie (its token
+  replaced in place).
+- **Unchanged:** a sign-in without the header still answers the bearer token (`login-responses.json`); access tokens
+  and the add-on (which never sends the header).
+- **Service worker:** a cookie session's partition is the digest of `Session <key>`.
+
 ## #357 — themes: the water parts and the water switches (contract 135)
 
 - **The `appearance` row** (`themes/README.md`, `themes/appearance.json`): two new members, `koi` (the koi pond behind

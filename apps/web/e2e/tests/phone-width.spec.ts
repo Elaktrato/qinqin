@@ -15,7 +15,7 @@ import type { Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
 import { PHONE, expectNoSidewaysScroll, sidewaysOverflow } from '../support/layout';
 import { addBook, addBookChapters, addCards, putRow } from '../support/study';
-import { ulid } from '../support/api';
+import { ulid, signInPage } from '../support/api';
 import { interfaceLang, msg, msgPattern } from '../support/messages';
 import { fakeVoice } from '../support/voice';
 import { ADMIN } from '../support/build';
@@ -524,7 +524,7 @@ test.describe('signed out', () => {
 
 test('Settings → Data with a long pack, and every Admin section, fit a 360 px phone', async ({ page, admin }) => {
 	// The administrator's session instead of the learner's, before the first page loads.
-	await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
+	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	// One more pack in the server's real answers, 120 characters without a space in its id,
 	// attribution and package line: installing it would change the worker's shared server.
 	const packId = `e2e-${LONG}`;
@@ -587,7 +587,7 @@ test('the group pages fit a 360 px phone: a long name and description (#313)', a
 
 test('the Sign-ups section and its approve dialog fit a 360 px phone: a long name, address and group (#321)', async ({ page, admin }) => {
 	// The administrator's session instead of the learner's, before the first page loads.
-	await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
+	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	const groupName = `${'g'.repeat(70)}${Date.now().toString(36)}`.slice(0, 80);
 	const { group } = await admin.post<{ group: { id: number } }>('/api/admin/groups', { name: groupName, description: '' });
 	const username = 'u'.repeat(32);

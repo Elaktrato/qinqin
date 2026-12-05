@@ -4,7 +4,7 @@
 
 import { randomBytes } from 'node:crypto';
 import { expect, test } from '../support/fixtures';
-import { Api } from '../support/api';
+import { Api, sessionState } from '../support/api';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
 
@@ -50,7 +50,7 @@ test('share a text with the group; a member reads their own copy', async ({ page
 		viewport: PHONE,
 		hasTouch: true,
 		isMobile: true,
-		storageState: { cookies: [], origins: [{ origin: baseURL!, localStorage: [{ name: 'qinqin.token', value: mei.token }] }] }
+		storageState: await sessionState(baseURL!, username, password)
 	});
 	const meiPage = await ctx.newPage();
 	await meiPage.goto('/reader');

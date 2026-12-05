@@ -2233,6 +2233,16 @@
 			"owner": "ticket"
 		},
 		{
+			"pattern": "POST /api/auth/session/cookie",
+			"access": "session",
+			"allow": [
+				"mfa_enrollment",
+				"password_change"
+			],
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/challenges/{id}/seen",
 			"access": "user",
 			"token": null,

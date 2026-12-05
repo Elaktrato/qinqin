@@ -6,6 +6,7 @@
 
 import type { Page } from '@playwright/test';
 import { test as base, expect } from '../support/fixtures';
+import { sessionState } from '../support/api';
 import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { startFakeProvider, type FakeProvider } from '../support/oidcProvider';
@@ -43,7 +44,7 @@ test('the administrator adds a provider; a learner links it and signs in with it
 	// The administrator, in their own browser context.
 	const adminContext = await browser.newContext({
 		baseURL: server.url,
-		storageState: { cookies: [], origins: [{ origin: server.url, localStorage: [{ name: 'qinqin.token', value: adminApi.token }] }] }
+		storageState: await sessionState(server.url, ADMIN.username, ADMIN.password)
 	});
 	const admin = await adminContext.newPage();
 	await admin.goto('/settings?tab=admin&section=signin');

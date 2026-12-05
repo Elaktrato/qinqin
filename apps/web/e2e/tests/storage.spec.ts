@@ -3,6 +3,8 @@
 // name in the full list (never the book's title) and the packs, measures again on request and removes older safety copies.
 
 import { expect, test } from '../support/fixtures';
+import { signInPage } from '../support/api';
+import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { addBook } from '../support/study';
 import { msg, msgPattern } from '../support/messages';
@@ -14,7 +16,7 @@ test('an administrator sees where the disk space goes', async ({ page, admin, le
 	// Another spec on this worker's server may have scanned already (the dashboard starts one); a report up to 10
 	// minutes old is reused, so ask for a fresh one that sees this book.
 	await admin.post('/api/admin/storage/refresh', {});
-	await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
+	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	await page.goto('/settings?tab=admin&section=storage');
 	await expect(page.getByRole('heading', { name: msg('admin.storage.title'), exact: true }).first()).toBeVisible();
 

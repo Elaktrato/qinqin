@@ -3,6 +3,7 @@
 // switches it on with their password. It is switched off again at the end (the server is shared).
 
 import { expect, test } from '../support/fixtures';
+import { signInPage } from '../support/api';
 import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
@@ -13,7 +14,7 @@ const OFF = { enabled: false, warnMonths: 11, disableMonths: 0, deleteMonths: 12
 
 test('preview first, exempt a learner, switch on with the password', async ({ page, admin, learner }) => {
 	const me = await learner.api.get<{ id: number }>('/api/auth/me');
-	await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
+	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	try {
 		await page.goto('/settings?tab=admin&section=inactivity');
 		await expect(page.getByRole('heading', { name: msg('admin.inactivity.title'), exact: true }).first()).toBeVisible();

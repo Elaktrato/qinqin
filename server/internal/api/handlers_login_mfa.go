@@ -244,7 +244,8 @@ func (s *server) respondSignIn(w http.ResponseWriter, r *http.Request, u model.U
 		status = "mfa_enrollment_required"
 	}
 	s.hideEmailWhenOff(r, &u)
-	body := map[string]any{"status": status, "token": token, "user": u}
+	body := map[string]any{"status": status, "user": u}
+	s.sessionAnswer(w, r, body, token)
 	if plan.kind == "enroll" {
 		body["methods"] = plan.methods
 	}

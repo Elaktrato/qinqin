@@ -4,7 +4,7 @@
 
 import { randomBytes } from 'node:crypto';
 import { expect, test } from '../support/fixtures';
-import { Api } from '../support/api';
+import { Api, signInPage } from '../support/api';
 import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
@@ -53,7 +53,7 @@ test('the administrator sees numbers only; a group admin sees the group activity
 		.toBe(1);
 
 	// The administrator's overview, on a phone.
-	await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
+	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	await page.goto('/settings?tab=admin&section=overview');
 	await expect(page.getByRole('heading', { name: msg('admin.overview.title'), exact: true })).toBeVisible();
 	await page.getByRole('searchbox', { name: msg('admin.overview.search') }).fill(learner.username);
@@ -78,7 +78,7 @@ test('the administrator sees numbers only; a group admin sees the group activity
 		viewport: PHONE,
 		hasTouch: true,
 		isMobile: true,
-		storageState: { cookies: [], origins: [{ origin: baseURL!, localStorage: [{ name: 'qinqin.token', value: learner.api.token }] }] }
+		storageState: learner.browserState
 	});
 	const gpage = await ctx.newPage();
 	await gpage.goto(`/groups/${group.id}`);
