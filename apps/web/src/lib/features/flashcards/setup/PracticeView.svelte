@@ -46,6 +46,7 @@
 	let real = $state(false);
 
 	const usesDays = $derived(type === 'ahead' || source === 'failed');
+	const daysLabel = $derived(type === 'ahead' ? t('study.practice.daysAhead') : t('study.practice.daysBack'));
 	const days = $derived(dayChoice === 'other' ? (/^\d+$/.test(otherDays.trim()) ? Number(otherDays.trim()) : null) : dayChoice);
 	const daysValid = $derived(validPracticeDays(days));
 	const realAllowed = $derived(!ctx.vacationToday);
@@ -105,7 +106,7 @@
 
 	{#if usesDays}
 		<InlineChoice
-			label={type === 'ahead' ? t('study.practice.daysAhead') : t('study.practice.daysBack')}
+			label={daysLabel}
 			value={String(dayChoice)}
 			options={[
 				...PRACTICE_DAY_CHOICES.map((n) => ({ value: String(n), label: t('study.practice.days', { count: n }) })),
