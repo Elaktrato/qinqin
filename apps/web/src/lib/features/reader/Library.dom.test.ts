@@ -1,5 +1,5 @@
 import { testContext, type TestContext } from '$lib/testing/context';
-import { cleanup, render, screen } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // #322: the Shared with you section (its own tests: LibrarySharing.dom.test.ts).
@@ -15,7 +15,7 @@ vi.mock('$lib/api/library', () => ({
 	deleteBook: vi.fn()
 }));
 
-import { listAllBooks, listBooks } from '$lib/api/library';
+import { deleteBook, listAllBooks, listBooks } from '$lib/api/library';
 import { installCatalogue, resetCatalogue } from '$lib/i18n';
 import ja from '$lib/i18n/messages/ja.json';
 import type { Book } from '$lib/api/types';
@@ -56,17 +56,53 @@ afterEach(() => {
 	vi.clearAllMocks();
 });
 
-describe('Library in the lighter look (#106)', () => {
-	it('has one primary action (the import); books are hairline rows with secondary actions', async () => {
+describe('the Read place (#362)', () => {
+	const journal = (enabled: boolean) =>
+		ctx.session.features.set({ list: [{ id: 'journal', enabled, updatedAt: null }], status: 'ready' } as never);
+
+	it('opens with the place tiles: Library, Graded, Journal and Add text', async () => {
+		journal(true);
 		render(Library, { context: ctx.context });
-		await screen.findByRole('link', { name: 'Book 1' });
-		expect(screen.getByRole('heading', { name: 'Add your own text' })).toBeTruthy();
-		expect(primaryActions(document.body)).toHaveLength(1);
-		expect(screen.getByRole('button', { name: 'Next' }).className).toContain('primary');
-		const row = screen.getByRole('link', { name: 'Book 1' }).closest('li') as HTMLElement;
-		expect(row.querySelector('.button.secondary')).toBeTruthy();
-		// The source reads as words: an epub upload is "Epub".
-		expect(row.textContent).toContain('Epub');
+		const places = await screen.findByRole('navigation', { name: 'Places to read' });
+		const href = (name: string) => within(places).getByRole('link', { name }).getAttribute('href');
+		expect(href('Library')).toBe('/reader/sources');
+		expect(href('Graded')).toBe('/reader/sources?source=graded');
+		expect(href('Journal')).toBe('/journal');
+		expect(href('Add text')).toBe('/reader/import');
+	});
+
+	it('leaves the Journal tile out while the journal is switched off', async () => {
+		journal(false);
+		render(Library, { context: ctx.context });
+		const places = await screen.findByRole('navigation', { name: 'Places to read' });
+		expect(within(places).queryByRole('link', { name: 'Journal' })).toBeNull();
+		expect(within(places).getAllByRole('link')).toHaveLength(3);
+	});
+
+	it('lists the books under Continue as rows with the chapter reached; no primary on the place', async () => {
+		vi.mocked(listBooks).mockResolvedValue([{ ...book(1), position: '1:0' }, book(2)]);
+		render(Library, { context: ctx.context });
+		const row = await screen.findByRole('link', { name: /^Book 1/ });
+		expect(screen.getByRole('heading', { name: 'Continue' })).toBeTruthy();
+		expect(row.textContent).toContain('Chapter 2 of 3 · Author');
+		expect(row.getAttribute('href')).toBe('/reader/book/1/1');
+		expect(screen.getByRole('link', { name: /^Book 2/ }).textContent).toContain('Chapter 1 of 3');
+		expect(primaryActions(document.body)).toHaveLength(0);
+		// The import moved to its own page (/reader/import).
+		expect(screen.queryByRole('button', { name: 'Next' })).toBeNull();
+	});
+
+	it("a book's menu deletes it after the confirm sheet", async () => {
+		vi.mocked(deleteBook).mockResolvedValue(undefined as never);
+		render(Library, { context: ctx.context });
+		await fireEvent.click(await screen.findByRole('button', { name: 'More for Book 1' }));
+		await fireEvent.click(await screen.findByRole('menuitem', { name: 'Delete' }));
+		const sheet = await screen.findByRole('dialog', { name: 'Delete this book?' });
+		expect(deleteBook).not.toHaveBeenCalled();
+		await fireEvent.click(within(sheet).getByRole('button', { name: 'Yes, delete' }));
+		await waitFor(() => expect(deleteBook).toHaveBeenCalledWith(1));
+		expect(await screen.findByText('Deleted "Book 1".')).toBeTruthy();
+		expect(screen.queryByRole('link', { name: /^Book 1/ })).toBeNull();
 	});
 });
 
@@ -113,7 +149,7 @@ describe('the empty library (#69 follow-up)', () => {
 		vi.mocked(listBooks).mockResolvedValue([]);
 		render(Library, { context: ctx.context });
 		const p = await screen.findByText(/library is empty/);
-		expect(p.textContent?.trim()).toBe("This workspace's library is empty. Add your own text above, or import a text from a source.");
+		expect(p.textContent?.trim()).toBe("This workspace's library is empty. Add your own text, or take one from the free libraries.");
 	});
 
 	it('joins them without a space after 。 in Japanese', async () => {
@@ -121,6 +157,6 @@ describe('the empty library (#69 follow-up)', () => {
 		vi.mocked(listBooks).mockResolvedValue([]);
 		render(Library, { context: ctx.context });
 		const p = await screen.findByText(new RegExp(ja['reader.library.empty']));
-		expect(p.textContent?.trim()).toBe(ja['reader.library.empty'] + ja['reader.library.emptyHintImport']);
+		expect(p.textContent?.trim()).toBe(ja['reader.library.empty'] + ja['reader.library.emptyHintAdd']);
 	});
 });

@@ -83,9 +83,8 @@
 
 	/* The colour a new highlight gets (and the `h` key uses): a ring in its colour around a gap. */
 	.swatch.last::before {
-		box-shadow:
-			0 0 0 2px var(--panel),
-			0 0 0 4px var(--swatch);
+		outline: 2px solid var(--swatch);
+		outline-offset: 2px;
 	}
 
 	.swatch.yellow {
@@ -131,7 +130,7 @@
 			border-color: CanvasText;
 		}
 		.swatch.last::before {
-			box-shadow: 0 0 0 3px Highlight;
+			outline-color: Highlight;
 		}
 	}
 </style>

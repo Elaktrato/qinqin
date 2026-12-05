@@ -1,5 +1,5 @@
 // Importing your own text into the library (#69, docs/contracts/library/import.json): the limits the page checks
-// before sending, and the labels of sources and formats.
+// before sending, and the labels of formats.
 
 import { t } from '$lib/i18n';
 import { languageLabel } from '$lib/languages';
@@ -13,25 +13,6 @@ export const PREVIEW_CHAPTERS = 50;
 
 /** IMPORT_ACCEPT is the file picker's accept list: the extensions the server reads (import.json `extensions`). */
 export const IMPORT_ACCEPT = '.txt,.text,.md,.epub,.srt,.vtt,.ass,.ssa';
-
-/** sourceLabel is a book's source as the library list shows it; a public-domain library keeps its own name. */
-export function sourceLabel(source: string): string {
-	switch (source) {
-		case 'paste':
-			return t('reader.source.paste');
-		case 'file':
-			return t('reader.source.file');
-		case 'subtitles':
-			return t('reader.source.subtitles');
-		case 'web':
-			return t('reader.source.web');
-		case 'upload':
-			return t('reader.source.upload');
-		case 'shared':
-			return t('reader.source.shared');
-	}
-	return source;
-}
 
 /** formatLabel names what the text was read as. */
 export function formatLabel(format: string): string {

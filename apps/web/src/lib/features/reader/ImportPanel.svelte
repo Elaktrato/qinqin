@@ -4,7 +4,7 @@
 	// title be changed and imports. The input is sent again for the import: the server keeps nothing in between.
 	import { tick } from 'svelte';
 	import { t } from '$lib/i18n';
-	import { Button, Field, Tabs } from '$lib/ui';
+	import { Button, Field, Row, SectionHeading, Tabs } from '$lib/ui';
 	import { importText, previewImport, type ImportKind, type ImportPreview } from '$lib/api/library';
 	import type { Book } from '$lib/api/types';
 	import { languageLabel } from '$lib/languages';
@@ -111,27 +111,21 @@
 
 <div class="import">
 	{#if preview}
+		<!-- The check step (ImportConfirm board): the title to keep, what was read as info rows, the chapters under
+		     their count, one primary that adds the text. -->
 		<section class="confirm" aria-labelledby="import-confirm-heading">
-			<h3 id="import-confirm-heading" tabindex="-1" bind:this={confirmHeading}>{t('reader.import.confirmHeading')}</h3>
+			<h3 id="import-confirm-heading" class="visually-hidden" tabindex="-1" bind:this={confirmHeading}
+				>{t('reader.import.confirmHeading')}</h3
+			>
 			<Field label={t('reader.import.titleLabel')} bind:value={title} lang={preview.language} maxlength={200} />
-			<dl aria-label={t('reader.import.facts')}>
-				<div>
-					<dt>{t('reader.import.languageTerm')}</dt>
-					<dd>{languageLabel(preview.language)}</dd>
+			<div role="list" aria-label={t('reader.import.facts')}>
+				<div role="listitem"><Row label={t('reader.import.languageTerm')} value={languageLabel(preview.language)} /></div>
+				<div role="listitem"><Row label={t('reader.import.formatTerm')} value={format} /></div>
+				<div role="listitem">
+					<Row label={t('reader.import.sizeTerm')} value={t('reader.import.characters', { count: preview.characters })} />
 				</div>
-				<div>
-					<dt>{t('reader.import.formatTerm')}</dt>
-					<dd>{format}</dd>
-				</div>
-				<div>
-					<dt>{t('reader.import.sizeTerm')}</dt>
-					<dd>{t('reader.import.characters', { count: preview.characters })}</dd>
-				</div>
-				<div>
-					<dt>{t('reader.import.chaptersTerm')}</dt>
-					<dd>{t('reader.library.chapters', { count: preview.chapterCount })}</dd>
-				</div>
-			</dl>
+			</div>
+			<SectionHeading text={t('reader.library.chapters', { count: preview.chapterCount })} level={4} />
 			<ol class="chapters" lang={preview.language}>
 				{#each preview.chapters.slice(0, SHOWN) as chapter, i (i)}
 					<li>{chapter.title || t('reader.chapter', { n: i + 1 })}</li>
@@ -143,12 +137,10 @@
 			{#if conflict}
 				<p class="error" role="alert">{conflict}</p>
 			{/if}
-			<div class="row">
-				<Button variant="primary" busy={busy} disabled={busy || !!conflict} onclick={commit}
-					>{t('reader.import.import')}</Button
-				>
-				<Button disabled={busy} onclick={back}>{t('common.action.back')}</Button>
-			</div>
+			<Button variant="primary" wide busy={busy} disabled={busy || !!conflict} onclick={commit}
+				>{t('reader.import.import')}</Button
+			>
+			<Button variant="plain" disabled={busy} onclick={back}>{t('common.action.back')}</Button>
 		</section>
 	{:else}
 		<Tabs label={t('reader.import.tabs')} {tabs} bind:selected={tab} onselect={() => (error = '')}>
@@ -190,9 +182,7 @@
 				</div>
 			{/snippet}
 		</Tabs>
-		<div class="row">
-			<Button variant="primary" busy={busy} disabled={busy} onclick={next}>{t('reader.import.next')}</Button>
-		</div>
+		<Button variant="primary" wide busy={busy} disabled={busy} onclick={next}>{t('reader.import.next')}</Button>
 	{/if}
 
 	<p class="status" role="status" aria-live="polite">
@@ -246,31 +236,17 @@
 		min-width: 0;
 	}
 
-	.confirm h3 {
-		margin: 0;
-	}
-
-	dl {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-		gap: var(--space-2) var(--space-4);
-		margin: 0;
-	}
-
-	dt {
-		font-size: var(--font-size-label);
-		color: var(--readable-muted);
-	}
-
-	dd {
-		margin: 0;
-		overflow-wrap: anywhere;
-	}
-
+	/* The chapters as hairline rows (no numbers: their titles are the book's). */
 	.chapters {
 		margin: 0;
-		padding-inline-start: var(--space-5);
+		padding: 0;
+		list-style: none;
 		overflow-wrap: anywhere;
+	}
+	.chapters li {
+		padding-block: var(--space-2);
+		border-bottom: 1px solid var(--hair);
+		font-weight: var(--weight-strong);
 	}
 
 	.error {

@@ -124,6 +124,25 @@
     "reader.entry.inflection",
     "reader.rail.open",
     "reader.book.bookmarkedHere",
-    "reader.highlights.note"
+    "reader.highlights.note",
+    "reader.import.chaptersTerm",
+    "reader.library.browse",
+    "reader.library.confirmDelete",
+    "reader.library.deleteNamed",
+    "reader.library.emptyHintImport",
+    "reader.library.title",
+    "reader.readNext.intro",
+    "reader.share.buttonNamed",
+    "reader.shared.intro",
+    "reader.source.file",
+    "reader.source.paste",
+    "reader.source.shared",
+    "reader.source.subtitles",
+    "reader.source.upload",
+    "reader.source.web",
+    "journal.list.new",
+    "journal.list.reviewed",
+    "journal.list.upload",
+    "journal.editor.deleteText"
   ]
 }

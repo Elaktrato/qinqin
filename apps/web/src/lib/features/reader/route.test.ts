@@ -26,6 +26,7 @@ describe('parseRoute', () => {
 		expect(parseRoute('/')).toEqual(library);
 		expect(parseRoute('sources')).toEqual({ view: 'sources' });
 		expect(parseRoute('/sources/')).toEqual({ view: 'sources' });
+		expect(parseRoute('import')).toEqual({ view: 'import' });
 	});
 
 	it('parses book routes with a default chapter of 0', () => {
@@ -48,7 +49,8 @@ describe('parseRoute', () => {
 			'book/12/-1',
 			'book/12/1.5',
 			'book/12/3/extra',
-			'sources/extra'
+			'sources/extra',
+			'import/x'
 		]) {
 			expect(parseRoute(rest), rest).toEqual(library);
 		}

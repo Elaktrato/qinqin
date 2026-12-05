@@ -16,8 +16,8 @@ async function useWorkspace(page: Page, learner: Learner, language: string): Pro
 test('a Chinese learner picks an HSK 2 text and reads it', async ({ page, learner }) => {
 	await useWorkspace(page, learner, 'zh');
 	await page.goto('/reader');
-	await page.getByRole('link', { name: 'browse graded readers and public-domain texts' }).click();
-	await expect(page).toHaveURL(/\/reader\/sources$/);
+	await page.getByRole('link', { name: 'Graded', exact: true }).click();
+	await expect(page).toHaveURL(/\/reader\/sources\?source=graded$/);
 	await expect(page.getByRole('tab', { name: 'Graded readers' })).toHaveAttribute('aria-selected', 'true');
 	const list = page.getByTestId('graded-texts');
 	await expect(list.getByText('新朋友')).toBeVisible();

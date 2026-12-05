@@ -5,7 +5,7 @@
 	import { goto } from '$app/navigation';
 	import { t } from '$lib/i18n';
 	import Msg from '$lib/ui/Msg.svelte';
-	import { Button, Select } from '$lib/ui';
+	import { Button, SectionHeading, Select } from '$lib/ui';
 	import { useSession } from '$lib/context/context';
 	import { onStudyChange } from '$lib/studycore/data';
 	import { heldValue, holdValue } from '$lib/widgets/widgetLoad.svelte';
@@ -100,8 +100,7 @@
 
 {#if supported}
 	<section class="read-next" id="read-next" aria-labelledby="read-next-heading" data-testid="read-next">
-		<h2 id="read-next-heading">{t('reader.readNext.title')}</h2>
-		<p class="hint">{t('reader.readNext.intro')}</p>
+		<SectionHeading id="read-next-heading" text={t('reader.readNext.title')} />
 		<div class="target">
 			<Select
 				label={t('reader.readNext.target')}
@@ -143,13 +142,8 @@
 {/if}
 
 <style>
-	.read-next {
-		margin-top: var(--space-6);
-	}
-
-	h2 {
-		font-size: var(--font-size-l);
-		margin-block: var(--space-2);
+	.target {
+		margin-top: var(--space-3);
 	}
 
 	.hint {

@@ -9,8 +9,11 @@ const PASTE = '前書き\n第一章 学校\n私は学校に行きます。\n第�
 
 test('a pasted text with chapters is previewed, imported under a new title and read; the same text again is refused', async ({ page, learner }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
+	// The Read place's Add text tile opens the Import page (#362).
 	await page.goto('/reader');
-	await expect(page.getByRole('heading', { name: msg('reader.import.heading') })).toBeVisible();
+	await page.getByRole('link', { name: msg('reader.places.addText') }).click();
+	await expect(page).toHaveURL(/\/reader\/import$/);
+	await expect(page.getByRole('heading', { level: 1, name: msg('reader.import.heading') })).toBeVisible();
 
 	await page.getByLabel(msg('reader.import.textLabel'), { exact: true }).fill(PASTE);
 	await page.getByRole('button', { name: msg('reader.import.next') }).click();
@@ -26,9 +29,6 @@ test('a pasted text with chapters is previewed, imported under a new title and r
 
 	const read = page.getByRole('link', { name: msg('reader.import.read') });
 	await expect(read).toBeVisible();
-	const book = page.getByRole('link', { name: '学校と水' });
-	await expect(book).toBeVisible();
-	await expect(page.getByRole('listitem').filter({ has: book })).toContainText(msg('reader.source.paste'));
 
 	// The same text again: the server refuses it as a book the library already has.
 	await page.getByLabel(msg('reader.import.textLabel'), { exact: true }).fill(PASTE);
@@ -36,14 +36,15 @@ test('a pasted text with chapters is previewed, imported under a new title and r
 	await page.getByRole('button', { name: msg('reader.import.import') }).click();
 	await expect(page.getByRole('alert')).toHaveText(msg('apiError.bookExists'));
 
-	await book.click();
+	await page.goto('/reader');
+	await page.getByRole('link', { name: /^学校と水/ }).click();
 	await expect(page).toHaveURL(/\/reader\/book\/\d+\/0$/);
 	await expect(page.getByText('前書き')).toBeVisible();
 });
 
 test('a subtitle file becomes a book of its cues in ten-minute chapters', async ({ page, learner }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
-	await page.goto('/reader');
+	await page.goto('/reader/import');
 	await page.getByRole('tab', { name: msg('reader.import.tab.file') }).click();
 	const srt = '1\n00:00:01,000 --> 00:00:03,000\n<i>你好</i>\n\n2\n00:11:00,000 --> 00:11:02,000\n我们走吧\n';
 	await page.getByLabel(msg('reader.import.fileLabel')).setInputFiles({ name: '第一集.srt', mimeType: 'application/x-subrip', buffer: Buffer.from(srt) });
