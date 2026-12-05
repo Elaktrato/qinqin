@@ -135,6 +135,15 @@ export async function setCardTypes(user, language, cardTypes) {
 	await user.api('/api/sync/push', { cards: [], deckSettings: [{ workspaceId: user.ws[language], deckId: 'general', cardTypes, newOrder: null, extra: {}, updatedAt: stamp, deletedAt: null }], events: [] });
 }
 
+/**
+ * Writes the person's bottom bar (the user-global `nav-layout` row, docs/contracts/settings/nav-layout.json): `bar`
+ * is the pinned sections, shown first; [] is the default five places. A page load reads it.
+ */
+export async function setBar(ctx, user, bar) {
+	const res = await ctx.rawApi(user.token)('/api/rows/nav-layout', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ version: 1, phone: 'bar', bar }) });
+	if (!res.ok) throw new Error(`nav-layout: ${res.status} ${(await res.text()).slice(0, 200)}`);
+}
+
 /** Retries `fn` after relaunching the app when the page died (Google Play services may kill it on the emulator image). */
 export async function resilient(ctx, label, fn, { attempts = 2 } = {}) {
 	let last;
