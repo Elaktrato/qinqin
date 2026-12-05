@@ -210,7 +210,6 @@
 		"lib/workspace/WorkspaceLabel.svelte": 1,
 		"routes/+layout.svelte": 6,
 		"routes/search/parts/+page.svelte": 8,
-		"routes/settings/+page.svelte": 1,
 		"routes/sources/+page.svelte": 13,
 		"routes/stats/week/+page.svelte": 4
 	}

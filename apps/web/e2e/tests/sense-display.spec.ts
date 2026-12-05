@@ -75,7 +75,7 @@ test('the word page shows every meaning, the slang one last and marked', async (
 // shout" (hè); 三's surname line comes after "three" on its card.
 test('a Starter word shows only its pinned reading, surname lines last', async ({ page, learner }) => {
 	await useWorkspace(page, learner, 'zh');
-	await page.goto('/settings?tab=study');
+	await page.goto('/settings?tab=studymore');
 	const add = page.getByTestId('starter-add');
 	await add.getByRole('button', { name: 'Add the Starter words to my decks' }).click();
 	await expect(add.getByRole('status')).toContainText(/Added \d+ Starter words?\./);

@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #397 — settings: the person's names and order of their dictionaries (contract 145)
+
+- **New `settings/dictionary-prefs.json`**: the workspace-settings keys `dictionaryOrder` (ids: which dictionary
+  answers first; the entry and the popup follow it), `dictionaryNames` (`{"<id>": name}`: a name for oneself, shown
+  on the entry, the popup and in Settings) and `lookupHiddenDictionaries` (ids left out of the reader popup and hover
+  lookup; the full entry keeps them). Per workspace, by merge patch; nothing changes a dictionary for anyone else.
+- **`settings/workspace-settings.json`** lists the three keys. **`backup/remap.json`**: a restore remaps the
+  dictionary ids of all three (and of `hiddenDictionaries`, as before) by pack id, unknown ones dropped; the export's
+  `refs/dictionaries.json` names every dictionary they refer to. Members of another shape are kept as stored. No
+  route, no migration.
+
 ## #136 — study: speaking cards (contract 144)
 
 - **New card kind `speaking`** (#136, `cards/README.md` "Speaking"): last in kind order, opt-in per deck, ids

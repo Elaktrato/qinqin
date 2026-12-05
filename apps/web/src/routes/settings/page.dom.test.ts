@@ -39,88 +39,81 @@ afterEach(() => {
 	vi.clearAllMocks();
 });
 
-describe('the settings tab row in the lighter look (#106)', () => {
+describe('the Settings list (#366)', () => {
 	afterEach(() => ctx.app.auth.set({ token: null, user: null }));
 
-	it('is a tablist with eleven tabs for a member (Data since #318) and twelve for an admin', async () => {
+	it('is the account row, three sections of rows and Sign out; no tab row', () => {
+		ctx.app.auth.set({ token: 't', user: { id: 1, username: 'mei', admin: false } as never });
+		const ws = { id: 1, language: 'zh', name: '', settings: {}, updatedAt: '' } as never;
+		ctx.session.workspaces.set({ list: [ws], current: ws });
 		render(Page, { context: ctx.context });
-		const list = screen.getByRole('tablist', { name: 'Settings' });
-		expect([...list.querySelectorAll('[role="tab"]')].map((tab) => tab.textContent?.trim())).toEqual([
-			'Workspaces',
-			'Layout',
-			'Appearance',
-			'Study',
-			'Keyboard',
-			'Features',
-			'Notifications',
-			'AI',
-			'Account',
-			'Privacy',
-			'Data'
-		]);
-		cleanup();
-		ctx.app.auth.set({ token: 't', user: { id: 1, username: 'root', admin: true } as never });
-		render(Page, { context: ctx.context });
-		expect(screen.getAllByRole('tab')).toHaveLength(12);
+		expect(screen.queryByRole('tablist')).toBeNull();
+		expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeTruthy();
+		expect(screen.getByRole('link', { name: /mei/ }).getAttribute('href')).toBe('/settings?tab=account');
+		expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['This workspace', 'App', 'Data and server']);
+		expect(screen.getByRole('link', { name: /^Reading aids/ }).getAttribute('href')).toBe('/settings?tab=display');
+		expect(screen.getByRole('link', { name: /^Workspaces/ }).textContent).toContain('1');
+		expect(screen.queryByRole('link', { name: /Server admin/ })).toBeNull();
+		expect(screen.getByRole('button', { name: 'Sign out' })).toBeTruthy();
 	});
 
-	it('the ?tab=data deep link selects Data', async () => {
+	it('an admin also has Server admin', () => {
 		ctx.app.auth.set({ token: 't', user: { id: 1, username: 'root', admin: true } as never });
-		setUrl('/settings?tab=data');
 		render(Page, { context: ctx.context });
-		expect(screen.getByRole('tab', { name: 'Data' }).getAttribute('aria-selected')).toBe('true');
+		expect(screen.getByRole('link', { name: /Server admin/ }).getAttribute('href')).toBe('/settings?tab=admin');
 	});
 
-	it('the old Home tab link lands on Layout, and the URL follows (the fragment kept)', async () => {
+	it('a sub-screen has its head with a back link to its parent; the list stays beside it, marking it', () => {
+		setUrl('/settings?tab=privacy');
+		render(Page, { context: ctx.context });
+		expect(screen.getByRole('heading', { level: 1, name: 'Privacy and blocked people' })).toBeTruthy();
+		expect(screen.getByRole('link', { name: 'Back' }).getAttribute('href')).toBe('/settings?tab=account');
+		const list = screen.getByRole('navigation', { name: 'Settings' });
+		expect(within(list).getByRole('heading', { level: 2, name: 'Settings' })).toBeTruthy();
+	});
+
+	it('the old Home tab link lands on Home and navigation, and the URL follows (the fragment kept)', async () => {
 		setUrl('/settings?tab=home#bottom-bar');
 		render(Page, { context: ctx.context });
-		expect(screen.getByRole('tab', { name: 'Layout' }).getAttribute('aria-selected')).toBe('true');
-		await waitFor(() =>
-			expect(goto).toHaveBeenCalledWith('/settings?tab=layout#bottom-bar', { replace: true, reset: false })
-		);
+		expect(screen.getByRole('heading', { level: 1, name: 'Home and navigation' })).toBeTruthy();
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/settings?tab=layout#bottom-bar', { replace: true, reset: false }));
 	});
 
-	it('arrow keys move focus and selection (automatic activation, as today)', async () => {
+	it('Server admin is not opened for a member: the list', () => {
+		setUrl('/settings?tab=admin');
 		render(Page, { context: ctx.context });
-		const workspaces = screen.getByRole('tab', { name: 'Workspaces' });
-		workspaces.focus();
-		await fireEvent.keyDown(workspaces, { key: 'ArrowRight' });
-		const layout = screen.getByRole('tab', { name: 'Layout' });
-		expect(layout.getAttribute('aria-selected')).toBe('true');
-		expect(document.activeElement).toBe(layout);
-	});
-
-	it('the wrapped row shows a deep-linked far tab without a sideways scroll', async () => {
-		const scrollIntoView = vi.fn();
-		const original = Element.prototype.scrollIntoView;
-		Element.prototype.scrollIntoView = scrollIntoView;
-		try {
-			setUrl('/settings?tab=account');
-			render(Page, { context: ctx.context });
-			expect(screen.getByRole('tab', { name: 'Account' }).getAttribute('aria-selected')).toBe('true');
-			expect(scrollIntoView).not.toHaveBeenCalled();
-		} finally {
-			Element.prototype.scrollIntoView = original;
-		}
+		expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeTruthy();
 	});
 });
 
-describe('the workspaces view in the lighter look (#106)', () => {
-	it('has one primary action and hairline rows with secondary actions', async () => {
-		ctx.session.workspaces.set({
-			list: [{ id: 1, language: 'zh', name: 'Chinese', settings: {}, updatedAt: '' } as never],
-			current: null
-		});
+describe('Settings → Workspaces (#366 WorkspaceManage, #398)', () => {
+	beforeEach(() => setUrl('/settings?tab=workspaces'));
+
+	it('lists the workspaces in the person’s order with Move up / Move down; one primary (Create)', async () => {
+		const zh = { id: 1, language: 'zh', name: '', settings: {}, updatedAt: '' } as never;
+		const ja = { id: 2, language: 'ja', name: '', settings: {}, updatedAt: '' } as never;
+		ctx.session.workspaces.set({ list: [zh, ja], current: zh });
 		ctx.session.workspaces.set(workspacesState(ctx.session.workspaces), true);
 		render(Page, { context: ctx.context });
+		const list = screen.getByRole('list', { name: 'Workspaces' });
+		expect(within(list).getByRole('button', { name: 'Move Japanese up' })).toBeTruthy();
+		expect((within(list).getByRole('button', { name: 'Move Chinese up' }) as HTMLButtonElement).disabled).toBe(true);
 		expect(primaryActions(document.body)).toHaveLength(1);
 		expect(screen.getByRole('button', { name: 'Create workspace' }).className).toContain('primary');
-		expect(screen.getByRole('button', { name: /^Rename / }).className).toContain('secondary');
-		expect(screen.getByRole('button', { name: 'Create workspace' }).closest('form')?.querySelector('.field')).toBeTruthy();
+		expect(screen.getByRole('button', { name: 'Delete Chinese workspace' })).toBeTruthy();
 	});
-});
 
-describe('settings loading states', () => {
+	it('a move saves the order (the switcher follows it)', async () => {
+		const zh = { id: 1, language: 'zh', name: '', settings: {}, updatedAt: '' } as never;
+		const ja = { id: 2, language: 'ja', name: '', settings: {}, updatedAt: '' } as never;
+		ctx.session.workspaces.set({ list: [zh, ja], current: zh });
+		ctx.session.workspaces.set(workspacesState(ctx.session.workspaces), true);
+		const moveTo = vi.spyOn(ctx.session.workspaces, 'moveTo').mockResolvedValue();
+		render(Page, { context: ctx.context });
+		await fireEvent.click(screen.getByRole('button', { name: 'Move Japanese up' }));
+		expect(moveTo).toHaveBeenCalledWith(2, 0);
+	});
+
 	it('shows a loading note, not "No workspaces yet.", until the list has arrived', async () => {
 		render(Page, { context: ctx.context });
 		expect(screen.getByText('Loading workspaces…')).toBeTruthy();
@@ -129,23 +122,17 @@ describe('settings loading states', () => {
 		await waitFor(() => expect(screen.getByText('No workspaces yet.')).toBeTruthy());
 		expect(screen.queryByText('Loading workspaces…')).toBeNull();
 	});
-});
 
-describe('the new-workspace target (#99)', () => {
 	it('the drawer\'s + lands on the New workspace heading (#new-workspace, focusable by script)', async () => {
 		render(Page, { context: ctx.context });
 		const heading = document.getElementById('new-workspace');
-		expect(heading?.tagName).toBe('H3');
 		expect(heading?.textContent).toBe('New workspace');
 		expect(heading?.getAttribute('tabindex')).toBe('-1');
 	});
-});
 
-describe('settings after a failed shell load', () => {
-	it('shows the error with Try again instead of loading forever, and recovers', async () => {
+	it('after a failed shell load: the error with Try again, and it recovers', async () => {
 		ctx.session.workspaces.loadError = 'Could not load workspaces.';
 		render(Page, { context: ctx.context });
-		expect(screen.queryByText('Loading workspaces…')).toBeNull();
 		expect(screen.getByText('Could not load workspaces.')).toBeTruthy();
 		vi.mocked(api).mockImplementation((async (url: string) =>
 			url === '/api/workspaces' ? [{ id: 1, language: 'zh', name: '', settings: {}, updatedAt: '' }] : url === '/api/features' ? [] : []) as never);
@@ -164,6 +151,6 @@ describe('settings page titles', () => {
 		ctx.app.auth.set({ token: 't', user: { id: 1, username: 'root', admin: true } as never });
 		setUrl('/settings?tab=admin&section=email');
 		render(Page, { context: ctx.context });
-		await waitFor(() => expect(document.title).toBe('Email · Admin · Settings · qinqin'));
+		await waitFor(() => expect(document.title).toBe('Email · Server admin · Settings · qinqin'));
 	});
 });

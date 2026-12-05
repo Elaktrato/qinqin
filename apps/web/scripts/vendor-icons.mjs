@@ -74,6 +74,7 @@ export const WANTED = {
 	flag: 'flag',
 	forward: 'chevron-right',
 	graded: 'chart-no-axes-column-increasing',
+	grip: 'grip-vertical',
 	grammar: 'spell-check',
 	help: 'circle-question-mark',
 	highlight: 'highlighter',

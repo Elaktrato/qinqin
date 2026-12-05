@@ -33,7 +33,7 @@ describe('per-route document titles', () => {
 		['register', Register, 'Create account · qinqin'],
 		['search', Search, 'Search · qinqin'],
 		['sources', Sources, 'Sources · qinqin'],
-		['settings', Settings, 'Workspaces · Settings · qinqin'],
+		['settings', Settings, 'Settings · qinqin'],
 		['home', Home, 'qinqin']
 	] as const) {
 		it(`${name} sets "${title}"`, async () => {

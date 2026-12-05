@@ -58,6 +58,7 @@ export { default as StageMark } from './StageMark.svelte';
 export { default as StageTotals } from './StageTotals.svelte';
 export { default as Stat } from './Stat.svelte';
 export { default as StateNote } from './StateNote.svelte';
+export { default as SortList } from './SortList.svelte';
 export { default as Stepper } from './Stepper.svelte';
 export { default as StreamStep } from './StreamStep.svelte';
 export { default as StudyAllButton } from './StudyAllButton.svelte';

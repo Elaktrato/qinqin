@@ -1194,3 +1194,18 @@ these strings.** Applied:
   `advice.unsure` 「この録音では判断が難しいです。…」.
 - Not applied (outside this change, noted for #369): both flagged `study.types.intro` (並べ替え for sentence cards, 作られます
   vs 作成されます). Card type and task 発音 OK from both. The rest OK.
+## Settings, dictionary names and order, the workspace order (2026-12-05, #366, #397, #398)
+Seventy new or changed keys (the Settings list and screen names `settings.screens.*`, `settings.list.*`; the reorder
+buttons `common.sort.*`; the dictionary list, page and add screen `settings.dictionaryList.*`,
+`settings.dictionary.*`, `settings.dictionaryAdd.*`; About `settings.about.*`; `settings.workspaces.hint`,
+`settings.workspaces.delete`), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no
+tools) with the screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `common.sort.moved` 「{position}番目になりました（全{count}個）」; インストール対象 for "installed for";
+  `settings.dictionary.lookup` 「辞書引きのポップアップに表示」 and its sub line; `position` 「辞書引きでの表示順」;
+  `where` 「表示場所」; `dictionaryAdd.chooseSub`; screen names 「アプリ情報とライセンス」「キーボードと辞書引き」
+  「ホーム画面とナビゲーション」「プライバシーとブロック」「音声と読み上げ」.
+- R1 taken: `packName` (自分にだけ, not ご自身, like the other strings), `dictionaryAdd.note`, `dictionaryList.hint`,
+  `list.adminValue` 「管理者権限あり」.
+- R2 taken: `earlier`/`later` 「繰り上げ」「繰り下げ」 (a pair), `useSub` (the lookup sub line's shape),
+  `removeTitle` with 「」, `scopeServer` 「全ユーザー」, `list.accountSub` 「アカウント、パスワード、ログイン」 (shorter).
+- The rest OK from both.

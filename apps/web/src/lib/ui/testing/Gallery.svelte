@@ -31,6 +31,7 @@
 	import StageMark from '../StageMark.svelte';
 	import StateNote from '../StateNote.svelte';
 	import Stepper from '../Stepper.svelte';
+	import SortList from '../SortList.svelte';
 	import SwitchRow from '../SwitchRow.svelte';
 	import TabBar from '../TabBar.svelte';
 	import TagList from '../TagList.svelte';
@@ -137,6 +138,11 @@
 		{ value: 'grade', label: 'Grade' },
 		{ value: 'frequency', label: 'Frequency' }
 	];
+	let sortable = $state([
+		{ id: 1, name: 'Chinese', sub: 'App in English · 2,140 cards' },
+		{ id: 2, name: 'Japanese', sub: 'App in English · 1,310 cards' },
+		{ id: 3, name: 'Japanese: kana only', sub: 'App in 日本語 · 92 cards' }
+	]);
 	let newPerDay = $state(15);
 	let retention = $state(90);
 	let toneColours = $state(true);
@@ -286,6 +292,27 @@
 			</Row>
 			<Row label="Disabled link" href="#off" disabled />
 			<Row label="Grammar (the page you are on)" href="#grammar" current />
+		</div>
+	</section>
+
+	<section data-gallery="SortList">
+		<SectionHeading text="Your order (drag or move up and down)" />
+		<div class="phone">
+			<SortList
+				items={sortable}
+				key={(w) => w.id}
+				name={(w) => w.name}
+				label="Workspaces"
+				onmove={(id, index) => {
+					const from = sortable.findIndex((w) => w.id === id);
+					const next = [...sortable];
+					const [moved] = next.splice(from, 1);
+					next.splice(index, 0, moved);
+					sortable = next;
+				}}
+			>
+				{#snippet row(w)}<Row label={w.name} sub={w.sub} href={`#ws-${w.id}`} chevron={false} />{/snippet}
+			</SortList>
 		</div>
 	</section>
 

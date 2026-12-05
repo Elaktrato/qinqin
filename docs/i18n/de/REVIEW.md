@@ -1195,3 +1195,20 @@ screens described. **Agent reviews only; no person has reviewed these strings.**
 - R2 only, taken: `settings.speaking.keep` „Aufnahmen aufbewahren“ (no „Meine“ in the du-voice), `keepSub` „So hörst
   du später deine Fortschritte. Nur auf diesem Gerät.“.
 - The card type and task stay „Sprechen“ / „Sprechen-Karte“ (both). The rest OK from both.
+## Settings, dictionary names and order, the workspace order (2026-12-05, #366, #397, #398)
+Seventy new or changed keys (the Settings list and screen names `settings.screens.*`, `settings.list.*`; the reorder
+buttons `common.sort.*`; the dictionary list, page and add screen `settings.dictionaryList.*`,
+`settings.dictionary.*`, `settings.dictionaryAdd.*`; About `settings.about.*`; `settings.workspaces.hint`,
+`settings.workspaces.delete`), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools)
+with the screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `common.sort.moved` „auf Platz {position}“; `settings.about.data` „Herkunft der Wörterbuchdaten“;
+  `settings.dictionary.earlier`/`later` „Nach vorn“/„Nach hinten“; `settings.dictionary.lookup` „Im Reader und beim
+  Nachschlagen per Maus“; `settings.dictionary.packName` „Originalname: …“; `settings.dictionary.saveFailed` (names the
+  change); `settings.dictionaryAdd.chooseSub`, `formats` „Unterstützte Formate“, `note` („angerechnet“);
+  `settings.dictionaryList.label` „Reihenfolge deiner Wörterbücher“; `settings.screens.sound` „Audio und
+  Sprachausgabe“.
+- R1 taken: `settings.dictionary.who` „Wer es nutzen kann“ (and `dictionaryAdd.details` with it), `useSub`,
+  `dictionaryList.hint`, `dictionaryList.off` „Aus“, `settings.workspaces.hint` „im Arbeitsbereichsmenü“.
+- R2 taken: `settings.dictionary.positionSub` „Kleinere Zahlen kommen zuerst“ (shorter), `removeText` „… bleiben
+  erhalten“.
+- Not applied: R2's „Verfügbarkeit“ (R1's wording says it plainly). The rest OK from both.

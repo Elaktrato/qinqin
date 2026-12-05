@@ -330,7 +330,7 @@ func WriteUser(ctx context.Context, db *sql.DB, dataDir string, userID int64, w 
 			return man, fmt.Errorf("backup: workspace %d has unreadable settings", ws.ID)
 		}
 		ws.Settings = json.RawMessage(settings)
-		for _, id := range hiddenDictionaryIDs(ws.Settings) {
+		for _, id := range settingsDictionaryIDs(ws.Settings) {
 			refs.dicts[id] = struct{}{}
 		}
 		wsList = append(wsList, ws)
@@ -771,19 +771,30 @@ func sortedIDs(m map[int64]struct{}) []int64 {
 	return out
 }
 
-// hiddenDictionaryIDs reads workspace settings.hiddenDictionaries (positive
-// integers only; anything else is ignored).
-func hiddenDictionaryIDs(settings json.RawMessage) []int64 {
-	var s struct {
-		Hidden []json.Number `json:"hiddenDictionaries"`
-	}
+// settingsDictionaryIDs reads the dictionary ids a workspace's settings
+// name: hiddenDictionaries, dictionaryOrder, lookupHiddenDictionaries and the
+// keys of dictionaryNames (#397); positive integers only, anything else is
+// ignored.
+func settingsDictionaryIDs(settings json.RawMessage) []int64 {
+	var s map[string]json.RawMessage
 	if json.Unmarshal(settings, &s) != nil {
 		return nil
 	}
 	var out []int64
-	for _, n := range s.Hidden {
-		if id, err := n.Int64(); err == nil && id > 0 {
-			out = append(out, id)
+	for _, key := range dictionaryListKeys {
+		ids, _ := numericIDs(s[key])
+		for _, id := range ids {
+			if id > 0 {
+				out = append(out, id)
+			}
+		}
+	}
+	var names map[string]json.RawMessage
+	if json.Unmarshal(s[dictionaryNamesKey], &names) == nil {
+		for key := range names {
+			if id, err := strconv.ParseInt(key, 10, 64); err == nil && id > 0 {
+				out = append(out, id)
+			}
 		}
 	}
 	return out

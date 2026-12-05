@@ -46,7 +46,7 @@ test('Chinese with pinyin and bopomofo hidden: none on the word page, the card o
 	await expect(page.getByLabel('Readings')).toContainText('nǐ hǎo');
 
 	// Settings → Study → Romanisation: both Never, saved on the server.
-	await page.goto('/settings?tab=study');
+	await page.goto('/settings?tab=display');
 	for (const name of ['Show pinyin', 'Show bopomofo (zhuyin)']) {
 		const saved = page.waitForResponse((r) => r.request().method() === 'PUT' && /\/api\/workspaces\/\d+$/.test(r.url()));
 		await page.getByRole('group', { name }).getByRole('radio', { name: 'Never' }).check();

@@ -39,8 +39,8 @@ test('turning the reading hint off in Settings removes the Hint button', async (
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '私' }]);
 	await seedRandom(page, 215);
 
-	// Settings → Study → Hints: reading on Recognise cards, Never.
-	await page.goto('/settings?tab=study');
+	// Settings → More study options → Hints: reading on Recognise cards, Never.
+	await page.goto('/settings?tab=studymore');
 	const saved = page.waitForResponse((r) => r.request().method() === 'PUT' && /\/api\/workspaces\/\d+$/.test(r.url()));
 	await page.getByLabel('Reading on Recognise cards').selectOption('never');
 	await saved;

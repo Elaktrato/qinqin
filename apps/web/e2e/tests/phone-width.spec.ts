@@ -24,9 +24,9 @@ test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 // Many pages per test: a longer hang backstop than the suite's 60 s.
 test.describe.configure({ timeout: 120_000 });
 
-/** The learner's Settings tabs (lib/settings/tabs.ts; Admin is the administrator's; Data holds one's own dictionaries, #318). */
-const LEARNER_TABS = ['workspaces', 'layout', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account', 'privacy', 'data'];
-/** The Admin tab's sections (ADMIN_SECTIONS in lib/settings/tabs.ts). */
+/** The learner's Settings screens (lib/settings/tabs.ts SETTINGS_SCREENS; Admin is the administrator's; the dictionary page needs an id). */
+const LEARNER_TABS = ['account', 'privacy', 'study', 'studymore', 'display', 'aids', 'sound', 'features', 'ai', 'appearance', 'layout', 'notifications', 'keyboard', 'workspaces', 'data', 'dictionary-add', 'about'];
+/** The Server admin screen's sections (ADMIN_SECTIONS in lib/settings/tabs.ts). */
 const ADMIN_SECTIONS = ['dashboard', 'users', 'groups', 'announcements', 'reports', 'invites', 'signups', 'email', 'security', 'signin', 'backup', 'storage', 'health', 'updates', 'maintenance'];
 
 /** A run of 120 characters with no break opportunity. */
@@ -313,10 +313,10 @@ test('a dictation card, its marked answer and its settings fit a 360 px phone (#
 		await expect(page.getByTestId('dictation-marks')).toBeVisible();
 		await expectNoSidewaysScroll(page, '/study/session (dictation, marked answer)');
 	});
-	await test.step('Settings > Study > Dictation', async () => {
-		await open(page, '/settings?tab=study');
+	await test.step('Settings > More study options > Dictation', async () => {
+		await open(page, '/settings?tab=studymore');
 		await expect(page.getByRole('heading', { name: msg('settings.dictation.title') })).toBeVisible();
-		await expectNoSidewaysScroll(page, '/settings study (dictation)');
+		await expectNoSidewaysScroll(page, '/settings studymore (dictation)');
 	});
 });
 

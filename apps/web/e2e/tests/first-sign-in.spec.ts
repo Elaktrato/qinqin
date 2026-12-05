@@ -80,9 +80,9 @@ test('the first sign-in settles: no long task, no request storm, a route change 
 	await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 5000 });
 	const routeMs = Date.now() - routeAt;
 
-	// Offline preparation, as the driver checks it: the Account tab's receipt line.
+	// Offline preparation, as the driver checks it: Settings → About's receipt line.
 	const offlineAt = Date.now();
-	await page.goto('/settings?tab=account');
+	await page.goto('/settings?tab=about');
 	await expect(page.getByText(new RegExp(`Offline: ready - ${WORDS.length} cards saved`))).toBeVisible({ timeout: 30_000 });
 	test.info().annotations.push({
 		type: 'first sign-in (#352)',

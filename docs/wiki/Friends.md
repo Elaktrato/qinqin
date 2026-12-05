@@ -43,7 +43,7 @@ it; it ends with the week.
 
 - **Remove** ends a friendship at once for both of you, with its nudges and shared goal.
 - **Report** and **Block** sit next to every friend. A block hides you from each other completely and silently; see
-  [Settings tour](Settings-tour#privacy).
+  [Settings tour](Settings-tour#privacy-and-blocked-people).
 - An administrator can switch friends off for the whole server or for a group with the **Friends** permission, and
   can limit members to contacting only their group admins with **Contact other members**; see
   [Users, registration and invites](Admin-users-and-registration#permissions-per-group).

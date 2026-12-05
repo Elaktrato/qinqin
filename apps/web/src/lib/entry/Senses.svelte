@@ -7,7 +7,7 @@
 	import { licenseUrl } from '#lib/sources/licenses.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { Tag } from '#lib/ui/index.ts';
-	import { dictionaryOrder, orderByDictionary } from './dictionaryOrder';
+	import { dictionaryPrefs, entrySenses as ownView, orderByDictionary } from '#lib/workspace/dictionaryPrefs.ts';
 	import { entrySenses, markLabel, pageGroups, scopeLabelKey } from './entrySenses';
 	import { parseSenseRich, richGlossesFor } from './richGloss';
 	import { tagTitle } from './richView';
@@ -36,11 +36,17 @@
 	// Every sense of the full entry, in the order of the sense display rule (#345, docs/contracts/senses): the
 	// slang, vulgar and derogatory ones last in their dictionary and marked. Dictionaries the current workspace
 	// hides collapse behind a button.
+	// The person's names and order of the dictionaries (#397, per workspace): their names on the groups, their
+	// dictionaries first, the rest after.
+	const prefs = $derived(dictionaryPrefs(session.workspaces.current));
 	const page = $derived(
-		pageGroups(entrySenses({ senses, senseGroups }), hiddenDictionaries(session.workspaces.current), revealed)
+		pageGroups(
+			entrySenses({ senses: ownView(senses, prefs), senseGroups: ownView(senseGroups, prefs) }),
+			hiddenDictionaries(session.workspaces.current),
+			revealed
+		)
 	);
-	// The person's dictionary order (#397 sets it; #361 reads it): their dictionaries first, the rest after.
-	const groups = $derived(orderByDictionary(page.groups, dictionaryOrder(session.workspaces.current)));
+	const groups = $derived(orderByDictionary(page.groups, prefs.order));
 
 	interface AttributionPart {
 		text: string;

@@ -24,9 +24,9 @@ The top bar shows no page name: the page's own heading names the page.
 
 ## On a phone (under 720 px)
 
-A phone shows the places either in a **bottom bar** (the default) or in a **side menu**; you choose in Settings → Layout.
+A phone shows the places either in a **bottom bar** (the default) or in a **side menu**; you choose in Settings → Appearance and layout → Home and navigation.
 
-The **bottom bar** shows Study, Read, Dictionary, Progress and Community, each an icon with its name; the current one is in the accent colour on a soft pill. In Settings → Layout you can pin other items, such as Decks or Home, before them: when more than five items would show, the bar shows four and **More**, which lists the rest and **Edit the bar**. If you had kept the old default bar (Home, Decks, Reader, Search), you now get the five places; a bar you arranged yourself stays as it was.
+The **bottom bar** shows Study, Read, Dictionary, Progress and Community, each an icon with its name; the current one is in the accent colour on a soft pill. In Settings → Appearance and layout → Home and navigation you can pin other items, such as Decks or Home, before them: when more than five items would show, the bar shows four and **More**, which lists the rest and **Edit the bar**. If you had kept the old default bar (Home, Decks, Reader, Search), you now get the five places; a bar you arranged yourself stays as it was.
 
 With the **side menu**, the top bar starts with the **menu button**. It opens a drawer:
 
@@ -40,13 +40,13 @@ The drawer closes when you follow a link or switch workspace, with Escape, by ta
 
 On a phone the flag opens the **workspace sheet**: your workspaces in your order, each with its flag and name ("Current" on the one you are in), **Add a language** and, at the bottom, **Manage workspaces** (Settings → Workspaces). On the desktop it opens the same list as a menu, with a check on the current one. A single workspace without a name shows only its flag. See [Workspaces and languages](Workspaces-and-languages).
 
-You choose the order in Settings → Workspaces with **Move up** and **Move down** on each workspace. The order belongs to your account, so every device shows it; a new workspace goes last.
+You choose the order in Settings → Workspaces: drag a workspace by its grip, or use **Move up** and **Move down** on each. The order belongs to your account, so every device shows it; a new workspace goes last.
 
 ## The account menu
 
 The avatar opens it. It names you and offers:
 
-- **Settings** ([Settings tour](Settings-tour)); administrators reach the admin pages from Settings → Admin,
+- **Settings** ([Settings tour](Settings-tour)); administrators reach the admin pages from Settings → Server admin,
 - **Theme: <current theme>**, a quick switch between the themes of the light or dark mode you see now, with **Appearance settings…** at the end ([Appearance and themes](Appearance-and-themes)),
 - **Sources**: credits and licences of all data and software in use,
 - **Sign out** (if reviews made offline have not been sent yet, qinqin asks first, see [Install and offline](Install-and-offline#several-people-on-one-device)).
@@ -59,7 +59,7 @@ When the device is offline, or the server cannot be reached, a note at the top o
 
 ## The home page
 
-The home page greets you by the time of day on your device ("Good morning"), shows today's date in your study day, and has a search box (**Search entries…**) that opens Search. Below it come a card for new [milestones](Milestones), when there are any, and your widgets ([Settings → Home](Settings-tour#home) chooses them). If none of your widgets fits the current workspace, the page says so and links to Settings.
+The home page greets you by the time of day on your device ("Good morning"), shows today's date in your study day, and has a search box (**Search entries…**) that opens Search. Below it come a card for new [milestones](Milestones), when there are any, and your widgets ([Settings → Home](Settings-tour#home-and-navigation) chooses them). If none of your widgets fits the current workspace, the page says so and links to Settings.
 
 Coming back to the home page shows what it showed last straight away, and the widgets refresh quietly behind it: there is no loading line on a return visit. After a reload, or in the Android app, the widget layout you chose shows at once too (it is kept on the device for your account and removed when you sign out). When a refresh fails, for example while you are offline, the page keeps what it shows and says "Could not refresh your study data. Showing what was loaded last." The decks page and the Reader's library work the same way.
 

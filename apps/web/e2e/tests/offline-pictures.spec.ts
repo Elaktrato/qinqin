@@ -30,7 +30,7 @@ async function prepareOffline(page: Page): Promise<void> {
 	});
 	await page.reload();
 	await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true);
-	await page.goto('/settings?tab=account');
+	await page.goto('/settings?tab=about');
 	await expect(page.getByText(/Offline: ready - 1 card saved/)).toBeVisible({ timeout: 30_000 });
 }
 
