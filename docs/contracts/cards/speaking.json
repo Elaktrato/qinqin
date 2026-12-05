@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "rule": "cards/speaking",
+  "note": "Speaking cards (#136, cards/README.md 'Speaking'). Web: apps/web/src/lib/features/flashcards/cards/speaking.ts, decoded by speaking.contract.test.ts. feedback: what a take is compared with — compare 'model' when the model is a clip of the installed audio packs (listening.json sound 'clip': its pitch can be tracked), 'self' when it is a voice (the AI voice or the device voice: speech is not captured here) or there is none; judge 'tones' in a tonal language (languages/ profile `tones`) when a pinyin reading parses as clean toned pinyin (the tone card's eligibility rule, eligibility.json) cut into its syllables (no more tone marks than syllables), 'accent' in a kana language when the entry has at least one pitch-accent pattern (pitch/, #182), else null. advice: the one line the card shows above the grades, from the take's analysis (lib/speaking: compareContours, judgeTones, judgeAccent); never a grade. A syllable verdict's match is true, false or null (not judged); heard and expected are tone numbers 1-5.",
+  "feedback": [
+    { "name": "Mandarin with a clip: both lines and the tones", "language": "zh", "model": "clip", "readings": [{ "type": "pinyin", "value": "gù xiāng" }], "accents": 0, "expect": { "compare": "model", "judge": "tones" } },
+    { "name": "Mandarin with the device voice only: the learner's line and the tones", "language": "zh", "model": "voice", "readings": [{ "type": "pinyin", "value": "gù xiāng" }], "accents": 0, "expect": { "compare": "self", "judge": "tones" } },
+    { "name": "Mandarin without any model: still the tones", "language": "zh", "model": "none", "readings": [{ "type": "pinyin", "value": "nǐ hǎo" }], "accents": 0, "expect": { "compare": "self", "judge": "tones" } },
+    { "name": "run-together pinyin (more tone marks than syllables) is not judged: its syllables cannot be told apart", "language": "zh", "model": "clip", "readings": [{ "type": "pinyin", "value": "gùxiāng" }], "accents": 0, "expect": { "compare": "model", "judge": null } },
+    { "name": "tone numbers are not clean pinyin: no tone verdicts", "language": "zh", "model": "clip", "readings": [{ "type": "pinyin", "value": "gu4xiang1" }], "accents": 0, "expect": { "compare": "model", "judge": null } },
+    { "name": "one clean reading of several is enough", "language": "zh", "model": "clip", "readings": [{ "type": "pinyin", "value": "zhong1" }, { "type": "pinyin", "value": "zhōng" }], "accents": 0, "expect": { "compare": "model", "judge": "tones" } },
+    { "name": "Japanese with pitch-accent data: the downstep", "language": "ja", "model": "clip", "readings": [{ "type": "kana", "value": "はし" }], "accents": 1, "expect": { "compare": "model", "judge": "accent" } },
+    { "name": "Japanese without pitch-accent data: the lines only", "language": "ja", "model": "clip", "readings": [{ "type": "kana", "value": "はし" }], "accents": 0, "expect": { "compare": "model", "judge": null } },
+    { "name": "Japanese, device voice, no data: the learner's line only", "language": "ja", "model": "voice", "readings": [{ "type": "kana", "value": "はし" }], "accents": 0, "expect": { "compare": "self", "judge": null } },
+    { "name": "pinyin outside a tonal language is not judged", "language": "es", "model": "clip", "readings": [{ "type": "pinyin", "value": "zhōng" }], "accents": 0, "expect": { "compare": "model", "judge": null } },
+    { "name": "another language with a clip: the lines only", "language": "es", "model": "clip", "readings": [], "accents": 0, "expect": { "compare": "model", "judge": null } }
+  ],
+  "advice": [
+    { "name": "no take yet", "take": null, "expect": { "id": "before" } },
+    { "name": "the analysis failed", "take": { "failed": true }, "expect": { "id": "unsure" } },
+    {
+      "name": "the first wrong tone is named, with what it sounded like",
+      "take": { "failed": false, "comparison": { "sure": true }, "tones": { "sure": true, "syllables": [ { "text": "gù", "expected": 4, "heard": 4, "match": true }, { "text": "xiāng", "expected": 1, "heard": 3, "match": false } ] } },
+      "expect": { "id": "tone", "syllable": "xiāng", "heard": 3, "expected": 1 }
+    },
+    {
+      "name": "a wrong tone is named even when another syllable was unsure",
+      "take": { "failed": false, "tones": { "sure": false, "syllables": [ { "text": "nǐ", "expected": 2, "heard": null, "match": null }, { "text": "hǎo", "expected": 3, "heard": 1, "match": false } ] } },
+      "expect": { "id": "tone", "syllable": "hǎo", "heard": 1, "expected": 3 }
+    },
+    {
+      "name": "every judged tone right and sure",
+      "take": { "failed": false, "tones": { "sure": true, "syllables": [ { "text": "gù", "expected": 4, "heard": 4, "match": true }, { "text": "xiāng", "expected": 1, "heard": 1, "match": true } ] } },
+      "expect": { "id": "tonesRight" }
+    },
+    {
+      "name": "a neutral tone is never judged; the others right",
+      "take": { "failed": false, "tones": { "sure": true, "syllables": [ { "text": "xiè", "expected": 4, "heard": 4, "match": true }, { "text": "xie", "expected": 5, "heard": null, "match": null } ] } },
+      "expect": { "id": "tonesRight" }
+    },
+    {
+      "name": "tones not sure and none wrong: hard to tell",
+      "take": { "failed": false, "comparison": { "sure": true }, "tones": { "sure": false, "syllables": [ { "text": "gù", "expected": 4, "heard": null, "match": null }, { "text": "xiāng", "expected": 1, "heard": null, "match": null } ] } },
+      "expect": { "id": "unsure" }
+    },
+    { "name": "the downstep in the wrong place", "take": { "failed": false, "accent": { "match": false } }, "expect": { "id": "accent" } },
+    { "name": "the downstep right", "take": { "failed": false, "accent": { "match": true } }, "expect": { "id": "accentRight" } },
+    { "name": "the accent not judged, the lines compared: compare", "take": { "failed": false, "comparison": { "sure": true }, "accent": { "match": null } }, "expect": { "id": "compare" } },
+    { "name": "lines only, compared and sure: compare", "take": { "failed": false, "comparison": { "sure": true } }, "expect": { "id": "compare" } },
+    { "name": "lines only, too little voice to compare: hard to tell", "take": { "failed": false, "comparison": { "sure": false } }, "expect": { "id": "unsure" } },
+    { "name": "no model to compare with and nothing judged: listen and grade yourself", "take": { "failed": false }, "expect": { "id": "self" } }
+  ]
+}

@@ -29,7 +29,8 @@
         "writing",
         "reverse",
         "listening",
-        "dictation"
+        "dictation",
+        "speaking"
       ],
       "strokes": [
         "私"
@@ -90,7 +91,8 @@
         "reverse",
         "cloze",
         "listening",
-        "dictation"
+        "dictation",
+        "speaking"
       ],
       "strokes": [
         "食"
@@ -150,7 +152,8 @@
         "writing",
         "reverse",
         "listening",
-        "dictation"
+        "dictation",
+        "speaking"
       ],
       "strokes": [
         "学"
@@ -195,7 +198,8 @@
       "kinds": [
         "reverse",
         "listening",
-        "dictation"
+        "dictation",
+        "speaking"
       ],
       "strokes": []
     },
@@ -235,7 +239,8 @@
         "reverse",
         "cloze",
         "listening",
-        "dictation"
+        "dictation",
+        "speaking"
       ],
       "strokes": [
         "学",
@@ -311,7 +316,8 @@
         "writing",
         "reverse",
         "listening",
-        "dictation"
+        "dictation",
+        "speaking"
       ],
       "strokes": [
         "本"
@@ -365,7 +371,8 @@
         "writing",
         "reverse",
         "listening",
-        "dictation"
+        "dictation",
+        "speaking"
       ],
       "strokes": [
         "橋"
@@ -420,7 +427,8 @@
         "reverse",
         "cloze",
         "listening",
-        "dictation"
+        "dictation",
+        "speaking"
       ],
       "strokes": [
         "橋"
@@ -472,7 +480,8 @@
         "tone",
         "reverse",
         "listening",
-        "dictation"
+        "dictation",
+        "speaking"
       ],
       "strokes": [
         "中",
@@ -506,7 +515,8 @@
         "writing",
         "reverse",
         "listening",
-        "dictation"
+        "dictation",
+        "speaking"
       ],
       "strokes": [
         "学",
@@ -545,7 +555,8 @@
         "tone",
         "reverse",
         "listening",
-        "dictation"
+        "dictation",
+        "speaking"
       ],
       "strokes": [
         "学",
@@ -580,7 +591,8 @@
         "tone",
         "reverse",
         "listening",
-        "dictation"
+        "dictation",
+        "speaking"
       ],
       "strokes": [
         "花",
@@ -614,7 +626,8 @@
         "writing",
         "reverse",
         "listening",
-        "dictation"
+        "dictation",
+        "speaking"
       ],
       "strokes": [
         "中",
@@ -737,7 +750,8 @@
         "sentence",
         "reverse",
         "listening",
-        "dictation"
+        "dictation",
+        "speaking"
       ],
       "strokes": []
     },
@@ -798,7 +812,8 @@
       "kinds": [
         "reverse",
         "listening",
-        "dictation"
+        "dictation",
+        "speaking"
       ]
     }
   ]

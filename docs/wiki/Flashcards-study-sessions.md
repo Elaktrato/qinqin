@@ -77,6 +77,18 @@ Sentence (Word Salad), writing and tone cards are **companions** of the vocab ca
 
 They appear once in the setup's **Card types** list. Checking one enables it on every deck at once; **Advanced settings → Per-deck card types** has the switches for a single deck. A deck with neither enabled behaves as before. They are created the first time you grade them, at most one reverse or cloze card per word and session (reverse first). After you answer a reverse or cloze card of a word, the word's other cards are buried until your next learner day, and the other way round ("2 related cards are buried until tomorrow"): they stay due but are left out of the queue and counts. Vocab, sentence, writing and tone cards do not bury each other. Reverse and cloze reviews give XP and count for streaks and the heatmap but not for character mastery.
 
+### Speaking cards
+
+A **Speaking** card (on the card: **Say it**) shows a word and its reading; you say it and grade yourself. Switch it on like Reverse and Cloze (the setup's **Card types**, or a deck's card types); it is planned as a companion of the word's vocab card, at most one opt-in card per word and session, and buries the word's other cards until tomorrow like them. The three round buttons: **Play the model** (the word's recording, the AI voice or the device voice; **P** plays it too), **Record** and **Play your recording**.
+
+- **The microphone** is asked for the first time you press **Record**, never before. While recording, the button turns into **Stop recording** and a line says "Recording…"; a take stops by itself after 20 seconds. The microphone is released as soon as the take ends.
+- **After a take** the grades show, with your pitch line (and the model's, dashed, when the word has a recording from an audio pack: a voice cannot be measured), one line of advice and the meaning. Mandarin words get the tone of each syllable checked ("xiāng: that sounded like tone 3, not tone 1"), Japanese words where the pitch fall is when a pitch-accent pack is installed. The advice never grades for you: the pitch tracking is tuned on synthetic voices and may be wrong for yours. **Record again** as often as you like.
+- **No microphone** (refused, missing or busy) or **no model**: the card says why and still works. **Grade without recording** is always there.
+- **Your recordings stay on your device.** Nothing is uploaded and the pitch is measured on the device. By default a take is only in memory and gone when you leave the card. With **Keep my recordings** on (Settings → Workspaces → Audio → Speaking, off by default, a setting of this browser for your account), the last take of each graded speaking card is kept in this browser (the first take of a word and its two latest, 40 MB at most), and the card offers **Play your first try** so you hear how you improved. Turning it off (after asking) or signing out deletes them. They are not in a backup and never on the server.
+- Reviews count for XP (10), streaks, the heatmap and goals, not for character mastery.
+
+**Listening** cards have **Slower** next to the play button (three quarters speed). On the answer of a listening or a dictation card, **Say it** opens the same recorder to repeat the word after the model (shadowing). It changes no grade, keeps nothing and is not counted in your statistics.
+
 ## The session screen
 
 A session is an open page, not a card in a box. At the top: a close button (**End session**: back to the page the session was started from, with the study modal open), a thin progress line and the count ("4 / 20", with "3 to repeat" when cards come back). Every card type then has the same four parts in the same places: the **task name** in the accent colour, then small outlined tags: the Word Salad tier, "Again, look 2 of 3" on a re-show or "new", and at the end of the line the deck and the level (the level in the accent colour); on a phone they wrap onto a second line, the **prompt**, the **answer area** (nothing, an underlined field, choices, word tiles, the writing pad or the tone pads) and, below a thin line, the **answer** (reading and play button, meanings and source, your note). The card types are not colour-coded.
@@ -91,6 +103,9 @@ The session names each exercise by what you do; settings, decks and the XP break
 | Build the sentence | Word Salad |
 | Write | Writing |
 | Tones | Tone |
+| Listen | Listening |
+| Listen and type | Dictation |
+| Say it | Speaking |
 
 The actions sit at the bottom of the screen. Before the answer there is one button: **Show answer** (Recognise; Recall while the field is empty; Fill the gap when choosing, where picking a choice is the answer), **Check** (Recall once something is typed, Fill the gap when typing, Build the sentence, Tones) or **Show strokes** (Write; only once the character's stroke data has loaded). After the answer the four grade buttons take its place. **End session** stops early; what you graded is kept.
 

@@ -48,6 +48,8 @@ export function kindLabel(kind: StudyCardKind): string {
 			return t('study.cardType.listening');
 		case 'dictation':
 			return t('study.cardType.dictation');
+		case 'speaking':
+			return t('study.cardType.speaking');
 	}
 }
 

@@ -31,5 +31,8 @@ export const KIND_TASK_LABELS: Readonly<Record<StudyCardKind, string>> = {
 	},
 	get dictation() {
 		return t('study.session.kind.dictation');
+	},
+	get speaking() {
+		return t('study.session.kind.speaking');
 	}
 };

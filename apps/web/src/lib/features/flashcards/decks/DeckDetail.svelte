@@ -82,7 +82,8 @@
 		cloze: 'study.cardType.cloze',
 		read: 'study.cardType.read',
 		listening: 'study.cardType.listening',
-		dictation: 'study.cardType.dictation'
+		dictation: 'study.cardType.dictation',
+		speaking: 'study.cardType.speaking'
 	};
 
 	const data = $derived(store.data);

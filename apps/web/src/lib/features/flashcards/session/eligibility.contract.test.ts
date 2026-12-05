@@ -33,7 +33,7 @@ describe('companion eligibility (docs/contracts/cards/eligibility.json)', () => 
 	it('has the header', () => {
 		expect(fixture.version).toBe(1);
 		expect(fixture.rule).toBe('cards/eligibility');
-		expect(SERVER_KINDS).toEqual(['sentence', 'writing', 'tone', 'reverse', 'cloze', 'listening', 'dictation']);
+		expect(SERVER_KINDS).toEqual(['sentence', 'writing', 'tone', 'reverse', 'cloze', 'listening', 'dictation', 'speaking']);
 	});
 
 	for (const c of fixture.cases as Case[]) {

@@ -1955,6 +1955,220 @@
     "reserve": [],
     "backfillLeft": 40
    }
+  },
+  {
+   "name": "speaking (#136) comes last of the opt-in kinds: at most one opt-in per word",
+   "note": "word 1 gets reverse; word 2 has reverse, cloze, listening and dictation cards, so it gets speaking",
+   "history": [],
+   "now": "2026-03-10T12:00:00Z",
+   "language": "zh",
+   "deckIds": [
+    "general"
+   ],
+   "kinds": [
+    "vocab",
+    "reverse",
+    "cloze",
+    "listening",
+    "dictation",
+    "speaking"
+   ],
+   "newLimit": 20,
+   "reviewLimit": 200,
+   "weights": "default",
+   "deckSettings": {
+    "general": [
+     "reverse",
+     "cloze",
+     "listening",
+     "dictation",
+     "speaking"
+    ]
+   },
+   "cards": [
+    {
+     "id": "v1",
+     "kind": "vocab",
+     "entryId": 1,
+     "written": "学习",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+     "id": "v2",
+     "kind": "vocab",
+     "entryId": 2,
+     "written": "学习",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-01-02T00:00:00Z"
+    },
+    {
+     "id": "r2",
+     "kind": "reverse",
+     "entryId": 2,
+     "written": "学习",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-01-03T00:00:00Z"
+    },
+    {
+     "id": "c2",
+     "kind": "cloze",
+     "entryId": 2,
+     "written": "学习",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-01-03T00:00:00Z"
+    },
+    {
+     "id": "l2",
+     "kind": "listening",
+     "entryId": 2,
+     "written": "学习",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-01-03T00:00:00Z"
+    },
+    {
+     "id": "d2",
+     "kind": "dictation",
+     "entryId": 2,
+     "written": "学习",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-01-03T00:00:00Z"
+    }
+   ],
+   "reviews": [
+    {
+     "cardId": "v1",
+     "ts": "2026-03-09T00:00:00Z",
+     "grade": 4
+    },
+    {
+     "cardId": "v2",
+     "ts": "2026-03-09T00:00:00Z",
+     "grade": 4
+    },
+    {
+     "cardId": "r2",
+     "ts": "2026-03-09T00:00:00Z",
+     "grade": 4
+    },
+    {
+     "cardId": "c2",
+     "ts": "2026-03-09T00:00:00Z",
+     "grade": 4
+    },
+    {
+     "cardId": "l2",
+     "ts": "2026-03-09T00:00:00Z",
+     "grade": 4
+    },
+    {
+     "cardId": "d2",
+     "ts": "2026-03-09T00:00:00Z",
+     "grade": 4
+    }
+   ],
+   "expect": {
+    "queue": [
+     "companion:reverse:1",
+     "companion:speaking:2"
+    ],
+    "reserve": [],
+    "backfillLeft": 40
+   }
+  },
+  {
+   "name": "a stored speaking card (#136) is due like any card; a word that skips speaking plans none",
+   "note": "t1 is due; word 2 lists speaking in skipKinds",
+   "history": [],
+   "now": "2026-03-10T12:00:00Z",
+   "language": "zh",
+   "deckIds": [
+    "general"
+   ],
+   "kinds": [
+    "vocab",
+    "speaking"
+   ],
+   "newLimit": 20,
+   "reviewLimit": 200,
+   "weights": "default",
+   "deckSettings": {
+    "general": [
+     "speaking"
+    ]
+   },
+   "cards": [
+    {
+     "id": "v1",
+     "kind": "vocab",
+     "entryId": 1,
+     "written": "公式",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+     "id": "t1",
+     "kind": "speaking",
+     "entryId": 1,
+     "written": "公式",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-01-02T00:00:00Z"
+    },
+    {
+     "id": "v2",
+     "kind": "vocab",
+     "entryId": 2,
+     "written": "工事",
+     "skipKinds": [
+      "speaking"
+     ],
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-01-03T00:00:00Z"
+    }
+   ],
+   "reviews": [
+    {
+     "cardId": "v1",
+     "ts": "2026-03-01T00:00:00Z",
+     "grade": 3
+    },
+    {
+     "cardId": "t1",
+     "ts": "2026-03-01T00:00:00Z",
+     "grade": 1
+    },
+    {
+     "cardId": "v2",
+     "ts": "2026-03-09T00:00:00Z",
+     "grade": 4
+    }
+   ],
+   "expect": {
+    "queue": [
+     "t1",
+     "v1"
+    ],
+    "reserve": [],
+    "backfillLeft": 40
+   }
   }
  ],
  "steps": [

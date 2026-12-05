@@ -27,6 +27,13 @@
 	import ReadCard from '#lib/features/flashcards/cards/ReadCard.svelte';
 	import ListeningCard from '#lib/features/flashcards/cards/ListeningCard.svelte';
 	import DictationCard from '#lib/features/flashcards/cards/DictationCard.svelte';
+	import SpeakingCard from '#lib/features/flashcards/cards/SpeakingCard.svelte';
+	import { getEntryPitch } from '#lib/api/pitch.ts';
+	import { profileOf } from '#lib/languages/profiles.ts';
+	import { accentPatterns } from '#lib/pitch/answer.ts';
+	import { clipObjectUrl } from '#lib/audio/source.ts';
+	import type { PitchAccentPattern } from '#lib/speaking/japanese.ts';
+	import type { KeptTake } from '#lib/speaking/recordings.ts';
 	import { DICTATION_SLOW, dictationHintEntry, readDictationSettings } from '#lib/features/flashcards/cards/dictation.ts';
 	import {
 		listeningAudio,
@@ -301,7 +308,8 @@ import type { Run } from '#lib/studycore/vacation.ts';
 		cloze: t('study.session.keys.cloze'),
 		read: t('study.session.keys.read'),
 		listening: t('study.session.keys.listening'),
-		dictation: t('study.session.keys.dictation')
+		dictation: t('study.session.keys.dictation'),
+		speaking: t('study.session.keys.speaking')
 	};
 
 	// The SPA has no SSR, so the tab's setup is readable during init.
@@ -359,6 +367,8 @@ import type { Run } from '#lib/studycore/vacation.ts';
 		listening?: { audio: CardAudio; sound: ListeningSound; noSound: NoSound | null };
 		/** Dictation (#229): the same sound as a listening card. */
 		dictation?: { audio: CardAudio; sound: ListeningSound; noSound: NoSound | null };
+		/** Speaking (#136): the model (a listening card's sound), the pitch accents (Japanese) and the first kept take. */
+		speaking?: { audio: CardAudio; sound: ListeningSound; accents: PitchAccentPattern[]; earlier: KeptTake | null };
 	}
 
 	/**
@@ -1125,6 +1135,13 @@ import type { Run } from '#lib/studycore/vacation.ts';
 				if (dictation.sound === 'none' && item.virtual) return null;
 				return { ...base, dictation };
 			}
+			case 'speaking': {
+				if (!isEligible('speaking', entry, { language, hasSentence: false })) return null;
+				// No model never drops a speaking card (#136): the learner says it from the reading and records anyway.
+				const { audio, sound } = await resolveListening(item, entry);
+				const [accents, earlier] = await Promise.all([speakingAccents(entry, audio.speakText), firstKeptTake(item.entryId)]);
+				return { ...base, speaking: { audio, sound, accents, earlier } };
+			}
 			case 'read': {
 				// Exactly its own sentence (#184); one that is gone or blank drops the card.
 				const own = readSentenceOf(item.card ?? {}, entry.sentences);
@@ -1155,6 +1172,39 @@ import type { Run } from '#lib/studycore/vacation.ts';
 		const sound = listeningSound(audio, voice);
 		return { audio, sound, noSound: sound === 'none' ? { offline: !online, voiceOff: !audioSettings.deviceVoice } : null };
 	}
+
+	/** speakingAccents: the pitch accents of the reading a Japanese speaking card says (#182, #136); none on failure. */
+	async function speakingAccents(entry: Entry, said: string): Promise<PitchAccentPattern[]> {
+		if (!profileOf(entry.language).kana || !app.auth.token || !app.offline.online) return [];
+		try {
+			const pitch = await getEntryPitch(entry.id);
+			const reading = pitch.find((r) => r.reading === said) ?? pitch[0];
+			return reading ? accentPatterns(reading) : [];
+		} catch {
+			return [];
+		}
+	}
+
+	/** firstKeptTake: the first take of the word this person kept on this device (Keep my recordings, #136). */
+	async function firstKeptTake(entryId: number): Promise<KeptTake | null> {
+		const workspace = sessionWorkspaceId;
+		if (!session.recordings.on || workspace === null) return null;
+		return (await session.recordings.store?.first({ workspace, entryId })) ?? null;
+	}
+
+	/** speakingModel: the model clip of a speaking card, to compare a take with (an audio pack recording only). */
+	function speakingModel(audio: CardAudio): (() => Promise<Blob | null>) | undefined {
+		const clip = audio.clips[0];
+		if (clip === undefined) return undefined;
+		return async () => {
+			const url = await clipObjectUrl(session.caches.clips, clip.url);
+			return (await fetch(url)).blob();
+		};
+	}
+
+	// The latest take of the speaking card on screen (#136): kept on this device when the card is graded, if the
+	// person keeps recordings; otherwise it is only ever in memory.
+	let spokenTake: { key: string; blob: Blob } | null = null;
 
 	/** fetchHomophones asks once per entry for the words that sound the same; a failure only means none are shown. */
 	function fetchHomophones(entryId: number): void {
@@ -1309,7 +1359,11 @@ import type { Run } from '#lib/studycore/vacation.ts';
 	const audioSettings = $derived(readAudioSettings(session.workspaces.current?.settings));
 	const dictationSettings = $derived(readDictationSettings(session.workspaces.current?.settings));
 	const currentAudio = $derived(
-		shownCard !== null && hearsFirst(shownCard.item)
+		shownCard !== null && shownCard.item.kind === 'speaking'
+			? shownCard.speaking !== undefined && shownCard.speaking.sound !== 'none'
+				? shownCard.speaking.audio
+				: null
+			: shownCard !== null && hearsFirst(shownCard.item)
 			? (shownCard.listening ?? shownCard.dictation) !== undefined && (shownCard.listening ?? shownCard.dictation)?.sound !== 'none'
 				? ((shownCard.listening ?? shownCard.dictation)?.audio ?? null)
 				: null
@@ -1737,6 +1791,14 @@ import type { Run } from '#lib/studycore/vacation.ts';
 		void onCardDone({ suggested: null, meta: {} });
 	}
 
+	/** keepSpokenTake: a graded speaking card's last take goes to this device's kept recordings, if the person keeps them. */
+	function keepSpokenTake(item: FlowItem, workspaceId: number): void {
+		const take = spokenTake;
+		spokenTake = null;
+		if (item.kind !== 'speaking' || take === null || take.key !== `${index}:${item.cardId}` || !session.recordings.on) return;
+		void session.recordings.store?.keep({ workspace: workspaceId, entryId: item.entryId }, take.blob, new Date());
+	}
+
 	/**
 	 * submitGrade runs the extracted grade transaction with the card's
 	 * real kind as the mode. A virtual item creates its card first inside
@@ -1801,6 +1863,7 @@ import type { Run } from '#lib/studycore/vacation.ts';
 			}
 			if (sessionWorkspaceId !== workspaceId) return;
 			buzzOnGrade(session.workspaces.current?.settings, value);
+			keepSpokenTake(item, workspaceId);
 
 			const result = step.recorded;
 			let recorded: AnswerEvent | null = null;
@@ -1942,6 +2005,12 @@ import type { Run } from '#lib/studycore/vacation.ts';
 		if (!done) {
 			// A listening card's front is its sound (#135): P plays it again before the answer too.
 			if (current.item.kind === 'listening' && !isInteractive(event.target) && shortcuts.matches('study.play', event) && canSound(currentAudio)) {
+				event.preventDefault();
+				playCurrent();
+				return;
+			}
+			// A speaking card (#136) plays its model with P before it is done too.
+			if (current.item.kind === 'speaking' && !isInteractive(event.target) && shortcuts.matches('study.play', event) && canSound(currentAudio)) {
 				event.preventDefault();
 				playCurrent();
 				return;
@@ -2273,7 +2342,8 @@ import type { Run } from '#lib/studycore/vacation.ts';
 							audio={current.listening.audio}
 							sound={current.listening.sound}
 							noSound={current.listening.noSound}
-							onPlay={playCurrent}
+							onPlay={(rate) => playCurrent(rate)}
+							loadModel={current.listening.sound === 'clip' ? speakingModel(current.listening.audio) : undefined}
 							onSkip={viewing === null && !current.item.virtual ? () => void skipListening(current.item) : undefined}
 							homophones={homophones[String(current.entry.id)] ?? null}
 						/>
@@ -2290,7 +2360,24 @@ import type { Run } from '#lib/studycore/vacation.ts';
 							noSound={current.dictation.noSound}
 							settings={dictationSettings}
 							onPlay={(rate) => playCurrent(rate)}
+							loadModel={current.dictation.sound === 'clip' ? speakingModel(current.dictation.audio) : undefined}
 							onSkip={viewing === null && !current.item.virtual ? () => void skipListening(current.item) : undefined}
+						/>
+					{:else if current.item.kind === 'speaking' && current.speaking !== undefined}
+						{@const spoken = current.speaking}
+						{@const takeKey = `${index}:${current.item.cardId}`}
+						<SpeakingCard
+							item={current.item}
+							entry={current.entry}
+							revealed={done}
+							onDone={onCardDone}
+							sound={spoken.sound}
+							onPlay={() => playCurrent()}
+							loadModel={spoken.sound === 'clip' ? speakingModel(spoken.audio) : undefined}
+							accents={spoken.accents}
+							kept={session.recordings.on}
+							earlier={spoken.earlier}
+							onTake={viewing === null ? (blob) => (spokenTake = { key: takeKey, blob }) : undefined}
 						/>
 					{:else if current.item.kind === 'tone'}
 						<ToneCard

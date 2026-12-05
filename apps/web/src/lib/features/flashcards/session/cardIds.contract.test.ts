@@ -28,8 +28,8 @@ describe('card ids contract', () => {
 	}
 
 	it('keeps the global kind order', () => {
-		expect([...CARD_KINDS]).toEqual(['vocab', 'sentence', 'writing', 'tone', 'reverse', 'cloze', 'read', 'listening', 'dictation']);
-		expect([...OPT_IN_KINDS]).toEqual(['reverse', 'cloze', 'listening', 'dictation']);
+		expect([...CARD_KINDS]).toEqual(['vocab', 'sentence', 'writing', 'tone', 'reverse', 'cloze', 'read', 'listening', 'dictation', 'speaking']);
+		expect([...OPT_IN_KINDS]).toEqual(['reverse', 'cloze', 'listening', 'dictation', 'speaking']);
 	});
 
 	it('has base XP for all six kinds', () => {

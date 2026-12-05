@@ -155,6 +155,9 @@ export function isEligible(
 		case 'dictation':
 			// The front shows the meaning to tell homophones apart (#229): a word with a gloss. The sound is checked when shown.
 			return entry.kind === 'word' && (entry.senses?.length ?? 0) > 0;
+		case 'speaking':
+			// The answer shows the meaning (#136): a word with a gloss. The model and the microphone are checked when shown.
+			return entry.kind === 'word' && (entry.senses?.length ?? 0) > 0;
 		default:
 			return false;
 	}
@@ -529,7 +532,8 @@ export function sessionCounts(
 		cloze: 0,
 		read: 0,
 		listening: 0,
-		dictation: 0
+		dictation: 0,
+		speaking: 0
 	};
 	let due = 0;
 	for (const item of items) {

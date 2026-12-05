@@ -96,4 +96,9 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Android 13+: asked at run time, only when a feature that needs it asks (QinqinNotifications). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Speaking cards (#136): the page records the learner in the WebView. Capacitor's BridgeWebChromeClient asks
+         for these at run time when the page first asks for the microphone (the first Record press), then grants the
+         WebView's audio capture. Recordings stay on the device: nothing is uploaded. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 </manifest>

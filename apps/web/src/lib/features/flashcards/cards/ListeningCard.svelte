@@ -2,6 +2,8 @@
 	// The listening card (#135): the front is the word's sound, the learner recalls its meaning and grades
 	// themselves. The written form and the reading are hints (HintShown); the answer shows the written form, the
 	// reading, the meaning and the words that sound the same. Without any sound the card says so and offers Skip.
+	// The play controls sit in one row (`.listen-controls`, CardListening board): Slower before the answer (#134); after
+	// it, Say it opens the recorder to shadow the word (#136: free practice, nothing kept, nothing counted).
 	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
 	import ReadingText from '#lib/components/ReadingText.svelte';
 	import PlayButton from '#lib/components/PlayButton.svelte';
@@ -26,6 +28,8 @@
 	import HintControl from '../face/HintControl.svelte';
 	import HintShown from '../face/HintShown.svelte';
 	import { usePrimary } from '../face/cardFace.svelte';
+	import { DICTATION_SLOW } from './dictation';
+	import ShadowControl from './ShadowControl.svelte';
 
 	interface Props {
 		item: FlowItem;
@@ -39,15 +43,17 @@
 		sound: ListeningSound;
 		/** Why there is no sound (with `sound: 'none'`). */
 		noSound?: NoSound | null;
-		/** Plays the word (the session's player, so a newer sound stops it). */
-		onPlay: () => void;
+		/** Plays the word (the session's player, so a newer sound stops it); `rate` 0.75 is Slower. */
+		onPlay: (rate?: number) => void;
+		/** The word's audio pack clip, to compare a shadowing take with (Say it, #136). */
+		loadModel?: () => Promise<Blob | null>;
 		/** Skip for now: the card leaves this session, nothing is recorded, it stays due. */
 		onSkip?: () => void;
 		/** The words that sound the same (GET /api/entries/{id}/homophones); null while unknown or unavailable. */
 		homophones?: Homophone[] | null;
 	}
 
-	let { item, entry, revealed, onDone, audio, sound, noSound = null, onPlay, onSkip, homophones = null }: Props = $props();
+	let { item, entry, revealed, onDone, audio, sound, noSound = null, onPlay, loadModel, onSkip, homophones = null }: Props = $props();
 	// Hidden romanisation (#284): the answer's readings and the homophones' readings drop a hidden type.
 	const roman = useRomanisation();
 
@@ -59,9 +65,9 @@
 
 	let played = $state(false);
 
-	function play(): void {
+	function play(rate?: number): void {
 		played = true;
-		onPlay();
+		onPlay(rate);
 	}
 
 	/** markPlayed: the session played the word on its own (the card's first showing). */
@@ -86,10 +92,15 @@
 	<section class="front" aria-label={t('flashcards.listening.front')}>
 		<p class="fp-sub">{t('flashcards.listening.prompt')}</p>
 		{#if sound !== 'none'}
-			<button type="button" class="listen" data-testid="listening-play" onclick={play}>
+			<button type="button" class="listen" data-testid="listening-play" onclick={() => play()}>
 				<Icon name="sound" size="l" />
 				<span>{played ? t('flashcards.listening.playAgain') : t('flashcards.listening.play')}</span>
 			</button>
+			{#if !revealed}
+				<div class="listen-controls">
+					<Button variant="plain" onclick={() => play(DICTATION_SLOW)} data-testid="listening-slower">{t('flashcards.listening.slower')}</Button>
+				</div>
+			{/if}
 			{#if sound === 'voice'}
 				<p class="fp-sub source">{t('common.audio.deviceVoice')}</p>
 			{/if}
@@ -150,6 +161,7 @@
 		{:else}
 			<p class="hint">{t('flashcards.card.noGlosses')}</p>
 		{/if}
+		<ShadowControl {entry} {sound} onPlayModel={() => onPlay()} {loadModel} />
 		{#if shownHomophones.length > 0}
 			<section class="homophones" aria-labelledby="listening-homophones" data-testid="listening-homophones">
 				<h3 id="listening-homophones" class="fa-source">{t('flashcards.listening.homophones')}</h3>
@@ -208,6 +220,12 @@
 	}
 	.source {
 		margin: 0;
+	}
+	.listen-controls {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--space-2);
 	}
 	.no-sound {
 		display: grid;

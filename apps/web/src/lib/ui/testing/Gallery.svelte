@@ -236,6 +236,9 @@
 			<IconButton label="Search" icon="search" />
 			<IconButton label="Play pronunciation" icon="sound" tone="accent" />
 			<IconButton label="Send" icon="arrow-up" tone="filled" />
+			<IconButton label="Play the model" icon="sound" tone="soft" />
+			<IconButton label="Record" icon="mic" tone="record" />
+			<IconButton label="Stop recording" icon="stop" tone="record" />
 			<IconButton label="Bookmark" icon="bookmark" pressed />
 			<IconButton label="Delete" icon="delete" disabled />
 			<IconButton label="Notifications, 3 new" icon="bell" dot />

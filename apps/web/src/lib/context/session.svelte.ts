@@ -28,6 +28,7 @@ import { EligibilityIndex } from '#lib/features/flashcards/session/eligibility.s
 import { fetchEligibility } from '#lib/api/eligibility.ts';
 import { STUDY_SETUP_KEY } from '#lib/features/flashcards/setup/setup.ts';
 import { keyedData } from '../sync/keyed';
+import { KeptRecordings } from '#lib/speaking/kept.svelte.ts';
 import { WorkspaceRecovery } from '#lib/workspace/workspaceGone.ts';
 import { Workspaces } from '#lib/workspace/workspaces.svelte.ts';
 import { createPlayer, type Player } from '../audio/player';
@@ -91,6 +92,8 @@ export class Session {
 	readonly studyModal = new StudyModalState();
 	/** Which companion cards each entry can make (#288): what planning leaves out. */
 	readonly eligibility: EligibilityIndex;
+	/** Keep my recordings (#136): this person's speaking takes kept on this device, if they chose to. */
+	readonly recordings: KeptRecordings;
 
 	constructor(deps: SessionDeps, user: number | null) {
 		this.deps = deps;
@@ -161,6 +164,7 @@ export class Session {
 			exists: (ws) => !this.workspaces.loaded || this.workspaces.list.some((w) => w.id === ws)
 		});
 		this.eligibility = new EligibilityIndex({ fetch: (ids) => fetchEligibility(api, ids), now });
+		this.recordings = new KeptRecordings({ indexedDB: deps.indexedDB ?? null, local, user: () => this.#user });
 		this.aiVoice = new AiVoice({
 			settings: () => this.workspaces.current?.settings,
 			clips: this.caches.clips,
@@ -179,6 +183,8 @@ export class Session {
 				forgetHomeCopies(local());
 				forgetCourseCopies(local());
 				this.setups.forget();
+				// Kept speaking takes never outlive an explicit sign-out on this device (#136).
+				void this.recordings.forget();
 			}
 		});
 	}

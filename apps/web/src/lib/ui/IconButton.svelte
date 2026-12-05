@@ -10,7 +10,9 @@
 	//   size       the icon size: 's' | 'm' (default) | 'l'
 	//   pressed    a toggle: sets aria-pressed (the pressed look is the accent)
 	//   tone       'default' (inherits the text colour) | 'accent' (a repeated action drawn in the accent: play,
-	//              hint) | 'filled' (a round accent fill with --on-accent: a chat's send button)
+	//              hint) | 'filled' (a round accent fill with --on-accent: a chat's send button) | 'soft' (a 52px
+	//              round --raised fill in the accent: a card's play buttons, CardSpeaking) | 'record' (52px, a --outline-width
+	//              --bad ring in the bad colour: the record button; its label and icon say Record or Stop)
 	//   href       renders a link instead of a button
 	//   tooltip    false only where the same words are visible next to it
 	//   placement  where the tooltip opens (Tooltip)
@@ -30,7 +32,7 @@
 		icon: IconName;
 		size?: 's' | 'm' | 'l';
 		pressed?: boolean;
-		tone?: 'default' | 'accent' | 'filled';
+		tone?: 'default' | 'accent' | 'filled' | 'soft' | 'record';
 		href?: string;
 		disabled?: boolean;
 		tooltip?: boolean;
@@ -141,6 +143,24 @@
 	.icon-button[aria-pressed='true'] {
 		color: var(--accent);
 		background: var(--selected-wash);
+	}
+	/* The card's round buttons (CardSpeaking): 52px, a soft fill or a ring. */
+	.soft,
+	.record {
+		min-width: calc(var(--hit) + var(--space-2));
+		min-height: calc(var(--hit) + var(--space-2));
+	}
+	.soft,
+	.soft:hover {
+		background: var(--raised);
+		color: var(--accent);
+	}
+	.record {
+		border: var(--outline-width) solid var(--bad);
+		color: var(--readable-bad);
+	}
+	.record:hover {
+		background: var(--raised);
 	}
 	.icon-button:disabled {
 		color: var(--readable-muted);

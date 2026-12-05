@@ -22,7 +22,7 @@ Your study data is read page by page (the paged sync pull), and each page is sav
 
 ## What does not work offline
 
-The Reader, search, the journal, grammar lessons, dictionary lookups, settings changes, adding or editing cards, level sessions, and companion cards a word does not have yet (sentence, writing, tone, reverse and cloze cards: creating one is a write; the session says "Companion cards return when you are online."). Audio is not saved.
+The Reader, search, the journal, grammar lessons, dictionary lookups, settings changes, adding or editing cards, level sessions, and companion cards a word does not have yet (sentence, writing, tone, reverse and cloze cards: creating one is a write; the session says "Companion cards return when you are online."). Audio is not saved: offline, a listening, dictation or speaking card uses the device voice, and a speaking card without any model still records you (the recording stays on the device online or offline).
 
 ## Sync
 

@@ -97,6 +97,35 @@ describe('ListeningCard front', () => {
 	});
 });
 
+describe('ListeningCard play controls (#134, CardListening)', () => {
+	it('Slower plays the word at 0.75 and only before the answer', async () => {
+		const { onPlay } = setup();
+		await fireEvent.click(screen.getByRole('button', { name: 'Slower' }));
+		expect(onPlay).toHaveBeenCalledWith(0.75);
+		cleanup();
+		setup({ revealed: true });
+		expect(screen.queryByRole('button', { name: 'Slower' })).toBeNull();
+	});
+
+	it('the answer offers Say it, which opens the recorder without asking for the microphone', async () => {
+		setup({ revealed: true });
+		const say = screen.getByRole('button', { name: 'Say it' });
+		expect(say.getAttribute('aria-expanded')).toBe('false');
+		expect(screen.queryByRole('group', { name: 'Say it and compare' })).toBeNull();
+		await fireEvent.click(say);
+		expect(say.getAttribute('aria-expanded')).toBe('true');
+		expect(screen.getByRole('group', { name: 'Say it and compare' })).toBeTruthy();
+		expect(screen.getByRole('button', { name: 'Record' })).toBeTruthy();
+		// Shadowing keeps nothing.
+		expect(screen.getByText('Your recording stays on this device and is gone when you leave the card.')).toBeTruthy();
+	});
+
+	it('no Say it before the answer', () => {
+		setup();
+		expect(screen.queryByRole('button', { name: 'Say it' })).toBeNull();
+	});
+});
+
 describe('ListeningCard without a sound', () => {
 	it('says why, offers Skip and no play button', async () => {
 		const { onSkip } = setup({ sound: 'none', noSound: { offline: false, voiceOff: true } });
