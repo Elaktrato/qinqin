@@ -375,6 +375,15 @@
 					{ value: 'grammar', label: 'Grammar', disabled: true }
 				]}
 			/>
+			<SectionHeading text="New in this chapter" level={3} />
+			<CheckGrid
+				label="New in this chapter"
+				columns={1}
+				options={[
+					{ value: '1', label: '萧索', lang: 'zh-Hans', sub: 'xiāosuǒ · ×3 · New' },
+					{ value: '2', label: '荒村', lang: 'zh-Hans', sub: 'huāngcūn · ×2 · Learning' }
+				]}
+			/>
 		</div>
 	</section>
 

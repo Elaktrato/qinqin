@@ -6,9 +6,10 @@
 	// API: <CheckGrid label bind:values options columns? onchange? />
 	//   label    the group's name (a visually hidden legend; the section heading above usually shows it)
 	//   values   the checked options' values (bindable)
-	//   options  { value, label, disabled? }[]
+	//   options  { value, label, lang?, sub?, disabled? }[] — lang: the label's language (a word in the studied
+	//            language); sub: a small muted line beside it (its reading and count, #362 part 2), part of its name
 	//   columns  1 | 2 (default)
-	type Option = { value: string; label: string; disabled?: boolean };
+	type Option = { value: string; label: string; lang?: string; sub?: string; disabled?: boolean };
 	let {
 		label,
 		values = $bindable([]),
@@ -37,7 +38,8 @@
 			<span class="box" aria-hidden="true">
 				<svg viewBox="0 0 24 24" width="12" height="12"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 			</span>
-			<span class="label">{option.label}</span>
+			<span class="label" lang={option.lang}>{option.label}</span>
+			{#if option.sub}<span class="sub">{option.sub}</span>{/if}
 		</label>
 	{/each}
 </fieldset>
@@ -115,6 +117,12 @@
 	.label {
 		font-size: var(--font-size-s);
 		font-weight: var(--weight-strong);
+	}
+	.sub {
+		min-width: 0;
+		font-size: var(--font-size-xs);
+		color: var(--readable-muted);
+		overflow-wrap: anywhere;
 	}
 	.disabled {
 		cursor: not-allowed;
