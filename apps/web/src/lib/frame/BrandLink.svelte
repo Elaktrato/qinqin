@@ -29,7 +29,7 @@
 		flex: none;
 		width: 3.25rem;
 		height: 3.25rem;
-		margin-inline-start: -0.25rem;
+		margin-inline-start: calc(-1 * var(--space-1));
 		border-radius: var(--radius);
 		color: var(--accent);
 		text-decoration: none;

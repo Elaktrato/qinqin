@@ -107,7 +107,7 @@
 		/* 56px, narrower when the item is (five items at a large interface size on a 360px phone). */
 		width: min(3.5rem, 100%);
 		height: 1.875rem;
-		border-radius: 0.9375rem;
+		border-radius: 999px;
 		transition: background-color var(--motion-fast) var(--ease-standard);
 	}
 	.label {
