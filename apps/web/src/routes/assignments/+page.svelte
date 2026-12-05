@@ -9,4 +9,4 @@
 	<title>{pageTitle(t('groups.class.mine.title'))}</title>
 </svelte:head>
 
-<AssignedToMe />
+<div class="page-body"><AssignedToMe /></div>

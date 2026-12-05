@@ -1,92 +1,74 @@
 <script lang="ts">
-	// One group (#313): what its members see (description, member count, group admins, the lock), the request
-	// or leave step, and for its group admins the description and lock, the members (ask an account to join by
-	// its username, remove plain members), their activity numbers (#315) and the invite links. Nothing here shows
-	// anyone's study data.
-	import { tick } from 'svelte';
-	import { errorText } from '#lib/api/apiErrors.ts';
-	import { ApiError } from '#lib/api/client.ts';
-	import {
-		acceptGroup,
-		askToJoin,
-		editGroup,
-		getGroup,
-		groupMembers,
-		leaveGroup,
-		removeGroupMember,
-		type GroupMember,
-		type GroupView
-	} from '#lib/api/groups.ts';
-	import { useApp } from '#lib/context/context.ts';
-	import { t } from '#lib/i18n/index.ts';
-	import { formatDate } from '#lib/i18n/format.ts';
-	import { Button, Chip, Field, Section } from '#lib/ui/index.ts';
-	import GroupActivity from './GroupActivity.svelte';
-	import GroupInvites from './GroupInvites.svelte';
-	import AnnouncementsManager from '#lib/announcements/AnnouncementsManager.svelte';
-	import GroupPermissionsNarrow from './GroupPermissionsNarrow.svelte';
-	import ScopedDictionaries from '#lib/settings/ScopedDictionaries.svelte';
-	import PersonSafety from '#lib/safety/PersonSafety.svelte';
-	import ReportsQueue from '#lib/safety/ReportsQueue.svelte';
-	import CorrectionQueue from '#lib/corrections/CorrectionQueue.svelte';
-	import DefaultsEditor from '#lib/groups/defaults/DefaultsEditor.svelte';
+	// One group (#313; #364 GroupPage and GroupInvite boards): the name, how many members and your role, the group
+	// admins' faces, Invite and Manage for its group admins, an invitation's Accept / No thanks, and underline tabs:
+	//   Now      the group's running challenge, what the class assigned you, the latest shared milestones
+	//   Shared   the decks shared with the group
+	//   Members  every member for its group admins; the group admins for anyone else (#313 shows members no more)
+	// Leave is muted text at the bottom with a confirm sheet. Nothing here shows anyone's study data.
+	//
+	// API: <GroupPage id onname? />
+	import { goto } from '$app/navigation';
+	import { errorText, loadErrorText } from '#lib/api/apiErrors.ts';
+	import { acceptGroup, getGroup, groupMembers, leaveGroup, type GroupMember, type GroupView } from '#lib/api/groups.ts';
+	import { loadChallenges, type ChallengesView } from '#lib/api/challenges.ts';
+	import { listSharedDecks, type SharedDeck } from '#lib/api/sharedDecks.ts';
+	import ChallengeCard from '#lib/challenges/ChallengeCard.svelte';
+	import ChallengeNew from '#lib/challenges/ChallengeNew.svelte';
+	import { isoDate } from '#lib/challenges/view.ts';
+	import { liveChallenge } from '#lib/community/lately.ts';
 	import GroupAssignments from '#lib/classes/GroupAssignments.svelte';
 	import GroupFeed from '#lib/activityfeed/GroupFeed.svelte';
-	import { adminNames, groupCan, leaveOffered, removable, roleLabel, standingOf, statusLabel } from './rules';
+	import { useApp, useOptionalSession } from '#lib/context/context.ts';
+	import Avatar from '#lib/frame/Avatar.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatRating } from '#lib/features/flashcards/shared/feedback.ts';
+	import PersonMenu from '#lib/safety/PersonMenu.svelte';
+	import { ActionPair, Button, ConfirmSheet, FaceStack, LoadState, PageHead, Row, Section, StateNote, Tabs, resource } from '#lib/ui/index.ts';
+	import { adminNames, groupCan, leaveOffered, roleLabel, standingOf, statusLabel } from './rules';
 
 	let { id, onname }: { id: number; onname?: (name: string) => void } = $props();
 	const app = useApp();
+	const session = useOptionalSession();
+	const me = $derived(app.auth.user?.id ?? null);
+	const social = $derived(session?.permissions.can('social') ?? false);
+	const shareActivity = $derived(session?.permissions.can('shareActivity') ?? false);
 
-	let group = $state<GroupView | null>(null);
-	let phase = $state<'loading' | 'ready' | 'gone' | 'error'>('loading');
-	let error = $state('');
-	let notice = $state('');
-	let busy = $state(false);
-	let members = $state<GroupMember[]>([]);
-	let username = $state('');
-	let description = $state('');
-	let locked = $state(false);
-	let confirmLeave = $state(false);
-	let left = $state(false);
-	let usernameInput = $state<HTMLInputElement | HTMLTextAreaElement | undefined>(undefined);
-
-	const standing = $derived(group ? standingOf(group.role, group.status) : null);
-	const isGroupAdmin = $derived(standing !== null && groupCan(standing, 'members'));
-
-	function show(g: GroupView): void {
-		group = g;
-		description = g.description;
-		locked = g.locked;
+	const group = resource<GroupView>(async () => {
+		const g = (await getGroup(id)).group;
 		onname?.(g.name);
-	}
+		return g;
+	});
+	const standing = $derived(group.value ? standingOf(group.value.role, group.value.status) : null);
+	const isAdmin = $derived(standing !== null && groupCan(standing, 'members'));
 
-	async function load(): Promise<void> {
-		try {
-			show((await getGroup(id)).group);
-			phase = 'ready';
-			if (groupCan(standingOf(group!.role, group!.status), 'members')) members = await groupMembers(id);
-		} catch (err) {
-			if (err instanceof ApiError && err.status === 404) phase = 'gone';
-			else {
-				phase = 'error';
-				error = errorText(err, t('groups.error.load'));
-			}
-		}
-	}
+	let tab = $state('now');
+	let busy = $state(false);
+	let error = $state('');
+	let leaving = $state(false);
+	let starting = $state(false);
+	let members = $state<GroupMember[] | null>(null);
+	let decks = $state<SharedDeck[] | null>(null);
+	let challenges = $state<ChallengesView | null>(null);
+	const today = isoDate(new Date());
+
+	const live = $derived(challenges ? liveChallenge(challenges.challenges.filter((c) => c.groupId === id), today) : null);
+	const canStart = $derived(challenges?.groups.some((g) => g.id === id && g.canCreate) ?? false);
+
 	$effect(() => {
-		void id;
-		phase = 'loading';
-		void load();
+		if (standing === null || standing === 'pending') return;
+		if (social) loadChallenges().then((v) => (challenges = v), () => (challenges = null));
+	});
+	$effect(() => {
+		if (tab === 'members' && isAdmin && members === null) groupMembers(id).then((m) => (members = m), () => (members = []));
+		if (tab === 'shared' && decks === null) listSharedDecks().then((d) => (decks = d.filter((x) => x.group?.id === id)), () => (decks = []));
 	});
 
-	async function act(fn: () => Promise<void>, done: string): Promise<void> {
+	async function run(fn: () => Promise<void>): Promise<void> {
 		if (busy) return;
 		busy = true;
 		error = '';
-		notice = '';
 		try {
 			await fn();
-			notice = done;
 		} catch (err) {
 			error = errorText(err, t('groups.error.action'));
 		} finally {
@@ -94,250 +76,173 @@
 		}
 	}
 
-	const accept = () => act(async () => show((await acceptGroup(id)).group), t('groups.request.accepted', { name: group?.name ?? '' }));
-
-	const leave = () =>
-		act(async () => {
+	const accept = () => run(async () => group.set((await acceptGroup(id)).group));
+	const decline = () =>
+		run(async () => {
 			await leaveGroup(id);
-			confirmLeave = false;
-			left = true;
-		}, t('groups.leave.done', { name: group?.name ?? '' }));
+			await goto('/community?tab=groups');
+		});
+	const leave = () =>
+		run(async () => {
+			await leaveGroup(id);
+			leaving = false;
+			await goto('/community?tab=groups');
+		});
 
-	const save = (event: SubmitEvent) => {
-		event.preventDefault();
-		return act(async () => show((await editGroup(id, { description, locked })).group), t('groups.settings.saved'));
-	};
-
-	const ask = (event: SubmitEvent) => {
-		event.preventDefault();
-		const name = username.trim();
-		if (name === '') return;
-		return act(async () => {
-			await askToJoin(id, name);
-			username = '';
-			members = await groupMembers(id);
-			await tick();
-			usernameInput?.focus();
-		}, t('groups.members.asked', { name }));
-	};
-
-	const remove = (m: GroupMember) =>
-		act(
-			async () => {
-				await removeGroupMember(id, m.id);
-				members = await groupMembers(id);
-			},
-			m.status === 'pending' ? t('groups.members.withdrawn', { name: m.username }) : t('groups.members.removed', { name: m.username })
-		);
+	function subLine(g: GroupView): string {
+		const parts = [t('groups.memberCount', { count: g.memberCount })];
+		if (g.role === 'groupAdmin' && g.status === 'active') parts.push(t('groups.page.youAdmin'));
+		if (g.locked) parts.push(t('groups.locked'));
+		return parts.join(' · ');
+	}
 </script>
 
-{#if phase === 'gone' || left}
-	<h1>{t('groups.title')}</h1>
-	<p role="status">{left ? notice : t('groups.page.gone')}</p>
-	<p><a href="/groups">{t('groups.page.back')}</a></p>
-{:else if phase === 'error'}
-	<h1>{t('groups.title')}</h1>
-	<p class="error" role="alert">{error}</p>
-{:else if group && standing}
-	<div class="group">
-		<p class="back"><a href="/groups">{t('groups.page.back')}</a></p>
-		<h1>{group.name}</h1>
-		{#if group.description}<p class="description">{group.description}</p>{/if}
-		<div class="tags">
-			<Chip>{roleLabel(group.role)}</Chip>
-			{#if group.status === 'pending'}<Chip>{statusLabel(group.status)}</Chip>{/if}
-			{#if group.locked}<Chip>{t('groups.locked')}</Chip>{/if}
-		</div>
-		<p class="muted">{t('groups.memberCount', { count: group.memberCount })}</p>
-		{#if group.admins.length > 0}
-			<p class="muted">{t('groups.admins', { names: adminNames(group.admins) })}</p>
-			{#if !isGroupAdmin}
-				<!-- #329: report or block a group admin of this group (the people a member can see). -->
-				<ul class="rows people" aria-label={t('safety.person.groupAdmins')}>
-					{#each group.admins.filter((a) => a.id !== app.auth.user?.id) as a (a.id)}
-						<li><span class="name">{a.name}</span><PersonSafety userId={a.id} name={a.name} groupId={standing === 'pending' ? undefined : id} /></li>
-					{/each}
-				</ul>
-			{/if}
-		{:else}
-			<p class="muted">{t('groups.noAdmins')}</p>
-		{/if}
-		{#if error}<p class="error" role="alert">{error}</p>{/if}
-		<p class="notice" role="status">{notice}</p>
+<LoadState resource={group} errorText={loadErrorText} notFound={{ title: t('groups.title'), text: t('groups.page.gone'), action: { label: t('groups.page.back'), href: '/community?tab=groups' } }}>
+	{#snippet children(g)}
+			<div class="group">
+				<PageHead title={g.name} back="/community?tab=groups" backLabel={t('groups.page.back')} big sub={subLine(g)}>
+					{#snippet actions()}
+						{#if isAdmin}<Button variant="plain" href={`/groups/${id}/admin`}>{t('groups.page.manage')}</Button>{/if}
+					{/snippet}
+				</PageHead>
+				{#if g.description}<p class="description">{g.description}</p>{/if}
+				<div class="faces">
+					{#if g.admins.length > 0}
+						<FaceStack people={g.admins.map((a) => ({ name: a.name }))} label={t('groups.admins', { names: adminNames(g.admins) })} />
+						<span class="muted">{t('groups.admins', { names: adminNames(g.admins) })}</span>
+					{:else}
+						<span class="muted">{t('groups.noAdmins')}</span>
+					{/if}
+					{#if isAdmin}<span class="push"><Button href={`/groups/${id}/invites`}>{t('groups.page.invite')}</Button></span>{/if}
+				</div>
+				{#if error}<p class="error" role="alert">{error}</p>{/if}
 
-		{#if standing === 'pending'}
-			<p>{t('groups.request.intro')}</p>
-			<p class="muted">{t('groups.join.privacy')}</p>
-			<div class="actions">
-				<Button variant="primary" disabled={busy} onclick={accept}>{t('groups.request.accept')}</Button>
-			</div>
-		{/if}
-
-		{#if standing !== 'pending'}
-			<!-- #187: a class's assignments; the group admins are its teachers. -->
-			<GroupAssignments groupId={id} teacher={isGroupAdmin} />
-			<!-- #335: members' shared milestones and what the learner shares. -->
-			{#if app.session?.permissions.can('shareActivity') ?? true}
-				<GroupFeed groupId={id} />
-			{/if}
-		{/if}
-
-		{#if isGroupAdmin}
-			<Section title={t('groups.settings.title')} level={2}>
-				<form class="stack" onsubmit={save}>
-					<Field label={t('groups.field.description')} multiline bind:value={description} maxlength={500} />
-					<label class="check">
-						<input type="checkbox" bind:checked={locked} />
-						<span>{t('groups.field.locked')}</span>
-					</label>
-					<p class="muted">{t('groups.field.lockedHint')}</p>
-					<Button type="submit" disabled={busy}>{t('groups.settings.save')}</Button>
-				</form>
-			</Section>
-
-			<Section title={t('groups.members.title')} level={2}>
-				<form class="stack" onsubmit={ask}>
-					<Field label={t('groups.members.username')} hint={t('groups.members.askHint')} bind:value={username}
-						bind:element={usernameInput} autocomplete="off" autocapitalize="off" spellcheck="false" />
-					<Button type="submit" disabled={busy || username.trim() === ''}>{t('groups.members.ask')}</Button>
-				</form>
-				<ul class="rows" aria-label={t('groups.members.title')}>
-					{#each members as m (m.id)}
-						<li>
-							<span class="name">{m.username}</span>
-							<Chip>{roleLabel(m.role)}</Chip>
-							{#if m.status === 'pending'}<Chip>{statusLabel(m.status)}</Chip>{/if}
-							{#if m.joinedAt}<span class="muted">{t('groups.members.joined', { date: formatDate(m.joinedAt) })}</span>{/if}
-							{#if removable(m, app.auth.user?.id)}
-								<Button disabled={busy} tone="danger" aria-label={t('groups.members.removeNamed', { name: m.username })}
-									onclick={() => remove(m)}>{m.status === 'pending' ? t('groups.members.withdraw') : t('groups.members.remove')}</Button
-								>
-							{/if}
-							{#if m.id !== app.auth.user?.id}
-								<PersonSafety userId={m.id} name={m.username} groupId={m.status === 'active' ? id : undefined} />
-							{/if}
-						</li>
-					{/each}
-				</ul>
-			</Section>
-
-			<GroupActivity groupId={id} />
-
-			<GroupInvites groupId={id} />
-			<AnnouncementsManager scope={{ kind: 'group', groupId: id }} />
-
-			<GroupPermissionsNarrow groupId={id} />
-			<ScopedDictionaries groupId={id} />
-
-			<ReportsQueue scope={{ kind: 'group', groupId: id }} />
-			<CorrectionQueue scope={{ kind: 'group', groupId: id }} />
-			<DefaultsEditor scope={{ kind: 'group', groupId: id }} />
-		{/if}
-
-		{#if standing !== 'pending' && leaveOffered(standing, group.locked)}
-			<div class="leave">
-				{#if confirmLeave}
-					<p>{t('groups.leave.confirm', { name: group.name })}</p>
-					<div class="actions">
-						<Button tone="danger" disabled={busy} onclick={leave}>{t('groups.leave.submit')}</Button>
-						<Button disabled={busy} onclick={() => (confirmLeave = false)}>{t('common.action.cancel')}</Button>
-					</div>
+				{#if standing === 'pending'}
+					<Section title={t('groups.request.intro')}>
+						<p class="muted">{t('groups.join.privacy')}</p>
+						<Button variant="primary" wide disabled={busy} onclick={accept}>{t('groups.request.accept')}</Button>
+						<ActionPair quiet={{ label: t('groups.invite.noThanks'), onclick: decline, disabled: busy }} />
+					</Section>
 				{:else}
-					<Button tone="danger" disabled={busy} onclick={() => (confirmLeave = true)}>{t('groups.leave.submit')}</Button>
+					<Tabs
+						label={g.name}
+						tabs={[
+							{ id: 'now', label: t('groups.page.tab.now') },
+							{ id: 'shared', label: t('groups.page.tab.shared') },
+							{ id: 'members', label: t('groups.page.tab.members') }
+						]}
+						bind:selected={tab}
+					>
+						{#snippet panel(which)}
+							<div class="panel">
+								{#if which === 'now'}
+									{#if live}<ChallengeCard challenge={live} />{/if}
+									<GroupAssignments groupId={id} />
+									{#if isAdmin}<Row label={t('groups.admin.class')} sub={t('groups.admin.classSub')} href={`/groups/${id}/class`} />{/if}
+									{#if shareActivity}<GroupFeed groupId={id} latest />{/if}
+									{#if canStart}
+										<Button icon="add" onclick={() => (starting = true)}>{t('challenges.create.title')}</Button>
+									{/if}
+								{:else if which === 'shared'}
+									{#if decks === null}
+										<p class="muted" role="status">{t('groups.loading')}</p>
+									{:else if decks.length === 0}
+										<StateNote kind="empty" layout="inline" title={t('groups.page.sharedNone')} text={t('groups.page.sharedNoneText')} />
+									{:else}
+										{#each decks as d (d.id)}
+											<Row
+												label={d.name}
+												sub={[d.author, t('community.shared.words', { count: d.wordCount }), d.rating && d.rating.count > 0 ? `★ ${formatRating(d.rating.average)}` : '']
+													.filter(Boolean)
+													.join(' · ')}
+												href={`/flashcards/shared/${d.id}`}
+											/>
+										{/each}
+									{/if}
+								{:else if isAdmin}
+									{#if members === null}
+										<p class="muted" role="status">{t('groups.loading')}</p>
+									{:else}
+										{#each members as m (m.id)}
+											<Row label={m.id === me ? t('groups.members.you', { name: m.username }) : m.username} value={m.status === 'pending' ? statusLabel(m.status) : roleLabel(m.role)}>
+												{#snippet lead()}<Avatar name={m.username} />{/snippet}
+												{#snippet trail()}
+													{#if m.id !== me}<PersonMenu userId={m.id} name={m.username} groupId={m.status === 'active' ? id : undefined} />{/if}
+												{/snippet}
+											</Row>
+										{/each}
+										<Row label={t('groups.admin.manage')} sub={t('groups.admin.manageSub')} href={`/groups/${id}/manage`} />
+									{/if}
+								{:else}
+									<p class="muted">{t('groups.page.membersHidden')}</p>
+									{#each g.admins as a (a.id)}
+										<Row label={a.id === me ? t('groups.members.you', { name: a.name }) : a.name} value={roleLabel('groupAdmin')}>
+											{#snippet lead()}<Avatar name={a.name} />{/snippet}
+											{#snippet trail()}
+												{#if a.id !== me}<PersonMenu userId={a.id} name={a.name} groupId={id} />{/if}
+											{/snippet}
+										</Row>
+									{/each}
+								{/if}
+							</div>
+						{/snippet}
+					</Tabs>
+
+					{#if leaveOffered(standing!, g.locked)}
+						<ActionPair quiet={{ label: t('groups.leave.submit'), onclick: () => (leaving = true), disabled: busy }} />
+					{:else if standing === 'member' && g.locked}
+						<p class="muted">{t('groups.leave.locked')}</p>
+					{/if}
 				{/if}
 			</div>
-		{:else if standing === 'member' && group.locked}
-			<p class="muted leave">{t('groups.leave.locked')}</p>
-		{:else if standing === 'pending'}
-			<div class="leave">
-				<Button tone="danger" disabled={busy} onclick={leave}>{t('groups.request.decline')}</Button>
-			</div>
-		{/if}
-	</div>
-{:else}
-	<p role="status">{t('groups.loading')}</p>
-{/if}
+			<ConfirmSheet
+				bind:open={leaving}
+				title={t('groups.leave.title', { name: g.name })}
+				text={t('groups.leave.confirm', { name: g.name })}
+				confirmLabel={t('groups.leave.submit')}
+				{busy}
+				{error}
+				onconfirm={() => void leave()}
+			/>
+			{#if starting}
+				<ChallengeNew bind:open={starting} groups={challenges?.groups.filter((x) => x.canCreate) ?? []} groupId={id}
+					oncreated={(cid) => void goto(`/challenges/${cid}`)} />
+			{/if}
+	{/snippet}
+</LoadState>
 
 <style>
 	.group {
+		display: grid;
+		gap: var(--space-4);
 		max-width: 40rem;
 	}
-
-	h1 {
-		margin: 0 0 var(--space-2);
-		overflow-wrap: anywhere;
-	}
-
-	.back {
-		margin: 0 0 var(--space-2);
-	}
-
 	.description {
+		margin: 0;
 		white-space: pre-line;
 		overflow-wrap: anywhere;
 	}
-
-	.tags,
-	.actions {
+	.faces {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-2);
 		align-items: center;
+		gap: var(--space-3);
 	}
-
-	.stack {
+	.push {
+		margin-inline-start: auto;
+	}
+	.panel {
 		display: grid;
 		gap: var(--space-3);
-		max-width: 26rem;
-		margin-bottom: var(--space-4);
+		padding-block-start: var(--space-3);
 	}
-
-	.check {
-		display: flex;
-		gap: var(--space-2);
-		align-items: center;
-		min-height: 44px;
-	}
-
-	.rows {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: var(--space-2);
-	}
-
-	.rows li {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		align-items: center;
-	}
-
-	.people {
-		margin-bottom: var(--space-3);
-	}
-
-	.name {
-		font-weight: var(--weight-strong);
-		overflow-wrap: anywhere;
-	}
-
-	.leave {
-		margin-top: var(--space-6);
-	}
-
 	.muted {
+		margin: 0;
 		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
-
-	.notice:empty {
-		display: none;
-	}
-
 	.error {
+		margin: 0;
 		color: var(--readable-bad);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
 	}
 </style>

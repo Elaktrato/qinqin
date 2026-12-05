@@ -1,12 +1,16 @@
 <script lang="ts">
-	// A group's activity for its group admins (#315, docs/contracts/user-overview/): each active member's days since
-	// they last studied and their reviews in the last 7 and 30 days. Numbers only, what members agreed to on joining.
+	// Member activity for a group's admins (#315, docs/contracts/user-overview/; #364 MemberActivity board): numbers only,
+	// what members agreed to on joining — each active member's last study day and their reviews in the last 7 and 30
+	// days, filtered and sorted, 50 at a time.
+	//
+	// API: <GroupActivity groupId />
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { getGroupOverview, type GroupSort, type OverviewMember } from '#lib/api/overview.ts';
-	import { GROUP_SORTS, PAGE_SIZE, inactiveOptions, reviewsLine, sinceLabel, sortOptions } from '#lib/admin/overviewView.ts';
+	import { GROUP_SORTS, PAGE_SIZE, inactiveOptions, sinceLabel, sortOptions } from '#lib/admin/overviewView.ts';
+	import Avatar from '#lib/frame/Avatar.svelte';
 	import { t } from '#lib/i18n/index.ts';
-	import { Button, Chip, Section, Select } from '#lib/ui/index.ts';
-	import { roleLabel } from './rules';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import { Button, InlineChoice, Row, Select, StateNote } from '#lib/ui/index.ts';
 
 	let { groupId }: { groupId: number } = $props();
 
@@ -49,82 +53,48 @@
 	});
 </script>
 
-<Section title={t('groups.activity.title')} level={2}>
-	<p class="muted">{t('groups.activity.intro')}</p>
-	<div class="filters">
-		<Select label={t('admin.overview.filter.activity')} bind:value={inactive} options={inactiveOptions()} />
-		<Select label={t('admin.overview.sort.label')} bind:value={sort} options={sortOptions(GROUP_SORTS)} />
-		<Select
-			label={t('admin.overview.order.label')}
-			bind:value={order}
-			options={[
-				{ value: 'asc', label: t('admin.overview.order.asc') },
-				{ value: 'desc', label: t('admin.overview.order.desc') }
-			]}
-		/>
-	</div>
-	{#if error}<p class="error" role="alert">{error}</p>{/if}
-	{#if loaded}
-		<p class="muted" aria-live="polite">{t('admin.overview.count', { count: total })}</p>
-		{#if members.length === 0}
-			<p>{t('admin.overview.empty')}</p>
-		{:else}
-			<ul class="rows" aria-label={t('groups.activity.title')} data-testid="group-activity">
-				{#each members as m (m.id)}
-					<li>
-						<div class="head">
-							<span class="name">{m.username}</span>
-							<Chip>{roleLabel(m.role)}</Chip>
-						</div>
-						<p>{sinceLabel(m.activity)} · {reviewsLine(m.activity)}</p>
-					</li>
-				{/each}
-			</ul>
-			{#if members.length < total}
-				<Button disabled={busy} onclick={() => load(true)}>{t('admin.overview.more')}</Button>
-			{/if}
+<p class="quiet">{t('groups.activity.short')}</p>
+<div class="filters">
+	<Select label={t('admin.overview.filter.activity')} bind:value={inactive} options={inactiveOptions()} />
+	<Select label={t('admin.overview.sort.label')} bind:value={sort} options={sortOptions(GROUP_SORTS)} />
+	<InlineChoice label={t('admin.overview.order.label')} bind:value={order}
+		options={[{ value: 'asc', label: t('admin.overview.order.asc') }, { value: 'desc', label: t('admin.overview.order.desc') }]} />
+</div>
+{#if error}<p class="error" role="alert">{error}</p>{/if}
+{#if loaded}
+	<p class="quiet" aria-live="polite">{t('admin.overview.count', { count: total })}</p>
+	{#if members.length === 0}
+		<StateNote kind="empty" layout="inline" title={t('admin.overview.empty')} />
+	{:else}
+		<div data-testid="group-activity">
+			{#each members as m (m.id)}
+				<Row label={m.username} sub={sinceLabel(m.activity)}
+					value={t('groups.activity.numbers', { week: formatNumber(m.activity.reviews7), month: formatNumber(m.activity.reviews30) })}>
+					{#snippet lead()}<Avatar name={m.username} />{/snippet}
+				</Row>
+			{/each}
+		</div>
+		{#if members.length < total}
+			<Button disabled={busy} onclick={() => load(true)}>{t('admin.overview.more')}</Button>
 		{/if}
 	{/if}
-</Section>
+{/if}
 
 <style>
 	.filters {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
 		gap: var(--space-3);
-		margin-bottom: var(--space-3);
 	}
-	.rows {
-		list-style: none;
+	.quiet,
+	.error {
 		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: var(--space-2);
+		font-size: var(--font-size-s);
 	}
-	.rows li {
-		padding: var(--space-2) 0;
-		border-bottom: 1px solid var(--hair);
-	}
-	.rows p {
-		margin: var(--space-1) 0 0;
-		overflow-wrap: anywhere;
-	}
-	.head {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		align-items: center;
-	}
-	.name {
-		font-weight: var(--weight-strong);
-		overflow-wrap: anywhere;
-	}
-	.muted {
+	.quiet {
 		color: var(--readable-muted);
 	}
 	.error {
 		color: var(--readable-bad);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
 	}
 </style>
