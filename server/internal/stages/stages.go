@@ -77,6 +77,41 @@ func Char(score float64) Stage {
 	}
 }
 
+// Grammar is the stage of a grammar point (#360): a learned point's FSRS schedule through the word rule; a point
+// practised but not learned yet is New; a point never practised is not studied.
+func Grammar(practised, learned bool, state int, stability float64) Stage {
+	switch {
+	case learned:
+		return Word(true, state, stability)
+	case practised:
+		return New
+	default:
+		return None
+	}
+}
+
+// ScriptKnownBox is the trainer's box from which a script letter counts as known (Young).
+const ScriptKnownBox = 3
+
+// Script is the stage of a script letter (#360) from the trainer's Leitner box (0-5): unseen is not studied, box 0
+// New, 1-2 Learning, 3 Young (known), 4 Mature, 5 and up Mastered.
+func Script(seen bool, box int) Stage {
+	switch {
+	case !seen:
+		return None
+	case box <= 0:
+		return New
+	case box < ScriptKnownBox:
+		return Learning
+	case box == ScriptKnownBox:
+		return Young
+	case box == ScriptKnownBox+1:
+		return Mature
+	default:
+		return Mastered
+	}
+}
+
 // MatureOrBeyond reports Mature or Mastered.
 func MatureOrBeyond(s Stage) bool { return s == Mature || s == Mastered }
 

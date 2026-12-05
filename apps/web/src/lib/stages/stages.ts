@@ -69,6 +69,30 @@ export function charStage(score: number): Stage {
 	return 'mastered';
 }
 
+/**
+ * grammarStage is the stage of a grammar point (#360): a learned point's FSRS schedule (its review state) through
+ * the word rule; a point practised but not learned yet is New; a point never practised is not studied.
+ */
+export function grammarStage(practised: boolean, schedule: { state: number; stability: number } | null): Stage {
+	if (schedule !== null) return wordStage(schedule);
+	return practised ? 'new' : 'none';
+}
+
+/** The scripts trainer's box from which a letter counts as known (its Young). */
+export const SCRIPT_KNOWN_BOX = 3;
+
+/**
+ * scriptStage is the stage of a script letter (#360) from the trainer's Leitner box (0–5; null = never answered):
+ * box 0 New, 1–2 Learning, 3 Young (known), 4 Mature, 5 Mastered.
+ */
+export function scriptStage(box: number | null): Stage {
+	if (box === null) return 'none';
+	if (box <= 0) return 'new';
+	if (box < SCRIPT_KNOWN_BOX) return 'learning';
+	if (box === SCRIPT_KNOWN_BOX) return 'young';
+	return box === SCRIPT_KNOWN_BOX + 1 ? 'mature' : 'mastered';
+}
+
 /** isMatureOrBeyond: Mature or Mastered (what the weekly summary and milestones count as "mature"). */
 export function isMatureOrBeyond(stage: Stage): boolean {
 	return stage === 'mature' || stage === 'mastered';

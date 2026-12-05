@@ -35,6 +35,24 @@ type fixture struct {
 		} `json:"cases"`
 	} `json:"characters"`
 	MatureOrBeyond map[Stage]bool `json:"matureOrBeyond"`
+	Grammar        struct {
+		Cases []struct {
+			Name      string `json:"name"`
+			Practised bool   `json:"practised"`
+			Schedule  *struct {
+				State     int     `json:"state"`
+				Stability float64 `json:"stability"`
+			} `json:"schedule"`
+			Expect Stage `json:"expect"`
+		} `json:"cases"`
+	} `json:"grammar"`
+	Scripts struct {
+		KnownBox int `json:"knownBox"`
+		Cases    []struct {
+			Box    *int  `json:"box"`
+			Expect Stage `json:"expect"`
+		} `json:"cases"`
+	} `json:"scripts"`
 }
 
 func load(t *testing.T) fixture {
@@ -47,7 +65,7 @@ func load(t *testing.T) fixture {
 	if err := json.Unmarshal(raw, &f); err != nil {
 		t.Fatal(err)
 	}
-	if f.Version != 1 || f.Rule != "stages/stages" {
+	if f.Version != 2 || f.Rule != "stages/stages" {
 		t.Fatalf("fixture %d %q", f.Version, f.Rule)
 	}
 	return f
@@ -99,6 +117,35 @@ func TestCharOutsideTheRange(t *testing.T) {
 	for score, want := range map[float64]Stage{-5: None, math.NaN(): None, 140: Mastered, 0.5: None} {
 		if got := Char(score); got != want {
 			t.Errorf("Char(%v) = %s, want %s", score, got, want)
+		}
+	}
+}
+
+func TestGrammarAndScriptStages(t *testing.T) {
+	f := load(t)
+	if len(f.Grammar.Cases) == 0 || len(f.Scripts.Cases) == 0 {
+		t.Fatal("fixture has no grammar or script cases")
+	}
+	for _, c := range f.Grammar.Cases {
+		learned := c.Schedule != nil
+		state, stability := 0, 0.0
+		if learned {
+			state, stability = c.Schedule.State, c.Schedule.Stability
+		}
+		if got := Grammar(c.Practised, learned, state, stability); got != c.Expect {
+			t.Errorf("grammar %s: %s, want %s", c.Name, got, c.Expect)
+		}
+	}
+	if ScriptKnownBox != f.Scripts.KnownBox {
+		t.Errorf("ScriptKnownBox %d, want %d", ScriptKnownBox, f.Scripts.KnownBox)
+	}
+	for _, c := range f.Scripts.Cases {
+		seen, box := c.Box != nil, 0
+		if seen {
+			box = *c.Box
+		}
+		if got := Script(seen, box); got != c.Expect {
+			t.Errorf("script box %v: %s, want %s", c.Box, got, c.Expect)
 		}
 	}
 }

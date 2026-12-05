@@ -1,6 +1,7 @@
 // The trainer's progress: derived from the workspace's `script` events, never stored (spec 2026-11-26). One
 // Leitner-style box per item. It is not FSRS and not a flashcard: the study queue never sees it.
 
+import { SCRIPT_KNOWN_BOX } from '$lib/stages/stages';
 import { parseScriptEvent } from './events';
 import type { ScriptItem } from './types';
 
@@ -11,7 +12,7 @@ export const DAY = 24 * 60 * MINUTE;
 export const INTERVALS: readonly number[] = [MINUTE, 10 * MINUTE, DAY, 3 * DAY, 7 * DAY, 21 * DAY];
 export const MAX_BOX = INTERVALS.length - 1;
 /** From this box on an item counts as known. */
-export const KNOWN_BOX = 3;
+export const KNOWN_BOX = SCRIPT_KNOWN_BOX;
 
 export interface ItemState {
 	box: number;

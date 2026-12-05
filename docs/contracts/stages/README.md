@@ -22,6 +22,13 @@ derived from the study history every time. Screens never compute a stage themsel
   contain the glyph). A score of 0 is not studied even when a card was reviewed (its stability rounds to no memory).
   80, the lower edge of Mastered, is `masteryThreshold`: the same edge as the deck "mastered" number
   (`decks/README.md`: a word whose card scores 80 or more), which is unchanged.
+- **Grammar points** (#360; the grammar list's marks and a point's stage line) use the point's review schedule
+  (`studycore/grammarReview`: the FSRS replay of its runs from the run that learned it) through the word rule. A
+  point practised but not learned yet (no run of 80 % or more) is New; a point never practised is not studied.
+- **Script letters** (#360; the scripts chart's marks) use the scripts trainer's Leitner box (0–5,
+  `features/scripts/progress.ts`): a letter never answered is not studied, box 0 New, 1–2 Learning, 3 Young (the
+  trainer's "known", `knownBox`), 4 Mature, 5 Mastered. The trainer stays outside FSRS; only its marks use the scale.
+  Fixture cases: `grammar`, `scripts`.
 - **Mature or beyond** (`matureOrBeyond`): the weekly summary's "words reaching mature" and the milestones count
   Mature and Mastered together, as they did before Mastered existed (stability 21 days or more).
 - The review forecast (`stats/README.md`) keeps its series Learning, Young and Mature: a Mastered card is drawn as
@@ -35,3 +42,7 @@ map's former names (Started, Growing, Solid, Learned) are gone.
 Ruling: Mastered words need 180 days of stability, characters a score of 80 — the design's meanings; a score of 80
 is about 112 days of stability on one card, so a mastered character is not the same bar as a mastered word — cost:
 the two Mastered counts can differ for one word.
+
+Ruling (#360): grammar points and script letters join the one scale — the grammar list and the scripts chart draw
+stage marks (design §6) — cost: a script letter's Mastered (three weeks in the last box) is a lighter bar than a
+word's, as for characters.
