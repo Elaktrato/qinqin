@@ -690,6 +690,8 @@
 			<UndoStrip message="Card suspended" onaction={noop} floating={false} duration={0} />
 			<Banner heading="New version" actionLabel="Reload" onaction={noop} dismissLabel="Dismiss" ondismiss={noop}><p>qinqin 0.11.1 is ready.</p></Banner>
 			<Banner tone="important" heading="Maintenance"><p>Read-only until 22:30. Your reviews wait on this phone.</p></Banner>
+			<Banner heading="Mei nudged you" actionLabel="Study now" actionHref="#study" dismissLabel="Dismiss" ondismiss={noop}
+				queue={{ text: '2 of 5', nextLabel: 'Next', onnext: noop }}><p>Ten minutes before bed?</p></Banner>
 		</div>
 	</section>
 

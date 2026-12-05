@@ -5,7 +5,6 @@
 	import { onMount } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import Msg from '#lib/ui/Msg.svelte';
-	import EmailBanner from '#lib/account/EmailBanner.svelte';
 	import StartOffer from '#lib/starter/StartOffer.svelte';
 	import LevelCheckOffer from '#lib/placement/LevelCheckOffer.svelte';
 	import HomeMilestones from '#lib/milestones/HomeMilestones.svelte';
@@ -64,7 +63,6 @@
 <div class="page-body home">
 	<h1 class="visually-hidden">{t('nav.home')}</h1>
 
-	<EmailBanner />
 	<StartOffer />
 	<HomeHead />
 	<LevelCheckOffer />

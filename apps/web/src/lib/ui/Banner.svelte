@@ -12,6 +12,8 @@
 	//   dismissLabel  the dismiss button's name; with ondismiss, the button shows
 	//   ondismiss     called when the reader dismisses the banner
 	//   actionLabel   the one action ("Reload", "Add"); with actionHref a link, with onaction a button
+	//   queue         one banner of several shown one at a time (#365 Banners board): { text ("1 of 3"), nextLabel,
+	//                 onnext } — the place in words and a "Next" button that shows the following one
 	import type { Snippet } from 'svelte';
 	import Button from './Button.svelte';
 	import IconButton from './IconButton.svelte';
@@ -25,9 +27,10 @@
 		actionLabel?: string;
 		actionHref?: string;
 		onaction?: () => void;
+		queue?: { text: string; nextLabel: string; onnext: () => void } | null;
 		children?: Snippet;
 	};
-	let { tone = 'info', heading, label, dismissLabel = '', ondismiss, actionLabel, actionHref, onaction, children }: Props =
+	let { tone = 'info', heading, label, dismissLabel = '', ondismiss, actionLabel, actionHref, onaction, queue = null, children }: Props =
 		$props();
 </script>
 
@@ -36,8 +39,16 @@
 	<div class="content">
 		{#if heading}<p class="heading">{heading}</p>{/if}
 		{#if children}<div class="text">{@render children()}</div>{/if}
-		{#if actionLabel && (actionHref || onaction)}
-			<Button variant="plain" href={actionHref} onclick={onaction}>{actionLabel}</Button>
+		{#if (actionLabel && (actionHref || onaction)) || queue}
+			<div class="foot">
+				{#if actionLabel && (actionHref || onaction)}
+					<Button variant="plain" href={actionHref} onclick={onaction}>{actionLabel}</Button>
+				{/if}
+				{#if queue}
+					<span class="place">{queue.text}</span>
+					<Button variant="plain" tone="muted" onclick={queue.onnext}>{queue.nextLabel}</Button>
+				{/if}
+			</div>
 		{/if}
 	</div>
 	{#if ondismiss && dismissLabel}
@@ -89,6 +100,16 @@
 	}
 	.text :global(p) {
 		margin: 0;
+	}
+	.foot {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3);
+	}
+	.place {
+		font-size: var(--font-size-xs);
+		color: var(--readable-muted);
 	}
 	.content :global(.button.plain) {
 		min-height: 2rem;
