@@ -5,13 +5,13 @@ import { createRawSnippet } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
-vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()), afterNavigate: vi.fn() }));
+vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()), afterNavigate: vi.fn(), beforeNavigate: vi.fn() }));
 vi.mock('$lib/api/client', async (importOriginal) => ({
 	...(await importOriginal<typeof import('$lib/api/client')>()),
 	api: vi.fn(() => Promise.resolve([]))
 }));
 
-import { goto } from '$app/navigation';
+import { beforeNavigate, goto } from '$app/navigation';
 import { fireEvent } from '@testing-library/svelte';
 import { api } from '$lib/api/client';
 import { createAppContext, type AppContext } from '$lib/context/app.svelte';
@@ -70,6 +70,17 @@ describe('layout auth guard', () => {
 		const { queryByText } = mountAt('/login', 'tok');
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/', { replaceState: true }));
 		expect(queryByText('page body')).toBeNull();
+	});
+
+	it('notes the first client navigation, so the first page knows it came first (#356: /study opens the modal)', async () => {
+		const { findByText } = mountAt('/search', 'tok');
+		await findByText('page body');
+		expect(app.navigated).toBe(false);
+		const hook = vi.mocked(beforeNavigate).mock.calls[0][0] as (nav: { type: string }) => void;
+		hook({ type: 'leave' });
+		expect(app.navigated).toBe(false);
+		hook({ type: 'link' });
+		expect(app.navigated).toBe(true);
 	});
 
 	it('renders a private page for a signed-in user and does not redirect', async () => {
