@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"qinqin/internal/dbtest"
+	"qinqin/internal/dbx"
 	"qinqin/internal/study"
 	"qinqin/internal/study/rows"
 )
@@ -162,7 +163,7 @@ func card(t *testing.T, ws int64, id string, entry int) rows.Row {
 	return decodeBody(t, rows.Cards, body, ws, "2026-01-01T00:00:00Z")
 }
 
-func apply(t *testing.T, q study.Querier, user int64, r rows.Row, at string, deleted bool) bool {
+func apply(t *testing.T, q dbx.Execer, user int64, r rows.Row, at string, deleted bool) bool {
 	t.Helper()
 	defer clockAt(t, at)()
 	ok, err := study.Apply(context.Background(), q, user, r, ts(t, at), deleted)

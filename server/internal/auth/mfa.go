@@ -11,6 +11,7 @@ import (
 	"strings"
 	"time"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/secretbox"
 )
 
@@ -155,7 +156,7 @@ func (m *MFA) ConfirmTOTP(ctx context.Context, userID int64, code string, at tim
 }
 
 // HasTOTP reports whether the user has a confirmed authenticator.
-func HasTOTP(ctx context.Context, ex querier, userID int64) (bool, error) {
+func HasTOTP(ctx context.Context, ex dbx.Querier, userID int64) (bool, error) {
 	var n int
 	err := ex.QueryRowContext(ctx, `SELECT COUNT(*) FROM mfa_totp WHERE user_id = ? AND confirmed_at IS NOT NULL`, userID).Scan(&n)
 	return n > 0, err
@@ -196,7 +197,7 @@ func (m *MFA) VerifyTOTP(ctx context.Context, userID int64, code string, at time
 
 // RemoveTOTP deletes the user's authenticator, and the recovery codes unless
 // a passkey still needs them (#156).
-func RemoveTOTP(ctx context.Context, ex execer, userID int64) error {
+func RemoveTOTP(ctx context.Context, ex dbx.Execer, userID int64) error {
 	if _, err := ex.ExecContext(ctx, `DELETE FROM mfa_totp WHERE user_id = ?`, userID); err != nil {
 		return fmt.Errorf("remove totp: %w", err)
 	}
@@ -239,7 +240,7 @@ func recoveryHash(norm string) string {
 	return hex.EncodeToString(sum[:])
 }
 
-func replaceRecoveryCodes(ctx context.Context, ex execer, userID int64, hashes []string) error {
+func replaceRecoveryCodes(ctx context.Context, ex dbx.Execer, userID int64, hashes []string) error {
 	if _, err := ex.ExecContext(ctx, `DELETE FROM mfa_recovery_codes WHERE user_id = ?`, userID); err != nil {
 		return fmt.Errorf("drop recovery codes: %w", err)
 	}
@@ -290,7 +291,7 @@ func UseRecoveryCode(ctx context.Context, sqlDB *sql.DB, userID int64, input str
 }
 
 // RecoveryCodesLeft counts the user's unused recovery codes.
-func RecoveryCodesLeft(ctx context.Context, ex querier, userID int64) (int, error) {
+func RecoveryCodesLeft(ctx context.Context, ex dbx.Querier, userID int64) (int, error) {
 	var n int
 	err := ex.QueryRowContext(ctx, `SELECT COUNT(*) FROM mfa_recovery_codes WHERE user_id = ? AND used_at IS NULL`, userID).Scan(&n)
 	return n, err
@@ -312,7 +313,7 @@ func (st MFAState) SecondStep() bool { return st.TOTP || st.Passkeys > 0 }
 
 // LoadMFAState reads the user's methods. Email counts only as the flag; the
 // caller decides whether the address is verified and mail is configured.
-func LoadMFAState(ctx context.Context, ex querier, userID int64) (MFAState, error) {
+func LoadMFAState(ctx context.Context, ex dbx.Querier, userID int64) (MFAState, error) {
 	var st MFAState
 	var email int
 	if err := ex.QueryRowContext(ctx, `SELECT mfa_email FROM users WHERE id = ?`, userID).Scan(&email); err != nil {
@@ -335,7 +336,7 @@ func LoadMFAState(ctx context.Context, ex querier, userID int64) (MFAState, erro
 }
 
 // SetMFAEmail turns the email method on or off for the user.
-func SetMFAEmail(ctx context.Context, ex execer, userID int64, on bool) error {
+func SetMFAEmail(ctx context.Context, ex dbx.Execer, userID int64, on bool) error {
 	v := 0
 	if on {
 		v = 1
@@ -350,7 +351,7 @@ func SetMFAEmail(ctx context.Context, ex execer, userID int64, on bool) error {
 // recovery codes, the email method flag), deletes their sessions and access tokens
 // and their pending reset links, in the caller's transaction.
 // It returns how many sessions and tokens it revoked.
-func ResetMFA(ctx context.Context, ex execer, userID int64) (sessions, tokens int64, err error) {
+func ResetMFA(ctx context.Context, ex dbx.Execer, userID int64) (sessions, tokens int64, err error) {
 	if _, err := removePasskeys(ctx, ex, userID); err != nil {
 		return 0, 0, err
 	}
@@ -407,7 +408,7 @@ func (m *MFA) Rotate(ctx context.Context) (int, error) {
 // CountMailDependents counts the users whose only second step is email (the
 // email method is on, or enforcement applies to a verified address) and who
 // have no authenticator: they cannot sign in while mail is down.
-func CountMailDependents(ctx context.Context, ex querier, enforced bool) (int, error) {
+func CountMailDependents(ctx context.Context, ex dbx.Querier, enforced bool) (int, error) {
 	var n int
 	err := ex.QueryRowContext(ctx, `
 		SELECT COUNT(*) FROM users u

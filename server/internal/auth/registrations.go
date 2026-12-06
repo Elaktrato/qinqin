@@ -8,6 +8,7 @@ import (
 	"slices"
 	"time"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/model"
 )
 
@@ -295,7 +296,7 @@ func pruneRegistrations(ctx context.Context, sqlDB *sql.DB, at time.Time) error 
 
 // pendingHash is the password hash of a live waiting sign-up with exactly
 // this username ("" for none).
-func pendingHash(ctx context.Context, q querier, username string) (string, error) {
+func pendingHash(ctx context.Context, q dbx.Querier, username string) (string, error) {
 	var hash string
 	err := q.QueryRowContext(ctx, `SELECT hash FROM registration_requests WHERE username = ? AND expires_at > ?`,
 		username, now()).Scan(&hash)
@@ -306,7 +307,7 @@ func pendingHash(ctx context.Context, q querier, username string) (string, error
 }
 
 // usernameWaiting reports whether a live waiting sign-up holds the name.
-func usernameWaiting(ctx context.Context, q querier, name string) (bool, error) {
+func usernameWaiting(ctx context.Context, q dbx.Querier, name string) (bool, error) {
 	var one int
 	err := q.QueryRowContext(ctx, `SELECT 1 FROM registration_requests WHERE username_key = ? AND expires_at > ?`,
 		model.UsernameKey(name), now()).Scan(&one)
