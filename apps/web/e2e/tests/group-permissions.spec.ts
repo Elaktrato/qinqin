@@ -12,6 +12,9 @@ import { msg } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
+/** A RegExp source matching `text` literally (the de and ja labels hold no metacharacters today; a name may). */
+const literal = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 async function account(server: { url: string }, admin: Api, prefix: string): Promise<{ id: number; username: string; password: string; api: Api }> {
 	const username = `${prefix}-${randomBytes(4).toString('hex')}`;
 	const password = `e2e-${randomBytes(8).toString('hex')}-Pw!`;
@@ -50,10 +53,15 @@ test('a group denies uploads and a group admin turns the theme off; the member s
 	await page.goto('/settings?tab=admin&section=roles');
 	await expect(page.getByRole('heading', { name: msg('groups.permissions.defaults.heading') })).toBeVisible();
 	await page.goto('/settings?tab=admin&section=groups');
-	await page.getByRole('link', { name: new RegExp(`^${name}`) }).click();
+	await page.getByRole('link', { name: new RegExp(`^${literal(name)}`) }).click();
 	await expect(page.getByRole('heading', { name: msg('groups.permissions.heading') })).toBeVisible();
 	const adminSection = page.getByRole('region', { name: msg('groups.permissions.heading') });
-	await adminSection.getByLabel(msg('groups.permissions.key.uploadTexts.label')).selectOption('deny');
+	const uploads = adminSection.getByLabel(msg('groups.permissions.key.uploadTexts.label'));
+	await expect(uploads).toBeEnabled();
+	// The section's status is in the accessibility tree, empty, before the change (#446): a live region created
+	// with its text is not announced.
+	await expect(adminSection.getByRole('status')).toHaveText('');
+	await uploads.selectOption('deny');
 	// The section's own status, word for word ("Saved." is also the start of other statuses on the page).
 	await expect(adminSection.getByRole('status')).toHaveText(msg('groups.permissions.saved'));
 	await expectNoSidewaysScroll(page, 'a group’s permissions as the server administrator');
@@ -62,12 +70,14 @@ test('a group denies uploads and a group admin turns the theme off; the member s
 	const kimPage = await signedInPage(browser, baseURL!, kim);
 	await kimPage.goto(`/groups/${group.id}/admin/permissions`);
 	const kimSection = kimPage.getByRole('region', { name: msg('groups.permissions.heading') });
-	const theme = kimSection.getByRole('switch', { name: new RegExp(`^${msg('groups.permissions.key.changeTheme.label')}`) });
+	const theme = kimSection.getByRole('switch', { name: new RegExp(`^${literal(msg('groups.permissions.key.changeTheme.label'))}`) });
 	await expect(theme).toHaveAttribute('aria-checked', 'true');
-	await expect(kimSection.getByRole('switch', { name: new RegExp(`^${msg('groups.permissions.key.uploadTexts.label')}`) })).toBeDisabled();
+	await expect(kimSection.getByRole('switch', { name: new RegExp(`^${literal(msg('groups.permissions.key.uploadTexts.label'))}`) })).toBeDisabled();
+	await expect(kimSection.getByRole('status')).toHaveText('');
 	await theme.click();
-	await expect(theme).toHaveAttribute('aria-checked', 'false');
+	// The answer first, then what it stored (the switch shows the change while the save is out, #446).
 	await expect(kimSection.getByRole('status')).toHaveText(msg('groups.permissions.saved'));
+	await expect(theme).toHaveAttribute('aria-checked', 'false');
 	await expectNoSidewaysScroll(kimPage, 'a group’s permissions as its group admin');
 
 	// The member: notes instead of the controls, and the server refuses.
