@@ -117,11 +117,12 @@ func (s *server) handleImportText(w http.ResponseWriter, r *http.Request) {
 		}
 		// A fetch takes the user's one import slot (shared with the
 		// source import), which bounds outbound requests.
-		if !s.startImport(u.ID) {
+		releaseImport, ok := s.imports.acquire(u.ID, 1)
+		if !ok {
 			writeError(w, http.StatusTooManyRequests, "import_busy", "Another import is already running.")
 			return
 		}
-		defer s.endImport(u.ID)
+		defer releaseImport()
 	default:
 		importError(w, r, textimport.ErrBadKind)
 		return
