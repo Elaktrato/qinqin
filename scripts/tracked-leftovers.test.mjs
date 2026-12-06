@@ -35,7 +35,7 @@ test('no tracked file is a node_modules or test-results leftover', () => {
 });
 
 test('.gitignore covers both directories everywhere in the tree', () => {
-	for (const probe of ['node_modules/.vite/vitest/x/results.json', 'apps/web/test-results/.last-run.json', 'apps/extension/node_modules/a']) {
+	for (const probe of ['node_modules/.vite/vitest/x/results.json', 'apps/web/test-results/.last-run.json', 'some/nested/dir/node_modules/a']) {
 		// check-ignore exits 0 when the path is ignored and 1 when it is not (execFileSync throws on 1).
 		assert.doesNotThrow(() => execFileSync('git', ['check-ignore', '--no-index', '-q', probe], { cwd: root }), `${probe} is not ignored`);
 	}
