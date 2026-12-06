@@ -3,8 +3,10 @@ package studyday
 import (
 	"context"
 	"database/sql"
+	"database/sql/driver"
 	"errors"
 	"fmt"
+	"log"
 	"time"
 )
 
@@ -86,8 +88,14 @@ func Set(ctx context.Context, sqlDB *sql.DB, userID int64, zone string, ifUnset 
 	}
 	committed := false
 	defer func() {
-		if !committed {
-			_, _ = conn.ExecContext(context.Background(), "ROLLBACK")
+		if committed {
+			return
+		}
+		if _, err := conn.ExecContext(context.Background(), "ROLLBACK"); err != nil {
+			// The connection may still hold the transaction (and its write
+			// lock): close it rather than return it to the pool (#408).
+			log.Printf("studyday: set zone: rollback: %v", err)
+			_ = conn.Raw(func(any) error { return driver.ErrBadConn }) // always ErrBadConn: the pool drops the connection
 		}
 	}()
 

@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"os"
 	"path/filepath"
 	"slices"
@@ -119,7 +120,11 @@ func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack, storeDir string) (r
 	committed := false
 	defer func() {
 		if !committed && len(stored) > 0 {
-			_ = collectBlobs(context.WithoutCancel(ctx), sqlDB, storeDir, stored)
+			// The import's own error is what the caller gets; a failed
+			// clean-up only leaves orphan files, so it is logged (#408).
+			if cerr := collectBlobs(context.WithoutCancel(ctx), sqlDB, storeDir, stored); cerr != nil {
+				log.Printf("fonts: import font pack %s: remove the stored slices: %v", m.ID, cerr)
+			}
 		}
 	}()
 	for _, sf := range files {

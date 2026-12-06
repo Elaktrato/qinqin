@@ -75,6 +75,15 @@ func (s *Scheduler) logf(f string, a ...any) {
 	}
 }
 
+// finish records the outcome of a claimed delivery. A failure is logged:
+// the claim already keeps the slot from a second send, only the outcome
+// is missing from the log rows (#408).
+func (s *Scheduler) finish(ctx context.Context, userID int64, channel string, sl Slot, outcome string) {
+	if err := Finish(ctx, s.DB, userID, channel, sl.Kind, sl.Day, outcome); err != nil {
+		s.logf("reminders: record outcome user=%d channel=%s kind=%s day=%s: %v", userID, channel, sl.Kind, sl.Day, err)
+	}
+}
+
 // Run ticks until ctx ends; the first pass is immediate.
 func (s *Scheduler) Run(ctx context.Context) {
 	every := s.Every
@@ -219,7 +228,7 @@ func (s *Scheduler) email(ctx context.Context, now time.Time, c candidate, due [
 		s.logf("reminders: email failed user=%d", c.id)
 	}
 	for _, sl := range claimed {
-		_ = Finish(ctx, s.DB, c.id, "email", sl.Kind, sl.Day, outcome)
+		s.finish(ctx, c.id, "email", sl, outcome)
 	}
 }
 
@@ -307,6 +316,6 @@ func (s *Scheduler) push(ctx context.Context, now time.Time, c candidate, due []
 		if delivered {
 			outcome = "sent"
 		}
-		_ = Finish(ctx, s.DB, c.id, "push", sl.Kind, sl.Day, outcome)
+		s.finish(ctx, c.id, "push", sl, outcome)
 	}
 }
