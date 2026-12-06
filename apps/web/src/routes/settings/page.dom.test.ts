@@ -156,6 +156,8 @@ describe('settings after a failed shell load', () => {
 
 describe('settings page titles', () => {
 	afterEach(() => {
+		// Unmounted first: signed out, the admin tab would fall back to Workspaces, which needs a session.
+		cleanup();
 		ctx.app.auth.set({ token: null, user: null });
 		document.title = '';
 	});
@@ -165,5 +167,32 @@ describe('settings page titles', () => {
 		setUrl('/settings?tab=admin&section=email');
 		render(Page, { context: ctx.context });
 		await waitFor(() => expect(document.title).toBe('Email · Admin · Settings · qinqin'));
+	});
+});
+
+// #427: the heading and the open tab render first; another tab's panel renders (and asks the server) only once opened,
+// and then stays, so a draft survives a tab switch.
+describe('only the opened tabs render', () => {
+	it('a deep link renders the heading and the open tab, not the panels or requests of the other tabs', async () => {
+		setUrl('/settings?tab=features');
+		render(Page, { context: ctx.context });
+		expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeTruthy();
+		await waitFor(() => expect(screen.getByRole('heading', { level: 2, name: 'Features' })).toBeTruthy());
+		expect(document.getElementById('new-workspace')).toBeNull();
+		const asked = vi.mocked(api).mock.calls.map(([url]) => String(url));
+		expect(asked.filter((url) => url.startsWith('/api/account/') || url.startsWith('/api/ai/'))).toEqual([]);
+	});
+
+	it('a tab opened once stays mounted while another is open, so its draft survives the switch', async () => {
+		setUrl('/settings?tab=workspaces');
+		render(Page, { context: ctx.context });
+		const name = document.getElementById('settings-new-name') as HTMLInputElement;
+		await fireEvent.input(name, { target: { value: 'Novels' } });
+		setUrl('/settings?tab=features');
+		await waitFor(() => expect(screen.getByRole('heading', { level: 2, name: 'Features' })).toBeTruthy());
+		setUrl('/settings?tab=workspaces');
+		await waitFor(() => expect(screen.getByRole('tab', { name: 'Workspaces' }).getAttribute('aria-selected')).toBe('true'));
+		expect(document.getElementById('settings-new-name')).toBe(name);
+		expect(name.value).toBe('Novels');
 	});
 });

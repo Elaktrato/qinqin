@@ -62,8 +62,9 @@
 
 
 	// The open tab lives in the URL (`?tab=`), so it can be linked to;
-	// switching replaces the history entry instead of adding one. The
-	// panels stay mounted (only hidden), so drafts survive a tab switch.
+	// switching replaces the history entry instead of adding one. A panel
+	// renders the first time its tab opens and then stays mounted (only
+	// hidden), so drafts survive a tab switch (`opened` below).
 	const admin = $derived(app.auth.user?.admin === true);
 	const tabs = $derived(visibleSettingsTabs(admin));
 	const activeTab = $derived(parseSettingsTab(page.url.searchParams.get('tab'), admin));
@@ -74,6 +75,15 @@
 		if (raw !== null && Object.hasOwn(RENAMED_TABS, raw)) {
 			void goto(`${settingsTabHref(RENAMED_TABS[raw])}${page.url.hash}`, { replaceState: true, keepFocus: true, noScroll: true });
 		}
+	});
+	// The tabs opened on this visit. Only these render: the heading and the
+	// open tab no longer wait for every other tab's panel to render and ask
+	// the server for its data (#427). A plain Set, not state: it only keeps
+	// what `opened` has already returned.
+	const seen = new Set<SettingsTab>();
+	const opened = $derived.by(() => {
+		seen.add(activeTab);
+		return new Set(seen);
 	});
 	async function selectTab(tab: SettingsTab): Promise<void> {
 		if (tab !== activeTab) {
@@ -191,6 +201,7 @@
 	>
 		{#snippet panel()}
 			<div class="group" hidden={activeTab !== 'workspaces'}>
+		{#if opened.has('workspaces')}
 		<h2 bind:this={workspacesHeading} tabindex="-1">{t('settings.workspaces.title')}</h2>
 		<p class="hint">{t('settings.workspaces.hint')}</p>
 
@@ -328,35 +339,40 @@
 		<!-- The phone drawer's + lands here (#99). -->
 		<h3 id="new-workspace" tabindex="-1">{t('settings.workspaces.new')}</h3>
 		<WorkspaceCreateForm idPrefix="settings-new" />
+		{/if}
 			</div>
 
 			<div class="group" hidden={activeTab !== 'layout'}>
-				<HomeLayoutEditor />
-				<NavLayoutSettings />
+				{#if opened.has('layout')}
+					<HomeLayoutEditor />
+					<NavLayoutSettings />
+				{/if}
 			</div>
 
 			<div class="group" hidden={activeTab !== 'study'}>
-				<StudyDaySettings />
-				<StudySettings />
-				<HintSettings />
-				{#if activeTab === 'study'}<LeechSettings />{/if}
-				<StarterSettings />
-				<VisualAidsSettings />
-				<RomanisationSettings />
-				<ToneSettings />
-				<DictationSettings />
-				<ConjugationSettings />
-				<KnownSettings />
-				<LevelCheck />
-				<FeedbackSettings />
+				{#if opened.has('study')}
+					<StudyDaySettings />
+					<StudySettings />
+					<HintSettings />
+					{#if activeTab === 'study'}<LeechSettings />{/if}
+					<StarterSettings />
+					<VisualAidsSettings />
+					<RomanisationSettings />
+					<ToneSettings />
+					<DictationSettings />
+					<ConjugationSettings />
+					<KnownSettings />
+					<LevelCheck />
+					<FeedbackSettings />
+				{/if}
 			</div>
 
 			<div class="group" hidden={activeTab !== 'keyboard'}>
-				<ShortcutSettings />
+				{#if opened.has('keyboard')}<ShortcutSettings />{/if}
 			</div>
 
 			<div class="group" hidden={activeTab !== 'features'}>
-				<FeatureSettings />
+				{#if opened.has('features')}<FeatureSettings />{/if}
 			</div>
 
 			<div class="group" hidden={activeTab !== 'notifications'}>
@@ -370,11 +386,11 @@
 			</div>
 
 			<div class="group" hidden={activeTab !== 'ai'}>
-				<AiSettings />
+				{#if opened.has('ai')}<AiSettings />{/if}
 			</div>
 
 			<div class="group" hidden={activeTab !== 'account'}>
-				<AccountSettings />
+				{#if opened.has('account')}<AccountSettings />{/if}
 			</div>
 
 			<div class="group" hidden={activeTab !== 'privacy'}>
@@ -388,7 +404,7 @@
 				<h2>{t('settings.data.title')}</h2>
 				<!-- Mounted only while open: the list loads when the person looks at it (#318). -->
 				{#if activeTab === 'data'}<ScopedDictionaries canAdd={session.permissions.can('importDictionaries')} />{/if}
-				{#if admin}
+				{#if admin && opened.has('data')}
 					<PackManager
 						onchange={() => {
 							languagesKey += 1;
