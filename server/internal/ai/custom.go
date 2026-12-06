@@ -2,7 +2,6 @@ package ai
 
 import (
 	"context"
-	"crypto/rand"
 	"database/sql"
 	"encoding/base32"
 	"errors"
@@ -13,6 +12,8 @@ import (
 	"unicode/utf8"
 
 	"golang.org/x/text/unicode/norm"
+
+	"qinqin/internal/randx"
 )
 
 const customIDPrefix = "custom-"
@@ -56,12 +57,8 @@ const maxCustomTokens = 1_000_000
 
 var idEncoding = base32.StdEncoding.WithPadding(base32.NoPadding)
 
-func newCustomID() (string, error) {
-	b := make([]byte, 7)
-	if _, err := rand.Read(b); err != nil {
-		return "", err
-	}
-	return customIDPrefix + strings.ToLower(idEncoding.EncodeToString(b))[:10], nil
+func newCustomID() string {
+	return customIDPrefix + strings.ToLower(idEncoding.EncodeToString(randx.Bytes(7)))[:10]
 }
 
 // confusables maps letters that look like Latin ones (Cyrillic, Greek, small
@@ -217,11 +214,8 @@ func (c *CustomStore) Create(ctx context.Context, adminID int64, in CustomInput)
 		max = *in.MaxOutputTokens
 	}
 	for attempt := 0; attempt < 5; attempt++ {
-		id, err := newCustomID()
-		if err != nil {
-			return ProviderSpec{}, err
-		}
-		_, err = c.DB.ExecContext(ctx, `INSERT INTO ai_custom_providers (id, name, name_key, base_url, default_model, vision, structured, max_output_tokens, key_required, created_by, created_at)
+		id := newCustomID()
+		_, err := c.DB.ExecContext(ctx, `INSERT INTO ai_custom_providers (id, name, name_key, base_url, default_model, vision, structured, max_output_tokens, key_required, created_by, created_at)
 			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 			id, name, nameKey, u.String(), in.DefaultModel, b2i(in.Vision), string(in.Structured), max, b2i(in.KeyRequired), adminID, stamp(c.now()))
 		if err != nil && strings.Contains(err.Error(), "UNIQUE") {

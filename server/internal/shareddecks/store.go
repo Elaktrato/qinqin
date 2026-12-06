@@ -2,9 +2,7 @@ package shareddecks
 
 import (
 	"context"
-	"crypto/rand"
 	"database/sql"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -12,6 +10,7 @@ import (
 	"time"
 
 	"qinqin/internal/dbx"
+	"qinqin/internal/randx"
 	"qinqin/internal/safety"
 )
 
@@ -301,14 +300,10 @@ func (s *Store) Publish(ctx context.Context, p Publication) (Deck, bool, error) 
 	created := errors.Is(err, sql.ErrNoRows)
 	switch {
 	case created:
-		buf := make([]byte, 16)
-		if _, err := rand.Read(buf); err != nil {
-			return Deck{}, false, err
-		}
 		res, err := tx.ExecContext(ctx, `INSERT INTO shared_decks (source_id, user_id, workspace_id, deck_id, group_id, name, description,
 			language, level, licence, author, card_types, words, word_count, version, status, downloads, created_at, updated_at)
 			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, 0, ?, ?)`,
-			hex.EncodeToString(buf), p.UserID, p.WorkspaceID, p.DeckID, p.GroupID, p.Name, p.Description, p.Language, p.Level,
+			randx.Hex(16), p.UserID, p.WorkspaceID, p.DeckID, p.GroupID, p.Name, p.Description, p.Language, p.Level,
 			p.Licence, p.Author, string(cardTypes), string(words), len(p.Words), status, now, now)
 		if err != nil {
 			return Deck{}, false, fmt.Errorf("publish shared deck: %w", err)

@@ -4,7 +4,6 @@ import (
 	"context"
 	"net/http"
 	"strconv"
-	"sync"
 	"unicode/utf8"
 
 	"qinqin/internal/lang"
@@ -159,32 +158,6 @@ func (s *server) overlayReadings(ctx context.Context, userID int64, matches []se
 // running at once: the reader runs two chunks in parallel and a book count
 // two more (#176). One more is 429 rate_limited.
 const MaxSegmentsInFlight = 6
-
-// inFlight counts requests in flight per user.
-type inFlight struct {
-	mu sync.Mutex
-	n  map[int64]int
-}
-
-// acquire takes one of max slots of user; release gives it back.
-func (f *inFlight) acquire(user int64, max int) (release func(), ok bool) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	if f.n == nil {
-		f.n = map[int64]int{}
-	}
-	if f.n[user] >= max {
-		return nil, false
-	}
-	f.n[user]++
-	return func() {
-		f.mu.Lock()
-		defer f.mu.Unlock()
-		if f.n[user]--; f.n[user] <= 0 {
-			delete(f.n, user)
-		}
-	}, true
-}
 
 // allowLookup spends one token of the client's "lookup" bucket (the public
 // GET /api/lookup and /api/segment/at) or answers 429 rate_limited.

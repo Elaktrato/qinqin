@@ -10,6 +10,7 @@ import (
 	"unicode/utf8"
 
 	"qinqin/internal/model"
+	"qinqin/internal/randx"
 )
 
 // ErrInviteInvalid is the one answer for an unknown, expired, used up or
@@ -62,7 +63,7 @@ type NameRef struct {
 func NewOpaqueToken() string { return newToken() }
 
 func newToken() string {
-	return base64.RawURLEncoding.EncodeToString(randomBytes(32))
+	return base64.RawURLEncoding.EncodeToString(randx.Bytes(32))
 }
 
 // CreateInvite stores a plain invite and returns it with its token, which

@@ -153,7 +153,9 @@ const (
 	photoUploadsHour  = 30
 )
 
-// hourlyUse counts actions per user over a rolling hour, in memory.
+// hourlyUse counts actions per user over a rolling hour, in memory. It is
+// a rate, not a count of work running, so it is not a perUserSlots (#411):
+// a taken action stays counted for the hour after the request ended.
 type hourlyUse struct {
 	mu        sync.Mutex
 	at        map[int64][]time.Time
