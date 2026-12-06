@@ -156,6 +156,9 @@ aapt2 dump badging qinqin-<version>.apk | grep '^package:'      # versionCode / 
   `version-code.mjs` value. (The script already fails a build where these differ.)
 - [ ] The release lists the image tag, the APK and the `.sha256`, the two add-on zips and `SHA256SUMS`, and the two
   image SBOMs; a tag with a hyphen is a pre-release.
+- [ ] The image's cosign signature verifies for the tag's digest with the release identity (#450,
+  [Verifying the image](wiki/Admin-hardening.md#verifying-the-image)); on the first signed release (v0.11.0) also
+  `cosign verify-attestation --type spdxjson` with the same options.
 - [ ] The `security` workflow is green on the tagged commit, and no entry in `.github/vulnerability-exceptions.json`
   is close to its review date.
 - [ ] **The signing fingerprint is in the release notes** (the first Android release: from the script's output;

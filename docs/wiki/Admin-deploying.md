@@ -71,6 +71,8 @@ CI publishes the image `ghcr.io/elaktrato/qinqin` on pushes to `main` and on `v*
 
 **For production pin a `v*` tag** in `QINQIN_IMAGE` rather than `latest`, so a redeploy never changes the version by surprise.
 
+From v0.11.0 every published image is signed with Sigstore cosign by the release workflow (keyless, on its digest). Check the signature before you deploy, and pin the digest you checked: [Verifying the image](Admin-hardening#verifying-the-image).
+
 Every `v*` tag also gets a **GitHub Release** on the repository's Releases page, created automatically once the image is pushed. Its text is `docs/releases/<tag>.md` when that file exists, otherwise GitHub's generated notes; a tag with a hyphen (for example `v0.6.0-rc1`) becomes a pre-release. Read a release's notes before upgrading to it ([Upgrading](Admin-upgrading)).
 
 The published image is the full build:
