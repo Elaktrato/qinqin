@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"io"
 	"maps"
+	"net"
 	"net/http"
 	"slices"
 	"sync/atomic"
@@ -117,6 +118,12 @@ func WithPushSender(sender reminders.PushSender) Option {
 		}
 		s.push.sender = sender
 	}
+}
+
+// WithHealthDial replaces the health check's connection to the public
+// address (the post-quantum check, #449).
+func WithHealthDial(dial func(ctx context.Context, network, addr string) (net.Conn, error)) Option {
+	return func(s *server) { s.health.dial = dial }
 }
 
 // WithHealthDone receives a repair's name once per finished background repair.

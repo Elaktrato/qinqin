@@ -72,6 +72,36 @@ describe('fixOf and summaryLine', () => {
 		expect(fixOf({ ...licence, fix: { command: '', settings: 'nowhere', repair: '' } })).toEqual({});
 	});
 	it('counts the levels', () => {
-		expect(summaryLine(answer.report)).toBe('18 checks passed, 2 warnings, 1 problem');
+		expect(summaryLine(answer.report)).toBe('18 checks passed, 3 warnings, 1 problem');
+	});
+});
+
+describe('the post-quantum check (#449)', () => {
+	const pq = answer.report.findings.find((f) => f.check === 'settings.postQuantum')!;
+	const guide = 'https://github.com/Elaktrato/qinqin/wiki/Admin-hardening#post-quantum-key-exchange-at-the-proxy';
+	it('words the classical exchange and links the proxy guidance', () => {
+		expect(findingText(pq)).toBe(
+			'The reverse proxy at qq.example.org uses only the classical key exchange X25519. Traffic recorded today could be decrypted by a future quantum computer.'
+		);
+		expect(fixOf(pq)).toEqual({ docs: guide });
+	});
+	it('words TLS 1.2 and a failed connection with its reason', () => {
+		expect(findingText({ ...pq, code: 'oldTls', params: { host: 'qq.example.org', version: 'TLS 1.2', group: 'X25519' } })).toBe(
+			'The reverse proxy at qq.example.org uses TLS 1.2, which has no post-quantum key exchange. Turn on TLS 1.3.'
+		);
+		const failed: HealthFinding = { ...pq, code: 'unreachable', level: 'warning', params: { host: 'qq.example.org', reason: 'certificate' }, fix: null };
+		expect(findingText(failed)).toBe(
+			'The server could not connect to qq.example.org to check its key exchange: the certificate is not trusted.'
+		);
+		expect(findingText({ ...failed, params: { host: 'qq.example.org', reason: 'somethingNew' }, message: 'Server line.' })).toBe('Server line.');
+		expect(findingText({ ...pq, code: 'privateAddress', level: 'ok', params: { host: 'qinqin.lan' }, fix: null })).toBe(
+			'Not checked: qinqin.lan is a local or private address, and the server does not connect to such addresses.'
+		);
+	});
+	it('links only a wiki page, and nothing for a passed check', () => {
+		expect(fixOf({ ...pq, fix: { command: '', settings: '', repair: '', docs: 'https://evil.example/x' } })).toEqual({});
+		expect(fixOf({ ...pq, fix: { command: '', settings: '', repair: '', docs: '../x' } })).toEqual({});
+		expect(fixOf({ ...pq, level: 'ok' })).toEqual({});
+		expect(fixOf({ ...pq, fix: { command: '', settings: '', repair: '' } })).toEqual({}); // an older server
 	});
 });

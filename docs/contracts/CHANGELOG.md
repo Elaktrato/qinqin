@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #449 — health: the proxy's post-quantum key exchange (contract 155)
+
+- **`health/`**: a new check `settings.postQuantum` after `settings.proxy`: a TLS handshake with the public https
+  address reads the key exchange the reverse proxy chose. Codes `ok`, `noPublicUrl`, `plainHttp` and `privateAddress` (ok: not
+  checked; for `privateAddress` nothing is dialled: the host is or resolves only to a loopback, private or link-local
+  address), `classical`, `oldTls` and `unreachable` (warning; `unreachable` with `params.reason`). Every `fix` gains `docs`: a page of the
+  project wiki with its anchor (`Admin-hardening#post-quantum-key-exchange-at-the-proxy`), or `""`. `report.json`'s
+  `checks` and `answer` show both.
+
 ## #447 and #448 — the removal notice, and a removal the email policy no longer allows (contract 154)
 
 - **`auth/email-change.json`**: new case `confirm_required`. A removal of a confirmed address completes when the old
