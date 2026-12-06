@@ -302,7 +302,7 @@ func (s *server) handleApplyUpdate(w http.ResponseWriter, r *http.Request) {
 		adminProof        // the acting administrator's re-authentication
 		SkipBackup bool   `json:"skipBackup"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if !req.Confirm {

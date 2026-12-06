@@ -1,7 +1,6 @@
 package api
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -241,21 +240,6 @@ func writePermissionError(w http.ResponseWriter, err error) bool {
 
 const maxPermissionsBody = 8 << 10
 
-// decodeStrict reads a small JSON body that names only known members.
-func decodeStrict(w http.ResponseWriter, r *http.Request, v any) bool {
-	body, ok := readBody(w, r, maxPermissionsBody)
-	if !ok {
-		return false
-	}
-	dec := json.NewDecoder(bytes.NewReader(body))
-	dec.DisallowUnknownFields()
-	if err := dec.Decode(v); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
-		return false
-	}
-	return true
-}
-
 func toKeys[V any](in map[string]V) map[permissions.Key]V {
 	out := make(map[permissions.Key]V, len(in))
 	for k, v := range in {
@@ -298,7 +282,7 @@ func (s *server) handleAdminPutPermissions(w http.ResponseWriter, r *http.Reques
 	var in struct {
 		Defaults map[string]bool `json:"defaults"`
 	}
-	if !decodeStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxPermissionsBody, true) {
 		return
 	}
 	if err := s.permissionStore().SetDefaults(r.Context(), u.ID, toKeys(in.Defaults)); err != nil {
@@ -388,7 +372,7 @@ func (s *server) handleAdminPutGroupPermissions(w http.ResponseWriter, r *http.R
 		Values   map[string]string `json:"values"`
 		Narrowed map[string]bool   `json:"narrowed"`
 	}
-	if !decodeStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxPermissionsBody, true) {
 		return
 	}
 	for _, n := range in.Narrowed {
@@ -427,7 +411,7 @@ func (s *server) handlePutGroupPermissions(w http.ResponseWriter, r *http.Reques
 	var in struct {
 		Narrowed map[string]bool `json:"narrowed"`
 	}
-	if !decodeStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxPermissionsBody, true) {
 		return
 	}
 	if err := s.permissionStore().SetNarrowed(r.Context(), u.ID, id, toKeys(in.Narrowed)); err != nil {

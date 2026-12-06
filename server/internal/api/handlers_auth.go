@@ -1,9 +1,7 @@
 package api
 
 import (
-	"bytes"
 	"context"
-	"encoding/json"
 	"errors"
 	"log"
 	"net/http"
@@ -40,7 +38,7 @@ type credentials struct {
 // instance is closed whatever its stored mode. Every password hash runs behind
 // the gate and before any transaction opens.
 func (s *server) handleRegister(w http.ResponseWriter, r *http.Request) {
-	body, ok := readAuthBody(w, r)
+	body, ok := readBody(w, r, maxAuthBody)
 	if !ok {
 		return
 	}
@@ -62,8 +60,7 @@ func (s *server) handleRegister(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	var req credentials
-	if err := json.NewDecoder(bytes.NewReader(body)).Decode(&req); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeJSON(w, body, &req, true) {
 		return
 	}
 	req.Username = auth.NormalizeUsername(req.Username)
@@ -258,7 +255,7 @@ func (s *server) applyEmail(w http.ResponseWriter, r *http.Request, policy strin
 // before the password is looked at; only auth.ErrBadCredentials counts as
 // a failure. Unknown usernames take exactly the same path as known ones.
 func (s *server) handleLogin(w http.ResponseWriter, r *http.Request) {
-	body, ok := readAuthBody(w, r)
+	body, ok := readBody(w, r, maxAuthBody)
 	if !ok {
 		return
 	}
@@ -268,8 +265,7 @@ func (s *server) handleLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req credentials
-	if err := json.NewDecoder(bytes.NewReader(body)).Decode(&req); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeJSON(w, body, &req, true) {
 		return
 	}
 	if req.Username == "" || req.Password == "" {

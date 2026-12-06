@@ -1,7 +1,6 @@
 package api
 
 import (
-	"errors"
 	"net/http"
 
 	"qinqin/internal/auth"
@@ -23,12 +22,10 @@ func (s *server) handlePutInterfaceLanguage(w http.ResponseWriter, r *http.Reque
 	var req struct {
 		Language *string `json:"language"`
 	}
-	if err := decodeStrictJSON(w, r, &req, maxInterfaceLanguageBody); err != nil || req.Language == nil {
-		var tooBig *http.MaxBytesError
-		if errors.As(err, &tooBig) {
-			writeError(w, http.StatusRequestEntityTooLarge, "too_large", "Request body too large.")
-			return
-		}
+	if !decodeBody(w, r, &req, maxInterfaceLanguageBody, true) {
+		return
+	}
+	if req.Language == nil {
 		writeError(w, http.StatusBadRequest, "bad_request", "Invalid request body: send {\"language\": string}.")
 		return
 	}

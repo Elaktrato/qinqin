@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"encoding/json"
 	"net/http"
 	"strconv"
 	"unicode/utf8"
@@ -83,9 +82,7 @@ func (s *server) handleSegment(w http.ResponseWriter, r *http.Request) {
 		s.segmentHook()
 	}
 	var req segmentRequest
-	r.Body = http.MaxBytesReader(w, r.Body, maxSegmentBody)
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		badBody(w, err)
+	if !decodeBody(w, r, &req, maxSegmentBody, true) {
 		return
 	}
 	if req.Lang == "" {

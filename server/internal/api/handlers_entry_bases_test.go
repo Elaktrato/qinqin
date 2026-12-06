@@ -65,20 +65,31 @@ func TestEntryBasesRejectsBadIDLists(t *testing.T) {
 	}
 	max := big[:500]
 	for name, body := range map[string]any{
-		"empty":        map[string]any{"ids": []int64{}},
-		"missing":      map[string]any{},
-		"501":          map[string]any{"ids": big},
-		"string id":    map[string]any{"ids": []any{"1"}},
-		"zero":         map[string]any{"ids": []int64{0}},
-		"negative":     map[string]any{"ids": []int64{-3}},
-		"fractional":   map[string]any{"ids": []any{1.5}},
-		"not an array": map[string]any{"ids": 7},
+		"empty":    map[string]any{"ids": []int64{}},
+		"missing":  map[string]any{},
+		"501":      map[string]any{"ids": big},
+		"zero":     map[string]any{"ids": []int64{0}},
+		"negative": map[string]any{"ids": []int64{-3}},
 	} {
 		resp := postBases(t, ts.URL, alice, body)
 		text, _ := io.ReadAll(resp.Body)
 		resp.Body.Close()
 		if resp.StatusCode != http.StatusBadRequest || errorCode(t, text) != "bad_request" || !strings.Contains(string(text), "1 to 500 entry ids") {
 			t.Errorf("%s: status = %d body %q, want 400 with the ids message", name, resp.StatusCode, text)
+		}
+	}
+	// Ids of the wrong JSON type are not the body the route reads: the one
+	// malformed answer of every route (#411).
+	for name, body := range map[string]any{
+		"string id":    map[string]any{"ids": []any{"1"}},
+		"fractional":   map[string]any{"ids": []any{1.5}},
+		"not an array": map[string]any{"ids": 7},
+	} {
+		resp := postBases(t, ts.URL, alice, body)
+		text, _ := io.ReadAll(resp.Body)
+		resp.Body.Close()
+		if resp.StatusCode != http.StatusBadRequest || errorCode(t, text) != "bad_request" || !strings.Contains(string(text), "Malformed request body.") {
+			t.Errorf("%s: status = %d body %q, want 400 Malformed request body.", name, resp.StatusCode, text)
 		}
 	}
 	// The cap itself is allowed (unknown ids are simply omitted).

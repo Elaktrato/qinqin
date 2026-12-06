@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"log"
 	"net/http"
@@ -127,15 +126,14 @@ func (s *server) handleJournalReview(w http.ResponseWriter, r *http.Request) {
 	if u == nil {
 		return
 	}
-	body, ok := readBody(w, r, maxJournalBody)
-	if !ok {
-		return
-	}
 	var req struct {
 		WorkspaceID int64  `json:"workspaceId"`
 		EntryID     string `json:"entryId"`
 	}
-	if json.Unmarshal(body, &req) != nil || req.EntryID == "" || len(req.EntryID) > 200 {
+	if !decodeBody(w, r, &req, maxJournalBody, true) {
+		return
+	}
+	if req.EntryID == "" || len(req.EntryID) > 200 {
 		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
 		return
 	}
@@ -207,15 +205,10 @@ func (s *server) handleJournalSuggestions(w http.ResponseWriter, r *http.Request
 	if u == nil {
 		return
 	}
-	body, ok := readBody(w, r, maxJournalBody)
-	if !ok {
-		return
-	}
 	var req struct {
 		WorkspaceID int64 `json:"workspaceId"`
 	}
-	if json.Unmarshal(body, &req) != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &req, maxJournalBody, true) {
 		return
 	}
 	t, ok := s.journalTarget(w, r, u.ID, req.WorkspaceID)

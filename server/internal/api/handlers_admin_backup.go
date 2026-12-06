@@ -26,7 +26,7 @@ func (s *server) handleAdminBackupStart(w http.ResponseWriter, r *http.Request) 
 		adminProof          // the acting administrator's re-authentication
 		Include    []string `json:"include"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	inc, err := backup.ParseInclude(req.Include)

@@ -213,7 +213,7 @@ func (s *server) handlePutOffsite(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req offsiteBody
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	in := req.input()
@@ -251,7 +251,7 @@ func (s *server) handleOffsiteKey(w http.ResponseWriter, r *http.Request) {
 		Passphrase string `json:"passphrase"`
 		adminProof        // the acting administrator's re-authentication
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if offsite.ValidPassphrase(req.Passphrase) != nil {
@@ -355,7 +355,7 @@ func (s *server) handleOffsiteRestoreTest(w http.ResponseWriter, r *http.Request
 	var req struct {
 		Passphrase string `json:"passphrase"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if req.Passphrase == "" || len(req.Passphrase) > 4*offsite.MaxPassphrase {

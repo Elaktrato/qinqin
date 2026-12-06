@@ -81,7 +81,7 @@ func (s *server) handlePatchAuthSettings(w http.ResponseWriter, r *http.Request)
 		// everyone out (settingsPatchNeedsReauth).
 		adminProof // the acting administrator's re-authentication
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if !s.mailConfigured(r.Context()) && ((req.MFAEnforced != nil && *req.MFAEnforced) || (req.EmailCodeLogin != nil && *req.EmailCodeLogin)) {

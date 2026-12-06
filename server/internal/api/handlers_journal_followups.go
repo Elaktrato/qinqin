@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
@@ -85,15 +84,14 @@ func (s *server) handleMarkFollowup(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	body, ok := readBody(w, r, maxFollowupMarkBody)
-	if !ok {
-		return
-	}
 	var in struct {
 		AnnotationID string `json:"annotationId"`
 		NotMistake   *bool  `json:"notMistake"`
 	}
-	if json.Unmarshal(body, &in) != nil || in.NotMistake == nil || in.AnnotationID == "" {
+	if !decodeBody(w, r, &in, maxFollowupMarkBody, true) {
+		return
+	}
+	if in.NotMistake == nil || in.AnnotationID == "" {
 		writeError(w, http.StatusBadRequest, "bad_request", "The body must be {annotationId, notMistake}.")
 		return
 	}
@@ -123,17 +121,16 @@ func (s *server) handleAskFollowup(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	body, ok := readBody(w, r, maxFollowupAskBody)
-	if !ok {
-		return
-	}
 	var in struct {
 		AnnotationID     string `json:"annotationId"`
 		Text             string `json:"text"`
 		TurnID           string `json:"turnId"`
 		HideRomanisation bool   `json:"hideRomanisation"`
 	}
-	if json.Unmarshal(body, &in) != nil || !journal.ValidEntryID(in.TurnID) || len(in.AnnotationID) > 64 {
+	if !decodeBody(w, r, &in, maxFollowupAskBody, true) {
+		return
+	}
+	if !journal.ValidEntryID(in.TurnID) || len(in.AnnotationID) > 64 {
 		writeError(w, http.StatusBadRequest, "bad_request", "The body must be {annotationId, text, turnId} with turnId of 1 to 64 letters, digits, '-' or '_'.")
 		return
 	}

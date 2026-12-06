@@ -123,7 +123,7 @@ func (s *server) handleCreateGroupAnnouncement(w http.ResponseWriter, r *http.Re
 		return
 	}
 	var in announcements.Input
-	if !readAccountBodyStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
 	}
 	a, err := s.announcementStore().Create(r.Context(), u.ID, announcements.GroupScope(gid), in)
@@ -146,7 +146,7 @@ func (s *server) handlePatchGroupAnnouncement(w http.ResponseWriter, r *http.Req
 		return
 	}
 	var p announcements.Patch
-	if !readAccountBodyStrict(w, r, &p) {
+	if !decodeBody(w, r, &p, maxAuthBody, true) {
 		return
 	}
 	a, err := s.announcementStore().Update(r.Context(), u.ID, announcements.GroupScope(gid), id, p)
@@ -198,7 +198,7 @@ func (s *server) handleAdminCreateAnnouncement(w http.ResponseWriter, r *http.Re
 		return
 	}
 	var in announcements.Input
-	if !readAccountBodyStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
 	}
 	if !s.mailReady(w, r, in.Email) {
@@ -223,7 +223,7 @@ func (s *server) handleAdminPatchAnnouncement(w http.ResponseWriter, r *http.Req
 		return
 	}
 	var p announcements.Patch
-	if !readAccountBodyStrict(w, r, &p) {
+	if !decodeBody(w, r, &p, maxAuthBody, true) {
 		return
 	}
 	if !s.mailReady(w, r, p.Email != nil && *p.Email) {

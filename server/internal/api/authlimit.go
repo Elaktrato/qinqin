@@ -308,22 +308,6 @@ func (s *server) logThrottled(layer string) {
 	log.Printf("auth: sign-in throttled (layer %s)", layer)
 }
 
-// readAuthBody reads a login/register body (4 KiB cap) and answers 413
-// too_large itself.
-func readAuthBody(w http.ResponseWriter, r *http.Request) ([]byte, bool) {
-	body, err := readBodyErr(w, r, maxAuthBody)
-	if err != nil {
-		var tooBig *http.MaxBytesError
-		if errors.As(err, &tooBig) {
-			writeError(w, http.StatusRequestEntityTooLarge, "too_large", "Request body too large.")
-		} else {
-			writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
-		}
-		return nil, false
-	}
-	return body, true
-}
-
 // clientTake spends one L1 token of the request's client; false means a
 // 429 was written. The returned key lets a caller refund it.
 func (s *server) clientTake(w http.ResponseWriter, r *http.Request, subject string) (ratelimit.Key, bool) {

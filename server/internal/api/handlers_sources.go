@@ -244,13 +244,11 @@ func (s *server) handleImportSource(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	r.Body = http.MaxBytesReader(w, r.Body, maxImportBody)
 	var in struct {
 		SourceID    string `json:"sourceId"`
 		WorkspaceID int64  `json:"workspaceId"`
 	}
-	if err := json.NewDecoder(r.Body).Decode(&in); err != nil {
-		badBody(w, err)
+	if !decodeBody(w, r, &in, maxImportBody, true) {
 		return
 	}
 	if in.SourceID == "" || len(in.SourceID) > maxSourceIDLen {

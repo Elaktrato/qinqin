@@ -155,7 +155,7 @@ func (s *server) handleReadNotifications(w http.ResponseWriter, r *http.Request)
 		IDs []int64 `json:"ids"`
 		All *bool   `json:"all"`
 	}
-	if !readAccountBodyStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
 	}
 	all := in.All != nil && *in.All

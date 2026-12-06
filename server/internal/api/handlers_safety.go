@@ -53,7 +53,7 @@ func (s *server) handleBlock(w http.ResponseWriter, r *http.Request) {
 	var in struct {
 		UserID int64 `json:"userId"`
 	}
-	if !readAccountBodyStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
 	}
 	if err := s.safetyStore().Block(r.Context(), u.ID, in.UserID); err != nil {
@@ -93,7 +93,7 @@ func (s *server) handleReport(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in safety.ReportInput
-	if !readAccountBodyStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
 	}
 	if !s.socialBudget(w, u.ID, "report") {
@@ -157,7 +157,7 @@ func (s *server) actOnReport(w http.ResponseWriter, r *http.Request, actorID int
 		Action  string `json:"action"`
 		Message string `json:"message"`
 	}
-	if !readAccountBodyStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
 	}
 	s.actOnReportWith(w, r, actorID, sc, id, in.Action, in.Message)
@@ -200,7 +200,7 @@ func (s *server) handleAdminReportAction(w http.ResponseWriter, r *http.Request)
 		Message string `json:"message"`
 		adminProof
 	}
-	if !readAccountBodyStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
 	}
 	if in.Action == safety.ActionSuspend && !s.requireAdminReauth(w, r, u.ID, in.adminProof) {

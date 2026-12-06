@@ -135,7 +135,7 @@ func (s *server) handleSuggestCorrection(w http.ResponseWriter, r *http.Request)
 		return
 	}
 	var in correctionBody
-	if !readShareBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxShareBody, true) {
 		return
 	}
 	if _, err := s.blockedPeers(r, u); err != nil {
@@ -209,7 +209,7 @@ func (s *server) correctionQueue(w http.ResponseWriter, r *http.Request, me *mod
 // content and works across a block.
 func (s *server) correctionDecision(w http.ResponseWriter, r *http.Request, me *model.User, group *int64, id int64) {
 	var d corrections.Decision
-	if !readShareBody(w, r, &d) {
+	if !decodeBody(w, r, &d, maxShareBody, true) {
 		return
 	}
 	var failed error

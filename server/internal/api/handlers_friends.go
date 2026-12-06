@@ -201,7 +201,7 @@ func (s *server) handlePutFriendSharing(w http.ResponseWriter, r *http.Request) 
 		Week   *bool `json:"week"`
 		Course *bool `json:"course"`
 	}
-	if !readAccountBodyStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
 	}
 	if in.Streak == nil || in.Goal == nil || in.Week == nil || in.Course == nil {
@@ -258,7 +258,7 @@ func (s *server) handleFriendRequest(w http.ResponseWriter, r *http.Request) {
 		UserID *int64  `json:"userId"`
 		Name   *string `json:"name"`
 	}
-	if !readAccountBodyStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
 	}
 	if (in.UserID == nil) == (in.Name == nil) {
@@ -418,7 +418,7 @@ func (s *server) handleMuteFriend(w http.ResponseWriter, r *http.Request) {
 	var in struct {
 		Muted *bool `json:"muted"`
 	}
-	if !readAccountBodyStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
 	}
 	if in.Muted == nil {
@@ -461,7 +461,7 @@ func (s *server) handleNudgeFriend(w http.ResponseWriter, r *http.Request) {
 	var in struct {
 		Kind string `json:"kind"`
 	}
-	if !readAccountBodyStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
 	}
 	if !friends.ValidNudge(in.Kind) {
@@ -542,7 +542,7 @@ func (s *server) handlePutFriendGoal(w http.ResponseWriter, r *http.Request) {
 	var in struct {
 		Minutes int `json:"minutes"`
 	}
-	if !readAccountBodyStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
 	}
 	id, ok := s.friendInReach(w, r, u)

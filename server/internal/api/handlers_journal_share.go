@@ -1,9 +1,7 @@
 package api
 
 import (
-	"bytes"
 	"context"
-	"encoding/json"
 	"errors"
 	"log"
 	"net/http"
@@ -49,20 +47,6 @@ func shareFail(w http.ResponseWriter, r *http.Request, err error) {
 	default:
 		writeInternal(w, r)
 	}
-}
-
-func readShareBody(w http.ResponseWriter, r *http.Request, v any) bool {
-	body, ok := readBody(w, r, maxShareBody)
-	if !ok {
-		return false
-	}
-	dec := json.NewDecoder(bytes.NewReader(body))
-	dec.DisallowUnknownFields()
-	if err := dec.Decode(v); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
-		return false
-	}
-	return true
 }
 
 // journalReach is who may reach whom in journal sharing: #329's
@@ -227,7 +211,7 @@ func (s *server) handlePutEntryShare(w http.ResponseWriter, r *http.Request) {
 		People *[]int64 `json:"people"`
 		Groups *[]int64 `json:"groups"`
 	}
-	if !readShareBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxShareBody, true) {
 		return
 	}
 	if in.People == nil || in.Groups == nil {
@@ -407,7 +391,7 @@ func (s *server) handleShareComment(w http.ResponseWriter, r *http.Request) {
 		Text    string `json:"text"`
 		ReplyTo int64  `json:"replyTo"`
 	}
-	if !readShareBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxShareBody, true) {
 		return
 	}
 	sh, ok := s.openShare(w, r, u)
@@ -460,7 +444,7 @@ func (s *server) handleShareCorrection(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in journalshare.CorrectionInput
-	if !readShareBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxShareBody, true) {
 		return
 	}
 	sh, ok := s.openShare(w, r, u)
@@ -494,7 +478,7 @@ func (s *server) handleDecideCorrection(w http.ResponseWriter, r *http.Request) 
 	var in struct {
 		Status string `json:"status"`
 	}
-	if !readShareBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxShareBody, true) {
 		return
 	}
 	sh, ok := s.ownShare(w, r, u)
@@ -596,7 +580,7 @@ func (s *server) handleSeeShareNotices(w http.ResponseWriter, r *http.Request) {
 	var in struct {
 		IDs []int64 `json:"ids"`
 	}
-	if !readShareBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxShareBody, true) {
 		return
 	}
 	if len(in.IDs) > 200 {

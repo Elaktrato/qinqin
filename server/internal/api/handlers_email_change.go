@@ -148,7 +148,7 @@ func (s *server) handleEmailChangeConfirm(w http.ResponseWriter, r *http.Request
 	var req struct {
 		Token string `json:"token"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	out, err := auth.ConfirmEmailChangeOld(r.Context(), s.db, req.Token)
@@ -177,7 +177,7 @@ func (s *server) handleEmailChangeCancel(w http.ResponseWriter, r *http.Request)
 	var req struct {
 		Token string `json:"token"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	_, err := auth.CancelEmailChangeByToken(r.Context(), s.db, req.Token)

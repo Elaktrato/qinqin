@@ -166,7 +166,7 @@ func (s *server) handlePutProfile(w http.ResponseWriter, r *http.Request) {
 		Tint      *int      `json:"tint"`
 		Languages *[]string `json:"languages"`
 	}
-	if !readAccountBodyStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
 	}
 	if in.Name == nil || in.About == nil || in.Languages == nil {
@@ -213,7 +213,7 @@ func (s *server) handlePutProfilePrivacy(w http.ResponseWriter, r *http.Request)
 		Shared        *string `json:"shared"`
 		GroupRequests *bool   `json:"groupRequests"`
 	}
-	if !readAccountBodyStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
 	}
 	if in.GroupRequests == nil {

@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"encoding/json"
 	"log"
 	"net/http"
 	"regexp"
@@ -37,10 +36,6 @@ func (s *server) handleAISpeak(w http.ResponseWriter, r *http.Request) {
 	if u == nil {
 		return
 	}
-	body, ok := readBody(w, r, maxSpeechBody)
-	if !ok {
-		return
-	}
 	var in struct {
 		Text     *string `json:"text"`
 		Lang     *string `json:"lang"`
@@ -48,7 +43,10 @@ func (s *server) handleAISpeak(w http.ResponseWriter, r *http.Request) {
 		Model    string  `json:"model"`
 		Voice    string  `json:"voice"`
 	}
-	if json.Unmarshal(body, &in) != nil || in.Text == nil || in.Lang == nil || in.Provider == nil {
+	if !decodeBody(w, r, &in, maxSpeechBody, true) {
+		return
+	}
+	if in.Text == nil || in.Lang == nil || in.Provider == nil {
 		writeError(w, http.StatusBadRequest, "bad_request", "The body must be {text, lang, provider} with strings, and optionally model and voice.")
 		return
 	}

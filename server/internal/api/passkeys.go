@@ -273,26 +273,6 @@ func (s *server) loadPasskeyUser(ctx context.Context, u model.User, create bool)
 	return &passkeyUser{handle: h, name: u.Username, creds: creds}, nil
 }
 
-// readPasskeyBody reads a ceremony body (16 KiB: an attestation can be
-// larger than the 4 KiB of the other account bodies).
-func readPasskeyBody(w http.ResponseWriter, r *http.Request, v any) bool {
-	body, err := readBodyErr(w, r, maxPasskeyBody)
-	if err != nil {
-		var tooBig *http.MaxBytesError
-		if errors.As(err, &tooBig) {
-			writeError(w, http.StatusRequestEntityTooLarge, "too_large", "Request body too large.")
-		} else {
-			writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
-		}
-		return false
-	}
-	if err := json.NewDecoder(bytes.NewReader(body)).Decode(v); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
-		return false
-	}
-	return true
-}
-
 // beginAnswer writes a ceremony's options.
 func (s *server) beginAnswer(w http.ResponseWriter, r *http.Request, pc passkeyCeremony, options any) {
 	token, err := s.ceremonies.put(s.now(), pc)
@@ -394,7 +374,7 @@ func (s *server) handlePasskeyLoginFinish(w http.ResponseWriter, r *http.Request
 		Credential json.RawMessage `json:"credential"`
 		DeviceName string          `json:"deviceName"`
 	}
-	if !readPasskeyBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxPasskeyBody, true) {
 		return
 	}
 	pc, ok := s.ceremonies.take(s.now(), req.Ceremony, ceremonyLogin)
@@ -482,7 +462,7 @@ func (s *server) handleLoginMFAPasskeyBegin(w http.ResponseWriter, r *http.Reque
 	var req struct {
 		Challenge string `json:"challenge"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	ch, u, ok := s.mfaChallenge(w, r, req.Challenge)
@@ -527,7 +507,7 @@ func (s *server) handleLoginMFAPasskeyFinish(w http.ResponseWriter, r *http.Requ
 		Ceremony   string          `json:"ceremony"`
 		Credential json.RawMessage `json:"credential"`
 	}
-	if !readPasskeyBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxPasskeyBody, true) {
 		return
 	}
 	ch, u, ok := s.mfaChallenge(w, r, req.Challenge)
@@ -637,7 +617,7 @@ func (s *server) handlePasskeyRegisterBegin(w http.ResponseWriter, r *http.Reque
 		Name string `json:"name"`
 		ownProof
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	name, err := auth.CleanPasskeyName(req.Name)
@@ -689,7 +669,7 @@ func (s *server) handlePasskeyRegisterFinish(w http.ResponseWriter, r *http.Requ
 		Ceremony   string          `json:"ceremony"`
 		Credential json.RawMessage `json:"credential"`
 	}
-	if !readPasskeyBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxPasskeyBody, true) {
 		return
 	}
 	pc, ok := s.ceremonies.take(s.now(), req.Ceremony, ceremonyRegister)
@@ -763,7 +743,7 @@ func (s *server) handleRenamePasskey(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		Name string `json:"name"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	switch err := auth.RenamePasskey(r.Context(), s.db, p.User.ID, id, req.Name); {
@@ -792,7 +772,7 @@ func (s *server) handleRemovePasskey(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req ownProof
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	list, err := auth.ListPasskeys(r.Context(), s.db, p.User.ID)
@@ -875,7 +855,7 @@ func (s *server) handlePasskeyConfirmFinish(w http.ResponseWriter, r *http.Reque
 		Ceremony   string          `json:"ceremony"`
 		Credential json.RawMessage `json:"credential"`
 	}
-	if !readPasskeyBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxPasskeyBody, true) {
 		return
 	}
 	pc, ok := s.ceremonies.take(s.now(), req.Ceremony, ceremonyConfirm)

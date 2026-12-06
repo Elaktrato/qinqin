@@ -42,7 +42,7 @@ func (s *server) handleAdminResetLink(w http.ResponseWriter, r *http.Request) {
 		ExpiresInHours *int `json:"expiresInHours"`
 		adminProof          // the acting administrator's re-authentication
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	ttl := auth.DefaultResetTTL
@@ -76,7 +76,7 @@ func (s *server) handleResetCheck(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		Token string `json:"token"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	username, expires, err := auth.CheckReset(r.Context(), s.db, req.Token)
@@ -104,7 +104,7 @@ func (s *server) handleReset(w http.ResponseWriter, r *http.Request) {
 		Password   string `json:"password"`
 		DeviceName string `json:"deviceName"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	username, _, err := auth.CheckReset(r.Context(), s.db, req.Token)
@@ -211,7 +211,7 @@ func (s *server) handleResetRequest(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		Login string `json:"login"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	login := strings.TrimSpace(req.Login)

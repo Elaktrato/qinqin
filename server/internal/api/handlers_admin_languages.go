@@ -1,8 +1,6 @@
 package api
 
 import (
-	"bytes"
-	"encoding/json"
 	"errors"
 	"net/http"
 	"strings"
@@ -20,15 +18,10 @@ func (s *server) handleRegisterLanguage(w http.ResponseWriter, r *http.Request) 
 	if s.requireAdmin(w, r) == nil {
 		return
 	}
-	body, ok := readBody(w, r, maxLanguageBody)
-	if !ok {
-		return
-	}
 	var req struct {
 		Code string `json:"code"`
 	}
-	if err := json.NewDecoder(bytes.NewReader(body)).Decode(&req); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &req, maxLanguageBody, true) {
 		return
 	}
 	li, created, err := lang.AddData(r.Context(), s.db, req.Code)

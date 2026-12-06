@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"log"
@@ -63,16 +62,11 @@ func (s *server) handleStartConversation(w http.ResponseWriter, r *http.Request)
 	if !ok {
 		return
 	}
-	body, ok := readBody(w, r, maxConversationBody)
-	if !ok {
-		return
-	}
 	var in struct {
 		Topic string `json:"topic"`
 		Level string `json:"level"`
 	}
-	if json.Unmarshal(body, &in) != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &in, maxConversationBody, true) {
 		return
 	}
 	c, err := journal.CreateConversation(r.Context(), s.db, userID, ws, journal.NewConversationID(), in.Topic, in.Level)
@@ -154,15 +148,14 @@ func (s *server) handleConversationTurn(w http.ResponseWriter, r *http.Request) 
 	if !ok {
 		return
 	}
-	body, ok := readBody(w, r, maxTurnBody)
-	if !ok {
-		return
-	}
 	var in struct {
 		Text   string `json:"text"`
 		TurnID string `json:"turnId"`
 	}
-	if json.Unmarshal(body, &in) != nil || !journal.ValidEntryID(in.TurnID) {
+	if !decodeBody(w, r, &in, maxTurnBody, true) {
+		return
+	}
+	if !journal.ValidEntryID(in.TurnID) {
 		writeError(w, http.StatusBadRequest, "bad_request", "The body must be {text, turnId} with turnId of 1 to 64 letters, digits, '-' or '_'.")
 		return
 	}
@@ -270,16 +263,11 @@ func (s *server) handleSaveConversation(w http.ResponseWriter, r *http.Request) 
 	if !ok {
 		return
 	}
-	body, ok := readBody(w, r, maxConversationBody)
-	if !ok {
-		return
-	}
 	var in struct {
 		EntryID string `json:"entryId"`
 		Date    string `json:"date"`
 	}
-	if json.Unmarshal(body, &in) != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &in, maxConversationBody, true) {
 		return
 	}
 	e, err := journal.SaveConversation(r.Context(), s.db, userID, ws, r.PathValue("id"), in.EntryID, in.Date)

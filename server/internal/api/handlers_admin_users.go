@@ -50,21 +50,18 @@ type adminProof struct {
 }
 
 // readAdminProof reads a body that carries nothing but the proof; an empty
-// body is no proof (422 password_required follows), a malformed one a 400.
+// body is no proof (422 password_required follows), a malformed one (an
+// unknown member too) a 400, decoded as decodeBody does (#411).
 func readAdminProof(w http.ResponseWriter, r *http.Request) (adminProof, bool) {
 	var proof adminProof
-	body, ok := readAuthBody(w, r)
+	body, ok := readBody(w, r, maxAuthBody)
 	if !ok {
 		return proof, false
 	}
 	if len(bytes.TrimSpace(body)) == 0 {
 		return proof, true
 	}
-	if err := json.Unmarshal(body, &proof); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
-		return proof, false
-	}
-	return proof, true
+	return proof, decodeJSON(w, body, &proof, true)
 }
 
 // requireAdminReauthBody reads a body that carries nothing but the proof and
@@ -252,7 +249,7 @@ func (s *server) handleAdminCreateUser(w http.ResponseWriter, r *http.Request) {
 		// Creating an administrator is granting admin: re-authentication.
 		adminProof // the acting administrator's re-authentication
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	req.Username = auth.NormalizeUsername(req.Username)
@@ -333,7 +330,7 @@ func (s *server) handleAdminPatchUser(w http.ResponseWriter, r *http.Request) {
 		MustChangePassword *bool           `json:"mustChangePassword"`
 		adminProof                         // the acting administrator's re-authentication
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	ctx := r.Context()
@@ -445,7 +442,7 @@ func (s *server) handleAdminResetMFA(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		adminProof // the acting administrator's re-authentication
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if id == admin.ID {
@@ -504,7 +501,7 @@ func (s *server) handleAdminDeleteUser(w http.ResponseWriter, r *http.Request) {
 		Confirm    string `json:"confirm"`
 		adminProof        // the acting administrator's re-authentication
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	target, err := s.users.GetUser(r.Context(), id, false)

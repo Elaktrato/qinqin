@@ -45,7 +45,7 @@ func (s *server) handleRateSharedDeck(w http.ResponseWriter, r *http.Request) {
 	var in struct {
 		Stars *int `json:"stars"`
 	}
-	if !readShareBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxShareBody, true) {
 		return
 	}
 	if in.Stars == nil {
@@ -136,7 +136,7 @@ func (s *server) handleAddSharedDeckComment(w http.ResponseWriter, r *http.Reque
 		Text    *string `json:"text"`
 		ReplyTo *int64  `json:"replyTo"`
 	}
-	if !readShareBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxShareBody, true) {
 		return
 	}
 	if in.Text == nil {
@@ -193,7 +193,7 @@ func (s *server) handleEditSharedDeckComment(w http.ResponseWriter, r *http.Requ
 	var in struct {
 		Text *string `json:"text"`
 	}
-	if !readShareBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxShareBody, true) {
 		return
 	}
 	if in.Text == nil {

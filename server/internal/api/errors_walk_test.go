@@ -107,7 +107,13 @@ func TestEveryErrorAnswerIsCodedJSON(t *testing.T) {
 				// Plausible credentials, challenges and tokens reach the deeper sign-in branches.
 				`{"username": "gate-user", "password": "not the password 1", "challenge": "c", "method": "totp", "code": "123456",
 				  "token": "t", "invite": "i", "email": "a@example.org", "newPassword": "A new password 123!",
-				  "currentPassword": "wrong password 1"}`}
+				  "currentPassword": "wrong password 1"}`,
+				// Each route reads only the members it declares (#411): the
+				// same values in the shapes of the sign-in routes.
+				`{"username": "gate-user", "password": "not the password 1"}`,
+				`{"challenge": "c", "method": "totp", "code": "123456"}`,
+				`{"currentPassword": "wrong password 1", "newPassword": "A new password 123!", "signOutOthers": false}`,
+				`{"token": "t", "password": "A new password 123!"}`, `{"token": "t"}`, `{"invite": "i"}`, `{"code": "123456"}`}
 		}
 		a := fresh()
 		for _, tok := range []string{"", a.user, a.admin} {
