@@ -288,7 +288,7 @@ func (s *server) handleLoginMFAEmail(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		Challenge string `json:"challenge"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	ch, u, ok := s.mfaChallenge(w, r, req.Challenge)
@@ -342,7 +342,7 @@ func (s *server) handleLoginMFA(w http.ResponseWriter, r *http.Request) {
 		Method    string `json:"method"`
 		Code      string `json:"code"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if req.Method != "totp" && req.Method != "recovery" && req.Method != "email" {
@@ -454,7 +454,7 @@ func (s *server) handleEmailLoginStart(w http.ResponseWriter, r *http.Request) {
 		Login      string `json:"login"`
 		DeviceName string `json:"deviceName"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	login := strings.TrimSpace(req.Login)
@@ -520,7 +520,7 @@ func (s *server) handleEmailLoginVerify(w http.ResponseWriter, r *http.Request) 
 		Challenge string `json:"challenge"`
 		Code      string `json:"code"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	ch, err := auth.LoadChallenge(r.Context(), s.db, req.Challenge)

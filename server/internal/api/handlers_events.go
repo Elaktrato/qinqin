@@ -1,7 +1,6 @@
 package api
 
 import (
-	"encoding/json"
 	"errors"
 	"io"
 	"log"
@@ -34,9 +33,10 @@ func (s *server) handleEventBatch(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req eventBatch
-	r.Body = http.MaxBytesReader(w, r.Body, maxBatchBody)
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		badBody(w, err)
+	// Ruling (#411): lenient. A batch is the offline queue of a client,
+	// recorded by whichever app version was running: an event member a
+	// newer or older client adds must not lose the whole batch.
+	if !decodeBody(w, r, &req, maxBatchBody, false) {
 		return
 	}
 	if req.Events == nil {

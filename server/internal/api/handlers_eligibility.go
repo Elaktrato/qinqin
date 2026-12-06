@@ -1,8 +1,6 @@
 package api
 
 import (
-	"bytes"
-	"encoding/json"
 	"net/http"
 	"strconv"
 
@@ -26,15 +24,13 @@ func (s *server) handleStudyEligibility(w http.ResponseWriter, r *http.Request) 
 	if u == nil {
 		return
 	}
-	body, ok := readBody(w, r, maxEligibilityBody)
-	if !ok {
-		return
-	}
 	var req struct {
 		IDs []int64 `json:"ids"`
 	}
-	if err := json.NewDecoder(bytes.NewReader(body)).Decode(&req); err != nil ||
-		len(req.IDs) == 0 || len(req.IDs) > maxEligibilityIDs {
+	if !decodeBody(w, r, &req, maxEligibilityBody, true) {
+		return
+	}
+	if len(req.IDs) == 0 || len(req.IDs) > maxEligibilityIDs {
 		writeError(w, http.StatusBadRequest, "bad_request", "ids must be 1 to 500 entry ids.")
 		return
 	}

@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"log"
@@ -294,16 +293,11 @@ func (s *server) handlePutAIKey(w http.ResponseWriter, r *http.Request) {
 	if u == nil {
 		return
 	}
-	body, ok := readBody(w, r, maxAIKeyBody)
-	if !ok {
-		return
-	}
 	var req struct {
 		Key   string `json:"key"`
 		Model string `json:"model"`
 	}
-	if err := json.Unmarshal(body, &req); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &req, maxAIKeyBody, true) {
 		return
 	}
 	spec, ok := s.aiProvider(w, r)
@@ -392,14 +386,13 @@ func (s *server) handleSetActiveAI(w http.ResponseWriter, r *http.Request) {
 	if u == nil {
 		return
 	}
-	body, ok := readBody(w, r, maxAIKeyBody)
-	if !ok {
-		return
-	}
 	var req struct {
 		Provider string `json:"provider"`
 	}
-	if err := json.Unmarshal(body, &req); err != nil || req.Provider == "" {
+	if !decodeBody(w, r, &req, maxAIKeyBody, true) {
+		return
+	}
+	if req.Provider == "" {
 		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
 		return
 	}

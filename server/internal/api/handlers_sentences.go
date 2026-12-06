@@ -1,7 +1,6 @@
 package api
 
 import (
-	"encoding/json"
 	"errors"
 	"net/http"
 	"strconv"
@@ -56,14 +55,8 @@ func (s *server) handleAddSentence(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusNotFound, "not_found", "Entry not found.")
 		return
 	}
-	r.Body = http.MaxBytesReader(w, r.Body, maxSentenceBody)
 	var req sentenceRequest
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		if errors.As(err, new(*http.MaxBytesError)) {
-			writeError(w, http.StatusRequestEntityTooLarge, "too_large", "Request body too large.")
-			return
-		}
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &req, maxSentenceBody, true) {
 		return
 	}
 	if strings.TrimSpace(req.Hanzi) == "" {

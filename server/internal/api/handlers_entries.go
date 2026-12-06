@@ -1,8 +1,6 @@
 package api
 
 import (
-	"bytes"
-	"encoding/json"
 	"errors"
 	"net/http"
 	"strconv"
@@ -85,13 +83,11 @@ func (s *server) handlePutEntry(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	body, ok := readBody(w, r, maxEntryBody)
-	if !ok {
-		return
-	}
 	var patch model.EntryPatch
-	if err := json.NewDecoder(bytes.NewReader(body)).Decode(&patch); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	// Ruling (#411): lenient. Unknown members are ignored here by contract
+	// (docs/contracts/overlays/, "unknown body members are ignored": only
+	// written and readings are read).
+	if !decodeBody(w, r, &patch, maxEntryBody, false) {
 		return
 	}
 	if patch.Written != nil && strings.TrimSpace(*patch.Written) == "" {

@@ -3,7 +3,6 @@ package api
 import (
 	"context"
 	"database/sql"
-	"encoding/json"
 	"log"
 	"net/http"
 	"os"
@@ -27,15 +26,10 @@ func (s *server) handleInstallStaged(w http.ResponseWriter, r *http.Request) {
 	if u == nil {
 		return
 	}
-	body, ok := readBody(w, r, maxInstallBody)
-	if !ok {
-		return
-	}
 	var req struct {
 		License string `json:"license"`
 	}
-	if err := json.Unmarshal(body, &req); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &req, maxInstallBody, true) {
 		return
 	}
 	token := r.PathValue("token")

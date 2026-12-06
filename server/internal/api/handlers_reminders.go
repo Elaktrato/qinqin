@@ -58,8 +58,7 @@ func (s *server) handlePutFacts(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var f reminders.Facts
-	if err := decodeStrictJSON(w, r, &f, maxFactsBody); err != nil {
-		badBody(w, err)
+	if !decodeBody(w, r, &f, maxFactsBody, true) {
 		return
 	}
 	now := s.now()
@@ -179,8 +178,7 @@ func (s *server) handleAddSubscription(w http.ResponseWriter, r *http.Request) {
 		} `json:"keys"`
 		Label string `json:"label"`
 	}
-	if err := decodeStrictJSON(w, r, &req, maxSubscriptionBody); err != nil {
-		badBody(w, err)
+	if !decodeBody(w, r, &req, maxSubscriptionBody, true) {
 		return
 	}
 	p256dh, e1 := base64.RawURLEncoding.DecodeString(strings.TrimRight(req.Keys.P256dh, "="))
@@ -253,8 +251,7 @@ func (s *server) handleReminderTest(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		Channel string `json:"channel"`
 	}
-	if err := decodeStrictJSON(w, r, &req, maxTestBody); err != nil {
-		badBody(w, err)
+	if !decodeBody(w, r, &req, maxTestBody, true) {
 		return
 	}
 	if req.Channel != "email" && req.Channel != "push" {

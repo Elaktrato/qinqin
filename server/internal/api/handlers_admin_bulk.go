@@ -51,7 +51,7 @@ func (s *server) handleAdminBulkPreview(w http.ResponseWriter, r *http.Request) 
 	var req struct {
 		Scope bulkScopeBody `json:"scope"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	p, err := auth.PreviewBulk(r.Context(), s.db, ap.User.ID, ap.SessionID, req.Scope.scope())
@@ -88,7 +88,7 @@ func (s *server) handleAdminBulk(w http.ResponseWriter, r *http.Request) {
 		Code                  string        `json:"code"`
 		PasskeyConfirmation   string        `json:"passkeyConfirmation"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if !req.RequirePasswordChange && !req.SignOut {

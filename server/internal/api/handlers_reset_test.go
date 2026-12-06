@@ -147,7 +147,7 @@ func TestResetTokenAnswersAreIdentical(t *testing.T) {
 	var first string
 	for i, tok := range []string{"unknown-token-value", expired, used, disabled} {
 		for _, path := range []string{"/api/auth/reset/check", "/api/auth/reset"} {
-			resp := doJSON(t, "POST", ts.URL, path, "", map[string]any{"token": tok, "password": "Brand-new-password1"})
+			resp := doJSON(t, "POST", ts.URL, path, "", declared(path, map[string]any{"token": tok, "password": "Brand-new-password1"}))
 			b := new(strings.Builder)
 			var e errBody
 			decodeJSON(t, resp, &e)

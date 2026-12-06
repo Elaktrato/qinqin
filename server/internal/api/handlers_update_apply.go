@@ -304,7 +304,7 @@ func (s *server) handleApplyUpdate(w http.ResponseWriter, r *http.Request) {
 		PasskeyConfirmation string `json:"passkeyConfirmation"`
 		SkipBackup          bool   `json:"skipBackup"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if !req.Confirm {

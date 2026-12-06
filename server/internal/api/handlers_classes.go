@@ -56,7 +56,7 @@ func (s *server) handleCreateAssignment(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	var in classes.Input
-	if !readAccountBodyStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
 	}
 	a, err := s.classStore().Create(r.Context(), gid, u.ID, in)
@@ -82,7 +82,7 @@ func (s *server) handlePatchAssignment(w http.ResponseWriter, r *http.Request) {
 		Note    *string         `json:"note"`
 		DueDate json.RawMessage `json:"dueDate"`
 	}
-	if !readAccountBodyStrict(w, r, &body) {
+	if !decodeBody(w, r, &body, maxAuthBody, true) {
 		return
 	}
 	p := classes.Patch{Note: body.Note}
@@ -133,7 +133,7 @@ func (s *server) handleMarkAssignment(w http.ResponseWriter, r *http.Request) {
 	var body struct {
 		Done *bool `json:"done"`
 	}
-	if !readAccountBodyStrict(w, r, &body) {
+	if !decodeBody(w, r, &body, maxAuthBody, true) {
 		return
 	}
 	if body.Done == nil {

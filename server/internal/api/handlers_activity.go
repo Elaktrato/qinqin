@@ -71,7 +71,7 @@ func (s *server) handlePutActivitySharing(w http.ResponseWriter, r *http.Request
 		Kinds  *activityfeed.KindSet `json:"kinds"`
 		Groups *[]int64              `json:"groups"`
 	}
-	if !readShareBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxShareBody, true) {
 		return
 	}
 	if in.Kinds == nil || in.Groups == nil {
@@ -150,7 +150,7 @@ func (s *server) handleActivityReaction(w http.ResponseWriter, r *http.Request) 
 		Item    *string `json:"item"`
 		Reacted *bool   `json:"reacted"`
 	}
-	if !readShareBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxShareBody, true) {
 		return
 	}
 	if in.UserID == nil || in.Item == nil || in.Reacted == nil {

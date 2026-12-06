@@ -156,7 +156,7 @@ func (s *server) handleApproveRegistration(w http.ResponseWriter, r *http.Reques
 		GroupIDs []int64 `json:"groupIds"`
 		Message  string  `json:"message"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	msg, ok := decisionMessage(w, req.Message)
@@ -193,7 +193,7 @@ func (s *server) handleDenyRegistration(w http.ResponseWriter, r *http.Request) 
 	var req struct {
 		Message string `json:"message"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	msg, ok := decisionMessage(w, req.Message)

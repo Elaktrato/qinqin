@@ -120,7 +120,7 @@ func (s *server) handlePutBookShare(w http.ResponseWriter, r *http.Request) {
 	var in struct {
 		Groups *[]libraryshare.Choice `json:"groups"`
 	}
-	if !readShareBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxShareBody, true) {
 		return
 	}
 	if in.Groups == nil {
@@ -236,7 +236,7 @@ func (s *server) handleOpenSharedBook(w http.ResponseWriter, r *http.Request) {
 	var in struct {
 		Workspace int64 `json:"workspace"`
 	}
-	if !readShareBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxShareBody, true) {
 		return
 	}
 	ctx := r.Context()
@@ -338,7 +338,7 @@ func (s *server) handleShowSharedHighlights(w http.ResponseWriter, r *http.Reque
 	var in struct {
 		Show *bool `json:"show"`
 	}
-	if !readShareBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxShareBody, true) {
 		return
 	}
 	if in.Show == nil {

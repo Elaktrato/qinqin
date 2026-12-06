@@ -1,7 +1,6 @@
 package api
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -51,16 +50,13 @@ func writeDefaults(w http.ResponseWriter, p defaults.Profile) {
 // readProfile reads a PUT body {profile: {...}}; false when a response was
 // written (400 malformed, 422 invalid_profile with the contract's code).
 func readProfile(w http.ResponseWriter, r *http.Request) (defaults.Profile, bool) {
-	body, ok := readBody(w, r, maxDefaultsBody)
-	if !ok {
-		return defaults.Profile{}, false
-	}
 	var in struct {
 		Profile json.RawMessage `json:"profile"`
 	}
-	dec := json.NewDecoder(bytes.NewReader(body))
-	dec.DisallowUnknownFields()
-	if err := dec.Decode(&in); err != nil || len(in.Profile) == 0 {
+	if !decodeBody(w, r, &in, maxDefaultsBody, true) {
+		return defaults.Profile{}, false
+	}
+	if len(in.Profile) == 0 {
 		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
 		return defaults.Profile{}, false
 	}
@@ -84,7 +80,7 @@ func readApply(w http.ResponseWriter, r *http.Request) ([]string, bool, bool) {
 		Fields  []string `json:"fields"`
 		Preview bool     `json:"preview"`
 	}
-	if !decodeStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxPermissionsBody, true) {
 		return nil, false, false
 	}
 	if len(in.Fields) == 0 {
@@ -285,7 +281,7 @@ func (s *server) handleDefaultDeckDone(w http.ResponseWriter, r *http.Request) {
 		WorkspaceID int64  `json:"workspaceId"`
 		Key         string `json:"key"`
 	}
-	if !decodeStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxPermissionsBody, true) {
 		return
 	}
 	if in.WorkspaceID <= 0 || in.Key == "" || len(in.Key) > 256 {

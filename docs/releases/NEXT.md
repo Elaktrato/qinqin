@@ -17,4 +17,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   update attempt that could not be marked sent, a dangling AI selection that could not be cleared, a reminder outcome
   that could not be recorded, a font import's failed clean-up, and a study-day transaction that could not be rolled
   back (its connection is then closed). A provider error answer that is not JSON is logged with `body=not_json`.
+- **API request bodies (#411):** every route that reads a JSON body now answers its errors alike: a member the route
+  does not know, or anything after the JSON value, is 400 `bad_request` "Malformed request body." (about 80 routes
+  used to ignore unknown members), and a body over the route's cap is 413 `too_large` (a few routes answered 400).
+  The app sends only documented members, so nothing changes for it; a script that sends extra members must drop them.
+  The sync push and the event batch still accept unknown members (an offline queue from another app version).
 - The wiki has a new [Database schema](https://github.com/Elaktrato/qinqin/wiki/Database-schema) page: every table, column, key, index and trigger a server has after all migrations, generated from the migrations themselves (#413).

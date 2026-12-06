@@ -251,12 +251,10 @@ func (s *server) handleSetBookPosition(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	r.Body = http.MaxBytesReader(w, r.Body, 2*library.MaxPositionLen)
 	var in struct {
 		Position string `json:"position"`
 	}
-	if err := json.NewDecoder(r.Body).Decode(&in); err != nil {
-		badBody(w, err)
+	if !decodeBody(w, r, &in, 2*library.MaxPositionLen, true) {
 		return
 	}
 	// The store refuses a position over the cap (413).

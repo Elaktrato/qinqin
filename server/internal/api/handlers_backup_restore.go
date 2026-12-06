@@ -156,7 +156,7 @@ func (s *server) handleRestoreApply(w http.ResponseWriter, r *http.Request) {
 		Code       string `json:"code"`
 		Unresolved string `json:"unresolved"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	st := s.ownStage(w, r, u.ID)

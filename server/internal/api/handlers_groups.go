@@ -154,7 +154,7 @@ func (s *server) readInvite(w http.ResponseWriter, r *http.Request) (string, boo
 	var req struct {
 		Invite string `json:"invite"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return "", false
 	}
 	if req.Invite == "" {
@@ -262,7 +262,7 @@ func (s *server) handlePatchGroup(w http.ResponseWriter, r *http.Request) {
 		Description *string `json:"description"`
 		Locked      *bool   `json:"locked"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if _, err := s.groupStore().Update(r.Context(), u.ID, id, groups.Patch{Description: req.Description, Locked: req.Locked}); err != nil {
@@ -302,7 +302,7 @@ func (s *server) handleRequestGroupMember(w http.ResponseWriter, r *http.Request
 	var req struct {
 		Username string `json:"username"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	m, created, err := s.groupStore().Request(r.Context(), u.ID, id, req.Username)
@@ -402,7 +402,7 @@ func (s *server) handleCreateGroupInvite(w http.ResponseWriter, r *http.Request)
 		ExpiresInDays json.RawMessage `json:"expiresInDays"`
 		Note          string          `json:"note"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	maxUses := 1
@@ -472,7 +472,7 @@ func (s *server) handleAdminCreateGroup(w http.ResponseWriter, r *http.Request) 
 		Name        string `json:"name"`
 		Description string `json:"description"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	g, err := s.groupStore().Create(r.Context(), admin.ID, req.Name, req.Description)
@@ -537,7 +537,7 @@ func (s *server) handleAdminPatchGroup(w http.ResponseWriter, r *http.Request) {
 		Code                string  `json:"code"`
 		PasskeyConfirmation string  `json:"passkeyConfirmation"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	st := s.groupStore()
@@ -575,7 +575,7 @@ func (s *server) handleAdminDeleteGroup(w http.ResponseWriter, r *http.Request) 
 		Code                string `json:"code"`
 		PasskeyConfirmation string `json:"passkeyConfirmation"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	st := s.groupStore()
@@ -621,7 +621,7 @@ func (s *server) handleAdminSetGroupMember(w http.ResponseWriter, r *http.Reques
 		Code                string `json:"code"`
 		PasskeyConfirmation string `json:"passkeyConfirmation"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if !groups.ValidRole(req.Role) {

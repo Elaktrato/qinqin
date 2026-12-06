@@ -97,17 +97,17 @@ func TestFollowupRoutesAccess(t *testing.T) {
 		}
 		body := map[string]any{"annotationId": "a1", "text": "?", "turnId": "tb", "notMistake": true}
 		for _, rt := range routes {
-			if r := doJSON(t, rt.method, e.url, rt.path+wsQ(e.ws), "", body); r.StatusCode != 401 {
+			if r := doJSON(t, rt.method, e.url, rt.path+wsQ(e.ws), "", declared(rt.path, body)); r.StatusCode != 401 {
 				t.Errorf("%s %s without a token: %d", rt.method, rt.path, r.StatusCode)
 			}
-			if r := doJSON(t, rt.method, e.url, rt.path+wsQ(e.ws), bob, body); r.StatusCode != 404 {
+			if r := doJSON(t, rt.method, e.url, rt.path+wsQ(e.ws), bob, declared(rt.path, body)); r.StatusCode != 404 {
 				t.Errorf("%s %s in another user's workspace: %d, want 404", rt.method, rt.path, r.StatusCode)
 			}
-			if r := doJSON(t, rt.method, e.url, rt.path, e.token, body); r.StatusCode != 400 {
+			if r := doJSON(t, rt.method, e.url, rt.path, e.token, declared(rt.path, body)); r.StatusCode != 400 {
 				t.Errorf("%s %s without a workspace: %d, want 400", rt.method, rt.path, r.StatusCode)
 			}
 			// Bob in his own workspace with Alice's ids: not found.
-			if r := doJSON(t, rt.method, e.url, rt.path+wsQ(bobWS), bob, body); r.StatusCode != 404 {
+			if r := doJSON(t, rt.method, e.url, rt.path+wsQ(bobWS), bob, declared(rt.path, body)); r.StatusCode != 404 {
 				t.Errorf("bob %s %s: %d, want 404", rt.method, rt.path, r.StatusCode)
 			}
 		}

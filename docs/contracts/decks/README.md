@@ -75,7 +75,8 @@ The character map scores every glyph from the cards that contain it (web: `lib/s
 
 `POST /api/entries/bases` `{"ids":[int...]}` (1..500 ids, body <= 16 KiB) -> the `EntryBase` rows of
 `GET /api/schemes/{id}/entries`, in first-occurrence order, unknown ids omitted, with the caller's own
-overlay applied. 401 without a session, 400 `ids must be 1 to 500 entry ids`, 413 over the body cap.
+overlay applied. 401 without a session, 400 `ids must be 1 to 500 entry ids` (a body that is not the JSON
+it reads, ids of the wrong type included, is the malformed 400 of every route), 413 over the body cap.
 
 Optional `"with": ["glosses", "levels"]` (#305, the card browser) adds members to every row: `glosses` (up to 8
 distinct glosses of the entry's senses, in sense order) and `levels` (`[{"scheme", "level"}]`, the lowest level of
