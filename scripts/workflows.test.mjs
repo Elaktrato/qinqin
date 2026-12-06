@@ -7,7 +7,9 @@
 //   - a workflow a pull request can start references no secret but GITHUB_TOKEN, and that only in push-only jobs;
 //   - `npm ci`, never `npm install`, in workflows and the Dockerfile;
 //   - every Dockerfile base image (and the `# syntax=` frontend) and every image a workflow runs is pinned by digest;
-//   - Dependabot covers every lockfile directory, the Gradle build, the Dockerfile and the actions.
+//   - Dependabot covers every lockfile directory, the Gradle build, the Dockerfile and the actions;
+//   - a job that pushes an image signs it with cosign (keyless, #450) by the pushed digest, never by tag, and
+//     `id-token: write` (the OIDC token the signature is bound to) is granted to that job only.
 // node --test scripts/workflows.test.mjs
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -209,6 +211,54 @@ export function dependabotUpdates(text) {
 	return out;
 }
 
+/** signingProblems (#450): every job that pushes an image (`push: true`) installs cosign (sigstore/cosign-installer),
+ *  has `id-token: write`, and signs what it pushed by digest: each `cosign sign`/`cosign attest` names the image as
+ *  `…@$VAR`, where VAR is the step's env from `steps.<push step id>.outputs.digest`. No other job (and not the
+ *  workflow's top-level permissions) gets `id-token: write`. */
+export function signingProblems(text) {
+	const bad = [];
+	const topLevel = text.slice(0, Math.max(0, text.search(/^jobs:\s*$/m)));
+	if (/^\s+id-token:\s*write/m.test(topLevel)) bad.push('top level: id-token: write');
+	for (const j of jobs(text)) {
+		const body = j.lines.join('\n');
+		const idToken = j.lines.some((l) => /^ {6}id-token:\s*write\b/.test(l));
+		const jobSteps = steps(body);
+		const pushes = jobSteps.filter((s) => s.some((l) => /^\s+push:\s*true\b/.test(l)));
+		const signs = jobSteps.filter((s) => s.some((l) => /\bcosign\s+(sign|attest)\b/.test(l)));
+		if (!pushes.length) {
+			if (idToken) bad.push(`${j.name}: id-token: write in a job that publishes no image`);
+			if (signs.length) bad.push(`${j.name}: cosign in a job that publishes no image`);
+			continue;
+		}
+		if (!idToken) bad.push(`${j.name}: publishes an image without id-token: write`);
+		if (!/uses:\s*sigstore\/cosign-installer@/.test(body)) bad.push(`${j.name}: no sigstore/cosign-installer`);
+		const ids = new Set();
+		for (const s of pushes) {
+			const id = s.map((l) => /^\s*(?:-\s+)?id:\s*([\w-]+)/.exec(l)).find(Boolean);
+			if (id) ids.add(id[1]);
+			else bad.push(`${j.name}: the push step has no id (its digest cannot be signed)`);
+		}
+		const signed = new Set();
+		for (const s of signs) {
+			const env = new Map();
+			for (const l of s) {
+				const m = /^\s+([A-Za-z_]\w*):\s*\$\{\{\s*steps\.([\w-]+)\.outputs\.digest\s*\}\}/.exec(l);
+				if (m) env.set(m[1], m[2]);
+			}
+			for (const l of s) {
+				const cmd = /\bcosign\s+(sign|attest)\b(.*)$/.exec(l);
+				if (!cmd || l.trim().startsWith('#')) continue;
+				const ref = /@"?\$\{?([A-Za-z_]\w*)\}?"?\s*$/.exec(cmd[2]);
+				if (!ref) bad.push(`${j.name}: cosign ${cmd[1]} not by digest: ${l.trim()}`);
+				else if (!ids.has(env.get(ref[1]))) bad.push(`${j.name}: cosign ${cmd[1]} not by the pushed digest: ${l.trim()}`);
+				else if (cmd[1] === 'sign') signed.add(env.get(ref[1]));
+			}
+		}
+		for (const id of ids) if (!signed.has(id)) bad.push(`${j.name}: the image pushed by step ${id} is not signed`);
+	}
+	return bad;
+}
+
 // --- unit tests of the readers ---
 
 test('unpinnedUses accepts a SHA with a version comment and local actions, nothing else', () => {
@@ -312,6 +362,39 @@ test('dependabotUpdates reads ecosystems with directory and directories', () => 
 	]);
 });
 
+test('signingProblems: the publishing job signs its pushed digest; id-token: write nowhere else', () => {
+	const wf = (job, top = '') => `permissions:\n  contents: read\n${top}jobs:\n${job}`;
+	const perms = (idToken) => `    permissions:\n      packages: write\n${idToken ? '      id-token: write\n' : ''}`;
+	const installer = '      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4\n';
+	const push = (id = 'push') =>
+		`      - ${id ? `id: ${id}\n        ` : ''}uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0\n        with:\n          push: true\n`;
+	const sign = (target, from = 'push') =>
+		`      - name: Sign\n        env:\n          DIGEST: \${{ steps.${from}.outputs.digest }}\n        run: |\n          cosign sign --yes ${target}\n`;
+	const good = `  image:\n${perms(true)}    steps:\n${push()}${installer}${sign('"ghcr.io/o/r@${DIGEST}"')}`;
+	assert.deepEqual(signingProblems(wf(good)), []);
+	assert.deepEqual(signingProblems(wf(good.replace('${DIGEST}"', '$DIGEST"'))), []);
+	// by tag
+	assert.deepEqual(signingProblems(wf(`  image:\n${perms(true)}    steps:\n${push()}${installer}${sign('ghcr.io/o/r:latest')}`)), [
+		'image: cosign sign not by digest: cosign sign --yes ghcr.io/o/r:latest',
+		'image: the image pushed by step push is not signed'
+	]);
+	// a digest that is not the pushed one
+	assert.deepEqual(signingProblems(wf(`  image:\n${perms(true)}    steps:\n${push()}${installer}${sign('"r@$DIGEST"', 'scan')}`)), [
+		'image: cosign sign not by the pushed digest: cosign sign --yes "r@$DIGEST"',
+		'image: the image pushed by step push is not signed'
+	]);
+	// no signing at all, no installer, no id-token, no step id
+	assert.deepEqual(signingProblems(wf(`  image:\n${perms(false)}    steps:\n${push('')}`)), [
+		'image: publishes an image without id-token: write',
+		'image: no sigstore/cosign-installer',
+		'image: the push step has no id (its digest cannot be signed)'
+	]);
+	// id-token: write outside the publishing job, or at the top level
+	const other = `  test:\n    permissions:\n      contents: read\n      id-token: write\n    steps:\n      - run: echo\n`;
+	assert.deepEqual(signingProblems(wf(good + other)), ['test: id-token: write in a job that publishes no image']);
+	assert.deepEqual(signingProblems(wf(good, '  id-token: write\n')), ['top level: id-token: write']);
+});
+
 // --- the rules on the real tree ---
 
 const workflows = readdirSync(wfDir)
@@ -336,7 +419,18 @@ for (const { name, text } of workflows) {
 	test(`${name}: no secrets on pull requests`, () => assert.deepEqual(secretProblems(text), []));
 	test(`${name}: npm ci, never npm install`, () => assert.deepEqual(npmInstalls(text), []));
 	test(`${name}: images run by digest`, () => assert.deepEqual(unpinnedRunImages(text), []));
+	test(`${name}: pushed images signed by digest, id-token: write only where they are`, () =>
+		assert.deepEqual(signingProblems(text), []));
 }
+
+test('build.yml publishes the image from one job, and that job signs it (#450)', () => {
+	const text = readFileSync(join(wfDir, 'build.yml'), 'utf8');
+	const publishing = jobs(text).filter((j) => j.lines.some((l) => /^\s+push:\s*true\b/.test(l)));
+	assert.deepEqual(publishing.map((j) => j.name), ['image']);
+	const withIdToken = jobs(text).filter((j) => j.lines.some((l) => /^ {6}id-token:\s*write\b/.test(l)));
+	assert.deepEqual(withIdToken.map((j) => j.name), ['image']);
+	assert.match(publishing[0].lines.join('\n'), /\bcosign sign\b/);
+});
 
 test('Dockerfile: base images and the syntax frontend pinned by digest, npm ci only', () => {
 	const df = readFileSync(join(root, 'Dockerfile'), 'utf8');
