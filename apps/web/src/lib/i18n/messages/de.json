@@ -87,6 +87,7 @@
 	"account.emailChange.removeStarted": "Bestätige das Entfernen mit dem Link, den wir an deine aktuelle Adresse geschickt haben.",
 	"account.emailChange.removeTitle": "Entfernen der Adresse – Bestätigung ausstehend",
 	"account.emailChange.started": "Bestätige die Änderung von beiden Adressen aus: Wir haben einen Link an deine aktuelle Adresse und einen Code an die neue geschickt.",
+	"account.emailChange.stillRequired": "Auf diesem Server ist inzwischen eine E-Mail-Adresse erforderlich, daher kann diese Adresse nicht entfernt werden. Das Entfernen wurde abgebrochen.",
 	"account.emailChange.title": "Änderung der E-Mail-Adresse",
 	"account.field.password": "Passwort",
 	"account.field.yourPassword": "Dein Passwort",

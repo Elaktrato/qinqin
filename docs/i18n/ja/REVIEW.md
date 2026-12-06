@@ -1,5 +1,20 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## The removal notice and a removal no longer allowed (2026-12-06, #447, #448)
+
+Three new keys (`mail.emailRemoved.subject`, `mail.emailRemoved.body`: the notice to an address that was removed;
+`account.emailChange.stillRequired`: the link page after Agree when addresses became required meanwhile), read by two
+native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with the existing `mail.emailChanged.*`,
+`mail.emailRemoveConfirm.subject`, related interface strings and the glossary. **Agent reviews only; no person has
+reviewed these strings.** Applied:
+- Both: the subject OK (削除 as in the confirmation mail; 外す is for group members). `stillRequired`
+  「…削除の手続きは取り消されました。」 — a bare 「削除は取り消されました」 reads as "the deletion was undone".
+- Both flagged 「メールで送れなくなります」 (no subject; reads as if the reader can no longer send them); R1's
+  「メールで受け取れなくなります」 taken (the reader's side, like 「新しいアドレスに届きます」 in the "changed" mail);
+  R2 proposed 「メールでは送信できなくなります」.
+- Open for the owner (one each, both mails together): 「ログイン中のセッション」 vs the glossary's 「ログインセッション」
+  (R1); bare 管理者 vs サーバー管理者 (R2). Kept so the new mail matches `mail.emailChanged.body`.
+
 ## The last pass: theme editor, scheduling page, signed-in devices (2026-12-05, #369)
 
 Three new keys (`settings.themeEditor.defaultAccentChoice`, `study.sched.backToSettings`,

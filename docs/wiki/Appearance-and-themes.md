@@ -20,7 +20,6 @@ How qinqin looks is yours to choose: a colour theme for light and one for dark, 
 | qinqin Pop | Bubblegum | Grape |
 | Catppuccin | Latte | Frappé, Macchiato, Mocha |
 | Rosé Pine | Rosé Pine Dawn | Rosé Pine, Rosé Pine Moon |
-| Solarized | Solarized Light | Solarized Dark |
 | Nord, Gruvbox, Dracula, Tokyo Night, Everforest, Kanagawa | | Nord, Gruvbox, Dracula, Tokyo Night, Everforest Dark, Kanagawa Wave |
 
 The first four families are qinqin's own house themes (qinqin Day, Night and Deep, and the Neon, Pigments and Pop extras); the rest follow well-known editor themes. Themes an administrator installed as a **theme pack** appear in their own family, and themes without one under **Other themes** ([installing packs](Admin-data-packs)). A list shows the themes made for its mode; a theme you chose for the other mode stays listed and selected, so you can see your choice.
@@ -28,6 +27,8 @@ The first four families are qinqin's own house themes (qinqin Day, Night and Dee
 - **Accent**: each theme has a few accent colours (the colour of links, the current section, primary buttons and the reader's word marks). Only accents that stand out at least 3:1 against the theme's background are offered ("Only accents that stand out enough against this theme's background are offered"). If your saved accent is not offered by a theme (after a theme change, or a choice made on another device), the theme's own default accent is used and your choice is kept.
 
 A fresh account starts on **qinqin Day** (accent azure) and **qinqin Night** (accent cyan) with the mode on System. An account that chose a theme before keeps it.
+
+Solarized Light and Dark are no longer built in (v0.11.0): the letter on a face (the round picture with a person's initial) could not reach the contrast every built-in theme must have. If you had chosen one, qinqin shows qinqin Day or qinqin Night in its place; your choice is kept, and it comes back if an administrator installs Solarized as a theme pack.
 
 ## Corners, spacing and the hanzi and kanji font
 

@@ -19,6 +19,7 @@ describe('email change contract (#378)', () => {
 			expect(['confirmed', 'changed', 'cancelled']).toContain(r.status);
 		}
 		expect(fixture.token_invalid.body.error).toBe('token_invalid');
+		expect(fixture.confirm_required.body.error).toBe('email_required');
 	});
 });
 

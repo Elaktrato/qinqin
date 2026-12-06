@@ -61,6 +61,7 @@ const (
 	cancelAdmin       = "address_set"     // the address was set directly (an administrator, or an unconfirmed one)
 	cancelTaken       = "taken"           // another account proved the new address first
 	cancelGone        = "address_changed" // the old address was no longer the account's at completion
+	cancelPolicy      = "policy"          // a removal the email policy ("required") no longer allows at completion (#448)
 )
 
 // StartEmailChange replaces the user's pending change with a new one to
@@ -246,11 +247,29 @@ func dropTaken(ctx context.Context, tx *sql.Tx, userID int64) error {
 }
 
 // completeEmailChange applies a change both sides confirmed, in tx: the
-// account must still have the confirmed address the change started from;
-// the new address is stored as confirmed (or the address removed), pending
-// reset links and verification codes go, and the row is deleted.
+// account must still have the confirmed address the change started from,
+// and a removal must still be allowed by the email policy (an administrator
+// may have made addresses required since it was asked for, #448: the
+// change is dropped and ErrEmailRequired returned); the new address is
+// stored as confirmed (or the address removed), pending reset links and
+// verification codes go, and the row is deleted.
 func completeEmailChange(ctx context.Context, tx *sql.Tx, userID int64, ch EmailChange) (EmailChangeOutcome, error) {
 	out := EmailChangeOutcome{UserID: userID, NewEmail: ch.NewEmail}
+	if ch.NewEmail == nil {
+		set, err := LoadSettings(ctx, tx)
+		if err != nil {
+			return out, err
+		}
+		if _, _, err := ApplyEmailPolicy(set.EmailPolicy, nil); errors.Is(err, ErrEmailRequired) {
+			if err := dropEmailChange(ctx, tx, userID, cancelPolicy); err != nil {
+				return out, err
+			}
+			if err := tx.Commit(); err != nil {
+				return out, fmt.Errorf("commit dropped email change: %w", err)
+			}
+			return out, ErrEmailRequired
+		}
+	}
 	var old sql.NullString
 	if err := tx.QueryRowContext(ctx, `SELECT email FROM users WHERE id = ?`, userID).Scan(&old); err != nil {
 		return out, fmt.Errorf("read user: %w", err)

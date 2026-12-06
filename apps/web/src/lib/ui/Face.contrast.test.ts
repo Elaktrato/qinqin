@@ -26,12 +26,6 @@ function mix(a: string, b: string, pct: number): string {
 	return '#' + x.map((v, i) => Math.round((v * pct + y[i] * (100 - pct)) / 100).toString(16).padStart(2, '0')).join('');
 }
 
-/**
- * Solarized's own text sits close to 4.5:1 on its panel (Light 4.99), so no visible tint fits under it: these stay
- * below 4.5:1 (measured 3.7–4.4). Theme data, not the Face; a new theme below fails.
- */
-const BELOW: readonly string[] = ['solarized-dark', 'solarized-light'];
-
 describe.each(BUILTIN_THEMES.map((theme) => ({ id: theme.id, theme })))('$id', ({ theme }) => {
 	const vars = cssVariables(theme, derive(theme, null));
 	const panel = theme.colors.panel;
@@ -41,7 +35,6 @@ describe.each(BUILTIN_THEMES.map((theme) => ({ id: theme.id, theme })))('$id', (
 		const m = mixes(n);
 		const bg = mix(v(m.tint.token), v(m.tint.other), m.tint.pct);
 		const fg = mix(v(m.ink.token), v(m.ink.other), m.ink.pct);
-		if (BELOW.includes(theme.id)) expect(ratio(fg, bg)).toBeGreaterThanOrEqual(3);
-		else expect(ratio(fg, bg)).toBeGreaterThanOrEqual(MIN_TEXT);
+		expect(ratio(fg, bg)).toBeGreaterThanOrEqual(MIN_TEXT);
 	});
 });

@@ -267,3 +267,23 @@ func TestBuiltinStageAndChartTokens(t *testing.T) {
 		}
 	}
 }
+
+// Solarized Light and Dark left the built-in themes (2026-12-06, owner: a
+// built-in theme that fails a required contrast pair goes): the initial on a
+// face stayed below 4.5:1 on its tints. The ids are not reserved (README,
+// "Built-in themes"): a pack may bring them back.
+func TestRemovedThemesAreNotBuiltIn(t *testing.T) {
+	for _, p := range Builtin() {
+		if p.Manifest.ID == "solarized" {
+			t.Errorf("the solarized pack is still built in")
+		}
+		for _, th := range p.Themes {
+			if th.ID == "solarized-light" || th.ID == "solarized-dark" {
+				t.Errorf("%s is still built in (pack %s)", th.ID, p.Manifest.ID)
+			}
+		}
+	}
+	if builtinThemeID("solarized-light") || builtinThemeID("solarized-dark") {
+		t.Error("a removed theme id still counts as built in")
+	}
+}

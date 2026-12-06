@@ -16,6 +16,8 @@ import (
 // cancels with /cancel), the new address is proven with the code mailed to
 // it (POST /api/account/email/verify). The change applies when both agree.
 
+const emailRemovalNowRequired = "This server now requires an email address, so it cannot be removed. The removal was cancelled."
+
 const emailChangeLinkInvalid = "This link is not valid any more. If the change is still wanted, it has to be asked for again."
 
 // emailChangeView is the pending change as the API shows it. NewEmail nil:
@@ -91,9 +93,23 @@ func (s *server) startEmailChange(w http.ResponseWriter, r *http.Request, userID
 
 // notifyEmailChanged tells the old address that a change was applied.
 func (s *server) notifyEmailChanged(r *http.Request, out auth.EmailChangeOutcome) {
-	if out.Completed && out.OldEmail != "" && s.mailConfigured(r.Context()) {
-		s.mail.Enqueue(mail.Job{Kind: mail.KindEmailChanged, UserID: out.UserID, To: out.OldEmail, AcceptLanguage: r.Header.Get("Accept-Language")})
+	if out.Completed && out.OldEmail != "" {
+		s.notifyOldAddress(r, out.UserID, out.OldEmail, out.NewEmail == nil)
 	}
+}
+
+// notifyOldAddress mails the address an account no longer has that it was
+// changed, or removed (#447): no link, no code, no new address. Only when
+// mail is configured.
+func (s *server) notifyOldAddress(r *http.Request, userID int64, oldEmail string, removed bool) {
+	if !s.mailConfigured(r.Context()) {
+		return
+	}
+	kind := mail.KindEmailChanged
+	if removed {
+		kind = mail.KindEmailRemoved
+	}
+	s.mail.Enqueue(mail.Job{Kind: kind, UserID: userID, To: oldEmail, AcceptLanguage: r.Header.Get("Accept-Language")})
 }
 
 // handleGetEmailChange serves GET /api/account/email/change:
@@ -140,7 +156,10 @@ func (s *server) emailChangeLinkThrottle(w http.ResponseWriter, r *http.Request)
 // {token}: the old address consents (once). 200 {status: "confirmed"} while
 // the new address is still to be proven, {status: "changed"} when the
 // change was applied; 400 token_invalid; 409 email_taken when another
-// account proved the new address first (the change is dropped).
+// account proved the new address first (the change is dropped); 422
+// email_required when a removal is no longer allowed because the email
+// policy became "required" since it was asked for (#448: the change is
+// dropped).
 func (s *server) handleEmailChangeConfirm(w http.ResponseWriter, r *http.Request) {
 	if !s.emailChangeLinkThrottle(w, r) {
 		return
@@ -157,6 +176,8 @@ func (s *server) handleEmailChangeConfirm(w http.ResponseWriter, r *http.Request
 		writeError(w, http.StatusBadRequest, "token_invalid", emailChangeLinkInvalid)
 	case errors.Is(err, auth.ErrEmailTaken):
 		writeError(w, http.StatusConflict, "email_taken", "That email address is already in use.")
+	case errors.Is(err, auth.ErrEmailRequired):
+		writeError(w, http.StatusUnprocessableEntity, "email_required", emailRemovalNowRequired)
 	case err != nil:
 		writeInternal(w, r)
 	case out.Completed:
