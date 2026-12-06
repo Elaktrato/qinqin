@@ -8,7 +8,6 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"sync"
 	"time"
 
 	"qinqin/internal/auth"
@@ -21,31 +20,6 @@ const ticketCardExport = "card-export"
 
 // cardExportTimeout bounds the building and streaming of one card export.
 const cardExportTimeout = 5 * time.Minute
-
-// cardExports allows one running card export per user.
-type cardExports struct {
-	mu      sync.Mutex
-	running map[int64]bool
-}
-
-func (c *cardExports) begin(userID int64) bool {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if c.running == nil {
-		c.running = map[int64]bool{}
-	}
-	if c.running[userID] {
-		return false
-	}
-	c.running[userID] = true
-	return true
-}
-
-func (c *cardExports) end(userID int64) {
-	c.mu.Lock()
-	delete(c.running, userID)
-	c.mu.Unlock()
-}
 
 // cardExportDir holds the temporary Anki collections while they stream.
 func (s *server) cardExportDir() string { return filepath.Join(s.dataDir, "tmp", "card-export") }
@@ -132,11 +106,12 @@ func (s *server) handleCardExportDownload(w http.ResponseWriter, r *http.Request
 		writeError(w, http.StatusNotFound, "not_found", "This download link is not valid any more.")
 		return
 	}
-	if !s.cardExports.begin(uid) {
+	releaseExport, ok := s.cardExports.acquire(uid, 1)
+	if !ok {
 		writeError(w, http.StatusConflict, "export_running", "An export of your cards is already running.")
 		return
 	}
-	defer s.cardExports.end(uid)
+	defer releaseExport()
 	ctx, cancel := context.WithTimeout(r.Context(), cardExportTimeout)
 	defer cancel()
 	now := s.now()

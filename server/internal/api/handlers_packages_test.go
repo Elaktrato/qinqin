@@ -391,7 +391,9 @@ func TestPackageDownloadsAreLimitedPerUser(t *testing.T) {
 	w := newPkgWorld(t)
 	url := "/api/packages/lexicon.es/1"
 	// Two downloads of gate-user are running.
-	if !w.s.downloads.acquire(w.user1) || !w.s.downloads.acquire(w.user1) {
+	release1, ok1 := w.s.downloads.acquire(w.user1, maxDownloadsPerUser)
+	release2, ok2 := w.s.downloads.acquire(w.user1, maxDownloadsPerUser)
+	if !ok1 || !ok2 {
 		t.Fatal("the first two slots must be free")
 	}
 	rec := w.get(t, url, w.a.user, nil)
@@ -411,12 +413,12 @@ func TestPackageDownloadsAreLimitedPerUser(t *testing.T) {
 	if rec := w.get(t, "/api/packages", w.a.user, nil); rec.Code != 200 {
 		t.Errorf("catalogue while downloads run: %d", rec.Code)
 	}
-	w.s.downloads.release(w.user1)
+	release1()
 	if rec := w.get(t, url, w.a.user, nil); rec.Code != 200 {
 		t.Errorf("after one finished: %d %s", rec.Code, rec.Body)
 	}
 	// A finished (or refused) download gives its slot back.
-	w.s.downloads.release(w.user1)
+	release2()
 	for i := 0; i < 3; i++ {
 		if rec := w.get(t, url, w.a.user, nil); rec.Code != 200 {
 			t.Errorf("sequential download %d: %d", i, rec.Code)
