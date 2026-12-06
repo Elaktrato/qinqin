@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"strings"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/model"
 	"qinqin/internal/pack"
 )
@@ -114,16 +115,11 @@ func AdoptSource(ctx context.Context, sqlDB *sql.DB, userID, sentenceID int64, s
 	return n > 0, nil
 }
 
-// execer is what *sql.DB and *sql.Tx offer for a statement.
-type execer interface {
-	ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error)
-}
-
 // DetachBooks runs inside a book delete (the caller's transaction): userID's
 // sentences from the books lose the book and keep their title and place
 // (contract `detach`); updated_at moves, so the pull ships the change. Other
 // users' sentences are never touched (a book is one user's).
-func DetachBooks(ctx context.Context, tx execer, userID int64, bookIDs []int64) error {
+func DetachBooks(ctx context.Context, tx dbx.Execer, userID int64, bookIDs []int64) error {
 	const chunk = 500
 	stamp := pack.Now()
 	for start := 0; start < len(bookIDs); start += chunk {

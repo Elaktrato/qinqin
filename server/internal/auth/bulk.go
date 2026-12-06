@@ -6,6 +6,8 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+
+	"qinqin/internal/dbx"
 )
 
 // Bulk account actions (#316, docs/contracts/auth/admin-bulk.json): an
@@ -43,7 +45,7 @@ func (s BulkScope) Name() string {
 
 // ResolveBulkTargets returns the ids of the scope, ascending. A selection
 // with an unknown id is refused whole (ErrUserNotFound): nothing changes.
-func ResolveBulkTargets(ctx context.Context, ex rowsQuerier, scope BulkScope) ([]int64, error) {
+func ResolveBulkTargets(ctx context.Context, ex dbx.Querier, scope BulkScope) ([]int64, error) {
 	kinds := 0
 	for _, set := range []bool{scope.All, len(scope.UserIDs) > 0, scope.GroupID != 0} {
 		if set {
@@ -94,12 +96,7 @@ func ResolveBulkTargets(ctx context.Context, ex rowsQuerier, scope BulkScope) ([
 	return ids, nil
 }
 
-type rowsQuerier interface {
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}
-
-func queryIDs(ctx context.Context, ex rowsQuerier, q string, args ...any) ([]int64, error) {
+func queryIDs(ctx context.Context, ex dbx.Querier, q string, args ...any) ([]int64, error) {
 	rows, err := ex.QueryContext(ctx, q, args...)
 	if err != nil {
 		return nil, fmt.Errorf("bulk targets: %w", err)

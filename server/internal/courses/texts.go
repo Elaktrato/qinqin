@@ -3,6 +3,8 @@ package courses
 import (
 	"context"
 	"fmt"
+
+	"qinqin/internal/dbx"
 )
 
 // ReadingText is one unit's reading text of a live course, with the course pack's content hash (a cache key).
@@ -21,7 +23,7 @@ type ReadingText struct {
 
 // ReadingTexts lists the unit texts of the live courses of language, by course pack id, then in path order
 // (#183: "read next" counts them). A stored course this binary cannot read is left out.
-func ReadingTexts(ctx context.Context, q Querier, language string) ([]ReadingText, error) {
+func ReadingTexts(ctx context.Context, q dbx.Querier, language string) ([]ReadingText, error) {
 	rows, err := q.QueryContext(ctx, `SELECT pack_id, content_hash, course_json FROM course_packs
 		WHERE deleted_at IS NULL AND language = ? ORDER BY pack_id`, language)
 	if err != nil {

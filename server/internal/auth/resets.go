@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"time"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/model"
 )
 
@@ -140,7 +141,7 @@ func UseReset(ctx context.Context, sqlDB *sql.DB, token, newHash string) (model.
 }
 
 // LoadUser reads the user object of id (ErrUserNotFound when absent).
-func LoadUser(ctx context.Context, ex querier, id int64) (model.User, error) {
+func LoadUser(ctx context.Context, ex dbx.Querier, id int64) (model.User, error) {
 	var u model.User
 	var admin, must int
 	var email, verified sql.NullString
@@ -164,7 +165,7 @@ func LoadUser(ctx context.Context, ex querier, id int64) (model.User, error) {
 // that contains an account runs it in the same transaction: a link issued
 // before the containment (by an attacker with admin access, or one that
 // leaked) must not open the account again afterwards.
-func dropPendingResets(ctx context.Context, ex execer, userID int64) error {
+func dropPendingResets(ctx context.Context, ex dbx.Execer, userID int64) error {
 	if _, err := ex.ExecContext(ctx, `DELETE FROM password_resets WHERE user_id = ? AND used_at IS NULL`, userID); err != nil {
 		return fmt.Errorf("drop pending resets: %w", err)
 	}

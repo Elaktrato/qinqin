@@ -18,6 +18,7 @@ import (
 	"unicode/utf8"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/dbx"
 )
 
 // MaxMessage is the longest message, in characters.
@@ -106,12 +107,8 @@ func (s *Switch) now() time.Time {
 	return time.Now()
 }
 
-type queryer interface {
-	QueryRowContext(context.Context, string, ...any) *sql.Row
-}
-
 // load reads the row.
-func load(ctx context.Context, q queryer) (State, error) {
+func load(ctx context.Context, q dbx.Querier) (State, error) {
 	var active int
 	var msg string
 	var until, since sql.NullString

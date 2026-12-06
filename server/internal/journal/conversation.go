@@ -209,7 +209,7 @@ func HasTurn(c Conversation, turnID string) bool {
 
 // CreateConversation starts a conversation; ErrConversationLimit when the
 // workspace already has MaxConversations (checked in the insert itself).
-func CreateConversation(ctx context.Context, q Querier, userID, workspaceID int64, id, topic, level string) (Conversation, error) {
+func CreateConversation(ctx context.Context, q dbx.Execer, userID, workspaceID int64, id, topic, level string) (Conversation, error) {
 	if !ValidEntryID(id) {
 		return Conversation{}, invalid("id must be 1 to 64 letters, digits, '-' or '_'.")
 	}
@@ -235,7 +235,7 @@ func CreateConversation(ctx context.Context, q Querier, userID, workspaceID int6
 
 // ListConversations returns the workspace's conversations, most recently
 // updated first, without their messages.
-func ListConversations(ctx context.Context, q Querier, userID, workspaceID int64) ([]ConversationSummary, error) {
+func ListConversations(ctx context.Context, q dbx.Execer, userID, workspaceID int64) ([]ConversationSummary, error) {
 	rows, err := q.QueryContext(ctx, `SELECT c.id, c.topic, c.level, c.created_at, c.updated_at,
 		(SELECT COUNT(*) FROM journal_messages m WHERE m.user_id = c.user_id AND m.workspace_id = c.workspace_id AND m.conversation_id = c.id)
 		FROM journal_conversations c WHERE c.user_id = ? AND c.workspace_id = ? ORDER BY c.updated_at DESC, c.id`, userID, workspaceID)
@@ -255,7 +255,7 @@ func ListConversations(ctx context.Context, q Querier, userID, workspaceID int64
 }
 
 // GetConversation returns one conversation with its messages, or ErrNotFound.
-func GetConversation(ctx context.Context, q Querier, userID, workspaceID int64, id string) (Conversation, error) {
+func GetConversation(ctx context.Context, q dbx.Execer, userID, workspaceID int64, id string) (Conversation, error) {
 	c := Conversation{Messages: []Message{}}
 	err := q.QueryRowContext(ctx, `SELECT id, topic, level, created_at, updated_at FROM journal_conversations
 		WHERE user_id = ? AND workspace_id = ? AND id = ?`, userID, workspaceID, id).Scan(&c.ID, &c.Topic, &c.Level, &c.CreatedAt, &c.UpdatedAt)
@@ -290,7 +290,7 @@ func GetConversation(ctx context.Context, q Querier, userID, workspaceID int64, 
 	return c, rows.Err()
 }
 
-func deleteConversationTx(ctx context.Context, q Querier, userID, workspaceID int64, id string) error {
+func deleteConversationTx(ctx context.Context, q dbx.Execer, userID, workspaceID int64, id string) error {
 	res, err := q.ExecContext(ctx, `DELETE FROM journal_conversations WHERE user_id = ? AND workspace_id = ? AND id = ?`, userID, workspaceID, id)
 	if err != nil {
 		return fmt.Errorf("journal: delete conversation: %w", err)
@@ -321,7 +321,7 @@ func DeleteConversation(ctx context.Context, sqlDB *sql.DB, userID, workspaceID 
 	return tx.Commit()
 }
 
-func insertMessage(ctx context.Context, q Querier, userID, workspaceID int64, convID string, m Message) error {
+func insertMessage(ctx context.Context, q dbx.Execer, userID, workspaceID int64, convID string, m Message) error {
 	anns := m.Annotations
 	if anns == nil {
 		anns = []Annotation{}
@@ -503,7 +503,7 @@ func turnIDs(msgs []Message) []string {
 // when it keeps the live rules (validStored) and the workspace has room
 // (MaxConversations). ok is false for one refused, also for an id the
 // workspace already holds (a duplicate row of the archive).
-func restoreConversation(ctx context.Context, q Querier, userID, workspaceID int64, c Conversation) (bool, error) {
+func restoreConversation(ctx context.Context, q dbx.Execer, userID, workspaceID int64, c Conversation) (bool, error) {
 	if !validStored(c) {
 		return false, nil
 	}
