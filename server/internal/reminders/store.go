@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log"
 	"time"
 
 	"qinqin/internal/i18n"
@@ -335,7 +336,10 @@ func LoadVAPID(ctx context.Context, db *sql.DB, current, previous *secretbox.Sea
 			if plain, oerr := s.Open(ct, nonce, VAPIDAAD); oerr == nil {
 				if s != current { // seal it under the new secret (rotation)
 					if nct, nnonce, serr := current.Seal(plain, VAPIDAAD); serr == nil {
-						_, _ = db.ExecContext(ctx, `UPDATE push_vapid SET private_ct = ?, private_nonce = ?, secret_fp = ? WHERE id = 1`, nct, nnonce, current.Fingerprint())
+						// The key is usable either way; a failed write only means the next load re-seals again.
+						if _, uerr := db.ExecContext(ctx, `UPDATE push_vapid SET private_ct = ?, private_nonce = ?, secret_fp = ? WHERE id = 1`, nct, nnonce, current.Fingerprint()); uerr != nil {
+							log.Printf("reminders: re-sealing the VAPID key under the current secret: %v", uerr)
+						}
 					}
 				}
 				return webpush.ParseVAPID(plain)
