@@ -1144,10 +1144,6 @@ Pine Dawn's text is the current palette's `#464261`, not the former `#575279`).
   [dracula/spec](https://github.com/dracula/spec) (`dracula-spec.md`, commit
   `ccf5974d14ec`). Its secondary text colour (Comment) is below 4.5:1 on the
   background, as upstream.
-- **Solarized** (`solarized`, built in): Solarized Light and Dark. MIT,
-  © 2011 Ethan Schoonover. [altercation/solarized](https://github.com/altercation/solarized)
-  (commit `62f656a02f93`). The default accent is magenta, not blue: white
-  button text on blue is 3.68:1, on magenta 4.55:1.
 - **Tokyo Night** (`tokyo-night`, built in): the Night variant. MIT,
   © 2018-present Enkia. [tokyo-night/tokyo-night-vscode-theme](https://github.com/tokyo-night/tokyo-night-vscode-theme)
   (commit `7c0f11eaef32`; the original theme, not the Apache-2.0 Neovim port).

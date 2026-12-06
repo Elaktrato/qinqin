@@ -9,6 +9,8 @@ import {
 	writeAppearance,
 	type AppearanceChange
 } from './appearance';
+import { accentChoices } from './derive';
+import { BUILTIN_THEMES } from './testing/builtinThemes';
 
 describe('docs/contracts/themes/appearance.json', () => {
 	it('names the row', () => {
@@ -53,5 +55,19 @@ describe('docs/contracts/themes/appearance.json', () => {
 			theme: 'nord',
 			accent: 'frost'
 		});
+	});
+
+	// Solarized Light and Dark left the built-in themes (their face initial stays below 4.5:1, 2026-12-06): a person
+	// who had chosen one keeps the stored row (never rewritten) and is painted the slot's house default, with no error.
+	it.each([
+		{ slot: 'light', id: 'solarized-light', accent: 'magenta', want: { slot: 'light', theme: 'qinqin-day', accent: 'azure' } },
+		{ slot: 'dark', id: 'solarized-dark', accent: 'blue', want: { slot: 'dark', theme: 'qinqin-night', accent: 'cyan' } },
+		{ slot: 'dark', id: 'solarized-dark', accent: null, want: { slot: 'dark', theme: 'qinqin-night', accent: 'cyan' } }
+	] as const)('a stored $id ($accent) paints the house default of the $slot slot', ({ slot, id, accent, want }) => {
+		const installed = BUILTIN_THEMES.map((t) => ({ ...t, accentChoices: accentChoices(t) }));
+		const row = { version: 1, mode: slot, [slot]: { theme: id, accent } };
+		const a = parseAppearance(row);
+		expect(a[slot].theme).toBe(id);
+		expect(resolveAppearance(a, installed, slot === 'dark')).toEqual(want);
 	});
 });

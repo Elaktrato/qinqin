@@ -14,7 +14,7 @@ The source code of qinqin (the Go server, the web app, the Android shell, the sc
 **Not everything inside the Go server is MIT.** Two kinds of content are embedded in the server binary and are
 CC BY 4.0, see below: the Japanese lemmatizer rule table `server/internal/lemma/tables/` and the project's own colour
 themes `server/internal/themes/builtin/qinqin` and `server/internal/themes/builtin/qinqin-extras`. The other themes in
-`server/internal/themes/builtin/` (Catppuccin, Dracula, Everforest, Gruvbox, Kanagawa, Nord, Rosé Pine, Solarized, Tokyo
+`server/internal/themes/builtin/` (Catppuccin, Dracula, Everforest, Gruvbox, Kanagawa, Nord, Rosé Pine, Tokyo
 Night) are third-party palettes under their own licences, each with a `LICENSE` file in its folder.
 
 ### Dependencies
