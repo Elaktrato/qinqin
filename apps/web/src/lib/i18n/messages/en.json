@@ -87,6 +87,7 @@
 	"account.emailChange.removeStarted": "Confirm the removal with the link we sent to your current address.",
 	"account.emailChange.removeTitle": "Waiting to remove your address",
 	"account.emailChange.started": "Confirm the change from both addresses: we sent a link to your current address and a code to the new one.",
+	"account.emailChange.stillRequired": "This server now requires an email address, so it cannot be removed. The removal was cancelled.",
 	"account.emailChange.title": "Email address change",
 	"account.field.password": "Password",
 	"account.field.yourPassword": "Your password",

@@ -42,7 +42,7 @@ None of these is quantum-safe today, and qinqin cannot change them on its own. T
 | Passkeys | ES256, EdDSA, RS256 and the other algorithms the WebAuthn library offers; no attestation is requested | Your device or password manager |
 | Sign-in services (OpenID Connect) | The ID token's signature, usually RS256 or ES256, checked against the provider's published keys. The flow's own protection (PKCE S256, state, nonce) is random values and SHA-256 | The identity provider |
 | The Android app | Android's APK signature with the release key | Android |
-| The container image | Pulled by its SHA-256 digest from GitHub's registry over TLS; carries BuildKit's SBOM and provenance attestations. qinqin signs the image with no key of its own | GitHub and the registry |
+| The container image | Pulled by its SHA-256 digest from GitHub's registry over TLS; carries BuildKit's SBOM and provenance attestations. From v0.11.0 the release workflow signs the digest with Sigstore cosign, keyless (#450): ECDSA P-256 under a short-lived certificate for the workflow's GitHub identity, recorded in Sigstore's log; the SBOMs are signed attestations on the same digest. qinqin keeps no signing key of its own. How to check it: [Verifying the image](Admin-hardening#verifying-the-image) | Sigstore, GitHub and the registry |
 
 ## The guards
 

@@ -21,6 +21,9 @@ const (
 	KindVerifyEmail  Kind = "verify_email"
 	KindTest         Kind = "test"
 	KindEmailChanged Kind = "email_changed"
+	// KindEmailRemoved tells the old address that it was removed from the
+	// account (#447), like KindEmailChanged for a change: no link, no code.
+	KindEmailRemoved Kind = "email_removed"
 	// A change (or the removal) of a confirmed address waits for the old
 	// address's consent (#378): the link to confirm or cancel it, and the
 	// address asked for (body only).

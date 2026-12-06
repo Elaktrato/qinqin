@@ -353,7 +353,10 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
     `POST /api/account/email/resend` sends the pending address a new code. A removal needs no code.
   Until then the account keeps its old address for everything (reset links, sign-in and second-step codes).
   Completion stores the new address as verified (or removes it), drops pending reset links and mails the
-  old address the "address changed" notice. `GET /api/account/email/change` answers `{emailChange: {newEmail,
+  old address the "address changed" notice (for a removal the "address removed" notice, #447; neither carries a
+  link or a code). A removal re-checks the email policy when it completes (#448): when an administrator made
+  addresses required since it was asked for, it is not applied, the pending removal is cancelled and the link
+  answers `422 email_required` ("the server now requires an address; the removal was cancelled"). `GET /api/account/email/change` answers `{emailChange: {newEmail,
   newConfirmed, oldConfirmed, createdAt, expiresAt} | null}` (`newEmail: null`: a removal); `DELETE` cancels
   the session's own change (`204`, also when there is none). One pending change per account: a new request
   replaces it (the old link stops working). It ends after 24 hours, and with every containment action
@@ -364,7 +367,7 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
   directly, as before. Audit actions (no address, no token): `email_change_requested` (`to`: an address or a
   removal), `email_change_new_confirmed`, `email_change_old_confirmed`, `email_changed` (`to`),
   `email_change_cancelled` (`reason`: `session`, `old_address`, `replaced`, `containment`, `address_set`,
-  `taken`, `address_changed`), `email_change_expired`.
+  `taken`, `address_changed`, `policy`), `email_change_expired`.
 - The client never computes TOTP and never stores a challenge beyond its screen.
 
 ## Passkeys (WebAuthn, #156; `passkeys.json`)

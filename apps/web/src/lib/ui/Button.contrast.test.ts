@@ -64,14 +64,7 @@ const FILLED_BELOW: readonly string[] = [
 	'rose-pine-dawn/foam',
 	'rose-pine-dawn/iris',
 	'rose-pine-dawn/love',
-	'rose-pine-moon/pine',
-	'solarized-dark/blue',
-	'solarized-dark/cyan',
-	'solarized-dark/green',
-	'solarized-dark/violet',
-	'solarized-dark/yellow',
-	'solarized-light/blue',
-	'solarized-light/violet'
+	'rose-pine-moon/pine'
 ];
 
 function colour(value: string, vars: Record<TokenName, string>, panel: string): string {

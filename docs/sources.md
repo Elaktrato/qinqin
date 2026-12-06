@@ -452,8 +452,16 @@ Only CC BY-SA 4.0 or more permissive data with clear notices is bundled.
   `unidic-pitch/LICENSE`). The accent type (`aType`, field 24 of the feature list in `dicrc`) is the consortium's own
   annotation. `scripts/fetch-unidic-pitch.sh` downloads the pinned sdist (SHA-256 checked) and
   `scripts/prepare-unidic-pitch.mjs` extracts the base forms' accents reproducibly (same input, same bytes); a
-  refresh is a manual maintainer action with `UNIDIC_LICENCE_CHECKED=<date>`. NINJAL's own page
-  (clrd.ninjal.ac.jp) could not be reached from the build environment; re-check it at the next refresh.
+  refresh is a manual maintainer action with `UNIDIC_LICENCE_CHECKED=<date>`. NINJAL's own download page
+  (clrd.ninjal.ac.jp/unidic/, checked by the owner on 2026-12-06 from a copy of the page) lists the
+  `unidic-mecab` 2.1.2 releases (`unidic-mecab-2.1.2_bin.zip`, `_src.zip`, `_model.zip`,
+  `unidic-mecab_kana-accent-2.1.2_src.zip`, 2013-03-14) and the 2.x/3.x `unidic-cwj` and `unidic-csj` releases
+  under "GPL v2.0/LGPL v2.1/New BSD", the same three-way choice as `COPYING`; qinqin keeps the BSD option. The
+  page also asks two things that are not licence terms: that anyone who wants to use the dictionaries for profit
+  contact NINJAL's Corpus Development Centre first, and that published research which used a dictionary for
+  analysis says so and cites the references. qinqin itself is not sold; an operator who runs it for profit should
+  read that request (`docs/wiki/Data-and-licences.md` says so). The 1603 "Web Chamame" dictionaries and versions
+  before 2.x are not distributed by NINJAL and are not used.
 - **Kanjium** (`mifunetoshiro/kanjium`, commit `9ebca4589565c696e7c39e089e2e928ad65f678c`,
   `data/source_files/raw/accents.txt`, SHA-256 `8bd0dd127dab32ceec94cb03ab1ba6b68858ea73421dfa1731af2f373deb4f20`,
   124,137 rows): **not bundled, local only.** Its README says "Everything in this package is licensed under the
@@ -1136,10 +1144,6 @@ Pine Dawn's text is the current palette's `#464261`, not the former `#575279`).
   [dracula/spec](https://github.com/dracula/spec) (`dracula-spec.md`, commit
   `ccf5974d14ec`). Its secondary text colour (Comment) is below 4.5:1 on the
   background, as upstream.
-- **Solarized** (`solarized`, built in): Solarized Light and Dark. MIT,
-  © 2011 Ethan Schoonover. [altercation/solarized](https://github.com/altercation/solarized)
-  (commit `62f656a02f93`). The default accent is magenta, not blue: white
-  button text on blue is 3.68:1, on magenta 4.55:1.
 - **Tokyo Night** (`tokyo-night`, built in): the Night variant. MIT,
   © 2018-present Enkia. [tokyo-night/tokyo-night-vscode-theme](https://github.com/tokyo-night/tokyo-night-vscode-theme)
   (commit `7c0f11eaef32`; the original theme, not the Apache-2.0 Neovim port).

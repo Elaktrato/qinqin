@@ -5,13 +5,32 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #449 — health: the proxy's post-quantum key exchange (contract 153)
+## #449 — health: the proxy's post-quantum key exchange (contract 155)
 
 - **`health/`**: a new check `settings.postQuantum` after `settings.proxy`: a TLS handshake with the public https
   address reads the key exchange the reverse proxy chose. Codes `ok`, `noPublicUrl` and `plainHttp` (ok: not checked),
   `classical` and `oldTls` (warning), `unreachable` (problem, `params.reason`). Every `fix` gains `docs`: a page of the
   project wiki with its anchor (`Admin-hardening#post-quantum-key-exchange-at-the-proxy`), or `""`. `report.json`'s
   `checks` and `answer` show both.
+
+## #447 and #448 — the removal notice, and a removal the email policy no longer allows (contract 154)
+
+- **`auth/email-change.json`**: new case `confirm_required`. A removal of a confirmed address completes when the old
+  address agrees, up to 24 hours later; when an administrator set the email policy to "required" in between,
+  `POST /api/auth/email-change/confirm` does not remove it: the pending removal is cancelled (audit
+  `email_change_cancelled`, reason `policy`) and the link answers `422 email_required`. A client shows that the
+  removal was cancelled because the server now requires an address.
+- **Mail**: a new kind `email_removed` (`mail.emailRemoved.*`): the old address is told that it was removed (no link,
+  no code), instead of the "address changed" notice, when a removal completes and when an unconfirmed address is
+  removed directly.
+
+## v0.11.0 follow-up — the Solarized themes removed (contract 153)
+
+- **`themes/`**: the built-in pack `solarized` (`solarized-light`, `solarized-dark`) is gone: the initial on a face
+  stayed below the 4.5:1 every built-in theme must reach (owner: a built-in theme that fails contrast is removed).
+  `themes-api.json` `builtinPacks` lists ten packs. A stored `appearance` row that names one is kept as it is and
+  resolves like any theme that is not installed (the slot's default theme: qinqin Day or Night); the ids are not
+  reserved, so a theme pack may use them again (an upload with them is no longer refused).
 
 ## #364 and #365, part 2 — the rest of Community: the profile's Shared part, mnemonics for your words, a push for challenge phases (contract 152)
 

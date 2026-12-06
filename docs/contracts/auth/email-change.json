@@ -1,5 +1,5 @@
 {
-  "_doc": "Changing a confirmed email address (#378, README 'Changing a confirmed address'). PUT /api/account/email for an account whose address is confirmed (verified) starts a pending change instead of replacing it: the old address gets a link (/email-change#t=<token>, 24 hours) to confirm or cancel, the new address a six-digit code for POST /api/account/email/verify (a removal, email null, needs only the old address). The change applies when both agree; until then the account keeps the old address. emailChange: null when nothing is pending; newEmail null means the address is being removed. Replayed against the server by server/internal/api/email_change_test.go; decoded by the web test lib/api/emailChange.test.ts. Requests show <token> and <code> where the mails carry the real values.",
+  "_doc": "Changing a confirmed email address (#378, README 'Changing a confirmed address'). PUT /api/account/email for an account whose address is confirmed (verified) starts a pending change instead of replacing it: the old address gets a link (/email-change#t=<token>, 24 hours) to confirm or cancel, the new address a six-digit code for POST /api/account/email/verify (a removal, email null, needs only the old address; when the email policy became \"required\" before the old address agreed, the removal is cancelled and the link answers 422 email_required, #448). The change applies when both agree; until then the account keeps the old address. emailChange: null when nothing is pending; newEmail null means the address is being removed. Replayed against the server by server/internal/api/email_change_test.go; decoded by the web test lib/api/emailChange.test.ts. Requests show <token> and <code> where the mails carry the real values.",
   "start": {
     "request": {"method": "PUT", "path": "/api/account/email", "body": {"email": "new@example.org", "currentPassword": "<password>"}},
     "status": 200,
@@ -54,6 +54,11 @@
     "request": {"method": "POST", "path": "/api/auth/email-change/confirm", "body": {"token": "<token>"}},
     "status": 400,
     "body": {"error": "token_invalid", "message": "This link is not valid any more. If the change is still wanted, it has to be asked for again."}
+  },
+  "confirm_required": {
+    "request": {"method": "POST", "path": "/api/auth/email-change/confirm", "body": {"token": "<token>"}},
+    "status": 422,
+    "body": {"error": "email_required", "message": "This server now requires an email address, so it cannot be removed. The removal was cancelled."}
   },
   "mail_unavailable": {
     "request": {"method": "PUT", "path": "/api/account/email", "body": {"email": "new@example.org", "currentPassword": "<password>"}},

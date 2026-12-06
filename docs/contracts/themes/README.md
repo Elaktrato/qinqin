@@ -70,7 +70,8 @@ Contrast is **measured and reported**, never a reason to refuse a theme (design 
   (`server/internal/themes/builtin_test.go`).
 
 Fixture: `contrast.json` (single ratios, including both sides of the rounding at 4.5 and 3, and the review of
-Catppuccin Mocha and Latte, and of Solarized Light with the blue accent, whose on-accent check fails).
+Catppuccin Mocha and Latte, and of Solarized Light — no longer built in — with the blue accent, whose on-accent
+check fails).
 
 **The licence review** (`POST /api/admin/packs`, the staged upload): for a theme pack the answer carries
 `themes: [{id, name, family, scheme, checks: [{fg, bg, min, ratio, pass}], failing}]` in file order (other pack
@@ -428,15 +429,14 @@ themes) (400 `pack_invalid`). Order (pinned by
 (`qinqin-neon-light`, `qinqin-neon-dark`, `qinqin-pigment-light`, `qinqin-pigment-dark`, `qinqin-pop-light`,
 `qinqin-pop-dark`), `catppuccin` (`catppuccin-latte`, `catppuccin-frappe`, `catppuccin-macchiato`,
 `catppuccin-mocha`), `rose-pine` (`rose-pine`, `rose-pine-moon`, `rose-pine-dawn`), `nord`, `gruvbox`, `dracula`,
-`solarized` (`solarized-light`, `solarized-dark`), `tokyo-night`, `everforest` (`everforest-dark`), `kanagawa`
-(`kanagawa-wave`). Licences, sources and the two corrections of mockup values: `docs/sources.md`, "Themes". Every
-built-in theme reaches 4.5:1 for `text` on `panel` and for `onAccent` on its default accent (Solarized's default
-accent is `magenta`: white on `blue` is 3.68:1); their other measured pairs below the minimums (reported, by
-design; error and secondary text use `readableBad` / `readableMuted`): Catppuccin Latte (muted, two grades, six
+`tokyo-night`, `everforest` (`everforest-dark`), `kanagawa` (`kanagawa-wave`). Licences, sources and the two
+corrections of mockup values: `docs/sources.md`, "Themes". Every built-in theme reaches 4.5:1 for `text` on `panel`,
+for `onAccent` on its default accent and for the initial on each of the four face tints (Design rules, Faces), and 3:1
+for Mastered on `panel`; a built-in theme that cannot is not shipped (owner, 2026-12-06). Their other measured pairs
+below the minimums (reported, by design; error and secondary text use `readableBad` / `readableMuted`): Catppuccin Latte (muted, two grades, six
 accents), Rosé Pine Moon (muted on panel 4.46, on raised 3.61), Rosé Pine Dawn (muted, `bad` 4.04, `gradeHard`, two
 accents), Dracula (muted 3.03 / 3.36, on raised 1.94), Nord (`bad` 3.05, muted on raised 4.46), Gruvbox (`bad` 4.29,
-muted on raised 4.17), Solarized Light (text on chrome 4.39, muted, `bad` 4.29, a grade, three accents), Solarized
-Dark (muted on chrome and raised 4.11, `bad` 3.25), Catppuccin Frappé, Everforest and Kanagawa (muted on raised
+muted on raised 4.17), Catppuccin Frappé, Everforest and Kanagawa (muted on raised
 4.26, 4.44, 4.34). All eleven house themes (`qinqin` and `qinqin-extras`) pass every check of the review, with no
 pair below its minimum (measured 2026-11-18; the high-contrast pair 2026-12-01; qinqin Day and Night with their v0.11.0
 values 2026-12-04: Day's softened grades are 3.76–4.59:1 on white, so their names use `readableGrades`).
@@ -448,6 +448,11 @@ and `raised`, and for `onAccent` on every accent (`builtin_test.go`). The `appea
 
 The default pair is `qinqin-day` (light, accent `azure`) and `qinqin-night` (dark, accent `cyan`); a fresh account
 and the offline first paint use it (design §7a, issue #108). An account that stored an explicit theme keeps it.
+
+**Removed** (v0.11.0): `solarized` (`solarized-light`, `solarized-dark`) — the initial on a face reached 3.74–4.04:1
+(Light) and 4.14–4.47:1 (Dark) on its tints. A row that names one is not rewritten; it resolves like any theme that is
+not installed (the slot's default theme, Resolve). The ids are not reserved: a pack may use them, and then the stored
+choice paints that pack's theme again.
 
 ## Your themes
 
@@ -514,6 +519,12 @@ it implements the validation only if it ever installs theme packs itself (it doe
   otherwise silently paint the wrong colour — cost: a new optional token needs a new pack format value.
 - Ruling: an accent the person chose that is not offered (below 3:1, or unknown after a theme change or from another device) falls back to the theme's `defaultAccent`, even when that one is below 3:1 too — a theme always has a working accent and the row keeps the choice — cost: a theme whose every accent fails paints with a weak accent (its review shows it).
 - Ruling: `onAccent` follows the design (whichever of `chrome` or white contrasts more), not the mockup's luminance threshold — the design is the source of truth and the rule needs no tuning per theme — cost: none known.
+- Ruling: a built-in theme that misses a pair every built-in theme must reach is removed, not patched (owner,
+  2026-12-06: Solarized) — the built-in themes keep their upstream palettes, and a pack still installs whatever its
+  review says — cost: fewer built-in themes; an administrator who wants one back installs it as a pack.
+- Ruling: a removed built-in id is not reserved — ids are unique among the built-in themes the binary has, and a
+  removed pack's choice comes back when the pack does (The `appearance` row) — cost: a pack may give a former
+  built-in id other colours.
 - Ruling: contrast ratios are compared after rounding to two decimals — Go and JavaScript `pow` may differ in the
   last bit; rounding makes the 4.5 / 3 decisions identical — cost: a ratio of 4.495 counts as 4.5.
 

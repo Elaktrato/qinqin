@@ -16,7 +16,7 @@ import (
 
 var allKinds = []Kind{KindReset, KindLoginCode, KindMFACode, KindVerifyEmail, KindTest, KindEmailChanged, KindReminder, KindOffsiteFailed, KindPasswordChangeRequired, KindSignedOut, KindSignedOutTokens, KindAnnouncement,
 	KindRegistrationWaiting, KindRegistrationApproved, KindRegistrationDenied,
-	KindInactiveWarning, KindInactiveDisabled, KindJournalActivity, KindEmailChangeConfirm, KindEmailRemoveConfirm}
+	KindInactiveWarning, KindInactiveDisabled, KindJournalActivity, KindEmailChangeConfirm, KindEmailRemoveConfirm, KindEmailRemoved}
 
 // lineKinds are the body-only lines the reminder mail is built from.
 var lineKinds = []Kind{"reminder_due", "reminder_goal", "reminder_streak", "reminder_test", "reminder_page_ask", "reminder_page_button", "reminder_page_done", "registration_note", "inactive_disable_on", "inactive_delete_on", "inactive_kept"}
@@ -46,6 +46,7 @@ func TestEnglishMailsKeepTheirText(t *testing.T) {
 		KindRegistrationDenied:     {"Your qinqin sign-up was not approved", "Your sign-up on words.example.org was not approved, and what you entered was deleted.\n\nIf you did not sign up, ignore this message.\n"},
 		KindEmailChangeConfirm:     {"Confirm the change of your qinqin email address", "Someone signed in to your words.example.org account asked to change its email address to:\n\nnew@example.org\n\nThe address changes only if you agree here. Open this link within 1 hour to confirm or cancel the change:\n\nhttps://words.example.org/reset#t=abc\n\nIf this was not you, open the link, cancel the change and then change your password: someone knows it.\n"},
 		KindEmailRemoveConfirm:     {"Confirm the removal of your qinqin email address", "Someone signed in to your words.example.org account asked to remove its email address. Without an address, password reset links and sign-in codes can no longer be sent by email.\n\nThe address is removed only if you agree here. Open this link within 1 hour to confirm or cancel the removal:\n\nhttps://words.example.org/reset#t=abc\n\nIf this was not you, open the link, cancel the removal and then change your password: someone knows it.\n"},
+		KindEmailRemoved:           {"Your qinqin email address was removed", "The email address of your words.example.org account was removed.\n\nFrom now on, password reset links and sign-in codes can no longer be sent by email. Reset links that were still open were cancelled.\n\nIf this was not you, someone with access to your session removed it: sign in, review Settings, Account, and ask your administrator for help if you cannot.\n"},
 		KindEmailChanged:           {"Your qinqin email address was changed", "The email address of your words.example.org account was changed.\n\nFrom now on, password reset links and sign-in codes go to the new address. Reset links that were still open were cancelled.\n\nIf this was not you, someone with access to your session changed it: sign in, review Settings, Account, and ask your administrator for help if you cannot.\n"},
 	}
 	for _, k := range allKinds {
