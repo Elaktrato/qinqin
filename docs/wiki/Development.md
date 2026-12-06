@@ -43,7 +43,7 @@ Mail: `python3 scripts/smtp-sink.py --port 2525 --dir ./mail` ([Email, two-step 
 npm --prefix apps/web run check
 npm --prefix apps/web test
 npm --prefix apps/web run build
-cd server && go vet ./... && go test ./...
+cd server && go vet ./... && go test ./... && go run ./tools/schemadoc --check
 node scripts/check-sources.mjs && node --test scripts/*.test.mjs
 npm --prefix apps/web run e2e
 ```
@@ -265,7 +265,7 @@ switches.
 
 `.github/workflows/build.yml` runs on pushes to `main` and `develop`, on `v*` tags and on pull requests into `main`, `develop` and the integration branches (`feature/**`):
 
-1. **test**: source and script checks (`check-sources.mjs`, `node --test scripts/*.test.mjs`), the seed archive check (`scripts/check-archives.sh`), web check and tests, the font pack script test, `go vet` and `go test` with Tesseract installed and `QINQIN_REQUIRE_TESSERACT=1`, the web build, and the embed smoke test (`scripts/smoke-embed.sh`: the real binary with the real SPA, asserted through HTTP).
+1. **test**: source and script checks (`check-sources.mjs`, `node --test scripts/*.test.mjs`), the seed archive check (`scripts/check-archives.sh`), web check and tests, the font pack script test, `go vet` and `go test` with Tesseract installed and `QINQIN_REQUIRE_TESSERACT=1`, the schema page check (`go run ./tools/schemadoc --check`), the web build, and the embed smoke test (`scripts/smoke-embed.sh`: the real binary with the real SPA, asserted through HTTP).
 2. **e2e** (beside `test`): installs Chromium (cached per Playwright version; its system libraries every run),
    builds the web app and runs the browser end-to-end suite
    (`npm run e2e`; above), the screenshot baselines included. On a failure the traces, screenshots (and the
@@ -322,6 +322,8 @@ Pull requests are merged with merge commits only (no squash or rebase), so git-f
 ## The wiki
 
 These pages are generated from `docs/wiki/` in the repository; edit them there, never on the wiki (`docs/wiki/README.md` explains publishing).
+
+After adding a migration under `server/internal/db/migrations`, run `go run ./tools/schemadoc` from `server/` to refresh [Database schema](Database-schema); it replays every migration into a temporary database with the server's migrator, and `--check` (CI, and `go test ./tools/schemadoc`) fails when the committed page is stale.
 
 ## Android app
 
