@@ -36,10 +36,15 @@
 			const res = await answerEmailChangeLink(action, token);
 			outcome = linkOutcomeText(res.status);
 		} catch (err) {
+			// email_required: a removal the server no longer allows (addresses became required meanwhile); the
+			// server cancelled it (#448).
+			const code = apiErrorBody(err)?.error;
 			error =
-				apiErrorBody(err)?.error === 'token_invalid'
+				code === 'token_invalid'
 					? t('account.emailChange.invalid')
-					: errorText(err, t('account.emailChange.failed'));
+					: code === 'email_required'
+						? t('account.emailChange.stillRequired')
+						: errorText(err, t('account.emailChange.failed'));
 		} finally {
 			busy = false;
 		}

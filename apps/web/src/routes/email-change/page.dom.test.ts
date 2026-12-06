@@ -62,6 +62,18 @@ describe('email change link page', () => {
 		expect((await screen.findByRole('alert')).textContent).toContain('This link is not valid any more.');
 	});
 
+	it('says a removal was cancelled because the server now requires an address (#448)', async () => {
+		location.hash = '#t=link-token';
+		vi.mocked(answerEmailChangeLink).mockRejectedValue(
+			new ApiError(422, JSON.stringify({ error: 'email_required', message: 'server words' }))
+		);
+		render(Page, { context: ctx.context });
+		await fireEvent.click(await screen.findByRole('button', { name: 'Agree' }));
+		const alert = await screen.findByRole('alert');
+		expect(alert.textContent).toContain('now requires an email address');
+		expect(alert.textContent).toContain('The removal was cancelled.');
+	});
+
 	it('without a token asks for the link from the mail (the not-found state, #369)', async () => {
 		render(Page, { context: ctx.context });
 		expect(await screen.findByText(/link from the email/)).toBeTruthy();
