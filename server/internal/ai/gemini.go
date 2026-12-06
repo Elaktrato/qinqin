@@ -100,7 +100,7 @@ func mapGeminiError(kind string, status int, body []byte, h http.Header) error {
 			} `json:"details"`
 		} `json:"error"`
 	}
-	_ = json.Unmarshal(body, &parsed)
+	note := errorBodyNote(body, json.Unmarshal(body, &parsed))
 	keyInvalid := false
 	for _, d := range parsed.Error.Details {
 		if d.Reason == "API_KEY_INVALID" {
@@ -120,7 +120,7 @@ func mapGeminiError(kind string, status int, body []byte, h http.Header) error {
 	default:
 		err = ErrBadRequest
 	}
-	log.Printf("ai: %s provider=%s status=%d code=%s", kind, geminiProvider, status, Code(err))
+	log.Printf("ai: %s provider=%s status=%d code=%s%s", kind, geminiProvider, status, Code(err), note)
 	return err
 }
 
