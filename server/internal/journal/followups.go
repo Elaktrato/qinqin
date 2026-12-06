@@ -11,6 +11,7 @@ import (
 	"unicode/utf8"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/dbx"
 )
 
 // Follow-up questions about corrections (#298, docs/contracts/journal/followups.json):
@@ -387,7 +388,7 @@ func AppendFollowup(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int6
 	if !ValidEntryID(turnID) {
 		return Followups{}, invalid("turnId must be 1 to 64 letters, digits, '-' or '_'.")
 	}
-	tx, err := beginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return Followups{}, fmt.Errorf("journal: append follow-up: %w", err)
 	}
@@ -438,7 +439,7 @@ func SetNotMistake(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64
 	if annotationID == "" {
 		return Followups{}, invalid("annotationId is required.")
 	}
-	tx, err := beginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return Followups{}, fmt.Errorf("journal: mark: %w", err)
 	}

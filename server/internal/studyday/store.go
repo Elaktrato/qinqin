@@ -3,11 +3,11 @@ package studyday
 import (
 	"context"
 	"database/sql"
-	"database/sql/driver"
 	"errors"
 	"fmt"
-	"log"
 	"time"
+
+	"qinqin/internal/dbx"
 )
 
 // ErrTooManyChanges is returned when a user's history is full.
@@ -73,33 +73,19 @@ func scanChanges(rows *sql.Rows) ([]Change, error) {
 // device never becomes a change), the zone the user already has adds no
 // row, otherwise a row takes effect at now (whole seconds), at least one
 // second after the previous change. The check and the insert run in one
-// BEGIN IMMEDIATE transaction, so concurrent calls get consecutive seqs.
+// write transaction that holds the write lock from the start
+// (dbx.BeginWrite), so concurrent calls get consecutive seqs.
 func Set(ctx context.Context, sqlDB *sql.DB, userID int64, zone string, ifUnset bool, now time.Time) ([]Change, error) {
 	if !ValidZone(zone) {
 		return nil, ErrUnknownZone
 	}
-	conn, err := sqlDB.Conn(ctx)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return nil, fmt.Errorf("studyday: set zone: %w", err)
 	}
-	defer conn.Close()
-	if _, err := conn.ExecContext(ctx, "BEGIN IMMEDIATE"); err != nil {
-		return nil, fmt.Errorf("studyday: set zone: %w", err)
-	}
-	committed := false
-	defer func() {
-		if committed {
-			return
-		}
-		if _, err := conn.ExecContext(context.Background(), "ROLLBACK"); err != nil {
-			// The connection may still hold the transaction (and its write
-			// lock): close it rather than return it to the pool (#408).
-			log.Printf("studyday: set zone: rollback: %v", err)
-			_ = conn.Raw(func(any) error { return driver.ErrBadConn }) // always ErrBadConn: the pool drops the connection
-		}
-	}()
+	defer tx.Rollback()
 
-	rows, err := conn.QueryContext(ctx,
+	rows, err := tx.QueryContext(ctx,
 		`SELECT zone, effective_from FROM user_time_zones WHERE user_id = ? ORDER BY seq`, userID)
 	if err != nil {
 		return nil, fmt.Errorf("studyday: set zone: %w", err)
@@ -130,14 +116,13 @@ func Set(ctx context.Context, sqlDB *sql.DB, userID int64, zone string, ifUnset 
 	if insert.From != nil {
 		fromArg = insert.From.Format(tsLayout)
 	}
-	if _, err := conn.ExecContext(ctx,
+	if _, err := tx.ExecContext(ctx,
 		`INSERT INTO user_time_zones (user_id, seq, zone, effective_from, created_at) VALUES (?, ?, ?, ?, ?)`,
 		userID, len(changes), insert.Zone, fromArg, nowS.Format(tsLayout)); err != nil {
 		return nil, fmt.Errorf("studyday: set zone: %w", err)
 	}
-	if _, err := conn.ExecContext(ctx, "COMMIT"); err != nil {
+	if err := tx.Commit(); err != nil {
 		return nil, fmt.Errorf("studyday: set zone: %w", err)
 	}
-	committed = true
 	return append(changes, insert), nil
 }

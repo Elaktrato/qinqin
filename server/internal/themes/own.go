@@ -11,6 +11,7 @@ import (
 	"log"
 	"strings"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
 )
 
@@ -237,7 +238,7 @@ func PutOwn(ctx context.Context, sqlDB *sql.DB, userID int64, t Theme) (created 
 	if err != nil {
 		return false, fmt.Errorf("themes: put own: %w", err)
 	}
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return false, fmt.Errorf("themes: put own: %w", err)
 	}
