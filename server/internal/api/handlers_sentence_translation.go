@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"log"
@@ -46,14 +45,13 @@ func (s *server) handlePutSentenceTranslation(w http.ResponseWriter, r *http.Req
 	if !ok {
 		return
 	}
-	body, ok := readBody(w, r, maxTranslationBody)
-	if !ok {
-		return
-	}
 	var in struct {
 		Translation *string `json:"translation"`
 	}
-	if json.Unmarshal(body, &in) != nil || in.Translation == nil {
+	if !decodeBody(w, r, &in, maxTranslationBody, true) {
+		return
+	}
+	if in.Translation == nil {
 		writeError(w, http.StatusBadRequest, "bad_request", "The body must be {translation} with a string.")
 		return
 	}

@@ -67,15 +67,26 @@ func readBody(w http.ResponseWriter, r *http.Request, limit int64) ([]byte, bool
 }
 
 // decodeBody reads at most limit bytes of the request body and decodes the
-// JSON in it into v. Over the cap it answers 413 too_large, otherwise any
-// failure is 400 bad_request. strict also refuses unknown fields and
-// anything after the first JSON value; lenient routes ignore both, as
-// they always have. It reports whether v was decoded.
+// JSON in it into v: the one request-body decoder of the API (#411), so a
+// body's errors answer alike on every route. Over the cap it answers 413
+// too_large; anything else that is not the route's JSON — not JSON, the
+// wrong types, an unknown member (also in a nested object) or more data
+// after the value — is 400 bad_request "Malformed request body.". strict
+// false keeps unknown members and trailing data for the few routes that
+// take them on purpose (see their rulings). It reports whether v was
+// decoded.
 func decodeBody(w http.ResponseWriter, r *http.Request, v any, limit int64, strict bool) bool {
 	body, ok := readBody(w, r, limit)
 	if !ok {
 		return false
 	}
+	return decodeJSON(w, body, v, strict)
+}
+
+// decodeJSON is decodeBody for a body already read with readBody (sign-in
+// and registration read it before the client's rate bucket is spent, and
+// decode after).
+func decodeJSON(w http.ResponseWriter, body []byte, v any, strict bool) bool {
 	dec := json.NewDecoder(bytes.NewReader(body))
 	if strict {
 		dec.DisallowUnknownFields()

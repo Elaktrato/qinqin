@@ -186,7 +186,7 @@ func (s *server) handlePutAdminMaintenance(w http.ResponseWriter, r *http.Reques
 		Message string  `json:"message"`
 		Until   *string `json:"until"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if req.Active == nil {

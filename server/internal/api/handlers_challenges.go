@@ -268,7 +268,7 @@ func (s *server) handleCreateChallenge(w http.ResponseWriter, r *http.Request) {
 		Total   *challenges.Total `json:"total"`
 		Ranking bool              `json:"ranking"`
 	}
-	if !decodeStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxPermissionsBody, true) {
 		return
 	}
 	if !s.socialBudget(w, u.ID, "challenge") {
@@ -307,7 +307,7 @@ func (s *server) handlePutChallengeSettings(w http.ResponseWriter, r *http.Reque
 	var in struct {
 		MembersCreate *bool `json:"membersCreate"`
 	}
-	if !decodeStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxPermissionsBody, true) {
 		return
 	}
 	if in.MembersCreate == nil {
@@ -476,7 +476,7 @@ func (s *server) handleJoinChallenge(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in challenges.Target
-	if !decodeStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxPermissionsBody, true) {
 		return
 	}
 	ctx := r.Context()
@@ -518,7 +518,7 @@ func (s *server) handleChallengeSeen(w http.ResponseWriter, r *http.Request) {
 	var in struct {
 		Notice string `json:"notice"`
 	}
-	if !decodeStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxPermissionsBody, true) {
 		return
 	}
 	if err := s.challengeStore().Seen(r.Context(), c.ID, u.ID, in.Notice); err != nil {

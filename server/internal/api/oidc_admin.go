@@ -68,7 +68,7 @@ func (s *server) handleUnlinkOIDC(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req ownProof
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	links, err := auth.ListOIDCLinks(r.Context(), s.db, p.User.ID)
@@ -231,7 +231,7 @@ func (s *server) handleAdminCreateOIDC(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var b adminOIDCBody
-	if !readAccountBodyStrict(w, r, &b) {
+	if !decodeBody(w, r, &b, maxAuthBody, true) {
 		return
 	}
 	in := auth.OIDCProviderInput{Slug: b.Slug, Issuer: b.Issuer, ClientSecret: b.ClientSecret}
@@ -279,7 +279,7 @@ func (s *server) handleAdminUpdateOIDC(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var b adminOIDCBody
-	if !readAccountBodyStrict(w, r, &b) {
+	if !decodeBody(w, r, &b, maxAuthBody, true) {
 		return
 	}
 	cur, err := s.providers().Get(r.Context(), id)
@@ -328,7 +328,7 @@ func (s *server) handleAdminDeleteOIDC(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var b adminOIDCBody
-	if !readAccountBodyStrict(w, r, &b) {
+	if !decodeBody(w, r, &b, maxAuthBody, true) {
 		return
 	}
 	cur, err := s.providers().Get(r.Context(), id)

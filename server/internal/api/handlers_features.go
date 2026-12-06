@@ -1,7 +1,6 @@
 package api
 
 import (
-	"encoding/json"
 	"errors"
 	"net/http"
 
@@ -32,14 +31,13 @@ func (s *server) handleSetFeature(w http.ResponseWriter, r *http.Request) {
 	if u == nil {
 		return
 	}
-	body, ok := readBody(w, r, maxFeatureBody)
-	if !ok {
-		return
-	}
 	var in struct {
 		Enabled *bool `json:"enabled"`
 	}
-	if json.Unmarshal(body, &in) != nil || in.Enabled == nil {
+	if !decodeBody(w, r, &in, maxFeatureBody, true) {
+		return
+	}
+	if in.Enabled == nil {
 		writeError(w, http.StatusBadRequest, "bad_request", "enabled is required.")
 		return
 	}

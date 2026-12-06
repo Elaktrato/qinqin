@@ -97,7 +97,7 @@ func (s *server) handleAdminSaveInactivity(w http.ResponseWriter, r *http.Reques
 		Code                string `json:"code"`
 		PasskeyConfirmation string `json:"passkeyConfirmation"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	p := req.policy()
@@ -125,7 +125,7 @@ func (s *server) handleAdminInactivityPreview(w http.ResponseWriter, r *http.Req
 		return
 	}
 	var req inactivityPolicyBody
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	p := req.policy()
@@ -158,7 +158,7 @@ func (s *server) handleAdminInactivityExempt(w http.ResponseWriter, r *http.Requ
 	var req struct {
 		Exempt *bool `json:"exempt"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if req.Exempt == nil {
