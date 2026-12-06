@@ -2,9 +2,7 @@ package journal
 
 import (
 	"context"
-	"crypto/rand"
 	"database/sql"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -13,6 +11,7 @@ import (
 
 	"qinqin/internal/ai"
 	"qinqin/internal/lang"
+	"qinqin/internal/randx"
 )
 
 // The conversation partner (#185, docs/contracts/journal/conversations.json):
@@ -80,11 +79,7 @@ type ConversationSummary struct {
 
 // NewConversationID returns a random id of 16 hex characters.
 func NewConversationID() string {
-	b := make([]byte, 8)
-	if _, err := rand.Read(b); err != nil {
-		panic("journal: no randomness: " + err.Error())
-	}
-	return "c" + hex.EncodeToString(b)
+	return "c" + randx.Hex(8)
 }
 
 // ValidateStart checks the topic and the level of a new conversation.

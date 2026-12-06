@@ -11,6 +11,8 @@ import (
 
 	"github.com/go-webauthn/webauthn/protocol"
 	"github.com/go-webauthn/webauthn/webauthn"
+
+	"qinqin/internal/randx"
 )
 
 // Passkeys (#156, docs/contracts/auth/passkeys.json): the stored side of
@@ -75,7 +77,7 @@ func PasskeyHandle(ctx context.Context, sqlDB *sql.DB, userID int64, create bool
 		return nil, nil
 	}
 	if _, err := sqlDB.ExecContext(ctx, `INSERT INTO passkey_handles (user_id, handle, created_at) VALUES (?, ?, ?) ON CONFLICT(user_id) DO NOTHING`,
-		userID, randomBytes(passkeyHandleSize), now()); err != nil {
+		userID, randx.Bytes(passkeyHandleSize), now()); err != nil {
 		return nil, fmt.Errorf("store passkey handle: %w", err)
 	}
 	if err := sqlDB.QueryRowContext(ctx, `SELECT handle FROM passkey_handles WHERE user_id = ?`, userID).Scan(&h); err != nil {

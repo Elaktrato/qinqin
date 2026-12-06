@@ -11,6 +11,7 @@ import (
 	"strings"
 	"time"
 
+	"qinqin/internal/randx"
 	"qinqin/internal/secretbox"
 )
 
@@ -70,7 +71,7 @@ func (m *MFA) BeginTOTP(ctx context.Context, userID int64, at time.Time) (secret
 	if !m.Available() {
 		return "", time.Time{}, ErrMFAUnavailable
 	}
-	raw := randomBytes(totpSecretBytes)
+	raw := randx.Bytes(totpSecretBytes)
 	ct, nonce, err := m.Current.Seal(raw, TOTPAAD(userID))
 	if err != nil {
 		return "", time.Time{}, err
@@ -211,7 +212,7 @@ func RemoveTOTP(ctx context.Context, ex execer, userID int64) error {
 
 func newRecoverySet() (codes, hashes []string) {
 	for i := 0; i < RecoveryCodeCount; i++ {
-		raw := base32NoPad.EncodeToString(randomBytes(10)) // 10 bytes = 16 characters
+		raw := base32NoPad.EncodeToString(randx.Bytes(10)) // 10 bytes = 16 characters
 		hashes = append(hashes, recoveryHash(raw))
 		codes = append(codes, raw[0:4]+"-"+raw[4:8]+"-"+raw[8:12]+"-"+raw[12:16])
 	}

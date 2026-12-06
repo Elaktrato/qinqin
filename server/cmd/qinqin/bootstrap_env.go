@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"crypto/rand"
 	"database/sql"
 	"encoding/base64"
 	"errors"
@@ -10,6 +9,7 @@ import (
 	"strings"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/randx"
 )
 
 // The bootstrap administrator's name when QINQIN_BOOTSTRAP_ADMIN is empty,
@@ -109,11 +109,7 @@ func bootstrapAdminFromEnv(ctx context.Context, sqlDB *sql.DB, getenv func(strin
 // are the special character).
 func generatePassword() string {
 	for {
-		b := make([]byte, 15)
-		if _, err := rand.Read(b); err != nil {
-			panic("bootstrap: crypto/rand read: " + err.Error())
-		}
-		s := base64.RawURLEncoding.EncodeToString(b)
+		s := base64.RawURLEncoding.EncodeToString(randx.Bytes(15))
 		pw := s[0:5] + "-" + s[5:10] + "-" + s[10:15] + "-" + s[15:20]
 		if len(auth.DefaultPasswordPolicy().Failed("", pw)) == 0 {
 			return pw

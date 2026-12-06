@@ -2,9 +2,7 @@ package journal
 
 import (
 	"context"
-	"crypto/rand"
 	"database/sql"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -19,6 +17,7 @@ import (
 	"qinqin/internal/ai"
 	"qinqin/internal/courses"
 	"qinqin/internal/lang"
+	"qinqin/internal/randx"
 )
 
 // Translation exercises (#307, docs/contracts/translation/): the learner
@@ -224,11 +223,7 @@ func ExerciseSummary(raw string) string {
 
 // NewDraftID returns a random draft id: "d" and 16 hex characters.
 func NewDraftID() string {
-	b := make([]byte, 8)
-	if _, err := rand.Read(b); err != nil {
-		panic("journal: no randomness: " + err.Error())
-	}
-	return "d" + hex.EncodeToString(b)
+	return "d" + randx.Hex(8)
 }
 
 func scanExercise(row scanner) (Exercise, error) {

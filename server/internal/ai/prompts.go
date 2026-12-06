@@ -1,10 +1,10 @@
 package ai
 
 import (
-	"crypto/rand"
-	"encoding/hex"
 	"fmt"
 	"strings"
+
+	"qinqin/internal/randx"
 )
 
 // languageNames maps the codes the app uses to English names for prompts.
@@ -23,13 +23,7 @@ func LanguageName(code string) string {
 }
 
 // newNonce returns 12 random hex characters for the per-request tag names.
-func newNonce() string {
-	b := make([]byte, 6)
-	if _, err := rand.Read(b); err != nil {
-		panic("ai: no randomness: " + err.Error())
-	}
-	return hex.EncodeToString(b)
-}
+func newNonce() string { return randx.Hex(6) }
 
 // The system prompts are constants so the cacheable prefix stays byte-stable;
 // everything per request goes in the user message.
