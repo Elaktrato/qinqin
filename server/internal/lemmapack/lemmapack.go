@@ -21,6 +21,7 @@ import (
 	"sync"
 	"time"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/lang"
 	"qinqin/internal/lemma"
 	"qinqin/internal/pack"
@@ -40,12 +41,6 @@ var ErrNotFound = pack.NotFound("lemmapack: pack not found")
 type Result struct {
 	Language string
 	Rules    int
-}
-
-// Querier is what the readers go through (*sql.DB or *sql.Tx).
-type Querier interface {
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
 }
 
 // Hash is the content hash stored with a pack: the hex sha256 of its
@@ -106,7 +101,7 @@ func CheckPack(p pack.Pack) ([]byte, *lemma.Table, error) {
 
 // CheckLanguage refuses a pack packID for language when another live pack
 // already covers that language: one live pack per language.
-func CheckLanguage(ctx context.Context, q Querier, packID, language string) error {
+func CheckLanguage(ctx context.Context, q dbx.Querier, packID, language string) error {
 	var other string
 	err := q.QueryRowContext(ctx, `SELECT pack_id FROM lemma_rule_packs
 		WHERE language = ? AND pack_id != ? AND deleted_at IS NULL ORDER BY pack_id LIMIT 1`, language, packID).Scan(&other)
@@ -180,7 +175,7 @@ var reload = Reload
 // reloadAfterCommit reloads the overlay after a committed import or
 // uninstall, even when ctx ends now. A failure is logged, not returned: the
 // pack's change is committed, and Watch retries.
-func reloadAfterCommit(ctx context.Context, q Querier, packID string) {
+func reloadAfterCommit(ctx context.Context, q dbx.Querier, packID string) {
 	if err := reload(context.WithoutCancel(ctx), q); err != nil {
 		log.Printf("lemmapack: %s changed, but reloading the rule tables failed (retried by the watcher): %v", packID, err)
 	}
@@ -198,7 +193,7 @@ var (
 // (lemma.SetInstalled). A stored table that no longer parses (a binary
 // older than the table's format) is skipped and logged: its language falls
 // back to the built-in table. A database error keeps the overlay as it was.
-func Reload(ctx context.Context, q Querier) error {
+func Reload(ctx context.Context, q dbx.Querier) error {
 	reloadMu.Lock()
 	defer reloadMu.Unlock()
 	fp, err := fingerprint(ctx, q)
@@ -241,7 +236,7 @@ func Reload(ctx context.Context, q Querier) error {
 
 // fingerprint identifies the state of the live packs: it changes with
 // every import, re-import and uninstall.
-func fingerprint(ctx context.Context, q Querier) (string, error) {
+func fingerprint(ctx context.Context, q dbx.Querier) (string, error) {
 	var fp string
 	err := q.QueryRowContext(ctx, `SELECT COALESCE(group_concat(pack_id || ':' || content_hash || ':' || updated_at, ','), '')
 		FROM (SELECT pack_id, content_hash, updated_at FROM lemma_rule_packs WHERE deleted_at IS NULL ORDER BY pack_id)`).Scan(&fp)
@@ -254,7 +249,7 @@ func fingerprint(ctx context.Context, q Querier) (string, error) {
 // ctx ends. Changes made through Import and Uninstall in this process
 // reloaded already and cost nothing more. onReload, when set, runs after
 // each reload it made (tests).
-func Watch(ctx context.Context, q Querier, every time.Duration, onReload func()) {
+func Watch(ctx context.Context, q dbx.Querier, every time.Duration, onReload func()) {
 	tick := time.NewTicker(every)
 	defer tick.Stop()
 	for {
@@ -286,7 +281,7 @@ type Pack struct {
 }
 
 // List returns the live packs by pack id.
-func List(ctx context.Context, q Querier) ([]Pack, error) {
+func List(ctx context.Context, q dbx.Querier) ([]Pack, error) {
 	rows, err := q.QueryContext(ctx, `SELECT pack_id, name, version, language, license, attribution, notice
 		FROM lemma_rule_packs WHERE deleted_at IS NULL ORDER BY pack_id`)
 	if err != nil {
@@ -309,7 +304,7 @@ func List(ctx context.Context, q Querier) ([]Pack, error) {
 
 // Stored reports the stored content hash of pack packID, whether a row
 // exists (live or uninstalled) and whether it is live.
-func Stored(ctx context.Context, q Querier, packID string) (hash string, found, live bool, err error) {
+func Stored(ctx context.Context, q dbx.Querier, packID string) (hash string, found, live bool, err error) {
 	var deleted sql.NullString
 	err = q.QueryRowContext(ctx, `SELECT content_hash, deleted_at FROM lemma_rule_packs WHERE pack_id = ?`, packID).Scan(&hash, &deleted)
 	if errors.Is(err, sql.ErrNoRows) {

@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/dbx"
 	"qinqin/internal/dict"
 	"qinqin/internal/groups"
 	"qinqin/internal/lexicon"
@@ -147,7 +148,7 @@ func licenseFor(ctx context.Context, db *sql.DB, e *lexicon.Entry, kind string, 
 // checkDictionary refuses a sense correction of a dictionary outside the
 // scope: a server correction corrects server dictionaries, a group one a
 // server dictionary or the group's own; a personal dictionary never.
-func checkDictionary(ctx context.Context, q safety.Queryer, group *int64, p Patch) error {
+func checkDictionary(ctx context.Context, q dbx.Querier, group *int64, p Patch) error {
 	if p.Sense == nil {
 		return nil
 	}
@@ -636,7 +637,7 @@ func (s *Store) Export(ctx context.Context, group *int64) ([]ExportItem, error) 
 // a group's the viewer is an active member of); the subject is its author,
 // the group's admins moderate a group correction. A correction whose author
 // is gone is not reportable.
-func Lookup(ctx context.Context, q safety.Queryer, viewer, id int64) (safety.Content, error) {
+func Lookup(ctx context.Context, q dbx.Querier, viewer, id int64) (safety.Content, error) {
 	var owner, group sql.NullInt64
 	err := q.QueryRowContext(ctx, `SELECT c.user_id, c.group_id FROM dictionary_corrections c WHERE c.id = ?2 AND c.status = 'approved'
 		AND (c.group_id IS NULL OR EXISTS (SELECT 1 FROM group_members m WHERE m.group_id = c.group_id AND m.user_id = ?1 AND m.status = 'active'))`,

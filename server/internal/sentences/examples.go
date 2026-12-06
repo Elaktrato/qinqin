@@ -19,6 +19,7 @@ import (
 	"unicode/utf8"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/dbx"
 	"qinqin/internal/lang"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/model"
@@ -333,11 +334,7 @@ type Generation struct{ RequestID, Level, Provider, Model string }
 
 const draftColumns = `id, entry_id, hanzi, pinyin, translation, level, provider, model, request_id, created_at`
 
-type querier interface {
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-}
-
-func drafts(ctx context.Context, q querier, where string, args ...any) ([]Draft, error) {
+func drafts(ctx context.Context, q dbx.Querier, where string, args ...any) ([]Draft, error) {
 	rows, err := q.QueryContext(ctx, `SELECT `+draftColumns+` FROM example_drafts WHERE `+where+` ORDER BY id`, args...)
 	if err != nil {
 		return nil, fmt.Errorf("read drafts: %w", err)
@@ -439,7 +436,7 @@ type LastRequest struct {
 const generationTTL = 24 * time.Hour
 
 func storedGeneration(ctx context.Context, q interface {
-	querier
+	dbx.Querier
 	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
 }, userID, entryID int64, requestID string) (GenerationResult, bool, error) {
 	r := GenerationResult{RequestID: requestID}

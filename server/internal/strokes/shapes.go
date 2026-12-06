@@ -10,6 +10,7 @@ import (
 	"slices"
 	"strings"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/model"
 )
 
@@ -105,7 +106,7 @@ func validMedians(medians [][][]float64) bool {
 
 // ShapesVersion is a digest of the live strokes packs (id, content hash, order, languages): the shapes of every
 // language are a function of it.
-func ShapesVersion(ctx context.Context, q Querier) (string, error) {
+func ShapesVersion(ctx context.Context, q dbx.Querier) (string, error) {
 	rows, err := q.QueryContext(ctx, `
 		SELECT pack_id, content_hash, ord, languages FROM stroke_packs WHERE deleted_at IS NULL ORDER BY ord, pack_id`)
 	if err != nil {
@@ -131,7 +132,7 @@ func ShapesVersion(ctx context.Context, q Querier) (string, error) {
 // shape GET /hanzi/ serves for lang: a character several such packs carry takes the pack with the fewest
 // languages, then the one registered first (LookupFor). A line without usable medians is left out. A language no
 // pack lists has no shapes.
-func Shapes(ctx context.Context, q Querier, lang string) (map[string]string, error) {
+func Shapes(ctx context.Context, q dbx.Querier, lang string) (map[string]string, error) {
 	packs, err := Packs(ctx, q)
 	if err != nil {
 		return nil, err
@@ -154,7 +155,7 @@ func Shapes(ctx context.Context, q Querier, lang string) (map[string]string, err
 }
 
 // packShapes adds the shapes of pack's characters not already in out.
-func packShapes(ctx context.Context, q Querier, packID string, out map[string]string) error {
+func packShapes(ctx context.Context, q dbx.Querier, packID string, out map[string]string) error {
 	rows, err := q.QueryContext(ctx, `SELECT char, data FROM strokes WHERE pack_id = ?`, packID)
 	if err != nil {
 		return fmt.Errorf("strokes: shapes of %s: %w", packID, err)

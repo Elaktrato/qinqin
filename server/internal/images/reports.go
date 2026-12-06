@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"slices"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
 )
 
@@ -75,12 +76,12 @@ func Report(ctx context.Context, sqlDB *sql.DB, userID, entryID int64, packID, c
 
 // Reported lists the pictures the user reported, each (entry, pack,
 // concept) once, by entry, pack and concept; never nil.
-func Reported(ctx context.Context, q Querier, userID int64) ([]ReportedPicture, error) {
+func Reported(ctx context.Context, q dbx.Querier, userID int64) ([]ReportedPicture, error) {
 	return reported(ctx, q, `SELECT DISTINCT entry_id, pack_id, concept FROM picture_reports WHERE user_id = ? ORDER BY entry_id, pack_id, concept`, userID)
 }
 
 // ReportedOf is the pictures the user reported for one entry.
-func ReportedOf(ctx context.Context, q Querier, userID, entryID int64) ([]Key, error) {
+func ReportedOf(ctx context.Context, q dbx.Querier, userID, entryID int64) ([]Key, error) {
 	rs, err := reported(ctx, q, `SELECT DISTINCT entry_id, pack_id, concept FROM picture_reports WHERE user_id = ? AND entry_id = ? ORDER BY pack_id, concept`, userID, entryID)
 	if err != nil {
 		return nil, err
@@ -92,7 +93,7 @@ func ReportedOf(ctx context.Context, q Querier, userID, entryID int64) ([]Key, e
 	return keys, nil
 }
 
-func reported(ctx context.Context, q Querier, query string, args ...any) ([]ReportedPicture, error) {
+func reported(ctx context.Context, q dbx.Querier, query string, args ...any) ([]ReportedPicture, error) {
 	rows, err := q.QueryContext(ctx, query, args...)
 	if err != nil {
 		return nil, fmt.Errorf("images: reported: %w", err)

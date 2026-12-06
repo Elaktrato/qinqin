@@ -21,6 +21,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/safety"
 )
 
@@ -135,7 +136,7 @@ type Note struct {
 // AuthorID is the note's author (the API's reach checks; never sent).
 func (n Note) AuthorID() int64 { return n.author }
 
-func (s *Store) check(ctx context.Context, q safety.Queryer, user int64, in *Input) error {
+func (s *Store) check(ctx context.Context, q dbx.Querier, user int64, in *Input) error {
 	text, err := CleanText(in.Text)
 	if err != nil {
 		return err
@@ -344,7 +345,7 @@ func (s *Store) Vote(ctx context.Context, viewer, id int64, on bool) (int, bool,
 // named group note is moderated by the group's admins too; an anonymous or
 // server-wide one by the server administrators only (a group admin's report
 // queue names the subject, which would undo the anonymity).
-func Lookup(ctx context.Context, q safety.Queryer, viewer, id int64) (safety.Content, error) {
+func Lookup(ctx context.Context, q dbx.Querier, viewer, id int64) (safety.Content, error) {
 	var owner int64
 	var group sql.NullInt64
 	var anon bool

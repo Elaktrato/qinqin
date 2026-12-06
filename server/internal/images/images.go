@@ -27,6 +27,7 @@ import (
 	"slices"
 	"strings"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
 )
 
@@ -53,12 +54,6 @@ var ErrNotFound = pack.NotFound("images: pack not found")
 
 // Result counts an import.
 type Result struct{ Pictures, Mappings int }
-
-// Querier is what the readers go through (*sql.DB or *sql.Tx).
-type Querier interface {
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}
 
 // Picture is one parsed picture of a pack.
 type Picture struct {
@@ -272,7 +267,7 @@ type Info struct {
 }
 
 // Packs returns the live images packs by pack id, never nil.
-func Packs(ctx context.Context, q Querier) ([]Info, error) {
+func Packs(ctx context.Context, q dbx.Querier) ([]Info, error) {
 	rows, err := q.QueryContext(ctx, `
 		SELECT p.pack_id, p.name, p.version, p.languages, p.license, p.attribution, p.notice,
 			(SELECT COUNT(*) FROM image_pictures s WHERE s.pack_id = p.pack_id),

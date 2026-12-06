@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/dbx"
 	"qinqin/internal/groups"
 )
 
@@ -17,11 +18,6 @@ import (
 // write wins a user's own row always beats a default, even one edited
 // offline before the default was written.
 const Epoch = "1970-01-01T00:00:00Z"
-
-type queryer interface {
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-}
 
 // Store reads and writes the default profiles and applies them.
 type Store struct {
@@ -42,7 +38,7 @@ func stamp(t time.Time) string { return t.UTC().Format(time.RFC3339) }
 // ErrGroupNotFound: the group does not exist.
 var ErrGroupNotFound = groups.ErrNotFound
 
-func readProfile(ctx context.Context, q queryer, query string, args ...any) (Profile, error) {
+func readProfile(ctx context.Context, q dbx.Querier, query string, args ...any) (Profile, error) {
 	var data string
 	err := q.QueryRowContext(ctx, query, args...).Scan(&data)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -60,17 +56,17 @@ func readProfile(ctx context.Context, q queryer, query string, args ...any) (Pro
 }
 
 // Server returns the server profile (empty when none is stored).
-func Server(ctx context.Context, q queryer) (Profile, error) {
+func Server(ctx context.Context, q dbx.Querier) (Profile, error) {
 	return readProfile(ctx, q, `SELECT data FROM server_default_profile WHERE id = 1`)
 }
 
 // Group returns a group's profile (empty when none is stored). It does not
 // check that the group exists.
-func Group(ctx context.Context, q queryer, groupID int64) (Profile, error) {
+func Group(ctx context.Context, q dbx.Querier, groupID int64) (Profile, error) {
 	return readProfile(ctx, q, `SELECT data FROM group_default_profiles WHERE group_id = ?`, groupID)
 }
 
-func groupExists(ctx context.Context, q queryer, id int64) error {
+func groupExists(ctx context.Context, q dbx.Querier, id int64) error {
 	var one int
 	err := q.QueryRowContext(ctx, `SELECT 1 FROM user_groups WHERE id = ?`, id).Scan(&one)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -131,7 +127,7 @@ func (s *Store) set(ctx context.Context, actorID int64, groupID *int64, p Profil
 
 // Effective is a user's effective default: their active groups' profiles
 // in the order joined, then the server's.
-func Effective(ctx context.Context, q queryer, userID int64) (Profile, error) {
+func Effective(ctx context.Context, q dbx.Querier, userID int64) (Profile, error) {
 	ms, err := groups.ActiveMemberships(ctx, q, userID)
 	if err != nil {
 		return Profile{}, err

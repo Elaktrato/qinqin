@@ -11,6 +11,7 @@ import (
 	"unicode/utf8"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/dbx"
 )
 
 // Follow-up questions about corrections (#298, docs/contracts/journal/followups.json):
@@ -225,7 +226,7 @@ type AskTarget struct {
 // loadSource reads what a document belongs to: the entry text, its review's
 // annotations and stamp (reviewOK false when it has no review), or the
 // conversation's learner messages. ErrNotFound when the source is missing.
-func loadSource(ctx context.Context, q Querier, userID, workspaceID int64, source, id string) (target AskTarget, msgs []Message, reviewOK bool, err error) {
+func loadSource(ctx context.Context, q dbx.Execer, userID, workspaceID int64, source, id string) (target AskTarget, msgs []Message, reviewOK bool, err error) {
 	switch source {
 	case SourceEntry:
 		e, err := GetEntry(ctx, q, userID, workspaceID, id)
@@ -264,7 +265,7 @@ func loadSource(ctx context.Context, q Querier, userID, workspaceID int64, sourc
 
 // readStored returns the stored document of the source, or an empty one;
 // an entry's document of another review than reviewAt reads as empty.
-func readStored(ctx context.Context, q Querier, userID, workspaceID int64, source, id, reviewAt string) (Followups, error) {
+func readStored(ctx context.Context, q dbx.Execer, userID, workspaceID int64, source, id, reviewAt string) (Followups, error) {
 	var threads, marks, at, updated string
 	err := q.QueryRowContext(ctx, `SELECT threads, not_mistakes, review_at, updated_at FROM journal_followups
 		WHERE user_id = ? AND workspace_id = ? AND source = ? AND source_id = ?`, userID, workspaceID, source, id).Scan(&threads, &marks, &at, &updated)
@@ -291,7 +292,7 @@ func readStored(ctx context.Context, q Querier, userID, workspaceID int64, sourc
 // GetFollowups returns the follow-ups of an entry (of its current review)
 // or a conversation; an empty document when none is stored. ErrNotFound
 // when the entry or conversation is missing.
-func GetFollowups(ctx context.Context, q Querier, userID, workspaceID int64, source, id string) (Followups, error) {
+func GetFollowups(ctx context.Context, q dbx.Execer, userID, workspaceID int64, source, id string) (Followups, error) {
 	t, _, _, err := loadSource(ctx, q, userID, workspaceID, source, id)
 	if err != nil {
 		return Followups{}, err
@@ -303,7 +304,7 @@ func GetFollowups(ctx context.Context, q Querier, userID, workspaceID int64, sou
 // review) would be about. ErrNotFound for a missing source, ErrNoReview for
 // an entry without a review, ErrAnnotationNotFound for an id the review or
 // the conversation does not hold, an InvalidError for "" on a conversation.
-func LoadAskTarget(ctx context.Context, q Querier, userID, workspaceID int64, source, id, annotationID string) (AskTarget, error) {
+func LoadAskTarget(ctx context.Context, q dbx.Execer, userID, workspaceID int64, source, id, annotationID string) (AskTarget, error) {
 	t, msgs, reviewOK, err := loadSource(ctx, q, userID, workspaceID, source, id)
 	if err != nil {
 		return AskTarget{}, err
@@ -337,7 +338,7 @@ func LoadAskTarget(ctx context.Context, q Querier, userID, workspaceID int64, so
 	return t, nil
 }
 
-func putFollowups(ctx context.Context, q Querier, userID, workspaceID int64, doc Followups) error {
+func putFollowups(ctx context.Context, q dbx.Execer, userID, workspaceID int64, doc Followups) error {
 	threads, marks := doc.Threads, doc.NotMistakes
 	if threads == nil {
 		threads = []Thread{}
@@ -367,7 +368,7 @@ func putFollowups(ctx context.Context, q Querier, userID, workspaceID int64, doc
 	return nil
 }
 
-func deleteFollowups(ctx context.Context, q Querier, userID, workspaceID int64, source, id string) error {
+func deleteFollowups(ctx context.Context, q dbx.Execer, userID, workspaceID int64, source, id string) error {
 	if _, err := q.ExecContext(ctx, `DELETE FROM journal_followups WHERE user_id = ? AND workspace_id = ? AND source = ? AND source_id = ?`,
 		userID, workspaceID, source, id); err != nil {
 		return fmt.Errorf("journal: delete follow-ups: %w", err)
@@ -520,7 +521,7 @@ func validStoredFollowups(doc Followups, t AskTarget) bool {
 
 // restoreFollowups writes a document of a backup when its source was
 // restored, it belongs to the restored review, and it keeps the live rules.
-func restoreFollowups(ctx context.Context, q Querier, userID, workspaceID int64, source, id string, doc Followups) (bool, error) {
+func restoreFollowups(ctx context.Context, q dbx.Execer, userID, workspaceID int64, source, id string, doc Followups) (bool, error) {
 	if doc.Source != source || doc.SourceID != id || !ValidEntryID(id) {
 		return false, nil
 	}
@@ -559,7 +560,7 @@ func restoreFollowups(ctx context.Context, q Querier, userID, workspaceID int64,
 }
 
 // eachStoredFollowups lists the sources of the workspace's stored documents.
-func eachStoredFollowups(ctx context.Context, q Querier, userID, workspaceID int64) ([][2]string, error) {
+func eachStoredFollowups(ctx context.Context, q dbx.Execer, userID, workspaceID int64) ([][2]string, error) {
 	rows, err := q.QueryContext(ctx, `SELECT source, source_id FROM journal_followups WHERE user_id = ? AND workspace_id = ?
 		ORDER BY source DESC, source_id`, userID, workspaceID)
 	if err != nil {

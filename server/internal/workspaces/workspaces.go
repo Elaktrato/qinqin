@@ -18,6 +18,7 @@ import (
 	"modernc.org/sqlite"
 	sqlite3 "modernc.org/sqlite/lib"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/lang"
 )
 
@@ -307,15 +308,9 @@ func Update(ctx context.Context, db *sql.DB, userID, id int64, p Patch) (Workspa
 	return ws, err
 }
 
-// Queryer is what the read-only checks read through: *sql.DB or *sql.Tx.
-type Queryer interface {
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}
-
 // Owned reports whether the workspace belongs to the user. The lookup keys
 // on (id, user_id), so unknown and foreign ids are indistinguishable.
-func Owned(ctx context.Context, q Queryer, userID, id int64) (bool, error) {
+func Owned(ctx context.Context, q dbx.Querier, userID, id int64) (bool, error) {
 	var one int
 	err := q.QueryRowContext(ctx, `SELECT 1 FROM workspaces WHERE id = ? AND user_id = ?`, id, userID).Scan(&one)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -326,7 +321,7 @@ func Owned(ctx context.Context, q Queryer, userID, id int64) (bool, error) {
 
 // Language returns the language of one of the user's workspaces;
 // ErrNotFound for unknown and foreign ids.
-func Language(ctx context.Context, q Queryer, userID, id int64) (string, error) {
+func Language(ctx context.Context, q dbx.Querier, userID, id int64) (string, error) {
 	var language string
 	err := q.QueryRowContext(ctx, `SELECT language FROM workspaces WHERE id = ? AND user_id = ?`, id, userID).Scan(&language)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -337,7 +332,7 @@ func Language(ctx context.Context, q Queryer, userID, id int64) (string, error) 
 
 // Languages lists the distinct languages of the user's workspaces, sorted,
 // never nil.
-func Languages(ctx context.Context, q Queryer, userID int64) ([]string, error) {
+func Languages(ctx context.Context, q dbx.Querier, userID int64) ([]string, error) {
 	rows, err := q.QueryContext(ctx, `SELECT DISTINCT language FROM workspaces WHERE user_id = ? ORDER BY language`, userID)
 	if err != nil {
 		return nil, err

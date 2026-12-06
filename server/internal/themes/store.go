@@ -13,6 +13,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
 )
 
@@ -25,12 +26,6 @@ var ErrNotFound = pack.NotFound("themes: pack not found")
 
 // Result counts an import.
 type Result struct{ Themes int }
-
-// Querier is what the readers go through (*sql.DB or *sql.Tx).
-type Querier interface {
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}
 
 // LoadFile reads and validates the themes.json of the pack in dir. Errors
 // are pack.ErrInvalidPack naming the file, the code and the path.
@@ -208,7 +203,7 @@ type Pack struct {
 }
 
 // Packs returns the live installed theme packs by name, then pack id.
-func Packs(ctx context.Context, q Querier) ([]Pack, error) {
+func Packs(ctx context.Context, q dbx.Querier) ([]Pack, error) {
 	rows, err := q.QueryContext(ctx, `
 		SELECT pack_id, name, version, license, attribution, notice, updated_at
 		FROM theme_packs WHERE deleted_at IS NULL ORDER BY name, pack_id`)
@@ -261,7 +256,7 @@ type InstalledTheme struct {
 // Installed returns the themes of the live installed packs, pack by pack
 // in Packs order, each pack's themes in file order. A stored row that no
 // longer parses is skipped and logged (it was validated on import).
-func Installed(ctx context.Context, q Querier) ([]InstalledTheme, error) {
+func Installed(ctx context.Context, q dbx.Querier) ([]InstalledTheme, error) {
 	rows, err := q.QueryContext(ctx, `
 		SELECT t.pack_id, t.theme_id, t.data FROM themes t JOIN theme_packs p ON p.pack_id = t.pack_id
 		WHERE p.deleted_at IS NULL ORDER BY p.name, p.pack_id, t.ord`)
