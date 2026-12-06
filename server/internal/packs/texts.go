@@ -188,12 +188,12 @@ func RegistryID(m pack.Manifest) string {
 // so this runs after it. A failure is returned (the pack is installed; a
 // re-import, which changes no data, stores the texts).
 func storeTextsAfterImport(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) error {
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("packs: pack %s installed, but its licence texts were not stored: %w", pk.ID, err)
 	}
 	defer tx.Rollback()
-	if _, err := StoreTexts(ctx, tx, pk.Type, RegistryID(pk.Manifest), pk.Dir); err != nil {
+	if _, err := StoreTexts(ctx, tx.Tx, pk.Type, RegistryID(pk.Manifest), pk.Dir); err != nil {
 		return fmt.Errorf("packs: pack %s installed, but its licence texts were not stored: %w", pk.ID, err)
 	}
 	if err := tx.Commit(); err != nil {

@@ -46,7 +46,7 @@ func Report(ctx context.Context, sqlDB *sql.DB, userID, entryID int64, packID, c
 	if packID == "" || concept == "" {
 		return errReportArgument
 	}
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("images: report: %w", err)
 	}

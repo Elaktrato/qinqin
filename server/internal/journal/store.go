@@ -157,7 +157,7 @@ func PutEntry(ctx context.Context, sqlDB dbx.Execer, userID, workspaceID int64, 
 // DeleteEntry removes an entry, its review and its follow-ups; a missing
 // entry is ErrNotFound.
 func DeleteEntry(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, id string) error {
-	tx, err := beginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("journal: delete entry: %w", err)
 	}

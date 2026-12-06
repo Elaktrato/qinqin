@@ -207,35 +207,6 @@ func HasTurn(c Conversation, turnID string) bool {
 	return false
 }
 
-// takeWriteLock is a write statement that changes no row: run first in a
-// transaction it takes SQLite's write lock, as BEGIN IMMEDIATE does (the
-// pattern of pack.BeginWrite, #192).
-const takeWriteLock = `UPDATE journal_conversations SET id = id WHERE 0`
-
-// afterBegin, when set by a test of this package, runs right after
-// beginWrite took the lock.
-var afterBegin func(*sql.Tx)
-
-// beginWrite begins a transaction that holds the write lock from the start.
-// A deferred transaction that reads first takes a WAL snapshot; its first
-// write then fails at once with SQLITE_BUSY_SNAPSHOT when another
-// connection committed in between (a 500 after a paid AI call), and the busy
-// timeout does not help. With the lock taken first the other writer waits.
-func beginWrite(ctx context.Context, sqlDB *sql.DB) (*sql.Tx, error) {
-	tx, err := sqlDB.BeginTx(ctx, nil)
-	if err != nil {
-		return nil, err
-	}
-	if _, err := tx.ExecContext(ctx, takeWriteLock); err != nil {
-		_ = tx.Rollback()
-		return nil, fmt.Errorf("journal: take the write lock: %w", err)
-	}
-	if afterBegin != nil {
-		afterBegin(tx)
-	}
-	return tx, nil
-}
-
 // CreateConversation starts a conversation; ErrConversationLimit when the
 // workspace already has MaxConversations (checked in the insert itself).
 func CreateConversation(ctx context.Context, q dbx.Execer, userID, workspaceID int64, id, topic, level string) (Conversation, error) {
@@ -339,7 +310,7 @@ func deleteConversationTx(ctx context.Context, q dbx.Execer, userID, workspaceID
 // follow-ups; a missing
 // one is ErrNotFound.
 func DeleteConversation(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, id string) error {
-	tx, err := beginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("journal: delete conversation: %w", err)
 	}
@@ -379,7 +350,7 @@ func AppendTurn(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, i
 	if !ValidEntryID(turnID) {
 		return Conversation{}, invalid("turnId must be 1 to 64 letters, digits, '-' or '_'.")
 	}
-	tx, err := beginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return Conversation{}, fmt.Errorf("journal: append turn: %w", err)
 	}
@@ -430,7 +401,7 @@ func AppendTurn(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, i
 // transaction. ErrNotFound when it is gone, ErrNothingToSave without
 // messages, an InvalidError for a bad entry id or date.
 func SaveConversation(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, id, entryID, date string) (Entry, error) {
-	tx, err := beginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return Entry{}, fmt.Errorf("journal: save conversation: %w", err)
 	}
