@@ -413,7 +413,7 @@ func init() {
 // newest first, at most limit; serverOnly keeps only the decks of no group
 // (#364 part 2: a profile's Shared part; the preview has no real viewer).
 // Blocks and reach are the caller's checks.
-func ByAuthor(ctx context.Context, q Queryer, viewer, author int64, serverOnly bool, limit int) ([]Deck, error) {
+func ByAuthor(ctx context.Context, q dbx.Querier, viewer, author int64, serverOnly bool, limit int) ([]Deck, error) {
 	where := `d.user_id = ?2 AND ` + visibleSQL
 	if serverOnly {
 		where += ` AND d.group_id IS NULL`

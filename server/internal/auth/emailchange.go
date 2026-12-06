@@ -6,6 +6,8 @@ import (
 	"errors"
 	"fmt"
 	"time"
+
+	"qinqin/internal/dbx"
 )
 
 // Changing a confirmed address (#378, docs/contracts/auth/README.md): the
@@ -137,7 +139,7 @@ func scanEmailChange(row rowScanner) (EmailChange, error) {
 
 // LoadEmailChange returns the user's live pending change (ErrNoEmailChange
 // when there is none).
-func LoadEmailChange(ctx context.Context, ex querier, userID int64) (EmailChange, error) {
+func LoadEmailChange(ctx context.Context, ex dbx.Querier, userID int64) (EmailChange, error) {
 	return scanEmailChange(ex.QueryRowContext(ctx,
 		`SELECT `+emailChangeColumns+` FROM email_changes WHERE user_id = ? AND expires_at > ?`, userID, now()))
 }
@@ -349,7 +351,7 @@ func CancelEmailChange(ctx context.Context, sqlDB *sql.DB, userID int64) (bool, 
 // dropEmailChange deletes the user's pending change, if any, and audits
 // why. Every containment action runs it (dropSignInChallenges), and so does
 // setting the address directly.
-func dropEmailChange(ctx context.Context, ex execer, userID int64, reason string) error {
+func dropEmailChange(ctx context.Context, ex dbx.Execer, userID int64, reason string) error {
 	res, err := ex.ExecContext(ctx, `DELETE FROM email_changes WHERE user_id = ?`, userID)
 	if err != nil {
 		return fmt.Errorf("drop email change: %w", err)

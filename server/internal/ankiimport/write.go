@@ -12,6 +12,7 @@ import (
 	"strconv"
 	"time"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/events"
 	"qinqin/internal/model"
 	"qinqin/internal/study"
@@ -197,7 +198,7 @@ func canonicalID(pc *Planned) string { return "c-" + pc.Kind + "-" + strconv.For
 
 // ensureDeck writes the deck row unless a live one exists (its name is the
 // learner's) or the stored row cannot be read; a tombstone is revived.
-func ensureDeck(ctx context.Context, q study.Querier, user, ws int64, id, name string, now time.Time,
+func ensureDeck(ctx context.Context, q dbx.Execer, user, ws int64, id, name string, now time.Time,
 	apply func(rows.Row) (study.Outcome, error)) (bool, error) {
 	r, ok, err := study.Load(ctx, q, user, ws, rows.Decks, id)
 	if errors.Is(err, study.ErrUnreadableStored) {
@@ -219,7 +220,7 @@ func ensureDeck(ctx context.Context, q study.Querier, user, ws int64, id, name s
 }
 
 // ensureKinds adds kinds to the deck's settings (never removes one).
-func ensureKinds(ctx context.Context, q study.Querier, user, ws int64, deck string, kinds []string,
+func ensureKinds(ctx context.Context, q dbx.Execer, user, ws int64, deck string, kinds []string,
 	apply func(rows.Row) (study.Outcome, error)) error {
 	r, ok, err := study.Load(ctx, q, user, ws, rows.DeckSettings, deck)
 	if errors.Is(err, study.ErrUnreadableStored) {
