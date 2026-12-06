@@ -82,7 +82,9 @@ func (s Sharing) Any() bool { return s.Streak || s.Goal || s.Week || s.Course }
 // SharingOf reads a person's switches (all off without a row).
 func (s *Store) SharingOf(ctx context.Context, userID int64) (Sharing, error) {
 	var sh Sharing
-	err := s.DB.QueryRowContext(ctx, `SELECT streak, goal, week, course FROM friend_sharing WHERE user_id = ?`, userID).
+	// The columns hold an audience since #364 (0 only me, 1 friends, wider
+	// above): a friend sees every item shared with friends or wider.
+	err := s.DB.QueryRowContext(ctx, `SELECT streak >= 1, goal >= 1, week >= 1, course >= 1 FROM friend_sharing WHERE user_id = ?`, userID).
 		Scan(&sh.Streak, &sh.Goal, &sh.Week, &sh.Course)
 	if errors.Is(err, sql.ErrNoRows) {
 		return Sharing{}, nil
@@ -93,11 +95,16 @@ func (s *Store) SharingOf(ctx context.Context, userID int64) (Sharing, error) {
 	return sh, nil
 }
 
-// SetSharing replaces a person's switches.
+// SetSharing sets a person's switches: off is only me, on is friends, or
+// the wider audience the item already has (#364's privacy table).
 func (s *Store) SetSharing(ctx context.Context, userID int64, sh Sharing) error {
 	_, err := s.DB.ExecContext(ctx, `INSERT INTO friend_sharing (user_id, streak, goal, week, course, updated_at) VALUES (?, ?, ?, ?, ?, ?)
-		ON CONFLICT (user_id) DO UPDATE SET streak = excluded.streak, goal = excluded.goal, week = excluded.week,
-		course = excluded.course, updated_at = excluded.updated_at`, userID, sh.Streak, sh.Goal, sh.Week, sh.Course, s.stamp())
+		ON CONFLICT (user_id) DO UPDATE SET
+		streak = CASE WHEN excluded.streak = 0 THEN 0 ELSE MAX(friend_sharing.streak, 1) END,
+		goal = CASE WHEN excluded.goal = 0 THEN 0 ELSE MAX(friend_sharing.goal, 1) END,
+		week = CASE WHEN excluded.week = 0 THEN 0 ELSE MAX(friend_sharing.week, 1) END,
+		course = CASE WHEN excluded.course = 0 THEN 0 ELSE MAX(friend_sharing.course, 1) END,
+		updated_at = excluded.updated_at`, userID, sh.Streak, sh.Goal, sh.Week, sh.Course, s.stamp())
 	if err != nil {
 		return fmt.Errorf("friends: save sharing: %w", err)
 	}
@@ -531,13 +538,15 @@ type Candidate struct {
 
 // Candidates are the people #313 shows the caller (the group admins of
 // their active groups, the members of groups they lead), not yet friends
-// and not asked, active accounts only.
+// and not asked, active accounts only, without those who turned "friend
+// requests from group members" off (#364).
 func (s *Store) Candidates(ctx context.Context, userID int64) ([]Candidate, error) {
 	rows, err := s.DB.QueryContext(ctx, `
 		SELECT DISTINCT u.id, u.username FROM group_members me JOIN group_members o ON o.group_id = me.group_id
 		JOIN users u ON u.id = o.user_id
 		WHERE me.user_id = ?1 AND me.status = 'active' AND o.status = 'active' AND o.user_id <> ?1
 		AND (o.role = 'group_admin' OR me.role = 'group_admin') AND u.disabled_at IS NULL
+		AND NOT EXISTS (SELECT 1 FROM friend_sharing sh WHERE sh.user_id = u.id AND sh.group_requests = 0)
 		AND NOT EXISTS (SELECT 1 FROM friends f WHERE f.user_id = ?1 AND f.target_id = u.id)
 		AND NOT EXISTS (SELECT 1 FROM friend_requests r WHERE (r.user_id = ?1 AND r.target_id = u.id) OR (r.user_id = u.id AND r.target_id = ?1))
 		ORDER BY u.username COLLATE NOCASE, u.id`, userID)
@@ -557,11 +566,13 @@ func (s *Store) Candidates(ctx context.Context, userID int64) ([]Candidate, erro
 }
 
 // IsCandidate reports whether the caller's groups show them other (the
-// rule of Candidates, without the friend and request filters).
+// rule of Candidates, without the friend and request filters; other's
+// "friend requests from group members" off answers false).
 func (s *Store) IsCandidate(ctx context.Context, userID, other int64) (bool, error) {
 	n, err := count(ctx, s.DB, `SELECT COUNT(*) FROM group_members me JOIN group_members o ON o.group_id = me.group_id
 		WHERE me.user_id = ?1 AND o.user_id = ?2 AND me.status = 'active' AND o.status = 'active'
-		AND (o.role = 'group_admin' OR me.role = 'group_admin')`, userID, other)
+		AND (o.role = 'group_admin' OR me.role = 'group_admin')
+		AND NOT EXISTS (SELECT 1 FROM friend_sharing sh WHERE sh.user_id = ?2 AND sh.group_requests = 0)`, userID, other)
 	return n > 0, err
 }
 
@@ -585,4 +596,26 @@ func (s *Store) Username(ctx context.Context, id int64) (string, error) {
 		return "", ErrNotFound
 	}
 	return name, err
+}
+
+// Muted reports whether userID muted friendID's nudges (false when they are
+// not friends).
+func (s *Store) Muted(ctx context.Context, userID, friendID int64) (bool, error) {
+	var muted bool
+	err := s.DB.QueryRowContext(ctx, `SELECT muted FROM friends WHERE user_id = ? AND target_id = ?`, userID, friendID).Scan(&muted)
+	if errors.Is(err, sql.ErrNoRows) {
+		return false, nil
+	}
+	return muted, err
+}
+
+// OpenRequest is the id of from's waiting request to to (0: none).
+func (s *Store) OpenRequest(ctx context.Context, from, to int64) (int64, error) {
+	var id int64
+	err := s.DB.QueryRowContext(ctx, `SELECT id FROM friend_requests WHERE user_id = ? AND target_id = ? AND created_at >= ? ORDER BY id LIMIT 1`,
+		from, to, s.cutoff()).Scan(&id)
+	if errors.Is(err, sql.ErrNoRows) {
+		return 0, nil
+	}
+	return id, err
 }

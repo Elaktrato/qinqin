@@ -1,5 +1,168 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## The removal notice and a removal no longer allowed (2026-12-06, #447, #448)
+
+Three new keys (`mail.emailRemoved.subject`, `mail.emailRemoved.body`: the notice to an address that was removed;
+`account.emailChange.stillRequired`: the link page after Agree when addresses became required meanwhile), read by two
+native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with the existing `mail.emailChanged.*`,
+`mail.emailRemoveConfirm.subject`, related interface strings and the glossary. **Agent reviews only; no person has
+reviewed these strings.** Applied:
+- Both: the subject OK (削除 as in the confirmation mail; 外す is for group members). `stillRequired`
+  「…削除の手続きは取り消されました。」 — a bare 「削除は取り消されました」 reads as "the deletion was undone".
+- Both flagged 「メールで送れなくなります」 (no subject; reads as if the reader can no longer send them); R1's
+  「メールで受け取れなくなります」 taken (the reader's side, like 「新しいアドレスに届きます」 in the "changed" mail);
+  R2 proposed 「メールでは送信できなくなります」.
+- Open for the owner (one each, both mails together): 「ログイン中のセッション」 vs the glossary's 「ログインセッション」
+  (R1); bare 管理者 vs サーバー管理者 (R2). Kept so the new mail matches `mail.emailChanged.body`.
+
+## The last pass: theme editor, scheduling page, signed-in devices (2026-12-05, #369)
+
+Three new keys (`settings.themeEditor.defaultAccentChoice`, `study.sched.backToSettings`,
+`settings.account.sessions.signOutNamed`), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort
+high`, no tools) with their screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `study.sched.backToSettings` 「スケジュール設定に戻る」 (the usual compound).
+- `defaultAccentChoice` 「既定のアクセント」 and `signOutNamed` 「{device}からログアウト」: OK from both (既定 is the
+  catalogue's word, 28 uses against 4 of デフォルト). R1's optional space before から is not taken: the device label
+  is the browser's, which may end in kana.
+- Nine retired keys deleted from every catalogue (as in de).
+- Second round (the same day): `reader.entry.masteryStats`, `search.parts.intro`, `search.parts.greyed`, read by two
+  more reviewer runs (R1, R2). Both: `search.parts.greyed` 「グレーの部品を加えると、該当する文字がなくなります。」
+  (shorter, condition and result stated directly). R2 taken for `search.parts.intro` 「文字の中に見える部品を選んで
+  ください。選ぶほど候補が絞られます。」 (見えている alone can read as "shown on screen"; R1 had it OK).
+  `masteryStats`: OK from both.
+
+## Server admin, part 2: the sections, Packs, Languages, AI, Moderation (2026-12-05, #367)
+
+Sixty-one new or changed keys of the restyled admin sections and the new activity-log actions, read by two
+native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with the glossary. **Agent reviews only;
+no person has reviewed these strings.** Applied:
+- Both: `admin.bulk.everyone.heading` 「全員への一括操作」 (a noun phrase); `admin.overview.people` 「ユーザー」 and
+  `admin.review.corrections` 「訂正」 (glossary); `admin.signin.setup` 「設定方法」; `admin.update.checking.title`
+  「更新の確認」; `admin.inactivity.confirmText` with the two outcomes split (R2's wording);
+  `admin.signin.reauthText` with ログイン (R2's wording); `settings.ai.custom.removeText` naming the endpoint (R2).
+- R1 only, taken: `admin.audit.action.sharedDeckRemoved` and `admin.review.decline.text` 「公開を停止」 (取り下げ is the
+  author's own withdrawal); `admin.inactivity.confirmTitle` 「アカウントの自動整理」; `admin.security.passwords.mustHave`
+  「その他の必須条件」.
+- R2 only, taken: `admin.security.requireMfaSub` 「…設定してもらいます」; `admin.security.providersSub` as a noun phrase.
+- Both proposed 退避コピー for `admin.storage.prune.title`; the catalogue already says 「復元前のバックアップ」 for these
+  copies (`admin.storage.backups`, `cat.backups`, the audit line), so the title follows that (builder).
+- The rest OK from both.
+## Study, second part: practice, notebook, course results, scripts, decks (2026-12-05, #360)
+The 79 new keys of #360's second PR (practice, the notebook, course tests and results, the script trainer, grammar
+practice, deck settings and publishing, ready-made decks, a card's details and filters, shared decks). Two
+native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) read them with the glossary. **Agent
+reviews only; no person has reviewed these strings.** Applied (both agreed unless named):
+- Separators: no spaced half-width ·; a count in a tab or button goes in （） (`notebook.tab.all` 「すべて（{count}）」,
+  `practise.button`, `reviewCardsCount`, `weakest.button`), label：value with a full-width colon
+  (`practice.result.line`, `browse.panel.trailItem` 「{n}回目の復習：{grade}」, `grammar.practice.bestLine`),
+  stat lists with ・ (`browse.panel.stabilityDifficulty`), titles with の (`grammar.practice.title` 「{point}の練習」,
+  `system.levelsOf` 「{scheme}の級」, R2).
+- Glossary terms: lapses 忘却回数 (`browse.filter.lapsesAtLeastRow`), カード#枚 (`browse.filter.show`), 第{n}問／全{of}問
+  (`courses.player.question`), due 復習予定, Try again もう一度挑戦 (`translation.again`), share a deck 共有
+  (`settings.publish`), HSK levels 級, サーバー管理者 (`publish.everyoneSub`), course placement 開始位置を決める
+  (`placement.kicker`, R2; R1 「プレースメントテスト」).
+- Wording: `summary.met` 「出てきた単語」, `translation.from` 「出題元」, `graduation.line` 「全#ユニット。…自由に選べます。」,
+  `ready.intro` with 〜たり〜たりできます, `system.inYourDecks` 「追加済み {count}」 (pairs with 未追加), `shared.notFoundValue`
+  「#語（スキップ）」, `browse.panel.everyReview` 「全#回…」.
+- One reviewer, applied: `browse.panel.interval` 「間隔：{interval}」, `player.passWith` 「{percent}%以上で合格」 (R2);
+  `build.parts` 「音節の構成要素」 (R1: 部品 is the glossary term for a character's components).
+- Not as proposed: R1's `=1` branches in `browse.panel.trail` and `everyReview` (Japanese has the `other` category
+  only; the count reads fine for one). The rest OK from both.
+
+## Community and You, the inbox (2026-12-05, #364, #365)
+
+The same 117 new keys (`profile.*`, `nav.community.*`, the new `friends.*` keys, `groups.start`, `inbox.*`,
+`settings.reminders.people.*`, `settings.reminders.notify.inbox.*`), read by two native-Japanese teacher agents (R1,
+R2, `claude -p --effort high`, no tools) with the glossary. **Agent reviews only; no person has reviewed these
+strings.** Applied (both agreed unless named):
+
+- Glossary terms: フレンド and フレンドリクエスト, never 友達 or 申請 (`nav.community.friends`, `profile.action.*`,
+  `profile.audience.*`, `profile.preview.*`, `profile.privacy.groupRequests*`, `inbox.item.friendRequest`,
+  `inbox.empty.text`, `friends.requests.wants`, `friends.sharing.note`, `people.friendRequests`); end a friendship
+  フレンド解除; Not now あとで; streak 連続記録; グループ管理者, never a bare 管理者; the fallback error
+  操作に失敗しました。…; the row separator ／ (`friendsSince`, `joined`, which is 登録, not 参加); `{count}/{max}`.
+- `inbox.group.week` この1週間 (six days, not the calendar week); `inbox.item.cheer` 応援が届きました; challenge lines
+  今日から始まります, 折り返し地点を迎えました; peer corrections are 訂正 (添削 is the AI's review:
+  `journalCorrection`, `people.journal`); `deckComment` and `journalComment`: both proposed an `=1` case so one comment does not read さんたち; the catalogue
+  rules allow no exact matches, so the builder wrote 「…に新しいコメントが#件あります（最新：{name}さん）」 instead; buttons in stem form (応援); headwords in 「」 (`upvote` R1, `correctionAccepted` R1); colour names
+  水色, すみれ色, 翡翠色, 蓮色 (R1; R2 水色 only); `note.self` R1; `requests.waiting` 承認待ち (R2); `notify.inbox.title`
+  新しい通知 (R1; R2 新着があります: not お知らせ, which is an announcement).
+- The rest OK from both.
+
+## Course lessons, decks and cards, grammar, scripts (2026-12-05, #360)
+
+The 82 new or changed keys of the course stream and a lesson's start (`courses.stream.*`, `courses.start.*`,
+`courses.roadmap.noneTitle`), the answer rows (`common.answer.*`), `common.action.done`, the grammar list and point
+(`grammar.browse.*`, `grammar.lesson.*`), the scripts chart's actions (`scripts.practice.*`), the deck list
+(`flashcards.list.*`), one deck's page (`flashcards.deck.*`), one word's cards (`flashcards.word.*`) and the tab titles
+(`flashcards.title.*`). Two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) read them, with
+each place described and the glossary. **Agent reviews only; no person has reviewed these strings.** Applied (both
+reviewers agreed unless a name is given):
+
+- Glossary terms: 不正解 beside 正解 (`common.answer.notQuite`); lesson is レッスン, not 課 (`start.learn`,
+  `start.grammarPoint`, `start.where` 「{unit}／レッスン{n}」); suspended is 出題停止中 (`deck.due.suspended`,
+  `deck.tab.suspended`); エクスポート (`deck.export`); フィルター (`deck.filters`); 級別デッキ (`list.readySub`); due is
+  復習予定 (`deck.tab.due`, `list.nothingDue`, `browse.due`).
+- Spacing: no space around counters or Latin text, full-width ・ and ： (`start.grammar`, `start.words`, `deck.kinds`,
+  `deck.meta` 「{words}・{cards}・復習予定{due}枚」, `deck.metaVacation`, `list.searchAll` 「全{n}枚のカードを検索」,
+  `list.ankiSub`, `lesson.nextReview` 「次回：{when}」).
+- `scripts.practice.startDue` 「{mode}・復習{count}件」 (the word for due was missing).
+- `start.begin` 「レッスンを開始」; `start.part.say` 「単語を発音する」; `stream.toTake` 「未受講」; `deck.due.now` 「今すぐ」;
+  `word.deleteQuestion`, `word.gone`, `word.make` 「作成するカード」; `practice.more` 「ほかの練習方法」.
+- Where they differed: `start.part.meet`, `start.part.characters` 「単語を覚える」, 「文字を覚える」 (R1; R2 「〜を知る」);
+  `list.emptyText` 「自分の級に合ったデッキ…」 (R1; R2 「今の実力に合った」); `word.inDeck` 「「{deck}」内」 (R2);
+  `lesson.dueNow` 「今すぐ復習」 (R2; R1 「復習予定」).
+- One reviewer, applied: `list.ready`, `list.readyAction`, `title.ready` 「用意されたデッキ」 (R1); `browse.emptyTitle`
+  (R1); `start.part.read` 「本文を読む」, `deck.deleteDeckText`, `deck.emptyText` (R2). The rest OK from both.
+## Read and Journal (2026-12-05, #362)
+The 37 new or changed keys of the Read place (`reader.places.*`, `reader.library.{continue,bookSub,moreNamed,deleteText,emptyHintAdd}`),
+the Import page (`reader.import.{own,libraries}`), the word popup (`reader.study.{actions,deckShort,sentenceShort,inStudyNamed}`,
+`reader.entry.{entryShort,openNamed,mastery,tags,inDecks}`), the reader's top row (`reader.rail.marks`,
+`reader.book.progress*`) and the journal list and entry (`journal.list.{idea,write,talk,photo,entries,chars,count}`,
+`journal.status.*`, `journal.editor.{back,deleteWhy}`), read by two native-Japanese teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with each place described (four tiles in a 360 px grid) and the glossary.
+**Agent reviews only; no person has reviewed these strings.** Applied, agreed by both unless named:
+- Glossary forms: 第{n}章／全{count}章 (`reader.book.progress`, `reader.library.bookSub`); デッキ#個に収録
+  (`reader.entry.inDecks`); 日記#件 (`journal.list.count`: noun + counter); book titles in 『』
+  (`reader.library.deleteText`, `moreNamed`); 学習対象 for "in study" (`reader.study.inStudyNamed`: 学習中 is the card
+  state); 会話相手と話す (`journal.list.talk`: 練習 is the Practice area).
+- `journal.editor.back` 日記一覧に戻る (日記 alone is one entry); `journal.list.idea` 今日のお題 (a writing prompt);
+  `journal.status.allCorrect` 訂正なし (正解 is quiz language; pairs with 訂正#件); `reader.places.label` 読書メニュー
+  (読む場所 sounds physical).
+- `reader.entry.mastery` 習得度 (R2: 習熟 is the Mastered stage's name); `journal.editor.deleteWhy` 添削結果 (R2);
+  `reader.library.deleteText` 削除されます (R2).
+- Source changes both asked for, made in English too: `reader.book.progressLabel` "Reading progress" / 読書の進捗;
+  `reader.library.moreNamed` "More actions for {title}"; the Library tile is "Libraries" / 無料の本 (R1: ライブラリ
+  clashed with the workspace's own library).
+- Not applied (one reviewer each): `reader.entry.entryShort` 辞書 and `reader.study.sentenceShort` この文 (R1; R2 OK
+  with 項目 and 例文). Left for the owner's review.
+- The rest OK from both.
+
+## Home and the Study hub (2026-12-05, #358)
+
+The 62 new keys of Home's head (`app.home.*`), the start offer (`app.home.start.*`), the Study all sheet
+(`study.start.*`), "What to study" (`study.choose.*`) and the Study place's counts
+(`study.place.{due,toPractise,cards,grammar,nothingDue}`), read by two native-Japanese teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with each place described and the glossary. **Agent reviews only; no person has
+reviewed these strings.** Applied, agreed by both unless named:
+
+- Glossary terms: カード / 単語カード (`area.flashcards`), 聞き取り (`area.listening`); HSK and course levels are 級
+  (`study.choose.level` 級別 (R2; R1 級), `levelNote`, `whatLevelNone` 級を選択, `start.knownSub` 「知っている級を既知と
+  して登録します。」), the placement is 開始位置を決める (`start.check` 「まず開始位置を決める」, `checkSub` R1's wording);
+  「Not now」 is あとで; buttons take 開始.
+- Due is 復習 / 復習予定, never 期限 (deadline): `place.due` 「復習 {count}」, `deckDue`, `deckNothing`, `nothingDue`
+  「今は復習予定なし」 (R2), `start.all` 「復習予定すべて・{count}」.
+- Never あなた: `level.title` 現在のレベル (R2; R1 レベル). 学習中 is the Learning stage: `studying.title` 学習している
+  内容 (R1; R2 学習対象).
+- `start.known` 「すでに少し知っている」 (もう少し means "a little more").
+- Counters: カード#枚 (`place.cards`, `studyAllName`), 文法#件, マイデッキ・{total}個中{count}個.
+- Improve, applied: `loading` 〜中…, `progressText` without the stray space, `courseSub` and `starterSub` as full
+  ます sentences, `length` 学習量, `mixIn` 出題に含める (R1; R2 含める項目), `day.studied` 〜を学習 (R2),
+  `minutesToday` 今日{count}分学習 (R2).
+- Noted (R1, R2): `study.start.whatLevel` shows the level name as the server has it (HSK「3」, JLPT「N5」); no 級 is
+  added, since 「N5級」 would be wrong. Not applied: `start.kicker` separators (one reviewer each, different
+  proposals). The rest OK from both.
+
 ## The v0.10.0 string review (2026-12-03, #376)
 
 ### Who reviewed
@@ -967,3 +1130,323 @@ One new key, `admin.bulk.preview.passwordless`, read by two native-teacher agent
 no tools). Both proposed a rewrite; applied as they agreed (German: both the same text, the passive „wird abgemeldet“
 and „Anmeldung über einen Anmeldedienst“, since an account does not sign itself in; Japanese: 「該当するアカウント」 for
 any count, and R2's 「ログイン用サービスを利用しています」 against the doubled ログイン).
+
+## Study stages (2026-12-04, #354)
+
+Seven new keys (`study.stage.none|new|learning|young|mature|mastered`, `stats.wordStateSummary.mastered`) and two
+summary fragments for context, read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no
+tools). R1: all OK (習得 for Mastered). R2: 習熟 instead of 習得, since 習得 only says "acquired" and may not read as
+above 定着. Applied R2's 習熟 for `study.stage.mastered` and `stats.wordStateSummary.mastered` (the glossary row
+follows). Not taken here: both noted that the summary joins its fragments with ", " (`wordStateSummary`, an older
+code path); left for the area issue that rebuilds the word-state bar (#363).
+
+## Pitch accent (2026-12-04, #182)
+
+Four new keys (`packs.type.pitch`, `packs.uninstall.pitch`, `sources.error.pitch`, `sources.pitch.title`), read by two
+native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with the analogous 字源 strings. Both: all
+four OK; アクセント alone is what accent dictionaries (NHK, OJAD) use. Both noted that 高低アクセント would be needed in
+all four keys together if a screen also shows the accent colour (アクセントカラー); recorded in the glossary.
+
+## Component library: states, confirm sheet, stage names (2026-12-04, #355)
+
+Seventeen new keys (`common.state.*`, `common.confirm.*`, `common.stage.*`, `common.mastery.label`,
+`common.tags.more`), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with each
+place described. Eleven OK by both. Applied:
+
+- Agreed by both: menu paths in 「」 (`confirm.noWay`, `state.off.text`); 「パスキーを追加」 for "add a passkey";
+  `confirm.password` as a noun-phrase label 「〜（確認用）」 — R2's 「ご自身のパスワード（確認用）」;
+  `state.notFound.text` 「削除または移動された可能性があります。」 (both verbs passive); `state.noWorkspace.text` says
+  why rather than repeating 「選ぶ」 — R1's 「利用するには学習言語が必要です。」; `state.notFound.title` less absolute
+  than 「存在しません」 — R1's 「ここにはもうありません」.
+- Both noted that `{counts}` in `stage.barLabel` must be joined with 「、」: the stage bar now joins with the
+  locale's list format (`formatList`), which gives 「、」 in Japanese.
+
+## Water switches (2026-12-04, #357)
+
+Five new keys (`settings.appearance.water.title`, `.koi.label`, `.koi.sub`, `.waterMotion.label`, `.waterMotion.sub`),
+read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with the place described.
+`koi.label` and `koi.sub` OK by both. Applied:
+
+- Agreed by both: `waterMotion.sub` 「端末で動きを減らす設定のときは常に静止します」 — 「視差効果を減らす」 is only the iOS
+  name, and 「静止します」 says the water is drawn still (「止まります」 reads as halting midway).
+- `water.title` 「水の演出」 (R2; R1 offered it if the bare 「水」 reads too bare): a settings heading should say it is
+  decoration.
+- `waterMotion.label` 「波紋と鯉の動き」 (R2): 「波紋と動き」 read as switching the ripples themselves on and off.
+
+## Email-change confirmation (2026-12-05, #378)
+
+The 19 new keys `account.emailChange.*` (the pending-change box on the account screen and the public `/email-change`
+link page) and the two mails to the old address (`mail.emailChangeConfirm.*`, `mail.emailRemoveConfirm.*`), read by
+two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with each place described, the
+related `settings.account.email.*` and `mail.emailChanged` strings and the glossary. Applied (builder's decisions):
+
+- Agreed by both: 「第三者にパスワードを知られています。」 stood as its own sentence after the advice and read as an
+  unconditional claim to an owner who did ask; it now sits under the condition, before the action, in
+  `cancelledByLink` and both mail bodies (R2's wording, which keeps the existing phrase: 「お心当たりがない場合は、
+  第三者にパスワードを知られています。リンクを開いて…を取り消してから、パスワードを変更してください。」); the notice
+  titles as noun phrases without です: `changeTitle` 「{address}への変更手続き中」, `removeTitle`
+  「アドレスの削除手続き中」 (R2; R1 had メールアドレス); `confirmed` without the double passive
+  「新しいアドレスの確認も済むと、変更が完了します。」 (R2's form, keeping も); `removeStarted` with 承認 as on the link
+  page and in `oldWaiting` 「現在のアドレスに送信したリンクを開いて、削除を承認してください。」.
+- One reviewer, applied: `agree` 「承認」 (R2, error: the glossary's button rule, verb stems; approve = 承認). R1 had
+  noted the same rule but kept 「承認する」.
+- Not applied: `intro` 「このリンクが届いたメールアドレス」 for このメールアドレス, since the page shows no address (R2,
+  improve). Left for the owner's review, with the pair 「承認」 / 「変更を取り消す」 on the link page (the cancel key is
+  shared with the account screen; neither reviewer flagged it).
+- Both noted a source point: `done` and the shared `cancel` say "change" also for a removal; the English has the
+  same mismatch.
+- The rest OK from both; subjects OK.
+
+## The frame and navigation, the workspace order (2026-12-04, #356, #398)
+
+Twenty-two new or changed keys (the five places `nav.study`, `nav.read`, `nav.dictionary`, `nav.progress`,
+`nav.community`; the bell `nav.bell`, `nav.bell.new`; the workspace sheet `nav.workspaces.add`,
+`nav.workspaces.current`; the offline note `pwa.offline.*`; the Study place `study.place.*`; the workspace order
+`settings.workspaces.move*`, `settings.workspaces.moved`; `settings.navLayout.ruleFits`), read by two native-Japanese
+teacher agents (R1, R2, `claude -p --effort high`, no tools) with the frame described (five labels side by side on a
+360 px phone, about 72 px each). Sixteen OK by both. **Agent reviews only; no person has reviewed these strings.**
+Applied:
+
+- Agreed by both: `nav.community` 交流 (コミュニティ is about 72 px at 12 px and would be cut off in the bar; the
+  Community page's heading follows it); `nav.read` 読書 (the other labels are nouns); `nav.bell.new`
+  「お知らせ、新着#件」 (full-width brackets are read out by some screen readers); `study.place.all` 「すべて学習」
+  (まとめて reads as "in one batch"); `settings.navLayout.ruleFits` 「すべての項目が収まるため、バーにすべて表示されます。」
+  (場所 reads as a physical location; R2's word order).
+- R1 only, taken: `pwa.offline.queued` 「#件の復習結果がこの端末に保存されています。オンラインになると送信されます。」
+  (two sentences read better aloud; 復習結果 is what is saved).
+
+## The study session, the card menu, the session end, More ways to study (2026-12-05, #359)
+
+Forty-eight new keys (the card menu `study.menu.*`; the session end `study.done.*`; More ways to study
+`study.custom.*`; the answer choices' names `common.choice.right`/`wrong`; the grade split's name
+`common.grade.count`), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with
+the screens described. Thirty-four kept. **Agent reviews only; no person has reviewed these strings.** Applied:
+
+- Both: `study.done.trouble` 「苦戦したカード」 and `study.done.hardOnes` 「苦戦したカードを練習」 (cards are not only
+  words); `study.done.level` 「レベル{level}、レベル{next}まで{percent}%」; `study.done.nextNow` 「復習待ち#枚」 (a noun
+  phrase like the other parts of the Next line; 期限 reads as a deadline); `study.menu.buried`
+  「今日は出題しません。明日また出題されます。」 (出題 throughout); `study.menu.reported`
+  「ありがとうございます。ご提案を送信しました。内容を確認します。」.
+- `study.done.more`: both against the bare 「あと10枚」 on a link; R2's 「さらに{count}枚練習」.
+- `study.menu.new`: both against 「新しいカード」 after the card kind; R2's 「未出題」, the pair of 「#回出題済み」.
+- `study.menu.suspendSub`: both against the mixed sentence and fragment; R2's 「出題停止。デッキから再開できます」.
+- `study.done.reshown` 「成績には含みません」 (R1; 記録 suggests the streak); `study.done.bonus` 「デイリーボーナス
+  +{xp}」 (R2); `study.menu.entrySub` 「{word}の辞書項目」 (R2, the glossary's 項目).
+- `study.done.gradeAgain`/`gradeHard`: 「もう一度 #回」/「難しい #回」 (R2: 「×」 is read aloud as 「かける」). R2's `=1`
+  form is not taken: the catalogue's message format has no exact matches.
+## The Dictionary, entries, characters and their stats (2026-12-05, #361, #399)
+Fifty-four new keys (the Dictionary's tabs, tone choice, character strip, sections, built-with and "more ways" links
+`search.*`; the entry's tags, 「知っている」, parts tree and words `entry.known.*`, `entry.parts.*`, `entry.tags.label`,
+`entry.wordsWith.*`; the character stats page `entry.stats.*`; sharing to all one's groups `notes.shared.allGroups`,
+`notes.shared.sharedGroups`, `notes.shared.form.whoAllGroups`), read by two native-Japanese teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with the screens described. **Agent reviews only; no person has reviewed these
+strings.** Applied:
+- Both: `entry.stats.firstSeen` 「初回学習日」; `entry.stats.memoryLabel` as a full phrase (R2's
+  「#回の復習で、記憶は{from}から{to}になりました」); `entry.stats.notFoundText` 「統計は一文字の項目にのみ記録されます。」;
+  `notes.shared.allGroups` 「参加中の全グループ」; `search.section.characters`/`words` 「文字（{count}）」「単語（{count}）」
+  (・ between a label and a count reads as a list); `search.strip.yoursFirst` 「学習中の文字を優先」.
+- R1 only, taken: `entry.known.failed` 「「知っている」に設定できませんでした。…」; `entry.stats.nextDue` 「次の復習日」
+  (the label sits on a date).
+- R2 only, taken: `entry.stats.memoryLapses` in polite style 「#回忘れました」 (its zero form dropped: the catalogue takes no `=0`) and the joiner
+  `entry.stats.memoryWithLapses` 「{memory}。{lapses}」; `notes.shared.form.whoAllGroups` without 「あなた」;
+  `search.tabs.notes` 「マイノート」 (メモ is also one of its sources and the note tag).
+- Not applied: R2's 「#デッキに収録」 for `search.tags.inDecks` — kept 「#個のデッキに収録」 as `entry.chips.inDecks` has it.
+- The rest OK from both.
+## Pitch-accent lines (2026-12-05, #281)
+Twelve new keys (the Visual aids switch `settings.aids.pitchAccent`, `settings.aids.pitchAccentNote`; the line's
+screen-reader name, kinds, drop and credit `study.aids.pitch.*`), read by two native-Japanese teacher agents (R1, R2,
+`claude -p --effort high --tools ""`) with the screens described. **Agent reviews only; no person has reviewed these
+strings.** Applied:
+- Both: `study.aids.pitch.name` 「「{reading}」のアクセント：{kind}、{drop}」 and `nameTag` with 「」 (a kana reading
+  otherwise runs into の); `settings.aids.pitchAccentNote` with 表示 (「線を引きます」 sounds like the learner draws) and
+  the places separated from which words have it — R2's wording 「…音の高さが下がるところで下に折れます。単語のページ、
+  カードの答え、リーダーのポップアップで、アクセントパックに収録されている単語に表示されます。」.
+- R1 only, taken: `study.aids.pitch.credit` 「アクセント出典：{name}（{license}）」 (出典 makes it read as a credit).
+- The kinds 平板型・頭高型・中高型・尾高型, 「{n}拍目のあとで下がる」 and 「下がり目なし」 OK from both. Both ask for a
+  spot check that Japanese screen readers say 頭高型 and 尾高型 right (Local follow-up of #281).
+
+## Speaking cards, Say it and Keep my recordings (2026-12-05, #134, #136)
+
+Fifty-five new keys (the speaking card, the recorder `study.speaking.*`, Slower and Say it on the listening card,
+Settings `settings.speaking.*`) and three changed lists of the opt-in kinds, read by two native-Japanese teacher agents
+(R1, R2, `claude -p --effort high`, no tools) with the screens described. **Agent reviews only; no person has reviewed
+these strings.** Applied:
+
+- Both: Say it 「発音練習」 (a noun phrase; 練習 says nothing is graded); status lines in the 〜中… form
+  (「マイクを準備中…」, 「録音を分析中…」); `problem.denied` names its object (「このサイトのマイクを許可して」);
+  `settings.speaking.onDevice` 「録音は端末の外に送信されません」 (残ります wrongly suggests keeping); `settings.speaking.keep`
+  「録音を保存」 (no 〜する on a label); Record again not 「もう一度録音」 beside the grade もう一度: R2's 「再録音」 (as 再試行).
+- R1 only, taken: `advice.tonesRight` / `accentRight` 「…は合っているようです。」 (advice, not a verdict); `advice.self`
+  「録音を聞き返して、…」; `privacy.memory` 「録音はこの端末の外に送られず、カードを離れると消えます。」;
+  `settings.speaking.kept` 「#件保存済み」 (not a command).
+- R2 only, taken: `study.speaking.panel` 「発音して聞き比べ」; 「停止」 in brackets in the recording line; `problem.busy` が;
+  `advice.unsure` 「この録音では判断が難しいです。…」.
+- Not applied (outside this change, noted for #369): both flagged `study.types.intro` (並べ替え for sentence cards, 作られます
+  vs 作成されます). Card type and task 発音 OK from both. The rest OK.
+## Settings, dictionary names and order, the workspace order (2026-12-05, #366, #397, #398)
+Seventy new or changed keys (the Settings list and screen names `settings.screens.*`, `settings.list.*`; the reorder
+buttons `common.sort.*`; the dictionary list, page and add screen `settings.dictionaryList.*`,
+`settings.dictionary.*`, `settings.dictionaryAdd.*`; About `settings.about.*`; `settings.workspaces.hint`,
+`settings.workspaces.delete`), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no
+tools) with the screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `common.sort.moved` 「{position}番目になりました（全{count}個）」; インストール対象 for "installed for";
+  `settings.dictionary.lookup` 「辞書引きのポップアップに表示」 and its sub line; `position` 「辞書引きでの表示順」;
+  `where` 「表示場所」; `dictionaryAdd.chooseSub`; screen names 「アプリ情報とライセンス」「キーボードと辞書引き」
+  「ホーム画面とナビゲーション」「プライバシーとブロック」「音声と読み上げ」.
+- R1 taken: `packName` (自分にだけ, not ご自身, like the other strings), `dictionaryAdd.note`, `dictionaryList.hint`,
+  `list.adminValue` 「管理者権限あり」.
+- R2 taken: `earlier`/`later` 「繰り上げ」「繰り下げ」 (a pair), `useSub` (the lookup sub line's shape),
+  `removeTitle` with 「」, `scopeServer` 「全ユーザー」, `list.accountSub` 「アカウント、パスワード、ログイン」 (shorter).
+## Server admin (2026-12-05, #367)
+144 new or changed keys (the admin home `admin.home.*`, the section names `admin.section.*`, one account
+`admin.user.*`, the accounts list `admin.users.*`, the activity log `admin.audit.*`, `admin.groups.confirm.remove`,
+`admin.security.openLog`), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools)
+with the source, the notes and the house style. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `admin.home.badge.waiting` 「承認待ち #件」; `admin.home.log` 「操作記録」; `admin.section.defaults`
+  「デフォルト設定」 (初期設定 reads as first-run setup); `admin.user.delete.title` 「{name}のアカウントとすべてのデータを…」;
+  `admin.user.delete.type` 「確認のため「{name}」と入力」; `admin.user.removeGroup.text` 「…を利用できなくなります。」;
+  `admin.user.resetMfa.sub` 「認証アプリの登録、…」 (not the app itself); `admin.user.signOut.text` 「…すべての端末から
+  ログアウトされ、すべてのアクセストークンが無効になります。」 (devices do not stop working); `admin.user.since` 「{date}に作成」;
+  `admin.user.twoStep.email` 「メールで届くコード」; `admin.users.filter.noTwoStep` 「2段階認証なし」;
+  `admin.user.resetLink.shown` without the doubled だけ (R2's wording).
+- R1 only, taken: 「{name}のアカウントを無効に…」 in `disable.title` and `disabled`; `admin.user.notFound`
+  「アカウントが見つかりません」.
+- R2 only, taken: `admin.home.allTotals` 「すべての集計」; `admin.home.stat.active7` 「今週アクティブ」;
+  `admin.user.new.adminSub` 「あなた自身の本人確認が必要です」; `admin.user.newPassword.sub` 「今すぐログアウトされ、次回ログイン時に
+  設定します」; `admin.user.removeAdmin.text` with が.
+- `admin.audit.readOnly` gained 「記録は180日間保存されます。」 after the reviews (the server's retention); not re-read.
+- The rest OK from both.
+## Getting started, Setup and the Android first run (2026-12-05, #368, #405)
+102 new or changed keys (as in the German entry), read by two native-Japanese teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with the screens described. **Agent reviews only; no person has reviewed these
+- Both: `auth.mfa.title` 「2段階認証」 (the glossary's rule for "a second step"); `auth.reset.linkGone`
+  「このリンクは無効です」; `account.setup.scanStep1–3` (「このQRコード」, full-width colon, 「確認コード」);
+  `account.recovery.title` 「リカバリーコードを保存」; `app.setup.failed` 「操作に失敗しました。…」 (binding rule);
+  `app.setup.finish` 「学習を開始」; `app.setup.languages.appLanguage` 「表示言語」; `app.setup.start.check` (not 調べる,
+  the glossary's look-up); `app.setup.start.knownNote` 「既知として登録」; `app.setup.goal.title` 「1日の目標は？」; the
+  three paces with full-width parentheses; `app.setup.goal.remindAt` 「{time}に通知」; `app.setup.features.title`
+  「どの機能を使いますか？」; `app.setup.features.courses` 「ユニット」 (glossary); `app.workspaces.chooseLanguage`
+  「言語を選択」; `app.firstRun.checking` 「サーバーを確認中…」; `app.firstRun.cleartext`; `app.firstRun.errorTitle`
+  「サーバーを開けませんでした」; full-width parentheses and colons in the first-run messages; `app.firstRun.saved.webview`.
+- R1 only, taken: `auth.signIn.passkey`/`auth.mfa.usePasskey` 「パスキーを使用」; `auth.emailLogin.usePassword`
+  「パスワードでログイン」; `app.setup.languages.title` 「どの言語を学びますか？」; `app.setup.start.upTo`
+  「既知とする上限の級」; `app.workspaces.emptyTitle` 「最初のワークスペースを作成」; `app.firstRun.useAddress`
+  「{address}を使用」; `app.firstRun.problem.scheme`/`insecurePublic` 「ローカルネットワーク内」.
+- R2 only, taken: `app.setup.title`/`progress` 「セットアップ」 (初期設定 is the glossary's "default for new accounts",
+  #314); `app.setup.stepOf` 「全{total}ステップ中{n}ステップ目」 (spoken; a screen reader reads 「/」); `app.setup.start.where`,
+  `someSub`, `checkSub`; `app.workspaces.emptyText`; `app.firstRun.droppedPath`; `app.firstRun.failure.unreachable`
+  (not つづり for an address).
+- Not applied: R1's 「自分の級を判定する」 (R2's shorter 「実力を測る」 taken). The source changes listed in the German
+  entry apply here too (the Practice line, the certificate help, „Ask whoever runs it“).
+## Progress: the place, the overview, the character map and the forecast (2026-12-05, #363)
+Sixty-four keys (the view tabs and the place `stats.tabs.forecast`, `stats.tabsLabel`, `stats.backToProgress`,
+`stats.week.title`; the overview `stats.overview.*`; the map's head, groups and Change sheet `stats.map.head`,
+`stats.map.change`, `stats.map.groupDown`, `stats.map.showAll`, `stats.map.showFewer`, `stats.map.noneTitle`,
+`stats.map.sheet.*`; the forecast's numbers, key, areas, what-if and exam row `stats.forecast.*`;
+`widgets.forecast.open`), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools)
+with the screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: the plural form kept for `stats.overview.streakDays` and `stats.map.sheet.count` (other only);
+  `stats.overview.activityFailed` with アクティビティ (the glossary term); `stats.map.head` 「定着以上」 (the same number as
+  the donut, which includes 習得); `stats.forecast.numbersLabel` 「今後の復習数」; `stats.forecast.perDay` 「1日{n}回」;
+  `stats.forecast.newPerDay` 「1日の新規カード数」; the what-if sentences 「新規カードを1日{perDay}枚にすると…に落ち着く」
+  (R1's 「見込みです」 taken); `stats.forecast.whatIf.note` 「数を選んで試せます。1日の上限の設定は変わりません。」;
+  `stats.forecast.plan.behind` 「…にすれば間に合います」.
+- `stats.overview.summary`: both against 「文字と数字」 (reads as alphanumeric); R2's 「文字の内訳と主な数値」.
+- `stats.forecast.whatIf.waiting`: both split it into two sentences; R2's 「未学習の新規カードが#枚あります。」.
+- R1 only, taken: `stats.tabsLabel` 「進捗の表示切り替え」, `stats.overview.weekNone` 「今週はまだ学習していません。」,
+  `stats.map.showFewer` 「折りたたむ」.
+- R2 only, taken: `stats.forecast.offTitle` 「単語カードはオフです」.
+- Not applied: R2's suggestion to replace the " · " separator with ・ (it is a visual separator here, as elsewhere).
+## Read and Journal, part 2, and the browser add-on (2026-12-05, #362 part 2)
+Seventeen keys (the photo's Read with `journal.photo.engineAi`/`engineOffline`; journal settings
+`journal.settings.corrections`/`aiRow`; the talk's length `journal.talk.count`; the add-on's first run and its four
+problems `reader.addon.options.setup.*`, `reader.addon.options.trouble.*`; the panel's `reader.addon.popup.open` and
+`signedIn`; read aloud `reader.aloud.position`; the reader's `reader.display.knownScore` and `reader.words.list`), read
+by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with each key's context. **Agent
+reviews only; no person has reviewed these strings.** Applied:
+- Both: `journal.settings.aiRow` 「AIプロバイダーとAPIキー」 (キー alone is vague); `reader.addon.options.trouble.unreachable`
+  「アドレスが正しいか、サーバーが稼働しているか」 (two parallel clauses); `reader.addon.options.trouble.workspace`
+  「ワークスペースの制限がないトークン」 (names the limit); `reader.addon.options.trouble.token` with 「取り消された」 for
+  revoked (R1) and 「使えません」 (R2, as in the workspace line).
+- R2 only, taken: `reader.addon.options.setup.title` 「サーバーに接続」 (a heading without する);
+  `reader.addon.options.trouble.insecure` 「https:// で始めてください（http:// は自分のネットワーク内のサーバーのみ可）」.
+
+## Progress: goals, the goal sheet, your plan, your week and milestones (2026-12-05, #363 part 2)
+Seventy keys (`stats.tabs.goals`, `settings.goal.moved`, `goals.sheet.*`, `goals.page.*`, `study.plan.headTitle`,
+`study.plan.noneTitle`, `study.plan.unavailableTitle`, `study.plan.headSub`, `study.plan.shareLabel`, `study.plan.takes`,
+`study.plan.row.*`, `study.plan.thisWeek`, `study.plan.day.*`, `weekly.page.headline`, `headlineDays`, `byDay`,
+`compared`, `comparedBefore`, `value`, `reached`, `reachedPast`, `milestones.page.*`, `milestones.next.*`,
+`stats.overview.monthLink`), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools)
+with the screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `goals.sheet.unitMinutes` 「分（1日あたり）」; `study.plan.noneTitle` 「目標試験が設定されていません」;
+  `study.plan.unavailableTitle` 「目標試験を利用できません」; `study.plan.headSub` 「進捗{percent}」 (started, not
+  achieved); `study.plan.shareLabel` 「目標のうち学習を始めた割合」; `study.plan.row.youDo` 「最近は」;
+  `study.plan.row.charactersPerDay` / `charactersToGo` with 漢字 (the map tab's word); `milestones.page.emptyText` with
+  達成; `goals.page.break` and `goals.page.othersCount` reworded (R1's 「休みを設定」, R2's 「{n}件（最大{max}件）」);
+  `goals.sheet.countLabel` 「数える対象」 (R2).
+- R1 only, taken: `goals.sheet.aDayLabel` 「1日あたりの目標数」; `goals.page.day` 「メインの目標を{percent}達成」.
+- R2 only, taken: `settings.goal.moved` 「…で設定できます」; `goals.page.doneLeft` 「完了{done}・残り{left}」;
+  `weekly.page.comparedBefore` 「前週との比較」; `milestones.page.next` 「次のマイルストーン」 (もうすぐ is wrong for
+  distant ones); `goals.page.aDay` 「1日あたり{goal}」 (both noted 1日 could read as ついたち).
+## Dictionary leftovers: the lookup history, the draw page, the map's way to the stats (2026-12-05, #361b)
+Seventeen keys (`lookups.when.*`, `lookups.emptyTitle`, `lookups.emptyText`, `lookups.open`, `lookups.selectOften`,
+`lookups.addTo`, `lookups.forget`, `lookups.selection`, `lookups.deckSheet.*`, `search.backToDictionary`,
+`stats.map.tapAgainStats`), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools)
+- Both: `lookups.when.label` 「期間」; `lookups.forget` 「履歴から削除」 (the 漢語 action names beside 追加 and 選択);
+  `lookups.emptyTitle` apart from the tabs' empty states (R2's 「履歴はまだありません」); `lookups.emptyText` as an
+  explanation, not a request (R2's 「…または検索結果を開くと、ここに記録されます。」).
+- R1 only, taken: `lookups.open` 「{word}を辞書で開く」; `lookups.deckSheet.add` 「「{deck}」に追加」;
+  `stats.map.tapAgainStats` 「もう一度タップすると、この字の統計を開きます。」.
+## Settings, part 2: the account's screens, Easier reading, time off, scheduling, adding a dictionary (2026-12-05, #366)
+The same sixty-seven keys as de, read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no
+tools). **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `account.mfa.codesLeft` 「残りのコード数」; `account.mfa.emailCodes` 「メール認証コード」; `account.mfa.recoveryNote` in
+  separate sentences; `settings.account.password.signOutOthers` without する; `settings.account.sessions.sub` with a colon
+  before {lastActive}; `settings.account.storage.uses` 「使用容量の内訳」 (R2); `settings.dictionaryAdd.entries` as ICU plural
+  (R2's 件); `holdsBoth`/`holdsTerms` 「単語」; `languageNeeded` ending 「言語を選択してください」; `noRoom` in two sentences
+  (R2); `packSub` 「qinqin辞書パック形式・全員向け。…」 (R2); `settings.screens.twostep` 「2段階認証」 (the term used across the
+  catalogue); `settings.tokens.yours` 「発行済みのトークン」; `settings.screens.files`/`yourdata` without あなた (R2's 自分の,
+  matching 「自分」 for Me); `settings.screens.known` 「既習の範囲」 (R1).
+- R1 only, taken: `signOutOthersSub` 「…おそれがある場合におすすめです」; the FSRS hint with 「復習履歴」「記憶の傾向」.
+- R2 only, not taken: `settings.account.password.forgot` as a question — kept as a link label.
+## How strict, Say it outside a card, and `study.types.intro` (2026-12-05, #136 part 2)
+Seven new keys (`settings.speaking.strict.*`: How strict, its guide line and the three levels;
+`study.speaking.privacy.practice`, `study.speaking.noModelPractice`) and the fix of `study.types.intro` that both
+reviewers of #134/#136 flagged, read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no
+tools) with the screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `study.types.intro` with 作成されます (the standard verb for what the app makes) and 「もとに」 (the draft had
+  dropped "made from the words"); 並べ替え kept — it is the picker's own label for Sentence (Word Salad), and both
+  checked that the intro must match the picker. R1's wording taken: two sentences, so 調整できます no longer reads as a
+  property of the five kinds only.
+- R1 taken: `strict.sub` 「評価は自分でつけます」 (評価をつける pairs with grading a card).
+- R2 taken: `strict.label` 「指摘の厳しさ」 (判定 suggests pass/fail grading, against the guide line; the setting only
+  decides when a mistake is pointed out); `noModelPractice` 「自分で読んで、声に出してみてください。」 (読んだとおりに
+  reads as "as you just read it"; gentler and fits a sentence).
+- 甘め・標準・厳しめ and `privacy.practice` OK from both.
+- Second round (the same day): three advice lines for Say it outside a card, which has no grade
+  (`study.speaking.advice.practiceBefore`, `practiceCompare`, `practiceSelf`: the card's lines without "grade
+  yourself"), read by two more reviewer runs (R1, R2): all three OK from both, as drafted.
+## Community, part 2: groups, challenges, classes, safety sheets, banners (2026-12-05, #364 and #365)
+161 keys (the group page and its tools, challenges, classes, the safety sheets, friends' sharing and shared goal,
+Community's Lately and Shared, the profile's Shared part, the banner queue, the corrections tabs,
+`settings.reminders.people.challenges`), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`)
+- Both: `entry.corrections.tab.decided` 審査済み (pairs with 審査待ち); `challenges.list.how` keeps „in any of their
+  workspaces“ (R1's wording); `friends.goal.sent` without さん (several names); `groups.admin.feedSub`
+  メンバーが共有したもの; `groups.admin.permissionsSub` サーバーの許可範囲内で制限; `groups.manage.startChallengesSub`
+  …だけが始められます; `groups.new.next` with the path in 「」; `groups.page.youAdmin` as a noun phrase in the meta line;
+  `safety.block.alsoReport` あわせて….
+- R1 only, taken: `friends.goal.perDay` 1日の学習時間（分）; `groups.class.page.deleteText` names whose study and list;
+  `groups.class.page.deleteTitle` with 「{title}」; `groups.manage.canLeaveSub` as two sentences.
+## Health: the proxy's post-quantum key exchange (2026-12-06, #449)
+13 keys (`admin.health.f.settings.postQuantum.*`, `admin.health.pqReason.*`, `admin.health.readGuide`), read by two
+native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with the page and the sentence the reasons
+are inserted into described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `classical` without 現在記録された (R1's 従来型 and いま記録された通信が); `oldTls` without 「これには…がありません」
+  (R2's 耐量子鍵交換に対応していない{version}); `pqReason.blocked` アウトバウンド接続 (外部接続 reads as incoming; R1's
+  接続先のアドレス); `pqReason.dns` ホスト名; `readGuide` 対処方法を読む（英語） (offered as optional by both).
+- R1 only, taken: `unreachable` サーバーから{host}に接続できなかったため、鍵交換を確認できませんでした：{reason}。 (mirrors
+  `admin.health.error`; says the server, not the browser, connected).
+- The rest OK from both, as drafted.
+- Second round (the same day, after the coordinator's ruling that the check never connects to a private address):
+  `admin.health.f.settings.postQuantum.privateAddress`, read by two more reviewer runs (R1, R2). R1 OK; R2 taken:
+  ローカルアドレスまたはプライベートアドレス (the standard terms, kept parallel) instead of ローカルまたはプライベートのアドレス.

@@ -1,494 +1,239 @@
 <script lang="ts">
-	import BlockedPeople from '$lib/safety/BlockedPeople.svelte';
-	import { isImeKey } from '$lib/ui/ime';
-	import { errorText } from '$lib/api/apiErrors';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { t } from '$lib/i18n';
-	import { onMount, tick } from 'svelte';
+	// Settings (#366, the Settings board and its sub-screens): `/settings` is the list; `?tab=<id>` opens a sub-screen
+	// with a back link to its parent (tabs.ts). On a wide screen the list stays beside the open sub-screen
+	// (master–detail, design §8). A sub-screen is mounted only while it is open, like a page of its own.
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { ApiError, api } from '$lib/api/client';
-	import { getSchemes } from '$lib/api/schemes';
-	import type { Dictionary, Scheme, Workspace } from '$lib/api/types';
-	import { coverage, dictionaryHint, levelsHint } from '$lib/languages/coverage';
-	import DeleteWorkspaceDialog from '$lib/workspace/DeleteWorkspaceDialog.svelte';
-	import WorkspaceCreateForm from '$lib/workspace/WorkspaceCreateForm.svelte';
-	import WorkspaceLabel from '$lib/workspace/WorkspaceLabel.svelte';
-	import { languageLabel } from '$lib/languages';
-	import WorkspaceDictionaries from '$lib/settings/WorkspaceDictionaries.svelte';
-	import AccountSettings from '$lib/settings/AccountSettings.svelte';
-	import AdminSettings from '$lib/settings/AdminSettings.svelte';
-	import AiSettings from '$lib/settings/AiSettings.svelte';
-	import AudioSettings from '$lib/settings/AudioSettings.svelte';
-	import AiVoiceSettings from '$lib/settings/AiVoiceSettings.svelte';
-	import FeedbackSettings from '$lib/settings/FeedbackSettings.svelte';
-	import HintSettings from '$lib/settings/HintSettings.svelte';
-	import LeechSettings from '$lib/settings/LeechSettings.svelte';
-	import StarterSettings from '$lib/starter/StarterSettings.svelte';
-	import VisualAidsSettings from '$lib/settings/VisualAidsSettings.svelte';
-	import RomanisationSettings from '$lib/settings/RomanisationSettings.svelte';
-	import WorkspaceLanguageSettings from '$lib/settings/WorkspaceLanguageSettings.svelte';
-	import ToneSettings from '$lib/settings/ToneSettings.svelte';
-	import DictationSettings from '$lib/settings/DictationSettings.svelte';
-	import ConjugationSettings from '$lib/settings/ConjugationSettings.svelte';
-	import AppearanceSettings from '$lib/settings/AppearanceSettings.svelte';
-	import ShortcutSettings from '$lib/settings/ShortcutSettings.svelte';
-	import HomeLayoutEditor from '$lib/settings/HomeLayoutEditor.svelte';
-	import NavLayoutSettings from '$lib/settings/NavLayoutSettings.svelte';
-	import StudyDaySettings from '$lib/settings/StudyDaySettings.svelte';
-	import KnownSettings from '$lib/placement/KnownSettings.svelte';
-	import LevelCheck from '$lib/placement/LevelCheck.svelte';
-	import NotificationSettings from '$lib/settings/NotificationSettings.svelte';
-	import StudySettings from '$lib/settings/StudySettings.svelte';
-	import LanguageManager from '$lib/settings/LanguageManager.svelte';
-	import PackManager from '$lib/settings/PackManager.svelte';
-	import ScopedDictionaries from '$lib/settings/ScopedDictionaries.svelte';
-	import FeatureSettings from '$lib/settings/FeatureSettings.svelte';
-	import {
-		RENAMED_TABS,
-		SETTINGS_TAB_LABELS,
-		parseSettingsTab,
-		settingsTabHref,
-		settingsTitleParts,
-		visibleSettingsTabs,
-		type SettingsTab
-	} from '$lib/settings/tabs';
-	import { Button, Chip, Field, Section, Tabs } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
-	import { useSession } from '$lib/context/context';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useApp, useSession } from '#lib/context/context.ts';
+	import { PageHead, Row, Section, StateNote } from '#lib/ui/index.ts';
+	import BlockedPeople from '#lib/safety/BlockedPeople.svelte';
+	import AccountSettings from '#lib/settings/AccountSettings.svelte';
+	import AccountDelete from '#lib/settings/AccountDelete.svelte';
+	import AccountEmail from '#lib/settings/AccountEmail.svelte';
+	import AccountPassword from '#lib/settings/AccountPassword.svelte';
+	import AccountStorage from '#lib/settings/AccountStorage.svelte';
+	import AccessTokens from '#lib/settings/AccessTokens.svelte';
+	import LinkedAccounts from '#lib/account/LinkedAccounts.svelte';
+	import Passkeys from '#lib/account/Passkeys.svelte';
+	import TwoFactorManage from '#lib/account/TwoFactorManage.svelte';
+	import YourData from '#lib/account/YourData.svelte';
+	import AdminSettings from '#lib/settings/AdminSettings.svelte';
+	import AiSettings from '#lib/settings/AiSettings.svelte';
+	import AiVoiceSettings from '#lib/settings/AiVoiceSettings.svelte';
+	import AppearanceSettings from '#lib/settings/AppearanceSettings.svelte';
+	import AudioSettings from '#lib/settings/AudioSettings.svelte';
+	import SpeakingSettings from '#lib/settings/SpeakingSettings.svelte';
+	import ConjugationSettings from '#lib/settings/ConjugationSettings.svelte';
+	import DictationSettings from '#lib/settings/DictationSettings.svelte';
+	import DictionaryAdd from '#lib/settings/DictionaryAdd.svelte';
+	import DictionaryDetail from '#lib/settings/DictionaryDetail.svelte';
+	import DictionarySettings from '#lib/settings/DictionarySettings.svelte';
+	import FeatureSettings from '#lib/settings/FeatureSettings.svelte';
+	import FeedbackSettings from '#lib/settings/FeedbackSettings.svelte';
+	import HintSettings from '#lib/settings/HintSettings.svelte';
+	import HomeLayoutEditor from '#lib/settings/HomeLayoutEditor.svelte';
+	import LeechSettings from '#lib/settings/LeechSettings.svelte';
+	import NavLayoutSettings from '#lib/settings/NavLayoutSettings.svelte';
+	import NotificationSettings from '#lib/settings/NotificationSettings.svelte';
+	import RomanisationSettings from '#lib/settings/RomanisationSettings.svelte';
+	import SettingsAbout from '#lib/settings/SettingsAbout.svelte';
+	import SettingsList from '#lib/settings/SettingsList.svelte';
+	import ShortcutSettings from '#lib/settings/ShortcutSettings.svelte';
+	import StudyDaySettings from '#lib/settings/StudyDaySettings.svelte';
+	import StudySettings from '#lib/settings/StudySettings.svelte';
+	import ToneSettings from '#lib/settings/ToneSettings.svelte';
+	import VisualAidsSettings from '#lib/settings/VisualAidsSettings.svelte';
+	import WorkspaceManage from '#lib/settings/WorkspaceManage.svelte';
+	import KnownSettings from '#lib/placement/KnownSettings.svelte';
+	import LevelCheck from '#lib/placement/LevelCheck.svelte';
+	import StarterSettings from '#lib/starter/StarterSettings.svelte';
+	import { RENAMED_TABS, type SettingsScreen, parseSettingsScreen, screenLabel, screenParentHref, settingsHref, settingsTitleParts } from '#lib/settings/tabs.ts';
 
-	const session = useSession();
 	const app = useApp();
-
-
-	// The open tab lives in the URL (`?tab=`), so it can be linked to;
-	// switching replaces the history entry instead of adding one. A panel
-	// renders the first time its tab opens and then stays mounted (only
-	// hidden), so drafts survive a tab switch (`opened` below).
+	const session = useSession();
 	const admin = $derived(app.auth.user?.admin === true);
-	const tabs = $derived(visibleSettingsTabs(admin));
-	const activeTab = $derived(parseSettingsTab(page.url.searchParams.get('tab'), admin));
-	// A renamed tab's old link (`?tab=home`) lands on the new tab, and the
-	// URL follows (the fragment kept).
+	const screen = $derived(parseSettingsScreen(page.url.searchParams.get('tab'), admin));
+	const dictionaryId = $derived(Number(page.url.searchParams.get('id')) || 0);
+
+	// The rows that open a screen under another one (Study → What you know, Scheduling, Time off and More; Reading
+	// aids → Visual aids); Account and Appearance list their own.
+	const child = (s: SettingsScreen) => ({ label: screenLabel(s), href: settingsHref(s) });
+	const below = { known: child('known'), scheduling: child('scheduling'), timeoff: child('timeoff'), studymore: child('studymore'), aids: child('aids') };
+
+	// A renamed tab's old link (`?tab=home`) lands on the new screen, and the URL follows (the fragment kept).
+	// A sign-in provider's answer (#337: the server sends it to `?tab=account#oidc=…` or `#oidc-error=…`) is completed
+	// by Ways to sign in, where the linked accounts are now (#366): it goes there with its fragment.
 	$effect(() => {
+		if (page.url.searchParams.get('tab') === 'account' && page.url.hash.startsWith('#oidc')) {
+			void goto(`${settingsHref('signin')}${page.url.hash}`, { replace: true, reset: false });
+			return;
+		}
 		const raw = page.url.searchParams.get('tab');
 		if (raw !== null && Object.hasOwn(RENAMED_TABS, raw)) {
-			void goto(`${settingsTabHref(RENAMED_TABS[raw])}${page.url.hash}`, { replaceState: true, keepFocus: true, noScroll: true });
+			void goto(`${settingsHref(RENAMED_TABS[raw])}${page.url.hash}`, { replace: true, reset: false });
 		}
 	});
-	// The tabs opened on this visit. Only these render: the heading and the
-	// open tab no longer wait for every other tab's panel to render and ask
-	// the server for its data (#427). A plain Set, not state: it only keeps
-	// what `opened` has already returned.
-	const seen = new Set<SettingsTab>();
-	const opened = $derived.by(() => {
-		seen.add(activeTab);
-		return new Set(seen);
-	});
-	async function selectTab(tab: SettingsTab): Promise<void> {
-		if (tab !== activeTab) {
-			await goto(settingsTabHref(tab), { replaceState: true, keepFocus: true, noScroll: true });
-		}
-	}
-
-	// The workspace being renamed (one at a time) and its draft name.
-	let renamingId = $state<number | null>(null);
-	let renameDraft = $state('');
-	let renameSaving = $state(false);
-	let renameError = $state('');
-
-	// The workspace whose delete confirmation is open, and where focus
-	// goes when it closes: back to its Delete button, or to the section
-	// heading once the row is gone.
-	let deleting = $state<Workspace | null>(null);
-	let renameInput = $state<HTMLInputElement | undefined>(undefined);
-	const deleteButtons: Record<number, HTMLElement | undefined> = {};
-	const renameButtons: Record<number, HTMLElement | undefined> = {};
-	let workspacesHeading = $state<HTMLHeadingElement | null>(null);
-
-	async function closeDelete(deleted: boolean): Promise<void> {
-		const id = deleting?.id;
-		deleting = null;
-		await tick();
-		if (!deleted && id !== undefined && deleteButtons[id]) deleteButtons[id].focus();
-		else workspacesHeading?.focus();
-	}
-
-	// Bumped when the Packs section changes, so Languages reloads.
-	let languagesKey = $state(0);
-
-	// Coverage hints and the Dictionaries panel read the installed
-	// dictionaries and level schemes once; a failure only drops the hints.
-	let allDictionaries = $state<Dictionary[] | null>(null);
-	let allSchemes = $state<Scheme[] | null>(null);
-	function loadCoverage(): void {
-		api<Dictionary[]>('/api/dictionaries', { auth: false }).then(
-			(list) => (allDictionaries = list),
-			() => {}
-		);
-		getSchemes().then(
-			(list) => (allSchemes = list),
-			() => {}
-		);
-	}
-	onMount(loadCoverage);
-	// The workspace whose Dictionaries panel is open, and its button.
-	let dictionariesOpenId = $state<number | null>(null);
-	const dictionaryButtons: Record<number, HTMLElement | undefined> = {};
-
-	function coverageOf(workspace: Workspace) {
-		return coverage(workspace.language, allDictionaries ?? [], allSchemes ?? []);
-	}
-
-	async function closeDictionaries(id: number): Promise<void> {
-		dictionariesOpenId = null;
-		await tick();
-		dictionaryButtons[id]?.focus();
-	}
-
-	async function startRename(workspace: Workspace): Promise<void> {
-		renamingId = workspace.id;
-		renameDraft = workspace.name;
-		renameError = '';
-		await tick();
-		renameInput?.focus();
-		renameInput?.select();
-	}
-
-	function cancelRename(): void {
-		renamingId = null;
-		renameError = '';
-	}
-
-	/** "中文 (Novels)", or the language alone for an unnamed workspace. */
-	function workspaceName(workspace: { language: string; name?: string | null }): string {
-		const language = languageLabel(workspace.language);
-		return workspace.name ? t('settings.workspaces.labelNamed', { language, name: workspace.name }) : language;
-	}
-
-	async function saveRename(event: SubmitEvent, workspace: Workspace): Promise<void> {
-		event.preventDefault();
-		if (renameSaving) return;
-		renameSaving = true;
-		renameError = '';
-		try {
-			await session.workspaces.rename(workspace.id, renameDraft);
-			renamingId = null;
-		} catch (err) {
-			renameError =
-				err instanceof ApiError && err.status === 409
-					? t('settings.workspaces.nameTaken')
-					: errorText(err, t('settings.workspaces.renameFailed'));
-		} finally {
-			renameSaving = false;
-		}
-	}
-
 </script>
 
 <svelte:head>
-	<title>{pageTitle(...settingsTitleParts(activeTab, page.url.searchParams.get('section')))}</title>
+	<title>{pageTitle(...settingsTitleParts(screen, page.url.searchParams.get('section')))}</title>
 </svelte:head>
 
-<div class="page-body settings">
-	<h1>{t('settings.title')}</h1>
+<div class="page-body settings" class:open={screen !== null}>
+	<nav class="list" aria-label={t('settings.list.label')}>
+		<SettingsList current={screen} heading={screen === null ? 1 : 2} />
+	</nav>
 
-	<Tabs
-		label={t('settings.tabsLabel')}
-		tabs={tabs.map((tab) => ({ id: tab, label: SETTINGS_TAB_LABELS[tab] }))}
-		selected={activeTab}
-		onselect={(id) => selectTab(id as SettingsTab)}
-	>
-		{#snippet panel()}
-			<div class="group" hidden={activeTab !== 'workspaces'}>
-		{#if opened.has('workspaces')}
-		<h2 bind:this={workspacesHeading} tabindex="-1">{t('settings.workspaces.title')}</h2>
-		<p class="hint">{t('settings.workspaces.hint')}</p>
-
-		{#if session.workspaces.list.length === 0 && !session.workspaces.loaded && session.workspaces.loadError}
-			<p class="error" role="alert">{session.workspaces.loadError}</p>
-			<Button
-				onclick={() => {
-					session.workspaces.loadError = '';
-					session.workspaces.load().catch((err) =>
-						(session.workspaces.loadError = errorText(err, t('app.workspaces.loadFailed')))
-					);
-				}}>{t('common.action.retry')}</Button
-			>
-		{:else if session.workspaces.list.length === 0 && !session.workspaces.loaded}
-			<p class="hint" aria-live="polite">{t('settings.workspaces.loading')}</p>
-		{:else if session.workspaces.list.length === 0}
-			<p>{t('settings.workspaces.none')}</p>
-		{:else}
-			<ul class="workspaces">
-				{#each session.workspaces.list as workspace (workspace.id)}
-					<li>
-						{#if renamingId === workspace.id}
-							<form class="rename" onsubmit={(event) => saveRename(event, workspace)}>
-								<WorkspaceLabel {workspace} list={session.workspaces.list} withLanguage size={18} />
-								<Field
-									class="rename-field"
-									label={t('settings.workspaces.name')}
-									id="rename-{workspace.id}"
-									bind:element={renameInput}
-									bind:value={renameDraft}
-									maxlength={40}
-									autocomplete="off"
-									placeholder={t('settings.workspaces.noName')}
-									onkeydown={(event) => {
-										if (event.key === 'Escape' && !isImeKey(event)) {
-											event.preventDefault();
-											cancelRename();
-										}
-									}}
-								/>
-								<!-- Not disabled while saving, so keyboard focus stays put. -->
-								<Button type="submit" busy={renameSaving}>
-									{renameSaving ? t('common.state.saving') : t('common.action.save')}
-								</Button>
-								<Button type="button" onclick={cancelRename}>{t('common.action.cancel')}</Button>
-							</form>
-							{#if renameError}
-								<p class="error" role="alert">{renameError}</p>
-							{/if}
+	{#if screen !== null}
+		<div class="screen">
+			<!-- The admin area brings its own head per page (#367). -->
+			{#if screen !== 'admin'}<PageHead title={screenLabel(screen)} back={screenParentHref(screen)} />{/if}
+			{#key screen}
+				<div class="body">
+					{#if screen === 'account'}
+						<AccountSettings />
+					{:else if screen === 'password'}
+						<AccountPassword />
+					{:else if screen === 'twostep'}
+						<TwoFactorManage />
+					{:else if screen === 'tokens'}
+						<AccessTokens />
+					{:else if screen === 'signin'}
+						<Passkeys />
+						<LinkedAccounts />
+						<AccountEmail />
+					{:else if screen === 'files'}
+						<AccountStorage />
+					{:else if screen === 'yourdata'}
+						<YourData />
+						<AccountDelete />
+					{:else if screen === 'privacy'}
+						<BlockedPeople />
+					{:else if screen === 'study'}
+						<StudySettings part="study" />
+						<StudyDaySettings />
+						<Section>
+							<Row {...below.known} />
+							<Row {...below.scheduling} />
+							<Row {...below.timeoff} />
+							<Row {...below.studymore} />
+						</Section>
+					{:else if screen === 'known'}
+						<KnownSettings />
+						<LevelCheck />
+					{:else if screen === 'timeoff'}
+						<StudySettings part="timeoff" />
+					{:else if screen === 'scheduling'}
+						<LeechSettings />
+						<Section title={t('settings.scheduling.fsrsTitle')}>
+							<p class="hint">{t('settings.scheduling.fsrsHint')}</p>
+							<Row label={t('settings.scheduling.fsrsOpen')} href="/study/scheduling" />
+						</Section>
+					{:else if screen === 'studymore'}
+						<HintSettings />
+						<FeedbackSettings />
+						<DictationSettings />
+						<ConjugationSettings />
+						<StarterSettings />
+					{:else if screen === 'display'}
+						<RomanisationSettings />
+						<ToneSettings />
+						<Section>
+							<Row {...below.aids} />
+						</Section>
+					{:else if screen === 'aids'}
+						<VisualAidsSettings />
+					{:else if screen === 'sound'}
+						{#if session.workspaces.current}
+							{@const active = session.workspaces.current}
+							<AudioSettings settings={active.settings} onChange={async (patch) => void (await session.workspaces.setSettings(active.id, patch))} />
+							<AiVoiceSettings
+								settings={active.settings}
+								language={active.language}
+								onChange={async (patch) => void (await session.workspaces.setSettings(active.id, patch))}
+							/>
 						{:else}
-							<div class="row">
-								<WorkspaceLabel {workspace} list={session.workspaces.list} withLanguage size={18} />
-								{#if session.workspaces.current?.id === workspace.id}
-									<Chip>{t('settings.workspaces.current')}</Chip>
-								{/if}
-								{#if allDictionaries !== null && coverageOf(workspace).dictionaries.length === 0}
-									<span title={dictionaryHint(languageLabel(workspace.language), admin)}
-										><Chip>{t('settings.workspaces.noDictionary')}</Chip></span
-									>
-								{/if}
-								{#if allSchemes !== null && coverageOf(workspace).levels === 0}
-									<span title={levelsHint(languageLabel(workspace.language))}
-										><Chip>{t('settings.workspaces.noLevels')}</Chip></span
-									>
-								{/if}
-								<Button
-									element={dictionaryButtons[workspace.id]}
-									onclick={() => (dictionariesOpenId = dictionariesOpenId === workspace.id ? null : workspace.id)}
-									aria-expanded={dictionariesOpenId === workspace.id}
-									aria-label={t('settings.workspaces.dictionariesOf', { workspace: workspaceName(workspace) })}
-								>
-									{t('settings.workspaces.dictionaries')}
-								</Button>
-								<Button
-									element={renameButtons[workspace.id]}
-									onclick={() => startRename(workspace)}
-									aria-label={t('settings.workspaces.renameOf', { workspace: workspaceName(workspace) })}
-								>
-									{t('settings.workspaces.rename')}
-								</Button>
-								{#if session.workspaces.list.length > 1}
-									<Button
-										tone="danger"
-										element={deleteButtons[workspace.id]}
-										onclick={() => (deleting = workspace)}
-										aria-label={t('settings.workspaces.deleteOf', { workspace: workspaceName(workspace) })}
-									>
-										{t('common.action.delete')}
-									</Button>
-								{/if}
-							</div>
-							{#if dictionariesOpenId === workspace.id}
-								<WorkspaceDictionaries
-									{workspace}
-									dictionaries={coverageOf(workspace).dictionaries}
-									{admin}
-									onclose={() => closeDictionaries(workspace.id)}
-								/>
-							{/if}
+							<StateNote kind="no-workspace" layout="inline" />
 						{/if}
-					</li>
-				{/each}
-			</ul>
-			{#if session.workspaces.list.length === 1}
-				<p class="hint">{t('settings.workspaces.onlyOne')}</p>
-			{/if}
-		{/if}
-
-		{#if deleting}
-			<DeleteWorkspaceDialog workspace={deleting} list={session.workspaces.list} onclose={closeDelete} />
-		{/if}
-
-		{#if session.workspaces.current}
-			{@const active = session.workspaces.current}
-			<!-- Next to the study language (#297): the current workspace's interface language. -->
-			<WorkspaceLanguageSettings label={workspaceName(active)} />
-			<Section title={t('settings.workspaces.audioTitle')} level={3}>
-				<p class="hint">{t('settings.workspaces.audioHint')}</p>
-				<AudioSettings
-					settings={active.settings}
-					onChange={async (patch) => {
-						await session.workspaces.setSettings(active.id, patch);
-					}}
-				/>
-				<AiVoiceSettings
-					settings={active.settings}
-					language={active.language}
-					onChange={async (patch) => {
-						await session.workspaces.setSettings(active.id, patch);
-					}}
-				/>
-			</Section>
-		{/if}
-
-		<!-- The phone drawer's + lands here (#99). -->
-		<h3 id="new-workspace" tabindex="-1">{t('settings.workspaces.new')}</h3>
-		<WorkspaceCreateForm idPrefix="settings-new" />
-		{/if}
-			</div>
-
-			<div class="group" hidden={activeTab !== 'layout'}>
-				{#if opened.has('layout')}
-					<HomeLayoutEditor />
-					<NavLayoutSettings />
-				{/if}
-			</div>
-
-			<div class="group" hidden={activeTab !== 'study'}>
-				{#if opened.has('study')}
-					<StudyDaySettings />
-					<StudySettings />
-					<HintSettings />
-					{#if activeTab === 'study'}<LeechSettings />{/if}
-					<StarterSettings />
-					<VisualAidsSettings />
-					<RomanisationSettings />
-					<ToneSettings />
-					<DictationSettings />
-					<ConjugationSettings />
-					<KnownSettings />
-					<LevelCheck />
-					<FeedbackSettings />
-				{/if}
-			</div>
-
-			<div class="group" hidden={activeTab !== 'keyboard'}>
-				{#if opened.has('keyboard')}<ShortcutSettings />{/if}
-			</div>
-
-			<div class="group" hidden={activeTab !== 'features'}>
-				{#if opened.has('features')}<FeatureSettings />{/if}
-			</div>
-
-			<div class="group" hidden={activeTab !== 'notifications'}>
-				<!-- Mounted only while open: it reads the plan and the devices when shown. -->
-				{#if activeTab === 'notifications'}<NotificationSettings />{/if}
-			</div>
-
-			<div class="group" hidden={activeTab !== 'appearance'}>
-				<!-- Mounted only while open: leaving the tab unsaved ends the live preview. -->
-				{#if activeTab === 'appearance'}<AppearanceSettings />{/if}
-			</div>
-
-			<div class="group" hidden={activeTab !== 'ai'}>
-				{#if opened.has('ai')}<AiSettings />{/if}
-			</div>
-
-			<div class="group" hidden={activeTab !== 'account'}>
-				{#if opened.has('account')}<AccountSettings />{/if}
-			</div>
-
-			<div class="group" hidden={activeTab !== 'privacy'}>
-				<h2>{t('settings.privacy.title')}</h2>
-				<p class="hint">{t('settings.privacy.hint')}</p>
-				<!-- Mounted only while open: the list loads when the person looks at it (#329). -->
-				{#if activeTab === 'privacy'}<BlockedPeople />{/if}
-			</div>
-
-			<div class="group" hidden={activeTab !== 'data'}>
-				<h2>{t('settings.data.title')}</h2>
-				<!-- Mounted only while open: the list loads when the person looks at it (#318). -->
-				{#if activeTab === 'data'}<ScopedDictionaries canAdd={session.permissions.can('importDictionaries')} />{/if}
-				{#if admin && opened.has('data')}
-					<PackManager
-						onchange={() => {
-							languagesKey += 1;
-							loadCoverage();
-						}}
-					/>
-					<LanguageManager refreshKey={languagesKey} />
-				{/if}
-			</div>
-			{#if admin}
-				<div class="group" hidden={activeTab !== 'admin'}>
-					<h2>{t('settings.adminPanel.title')}</h2>
-					{#if activeTab === 'admin'}<AdminSettings />{/if}
+						<!-- Speaking (#136): the microphone and Keep my recordings, settings of this device. -->
+						<SpeakingSettings />
+					{:else if screen === 'features'}
+						<FeatureSettings />
+					{:else if screen === 'ai'}
+						<AiSettings />
+					{:else if screen === 'appearance'}
+						<AppearanceSettings part="look" />
+					{:else if screen === 'access'}
+						<AppearanceSettings part="reading" />
+					{:else if screen === 'layout'}
+						<HomeLayoutEditor />
+						<NavLayoutSettings />
+					{:else if screen === 'notifications'}
+						<NotificationSettings />
+					{:else if screen === 'keyboard'}
+						<ShortcutSettings />
+					{:else if screen === 'workspaces'}
+						<WorkspaceManage />
+					{:else if screen === 'data'}
+						<DictionarySettings />
+					{:else if screen === 'dictionary'}
+						<DictionaryDetail id={dictionaryId} />
+					{:else if screen === 'dictionary-add'}
+						<DictionaryAdd />
+					{:else if screen === 'admin'}
+						<AdminSettings />
+					{:else if screen === 'about'}
+						<SettingsAbout />
+					{/if}
 				</div>
-			{/if}
-		{/snippet}
-	</Tabs>
+			{/key}
+		</div>
+	{/if}
 </div>
 
 <style>
-	/* The tab row is the base Tabs (in-page form); it wraps onto as many
-	   rows as the width needs, so no tab is ever off-screen and no scrollbar
-	   appears (#106 owner request, 2026-11-18). A single tab's label still
-	   never breaks mid-word. */
-	.settings :global([role='tablist'] [role='tab']) {
-		white-space: nowrap;
+	/* minmax(0, 1fr): a long word or a wide control inside never widens the page past the phone. */
+	.settings {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-6);
+		align-items: start;
 	}
 
-	.settings :global([role='tabpanel']) {
-		margin-top: var(--space-6);
-	}
-
-	.settings .group[hidden] {
+	/* A phone shows the list or the open screen; a wide screen shows both (master–detail). */
+	.settings.open .list {
 		display: none;
 	}
 
-	/* A panel's heading (the components inside bring their own Section
-	   headings, level 3 and below). */
-	.settings h2 {
-		margin: 0 0 var(--space-3);
-		font-size: var(--font-size-l);
-		font-weight: var(--weight-strong);
-		line-height: var(--line-tight);
+	.body {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-6);
+		min-width: 0;
+	}
+
+	.screen {
+		min-width: 0;
 	}
 
 	.hint {
+		margin: 0;
 		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
 
-	.workspaces {
-		list-style: none;
-		margin: 0 0 var(--space-4);
-		padding: 0;
-	}
+	@media (min-width: 64rem) {
+		.settings.open {
+			max-width: 72rem;
+			grid-template-columns: minmax(16rem, 20rem) minmax(0, 1fr);
+		}
 
-	.workspaces li {
-		padding-block: var(--space-3);
-	}
-
-	.workspaces li + li {
-		border-top: 1px solid var(--hair);
-	}
-
-	.workspaces .row,
-	.rename {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-2) var(--space-3);
-	}
-
-	.rename :global(.rename-field) {
-		flex: 1 1 10rem;
-	}
-
-	h2[tabindex='-1']:focus {
-		outline: none;
-	}
-
-	.error {
-		margin: 0.5rem 0 0;
-		color: var(--readable-bad);
-		font-weight: 600;
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
+		.settings.open .list {
+			display: block;
+			position: sticky;
+			top: var(--space-4);
+		}
 	}
 </style>

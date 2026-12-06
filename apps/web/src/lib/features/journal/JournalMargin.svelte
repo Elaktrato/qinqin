@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
+	import { isImeKey } from '#lib/ui/ime.ts';
 	// The journal's margin (#103): topic ideas while writing, corrections
 	// after a review. Corrections are a list in text order; list-only and
 	// missing ones follow under their own headings. Unboxed, hairlines only.
 	// With `ask` (#298) the open correction shows its follow-up questions.
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { correctionCounts, type Correction } from './corrections';
 	import CorrectionNote from './CorrectionNote.svelte';
 	import IdeasPanel from './IdeasPanel.svelte';

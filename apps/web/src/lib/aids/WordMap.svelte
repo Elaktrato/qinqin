@@ -5,15 +5,16 @@
 	// links: a compound to its page, any other to the search. "Show as text" prints the map as lines. No motion.
 	// Readings follow the romanisation settings. Opt out: Settings > Study > Visual aids.
 	// Rules: lib/aids/wordMap.ts, docs/contracts/aids/word-map.json.
-	import { getCompounds } from '$lib/api/compounds';
-	import { existingApp } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { glossLang, readingLang, studyLang } from '$lib/i18n/lang';
-	import type { Confusion } from '$lib/features/practice/lookAlikes/confused';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { Button } from '$lib/ui';
+	import { getCompounds } from '#lib/api/compounds.ts';
+	import { existingApp } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { glossLang, readingLang, studyLang } from '#lib/i18n/lang.ts';
+	import type { Confusion } from '#lib/features/practice/lookAlikes/confused.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { Button } from '#lib/ui/index.ts';
 	import { useVisualAids } from './useAids';
 	import { branchName, buildWordMap, wordMapText, type CompoundGroup, type MapBranch, type WordMapInput } from './wordMap';
+	import SectionHeading from '#lib/ui/SectionHeading.svelte';
 
 	let {
 		entryId,
@@ -66,7 +67,7 @@
 
 {#if branches.length > 0}
 	<section class="section word-map" aria-labelledby="{uid}-t" data-testid="word-map">
-		<h2 id="{uid}-t">{t('study.aids.wordMap.title')}</h2>
+		<SectionHeading id="{uid}-t" text={t('study.aids.wordMap.title')} />
 		<div class="map">
 			<p class="hub" {lang}>{entry.written}</p>
 			<ul class="branches">
@@ -111,9 +112,6 @@
 		justify-items: start;
 		gap: var(--space-1);
 		max-width: 100%;
-	}
-	h2 {
-		margin: 0;
 	}
 	.map {
 		max-width: 100%;

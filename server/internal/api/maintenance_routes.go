@@ -73,6 +73,7 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/auth/email-login/start":      mWrite,
 	"POST /api/auth/email-login/verify":     mWrite,
 	"POST /api/auth/logout":                 mAllow, // signing out never waits
+	"POST /api/auth/session/cookie":         mWrite, // rotates the token (#377): a restore must not lose it; the app keeps its bearer meanwhile
 	"POST /api/account/password":            mWrite,
 	"GET /api/account/sessions":             mRead,
 	"DELETE /api/account/sessions/{id}":     mAllow, // containing a stolen session never waits
@@ -147,6 +148,10 @@ var maintenanceClasses = map[string]maintClass{
 	"PUT /api/account/email":                                       mWrite,
 	"POST /api/account/email/verify":                               mWrite,
 	"POST /api/account/email/resend":                               mWrite,
+	"GET /api/account/email/change":                                mRead,
+	"DELETE /api/account/email/change":                             mAllow, // cancelling a change of the recovery address contains (#378)
+	"POST /api/auth/email-change/confirm":                          mWrite,
+	"POST /api/auth/email-change/cancel":                           mAllow, // cancelling a change of the recovery address contains (#378)
 	"GET /api/account/deletion-preview":                            mRead,
 	"DELETE /api/account":                                          mWrite,
 	"POST /api/account/avatar":                                     mWrite,
@@ -199,6 +204,8 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/account/export/{ticket}":                             mRead,
 	"POST /api/export/cards":                                       mWrite,
 	"GET /api/export/cards/{ticket}":                               mRead,
+	"POST /api/import/anki/preview":                                mRead,
+	"POST /api/import/anki":                                        mWrite,
 	"POST /api/account/restore":                                    mWrite,
 	"POST /api/account/restore/safety-export":                      mWrite,
 	"GET /api/account/restore/safety-export/{ticket}":              mRead,
@@ -210,6 +217,7 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/entries/{id}/compounds":                              mRead,
 	"GET /api/entries/{id}/homophones":                             mRead,
 	"GET /api/entries/{id}/origin":                                 mRead,
+	"GET /api/entries/{id}/pitch":                                  mRead,
 	"POST /api/entries/bases":                                      mRead, // looks up the bases of the words sent
 	"POST /api/drills/conjugation/words":                           mRead, // looks up words for the drill
 	"POST /api/drills/measure-words/words":                         mRead, // looks up words for the drill
@@ -255,13 +263,16 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/account/dictionaries":                       mRead,
 	"POST /api/account/dictionaries":                      mWrite,
 	"DELETE /api/account/dictionaries/{id}":               mWrite,
+	"POST /api/account/dictionaries/check":                mRead,
 	"GET /api/groups/{id}/dictionaries":                   mRead,
 	"POST /api/groups/{id}/dictionaries":                  mWrite,
 	"DELETE /api/groups/{id}/dictionaries/{dictId}":       mWrite,
+	"POST /api/groups/{id}/dictionaries/check":            mRead,
 	"GET /api/frequency-packs":                            mRead,
 	"GET /api/component-packs":                            mRead,
 	"GET /api/lemma-packs":                                mRead,
 	"GET /api/origin-packs":                               mRead,
+	"GET /api/pitch-packs":                                mRead,
 	"GET /api/frequency-packs/{id}/top":                   mRead,
 	"GET /api/grammar":                                    mRead,
 	"GET /api/grammar/{pack}/{lesson}":                    mRead,
@@ -430,6 +441,7 @@ var maintenanceClasses = map[string]maintClass{
 	// administrator's moderation never wait (like revoking a credential);
 	// unblocking, marking a warning seen and group admins' actions do.
 	"GET /api/entries/{id}/shared-notes": mRead,
+	"GET /api/shared-notes":              mRead,
 	// Dictionary corrections (#333).
 	"POST /api/entries/{id}/corrections":                        mWrite,
 	"GET /api/corrections/mine":                                 mRead,
@@ -465,6 +477,14 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/journal/shared/notices/seen":                     mWrite,
 	"GET /api/friends":                                          mRead,
 	"PUT /api/friends/sharing":                                  mWrite,
+	"GET /api/profile":                                          mRead,
+	"PUT /api/profile":                                          mWrite,
+	"PUT /api/profile/privacy":                                  mWrite,
+	"GET /api/profile/preview":                                  mRead,
+	"GET /api/people/{id}":                                      mRead,
+	"GET /api/notifications":                                    mRead,
+	"GET /api/notifications/unread":                             mRead,
+	"POST /api/notifications/read":                              mWrite,
 	"GET /api/friends/candidates":                               mRead,
 	"POST /api/friend-requests":                                 mWrite,
 	"POST /api/friend-requests/{id}/accept":                     mWrite,

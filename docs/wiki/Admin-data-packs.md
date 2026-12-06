@@ -10,7 +10,7 @@ Everything qinqin knows about words and characters comes from **packs**: diction
 | **Built into the image** (not committed) | The stroke-order data `hanzi-writer-strokes` (`/opt/qinqin/strokes`) and the Kanji alive audio (`/opt/qinqin/audio`, when the image was built with it) | The first start ([auto-seed](Admin-deploying#the-auto-seed-on-the-first-start)), or `qinqin seed`; the stroke data also installs itself at start when no strokes pack is installed |
 | **Built into the image** (not committed), Japanese stroke order | The CC BY-SA 3.0 pack `kanjivg-strokes` (`/opt/qinqin/kanjivg`; built from pinned KanjiVG, `--build-arg WITH_KANJIVG=0` skips it) | The first start (auto-seed), or `qinqin seed` |
 | **Built into the image** (not committed), pictures | The two CC BY-SA 4.0 picture packs `images-openmoji` and `images-mulberry` (`/opt/qinqin/images`; built from pinned upstream releases, only the pictures a word mapping uses; `--build-arg WITH_IMAGES=0` leaves them out) | The first start, or `qinqin seed` |
-| **Built by you** (never committed or bundled) | Font packs, made with `scripts/prepare-font-pack.mjs` from a pinned upstream face ([Data and licences](Data-and-licences#hanzi-and-kanji-font-packs)) | Upload in Settings → Data, or `qinqin seed --packs <folder>` |
+| **Built by you** (never committed or bundled) | Font packs, made with `scripts/prepare-font-pack.mjs` from a pinned upstream face ([Data and licences](Data-and-licences#hanzi-and-kanji-font-packs)) | Upload in Server admin → Packs, or `qinqin seed --packs <folder>` |
 | **Local-only** (the gitignored `plugins/data-local/`) | Data with an unclear or restrictive licence: a Chinese frequency list, a Chinese components pack, a level list of your own | `qinqin seed` with the folder mounted and named in `--packs` |
 
 The bundled set is chosen so a fresh server can seed itself offline on its first start and every pack's licence allows redistribution (see `docs/sources.md`). Local-only data stays on your server: it is never part of the repository or the image, and you are responsible for its terms.
@@ -25,15 +25,15 @@ docker compose exec qinqin qinqin seed --packs /opt/qinqin/packs,/opt/qinqin/aud
 
 **Re-seed after upgrades that add pack data.** A database seeded before the character-map level fields existed shows a "Level data missing" banner on the character map until `qinqin seed` runs. A re-seed also drops the pre-2010 four-level JLPT field that older KANJIDIC2 imports wrote; JLPT levels come only from the `jlpt-kanji` pack.
 
-**Short meanings.** `ja-glosses-openjlpt` (#373) adds a short meaning to JMdict's words, so it needs JMdict installed first; `seed` imports it after the other dictionaries. Installed from Settings → Data before JMdict, it skips every word: install it again afterwards.
+**Short meanings.** `ja-glosses-openjlpt` (#373) adds a short meaning to JMdict's words, so it needs JMdict installed first; `seed` imports it after the other dictionaries. Installed from Server admin → Packs before JMdict, it skips every word: install it again afterwards.
 
 **Example sentences.** The Tatoeba sentence packs link each sentence to the dictionary words it contains, so they need CC-CEDICT and JMdict installed first; `seed` and the auto-seed take care of the order. A sentence's reading may be missing (it is left out when a word has several readings). Uninstalling a sentence pack removes its sentences from entry pages and from new "Fill the gap" and "Build the sentence" cards; sentences people added stay.
 
 `seed` imports dictionaries first, then frequency lists, levels, sentences and the rest, each group in path order; the order of frequency packs is their priority (the first one with data for an entry decides the "most frequent first" order). Re-running replaces each pack's own rows and touches nothing else.
 
-## Settings → Data (administrators)
+## Server admin → Packs and Languages (administrators)
 
-The **Data** tab is only shown to administrators. It has two parts: **Packs** and **Languages**.
+Packs and study languages have their own places in Server admin (#367): **Packs** lists the installed packs under tabs by type, with **Upload a pack** below, and **Languages** lists the study languages. Uninstalling a pack or removing a language asks for your own password again in the confirm sheet and is in the activity log.
 
 ### Installing a pack from the web
 
@@ -113,8 +113,8 @@ The pack `kanjivg-strokes` (KanjiVG, © Ulrich Apel, **CC BY-SA 3.0**) carries t
 The lemmatizer turns inflected words into dictionary forms (勉強しています → 勉強する) from a per-language rule table. Japanese has one built into the server; a `lemma-rules` pack ([format](Data-pack-format#types-formats-and-data-files)) adds a table for another language or replaces the built-in one, at once and without a restart.
 
 - **Bundled:** `ja-lemma` is the built-in Japanese table as a pack, so clients can download the exact table the server runs (`lemma-rules.ja-lemma`). A fresh instance installs it with the other bundled packs; at every start the server also installs it when it was never installed and no other Japanese table is, and **updates it from the image** when the image's copy differs (log: `lemma-rules: updated the bundled rule table ja-lemma ...`). An uninstalled `ja-lemma` stays uninstalled.
-- **Your own table:** give it its own pack id (for example `ja-lemma-custom`), uninstall `ja-lemma` first (one live table per language), then upload it in Settings → Data. A table uploaded under the id `ja-lemma` is replaced by the image's copy at the next start.
-- **Seeding while the server runs:** a table installed or removed by `qinqin seed` in a separate process applies within about 30 seconds; uploads and uninstalls in Settings → Data apply at once.
+- **Your own table:** give it its own pack id (for example `ja-lemma-custom`), uninstall `ja-lemma` first (one live table per language), then upload it in Server admin → Packs. A table uploaded under the id `ja-lemma` is replaced by the image's copy at the next start.
+- **Seeding while the server runs:** a table installed or removed by `qinqin seed` in a separate process applies within about 30 seconds; uploads and uninstalls in Server admin → Packs apply at once.
 - **Checks:** the review refuses a table that does not parse, breaks the contract's limits, names another language than the manifest, or is for a language that already has a live table. Only administrators can upload.
 - **Backup:** installed tables are server data. They are not in a user's backup export; a server backup carries them with the database.
 

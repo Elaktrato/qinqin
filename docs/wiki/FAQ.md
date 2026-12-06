@@ -16,7 +16,7 @@
 
 **Does a vacation hurt my streak?** No. Vacation days neither extend nor break it, and no reviews pile up ([Decks, limits and vacation](Flashcards-decks-limits-vacation)).
 
-**Why does my "today" look wrong?** Set your time zone in Settings, Study.
+**Why does my "today" look wrong?** Set your time zone in Settings → Study.
 
 **Can I move to another server?** Yes: download your data and restore it there ([Your data](Your-data)); administrators can move the whole server with a backup and the same `QINQIN_SECRET` ([Backup, recovery and the command line](Admin-backup-and-recovery)).
 

@@ -1,27 +1,140 @@
 <script lang="ts">
-	// /study (the study modal design, 4.3): the setup is a modal now. A direct
-	// visit (a bookmark, an old link, the session's missing-setup redirect)
-	// replaces this address with home and opens the modal there, so the
-	// address bar and Back behave.
+	// /study, the Study place (v0.11.0 design §8, Study board; #356, #358): Study all with the koi in its fill and
+	// what Start plans under it, then the Study members (as they are switched on) and the mistake notebook as icon
+	// tiles with their counts (studyHub.ts), and the koi pond as a band below the grid, never behind a tile.
+	//
+	// A direct visit (a bookmark, a reminder, a push or email link) or a programmatic open (the session's
+	// missing-setup redirect, `goto('/study')`) still opens the study modal, now over this page; following the
+	// Study place from the bar or Back does not.
 	import { onMount } from 'svelte';
-	import { goto } from '$app/navigation';
-	import { useSession } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { pageTitle } from '$lib/routing/pageTitle';
+	import { afterNavigate } from '$app/navigation';
+	import { useApp, useSession } from '#lib/context/context.ts';
+	import { createSetupPlanner } from '#lib/features/flashcards/setup/setupPlanner.svelte.ts';
+	import { availableDrills, deviceStorage } from '#lib/features/practice/drills.ts';
+	import { frameSections, membersOf, STUDY_ID } from '#lib/frame/sections.ts';
+	import { drillsDue, studyAllSub, studyTiles } from '#lib/home/studyHub.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { contextForData } from '#lib/studycore/currentContext.ts';
+	import { loadStudyHistory, onStudyChange, touches } from '#lib/studycore/data.ts';
+	import { drillStates } from '#lib/studycore/drills.ts';
+	import { notebookItems } from '#lib/studycore/notebook.ts';
+	import { IconTile, KoiField, StudyAllButton } from '#lib/ui/index.ts';
+	import logoSource from '#lib/assets/qinqin-logo.svg?raw';
 
+	const app = useApp();
 	const session = useSession();
+	const look = $derived(app.theme.preview ?? app.theme.appearance);
+	const logo = /<path d="([^"]+)"/.exec(logoSource)?.[1] ?? '';
 
-	onMount(() => {
-		void goto('/', { replaceState: true }).then(() => {
-			if (session.alive) session.studyModal.show();
+	const sections = $derived(frameSections(session.features, session.workspaces.current?.language ?? null));
+	const members = $derived(membersOf(STUDY_ID, sections));
+	const canStudy = $derived(members.some((m) => m.id === 'flashcards'));
+
+	// The counts: the cards and grammar Start plans (the study sheet's own rule), the drill items due and the
+	// notebook's items, from the workspace's history. Unknown (no badge) until loaded or when a load fails.
+	const planner = createSetupPlanner(session, app, { active: () => session.workspaces.current !== null });
+	let drills = $state<number | null>(null);
+	let mistakes = $state<number | null>(null);
+	let seq = 0;
+	let changes = $state(0);
+
+	$effect(() => {
+		const ws = session.workspaces.current;
+		void changes;
+		const mine = ++seq;
+		if (ws === null) {
+			drills = null;
+			mistakes = null;
+			return;
+		}
+		void loadStudyHistory(session.study, ws.id).then(
+			(history) => {
+				if (mine !== seq) return;
+				const now = Date.now();
+				const ctx = contextForData(session.zone, history, ws.id, now);
+				const ids = availableDrills(ws.language, deviceStorage()).map((d) => d.id);
+				drills = drillsDue(drillStates(history.drillAnswers ?? [], ctx.clock), now, ids);
+				mistakes = notebookItems(history).length;
+			},
+			() => {
+				if (mine !== seq) return;
+				drills = null;
+				mistakes = null;
+			}
+		);
+	});
+	$effect(() => {
+		const id = session.workspaces.current?.id ?? null;
+		return onStudyChange(session.study, (touched) => {
+			if (touches(touched, id)) changes++;
 		});
+	});
+
+	const grammar = $derived(planner.grammarOn && planner.setup?.grammar ? planner.grammarDue : null);
+	const tiles = $derived(studyTiles(members, { cards: planner.cardsToday, drills, grammar: planner.grammarDue, mistakes }));
+	const sub = $derived(studyAllSub({ cards: planner.cardsToday, grammar }));
+
+	// A later navigation here: afterNavigate runs after the layout's, which closes the modal on every navigation.
+	afterNavigate(({ type }) => {
+		if ((type === 'enter' || type === 'goto') && session.alive) session.studyModal.show();
+	});
+	// The visit's first page: it mounts after the app boots, when the 'enter' has already gone by.
+	onMount(() => {
+		if (!app.navigated && session.alive) session.studyModal.show();
 	});
 </script>
 
 <svelte:head>
-	<title>{pageTitle(t('study.setup.title'))}</title>
+	<title>{pageTitle(t('nav.study'))}</title>
 </svelte:head>
 
-<div class="page-body">
-	<p class="hint" role="status">{t('study.session.opening')}</p>
+<div class="page-body study-place">
+	<h1 class="visually-hidden">{t('nav.study')}</h1>
+	{#if canStudy}
+		<StudyAllButton
+			size="hub"
+			{logo}
+			label={t('study.place.all')}
+			sub={sub === '' ? undefined : sub}
+			koi={look.koi}
+			still={!look.waterMotion}
+			onclick={() => session.studyModal.show()}
+		/>
+	{/if}
+	<ul class="tiles" aria-label={t('study.place.tools')}>
+		{#each tiles as tile (tile.id)}
+			<li><IconTile label={tile.label} href={tile.href} icon={tile.icon} badge={tile.badge} badgeLabel={tile.badgeLabel} /></li>
+		{/each}
+	</ul>
+	{#if look.koi}
+		<div class="pond" aria-hidden="true"><KoiField seed={5} count={5} height={180} place="top" still={!look.waterMotion} /></div>
+	{/if}
 </div>
+
+<style>
+	.study-place {
+		display: grid;
+		gap: var(--space-4);
+	}
+	.tiles {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	/* The pond: a band of water below the tiles (Study board), never behind a control. */
+	.pond {
+		position: relative;
+		isolation: isolate;
+		height: 180px;
+		overflow: hidden;
+	}
+	@media (min-width: 720px) {
+		.tiles {
+			grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+		}
+	}
+</style>

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "rule": "anki-import/preview",
+  "note": "Example answers of POST /api/import/anki/preview. The Go test checks that a real answer has exactly these members (and the same members in every nested object); the web decodes each example strictly and refuses the broken ones.",
+  "examples": [
+    {
+      "name": "a package with two note types, two decks and an unmatched note",
+      "answer": {
+        "format": "apkg",
+        "noteTypes": [
+          { "id": "1700000000001", "name": "Chinese (and reversed)", "cloze": false, "fields": ["Hanzi", "Pinyin", "Meaning"],
+            "mapping": { "written": 0, "reading": 1 }, "notes": 2, "samples": [["学习", "xuéxí", "to study"], ["水", "shuǐ", "water"]] },
+          { "id": "1700000000002", "name": "Cloze", "cloze": true, "fields": ["Text", "Back Extra"],
+            "mapping": { "written": 0, "reading": -1 }, "notes": 1, "samples": [["我{{c1::学习}}中文", "study"]] }
+        ],
+        "decks": [{ "name": "Chinese::HSK 1", "cards": 3 }, { "name": "Default", "cards": 1 }],
+        "counts": { "notes": 4, "cards": 6, "matched": 3, "unmatched": 1, "reviews": 3, "withoutHistory": 0, "otherCards": 1, "media": 2 },
+        "unmatched": [{ "written": "龘", "reading": "" }]
+      }
+    },
+    {
+      "name": "a CSV file into one deck",
+      "answer": {
+        "format": "csv",
+        "noteTypes": [{ "id": "csv", "name": "CSV", "cloze": false, "fields": ["Word", "Reading", "Meaning"],
+          "mapping": { "written": 0, "reading": 1 }, "notes": 1, "samples": [["水", "shuǐ", "water"]] }],
+        "decks": [],
+        "counts": { "notes": 1, "cards": 1, "matched": 1, "unmatched": 0, "reviews": 0, "withoutHistory": 0, "otherCards": 0, "media": 0 },
+        "unmatched": []
+      }
+    }
+  ],
+  "invalid": [
+    { "name": "a format the client does not know", "answer": { "format": "xlsx", "noteTypes": [], "decks": [], "counts": { "notes": 0, "cards": 0, "matched": 0, "unmatched": 0, "reviews": 0, "withoutHistory": 0, "otherCards": 0, "media": 0 }, "unmatched": [] } },
+    { "name": "a count that is not a whole number", "answer": { "format": "csv", "noteTypes": [], "decks": [], "counts": { "notes": 1.5, "cards": 0, "matched": 0, "unmatched": 0, "reviews": 0, "withoutHistory": 0, "otherCards": 0, "media": 0 }, "unmatched": [] } },
+    { "name": "a mapping outside the fields", "answer": { "format": "csv", "noteTypes": [{ "id": "csv", "name": "CSV", "cloze": false, "fields": ["A"], "mapping": { "written": 3, "reading": -1 }, "notes": 1, "samples": [] }], "decks": [], "counts": { "notes": 1, "cards": 1, "matched": 0, "unmatched": 1, "reviews": 0, "withoutHistory": 0, "otherCards": 0, "media": 0 }, "unmatched": [] } }
+  ]
+}

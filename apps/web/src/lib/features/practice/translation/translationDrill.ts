@@ -3,11 +3,11 @@
 // translations (mode `recall`); the AI-reviewed exercises themselves are answers of mode `exercise`
 // (TranslatePage). The items come from the server's exercise list; offline the drill has none.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import type { DrillDef, DrillItem } from '../types';
+import { practiceHref } from '../route';
 import { listExercises } from './api';
 import { TRANSLATION_DRILL, latestByKey, translationCandidates, type Exercise } from './exercise';
-import TranslationOverview from './TranslationOverview.svelte';
 import TranslationQuestion from './TranslationQuestion.svelte';
 
 export interface TranslationItemData {
@@ -28,6 +28,9 @@ export function translationItems(exercises: readonly Exercise[]): DrillItem<Tran
 
 export const translationDrill: DrillDef = {
 	id: TRANSLATION_DRILL,
+	icon: 'sentence',
+	// The row opens the exercise page; the drill's own round of prompts to try again is a row there.
+	href: practiceHref({ view: 'translate' }),
 	get title() {
 		return t('practice.translation.title');
 	},
@@ -43,6 +46,5 @@ export const translationDrill: DrillDef = {
 		}
 	},
 	label: (item) => (item.data as TranslationItemData | undefined)?.exercise.prompt.text ?? item.key,
-	question: TranslationQuestion,
-	overview: TranslationOverview
+	question: TranslationQuestion
 };

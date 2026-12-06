@@ -60,10 +60,10 @@ func TestAvatarContractMatchesTheServer(t *testing.T) {
 		"too_large": func() (int, any) { return jsonOf(uploadAvatar(t, e, e.bob, append(still, make([]byte, 5<<20)...))) },
 		"admin_remove": func() (int, any) {
 			uploadAvatar(t, e, e.bob, still)
-			return jsonOf(doJSON(t, http.MethodDelete, e.url, "/api/admin/users/"+bob+"/avatar", e.root, nil))
+			return jsonOf(doJSON(t, http.MethodDelete, e.url, "/api/admin/users/"+bob+"/avatar", e.root, map[string]any{"currentPassword": "Secret-pass-1-root"}))
 		},
 		"admin_remove_none": func() (int, any) {
-			return jsonOf(doJSON(t, http.MethodDelete, e.url, "/api/admin/users/"+bob+"/avatar", e.root, nil))
+			return jsonOf(doJSON(t, http.MethodDelete, e.url, "/api/admin/users/"+bob+"/avatar", e.root, map[string]any{"currentPassword": "Secret-pass-1-root"}))
 		},
 		"remove": func() (int, any) {
 			return jsonOf(doJSON(t, http.MethodDelete, e.url, "/api/account/avatar", e.bob, nil))

@@ -3,10 +3,10 @@
 // string comes from the catalogue; numbers and dates from lib/i18n/format.
 // Pure apart from the catalogue.
 
-import { formatDay, formatNumber, formatRelative } from '$lib/i18n/format';
-import { t } from '$lib/i18n';
-import { daysBetweenDates } from '$lib/time/studyDay';
-import type { StudyCardKind } from '$lib/studycore/types';
+import { formatDay, formatNumber, formatRelative } from '#lib/i18n/format.ts';
+import { t } from '#lib/i18n/index.ts';
+import { daysBetweenDates } from '#lib/time/studyDay.ts';
+import type { StudyCardKind } from '#lib/studycore/types.ts';
 import type { BulkChange } from '../commands/bulk';
 import type { BrowseRow } from './browseRows';
 import type { BrowseState, SortKey } from './query';
@@ -48,6 +48,8 @@ export function kindLabel(kind: StudyCardKind): string {
 			return t('study.cardType.listening');
 		case 'dictation':
 			return t('study.cardType.dictation');
+		case 'speaking':
+			return t('study.cardType.speaking');
 	}
 }
 

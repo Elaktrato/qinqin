@@ -1,6 +1,6 @@
 // Pure helpers of the home heatmap's view state.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import type { ActivityView } from './activity';
 import type { StoredActivityView } from './viewPrefs';
 

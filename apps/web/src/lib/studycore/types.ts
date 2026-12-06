@@ -2,18 +2,18 @@
 // typed study rows (docs/contracts/study/: decks and cards); review history and scheduling are separate (events, never
 // stored schedules).
 
-import type { ParsedStudyPlan } from '$lib/studyplan/row';
-import type { ParsedGoals } from '$lib/goals/goals';
+import type { ParsedStudyPlan } from '#lib/studyplan/row.ts';
+import type { ParsedGoals } from '#lib/goals/goals.ts';
 import type { DeckSettings } from './deckSettings';
 import type { FsrsState } from './fsrsParams';
 import type { CourseStep } from './courseCounting';
 import type { DrillAnswer } from './drills';
 import type { GrammarRun } from './grammarRuns';
-import type { StudyEvent } from '$lib/events';
+import type { StudyEvent } from '#lib/events/index.ts';
 import type { KnownBatch } from './knownMarks';
 import type { LimitPair } from './limits';
 import type { NotebookMark } from './notebook';
-import type { SeenMilestone } from '$lib/milestones/seen';
+import type { SeenMilestone } from '#lib/milestones/seen.ts';
 import type { VacationPeriod } from './vacation';
 
 /** Where an owned copy of a system deck came from (decks view, "Add to my decks"). */
@@ -36,9 +36,10 @@ export interface Deck {
 /**
  * `read` (Read the sentence, #184): made only by the learner, one card per own sentence. `listening` (#135): the
  * word's sound on the front, its meaning recalled; opt-in per deck. `dictation` (#229): the word's sound
- * on the front, the word typed; opt-in per deck.
+ * on the front, the word typed; opt-in per deck. `speaking` (#136): the word shown, the learner says it, records
+ * and compares on the device; opt-in per deck.
  */
-export type StudyCardKind = 'vocab' | 'sentence' | 'writing' | 'tone' | 'reverse' | 'cloze' | 'read' | 'listening' | 'dictation';
+export type StudyCardKind = 'vocab' | 'sentence' | 'writing' | 'tone' | 'reverse' | 'cloze' | 'read' | 'listening' | 'dictation' | 'speaking';
 
 export const CARD_KINDS: readonly StudyCardKind[] = [
 	'vocab',
@@ -49,13 +50,14 @@ export const CARD_KINDS: readonly StudyCardKind[] = [
 	'cloze',
 	'read',
 	'listening',
-	'dictation'
+	'dictation',
+	'speaking'
 ];
 
 /** Kinds a deck must switch on (deckcfg:) before they are planned. */
-export type OptInKind = 'reverse' | 'cloze' | 'listening' | 'dictation';
+export type OptInKind = 'reverse' | 'cloze' | 'listening' | 'dictation' | 'speaking';
 
-export const OPT_IN_KINDS: readonly OptInKind[] = ['reverse', 'cloze', 'listening', 'dictation'];
+export const OPT_IN_KINDS: readonly OptInKind[] = ['reverse', 'cloze', 'listening', 'dictation', 'speaking'];
 
 /**
  * Kinds that exist only as cards the learner made (#184): never planned as a
@@ -187,6 +189,11 @@ export interface StudyCard {
 	 */
 	suspended?: Suspension;
 	/**
+	 * Set when the learner buried the card until tomorrow (#359, "Not today"): no session plans it on that learner
+	 * day. Stored as the row's `extra.buried` (docs/contracts/study/bury.json); read and written by bury.ts.
+	 */
+	buried?: Bury;
+	/**
 	 * The card's tags (#305), one word each; absent without any. Stored as the
 	 * row's `extra.tags` (docs/contracts/study/card-browser.json; tags.ts).
 	 */
@@ -218,6 +225,11 @@ export interface CardReset {
 export interface Suspension {
 	at: string;
 	reason: string;
+}
+
+/** A bury until tomorrow (#359): the learner day the card is buried for, YYYY-MM-DD. */
+export interface Bury {
+	day: string;
 }
 
 /** The parsed `limits:*` rows of one workspace. */

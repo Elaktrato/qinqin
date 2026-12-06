@@ -1,18 +1,18 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { StudyDays } from '$lib/time/studyDays';
-import { studyDay as studyDayOf } from '$lib/time/studyDay';
-import { studyContext, type TestContext } from '$lib/testing/context';
-import * as build from '$lib/testing/study';
-import type { GoalView } from '$lib/goals/loadGoal';
+import { StudyDays } from '#lib/time/studyDays.ts';
+import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
+import { studyContext, type TestContext } from '#lib/testing/context.ts';
+import * as build from '#lib/testing/study.ts';
+import type { GoalView } from '#lib/goals/loadGoal.ts';
 import { MAX_BUCKETS, MAX_VACATION_DATES, buildFacts, dueBucketsOf, factsOf, vacationDatesOf } from './facts';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
 }));
 vi.mock('../goals/loadGoal', () => ({ loadGoalStatus: vi.fn() }));
 
-import { loadStudyHistory } from '$lib/studycore/data';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
 import { loadGoalStatus } from '../goals/loadGoal';
 import { publishFacts } from './facts';
 

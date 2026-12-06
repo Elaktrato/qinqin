@@ -401,10 +401,17 @@ func (s *server) handleDeleteSharedDeck(w http.ResponseWriter, r *http.Request) 
 }
 
 // handleAdminDeleteSharedDeck serves DELETE /api/admin/shared-decks/{id}: a
-// server admin takes anyone's deck down (audited shared_deck_removed).
+// server admin takes anyone's deck down (audited shared_deck_removed), after
+// re-authenticating (#367).
 func (s *server) handleAdminDeleteSharedDeck(w http.ResponseWriter, r *http.Request) {
 	u := s.requireAdmin(w, r)
 	if u == nil {
+		return
+	}
+	if _, ok := groupPathID(w, r, "id", "shared deck"); !ok {
+		return
+	}
+	if !s.requireAdminReauthBody(w, r, u.ID) {
 		return
 	}
 	s.deleteSharedDeck(w, r, u, true)
@@ -429,7 +436,7 @@ func (s *server) deleteSharedDeck(w http.ResponseWriter, r *http.Request, u *mod
 		writeInternal(w, r)
 		return
 	}
-	if admin && d.UserID != u.ID {
+	if admin {
 		owner := d.UserID
 		if err := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: "shared_deck_removed", ActorID: u.ID, TargetID: &owner,
 			Detail: map[string]any{"deckId": d.ID}}); err != nil {

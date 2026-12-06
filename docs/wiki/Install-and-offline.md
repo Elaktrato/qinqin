@@ -4,11 +4,11 @@ qinqin is an installable web app (PWA). The Android app is this same web app in 
 
 ## Requirements
 
-HTTPS, or `http://localhost` on the same machine. Over plain HTTP (including a LAN address such as `http://192.168.1.20:8080`) browsers do not allow installing or offline use: the site works as before, without installing or offline use, and Settings → Account → App says so ("This server is reached over plain HTTP, so qinqin works as an ordinary website here."). Ask your administrator for an HTTPS address ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)).
+HTTPS, or `http://localhost` on the same machine. Over plain HTTP (including a LAN address such as `http://192.168.1.20:8080`) browsers do not allow installing or offline use: the site works as before, without installing or offline use, and Settings → About and licences says so ("This server is reached over plain HTTP, so qinqin works as an ordinary website here."). Ask your administrator for an HTTPS address ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)).
 
 ## Installing
 
-- Chrome or Edge (Android, desktop): Settings → Account → App, **Install qinqin**, or the browser's own install entry.
+- Chrome or Edge (Android, desktop): Settings → About and licences, **Install qinqin**, or the browser's own install entry.
 - iPhone and iPad (Safari): Share, then Add to Home Screen. Safari has no install button, so the app has none.
 - Firefox for Android: menu, Install. Firefox on the desktop cannot install web apps.
 
@@ -22,7 +22,7 @@ Your study data is read page by page (the paged sync pull), and each page is sav
 
 ## What does not work offline
 
-The Reader, search, the journal, grammar lessons, dictionary lookups, settings changes, adding or editing cards, level sessions, and companion cards a word does not have yet (sentence, writing, tone, reverse and cloze cards: creating one is a write; the session says "Companion cards return when you are online."). Audio is not saved.
+The Reader, search, the journal, grammar lessons, dictionary lookups, settings changes, adding or editing cards, level sessions, and companion cards a word does not have yet (sentence, writing, tone, reverse and cloze cards: creating one is a write; the session says "Companion cards return when you are online."). Audio is not saved: offline, a listening, dictation or speaking card uses the device voice, and a speaking card without any model still records you (the recording stays on the device online or offline).
 
 ## Sync
 
@@ -40,7 +40,7 @@ If your session was revoked while you were offline (it expired, you ended it on 
 
 A new version downloads in the background and a bar says "A new version of qinqin is available. Reload". Nothing changes under an open page until you press Reload.
 
-## Settings → Account → App
+## Settings → About and licences
 
 Shows the install button (or "qinqin is installed on this device"; on iPhone and iPad the Share hint), what is saved for offline use ("Offline: ready - 70 cards saved at 09:12", or "not prepared yet"), the storage in use, and **Clear offline data** (saved copies only; waiting reviews are kept).
 

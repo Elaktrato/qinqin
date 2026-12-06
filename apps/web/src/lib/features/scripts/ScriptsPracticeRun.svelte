@@ -1,23 +1,26 @@
 <script lang="ts">
 	// One practice round (recognise, recall, read, type or write): ten questions, feedback after each, a score at the end.
 	// The round is built once from the progress at its start; each answer goes to `onanswer`, which records it.
+	// v0.11.0 ScriptsPractice board (#360): the modes as route tabs, the progress line, the prompt and the glyph large,
+	// the options as a ChoiceGrid (the right one and a wrong pick named), Next docked; the end on ResultHead.
 	import { untrack } from 'svelte';
-	import { t } from '$lib/i18n';
-	import PlayButton from '$lib/components/PlayButton.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import Field from '$lib/ui/Field.svelte';
-	import { isImeKey } from '$lib/ui/ime';
+	import { t } from '#lib/i18n/index.ts';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import { Button, ChoiceGrid, Field, ProgressLine, ResultHead, StateNote, Tabs } from '#lib/ui/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import { isImeKey } from '#lib/ui/ime.ts';
 	import { keyboardNote, modeLabel, promptLabel, systemLabel } from './labels';
 	import { buildRound } from './queue';
-	import type { CharOutcome } from '$lib/exercises/writing';
+	import type { CharOutcome } from '#lib/exercises/writing.ts';
 	import { advance, startRun, submit, type RunState } from './run';
 	import { scriptsHref } from './route';
 	import type { ItemState } from './progress';
 	import type { Mode, Question, ScriptSystem } from './types';
 	import ScriptsWritePad from './ScriptsWritePad.svelte';
 	import { writeAnswer, writeVerdict } from './write';
-	import { hidesRomaji, ROMAJI_ANSWER_MODES } from './romaji';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { hidesRomaji, practiceModes, ROMAJI_ANSWER_MODES } from './romaji';
+	import { canWrite, MODES } from './types';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 
 	let {
 		system,
@@ -48,6 +51,14 @@
 	const soundPrompt = $derived(q !== null && (q.mode === 'recall' || q.mode === 'type' || q.mode === 'write'));
 	const promptHidden = $derived(noRomaji && soundPrompt && !showRomaji);
 	const back = $derived(scriptsHref({ view: 'overview', system: system.id }));
+	// The modes as route tabs (the overview offers the same; Write when the system has strokes to write by).
+	const modeTabs = $derived(
+		practiceModes(
+			MODES.filter((m) => m !== 'write' || canWrite(system.id)),
+			noRomaji
+		).map((m) => ({ id: m, label: modeLabel(m), href: scriptsHref({ view: 'practice', system: system.id, mode: m }) }))
+	);
+	const right = $derived(q === null ? null : (q.options.find((o) => q.accepts.includes(o)) ?? q.answer));
 
 	function answer(text: string): void {
 		const current = q;
@@ -97,97 +108,141 @@
 </script>
 
 <div class="run">
-	<p class="meta">
-		<span>{systemLabel(system.id)} · {modeLabel(mode)}</span>
-		{#if q}<span>{t('scripts.run.progress', { n: run.index + 1, total: run.questions.length })}</span>{/if}
-	</p>
+	{#if modeTabs.length > 1}
+		<Tabs label={t('scripts.run.modes')} tabs={modeTabs} selected={mode} />
+	{/if}
 
 	{#if blocked}
-		<p data-testid="romaji-hidden">{t('scripts.mode.romajiHidden')}</p>
-		<Button href={back}>{t('scripts.run.back')}</Button>
+		<div data-testid="romaji-hidden">
+			<StateNote kind="off" layout="inline" title={modeLabel(mode)} text={t('scripts.mode.romajiHidden')} action={{ label: t('scripts.run.back'), href: back }} />
+		</div>
 	{:else if run.questions.length === 0}
-		<p>{t('scripts.run.empty')}</p>
-		<Button href={back}>{t('scripts.run.back')}</Button>
+		<StateNote kind="empty" layout="inline" title={t('scripts.run.emptyTitle')} text={t('scripts.run.empty')} action={{ label: t('scripts.run.back'), href: back }} />
 	{:else if q === null}
-		<h2>{t('scripts.run.done')}</h2>
-		<p class="score" role="status">{t('scripts.run.score', { right: run.right, total: run.questions.length })}</p>
-		<div class="actions">
-			<Button variant="primary" onclick={again}>{t('scripts.run.again')}</Button>
-			<Button href={back}>{t('scripts.run.back')}</Button>
+		<div class="done">
+			<ResultHead
+				level={2}
+				title={t('scripts.run.done')}
+				line={`${systemLabel(system.id)} · ${modeLabel(mode)}`}
+				score={{ value: run.right, max: run.questions.length, text: t('scripts.run.score', { right: run.right, total: run.questions.length }) }}
+			/>
+			<p class="score" role="status">{t('scripts.run.score', { right: run.right, total: run.questions.length })}</p>
+			<div class="actions">
+				<Button variant="primary" wide onclick={again}>{t('scripts.run.again')}</Button>
+				<Button variant="plain" href={back}>{t('scripts.run.back')}</Button>
+			</div>
 		</div>
 	{:else}
-		<p class="ask">{promptLabel(mode)}</p>
-		<div class="prompt">
+		<div class="line">
+			<ProgressLine
+				label={t('scripts.run.progress', { n: run.index + 1, total: run.questions.length })}
+				value={run.index}
+				max={run.questions.length}
+				text={`${formatNumber(run.index + 1)} / ${formatNumber(run.questions.length)}`}
+				showText
+			/>
+		</div>
+		<div class="prompt" class:compact={q.mode === 'write' || q.mode === 'type'}>
+			<p class="ask">{promptLabel(mode)}</p>
 			{#if !promptHidden}<span class="shown" lang={q.mode === 'recognise' || q.mode === 'read' ? system.language : undefined}>{q.prompt}</span>{/if}
 			{#if q.speak !== null}
 				<PlayButton clips={[]} speakText={q.speak} lang={system.language} {deviceVoice} label={promptHidden ? t('scripts.run.playSound') : q.prompt} />
 			{/if}
+			{#if promptHidden}
+				<Button variant="plain" onclick={() => (showRomaji = true)} data-testid="show-romaji">{t('scripts.run.showRomaji')}</Button>
+			{/if}
 		</div>
-		{#if promptHidden}
-			<Button variant="plain" onclick={() => (showRomaji = true)} data-testid="show-romaji">{t('scripts.run.showRomaji')}</Button>
-		{/if}
 
 		{#if q.mode === 'type'}
-			<p class="hint">{keyboardNote(system.id)}</p>
-			<Field label={t('scripts.run.typeLabel')} bind:value={typed} disabled={run.answered} lang={system.language} autocomplete="off" autocapitalize="off" spellcheck={false} {onkeydown} />
-			{#if q.key}
-				{#if showKey}
-					<p class="hint">{t('scripts.run.keyHint', { key: q.key })}</p>
-				{:else}
-					<Button variant="plain" onclick={() => (showKey = true)}>{t('scripts.run.showKey')}</Button>
+			<div class="typed">
+				<Field
+					label={t('scripts.run.typeLabel')}
+					hint={keyboardNote(system.id) || undefined}
+					bind:value={typed}
+					disabled={run.answered}
+					lang={system.language}
+					autocomplete="off"
+					autocapitalize="off"
+					spellcheck={false}
+					{onkeydown}
+				/>
+				{#if q.key}
+					{#if showKey}
+						<p class="hint">{t('scripts.run.keyHint', { key: q.key })}</p>
+					{:else}
+						<Button variant="plain" onclick={() => (showKey = true)}>{t('scripts.run.showKey')}</Button>
+					{/if}
 				{/if}
-			{/if}
-			{#if !run.answered}
-				<Button variant="primary" disabled={typed.trim() === ''} onclick={() => answer(typed)}>{t('scripts.run.check')}</Button>
-			{/if}
+			</div>
 		{:else if q.mode === 'write'}
 			{#key run.index}
 				<ScriptsWritePad glyph={q.answer} sound={promptHidden ? t('scripts.run.thisSound') : q.prompt} language={system.language} done={run.answered} onfinish={finishWrite} onskip={skipWrite} />
 			{/key}
 		{:else}
-			<ul class="options">
-				{#each q.options as option (option)}
-					<li>
-						<button
-							type="button"
-							class="option"
-							class:right={run.answered && q.accepts.includes(option)}
-							class:wrong={run.answered && option === given && !q.accepts.includes(option)}
-							disabled={run.answered}
-							lang={q.mode === 'recall' ? system.language : undefined}
-							onclick={() => answer(option)}>{option}</button
-						>
-					</li>
-				{/each}
-			</ul>
+			<ChoiceGrid
+				label={promptLabel(mode)}
+				choices={q.options.map((option) => ({ value: option, lang: q.mode === 'recall' ? system.language : undefined }))}
+				answered={run.answered}
+				{right}
+				picked={run.answered ? given : null}
+				big={q.mode === 'recall'}
+				onpick={answer}
+			/>
 		{/if}
 
-		{#if run.answered}
-			<p class="feedback" class:good={run.ok} role="status">
+		<p class="feedback" class:bad={run.answered && !run.ok} role="status">
+			{#if run.answered}
 				{run.ok ? t('scripts.run.right') : t('scripts.run.wrong', { answer: q.answer })}
 				{#if q.gloss}<span class="gloss">{t('scripts.run.gloss', { gloss: q.gloss })}</span>{/if}
-			</p>
-			<div class="actions">
-				<Button variant="primary" onclick={next}>{run.index + 1 >= run.questions.length ? t('scripts.run.finish') : t('scripts.run.next')}</Button>
-			</div>
-		{/if}
-		<p class="quit"><Button variant="plain" href={back}>{t('scripts.run.quit')}</Button></p>
+			{/if}
+		</p>
+
+		<div class="dock">
+			{#if run.answered}
+				<Button variant="primary" wide onclick={next}>{run.index + 1 >= run.questions.length ? t('scripts.run.finish') : t('scripts.run.next')}</Button>
+			{:else if q.mode === 'type'}
+				<Button variant="primary" wide disabled={typed.trim() === ''} onclick={() => answer(typed)}>{t('scripts.run.check')}</Button>
+			{/if}
+		</div>
 	{/if}
 </div>
 
 <style>
 	.run {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--space-3);
-		max-width: 32rem;
+		max-width: 34rem;
+		min-height: calc(100dvh - 10rem);
 	}
 
-	.meta {
-		display: flex;
-		justify-content: space-between;
-		margin: 0;
+	.line {
 		color: var(--readable-muted);
-		font-size: var(--font-size-s);
+		font-size: var(--font-size-label);
+		font-weight: var(--weight-bold);
+	}
+
+	.prompt {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-2);
+		min-height: 12rem;
+		text-align: center;
+	}
+
+	/* Writing and typing need the room below: the prompt stays one line high. */
+	.prompt.compact {
+		flex: none;
+		flex-direction: row;
+		flex-wrap: wrap;
+		min-height: 0;
+	}
+
+	.compact .shown {
+		font-size: var(--font-size-xxl);
 	}
 
 	.ask,
@@ -196,60 +251,25 @@
 		color: var(--readable-muted);
 	}
 
-	.prompt {
-		display: flex;
-		align-items: center;
-		gap: var(--space-3);
-	}
-
 	.shown {
-		font-size: var(--font-size-xxl);
+		font-size: calc(3 * var(--font-size-xxl));
+		line-height: 1;
+		overflow-wrap: anywhere;
 	}
 
-	.options {
+	.typed {
 		display: grid;
-		grid-template-columns: repeat(2, 1fr);
 		gap: var(--space-2);
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.option {
-		width: 100%;
-		min-height: var(--hit);
-		padding: var(--space-2) var(--space-3);
-		border: 1px solid var(--hair);
-		border-radius: var(--radius);
-		background: transparent;
-		color: inherit;
-		font-size: var(--font-size-l);
-		cursor: pointer;
-	}
-
-	.option.right {
-		background: var(--primary-wash);
-		border-color: var(--good);
-	}
-
-	.option.wrong {
-		border-color: var(--bad);
-		text-decoration: line-through;
-	}
-
-	.option:focus-visible {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
 	}
 
 	.feedback {
+		min-height: 1.5rem;
 		margin: 0;
-		font-weight: var(--weight-medium);
-		color: var(--readable-bad);
+		font-weight: var(--weight-bold);
 	}
 
-	.feedback.good {
-		color: var(--text);
+	.feedback.bad {
+		color: var(--readable-bad);
 	}
 
 	.gloss {
@@ -258,17 +278,37 @@
 		color: var(--readable-muted);
 	}
 
-	.actions {
-		display: flex;
-		gap: var(--space-3);
+	.dock {
+		position: sticky;
+		bottom: 0;
+		padding-block: var(--space-2) var(--space-3);
+		background: var(--panel);
 	}
 
-	.quit {
-		margin: 0;
+	.dock:empty {
+		display: none;
+	}
+
+	.done {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
 	}
 
 	.score {
-		font-size: var(--font-size-l);
-		margin: 0;
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.actions {
+		display: grid;
+		justify-items: center;
+		gap: var(--space-2);
+		margin-top: auto;
+		padding-top: var(--space-4);
 	}
 </style>

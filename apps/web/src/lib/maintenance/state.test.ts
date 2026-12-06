@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../docs/contracts/maintenance/maintenance.json';
-import { fakeApi, fakeDocument, fakeWindow, manualTimers } from '$lib/testing/context';
+import { fakeApi, fakeDocument, fakeWindow, manualTimers } from '#lib/testing/context.ts';
 import {
 	MAINTENANCE_POLL_OFF_MS,
 	MAINTENANCE_POLL_ON_MS,

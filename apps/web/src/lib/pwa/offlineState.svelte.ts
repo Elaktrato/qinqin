@@ -4,7 +4,7 @@
 // many reviews wait to be sent, and what offline preparation last saved. The
 // queued and prepared counts belong to a session and are reset when it ends.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import type { EventSource, Timers } from '../context/deps';
 
 export interface OfflineState {
@@ -115,16 +115,27 @@ function savedTime(iso: string): string | null {
 	return `${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}`;
 }
 
-/** offlineMessage: the one sentence the banner shows, or null. */
-export function offlineMessage(state: OfflineState, nowMs: number): string | null {
+/** The offline note (#356): a title, a line of why, and its icon (ui Notice). */
+export interface OfflineNote {
+	title: string;
+	text?: string;
+	icon: 'offline' | 'check';
+}
+
+/** offlineNote: what the frame's offline note shows (the Offline board, as the #355 note), or null. */
+export function offlineNote(state: OfflineState, nowMs: number): OfflineNote | null {
 	if (!state.online) {
-		if (state.queued === 0) return t('pwa.offline.noQueue');
-		return t('pwa.offline.queued', { count: state.queued });
+		const text = state.queued === 0 ? t('pwa.offline.noQueue') : t('pwa.offline.queued', { count: state.queued });
+		return { title: t('pwa.offline.title'), text, icon: 'offline' };
 	}
 	if (state.servedFromCacheAt !== null) {
+		// Unsent reviews are said first: the learner must know their answers are kept (the session end, #359, loads
+		// data from the saved copy and so lands here rather than in "offline").
+		if (state.queued > 0) return { title: t('pwa.offline.unreachableTitle'), text: t('pwa.offline.queued', { count: state.queued }), icon: 'offline' };
 		const time = savedTime(state.servedFromCacheAt);
-		return time === null ? t('pwa.offline.unreachable') : t('pwa.offline.unreachableSince', { time });
+		const text = time === null ? t('pwa.offline.unreachable') : t('pwa.offline.unreachableSince', { time });
+		return { title: t('pwa.offline.unreachableTitle'), text, icon: 'offline' };
 	}
-	if (state.allSentAt !== null && nowMs - state.allSentAt < ALL_SENT_MS) return t('pwa.offline.allSent');
+	if (state.allSentAt !== null && nowMs - state.allSentAt < ALL_SENT_MS) return { title: t('pwa.offline.allSent'), icon: 'check' };
 	return null;
 }

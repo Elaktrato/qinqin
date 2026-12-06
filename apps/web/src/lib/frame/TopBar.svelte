@@ -1,48 +1,42 @@
 <script lang="ts">
-	// The desktop top bar (design §9, frame A): the logo is the Home link
-	// (tooltip "Home"; there is no Home icon), the sections centred as
-	// icon-only links with tooltips (the current one: accent icon and a
-	// small accent dot, aria-current="page"), and on the right the workspace
-	// flag and the avatar. No pills, no borders (§5).
-	import { APP_NAME } from '$lib/frame/app';
-	import { t } from '$lib/i18n';
-	import Logo from '$lib/frame/Logo.svelte';
-	import IconButton from '$lib/ui/IconButton.svelte';
-	import Tooltip from '$lib/ui/Tooltip.svelte';
+	// The desktop top bar (v0.11.0 design §8, frame A; #356): the logo (the Home link) on the left, the five places
+	// (and any other top-level section) centred as icon-only links with tooltips — the current one in the accent on
+	// the soft pill, aria-current="page" — and on the right the same items as the phone: the bell, the workspace
+	// flag (a menu of the workspaces in the person's order, #398) and the avatar. No pills at rest, no borders (§5).
+	import { t } from '#lib/i18n/index.ts';
+	import IconButton from '#lib/ui/IconButton.svelte';
 	import AccountMenu from './AccountMenu.svelte';
-	import type { FrameSection } from './sections';
+	import Bell from './Bell.svelte';
+	import BrandLink from './BrandLink.svelte';
+	import { placeOf, topSections, type FrameSection } from './sections';
 	import WorkspaceMenu from './WorkspaceMenu.svelte';
 
 	let { sections, current }: { sections: readonly FrameSection[]; current: string | null } = $props();
+
+	const places = $derived(topSections(sections));
+	// A member's page marks its place (Grammar → Study).
+	const mark = $derived(placeOf(current, sections));
 </script>
 
 <div class="top-bar">
-	<Tooltip text={t('nav.home')}>
-		{#snippet children()}
-			<a
-				class="brand"
-				href="/"
-				aria-label={t('nav.brand.home', { app: APP_NAME })}
-				aria-current={current === 'home' ? 'page' : undefined}><Logo /></a
-			>
-		{/snippet}
-	</Tooltip>
+	<BrandLink current={current === 'home'} />
 
 	<nav class="sections" aria-label={t('nav.main')}>
-		{#each sections as section (section.id)}
-			<span class="section" class:current={current === section.id}>
+		{#each places as section (section.id)}
+			<span class="section" class:current={mark === section.id}>
 				<IconButton
 					href={section.href}
 					label={section.label}
 					icon={section.icon}
-					aria-current={current === section.id ? 'page' : undefined}
+					size="l"
+					aria-current={mark === section.id ? 'page' : undefined}
 				/>
-				{#if current === section.id}<span class="dot" aria-hidden="true"></span>{/if}
 			</span>
 		{/each}
 	</nav>
 
 	<div class="end">
+		<Bell placement="below-end" />
 		<WorkspaceMenu />
 		<AccountMenu />
 	</div>
@@ -54,24 +48,8 @@
 		grid-template-columns: 1fr auto 1fr;
 		align-items: center;
 		gap: var(--space-4);
-		min-height: 3rem;
-		padding: 0 var(--space-3);
-	}
-	.brand {
-		display: inline-grid;
-		place-items: center;
-		width: 2.5rem;
-		height: 2.5rem;
-		border-radius: var(--radius);
-		color: var(--accent);
-		text-decoration: none;
-	}
-	.brand:hover {
-		background: var(--raised);
-	}
-	.brand:focus-visible {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
+		min-height: 4rem;
+		padding: 0 var(--space-3) 0 var(--space-4);
 	}
 	.sections {
 		display: flex;
@@ -79,43 +57,28 @@
 		gap: var(--space-2);
 	}
 	.section {
-		position: relative;
 		display: inline-flex;
+		border-radius: 50%;
 		color: var(--readable-muted);
 	}
 	.section:hover {
 		color: var(--text);
 	}
+	/* The current place: the accent icon on the soft pill (a shape cue as well as the colour). */
 	.section.current {
-		color: var(--accent);
-	}
-	/* The current place: a small accent dot under the icon (a shape cue as
-	   well as the colour). */
-	.dot {
-		position: absolute;
-		bottom: -0.2rem;
-		left: 50%;
-		width: 4px;
-		height: 4px;
-		border-radius: 50%;
-		background: var(--accent);
-		translate: -50% 0;
-		pointer-events: none;
+		background: var(--raised);
+		color: var(--reading-accent);
 	}
 	.end {
 		justify-self: end;
 		display: flex;
 		align-items: center;
-		gap: var(--space-2);
+		gap: var(--space-1);
 	}
 	@media (forced-colors: active) {
-		.brand,
 		.section.current {
 			color: Highlight;
-		}
-		.dot {
-			background: Highlight;
-			forced-color-adjust: none;
+			outline: 2px solid Highlight;
 		}
 	}
 </style>

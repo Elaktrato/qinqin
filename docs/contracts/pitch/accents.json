@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "rule": "pitch/accents",
+ "note": "The accents column of a pitch-tsv row and of the pitch data package (Go pitch.ParseAccents and FormatAccents, web lib/pitch/pitch.ts parseAccents). One or more items separated by a comma, no spaces. An item is a downstep (0 or a decimal number without a leading zero, at most 99), optionally after a tag in round brackets: (名)0. A tag (1-16 characters, no brackets, comma, tab or control character) applies to its item and to the untagged items after it, until the next tag. At most 16 items; an exact repeat of an earlier (downstep, tag) is dropped. canonical is how the server stores and serves the column: items in order, a tag written only where it differs from the item before.",
+ "cases": [
+  { "text": "0", "accents": [{ "downstep": 0 }], "canonical": "0" },
+  { "text": "2", "accents": [{ "downstep": 2 }], "canonical": "2" },
+  { "text": "0,2", "accents": [{ "downstep": 0 }, { "downstep": 2 }], "canonical": "0,2" },
+  { "text": "4,0,4", "accents": [{ "downstep": 4 }, { "downstep": 0 }], "canonical": "4,0" },
+  { "text": "(副)1,(形動)0", "accents": [{ "downstep": 1, "tag": "副" }, { "downstep": 0, "tag": "形動" }], "canonical": "(副)1,(形動)0" },
+  { "text": "(副)2,1,(形動)0", "accents": [{ "downstep": 2, "tag": "副" }, { "downstep": 1, "tag": "副" }, { "downstep": 0, "tag": "形動" }], "canonical": "(副)2,1,(形動)0" },
+  { "text": "(名;形動)0,(副)1", "accents": [{ "downstep": 0, "tag": "名;形動" }, { "downstep": 1, "tag": "副" }], "canonical": "(名;形動)0,(副)1" },
+  { "text": "(名)2,(名)0", "accents": [{ "downstep": 2, "tag": "名" }, { "downstep": 0, "tag": "名" }], "canonical": "(名)2,0" },
+  { "text": "12", "accents": [{ "downstep": 12 }], "canonical": "12" }
+ ],
+ "invalid": ["", "1,", ",1", "1,,2", "(名)", "()0", "01", "100", "a", "1 ,2", "(名0", "名)0", "(名)(副)0", "-1", "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16"]
+}

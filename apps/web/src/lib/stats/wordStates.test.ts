@@ -1,18 +1,17 @@
-import { IDENTITY_CLOCK } from '$lib/studycore/studyClock';
+import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import type { Schedule } from '$lib/studycore/scheduler';
-import type { Deck, ReviewEvent, ReviewGrade, StudyCard, StudyCardKind } from '$lib/studycore/types';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import type { Schedule } from '#lib/studycore/scheduler.ts';
+import type { Deck, ReviewEvent, ReviewGrade, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
 import {
-	MATURE_STABILITY_DAYS,
-	classifySchedule,
+	WORD_STATES,
 	emptyCounts,
 	wordStateCounts,
 	wordStateShares,
 	wordStateSummary
 } from './wordStates';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 const NOW = new Date('2026-11-14T12:00:00.000Z');
 
@@ -34,35 +33,6 @@ function schedule(state: number, stability: number): Schedule {
 	return { due: NOW.toISOString(), stability, difficulty: 5, state };
 }
 
-describe('classifySchedule', () => {
-	it('is new without a schedule (never reviewed)', () => {
-		expect(classifySchedule(null)).toBe('new');
-	});
-
-	it('counts the learning and relearning states as learning', () => {
-		expect(classifySchedule(schedule(1, 0.5))).toBe('learning');
-		// Relearning keeps a large stability; it is still learning.
-		expect(classifySchedule(schedule(3, 40))).toBe('learning');
-	});
-
-	it('splits review cards at 21 days of stability', () => {
-		expect(MATURE_STABILITY_DAYS).toBe(21);
-		expect(classifySchedule(schedule(2, 0))).toBe('young');
-		expect(classifySchedule(schedule(2, 20.9))).toBe('young');
-		expect(classifySchedule(schedule(2, 20.99))).toBe('young');
-		expect(classifySchedule(schedule(2, 21))).toBe('mature');
-		expect(classifySchedule(schedule(2, 400))).toBe('mature');
-	});
-
-	it('treats a review card with a broken stability as young', () => {
-		expect(classifySchedule(schedule(2, Number.NaN))).toBe('young');
-	});
-
-	it('treats a schedule still in the new state as new', () => {
-		expect(classifySchedule(schedule(0, 0))).toBe('new');
-	});
-});
-
 describe('wordStateCounts', () => {
 	it('is all zero for no cards', () => {
 		const result = wordStateCounts([], [], [], NOW, DEFAULT_W, IDENTITY_CLOCK);
@@ -72,7 +42,7 @@ describe('wordStateCounts', () => {
 
 	it('counts never-reviewed cards as new', () => {
 		const result = wordStateCounts([card('a'), card('b')], [], [], NOW, DEFAULT_W, IDENTITY_CLOCK);
-		expect(result.overall).toEqual({ new: 2, learning: 0, young: 0, mature: 0, total: 2 });
+		expect(result.overall).toEqual({ new: 2, learning: 0, young: 0, mature: 0, mastered: 0, total: 2 });
 	});
 
 	it('derives the state from the real FSRS replay', () => {
@@ -89,12 +59,21 @@ describe('wordStateCounts', () => {
 		expect(result.overall.total).toBe(3);
 	});
 
-	it('uses the injected schedule for the 21-day boundary', () => {
-		const stabilities: Record<string, number> = { a: 20.99, b: 21 };
-		const result = wordStateCounts([card('a'), card('b')], [], [], NOW, DEFAULT_W, IDENTITY_CLOCK, (id) =>
-			schedule(2, stabilities[id])
-		);
-		expect(result.overall).toEqual({ new: 0, learning: 0, young: 1, mature: 1, total: 2 });
+	it('uses the injected schedule for the 21- and 180-day boundaries (lib/stages)', () => {
+		const stabilities: Record<string, number> = { a: 20.99, b: 21, c: 179.99, d: 180 };
+		const cards = [card('a'), card('b'), card('c'), card('d')];
+		const result = wordStateCounts(cards, [], [], NOW, DEFAULT_W, IDENTITY_CLOCK, (id) => schedule(2, stabilities[id]));
+		expect(result.overall).toEqual({ new: 0, learning: 0, young: 1, mature: 2, mastered: 1, total: 4 });
+	});
+
+	it('lists the five stages of lib/stages in order, with their names', () => {
+		expect(WORD_STATES.map((s) => [s.state, s.label])).toEqual([
+			['new', 'New'],
+			['learning', 'Learning'],
+			['young', 'Young'],
+			['mature', 'Mature'],
+			['mastered', 'Mastered']
+		]);
 	});
 
 	it('counts vocab cards only', () => {
@@ -129,28 +108,29 @@ describe('wordStateCounts', () => {
 
 	it('ignores reviews of cards that no longer exist', () => {
 		const result = wordStateCounts([card('a')], [review('gone', 3, '2026-11-10T00:00:00.000Z')], [], NOW, DEFAULT_W, IDENTITY_CLOCK);
-		expect(result.overall).toEqual({ new: 1, learning: 0, young: 0, mature: 0, total: 1 });
+		expect(result.overall).toEqual({ new: 1, learning: 0, young: 0, mature: 0, mastered: 0, total: 1 });
 	});
 });
 
 describe('wordStateShares', () => {
 	it('lists the non-empty states in percent, none for zero words', () => {
 		expect(wordStateShares(emptyCounts())).toEqual([]);
-		expect(wordStateShares({ new: 1, learning: 0, young: 1, mature: 2, total: 4 })).toEqual([
+		expect(wordStateShares({ new: 1, learning: 0, young: 1, mature: 1, mastered: 1, total: 4 })).toEqual([
 			{ state: 'new', share: 25 },
 			{ state: 'young', share: 25 },
-			{ state: 'mature', share: 50 }
+			{ state: 'mature', share: 25 },
+			{ state: 'mastered', share: 25 }
 		]);
 	});
 });
 
 describe('wordStateSummary', () => {
 	it('describes the counts in words for the bar', () => {
-		expect(wordStateSummary({ new: 3, learning: 1, young: 0, mature: 12, total: 16 })).toBe(
-			'16 words: 3 new, 1 learning, 0 young, 12 mature'
+		expect(wordStateSummary({ new: 3, learning: 1, young: 0, mature: 10, mastered: 2, total: 16 })).toBe(
+			'16 words: 3 new, 1 learning, 0 young, 10 mature, 2 mastered'
 		);
-		expect(wordStateSummary({ new: 1, learning: 0, young: 0, mature: 0, total: 1 })).toBe(
-			'1 word: 1 new, 0 learning, 0 young, 0 mature'
+		expect(wordStateSummary({ new: 1, learning: 0, young: 0, mature: 0, mastered: 0, total: 1 })).toBe(
+			'1 word: 1 new, 0 learning, 0 young, 0 mature, 0 mastered'
 		);
 	});
 });

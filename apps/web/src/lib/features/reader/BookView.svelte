@@ -1,18 +1,18 @@
 <script lang="ts">
-	import { useShortcutScope } from '$lib/shortcuts/store.svelte';
-	import { hasReadings } from '$lib/languages/profiles';
-	import { profileOf } from '$lib/languages/profiles';
-	import { UserError } from '$lib/api/userError';
-	import { studyLang } from '$lib/i18n/lang';
-	import { t } from '$lib/i18n';
+	import { useShortcutScope } from '#lib/shortcuts/store.svelte.ts';
+	import { hasReadings } from '#lib/languages/profiles.ts';
+	import { profileOf } from '#lib/languages/profiles.ts';
+	import { UserError } from '#lib/api/userError.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { onDestroy, onMount, tick, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { readPayload } from '$lib/events/eventPayloads';
-	import { segmentWithReadings } from '$lib/api/segment';
+	import { readPayload } from '#lib/events/eventPayloads.ts';
+	import { segmentWithReadings } from '#lib/api/segment.ts';
 	import { scheduleIndex } from '../flashcards/decks/deckStats';
-	import { onStudyChange, loadRawStudyData, loadStudyHistory, withStudy } from '$lib/studycore/data';
-	import { activeWeights } from '$lib/studycore/readModel';
-	import { contextForData } from '$lib/studycore/currentContext';
+	import { onStudyChange, loadRawStudyData, loadStudyHistory, withStudy } from '#lib/studycore/data.ts';
+	import { activeWeights } from '#lib/studycore/readModel.ts';
+	import { contextForData } from '#lib/studycore/currentContext.ts';
 	import { createReadingTimer } from './readingTimer';
 	import { workspaceForBook } from './readingWorkspace';
 	import {
@@ -28,8 +28,8 @@
 		setPosition,
 		updateHighlight,
 		type NewHighlight
-	} from '$lib/api/library';
-	import type { Book, Chapter } from '$lib/api/types';
+	} from '#lib/api/library.ts';
+	import type { Book, Chapter } from '#lib/api/types.ts';
 	import BookmarksPanel from './BookmarksPanel.svelte';
 	import ChapterText from './ChapterText.svelte';
 	import ReadingRuler from './ReadingRuler.svelte';
@@ -38,11 +38,11 @@
 	import { DEFAULT_DISPLAY } from './displaySettings';
 	import { ReadingsController } from './readings.svelte';
 	import { createReveal, revealKey } from './reveal';
-	import { EMPTY_KNOWN_INDEX, familiarity, knownIndex, type KnownIndex } from '$lib/studycore/known';
-	import { loadEntryBases } from '$lib/api/entryBases';
-	import { pushStudy } from '$lib/studycore/commands/write';
-	import { setKnownMarks } from '$lib/studycore/commands/keyed';
-	import type { Deck } from '$lib/studycore/types';
+	import { EMPTY_KNOWN_INDEX, familiarity, knownIndex, type KnownIndex } from '#lib/studycore/known.ts';
+	import { loadEntryBases } from '#lib/api/entryBases.ts';
+	import { pushStudy } from '#lib/studycore/commands/write.ts';
+	import { setKnownMarks } from '#lib/studycore/commands/keyed.ts';
+	import type { Deck } from '#lib/studycore/types.ts';
 	import WordsPanel from './WordsPanel.svelte';
 	import { stateLineText, wordCountsSupported } from './wordsPanel';
 	import { createLatestLoad, type LatestLoad } from './latestLoad';
@@ -74,9 +74,7 @@
 	import PopupStackView from './PopupStackView.svelte';
 	import ReaderRail from './ReaderRail.svelte';
 	import ContentsPanel from './ContentsPanel.svelte';
-	import { Button, Icon, IconButton } from '$lib/ui';
-	import { setPageActions } from '$lib/frame/pageFrame.svelte';
-	import { FRAME_PHONE_BREAKPOINT } from '$lib/frame/breakpoint';
+	import { IconButton, ProgressLine } from '#lib/ui/index.ts';
 	import {
 		loadRailState,
 		railMode,
@@ -97,12 +95,12 @@
 	import { browserStorage, loadPrefs, saveFurigana, saveVariant } from './prefs';
 	import { LIBRARY_HREF, bookHref, safeHttpUrl, type SourcePlace } from './route';
 	import { LookupController } from './useLookup.svelte';
-	import { recordLookup } from '$lib/lookups/sink';
+	import { recordLookup } from '#lib/lookups/sink.ts';
 	import { prepareVariant, type Variant } from './variants';
-	import { useApp, useSession } from '$lib/context/context';
-	import { aiVoiceSource, deviceVoice, withFallback, type VoiceSource } from '$lib/audio/voice';
-	import { keepAwake } from '$lib/native/awake';
-	import { languageLabel } from '$lib/languages';
+	import { useApp, useSession } from '#lib/context/context.ts';
+	import { aiVoiceSource, deviceVoice, withFallback, type VoiceSource } from '#lib/audio/voice.ts';
+	import { keepAwake } from '#lib/native/awake.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
 	import ReadAloudBar from './ReadAloudBar.svelte';
 	import { ReadAloudPlayer } from './readAloudPlayer.svelte';
 	import { liveText } from './readAloudText';
@@ -166,8 +164,7 @@
 
 	// Wide screens: icons at the right edge with the open tab's panel beside
 	// the text (expanded or collapsed, remembered). Narrow ones: one button
-	// (the frame's phone bar, or a row above the text between the phone
-	// frame and 1000px) opens the rail as a bottom sheet that always starts
+	// (in a row above the text) opens the rail as a bottom sheet that always starts
 	// closed. The column is sticky, so using it never scrolls the text.
 	let railState = $state(loadRailState(browserStorage()));
 	$effect(() => saveRailState(browserStorage(), { open: railState.open, tab: railState.tab }));
@@ -179,27 +176,16 @@
 	});
 	const mode = $derived(railMode(viewportWidth));
 	let drawerOpen = $state(false);
-	// The frame's phone breakpoint swaps the two sheet openers (the page row's
-	// button and the phone bar's): a sheet open across it would return focus to
-	// the now hidden one, so it closes instead.
-	const phoneFrame = $derived(viewportWidth < FRAME_PHONE_BREAKPOINT);
-	$effect(() => {
-		void phoneFrame;
-		untrack(() => (drawerOpen = false));
-	});
 	// Back to a wide window: the drawer is gone; coming back starts closed.
 	$effect(() => {
 		if (mode === 'column') drawerOpen = false;
 	});
 	const railOpen = $derived(mode === 'column' ? railState.open : drawerOpen);
-	// The buttons that open the sheet: the phone bar's and the in-page one.
-	let barButton = $state<HTMLElement | undefined>(undefined);
+	// The button that opens the sheet (in the row above the text; the phone top bar has no page actions, #356).
 	let pageButton = $state<HTMLElement | undefined>(undefined);
 	function sheetOpener(): HTMLElement | null {
-		for (const b of [barButton, pageButton]) if (b?.isConnected && b.getClientRects().length > 0) return b;
-		return barButton?.isConnected ? barButton : (pageButton ?? null);
+		return pageButton?.isConnected ? pageButton : null;
 	}
-	setPageActions(railButtonBar);
 	// The Words tab is shown: it needs the matches and the known index.
 	const wordsPanelOpen = $derived(railOpen && railState.tab === 'words');
 
@@ -591,7 +577,7 @@
 		} else {
 			// Arm the restore only once the jump has landed; the decision
 			// below drops it if the reader has meanwhile gone elsewhere.
-			goto(bookHref(loaded.id, plan.target.chapter), { replaceState: true, noScroll: true })
+			goto(bookHref(loaded.id, plan.target.chapter), { replace: true, reset: false })
 				.then(tick)
 				.then(
 					() => (restoreTo = plan.target),
@@ -757,7 +743,7 @@
 		// Like the restore on opening: stop saving positions while the other
 		// chapter loads, so its top is not saved on the way to the bookmark.
 		tracking = false;
-		goto(bookHref(id, plan.target.chapter), { noScroll: true })
+		goto(bookHref(id, plan.target.chapter), { reset: false })
 			.then(tick)
 			.then(
 				() => (restoreTo = plan.target),
@@ -1530,26 +1516,27 @@
 
 </script>
 
-<!-- The one button for the rail below 1000px: in the frame's phone bar, and
-     in a row above the text between the phone frame and 1000px. -->
+<!-- The one button for the rail below 1000px: in the row above the text. -->
 {#snippet railButton(bind: (el: HTMLElement | undefined) => void)}
 	{#if book && mode === 'sheet'}
 		<span class="rail-button">
 			<IconButton
-				label={railAlert ? `${t('reader.rail.open')} ${t('reader.rail.attention')}` : t('reader.rail.open')}
+				label={railAlert ? `${t('reader.rail.marks')} ${t('reader.rail.attention')}` : t('reader.rail.marks')}
 				icon="contents"
 				placement="below-end"
 				aria-haspopup="dialog"
 				aria-expanded={drawerOpen}
 				aria-controls="reader-rail-sheet"
 				bind:element={() => undefined, bind}
-				onclick={() => (drawerOpen = true)}
+				onclick={() => {
+					if (activeTab === 'display') selectTab('contents');
+					drawerOpen = true;
+				}}
 			/>
 			{#if railAlert}<span class="dot" aria-hidden="true"></span>{/if}
 		</span>
 	{/if}
 {/snippet}
-{#snippet railButtonBar()}{@render railButton((el) => (barButton = el))}{/snippet}
 
 {#snippet chapterNav()}
 	{#if chapterCount > 1}
@@ -1572,17 +1559,55 @@
 
 <div class="page-body book" class:column={book !== null && mode === 'column'}>
 	<div class="reading">
+		<!-- The reader's top row (Reader board): back to Read, the book's title, then the bookmark of the place at the
+		     top of the screen, read aloud, and on a phone the contents (bookmarks, highlights, words) and display
+		     sheets; under it the book's progress by chapter. -->
 		<div class="top-row">
-			<a class="back" href={LIBRARY_HREF}>{t('reader.sources.back')}</a>
+			<IconButton href={LIBRARY_HREF} label={t('reader.sources.back')} icon="back" />
+			{#if book}<h1 class="book-title" lang={book.language}>{book.title}</h1>{:else}<span class="book-title"></span>{/if}
 			<span class="top-actions">
+				{#if book && content}
+					<IconButton
+						label={hereBookmark ? t('reader.bookmarks.remove') : t('reader.bookmarks.addHere')}
+						icon="bookmark"
+						pressed={hereBookmark !== null}
+						disabled={!canToggle && !bookmarksFailed}
+						placement="below-end"
+						onclick={toggleBookmark}
+					/>
+				{/if}
 				{#if canReadAloud && !aloud.open}
-					<Button variant="plain" icon="sound" bind:element={aloudButton} onclick={() => startAloud(selectionNow())}
-						>{t('reader.aloud.start')}</Button
-					>
+					<IconButton
+						label={t('reader.aloud.start')}
+						icon="sound"
+						placement="below-end"
+						bind:element={aloudButton}
+						onclick={() => startAloud(selectionNow())}
+					/>
 				{/if}
 				<span class="page-rail-button">{@render railButton((el) => (pageButton = el))}</span>
+				{#if book && mode === 'sheet' && hasDisplay}
+					<IconButton
+						label={t('reader.rail.display')}
+						icon="display"
+						placement="below-end"
+						aria-haspopup="dialog"
+						onclick={() => {
+							selectTab('display');
+							drawerOpen = true;
+						}}
+					/>
+				{/if}
 			</span>
 		</div>
+		{#if book && chapterCount > 1}
+			<ProgressLine
+				label={t('reader.book.progressLabel')}
+				value={chapter + 1}
+				max={chapterCount}
+				text={t('reader.book.progress', { n: chapter + 1, count: chapterCount })}
+			/>
+		{/if}
 
 		{#if bookError}
 			<p class="error" role="alert">{bookError}</p>
@@ -1590,18 +1615,6 @@
 		{:else if !book}
 			<p aria-live="polite">{t('reader.book.loading')}</p>
 		{:else}
-			<!-- The book line (design §9): title · author in the book's script, and
-			     whether the paragraph in view is bookmarked. -->
-			<header class="book-line">
-				<h1 lang={book.language}>{book.title}</h1>
-				{#if book.author}<span class="sep" aria-hidden="true">·</span><span class="author" lang={book.language}
-						>{book.author}</span
-					>{/if}
-				{#if hereBookmark}
-					<span class="here-mark" role="img" aria-label={t('reader.book.bookmarkedHere')}><Icon name="bookmark" size="s" /></span>
-				{/if}
-			</header>
-
 			{#if variantError}<p class="error" role="alert">{variantError}</p>{/if}
 
 			{#if displayNotice}<p class="error" role="alert">{displayNotice}</p>{/if}
@@ -1847,60 +1860,40 @@
 		white-space: nowrap;
 	}
 
+	/* The top row (Reader board): 44px icon buttons around the title, which takes the room left and is cut with an
+	   ellipsis; on a narrow phone at a large interface size the actions wrap to a line of their own. */
 	.top-row {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-3);
-		margin-bottom: var(--space-3);
-		font-size: var(--font-size-s);
+		gap: var(--space-1);
+		margin-bottom: var(--space-2);
 	}
 
-	.back {
-		color: var(--readable-muted);
+	.book-title {
+		/* One line with the icons on a phone (back, a short title, four icons); a large interface wraps the icons. */
+		flex: 1 1 5rem;
+		min-width: 0;
+		margin: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-family: var(--font-hanzi);
+		font-size: var(--font-size-m);
+		font-weight: var(--weight-bold);
 	}
 
 	.top-actions {
 		display: inline-flex;
+		flex: none;
+		justify-content: flex-end;
 		align-items: center;
-		gap: var(--space-2);
 		margin-inline-start: auto;
-	}
-
-	/* The book line: small, the title and author in the book's script. */
-	.book-line {
-		display: flex;
-		align-items: center;
-		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-2);
-		margin-bottom: var(--space-2);
-		font-size: var(--font-size-s);
-	}
-
-	.book-line h1 {
-		margin: 0;
-		font-size: inherit;
-		font-weight: var(--weight-strong);
-		font-family: var(--font-hanzi);
-	}
-
-	.sep,
-	.author {
 		color: var(--readable-muted);
 	}
 
-	.author {
-		font-family: var(--font-hanzi);
-	}
-
-	.here-mark {
-		display: inline-flex;
-		margin-inline-start: auto;
-		color: var(--accent);
-	}
-
 	.chapter-title {
-		margin: 0 0 var(--space-4);
+		margin: var(--space-4) 0;
 		font-size: var(--font-size-m);
 		font-weight: var(--weight-medium);
 		color: var(--readable-muted);
@@ -1969,15 +1962,9 @@
 		height: 0.5rem;
 		border-radius: 50%;
 		background: var(--bad);
-		border: 2px solid var(--panel);
+		/* A --panel ring keeps the dot apart from the icon under it. */
+		outline: 2px solid var(--panel);
 		pointer-events: none;
-	}
-
-	/* The phone frame has the button in its bar (lib/frame/breakpoint.ts). */
-	@media (max-width: 719.98px) {
-		.page-rail-button {
-			display: none;
-		}
 	}
 
 	.credits {

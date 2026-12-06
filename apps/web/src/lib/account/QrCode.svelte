@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { QUIET_ZONE, qrDrawing } from './qrMatrix';
 
 	// The QR code as SVG rects (no injected markup). The text alternative is

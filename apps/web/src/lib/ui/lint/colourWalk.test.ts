@@ -1,8 +1,10 @@
 // The style lints over src/: PART B's `colour` (no literal colour, no prefers-color-scheme: colours.ts) and
 // `opacity` (no text faded with opacity: opacity.ts), plus #106's restyle rules (restyle.ts):
-//   weight  — type tops out at 600 (no 650, 700, bold, bolder)
-//   caps    — sentence case (no text-transform: uppercase/capitalize, no small-caps)
-//   border  — hairlines: a border wider than 1px outside focus and selected states
+//   weight  — type tops out at 800 (no 850, 900, bolder; v0.11.0 design §5)
+//   caps    — sentence case (no text-transform: uppercase/capitalize, no small-caps); the upper-case section
+//             heading is lib/ui/SectionHeading.svelte alone (an allowlist entry)
+//   border  — hairlines: a border wider than 1px outside focus, selected, checked and pressed states (the 1.5px
+//             outline is the --outline-width token)
 //   shadow  — only --shadow-float, none, or a hairline inset
 //   control — a raw text-like <button>/<select>/<input> in a page file #106 owns (lib/ui/** exempt: it owns the
 //             controls). Only the files PAGES names with owner '#106' are scanned for it; checkbox, radio, file,
@@ -38,9 +40,9 @@ const PENDING_LENGTH: Record<Rule, number> = {
 	colour: 0,
 	opacity: 0,
 	weight: 0,
-	caps: 1,
-	border: 11,
-	shadow: 4,
+	caps: 0,
+	border: 0,
+	shadow: 0,
 	control: 0
 };
 

@@ -6,8 +6,8 @@
 	// loading), so the status region exists before its text arrives and a card
 	// that appears after loading is announced once; the interactive card sits
 	// outside the region. No animation, no sound.
-	import Button from '$lib/ui/Button.svelte';
-	import Icon from '$lib/ui/Icon.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
 	import type { MilestonesView } from './loadMilestones';
 	import { MILESTONE_TEXT, cardHeading, moreText, statusText, titleWithDay } from './milestoneText';
 
@@ -60,7 +60,7 @@
 				{#if plan.kind === 'summary'}
 					{#if plan.more > 0}<p class="more">{moreText(plan.more, locale)}</p>{/if}
 					{#if historyLink}
-						<p class="more"><a href="/stats/week#milestones" onclick={ondismiss}>{MILESTONE_TEXT.seeAll}</a></p>
+						<p class="more"><a href="/stats/milestones" onclick={ondismiss}>{MILESTONE_TEXT.seeAll}</a></p>
 					{/if}
 				{/if}
 				<div class="dismiss">

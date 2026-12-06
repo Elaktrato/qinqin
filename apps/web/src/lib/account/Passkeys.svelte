@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { listPasskeys, removePasskey, renamePasskey, type OwnProof, type PasskeyList } from '$lib/api/passkeys';
-	import { t } from '$lib/i18n';
-	import { Button, Field, Section } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { listPasskeys, removePasskey, renamePasskey, type OwnProof, type PasskeyList } from '#lib/api/passkeys.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Field, Row, Section } from '#lib/ui/index.ts';
+	import { useApp } from '#lib/context/context.ts';
 	import { browserPasskeys, PasskeyAlreadyHere, PasskeyCancelled, passkeyRegister } from './passkeyFlow';
 	import { defaultPasskeyName, needsSecondStep, passkeyRows, passkeySection } from './passkeysView';
 	import { passkeysSupported } from './webauthn';
@@ -106,8 +106,8 @@
 	}
 </script>
 
-<Section title={t('account.passkeys.title')}>
-	<p>{t('account.passkeys.intro')}</p>
+<Section title={t('account.passkeys.title')} headingId="passkeys">
+	<p class="hint">{t('account.passkeys.intro')}</p>
 	{#if loadError}
 		<p class="hint">{loadError}</p>
 	{:else if section && section.kind !== 'ready'}
@@ -123,16 +123,14 @@
 			<ul class="passkeys">
 				{#each rows as row (row.id)}
 					<li>
-						<div class="what">
-							<strong>{row.name}</strong>
-							<span class="hint">{row.kind} · {row.created} · {row.lastUsed}</span>
-						</div>
-						<div class="actions">
-							<Button variant="plain" onclick={() => open({ kind: 'rename', id: row.id })}>{t('account.passkeys.rename')}</Button>
-							<Button variant="plain" tone="danger" onclick={() => open({ kind: 'remove', id: row.id, name: row.name })}
-								>{t('account.passkeys.remove')}</Button
-							>
-						</div>
+						<Row label={row.name} sub="{row.kind} · {row.created} · {row.lastUsed}">
+							{#snippet trail()}
+								<Button variant="plain" onclick={() => open({ kind: 'rename', id: row.id })}>{t('account.passkeys.rename')}</Button>
+								<Button variant="plain" tone="danger" onclick={() => open({ kind: 'remove', id: row.id, name: row.name })}
+									>{t('account.passkeys.remove')}</Button
+								>
+							{/snippet}
+						</Row>
 					</li>
 				{/each}
 			</ul>
@@ -142,7 +140,7 @@
 
 		{#if action.kind === 'none'}
 			{#if section.canAdd}
-				<Button onclick={() => open({ kind: 'add' })}>{t('account.passkeys.add')}</Button>
+				<Row label={t('account.passkeys.add')} onclick={() => open({ kind: 'add' })} />
 			{:else}
 				<p class="hint">{t('account.passkeys.limit')}</p>
 			{/if}
@@ -174,7 +172,7 @@
 								? t('account.passkeys.removeSubmit')
 								: t('account.passkeys.renameSubmit')}
 					</Button>
-					<Button onclick={() => open({ kind: 'none' })} disabled={busy}>{t('common.action.cancel')}</Button>
+					<Button variant="plain" tone="muted" onclick={() => open({ kind: 'none' })} disabled={busy}>{t('common.action.cancel')}</Button>
 				</div>
 			</form>
 		{/if}
@@ -187,20 +185,15 @@
 		list-style: none;
 		padding: 0;
 		margin: 0;
-		display: grid;
-		gap: var(--space-2);
 	}
-	.passkeys li {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: var(--space-2);
-		align-items: center;
-	}
-	.what {
+	.stack {
 		display: grid;
-		min-width: 0;
-		overflow-wrap: anywhere;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-3);
+	}
+	.hint {
+		margin: 0;
+		color: var(--readable-muted);
 	}
 	.actions {
 		display: flex;

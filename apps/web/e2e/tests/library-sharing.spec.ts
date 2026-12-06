@@ -4,7 +4,7 @@
 
 import { randomBytes } from 'node:crypto';
 import { expect, test } from '../support/fixtures';
-import { Api } from '../support/api';
+import { Api, sessionState } from '../support/api';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
 
@@ -36,10 +36,11 @@ test('share a text with the group; a member reads their own copy', async ({ page
 
 	// The learner opens the share panel in the library and shares with the group.
 	await page.goto('/reader');
-	await page.getByRole('button', { name: msg('reader.share.buttonNamed', { title }) }).click();
+	await page.getByRole('button', { name: msg('reader.library.moreNamed', { title }) }).click();
+	await page.getByRole('menuitem', { name: msg('reader.share.button') }).click();
 	await expect(page.getByText(msg('reader.share.copyright'))).toBeVisible();
 	await page.getByRole('checkbox', { name: `Book club ${tag}` }).check();
-	await expect(page.getByRole('checkbox', { name: msg('reader.share.highlights', { group: `Book club ${tag}` }) })).not.toBeChecked();
+	await expect(page.getByRole('switch', { name: msg('reader.share.highlights', { group: `Book club ${tag}` }) })).toHaveAttribute('aria-checked', 'false');
 	await page.getByRole('button', { name: msg('reader.share.save') }).click();
 	await expect(page.getByText(msg('reader.share.saved'))).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the share panel');
@@ -50,7 +51,7 @@ test('share a text with the group; a member reads their own copy', async ({ page
 		viewport: PHONE,
 		hasTouch: true,
 		isMobile: true,
-		storageState: { cookies: [], origins: [{ origin: baseURL!, localStorage: [{ name: 'qinqin.token', value: mei.token }] }] }
+		storageState: await sessionState(baseURL!, username, password)
 	});
 	const meiPage = await ctx.newPage();
 	await meiPage.goto('/reader');

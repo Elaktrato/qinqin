@@ -69,6 +69,8 @@ var bodyCases = []bodyCase{
 	{pattern: "PUT /api/account/email", body: `{"email":"bob@example.org","currentPassword":"wrong-password-1"}`},
 
 	// Sign-in, registration, resets (anonymous).
+	{pattern: "POST /api/auth/email-change/cancel", as: "anon", body: `{"token":"x"}`},
+	{pattern: "POST /api/auth/email-change/confirm", as: "anon", body: `{"token":"x"}`},
 	{pattern: "POST /api/auth/email-login/start", as: "anon", mail: true, body: `{"login":"nobody"}`},
 	{pattern: "POST /api/auth/email-login/verify", as: "anon", mail: true, body: `{"challenge":"x","code":"000000"}`},
 	{pattern: "POST /api/auth/invite/check", as: "anon", body: `{"invite":"x"}`},
@@ -86,7 +88,20 @@ var bodyCases = []bodyCase{
 	{pattern: "POST /api/auth/reset/check", as: "anon", body: `{"token":"x"}`},
 
 	// Administration.
+	{pattern: "DELETE /api/admin/dictionaries/{id}", path: "/api/admin/dictionaries/999999", as: "admin", body: `{` + reauthBody + `}`},
 	{pattern: "DELETE /api/admin/groups/{id}", path: "/api/admin/groups/{grpA}", as: "admin", body: `{"confirm":"no",` + reauthBody + `}`},
+	{pattern: "DELETE /api/admin/groups/{id}/members/{userId}", path: "/api/admin/groups/{grpA}/members/{bobID}", as: "admin", body: `{` + reauthBody + `}`},
+	{pattern: "DELETE /api/admin/languages/{code}", path: "/api/admin/languages/xx", as: "admin", body: `{` + reauthBody + `}`},
+	{pattern: "DELETE /api/admin/packs/{type}/{packId}", path: "/api/admin/packs/dictionary/none", as: "admin", body: `{` + reauthBody + `}`},
+	{pattern: "DELETE /api/admin/schemes/{id}", path: "/api/admin/schemes/999999", as: "admin", body: `{` + reauthBody + `}`},
+	{pattern: "DELETE /api/admin/sentences/{pack}", path: "/api/admin/sentences/none", as: "admin", body: `{` + reauthBody + `}`},
+	{pattern: "DELETE /api/admin/shared-decks/{id}", path: "/api/admin/shared-decks/{shdB}", as: "admin", body: `{` + reauthBody + `}`},
+	{pattern: "DELETE /api/admin/storage/users/{id}/ai-audio", path: "/api/admin/storage/users/{bobID}/ai-audio", as: "admin", body: `{` + reauthBody + `}`},
+	{pattern: "DELETE /api/admin/users/{id}/avatar", path: "/api/admin/users/{bobID}/avatar", as: "admin", body: `{` + reauthBody + `}`},
+	{pattern: "POST /api/admin/storage/backups/prune", as: "admin", body: `{` + reauthBody + `}`},
+	{pattern: "POST /api/admin/storage/orphans/remove", as: "admin", body: `{` + reauthBody + `}`},
+	{pattern: "POST /api/admin/users/{id}/sessions/revoke", path: "/api/admin/users/{bobID}/sessions/revoke", as: "admin", body: `{` + reauthBody + `}`},
+	{pattern: "DELETE /api/ai/custom-providers/{id}", path: "/api/ai/custom-providers/none", as: "admin", body: `{` + reauthBody + `}`},
 	{pattern: "DELETE /api/admin/oidc/providers/{id}", path: "/api/admin/oidc/providers/1", as: "admin", body: `{` + reauthBody + `}`},
 	{pattern: "DELETE /api/admin/settings/smtp", as: "admin", mail: true, body: `{` + reauthBody + `}`},
 	{pattern: "DELETE /api/admin/users/{id}", path: "/api/admin/users/{bobID}", as: "admin", body: `{"confirm":"no",` + reauthBody + `}`},
@@ -161,6 +176,9 @@ var bodyCases = []bodyCase{
 	{pattern: "PUT /api/challenges/{id}/me", path: "/api/challenges/{chB}/me", body: `{"kind":"none","workspaceId":{wsB}}`},
 
 	// Social.
+	{pattern: "PUT /api/profile", body: `{"name":"","about":"","tint":null,"languages":[]}`},
+	{pattern: "PUT /api/profile/privacy", body: `{"about":"me","streak":"me","goal":"me","week":"me","course":"me","shared":"me","groupRequests":true}`},
+	{pattern: "POST /api/notifications/read", body: `{"ids":[1]}`},
 	{pattern: "POST /api/friend-requests", body: `{"name":"nobody"}`},
 	{pattern: "POST /api/friends/{userId}/nudges", path: "/api/friends/{aliceID}/nudges", body: `{"kind":"none"}`},
 	{pattern: "PUT /api/friends/sharing", body: `{"streak":true}`},

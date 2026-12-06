@@ -3,19 +3,19 @@
 	// same weekday, day by day, and a link to Stats → Week. No mature
 	// words or characters here (no replay, no character universe). All
 	// logic lives in lib/weekly (loadWeek.ts is the load).
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { onContextStale } from '$lib/studycore/currentContext';
-	import { loadWeek, type WeekView } from '$lib/weekly/loadWeek';
-	import Button from '$lib/ui/Button.svelte';
-	import { STATS_ID, featureKnownOff } from '$lib/features';
-	import WeekSummary from '$lib/weekly/WeekSummary.svelte';
-	import { weekOf } from '$lib/weekly/week';
-	import { onStudyChange, touches } from '$lib/studycore/data';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { onContextStale } from '#lib/studycore/currentContext.ts';
+	import { loadWeek, type WeekView } from '#lib/weekly/loadWeek.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import { STATS_ID, featureKnownOff } from '#lib/features/index.ts';
+	import WeekSummary from '#lib/weekly/WeekSummary.svelte';
+	import { weekOf } from '#lib/weekly/week.ts';
+	import { onStudyChange, touches } from '#lib/studycore/data.ts';
 	import WidgetCard from './WidgetCard.svelte';
 	import { WidgetLoad } from './widgetLoad.svelte';
 	import type { WidgetStatus } from './types';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 
 	const session = useSession();
 
@@ -82,6 +82,6 @@
 	{/snippet}
 
 	{#if view !== null}
-		<WeekSummary {view} layout="compact" onretry={() => void load(workspaceId, true)} />
+		<WeekSummary {view} onretry={() => void load(workspaceId, true)} />
 	{/if}
 </WidgetCard>

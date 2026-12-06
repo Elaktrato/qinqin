@@ -1,18 +1,18 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { formatDate } from '$lib/i18n/format';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDate } from '#lib/i18n/format.ts';
 	import { onDestroy, onMount, untrack } from 'svelte';
 	import { aiErrorView, type AiErrorView } from './aiErrors';
 	import { answeredBy } from './answeredBy';
-	import Button from '$lib/ui/Button.svelte';
-	import Chip from '$lib/ui/Chip.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import SectionHeading from '#lib/ui/SectionHeading.svelte';
 	import { requestSuggestions } from './api';
 	import type { AiGate } from './editorLogic';
 	import { loadProviderNames } from './providerNames';
 	import { pollForReview } from './reviewPoll';
 	import { getSuggestions } from './store';
 	import type { Suggestions } from './types';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	let {
@@ -91,19 +91,22 @@
 	}
 </script>
 
+<!-- #362 part 2 (JournalEditor board "Ideas"): the section heading with Get ideas as its quiet action, each idea its
+     title, prompt and the words to try as one line, and Start an entry as quiet text. -->
 <section class="ideas" aria-labelledby="ideas-heading">
-	<h2 id="ideas-heading">{title}</h2>
-	<div class="bar">
-		<Button onclick={ask} disabled={busy || !gate.enabled}>
-			{busy ? t('journal.ideas.working') : t('journal.ideas.get')}
-		</Button>
-		{#if gate.hint}
-			<span class="hint">
-				{gate.hint}{#if gate.settingsLink}
-					{' '}<a href="/settings?tab=ai">{t('journal.openAiSettings')}</a>{/if}
-			</span>
-		{/if}
-	</div>
+	<SectionHeading id="ideas-heading" text={title}>
+		{#snippet actions()}
+			<Button variant="plain" onclick={ask} disabled={busy || !gate.enabled}>
+				{busy ? t('journal.ideas.working') : t('journal.ideas.get')}
+			</Button>
+		{/snippet}
+	</SectionHeading>
+	{#if gate.hint}
+		<p class="hint">
+			{gate.hint}{#if gate.settingsLink}
+				{' '}<a href="/settings?tab=ai">{t('journal.openAiSettings')}</a>{/if}
+		</p>
+	{/if}
 	<div class="live" aria-live="polite">{status}</div>
 	{#if failure}
 		<p class="error" role="alert">
@@ -123,11 +126,12 @@
 					<h3 lang={studyLang}>{item.title}</h3>
 					<p class="prompt" lang={explanationLang}>{item.prompt}</p>
 					{#if item.words.length > 0}
-						<ul class="chips" aria-label={t('journal.ideas.words')}>
-							{#each item.words as w, j (j)}<li><Chip><span lang={studyLang}>{w}</span></Chip></li>{/each}
-						</ul>
+						<p class="words">
+							<span class="words-label">{t('journal.ideas.words')}</span>
+							<span lang={studyLang}>{item.words.join(' · ')}</span>
+						</p>
 					{/if}
-					<Button onclick={() => onstart(item.title)}>
+					<Button variant="plain" onclick={() => onstart(item.title)}>
 						{t('journal.ideas.start')}
 						<span class="sr">: {item.title}</span>
 					</Button>
@@ -140,11 +144,10 @@
 </section>
 
 <style>
-	.bar {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.5rem 1rem;
+	.hint {
+		margin: var(--space-1) 0;
+		font-size: var(--font-size-label);
+		color: var(--readable-muted);
 	}
 
 	.live {
@@ -153,39 +156,45 @@
 
 	.ideas > ul {
 		list-style: none;
+		margin: 0;
 		padding: 0;
-		display: grid;
-		gap: 0.75rem;
 	}
 
 	.ideas > ul > li {
-		border-top: 1px solid var(--hair);
-		padding-top: 0.75rem;
+		display: grid;
+		justify-items: start;
+		gap: var(--space-1);
+		padding-block: var(--space-3);
+		border-bottom: 1px solid var(--hair);
 	}
 
 	h3 {
-		margin: 0 0 0.25rem;
-		font-size: 1.05rem;
+		margin: 0;
+		font-size: var(--font-size-m);
+		font-weight: var(--weight-strong);
 		overflow-wrap: anywhere;
 	}
 
-	.prompt {
+	.prompt,
+	.words {
+		margin: 0;
 		white-space: pre-wrap;
 		overflow-wrap: anywhere;
+		font-size: var(--font-size-label);
 		color: var(--readable-muted);
 	}
 
-	.chips {
-		list-style: none;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-		padding: 0;
-		margin: 0.5rem 0;
+	.words-label {
+		font-weight: var(--weight-strong);
+		color: var(--text);
 	}
 
-	.chips li {
-		display: inline-flex;
+	.words-label::after {
+		content: ' ';
+	}
+
+	.error {
+		color: var(--readable-bad);
 	}
 
 	.sr {

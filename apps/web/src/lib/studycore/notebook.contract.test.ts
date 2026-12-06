@@ -3,8 +3,8 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../docs/contracts/notebook/notebook.json';
-import type { StudyEvent } from '$lib/events';
-import { notebookPayload } from '$lib/events/eventPayloads';
+import type { StudyEvent } from '#lib/events/index.ts';
+import { notebookPayload } from '#lib/events/eventPayloads.ts';
 import { historyOf } from './readModel';
 import {
 	DEFAULT_DRILL_GROUP,

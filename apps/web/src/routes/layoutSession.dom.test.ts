@@ -5,19 +5,19 @@
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
-vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()), afterNavigate: vi.fn() }));
-vi.mock('$lib/api/client', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/client')>()),
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
+vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()), afterNavigate: vi.fn(), beforeNavigate: vi.fn() }));
+vi.mock('#lib/api/client.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/client.ts')>()),
 	api: vi.fn(() => Promise.resolve([]))
 }));
 
-import { api } from '$lib/api/client';
-import { createAppContext, type AppContext } from '$lib/context/app.svelte';
-import { contextOf } from '$lib/context/context';
-import { fakeDeps } from '$lib/testing/context';
-import { setUrl } from '$lib/testing/appState.svelte';
-import Harness from '$lib/testing/LayoutWithTwoFactor.svelte';
+import { api } from '#lib/api/client.ts';
+import { createAppContext, type AppContext } from '#lib/context/app.svelte.ts';
+import { contextOf } from '#lib/context/context.ts';
+import { fakeDeps } from '#lib/testing/context.ts';
+import { setUrl } from '#lib/testing/appState.svelte.ts';
+import Harness from '#lib/testing/LayoutWithTwoFactor.svelte';
 
 let app: AppContext;
 
@@ -54,7 +54,7 @@ describe('the layout keeps the page across a reload of `me`', () => {
 			expect(app.session?.user).toBe(1);
 			return app.session;
 		});
-		await fireEvent.click(await findByRole('button', { name: 'New recovery codes' }));
+		await fireEvent.click(await findByRole('button', { name: /^New recovery codes/ }));
 		await fireEvent.input(await findByLabelText('Your password'), { target: { value: 'pw' } });
 		await fireEvent.input(await findByLabelText('Code from your app, or a recovery code'), { target: { value: '123456' } });
 		await fireEvent.click(await findByRole('button', { name: 'Make new recovery codes' }));

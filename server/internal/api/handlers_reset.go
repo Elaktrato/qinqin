@@ -39,10 +39,8 @@ func (s *server) handleAdminResetLink(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req struct {
-		ExpiresInHours      *int   `json:"expiresInHours"`
-		CurrentPassword     string `json:"currentPassword"`
-		Code                string `json:"code"` // authenticator or recovery code, for admins who have one
-		PasskeyConfirmation string `json:"passkeyConfirmation"`
+		ExpiresInHours *int `json:"expiresInHours"`
+		adminProof          // the acting administrator's re-authentication
 	}
 	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
@@ -55,7 +53,7 @@ func (s *server) handleAdminResetLink(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusUnprocessableEntity, "invalid_request", "The link may last 1 to 168 hours.")
 		return
 	}
-	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
+	if !s.requireAdminReauth(w, r, admin.ID, req.adminProof) {
 		return
 	}
 	token, expires, err := s.users.IssueReset(r.Context(), admin.ID, id, ttl)

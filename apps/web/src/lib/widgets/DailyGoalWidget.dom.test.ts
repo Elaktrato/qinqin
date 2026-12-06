@@ -1,14 +1,14 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/goals/loadGoal', () => ({ loadGoalStatus: vi.fn() }));
+vi.mock('#lib/goals/loadGoal.ts', () => ({ loadGoalStatus: vi.fn() }));
 
-import type { ActivitySource } from '$lib/api/stats';
-import type { GoalView } from '$lib/goals/loadGoal';
-import { loadGoalStatus } from '$lib/goals/loadGoal';
-import type { GoalDay } from '$lib/goals/progress';
+import type { ActivitySource } from '#lib/api/stats.ts';
+import type { GoalView } from '#lib/goals/loadGoal.ts';
+import { loadGoalStatus } from '#lib/goals/loadGoal.ts';
+import type { GoalDay } from '#lib/goals/progress.ts';
 import DailyGoalWidget from './DailyGoalWidget.svelte';
 
 let ctx: TestContext = testContext();
@@ -49,6 +49,7 @@ function view(partial: Partial<GoalView> = {}): GoalView {
 		newer: false,
 		today: today(),
 		streak: { current: 4, todayMet: false, capped: false },
+		week: [],
 		sources: SOURCES,
 		limitsNew: 20,
 		others: [],
@@ -77,7 +78,7 @@ describe('DailyGoalWidget', () => {
 		vi.mocked(loadGoalStatus).mockResolvedValue(view({ row: null, today: NONE, streak: null, sources: [] }));
 		render(DailyGoalWidget, { context: ctx.context });
 		const link = await screen.findByRole('link', { name: 'Set a daily goal' });
-		expect(link.getAttribute('href')).toBe('/settings?tab=study');
+		expect(link.getAttribute('href')).toBe('/stats/goals');
 		expect(screen.queryByRole('progressbar')).toBeNull();
 		expect(loadGoalStatus).toHaveBeenCalledWith(expect.anything(), 1, { force: false });
 	});
@@ -89,7 +90,7 @@ describe('DailyGoalWidget', () => {
 		expect(bar.getAttribute('aria-valuetext')).toBe('32 of 50 flashcard reviews today');
 		expect(screen.getByText('32 of 50 flashcard reviews today')).toBeTruthy();
 		expect(screen.getByText('Goal streak: 4 days')).toBeTruthy();
-		expect(screen.getByRole('link', { name: 'Edit goal' }).getAttribute('href')).toBe('/settings?tab=study');
+		expect(screen.getByRole('link', { name: 'Edit goal' }).getAttribute('href')).toBe('/stats/goals');
 	});
 
 	it('lists the other goals under the ring, with their state in words (#162)', async () => {

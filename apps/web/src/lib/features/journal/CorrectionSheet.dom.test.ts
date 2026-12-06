@@ -1,4 +1,4 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
 import type { Correction } from './corrections';
@@ -37,7 +37,7 @@ afterEach(cleanup);
 
 describe('CorrectionSheet (#103)', () => {
 	it('is the shared lib/ui Sheet', () => {
-		expect(source).toContain("from '$lib/ui/Sheet.svelte'");
+		expect(source).toContain("from '#lib/ui/Sheet.svelte'");
 	});
 
 	it('is a dialog named "Correction 2 of 3" holding the expanded note', () => {

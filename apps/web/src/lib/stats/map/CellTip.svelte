@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { placePopup } from '$lib/features/reader/placement';
-	import { t } from '$lib/i18n';
-	import { glossLang, readingLang, studyLang } from '$lib/i18n/lang';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { STAGE_INFO, type TipRequest } from '$lib/studycore/mapGrid';
+	import { placePopup } from '#lib/features/reader/placement.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { glossLang, readingLang, studyLang } from '#lib/i18n/lang.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { STAGE_INFO, type TipRequest } from '#lib/studycore/mapGrid.ts';
 
 	let { tip, id, lang }: { tip: TipRequest | null; id: string; lang: string } = $props();
 
@@ -72,7 +72,7 @@
 			<span>{status}</span>
 		</div>
 		{#if tip.via === 'tap'}
-			<div class="more">{t('stats.map.tapAgain')}</div>
+			<div class="more">{t('stats.map.tapAgainStats')}</div>
 		{/if}
 	{/if}
 </div>
@@ -140,47 +140,55 @@
 		border: 1px solid var(--line);
 	}
 
-	.st-unknown {
+	.st-none {
 		background: transparent;
 		border-style: dashed;
 		border-color: var(--muted);
 	}
 
-	.st-fresh {
-		background: var(--mastery-1);
+	.st-new {
+		background: var(--stage-new);
 	}
 
 	.st-learning {
-		background: var(--mastery-2);
+		background: var(--stage-learning);
+	}
+
+	.st-young {
+		background: var(--stage-young);
 	}
 
 	.st-mature {
-		background: var(--mastery-3);
+		background: var(--stage-mature);
 	}
 
-	.st-learned {
-		background: var(--mastery-4);
+	.st-mastered {
+		background: var(--stage-mastered);
 	}
 
 	@media (forced-colors: active) {
 		.swatch {
 			border-color: CanvasText;
 		}
-		.st-unknown {
+		.st-none {
 			border-style: dotted;
 		}
-		.st-fresh {
+		.st-new {
 			border-style: dashed;
 		}
 		.st-learning {
 			border-style: solid;
 			border-width: 1px;
 		}
-		.st-mature {
+		.st-young {
 			border-style: solid;
 			border-width: 2px;
 		}
-		.st-learned {
+		.st-mature {
+			border-style: solid;
+			border-width: 3px;
+		}
+		.st-mastered {
 			border-style: double;
 			border-width: 3px;
 		}

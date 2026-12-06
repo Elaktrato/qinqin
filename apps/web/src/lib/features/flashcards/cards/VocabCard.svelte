@@ -1,17 +1,20 @@
 <script lang="ts">
-	import ReadingTable from '$lib/features/flashcards/cards/ReadingTable.svelte';
-	import SentenceSource from '$lib/entry/SentenceSource.svelte';
-	import AiTag from '$lib/components/AiTag.svelte';
-	import { studyLang } from '$lib/i18n/lang';
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import type { Entry } from '$lib/api/types';
-	import PlayButton from '$lib/components/PlayButton.svelte';
-	import { creditLine } from '$lib/audio/button';
-	import type { CardAudio } from '$lib/audio/cue';
+	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
+	import SentenceSource from '#lib/entry/SentenceSource.svelte';
+	import AiTag from '#lib/components/AiTag.svelte';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import type { Entry } from '#lib/api/types.ts';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import SayIt from '#lib/speaking/SayIt.svelte';
+	import { creditLine } from '#lib/audio/button.ts';
+	import type { CardAudio } from '#lib/audio/cue.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
-	import type { StarterFront } from '$lib/starter/starter';
+	import type { StarterFront } from '#lib/starter/starter.ts';
 	import { buildVocabFaces } from './cardView';
+	import { existingApp } from '#lib/context/context.ts';
+	import { dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
 	import CardGlosses from './CardGlosses.svelte';
 	import AnswerAids from '../face/AnswerAids.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
@@ -52,7 +55,10 @@
 				: (entry.sentences.find((candidate) => candidate.id === item.card?.sentenceId) ?? null)
 	);
 	// A card pinned to a reading (#346, a Starter word's) shows only that reading's meanings.
-	const faces = $derived(buildVocabFaces(entry, shownSentence, entry.language, item.card?.reading));
+	// The person's own dictionary names and order on the source line (#397).
+	const cardSession = existingApp()?.session;
+	const prefs = $derived(dictionaryPrefs(cardSession?.workspaces.current));
+	const faces = $derived(buildVocabFaces(entry, shownSentence, entry.language, item.card?.reading, prefs));
 
 	// The prompt is the word alone; its readings and example sentence belong
 	// to the answer, below the hairline (design §9, #101).
@@ -66,6 +72,8 @@
 
 	// The docked primary (#101): Show answer until the reveal.
 	usePrimary(() => (revealed ? null : { label: t('flashcards.card.showAnswer'), run: reveal }));
+	// The pitch-accent lines of the answer (#281): the word's, or only the reading the card is pinned to (#346).
+	const pitchOf = $derived({ entryId: entry.id, language: entry.language, reading: item.card?.reading ?? null });
 </script>
 
 <FacePrompt>
@@ -110,7 +118,11 @@
 </FaceWork>
 
 {#if revealed}
-	<FaceAnswer>
+	<FaceAnswer pitch={pitchOf}>
+		{#snippet extras()}
+			<!-- Say it (#136, the FaceAnswer extras of #359): shadow the word; no grade changes, nothing kept. -->
+			<SayIt text={entry.written} language={entry.language} readings={entry.readings} entryId={entry.id} align="center" />
+		{/snippet}
 		<AnswerAids {entry} />
 		{#if hasReadings || audio}
 			<div class="fa-readings">
@@ -149,18 +161,16 @@
 <style>
 	.starter-note {
 		margin: 0;
-		padding: var(--space-1) var(--space-2);
-		border: 1px solid var(--accent-32);
-		border-radius: var(--radius);
-		background: var(--accent-14);
+		color: var(--readable-muted);
 		font-size: var(--font-size-s);
+		text-align: center;
 	}
 	.starter-front ruby {
 		ruby-position: over;
 	}
 	.starter-front rt {
 		color: var(--reading-accent);
-		font-size: 0.45em;
+		font-size: 45%;
 	}
 	.starter-below {
 		margin: 0;

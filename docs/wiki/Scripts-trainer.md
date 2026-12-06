@@ -15,7 +15,7 @@ Each writing system has a chart grouped as the system is taught:
 Each cell shows the letter and its romanisation; its frame says how well you know it (not seen, learning, known; a ✓ marks known, a dashed frame learning, a darker frame due for review). Tap a cell for its sound (the play button), the keyboard key that types it and notes.
 
 
-**Romaji hidden.** With **Show romaji** on **Never** (Settings → Study → Romanisation), the kana charts show the letters without their romaji: tap a letter to hear it and see its romaji. **Recall**, **Type** and **Write** ask with the sound (the play button) and keep the romaji behind **Show romaji**. **Recognise** and **Read** answer by choosing a romaji, so they are not offered while it is hidden. Hangul and Cyrillic are not affected.
+**Romaji hidden.** With **Show romaji** on **Never** (Settings → Reading aids → Romanisation), the kana charts show the letters without their romaji: tap a letter to hear it and see its romaji. **Recall**, **Type** and **Write** ask with the sound (the play button) and keep the romaji behind **Show romaji**. **Recognise** and **Read** answer by choosing a romaji, so they are not offered while it is hidden. Hangul and Cyrillic are not affected.
 ## Practice
 
 Five modes (four for Hangul and Cyrillic), ten questions a round, feedback after each:
@@ -28,7 +28,7 @@ Five modes (four for Hangul and Cyrillic), ten questions a round, feedback after
 
 Each round starts with what is due, then up to five new letters in chart order, then the weakest ones. A letter is **known** after three correct answers, the second at least 10 minutes and the third at least a day after the one before (a letter is promoted only when it is due, so repeating it in one sitting does not climb). After that the waits grow: 3 days, 7 days, 21 days. A wrong answer sends the letter back to be asked again within a minute.
 
-Sound comes from your device's voice (the browser's speech synthesis, or Android's text-to-speech in the app); the play button appears only when the device has a voice for the language. Installing a voice: [Settings → Audio](Settings-tour).
+Sound comes from your device's voice (the browser's speech synthesis, or Android's text-to-speech in the app); the play button appears only when the device has a voice for the language. Installing a voice: [Settings → Sound and speaking](Settings-tour).
 
 ## Progress, stats and the heatmap
 

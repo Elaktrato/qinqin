@@ -179,8 +179,8 @@ func TestPersonalDictionaryIsOnlyItsOwners(t *testing.T) {
 	if _, b := e.get(t, "/api/admin/packs", e.admin); strings.Contains(b, "fixture") {
 		t.Errorf("the admin pack list shows it: %s", b)
 	}
-	e.want(t, "DELETE", "/api/admin/dictionaries/"+itoa(dictID), e.admin, nil, 404)
-	e.want(t, "DELETE", "/api/admin/packs/dictionary/"+url.PathEscape(packID), e.admin, nil, 404)
+	e.want(t, "DELETE", "/api/admin/dictionaries/"+itoa(dictID), e.admin, proofOf("admin"), 404)
+	e.want(t, "DELETE", "/api/admin/packs/dictionary/"+url.PathEscape(packID), e.admin, proofOf("admin"), 404)
 
 	// Two-user isolation: ann cannot delete it, cat can; it then goes for good.
 	e.want(t, "DELETE", "/api/account/dictionaries/"+itoa(dictID), e.ann, nil, 404)

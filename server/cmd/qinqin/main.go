@@ -52,7 +52,9 @@ import (
 	"qinqin/internal/library/sources/gutenberg"
 	"qinqin/internal/maintenance"
 	"qinqin/internal/netguard"
+	"qinqin/internal/notify"
 	"qinqin/internal/packs"
+	"qinqin/internal/permissions"
 	"qinqin/internal/reminders"
 	"qinqin/internal/secheaders"
 	"qinqin/internal/update"
@@ -289,6 +291,15 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	reminderJob := &reminders.Scheduler{DB: sqlDB, Mail: mailSvc, PublicURL: mailSvc.PublicURL, Push: pushProvider.SenderFor, Seal: sec.Current, Prev: sec.Previous, Logf: log.Printf,
 		Paused: maint.Active}
 	runJanitor(func() { reminderJob.Run(bg) })
+	// The inbox's held pushes (#365): sent once a person's quiet hours end;
+	// and the push for a group challenge's new phase (#364 part 2), for people
+	// whose groups allow `social`.
+	inboxPush := &notify.Pusher{DB: sqlDB, Push: pushProvider.SenderFor, Logf: log.Printf, Paused: maint.Active,
+		Social: func(ctx context.Context, userID int64) (bool, error) {
+			d, err := permissions.AllowedUser(ctx, sqlDB, userID, permissions.Social)
+			return d.Allowed, err
+		}}
+	runJanitor(func() { inboxPush.Run(bg) })
 	// Announcements sent by email (#320): one mail per recipient after the
 	// start, paced by the mail service's hourly cap; it stops with bg.
 	// Maintenance (#340) pauses it like the reminders.

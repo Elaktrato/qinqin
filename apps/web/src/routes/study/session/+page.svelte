@@ -1,48 +1,55 @@
 <script lang="ts">
-	import { loadStrokeData } from '$lib/writing/strokeData';
-	import { errorText } from '$lib/api/apiErrors';
-	import { UserError } from '$lib/api/userError';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { t } from '$lib/i18n';
+	import { loadStrokeData } from '#lib/writing/strokeData.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { UserError } from '#lib/api/userError.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { onMount, tick, untrack } from 'svelte';
-	import { keepAwake } from '$lib/native/awake';
-	import { buzzOnGrade } from '$lib/native/haptics';
+	import { keepAwake } from '#lib/native/awake.ts';
+	import { buzzOnGrade } from '#lib/native/haptics.ts';
 	import { goto } from '$app/navigation';
-	import { resolveAudio, type AudioResolution } from '$lib/api/audio';
-	import { getEntry } from '$lib/api/entries';
-	import { segmentBatch } from '$lib/api/segment';
-	import { activate, canSound, headwordClips } from '$lib/audio/button';
-	import { withShownWritten } from '$lib/features/flashcards/cards/cardView';
-	import { readAudioSettings } from '$lib/audio/settings';
-	import { autoplayDue, cardAudio, preloadClips } from '$lib/audio/cue';
-	import { useShortcutScope } from '$lib/shortcuts/store.svelte';
-	import { suspendedNote } from '$lib/features/flashcards/session/suspendNote';
-	import { ariaKeys, keyLabel } from '$lib/shortcuts/labels';
-	import { SHORTCUTS } from '$lib/shortcuts/registry';
-	import { getSchemeEntries, getSchemes } from '$lib/api/schemes';
-	import type { Entry, EntryBase, SegmentMatch, Sentence } from '$lib/api/types';
-	import ClozeCard from '$lib/features/flashcards/cards/ClozeCard.svelte';
-	import ReverseCard from '$lib/features/flashcards/cards/ReverseCard.svelte';
-	import SentenceCard from '$lib/features/flashcards/cards/SentenceCard.svelte';
-	import ReadCard from '$lib/features/flashcards/cards/ReadCard.svelte';
-	import ListeningCard from '$lib/features/flashcards/cards/ListeningCard.svelte';
-	import DictationCard from '$lib/features/flashcards/cards/DictationCard.svelte';
-	import { DICTATION_SLOW, dictationHintEntry, readDictationSettings } from '$lib/features/flashcards/cards/dictation';
+	import { resolveAudio, type AudioResolution } from '#lib/api/audio.ts';
+	import { getEntry } from '#lib/api/entries.ts';
+	import { segmentBatch } from '#lib/api/segment.ts';
+	import { activate, canSound, headwordClips } from '#lib/audio/button.ts';
+	import { withShownWritten } from '#lib/features/flashcards/cards/cardView.ts';
+	import { readAudioSettings } from '#lib/audio/settings.ts';
+	import { autoplayDue, cardAudio, preloadClips } from '#lib/audio/cue.ts';
+	import { useShortcutScope } from '#lib/shortcuts/store.svelte.ts';
+	import { suspendedNote } from '#lib/features/flashcards/session/suspendNote.ts';
+	import { ariaKeys, keyLabel } from '#lib/shortcuts/labels.ts';
+	import { SHORTCUTS } from '#lib/shortcuts/registry.ts';
+	import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
+	import type { Entry, EntryBase, SegmentMatch, Sentence } from '#lib/api/types.ts';
+	import ClozeCard from '#lib/features/flashcards/cards/ClozeCard.svelte';
+	import ReverseCard from '#lib/features/flashcards/cards/ReverseCard.svelte';
+	import SentenceCard from '#lib/features/flashcards/cards/SentenceCard.svelte';
+	import ReadCard from '#lib/features/flashcards/cards/ReadCard.svelte';
+	import ListeningCard from '#lib/features/flashcards/cards/ListeningCard.svelte';
+	import DictationCard from '#lib/features/flashcards/cards/DictationCard.svelte';
+	import SpeakingCard from '#lib/features/flashcards/cards/SpeakingCard.svelte';
+	import { getEntryPitch } from '#lib/api/pitch.ts';
+	import { profileOf } from '#lib/languages/profiles.ts';
+	import { accentPatterns } from '#lib/pitch/answer.ts';
+	import { clipObjectUrl } from '#lib/audio/source.ts';
+	import type { PitchAccentPattern } from '#lib/speaking/japanese.ts';
+	import type { KeptTake } from '#lib/speaking/recordings.ts';
+	import { DICTATION_SLOW, dictationHintEntry, readDictationSettings } from '#lib/features/flashcards/cards/dictation.ts';
 	import {
 		listeningAudio,
 		listeningSound,
 		voiceReady,
 		type ListeningSound,
 		type NoSound
-	} from '$lib/features/flashcards/cards/listening';
-	import { getHomophones, type Homophone } from '$lib/api/homophones';
-	import type { CardAudio } from '$lib/audio/cue';
-	import { readSentenceOf } from '$lib/features/flashcards/cards/readSentence';
-	import { scheduleIndex } from '$lib/features/flashcards/decks/deckStats';
-	import { EMPTY_KNOWN_INDEX, knownIndex, type KnownIndex } from '$lib/studycore/known';
-	import ToneCard from '$lib/features/flashcards/cards/ToneCard.svelte';
-	import VocabCard from '$lib/features/flashcards/cards/VocabCard.svelte';
-	import WritingCard from '$lib/features/flashcards/cards/WritingCard.svelte';
+	} from '#lib/features/flashcards/cards/listening.ts';
+	import { getHomophones, type Homophone } from '#lib/api/homophones.ts';
+	import type { CardAudio } from '#lib/audio/cue.ts';
+	import { readSentenceOf } from '#lib/features/flashcards/cards/readSentence.ts';
+	import { scheduleIndex } from '#lib/features/flashcards/decks/deckStats.ts';
+	import { EMPTY_KNOWN_INDEX, knownIndex, type KnownIndex } from '#lib/studycore/known.ts';
+	import ToneCard from '#lib/features/flashcards/cards/ToneCard.svelte';
+	import VocabCard from '#lib/features/flashcards/cards/VocabCard.svelte';
+	import WritingCard from '#lib/features/flashcards/cards/WritingCard.svelte';
 	import {
 		buryAfterAnswer,
 		cardedSentenceIds,
@@ -60,7 +67,7 @@
 		tierForCard,
 		type CardResult,
 		type FlowItem
-	} from '$lib/features/flashcards/session/cardFlow';
+	} from '#lib/features/flashcards/session/cardFlow.ts';
 	import {
 		backFrom,
 		dropUpcoming,
@@ -71,8 +78,8 @@
 		suspendInQueue,
 		unsuspendInQueue,
 		type GradedStep
-	} from '$lib/features/flashcards/session/regrade';
-	import { companionEntryIds } from '$lib/features/flashcards/session/eligibility.svelte';
+	} from '#lib/features/flashcards/session/regrade.ts';
+	import { companionEntryIds } from '#lib/features/flashcards/session/eligibility.svelte.ts';
 	import {
 		acceptedClozeAnswers,
 		clozeCandidates,
@@ -81,41 +88,46 @@
 		resolveClozeShowing,
 		type ClozeMode,
 		type ClozePrompt
-	} from '$lib/exercises/cloze';
-	import { buriedLevelEntries, buriedNow } from '$lib/features/flashcards/session/siblings';
-import { contextForData } from '$lib/studycore/currentContext';
-import { IDENTITY_CLOCK, type StudyClock } from '$lib/studycore/studyClock';
-import type { Run } from '$lib/studycore/vacation';
-	import { LESSON_RUN_XP, dailyStreak, levelProgress, xpByKind, xpFromReviews } from '$lib/studycore/exp';
-	import type { GrammarRun } from '$lib/studycore/grammarRuns';
-	import ReviewRound from '$lib/features/grammar/review/ReviewRound.svelte';
-	import { GRAMMAR_ID, featureEnabled } from '$lib/features';
-	import type { CourseStep } from '$lib/studycore/courseCounting';
-	import type { DrillAnswer } from '$lib/studycore/drills';
-	import Mascot from '$lib/features/flashcards/Mascot.svelte';
-	import { gradeItem } from '$lib/features/flashcards/session/grade';
-	import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-	import { buildLevelPlan, type LevelUnit } from '$lib/features/flashcards/session/levelQueue';
-	import { MAX_RESHOWS, applyGrade, progressOf, removeAt } from '$lib/features/flashcards/session/requeue';
-	import { SESSION_CONFIG_KEY, loadConfig } from '$lib/features/flashcards/session/session';
-	import { focusRequestOf, practiceRequestOf, recordsPractice } from '$lib/features/flashcards/session/practiceSession';
-	import { planPractice } from '$lib/features/flashcards/session/practicePlan';
-	import { planFocus } from '$lib/features/flashcards/session/focusPlan';
-	import { safeFrom } from '$lib/routing/here';
-	import { companionNote, plansOffline, sessionStartError, showCompanionNote } from '$lib/features/flashcards/session/sessionStart';
-	import { addCard, restoreCards, suspendCards, unsuspendCards } from '$lib/features/flashcards/commands/cards';
-	import { catchUpLeeches, markLeeches } from '$lib/features/flashcards/commands/leeches';
-	import { LEECHES_QUERY, leechAtAnswer, leechNote as leechNoteText, sessionCopy, withMarks } from '$lib/features/flashcards/session/leechStep';
-	import { DEFAULT_LEECH_POLICY, type LeechPolicy } from '$lib/studycore/leech';
-	import { flashcardsHref } from '$lib/features/flashcards/route';
-	import { loadStudyData, withStudy } from '$lib/studycore/data';
-	import { activeWeights } from '$lib/studycore/readModel';
-	import { getFrequencyPacks } from '$lib/api/frequency';
-	import { loadRanks } from '$lib/features/flashcards/session/frequencyRanks';
-	import { loadLevelKeys } from '$lib/features/flashcards/session/levelKeys';
-	import { sessionNewOrder, sessionSeedOf, sessionTypeOrder } from '$lib/features/flashcards/session/session';
-	import { candidateNewEntries, deckOrdersOf, sessionNewKey } from '$lib/features/flashcards/session/sessionOrder';
-	import { mixFlowQueue } from '$lib/features/flashcards/session/sessionMix';
+	} from '#lib/exercises/cloze.ts';
+	import { buriedLevelEntries, buriedNow } from '#lib/features/flashcards/session/siblings.ts';
+import { contextForData } from '#lib/studycore/currentContext.ts';
+import { IDENTITY_CLOCK, type StudyClock } from '#lib/studycore/studyClock.ts';
+import type { Run } from '#lib/studycore/vacation.ts';
+	import { LESSON_RUN_XP, dailyStreak, levelProgress, xpByKind, xpFromReviews } from '#lib/studycore/exp.ts';
+	import type { GrammarRun } from '#lib/studycore/grammarRuns.ts';
+	import ReviewRound from '#lib/features/grammar/review/ReviewRound.svelte';
+	import { GRAMMAR_ID, featureEnabled } from '#lib/features/index.ts';
+	import type { CourseStep } from '#lib/studycore/courseCounting.ts';
+	import type { DrillAnswer } from '#lib/studycore/drills.ts';
+	import { gradeItem } from '#lib/features/flashcards/session/grade.ts';
+	import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+	import { buildLevelPlan, type LevelUnit } from '#lib/features/flashcards/session/levelQueue.ts';
+	import { MAX_RESHOWS, applyGrade, progressOf, removeAt } from '#lib/features/flashcards/session/requeue.ts';
+	import { SESSION_CONFIG_KEY, loadConfig, saveConfig, type StudySessionConfig } from '#lib/features/flashcards/session/session.ts';
+	import { gradeSplit, hardOnesConfig, minutesOf, moreCardsConfig, nextDue, troubleCards, type TroubleRow } from '#lib/features/flashcards/session/doneSummary.ts';
+	import SessionDone from '#lib/features/flashcards/face/SessionDone.svelte';
+	import CardMenu from '#lib/features/flashcards/face/CardMenu.svelte';
+	import { loadGoalStatus } from '#lib/goals/loadGoal.ts';
+	import { progressText } from '#lib/goals/goalText.ts';
+	import { shortGloss } from '#lib/features/courses/flow.ts';
+	import { focusRequestOf, practiceRequestOf, recordsPractice } from '#lib/features/flashcards/session/practiceSession.ts';
+	import { planPractice } from '#lib/features/flashcards/session/practicePlan.ts';
+	import { planFocus } from '#lib/features/flashcards/session/focusPlan.ts';
+	import { safeFrom } from '#lib/routing/here.ts';
+	import { companionNote, plansOffline, sessionStartError, showCompanionNote } from '#lib/features/flashcards/session/sessionStart.ts';
+	import { addCard, buryCards, restoreCards, suspendCards, unsuspendCards } from '#lib/features/flashcards/commands/cards.ts';
+	import { catchUpLeeches, markLeeches } from '#lib/features/flashcards/commands/leeches.ts';
+	import { LEECHES_QUERY, leechAtAnswer, leechNote as leechNoteText, sessionCopy, withMarks } from '#lib/features/flashcards/session/leechStep.ts';
+	import { DEFAULT_LEECH_POLICY, type LeechPolicy } from '#lib/studycore/leech.ts';
+	import { flashcardsHref } from '#lib/features/flashcards/route.ts';
+	import { loadStudyData, withStudy } from '#lib/studycore/data.ts';
+	import { activeWeights } from '#lib/studycore/readModel.ts';
+	import { getFrequencyPacks } from '#lib/api/frequency.ts';
+	import { loadRanks } from '#lib/features/flashcards/session/frequencyRanks.ts';
+	import { loadLevelKeys } from '#lib/features/flashcards/session/levelKeys.ts';
+	import { sessionNewOrder, sessionSeedOf, sessionTypeOrder } from '#lib/features/flashcards/session/session.ts';
+	import { candidateNewEntries, deckOrdersOf, sessionNewKey } from '#lib/features/flashcards/session/sessionOrder.ts';
+	import { mixFlowQueue } from '#lib/features/flashcards/session/sessionMix.ts';
 	import {
 		CARD_KINDS,
 		type AnswerEvent,
@@ -125,22 +137,22 @@ import type { Run } from '$lib/studycore/vacation';
 		type ReviewMeta,
 		type StudyCard,
 		type StudyCardKind
-	} from '$lib/studycore/types';
-	import { shuffleTokens, type SaladTier } from '$lib/exercises/wordSalad';
-	import { usableChars } from '$lib/exercises/writing';
-	import { hasStrokeData } from '$lib/writing/strokeIndex';
-	import { newUlid } from '$lib/events/ulid';
-	import NoteAnswer from '$lib/notes/NoteAnswer.svelte';
-	import { loadNoteCfg, loadNotes } from '$lib/notes/store';
-	import StudyFace from '$lib/features/flashcards/face/StudyFace.svelte';
-	import GradeBar from '$lib/features/flashcards/face/GradeBar.svelte';
-	import { provideCardFace } from '$lib/features/flashcards/face/cardFace.svelte';
-	import type { CardHints } from '$lib/features/flashcards/face/cardHints.svelte';
-	import HintScope from '$lib/features/flashcards/face/HintScope.svelte';
-	import { pictureFor } from '$lib/aids/pictures';
-	import { readVisualAids } from '$lib/aids/visualAids';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { applyHints, EMPTY_PLAN, hintsForEntry, readHintSettings, resolveHints, type HintKind, type HintMode } from '$lib/features/flashcards/face/hints';
+	} from '#lib/studycore/types.ts';
+	import { shuffleTokens, type SaladTier } from '#lib/exercises/wordSalad.ts';
+	import { usableChars } from '#lib/exercises/writing.ts';
+	import { hasStrokeData } from '#lib/writing/strokeIndex.ts';
+	import { newUlid } from '#lib/events/ulid.ts';
+	import NoteAnswer from '#lib/notes/NoteAnswer.svelte';
+	import { loadNoteCfg, loadNotes } from '#lib/notes/store.ts';
+	import StudyFace from '#lib/features/flashcards/face/StudyFace.svelte';
+	import GradeBar from '#lib/features/flashcards/face/GradeBar.svelte';
+	import { provideCardFace } from '#lib/features/flashcards/face/cardFace.svelte.ts';
+	import type { CardHints } from '#lib/features/flashcards/face/cardHints.svelte.ts';
+	import HintScope from '#lib/features/flashcards/face/HintScope.svelte';
+	import { pictureFor } from '#lib/aids/pictures.ts';
+	import { readVisualAids } from '#lib/aids/visualAids.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { applyHints, EMPTY_PLAN, hintsForEntry, readHintSettings, resolveHints, type HintKind, type HintMode } from '#lib/features/flashcards/face/hints.ts';
 	import {
 		readStarterSettings,
 		replayStarter,
@@ -152,17 +164,18 @@ import type { Run } from '$lib/studycore/vacation';
 		usuallyKanaOf,
 		type StarterFront,
 		type StarterReview
-	} from '$lib/starter/starter';
-	import { KIND_TASK_LABELS } from '$lib/features/flashcards/face/kinds';
-	import { nextIntervals } from '$lib/studycore/scheduler';
-	import { longInterval } from '$lib/features/flashcards/session/intervalText';
-	import { formatNumber } from '$lib/i18n/format';
-	import Button from '$lib/ui/Button.svelte';
-	import Tag from '$lib/ui/Tag.svelte';
-	import Section from '$lib/ui/Section.svelte';
-	import Stat from '$lib/ui/Stat.svelte';
-	import { useApp } from '$lib/context/context';
-	import { useSession } from '$lib/context/context';
+	} from '#lib/starter/starter.ts';
+	import { KIND_TASK_LABELS } from '#lib/features/flashcards/face/kinds.ts';
+	import { nextIntervals } from '#lib/studycore/scheduler.ts';
+	import { longInterval } from '#lib/features/flashcards/session/intervalText.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import Tag from '#lib/ui/Tag.svelte';
+	import StateNote from '#lib/ui/StateNote.svelte';
+	import Skeleton from '#lib/ui/Skeleton.svelte';
+	import UndoStrip from '#lib/ui/UndoStrip.svelte';
+	import { useApp } from '#lib/context/context.ts';
+	import { useSession } from '#lib/context/context.ts';
 
 	const session = useSession();
 	const app = useApp();
@@ -278,19 +291,6 @@ import type { Run } from '$lib/studycore/vacation';
 		void pictureFor(session.caches.pictures, id).then(() => (pictureTick += 1));
 	});
 
-	const KIND_LABELS: Record<StudyCardKind, string> = {
-		vocab: t('study.cardType.vocab'),
-		sentence: t('study.cardType.sentence'),
-		writing: t('study.cardType.writing'),
-		tone: t('study.cardType.tone'),
-		reverse: t('study.cardType.reverse'),
-		cloze: t('study.cardType.cloze'),
-		read: t('study.cardType.read'),
-		listening: t('study.cardType.listening'),
-		dictation: t('study.cardType.dictation')
-	};
-
-	const STUDY_KINDS: readonly StudyCardKind[] = CARD_KINDS;
 
 	const TIER_LABELS: Record<SaladTier, string> = {
 		0: t('study.session.tier0'),
@@ -308,7 +308,8 @@ import type { Run } from '$lib/studycore/vacation';
 		cloze: t('study.session.keys.cloze'),
 		read: t('study.session.keys.read'),
 		listening: t('study.session.keys.listening'),
-		dictation: t('study.session.keys.dictation')
+		dictation: t('study.session.keys.dictation'),
+		speaking: t('study.session.keys.speaking')
 	};
 
 	// The SPA has no SSR, so the tab's setup is readable during init.
@@ -366,6 +367,8 @@ import type { Run } from '$lib/studycore/vacation';
 		listening?: { audio: CardAudio; sound: ListeningSound; noSound: NoSound | null };
 		/** Dictation (#229): the same sound as a listening card. */
 		dictation?: { audio: CardAudio; sound: ListeningSound; noSound: NoSound | null };
+		/** Speaking (#136): the model (a listening card's sound), the pitch accents (Japanese) and the first kept take. */
+		speaking?: { audio: CardAudio; sound: ListeningSound; accents: PitchAccentPattern[]; earlier: KeptTake | null };
 	}
 
 	/**
@@ -631,6 +634,172 @@ import type { Run } from '$lib/studycore/vacation';
 		grammarDone = true;
 	}
 
+	// The session-done board (#359): when the first card showed and when the last was answered; today's goal.
+	let startedAt = $state<number | null>(null);
+	let endedAt = $state<number | null>(null);
+	let goalView = $state.raw<{ text: string; fraction: number } | null>(null);
+	$effect(() => {
+		if (startedAt === null && sessionReady && currentItem !== undefined) startedAt = Date.now();
+	});
+	$effect(() => {
+		const workspaceId = sessionWorkspaceId;
+		if (!complete || viewing !== null || showGrammar) {
+			endedAt = null;
+			return;
+		}
+		if (endedAt !== null) return;
+		endedAt = Date.now();
+		goalView = null;
+		if (workspaceId === null) return;
+		void loadGoalStatus(session, workspaceId, { force: true })
+			.then((view) => {
+				if (sessionWorkspaceId !== workspaceId || view.today.metric === null || view.today.target === null) return;
+				goalView = { text: progressText(view.today, view.sources), fraction: view.today.fraction };
+			})
+			.catch(() => {
+				// No goal line: the rest of the summary stands.
+			});
+	});
+
+	/** The answers this session recorded (practice answers in a practice session), regrades applied. */
+	const doneEvents = $derived(recordsAsPractice ? sessionPractice : sessionReviews);
+	const doneSplit = $derived(doneEvents.length === 0 ? null : gradeSplit(doneEvents));
+	const doneTrouble = $derived(troubleCards(doneEvents));
+	const troubleRows = $derived(
+		doneTrouble.flatMap((row): TroubleRow[] => {
+			const card = cards.find((c) => c.id === row.cardId);
+			const entry = card === undefined ? undefined : entries[card.entryId];
+			if (card === undefined || entry === undefined) return [];
+			const grades = [
+				row.again > 0 ? t('study.done.gradeAgain', { count: row.again }) : '',
+				row.hard > 0 ? t('study.done.gradeHard', { count: row.hard }) : ''
+			].filter((part) => part !== '');
+			return [
+				{
+					cardId: row.cardId,
+					word: entry.written,
+					lang: entry.language,
+					gloss: shortGloss(entry.senses) ?? '',
+					grade: grades.join(', '),
+					href: `/entry/${entry.id}`
+				}
+			];
+		})
+	);
+	const doneLine = $derived(
+		[
+			t('study.done.cards', {
+				count: doneEvents.length,
+				time: t('study.done.minutes', { count: minutesOf(startedAt, endedAt ?? Date.now()) })
+			}),
+			streak.current > 0 ? t('study.done.streak', { count: streak.current }) : ''
+		]
+			.filter((part) => part !== '')
+			.join(' · ')
+	);
+	const doneXpLine = $derived(
+		[
+			t('study.done.xp', { xp: formatNumber(sessionXp) }),
+			t('study.done.level', {
+				level: formatNumber(progress.level),
+				percent: formatNumber(Math.floor((progress.xpInto / progress.xpForNext) * 100)),
+				next: formatNumber(progress.level + 1)
+			}),
+			dailyBonusXp > 0 ? t('study.done.bonus', { xp: formatNumber(dailyBonusXp) }) : ''
+		]
+			.filter((part) => part !== '')
+			.join(' · ')
+	);
+	const doneNext = $derived.by(() => {
+		if (endedAt === null || recordsAsPractice) return '';
+		const schedules = scheduleIndex(cards, [...reviews, ...sessionReviews], weights, sessionClock);
+		const next = nextDue({
+			cards,
+			dueOf: (cardId) => schedules.get(cardId)?.due ?? null,
+			now: new Date(endedAt),
+			studyDay
+		});
+		return [
+			next.now > 0 ? t('study.done.nextNow', { count: next.now }) : '',
+			next.later > 0 && next.laterIn !== null
+				? t('study.done.nextLater', { count: next.later, when: longInterval(next.laterIn) })
+				: '',
+			next.tomorrow > 0 ? t('study.done.nextTomorrow', { count: formatNumber(next.tomorrow) }) : ''
+		]
+			.filter((part) => part !== '')
+			.join(' · ');
+	});
+
+	/** startFollowUp starts another session on this page (10 more cards, the hard ones): a fresh load of it. */
+	function startFollowUp(next: StudySessionConfig): void {
+		saveConfig(next);
+		location.reload();
+	}
+
+	// The card menu (#359, design §12): a long press on the card, its options button or the context-menu key.
+	let menuOpen = $state(false);
+	/** A bury Undo can take back: the item, where it was and the card as it was. */
+	let buryUndo = $state.raw<{ item: FlowItem; pos: number } | null>(null);
+	const menuCard = $derived(viewing === null && !complete ? resolved : null);
+	const lastStep = $derived(steps.length > 0 ? steps[steps.length - 1] : undefined);
+
+	function openMenu(): void {
+		if (menuCard === null || grading) return;
+		menuOpen = true;
+	}
+
+	/** buryCurrent: "Not today" — the card's row is buried until the next learner day and it leaves the queue. */
+	async function buryCurrent(): Promise<void> {
+		const current = resolved;
+		const workspaceId = sessionWorkspaceId;
+		if (!canSuspend || current === null || workspaceId === null) return;
+		const item = current.item;
+		const day = studyDay.today();
+		gradeError = '';
+		grading = true;
+		try {
+			await buryCards(session.study, workspaceId, [item.cardId], day);
+			if (sessionWorkspaceId !== workspaceId) return;
+			cards = cards.map((card) => (card.id === item.cardId ? { ...card, buried: { day } } : card));
+			if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+			buryUndo = { item, pos: index };
+			buryNote = '';
+			leechNote = '';
+			queue = suspendInQueue(queue, index);
+			gradedMessage = t('study.menu.buried');
+			ensureEntry(queue[index]);
+			await tick();
+			faceHeading?.focus();
+		} catch (err) {
+			if (sessionWorkspaceId === workspaceId) gradeError = errorText(err, t('study.menu.buryFailed'));
+		} finally {
+			grading = false;
+		}
+	}
+
+	/** undoBury takes "Not today" back: the card is unburied and comes next in the session. */
+	async function undoBury(): Promise<void> {
+		const undo = buryUndo;
+		const workspaceId = sessionWorkspaceId;
+		buryUndo = null;
+		if (undo === null || workspaceId === null) return;
+		try {
+			await buryCards(session.study, workspaceId, [undo.item.cardId], null);
+			if (sessionWorkspaceId !== workspaceId) return;
+			cards = cards.map((card) => {
+				if (card.id !== undo.item.cardId) return card;
+				const { buried: _gone, ...rest } = card;
+				void _gone;
+				return rest;
+			});
+			queue = unsuspendInQueue(queue, index, undo.item);
+			gradedMessage = t('study.menu.unburied');
+			ensureEntry(queue[index]);
+		} catch (err) {
+			if (sessionWorkspaceId === workspaceId) gradeError = errorText(err, t('study.menu.buryFailed'));
+		}
+	}
+
 	async function loadEntry(entryId: number): Promise<void> {
 		if (entries[entryId] !== undefined || pendingEntryId === entryId) return;
 
@@ -682,6 +851,10 @@ import type { Run } from '$lib/studycore/vacation';
 		backAt = null;
 		index = 0;
 		reshown = 0;
+		startedAt = null;
+		endedAt = null;
+		buryUndo = null;
+		menuOpen = false;
 		buryNote = '';
 		leechNote = '';
 		newLeeches = 0;
@@ -962,6 +1135,13 @@ import type { Run } from '$lib/studycore/vacation';
 				if (dictation.sound === 'none' && item.virtual) return null;
 				return { ...base, dictation };
 			}
+			case 'speaking': {
+				if (!isEligible('speaking', entry, { language, hasSentence: false })) return null;
+				// No model never drops a speaking card (#136): the learner says it from the reading and records anyway.
+				const { audio, sound } = await resolveListening(item, entry);
+				const [accents, earlier] = await Promise.all([speakingAccents(entry, audio.speakText), firstKeptTake(item.entryId)]);
+				return { ...base, speaking: { audio, sound, accents, earlier } };
+			}
 			case 'read': {
 				// Exactly its own sentence (#184); one that is gone or blank drops the card.
 				const own = readSentenceOf(item.card ?? {}, entry.sentences);
@@ -992,6 +1172,39 @@ import type { Run } from '$lib/studycore/vacation';
 		const sound = listeningSound(audio, voice);
 		return { audio, sound, noSound: sound === 'none' ? { offline: !online, voiceOff: !audioSettings.deviceVoice } : null };
 	}
+
+	/** speakingAccents: the pitch accents of the reading a Japanese speaking card says (#182, #136); none on failure. */
+	async function speakingAccents(entry: Entry, said: string): Promise<PitchAccentPattern[]> {
+		if (!profileOf(entry.language).kana || !app.auth.token || !app.offline.online) return [];
+		try {
+			const pitch = await getEntryPitch(entry.id);
+			const reading = pitch.find((r) => r.reading === said) ?? pitch[0];
+			return reading ? accentPatterns(reading) : [];
+		} catch {
+			return [];
+		}
+	}
+
+	/** firstKeptTake: the first take of the word this person kept on this device (Keep my recordings, #136). */
+	async function firstKeptTake(entryId: number): Promise<KeptTake | null> {
+		const workspace = sessionWorkspaceId;
+		if (!session.recordings.on || workspace === null) return null;
+		return (await session.recordings.store?.first({ workspace, entryId })) ?? null;
+	}
+
+	/** speakingModel: the model clip of a speaking card, to compare a take with (an audio pack recording only). */
+	function speakingModel(audio: CardAudio): (() => Promise<Blob | null>) | undefined {
+		const clip = audio.clips[0];
+		if (clip === undefined) return undefined;
+		return async () => {
+			const url = await clipObjectUrl(session.caches.clips, clip.url);
+			return (await fetch(url)).blob();
+		};
+	}
+
+	// The latest take of the speaking card on screen (#136): kept on this device when the card is graded, if the
+	// person keeps recordings; otherwise it is only ever in memory.
+	let spokenTake: { key: string; blob: Blob } | null = null;
 
 	/** fetchHomophones asks once per entry for the words that sound the same; a failure only means none are shown. */
 	function fetchHomophones(entryId: number): void {
@@ -1146,7 +1359,11 @@ import type { Run } from '$lib/studycore/vacation';
 	const audioSettings = $derived(readAudioSettings(session.workspaces.current?.settings));
 	const dictationSettings = $derived(readDictationSettings(session.workspaces.current?.settings));
 	const currentAudio = $derived(
-		shownCard !== null && hearsFirst(shownCard.item)
+		shownCard !== null && shownCard.item.kind === 'speaking'
+			? shownCard.speaking !== undefined && shownCard.speaking.sound !== 'none'
+				? shownCard.speaking.audio
+				: null
+			: shownCard !== null && hearsFirst(shownCard.item)
 			? (shownCard.listening ?? shownCard.dictation) !== undefined && (shownCard.listening ?? shownCard.dictation)?.sound !== 'none'
 				? ((shownCard.listening ?? shownCard.dictation)?.audio ?? null)
 				: null
@@ -1574,6 +1791,14 @@ import type { Run } from '$lib/studycore/vacation';
 		void onCardDone({ suggested: null, meta: {} });
 	}
 
+	/** keepSpokenTake: a graded speaking card's last take goes to this device's kept recordings, if the person keeps them. */
+	function keepSpokenTake(item: FlowItem, workspaceId: number): void {
+		const take = spokenTake;
+		spokenTake = null;
+		if (item.kind !== 'speaking' || take === null || take.key !== `${index}:${item.cardId}` || !session.recordings.on) return;
+		void session.recordings.store?.keep({ workspace: workspaceId, entryId: item.entryId }, take.blob, new Date());
+	}
+
 	/**
 	 * submitGrade runs the extracted grade transaction with the card's
 	 * real kind as the mode. A virtual item creates its card first inside
@@ -1638,6 +1863,7 @@ import type { Run } from '$lib/studycore/vacation';
 			}
 			if (sessionWorkspaceId !== workspaceId) return;
 			buzzOnGrade(session.workspaces.current?.settings, value);
+			keepSpokenTake(item, workspaceId);
 
 			const result = step.recorded;
 			let recorded: AnswerEvent | null = null;
@@ -1783,6 +2009,12 @@ import type { Run } from '$lib/studycore/vacation';
 				playCurrent();
 				return;
 			}
+			// A speaking card (#136) plays its model with P before it is done too.
+			if (current.item.kind === 'speaking' && !isInteractive(event.target) && shortcuts.matches('study.play', event) && canSound(currentAudio)) {
+				event.preventDefault();
+				playCurrent();
+				return;
+			}
 			// A dictation card (#229) replays with P, or Alt+P from its field (study.play is a field shortcut); it counts.
 			if (current.item.kind === 'dictation' && shortcuts.matches('study.play', event) && canSound(currentAudio)) {
 				event.preventDefault();
@@ -1812,7 +2044,7 @@ import type { Run } from '$lib/studycore/vacation';
 	}
 
 	onMount(() => {
-		if (missingConfig) void goto('/study', { replaceState: true });
+		if (missingConfig) void goto('/study', { replace: true });
 	});
 
 	// The screen stays on while cards are being studied; it may sleep again at the end of the session and when
@@ -1847,110 +2079,76 @@ import type { Run } from '$lib/studycore/vacation';
 		<h1 class="visually-hidden">{t('study.session.title')}</h1>
 	{/if}
 	{#if missingConfig}
-		<p class="hint" role="status">{t('study.session.opening')}</p>
+		<Skeleton shape="text" label={t('study.session.opening')} />
 	{:else if workspaceMismatch}
-		<Section title={t('study.session.unavailable')} level={2}>
-			<p class="error" role="alert">{workspaceMismatch}</p>
-			<div class="actions"><Button href="/study" onclick={(e: MouseEvent) => backToStudy(e, true)}>{t('study.session.back')}</Button></div>
-		</Section>
+		<StateNote
+			kind="error"
+			level={2}
+			title={t('study.session.unavailable')}
+			text={workspaceMismatch}
+			action={{ label: t('study.session.back'), href: '/study', onclick: (e: MouseEvent) => backToStudy(e, true) }}
+		/>
 	{:else if loadError}
-		<Section title={t('study.session.unavailable')} level={2}>
-			<p class="error" role="alert">{loadError}</p>
-			<div class="actions">
-				<Button variant="primary" onclick={retryLoad}>{t('study.session.retry')}</Button>
-				<Button href="/study" onclick={(e: MouseEvent) => backToStudy(e, true)}>{t('study.session.back')}</Button>
-			</div>
-		</Section>
+		<StateNote kind="error" level={2} title={t('study.session.unavailable')} text={loadError} action={{ label: t('study.session.retry'), onclick: retryLoad }} />
+		<p class="back"><a class="back-link" href="/study" onclick={(e: MouseEvent) => backToStudy(e, true)}>{t('study.session.back')}</a></p>
 	{:else if noWorkspace}
-		<Section title={t('study.session.noWorkspace')} level={2}>
-			<p class="hint">{t('study.session.noWorkspaceText')}</p>
-			<div class="actions"><Button href="/study" onclick={(e: MouseEvent) => backToStudy(e, true)}>{t('study.session.back')}</Button></div>
-		</Section>
+		<StateNote
+			kind="no-workspace"
+			level={2}
+			title={t('study.session.noWorkspace')}
+			text={t('study.session.noWorkspaceText')}
+			action={{ label: t('study.session.back'), href: '/study', onclick: (e: MouseEvent) => backToStudy(e, true) }}
+		/>
 	{:else if loading}
-		<p class="hint" role="status">{t('study.session.loading')}</p>
+		<div class="loading"><Skeleton shape="text" count={4} label={t('study.session.loading')} /></div>
 	{:else if showGrammar}
 		<ReviewRound embedded onDone={grammarFinished} />
 	{:else if queue.length === 0 && sessionGrammarRuns.length === 0}
-		<Section title={focusMode ? t('study.focus.empty') : practiceMode !== null ? t('study.session.practiceEmpty') : t('study.session.empty')} level={2}>
-			<p class="hint">{focusMode ? t('study.focus.emptyText') : practiceMode !== null ? t('study.session.practiceEmptyText') : t('study.session.emptyText')}</p>
-			<div class="actions"><Button href="/study" onclick={(e: MouseEvent) => backToStudy(e, true)}>{t('study.session.back')}</Button></div>
-		</Section>
+		<StateNote
+			kind="empty"
+			level={2}
+			title={focusMode ? t('study.focus.empty') : practiceMode !== null ? t('study.session.practiceEmpty') : t('study.session.empty')}
+			text={focusMode ? t('study.focus.emptyText') : practiceMode !== null ? t('study.session.practiceEmptyText') : t('study.session.emptyText')}
+			action={{ label: t('study.session.back'), href: '/study', onclick: (e: MouseEvent) => backToStudy(e, true) }}
+		/>
 	{:else if (complete || queue.length === 0) && viewing === null}
-		<h1 class="summary-title">{t('study.session.complete')}</h1>
-		<Section>
-			<div class="stats">
+		<SessionDone
+			line={doneLine}
+			xpLine={doneXpLine}
+			split={doneSplit}
+			goal={goalView}
+			trouble={troubleRows}
+			next={doneNext}
+			leeches={newLeeches}
+			leechHref={`${flashcardsHref({ view: 'cards' })}?${LEECHES_QUERY}`}
+			still={!(app.theme.preview ?? app.theme.appearance).waterMotion}
+			homeLabel={t('study.done.home')}
+			homeHref={safeFrom(config.from)}
+			onhome={(e: MouseEvent) => backToStudy(e, false)}
+			onmore={() => startFollowUp(moreCardsConfig(config))}
+			onhard={troubleRows.length > 0 ? () => startFollowUp(hardOnesConfig(troubleRows.map((row) => row.cardId), config)) : undefined}
+			onback={steps.length > 0 ? () => void goBack() : undefined}
+		>
+			{#snippet notes()}
 				{#if recordsAsPractice}
-					<Stat value={formatNumber(sessionPractice.length)} label={t('study.session.practiceAnswers', { count: sessionPractice.length })} />
-				{:else}
-					<Stat value={formatNumber(sessionReviews.length)} label={t('study.session.reviews', { count: sessionReviews.length })} />
+					<p data-practice-unchanged>{t('study.session.practiceUnchanged')}</p>
 				{/if}
 				{#if sessionGrammarRuns.length > 0}
-					<Stat value={formatNumber(sessionGrammarRuns.length)} label={t('study.session.grammar', { count: sessionGrammarRuns.length })} />
+					<p>{t('study.done.grammar', { count: sessionGrammarRuns.length })}</p>
 				{/if}
 				{#if reshown > 0}
-					<Stat value={formatNumber(reshown)} label={t('study.session.reshows', { count: reshown })} />
+					<p>{t('study.done.reshown', { count: reshown })}</p>
 				{/if}
-				<Stat value={t('study.session.xpGained', { xp: formatNumber(sessionXp) })} label={t('study.session.xp')} />
-				<Stat value={formatNumber(progress.level)} label={t('study.session.level')} />
-			</div>
-			<ul class="breakdown" aria-label={t('study.session.xpByType')}>
-				{#each STUDY_KINDS as kind (kind)}
-					{#if kindXp[kind] > 0}
-						<li>{KIND_LABELS[kind]} <strong>+{kindXp[kind]}</strong></li>
-					{/if}
-				{/each}
-				{#if grammarXp > 0}
-					<li>{t('study.session.grammarXp')} <strong>+{grammarXp}</strong></li>
-				{/if}
-				{#if practiceXp > 0}
-					<li>{t('study.session.practiceXp')} <strong>+{practiceXp}</strong></li>
-				{/if}
-				{#if dailyBonusXp > 0}
-					<li>{t('study.session.dailyBonus')} <strong>+{dailyBonusXp}</strong></li>
-				{/if}
-			</ul>
-			{#if recordsAsPractice}
-				<p class="hint" data-practice-unchanged>{t('study.session.practiceUnchanged')}</p>
-			{/if}
-			{#if newLeeches > 0}
-				<p class="leeches" data-new-leeches>
-					{t('study.session.leech.summary', { count: newLeeches })}
-					<a href={`${flashcardsHref({ view: 'cards' })}?${LEECHES_QUERY}`}>{t('study.session.leech.show')}</a>
-				</p>
-			{/if}
-		</Section>
-		<Section>
-			<div
-				class="bar"
-				role="progressbar"
-				aria-label={t('study.session.progressLabel')}
-				aria-valuemin="0"
-				aria-valuemax={progress.xpForNext}
-				aria-valuenow={progress.xpInto}
-			>
-				<span style:width={`${(progress.xpInto / progress.xpForNext) * 100}%`}></span>
-			</div>
-			<p class="hint">
-				{t('study.session.xpToLevel', { into: progress.xpInto, next: progress.xpForNext, level: progress.level + 1 })}
-			</p>
-			<p class="streak">
-				<span aria-hidden="true">🔥</span> {t('study.session.streak')} <strong>{streak.current}</strong>
-				{t('study.session.streakDays', { count: streak.current })}
-			</p>
-			<Mascot level={progress.level} streak={streak.current} todayDone={streak.todayDone} size={72} />
-			<div class="actions">
-				<Button variant="primary" href={safeFrom(config.from)} onclick={(e: MouseEvent) => backToStudy(e, false)}>{t('study.session.done')}</Button>
-				{#if steps.length > 0}
-					<Button aria-keyshortcuts={ariaKeys(shortcuts.keysOf('study.back'))} onclick={() => void goBack()}>{t('study.session.regrade.summaryBack')}</Button>
-				{/if}
-			</div>
-		</Section>
+			{/snippet}
+		</SessionDone>
 	{:else if viewing !== null || currentItem !== undefined}
 		{@const item = shownCard?.item ?? viewing?.item ?? currentItem!}
 		{@const kindLabel = KIND_TASK_LABELS[item.kind]}
 		<StudyFace
 			{kindLabel}
 			onend={() => backToStudy(null, true)}
+			onmenu={menuCard !== null ? openMenu : undefined}
+			{menuOpen}
 			{...deckAndLevel(item)}
 			cardLabel={t('study.session.cardLabel', { kind: kindLabel })}
 			headingLabel={t('study.session.cardHeading', {
@@ -2060,14 +2258,6 @@ import type { Run } from '$lib/studycore/vacation';
 					<Button variant="plain" aria-keyshortcuts="Escape" onclick={() => void leaveBack()}
 						>{t('study.session.regrade.return')}</Button
 					>
-				{:else if resolved !== null && resolved.item.virtual !== true && !offlineSession}
-					<Button
-						variant="plain"
-						aria-label={t('study.session.suspendLabel')}
-						aria-keyshortcuts={ariaKeys(shortcuts.keysOf('study.suspend'))}
-						disabled={!canSuspend}
-						onclick={() => void suspendCurrent()}>{t('study.session.suspend')}</Button
-					>
 				{/if}
 			{/snippet}
 
@@ -2152,7 +2342,8 @@ import type { Run } from '$lib/studycore/vacation';
 							audio={current.listening.audio}
 							sound={current.listening.sound}
 							noSound={current.listening.noSound}
-							onPlay={playCurrent}
+							onPlay={(rate) => playCurrent(rate)}
+							loadModel={current.listening.sound === 'clip' ? speakingModel(current.listening.audio) : undefined}
 							onSkip={viewing === null && !current.item.virtual ? () => void skipListening(current.item) : undefined}
 							homophones={homophones[String(current.entry.id)] ?? null}
 						/>
@@ -2169,7 +2360,24 @@ import type { Run } from '$lib/studycore/vacation';
 							noSound={current.dictation.noSound}
 							settings={dictationSettings}
 							onPlay={(rate) => playCurrent(rate)}
+							loadModel={current.dictation.sound === 'clip' ? speakingModel(current.dictation.audio) : undefined}
 							onSkip={viewing === null && !current.item.virtual ? () => void skipListening(current.item) : undefined}
+						/>
+					{:else if current.item.kind === 'speaking' && current.speaking !== undefined}
+						{@const spoken = current.speaking}
+						{@const takeKey = `${index}:${current.item.cardId}`}
+						<SpeakingCard
+							item={current.item}
+							entry={current.entry}
+							revealed={done}
+							onDone={onCardDone}
+							sound={spoken.sound}
+							onPlay={() => playCurrent()}
+							loadModel={spoken.sound === 'clip' ? speakingModel(spoken.audio) : undefined}
+							accents={spoken.accents}
+							kept={session.recordings.on}
+							earlier={spoken.earlier}
+							onTake={viewing === null ? (blob) => (spokenTake = { key: takeKey, blob }) : undefined}
 						/>
 					{:else if current.item.kind === 'tone'}
 						<ToneCard
@@ -2185,6 +2393,39 @@ import type { Run } from '$lib/studycore/vacation';
 			{/if}
 		</StudyFace>
 	{/if}
+	{#if menuCard !== null}
+		{@const entry = menuCard.entry}
+		{@const last = lastStep}
+		{@const seen = reviewCountFor(menuCard.item.cardId, [...reviews, ...sessionReviews])}
+		<CardMenu
+			bind:open={menuOpen}
+			word={entry.written}
+			wordLang={entry.language}
+			line={`${KIND_TASK_LABELS[menuCard.item.kind]} · ${seen > 0 ? t('study.menu.seen', { count: seen }) : t('study.menu.new')}`}
+			{entry}
+			undo={last !== undefined && last.grade !== null && backAt === null
+				? t('study.menu.undoSub', { grade: GRADE_NAMES[last.grade], word: last.shown.entry.written })
+				: null}
+			editHref={offlineSession ? null : `/entry/${entry.id}?edit=1`}
+			entryHref={`/entry/${entry.id}`}
+			canBury={canSuspend}
+			canSuspend={canSuspend}
+			canReport={!offlineSession}
+			onundo={() => void goBack()}
+			onbury={() => void buryCurrent()}
+			onsuspend={() => void suspendCurrent()}
+			onreported={(sent) => {
+				if (sent) gradedMessage = t('study.menu.reported');
+			}}
+		/>
+	{/if}
+	{#if buryUndo !== null}
+		<UndoStrip
+			message={t('study.menu.buried')}
+			onaction={() => void undoBury()}
+			ondismiss={() => (buryUndo = null)}
+		/>
+	{/if}
 	<!-- Always present: each grade is announced once, after its card has gone. -->
 	<p class="graded visually-hidden" role="status" aria-live="polite">{gradedMessage}</p>
 </div>
@@ -2195,10 +2436,22 @@ import type { Run } from '$lib/studycore/vacation';
 		padding: 0;
 	}
 
-	.summary-title {
-		margin: 0 0 var(--space-4);
-		font-size: var(--font-size-xl);
-		font-weight: var(--weight-strong);
+	.loading {
+		max-width: 34rem;
+		margin: var(--space-6) auto 0;
+	}
+
+	.back {
+		margin: 0;
+		text-align: center;
+	}
+
+	.back-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--hit);
+		color: var(--reading-accent);
+		font-weight: var(--weight-bold);
 	}
 
 	.hint {
@@ -2219,8 +2472,6 @@ import type { Run } from '$lib/studycore/vacation';
 		margin: 0;
 		color: var(--readable-bad);
 		font-weight: var(--weight-strong);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
 	}
 
 	.card-state {
@@ -2229,74 +2480,4 @@ import type { Run } from '$lib/studycore/vacation';
 		justify-items: start;
 	}
 
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		margin-top: var(--space-4);
-	}
-
-	.stats {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-4) var(--space-6);
-	}
-
-	.breakdown {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-4);
-		margin: var(--space-4) 0 0;
-		padding: 0;
-		list-style: none;
-		font-size: var(--font-size-s);
-		color: var(--readable-muted);
-	}
-
-	.breakdown strong {
-		color: var(--text);
-		font-weight: var(--weight-medium);
-	}
-
-	.bar {
-		height: 3px;
-		max-width: 20rem;
-		margin-bottom: var(--space-2);
-		border-radius: 3px;
-		background: var(--raised);
-		overflow: hidden;
-	}
-
-	.bar span {
-		display: block;
-		height: 100%;
-		background: var(--accent);
-	}
-
-	.streak {
-		margin: var(--space-3) 0;
-	}
-
-	.leeches {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-2);
-		margin: var(--space-3) 0 0;
-	}
-
-	.leeches a {
-		display: inline-flex;
-		align-items: center;
-		min-height: var(--hit);
-	}
-
-	@media (forced-colors: active) {
-		.bar {
-			outline: 1px solid CanvasText;
-		}
-		.bar span {
-			forced-color-adjust: none;
-			background: Highlight;
-		}
-	}
 </style>

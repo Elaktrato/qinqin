@@ -1,11 +1,11 @@
 // What a weight change would do to the schedule, computed before it is
 // applied, and the gate that decides whether it may be applied.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import type { HeldOut } from './optimize';
-import { isValidReview, scheduleFor, sortedReviews } from '$lib/studycore/scheduler';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
-import type { StudyContext } from '$lib/studycore/studyContext';
+import { isValidReview, scheduleFor, sortedReviews } from '#lib/studycore/scheduler.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+import type { StudyContext } from '#lib/studycore/studyContext.ts';
 
 const DAY = 86_400_000;
 const MOVED = 10;

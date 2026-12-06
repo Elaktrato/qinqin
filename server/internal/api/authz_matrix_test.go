@@ -681,6 +681,7 @@ var authzProbes = map[string][]authzProbe{
 	"POST /api/library/upload":                  {{path: "/api/library/upload", form: map[string]string{"workspace": "{wsB}"}, file: "epub"}},
 	"POST /api/library/import":                  {{path: "/api/library/import", form: map[string]string{"workspace": "{wsB}", "kind": "paste", "text": "你好。", "title": "taken"}}},
 	"GET /api/library/books":                    {{path: "/api/library/books?workspace={wsB}"}},
+	"GET /api/shared-notes":                     {{path: "/api/shared-notes?workspace={wsB}"}},
 	"POST /api/library/sources/{source}/import": {{path: "/api/library/sources/stub/import", body: `{"sourceId":"x1","workspaceId":{wsB}}`}},
 	"POST /api/library/read-next":               {{path: "/api/library/read-next", body: `{"workspace":{wsB},"known":[]}`}},
 	"GET /api/rows":                             {{path: "/api/rows?workspace={wsB}"}},
@@ -800,12 +801,19 @@ var authzProbes = map[string][]authzProbe{
 	"PUT /api/rows/{key}":                  {{path: "/api/rows/known:1?workspace={wsB}", body: `{"id":"taken"}`}},
 	// Dictionaries (#318): bob's personal dictionary is none of alice's; the
 	// group routes like the members list.
-	"DELETE /api/account/dictionaries/{id}": {{path: "/api/account/dictionaries/{dictB}"}, {path: "/api/account/dictionaries/{gdictB}"}},
-	"GET /api/groups/{id}/dictionaries":     {{path: "/api/groups/{grpB}/dictionaries"}, {path: "/api/groups/{grpC}/dictionaries", want: 403}},
-	"POST /api/groups/{id}/dictionaries":    {{path: "/api/groups/{grpB}/dictionaries", body: `{}`}, {path: "/api/groups/{grpC}/dictionaries", body: `{}`, want: 403}},
+	"DELETE /api/account/dictionaries/{id}":    {{path: "/api/account/dictionaries/{dictB}"}, {path: "/api/account/dictionaries/{gdictB}"}},
+	"GET /api/groups/{id}/dictionaries":        {{path: "/api/groups/{grpB}/dictionaries"}, {path: "/api/groups/{grpC}/dictionaries", want: 403}},
+	"POST /api/groups/{id}/dictionaries":       {{path: "/api/groups/{grpB}/dictionaries", body: `{}`}, {path: "/api/groups/{grpC}/dictionaries", body: `{}`, want: 403}},
+	"POST /api/groups/{id}/dictionaries/check": {{path: "/api/groups/{grpB}/dictionaries/check", body: `{}`}, {path: "/api/groups/{grpC}/dictionaries/check", body: `{}`, want: 403}},
 	"DELETE /api/groups/{id}/dictionaries/{dictId}": {{path: "/api/groups/{grpB}/dictionaries/{gdictB}"}, {path: "/api/groups/{grpC}/dictionaries/{gdictB}", want: 403},
 		{path: "/api/groups/{grpA}/dictionaries/{gdictB}"}, {path: "/api/groups/{grpA}/dictionaries/{dictB}"}},
 	"DELETE /api/rows/{key}": {{path: "/api/rows/known:1?workspace={wsB}"}},
+
+	// The Anki import (#60): bob's workspace, or a deck id alice does not have, is 404.
+	"POST /api/import/anki/preview": {{path: "/api/import/anki/preview", form: map[string]string{"workspace": "{wsB}"}},
+		{path: "/api/import/anki/preview", form: map[string]string{"workspace": "{wsA}", "deck": "d-bob"}}},
+	"POST /api/import/anki": {{path: "/api/import/anki", form: map[string]string{"workspace": "{wsB}"}},
+		{path: "/api/import/anki", form: map[string]string{"workspace": "{wsA}", "deck": "d-bob"}}},
 }
 
 // authzLeakPaths are reads whose answer would show bob's data if a per-user

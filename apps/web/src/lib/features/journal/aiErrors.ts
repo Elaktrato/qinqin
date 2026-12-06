@@ -2,9 +2,9 @@
 // (docs/contracts/auth/errors.json; apiError.*, with the AI routes' own wording for codes the auth routes word
 // differently), never the server's English message. Messages never contain the API key.
 
-import { API_ERROR_KEYS } from '$lib/api/apiErrors';
-import { ApiError, apiErrorBody, isWorkspaceGoneResponse } from '$lib/api/client';
-import { t, type MessageKey } from '$lib/i18n';
+import { API_ERROR_KEYS } from '#lib/api/apiErrors.ts';
+import { ApiError, apiErrorBody, isWorkspaceGoneResponse } from '#lib/api/client.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 
 export interface AiErrorView {
 	text: string;

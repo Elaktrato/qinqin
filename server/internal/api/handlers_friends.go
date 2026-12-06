@@ -4,12 +4,14 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"strconv"
 	"strings"
 	"time"
 
 	"qinqin/internal/auth"
 	"qinqin/internal/friends"
 	"qinqin/internal/model"
+	"qinqin/internal/notify"
 	"qinqin/internal/permissions"
 	"qinqin/internal/studyday"
 )
@@ -327,9 +329,14 @@ func (s *server) handleFriendRequest(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	markSocialChecked(r)
-	if _, err := st.Request(ctx, u.ID, target, label); err != nil && !errors.Is(err, friends.ErrTooMany) {
+	became, err := st.Request(ctx, u.ID, target, label)
+	if err != nil && !errors.Is(err, friends.ErrTooMany) {
 		writeInternal(w, r)
 		return
+	}
+	if err == nil && target != 0 && !became {
+		// The inbox (#365): the person asked sees the request (a repeat moves it up).
+		s.inboxAdd(ctx, target, notify.Event{Kind: notify.FriendRequest, Actor: u.ID, Key: "friendRequest:" + strconv.FormatInt(u.ID, 10), Count: 1})
 	}
 	writeJSON(w, http.StatusAccepted, map[string]any{})
 }
@@ -471,6 +478,10 @@ func (s *server) handleNudgeFriend(w http.ResponseWriter, r *http.Request) {
 	if err := s.friendsStore().Nudge(r.Context(), u.ID, id, in.Kind); err != nil {
 		s.friendsFail(w, r, err)
 		return
+	}
+	// The inbox (#365): a cheer, unless the friend muted the sender (then nothing arrives, as with the banner).
+	if muted, err := s.friendsStore().Muted(r.Context(), id, u.ID); err == nil && !muted {
+		s.inboxAdd(r.Context(), id, notify.Event{Kind: notify.Cheer, Actor: u.ID, Phase: in.Kind, Key: "cheer:" + strconv.FormatInt(u.ID, 10), Count: 1})
 	}
 	w.WriteHeader(http.StatusNoContent)
 }

@@ -4,7 +4,7 @@ import { DEFAULT_W } from './fsrsParams';
 import { scheduleAt, scheduleFor, scheduleTimeline } from './scheduler';
 import { clockFromRuns, IDENTITY_CLOCK, type StudyClock } from './studyClock';
 import type { ReviewEvent } from './types';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 const DAY = 86_400_000;
 const T0 = Date.parse('2026-01-05T08:00:00Z');

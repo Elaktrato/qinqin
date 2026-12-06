@@ -41,6 +41,10 @@ describe('withReminderSettings', () => {
 		expect(next.kinds).toEqual({ due: false, other: 1, goal: false });
 		expect(next.channels).toEqual({ email: true, push: true });
 	});
+	it('merges the people switches (#365) into what is stored', () => {
+		const next = withReminderSettings({ version: 1, people: { cheers: false, later: true } }, { people: { social: false } });
+		expect(next.people).toEqual({ cheers: false, later: true, social: false });
+	});
 	it('writes times cleaned and quiet as given (null is none)', () => {
 		const next = withReminderSettings(null, { times: ['19:00', '07:00', 'x'], quiet: null });
 		expect(next.times).toEqual(['07:00', '19:00']);

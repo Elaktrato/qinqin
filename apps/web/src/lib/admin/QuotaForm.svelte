@@ -1,8 +1,8 @@
 <script lang="ts">
 	// One quota's limits (#317): a megabyte field per key (empty: not set, 0: no limit). Saving all-empty removes it.
-	import { QUOTA_KEYS, type QuotaKey, type QuotaLimits } from '$lib/api/adminStorage';
-	import { t } from '$lib/i18n';
-	import { Button, Field } from '$lib/ui';
+	import { QUOTA_KEYS, type QuotaKey, type QuotaLimits } from '#lib/api/adminStorage.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Field } from '#lib/ui/index.ts';
 	import { QUOTA_KEY_LABELS, limitText, parseLimits } from './quotaView';
 
 	type Props = { limits: QuotaLimits; busy: boolean; onsave: (limits: QuotaLimits) => void; testid?: string };

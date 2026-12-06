@@ -3,9 +3,12 @@
 // name in the full list (never the book's title) and the packs, measures again on request and removes older safety copies.
 
 import { expect, test } from '../support/fixtures';
+import { signInPage } from '../support/api';
+import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { addBook } from '../support/study';
 import { msg, msgPattern } from '../support/messages';
+import { confirmAsAdmin } from '../support/adminConfirm';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
@@ -14,9 +17,9 @@ test('an administrator sees where the disk space goes', async ({ page, admin, le
 	// Another spec on this worker's server may have scanned already (the dashboard starts one); a report up to 10
 	// minutes old is reused, so ask for a fresh one that sees this book.
 	await admin.post('/api/admin/storage/refresh', {});
-	await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
+	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	await page.goto('/settings?tab=admin&section=storage');
-	await expect(page.getByRole('heading', { name: msg('admin.storage.title'), exact: true }).first()).toBeVisible();
+	await expect(page.getByRole('heading', { name: msg('admin.section.storage'), level: 1 })).toBeVisible();
 
 	// The page polls the running scan until the report is there.
 	const scan = page.getByTestId('storage-scan');
@@ -42,7 +45,8 @@ test('an administrator sees where the disk space goes', async ({ page, admin, le
 	await expect(scan).toHaveText(msgPattern('admin.storage.scan.done'), { timeout: 30_000 });
 
 	// Nobody restored anything: there is no older copy to remove.
-	await page.getByRole('button', { name: msg('admin.storage.prune') }).click();
+	await page.getByRole('button', { name: new RegExp(`^${msg('admin.storage.prune')}`) }).click();
+	await confirmAsAdmin(page, msg('admin.storage.prune.title'), msg('admin.storage.prune'));
 	await expect(page.getByRole('status').filter({ hasText: msg('admin.storage.prunedNone') })).toBeVisible();
 	await expectNoSidewaysScroll(page, 'Settings → Admin → Storage after the actions');
 });

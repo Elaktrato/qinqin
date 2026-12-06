@@ -217,6 +217,33 @@
     "code": "theme_invalid"
    },
    "quota": ""
+  },
+  {
+   "name": "anki",
+   "route": "POST /api/import/anki",
+   "field": "file",
+   "optional": false,
+   "maxBytes": 134217728,
+   "types": [
+    "zip",
+    "text"
+   ],
+   "fields": [
+    "workspace",
+    "mapping",
+    "deck"
+   ],
+   "storage": "disk",
+   "totalSeconds": 1800,
+   "tooLarge": {
+    "status": 413,
+    "code": "too_large"
+   },
+   "badType": {
+    "status": 415,
+    "code": "anki_import_unsupported"
+   },
+   "quota": ""
   }
  ],
  "archives": {
@@ -246,6 +273,12 @@
     "maxEntries": 10000,
     "maxEntry": 67108864,
     "maxTotal": 2147483648,
+    "maxRatio": 200
+   },
+   "anki": {
+    "maxEntries": 100000,
+    "maxEntry": 536870912,
+    "maxTotal": 4294967296,
     "maxRatio": 200
    }
   }

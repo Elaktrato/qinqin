@@ -21,6 +21,20 @@ describe('FlowRun: one pass through a lesson (#222)', () => {
 		expect(run.progress).toBe(1);
 	});
 
+	it('position: the step being shown and the steps planned so far (a test question "7 of 20", #360)', () => {
+		const run = new FlowRun([q('a'), q('b'), q('c')], { retry: false });
+		expect(run.position).toEqual({ n: 1, of: 3 });
+		run.answer('x');
+		run.next();
+		expect(run.position).toEqual({ n: 2, of: 3 });
+		run.answer('b!');
+		run.next();
+		run.answer('c!');
+		run.next();
+		expect(run.done).toBe(true);
+		expect(run.position).toEqual({ n: 3, of: 3 });
+	});
+
 	it('a wrong answer comes back once at the end (lessons); a second answer to one question is ignored', () => {
 		const run = new FlowRun([q('a'), q('b')], { retry: true });
 		expect(run.answer('x')).toBe(false);

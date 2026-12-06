@@ -6,7 +6,7 @@
 // class a component creates for its own lifetime.
 
 import { untrack } from 'svelte';
-import type { Session } from '$lib/context/session.svelte';
+import type { Session } from '#lib/context/session.svelte.ts';
 
 /** The key of a widget's value in one scope (a workspace id, or a widget's own scope string). */
 function heldKey(widget: string, scope: string | number): string {

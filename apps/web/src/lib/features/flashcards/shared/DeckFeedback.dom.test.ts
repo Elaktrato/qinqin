@@ -1,10 +1,10 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { installCatalogue, resetCatalogue } from '$lib/i18n';
-import en from '$lib/i18n/messages/en.json';
+import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
+import en from '#lib/i18n/messages/en.json';
 
-vi.mock('$lib/api/sharedDecks', () => ({
+vi.mock('#lib/api/sharedDecks.ts', () => ({
 	deckComments: vi.fn(),
 	addDeckComment: vi.fn(),
 	editDeckComment: vi.fn(),
@@ -13,7 +13,7 @@ vi.mock('$lib/api/sharedDecks', () => ({
 	unrateSharedDeck: vi.fn()
 }));
 
-import { addDeckComment, deckComments, deleteDeckComment, rateSharedDeck, unrateSharedDeck, type DeckComment } from '$lib/api/sharedDecks';
+import { addDeckComment, deckComments, deleteDeckComment, rateSharedDeck, unrateSharedDeck, type DeckComment } from '#lib/api/sharedDecks.ts';
 import DeckFeedback from './DeckFeedback.svelte';
 
 const comment = (over: Partial<DeckComment> = {}): DeckComment => ({
@@ -48,10 +48,11 @@ afterEach(() => {
 	vi.clearAllMocks();
 });
 
-describe('DeckFeedback (#336)', () => {
-	it('shows the average, the importers and the comments with the author reply', async () => {
+describe('DeckFeedback (#336; #364 DeckShared board)', () => {
+	it('shows the average as stars, the importers and the comments with the author reply', async () => {
 		render(DeckFeedback, { context: ctx.context, props: props() });
-		expect(screen.getByText(/4 out of 5 · 1 rating · Imported by 2 people/)).toBeTruthy();
+		expect(screen.getByRole('img', { name: '4 out of 5' })).toBeTruthy();
+		expect(screen.getByText('1 rating · Imported by 2 people')).toBeTruthy();
 		await screen.findByText('ann (author)', { exact: false });
 		expect(screen.getByText('Thanks')).toBeTruthy();
 		// Someone else's comment: report, no edit.
@@ -63,21 +64,22 @@ describe('DeckFeedback (#336)', () => {
 		vi.mocked(rateSharedDeck).mockResolvedValue({ rating: { average: 4.5, count: 2 }, myRating: 5 });
 		vi.mocked(unrateSharedDeck).mockResolvedValue({ rating: { average: 4, count: 1 }, myRating: null });
 		render(DeckFeedback, { context: ctx.context, props: props() });
-		const stars = screen.getByRole('group', { name: 'Your rating' });
-		await fireEvent.click(within(stars).getByRole('button', { name: '5 stars' }));
+		const stars = screen.getByRole('radiogroup', { name: 'Your rating' });
+		await fireEvent.click(within(stars).getByRole('radio', { name: '5 stars' }));
 		expect(rateSharedDeck).toHaveBeenCalledWith(7, 5);
-		await screen.findByText(/4.5 out of 5 · 2 ratings/);
-		expect(within(stars).getByRole('button', { name: '5 stars' }).getAttribute('aria-pressed')).toBe('true');
+		await screen.findByText('2 ratings · Imported by 2 people');
+		expect(within(stars).getByRole('radio', { name: '5 stars' }).getAttribute('aria-checked')).toBe('true');
 		await fireEvent.click(screen.getByRole('button', { name: 'Remove my rating' }));
 		expect(unrateSharedDeck).toHaveBeenCalledWith(7);
-		await screen.findByText(/4 out of 5 · 1 rating/);
+		await screen.findByText('1 rating · Imported by 2 people');
 	});
 
 	it('formats the average in the format locale (#376)', () => {
 		installCatalogue('en', en, 'de');
 		try {
 			render(DeckFeedback, { context: ctx.context, props: props({ rating: { average: 4.5, count: 2 } }) });
-			expect(screen.getByText(/4,5 out of 5 · 2 ratings/)).toBeTruthy();
+			expect(screen.getByText('4,5')).toBeTruthy();
+			expect(screen.getByRole('img', { name: '4,5 out of 5' })).toBeTruthy();
 		} finally {
 			resetCatalogue();
 		}
@@ -86,7 +88,7 @@ describe('DeckFeedback (#336)', () => {
 	it('before an import there are no stars and no comment box', async () => {
 		render(DeckFeedback, { context: ctx.context, props: props({ imported: false }) });
 		expect(screen.getByText('Import this deck to rate it and comment on it.')).toBeTruthy();
-		expect(screen.queryByRole('group', { name: 'Your rating' })).toBeNull();
+		expect(screen.queryByRole('radiogroup', { name: 'Your rating' })).toBeNull();
 		expect(screen.queryByRole('button', { name: 'Write a comment' })).toBeNull();
 	});
 
@@ -107,20 +109,20 @@ describe('DeckFeedback (#336)', () => {
 		vi.mocked(addDeckComment).mockResolvedValue(comment({ id: 4, userId: 1, replyTo: 1 }));
 		render(DeckFeedback, { context: ctx.context, props: props({ mine: true }) });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Reply' }));
-		expect(screen.queryByRole('group', { name: 'Your rating' })).toBeNull();
+		expect(screen.queryByRole('radiogroup', { name: 'Your rating' })).toBeNull();
 		await fireEvent.input(screen.getByLabelText('Your reply'), { target: { value: 'Thank you' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Post' }));
 		await waitFor(() => expect(addDeckComment).toHaveBeenCalledWith(7, 'Thank you', 1));
 	});
 
-	it('the writer deletes their own comment after confirming; a hidden one is marked', async () => {
+	it('the writer deletes their own comment after a confirm sheet; a hidden one is marked', async () => {
 		vi.mocked(deckComments).mockResolvedValue([comment({ userId: 1, hidden: true })]);
 		vi.mocked(deleteDeckComment).mockResolvedValue();
 		render(DeckFeedback, { context: ctx.context, props: props() });
 		await screen.findByText('A moderator hid this comment. Only you can see it.');
 		await fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
-		const confirm = screen.getByRole('group', { name: 'Delete' });
-		await fireEvent.click(within(confirm).getByRole('button', { name: 'Delete' }));
+		const sheet = await screen.findByRole('dialog', { name: 'Delete this comment and its replies?' });
+		await fireEvent.click(within(sheet).getByRole('button', { name: 'Delete' }));
 		await waitFor(() => expect(deleteDeckComment).toHaveBeenCalledWith(7, 1));
 	});
 });

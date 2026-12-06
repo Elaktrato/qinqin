@@ -4,7 +4,7 @@
 // `reviews` only); EXP, the streak and the activity cell `practice` count it.
 // Pure.
 
-import type { StudyEvent } from '$lib/events';
+import type { StudyEvent } from '#lib/events/index.ts';
 import { compareById, instantOf } from './reviewOrder';
 import { liveReviews } from './replaced';
 import { parseReviewPayload } from './reviewParse';

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { FakeCacheStorage } from '../../testing/fakeCaches';
 import { writePushTexts } from './pushTexts';
-import { startWorker, type FetchEv, type SwEv, type SwScope } from './worker';
+import { shellLists, startWorker, type FetchEv, type SwEv, type SwScope } from './worker';
 
 const ORIGIN = 'https://qinqin.example';
 
@@ -144,5 +144,31 @@ describe('startWorker with a fake ServiceWorkerGlobalScope', () => {
 		await Promise.all(waited);
 		expect(close).toHaveBeenCalled();
 		expect(scope.clients.openWindow).toHaveBeenCalledWith(`${ORIGIN}/study`);
+	});
+});
+
+describe('shellLists from $app/manifest', () => {
+	it('makes the hashed files and the static files root-relative URLs', () => {
+		const lists = shellLists(
+			[{ path: '_app/immutable/entry/start.Ab1.js' }, { path: '_app/immutable/assets/0.Cd2.css' }],
+			[{ path: 'manifest.webmanifest' }, { path: 'icons/icon-192.png' }]
+		);
+		expect(lists).toEqual({
+			build: ['/_app/immutable/entry/start.Ab1.js', '/_app/immutable/assets/0.Cd2.css'],
+			files: ['/manifest.webmanifest', '/icons/icon-192.png']
+		});
+	});
+	it('leaves the licence texts and stray .DS_Store files out of the shell, in any case', () => {
+		const { files } = shellLists(
+			[],
+			[{ path: 'ARPHICPL.TXT' }, { path: 'licences/OFL.txt' }, { path: '.DS_Store' }, { path: 'icons/.DS_Store' }, { path: 'favicon.png' }]
+		);
+		expect(files).toEqual(['/favicon.png']);
+	});
+	it('keeps a path that already starts with a slash as it is', () => {
+		expect(shellLists([{ path: '/_app/immutable/a.js' }], [{ path: '/favicon.png' }])).toEqual({
+			build: ['/_app/immutable/a.js'],
+			files: ['/favicon.png']
+		});
 	});
 });

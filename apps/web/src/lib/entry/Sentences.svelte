@@ -1,17 +1,18 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { glossLang, readingLang, studyLang } from '$lib/i18n/lang';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { t } from '#lib/i18n/index.ts';
+	import { glossLang, readingLang, studyLang } from '#lib/i18n/lang.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { Snippet } from 'svelte';
-	import type { Sentence, SentenceAi } from '$lib/api/types';
-	import { aiMark } from '$lib/api/examples';
-	import { markTerm } from '$lib/entry/markTerm';
-	import AiTag from '$lib/components/AiTag.svelte';
-	import SentenceCredit from '$lib/entry/SentenceCredit.svelte';
-	import SentenceSource from '$lib/entry/SentenceSource.svelte';
-	import { sourceText } from '$lib/entry/sentenceSource';
-	import ShareButton from '$lib/entry/ShareButton.svelte';
-	import { creditText, sentenceShareText } from '$lib/entry/shareText';
+	import type { Sentence, SentenceAi } from '#lib/api/types.ts';
+	import { aiMark } from '#lib/api/examples.ts';
+	import { markTerm } from '#lib/entry/markTerm.ts';
+	import AiTag from '#lib/components/AiTag.svelte';
+	import SentenceCredit from '#lib/entry/SentenceCredit.svelte';
+	import SentenceSource from '#lib/entry/SentenceSource.svelte';
+	import { sourceText } from '#lib/entry/sentenceSource.ts';
+	import ShareButton from '#lib/entry/ShareButton.svelte';
+	import { creditText, sentenceShareText } from '#lib/entry/shareText.ts';
+	import SectionHeading from '#lib/ui/SectionHeading.svelte';
 
 	let {
 		sentences,
@@ -56,7 +57,7 @@
 
 {#if sentences.length > 0}
 	<section class="sentences" aria-labelledby="sentences-heading">
-		<h2 id="sentences-heading" tabindex="-1">{t('entry.page.examples')}</h2>
+		<SectionHeading id="sentences-heading" focusable text={t('entry.page.examples')} />
 		<ul>
 			{#each sentences as sentence (sentence.id)}
 				{@const mark = aiMark(sentence.ai)}
@@ -94,15 +95,8 @@
 		gap: var(--space-2);
 	}
 
-	.sentences h2,
 	.sentences ul {
 		margin: 0;
-	}
-
-	.sentences h2 {
-		font-size: var(--font-size-label);
-		font-weight: var(--weight-medium);
-		color: var(--readable-muted);
 	}
 
 	.sentences ul {

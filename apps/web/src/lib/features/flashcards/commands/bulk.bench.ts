@@ -5,8 +5,8 @@
 //   npx vitest bench --run --project 'unit*' src/lib/features/flashcards/commands/bulk.bench.ts
 import { describe, test, vi, type BenchFn } from 'vitest';
 
-import { newSession, studyContext } from '$lib/testing/context';
-import { WORKSPACE_ID, card, deck, fakeStorage, isPush, itemsOf, jsonResponse, pluginRow, rawResponse } from '$lib/testing/studyFetch';
+import { newSession, studyContext } from '#lib/testing/context.ts';
+import { WORKSPACE_ID, card, deck, fakeStorage, isPush, itemsOf, jsonResponse, pluginRow, rawResponse } from '#lib/testing/studyFetch.ts';
 import { bulkCards, bulkRestore } from './bulk';
 
 const CARDS = 20_000;

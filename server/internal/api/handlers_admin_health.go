@@ -23,6 +23,9 @@ type healthState struct {
 	mu        sync.Mutex
 	repairing map[string]bool
 	done      chan string // test hook: receives a repair's name when it ends
+	// dial replaces the post-quantum check's connection to the public
+	// address (test hook; nil: the network guard's dialer).
+	dial func(ctx context.Context, network, addr string) (net.Conn, error)
 }
 
 // WithPackRoots names the seed roots (QINQIN_PACKS or plugins/data and its
@@ -88,7 +91,7 @@ func (s *server) handleAdminHealth(w http.ResponseWriter, r *http.Request) {
 	}
 	s.health.run.Lock()
 	rep := doctor.Run(r.Context(), doctor.Env{DB: s.db, DataDir: s.dataDir, Roots: s.packRoots, Getenv: os.Getenv,
-		Now: s.now, Mode: doctor.Quick, Request: s.requestView(r)})
+		Now: s.now, Mode: doctor.Quick, Request: s.requestView(r), Dial: s.health.dial})
 	s.health.run.Unlock()
 	if r.Context().Err() != nil {
 		return

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { Fit } from '../fsrs/evaluate';
-	import { t } from '$lib/i18n';
-	import { formatNumber } from '$lib/i18n/format';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
 	import { LOW_DATA_LABELLED, MIN_LABELLED, type OptimizeResult } from '../fsrs/optimize';
-	import { Button, Section } from '$lib/ui';
+	import { Button, Section } from '#lib/ui/index.ts';
 
 	let {
 		labelled,

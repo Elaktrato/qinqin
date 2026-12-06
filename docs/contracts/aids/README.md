@@ -1,6 +1,6 @@
-# Visual aids (#212, #276)
+# Visual aids (#212, #276, #281)
 
-Pictures, tone colours, character anatomy, grammar diagrams and word maps: aids that add colour, shape and pictures to
+Pictures, tone colours, character anatomy, grammar diagrams, word maps and pitch-accent lines: aids that add colour, shape and pictures to
 words and sentences, each switched on or off per workspace. Spec: `docs/superpowers/specs/2026-11-26-visual-aids-design.md`. Fixtures
 `{"version":1,"rule":"aids/<name>", ...}`, decoded by `apps/web/src/lib/aids/aids.contract.test.ts` (and `diagrams.json` by `aids/diagrams.test.ts` and the Go grammar package). There is no new
 row: the data is what a client already has (the images packs of #216, the components packs of #71, the dictionary's
@@ -10,15 +10,16 @@ readings, glosses and cross-references, the grammar packs), plus one route for t
 ## The setting (`visual-aids.json`)
 
 The workspace-settings key `visualAids` (`settings/`): `{<aid>: boolean}` with the aids `pictures`, `toneColors`, `toneContour`,
-`anatomy`, `grammarDiagrams` and `wordMaps` (#276). **Defaults: all on** (a picture shows only where an installed images
+`anatomy`, `grammarDiagrams`, `wordMaps` (#276) and `pitchAccent` (#281). **Defaults: all on** (a picture shows only where an installed images
 pack maps the word, anatomy only where a components pack has the character, tone colours only on pinyin, a grammar
-diagram only on an annotated example, a word map only where the word has related words). Each switch is read alone: an absent
+diagram only on an annotated example, a word map only where the word has related words, a pitch line only on a
+Japanese word an installed pitch pack has). Each switch is read alone: an absent
 member, a non-boolean, an unknown member or a non-object value is the default (never an error); one exception: a
 stored `toneColors: false` with no stored `toneContour` reads as `toneContour: false` (before the contour had its
 own switch, `toneColors` drew both, so a learner who turned it off keeps seeing no tone marks). A client writes one
 switch at a time by merge patch (`{"visualAids": {"anatomy": false}}`) and keeps members it does not know. Because it is
 a workspace setting it is synced with the workspace and part of a backup (a restore keeps unknown members). Aids that
-are not built yet (pitch accent, gender and case colours; spec "Follow-ups") add a key
+are not built yet (gender and case colours; spec "Follow-ups") add a key
 when they are; an older client ignores it.
 
 ## Pictures
@@ -74,8 +75,8 @@ local one. Nothing new is bundled for this aid.
 
 ## Where the switches are
 
-Settings > Study > Visual aids: one switch per aid, a note, and a preview of the tone colours, of the contour and of an anatomy
-example that is drawn whatever the switch says.
+Settings > Study > Visual aids: one switch per aid, a note, and a preview of the tone colours, of the contour, of an anatomy
+example and of two pitch-accent lines that is drawn whatever the switch says.
 
 ## Grammar diagrams (`diagrams.json`, #276)
 
@@ -166,3 +167,28 @@ its type (`romanisation/`, `useRomanisation()`); kana always.
 - **Text alternative** (`text`): "Show as text" prints one line per group: `Words with 主: 主要 zhǔyào (main)`,
   `Related: 自动`, `Opposites: 被动`, `未 looks like 末` (`Looks like 末` for a character's own), readings as shown.
 
+
+## Pitch-accent lines (#281)
+
+With `pitchAccent` on, a Japanese word's pitch accent (`pitch/`, contract 128: `GET /api/entries/{id}/pitch`) is drawn
+as a line over the kana of each of its readings: on the **entry page** under the readings, on the **answer** of the
+cards that show the word's reading (Recognise, Recall, Listening, Dictation; a card pinned to one reading draws only
+that reading) and in the **reader's popup** (the word's entry). Nothing is drawn with the switch off, for a word that
+is not Japanese (no request is made), for a reading no pack has, on a failed request or offline (the line never holds
+up the layout).
+
+- **The line** (from the served `pattern`): one slot per mora and one more, smaller, for a particle after the word.
+  A slot whose letter is `H` carries a line over it; a mora that is `H` with an `L` after it (the particle's letter
+  included) carries the **drop**: a short downward hook at its end. Heiban draws the line on to the particle with no
+  hook; odaka ends the line with the hook on the last mora and leaves the particle low, so the two differ as the
+  contract requires. The kana and the line are the reading colour (`--reading-accent`); there is no motion, and forced colours keep it (`currentColor`).
+- **Several accents** of a reading are drawn one after the other, the more usual first, each with the source's tag
+  (`tag`, served as given) as small text.
+- **Text name**: each accent is one image whose name says the reading in kana, the kind and the drop:
+  `study.aids.pitch.name` ("Pitch of はし: odaka, drops after mora 2"; "… heiban, no drop"); with a tag
+  `study.aids.pitch.nameTag`. The kana of the drawing is not read out a second time.
+- **Readings**: only the served kana is drawn and named; the answer carries no romanisation, so hidden romaji stays
+  hidden. The kind is named as an interface term (`study.aids.pitch.kind.*`).
+- **Credit**: each source pack once, as `study.aids.pitch.credit` ("Pitch accent: UniDic accent types, BSD-3-Clause"),
+  wherever lines are drawn.
+- A client asks once per entry per session and remembers "none"; the service worker keeps no copy (contract 128).

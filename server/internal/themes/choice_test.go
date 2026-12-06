@@ -55,3 +55,19 @@ func TestParseChoiceFollowsTheAppearanceContract(t *testing.T) {
 		}
 	}
 }
+
+// A stored row that names a theme no longer built in (Solarized, removed
+// 2026-12-06) is read as it is, never rewritten: the clients paint the slot's
+// default theme while it is not installed (README, "Resolve"), and the choice
+// comes back if a pack brings the theme.
+func TestParseChoiceKeepsARemovedTheme(t *testing.T) {
+	raw := json.RawMessage(`{"version":1,"mode":"light","light":{"theme":"solarized-light","accent":"magenta"},"dark":{"theme":"solarized-dark","accent":null}}`)
+	got := ParseChoice(raw)
+	want := ThemeChoice{Mode: "light", Light: SlotChoice{Theme: "solarized-light", Accent: "magenta"}, Dark: SlotChoice{Theme: "solarized-dark"}}
+	if got != want {
+		t.Errorf("ParseChoice = %+v, want %+v", got, want)
+	}
+	if builtinThemeID(got.Light.Theme) || builtinThemeID(got.Dark.Theme) {
+		t.Error("the removed themes are still built in, so no client falls back")
+	}
+}

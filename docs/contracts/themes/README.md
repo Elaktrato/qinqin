@@ -70,7 +70,8 @@ Contrast is **measured and reported**, never a reason to refuse a theme (design 
   (`server/internal/themes/builtin_test.go`).
 
 Fixture: `contrast.json` (single ratios, including both sides of the rounding at 4.5 and 3, and the review of
-Catppuccin Mocha and Latte, and of Solarized Light with the blue accent, whose on-accent check fails).
+Catppuccin Mocha and Latte, and of Solarized Light — no longer built in — with the blue accent, whose on-accent
+check fails).
 
 **The licence review** (`POST /api/admin/packs`, the staged upload): for a theme pack the answer carries
 `themes: [{id, name, family, scheme, checks: [{fg, bg, min, ratio, pass}], failing}]` in file order (other pack
@@ -80,10 +81,12 @@ checks like any other; the web shows the table with the result in words, not by 
 
 ## Derived tokens
 
-Never in a theme file; computed by every client from the theme and the person's accent (design §6). Ratios are
-the rounded ones of the Contrast section. `alpha(c, p)` appends to `#rrggbb` the two lower-case hex digits of
-`floor((p*255 + 50)/100)` (14 → `24`, 24 → `3d`, 32 → `52`, 55 → `8c`, 58 → `94`, 100 → `ff`); the result is drawn
-over whatever surface it sits on (CSS `#rrggbbaa`, Compose ARGB).
+Never in a theme file; computed by every client from the theme and the person's accent (design §6; v0.11.0 design
+§6 for `hair`, `stages` and `charts`). Ratios are the rounded ones of the Contrast section. `alpha(c, p)` appends to
+`#rrggbb` the two lower-case hex digits of `floor((p*255 + 50)/100)` (14 → `24`, 16 → `29`, 24 → `3d`, 32 → `52`,
+41 → `69`, 55 → `8c`, 58 → `94`, 100 → `ff`); the result is drawn over whatever surface it sits on (CSS `#rrggbbaa`,
+Compose ARGB). `mix(a, b, p)` moves each channel of `a` toward `b` by `p` percent: `a + floor(((b − a)·p + 50)/100)`
+per channel (integer arithmetic; `floor` toward minus infinity, so both directions round half up).
 
 | Token | Rule |
 | --- | --- |
@@ -91,10 +94,11 @@ over whatever surface it sits on (CSS `#rrggbbaa`, Compose ARGB).
 | `accentKey` | the requested key when it is in `accentChoices`, else `defaultAccent` (also for no key, an unknown key, an accent below 3:1) |
 | `accent` | the colour of `accentKey` |
 | `onAccent` | `chrome` when `ratio(chrome, accent) >= ratio(#ffffff, accent)`, else `#ffffff` (text on a filled accent) |
-| `hair` | `alpha(line, 55)` — separators and outlines, 1px |
+| `hair` | `alpha(line, 55)` when `ratio(line, panel) >= 7` (the high-contrast themes keep strong lines); else `alpha(line, 41)` on a `light` theme and `alpha(muted, 16)` on a `dark` one — separators, 1px (qinqin Day gives the canvas `#e8f3f8` on white, Night the canvas `rgba(174,187,219,0.16)`) |
 | `accentTints` | `{"14", "32", "58", "100"}` → `alpha(accent, p)` |
 | `primaryWash`, `selectedWash` | `alpha(accent, 14)` — the one primary action's background; the selected reader word |
-| `mastery` | `[hair, tint 14, tint 32, tint 58, tint 100]` — stage 0 is an **outline** in `hair` (no fill), stages 1–4 fills |
+| `stages` | the study stages (`docs/contracts/stages/`): `{none: hair, new: tint 14, learning: tint 32, young: tint 58, mature: tint 100, mastered}` — `none` (not studied) is an **outline** (no fill), the others fills. `mastered` = `mix(accent, text, 65)` on a `light` theme, `mix(accent, text, 90)` on a `dark` one, or `text` when that mix is below 3:1 on `panel` (Day `#153760`, Night `#e7fdfe`; every built-in theme reaches 3:1 without the fallback, `builtin_test.go`) |
+| `charts` | the four series of a chart with several series, **fixed per scheme** (validated with the dataviz validator for Day and Night, design §6): `light` `[#0077b3, #f47230, #00b894, #f2a600]`, `dark` `[#338ced, #e76624, #00a888, #d28e05]`. A one-series chart uses `accent` or the stage colours. Measured, not required: on white the last three light series are 2.88, 2.54 and 2.05:1, so a chart always names its series in a legend or table (never colour alone) |
 | `readingAccent` | `accent` when `ratio(accent, panel) >= 4.5`, else `text` — small accent-coloured text (readings) |
 | `readableBad` | `bad` when `ratio(bad, panel) >= 4.5`, else `text` — error text; a non-colour cue (a bar in `bad`, a graphic at 3:1) marks it as an error either way |
 | `readableMuted` | `muted` when `ratio(muted, panel) >= 4.5`, else `text` — secondary text (hints, group labels); `muted` itself stays for non-text uses |
@@ -118,9 +122,11 @@ camelCase):
 | `--accent-14`, `--accent-32`, `--accent-58`, `--accent-100` | the accent tints |
 | `--primary-wash`, `--selected-wash`, `--highlight-wash` | the washes |
 | `--highlight-yellow`, `--highlight-green`, `--highlight-blue`, `--highlight-pink` | the highlight colours |
-| `--mastery-0` … `--mastery-4` | the mastery ramp |
+| `--stage-none`, `--stage-new`, `--stage-learning`, `--stage-young`, `--stage-mature`, `--stage-mastered` | `stages` |
+| `--chart-1` … `--chart-4` | `charts` |
 
-Fixture: `derive.json` (the alpha table; Mocha and Latte, an accent below 3:1, an unknown and a missing accent,
+Fixture: `derive.json` (the alpha table; qinqin Day and Night as built in, the high-contrast dark theme's strong
+hairline, a Mastered below 3:1 that falls back to `text`; Mocha and Latte, an accent below 3:1, an unknown and a missing accent,
 a theme whose every accent fails, both sides of the 4.5 and 3 roundings, `readableBad`, `readableMuted` and a grade (`readableGrades.hard`) on both sides of 4.5, Gruvbox as built in, the
 highlight hues with a half step rounding up, the focus ring on both sides of 3 on `raised` and below 3 on `chrome`).
 
@@ -137,10 +143,14 @@ values. The person's adjustments scale two of them: `--radius` (corners: 4 / 10 
 | `--space-1` … `--space-6` | 0.25, 0.5, 0.75, 1, 1.5, 2rem, each times `--space` |
 | `--icon-s`, `--icon-m`, `--icon-l` | 16, 20, 24px |
 | `--shadow-float` | `0 1px 3px rgb(0 0 0 / 0.12), 0 12px 32px -12px rgb(0 0 0 / 0.35)` — menus, popups and sheets only |
-| `--font-size-label` | `0.78125rem` — 12.5px labels (sentence case, `--readable-muted`, never all caps) |
+| `--font-size-label` | `0.78125rem` — 12.5px labels (sentence case, `--readable-muted`; only section headings are upper case) |
 | `--weight-regular` | `400` — body text and big numbers |
 | `--weight-medium` | `500` — emphasis inside text, big numbers that need a little weight |
-| `--weight-strong` | `600` — headings, the selected tab, the primary action; type never goes above it |
+| `--weight-strong` | `600` — headings, the selected tab, the primary action |
+| `--weight-bold` | `700` — section headings, the selected underline tab (v0.11.0 design §5) |
+| `--weight-heavy` | `800` — screen titles, big numbers, the active tab or row; type never goes above it (v0.11.0 design §5) |
+| `--font-size-section` | `0.75rem` — 12px section headings: `--weight-bold`, upper case, `--tracking-section`, `--readable-muted`, a 1px `--line` rule under them (v0.11.0 design §5) |
+| `--tracking-section` | `0.06em` — the section heading's letter spacing |
 | `--line-tight` | `1.15` — big numbers, headings |
 | `--line-body` | `calc(1.5 * var(--line-scale, 1))` — running text, 1.5 times the person's line spacing (#234; the reader sets its own ~2.2 for ruby, scaled the same way) |
 | `--tracking-tight` | `-0.01em` — big numbers |
@@ -149,7 +159,13 @@ values. The person's adjustments scale two of them: `--radius` (corners: 4 / 10 
 | `--ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` — every transition |
 | `--focus-ring` | `2px solid var(--focus-colour)` — every `:focus-visible` outline (forced colours: `Highlight`) |
 | `--focus-ring-offset` | `2px` |
-| `--hit` | `2.75rem` — the smallest touch target (44px) on coarse pointers |
+| `--hit` | `clamp(44px, 2.75rem, 56px)` — the smallest touch target: 44px, growing with the text size up to 56px (#369) |
+| `--control-primary` | `3.25rem` — the one primary button of a view, 52px high (v0.11.0 design §5) |
+| `--control-secondary` | `3rem` — secondary buttons, 48px high |
+| `--row-min` | `2.875rem` — the lowest row (46px; rows are 46–58px with a 1px `--hair` under each) |
+| `--outline-width` | `1.5px` — secondary buttons and tag outlines |
+| `--radius-button` | `calc(var(--radius) + 8px)` — buttons: 18px with the default corners, following the person's corner setting |
+| `--radius-sheet` | `calc(var(--radius) + 18px)` — the top corners of a bottom sheet: 28px with the default corners |
 | `--layer-float` | `50` — menus, popups, tooltips |
 | `--layer-modal` | `100` — dialogs and sheets |
 
@@ -163,61 +179,135 @@ second account on the same browser sees the first account's theme for a moment a
 
 ## Design rules and base components
 
-The rules every screen follows (design §5), in tokens. Android applies the same rules to its Compose
-components.
+The rules every screen follows (v0.11.0 design §5; #355 moved the components to them), in tokens. Android applies
+the same rules to its Compose components.
 
-- **A box needs a reason.** Group with space (`--space-*`) and small labels. A fill, border, radius or shadow marks
-  one element as a separate object: the content surface (`panel`, `--radius-large`), a floating layer (menu,
-  popup, sheet, dialog: `panel` + `--hair` outline + `--shadow-float`), the selected row (`--selected-wash`). Never
-  a box per block.
-- **Hairlines, not blocks.** Separators and outlines are 1px `--hair`.
-- **Tags are outline pills** (owner, #286): a level, a deck or a status shown as a tag is a `Tag` — a 1px outline in
-  its text colour, no fill, rounded ends. The only pills: navigation and buttons never are.
-- **Colour only where it means something:** the accent (current place, the primary action, readings), grades,
-  semantic states, data. Neutral (`--text`, `--readable-muted`, `--hair`, `--raised`) everywhere else.
-- **One primary action per view** in the soft accent tint (`--primary-wash` behind `--text`: the tint carries the
-  accent; accent-coloured text on it falls below 4.5:1 in some themes). Hover changes no text colour or fill (an
-  underline; secondary's outline turns `--line`).
-  Secondary actions are a `--hair` outline or plain text. A filled accent (`--accent` behind `--on-accent`) is
-  rare.
-- **Type tops out at 600** (`--weight-strong`). Big numbers are `--weight-regular`, large, `--line-tight`,
-  `--tracking-tight`. Labels are sentence case, `--font-size-label`, `--readable-muted` — no all-caps labels.
-  Secondary text is `--readable-muted`, never faded with `opacity`.
-- **Icons:** line icons, 1.5 stroke on a 24 grid, `currentColor` (`--icon-s/m/l`). Icon-only buttons always have
-  an accessible name and a tooltip on hover and keyboard focus.
-- **Fields are an underline** (`--line`, 2px `--accent` when focused), not a box.
-- **Active state:** navigation shows a small accent dot (top bar) or a short accent bar (rail); tabs a 2px accent
-  underline.
+- **Open style, no boxes.** Sections are separated by space, a section heading and hairlines. A fill, border, radius
+  or shadow marks one element as separate: the content surface (`panel`, `--radius-large`), a floating layer (menu,
+  popup, sheet, dialog: `panel` + `--hair` outline + `--shadow-float`), the selected item (`--selected-wash`), a
+  banner (`--raised`). Never a box per block.
+- **Hairlines, not blocks.** Separators are 1px `--hair` (under each row); a section heading has a 1px `--line` rule.
+- **Section headings** are `--font-size-section`, `--weight-bold`, upper case, `--tracking-section`,
+  `--readable-muted`, with a 1px `--line` rule under them (`SectionHeading`; the only upper-case text — the
+  catalogue keeps sentence case and CSS raises it). Every other label is sentence case.
+- **Rows:** label (15px, 600), optional sub line (12px, `--readable-muted`), optional value on the right (14px), a
+  chevron when it opens something; at least `--row-min`, a 1px `--hair` line under each.
+- **Tabs and small choices are underline tabs**, never pills: the selected one in the readable accent, a 2.5px
+  `--accent` underline, `--weight-bold`; the rest `--readable-muted` at 600; 44px high.
+- **Pills only for tags** (owner, #286; v0.11.0): a `Tag` is a `--outline-width` (1.5px) outline in its text colour,
+  no fill, rounded ends, 13px. Tags are ordered level, frequency, word kind, then the person's own tags (in the
+  readable accent); at most three are drawn, the last place becoming "+n" for the rest (`tags.json`).
+- **Colour only where it means something:** the accent (current place, the primary action, readings), grades, stages,
+  semantic states, data. Neutral (`--text`, `--readable-muted`, `--hair`, `--line`, `--raised`) everywhere else.
+- **Buttons:** one primary per view, `--control-primary` (52px) high, `--radius-button`, filled `--accent` with
+  `--on-accent` text (4.5:1 for the default accent; the offered accents below it are listed in
+  `Button.contrast.test.ts`). Secondary `--control-secondary` (48px) with a 1.5px `--line` outline. Quiet actions are
+  `--reading-accent` text links. Destructive actions are text at the bottom (muted "Leave", red "Delete":
+  `ActionPair`), never a big red button. Hover changes no text colour or fill (an underline). Disabled is not faded.
+- **Type:** titles, big numbers and the active tab or row go up to 800 (`--weight-heavy`); body 400–600. Secondary
+  text is `--readable-muted`, never faded with `opacity`.
+- **Icons:** line icons, 1.5 stroke on a 24 grid, `currentColor` (`--icon-s/m/l`); 40px where they are the main
+  thing (the Study grid). Icon-only buttons are 44px round targets with an accessible name and a tooltip.
+- **Fields are an underline** (1.5px `--line`, 2.5px `--accent` when focused), label above in 12px, 700, muted;
+  search is an underline with a magnifier.
+- **Switches, radios, checkboxes, steppers:** a 44×26 switch (accent track and a moved knob when on); a 20px radio
+  ring with a 10px dot; an 18px rounded checkbox with a tick; round 36px minus/plus around a big number (44px
+  targets).
+- **Bottom sheets:** `--radius-sheet` top corners, a grab handle, the screen dimmed behind, up to 85 % high (the
+  reader's word popup 55 %). Plain confirmations are a sheet with the destructive action as text; a sensitive one
+  re-authenticates with whatever the route and the person allow (`auth/reauth-offer.json`).
+- **States** (one pattern): empty, loading, error, switched off, no workspace and not found sit where the content
+  would be, with a short title, one line of why and at most one action (`StateNote`); loading is a few grey lines in
+  the content's shape (`Skeleton`), never a whole-screen spinner; undo after an action is a dark strip at the bottom
+  (`UndoStrip`). A screen that loads draws them through `LoadState` and `resource()` (#403), not its own
+  loading and error pair.
+- **Sizes from tokens:** font sizes, corner radii and spacing use `--font-size-*`, `--radius*` and `--space-*`, so a
+  theme and the person's corner and spacing settings reach them. The size lint (`lib/ui/lint/sizes.ts`, #404) counts
+  the literal ones per file against a baseline that may only go down; an exception carries its reason in
+  `sizes.justified.json`.
+- **Stages:** marks, rings, bars and the donut paint the `--stage-*` tokens from the stage module
+  (`docs/contracts/stages/`) and say the stage's name in words (a key, the accessible name).
+- **Faces:** a circle with the initial (800) on one of four tints per theme (each a chart series mixed into `panel`,
+  the letter the series mixed toward `text`, 4.5:1 in every built-in theme), or the photo.
 - **Focus:** every focusable element shows `outline: var(--focus-ring)` with `--focus-ring-offset` on
   `:focus-visible`; in forced colours the ring is `Highlight` and fills that carry state become borders.
 - **Motion** uses `--motion-fast` / `--motion-medium` with `--ease-standard` only, so `prefers-reduced-motion`
-  stops it everywhere.
-- **Never colour alone:** every coloured meaning also has text, shape or line style.
+  stops it everywhere. The water (v0.11.0 design §7, #357) has its own timings (a ripple ring 1.6 s, a day's start
+  within 3.2 s, the done check 2.4 s twice, the server rings 4.8 s, the koi's slow swim); every water part also
+  stops under `prefers-reduced-motion` (in script and in CSS) and with the person's `waterMotion` off, and is then
+  drawn still.
+- **Never colour alone:** every coloured meaning also has text, shape or line style (grades have names, stages
+  names, the suggested grade an underline).
 - **Tokens only:** components hold no colour literal and no `prefers-color-scheme`; the painted theme (also when
   the person forces Light or Dark) is the only source of colour.
 
-**Base components** (web: `apps/web/src/lib/ui/`, re-exported by `index.ts`; each file's header documents its API;
-Android builds the same set in Compose). Every visible word is a prop the caller fills from the catalogue.
+**The component library** (web: `apps/web/src/lib/ui/`, re-exported by `index.ts`; each file's header documents its
+API; every export has a gallery entry in qinqin Day and Night, `gallery.gallery.test.ts`; Android builds the same set
+in Compose). Every visible word is a prop the caller fills from the catalogue. The top and bottom bars are the
+frame's (#356).
 
 | Component | API | Rule it carries |
 | --- | --- | --- |
 | `Icon` | `name`, `size` (`s`/`m`/`l` or px), `label?` | Lucide shapes (`icons/lucide.ts`), stroke 1.5, `currentColor`; decorative unless labelled |
-| `IconButton` | `label` (required), `icon`, `size?`, `pressed?`, `href?`, `disabled?`, `tooltip?`, `placement?` | named + tooltip on hover/focus; no box at rest; 44px target on touch |
+| `IconButton` | `label` (required), `icon`, `size?`, `tone?` (`accent`/`filled`), `pressed?`, `href?`, `disabled?`, `tooltip?`, `placement?`, `dot?` | named + tooltip on hover/focus; no box at rest; a 44px round target; `dot`: an 8px accent dot for something new (the bell), said in the label too |
 | `Tooltip` | `text`, `placement?`, `describe?`, `open?`, `suppress?`, children(`tipId`) | hover and keyboard focus, hoverable, Escape hides (WCAG 1.4.13) |
-| `Button` | `variant` (`secondary`/`primary`/`plain`/`filled`), `tone?` (`danger`), `type?`, `form?`, `href?`, `busy?`, `icon?` | one primary in the soft tint; secondary a hairline; filled rare; disabled not faded |
-| `Field` | `label`, `bind:value`, `type?`, `hint?`, `error?`, `hideLabel?`, `multiline?` | an underline; 2px accent on focus; hint and error linked; error has a `bad` bar |
-| `Select` | `label`, `bind:value`, `options` (`{value, label}[]`), `hint?`, `error?`, `hideLabel?` | an underline like `Field`, the native arrow kept; hint and error linked; error has a `bad` bar |
-| `Tabs` | `label`, `tabs` (`{id, label, href?}`), `bind:selected`, `onselect?`, `panel?` | text tabs, 2px accent underline; APG tabs, or links with `aria-current` for routes |
-| `Menu` / `MenuItem` | `label`, `icon?` / `text?` / `trigger?` (snippet), `menuLabel?`, `align?`, `direction?`, `bind:open` / `onselect?`, `href?`, `checked?`, `icon?`, `keepOpen?`, `focus?`, `label?`, `separator?` | floating layer; roving focus, typeahead, Escape returns focus; a check mark for the chosen item; a `trigger` snippet draws custom content (flag, avatar) inside a named button with a tooltip; a `keepOpen` item changes the popup's content in place (drill-in level) and focus settles on the item marked `focus` |
+| `Button` | `variant` (`secondary`/`primary`/`plain`/`filled`), `tone?` (`danger`/`muted`), `type?`, `form?`, `href?`, `busy?`, `icon?`, `wide?` | 52px filled primary; 48px outlined secondary; plain = accent text link; disabled not faded |
+| `ActionPair` | `quiet?`, `danger?` (`{label, onclick?, href?, disabled?}`) | the destructive text pair at the bottom of a view |
+| `SectionHeading` | `text`, `level?`, `id?`, `focusable?`, `actions?` | the upper-case section heading with its `--line` rule |
+| `Section` | `title?`, `level?`, `actions?`, `headingId?`, `focusable?` | an unboxed group headed by `SectionHeading`; untitled ones a hairline apart |
+| `Row` | `label`, `sub?`, `value?`, `tone?`, `href?` (link row), `onclick?` (action row; on a link row it runs as it is followed), `current?` (a link row to the page shown: `aria-current="page"`, the label in the accent), `chevron?`, `danger?`, `disabled?`, `lead?`, `trail?`, `lang?` | link, action and info rows; `--row-min`, a `--hair` line under each |
+| `SwitchRow` | `label`, `sub?`, `bind:checked`, `disabled?`, `onchange?` | the whole row is one `switch`; 44×26 track |
+| `RadioList` | `label`, `bind:value`, `options` (`{value, label, sub?, disabled?}`), `onchange?` | a radiogroup of rows, roving focus, arrow keys |
+| `CheckGrid` | `label`, `bind:values`, `options`, `columns?`, `onchange?` | native checkboxes in a fieldset, two columns |
+| `CheckTile` | `label`, `bind:checked`, `disabled?`, `onchange?`, `lead?`, `lang?` | a 112px tile checkbox; on: a 2px accent ring, `--raised` and a tick badge (#368) |
+| `InlineChoice` | `label`, `bind:value`, `options`, `hideLabel?`, `onchange?` | the inline underline choice (also the segmented control); a radiogroup |
+| `Stepper` | `label`, `sub?`, `bind:value`, `min`, `max`, `step?`, `format?`, `lessLabel`, `moreLabel`, `onchange?` | named minus/plus around a live number |
+| `SortList` | `items`, `key`, `name`, `label`, `onmove(key, index)`, `row` snippet | a list in the person's own order: Move up / Move down (named, focus kept, the place announced) and a pointer-only grip to drag (#366) |
+| `SliderRow` | `label`, `bind:value`, `min`, `max`, `step?`, `format?`, `note?`, `onchange?` | a native range with its value in words |
+| `Tabs` | `label`, `tabs` (`{id, label, href?}`), `bind:selected`, `onselect?`, `panel?`, `fill?` | underline tabs; APG tabs, or links with `aria-current` for routes |
+| `TabBar` | `label`, `items` (`{id, label, href, icon}`), `current?`, `more?` (`{label, expanded, controls?, onclick}`) | the bottom bar (#356): icon over a 12px label, the current place in the readable accent at 700 on a 56×30 `raised` pill, `aria-current="page"`; More opens the caller's sheet |
+| `Field` | `label`, `bind:value`, `type?`, `hint?`, `error?`, `hideLabel?`, `multiline?`, `start?`, `end?` | an underline; 2.5px accent on focus; hint and error linked; error has a `bad` bar |
+| `PasswordField` | `label`, `bind:value`, `hint?`, `error?`, …input attributes | a `Field` with a named eye (`aria-pressed`) that shows and hides the password; the autocomplete hint stays (#368) |
+| `OtpField` | `label`, `bind:value`, `length?`, `clean?`, `error?`, …input attributes | one-time-code cells: one real input under the drawn cells (paste, autofill, IME), the next cell in the accent (#368) |
+| `SearchField` | `label`, `bind:value`, `placeholder?`, `id?`, `onkeydown?` | an underline with a magnifier; `type="search"` |
+| `Select` | `label`, `bind:value`, `options` (`{value, label}[]`), `hint?`, `error?`, `hideLabel?` | an underline like `Field`, the native arrow kept |
+| `Tag` | `tone?` (`neutral`/`accent`), `lang?`, `label?` | a 1.5px outline and no fill, rounded ends, 13px; outline and text in one readable colour (text 4.5:1, outline 3:1 on `panel`) |
+| `TagList` | `tags` (`{kind, label, lang?}[]`), `max?`, `label?` | the tag order and "+n" (`tags.json`) |
+| `StageMark` | `glyph`, `stage`, `lang?`, `href?`, `onclick?`, `size?` | a glyph over a 14×3px stage bar; New and Learning share the lighter bar; named "学, Mature" |
+| `StageKey` | `stages?`, `label?` | the stage names beside their bars |
+| `MasteryRing` | `value`, `stage?`, `size?` (`l`/`s`), `href?`, `onclick?`, `label?` | the score as a ring in its stage colour; named with the percent and the stage |
+| `StageBar` | `counts`, `total?`, `height?`, `label?` | the stacked stage bar; named with the counts in words |
+| `Donut` | `segments` (`{label, value, tone}`: a stage or `chart-1…4`), `total?`, `value?`, `caption?`, `label`, `href?` | the donut; the caller names it in words |
+| `TrendLine` | `points` (`{value, tip}`, oldest first), `label`, `average?` | one series of daily counts: accent line over `--selected-wash`, `--hair` grid with its top and middle values (1, 2 or 5 × 10ⁿ), dashed average, the last day marked; one image named in words (#363) |
+| `ShareBar` | `parts` (`{label, value, text}`, up to four), `label` | a 12px bar of up to four series in `--chart-1…4` by order, with its legend (swatch, name, value); the legend is the text (#363) |
+| `MonthDots` | `cells` (`{day, future, today, vacation, share, tip}`, whole weeks, Monday first), `weekdays`, `label` | the month as accent dots sized and deepened by their share, `--hair` for nothing, an outline for vacation, a ring on today; one image named in words (#363) |
+| `DayStack` | `days` (`{key, label, tip, today, vacation, mature, young, learning, fresh}`), `label`, `offLabel`, `names`, `keyLabel`, `marker?` | its key (each colour named), then stacked day bars in the stage colours, new as an accent outline; the busiest day's number, vacation "off" and faded, one dashed `--warn` marker with its label; one image (#363) |
+| `GradeRow` | `items` (`{id, tone, label, detail?, name?, note?}`), `suggested?`, `chosen?`, `busy?`, `onpick`, `label` | four grades: a dot in the grade colour, the name and the interval; the suggestion underlined |
+| `Face` | `name`, `size?` (`xs`…`xxl`), `picture?`, `alt?`, `tint?` | a ready picture or the initial on one of four tints (`frame/Avatar` loads a profile picture into it) |
+| `FaceStack` | `people`, `label`, `max?` | overlapping faces and "+n"; one named image |
+| `IconTile` | `label`, `href`, `icon`, `badge?`, `badgeLabel?` | a 40px accent icon over its label; the badge in words in the name |
+| `ChatThread` | `messages` (`{id, who, text, mine, lang?}`), `label` | a log: own messages on `--raised`, the other side plain |
+| `ProgressLine` | `label`, `value`, `max`, `steps?`, `dots?`, `text?`, `showText?` | a 6px progress line, segments or dots; a progressbar with its value in words |
+| `Sheet` | `bind:open`, `label`, `title?`, `onclose?`, `onnext?`, `onprev?`, `initialFocus?`, `maxHeight?` | the bottom sheet; drag down to close, swipe or arrows to page |
+| `ConfirmSheet` | `bind:open`, `title`, `text?`, `confirmLabel`, `offer?`, `providerConfirmed?`, `note?`, `busy?`, `error?`, `onconfirm`, `oncancel?`, `onprovider?`, `confirmPasskey?` (the passkey ceremony; no passkey without it) | a plain confirmation (destructive text) or a re-authentication with the offered ways (`auth/reauth-offer.json`) |
 | `Dialog` | `bind:open`, `title`, `description?`, `describedBy?`, `onclose?`, `initialFocus?`, `dismissible?`, `actions` | native modal `<dialog>`; focus in, trapped, returned; Escape closes once |
-| `Drawer` | `bind:open`, `label`, `id?`, `initialFocus?`, `onclose?` | the phone menu (#99): a modal side drawer from the inline-start edge on `--chrome`, `min(20rem, 85vw)` wide; Escape, the scrim or a swipe toward the start (beyond a third of its width) closes it; focus returns to the opener |
-| `Sheet` | `bind:open`, `label`, `onclose?`, `onnext?`, `onprev?`, `initialFocus?` | the bottom sheet of the reader lookup and the journal corrections; drag down to close, swipe or arrows to page |
-| `Chip` | `tone?` (`neutral`/`accent`/`good`) | small text on `raised`, no border; `good` adds a dot |
-| `Tag` | `tone?` (`neutral`/`accent`) | a tag (#286): a 1px outline and no fill, rounded ends, label size; outline and text in one readable colour (`--readable-muted`, or `--reading-accent`), at least 4.5:1 on `panel`; tags only, never navigation or buttons |
-| `Banner` | `tone?` (`info`/`important`), `heading?`, `label?`, `dismissLabel?`, `ondismiss?`, content | a band at the top of the page: icon by tone, a coloured start edge, optional dismiss button; the tone is a class, no inline style (#320; #340's maintenance notice uses it too) |
-| `Stat` | `value`, `label`, `change?` (`{text, direction}`) | big light number, small muted label; the change in words plus an arrow |
-| `Section` | `title?`, `level?`, `actions?` | unboxed group; a hairline between Sections |
+| `Drawer` | `bind:open`, `label`, `id?`, `initialFocus?`, `onclose?` | the phone side drawer (#99) |
+| `Menu` / `MenuItem` | as before (#98, #99) | floating layer; roving focus, typeahead, Escape returns focus |
+| `StateNote` | `kind` (`empty`/`error`/`off`/`no-workspace`/`not-found`), `title?`, `text?`, `action?`, `level?`, `layout?`, `icon?` | the one States pattern; an error is announced |
+| `Skeleton` | `shape?` (`rows`/`text`/`grid`), `count?`, `label?` | loading as grey lines; announced once; still under reduced motion |
+| `LoadState` | `resource` (a `Resource` from `resource(load, {key?, gate?, empty?, notFound?, noWorkspace?})`), `layout?`, `level?`, `shape?`, `count?`, `empty?`, `off?`, `noWorkspace?`, `notFound?`, `error?`, `errorText?`, content snippet | a screen's loaded content and its States in one place (#403): `Skeleton` while loading, `StateNote` for error (Try again), empty, switched off, no workspace and not found; a failed refresh keeps the content with one quiet line |
+| `Notice` | `title`, `text?`, `icon?` | the offline note: icon, bold title, one line, a `--line` rule |
+| `UndoStrip` | `message`, `actionLabel?`, `onaction`, `ondismiss?`, `duration?`, `floating?` | the dark undo strip; stays while hovered or focused |
+| `Banner` | `tone?` (`info`/`important`), `heading?`, `label?`, `dismissLabel?`, `ondismiss?`, `actionLabel?`, `actionHref?`, `onaction?`, content | a soft rounded fill with a dot by tone, an optional action and dismiss; no inline style (#320, #340) |
+| `Stat` | `value`, `label`, `change?` (`{text, direction}`) | big number, small muted label; the change in words plus an arrow |
 | `Panel` | `raised?` | the one box: the content surface, an inset that must read as one object |
+| `RippleMark` | `strength` (0–1), `vacation?`, `animate?`, `delay?` (ms), `size?`, `label?` | a drop with one to three rings (light, from a half, full; a vacation day one dashed ring) in `--accent`; `animate` spreads the rings from the middle out after `delay`; still otherwise and under reduced motion (faint) |
+| `LotusMark` | `size?`, `label?`, `art?` | today's lotus: petals in `--accent`, the pad in `--good`, on `--raised`; `art` is the owner's drawing (#107) |
+| `KoiField` | `seed`, `count?` (0–24), `width?`, `height?`, `place?` (`top`/`bottom`), `still?`, `art?` (SVG koi URLs) | the procedural pond behind a view (the parent isolates it); the same seed and size draw the same pond (the board's mulberry32); koi colours from `--chart-2`, `--warn`, `--muted` with `--grade-again` and `--chart-2` spots at 18–33 %; hidden from assistive technology |
+| `DoneCheck` | `still?`, `label?` | the session-done check: two accent rings ripple out twice, then rest faintly |
+| `ServerRings` | `size?`, `still?`, children | three slow `--line` rings behind the server screen's logo |
+| `CourseStream` | `points`, `width`, `height` | the course path as a stream: a `--accent-14` band with a dotted accent line |
+| `Chip` | `tone?` (`neutral`/`accent`/`good`) | superseded by `Tag` (v0.11.0: pills only for tags); the area issues move its callers |
 
 ## The `appearance` row
 
@@ -232,7 +322,8 @@ server stores it like any keyed row and never validates it.
   "dark":  { "theme": "qinqin-night", "accent": "cyan" },
   "corners": "soft", "spacing": "comfortable", "hanziFont": "sans",
   "latinFont": "default", "uiSize": 100, "studySize": 100, "lineSpacing": "normal",
-  "letterSpacing": "normal", "wordSpacing": "normal", "contrast": "system", "readingRuler": false }
+  "letterSpacing": "normal", "wordSpacing": "normal", "contrast": "system", "readingRuler": false,
+  "koi": true, "waterMotion": true }
 ```
 
 - **Defaults** (no row, a deleted row, or anything that is not a row): the object above.
@@ -245,7 +336,8 @@ server stores it like any keyed row and never validates it.
   `default` | `legible` | `dyslexic` else `default`; `uiSize` and `studySize` a number snapped to the nearest of
   their sizes (below; a tie goes to the smaller, beyond the ends the end), anything else 100; `lineSpacing`
   `normal` | `relaxed` | `loose` else `normal`; `letterSpacing` and `wordSpacing` `normal` | `wide` | `wider` else
-  `normal`; `contrast` `system` | `standard` | `high` else `system`; `readingRuler` a boolean else `false`.
+  `normal`; `contrast` `system` | `standard` | `high` else `system`; `readingRuler` a boolean else `false`. The water
+  switches (#357): `koi` and `waterMotion` each a boolean else `true`.
 - **Resolve**: the slot is `mode`, or for `system` the device's dark preference (`prefers-color-scheme`, Android's
   night mode); the theme is the slot's theme when it is installed (`GET /api/themes`), else the slot's default
   theme (a removed pack: the row is not rewritten, so the choice comes back when the pack does); the accent is
@@ -274,9 +366,19 @@ server stores it like any keyed row and never validates it.
     Chinese and Japanese study text keeps normal spacing, its romanisations take it again. The largest values
     together are WCAG 1.4.12's text spacing.
   - `contrast`: see Resolve. `readingRuler`: the reader's reading ruler (a band behind the line being read).
+- **The water** (#357, v0.11.0 design §7; Settings → Appearance → Water): `koi` shows the koi pond behind Study and
+  the course (`false`: no pond); `waterMotion` lets the water move — the ripples on Home's week, the koi's swim, the
+  session-done check and the server rings (`false`: drawn still). A device that asks for less motion
+  (`prefers-reduced-motion`, Android's remove-animations setting) keeps the water still whatever `waterMotion` says.
+  The ripples on Home's week play only on the first Home open of the learner's day (lib `activity/rippleDay.ts`: per
+  user on the device, not in this row).
 
 Fixture: `appearance.json` (`defaults`, `adjustments`, the example `row`, `parse`, `resolve` — with stand-in
 `themes` listing each theme's `accentChoices`, and `prefersMore` — and `write` cases).
+
+Ruling: the water switches are per account, in this row (#357) — the SettingsAppearance board puts them with the
+other appearance choices, and a person who finds the koi distracting finds them so on every device — cost: a person
+who wants the koi on one device only cannot have that.
 
 Ruling: the reading settings are per account, in this row (#234) — a reading need is the person's on every device and
 language, as the issue asks — cost: a person who wants larger text on one device only uses the browser's zoom there.
@@ -327,17 +429,17 @@ themes) (400 `pack_invalid`). Order (pinned by
 (`qinqin-neon-light`, `qinqin-neon-dark`, `qinqin-pigment-light`, `qinqin-pigment-dark`, `qinqin-pop-light`,
 `qinqin-pop-dark`), `catppuccin` (`catppuccin-latte`, `catppuccin-frappe`, `catppuccin-macchiato`,
 `catppuccin-mocha`), `rose-pine` (`rose-pine`, `rose-pine-moon`, `rose-pine-dawn`), `nord`, `gruvbox`, `dracula`,
-`solarized` (`solarized-light`, `solarized-dark`), `tokyo-night`, `everforest` (`everforest-dark`), `kanagawa`
-(`kanagawa-wave`). Licences, sources and the two corrections of mockup values: `docs/sources.md`, "Themes". Every
-built-in theme reaches 4.5:1 for `text` on `panel` and for `onAccent` on its default accent (Solarized's default
-accent is `magenta`: white on `blue` is 3.68:1); their other measured pairs below the minimums (reported, by
-design; error and secondary text use `readableBad` / `readableMuted`): Catppuccin Latte (muted, two grades, six
+`tokyo-night`, `everforest` (`everforest-dark`), `kanagawa` (`kanagawa-wave`). Licences, sources and the two
+corrections of mockup values: `docs/sources.md`, "Themes". Every built-in theme reaches 4.5:1 for `text` on `panel`,
+for `onAccent` on its default accent and for the initial on each of the four face tints (Design rules, Faces), and 3:1
+for Mastered on `panel`; a built-in theme that cannot is not shipped (owner, 2026-12-06). Their other measured pairs
+below the minimums (reported, by design; error and secondary text use `readableBad` / `readableMuted`): Catppuccin Latte (muted, two grades, six
 accents), Rosé Pine Moon (muted on panel 4.46, on raised 3.61), Rosé Pine Dawn (muted, `bad` 4.04, `gradeHard`, two
 accents), Dracula (muted 3.03 / 3.36, on raised 1.94), Nord (`bad` 3.05, muted on raised 4.46), Gruvbox (`bad` 4.29,
-muted on raised 4.17), Solarized Light (text on chrome 4.39, muted, `bad` 4.29, a grade, three accents), Solarized
-Dark (muted on chrome and raised 4.11, `bad` 3.25), Catppuccin Frappé, Everforest and Kanagawa (muted on raised
+muted on raised 4.17), Catppuccin Frappé, Everforest and Kanagawa (muted on raised
 4.26, 4.44, 4.34). All eleven house themes (`qinqin` and `qinqin-extras`) pass every check of the review, with no
-pair below its minimum (measured 2026-11-18; the high-contrast pair 2026-12-01).
+pair below its minimum (measured 2026-11-18; the high-contrast pair 2026-12-01; qinqin Day and Night with their v0.11.0
+values 2026-12-04: Day's softened grades are 3.76–4.59:1 on white, so their names use `readableGrades`).
 
 **High contrast** (#234): `qinqin-contrast-light` (accent `blue`) and `qinqin-contrast-dark` (accent `yellow`) reach
 **7:1** (WCAG AAA) for `text`, `muted`, `good`, `warn`, `bad`, the four grades and every accent on `panel`, `chrome`
@@ -346,6 +448,11 @@ and `raised`, and for `onAccent` on every accent (`builtin_test.go`). The `appea
 
 The default pair is `qinqin-day` (light, accent `azure`) and `qinqin-night` (dark, accent `cyan`); a fresh account
 and the offline first paint use it (design §7a, issue #108). An account that stored an explicit theme keeps it.
+
+**Removed** (v0.11.0): `solarized` (`solarized-light`, `solarized-dark`) — the initial on a face reached 3.74–4.04:1
+(Light) and 4.14–4.47:1 (Dark) on its tints. A row that names one is not rewritten; it resolves like any theme that is
+not installed (the slot's default theme, Resolve). The ids are not reserved: a pack may use them, and then the stored
+choice paints that pack's theme again.
 
 ## Your themes
 
@@ -412,6 +519,12 @@ it implements the validation only if it ever installs theme packs itself (it doe
   otherwise silently paint the wrong colour — cost: a new optional token needs a new pack format value.
 - Ruling: an accent the person chose that is not offered (below 3:1, or unknown after a theme change or from another device) falls back to the theme's `defaultAccent`, even when that one is below 3:1 too — a theme always has a working accent and the row keeps the choice — cost: a theme whose every accent fails paints with a weak accent (its review shows it).
 - Ruling: `onAccent` follows the design (whichever of `chrome` or white contrasts more), not the mockup's luminance threshold — the design is the source of truth and the rule needs no tuning per theme — cost: none known.
+- Ruling: a built-in theme that misses a pair every built-in theme must reach is removed, not patched (owner,
+  2026-12-06: Solarized) — the built-in themes keep their upstream palettes, and a pack still installs whatever its
+  review says — cost: fewer built-in themes; an administrator who wants one back installs it as a pack.
+- Ruling: a removed built-in id is not reserved — ids are unique among the built-in themes the binary has, and a
+  removed pack's choice comes back when the pack does (The `appearance` row) — cost: a pack may give a former
+  built-in id other colours.
 - Ruling: contrast ratios are compared after rounding to two decimals — Go and JavaScript `pow` may differ in the
   last bit; rounding makes the 4.5 / 3 decisions identical — cost: a ratio of 4.495 counts as 4.5.
 
@@ -425,3 +538,4 @@ it implements the validation only if it ever installs theme packs itself (it doe
 | `appearance.json` | the `appearance` row: defaults, parse, resolve, write, the example row | Go `server/cmd/qinqin/core_appearance_test.go`, `server/internal/backup/appearance_test.go` (the example row through every pull form, push, export and restore); web `apps/web/src/lib/theme/appearance.test.ts` |
 | `own-themes.json` | your themes: the prefix and limits, one personal theme's validation, blocking and warning checks, import and export ids, the CSS-injection cases | Go `server/internal/themes/own_test.go`, `server/internal/api/handlers_own_themes_test.go`; web `apps/web/src/lib/theme/editor.test.ts`, `apps/web/src/lib/api/ownThemes.test.ts` |
 | `derive.json` | derived tokens | Go `server/internal/themes/derive_test.go`; web `apps/web/src/lib/theme/derive.test.ts` (also the CSS property table) |
+| `tags.json` | the tag order: level, frequency, word kind, own; at most three, then "+n" (#355) | web `apps/web/src/lib/ui/tags.test.ts` |

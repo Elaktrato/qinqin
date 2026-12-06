@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/auth/admin-reauth.json';
 import oidc from '../../../../../docs/contracts/auth/oidc.json';
-import type { AdminProvider } from '$lib/api/oidc';
+import type { AdminProvider } from '#lib/api/oidc.ts';
 import { availabilityKey, blankDraft, draftOf, providerReauthNeeded, providerUpdate, providerCreate } from './signInAdminView';
 
 const stored = oidc.admin_list.body.providers[0] as AdminProvider;

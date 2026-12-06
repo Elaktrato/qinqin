@@ -1,9 +1,9 @@
-import { StudyDays } from '$lib/time/studyDays';
-import { studyDay as studyDayOf } from '$lib/time/studyDay';
-import { testContext, type TestContext } from '$lib/testing/context';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
+import { StudyDays } from '#lib/time/studyDays.ts';
+import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 import type { Conversation } from './types';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn(async () => {}) }));
@@ -20,7 +20,7 @@ vi.mock('../store', () => ({
 }));
 vi.mock('../journalEntries.svelte', () => ({ journalEntriesFor: vi.fn(() => ({ upsert: vi.fn() })) }));
 vi.mock('../providerNames', () => ({ loadProviderNames: vi.fn(async () => new Map([['anthropic', 'Anthropic']])) }));
-vi.mock('$lib/features/reader/useLookup.svelte', () => ({
+vi.mock('#lib/features/reader/useLookup.svelte.ts', () => ({
 	LookupController: class {
 		attach(): () => void {
 			return () => {};
@@ -31,10 +31,10 @@ vi.mock('$lib/features/reader/useLookup.svelte', () => ({
 		}
 	}
 }));
-vi.mock('$lib/features/reader/PopupStackView.svelte', async () => ({ default: (await import('./EmptyStub.test.svelte')).default }));
+vi.mock('#lib/features/reader/PopupStackView.svelte', async () => ({ default: (await import('./EmptyStub.test.svelte')).default }));
 
 import { goto } from '$app/navigation';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import { recordJournalEvent } from '../store';
 import { discardConversation, getConversation, saveConversation, sendTurn } from './conversations';
 import ConversationView from './ConversationView.svelte';
@@ -198,8 +198,8 @@ describe('ConversationView', () => {
 		show();
 		await fireEvent.click(await screen.findByRole('button', { name: 'Discard' }));
 		expect(discardConversation).not.toHaveBeenCalled();
-		await waitFor(() => expect(document.activeElement?.textContent).toContain('Keep it'));
-		await fireEvent.click(screen.getByRole('button', { name: 'Discard it' }));
+		const sheet = await screen.findByRole('dialog', { name: 'Discard this conversation? It cannot be undone.' });
+		await fireEvent.click(within(sheet).getByRole('button', { name: 'Discard it' }));
 		expect(discardConversation).toHaveBeenCalledWith(3, 'c1');
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/journal/talk'));
 	});

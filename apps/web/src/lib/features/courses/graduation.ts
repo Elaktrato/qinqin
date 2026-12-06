@@ -2,8 +2,8 @@
 // `course-graduated`), and the roadmap shows a short guide to studying freely: their decks, level sessions, the
 // reader and grammar beyond the course. Pure.
 
-import { t } from '$lib/i18n';
-import type { CourseState } from '$lib/studycore/courseProgress';
+import { t } from '#lib/i18n/index.ts';
+import type { CourseState } from '#lib/studycore/courseProgress.ts';
 
 /** graduated: every unit of the course is done. */
 export function graduated(state: CourseState): boolean {

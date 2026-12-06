@@ -1,18 +1,18 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { UserError } from '$lib/api/userError';
-	import { t } from '$lib/i18n';
-	import { addCard, suspendCards, unsuspendCards } from '$lib/features/flashcards/commands/cards';
-	import { isSuspended } from '$lib/studycore/suspend';
-	import { GENERAL_DECK_ID } from '$lib/studycore/types';
-	import { getStudyData, hasCard } from '$lib/studycore/data';
-	import type { Deck, StudyCard } from '$lib/studycore/types';
-	import Button from '$lib/ui/Button.svelte';
-	import Chip from '$lib/ui/Chip.svelte';
-	import Icon from '$lib/ui/Icon.svelte';
-	import Menu from '$lib/ui/Menu.svelte';
-	import MenuItem from '$lib/ui/MenuItem.svelte';
-	import { useSession } from '$lib/context/context';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { UserError } from '#lib/api/userError.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { addCard, suspendCards, unsuspendCards } from '#lib/features/flashcards/commands/cards.ts';
+	import { isSuspended } from '#lib/studycore/suspend.ts';
+	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+	import { getStudyData, hasCard } from '#lib/studycore/data.ts';
+	import type { Deck, StudyCard } from '#lib/studycore/types.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import Tag from '#lib/ui/Tag.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
+	import Menu from '#lib/ui/Menu.svelte';
+	import MenuItem from '#lib/ui/MenuItem.svelte';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	// `written` is snapshotted onto the card; `sentenceId` is the example
@@ -22,8 +22,7 @@
 		written,
 		sentenceId,
 		kind,
-		onadded,
-		onchange
+		onadded
 	}: {
 		entryId: number;
 		written: string;
@@ -31,8 +30,6 @@
 		kind?: string;
 		/** A successful add in this view (the entry page refreshes its deck count). */
 		onadded?: () => void;
-		/** Whether a card exists, for the phone bar's Add to deck button. */
-		onchange?: (inDeck: boolean | null) => void;
 	} = $props();
 
 	// Whether this entry already has a card in the current workspace.
@@ -54,10 +51,6 @@
 	let suspending = $state(false);
 	// Bumped after a suspend or unsuspend: the check reads the cards again.
 	let reread = $state(0);
-
-	// The phone bar's Add to deck follows this (it is rendered outside this
-	// component's markup).
-	$effect(() => onchange?.(inDeck));
 
 	// A failed load must not hide the button: an unavailable workspace or
 	// a flaky pull is reported when the user actually tries to add. Until
@@ -109,11 +102,6 @@
 			stale = true;
 		};
 	});
-
-	/** addToGeneral is the phone bar's one-click add (the same path as the button). */
-	export function addToGeneral(): void {
-		void add(GENERAL_DECK_ID);
-	}
 
 	/** setSuspended suspends or unsuspends the word's cards (#302) in the workspace the check ran against. */
 	async function setSuspended(suspend: boolean): Promise<void> {
@@ -170,10 +158,10 @@
 <div class="add-to-study">
 	<div class="actions">
 		{#if inDeck === true}
-			<span class="in-study"><Chip tone="good"><Icon name="check" size="s" />{t('entry.study.inDeck')}</Chip></span>
+			<span class="in-study"><Tag tone="accent"><Icon name="check" size="s" />{t('entry.study.inDeck')}</Tag></span>
 			{#if wordCards.length > 0}
 				{#if suspended}
-					<Chip>{t('entry.study.suspended')}</Chip>
+					<Tag>{t('entry.study.suspended')}</Tag>
 					<Button variant="plain" disabled={suspending} onclick={() => void setSuspended(false)}
 						>{t('entry.study.unsuspend')}</Button
 					>

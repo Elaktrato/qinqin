@@ -1,22 +1,20 @@
 // The app context (record 0009): one per tab, created by the root layout and
 // disposed when it unmounts. It holds what is tab-wide and outlives a sign-in
 // (auth, connectivity, the install prompt, the service worker's update, the
-// sign-out prompt, the theme, the navigation layout, the font faces and the
-// page frame) and the current session, which it follows from auth: a session
+// sign-out prompt, the theme, the navigation layout and the font faces) and the current session, which it follows from auth: a session
 // exists while a token does, a user other than the session's ends it
 // (`switched`), a sign-out or a 401 ends it with that reason.
 
 import { setApiObserver } from '../api/client';
 import { createPackFaces, type PackFaces } from '../fonts/packFaces.svelte';
 import { createNavLayoutStore, type NavLayoutStore } from '../frame/navLayoutStore.svelte';
-import { PageFrame } from '../frame/pageFrame.svelte';
 import { InstallPrompt } from '../pwa/installPrompt.svelte';
 import { createThemeStore, type ThemeStore } from '../theme/store.svelte';
 import { ShortcutStore } from '../shortcuts/store.svelte';
 import { Connectivity } from '../pwa/offlineState.svelte';
 import { MaintenanceState } from '../maintenance/state.svelte';
 import { createWorkerRegistration, type WorkerRegistration } from '../pwa/register.svelte';
-import { Auth, type AuthState } from '$lib/auth/auth.svelte';
+import { Auth, type AuthState } from '#lib/auth/auth.svelte.ts';
 import type { AppDeps } from './deps';
 import { createSession, type Session, type SessionEndReason } from './session.svelte';
 
@@ -39,10 +37,11 @@ export class AppContext {
 	readonly navLayout: NavLayoutStore;
 	/** The faces of the installed font packs. */
 	readonly fonts: PackFaces;
-	/** The phone bar's page title and actions. */
-	readonly frame = new PageFrame();
 	/** The number of unsent reviews the sign-out dialog is asking about; null = no dialog. */
 	logoutPrompt = $state<number | null>(null);
+	/** True once a client-side navigation has happened in this visit; false while the visit's first page shows. The
+	 * first page mounts after the app boots, so its own afterNavigate misses the 'enter' (#356: /study). */
+	navigated = $state(false);
 	#session = $state.raw<Session | null>(null);
 	// The stop of the running start(); null while not started.
 	#stop: (() => void) | null = null;

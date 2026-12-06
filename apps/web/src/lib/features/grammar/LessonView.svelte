@@ -1,20 +1,26 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import PopupStackView from '$lib/features/reader/PopupStackView.svelte';
-	import { LookupController } from '$lib/features/reader/useLookup.svelte';
-	import { recordLookup } from '$lib/lookups/sink';
+	import { t } from '#lib/i18n/index.ts';
+	import PopupStackView from '#lib/features/reader/PopupStackView.svelte';
+	import { LookupController } from '#lib/features/reader/useLookup.svelte.ts';
+	import { recordLookup } from '#lib/lookups/sink.ts';
 	import { loadDisplayLesson, type DisplayLesson } from './lessonData';
 	import { browserReadingsStorage, loadReadings, saveReadings } from './readings';
 	import { grammarHref } from './route';
-	import { Button, Chip } from '$lib/ui';
+	import { Button, PageHead, SectionHeading, Skeleton, StageBar, StateNote, TagList, type TagItem } from '#lib/ui/index.ts';
+	import { grammarStage, stageLabel } from '#lib/stages/stages.ts';
+	import { formatDate } from '#lib/i18n/format.ts';
+	import { grammarPoint } from '#lib/studycore/grammarRuns.ts';
+	import { loadReview, pointStatus, type ReviewData } from './review/review';
 	import { topicLabel } from './topics';
 	import WatchOutLine from './WatchOutLine.svelte';
-	import GrammarDiagram from '$lib/aids/GrammarDiagram.svelte';
-	import { useSession } from '$lib/context/context';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import GrammarDiagram from '#lib/aids/GrammarDiagram.svelte';
+	import SayIt from '#lib/speaking/SayIt.svelte';
+	import { useSession } from '#lib/context/context.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	const session = useSession();
 
 	let { pack, lessonId }: { pack: string; lessonId: string } = $props();
+	const uid = $props.id();
 
 	let data = $state<DisplayLesson | null>(null);
 	let status = $state<'loading' | 'ready' | 'missing' | 'error'>('loading');
@@ -83,32 +89,47 @@
 	// The point's topics (#373): its own tags and those of the points it shares, as the server gives them.
 	const topics = $derived(data?.view.tags ?? lesson?.tags ?? []);
 	const practiceHref = $derived(grammarHref({ view: 'practice', pack, lesson: lessonId }));
+	// The point's stage and review (#360, GrammarPoint board): read with the Grammar page's data, in a workspace of
+	// the lesson's language; nothing is shown without it.
+	let review = $state.raw<ReviewData | null>(null);
+	$effect(() => {
+		const ws = session.workspaces.current;
+		review = null;
+		if (ws === null || language === '' || ws.language !== language) return;
+		let cancelled = false;
+		void loadReview(session, ws).then(
+			(r) => {
+				if (!cancelled) review = r;
+			},
+			() => undefined
+		);
+		return () => {
+			cancelled = true;
+		};
+	});
+	const key = $derived(grammarPoint(pack, lessonId));
+	const stage = $derived(review === null ? null : grammarStage(review.progress.has(key), review.states.get(key) ?? null));
+	const reviewStatus = $derived(review === null ? null : pointStatus(review.states.get(key), Date.now()));
+	const levelName = $derived(data?.view.pack.levels?.find((l) => l.id === lesson?.level)?.name ?? null);
+	const tags = $derived<TagItem[]>([
+		...(levelName ? [{ kind: 'level' as const, label: levelName }] : []),
+		...topics.map((tag) => ({ kind: 'wordKind' as const, label: topicLabel(tag) }))
+	]);
 	const hasReadings = $derived(lesson?.examples.some((e) => roman.text(e.reading, language) !== '') ?? false);
 </script>
 
 <div class="page-body lesson">
-	<p class="back"><a href={grammarHref({ view: 'browse' })}>{t('grammar.lesson.all')}</a></p>
+	<PageHead title={lesson?.title ?? t('grammar.title')} back={grammarHref({ view: 'browse' })} big lang={textLang} />
 
 	{#if status === 'loading'}
-		<p role="status">{t('common.loading')}</p>
+		<Skeleton shape="text" count={5} />
 	{:else if status === 'error'}
-		<p class="error" role="alert">{t('grammar.lesson.loadFailed')}</p>
+		<StateNote kind="error" text={t('grammar.lesson.loadFailed')} />
 	{:else if status === 'missing' || lesson === null || data === null}
-		<p>{t('grammar.lesson.gone')}</p>
-		<p><a href={grammarHref({ view: 'browse' })}>{t('grammar.lesson.backToLessons')}</a></p>
+		<StateNote kind="not-found" text={t('grammar.lesson.gone')} action={{ label: t('grammar.lesson.backToLessons'), href: grammarHref({ view: 'browse' }) }} />
 	{:else}
 		<div bind:this={container}>
-			<h1 lang={textLang}>{lesson.title}</h1>
-			<p class="summary">{lesson.summary}</p>
-			{#if topics.length > 0}
-				<p class="topics">
-					<span class="topics-label">{t('grammar.lesson.topics')}</span>
-					{#each topics as tag (tag)}<Chip>{topicLabel(tag)}</Chip>{/each}
-				</p>
-			{/if}
-			<!-- #375: your own journal corrections on this point. -->
-			<WatchOutLine {pack} {lessonId} {language} {textLang} />
-
+			{#if tags.length > 0}<div class="tags"><TagList {tags} label={t('grammar.lesson.topics')} /></div>{/if}
 			{#if lesson.pattern.length > 0}
 				<div class="pattern" lang={textLang} aria-label={t('grammar.lesson.pattern')}>
 					{#each lesson.pattern as line, i (i)}
@@ -116,6 +137,7 @@
 					{/each}
 				</div>
 			{/if}
+			<p class="summary">{lesson.summary}</p>
 
 			<div class="body">
 				{#each lesson.body as paragraph, i (i)}
@@ -123,18 +145,20 @@
 				{/each}
 			</div>
 
-			<h2>{t('grammar.lesson.examples')}</h2>
-			{#if hasReadings}
-				<label class="toggle">
-					<input type="checkbox" bind:checked={showReadings} />
-					{t('grammar.lesson.showReadings')}
-				</label>
-			{/if}
+			<SectionHeading text={t('grammar.lesson.examples')}>
+				{#snippet actions()}
+					{#if hasReadings}
+						<Button variant="plain" aria-pressed={!showReadings} onclick={() => (showReadings = !showReadings)}
+							>{showReadings ? t('grammar.lesson.hideReadings') : t('grammar.lesson.showReadings')}</Button
+						>
+					{/if}
+				{/snippet}
+			</SectionHeading>
 			<ul class="examples">
 				{#each lesson.examples as example, i (example.id)}
 					{@const at = example.focus ? example.text.indexOf(example.focus) : -1}
 					<li>
-						<p class="text" lang={textLang} data-p={exampleStart + i}>
+						<p class="text" id="{uid}-ex-{i}" lang={textLang} data-p={exampleStart + i}>
 							<span data-r="0"
 								>{#if at >= 0}{example.text.slice(0, at)}<span class="target">{example.focus}</span>{example.text.slice(
 										at + example.focus.length
@@ -144,18 +168,19 @@
 						{#if showReadings && roman.text(example.reading, language)}<p class="reading">{example.reading}</p>{/if}
 						<p class="translation">{example.translation}</p>
 						<GrammarDiagram text={example.text} parts={example.diagram} lang={textLang} />
+						<!-- Say it (#136): shadow the example; the voice is the model, nothing kept, nothing counted. -->
+						<SayIt text={example.text} {language} describedBy="{uid}-ex-{i}" />
 					</li>
 				{/each}
 			</ul>
-		</div>
 
-		<p class="practice">
-			<Button variant="primary" href={practiceHref}>{t('grammar.lesson.practice')}</Button>
-		</p>
+			<!-- #375: your own journal corrections on this point. -->
+			<WatchOutLine {pack} {lessonId} {language} {textLang} />
+		</div>
 
 		{#if related.length > 0}
 			<section class="related" aria-labelledby="grammar-related">
-				<h2 id="grammar-related">{t('grammar.lesson.related')}</h2>
+				<SectionHeading id="grammar-related" text={t('grammar.lesson.related')} />
 				<ul>
 					{#each related as other (other.pack + ':' + other.lesson)}
 						<li>
@@ -182,70 +207,44 @@
 			{data.view.pack.name} · {data.view.pack.license} · {data.view.pack.attribution}
 		</footer>
 
+		<div class="dock">
+			{#if stage !== null && stage !== 'none'}
+				<p class="stage">
+					<span
+						>{stageLabel(stage)}{#if reviewStatus}
+							· {reviewStatus.due ? t('grammar.lesson.dueNow') : t('grammar.lesson.nextReview', { when: formatDate(reviewStatus.dueAt) })}{/if}</span
+					>
+					<span class="stage-bar"><StageBar counts={{ [stage]: 1 }} label={stageLabel(stage)} /></span>
+				</p>
+			{:else}<span></span>{/if}
+			<Button variant="primary" href={practiceHref}>{t('grammar.lesson.practice')}</Button>
+		</div>
+
 		<PopupStackView {lookup} {studyWorkspaceId} />
 	{/if}
 </div>
 
 <style>
-		/* No second page container: .page-body owns the column (#106). */
-	.back a,
-	.neighbours a {
-		display: inline-flex;
-		align-items: center;
-		min-height: var(--hit);
-	}
-
-	.back a:focus-visible,
-	.neighbours a:focus-visible {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
-	}
-
-	h1 {
-		margin-block: var(--space-1);
+	.tags {
+		margin-bottom: var(--space-3);
 	}
 
 	.summary {
-		margin-block: 0 var(--space-4);
-		color: var(--readable-muted);
+		margin-block: 0 var(--space-2);
 	}
 
-	/* The point's topics (#373): chips that wrap at 360 px. */
-	.topics {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-1);
-		margin-block: calc(-1 * var(--space-3)) var(--space-4);
-	}
-
-	.topics-label {
-		font-size: var(--font-size-s);
-		color: var(--readable-muted);
-	}
-
-	/* The pattern is marked by an accent rule, not a box (#106). */
+	/* The pattern in the accent, bold (GrammarPoint board). */
 	.pattern {
-		margin-block: 0 var(--space-4);
-		padding-inline-start: var(--space-3);
-		box-shadow: inset 2px 0 0 var(--accent);
+		margin-block: 0 var(--space-2);
+		color: var(--reading-accent);
 		font-size: var(--font-size-l);
+		font-weight: var(--weight-heavy);
 	}
 
-	.pattern p {
-		margin-block: var(--space-1);
-	}
-
+	.pattern p,
 	.body p {
-		margin-block: 0 var(--space-3);
-		line-height: var(--line-body);
-	}
-
-	.toggle {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
-		min-height: var(--hit);
+		margin: 0 0 var(--space-2);
+		overflow-wrap: anywhere;
 	}
 
 	.examples {
@@ -254,59 +253,61 @@
 		padding: 0;
 	}
 
-	.examples li + li {
-		margin-top: var(--space-4);
-		padding-top: var(--space-4);
-		border-top: 1px solid var(--hair);
+	.examples li {
+		padding-block: var(--space-3);
+		border-bottom: 1px solid var(--hair);
 	}
 
 	.examples p {
 		margin: 0;
+		overflow-wrap: anywhere;
 	}
 
 	.text {
-		font-size: var(--font-size-xl);
-		line-height: var(--line-body);
+		font-size: var(--font-size-l);
 	}
 
 	.target {
 		color: var(--reading-accent);
+		font-weight: var(--weight-heavy);
 	}
 
 	.reading {
-		color: var(--readable-muted);
+		color: var(--reading-accent);
+		font-size: var(--font-size-s);
 	}
 
 	.translation {
 		color: var(--readable-muted);
-	}
-
-	.practice {
-		margin-block: var(--space-5) var(--space-2);
-	}
-
-	.related h2 {
-		margin-block: var(--space-4) var(--space-1);
-		font-size: var(--font-size-m);
+		font-size: var(--font-size-s);
 	}
 
 	.related ul {
 		list-style: none;
-		margin: 0 0 var(--space-3);
+		margin: 0;
 		padding: 0;
 	}
 
 	.related li {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
-		column-gap: var(--space-2);
+		align-items: baseline;
+		gap: var(--space-2);
+		border-bottom: 1px solid var(--hair);
 	}
 
-	.related a {
+	.related a,
+	.neighbours a {
 		display: inline-flex;
 		align-items: center;
 		min-height: var(--hit);
+		overflow-wrap: anywhere;
+	}
+
+	.related a:focus-visible,
+	.neighbours a:focus-visible {
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.related-pack {
@@ -317,19 +318,39 @@
 	.neighbours {
 		display: flex;
 		justify-content: space-between;
-		gap: var(--space-4);
+		gap: var(--space-3);
+		margin-top: var(--space-4);
 	}
 
 	.credits {
-		margin-top: var(--space-4);
-		font-size: var(--font-size-label);
+		margin-top: var(--space-3);
+		font-size: var(--font-size-xs);
 		color: var(--readable-muted);
+		overflow-wrap: anywhere;
 	}
 
-	.error {
-		color: var(--readable-bad);
-		font-weight: var(--weight-medium);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
+	/* The stage line and the one primary at the bottom (GrammarPoint board). */
+	.dock {
+		position: sticky;
+		bottom: var(--bottom-bar-space, 0);
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		margin-top: var(--space-4);
+		padding-block: var(--space-3);
+		background: var(--panel);
+	}
+
+	.stage {
+		display: grid;
+		gap: var(--space-1);
+		margin: 0;
+		font-size: var(--font-size-s);
+		font-weight: var(--weight-bold);
+	}
+
+	.stage-bar {
+		width: 4rem;
 	}
 </style>

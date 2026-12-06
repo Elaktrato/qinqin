@@ -2,8 +2,8 @@
 // group's profile (server administrator, or the group's group admins), applying one to existing members, and the
 // caller's deck grants.
 import { api } from './client';
-import type { Field, Profile } from '$lib/groups/defaults/profile';
-import type { PendingDeck } from '$lib/groups/defaults/runner';
+import type { Field, Profile } from '#lib/groups/defaults/profile.ts';
+import type { PendingDeck } from '#lib/groups/defaults/runner.ts';
 
 export interface DefaultsAnswer {
 	profile: Profile;

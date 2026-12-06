@@ -5,19 +5,19 @@
 // that failed (offline, a server error: LoadReport) apart from content that is gone, so it never passes on nothing it
 // could not load.
 
-import type { CourseWord } from '$lib/api/courses';
-import { ApiError } from '$lib/api/client';
-import { getEntry } from '$lib/api/entries';
-import { search } from '$lib/api/search';
-import type { Entry, SearchHit } from '$lib/api/types';
-import { buildExercises, clozeParts } from '$lib/features/grammar/exercises';
-import { loadDisplayLesson, type DisplayLesson } from '$lib/features/grammar/lessonData';
-import { splitPoint } from '$lib/studycore/grammarRuns';
-import { knownIndex, type KnownIndex } from '$lib/studycore/known';
-import { activeWeights } from '$lib/studycore/readModel';
-import { isValidReview, scheduleFor, type Schedule } from '$lib/studycore/scheduler';
-import type { StudyClock } from '$lib/studycore/studyClock';
-import type { StudyHistory } from '$lib/studycore/types';
+import type { CourseWord } from '#lib/api/courses.ts';
+import { ApiError } from '#lib/api/client.ts';
+import { getEntry } from '#lib/api/entries.ts';
+import { search } from '#lib/api/search.ts';
+import type { Entry, SearchHit } from '#lib/api/types.ts';
+import { buildExercises, clozeParts } from '#lib/features/grammar/exercises.ts';
+import { loadDisplayLesson, type DisplayLesson } from '#lib/features/grammar/lessonData.ts';
+import { splitPoint } from '#lib/studycore/grammarRuns.ts';
+import { knownIndex, type KnownIndex } from '#lib/studycore/known.ts';
+import { activeWeights } from '#lib/studycore/readModel.ts';
+import { isValidReview, scheduleFor, type Schedule } from '#lib/studycore/scheduler.ts';
+import type { StudyClock } from '#lib/studycore/studyClock.ts';
+import type { StudyHistory } from '#lib/studycore/types.ts';
 import { shortGloss, type WordInfo } from './flow';
 import type { GapItem } from './tests';
 

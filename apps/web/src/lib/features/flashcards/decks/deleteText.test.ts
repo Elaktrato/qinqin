@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { afterEach } from 'vitest';
-import { installCatalogue, resetCatalogue } from '$lib/i18n';
-import ja from '$lib/i18n/messages/ja.json';
+import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
+import ja from '#lib/i18n/messages/ja.json';
 
-import type { Deck, StudyCard } from '$lib/studycore/types';
+import type { Deck, StudyCard } from '#lib/studycore/types.ts';
 import { deleteDeckText } from './deleteText';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 const deck = (id: string, name: string): Deck => ({ id, name, createdAt: '2026-01-01T00:00:00.000Z' });
 const card = (n: number, deckIds: string[]): StudyCard => build.card({ id: `c-vocab-${n}`, entryId: n, deckIds });

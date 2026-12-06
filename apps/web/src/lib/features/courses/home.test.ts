@@ -2,8 +2,8 @@
 
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../docs/contracts/courses/home.json';
-import type { StudyEvent } from '$lib/events';
-import { deriveCourseState } from '$lib/studycore/courseProgress';
+import type { StudyEvent } from '#lib/events/index.ts';
+import { deriveCourseState } from '#lib/studycore/courseProgress.ts';
 import { courseHome, type HomeCourse } from './home';
 
 interface Fixture {

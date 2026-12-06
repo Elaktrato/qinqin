@@ -28,10 +28,10 @@ This wiki has five parts. Pick the one that matches why you are here.
 - [Deploying with Docker or Portainer](Admin-deploying)
 - [Upgrading](Admin-upgrading): the routine, log lines after an upgrade, notes per release.
 - [Storage overview](Admin-storage): where the disk space goes, per category, person and pack; sizes and counts only.
-- [Health checks](Admin-health): `qinqin doctor` and Settings → Admin → Health: what is wrong with the server and how to fix it.
+- [Health checks](Admin-health): `qinqin doctor` and Server admin → Health check: what is wrong with the server and how to fix it.
 - [Metrics (Prometheus)](Admin-metrics): opt-in request, sync, database and runtime metrics on a separate listener; no personal data.
 - [Updates and the release check](Admin-updates): installed against latest version, release notes, the offline state, what is sent to GitHub and how to switch it off.
-- [Maintenance mode](Admin-maintenance): read-only with a message before an update or a restore; Settings → Admin → Maintenance, `qinqin maintenance` and `QINQIN_MAINTENANCE`.
+- [Maintenance mode](Admin-maintenance): read-only with a message before an update or a restore; Server admin → Announcements → Maintenance, `qinqin maintenance` and `QINQIN_MAINTENANCE`.
 - [Environment variables](Admin-environment-variables)
 - [Users, registration and invites](Admin-users-and-registration)
 - [Email, two-step sign-in and security](Admin-email-and-security)

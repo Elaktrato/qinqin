@@ -48,10 +48,10 @@ character origins, colour themes and hanzi/kanji fonts. Audio packs are too larg
 |---|---|---|---|---|
 | A shared deck of this server | — (it is already here) | words this server's dictionaries do not have are skipped and listed | Flashcards → **Shared decks** (`/flashcards/shared`) → **Import**; `POST /api/shared-decks/{id}/import` | [Shared decks](Flashcards-decks-limits-vacation#shared-decks) |
 | A deck file from another qinqin server | `.qinqin-deck.json` (**Download deck file** on the other server) | 1 MiB, at most 2,000 words; the words are looked up in this server's dictionaries and the file is not stored | Shared decks → **Import a deck file**; `POST /api/shared-decks/file` | [Moving a deck in and out](Flashcards-decks-limits-vacation#moving-a-deck-in-and-out) |
+| Cards from Anki | an Anki package (`.apkg`, `.colpkg`) or an Anki text export (`.txt`, `.csv`) | 128 MiB (export without media, or a deck at a time, if it is larger); one import at a time per person; only notes whose word is in this server's dictionaries become cards; the file is not stored | Flashcards → Decks → **Bring cards from Anki** (`/flashcards/anki`); `POST /api/import/anki` (`POST /api/import/anki/preview` shows what it would do) | [Moving a deck in and out](Flashcards-decks-limits-vacation#moving-a-deck-in-and-out) |
 | FSRS parameters | the weights as text: 17, 19 or 21 numbers, as Anki shows them | — | Scheduling → **Import / export** (`/study/scheduling`) | [Scheduling page](Scheduling-and-FSRS#scheduling-page) |
 
-**Anki** packages and CSV word lists cannot be imported in this version: cards go out to Anki and spreadsheets
-(**Export…** in the card browser, as `.apkg` or CSV), not in. The Anki import (#60) is being built for v0.11.0.
+Cards also go out to Anki and spreadsheets: **Export…** in the card browser, as `.apkg` or CSV.
 
 ## Your data and backups
 

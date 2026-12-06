@@ -3,9 +3,12 @@ package doctor_test
 import (
 	"context"
 	"crypto/sha256"
+	"crypto/x509"
 	"database/sql"
 	"encoding/base64"
 	"encoding/hex"
+	"errors"
+	"net"
 	"os"
 	"path/filepath"
 	"slices"
@@ -42,6 +45,16 @@ type instance struct {
 	mode doctor.Mode
 	now  time.Time
 	disk storage.Disk
+	// dial and roots reach the public address (settings.postQuantum): by
+	// default nothing is dialled; the post-quantum tests set dial to nil (the
+	// server's guarded dialer) and roots to their test server's certificate.
+	dial  func(ctx context.Context, network, addr string) (net.Conn, error)
+	roots *x509.CertPool
+}
+
+// offline refuses every connection: the tests touch no network.
+func offline(context.Context, string, string) (net.Conn, error) {
+	return nil, errors.New("no network in tests")
 }
 
 func newInstance(t *testing.T) *instance {
@@ -55,7 +68,7 @@ func newInstance(t *testing.T) *instance {
 	}
 	t.Cleanup(func() { sqlDB.Close() })
 	return &instance{disk: storage.Disk{TotalBytes: 100 << 30, FreeBytes: 50 << 30}, t: t, dir: dir, db: sqlDB, env: map[string]string{"QINQIN_SECRET": secretA}, mode: doctor.Full,
-		now: time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC)}
+		now: time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC), dial: offline}
 }
 
 func (in *instance) exec(q string, args ...any) {
@@ -76,7 +89,7 @@ func (in *instance) runRaw() *doctor.Report {
 	in.t.Helper()
 	return doctor.Run(context.Background(), doctor.Env{DB: in.db, DataDir: in.dir, Roots: in.root,
 		Getenv: func(k string) string { return in.env[k] }, Now: func() time.Time { return in.now }, Mode: in.mode, Request: in.req,
-		DiskOf: func(string) *storage.Disk { d := in.disk; return &d }})
+		DiskOf: func(string) *storage.Disk { d := in.disk; return &d }, Dial: in.dial, RootCAs: in.roots})
 }
 
 // findings returns the codes of a check's findings with their levels.

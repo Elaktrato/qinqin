@@ -2,9 +2,9 @@
 // the decks view's idempotent add-to-deck plan, and mark words known (with
 // an undo that tombstones exactly what it wrote). Pure apart from the
 // injected reads and writes; always the book's workspace.
-import type { EntryBase } from '$lib/api/types';
-import { type StudySnapshot, type StudyWrite } from '$lib/studycore/plan';
-import type { Deck, StudyCard } from '$lib/studycore/types';
+import type { EntryBase } from '#lib/api/types.ts';
+import { type StudySnapshot, type StudyWrite } from '#lib/studycore/plan.ts';
+import type { Deck, StudyCard } from '#lib/studycore/types.ts';
 import { addPlanRows, planAddToDeck } from '../flashcards/decks/addToDeck';
 
 export interface AddWordsResult {

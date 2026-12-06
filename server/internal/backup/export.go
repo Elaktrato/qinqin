@@ -20,6 +20,7 @@ import (
 
 	"qinqin/internal/avatar"
 	"qinqin/internal/journal"
+	"qinqin/internal/profiles"
 	"qinqin/internal/study"
 	"qinqin/internal/study/rows"
 	"qinqin/internal/themes"
@@ -291,6 +292,13 @@ func WriteUser(ctx context.Context, db *sql.DB, dataDir string, userID int64, w 
 	if err := closeRows(rows); err != nil {
 		return man, err
 	}
+	// The profile and the inbox, for information only (#364, #365).
+	if acc.Profile, err = exportProfile(ctx, tx, userID); err != nil {
+		return man, err
+	}
+	if acc.Notifications, err = exportNotifications(ctx, tx, userID); err != nil {
+		return man, err
+	}
 	if err := a.jsonFile(NameAccount, acc); err != nil {
 		return man, err
 	}
@@ -330,7 +338,7 @@ func WriteUser(ctx context.Context, db *sql.DB, dataDir string, userID int64, w 
 			return man, fmt.Errorf("backup: workspace %d has unreadable settings", ws.ID)
 		}
 		ws.Settings = json.RawMessage(settings)
-		for _, id := range hiddenDictionaryIDs(ws.Settings) {
+		for _, id := range settingsDictionaryIDs(ws.Settings) {
 			refs.dicts[id] = struct{}{}
 		}
 		wsList = append(wsList, ws)
@@ -771,20 +779,94 @@ func sortedIDs(m map[int64]struct{}) []int64 {
 	return out
 }
 
-// hiddenDictionaryIDs reads workspace settings.hiddenDictionaries (positive
-// integers only; anything else is ignored).
-func hiddenDictionaryIDs(settings json.RawMessage) []int64 {
-	var s struct {
-		Hidden []json.Number `json:"hiddenDictionaries"`
-	}
+// settingsDictionaryIDs reads the dictionary ids a workspace's settings
+// name: hiddenDictionaries, dictionaryOrder, lookupHiddenDictionaries and the
+// keys of dictionaryNames (#397); positive integers only, anything else is
+// ignored.
+func settingsDictionaryIDs(settings json.RawMessage) []int64 {
+	var s map[string]json.RawMessage
 	if json.Unmarshal(settings, &s) != nil {
 		return nil
 	}
 	var out []int64
-	for _, n := range s.Hidden {
-		if id, err := n.Int64(); err == nil && id > 0 {
-			out = append(out, id)
+	for _, key := range dictionaryListKeys {
+		ids, _ := numericIDs(s[key])
+		for _, id := range ids {
+			if id > 0 {
+				out = append(out, id)
+			}
+		}
+	}
+	var names map[string]json.RawMessage
+	if json.Unmarshal(s[dictionaryNamesKey], &names) == nil {
+		for key := range names {
+			if id, err := strconv.ParseInt(key, 10, 64); err == nil && id > 0 {
+				out = append(out, id)
+			}
 		}
 	}
 	return out
+}
+
+// exportProfile is the person's profile (nil when they have neither written
+// one nor set an audience).
+func exportProfile(ctx context.Context, tx *sql.Tx, userID int64) (*AccountProfile, error) {
+	p := AccountProfile{Languages: []string{}, Privacy: ProfilePrivacy{About: "me", Streak: "me", Goal: "me", Week: "me", Course: "me", Shared: "me", GroupRequests: true}}
+	found := false
+	var tint sql.NullInt64
+	var langs string
+	err := tx.QueryRowContext(ctx, `SELECT name, about, tint, languages FROM profiles WHERE user_id = ?`, userID).Scan(&p.Name, &p.About, &tint, &langs)
+	switch {
+	case err == nil:
+		found = true
+		if tint.Valid {
+			v := int(tint.Int64)
+			p.Tint = &v
+		}
+		var l []string
+		if json.Unmarshal([]byte(langs), &l) == nil && l != nil {
+			p.Languages = l
+		}
+	case !errors.Is(err, sql.ErrNoRows):
+		return nil, fmt.Errorf("backup: profile: %w", err)
+	}
+	var about, streak, goal, week, course, shared int64
+	err = tx.QueryRowContext(ctx, `SELECT about, streak, goal, week, course, shared, group_requests <> 0 FROM friend_sharing WHERE user_id = ?`, userID).
+		Scan(&about, &streak, &goal, &week, &course, &shared, &p.Privacy.GroupRequests)
+	switch {
+	case err == nil:
+		found = true
+		p.Privacy.About, p.Privacy.Streak, p.Privacy.Goal = profiles.AudienceOf(about).String(), profiles.AudienceOf(streak).String(), profiles.AudienceOf(goal).String()
+		p.Privacy.Week, p.Privacy.Course = profiles.AudienceOf(week).String(), profiles.AudienceOf(course).String()
+		p.Privacy.Shared = profiles.AudienceOf(shared).String()
+	case !errors.Is(err, sql.ErrNoRows):
+		return nil, fmt.Errorf("backup: profile privacy: %w", err)
+	}
+	if !found {
+		return nil, nil
+	}
+	return &p, nil
+}
+
+// exportNotifications is the person's inbox, newest first.
+func exportNotifications(ctx context.Context, tx *sql.Tx, userID int64) ([]AccountNotification, error) {
+	rows, err := tx.QueryContext(ctx, `SELECT n.kind, n.created_at, n.read_at IS NOT NULL, u.username, n.subject, n.detail, n.phase, n.count
+		FROM notifications n LEFT JOIN users u ON u.id = n.actor_id WHERE n.user_id = ? ORDER BY n.created_at DESC, n.id DESC`, userID)
+	if err != nil {
+		return nil, fmt.Errorf("backup: notifications: %w", err)
+	}
+	defer rows.Close()
+	var out []AccountNotification
+	for rows.Next() {
+		var n AccountNotification
+		var actor sql.NullString
+		if err := rows.Scan(&n.Kind, &n.At, &n.Read, &actor, &n.Subject, &n.Detail, &n.Phase, &n.Count); err != nil {
+			return nil, err
+		}
+		if actor.Valid {
+			n.Actor = &actor.String
+		}
+		out = append(out, n)
+	}
+	return out, rows.Err()
 }

@@ -1,10 +1,10 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Entry } from '$lib/api/types';
+import type { Entry } from '#lib/api/types.ts';
 import type { FlowItem } from '../session/cardFlow';
 import type { HintPlan } from '../face/hints';
 
-vi.mock('$lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
+vi.mock('#lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
 
 import ReverseCard from './ReverseCard.svelte';
 import { withShownWritten } from './cardView';
@@ -235,5 +235,20 @@ describe('ReverseCard with a kana display form (#101, prep-run item 1)', () => {
 		render(CardHarness, { card: ReverseCard, cardProps: { item, entry: no, revealed: true, language: 'ja', onDone: vi.fn() } });
 		expect(document.querySelector('.face-answer .fa-word')?.textContent).toBe('の');
 		expect(document.querySelector('.fc')?.textContent).not.toContain('乃');
+	});
+});
+
+describe('ReverseCard: hidden romanisation (#284, #359)', () => {
+	it('the answer shows no pinyin while pinyin is hidden, and shows it by default', async () => {
+		const { testContext, updateWorkspaces } = await import('#lib/testing/context.ts');
+		const ctx = testContext();
+		const ws = { id: 4, language: 'zh', name: '', settings: { romanisation: { pinyin: 'never' } }, updatedAt: 't' };
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
+		const props = { item, entry: entry(), revealed: true, language: 'zh', onDone: vi.fn() };
+		const hidden = render(CardHarness, { props: { card: ReverseCard, kindLabel: 'Card', cardProps: props, done: true }, context: ctx.context });
+		expect(hidden.container.textContent).not.toContain('xi3 huan5');
+		cleanup();
+		const shown = render(CardHarness, { card: ReverseCard, kindLabel: 'Card', cardProps: props, done: true });
+		expect(shown.container.textContent).toContain('xi3 huan5');
 	});
 });

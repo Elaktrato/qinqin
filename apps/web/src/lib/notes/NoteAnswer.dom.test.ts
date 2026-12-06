@@ -30,7 +30,7 @@ describe('NoteAnswer', () => {
 
 	it('is the lighter note of the open page (#101): a warn start line, no fill, muted text', () => {
 		const style = source.slice(source.indexOf('<style'));
-		expect(style).toMatch(/border-inline-start:\s*2px solid color-mix\(in srgb, var\(--warn\) 60%, transparent\)/);
+		expect(style).toMatch(/border-inline-start:\s*3px solid var\(--warn\)/);
 		expect(style).not.toMatch(/background/);
 		expect(style).toMatch(/\.note-text\s*\{[^}]*color:\s*var\(--readable-muted\)/);
 		expect(style).toMatch(/h3\s*\{[^}]*color:\s*var\(--text\)/);

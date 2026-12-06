@@ -14,7 +14,7 @@ const themes: Theme[] = [
 		family: 'qinqin',
 		scheme: 'light',
 		colors: {
-			chrome: '#e3f4fa',
+			chrome: '#ffffff',
 			panel: '#ffffff',
 			raised: '#eef9fd',
 			line: '#c6e2ee',
@@ -23,10 +23,10 @@ const themes: Theme[] = [
 			good: '#0b8457',
 			warn: '#946500',
 			bad: '#d2294f',
-			gradeAgain: '#d2294f',
-			gradeHard: '#bd5200',
-			gradeGood: '#0b8457',
-			gradeEasy: '#0077b3'
+			gradeAgain: '#c8556a',
+			gradeHard: '#b5762a',
+			gradeGood: '#2e8b6f',
+			gradeEasy: '#2a7ab8'
 		},
 		accents: {
 			azure: '#0077b3',
@@ -45,18 +45,18 @@ const themes: Theme[] = [
 		scheme: 'dark',
 		colors: {
 			chrome: '#201533',
-			panel: '#252446',
-			raised: '#203562',
+			panel: '#201533',
+			raised: '#252446',
 			line: '#1e579c',
 			text: '#ffffff',
 			muted: '#aebbdb',
 			good: '#5fe39a',
 			warn: '#ffc857',
 			bad: '#ff6b8b',
-			gradeAgain: '#ff6b8b',
-			gradeHard: '#ffa45c',
-			gradeGood: '#5fe39a',
-			gradeEasy: '#0098db'
+			gradeAgain: '#f08aa0',
+			gradeHard: '#f0b878',
+			gradeGood: '#7fd8b0',
+			gradeEasy: '#7ab8ff'
 		},
 		accents: {
 			cyan: '#0ce6f2',

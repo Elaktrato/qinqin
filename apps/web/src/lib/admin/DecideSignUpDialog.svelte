@@ -1,11 +1,11 @@
 <script lang="ts">
 	// Approve or deny one waiting sign-up (#321): approval may add the new account to groups; either may send an
 	// optional message with the decision mail (never stored). Says when no mail can go out, and why.
-	import { errorText } from '$lib/api/apiErrors';
-	import { approveRegistration, denyRegistration, type RegistrationRequest } from '$lib/api/registrations';
-	import type { AdminGroup } from '$lib/api/groups';
-	import { t } from '$lib/i18n';
-	import { Button, Dialog, Field } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { approveRegistration, denyRegistration, type RegistrationRequest } from '#lib/api/registrations.ts';
+	import type { AdminGroup } from '#lib/api/groups.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { ActionPair, Button, Field, Sheet, SwitchRow } from '#lib/ui/index.ts';
 	import { MAX_MESSAGE, noMailReason, preselectedGroups } from './registrationsView';
 
 	let {
@@ -21,7 +21,6 @@
 		mailConfigured: boolean;
 		onclose: (decided: { notified: boolean } | null) => void;
 	} = $props();
-	const uid = $props.id();
 
 	let message = $state('');
 	// svelte-ignore state_referenced_locally (the pre-selection is read once, when the dialog opens)
@@ -29,6 +28,7 @@
 	let busy = $state(false);
 	let error = $state('');
 	let closed = false;
+	let open = $state(true);
 	const noMail = $derived(noMailReason(request, mailConfigured));
 	const approving = $derived(kind === 'approve');
 	const title = $derived(
@@ -45,8 +45,8 @@
 		picked = on ? [...picked.filter((g) => g !== id), id] : picked.filter((g) => g !== id);
 	}
 
-	async function submit(event: SubmitEvent): Promise<void> {
-		event.preventDefault();
+	async function submit(event?: Event): Promise<void> {
+		event?.preventDefault();
 		if (busy) return;
 		busy = true;
 		error = '';
@@ -64,29 +64,20 @@
 	}
 </script>
 
-<Dialog
-	open
-	{title}
-	describedBy="{uid}-what"
-	dismissible={!busy}
-	onclose={() => finish(null)}
->
-	<form id="{uid}-form" class="stack" onsubmit={submit}>
-		<p id="{uid}-what">{approving ? t('admin.signups.approveWhat') : t('admin.signups.denyWhat')}</p>
+<Sheet bind:open label={title} {title} onclose={() => !busy && finish(null)}>
+	<form class="stack" onsubmit={submit}>
+		<p class="muted">{approving ? t('admin.signups.approveWhat') : t('admin.signups.denyWhat')}</p>
 		{#if approving && groups.length > 0}
-			<fieldset>
-				<legend>{t('admin.signups.groups')}</legend>
+			<div class="groups" role="group" aria-label={t('admin.signups.groups')}>
 				{#each groups as g (g.id)}
-					<label class="check">
-						<input
-							type="checkbox"
-							checked={picked.includes(g.id)}
-							onchange={(e) => toggle(g.id, e.currentTarget.checked)}
-						/>
-						{g.name}{#if request.group?.id === g.id}<span class="muted"> · {t('admin.signups.fromInvite')}</span>{/if}
-					</label>
+					<SwitchRow
+						label={g.name}
+						sub={request.group?.id === g.id ? t('admin.signups.fromInvite') : undefined}
+						checked={picked.includes(g.id)}
+						onchange={(on) => toggle(g.id, on)}
+					/>
 				{/each}
-			</fieldset>
+			</div>
 		{/if}
 		{#if noMail}
 			<p class="muted">{noMail}</p>
@@ -100,14 +91,17 @@
 			/>
 		{/if}
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
+		{#if approving}
+			<Button type="submit" variant="primary" wide {busy}>{t('admin.signups.approve')}</Button>
+			<Button variant="plain" tone="muted" wide disabled={busy} onclick={() => finish(null)}>{t('common.action.cancel')}</Button>
+		{:else}
+			<ActionPair
+				quiet={{ label: t('common.action.cancel'), onclick: () => finish(null), disabled: busy }}
+				danger={{ label: t('admin.signups.deny'), onclick: () => void submit(), disabled: busy }}
+			/>
+		{/if}
 	</form>
-	{#snippet actions()}
-		<Button onclick={() => finish(null)} disabled={busy}>{t('common.action.cancel')}</Button>
-		<Button type="submit" form="{uid}-form" variant="primary" tone={approving ? 'default' : 'danger'} {busy}
-			>{approving ? t('admin.signups.approve') : t('admin.signups.deny')}</Button
-		>
-	{/snippet}
-</Dialog>
+</Sheet>
 
 <style>
 	.stack {
@@ -119,29 +113,13 @@
 		margin: 0;
 	}
 
-	fieldset {
-		border: 0;
-		margin: 0;
-		padding: 0;
+	.groups {
 		display: grid;
-		gap: var(--space-2);
-	}
-
-	legend {
-		font-weight: var(--weight-strong);
-		padding: 0;
-		margin-bottom: var(--space-1);
-	}
-
-	.check {
-		display: flex;
-		gap: var(--space-2);
-		align-items: center;
-		overflow-wrap: anywhere;
 	}
 
 	.muted {
 		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
 
 	.error {

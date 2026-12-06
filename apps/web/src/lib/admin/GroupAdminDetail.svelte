@@ -1,13 +1,18 @@
 <script lang="ts">
-	// One group, as the server administrator manages it (#313): name, description, lock and whether its group
-	// admins' invites may create accounts; the members with their roles (making a group admin and allowing new
-	// accounts ask for the administrator's own password first: docs/contracts/groups/reauth.json); adding any
-	// account at once; deleting the group.
-	import { onMount, tick } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { apiErrorBody } from '$lib/api/client';
-	import { listUsers, type AdminUserDto } from '$lib/api/adminUsers';
+	// One group, as the server administrator manages it (#313; AdminGroups board, #367), at
+	// `/settings?tab=admin&section=groups&id=N`: name, description, lock and whether its group admins' invites may
+	// create accounts; the members as rows with their role and Remove as red text; adding any account at once; what
+	// members can do and the group's defaults; signing the group out; deleting the group as red text at the end.
+	// Making a group admin, removing a member, allowing new accounts and deleting the group go through the confirm
+	// sheet with the administrator's re-authentication (docs/contracts/groups/reauth.json, admin-reauth.json).
+	//
+	// API: <GroupAdminDetail id />
+	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { listUsers, type AdminUserDto } from '#lib/api/adminUsers.ts';
 	import {
+		adminDeleteGroup,
 		adminGetGroup,
 		adminPatchGroup,
 		adminRemoveMember,
@@ -15,25 +20,30 @@
 		type AdminGroup,
 		type GroupMember,
 		type GroupRole
-	} from '$lib/api/groups';
-	import { useApp } from '$lib/context/context';
-	import { groupPatchNeedsReauth, memberRoleNeedsReauth, roleLabel, statusLabel } from '$lib/groups/rules';
-	import { t } from '$lib/i18n';
-	import { Button, Chip, Field, Section, Select } from '$lib/ui';
-	import DeleteGroupDialog from './DeleteGroupDialog.svelte';
+	} from '#lib/api/groups.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { groupPatchNeedsReauth, memberRoleNeedsReauth, roleLabel, statusLabel } from '#lib/groups/rules.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Field, PageHead, Row, SectionHeading, Select, StateNote, SwitchRow } from '#lib/ui/index.ts';
+	import DefaultsEditor from '#lib/groups/defaults/DefaultsEditor.svelte';
+	import AdminConfirmSheet from './AdminConfirmSheet.svelte';
+	import { AdminConfirm, type AdminAction } from './adminConfirm.svelte.ts';
 	import BulkActionsDialog from './BulkActionsDialog.svelte';
 	import { doneText } from './bulkView';
 	import GroupPermissionsAdmin from './GroupPermissionsAdmin.svelte';
-	import DefaultsEditor from '$lib/groups/defaults/DefaultsEditor.svelte';
-	import ReauthFields from './ReauthFields.svelte';
-	import { reauthBody, reauthError, reauthFocus, reauthNeedsCode, reauthReady, type Reauth } from './reauth';
+	import type { Reauth } from './reauth';
+	import { adminGroupHref, adminSectionHref } from './sections';
 
-	let { id, onclose }: { id: number; onclose: () => void } = $props();
+	let { id }: { id: number } = $props();
 	const app = useApp();
+	// svelte-ignore state_referenced_locally (the page is keyed by the group's id)
+	const here = adminGroupHref(id);
+	const confirm = new AdminConfirm({ here: () => here, mfa: () => app.auth.user?.mfa });
 
 	let group = $state<AdminGroup | null>(null);
 	let members = $state<GroupMember[]>([]);
 	let users = $state<AdminUserDto[]>([]);
+	let loadError = $state('');
 	let error = $state('');
 	let notice = $state('');
 	let busy = $state(false);
@@ -43,19 +53,10 @@
 	let allowNewAccounts = $state(false);
 	let addUser = $state('');
 	let addRole = $state<GroupRole>('member');
-	let deleting = $state(false);
-	// #316: require new passwords or sign out the group's active members.
+	let typed = $state('');
 	let bulkOpen = $state(false);
-	let back = $state<HTMLElement | undefined>(undefined);
-
-	// An action waiting for the administrator's own password.
-	let asking = $state<{ label: string; run: (r: Reauth) => Promise<void> } | null>(null);
-	let password = $state('');
-	let code = $state('');
-	let passkey = $state('');
-	let sawCodeInvalid = $state(false);
-	let fields = $state<ReturnType<typeof ReauthFields> | null>(null);
-	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa, sawCodeInvalid));
+	// Bumped after a refused or cancelled change: the controls show the stored values again.
+	let shown = $state(0);
 
 	const candidates = $derived(users.filter((u) => !u.disabled && !members.some((m) => m.id === u.id && m.status === 'active')));
 	const roleOptions = $derived([
@@ -76,90 +77,114 @@
 			const out = await adminGetGroup(id);
 			show(out.group);
 			members = out.members;
+			loadError = '';
 		} catch (err) {
-			error = errorText(err, t('groups.error.load'));
+			loadError = errorText(err, t('groups.error.load'));
 		}
 	}
 
 	onMount(() => {
-		void load();
+		void load().then(() => confirm.resume(actionFor));
 		listUsers().then(
 			(list) => (users = list),
 			() => {}
 		);
-		void tick().then(() => back?.focus());
 	});
 
-	async function act(fn: (r?: Reauth) => Promise<void>, done: string, reauth?: Reauth): Promise<boolean> {
+	function action(which: string, title: string, text: string, confirmLabel: string, run: (r: Reauth) => Promise<void>, done: string): AdminAction {
+		return {
+			id: which,
+			title,
+			text,
+			confirmLabel,
+			reauth: true,
+			failed: t('groups.error.action'),
+			oncancel: () => shown++,
+			run: async (proof) => {
+				await run(proof ?? { currentPassword: '' });
+				notice = done;
+				await load();
+			}
+		};
+	}
+
+	/** Every re-authenticated action of this page by its id (also for the way back from a linked-account sign-in). */
+	function actionFor(which: string): AdminAction | null {
+		const g = group;
+		if (!g) return null;
+		if (which === 'delete') {
+			return action(which, t('admin.groups.delete.title', { name: g.name }), t('admin.groups.delete.what', { count: g.memberCount }), t('admin.groups.delete.submit'), async (r) => {
+				await adminDeleteGroup(id, typed, r);
+				await goto(adminSectionHref('groups'));
+			}, '');
+		}
+		if (which.startsWith('patch:')) {
+			let patch: { name: string; description: string; locked: boolean; allowNewAccounts: boolean };
+			try {
+				patch = JSON.parse(which.slice('patch:'.length));
+			} catch {
+				return null;
+			}
+			if (typeof patch?.name !== 'string' || typeof patch.allowNewAccounts !== 'boolean') return null;
+			return action(which, t('admin.groups.confirm.title'), t('admin.groups.confirm.newAccounts'), t('admin.groups.confirm.submit'), async (r) => {
+				show((await adminPatchGroup(id, { ...patch, ...r })).group);
+			}, t('groups.settings.saved'));
+		}
+		const role = /^role:(\d+):(member|groupAdmin)$/.exec(which);
+		if (role) {
+			const u = users.find((x) => x.id === Number(role[1])) ?? members.find((x) => x.id === Number(role[1]));
+			if (!u) return null;
+			const to = role[2] as GroupRole;
+			return action(which, t('admin.groups.confirm.title'), t('admin.groups.confirm.groupAdmin', { name: u.username }), t('admin.groups.confirm.submit'), async (r) => {
+				await adminSetMember(id, u.id, to, r);
+			}, t('admin.groups.roleSet', { name: u.username, role: roleLabel(to) }));
+		}
+		const out = /^remove:(\d+)$/.exec(which);
+		const m = out ? members.find((x) => x.id === Number(out[1])) : undefined;
+		if (!m) return null;
+		return action(which, t('admin.groups.confirm.remove', { name: m.username }), t('admin.user.removeGroup.text'), t('admin.user.removeGroup.confirm'), async (r) => {
+			await adminRemoveMember(id, m.id, r);
+		}, t('groups.members.removed', { name: m.username }));
+	}
+
+	function ask(which: string): void {
+		notice = error = '';
+		typed = '';
+		const a = actionFor(which);
+		if (a) confirm.ask(a);
+	}
+
+	async function plain(run: () => Promise<unknown>, done: string): Promise<void> {
 		busy = true;
-		error = '';
-		notice = '';
+		error = notice = '';
 		try {
-			await fn(reauth);
+			await run();
 			notice = done;
 			await load();
-			return true;
 		} catch (err) {
-			const b = apiErrorBody(err);
-			if (reauth) {
-				error = reauthError(b?.error, errorText(err, t('groups.error.action')));
-				if (b?.error === 'code_invalid') sawCodeInvalid = true;
-				const f = reauthFocus(b?.error);
-				if (f.clear === 'code') code = '';
-				if (f.clear === 'password') password = '';
-				await tick();
-				fields?.focusField(f.focus);
-			} else {
-				error = errorText(err, t('groups.error.action'));
-			}
-			return false;
+			error = errorText(err, t('groups.error.action'));
+			shown++;
 		} finally {
 			busy = false;
-			passkey = ''; // a confirmation is spent by the attempt
 		}
-	}
-
-	/** Runs fn at once, or first asks for the password when the server's rule says so. */
-	function maybeAsk(needs: boolean, label: string, fn: (r?: Reauth) => Promise<void>, done: string): void {
-		if (!needs) {
-			void act(fn, done);
-			return;
-		}
-		password = '';
-		code = '';
-		passkey = '';
-		asking = { label, run: async (r) => fn(r) };
-		void tick().then(() => fields?.focusField('password'));
-		pendingDone = done;
-	}
-	let pendingDone = '';
-
-	async function confirmAsk(event: SubmitEvent): Promise<void> {
-		event.preventDefault();
-		if (!asking || !reauthReady(password, needsCode, code, passkey)) return;
-		const ok = await act(asking.run as (r?: Reauth) => Promise<void>, pendingDone, reauthBody(password, needsCode, code, passkey));
-		if (ok) asking = null;
 	}
 
 	function save(event: SubmitEvent): void {
 		event.preventDefault();
 		if (!group || busy) return;
 		const patch = { name, description, locked, allowNewAccounts };
-		maybeAsk(
-			groupPatchNeedsReauth(group, patch),
-			t('admin.groups.confirm.newAccounts'),
-			async (r) => show((await adminPatchGroup(id, { ...patch, ...r })).group),
-			t('groups.settings.saved')
-		);
+		if (groupPatchNeedsReauth(group, patch)) ask(`patch:${JSON.stringify(patch)}`);
+		else void plain(async () => show((await adminPatchGroup(id, patch)).group), t('groups.settings.saved'));
 	}
 
-	function setRole(m: { id: number; username: string }, role: GroupRole): void {
-		maybeAsk(
-			memberRoleNeedsReauth(role),
-			t('admin.groups.confirm.groupAdmin', { name: m.username }),
-			async (r) => void (await adminSetMember(id, m.id, role, r)),
-			t('admin.groups.roleSet', { name: m.username, role: roleLabel(role) })
-		);
+	function setRole(u: { id: number; username: string }, role: GroupRole): void {
+		if (memberRoleNeedsReauth(role)) {
+			// The person may not be a member yet: keep them findable for the action.
+			if (!users.some((x) => x.id === u.id) && !members.some((x) => x.id === u.id)) return;
+			ask(`role:${u.id}:${role}`);
+		} else {
+			void plain(() => adminSetMember(id, u.id, role), t('admin.groups.roleSet', { name: u.username, role: roleLabel(role) }));
+		}
 	}
 
 	function add(event: SubmitEvent): void {
@@ -169,177 +194,138 @@
 		setRole(u, addRole);
 		addUser = '';
 	}
-
-	const remove = (m: GroupMember) =>
-		act(async () => adminRemoveMember(id, m.id), t('groups.members.removed', { name: m.username }));
 </script>
 
-<div class="detail">
-	<p><Button bind:element={back} onclick={onclose}>{t('admin.groups.back')}</Button></p>
-	{#if group}
-		<Section title={group.name}>
-			{#if group.adminCount === 0}<p class="muted">{t('admin.groups.noAdminsHint')}</p>{/if}
-			{#if error}<p class="error" role="alert">{error}</p>{/if}
-			<p class="notice" role="status">{notice}</p>
+<PageHead title={group?.name ?? t('admin.section.groups')} back={adminSectionHref('groups')} backLabel={t('admin.groups.back')} />
+{#if loadError && !group}
+	<StateNote kind="error" text={loadError} action={{ label: t('common.action.retry'), onclick: () => void load() }} />
+{:else if group}
+	{@const g = group}
+	{#if g.adminCount === 0}<p class="muted">{t('admin.groups.noAdminsHint')}</p>{/if}
+	{#if error}<p class="error" role="alert">{error}</p>{/if}
+	<p class="notice" role="status">{notice}</p>
 
-			{#if asking}
-				<form class="ask" onsubmit={confirmAsk} aria-label={asking.label}>
-					<p>{asking.label}</p>
-					<ReauthFields bind:this={fields} bind:password bind:code bind:passkey {needsCode} />
-					<div class="actions">
-						<Button type="submit" variant="primary" disabled={busy || !reauthReady(password, needsCode, code, passkey)}>{t('admin.groups.confirm.submit')}</Button>
-						<Button disabled={busy} onclick={() => (asking = null)}>{t('common.action.cancel')}</Button>
-					</div>
-				</form>
-			{/if}
-
+	{#key shown}
+		<section aria-labelledby="group-settings">
+			<SectionHeading text={t('admin.groups.settings')} id="group-settings" />
 			<form class="stack" onsubmit={save}>
 				<Field label={t('groups.field.name')} bind:value={name} maxlength={80} required autocomplete="off" />
 				<Field label={t('groups.field.description')} multiline bind:value={description} maxlength={500} />
-				<label class="check">
-					<input type="checkbox" bind:checked={locked} />
-					<span>{t('groups.field.locked')}</span>
-				</label>
-				<label class="check">
-					<input type="checkbox" bind:checked={allowNewAccounts} />
-					<span>{t('admin.groups.field.newAccounts')}</span>
-				</label>
-				<p class="muted">{t('admin.groups.field.newAccountsHint')}</p>
-				<Button type="submit" disabled={busy || asking !== null}>{t('groups.settings.save')}</Button>
+				<SwitchRow label={t('groups.field.locked')} bind:checked={locked} />
+				<SwitchRow label={t('admin.groups.field.newAccounts')} sub={t('admin.groups.field.newAccountsHint')} bind:checked={allowNewAccounts} />
+				<div><Button type="submit" disabled={busy}>{t('groups.settings.save')}</Button></div>
 			</form>
-		</Section>
+		</section>
 
-		<Section title={t('groups.members.title')} level={3}>
+		<section aria-labelledby="group-members">
+			<SectionHeading text={t('groups.members.title')} id="group-members" />
 			<ul class="rows" aria-label={t('groups.members.title')}>
 				{#each members as m (m.id)}
 					<li>
-						<span class="name">{m.username}</span>
-						{#if m.status === 'pending'}<Chip>{statusLabel(m.status)}</Chip>{/if}
-						<Select
-							label={t('admin.groups.roleOf', { name: m.username })}
-							hideLabel
-							value={m.role}
-							options={roleOptions}
-							disabled={busy || asking !== null}
-							onchange={(e) => setRole(m, (e.currentTarget as HTMLSelectElement).value as GroupRole)}
-						/>
-						<Button tone="danger" disabled={busy} aria-label={t('groups.members.removeNamed', { name: m.username })}
-							onclick={() => remove(m)}>{t('groups.members.remove')}</Button
-						>
+						<Row label={m.username} sub={m.status === 'pending' ? statusLabel(m.status) : undefined} />
+						<div class="member-actions">
+							<Select
+								label={t('admin.groups.roleOf', { name: m.username })}
+								hideLabel
+								value={m.role}
+								options={roleOptions}
+								disabled={busy}
+								onchange={(e) => setRole(m, (e.currentTarget as HTMLSelectElement).value as GroupRole)}
+							/>
+							<Button variant="plain" tone="danger" disabled={busy} aria-label={t('groups.members.removeNamed', { name: m.username })} onclick={() => ask(`remove:${m.id}`)}
+								>{t('groups.members.remove')}</Button
+							>
+						</div>
 					</li>
 				{:else}
 					<li class="muted">{t('admin.groups.noMembers')}</li>
 				{/each}
 			</ul>
-			<form class="stack add" onsubmit={add}>
+			<form class="stack" onsubmit={add}>
 				<Select
 					label={t('admin.groups.add.user')}
 					bind:value={addUser}
 					options={[{ value: '', label: t('admin.groups.add.choose') }, ...candidates.map((u) => ({ value: String(u.id), label: u.username }))]}
 				/>
 				<Select label={t('admin.groups.add.role')} bind:value={addRole} options={roleOptions} />
-				<Button type="submit" disabled={busy || addUser === '' || asking !== null}>{t('admin.groups.add.submit')}</Button>
+				<div><Button type="submit" disabled={busy || addUser === ''}>{t('admin.groups.add.submit')}</Button></div>
 			</form>
-		</Section>
+		</section>
+	{/key}
 
-		<GroupPermissionsAdmin groupId={id} />
+	<GroupPermissionsAdmin groupId={id} />
 
-		<DefaultsEditor scope={{ kind: 'adminGroup', groupId: id }} />
+	<DefaultsEditor scope={{ kind: 'adminGroup', groupId: id }} />
 
-		<div class="danger">
-			<Button tone="danger" disabled={busy} onclick={() => (bulkOpen = true)}>{t('admin.bulk.group.open')}</Button>
-			<Button tone="danger" disabled={busy} onclick={() => (deleting = true)}>{t('admin.groups.delete.open')}</Button>
-		</div>
-		{#if bulkOpen}
-			<BulkActionsDialog
-				scope={{ groupId: id }}
-				groupName={group.name}
-				onclose={(result) => {
-					bulkOpen = false;
-					if (result) notice = doneText(result);
-				}}
-			/>
-		{/if}
-		{#if deleting}
-			<DeleteGroupDialog
-				{id}
-				name={group.name}
-				members={group.memberCount}
-				onclose={(deleted) => {
-					deleting = false;
-					if (deleted) onclose();
-				}}
-			/>
-		{/if}
-	{:else if error}
-		<p class="error" role="alert">{error}</p>
+	<section aria-labelledby="group-everyone">
+		<SectionHeading text={t('admin.bulk.everyone.heading')} id="group-everyone" />
+		<Row label={t('admin.bulk.group.open')} onclick={() => (bulkOpen = true)} />
+	</section>
+	{#if bulkOpen}
+		<BulkActionsDialog
+			scope={{ groupId: id }}
+			{here}
+			groupName={g.name}
+			onclose={(result) => {
+				bulkOpen = false;
+				if (result) notice = doneText(result);
+			}}
+		/>
 	{/if}
-</div>
+
+	<div class="end">
+		<Button variant="plain" tone="danger" disabled={busy} onclick={() => ask('delete')}>{t('admin.groups.delete.open')}</Button>
+	</div>
+{/if}
+
+<AdminConfirmSheet {confirm} canConfirm={confirm.action?.id !== 'delete' || typed === group?.name}>
+	{#if confirm.action?.id === 'delete' && group}
+		<p class="muted">{t('admin.groups.delete.keeps')} {t('admin.groups.delete.cannotUndo')}</p>
+		<Field label={t('admin.groups.delete.typeToConfirm', { name: group.name })} bind:value={typed} autocomplete="off" spellcheck="false" autocapitalize="off" />
+	{/if}
+</AdminConfirmSheet>
 
 <style>
+	section {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-2);
+		margin-top: var(--space-5);
+	}
+
 	.stack {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-3);
-		max-width: 26rem;
-	}
-
-	.add {
-		margin-top: var(--space-4);
-	}
-
-	.ask {
-		display: grid;
-		gap: var(--space-2);
-		margin-bottom: var(--space-4);
-		max-width: 26rem;
-	}
-
-	.ask p {
-		margin: 0;
-	}
-
-	.check {
-		display: flex;
-		gap: var(--space-2);
-		align-items: center;
-		min-height: 44px;
+		max-width: 28rem;
 	}
 
 	.rows {
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		display: grid;
-		gap: var(--space-2);
 	}
 
-	.rows li {
+	.member-actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-2);
+		justify-content: flex-end;
 		align-items: center;
-	}
-
-	.name {
-		font-weight: var(--weight-strong);
-		overflow-wrap: anywhere;
-	}
-
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
 		gap: var(--space-2);
 	}
 
-	.danger {
+	.end {
 		margin-top: var(--space-6);
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
+		padding-bottom: var(--space-4);
+	}
+
+	p {
+		margin: 0;
 	}
 
 	.muted {
 		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
 
 	.notice:empty {
@@ -348,7 +334,5 @@
 
 	.error {
 		color: var(--readable-bad);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
 	}
 </style>

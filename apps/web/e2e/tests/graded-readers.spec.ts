@@ -16,14 +16,14 @@ async function useWorkspace(page: Page, learner: Learner, language: string): Pro
 test('a Chinese learner picks an HSK 2 text and reads it', async ({ page, learner }) => {
 	await useWorkspace(page, learner, 'zh');
 	await page.goto('/reader');
-	await page.getByRole('link', { name: 'browse graded readers and public-domain texts' }).click();
-	await expect(page).toHaveURL(/\/reader\/sources$/);
+	await page.getByRole('link', { name: 'Graded', exact: true }).click();
+	await expect(page).toHaveURL(/\/reader\/sources\?source=graded$/);
 	await expect(page.getByRole('tab', { name: 'Graded readers' })).toHaveAttribute('aria-selected', 'true');
 	const list = page.getByTestId('graded-texts');
 	await expect(list.getByText('新朋友')).toBeVisible();
 	await expectNoSidewaysScroll(page, '/reader/sources (graded readers)');
 
-	await page.getByLabel('Level').selectOption({ label: 'HSK 2' });
+	await page.getByRole('radiogroup', { name: 'Level' }).getByRole('radio', { name: 'HSK 2' }).click();
 	await expect(list.getByText('新朋友')).toBeHidden();
 	const doctor = list.getByRole('listitem').filter({ hasText: '看病' });
 	await expect(doctor).toContainText('HSK 2');
@@ -40,7 +40,7 @@ test('a Chinese learner picks an HSK 2 text and reads it', async ({ page, learne
 
 	// The text is a book of the library now; the Sources page offers Open for it.
 	await page.goto('/reader/sources');
-	await page.getByLabel('Level').selectOption({ label: 'HSK 2' });
+	await page.getByRole('radiogroup', { name: 'Level' }).getByRole('radio', { name: 'HSK 2' }).click();
 	const again = page.getByTestId('graded-texts').getByRole('listitem').filter({ hasText: '看病' });
 	await expect(again.getByRole('link', { name: 'Open it' })).toBeVisible();
 	await page.goto('/reader');
@@ -53,7 +53,7 @@ test('with pinyin hidden the new words show without it', async ({ page, learner 
 	});
 	await useWorkspace(page, learner, 'zh');
 	await page.goto('/reader/sources');
-	await page.getByLabel('Level').selectOption({ label: 'HSK 2' });
+	await page.getByRole('radiogroup', { name: 'Level' }).getByRole('radio', { name: 'HSK 2' }).click();
 	const doctor = page.getByTestId('graded-texts').getByRole('listitem').filter({ hasText: '看病' });
 	await doctor.getByText('2 new words').click();
 	await expect(doctor).toContainText('不用');
@@ -65,7 +65,7 @@ test('a Japanese learner sees the ≈ N5–N3 texts', async ({ page, learner }) 
 	await useWorkspace(page, learner, 'ja');
 	await page.goto('/reader/sources');
 	await expect(page.getByRole('tab', { name: 'Graded readers' })).toHaveAttribute('aria-selected', 'true');
-	const options = await page.getByLabel('Level').locator('option').allTextContents();
+	const options = await page.getByRole('radiogroup', { name: 'Level' }).getByRole('radio').allTextContents();
 	expect(options).toEqual(['All levels', '≈ N5', '≈ N4', '≈ N3']);
 	await expect(page.getByTestId('graded-texts').getByText('はじめまして')).toBeVisible();
 });

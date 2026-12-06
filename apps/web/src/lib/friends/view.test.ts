@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fx from '../../../../../docs/contracts/friends/api.json';
-import { decodeFriends } from '$lib/api/friends';
+import { decodeFriends } from '#lib/api/friends.ts';
 import { goalBar, sharedLines, titleIn, validMinutes } from './view';
 
 describe('friends view', () => {

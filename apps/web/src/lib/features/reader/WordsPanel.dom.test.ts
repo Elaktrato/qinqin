@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import WordsPanel from './WordsPanel.svelte';
 import type { Coverage, UnknownItem } from './coverage';
@@ -63,30 +63,25 @@ describe('WordsPanel', () => {
 		expect(onretry).toHaveBeenCalled();
 	});
 
-	it('lists the words as labelled checkboxes in a list, with reading, count and state', () => {
+	it('lists the words as a named check grid, each with reading, count and state', () => {
 		mount();
-		const items = screen.getAllByRole('listitem');
-		expect(items).toHaveLength(3);
-		expect(screen.getByRole('checkbox', { name: '猫' })).toBeTruthy();
-		expect(items[0].textContent).toContain('r1');
-		expect(items[0].textContent).toContain('×3');
-		expect(items[0].textContent).toContain('New');
-		expect(items[1].textContent).toContain('Learning');
-		expect(items[0].closest('ul')).toBeTruthy();
+		const group = screen.getByRole('group', { name: "Words you don't know yet" });
+		const boxes = within(group).getAllByRole('checkbox');
+		expect(boxes).toHaveLength(3);
+		expect(screen.getByRole('checkbox', { name: '猫 r1 · ×3 · New' })).toBeTruthy();
+		expect(boxes[1].closest('label')!.textContent).toContain('Learning');
 	});
 
 	it("the study text carries the book's lang; the interface text does not", () => {
 		mount();
 		expect(screen.getByText('猫').getAttribute('lang')).toBe('zh');
-		expect(screen.getByText('r1').getAttribute('lang')).toBe('zh');
-		// Interface text (state and count) carries none.
-		expect(screen.getByText('×3').getAttribute('lang')).toBeNull();
-		expect(screen.getAllByText('New')[0].getAttribute('lang')).toBeNull();
+		// The sub line (reading, count, state) is interface text and carries none.
+		expect(screen.getByText('r1 · ×3 · New').getAttribute('lang')).toBeNull();
 	});
 
 	it('adds the selection and all new words to the chosen deck', async () => {
 		const { onadd } = mount();
-		await fireEvent.click(screen.getByRole('checkbox', { name: '狗' }));
+		await fireEvent.click(screen.getByRole('checkbox', { name: /^狗 / }));
 		await fireEvent.change(screen.getByRole('combobox', { name: 'Deck' }), { target: { value: 'D1' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Add selected (1)' }));
 		expect(onadd).toHaveBeenLastCalledWith([2], { id: 'D1', name: 'Reading' });
@@ -105,8 +100,8 @@ describe('WordsPanel', () => {
 
 	it('I know these, then Undo', async () => {
 		const { onmark, undo } = mount();
-		await fireEvent.click(screen.getByRole('checkbox', { name: '猫' }));
-		await fireEvent.click(screen.getByRole('checkbox', { name: '鸟' }));
+		await fireEvent.click(screen.getByRole('checkbox', { name: /^猫 / }));
+		await fireEvent.click(screen.getByRole('checkbox', { name: /^鸟 / }));
 		await fireEvent.click(screen.getByRole('button', { name: 'I know these (2)' }));
 		expect(onmark).toHaveBeenCalledWith([1, 3]);
 		await screen.findByText('Marked 2 words as known');
@@ -133,7 +128,7 @@ describe('WordsPanel', () => {
 		await r.rerender({ bookProgress: null, book: { coverage: { ...coverage, percent: 82 }, list: [item(9, '书', 9, 'new')] } });
 		expect(screen.getByText('You know 82% of the words in this book')).toBeTruthy();
 		await fireEvent.click(screen.getByRole('radio', { name: 'Whole book' }));
-		expect(screen.getByRole('checkbox', { name: '书' })).toBeTruthy();
+		expect(screen.getByRole('checkbox', { name: /^书 / })).toBeTruthy();
 	});
 
 	it('another language: no counts', () => {
@@ -145,9 +140,9 @@ describe('WordsPanel', () => {
 	it('pages the list by 50', async () => {
 		const many = Array.from({ length: 60 }, (_, i) => item(100 + i, `w${i}`, 1, 'new'));
 		mount({ chapter: { coverage, list: many } });
-		expect(screen.getAllByRole('listitem')).toHaveLength(50);
+		expect(screen.getAllByRole('checkbox')).toHaveLength(50);
 		await fireEvent.click(screen.getByRole('button', { name: 'Show 50 more' }));
-		expect(screen.getAllByRole('listitem')).toHaveLength(60);
+		expect(screen.getAllByRole('checkbox')).toHaveLength(60);
 	});
 });
 
@@ -155,25 +150,25 @@ describe('WordsPanel across a chapter or book change', () => {
 	it('drops the selection, the result and its Undo, and the paging', async () => {
 		const many = Array.from({ length: 60 }, (_, i) => item(100 + i, `w${i}`, 1, 'new'));
 		const r = mount({ chapter: { coverage, list: [...list, ...many] } });
-		await fireEvent.click(screen.getByRole('checkbox', { name: '猫' }));
+		await fireEvent.click(screen.getByRole('checkbox', { name: /^猫 / }));
 		await fireEvent.click(screen.getByRole('button', { name: 'I know these (1)' }));
 		await screen.findByRole('button', { name: 'Undo' });
-		await fireEvent.click(screen.getByRole('checkbox', { name: '狗' }));
+		await fireEvent.click(screen.getByRole('checkbox', { name: /^狗 / }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Show 50 more' }));
-		expect(screen.getAllByRole('listitem')).toHaveLength(63);
+		expect(screen.getAllByRole('checkbox')).toHaveLength(63);
 		// Another book (and workspace) opens in the same page.
 		await r.rerender({ resetKey: '2:0:original:8', chapter: { coverage, list: [...list, ...many] } });
 		expect(screen.queryByRole('button', { name: 'Undo' })).toBeNull();
 		expect(screen.queryByText('Marked 1 word as known')).toBeNull();
-		expect((screen.getByRole('checkbox', { name: '狗' }) as HTMLInputElement).checked).toBe(false);
+		expect((screen.getByRole('checkbox', { name: /^狗 / }) as HTMLInputElement).checked).toBe(false);
 		expect(screen.getByRole('button', { name: 'Add selected (0)' })).toBeTruthy();
-		expect(screen.getAllByRole('listitem')).toHaveLength(50);
+		expect(screen.getAllByRole('checkbox')).toHaveLength(50);
 	});
 
 	it('acts only on selected words still in the list', async () => {
 		const r = mount();
-		await fireEvent.click(screen.getByRole('checkbox', { name: '猫' }));
-		await fireEvent.click(screen.getByRole('checkbox', { name: '狗' }));
+		await fireEvent.click(screen.getByRole('checkbox', { name: /^猫 / }));
+		await fireEvent.click(screen.getByRole('checkbox', { name: /^狗 / }));
 		// 猫 became known elsewhere (the popup): it leaves the list, same chapter.
 		await r.rerender({ chapter: { coverage, list: list.filter((w) => w.entryId !== 1) } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Add selected (1)' }));
@@ -215,10 +210,9 @@ describe('WordsPanel in the lighter style (#102)', () => {
 		expect((bar.firstElementChild as HTMLElement).style.width).toBe('70%');
 	});
 
-	it('the state of each word uses the shared w-new / w-learning marks with its words', () => {
-		const { container } = mount();
-		const items = container.querySelectorAll('.words li');
-		expect(items[0].querySelector('.w-new')).toBeTruthy();
-		expect(items[1].querySelector('.w-learning')).toBeTruthy();
+	it('the state of each word is in words on its sub line (#362 part 2: the check grid, never colour alone)', () => {
+		mount();
+		expect(screen.getByRole('checkbox', { name: /^猫 .*New$/ })).toBeTruthy();
+		expect(screen.getByRole('checkbox', { name: /^狗 .*Learning$/ })).toBeTruthy();
 	});
 });

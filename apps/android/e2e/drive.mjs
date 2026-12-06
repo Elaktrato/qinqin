@@ -25,7 +25,7 @@ import { mkdirSync, mkdtempSync, createWriteStream, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { PKG, OUT, Recorder, adb, relaunches, appPid, connectPage, gmsSettled, logcatTail, screenshot, sleep, startRelaunchWatch, waitFor, waitForPage } from './lib.mjs';
-import { strokesPack } from './suites/common.mjs';
+import { appSessionToken, strokesPack } from './suites/common.mjs';
 import { showsApp, statusBarBottom, windowChrome } from './chrome.mjs';
 import * as core from './suites/core.mjs';
 import * as pages from './suites/pages.mjs';
@@ -410,13 +410,13 @@ async function main() {
 	if (rec.failed) return;
 
 	await rec.step('sign in (token in localStorage), service worker registers and controls', async () => {
-		await cdp.eval(`localStorage.setItem('qinqin.token', ${JSON.stringify(token)}); location.reload()`);
+		await cdp.eval(`localStorage.setItem('qinqin.token', ${JSON.stringify(await appSessionToken(HOST, username, password))}); location.reload()`);
 		await sleep(1500);
 		await waitFor('the worker ready', () => cdp.eval('navigator.serviceWorker.ready.then(() => true)'), { timeout: 60_000 });
 		await cdp.eval('location.reload()');
 		await waitFor('the worker controlling', () => cdp.eval('navigator.serviceWorker.controller !== null'), { timeout: 30_000 });
 		// Signed in for real: Home with its greeting (the later steps need a signed-in app with its workspaces).
-		await waitOnPage('signIn', 'Home, signed in', () => cdp.eval('location.pathname === "/" && !!document.querySelector(".greet h1")'), { timeout: 45_000 });
+		await waitOnPage('signIn', 'Home, signed in', () => cdp.eval('location.pathname === "/" && !!document.querySelector(".home > h1")'), { timeout: 45_000 });
 		const sw = await cdp.eval(SW_STATE);
 		num.serviceWorker = { registrations: sw.registrations.length, active: sw.registrations[0]?.active, controller: sw.controller };
 		num.userAgent = sw.ua;
@@ -567,7 +567,7 @@ async function shellSuite() {
 
 	await rec.step('offline preparation: settings page saves the cards (receipt line)', async () => {
 		const t0 = Date.now();
-		await cdp.eval("location.assign('/settings?tab=account')");
+		await cdp.eval("location.assign('/settings?tab=about')");
 		const line = await waitOnPage('offlineReady', '"Offline: ready"', async () => (await bodyText(cdp)).match(/Offline: ready - (\d+) cards? saved/)?.[0], { timeout: 90_000, interval: 1000 });
 		num.prepareOfflineMs = Date.now() - t0;
 		screenshot('04-offline-ready');
@@ -644,18 +644,22 @@ async function shellSuite() {
 		screenshot('05-offline-start');
 		const text = await bodyText(cdp);
 		if (!sw.controller) throw new Error('page not controlled by the worker');
-		if (/Could not reach/.test(text)) throw new Error('the first-run error screen is showing');
+		// The bundled first-run page (#368/#405), whose error screen shows when the saved server is gone. Told apart by
+		// its own markup (the messages it carries), not by words: the web app's offline note also says "Can’t reach".
+		if (await cdp.eval('!!document.querySelector("script#messages") && !!document.querySelector("#form #address")')) {
+			throw new Error('the first-run error screen is showing');
+		}
 		return { controller: sw.controller, onLine: sw.onLine, textStart: text.slice(0, 120), coldStart: num.coldStart_offline };
 	});
 
 	await rec.step('offline study session: four cards, one grade each', async () => {
 		await cdp.eval("location.assign('/study')");
-		await waitFor('Start studying', () => clickButton(cdp, 'Start studying'), { timeout: 60_000 });
+		await waitFor('Start · n', () => clickButton(cdp, 'Start · '), { timeout: 60_000 });
 		const seen = new Map();
 		for (let shown = 0; shown < 12; shown++) {
 			const state = await waitFor('a card or the end', async () => {
 				const t = await bodyText(cdp);
-				if (/Session complete/.test(t)) return 'done';
+				if (/Done for now/.test(t)) return 'done';
 				return (await cdp.eval('!![...document.querySelectorAll("button")].find((b) => b.textContent.trim().startsWith("Show answer"))')) ? 'card' : null;
 			}, { timeout: 30_000, interval: 300 });
 			if (state === 'done') break;
@@ -671,7 +675,12 @@ async function shellSuite() {
 			await waitFor(`${name} button`, () => clickButton(cdp, name), { timeout: 15_000, interval: 200 });
 		}
 		if (seen.size !== WORDS.length) throw new Error(`only ${seen.size} words were graded`);
-		const saved = await waitFor('the unsent-reviews line', async () => (await bodyText(cdp)).match(/(\d+) reviews? (?:are|is) saved on this device/)?.[0], { timeout: 15_000 });
+		const saved = await waitFor('the unsent-reviews line', async () => (await bodyText(cdp)).match(/(\d+) reviews? (?:are|is) saved on this device/)?.[0], { timeout: 15_000 }).catch(async (e) => {
+			// Say what the page shows instead: the offline note and the start of the page text.
+			const note = await cdp.eval('document.querySelector("[data-offline-note]")?.innerText ?? "(no offline note)"');
+			screenshot('06-offline-session-done-failed');
+			throw new Error(`${e.message}; offline note: ${JSON.stringify(note)}; page: ${JSON.stringify((await bodyText(cdp)).slice(0, 300))}`);
+		});
 		screenshot('06-offline-session-done');
 		const onServer = (await fetch(`${HOST}/healthz`).then(() => true, () => false));
 		if (onServer) throw new Error('server came back');

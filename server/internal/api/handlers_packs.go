@@ -47,12 +47,17 @@ func (s *server) handleListPacks(w http.ResponseWriter, r *http.Request) {
 
 // handleUninstallPack serves DELETE /api/admin/packs/{type}/{packId}:
 // uninstalls one pack of any type. Pack files under <data>/packs stay.
+// The acting administrator re-authenticates; audited pack_uninstalled (#367).
 func (s *server) handleUninstallPack(w http.ResponseWriter, r *http.Request) {
-	if u := s.requireAdmin(w, r); u == nil {
+	u := s.requireAdmin(w, r)
+	if u == nil {
 		return
 	}
 	if scopedPackID(r.PathValue("packId")) {
 		writeError(w, http.StatusNotFound, "not_found", "Pack not found.") // #318: a group or personal pack is its owner's
+		return
+	}
+	if !s.requireAdminReauthBody(w, r, u.ID) {
 		return
 	}
 	s.packMu.Lock()
@@ -68,6 +73,10 @@ func (s *server) handleUninstallPack(w http.ResponseWriter, r *http.Request) {
 	case err != nil:
 		writeInternal(w, r)
 	default:
+		if err := s.auditUninstall(r, u.ID, r.PathValue("type"), r.PathValue("packId")); err != nil {
+			writeInternal(w, r)
+			return
+		}
 		w.WriteHeader(http.StatusNoContent)
 	}
 }

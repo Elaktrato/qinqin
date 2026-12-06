@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { GRADE_HAPTICS_KEY, hapticsAvailable, readGradeHaptics } from '$lib/native/haptics';
-	import { useSession } from '$lib/context/context';
-	import Section from '$lib/ui/Section.svelte';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { GRADE_HAPTICS_KEY, hapticsAvailable, readGradeHaptics } from '#lib/native/haptics.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import Section from '#lib/ui/Section.svelte';
 
 	// Settings > Study: the grading buzz. Only offered where it can happen (the Android app, a phone browser).
 	const session = useSession();

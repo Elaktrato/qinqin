@@ -23,7 +23,8 @@ type Derived struct {
 	AccentTints     map[string]string `json:"accentTints"` // "14", "32", "58", "100"
 	PrimaryWash     string            `json:"primaryWash"`
 	SelectedWash    string            `json:"selectedWash"`
-	Mastery         []string          `json:"mastery"` // stage 0 (an outline in hair) .. 4
+	Stages          Stages            `json:"stages"` // the study stages' colours (docs/contracts/stages/)
+	Charts          []string          `json:"charts"` // the four chart series, fixed per scheme
 	ReadingAccent   string            `json:"readingAccent"`
 	ReadableBad     string            `json:"readableBad"`    // error text: bad when it reads on panel, else text
 	ReadableMuted   string            `json:"readableMuted"`  // secondary text: muted when it reads on panel, else text
@@ -34,6 +35,68 @@ type Derived struct {
 	WordMarks       map[string]Mark   `json:"wordMarks"`       // new, learning (known: none)
 	CorrectionMarks map[string]Mark   `json:"correctionMarks"` // mistake, suggestion
 	AccentChoices   []string          `json:"accentChoices"`
+}
+
+// Stages are the colours of the study stages: None is an outline (hair),
+// New .. Mature the accent tints 14, 32, 58 and 100, Mastered the accent
+// mixed toward text.
+type Stages struct {
+	None     string `json:"none"`
+	New      string `json:"new"`
+	Learning string `json:"learning"`
+	Young    string `json:"young"`
+	Mature   string `json:"mature"`
+	Mastered string `json:"mastered"`
+}
+
+// ChartSeries are the validated chart colours for charts with several
+// series (design §6), by scheme: never themed, every theme of a scheme
+// paints the same four.
+var ChartSeries = map[string][4]string{
+	"light": {"#0077b3", "#f47230", "#00b894", "#f2a600"},
+	"dark":  {"#338ced", "#e76624", "#00a888", "#d28e05"},
+}
+
+// Mix moves each channel of a toward b by p percent:
+// a + floor(((b - a)*p + 50) / 100), so both directions round half up.
+func Mix(a, b string, p int) string {
+	var out [3]int
+	for i := range out {
+		x, _ := strconv.ParseUint(a[1+2*i:3+2*i], 16, 8)
+		y, _ := strconv.ParseUint(b[1+2*i:3+2*i], 16, 8)
+		out[i] = int(x) + int(math.Floor(float64((int(y)-int(x))*p+50)/100))
+	}
+	return fmt.Sprintf("#%02x%02x%02x", out[0], out[1], out[2])
+}
+
+// hairOf is the separator colour: alpha(line, 55) when line reaches 7:1 on
+// panel (the high-contrast themes keep strong lines), else alpha(line, 41)
+// on a light theme and alpha(muted, 16) on a dark one.
+func hairOf(t Theme) string {
+	c := t.Colors
+	switch {
+	case Ratio(c.Line, c.Panel) >= 7:
+		return WithAlpha(c.Line, 55)
+	case t.Scheme == "light":
+		return WithAlpha(c.Line, 41)
+	default:
+		return WithAlpha(c.Muted, 16)
+	}
+}
+
+// masteredOf is the Mastered stage colour: the accent mixed toward text,
+// 65 % on a light theme and 90 % on a dark one; text when that mix is below
+// 3:1 on panel.
+func masteredOf(t Theme, accent string) string {
+	p := 90
+	if t.Scheme == "light" {
+		p = 65
+	}
+	m := Mix(accent, t.Colors.Text, p)
+	if Ratio(m, t.Colors.Panel) < MinGraph {
+		return t.Colors.Text
+	}
+	return m
 }
 
 // Grades are one colour per grade (again, hard, good, easy).
@@ -117,7 +180,7 @@ func Derive(t Theme, accent string) Derived {
 	for _, p := range []int{14, 32, 58, 100} {
 		tints[fmt.Sprint(p)] = WithAlpha(acc, p)
 	}
-	hair := WithAlpha(c.Line, 55)
+	hair := hairOf(t)
 	reading := c.Text
 	if Ratio(acc, c.Panel) >= MinText {
 		reading = acc
@@ -136,6 +199,8 @@ func Derive(t Theme, accent string) Derived {
 		}
 		return c.Text
 	}
+	series := ChartSeries[t.Scheme]
+	charts := series[:]
 	focusRing := acc
 	for _, s := range []string{c.Panel, c.Raised, c.Chrome} {
 		if Ratio(acc, s) < MinGraph {
@@ -145,7 +210,11 @@ func Derive(t Theme, accent string) Derived {
 	return Derived{
 		AccentKey: key, Accent: acc, OnAccent: on, Hair: hair, AccentTints: tints,
 		PrimaryWash: tints["14"], SelectedWash: tints["14"],
-		Mastery:       []string{hair, tints["14"], tints["32"], tints["58"], tints["100"]},
+		Stages: Stages{
+			None: hair, New: tints["14"], Learning: tints["32"], Young: tints["58"], Mature: tints["100"],
+			Mastered: masteredOf(t, acc),
+		},
+		Charts:        charts,
 		ReadingAccent: reading,
 		ReadableBad:   readableBad,
 		ReadableMuted: readableMuted,

@@ -84,9 +84,7 @@ func (s *server) handleAdminBulk(w http.ResponseWriter, r *http.Request) {
 		SignOut               bool          `json:"signOut"`
 		RevokeTokens          bool          `json:"revokeTokens"`
 		Notify                bool          `json:"notify"`
-		CurrentPassword       string        `json:"currentPassword"`
-		Code                  string        `json:"code"`
-		PasskeyConfirmation   string        `json:"passkeyConfirmation"`
+		adminProof                          // the acting administrator's re-authentication
 	}
 	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
@@ -102,7 +100,7 @@ func (s *server) handleAdminBulk(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
-	if !s.requireAdminReauth(w, r, ap.User.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
+	if !s.requireAdminReauth(w, r, ap.User.ID, req.adminProof) {
 		return
 	}
 	l := s.authLimiter("admin-bulk")

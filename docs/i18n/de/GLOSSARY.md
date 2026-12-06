@@ -26,7 +26,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | correction | die Korrektur | |
 | due | fällig | „3 fällig“, „fällige Karten“ |
 | overdue | überfällig | |
-| new / learning / young / mature | neu / in Lernphase (short: Lernen) / jung / gefestigt | Anki DE uses „ausgereift“; „gefestigt“ says what it means for a learner (firmly learnt) and is short. As stats labels: Neu, Lernen, Jung, Gefestigt. |
+| new / learning / young / mature | neu / in Lernphase (short: Lernen) / jung / gefestigt | Anki DE uses „ausgereift“; „gefestigt“ says what it means for a learner (firmly learnt) and is short. As stats labels: Neu, Lernen, Jung, Gefestigt; in the stage key (#354) In Lernphase, since a bare „Lernen“ reads as an action among adjectives. |
 | lapse | das Vergessen (count: „vergessen“), Rückfall | Anki-like: a known card forgotten again; „3× vergessen“. |
 | review ahead (practice session, #303) | Vorziehen (chip and session tag only) / Wiederholungen vorziehen (links, headings, prose) | the schedule stays; not „Vorauslernen“. Bare „vorziehen“ also means „bevorzugen“: use the full form wherever no legend or hint stands next to it |
 | cram (practice session, #303) | Pauken (label) / pauken | everyday word for exam cramming, fits du |
@@ -64,6 +64,8 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | homophones / Sounds the same (listening answer) | Gleich klingende Wörter | heading and prose; works for one word or many; „Homophone“ only in technical text |
 | written form (hint on listening cards) | die Schreibung | the hint label is „Schreibung“ |
 | Dictation (card type and session task, #229) | Diktat / die Diktat-Karte | the same word for the card type and the task (as Hören); compounds „Diktat-Karte“, in prose lists „Hören- und Diktat-Karten“; the learner's input is „eintippen“ („Tipp das Wort ein“), not „schreiben“/„aufschreiben“ (that is the Schreiben card) |
+| Speaking (card type and session task, #136) | Sprechen / die Sprechen-Karte | the same word for the card type and the task; the model pronunciation is „die Vorlage“ (never „Vorbild“: a role model); Say it on a listening answer (shadowing) is „Nachsprechen“; „Aufnahme“ for a recording of the learner |
+| How strict (speaking feedback, #136) Easy / Normal / Strict | Wie streng: Locker / Normal / Streng | „Locker“, not „Leicht“/„Einfach“ (tolerance, not difficulty); the feedback is „ein Anhaltspunkt“ |
 | replay (play the word again, dictation) | erneut abspielen / das Abspielen | never „Wiederholung“ (that is a flashcard review): „Jedes weitere Abspielen zählt als Hinweis.“ |
 | slow playback / normal speed | langsam abspielen / normales Tempo | button „Langsamer“; 0,75× with a decimal comma |
 | Word Salad (card type: unscramble a sentence) | Wortsalat | real German idiom for jumbled words, exactly the game; keep capital W as a name |
@@ -152,7 +154,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Read the sentence (card type) | Satzlesen / die Satzlesen-Karte | compact name that compounds („Satzlesen-Karte“); use it for study.cardType.read and study.session.kind.read too |
 | {kind} card (card type name + card) | „{kind}-Karte“ | Umkehr-Karte, Lückentext-Karte, Satzlesen-Karte |
 | General (default deck) | Allgemein | deck name |
-| mastered (deck/stats counts) | beherrscht | keep apart from mature = gefestigt |
+| mastered (deck/stats counts; the fifth study stage, #354: Beherrscht) | beherrscht | keep apart from mature = gefestigt |
 | studied (counts) | gelernt | |
 | Recall (30-day share, stats) | die Trefferquote | „Trefferquote, letzte 30 Tage“ |
 | On vacation | Im Urlaub | vacation = der Urlaub |
@@ -382,6 +384,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | English | German | Note |
 |---|---|---|
 | character origin (glyph origin) | die Zeichenherkunft | collective; no plural „Herkünfte“ |
+| pitch accent (Japanese) | der Tonhöhenakzent, die Tonhöhenakzente | the linguists' term; a section heading in the singular (#182) |
 | the six categories (六書) | Piktogramm / Ideogramm / Zusammengesetztes Ideogramm / Laut-Bedeutungs-Zeichen / Lehnzeichen / Abgeleitetes Zeichen | 象形 / 指事 / 會意 / 形聲 / 假借 / 轉注; a kind of character, never „… Zusammensetzung“ |
 | simplified form / other origin | Vereinfachte Form / Sonstige Herkunft | |
 | component roles (meaning, sound, part) | Bedeutung / Laut / Teil | short labels after the component; the list is „Bestandteile“ |

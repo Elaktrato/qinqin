@@ -1,70 +1,91 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { profileOf } from '$lib/languages/profiles';
-	import { errorText } from '$lib/api/apiErrors';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { t } from '$lib/i18n';
-	import { formatNumber } from '$lib/i18n/format';
+	import { profileOf } from '#lib/languages/profiles.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { ApiError } from '$lib/api/client';
-	import { getEntryAudio, type AudioResolution } from '$lib/api/audio';
-	import { getCharsUnderRadical, getEntry } from '$lib/api/entries';
-	import type { Entry, EntryBase, EntryDetail } from '$lib/api/types';
-	import Anatomy from '$lib/aids/Anatomy.svelte';
-	import CharacterOrigin from '$lib/aids/CharacterOrigin.svelte';
-	import EntryPicture from '$lib/aids/EntryPicture.svelte';
-	import WordMap from '$lib/aids/WordMap.svelte';
-	import { chineseScript } from '$lib/features/practice/lookAlikes/sets';
-	import AddToStudy from '$lib/entry/AddToStudy.svelte';
-	import Badges from '$lib/entry/Badges.svelte';
-	import EntryEditForm from '$lib/entry/EntryEditForm.svelte';
-	import Readings from '$lib/entry/Readings.svelte';
-	import Senses from '$lib/entry/Senses.svelte';
-	import Sentences from '$lib/entry/Sentences.svelte';
-	import StrokePlayer from '$lib/entry/StrokePlayer.svelte';
-	import { creditLine, headwordClips, readingClips } from '$lib/audio/button';
-	import { readAudioSettings } from '$lib/audio/settings';
-	import PlayButton from '$lib/components/PlayButton.svelte';
-	import ShareButton from '$lib/entry/ShareButton.svelte';
-	import { entryShareText } from '$lib/entry/shareText';
-	import { viewPayload } from '$lib/events/eventPayloads';
-	import { loadEntryExtras } from '$lib/entry/extras';
-	import ReadingText from '$lib/components/ReadingText.svelte';
-	import { glossLang, readingLang, studyLang } from '$lib/i18n/lang';
-	import { languageLabel } from '$lib/languages';
-	import { entryRadicalLinks } from '$lib/radicals/selection';
-	import EntryNote from '$lib/notes/EntryNote.svelte';
-	import SharedNotes from '$lib/notes/SharedNotes.svelte';
-	import EntryCorrections from '$lib/corrections/EntryCorrections.svelte';
-	import { joinForms, otherForms } from '$lib/features/reader/entryDisplay';
-	import Chip from '$lib/ui/Chip.svelte';
-	import IconButton from '$lib/ui/IconButton.svelte';
+	import { ApiError } from '#lib/api/client.ts';
+	import { getEntryAudio, type AudioResolution } from '#lib/api/audio.ts';
+	import { getCharsUnderRadical, getEntry } from '#lib/api/entries.ts';
+	import type { Entry, EntryBase, EntryDetail } from '#lib/api/types.ts';
+	import Anatomy from '#lib/aids/Anatomy.svelte';
+	import CharacterOrigin from '#lib/aids/CharacterOrigin.svelte';
+	import EntryPicture from '#lib/aids/EntryPicture.svelte';
+	import EntryPitch from '#lib/aids/EntryPitch.svelte';
+	import SayIt from '#lib/speaking/SayIt.svelte';
+	import WordMap from '#lib/aids/WordMap.svelte';
+	import { chineseScript } from '#lib/features/practice/lookAlikes/sets.ts';
+	import AddToStudy from '#lib/entry/AddToStudy.svelte';
+	import EntryEditForm from '#lib/entry/EntryEditForm.svelte';
+	import Readings from '#lib/entry/Readings.svelte';
+	import Senses from '#lib/entry/Senses.svelte';
+	import Sentences from '#lib/entry/Sentences.svelte';
+	import StrokePlayer from '#lib/entry/StrokePlayer.svelte';
+	import { creditLine, headwordClips, readingClips } from '#lib/audio/button.ts';
+	import { readAudioSettings } from '#lib/audio/settings.ts';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import ShareButton from '#lib/entry/ShareButton.svelte';
+	import { entryShareText } from '#lib/entry/shareText.ts';
+	import { viewPayload } from '#lib/events/eventPayloads.ts';
+	import { loadEntryExtras } from '#lib/entry/extras.ts';
+	import ReadingText from '#lib/components/ReadingText.svelte';
+	import { glossLang, readingLang, studyLang } from '#lib/i18n/lang.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { entryRadicalLinks } from '#lib/radicals/selection.ts';
+	import EntryNote from '#lib/notes/EntryNote.svelte';
+	import SharedNotes from '#lib/notes/SharedNotes.svelte';
+	import EntryCorrections from '#lib/corrections/EntryCorrections.svelte';
+	import { joinForms, otherForms } from '#lib/features/reader/entryDisplay.ts';
+	import Tag from '#lib/ui/Tag.svelte';
+	import MasteryRing from '#lib/ui/MasteryRing.svelte';
+	import PartsTree from '#lib/ui/PartsTree.svelte';
+	import SectionHeading from '#lib/ui/SectionHeading.svelte';
+	import TagList from '#lib/ui/TagList.svelte';
+	import WordRow from '#lib/ui/WordRow.svelte';
+	import type { TagItem } from '#lib/ui/tags.ts';
+	import type { TreePart } from '#lib/ui/partsTree.ts';
+	import { fetchCharacters } from '#lib/api/characters.ts';
+	import { fetchComponents } from '#lib/api/components.ts';
+	import { search } from '#lib/api/search.ts';
+	import type { SearchHit } from '#lib/api/types.ts';
+	import { firstGloss } from '#lib/search/rowText.ts';
+	import { loadStudyHistory } from '#lib/studycore/data.ts';
+	import { activeWeights } from '#lib/studycore/readModel.ts';
+	import { contextForData } from '#lib/studycore/currentContext.ts';
+	import { setKnownMark } from '#lib/studycore/commands/keyed.ts';
+	import { masteryIndex, NOT_STUDIED, type RingValue } from './entryMastery';
+	import { partsTreeOf } from './partsTreeOf';
+	import { badgeScheme } from './badgeText';
+	import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
 	import { relatedWords } from './related';
-	import { confusionLanguage, loadConfusions, type Confusion } from '$lib/features/practice/lookAlikes/confused';
+	import { confusionLanguage, loadConfusions, type Confusion } from '#lib/features/practice/lookAlikes/confused.ts';
 	import { decksContaining } from './decks';
 	import { variantLabel } from './variant';
 	import { characterMeta } from './characterMeta';
-	import { getEntryRanks } from '$lib/api/frequency';
-	import { getStudyData } from '$lib/studycore/data';
-	import { setPageActions } from '$lib/frame/pageFrame.svelte';
-	import { useApp } from '$lib/context/context';
-	import { useSession } from '$lib/context/context';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { getEntryRanks } from '#lib/api/frequency.ts';
+	import { getStudyData } from '#lib/studycore/data.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import AiExamples from './examples/AiExamples.svelte';
 	import ExampleActions from './examples/ExampleActions.svelte';
 	import { aiLabel, generateErrorText } from './examples/examples';
-	import { aiMark, deleteAiSentence, type ReportReason } from '$lib/api/examples';
-	import { addSentence as postSentence, removeSentence } from '$lib/api/entries';
-	import { addCard, deleteCards } from '$lib/features/flashcards/commands/cards';
-	import { saveBookSentence } from '$lib/features/reader/savedSentences';
+	import { aiMark, deleteAiSentence, type ReportReason } from '#lib/api/examples.ts';
+	import { addSentence as postSentence, removeSentence } from '#lib/api/entries.ts';
+	import { addCard, deleteCards } from '#lib/features/flashcards/commands/cards.ts';
+	import { saveBookSentence } from '#lib/features/reader/savedSentences.ts';
 	import TranslationEditor from './TranslationEditor.svelte';
-	import { Button } from '$lib/ui';
+	import { Button, StateNote } from '#lib/ui/index.ts';
 	import { removeOwnSentence } from './removeSentence';
-	import type { Sentence } from '$lib/api/types';
-	import { loadProviderNames } from '$lib/features/journal/providerNames';
+	import type { Sentence } from '#lib/api/types.ts';
+	import { loadProviderNames } from '#lib/features/journal/providerNames.ts';
 
 	const session = useSession();
+	// The words shown under a character (the server's prefix matches).
+	const WORDS_WITH_MAX = 6;
 	// Bumped when a shared mnemonic was copied into the note (#332): the note reloads.
 	let noteVersion = $state(0);
 	const roman = useRomanisation();
@@ -102,16 +123,19 @@
 	let rank = $state<number | null>(null);
 	let chosenChar = $state<string | null>(null);
 	let inDecks = $state(0);
+	// #361: the entry's mastery ring, the person's known mark, a character's parts tree and its words.
+	let ring = $state<RingValue | null>(null);
+	let known = $state(false);
+	let knownBusy = $state(false);
+	let knownError = $state('');
+	let tree = $state.raw<TreePart[]>([]);
+	let wordsWith = $state.raw<SearchHit[]>([]);
 	let loading = $state(true);
 	let notFound = $state(false);
 	let error = $state('');
 	// The entry a view event was already recorded for, so a re-render
 	// or a workspace arriving late never double-counts one visit.
 	let viewedEntry = $state<number | null>(null);
-
-	// The study action's state, mirrored for the phone bar's Add to deck.
-	let study = $state<AddToStudy | null>(null);
-	let studyInDeck = $state<boolean | null>(null);
 
 	// The entry's recordings (signed-in users only; the device voice needs none).
 	let audio = $state<AudioResolution | null>(null);
@@ -248,9 +272,6 @@
 		headingEl.focus();
 	});
 
-	// The phone bar's Add to deck is the first action the entry offers there.
-	setPageActions(phoneActions);
-
 	async function load(id: number): Promise<void> {
 		const seq = ++requestSeq;
 		loading = true;
@@ -303,7 +324,7 @@
 	function closeEditor(): void {
 		const id = requestedId;
 		if (id === null) return;
-		void goto(`/entry/${id}`, { replaceState: true, noScroll: true, keepFocus: true });
+		void goto(`/entry/${id}`, { replace: true, reset: false });
 	}
 
 	function handleSaved(updated: EntryDetail): void {
@@ -406,10 +427,89 @@
 		if (!current || workspace === undefined) return;
 		void getStudyData(session.study, workspace).then(
 			(data) => {
-				if (entry?.id === current.id) inDecks = decksContaining(data, current.id);
+				if (entry?.id !== current.id) return;
+				inDecks = decksContaining(data, current.id);
+				known = (data.known ?? []).some((k) => k === current.id);
 			},
 			() => {}
 		);
+	});
+
+	// The ring: the word's card or the character's mastery (lib/entry/entryMastery); signed in with a workspace.
+	$effect(() => {
+		const current = entry;
+		const ws = session.workspaces.current?.id;
+		ring = null;
+		if (!current || ws === undefined || !app.auth.token) return;
+		ring = NOT_STUDIED;
+		let live = true;
+		void loadStudyHistory(session.study, ws).then(
+			(history) => {
+				if (!live || entry?.id !== current.id) return;
+				const clock = contextForData(session.zone, history, ws).clock;
+				ring = masteryIndex(history, new Date(), activeWeights(history), clock, [current]).get(current.id) ?? NOT_STUDIED;
+			},
+			() => {}
+		);
+		return () => {
+			live = false;
+		};
+	});
+
+	async function toggleKnown(): Promise<void> {
+		const current = entry;
+		const ws = session.workspaces.current?.id;
+		if (!current || ws === undefined || knownBusy) return;
+		const next = !known;
+		knownBusy = true;
+		knownError = '';
+		try {
+			await setKnownMark(session.study, ws, current.id, next);
+			if (entry?.id === current.id) known = next;
+		} catch (err) {
+			knownError = errorText(err, t('entry.known.failed'));
+		} finally {
+			knownBusy = false;
+		}
+	}
+
+	// A character: the parts tree (two levels) and the words that start with it.
+	$effect(() => {
+		const current = entry;
+		tree = [];
+		wordsWith = [];
+		if (!current || current.kind !== 'character') return;
+		let live = true;
+		void Promise.all([
+			fetchComponents(session.caches.components, current.language),
+			fetchCharacters(session.caches.characters, current.language)
+		]).then(
+			([components, universe]) => {
+				if (live) tree = partsTreeOf(current.written, components.chars, universe.chars);
+			},
+			() => {}
+		);
+		void search(current.language, current.written, { kind: 'word' }).then(
+			(hits) => {
+				if (live) wordsWith = hits.filter((h) => h.written !== current.written && h.written.startsWith(current.written)).slice(0, WORDS_WITH_MAX);
+			},
+			() => {}
+		);
+		return () => {
+			live = false;
+		};
+	});
+
+	const tags = $derived.by((): TagItem[] => {
+		if (!entry) return [];
+		const out: TagItem[] = entry.badges.map((b) => ({
+			kind: 'level',
+			label: `${badgeScheme(b.schemeName)} ${b.levelName}${b.derived ? ` · ${t('entry.badges.derived')}` : ''}`
+		}));
+		if (rank !== null) out.push({ kind: 'frequency', label: t('entry.chips.frequency', { rank: formatNumber(rank) }) });
+		out.push({ kind: 'wordKind', label: t(entry.kind === 'character' ? 'entry.chips.character' : 'entry.chips.word') });
+		if (inDecks > 0) out.push({ kind: 'own', label: t('entry.chips.inDecks', { count: inDecks }) });
+		return out;
 	});
 
 	// Record the visit once the entry and the workspace are both known:
@@ -434,26 +534,21 @@
 	}
 </script>
 
-{#snippet phoneActions()}
-	{#if entry !== null && studyInDeck === false}
-		<IconButton label={t('entry.study.add')} icon="add" onclick={() => study?.addToGeneral()} />
-	{/if}
-{/snippet}
-
 <div class="entry-view">
 	{#if loading}
 		<p class="hint" aria-live="polite">{t('entry.page.loading')}</p>
 	{:else if notFound}
-		<section class="not-found">
-			<svelte:element this={headingLevel === 1 ? 'h1' : 'h2'}>{t('entry.page.notFound')}</svelte:element>
-			<p>{t('entry.page.notFoundText')}</p>
-			<p><a href={backHref}>{t('entry.page.backToSearch')}</a></p>
-		</section>
+		<StateNote kind="not-found" level={headingLevel === 1 ? 1 : 2} title={t('entry.page.notFound')} text={t('entry.page.notFoundText')}
+			action={{ label: t('entry.page.backToSearch'), href: backHref }} />
 	{:else if error}
-		<p class="error" role="alert">{error}</p>
-		<button type="button" class="retry" onclick={retry}>{t('common.action.retry')}</button>
+		<StateNote kind="error" level={headingLevel === 1 ? 1 : 2} text={error} action={{ label: t('common.action.retry'), onclick: retry }} />
 	{:else if entry}
 		<header class="head">
+			{#if ring}
+				<div class="ring">
+					<MasteryRing value={ring.value} stage={ring.stage} href={entry.kind === 'character' ? `/entry/${entry.id}/stats` : undefined} />
+				</div>
+			{/if}
 			<div class="word-line">
 				<svelte:element this={headingLevel === 1 ? 'h1' : 'h2'} class="written" bind:this={headingEl} tabindex="-1" lang={studyLang(entry.language)}>{entry.written}</svelte:element>
 				{#each entry.variants as variant (variant.id)}
@@ -486,32 +581,34 @@
 					label={entry.written}
 				/>
 			</div>
+			{#key entry.id}<EntryPitch entryId={entry.id} language={entry.language} />{/key}
+			<!-- Say it (#136): shadow the word; nothing kept, nothing counted. -->
+			{#key entry.id}<SayIt text={entry.written} language={entry.language} readings={entry.readings} entryId={entry.id} />{/key}
 			{#if credit}<p class="credit">{credit}</p>{/if}
 			<div class="chips">
-				<Badges badges={entry.badges} />
-				{#if rank !== null}<Chip>#{t('entry.chips.frequency', { rank: formatNumber(rank) })}</Chip>{/if}
-				<Chip>{t(entry.kind === 'character' ? 'entry.chips.character' : 'entry.chips.word')}</Chip>
-				{#if inDecks > 0}<Chip tone="good">{t('entry.chips.inDecks', { count: inDecks })}</Chip>{/if}
+				<TagList {tags} max={4} label={t('entry.tags.label')} />
 				{#if entry.language !== session.workspaces.current?.language}
-					<Chip>{languageLabel(entry.language)}</Chip>
+					<Tag>{languageLabel(entry.language)}</Tag>
 				{/if}
 			</div>
 			{#key entry.id}<EntryPicture entryId={entry.id} size={8} />{/key}
 			<div class="actions">
 				<AddToStudy
-					bind:this={study}
-					onchange={(v) => (studyInDeck = v)}
 					onadded={refreshDecks}
 					entryId={entry.id}
 					written={entry.written}
 					sentenceId={entry.sentences?.[0]?.id}
 					kind={entry.kind}
 				/>
+				{#if session.workspaces.current && app.auth.token}
+					<Button variant="plain" aria-pressed={known} busy={knownBusy} onclick={() => void toggleKnown()}>{t('entry.known.mark')}</Button>
+				{/if}
 				{#if !editing}
 					<a class="edit" href={`/entry/${entry.id}?edit=1`}>{t('entry.page.edit')}</a>
 				{/if}
 				<ShareButton text={entryShareText(entry)} label={t('entry.page.shareLabel')} />
 			</div>
+			{#if knownError}<p class="example-error" role="alert">{knownError}</p>{/if}
 		</header>
 
 		{#if editing}
@@ -547,7 +644,7 @@
 					/>{/key}
 				{#if related.length > 0}
 					<section class="section related" aria-labelledby="related-heading">
-						<h2 id="related-heading">{t('entry.page.related')}</h2>
+						<SectionHeading id="related-heading" text={t('entry.page.related')} />
 						<p class="related-row">
 							{#each related as word, i (word)}
 								{#if i > 0}<span class="sep" aria-hidden="true">·</span>{/if}
@@ -560,7 +657,7 @@
 			<aside class="side">
 				{#if entry.characters && entry.characters.length > 0}
 					<section class="section chars-of-word" aria-labelledby="chars-of-word-heading">
-						<h2 id="chars-of-word-heading">{t('entry.page.characters')}</h2>
+						<SectionHeading id="chars-of-word-heading" text={t('entry.page.characters')} />
 						<ul class="char-list">
 							{#each entry.characters as c (c.id)}
 								<li>
@@ -579,7 +676,7 @@
 				{/if}
 				{#if confusions.length > 0}
 					<section class="section" aria-labelledby="confused-heading">
-						<h2 id="confused-heading">{t('entry.page.confusedWith')}</h2>
+						<SectionHeading id="confused-heading" text={t('entry.page.confusedWith')} />
 						<ul class="plain-list confused">
 							{#each confusions as c (c.char)}
 								<li>
@@ -593,12 +690,38 @@
 						</ul>
 					</section>
 				{/if}
-				{#if strokeChar !== null}
+				{#if entry.kind === 'character' && tree.length > 0}
+					<section class="section" aria-labelledby="parts-heading">
+						<SectionHeading id="parts-heading" text={t('entry.parts.title')} />
+						<PartsTree root={entry.written} label={t('entry.parts.label', { char: entry.written })} parts={tree} lang={studyLang(entry.language)} />
+					</section>
+				{/if}
+				{#if wordsWith.length > 0}
+					<section class="section" aria-labelledby="words-with-heading">
+						<SectionHeading id="words-with-heading" text={t('entry.wordsWith.title')} />
+						<ul class="words-with" aria-label={t('entry.wordsWith.label', { char: entry.written })}>
+							{#each wordsWith as hit (hit.id)}
+								{@const reading = roman.shown(hit.readings)[0]}
+								<li>
+									<WordRow
+										word={hit.written}
+										lang={studyLang(hit.language)}
+										href={`/entry/${hit.id}`}
+										reading={reading?.value}
+										readingLang={reading ? readingLang(reading.type, hit.language) : undefined}
+										gloss={firstGloss(hit, hiddenDictionaries(session.workspaces.current))}
+									/>
+								</li>
+							{/each}
+						</ul>
+					</section>
+				{/if}
+				{#if strokeChar !== null && entry.kind !== 'character'}
 					<Anatomy char={strokeChar} language={entry.language} radical={entry.kind === 'character' ? radicalWritten : ''} />
 				{/if}
 				{#if profileOf(entry.language).strokes && strokeChar !== null}
 					<section class="section" aria-labelledby="stroke-heading">
-						<h2 id="stroke-heading">{t('entry.page.strokeOrder')}</h2>
+						<SectionHeading id="stroke-heading" text={t('entry.page.strokeOrder')} />
 						{#if entry.kind === 'word' && entry.characters && entry.characters.length > 1}
 							<p class="pick">
 								{#each entry.characters as c (c.id)}
@@ -632,7 +755,7 @@
 				{/if}
 				{#if entry.radicalId !== null}
 					<section class="section" aria-labelledby="radical-heading">
-						<h2 id="radical-heading">{t('entry.page.radical')}</h2>
+						<SectionHeading id="radical-heading" text={t('entry.page.radical')} />
 						<p>
 							<a href={`/entry/${entry.radicalId}`}>{radicalWritten || t('entry.page.radicalFallback', { number: `#${entry.radicalId}` })}</a>
 							{#if lookupLinks.withRadical}· <a href={lookupLinks.withRadical}>{t('entry.page.withRadical')}</a>{/if}
@@ -641,7 +764,7 @@
 				{/if}
 				{#if chars.length > 0}
 					<section class="section" aria-labelledby="chars-heading">
-						<h2 id="chars-heading">{t('entry.page.underRadical')}</h2>
+						<SectionHeading id="chars-heading" text={t('entry.page.underRadical')} />
 						{#if lookupLinks.browse}<p class="browse"><a href={lookupLinks.browse}>{t('entry.page.browseStrokes')}</a></p>{/if}
 						<ul class="plain-list">
 							{#each chars as char (char.id)}
@@ -665,30 +788,6 @@
 		color: var(--readable-muted);
 	}
 
-	.error {
-		margin-top: 1.5rem;
-		color: var(--readable-bad);
-		font-weight: 600;
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
-	}
-
-	.retry {
-		margin-top: 0.75rem;
-		font: inherit;
-		padding: 0.45rem 0.85rem;
-		border: 1px solid var(--hair);
-		border-radius: var(--radius);
-		background: transparent;
-		color: inherit;
-		cursor: pointer;
-	}
-
-	.not-found h1,
-	.not-found h2 {
-		margin-bottom: 0.5rem;
-	}
-
 	.head {
 		display: grid;
 		gap: var(--space-2);
@@ -696,7 +795,17 @@
 		box-shadow: inset 0 -1px 0 var(--hair);
 	}
 
+	/* The ring sits at the end of the head, beside the word (Entry and Character boards). */
+	.head {
+		position: relative;
+	}
+	.ring {
+		position: absolute;
+		top: 0;
+		inset-inline-end: 0;
+	}
 	.word-line {
+		padding-inline-end: calc(var(--hit) + var(--space-2));
 		display: flex;
 		align-items: baseline;
 		flex-wrap: wrap;
@@ -803,13 +912,6 @@
 			box-shadow: inset 1px 0 0 var(--hair);
 			padding-inline-start: var(--space-4);
 		}
-	}
-
-	.section h2 {
-		margin: 0 0 var(--space-2);
-		font-size: var(--font-size-label);
-		font-weight: var(--weight-medium);
-		color: var(--readable-muted);
 	}
 
 	.plain-list,

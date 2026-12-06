@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
+	import { isImeKey } from '#lib/ui/ime.ts';
 	// A modal dialog: the native <dialog> (lib/ui/modal.ts) with a title, an
 	// optional description, content and an actions row. A floating layer
 	// (panel, --radius-large, --shadow-float) over a backdrop dimmed from

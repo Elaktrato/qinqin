@@ -21,7 +21,15 @@ const (
 	KindVerifyEmail  Kind = "verify_email"
 	KindTest         Kind = "test"
 	KindEmailChanged Kind = "email_changed"
-	KindReminder     Kind = "reminder"
+	// KindEmailRemoved tells the old address that it was removed from the
+	// account (#447), like KindEmailChanged for a change: no link, no code.
+	KindEmailRemoved Kind = "email_removed"
+	// A change (or the removal) of a confirmed address waits for the old
+	// address's consent (#378): the link to confirm or cancel it, and the
+	// address asked for (body only).
+	KindEmailChangeConfirm Kind = "email_change_confirm"
+	KindEmailRemoveConfirm Kind = "email_remove_confirm"
+	KindReminder           Kind = "reminder"
 	// KindOffsiteFailed tells the administrators a scheduled off-site
 	// backup failed (#233).
 	KindOffsiteFailed Kind = "offsite_failed"
@@ -140,10 +148,14 @@ type TemplateData struct {
 	// only) and, for its lines, a date (YYYY-MM-DD, UTC).
 	User string
 	Date string
+
+	// Address is the new address of a pending address change (#378), in
+	// the body of the mail to the old address only.
+	Address string
 }
 
 func (d TemplateData) args() map[string]any {
-	return map[string]any{"site": d.Site, "link": d.Link, "code": d.Code, "minutes": d.Minutes, "hours": d.Hours, "lines": d.Lines, "unsubscribe": d.Unsubscribe, "title": d.Title, "text": d.Text, "user": d.User, "date": d.Date, "note": ""}
+	return map[string]any{"site": d.Site, "link": d.Link, "code": d.Code, "minutes": d.Minutes, "hours": d.Hours, "lines": d.Lines, "unsubscribe": d.Unsubscribe, "title": d.Title, "text": d.Text, "user": d.User, "date": d.Date, "address": d.Address, "note": ""}
 }
 
 // noteKey is the line that carries an administrator's message (#321).

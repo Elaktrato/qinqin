@@ -1,4 +1,4 @@
-import { UTC_CONTEXT } from '$lib/studycore/studyContext';
+import { UTC_CONTEXT } from '#lib/studycore/studyContext.ts';
 import { describe, expect, it } from 'vitest';
 
 import type { Dataset } from './dataset';

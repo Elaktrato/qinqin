@@ -4,7 +4,7 @@
 
 import { randomBytes } from 'node:crypto';
 import { expect, test } from '../support/fixtures';
-import { Api } from '../support/api';
+import { Api, sessionState } from '../support/api';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
 
@@ -36,7 +36,7 @@ test('share a mnemonic anonymously; another learner upvotes and copies it', asyn
 		viewport: PHONE,
 		hasTouch: true,
 		isMobile: true,
-		storageState: { cookies: [], origins: [{ origin: baseURL!, localStorage: [{ name: 'qinqin.token', value: rin.token }] }] }
+		storageState: await sessionState(baseURL!, username, password)
 	});
 	const rinPage = await ctx.newPage();
 	await rinPage.goto(`/entry/${entry}`);

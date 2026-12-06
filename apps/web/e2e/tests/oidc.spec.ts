@@ -6,6 +6,7 @@
 
 import type { Page } from '@playwright/test';
 import { test as base, expect } from '../support/fixtures';
+import { sessionState } from '../support/api';
 import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { startFakeProvider, type FakeProvider } from '../support/oidcProvider';
@@ -43,11 +44,11 @@ test('the administrator adds a provider; a learner links it and signs in with it
 	// The administrator, in their own browser context.
 	const adminContext = await browser.newContext({
 		baseURL: server.url,
-		storageState: { cookies: [], origins: [{ origin: server.url, localStorage: [{ name: 'qinqin.token', value: adminApi.token }] }] }
+		storageState: await sessionState(server.url, ADMIN.username, ADMIN.password)
 	});
 	const admin = await adminContext.newPage();
 	await admin.goto('/settings?tab=admin&section=signin');
-	const section = admin.getByRole('region', { name: 'Sign-in services' });
+	const section = admin.getByRole('main');
 	await expect(section.getByText(`${server.url}/api/auth/oidc/callback`)).toBeVisible();
 	await section.getByRole('button', { name: 'Add a sign-in service' }).click();
 	await section.getByLabel('Button name').fill('Keycloak');
@@ -55,15 +56,17 @@ test('the administrator adds a provider; a learner links it and signs in with it
 	await section.getByLabel('Issuer URL').fill(idp.issuer);
 	await section.getByLabel('Client ID').fill(idp.clientId);
 	await section.getByLabel('Client secret').fill(idp.clientSecret);
-	await section.getByLabel('Your own password').fill(ADMIN.password);
 	await section.getByRole('button', { name: 'Save' }).click();
+	const sheet = admin.getByRole('dialog', { name: 'Add this provider?' });
+	await sheet.getByLabel('Your own password, to confirm').fill(ADMIN.password);
+	await sheet.getByRole('button', { name: 'Save' }).click();
 	await expect(section.getByText('Sign-in service added.')).toBeVisible();
 	await expect(section.getByText(idp.issuer)).toBeVisible();
 	await adminContext.close();
 
 	// The learner links it.
 	idp.signInAs(`sub-${learner.username}`, `${learner.username}@corp.example`);
-	await page.goto('/settings?tab=account');
+	await page.goto('/settings?tab=signin');
 	const linked = page.getByRole('region', { name: 'Linked accounts' });
 	await expect(linked.getByText('Not linked')).toBeVisible();
 	await linked.getByRole('button', { name: 'Link Keycloak' }).click();

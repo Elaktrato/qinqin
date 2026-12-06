@@ -1,63 +1,58 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { onDestroy, onMount, untrack } from 'svelte';
-	import { afterNavigate, goto } from '$app/navigation';
+	import { afterNavigate, beforeNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { APP_NAME } from '$lib/frame/app';
-	import { isShell, startIncoming, startNative, type IncomingHandle } from '$lib/native';
-	import { setDevicePort } from '$lib/reminders/device/port';
-	import { shellPort } from '$lib/reminders/device/shellPort';
-	import { catalogueLanguage, getLanguage, t } from '$lib/i18n';
-	import { followInterfaceLanguage } from '$lib/i18n/interfaceLanguage';
-	import { reloadPage } from '$lib/i18n/reloadPage';
-	import { rememberedWorkspace } from '$lib/workspace/workspaces.svelte';
-	import WorkspaceCreateForm from '$lib/workspace/WorkspaceCreateForm.svelte';
-	import AccountMenu from '$lib/frame/AccountMenu.svelte';
-	import { currentSection, frameSections, homeSection } from '$lib/frame/sections';
-	import { barHiddenOn } from '$lib/frame/barItems';
-	import BottomBar from '$lib/frame/BottomBar.svelte';
-	import PhoneBar from '$lib/frame/PhoneBar.svelte';
-	import TopBar from '$lib/frame/TopBar.svelte';
-	import Icon from '$lib/ui/Icon.svelte';
-	import Tooltip from '$lib/ui/Tooltip.svelte';
+	import { APP_NAME } from '#lib/frame/app.ts';
+	import { isShell, startIncoming, startNative, type IncomingHandle } from '#lib/native/index.ts';
+	import { setDevicePort } from '#lib/reminders/device/port.ts';
+	import { shellPort } from '#lib/reminders/device/shellPort.ts';
+	import { catalogueLanguage, getLanguage, t } from '#lib/i18n/index.ts';
+	import { followInterfaceLanguage } from '#lib/i18n/interfaceLanguage.ts';
+	import { reloadPage } from '#lib/i18n/reloadPage.ts';
+	import { rememberedWorkspace } from '#lib/workspace/workspaces.svelte.ts';
+	import FirstWorkspace from '#lib/starter/FirstWorkspace.svelte';
+	import AccountMenu from '#lib/frame/AccountMenu.svelte';
+	import { currentSection, frameSections, homeSection } from '#lib/frame/sections.ts';
+	import { barHiddenOn } from '#lib/frame/barItems.ts';
+	import BottomBar from '#lib/frame/BottomBar.svelte';
+	import PhoneBar from '#lib/frame/PhoneBar.svelte';
+	import TopBar from '#lib/frame/TopBar.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
 	import {
 		allowed as routeAllowed,
 		normalizePath,
 		redirectTarget,
 		restrictedTarget,
 		routeAccess
-	} from '$lib/routing/routeAccess';
-	import UpdateBanner from '$lib/pwa/UpdateBanner.svelte';
-	import OfflineBanner from '$lib/pwa/OfflineBanner.svelte';
-	import MaintenanceBanner from '$lib/maintenance/MaintenanceBanner.svelte';
-	import AnnouncementBanners from '$lib/announcements/AnnouncementBanners.svelte';
-	import SafetyWarnings from '$lib/safety/SafetyWarnings.svelte';
-	import FriendNudges from '$lib/friends/FriendNudges.svelte';
-	import ChallengeNotices from '$lib/challenges/ChallengeNotices.svelte';
-	import ShareNotices from '$lib/journalshare/ShareNotices.svelte';
-	import { persistOnceNow } from '$lib/pwa/install';
-	import { prepareActiveWorkspace } from '$lib/pwa/prepareRuntime';
-	import { startReminders } from '$lib/reminders/runtime';
-	import { flushPending } from '$lib/features/scripts/pending';
-	import Logo from '$lib/frame/Logo.svelte';
-	import LogoutDialog from '$lib/account/LogoutDialog.svelte';
-	import StudyModal from '$lib/features/flashcards/setup/StudyModal.svelte';
-	import ShortcutsOverlay from '$lib/shortcuts/ShortcutsOverlay.svelte';
-	import { applyHanziVars, hanziVars } from '$lib/fonts/hanziVars';
-	import { applyReading, readingVars, saveLastReading } from '$lib/theme/reading';
+	} from '#lib/routing/routeAccess.ts';
+	import NoticeBanners from '#lib/banners/NoticeBanners.svelte';
+	import OfflineNote from '#lib/frame/OfflineNote.svelte';
+	import { persistOnceNow } from '#lib/pwa/install.ts';
+	import { prepareActiveWorkspace } from '#lib/pwa/prepareRuntime.ts';
+	import { markAppStarted } from '#lib/pwa/bootRetry.ts';
+	import { startReminders } from '#lib/reminders/runtime.ts';
+	import { flushPending } from '#lib/features/scripts/pending.ts';
+	import BrandLink from '#lib/frame/BrandLink.svelte';
+	import LogoutDialog from '#lib/account/LogoutDialog.svelte';
+	import StudyModal from '#lib/features/flashcards/setup/StudyModal.svelte';
+	import ShortcutsOverlay from '#lib/shortcuts/ShortcutsOverlay.svelte';
+	import { applyHanziVars, hanziVars } from '#lib/fonts/hanziVars.ts';
+	import { applyReading, readingVars, saveLastReading } from '#lib/theme/reading.ts';
 	import '../app.css';
-	import '$lib/fonts/hanzi.css';
-	import { existingApp, provideApp } from '$lib/context/context';
-	import { createAppContext } from '$lib/context/app.svelte';
-	import { browserDeps } from '$lib/context/deps';
+	import '#lib/fonts/hanzi.css';
+	import { existingApp, provideApp } from '#lib/context/context.ts';
+	import { createAppContext } from '#lib/context/app.svelte.ts';
+	import { browserDeps } from '#lib/context/deps.ts';
 
 	// The tab's app context (record 0009): a test may provide one; otherwise
 	// the root layout creates it and disposes it when it unmounts.
 	const given = existingApp();
 	const app = provideApp(given ?? createAppContext(browserDeps()));
 	onMount(() => {
-		// The app has started: the boot retry (static/boot/retry.js) leaves a later failing import to the router (#352).
-		document.documentElement.setAttribute('data-app-started', '');
+		// The app has started: the boot retry (static/boot/retry.js) leaves a later failing import to the router (#352),
+		// and its count of failed starts in a row ends (#444).
+		markAppStarted();
 		app.start();
 	});
 	// The Android shell's back button and system bars; nothing in a browser (lib/native).
@@ -136,11 +131,20 @@
 	// elsewhere) closes it; the modal's own navigations close it first and
 	// reopen it once they land (session.studyModal.show after goto).
 	afterNavigate(() => app.session?.studyModal.hide());
+	beforeNavigate(({ type }) => {
+		if (type !== 'leave') app.navigated = true;
+	});
 	// The announcements (#320): a full session loads them once and again when the tab comes back into view.
 	$effect(() => {
 		const s = signedIn && !restricted ? session : null;
 		if (s !== null) untrack(() => s.announcements.start());
 	});
+	// The bell (#365): a full session loads the unread count once, when the tab comes back and after each navigation.
+	$effect(() => {
+		const s = signedIn && !restricted ? session : null;
+		if (s !== null) untrack(() => s.inbox.start());
+	});
+	afterNavigate(() => void app.session?.inbox.refresh());
 	// A moderator's warnings (#329): a full session loads them once.
 	$effect(() => {
 		const s = signedIn && !restricted ? session : null;
@@ -152,7 +156,7 @@
 	// again (a trap that also swallows the page before /login).
 	async function navigate(target: string): Promise<void> {
 		try {
-			await goto(target, { replaceState: true });
+			await goto(target, { replace: true });
 		} catch {
 			// A redirect from the API layer is already in flight.
 		}
@@ -185,7 +189,7 @@
 		void persistOnceNow();
 		// The theme list and the device's light/dark switch, signed in or out.
 		void app.theme.start();
-		// Rehydrate the session from qinqin.token before guarding.
+		// Rehydrate the session (qinqin.sessionKey; a legacy qinqin.token moves to the cookie) before guarding.
 		try {
 			await app.auth.loadMe();
 		} catch {
@@ -217,7 +221,7 @@
 		void loadShellWorkspaces().then(() => {
 			if (!current.alive || !current.workspaces.loaded) return;
 			// Loaded on demand: the add-to-deck plan stays out of the first page's bundle.
-			void import('$lib/groups/defaults/sessionDecks').then((m) => m.copyDefaultDecks(current)).catch(() => undefined);
+			void import('#lib/groups/defaults/sessionDecks.ts').then((m) => m.copyDefaultDecks(current)).catch(() => undefined);
 		});
 	});
 
@@ -328,10 +332,13 @@
 		app.shortcuts.overlayOpen = !app.shortcuts.overlayOpen;
 	}
 
-	// Back to the front: another device may have changed the phone navigation.
+	// Back to the front: another device may have changed the phone navigation or the workspace order.
 	$effect(() => {
 		const onVisible = () => {
-			if (document.visibilityState === 'visible') void app.navLayout.resume();
+			if (document.visibilityState !== 'visible') return;
+			void app.navLayout.resume();
+			// …and the workspace order (#398).
+			if (app.auth.restriction === null) void app.session?.workspaces.reloadOrder();
 		};
 		document.addEventListener('visibilitychange', onVisible);
 		return () => document.removeEventListener('visibilitychange', onVisible);
@@ -417,17 +424,15 @@
 			     no workspace, nothing private. -->
 			<header class="bar">
 				<div class="minimal">
-					<Tooltip text={signedIn ? t('nav.home') : t('nav.brand.signInTitle', { app: APP_NAME })}>
-						{#snippet children()}
-							<a
-								class="brand"
-								href={signedIn ? '/' : '/login'}
-								aria-label={signedIn
-									? t('nav.brand.home', { app: APP_NAME })
-									: t('nav.brand.signIn', { app: APP_NAME })}><Logo /></a
-							>
-						{/snippet}
-					</Tooltip>
+					{#if signedIn}
+						<BrandLink />
+					{:else}
+						<BrandLink
+							href="/login"
+							label={t('nav.brand.signIn', { app: APP_NAME })}
+							title={t('nav.brand.signInTitle', { app: APP_NAME })}
+						/>
+					{/if}
 					{#if signedIn}
 						<AccountMenu restricted />
 					{:else}
@@ -440,10 +445,9 @@
 		<!-- The page: a raised panel on the window frame (desktop), the
 		     whole width on the phone. Notices about the page sit at its top. -->
 		<div class="panel">
-			<UpdateBanner />
-			<OfflineBanner />
-			<MaintenanceBanner />
-			{#if signedIn && !restricted && session !== null}<AnnouncementBanners {session} /><SafetyWarnings {session} /><FriendNudges {session} /><ChallengeNotices {session} /><ShareNotices {session} />{/if}
+			<OfflineNote />
+			<!-- One notice at a time, the most important first (#365 Banners board). -->
+			<NoticeBanners session={signedIn && !restricted ? session : null} />
 			{#if workspaceError && signedIn && !restricted}
 				<p class="workspace-error" role="alert">
 					{workspaceError}
@@ -471,15 +475,13 @@
 			<!-- The one main landmark of every page (the skip link's target):
 			     pages bring plain containers, never their own <main>. -->
 			<main class="content" id="main-content" tabindex="-1">
-				{#if signedIn && !restricted && noWorkspaces}
-					<section class="empty-workspaces" aria-labelledby="empty-workspaces-heading">
-						<h2 id="empty-workspaces-heading">{t('app.workspaces.emptyTitle')}</h2>
-						<p>{t('app.workspaces.emptyText')}</p>
-						<WorkspaceCreateForm idPrefix="empty-new" />
-					</section>
+				<!-- No workspace yet (#368, FirstWorkspace board): Home is the way into Setup; other pages show their own
+				     no-workspace state. -->
+				{#if signedIn && !restricted && noWorkspaces && path === '/'}
+					<FirstWorkspace />
+				{:else}
+					{@render children()}
 				{/if}
-
-				{@render children()}
 			</main>
 		</div>
 
@@ -571,25 +573,14 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--space-4);
-		min-height: 3rem;
+		min-height: 4rem;
 		padding: 0 var(--space-3);
 	}
 
-	.brand {
-		display: inline-grid;
-		place-items: center;
-		width: 2.5rem;
-		height: 2.5rem;
-		border-radius: var(--radius);
-		color: var(--accent);
-	}
-
-	.brand:hover,
 	.sign-in:hover {
 		background: var(--raised);
 	}
 
-	.brand:focus-visible,
 	.sign-in:focus-visible,
 	.retry:focus-visible,
 	.notice-dismiss:focus-visible {
@@ -642,16 +633,6 @@
 		border-bottom: 1px solid var(--hair);
 	}
 
-	.empty-workspaces {
-		margin: 2rem auto 0;
-		max-width: 28rem;
-		padding: 1.25rem 1.5rem;
-	}
-
-	.empty-workspaces h2 {
-		margin-top: 0;
-	}
-
 	.phone {
 		display: none;
 	}
@@ -683,9 +664,6 @@
 		/* Fills vanish: the panel keeps an edge. */
 		.framed .panel {
 			outline: 1px solid CanvasText;
-		}
-		.brand {
-			color: LinkText;
 		}
 	}
 

@@ -12,7 +12,7 @@ test('asking for a hint suggests Hard and is recorded in meta.hints', async ({ p
 	const before = (await learner.api.reviews(ws)).length;
 
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: 'Start studying' }).click();
+	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 
 	const card = page.getByRole('article', { name: /^Recognise card$/ });
@@ -39,15 +39,15 @@ test('turning the reading hint off in Settings removes the Hint button', async (
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '私' }]);
 	await seedRandom(page, 215);
 
-	// Settings → Study → Hints: reading on Recognise cards, Never.
-	await page.goto('/settings?tab=study');
+	// Settings → More study options → Hints: reading on Recognise cards, Never.
+	await page.goto('/settings?tab=studymore');
 	const saved = page.waitForResponse((r) => r.request().method() === 'PUT' && /\/api\/workspaces\/\d+$/.test(r.url()));
 	await page.getByLabel('Reading on Recognise cards').selectOption('never');
 	await saved;
 	await expect(page.getByLabel('Reading on Recognise cards')).toHaveValue('never');
 
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: 'Start studying' }).click();
+	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 	await expect(page.getByRole('button', { name: 'Hint' })).toHaveCount(0);
 	await page.keyboard.press('h');

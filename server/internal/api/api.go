@@ -136,6 +136,7 @@ type server struct {
 	tickets     *ticketStore // single-use download tickets (personal export, admin backup)
 	backups     backupState  // in-flight exports, restores and server backups
 	cardExports perUserSlots // running card exports, one per user (#141)
+	ankiImports perUserSlots // running Anki imports, one per user (#60)
 
 	restores   *restoreStore    // staged restores of personal backups
 	exportCap  int64            // largest export in bytes; 0: backup.MaxUpload (tests lower it)
@@ -349,7 +350,7 @@ func (s *server) handler() http.Handler {
 		mux.HandleFunc(rt.pattern, s.tokenGate(rt))
 		rules[rt.pattern] = rt.token
 	}
-	return recoverPanics(s.cors(mux, rules, codedUnmatched(mux)))
+	return recoverPanics(s.cookieGate(s.cors(mux, rules, codedUnmatched(mux))))
 }
 
 // withRevokeHook lets every credential revocation a request causes also drop
@@ -521,6 +522,9 @@ func (s *server) routes() []route {
 		{"POST /api/auth/email-login/start", s.handleEmailLoginStart, accPublic, nil, noTok, ownServer},
 		{"POST /api/auth/email-login/verify", s.handleEmailLoginVerify, accPublic, nil, noTok, ownServer},
 		{"POST /api/auth/logout", s.handleLogout, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment}, noTok, ownSelf},
+		// #377: a bearer session of the web app moves to the HttpOnly cookie
+		// (docs/contracts/auth/session-cookie.json).
+		{"POST /api/auth/session/cookie", s.handleSessionCookie, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment}, noTok, ownSelf},
 		{"POST /api/account/password", s.handleChangePassword, accSession, []string{restrictionPasswordChange}, noTok, ownSelf},
 		{"GET /api/account/sessions", s.handleListSessions, accUser, nil, noTok, ownSelf},
 		{"DELETE /api/account/sessions/{id}", s.handleRevokeSession, accUser, nil, noTok, ownObject},
@@ -630,6 +634,19 @@ func (s *server) routes() []route {
 		{"POST /api/friends/nudges/{id}/seen", s.handleSeeFriendNudge, accUser, nil, noTok, ownObject},
 		{"PUT /api/friends/{userId}/goal", s.handlePutFriendGoal, accUser, nil, noTok, ownSelf},
 		{"DELETE /api/friends/{userId}/goal", s.handleEndFriendGoal, accUser, nil, noTok, ownSelf},
+		// Profiles (#364, docs/contracts/profiles/): the caller's own profile
+		// and audience table (ownSelf), and another person's profile, open
+		// only to people linked to them (gated by social, declared social).
+		{"GET /api/profile", s.handleGetProfile, accUser, nil, noTok, ownSelf},
+		{"PUT /api/profile", s.handlePutProfile, accUser, nil, noTok, ownSelf},
+		{"PUT /api/profile/privacy", s.handlePutProfilePrivacy, accUser, nil, noTok, ownSelf},
+		{"GET /api/profile/preview", s.handleProfilePreview, accUser, nil, noTok, ownSelf},
+		{"GET /api/people/{id}", s.handleGetPerson, accUser, nil, noTok, ownShared},
+		// The notification inbox (#365, docs/contracts/notifications/): the
+		// caller's own items; the list is declared social (its actors).
+		{"GET /api/notifications", s.handleNotifications, accUser, nil, noTok, ownSelf},
+		{"GET /api/notifications/unread", s.handleNotificationsUnread, accUser, nil, noTok, ownSelf},
+		{"POST /api/notifications/read", s.handleReadNotifications, accUser, nil, noTok, ownSelf},
 		{"GET /api/admin/reports", s.handleAdminReports, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/reports/{id}/actions", s.handleAdminReportAction, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/groups/{id}/reports", s.handleGroupReports, accGroupAdmin, nil, noTok, ownGroup},
@@ -700,6 +717,7 @@ func (s *server) routes() []route {
 		{"GET /api/groups/{id}/dictionaries", s.handleGroupDictionaries, accGroupAdmin, nil, noTok, ownGroup},
 		{"POST /api/groups/{id}/dictionaries", s.handleImportGroupDictionary, accGroupAdmin, nil, noTok, ownGroup},
 		{"DELETE /api/groups/{id}/dictionaries/{dictId}", s.handleDeleteGroupDictionary, accGroupAdmin, nil, noTok, ownGroup},
+		{"POST /api/groups/{id}/dictionaries/check", s.handleCheckGroupDictionary, accGroupAdmin, nil, noTok, ownGroup},
 		// Dictionary corrections of the group's scope (#333): its group admins.
 		{"GET /api/groups/{id}/corrections", s.handleGroupCorrections, accGroupAdmin, nil, noTok, ownGroup},
 		{"POST /api/groups/{id}/corrections/{correctionId}/decision", s.handleGroupCorrectionDecision, accGroupAdmin, nil, noTok, ownGroup},
@@ -726,6 +744,12 @@ func (s *server) routes() []route {
 		{"PUT /api/account/email", s.handlePutEmail, accSession, []string{restrictionMFAEnrollment}, noTok, ownSelf},
 		{"POST /api/account/email/verify", s.handleEmailVerify, accSession, []string{restrictionMFAEnrollment}, noTok, ownSelf},
 		{"POST /api/account/email/resend", s.handleEmailResend, accSession, []string{restrictionMFAEnrollment}, noTok, ownSelf},
+		// A pending change of a confirmed address (#378): the session reads
+		// and cancels its own; the old address's link confirms or cancels.
+		{"GET /api/account/email/change", s.handleGetEmailChange, accSession, []string{restrictionMFAEnrollment}, noTok, ownSelf},
+		{"DELETE /api/account/email/change", s.handleDeleteEmailChange, accSession, []string{restrictionMFAEnrollment}, noTok, ownSelf},
+		{"POST /api/auth/email-change/confirm", s.handleEmailChangeConfirm, accPublic, nil, noTok, ownTicket},
+		{"POST /api/auth/email-change/cancel", s.handleEmailChangeCancel, accPublic, nil, noTok, ownTicket},
 		{"GET /api/account/deletion-preview", s.handleAccountDeletionPreview, accUser, nil, noTok, ownSelf},
 		{"DELETE /api/account", s.handleDeleteAccount, accUser, nil, noTok, ownSelf},
 		// Profile pictures (#189): any signed-in user of the server sees a
@@ -790,6 +814,12 @@ func (s *server) routes() []route {
 		{"GET /api/account/export/{ticket}", s.handleExportDownload, accPublic, nil, noTok, ownTicket},
 		{"POST /api/export/cards", s.handleCardExportStart, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/export/cards/{ticket}", s.handleCardExportDownload, accPublic, nil, noTok, ownTicket},
+		// The Anki import (#60, docs/contracts/anki-import/): an Anki package
+		// or a text export into the caller's workspace (another user's
+		// answers 404); a session only, no access tokens. The preview stores
+		// nothing.
+		{"POST /api/import/anki/preview", s.handleAnkiImportPreview, accUser, nil, noTok, ownWorkspace},
+		{"POST /api/import/anki", s.handleAnkiImport, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/account/restore", s.handleRestoreUpload, accUser, nil, noTok, ownSelf},
 		{"POST /api/account/restore/safety-export", s.handleSafetyExportTicket, accUser, nil, noTok, ownSelf},
 		{"GET /api/account/restore/safety-export/{ticket}", s.handleSafetyExportDownload, accPublic, nil, noTok, ownTicket},
@@ -805,6 +835,7 @@ func (s *server) routes() []route {
 		// social. {id} of a shared-notes route is a note the caller sees (vote)
 		// or their own (edit, withdraw).
 		{"GET /api/entries/{id}/shared-notes", s.handleSharedNotes, accUser, nil, noTok, ownSelf},
+		{"GET /api/shared-notes", s.handleNotesForWords, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/entries/{id}/shared-notes", s.handlePublishSharedNote, accUser, nil, noTok, ownSelf},
 		{"PUT /api/shared-notes/{id}", s.handleUpdateSharedNote, accUser, nil, noTok, ownObject},
 		{"DELETE /api/shared-notes/{id}", s.handleWithdrawSharedNote, accUser, nil, noTok, ownObject},
@@ -819,6 +850,8 @@ func (s *server) routes() []route {
 		{"GET /api/entries/{id}/homophones", s.handleEntryHomophones, accUser, nil, noTok, ownServer},
 		// The character origin (#230): signed in, like the word map's compounds; no tokens.
 		{"GET /api/entries/{id}/origin", s.handleEntryOrigin, accUser, nil, noTok, ownServer},
+		// The pitch accent of an entry's readings (#182): signed in, like the origin; no tokens.
+		{"GET /api/entries/{id}/pitch", s.handleEntryPitch, accUser, nil, noTok, ownServer},
 		{"POST /api/entries/bases", s.handleEntryBases, accUser, nil, tokReadGlobal, ownServer},
 		// The conjugation trainer (#178): its words and their forms; no tokens.
 		{"POST /api/drills/conjugation/words", s.handleConjugationWords, accUser, nil, noTok, ownServer},
@@ -873,10 +906,12 @@ func (s *server) routes() []route {
 		{"GET /api/account/dictionaries", s.handleMyDictionaries, accUser, nil, noTok, ownSelf},
 		{"POST /api/account/dictionaries", s.handleImportMyDictionary, accUser, nil, noTok, ownSelf},
 		{"DELETE /api/account/dictionaries/{id}", s.handleDeleteMyDictionary, accUser, nil, noTok, ownObject},
+		{"POST /api/account/dictionaries/check", s.handleCheckMyDictionary, accUser, nil, noTok, ownSelf},
 		{"GET /api/frequency-packs", s.handleListFrequencyPacks, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/component-packs", s.handleListComponentPacks, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/lemma-packs", s.handleListLemmaPacks, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/origin-packs", s.handleListOriginPacks, accPublic, nil, noTok, ownServer},
+		{"GET /api/pitch-packs", s.handleListPitchPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/frequency-packs/{id}/top", s.handleFrequencyTop, accUser, nil, noTok, ownServer},
 		{"GET /api/grammar", s.handleListGrammar, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/grammar/{pack}/{lesson}", s.handleGrammarLesson, accPublic, nil, tokReadGlobal, ownServer},

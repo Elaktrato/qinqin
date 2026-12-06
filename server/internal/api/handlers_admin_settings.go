@@ -79,9 +79,7 @@ func (s *server) handlePatchAuthSettings(w http.ResponseWriter, r *http.Request)
 		SignOutOthers bool `json:"signOutOthers"`
 		// Re-authentication when the change lowers a protection or signs
 		// everyone out (settingsPatchNeedsReauth).
-		CurrentPassword     string `json:"currentPassword"`
-		Code                string `json:"code"`
-		PasskeyConfirmation string `json:"passkeyConfirmation"`
+		adminProof // the acting administrator's re-authentication
 	}
 	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
@@ -101,7 +99,7 @@ func (s *server) handlePatchAuthSettings(w http.ResponseWriter, r *http.Request)
 		writeError(w, http.StatusUnprocessableEntity, "invalid_setting", err.Error())
 		return
 	}
-	if settingsPatchNeedsReauth(cur, patch, req.SignOutOthers) && !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
+	if settingsPatchNeedsReauth(cur, patch, req.SignOutOthers) && !s.requireAdminReauth(w, r, admin.ID, req.adminProof) {
 		return
 	}
 	set, err := auth.UpdateSettings(r.Context(), s.db, admin.ID, patch)

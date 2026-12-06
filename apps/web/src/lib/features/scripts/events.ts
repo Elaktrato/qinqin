@@ -3,7 +3,7 @@
 
 import { MODES, SYSTEM_IDS, type Mode, type SystemId } from './types';
 
-import { scriptPayload as buildPayload } from '$lib/events/eventPayloads';
+import { scriptPayload as buildPayload } from '#lib/events/eventPayloads.ts';
 
 export interface ScriptPayload {
 	system: SystemId;

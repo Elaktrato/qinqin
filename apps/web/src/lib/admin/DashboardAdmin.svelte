@@ -2,12 +2,12 @@
 	// Settings -> Admin -> Dashboard (#338, docs/contracts/dashboard/): totals for the whole server, each part linking
 	// to its detail section. Nothing here names a person.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { getDashboard, type DashboardAnswer, type DashboardDays } from '$lib/api/dashboard';
-	import { t } from '$lib/i18n';
-	import { formatDateTime, formatNumber } from '$lib/i18n/format';
-	import { ADMIN_SECTION_LABELS, adminSectionHref, type AdminSection } from '$lib/settings/tabs';
-	import { Button, Section, Select, Stat } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { getDashboard, type DashboardAnswer, type DashboardDays } from '#lib/api/dashboard.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDateTime, formatNumber } from '#lib/i18n/format.ts';
+	import { ADMIN_SECTION_LABELS, adminSectionHref, type AdminSection } from './sections';
+	import { Button, Section, SectionHeading, Select, Stat } from '#lib/ui/index.ts';
 	import { METRIC_LABELS, USAGE_METRICS, runResult, updateResult, usageBars, usageTotal, type UsageMetric } from './dashboardView';
 	import { LEVEL_LABELS } from './healthView';
 	import { CATEGORY_LABELS, formatSize } from './storageView';
@@ -66,7 +66,7 @@
 	{#if answer}
 		<div class="parts" data-testid="dashboard">
 			<section class="part" aria-labelledby="dash-users">
-				<h3 id="dash-users">{t('admin.dashboard.users')}</h3>
+				<SectionHeading text={t('admin.dashboard.users')} level={3} id="dash-users" />
 				<div class="stats">
 					<Stat value={n(answer.users.total)} label={t('admin.dashboard.usersTotal')} />
 					<Stat value={n(answer.users.active7)} label={t('admin.dashboard.active7')} />
@@ -77,7 +77,7 @@
 			</section>
 
 			<section class="part" aria-labelledby="dash-queues">
-				<h3 id="dash-queues">{t('admin.dashboard.queues')}</h3>
+				<SectionHeading text={t('admin.dashboard.queues')} level={3} id="dash-queues" />
 				<div class="stats">
 					<Stat value={n(answer.queues.openReports)} label={t('admin.dashboard.openReports')} />
 					<Stat value={n(answer.queues.waitingSignUps)} label={t('admin.dashboard.waitingSignUps')} />
@@ -88,7 +88,7 @@
 			</section>
 
 			<section class="part wide" aria-labelledby="dash-usage">
-				<h3 id="dash-usage">{t('admin.dashboard.usage')}</h3>
+				<SectionHeading text={t('admin.dashboard.usage')} level={3} id="dash-usage" />
 				<div class="controls">
 					<Select
 						label={t('admin.dashboard.metric')}
@@ -121,7 +121,7 @@
 			</section>
 
 			<section class="part" aria-labelledby="dash-storage">
-				<h3 id="dash-storage">{t('admin.dashboard.storage')}</h3>
+				<SectionHeading text={t('admin.dashboard.storage')} level={3} id="dash-storage" />
 				{#if answer.storage}
 					<div class="stats">
 						<Stat value={formatSize(answer.storage.totalBytes)} label={t('admin.dashboard.storageTotal')} />
@@ -139,7 +139,7 @@
 			</section>
 
 			<section class="part" aria-labelledby="dash-health">
-				<h3 id="dash-health">{t('admin.dashboard.health')}</h3>
+				<SectionHeading text={t('admin.dashboard.health')} level={3} id="dash-health" />
 				<div class="stats">
 					<Stat value={n(answer.health.problem)} label={LEVEL_LABELS.problem} />
 					<Stat value={n(answer.health.warning)} label={LEVEL_LABELS.warning} />
@@ -149,10 +149,10 @@
 			</section>
 
 			<section class="part" aria-labelledby="dash-jobs">
-				<h3 id="dash-jobs">{t('admin.dashboard.jobs')}</h3>
+				<SectionHeading text={t('admin.dashboard.jobs')} level={3} id="dash-jobs" />
 				<dl class="pairs">
 					<dt>{t('admin.dashboard.maintenance')}</dt>
-					<dd><a href={adminSectionHref('maintenance')}>{onOff(answer.jobs.maintenance)}</a></dd>
+					<dd><a href={adminSectionHref('announcements')}>{onOff(answer.jobs.maintenance)}</a></dd>
 					<dt>{t('admin.dashboard.inactivity')}</dt>
 					<dd><a href={adminSectionHref('inactivity')}>{onOff(answer.jobs.inactivityPolicy)}</a></dd>
 					<dt>{t('admin.dashboard.mailQueue')}</dt>
@@ -187,7 +187,7 @@
 			</section>
 
 			<section class="part" aria-labelledby="dash-since">
-				<h3 id="dash-since">{t('admin.dashboard.sinceStart')}</h3>
+				<SectionHeading text={t('admin.dashboard.sinceStart')} level={3} id="dash-since" />
 				<p class="hint">{t('admin.dashboard.startedAt', { time: formatDateTime(answer.sinceStart.startedAt) })}</p>
 				<dl class="pairs" data-testid="dashboard-since">
 					<dt>{t('admin.dashboard.mailSent')}</dt>
@@ -210,7 +210,7 @@
 			</section>
 
 			<section class="part" aria-labelledby="dash-actions">
-				<h3 id="dash-actions">{t('admin.dashboard.actions')}</h3>
+				<SectionHeading text={t('admin.dashboard.actions')} level={3} id="dash-actions" />
 				{#if answer.adminActions.length === 0}
 					<p class="hint">{t('admin.dashboard.noActions')}</p>
 				{:else}
@@ -246,11 +246,6 @@
 	}
 	.part.wide {
 		grid-column: 1 / -1;
-	}
-	h3 {
-		margin: 0 0 var(--space-2);
-		font-size: var(--font-size-l);
-		font-weight: var(--weight-strong);
 	}
 	.stats {
 		display: grid;
@@ -297,6 +292,14 @@
 	.pairs dd {
 		margin: 0;
 		text-align: end;
+	}
+	/* A value that opens its section is a 44px target (#369), however short its text ("On"). */
+	.pairs dd a {
+		display: inline-flex;
+		align-items: center;
+		justify-content: flex-end;
+		min-width: var(--hit);
+		min-height: var(--hit);
 	}
 	.plain {
 		list-style: none;

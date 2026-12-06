@@ -272,3 +272,69 @@ func yomitanHeadword(ctx context.Context, tx *sql.Tx, store lexicon.Store, pk la
 	heads[head] = id
 	return id, nil
 }
+
+// YomitanCheck is what an import of a Yomitan dictionary would install, as
+// CheckYomitan reads it back (#366 part 2, the dry run): the term rows that
+// give a sense and the kanji rows that carry a meaning or information.
+type YomitanCheck struct {
+	Terms int
+	Kanji int
+}
+
+// CheckYomitan reads the Yomitan dictionary in dir (a staged pack: its
+// manifest beside the zip) as importYomitan does — the format, the banks,
+// the tags and every term and kanji row parsed — and writes nothing: no
+// database row, no picture, no file.
+func CheckYomitan(dir string) (YomitanCheck, error) {
+	src, err := yomitan.Open(dir)
+	if err != nil {
+		return YomitanCheck{}, err
+	}
+	defer src.Close()
+	ix, err := src.ReadIndex()
+	if err != nil {
+		return YomitanCheck{}, err
+	}
+	format := ix.FormatVersion()
+	if format < 1 || format > 3 {
+		return YomitanCheck{}, fmt.Errorf("%w: %s: format %d is not a Yomitan format (1, 2 or 3)", pack.ErrInvalidPack, yomitan.IndexFile, format)
+	}
+	if !src.HasDictionaryBanks() {
+		return YomitanCheck{}, fmt.Errorf("%w: the Yomitan file has no term or kanji banks: a frequency or pitch dictionary is installed as a frequency pack", pack.ErrInvalidPack)
+	}
+	tags, err := src.ReadTags()
+	if err != nil {
+		return YomitanCheck{}, err
+	}
+	kanjiFreqs, err := src.KanjiFrequencies()
+	if err != nil {
+		return YomitanCheck{}, err
+	}
+	if _, _, _, err := src.MetaCounts(); err != nil {
+		return YomitanCheck{}, err
+	}
+	// A picture counts as the import would keep it; nothing is stored.
+	seen := map[string]bool{}
+	isImage := func(path string) bool {
+		if ok, done := seen[path]; done {
+			return ok
+		}
+		_, _, ok, err := src.Image(path)
+		seen[path] = ok && err == nil
+		return seen[path]
+	}
+	var out YomitanCheck
+	if err := src.EachTerm(format, tags, isImage, nil, func(yomitan.Term) error { out.Terms++; return nil }); err != nil {
+		return YomitanCheck{}, err
+	}
+	err = src.EachKanji(format, tags, kanjiFreqs, nil, func(k yomitan.Kanji) error {
+		if len(k.Glosses) > 0 || len(k.Info) > 0 {
+			out.Kanji++
+		}
+		return nil
+	})
+	if err != nil {
+		return YomitanCheck{}, err
+	}
+	return out, nil
+}

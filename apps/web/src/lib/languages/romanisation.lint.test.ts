@@ -34,6 +34,7 @@ const RENDERERS: readonly string[] = [
 	'lib/features/flashcards/face/HintShown.svelte',
 	'lib/features/flashcards/shared/SharedDeckPreview.svelte',
 	'lib/features/courses/GrammarStep.svelte',
+	'lib/features/courses/PlayerResult.svelte',
 	'lib/features/courses/ReadingStep.svelte',
 	'lib/features/courses/TestReview.svelte',
 	'lib/features/grammar/LessonView.svelte',
@@ -46,17 +47,18 @@ const RENDERERS: readonly string[] = [
 	'lib/features/reader/SourceBrowser.svelte',
 	'lib/features/reader/graded/GradedPanel.svelte',
 	'lib/features/reader/WordsPanel.svelte',
+	'lib/features/scripts/LetterSheet.svelte',
 	'lib/features/scripts/ScriptsOverview.svelte',
 	'lib/features/scripts/ScriptsPracticeRun.svelte',
 	'lib/settings/AppearanceSettings.svelte',
 	'lib/stats/map/CellTip.svelte',
-	'routes/lookups/+page.svelte',
-	'routes/search/ResultRow.svelte'
+	'routes/search/+page.svelte'
 ];
 
 /** file -> why it may print a reading whatever the setting. */
 const EXEMPT: Readonly<Record<string, string>> = {
-	'lib/settings/VisualAidsSettings.svelte': 'the tone colour and contour previews draw a fixed sample (mā má mǎ mà ma), not a reading of the learner'
+	'lib/settings/VisualAidsSettings.svelte': 'the tone colour and contour previews draw a fixed sample (mā má mǎ mà ma), not a reading of the learner',
+	'lib/features/flashcards/anki/AnkiImport.svelte': "its .reading is the index of a note type's reading field (the mapping); it shows written forms only"
 };
 
 function svelteFiles(dir: string, out: string[] = []): string[] {
@@ -78,7 +80,7 @@ describe('hidden romanisation guard (#284)', () => {
 	it('finds a planted component that prints a reading without the helper', () => {
 		const bypass = '<script lang="ts">let { s } = $props();</script>\n<p class="pinyin">{s.pinyin}</p>';
 		const viaHelper =
-			"<script lang=\"ts\">import { useRomanisation } from '$lib/languages/useRomanisation';\nconst roman = useRomanisation();</script>\n<p>{roman.text(s.pinyin, 'zh')}</p>";
+			"<script lang=\"ts\">import { useRomanisation } from '#lib/languages/useRomanisation.ts';\nconst roman = useRomanisation();</script>\n<p>{roman.text(s.pinyin, 'zh')}</p>";
 		expect(romanisationFindings([{ path: 'lib/new/Drill.svelte', source: bypass }], [], {})[0].problem).toMatch(/not in RENDERERS/);
 		expect(romanisationFindings([{ path: 'lib/new/Drill.svelte', source: bypass }], ['lib/new/Drill.svelte'], {})[0].problem).toMatch(
 			/without asking/

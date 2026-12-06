@@ -2,6 +2,7 @@
 // cannot read localStorage; the page knows when a session starts, switches or
 // ends and removes every partition that is not the current credential's.
 
+import { partitionCredential } from '../api/client';
 import { API_CACHE_FAMILY, partitionName } from './sw/partition';
 
 export interface CachesLike {
@@ -9,9 +10,9 @@ export interface CachesLike {
 	delete(name: string): Promise<boolean>;
 }
 
-/** ownPartition: the partition name of the stored bearer token. */
+/** ownPartition: the partition name of the tab's session (a getToken() value), as the worker names it. */
 export function ownPartition(token: string): Promise<string> {
-	return partitionName(`Bearer ${token}`);
+	return partitionName(partitionCredential(token));
 }
 
 /**

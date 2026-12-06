@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import type { ParamSet } from '$lib/studycore/fsrsParams';
-	import { Button, Section } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import type { ParamSet } from '#lib/studycore/fsrsParams.ts';
+	import { Button, Section } from '#lib/ui/index.ts';
 
 	let {
 		sets,

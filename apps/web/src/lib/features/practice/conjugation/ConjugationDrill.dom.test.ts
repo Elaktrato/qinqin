@@ -2,19 +2,19 @@
 // forms, a recognise question, a typed produce question (Enter during IME composition never checks; the field
 // keeps its focus after the answer and Enter moves on), the choice fallback (Hard), hidden romaji, and the
 // drill.conjugation events through the outbox.
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
 }));
 
-import type { StudyEventBody, Workspace } from '$lib/api/types';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { drillAnswersOf } from '$lib/studycore/drills';
-import type { StudyEvent } from '$lib/events';
+import type { StudyEventBody, Workspace } from '#lib/api/types.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { drillAnswersOf } from '#lib/studycore/drills.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
 import PracticePage from '../PracticePage.svelte';
 
 const NOW = Date.parse('2026-11-28T12:00:00Z');
@@ -105,7 +105,7 @@ describe('the conjugation drill', () => {
 	it('is listed for Japanese with one item per word and family switched on', async () => {
 		open();
 		show('');
-		expect(await screen.findByRole('heading', { level: 2, name: 'Conjugation' })).toBeTruthy();
+		expect(await screen.findByRole('link', { name: /^Conjugation/ })).toBeTruthy();
 		// The five beginner families of 食べる.
 		expect(screen.getByText('5 new')).toBeTruthy();
 	});
@@ -171,7 +171,7 @@ describe('the conjugation drill', () => {
 		]);
 		show('conjugation');
 		await fireEvent.click(await screen.findByRole('button', { name: 'Show choices' }));
-		const choices = screen.getByRole('group', { name: 'Choose the form' });
+		const choices = screen.getByRole('list', { name: 'Choose the form' });
 		expect(choices.querySelectorAll('button')).toHaveLength(4);
 		await fireEvent.click(screen.getByRole('button', { name: '食べられる' }));
 		await waitFor(() => expect(recorded[0]?.payload).toEqual({ item: '7:potential', mode: 'produce', grade: 2 }));
@@ -223,7 +223,7 @@ describe('the conjugation drill', () => {
 	it('has no items with every family off', async () => {
 		open({ conjugation: { families: { polite: false, 'polite-past': false, negative: false, past: false, 'te-form': false } } });
 		show('');
-		const heading = await screen.findByRole('heading', { level: 2, name: 'Conjugation' });
+		const heading = await screen.findByRole('link', { name: /^Conjugation/ });
 		// Within the conjugation drill (the counter drills of #179 are listed too).
 		expect(within(heading.closest('li')!).getByText('Nothing to practise in this drill yet.')).toBeTruthy();
 	});

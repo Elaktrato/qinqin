@@ -4,7 +4,7 @@
 
 import { randomBytes } from 'node:crypto';
 import { expect, test } from '../support/fixtures';
-import { Api } from '../support/api';
+import { Api, sessionState } from '../support/api';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
 import { addCards } from '../support/study';
@@ -35,12 +35,12 @@ test('an importer rates and comments on a shared deck; its author replies', asyn
 		viewport: PHONE,
 		hasTouch: true,
 		isMobile: true,
-		storageState: { cookies: [], origins: [{ origin: baseURL!, localStorage: [{ name: 'qinqin.token', value: rin.token }] }] }
+		storageState: await sessionState(baseURL!, username, password)
 	});
 	const rinPage = await ctx.newPage();
 	await rinPage.goto(`/flashcards/shared/${id}`);
-	const stars = rinPage.getByRole('group', { name: msg('flashcards.shared.rating.yours') });
-	await stars.getByRole('button', { name: msg('flashcards.shared.rating.star', { count: 4 }) }).click();
+	const stars = rinPage.getByRole('radiogroup', { name: msg('flashcards.shared.rating.yours') });
+	await stars.getByRole('radio', { name: msg('flashcards.shared.rating.star', { count: 4 }) }).click();
 	await expect(rinPage.getByText(msg('flashcards.shared.rating.count', { count: 1 }), { exact: false })).toBeVisible();
 	const text = `Clear and short ${tag}`;
 	await rinPage.getByRole('button', { name: msg('flashcards.shared.comments.write') }).click();
@@ -57,7 +57,7 @@ test('an importer rates and comments on a shared deck; its author replies', asyn
 
 	// The author sees the rating and replies; the list sorts by rating.
 	await page.goto(`/flashcards/shared/${id}`);
-	await expect(page.getByText(msg('flashcards.shared.rating.summary', { average: 4 }), { exact: false })).toBeVisible();
+	await expect(page.getByRole('img', { name: msg('flashcards.shared.rating.summary', { average: 4 }) })).toBeVisible();
 	await expect(page.getByText(text)).toBeVisible();
 	await page.getByRole('button', { name: msg('flashcards.shared.comments.reply') }).click();
 	const reply = page.getByRole('textbox', { name: msg('flashcards.shared.comments.replyLabel') });
@@ -67,6 +67,6 @@ test('an importer rates and comments on a shared deck; its author replies', asyn
 	await expect(page.getByText('Thank you')).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the author view of a shared deck');
 	await page.goto('/flashcards/shared');
-	await page.getByLabel(msg('flashcards.shared.sort.label')).selectOption('rating');
-	await expect(page.getByRole('link', { name: `Water ${tag}` })).toBeVisible();
+	await page.getByRole('tab', { name: msg('flashcards.shared.sort.rating') }).click();
+	await expect(page.getByRole('link', { name: new RegExp(`^Water ${tag}`) })).toBeVisible();
 });

@@ -2,10 +2,10 @@
 // limits the map first (its levels; the characters outside the pack only while included), then the Level focus
 // narrows within it (all study levels, one of them, or Outside). Pure, so the order of the two is tested.
 
-import type { CharRow, Scheme } from '$lib/api/types';
-import { t } from '$lib/i18n';
-import type { SchemeLevelMembers, Section } from '$lib/studycore/charGroups';
-import { LEVEL_ALL, levelOf, levelValue, parseLevelValue } from '$lib/studycore/charLevels';
+import type { CharRow, Scheme } from '#lib/api/types.ts';
+import { t } from '#lib/i18n/index.ts';
+import type { SchemeLevelMembers, Section } from '#lib/studycore/charGroups.ts';
+import { levelOf, parseLevelValue } from '#lib/studycore/charLevels.ts';
 import { studySet, type MasteryMapSettings } from './mapGrading';
 
 /** The Level focus of the characters outside the grading. */
@@ -18,11 +18,6 @@ export interface StudyLevel {
 	levelId: number;
 	ord: number;
 	name: string;
-}
-
-export interface FocusOption {
-	value: string;
-	label: string;
 }
 
 /**
@@ -69,43 +64,6 @@ export function mapChars(
 /** outsideSectionLabel: "Outside HSK 3.0 (characters)". */
 export function outsideSectionLabel(grading: string): string {
 	return t('stats.map.slot.outside', { grading });
-}
-
-/** focusOptions: the Level select within the study set: all study levels, each one, and Outside while included. */
-export function focusOptions(
-	schemeId: number,
-	set: readonly StudyLevel[],
-	includeOutside: boolean,
-	grading: string
-): FocusOption[] {
-	return [
-		{ value: LEVEL_ALL, label: t('stats.map.level.all') },
-		...set.map((level) => ({ value: levelValue({ schemeId, levelId: level.levelId }), label: level.name })),
-		...(includeOutside ? [{ value: FOCUS_OUTSIDE, label: outsideSectionLabel(grading) }] : [])
-	];
-}
-
-function storageKey(workspaceId: number): string {
-	return `qinqin.map.level.${workspaceId}`;
-}
-
-/** readFocus: the remembered focus of a workspace while it is still offered, else all study levels. */
-export function readFocus(storage: Storage | null, workspaceId: number, offered: readonly FocusOption[]): string {
-	try {
-		const stored = storage?.getItem(storageKey(workspaceId)) ?? null;
-		return stored !== null && offered.some((o) => o.value === stored) ? stored : LEVEL_ALL;
-	} catch {
-		return LEVEL_ALL;
-	}
-}
-
-/** writeFocus remembers the focus for one workspace (this device only); failures are ignored. */
-export function writeFocus(storage: Storage | null, workspaceId: number, value: string): void {
-	try {
-		storage?.setItem(storageKey(workspaceId), value);
-	} catch {
-		// Private mode or denied storage: the focus lasts for this visit.
-	}
 }
 
 /** withOutsideLabel names the section of the characters in no level after the grading. */

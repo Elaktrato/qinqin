@@ -1,9 +1,9 @@
-import { testContext } from '$lib/testing/context';
+import { testContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { UpdateStatus } from '$lib/api/adminUpdate';
+import type { UpdateStatus } from '#lib/api/adminUpdate.ts';
 
-vi.mock('$lib/api/adminUpdate', () => ({
+vi.mock('#lib/api/adminUpdate.ts', () => ({
 	getUpdateStatus: vi.fn(),
 	patchUpdateSettings: vi.fn(),
 	checkUpdateNow: vi.fn(),
@@ -12,7 +12,7 @@ vi.mock('$lib/api/adminUpdate', () => ({
 	testUpdateProvider: vi.fn(),
 	runSeed: vi.fn()
 }));
-import * as api from '$lib/api/adminUpdate';
+import * as api from '#lib/api/adminUpdate.ts';
 import UpdatesAdmin from './UpdatesAdmin.svelte';
 
 const base: UpdateStatus = {
@@ -65,7 +65,7 @@ describe('UpdatesAdmin', () => {
 		vi.mocked(api.patchUpdateSettings).mockResolvedValue({ ...base, settings: { enabled: false, prereleases: false }, check: { ...base.check, state: 'disabled', latest: null, update: 'unknown' } });
 		render(UpdatesAdmin, { context: testContext().context });
 		await screen.findByText('Version 0.7.0 is available.');
-		await fireEvent.click(screen.getByLabelText(/Check for new releases/));
+		await fireEvent.click(screen.getByRole('switch', { name: /^Check for new releases/ }));
 		expect(await screen.findByText(/The update check is off/)).toBeTruthy();
 		expect(api.patchUpdateSettings).toHaveBeenCalledWith({ enabled: false });
 		await waitFor(() => expect((screen.getByRole('button', { name: 'Check now' }) as HTMLButtonElement).disabled).toBe(true));

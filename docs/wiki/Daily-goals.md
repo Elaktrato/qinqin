@@ -4,7 +4,7 @@ A daily goal is one target per study day for a workspace, for example "50 flashc
 
 ## What can be a goal
 
-Set the goal under Settings, Study, **Daily goal** (`/settings?tab=study`). Pick what to count and a target:
+Set the goal under Settings → Study, **Daily goal** (`/settings?tab=study`). Pick what to count and a target:
 
 | Choice | Counts | Target |
 |---|---|---|

@@ -1,11 +1,11 @@
 <script lang="ts">
 	// "Show my notes on the answer side": the workspace's keyed notecfg row
 	// (docs/contracts/notes/README.md). Missing or unreadable reads as on.
-	import type { NoteCfg } from '$lib/notes/notes';
-	import { t } from '$lib/i18n';
-	import { loadNoteCfg, saveNoteCfg } from '$lib/notes/store';
-	import Section from '$lib/ui/Section.svelte';
-	import { useSession } from '$lib/context/context';
+	import type { NoteCfg } from '#lib/notes/notes.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { loadNoteCfg, saveNoteCfg } from '#lib/notes/store.ts';
+	import Section from '#lib/ui/Section.svelte';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	const workspaceId = $derived(session.workspaces.current?.id ?? null);

@@ -1,10 +1,11 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { hiddenFor } from '$lib/workspace/dictionaryVisibility';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { hiddenFor } from '#lib/workspace/dictionaryVisibility.ts';
 	import EntryCard from './EntryCard.svelte';
-	import { IconButton } from '$lib/ui';
+	import { IconButton } from '#lib/ui/index.ts';
 	import HighlightBar from './HighlightBar.svelte';
+	import SayIt from '#lib/speaking/SayIt.svelte';
 	import type { HighlightActions } from './highlightUi';
 	import { moreLabel } from './entryDisplay';
 	import { placePopup } from './placement';
@@ -12,7 +13,7 @@
 	import { ENTRIES_VISIBLE, visibleCount } from './showMore';
 	import type { PopupHost } from './popupHost';
 	import type { StackInfo } from './useLookup.svelte';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	// One popup of the stack: a non-modal dialog placed at its frame's
@@ -101,6 +102,8 @@
 		{#if !sheet || (isRoot && info.mode === 'selection')}
 		<div class="bar">
 			{#if isRoot && info.mode === 'selection'}<span class="selected" lang={info.textLang}>{frame.text}</span>{/if}
+			<!-- Say it (#136): shadow the selected line, beside it; the voice is the model, nothing kept, nothing counted. -->
+			{#if isRoot && info.mode === 'selection' && highlighter}{#key frame.text}<SayIt text={frame.text} language={info.lang} compact />{/key}{/if}
 			{#if !sheet}<span class="close"
 					><IconButton label={t('reader.popup.close')} icon="close" size="s" placement="start" onclick={() => lookup.closeFrame(frame.id)} /></span
 				>{/if}
@@ -158,9 +161,9 @@
 {/if}
 
 <style>
-	/* The lookup popup (design §9 "Reader"): a floating layer below the word
-	   (placePopup; above only when there is no room below), entries
-	   separated by hairlines. */
+	/* The lookup popup (design §9 "Reader"; AddonFrame board, #362 part 2): a floating card below the word
+	   (placePopup; above only when there is no room below), 18px corners and the float shadow, no outline;
+	   entries separated by hairlines. The same card on a web page (the add-on) and on a wide reader. */
 	.popup {
 		position: fixed;
 		width: 18.75rem;
@@ -168,9 +171,9 @@
 		box-sizing: border-box;
 		overflow-y: auto;
 		overscroll-behavior: contain;
-		padding: var(--space-1) var(--space-4) var(--space-2);
-		border: 1px solid var(--hair);
-		border-radius: var(--radius-large);
+		padding: var(--space-2) var(--space-4) var(--space-3);
+		border: 1px solid transparent;
+		border-radius: var(--radius-button);
 		background: var(--panel);
 		color: var(--text);
 		box-shadow: var(--shadow-float);
@@ -188,7 +191,7 @@
 	/* Nested popups (Shift+hover): an accent line at the start edge, a shape
 	   that says "opened from the one below". */
 	.popup:not(.depth-1) {
-		border-inline-start: 3px solid var(--accent);
+		box-shadow: inset 2px 0 0 var(--accent), var(--shadow-float);
 	}
 
 	/* Shift held: what Shift+hover can look up stands out. */
@@ -203,6 +206,7 @@
 
 	.bar {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--space-2);
 		min-height: 2rem;

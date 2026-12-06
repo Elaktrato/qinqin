@@ -2,12 +2,12 @@
 	// One user in the overview (#315): the same numbers over the last 30 learner days, the live sessions and the
 	// unexpired access tokens (never their names). The actions stay in Admin -> Users.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { getUserOverviewDetail, type OverviewDetail } from '$lib/api/overview';
-	import { t } from '$lib/i18n';
-	import { formatDate, formatDateTime } from '$lib/i18n/format';
-	import { adminSectionHref } from '$lib/settings/tabs';
-	import { Button, Dialog } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { getUserOverviewDetail, type OverviewDetail } from '#lib/api/overview.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDate, formatDateTime } from '#lib/i18n/format.ts';
+	import { adminUserHref } from './sections';
+	import { Sheet } from '#lib/ui/index.ts';
 	import { formatSize } from './storageView';
 	import { chartBars, reviewsLine, sinceLabel, twoStepLabel } from './overviewView';
 
@@ -27,7 +27,7 @@
 	});
 </script>
 
-<Dialog open title={detail ? t('admin.overview.detail.title', { name: detail.user.username }) : t('admin.overview.title')} {onclose}>
+<Sheet open label={detail ? t('admin.overview.detail.title', { name: detail.user.username }) : t('admin.overview.title')} title={detail ? t('admin.overview.detail.title', { name: detail.user.username }) : t('admin.overview.title')} {onclose}>
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	{#if detail}
 		{@const u = detail.user}
@@ -88,14 +88,11 @@
 			</ul>
 		{/if}
 
-		<p><a href={adminSectionHref('users')}>{t('admin.overview.detail.manage')}</a></p>
+		<p><a href={adminUserHref(u.id)}>{t('admin.overview.detail.manage')}</a></p>
 	{:else if !error}
 		<p role="status">{t('common.loading')}</p>
 	{/if}
-	{#snippet actions()}
-		<Button onclick={onclose}>{t('common.action.close')}</Button>
-	{/snippet}
-</Dialog>
+</Sheet>
 
 <style>
 	h3 {

@@ -5,7 +5,7 @@
 // chapter's tally comes from the reader (put). The owner recreates the
 // counter when the text changes (variant). Client-side: the variant
 // conversion is client-side and a server chapter cache was declined (#78).
-import type { SegmentMatch } from '$lib/api/types';
+import type { SegmentMatch } from '#lib/api/types.ts';
 import { createAnnotationLoader, type SegmentFn } from './annotations';
 import { tallyChapter, type ChapterTally } from './coverage';
 import { paragraphString, type Run } from './paragraphText';

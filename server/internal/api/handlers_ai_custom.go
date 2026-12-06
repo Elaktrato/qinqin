@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/auth"
 	"qinqin/internal/model"
 )
 
@@ -156,8 +157,14 @@ func (s *server) handlePatchCustomProvider(w http.ResponseWriter, r *http.Reques
 
 // handleDeleteCustomProvider serves DELETE /api/ai/custom-providers/{id}: the
 // endpoint, every user's key for it and every selection on it go together.
+// The acting administrator re-authenticates; audited ai_endpoint_removed with
+// the endpoint's server-made id (#367).
 func (s *server) handleDeleteCustomProvider(w http.ResponseWriter, r *http.Request) {
-	if _, ok := s.requireCustomAdmin(w, r); !ok {
+	u, ok := s.requireCustomAdmin(w, r)
+	if !ok {
+		return
+	}
+	if !s.requireAdminReauthBody(w, r, u.ID) {
 		return
 	}
 	id := r.PathValue("id")
@@ -168,6 +175,11 @@ func (s *server) handleDeleteCustomProvider(w http.ResponseWriter, r *http.Reque
 		return
 	}
 	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	if err := auth.Audit(ctx, s.db, auth.AuditEvent{Action: "ai_endpoint_removed", ActorID: u.ID,
+		Detail: map[string]any{"provider": auditPackID(id)}}); err != nil {
 		writeInternal(w, r)
 		return
 	}

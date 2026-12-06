@@ -3,18 +3,18 @@
 	// (grammar's lesson data), then its fill-the-gap exercises with grammar's ClozeChoice. A finished run is a grammar
 	// run (#277) as on the Grammar page; the player records the course lesson. Word order is left out (its board is
 	// the flashcards feature's).
-	import GrammarDiagram from '$lib/aids/GrammarDiagram.svelte';
+	import GrammarDiagram from '#lib/aids/GrammarDiagram.svelte';
 	import { tick } from 'svelte';
-	import { useSession } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { splitPoint } from '$lib/studycore/grammarRuns';
-	import { Button } from '$lib/ui';
-	import ClozeChoice from '$lib/features/grammar/ClozeChoice.svelte';
-	import { buildExercises, clozeParts } from '$lib/features/grammar/exercises';
-	import { loadDisplayLesson, type DisplayLesson } from '$lib/features/grammar/lessonData';
-	import { recordRun } from '$lib/features/grammar/progress';
-	import { grammarHref } from '$lib/features/grammar/route';
+	import { useSession } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { splitPoint } from '#lib/studycore/grammarRuns.ts';
+	import { Button, SectionHeading } from '#lib/ui/index.ts';
+	import ClozeChoice from '#lib/features/grammar/ClozeChoice.svelte';
+	import { buildExercises, clozeParts } from '#lib/features/grammar/exercises.ts';
+	import { loadDisplayLesson, type DisplayLesson } from '#lib/features/grammar/lessonData.ts';
+	import { recordRun } from '#lib/features/grammar/progress.ts';
+	import { grammarHref } from '#lib/features/grammar/route.ts';
 
 	let { point, available, workspaceId, ondone }: { point: string; available: boolean; workspaceId: number; ondone: (score: number, total: number) => void } = $props();
 
@@ -89,14 +89,17 @@
 	<Button variant="primary" onclick={() => ondone(0, 0)}>{t('courses.player.continue')}</Button>
 {:else if phase === 'explain'}
 	<section class="grammar" aria-labelledby="grammar-title">
-		<h2 id="grammar-title">{data.lesson.title}</h2>
-		{#if data.lesson.summary}<p class="summary">{data.lesson.summary}</p>{/if}
+		<SectionHeading id="grammar-title" text={data.lesson.title} />
 		{#each data.lesson.pattern as line, i (i)}<p class="pattern" lang={data.textLang}>{line}</p>{/each}
+		{#if data.lesson.summary}<p class="summary">{data.lesson.summary}</p>{/if}
 		{#each data.lesson.body as para, i (i)}<p>{para}</p>{/each}
 		<ul class="examples">
 			{#each data.lesson.examples as ex (ex.id)}
+				{@const at = ex.focus ? ex.text.indexOf(ex.focus) : -1}
 				<li>
-					<p class="example" lang={data.textLang}>{ex.text}</p>
+					<p class="example" lang={data.textLang}>
+						{#if at >= 0}{ex.text.slice(0, at)}<span class="target">{ex.focus}</span>{ex.text.slice(at + ex.focus.length)}{:else}{ex.text}{/if}
+					</p>
 					{#if roman.text(ex.reading, data.view.pack.language)}<p class="reading">{ex.reading}</p>{/if}
 					<p class="translation">{ex.translation}</p>
 					<GrammarDiagram text={ex.text} parts={ex.diagram} lang={data.textLang} />
@@ -134,14 +137,20 @@
 		overflow-wrap: anywhere;
 	}
 
-	.summary,
-	.reading,
 	.translation {
 		color: var(--readable-muted);
 	}
 
+	/* The pattern in the accent, heavy (LessonStep board). */
 	.pattern {
-		font-weight: var(--weight-medium);
+		color: var(--reading-accent);
+		font-size: var(--font-size-l);
+		font-weight: var(--weight-heavy);
+	}
+
+	.reading {
+		color: var(--reading-accent);
+		font-size: var(--font-size-s);
 	}
 
 	.examples {
@@ -150,8 +159,18 @@
 		padding: 0;
 	}
 
+	.examples li {
+		padding-block: var(--space-2);
+		border-block-start: 1px solid var(--hair);
+	}
+
 	.example {
 		font-size: var(--font-size-l);
+	}
+
+	.target {
+		color: var(--reading-accent);
+		font-weight: var(--weight-heavy);
 	}
 
 	.instruction:focus {

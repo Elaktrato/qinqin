@@ -20,11 +20,11 @@ Updates: install the newer APK over the old one; your server address and data st
 
 ## Server address
 
-The first screen asks for your server's address. Type it the way you would in a browser:
+The first screen ("Welcome to qinqin") asks for your server's address; it speaks English, German or Japanese, following the phone's language. Type the address the way you would in a browser:
 
 - `qinqin.example.org` becomes `https://qinqin.example.org`. A pasted page address (`https://qinqin.example.org/study`) keeps only the server part: qinqin lives at the root of its address.
 - **https is required.** Plain `http://` is accepted only for addresses on your own network (`192.168.x.x`, `10.x.x.x`, `172.16-31.x.x`, `localhost`, `*.local`, a bare name such as `nas`, IPv6 `fd..`/`fe80..`/`::1`), with a visible warning: anyone on that network can read what you send. On the Android emulator, the host computer is `http://10.0.2.2:PORT`.
-- The app checks the address by asking it who it is (`GET /api/version`) and shows the version it found. Clear messages tell you when the server cannot be reached, does not answer in time, has a certificate this phone does not trust, is not a qinqin server (or older than 0.7), or redirects to another address (you can accept the new one in one tap). A warning appears when the app and the server disagree about what the app can do (update the app, or the server).
+- **Continue** checks the address by asking it who it is (`GET /api/version`) and shows the version it found; **Open qinqin** then opens it. Clear messages tell you when the server cannot be reached, does not answer in time, has a certificate this phone does not trust, is not a qinqin server (or older than 0.7), or redirects to another address (you can accept the new one in one tap). A warning appears when the app and the server disagree about what the app can do (update the app, or the server).
 - Sign in as on the web. The address is kept on the phone; later starts go straight to your server.
 
 **A server with its own certificate authority** (Caddy's internal CA, a home-lab or headscale setup): the app trusts Android's built-in certificates **and the certificate authorities you install on the phone** (from v0.8.0-alpha.2; the first alpha trusted only the built-in ones and could not reach such a server). Copy the CA's **root** certificate to the phone and install it once under Settings, Security, Encryption and credentials, Install a certificate, CA certificate (Android needs a screen lock for this; the menu names differ a little between makers). With Caddy the root is `root.crt` under its data directory, `pki/authorities/local/` (in the official container `/data/caddy/pki/authorities/local/root.crt`). Install the root, not a server or intermediate certificate. The browser may already work because you accepted the certificate there; the app does not offer that. A server that sends an incomplete chain (no intermediate certificate) fails in the app although Chrome copes: serve the full chain.
@@ -42,12 +42,13 @@ The first screen asks for your server's address. Type it the way you would in a 
 
 Everything below is the same web app; the app only lends it the phone's parts. In a browser the same buttons do what the browser can (or nothing).
 
-- **Device voice.** When a word has no recording and "Use device voice" is on (Settings, Workspaces, Audio), the app speaks with Android's own text-to-speech: Chinese with a zh-CN voice (else zh-TW or zh-HK), Japanese with a ja-JP voice, slightly slower than normal. If your phone has no voice for a language, Settings, Audio says so with an **Open voice settings** button: install a voice pack there (Android's text-to-speech settings, your engine, Install voice data). Without a voice no play button is shown rather than one that stays silent.
+- **Device voice.** When a word has no recording and "Use device voice" is on (Settings → Sound and speaking), the app speaks with Android's own text-to-speech: Chinese with a zh-CN voice (else zh-TW or zh-HK), Japanese with a ja-JP voice, slightly slower than normal. If your phone has no voice for a language, Settings, Audio says so with an **Open voice settings** button: install a voice pack there (Android's text-to-speech settings, your engine, Install voice data). Without a voice no play button is shown rather than one that stays silent.
+- **Speaking cards.** The app asks Android for the microphone the first time you press **Record** on a speaking card (the system's own prompt, once). Refused, the card says so and still works; allow it later in Android's settings for qinqin, Permissions. Recordings stay on the phone ([Speaking cards](Flashcards-study-sessions#speaking-cards)).
 - **Photos for the journal.** **Take a photo** opens your camera app; **Choose a photo** opens the system picker. The app has no camera permission of its own: the camera app takes the picture. The web app still shrinks big photos before uploading.
-- **Saving backups.** **Download** in Settings, Account, Your data (and the server backup, and the recovery codes) opens Android's save screen: pick the folder (Downloads is the usual one) and confirm. Cancel there and nothing is saved. A very large backup is held in memory while it is saved; on a phone with little memory prefer downloading it on a computer.
+- **Saving backups.** **Download** in Settings → Account → Your data (and the server backup, and the recovery codes) opens Android's save screen: pick the folder (Downloads is the usual one) and confirm. Cancel there and nothing is saved. A very large backup is held in memory while it is saved; on a phone with little memory prefer downloading it on a computer.
 - **Share.** Entry pages and example sentences have a **Share** button (the system share sheet; a browser uses its own share or copies the text). An entry shares its word and first reading only, no dictionary text. Going the other way: **Share** from another app to qinqin, or select a text anywhere and choose **Look up in qinqin**: the lookup opens with that text (up to 200 characters, plain text). If you are not signed in yet it waits until you are.
 - **Screen stays on** while a study session runs, and may sleep again at the end of the session or when you leave it.
-- **Vibration on grading** (Settings, Study, Feedback, on by default, per workspace): a short buzz for a grade, a longer one for "Again". Also in phone browsers that support it.
+- **Vibration on grading** (Settings → Study → More study options → Feedback, on by default, per workspace): a short buzz for a grade, a longer one for "Again". Also in phone browsers that support it.
 
 ## Offline
 
@@ -57,13 +58,13 @@ Checked in an Android emulator by CI on a pull request that changes the shell, t
 
 What is stored on the phone is small: the app shell (about 3 MB) and the cards the web app prepared (about 20 KB per card, plus the stroke data of the characters you wrote). The images packages of the workspace language are kept for offline pictures (about 2 MB, [Install and offline](Install-and-offline)); dictionaries, audio and the stroke data packs stay on the server. The WebView allows about 60 % of the phone's free-disk space, so space is not a limit, and the data is in the app's private area: clearing the app's storage in Android's settings (or **Settings, Account, App, Clear offline data**) removes it. The app asks Android to keep it, but the WebView may say no; the data is not removed by Android's cache cleaning. Reviews graded offline reach the disk a few seconds after the grade: open the app online after an offline session, and do not kill the app in the first seconds after grading.
 
-The session token is kept in the app's private web storage like in a browser; it is not in backups, and ending the session on the server (Settings, sessions) invalidates it.
+The session is an `HttpOnly` cookie in the app's private WebView storage, like in a browser (no page script can read it); it is not in backups, and ending the session on the server (Settings, sessions) invalidates it. The app writes its cookies to disk whenever it goes to the background.
 
 The outbox is sent when the app opens, when it returns to the front and when the phone reports a connection; there is no background work.
 
 ## Notifications
 
-Study reminders are optional and off until you turn them on (Settings, Notifications): the app schedules them on the phone from the server's plan, with no Google service involved, and asks for the Android notification permission only then. See [Reminders](Reminders).
+Study reminders are optional and off until you turn them on (Settings → Notifications): the app schedules them on the phone from the server's plan, with no Google service involved, and asks for the Android notification permission only then. See [Reminders](Reminders).
 
 ## For the person running the server
 

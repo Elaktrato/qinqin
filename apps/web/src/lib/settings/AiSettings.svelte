@@ -10,13 +10,12 @@
 		testAiKey,
 		type AiStatus,
 		type ProvidersResponse
-	} from '$lib/api/ai';
-	import { aiErrorView } from '$lib/features/journal/aiErrors';
-	import { t } from '$lib/i18n';
-	import AiCustomEndpoints from './AiCustomEndpoints.svelte';
+	} from '#lib/api/ai.ts';
+	import { aiErrorView } from '#lib/features/journal/aiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import AiProviderForm from './AiProviderForm.svelte';
 	import { aiSettingsView, modelSuggestions } from './aiSettingsView';
-	import { Button, Chip, Field, Section } from '$lib/ui';
+	import { Button, ConfirmSheet, Field, Row, Section, Tag } from '#lib/ui/index.ts';
 
 	let status = $state<AiStatus | null>(null);
 	let registry = $state<ProvidersResponse | null>(null);
@@ -29,6 +28,7 @@
 	let modelDraft = $state('');
 
 	const view = $derived(status && registry ? aiSettingsView(status, registry) : null);
+	const removingRow = $derived(view?.rows.find((r) => r.id === confirmingRemove) ?? null);
 
 	async function load(): Promise<void> {
 		loadError = '';
@@ -106,50 +106,42 @@
 		if (ok) editingModel = null;
 	}
 
-	/** Reloads after the endpoint list changed; the caller handles a failure. */
-	async function reloadRegistry(): Promise<void> {
-		[status, registry] = await Promise.all([getAiStatus(), getAiProviders()]);
-	}
-
-	const customEndpoints = $derived(registry ? registry.providers.filter((p) => p.custom) : []);
 </script>
 
-<Section title={t('settings.ai.title')}>
+<!-- Settings → AI (#366, the SettingsAI board): one heading, the screen's own; the providers as rows (name, model,
+     what it reads; Active in the accent), their actions as text, Remove behind a confirmation sheet; a new key; the
+     server's custom endpoints for those who may add them. A key is never shown back, only its last characters. -->
+{#if loadError}
+	<p class="error" role="alert">{loadError}</p>
+	<Button onclick={load}>{t('settings.ai.retry')}</Button>
+{:else if !status || !registry || !view}
+	<p>{t('common.loading')}</p>
+{:else}
+	{#if view.testProvider}
+		<p><Tag>{t('settings.ai.testProvider')}</Tag></p>
+	{/if}
+	{#if view.banner}
+		<p class="banner">{view.banner}</p>
+	{/if}
 
-	{#if loadError}
-		<p class="error" role="alert">{loadError}</p>
-		<Button onclick={load}>{t('settings.ai.retry')}</Button>
-	{:else if !status || !registry || !view}
-		<p>{t('common.loading')}</p>
-	{:else}
-		{#if view.testProvider}
-			<p><Chip>{t('settings.ai.testProvider')}</Chip></p>
-		{/if}
-		{#if view.banner}
-			<p class="banner">{view.banner}</p>
-		{/if}
-
-		{#if view.rows.length > 0}
-			<h3>{t('settings.ai.yourProviders')}</h3>
+	{#if view.rows.length > 0}
+		<Section title={t('settings.ai.yourProviders')}>
 			<ul class="rows" aria-label={t('settings.ai.yourProviders')}>
 				{#each view.rows as row (row.id)}
-					<li class:active={row.active}>
-						<div class="head">
-							<strong>{row.name}</strong>
-							{#if row.active}<Chip>{t('settings.ai.active')}</Chip>{/if}
-							<span class="muted">{t('settings.ai.keyHint', { hint: row.hint })}</span>
-						</div>
-						{#if row.adminLine}<p class="muted">{row.adminLine}</p>{/if}
-						{#if row.state === 'disabled'}
-							<p class="warn">{row.stateText}</p>
-						{:else}
-							<p class="muted">
-								<span>{row.modelLabel}</span>
-								{#if row.vision}<Chip>{t('settings.ai.readsPhotos')}</Chip>{/if}
-								{#if row.structuredLabel}<Chip>{row.structuredLabel}</Chip>{/if}
-							</p>
-							{#if row.stateText}<p class="warn">{row.stateText}</p>{/if}
-						{/if}
+					<li>
+						<Row
+							label={row.name}
+							sub={row.state === 'disabled' ? row.adminLine || undefined : [row.modelLabel, t('settings.ai.keyHint', { hint: row.hint })].join(' · ')}
+							value={row.active ? t('settings.ai.active') : undefined}
+							tone={row.active ? 'accent' : 'muted'}
+						>
+							{#snippet trail()}
+								{#if row.state !== 'disabled' && row.vision}<Tag>{t('settings.ai.readsPhotos')}</Tag>{/if}
+								{#if row.state !== 'disabled' && row.structuredLabel}<Tag>{row.structuredLabel}</Tag>{/if}
+							{/snippet}
+						</Row>
+						{#if row.adminLine && row.state !== 'disabled'}<p class="muted">{row.adminLine}</p>{/if}
+						{#if row.stateText}<p class="warn">{row.stateText}</p>{/if}
 
 						{#if editingModel === row.id}
 							{@const prov = registry.providers.find((p) => p.id === row.id)}
@@ -166,43 +158,29 @@
 								</datalist>
 								<div class="actions">
 									<Button type="submit" disabled={busy || modelDraft.trim() === ''}>{t('settings.ai.saveModel')}</Button>
-									<Button onclick={() => (editingModel = null)}>{t('common.action.cancel')}</Button>
+									<Button variant="plain" tone="muted" onclick={() => (editingModel = null)}>{t('common.action.cancel')}</Button>
 								</div>
 							</form>
-						{:else if confirmingRemove === row.id}
-							<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-							<span
-								class="confirm"
-								role="group"
-								aria-label={t('settings.ai.removeConfirm', { name: row.name })}
-								tabindex="-1"
-								onkeydown={(e) => e.key === 'Escape' && cancelRemove(row.id)}
-							>
-								{t('settings.ai.removeConfirm', { name: row.name })}
-								<Button tone="danger" onclick={() => remove(row.id)} disabled={busy}>
-									{t('settings.ai.removeYes')}
-								</Button>
-								<Button onclick={() => cancelRemove(row.id)}>{t('common.action.cancel')}</Button>
-							</span>
 						{:else}
 							<div class="actions">
 								{#if row.state !== 'disabled'}
 									{#if !row.active && row.state === 'ok'}
-										<Button aria-label={t('settings.ai.makeActiveNamed', { name: row.name })} disabled={busy} onclick={() => makeActive(row.id)}>
+										<Button variant="plain" aria-label={t('settings.ai.makeActiveNamed', { name: row.name })} disabled={busy} onclick={() => makeActive(row.id)}>
 											{t('settings.ai.makeActive')}
 										</Button>
 									{/if}
 									{#if row.state === 'ok'}
-										<Button aria-label={t('settings.ai.testNamed', { name: row.name })} disabled={busy} onclick={() => testKey(row.id)}>
+										<Button variant="plain" aria-label={t('settings.ai.testNamed', { name: row.name })} disabled={busy} onclick={() => testKey(row.id)}>
 											{t('settings.ai.test')}
 										</Button>
 									{/if}
-									<Button aria-label={t('settings.ai.changeModelNamed', { name: row.name })} disabled={busy} onclick={() => startModel(row.id, row.model)}>
+									<Button variant="plain" aria-label={t('settings.ai.changeModelNamed', { name: row.name })} disabled={busy} onclick={() => startModel(row.id, row.model)}>
 										{t('settings.ai.changeModel')}
 									</Button>
 								{/if}
 								<Button
 									id={`remove-${row.id}`}
+									variant="plain"
 									tone="danger"
 									aria-label={t('settings.ai.removeNamed', { name: row.name })}
 									disabled={busy}
@@ -215,84 +193,65 @@
 					</li>
 				{/each}
 			</ul>
-		{/if}
-
-		{#if view.canAddKey}
-			<AiProviderForm
-				builtin={view.addable.builtin}
-				custom={view.addable.custom}
-				{busy}
-				onsave={addKey}
-			/>
-		{/if}
-
-		<p class="usage">{view.usageLine}</p>
-		<div class="live" role="status" aria-live="polite">{message}</div>
-		{#if error}
-			<p class="error" role="alert">{error}</p>
-		{/if}
-
-		{#if view.canManageCustom}
-			<AiCustomEndpoints
-				endpoints={customEndpoints}
-				privateAllowed={registry.privateAllowed}
-				onchanged={reloadRegistry}
-			/>
-		{/if}
-
-		<p class="note">{t('settings.ai.note')}</p>
-		<p>
-			<a href="/journal/settings">{t('settings.ai.journalLink')}</a>
-		</p>
+		</Section>
 	{/if}
-</Section>
+
+	{#if view.canAddKey}
+		<AiProviderForm builtin={view.addable.builtin} custom={view.addable.custom} {busy} onsave={addKey} />
+	{/if}
+
+	<p class="usage">{view.usageLine}</p>
+	<div class="live" role="status" aria-live="polite">{message}</div>
+	{#if error}
+		<p class="error" role="alert">{error}</p>
+	{/if}
+
+	{#if view.canManageCustom}
+		<Section>
+			<Row label={t('settings.ai.custom.title')} href="/settings?tab=admin&amp;section=ai" />
+		</Section>
+	{/if}
+
+	<p class="note">{t('settings.ai.note')}</p>
+	<Section>
+		<Row label={t('settings.ai.journalLink')} href="/journal/settings" />
+	</Section>
+
+	{#if removingRow}
+		<ConfirmSheet
+			open
+			title={t('settings.ai.removeConfirm', { name: removingRow.name })}
+			confirmLabel={t('settings.ai.removeYes')}
+			{busy}
+			onconfirm={() => remove(removingRow.id)}
+			oncancel={() => void cancelRemove(removingRow.id)}
+		/>
+	{/if}
+{/if}
 
 <style>
-	h3 {
-		margin: var(--space-4) 0 var(--space-2);
-		font-size: var(--font-size-l);
-		font-weight: var(--weight-strong);
-	}
-
 	.rows {
 		list-style: none;
+		margin: 0;
 		padding: 0;
-		max-width: 36rem;
-	}
-
-	.rows li {
-		padding-block: var(--space-3);
-	}
-
-	.rows li + li {
-		border-top: 1px solid var(--hair);
 	}
 
 	.rows p {
 		margin: var(--space-1) 0;
 	}
 
-	.head {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: var(--space-1) var(--space-2);
-	}
-
 	.modelform {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-2);
 		margin-top: var(--space-2);
-		max-width: 28rem;
 	}
 
-	.actions,
-	.confirm {
+	.actions {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--space-2);
-		margin-top: var(--space-1);
+		gap: var(--space-1) var(--space-2);
 	}
 
 	.banner {
@@ -311,6 +270,7 @@
 	.usage,
 	.note {
 		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
 
 	.live {

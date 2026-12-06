@@ -5,12 +5,12 @@
 	// is drawn from DOM nodes built by svgElement (checked against an allowlist again, never {@html}).
 	// "Report picture" (#274) asks why, sends the report (reportPicture) and asks again: the server then answers the
 	// next picture of the entry, or none.
-	import { errorText } from '$lib/api/apiErrors';
-	import { pictureCreditLine, themeSvg, type EntryPicture } from '$lib/api/images';
-	import { svgElement } from '$lib/api/svg';
-	import Button from '$lib/ui/Button.svelte';
-	import { t, type MessageKey } from '$lib/i18n';
-	import { glossLang } from '$lib/i18n/lang';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { pictureCreditLine, themeSvg, type EntryPicture } from '#lib/api/images.ts';
+	import { svgElement } from '#lib/api/svg.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import { t, type MessageKey } from '#lib/i18n/index.ts';
+	import { glossLang } from '#lib/i18n/lang.ts';
 	import { PICTURE_REPORT_REASONS, pictureFor, reportPicture, type PictureReportReason } from './pictures';
 	import { useVisualAids } from './useAids';
 

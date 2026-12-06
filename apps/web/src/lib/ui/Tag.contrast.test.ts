@@ -3,9 +3,9 @@
 // are read from Tag.svelte's <style>, so a change of token is measured here.
 import { describe, expect, it } from 'vitest';
 import source from './Tag.svelte?raw';
-import { MIN_GRAPH, MIN_TEXT, ratio } from '$lib/theme/contrast';
-import { accentChoices, cssVariables, derive, type TokenName } from '$lib/theme/derive';
-import { BUILTIN_THEMES, over } from '$lib/theme/testing/builtinThemes';
+import { MIN_GRAPH, MIN_TEXT, ratio } from '#lib/theme/contrast.ts';
+import { accentChoices, cssVariables, derive, type TokenName } from '#lib/theme/derive.ts';
+import { BUILTIN_THEMES, over } from '#lib/theme/testing/builtinThemes.ts';
 
 const css = source.slice(source.indexOf('<style>'), source.indexOf('@media'));
 
@@ -43,12 +43,12 @@ function colour(value: string, vars: Record<TokenName, string>, panel: string): 
 }
 
 describe('Tag paint (pinned to the source)', () => {
-	it('an outline of 1px, no fill, rounded ends, in the label size', () => {
+	it('an outline of 1.5px (the outline token), no fill, rounded ends, 13px (v0.11.0 design §5)', () => {
 		const base = decls('.tag');
-		expect(base.border).toMatch(/^1px solid var\(--/);
+		expect(base.border).toMatch(/^var\(--outline-width\) solid var\(--/);
 		expect(base.background).toBe('transparent');
 		expect(base['border-radius']).toBe('999px');
-		expect(base['font-size']).toBe('var(--font-size-label)');
+		expect(base['font-size']).toBe('0.8125rem');
 	});
 
 	it('forced colours draw the outline and text in system colours', () => {

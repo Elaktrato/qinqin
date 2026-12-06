@@ -1,23 +1,23 @@
 <script lang="ts">
-	// The account menu of the frame (design §9, §10): the avatar opens it.
-	// First level: the user's name (the label of the item group, not an
-	// item), Settings, Theme · <current> (a drill-in level inside the same
-	// popup, plan Ruling), Admin settings for admins, Sources, Sign out. The
+	// The account menu of the frame (design §9, §10): the avatar opens it (#356); its first item is your
+	// profile (#364). First level: the user's name (the label of the item group, not an
+	// item), Your profile, Settings, Theme · <current> (a drill-in level inside the same popup, plan Ruling), Sources,
+	// Sign out. Admin is in Settings (its Admin tab); Announcements and Assigned are in Community (#356). The
 	// theme level: Back, the painted slot's themes, Appearance settings…;
 	// ArrowLeft or Back returns to the first level with focus on Theme,
 	// Escape closes the whole menu. A restricted session (forced password
 	// change, MFA enrolment) gets Sources (an open page) and Sign out only.
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { requestSignOut } from '$lib/account/signOut';
-	import { canChangeServer, changeServer } from '$lib/native';
-	import { type ThemeStore } from '$lib/theme/store.svelte';
-	import Icon from '$lib/ui/Icon.svelte';
-	import Menu from '$lib/ui/Menu.svelte';
-	import MenuItem from '$lib/ui/MenuItem.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { requestSignOut } from '#lib/account/signOut.ts';
+	import { canChangeServer, changeServer } from '#lib/native/index.ts';
+	import { type ThemeStore } from '#lib/theme/store.svelte.ts';
+	import Icon from '#lib/ui/Icon.svelte';
+	import Menu from '#lib/ui/Menu.svelte';
+	import MenuItem from '#lib/ui/MenuItem.svelte';
 	import Avatar from './Avatar.svelte';
 	import ThemeMenuItems from './ThemeMenuItems.svelte';
-	import { useApp, useOptionalSession } from '$lib/context/context';
+	import { useApp, useOptionalSession } from '#lib/context/context.ts';
 	const app = useApp();
 	// #319: no quick theme switch when the caller's groups fix the theme.
 	const optionalSession = useOptionalSession();
@@ -80,15 +80,15 @@
 
 <div class="account-menu" bind:this={wrapper}>
 	<Menu label={t('nav.account.menu')} bind:open {align} {direction} tooltipPlacement={direction === 'up' ? 'above' : align === 'end' ? 'below-end' : 'below'} triggerClass="avatar-trigger">
-		{#snippet trigger()}<Avatar {name} src={picture} />{/snippet}
+		{#snippet trigger()}<Avatar {name} size="s" src={picture} />{/snippet}
 		{#if level === 'top'}
 			<div class="group" role="group" aria-labelledby="{uid}-who">
 				<div class="who"><Avatar {name} size="l" src={picture} /><b id="{uid}-who">{name}</b></div>
 				<MenuItem separator />
 				{#if !restricted}
+					<!-- Your profile (#364; design §8: the avatar opens your profile, which has the Settings gear). -->
+					<MenuItem href="/profile" icon="user">{t('profile.mine')}</MenuItem>
 					<MenuItem href="/settings" icon="settings">{t('nav.settings')}</MenuItem>
-					<MenuItem href="/announcements" icon="info">{t('announcements.menu')}</MenuItem>
-					<MenuItem href="/assignments" icon="check">{t('groups.class.mine.menu')}</MenuItem>
 					{#if themeAllowed}
 					<MenuItem
 						keepOpen
@@ -100,9 +100,6 @@
 							><span>{t('nav.account.theme')}</span> <span class="value">{themeName}<Icon name="forward" size="s" /></span></span
 						></MenuItem
 					>
-					{/if}
-					{#if app.auth.user?.admin}
-						<MenuItem href="/settings?tab=admin" icon="admin">{t('nav.account.adminSettings')}</MenuItem>
 					{/if}
 				{/if}
 				{#if !restricted && (keyboard || app.shortcuts.keyboardSeen)}

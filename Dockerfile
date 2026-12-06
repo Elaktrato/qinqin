@@ -5,7 +5,7 @@
 
 # Web: the SvelteKit SPA. adapter-static emits build/index.html plus hashed
 # assets; the Go builder embeds that directory into the binary.
-FROM node:26-alpine@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS web
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS web
 WORKDIR /src/apps/web
 COPY apps/web/package.json apps/web/package-lock.json ./
 RUN npm ci
@@ -20,7 +20,7 @@ RUN node /src/scripts/prepare-strokes-pack.mjs --out /out/strokes/hanzi-writer-s
 COPY apps/web/ ./
 RUN npm run build
 
-# Builder: Go >= 1.26 is required (modernc.org/sqlite floor). Pure Go, no CGO,
+# Builder: Go >= 1.27.4 is required (server/go.mod). Pure Go, no CGO,
 # so the binary is static.
 FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
 WORKDIR /src
@@ -55,7 +55,7 @@ RUN GOBIN=/tmp/tools go install "github.com/google/go-licenses/v2@${GO_LICENSES_
 # and built here rather than committed (see docs/sources.md, "Audio").
 # --build-arg WITH_AUDIO=0 skips the download; /out then stays empty, so the
 # runtime stage always has an /opt/qinqin/audio root for `qinqin seed`.
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS audio
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS audio
 ARG WITH_AUDIO=1
 # Optional overrides of the pins in scripts/fetch-audio-kanjialive.sh (empty =
 # the script's own value); a new upstream snapshot needs them, or a mirror.
@@ -78,7 +78,7 @@ RUN mkdir -p /out && if [ "$WITH_AUDIO" = "1" ]; then sh /src/scripts/fetch-audi
 # are kept. They are shipped as separate packs next to the binary, never compiled
 # into it or into the web build (docs/sources.md, "Pictures"). --build-arg
 # WITH_IMAGES=0 skips the download; /out then stays empty.
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS images
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS images
 ARG WITH_IMAGES=1
 RUN apk add --no-cache unzip nodejs ca-certificates
 COPY scripts/images-lib.mjs scripts/images-io.mjs scripts/prepare-images-pack.mjs /src/scripts/
@@ -93,7 +93,7 @@ RUN mkdir -p /out && if [ "$WITH_IMAGES" = "1" ]; then \
 # is shipped as a separate data pack next to the binary, never compiled into it or into
 # the web build (docs/sources.md, "Stroke-order data"). --build-arg WITH_KANJIVG=0 skips
 # the download; /out then stays empty.
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS kanjivg
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS kanjivg
 ARG WITH_KANJIVG=1
 RUN apk add --no-cache bash git nodejs ca-certificates
 COPY scripts/fetch-kanjivg-strokes.sh scripts/prepare-kanjivg-strokes.mjs /src/scripts/
@@ -104,14 +104,14 @@ RUN mkdir -p /out && if [ "$WITH_KANJIVG" = "1" ]; then bash /src/scripts/fetch-
 # fetches it (3.0 MB, Apache-2.0) from tessdata at the tag Alpine builds its
 # other models from, pinned by commit and SHA-256 (scripts/fetch-tessdata-vert.sh).
 # It follows WITH_OCR: with WITH_OCR=0 nothing is downloaded and /out stays empty.
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS tessdata
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS tessdata
 ARG WITH_OCR=1
 RUN apk add --no-cache curl ca-certificates
 COPY scripts/fetch-tessdata-vert.sh /src/scripts/
 RUN mkdir -p /out && if [ "$WITH_OCR" = "1" ]; then sh /src/scripts/fetch-tessdata-vert.sh /out; fi
 
 # Runtime: alpine, not scratch — the compose healthcheck needs busybox wget.
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 # The runtime takes the Alpine security fixes released since the pinned base digest was built (#327); the
 # digest itself moves through Dependabot.
 RUN apk upgrade --no-cache
@@ -142,7 +142,8 @@ COPY --from=build /out/licenses /usr/share/licenses/qinqin-go
 # The bundled seed packs (CC-CEDICT, Unihan, JMdict, KANJIDIC2, the Jiten
 # frequency list, the HSK 3.0 character and word level lists, the
 # approximate JLPT kanji level list, the KanjiVG component index
-# (kanjivg-components, CC BY-SA 3.0, about 190 KB), the Chinese and
+# (kanjivg-components, CC BY-SA 3.0, about 190 KB), the UniDic pitch accents
+# (unidic-pitch, BSD 3-clause, about 1.4 MB), the Chinese and
 # Japanese grammar packs zh-grammar and ja-grammar, the Chinese and Japanese courses zh-course and ja-course,
 # the Latin reading fonts atkinson-hyperlegible and opendyslexic (about 540 KB; serve installs them when absent),
 # and the demo pack es-demo), so a fresh stack installs them

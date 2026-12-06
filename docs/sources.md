@@ -47,6 +47,7 @@ seeds offline (`qinqin seed`):
 | **Short meanings (JLPT words, Waller via OpenJLPT)** (`ja-glosses-openjlpt`), a short-meanings dictionary | Waller's short English meanings of 7,811 JLPT words, shown first on Japanese cards and in the lookup popup (JMdict in full on the entry page) | CC BY-SA 4.0 (OpenJLPT); Waller's glosses CC BY (credit tanos.co.uk), some repaired from JMdict (EDRDG, CC BY-SA 4.0) | https://www.tanos.co.uk/jlpt/, https://github.com/evanclan/OpenJLPT |
 | **Word example sentences (OpenJLPT, Tatoeba)** (`ja-sentences-openjlpt`) | 13,714 Tatoeba sentences, up to two per JLPT word, each credited with its Tatoeba id; furigana readings from OpenJLPT where it gives them | CC BY-SA 4.0 (OpenJLPT: the choice and the furigana); the sentences CC BY 2.0 FR (Tatoeba) | https://github.com/evanclan/OpenJLPT, https://tatoeba.org |
 | **KanjiVG components** (`kanjivg-components`), derived from KanjiVG r20260714 | The parts each kanji is drawn from (6,312 kanji), for the radical and part lookup | CC BY-SA 3.0 (© Ulrich Apel); the derived index under the same licence | https://kanjivg.tagaini.net |
+| **UniDic accent types** (`unidic-pitch`), extracted from UniDic 2.1.2 | Japanese pitch accents (the downstep of 213,356 written forms and readings) for the entry page and cards | BSD 3-clause (© The UniDic Consortium; UniDic is offered under GPL, LGPL or BSD) | https://clrd.ninjal.ac.jp/unidic/, `scripts/fetch-unidic-pitch.sh` |
 
 Optional, local only (not bundled): **Chinese components** (`zh-components`) for the radical and part lookup; see "Character components".
 
@@ -437,6 +438,47 @@ Chinese extract is unpinned, present at the extract date once it is pinned.
 - **Other languages.** The same tool converts any kaikki.org extract into a dictionary pack (format `json`) under the
   git-ignored `plugins/upstream/wiktionary/packs/`, for local use; v0.10.0 bundles none (full dictionaries for new
   languages are #201, which decides caps per language).
+
+## Pitch accent (#182)
+
+The licence check came first (plan `docs/superpowers/plans/2026-12-04-182-pitch-accent.md`, checked 2026-12-04).
+Only CC BY-SA 4.0 or more permissive data with clear notices is bundled.
+
+- **UniDic** (NINJAL, © The UniDic Consortium): **bundled** as `unidic-pitch`. Read in the `unidic-lite` 1.0.8 sdist
+  on PyPI (SHA-256 `db9d4572d9fdd4d00a97949d4b0741ec480ee05a7e7e2e32f547500dae27b245`, UniDic 2.1.2):
+  `unidic_lite/dicdir/COPYING` says "unidic-mecab is copyrighted free software by the UniDic Consortium, and is
+  released under any of the GPL (see the file GPL), the LGPL (see the file LGPL), or the BSD License (see the file
+  BSD)"; the pack uses the BSD 3-clause text (`dicdir/BSD`, pinned in `plugins/data/UPSTREAM.sha256` as
+  `unidic-pitch/LICENSE`). The accent type (`aType`, field 24 of the feature list in `dicrc`) is the consortium's own
+  annotation. `scripts/fetch-unidic-pitch.sh` downloads the pinned sdist (SHA-256 checked) and
+  `scripts/prepare-unidic-pitch.mjs` extracts the base forms' accents reproducibly (same input, same bytes); a
+  refresh is a manual maintainer action with `UNIDIC_LICENCE_CHECKED=<date>`. NINJAL's own download page
+  (clrd.ninjal.ac.jp/unidic/, checked by the owner on 2026-12-06 from a copy of the page) lists the
+  `unidic-mecab` 2.1.2 releases (`unidic-mecab-2.1.2_bin.zip`, `_src.zip`, `_model.zip`,
+  `unidic-mecab_kana-accent-2.1.2_src.zip`, 2013-03-14) and the 2.x/3.x `unidic-cwj` and `unidic-csj` releases
+  under "GPL v2.0/LGPL v2.1/New BSD", the same three-way choice as `COPYING`; qinqin keeps the BSD option. The
+  page also asks two things that are not licence terms: that anyone who wants to use the dictionaries for profit
+  contact NINJAL's Corpus Development Centre first, and that published research which used a dictionary for
+  analysis says so and cites the references. qinqin itself is not sold; an operator who runs it for profit should
+  read that request (`docs/wiki/Data-and-licences.md` says so). The 1603 "Web Chamame" dictionaries and versions
+  before 2.x are not distributed by NINJAL and are not used.
+- **Kanjium** (`mifunetoshiro/kanjium`, commit `9ebca4589565c696e7c39e089e2e928ad65f678c`,
+  `data/source_files/raw/accents.txt`, SHA-256 `8bd0dd127dab32ceec94cb03ab1ba6b68858ea73421dfa1731af2f373deb4f20`,
+  124,137 rows): **not bundled, local only.** Its README says "Everything in this package is licensed under the
+  Creative Commons Attribution-ShareAlike 4.0 International license" and asks for the credit "The pitch accent
+  notation … were provided by Uros O. through his free database", but neither the README, the licence file nor the
+  history of `accents.txt` names where the accents come from. Clear licence, unclear provenance: kept local-only,
+  like wordfreq. Its `accents.txt` is already in the `pitch-tsv` layout, so an administrator who accepts it can
+  install it as a local pack: put it as `pitch.tsv` in a directory under `plugins/data-local/` with a manifest of
+  `"type": "pitch"`, `"format": "pitch-tsv"`, `"language": "ja"`, `"license": "CC BY-SA 4.0"` and its credit line
+  as `attribution`, then run `qinqin seed`. The reader takes 124,132 rows from it: two rows are skipped (a reading
+  with ・, a downstep past the last mora) and three repeated rows are merged (checked 2026-12-04).
+- **Wiktionary**, the `acc=` values of its `ja-pron` template: CC BY-SA 4.0 (site licence), but most values cite the NHK, Daijirin and Shin
+  Meikai dictionaries (`acc_ref`), and no pinned dump could be fetched here. Not bundled; a later pack from a pinned
+  dump would need that decision.
+- **Wadoku**: its licence text could not be read from here (wadoku.de not reachable). Not bundled.
+- **NHK 日本語発音アクセント新辞典**: a commercial dictionary, all rights reserved. Not usable.
+- **OJAD** (University of Tokyo): no open licence. Not usable.
 
 ## Frequency data
 
@@ -1102,10 +1144,6 @@ Pine Dawn's text is the current palette's `#464261`, not the former `#575279`).
   [dracula/spec](https://github.com/dracula/spec) (`dracula-spec.md`, commit
   `ccf5974d14ec`). Its secondary text colour (Comment) is below 4.5:1 on the
   background, as upstream.
-- **Solarized** (`solarized`, built in): Solarized Light and Dark. MIT,
-  © 2011 Ethan Schoonover. [altercation/solarized](https://github.com/altercation/solarized)
-  (commit `62f656a02f93`). The default accent is magenta, not blue: white
-  button text on blue is 3.68:1, on magenta 4.55:1.
 - **Tokyo Night** (`tokyo-night`, built in): the Night variant. MIT,
   © 2018-present Enkia. [tokyo-night/tokyo-night-vscode-theme](https://github.com/tokyo-night/tokyo-night-vscode-theme)
   (commit `7c0f11eaef32`; the original theme, not the Apache-2.0 Neovim port).

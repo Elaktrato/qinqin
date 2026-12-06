@@ -1,35 +1,35 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
-vi.mock('$lib/api/frequency', () => ({ getFrequencyPacks: vi.fn(), getStarterEntries: vi.fn() }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/api/frequency.ts', () => ({ getFrequencyPacks: vi.fn(), getStarterEntries: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn(),
 	invalidateStudyHistory: vi.fn(),
 	loadRawStudyData: vi.fn()
 }));
-vi.mock('$lib/studycore/commands/write', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/commands/write')>()),
+vi.mock('#lib/studycore/commands/write.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/commands/write.ts')>()),
 	pushStudy: vi.fn()
 }));
 
-import { getFrequencyPacks, getStarterEntries } from '$lib/api/frequency';
-import { loadRawStudyData, loadStudyHistory } from '$lib/studycore/data';
-import { pushStudy } from '$lib/studycore/commands/write';
-import { toLegacy } from '$lib/testing/legacyCodec';
-import { type StudyWrite } from '$lib/studycore/plan';
+import { getFrequencyPacks, getStarterEntries } from '#lib/api/frequency.ts';
+import { loadRawStudyData, loadStudyHistory } from '#lib/studycore/data.ts';
+import { pushStudy } from '#lib/studycore/commands/write.ts';
+import { toLegacy } from '#lib/testing/legacyCodec.ts';
+import { type StudyWrite } from '#lib/studycore/plan.ts';
 
 /** The typed writes as the legacy rows they stand for (test codec). */
 function keyed(writes: readonly StudyWrite[]): { key: string; data: unknown; knownAt?: string }[] {
 	return writes.map((w) => ({ ...toLegacy(w.collection, w.row), ...(w.knownAt === undefined ? {} : { knownAt: w.knownAt }) }));
 }
-import type { Deck, StudyCard } from '$lib/studycore/types';
+import type { Deck, StudyCard } from '#lib/studycore/types.ts';
 
-import { primaryActions } from '$lib/ui/testing/primary';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import StarterDeckDetail from './StarterDeckDetail.svelte';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 let ctx: TestContext = testContext();
 beforeEach(() => {
@@ -123,9 +123,9 @@ const route = { view: 'system-frequency' as const, packId: 'jiten-frequency', si
 describe('StarterDeckDetail', () => {
 	it('has one primary Add to my decks', async () => {
 		render(StarterDeckDetail, { props: { route: { view: 'system-frequency', packId: 'jiten-frequency', size: 500 } }, context: ctx.context });
-		await screen.findByRole('heading', { level: 1 });
+		await screen.findByRole('button', { name: /^Add (the \d+ )?to my decks$/ });
 		expect(primaryActions(document.body)).toHaveLength(1);
-		expect(screen.getByRole('button', { name: 'Add to my decks' }).className).toContain('primary');
+		expect(screen.getByRole('button', { name: /^Add (the \d+ )?to my decks$/ }).className).toContain('primary');
 	});
 
 	it('lists the words with their state, skips the known ones, names the licence', async () => {
@@ -145,7 +145,7 @@ describe('StarterDeckDetail', () => {
 	it('adds the unknown words with the frequency order, then a second add adds nothing', async () => {
 		render(StarterDeckDetail, { props: { route }, context: ctx.context });
 		await screen.findByText('1 known word skipped');
-		await fireEvent.click(screen.getByRole('button', { name: 'Add to my decks' }));
+		await fireEvent.click(screen.getByRole('button', { name: /^Add (the \d+ )?to my decks$/ }));
 		await screen.findByText('Added 3 words; 1 you know was skipped');
 		expect(pushed.map((r) => r.key)).toEqual([
 			`deck:${OWNED}`,
@@ -159,7 +159,7 @@ describe('StarterDeckDetail', () => {
 		expect(open.getAttribute('href')).toBe(`/flashcards/deck/${OWNED}`);
 
 		const before = pushed.length;
-		await fireEvent.click(screen.getByRole('button', { name: 'Add to my decks' }));
+		await fireEvent.click(screen.getByRole('button', { name: /^Add (the \d+ )?to my decks$/ }));
 		await screen.findByText('Nothing new to add to Jiten frequency list · Top 500');
 		expect(pushed.length).toBe(before);
 	});
@@ -170,7 +170,7 @@ describe('StarterDeckDetail', () => {
 		render(StarterDeckDetail, { props: { route }, context: ctx.context });
 		await screen.findByText('2 known words skipped');
 		expect(screen.queryByText('w2')).toBeNull();
-		await fireEvent.click(screen.getByRole('button', { name: 'Add to my decks' }));
+		await fireEvent.click(screen.getByRole('button', { name: /^Add (the \d+ )?to my decks$/ }));
 		await screen.findByText(/Added 2 words/);
 		expect(pushed.map((r) => r.key).filter((k) => k.startsWith('card:'))).toEqual(['card:c-vocab-1', 'card:c-vocab-3']);
 	});
@@ -179,7 +179,7 @@ describe('StarterDeckDetail', () => {
 		const history = vi.mocked(loadStudyHistory).getMockImplementation()!;
 		vi.mocked(loadStudyHistory).mockRejectedValueOnce(new Error('offline'));
 		render(StarterDeckDetail, { props: { route }, context: ctx.context });
-		const button = await screen.findByRole('button', { name: 'Add to my decks' });
+		const button = await screen.findByRole('button', { name: /^Add (the \d+ )?to my decks$/ });
 		vi.mocked(loadStudyHistory).mockImplementation(history);
 		await fireEvent.click(button);
 		await screen.findByText('Added 3 words; 1 you know was skipped');
@@ -189,7 +189,7 @@ describe('StarterDeckDetail', () => {
 	it('does not add when the study data cannot be loaded', async () => {
 		vi.mocked(loadStudyHistory).mockRejectedValue(new Error('offline'));
 		render(StarterDeckDetail, { props: { route }, context: ctx.context });
-		await fireEvent.click(await screen.findByRole('button', { name: 'Add to my decks' }));
+		await fireEvent.click(await screen.findByRole('button', { name: /^Add (the \d+ )?to my decks$/ }));
 		await screen.findByRole('alert');
 		expect(pushed).toEqual([]);
 	});

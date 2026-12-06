@@ -35,6 +35,7 @@ const (
 	TypeStrokes    Type = "strokes"
 	TypeLemmaRules Type = "lemma-rules"
 	TypeImages     Type = "images"
+	TypePitch      Type = "pitch"
 )
 
 // FormatVersion is the data.sqlite schema version of a type that has not
@@ -55,7 +56,7 @@ func FormatVersionOf(t Type) int {
 
 // Types returns every package type in contract order.
 func Types() []Type {
-	return []Type{TypeLexicon, TypeLevels, TypeSentences, TypeFrequency, TypeComponents, TypeAudio, TypeGrammar, TypeStrokes, TypeLemmaRules, TypeImages}
+	return []Type{TypeLexicon, TypeLevels, TypeSentences, TypeFrequency, TypeComponents, TypeAudio, TypeGrammar, TypeStrokes, TypeLemmaRules, TypeImages, TypePitch}
 }
 
 // idPattern is the package id grammar (catalogue.json idPattern): the

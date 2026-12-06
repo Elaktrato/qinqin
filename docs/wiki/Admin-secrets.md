@@ -43,6 +43,7 @@ a test fails when a new one is not. The secrets:
 | `access_tokens.token_hash` | [Personal access tokens](API-Access-tokens) (SHA-256) |
 | `invites.token_hash` | Invite links (SHA-256) |
 | `password_resets.token_hash` | Reset links (SHA-256) |
+| `email_changes.token_hash` | Links that ask the old address to consent to an address change (SHA-256, 24 hours) |
 | `auth_challenges.token_hash`, `auth_challenges.code_hash` | Pending sign-in steps and emailed codes (SHA-256, 10 minutes) |
 
 **Encrypted with something else:** `offsite_backup_settings.key_wrapped`, the private half of the off-site backup key,
@@ -119,7 +120,7 @@ If the secret of the server that made a backup is lost, the restore still works,
   subscribes their browser to the new key), and empties the SMTP password, the off-site credential and sign-in provider client secrets. It
   never removes an authenticator: it names those users instead.
 - **Users with an authenticator app cannot pass the second step with it**: they sign in with a passkey or a recovery
-  code (hashed, so unaffected), or an administrator resets their two-step sign-in (Settings → Admin → Users).
+  code (hashed, so unaffected), or an administrator resets their two-step sign-in (Settings → Server admin → Accounts).
 - Passwords, sessions, access tokens and passkeys do not depend on the secret and keep working (a passkey also
   needs the same `QINQIN_PUBLIC_URL`); see
   [Restoring a server backup](Admin-backup-and-recovery#restoring-a-server-backup-offline) for signing everyone out.

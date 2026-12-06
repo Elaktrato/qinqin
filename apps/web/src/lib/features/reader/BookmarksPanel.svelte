@@ -1,10 +1,11 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
-	import { ariaKeys } from '$lib/shortcuts/labels';
-	import { useShortcuts } from '$lib/shortcuts/store.svelte';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { formatDate } from '$lib/i18n/format';
+	import { isImeKey } from '#lib/ui/ime.ts';
+	import { ariaKeys } from '#lib/shortcuts/labels.ts';
+	import { useShortcuts } from '#lib/shortcuts/store.svelte.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { Button, SectionHeading } from '#lib/ui/index.ts';
+	import { formatDate } from '#lib/i18n/format.ts';
 	import { tick } from 'svelte';
 	import type { BookmarkList } from './bookmarkList.svelte';
 	import { MAX_LABEL_RUNES, sortForPanel, type Bookmark } from './bookmarks';
@@ -144,15 +145,12 @@
 </script>
 
 <section class="bookmarks" aria-labelledby="bookmarks-heading">
-	<h2 id="bookmarks-heading">
-		{list.ready ? t('reader.bookmarks.titleCount', { count: list.items.length }) : t('reader.bookmarks.title')}
-	</h2>
+	<SectionHeading id="bookmarks-heading" text={list.ready ? t('reader.bookmarks.titleCount', { count: list.items.length }) : t('reader.bookmarks.title')} />
 
-	<button
+	<Button
 		id="bookmark-here"
-		type="button"
-		class="here"
-		class:remove={here !== null}
+		variant="secondary"
+		class={here !== null ? 'here remove' : 'here'}
 		aria-disabled={!canToggle && !failed}
 		aria-busy={list.saving || list.loading}
 		aria-keyshortcuts={ariaKeys(shortcuts.keysOf('reader.bookmark'))}
@@ -169,7 +167,7 @@
 			/>
 		</svg>
 		{failed ? t('reader.bookmarks.loadAgain') : here ? t('reader.bookmarks.remove') : t('reader.bookmarks.addHere')}
-	</button>
+	</Button>
 	<p id="bookmark-here-hint" class="hint">
 		{#if here}<Msg key="reader.bookmarks.hereHint">{#snippet kbd(text: string)}<kbd>{text}</kbd>{/snippet}</Msg
 			>{:else}<Msg key="reader.bookmarks.addHint">{#snippet kbd(text: string)}<kbd>{text}</kbd>{/snippet}</Msg>{/if}
@@ -178,7 +176,7 @@
 	{#if failed}
 		<p class="error" id="bookmarks-load-error">
 			{list.loadError}
-			<button type="button" onclick={ontoggle}>{t('reader.highlights.retry')}</button>
+			<Button variant="plain" onclick={ontoggle}>{t('reader.highlights.retry')}</Button>
 		</p>
 	{/if}
 	{#if list.error}<p class="error">{list.error}</p>{/if}
@@ -208,8 +206,8 @@
 								<span id="bookmark-count-{b.id}" class="count" class:over={draftRunes > MAX_LABEL_RUNES}>
 									{draftRunes}/{MAX_LABEL_RUNES}
 								</span>
-								<button type="submit" disabled={draftRunes > MAX_LABEL_RUNES}>{t('reader.bookmarks.save')}</button>
-								<button type="button" onclick={() => cancelRename(b.id)}>{t('common.action.cancel')}</button>
+								<Button type="submit" variant="plain" disabled={draftRunes > MAX_LABEL_RUNES}>{t('reader.bookmarks.save')}</Button>
+								<Button variant="plain" tone="muted" onclick={() => cancelRename(b.id)}>{t('common.action.cancel')}</Button>
 							</form>
 						{:else}
 							<button
@@ -236,28 +234,29 @@
 									onkeydown={(e) => confirmKey(e, b.id)}
 								>
 									{t('reader.bookmarks.deleteQuestion')}
-									<button type="button" onclick={() => confirmDelete(b)}>{t('reader.editor.yesDelete')}</button>
-									<button id="bookmark-cancel-{b.id}" type="button" onclick={() => cancelDelete(b.id)}
-										>{t('common.action.cancel')}</button
+									<Button variant="plain" tone="danger" onclick={() => confirmDelete(b)}>{t('reader.editor.yesDelete')}</Button>
+									<Button id="bookmark-cancel-{b.id}" variant="plain" tone="muted" onclick={() => cancelDelete(b.id)}
+										>{t('common.action.cancel')}</Button
 									>
 								</span>
 							{:else}
 								<span class="actions">
-									<button
+									<Button
 										id="bookmark-renamebtn-{b.id}"
-										type="button"
+										variant="plain"
 										onclick={() => startRename(b)}
 										disabled={list.busy(b.id)}
 										aria-label={t('reader.bookmarks.renameNamed', { name: actionName(b) })}
 									>
 										{t('reader.bookmarks.rename')}
-									</button>
-									<button
+									</Button>
+									<Button
 										id="bookmark-delete-{b.id}"
-										type="button"
+										variant="plain"
+										tone="danger"
 										onclick={() => askDelete(b)}
 										disabled={list.busy(b.id)}
-										aria-label={t('reader.highlights.deleteNamed', { name: actionName(b) })}>{t('reader.editor.delete')}</button
+										aria-label={t('reader.highlights.deleteNamed', { name: actionName(b) })}>{t('reader.editor.delete')}</Button
 									>
 								</span>
 							{/if}
@@ -270,24 +269,11 @@
 </section>
 
 <style>
-	h2 {
-		font-size: var(--font-size-s);
-		font-weight: var(--weight-strong);
-		margin: 0.25rem 0 0.6rem;
-	}
-
-	.here {
-		display: inline-flex;
-		gap: 0.35rem;
-		align-items: center;
-		font: inherit;
-	}
-
-	.here.remove svg {
+	.bookmarks :global(.here.remove svg) {
 		color: var(--reading-accent);
 	}
 
-	.here[aria-disabled='true'] {
+	.bookmarks :global(.here[aria-disabled='true']) {
 		color: var(--readable-muted);
 		cursor: default;
 	}
@@ -327,6 +313,7 @@
 	.jump {
 		flex: 1 1 100%;
 		min-width: 0;
+		min-height: 44px;
 		text-align: start;
 		background: none;
 		border: none;
@@ -377,7 +364,21 @@
 	.rename input {
 		flex: 1 1 12rem;
 		min-width: 0;
+		min-height: 44px;
 		font: inherit;
+		border: 0;
+		border-bottom: var(--outline-width) solid var(--line);
+		background: transparent;
+		color: var(--text);
+	}
+
+	/* The underline becomes the accent line while the field has focus (Field's cue). */
+	.rename input:focus {
+		outline: none;
+	}
+	.rename:focus-within input {
+		border-bottom-color: var(--accent);
+		box-shadow: 0 1px 0 0 var(--accent);
 	}
 
 	.count {

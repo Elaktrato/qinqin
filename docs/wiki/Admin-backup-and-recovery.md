@@ -3,10 +3,10 @@
 ## Two kinds of backup
 
 - **Per user**, in the app: Settings → Account → Your data ([Your data](Your-data)). It holds one person's study data and never secrets, passwords or packs. A restore needs a proxy body limit of at least 130 MB, like pack uploads.
-- **Whole server**, administrators only: Settings → Admin → Backup, or `qinqin backup` from cron.
+- **Whole server**, administrators only: Server admin → Backups, or `qinqin backup` from cron.
 - **Off-site, on a schedule**: the whole-server backup, encrypted and sent to S3-compatible storage, WebDAV or a mounted directory ([below](#off-site-backups)).
 
-Before a personal restore the server keeps a copy of the person's data in `backups/pre-restore/` (the newest three, and any younger than 7 days). Settings → Admin → [Storage](Admin-storage) shows their size and can remove all but each person's newest, the one they can download.
+Before a personal restore the server keeps a copy of the person's data in `backups/pre-restore/` (the newest three, and any younger than 7 days). Server admin → [Storage](Admin-storage) shows their size and can remove all but each person's newest, the one they can download.
 
 ### Server backup in the app
 
@@ -43,13 +43,13 @@ docker exec <container> qinqin backup --out /data/backups/qinqin-$(date +%F).tar
 Copying the whole volume of a stopped container also works, without the app. A book added while the backup ran may be left as an orphan file, a book deleted during it may lack its text.
 
 Restoring without the same secret loses the sealed values (the start log counts them; see [Restoring with a
-different `QINQIN_SECRET`](Admin-secrets#restoring-with-a-different-qinqin_secret)): users enter AI keys again, the admin re-enters the SMTP password, and **users with an authenticator can no longer pass the second step**: they sign in with a recovery code, or you reset their two-step sign-in (Settings → Admin → Users).
+different `QINQIN_SECRET`](Admin-secrets#restoring-with-a-different-qinqin_secret)): users enter AI keys again, the admin re-enters the SMTP password, and **users with an authenticator can no longer pass the second step**: they sign in with a recovery code, or you reset their two-step sign-in (Settings → Server admin → Accounts).
 
-A server backup is a copy of everything at that moment, so sessions and [access tokens](API-Access-tokens) revoked after it was taken come back with it. After restoring one, sign everyone out: in Settings → Admin → Users choose **Sign out everywhere** for each user (it ends their sessions and revokes their access tokens), yourself last; or turn on **Require two-factor authentication for everyone** with **Sign everyone else out now**, which ends every other session and revokes every access token (yours too) in one step. People then sign in again and make new tokens.
+A server backup is a copy of everything at that moment, so sessions and [access tokens](API-Access-tokens) revoked after it was taken come back with it. After restoring one, sign everyone out: in Settings → Server admin → Accounts choose **Sign out everywhere** for each user (it ends their sessions and revokes their access tokens), yourself last; or turn on **Require two-factor authentication for everyone** with **Sign everyone else out now**, which ends every other session and revokes every access token (yours too) in one step. People then sign in again and make new tokens.
 
 ## Off-site backups
 
-Settings → Admin → Backup → **Off-site backups** (#233) backs the whole server up on a schedule to storage outside the
+Server admin → Backups → **Off-site backups** (#233) backs the whole server up on a schedule to storage outside the
 machine, so a dead disk does not take the backups with it. A backup is the archive described above (database, avatars,
 books, packs, audio), encrypted on the server before it leaves.
 

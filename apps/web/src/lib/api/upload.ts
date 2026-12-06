@@ -1,5 +1,5 @@
 import { t } from '../i18n';
-import { ApiError, getToken, isOwnApiPath, notifyErrorAnswer } from './client';
+import { ApiError, getToken, notifyErrorAnswer, sessionHeaders } from './client';
 
 export interface UploadProgress {
 	loaded: number;
@@ -20,7 +20,7 @@ function abortError(): DOMException {
 }
 
 /**
- * uploadWithProgress POSTs a FormData with the bearer token over
+ * uploadWithProgress POSTs a FormData with the session headers over
  * XMLHttpRequest, which (unlike fetch) reports bytes sent. It maps errors
  * like api(): a non-2xx response rejects with ApiError carrying the
  * plain-text body, a 401 also runs the unauthorized handling, and an
@@ -50,8 +50,8 @@ export function uploadWithProgress<T>(path: string, form: FormData | Blob, opts:
 		xhr.open('POST', path);
 		xhr.setRequestHeader('accept', 'application/json');
 		if (opts.contentType) xhr.setRequestHeader('content-type', opts.contentType);
-		const token = getToken();
-		if (token && isOwnApiPath(path)) xhr.setRequestHeader('authorization', `Bearer ${token}`);
+		const sentAs = getToken();
+		for (const [name, value] of Object.entries(sessionHeaders(path))) xhr.setRequestHeader(name, value);
 		xhr.upload.onprogress = (e) => {
 			if (e.lengthComputable) onProgress?.({ loaded: e.loaded, total: e.total });
 		};
@@ -66,7 +66,7 @@ export function uploadWithProgress<T>(path: string, form: FormData | Blob, opts:
 					return;
 				}
 				const err = new ApiError(xhr.status, xhr.responseText.trim() || `HTTP ${xhr.status}`);
-				notifyErrorAnswer(err);
+				notifyErrorAnswer(err, sentAs);
 				reject(err);
 			});
 		xhr.onerror = () =>

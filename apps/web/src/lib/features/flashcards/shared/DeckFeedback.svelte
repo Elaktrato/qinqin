@@ -1,11 +1,12 @@
 <script lang="ts">
-	// Ratings and comments of one shared deck (#336, docs/contracts/shared-decks/README.md): the average, the number of
-	// ratings and importers; the learner's own stars once they imported it; the comments newest first with the author's
-	// replies. Only importers rate and comment; the author replies. Own comments are edited and deleted here, others'
-	// reported (#329). Plain text only: rendered with text interpolation, never as HTML.
+	// Ratings and comments of one shared deck (#336, docs/contracts/shared-decks/README.md; #364 DeckShared board): the
+	// average as stars and a big number with how many rated and imported it; your own stars once you imported it; the
+	// comments newest first, each with the person's face and the author's replies under it. Only importers rate and
+	// comment; the author replies. Own comments are edited and deleted here (a confirm sheet), others' reported (#329,
+	// the report sheet). Plain text only: rendered with text interpolation, never as HTML.
 	//
 	// API: <DeckFeedback deckId mine imported rating imports myRating authorName groupId? />
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		addDeckComment,
 		deckComments,
@@ -15,12 +16,13 @@
 		unrateSharedDeck,
 		type DeckComment,
 		type DeckRating
-	} from '$lib/api/sharedDecks';
-	import { useApp } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { formatDate } from '$lib/i18n/format';
-	import ReportDialog from '$lib/safety/ReportDialog.svelte';
-	import { Button } from '$lib/ui';
+	} from '#lib/api/sharedDecks.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDate } from '#lib/i18n/format.ts';
+	import Avatar from '#lib/frame/Avatar.svelte';
+	import ReportDialog from '#lib/safety/ReportDialog.svelte';
+	import { Button, CommentRow, ConfirmSheet, Field, SectionHeading, StarRating } from '#lib/ui/index.ts';
 	import { cleanComment, COMMENT_MAX, formatRating, STARS } from './feedback';
 
 	let {
@@ -41,6 +43,7 @@
 		groupId?: number;
 	} = $props();
 	const uid = $props.id();
+	let confirmOpen = $state(false);
 	const app = useApp();
 	const me = $derived(app.auth.user?.id);
 
@@ -137,114 +140,104 @@
 
 {#snippet editor(label: string)}
 	<form class="form" onsubmit={submit}>
-		<label for="{uid}-text">{label}</label>
-		<textarea id="{uid}-text" bind:value={text} rows="3" aria-describedby="{uid}-hint"></textarea>
-		<p id="{uid}-hint" class="hint" class:over={chars > COMMENT_MAX}>
-			{t('flashcards.shared.comments.plain', { count: chars, max: COMMENT_MAX })}
-		</p>
+		<Field {label} multiline bind:value={text} hint={t('flashcards.shared.comments.plain', { count: chars, max: COMMENT_MAX })}
+			error={chars > COMMENT_MAX ? t('flashcards.shared.comments.plain', { count: chars, max: COMMENT_MAX }) : ''} />
 		<div class="row">
-			<Button type="submit" variant="primary" disabled={busy || cleaned === null} {busy}>
+			<Button type="submit" variant="filled" disabled={busy || cleaned === null} {busy}>
 				{form !== null && form !== 'new' && 'edit' in form ? t('common.action.save') : t('flashcards.shared.comments.post')}
 			</Button>
-			<Button disabled={busy} onclick={() => (form = null)}>{t('common.action.cancel')}</Button>
+			<Button variant="plain" tone="muted" disabled={busy} onclick={() => (form = null)}>{t('common.action.cancel')}</Button>
 		</div>
 	</form>
 {/snippet}
 
 {#snippet item(c: DeckComment, reply: boolean)}
-	<li class:reply>
-		<p class="meta">
-			{reply ? t('flashcards.shared.comments.byAuthor', { name: c.username }) : c.username} · {formatDate(c.createdAt)}{#if c.updatedAt !== c.createdAt}
-				· {t('flashcards.shared.comments.edited')}{/if}
-		</p>
-		{#if c.hidden}<p class="note">{t('flashcards.shared.comments.hidden')}</p>{/if}
-		<p class="text">{c.text}</p>
-		{#if sameForm(form, { edit: c.id })}
-			{@render editor(t('flashcards.shared.comments.editLabel'))}
-		{:else}
-			<div class="row">
-				{#if c.userId === me}
-					<Button onclick={() => open({ edit: c.id }, c.text)}>{t('flashcards.shared.comments.edit')}</Button>
-					<Button disabled={busy} onclick={() => (confirming = c.id)}>{t('common.action.delete')}</Button>
-				{:else}
-					{#if mine && !reply}
-						<Button onclick={() => open({ reply: c.id })}>{t('flashcards.shared.comments.reply')}</Button>
-					{/if}
-					<Button onclick={() => (reporting = c)}>{t('flashcards.shared.report')}</Button>
+	<CommentRow
+		{reply}
+		name={reply ? t('flashcards.shared.comments.byAuthor', { name: c.username }) : c.username}
+		meta={formatDate(c.createdAt) + (c.updatedAt !== c.createdAt ? ` · ${t('flashcards.shared.comments.edited')}` : '')}
+		note={c.hidden ? t('flashcards.shared.comments.hidden') : undefined}
+		text={c.text}
+	>
+		{#snippet lead()}<Avatar name={c.username} size={reply ? 's' : 'm'} />{/snippet}
+		{#snippet actions()}
+			{#if sameForm(form, { edit: c.id })}
+				{@render editor(t('flashcards.shared.comments.editLabel'))}
+			{:else if c.userId === me}
+				<Button variant="plain" onclick={() => open({ edit: c.id }, c.text)}>{t('flashcards.shared.comments.edit')}</Button>
+				<Button variant="plain" tone="danger" disabled={busy} onclick={() => {
+					confirming = c.id;
+					confirmOpen = true;
+				}}>{t('common.action.delete')}</Button>
+			{:else}
+				{#if mine && !reply}
+					<Button variant="plain" onclick={() => open({ reply: c.id })}>{t('flashcards.shared.comments.reply')}</Button>
 				{/if}
-			</div>
-		{/if}
-		{#if confirming === c.id}
-			<div class="row" role="group" aria-label={t('common.action.delete')}>
-				<p>{t('flashcards.shared.comments.deleteConfirm')}</p>
-				<Button variant="primary" disabled={busy} onclick={() => void remove(c.id)}>{t('common.action.delete')}</Button>
-				<Button disabled={busy} onclick={() => (confirming = null)}>{t('common.action.cancel')}</Button>
-			</div>
-		{/if}
-		{#if sameForm(form, { reply: c.id })}
-			{@render editor(t('flashcards.shared.comments.replyLabel'))}
-		{/if}
-		{#if c.replies && c.replies.length > 0}
-			<ul class="replies">
+				<Button variant="plain" tone="muted" onclick={() => (reporting = c)}>{t('flashcards.shared.report')}</Button>
+			{/if}
+			{#if sameForm(form, { reply: c.id })}
+				{@render editor(t('flashcards.shared.comments.replyLabel'))}
+			{/if}
+		{/snippet}
+		{#snippet replies()}
+			{#if c.replies && c.replies.length > 0}
 				{#each c.replies as r (r.id)}{@render item(r, true)}{/each}
-			</ul>
-		{/if}
-	</li>
+			{/if}
+		{/snippet}
+	</CommentRow>
 {/snippet}
 
 <section class="feedback" aria-labelledby="{uid}-ratings">
-	<h3 id="{uid}-ratings">{t('flashcards.shared.rating.title')}</h3>
-	<p>
-		{shownRating.count > 0
-			? `${t('flashcards.shared.rating.summary', { average: formatRating(shownRating.average) })} · ${t('flashcards.shared.rating.count', { count: shownRating.count })}`
-			: t('flashcards.shared.rating.none')} · {t('flashcards.shared.imports', { count: imports })}
-	</p>
+	<SectionHeading id="{uid}-ratings" text={t('flashcards.shared.rating.title')} level={3} />
+	<div class="average">
+		{#if shownRating.count > 0}
+			<span class="big">{formatRating(shownRating.average)}</span>
+			<StarRating label={t('flashcards.shared.rating.summary', { average: formatRating(shownRating.average) })} value={shownRating.average} />
+			<span class="quiet">{t('flashcards.shared.rating.count', { count: shownRating.count })} · {t('flashcards.shared.imports', { count: imports })}</span>
+		{:else}
+			<span class="quiet">{t('flashcards.shared.rating.none')} · {t('flashcards.shared.imports', { count: imports })}</span>
+		{/if}
+	</div>
 	{#if !mine && imported}
-		<div class="row" role="group" aria-label={t('flashcards.shared.rating.yours')}>
-			<span>{t('flashcards.shared.rating.yours')}</span>
-			{#each STARS as s (s)}
-				<button
-					type="button"
-					class="star"
-					class:on={shownMine !== null && s <= shownMine}
-					aria-pressed={shownMine === s}
-					aria-label={t('flashcards.shared.rating.star', { count: s })}
-					disabled={ratingBusy}
-					onclick={() => void rate(s)}>★</button
-				>
-			{/each}
+		<div class="yours">
+			<span class="label">{t('flashcards.shared.rating.yours')}</span>
+			<StarRating label={t('flashcards.shared.rating.yours')} value={shownMine ?? 0} disabled={ratingBusy}
+				starLabel={(n) => t('flashcards.shared.rating.star', { count: n })} onchange={(n) => void rate(n)} />
 			{#if shownMine !== null}
-				<Button disabled={ratingBusy} onclick={() => void rate(null)}>{t('flashcards.shared.rating.remove')}</Button>
+				<Button variant="plain" tone="muted" disabled={ratingBusy} onclick={() => void rate(null)}>{t('flashcards.shared.rating.remove')}</Button>
 			{/if}
 		</div>
 	{:else if !mine}
-		<p class="hint">{t('flashcards.shared.rating.importFirst')}</p>
+		<p class="quiet">{t('flashcards.shared.rating.importFirst')}</p>
 	{/if}
 	{#if ratingError}<p class="error" role="alert">{ratingError}</p>{/if}
 
-	<h3>{t('flashcards.shared.comments.title')}</h3>
+	<SectionHeading text={t('flashcards.shared.comments.title')} level={3} />
 	{#if !mine && imported}
 		{#if form === 'new'}
 			{@render editor(t('flashcards.shared.comments.label'))}
 		{:else}
-			<Button onclick={() => open('new')}>{t('flashcards.shared.comments.write')}</Button>
+			<span><Button variant="plain" icon="add" onclick={() => open('new')}>{t('flashcards.shared.comments.write')}</Button></span>
 		{/if}
 	{/if}
 	{#if phase === 'loading'}
-		<p role="status">{t('flashcards.shared.loading')}</p>
+		<p class="quiet" role="status">{t('flashcards.shared.loading')}</p>
 	{:else if phase === 'error'}
 		<p role="alert">{error}</p>
-		<Button onclick={() => void load()}>{t('common.action.retry')}</Button>
+		<span><Button onclick={() => void load()}>{t('common.action.retry')}</Button></span>
 	{:else if comments.length === 0}
-		<p class="hint">{t('flashcards.shared.comments.none')}</p>
+		<p class="quiet">{t('flashcards.shared.comments.none')}</p>
 	{:else}
-		<ul class="comments">
+		<div class="comments">
 			{#each comments as c (c.id)}{@render item(c, false)}{/each}
-		</ul>
+		</div>
 	{/if}
 	{#if phase !== 'error' && error}<p class="error" role="alert">{error}</p>{/if}
-	{#if notice}<p role="status">{notice}</p>{/if}
+	{#if notice}<p class="quiet" role="status">{notice}</p>{/if}
 </section>
+
+<ConfirmSheet bind:open={confirmOpen} title={t('flashcards.shared.comments.deleteConfirm')} confirmLabel={t('common.action.delete')} {busy}
+	onconfirm={() => confirming !== null && void remove(confirming).then(() => (confirmOpen = false))} oncancel={() => (confirming = null)} />
 
 {#if reporting !== null}
 	<ReportDialog
@@ -261,92 +254,38 @@
 <style>
 	.feedback {
 		display: grid;
-		gap: var(--space-2);
+		gap: var(--space-3);
 	}
-
-	.feedback h3,
 	.feedback p {
 		margin: 0;
 		overflow-wrap: anywhere;
 	}
-
+	.average,
+	.yours,
 	.row {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-2);
 		align-items: center;
 	}
-
-	.row > p {
-		flex-basis: 100%;
+	.big {
+		font-size: var(--font-size-xl);
+		font-weight: var(--weight-heavy);
+		line-height: var(--line-tight);
 	}
-
-	.star {
-		min-width: 2.75rem;
-		min-height: 2.75rem;
-		font-size: 1.25rem;
-		background: none;
-		border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
-		border-radius: var(--radius-1, 4px);
+	.label {
+		font-weight: var(--weight-strong);
+	}
+	.quiet {
 		color: var(--readable-muted);
-		cursor: pointer;
+		font-size: var(--font-size-s);
 	}
-
-	.star.on {
-		color: inherit;
-	}
-
-	.comments,
-	.replies {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: var(--space-3);
-	}
-
-	.replies {
-		margin-top: var(--space-2);
-		padding-inline-start: var(--space-3);
-		border-inline-start: 1px solid color-mix(in srgb, currentColor 35%, transparent);
-	}
-
-	.comments li {
-		display: grid;
-		gap: var(--space-1);
-	}
-
-	.text {
-		white-space: pre-line;
-	}
-
-	.meta,
-	.hint {
-		color: var(--readable-muted);
-	}
-
-	.hint.over,
 	.error {
 		color: var(--readable-bad);
 	}
-
-	.note {
-		font-weight: var(--weight-strong);
-	}
-
 	.form {
 		display: grid;
-		gap: var(--space-1);
-	}
-
-	textarea {
-		width: 100%;
-		box-sizing: border-box;
-		font: inherit;
-		padding: 0.5rem;
-		border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
-		border-radius: var(--radius-1, 4px);
-		background: transparent;
-		color: inherit;
+		gap: var(--space-2);
+		flex-basis: 100%;
 	}
 </style>

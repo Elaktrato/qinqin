@@ -1,14 +1,15 @@
 <script lang="ts">
-	// The unit's reading text (#222, Ruling 23): every word the learner has not reached carries its reading (as the
-	// workspace's romanisation setting allows, #284) and is listed below with its gloss; the translation is one tap
-	// away. Words are found with the server's segmenter; offline the text shows plain.
-	import { getEntry } from '$lib/api/entries';
-	import { segmentWithReadings } from '$lib/api/segment';
-	import type { CourseText } from '$lib/api/courses';
-	import { studyLang } from '$lib/i18n/lang';
-	import { getLanguage, t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { Button } from '$lib/ui';
+	// The unit's reading text (#222, Ruling 23; v0.11.0 LessonReading board, #360): the kicker "Read · title", the
+	// text, where every word the learner has not reached carries its reading (as the workspace's romanisation setting
+	// allows, #284) and a dotted accent underline, "Show the translation" as a text action, and NEW WORDS IN THIS TEXT
+	// with their glosses. Words are found with the server's segmenter; offline the text shows plain.
+	import { getEntry } from '#lib/api/entries.ts';
+	import { segmentWithReadings } from '#lib/api/segment.ts';
+	import type { CourseText } from '#lib/api/courses.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { Button, SectionHeading, Skeleton } from '#lib/ui/index.ts';
 	import { shortGloss } from './flow';
 	import { readingParts, unreachedEntries, type ReadingPart } from './readingText';
 	import { titleText } from './roadmap';
@@ -48,51 +49,69 @@
 </script>
 
 <section class="reading-text" aria-labelledby="text-title">
-	<h2 id="text-title" {lang}>{text.title}</h2>
+	<h2 id="text-title" class="kicker">{t('courses.reading.kicker')} · <span {lang}>{text.title}</span></h2>
 	{#if parts === null}
-		<p role="status">{t('common.loading')}</p>
+		<Skeleton shape="text" count={4} />
 	{:else}
 		<p class="body" {lang}>
-			{#each parts as part, i (i)}{#if part.reading && roman.shows(part.reading.type)}<ruby>{part.text}<rt>{part.reading.value}</rt></ruby>{:else}{part.text}{/if}{/each}
+			{#each parts as part, i (i)}{#if part.reading}<span class="new"
+						>{#if roman.shows(part.reading.type)}<ruby>{part.text}<rt>{part.reading.value}</rt></ruby>{:else}{part.text}{/if}</span
+					>{:else}{part.text}{/if}{/each}
 		</p>
+		{#if translation}
+			{#if showTranslation}
+				<p class="translation">{translation}</p>
+			{:else}
+				<div class="show"><Button variant="plain" onclick={() => (showTranslation = true)}>{t('courses.reading.showTranslation')}</Button></div>
+			{/if}
+		{/if}
 		{#if unreached.length > 0}
-			<h3>{t('courses.reading.newWords')}</h3>
+			<SectionHeading level={3} text={t('courses.reading.newWords')} />
 			<ul class="new-words">
 				{#each unreached as w (w.entryId)}
 					<li>
-						<span class="form" {lang}>{w.text}</span>
+						<b {lang}>{w.text}</b>
 						{#if roman.shows(w.reading.type)}<span class="muted">{w.reading.value}</span>{/if}
 						{#if glosses[w.entryId]}<span>{glosses[w.entryId]}</span>{/if}
 					</li>
 				{/each}
 			</ul>
 		{/if}
-		{#if translation}
-			{#if showTranslation}
-				<p class="translation">{translation}</p>
-			{:else}
-				<Button onclick={() => (showTranslation = true)}>{t('courses.reading.showTranslation')}</Button>
-			{/if}
-		{/if}
 	{/if}
 </section>
 
 <style>
 	.reading-text p,
-	h2,
-	h3 {
+	h2 {
 		margin-block: 0 var(--space-2);
 		overflow-wrap: anywhere;
 	}
 
+	.kicker {
+		color: var(--readable-muted);
+		font-size: var(--font-size-label);
+		font-weight: var(--weight-bold);
+	}
+
 	.body {
-		font-size: var(--font-size-xl);
+		font-family: var(--font-hanzi);
+		font-size: var(--font-size-l);
 		line-height: 2;
+	}
+
+	.new {
+		text-decoration: underline dotted var(--accent);
+		text-decoration-thickness: 2.5px;
+		text-underline-offset: 0.3em;
 	}
 
 	rt {
 		font-size: var(--font-size-xs);
 		color: var(--readable-muted);
+	}
+
+	.show {
+		margin-block: 0 var(--space-3);
 	}
 
 	.new-words {
@@ -105,13 +124,9 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-2);
-		padding-block: var(--space-1);
+		padding-block: var(--space-2);
 		border-block-end: 1px solid var(--hair);
 		overflow-wrap: anywhere;
-	}
-
-	.form {
-		font-weight: var(--weight-medium);
 	}
 
 	.muted,

@@ -1,14 +1,14 @@
-import { UTC_CONTEXT } from '$lib/studycore/studyContext';
-import { IDENTITY_CLOCK } from '$lib/studycore/studyClock';
+import { UTC_CONTEXT } from '#lib/studycore/studyContext.ts';
+import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../../../docs/contracts/decks/deck-stats.json';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import type { DeckSettings } from '$lib/studycore/deckSettings';
-import { scheduleFor, type Schedule } from '$lib/studycore/scheduler';
-import type { Deck, OptInKind, ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
-import { wordStateCounts } from '$lib/stats/wordStates';
-import { addDays } from '$lib/time/studyDay';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import type { DeckSettings } from '#lib/studycore/deckSettings.ts';
+import { scheduleFor, type Schedule } from '#lib/studycore/scheduler.ts';
+import type { Deck, OptInKind, ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
+import { wordStateCounts } from '#lib/stats/wordStates.ts';
+import { addDays } from '#lib/time/studyDay.ts';
 import { dueCounts } from '../session/dueCounts';
 import {
 	RETENTION_MIN_REVIEWS,
@@ -19,7 +19,7 @@ import {
 	type DeckNumbers,
 	type ScheduleIndex
 } from './deckStats';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 interface FixtureCard {
 	id: string;
@@ -274,7 +274,7 @@ describe('scheduleIndex', () => {
 			['c-vocab-1', { state: 2, stability: 500, difficulty: 3, due: '2026-03-09T00:00:00.000Z' }]
 		]);
 		const got = deckNumbers({ deckId: 'd1', cards, decks: [deck('d1')], reviews, index, kinds: ['vocab'], now: NOW, w: DEFAULT_W, ctx: { ...UTC_CONTEXT, day: utcDay as never }, addDays });
-		expect(got.states.mature).toBe(1);
+		expect(got.states.mastered).toBe(1);
 		expect(got.mastered).toBe(1);
 		expect(got.due).toBe(1);
 	});

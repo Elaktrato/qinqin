@@ -1,6 +1,6 @@
 // What the app shows of the announcements (#320, docs/contracts/announcements/): the banner rule, its order, and
 // which language's text a reader sees.
-import type { AnnouncementText, Severity } from '$lib/api/announcements';
+import type { AnnouncementText, Severity } from '#lib/api/announcements.ts';
 
 interface Timed {
 	startsAt: string;

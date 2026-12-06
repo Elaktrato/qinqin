@@ -1,18 +1,18 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { formatNumber } from '$lib/i18n/format';
-	import { writingSystemsOf } from '$lib/languages/profiles';
-	import Button from '$lib/ui/Button.svelte';
-	import WidgetCard from '$lib/widgets/WidgetCard.svelte';
-	import { WidgetLoad } from '$lib/widgets/widgetLoad.svelte';
-	import type { WidgetStatus } from '$lib/widgets/types';
-	import { useSession } from '$lib/context/context';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import { writingSystemsOf } from '#lib/languages/profiles.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import WidgetCard from '#lib/widgets/WidgetCard.svelte';
+	import { WidgetLoad } from '#lib/widgets/widgetLoad.svelte.ts';
+	import type { WidgetStatus } from '#lib/widgets/types.ts';
+	import { useSession } from '#lib/context/context.ts';
 	import { deriveProgress, summarise, type Summary } from './progress';
 	import { systemLabel } from './labels';
 	import { systemsFor } from './packs';
 	import { readPending, mergeLog } from './pending';
-	import type { StudyEventBody } from '$lib/api/types';
+	import type { StudyEventBody } from '#lib/api/types.ts';
 
 	// How much of each writing system of the workspace's language is known (the trainer's own progress).
 	const session = useSession();

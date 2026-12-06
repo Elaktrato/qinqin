@@ -14,7 +14,7 @@ The source code of qinqin (the Go server, the web app, the Android shell, the sc
 **Not everything inside the Go server is MIT.** Two kinds of content are embedded in the server binary and are
 CC BY 4.0, see below: the Japanese lemmatizer rule table `server/internal/lemma/tables/` and the project's own colour
 themes `server/internal/themes/builtin/qinqin` and `server/internal/themes/builtin/qinqin-extras`. The other themes in
-`server/internal/themes/builtin/` (Catppuccin, Dracula, Everforest, Gruvbox, Kanagawa, Nord, Rosé Pine, Solarized, Tokyo
+`server/internal/themes/builtin/` (Catppuccin, Dracula, Everforest, Gruvbox, Kanagawa, Nord, Rosé Pine, Tokyo
 Night) are third-party palettes under their own licences, each with a `LICENSE` file in its folder.
 
 ### Dependencies
@@ -170,6 +170,13 @@ project takes is that a program which reads a separate data file and shows it, s
 the data (a collection, as with the dictionaries above), so the MIT code stays MIT. To keep that true the pictures are
 never compiled into the binary and never bundled in the web build: the server serves them from the installed packs.
 This position is the project owner's to confirm; it is not legal advice. See `docs/sources.md`, "Pictures".
+
+### Pitch accents (UniDic): BSD 3-clause
+
+The Japanese pitch-accent pack (`unidic-pitch`, #182) is extracted from UniDic 2.1.2 (© The UniDic Consortium), which
+is offered under the GPL, the LGPL or the BSD licence; the pack uses the BSD 3-clause licence and carries its text and
+copyright notice. Like the other data it stays a data pack served by the running server. Kanjium's CC BY-SA 4.0 accent
+list names no source for its accents and is not bundled (local-only). See `docs/sources.md`, "Pitch accent".
 
 ### Stroke-order data (KanjiVG): CC BY-SA 3.0, accepted
 

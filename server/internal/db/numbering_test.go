@@ -20,7 +20,7 @@ var migrationName = regexp.MustCompile(`^migrations/([0-9]{3})_[a-z0-9_]+\.sql$`
 // (migrations/README.md). They stay empty for good: a file given one of them
 // would run after later migrations on an upgraded database but before them on
 // a new one.
-var knownGaps = []int{66, 68, 70, 75, 77, 78, 86, 93}
+var knownGaps = []int{66, 68, 70, 75, 77, 78, 86, 93, 104, 106, 108, 109, 110, 112, 113, 114, 115}
 
 // Migration numbers only go up (#415): every file is NNN_name.sql, no number
 // is used twice, and a new migration takes a number above the newest one,

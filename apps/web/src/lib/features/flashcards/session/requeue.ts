@@ -3,12 +3,12 @@
 // only: its grade is never recorded, so FSRS, XP, streak and the review
 // log see each card exactly once per original review.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import type { FlowItem } from './cardFlow';
-import type { ClozeMode } from '$lib/exercises/cloze';
-import type { SaladTier } from '$lib/exercises/wordSalad';
+import type { ClozeMode } from '#lib/exercises/cloze.ts';
+import type { SaladTier } from '#lib/exercises/wordSalad.ts';
 import type { GradeItemResult } from './grade';
-import type { ReviewGrade, StudyCard } from '$lib/studycore/types';
+import type { ReviewGrade, StudyCard } from '#lib/studycore/types.ts';
 
 /** Other cards shown between an Again and its re-show. */
 export const REQUEUE_GAP = 4;

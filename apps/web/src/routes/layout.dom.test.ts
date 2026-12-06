@@ -1,23 +1,23 @@
-import { EventLog } from '$lib/events';
+import { EventLog } from '#lib/events/index.ts';
 import type { MockInstance } from 'vitest';
 import { cleanup, render, waitFor, within } from '@testing-library/svelte';
 import { createRawSnippet } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
-vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()), afterNavigate: vi.fn() }));
-vi.mock('$lib/api/client', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/client')>()),
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
+vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()), afterNavigate: vi.fn(), beforeNavigate: vi.fn() }));
+vi.mock('#lib/api/client.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/client.ts')>()),
 	api: vi.fn(() => Promise.resolve([]))
 }));
 
-import { goto } from '$app/navigation';
+import { beforeNavigate, goto } from '$app/navigation';
 import { fireEvent } from '@testing-library/svelte';
-import { api } from '$lib/api/client';
-import { createAppContext, type AppContext } from '$lib/context/app.svelte';
-import { contextOf } from '$lib/context/context';
-import { fakeDeps } from '$lib/testing/context';
-import { setUrl } from '$lib/testing/appState.svelte';
+import { api } from '#lib/api/client.ts';
+import { createAppContext, type AppContext } from '#lib/context/app.svelte.ts';
+import { contextOf } from '#lib/context/context.ts';
+import { fakeDeps } from '#lib/testing/context.ts';
+import { setUrl } from '#lib/testing/appState.svelte.ts';
 import Layout from './+layout.svelte';
 import { dataRow } from '../lib/testing/keyed';
 
@@ -62,14 +62,25 @@ afterEach(() => {
 describe('layout auth guard', () => {
 	it('sends a signed-out visitor from a private page to /login without rendering it', async () => {
 		const { queryByText } = mountAt('/search', null);
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/login', { replaceState: true }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/login', { replace: true }));
 		expect(queryByText('page body')).toBeNull();
 	});
 
 	it('sends a signed-in user from /login home', async () => {
 		const { queryByText } = mountAt('/login', 'tok');
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/', { replaceState: true }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/', { replace: true }));
 		expect(queryByText('page body')).toBeNull();
+	});
+
+	it('notes the first client navigation, so the first page knows it came first (#356: /study opens the modal)', async () => {
+		const { findByText } = mountAt('/search', 'tok');
+		await findByText('page body');
+		expect(app.navigated).toBe(false);
+		const hook = vi.mocked(beforeNavigate).mock.calls[0][0] as (nav: { type: string }) => void;
+		hook({ type: 'leave' });
+		expect(app.navigated).toBe(false);
+		hook({ type: 'link' });
+		expect(app.navigated).toBe(true);
 	});
 
 	it('renders a private page for a signed-in user and does not redirect', async () => {
@@ -123,14 +134,16 @@ describe('layout auth guard', () => {
 		expect(mains[0].textContent).toContain('page body');
 	});
 
-	it('the phone bar in side-menu mode: the menu button, the title and the flag; no nav until the drawer opens', async () => {
+	it('the phone bar in side-menu mode: the menu button, the logo, the bell and the flag; no nav until the menu opens', async () => {
 		const { findByText, container } = mountAt('/stats/week', 'tok', { version: 1, phone: 'drawer' });
 		await findByText('page body');
 		await waitFor(() => expect(app.navLayout.phone).toBe('drawer'));
 		const phone = container.querySelector('[data-frame="phone"]') as HTMLElement;
 		expect(phone.closest('header')).toBe(desktop(container).closest('header'));
 		expect(within(phone).getByRole('button', { name: 'Open menu' })).toBeTruthy();
-		expect(phone.querySelector('.title')?.textContent).toBe('Stats');
+		expect(phone.querySelector('.title')).toBeNull();
+		expect(within(phone).getByRole('link', { name: 'qinqin, home' })).toBeTruthy();
+		expect(within(phone).getByRole('link', { name: 'Notifications' })).toBeTruthy();
 		expect(within(phone).queryByRole('navigation')).toBeNull();
 		// Only the desktop nav exists (CSS hides it on the phone).
 		expect(container.querySelectorAll('nav[aria-label="Main"]')).toHaveLength(1);
@@ -154,7 +167,8 @@ describe('layout auth guard', () => {
 		expect(main.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 		expect(nav.closest('header')).toBeNull();
 		const bar = within(nav).getByRole('navigation', { name: 'Main' });
-		expect(within(bar).getByRole('link', { name: 'Search' }).getAttribute('aria-current')).toBe('page');
+		expect(within(bar).getAllByRole('link').map((a) => a.textContent)).toEqual(['Study', 'Read', 'Dictionary', 'Progress', 'Community']);
+		expect(within(bar).getByRole('link', { name: 'Dictionary' }).getAttribute('aria-current')).toBe('page');
 		expect(document.documentElement.hasAttribute('data-bottom-bar')).toBe(true);
 	});
 
@@ -201,7 +215,7 @@ describe('layout auth guard', () => {
 		const { findByText, queryByText } = mountAt('/search', 'tok');
 		await findByText('page body');
 		app.auth.set({ token: null, user: null });
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/login', { replaceState: true }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/login', { replace: true }));
 		await waitFor(() => expect(queryByText('page body')).toBeNull());
 	});
 });
@@ -271,7 +285,7 @@ describe('layout restricted sessions', () => {
 
 	it('sends a password-change session from a private page to /account/password', async () => {
 		const { queryByText } = mountRestricted('/study', 'password_change');
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/account/password', { replaceState: true }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/account/password', { replace: true }));
 		expect(queryByText('page body')).toBeNull();
 	});
 
@@ -303,7 +317,7 @@ describe('layout restricted sessions', () => {
 	it('sends an enrolment session to its setup page', async () => {
 		mountRestricted('/', 'mfa_enrollment');
 		await waitFor(() =>
-			expect(goto).toHaveBeenCalledWith('/account/two-factor-setup', { replaceState: true })
+			expect(goto).toHaveBeenCalledWith('/account/two-factor-setup', { replace: true })
 		);
 	});
 

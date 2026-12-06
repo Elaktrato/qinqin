@@ -1,15 +1,15 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/library', () => ({
+vi.mock('#lib/api/library.ts', () => ({
 	previewImport: vi.fn(),
 	importText: vi.fn()
 }));
 
-import { importText, previewImport, type ImportPreview } from '$lib/api/library';
-import { ApiError } from '$lib/api/client';
-import type { Book } from '$lib/api/types';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { importText, previewImport, type ImportPreview } from '#lib/api/library.ts';
+import { ApiError } from '#lib/api/client.ts';
+import type { Book } from '#lib/api/types.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import ImportPanel from './ImportPanel.svelte';
 
 const preview = (over: Partial<ImportPreview> = {}): ImportPreview => ({

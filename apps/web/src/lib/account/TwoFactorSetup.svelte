@@ -1,19 +1,21 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { tick } from 'svelte';
-	import { apiErrorBody } from '$lib/api/client';
-	import { putEmail, type AuthOptions } from '$lib/api/account';
-	import { confirmEmailMethod, setEmailMethod, totpConfirm, totpSetup, type TotpSetup } from '$lib/api/mfa';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { Button, Field } from '$lib/ui';
+	import { apiErrorBody } from '#lib/api/client.ts';
+	import { putEmail, type AuthOptions } from '#lib/api/account.ts';
+	import { confirmEmailMethod, setEmailMethod, totpConfirm, totpSetup, type TotpSetup } from '#lib/api/mfa.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { Button, Field, OtpField, PasswordField, Row } from '#lib/ui/index.ts';
 	import PasskeyConfirm from './PasskeyConfirm.svelte';
 	import { codeFailure, otpAttrs, otpComplete, reconcileOtp } from './otpInput';
+	// The TwoStepSetup board (#368): the two ways as rows with their hint, the scan step with the QR code beside the
+	// key, the code as one-time-code cells.
 	import { groupSecret, twoFactorChoices } from './mfaView';
 	import EmailVerify from './EmailVerify.svelte';
 	import QrCode from './QrCode.svelte';
 	import RecoveryCodes from './RecoveryCodes.svelte';
-	import { useApp } from '$lib/context/context';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	// One component for the forced enrolment page and for Settings, Account.
@@ -154,37 +156,24 @@
 <div class="twofactor">
 	{#if step === 'choose'}
 		<h2 tabindex="-1" bind:this={heading}>{t('account.mfa.setUp')}</h2>
-		<p>{t('account.setup.pick')}</p>
-		<ul class="choices">
+		<p class="lead">{t('account.setup.pick')}</p>
+		<div class="choices">
 			{#if choices.totp}
-				<li>
-					<Button onclick={() => (forced ? startTotp() : go('password'))}>{t('account.setup.app')}</Button>
-					<span class="hint">{t('account.setup.appHint')}</span>
-				</li>
+				<Row label={t('account.setup.app')} sub={t('account.setup.appHint')} onclick={() => (forced ? startTotp() : go('password'))} chevron />
 			{:else if choices.totpWhy}
-				<li class="hint">{choices.totpWhy}</li>
+				<p class="hint">{choices.totpWhy}</p>
 			{/if}
 			{#if choices.email}
-				<li>
-					<Button onclick={() => go('email')}>{t('account.setup.email')}</Button>
-					<span class="hint">{t('account.setup.emailHint')}</span>
-				</li>
+				<Row label={t('account.setup.email')} sub={t('account.setup.emailHint')} onclick={() => go('email')} chevron />
 			{:else if options}
-				<li class="hint">{choices.emailWhy}</li>
+				<p class="hint">{choices.emailWhy}</p>
 			{/if}
-		</ul>
+		</div>
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 	{:else if step === 'password'}
 		<h2 tabindex="-1" bind:this={heading}>{t('account.setup.confirmPassword')}</h2>
 		<form onsubmit={startTotp}>
-			<Field
-				label={t('account.field.password')}
-				type="password"
-				name="password"
-				autocomplete="current-password"
-				bind:value={password}
-				required
-			/>
+			<PasswordField label={t('account.field.password')} name="password" autocomplete="current-password" bind:value={password} required />
 			{#if askRecovery}
 				<Field label={t('account.otp.recoveryCode')} name="code" autocomplete="off" bind:value={recoveryCode} />
 				<PasskeyConfirm disabled={busy} onconfirmed={(c) => startTotp(null, c)} />
@@ -197,32 +186,20 @@
 		</form>
 	{:else if step === 'scan' && setup}
 		<h2 tabindex="-1" bind:this={heading}>{t('account.setup.scanTitle')}</h2>
-		<ol>
-			<li>{t('account.setup.scanStep1')}</li>
-			<li>{t('account.setup.scanStep2')}</li>
-			<li>{t('account.setup.scanStep3')}</li>
-		</ol>
-		<QrCode text={setup.otpauthUri} />
-		<p>
-			{t('account.setup.key')} <code class="secret" data-testid="secret">{groupSecret(setup.secret)}</code>
-			<Button variant="plain" onclick={copySecret}>{copied ? t('common.action.copied') : t('common.action.copy')}</Button>
-		</p>
+		<div class="scan">
+			<div class="qr"><QrCode text={setup.otpauthUri} /></div>
+			<div class="key">
+				<p>{t('account.setup.scanStep1')}</p>
+				<p>{t('account.setup.scanStep2')}</p>
+				<p><code class="secret" data-testid="secret">{groupSecret(setup.secret)}</code></p>
+				<Button variant="plain" onclick={copySecret}>{copied ? t('common.action.copied') : t('common.action.copy')}</Button>
+			</div>
+		</div>
 		<form onsubmit={confirm}>
-			<label>
-				{attrs.label}
-				<input
-					name="code"
-					inputmode={attrs.inputmode}
-					autocomplete={attrs.autocomplete}
-					maxlength={attrs.maxlength}
-					value={code}
-					oninput={(e) => (code = reconcileOtp(e.currentTarget, 'totp', (e as unknown as InputEvent).isComposing))}
-					oncompositionend={(e) => (code = reconcileOtp(e.currentTarget, 'totp', false))}
-					required
-				/>
-			</label>
+			<p class="step">{t('account.setup.scanStep3')}</p>
+			<OtpField label={attrs.label} name="code" bind:value={code} clean={(el, composing) => reconcileOtp(el, 'totp', composing)} required />
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
-			<Button type="submit" variant="primary" busy={busy} disabled={!otpComplete(code, 'totp')}
+			<Button type="submit" variant="primary" wide busy={busy} disabled={!otpComplete(code, 'totp')}
 				>{t('account.setup.turnOn')}</Button
 			>
 		</form>
@@ -244,14 +221,7 @@
 			</p>
 			<form onsubmit={enableEmail}>
 				{#if !forced}
-					<Field
-						label={t('account.field.password')}
-						type="password"
-						name="password"
-						autocomplete="current-password"
-						bind:value={password}
-						required
-					/>
+					<PasswordField label={t('account.field.password')} name="password" autocomplete="current-password" bind:value={password} required />
 				{/if}
 				{#if error}<p class="error" role="alert">{error}</p>{/if}
 				<Button type="submit" variant="primary" busy={busy} disabled={!forced && !password}
@@ -279,14 +249,7 @@
 					required
 				/>
 				{#if !forced}
-					<Field
-						label={t('account.field.password')}
-						type="password"
-						name="password"
-						autocomplete="current-password"
-						bind:value={password}
-						required
-					/>
+					<PasswordField label={t('account.field.password')} name="password" autocomplete="current-password" bind:value={password} required />
 				{/if}
 				{#if error}<p class="error" role="alert">{error}</p>{/if}
 				<Button type="submit" variant="primary" busy={busy}>{t('account.setup.sendCode')}</Button>
@@ -297,24 +260,50 @@
 </div>
 
 <style>
-	/* The two choices are equal: hairline rows, no box, no primary (#106). */
-	.choices {
-		list-style: none;
-		margin: 0;
-		padding: 0;
+	.twofactor {
+		display: grid;
+		gap: var(--space-4);
 	}
-	.choices li {
+	.twofactor :global(form) {
+		display: grid;
+		gap: var(--space-4);
+	}
+	h2 {
+		margin: 0;
+		font-size: var(--font-size-l);
+		font-weight: var(--weight-heavy);
+	}
+	h2:focus {
+		outline: none;
+	}
+	.lead,
+	p {
+		margin: 0;
+	}
+	.hint,
+	.step {
+		color: var(--readable-muted);
+		font-size: var(--font-size-s);
+	}
+	.scan {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-4);
+		align-items: center;
+	}
+	.qr {
+		flex: none;
+		width: 8.25rem;
+	}
+	.key {
+		flex: 1;
+		min-width: 10rem;
 		display: grid;
 		gap: var(--space-1);
 		justify-items: start;
-		padding-block: var(--space-3);
-	}
-	.choices li + li {
-		border-top: 1px solid var(--hair);
-	}
-	.hint {
-		color: var(--readable-muted);
 		font-size: var(--font-size-s);
+		line-height: var(--line-body);
+		color: var(--readable-muted);
 	}
 	.error {
 		margin: 0;
@@ -324,8 +313,10 @@
 		font-weight: var(--weight-medium);
 	}
 	.secret {
-		font-size: var(--font-size-m);
-		letter-spacing: 0.04em;
+		font-size: var(--font-size-s);
+		font-weight: var(--weight-bold);
+		letter-spacing: 0.06em;
+		color: var(--text);
 		word-break: break-all;
 	}
 </style>

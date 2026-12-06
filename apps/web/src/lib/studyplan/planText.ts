@@ -1,8 +1,8 @@
 // The study plan's words (#226): every line the page, the widget and the week line show, from a loaded plan. Pure
 // apart from the catalogue; the components only lay these out.
 
-import { t } from '$lib/i18n';
-import { formatDay, formatNumber } from '$lib/i18n/format';
+import { t } from '#lib/i18n/index.ts';
+import { formatDay, formatNumber } from '#lib/i18n/format.ts';
 import type { PlanPace, PlanStatus } from './pace';
 import type { PlanTarget } from './load';
 
@@ -33,9 +33,8 @@ export function statusText(status: PlanStatus): string {
 	return STATUS[status]();
 }
 
-/** statusTone: how the verdict is coloured (a Chip tone). */
-export function statusTone(status: PlanStatus): 'good' | 'accent' | 'neutral' {
-	if (status === 'reached' || status === 'ahead' || status === 'on-track') return 'good';
+/** statusTone: how the verdict's tag is drawn (a Tag tone): the accent while the plan needs a look, else muted. */
+export function statusTone(status: PlanStatus): 'accent' | 'neutral' {
 	return status === 'behind' || status === 'passed' ? 'accent' : 'neutral';
 }
 

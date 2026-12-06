@@ -15,9 +15,9 @@ import {
 	type Candidate,
 	type DayCounts,
 	type LimitPair
-} from '$lib/studycore/limits';
-import type { StudyContext } from '$lib/studycore/studyContext';
-import type { StudyCard, StudyCardKind } from '$lib/studycore/types';
+} from '#lib/studycore/limits.ts';
+import type { StudyContext } from '#lib/studycore/studyContext.ts';
+import type { StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
 
 /** What the builder reads of a study context: the limit rows and the vacation flag. */
 export type QueueContext = Pick<StudyContext, 'limits' | 'vacationToday'>;

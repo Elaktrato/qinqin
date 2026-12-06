@@ -1,19 +1,19 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 
 // Sign-in providers on the sign-in page (#337): the buttons, leaving for the
 // provider with the binding kept, and the return with #oidc=<handoff>.
-vi.mock('$lib/api/account', () => ({ getAuthOptions: vi.fn() }));
-vi.mock('$lib/api/mfa', () => ({ mfaSendEmail: vi.fn(), emailLoginStart: vi.fn() }));
-vi.mock('$lib/api/oidc', () => ({ startProviderSignIn: vi.fn(), completeProvider: vi.fn() }));
+vi.mock('#lib/api/account.ts', () => ({ getAuthOptions: vi.fn() }));
+vi.mock('#lib/api/mfa.ts', () => ({ mfaSendEmail: vi.fn(), emailLoginStart: vi.fn() }));
+vi.mock('#lib/api/oidc.ts', () => ({ startProviderSignIn: vi.fn(), completeProvider: vi.fn() }));
 const shell = vi.hoisted(() => ({ on: false }));
-vi.mock('$lib/native/shell', () => ({ isShell: () => shell.on }));
+vi.mock('#lib/native/shell.ts', () => ({ isShell: () => shell.on }));
 
-import { getAuthOptions } from '$lib/api/account';
-import { completeProvider, startProviderSignIn } from '$lib/api/oidc';
-import { OIDC_FLOW_KEY } from '$lib/account/oidcFlow';
+import { getAuthOptions } from '#lib/api/account.ts';
+import { completeProvider, startProviderSignIn } from '#lib/api/oidc.ts';
+import { OIDC_FLOW_KEY } from '#lib/account/oidcFlow.ts';
 import Page from './+page.svelte';
 
 let ctx: TestContext;
@@ -58,7 +58,7 @@ describe('the return from the provider', () => {
 	it('completes with the kept binding, signs in, and strips the fragment', async () => {
 		sessionStorage.setItem(OIDC_FLOW_KEY, JSON.stringify({ binding: 'bind-1', pending: { kind: 'signIn' } }));
 		history.replaceState(null, '', '/login#oidc=handoff-1');
-		const body = { status: 'ok', token: 'tok', user: {} };
+		const body = { status: 'ok', session: 'k'.repeat(32), user: {} };
 		vi.mocked(completeProvider).mockResolvedValue(body as never);
 		render(Page, { context: ctx.context });
 		await waitFor(() => expect(ctx.app.auth.completeLogin).toHaveBeenCalledWith(body));

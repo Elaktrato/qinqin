@@ -1,8 +1,8 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Entry, Sentence } from '$lib/api/types';
+import type { Entry, Sentence } from '#lib/api/types.ts';
 import type { FlowItem } from '../session/cardFlow';
-import { clozePrompt } from '$lib/exercises/cloze';
+import { clozePrompt } from '#lib/exercises/cloze.ts';
 
 import ClozeCard from './ClozeCard.svelte';
 import CardHarness from '../face/testing/CardHarness.svelte';
@@ -145,6 +145,14 @@ describe('ClozeCard (choose)', () => {
 		expect(onDone.mock.calls[0][0].meta.mistakes).toBe(1);
 	});
 
+	it('after a wrong pick the right choice and the pick say so in their names, never colour alone (CardCloze)', async () => {
+		setup({ mode: 'choose', choices });
+		await fireEvent.click(screen.getByRole('button', { name: /朋友/ }));
+		expect(screen.getByRole('button', { name: '喜欢, right answer' })).toBeTruthy();
+		expect(screen.getByRole('button', { name: '朋友, your answer, wrong' })).toBeTruthy();
+		expect(document.querySelector('.choice-grid')?.getAttribute('aria-label')).toBe('Choices');
+	});
+
 	it('keeps the translation visible and the reading hidden until done', () => {
 		setup({ mode: 'choose', choices });
 		expect(screen.getByText('I like tea, he does too.')).toBeTruthy();
@@ -217,7 +225,7 @@ describe('ClozeCard on the open page (#101)', () => {
 
 describe('ClozeCard with pinyin hidden (#284)', () => {
 	it('the answer shows no sentence pinyin while pinyin is hidden, and shows it by default', async () => {
-		const { testContext, updateWorkspaces } = await import('$lib/testing/context');
+		const { testContext, updateWorkspaces } = await import('#lib/testing/context.ts');
 		const ctx = testContext();
 		const ws = { id: 4, language: 'zh', name: '', settings: { romanisation: { pinyin: 'never' } }, updatedAt: 't' };
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));

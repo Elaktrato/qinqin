@@ -27,6 +27,7 @@ import (
 	"qinqin/internal/auth"
 	"qinqin/internal/classes"
 	"qinqin/internal/model"
+	"qinqin/internal/notify"
 )
 
 // The roles and states as the API spells them (the database spells the
@@ -372,6 +373,11 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	}
 	if n, _ := res.RowsAffected(); n == 0 {
 		return ErrNotFound
+	}
+	// The inbox items about the group's challenges, announcements, shared decks
+	// and notes (#365), before those rows go.
+	if err := notify.ForgetGroup(ctx, tx, id); err != nil {
+		return err
 	}
 	res, err = tx.ExecContext(ctx, `DELETE FROM group_members WHERE group_id = ?`, id)
 	if err != nil {

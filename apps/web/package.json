@@ -4,36 +4,40 @@
 	"private": true,
 	"license": "MIT",
 	"type": "module",
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && tsc -p e2e",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && tsc -p src/service-worker && tsc -p e2e",
 		"test": "vitest run",
-		"e2e": "playwright test -c e2e"
+		"e2e": "playwright test -c e2e",
+		"e2e:baselines": "playwright test -c e2e --project=screenshots --update-snapshots=changed",
+		"speaking-lab": "vite --config speaking-lab/vite.config.ts"
 	},
 	"devDependencies": {
-		"@playwright/test": "1.63.0",
-		"@sveltejs/adapter-static": "^3.0.11",
-		"@sveltejs/kit": "^2.70.4",
+		"@axe-core/playwright": "4.14.0",
+		"@playwright/test": "1.65.2",
+		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/kit": "^3.5.0",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@testing-library/svelte": "^5.4.2",
 		"@types/node": "^26.6.11",
-		"fake-indexeddb": "6.2.8",
+		"fake-indexeddb": "6.2.9",
 		"hanzi-writer-data": "^2.0.1",
 		"jsdom": "^31.0.1",
-		"svelte": "^5.59.2",
-		"svelte-check": "^4.7.8",
-		"typescript": "^5.9.3",
-		"vite": "^7.3.8",
+		"svelte": "^5.60.2",
+		"svelte-check": "^4.7.9",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.1",
 		"vitest": "^5.1.2"
-	},
-	"overrides": {
-		"@sveltejs/vite-plugin-svelte": "^6.2.4"
 	},
 	"dependencies": {
 		"hanzi-writer": "^3.7.3",
 		"opencc-js": "^1.4.2",
-		"ts-fsrs": "^5.4.2",
+		"ts-fsrs": "^6.0.1",
 		"uqr": "0.1.3"
 	}
 }

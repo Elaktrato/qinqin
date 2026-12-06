@@ -3,7 +3,7 @@
 // the `?` overlay and Settings → Keyboard list them. A new shortcut is a line here and in the fixture.
 // Widget keys (Escape closing a dialog, arrows in a tablist, Enter submitting a form) are not shortcuts.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 
 export type ScopeId = 'global' | 'study' | 'study.flip' | 'study.grade' | 'study.tone' | 'study.tiles' | 'choice' | 'reader';
 

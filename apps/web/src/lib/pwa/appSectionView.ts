@@ -2,9 +2,9 @@
 // "Clear offline data" button deletes.
 
 import { cleanupPartitions, type CachesLike } from './partitions';
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import { formatBytes } from './install';
-import { clearPackages } from '$lib/packages/store';
+import { clearPackages } from '#lib/packages/store.ts';
 import { clearReceipts } from './prepareOffline';
 import type { OfflineState } from './offlineState.svelte';
 

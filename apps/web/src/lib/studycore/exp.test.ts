@@ -16,11 +16,11 @@ import {
 } from './exp';
 import streakFixture from '../../../../../docs/contracts/scheduler/streak.json';
 import xpFixture from '../../../../../docs/contracts/scheduler/xp.json';
-import { studyDay, type ZoneChange } from '$lib/time/studyDay';
+import { studyDay, type ZoneChange } from '#lib/time/studyDay.ts';
 import type { ReviewEvent, ReviewGrade, StudyCardKind } from './types';
-import { grammarPayload } from '$lib/events/eventPayloads';
+import { grammarPayload } from '#lib/events/eventPayloads.ts';
 import { parseGrammarRun, type GrammarRun } from './grammarRuns';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 // Read with JSON.parse, not imported: a JSON import turns 1e999 into null, the
 // fixture means Infinity (what JSON.parse makes of a stored 1e999).
@@ -42,7 +42,7 @@ function ev(
 
 describe('BASE_XP', () => {
 	it('has the per-kind base values', () => {
-		expect(BASE_XP).toEqual({ vocab: 10, sentence: 15, writing: 20, tone: 8, reverse: 10, cloze: 15, read: 15, listening: 10, dictation: 10 });
+		expect(BASE_XP).toEqual({ vocab: 10, sentence: 15, writing: 20, tone: 8, reverse: 10, cloze: 15, read: 15, listening: 10, dictation: 10, speaking: 10 });
 	});
 });
 
@@ -104,7 +104,7 @@ describe('xpByKind', () => {
 			ev(3, '2026-01-02T01:00:00Z', 1, 'writing')
 		];
 		const by = xpByKind(r);
-		expect(by).toEqual({ vocab: 20, sentence: 0, writing: 45, tone: 0, reverse: 0, cloze: 0, read: 0, listening: 0, dictation: 0 });
+		expect(by).toEqual({ vocab: 20, sentence: 0, writing: 45, tone: 0, reverse: 0, cloze: 0, read: 0, listening: 0, dictation: 0, speaking: 0 });
 		expect(xpFromReviews(r, UTC.dayOf) - (by.vocab + by.sentence + by.writing + by.tone)).toBe(20);
 	});
 });

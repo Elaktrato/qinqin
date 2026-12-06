@@ -1,12 +1,21 @@
 // FSRS parameter sets: validation, the stored row shapes and Anki's
 // comma-separated weight string. Weights are valid only when they pass
 // ts-fsrs's own check and sit inside its clamp ranges; out-of-range
-// values are rejected, never silently clipped (migrateParameters clips).
+// values are rejected, never silently clipped (migrate clips).
 
-import { CLAMP_PARAMETERS, checkParameters, default_w, migrateParameters } from 'ts-fsrs';
-import { t } from '$lib/i18n';
+import { CLAMP_PARAMETERS, checkParameters, default_w } from 'ts-fsrs';
+import { clipFSRS6Parameters, migrateFSRS6Parameters } from 'ts-fsrs/models/fsrs-6';
+import { t } from '#lib/i18n/index.ts';
 
 export const DEFAULT_W: readonly number[] = default_w;
+
+/**
+ * migrate fills a 17- or 19-number list up to FSRS-6's 21 weights, clipping into the clamp ranges first: what
+ * ts-fsrs 5's migrateParameters did in one step (ts-fsrs 6 split it into clip and migrate).
+ */
+function migrate(w: number[]): number[] {
+	return migrateFSRS6Parameters(clipFSRS6Parameters(w));
+}
 
 
 export interface ParamSet {
@@ -31,7 +40,7 @@ type Checked = { ok: true; w: number[] } | { ok: false; error: string };
 
 /**
  * checkWeights validates 17, 19 or 21 raw numbers. The raw values are
- * compared with the clamp ranges, so a value that migrateParameters
+ * compared with the clamp ranges, so a value that clipFSRS6Parameters
  * would clip is reported with its 1-based position instead.
  */
 export function checkWeights(raw: unknown): Checked {
@@ -61,7 +70,7 @@ export function checkWeights(raw: unknown): Checked {
 export function validWeights(raw: unknown): number[] | null {
 	const checked = checkWeights(raw);
 	if (!checked.ok) return null;
-	const migrated = migrateParameters(checked.w);
+	const migrated = migrate(checked.w);
 	return migrated.length === 21 ? migrated : null;
 }
 
@@ -104,10 +113,10 @@ export function parseWeightString(s: string): Checked {
 	const checked = checkWeights(tokens.map(Number));
 	if (!checked.ok) return checked;
 	const raw = checked.w;
-	const migrated = migrateParameters(raw);
+	const migrated = migrate(raw);
 	const ranges = CLAMP_PARAMETERS(2, true);
 	// ts-fsrs converts w4..w6 of a 17-number list on purpose; every other
-	// typed weight must come back unchanged (migrateParameters clips silently).
+	// typed weight must come back unchanged (migrate clips silently).
 	const converted = raw.length === 17 ? [4, 5, 6] : [];
 	for (let i = 0; i < raw.length; i++) {
 		if (converted.includes(i)) continue;

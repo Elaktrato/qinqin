@@ -52,6 +52,37 @@ export function addScopedDictionary(
 	return uploadWithProgress<ScopedDictionary>(base, form, opts);
 }
 
+/** What the server read back from a Yomitan file before anything is installed (#366, the dry run). */
+export interface DictionaryCheck {
+	format: string;
+	name: string;
+	version: string;
+	/** the language the import would store: the chosen one, else the file's */
+	language: string;
+	/** the file's own language ('' when it names none) */
+	fileLanguage: string;
+	license: string;
+	attribution: string;
+	terms: number;
+	kanji: number;
+	/** what it would count towards the installer's storage */
+	bytes: number;
+	fits: boolean;
+}
+
+/** Reads a Yomitan zip back without installing it (`<base>/check`, the import's dry run); it stores nothing. */
+export function checkScopedDictionary(
+	base: string,
+	file: File,
+	language: string,
+	opts: { onProgress?: (p: UploadProgress) => void; signal?: AbortSignal } = {}
+): Promise<DictionaryCheck> {
+	const form = new FormData();
+	if (language) form.append('language', language);
+	form.append('pack', file, file.name);
+	return uploadWithProgress<DictionaryCheck>(`${base}/check`, form, opts);
+}
+
 export async function removeScopedDictionary(base: string, id: number): Promise<void> {
 	await api(`${base}/${id}`, { method: 'DELETE' });
 }

@@ -2,12 +2,12 @@
 	// Search your own content (#308): under the dictionary's results, the learner's journal entries, books,
 	// notes and own sentences that hold the query (docs/contracts/search/). Counts per source are the filter;
 	// a result opens at its place. State is this component's own (record 0009); the rules live in ./own.ts.
-	import { searchOwn, OWN_SOURCES, type OwnAnswer, type OwnResult, type OwnSource } from '$lib/api/ownSearch';
-	import { errorText } from '$lib/api/apiErrors';
-	import { t, type MessageKey } from '$lib/i18n';
-	import { formatList, formatNumber } from '$lib/i18n/format';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import Button from '$lib/ui/Button.svelte';
+	import { searchOwn, OWN_SOURCES, type OwnAnswer, type OwnResult, type OwnSource } from '#lib/api/ownSearch.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t, type MessageKey } from '#lib/i18n/index.ts';
+	import { formatList, formatNumber } from '#lib/i18n/format.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import Button from '#lib/ui/Button.svelte';
 	import { groups, ownHref, segments } from './own';
 
 	let { query, workspaceId, language }: { query: string; workspaceId: number | null; language: string | null } =

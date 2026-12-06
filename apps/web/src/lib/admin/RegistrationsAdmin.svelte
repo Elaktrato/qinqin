@@ -1,13 +1,14 @@
 <script lang="ts">
-	// Settings → Admin → Sign-ups (#321): the sign-ups waiting for approval, with Approve and Deny. A waiting
-	// sign-up is no account: nothing exists for the person until it is approved.
+	// Server admin → Sign-up → Waiting for approval (#321; AdminSignup board, #367): the sign-ups waiting for approval,
+	// each a row with Approve and Deny as text. A waiting sign-up is no account: nothing exists for the person until
+	// it is approved.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { getAuthSettings } from '$lib/api/adminSettings';
-	import { adminGroups, type AdminGroup } from '$lib/api/groups';
-	import { listRegistrations, type RegistrationRequest } from '$lib/api/registrations';
-	import { t } from '$lib/i18n';
-	import { Button, Section } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { getAuthSettings } from '#lib/api/adminSettings.ts';
+	import { adminGroups, type AdminGroup } from '#lib/api/groups.ts';
+	import { listRegistrations, type RegistrationRequest } from '#lib/api/registrations.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Row, SectionHeading } from '#lib/ui/index.ts';
 	import DecideSignUpDialog from './DecideSignUpDialog.svelte';
 	import { decidedText, registrationRows } from './registrationsView';
 
@@ -55,8 +56,8 @@
 	}
 </script>
 
-<Section title={t('admin.signups.title')}>
-	<p class="muted">{t('admin.signups.intro')}</p>
+<section aria-labelledby="signups-waiting">
+	<SectionHeading text={t('admin.signups.title')} id="signups-waiting" />
 	{#if loaded && !approvalMode}<p class="muted" role="note">{t('admin.signups.notInApproval')}</p>{/if}
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	<p class="ok" role="status">{status}</p>
@@ -64,17 +65,15 @@
 		<ul class="rows" aria-label={t('admin.signups.title')}>
 			{#each rows as row (row.id)}
 				<li>
-					<div class="what">
-						<span class="name">{row.username}</span>
-						<span class:muted={!row.hasEmail}>{row.email}</span>
-						<span class="muted">{row.when}</span>
-						{#if row.group}<span class="muted">{t('admin.signups.groupChip', { group: row.group })}</span>{/if}
-					</div>
+					<Row
+						label={row.username}
+						sub={[row.email, row.when, row.group ? t('admin.signups.groupChip', { group: row.group }) : ''].filter(Boolean).join(' · ')}
+					/>
 					<div class="actions">
-						<Button variant="primary" aria-label={t('admin.signups.approveNamed', { username: row.username })}
-							onclick={() => open('approve', row.id)}>{t('admin.signups.approve')}</Button
+						<Button variant="plain" aria-label={t('admin.signups.approveNamed', { username: row.username })} onclick={() => open('approve', row.id)}
+							>{t('admin.signups.approve')}</Button
 						>
-						<Button aria-label={t('admin.signups.denyNamed', { username: row.username })} onclick={() => open('deny', row.id)}
+						<Button variant="plain" tone="muted" aria-label={t('admin.signups.denyNamed', { username: row.username })} onclick={() => open('deny', row.id)}
 							>{t('admin.signups.deny')}</Button
 						>
 					</div>
@@ -84,49 +83,40 @@
 	{:else if loaded && !error}
 		<p class="muted">{t('admin.signups.none')}</p>
 	{/if}
-</Section>
+</section>
 
 {#if deciding}
 	<DecideSignUpDialog kind={deciding.kind} request={deciding.request} {groups} {mailConfigured} onclose={closed} />
 {/if}
 
 <style>
+	section {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-2);
+		margin-bottom: var(--space-5);
+	}
+
 	.rows {
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		display: grid;
-		gap: var(--space-4);
-	}
-
-	.rows li {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		align-items: center;
-		justify-content: space-between;
-	}
-
-	.what {
-		display: grid;
-		gap: var(--space-1);
-		min-width: 0;
-		max-width: 100%;
-		overflow-wrap: anywhere;
-	}
-
-	.name {
-		font-weight: var(--weight-strong);
 	}
 
 	.actions {
 		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
+		justify-content: flex-end;
+		gap: var(--space-1);
 	}
 
 	.muted {
+		margin: 0;
 		color: var(--readable-muted);
+		font-size: var(--font-size-s);
+	}
+
+	.ok {
+		margin: 0;
 	}
 
 	.ok:empty {
@@ -134,8 +124,7 @@
 	}
 
 	.error {
+		margin: 0;
 		color: var(--readable-bad);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
 	}
 </style>

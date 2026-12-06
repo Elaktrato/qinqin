@@ -1,11 +1,12 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
+	import { SectionHeading } from '#lib/ui/index.ts';
 	import type { WidgetStatus } from './types';
 
 	// The shared frame of every widget: an unboxed group (design §5: a box
-	// needs a reason; space groups the widgets), a small sentence-case
-	// heading, optional header actions and the states a widget passes through. A widget owns its data and tells the card which
+	// needs a reason; space groups the widgets), the section heading
+	// (SectionHeading, v0.11.0 HomeWidgets board, #358), optional header actions and the states a widget passes through. A widget owns its data and tells the card which
 	// state it is in; only `ready` renders the widget's own content.
 
 	interface Props {
@@ -43,10 +44,7 @@
 </script>
 
 <section class="widget-card" aria-labelledby={headingId}>
-	<header class="head">
-		<h2 id={headingId}>{title}</h2>
-		{@render actions?.()}
-	</header>
+	<SectionHeading id={headingId} text={title} {actions} />
 
 	{#if status === 'no-workspace'}
 		<p class="hint">{noWorkspaceText}</p>
@@ -79,21 +77,6 @@
 		box-sizing: border-box;
 		height: 100%;
 		min-width: 0;
-	}
-
-	.head {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.5rem 1rem;
-	}
-
-	h2 {
-		margin: 0;
-		font-size: var(--font-size-s);
-		font-weight: var(--weight-medium);
-		color: var(--readable-muted);
 	}
 
 	.hint {

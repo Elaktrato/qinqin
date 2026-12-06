@@ -6,7 +6,7 @@
 // kana, deinflection) stays language code. The Go table is
 // server/internal/lang/profile.go; both are pinned to the fixture.
 
-import type { StudyCardKind } from '$lib/studycore/types';
+import type { StudyCardKind } from '#lib/studycore/types.ts';
 
 export type Script = 'han' | 'latin' | 'other';
 export type PracticeMode = 'decks' | 'levels' | 'characterMap';
@@ -33,7 +33,7 @@ export interface LanguageProfile {
 }
 
 const ALL_PRACTICE: readonly PracticeMode[] = ['decks', 'levels', 'characterMap'];
-const PLAIN_KINDS: readonly StudyCardKind[] = ['vocab', 'sentence', 'reverse', 'cloze', 'read', 'listening', 'dictation'];
+const PLAIN_KINDS: readonly StudyCardKind[] = ['vocab', 'sentence', 'reverse', 'cloze', 'read', 'listening', 'dictation', 'speaking'];
 
 /** The profiles in the fixture's order; the fallback is last. */
 export const PROFILES: readonly LanguageProfile[] = [
@@ -47,7 +47,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		strokes: true,
 		kana: false,
 		variants: true,
-		cardKinds: ['vocab', 'sentence', 'writing', 'tone', 'reverse', 'cloze', 'read', 'listening', 'dictation'],
+		cardKinds: ['vocab', 'sentence', 'writing', 'tone', 'reverse', 'cloze', 'read', 'listening', 'dictation', 'speaking'],
 		practiceModes: ALL_PRACTICE,
 		writingSystems: []
 	},
@@ -61,7 +61,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		strokes: false,
 		kana: true,
 		variants: false,
-		cardKinds: ['vocab', 'sentence', 'writing', 'reverse', 'cloze', 'read', 'listening', 'dictation'],
+		cardKinds: ['vocab', 'sentence', 'writing', 'reverse', 'cloze', 'read', 'listening', 'dictation', 'speaking'],
 		practiceModes: ALL_PRACTICE,
 		writingSystems: ['hiragana', 'katakana']
 	},

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { defaultSetup, type StudySetup } from './setup';
-import type { OptInKind } from '$lib/studycore/types';
-import { chipPatch, hiddenTypesText, noteText, summaryLine, todayLine, toggleChip, visibleChips } from './studyModalView';
+import type { OptInKind } from '#lib/studycore/types.ts';
+import { chipPatch, hiddenTypesText, noteText, startLength, toggleChip, visibleChips, whatLine } from './studyModalView';
 
 const none = new Set<OptInKind>();
 const reverseOn = new Set<OptInKind>(['reverse']);
@@ -59,15 +59,17 @@ describe('toggleChip', () => {
 });
 
 describe('the lines', () => {
-	it('words the summary of decks and of a level', () => {
-		expect(summaryLine({ mode: 'decks', due: 12, fresh: 8, decks: 4, scheme: null, level: null })).toBe('12 due · 8 new · 4 decks');
-		expect(summaryLine({ mode: 'decks', due: 0, fresh: 1, decks: 1, scheme: null, level: null })).toBe('0 due · 1 new · 1 deck');
-		expect(summaryLine({ mode: 'levels', due: 12, fresh: 8, decks: 4, scheme: 'HSK', level: '2' })).toBe('HSK 2 · 12 due · 8 new');
+	it('words the What row: the decks chosen of all, every deck, or the level (#358)', () => {
+		expect(whatLine({ mode: 'decks', decks: 3, allDecks: 4, scheme: null, level: null })).toBe('My decks · 3 of 4');
+		expect(whatLine({ mode: 'decks', decks: 4, allDecks: 4, scheme: null, level: null })).toBe('All my decks');
+		expect(whatLine({ mode: 'levels', decks: 1, allDecks: 4, scheme: 'HSK 3.0', level: '3' })).toBe('HSK 3.0 · 3');
+		expect(whatLine({ mode: 'levels', decks: 1, allDecks: 4, scheme: null, level: null })).toBe('Choose a level');
 	});
-	it('words this session, or why nothing can start', () => {
-		expect(todayLine(20, '')).toBe('This session: 20 cards');
-		expect(todayLine(1, '')).toBe('This session: 1 card');
-		expect(todayLine(0, 'Nothing is due.')).toBe('Nothing is due.');
+	it('offers today’s plan and all of it, each with its count (#358)', () => {
+		expect(startLength(20, 64)).toEqual([
+			{ value: 'planned', label: 'Today’s plan · 20' },
+			{ value: 'all', label: 'All due · 64' }
+		]);
 	});
 	it('says what a repair changed', () => {
 		expect(noteText(['levelGone'])).toBe('Your level is no longer installed; studying your decks instead.');

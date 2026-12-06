@@ -1,12 +1,13 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
+	import { isImeKey } from '#lib/ui/ime.ts';
 	// "Your note" on the entry page: one plain-text note per entry in the
 	// current workspace. Rendered with text interpolation only, never as HTML.
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import type { Note } from './notes';
 	import { canSave, counterText, isOverCap, type NoteView } from './noteEditor';
 	import { deleteNote, loadNote, saveNote } from './store';
+	import { Button, ConfirmSheet, Field, IconButton, Section, Skeleton, StateNote } from '#lib/ui/index.ts';
 
 	let { workspaceId, entryId }: { workspaceId: number | null; entryId: number } = $props();
 
@@ -15,7 +16,7 @@
 	let draft = $state('');
 	let busy = $state(false);
 	let actionError = $state('');
-	let textarea = $state<HTMLTextAreaElement | null>(null);
+	let textarea = $state<HTMLInputElement | HTMLTextAreaElement | undefined>(undefined);
 	let seq = 0;
 
 	// The shared mnemonic the text was copied from (#332, notes/README.md copiedFrom), or null.
@@ -92,105 +93,87 @@
 	}
 </script>
 
+<!-- Your note (#369: open style from the library): the section heading, the note as text with an edit icon and
+     Delete as red text confirmed in the sheet; editing is an underline text area with its counter. -->
 {#if workspaceId !== null}
-	<section class="entry-note" aria-labelledby="entry-note-heading">
-		<h2 id="entry-note-heading">{t('notes.title')}</h2>
-		{#if view === 'loading'}
-			<p class="hint">{t('notes.loading')}</p>
-		{:else if view === 'error'}
-			<p class="hint">{t('notes.loadFailed')}</p>
-			<button type="button" onclick={() => workspaceId !== null && load(workspaceId, entryId)}>{t('common.action.retry')}</button>
-		{:else if view === 'empty'}
-			<button type="button" onclick={startEdit}>{t('notes.add')}</button>
-		{:else if view === 'edit'}
-			<textarea
-				bind:this={textarea}
-				bind:value={draft}
-				aria-label={t('notes.title')}
-				aria-describedby="entry-note-counter"
-				rows="4"
-				onkeydown={onKey}
-			></textarea>
-			<p id="entry-note-counter" class="counter" class:over={isOverCap(draft)}>{counterText(draft)}</p>
-			<div class="buttons">
-				<button type="button" onclick={save} disabled={busy || !canSave(draft, note?.text ?? null)}>{t('common.action.save')}</button>
-				<button type="button" onclick={cancel} disabled={busy}>{t('common.action.cancel')}</button>
-			</div>
-		{:else if note}
-			<p class="note-text" data-testid="note-text">{note.text}</p>
-			{#if copiedFrom(note) !== null}
-				<p class="hint"><a href="#shared-note-{copiedFrom(note)}">{t('notes.copiedFrom')}</a></p>
-			{/if}
-			{#if view === 'confirmDelete'}
-				<p class="confirm">{t('notes.confirmDelete')}</p>
+	<div class="entry-note">
+		<Section title={t('notes.title')} headingId="entry-note-heading">
+			{#if view === 'loading'}
+				<Skeleton shape="text" count={2} label={t('notes.loading')} />
+			{:else if view === 'error'}
+				<StateNote kind="error" layout="inline" text={t('notes.loadFailed')}
+					action={{ label: t('common.action.retry'), onclick: () => workspaceId !== null && load(workspaceId, entryId) }} />
+			{:else if view === 'empty'}
+				<Button variant="plain" icon="add" onclick={startEdit}>{t('notes.add')}</Button>
+			{:else if view === 'edit'}
+				<Field
+					multiline
+					bind:element={textarea}
+					bind:value={draft}
+					label={t('notes.title')}
+					hideLabel
+					hint={isOverCap(draft) ? undefined : counterText(draft)}
+					error={isOverCap(draft) ? counterText(draft) : undefined}
+					onkeydown={onKey}
+				/>
 				<div class="buttons">
-					<button type="button" onclick={remove} disabled={busy}>{t('common.action.delete')}</button>
-					<button type="button" onclick={() => (view = 'show')} disabled={busy}>{t('notes.keep')}</button>
+					<Button variant="filled" onclick={save} disabled={busy || !canSave(draft, note?.text ?? null)}>{t('common.action.save')}</Button>
+					<Button variant="plain" tone="muted" onclick={cancel} disabled={busy}>{t('common.action.cancel')}</Button>
 				</div>
-			{:else}
+			{:else if note}
+				<div class="shown">
+					<p class="note-text" data-testid="note-text">{note.text}</p>
+					<IconButton icon="edit" label={t('notes.edit')} onclick={startEdit} />
+				</div>
+				{#if copiedFrom(note) !== null}
+					<p class="hint"><a href="#shared-note-{copiedFrom(note)}">{t('notes.copiedFrom')}</a></p>
+				{/if}
 				<div class="buttons">
-					<button type="button" aria-label={t('notes.edit')} onclick={startEdit}>{t('notes.editShort')}</button>
-					<button type="button" aria-label={t('notes.delete')} onclick={() => (view = 'confirmDelete')}>{t('common.action.delete')}</button>
+					<Button variant="plain" tone="danger" aria-label={t('notes.delete')} onclick={() => (view = 'confirmDelete')}>{t('common.action.delete')}</Button>
 				</div>
 			{/if}
-		{/if}
-		{#if actionError}
-			<p class="error" role="alert">{actionError}</p>
-		{/if}
-	</section>
+			{#if actionError}
+				<p class="error" role="alert">{actionError}</p>
+			{/if}
+		</Section>
+	</div>
+	<ConfirmSheet
+		open={view === 'confirmDelete'}
+		title={t('notes.confirmDelete')}
+		confirmLabel={t('common.action.delete')}
+		busy={busy}
+		oncancel={() => (view = 'show')}
+		onconfirm={() => void remove()}
+	/>
 {/if}
 
 <style>
-	.entry-note {
-		margin-top: 1.5rem;
+	.shown {
+		display: flex;
+		align-items: start;
+		gap: var(--space-2);
 	}
 	.note-text {
+		flex: 1 1 auto;
+		min-width: 0;
 		white-space: pre-wrap;
 		overflow-wrap: anywhere;
-		margin: 0 0 0.5rem;
-	}
-	textarea {
-		width: 100%;
-		box-sizing: border-box;
-		font: inherit;
-		padding: 0.5rem;
-		border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
-		border-radius: 0.4rem;
-		background: transparent;
-		color: inherit;
-	}
-	.counter {
-		margin: 0.25rem 0;
-		font-size: 0.85rem;
-		color: var(--readable-muted);
-	}
-	.counter.over {
-		color: var(--readable-bad);
-		opacity: 1;
+		margin: var(--space-2) 0 0;
 	}
 	.buttons {
 		display: flex;
-		gap: 0.5rem;
-	}
-	button {
-		font: inherit;
-		padding: 0.45rem 0.85rem;
-		border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
-		border-radius: 0.4rem;
-		background: transparent;
-		color: inherit;
-		cursor: pointer;
-	}
-	button:disabled {
-		opacity: 0.5;
-		cursor: default;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2) var(--space-3);
+		margin-top: var(--space-2);
 	}
 	.hint {
+		margin: var(--space-1) 0 0;
 		color: var(--readable-muted);
 	}
 	.error {
 		color: var(--readable-bad);
-		font-weight: 600;
+		font-weight: var(--weight-strong);
 		padding-inline-start: var(--space-2);
 		border-inline-start: 3px solid var(--bad);
 	}

@@ -11,11 +11,11 @@
 // is painted only once they are known (an offline start keeps the last
 // tokens instead of flashing the slot default).
 
-import { getThemes, type ListedTheme, type ThemePack, type ThemesAnswer } from '$lib/api/themes';
-import { listOwnThemes, type OwnThemes } from '$lib/api/ownThemes';
-import { ApiError } from '$lib/api/client';
+import { getThemes, type ListedTheme, type ThemePack, type ThemesAnswer } from '#lib/api/themes.ts';
+import { listOwnThemes, type OwnThemes } from '#lib/api/ownThemes.ts';
+import { ApiError } from '#lib/api/client.ts';
 import { OWN_PREFIX } from './editor';
-import { keyedData } from '$lib/sync/keyed';
+import { keyedData } from '#lib/sync/keyed.ts';
 import {
 	APPEARANCE_KEY,
 	highContrast,

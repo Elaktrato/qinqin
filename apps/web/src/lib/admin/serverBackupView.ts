@@ -1,5 +1,5 @@
 // Pure logic of Settings -> Admin -> Backup.
-import { t, type MessageKey } from '$lib/i18n';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 
 function part(id: string, label: MessageKey, hint: MessageKey): { id: string; readonly label: string; readonly hint: string } {
 	return {
@@ -23,10 +23,6 @@ export const PARTS: ReadonlyArray<{ id: string; readonly label: string; readonly
 /** Which parts the request names: all four are the default. */
 export function includeBody(selected: ReadonlySet<string>): string[] {
 	return PARTS.map((p) => p.id).filter((id) => selected.has(id));
-}
-
-export function canCreate(selected: ReadonlySet<string>, password: string, busy: boolean, needsCode = false, code = ''): boolean {
-	return !busy && selected.size > 0 && password !== '' && (!needsCode || code.trim() !== '');
 }
 
 const TEXT: Record<string, MessageKey> = {

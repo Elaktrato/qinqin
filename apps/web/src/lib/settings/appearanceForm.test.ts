@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { ListedTheme } from '$lib/api/themes';
-import { DEFAULT_APPEARANCE, parseAppearance } from '$lib/theme/appearance';
-import { FALLBACK_THEMES } from '$lib/theme/fallback';
+import type { ListedTheme } from '#lib/api/themes.ts';
+import { DEFAULT_APPEARANCE, parseAppearance } from '#lib/theme/appearance.ts';
+import { FALLBACK_THEMES } from '#lib/theme/fallback.ts';
 import { accentOptions, changeFrom, isDirty, previewOf, slotThemeGroups } from './appearanceForm';
 
 const t = (id: string, scheme: 'light' | 'dark', family: string, name = id): ListedTheme => ({
@@ -87,8 +87,17 @@ describe('changeFrom / isDirty / previewOf', () => {
 			letterSpacing: 'normal',
 			wordSpacing: 'normal',
 			contrast: 'system',
-			readingRuler: false
+			readingRuler: false,
+			koi: true,
+			waterMotion: true
 		});
+	});
+
+	it('a water switch is a change of its own (#357)', () => {
+		const saved = parseAppearance(null);
+		expect(changeFrom({ ...saved, koi: false }, saved)).toEqual({ koi: false });
+		expect(changeFrom({ ...saved, waterMotion: false }, saved)).toEqual({ waterMotion: false });
+		expect(isDirty({ ...saved, koi: false }, saved)).toBe(true);
 	});
 
 	it('a reading setting is a change of its own (#234)', () => {

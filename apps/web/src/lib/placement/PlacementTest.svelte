@@ -4,9 +4,9 @@
 	// algorithm is pure (./placement.ts); this component only asks, shows and
 	// reports the confirmed level (a position in `levels`) through
 	// `onconfirm`. Nothing is written here.
-	import { t } from '$lib/i18n';
-	import { Button, Select } from '$lib/ui';
-	import type { EntryBase } from '$lib/api/types';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Select } from '#lib/ui/index.ts';
+	import type { EntryBase } from '#lib/api/types.ts';
 	import SelfAssessQuestion from './SelfAssessQuestion.svelte';
 	import { newMarks, rangeEntries, type LevelMembers } from './declare';
 	import { answer, currentItem, placementResult, startPlacement, type PlacementState } from './placement';

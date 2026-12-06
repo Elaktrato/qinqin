@@ -27,7 +27,7 @@ beforeEach(() => {
 	vi.stubGlobal('localStorage', memoryStorage());
 	me = user(1);
 	const deps = fakeDeps({
-		'POST /api/auth/login': () => ({ status: 'ok', token: 'tok-1' }),
+		'POST /api/auth/login': () => ({ status: 'ok', session: 'tok-1' }),
 		'GET /api/auth/me': () => me,
 		'POST /api/auth/logout': () => undefined
 	});
@@ -50,7 +50,8 @@ describe('the session follows the token', () => {
 	});
 
 	it('a stored token gets a session at once and adopts the user when `me` answers', async () => {
-		localStorage.setItem('qinqin.token', 'stored');
+		// A cookie session's key (#377); a legacy qinqin.token first waits for its move to the cookie.
+		localStorage.setItem('qinqin.sessionKey', 'stored');
 		const loading = app.auth.loadMe();
 		const first = app.session;
 		expect(first?.user).toBeNull();
@@ -99,7 +100,7 @@ describe('the session follows the token', () => {
 		const ended: SessionEndReason[] = [];
 		first.onDispose((reason) => ended.push(reason));
 		me = user(2);
-		localStorage.setItem('qinqin.token', 'tok-2');
+		localStorage.setItem('qinqin.sessionKey', 'tok-2');
 		await app.auth.loadMe();
 		expect(ended).toEqual(['switched']);
 		expect(app.session).not.toBe(first);
@@ -129,7 +130,7 @@ describe('the session follows the token', () => {
 	it('a new token for the same user (another tab) keeps the session', async () => {
 		await app.auth.login('u1', 'pw');
 		const first = app.session!;
-		localStorage.setItem('qinqin.token', 'tok-1b');
+		localStorage.setItem('qinqin.sessionKey', 'tok-1b');
 		await app.auth.loadMe();
 		expect(app.session).toBe(first);
 		expect(first.alive).toBe(true);
@@ -140,7 +141,7 @@ describe('the session follows the token', () => {
 		await app.auth.login('u1', 'pw');
 		const first = app.session!;
 		me = user(2);
-		localStorage.setItem('qinqin.token', 'tok-2');
+		localStorage.setItem('qinqin.sessionKey', 'tok-2');
 		const loading = app.auth.loadMe();
 		// Not yet known: the session stays until `me` answers.
 		expect(app.session).toBe(first);

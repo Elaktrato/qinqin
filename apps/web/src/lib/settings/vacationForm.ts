@@ -1,9 +1,9 @@
 // Texts and small rules of the vacation settings (pure; the component is thin).
 
-import { t, type MessageKey } from '$lib/i18n';
-import { formatDay } from '$lib/i18n/format';
-import type { StudyDay } from '$lib/time/studyDay';
-import { currentVacation, vacationRuns, type Run, type VacationPeriod } from '$lib/studycore/vacation';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
+import { formatDay } from '#lib/i18n/format.ts';
+import type { StudyDay } from '#lib/time/studyDay.ts';
+import { currentVacation, vacationRuns, type Run, type VacationPeriod } from '#lib/studycore/vacation.ts';
 
 /** "3 Jan", or "3 Jan 2027" when the year is not today's (the format locale's short day). */
 function dateLabel(day: string, today: string): string {

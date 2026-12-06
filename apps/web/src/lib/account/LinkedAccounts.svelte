@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		completeProvider,
 		listLinkedAccounts,
@@ -10,17 +10,19 @@
 		unlinkAccount,
 		type LinkedAccounts,
 		type ProviderProof
-	} from '$lib/api/oidc';
-	import { t } from '$lib/i18n';
-	import { isShell } from '$lib/native/shell';
-	import { Button, Field, Section } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	} from '#lib/api/oidc.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { isShell } from '#lib/native/shell.ts';
+	import { Button, Field, Row, Section } from '#lib/ui/index.ts';
+	import { useApp } from '#lib/context/context.ts';
 	import { canUnlink, linkedRows, linkedSectionShown } from './linkedView';
 	import { finishProviderFlow, flowStorage, goToProvider, type PendingAction } from './oidcFlow';
+	import { keepAdminConfirmation, safeAdminBack } from '#lib/admin/providerReturn.ts';
+	import { goto } from '$app/navigation';
 	import { needsSecondStep } from './passkeysView';
 	import { DEFAULT_POLICY, confirmProblem, passwordProblem, type PasswordPolicy } from './passwordRules';
 	import PasswordRules from './PasswordRules.svelte';
-	import { getAuthOptions } from '$lib/api/account';
+	import { getAuthOptions } from '#lib/api/account.ts';
 	import PasskeyConfirm from './PasskeyConfirm.svelte';
 	const app = useApp();
 
@@ -93,12 +95,21 @@
 				notice = t('account.linked.linkedNotice', { provider: r.link.name });
 				return;
 			}
+			if (r.status === 'confirmed' && 'confirmation' in r && out.pending?.kind === 'confirm' && out.pending.then === 'admin') {
+				// An admin action (#367): its page reopens the confirm sheet with this confirmation.
+				const p = out.pending;
+				const back = safeAdminBack(p.back);
+				if (back && keepAdminConfirmation(flowStorage(), { back, action: p.action, provider: p.provider, confirmation: r.confirmation })) {
+					await goto(back, { replace: true });
+				}
+				return;
+			}
 			if (r.status === 'confirmed' && 'confirmation' in r && out.pending?.kind === 'confirm') {
 				confirmation = r.confirmation;
 				const p = out.pending;
 				if (p.then === 'password') action = { kind: 'password' };
 				else if (p.then === 'link') action = { kind: 'link', slug: p.slug, name: nameOf(p.slug) };
-				else action = { kind: 'unlink', id: p.linkId, name: data?.links.find((l) => l.id === p.linkId)?.name ?? '' };
+				else if (p.then === 'unlink') action = { kind: 'unlink', id: p.linkId, name: data?.links.find((l) => l.id === p.linkId)?.name ?? '' };
 				notice = t('account.linked.confirmedNotice');
 			}
 		});
@@ -175,7 +186,7 @@
 
 {#if linkedSectionShown(data) || loadError}
 	<Section title={t('account.linked.title')}>
-		<p>{t('account.linked.intro')}</p>
+		<p class="hint">{t('account.linked.intro')}</p>
 		{#if loadError}
 			<p class="hint">{loadError}</p>
 		{/if}
@@ -189,29 +200,28 @@
 			<ul class="linked">
 				{#each rows as row (row.slug)}
 					<li>
-						<div class="what">
-							<strong>{row.name}</strong>
-							<span class="hint">{row.detail}</span>
-						</div>
-						{#if !shell && action.kind === 'none'}
-							<div class="actions">
-								{#if row.link}
-									<Button
-										variant="plain"
-										tone="danger"
-										disabled={busy || !canUnlink(data)}
-										onclick={() => row.link && open({ kind: 'unlink', id: row.link.id, name: row.name })}
-										aria-label={t('account.linked.unlinkOf', { provider: row.name })}>{t('account.linked.unlink')}</Button
-									>
-								{:else if row.canLink && data.available}
-									<Button
-										disabled={busy}
-										onclick={() => open({ kind: 'link', slug: row.slug, name: row.name })}
-										aria-label={t('account.linked.linkOf', { provider: row.name })}>{t('account.linked.link')}</Button
-									>
+						<Row label={row.name} sub={row.detail}>
+							{#snippet trail()}
+								{#if !shell && action.kind === 'none'}
+									{#if row.link}
+										<Button
+											variant="plain"
+											tone="danger"
+											disabled={busy || !data || !canUnlink(data)}
+											onclick={() => row.link && open({ kind: 'unlink', id: row.link.id, name: row.name })}
+											aria-label={t('account.linked.unlinkOf', { provider: row.name })}>{t('account.linked.unlink')}</Button
+										>
+									{:else if row.canLink && data?.available}
+										<Button
+											variant="plain"
+											disabled={busy}
+											onclick={() => open({ kind: 'link', slug: row.slug, name: row.name })}
+											aria-label={t('account.linked.linkOf', { provider: row.name })}>{t('account.linked.link')}</Button
+										>
+									{/if}
 								{/if}
-							</div>
-						{/if}
+							{/snippet}
+						</Row>
 					</li>
 				{/each}
 			</ul>
@@ -222,7 +232,7 @@
 			{#if error && action.kind === 'none'}<p class="error" role="alert">{error}</p>{/if}
 
 			{#if !shell && action.kind === 'none' && !hasPassword}
-				<Button onclick={() => open({ kind: 'password' })}>{t('account.linked.setPassword')}</Button>
+				<Row label={t('account.linked.setPassword')} onclick={() => open({ kind: 'password' })} />
 			{:else if !shell && action.kind !== 'none'}
 				<form onsubmit={(e) => submit(e)} class="stack">
 					{#if action.kind === 'link'}
@@ -276,7 +286,7 @@
 										: t('account.linked.setPasswordSubmit')}
 							</Button>
 						{/if}
-						<Button onclick={() => open({ kind: 'none' })} disabled={busy}>{t('common.action.cancel')}</Button>
+						<Button variant="plain" tone="muted" onclick={() => open({ kind: 'none' })} disabled={busy}>{t('common.action.cancel')}</Button>
 					</div>
 				</form>
 			{/if}
@@ -289,20 +299,15 @@
 		list-style: none;
 		padding: 0;
 		margin: 0;
-		display: grid;
-		gap: var(--space-2);
 	}
-	.linked li {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: var(--space-2);
-		align-items: center;
-	}
-	.what {
+	.stack {
 		display: grid;
-		min-width: 0;
-		overflow-wrap: anywhere;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-3);
+	}
+	.hint {
+		margin: 0;
+		color: var(--readable-muted);
 	}
 	.actions {
 		display: flex;

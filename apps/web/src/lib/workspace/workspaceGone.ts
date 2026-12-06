@@ -7,9 +7,9 @@
 // of stale 404s (pages, widgets, the review outbox) cannot loop. One per
 // session (record 0009).
 
-import { ApiError, isWorkspaceGoneResponse } from '$lib/api/client';
-import { t } from '$lib/i18n';
-import type { Notices } from '$lib/frame/notices.svelte';
+import { ApiError, isWorkspaceGoneResponse } from '#lib/api/client.ts';
+import { t } from '#lib/i18n/index.ts';
+import type { Notices } from '#lib/frame/notices.svelte.ts';
 import { confirmLabel, forgetWorkspace } from './workspaceDelete';
 import type { Workspaces } from './workspaces.svelte';
 

@@ -109,7 +109,7 @@ Your own use of the app is not counted.
 
 ## Revoking, and what revokes tokens for you
 
-Revoke one token or all of them in Settings, Account, Access tokens. Your tokens are also revoked, all at once,
+Revoke one token or all of them in Settings → Account → Access tokens. Your tokens are also revoked, all at once,
 when:
 
 - you change your password (also with "Sign out my other sessions" unticked), or use a reset link;

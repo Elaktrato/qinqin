@@ -8,11 +8,19 @@ reporting a vulnerability: [SECURITY.md](https://github.com/Elaktrato/qinqin/blo
 ## HTTPS and `QINQIN_PUBLIC_URL`
 
 - **Serve qinqin over HTTPS only.** The app speaks plain HTTP on port 8080 and expects a reverse proxy to end TLS
-  ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)). The sign-in token travels in
-  the `Authorization` header of every request; over plain HTTP anyone on the path can read it.
+  ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)). The sign-in token travels with
+  every request (the web app's session cookie, an app's or script's `Authorization` header); over plain HTTP anyone on
+  the path can read it.
+- **The session cookie** of the web app is `HttpOnly` and `SameSite=Strict`, so no script in the page can read it. It
+  holds only half of the session; the page keeps the other half, so another service on the same host (cookies are
+  shared across ports) cannot use what it sees. It is also `Secure` (named `__Host-qinqin_session`) when the
+  request reached the site over https: TLS, a trusted proxy's `X-Forwarded-Proto: https`, the browser's `https://`
+  origin, or the host of an `https://` `QINQIN_PUBLIC_URL`. On a plain-HTTP home server the cookie has no `Secure`
+  (browsers would not keep it there), which is as exposed as the HTTP connection itself; on https, keep
+  `QINQIN_PUBLIC_URL` set so browsers get `Strict-Transport-Security` and never fall back to HTTP.
 - **Set `QINQIN_PUBLIC_URL`** to the address people type, for example `https://qinqin.example.org`. With an `https://`
   address the server sends `Strict-Transport-Security` (one year, this host only), so browsers stop trying HTTP.
-  Passkeys and sign-in services (OpenID Connect) need it too, and Settings → Admin → Health warns when the address a
+  Passkeys and sign-in services (OpenID Connect) need it too, and Server admin → Health check warns when the address a
   request arrived at differs from it ([Health checks](Admin-health)).
 - **Redirect HTTP to HTTPS at the proxy** and use a certificate chain phones trust (the [Android app](Android) uses the
   system trust store only).
@@ -67,7 +75,13 @@ The rest of qinqin's cryptography, and what is not quantum-safe yet: [Cryptograp
   In Chrome or Edge, DevTools → Privacy and security (Security in older versions) shows the connection's key exchange
   for the page; `X25519MLKEM768` is the hybrid one.
 
-qinqin does not see the proxy's handshake, so Settings → Admin → Health and `qinqin doctor` cannot check this for you.
+Settings → Server admin → Health check and `qinqin doctor` check it for you (#449): the server makes a TLS handshake
+with its public https address (`QINQIN_PUBLIC_URL`, else the public URL of the email settings), offering what a current
+browser offers, and reports the key exchange the proxy chose: OK for TLS 1.3 with X25519MLKEM768 (or another ML-KEM
+hybrid), a warning for a classical exchange or TLS 1.2, "not checked" without an https address or when the address
+is on loopback or a private network (the server never connects there), and a warning with the reason when the server
+cannot reach its own address (common where the server cannot resolve or route to its public name from inside; the
+`openssl` check above still works from outside). See [Health checks](Admin-health).
 
 ## Accounts
 
@@ -94,7 +108,7 @@ qinqin does not see the proxy's handshake, so Settings → Admin → Health and 
 
 ## Backups
 
-- **Off-site, encrypted.** Settings → Admin → Backup → Off-site backups sends the whole server, encrypted with a key
+- **Off-site, encrypted.** Server admin → Backups → Off-site backups sends the whole server, encrypted with a key
   only your **backup passphrase** opens, to S3-compatible storage, WebDAV or a mounted directory on a schedule
   ([Off-site backups](Admin-backup-and-recovery#off-site-backups)). Neither the database nor `QINQIN_SECRET` can
   decrypt them. Keep the passphrase apart from the server.
@@ -110,7 +124,7 @@ qinqin does not see the proxy's handshake, so Settings → Admin → Health and 
 
 - **Pin a release tag** in `QINQIN_IMAGE` (`ghcr.io/elaktrato/qinqin:v<version>`) and read the release notes before
   each upgrade ([Upgrading](Admin-upgrading)). Security fixes go into the newest release only.
-- **The release check is off by default.** Tick Settings → Admin → Updates → **Check for new releases** to be told about
+- **The release check is off by default.** Tick Server admin → Updates → **Check for new releases** to be told about
   new versions; it sends only your server's address and a fixed user agent to `api.github.com`, when an administrator
   opens that page ([Updates and the release check](Admin-updates)). Or watch the repository's releases on GitHub.
 - **Never give qinqin the Docker socket.** To apply updates from the app use a provider outside the container: a
@@ -121,6 +135,35 @@ qinqin does not see the proxy's handshake, so Settings → Admin → Health and 
 - **Maintenance mode** before an update or a restore keeps writes out while you work
   ([Maintenance mode](Admin-maintenance)): `qinqin maintenance on --message "…"`, or `QINQIN_MAINTENANCE=on` for a
   restore by hand.
+- **Verify the image** before you deploy it ([Verifying the image](#verifying-the-image)).
+
+### Verifying the image
+
+From v0.11.0 the release workflow signs every image it publishes with [Sigstore cosign](https://docs.sigstore.dev),
+keyless (#450): there is no qinqin key to keep or leak. The signature's short-lived certificate names the workflow
+that built the image (`build.yml` in `Elaktrato/qinqin`, at the release tag) and GitHub's sign-in service, and the
+signature is recorded in Sigstore's public log (Rekor). It is made on the image's digest, never on a tag. Images
+published before v0.11.0 are not signed.
+
+Find the digest of the release (the registry page of the tag, or `docker buildx imagetools inspect
+ghcr.io/elaktrato/qinqin:v<version>`, the `Digest:` line), then check it with a current cosign (version 3 or newer):
+
+```sh
+cosign verify ghcr.io/elaktrato/qinqin@sha256:<digest> \
+  --certificate-identity-regexp '^https://github\.com/Elaktrato/qinqin/\.github/workflows/build\.yml@refs/tags/v' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+It prints the verified signature and exits with 0; anything else means the image was not built by qinqin's release
+workflow from a release tag, so do not deploy it. To pin one release, name its tag exactly:
+`--certificate-identity https://github.com/Elaktrato/qinqin/.github/workflows/build.yml@refs/tags/v<version>`.
+Images built from `main` (`latest`) are signed too, with `@refs/heads/main` in place of the tag. Then deploy that
+digest (`QINQIN_IMAGE=ghcr.io/elaktrato/qinqin@sha256:<digest>`), so what runs is what you checked; Server admin →
+Updates treats a digest as a fixed pin, so you update by hand ([Updates and the release check](Admin-updates)).
+
+The image's SPDX and CycloneDX SBOMs (also attached to the GitHub release) are attached to the same digest as signed
+attestations: `cosign verify-attestation --type spdxjson` (or `--type cyclonedx`) with the same two certificate
+options shows them.
 
 ## Metrics
 

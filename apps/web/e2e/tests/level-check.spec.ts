@@ -27,7 +27,7 @@ async function answerAll(page: Page, testid: 'placement-know' | 'placement-unsur
 
 test('the level check states its limits, estimates, writes nothing and starts a level session', async ({ page, learner }) => {
 	await switchToChinese(page);
-	await page.goto('/settings?tab=study');
+	await page.goto('/settings?tab=known');
 	await expect(page.getByRole('heading', { name: 'Level check' })).toBeVisible();
 	await expect(page.getByText('Experimental', { exact: true })).toBeVisible();
 	await expect(page.getByTestId('level-check-limits')).toContainText('not the official exam');

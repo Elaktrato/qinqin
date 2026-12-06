@@ -1,33 +1,33 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyData: vi.fn()
 }));
-vi.mock('$lib/features/flashcards/commands/settings', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/features/flashcards/commands/settings')>()),
+vi.mock('#lib/features/flashcards/commands/settings.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/features/flashcards/commands/settings.ts')>()),
 	saveParamSet: vi.fn(),
 	setActiveSet: vi.fn(),
 	deleteParamSet: vi.fn()
 }));
-vi.mock('$lib/studycore/currentContext', () => ({
+vi.mock('#lib/studycore/currentContext.ts', () => ({
 	currentContext: vi.fn(() => ({ clock: {} })),
 	contextForData: vi.fn(() => ({ clock: {} }))
 }));
-vi.mock('$lib/features/flashcards/fsrs/dataset', () => ({
+vi.mock('#lib/features/flashcards/fsrs/dataset.ts', () => ({
 	buildDataset: vi.fn(() => ({ cards: [], labelled: 500 }))
 }));
-vi.mock('$lib/features/flashcards/fsrs/optimizerClient', () => ({
+vi.mock('#lib/features/flashcards/fsrs/optimizerClient.ts', () => ({
 	runOptimizer: vi.fn(),
 	runPreview: vi.fn()
 }));
 
-import { loadStudyData } from '$lib/studycore/data';
-import { runOptimizer, runPreview } from '$lib/features/flashcards/fsrs/optimizerClient';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { loadStudyData } from '#lib/studycore/data.ts';
+import { runOptimizer, runPreview } from '#lib/features/flashcards/fsrs/optimizerClient.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import Page from './+page.svelte';
 
 let ctx: TestContext = testContext();
@@ -64,9 +64,9 @@ afterEach(() => {
 });
 
 describe('study scheduling, the way back', () => {
-	it('links back to the advanced settings, where its link lives', async () => {
+	it('links back to Settings → Scheduling, where its row lives (#366, #369)', async () => {
 		render(Page, { context: ctx.context });
-		expect((await screen.findByRole('link', { name: 'Back to advanced settings' })).getAttribute('href')).toBe('/study/advanced');
+		expect((await screen.findByRole('link', { name: 'Back to the scheduling settings' })).getAttribute('href')).toBe('/settings?tab=scheduling');
 	});
 });
 

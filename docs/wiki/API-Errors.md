@@ -18,8 +18,8 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `email_required` | 422 | The email policy is required and no address was sent. |
 | `email_disabled` | 422 | The email policy is off and an address was sent. |
 | `invalid_email` | 422 | Not a usable email address (one @, a dotted domain, at most 254 bytes). |
-| `email_taken` | 409 | Another account has already verified that email address (compared case-insensitively). Answered when the code is entered (POST /api/account/email/verify) and to administrators; registration and an email change never tell it (#325). |
-| `mail_unavailable` | 409 | The setting needs a working mail server and none is configured. |
+| `email_taken` | 409 | Another account has already verified that email address (compared case-insensitively). Answered when the code is entered (POST /api/account/email/verify) and to administrators; registration and an email change never tell it (#325). A pending change of a confirmed address (#378) is dropped then; POST /api/auth/email-change/confirm answers it too when the change would apply. |
+| `mail_unavailable` | 409 | The setting needs a working mail server and none is configured. Also PUT /api/account/email for an account with a confirmed address (#378): changing or removing it needs the old address's consent by mail, so without mail it does not change (an administrator can set it). |
 | `invalid_language` | 422 | A language code that is not well formed: a workspace or admin language that is not like es or pt-br, or an interface language that is neither empty (follow the browser) nor a language tag in canonical case (language, optional script, optional region: en, zh-Hant, pt-BR; see i18n/language-tags.json). Syntax only: an unsupported but well-formed tag is stored. |
 | `invalid_host` | 422 | The mail server host name is empty, too long, or has a scheme, path or space. |
 | `smtp_host_blocked` | 422 | The mail server address is never allowed (metadata, link-local) or private and QINQIN_SMTP_ALLOW_PRIVATE is off. |
@@ -33,7 +33,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `smtp_test_failed` | 502 | The test mail failed. The body carries category (connect, blocked, tls, auth, sender, recipient, timeout, protocol) and smtpCode when the server gave a reply code; never the server's text. |
 | `code_invalid` | 403 | A one-time code (email code, authenticator code, recovery code) is wrong. The emailed-code and sign-in second steps carry attemptsLeft; the re-authentication checks before an account or administrator action do not (their budget is per user). 403 on routes with a session, 401 on the anonymous sign-in steps (login/mfa, email-login/verify), so the client never mistakes it for a lost session. |
 | `challenge_expired` | 403 | The code challenge is gone: expired (10 minutes), spent, or tried 5 times. Start again (401 on the anonymous sign-in steps, 403 with a session). |
-| `nothing_to_verify` | 409 | Resend asked for a code but the account has no unverified email address. |
+| `nothing_to_verify` | 409 | Resend asked for a code but the account has no unverified email address and no pending change waiting for its new address's code (#378). |
 | `setup_expired` | 409 | The authenticator setup (10 minutes) expired before its first code was confirmed. Start the setup again. |
 | `not_enabled` | 409 | The method the request changes is not on (disable or regenerate without an authenticator). |
 | `email_unverified` | 409 | The email method needs a verified address: confirm it first. |
@@ -76,7 +76,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `permission_denied` | 403 | The caller's groups do not allow this (#319, group-permissions/keys.json): a group denies the permission, or no group allows it and the server default is off. The body carries permission (the key). Answered before the body is read on a wholly gated route; anonymous callers still get unauthorized. |
 | `self_target` | 409 | An administrator tried to disable or delete their own account, or reset their own two-step sign-in, through the admin routes (Settings, Account does these). |
 | `invalid_request` | 422 | A well-formed request the server will not do (for example cancelling a forced password change), or a value out of its range (a label too long, an unknown highlight colour); the message names the field. |
-| `token_invalid` | 400 | A reset link is unknown, expired, already used or belongs to a disabled account (one code and one body for all of them). |
+| `token_invalid` | 400 | A reset link is unknown, expired, already used or belongs to a disabled account (one code and one body for all of them). The same for the link of a pending email change (#378): unknown, expired, replaced, cancelled, applied, or (confirm only) already confirmed. |
 | `confirm_mismatch` | 422 | The typed confirmation (the username) does not match the account being deleted. |
 | `password_required` | 422 | An administrator action that needs the acting administrator's own password (the list on the wiki page Admin-users-and-registration, Re-authentication: e.g. grant admin, delete another user, change an address, save the mail settings, lower a sign-in protection) came without currentPassword. An administrator with an authenticator or a passkey also sends code (an authenticator or recovery code; 403 code_invalid), or sends passkeyConfirmation instead of both. On PUT /api/admin/settings/smtp the same code can also mean the mail account's user name needs a password; the message says which. |
 | `invalid_invite` | 422 | An invite parameter is out of range (uses 1-100, expiry 1-90 days, note at most 100 characters). |
@@ -89,6 +89,11 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `export_running` | 409 | An export of the user's data is already streaming (backup contract), or one of the user's card exports (export contract, #141). Try again when it has finished. |
 | `export_no_cards` | 422 | Card export (#141): none of the requested card ids is one of the caller's live cards in that workspace. |
 | `export_no_anki_cards` | 422 | Card export (#141): an Anki package was asked for, but none of the cards is of a kind Anki takes (vocab, reverse, cloze); export them as CSV. |
+| `anki_import_running` | 409 | Anki import (#60): an import of the caller's is already running; try again when it has finished. |
+| `anki_import_unsupported` | 415 | Anki import (#60): the file is neither a zip (an Anki package) nor text (a CSV or text export). |
+| `anki_import_unreadable` | 422 | Anki import (#60): the package holds no readable Anki collection (damaged, not Anki's, or an unsafe archive), or the text is not a readable CSV. |
+| `anki_import_empty` | 422 | Anki import (#60): the file holds no notes. |
+| `anki_import_too_large` | 413 | Anki import (#60): the file is past a limit of anki-import/README.md (collection size, notes, cards, reviews, note types, decks, columns); export a deck at a time. |
 | `shared_deck_empty` | 422 | Shared decks (#142): the deck to publish has no words (no vocab card). |
 | `shared_deck_too_large` | 422 | Shared decks (#142): a shared deck holds at most 2,000 words; publish a smaller deck. |
 | `shared_deck_pending` | 409 | Shared decks (#142): the deck waits for a server administrator's approval and cannot be imported yet. |
@@ -139,7 +144,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `download_busy` | 429 | GET /api/packages/{id}/{revision}: two package downloads of this account (sessions and tokens together) are already running. Unlike rate_limited this may be retried automatically after Retry-After (5 seconds); resume with Range. |
 | `token_limit` | 409 | 20 live access tokens already; revoke one first. Expired tokens do not count. |
 | `invalid_token_request` | 422 | Name (1-64 characters), scope (read or write) or expiry (1-365 days) out of range; the message names the field. |
-| `no_key` | 409 | AI routes: no API key is stored for the active provider. Add one in Settings, AI. |
+| `no_key` | 409 | AI routes: no API key is stored for the active provider. Add one in Settings → AI. |
 | `no_selection` | 409 | AI routes: no provider is chosen (several keys, none active). |
 | `provider_disabled` | 409 | AI routes: the chosen provider is turned off on this server (QINQIN_AI_PROVIDERS). |
 | `ai_disabled` | 409 | AI routes: QINQIN_SECRET is missing or invalid, or the server's AI provider setting is invalid; no key can be stored or used. |

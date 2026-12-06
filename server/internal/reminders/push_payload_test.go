@@ -66,13 +66,18 @@ func TestEveryPushPayloadCarriesOnlyKindCountAndRoute(t *testing.T) {
 		t.Fatal(err)
 	}
 	// Every way the server sends a push: the scheduled reminders, the test
-	// button and the notices (journal sharing, the only caller of SendNotice
-	// in serving code; the source check below keeps that list honest).
+	// button, the notices (journal sharing, the only caller of SendNotice in
+	// serving code) and the inbox's count (SendCount); the source check below
+	// keeps that list honest.
 	w.s.Tick(ctx)
 	if _, _, err := SendTest(ctx, w.db, w.push, w.user, w.now); err != nil {
 		t.Fatal(err)
 	}
 	if _, _, err := SendNotice(ctx, w.db, w.push, w.user, KindJournal, "/shared-journal", w.now); err != nil {
+		t.Fatal(err)
+	}
+	// The inbox's push (package notify, #365): a count and its route.
+	if _, _, err := SendCount(ctx, w.db, w.push, w.user, KindInbox, 3, "/notifications", w.now); err != nil {
 		t.Fatal(err)
 	}
 	seen := map[Kind]bool{}
@@ -131,11 +136,12 @@ func sentKinds(t *testing.T) []Kind {
 }
 
 // Callers outside this package pass a Kind constant and a constant route to
-// SendNotice, never one built from a request or from stored content; and
+// SendNotice and SendCount, never one built from a request or from stored
+// content; and
 // nothing else in the server posts a web push.
 func TestPushNoticesUseConstantKindsAndRoutes(t *testing.T) {
 	root := filepath.Join("..", "..")
-	calls := 0
+	calls, countCalls := 0, 0
 	err := filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
 		if err != nil || d.IsDir() || !strings.HasSuffix(path, ".go") || strings.HasSuffix(path, "_test.go") {
 			return err
@@ -160,24 +166,32 @@ func TestPushNoticesUseConstantKindsAndRoutes(t *testing.T) {
 				return true
 			}
 			switch sel.Sel.Name {
-			case "SendNotice":
+			case "SendNotice", "SendCount":
 				if strings.HasPrefix(rel, "internal/reminders/") {
 					return true // SendTest: the "test" kind, covered above
 				}
-				calls++
-				if len(call.Args) != 7 {
-					t.Errorf("%s: SendNotice with %d arguments", rel, len(call.Args))
+				// SendNotice(ctx, db, sender, user, kind, route, now);
+				// SendCount(ctx, db, sender, user, kind, count, route, now).
+				want, route := 7, 5
+				if sel.Sel.Name == "SendCount" {
+					want, route = 8, 6
+					countCalls++
+				} else {
+					calls++
+				}
+				if len(call.Args) != want {
+					t.Errorf("%s: %s with %d arguments", rel, sel.Sel.Name, len(call.Args))
 					return true
 				}
-				for _, a := range []ast.Expr{call.Args[4], call.Args[5]} {
+				for _, a := range []ast.Expr{call.Args[4], call.Args[route]} {
 					switch a := a.(type) {
 					case *ast.BasicLit, *ast.Ident:
 					case *ast.SelectorExpr:
 						if _, ok := a.X.(*ast.Ident); !ok {
-							t.Errorf("%s: SendNotice kind and route must be constants", rel)
+							t.Errorf("%s: %s kind and route must be constants", rel, sel.Sel.Name)
 						}
 					default:
-						t.Errorf("%s: SendNotice kind and route must be constants", rel)
+						t.Errorf("%s: %s kind and route must be constants", rel, sel.Sel.Name)
 					}
 				}
 			case "Send":
@@ -197,7 +211,7 @@ func TestPushNoticesUseConstantKindsAndRoutes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if calls == 0 {
-		t.Fatal("no SendNotice call found; the scan is broken")
+	if calls == 0 || countCalls == 0 {
+		t.Fatalf("found %d SendNotice and %d SendCount calls; the scan is broken", calls, countCalls)
 	}
 }

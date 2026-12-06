@@ -1,7 +1,7 @@
 // The item keys of the measure-word and counter drills (#179; docs/contracts/counters/items.json): a noun drill's
 // item is the noun's entry id, the readings drill's item `<counterId>:<number>` (`hon:3`, `hon:nan` for 何).
 
-import type { StudyHistory } from '$lib/studycore/types';
+import type { StudyHistory } from '#lib/studycore/types.ts';
 
 export const MEASURE_WORDS_DRILL = 'measure-words';
 export const COUNTERS_DRILL = 'counters';

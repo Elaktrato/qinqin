@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	// Settings -> Features: switch a core feature off for yourself.
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { featureSwitches, saveFeatureSwitch } from './featureSwitches';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	const switches = $derived(featureSwitches(session.features.list));

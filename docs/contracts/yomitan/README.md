@@ -59,11 +59,24 @@ user, in Settings → Data, when their groups allow `importDictionaries`, `group
 |---|---|---|
 | `GET /api/account/dictionaries` | signed in | `{dictionaries: [{id, name, version, language, license, attribution, bytes, updatedAt}]}`, the caller's own |
 | `POST /api/account/dictionaries` | signed in, `importDictionaries` | 201 one dictionary as above; 400 `pack_invalid` (not a plain Yomitan zip), 422 `pack_language_required`, 413 `quota_exceeded`, 403 `permission_denied` |
+| `POST /api/account/dictionaries/check` | signed in, `importDictionaries` | 200 the read-back (below); otherwise as the import (400 `pack_invalid` also for a bank that does not parse, 422, 403); never 413 `quota_exceeded`: `fits` says it |
 | `DELETE /api/account/dictionaries/{id}` | signed in | 204; another user's: 404 |
 | `GET /api/groups/{id}/dictionaries` | the group's group admins | the group's, as above |
 | `POST /api/groups/{id}/dictionaries` | the group's group admins | as the personal import |
+| `POST /api/groups/{id}/dictionaries/check` | the group's group admins | as the personal check (the quota is the group admin's) |
 | `DELETE /api/groups/{id}/dictionaries/{dictId}` | the group's group admins | 204; another group's: 404 |
 | `GET /api/admin/dictionaries/scoped` | server admin | `{dictionaries: [{id, scope, name, language, bytes, updatedAt, userId, username \| groupId, groupName}]}`, largest first: **metadata only** |
+
+**The read-back (#366 part 2, a dry run):** `…/dictionaries/check` takes the same upload as the import (multipart
+`pack`, field `language` first, optional) and reads it as the import does — a plain Yomitan zip, at most 256 MiB
+unpacked, the index, the tags and every term and kanji row parsed — then answers what the import would install:
+`{format: "yomitan", name, version, language, fileLanguage, license, attribution, terms, kanji, bytes, fits}`.
+`language` is the one the import would store (the chosen one, else the file's); `fileLanguage` the file's own (`""`
+when it names none: without a chosen one that is 422 `pack_language_required`); `terms` the term rows that give a
+meaning, `kanji` the kanji rows with a meaning or information; `bytes` what it would count towards the installer's
+quota; `fits` whether that fits now. It is read-only: the upload and its temporary stage are removed before the
+answer, nothing is written to the database or the packs folder and nothing counts towards the quota; the same gate
+as the import (maintenance class `read`). Install uploads the file again.
 
 The admin pack routes never list or touch a group or personal pack (`GET /api/admin/packs` leaves them out;
 `DELETE /api/admin/dictionaries/{id}` and `DELETE /api/admin/packs/{type}/{packId}` answer 404). No route takes an

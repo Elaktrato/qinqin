@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../docs/contracts/studyplan/progress.json';
-import { studyDay } from '$lib/time/studyDay';
+import { studyDay } from '#lib/time/studyDay.ts';
 import { planProgress, type ProgressInput } from './progress';
 
 describe('studyplan/progress', () => {

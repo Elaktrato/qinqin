@@ -3,7 +3,7 @@
 // test or a section exam. A step earns COURSE_STEP_XP, keeps the streak and days active, and is one activity point
 // per learner day (the server's `course` rule). A started lesson and a placement are no step.
 
-import type { StudyEvent } from '$lib/events';
+import type { StudyEvent } from '#lib/events/index.ts';
 import { parseCourseEvent } from './courseProgress';
 
 /** The EXP of one course step, whatever its score (as a grammar lesson run, #277). */

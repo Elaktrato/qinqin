@@ -142,10 +142,14 @@ func (s *server) handleAddSentence(w http.ResponseWriter, r *http.Request) {
 // the pack's sentences are soft-deleted; user-owned ones never carry a
 // source pack and survive. Admin upload routes dispatch packs by
 // manifest type, so sentence packs install through their own importer —
-// the seed CLI wires it.
+// the seed CLI wires it. The acting administrator re-authenticates;
+// audited pack_uninstalled (#367).
 func (s *server) handleUninstallSentences(w http.ResponseWriter, r *http.Request) {
 	u := s.requireAdmin(w, r)
 	if u == nil {
+		return
+	}
+	if !s.requireAdminReauthBody(w, r, u.ID) {
 		return
 	}
 	s.packMu.Lock()
@@ -159,5 +163,9 @@ func (s *server) handleUninstallSentences(w http.ResponseWriter, r *http.Request
 		return
 	}
 	s.packChanged(pack.TypeSentences, r.PathValue("pack"), "")
+	if err := s.auditUninstall(r, u.ID, pack.TypeSentences, r.PathValue("pack")); err != nil {
+		writeInternal(w, r)
+		return
+	}
 	w.WriteHeader(http.StatusNoContent)
 }

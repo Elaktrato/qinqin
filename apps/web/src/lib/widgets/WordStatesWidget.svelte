@@ -1,21 +1,21 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import {
 		WORD_STATES,
 		wordStateCounts,
 		wordStateShares,
 		wordStateSummary,
 		type WordStatesResult
-	} from '$lib/stats/wordStates';
-	import { contextForData, onContextStale } from '$lib/studycore/currentContext';
-	import { loadStudyHistory, onStudyChange, touches } from '$lib/studycore/data';
-	import { activeWeights } from '$lib/studycore/readModel';
-	import { flashcardsHref } from '$lib/features/flashcards/route';
+	} from '#lib/stats/wordStates.ts';
+	import { contextForData, onContextStale } from '#lib/studycore/currentContext.ts';
+	import { loadStudyHistory, onStudyChange, touches } from '#lib/studycore/data.ts';
+	import { activeWeights } from '#lib/studycore/readModel.ts';
+	import { flashcardsHref } from '#lib/features/flashcards/route.ts';
 	import WidgetCard from './WidgetCard.svelte';
 	import { WidgetLoad } from './widgetLoad.svelte';
 	import type { WidgetStatus } from './types';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	// Word states (the flashcards feature): how many words are new, learning,
@@ -206,22 +206,26 @@
 		min-width: 3px;
 	}
 
-	/* Text carries every number; the accent ramp only repeats it (design §9,
-	   "cards by state as one stacked bar in the accent ramp"). */
+	/* Text carries every number; the stage colours (lib/stages) only repeat
+	   it (design §6, the stage scale). */
 	.ws-new {
-		background: var(--accent-14);
+		background: var(--stage-new);
 	}
 
 	.ws-learning {
-		background: var(--accent-32);
+		background: var(--stage-learning);
 	}
 
 	.ws-young {
-		background: var(--accent-58);
+		background: var(--stage-young);
 	}
 
 	.ws-mature {
-		background: var(--accent-100);
+		background: var(--stage-mature);
+	}
+
+	.ws-mastered {
+		background: var(--stage-mastered);
 	}
 
 	.legend {

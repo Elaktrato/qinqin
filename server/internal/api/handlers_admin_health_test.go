@@ -1,7 +1,10 @@
 package api_test
 
 import (
+	"context"
 	"database/sql"
+	"errors"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"slices"
@@ -12,6 +15,11 @@ import (
 	"qinqin/internal/dbtest"
 	"qinqin/internal/doctor"
 )
+
+// offlineDial refuses every connection: the health tests touch no network.
+func offlineDial(context.Context, string, string) (net.Conn, error) {
+	return nil, errors.New("no network in tests")
+}
 
 type healthEnv struct {
 	ts           *httptest.Server
@@ -24,7 +32,7 @@ type healthEnv struct {
 func newHealthEnv(t *testing.T) healthEnv {
 	t.Helper()
 	e := healthEnv{dir: t.TempDir(), db: dbtest.Open(t), done: make(chan string, 8)}
-	e.ts = newTestServer(e.db, api.New(e.db, e.dir, nil, api.WithHealthDone(e.done), api.WithPackRoots([]string{t.TempDir()})))
+	e.ts = newTestServer(e.db, api.New(e.db, e.dir, nil, api.WithHealthDone(e.done), api.WithHealthDial(offlineDial), api.WithPackRoots([]string{t.TempDir()})))
 	t.Cleanup(e.ts.Close)
 	e.owner = registerUser(t, e.ts.URL, "owner", "")
 	e.alice = registerUser(t, e.ts.URL, "alice", e.owner)
@@ -101,6 +109,9 @@ func TestHealthReportSeesTheRequest(t *testing.T) {
 	if got := healthCode(a.Report, doctor.CheckSeedPins); got != "skipped" {
 		t.Errorf("pins in quick mode: %s", got)
 	}
+	if got := healthCode(a.Report, doctor.CheckPostQuantum); got != "noPublicUrl" {
+		t.Errorf("post-quantum without a public address: %s", got)
+	}
 	if _, err := e.db.Exec(`INSERT INTO smtp_settings (id, host, port, tls_mode, from_address, public_url, updated_at)
 		VALUES (1, 'smtp.example.org', 587, 'starttls', 'qq@example.org', 'https://qq.example.org', 't')`); err != nil {
 		t.Fatal(err)
@@ -110,6 +121,14 @@ func TestHealthReportSeesTheRequest(t *testing.T) {
 	a = e.get(t, map[string]string{"X-Forwarded-Proto": "https", "X-Forwarded-Host": "qq.example.org", "X-Forwarded-For": "203.0.113.9"})
 	if got := healthCode(a.Report, doctor.CheckPublicURL); got != "ok" {
 		t.Errorf("public URL through the proxy: %s", got)
+	}
+	if got := healthCode(a.Report, doctor.CheckPostQuantum); got != "unreachable" {
+		t.Errorf("post-quantum with the https public address (the test dial refuses): %s", got)
+	}
+	for _, f := range a.Report.Findings {
+		if f.Check == doctor.CheckPostQuantum && f.Level != doctor.Warning {
+			t.Errorf("a failed handshake with the public address is a warning, not %s", f.Level)
+		}
 	}
 	a = e.get(t, nil)
 	if got := healthCode(a.Report, doctor.CheckPublicURL); got != "mismatch" {

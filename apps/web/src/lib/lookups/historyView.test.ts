@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { afterEach } from 'vitest';
-import { installCatalogue, resetCatalogue } from '$lib/i18n';
-import ja from '$lib/i18n/messages/ja.json';
-import type { EntryBase } from '$lib/api/types';
+import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
+import ja from '#lib/i18n/messages/ja.json';
+import type { EntryBase } from '#lib/api/types.ts';
 import { parseLookups, type LookupItem } from './lookups';
-import { PAGE_SIZE, addResultText, dayLabel, deckOptions, historyCountText, historyRows, stateLabel, whereText } from './historyView';
+import { PAGE_SIZE, addResultText, dayLabel, deckOptions, historyCountText, historyRows, inWhen, rowSub, stateLabel, whereText } from './historyView';
 
 const item = (entryId: number, over: Partial<LookupItem> = {}): LookupItem => ({
 	entryId,
@@ -61,7 +61,7 @@ describe('historyRows', () => {
 	it('keeps the newest-first order and fills each row', () => {
 		const rows = historyRows(h, bases, books, stateOf, dayOf, 'all');
 		expect(rows.map((r) => r.entryId)).toEqual([1, 2, 3, 4]);
-		expect(rows[0]).toEqual({ entryId: 1, written: '马', reading: 'mǎ', count: 4, lastDay: '2026-11-05', where: '《三体》', state: 'new', missing: false });
+		expect(rows[0]).toEqual({ entryId: 1, written: '马', reading: 'mǎ', gloss: '', count: 4, lastDay: '2026-11-05', where: '《三体》', state: 'new', missing: false });
 		expect(rows[1].lastDay).toBe('2026-11-05');
 		expect(rows[2]).toMatchObject({ entryId: 3, written: null, missing: true });
 	});
@@ -75,6 +75,39 @@ describe('historyRows', () => {
 
 	it('filter "No card yet" keeps new words that are still in the dictionary', () => {
 		expect(historyRows(h, bases, books, stateOf, dayOf, 'nocard').map((r) => r.entryId)).toEqual([1]);
+	});
+
+	it('the row carries the first gloss the base came with (#361b)', () => {
+		const withGloss = new Map([[1, { ...base(1, '马', 'mǎ'), glosses: ['horse', 'a surname'] } as EntryBase]]);
+		const [row] = historyRows({ ...h, items: [h.items[0]] }, withGloss, books, stateOf, dayOf, 'all');
+		expect(row.gloss).toBe('horse');
+	});
+
+	it('"Today" and "This week" keep the words last looked up then; the week starts on Monday', () => {
+		// Lookups on Thu 5 Nov (two of them, one late on the 4th in UTC) and Tue 3 Nov 2026.
+		expect(historyRows(h, bases, books, stateOf, dayOf, 'all', 'today', '2026-11-05').map((r) => r.entryId)).toEqual([1, 2]);
+		expect(historyRows(h, bases, books, stateOf, dayOf, 'all', 'week', '2026-11-05').map((r) => r.entryId)).toEqual([1, 2, 3, 4]);
+		expect(historyRows(h, bases, books, stateOf, dayOf, 'all', 'week', '2026-11-09').map((r) => r.entryId)).toEqual([]);
+		expect(historyRows(h, bases, books, stateOf, dayOf, 'nocard', 'today', '2026-11-05').map((r) => r.entryId)).toEqual([1]);
+		expect(historyRows(h, bases, books, stateOf, dayOf, 'all', 'all', '2027-01-01')).toHaveLength(4);
+	});
+});
+
+describe('inWhen', () => {
+	it('today is the same day; this week is Monday to Sunday of today; all is everything', () => {
+		expect(inWhen('2026-11-05', 'today', '2026-11-05')).toBe(true);
+		expect(inWhen('2026-11-04', 'today', '2026-11-05')).toBe(false);
+		expect(inWhen('2026-11-02', 'week', '2026-11-08')).toBe(true);
+		expect(inWhen('2026-11-01', 'week', '2026-11-02')).toBe(false);
+		expect(inWhen('1999-01-01', 'all', '2026-11-05')).toBe(true);
+	});
+});
+
+describe('rowSub', () => {
+	const row = { entryId: 1, written: '马', reading: '', gloss: '', count: 4, lastDay: '2026-11-03', where: '《三体》 and search', state: 'new' as const, missing: false };
+	it('where, how often (from twice) and the last day, joined by a middle dot', () => {
+		expect(rowSub(row, '2026-11-16')).toBe('《三体》 and search · ×4 · last 3 Nov');
+		expect(rowSub({ ...row, count: 1, where: '' }, '2026-11-16')).toBe('last 3 Nov');
 	});
 });
 

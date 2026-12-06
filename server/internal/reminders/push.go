@@ -70,23 +70,38 @@ func SendTest(ctx context.Context, db *sql.DB, sender PushSender, userID int64, 
 // shared journal entry (no count; it opens /shared-journal).
 const KindJournal Kind = "journal"
 
+// KindInbox is the web push of the inbox (#365, package notify): something
+// new behind the bell; it opens /notifications and carries the unread count,
+// no text. It is declared here, with the other kinds, so the payload test
+// sees it.
+const KindInbox Kind = "inbox"
+
 // SendNotice posts one notification of kind (no count) that opens route to
 // each of the user's subscriptions and reports how many were delivered;
 // failures count and prune like the scheduler's (recordDelivery).
 func SendNotice(ctx context.Context, db *sql.DB, sender PushSender, userID int64, kind Kind, route string, now time.Time) (delivered, total int, err error) {
+	return sendTo(ctx, db, sender, userID, payloadTo(kind, nil, route), now)
+}
+
+// SendCount is SendNotice with a count (the inbox's unread items, #365).
+func SendCount(ctx context.Context, db *sql.DB, sender PushSender, userID int64, kind Kind, count int, route string, now time.Time) (delivered, total int, err error) {
+	return sendTo(ctx, db, sender, userID, payloadTo(kind, &count, route), now)
+}
+
+func sendTo(ctx context.Context, db *sql.DB, sender PushSender, userID int64, payload []byte, now time.Time) (delivered, total int, err error) {
 	subs, err := subscriptionsOf(ctx, db, userID)
 	if err != nil {
 		return 0, 0, err
 	}
 	for _, s := range subs {
 		total++
-		serr := sender.Send(ctx, s.sub, payloadTo(kind, nil, route), webpush.Options{TTL: time.Hour, Urgency: "normal"})
+		serr := sender.Send(ctx, s.sub, payload, webpush.Options{TTL: time.Hour, Urgency: "normal"})
 		if serr == nil {
 			delivered++
 		}
 		dropped, rerr := recordDelivery(ctx, db, s.id, serr, now)
 		if rerr != nil {
-			log.Printf("reminders: push %s: recording the delivery user=%d sub=%d: %v", kind, userID, s.id, rerr)
+			log.Printf("reminders: push: recording the delivery user=%d sub=%d: %v", userID, s.id, rerr)
 		} else if dropped && !isGone(serr) {
 			log.Printf("reminders: push subscription dropped after repeated failures user=%d sub=%d", userID, s.id)
 		}

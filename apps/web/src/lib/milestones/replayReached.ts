@@ -7,13 +7,13 @@
 // and the cells and levels that hold them. Pure and memoised per timelines object.
 // Rule and fixtures: docs/contracts/milestones/ (reached.json).
 
-import type { CharRow } from '$lib/api/types';
-import { classifySchedule } from '$lib/stats/wordStates';
-import { MASTERY_KINDS, MASTERY_THRESHOLD, cardStrength, masteryFromSchedules } from '$lib/studycore/mastery';
-import type { Schedule } from '$lib/studycore/scheduler';
-import type { StudyCard } from '$lib/studycore/types';
-import type { StudyDay } from '$lib/time/studyDay';
-import type { Timelines } from '$lib/weekly/replay';
+import type { CharRow } from '#lib/api/types.ts';
+import { isMatureOrBeyond, wordStage } from '#lib/stages/stages.ts';
+import { MASTERY_KINDS, MASTERY_THRESHOLD, cardStrength, masteryFromSchedules } from '#lib/studycore/mastery.ts';
+import type { Schedule } from '#lib/studycore/scheduler.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
+import type { StudyDay } from '#lib/time/studyDay.ts';
+import type { Timelines } from '#lib/weekly/replay.ts';
 import { FAMILIES, compareIds, levelMilestoneId, type MilestoneFamily } from './catalogue';
 import { cardsKey, type Reached } from './reached';
 
@@ -186,7 +186,7 @@ export function sweep(
 				}
 			}
 			if (!entry.scoped) continue;
-			const isMature = classifySchedule(p.schedule) === 'mature';
+			const isMature = isMatureOrBeyond(wordStage(p.schedule));
 			if (isMature === matureNow[p.card]) continue;
 			matureNow[p.card] = isMature;
 			mature += isMature ? 1 : -1;

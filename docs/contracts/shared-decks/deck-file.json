@@ -4,13 +4,19 @@
   "note": "The deck file of a shared deck (#142, README.md \"The deck file\"). Each case is a file as parsed JSON; valid ones give the normalised deck in expect. Go: server/internal/shareddecks/file_test.go; web: apps/web/src/lib/features/flashcards/shared/deckFile.contract.test.ts.",
   "limits": { "maxWords": 2000, "name": 100, "description": 2000, "level": 40, "author": 100, "written": 100, "reading": 100, "fileBytes": 1048576 },
   "licences": ["CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0"],
-  "cardTypes": ["reverse", "cloze", "listening", "dictation"],
+  "cardTypes": ["reverse", "cloze", "listening", "dictation", "speaking"],
   "cases": [
     {
       "name": "the smallest deck file",
       "file": { "format": "qinqin-deck", "formatVersion": 1, "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "name": "Cats", "language": "ja", "licence": "CC-BY-4.0", "author": "ann", "words": [{ "written": "猫" }] },
       "valid": true,
       "expect": { "format": "qinqin-deck", "formatVersion": 1, "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "name": "Cats", "description": "", "language": "ja", "level": "", "licence": "CC-BY-4.0", "author": "ann", "cardTypes": [], "words": [{ "written": "猫", "reading": "" }] }
+    },
+    {
+      "name": "speaking (#136) is an opt-in card kind a deck may carry, last in kind order",
+      "file": { "format": "qinqin-deck", "formatVersion": 1, "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "name": "Say it", "language": "zh", "licence": "CC0-1.0", "author": "ann", "cardTypes": ["speaking", "listening"], "words": [{ "written": "故乡" }] },
+      "valid": true,
+      "expect": { "format": "qinqin-deck", "formatVersion": 1, "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "name": "Say it", "description": "", "language": "zh", "level": "", "licence": "CC0-1.0", "author": "ann", "cardTypes": ["listening", "speaking"], "words": [{ "written": "故乡", "reading": "" }] }
     },
     {
       "name": "names are trimmed, unknown members and card kinds are left out, a repeated word counts once, card kinds take the kind order",

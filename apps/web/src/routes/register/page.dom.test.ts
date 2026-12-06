@@ -1,14 +1,14 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 
 const fakes = vi.hoisted(() => ({ register: vi.fn() }));
-vi.mock('$lib/api/account', () => ({ getAuthOptions: vi.fn(), checkInvite: vi.fn() }));
+vi.mock('#lib/api/account.ts', () => ({ getAuthOptions: vi.fn(), checkInvite: vi.fn() }));
 
 const { register } = fakes;
-import { checkInvite, getAuthOptions } from '$lib/api/account';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { checkInvite, getAuthOptions } from '#lib/api/account.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import Page from './+page.svelte';
 
 let ctx: TestContext = testContext({ user: null });
@@ -113,5 +113,27 @@ describe('register page', () => {
 		vi.mocked(getAuthOptions).mockResolvedValue(opts({ registration: 'invite' }) as never);
 		render(Page, { context: ctx.context });
 		expect(await screen.findByText(/You need an invite link/)).toBeTruthy();
+	});
+});
+
+describe('the SignUp board (#368)', () => {
+	it("the password rules checklist is the server's policy, not fixed lines", async () => {
+		vi.mocked(getAuthOptions).mockResolvedValue(
+			opts({
+				registration: 'open',
+				passwordPolicy: { minLength: 16, maxLength: 128, digit: true, upper: false, lower: false, special: true, notUsername: false, notCommon: false }
+			}) as never
+		);
+		render(Page, { context: ctx.context });
+		await screen.findByLabelText('Username');
+		expect(screen.getByRole('heading', { level: 1, name: 'Create your account' })).toBeTruthy();
+		const rules = () =>
+			[...screen.getByRole('list', { name: 'Password rules' }).querySelectorAll('li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim());
+		expect(rules()).toEqual(['· Not yet: At least 16 characters', '· Not yet: A number', '· Not yet: A special character, such as ! or %']);
+		await fireEvent.input(screen.getByLabelText('Password'), { target: { value: 'a1!' } });
+		expect(rules()).toEqual(['· Not yet: At least 16 characters', '✓ Met: A number', '✓ Met: A special character, such as ! or %']);
+		// The password field has its eye; the foot links back to sign in.
+		expect(screen.getByRole('button', { name: 'Show password' })).toBeTruthy();
+		expect(screen.getByRole('link', { name: 'Sign in' }).closest('.footer')).not.toBeNull();
 	});
 });

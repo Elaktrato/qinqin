@@ -1,13 +1,13 @@
-import { EventLog } from '$lib/events';
+import { EventLog } from '#lib/events/index.ts';
 import type { MockInstance } from 'vitest';
-import { testContext, type TestContext } from '$lib/testing/context';
-import { pagedPull } from '$lib/testing/legacyCodec';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { pagedPull } from '#lib/testing/legacyCodec.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
-vi.mock('$lib/api/library', () => ({
+vi.mock('#lib/api/library.ts', () => ({
 	getBook: vi.fn(),
 	getChapter: vi.fn(),
 	listBookmarks: vi.fn(async () => []),
@@ -20,9 +20,9 @@ vi.mock('$lib/api/library', () => ({
 	updateHighlight: vi.fn(),
 	deleteHighlight: vi.fn()
 }));
-vi.mock('$lib/api/segment', () => ({ segmentWithReadings: vi.fn(), segmentAt: vi.fn(async () => null), segmentBatch: vi.fn() }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/api/segment.ts', () => ({ segmentWithReadings: vi.fn(), segmentAt: vi.fn(async () => null), segmentBatch: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn(async () => ({
 		decks: [],
 		cards: [{ id: 'c1', kind: 'vocab', entryId: 1, deckIds: ['general'] }],
@@ -31,17 +31,17 @@ vi.mock('$lib/studycore/data', async (importOriginal) => ({
 	})),
 	invalidateStudyHistory: vi.fn()
 }));
-vi.mock('$lib/api/entryBases', () => ({
+vi.mock('#lib/api/entryBases.ts', () => ({
 	loadEntryBases: vi.fn(async (_cache: unknown, ids: number[]) => new Map(ids.map((id) => [id, { id, language: 'zh', kind: 'word', written: `w${id}`, readings: [], attrs: {}, radicalId: null }])))
 }));
-vi.mock('$lib/studycore/currentContext', () => ({ contextForData: () => ({ clock: {} }) }));
+vi.mock('#lib/studycore/currentContext.ts', () => ({ contextForData: () => ({ clock: {} }) }));
 vi.mock('../flashcards/decks/deckStats', () => ({
 	scheduleIndex: vi.fn(() => new Map([['c1', { due: '', stability: 200, difficulty: 5, state: 2 }]]))
 }));
 
-import { addBookmark, addHighlight, getBook, getChapter, listBookmarks, listHighlights } from '$lib/api/library';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { segmentWithReadings } from '$lib/api/segment';
+import { addBookmark, addHighlight, getBook, getChapter, listBookmarks, listHighlights } from '#lib/api/library.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { segmentWithReadings } from '#lib/api/segment.ts';
 import BookView from './BookView.svelte';
 
 // The session's event log (record 0009): its methods, faked on the class.
@@ -164,7 +164,7 @@ describe('BookView Words tab', () => {
 		// 你好 is known (score 90), 世界 is new: 1 of 2 tokens.
 		await screen.findByText('You know 50% of the words in this chapter');
 		expect(segmentWithReadings).toHaveBeenCalledTimes(1);
-		expect(screen.getByRole('checkbox', { name: '世界' })).toBeTruthy();
+		expect(screen.getByRole('checkbox', { name: /^世界 / })).toBeTruthy();
 		// The panel alone draws no word states in the text (its own list shows sample marks).
 		expect(document.querySelector('.chapter-text .w-new')).toBeNull();
 	});
@@ -175,7 +175,7 @@ describe('BookView Words tab across books', () => {
 		setReader({ readings: 'never', highlightWords: false });
 		const r = render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
 		await fireEvent.click(await screen.findByRole('tab', { name: /Words/ }));
-		const box = (await screen.findByRole('checkbox', { name: '世界' })) as HTMLInputElement;
+		const box = (await screen.findByRole('checkbox', { name: /^世界 / })) as HTMLInputElement;
 		await fireEvent.click(box);
 		expect(screen.getByRole('button', { name: 'Add selected (1)' })).toBeTruthy();
 		vi.mocked(getBook).mockResolvedValue({
@@ -183,7 +183,7 @@ describe('BookView Words tab across books', () => {
 			attribution: '', licenseNote: '', chapterCount: 1, position: '', createdAt: ''
 		});
 		await r.rerender({ id: 2, chapter: 0 });
-		const again = (await screen.findByRole('checkbox', { name: '世界' })) as HTMLInputElement;
+		const again = (await screen.findByRole('checkbox', { name: /^世界 / })) as HTMLInputElement;
 		await waitFor(() => expect(getBook).toHaveBeenLastCalledWith(2));
 		await tick();
 		expect(again.checked).toBe(false);
@@ -198,10 +198,10 @@ describe('BookView Words tab across books', () => {
 		});
 		const r = render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
 		await fireEvent.click(await screen.findByRole('tab', { name: /Words/ }));
-		await fireEvent.click(await screen.findByRole('checkbox', { name: '世界' }));
+		await fireEvent.click(await screen.findByRole('checkbox', { name: /^世界 / }));
 		await r.rerender({ id: 1, chapter: 1 });
 		await waitFor(() => expect(getChapter).toHaveBeenLastCalledWith(1, 1));
-		const again = (await screen.findByRole('checkbox', { name: '世界' })) as HTMLInputElement;
+		const again = (await screen.findByRole('checkbox', { name: /^世界 / })) as HTMLInputElement;
 		await tick();
 		expect(again.checked).toBe(false);
 	});
@@ -288,7 +288,7 @@ function setWidth(px: number): void {
 	Object.defineProperty(window, 'innerWidth', { configurable: true, value: px });
 }
 
-const RAIL_BUTTON = 'Contents, bookmarks, highlights, words and display';
+const RAIL_BUTTON = 'Contents, bookmarks, highlights and words';
 
 describe('BookView rail (#102)', () => {
 	beforeEach(() => {
@@ -314,11 +314,11 @@ describe('BookView rail (#102)', () => {
 		render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
 		await screen.findByText('你好世界');
 		expect(screen.queryByRole('radio', { name: /^Never/ })).toBeNull();
-		expect(screen.queryByRole('combobox', { name: 'Script' })).toBeNull();
+		expect(screen.queryByRole('radiogroup', { name: 'Script' })).toBeNull();
 		await fireEvent.click(screen.getByRole('tab', { name: 'Display' }));
 		const panel = screen.getByRole('tabpanel');
 		expect(within(panel).getByRole('radio', { name: /^Never/ })).toBeTruthy();
-		expect(within(panel).getByRole('combobox', { name: 'Script' })).toBeTruthy();
+		expect(within(panel).getByRole('radiogroup', { name: 'Script' })).toBeTruthy();
 	});
 
 	it('chapter navigation: Contents panel links and prev/next icon buttons at the chapter end', async () => {
@@ -344,7 +344,7 @@ describe('BookView rail (#102)', () => {
 		expect(within(nav).getByRole('link', { name: 'One (reading now)' }).getAttribute('aria-current')).toBe('page');
 	});
 
-	it('the book line shows title · author and a bookmarked state for the paragraph in view', async () => {
+	it('the top row shows the title and the bookmark of the paragraph in view as a pressed toggle (Reader board, #362)', async () => {
 		setWidth(1280);
 		vi.stubGlobal('IntersectionObserver', VisibleObserver);
 		vi.mocked(getBook).mockResolvedValue({
@@ -356,10 +356,20 @@ describe('BookView rail (#102)', () => {
 		] as never);
 		render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
 		const heading = await screen.findByRole('heading', { level: 1, name: '故乡' });
-		const line = heading.closest('.book-line') as HTMLElement;
-		expect(line.textContent).toContain('鲁迅');
+		const row = heading.closest('.top-row') as HTMLElement;
 		expect(heading.getAttribute('lang')).toBe('zh');
-		expect(await within(line).findByRole('img', { name: 'This place is bookmarked' })).toBeTruthy();
+		expect(within(row).getByRole('link', { name: 'Back to library' })).toBeTruthy();
+		const mark = await within(row).findByRole('button', { name: 'Remove bookmark' });
+		expect(mark.getAttribute('aria-pressed')).toBe('true');
+	});
+
+	it('on a phone, Display opens the book tools sheet on its Display tab (Aa, Reader board)', async () => {
+		setWidth(800);
+		render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
+		await screen.findByText('你好世界');
+		await fireEvent.click(screen.getByRole('button', { name: 'Display' }));
+		const sheet = screen.getByRole('dialog', { name: 'Book tools' });
+		expect(within(sheet).getByRole('tab', { name: 'Display' }).getAttribute('aria-selected')).toBe('true');
 	});
 
 	it('below 1000px one button opens a sheet with the five tabs', async () => {
@@ -381,24 +391,18 @@ describe('BookView rail (#102)', () => {
 		]);
 	});
 
-	it('the rail sheet closes across the phone breakpoint, so no hidden opener keeps focus', async () => {
+	it('one rail button opens the sheet on a phone too, and it stays open across the phone breakpoint (#356)', async () => {
 		setWidth(800);
 		render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
 		await screen.findByText('你好世界');
+		expect(screen.getAllByRole('button', { name: RAIL_BUTTON })).toHaveLength(1);
 		await fireEvent.click(screen.getByRole('button', { name: RAIL_BUTTON }));
 		expect(screen.getByRole('dialog', { name: 'Book tools' })).toBeTruthy();
 		setWidth(700);
 		window.dispatchEvent(new Event('resize'));
-		await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Book tools' })).toBeNull());
-		cleanup();
-		setWidth(700);
-		render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
-		await screen.findByText('你好世界');
-		await fireEvent.click(screen.getByRole('button', { name: RAIL_BUTTON }));
+		await new Promise((r) => setTimeout(r, 50));
 		expect(screen.getByRole('dialog', { name: 'Book tools' })).toBeTruthy();
-		setWidth(800);
-		window.dispatchEvent(new Event('resize'));
-		await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Book tools' })).toBeNull());
+		expect(screen.getAllByRole('button', { name: RAIL_BUTTON, hidden: true })).toHaveLength(1);
 	});
 
 	it('a failed display save is shown inside the rail sheet', async () => {

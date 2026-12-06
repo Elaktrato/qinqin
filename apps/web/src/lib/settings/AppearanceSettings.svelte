@@ -5,10 +5,11 @@
 	// the reader's reading ruler. Every change
 	// paints right away (a preview through the theme store); Save writes the
 	// user-global `appearance` row; leaving unsaved returns to the saved look.
-	// Native radio groups: arrow keys move within a group.
+	// Settings → Appearance and Easier reading (#366, the SettingsAppearance and SettingsAccess boards): the choices
+	// are the library's underline choices and switches; the theme and accent pickers draw each theme's own colours.
 	import { onDestroy } from 'svelte';
-	import { t, type MessageKey } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
+	import { t, type MessageKey } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
 	import {
 		CONTRASTS,
 		CORNERS,
@@ -33,16 +34,17 @@
 		type Slot,
 		type Spacing,
 		type TextSpacing
-	} from '$lib/theme/appearance';
-	import { UI_FONT_STACK, latinStack } from '$lib/theme/reading';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { fallbackTheme } from '$lib/theme/fallback';
-	import { type ThemeStore } from '$lib/theme/store.svelte';
-	import { HANZI_SAMPLES, READING_SAMPLE, hasPackFace, type HanziScript, type InstalledFaces } from '$lib/fonts/hanzi';
-	import { readingLang, studyLang } from '$lib/i18n/lang';
+	} from '#lib/theme/appearance.ts';
+	import { UI_FONT_STACK, latinStack } from '#lib/theme/reading.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { fallbackTheme } from '#lib/theme/fallback.ts';
+	import { type ThemeStore } from '#lib/theme/store.svelte.ts';
+	import { HANZI_SAMPLES, READING_SAMPLE, hasPackFace, type HanziScript, type InstalledFaces } from '#lib/fonts/hanzi.ts';
+	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 	import { accentOptions, changeFrom, isDirty, previewOf, slotThemeGroups } from './appearanceForm';
-	import { Button, Panel, Section } from '$lib/ui';
-	import { useApp, useOptionalSession } from '$lib/context/context';
+	import { ActionPair, Button, InlineChoice, Row, Section, SwitchRow } from '#lib/ui/index.ts';
+	import { settingsHref } from './tabs.ts';
+	import { useApp, useOptionalSession } from '#lib/context/context.ts';
 	const app = useApp();
 	// #319: the caller's groups may fix the theme choice (mode, themes, accents); the reading and accessibility
 	// settings below stay free (the server compares the theme choice only).
@@ -51,9 +53,12 @@
 
 	let {
 		store = app.theme,
-		installed = undefined
+		installed = undefined,
+		part = 'look'
 	}: {
 		store?: ThemeStore;
+		/** Which screen: Appearance (the look) or Easier reading (#234). */
+		part?: 'look' | 'reading';
 		/** The installed font pack faces (default: the app's packFaces). */
 		installed?: InstalledFaces;
 	} = $props();
@@ -200,263 +205,181 @@
 	onDestroy(() => store.setPreview(null));
 </script>
 
-<section class="appearance" aria-labelledby="appearance-title">
-	<h2 id="appearance-title">{t('settings.appearance.title')}</h2>
-	<p class="hint">{t('settings.appearance.hint')}</p>
-	{#if !store.themesLoaded}
-		<p class="hint">{t('settings.appearance.themesOffline')}</p>
-	{/if}
+<!-- One heading only: the screen's own (PageHead). Appearance (`part` look, the SettingsAppearance board) and Easier
+     reading (`part` reading, the SettingsAccess board) edit the same appearance row and each saves it whole. -->
+<div class="appearance">
+	{#if part === 'look'}
+		{#if !store.themesLoaded}
+			<p class="hint">{t('settings.appearance.themesOffline')}</p>
+		{/if}
 
-	{#if !themeAllowed}
-		<p class="hint">{t('groups.permissions.off.changeTheme')}</p>
-	{:else}
-	<fieldset class="segmented">
-		<legend>{t('settings.appearance.mode.legend')}</legend>
-		{#each MODES as mode (mode)}
-			<label
-				><input
-					type="radio"
-					name="appearance-mode"
-					value={mode}
-					checked={draft.mode === mode}
-					onchange={() => update({ ...draft, mode }, null)}
-				/><span>{t(MODE_LABELS[mode])}</span></label
-			>
-		{/each}
-		<p class="hint">{t('settings.appearance.mode.hint')}</p>
-	</fieldset>
+		{#if !themeAllowed}
+			<p class="hint">{t('groups.permissions.off.changeTheme')}</p>
+		{:else}
+			<InlineChoice
+				label={t('settings.appearance.mode.legend')}
+				value={draft.mode}
+				options={MODES.map((mode) => ({ value: mode, label: t(MODE_LABELS[mode]) }))}
+				onchange={(mode) => update({ ...draft, mode: mode as Mode }, null)}
+			/>
 
-	{#each SLOTS as slot (slot)}
-		<div class="slot">
-			<fieldset class="themes">
-				<legend>{t(SLOT_LABELS[slot])}</legend>
-				{#each slotThemeGroups(store.themes, slot, draft[slot].theme) as group (group.own ? 'own' : `family:${group.family}`)}
-					<div class="group">
-						<span class="group-label" aria-hidden="true">{group.own ? t('settings.appearance.ownThemes') : group.family || t('settings.appearance.noFamily')}</span>
-						{#each group.themes as theme (theme.id)}
-							<label class="chip"
+			{#each SLOTS as slot (slot)}
+				<Section title={t(SLOT_LABELS[slot])} level={3}>
+					<fieldset class="themes">
+						<legend class="visually-hidden">{t(SLOT_LABELS[slot])}</legend>
+						{#each slotThemeGroups(store.themes, slot, draft[slot].theme) as group (group.own ? 'own' : `family:${group.family}`)}
+							<div class="group">
+								<span class="group-label" aria-hidden="true">{group.own ? t('settings.appearance.ownThemes') : group.family || t('settings.appearance.noFamily')}</span>
+								{#each group.themes as theme (theme.id)}
+									<label class="chip"
+										><input
+											type="radio"
+											name="appearance-theme-{slot}"
+											value={theme.id}
+											checked={resolved[slot].theme === theme.id}
+											onchange={() => pickTheme(slot, theme.id)}
+										/><span class="swatch" aria-hidden="true" style:background={theme.colors.panel}
+											><i style:background={theme.accents[theme.defaultAccent]}></i></span
+										><span>{theme.name}</span></label
+									>
+								{/each}
+							</div>
+						{/each}
+					</fieldset>
+
+					<fieldset class="accents">
+						<legend>{t('settings.appearance.accent.legend', { slot: t(SLOT_LABELS[slot]) })}</legend>
+						{#each accentOptions(slotTheme(slot)) as option (option.key)}
+							<label class="accent" title={option.key}
 								><input
 									type="radio"
-									name="appearance-theme-{slot}"
-									value={theme.id}
-									checked={resolved[slot].theme === theme.id}
-									onchange={() => pickTheme(slot, theme.id)}
-								/><span class="swatch" aria-hidden="true" style:background={theme.colors.panel}
-									><i style:background={theme.accents[theme.defaultAccent]}></i></span
-								><span>{theme.name}</span></label
+									name="appearance-accent-{slot}"
+									value={option.key}
+									aria-label={t('settings.appearance.accent.option', { name: option.key })}
+									checked={resolved[slot].accent === option.key}
+									onchange={() => pickAccent(slot, option.key)}
+								/><span class="dot" aria-hidden="true" style:background={option.color}></span></label
 							>
 						{/each}
-					</div>
-				{/each}
-			</fieldset>
+					</fieldset>
+				</Section>
+			{/each}
+		{/if}
 
-			<fieldset class="accents">
-				<legend>{t('settings.appearance.accent.legend', { slot: t(SLOT_LABELS[slot]) })}</legend>
-				{#each accentOptions(slotTheme(slot)) as option (option.key)}
-					<label class="accent" title={option.key}
-						><input
-							type="radio"
-							name="appearance-accent-{slot}"
-							value={option.key}
-							aria-label={t('settings.appearance.accent.option', { name: option.key })}
-							checked={resolved[slot].accent === option.key}
-							onchange={() => pickAccent(slot, option.key)}
-						/><span class="dot" aria-hidden="true" style:background={option.color}></span></label
-					>
-				{/each}
-				<p class="hint">{t('settings.appearance.accent.hint')}</p>
-			</fieldset>
-		</div>
-	{/each}
+		<!-- The water (#357, design §7; the SettingsAppearance board): the koi behind Study and the course, and whether
+		     the ripples and koi move (they are still under reduced motion either way). -->
+		<Section title={t('settings.appearance.water.title')} level={3}>
+			<SwitchRow
+				label={t('settings.appearance.koi.label')}
+				sub={t('settings.appearance.koi.sub')}
+				checked={draft.koi}
+				onchange={(on) => update({ ...draft, koi: on }, editing)}
+			/>
+			<SwitchRow
+				label={t('settings.appearance.waterMotion.label')}
+				sub={t('settings.appearance.waterMotion.sub')}
+				checked={draft.waterMotion}
+				onchange={(on) => update({ ...draft, waterMotion: on }, editing)}
+			/>
+		</Section>
 
-	<p class="own-link"><a href="/settings/themes">{t('settings.appearance.makeTheme')}</a></p>
+		<Section title={t('settings.appearance.layout.title')} level={3}>
+			<InlineChoice
+				label={t('settings.appearance.corners.legend')}
+				value={draft.corners}
+				options={CORNERS.map((c) => ({ value: c, label: t(CORNER_LABELS[c]) }))}
+				onchange={(v) => update({ ...draft, corners: v as Corners }, editing)}
+			/>
+			<InlineChoice
+				label={t('settings.appearance.spacing.legend')}
+				value={draft.spacing}
+				options={SPACINGS.map((v) => ({ value: v, label: t(SPACING_LABELS[v]) }))}
+				onchange={(v) => update({ ...draft, spacing: v as Spacing }, editing)}
+			/>
+			<!-- Study text everywhere follows it (#97: lib/fonts/hanzi.css); the preview below shows it live. -->
+			<InlineChoice
+				label={t('settings.appearance.hanziFont.legend')}
+				value={draft.hanziFont}
+				options={HANZI_FONTS.map((f) => ({ value: f, label: t(FONT_LABELS[f]) }))}
+				onchange={(v) => update({ ...draft, hanziFont: v as HanziFont }, editing)}
+			/>
+			{#if systemOnly}
+				<p class="hint" id="appearance-hanzi-font-system">{t('settings.appearance.hanziFont.system')}</p>
+			{/if}
+		</Section>
+
+		<Section title={t('settings.appearance.more.title')} level={3}>
+			{#if themeAllowed}<Row label={t('settings.appearance.makeTheme')} href="/settings/themes" />{/if}
+			<Row label={t('settings.screens.layout')} href={settingsHref('layout')} />
+			<Row
+				label={t('settings.screens.access')}
+				value={contrastOn ? t('settings.account.rows.on') : undefined}
+				href={settingsHref('access')}
+			/>
+		</Section>
+	{:else}
+		<p class="hint">{t('settings.appearance.reading.hint')}</p>
+		<InlineChoice
+			label={t('settings.appearance.uiSize.legend')}
+			value={String(draft.uiSize)}
+			options={UI_SIZES.map((size) => ({ value: String(size), label: t('settings.appearance.size.percent', { percent: size }) }))}
+			onchange={(v) => update({ ...draft, uiSize: Number(v) as Appearance['uiSize'] }, editing)}
+		/>
+		<InlineChoice
+			label={t('settings.appearance.studySize.legend')}
+			value={String(draft.studySize)}
+			options={STUDY_SIZES.map((size) => ({ value: String(size), label: t('settings.appearance.size.percent', { percent: size }) }))}
+			onchange={(v) => update({ ...draft, studySize: Number(v) as Appearance['studySize'] }, editing)}
+		/>
+		<p class="hint" id="appearance-study-size-hint">{t('settings.appearance.studySize.hint')}</p>
+		<InlineChoice
+			label={t('settings.appearance.latinFont.legend')}
+			value={draft.latinFont}
+			options={LATIN_FONTS.map((f) => ({ value: f, label: t(LATIN_LABELS[f]) }))}
+			onchange={(v) => update({ ...draft, latinFont: v as LatinFont }, editing)}
+		/>
+		<p class="hint" id="appearance-latin-font-hint">
+			{t('settings.appearance.latinFont.hint')}
+			{#if latinSystemOnly}{t('settings.appearance.latinFont.system')}{/if}
+		</p>
+		<InlineChoice
+			label={t('settings.appearance.lineSpacing.legend')}
+			value={draft.lineSpacing}
+			options={LINE_SPACINGS.map((v) => ({ value: v, label: t(LINE_LABELS[v]) }))}
+			onchange={(v) => update({ ...draft, lineSpacing: v as LineSpacing }, editing)}
+		/>
+		<InlineChoice
+			label={t('settings.appearance.letterSpacing.legend')}
+			value={draft.letterSpacing}
+			options={TEXT_SPACINGS.map((v) => ({ value: v, label: t(TEXT_SPACING_LABELS[v]) }))}
+			onchange={(v) => update({ ...draft, letterSpacing: v as TextSpacing }, editing)}
+		/>
+		<InlineChoice
+			label={t('settings.appearance.wordSpacing.legend')}
+			value={draft.wordSpacing}
+			options={TEXT_SPACINGS.map((v) => ({ value: v, label: t(TEXT_SPACING_LABELS[v]) }))}
+			onchange={(v) => update({ ...draft, wordSpacing: v as TextSpacing }, editing)}
+		/>
+		<p class="hint" id="appearance-text-spacing-hint">{t('settings.appearance.textSpacing.hint')}</p>
+		<InlineChoice
+			label={t('settings.appearance.contrast.legend')}
+			value={draft.contrast}
+			options={CONTRASTS.map((v) => ({ value: v, label: t(CONTRAST_LABELS[v]) }))}
+			onchange={(v) => update({ ...draft, contrast: v as Contrast }, editing)}
+		/>
+		<p class="hint" id="appearance-contrast-hint">
+			{contrastOn ? t('settings.appearance.contrast.active') : t('settings.appearance.contrast.hint')}
+		</p>
+		<SwitchRow
+			label={t('settings.appearance.readingRuler.label')}
+			sub={t('settings.appearance.readingRuler.hint')}
+			checked={draft.readingRuler}
+			onchange={(on) => update({ ...draft, readingRuler: on }, editing)}
+		/>
 	{/if}
 
-	<fieldset class="segmented">
-		<legend>{t('settings.appearance.corners.legend')}</legend>
-		{#each CORNERS as corners (corners)}
-			<label
-				><input
-					type="radio"
-					name="appearance-corners"
-					value={corners}
-					checked={draft.corners === corners}
-					onchange={() => update({ ...draft, corners }, editing)}
-				/><span>{t(CORNER_LABELS[corners])}</span></label
-			>
-		{/each}
-	</fieldset>
-
-	<fieldset class="segmented">
-		<legend>{t('settings.appearance.spacing.legend')}</legend>
-		{#each SPACINGS as spacing (spacing)}
-			<label
-				><input
-					type="radio"
-					name="appearance-spacing"
-					value={spacing}
-					checked={draft.spacing === spacing}
-					onchange={() => update({ ...draft, spacing }, editing)}
-				/><span>{t(SPACING_LABELS[spacing])}</span></label
-			>
-		{/each}
-	</fieldset>
-
-	<!-- Study text everywhere follows it (#97: lib/fonts/hanzi.css); the
-	     preview below shows it live. -->
-	<fieldset class="segmented" aria-describedby={systemOnly ? 'appearance-hanzi-font-system' : undefined}>
-		<legend>{t('settings.appearance.hanziFont.legend')}</legend>
-		{#each HANZI_FONTS as font (font)}
-			<label
-				><input
-					type="radio"
-					name="appearance-hanzi-font"
-					value={font}
-					checked={draft.hanziFont === font}
-					onchange={() => update({ ...draft, hanziFont: font }, editing)}
-				/><span>{t(FONT_LABELS[font])}</span></label
-			>
-		{/each}
-		{#if systemOnly}
-			<p class="hint" id="appearance-hanzi-font-system">{t('settings.appearance.hanziFont.system')}</p>
-		{/if}
-	</fieldset>
-
-	<Section title={t('settings.appearance.reading.title')} level={3}>
-		<div class="reading">
-			<p class="hint">{t('settings.appearance.reading.hint')}</p>
-
-			<fieldset class="segmented">
-				<legend>{t('settings.appearance.uiSize.legend')}</legend>
-				{#each UI_SIZES as size (size)}
-					<label
-						><input
-							type="radio"
-							name="appearance-ui-size"
-							value={size}
-							checked={draft.uiSize === size}
-							onchange={() => update({ ...draft, uiSize: size }, editing)}
-						/><span>{t('settings.appearance.size.percent', { percent: size })}</span></label
-					>
-				{/each}
-			</fieldset>
-
-			<fieldset class="segmented" aria-describedby="appearance-study-size-hint">
-				<legend>{t('settings.appearance.studySize.legend')}</legend>
-				{#each STUDY_SIZES as size (size)}
-					<label
-						><input
-							type="radio"
-							name="appearance-study-size"
-							value={size}
-							checked={draft.studySize === size}
-							onchange={() => update({ ...draft, studySize: size }, editing)}
-						/><span>{t('settings.appearance.size.percent', { percent: size })}</span></label
-					>
-				{/each}
-				<p class="hint" id="appearance-study-size-hint">{t('settings.appearance.studySize.hint')}</p>
-			</fieldset>
-
-			<fieldset class="segmented" aria-describedby="appearance-latin-font-hint">
-				<legend>{t('settings.appearance.latinFont.legend')}</legend>
-				{#each LATIN_FONTS as font (font)}
-					<label
-						><input
-							type="radio"
-							name="appearance-latin-font"
-							value={font}
-							checked={draft.latinFont === font}
-							onchange={() => update({ ...draft, latinFont: font }, editing)}
-						/><span style:font-family={latinLabelFont(font)}>{t(LATIN_LABELS[font])}</span></label
-					>
-				{/each}
-				<p class="hint" id="appearance-latin-font-hint">
-					{t('settings.appearance.latinFont.hint')}
-					{#if latinSystemOnly}{t('settings.appearance.latinFont.system')}{/if}
-				</p>
-			</fieldset>
-
-			<fieldset class="segmented">
-				<legend>{t('settings.appearance.lineSpacing.legend')}</legend>
-				{#each LINE_SPACINGS as spacing (spacing)}
-					<label
-						><input
-							type="radio"
-							name="appearance-line-spacing"
-							value={spacing}
-							checked={draft.lineSpacing === spacing}
-							onchange={() => update({ ...draft, lineSpacing: spacing }, editing)}
-						/><span>{t(LINE_LABELS[spacing])}</span></label
-					>
-				{/each}
-			</fieldset>
-
-			<fieldset class="segmented" aria-describedby="appearance-text-spacing-hint">
-				<legend>{t('settings.appearance.letterSpacing.legend')}</legend>
-				{#each TEXT_SPACINGS as spacing (spacing)}
-					<label
-						><input
-							type="radio"
-							name="appearance-letter-spacing"
-							value={spacing}
-							checked={draft.letterSpacing === spacing}
-							onchange={() => update({ ...draft, letterSpacing: spacing }, editing)}
-						/><span>{t(TEXT_SPACING_LABELS[spacing])}</span></label
-					>
-				{/each}
-			</fieldset>
-
-			<fieldset class="segmented" aria-describedby="appearance-text-spacing-hint">
-				<legend>{t('settings.appearance.wordSpacing.legend')}</legend>
-				{#each TEXT_SPACINGS as spacing (spacing)}
-					<label
-						><input
-							type="radio"
-							name="appearance-word-spacing"
-							value={spacing}
-							checked={draft.wordSpacing === spacing}
-							onchange={() => update({ ...draft, wordSpacing: spacing }, editing)}
-						/><span>{t(TEXT_SPACING_LABELS[spacing])}</span></label
-					>
-				{/each}
-				<p class="hint" id="appearance-text-spacing-hint">{t('settings.appearance.textSpacing.hint')}</p>
-			</fieldset>
-
-			<fieldset class="segmented" aria-describedby="appearance-contrast-hint">
-				<legend>{t('settings.appearance.contrast.legend')}</legend>
-				{#each CONTRASTS as contrast (contrast)}
-					<label
-						><input
-							type="radio"
-							name="appearance-contrast"
-							value={contrast}
-							checked={draft.contrast === contrast}
-							onchange={() => update({ ...draft, contrast }, editing)}
-						/><span>{t(CONTRAST_LABELS[contrast])}</span></label
-					>
-				{/each}
-				<p class="hint" id="appearance-contrast-hint">
-					{contrastOn ? t('settings.appearance.contrast.active') : t('settings.appearance.contrast.hint')}
-				</p>
-			</fieldset>
-
-			<div class="ruler">
-				<label class="check"
-					><input
-						type="checkbox"
-						checked={draft.readingRuler}
-						aria-describedby="appearance-ruler-hint"
-						onchange={(e) => update({ ...draft, readingRuler: e.currentTarget.checked }, editing)}
-					/><span>{t('settings.appearance.readingRuler.label')}</span></label
-				>
-				<p class="hint" id="appearance-ruler-hint">{t('settings.appearance.readingRuler.hint')}</p>
-			</div>
-		</div>
-	</Section>
-
 	<Section title={t('settings.appearance.preview.title')} level={3}>
-		<!-- Panel raised: the live sample is an inset that reads as one object (#106). -->
-		<Panel raised><div class="sample">
+		<div class="sample">
 			<p>{t('settings.appearance.preview.text')}</p>
 			<p class="muted">{t('settings.appearance.preview.muted')}</p>
 			<p class="hanzi">
@@ -483,37 +406,33 @@
 				<span class="grade good">{t('study.grade.good')}</span>
 				<span class="grade easy">{t('study.grade.easy')}</span>
 			</div>
-		</div></Panel>
+		</div>
 	</Section>
 
 	{#if !store.rowLoaded}
 		<p class="hint">{t('settings.appearance.notLoaded')}</p>
 	{/if}
-	<div class="actions">
-		<Button variant="primary" busy={busy} disabled={!dirty || !store.rowLoaded} onclick={save}>
-			{busy ? t('settings.appearance.saving') : t('settings.appearance.save')}
-		</Button>
-		{#if dirty}
-			<Button disabled={busy} onclick={discard}>{t('settings.appearance.discard')}</Button>
-		{/if}
-		<Button variant="plain" disabled={busy} onclick={reset}>{t('settings.appearance.reset')}</Button>
-	</div>
+	<Button variant="primary" wide busy={busy} disabled={!dirty || !store.rowLoaded} onclick={save}>
+		{busy ? t('settings.appearance.saving') : t('settings.appearance.save')}
+	</Button>
 	<!-- Always in the DOM, so the save and discard results are announced. -->
 	<p class="status" role="status">{status}</p>
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
-</section>
+	<ActionPair
+		quiet={{ label: t('settings.appearance.reset'), disabled: busy, onclick: reset }}
+		danger={dirty ? { label: t('settings.appearance.discard'), disabled: busy, onclick: discard } : undefined}
+	/>
+</div>
 
 <style>
 	.appearance {
 		display: grid;
 		gap: var(--space-4);
 	}
-	.appearance h2 {
-		margin: 0;
-	}
 	.hint {
 		margin: 0;
 		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
 	fieldset {
 		margin: 0;
@@ -529,17 +448,6 @@
 		margin-bottom: var(--space-2);
 		padding: 0;
 	}
-	fieldset > .hint {
-		flex-basis: 100%;
-		font-size: var(--font-size-s);
-	}
-	/* The two slots are hairline groups, not boxes (#106). */
-	.slot {
-		display: grid;
-		gap: var(--space-3);
-		padding-top: var(--space-4);
-		border-top: 1px solid var(--hair);
-	}
 	.group {
 		display: flex;
 		flex-wrap: wrap;
@@ -553,24 +461,28 @@
 		min-width: 5.5rem;
 	}
 
-	/* A radio inside a label: chips and segments. The native radio stays
-	   visible (state without colour), tinted with the accent. */
-	/* A radio inside a label: a chip wash, no bordered pill (§5, #106). */
-	.segmented label,
+	/* A theme: its swatch and name; the chosen one in the accent with an underline (design §5: underline choices,
+	   no box). The native radio stays visible: the state without colour. */
 	.chip {
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-2);
-		padding: var(--space-1) var(--space-3);
-		border: 0;
-		border-radius: var(--radius);
-		background: var(--raised);
-		color: var(--text);
+		min-height: var(--hit);
+		padding-inline: var(--space-1);
+		color: var(--readable-muted);
+		font-weight: var(--weight-medium);
 		cursor: pointer;
 	}
-	.segmented label:has(input:checked),
+	/* The chosen theme's name is underlined in the accent (a text decoration: nothing moves). */
+	.chip:has(input:checked) span:last-child {
+		text-decoration: underline;
+		text-decoration-thickness: 2.5px;
+		text-decoration-color: var(--accent);
+		text-underline-offset: 0.3em;
+	}
 	.chip:has(input:checked) {
-		background: var(--selected-wash);
+		color: var(--reading-accent);
+		font-weight: var(--weight-bold);
 	}
 	.swatch {
 		display: inline-grid;
@@ -618,7 +530,6 @@
 		outline: var(--focus-ring);
 		outline-offset: 4px;
 	}
-	.segmented label:has(input:focus-visible),
 	.chip:has(input:focus-visible) {
 		outline: var(--focus-ring);
 		outline-offset: var(--focus-ring-offset);
@@ -628,26 +539,11 @@
 			outline: 3px solid Highlight;
 			outline-offset: 2px;
 		}
-		.segmented label:has(input:checked),
 		.chip:has(input:checked) {
 			border-color: Highlight;
 		}
 	}
 
-	.reading {
-		display: grid;
-		gap: var(--space-4);
-	}
-	.ruler {
-		display: grid;
-		gap: var(--space-1);
-	}
-	.check {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
-		cursor: pointer;
-	}
 	.study-sample {
 		display: grid;
 		gap: var(--space-1);
@@ -696,30 +592,30 @@
 		background: var(--accent);
 		color: var(--on-accent);
 	}
-	/* The grade preview is coloured text with a 2px underline, not a box (§9, #106). */
+	/* The grade preview is coloured text with a 2px underline, not a box (§9, #106); the text in the grade's readable
+	   colour (4.5:1 on the page, #369), the underline in the grade colour itself. */
 	.grade {
 		text-decoration: underline;
 		text-decoration-thickness: 2px;
 		text-underline-offset: 0.25em;
 	}
 	.grade.again {
-		color: var(--grade-again);
+		color: var(--readable-grade-again);
+		text-decoration-color: var(--grade-again);
 	}
 	.grade.hard {
-		color: var(--grade-hard);
+		color: var(--readable-grade-hard);
+		text-decoration-color: var(--grade-hard);
 	}
 	.grade.good {
-		color: var(--grade-good);
+		color: var(--readable-grade-good);
+		text-decoration-color: var(--grade-good);
 	}
 	.grade.easy {
-		color: var(--grade-easy);
+		color: var(--readable-grade-easy);
+		text-decoration-color: var(--grade-easy);
 	}
 
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-	}
 	.error {
 		margin: 0;
 		padding-inline-start: var(--space-2);
@@ -728,9 +624,6 @@
 		font-weight: var(--weight-medium);
 	}
 	.status {
-		margin: 0;
-	}
-	.own-link {
 		margin: 0;
 	}
 </style>

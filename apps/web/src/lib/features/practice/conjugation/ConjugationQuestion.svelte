@@ -5,10 +5,10 @@
 	// phone keyboard stays up and Enter moves on. Kana is always shown beside a kanji form; romaji only through the
 	// romanisation setting (#284).
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { studyLang } from '$lib/i18n/lang';
-	import { Button, Field } from '$lib/ui';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { t } from '#lib/i18n/index.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { Button, ChoiceGrid, Field } from '#lib/ui/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { DrillQuestionProps } from '../types';
 	import { checkTyped, normaliseAnswer, produceChoices, recogniseChoices, shownAnswer, type Verdict } from './check';
 	import { submitsAnswer } from './ime';
@@ -104,16 +104,16 @@
 {#if data.mode === 'produce'}
 	<p class="ask">{t('practice.conjugation.produce')} <strong>{formLabel(data.form)}</strong></p>
 	{#if choosing}
-		<div class="choices" role="group" aria-label={t('practice.conjugation.choicesLabel')} lang={JA}>
-			{#each produceOptions as option (option)}
-				<Button
-					variant={answered && option === shown.written ? 'primary' : 'secondary'}
-					disabled={answered}
-					aria-pressed={picked === option}
-					onclick={() => choose(option)}>{option}</Button
-				>
-			{/each}
-		</div>
+		<ChoiceGrid
+			label={t('practice.conjugation.choicesLabel')}
+			choices={produceOptions.map((option) => ({ value: option }))}
+			{answered}
+			right={verdict !== null && verdict !== 'wrong' ? picked : shown.written}
+			{picked}
+			big
+			lang={JA}
+			onpick={choose}
+		/>
 	{:else}
 		<div class="typed">
 			<Field
@@ -145,16 +145,14 @@
 	<p class="form" lang={JA}>{shown.written}</p>
 	{#if shown.reading !== shown.written}<p class="kana" lang={JA}>{shown.reading}</p>{/if}
 	{#if roman.shows('romaji') && shown.romaji}<p class="romaji">{shown.romaji}</p>{/if}
-	<div class="choices" role="group" aria-label={t('practice.conjugation.choicesLabel')}>
-		{#each recognise.options as option (option)}
-			<Button
-				variant={answered && recognise.right.includes(option) ? 'primary' : 'secondary'}
-				disabled={answered}
-				aria-pressed={picked === option}
-				onclick={() => chooseForm(option)}>{formLabel(option)}</Button
-			>
-		{/each}
-	</div>
+	<ChoiceGrid
+		label={t('practice.conjugation.choicesLabel')}
+		choices={recognise.options.map((option) => ({ value: option, label: formLabel(option) }))}
+		{answered}
+		right={picked !== '' && recognise.right.includes(picked) ? picked : (recognise.right[0] ?? null)}
+		{picked}
+		onpick={chooseForm}
+	/>
 {/if}
 
 {#if answered && verdict !== null}
@@ -193,7 +191,6 @@
 		margin: 0;
 		overflow-wrap: anywhere;
 	}
-	.choices,
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
@@ -215,7 +212,6 @@
 		overflow-wrap: anywhere;
 	}
 	.verdict.wrong {
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
+		color: var(--readable-bad);
 	}
 </style>

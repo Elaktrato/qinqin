@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { flagFor, languageLabel } from '$lib/languages';
+	import { flagFor, languageLabel } from '#lib/languages/index.ts';
 
 	// Hand-drawn, deliberately simple flags: emoji flags do not render on
 	// Windows, and third-party flag art would raise licensing questions.

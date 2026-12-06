@@ -5,43 +5,43 @@
 	// the decks page. "Back to study" returns where the learner came from
 	// (?from=) and opens the modal there.
 	import { goto } from '$app/navigation';
-	import { errorText } from '$lib/api/apiErrors';
-	import { fetchCharacters } from '$lib/api/characters';
-	import { getFrequencyPacks } from '$lib/api/frequency';
-	import { fetchSchemeCharacters } from '$lib/api/schemes';
-	import type { CharRow, FrequencyPack, Level } from '$lib/api/types';
-	import { useApp, useSession } from '$lib/context/context';
-	import { STATS_ID, featureKnownOff } from '$lib/features';
-	import DeckCardTypes from '$lib/features/flashcards/decks/DeckCardTypes.svelte';
-	import { flashcardsHref } from '$lib/features/flashcards/route';
-	import { createSetupData } from '$lib/features/flashcards/setup/setupData.svelte';
-	import { hiddenTypesText, noteText } from '$lib/features/flashcards/setup/studyModalView';
-	import UnreadableRowsNotice from '$lib/features/flashcards/UnreadableRowsNotice.svelte';
-	import { t } from '$lib/i18n';
-	import { usesHan } from '$lib/languages';
-	import { profileOf } from '$lib/languages/profiles';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { safeFrom } from '$lib/routing/here';
-	import { vacationBanner, vacationStatus } from '$lib/settings/vacationForm';
-	import type { SchemeLevelMembers } from '$lib/studycore/charGroups';
-	import { saveDeckCardTypesForDecks } from '$lib/features/flashcards/commands/decks';
-	import { onContextStale } from '$lib/studycore/currentContext';
-	import { onStudyChange, touches } from '$lib/studycore/data';
-	import { cleanCardTypes, enabledKinds, type DeckSettings } from '$lib/studycore/deckSettings';
-	import { levelMastery } from '$lib/studycore/levelMastery';
-	import { startTodayText } from '$lib/features/flashcards/session/limitsText';
-	import { resolveSessionOrder } from '$lib/studycore/newOrder';
-	import { decodeOrder, encodeOrder, mixedNote, sessionOrderChoices } from '$lib/features/flashcards/session/newOrderView';
-	import { cardsInDecks } from '$lib/studycore/readModel';
-	import { CARD_TYPES, type StudySessionMode } from '$lib/features/flashcards/session/session';
-	import { isUncheckable, repairSetup, setupDeckIds, setupKinds } from '$lib/features/flashcards/setup/setup';
-	import { planSetup } from '$lib/features/flashcards/setup/setupPlan';
-	import { companionNote, plansOffline, showCompanionNote } from '$lib/features/flashcards/session/sessionStart';
-	import type { SetupPatch } from '$lib/features/flashcards/setup/setupStore.svelte';
-	import { deckOrdersOf } from '$lib/features/flashcards/session/sessionOrder';
-	import { parseTypeOrder, typeOrderChoices } from '$lib/features/flashcards/session/typeOrderView';
-	import { CARD_KINDS, GENERAL_DECK_ID, OPT_IN_KINDS, OWN_KINDS, UNCHECKABLE_KINDS, type OptInKind, type StudyCardKind } from '$lib/studycore/types';
-	import { Button, Field, Section, Select } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { fetchCharacters } from '#lib/api/characters.ts';
+	import { getFrequencyPacks } from '#lib/api/frequency.ts';
+	import { fetchSchemeCharacters } from '#lib/api/schemes.ts';
+	import type { CharRow, FrequencyPack, Level } from '#lib/api/types.ts';
+	import { useApp, useSession } from '#lib/context/context.ts';
+	import { STATS_ID, featureKnownOff } from '#lib/features/index.ts';
+	import DeckCardTypes from '#lib/features/flashcards/decks/DeckCardTypes.svelte';
+	import { flashcardsHref } from '#lib/features/flashcards/route.ts';
+	import { createSetupData } from '#lib/features/flashcards/setup/setupData.svelte.ts';
+	import { hiddenTypesText, noteText } from '#lib/features/flashcards/setup/studyModalView.ts';
+	import UnreadableRowsNotice from '#lib/features/flashcards/UnreadableRowsNotice.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { usesHan } from '#lib/languages/index.ts';
+	import { profileOf } from '#lib/languages/profiles.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { safeFrom } from '#lib/routing/here.ts';
+	import { vacationBanner, vacationStatus } from '#lib/settings/vacationForm.ts';
+	import type { SchemeLevelMembers } from '#lib/studycore/charGroups.ts';
+	import { saveDeckCardTypesForDecks } from '#lib/features/flashcards/commands/decks.ts';
+	import { onContextStale } from '#lib/studycore/currentContext.ts';
+	import { onStudyChange, touches } from '#lib/studycore/data.ts';
+	import { cleanCardTypes, enabledKinds, type DeckSettings } from '#lib/studycore/deckSettings.ts';
+	import { levelMastery } from '#lib/studycore/levelMastery.ts';
+	import { startTodayText } from '#lib/features/flashcards/session/limitsText.ts';
+	import { resolveSessionOrder } from '#lib/studycore/newOrder.ts';
+	import { decodeOrder, encodeOrder, mixedNote, sessionOrderChoices } from '#lib/features/flashcards/session/newOrderView.ts';
+	import { cardsInDecks } from '#lib/studycore/readModel.ts';
+	import { CARD_TYPES, type StudySessionMode } from '#lib/features/flashcards/session/session.ts';
+	import { isUncheckable, repairSetup, setupDeckIds, setupKinds } from '#lib/features/flashcards/setup/setup.ts';
+	import { planSetup } from '#lib/features/flashcards/setup/setupPlan.ts';
+	import { companionNote, plansOffline, showCompanionNote } from '#lib/features/flashcards/session/sessionStart.ts';
+	import type { SetupPatch } from '#lib/features/flashcards/setup/setupStore.svelte.ts';
+	import { deckOrdersOf } from '#lib/features/flashcards/session/sessionOrder.ts';
+	import { parseTypeOrder, typeOrderChoices } from '#lib/features/flashcards/session/typeOrderView.ts';
+	import { CARD_KINDS, GENERAL_DECK_ID, OPT_IN_KINDS, OWN_KINDS, UNCHECKABLE_KINDS, type OptInKind, type StudyCardKind } from '#lib/studycore/types.ts';
+	import { Button, Field, InlineChoice, PageHead, Section, Select, Skeleton, StateNote, Tag } from '#lib/ui/index.ts';
 
 	const session = useSession();
 	const app = useApp();
@@ -58,7 +58,8 @@
 		cloze: t('study.setup.info.cloze'),
 		read: t('study.setup.info.read'),
 		listening: t('study.setup.info.listening'),
-		dictation: t('study.setup.info.dictation')
+		dictation: t('study.setup.info.dictation'),
+		speaking: t('study.setup.info.speaking')
 	};
 
 	// Where "Back to study" returns (?from=, an app path only).
@@ -370,8 +371,9 @@
 </svelte:head>
 
 <div class="page-body setup">
-	<p class="back"><Button variant="plain" icon="back" href={from} onclick={backToStudy}>{t('study.advanced.back')}</Button></p>
-	<h1>{t('study.advanced.title')}</h1>
+	<!-- StudyCustom's full setup (#369): the screen head with the way back to Study all, the states in the content's
+	     place, the source as an underline choice. -->
+	<PageHead title={t('study.advanced.title')} back={from} backLabel={t('study.advanced.back')} onback={backToStudy} />
 
 	{#if vacationText !== null}
 		<p class="vacation" role="status">{vacationText}. <a href="/settings?tab=study">{t('study.setup.change')}</a></p>
@@ -385,13 +387,13 @@
 	{#if entry?.saveError}<p class="error" role="alert">{errorText(entry.saveError, t('study.modal.notSaved'))}</p>{/if}
 
 	{#if data.status === 'error'}
-		<p class="error" role="alert">{data.error}</p>
+		<StateNote kind="error" text={data.error} />
 	{:else if data.status === 'no-workspace' || setup === null || plan === null}
-		<p class="hint" role="status">{t('study.guide.noWorkspace')}</p>
+		<StateNote kind="no-workspace" />
 	{:else if !ready || !entry?.known}
 		<!-- The controls wait for the saved setup (the server's answer or the device's copy), so a change
 		     never starts from the defaults. -->
-		<p class="hint" role="status">{t('study.guide.loading')}</p>
+		<Skeleton count={4} label={t('study.guide.loading')} />
 	{:else}
 		<Section title={t('study.summary.title')} headingId="summary-heading">
 			{#if vacationText === null}
@@ -481,16 +483,16 @@
 		</Section>
 
 		<Section title={t('study.setup.source')} headingId="mode-heading">
-			<div class="modes" role="radiogroup" aria-labelledby="mode-heading">
-				<label class="inline">
-					<input type="radio" name="session-mode" value="decks" checked={setup.mode === 'decks'} onchange={() => selectMode('decks')} />
-					{t('study.setup.myDecks')}
-				</label>
-				<label class="inline">
-					<input type="radio" name="session-mode" value="levels" checked={setup.mode === 'levels'} onchange={() => selectMode('levels')} />
-					{t('study.setup.byLevel')}
-				</label>
-			</div>
+			<InlineChoice
+				label={t('study.setup.source')}
+				hideLabel
+				value={setup.mode}
+				options={[
+					{ value: 'decks', label: t('study.setup.myDecks') },
+					{ value: 'levels', label: t('study.setup.byLevel') }
+				]}
+				onchange={(v) => selectMode(v === 'levels' ? 'levels' : 'decks')}
+			/>
 		</Section>
 
 		{#if setup.mode === 'decks'}
@@ -508,7 +510,7 @@
 							<label class="deck-choice">
 								<input type="checkbox" checked={ticked} disabled={ticked && deckIds.length === 1} onchange={() => toggleDeck(deck.id)} />
 								<span class="deck-name">{deck.name}</span>
-								{#if deck.id === GENERAL_DECK_ID}<span class="tag">{t('study.decks.default')}</span>{/if}
+								{#if deck.id === GENERAL_DECK_ID}<Tag>{t('study.decks.default')}</Tag>{/if}
 							</label>
 						</li>
 					{/each}
@@ -612,15 +614,6 @@
 
 <style>
 	/* .page-body is the only page column (#106); the setup brings no second one. */
-	h1 {
-		margin-bottom: var(--space-2);
-	}
-
-	.back {
-		margin: 0 0 var(--space-2);
-	}
-
-	.modes,
 	.decks,
 	.levels,
 	.limits,
@@ -646,7 +639,6 @@
 		font-weight: var(--weight-medium);
 	}
 
-	.inline,
 	.deck-choice,
 	.type-choice {
 		display: flex;

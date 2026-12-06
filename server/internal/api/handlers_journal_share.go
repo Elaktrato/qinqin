@@ -6,12 +6,14 @@ import (
 	"log"
 	"net/http"
 	"slices"
+	"strconv"
 	"time"
 
 	"qinqin/internal/journal"
 	"qinqin/internal/journalshare"
 	"qinqin/internal/mail"
 	"qinqin/internal/model"
+	"qinqin/internal/notify"
 	"qinqin/internal/permissions"
 	"qinqin/internal/reminders"
 	"qinqin/internal/safety"
@@ -124,6 +126,20 @@ func (s *server) notify(ctx context.Context, actor int64, recipients []int64, sh
 		log.Printf("journalshare: notify: %v", err)
 		return
 	}
+	// The inbox (#365): corrections and comments on a shared entry; the
+	// journal's own push above tells about them, the inbox never pushes them.
+	kind := ""
+	switch what {
+	case journalshare.NoticeCorrection:
+		kind = notify.JournalCorrection
+	case journalshare.NoticeComment, journalshare.NoticeReply:
+		kind = notify.JournalComment
+	}
+	if kind != "" {
+		for _, u := range to {
+			s.inboxAdd(ctx, u, notify.Event{Kind: kind, Actor: actor, Ref: shareID, Key: kind + ":" + strconv.FormatInt(shareID, 10)})
+		}
+	}
 	for _, u := range first {
 		s.tellThroughReminderChannels(ctx, u)
 	}
@@ -134,8 +150,8 @@ func (s *server) notify(ctx context.Context, actor int64, recipients []int64, sh
 // background and never fail the request.
 func (s *server) tellThroughReminderChannels(ctx context.Context, userID int64) {
 	set, err := reminders.LoadSettings(ctx, s.db, userID)
-	if err != nil || !set.Enabled {
-		return
+	if err != nil || !set.Enabled || !set.People.Journal {
+		return // #365: Settings → Notifications → Journal corrections ready
 	}
 	if set.Channels.Push {
 		if sender, err := s.pushProvider().SenderFor(ctx); err == nil && sender != nil {

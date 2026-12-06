@@ -5,7 +5,7 @@
 // toneless pinyin). A reading is kana or romaji; text with a kanji or a digit is not graded (the IME converted it).
 // The choices never offer a second right answer.
 
-import { parsePinyin } from '$lib/exercises/tones';
+import { parsePinyin } from '#lib/exercises/tones.ts';
 import type { CounterMeasure, CounterNoun, CounterReadings, NumberReadings } from './words';
 
 export type Verdict = 'canonical' | 'accepted' | 'fallback' | 'wrong';

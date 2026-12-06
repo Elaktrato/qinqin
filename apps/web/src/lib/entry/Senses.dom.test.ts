@@ -1,7 +1,7 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, beforeEach } from 'vitest';
-import type { SenseGroup, SenseView } from '$lib/api/types';
+import type { SenseGroup, SenseView } from '#lib/api/types.ts';
 import Senses from './Senses.svelte';
 
 let ctx: TestContext = testContext();
@@ -127,5 +127,28 @@ describe('Senses as Meanings (#104)', () => {
 	it('has no uppercase section label', async () => {
 		const source = (await import('./Senses.svelte?raw')).default as string;
 		expect(source).not.toMatch(/text-transform:\s*uppercase/);
+	});
+});
+
+describe('Senses in the person dictionary order (#361, set by #397)', () => {
+	it('orders the dictionary groups by the workspace dictionaryOrder; unnamed ones follow', () => {
+		const ws = { id: 1, language: 'zh', name: '', settings: { dictionaryOrder: [3, 1] }, updatedAt: 't' };
+		ctx.session.workspaces.set({ list: [ws], current: ws });
+		render(Senses, {
+			props: { senses: [sense(1, 'CEDICT', 'a'), sense(2, 'Unihan', 'b'), sense(3, 'Mine', 'c')] },
+			context: ctx.context
+		});
+		expect(screen.getAllByRole('heading').map((h) => h.textContent)).toEqual([
+			'Meanings · Mine',
+			'Meanings · CEDICT',
+			'Meanings · Unihan'
+		]);
+	});
+
+	it('shows the person’s own name for a dictionary (#397); another workspace keeps the pack’s name', () => {
+		const ws = { id: 1, language: 'zh', name: '', settings: { dictionaryNames: { '1': 'Everyday' } }, updatedAt: 't' };
+		ctx.session.workspaces.set({ list: [ws], current: ws });
+		render(Senses, { props: { senses: [sense(1, 'CEDICT', 'a'), sense(2, 'Unihan', 'b')] }, context: ctx.context });
+		expect(screen.getAllByRole('heading').map((h) => h.textContent)).toEqual(['Meanings · Everyday', 'Meanings · Unihan']);
 	});
 });

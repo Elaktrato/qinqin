@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/auth/admin-users.json';
 import errors from '../../../../../docs/contracts/auth/errors.json';
-import type { AdminUserDto } from '$lib/api/adminUsers';
-import { hasSecondStep, resetError, resetLines, resetNotice, resetErrorFallback } from './mfaResetView';
+import type { AdminUserDto } from '#lib/api/adminUsers.ts';
+import { hasSecondStep, resetLines, resetNotice } from './mfaResetView';
 
 describe('resetLines', () => {
 	it('names the authenticator and its recovery codes only when the user has one', () => {
@@ -35,26 +35,6 @@ describe('hasSecondStep', () => {
 	});
 });
 
-describe('resetError', () => {
-	it('maps each server code to a fixed sentence', () => {
-		expect(resetError('wrong_password')).toBe('Your password is wrong.');
-		expect(resetError('password_required')).toBe('Enter your own password.');
-		expect(resetError('code_invalid')).toBe('That code is not right. Use a current authenticator code or an unused recovery code.');
-		expect(resetError('not_found')).toBe('This account does not exist any more.');
-		expect(resetError('self_target')).toContain('Settings, Account');
-		expect(resetError('rate_limited')).toContain('Too many tries');
-		expect(resetError('busy')).toContain('busy');
-	});
-	it('falls back to one generic sentence for anything else, never a server message', () => {
-		expect(resetError(undefined)).toBe(resetErrorFallback());
-		expect(resetError('something_new')).toBe(resetErrorFallback());
-	});
-	it('only maps codes the server documents', () => {
-		for (const code of ['wrong_password', 'password_required', 'code_invalid', 'not_found', 'self_target', 'rate_limited', 'busy']) {
-			expect(Object.keys(errors)).toContain(code);
-		}
-	});
-});
 
 describe('resetNotice', () => {
 	it('says what happened', () => {
