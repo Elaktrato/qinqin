@@ -54,4 +54,27 @@ checkbox page; the log shows the status not found, not a second status (no stric
 
 ## Execution record
 
-(filled in at the end)
+- Worktree `.claude/worktrees/446`, branch `fix/v0110-446-group-permissions` from `8665efba`. Not pushed.
+- Commits: the plan; the shared state and the three screens with their DOM tests; the spec and the de/ja projects;
+  release note and wiki.
+- Red first: `GroupPermissionsNarrow.dom.test.ts` 3 of the 5 new tests failed on the old screen (a refused save left
+  the switch off; a late load for the previous group and a late save for it were applied, the latter with "Saved.");
+  `GroupPermissionsAdmin.dom.test.ts` (new) 1 of 4 (a refused save kept "Deny" in the select);
+  `PermissionDefaults.dom.test.ts` (new) 2 of 3 (the refused save; "Saved." blanked by the second save). The other new
+  tests (the second save on two screens, #369's late load on the admin screen, the empty status) were green before and
+  stay as guards: jsdom does not apply the component's `display: none`, so the region check is red only in the browser.
+  `permissionsForm.test.ts` (5 orderings of the shared state) was written after the class, not seen red.
+- The spec against the old screens (binary built from them, chromium): failed at the new assertion "the section's
+  status is in the accessibility tree before the change" (`element(s) not found`); green with the change.
+- Proof: `group-permissions.spec.ts --repeat-each=30 --workers=4` in chromium, chromium-de and chromium-ja with 4× CPU
+  throttling (`Emulation.setCPUThrottlingRate` on every page of the spec, a temporary edit not committed): **90 passed,
+  0 failed** (30 per project, 10.7 min). No retries, no timeout raised.
+- The CI artefact of the 141705d7 failure (`e2e-failure`, still listed) could not be downloaded: its storage host is
+  refused by this environment's network.
+- Gates (2026-12-06): gofmt 0 files; go vet clean; `schemadoc --check` ok; go test 108 packages ok, `internal/ai` fails
+  only `TestHostnameResolvingToEmbeddedFormIsRefused` and `TestBuiltinBlocksMetadata` (env-only); npm ci and
+  `svelte-kit sync` ok; `npm run check` 0 errors, 0 warnings (3261 files); build ok; vitest full 1152 files passed, 1
+  skipped, 21061 tests passed, 3 skipped, no unhandled errors; e2e on Chromium 159: `groups.spec.ts`, `axe.spec.ts`
+  and `group-permissions.spec.ts` (chromium, -de, -ja) 16 passed; `node --test scripts/*.test.mjs` 422 tests, 418 pass,
+  4 skipped; `gen-api-docs --check` ok; `check-sources` ok; no conflict markers. No strings changed (no i18n review);
+  no contract changed; no baseline moved (the permission screens are in none).
