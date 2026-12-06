@@ -401,9 +401,7 @@ func KeptCount(ctx context.Context, sqlDB *sql.DB, userID, entryID int64) (int, 
 	return keptCount(ctx, sqlDB, userID, entryID)
 }
 
-func keptCount(ctx context.Context, q interface {
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}, userID, entryID int64) (int, error) {
+func keptCount(ctx context.Context, q dbx.Querier, userID, entryID int64) (int, error) {
 	var n int
 	err := q.QueryRowContext(ctx, `SELECT COUNT(*) FROM sentences
 		WHERE user_id = ? AND entry_id = ? AND deleted_at IS NULL AND (ai_provider <> '' OR ai_model <> '')`, userID, entryID).Scan(&n)
@@ -435,10 +433,7 @@ type LastRequest struct {
 // generationTTL is how long a generation marker answers a retry.
 const generationTTL = 24 * time.Hour
 
-func storedGeneration(ctx context.Context, q interface {
-	dbx.Querier
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}, userID, entryID int64, requestID string) (GenerationResult, bool, error) {
+func storedGeneration(ctx context.Context, q dbx.Querier, userID, entryID int64, requestID string) (GenerationResult, bool, error) {
 	r := GenerationResult{RequestID: requestID}
 	err := q.QueryRowContext(ctx, `SELECT dropped, provider, model FROM example_generations
 		WHERE user_id = ? AND entry_id = ? AND request_id = ?`, userID, entryID, requestID).Scan(&r.Dropped, &r.Provider, &r.Model)
