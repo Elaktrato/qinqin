@@ -294,22 +294,20 @@ func (s *Scheduler) push(ctx context.Context, now time.Time, c candidate, due []
 				break // out of time for this account; not the endpoint's fault
 			}
 			err := sender.Send(bctx, sub.sub, payload(sl.Kind, sl.Count), webpush.Options{TTL: pushTTL(now, sl.At, set.Quiet, loc), Urgency: "low"})
-			switch {
-			case err != nil && bctx.Err() != nil:
-				// our own deadline, not a failure of the endpoint
-			case err == nil:
+			if err != nil && bctx.Err() != nil {
+				continue // our own deadline, not a failure of the endpoint
+			}
+			if err == nil {
 				delivered = true
-				_, _ = s.DB.ExecContext(ctx, `UPDATE push_subscriptions SET last_success_at = ?, failures = 0 WHERE id = ?`, now.UTC().Format(time.RFC3339), sub.id)
-			case errors.Is(err, webpush.ErrGone):
-				_, _ = s.DB.ExecContext(ctx, `DELETE FROM push_subscriptions WHERE id = ?`, sub.id)
-			default:
-				_, _ = s.DB.ExecContext(ctx, `UPDATE push_subscriptions SET failures = failures + 1 WHERE id = ?`, sub.id)
-				if res, derr := s.DB.ExecContext(ctx, `DELETE FROM push_subscriptions WHERE id = ? AND failures >= ?`, sub.id, MaxPushFailures); derr == nil {
-					if n, _ := res.RowsAffected(); n > 0 {
-						s.logf("reminders: push subscription dropped after repeated failures user=%d sub=%d", c.id, sub.id)
-					}
-				}
+			} else if !isGone(err) {
 				s.logf("reminders: push failed user=%d sub=%d", c.id, sub.id)
+			}
+			dropped, rerr := recordDelivery(ctx, s.DB, sub.id, err, now)
+			switch {
+			case rerr != nil:
+				s.logf("reminders: recording a push delivery user=%d sub=%d: %v", c.id, sub.id, rerr)
+			case dropped && err != nil && !isGone(err):
+				s.logf("reminders: push subscription dropped after repeated failures user=%d sub=%d", c.id, sub.id)
 			}
 		}
 		outcome := "failed"
