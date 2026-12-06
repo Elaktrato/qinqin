@@ -12,7 +12,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
-import { expect, test } from '../support/fixtures';
+import { expect, test, type Learner } from '../support/fixtures';
 import { PHONE, expectNoSidewaysScroll, sidewaysOverflow } from '../support/layout';
 import { addBook, addBookChapters, addCards, putRow } from '../support/study';
 import { ulid, signInPage } from '../support/api';
@@ -49,7 +49,10 @@ async function check(page: Page, path: string): Promise<void> {
 	});
 }
 
-test('every main page fits a 360 px phone', async ({ page, learner }) => {
+type MainIds = { bookId: number; entry: number; verticalBook: number };
+
+/** The cards and books the main pages are checked with (fresh for every group). */
+async function seedMainPages(learner: Learner): Promise<MainIds> {
 	await addCards(learner, 'ja', [
 		{ kind: 'vocab', written: '学校', reviewedDaysAgo: 3 },
 		{ kind: 'reverse', written: '学校' },
@@ -67,88 +70,133 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 		{ rtl: true }
 	);
 
-	const paths = [
-		'/',
-		// Setup (#368): step 1 (the language tiles and the app language) and step 4 (the feature switches).
-		'/setup',
-		`/setup?step=4&ws=${learner.workspaces.zh}`,
-		'/flashcards',
-		'/flashcards/cards',
-		// Ready-made decks (#360).
-		'/flashcards/ready',
-		// Shared decks (#142): the browse list, the deck file import and the publish link.
-		'/flashcards/shared',
-		// The Anki import (#60).
-		'/flashcards/anki',
-		'/study',
-		'/study/scheduling',
-		'/study/advanced',
-		'/reader',
-		`/reader/book/${bookId}/0`,
-		// A saved sentence's link (#280): the reader opened at a word.
-		`/reader/book/${bookId}/0?at=1:0-1`,
-		`/reader/book/${verticalBook}/0`,
-		'/reader/sources',
-		'/search',
-		`/search?q=${encodeURIComponent('学校')}`,
-		// The handwriting lookup (#70): the pad and, without a strokes pack on the e2e server, the no-data note.
-		'/search/draw',
-		`/entry/${entry}`,
-		// Your dictionary correction suggestions (#333).
-		'/corrections',
-		'/lookups',
-		'/journal',
-		'/grammar',
-		'/grammar/review',
-		'/notebook',
-		'/notebook/practise',
-		'/plan',
-		// The Community place (#356).
-		'/community',
-		'/groups',
-		'/friends',
-		// The Community place's tabs and profiles (#364).
-		'/community?tab=shared',
-		'/community/add-friend',
-		'/community/sharing',
-		'/profile',
-		'/profile/edit',
-		'/profile/privacy',
-		'/profile/preview?as=friend',
-		// The inbox (#365).
-		'/notifications',
-		'/challenges',
-		'/shared-journal',
-		'/announcements',
-		'/assignments',
-		'/scripts',
-		'/practice',
-		'/practice/conjugation',
-		'/practice/measure-words',
-		'/practice/counters',
-		'/practice/counter-readings',
-		'/practice/look-alikes',
-		'/practice/translation/new',
-		'/stats',
-		'/stats/week',
-		'/stats/goals',
-		'/stats/milestones',
-		'/stats/characters',
-		'/stats/forecast',
-		'/courses',
-		'/courses/e2e-zh-course',
-		'/courses/play/e2e-zh-course/first/words-1',
-		'/courses/play/e2e-zh-course/first/test',
-		'/courses/play/e2e-zh-course/section/level-1/exam',
-		'/courses/play/e2e-zh-course/section/level-1/placement',
-		'/sources',
-		'/account/password',
-		...LEARNER_TABS.map((tab) => `/settings?tab=${tab}`),
-		// The theme editor (#311): the preview on top, the controls below.
-		'/settings/themes'
-	];
-	for (const path of paths) await check(page, path);
-});
+	return { bookId, entry, verticalBook };
+}
+
+// Every main page, in groups: one test per group, so each group has its own time budget (one test for all of them
+// outgrew 120 s on a busy runner). The pages and the checks are the same as when they were one test.
+const MAIN_PAGE_GROUPS: [string, (ids: MainIds, learner: Learner) => string[]][] = [
+	[
+		'home, setup, decks and study',
+		({ bookId, entry, verticalBook }, learner) => [
+			'/',
+			// Setup (#368): step 1 (the language tiles and the app language) and step 4 (the feature switches).
+			'/setup',
+			`/setup?step=4&ws=${learner.workspaces.zh}`,
+			'/flashcards',
+			'/flashcards/cards',
+			// Ready-made decks (#360).
+			'/flashcards/ready',
+			// Shared decks (#142): the browse list, the deck file import and the publish link.
+			'/flashcards/shared',
+			// The Anki import (#60).
+			'/flashcards/anki',
+			'/study',
+			'/study/scheduling',
+			'/study/advanced',
+		]
+	],
+	[
+		'Read, search and the dictionary',
+		({ bookId, entry, verticalBook }, learner) => [
+			'/reader',
+			`/reader/book/${bookId}/0`,
+			// A saved sentence's link (#280): the reader opened at a word.
+			`/reader/book/${bookId}/0?at=1:0-1`,
+			`/reader/book/${verticalBook}/0`,
+			'/reader/sources',
+			'/search',
+			`/search?q=${encodeURIComponent('学校')}`,
+			// The handwriting lookup (#70): the pad and, without a strokes pack on the e2e server, the no-data note.
+			'/search/draw',
+			`/entry/${entry}`,
+			// Your dictionary correction suggestions (#333).
+			'/corrections',
+			'/lookups',
+		]
+	],
+	[
+		'journal, grammar, notebook and plan',
+		({ bookId, entry, verticalBook }, learner) => [
+			'/journal',
+			'/grammar',
+			'/grammar/review',
+			'/notebook',
+			'/notebook/practise',
+			'/plan',
+		]
+	],
+	[
+		'Community, profiles and the inbox',
+		({ bookId, entry, verticalBook }, learner) => [
+			// The Community place (#356).
+			'/community',
+			'/groups',
+			'/friends',
+			// The Community place's tabs and profiles (#364).
+			'/community?tab=shared',
+			'/community/add-friend',
+			'/community/sharing',
+			'/profile',
+			'/profile/edit',
+			'/profile/privacy',
+			'/profile/preview?as=friend',
+			// The inbox (#365).
+			'/notifications',
+			'/challenges',
+			'/shared-journal',
+			'/announcements',
+			'/assignments',
+		]
+	],
+	[
+		'scripts and practice',
+		({ bookId, entry, verticalBook }, learner) => [
+			'/scripts',
+			'/practice',
+			'/practice/conjugation',
+			'/practice/measure-words',
+			'/practice/counters',
+			'/practice/counter-readings',
+			'/practice/look-alikes',
+			'/practice/translation/new',
+		]
+	],
+	[
+		'Progress, courses and sources',
+		({ bookId, entry, verticalBook }, learner) => [
+			'/stats',
+			'/stats/week',
+			'/stats/goals',
+			'/stats/milestones',
+			'/stats/characters',
+			'/stats/forecast',
+			'/courses',
+			'/courses/e2e-zh-course',
+			'/courses/play/e2e-zh-course/first/words-1',
+			'/courses/play/e2e-zh-course/first/test',
+			'/courses/play/e2e-zh-course/section/level-1/exam',
+			'/courses/play/e2e-zh-course/section/level-1/placement',
+			'/sources',
+		]
+	],
+	[
+		'Settings',
+		({ bookId, entry, verticalBook }, learner) => [
+			'/account/password',
+			...LEARNER_TABS.map((tab) => `/settings?tab=${tab}`),
+			// The theme editor (#311): the preview on top, the controls below.
+			'/settings/themes'
+		]
+	]
+];
+
+for (const [name, pagesOf] of MAIN_PAGE_GROUPS) {
+	test(`every main page fits a 360 px phone: ${name}`, async ({ page, learner }) => {
+		const ids = await seedMainPages(learner);
+		for (const path of pagesOf(ids, learner)) await check(page, path);
+	});
+}
 
 test('the search in your own texts fits a 360 px phone: a long title, a long snippet, the filter (#308)', async ({ page, learner }) => {
 	const ws = learner.workspaces.ja;
