@@ -9,6 +9,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changes
 
+- **Pitch accents from Wiktionary (#451):** a second Japanese pitch-accent pack, `wiktionary-pitch` (CC BY-SA 4.0,
+  Wiktionary contributors), built from the kaikki.org Japanese extract by `scripts/fetch-wiktionary-pitch.sh` once a
+  maintainer pins the extract. With both packs installed UniDic's accent is shown where UniDic has the reading, and
+  Wiktionary fills the readings it lacks. Not bundled yet (see [Data and licences](https://github.com/Elaktrato/qinqin/wiki/Data-and-licences#pitch-accents-from-wiktionary)).
 - **Push notifications (#407):** a device subscription that keeps failing is now removed after five failed sends
   whether the push was a reminder or a one-off notice (journal sharing, the test push); before, only reminders
   counted. A failure to record a delivery is logged instead of ignored.

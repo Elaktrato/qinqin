@@ -120,6 +120,21 @@ Read the report (records by kind, entries without a recognised glyph origin and 
 
 **Any language:** `go run ./tools/wiktionary dictionary --extract <name> --id <pack-id> --name <title>` converts another pinned extract (add it to `pin.json` with its kaikki.org name, language code and URL, then `pin --extract <name>`) into a dictionary pack in the `json` format under `plugins/upstream/wiktionary/packs/`, which `qinqin seed --packs` or an upload installs. Nothing of it is bundled in v0.10.0 (#201).
 
+## Pitch accents from Wiktionary
+
+A second Japanese pitch-accent pack, `wiktionary-pitch` (#451), takes the Tokyo accent that Wiktionary's Japanese entries state (the `ja-pron` template's line "(Tokyo) ねꜜこ …", as the [kaikki.org](https://kaikki.org/dictionary/) Japanese extract keeps it) and nothing else of Wiktionary. Wiktionary's text is CC BY-SA 4.0 (and GFDL); the pack is CC BY-SA 4.0 with the legal code as `LICENSE`, credits "Wiktionary contributors" with the extract date and URL, and is shared under the same licence (ShareAlike). Like the character origins it is **generated, not committed yet**: it needs a machine that can reach kaikki.org.
+
+**Which accent you see.** With both packs installed, each reading takes the accents of the first pack by id that has it, whole: `unidic-pitch` before `wiktionary-pitch`. UniDic's accent is shown wherever UniDic has the reading, also when Wiktionary gives another; Wiktionary fills the readings UniDic lacks (many loanwords and compounds). Under the pitch line the entry page and cards credit each pack a word's readings came from. To prefer Wiktionary, uninstall `unidic-pitch` (Admin → Packs).
+
+**Producing the pack** (maintainers): record the licence check in `server/tools/wiktionary/pin.json` as for the origins, then
+
+```
+cd server && go run ./tools/wiktionary pin --licence-checked <YYYY-MM-DD> --extract Japanese --extract-date <the extraction date kaikki.org states>
+cd .. && scripts/fetch-wiktionary-pitch.sh    # writes plugins/data/wiktionary-pitch and prints the counts
+```
+
+Check the counts (accents taken, dropped by reason) and a few words against Wiktionary, run `node scripts/check-sources.mjs`, and commit `pin.json` and the pack; `qinqin seed` then installs it like `unidic-pitch`. Once `pin.json` pins the Japanese extract, `check-sources` and the Go tests require the pack at the extract date.
+
 ## Credits and the Sources page
 
 The Sources page is public because the CTI Legal Notice asks that the source be shown where the content is, and every credit should be reachable by anyone; its API calls (`GET /api/dictionaries`, `/api/frequency-packs`, `/api/schemes` and the other pack lists) are public too. It is built from data, not hard-coded text:
