@@ -2,8 +2,6 @@ package api
 
 import (
 	"context"
-	"crypto/rand"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"log"
@@ -18,6 +16,7 @@ import (
 	"qinqin/internal/ankiimport"
 	"qinqin/internal/intake"
 	"qinqin/internal/lexicon"
+	"qinqin/internal/randx"
 	"qinqin/internal/starter"
 	"qinqin/internal/study"
 	"qinqin/internal/study/rows"
@@ -58,9 +57,7 @@ func (s *server) ankiImport(w http.ResponseWriter, r *http.Request, write bool) 
 		writeInternal(w, r)
 		return
 	}
-	var name [12]byte
-	rand.Read(name[:])
-	up, err := intake.Receive(w, r, intake.Anki, filepath.Join(dir, "upload-"+hex.EncodeToString(name[:])))
+	up, err := intake.Receive(w, r, intake.Anki, filepath.Join(dir, "upload-"+randx.Hex(12)))
 	if err != nil {
 		writeUploadError(w, r, err)
 		return

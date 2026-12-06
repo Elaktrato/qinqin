@@ -3,12 +3,13 @@ package auth
 import (
 	"context"
 	"database/sql"
-	"encoding/hex"
 	"errors"
 	"fmt"
 	"net/http"
 	"strings"
 	"time"
+
+	"qinqin/internal/randx"
 )
 
 // The web app's session cookie (#377, docs/contracts/auth/session-cookie.json).
@@ -80,7 +81,7 @@ func sessionToken(r *http.Request) string {
 // new token and the session's creation time. ErrSessionGone when the row does
 // not hold oldToken (revoked, already rotated).
 func RotateSession(ctx context.Context, sqlDB *sql.DB, id int64, oldToken string) (string, time.Time, error) {
-	fresh := randomToken()
+	fresh := randx.Hex(32) // a new session token, as NewSession makes
 	// One statement: the old token is never dead without the answer that names the new one.
 	var created string
 	err := sqlDB.QueryRowContext(ctx, `UPDATE sessions SET token_hash = ? WHERE id = ? AND token_hash = ? RETURNING created_at`,
@@ -145,6 +146,3 @@ func LiveSession(ctx context.Context, sqlDB *sql.DB, tokens []string) (string, e
 	}
 	return "", nil
 }
-
-// randomToken is a new session token: 32 random bytes as 64 hex characters.
-func randomToken() string { return hex.EncodeToString(randomBytes(32)) }

@@ -2,8 +2,6 @@ package api
 
 import (
 	"context"
-	"crypto/rand"
-	"encoding/hex"
 	"errors"
 	"log"
 	"net/http"
@@ -13,6 +11,7 @@ import (
 	"qinqin/internal/auth"
 	"qinqin/internal/model"
 	"qinqin/internal/offsite"
+	"qinqin/internal/randx"
 	"qinqin/internal/update"
 )
 
@@ -289,14 +288,6 @@ func failKind(err error) string {
 	return update.FailUnreachable
 }
 
-func newNonce() (string, error) {
-	b := make([]byte, 16)
-	if _, err := rand.Read(b); err != nil {
-		return "", err
-	}
-	return hex.EncodeToString(b), nil
-}
-
 // handleApplyUpdate serves POST /api/admin/update/apply {target, confirm,
 // currentPassword, code?, skipBackup?}: the checks in the order of the
 // contract, then the provider; 202 with the attempt.
@@ -381,12 +372,7 @@ func (s *server) handleApplyUpdate(w http.ResponseWriter, r *http.Request) {
 		s.apply.applying = false
 		s.apply.mu.Unlock()
 	}
-	nonce, err := newNonce()
-	if err != nil {
-		release()
-		writeInternal(w, r)
-		return
-	}
+	nonce := randx.Hex(16)
 	cfg := s.providerConfig()
 	a, err := update.RecordAttempt(ctx, s.db, update.NewAttempt{ActorID: admin.ID, Provider: cfg.Kind, From: s.buildVersion(), Target: target.Version,
 		Image: s.apply.image.Ref, BackupAt: backupAt, BackupSkipped: req.SkipBackup && !bv.Fresh, Nonce: nonce, Now: now})

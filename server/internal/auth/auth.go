@@ -4,7 +4,6 @@ package auth
 
 import (
 	"context"
-	"crypto/rand"
 	"crypto/sha256"
 	"crypto/subtle"
 	"database/sql"
@@ -24,6 +23,7 @@ import (
 	sqlite3 "modernc.org/sqlite/lib"
 
 	"qinqin/internal/model"
+	"qinqin/internal/randx"
 )
 
 // Argon2id parameters, the RFC 9106 recommended option: 64 MiB of memory,
@@ -85,7 +85,7 @@ var dummyHash = newDummyHash()
 
 func newDummyHash() func() string {
 	return sync.OnceValue(func() string {
-		h := Hash(hex.EncodeToString(randomBytes(16)))
+		h := Hash(randx.Hex(16))
 		dummyReady.Store(true)
 		return h
 	})
@@ -108,7 +108,7 @@ func resetDummyForTest() {
 // ($argon2id$v=19$m=…,t=…,p=…$salt$key) with a fresh random salt, so stored
 // hashes carry their own parameters and are verifiable without config.
 func Hash(password string) string {
-	salt := randomBytes(argonSaltLen)
+	salt := randx.Bytes(argonSaltLen)
 	memoryKiB, passes := currentHashCost()
 	key := argon2.IDKey([]byte(password), salt, passes, memoryKiB, argonThreads, argonKeyLen)
 	return fmt.Sprintf("$argon2id$v=%d$m=%d,t=%d,p=%d$%s$%s",
@@ -292,16 +292,6 @@ func bearerToken(r *http.Request) string {
 		return ""
 	}
 	return strings.TrimSpace(rest)
-}
-
-// randomBytes returns n cryptographically random bytes. crypto/rand never
-// fails on the supported platforms, so failure is unrecoverable.
-func randomBytes(n int) []byte {
-	b := make([]byte, n)
-	if _, err := rand.Read(b); err != nil {
-		panic("auth: crypto/rand read: " + err.Error())
-	}
-	return b
 }
 
 // now returns the server clock as UTC RFC 3339, the timestamp convention

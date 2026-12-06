@@ -12,6 +12,7 @@ import (
 
 	"qinqin/internal/dbx"
 	"qinqin/internal/model"
+	"qinqin/internal/randx"
 )
 
 // SessionIdle is how long a session may go unused before it stops
@@ -68,7 +69,7 @@ func NewSession(ctx context.Context, sqlDB *sql.DB, userID int64, o LoginOptions
 	if level != LevelFull && level != LevelEnroll {
 		return "", fmt.Errorf("new session: unknown level %q", level)
 	}
-	token := randomToken()
+	token := randx.Hex(32)
 	at := now()
 	tx, err := sqlDB.BeginTx(ctx, nil)
 	if err != nil {
