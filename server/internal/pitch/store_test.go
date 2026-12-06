@@ -186,3 +186,61 @@ func TestImportReadsTheGzipFileAndRefusesABadPack(t *testing.T) {
 		t.Fatalf("箸 = %+v, %v", got, err)
 	}
 }
+
+// TestUniDicFirstWiktionaryFillsTheGaps: the bundled unidic-pitch and the
+// generated wiktionary-pitch (#451) combine by the entry rule (contract 128,
+// #182 Ruling 9): per reading the first pack by id with a match wins, whole,
+// so UniDic's accents are served where it has the reading (also when
+// Wiktionary disagrees) and Wiktionary fills the readings UniDic lacks,
+// whatever order they were installed in. Each reading names its own pack.
+func TestUniDicFirstWiktionaryFillsTheGaps(t *testing.T) {
+	ctx := context.Background()
+	db := dbtest.Open(t)
+	wikt := writePitchPack(t, "wiktionary-pitch", "Wiktionary pitch accents", "ja", "CC BY-SA 4.0",
+		[]string{"今日\tきょう\t0", "今日\tこんにち\t0", "珈琲\tこーひー\t3"})
+	unidic := writePitchPack(t, "unidic-pitch", "UniDic accent types", "ja", "BSD-3-Clause",
+		[]string{"今日\tきょう\t1"})
+	for _, p := range []pack.Pack{wikt, unidic} { // Wiktionary installed first on purpose
+		if _, err := pitch.Import(ctx, db, p); err != nil {
+			t.Fatal(err)
+		}
+	}
+	type got struct {
+		Reading string
+		Downs   []int
+		Pack    string
+	}
+	lookup := func(w pitch.Word) []got {
+		t.Helper()
+		rs, err := pitch.Lookup(ctx, db, w)
+		if err != nil {
+			t.Fatal(err)
+		}
+		out := []got{}
+		for _, r := range rs {
+			g := got{Reading: r.Reading, Pack: r.Pack.PackID}
+			for _, a := range r.Accents {
+				g.Downs = append(g.Downs, a.Downstep)
+			}
+			out = append(out, g)
+		}
+		return out
+	}
+	kyou := pitch.Word{Language: "ja", Forms: []string{"今日"}, Readings: []string{"きょう", "こんにち"}}
+	want := []got{{"きょう", []int{1}, "unidic-pitch"}, {"こんにち", []int{0}, "wiktionary-pitch"}}
+	if g := lookup(kyou); !reflect.DeepEqual(g, want) {
+		t.Fatalf("今日 = %+v, want %+v", g, want)
+	}
+	// A word only Wiktionary has.
+	if g := lookup(pitch.Word{Language: "ja", Forms: []string{"珈琲"}, Readings: []string{"コーヒー"}}); !reflect.DeepEqual(g, []got{{"コーヒー", []int{3}, "wiktionary-pitch"}}) {
+		t.Fatalf("珈琲 = %+v", g)
+	}
+	// Without UniDic, Wiktionary's own accent shows.
+	if err := pitch.Uninstall(ctx, db, "unidic-pitch"); err != nil {
+		t.Fatal(err)
+	}
+	want = []got{{"きょう", []int{0}, "wiktionary-pitch"}, {"こんにち", []int{0}, "wiktionary-pitch"}}
+	if g := lookup(kyou); !reflect.DeepEqual(g, want) {
+		t.Fatalf("今日 without UniDic = %+v, want %+v", g, want)
+	}
+}
