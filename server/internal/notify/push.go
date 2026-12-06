@@ -10,9 +10,8 @@ import (
 	"qinqin/internal/studyday"
 )
 
-// KindInbox is the web push of the inbox (#365): something new behind the
-// bell; it opens /notifications and carries the unread count, no text.
-const KindInbox reminders.Kind = "inbox"
+// KindInbox is the web push of the inbox (reminders.KindInbox).
+const KindInbox = reminders.KindInbox
 
 // InboxRoute is where the push opens.
 const InboxRoute = "/notifications"

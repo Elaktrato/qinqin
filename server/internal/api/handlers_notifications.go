@@ -57,11 +57,19 @@ func (s *server) inboxAdd(ctx context.Context, userID int64, e notify.Event) {
 			defer cancel()
 			st := s.notifyStore()
 			unread, err := st.Unread(bctx, userID)
-			if err != nil || unread == 0 {
+			if err != nil {
+				log.Printf("notify: unread: %v", err)
 				return
 			}
-			_, _, _ = reminders.SendCount(bctx, s.db, sender, userID, notify.KindInbox, unread, notify.InboxRoute, s.now())
-			_ = st.Sent(bctx, userID)
+			if unread == 0 {
+				return
+			}
+			if _, _, err := reminders.SendCount(bctx, s.db, sender, userID, notify.KindInbox, unread, notify.InboxRoute, s.now()); err != nil {
+				log.Printf("notify: push: %v", err)
+			}
+			if err := st.Sent(bctx, userID); err != nil {
+				log.Printf("notify: %v", err)
+			}
 		})
 	}
 }

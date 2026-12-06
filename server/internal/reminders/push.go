@@ -70,6 +70,12 @@ func SendTest(ctx context.Context, db *sql.DB, sender PushSender, userID int64, 
 // shared journal entry (no count; it opens /shared-journal).
 const KindJournal Kind = "journal"
 
+// KindInbox is the web push of the inbox (#365, package notify): something
+// new behind the bell; it opens /notifications and carries the unread count,
+// no text. It is declared here, with the other kinds, so the payload test
+// sees it.
+const KindInbox Kind = "inbox"
+
 // SendNotice posts one notification of kind (no count) that opens route to
 // each of the user's subscriptions and reports how many were delivered;
 // failures count and prune like the scheduler's (recordDelivery).
