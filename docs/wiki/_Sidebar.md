@@ -34,6 +34,7 @@
 - [Appearance and themes](Appearance-and-themes)
 - [Accounts and sign-in](Accounts-and-sign-in)
 - [Your data](Your-data)
+- [Import formats](Import-formats)
 - [Install and offline](Install-and-offline)
 - [The Android app](Android)
 - [Browser add-on](Browser-Add-on)
@@ -53,6 +54,7 @@
 - [Email and security](Admin-email-and-security)
 - [Proxy and rate limiting](Admin-proxy-and-rate-limiting)
 - [Hardening a server](Admin-hardening)
+- [Cryptography](Cryptography)
 - [Backup and recovery](Admin-backup-and-recovery)
 - [Data packs](Admin-data-packs)
 - [Upload limits](Admin-upload-limits)
@@ -80,4 +82,5 @@
 
 - [Development](Development)
 - [Project layout](Project-layout)
+- [Database schema](Database-schema)
 - [Translating qinqin](Translating-qinqin)

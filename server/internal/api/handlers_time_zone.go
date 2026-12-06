@@ -68,8 +68,7 @@ func (s *server) handlePutTimeZone(w http.ResponseWriter, r *http.Request) {
 		Zone    string `json:"zone"`
 		IfUnset bool   `json:"ifUnset"`
 	}
-	if err := decodeStrictJSON(w, r, &req, maxTimeZoneBody); err != nil {
-		badBody(w, err)
+	if !decodeBody(w, r, &req, maxTimeZoneBody, true) {
 		return
 	}
 	changes, err := studyday.Set(r.Context(), s.db, u.ID, req.Zone, req.IfUnset, s.now())

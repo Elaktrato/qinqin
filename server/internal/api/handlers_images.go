@@ -1,7 +1,6 @@
 package api
 
 import (
-	"encoding/json"
 	"errors"
 	"net/http"
 	"strconv"
@@ -134,17 +133,16 @@ func (s *server) handleReportPicture(w http.ResponseWriter, r *http.Request) {
 	if u == nil {
 		return
 	}
-	body, ok := readBody(w, r, maxPictureReportBody)
-	if !ok {
-		return
-	}
 	var in struct {
 		EntryID int64  `json:"entryId"`
 		PackID  string `json:"packId"`
 		Concept string `json:"concept"`
 		Reason  string `json:"reason"`
 	}
-	if json.Unmarshal(body, &in) != nil || in.EntryID <= 0 || in.PackID == "" || in.Concept == "" || len(in.PackID) > 64 || len(in.Concept) > 64 {
+	if !decodeBody(w, r, &in, maxPictureReportBody, true) {
+		return
+	}
+	if in.EntryID <= 0 || in.PackID == "" || in.Concept == "" || len(in.PackID) > 64 || len(in.Concept) > 64 {
 		writeError(w, http.StatusBadRequest, "bad_request", "The body must be {entryId, packId, concept, reason}.")
 		return
 	}

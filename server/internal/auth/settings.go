@@ -6,6 +6,8 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+
+	"qinqin/internal/dbx"
 )
 
 // Settings is the instance-wide sign-in policy (the one auth_settings row).
@@ -39,7 +41,7 @@ var (
 // LoadSettings reads the settings row. It is read per request on purpose
 // (one indexed row): an admin's change applies instantly, with no cache to
 // invalidate.
-func LoadSettings(ctx context.Context, ex querier) (Settings, error) {
+func LoadSettings(ctx context.Context, ex dbx.Querier) (Settings, error) {
 	var s Settings
 	var mfa, code int
 	err := ex.QueryRowContext(ctx,
@@ -55,17 +57,13 @@ func LoadSettings(ctx context.Context, ex querier) (Settings, error) {
 
 // LoadPasswordPolicy reads the stored password policy (#316), per request
 // like LoadSettings.
-func LoadPasswordPolicy(ctx context.Context, ex querier) (PasswordPolicy, error) {
+func LoadPasswordPolicy(ctx context.Context, ex dbx.Querier) (PasswordPolicy, error) {
 	var p PasswordPolicy
 	if err := ex.QueryRowContext(ctx, `SELECT password_min_length, password_max_age_days FROM auth_settings WHERE id = 1`).
 		Scan(&p.MinLength, &p.MaxAgeDays); err != nil {
 		return PasswordPolicy{}, fmt.Errorf("load password policy: %w", err)
 	}
 	return p, nil
-}
-
-type querier interface {
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
 }
 
 // UpdateSettings applies patch and writes one audit row per field that

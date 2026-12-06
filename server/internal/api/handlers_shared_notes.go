@@ -56,7 +56,7 @@ type sharedNoteBody struct {
 // readNoteInput reads a strict note body; text and language are required.
 func readNoteInput(w http.ResponseWriter, r *http.Request) (sharednotes.Input, bool) {
 	var in sharedNoteBody
-	if !readShareBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxShareBody, true) {
 		return sharednotes.Input{}, false
 	}
 	if in.Text == nil || in.Language == nil {
@@ -207,7 +207,7 @@ func (s *server) handleVoteSharedNote(w http.ResponseWriter, r *http.Request) {
 	var in struct {
 		Voted *bool `json:"voted"`
 	}
-	if !readShareBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxShareBody, true) {
 		return
 	}
 	if in.Voted == nil {

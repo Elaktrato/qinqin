@@ -1,7 +1,6 @@
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"errors"
 	"log"
@@ -64,16 +63,11 @@ func (s *server) handleCreateWorkspace(w http.ResponseWriter, r *http.Request) {
 	if u == nil {
 		return
 	}
-	body, ok := readBody(w, r, maxWorkspaceBody)
-	if !ok {
-		return
-	}
 	var req struct {
 		Language string `json:"language"`
 		Name     string `json:"name"`
 	}
-	if err := json.NewDecoder(bytes.NewReader(body)).Decode(&req); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &req, maxWorkspaceBody, true) {
 		return
 	}
 	// Serialized with admin language removal: the known check, the
@@ -131,14 +125,7 @@ func (s *server) handleUpdateWorkspace(w http.ResponseWriter, r *http.Request) {
 		Name     *string         `json:"name"`
 		Settings json.RawMessage `json:"settings"`
 	}
-	body, ok := readBody(w, r, maxWorkspaceBody)
-	if !ok {
-		return
-	}
-	dec := json.NewDecoder(bytes.NewReader(body))
-	dec.DisallowUnknownFields()
-	if err := dec.Decode(&req); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &req, maxWorkspaceBody, true) {
 		return
 	}
 	var patch workspaces.Patch

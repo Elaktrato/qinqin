@@ -11,6 +11,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
 )
 
@@ -29,11 +30,6 @@ const (
 
 // Text is one stored licence file of a pack.
 type Text struct{ Name, Text string }
-
-// Querier is what Texts and TextsStored read through (*sql.DB or *sql.Tx).
-type Querier interface {
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-}
 
 // logf logs skipped licence files; tests swap it.
 var logf = log.Printf
@@ -123,11 +119,7 @@ func StoreTexts(ctx context.Context, tx *sql.Tx, typ, packID, dir string) (int, 
 	return len(keep), nil
 }
 
-type execer interface {
-	ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error)
-}
-
-func deleteTexts(ctx context.Context, q execer, typ, packID string) error {
+func deleteTexts(ctx context.Context, q dbx.Execer, typ, packID string) error {
 	if _, err := q.ExecContext(ctx, `DELETE FROM pack_texts WHERE pack_type = ? AND pack_id = ?`, typ, packID); err != nil {
 		return fmt.Errorf("packs: delete licence texts of %s %s: %w", typ, packID, err)
 	}
@@ -136,7 +128,7 @@ func deleteTexts(ctx context.Context, q execer, typ, packID string) error {
 
 // storedTexts returns every stored row of pack (typ, packID), the marker
 // included, by name.
-func storedTexts(ctx context.Context, q Querier, typ, packID string) ([]Text, error) {
+func storedTexts(ctx context.Context, q dbx.Querier, typ, packID string) ([]Text, error) {
 	rows, err := q.QueryContext(ctx, `SELECT name, text FROM pack_texts WHERE pack_type = ? AND pack_id = ? ORDER BY name`, typ, packID)
 	if err != nil {
 		return nil, fmt.Errorf("packs: read licence texts of %s %s: %w", typ, packID, err)
@@ -154,7 +146,7 @@ func storedTexts(ctx context.Context, q Querier, typ, packID string) ([]Text, er
 }
 
 // Texts returns the stored licence texts of pack (typ, packID) by name.
-func Texts(ctx context.Context, q Querier, typ, packID string) ([]Text, error) {
+func Texts(ctx context.Context, q dbx.Querier, typ, packID string) ([]Text, error) {
 	rows, err := q.QueryContext(ctx, `SELECT name, text FROM pack_texts
 		WHERE pack_type = ? AND pack_id = ? AND name <> '' ORDER BY name`, typ, packID)
 	if err != nil {
@@ -174,7 +166,7 @@ func Texts(ctx context.Context, q Querier, typ, packID string) ([]Text, error) {
 
 // TextsStored reports whether the licence texts of pack (typ, packID) were
 // collected at its import (false for a pack imported before they were kept).
-func TextsStored(ctx context.Context, q Querier, typ, packID string) (bool, error) {
+func TextsStored(ctx context.Context, q dbx.Querier, typ, packID string) (bool, error) {
 	rows, err := q.QueryContext(ctx, `SELECT 1 FROM pack_texts WHERE pack_type = ? AND pack_id = ? LIMIT 1`, typ, packID)
 	if err != nil {
 		return false, fmt.Errorf("packs: read licence texts of %s %s: %w", typ, packID, err)
@@ -196,12 +188,12 @@ func RegistryID(m pack.Manifest) string {
 // so this runs after it. A failure is returned (the pack is installed; a
 // re-import, which changes no data, stores the texts).
 func storeTextsAfterImport(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) error {
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("packs: pack %s installed, but its licence texts were not stored: %w", pk.ID, err)
 	}
 	defer tx.Rollback()
-	if _, err := StoreTexts(ctx, tx, pk.Type, RegistryID(pk.Manifest), pk.Dir); err != nil {
+	if _, err := StoreTexts(ctx, tx.Tx, pk.Type, RegistryID(pk.Manifest), pk.Dir); err != nil {
 		return fmt.Errorf("packs: pack %s installed, but its licence texts were not stored: %w", pk.ID, err)
 	}
 	if err := tx.Commit(); err != nil {

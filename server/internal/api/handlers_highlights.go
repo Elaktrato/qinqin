@@ -15,23 +15,6 @@ import (
 // snapshot (about 15.2 KB), so the specific 422s always win.
 const maxHighlightBody = 16 << 10
 
-// decodeHighlightBody reads a highlight write body strictly (see
-// decodeStrictJSON). An oversized body is a 413 with the JSON
-// too_large, other failures a 400 bad_request.
-func decodeHighlightBody(w http.ResponseWriter, r *http.Request, v any) bool {
-	err := decodeStrictJSON(w, r, v, maxHighlightBody)
-	if err == nil {
-		return true
-	}
-	var tooBig *http.MaxBytesError
-	if errors.As(err, &tooBig) {
-		writeError(w, http.StatusRequestEntityTooLarge, "too_large", "The highlight is too large.")
-		return false
-	}
-	badBody(w, err)
-	return false
-}
-
 // highlightID reads the {hid} path value; a malformed id is a missing
 // highlight.
 func highlightID(w http.ResponseWriter, r *http.Request) (int64, bool) {
@@ -112,7 +95,7 @@ func (s *server) handleAddHighlight(w http.ResponseWriter, r *http.Request) {
 		Color     string `json:"color"`
 		Note      string `json:"note"`
 	}
-	if !decodeHighlightBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxHighlightBody, true) {
 		return
 	}
 	h, err := s.library().AddHighlight(r.Context(), u.ID, id, library.Highlight{
@@ -146,7 +129,7 @@ func (s *server) handleUpdateHighlight(w http.ResponseWriter, r *http.Request) {
 		Color *string `json:"color"`
 		Note  *string `json:"note"`
 	}
-	if !decodeHighlightBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxHighlightBody, true) {
 		return
 	}
 	if in.Color == nil && in.Note == nil {

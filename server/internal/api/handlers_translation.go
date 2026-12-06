@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"log"
@@ -78,14 +77,13 @@ func (s *server) handleTranslationDraftsAI(w http.ResponseWriter, r *http.Reques
 	if !ok {
 		return
 	}
-	body, ok := readBody(w, r, maxPromptsAIBody)
-	if !ok {
-		return
-	}
 	var in struct {
 		Level string `json:"level"`
 	}
-	if json.Unmarshal(body, &in) != nil || !ai.ValidLevel(in.Level) {
+	if !decodeBody(w, r, &in, maxPromptsAIBody, true) {
+		return
+	}
+	if !ai.ValidLevel(in.Level) {
 		writeError(w, http.StatusBadRequest, "bad_request", "The body must be {level} with a level of "+strings.Join(ai.Levels, ", ")+".")
 		return
 	}
@@ -194,17 +192,16 @@ func (s *server) handleCreateExercise(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	body, ok := readBody(w, r, maxExerciseBody)
-	if !ok {
-		return
-	}
 	var in struct {
 		ID               string `json:"id"`
 		PromptKey        string `json:"promptKey"`
 		Answer           string `json:"answer"`
 		HideRomanisation bool   `json:"hideRomanisation"`
 	}
-	if json.Unmarshal(body, &in) != nil || !journal.ValidExerciseID(in.ID) || journal.PromptSource(in.PromptKey) == "" {
+	if !decodeBody(w, r, &in, maxExerciseBody, true) {
+		return
+	}
+	if !journal.ValidExerciseID(in.ID) || journal.PromptSource(in.PromptKey) == "" {
 		writeError(w, http.StatusBadRequest, "bad_request", "The body must be {id, promptKey, answer} with a ULID id and a prompt key.")
 		return
 	}

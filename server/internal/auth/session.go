@@ -3,7 +3,6 @@ package auth
 import (
 	"context"
 	"database/sql"
-	"encoding/hex"
 	"errors"
 	"fmt"
 	"log"
@@ -11,7 +10,9 @@ import (
 	"strings"
 	"time"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/model"
+	"qinqin/internal/randx"
 )
 
 // SessionIdle is how long a session may go unused before it stops
@@ -68,7 +69,7 @@ func NewSession(ctx context.Context, sqlDB *sql.DB, userID int64, o LoginOptions
 	if level != LevelFull && level != LevelEnroll {
 		return "", fmt.Errorf("new session: unknown level %q", level)
 	}
-	token := hex.EncodeToString(randomBytes(32))
+	token := randx.Hex(32)
 	at := now()
 	tx, err := sqlDB.BeginTx(ctx, nil)
 	if err != nil {
@@ -122,7 +123,7 @@ func expirePasswordTx(ctx context.Context, tx *sql.Tx, userID int64) error {
 
 // MustChangePassword reports the user's forced-change flag as stored now
 // (a sign-in may have just set it: expirePasswordTx).
-func MustChangePassword(ctx context.Context, q querier, userID int64) (bool, error) {
+func MustChangePassword(ctx context.Context, q dbx.Querier, userID int64) (bool, error) {
 	var must int
 	err := q.QueryRowContext(ctx, `SELECT must_change_password FROM users WHERE id = ?`, userID).Scan(&must)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -208,10 +209,6 @@ func RevokeSessions(ctx context.Context, sqlDB *sql.DB, userID, exceptSessionID 
 	return n, err
 }
 
-type execer interface {
-	ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error)
-}
-
 // revokeCredentials is the one containment helper: it deletes every
 // session of userID except exceptSessionID (0: all), every access token and
 // every pending sign-in challenge of the user, in the caller's transaction,
@@ -219,7 +216,7 @@ type execer interface {
 // out (password change or reset, recovery, MFA reset, disable, session
 // revocation) goes through here, so none can forget the tokens; a static
 // test refuses per-user session deletes elsewhere.
-func revokeCredentials(ctx context.Context, ex execer, userID, exceptSessionID int64) (sessions, tokens int64, err error) {
+func revokeCredentials(ctx context.Context, ex dbx.Execer, userID, exceptSessionID int64) (sessions, tokens int64, err error) {
 	tokens, err = revokeTokens(ctx, ex, userID)
 	if err != nil {
 		return 0, 0, err
@@ -235,7 +232,7 @@ func revokeCredentials(ctx context.Context, ex execer, userID, exceptSessionID i
 // sessions but exceptSessionID, the sign-ins under way and the in-memory
 // passkey state. Only a sign-out that keeps tokens on purpose (#316's bulk
 // sign-out without the token option) calls it directly.
-func revokeSessionsOnly(ctx context.Context, ex execer, userID, exceptSessionID int64) (int64, error) {
+func revokeSessionsOnly(ctx context.Context, ex dbx.Execer, userID, exceptSessionID int64) (int64, error) {
 	res, err := ex.ExecContext(ctx, `DELETE FROM sessions WHERE user_id = ? AND id <> ?`, userID, exceptSessionID)
 	if err != nil {
 		return 0, fmt.Errorf("revoke sessions: %w", err)
@@ -265,7 +262,7 @@ func WithRevokeHook(ctx context.Context, hook func(userID, exceptSessionID int64
 // dropSignInChallenges deletes the user's sign-ins under way (a second step
 // whose password was already proven, an emailed sign-in code), so none can
 // finish after a containment or a password change (#325).
-func dropSignInChallenges(ctx context.Context, ex execer, userID int64) error {
+func dropSignInChallenges(ctx context.Context, ex dbx.Execer, userID int64) error {
 	if _, err := ex.ExecContext(ctx, `DELETE FROM auth_challenges WHERE user_id = ? AND kind IN (?, ?)`,
 		userID, ChallengeMFA, ChallengeEmailLogin); err != nil {
 		return fmt.Errorf("drop sign-in challenges: %w", err)

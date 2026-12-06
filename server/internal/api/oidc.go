@@ -277,7 +277,7 @@ func (s *server) handleOIDCStart(w http.ResponseWriter, r *http.Request) {
 		Invite string `json:"invite"`
 		Return string `json:"return"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if req.Return != "" && req.Return != "web" && req.Return != "app" {
@@ -318,7 +318,7 @@ func (s *server) handleOIDCLinkStart(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req ownProof
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	prov, ok := s.enabledProvider(w, r)
@@ -542,7 +542,7 @@ func (s *server) handleOIDCComplete(w http.ResponseWriter, r *http.Request) {
 		Binding    string `json:"binding"`
 		DeviceName string `json:"deviceName"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	invalid := func() {

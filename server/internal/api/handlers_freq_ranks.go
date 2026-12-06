@@ -1,7 +1,6 @@
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"net/http"
 	"strconv"
@@ -40,16 +39,14 @@ func (s *server) handleFrequencyRanks(w http.ResponseWriter, r *http.Request) {
 	if s.requireUser(w, r) == nil {
 		return
 	}
-	body, ok := readBody(w, r, maxEntryBasesBody)
-	if !ok {
-		return
-	}
 	var req struct {
 		Language string  `json:"language"`
 		IDs      []int64 `json:"ids"`
 	}
-	if err := json.NewDecoder(bytes.NewReader(body)).Decode(&req); err != nil ||
-		len(req.IDs) == 0 || len(req.IDs) > maxEntryBasesIDs {
+	if !decodeBody(w, r, &req, maxEntryBasesBody, true) {
+		return
+	}
+	if len(req.IDs) == 0 || len(req.IDs) > maxEntryBasesIDs {
 		writeError(w, http.StatusBadRequest, "bad_request", "ids must be 1 to 500 entry ids.")
 		return
 	}

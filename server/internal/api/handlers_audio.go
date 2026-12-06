@@ -1,7 +1,6 @@
 package api
 
 import (
-	"encoding/json"
 	"errors"
 	"net/http"
 	"os"
@@ -112,15 +111,10 @@ func (s *server) handleAudioResolve(w http.ResponseWriter, r *http.Request) {
 	if s.requireUser(w, r) == nil {
 		return
 	}
-	body, ok := readBody(w, r, maxAudioResolveBody)
-	if !ok {
-		return
-	}
 	var in struct {
 		EntryIDs []int64 `json:"entryIds"`
 	}
-	if err := json.Unmarshal(body, &in); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &in, maxAudioResolveBody, true) {
 		return
 	}
 	if len(in.EntryIDs) > maxAudioResolveIDs {

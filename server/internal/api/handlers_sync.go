@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"net/http"
 
@@ -96,9 +95,10 @@ func (s *server) handleSyncPush(w http.ResponseWriter, r *http.Request) {
 	outcome, items := "client_error", 0
 	defer func() { metrics.SyncRound("push", outcome, items) }()
 	var body chinsync.PushBody
-	r.Body = http.MaxBytesReader(w, r.Body, maxPushBody)
-	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
-		badBody(w, err)
+	// Ruling (#411): lenient. A push carries rows a client queued while
+	// offline, possibly under another app version: a member it adds must
+	// not refuse the whole round (docs/contracts/sync/).
+	if !decodeBody(w, r, &body, maxPushBody, false) {
 		return
 	}
 	for _, d := range body.Rows {

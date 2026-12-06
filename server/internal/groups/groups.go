@@ -16,6 +16,7 @@ import (
 	"errors"
 	"fmt"
 	"qinqin/internal/activityfeed"
+	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
 	"strings"
 	"time"
@@ -147,11 +148,6 @@ type Membership struct {
 	JoinSeq int64
 }
 
-type queryer interface {
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-}
-
 // Store changes and reads the groups of one database.
 type Store struct {
 	DB *sql.DB
@@ -231,7 +227,7 @@ func (s *Store) Create(ctx context.Context, actorID int64, name, description str
 	if err != nil {
 		return Group{}, err
 	}
-	tx, err := pack.BeginWrite(ctx, s.DB)
+	tx, err := dbx.BeginWrite(ctx, s.DB)
 	if err != nil {
 		return Group{}, fmt.Errorf("begin create group: %w", err)
 	}
@@ -246,7 +242,7 @@ func (s *Store) Create(ctx context.Context, actorID int64, name, description str
 		return Group{}, fmt.Errorf("insert group: %w", err)
 	}
 	id, _ := res.LastInsertId()
-	if err := audit(ctx, tx, "group_created", actorID, nil, id, nil); err != nil {
+	if err := audit(ctx, tx.Tx, "group_created", actorID, nil, id, nil); err != nil {
 		return Group{}, err
 	}
 	if err := tx.Commit(); err != nil {
@@ -317,7 +313,7 @@ func (s *Store) Update(ctx context.Context, actorID, id int64, p Patch) (Group, 
 	if p.AllowNewAccounts != nil {
 		allow = *p.AllowNewAccounts
 	}
-	tx, err := pack.BeginWrite(ctx, s.DB)
+	tx, err := dbx.BeginWrite(ctx, s.DB)
 	if err != nil {
 		return Group{}, fmt.Errorf("begin update group: %w", err)
 	}
@@ -351,7 +347,7 @@ func (s *Store) Update(ctx context.Context, actorID, id int64, p Patch) (Group, 
 		for k, v := range c.extra {
 			extra[k] = v
 		}
-		if err := audit(ctx, tx, "group_updated", actorID, nil, id, extra); err != nil {
+		if err := audit(ctx, tx.Tx, "group_updated", actorID, nil, id, extra); err != nil {
 			return Group{}, err
 		}
 	}
@@ -365,7 +361,7 @@ func (s *Store) Update(ctx context.Context, actorID, id int64, p Patch) (Group, 
 // clears it from waiting sign-ups, in one transaction (foreign keys do not cascade
 // here: db.go, decision #1).
 func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
-	tx, err := pack.BeginWrite(ctx, s.DB)
+	tx, err := dbx.BeginWrite(ctx, s.DB)
 	if err != nil {
 		return fmt.Errorf("begin delete group: %w", err)
 	}
@@ -392,7 +388,7 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	}
 	// Its announcements (#320): the group leaves every audience; one left
 	// without groups goes, never widened to everyone.
-	if err := announcements.ForgetGroup(ctx, tx, id); err != nil {
+	if err := announcements.ForgetGroup(ctx, tx.Tx, id); err != nil {
 		return err
 	}
 	// Its exemption from the inactive account policy (#341, migration 088).
@@ -501,7 +497,7 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	if _, err := tx.ExecContext(ctx, `DELETE FROM group_default_profiles WHERE group_id = ?`, id); err != nil {
 		return fmt.Errorf("delete group defaults: %w", err)
 	}
-	if err := audit(ctx, tx, "group_deleted", actorID, nil, id, map[string]any{"count": members}); err != nil {
+	if err := audit(ctx, tx.Tx, "group_deleted", actorID, nil, id, map[string]any{"count": members}); err != nil {
 		return err
 	}
 	if err := tx.Commit(); err != nil {
@@ -537,7 +533,7 @@ func (s *Store) Members(ctx context.Context, groupID int64) ([]Member, error) {
 }
 
 // member reads one membership (ErrNotMember).
-func member(ctx context.Context, q queryer, groupID, userID int64) (Member, error) {
+func member(ctx context.Context, q dbx.Querier, groupID, userID int64) (Member, error) {
 	var m Member
 	var joined sql.NullString
 	err := q.QueryRowContext(ctx, `
@@ -556,7 +552,7 @@ func member(ctx context.Context, q queryer, groupID, userID int64) (Member, erro
 	return m, nil
 }
 
-func groupExists(ctx context.Context, q queryer, id int64) error {
+func groupExists(ctx context.Context, q dbx.Querier, id int64) error {
 	var one int
 	err := q.QueryRowContext(ctx, `SELECT 1 FROM user_groups WHERE id = ?`, id).Scan(&one)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -568,7 +564,7 @@ func groupExists(ctx context.Context, q queryer, id int64) error {
 	return nil
 }
 
-func activeUser(ctx context.Context, q queryer, userID int64) error {
+func activeUser(ctx context.Context, q dbx.Querier, userID int64) error {
 	var one int
 	err := q.QueryRowContext(ctx, `SELECT 1 FROM users WHERE id = ? AND disabled_at IS NULL`, userID).Scan(&one)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -588,7 +584,7 @@ func (s *Store) SetMember(ctx context.Context, actorID, groupID, userID int64, r
 	if stored == "" {
 		return Member{}, false, fmt.Errorf("%w: role must be member or groupAdmin", ErrInput)
 	}
-	tx, err := pack.BeginWrite(ctx, s.DB)
+	tx, err := dbx.BeginWrite(ctx, s.DB)
 	if err != nil {
 		return Member{}, false, fmt.Errorf("begin set member: %w", err)
 	}
@@ -609,14 +605,14 @@ func (s *Store) SetMember(ctx context.Context, actorID, groupID, userID int64, r
 		if err := auth.ActivateMembership(ctx, tx, groupID, userID, stored); err != nil {
 			return Member{}, false, err
 		}
-		if err := audit(ctx, tx, "group_member_added", actorID, &userID, groupID, map[string]any{"to": role}); err != nil {
+		if err := audit(ctx, tx.Tx, "group_member_added", actorID, &userID, groupID, map[string]any{"to": role}); err != nil {
 			return Member{}, false, err
 		}
 	case cur.Role != role:
 		if _, err := tx.ExecContext(ctx, `UPDATE group_members SET role = ? WHERE group_id = ? AND user_id = ?`, stored, groupID, userID); err != nil {
 			return Member{}, false, fmt.Errorf("change role: %w", err)
 		}
-		if err := audit(ctx, tx, "group_role_changed", actorID, &userID, groupID, map[string]any{"to": role}); err != nil {
+		if err := audit(ctx, tx.Tx, "group_role_changed", actorID, &userID, groupID, map[string]any{"to": role}); err != nil {
 			return Member{}, false, err
 		}
 	}
@@ -635,7 +631,7 @@ func (s *Store) SetMember(ctx context.Context, actorID, groupID, userID int64, r
 // declines. Someone already in the group (active or pending) is returned
 // as is (created false). ErrUserNotFound for an unknown or disabled name.
 func (s *Store) Request(ctx context.Context, actorID, groupID int64, username string) (Member, bool, error) {
-	tx, err := pack.BeginWrite(ctx, s.DB)
+	tx, err := dbx.BeginWrite(ctx, s.DB)
 	if err != nil {
 		return Member{}, false, fmt.Errorf("begin request: %w", err)
 	}
@@ -661,7 +657,7 @@ func (s *Store) Request(ctx context.Context, actorID, groupID int64, username st
 		groupID, userID, s.now()); err != nil {
 		return Member{}, false, fmt.Errorf("insert request: %w", err)
 	}
-	if err := audit(ctx, tx, "group_member_requested", actorID, &userID, groupID, nil); err != nil {
+	if err := audit(ctx, tx.Tx, "group_member_requested", actorID, &userID, groupID, nil); err != nil {
 		return Member{}, false, err
 	}
 	m, err := member(ctx, tx, groupID, userID)
@@ -679,7 +675,7 @@ func (s *Store) Request(ctx context.Context, actorID, groupID int64, username st
 // group admin is ErrNotAllowed, themselves ErrSelf (leave instead). A server
 // admin removes anyone, the last group admin included.
 func (s *Store) Remove(ctx context.Context, actorID, groupID, userID int64, byGroupAdmin bool) error {
-	tx, err := pack.BeginWrite(ctx, s.DB)
+	tx, err := dbx.BeginWrite(ctx, s.DB)
 	if err != nil {
 		return fmt.Errorf("begin remove: %w", err)
 	}
@@ -709,7 +705,7 @@ func (s *Store) Remove(ctx context.Context, actorID, groupID, userID int64, byGr
 	if _, err := tx.ExecContext(ctx, activityfeed.ForgetMemberSQL, groupID, userID); err != nil {
 		return fmt.Errorf("remove member's feed sharing: %w", err)
 	}
-	if err := audit(ctx, tx, "group_member_removed", actorID, &userID, groupID, nil); err != nil {
+	if err := audit(ctx, tx.Tx, "group_member_removed", actorID, &userID, groupID, nil); err != nil {
 		return err
 	}
 	return tx.Commit()
@@ -720,7 +716,7 @@ func (s *Store) Remove(ctx context.Context, actorID, groupID, userID int64, byGr
 // ErrLastGroupAdmin. One guarded statement decides, so two group admins
 // leaving at once cannot both go.
 func (s *Store) Leave(ctx context.Context, userID, groupID int64) error {
-	tx, err := pack.BeginWrite(ctx, s.DB)
+	tx, err := dbx.BeginWrite(ctx, s.DB)
 	if err != nil {
 		return fmt.Errorf("begin leave: %w", err)
 	}
@@ -759,7 +755,7 @@ func (s *Store) Leave(ctx context.Context, userID, groupID int64) error {
 	if st.Status == StatusPending {
 		action = "group_member_declined"
 	}
-	if err := audit(ctx, tx, action, userID, &userID, groupID, nil); err != nil {
+	if err := audit(ctx, tx.Tx, action, userID, &userID, groupID, nil); err != nil {
 		return err
 	}
 	return tx.Commit()
@@ -768,7 +764,7 @@ func (s *Store) Leave(ctx context.Context, userID, groupID int64) error {
 // Accept turns the caller's request into an active membership. Accepting
 // an active membership again is a no-op; no row at all is ErrNotMember.
 func (s *Store) Accept(ctx context.Context, userID, groupID int64) error {
-	tx, err := pack.BeginWrite(ctx, s.DB)
+	tx, err := dbx.BeginWrite(ctx, s.DB)
 	if err != nil {
 		return fmt.Errorf("begin accept: %w", err)
 	}
@@ -786,7 +782,7 @@ func (s *Store) Accept(ctx context.Context, userID, groupID int64) error {
 	if err := auth.ActivateMembership(ctx, tx, groupID, userID, dbRole(st.Role)); err != nil {
 		return err
 	}
-	if err := audit(ctx, tx, "group_member_accepted", userID, &userID, groupID, nil); err != nil {
+	if err := audit(ctx, tx.Tx, "group_member_accepted", userID, &userID, groupID, nil); err != nil {
 		return err
 	}
 	return tx.Commit()
@@ -794,7 +790,7 @@ func (s *Store) Accept(ctx context.Context, userID, groupID int64) error {
 
 // standing reads a user's place in a group; ErrNotFound when the group
 // does not exist.
-func standing(ctx context.Context, q queryer, groupID, userID int64) (Standing, error) {
+func standing(ctx context.Context, q dbx.Querier, groupID, userID int64) (Standing, error) {
 	var st Standing
 	var role, status sql.NullString
 	err := q.QueryRowContext(ctx, `
@@ -816,7 +812,7 @@ func standing(ctx context.Context, q queryer, groupID, userID int64) (Standing, 
 // StandingOf is a user's place in a group: the authorization helper every
 // group route starts with. A missing group and no membership both come back
 // as Status "" (the API answers 404 for both).
-func StandingOf(ctx context.Context, q queryer, groupID, userID int64) (Standing, error) {
+func StandingOf(ctx context.Context, q dbx.Querier, groupID, userID int64) (Standing, error) {
 	st, err := standing(ctx, q, groupID, userID)
 	if errors.Is(err, ErrNotFound) {
 		return Standing{}, nil
@@ -827,7 +823,7 @@ func StandingOf(ctx context.Context, q queryer, groupID, userID int64) (Standing
 // ActiveMemberships are the user's active memberships in join order: the
 // order group defaults apply in (#314) and the groups whose permissions
 // combine (#319).
-func ActiveMemberships(ctx context.Context, q queryer, userID int64) ([]Membership, error) {
+func ActiveMemberships(ctx context.Context, q dbx.Querier, userID int64) ([]Membership, error) {
 	rows, err := q.QueryContext(ctx, `SELECT group_id, role, join_seq FROM group_members WHERE user_id = ? AND status = 'active' ORDER BY join_seq`, userID)
 	if err != nil {
 		return nil, fmt.Errorf("list memberships: %w", err)
@@ -849,7 +845,7 @@ func ActiveMemberships(ctx context.Context, q queryer, userID int64) ([]Membersh
 // group in which userID is an active member: who may see a member's numbers
 // (#315) or act as their teacher (#187). Nobody is their own group admin
 // here.
-func IsGroupAdminOf(ctx context.Context, q queryer, actorID, userID int64) (bool, error) {
+func IsGroupAdminOf(ctx context.Context, q dbx.Querier, actorID, userID int64) (bool, error) {
 	if actorID == userID {
 		return false, nil
 	}
@@ -869,7 +865,7 @@ func IsGroupAdminOf(ctx context.Context, q queryer, actorID, userID int64) (bool
 
 // ViewFor is the group as userID sees it (a member or a person asked to
 // join); ErrNotMember when they are neither.
-func ViewFor(ctx context.Context, q queryer, groupID, userID int64) (View, error) {
+func ViewFor(ctx context.Context, q dbx.Querier, groupID, userID int64) (View, error) {
 	var v View
 	var role, status sql.NullString
 	var joined sql.NullString
@@ -909,7 +905,7 @@ func ViewFor(ctx context.Context, q queryer, groupID, userID int64) (View, error
 
 // MyGroups lists the groups userID is in or asked to join: requests first,
 // then by name.
-func MyGroups(ctx context.Context, q queryer, userID int64) ([]View, error) {
+func MyGroups(ctx context.Context, q dbx.Querier, userID int64) ([]View, error) {
 	rows, err := q.QueryContext(ctx, `
 		SELECT g.id FROM group_members m JOIN user_groups g ON g.id = m.group_id
 		WHERE m.user_id = ? ORDER BY m.status = 'active', g.name_norm, g.id`, userID)
@@ -953,7 +949,7 @@ type UserGroup struct {
 }
 
 // GroupsOfUser lists every membership and request of userID by group name.
-func GroupsOfUser(ctx context.Context, q queryer, userID int64) ([]UserGroup, error) {
+func GroupsOfUser(ctx context.Context, q dbx.Querier, userID int64) ([]UserGroup, error) {
 	rows, err := q.QueryContext(ctx, `
 		SELECT g.id, g.name, m.role, m.status, m.joined_at FROM group_members m JOIN user_groups g ON g.id = m.group_id
 		WHERE m.user_id = ? ORDER BY g.name_norm, g.id`, userID)

@@ -83,10 +83,6 @@ func (s *server) handleCreateCustomProvider(w http.ResponseWriter, r *http.Reque
 	if !ok {
 		return
 	}
-	body, ok := readBody(w, r, maxCustomBody)
-	if !ok {
-		return
-	}
 	var req struct {
 		Name            string        `json:"name"`
 		BaseURL         string        `json:"baseUrl"`
@@ -96,8 +92,7 @@ func (s *server) handleCreateCustomProvider(w http.ResponseWriter, r *http.Reque
 		Structured      ai.Structured `json:"structured"`
 		MaxOutputTokens *int          `json:"maxOutputTokens"`
 	}
-	if err := json.Unmarshal(body, &req); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &req, maxCustomBody, true) {
 		return
 	}
 	sp, err := s.ai.Registry.Custom.Create(context.WithoutCancel(r.Context()), u.ID, ai.CustomInput{
@@ -122,13 +117,11 @@ func (s *server) handlePatchCustomProvider(w http.ResponseWriter, r *http.Reques
 	if _, ok := s.requireCustomAdmin(w, r); !ok {
 		return
 	}
-	body, ok := readBody(w, r, maxCustomBody)
-	if !ok {
-		return
-	}
+	// Ruling (#411): an unknown member is not the generic 400 here but the
+	// 422 below that names what can change (the rest is fixed at creation),
+	// so the body is read as a map first.
 	var fields map[string]json.RawMessage
-	if err := json.Unmarshal(body, &fields); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &fields, maxCustomBody, true) {
 		return
 	}
 	for f := range fields {
@@ -145,8 +138,9 @@ func (s *server) handlePatchCustomProvider(w http.ResponseWriter, r *http.Reques
 		Structured      *ai.Structured `json:"structured"`
 		MaxOutputTokens *int           `json:"maxOutputTokens"`
 	}
-	if err := json.Unmarshal(body, &req); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	known, _ := json.Marshal(fields) // only the four members above are left
+	if err := json.Unmarshal(known, &req); err != nil {
+		writeMalformed(w)
 		return
 	}
 	clear := string(bytes.TrimSpace(fields["maxOutputTokens"])) == "null" // a JSON null removes the cap

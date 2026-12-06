@@ -1,7 +1,6 @@
 package api
 
 import (
-	"encoding/json"
 	"errors"
 	"log"
 	"net/http"
@@ -94,10 +93,6 @@ func (s *server) handlePutJournalEntry(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	body, ok := readBody(w, r, maxJournalDoc)
-	if !ok {
-		return
-	}
 	var in struct {
 		Date      string `json:"date"`
 		Title     string `json:"title"`
@@ -105,8 +100,7 @@ func (s *server) handlePutJournalEntry(w http.ResponseWriter, r *http.Request) {
 		Source    string `json:"source"`
 		CreatedAt string `json:"createdAt"`
 	}
-	if json.Unmarshal(body, &in) != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &in, maxJournalDoc, true) {
 		return
 	}
 	e, err := journal.PutEntry(r.Context(), s.db, userID, ws, journal.Entry{
@@ -188,13 +182,8 @@ func (s *server) handlePutJournalSettings(w http.ResponseWriter, r *http.Request
 	if !ok {
 		return
 	}
-	body, ok := readBody(w, r, maxJournalDoc)
-	if !ok {
-		return
-	}
 	var in journal.Settings
-	if json.Unmarshal(body, &in) != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &in, maxJournalDoc, true) {
 		return
 	}
 	st, err := journal.PutSettings(r.Context(), s.db, userID, ws, in)

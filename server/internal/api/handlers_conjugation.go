@@ -1,8 +1,6 @@
 package api
 
 import (
-	"bytes"
-	"encoding/json"
 	"net/http"
 
 	"qinqin/internal/conjugation"
@@ -23,15 +21,13 @@ func (s *server) handleConjugationWords(w http.ResponseWriter, r *http.Request) 
 	if u == nil {
 		return
 	}
-	body, ok := readBody(w, r, maxConjugationBody)
-	if !ok {
-		return
-	}
 	var req struct {
 		IDs []int64 `json:"ids"`
 	}
-	if err := json.NewDecoder(bytes.NewReader(body)).Decode(&req); err != nil ||
-		len(req.IDs) == 0 || len(req.IDs) > maxConjugationIDs {
+	if !decodeBody(w, r, &req, maxConjugationBody, true) {
+		return
+	}
+	if len(req.IDs) == 0 || len(req.IDs) > maxConjugationIDs {
 		writeError(w, http.StatusBadRequest, "bad_request", "ids must be 1 to 500 entry ids.")
 		return
 	}

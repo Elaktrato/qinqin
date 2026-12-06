@@ -136,7 +136,7 @@ func (s *server) handlePutSMTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req smtpBody
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	p, err := s.mail.Store.Prepare(r.Context(), req.input())
@@ -175,7 +175,7 @@ func (s *server) handleDeleteSMTP(w http.ResponseWriter, r *http.Request) {
 		Code                string `json:"code"`
 		PasskeyConfirmation string `json:"passkeyConfirmation"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
@@ -209,7 +209,7 @@ func (s *server) handleTestSMTP(w http.ResponseWriter, r *http.Request) {
 		To    string    `json:"to"`
 		Draft *smtpBody `json:"draft"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if ok, retry := s.authLimiter("smtp-test").Allow(int64Key(admin.ID)); !ok {

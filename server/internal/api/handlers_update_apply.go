@@ -2,8 +2,6 @@ package api
 
 import (
 	"context"
-	"crypto/rand"
-	"encoding/hex"
 	"errors"
 	"log"
 	"net/http"
@@ -13,6 +11,7 @@ import (
 	"qinqin/internal/auth"
 	"qinqin/internal/model"
 	"qinqin/internal/offsite"
+	"qinqin/internal/randx"
 	"qinqin/internal/update"
 )
 
@@ -289,14 +288,6 @@ func failKind(err error) string {
 	return update.FailUnreachable
 }
 
-func newNonce() (string, error) {
-	b := make([]byte, 16)
-	if _, err := rand.Read(b); err != nil {
-		return "", err
-	}
-	return hex.EncodeToString(b), nil
-}
-
 // handleApplyUpdate serves POST /api/admin/update/apply {target, confirm,
 // currentPassword, code?, skipBackup?}: the checks in the order of the
 // contract, then the provider; 202 with the attempt.
@@ -313,7 +304,7 @@ func (s *server) handleApplyUpdate(w http.ResponseWriter, r *http.Request) {
 		PasskeyConfirmation string `json:"passkeyConfirmation"`
 		SkipBackup          bool   `json:"skipBackup"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if !req.Confirm {
@@ -383,12 +374,7 @@ func (s *server) handleApplyUpdate(w http.ResponseWriter, r *http.Request) {
 		s.apply.applying = false
 		s.apply.mu.Unlock()
 	}
-	nonce, err := newNonce()
-	if err != nil {
-		release()
-		writeInternal(w, r)
-		return
-	}
+	nonce := randx.Hex(16)
 	cfg := s.providerConfig()
 	a, err := update.RecordAttempt(ctx, s.db, update.NewAttempt{ActorID: admin.ID, Provider: cfg.Kind, From: s.buildVersion(), Target: target.Version,
 		Image: s.apply.image.Ref, BackupAt: backupAt, BackupSkipped: req.SkipBackup && !bv.Fresh, Nonce: nonce, Now: now})
@@ -398,6 +384,15 @@ func (s *server) handleApplyUpdate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.sendToProvider(w, r, admin, a, target.Version, release)
+}
+
+// markSent records that the provider accepted attempt id. A failure is
+// logged, not answered: the provider already has the request, so the
+// attempt stays "requested" until the new version completes it (#408).
+func (s *server) markSent(ctx context.Context, id int64) {
+	if err := update.MarkSent(ctx, s.db, id); err != nil {
+		log.Printf("update: record attempt %d as sent: %v", id, err)
+	}
 }
 
 // sendToProvider calls the provider in the background and waits up to
@@ -423,7 +418,7 @@ func (s *server) sendToProvider(w http.ResponseWriter, r *http.Request, admin *m
 		}
 		dbctx := context.WithoutCancel(ctx)
 		if err == nil {
-			_ = update.MarkSent(dbctx, s.db, a.ID)
+			s.markSent(dbctx, a.ID)
 			return
 		}
 		kind := failKind(err)
@@ -440,11 +435,11 @@ func (s *server) sendToProvider(w http.ResponseWriter, r *http.Request, admin *m
 			writeError(w, http.StatusBadGateway, "provider_failed", "The deployment provider did not accept the update.", map[string]any{"reason": failKind(err), "attemptId": a.ID})
 			return
 		}
-		_ = update.MarkSent(r.Context(), s.db, a.ID)
+		s.markSent(r.Context(), a.ID)
 	case <-timer.C:
-		_ = update.MarkSent(r.Context(), s.db, a.ID)
+		s.markSent(r.Context(), a.ID)
 	case <-r.Context().Done():
-		_ = update.MarkSent(context.WithoutCancel(r.Context()), s.db, a.ID)
+		s.markSent(context.WithoutCancel(r.Context()), a.ID)
 		writeClientGone(w)
 		return
 	}

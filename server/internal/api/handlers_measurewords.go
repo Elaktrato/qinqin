@@ -1,8 +1,6 @@
 package api
 
 import (
-	"bytes"
-	"encoding/json"
 	"net/http"
 
 	"qinqin/internal/counters"
@@ -24,15 +22,13 @@ func (s *server) handleMeasureWordsWords(w http.ResponseWriter, r *http.Request)
 	if u == nil {
 		return
 	}
-	body, ok := readBody(w, r, maxMeasureWordsBody)
-	if !ok {
-		return
-	}
 	var req struct {
 		IDs []int64 `json:"ids"`
 	}
-	if err := json.NewDecoder(bytes.NewReader(body)).Decode(&req); err != nil ||
-		len(req.IDs) == 0 || len(req.IDs) > maxMeasureWordsIDs {
+	if !decodeBody(w, r, &req, maxMeasureWordsBody, true) {
+		return
+	}
+	if len(req.IDs) == 0 || len(req.IDs) > maxMeasureWordsIDs {
 		writeError(w, http.StatusBadRequest, "bad_request", "ids must be 1 to 500 entry ids.")
 		return
 	}

@@ -122,7 +122,7 @@ func (s *server) handlePatchUpdateSettings(w http.ResponseWriter, r *http.Reques
 		Enabled     *bool `json:"enabled"`
 		Prereleases *bool `json:"prereleases"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if _, err := update.SaveSettings(r.Context(), s.db, ap.User.ID, update.SettingsPatch{Enabled: req.Enabled, Prereleases: req.Prereleases}); err != nil {

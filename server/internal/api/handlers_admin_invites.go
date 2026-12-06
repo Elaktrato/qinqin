@@ -25,7 +25,7 @@ func (s *server) handleCreateInvite(w http.ResponseWriter, r *http.Request) {
 		Note          string          `json:"note"`
 		GroupID       *int64          `json:"groupId"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	maxUses := 1
@@ -115,7 +115,7 @@ func (s *server) handleCheckInvite(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		Invite string `json:"invite"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	set, err := auth.LoadSettings(r.Context(), s.db)

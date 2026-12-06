@@ -1,8 +1,6 @@
 package api
 
 import (
-	"bytes"
-	"encoding/json"
 	"errors"
 	"net/http"
 	"strings"
@@ -309,14 +307,7 @@ func (s *server) handlePublishSharedDeck(w http.ResponseWriter, r *http.Request)
 		Author      string `json:"author"`
 		GroupID     *int64 `json:"groupId"`
 	}
-	body, ok := readBody(w, r, 16<<10)
-	if !ok {
-		return
-	}
-	dec := json.NewDecoder(bytes.NewReader(body))
-	dec.DisallowUnknownFields()
-	if err := dec.Decode(&in); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &in, 16<<10, true) {
 		return
 	}
 	language, err := workspaces.Language(r.Context(), s.db, u.ID, in.WorkspaceID)
@@ -483,7 +474,7 @@ func (s *server) handlePutSharedDeckSettings(w http.ResponseWriter, r *http.Requ
 	var in struct {
 		RequireApproval *bool `json:"requireApproval"`
 	}
-	if !readAccountBodyStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
 	}
 	if in.RequireApproval == nil {

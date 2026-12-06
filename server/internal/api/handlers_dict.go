@@ -15,6 +15,7 @@ import (
 	"qinqin/internal/intake"
 	"qinqin/internal/pack"
 	"qinqin/internal/packs"
+	"qinqin/internal/randx"
 )
 
 // packSlug matches the manifest ids and versions usable as directory
@@ -138,7 +139,7 @@ func (s *server) handleInstallDictionary(w http.ResponseWriter, r *http.Request)
 		writeInternal(w, r)
 		return
 	}
-	legacyToken, _ := newToken()
+	legacyToken := randx.Hex(16)
 	if err := placePack(packsDir, pk.Manifest, pk.Dir, legacyToken); err != nil {
 		// The import is committed: the dictionary is installed. The files
 		// are only a re-install copy, so a failed move is logged, not a 500.

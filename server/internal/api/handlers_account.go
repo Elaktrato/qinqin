@@ -1,9 +1,7 @@
 package api
 
 import (
-	"bytes"
 	"context"
-	"encoding/json"
 	"errors"
 	"net/http"
 	"strconv"
@@ -13,35 +11,6 @@ import (
 	"qinqin/internal/mail"
 	"qinqin/internal/model"
 )
-
-// readAccountBody reads a small JSON body (4 KiB cap) into v, answering 413/400 itself.
-func readAccountBody(w http.ResponseWriter, r *http.Request, v any) bool {
-	body, ok := readAuthBody(w, r)
-	if !ok {
-		return false
-	}
-	if err := json.NewDecoder(bytes.NewReader(body)).Decode(v); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
-		return false
-	}
-	return true
-}
-
-// readAccountBodyStrict is readAccountBody that refuses unknown keys, so a
-// misspelled setting is a 400 instead of a silent no-op.
-func readAccountBodyStrict(w http.ResponseWriter, r *http.Request, v any) bool {
-	body, ok := readAuthBody(w, r)
-	if !ok {
-		return false
-	}
-	dec := json.NewDecoder(bytes.NewReader(body))
-	dec.DisallowUnknownFields()
-	if err := dec.Decode(v); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
-		return false
-	}
-	return true
-}
 
 // reauth spends one token of the user's re-authentication budget; false
 // means a 429 was written. The returned func gives the token back (call it
@@ -87,7 +56,7 @@ func (s *server) handleChangePassword(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req passwordChangeBody
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if !s.checkNewPassword(w, r, p.User.Username, req.NewPassword) {
@@ -220,7 +189,7 @@ func (s *server) handleRevokeSessions(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		Scope string `json:"scope"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	var except int64
@@ -269,7 +238,7 @@ func (s *server) handleDeleteAccount(w http.ResponseWriter, r *http.Request) {
 		// PasskeyConfirmation replaces the password and the code (#156).
 		PasskeyConfirmation string `json:"passkeyConfirmation"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if req.Confirm != u.Username {
@@ -355,7 +324,7 @@ func (s *server) handlePutEmail(w http.ResponseWriter, r *http.Request) {
 		Code                string  `json:"code"` // authenticator or recovery code, for users who have one
 		PasskeyConfirmation string  `json:"passkeyConfirmation"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	set, err := auth.LoadSettings(r.Context(), s.db)
@@ -514,7 +483,7 @@ func (s *server) handleEmailVerify(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		Code string `json:"code"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	ch, err := auth.VerifyUserCode(r.Context(), s.db, p.User.ID, auth.ChallengeEmailVerify, req.Code)

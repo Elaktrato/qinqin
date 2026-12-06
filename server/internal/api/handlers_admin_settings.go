@@ -83,7 +83,7 @@ func (s *server) handlePatchAuthSettings(w http.ResponseWriter, r *http.Request)
 		Code                string `json:"code"`
 		PasskeyConfirmation string `json:"passkeyConfirmation"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if !s.mailConfigured(r.Context()) && ((req.MFAEnforced != nil && *req.MFAEnforced) || (req.EmailCodeLogin != nil && *req.EmailCodeLogin)) {

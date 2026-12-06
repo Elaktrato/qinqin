@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"log"
@@ -272,9 +271,13 @@ func (s *server) validateAIKey(ctx context.Context, userID int64, spec ai.Provid
 		verr = adapter.Validate(vctx, creds)
 	}
 	// One row per provider call: a fallback to a second call counts twice.
+	// A row that cannot be written is logged, not returned: the key check
+	// went through, and the user is not failed for our bookkeeping (#408).
 	for i := 1; i <= max(calls, 1); i++ {
 		ok := verr == nil || i < calls
-		_ = s.ai.Limiter.Record(ctx, ai.Call{UserID: userID, Kind: "validate", Model: model, Provider: spec.ID, OK: ok})
+		if rerr := s.ai.Limiter.Record(ctx, ai.Call{UserID: userID, Kind: "validate", Model: model, Provider: spec.ID, OK: ok}); rerr != nil {
+			log.Printf("ai: record validate call: %v", rerr)
+		}
 	}
 	if verr != nil {
 		log.Printf("ai validate failed: provider=%s code=%q", spec.ID, ai.Code(verr))
@@ -290,16 +293,11 @@ func (s *server) handlePutAIKey(w http.ResponseWriter, r *http.Request) {
 	if u == nil {
 		return
 	}
-	body, ok := readBody(w, r, maxAIKeyBody)
-	if !ok {
-		return
-	}
 	var req struct {
 		Key   string `json:"key"`
 		Model string `json:"model"`
 	}
-	if err := json.Unmarshal(body, &req); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &req, maxAIKeyBody, true) {
 		return
 	}
 	spec, ok := s.aiProvider(w, r)
@@ -388,14 +386,13 @@ func (s *server) handleSetActiveAI(w http.ResponseWriter, r *http.Request) {
 	if u == nil {
 		return
 	}
-	body, ok := readBody(w, r, maxAIKeyBody)
-	if !ok {
-		return
-	}
 	var req struct {
 		Provider string `json:"provider"`
 	}
-	if err := json.Unmarshal(body, &req); err != nil || req.Provider == "" {
+	if !decodeBody(w, r, &req, maxAIKeyBody, true) {
+		return
+	}
+	if req.Provider == "" {
 		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
 		return
 	}

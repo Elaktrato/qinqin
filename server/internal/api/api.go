@@ -63,7 +63,7 @@ type server struct {
 	// ("acquired", before the provider call) and just before it is released
 	// ("releasing") (tests).
 	aiSlotHook func(kind, phase string)
-	segments   inFlight
+	segments   perUserSlots
 	// avatarHook runs in POST /api/account/avatar between the decode and
 	// the store (tests).
 	avatarHook func()
@@ -77,8 +77,7 @@ type server struct {
 	uploadUse hourlyUse   // photo uploads per user and hour
 	avatarUse hourlyUse   // profile picture uploads per user and hour
 
-	importMu  sync.Mutex
-	importing map[int64]bool // users with an import in flight
+	imports perUserSlots // users with an import in flight (one each)
 
 	// importPolicy is the network guard of the text import's URL fetch
 	// (#69): private targets only with QINQIN_IMPORT_ALLOW_PRIVATE.
@@ -136,14 +135,14 @@ type server struct {
 
 	tickets     *ticketStore // single-use download tickets (personal export, admin backup)
 	backups     backupState  // in-flight exports, restores and server backups
-	cardExports cardExports  // running card exports, one per user (#141)
+	cardExports perUserSlots // running card exports, one per user (#141)
 
 	restores   *restoreStore    // staged restores of personal backups
 	exportCap  int64            // largest export in bytes; 0: backup.MaxUpload (tests lower it)
 	restoreCap int64            // upload cap in bytes; 0: backup.MaxUpload (tests lower it)
 	stageDone  chan int64       // test hook: receives a user id when a stage finishes validating or restoring
 	packages   *datapkg.Builder // nil: no data packages (pack changes kick nothing)
-	downloads  downloadSlots    // running package downloads per user
+	downloads  perUserSlots     // running package downloads per user
 	bg         context.Context  // lives as long as the server; background jobs run under it
 	bgGroup    *Jobs            // the background goroutines (WithBackgroundGroup); nil: not counted
 	build      Build            // version, commit and date of this binary (WithBuild)

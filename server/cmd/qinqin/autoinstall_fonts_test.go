@@ -9,6 +9,7 @@ import (
 	"strings"
 	"testing"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/fonts"
 )
 
@@ -36,7 +37,7 @@ func writeFontPack(t *testing.T, root, id, face, script string) {
 	}
 }
 
-func installedFontPacks(t *testing.T, ctx context.Context, q fonts.Querier) []string {
+func installedFontPacks(t *testing.T, ctx context.Context, q dbx.Querier) []string {
 	t.Helper()
 	list, err := fonts.Packs(ctx, q)
 	if err != nil {

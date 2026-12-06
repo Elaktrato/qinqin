@@ -146,7 +146,7 @@ func (s *server) handleTOTPSetup(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req ownProof
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if !s.mfa.Available() {
@@ -194,7 +194,7 @@ func (s *server) handleTOTPConfirm(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		Code string `json:"code"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	refund, ok := s.codeBudget(w, p.User.ID)
@@ -245,7 +245,7 @@ func (s *server) handleTOTPDisable(w http.ResponseWriter, r *http.Request) {
 	}
 	u := &p.User
 	var req ownProof
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	st, err := auth.LoadMFAState(r.Context(), s.db, u.ID)
@@ -283,7 +283,7 @@ func (s *server) handleRecoveryCodes(w http.ResponseWriter, r *http.Request) {
 	}
 	u := &p.User
 	var req ownProof
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	st, err := auth.LoadMFAState(r.Context(), s.db, u.ID)
@@ -323,7 +323,7 @@ func (s *server) handleMFAEmail(w http.ResponseWriter, r *http.Request) {
 		Enabled  bool   `json:"enabled"`
 		Password string `json:"password"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	st, err := auth.LoadMFAState(r.Context(), s.db, p.User.ID)
@@ -405,7 +405,7 @@ func (s *server) handleMFAEmailConfirm(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		Code string `json:"code"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	set, serr := auth.LoadSettings(r.Context(), s.db)

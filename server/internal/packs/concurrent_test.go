@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"qinqin/internal/dbtest"
+	"qinqin/internal/dbx"
 	"qinqin/internal/lemma"
 	"qinqin/internal/pack"
 	"qinqin/internal/packs"
@@ -51,7 +52,7 @@ func TestPackTransactionsTakeTheWriteLockFirst(t *testing.T) {
 				}
 			}
 			begins, committedBetween := 0, 0
-			restore := pack.SetAfterBeginForTests(func(tx *sql.Tx) {
+			restore := dbx.SetAfterBeginForTests(func(tx *sql.Tx) {
 				begins++
 				var n int
 				if err := tx.QueryRow(`SELECT COUNT(*) FROM pack_texts`).Scan(&n); err != nil {

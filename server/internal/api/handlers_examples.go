@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"log"
@@ -95,15 +94,14 @@ func (s *server) handleGenerateExamples(w http.ResponseWriter, r *http.Request) 
 	if !ok {
 		return
 	}
-	body, ok := readBody(w, r, maxExamplesBody)
-	if !ok {
-		return
-	}
 	var in struct {
 		Level     string `json:"level"`
 		RequestID string `json:"requestId"`
 	}
-	if json.Unmarshal(body, &in) != nil || !ai.ValidLevel(in.Level) || !sentences.ValidRequestID(in.RequestID) {
+	if !decodeBody(w, r, &in, maxExamplesBody, true) {
+		return
+	}
+	if !ai.ValidLevel(in.Level) || !sentences.ValidRequestID(in.RequestID) {
 		writeError(w, http.StatusBadRequest, "bad_request", "The body must be {level, requestId} with a known level and requestId of 1 to 64 letters, digits, '-' or '_'.")
 		return
 	}

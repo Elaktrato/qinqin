@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"log"
 	"net/http"
@@ -154,7 +153,9 @@ const (
 	photoUploadsHour  = 30
 )
 
-// hourlyUse counts actions per user over a rolling hour, in memory.
+// hourlyUse counts actions per user over a rolling hour, in memory. It is
+// a rate, not a count of work running, so it is not a perUserSlots (#411):
+// a taken action stays counted for the hour after the request ended.
 type hourlyUse struct {
 	mu        sync.Mutex
 	at        map[int64][]time.Time
@@ -215,17 +216,16 @@ func (s *server) handleJournalTranscribe(w http.ResponseWriter, r *http.Request)
 	if u == nil {
 		return
 	}
-	body, ok := readBody(w, r, maxTranscribeBody)
-	if !ok {
-		return
-	}
 	var req struct {
 		WorkspaceID int64  `json:"workspaceId"`
 		PhotoID     string `json:"photoId"`
 		Engine      string `json:"engine"`
 		Layout      string `json:"layout"` // "", "horizontal" or "vertical" (#152)
 	}
-	if json.Unmarshal(body, &req) != nil || req.PhotoID == "" || len(req.PhotoID) > 64 || (req.Engine != "ai" && req.Engine != "offline") {
+	if !decodeBody(w, r, &req, maxTranscribeBody, true) {
+		return
+	}
+	if req.PhotoID == "" || len(req.PhotoID) > 64 || (req.Engine != "ai" && req.Engine != "offline") {
 		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
 		return
 	}

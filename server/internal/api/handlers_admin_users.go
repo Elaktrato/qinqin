@@ -185,7 +185,7 @@ func (s *server) handleAdminCreateUser(w http.ResponseWriter, r *http.Request) {
 		Code                string `json:"code"`
 		PasskeyConfirmation string `json:"passkeyConfirmation"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	req.Username = auth.NormalizeUsername(req.Username)
@@ -268,7 +268,7 @@ func (s *server) handleAdminPatchUser(w http.ResponseWriter, r *http.Request) {
 		Code                string          `json:"code"` // authenticator or recovery code, for admins who have one
 		PasskeyConfirmation string          `json:"passkeyConfirmation"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	ctx := r.Context()
@@ -375,7 +375,7 @@ func (s *server) handleAdminResetMFA(w http.ResponseWriter, r *http.Request) {
 		Code                string `json:"code"` // authenticator or recovery code, for admins who have one
 		PasskeyConfirmation string `json:"passkeyConfirmation"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if id == admin.ID {
@@ -436,7 +436,7 @@ func (s *server) handleAdminDeleteUser(w http.ResponseWriter, r *http.Request) {
 		Code                string `json:"code"` // authenticator or recovery code, for admins who have one
 		PasskeyConfirmation string `json:"passkeyConfirmation"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	target, err := s.users.GetUser(r.Context(), id, false)
