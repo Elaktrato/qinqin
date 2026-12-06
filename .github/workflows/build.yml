@@ -115,7 +115,8 @@ jobs:
   # uploaded only when it fails, for 7 days.
   e2e:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # 373 tests since #369 (axe on every route, 200 % text): about 19 minutes on a runner.
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
