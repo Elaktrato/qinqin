@@ -1,5 +1,27 @@
 # Review record: German interface catalogue (de, #144)
 
+## The removal notice and a removal no longer allowed (2026-12-06, #447, #448)
+
+Three new keys (`mail.emailRemoved.subject`, `mail.emailRemoved.body`: the notice to an address that was removed;
+`account.emailChange.stillRequired`: the link page after Agree when addresses became required meanwhile), read by two
+native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with the existing `mail.emailChanged.*`,
+`mail.emailRemoveConfirm.subject`, `account.emailChange.invalid`, `account.emailChange.cancel`,
+`apiError.emailRequired` and the glossary. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: the subject OK. The body says „Anmeldesitzung“ (the glossary's sign-in session; bare „Sitzung“ is the study
+  session). `stillRequired` „Auf diesem Server ist inzwischen eine E-Mail-Adresse erforderlich, daher kann diese
+  Adresse nicht entfernt werden. Das Entfernen wurde abgebrochen.“ („inzwischen“: the rule changed while the removal
+  waited; „erforderlich“ as in `apiError.emailRequired`; R2's „diese Adresse“, since „sie“ pointed back to the
+  indefinite „eine E-Mail-Adresse“).
+- R1 only, taken: „… hat jemand … die Adresse entfernt“ instead of „hat sie jemand … entfernt“ (the nearest „sie“ is
+  the plural „Links“ of the paragraph before).
+- R1 only, not taken: putting „Anmeldecodes“ before „Links zum Zurücksetzen des Passworts“ (it keeps the "changed"
+  mail's order; the two mails stay parallel).
+- Open for the owner (both): the existing `mail.emailChanged.body` also says „Sitzung“; „Anmeldecode“ has no glossary
+  row (the passwordless sign-in code, apart from the second step's „Bestätigungscode“). Both also noted, for the
+  English source, that after a removal through the link "someone with access to your session" understates it (that
+  person also reached the mailbox); kept, since the direct removal of an unconfirmed address sends the same notice
+  without the mailbox's consent, and it matches the "changed" notice.
+
 ## The last pass: theme editor, scheduling page, signed-in devices (2026-12-05, #369)
 
 Three new keys (`settings.themeEditor.defaultAccentChoice`, `study.sched.backToSettings`,
