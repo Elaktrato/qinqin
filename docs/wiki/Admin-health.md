@@ -23,7 +23,7 @@ docker compose exec qinqin qinqin doctor --fix      # apply the safe repairs, th
 | Packs | each pack folder's manifest and whether the stored licence terms still match it, the licence files of every installed pack, the audio and font files of the packs, pack data of packs that are no longer installed |
 | Download packages | built, current format and up to date with their packs; each file passes the four verification steps a client follows (the web: its size) |
 | Search | journal entries and own sentences missing from the search index, the index's own consistency |
-| Settings | `QINQIN_SECRET` set and able to decrypt every stored secret (by fingerprint: nothing is decrypted), the saved email settings, the web push key, the public URL, and from the web the reverse proxy's forwarded headers |
+| Settings | `QINQIN_SECRET` set and able to decrypt every stored secret (by fingerprint: nothing is decrypted), the saved email settings, the web push key, the public URL, from the web the reverse proxy's forwarded headers, and the key exchange your proxy offers at the public https address (post-quantum or classical, below) |
 | Storage | free space on the data volume (warning below 10 % or 2 GiB, problem below 2 % or 500 MiB), folders of deleted accounts, the age of the last server backup made in Settings |
 | Bundled packs | packs this version ships that are not installed or are at another version (the case of the missing Japanese sentences after v0.8.0, #288), an unfinished first-start seed, the pinned checksums of the bundled files (`UPSTREAM.sha256`, command line only) |
 
@@ -49,5 +49,15 @@ only with the explicit `qinqin doctor --remove-orphans` (the server also removes
   version that wrote it).
 - The backup check sees only server backups made in Settings; `qinqin backup` from cron is not recorded.
 - The page needs a request to check the reverse proxy; the command line reports that check as "web only".
+- **Post-quantum key exchange** (#449): the server connects to its public https address (`QINQIN_PUBLIC_URL`, else the
+  public URL of the email settings) with its own TLS settings and reads the key exchange the reverse proxy chose. OK
+  for TLS 1.3 with X25519MLKEM768 or another ML-KEM hybrid; a **warning** for a classical exchange (such as X25519) or
+  TLS 1.2, with a link to [Post-quantum key exchange at the proxy](Admin-hardening#post-quantum-key-exchange-at-the-proxy);
+  **not checked** without a public address or with an `http://` one; a **problem** with the reason (the name does not
+  resolve, the connection is refused or times out, the certificate is not trusted) when the server cannot complete
+  the handshake. Only the handshake is made, nothing is sent. Private addresses are allowed for this connection (your
+  own address may be on your network); link-local and cloud metadata addresses never are. A server that cannot reach
+  its own public name from inside shows the problem although browsers connect fine: check from outside with the
+  `openssl` command on that page.
 
 Contract: [docs/contracts/health](https://github.com/Elaktrato/qinqin/tree/develop/docs/contracts/health).
