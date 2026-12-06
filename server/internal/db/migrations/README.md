@@ -54,11 +54,13 @@ renamed file cannot silently lose its step.
   database, and a deleted one leaves new databases without its change.
 - **Numbers only go up.** A new migration takes the number after the newest file. Two migrations never share a
   number.
-- **Gaps are allowed and stay empty.** There is no 066, 068, 070, 075, 077, 078, 086 or 093. These are numbers that
-  were reserved by work that then needed no migration (068 for #310, 070 for #309) or that a branch used before it
-  was renumbered at its merge (093 became 098 for #142); the reasons for the others were not recorded. The release
-  notes of v0.10.0 and v0.10.1 list the gaps too. A gap is never filled: a migration numbered below the newest one would run after
-  the later migrations on an upgraded database but before them on a new one.
+- **Gaps are allowed and stay empty.** There is no 066, 068, 070, 075, 077, 078, 086 or 093, and since v0.11.0 no
+  104, 106, 108, 109, 110, 112, 113, 114 or 115. These are numbers that were reserved by work that then needed no
+  migration (068 for #310, 070 for #309; in v0.11.0, placeholders handed out to parallel branches and renumbered at
+  their merge: 106 for #356, 108 for #358, 110 for #360, 112 for #362) or that a branch used before it was renumbered
+  at its merge (093 became 098 for #142); the reasons for the others were not recorded. The release notes of
+  v0.10.0, v0.10.1 and v0.11.0 list the gaps too. A gap is never filled: a migration numbered below the newest one
+  would run after the later migrations on an upgraded database but before them on a new one.
 
 `TestMigrationNumbersOnlyGoUp` (`../numbering_test.go`) checks the names, that no number is used twice, that no new
 gap appears below the newest migration (a file was removed or renumbered) and that no old gap is filled. Its list of
