@@ -40,9 +40,10 @@ export default defineConfig({
 	projects: [
 		{ name: 'chromium' },
 		// Every screen at 360 px in each translated interface language (#144, #145): the phone-width spec again with
-		// a browser that asks for that language, which the app negotiates (no stored setting in a fresh account).
-		{ name: 'chromium-de', use: { locale: 'de-DE' }, testMatch: /phone-width\.spec\.ts$/ },
-		{ name: 'chromium-ja', use: { locale: 'ja-JP' }, testMatch: /phone-width\.spec\.ts$/ },
+		// a browser that asks for that language, which the app negotiates (no stored setting in a fresh account). The
+		// group permissions spec too (#446): its "Saved." status and controls, read through msg(), in each language.
+		{ name: 'chromium-de', use: { locale: 'de-DE' }, testMatch: /(phone-width|group-permissions)\.spec\.ts$/ },
+		{ name: 'chromium-ja', use: { locale: 'ja-JP' }, testMatch: /(phone-width|group-permissions)\.spec\.ts$/ },
 		// Screenshot baselines per theme (#402): e2e/screenshots/, compared with e2e/screenshots/baselines/<theme>/
 		// <screen>.<width>.png (no platform suffix: the suite runs on Linux only). Updated on purpose with
 		// `npm run e2e:baselines` (docs/wiki/Development.md, "Screenshot baselines").
