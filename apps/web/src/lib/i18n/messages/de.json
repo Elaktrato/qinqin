@@ -674,6 +674,7 @@
 	"admin.health.f.settings.postQuantum.ok": "Der Reverse-Proxy unter {host} verwendet den Post-Quanten-Schlüsselaustausch {group} ({version}).",
 	"admin.health.f.settings.postQuantum.oldTls": "Der Reverse-Proxy unter {host} verwendet {version}, das keinen Post-Quanten-Schlüsselaustausch unterstützt. Aktiviere TLS 1.3.",
 	"admin.health.f.settings.postQuantum.plainHttp": "Nicht geprüft: Die öffentliche Adresse {configured} verwendet kein https.",
+	"admin.health.f.settings.postQuantum.privateAddress": "Nicht geprüft: {host} ist eine lokale oder private Adresse, und zu solchen Adressen baut der Server keine Verbindung auf.",
 	"admin.health.f.settings.postQuantum.unreachable": "Der Server konnte keine Verbindung zu {host} herstellen, um den Schlüsselaustausch zu prüfen: {reason}.",
 	"admin.health.f.settings.proxy.ok": "Die Header des Reverse-Proxys werden bei dieser Anfrage richtig verarbeitet.",
 	"admin.health.f.settings.proxy.untrusted": "Diese Anfrage kam über einen Proxy, dem nicht vertraut wird, daher werden seine weitergeleiteten Header ignoriert. Trage den Proxy in QINQIN_TRUSTED_PROXIES ein.",

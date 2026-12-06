@@ -674,6 +674,7 @@
 	"admin.health.f.settings.postQuantum.ok": "{host}のリバースプロキシは耐量子鍵交換{group}（{version}）を使っています。",
 	"admin.health.f.settings.postQuantum.oldTls": "{host}のリバースプロキシは耐量子鍵交換に対応していない{version}を使っています。TLS 1.3を有効にしてください。",
 	"admin.health.f.settings.postQuantum.plainHttp": "未確認：公開アドレス{configured}はhttpsではありません。",
+	"admin.health.f.settings.postQuantum.privateAddress": "未確認：{host}はローカルアドレスまたはプライベートアドレスで、サーバーはこうしたアドレスには接続しません。",
 	"admin.health.f.settings.postQuantum.unreachable": "サーバーから{host}に接続できなかったため、鍵交換を確認できませんでした：{reason}。",
 	"admin.health.f.settings.proxy.ok": "このリクエストのリバースプロキシのヘッダーは正しく処理されています。",
 	"admin.health.f.settings.proxy.untrusted": "このリクエストは信頼されていないプロキシを経由しているため、転送ヘッダーは無視されます。プロキシをQINQIN_TRUSTED_PROXIESに追加してください。",

@@ -89,11 +89,14 @@ describe('the post-quantum check (#449)', () => {
 		expect(findingText({ ...pq, code: 'oldTls', params: { host: 'qq.example.org', version: 'TLS 1.2', group: 'X25519' } })).toBe(
 			'The reverse proxy at qq.example.org uses TLS 1.2, which has no post-quantum key exchange. Turn on TLS 1.3.'
 		);
-		const failed: HealthFinding = { ...pq, code: 'unreachable', level: 'problem', params: { host: 'qq.example.org', reason: 'certificate' }, fix: null };
+		const failed: HealthFinding = { ...pq, code: 'unreachable', level: 'warning', params: { host: 'qq.example.org', reason: 'certificate' }, fix: null };
 		expect(findingText(failed)).toBe(
 			'The server could not connect to qq.example.org to check its key exchange: the certificate is not trusted.'
 		);
 		expect(findingText({ ...failed, params: { host: 'qq.example.org', reason: 'somethingNew' }, message: 'Server line.' })).toBe('Server line.');
+		expect(findingText({ ...pq, code: 'privateAddress', level: 'ok', params: { host: 'qinqin.lan' }, fix: null })).toBe(
+			'Not checked: qinqin.lan is a local or private address, and the server does not connect to such addresses.'
+		);
 	});
 	it('links only a wiki page, and nothing for a passed check', () => {
 		expect(fixOf({ ...pq, fix: { command: '', settings: '', repair: '', docs: 'https://evil.example/x' } })).toEqual({});

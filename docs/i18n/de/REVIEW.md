@@ -1471,3 +1471,5 @@ are inserted into described. **Agent reviews only; no person has reviewed these 
   Hostname …“; `pqReason.blocked` „Die Adresse darf nicht für ausgehende Verbindungen verwendet werden“ (R1's „gesperrt“
   not taken: it reads as a ban of the address itself).
 - The rest OK from both, as drafted.
+- Second round (the same day, after the coordinator's ruling that the check never connects to a private address):
+  `admin.health.f.settings.postQuantum.privateAddress`, read by two more reviewer runs (R1, R2): OK from both, as drafted.

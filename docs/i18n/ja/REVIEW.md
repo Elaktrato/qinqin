@@ -1447,3 +1447,6 @@ are inserted into described. **Agent reviews only; no person has reviewed these 
 - R1 only, taken: `unreachable` サーバーから{host}に接続できなかったため、鍵交換を確認できませんでした：{reason}。 (mirrors
   `admin.health.error`; says the server, not the browser, connected).
 - The rest OK from both, as drafted.
+- Second round (the same day, after the coordinator's ruling that the check never connects to a private address):
+  `admin.health.f.settings.postQuantum.privateAddress`, read by two more reviewer runs (R1, R2). R1 OK; R2 taken:
+  ローカルアドレスまたはプライベートアドレス (the standard terms, kept parallel) instead of ローカルまたはプライベートのアドレス.

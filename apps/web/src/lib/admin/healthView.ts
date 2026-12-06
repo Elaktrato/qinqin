@@ -81,6 +81,7 @@ export const FINDING_KEYS: Readonly<Record<string, MessageKey>> = {
 	'settings.postQuantum.ok': 'admin.health.f.settings.postQuantum.ok',
 	'settings.postQuantum.noPublicUrl': 'admin.health.f.settings.postQuantum.noPublicUrl',
 	'settings.postQuantum.plainHttp': 'admin.health.f.settings.postQuantum.plainHttp',
+	'settings.postQuantum.privateAddress': 'admin.health.f.settings.postQuantum.privateAddress',
 	'settings.postQuantum.classical': 'admin.health.f.settings.postQuantum.classical',
 	'settings.postQuantum.oldTls': 'admin.health.f.settings.postQuantum.oldTls',
 	'settings.postQuantum.unreachable': 'admin.health.f.settings.postQuantum.unreachable',
