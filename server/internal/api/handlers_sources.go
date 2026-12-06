@@ -204,26 +204,6 @@ func sourceError(w http.ResponseWriter, err error) {
 	}
 }
 
-// startImport reserves the user's single import slot.
-func (s *server) startImport(userID int64) bool {
-	s.importMu.Lock()
-	defer s.importMu.Unlock()
-	if s.importing[userID] {
-		return false
-	}
-	if s.importing == nil {
-		s.importing = map[int64]bool{}
-	}
-	s.importing[userID] = true
-	return true
-}
-
-func (s *server) endImport(userID int64) {
-	s.importMu.Lock()
-	delete(s.importing, userID)
-	s.importMu.Unlock()
-}
-
 // sourceServes reports whether a source can hold books of language: a
 // source without listed languages may hold any.
 func sourceServes(sourceID, language string) bool {
@@ -298,11 +278,12 @@ func (s *server) handleImportSource(w http.ResponseWriter, r *http.Request) {
 	if s.refuseOverQuota(w, r, u.ID, sourceBookRule, 1) {
 		return
 	}
-	if !s.startImport(u.ID) {
+	releaseImport, ok := s.imports.acquire(u.ID, 1)
+	if !ok {
 		writeError(w, http.StatusTooManyRequests, "import_busy", "Another import is already running.")
 		return
 	}
-	defer s.endImport(u.ID)
+	defer releaseImport()
 
 	ctx, cancel := context.WithTimeout(r.Context(), importTimeout)
 	defer cancel()

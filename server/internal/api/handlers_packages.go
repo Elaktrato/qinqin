@@ -7,7 +7,6 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
-	"sync"
 	"time"
 
 	"qinqin/internal/auth"
@@ -29,41 +28,6 @@ var catalogueLanguage = regexp.MustCompile(`^[a-z]{2,3}(-[a-z0-9]+)*$`)
 // packageRevision is a revision path segment: a positive decimal integer
 // without sign or leading zero, short enough to fit an int.
 var packageRevision = regexp.MustCompile(`^[1-9][0-9]{0,8}$`)
-
-// downloadSlots counts the running package downloads per user.
-type downloadSlots struct {
-	mu sync.Mutex
-	n  map[int64]int
-}
-
-func (d *downloadSlots) acquire(user int64) bool {
-	d.mu.Lock()
-	defer d.mu.Unlock()
-	if d.n[user] >= maxDownloadsPerUser {
-		return false
-	}
-	if d.n == nil {
-		d.n = map[int64]int{}
-	}
-	d.n[user]++
-	return true
-}
-
-func (d *downloadSlots) release(user int64) {
-	d.mu.Lock()
-	defer d.mu.Unlock()
-	if d.n[user] <= 1 {
-		delete(d.n, user)
-		return
-	}
-	d.n[user]--
-}
-
-func (d *downloadSlots) count(user int64) int {
-	d.mu.Lock()
-	defer d.mu.Unlock()
-	return d.n[user]
-}
 
 // packageRegistry is the builder's registry, or (without WithPackages) a
 // registry over <data>/packages that only reads.
@@ -185,13 +149,14 @@ func (s *server) handlePackageDownload(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer f.Close()
-	if !s.downloads.acquire(u.ID) {
+	releaseDownload, ok := s.downloads.acquire(u.ID, maxDownloadsPerUser)
+	if !ok {
 		w.Header().Set("Retry-After", "5")
 		writeError(w, http.StatusTooManyRequests, "download_busy",
 			"Two package downloads are already running for this account. Try again when one has finished.")
 		return
 	}
-	defer s.downloads.release(u.ID)
+	defer releaseDownload()
 	h := w.Header()
 	h.Set("ETag", `"`+info.SHA256+`"`)
 	// Not immutable: a server restored from a backup may build a revision
