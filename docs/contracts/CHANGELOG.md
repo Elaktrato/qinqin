@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## v0.11.0 follow-up — the Solarized themes removed (contract 153)
+
+- **`themes/`**: the built-in pack `solarized` (`solarized-light`, `solarized-dark`) is gone: the initial on a face
+  stayed below the 4.5:1 every built-in theme must reach (owner: a built-in theme that fails contrast is removed).
+  `themes-api.json` `builtinPacks` lists ten packs. A stored `appearance` row that names one is kept as it is and
+  resolves like any theme that is not installed (the slot's default theme: qinqin Day or Night); the ids are not
+  reserved, so a theme pack may use them again (an upload with them is no longer refused).
+
 ## #364 and #365, part 2 — the rest of Community: the profile's Shared part, mnemonics for your words, a push for challenge phases (contract 152)
 
 - **`profiles/`**: a sixth part `shared` (the decks and named mnemonics a person shared), default `me`; `PUT

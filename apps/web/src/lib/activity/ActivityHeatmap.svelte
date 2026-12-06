@@ -644,7 +644,7 @@
 	   flower drawings exist, #107). Never colour alone: level, stage and today
 	   are in the tooltip and the list. Level 0 is an empty box: the page's
 	   --panel inside a --line ring (on --raised it matched level 1 in several
-	   themes and fell below 3:1 against level 4 in Solarized Dark; #100
+	   themes and fell below 3:1 against level 4 in Solarized Dark, then built in; #100
 	   review, ActivityHeatmap.contrast.test.ts; --hair became too faint for the
 	   ring on light themes with #354). Levels 1–4 are ring-less fills. */
 	.heatmap :global(.tile) {

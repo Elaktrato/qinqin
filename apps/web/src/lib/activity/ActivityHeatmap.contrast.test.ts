@@ -8,7 +8,7 @@
 // - the level 0 → 1 step: level 0 is an empty tile drawn by a hairline ring
 //   (`--line` on `panel`, ≥ 1.15:1 on panel), level 1 a ring-less filled
 //   tile (fill ≥ 1.05:1 on panel). The step is carried by the shape (outlined
-//   box → filled patch) where the 14 % fill is faint (Solarized Dark).
+//   box → filled patch) where the 14 % fill is faint (it was in Solarized Dark, built in until v0.11.0).
 import { describe, expect, it } from 'vitest';
 import source from './ActivityHeatmap.svelte?raw';
 import { MIN_GRAPH, ratio } from '#lib/theme/contrast.ts';
