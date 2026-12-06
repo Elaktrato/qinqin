@@ -9,6 +9,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/model"
 	"qinqin/internal/permissions"
 	"qinqin/internal/ratelimit"
@@ -239,7 +240,7 @@ func (s *server) safetyStore() *safety.Store {
 		return s.users.SetDisabled(ctx, actorID, userID, true)
 	}}
 	if permissions.Known(string(permissions.DirectContact)) {
-		st.Contact = func(ctx context.Context, q safety.Queryer, userID int64) (bool, error) {
+		st.Contact = func(ctx context.Context, q dbx.Querier, userID int64) (bool, error) {
 			d, err := permissions.AllowedUser(ctx, q, userID, permissions.DirectContact)
 			return d.Allowed, err
 		}

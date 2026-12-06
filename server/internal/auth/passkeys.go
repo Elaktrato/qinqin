@@ -12,6 +12,7 @@ import (
 	"github.com/go-webauthn/webauthn/protocol"
 	"github.com/go-webauthn/webauthn/webauthn"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/randx"
 )
 
@@ -104,7 +105,7 @@ func UserByPasskeyHandle(ctx context.Context, sqlDB *sql.DB, handle []byte) (int
 }
 
 // CountPasskeys counts the user's passkeys.
-func CountPasskeys(ctx context.Context, ex querier, userID int64) (int, error) {
+func CountPasskeys(ctx context.Context, ex dbx.Querier, userID int64) (int, error) {
 	var n int
 	err := ex.QueryRowContext(ctx, `SELECT COUNT(*) FROM passkeys WHERE user_id = ?`, userID).Scan(&n)
 	return n, err
@@ -326,7 +327,7 @@ func RecordPasskeyUse(ctx context.Context, sqlDB *sql.DB, userID int64, c webaut
 
 // removePasskeys deletes every passkey of the user (an administrator's
 // two-step reset) and returns how many went.
-func removePasskeys(ctx context.Context, ex execer, userID int64) (int64, error) {
+func removePasskeys(ctx context.Context, ex dbx.Execer, userID int64) (int64, error) {
 	res, err := ex.ExecContext(ctx, `DELETE FROM passkeys WHERE user_id = ?`, userID)
 	if err != nil {
 		return 0, fmt.Errorf("remove passkeys: %w", err)

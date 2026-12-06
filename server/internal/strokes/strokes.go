@@ -55,12 +55,6 @@ var ErrNotFound = pack.NotFound("strokes: pack not found")
 // Result counts an import.
 type Result struct{ Chars int }
 
-// Querier is what Lookup and Packs read through (*sql.DB or *sql.Tx).
-type Querier interface {
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}
-
 // line is one parsed line of the data file.
 type line struct {
 	Char string          `json:"char"`
@@ -289,7 +283,7 @@ const autoInstallKey = "strokes_auto_install"
 
 // AutoInstallOff reports whether an uninstall turned the startup
 // auto-install of the bundled strokes pack off.
-func AutoInstallOff(ctx context.Context, q Querier) (bool, error) {
+func AutoInstallOff(ctx context.Context, q dbx.Querier) (bool, error) {
 	var v string
 	err := q.QueryRowContext(ctx, `SELECT value FROM server_meta WHERE key = ?`, autoInstallKey).Scan(&v)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -302,7 +296,7 @@ func AutoInstallOff(ctx context.Context, q Querier) (bool, error) {
 }
 
 // Live reports whether any strokes pack is installed.
-func Live(ctx context.Context, q Querier) (bool, error) {
+func Live(ctx context.Context, q dbx.Querier) (bool, error) {
 	var n int
 	if err := q.QueryRowContext(ctx, `SELECT COUNT(*) FROM stroke_packs WHERE deleted_at IS NULL`).Scan(&n); err != nil {
 		return false, fmt.Errorf("strokes: live packs: %w", err)
@@ -312,7 +306,7 @@ func Live(ctx context.Context, q Querier) (bool, error) {
 
 // Lookup returns the stroke JSON of char from the first live pack (by ord)
 // that has it, byte for byte as imported; ok is false when none has it.
-func Lookup(ctx context.Context, q Querier, char string) (data json.RawMessage, ok bool, err error) {
+func Lookup(ctx context.Context, q dbx.Querier, char string) (data json.RawMessage, ok bool, err error) {
 	return LookupFor(ctx, q, char, "")
 }
 
@@ -322,7 +316,7 @@ func Lookup(ctx context.Context, q Querier, char string) (data json.RawMessage, 
 // languages (a pack made for Japanese alone beats a shared pack); then the
 // order of registration (ord) decides. A character only one pack has is
 // served whatever the language, and an empty or unlisted lang is plain Lookup.
-func LookupFor(ctx context.Context, q Querier, char, lang string) (data json.RawMessage, ok bool, err error) {
+func LookupFor(ctx context.Context, q dbx.Querier, char, lang string) (data json.RawMessage, ok bool, err error) {
 	rows, err := q.QueryContext(ctx, `
 		SELECT s.data, p.languages FROM strokes s JOIN stroke_packs p ON p.pack_id = s.pack_id
 		WHERE s.char = ? AND p.deleted_at IS NULL
@@ -363,7 +357,7 @@ func LookupFor(ctx context.Context, q Querier, char, lang string) (data json.Raw
 // Has reports which of chars any live strokes pack has stroke data for
 // (whatever the language: LookupFor serves a character from any pack that
 // has it). One query per 500 characters.
-func Has(ctx context.Context, q Querier, chars []string) (map[string]bool, error) {
+func Has(ctx context.Context, q dbx.Querier, chars []string) (map[string]bool, error) {
 	out := map[string]bool{}
 	const chunk = 500
 	for start := 0; start < len(chars); start += chunk {
@@ -398,7 +392,7 @@ func Has(ctx context.Context, q Querier, chars []string) (map[string]bool, error
 }
 
 // Packs returns the live strokes packs in lookup order (ord).
-func Packs(ctx context.Context, q Querier) ([]model.StrokePack, error) {
+func Packs(ctx context.Context, q dbx.Querier) ([]model.StrokePack, error) {
 	rows, err := q.QueryContext(ctx, `
 		SELECT pack_id, name, version, languages, license, attribution, notice, ord, updated_at
 		FROM stroke_packs WHERE deleted_at IS NULL ORDER BY ord`)

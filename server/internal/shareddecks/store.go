@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/randx"
 	"qinqin/internal/safety"
 )
@@ -67,9 +68,6 @@ func (d Deck) File() File {
 		CardTypes: CleanCardTypes(d.CardTypes), Words: d.Words}
 }
 
-// Queryer reads (a *sql.DB or *sql.Tx).
-type Queryer = safety.Queryer
-
 // Store reads and writes shared decks.
 type Store struct {
 	DB  *sql.DB
@@ -127,7 +125,7 @@ func (s *Store) Get(ctx context.Context, id int64) (Deck, error) {
 	return get(ctx, s.DB, id)
 }
 
-func get(ctx context.Context, q Queryer, id int64) (Deck, error) {
+func get(ctx context.Context, q dbx.Querier, id int64) (Deck, error) {
 	d, err := scanDeck(q.QueryRowContext(ctx, `SELECT `+deckColumns+deckFrom+` WHERE d.id = ?`, id), true)
 	if errors.Is(err, sql.ErrNoRows) {
 		return Deck{}, ErrNotFound
@@ -144,7 +142,7 @@ func get(ctx context.Context, q Queryer, id int64) (Deck, error) {
 const visibleSQL = `(d.status = 'published' AND ` + `NOT EXISTS (SELECT 1 FROM hidden_content hc WHERE hc.content_kind = 'deck' AND hc.content_id = d.id)` + `
 	AND (d.group_id IS NULL OR EXISTS (SELECT 1 FROM group_members m WHERE m.group_id = d.group_id AND m.user_id = ?1 AND m.status = 'active')))`
 
-func isAdmin(ctx context.Context, q Queryer, userID int64) (bool, error) {
+func isAdmin(ctx context.Context, q dbx.Querier, userID int64) (bool, error) {
 	var admin int
 	err := q.QueryRowContext(ctx, `SELECT admin FROM users WHERE id = ? AND disabled_at IS NULL`, userID).Scan(&admin)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -157,7 +155,7 @@ func isAdmin(ctx context.Context, q Queryer, userID int64) (bool, error) {
 // admins always; anyone else a published deck that no moderator hid, of no
 // group or of a group the viewer is an active member of. (Blocks are the
 // caller's check: safety.CanInteract.)
-func VisibleTo(ctx context.Context, q Queryer, viewer int64, d Deck) (bool, error) {
+func VisibleTo(ctx context.Context, q dbx.Querier, viewer int64, d Deck) (bool, error) {
 	if viewer == d.UserID {
 		return true, nil
 	}
@@ -372,7 +370,7 @@ func (s *Store) Approve(ctx context.Context, id int64) (Deck, error) {
 }
 
 // RequireApproval reads the approval switch (off unless an admin set it).
-func RequireApproval(ctx context.Context, q Queryer) (bool, error) {
+func RequireApproval(ctx context.Context, q dbx.Querier) (bool, error) {
 	var v string
 	err := q.QueryRowContext(ctx, `SELECT value FROM server_meta WHERE key = ?`, approvalKey).Scan(&v)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -382,7 +380,7 @@ func RequireApproval(ctx context.Context, q Queryer) (bool, error) {
 }
 
 // SetRequireApproval sets the approval switch.
-func SetRequireApproval(ctx context.Context, ex safety.Execer, on bool) error {
+func SetRequireApproval(ctx context.Context, ex dbx.Execer, on bool) error {
 	v := "off"
 	if on {
 		v = "on"
@@ -392,7 +390,7 @@ func SetRequireApproval(ctx context.Context, ex safety.Execer, on bool) error {
 }
 
 func init() {
-	safety.RegisterKind(safety.ContentKind{Name: ContentKind, Lookup: func(ctx context.Context, q safety.Queryer, viewer, id int64) (safety.Content, error) {
+	safety.RegisterKind(safety.ContentKind{Name: ContentKind, Lookup: func(ctx context.Context, q dbx.Querier, viewer, id int64) (safety.Content, error) {
 		d, err := get(ctx, q, id)
 		if errors.Is(err, ErrNotFound) {
 			return safety.Content{}, safety.ErrNotFound

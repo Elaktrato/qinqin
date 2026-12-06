@@ -7,6 +7,7 @@ import (
 	"strings"
 	"time"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/study/rows"
 )
 
@@ -32,7 +33,7 @@ func EditTime(updatedAt time.Time, deletedAt *time.Time) time.Time {
 // updated_at with the server clock; a live write revives a tombstone. The
 // caller checks that the workspace is the user's. r is validated first
 // (rows.ErrInvalid).
-func Apply(ctx context.Context, q Querier, userID int64, r rows.Row, edited time.Time, deleted bool) (bool, error) {
+func Apply(ctx context.Context, q dbx.Execer, userID int64, r rows.Row, edited time.Time, deleted bool) (bool, error) {
 	o, err := ApplyOutcome(ctx, q, userID, r, edited, deleted)
 	return o == Applied, err
 }
@@ -57,7 +58,7 @@ func (o Outcome) String() string {
 }
 
 // ApplyOutcome is Apply reporting what it did.
-func ApplyOutcome(ctx context.Context, q Querier, userID int64, r rows.Row, edited time.Time, deleted bool) (Outcome, error) {
+func ApplyOutcome(ctx context.Context, q dbx.Execer, userID int64, r rows.Row, edited time.Time, deleted bool) (Outcome, error) {
 	if err := rows.Validate(r); err != nil {
 		return Skipped, err
 	}
@@ -124,7 +125,7 @@ func orderBy(f rows.Family) string {
 
 // ForEach streams the user's live rows of family f (every workspace) in
 // pull order to fn, without holding them all (the backup export).
-func ForEach(ctx context.Context, q Querier, userID int64, f rows.Family, fn func(rows.Row) error) error {
+func ForEach(ctx context.Context, q dbx.Execer, userID int64, f rows.Family, fn func(rows.Row) error) error {
 	t, ok := tables[f]
 	if !ok {
 		return fmt.Errorf("study: unknown family %q", f)
@@ -147,7 +148,7 @@ func ForEach(ctx context.Context, q Querier, userID int64, f rows.Family, fn fun
 }
 
 // Get returns one live row of the user; false when absent or tombstoned.
-func Get(ctx context.Context, q Querier, userID, workspaceID int64, f rows.Family, identity string) (rows.Row, bool, error) {
+func Get(ctx context.Context, q dbx.Execer, userID, workspaceID int64, f rows.Family, identity string) (rows.Row, bool, error) {
 	r, ok, err := Load(ctx, q, userID, workspaceID, f, identity)
 	if err != nil || !ok || r.M().DeletedAt != nil {
 		return nil, false, err
@@ -156,7 +157,7 @@ func Get(ctx context.Context, q Querier, userID, workspaceID int64, f rows.Famil
 }
 
 // ListCards returns the user's live cards of one workspace, by id.
-func ListCards(ctx context.Context, q Querier, userID, workspaceID int64) ([]rows.Card, error) {
+func ListCards(ctx context.Context, q dbx.Execer, userID, workspaceID int64) ([]rows.Card, error) {
 	rs, err := q.QueryContext(ctx, `SELECT `+selectCols(rows.Cards)+` FROM study_cards
 		WHERE user_id = ? AND workspace_id = ? AND deleted_at IS NULL ORDER BY id`, userID, workspaceID)
 	if err != nil {

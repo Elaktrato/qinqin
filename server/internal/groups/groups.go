@@ -148,11 +148,6 @@ type Membership struct {
 	JoinSeq int64
 }
 
-type queryer interface {
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-}
-
 // Store changes and reads the groups of one database.
 type Store struct {
 	DB *sql.DB
@@ -538,7 +533,7 @@ func (s *Store) Members(ctx context.Context, groupID int64) ([]Member, error) {
 }
 
 // member reads one membership (ErrNotMember).
-func member(ctx context.Context, q queryer, groupID, userID int64) (Member, error) {
+func member(ctx context.Context, q dbx.Querier, groupID, userID int64) (Member, error) {
 	var m Member
 	var joined sql.NullString
 	err := q.QueryRowContext(ctx, `
@@ -557,7 +552,7 @@ func member(ctx context.Context, q queryer, groupID, userID int64) (Member, erro
 	return m, nil
 }
 
-func groupExists(ctx context.Context, q queryer, id int64) error {
+func groupExists(ctx context.Context, q dbx.Querier, id int64) error {
 	var one int
 	err := q.QueryRowContext(ctx, `SELECT 1 FROM user_groups WHERE id = ?`, id).Scan(&one)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -569,7 +564,7 @@ func groupExists(ctx context.Context, q queryer, id int64) error {
 	return nil
 }
 
-func activeUser(ctx context.Context, q queryer, userID int64) error {
+func activeUser(ctx context.Context, q dbx.Querier, userID int64) error {
 	var one int
 	err := q.QueryRowContext(ctx, `SELECT 1 FROM users WHERE id = ? AND disabled_at IS NULL`, userID).Scan(&one)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -795,7 +790,7 @@ func (s *Store) Accept(ctx context.Context, userID, groupID int64) error {
 
 // standing reads a user's place in a group; ErrNotFound when the group
 // does not exist.
-func standing(ctx context.Context, q queryer, groupID, userID int64) (Standing, error) {
+func standing(ctx context.Context, q dbx.Querier, groupID, userID int64) (Standing, error) {
 	var st Standing
 	var role, status sql.NullString
 	err := q.QueryRowContext(ctx, `
@@ -817,7 +812,7 @@ func standing(ctx context.Context, q queryer, groupID, userID int64) (Standing, 
 // StandingOf is a user's place in a group: the authorization helper every
 // group route starts with. A missing group and no membership both come back
 // as Status "" (the API answers 404 for both).
-func StandingOf(ctx context.Context, q queryer, groupID, userID int64) (Standing, error) {
+func StandingOf(ctx context.Context, q dbx.Querier, groupID, userID int64) (Standing, error) {
 	st, err := standing(ctx, q, groupID, userID)
 	if errors.Is(err, ErrNotFound) {
 		return Standing{}, nil
@@ -828,7 +823,7 @@ func StandingOf(ctx context.Context, q queryer, groupID, userID int64) (Standing
 // ActiveMemberships are the user's active memberships in join order: the
 // order group defaults apply in (#314) and the groups whose permissions
 // combine (#319).
-func ActiveMemberships(ctx context.Context, q queryer, userID int64) ([]Membership, error) {
+func ActiveMemberships(ctx context.Context, q dbx.Querier, userID int64) ([]Membership, error) {
 	rows, err := q.QueryContext(ctx, `SELECT group_id, role, join_seq FROM group_members WHERE user_id = ? AND status = 'active' ORDER BY join_seq`, userID)
 	if err != nil {
 		return nil, fmt.Errorf("list memberships: %w", err)
@@ -850,7 +845,7 @@ func ActiveMemberships(ctx context.Context, q queryer, userID int64) ([]Membersh
 // group in which userID is an active member: who may see a member's numbers
 // (#315) or act as their teacher (#187). Nobody is their own group admin
 // here.
-func IsGroupAdminOf(ctx context.Context, q queryer, actorID, userID int64) (bool, error) {
+func IsGroupAdminOf(ctx context.Context, q dbx.Querier, actorID, userID int64) (bool, error) {
 	if actorID == userID {
 		return false, nil
 	}
@@ -870,7 +865,7 @@ func IsGroupAdminOf(ctx context.Context, q queryer, actorID, userID int64) (bool
 
 // ViewFor is the group as userID sees it (a member or a person asked to
 // join); ErrNotMember when they are neither.
-func ViewFor(ctx context.Context, q queryer, groupID, userID int64) (View, error) {
+func ViewFor(ctx context.Context, q dbx.Querier, groupID, userID int64) (View, error) {
 	var v View
 	var role, status sql.NullString
 	var joined sql.NullString
@@ -910,7 +905,7 @@ func ViewFor(ctx context.Context, q queryer, groupID, userID int64) (View, error
 
 // MyGroups lists the groups userID is in or asked to join: requests first,
 // then by name.
-func MyGroups(ctx context.Context, q queryer, userID int64) ([]View, error) {
+func MyGroups(ctx context.Context, q dbx.Querier, userID int64) ([]View, error) {
 	rows, err := q.QueryContext(ctx, `
 		SELECT g.id FROM group_members m JOIN user_groups g ON g.id = m.group_id
 		WHERE m.user_id = ? ORDER BY m.status = 'active', g.name_norm, g.id`, userID)
@@ -954,7 +949,7 @@ type UserGroup struct {
 }
 
 // GroupsOfUser lists every membership and request of userID by group name.
-func GroupsOfUser(ctx context.Context, q queryer, userID int64) ([]UserGroup, error) {
+func GroupsOfUser(ctx context.Context, q dbx.Querier, userID int64) ([]UserGroup, error) {
 	rows, err := q.QueryContext(ctx, `
 		SELECT g.id, g.name, m.role, m.status, m.joined_at FROM group_members m JOIN user_groups g ON g.id = m.group_id
 		WHERE m.user_id = ? ORDER BY g.name_norm, g.id`, userID)

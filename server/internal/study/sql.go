@@ -15,15 +15,9 @@ import (
 	"strings"
 	"time"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/study/rows"
 )
-
-// Querier is *sql.DB or *sql.Tx.
-type Querier interface {
-	ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error)
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}
 
 // table describes the storage of one family: its table, the identity
 // column ("" for the one row per workspace) and the typed columns.
@@ -134,7 +128,7 @@ func extraText(e json.RawMessage) string {
 // InsertStored inserts r for userID as stored elsewhere: version and the
 // three stamps are written verbatim (a restore keeps the archive's
 // stamps byte for byte). The row must not exist yet.
-func InsertStored(ctx context.Context, q Querier, userID int64, r rows.Row, version int, updatedAt, modifiedAt string, deletedAt *string) error {
+func InsertStored(ctx context.Context, q dbx.Execer, userID int64, r rows.Row, version int, updatedAt, modifiedAt string, deletedAt *string) error {
 	t := tables[r.Family()]
 	cols := append([]string{"user_id", "workspace_id"}, t.cols...)
 	args := append([]any{userID, r.M().WorkspaceID}, typedValues(r)...)
@@ -149,7 +143,7 @@ func InsertStored(ctx context.Context, q Querier, userID int64, r rows.Row, vers
 
 // Insert inserts r keeping its meta: Version, UpdatedAt, ModifiedAt (zero:
 // UpdatedAt) and DeletedAt. A restore uses it.
-func Insert(ctx context.Context, q Querier, userID int64, r rows.Row) error {
+func Insert(ctx context.Context, q dbx.Execer, userID int64, r rows.Row) error {
 	m := r.M()
 	mod := m.ModifiedAt
 	if mod.IsZero() {
@@ -442,7 +436,7 @@ func identityArgs(f rows.Family, userID, workspaceID int64, identity string) []a
 }
 
 // Load returns one row of the user, live or tombstoned; false when absent.
-func Load(ctx context.Context, q Querier, userID, workspaceID int64, f rows.Family, identity string) (rows.Row, bool, error) {
+func Load(ctx context.Context, q dbx.Execer, userID, workspaceID int64, f rows.Family, identity string) (rows.Row, bool, error) {
 	t, ok := tables[f]
 	if !ok {
 		return nil, false, fmt.Errorf("study: unknown family %q", f)
