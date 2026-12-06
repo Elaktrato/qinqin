@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"strings"
 
-	"qinqin/internal/pack"
+	"qinqin/internal/dbx"
 )
 
 // The sources of a piece, in result order.
@@ -108,7 +108,7 @@ func (ix Indexer) index(ctx context.Context, q queued) error {
 			return err
 		}
 	}
-	tx, err := pack.BeginWrite(ctx, ix.DB)
+	tx, err := dbx.BeginWrite(ctx, ix.DB)
 	if err != nil {
 		return err
 	}
@@ -120,7 +120,7 @@ func (ix Indexer) index(ctx context.Context, q queued) error {
 	if still == 0 {
 		return nil // another drain did it
 	}
-	docs, wsID, err := read(ctx, tx, q, chapters)
+	docs, wsID, err := read(ctx, tx.Tx, q, chapters)
 	if err != nil {
 		return err
 	}
@@ -222,7 +222,7 @@ func read(ctx context.Context, tx *sql.Tx, q queued, chapters []chapter) ([]doc,
 // Rebuild starts the index over: every piece is removed and queued again,
 // then the whole queue is indexed. qinqin doctor (#309) calls it.
 func (ix Indexer) Rebuild(ctx context.Context) error {
-	tx, err := pack.BeginWrite(ctx, ix.DB)
+	tx, err := dbx.BeginWrite(ctx, ix.DB)
 	if err != nil {
 		return err
 	}

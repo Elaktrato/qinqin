@@ -16,6 +16,7 @@ import (
 
 	"qinqin/internal/ai"
 	"qinqin/internal/courses"
+	"qinqin/internal/dbx"
 	"qinqin/internal/lang"
 	"qinqin/internal/randx"
 )
@@ -332,7 +333,7 @@ func PutExercise(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, 
 	if !ValidExerciseID(e.ID) || PromptSource(e.PromptKey) == "" {
 		return Exercise{}, false, invalid("an exercise needs a ULID and a prompt key.")
 	}
-	tx, err := beginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return Exercise{}, false, fmt.Errorf("journal: put exercise: %w", err)
 	}
@@ -373,7 +374,7 @@ func deleteExerciseTx(ctx context.Context, q Querier, userID, workspaceID int64,
 
 // DeleteExercise removes an exercise and its follow-ups; ErrNotFound when it is missing.
 func DeleteExercise(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, id string) error {
-	tx, err := beginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("journal: delete exercise: %w", err)
 	}
@@ -407,7 +408,7 @@ func ListDrafts(ctx context.Context, q Querier, userID, workspaceID int64) ([]Dr
 // ReplaceDrafts stores the drafts of a new generation in place of the
 // workspace's earlier ones, in one transaction, and answers them.
 func ReplaceDrafts(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, texts []string, language, level, provider, model string) ([]Draft, error) {
-	tx, err := beginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return nil, fmt.Errorf("journal: put drafts: %w", err)
 	}

@@ -14,6 +14,7 @@ import (
 	"strconv"
 	"strings"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/lang"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/model"
@@ -158,16 +159,16 @@ func ImportLexicon(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 	if label != m.ID {
 		label = fmt.Sprintf("%s (pack %s)", src.packID, m.ID)
 	}
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return Result{}, fmt.Errorf("import dictionary %s: %w", label, err)
 	}
 	defer tx.Rollback()
-	dictID, err := upsertDictionary(ctx, tx, src.packID, m.Name, m.Version, m.Language, src.license, src.attribution, m.Notice, pack.Now())
+	dictID, err := upsertDictionary(ctx, tx.Tx, src.packID, m.Name, m.Version, m.Language, src.license, src.attribution, m.Notice, pack.Now())
 	if err != nil {
 		return Result{}, err
 	}
-	result, err := src.write(ctx, tx, lexicon.Store{DB: sqlDB}, dictID)
+	result, err := src.write(ctx, tx.Tx, lexicon.Store{DB: sqlDB}, dictID)
 	if err != nil {
 		return Result{}, fmt.Errorf("import dictionary %s: %w", label, err)
 	}
