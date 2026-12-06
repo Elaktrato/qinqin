@@ -14,6 +14,7 @@ import (
 	"unicode/utf8"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/dbx"
 )
 
 // The journal's typed storage (migration 044, docs/contracts/journal/): one
@@ -164,7 +165,7 @@ func PutEntry(ctx context.Context, sqlDB Querier, userID, workspaceID int64, e E
 // DeleteEntry removes an entry, its review and its follow-ups; a missing
 // entry is ErrNotFound.
 func DeleteEntry(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, id string) error {
-	tx, err := beginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("journal: delete entry: %w", err)
 	}

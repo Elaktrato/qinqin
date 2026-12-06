@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
 )
 
@@ -80,7 +81,7 @@ func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 	for _, s := range c.Sections {
 		res.Units += len(s.Units)
 	}
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return Result{}, fmt.Errorf("import course pack %s: %w", m.ID, err)
 	}
@@ -103,7 +104,7 @@ func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 // Uninstall soft-deletes the course pack packID (a re-import revives it). Progress events are the learners' and stay.
 // An unknown or already uninstalled pack is ErrNotFound.
 func Uninstall(ctx context.Context, sqlDB *sql.DB, packID string) error {
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("uninstall course pack %s: %w", packID, err)
 	}

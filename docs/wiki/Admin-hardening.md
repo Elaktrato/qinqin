@@ -42,6 +42,33 @@ reporting a vulnerability: [SECURITY.md](https://github.com/Elaktrato/qinqin/blo
 - **Body size and timeouts**: at least 130 MB and 180 s, as on the proxy page; nothing tighter is needed for safety,
   since uploads have their own caps and deadlines ([Upload limits](Admin-upload-limits)).
 
+## Post-quantum key exchange at the proxy
+
+Everything between a browser or the Android app and qinqin is encrypted by your proxy's TLS, not by qinqin. Traffic
+recorded today could be decrypted by a future quantum computer unless the key exchange is post-quantum; current Chrome,
+Edge and Firefox already offer the hybrid **X25519MLKEM768** exchange, so a proxy that offers it too closes that gap.
+The rest of qinqin's cryptography, and what is not quantum-safe yet: [Cryptography](Cryptography).
+
+- **Caddy 2.10 or newer** offers X25519MLKEM768 by default. Leave `curves` out of your `tls` options, or list
+  `x25519mlkem768` in it.
+- **nginx or HAProxy** need **OpenSSL 3.5 or newer**, which offers X25519MLKEM768 by default. See what yours runs with
+  `nginx -V 2>&1 | grep -i openssl` or `haproxy -vv | grep -i openssl` (distribution packages often use an older
+  OpenSSL; the official images of newer releases bundle a newer one). If your configuration names curves, put the
+  hybrid one first: nginx `ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;`, HAProxy (in `global`)
+  `ssl-default-bind-curves X25519MLKEM768:X25519:P-256`.
+- **Keep TLS 1.3 on.** The hybrid exchange exists only in TLS 1.3; a proxy limited to TLS 1.2 is classical only.
+- **Check it** from a machine with OpenSSL 3.5 or newer:
+
+  ```sh
+  openssl s_client -connect qinqin.example.org:443 -groups X25519MLKEM768 </dev/null 2>&1 | grep -i 'negotiated'
+  ```
+
+  It prints `Negotiated TLS1.3 group: X25519MLKEM768` when the proxy offers it; a handshake failure means it does not.
+  In Chrome or Edge, DevTools → Privacy and security (Security in older versions) shows the connection's key exchange
+  for the page; `X25519MLKEM768` is the hybrid one.
+
+qinqin does not see the proxy's handshake, so Settings → Admin → Health and `qinqin doctor` cannot check this for you.
+
 ## Accounts
 
 - **The first administrator**: use the generated password from the log or `QINQIN_BOOTSTRAP_PASSWORD`, and **remove
