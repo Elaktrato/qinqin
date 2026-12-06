@@ -84,7 +84,10 @@ func (s *server) handlePutEntry(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var patch model.EntryPatch
-	if !decodeBody(w, r, &patch, maxEntryBody, true) {
+	// Ruling (#411): lenient. Unknown members are ignored here by contract
+	// (docs/contracts/overlays/, "unknown body members are ignored": only
+	// written and readings are read).
+	if !decodeBody(w, r, &patch, maxEntryBody, false) {
 		return
 	}
 	if patch.Written != nil && strings.TrimSpace(*patch.Written) == "" {

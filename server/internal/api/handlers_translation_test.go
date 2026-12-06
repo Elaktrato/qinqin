@@ -108,17 +108,17 @@ func TestTranslationRoutesAccess(t *testing.T) {
 		"id": exB, "promptKey": "tatoeba:101", "answer": "好"}
 	ws := func(id int64) string { return strings.TrimPrefix(wsQ(id), "?workspace=") }
 	for _, rt := range routes {
-		if r := doJSON(t, rt.method, e.url, rt.path+ws(e.ws), "", body); r.StatusCode != 401 {
+		if r := doJSON(t, rt.method, e.url, rt.path+ws(e.ws), "", declared(rt.path, body)); r.StatusCode != 401 {
 			t.Errorf("%s %s without a token: %d", rt.method, rt.path, r.StatusCode)
 		}
-		if r := doJSON(t, rt.method, e.url, rt.path+ws(e.ws), bob, body); r.StatusCode != 404 {
+		if r := doJSON(t, rt.method, e.url, rt.path+ws(e.ws), bob, declared(rt.path, body)); r.StatusCode != 404 {
 			t.Errorf("%s %s in another user's workspace: %d, want 404", rt.method, rt.path, r.StatusCode)
 		}
-		if r := doJSON(t, rt.method, e.url, rt.path, e.token, body); r.StatusCode != 400 {
+		if r := doJSON(t, rt.method, e.url, rt.path, e.token, declared(rt.path, body)); r.StatusCode != 400 {
 			t.Errorf("%s %s without a workspace: %d, want 400", rt.method, rt.path, r.StatusCode)
 		}
 		if rt.owned {
-			if r := doJSON(t, rt.method, e.url, rt.path+ws(bobWS), bob, body); r.StatusCode != 404 {
+			if r := doJSON(t, rt.method, e.url, rt.path+ws(bobWS), bob, declared(rt.path, body)); r.StatusCode != 404 {
 				t.Errorf("bob %s %s: %d, want 404", rt.method, rt.path, r.StatusCode)
 			}
 		}

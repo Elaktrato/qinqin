@@ -193,7 +193,8 @@ var bodyCases = []bodyCase{
 	{pattern: "POST /api/entries/frequency-ranks", body: `{"language":"zh","ids":[{entry}]}`},
 	{pattern: "POST /api/entries/{id}/examples", path: "/api/entries/{entry}/examples?workspace={wsB}", body: `{"level":"none","requestId":""}`},
 	{pattern: "POST /api/entries/{id}/sentences", path: "/api/entries/{entry}/sentences", body: `{"hanzi":"","source":{"bookId":0,"chapter":0,"paragraph":0,"start":0,"end":0}}`},
-	{pattern: "PUT /api/entries/{id}", path: "/api/entries/{entry}", body: `{"written":"","readings":[{"type":"pinyin","value":"xue2 xi2"}]}`},
+	{pattern: "PUT /api/entries/{id}", path: "/api/entries/{entry}", body: `{"written":"","readings":[{"type":"pinyin","value":"xue2 xi2"}]}`,
+		lenient: true},
 	{pattern: "PUT /api/entries/{id}/sentences/{sentenceId}/translation", path: "/api/entries/{entry}/sentences/{sent}/translation", body: `{"translation":"x"}`},
 	{pattern: "POST /api/study/eligibility", body: `{"ids":[{entry}]}`},
 	{pattern: "POST /api/audio/resolve", body: `{"entryIds":[{entry}]}`},
@@ -444,4 +445,38 @@ func TestEveryRouteDecodesItsBodyAlike(t *testing.T) {
 			t.Errorf("%s %s with its documented body %s = %d %s %q: it does not decode", method, path, body, status, code, msg)
 		}
 	}
+}
+
+// declared narrows a test's shared request body to the members the route at
+// path declares: every route refuses the others (#411).
+func declared(path string, union map[string]any) map[string]any {
+	keep := func(keys ...string) map[string]any {
+		out := map[string]any{}
+		for _, k := range keys {
+			if v, ok := union[k]; ok {
+				out[k] = v
+			}
+		}
+		return out
+	}
+	p, _, _ := strings.Cut(path, "?")
+	switch {
+	case strings.HasSuffix(p, "/followups/ask"):
+		return keep("annotationId", "text", "turnId", "hideRomanisation")
+	case strings.HasSuffix(p, "/followups/marks"):
+		return keep("annotationId", "notMistake")
+	case strings.HasPrefix(p, "/api/journal/conversations/") && strings.HasSuffix(p, "/turn"):
+		return keep("text", "turnId")
+	case strings.HasPrefix(p, "/api/journal/conversations/") && strings.HasSuffix(p, "/save"):
+		return keep("entryId", "date")
+	case p == "/api/journal/conversations":
+		return keep("topic", "level")
+	case p == "/api/translation/prompts/ai":
+		return keep("level")
+	case p == "/api/translation/exercises":
+		return keep("id", "promptKey", "answer", "hideRomanisation")
+	case p == "/api/auth/reset/check":
+		return keep("token")
+	}
+	return union
 }
