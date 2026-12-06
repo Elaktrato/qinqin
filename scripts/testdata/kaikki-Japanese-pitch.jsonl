@@ -1,0 +1,18 @@
+{"word": "猫", "lang": "Japanese", "lang_code": "ja", "pos": "noun", "sounds": [{"other": "ねꜜこ"}, {"ipa": "[ne̞ko̞]"}, {"rhymes": "-ko"}], "senses": [{"glosses": ["cat"]}]}
+{"word": "桜", "lang": "Japanese", "lang_code": "ja", "pos": "noun", "sounds": [{"other": "さくら"}, {"ipa": "[sa̠kɯ̟ᵝɾa̠]"}], "senses": [{"glosses": ["cherry blossom"]}]}
+{"word": "橋", "lang": "Japanese", "lang_code": "ja", "pos": "noun", "sounds": [{"other": "はしꜜ"}], "senses": [{"glosses": ["bridge"]}]}
+{"word": "箸", "lang": "Japanese", "lang_code": "ja", "pos": "noun", "sounds": [{"other": "はꜜし"}], "senses": [{"glosses": ["chopsticks"]}]}
+{"word": "今日", "lang": "Japanese", "lang_code": "ja", "pos": "noun", "sounds": [{"other": "きょꜜう"}], "senses": [{"glosses": ["today"]}]}
+{"word": "今日", "lang": "Japanese", "lang_code": "ja", "pos": "noun", "etymology_number": 2, "sounds": [{"other": "こんにち"}], "senses": [{"glosses": ["these days"]}]}
+{"word": "雨", "lang": "Japanese", "lang_code": "ja", "pos": "noun", "sounds": [{"other": "あꜜめ"}, {"other": "あꜜめ"}], "senses": [{"glosses": ["rain"]}]}
+{"word": "雨", "lang": "Japanese", "lang_code": "ja", "pos": "suffix", "sounds": [{"other": "あꜜめ", "tags": ["Tokyo"]}], "senses": [{"glosses": ["rain (in compounds)"]}]}
+{"word": "一昨日", "lang": "Japanese", "lang_code": "ja", "pos": "noun", "sounds": [{"other": "おととꜜい"}, {"other": "おととい"}], "senses": [{"glosses": ["the day before yesterday"]}]}
+{"word": "テレビ", "lang": "Japanese", "lang_code": "ja", "pos": "noun", "sounds": [{"other": "テꜜレビ"}], "senses": [{"glosses": ["television"]}]}
+{"word": "コーヒー", "lang": "Japanese", "lang_code": "ja", "pos": "noun", "sounds": [{"other": "コꜜーヒー"}], "senses": [{"glosses": ["coffee"]}]}
+{"word": "川", "lang": "Japanese", "lang_code": "ja", "pos": "noun", "sounds": [{"ipa": "かꜜわ"}], "senses": [{"glosses": ["river"]}]}
+{"word": "端", "lang": "Japanese", "lang_code": "ja", "pos": "noun", "sounds": [{"other": "はꜜしꜜ"}, {"other": "ꜜはし"}], "senses": [{"glosses": ["edge"]}]}
+{"word": "京", "lang": "Japanese", "lang_code": "ja", "pos": "noun", "sounds": [{"other": "きꜜょう"}, {"other": "き・ょうꜜ"}, {"other": "[kʲo̞ː]"}], "senses": [{"glosses": ["capital"]}]}
+{"word": "a\tb", "lang": "Japanese", "lang_code": "ja", "pos": "noun", "sounds": [{"other": "あꜜび"}], "senses": [{"glosses": ["a broken title"]}]}
+{"word": "ねこ", "lang": "Ainu", "lang_code": "ain", "pos": "noun", "sounds": [{"other": "ねꜜこ"}], "senses": [{"glosses": ["not Japanese"]}]}
+{"title": "貓", "redirect": "猫"}
+{"word": "水", "lang": "Japanese", "lang_code": "ja", "pos": "noun", "sounds": "not a list", "senses": [{"glosses": ["water"]}]}
