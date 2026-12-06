@@ -30,6 +30,7 @@
 	import OfflineNote from '#lib/frame/OfflineNote.svelte';
 	import { persistOnceNow } from '#lib/pwa/install.ts';
 	import { prepareActiveWorkspace } from '#lib/pwa/prepareRuntime.ts';
+	import { markAppStarted } from '#lib/pwa/bootRetry.ts';
 	import { startReminders } from '#lib/reminders/runtime.ts';
 	import { flushPending } from '#lib/features/scripts/pending.ts';
 	import BrandLink from '#lib/frame/BrandLink.svelte';
@@ -49,8 +50,9 @@
 	const given = existingApp();
 	const app = provideApp(given ?? createAppContext(browserDeps()));
 	onMount(() => {
-		// The app has started: the boot retry (static/boot/retry.js) leaves a later failing import to the router (#352).
-		document.documentElement.setAttribute('data-app-started', '');
+		// The app has started: the boot retry (static/boot/retry.js) leaves a later failing import to the router (#352),
+		// and its count of failed starts in a row ends (#444).
+		markAppStarted();
 		app.start();
 	});
 	// The Android shell's back button and system bars; nothing in a browser (lib/native).

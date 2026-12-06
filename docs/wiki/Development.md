@@ -156,7 +156,9 @@ requests, no main-thread task of 1.5 s, a route change in 5 s and "Offline: read
 names the requests or the long tasks), and a long session in the same spec (four rounds over fourteen routes in one
 page: event listeners after a garbage collection and live timers do not grow, Home goes quiet afterwards); a first
 import that fails at start reloads the page instead of leaving it blank (`tests/boot-retry.spec.ts`, the boot retry
-in `src/app.html`).
+`static/boot/retry.js` loaded by `src/app.html`), also when it is the interface catalogue the root layout loads and
+SvelteKit caught the failure (the client hook `handleError` hands it over), and also after earlier pages of the same
+tab recovered from one (the retry counts failed starts in a row; a start that worked ends the count, #444).
 
 Not covered, still checked by hand: Firefox and Safari (WebKit), real phones and the installed app (install
 prompt, home-screen app, safe areas, the on-screen keyboard), the update bar after a new version, the stroke
