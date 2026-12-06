@@ -2,8 +2,6 @@ package api
 
 import (
 	"context"
-	"crypto/rand"
-	"encoding/hex"
 	"errors"
 	"log"
 	"os"
@@ -13,6 +11,7 @@ import (
 	"time"
 
 	"qinqin/internal/backup"
+	"qinqin/internal/randx"
 )
 
 // Staged restores: an uploaded personal backup is written to
@@ -65,11 +64,7 @@ func newRestoreStore() *restoreStore {
 }
 
 func newRestoreToken() (token, hash string) {
-	var b [16]byte
-	if _, err := rand.Read(b[:]); err != nil {
-		panic("api: no randomness: " + err.Error())
-	}
-	token = hex.EncodeToString(b[:])
+	token = randx.Hex(16)
 	return token, hashTicket(token)
 }
 

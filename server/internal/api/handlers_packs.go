@@ -19,6 +19,7 @@ import (
 	"qinqin/internal/lemmapack"
 	"qinqin/internal/pack"
 	"qinqin/internal/packs"
+	"qinqin/internal/randx"
 	"qinqin/internal/sentences"
 	"qinqin/internal/themes"
 	"qinqin/internal/yomitan"
@@ -230,11 +231,7 @@ func (s *server) handleStagePack(w http.ResponseWriter, r *http.Request) {
 		}
 	}()
 
-	token, err := newToken()
-	if err != nil {
-		writeInternal(w, r)
-		return
-	}
+	token := randx.Hex(16) // 128 bits
 	dir := filepath.Join(packsDir, ".stage-"+token)
 	zipPath := dir + ".zip"
 	staged := false
