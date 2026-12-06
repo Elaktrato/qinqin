@@ -53,6 +53,7 @@
 - [Email and security](Admin-email-and-security)
 - [Proxy and rate limiting](Admin-proxy-and-rate-limiting)
 - [Hardening a server](Admin-hardening)
+- [Cryptography](Cryptography)
 - [Backup and recovery](Admin-backup-and-recovery)
 - [Data packs](Admin-data-packs)
 - [Upload limits](Admin-upload-limits)
