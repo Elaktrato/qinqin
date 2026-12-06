@@ -47,11 +47,12 @@ func (s *server) ankiImport(w http.ResponseWriter, r *http.Request, write bool) 
 	if u == nil {
 		return
 	}
-	if !s.ankiImports.begin(u.ID) {
+	release, ok := s.ankiImports.acquire(u.ID, 1)
+	if !ok {
 		writeError(w, http.StatusConflict, "anki_import_running", "An import of yours is already running.")
 		return
 	}
-	defer s.ankiImports.end(u.ID)
+	defer release()
 	dir := s.ankiImportDir()
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		writeInternal(w, r)
