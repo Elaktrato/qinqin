@@ -12,6 +12,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/model"
 	"qinqin/internal/secretbox"
 )
@@ -506,7 +507,7 @@ func cleanLinkEmail(email *string) *string {
 }
 
 // addOIDCLink inserts a link through ex.
-func addOIDCLink(ctx context.Context, ex execer, userID, providerID int64, subject string, email *string) (int64, error) {
+func addOIDCLink(ctx context.Context, ex dbx.Execer, userID, providerID int64, subject string, email *string) (int64, error) {
 	if subject == "" || len(subject) > maxOIDCSubject {
 		return 0, ErrOIDCLinkNotFound
 	}
@@ -556,7 +557,7 @@ func AddOIDCLink(ctx context.Context, sqlDB *sql.DB, userID, providerID int64, s
 	return oidcLink(ctx, sqlDB, userID, id)
 }
 
-func providerSlug(ctx context.Context, q querier, providerID int64) (string, error) {
+func providerSlug(ctx context.Context, q dbx.Querier, providerID int64) (string, error) {
 	var slug string
 	err := q.QueryRowContext(ctx, `SELECT slug FROM oidc_providers WHERE id = ?`, providerID).Scan(&slug)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -666,7 +667,7 @@ func RemoveOIDCLink(ctx context.Context, sqlDB *sql.DB, userID, linkID int64) er
 
 // HasPassword reports whether the user has a password (an account made
 // through a provider has none until the person sets one).
-func HasPassword(ctx context.Context, q querier, userID int64) (bool, error) {
+func HasPassword(ctx context.Context, q dbx.Querier, userID int64) (bool, error) {
 	var has bool
 	err := q.QueryRowContext(ctx, `SELECT hash <> '' FROM users WHERE id = ?`, userID).Scan(&has)
 	if errors.Is(err, sql.ErrNoRows) {

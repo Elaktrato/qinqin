@@ -25,6 +25,8 @@ import (
 	"time"
 	"unicode"
 	"unicode/utf8"
+
+	"qinqin/internal/dbx"
 )
 
 var (
@@ -37,20 +39,9 @@ var (
 	ErrNotAllowed = errors.New("not allowed")
 )
 
-// Queryer reads (a *sql.DB or a *sql.Tx).
-type Queryer interface {
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-}
-
-// Execer writes (a *sql.DB or a *sql.Tx).
-type Execer interface {
-	ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error)
-}
-
 // Acquaintance is a later feature's source of people a user knows (friends,
 // people whose shared content they saw): whether a may know b.
-type Acquaintance func(ctx context.Context, q Queryer, a, b int64) (bool, error)
+type Acquaintance func(ctx context.Context, q dbx.Querier, a, b int64) (bool, error)
 
 // Store reads and changes the safety data of one database.
 type Store struct {
@@ -62,7 +53,7 @@ type Store struct {
 	Acquaintances []Acquaintance
 	// Contact reports whether a user's groups allow direct contact with
 	// other members (#319, key directContact); nil: everyone may.
-	Contact func(ctx context.Context, q Queryer, userID int64) (bool, error)
+	Contact func(ctx context.Context, q dbx.Querier, userID int64) (bool, error)
 	// Suspend disables an account (auth.Users.SetDisabled); the API sets it.
 	Suspend func(ctx context.Context, actorID, userID int64) error
 }
@@ -95,7 +86,7 @@ func cleanText(field, s string, max int) (string, error) {
 
 // accountState is whether an account exists and whether it is an active
 // administrator; ok false for an unknown or disabled account.
-func accountState(ctx context.Context, q Queryer, id int64) (ok, admin bool, err error) {
+func accountState(ctx context.Context, q dbx.Querier, id int64) (ok, admin bool, err error) {
 	var disabled bool
 	err = q.QueryRowContext(ctx, `SELECT disabled_at IS NOT NULL, admin FROM users WHERE id = ?`, id).Scan(&disabled, &admin)
 	if errors.Is(err, sql.ErrNoRows) {

@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
 )
 
@@ -98,7 +99,7 @@ type FileInfo struct {
 }
 
 // InstanceID returns this database's instance id (server_meta).
-func InstanceID(ctx context.Context, q Querier) (string, error) {
+func InstanceID(ctx context.Context, q dbx.Querier) (string, error) {
 	rows, err := q.QueryContext(ctx, `SELECT value FROM server_meta WHERE key = 'instance_id'`)
 	if err != nil {
 		return "", err
@@ -766,7 +767,7 @@ func expired(retire string, now time.Time) bool {
 // and the levels and sentences packages of that language (their rows keep
 // only live entries); any other pack its own package. Uninstalled packs
 // are included: their packages become tombstones.
-func AffectedIDs(ctx context.Context, q Querier, typ, packID, language string) []string {
+func AffectedIDs(ctx context.Context, q dbx.Querier, typ, packID, language string) []string {
 	var ids []string
 	add := func(id string) {
 		if _, _, err := ParseID(id); err == nil && !slices.Contains(ids, id) {

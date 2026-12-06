@@ -4,6 +4,8 @@ import (
 	"context"
 	"errors"
 	"fmt"
+
+	"qinqin/internal/dbx"
 )
 
 // The membership vocabulary of group_members (#313, docs/contracts/groups/).
@@ -24,7 +26,7 @@ var ErrGroupNotFound = errors.New("group not found")
 // a new row, or a pending one turned active (its role is replaced). An
 // active membership is left as it is. Activation takes the next join_seq,
 // the server-wide join order (#314 applies group defaults in it).
-func ActivateMembership(ctx context.Context, ex execer, groupID, userID int64, role string) error {
+func ActivateMembership(ctx context.Context, ex dbx.Execer, groupID, userID int64, role string) error {
 	at := now()
 	_, err := ex.ExecContext(ctx, `
 		INSERT INTO group_members (group_id, user_id, role, status, join_seq, joined_at, created_at)
