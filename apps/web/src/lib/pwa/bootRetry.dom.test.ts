@@ -25,18 +25,33 @@ function memory(): Storage {
 	};
 }
 
-/** Runs the script with its globals faked; returns a way to fire a rejection and what happened. */
+/** What the script puts on window for the app (src/hooks.client.ts, the root layout's onMount; lib/pwa/bootRetry.ts). */
+interface BootWindow {
+	addEventListener(type: string, fn: Listener): void;
+	qqBootRetry?: (reason: unknown) => boolean;
+	qqBootStarted?: () => void;
+}
+
+/** Runs the script with its globals faked (one page load); returns a way to fire a rejection and what happened. */
 function boot(opts: { storage?: Storage; started?: boolean; now?: () => number } = {}) {
 	let listener: Listener | null = null;
 	const reload = vi.fn();
-	const win = { addEventListener: (type: string, fn: Listener) => (type === 'unhandledrejection' ? (listener = fn) : undefined) };
-	const doc = { documentElement: { hasAttribute: (name: string) => name === 'data-app-started' && opts.started === true } };
+	const win: BootWindow = { addEventListener: (type, fn) => (type === 'unhandledrejection' ? (listener = fn) : undefined) };
+	const attributes = new Set<string>(opts.started === true ? ['data-app-started'] : []);
+	const doc = {
+		documentElement: {
+			hasAttribute: (name: string) => attributes.has(name),
+			setAttribute: (name: string) => void attributes.add(name)
+		}
+	};
 	const storage = opts.storage ?? memory();
 	const date = { now: opts.now ?? (() => 1_000_000) };
 	new Function('window', 'document', 'sessionStorage', 'location', 'Date', script!)(win, doc, storage, { reload }, date);
 	return {
 		reload,
 		storage,
+		win,
+		attributes,
 		reject: (reason: unknown) => listener?.({ reason }),
 		listening: () => listener !== null
 	};
@@ -95,5 +110,57 @@ describe('the boot retry (static/boot/retry.js)', () => {
 		const b = boot({ storage: blocked });
 		b.reject(chrome);
 		expect(b.reload).not.toHaveBeenCalled();
+	});
+
+	// #444: the count is of failed starts in a row. In the phone-width spec's long tab two pages had recovered from a
+	// failed start; the third page's failed start then found the count spent and stayed on the error page.
+	it('a start that worked clears the count, so earlier pages that recovered leave a later page its retry', () => {
+		const storage = memory();
+		for (let i = 0; i < 2; i++) {
+			const failed = boot({ storage });
+			failed.reject(chrome);
+			expect(failed.reload).toHaveBeenCalledTimes(1);
+			// The reload starts the app: the root layout's onMount says so.
+			boot({ storage }).win.qqBootStarted!();
+		}
+		const later = boot({ storage });
+		later.reject(chrome);
+		expect(later.reload).toHaveBeenCalledTimes(1);
+	});
+
+	it('qqBootStarted marks the app started: a later failing import is left to the router', () => {
+		const b = boot();
+		b.win.qqBootStarted!();
+		expect(b.attributes.has('data-app-started')).toBe(true);
+		b.reject(chrome);
+		expect(b.reload).not.toHaveBeenCalled();
+	});
+
+	it('qqBootStarted works with storage blocked', () => {
+		const blocked = memory();
+		blocked.removeItem = () => {
+			throw new Error('denied');
+		};
+		const b = boot({ storage: blocked });
+		expect(() => b.win.qqBootStarted!()).not.toThrow();
+		expect(b.attributes.has('data-app-started')).toBe(true);
+	});
+
+	it('qqBootRetry takes a failure SvelteKit caught (handleError) and says whether the page reloads', () => {
+		const b = boot();
+		expect(b.win.qqBootRetry!(new Error('Network down'))).toBe(false);
+		expect(b.reload).not.toHaveBeenCalled();
+		expect(b.win.qqBootRetry!(chrome)).toBe(true);
+		expect(b.reload).toHaveBeenCalledTimes(1);
+		expect(boot({ started: true }).win.qqBootRetry!(chrome)).toBe(false);
+	});
+
+	it('one failed start seen twice (handleError, then the rejection) reloads once and counts once', () => {
+		const storage = memory();
+		const b = boot({ storage });
+		expect(b.win.qqBootRetry!(chrome)).toBe(true);
+		b.reject(chrome);
+		expect(b.reload).toHaveBeenCalledTimes(1);
+		expect(JSON.parse(storage.getItem('qinqin.bootRetry')!).n).toBe(1);
 	});
 });
