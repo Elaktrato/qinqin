@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
 )
 
@@ -21,7 +22,7 @@ type UninstallResult struct{ Clips int }
 // A blob another pack shares stays. An unknown or already removed pack is
 // ErrPackNotFound.
 func Uninstall(ctx context.Context, sqlDB *sql.DB, packID, storeDir string) (UninstallResult, error) {
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return UninstallResult{}, fmt.Errorf("uninstall audio %s: %w", packID, err)
 	}

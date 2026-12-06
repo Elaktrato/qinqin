@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"qinqin/internal/dbtest"
+	"qinqin/internal/dbx"
 )
 
 // Fix wave (#185 review).
@@ -98,7 +99,7 @@ func TestConversationWritesTakeTheWriteLockFirst(t *testing.T) {
 	}
 	t.Cleanup(func() { other.Close() })
 	begins, between := 0, 0
-	afterBegin = func(tx *sql.Tx) {
+	restore := dbx.SetAfterBeginForTests(func(tx *sql.Tx) {
 		begins++
 		var n int
 		if err := tx.QueryRow(`SELECT COUNT(*) FROM journal_messages`).Scan(&n); err != nil {
@@ -107,8 +108,8 @@ func TestConversationWritesTakeTheWriteLockFirst(t *testing.T) {
 		if _, err := other.Exec(`INSERT INTO other_writes VALUES (1)`); err == nil {
 			between++
 		}
-	}
-	t.Cleanup(func() { afterBegin = nil })
+	})
+	t.Cleanup(restore)
 	openedConversation(t, sqlDB, u, ws, "c1")
 	learner := Message{Role: "learner", Text: "好"}
 	if _, err := AppendTurn(ctx, sqlDB, u, ws, "c1", "t1", &learner, partner("好")); err != nil {
@@ -125,7 +126,7 @@ func TestConversationWritesTakeTheWriteLockFirst(t *testing.T) {
 		t.Fatal(err)
 	}
 	if begins < 6 {
-		t.Errorf("only %d transactions began through beginWrite", begins)
+		t.Errorf("only %d transactions began through dbx.BeginWrite", begins)
 	}
 	if between > 0 {
 		t.Errorf("another connection committed inside %d of %d transactions", between, begins)
