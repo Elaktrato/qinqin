@@ -133,6 +133,54 @@ func TestEmailRemovalNeedsOnlyTheOldAddress(t *testing.T) {
 	}
 }
 
+// #448: a removal completes up to a day after it was asked for; when the
+// email policy became "required" meanwhile, it is dropped instead of
+// leaving the account without an address. A change to another address
+// still completes.
+func TestEmailRemovalRechecksARequiredPolicyAtCompletion(t *testing.T) {
+	ctx := context.Background()
+	sqlDB, _ := usersFixture(t)
+	u := confirmedUser(t, sqlDB, "erin", "old@example.org")
+	tok, _, err := auth.StartEmailChange(ctx, sqlDB, u, nil, nil)
+	must(t, err)
+	if _, err := sqlDB.Exec(`UPDATE auth_settings SET email_policy = 'required' WHERE id = 1`); err != nil {
+		t.Fatal(err)
+	}
+	out, err := auth.ConfirmEmailChangeOld(ctx, sqlDB, tok)
+	if !errors.Is(err, auth.ErrEmailRequired) || out.Completed {
+		t.Fatalf("confirm under required = %+v %v", out, err)
+	}
+	if e, v := userEmail(t, sqlDB, u); e != "old@example.org" || !v {
+		t.Errorf("address after the refused removal = %q %v", e, v)
+	}
+	if _, err := auth.LoadEmailChange(ctx, sqlDB, u); !errors.Is(err, auth.ErrNoEmailChange) {
+		t.Errorf("the refused removal still pending: %v", err)
+	}
+	if got := auditActions(t, sqlDB, "email_change_cancelled"); len(got) != 1 || !strings.Contains(got[0], `"policy"`) {
+		t.Errorf("cancel audit = %v", got)
+	}
+	if n := len(auditActions(t, sqlDB, "email_changed")); n != 0 {
+		t.Errorf("email_changed audited %d times", n)
+	}
+	if _, err := auth.ConfirmEmailChangeOld(ctx, sqlDB, tok); !errors.Is(err, auth.ErrTokenInvalid) {
+		t.Errorf("the link after the refusal: %v", err)
+	}
+
+	// A change keeps an address, so the policy does not stop it.
+	tok, _, err = auth.StartEmailChange(ctx, sqlDB, u, strp("new@example.org"), strp("new@example.org"))
+	must(t, err)
+	_, err = auth.ConfirmEmailChangeNew(ctx, sqlDB, u, "new@example.org")
+	must(t, err)
+	out, err = auth.ConfirmEmailChangeOld(ctx, sqlDB, tok)
+	must(t, err)
+	if !out.Completed {
+		t.Errorf("change under required = %+v", out)
+	}
+	if e, v := userEmail(t, sqlDB, u); e != "new@example.org" || !v {
+		t.Errorf("address after the change = %q %v", e, v)
+	}
+}
+
 func TestEmailChangeOldLinkConfirmsOnceAndStillCancels(t *testing.T) {
 	ctx := context.Background()
 	sqlDB, _ := usersFixture(t)

@@ -388,9 +388,7 @@ func (s *server) handlePutEmail(w http.ResponseWriter, r *http.Request) {
 			writeInternal(w, r)
 			return
 		}
-		if s.mailConfigured(r.Context()) {
-			s.mail.Enqueue(mail.Job{Kind: mail.KindEmailChanged, UserID: p.User.ID, To: *oldEmail, AcceptLanguage: r.Header.Get("Accept-Language")})
-		}
+		s.notifyOldAddress(r, p.User.ID, *oldEmail, u.Email == nil)
 	}
 	verification := "none"
 	if u.Email != nil && !u.EmailVerified {
