@@ -21,6 +21,7 @@ import (
 	"sync"
 	"time"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/lang"
 	"qinqin/internal/lemma"
 	"qinqin/internal/pack"
@@ -132,7 +133,7 @@ func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 	hash := Hash(raw)
 	res := Result{Language: m.Language, Rules: len(t.Rules)}
 
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return Result{}, fmt.Errorf("import lemma-rules pack %s: %w", m.ID, err)
 	}

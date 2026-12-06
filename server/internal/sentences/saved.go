@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"strings"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/model"
 	"qinqin/internal/pack"
 )
@@ -70,7 +71,7 @@ func DeleteOwn(ctx context.Context, sqlDB *sql.DB, userID, entryID, sentenceID i
 	if err := checkReason(reason); err != nil {
 		return err
 	}
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("delete own sentence: %w", err)
 	}
@@ -90,7 +91,7 @@ func DeleteOwn(ctx context.Context, sqlDB *sql.DB, userID, entryID, sentenceID i
 		if provider == "" && modelID == "" {
 			return ErrNotReportable
 		}
-		if err := report(ctx, tx, userID, entryID, reason, hanzi, pinyin, translation, level, provider, modelID); err != nil {
+		if err := report(ctx, tx.Tx, userID, entryID, reason, hanzi, pinyin, translation, level, provider, modelID); err != nil {
 			return err
 		}
 	}

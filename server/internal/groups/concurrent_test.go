@@ -5,8 +5,8 @@ import (
 	"testing"
 
 	"qinqin/internal/dbtest"
+	"qinqin/internal/dbx"
 	"qinqin/internal/groups"
-	"qinqin/internal/pack"
 )
 
 // Every group transaction holds SQLite's write lock from its start. A deferred
@@ -29,7 +29,7 @@ func TestGroupWritesHoldTheWriteLockFromTheStart(t *testing.T) {
 	sqlDB.Exec(`UPDATE users SET admin = 1 WHERE id = ?`, root)
 
 	begins, committedBetween := 0, 0
-	restore := pack.SetAfterBeginForTests(func(tx *sql.Tx) {
+	restore := dbx.SetAfterBeginForTests(func(tx *sql.Tx) {
 		begins++
 		var n int
 		if err := tx.QueryRow(`SELECT COUNT(*) FROM group_members`).Scan(&n); err != nil {
@@ -68,7 +68,7 @@ func TestGroupWritesHoldTheWriteLockFromTheStart(t *testing.T) {
 			t.Errorf("%s: %v", step.name, err)
 		}
 		if begins == before {
-			t.Errorf("%s: its transaction did not begin through pack.BeginWrite", step.name)
+			t.Errorf("%s: its transaction did not begin through dbx.BeginWrite", step.name)
 		}
 	}
 	if committedBetween > 0 {
