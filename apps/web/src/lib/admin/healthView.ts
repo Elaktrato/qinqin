@@ -78,6 +78,12 @@ export const FINDING_KEYS: Readonly<Record<string, MessageKey>> = {
 	'settings.publicUrl.mismatch': 'admin.health.f.settings.publicUrl.mismatch',
 	'settings.proxy.ok': 'admin.health.f.settings.proxy.ok',
 	'settings.proxy.untrusted': 'admin.health.f.settings.proxy.untrusted',
+	'settings.postQuantum.ok': 'admin.health.f.settings.postQuantum.ok',
+	'settings.postQuantum.noPublicUrl': 'admin.health.f.settings.postQuantum.noPublicUrl',
+	'settings.postQuantum.plainHttp': 'admin.health.f.settings.postQuantum.plainHttp',
+	'settings.postQuantum.classical': 'admin.health.f.settings.postQuantum.classical',
+	'settings.postQuantum.oldTls': 'admin.health.f.settings.postQuantum.oldTls',
+	'settings.postQuantum.unreachable': 'admin.health.f.settings.postQuantum.unreachable',
 	'storage.disk.ok': 'admin.health.f.storage.disk.ok',
 	'storage.disk.low': 'admin.health.f.storage.disk.low',
 	'storage.disk.critical': 'admin.health.f.storage.disk.critical',
@@ -95,6 +101,22 @@ export const FINDING_KEYS: Readonly<Record<string, MessageKey>> = {
 	'seed.pins.skipped': 'admin.health.f.seed.pins.skipped'
 };
 
+/** Why the server could not reach its own public address (settings.postQuantum unreachable, #449). */
+const PQ_REASONS: Readonly<Record<string, MessageKey>> = {
+	blocked: 'admin.health.pqReason.blocked',
+	dns: 'admin.health.pqReason.dns',
+	refused: 'admin.health.pqReason.refused',
+	timeout: 'admin.health.pqReason.timeout',
+	certificate: 'admin.health.pqReason.certificate',
+	handshake: 'admin.health.pqReason.handshake'
+};
+
+/** The project wiki, where a fix's `docs` page lives. */
+export const WIKI_BASE = 'https://github.com/Elaktrato/qinqin/wiki/';
+
+/** A wiki page name with an optional anchor, nothing else (never another site or path). */
+const DOCS_PAGE = /^[A-Za-z0-9-]+(#[a-z0-9-]+)?$/;
+
 /** The arguments of a finding's line: sizes formatted, counts as numbers (a plural's `#` is formatted by `t`). */
 function args(f: HealthFinding): MessageArgs {
 	const out: Record<string, string | number> = {};
@@ -103,6 +125,11 @@ function args(f: HealthFinding): MessageArgs {
 		out[k] = typeof v === 'number' && /bytes$/i.test(k) ? formatSize(v) : v;
 	}
 	if (f.check === 'packs.files' && f.code === 'damaged') out.count = Number(f.params.missing ?? 0) + Number(f.params.damaged ?? 0);
+	if (f.check === 'settings.postQuantum' && f.code === 'unreachable') {
+		const key = PQ_REASONS[String(f.params.reason ?? '')];
+		if (!key) throw new Error('unknown reason'); // a newer server's reason: its own line
+		out.reason = t(key);
+	}
 	if ('freeBytes' in out) out.free = out.freeBytes;
 	if ('totalBytes' in out) out.total = out.totalBytes;
 	return out;
@@ -121,11 +148,15 @@ export function findingText(f: HealthFinding): string {
 	}
 }
 
-/** The fix to show: a command to run on the server, an Admin section to open, or a repair; none for a passed check. */
-export function fixOf(f: HealthFinding): { command?: string; href?: string; section?: string; repair?: HealthRepair } {
+/**
+ * The fix to show: a command to run on the server, an Admin section to open, a repair, or a wiki page that explains
+ * it; none for a passed check.
+ */
+export function fixOf(f: HealthFinding): { command?: string; href?: string; section?: string; repair?: HealthRepair; docs?: string } {
 	if (!f.fix || f.level === 'ok') return {};
 	if (f.fix.repair) return { repair: f.fix.repair };
 	if (f.fix.command) return { command: f.fix.command };
+	if (f.fix.docs && DOCS_PAGE.test(f.fix.docs)) return { docs: WIKI_BASE + f.fix.docs };
 	const section = f.fix.settings as AdminSection;
 	if ((ADMIN_SECTIONS as readonly string[]).includes(section)) {
 		return { href: adminSectionHref(section), section: ADMIN_SECTION_LABELS[section] };

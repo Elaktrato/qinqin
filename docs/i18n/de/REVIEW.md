@@ -1438,3 +1438,14 @@ sheets `safety.*`; friends' sharing and shared goal `friends.*`; Community `comm
 - R2 only, taken: `announcements.earlier` „Ältere“; `challenges.create.length` „Dauer“; `groups.class.assign.dueNone`
   „Kein Datum“; `groups.class.page.deleteTitle` „Aufgabe „{title}“ zurückziehen?“; `groups.class.page.deleteText`;
   `groups.new.next` as two sentences.
+## Health: the proxy's post-quantum key exchange (2026-12-06, #449)
+13 keys (`admin.health.f.settings.postQuantum.*`, `admin.health.pqReason.*`, `admin.health.readGuide`), read by two
+native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with the page and the sentence the reasons
+are inserted into described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `oldTls` „…, das keinen Post-Quanten-Schlüsselaustausch unterstützt“ („kennt“ too colloquial); the capitals of
+  the reasons after the colon are right; `readGuide` „Anleitung lesen (auf Englisch)“ (both offered it as optional; the
+  wiki page is English).
+- R2 only, taken: „Reverse-Proxy“ with a hyphen (the catalogue's existing „Reverse-Proxys“); `pqReason.dns` „Der
+  Hostname …“; `pqReason.blocked` „Die Adresse darf nicht für ausgehende Verbindungen verwendet werden“ (R1's „gesperrt“
+  not taken: it reads as a ban of the address itself).
+- The rest OK from both, as drafted.

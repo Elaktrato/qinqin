@@ -1422,3 +1422,13 @@ Community's Lately and Shared, the profile's Shared part, the banner queue, the 
   `safety.block.alsoReport` あわせて….
 - R1 only, taken: `friends.goal.perDay` 1日の学習時間（分）; `groups.class.page.deleteText` names whose study and list;
   `groups.class.page.deleteTitle` with 「{title}」; `groups.manage.canLeaveSub` as two sentences.
+## Health: the proxy's post-quantum key exchange (2026-12-06, #449)
+13 keys (`admin.health.f.settings.postQuantum.*`, `admin.health.pqReason.*`, `admin.health.readGuide`), read by two
+native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with the page and the sentence the reasons
+are inserted into described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `classical` without 現在記録された (R1's 従来型 and いま記録された通信が); `oldTls` without 「これには…がありません」
+  (R2's 耐量子鍵交換に対応していない{version}); `pqReason.blocked` アウトバウンド接続 (外部接続 reads as incoming; R1's
+  接続先のアドレス); `pqReason.dns` ホスト名; `readGuide` 対処方法を読む（英語） (offered as optional by both).
+- R1 only, taken: `unreachable` サーバーから{host}に接続できなかったため、鍵交換を確認できませんでした：{reason}。 (mirrors
+  `admin.health.error`; says the server, not the browser, connected).
+- The rest OK from both, as drafted.

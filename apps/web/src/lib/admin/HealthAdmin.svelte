@@ -80,6 +80,8 @@
 							<p class="line">{findingText(f)}</p>
 							{#if fix.command}
 								<p class="fix">{t('admin.health.fixCommand')} <code>{fix.command}</code></p>
+							{:else if fix.docs}
+								<p class="fix"><a href={fix.docs} target="_blank" rel="noopener noreferrer">{t('admin.health.readGuide')}</a></p>
 							{:else if fix.href}
 								<p class="fix"><a href={fix.href}>{t('admin.health.openSection', { section: fix.section ?? '' })}</a></p>
 							{:else if fix.repair && firstOfRepair(f, allFindings)}
