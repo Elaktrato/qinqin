@@ -164,3 +164,17 @@ func TestImportRefusesInvalidFilesAndBuiltinIDs(t *testing.T) {
 }
 
 func mustJSON(v any) []byte { b, _ := json.Marshal(v); return b }
+
+// A former built-in id is free again (README, "Built-in themes"): an
+// administrator may install Solarized as a theme pack, and everyone who had
+// chosen it gets it back.
+func TestImportAcceptsAFormerBuiltinID(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	ctx := context.Background()
+	if _, err := Import(ctx, sqlDB, themePack(t, "solarized", "1", []any{testTheme("solarized-light"), testTheme("solarized-dark")})); err != nil {
+		t.Fatalf("Import = %v", err)
+	}
+	if got := storedIDs(t, sqlDB); got != "solarized/solarized-light,solarized/solarized-dark" {
+		t.Errorf("stored %s", got)
+	}
+}
