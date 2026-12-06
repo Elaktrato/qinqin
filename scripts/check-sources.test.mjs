@@ -73,7 +73,7 @@ test('a doc id that matches no pack is reported unless allow-listed', () => {
 });
 
 test('generated sentence packs may be named while absent, and are checked once present', () => {
-	assert.deepEqual([...GENERATED_PACKS].sort(), ['han-origins-wiktionary', 'ja-sentences-tatoeba', 'zh-sentences-tatoeba']);
+	assert.deepEqual([...GENERATED_PACKS].sort(), ['han-origins-wiktionary', 'ja-sentences-tatoeba', 'wiktionary-pitch', 'zh-sentences-tatoeba']);
 	const doc = DOC + '| Pack | Provides |\n|---|---|\n| **T** (`zh-sentences-tatoeba`) | x |\n| **U** (`ja-sentences-tatoeba`) | x |\n';
 	// Before server/tools/tatoeba ran: the docs describe them, nothing is wrong.
 	assert.deepEqual(checkSources(repo(okPacks(), doc)), []);
@@ -154,6 +154,12 @@ test('generated packs follow server/tools/wiktionary/pin.json: the packs each ex
 	const local = { name: 'Spanish', language: 'es', extractDate: '2000-01-03', sha256: 'cd'.repeat(32) };
 	assert.deepEqual(checkSources(withPin(okPacks(), [extract(false), local])), []);
 	assert.match(checkSources(withPin(okPacks(), [{ ...local, packs: ['es-wiktionary'] }])).join('\n'), /es-wiktionary: .*not in GENERATED_PACKS/);
+	// The Japanese extract's pitch pack (#451) names its own build step.
+	const ja = { name: 'Japanese', language: 'ja', extractDate: '2000-01-04', sha256: 'ef'.repeat(32), packs: ['wiktionary-pitch'] };
+	assert.match(
+		checkSources(withPin(okPacks(), [extract(false), ja])).join('\n'),
+		/wiktionary-pitch: server\/tools\/wiktionary\/pin\.json pins 2000-01-04 but plugins\/data\/wiktionary-pitch is missing; run `scripts\/fetch-wiktionary-pitch\.sh`/
+	);
 });
 
 test('fetched and local-only audio packs the docs name are accepted', () => {

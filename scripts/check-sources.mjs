@@ -158,11 +158,12 @@ function imagesProblems(root, doc) {
  * Packs a maintainer tool generates into plugins/data, documented before
  * they exist: server/tools/tatoeba writes the example sentence packs from a
  * pinned Tatoeba export, server/tools/wiktionary the character origins from
- * a pinned kaikki.org extract (#202). The docs may name them while they are
+ * a pinned kaikki.org extract (#202) and scripts/fetch-wiktionary-pitch.sh the
+ * Wiktionary pitch accents from the same pin (#451). The docs may name them while they are
  * absent; once generated they are bundled packs and every rule applies, and
  * they must match their tool's pin (generatedProblems).
  */
-export const GENERATED_PACKS = ['zh-sentences-tatoeba', 'ja-sentences-tatoeba', 'han-origins-wiktionary'];
+export const GENERATED_PACKS = ['zh-sentences-tatoeba', 'ja-sentences-tatoeba', 'han-origins-wiktionary', 'wiktionary-pitch'];
 /** The pin file of server/tools/tatoeba. */
 export const TATOEBA_PIN = 'server/tools/tatoeba/pin.json';
 /** The pin file of server/tools/wiktionary. */
@@ -193,6 +194,8 @@ const GENERATORS = [
 	{
 		pin: WIKTIONARY_PIN,
 		build: '`go run ./tools/wiktionary origins`',
+		// The pitch pack (#451) is built from the same pin by a script.
+		builds: { 'wiktionary-pitch': '`scripts/fetch-wiktionary-pitch.sh`' },
 		words: { unpinned: 'does not pin it', pins: 'pins', date: 'date' },
 		states(pin) {
 			const out = {};
@@ -231,7 +234,7 @@ function generatedProblems(root, versions) {
 			} else if (!st.pinned && present) {
 				out.push(`${id}: plugins/data/${id} exists but ${g.pin} ${g.words.unpinned}; run the tool's pin step (or remove the pack)`);
 			} else if (st.pinned && !present) {
-				out.push(`${id}: ${g.pin} ${g.words.pins} ${st.version} but plugins/data/${id} is missing; run ${g.build} and commit the pack`);
+				out.push(`${id}: ${g.pin} ${g.words.pins} ${st.version} but plugins/data/${id} is missing; run ${g.builds?.[id] ?? g.build} and commit the pack`);
 			} else if (st.pinned && versions.get(id) !== st.version) {
 				out.push(`${id}: manifest version "${versions.get(id)}" is not the pinned ${g.words.date} ${st.version}; rebuild the pack`);
 			}
