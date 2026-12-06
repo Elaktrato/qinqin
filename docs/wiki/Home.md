@@ -61,6 +61,7 @@ This wiki has five parts. Pick the one that matches why you are here.
 
 - [Development](Development): running from a checkout, the gates, how the build fits together.
 - [Project layout](Project-layout): what lives where in the repository.
+- [Database schema](Database-schema): every table, column, key, index and trigger after all migrations; generated from the code.
 - [Translating qinqin](Translating-qinqin): the interface catalogue and how a language is added.
 
 ## About this documentation
