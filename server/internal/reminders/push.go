@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"log"
 	"time"
 
 	"qinqin/internal/netguard"
@@ -71,7 +72,7 @@ const KindJournal Kind = "journal"
 
 // SendNotice posts one notification of kind (no count) that opens route to
 // each of the user's subscriptions and reports how many were delivered;
-// gone subscriptions are deleted.
+// failures count and prune like the scheduler's (recordDelivery).
 func SendNotice(ctx context.Context, db *sql.DB, sender PushSender, userID int64, kind Kind, route string, now time.Time) (delivered, total int, err error) {
 	return sendTo(ctx, db, sender, userID, payloadTo(kind, nil, route), now)
 }
@@ -89,12 +90,14 @@ func sendTo(ctx context.Context, db *sql.DB, sender PushSender, userID int64, pa
 	for _, s := range subs {
 		total++
 		serr := sender.Send(ctx, s.sub, payload, webpush.Options{TTL: time.Hour, Urgency: "normal"})
-		switch {
-		case serr == nil:
+		if serr == nil {
 			delivered++
-			_, _ = db.ExecContext(ctx, `UPDATE push_subscriptions SET last_success_at = ?, failures = 0 WHERE id = ?`, now.UTC().Format(time.RFC3339), s.id)
-		case isGone(serr):
-			_, _ = db.ExecContext(ctx, `DELETE FROM push_subscriptions WHERE id = ?`, s.id)
+		}
+		dropped, rerr := recordDelivery(ctx, db, s.id, serr, now)
+		if rerr != nil {
+			log.Printf("reminders: push: recording the delivery user=%d sub=%d: %v", userID, s.id, rerr)
+		} else if dropped && !isGone(serr) {
+			log.Printf("reminders: push subscription dropped after repeated failures user=%d sub=%d", userID, s.id)
 		}
 	}
 	return delivered, total, nil
@@ -108,3 +111,29 @@ func HasSubscriptions(ctx context.Context, db *sql.DB, userID int64) (bool, erro
 }
 
 func isGone(err error) bool { return errors.Is(err, webpush.ErrGone) }
+
+// recordDelivery stores the outcome of one send to a subscription (#407), the
+// same for the scheduler's reminders and the one-off notices: a success sets
+// last_success_at and clears the failure count; a gone endpoint is deleted; any
+// other failure counts, and MaxPushFailures in a row delete the subscription.
+// dropped reports a deletion. The caller decides whether sendErr is the
+// endpoint's fault at all (the scheduler's own deadline is not).
+func recordDelivery(ctx context.Context, db *sql.DB, subID int64, sendErr error, now time.Time) (dropped bool, err error) {
+	switch {
+	case sendErr == nil:
+		_, err = db.ExecContext(ctx, `UPDATE push_subscriptions SET last_success_at = ?, failures = 0 WHERE id = ?`, now.UTC().Format(time.RFC3339), subID)
+		return false, err
+	case isGone(sendErr):
+		_, err = db.ExecContext(ctx, `DELETE FROM push_subscriptions WHERE id = ?`, subID)
+		return err == nil, err
+	}
+	if _, err = db.ExecContext(ctx, `UPDATE push_subscriptions SET failures = failures + 1 WHERE id = ?`, subID); err != nil {
+		return false, err
+	}
+	res, err := db.ExecContext(ctx, `DELETE FROM push_subscriptions WHERE id = ? AND failures >= ?`, subID, MaxPushFailures)
+	if err != nil {
+		return false, err
+	}
+	n, err := res.RowsAffected()
+	return n > 0, err
+}
