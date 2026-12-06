@@ -306,6 +306,30 @@ func TestUpdateApplyProviderRefuses(t *testing.T) {
 	}
 }
 
+// An accepted update whose "sent" state cannot be recorded still answers
+// 202 (the provider has the request), and the failure is logged (#408).
+func TestUpdateApplyMarkSentFailureIsLogged(t *testing.T) {
+	var logs bytes.Buffer
+	log.SetOutput(&logs)
+	t.Cleanup(func() { log.SetOutput(os.Stderr) })
+	e := newApplyEnv(t, "ghcr.io/elaktrato/qinqin:latest", portainerEnv())
+	e.backupNow(t, true)
+	if _, err := e.db.Exec(`CREATE TRIGGER boom BEFORE UPDATE OF state ON update_attempts WHEN NEW.state = 'sent' BEGIN SELECT RAISE(ABORT, 'attempts down'); END`); err != nil {
+		t.Fatal(err)
+	}
+	st, m := getMap(t, e.ts, "POST", "/api/admin/update/apply", e.admin, applyBody(nil))
+	a, _ := m["attempt"].(map[string]any)
+	if st != 202 || a["state"] != "requested" {
+		t.Fatalf("apply = %d %v", st, m)
+	}
+	if !strings.Contains(logs.String(), "as sent") || !strings.Contains(logs.String(), "attempts down") {
+		t.Errorf("the failed record was not logged:\n%s", logs.String())
+	}
+	if strings.Contains(logs.String(), applySecret) {
+		t.Errorf("the log holds the provider's address:\n%s", logs.String())
+	}
+}
+
 func TestUpdateApplyPinnedTag(t *testing.T) {
 	e := newApplyEnv(t, "ghcr.io/elaktrato/qinqin:v0.6.0", portainerEnv())
 	e.backupNow(t, true)

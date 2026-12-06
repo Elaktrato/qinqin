@@ -31,9 +31,10 @@ func EmailOff(ctx context.Context, db *sql.DB, userID int64) error {
 	if _, ok := m["enabled"]; !ok {
 		m["enabled"] = json.RawMessage("false")
 	}
-	ch := map[string]json.RawMessage{}
-	_ = json.Unmarshal(m["channels"], &ch)
-	if ch == nil {
+	// channels that are absent, null or not an object start empty: only
+	// email is written, the other switches read as their default.
+	var ch map[string]json.RawMessage
+	if json.Unmarshal(m["channels"], &ch) != nil || ch == nil {
 		ch = map[string]json.RawMessage{}
 	}
 	ch["email"] = json.RawMessage("false")
