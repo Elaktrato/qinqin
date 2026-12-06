@@ -9,11 +9,12 @@ import (
 	"strconv"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/dbx"
 	"qinqin/internal/workspaces"
 )
 
 // LoadState reads what Plan needs of a user.
-func LoadState(ctx context.Context, q queryer, userID int64) (State, error) {
+func LoadState(ctx context.Context, q dbx.Querier, userID int64) (State, error) {
 	st := State{Features: map[string]bool{}, Marks: map[string]json.RawMessage{}}
 	if err := q.QueryRowContext(ctx, `SELECT interface_language FROM users WHERE id = ?`, userID).Scan(&st.InterfaceLanguage); err != nil {
 		return State{}, fmt.Errorf("defaults: read user %d: %w", userID, err)
@@ -351,7 +352,7 @@ func (s *Store) ApplyExisting(ctx context.Context, actorID int64, groupID *int64
 	return out, nil
 }
 
-func userIDs(ctx context.Context, q queryer, query string, args ...any) ([]int64, error) {
+func userIDs(ctx context.Context, q dbx.Querier, query string, args ...any) ([]int64, error) {
 	rows, err := q.QueryContext(ctx, query, args...)
 	if err != nil {
 		return nil, fmt.Errorf("defaults: list users: %w", err)
@@ -377,7 +378,7 @@ type PendingDeck struct {
 }
 
 // PendingDecks lists a user's pending deck grants, oldest first.
-func PendingDecks(ctx context.Context, q queryer, userID int64) ([]PendingDeck, error) {
+func PendingDecks(ctx context.Context, q dbx.Querier, userID int64) ([]PendingDeck, error) {
 	rows, err := q.QueryContext(ctx, `SELECT workspace_id, value FROM default_marks
 		WHERE user_id = ? AND pending = 1 AND workspace_id IS NOT NULL ORDER BY applied_at, target`, userID)
 	if err != nil {
