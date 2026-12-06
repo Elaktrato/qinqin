@@ -1,8 +1,10 @@
 package fonts_test
 
 import (
+	"bytes"
 	"context"
 	"errors"
+	"log"
 	"os"
 	"slices"
 	"strings"
@@ -254,5 +256,26 @@ func TestCancelledImportLeavesNoSlices(t *testing.T) {
 	}
 	if faces, _ := fonts.Faces(context.Background(), sqlDB); len(faces) != 0 {
 		t.Errorf("faces registered: %+v", faces)
+	}
+}
+
+// A failed import whose clean-up of its stored slices fails too logs that,
+// and still returns the import's own error (#408).
+func TestFailedImportCleanupFailureIsLogged(t *testing.T) {
+	var logs bytes.Buffer
+	log.SetOutput(&logs)
+	t.Cleanup(func() { log.SetOutput(os.Stderr) })
+	sqlDB, store := dbtest.Open(t), t.TempDir()
+	defer fonts.SetAfterStoreHookForTest(func() {
+		if _, err := sqlDB.Exec(`ALTER TABLE font_slices RENAME TO font_slices_gone`); err != nil {
+			t.Error(err)
+		}
+	})()
+	p := writePack(t, "test-sans", sansHans("400", sliceSpec{data: sliceA, rng: "U+20-7E"}))
+	if _, err := fonts.Import(context.Background(), sqlDB, p, store); err == nil {
+		t.Fatal("the import succeeded without its table")
+	}
+	if !strings.Contains(logs.String(), "fonts: import font pack test-sans: remove the stored slices") {
+		t.Errorf("the failed clean-up was not logged:\n%s", logs.String())
 	}
 }

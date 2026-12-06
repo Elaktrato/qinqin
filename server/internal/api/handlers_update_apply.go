@@ -400,6 +400,15 @@ func (s *server) handleApplyUpdate(w http.ResponseWriter, r *http.Request) {
 	s.sendToProvider(w, r, admin, a, target.Version, release)
 }
 
+// markSent records that the provider accepted attempt id. A failure is
+// logged, not answered: the provider already has the request, so the
+// attempt stays "requested" until the new version completes it (#408).
+func (s *server) markSent(ctx context.Context, id int64) {
+	if err := update.MarkSent(ctx, s.db, id); err != nil {
+		log.Printf("update: record attempt %d as sent: %v", id, err)
+	}
+}
+
 // sendToProvider calls the provider in the background and waits up to
 // providerAnswerWait for its answer: an answer decides (2xx sent, else
 // rejected with the kind); no answer yet counts as sent, and a later
@@ -423,7 +432,7 @@ func (s *server) sendToProvider(w http.ResponseWriter, r *http.Request, admin *m
 		}
 		dbctx := context.WithoutCancel(ctx)
 		if err == nil {
-			_ = update.MarkSent(dbctx, s.db, a.ID)
+			s.markSent(dbctx, a.ID)
 			return
 		}
 		kind := failKind(err)
@@ -440,11 +449,11 @@ func (s *server) sendToProvider(w http.ResponseWriter, r *http.Request, admin *m
 			writeError(w, http.StatusBadGateway, "provider_failed", "The deployment provider did not accept the update.", map[string]any{"reason": failKind(err), "attemptId": a.ID})
 			return
 		}
-		_ = update.MarkSent(r.Context(), s.db, a.ID)
+		s.markSent(r.Context(), a.ID)
 	case <-timer.C:
-		_ = update.MarkSent(r.Context(), s.db, a.ID)
+		s.markSent(r.Context(), a.ID)
 	case <-r.Context().Done():
-		_ = update.MarkSent(context.WithoutCancel(r.Context()), s.db, a.ID)
+		s.markSent(context.WithoutCancel(r.Context()), a.ID)
 		writeClientGone(w)
 		return
 	}

@@ -272,9 +272,13 @@ func (s *server) validateAIKey(ctx context.Context, userID int64, spec ai.Provid
 		verr = adapter.Validate(vctx, creds)
 	}
 	// One row per provider call: a fallback to a second call counts twice.
+	// A row that cannot be written is logged, not returned: the key check
+	// went through, and the user is not failed for our bookkeeping (#408).
 	for i := 1; i <= max(calls, 1); i++ {
 		ok := verr == nil || i < calls
-		_ = s.ai.Limiter.Record(ctx, ai.Call{UserID: userID, Kind: "validate", Model: model, Provider: spec.ID, OK: ok})
+		if rerr := s.ai.Limiter.Record(ctx, ai.Call{UserID: userID, Kind: "validate", Model: model, Provider: spec.ID, OK: ok}); rerr != nil {
+			log.Printf("ai: record validate call: %v", rerr)
+		}
 	}
 	if verr != nil {
 		log.Printf("ai validate failed: provider=%s code=%q", spec.ID, ai.Code(verr))

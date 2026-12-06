@@ -115,6 +115,27 @@ func errOf(t *testing.T, resp *http.Response) aiErrBody {
 	return e
 }
 
+// A validation call whose quota row cannot be written is logged and still
+// answers (#408): the key check itself went through, and the user's request
+// is not failed for the server's own bookkeeping.
+func TestValidateQuotaRecordFailureIsLogged(t *testing.T) {
+	var buf bytes.Buffer
+	logSink(t, &buf)
+	ts, sqlDB, tok := aiServer(t, ai.SecretOK)
+	if _, err := sqlDB.Exec(`CREATE TRIGGER boom BEFORE INSERT ON ai_calls BEGIN SELECT RAISE(ABORT, 'ai_calls down'); END`); err != nil {
+		t.Fatal(err)
+	}
+	if resp := putKey(t, ts, tok, "anthropic", map[string]string{"key": aiGoodKey}); resp.StatusCode != http.StatusOK {
+		t.Fatalf("PUT = %d %s", resp.StatusCode, aiBodyOf(t, resp))
+	}
+	if !strings.Contains(buf.String(), "ai: record validate call") || !strings.Contains(buf.String(), "ai_calls down") {
+		t.Errorf("the failed quota record was not logged:\n%s", buf.String())
+	}
+	if strings.Contains(buf.String(), "sk-fake") {
+		t.Errorf("the log names the key:\n%s", buf.String())
+	}
+}
+
 func TestPutKeyPerProvider(t *testing.T) {
 	ts, _, tok := aiServer(t, ai.SecretOK)
 	resp := putKey(t, ts, tok, "anthropic", map[string]string{"key": aiGoodKey})
