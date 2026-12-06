@@ -2,6 +2,7 @@
 // DevTools Input domain (mouse, keys, IME composition) and through Android itself (adb touch), the touch calibration
 // that maps CSS pixels to screen pixels, and a collector for uncaught errors. No Playwright.
 import { adb, dismissAnr, sleep, waitFor } from './lib.mjs';
+import { SAMPLE, SETTLE_INTERVAL, SETTLE_MAX, clickFailure, describeElement, focusFailure, readyToClick } from './settle.mjs';
 
 const J = (s) => JSON.stringify(s);
 
@@ -37,31 +38,61 @@ export const find = {
 		`[...document.querySelectorAll('[role=dialog], dialog[open]')].find((x) => x.getClientRects().length > 0 && ((x.getAttribute('aria-label') || '') + ' ' + x.textContent).includes(${J(label)}))`
 };
 
-/** The box of an element in CSS px after scrolling it to the middle; null when absent. */
-export async function boxOf(cdp, finder) {
-	return cdp.eval(`(() => { const el = ${finder}; if (!el) return null; el.scrollIntoView({ block: 'center', inline: 'center' }); const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; })()`);
-}
-
-/** A real mouse click (trusted events through the DevTools Input domain) at the element's centre. */
+/**
+ * A real mouse click (trusted events through the DevTools Input domain) at the element's centre, once the page holds
+ * still (#445, settle.mjs): the element is in view, its box and the viewport (which the soft keyboard resizes as it
+ * shows and hides) stayed the same over the last samples, and the element itself is under the point. Returns the
+ * sample it clicked by.
+ */
 export async function click(cdp, finder, { timeout = 15_000 } = {}) {
-	const found = await waitFor(`an element to click: ${finder.slice(0, 90)}`, () => boxOf(cdp, finder), { timeout, interval: 250 });
-	await sleep(120); // a scroll or an animation may still be moving it
-	const b = (await boxOf(cdp, finder)) || found;
-	const x = b.x + b.w / 2;
-	const y = b.y + b.h / 2;
-	await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
-	await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', buttons: 1, clickCount: 1 });
-	await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', buttons: 0, clickCount: 1 });
-	return b;
+	const what = finder.slice(0, 90);
+	const until = Date.now() + timeout;
+	const samples = [];
+	let settleBy = null;
+	for (;;) {
+		let s = null;
+		let failed = null;
+		try {
+			s = await cdp.eval(SAMPLE(finder));
+		} catch (err) {
+			failed = err; // a page between documents answers nothing for a moment
+		}
+		samples.push(s);
+		if (s && settleBy === null) settleBy = Date.now() + SETTLE_MAX;
+		if (s && readyToClick(samples, { now: Date.now(), settleBy })) {
+			const x = s.box.x + s.box.w / 2;
+			const y = s.box.y + s.box.h / 2;
+			await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+			await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', buttons: 1, clickCount: 1 });
+			await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', buttons: 0, clickCount: 1 });
+			return s;
+		}
+		if (Date.now() > until) throw new Error(clickFailure(what, s, timeout, failed?.message));
+		await sleep(s ? SETTLE_INTERVAL : 250);
+	}
 }
 
 export const clickNamed = (cdp, label, opts) => click(cdp, find.named(label), opts);
 
-/** Focuses a field the way a person does (click) and returns it focused. */
-export async function focusField(cdp, finder) {
-	await click(cdp, finder);
-	const ok = await waitFor('the field to be focused', () => cdp.eval(`document.activeElement === (${finder})`), { timeout: 5000, interval: 100 });
-	return ok;
+/**
+ * Focuses a field the way a person does (click) and returns once it has focus. The field is looked up afresh on each
+ * check (`finder`), so a field the page re-rendered still counts; when it never gets focus the error says what has
+ * focus and whether the field moved under the click (#445).
+ */
+export async function focusField(cdp, finder, { timeout = 5000 } = {}) {
+	const clicked = await click(cdp, finder);
+	try {
+		return await waitFor('the field to be focused', () => cdp.eval(`(() => { const el = ${finder}; return !!el && document.activeElement === el; })()`), { timeout, interval: 100 });
+	} catch (err) {
+		let state = {};
+		try {
+			state = await cdp.eval(`({ target: (${describeElement})(${finder}), active: (${describeElement})(document.activeElement), hasFocus: document.hasFocus(), now: ${SAMPLE(finder)} })`);
+		} catch (inner) {
+			state = { active: `unknown (${inner.message})` };
+		}
+		const what = state.target && state.target !== 'nothing' ? `the field ${state.target}` : `the field ${finder.slice(0, 90)}`;
+		throw new Error(focusFailure(what, { clicked, ...state }, timeout), { cause: err });
+	}
 }
 
 const KEYS = {
