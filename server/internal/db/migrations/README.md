@@ -2,7 +2,8 @@
 
 Each file here changes the SQLite schema (or the data in it) once. The server carries all of them: they are embedded
 in the binary (`//go:embed migrations/*.sql` in `../db.go`) and the schema of a database is what they add up to.
-(Issue #413 adds a generated `Database-schema` wiki page, `docs/wiki/Database-schema.md`, with the result.)
+The result is generated into the wiki page [Database schema](https://github.com/Elaktrato/qinqin/wiki/Database-schema)
+(`docs/wiki/Database-schema.md`, #413).
 
 ## How they are applied
 
