@@ -18,6 +18,7 @@ This wiki has five parts. Pick the one that matches why you are here.
 - [Settings tour](Settings-tour) and [Appearance and themes](Appearance-and-themes): colour themes, accent, corners, spacing and the hanzi font.
 - [Accounts and sign-in](Accounts-and-sign-in)
 - [Your data: export and restore](Your-data)
+- [Import formats](Import-formats): everything you can bring in (texts, books, dictionaries, decks, backups, themes), with limits and where each lives.
 - [Install as an app and study offline](Install-and-offline)
 - [The Android app](Android): the web app of your own server in a native shell.
 - [Browser add-on](Browser-Add-on): the reader's lookup popup on any web page, in Chrome, Edge and Firefox.
