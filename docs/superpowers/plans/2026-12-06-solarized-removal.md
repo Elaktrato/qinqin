@@ -53,4 +53,16 @@ i18n: no catalogue string names Solarized (theme names come from the theme data)
 
 ## Execution record
 
-(filled at the end)
+- Red first: `Face.contrast.test.ts` (8 failures: both Solarized themes, four tints each), `appearance.test.ts` (3
+  fallback cases), Go `TestRemovedThemesAreNotBuiltIn`, `TestParseChoiceKeepsARemovedTheme`,
+  `TestImportAcceptsAFormerBuiltinID`, `TestListThemes` (fixture with ten packs). All green after the removal.
+- Contract 153 (placeholder): `version.go`, `version/version.json`, `themes-api.json`, README, CHANGELOG.
+- Screenshot baselines: `solarized-light/home.{phone,desktop}.png` removed with the theme; changed on purpose:
+  `qinqin-day/settings.desktop.png` and `qinqin-night/settings.desktop.png` (the light theme list on the Appearance
+  pane loses the Solarized row). No other shot changed.
+- Gates: gofmt 0, go vet ok, go test ./... (only the two known `internal/ai` failures, plus
+  `internal/api` `TestResetConcurrentUsesOneWinner`, a flake that also fails on the base commit, 1 in 80), schemadoc
+  --check ok; npm ci, svelte-kit sync, check (0 errors, 0 warnings), build ok; vitest 1149 files, 20788 passed, 3
+  skipped, no errors; e2e `screenshots` + `theme-editor` + `reading-settings` (Chromium 159) 81 run, the two settings
+  shots red until regenerated, then 76/76 screenshots green; `node --test scripts/*.test.mjs` 418 passed, 0 failed;
+  gen-api-docs --check and check-sources ok.
