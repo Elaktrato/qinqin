@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"qinqin/internal/avatar"
+	"qinqin/internal/dbx"
 	"qinqin/internal/model"
 )
 
@@ -47,17 +48,12 @@ type NewUser struct {
 	EmailVerified bool // an address an admin entered counts as verified
 }
 
-type execQuerier interface {
-	execer
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}
-
 // CreateUserWith inserts nu through ex (a *sql.Tx so the insert can share a
 // transaction with an invite use) and returns the user. ErrUsernameTaken /
 // ErrEmailTaken mark the collisions. A forced change records the
 // session-id watermark in the insert, like ForcePasswordChange does for an
 // existing user (a new user has no sessions to revoke).
-func CreateUserWith(ctx context.Context, ex execer, nu NewUser) (model.User, error) {
+func CreateUserWith(ctx context.Context, ex dbx.Execer, nu NewUser) (model.User, error) {
 	created := now()
 	var verified any
 	if nu.EmailVerified && nu.Email != nil {
@@ -95,7 +91,7 @@ func CreateUserWith(ctx context.Context, ex execer, nu NewUser) (model.User, err
 // norm is the lower-cased form), ignoring user exceptID (0: none). An address
 // another account only typed in is not taken (#325): it belongs to whoever
 // proves it.
-func EmailTaken(ctx context.Context, ex execQuerier, norm string, exceptID int64) (bool, error) {
+func EmailTaken(ctx context.Context, ex dbx.Execer, norm string, exceptID int64) (bool, error) {
 	var one int
 	err := ex.QueryRowContext(ctx, `SELECT 1 FROM users WHERE email_norm = ? AND email_verified_at IS NOT NULL AND id <> ?`, norm, exceptID).Scan(&one)
 	if errors.Is(err, sql.ErrNoRows) {

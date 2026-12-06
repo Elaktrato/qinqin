@@ -11,6 +11,8 @@ import (
 	"time"
 	"unicode"
 	"unicode/utf8"
+
+	"qinqin/internal/dbx"
 )
 
 // Personal access tokens (docs/contracts/auth/tokens-format.json): the
@@ -297,7 +299,7 @@ func RevokeAllTokens(ctx context.Context, sqlDB *sql.DB, userID int64) (int64, e
 
 // revokeTokens deletes every access token of userID in the caller's
 // transaction.
-func revokeTokens(ctx context.Context, ex execer, userID int64) (int64, error) {
+func revokeTokens(ctx context.Context, ex dbx.Execer, userID int64) (int64, error) {
 	res, err := ex.ExecContext(ctx, `DELETE FROM access_tokens WHERE user_id = ?`, userID)
 	if err != nil {
 		return 0, fmt.Errorf("revoke tokens: %w", err)

@@ -1,11 +1,17 @@
-// Command qinqin serves the qinqin Chinese learning platform backend
-// and administers its data.
+// Command qinqin serves the qinqin server (the API and the embedded web app
+// for studying Chinese and Japanese) and administers its data. Every
+// subcommand but backup-decrypt takes --data, the data directory holding the
+// SQLite database (default $QINQIN_DATA or ./data). serve (the default),
+// seed, adduser, recover, secret and maintenance apply the pending
+// migrations of server/internal/db when they open it; backup and doctor
+// never migrate.
 //
 //	qinqin [serve] [--addr :8080] [--data ./data]
-//	qinqin seed    --data <dir> --packs <dir>
+//	qinqin seed    --data <dir> --packs <dir>[,<dir>...]
 //	qinqin adduser --data <dir> --username <name> [--admin]
 //	qinqin recover --data <dir> --username <name> [--enable] [--admin] [--reset-mfa]
 //	qinqin backup  --out <file|-> [--data <dir>] [--only db,books,packs,audio]
+//	qinqin backup-decrypt --key <key file> --in <backup> --out <file|->
 //	qinqin doctor  [--data <dir>] [--packs <dirs>] [--json] [--quick] [--fix] [--remove-orphans]
 //	qinqin secret  status|rotate|forget-unreadable [--data <dir>]
 //	qinqin maintenance on|off|status [--data <dir>] [--message <text>] [--until <time> | --for <duration>]

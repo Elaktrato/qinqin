@@ -9,6 +9,7 @@ import (
 
 	"qinqin/internal/ai"
 	"qinqin/internal/auth"
+	"qinqin/internal/dbx"
 	"qinqin/internal/mail"
 	"qinqin/internal/offsite"
 	"qinqin/internal/reminders"
@@ -65,11 +66,7 @@ func columns(custom map[string]string) []sealedValue {
 // the shape only).
 func sealedColumns() []sealedValue { return columns(nil) }
 
-type querier interface {
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-}
-
-func customProviders(ctx context.Context, q querier) (map[string]string, error) {
+func customProviders(ctx context.Context, q dbx.Querier) (map[string]string, error) {
 	rows, err := q.QueryContext(ctx, `SELECT id, base_url FROM ai_custom_providers`)
 	if err != nil {
 		return nil, err

@@ -18,6 +18,7 @@ This wiki has five parts. Pick the one that matches why you are here.
 - [Settings tour](Settings-tour) and [Appearance and themes](Appearance-and-themes): colour themes, accent, corners, spacing and the hanzi font.
 - [Accounts and sign-in](Accounts-and-sign-in)
 - [Your data: export and restore](Your-data)
+- [Import formats](Import-formats): everything you can bring in (texts, books, dictionaries, decks, backups, themes), with limits and where each lives.
 - [Install as an app and study offline](Install-and-offline)
 - [The Android app](Android): the web app of your own server in a native shell.
 - [Browser add-on](Browser-Add-on): the reader's lookup popup on any web page, in Chrome, Edge and Firefox.
@@ -37,6 +38,7 @@ This wiki has five parts. Pick the one that matches why you are here.
 - [Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)
 - [Backup, recovery and the command line](Admin-backup-and-recovery)
 - [Secrets at rest, rotation and backups](Admin-secrets): where every secret lives, `qinqin secret rotate`, what backups hold.
+- [Cryptography](Cryptography): every algorithm qinqin uses, what is quantum-safe and what is not, and the proxy's post-quantum key exchange.
 - [Data packs on the server](Admin-data-packs): installing and removing packs, data packages, languages.
 - [Upload limits](Admin-upload-limits): the largest file of each upload, what content is accepted, the time allowed, the zip rules.
 - [AI providers and offline OCR](Admin-AI-and-OCR): `QINQIN_SECRET`, allowed providers, custom endpoints, Tesseract.

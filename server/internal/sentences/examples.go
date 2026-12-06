@@ -19,6 +19,7 @@ import (
 	"unicode/utf8"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/dbx"
 	"qinqin/internal/lang"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/model"
@@ -333,11 +334,7 @@ type Generation struct{ RequestID, Level, Provider, Model string }
 
 const draftColumns = `id, entry_id, hanzi, pinyin, translation, level, provider, model, request_id, created_at`
 
-type querier interface {
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-}
-
-func drafts(ctx context.Context, q querier, where string, args ...any) ([]Draft, error) {
+func drafts(ctx context.Context, q dbx.Querier, where string, args ...any) ([]Draft, error) {
 	rows, err := q.QueryContext(ctx, `SELECT `+draftColumns+` FROM example_drafts WHERE `+where+` ORDER BY id`, args...)
 	if err != nil {
 		return nil, fmt.Errorf("read drafts: %w", err)
@@ -404,9 +401,7 @@ func KeptCount(ctx context.Context, sqlDB *sql.DB, userID, entryID int64) (int, 
 	return keptCount(ctx, sqlDB, userID, entryID)
 }
 
-func keptCount(ctx context.Context, q interface {
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}, userID, entryID int64) (int, error) {
+func keptCount(ctx context.Context, q dbx.Querier, userID, entryID int64) (int, error) {
 	var n int
 	err := q.QueryRowContext(ctx, `SELECT COUNT(*) FROM sentences
 		WHERE user_id = ? AND entry_id = ? AND deleted_at IS NULL AND (ai_provider <> '' OR ai_model <> '')`, userID, entryID).Scan(&n)
@@ -438,10 +433,7 @@ type LastRequest struct {
 // generationTTL is how long a generation marker answers a retry.
 const generationTTL = 24 * time.Hour
 
-func storedGeneration(ctx context.Context, q interface {
-	querier
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}, userID, entryID int64, requestID string) (GenerationResult, bool, error) {
+func storedGeneration(ctx context.Context, q dbx.Querier, userID, entryID int64, requestID string) (GenerationResult, bool, error) {
 	r := GenerationResult{RequestID: requestID}
 	err := q.QueryRowContext(ctx, `SELECT dropped, provider, model FROM example_generations
 		WHERE user_id = ? AND entry_id = ? AND request_id = ?`, userID, entryID, requestID).Scan(&r.Dropped, &r.Provider, &r.Model)
@@ -470,7 +462,7 @@ func StoredGeneration(ctx context.Context, sqlDB *sql.DB, userID, entryID int64,
 // g.RequestID is stored already (a retry) nothing is written and the stored
 // answer comes back. Markers older than a day are removed.
 func StoreGeneration(ctx context.Context, sqlDB *sql.DB, userID, entryID int64, g Generation, items []Candidate, dropped int) (GenerationResult, error) {
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return GenerationResult{}, fmt.Errorf("store generation: %w", err)
 	}
@@ -527,12 +519,12 @@ func oneDraft(ctx context.Context, tx *sql.Tx, userID, entryID, draftID int64) (
 // removed in the same transaction. ErrDraftNotFound for a draft that is not
 // the caller's on that entry (or kept already), ErrExamplesFull at the cap.
 func KeepDraft(ctx context.Context, sqlDB *sql.DB, userID, entryID, draftID int64) (model.Sentence, error) {
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return model.Sentence{}, fmt.Errorf("keep draft: %w", err)
 	}
 	defer tx.Rollback()
-	d, err := oneDraft(ctx, tx, userID, entryID, draftID)
+	d, err := oneDraft(ctx, tx.Tx, userID, entryID, draftID)
 	if err != nil {
 		return model.Sentence{}, err
 	}
@@ -594,17 +586,17 @@ func DiscardDraft(ctx context.Context, sqlDB *sql.DB, userID, entryID, draftID i
 	if err := checkReason(reason); err != nil {
 		return err
 	}
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("discard draft: %w", err)
 	}
 	defer tx.Rollback()
-	d, err := oneDraft(ctx, tx, userID, entryID, draftID)
+	d, err := oneDraft(ctx, tx.Tx, userID, entryID, draftID)
 	if err != nil {
 		return err
 	}
 	if reason != "" {
-		if err := report(ctx, tx, userID, entryID, reason, d.Hanzi, d.Pinyin, d.Translation, d.Level, d.Provider, d.Model); err != nil {
+		if err := report(ctx, tx.Tx, userID, entryID, reason, d.Hanzi, d.Pinyin, d.Translation, d.Level, d.Provider, d.Model); err != nil {
 			return err
 		}
 	}

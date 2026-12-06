@@ -8,7 +8,6 @@ package datapkg
 
 import (
 	"context"
-	"database/sql"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -16,6 +15,7 @@ import (
 	"slices"
 	"strings"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
 	"qinqin/internal/packs"
 )
@@ -117,11 +117,6 @@ func (s Spec) LicenseTexts() bool {
 	return true
 }
 
-// Querier is what Plan reads through (*sql.DB or *sql.Tx).
-type Querier interface {
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-}
-
 // registry is where Plan finds the live packs of one package type.
 type registry struct {
 	typ             Type
@@ -161,7 +156,7 @@ var registries = func() []registry {
 // language's lexicon; audio packages are optional. A pack whose id or
 // language does not fit the package id grammar gets no package (no pack
 // imported through the manifest rules has one).
-func Plan(ctx context.Context, q Querier) ([]Spec, error) {
+func Plan(ctx context.Context, q dbx.Querier) ([]Spec, error) {
 	var specs []Spec
 	lexicons := map[string]*Spec{}
 	lex := pack.Lexicon()
@@ -233,7 +228,7 @@ func Plan(ctx context.Context, q Querier) ([]Spec, error) {
 	return specs, nil
 }
 
-func scanPacks(ctx context.Context, q Querier, query string, fn func(packID, name, version, language, license, attribution, notice string) error) error {
+func scanPacks(ctx context.Context, q dbx.Querier, query string, fn func(packID, name, version, language, license, attribution, notice string) error) error {
 	rows, err := q.QueryContext(ctx, query)
 	if err != nil {
 		return fmt.Errorf("datapkg: plan: %w", err)

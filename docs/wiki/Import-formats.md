@@ -1,0 +1,76 @@
+# Import formats
+
+Everything you can bring into qinqin, on one page: what each import takes, its limits and where it lives in the app
+and the API. The details are on the pages linked from each row. The size, type and zip rules that every upload
+shares are on [Upload limits](Admin-upload-limits).
+
+## Books and texts (the Reader)
+
+| What | Formats | Limits | Where | Details |
+|---|---|---|---|---|
+| Your own text | **Paste**, a **file** or a **web address**: plain text (UTF-8, UTF-16 with a byte order mark, Shift_JIS, EUC-JP, GB18030, Big5), subtitles (`.srt`, `.vtt`, `.ass`), an epub, or a web page (HTML) | 20 MiB per paste, file or page; must hold Chinese or Japanese text in the workspace language; one web fetch at a time per person | Reader → **Add your own text** (tabs Paste, File, Web address); `POST /api/library/import` | below |
+| An epub book | `.epub` (a zip) | 20 MiB; the zip at most 2,000 files, 50 MiB per file, 200 MiB unpacked | Reader → **Add an epub**; `POST /api/library/upload` | [Reader](Reader#importing-books) |
+| Aozora Bunko and Project Gutenberg | public-domain works, fetched by the server | one work per request, from an allow-list of hosts; not behind a mandatory outbound proxy | Reader → **Browse graded readers and public-domain texts** (`/reader/sources`); `POST /api/library/sources/{source}/import` | [Reader](Reader#importing-books) |
+| Graded readers | short texts written for qinqin (≈ HSK 1–4, ≈ N5–N3), built into the server | none | the same page, tab **Graded readers** | [Reader](Reader#importing-books) |
+
+**Your own text** (`docs/contracts/library/`, [source](https://github.com/Elaktrato/qinqin/tree/main/docs/contracts/library)):
+the import shows a preview first (title, detected language, format, encoding, length and the first chapters) and
+stores the book only when you confirm. The format comes from the file name's extension, else from the content
+(a zip is an epub, `WEBVTT` is WebVTT, `[Script Info]` is ASS, a numbered timing block is SRT, anything else is
+text); a picture, a PDF or other binary content is refused. A text is split into chapters at heading lines such as
+第一章; subtitles become chapters of ten minutes, one paragraph per cue. A web page is fetched by the server through its
+network guard (no login, at most 20 seconds and 5 redirects; private addresses only when the administrator allows
+them with `QINQIN_IMPORT_ALLOW_PRIVATE`, see [Environment variables](Admin-environment-variables)). Uploading your
+own books and texts needs the group permission **Upload books and texts**; the built-in sources stay available
+without it ([Users and registration](Admin-users-and-registration)).
+
+## Dictionaries
+
+| What | Formats | Limits | Where | Details |
+|---|---|---|---|---|
+| A dictionary for everyone (administrators) | CC-CEDICT (`cedict`), Unihan (`unihan`), JMdict (`jmdict`), KANJIDIC2 (`kanjidic2`), qinqin's own `json`, short meanings (`glosses-json`), and a Yomitan term and kanji dictionary (`yomitan`: the zip as downloaded, no manifest needed) | upload 128 MiB (a pack zip at most 2,000 files and 512 MiB unpacked; a Yomitan zip at most 50,000 files, 256 MiB per bank, 2 GiB in all); larger ones with `qinqin seed` | Settings → Data → **Pack zip**, licence review, **Install**; `POST /api/admin/packs`; `qinqin seed --packs <dir>` | [Data packs on the server](Admin-data-packs#installing-a-pack-from-the-web), [Data pack format](Data-pack-format#types-formats-and-data-files), [A Yomitan dictionary](Data-pack-format#a-yomitan-dictionary-local) |
+| A dictionary for yourself or for a group | a Yomitan zip only | upload 128 MiB, at most 256 MiB unpacked, counted towards your storage; needs the group permission **Add own dictionaries** (for a group: its group admins) | Settings → Data → **My dictionaries**; the group page; `POST /api/account/dictionaries`, `POST /api/groups/{id}/dictionaries` | [For everyone, for a group or just for yourself](Data-pack-format#for-everyone-for-a-group-or-just-for-yourself-318) |
+
+A Yomitan dictionary that holds only frequency or pitch rows is a frequency pack (below), not a dictionary.
+
+## Other data packs (administrators)
+
+Every other kind of data is a pack (a folder, or a zip of one, with a `manifest.json`), installed like a dictionary
+for everyone: frequency lists (a Yomitan frequency dictionary, or `freq.csv` with `term,reading,rank`), level lists,
+example sentences, grammar lessons, character components, stroke order, lemmatizer rules, pictures, courses,
+character origins, colour themes and hanzi/kanji fonts. Audio packs are too large to upload and are installed with
+`qinqin seed` only. The format of each: [Data pack format](Data-pack-format#types-formats-and-data-files); installing:
+[Data packs on the server](Admin-data-packs).
+
+## Flashcards
+
+| What | Formats | Limits | Where | Details |
+|---|---|---|---|---|
+| A shared deck of this server | — (it is already here) | words this server's dictionaries do not have are skipped and listed | Flashcards → **Shared decks** (`/flashcards/shared`) → **Import**; `POST /api/shared-decks/{id}/import` | [Shared decks](Flashcards-decks-limits-vacation#shared-decks) |
+| A deck file from another qinqin server | `.qinqin-deck.json` (**Download deck file** on the other server) | 1 MiB, at most 2,000 words; the words are looked up in this server's dictionaries and the file is not stored | Shared decks → **Import a deck file**; `POST /api/shared-decks/file` | [Moving a deck in and out](Flashcards-decks-limits-vacation#moving-a-deck-in-and-out) |
+| FSRS parameters | the weights as text: 17, 19 or 21 numbers, as Anki shows them | — | Scheduling → **Import / export** (`/study/scheduling`) | [Scheduling page](Scheduling-and-FSRS#scheduling-page) |
+
+**Anki** packages and CSV word lists cannot be imported in this version: cards go out to Anki and spreadsheets
+(**Export…** in the card browser, as `.apkg` or CSV), not in. The Anki import (#60) is being built for v0.11.0.
+
+## Your data and backups
+
+| What | Formats | Limits | Where | Details |
+|---|---|---|---|---|
+| Your personal backup | the zip of **Download my data** (format 2; one made before the plugins were retired, #199, is refused), from this server or another | 128 MiB (2 GiB unpacked, 64 MiB per book), at most 2,000,000 study events, five restore uploads per hour; replaces **all** your data | Settings → Account → **Your data** → **Restore from a backup**; `POST /api/account/restore` | [Restore from a backup](Your-data#restore-from-a-backup) |
+| A whole-server backup (administrators) | the `tar.gz` of **Create server backup** or `qinqin backup` | restored offline: stop, extract into the data volume, start with the same `QINQIN_SECRET` | the server's shell, not the app | [Restoring a server backup](Admin-backup-and-recovery#restoring-a-server-backup-offline) |
+| An off-site backup (administrators) | `qinqin-backup-….tar.gz.age` and its key file `qinqin-backup-key-<id>.age` | decrypted with `qinqin backup-decrypt` (or `age`), then restored as a server backup | any machine with the qinqin binary or image | [Restoring an off-site backup](Admin-backup-and-recovery#restoring-an-off-site-backup) |
+
+## Themes
+
+| What | Formats | Limits | Where | Details |
+|---|---|---|---|---|
+| A theme file | the `.json` of **Download theme file** (colours only, `#rrggbb`) | 256 KiB; opens as a draft, nothing is stored until you save (up to 32 themes) | Settings → Appearance → **Make your own theme** (`/settings/themes`); `POST /api/themes/own/import` | [Your own themes](Appearance-and-themes#your-own-themes) |
+| A theme pack for everyone (administrators) | the zip of **Download as a theme pack** | as any data pack | Settings → Data | [Data packs on the server](Admin-data-packs) |
+
+## Pictures
+
+| What | Formats | Limits | Where | Details |
+|---|---|---|---|---|
+| A photo of a page, read into a journal entry | JPEG, PNG or WebP | 10 MiB, 25 megapixels; stripped of metadata, kept only while the draft is open | Journal → **Upload photo**; `POST /api/journal/photos` | [Photo to entry](Journal-and-AI#photo-to-entry) |
+| Your profile picture | JPEG, PNG or WebP | 5 MiB, 25 megapixels; stored again as a fresh JPEG | Account → **Profile picture** | [Upload limits](Admin-upload-limits) |

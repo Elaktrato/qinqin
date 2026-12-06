@@ -18,6 +18,7 @@ import (
 
 	"qinqin/internal/ai"
 	"qinqin/internal/courses"
+	"qinqin/internal/dbx"
 	"qinqin/internal/lang"
 )
 
@@ -252,7 +253,7 @@ func scanExercise(row scanner) (Exercise, error) {
 const exerciseCols = `id, prompt_key, prompt, answer, annotations, summary, translations, model, provider, created_at`
 
 // ListExercises returns the workspace's exercises, newest first.
-func ListExercises(ctx context.Context, q Querier, userID, workspaceID int64) ([]Exercise, error) {
+func ListExercises(ctx context.Context, q dbx.Execer, userID, workspaceID int64) ([]Exercise, error) {
 	rows, err := q.QueryContext(ctx, `SELECT `+exerciseCols+` FROM translation_exercises WHERE user_id = ? AND workspace_id = ?
 		ORDER BY created_at DESC, id DESC`, userID, workspaceID)
 	if err != nil {
@@ -271,7 +272,7 @@ func ListExercises(ctx context.Context, q Querier, userID, workspaceID int64) ([
 }
 
 // GetExercise returns one exercise; ErrNotFound when it is missing.
-func GetExercise(ctx context.Context, q Querier, userID, workspaceID int64, id string) (Exercise, error) {
+func GetExercise(ctx context.Context, q dbx.Execer, userID, workspaceID int64, id string) (Exercise, error) {
 	e, err := scanExercise(q.QueryRowContext(ctx, `SELECT `+exerciseCols+` FROM translation_exercises WHERE user_id = ? AND workspace_id = ? AND id = ?`,
 		userID, workspaceID, id))
 	if errors.Is(err, sql.ErrNoRows) {
@@ -280,7 +281,7 @@ func GetExercise(ctx context.Context, q Querier, userID, workspaceID int64, id s
 	return e, err
 }
 
-func insertExercise(ctx context.Context, q Querier, userID, workspaceID int64, e Exercise) error {
+func insertExercise(ctx context.Context, q dbx.Execer, userID, workspaceID int64, e Exercise) error {
 	prompt, err := json.Marshal(e.Prompt)
 	if err != nil {
 		return err
@@ -303,7 +304,7 @@ func insertExercise(ctx context.Context, q Querier, userID, workspaceID int64, e
 
 // trimExercises removes the oldest exercises (and their follow-ups) while the
 // workspace holds more than keep.
-func trimExercises(ctx context.Context, q Querier, userID, workspaceID int64, keep int) error {
+func trimExercises(ctx context.Context, q dbx.Execer, userID, workspaceID int64, keep int) error {
 	rows, err := q.QueryContext(ctx, `SELECT id FROM translation_exercises WHERE user_id = ? AND workspace_id = ?
 		ORDER BY created_at DESC, id DESC LIMIT -1 OFFSET ?`, userID, workspaceID, keep)
 	if err != nil {
@@ -337,7 +338,7 @@ func PutExercise(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, 
 	if !ValidExerciseID(e.ID) || PromptSource(e.PromptKey) == "" {
 		return Exercise{}, false, invalid("an exercise needs a ULID and a prompt key.")
 	}
-	tx, err := beginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return Exercise{}, false, fmt.Errorf("journal: put exercise: %w", err)
 	}
@@ -365,7 +366,7 @@ func PutExercise(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, 
 	return e, true, tx.Commit()
 }
 
-func deleteExerciseTx(ctx context.Context, q Querier, userID, workspaceID int64, id string) error {
+func deleteExerciseTx(ctx context.Context, q dbx.Execer, userID, workspaceID int64, id string) error {
 	res, err := q.ExecContext(ctx, `DELETE FROM translation_exercises WHERE user_id = ? AND workspace_id = ? AND id = ?`, userID, workspaceID, id)
 	if err != nil {
 		return fmt.Errorf("journal: delete exercise: %w", err)
@@ -378,7 +379,7 @@ func deleteExerciseTx(ctx context.Context, q Querier, userID, workspaceID int64,
 
 // DeleteExercise removes an exercise and its follow-ups; ErrNotFound when it is missing.
 func DeleteExercise(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, id string) error {
-	tx, err := beginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("journal: delete exercise: %w", err)
 	}
@@ -390,7 +391,7 @@ func DeleteExercise(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int6
 }
 
 // ListDrafts returns the workspace's AI prompt drafts in their order.
-func ListDrafts(ctx context.Context, q Querier, userID, workspaceID int64) ([]Draft, error) {
+func ListDrafts(ctx context.Context, q dbx.Execer, userID, workspaceID int64) ([]Draft, error) {
 	rows, err := q.QueryContext(ctx, `SELECT id, text, language, level, provider, model, created_at FROM translation_prompt_drafts
 		WHERE user_id = ? AND workspace_id = ? ORDER BY seq, id`, userID, workspaceID)
 	if err != nil {
@@ -412,7 +413,7 @@ func ListDrafts(ctx context.Context, q Querier, userID, workspaceID int64) ([]Dr
 // ReplaceDrafts stores the drafts of a new generation in place of the
 // workspace's earlier ones, in one transaction, and answers them.
 func ReplaceDrafts(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, texts []string, language, level, provider, model string) ([]Draft, error) {
-	tx, err := beginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return nil, fmt.Errorf("journal: put drafts: %w", err)
 	}
@@ -435,7 +436,7 @@ func ReplaceDrafts(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64
 }
 
 // exercisedKeys is the set of prompt keys the workspace has exercises of.
-func exercisedKeys(ctx context.Context, q Querier, userID, workspaceID int64) (map[string]bool, error) {
+func exercisedKeys(ctx context.Context, q dbx.Execer, userID, workspaceID int64) (map[string]bool, error) {
 	rows, err := q.QueryContext(ctx, `SELECT DISTINCT prompt_key FROM translation_exercises WHERE user_id = ? AND workspace_id = ?`, userID, workspaceID)
 	if err != nil {
 		return nil, fmt.Errorf("journal: exercised keys: %w", err)
@@ -458,7 +459,7 @@ func exercisedKeys(ctx context.Context, q Querier, userID, workspaceID int64) (m
 // given by two packs, #373), one row is taken whole — the one naming its
 // owner and its translation's id first, then the smallest text — so a
 // prompt's English text always comes with its own translator's credit.
-func tatoebaPrompts(ctx context.Context, q Querier, userID, workspaceID int64, language string, where string, args ...any) ([]Prompt, error) {
+func tatoebaPrompts(ctx context.Context, q dbx.Execer, userID, workspaceID int64, language string, where string, args ...any) ([]Prompt, error) {
 	query := `SELECT credit_id, hanzi, translation, credit_owner, credit_tr_id, credit_tr_owner FROM (
 		SELECT s.credit_id, s.hanzi, s.translation, s.credit_owner, s.credit_tr_id, s.credit_tr_owner,
 			ROW_NUMBER() OVER (PARTITION BY s.credit_id
@@ -495,7 +496,7 @@ func tatoebaPrompts(ctx context.Context, q Querier, userID, workspaceID int64, l
 // courses, line by line, for the units the filter keeps (nil keeps every
 // unit); a text whose English translation has another number of lines than
 // its body gives none.
-func courseLines(ctx context.Context, q Querier, language string, keep func(course, unit string) bool) ([]Prompt, error) {
+func courseLines(ctx context.Context, q dbx.Execer, language string, keep func(course, unit string) bool) ([]Prompt, error) {
 	texts, err := courses.ReadingTexts(ctx, q, language)
 	if err != nil {
 		return nil, err
@@ -523,7 +524,7 @@ func courseLines(ctx context.Context, q Querier, language string, keep func(cour
 }
 
 // courseUnits is the set of (course, unit) the workspace has a course event of.
-func courseUnits(ctx context.Context, q Querier, userID, workspaceID int64) (map[[2]string]bool, error) {
+func courseUnits(ctx context.Context, q dbx.Execer, userID, workspaceID int64) (map[[2]string]bool, error) {
 	rows, err := q.QueryContext(ctx, `SELECT id, ts, type, payload FROM study_events WHERE user_id = ? AND workspace_id = ? AND type = ?`,
 		userID, workspaceID, courses.EventType)
 	if err != nil {
@@ -550,7 +551,7 @@ func courseUnits(ctx context.Context, q Querier, userID, workspaceID int64) (map
 // sentences filed under the words of the workspace's cards (a random choice),
 // or the lines of the course units the workspace has a course event of (in
 // course order). The original is left out.
-func CandidatePrompts(ctx context.Context, q Querier, userID, workspaceID int64, language, source string) ([]Prompt, error) {
+func CandidatePrompts(ctx context.Context, q dbx.Execer, userID, workspaceID int64, language, source string) ([]Prompt, error) {
 	done, err := exercisedKeys(ctx, q, userID, workspaceID)
 	if err != nil {
 		return nil, err
@@ -591,7 +592,7 @@ func CandidatePrompts(ctx context.Context, q Querier, userID, workspaceID int64,
 // workspace's drafts), else from the workspace's latest exercise of the key
 // (the source is gone, or the draft was used). ErrNotFound when neither
 // knows it.
-func ResolvePrompt(ctx context.Context, q Querier, userID, workspaceID int64, language, key string) (ExercisePrompt, error) {
+func ResolvePrompt(ctx context.Context, q dbx.Execer, userID, workspaceID int64, language, key string) (ExercisePrompt, error) {
 	var found []Prompt
 	var err error
 	switch PromptSource(key) {
@@ -675,7 +676,7 @@ func validStoredExercise(e Exercise) bool {
 
 // restoreExercise writes an exercise of a backup when it keeps the live rules
 // and its id is new to the workspace, which has room under MaxExercises.
-func restoreExercise(ctx context.Context, q Querier, userID, workspaceID int64, e Exercise) (bool, error) {
+func restoreExercise(ctx context.Context, q dbx.Execer, userID, workspaceID int64, e Exercise) (bool, error) {
 	if !validStoredExercise(e) {
 		return false, nil
 	}

@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
 )
 
@@ -18,12 +19,6 @@ const DataFile = "course.json"
 
 // ErrNotFound reports an unknown or uninstalled course pack.
 var ErrNotFound = pack.NotFound("course not found")
-
-// Querier is what the readers go through (*sql.DB or *sql.Tx).
-type Querier interface {
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}
 
 // Result describes an import.
 type Result struct {
@@ -80,7 +75,7 @@ func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 	for _, s := range c.Sections {
 		res.Units += len(s.Units)
 	}
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return Result{}, fmt.Errorf("import course pack %s: %w", m.ID, err)
 	}
@@ -103,7 +98,7 @@ func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 // Uninstall soft-deletes the course pack packID (a re-import revives it). Progress events are the learners' and stay.
 // An unknown or already uninstalled pack is ErrNotFound.
 func Uninstall(ctx context.Context, sqlDB *sql.DB, packID string) error {
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("uninstall course pack %s: %w", packID, err)
 	}
@@ -136,7 +131,7 @@ type Pack struct {
 }
 
 // List returns the live course packs by pack id; language "" lists every language.
-func List(ctx context.Context, q Querier, language string) ([]Pack, error) {
+func List(ctx context.Context, q dbx.Querier, language string) ([]Pack, error) {
 	rows, err := q.QueryContext(ctx, `SELECT pack_id, name, version, language, license, attribution, notice, content_hash, course_json
 		FROM course_packs WHERE deleted_at IS NULL AND (? = '' OR language = ?) ORDER BY pack_id`, language, language)
 	if err != nil {
@@ -164,7 +159,7 @@ func List(ctx context.Context, q Querier, language string) ([]Pack, error) {
 }
 
 // get returns the live pack packID with its stored course.json and hash.
-func get(ctx context.Context, q Querier, packID string) (Pack, error) {
+func get(ctx context.Context, q dbx.Querier, packID string) (Pack, error) {
 	var p Pack
 	err := q.QueryRowContext(ctx, `SELECT pack_id, name, version, language, license, attribution, notice, content_hash, course_json
 		FROM course_packs WHERE pack_id = ? AND deleted_at IS NULL`, packID).

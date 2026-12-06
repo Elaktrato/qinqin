@@ -199,11 +199,11 @@ func ParseSettings(raw json.RawMessage) Settings {
 			s.Quiet = nil
 		} else if q := objectOf(raw); q != nil {
 			var qs Quiet
-			_ = json.Unmarshal(raw, &qs)
+			derr := json.Unmarshal(raw, &qs) // a member that does not decode: not understood
 			a, ok1 := parseClock(qs.Start)
 			b, ok2 := parseClock(qs.End)
 			switch {
-			case !ok1 || !ok2:
+			case derr != nil || !ok1 || !ok2:
 			case a == b:
 				s.Quiet = nil
 			default:

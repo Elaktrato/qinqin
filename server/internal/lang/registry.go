@@ -8,6 +8,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"qinqin/internal/dbx"
 )
 
 // The language registry: which languages the server knows and has data
@@ -30,18 +32,6 @@ type Info struct {
 	Name      string
 	Installed bool
 	Kind      string
-}
-
-// Queryer is what the registry reads through: *sql.DB or *sql.Tx.
-type Queryer interface {
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}
-
-// Execer is what the registry writes through: *sql.DB or *sql.Tx.
-type Execer interface {
-	Queryer
-	ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error)
 }
 
 var (
@@ -90,7 +80,7 @@ const installedSQL = `
 
 // Installed returns the languages with installed dictionary data
 // (entries, senses and dictionaries all live), sorted by code, never nil.
-func Installed(ctx context.Context, q Queryer) ([]Info, error) {
+func Installed(ctx context.Context, q dbx.Querier) ([]Info, error) {
 	rows, err := q.QueryContext(ctx, installedSQL)
 	if err != nil {
 		return nil, err
@@ -109,7 +99,7 @@ func Installed(ctx context.Context, q Queryer) ([]Info, error) {
 
 // Known returns every known language sorted by code: the code packs, the
 // languages rows and the installed languages.
-func Known(ctx context.Context, q Queryer) ([]Info, error) {
+func Known(ctx context.Context, q dbx.Querier) ([]Info, error) {
 	byCode := map[string]*Info{}
 	for _, code := range Codes() {
 		byCode[code] = &Info{Code: code, Name: code, Kind: KindCode}
@@ -157,7 +147,7 @@ func Known(ctx context.Context, q Queryer) ([]Info, error) {
 // database: a languages row, installed dictionary data, or any live
 // dictionary, level, frequency, sentence, grammar or audio pack of that
 // language. Code packs are not consulted (Registered).
-func Exists(ctx context.Context, q Queryer, code string) (bool, error) {
+func Exists(ctx context.Context, q dbx.Querier, code string) (bool, error) {
 	var known bool
 	err := q.QueryRowContext(ctx, `
 		SELECT EXISTS (SELECT 1 FROM languages WHERE code = ?1)
@@ -186,12 +176,12 @@ func now() string { return time.Now().UTC().Format(time.RFC3339) }
 
 // AddDataRow stores a languages row for code (name = code) unless one
 // exists. The caller has checked the code.
-func AddDataRow(ctx context.Context, ex Execer, code string) error {
+func AddDataRow(ctx context.Context, ex dbx.Execer, code string) error {
 	_, err := addRow(ctx, ex, code)
 	return err
 }
 
-func addRow(ctx context.Context, ex Execer, code string) (bool, error) {
+func addRow(ctx context.Context, ex dbx.Execer, code string) (bool, error) {
 	res, err := ex.ExecContext(ctx, `
 		INSERT INTO languages (code, name, updated_at) VALUES (?, ?, ?)
 		ON CONFLICT (code) DO NOTHING`, code, code, now())
@@ -206,7 +196,7 @@ func addRow(ctx context.Context, ex Execer, code string) (bool, error) {
 // purpose, as an administrator does, and returns it with whether the row
 // is new. ErrInvalidCode for a malformed code, a BuiltInError for a
 // code-pack language.
-func AddData(ctx context.Context, ex Execer, raw string) (Info, bool, error) {
+func AddData(ctx context.Context, ex dbx.Execer, raw string) (Info, bool, error) {
 	code, valid := ValidCode(raw)
 	if !valid {
 		return Info{}, false, ErrInvalidCode
@@ -339,7 +329,7 @@ func (u Usage) Blockers() string {
 }
 
 // Use counts what depends on code (compared exactly).
-func Use(ctx context.Context, q Queryer, code string) (Usage, error) {
+func Use(ctx context.Context, q dbx.Querier, code string) (Usage, error) {
 	var u Usage
 	err := q.QueryRowContext(ctx, usageSQL, code).Scan(
 		&u.Workspaces, &u.Installed, &u.Levels, &u.Freq, &u.Sentences, &u.Grammar, &u.Audio, &u.Legacy)
@@ -372,7 +362,7 @@ func Use(ctx context.Context, q Queryer, code string) (Usage, error) {
 // The caller serialises Remove with workspaces.Create (the server holds its
 // language lock, langMu, around both): the create checks the language, may
 // add its row and adds the workspace in three statements.
-func Remove(ctx context.Context, ex Execer, code string) error {
+func Remove(ctx context.Context, ex dbx.Execer, code string) error {
 	var stored string
 	err := ex.QueryRowContext(ctx, `
 		SELECT code FROM languages WHERE code = ?1
@@ -419,7 +409,7 @@ type WorkspaceCount struct {
 
 // WorkspaceCounts returns the workspaces per language, sorted by code,
 // never nil.
-func WorkspaceCounts(ctx context.Context, q Queryer) ([]WorkspaceCount, error) {
+func WorkspaceCounts(ctx context.Context, q dbx.Querier) ([]WorkspaceCount, error) {
 	rows, err := q.QueryContext(ctx, `
 		SELECT language, COUNT(*) FROM workspaces GROUP BY language ORDER BY language`)
 	if err != nil {

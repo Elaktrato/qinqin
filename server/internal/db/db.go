@@ -3,6 +3,7 @@
 package db
 
 import (
+	"context"
 	"database/sql"
 	"embed"
 	"fmt"
@@ -194,14 +195,18 @@ func versionOf(name string) string {
 // The version's Go step (goSteps), if any, runs after its SQL in the same
 // transaction.
 func applyMigration(sqlDB *sql.DB, version string, body []byte) error {
-	tx, err := sqlDB.Begin()
+	// Migrations run at startup, on the one connection the pool is held to.
+	// They stay a plain transaction rather than dbx.BeginWrite: migration
+	// code imports no live code (#171, TestMigrationCodeImportsNoLiveCode).
+	ctx := context.Background()
+	tx, err := sqlDB.BeginTx(ctx, nil)
 	if err != nil {
 		return fmt.Errorf("begin migration %s: %w", version, err)
 	}
 	defer tx.Rollback()
 
 	if stmt := strings.TrimSpace(string(body)); stmt != "" {
-		if _, err := tx.Exec(stmt); err != nil {
+		if _, err := tx.ExecContext(ctx, stmt); err != nil {
 			return fmt.Errorf("apply migration %s: %w", version, err)
 		}
 	}
@@ -210,7 +215,7 @@ func applyMigration(sqlDB *sql.DB, version string, body []byte) error {
 			return fmt.Errorf("go step of migration %s: %w", version, err)
 		}
 	}
-	if _, err := tx.Exec(
+	if _, err := tx.ExecContext(ctx,
 		`INSERT INTO schema_migrations (version, updated_at) VALUES (?, ?)`,
 		version, time.Now().UTC().Format(time.RFC3339),
 	); err != nil {

@@ -42,7 +42,7 @@ types. #179 decided against a pack type (its plan's Ruling): the Chinese measure
   not written, and its data rows are skipped (by a `content_hash` column, or by comparing the stored rows and
   passing `Force` when they differ), so a re-import of an unchanged pack changes no row. A changed column or
   data row is stored (`TestReimportOfAChangedPackStoresTheChange`).
-- **Pack transactions take the write lock first** (`BeginWrite`): a transaction that read before writing
+- **Pack transactions take the write lock first** (`dbx.BeginWrite`, #411): a transaction that read before writing
   failed with SQLITE_BUSY when another connection (the data package builder) committed in between.
 - **Local packs** (#299): a registry with `LocalColumn` in the table (dictionaries, frequency) has a `local` column; a
   local pack (a Yomitan dictionary, the server's own copy of a user's file) builds no data package (`Descriptor.NotLocal`
@@ -58,8 +58,8 @@ types. #179 decided against a pack type (its plan's Ruling): the Chinese measure
    shape (`language`, or `languages` as a JSON array; none for `None`), plus its data tables.
 2. **Type package** (a package under `server/internal`, like `server/internal/lemmapack`): `Import` validates
    the manifest type and format, parses the files (`pack.ErrInvalidPack` for a bad pack), begins its
-   transaction with `BeginWrite`, writes the registry row with `UpsertRegistry` and its data rows only when
-   that wrote; `Uninstall` (also in a `BeginWrite` transaction) soft-deletes and answers an unknown pack with
+   transaction with `dbx.BeginWrite`, writes the registry row with `UpsertRegistry` and its data rows only when
+   that wrote; `Uninstall` (also in a `dbx.BeginWrite` transaction) soft-deletes and answers an unknown pack with
    its `NotFound` error. Every value the import stores either is a registry column the upsert compares, or is
    covered by one (a `content_hash` of the data rows), or is compared row by row and passed as `Force`.
 3. **Table row** in `All` (`server/internal/pack/types.go`), at the position the seed order needs, with a

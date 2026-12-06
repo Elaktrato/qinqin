@@ -2,7 +2,8 @@
 
 Every file that reaches the server goes through one intake: the same size caps, type checks, archive rules and
 deadlines for every upload. This page lists them for administrators; the exact rules are the contract
-`docs/contracts/uploads/` ([source](https://github.com/Elaktrato/qinqin/tree/main/docs/contracts/uploads)).
+`docs/contracts/uploads/` ([source](https://github.com/Elaktrato/qinqin/tree/main/docs/contracts/uploads)). What each import accepts, from a
+user's point of view, is on [Import formats](Import-formats).
 
 ## What may be uploaded
 

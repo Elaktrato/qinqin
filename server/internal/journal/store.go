@@ -14,6 +14,7 @@ import (
 	"unicode/utf8"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/dbx"
 )
 
 // The journal's typed storage (migration 044, docs/contracts/journal/): one
@@ -88,14 +89,6 @@ const entryCols = `id, date, title, text, source, created_at, updated_at`
 
 type scanner interface{ Scan(...any) error }
 
-// Querier is what the writes need of a database or a transaction (a restore
-// writes inside its own transaction).
-type Querier interface {
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-	ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error)
-}
-
 func scanEntry(row scanner) (Entry, error) {
 	var e Entry
 	err := row.Scan(&e.ID, &e.Date, &e.Title, &e.Text, &e.Source, &e.CreatedAt, &e.UpdatedAt)
@@ -104,7 +97,7 @@ func scanEntry(row scanner) (Entry, error) {
 
 // ListEntries returns the workspace's entries, newest date first, then the
 // most recently saved first.
-func ListEntries(ctx context.Context, sqlDB Querier, userID, workspaceID int64) ([]Entry, error) {
+func ListEntries(ctx context.Context, sqlDB dbx.Execer, userID, workspaceID int64) ([]Entry, error) {
 	rows, err := sqlDB.QueryContext(ctx, `SELECT `+entryCols+` FROM journal_entries
 		WHERE user_id = ? AND workspace_id = ? ORDER BY date DESC, updated_at DESC, id`, userID, workspaceID)
 	if err != nil {
@@ -123,7 +116,7 @@ func ListEntries(ctx context.Context, sqlDB Querier, userID, workspaceID int64) 
 }
 
 // GetEntry returns one entry, or ErrNotFound.
-func GetEntry(ctx context.Context, sqlDB Querier, userID, workspaceID int64, id string) (Entry, error) {
+func GetEntry(ctx context.Context, sqlDB dbx.Execer, userID, workspaceID int64, id string) (Entry, error) {
 	e, err := scanEntry(sqlDB.QueryRowContext(ctx, `SELECT `+entryCols+` FROM journal_entries
 		WHERE user_id = ? AND workspace_id = ? AND id = ?`, userID, workspaceID, id))
 	if errors.Is(err, sql.ErrNoRows) {
@@ -138,7 +131,7 @@ func GetEntry(ctx context.Context, sqlDB Querier, userID, workspaceID int64, id 
 // PutEntry validates and stores an entry (an InvalidError when the contract
 // refuses it). updatedAt is the server's stamp; createdAt is the first
 // write's (the client's when it sent one, else the server's) and never changes.
-func PutEntry(ctx context.Context, sqlDB Querier, userID, workspaceID int64, e Entry) (Entry, error) {
+func PutEntry(ctx context.Context, sqlDB dbx.Execer, userID, workspaceID int64, e Entry) (Entry, error) {
 	if err := validateEntry(e); err != nil {
 		return Entry{}, err
 	}
@@ -164,7 +157,7 @@ func PutEntry(ctx context.Context, sqlDB Querier, userID, workspaceID int64, e E
 // DeleteEntry removes an entry, its review and its follow-ups; a missing
 // entry is ErrNotFound.
 func DeleteEntry(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, id string) error {
-	tx, err := beginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("journal: delete entry: %w", err)
 	}
@@ -188,7 +181,7 @@ func DeleteEntry(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, 
 }
 
 // GetReview returns the entry's review, or nil when it has none.
-func GetReview(ctx context.Context, sqlDB Querier, userID, workspaceID int64, entryID string) (*Review, error) {
+func GetReview(ctx context.Context, sqlDB dbx.Execer, userID, workspaceID int64, entryID string) (*Review, error) {
 	var (
 		r                          Review
 		annotations, overall, drop string
@@ -216,7 +209,7 @@ func GetReview(ctx context.Context, sqlDB Querier, userID, workspaceID int64, en
 // statement that writes nothing when the entry is gone (ErrNotFound): a review
 // that finishes after its entry was deleted leaves nothing behind. The
 // follow-ups of the earlier review go (a restore writes them after it).
-func PutReview(ctx context.Context, sqlDB Querier, userID, workspaceID int64, r Review) error {
+func PutReview(ctx context.Context, sqlDB dbx.Execer, userID, workspaceID int64, r Review) error {
 	annotations := r.Annotations
 	if annotations == nil {
 		annotations = []Annotation{}
@@ -257,7 +250,7 @@ func PutReview(ctx context.Context, sqlDB Querier, userID, workspaceID int64, r 
 }
 
 // GetSuggestions returns the workspace's topic ideas, or nil.
-func GetSuggestions(ctx context.Context, sqlDB Querier, userID, workspaceID int64) (*Suggestions, error) {
+func GetSuggestions(ctx context.Context, sqlDB dbx.Execer, userID, workspaceID int64) (*Suggestions, error) {
 	var (
 		s     Suggestions
 		items string
@@ -280,7 +273,7 @@ func GetSuggestions(ctx context.Context, sqlDB Querier, userID, workspaceID int6
 }
 
 // PutSuggestions replaces the workspace's topic ideas.
-func PutSuggestions(ctx context.Context, sqlDB Querier, userID, workspaceID int64, s Suggestions) error {
+func PutSuggestions(ctx context.Context, sqlDB dbx.Execer, userID, workspaceID int64, s Suggestions) error {
 	items := s.Items
 	if items == nil {
 		items = []ai.SuggestionItem{}
@@ -301,7 +294,7 @@ func PutSuggestions(ctx context.Context, sqlDB Querier, userID, workspaceID int6
 
 // GetSettings returns the workspace's journal settings, read leniently: none
 // stored gives the defaults, an unknown language reads as "en".
-func GetSettings(ctx context.Context, sqlDB Querier, userID, workspaceID int64) (Settings, error) {
+func GetSettings(ctx context.Context, sqlDB dbx.Execer, userID, workspaceID int64) (Settings, error) {
 	var s Settings
 	err := sqlDB.QueryRowContext(ctx, `SELECT guidance, explanation_language FROM journal_settings
 		WHERE user_id = ? AND workspace_id = ?`, userID, workspaceID).Scan(&s.Guidance, &s.ExplanationLanguage)
@@ -319,7 +312,7 @@ func GetSettings(ctx context.Context, sqlDB Querier, userID, workspaceID int64) 
 }
 
 // PutSettings validates and stores the workspace's journal settings.
-func PutSettings(ctx context.Context, sqlDB Querier, userID, workspaceID int64, s Settings) (Settings, error) {
+func PutSettings(ctx context.Context, sqlDB dbx.Execer, userID, workspaceID int64, s Settings) (Settings, error) {
 	if !slices.Contains(ExplanationLanguages, s.ExplanationLanguage) {
 		return Settings{}, invalid("explanationLanguage must be one of %s.", strings.Join(ExplanationLanguages, ", "))
 	}

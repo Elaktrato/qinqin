@@ -18,6 +18,8 @@ import (
 	"time"
 	"unicode"
 	"unicode/utf8"
+
+	"qinqin/internal/dbx"
 )
 
 var (
@@ -160,9 +162,7 @@ func (s *Store) AreFriends(ctx context.Context, a, b int64) (bool, error) {
 	return n > 0, nil
 }
 
-func count(ctx context.Context, q interface {
-	QueryRowContext(context.Context, string, ...any) *sql.Row
-}, query string, args ...any) (int, error) {
+func count(ctx context.Context, q dbx.Querier, query string, args ...any) (int, error) {
 	var n int
 	err := q.QueryRowContext(ctx, query, args...).Scan(&n)
 	return n, err

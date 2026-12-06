@@ -7,6 +7,7 @@ import (
 	"slices"
 	"testing"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/groups"
 	// The registered content kinds (rules.json "kinds") as the server has them.
 	_ "qinqin/internal/corrections"
@@ -85,7 +86,7 @@ func TestInteractFixture(t *testing.T) {
 					t.Fatal(err)
 				}
 			}
-			w.s.Contact = func(_ context.Context, _ safety.Queryer, id int64) (bool, error) {
+			w.s.Contact = func(_ context.Context, _ dbx.Querier, id int64) (bool, error) {
 				for _, n := range c.NoContact {
 					if ids[n] == id {
 						return false, nil

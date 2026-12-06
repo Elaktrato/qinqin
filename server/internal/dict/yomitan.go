@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/freq"
 	"qinqin/internal/lang"
 	"qinqin/internal/lexicon"
@@ -100,7 +101,7 @@ func importYomitan(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 	if err := registerLanguage(ctx, sqlDB, m); err != nil {
 		return Result{}, err
 	}
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return Result{}, fmt.Errorf("import dictionary %s: %w", m.ID, err)
 	}
@@ -115,7 +116,7 @@ func importYomitan(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 		return Result{Unchanged: true}, nil
 	}
 	store := lexicon.Store{DB: sqlDB}
-	if err := store.RetireSensesTx(ctx, tx, dictID); err != nil {
+	if err := store.RetireSensesTx(ctx, tx.Tx, dictID); err != nil {
 		return Result{}, err
 	}
 	if _, err := tx.ExecContext(ctx, `DELETE FROM dictionary_media WHERE dictionary_id = ?`, dictID); err != nil {
@@ -161,7 +162,7 @@ func importYomitan(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 	nextOrd := map[int64]int{}
 	entries := map[int64]bool{}
 	addSense := func(id int64, sn lexicon.Sense) error {
-		if err := store.AppendSenseTx(ctx, tx, id, dictID, nextOrd[id], sn); err != nil {
+		if err := store.AppendSenseTx(ctx, tx.Tx, id, dictID, nextOrd[id], sn); err != nil {
 			return err
 		}
 		nextOrd[id]++
@@ -173,7 +174,7 @@ func importYomitan(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 		if mediaErr != nil {
 			return mediaErr
 		}
-		id, err := yomitanHeadword(ctx, tx, store, pk, readingType, m, t, heads)
+		id, err := yomitanHeadword(ctx, tx.Tx, store, pk, readingType, m, t, heads)
 		if err != nil {
 			return err
 		}
@@ -193,14 +194,14 @@ func importYomitan(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 		if len(k.Glosses) == 0 && len(k.Info) == 0 {
 			return nil
 		}
-		id, ok, err := store.EntryIDTx(ctx, tx, m.Language, "character", k.Character)
+		id, ok, err := store.EntryIDTx(ctx, tx.Tx, m.Language, "character", k.Character)
 		if err != nil {
 			return err
 		}
 		if !ok { // a character no other pack has: local, keyed like the file's words
 			e := bareCharacter(m.Language, k.Character)
 			e.Key = lexicon.LocalCharacterKey(m.ID, k.Character)
-			if id, err = store.PutTx(ctx, tx, e, 0); err != nil {
+			if id, err = store.PutTx(ctx, tx.Tx, e, 0); err != nil {
 				return err
 			}
 		}
@@ -223,7 +224,7 @@ func importYomitan(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 
 	fm := m
 	fm.Type, fm.Format = pack.TypeFrequency, pack.FormatYomitanFreq
-	if _, err := freq.ImportLocalYomitanTx(ctx, tx, fm, p.Dir); err != nil {
+	if _, err := freq.ImportLocalYomitanTx(ctx, tx.Tx, fm, p.Dir); err != nil {
 		return Result{}, err
 	}
 	if err := tx.Commit(); err != nil {

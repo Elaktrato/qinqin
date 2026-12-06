@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+
+	"qinqin/internal/dbx"
 )
 
 // ErrAuditDetail marks an audit event whose detail could hold a secret.
@@ -92,7 +94,7 @@ func checkAuditDetail(d map[string]any) error {
 
 // Audit writes e through ex (a *sql.DB or a *sql.Tx, so a state change and
 // its audit row can commit together).
-func Audit(ctx context.Context, ex execer, e AuditEvent) error {
+func Audit(ctx context.Context, ex dbx.Execer, e AuditEvent) error {
 	if err := checkAuditDetail(e.Detail); err != nil {
 		return err
 	}

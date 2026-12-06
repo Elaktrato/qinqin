@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"golang.org/x/text/unicode/norm"
+	"qinqin/internal/dbx"
 	"qinqin/internal/model"
 	"strings"
 	"unicode"
@@ -51,7 +52,7 @@ func PolicyRules(err error) []string {
 // CheckNewPassword applies the stored policy, with the installed
 // common-password list (nil: none), to a new password (register, admin
 // create, change, reset, CLI). Existing passwords are grandfathered.
-func CheckNewPassword(ctx context.Context, ex querier, common *CommonPasswords, username, password string) error {
+func CheckNewPassword(ctx context.Context, ex dbx.Querier, common *CommonPasswords, username, password string) error {
 	p, err := LoadPasswordPolicy(ctx, ex)
 	if err != nil {
 		return err

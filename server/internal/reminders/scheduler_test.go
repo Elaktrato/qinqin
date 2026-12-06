@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"strings"
 	"sync"
 	"testing"
@@ -253,6 +254,39 @@ func TestAFailedSendIsNotRetriedAndLogsNoAddress(t *testing.T) {
 		if strings.Contains(l, "ann@example.org") {
 			t.Errorf("address logged: %s", l)
 		}
+	}
+}
+
+// A delivery whose outcome cannot be written is logged for each channel;
+// the claim still stops a second send (#408).
+func TestAnOutcomeThatCannotBeWrittenIsLogged(t *testing.T) {
+	var logs []string
+	w := newWorld(t, everything)
+	w.s.Logf = func(f string, a ...any) { logs = append(logs, fmt.Sprintf(f, a...)) }
+	AddSubscription(context.Background(), w.db, w.user, NewSubscription{Endpoint: "https://push.example/a", P256dh: make([]byte, 65), Auth: make([]byte, 16)}, w.now)
+	if _, err := w.db.Exec(`CREATE TRIGGER boom BEFORE UPDATE OF outcome ON reminder_deliveries BEGIN SELECT RAISE(ABORT, 'deliveries down'); END`); err != nil {
+		t.Fatal(err)
+	}
+	w.s.Tick(context.Background())
+	if len(w.mail.sent) != 1 || len(w.push.got) != 3 {
+		t.Fatalf("mail %d push %d", len(w.mail.sent), len(w.push.got))
+	}
+	var email, push int
+	for _, l := range logs {
+		if strings.Contains(l, "deliveries down") {
+			switch {
+			case strings.Contains(l, "channel=email"):
+				email++
+			case strings.Contains(l, "channel=push"):
+				push++
+			}
+		}
+		if strings.Contains(l, "ann@example.org") {
+			t.Errorf("address logged: %s", l)
+		}
+	}
+	if email != 3 || push != 3 {
+		t.Errorf("logged email %d push %d, want 3 each: %q", email, push, logs)
 	}
 }
 
