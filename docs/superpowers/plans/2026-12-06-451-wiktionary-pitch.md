@@ -101,4 +101,17 @@ from wiktextract's code, not from the file. The extractor is built and tested ag
 
 ## Execution record
 
-(filled at the end)
+- Tasks 1–5 done, one commit each; `origin/develop` (73dc2634, v0.11.0) merged in before the gates.
+- Test-first: the extractor tests (`scripts/prepare-wiktionary-pitch.test.mjs`) were seen failing (no module), the
+  check-sources rule (`wiktionary-pitch` in `GENERATED_PACKS`, its own build hint) and the shipped-pin test
+  (`server/tools/wiktionary`, the `Japanese` extract) were seen failing before the change. The combination test
+  (`internal/pitch` `TestUniDicFirstWiktionaryFillsTheGaps`) passed when written: it pins #182's existing rule (Ruling
+  6), no code changed. The fetch-script tests were written with the script.
+- Fixture run: 18 lines, 16 Japanese entries, 19 accent values, 14 taken, 5 dropped (marks 1, mark-first 1,
+  mark-in-mora 1, not-kana 1, term 1), 11 rows; the same gzip bytes twice.
+- Checked by hand (not committed): the pack the fetch script builds from the fixture, together with the bundled
+  `unidic-pitch`, installed by `go run ./cmd/qinqin seed --data <scratch> --packs <scratch>`: both packs registered
+  (`wiktionary-pitch` 11 rows, version = extract date, licence CC BY-SA 4.0).
+- Not verified: the real kaikki.org extract (blocked here), so neither the real counts nor the real `sounds` shape;
+  no pack committed (Ruling 7, Local follow-up).
+- No contract, API, web or i18n change.
