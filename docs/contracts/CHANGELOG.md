@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #449 — health: the proxy's post-quantum key exchange (contract 153)
+
+- **`health/`**: a new check `settings.postQuantum` after `settings.proxy`: a TLS handshake with the public https
+  address reads the key exchange the reverse proxy chose. Codes `ok`, `noPublicUrl` and `plainHttp` (ok: not checked),
+  `classical` and `oldTls` (warning), `unreachable` (problem, `params.reason`). Every `fix` gains `docs`: a page of the
+  project wiki with its anchor (`Admin-hardening#post-quantum-key-exchange-at-the-proxy`), or `""`. `report.json`'s
+  `checks` and `answer` show both.
+
 ## #364 and #365, part 2 — the rest of Community: the profile's Shared part, mnemonics for your words, a push for challenge phases (contract 152)
 
 - **`profiles/`**: a sixth part `shared` (the decks and named mnemonics a person shared), default `me`; `PUT

@@ -209,6 +209,12 @@ func checkSettings(ctx context.Context, env Env, r *Report) {
 		}
 		return nil
 	})
+
+	stored := ""
+	if cfgErr == nil && cfg != nil {
+		stored = cfg.PublicURL
+	}
+	checkPostQuantum(ctx, env, r, stored)
 }
 
 // truthy reports 1 or true, as serve reads QINQIN_SMTP_ALLOW_PRIVATE.
