@@ -10,6 +10,7 @@
 	"account.emailChange.changeTitle": "Heading of the pending address change on the account screen (#378). {address} is the new address.",
 	"account.emailChange.oldDone": "{address} is the current (old) address.",
 	"account.emailChange.oldWaiting": "{address} is the current (old) address, which must agree to the change.",
+	"account.emailChange.stillRequired": "The public /email-change page (the old address's link), after Agree on a pending removal of the address: an administrator made email addresses required since the removal was asked for, so the server did not remove it and cancelled the removal (#448). Shown as an error line above the buttons.",
 	"account.linked.lastUsed": "{when} is a relative time such as \"5 minutes ago\". Part of a line joined with \" · \".",
 	"account.linked.linkOf": "Screen reader label of the Link button of one service.",
 	"account.linked.neverUsed": "Part of a line joined with \" · \".",

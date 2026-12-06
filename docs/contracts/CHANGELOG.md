@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #447 and #448 — the removal notice, and a removal the email policy no longer allows (contract 154)
+
+- **`auth/email-change.json`**: new case `confirm_required`. A removal of a confirmed address completes when the old
+  address agrees, up to 24 hours later; when an administrator set the email policy to "required" in between,
+  `POST /api/auth/email-change/confirm` does not remove it: the pending removal is cancelled (audit
+  `email_change_cancelled`, reason `policy`) and the link answers `422 email_required`. A client shows that the
+  removal was cancelled because the server now requires an address.
+- **Mail**: a new kind `email_removed` (`mail.emailRemoved.*`): the old address is told that it was removed (no link,
+  no code), instead of the "address changed" notice, when a removal completes and when an unconfirmed address is
+  removed directly.
+
 ## v0.11.0 follow-up — the Solarized themes removed (contract 153)
 
 - **`themes/`**: the built-in pack `solarized` (`solarized-light`, `solarized-dark`) is gone: the initial on a face

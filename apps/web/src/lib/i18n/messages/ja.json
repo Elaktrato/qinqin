@@ -87,6 +87,7 @@
 	"account.emailChange.removeStarted": "現在のアドレスに送信したリンクを開いて、削除を承認してください。",
 	"account.emailChange.removeTitle": "アドレスの削除手続き中",
 	"account.emailChange.started": "両方のアドレスで変更を確認してください。現在のアドレスにはリンクを、新しいアドレスにはコードを送信しました。",
+	"account.emailChange.stillRequired": "このサーバーではメールアドレスが必須になったため、削除できません。削除の手続きは取り消されました。",
 	"account.emailChange.title": "メールアドレスの変更",
 	"account.field.password": "パスワード",
 	"account.field.yourPassword": "パスワード",

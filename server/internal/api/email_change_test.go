@@ -262,11 +262,69 @@ func TestRemovingAConfirmedAddressNeedsTheOldAddress(t *testing.T) {
 	if a, _ := e.myEmail(t, bob); a != "old@example.org" {
 		t.Errorf("removed before consent: %q", a)
 	}
-	if st, out := e.linkCall(t, "confirm", linkToken(t, mails[0])); st != 200 || out["status"] != "changed" {
+	token := linkToken(t, mails[0])
+	if st, out := e.linkCall(t, "confirm", token); st != 200 || out["status"] != "changed" {
 		t.Errorf("confirm = %d %v", st, out)
 	}
 	if a, ok := e.myEmail(t, bob); a != "" || ok {
 		t.Errorf("address after removal = %q %v", a, ok)
+	}
+	// #447: the old address is told that it was removed (not "changed", and
+	// nothing about a new address), without a link or the token.
+	mails = e.waitMails(t, 2)
+	e.noMoreMails(t, 2)
+	notice := mails[1]
+	if notice.To != "old@example.org" || !strings.Contains(notice.Subject, "was removed") ||
+		strings.Contains(notice.Body, "new address") || strings.Contains(notice.Body, token) || strings.Contains(notice.Body, "http") {
+		t.Errorf("removal notice = %+v", notice)
+	}
+}
+
+// #447: removing an unconfirmed address (directly, it never was a recovery
+// channel) tells the old address with the same removal notice.
+func TestRemovingAnUnconfirmedAddressSendsTheRemovalNotice(t *testing.T) {
+	e := newMailEnv(t, mailOpts{configure: true})
+	setAuthSetting(t, e.db, "email_policy", "optional")
+	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
+	e.putEmail(t, bob, map[string]any{"email": "first@example.org", "currentPassword": bobPassword})
+	e.waitMails(t, 1) // the code for first@
+	st, v, _ := e.putEmail(t, bob, map[string]any{"email": nil, "currentPassword": bobPassword})
+	if st != 200 || v.Email != nil || v.EmailChange != nil {
+		t.Fatalf("direct removal = %d %+v", st, v)
+	}
+	mails := e.waitMails(t, 2)
+	e.noMoreMails(t, 2)
+	if m := mails[1]; m.To != "first@example.org" || !strings.Contains(m.Subject, "was removed") || strings.Contains(m.Body, "new address") {
+		t.Errorf("removal notice = %+v", m)
+	}
+}
+
+// #448: a removal waits up to a day for the old address; when an
+// administrator made addresses required meanwhile, the link's confirmation
+// does not remove it: the change is dropped and the page is told why.
+func TestARemovalIsRefusedWhenAddressesBecameRequired(t *testing.T) {
+	e, bob := newBob(t)
+	if st, _, _ := e.putEmail(t, bob, map[string]any{"email": nil, "currentPassword": bobPassword}); st != 200 {
+		t.Fatalf("remove = %d", st)
+	}
+	token := linkToken(t, e.waitMails(t, 1)[0])
+	setAuthSetting(t, e.db, "email_policy", "required")
+	st, out := e.linkCall(t, "confirm", token)
+	if st != 422 || out["error"] != "email_required" {
+		t.Fatalf("confirm under required = %d %v", st, out)
+	}
+	if a, ok := e.myEmail(t, bob); a != "old@example.org" || !ok {
+		t.Errorf("address after the refusal = %q %v", a, ok)
+	}
+	if p := e.pendingChange(t, bob); p != nil {
+		t.Errorf("pending after the refusal = %+v", p)
+	}
+	if st, out := e.linkCall(t, "cancel", token); st != 400 || out["error"] != "token_invalid" {
+		t.Errorf("link after the refusal = %d %v", st, out)
+	}
+	e.noMoreMails(t, 1) // nothing was removed, so nobody is told it was
+	if auditCount(t, e, "email_changed") != 0 || auditCount(t, e, "email_change_cancelled") != 1 {
+		t.Error("audit rows")
 	}
 }
 
@@ -449,6 +507,14 @@ func TestEmailChangeContractFixturesMatchTheServer(t *testing.T) {
 	third := e.waitMails(t, 7)
 	call("confirm_waiting", "POST", "/api/auth/email-change/confirm", "", map[string]any{"token": linkToken(t, mailTo(third[5:], "new@example.org")[0])})
 	call("session_cancel", "DELETE", "/api/account/email/change", bob, nil)
+	// A removal whose completion the policy no longer allows (#448); carla's,
+	// since bob has used his three requests of the hour.
+	e.confirmAddress(t, "carla", "carla@example.org")
+	e.putEmail(t, carla, map[string]any{"email": nil, "currentPassword": "Secret-pass-1-carla"})
+	again := linkToken(t, e.waitMails(t, 8)[7])
+	setAuthSetting(t, e.db, "email_policy", "required")
+	call("confirm_required", "POST", "/api/auth/email-change/confirm", "", map[string]any{"token": again})
+	setAuthSetting(t, e.db, "email_policy", "optional")
 	e.db.Exec(`DELETE FROM smtp_settings`)
 	call("mail_unavailable", "PUT", "/api/account/email", bob, map[string]any{"email": "fourth@example.org", "currentPassword": bobPassword})
 	for name, raw := range fx {
