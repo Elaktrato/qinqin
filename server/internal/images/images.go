@@ -27,6 +27,7 @@ import (
 	"slices"
 	"strings"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
 )
 
@@ -134,7 +135,7 @@ func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 	slices.Sort(langs)
 	langsJSON, _ := json.Marshal(langs)
 
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return Result{}, fmt.Errorf("import images pack %s: %w", m.ID, err)
 	}
@@ -181,7 +182,7 @@ func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 // rows, in one transaction. An unknown or already uninstalled pack is
 // ErrNotFound.
 func Uninstall(ctx context.Context, sqlDB *sql.DB, packID string) error {
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("uninstall images pack %s: %w", packID, err)
 	}

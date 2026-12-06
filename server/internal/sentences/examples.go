@@ -19,6 +19,7 @@ import (
 	"unicode/utf8"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/dbx"
 	"qinqin/internal/lang"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/model"
@@ -470,7 +471,7 @@ func StoredGeneration(ctx context.Context, sqlDB *sql.DB, userID, entryID int64,
 // g.RequestID is stored already (a retry) nothing is written and the stored
 // answer comes back. Markers older than a day are removed.
 func StoreGeneration(ctx context.Context, sqlDB *sql.DB, userID, entryID int64, g Generation, items []Candidate, dropped int) (GenerationResult, error) {
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return GenerationResult{}, fmt.Errorf("store generation: %w", err)
 	}
@@ -527,12 +528,12 @@ func oneDraft(ctx context.Context, tx *sql.Tx, userID, entryID, draftID int64) (
 // removed in the same transaction. ErrDraftNotFound for a draft that is not
 // the caller's on that entry (or kept already), ErrExamplesFull at the cap.
 func KeepDraft(ctx context.Context, sqlDB *sql.DB, userID, entryID, draftID int64) (model.Sentence, error) {
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return model.Sentence{}, fmt.Errorf("keep draft: %w", err)
 	}
 	defer tx.Rollback()
-	d, err := oneDraft(ctx, tx, userID, entryID, draftID)
+	d, err := oneDraft(ctx, tx.Tx, userID, entryID, draftID)
 	if err != nil {
 		return model.Sentence{}, err
 	}
@@ -594,17 +595,17 @@ func DiscardDraft(ctx context.Context, sqlDB *sql.DB, userID, entryID, draftID i
 	if err := checkReason(reason); err != nil {
 		return err
 	}
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("discard draft: %w", err)
 	}
 	defer tx.Rollback()
-	d, err := oneDraft(ctx, tx, userID, entryID, draftID)
+	d, err := oneDraft(ctx, tx.Tx, userID, entryID, draftID)
 	if err != nil {
 		return err
 	}
 	if reason != "" {
-		if err := report(ctx, tx, userID, entryID, reason, d.Hanzi, d.Pinyin, d.Translation, d.Level, d.Provider, d.Model); err != nil {
+		if err := report(ctx, tx.Tx, userID, entryID, reason, d.Hanzi, d.Pinyin, d.Translation, d.Level, d.Provider, d.Model); err != nil {
 			return err
 		}
 	}

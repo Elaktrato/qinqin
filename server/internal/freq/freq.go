@@ -25,6 +25,7 @@ import (
 	"strconv"
 	"strings"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/intake"
 	"qinqin/internal/pack"
 )
@@ -111,12 +112,12 @@ func Import(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, error) {
 	if err != nil {
 		return Result{}, fmt.Errorf("%w: frequency pack %s: %w", pack.ErrInvalidPack, m.ID, err)
 	}
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return Result{}, fmt.Errorf("import frequency pack %s: %w", m.ID, err)
 	}
 	defer tx.Rollback()
-	result, err := write(ctx, tx, m, rows, false)
+	result, err := write(ctx, tx.Tx, m, rows, false)
 	if err != nil {
 		return Result{}, err
 	}
@@ -538,7 +539,7 @@ var ErrNotFound = pack.NotFound("freq: pack not found")
 // one transaction. The pack keeps its priority (ord), so a reinstall takes
 // its old place. An unknown or already uninstalled pack returns ErrNotFound.
 func Uninstall(ctx context.Context, sqlDB *sql.DB, packID string) error {
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("uninstall frequency pack %s: %w", packID, err)
 	}
