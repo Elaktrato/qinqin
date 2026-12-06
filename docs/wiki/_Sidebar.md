@@ -34,6 +34,7 @@
 - [Appearance and themes](Appearance-and-themes)
 - [Accounts and sign-in](Accounts-and-sign-in)
 - [Your data](Your-data)
+- [Import formats](Import-formats)
 - [Install and offline](Install-and-offline)
 - [The Android app](Android)
 - [Browser add-on](Browser-Add-on)
