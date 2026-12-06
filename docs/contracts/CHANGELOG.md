@@ -8,8 +8,9 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 ## #449 — health: the proxy's post-quantum key exchange (contract 155)
 
 - **`health/`**: a new check `settings.postQuantum` after `settings.proxy`: a TLS handshake with the public https
-  address reads the key exchange the reverse proxy chose. Codes `ok`, `noPublicUrl` and `plainHttp` (ok: not checked),
-  `classical` and `oldTls` (warning), `unreachable` (problem, `params.reason`). Every `fix` gains `docs`: a page of the
+  address reads the key exchange the reverse proxy chose. Codes `ok`, `noPublicUrl`, `plainHttp` and `privateAddress` (ok: not
+  checked; for `privateAddress` nothing is dialled: the host is or resolves only to a loopback, private or link-local
+  address), `classical`, `oldTls` and `unreachable` (warning; `unreachable` with `params.reason`). Every `fix` gains `docs`: a page of the
   project wiki with its anchor (`Admin-hardening#post-quantum-key-exchange-at-the-proxy`), or `""`. `report.json`'s
   `checks` and `answer` show both.
 

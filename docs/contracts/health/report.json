@@ -21,7 +21,7 @@
     { "id": "settings.push", "codes": { "ok": "ok", "notCreated": "ok", "unavailable": "warning", "unsealable": "problem" } },
     { "id": "settings.publicUrl", "codes": { "ok": "ok", "missing": "warning", "mismatch": "warning" } },
     { "id": "settings.proxy", "codes": { "ok": "ok", "cliOnly": "ok", "untrusted": "warning" } },
-    { "id": "settings.postQuantum", "codes": { "ok": "ok", "noPublicUrl": "ok", "plainHttp": "ok", "classical": "warning", "oldTls": "warning", "unreachable": "problem" } },
+    { "id": "settings.postQuantum", "codes": { "ok": "ok", "noPublicUrl": "ok", "plainHttp": "ok", "privateAddress": "ok", "classical": "warning", "oldTls": "warning", "unreachable": "warning" } },
     { "id": "storage.disk", "codes": { "ok": "ok", "low": "warning", "critical": "problem" } },
     { "id": "storage.orphans", "codes": { "ok": "ok", "orphans": "warning", "strays": "warning" } },
     { "id": "storage.backup", "codes": { "ok": "ok", "none": "warning", "old": "warning" } },

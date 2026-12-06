@@ -6,6 +6,7 @@ import (
 	"crypto/x509"
 	"errors"
 	"net"
+	"net/netip"
 	"net/url"
 	"syscall"
 	"time"
@@ -41,11 +42,11 @@ func publicAddress(env Env, stored string) string {
 
 // checkPostQuantum (#449): a TLS handshake with the public https address,
 // with the server's own client settings (Go's defaults: TLS 1.2 or 1.3, the
-// hybrid X25519MLKEM768 offered first) through the network guard, reads the
-// key exchange the reverse proxy chose. Nothing is sent after the handshake.
-// The guard admits private addresses here (the public address is the
-// administrator's own, often on the LAN) but never link-local or metadata
-// ones.
+// hybrid X25519MLKEM768 offered first) through the network guard unchanged,
+// reads the key exchange the reverse proxy chose. Nothing is sent after the
+// handshake. A host on loopback, a private network, link-local or a metadata
+// address is not checked and nothing is dialled; a failed handshake is a
+// warning (the server may not reach its own public name from inside).
 func checkPostQuantum(ctx context.Context, env Env, r *Report, stored string) {
 	check(r, CheckPostQuantum, "", nil, func(c *collector) error {
 		public := publicAddress(env, stored)
@@ -68,9 +69,14 @@ func checkPostQuantum(ctx context.Context, env Env, r *Report, stored string) {
 		if port == "" {
 			port = "443"
 		}
-		state, err := handshake(ctx, env, net.JoinHostPort(u.Hostname(), port), u.Hostname())
+		state, err := handshake(ctx, env, u.Hostname(), port)
+		if errors.Is(err, errPrivateAddress) {
+			c.add("privateAddress", OK, map[string]any{"host": host}, nil,
+				"Not checked: %s is on loopback, a private network or another address the server does not connect to.", host)
+			return nil
+		}
 		if err != nil {
-			c.add("unreachable", Problem, map[string]any{"host": host, "reason": failReason(err)}, nil,
+			c.add("unreachable", Warning, map[string]any{"host": host, "reason": failReason(err)}, nil,
 				"The TLS handshake with %s failed (%s), so the proxy's key exchange could not be checked.", host, short(err.Error()))
 			return nil
 		}
@@ -95,25 +101,61 @@ func checkPostQuantum(ctx context.Context, env Env, r *Report, stored string) {
 	})
 }
 
-// handshake connects to addr and completes a TLS handshake for serverName.
-func handshake(ctx context.Context, env Env, addr, serverName string) (tls.ConnectionState, error) {
+// errPrivateAddress: the public host is, or resolves only to, addresses the
+// network guard refuses without private targets allowed.
+var errPrivateAddress = errors.New("private address")
+
+// handshake connects to host:port and completes a TLS handshake for host.
+// Without env.Dial (a test hook) the host is resolved first: when it is or
+// resolves only to loopback, private, link-local or other refused addresses
+// nothing is dialled (errPrivateAddress); otherwise the network guard's
+// dialer, private targets not allowed, connects.
+func handshake(ctx context.Context, env Env, host, port string) (tls.ConnectionState, error) {
 	ctx, cancel := context.WithTimeout(ctx, probeLimit)
 	defer cancel()
 	dial := env.Dial
 	if dial == nil {
-		dial = netguard.DialContext(netguard.GuardPolicy{AllowPrivate: true}, nil)
+		if err := publicHost(ctx, host); err != nil {
+			return tls.ConnectionState{}, err
+		}
+		dial = netguard.DialContext(netguard.GuardPolicy{}, nil)
 	}
-	conn, err := dial(ctx, "tcp", addr)
+	conn, err := dial(ctx, "tcp", net.JoinHostPort(host, port))
 	if err != nil {
 		return tls.ConnectionState{}, err
 	}
 	defer conn.Close()
-	tc := tls.Client(conn, &tls.Config{MinVersion: tls.VersionTLS12, RootCAs: env.RootCAs, ServerName: serverName})
+	tc := tls.Client(conn, &tls.Config{MinVersion: tls.VersionTLS12, RootCAs: env.RootCAs, ServerName: host})
 	if err := tc.HandshakeContext(ctx); err != nil {
 		return tls.ConnectionState{}, err
 	}
 	defer tc.Close()
 	return tc.ConnectionState(), nil
+}
+
+// publicHost reports errPrivateAddress when host is an address, a local name
+// or a numeric form the guard refuses, or a name that resolves only to such
+// addresses; a lookup failure is returned as it is.
+func publicHost(ctx context.Context, host string) error {
+	if a, err := netip.ParseAddr(host); err == nil {
+		if !netguard.AllowedAddr(a.Unmap(), netguard.GuardPolicy{}) {
+			return errPrivateAddress
+		}
+		return nil
+	}
+	if err := netguard.CheckHost(host, netguard.GuardPolicy{}); err != nil {
+		return errPrivateAddress
+	}
+	addrs, err := net.DefaultResolver.LookupNetIP(ctx, "ip", host)
+	if err != nil {
+		return err
+	}
+	for _, a := range addrs {
+		if netguard.AllowedAddr(a.Unmap(), netguard.GuardPolicy{}) {
+			return nil
+		}
+	}
+	return errPrivateAddress
 }
 
 // failReason is a word for why the handshake failed: blocked (the network

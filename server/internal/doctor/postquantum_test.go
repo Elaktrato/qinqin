@@ -1,23 +1,29 @@
 package doctor_test
 
 import (
+	"context"
 	"crypto/tls"
 	"crypto/x509"
 	"net"
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync/atomic"
 	"testing"
 
 	"qinqin/internal/doctor"
+	"qinqin/internal/netguard"
 )
 
 // The post-quantum check (#449): a TLS handshake with the public address,
 // with the server's own client settings, reads the negotiated key exchange.
 
 // tlsServer starts an HTTPS test server whose TLS config cfg adjusts, and
-// points the instance at it: QINQIN_PUBLIC_URL is its address, its
-// certificate the only root, the dial the server's guarded one.
+// points the instance at it: QINQIN_PUBLIC_URL is https://example.com (a
+// name its certificate holds), its certificate the only root, and the
+// test-only dial hook connects to the server on loopback (the production
+// path never connects to a loopback or private address). It returns the
+// server's own address.
 func (in *instance) tlsServer(cfg func(*tls.Config)) string {
 	in.t.Helper()
 	ts := httptest.NewUnstartedServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {}))
@@ -30,9 +36,13 @@ func (in *instance) tlsServer(cfg func(*tls.Config)) string {
 	roots := x509.NewCertPool()
 	roots.AddCert(ts.Certificate())
 	in.roots = roots
-	in.dial = nil
-	in.env["QINQIN_PUBLIC_URL"] = ts.URL
-	return strings.TrimPrefix(ts.URL, "https://")
+	addr := ts.Listener.Addr().String()
+	in.dial = func(ctx context.Context, network, _ string) (net.Conn, error) {
+		var d net.Dialer
+		return d.DialContext(ctx, network, addr)
+	}
+	in.env["QINQIN_PUBLIC_URL"] = "https://example.com"
+	return addr
 }
 
 func pqFinding(t *testing.T, r *doctor.Report) doctor.Finding {
@@ -65,11 +75,11 @@ func TestPostQuantumNotCheckedWithoutAnHTTPSAddress(t *testing.T) {
 
 func TestPostQuantumHybridKeyExchangeIsOK(t *testing.T) {
 	in := newInstance(t)
-	host := in.tlsServer(nil) // Go's defaults offer X25519MLKEM768
+	in.tlsServer(nil) // Go's defaults offer X25519MLKEM768
 	r := in.run()
 	expect(t, r, doctor.CheckPostQuantum, "ok:ok")
 	f := pqFinding(t, r)
-	if f.Params["group"] != "X25519MLKEM768" || f.Params["version"] != "TLS 1.3" || f.Params["host"] != host {
+	if f.Params["group"] != "X25519MLKEM768" || f.Params["version"] != "TLS 1.3" || f.Params["host"] != "example.com" {
 		t.Errorf("params %v", f.Params)
 	}
 }
@@ -104,22 +114,22 @@ func TestPostQuantumTLS12Warns(t *testing.T) {
 
 func TestPostQuantumFromTheEmailSettingsAddress(t *testing.T) {
 	in := newInstance(t)
-	host := in.tlsServer(nil)
+	in.tlsServer(nil)
 	delete(in.env, "QINQIN_PUBLIC_URL")
 	in.exec(`INSERT INTO smtp_settings (id, host, port, tls_mode, from_address, public_url, updated_at)
-		VALUES (1, 'smtp.example.org', 587, 'starttls', 'qq@example.org', ?, ?)`, "https://"+host, stamp)
+		VALUES (1, 'smtp.example.org', 587, 'starttls', 'qq@example.org', 'https://example.com', ?)`, stamp)
 	expect(t, in.run(), doctor.CheckPostQuantum, "ok:ok")
 }
 
-func TestPostQuantumConnectionFailures(t *testing.T) {
+func TestPostQuantumConnectionFailuresWarn(t *testing.T) {
 	in := newInstance(t)
 	in.tlsServer(nil)
 
 	// A certificate the server does not trust: no state is read.
 	in.roots = x509.NewCertPool()
 	r := in.run()
-	expect(t, r, doctor.CheckPostQuantum, "unreachable:problem")
-	if f := pqFinding(t, r); f.Params["reason"] != "certificate" {
+	expect(t, r, doctor.CheckPostQuantum, "unreachable:warning")
+	if f := pqFinding(t, r); f.Params["reason"] != "certificate" || f.Params["host"] != "example.com" {
 		t.Errorf("params %v", f.Params)
 	}
 
@@ -128,21 +138,60 @@ func TestPostQuantumConnectionFailures(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	addr := l.Addr().String()
+	closed := l.Addr().String()
 	l.Close()
-	in.env["QINQIN_PUBLIC_URL"] = "https://" + addr
+	in.dial = func(ctx context.Context, network, _ string) (net.Conn, error) {
+		var d net.Dialer
+		return d.DialContext(ctx, network, closed)
+	}
 	r = in.run()
-	expect(t, r, doctor.CheckPostQuantum, "unreachable:problem")
-	if f := pqFinding(t, r); f.Params["reason"] != "refused" || f.Params["host"] != addr {
+	expect(t, r, doctor.CheckPostQuantum, "unreachable:warning")
+	if f := pqFinding(t, r); f.Params["reason"] != "refused" {
 		t.Errorf("params %v", f.Params)
 	}
 
-	// The network guard still holds: a metadata address is never dialled.
-	in.env["QINQIN_PUBLIC_URL"] = "https://169.254.169.254"
+	// The network guard refused the address it resolved to at dial time.
+	in.dial = func(context.Context, string, string) (net.Conn, error) { return nil, netguard.Blocked("address") }
 	r = in.run()
-	expect(t, r, doctor.CheckPostQuantum, "unreachable:problem")
+	expect(t, r, doctor.CheckPostQuantum, "unreachable:warning")
 	if f := pqFinding(t, r); f.Params["reason"] != "blocked" {
 		t.Errorf("params %v", f.Params)
+	}
+	// A failed handshake is no problem: qinqin doctor's exit code stays 0.
+	if r.Summary.Problem != 0 {
+		t.Errorf("summary %+v", r.Summary)
+	}
+}
+
+// A public address on loopback, a private network, link-local or a metadata
+// address is not checked, and nothing is dialled: the check goes through the
+// network guard unchanged.
+func TestPostQuantumNeverConnectsToAPrivateAddress(t *testing.T) {
+	in := newInstance(t)
+	var conns atomic.Int32
+	ts := httptest.NewUnstartedServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {}))
+	ts.Config.ConnState = func(_ net.Conn, s http.ConnState) {
+		if s == http.StateNew {
+			conns.Add(1)
+		}
+	}
+	ts.StartTLS()
+	defer ts.Close()
+	roots := x509.NewCertPool()
+	roots.AddCert(ts.Certificate())
+	in.roots = roots
+	in.dial = nil // the production path
+	for _, u := range []string{ts.URL, "https://localhost", "https://app.localhost:8443", "https://[::1]", "https://10.0.0.5",
+		"https://192.168.1.5:8443", "https://100.64.0.1", "https://[fd00::1]", "https://169.254.169.254", "https://[fe80::1]", "https://0.0.0.0"} {
+		in.env["QINQIN_PUBLIC_URL"] = u
+		r := in.run()
+		expect(t, r, doctor.CheckPostQuantum, "privateAddress:ok")
+		if f := pqFinding(t, r); f.Params["host"] == nil || f.Params["host"] == "" {
+			t.Errorf("%s: params %v", u, f.Params)
+		}
+	}
+	if n := conns.Load(); n != 0 {
+		t.Errorf("%d connection(s) reached the loopback server", n)
 	}
 }
 

@@ -78,9 +78,10 @@ The rest of qinqin's cryptography, and what is not quantum-safe yet: [Cryptograp
 Settings → Server admin → Health check and `qinqin doctor` check it for you (#449): the server makes a TLS handshake
 with its public https address (`QINQIN_PUBLIC_URL`, else the public URL of the email settings), offering what a current
 browser offers, and reports the key exchange the proxy chose: OK for TLS 1.3 with X25519MLKEM768 (or another ML-KEM
-hybrid), a warning for a classical exchange or TLS 1.2, "not checked" without an https address, and a problem with the
-reason when the server cannot reach its own address (common where the server cannot resolve or route to its public
-name from inside; the `openssl` check above still works from outside). See [Health checks](Admin-health).
+hybrid), a warning for a classical exchange or TLS 1.2, "not checked" without an https address or when the address
+is on loopback or a private network (the server never connects there), and a warning with the reason when the server
+cannot reach its own address (common where the server cannot resolve or route to its public name from inside; the
+`openssl` check above still works from outside). See [Health checks](Admin-health).
 
 ## Accounts
 

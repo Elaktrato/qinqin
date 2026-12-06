@@ -125,6 +125,11 @@ func TestHealthReportSeesTheRequest(t *testing.T) {
 	if got := healthCode(a.Report, doctor.CheckPostQuantum); got != "unreachable" {
 		t.Errorf("post-quantum with the https public address (the test dial refuses): %s", got)
 	}
+	for _, f := range a.Report.Findings {
+		if f.Check == doctor.CheckPostQuantum && f.Level != doctor.Warning {
+			t.Errorf("a failed handshake with the public address is a warning, not %s", f.Level)
+		}
+	}
 	a = e.get(t, nil)
 	if got := healthCode(a.Report, doctor.CheckPublicURL); got != "mismatch" {
 		t.Errorf("public URL reached directly: %s", got)

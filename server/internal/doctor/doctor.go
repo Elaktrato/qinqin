@@ -167,9 +167,11 @@ type Env struct {
 	Request *RequestView // nil: run from the CLI
 	// DiskOf reads the data volume; nil: storage.DiskOf (tests replace it).
 	DiskOf func(dir string) *storage.Disk
-	// Dial connects to the public address for the post-quantum check; nil:
-	// the network guard's dialer (private addresses allowed, never link-local
-	// or metadata ones). RootCAs verifies its certificate; nil: the system's.
+	// Dial is a test hook that replaces the post-quantum check's connection to
+	// the public address (its lookup and dial); nil: the host is resolved, a
+	// loopback, private or link-local one is not checked, and the network
+	// guard's dialer connects (private targets not allowed). RootCAs verifies
+	// the certificate; nil: the system's.
 	Dial    func(ctx context.Context, network, addr string) (net.Conn, error)
 	RootCAs *x509.CertPool
 }

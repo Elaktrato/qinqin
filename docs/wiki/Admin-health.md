@@ -53,11 +53,11 @@ only with the explicit `qinqin doctor --remove-orphans` (the server also removes
   public URL of the email settings) with its own TLS settings and reads the key exchange the reverse proxy chose. OK
   for TLS 1.3 with X25519MLKEM768 or another ML-KEM hybrid; a **warning** for a classical exchange (such as X25519) or
   TLS 1.2, with a link to [Post-quantum key exchange at the proxy](Admin-hardening#post-quantum-key-exchange-at-the-proxy);
-  **not checked** without a public address or with an `http://` one; a **problem** with the reason (the name does not
-  resolve, the connection is refused or times out, the certificate is not trusted) when the server cannot complete
-  the handshake. Only the handshake is made, nothing is sent. Private addresses are allowed for this connection (your
-  own address may be on your network); link-local and cloud metadata addresses never are. A server that cannot reach
-  its own public name from inside shows the problem although browsers connect fine: check from outside with the
-  `openssl` command on that page.
+  **not checked** without a public address, with an `http://` one, or when the address is (or resolves only to)
+  loopback, a private network or link-local: the server never connects there, so a home server on its LAN is not
+  checked; a **warning** with the reason (the name does not resolve, the connection is refused or times out, the
+  certificate is not trusted) when the server cannot complete the handshake. Only the handshake is made, nothing is
+  sent. A server that cannot reach its own public name from inside shows the warning although browsers connect fine
+  (the exit code of `qinqin doctor` stays 0): check from outside with the `openssl` command on that page.
 
 Contract: [docs/contracts/health](https://github.com/Elaktrato/qinqin/tree/develop/docs/contracts/health).
