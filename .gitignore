@@ -26,6 +26,10 @@ syllabus*.tsv
 *大纲*.tsv
 *大纲*.txt
 
+# installed packages and test output anywhere in the tree (#409: Vite's vitest cache, Playwright's last run)
+node_modules/
+test-results/
+
 # local tooling scratch
 /.superpowers/
 /.claude/worktrees/
