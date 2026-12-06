@@ -80,4 +80,5 @@
 
 - [Development](Development)
 - [Project layout](Project-layout)
+- [Database schema](Database-schema)
 - [Translating qinqin](Translating-qinqin)

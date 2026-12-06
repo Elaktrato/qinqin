@@ -16,3 +16,4 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   update attempt that could not be marked sent, a dangling AI selection that could not be cleared, a reminder outcome
   that could not be recorded, a font import's failed clean-up, and a study-day transaction that could not be rolled
   back (its connection is then closed). A provider error answer that is not JSON is logged with `body=not_json`.
+- The wiki has a new [Database schema](https://github.com/Elaktrato/qinqin/wiki/Database-schema) page: every table, column, key, index and trigger a server has after all migrations, generated from the migrations themselves (#413).
