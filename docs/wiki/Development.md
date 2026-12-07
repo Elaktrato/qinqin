@@ -329,7 +329,7 @@ After adding a migration under `server/internal/db/migrations`, run `go run ./to
 
 ## Android app
 
-`apps/android` is a Capacitor project (the shell, [record 0010](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0010-android-shell-and-native-bridge.md)). It needs Node, JDK 21 and the Android SDK (platform 36, build-tools 36; `ANDROID_HOME` set, licences accepted). Gradle comes with the project (`./gradlew`).
+`apps/android` is a Capacitor project (the shell, [record 0010](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0010-android-shell-and-native-bridge.md)). It needs Node, JDK 21 and the Android SDK (platform 37, build-tools 36; `ANDROID_HOME` set, licences accepted; the Android Gradle Plugin installs a missing platform itself). Gradle comes with the project (`./gradlew`). The toolchain: Capacitor 9, the Android Gradle Plugin 9.4, Gradle 9.9; compileSdk 37, targetSdk 36, minSdk 26 (Android 8.0). targetSdk stays below Capacitor 9's 37 until the app asks for Android 17's local network permission: an app that targets 37 cannot reach a server on the home network without it. Android Studio 2026.1.4 or newer opens it (Capacitor 9 asks for that version).
 
 ```sh
 cd apps/android
