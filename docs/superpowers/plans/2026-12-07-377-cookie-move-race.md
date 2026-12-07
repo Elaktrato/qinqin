@@ -104,3 +104,14 @@ Red first:
   move succeeds).
 - Web: `authCookie.test.ts` "a move whose answer is lost keeps the bearer, and the next start moves it".
 - Unchanged and green: `TestAuthorizationMatrix`, the route walk, the cookie gate tests, the containment tests.
+
+## Execution record
+
+- Red first: `internal/auth` (old bearer nil after the move, a repeated rotation `ErrSessionGone`, every ending path's
+  precondition), `internal/api` (`TestLostMoveAnswerKeepsTheBearer`, `TestPendingOldTokenEndsWithTheSession`,
+  `TestBearerSessionMovesToTheCookie`: the old bearer 401 right after the move). Not red: the first-cookie retirement
+  (true before, since the old token died at once) and the web pin (the client already kept the bearer and moved again).
+- The existing `TestRotateSessionKeepsTheRowAndKillsTheOldToken` (now `...RetiresTheOldToken`) and
+  `TestBearerSessionMovesToTheCookie` follow the ruling: the old-bearer 401 and the second-move 401 are asserted after
+  the cookie's first request instead of right after the move.
+- Migration 119, contract 156; `Admin-secrets.md` lists the new hashed column (the at-rest inventory test requires it).
