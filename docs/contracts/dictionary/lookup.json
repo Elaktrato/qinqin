@@ -1,0 +1,129 @@
+{
+ "version": 1,
+ "rule": "dictionary/lookup",
+ "note": "GET /api/lookup?lang=&text=&offset=&kind= (public, #419): the dictionary entries that start at the code-point offset of text, best first. Each result: entryId, kind (word or character), term (the display form), reading, forms ([{text, flags}]), readings ([{type, value, plain, flags}]), matched (the text matched, deinflected from), start and end (code-point offsets in text), reasons (the deinflection steps), tags, frequencies ([{packId, packName, rank, display?}]: display only when the pack gives one), senses ([{dictionaryId, dictionaryName, pos, tags, glosses, xrefs, rich?}]: rich only for a Yomitan sense), pri and levels ([{scheme, level}]). Every list is present and never null. The seed: a JMdict excerpt (為る, 下), a frequency pack for both; text 宿題をした at offset 3. Go: server/internal/api/contract_dictionary_test.go; web: apps/web/src/lib/api/lookup.contract.test.ts (lookupAt, which sends only a window at offset 0 and shifts start and end back).",
+ "lookup": {
+  "route": "GET /api/lookup?lang=ja&text=宿題をした&offset=3",
+  "answer": {
+   "results": [
+    {
+     "entryId": 1,
+     "kind": "word",
+     "term": "する",
+     "reading": "する",
+     "forms": [
+      {
+       "text": "為る",
+       "flags": [
+        "rK"
+       ]
+      }
+     ],
+     "readings": [
+      {
+       "type": "kana",
+       "value": "する",
+       "plain": "する",
+       "flags": []
+      },
+      {
+       "type": "romaji",
+       "value": "suru",
+       "plain": "suru",
+       "flags": []
+      }
+     ],
+     "matched": "した",
+     "start": 3,
+     "end": 5,
+     "reasons": [
+      "past"
+     ],
+     "tags": [
+      "usually kana"
+     ],
+     "frequencies": [
+      {
+       "packId": 1,
+       "packName": "Freq test",
+       "rank": 15
+      }
+     ],
+     "senses": [
+      {
+       "dictionaryId": 1,
+       "dictionaryName": "JMdict test",
+       "pos": [
+        "vs-i",
+        "vt"
+       ],
+       "tags": [
+        "uk"
+       ],
+       "glosses": [
+        "to do"
+       ],
+       "xrefs": []
+      }
+     ],
+     "pri": 60,
+     "levels": []
+    },
+    {
+     "entryId": 2,
+     "kind": "word",
+     "term": "下",
+     "reading": "した",
+     "forms": [
+      {
+       "text": "下",
+       "flags": []
+      }
+     ],
+     "readings": [
+      {
+       "type": "kana",
+       "value": "した",
+       "plain": "した",
+       "flags": []
+      },
+      {
+       "type": "romaji",
+       "value": "shita",
+       "plain": "shita",
+       "flags": []
+      }
+     ],
+     "matched": "した",
+     "start": 3,
+     "end": 5,
+     "reasons": [],
+     "tags": [],
+     "frequencies": [
+      {
+       "packId": 1,
+       "packName": "Freq test",
+       "rank": 600
+      }
+     ],
+     "senses": [
+      {
+       "dictionaryId": 1,
+       "dictionaryName": "JMdict test",
+       "pos": [
+        "n"
+       ],
+       "tags": [],
+       "glosses": [
+        "below"
+       ],
+       "xrefs": []
+      }
+     ],
+     "pri": 60,
+     "levels": []
+    }
+   ]
+  }
+ }
+}

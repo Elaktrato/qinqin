@@ -142,6 +142,10 @@ Progress → Forecast draws the review forecast (above) with:
 
 ## Fixtures
 
+`activity-api.json` (#419): the answer of `GET /api/stats/activity` (the cells the heatmap and these numbers read):
+`from`, `to`, `timeZone`, `sources` (`{type, feature, unit}`) and `cells` (`{day, workspace, type, points, raw}`). Go:
+`server/internal/api/contract_dictionary_test.go` (a live server); web: `lib/api/stats.contract.test.ts`.
+
 `what-if.json`: cases `{name, perDay, rates, waiting, plan, expect}` (web: `lib/stats/whatIf.contract.test.ts`).
 
 `summary-numbers.json`: cases

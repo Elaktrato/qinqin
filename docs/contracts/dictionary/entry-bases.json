@@ -1,0 +1,142 @@
+{
+ "version": 1,
+ "rule": "dictionary/entry-bases",
+ "note": "POST /api/entries/bases {ids, with?} (signed in, #419): the entry bases (README.md) of the known ids among 1 to 500, the caller's overlay applied; unknown ids are absent. with may name glosses (every gloss of the entry in the display order of senses/, strings) and levels ([{scheme, level}], scheme order); each is present only when asked. The seed: entry.json's. Go: server/internal/api/contract_dictionary_test.go (TestContractDictionaryLists); web: apps/web/src/lib/api/entryBases.contract.test.ts (loadEntryBases, which always asks for both).",
+ "withExtras": {
+  "route": "POST /api/entries/bases {\"ids\": [好, 好好, 為る], \"with\": [\"glosses\", \"levels\"]}",
+  "answer": [
+   {
+    "id": 4,
+    "language": "zh",
+    "kind": "character",
+    "written": "好",
+    "readings": [
+     {
+      "type": "pinyin",
+      "value": "hǎo",
+      "plain": "hao",
+      "ord": 0
+     },
+     {
+      "type": "bopomofo",
+      "value": "ㄏㄠˇ",
+      "plain": "ㄏㄠˇ",
+      "ord": 1
+     }
+    ],
+    "attrs": {
+     "gb": "1",
+     "hkgrade": "1",
+     "strokes": "6",
+     "tghz": "1"
+    },
+    "radicalId": 9,
+    "updatedAt": "2026-12-07T10:00:00Z",
+    "deletedAt": null,
+    "glosses": [
+     "good",
+     "good, excellent, fine; well"
+    ],
+    "levels": [
+     {
+      "scheme": "Empty scheme",
+      "level": "1"
+     }
+    ]
+   },
+   {
+    "id": 10,
+    "language": "zh",
+    "kind": "word",
+    "written": "好好",
+    "readings": [
+     {
+      "type": "pinyin",
+      "value": "hǎo hǎo",
+      "plain": "haohao",
+      "ord": 0
+     },
+     {
+      "type": "bopomofo",
+      "value": "ㄏㄠˇ ㄏㄠˇ",
+      "plain": "ㄏㄠˇ ㄏㄠˇ",
+      "ord": 1
+     }
+    ],
+    "attrs": {},
+    "radicalId": null,
+    "updatedAt": "2026-12-07T10:00:00Z",
+    "deletedAt": null,
+    "glosses": [
+     "well",
+     "carefully"
+    ],
+    "levels": []
+   },
+   {
+    "id": 2,
+    "language": "ja",
+    "kind": "word",
+    "written": "する",
+    "readings": [
+     {
+      "type": "kana",
+      "value": "する",
+      "plain": "する",
+      "ord": 0
+     },
+     {
+      "type": "romaji",
+      "value": "suru",
+      "plain": "suru",
+      "ord": 1
+     }
+    ],
+    "attrs": {},
+    "radicalId": null,
+    "updatedAt": "2026-12-07T10:00:00Z",
+    "deletedAt": null,
+    "glosses": [
+     "to do",
+     "to carry out",
+     "to make"
+    ],
+    "levels": []
+   }
+  ]
+ },
+ "plain": {
+  "route": "POST /api/entries/bases {\"ids\": [好]}",
+  "answer": [
+   {
+    "id": 4,
+    "language": "zh",
+    "kind": "character",
+    "written": "好",
+    "readings": [
+     {
+      "type": "pinyin",
+      "value": "hǎo",
+      "plain": "hao",
+      "ord": 0
+     },
+     {
+      "type": "bopomofo",
+      "value": "ㄏㄠˇ",
+      "plain": "ㄏㄠˇ",
+      "ord": 1
+     }
+    ],
+    "attrs": {
+     "gb": "1",
+     "hkgrade": "1",
+     "strokes": "6",
+     "tghz": "1"
+    },
+    "radicalId": 9,
+    "updatedAt": "2026-12-07T10:00:00Z",
+    "deletedAt": null
+   }
+  ]
+ }
+}

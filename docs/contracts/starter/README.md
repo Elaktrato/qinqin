@@ -13,6 +13,8 @@ Fixtures:
   language profile, what the front shows at each stage (and the hint modes the stage forces), and review histories
   with the stage they give. Web: `apps/web/src/lib/starter/starter.ts`, decoded by `starter.contract.test.ts`.
 - `set.json` — which Starter set files a server accepts (rule `starter/set`). Go: `server/internal/starter/contract_test.go`.
+- `api.json` — the answers of the two routes (rule `starter/api`, #419; "The Starter set" below). Go:
+  `server/internal/api/contract_dictionary_test.go` (a live server); web: `apps/web/src/lib/api/starter.contract.test.ts`.
 
 ## The stage of a word (`stages.json`)
 
