@@ -66,6 +66,12 @@ export default defineConfig({
 					stylePath: fileURLToPath(new URL('./screenshots/capture.css', import.meta.url))
 				}
 			}
-		}
+		},
+		// The README gallery in qinqin Night (e2e/readme/gallery.spec.ts): PNGs written to e2e/readme-output, nothing
+		// compared. Only with QINQIN_E2E_README=1, so `npm run e2e` (and CI's e2e job) never runs it; the
+		// render-screenshots workflow does (docs/wiki/Development.md, "Rendering screenshots in CI").
+		...(process.env.QINQIN_E2E_README === '1'
+			? [{ name: 'readme', testDir: './readme', use: { reducedMotion: 'reduce' as const, serviceWorkers: 'block' as const, bypassCSP: true } }]
+			: [])
 	]
 });

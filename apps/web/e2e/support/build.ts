@@ -101,13 +101,14 @@ export function serverEnv(packs: string): NodeJS.ProcessEnv {
 /**
  * makeTemplate seeds the fixture packs into a fresh data directory and adds
  * the admin. Takes well under a second (the full first-start seed takes minutes).
+ * `packs` are other pack roots to seed instead, in order (the README gallery's bundled packs, e2e/readme).
  */
-export function makeTemplate(bin: string, work: string): string {
+export function makeTemplate(bin: string, work: string, packs: string[] = [fixturePacks]): string {
 	const data = join(work, 'template');
-	const packs = join(work, 'no-packs');
-	mkdirSync(packs, { recursive: true });
-	const env = serverEnv(packs);
-	execFileSync(bin, ['seed', '--data', data, '--packs', fixturePacks], { env, stdio: 'pipe' });
+	const noPacks = join(work, 'no-packs');
+	mkdirSync(noPacks, { recursive: true });
+	const env = serverEnv(noPacks);
+	for (const root of packs) execFileSync(bin, ['seed', '--data', data, '--packs', root], { env, stdio: 'pipe' });
 	execFileSync(bin, ['adduser', '--data', data, '--username', ADMIN.username, '--admin'], {
 		env: { ...env, QINQIN_PASSWORD: ADMIN.password },
 		stdio: 'pipe'

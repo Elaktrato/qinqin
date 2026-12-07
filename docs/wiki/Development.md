@@ -157,6 +157,28 @@ bug in the PR, not a new baseline. A new bundled theme pack gets a Home baseline
 packs). Only Linux baselines exist: update them in CI's image (Ubuntu with `npx playwright install-deps chromium`)
 or a cloud container, never on macOS or Windows.
 
+**Rendering screenshots in CI.** `.github/workflows/render-screenshots.yml` renders on CI's runner, with the same
+setup as the **e2e** job, so nobody has to run Playwright on their own machine. Push a branch named
+`render-screenshots/<name>` (for example from the PR branch: `git push origin HEAD:render-screenshots/my-screen`);
+Run workflow by hand works only once the file is on the default branch. The job commits nothing and has read-only
+permissions. It uploads one artifact, `rendered-screenshots`:
+
+- `readme/`: the 13 README gallery images (`<screen>-<width>-qinqin-night.png`), from the Playwright project
+  `readme` (`e2e/readme/gallery.spec.ts`). The project exists only with `QINQIN_E2E_README=1`, so `npm run e2e`
+  never runs it. The README gallery uses qinqin Night with its default accent, cyan (owner decision, 2026-12-07).
+  Its server holds only the bundled CC-CEDICT, Unihan and 通用规范汉字表 packs, none of the test fixtures, and
+  `e2e/readme/demo.ts` gives a made-up learner ten weeks of history counted back from the pinned page clock
+  (18 November 2026): cards, a second deck and reviews through the sync push, the journal and the book through a
+  personal backup restore, which keeps their dates, and three sentences saved from the book. A dozen cards were
+  forgotten a few days before, so the session has a queue. The journal's AI key hint stays in its shot: the demo
+  has no key, and a fake one is not demo data.
+- `baselines/` and `new-baselines.txt`: the baselines that did not exist yet, at their repository paths. They come
+  from `--update-snapshots=missing` only, so an existing baseline is never rewritten; the last step fails if one
+  changed anyway, and a baseline that differs fails the screenshots step as in the e2e job.
+
+Copy the files you asked for into the branch and commit them yourself; delete the `render-screenshots/` branch
+afterwards.
+
 Covered: signing in and out (and a wrong password); registration in open mode; search and adding a word to
 study; switching the workspace; a study session mixing two card types (#132) and changing grades with Z and
 Back (#131), with the reviews the server stores; the reader popup on hover (desktop; the longest match first,
@@ -301,6 +323,9 @@ switches.
 The Android APK is **not built or signed in CI**. The owner builds it on their own machine with `apps/android/scripts/release-local.sh <tag>`, uploads it to the draft release and publishes it ([release checklist](https://github.com/Elaktrato/qinqin/blob/develop/docs/release-checklist.md)); the keystore never leaves that machine and GitHub holds no signing secret. Pull requests that touch the shell still run the emulator workflow (`android-emulator.yml`).
 
 `.github/workflows/tessdata-stage.yml` builds only the `tessdata` stage (the pinned `jpn_vert` model, #152) and reads `server/internal/journal/testdata/vertical-ja.jpg` with it on Alpine's Tesseract, on the same triggers. CI's Go job installs `tesseract-ocr-jpn-vert`, so the vertical reading test runs for real there (`QINQIN_REQUIRE_TESSERACT=1`).
+
+`.github/workflows/render-screenshots.yml` runs on pushes to `render-screenshots/**` branches and renders the
+README gallery and the missing screenshot baselines as an artifact ([Screenshot baselines](#screenshot-baselines)).
 
 `.github/workflows/audio-stage.yml` builds only the Dockerfile's `audio` stage on pull requests that touch the Dockerfile, `.github/` or the audio scripts, weekly, and by hand, so a broken pin or an unreachable `media.kanjialive.com` shows before release day.
 
