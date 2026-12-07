@@ -21,6 +21,9 @@ Fixtures:
   duplicate key in any object, no unknown key.
 - `budget.json` — the work budget of one Deinflect call, counted unit for unit, and where a smaller budget
   stops it ("Bound").
+- `package.json` and `package.qqpkg` — a `lemma-rules` package the server's builder wrote and its one
+  `lemma_rules` row (Go: `server/internal/datapkg/lemma_package_fixture_test.go`; web:
+  `apps/web/src/lib/packages/lemmaRules.contract.test.ts`, the Reader popup's offline match, #455).
 - `segment.json` — a small lexicon and texts with the tokens the server must produce (boundaries, lemma,
   reason chain, first entry).
 
