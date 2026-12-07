@@ -162,11 +162,8 @@ func (s *server) visibleSharedDeck(w http.ResponseWriter, r *http.Request, u *mo
 
 // handleListSharedDecks serves GET /api/shared-decks?q=&language=: the
 // decks the caller sees and their own, newest first.
-func (s *server) handleListSharedDecks(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleListSharedDecks(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	// The listing leaves out people on either side of a block in SQL
 	// (safety.NotBlockedSQL), and then the authors the contact rule keeps
 	// the caller from (#330 review authz-2: GET /api/shared-decks/{id}
@@ -198,11 +195,8 @@ func (s *server) handleListSharedDecks(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleGetSharedDeck serves GET /api/shared-decks/{id}: the preview.
-func (s *server) handleGetSharedDeck(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleGetSharedDeck(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	d, ok := s.visibleSharedDeck(w, r, u)
 	if !ok {
 		return
@@ -218,11 +212,8 @@ func (s *server) handleGetSharedDeck(w http.ResponseWriter, r *http.Request) {
 // handleImportSharedDeck serves POST /api/shared-decks/{id}/import: the
 // preview again (the client plans the copy from it), counted as a download
 // and recorded as the caller's import (#336).
-func (s *server) handleImportSharedDeck(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleImportSharedDeck(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	d, ok := s.visibleSharedDeck(w, r, u)
 	if !ok {
 		return
@@ -257,11 +248,8 @@ func (s *server) handleImportSharedDeck(w http.ResponseWriter, r *http.Request) 
 
 // handleSharedDeckFile serves GET /api/shared-decks/{id}/file: the deck
 // file (deck-file.json) as a download.
-func (s *server) handleSharedDeckFile(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleSharedDeckFile(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	d, ok := s.visibleSharedDeck(w, r, u)
 	if !ok {
 		return
@@ -273,10 +261,7 @@ func (s *server) handleSharedDeckFile(w http.ResponseWriter, r *http.Request) {
 
 // handleResolveDeckFile serves POST /api/shared-decks/file: a deck file
 // read and resolved like a server deck; nothing is stored.
-func (s *server) handleResolveDeckFile(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
+func (s *socialAPI) handleResolveDeckFile(w http.ResponseWriter, r *http.Request) {
 	body, ok := readBody(w, r, shareddecks.MaxFileBytes)
 	if !ok {
 		return
@@ -292,11 +277,8 @@ func (s *server) handleResolveDeckFile(w http.ResponseWriter, r *http.Request) {
 // handlePublishSharedDeck serves POST /api/shared-decks: publish (201) or
 // update (200) the shared deck of one of the caller's decks. Gated by
 // publishDecks (gatedRoutes) and the social-publish budget.
-func (s *server) handlePublishSharedDeck(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handlePublishSharedDeck(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in struct {
 		WorkspaceID int64  `json:"workspaceId"`
 		DeckID      string `json:"deckId"`
@@ -392,22 +374,16 @@ func validLicence(l string) bool {
 
 // handleDeleteSharedDeck serves DELETE /api/shared-decks/{id}: its author
 // unpublishes it. Anyone else's: 404.
-func (s *server) handleDeleteSharedDeck(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleDeleteSharedDeck(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	s.deleteSharedDeck(w, r, u, false)
 }
 
 // handleAdminDeleteSharedDeck serves DELETE /api/admin/shared-decks/{id}: a
 // server admin takes anyone's deck down (audited shared_deck_removed), after
 // re-authenticating (#367).
-func (s *server) handleAdminDeleteSharedDeck(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleAdminDeleteSharedDeck(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	if _, ok := groupPathID(w, r, "id", "shared deck"); !ok {
 		return
 	}
@@ -449,11 +425,8 @@ func (s *server) deleteSharedDeck(w http.ResponseWriter, r *http.Request, u *mod
 
 // handleAdminSharedDecks serves GET /api/admin/shared-decks: the approval
 // switch and the decks waiting for approval.
-func (s *server) handleAdminSharedDecks(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleAdminSharedDecks(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	on, err := shareddecks.RequireApproval(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
@@ -473,11 +446,8 @@ func (s *server) handleAdminSharedDecks(w http.ResponseWriter, r *http.Request) 
 
 // handlePutSharedDeckSettings serves PUT /api/admin/shared-decks/settings
 // {requireApproval}.
-func (s *server) handlePutSharedDeckSettings(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handlePutSharedDeckSettings(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in struct {
 		RequireApproval *bool `json:"requireApproval"`
 	}
@@ -502,11 +472,8 @@ func (s *server) handlePutSharedDeckSettings(w http.ResponseWriter, r *http.Requ
 
 // handleApproveSharedDeck serves POST /api/admin/shared-decks/{id}/approve:
 // a waiting deck is published (404 when none waits).
-func (s *server) handleApproveSharedDeck(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleApproveSharedDeck(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "shared deck")
 	if !ok {
 		return

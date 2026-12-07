@@ -139,11 +139,8 @@ func (s *server) mineAnswer(ctx context.Context, userID int64) (profiles.MineAns
 
 // handleGetProfile serves GET /api/profile: the caller's own profile (every
 // part), their audience table and the languages of their workspaces.
-func (s *server) handleGetProfile(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleGetProfile(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	a, err := s.mineAnswer(r.Context(), u.ID)
 	if err != nil {
 		writeInternal(w, r)
@@ -155,11 +152,8 @@ func (s *server) handleGetProfile(w http.ResponseWriter, r *http.Request) {
 // handlePutProfile serves PUT /api/profile {name, about, tint, languages}:
 // what the caller writes on their profile (name, about and languages
 // required; tint null or absent is the default colour).
-func (s *server) handlePutProfile(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handlePutProfile(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in struct {
 		Name      *string   `json:"name"`
 		About     *string   `json:"about"`
@@ -199,11 +193,8 @@ func (s *server) handlePutProfile(w http.ResponseWriter, r *http.Request) {
 // handlePutProfilePrivacy serves PUT /api/profile/privacy {about, streak,
 // goal, week, course, groupRequests}: the caller's audience table (every
 // member required; an audience is me, friends, groups or everyone).
-func (s *server) handlePutProfilePrivacy(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handlePutProfilePrivacy(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in struct {
 		About         *string `json:"about"`
 		Streak        *string `json:"streak"`
@@ -263,11 +254,8 @@ func (s *server) handlePutProfilePrivacy(w http.ResponseWriter, r *http.Request)
 // handleProfilePreview serves GET /api/profile/preview?as=friend|group|
 // requester: the caller's own profile as a person with that relation sees
 // it (no groups: there is no real viewer).
-func (s *server) handleProfilePreview(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleProfilePreview(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	rel, ok := profiles.PreviewRelation(r.URL.Query().Get("as"))
 	if !ok {
 		writeError(w, http.StatusBadRequest, "bad_request", "as is friend, group or requester.")
@@ -285,11 +273,8 @@ func (s *server) handleProfilePreview(w http.ResponseWriter, r *http.Request) {
 // far as their audiences let the caller see it. 404 for an unknown id, a
 // person out of reach (#329, their social permission) or one the caller is
 // not linked to, all alike. The caller's own id is their own profile.
-func (s *server) handleGetPerson(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleGetPerson(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := pathID(r, "id")
 	if !ok {
 		writeError(w, http.StatusNotFound, "not_found", "Not found.")

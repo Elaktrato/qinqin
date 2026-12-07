@@ -196,11 +196,8 @@ type challengeGroupView struct {
 // (whether they may create there) and their challenges, each with counts
 // and the caller's own target, progress and notice. No other person is
 // named.
-func (s *server) handleChallenges(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleChallenges(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	ctx, st := r.Context(), s.challengeStore()
 	mine, err := groups.MyGroups(ctx, s.db, u.ID)
 	if err != nil {
@@ -244,7 +241,7 @@ func (s *server) handleChallenges(w http.ResponseWriter, r *http.Request) {
 // handleCreateChallenge serves POST /api/groups/{id}/challenges {name,
 // start, end, total, ranking}: a group admin, or a member where the
 // group's switch is on.
-func (s *server) handleCreateChallenge(w http.ResponseWriter, r *http.Request) {
+func (s *socialAPI) handleCreateChallenge(w http.ResponseWriter, r *http.Request) {
 	u, gid, standing, ok := s.requireGroup(w, r, false)
 	if !ok {
 		return
@@ -299,11 +296,8 @@ func (s *server) handleCreateChallenge(w http.ResponseWriter, r *http.Request) {
 
 // handlePutChallengeSettings serves PUT /api/groups/{id}/challenge-settings
 // {membersCreate}: the group admins' switch.
-func (s *server) handlePutChallengeSettings(w http.ResponseWriter, r *http.Request) {
-	_, gid, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *socialAPI) handlePutChallengeSettings(w http.ResponseWriter, r *http.Request) {
+	gid := groupOf(r)
 	var in struct {
 		MembersCreate *bool `json:"membersCreate"`
 	}
@@ -324,10 +318,7 @@ func (s *server) handlePutChallengeSettings(w http.ResponseWriter, r *http.Reque
 // requireChallenge reads the challenge {id} of a group the caller is an
 // active member of: false means 404 (or 500) was written.
 func (s *server) requireChallenge(w http.ResponseWriter, r *http.Request) (*model.User, challenges.Challenge, groups.Standing, bool) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return nil, challenges.Challenge{}, groups.Standing{}, false
-	}
+	u := userOf(r)
 	id, ok := pathID(r, "id")
 	if !ok {
 		writeError(w, http.StatusNotFound, "not_found", "Not found.")
@@ -357,7 +348,7 @@ func (s *server) requireChallenge(w http.ResponseWriter, r *http.Request) (*mode
 // the contact rule: #330 review authz-2), whose social permission is denied
 // or who left the group are left out: not named, not ranked, not counted in
 // the total.
-func (s *server) handleChallenge(w http.ResponseWriter, r *http.Request) {
+func (s *socialAPI) handleChallenge(w http.ResponseWriter, r *http.Request) {
 	u, c, standing, ok := s.requireChallenge(w, r)
 	if !ok {
 		return
@@ -451,7 +442,7 @@ func (s *server) handleChallenge(w http.ResponseWriter, r *http.Request) {
 
 // handleDeleteChallenge serves DELETE /api/challenges/{id}: its creator or
 // a group admin of its group.
-func (s *server) handleDeleteChallenge(w http.ResponseWriter, r *http.Request) {
+func (s *socialAPI) handleDeleteChallenge(w http.ResponseWriter, r *http.Request) {
 	u, c, standing, ok := s.requireChallenge(w, r)
 	if !ok {
 		return
@@ -470,7 +461,7 @@ func (s *server) handleDeleteChallenge(w http.ResponseWriter, r *http.Request) {
 // handleJoinChallenge serves PUT /api/challenges/{id}/me {workspaceId,
 // kind, amount, course, unit}: join with (or change) the caller's target,
 // until the challenge's end.
-func (s *server) handleJoinChallenge(w http.ResponseWriter, r *http.Request) {
+func (s *socialAPI) handleJoinChallenge(w http.ResponseWriter, r *http.Request) {
 	u, c, _, ok := s.requireChallenge(w, r)
 	if !ok {
 		return
@@ -497,7 +488,7 @@ func (s *server) handleJoinChallenge(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleLeaveChallenge serves DELETE /api/challenges/{id}/me.
-func (s *server) handleLeaveChallenge(w http.ResponseWriter, r *http.Request) {
+func (s *socialAPI) handleLeaveChallenge(w http.ResponseWriter, r *http.Request) {
 	u, c, _, ok := s.requireChallenge(w, r)
 	if !ok {
 		return
@@ -510,7 +501,7 @@ func (s *server) handleLeaveChallenge(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleChallengeSeen serves POST /api/challenges/{id}/seen {notice}.
-func (s *server) handleChallengeSeen(w http.ResponseWriter, r *http.Request) {
+func (s *socialAPI) handleChallengeSeen(w http.ResponseWriter, r *http.Request) {
 	u, c, _, ok := s.requireChallenge(w, r)
 	if !ok {
 		return

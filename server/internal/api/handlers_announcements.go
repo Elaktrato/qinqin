@@ -56,11 +56,8 @@ func (s *server) mailReady(w http.ResponseWriter, r *http.Request, email bool) b
 
 // handleListAnnouncements serves GET /api/announcements: what the caller
 // sees now, current and past (newest first), with active and dismissed.
-func (s *server) handleListAnnouncements(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleListAnnouncements(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	list, err := announcements.Visible(r.Context(), s.db, u.ID, s.now())
 	if err != nil {
 		writeInternal(w, r)
@@ -71,7 +68,7 @@ func (s *server) handleListAnnouncements(w http.ResponseWriter, r *http.Request)
 
 // handlePublicAnnouncements serves GET /api/announcements/public: the
 // active, important announcements to everyone, for the sign-in page.
-func (s *server) handlePublicAnnouncements(w http.ResponseWriter, r *http.Request) {
+func (s *socialAPI) handlePublicAnnouncements(w http.ResponseWriter, r *http.Request) {
 	list, err := announcements.Public(r.Context(), s.db, s.now())
 	if err != nil {
 		writeInternal(w, r)
@@ -83,11 +80,8 @@ func (s *server) handlePublicAnnouncements(w http.ResponseWriter, r *http.Reques
 
 // handleDismissAnnouncement serves POST /api/announcements/{id}/dismiss:
 // 204; 404 for an announcement the caller does not see.
-func (s *server) handleDismissAnnouncement(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleDismissAnnouncement(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "announcement")
 	if !ok {
 		return
@@ -102,11 +96,8 @@ func (s *server) handleDismissAnnouncement(w http.ResponseWriter, r *http.Reques
 // ---- a group's own (group admins) ----
 
 // handleGroupAnnouncements serves GET /api/groups/{id}/announcements.
-func (s *server) handleGroupAnnouncements(w http.ResponseWriter, r *http.Request) {
-	_, gid, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *socialAPI) handleGroupAnnouncements(w http.ResponseWriter, r *http.Request) {
+	gid := groupOf(r)
 	list, err := s.announcementStore().List(r.Context(), announcements.GroupScope(gid))
 	if err != nil {
 		writeInternal(w, r)
@@ -117,11 +108,8 @@ func (s *server) handleGroupAnnouncements(w http.ResponseWriter, r *http.Request
 
 // handleCreateGroupAnnouncement serves POST /api/groups/{id}/announcements:
 // the audience is the group; no email.
-func (s *server) handleCreateGroupAnnouncement(w http.ResponseWriter, r *http.Request) {
-	u, gid, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *socialAPI) handleCreateGroupAnnouncement(w http.ResponseWriter, r *http.Request) {
+	u, gid := userOf(r), groupOf(r)
 	var in announcements.Input
 	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
@@ -136,11 +124,8 @@ func (s *server) handleCreateGroupAnnouncement(w http.ResponseWriter, r *http.Re
 
 // handlePatchGroupAnnouncement serves PATCH
 // /api/groups/{id}/announcements/{announcementId}.
-func (s *server) handlePatchGroupAnnouncement(w http.ResponseWriter, r *http.Request) {
-	u, gid, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *socialAPI) handlePatchGroupAnnouncement(w http.ResponseWriter, r *http.Request) {
+	u, gid := userOf(r), groupOf(r)
 	id, ok := groupPathID(w, r, "announcementId", "announcement")
 	if !ok {
 		return
@@ -159,11 +144,8 @@ func (s *server) handlePatchGroupAnnouncement(w http.ResponseWriter, r *http.Req
 
 // handleDeleteGroupAnnouncement serves DELETE
 // /api/groups/{id}/announcements/{announcementId}: 204.
-func (s *server) handleDeleteGroupAnnouncement(w http.ResponseWriter, r *http.Request) {
-	u, gid, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *socialAPI) handleDeleteGroupAnnouncement(w http.ResponseWriter, r *http.Request) {
+	u, gid := userOf(r), groupOf(r)
 	id, ok := groupPathID(w, r, "announcementId", "announcement")
 	if !ok {
 		return
@@ -179,10 +161,7 @@ func (s *server) handleDeleteGroupAnnouncement(w http.ResponseWriter, r *http.Re
 
 // handleAdminAnnouncements serves GET /api/admin/announcements: every
 // announcement, the groups' own included.
-func (s *server) handleAdminAnnouncements(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *socialAPI) handleAdminAnnouncements(w http.ResponseWriter, r *http.Request) {
 	list, err := s.announcementStore().List(r.Context(), announcements.ServerScope)
 	if err != nil {
 		writeInternal(w, r)
@@ -192,11 +171,8 @@ func (s *server) handleAdminAnnouncements(w http.ResponseWriter, r *http.Request
 }
 
 // handleAdminCreateAnnouncement serves POST /api/admin/announcements.
-func (s *server) handleAdminCreateAnnouncement(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *socialAPI) handleAdminCreateAnnouncement(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	var in announcements.Input
 	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
@@ -213,11 +189,8 @@ func (s *server) handleAdminCreateAnnouncement(w http.ResponseWriter, r *http.Re
 }
 
 // handleAdminPatchAnnouncement serves PATCH /api/admin/announcements/{id}.
-func (s *server) handleAdminPatchAnnouncement(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *socialAPI) handleAdminPatchAnnouncement(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	id, ok := groupPathID(w, r, "id", "announcement")
 	if !ok {
 		return
@@ -238,11 +211,8 @@ func (s *server) handleAdminPatchAnnouncement(w http.ResponseWriter, r *http.Req
 }
 
 // handleAdminDeleteAnnouncement serves DELETE /api/admin/announcements/{id}: 204.
-func (s *server) handleAdminDeleteAnnouncement(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *socialAPI) handleAdminDeleteAnnouncement(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	id, ok := groupPathID(w, r, "id", "announcement")
 	if !ok {
 		return

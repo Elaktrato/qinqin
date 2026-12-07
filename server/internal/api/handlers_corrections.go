@@ -125,11 +125,8 @@ type correctionBody struct {
 // groupId?, patch, reason, source}: 201 with the suggestion. Nobody is
 // reached here: the queues check each author (the guard's check is
 // blockedPeers). Budget suggest.
-func (s *server) handleSuggestCorrection(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleSuggestCorrection(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	e, ok := s.entryFromPath(w, r)
 	if !ok {
 		return
@@ -156,11 +153,8 @@ func (s *server) handleSuggestCorrection(w http.ResponseWriter, r *http.Request)
 
 // handleMyCorrections serves GET /api/corrections/mine: {corrections: [...]}
 // the caller suggested, newest first, with the status and the note back.
-func (s *server) handleMyCorrections(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleMyCorrections(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	list, err := s.correctionsStore().Mine(r.Context(), u.ID)
 	if err != nil {
 		correctionFail(w, r, err)
@@ -171,11 +165,8 @@ func (s *server) handleMyCorrections(w http.ResponseWriter, r *http.Request) {
 
 // handleWithdrawCorrection serves DELETE /api/corrections/{id}: the caller's
 // own waiting suggestion goes (another's, a decided one or none: 404).
-func (s *server) handleWithdrawCorrection(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleWithdrawCorrection(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "correction")
 	if !ok {
 		return
@@ -260,18 +251,13 @@ func (s *server) correctionExport(w http.ResponseWriter, r *http.Request, group 
 
 // handleAdminCorrections serves GET /api/admin/corrections?status=: the
 // server scope's queue.
-func (s *server) handleAdminCorrections(w http.ResponseWriter, r *http.Request) {
-	if u := s.requireAdmin(w, r); u != nil {
-		s.correctionQueue(w, r, u, nil)
-	}
+func (s *socialAPI) handleAdminCorrections(w http.ResponseWriter, r *http.Request) {
+	s.correctionQueue(w, r, userOf(r), nil)
 }
 
 // handleAdminCorrectionDecision serves POST /api/admin/corrections/{id}/decision.
-func (s *server) handleAdminCorrectionDecision(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleAdminCorrectionDecision(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "correction")
 	if !ok {
 		return
@@ -280,28 +266,21 @@ func (s *server) handleAdminCorrectionDecision(w http.ResponseWriter, r *http.Re
 }
 
 // handleAdminCorrectionExport serves GET /api/admin/corrections/export.
-func (s *server) handleAdminCorrectionExport(w http.ResponseWriter, r *http.Request) {
-	if u := s.requireAdmin(w, r); u != nil {
-		s.correctionExport(w, r, nil, "qinqin-corrections.json")
-	}
+func (s *socialAPI) handleAdminCorrectionExport(w http.ResponseWriter, r *http.Request) {
+	s.correctionExport(w, r, nil, "qinqin-corrections.json")
 }
 
 // handleGroupCorrections serves GET /api/groups/{id}/corrections?status=:
 // the group's queue, for its group admins.
-func (s *server) handleGroupCorrections(w http.ResponseWriter, r *http.Request) {
-	u, gid, ok := s.requireGroupAdmin(w, r)
-	if ok {
-		s.correctionQueue(w, r, u, &gid)
-	}
+func (s *socialAPI) handleGroupCorrections(w http.ResponseWriter, r *http.Request) {
+	gid := groupOf(r)
+	s.correctionQueue(w, r, userOf(r), &gid)
 }
 
 // handleGroupCorrectionDecision serves POST
 // /api/groups/{id}/corrections/{correctionId}/decision.
-func (s *server) handleGroupCorrectionDecision(w http.ResponseWriter, r *http.Request) {
-	u, gid, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *socialAPI) handleGroupCorrectionDecision(w http.ResponseWriter, r *http.Request) {
+	u, gid := userOf(r), groupOf(r)
 	id, ok := groupPathID(w, r, "correctionId", "correction")
 	if !ok {
 		return
@@ -310,8 +289,7 @@ func (s *server) handleGroupCorrectionDecision(w http.ResponseWriter, r *http.Re
 }
 
 // handleGroupCorrectionExport serves GET /api/groups/{id}/corrections/export.
-func (s *server) handleGroupCorrectionExport(w http.ResponseWriter, r *http.Request) {
-	if _, gid, ok := s.requireGroupAdmin(w, r); ok {
-		s.correctionExport(w, r, &gid, "qinqin-group-corrections.json")
-	}
+func (s *socialAPI) handleGroupCorrectionExport(w http.ResponseWriter, r *http.Request) {
+	gid := groupOf(r)
+	s.correctionExport(w, r, &gid, "qinqin-group-corrections.json")
 }

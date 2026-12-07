@@ -36,7 +36,7 @@ func classFail(w http.ResponseWriter, r *http.Request, err error) {
 
 // handleGroupAssignments serves GET /api/groups/{id}/assignments: every
 // active member; group admins also get the done counts.
-func (s *server) handleGroupAssignments(w http.ResponseWriter, r *http.Request) {
+func (s *socialAPI) handleGroupAssignments(w http.ResponseWriter, r *http.Request) {
 	u, gid, st, ok := s.requireGroup(w, r, false)
 	if !ok {
 		return
@@ -50,11 +50,8 @@ func (s *server) handleGroupAssignments(w http.ResponseWriter, r *http.Request) 
 }
 
 // handleCreateAssignment serves POST /api/groups/{id}/assignments: 201.
-func (s *server) handleCreateAssignment(w http.ResponseWriter, r *http.Request) {
-	u, gid, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *socialAPI) handleCreateAssignment(w http.ResponseWriter, r *http.Request) {
+	u, gid := userOf(r), groupOf(r)
 	var in classes.Input
 	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
@@ -69,11 +66,8 @@ func (s *server) handleCreateAssignment(w http.ResponseWriter, r *http.Request) 
 
 // handlePatchAssignment serves PATCH /api/groups/{id}/assignments/{assignmentId}:
 // {note?, dueDate?} (dueDate null clears it).
-func (s *server) handlePatchAssignment(w http.ResponseWriter, r *http.Request) {
-	_, gid, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *socialAPI) handlePatchAssignment(w http.ResponseWriter, r *http.Request) {
+	gid := groupOf(r)
 	id, ok := groupPathID(w, r, "assignmentId", "assignment")
 	if !ok {
 		return
@@ -103,11 +97,8 @@ func (s *server) handlePatchAssignment(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleDeleteAssignment serves DELETE /api/groups/{id}/assignments/{assignmentId}: 204.
-func (s *server) handleDeleteAssignment(w http.ResponseWriter, r *http.Request) {
-	_, gid, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *socialAPI) handleDeleteAssignment(w http.ResponseWriter, r *http.Request) {
+	gid := groupOf(r)
 	id, ok := groupPathID(w, r, "assignmentId", "assignment")
 	if !ok {
 		return
@@ -121,7 +112,7 @@ func (s *server) handleDeleteAssignment(w http.ResponseWriter, r *http.Request) 
 
 // handleMarkAssignment serves PUT /api/groups/{id}/assignments/{assignmentId}/done:
 // {done} sets or clears the caller's own mark.
-func (s *server) handleMarkAssignment(w http.ResponseWriter, r *http.Request) {
+func (s *socialAPI) handleMarkAssignment(w http.ResponseWriter, r *http.Request) {
 	u, gid, _, ok := s.requireGroup(w, r, false)
 	if !ok {
 		return
@@ -150,11 +141,8 @@ func (s *server) handleMarkAssignment(w http.ResponseWriter, r *http.Request) {
 
 // handleAssignmentProgress serves GET /api/groups/{id}/assignments/progress:
 // per student the ids of the assignments done, for the group admins.
-func (s *server) handleAssignmentProgress(w http.ResponseWriter, r *http.Request) {
-	_, gid, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *socialAPI) handleAssignmentProgress(w http.ResponseWriter, r *http.Request) {
+	gid := groupOf(r)
 	studs, err := s.classStore().Progress(r.Context(), gid)
 	if err != nil {
 		classFail(w, r, err)
@@ -165,11 +153,8 @@ func (s *server) handleAssignmentProgress(w http.ResponseWriter, r *http.Request
 
 // handleMyAssignments serves GET /api/assignments: the caller's assignments
 // in every group they are a student of.
-func (s *server) handleMyAssignments(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleMyAssignments(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	list, err := s.classStore().Mine(r.Context(), u.ID)
 	if err != nil {
 		classFail(w, r, err)
