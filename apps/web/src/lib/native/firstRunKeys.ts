@@ -15,6 +15,7 @@ export const FIRST_RUN_KEYS = [
 	'app.firstRun.whatServer',
 	'app.firstRun.whatServerText',
 	'app.firstRun.cleartext',
+	'app.firstRun.httpOffline',
 	'app.firstRun.droppedPath',
 	'app.firstRun.useAddress',
 	'app.firstRun.errorTitle',
