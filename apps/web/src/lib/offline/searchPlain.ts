@@ -16,8 +16,7 @@ const MARKED: Record<string, string> = {
 	ê: 'ếề'
 };
 
-const TONE_BASE = new Map<string, string>();
-for (const [base, marks] of Object.entries(MARKED)) for (const m of marks) TONE_BASE.set(m, base);
+const TONE_BASE: ReadonlyMap<string, string> = new Map(Object.entries(MARKED).flatMap(([base, marks]) => [...marks].map((m): [string, string] => [m, base])));
 
 /** pinyinPlain: lower-case pinyin letters only; tones, spaces and apostrophes removed, ü, u: and v written v. */
 export function pinyinPlain(s: string): string {
@@ -85,11 +84,12 @@ function lastVowel(romaji: string): string {
 	return '';
 }
 
-const PROLONGED = new Map<string, string>();
-for (const [kana, romaji] of Object.entries(KANA_ROMAJI)) {
-	const v = VOWEL_KANA[lastVowel(romaji)];
-	if (v !== undefined) PROLONGED.set(kana, v);
-}
+const PROLONGED: ReadonlyMap<string, string> = new Map(
+	Object.entries(KANA_ROMAJI).flatMap(([kana, romaji]): [string, string][] => {
+		const v = VOWEL_KANA[lastVowel(romaji)];
+		return v === undefined ? [] : [[kana, v]];
+	})
+);
 
 /** kanaPlain: katakana folded to hiragana, okurigana punctuation dropped, ー written as the vowel before it. */
 export function kanaPlain(s: string): string {

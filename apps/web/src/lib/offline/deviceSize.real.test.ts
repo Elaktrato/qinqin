@@ -30,12 +30,10 @@ async function measure(pack: string) {
 	const meta = JSON.parse(readFileSync(join(dir, pack, 'chunks.json'), 'utf8')) as { entries: number; bytes: number; chunks: { sha256: string }[] };
 	const db = new OfflineDB(new IDBFactory());
 	const raw = await db.db();
-	const started = performance.now();
 	for (let i = 0; i < meta.chunks.length; i++) {
 		const bytes = new Uint8Array(readFileSync(join(dir, pack, `${i}.ndjson.gz`)));
 		await processChunk(raw, { kind: 'dictionary', id: 1, rev: 1 }, bytes, meta.chunks[i].sha256, i);
 	}
-	const installMs = performance.now() - started;
 	const sizes: Record<string, { values: number; keys: number; indexes: number; rows: number }> = {};
 	for (const store of [STORES.entries, STORES.senses, STORES.links]) {
 		const tx = raw.transaction(store, 'readonly');
@@ -64,18 +62,18 @@ async function measure(pack: string) {
 	}
 	await db.close();
 	const total = Object.values(sizes).reduce((n, s) => n + s.values + s.keys + s.indexes, 0);
-	return { meta, sizes, total, installMs };
+	return { meta, sizes, total };
 }
 
 describe.skipIf(dir === '' || !existsSync(dir))('the real offline files in the device database', () => {
 	for (const pack of dir === '' || !existsSync(dir) ? [] : readdirSync(dir).sort()) {
 		it(pack, { timeout: 900_000 }, async () => {
-			const { meta, sizes, total, installMs } = await measure(pack);
+			const { meta, sizes, total } = await measure(pack);
 			console.log(
 				`${pack}: ${meta.entries} entries, download ${meta.bytes} B; device ${total} B ` +
 					`(${Object.entries(sizes)
 						.map(([s, v]) => `${s}: ${v.rows} rows, values ${v.values} B, keys ${v.keys} B, indexes ${v.indexes} B`)
-						.join('; ')}); install in Node ${Math.round(installMs)} ms`
+						.join('; ')})`
 			);
 			expect(sizes.entries.rows).toBe(meta.entries);
 			expect(total).toBeGreaterThan(meta.bytes);

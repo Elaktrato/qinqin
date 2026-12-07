@@ -15,7 +15,7 @@ import { OfflineDB, type DictionaryRecord, type StrokeFileRecord } from './db';
 import type { Entry, LookupResult, OfflineMarked, SearchHit } from '#lib/api/types.ts';
 import { api, apiBlob } from '#lib/api/client.ts';
 import { parseCatalogue } from '#lib/api/packages.ts';
-import { keptLemmaTable } from '#lib/packages/lemmaRules.ts';
+import { keptLemmaTable, type LemmaTableCache } from '#lib/packages/lemmaRules.ts';
 import { PackageStore, platformCaches } from '#lib/packages/store.ts';
 import { syncLemmaRulesPackages } from '#lib/packages/syncImages.ts';
 import type { LemmaTable } from './lemma';
@@ -398,6 +398,8 @@ function browserPackageStore(): PackageStore | null {
 
 /** browserOfflineDeps: the real dependencies over an IndexedDB factory (the session creates its instance with them). */
 export function browserOfflineDeps(factory: IDBFactory | null): OfflineDeps {
+	// The parsed rule tables of this session's kept lemma-rules packages.
+	const tables: LemmaTableCache = new Map();
 	return {
 		factory,
 		catalogue: getOfflineCatalogue,
@@ -406,7 +408,7 @@ export function browserOfflineDeps(factory: IDBFactory | null): OfflineDeps {
 		connection: browserConnection,
 		persist: browserPersist(),
 		now: () => Date.now(),
-		rules: (language) => keptLemmaTable(browserPackageStore(), language),
+		rules: (language) => keptLemmaTable(browserPackageStore(), language, tables),
 		syncRules: async (language) => {
 			const store = browserPackageStore();
 			if (store === null) return;

@@ -1,7 +1,7 @@
 // A lemma-rules package (docs/contracts/lemma/README.md, "Rule-table packs"; #455): the language's lemmatizer table,
 // kept on the device for the Reader popup's offline match. The package holds one `lemma_rules` row with rules.json
 // byte for byte; the table is parsed with the device's engine (lib/offline/lemma.ts), and one this engine cannot
-// read (a newer format) is not used. Read once per kept revision.
+// read (a newer format) is not used. Read once per kept revision into the caller's cache (the session's: record 0009).
 import { LemmaTable } from '../offline/lemma';
 import { checkPackage, sha256Hex } from './check';
 import { openSqlite, SqliteError } from './sqlite';
@@ -20,13 +20,14 @@ export function readLemmaRules(data: Uint8Array): Map<string, string> {
 	return out;
 }
 
-const tables = new Map<string, Promise<LemmaTable | null>>();
+/** The parsed tables by kept package revision and language; one per session. */
+export type LemmaTableCache = Map<string, Promise<LemmaTable | null>>;
 
 /**
  * keptLemmaTable: the table of `language` from the kept lemma-rules packages, or null when none is kept or the kept
- * one no longer checks or parses. Cached by package revision.
+ * one no longer checks or parses. Cached in `tables` by package revision.
  */
-export async function keptLemmaTable(store: PackageStore | null, language: string): Promise<LemmaTable | null> {
+export async function keptLemmaTable(store: PackageStore | null, language: string, tables: LemmaTableCache): Promise<LemmaTable | null> {
 	if (store === null) return null;
 	const lang = language.trim().toLowerCase().split(/[-_]/)[0] ?? '';
 	const kept = (await store.list()).find((k) => k.type === 'lemma-rules' && k.languages.includes(lang));
@@ -51,9 +52,4 @@ export async function keptLemmaTable(store: PackageStore | null, language: strin
 		tables.set(key, table);
 	}
 	return table;
-}
-
-/** Forget the parsed tables (tests; a sign-out clears the packages themselves). */
-export function forgetLemmaTables(): void {
-	tables.clear();
 }

@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import fixture from '../../../../../docs/contracts/lemma/package.json';
 import type { Catalogue, CatalogueRow } from '../api/packages';
 import { FakeCacheStorage } from '../testing/fakeCaches';
 import { checkPackage, sha256Hex } from './check';
-import { forgetLemmaTables, keptLemmaTable, LEMMA_RULES_FORMATS, readLemmaRules } from './lemmaRules';
+import { keptLemmaTable, LEMMA_RULES_FORMATS, readLemmaRules } from './lemmaRules';
 import { PackageStore, type PackageCaches } from './store';
 import { syncImagePackages, syncLemmaRulesPackages } from './syncImages';
 
@@ -42,8 +42,6 @@ async function catalogueWith(over: Partial<CatalogueRow> = {}): Promise<Catalogu
 
 const storeOf = (caches: FakeCacheStorage) => new PackageStore(caches as unknown as PackageCaches, ORIGIN);
 
-beforeEach(() => forgetLemmaTables());
-
 describe('docs/contracts/lemma/package.qqpkg', () => {
 	it('passes the checks and holds the table byte for byte', async () => {
 		const checked = await checkPackage(file, { id: fixture.id, revision: fixture.revision, contentHash: fixture.contentHash, sha256: await sha256Hex(file) }, fixture.instanceId, LEMMA_RULES_FORMATS);
@@ -56,14 +54,15 @@ describe('syncLemmaRulesPackages and keptLemmaTable', () => {
 		const store = storeOf(new FakeCacheStorage());
 		const download = vi.fn(async () => file);
 		const catalogue = await catalogueWith();
-		expect(await keptLemmaTable(store, 'ja')).toBeNull();
+		const tables = new Map();
+		expect(await keptLemmaTable(store, 'ja', tables)).toBeNull();
 		expect(await syncLemmaRulesPackages({ language: 'ja', catalogue: async () => catalogue, download, store })).toEqual({ downloaded: [fixture.id], removed: [], bytes: file.length });
 		expect((await syncLemmaRulesPackages({ language: 'ja', catalogue: async () => catalogue, download, store })).downloaded).toEqual([]);
 		expect(download).toHaveBeenCalledTimes(1);
-		const table = await keptLemmaTable(store, 'ja');
+		const table = await keptLemmaTable(store, 'ja', tables);
 		expect(table?.version).toBe('fixture');
 		expect(table?.deinflect('食べます').map((c) => [c.form, c.reasons])).toEqual([['食べ', ['polite']], ['食べる', ['polite', 'stem']]]);
-		expect(await keptLemmaTable(store, 'zh')).toBeNull();
+		expect(await keptLemmaTable(store, 'zh', tables)).toBeNull();
 	});
 
 	it('is not touched by the images sync, and another language keeps nothing', async () => {
@@ -83,6 +82,6 @@ describe('syncLemmaRulesPackages and keptLemmaTable', () => {
 	});
 
 	it('answers null when no store exists', async () => {
-		expect(await keptLemmaTable(null, 'ja')).toBeNull();
+		expect(await keptLemmaTable(null, 'ja', new Map())).toBeNull();
 	});
 });
