@@ -15,6 +15,7 @@ test (members and value types) and decoded by the web module that reads it.
   (`POST /api/entries/bases`), `homophones.json` (`GET /api/entries/{id}/homophones`), `schemes.json` (`GET
   /api/schemes`, its characters and entries).
 - **`segment/api.json`**: the answers of `POST /api/segment` and `GET /api/segment/at`.
+- **`stats/activity-api.json`**: the answer of `GET /api/stats/activity`.
 
 ## #377 follow-up — the move to the cookie survives a lost answer (contract 156)
 

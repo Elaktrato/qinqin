@@ -1,0 +1,101 @@
+{
+ "version": 1,
+ "rule": "stats/activity-api",
+ "note": "GET /api/stats/activity?from=&to=&workspace= (signed in, #419): the combined activity cells of the learner days from..to (YYYY-MM-DD, inclusive; study-day/), of one workspace when workspace is given. The answer: from, to, timeZone (the user's current zone, UTC while none is set), sources (every activity type with its core feature and unit, count or seconds: the rules of events/activity.json) and cells ([{day, workspace, type, points, raw}], never null). The seed: one user with a zh workspace, a review and 900 seconds of reading on 2026-11-13. Go: server/internal/api/contract_dictionary_test.go (TestContractStatsActivity); web: apps/web/src/lib/api/stats.contract.test.ts (fetchActivity).",
+ "activity": {
+  "route": "GET /api/stats/activity?from=2026-11-10&to=2026-11-14",
+  "answer": {
+   "from": "2026-11-10",
+   "to": "2026-11-14",
+   "timeZone": "UTC",
+   "sources": [
+    {
+     "type": "review",
+     "feature": "flashcards",
+     "unit": "count"
+    },
+    {
+     "type": "practice",
+     "feature": "flashcards",
+     "unit": "count"
+    },
+    {
+     "type": "read",
+     "feature": "reader",
+     "unit": "seconds"
+    },
+    {
+     "type": "journal",
+     "feature": "journal",
+     "unit": "count"
+    },
+    {
+     "type": "script",
+     "feature": "scripts",
+     "unit": "count"
+    },
+    {
+     "type": "grammar",
+     "feature": "grammar",
+     "unit": "count"
+    },
+    {
+     "type": "course",
+     "feature": "courses",
+     "unit": "count"
+    },
+    {
+     "type": "drill.tone-pairs",
+     "feature": "practice",
+     "unit": "count"
+    },
+    {
+     "type": "drill.conjugation",
+     "feature": "practice",
+     "unit": "count"
+    },
+    {
+     "type": "drill.measure-words",
+     "feature": "practice",
+     "unit": "count"
+    },
+    {
+     "type": "drill.counters",
+     "feature": "practice",
+     "unit": "count"
+    },
+    {
+     "type": "drill.counter-readings",
+     "feature": "practice",
+     "unit": "count"
+    },
+    {
+     "type": "drill.look-alikes",
+     "feature": "practice",
+     "unit": "count"
+    },
+    {
+     "type": "drill.translation",
+     "feature": "practice",
+     "unit": "count"
+    }
+   ],
+   "cells": [
+    {
+     "day": "2026-11-13",
+     "workspace": 1,
+     "type": "read",
+     "points": 3,
+     "raw": 900
+    },
+    {
+     "day": "2026-11-13",
+     "workspace": 1,
+     "type": "review",
+     "points": 1,
+     "raw": 1
+    }
+   ]
+  }
+ }
+}

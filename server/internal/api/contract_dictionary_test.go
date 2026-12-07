@@ -246,3 +246,12 @@ func TestContractSegment(t *testing.T) {
 		liveShape(t, member, wantStatus(t, u, call.method, call.path, ann, call.body, 200), fixtureAnswer(t, f, member))
 	}
 }
+
+// TestContractStatsActivity: docs/contracts/stats/activity-api.json.
+func TestContractStatsActivity(t *testing.T) {
+	u, token, ws := statsServer(t)
+	postEvent(t, u, token, ws, "2026-11-13T10:00:00Z", "review", `{}`)
+	postEvent(t, u, token, ws, "2026-11-13T11:00:00Z", "read", `{"seconds":900}`)
+	live := wantStatus(t, u, "GET", "/api/stats/activity?from=2026-11-10&to=2026-11-14", token, nil, 200)
+	liveShape(t, "activity", live, fixtureAnswer(t, contractFixture(t, "stats/activity-api.json"), "activity"))
+}
