@@ -190,9 +190,9 @@ func (s *server) validateStage(st *restoreStage) {
 		s.restores.mu.Lock()
 		st.status, st.report, st.err = status, rep, serr
 		s.restores.mu.Unlock()
-		if s.stageDone != nil {
+		if s.test.stageDone != nil {
 			select {
-			case s.stageDone <- st.userID:
+			case s.test.stageDone <- st.userID:
 			default:
 			}
 		}

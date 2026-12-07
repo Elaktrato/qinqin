@@ -241,7 +241,7 @@ func (s *server) guardSocial(pattern string, next http.HandlerFunc) http.Handler
 // safetyStore is the safety store of this server: the account disable
 // for suspensions, and the contact rule once #236 ships directContact.
 func (s *server) safetyStore() *safety.Store {
-	st := &safety.Store{DB: s.db, Now: s.clock, Suspend: func(ctx context.Context, actorID, userID int64) error {
+	st := &safety.Store{DB: s.db, Now: s.test.clock, Suspend: func(ctx context.Context, actorID, userID int64) error {
 		return s.users.SetDisabled(ctx, actorID, userID, true)
 	}}
 	if permissions.Known(string(permissions.DirectContact)) {

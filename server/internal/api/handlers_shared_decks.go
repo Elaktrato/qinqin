@@ -81,7 +81,7 @@ type resolvedWord struct {
 }
 
 func (s *server) sharedDecks() *shareddecks.Store {
-	return &shareddecks.Store{DB: s.db, Now: s.clock}
+	return &shareddecks.Store{DB: s.db, Now: s.test.clock}
 }
 
 // writeSharedPreview resolves a deck's words against this server's

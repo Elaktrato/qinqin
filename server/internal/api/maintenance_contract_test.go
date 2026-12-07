@@ -73,7 +73,7 @@ func TestMaintenanceContract(t *testing.T) {
 
 	s, h, _, a, _ := newGateServerFresh(t)
 	now := time.Date(2026, 12, 2, 10, 0, 0, 0, time.UTC)
-	s.clock = func() time.Time { return now }
+	s.test.clock = func() time.Time { return now }
 	on := c.Status.On
 	until, _ := time.Parse(time.RFC3339, *on.Until)
 	if _, err := s.maint.sw.Set(context.Background(), maintenance.Actor{Name: "test"}, maintenance.Change{Active: true, Message: on.Message, Until: until}); err != nil {

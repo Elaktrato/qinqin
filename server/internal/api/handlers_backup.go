@@ -138,8 +138,8 @@ func (s *server) handleExportStart(w http.ResponseWriter, r *http.Request) {
 
 // exportLimit is the largest compressed export: what a restore accepts.
 func (s *server) exportLimit() int64 {
-	if s.exportCap > 0 {
-		return s.exportCap
+	if s.test.exportCap > 0 {
+		return s.test.exportCap
 	}
 	return backup.MaxUpload
 }

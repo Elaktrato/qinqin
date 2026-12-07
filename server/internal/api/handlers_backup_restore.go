@@ -74,8 +74,8 @@ func (s *server) handleRestoreUpload(w http.ResponseWriter, r *http.Request) {
 		os.Remove(path)
 	}
 	rule := intake.Backup
-	if s.restoreCap != 0 {
-		rule.MaxBytes = s.restoreCap
+	if s.test.restoreCap != 0 {
+		rule.MaxBytes = s.test.restoreCap
 	}
 	if _, err := intake.Receive(w, r, rule, path); err != nil {
 		abandon()
@@ -260,9 +260,9 @@ func (s *server) runRestore(st *restoreStage, keepSession int64, drop bool) {
 		delete(s.backups.restoring, st.userID)
 		s.backups.mu.Unlock()
 		s.backups.endApply()
-		if s.stageDone != nil {
+		if s.test.stageDone != nil {
 			select {
-			case s.stageDone <- st.userID:
+			case s.test.stageDone <- st.userID:
 			default:
 			}
 		}
@@ -273,7 +273,7 @@ func (s *server) runRestore(st *restoreStage, keepSession int64, drop bool) {
 		return
 	}
 	defer a.Close()
-	res, _, err = backup.Restore(s.bg, backup.RestoreDeps{DB: s.db, DataDir: s.dataDir, Users: s.users, Now: s.clock}, st.userID, keepSession, a,
+	res, _, err = backup.Restore(s.bg, backup.RestoreDeps{DB: s.db, DataDir: s.dataDir, Users: s.users, Now: s.test.clock}, st.userID, keepSession, a,
 		backup.Options{DropUnresolved: drop})
 	switch {
 	case err == nil:

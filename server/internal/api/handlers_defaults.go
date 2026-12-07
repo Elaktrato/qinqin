@@ -17,7 +17,7 @@ import (
 // an active member of a group, and when an admin applies them to existing
 // members; never at read time.
 
-func (s *server) defaultsStore() *defaults.Store { return &defaults.Store{DB: s.db, Now: s.clock} }
+func (s *server) defaultsStore() *defaults.Store { return &defaults.Store{DB: s.db, Now: s.test.clock} }
 
 // applyNewAccountDefaults applies the defaults to an account just created.
 // Best effort: the account stands whatever happens here.

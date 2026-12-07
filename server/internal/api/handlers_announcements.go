@@ -21,7 +21,7 @@ import (
 // No route takes an access token; the service worker caches none.
 
 func (s *server) announcementStore() *announcements.Store {
-	return &announcements.Store{DB: s.db, Now: s.clock}
+	return &announcements.Store{DB: s.db, Now: s.test.clock}
 }
 
 func writeNoAnnouncement(w http.ResponseWriter) {

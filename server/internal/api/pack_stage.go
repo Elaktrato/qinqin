@@ -175,8 +175,8 @@ func (s *server) stages() *stageStore {
 
 // now is the server's clock.
 func (s *server) now() time.Time {
-	if s.clock != nil {
-		return s.clock()
+	if s.test.clock != nil {
+		return s.test.clock()
 	}
 	return time.Now()
 }

@@ -78,8 +78,8 @@ func (s *server) handleSegment(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer release()
-	if s.segmentHook != nil {
-		s.segmentHook()
+	if s.test.segmentHook != nil {
+		s.test.segmentHook()
 	}
 	var req segmentRequest
 	if !decodeBody(w, r, &req, maxSegmentBody, true) {

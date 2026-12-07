@@ -24,7 +24,7 @@ import (
 // Server admins get no shortcut on the first two: they manage groups
 // through the admin routes. No group route takes an access token.
 
-func (s *server) groupStore() *groups.Store { return &groups.Store{DB: s.db, Now: s.clock} }
+func (s *server) groupStore() *groups.Store { return &groups.Store{DB: s.db, Now: s.test.clock} }
 
 // groupPathID parses a path wildcard as a positive id; false means a 404 was
 // written (an id that cannot exist answers like an unknown one).

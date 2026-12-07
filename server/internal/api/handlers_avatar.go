@@ -64,8 +64,8 @@ func (s *server) handleUploadAvatar(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r)
 		return
 	}
-	if s.avatarHook != nil {
-		s.avatarHook()
+	if s.test.avatarHook != nil {
+		s.test.avatarHook()
 	}
 	var hash string
 	err = s.users.WithUserLock(func() error {

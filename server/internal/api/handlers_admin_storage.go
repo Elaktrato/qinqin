@@ -44,7 +44,6 @@ type storageState struct {
 	running  bool
 	started  time.Time
 	progress *storage.Progress
-	done     chan struct{} // test hook: receives once per finished scan
 }
 
 // requireStorageAdmin is requireAdmin for the storage routes and the user
@@ -110,7 +109,7 @@ func (s *server) startStorageScan(force bool) {
 		} else {
 			st.report, st.at, st.stale, st.failed = r, s.now(), false, false
 		}
-		done := st.done
+		done := s.test.storageDone
 		st.mu.Unlock()
 		if done != nil {
 			done <- struct{}{}

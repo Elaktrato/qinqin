@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"io"
 	"log"
+	"net"
 	"net/http"
 	"net/netip"
 	"sync"
@@ -57,17 +58,8 @@ type server struct {
 	oidcClient     *http.Client
 	// speech is the cache of AI voice clips (#301).
 	speech *aispeech.Store
-	// segmentHook runs inside POST /api/segment once its slot is taken
-	// (tests); segments counts each user's segmentations in flight.
-	segmentHook func()
-	// aiSlotHook runs inside runAI when the user's AI slot is taken
-	// ("acquired", before the provider call) and just before it is released
-	// ("releasing") (tests).
-	aiSlotHook func(kind, phase string)
-	segments   perUserSlots
-	// avatarHook runs in POST /api/account/avatar between the decode and
-	// the store (tests).
-	avatarHook func()
+	// segments counts each user's segmentations in flight.
+	segments perUserSlots
 
 	db        *sql.DB
 	dataDir   string
@@ -94,13 +86,8 @@ type server struct {
 
 	stageOnce  sync.Once
 	stageStore *stageStore
-	clock      func() time.Time                                          // nil: time.Now (tests set it)
-	importDone chan string                                               // test hook: receives a stage token when its import job ends
-	importPack func(context.Context, *sql.DB, pack.Pack) (string, error) // nil: packs.Import
-	// streamEvents writes the legacy GET /api/events array; nil: events.StreamSince.
-	streamEvents func(ctx context.Context, w io.Writer, db *sql.DB, user int64, since time.Time, ws *int64) error
-	sweepCtx     context.Context
-	sweepEvery   time.Duration
+	sweepCtx   context.Context
+	sweepEvery time.Duration
 	// inactivityEvery: the inactive account policy's run (#341, WithInactivity).
 	inactivityEvery time.Duration
 
@@ -129,39 +116,65 @@ type server struct {
 	mail        *mail.Service // nil: mail is not configured and cannot be
 	users       *auth.Users   // admin changes of the users table (last-admin rule, deletion)
 
-	// testRoutes and testSocial are routes a test adds (export_test.go) and
-	// the ones of them to guard as social (#329); nil in production.
-	testRoutes []route
-	testSocial map[string]bool
-
 	tickets     *ticketStore // single-use download tickets (personal export, admin backup)
 	backups     backupState  // in-flight exports, restores and server backups
 	cardExports perUserSlots // running card exports, one per user (#141)
 	ankiImports perUserSlots // running Anki imports, one per user (#60)
 
-	restores   *restoreStore    // staged restores of personal backups
-	exportCap  int64            // largest export in bytes; 0: backup.MaxUpload (tests lower it)
-	restoreCap int64            // upload cap in bytes; 0: backup.MaxUpload (tests lower it)
-	stageDone  chan int64       // test hook: receives a user id when a stage finishes validating or restoring
-	packages   *datapkg.Builder // nil: no data packages (pack changes kick nothing)
-	downloads  perUserSlots     // running package downloads per user
-	bg         context.Context  // lives as long as the server; background jobs run under it
-	bgGroup    *Jobs            // the background goroutines (WithBackgroundGroup); nil: not counted
-	build      Build            // version, commit and date of this binary (WithBuild)
-	updates    *update.Checker  // nil: no release check (WithUpdateChecker)
-	push       *pushSetup       // nil: the defaults (WithPush)
-	testGate   reminderTestGate // one reminder test a minute per account
-	storage    storageState     // the last storage report and the running scan (#310)
-	overview   overviewState    // the user overview's activity cache (#315)
-	health     healthState      // the health checks and the repairs running (#309)
-	packRoots  []string         // the seed roots the health checks read (WithPackRoots)
-	doctorSet  doctor.Settings  // the configuration the health checks read (WithDoctorSettings)
-	apply      applyState       // the deployment provider, the image and the reseed (#153, #155)
-	offsite    *offsite.Runner  // off-site backups and restore tests (#233); set by newServer
+	restores  *restoreStore    // staged restores of personal backups
+	packages  *datapkg.Builder // nil: no data packages (pack changes kick nothing)
+	downloads perUserSlots     // running package downloads per user
+	bg        context.Context  // lives as long as the server; background jobs run under it
+	bgGroup   *Jobs            // the background goroutines (WithBackgroundGroup); nil: not counted
+	build     Build            // version, commit and date of this binary (WithBuild)
+	updates   *update.Checker  // nil: no release check (WithUpdateChecker)
+	push      *pushSetup       // nil: the defaults (WithPush)
+	testGate  reminderTestGate // one reminder test a minute per account
+	storage   storageState     // the last storage report and the running scan (#310)
+	overview  overviewState    // the user overview's activity cache (#315)
+	health    healthState      // the health checks and the repairs running (#309)
+	packRoots []string         // the seed roots the health checks read (WithPackRoots)
+	doctorSet doctor.Settings  // the configuration the health checks read (WithDoctorSettings)
+	apply     applyState       // the deployment provider, the image and the reseed (#153, #155)
+	offsite   *offsite.Runner  // off-site backups and restore tests (#233); set by newServer
 	// maint is the maintenance switch and its writes in flight (#340); set by
 	// newServer from maintForced (WithMaintenance).
 	maint       *maintState
 	maintForced *maintenance.Forced
+
+	// test holds the test-only hooks (#417); production leaves it zero.
+	test testHooks
+}
+
+// testHooks are the seams the tests set through the With* options of
+// export_test.go. Every field's zero value is production's behaviour.
+type testHooks struct {
+	// segmentHook runs inside POST /api/segment once its slot is taken.
+	segmentHook func()
+	// aiSlotHook runs inside runAI when the user's AI slot is taken
+	// ("acquired", before the provider call) and just before it is released
+	// ("releasing").
+	aiSlotHook func(kind, phase string)
+	// avatarHook runs in POST /api/account/avatar between the decode and
+	// the store.
+	avatarHook func()
+	clock      func() time.Time                                          // nil: time.Now
+	importDone chan string                                               // receives a stage token when its import job ends
+	importPack func(context.Context, *sql.DB, pack.Pack) (string, error) // nil: packs.Import
+	// streamEvents writes the legacy GET /api/events array; nil: events.StreamSince.
+	streamEvents func(ctx context.Context, w io.Writer, db *sql.DB, user int64, since time.Time, ws *int64) error
+	stageDone    chan int64 // receives a user id when a restore stage finishes validating or restoring
+	exportCap    int64      // largest export in bytes; 0: backup.MaxUpload
+	restoreCap   int64      // restore upload cap in bytes; 0: backup.MaxUpload
+	// routes and social are routes a test adds and the ones of them to guard
+	// as social (#329).
+	routes      []route
+	social      map[string]bool
+	storageDone chan struct{} // receives once per finished storage scan
+	healthDone  chan string   // receives a repair's name when it ends
+	// healthDial replaces the post-quantum check's connection to the public
+	// address; nil: the network guard's dialer.
+	healthDial func(ctx context.Context, network, addr string) (net.Conn, error)
 }
 
 // Jobs is the group of a server's background goroutines (the stage
@@ -351,7 +364,7 @@ func (s *server) handler() http.Handler {
 		if k, ok := gatedRoutes[rt.pattern]; ok {
 			rt.handler = s.gatePermission(k, rt.handler) // #319: inside the token gate, so tokens are gated too
 		}
-		if _, ok := socialRoutes[rt.pattern]; ok || s.testSocial[rt.pattern] {
+		if _, ok := socialRoutes[rt.pattern]; ok || s.test.social[rt.pattern] {
 			rt.handler = s.guardSocial(rt.pattern, rt.handler) // #329: every social answer made the interaction check
 		}
 		rt.handler = s.dictionaryViewer(rt.handler)
@@ -1077,7 +1090,7 @@ func (s *server) routes() []route {
 		{"GET /api/rows/{key}", s.handleGetRow, accUser, nil, tokReadWS, ownWorkspace},
 		{"PUT /api/rows/{key}", s.handlePutRow, accUser, nil, tokWriteWS, ownWorkspace},
 		{"DELETE /api/rows/{key}", s.handleDeleteRow, accUser, nil, tokWriteWS, ownWorkspace},
-	}, s.testRoutes...)
+	}, s.test.routes...)
 }
 
 // Request size limits: body caps of the bulk write routes (the largest

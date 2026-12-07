@@ -15,7 +15,7 @@ import (
 // routes like #320's announcements, not social ones: membership is the
 // consent, and nothing here shows a student's study data beyond done or not.
 
-func (s *server) classStore() *classes.Store { return &classes.Store{DB: s.db, Now: s.clock} }
+func (s *server) classStore() *classes.Store { return &classes.Store{DB: s.db, Now: s.test.clock} }
 
 func classFail(w http.ResponseWriter, r *http.Request, err error) {
 	switch {

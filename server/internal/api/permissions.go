@@ -219,7 +219,7 @@ func keyList() []string {
 }
 
 func (s *server) permissionStore() *permissions.Store {
-	return &permissions.Store{DB: s.db, Now: s.clock}
+	return &permissions.Store{DB: s.db, Now: s.test.clock}
 }
 
 // writePermissionError maps the permissions errors; false when err is

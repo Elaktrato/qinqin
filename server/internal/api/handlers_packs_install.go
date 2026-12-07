@@ -101,7 +101,7 @@ func (s *server) runStagedImport(ctx context.Context, token string, userID int64
 		}()
 		s.packMu.Lock()
 		defer s.packMu.Unlock()
-		importer := s.importPack
+		importer := s.test.importPack
 		if importer == nil {
 			// Uploads never carry audio packs (the stage handler refuses them), so no audio store;
 			// font packs keep their slices under <data>/fonts.
@@ -152,8 +152,8 @@ func (s *server) runStagedImport(ctx context.Context, token string, userID int64
 		}
 		p.status, p.summary, p.result, p.warning = stageDone, summary, installed, warning
 	})
-	if s.importDone != nil {
-		s.importDone <- token
+	if s.test.importDone != nil {
+		s.test.importDone <- token
 	}
 }
 
