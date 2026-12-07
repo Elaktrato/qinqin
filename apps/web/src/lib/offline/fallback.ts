@@ -1,0 +1,59 @@
+// The offline fallbacks (#455): a request to the server first, and the kept dictionaries when it cannot be reached
+// (no answer at all, or 502, 503 or 504: the worker answers so when it has no saved copy). Any other error, or a
+// question the device cannot answer, keeps the server's error. The API modules stay the server's requests; the
+// device's answers come from the session (`session.offlineDictionaries`) and are marked `offline: true`.
+
+import { getEntry } from '#lib/api/entries.ts';
+import { search, type SearchOptions } from '#lib/api/search.ts';
+import type { Entry, OfflineMarked, SearchHit } from '#lib/api/types.ts';
+
+const UNREACHABLE_STATUSES = new Set([502, 503, 504]);
+
+/**
+ * isUnreachable: the request failed for a network reason (fetch rejected: offline, DNS, a refused connection) or the
+ * server answered 502, 503 or 504. An abort is the caller's own and is not. An API error is read by its shape (a
+ * numeric `status`), so a test's partial mock of the client changes nothing here.
+ */
+export function isUnreachable(err: unknown): boolean {
+	if (typeof err !== 'object' || err === null) return false;
+	if ((err as { name?: unknown }).name === 'AbortError') return false;
+	const status = (err as { status?: unknown }).status;
+	if (typeof status === 'number') return UNREACHABLE_STATUSES.has(status);
+	return err instanceof TypeError;
+}
+
+/** withOffline runs online(); when it fails because the server cannot be reached, offline() may answer instead. */
+export async function withOffline<T>(online: () => Promise<T>, offline: (() => Promise<T | null>) | undefined): Promise<{ value: T; offline: boolean }> {
+	try {
+		return { value: await online(), offline: false };
+	} catch (err) {
+		if (offline === undefined || !isUnreachable(err)) throw err;
+		let value: T | null = null;
+		try {
+			value = await offline();
+		} catch {
+			// The device's database failed too: the server's error stands.
+		}
+		if (value === null) throw err;
+		return { value, offline: true };
+	}
+}
+
+/** The device's search (the session's offlineDictionaries.search): null when it cannot answer the query. */
+export type OfflineSearch = (lang: string, q: string, opts: SearchOptions) => Promise<SearchHit[] | null>;
+
+/** searchOrOffline: GET /api/search, else the kept dictionaries; `offline` says which answered. */
+export async function searchOrOffline(lang: string, q: string, opts: SearchOptions, offline?: OfflineSearch): Promise<{ hits: SearchHit[]; offline: boolean }> {
+	const out = await withOffline(() => search(lang, q, opts), offline && (() => offline(lang, q, opts)));
+	return { hits: out.value, offline: out.offline };
+}
+
+/** getEntryOrOffline: GET /api/entries/{id}, else the entry from the kept dictionaries (marked offline). */
+export async function getEntryOrOffline(id: number, offline?: (id: number) => Promise<OfflineMarked<Entry> | null>): Promise<Entry> {
+	return (await withOffline<Entry>(() => getEntry(id), offline && (() => offline(id)))).value;
+}
+
+/** isOfflineCopy: the answer was built on the device from the kept dictionaries. */
+export function isOfflineCopy<T extends object>(v: T): v is OfflineMarked<T> {
+	return (v as { offline?: unknown }).offline === true;
+}

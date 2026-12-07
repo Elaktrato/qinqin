@@ -83,11 +83,17 @@
 					unavailableFor = symbol;
 					return;
 				}
+				let found: unknown = result.kind === 'ok' ? result.data : null;
 				if (result.kind === 'error') {
-					failedFor = symbol;
-					return;
+					// The server could not be reached: a kept stroke file (#455) may have the character.
+					found = await session.offlineDictionaries.stroke(symbol, language);
+					if (cancelled) return;
+					if (found === null || found === undefined) {
+						failedFor = symbol;
+						return;
+					}
 				}
-				const data = result.data as CharacterJson;
+				const data = found as CharacterJson;
 				total = data.strokes?.length ?? 0;
 				// The player follows the theme (design §6): the stroke is the
 				// readable accent, the outline the line colour, read at runtime.

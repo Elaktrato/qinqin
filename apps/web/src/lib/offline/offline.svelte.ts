@@ -12,6 +12,10 @@ import { metered, planChecks, type ConnectionLike, type PlanStep } from './catal
 import { KNOWN_FORMATS } from './chunks';
 import { refreshOverlay } from './corrections';
 import { OfflineDB, type DictionaryRecord, type StrokeFileRecord } from './db';
+import type { Entry, OfflineMarked, SearchHit } from '#lib/api/types.ts';
+import { offlineEntry } from './entry';
+import { offlineSearch } from './search';
+import { offlineStroke } from './strokes';
 import { installDictionary, installStrokes, keepRecord, keepStrokesRecord, workerSink, type ChunkSink, type InstallResult } from './install';
 
 /** CHECK_EVERY_MS: a background check runs at most this often (the plan: every five minutes). */
@@ -291,6 +295,41 @@ export class OfflineDictionaries {
 		this.strokes = [];
 		this.catalogue = null;
 		this.progress = {};
+	}
+
+	// --- reading the kept dictionaries (step 3 on: the fallbacks when the server cannot be reached) ---
+
+	/** keepsLanguage: some kept dictionary of `language` is installed (reads the device, not the screen state). */
+	async keepsLanguage(language: string): Promise<boolean> {
+		if (this.#db === null) return false;
+		const lang = language.toLowerCase();
+		try {
+			return (await this.#db.dictionaries()).some((d) => d.active !== null && d.language === lang);
+		} catch {
+			return false;
+		}
+	}
+
+	/** search: the kept dictionaries' hits; null when none of the language is kept or the query needs the server. */
+	async search(lang: string, text: string, opts: { kind?: string; scheme?: string; level?: string } = {}): Promise<SearchHit[] | null> {
+		if (this.#db === null || this.#disposed || !(await this.keepsLanguage(lang))) return null;
+		return offlineSearch(this.#db, { lang, text, kind: opts.kind, scheme: opts.scheme, level: opts.level });
+	}
+
+	/** entry: an entry from the kept dictionaries with the person's overlay, marked offline; null when none keeps it. */
+	async entry(id: number, userId: number | null): Promise<OfflineMarked<Entry> | null> {
+		if (this.#db === null || this.#disposed) return null;
+		return offlineEntry(this.#db, id, userId);
+	}
+
+	/** stroke: a character's stroke data from the kept stroke files; null when none has it. */
+	async stroke(char: string, lang?: string): Promise<unknown> {
+		if (this.#db === null || this.#disposed) return null;
+		try {
+			return await offlineStroke(this.#db, char, lang);
+		} catch {
+			return null;
+		}
 	}
 
 	/** keptBytes: the download size of everything kept (the active revisions). */

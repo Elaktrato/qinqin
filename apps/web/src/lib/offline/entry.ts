@@ -7,7 +7,7 @@
 // headword is the display form (displayForm.ts); `senses` one row per gloss; the radical is the lowest radical link;
 // a word's characters are its distinct Han characters (at most eight), each the character entry with that form.
 
-import type { AppliedCorrection, Entry, EntryBase, EntryCharacter, SenseGroup, SenseView } from '#lib/api/types.ts';
+import type { AppliedCorrection, Entry, EntryBase, EntryCharacter, OfflineMarked, SenseGroup, SenseView } from '#lib/api/types.ts';
 import type { OverlayItem } from '#lib/api/offline.ts';
 import { displayForm } from '#lib/entry/displayForm.ts';
 import { usesHan } from '#lib/languages/index.ts';
@@ -15,7 +15,7 @@ import { applyOverlay, overlayItemsOf, storedOverlay, type LayerSense } from './
 import type { DictionaryRecord, EntryRecord, OfflineDB, SenseRecord } from './db';
 
 /** An entry answered from the device. */
-export type OfflineEntry = Entry & { offline: true };
+export type OfflineEntry = OfflineMarked<Entry>;
 
 /** MAX_CHARACTERS: the characters of a word the page lists (the server's maxEntryCharacters). */
 const MAX_CHARACTERS = 8;

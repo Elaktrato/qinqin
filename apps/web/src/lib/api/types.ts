@@ -176,11 +176,6 @@ export interface Entry extends EntryBase {
 	 * The server always sends it; an entry answer saved before #274 lacks it.
 	 */
 	pictureTargets?: string[];
-	/**
-	 * Set on an entry answered from the kept dictionaries when the server cannot be reached (#455, lib/offline/entry.ts):
-	 * no sentences, badges, notes or recordings. The server never sends it.
-	 */
-	offline?: true;
 }
 
 /** A dictionary correction applied to an entry answer (#333, docs/contracts/corrections/). */
@@ -417,8 +412,6 @@ export interface LookupResult {
 	pri: number;
 	/** The entry's lowest level in each installed levels scheme, scheme order. */
 	levels: { scheme: string; level: string }[];
-	/** Set on a result matched on the device when the server cannot be reached (#455, lib/offline/longestMatch.ts). */
-	offline?: true;
 }
 
 // SegmentMatch is one dictionary match from /api/segment[/at]; start and
@@ -541,3 +534,10 @@ export interface SourceResult {
 	/** The phonetic reading that matched the query (hiragana for ja, toneless pinyin for zh). */
 	reading?: string;
 }
+
+/**
+ * An answer built on the device from the kept dictionaries because the server could not be reached (#455:
+ * lib/offline/entry.ts, longestMatch.ts). Never on the wire: the server's answers lack the member, so the wire types
+ * above stay as the server sends them.
+ */
+export type OfflineMarked<T> = T & { offline: true };

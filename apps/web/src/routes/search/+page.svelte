@@ -10,7 +10,7 @@
 	import { t, type MessageKey } from '#lib/i18n/index.ts';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { search } from '#lib/api/search.ts';
+	import { searchOrOffline } from '#lib/offline/fallback.ts';
 	import type { Scheme, SearchHit } from '#lib/api/types.ts';
 	import { recordLookup } from '#lib/lookups/sink.ts';
 	import { getSchemes } from '#lib/api/schemes.ts';
@@ -65,6 +65,7 @@
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
 	import Skeleton from '#lib/ui/Skeleton.svelte';
 	import StageMark from '#lib/ui/StageMark.svelte';
+	import Notice from '#lib/ui/Notice.svelte';
 	import StateNote from '#lib/ui/StateNote.svelte';
 	import Tabs from '#lib/ui/Tabs.svelte';
 	import WordRow from '#lib/ui/WordRow.svelte';
@@ -91,6 +92,8 @@
 	let hits = $state<SearchHit[]>([]);
 	let loading = $state(false);
 	let error = $state('');
+	// The hits came from the dictionaries kept on this device (#455): the server could not be reached.
+	let offlineHits = $state(false);
 	let searched = $state(false);
 	// The query whose results are shown, so the retry button and the empty state refer to it after the input changes.
 	let activeQuery = $state('');
@@ -303,16 +306,23 @@
 		loading = true;
 		error = '';
 		try {
-			const list = await search(language, q, {
-				kind: serverKind(f) || undefined,
-				scheme: f.scheme || undefined,
-				level: f.level || undefined
-			});
+			const answer = await searchOrOffline(
+				language,
+				q,
+				{
+					kind: serverKind(f) || undefined,
+					scheme: f.scheme || undefined,
+					level: f.level || undefined
+				},
+				(l, text, opts) => session.offlineDictionaries.search(l, text, opts)
+			);
 			if (seq !== requestSeq) return;
-			hits = list;
+			hits = answer.hits;
+			offlineHits = answer.offline;
 		} catch (err) {
 			if (seq !== requestSeq) return;
 			hits = [];
+			offlineHits = false;
 			error = errorText(err, t('search.failed'));
 		} finally {
 			if (seq === requestSeq) loading = false;
@@ -351,6 +361,7 @@
 		if (!q || !language) {
 			requestSeq++;
 			hits = [];
+			offlineHits = false;
 			activeQuery = q;
 			loading = false;
 			error = '';
@@ -548,6 +559,10 @@
 
 			{#if noDictionary && lang !== null}
 				<p class="hint" role="status">{dictionaryHint(languageLabel(lang), app.auth.user?.admin === true)}</p>
+			{/if}
+
+			{#if offlineHits && showList && !loading && !error}
+				<Notice title={t('search.offline.title')} text={t('search.offline.text')} />
 			{/if}
 
 			{#if lang === null && session.workspaces.loaded}
