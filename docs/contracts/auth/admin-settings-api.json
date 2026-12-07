@@ -1,0 +1,162 @@
+{
+ "version": 1,
+ "rule": "auth/admin-settings-api",
+ "note": "The answers of the administrator's settings routes the web's adminSettings.ts reads (#419; the re-authentication and its refusals: admin-settings.json, admin-reauth.json). GET and PATCH /api/admin/settings/auth: {registration, emailPolicy, mfaEnforced, mfaEnforcedEffective, emailCodeLogin, mail: {configured}, passwordMinLength, passwordMaxAgeDays, commonPasswords: {installed, entries}}. GET and PUT /api/admin/settings/smtp: the mail settings, never the password (password: set, none or undecryptable; secret: ok, missing or invalid), with usersDependOnMail; POST …/smtp/test {to?, draft?}: {sent}. GET /api/admin/invites: {invites}; POST {maxUses, expiresInDays, note}: 201 {invite, path, token}, the token shown once (here the fake tok_example); an invite's group is null for a plain invite. GET /api/admin/audit?before=&limit=: {events: [{id, at, action, actor, target, detail}], next} (next: the id to ask before, or null), newest first. The seed: an owner who saved the mail settings and made one invite. Go: server/internal/api/contract_dictionary_test.go (TestContractAdminSettings); web: apps/web/src/lib/api/adminSettings.contract.test.ts.",
+ "auth": {
+  "route": "GET /api/admin/settings/auth",
+  "answer": {
+   "registration": "closed",
+   "emailPolicy": "off",
+   "mfaEnforced": false,
+   "mfaEnforcedEffective": false,
+   "emailCodeLogin": false,
+   "mail": {
+    "configured": true
+   },
+   "passwordMinLength": 12,
+   "passwordMaxAgeDays": 0,
+   "commonPasswords": {
+    "installed": false,
+    "entries": 0
+   }
+  }
+ },
+ "patchAuth": {
+  "route": "PATCH /api/admin/settings/auth {\"registration\": \"invite\", \"currentPassword\": \"<your own password>\"}",
+  "answer": {
+   "registration": "invite",
+   "emailPolicy": "off",
+   "mfaEnforced": false,
+   "mfaEnforcedEffective": false,
+   "emailCodeLogin": false,
+   "mail": {
+    "configured": true
+   },
+   "passwordMinLength": 12,
+   "passwordMaxAgeDays": 0,
+   "commonPasswords": {
+    "installed": false,
+    "entries": 0
+   }
+  }
+ },
+ "smtp": {
+  "route": "GET /api/admin/settings/smtp",
+  "answer": {
+   "configured": true,
+   "host": "mail.example.org",
+   "port": 587,
+   "tls": "starttls",
+   "username": "mailer",
+   "password": "set",
+   "fromAddress": "qinqin@example.org",
+   "fromName": "qinqin",
+   "publicUrl": "https://words.example.org",
+   "secret": "ok",
+   "allowPrivate": true,
+   "updatedAt": "2026-12-07T10:00:00Z",
+   "usersDependOnMail": 0
+  }
+ },
+ "putSmtp": {
+  "route": "PUT /api/admin/settings/smtp {the settings, \"currentPassword\": \"<your own password>\"}",
+  "answer": {
+   "configured": true,
+   "host": "mail.example.org",
+   "port": 587,
+   "tls": "starttls",
+   "username": "mailer",
+   "password": "set",
+   "fromAddress": "qinqin@example.org",
+   "fromName": "qinqin",
+   "publicUrl": "https://words.example.org",
+   "secret": "ok",
+   "allowPrivate": true,
+   "updatedAt": "2026-12-07T10:00:00Z",
+   "usersDependOnMail": 0
+  }
+ },
+ "testSmtp": {
+  "route": "POST /api/admin/settings/smtp/test {\"to\": \"a@example.com\"}",
+  "answer": {
+   "sent": true
+  }
+ },
+ "createInvite": {
+  "route": "POST /api/admin/invites {\"maxUses\": 1, \"expiresInDays\": 7, \"note\": \"for ben\"}",
+  "answer": {
+   "invite": {
+    "id": 1,
+    "note": "for ben",
+    "maxUses": 1,
+    "uses": 0,
+    "expiresAt": "2026-12-07T10:00:00Z",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "createdBy": {
+     "id": 1,
+     "name": "owner"
+    },
+    "state": "active",
+    "group": null
+   },
+   "path": "/register#invite=tok_example",
+   "token": "tok_example"
+  }
+ },
+ "invites": {
+  "route": "GET /api/admin/invites",
+  "answer": {
+   "invites": [
+    {
+     "id": 1,
+     "note": "for ben",
+     "maxUses": 1,
+     "uses": 0,
+     "expiresAt": "2026-12-07T10:00:00Z",
+     "createdAt": "2026-12-07T10:00:00Z",
+     "createdBy": {
+      "id": 1,
+      "name": "owner"
+     },
+     "state": "active",
+     "group": null
+    }
+   ]
+  }
+ },
+ "audit": {
+  "route": "GET /api/admin/audit?limit=2",
+  "answer": {
+   "events": [
+    {
+     "id": 4,
+     "at": "2026-12-07T10:00:00Z",
+     "action": "invite_created",
+     "actor": {
+      "id": 1,
+      "name": "owner"
+     },
+     "target": null,
+     "detail": {
+      "maxUses": 1
+     }
+    },
+    {
+     "id": 3,
+     "at": "2026-12-07T10:00:00Z",
+     "action": "settings_changed",
+     "actor": {
+      "id": 1,
+      "name": "owner"
+     },
+     "target": null,
+     "detail": {
+      "field": "smtp",
+      "to": "saved"
+     }
+    }
+   ],
+   "next": 3
+  }
+ }
+}

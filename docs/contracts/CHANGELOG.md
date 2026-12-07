@@ -18,6 +18,7 @@ test (members and value types) and decoded by the web module that reads it.
 - **`stats/activity-api.json`**: the answer of `GET /api/stats/activity`.
 - **`languages/api.json`** (`GET /api/languages`) and **`languages/admin-api.json`** (register a data-only language,
   the usage).
+- **`auth/admin-settings-api.json`**: the answers of the security and mail settings, invites and the audit log.
 
 ## #377 follow-up — the move to the cookie survives a lost answer (contract 156)
 

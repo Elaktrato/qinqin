@@ -268,3 +268,23 @@ func TestContractLanguages(t *testing.T) {
 	liveShape(t, "usage", wantStatus(t, ts.URL, "GET", "/api/admin/languages/usage", admin, nil, 200), fixtureAnswer(t, adminFx, "usage"))
 	wantStatus(t, ts.URL, "DELETE", "/api/admin/languages/eo", admin, proofOf("admin"), 204)
 }
+
+// TestContractAdminSettings: docs/contracts/auth/admin-settings-api.json.
+func TestContractAdminSettings(t *testing.T) {
+	e := newMailEnv(t, mailOpts{configure: true})
+	f := contractFixture(t, "auth/admin-settings-api.json")
+	check := func(member, method, path string, body any, status int) {
+		t.Helper()
+		liveShape(t, member, wantStatus(t, e.ts.URL, method, path, e.owner, body, status), fixtureAnswer(t, f, member))
+	}
+	check("auth", "GET", "/api/admin/settings/auth", nil, 200)
+	check("patchAuth", "PATCH", "/api/admin/settings/auth", map[string]any{"registration": "invite", "currentPassword": "Secret-pass-1-owner"}, 200)
+	check("smtp", "GET", "/api/admin/settings/smtp", nil, 200)
+	check("putSmtp", "PUT", "/api/admin/settings/smtp", e.smtpPayload(), 200)
+	check("testSmtp", "POST", "/api/admin/settings/smtp/test", map[string]any{"to": "a@example.com"}, 200)
+	check("createInvite", "POST", "/api/admin/invites", map[string]any{"maxUses": 1, "expiresInDays": 7, "note": "for ben"}, 201)
+	check("invites", "GET", "/api/admin/invites", nil, 200)
+	check("audit", "GET", "/api/admin/audit?limit=2", nil, 200)
+	// The fixture's token is the obvious fake of the other auth fixtures, never a real one.
+	secretFree(t, "admin-settings-api.json", fixtureAnswer(t, f, "createInvite"))
+}
