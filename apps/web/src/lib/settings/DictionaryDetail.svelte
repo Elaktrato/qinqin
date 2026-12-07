@@ -24,6 +24,7 @@
 	} from '#lib/workspace/dictionaryPrefs.ts';
 	import { ActionPair, Button, CheckGrid, ConfirmSheet, Field, LoadState, Row, Section, StateNote, Stepper, SwitchRow, resource } from '#lib/ui/index.ts';
 	import { dictionaryScopeLabel } from './dictionaryView';
+	import KeepOffline from '#lib/pwa/KeepOffline.svelte';
 	import { settingsHref } from './tabs';
 
 	let { id }: { id: number } = $props();
@@ -159,6 +160,11 @@
 				{/if}
 
 				{#if error}<p class="error" role="alert">{error}</p>{/if}
+
+				<!-- #455: keep this dictionary on the device for offline lookups. -->
+				<Section title={t('pwa.dictionaries.section')}>
+					<KeepOffline {id} />
+				</Section>
 
 				<Section title={t('settings.dictionary.who')}>
 					<Row label={t('settings.dictionary.installedFor')} value={dictionaryScopeLabel(d)} />

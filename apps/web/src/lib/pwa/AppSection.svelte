@@ -4,6 +4,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { Button, Section } from '#lib/ui/index.ts';
 	import { appSectionView, clearOfflineData } from './appSectionView';
+	import OfflineDictionariesSection from './OfflineDictionariesSection.svelte';
 	import { ownPartition } from './partitions';
 	import { currentIos, currentStandalone } from './install';
 	import { readReceipt } from './prepareOffline';
@@ -64,6 +65,7 @@
 		busy = true;
 		await clearOfflineData(typeof caches === 'undefined' ? undefined : caches, typeof localStorage === 'undefined' ? null : localStorage);
 		app.offline.setPrepared(null);
+		await session.offlineDictionaries.load();
 		cleared = true;
 		await refreshPartition();
 		await readUsage();
@@ -93,6 +95,7 @@
 		{/if}
 		{#if view.offlineLine}<p>{view.offlineLine}</p>{/if}
 		{#if view.storageLine}<p class="hint">{view.storageLine}</p>{/if}
+		<OfflineDictionariesSection />
 		{#if view.showClear}
 			<p>
 				<Button variant="plain" tone="danger" onclick={() => void clear()} disabled={busy}>{t('pwa.app.clear')}</Button>
