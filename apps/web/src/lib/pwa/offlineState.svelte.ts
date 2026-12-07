@@ -6,13 +6,17 @@
 
 import { t } from '#lib/i18n/index.ts';
 import type { EventSource, Timers } from '../context/deps';
+import { NO_QUEUED, type QueuedCounts } from '#lib/studycore/outbox.ts';
+import { onlyReviews, queuedItemsText } from '#lib/studycore/queuedText.ts';
 
 export interface OfflineState {
 	online: boolean;
 	/** ISO time of the saved copy the last API answer came from; null for a live answer. */
 	servedFromCacheAt: string | null;
-	/** Reviews of the signed-in user waiting in the outbox. */
+	/** Items of the signed-in user waiting in the outbox (reviews and card writes). */
 	queued: number;
+	/** The same, by kind (#455): reviews, new cards, card changes. */
+	queuedKinds: QueuedCounts;
 	/** ms timestamp of the last flush that emptied the queue (shown for ALL_SENT_MS). */
 	allSentAt: number | null;
 	/** What offline preparation last saved for a workspace. */
@@ -33,6 +37,7 @@ export class Connectivity implements OfflineState {
 	online = $state(true);
 	servedFromCacheAt = $state<string | null>(null);
 	queued = $state(0);
+	queuedKinds = $state.raw<QueuedCounts>(NO_QUEUED);
 	allSentAt = $state<number | null>(null);
 	prepared = $state.raw<OfflineState['prepared']>(null);
 	#sentTimer: unknown = null;
@@ -47,6 +52,7 @@ export class Connectivity implements OfflineState {
 		this.#clearSent();
 		this.servedFromCacheAt = null;
 		this.queued = 0;
+		this.queuedKinds = NO_QUEUED;
 		this.prepared = null;
 		this.online = this.#deps.browserOnline();
 	}
@@ -66,8 +72,11 @@ export class Connectivity implements OfflineState {
 		this.online = true;
 	}
 
-	setQueued(count: number): void {
+	/** setQueued: how many items wait, and of which kind (all reviews when not said). */
+	setQueued(count: number, kinds: QueuedCounts = { ...NO_QUEUED, reviews: count }): void {
 		if (this.queued !== count) this.queued = count;
+		const held = this.queuedKinds;
+		if (held.reviews !== kinds.reviews || held.newCards !== kinds.newCards || held.changes !== kinds.changes) this.queuedKinds = { ...kinds };
 	}
 
 	setPrepared(prepared: OfflineState['prepared']): void {
@@ -122,16 +131,26 @@ export interface OfflineNote {
 	icon: 'offline' | 'check';
 }
 
+/**
+ * queuedLine: what waits, by kind (#455): "3 reviews and 2 new cards waiting to be sent…". With reviews only the
+ * line of before (#356) stays word for word.
+ */
+export function queuedLine(state: Pick<OfflineState, 'queued' | 'queuedKinds'>): string {
+	const kinds = state.queuedKinds ?? { ...NO_QUEUED, reviews: state.queued };
+	if (onlyReviews(kinds)) return t('pwa.offline.queued', { count: kinds.reviews || state.queued });
+	return t('pwa.offline.waiting', { items: queuedItemsText(kinds) });
+}
+
 /** offlineNote: what the frame's offline note shows (the Offline board, as the #355 note), or null. */
 export function offlineNote(state: OfflineState, nowMs: number): OfflineNote | null {
 	if (!state.online) {
-		const text = state.queued === 0 ? t('pwa.offline.noQueue') : t('pwa.offline.queued', { count: state.queued });
+		const text = state.queued === 0 ? t('pwa.offline.noQueue') : queuedLine(state);
 		return { title: t('pwa.offline.title'), text, icon: 'offline' };
 	}
 	if (state.servedFromCacheAt !== null) {
 		// Unsent reviews are said first: the learner must know their answers are kept (the session end, #359, loads
 		// data from the saved copy and so lands here rather than in "offline").
-		if (state.queued > 0) return { title: t('pwa.offline.unreachableTitle'), text: t('pwa.offline.queued', { count: state.queued }), icon: 'offline' };
+		if (state.queued > 0) return { title: t('pwa.offline.unreachableTitle'), text: queuedLine(state), icon: 'offline' };
 		const time = savedTime(state.servedFromCacheAt);
 		const text = time === null ? t('pwa.offline.unreachable') : t('pwa.offline.unreachableSince', { time });
 		return { title: t('pwa.offline.unreachableTitle'), text, icon: 'offline' };

@@ -6,7 +6,7 @@
 // (row items, #455).
 
 import type { StudyEventBody } from '#lib/api/types.ts';
-import type { StudyCollection, StudyRowBody } from './rows';
+import type { StudyCollection, StudyRow, StudyRowBody } from './rows';
 
 /** Items of another user are kept this long, never sent for anyone else. */
 export const OTHER_USER_EXPIRY_MS = 30 * 24 * 60 * 60 * 1000;
@@ -144,4 +144,12 @@ export function queuedCounts(items: readonly OutboxItem[], userId: number): Queu
 /** totalQueued: everything a count holds. */
 export function totalQueued(counts: QueuedCounts): number {
 	return counts.reviews + counts.newCards + counts.changes;
+}
+
+/** queuedAsRow: the row a queued write will be once it lands, as the study cache shows it meanwhile. */
+export function queuedAsRow(row: QueuedRow): { collection: StudyCollection; row: StudyRow } {
+	return {
+		collection: row.collection,
+		row: { ...row.body, workspaceId: row.workspaceId, version: 0, updatedAt: row.stamp, deletedAt: row.deleted === true ? row.stamp : null } as StudyRow
+	};
 }

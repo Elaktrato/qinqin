@@ -27,6 +27,7 @@ import type { Api, Timers } from '#lib/context/deps.ts';
 import { fetchFullLog, type EventLog, type StudyEvent } from '#lib/events/index.ts';
 import { createStudyCache, type StudyCache } from './cache';
 import type { ReviewOutbox } from './events';
+import { queuedAsRow } from './outbox';
 import { recentSentReviews } from './recentSent';
 import { historyOf, keyedSlot, withQueued as mergeQueued, type StudyView } from './readModel';
 import type { StudyRow } from './rows';
@@ -49,8 +50,12 @@ export interface StudyDeps {
 	user(): number | null;
 	/** False once the session ended: an answer then changes nothing. */
 	alive(): boolean;
-	/** The session's outbox: queued reviews count as reviewed. */
-	outbox: Pick<ReviewOutbox, 'pendingReviews' | 'ready'>;
+	/**
+	 * The session's outbox: queued reviews count as reviewed, and queued card writes (#455) are laid over the rows
+	 * and taken by a write the server cannot reach (commands/write.ts). The card-write members are optional: a
+	 * session without them refuses offline writes as before.
+	 */
+	outbox: Pick<ReviewOutbox, 'pendingReviews' | 'ready'> & Partial<Pick<ReviewOutbox, 'queuedRows' | 'queueRows' | 'dropRows'>>;
 	/** The session's event log cache (the widgets' history reads the log through it). */
 	events: Pick<EventLog, 'load' | 'invalidate'>;
 }
@@ -72,7 +77,15 @@ export class StudyState {
 	constructor(deps: StudyDeps) {
 		this.deps = deps;
 		this.cache = createStudyCache({
-			pull: (workspaceId, since) => pullStudyRound((path) => deps.api<unknown>(path), workspaceId, since),
+			// The outbox is read before a round is stored, so its queued writes are laid over the very first view.
+			pull: async (workspaceId, since) => {
+				const [round] = await Promise.all([pullStudyRound((path) => deps.api<unknown>(path), workspaceId, since), deps.outbox.ready()]);
+				return round;
+			},
+			queued: (workspaceId) => {
+				const user = deps.user();
+				return user === null || deps.outbox.queuedRows === undefined ? [] : deps.outbox.queuedRows(user, workspaceId).map(queuedAsRow);
+			},
 			now: deps.now,
 			epoch: () => (deps.alive() ? 0 : 1),
 			setTimer: (fn, ms) => deps.timers.set(fn, ms),

@@ -56,7 +56,7 @@ function isWorkspaceGone(err: unknown): boolean {
 }
 
 /** A 401 (revoked or expired session) or a 403 restriction (password change, MFA enrolment). */
-function isSessionProblem(err: unknown): boolean {
+export function isSessionProblem(err: unknown): boolean {
 	return err instanceof ApiError && (err.status === 401 || isRestrictionResponse(err.status, err.code));
 }
 
@@ -64,7 +64,7 @@ function isSessionProblem(err: unknown): boolean {
  * A 4xx means the server will reject this row again; 401/408/429 and
  * non-HTTP failures are transient or auth-related and stay queued.
  */
-function isPermanentFailure(err: unknown): boolean {
+export function isPermanentFailure(err: unknown): boolean {
 	if (!(err instanceof ApiError)) return false;
 	if (err.status < 400 || err.status >= 500) return false;
 	return err.status !== 401 && err.status !== 408 && err.status !== 429;

@@ -266,6 +266,8 @@ export class StudyServer {
 	private push(body: Obj): Response {
 		let accepted = 0;
 		let skipped = 0;
+		// The rows not applied, as the answer names them (contract 158).
+		const skippedRows: { collection: string; id: string }[] = [];
 		const nowMs = this.now();
 		for (const collection of STUDY_COLLECTIONS) {
 			for (const raw of (body[collection] as Obj[] | undefined) ?? []) {
@@ -277,11 +279,13 @@ export class StudyServer {
 				const edited = Math.min(nowMs, Date.parse(deleted ? (raw.deletedAt as string) : row.updatedAt));
 				if (deleted && (stored === undefined || stored.deletedAt !== null)) {
 					skipped++;
+					skippedRows.push({ collection, id: identityOf(collection, row) });
 					continue;
 				}
 				const storedAt = stored === undefined ? null : Date.parse(stored.deletedAt ?? stored.updatedAt);
 				if (storedAt !== null && sec(new Date(storedAt).toISOString()) > sec(new Date(edited).toISOString())) {
 					skipped++;
+					skippedRows.push({ collection, id: identityOf(collection, row) });
 					continue;
 				}
 				const stamp = new Date(edited).toISOString();
@@ -303,10 +307,12 @@ export class StudyServer {
 			const edited = Math.min(nowMs, Date.parse((deleted ? raw.deletedAt : raw.updatedAt) as string));
 			if (deleted && (stored === undefined || stored.deletedAt !== null)) {
 				skipped++;
+				skippedRows.push({ collection: 'rows', id: raw.key as string });
 				continue;
 			}
 			if (stored !== undefined && sec(stored.editedAt) > sec(new Date(edited).toISOString())) {
 				skipped++;
+				skippedRows.push({ collection: 'rows', id: raw.key as string });
 				continue;
 			}
 			const now = this.stamp();
@@ -322,6 +328,6 @@ export class StudyServer {
 			});
 			accepted++;
 		}
-		return json({ eventsAccepted: 0, eventDuplicates: 0, dataAccepted: accepted, dataSkipped: skipped, dataRefused: 0 });
+		return json({ eventsAccepted: 0, eventDuplicates: 0, dataAccepted: accepted, dataSkipped: skipped, dataRefused: 0, skipped: skippedRows });
 	}
 }

@@ -1,0 +1,251 @@
+// Offline card writes (#455, docs/contracts/pwa/outbox-v4.json): a card write the server cannot take waits in the
+// outbox, is shown at once and after a reload, and the flush sends it before the reviews, merged with what another
+// device wrote to the same card id.
+import { IDBFactory } from 'fake-indexeddb';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
+
+import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
+import { StudyServer } from '#lib/testing/studyServer.ts';
+import { addCard, suspendCards } from '#lib/features/flashcards/commands/cards.ts';
+import { getStudyData, loadStudyData } from './data';
+import { cardRow, type CardRow } from './rows';
+import type { StudyCard } from './types';
+
+const WS = 7;
+const ENTRY = 1201;
+let ctx: TestContext;
+let server: StudyServer;
+let factory: IDBFactory;
+/** While true every push and event post fails as a network failure (the pull still answers: the saved pages). */
+let offline = false;
+let posted: string[] = [];
+
+function serverCard(over: Partial<StudyCard> = {}, at = '2026-12-07T06:00:00.000Z', deleted = false): CardRow {
+	const card: StudyCard = { id: `c-vocab-${ENTRY}`, kind: 'vocab', entryId: ENTRY, deckIds: ['general'], createdAt: '2026-12-06T20:00:00.000Z', ...over };
+	return { ...cardRow(card), workspaceId: WS, version: 1, updatedAt: at, deletedAt: deleted ? at : null } as CardRow;
+}
+
+function storedCard(id = `c-vocab-${ENTRY}`): CardRow | undefined {
+	return server.typedRows('cards', WS).find((row) => (row as CardRow).id === id) as CardRow | undefined;
+}
+
+function context(): TestContext {
+	return studyContext({ deps: { indexedDB: factory } });
+}
+
+beforeEach(() => {
+	factory = new IDBFactory();
+	offline = false;
+	posted = [];
+	const local = new Map<string, string>([['qinqin.token', 'test-token']]);
+	vi.stubGlobal('localStorage', {
+		getItem: (k: string) => local.get(k) ?? null,
+		setItem: (k: string, v: string) => void local.set(k, v),
+		removeItem: (k: string) => void local.delete(k),
+		key: (i: number) => [...local.keys()][i] ?? null,
+		get length() {
+			return local.size;
+		}
+	});
+	server = new StudyServer({ now: () => Date.now() });
+	server.extra = (url, init) => {
+		if (url.pathname !== '/api/events/batch') return undefined;
+		const body = JSON.parse(String(init?.body)) as { events: { id: string }[] };
+		for (const event of body.events) posted.push(`event:${event.id}`);
+		return new Response(JSON.stringify({ accepted: body.events.length, duplicates: 0 }), { headers: { 'content-type': 'application/json' } });
+	};
+	vi.stubGlobal(
+		'fetch',
+		vi.fn(async (input: unknown, init?: RequestInit) => {
+			const path = String(input);
+			if (offline && (path.startsWith('/api/sync/push') || path.startsWith('/api/events/batch'))) throw new TypeError('Failed to fetch');
+			if (path.startsWith('/api/sync/push')) posted.push('push');
+			return server.fetch(input, init);
+		})
+	);
+	ctx = context();
+});
+
+afterEach(() => {
+	ctx.app.auth.set({ token: null, user: null }, 'expired');
+	vi.unstubAllGlobals();
+});
+
+describe('a card added while the server cannot be reached', () => {
+	it('is queued, shown at once, and lands once when the connection is back', async () => {
+		await getStudyData(ctx.session.study, WS);
+		offline = true;
+		const card = await addCard(ctx.session.study, WS, ENTRY, { written: '书', deckIds: ['d1'] });
+		expect(card.id).toBe(`c-vocab-${ENTRY}`);
+		expect((await getStudyData(ctx.session.study, WS)).cards.map((c) => c.id)).toEqual([card.id]);
+		expect(ctx.session.outbox.pendingKinds(1)).toEqual({ reviews: 0, newCards: 1, changes: 0 });
+		expect(ctx.app.offline.queuedKinds).toEqual({ reviews: 0, newCards: 1, changes: 0 });
+		expect(storedCard()).toBeUndefined();
+
+		offline = false;
+		await ctx.session.outbox.flush();
+		expect(storedCard()).toMatchObject({ id: card.id, deckIds: ['d1'], written: '书', deletedAt: null });
+		expect(server.typedRows('cards', WS)).toHaveLength(1);
+		expect(ctx.session.outbox.pendingCount(1)).toBe(0);
+		expect((await getStudyData(ctx.session.study, WS)).cards.map((c) => c.id)).toEqual([card.id]);
+	});
+
+	it('a review of it waits too, and the flush sends the card before the review', async () => {
+		await getStudyData(ctx.session.study, WS);
+		offline = true;
+		const card = await addCard(ctx.session.study, WS, ENTRY, { written: '书' });
+		const review = await ctx.session.outbox.recordReview(WS, card.id, 3);
+		expect(ctx.session.outbox.pendingKinds(1)).toEqual({ reviews: 1, newCards: 1, changes: 0 });
+		expect((await loadStudyData(ctx.session.study, WS)).reviews.map((r) => r.id)).toEqual([review!.id]);
+
+		offline = false;
+		posted = [];
+		await ctx.session.outbox.flush();
+		expect(posted).toEqual(['push', `event:${review!.id}`]);
+		expect(ctx.session.outbox.pendingCount(1)).toBe(0);
+	});
+
+	it('the same word added on another device meanwhile: one row, merged by the survivor rules', async () => {
+		await getStudyData(ctx.session.study, WS);
+		offline = true;
+		await addCard(ctx.session.study, WS, ENTRY, { written: '书', deckIds: ['d1'] });
+		// Device B added the word earlier, to another deck, and its write reached the server first.
+		server.putTyped('cards', serverCard({ deckIds: ['d2'] }, new Date(Date.now() - 1_000).toISOString()));
+
+		offline = false;
+		await ctx.session.outbox.flush();
+		const row = storedCard()!;
+		expect(server.typedRows('cards', WS)).toHaveLength(1);
+		expect(row.deckIds).toEqual(['d2', 'd1']);
+		expect(row.createdAt).toBe('2026-12-06T20:00:00.000Z');
+		expect(row.written).toBe('书');
+		expect(ctx.session.outbox.pendingCount(1)).toBe(0);
+	});
+
+	it('a push skipped because a newer write landed in between is read and merged again', async () => {
+		await getStudyData(ctx.session.study, WS);
+		offline = true;
+		await addCard(ctx.session.study, WS, ENTRY, { deckIds: ['d1'] });
+		offline = false;
+		// The first push is answered as skipped, and another device's write lands right then.
+		const answer = server.fetch;
+		let pushes = 0;
+		vi.mocked(fetch).mockImplementation(async (input, init) => {
+			if (String(input) === '/api/sync/push' && pushes++ === 0) {
+				server.putTyped('cards', serverCard({ deckIds: ['d3'] }, new Date(Date.now() - 500).toISOString()));
+				return Response.json({ dataAccepted: 0, dataSkipped: 1, dataRefused: 0, skipped: [{ collection: 'cards', id: `c-vocab-${ENTRY}` }] });
+			}
+			return answer(input, init);
+		});
+		await ctx.session.outbox.flush();
+		expect(pushes).toBe(2);
+		expect(storedCard()!.deckIds).toEqual(['d3', 'd1']);
+		expect(ctx.session.outbox.pendingCount(1)).toBe(0);
+	});
+
+	it('an add brings a card deleted on another device back', async () => {
+		server.putTyped('cards', serverCard({}, '2026-12-01T00:00:00.000Z'));
+		await getStudyData(ctx.session.study, WS);
+		server.putTyped('cards', serverCard({}, new Date(Date.now() - 2_000).toISOString(), true));
+		// This device has not seen the deletion; its add of the word again (another card kind keeps the test honest) is queued.
+		offline = true;
+		await addCard(ctx.session.study, WS, ENTRY, { kind: 'sentence', deckIds: ['d1'] });
+		await ctx.session.outbox.queueRows([
+			{ ...ctx.session.outbox.queuedRows(1, WS)[0], key: `row:${WS}:cards:c-vocab-${ENTRY}`, mode: 'add', body: { ...cardRow({ id: `c-vocab-${ENTRY}`, kind: 'vocab', entryId: ENTRY, deckIds: ['d1'], createdAt: '2026-12-07T08:00:00.000Z' }) } }
+		]);
+		offline = false;
+		await ctx.session.outbox.flush();
+		expect(storedCard()).toMatchObject({ deletedAt: null, deckIds: ['d1'] });
+	});
+});
+
+describe('a change to a card made offline', () => {
+	it('suspends at once; dropped with a note when the card was deleted on another device meanwhile', async () => {
+		server.putTyped('cards', serverCard({}, '2026-12-01T00:00:00.000Z'));
+		await getStudyData(ctx.session.study, WS);
+		offline = true;
+		await suspendCards(ctx.session.study, WS, [`c-vocab-${ENTRY}`]);
+		expect((await getStudyData(ctx.session.study, WS)).cards[0].suspended).toBeDefined();
+		expect(ctx.session.outbox.pendingKinds(1)).toEqual({ reviews: 0, newCards: 0, changes: 1 });
+		server.putTyped('cards', serverCard({}, new Date(Date.now() - 1_000).toISOString(), true));
+
+		offline = false;
+		const shown = vi.spyOn(ctx.session.notices, 'show');
+		await ctx.session.outbox.flush();
+		expect(storedCard()!.deletedAt).not.toBeNull();
+		expect(shown).toHaveBeenCalledWith('1 card change was dropped: the card was deleted on another device.');
+		expect(ctx.session.outbox.pendingCount(1)).toBe(0);
+	});
+
+	it('a 4xx refusal drops it with a note; a 503 keeps it', async () => {
+		server.putTyped('cards', serverCard({}, '2026-12-01T00:00:00.000Z'));
+		await getStudyData(ctx.session.study, WS);
+		offline = true;
+		await suspendCards(ctx.session.study, WS, [`c-vocab-${ENTRY}`]);
+		offline = false;
+		const answer = server.fetch;
+		let status = 503;
+		vi.mocked(fetch).mockImplementation(async (input, init) =>
+			String(input) === '/api/sync/push' ? Response.json({ error: 'bad_request', message: 'no' }, { status }) : answer(input, init)
+		);
+		await ctx.session.outbox.flush();
+		expect(ctx.session.outbox.pendingCount(1)).toBe(1);
+		status = 400;
+		const shown = vi.spyOn(ctx.session.notices, 'show');
+		// The 503 backed off; an explicit trigger (back online) tries at once.
+		await ctx.session.outbox.flush();
+		expect(ctx.session.outbox.pendingCount(1)).toBe(0);
+		expect(shown).toHaveBeenCalledWith('1 card change was not saved: the server refused it.');
+	});
+
+	it('a write that lands online replaces the queued write of the same card', async () => {
+		server.putTyped('cards', serverCard({ deckIds: ['d2'] }, '2026-12-01T00:00:00.000Z'));
+		await getStudyData(ctx.session.study, WS);
+		offline = true;
+		await suspendCards(ctx.session.study, WS, [`c-vocab-${ENTRY}`]);
+		offline = false;
+		await ctx.session.outbox.queueRows([]);
+		// Back online the learner moves the card before the flush ran: planned over the queued suspension.
+		const { moveCards } = await import('#lib/features/flashcards/commands/cards.ts');
+		await moveCards(ctx.session.study, WS, [`c-vocab-${ENTRY}`], 'general');
+		expect(ctx.session.outbox.pendingCount(1)).toBe(0);
+		expect(storedCard()).toMatchObject({ deckIds: ['general'] });
+		expect(storedCard()!.extra.suspended).toBeDefined();
+	});
+});
+
+describe('durability (fake-indexeddb)', () => {
+	it('a queued card survives a kill and an offline reload, shown over the saved pages, and lands once', async () => {
+		await getStudyData(ctx.session.study, WS);
+		offline = true;
+		await addCard(ctx.session.study, WS, ENTRY, { written: '书' });
+		// The tab is killed: no sign-out, a new app on the same device later.
+		ctx.app.auth.set({ token: null, user: null }, 'expired');
+		ctx = context();
+		// Offline reload: the pull answers from the saved pages (the server's rows, without the card).
+		const data = await getStudyData(ctx.session.study, WS);
+		expect(data.cards.map((c) => c.id)).toEqual([`c-vocab-${ENTRY}`]);
+		expect(ctx.session.outbox.pendingKinds(1)).toEqual({ reviews: 0, newCards: 1, changes: 0 });
+
+		offline = false;
+		await ctx.session.outbox.flush();
+		await ctx.session.outbox.flush();
+		expect(server.typedRows('cards', WS)).toHaveLength(1);
+		expect(ctx.session.outbox.pendingCount(1)).toBe(0);
+	});
+});
+
+describe('sign-out', () => {
+	it('deletes the queued card writes (owner ruling 1); another session finds none', async () => {
+		await getStudyData(ctx.session.study, WS);
+		offline = true;
+		await addCard(ctx.session.study, WS, ENTRY);
+		expect(ctx.session.outbox.pendingKinds(1).newCards).toBe(1);
+		newSession(ctx, 'signOut');
+		await ctx.session.outbox.ready();
+		expect(ctx.session.outbox.pendingCount(1)).toBe(0);
+		expect((await getStudyData(ctx.session.study, WS)).cards).toEqual([]);
+	});
+});

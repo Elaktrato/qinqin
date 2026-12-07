@@ -29,9 +29,11 @@ import {
 	keyedSlot,
 	mergeRows,
 	newestOf,
+	overlayQueued,
 	putKeyed,
 	putTyped,
 	viewOf,
+	type QueuedTyped,
 	type StudyRows,
 	type StudyView
 } from './readModel';
@@ -57,9 +59,15 @@ export interface StudyCacheDeps {
 	onRound?: (workspaceId: number, view: StudyView, full: boolean) => void;
 	/** A refresh of a loaded slot failed and its held rows were served instead (the quiet notice). */
 	onRefreshFailed?: (workspaceId: number, err: unknown) => void;
+	/**
+	 * The writes of a workspace that wait in the outbox (#455): every view lays them over the held rows, also over the
+	 * saved pull pages after an offline reload. `touch` tells the cache they changed.
+	 */
+	queued?: (workspaceId: number) => readonly QueuedTyped[];
 }
 
 interface Slot {
+	workspaceId: number;
 	rows: StudyRows | null;
 	cursor: string | null;
 	/** When the last round was read (the clock of `now`). */
@@ -187,6 +195,18 @@ export class StudyCache {
 		this.#notify(workspaceId);
 	}
 
+	/** heldRow: the typed row the server last sent (or this tab wrote and landed), without the queued writes; null when none. */
+	heldRow(workspaceId: number, key: string): StudyRow | null {
+		return this.#slots.get(workspaceId)?.rows?.typed.get(key) ?? null;
+	}
+
+	/** touch: the queued writes of a workspace changed (#455): its view is built again and the listeners hear it. */
+	touch(workspaceId: number): void {
+		const slot = this.#slots.get(workspaceId);
+		if (slot !== undefined) slot.version++;
+		this.#notify(workspaceId);
+	}
+
 	/** applyKeyed holds keyed rows this tab wrote; a user-global row (workspace null) goes into every slot. */
 	applyKeyed(workspaceId: number | null, rows: readonly KeyedRow[]): void {
 		const targets = workspaceId === null ? [...this.#slots.values()] : [this.#slots.get(workspaceId)];
@@ -234,6 +254,7 @@ export class StudyCache {
 		let slot = this.#slots.get(workspaceId);
 		if (slot === undefined) {
 			slot = {
+				workspaceId,
 				rows: null,
 				cursor: null,
 				readAt: 0,
@@ -255,9 +276,13 @@ export class StudyCache {
 
 	#viewOf(slot: Slot): StudyView {
 		if (slot.view === null || slot.view.version !== slot.version) {
-			slot.view = { version: slot.version, value: viewOf(slot.rows ?? emptyRows()) };
+			slot.view = { version: slot.version, value: viewOf(this.#overlaid(slot)) };
 		}
 		return slot.view.value;
+	}
+
+	#overlaid(slot: Slot): StudyRows {
+		return overlayQueued(slot.rows ?? emptyRows(), this.#deps.queued?.(slot.workspaceId) ?? []);
 	}
 
 	#notify(workspaceId: number): void {

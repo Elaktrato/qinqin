@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { browserTimers } from '../context/deps';
 import { ALL_SENT_MS, Connectivity, offlineNote, type OfflineState } from './offlineState.svelte';
 
-const base: OfflineState = { online: true, servedFromCacheAt: null, queued: 0, allSentAt: null, prepared: null };
+const base: OfflineState = { online: true, servedFromCacheAt: null, queued: 0, queuedKinds: { reviews: 0, newCards: 0, changes: 0 }, allSentAt: null, prepared: null };
 
 describe('offlineNote (the offline note in the frame, #356)', () => {
 	it('is null when everything is normal', () => {
