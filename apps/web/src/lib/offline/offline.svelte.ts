@@ -12,7 +12,14 @@ import { metered, planChecks, type ConnectionLike, type PlanStep } from './catal
 import { KNOWN_FORMATS } from './chunks';
 import { refreshOverlay } from './corrections';
 import { OfflineDB, type DictionaryRecord, type StrokeFileRecord } from './db';
-import type { Entry, OfflineMarked, SearchHit } from '#lib/api/types.ts';
+import type { Entry, LookupResult, OfflineMarked, SearchHit } from '#lib/api/types.ts';
+import { api, apiBlob } from '#lib/api/client.ts';
+import { parseCatalogue } from '#lib/api/packages.ts';
+import { keptLemmaTable } from '#lib/packages/lemmaRules.ts';
+import { PackageStore, platformCaches } from '#lib/packages/store.ts';
+import { syncLemmaRulesPackages } from '#lib/packages/syncImages.ts';
+import type { LemmaTable } from './lemma';
+import { offlineLookup } from './longestMatch';
 import { offlineEntry } from './entry';
 import { offlineSearch } from './search';
 import { offlineStroke } from './strokes';
@@ -31,6 +38,10 @@ export interface OfflineDeps {
 	/** navigator.storage.persist; undefined where there is none. */
 	persist: (() => Promise<boolean>) | undefined;
 	now: () => number;
+	/** The lemmatizer table of a language from the kept lemma-rules package (the Reader popup's offline match); null: none. */
+	rules?: (language: string) => Promise<LemmaTable | null>;
+	/** Keeps the lemma-rules package of a kept dictionary's language up to date (the packages catalogue). */
+	syncRules?: (language: string) => Promise<unknown>;
 }
 
 /** Progress of a download in bytes, keyed `d<id>` or `s<language>`. */
@@ -143,7 +154,20 @@ export class OfflineDictionaries {
 			if (local === null) await db.ensureInstance(cat.instanceId);
 			await this.load();
 			await this.#refreshOverlays(db, userId);
+			await this.#syncRules();
 		});
+	}
+
+	/** The lemma-rules package of each kept language, for the Reader popup's offline match. Best effort. */
+	async #syncRules(): Promise<void> {
+		if (this.#deps.syncRules === undefined) return;
+		for (const language of new Set(this.kept.filter((d) => d.active !== null).map((d) => d.language))) {
+			try {
+				await this.#deps.syncRules(language);
+			} catch {
+				// No package now (offline, none on the server): the next check tries again; surface forms still match.
+			}
+		}
 	}
 
 	async #apply(db: OfflineDB, step: PlanStep): Promise<void> {
@@ -332,6 +356,26 @@ export class OfflineDictionaries {
 		}
 	}
 
+	/**
+	 * lookup: the Reader popup's match from the kept dictionaries (longestMatch.ts) with the language's kept rule
+	 * table and the person's overlay, marked offline; null when no dictionary of the language is kept.
+	 */
+	async lookup(lang: string, text: string, offset: number, kinds: readonly string[] | undefined, userId: number | null): Promise<LookupResult[] | null> {
+		if (this.#db === null || this.#disposed || !(await this.keepsLanguage(lang))) return null;
+		let rules: LemmaTable | null = null;
+		try {
+			rules = (await this.#deps.rules?.(lang)) ?? null;
+		} catch {
+			// No readable table: surface forms only.
+		}
+		return offlineLookup(this.#db, { lang, text, offset, kinds, rules, userId });
+	}
+
+	/** lookupFor: `lookup` as a LookupController's offline option, for the person signed in when it runs. */
+	lookupFor(userId: () => number | null): (lang: string, text: string, offset: number, kinds?: string[]) => Promise<LookupResult[] | null> {
+		return (lang, text, offset, kinds) => this.lookup(lang, text, offset, kinds, userId());
+	}
+
 	/** keptBytes: the download size of everything kept (the active revisions). */
 	get keptBytes(): number {
 		return [...this.kept, ...this.strokes].reduce((n, r) => n + (r.active?.bytes ?? 0), 0);
@@ -347,6 +391,11 @@ function browserPersist(): (() => Promise<boolean>) | undefined {
 	return () => navigator.storage.persist();
 }
 
+function browserPackageStore(): PackageStore | null {
+	const caches = platformCaches();
+	return caches === undefined || typeof location === 'undefined' ? null : new PackageStore(caches, location.origin);
+}
+
 /** browserOfflineDeps: the real dependencies over an IndexedDB factory (the session creates its instance with them). */
 export function browserOfflineDeps(factory: IDBFactory | null): OfflineDeps {
 	return {
@@ -356,6 +405,17 @@ export function browserOfflineDeps(factory: IDBFactory | null): OfflineDeps {
 		sink: (db) => workerSink(db),
 		connection: browserConnection,
 		persist: browserPersist(),
-		now: () => Date.now()
+		now: () => Date.now(),
+		rules: (language) => keptLemmaTable(browserPackageStore(), language),
+		syncRules: async (language) => {
+			const store = browserPackageStore();
+			if (store === null) return;
+			await syncLemmaRulesPackages({
+				language,
+				catalogue: async () => parseCatalogue(await api<unknown>('/api/packages')),
+				download: async (url) => new Uint8Array(await (await apiBlob(url)).arrayBuffer()),
+				store
+			});
+		}
 	};
 }

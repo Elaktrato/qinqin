@@ -5,7 +5,7 @@
 
 import { getEntry } from '#lib/api/entries.ts';
 import { search, type SearchOptions } from '#lib/api/search.ts';
-import type { Entry, OfflineMarked, SearchHit } from '#lib/api/types.ts';
+import type { Entry, LookupResult, OfflineMarked, SearchHit } from '#lib/api/types.ts';
 
 const UNREACHABLE_STATUSES = new Set([502, 503, 504]);
 
@@ -56,4 +56,25 @@ export async function getEntryOrOffline(id: number, offline?: (id: number) => Pr
 /** isOfflineCopy: the answer was built on the device from the kept dictionaries. */
 export function isOfflineCopy<T extends object>(v: T): v is OfflineMarked<T> {
 	return (v as { offline?: unknown }).offline === true;
+}
+
+/** The device's lookup (the session's offlineDictionaries.lookup): null when no kept dictionary of the language. */
+export type OfflineLookup = (lang: string, text: string, offset: number, kinds?: string[]) => Promise<LookupResult[] | null>;
+
+/** The shape of lookupAt (and of the reader's cached lookup). */
+export type LookupFunction = (lang: string, text: string, offset: number, kinds?: string[], signal?: AbortSignal) => Promise<LookupResult[]>;
+
+/**
+ * lookupOrOffline: the lookup `online` (the reader's cached GET /api/lookup), else the kept dictionaries' match. The
+ * device's results are marked offline and are not cached: the next lookup asks the server again.
+ */
+export function lookupOrOffline(online: LookupFunction, offline: OfflineLookup | undefined): LookupFunction {
+	if (offline === undefined) return online;
+	return async (lang, text, offset, kinds, signal) =>
+		(await withOffline(() => online(lang, text, offset, kinds, signal), () => (signal?.aborted ? Promise.resolve(null) : offline(lang, text, offset, kinds)))).value;
+}
+
+/** isOfflineMatch: some result of a lookup was matched on the device. */
+export function isOfflineMatch(results: readonly LookupResult[] | null | undefined): boolean {
+	return (results ?? []).some((r) => isOfflineCopy(r));
 }

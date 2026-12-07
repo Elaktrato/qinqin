@@ -5257,6 +5257,8 @@
 	"reader.library.switch": "Switch to this workspace",
 	"reader.library.unknownAuthor": "Unknown author",
 	"reader.library.unsupported": "The reader supports Chinese and Japanese books. Switch to a Chinese or Japanese workspace to add books.",
+	"reader.lookup.offlineMatch": "Offline match",
+	"reader.lookup.offlineMatchText": "Matched on this device: the longest word that starts here. It can differ from the server's match.",
 	"reader.lookup.startNote": "Showing matches at the start of your selection.",
 	"reader.places.addText": "Add text",
 	"reader.places.graded": "Graded",

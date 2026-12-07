@@ -49,6 +49,7 @@ function world(opts: { persist?: boolean } = {}) {
 	const fetched: string[] = [];
 	const overlays: string[] = [];
 	const persistCalls: number[] = [];
+	const synced: string[] = [];
 	const factory = new IDBFactory();
 	const off = new OfflineDictionaries({
 		factory,
@@ -70,10 +71,16 @@ function world(opts: { persist?: boolean } = {}) {
 						persistCalls.push(1);
 						return opts.persist!;
 					},
-		now: () => clock
+		now: () => clock,
+		rules: async () => null,
+		syncRules: async (language) => {
+			synced.push(language);
+			if (language === 'fail') throw new Error('offline');
+		}
 	});
 	return {
 		off,
+		synced,
 		fetched,
 		overlays,
 		persistCalls,
@@ -195,5 +202,24 @@ describe('OfflineDictionaries', () => {
 		expect(off.supported).toBe(false);
 		await off.check(1, { force: true });
 		expect(off.kept).toEqual([]);
+	});
+
+	it('keeps the lemma-rules package of each kept language at every check (#455)', async () => {
+		const w = world();
+		await w.off.refreshCatalogue();
+		expect(w.synced).toEqual([]);
+		await w.off.keep(w.off.row(7)!, 5);
+		expect(w.synced).toEqual(['zh']);
+	});
+
+	it('answers the Reader popup\'s lookup from the kept dictionaries, null for a language it does not keep (#455)', async () => {
+		const w = world();
+		await w.off.refreshCatalogue();
+		expect(await w.off.lookup('zh', '好的', 0, undefined, 5)).toBeNull();
+		await w.off.keep(w.off.row(7)!, 5);
+		const found = await w.off.lookup('zh', '好的', 0, undefined, 5);
+		expect(found?.map((r) => [r.entryId, r.matched, (r as { offline?: boolean }).offline])).toEqual([[1, '好', true]]);
+		expect(await w.off.lookupFor(() => 5)('zh', '你好', 1)).toHaveLength(1);
+		expect(await w.off.lookup('ja', '好', 0, undefined, 5)).toBeNull();
 	});
 });

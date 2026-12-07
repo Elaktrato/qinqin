@@ -5257,6 +5257,8 @@
 	"reader.library.switch": "Zu diesem Arbeitsbereich wechseln",
 	"reader.library.unknownAuthor": "Unbekannter Autor",
 	"reader.library.unsupported": "Der Reader unterstützt chinesische und japanische Bücher. Wechsle in einen chinesischen oder japanischen Arbeitsbereich, um Bücher hinzuzufügen.",
+	"reader.lookup.offlineMatch": "Offline-Treffer",
+	"reader.lookup.offlineMatchText": "Auf diesem Gerät gefunden: das längste Wort, das hier beginnt. Es kann vom Treffer des Servers abweichen.",
 	"reader.lookup.startNote": "Treffer am Anfang deiner Auswahl werden angezeigt.",
 	"reader.places.addText": "Neuer Text",
 	"reader.places.graded": "Stufen­lektüre",

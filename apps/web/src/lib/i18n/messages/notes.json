@@ -2113,6 +2113,8 @@
 	"reader.library.deleteText": "The delete confirm sheet's one line of why.",
 	"reader.library.emptyHintAdd": "After 'This workspace's library is empty.' — points at the Add text and Library tiles above.",
 	"reader.library.moreNamed": "A book row's menu button (accessible name): Share, Delete.",
+	"reader.lookup.offlineMatch": "Title of the note above the Reader popup's results when the server could not be reached and the words were matched in the dictionaries kept on this device (#455).",
+	"reader.lookup.offlineMatchText": "Line under 'Offline match' in the Reader popup: the device matched the longest dictionary word starting at the tapped place; the server's lookup may pick a different one (#455).",
 	"reader.places.addText": "Tile: add your own text (paste, file, web page). Short: fits a tile.",
 	"reader.places.graded": "Tile: graded readers, short texts for your level. Short: fits a tile.",
 	"reader.places.journal": "Tile: the writing journal. Short: fits a tile.",

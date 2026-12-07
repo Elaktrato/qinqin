@@ -5257,6 +5257,8 @@
 	"reader.library.switch": "このワークスペースに切り替える",
 	"reader.library.unknownAuthor": "著者不明",
 	"reader.library.unsupported": "リーダーは中国語と日本語の本に対応しています。本を追加するには、中国語または日本語のワークスペースに切り替えてください。",
+	"reader.lookup.offlineMatch": "オフラインの一致",
+	"reader.lookup.offlineMatchText": "この端末で照合しました。ここから始まる最も長い単語です。サーバーの照合と異なることがあります。",
 	"reader.lookup.startNote": "選択範囲の先頭に一致する項目を表示しています。",
 	"reader.places.addText": "テキスト追加",
 	"reader.places.graded": "レベル別",
