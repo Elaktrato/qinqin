@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { browserTimers } from '../context/deps';
-import { ALL_SENT_MS, Connectivity, offlineNote, type OfflineState } from './offlineState.svelte';
+import { ALL_SENT_MS, Connectivity, offlineNote, queuedLine, type OfflineState } from './offlineState.svelte';
 
 const base: OfflineState = { online: true, servedFromCacheAt: null, queued: 0, queuedKinds: { reviews: 0, newCards: 0, changes: 0 }, allSentAt: null, prepared: null };
 
@@ -54,6 +54,29 @@ describe('offlineNote (the offline note in the frame, #356)', () => {
 	it('offline wins over a stale saved-copy notice', () => {
 		const at = new Date().toISOString();
 		expect(offlineNote({ ...base, online: false, servedFromCacheAt: at }, 0)?.title).toBe('You’re offline');
+	});
+});
+
+describe('queuedLine (what waits, by kind, #455)', () => {
+	it('reviews alone keep the line of before word for word', () => {
+		expect(queuedLine({ queued: 2, queuedKinds: { reviews: 2, newCards: 0, changes: 0 } })).toBe(
+			'2 reviews are saved on this device and will be sent when you’re back online.'
+		);
+	});
+
+	it('counts the cards added and changed offline beside the reviews', () => {
+		expect(queuedLine({ queued: 5, queuedKinds: { reviews: 3, newCards: 2, changes: 0 } })).toBe(
+			'3 reviews and 2 new cards waiting to be sent when you’re back online.'
+		);
+		expect(queuedLine({ queued: 2, queuedKinds: { reviews: 0, newCards: 1, changes: 1 } })).toBe(
+			'1 new card and 1 card change waiting to be sent when you’re back online.'
+		);
+	});
+
+	it('the offline note and the unreachable note use it', () => {
+		const kinds = { reviews: 1, newCards: 1, changes: 0 };
+		expect(offlineNote({ ...base, online: false, queued: 2, queuedKinds: kinds }, 0)?.text).toBe('1 review and 1 new card waiting to be sent when you’re back online.');
+		expect(offlineNote({ ...base, servedFromCacheAt: '', queued: 2, queuedKinds: kinds }, 0)?.text).toBe('1 review and 1 new card waiting to be sent when you’re back online.');
 	});
 });
 
