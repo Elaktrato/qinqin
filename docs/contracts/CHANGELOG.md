@@ -14,6 +14,7 @@ test (members and value types) and decoded by the web module that reads it.
   under a radical, the own-sentence routes), `edit.json` (`PUT /api/entries/{id}`), `characters.json` (`GET /api/characters`), `entry-bases.json`
   (`POST /api/entries/bases`), `homophones.json` (`GET /api/entries/{id}/homophones`), `schemes.json` (`GET
   /api/schemes`, its characters and entries).
+- **`segment/api.json`**: the answers of `POST /api/segment` and `GET /api/segment/at`.
 
 ## #377 follow-up — the move to the cookie survives a lost answer (contract 156)
 

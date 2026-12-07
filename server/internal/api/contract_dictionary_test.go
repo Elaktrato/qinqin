@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"net/url"
 	"os"
 	"strconv"
 	"testing"
@@ -225,4 +226,23 @@ func TestContractDictionaryLists(t *testing.T) {
 	check("schemes.json", "characters", "GET", "/api/schemes/1/characters", "", nil)
 	check("schemes.json", "entries", "GET", "/api/schemes/1/entries", "", nil)
 	check("schemes.json", "levelEntries", "GET", "/api/schemes/1/entries?level=1", "", nil)
+}
+
+// TestContractSegment: the answers of docs/contracts/segment/api.json.
+func TestContractSegment(t *testing.T) {
+	u := seedLookup(t)
+	ann := registerUser(t, u, "ann", "")
+	f := contractFixture(t, "segment/api.json")
+	for member, call := range map[string]struct {
+		method, path string
+		body         any
+	}{
+		"batch":    {"POST", "/api/segment", map[string]any{"lang": "ja", "text": "下をした"}},
+		"readings": {"POST", "/api/segment", map[string]any{"lang": "ja", "text": "下をした", "readings": true}},
+		"chinese":  {"POST", "/api/segment", map[string]any{"lang": "zh", "text": "我学习", "readings": true}},
+		"at":       {"GET", "/api/segment/at?lang=ja&text=" + url.QueryEscape("したい") + "&offset=0", nil},
+		"noMatch":  {"GET", "/api/segment/at?lang=ja&text=" + url.QueryEscape("をを") + "&offset=0", nil},
+	} {
+		liveShape(t, member, wantStatus(t, u, call.method, call.path, ann, call.body, 200), fixtureAnswer(t, f, member))
+	}
 }
