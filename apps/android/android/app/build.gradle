@@ -1,5 +1,14 @@
 apply plugin: 'com.android.application'
 
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def junitVersion = rootProject.ext.junitVersion
+def androidxJunitVersion = rootProject.ext.androidxJunitVersion
+def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
+def androidxActivityVersion = rootProject.ext.androidxActivityVersion
+def androidxWebkitVersion = rootProject.ext.androidxWebkitVersion
+
 // The package id, the launcher name and the version come from one place each: identity.json (a PLACEHOLDER the
 // owner confirms before the first release) and package.json.
 def identity = new groovy.json.JsonSlurper().parse(file('../../identity.json'))
@@ -9,9 +18,15 @@ android {
     // The code's package; independent of the application id, which can change here without touching code.
     namespace = "qinqin.shell"
     compileSdk = rootProject.ext.compileSdkVersion
+    // AGP 9 turns resValue off by default; app_name and app_id below come from identity.json through it.
+    buildFeatures {
+        resValues = true
+    }
     defaultConfig {
         applicationId identity.appId
         minSdkVersion rootProject.ext.minSdkVersion
+        // Kept explicit (AGP 9 would default it to compileSdk, 37): targeting Android 17 blocks local network
+        // access without the ACCESS_LOCAL_NETWORK runtime permission, and a qinqin server is often on the LAN (#426).
         targetSdkVersion rootProject.ext.targetSdkVersion
         // Release builds pass both from the tag (apps/android/scripts/version-code.mjs, #148); a local or debug
         // build gets package.json's version and code 1.
@@ -45,18 +60,14 @@ android {
     buildTypes {
         release {
             if (canSign) signingConfig signingConfigs.release
+            // R8 stays off (Capacitor 9's template turns it on): the plugins are found by reflection, and no
+            // automated check runs a release build on a device (#426).
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
     testOptions {
         unitTests.returnDefaultValues = true
-    }
-}
-
-repositories {
-    flatDir{
-        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
     }
 }
 
@@ -69,7 +80,6 @@ dependencies {
     implementation "androidx.webkit:webkit:$androidxWebkitVersion"
     implementation project(':capacitor-android')
     testImplementation "junit:junit:$junitVersion"
-    implementation project(':capacitor-cordova-android-plugins')
 }
 
 apply from: 'capacitor.build.gradle'
