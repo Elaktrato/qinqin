@@ -90,3 +90,17 @@ packages after each)
 - The contracts, the authz matrix and the route pins (`go test ./internal/api`) are unchanged; no fixture is
   regenerated.
 - Playwright, e2e and the screenshot suite are not run locally (owner's rule); CI runs them.
+
+## Execution record
+
+- Built as planned, one area per commit; each step's gate (`go vet`, `go test` of `./cmd/qinqin`,
+  `./internal/config` and the touched packages, `-race` for `cmd/qinqin` after the HTTP step) green before the next.
+- The reference and guard tests were seen failing on a planted `os.Getenv("QINQIN_FOO")` under `internal/` and on a
+  wrong default in `config.Reference`, then passed.
+- `internal/atrest`'s no-secrets-in-logs scan reads arguments of calls named `logf`; the lenient sections keep their
+  lines through a `logf` closure so the scan still sees them, and its allow-list entry for `auth.MaxTokenDays` moved
+  with the line.
+- New tests: `TestHealthReadsTheHandedSettings` (api), `TestTesseractGetsTessdataPrefix` (journal),
+  `TestCommandVariableDefaults` (cmd), the config package's tests. Moved tests keep their cases: the metrics parser,
+  the secrets parse and the common-password list now run in `internal/config`.
+- A built `server/qinqin` binary slipped into `e80817106` and was removed in a later commit.
