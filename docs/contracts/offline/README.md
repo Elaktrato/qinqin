@@ -1,0 +1,166 @@
+# Offline dictionaries
+
+The dictionaries a person may see, and the stroke data of a language, as downloads a client keeps on the device
+(#455, contract 158): one file per dictionary, in chunks of gzip-compressed NDJSON, and a per-viewer overlay of the
+approved corrections. A web client writes each chunk into IndexedDB as it arrives, so it holds one chunk in memory,
+resumes at the next chunk after a dropped connection and shows exact progress. Plan:
+`docs/superpowers/plans/2026-12-07-455-offline.md`.
+
+This is not a data package (`../packages/`): the switch is per dictionary, group and personal dictionaries are
+included for the people who may see them (never in a package, `../yomitan/README.md` "Scopes"), corrections differ
+per viewer, and a phone writes the file with bounded memory. Underneath it is the same machinery: the content hash
+stream, the revision rule, `instanceId`, the builder and its lock, the 7-day retention and `download_busy`.
+
+Owner code: `server/internal/offlinedict` (build, catalogue, chunks, overlay), `server/internal/api/handlers_offline.go`
+(routes). Web: `apps/web/src/lib/api/offline.ts` (`parseOfflineCatalogue`, the requests) and
+`apps/web/src/lib/offline/` (`catalogue.ts`: `offlineAction`; `db.ts`: the device database; `install.ts` and
+`install.worker.ts`: chunks into IndexedDB; `corrections.ts`: the overlay).
+
+Fixtures:
+
+- `catalogue.json` — the catalogue answer (`answer`, compared with a live server), its keys, valid and invalid
+  catalogues, and the visibility cases (who sees which dictionary).
+- `chunks.json` — the line format: valid lines of every kind with their decoded records, refused lines, and the
+  content hash of a sample stream.
+- `corrections.json` — the overlay answer (compared with a live server) and the layer cases: an entry, the overlay
+  items, and the corrected entry (equal to `corrections.Apply` for that viewer).
+- `versioning.json` — the client rule (`offlineAction`) cases.
+
+## Routes
+
+All four take a full session only (`noTok`: a personal dictionary is private content; a later native client can ask
+for read tokens), are allowed in maintenance (reads) and are bypassed by the service worker (the page writes the data
+into IndexedDB itself; a Cache Storage copy would double the space).
+
+| Route | Answer |
+| --- | --- |
+| `GET /api/offline/dictionaries` | The catalogue below. `ETag`, `If-None-Match` (304), `Cache-Control: private, no-cache`. |
+| `GET /api/offline/dictionaries/{id}/{revision}/{chunk}` | Chunk `chunk` (0-based) of that revision of a dictionary the caller may see. |
+| `GET /api/offline/strokes/{lang}/{revision}/{chunk}` | Chunk `chunk` of that revision of a language's stroke file. |
+| `GET /api/offline/corrections?language=<code>` | The overlay below. `ETag`, `If-None-Match` (304), `Cache-Control: private, no-cache`. |
+
+A chunk answer is the gzip file as stored: `Content-Type: application/gzip`, no `Content-Encoding` (the client
+checks the SHA-256 of the bytes it received, then decodes them with `DecompressionStream('gzip')`),
+`ETag: "<sha256>"`, `Cache-Control: private, no-cache`, `X-Content-Type-Options: nosniff`. Errors: 404 `not_found`
+(a dictionary that does not exist, is deleted or the caller may not see, exactly alike; an unknown revision or
+chunk; a revision or chunk that is not a positive or non-negative integer without leading zeros), 410
+`package_revision_gone` (a replaced revision whose files were purged: read the catalogue again and start over), 429
+`download_busy` with `Retry-After: 5` (shared with package downloads: at most two at once per user). The overlay
+answers 400 `bad_request` for a missing or malformed `language`.
+
+## Catalogue
+
+```jsonc
+{"format": 1, "instanceId": "<ULID>",
+ "dictionaries": [ /* by language, then id */ {
+   "id": 3, "packId": "cedict", "name": "CC-CEDICT", "version": "2026-11-11", "language": "zh",
+   "scope": "server",                       // server | group | personal
+   // "groupId": 7, "groupName": "Class 2b"  only on a group dictionary
+   "state": "ready", "formatVersion": 1, "revision": 2, "contentHash": "sha256:<64 hex>",
+   "bytes": 5242880, "entries": 125405, "chunks": [{"sha256": "<64 hex>", "bytes": 1048601}, ...],
+   "builtAt": "2026-12-07T10:00:00Z", "license": "CC BY-SA 4.0", "attribution": "...", "notice": ""}],
+ "strokes": [ /* by language */ {
+   "language": "zh", "state": "ready", "formatVersion": 1, "revision": 1, "contentHash": "sha256:...",
+   "bytes": 9437184, "characters": 9512, "chunks": [...], "builtAt": "...",
+   "sources": [{"packId": "hanzi-writer", "name": "...", "version": "...", "license": "...", "attribution": "...", "notice": ""}]}]}
+```
+
+- **Visibility** (the #318 viewer rule, `pack.VisibleCondition`): live server dictionaries, the caller's own personal
+  dictionaries and those of the groups they are an active member of. Another user's personal dictionary or a group
+  they are not in is never listed, and its chunks answer 404 like an unknown id. A dictionary that leaves the
+  catalogue (uninstalled, the person left the group, it was removed) is deleted from the device at its next check.
+- `state` `ready`: `revision >= 1`, every field of that revision. `building`: no file yet (`revision` 0,
+  `contentHash` `""`, `bytes` 0, `entries` 0, `chunks` `[]`, `builtAt` null); the server builds server
+  dictionaries after an import and at startup, and a group or personal dictionary on its first request: clients
+  wait and look again. `failed`: the first build failed, as `building`. A later build that fails or runs leaves
+  the row `ready` with its current revision.
+- `bytes` is the sum of the chunks' bytes (the download size); `entries` counts the entry lines (`characters` the
+  stroke lines). Every key of `dictionaryKeys` and `strokesKeys` is always present, except `groupId` and
+  `groupName`, which only a group dictionary has.
+- `strokes` lists every language with a live server dictionary when the server has a live stroke pack. A stroke file
+  holds every character of the written forms of the language's server dictionaries that a stroke pack has, from the
+  pack `GET /hanzi/U<HEX>.json?lang=<language>` would answer with (`../strokes/README.md`); `sources` credits the
+  packs used.
+
+## The file
+
+A file is the concatenation of its chunks in order; each chunk is a complete gzip member holding whole lines (a line
+never spans two chunks; a dictionary entry's sense and link lines follow it, and may start the next chunk). A chunk
+is closed after about 1 MiB of compressed bytes. A file without lines (a dictionary with no entries yet) still has
+one chunk, an empty gzip member, so a ready row always has chunks. Each line is a JSON array whose first member names its kind
+(`chunks.json` has the exact cases):
+
+```
+["e", entryId, kind, pri, uk, attrs, [[text, flags, pri], ...], [[type, value, plain, flags, pri], ...]]
+["s", entryId, ord, pos, tags, glosses, xrefs, rich]
+["l", fromId, toId, type]
+["k", char, strokeData]
+```
+
+- `e` — an entry with a sense in this dictionary, in entry id order: `kind` (`word`, `character`, ...), `pri`
+  (higher first), `uk` (boolean: usually written in kana), `attrs` (a string map), its live written forms and
+  readings in the server's order (`plain` is the normalised reading the search matches; `flags` lists such as
+  `["trad"]`). Ids are the server's (stable per server, as in packages).
+- `s` — a sense of this dictionary of the entry above, in the server's order (`ord`, then id). `pos`, `tags`,
+  `glosses` and `xrefs` are lists of strings; `rich` is the JSON text of a Yomitan sense's structured content, or
+  `""`. A sense correction's `ord` (`../corrections/README.md`) counts the dictionary's senses on the entry in this
+  order, from 0.
+- `l` — a link from the entry above (`variant`, `radical`, ...) to a live entry that is not another person's
+  headword (a group or personal dictionary's headword is linked to only from its own file).
+- `k` — a stroke file's character and its stroke data, byte for byte the object `GET /hanzi/` serves, in code point
+  order.
+
+A client refuses a line of an unknown kind, with the wrong number of members or a member of the wrong type (the
+whole install fails and keeps the previous revision).
+
+## Corrections overlay
+
+```jsonc
+{"format": 1, "language": "zh", "corrections": [
+  {"id": 12, "entryId": 1201, "kind": "meaning", "groupId": null, "groupName": null,
+   "patch": {"sense": {"dictionaryId": 3, "ord": 0, "pos": ["n"], "glosses": ["good"]}}, "decidedAt": "..."}]}
+```
+
+The server's approved corrections and those of the caller's active groups, not hidden, that **apply now**: a
+correction whose pack value changed (a conflict) and an added sense of a dictionary the caller has no sense of on
+the entry are left out, so the device applies every item without checking a base. Items come by entry id, then in
+layer order (the server's, then each group's by group id, each in approval order). The device applies them in that
+order over the entry from the kept files: a `reading` replaces the readings (a kept reading keeps its `plain`, a new
+one's `plain` is its value), a `meaning`, `partOfSpeech` or `measureWord` replaces sense `ord` of `dictionaryId`
+(its `pos` and `glosses`, `rich` cleared) or adds a sense after that dictionary's last (`ord` -1); an `example` adds
+nothing to the stored entry and is listed with the entry. A sense correction of a dictionary the device does not
+keep is skipped. The overlay is replaced whole when its `ETag` changes. The person's own edits (`../overlays/`) come
+with the pull, as online.
+
+## Versioning
+
+- `formatVersion` — the line format (1). A client accepts exactly the versions it knows.
+- `contentHash` — `sha256:` over the stream `qinqin-offline <dictionary|strokes> <formatVersion>\n` followed by every
+  line with its `\n` (the decompressed file). Opaque to clients: compare it, never compute it.
+- `revision` — +1 whenever `contentHash` changes, never reused (`datapkg.NextRevision`). An equal rebuild changes
+  nothing. The previous revision's chunks are kept 7 days after it was replaced, so a download in progress can
+  finish; then a chunk answers 410.
+- `instanceId` — as in packages: a different one means another database; the device deletes everything.
+
+### Client rule (`versioning.json`, `offlineAction`)
+
+For each dictionary the person keeps, in this order:
+
+1. local instance set and different from the remote one → `reset` (delete every offline record);
+2. the dictionary is not in the catalogue → `delete`;
+3. row `building` or `failed` → `keep` when a revision is installed, else `wait`;
+4. row `formatVersion` not known → `unsupported` (keep using an installed revision);
+5. nothing installed → `download`;
+6. installed `revision`, `contentHash` or `formatVersion` differs from the row → `download` (never compare magnitudes;
+   an id the server reused for another dictionary differs in its hash);
+7. else `keep`.
+
+A download writes the new revision beside the installed one and switches to it in one transaction once every chunk
+is verified and written; the old rows are deleted after the switch. A dictionary is never used half-installed.
+
+## Server rules
+
+Files live under `<data>/offline/d<id>/r<revision>/<n>.ndjson.gz` and `<data>/offline/s-<language>/...`
+(not backed up: a restored database rebuilds them). The rows are the table `offline_dictionary_files` (migration
+120). A group or personal dictionary's rows go with it (its removal, the account's or the group's deletion); its
+files on disk follow at the next reconcile, and nothing serves them in between.
