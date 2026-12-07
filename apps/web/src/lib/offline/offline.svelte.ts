@@ -1,0 +1,309 @@
+// The offline dictionaries of this device (#455) as one runes object the screens read: what is kept, the catalogue
+// (sizes, states), the download progress, and the actions behind the "Keep on this device" switches and the
+// Settings → App section. Every action runs in one queue, so two checks never install the same file twice.
+//
+// A background check (`check`, from prepareRuntime at most every five minutes) reads the catalogue, makes the
+// database this instance's and this person's, applies planChecks (owner ruling 3: an update on a metered or
+// save-data connection becomes "Update available (size)") and refreshes the corrections overlay of the kept
+// languages.
+
+import { getOfflineCatalogue, getOverlay, type OfflineCatalogue, type OfflineDictionaryRow, type Overlay } from '#lib/api/offline.ts';
+import { metered, planChecks, type ConnectionLike, type PlanStep } from './catalogue';
+import { KNOWN_FORMATS } from './chunks';
+import { refreshOverlay } from './corrections';
+import { OfflineDB, platformIndexedDB, type DictionaryRecord, type StrokeFileRecord } from './db';
+import { installDictionary, installStrokes, keepRecord, keepStrokesRecord, workerSink, type ChunkSink, type InstallResult } from './install';
+
+/** CHECK_EVERY_MS: a background check runs at most this often (the plan: every five minutes). */
+export const CHECK_EVERY_MS = 5 * 60 * 1000;
+
+export interface OfflineDeps {
+	factory: IDBFactory | null;
+	catalogue: () => Promise<OfflineCatalogue>;
+	overlay: (language: string) => Promise<Overlay>;
+	fetchChunk?: (path: string) => Promise<Uint8Array>;
+	sink: (db: OfflineDB) => ChunkSink;
+	connection: () => ConnectionLike | undefined;
+	/** navigator.storage.persist; undefined where there is none. */
+	persist: (() => Promise<boolean>) | undefined;
+	now: () => number;
+}
+
+/** Progress of a download in bytes, keyed `d<id>` or `s<language>`. */
+export interface Progress {
+	done: number;
+	total: number;
+}
+
+export const dictionaryKey = (id: number) => `d${id}`;
+export const strokesKey = (language: string) => `s${language}`;
+
+export class OfflineDictionaries {
+	/** False where the browser has no IndexedDB: the screens hide the switches. */
+	readonly supported: boolean;
+	catalogue = $state<OfflineCatalogue | null>(null);
+	kept = $state<DictionaryRecord[]>([]);
+	strokes = $state<StrokeFileRecord[]>([]);
+	progress = $state<Record<string, Progress>>({});
+	/** The browser refused persistent storage: the screen says the files may be evicted. */
+	persistRefused = $state(false);
+	/** The last check could not reach the server or read the catalogue. */
+	failed = $state(false);
+
+	readonly #deps: OfflineDeps;
+	readonly #db: OfflineDB | null;
+	#queue: Promise<unknown> = Promise.resolve();
+	#lastCheck = -Infinity;
+	#running: { key: string; abort: AbortController } | null = null;
+
+	constructor(deps: OfflineDeps) {
+		this.#deps = deps;
+		this.#db = deps.factory === null ? null : new OfflineDB(deps.factory);
+		this.supported = this.#db !== null;
+	}
+
+	#enqueue<T>(job: () => Promise<T>): Promise<T> {
+		const run = this.#queue.then(job, job);
+		this.#queue = run.catch(() => undefined);
+		return run;
+	}
+
+	/** load reads what this device keeps (no network). */
+	async load(): Promise<void> {
+		if (this.#db === null) return;
+		try {
+			this.kept = await this.#db.dictionaries();
+			this.strokes = await this.#db.strokeFiles();
+		} catch {
+			this.kept = [];
+			this.strokes = [];
+		}
+	}
+
+	/** keptRecord: the device's record of a dictionary, if kept. */
+	keptRecord(id: number): DictionaryRecord | undefined {
+		return this.kept.find((d) => d.id === id);
+	}
+
+	/** row: the catalogue row of a dictionary, once the catalogue is read. */
+	row(id: number): OfflineDictionaryRow | undefined {
+		return this.catalogue?.dictionaries.find((d) => d.id === id);
+	}
+
+	/** refreshCatalogue reads the catalogue for the screens (sizes); a failure keeps the previous one. */
+	async refreshCatalogue(): Promise<void> {
+		if (this.#db === null) return;
+		try {
+			this.catalogue = await this.#deps.catalogue();
+			this.failed = false;
+		} catch {
+			this.failed = true;
+		}
+	}
+
+	/**
+	 * check is the background check (see the file comment). It runs at most every CHECK_EVERY_MS unless `force`;
+	 * `manual` installs updates a metered connection would only offer ("Update available": the person pressed it).
+	 */
+	check(userId: number, opts: { force?: boolean; manual?: boolean } = {}): Promise<void> {
+		const db = this.#db;
+		if (db === null) return Promise.resolve();
+		const now = this.#deps.now();
+		if (!opts.force && now - this.#lastCheck < CHECK_EVERY_MS) return Promise.resolve();
+		this.#lastCheck = now;
+		return this.#enqueue(async () => {
+			await db.ensureUser(userId);
+			await this.load();
+			if (this.kept.length === 0 && this.strokes.length === 0) {
+				await this.refreshCatalogue();
+				return;
+			}
+			let cat: OfflineCatalogue;
+			try {
+				cat = await this.#deps.catalogue();
+				this.catalogue = cat;
+				this.failed = false;
+			} catch {
+				this.failed = true;
+				return;
+			}
+			const local = (await db.meta())?.instanceId ?? null;
+			const steps = planChecks(cat, this.kept, this.strokes, local, {
+				metered: metered(this.#deps.connection()),
+				manual: opts.manual,
+				knownFormats: KNOWN_FORMATS
+			});
+			for (const step of steps) await this.#apply(db, step);
+			if (local === null) await db.ensureInstance(cat.instanceId);
+			await this.load();
+			await this.#refreshOverlays(db, userId);
+		});
+	}
+
+	async #apply(db: OfflineDB, step: PlanStep): Promise<void> {
+		switch (step.kind) {
+			case 'reset':
+				// Another instance: nothing of it is kept (packages rule). The person switches again for this one.
+				await db.clearAll();
+				return;
+			case 'delete':
+				if (step.target === 'dictionary') await db.deleteDictionary(step.id);
+				else await db.deleteStrokeFile(step.language);
+				return;
+			case 'offer':
+				if (step.target === 'dictionary') {
+					const rec = await db.dictionary(step.id);
+					if (rec !== undefined) await db.putDictionary({ ...rec, updateAvailable: { revision: step.revision, bytes: step.bytes } });
+				} else {
+					const rec = await db.strokeFile(step.language);
+					if (rec !== undefined) await db.putStrokeFile({ ...rec, updateAvailable: { revision: step.revision, bytes: step.bytes } });
+				}
+				return;
+			case 'install':
+				if (step.target === 'dictionary') await this.#install(dictionaryKey(step.row.id), (deps) => installDictionary(db, step.row, deps), db, { dict: step.row.id });
+				else await this.#install(strokesKey(step.row.language), (deps) => installStrokes(db, step.row, deps), db, { lang: step.row.language });
+		}
+	}
+
+	async #install(
+		key: string,
+		run: (deps: Parameters<typeof installDictionary>[2]) => Promise<InstallResult>,
+		db: OfflineDB,
+		who: { dict?: number; lang?: string }
+	): Promise<void> {
+		const abort = new AbortController();
+		this.#running = { key, abort };
+		const sink = this.#deps.sink(db);
+		try {
+			await run({
+				sink,
+				fetchChunk: this.#deps.fetchChunk,
+				signal: abort.signal,
+				onProgress: (done, total) => {
+					this.progress = { ...this.progress, [key]: { done, total } };
+				}
+			});
+		} catch (err) {
+			const message = err instanceof Error ? err.message : String(err);
+			if (who.dict !== undefined) {
+				const rec = await db.dictionary(who.dict);
+				if (rec !== undefined) await db.putDictionary({ ...rec, error: message });
+			} else if (who.lang !== undefined) {
+				const rec = await db.strokeFile(who.lang);
+				if (rec !== undefined) await db.putStrokeFile({ ...rec, error: message });
+			}
+		} finally {
+			sink.close();
+			this.#running = null;
+			const { [key]: _, ...rest } = this.progress;
+			this.progress = rest;
+		}
+	}
+
+	async #refreshOverlays(db: OfflineDB, userId: number): Promise<void> {
+		const languages = new Set(this.kept.filter((d) => d.active !== null).map((d) => d.language));
+		for (const language of languages) {
+			try {
+				await refreshOverlay(db, language, userId, this.#deps.overlay);
+			} catch {
+				// Offline or refused: the stored overlay stays until the next check.
+			}
+		}
+	}
+
+	/** #askPersist asks once per page for persistent storage when the first file is kept. */
+	async #askPersist(): Promise<void> {
+		if (this.#deps.persist === undefined) return;
+		try {
+			this.persistRefused = !(await this.#deps.persist());
+		} catch {
+			this.persistRefused = true;
+		}
+	}
+
+	/** keep is the "Keep on this device" switch turned on: the record, then the download at once. */
+	keep(row: OfflineDictionaryRow, userId: number): Promise<void> {
+		const db = this.#db;
+		if (db === null) return Promise.resolve();
+		const first = this.kept.length === 0 && this.strokes.length === 0;
+		return this.#enqueue(async () => {
+			const meta = await db.meta();
+			if (meta === undefined && this.catalogue !== null) await db.ensureInstance(this.catalogue.instanceId);
+			await db.ensureUser(userId);
+			if ((await db.dictionary(row.id)) === undefined) await db.putDictionary(keepRecord(row, userId));
+			await this.load();
+			if (first) await this.#askPersist();
+			this.#lastCheck = -Infinity;
+		}).then(() => this.check(userId, { force: true }));
+	}
+
+	/** keepStrokes keeps a language's stroke file (offered beside its dictionaries). */
+	keepStrokes(language: string, userId: number): Promise<void> {
+		const db = this.#db;
+		if (db === null) return Promise.resolve();
+		return this.#enqueue(async () => {
+			if (this.catalogue !== null && (await db.meta()) === undefined) await db.ensureInstance(this.catalogue.instanceId);
+			if ((await db.strokeFile(language)) === undefined) await db.putStrokeFile(keepStrokesRecord(language));
+			await this.load();
+		}).then(() => this.check(userId, { force: true }));
+	}
+
+	/** remove is the switch turned off: a running download stops at the next chunk, then everything of it goes. */
+	remove(id: number): Promise<void> {
+		const db = this.#db;
+		if (db === null) return Promise.resolve();
+		if (this.#running?.key === dictionaryKey(id)) this.#running.abort.abort();
+		this.kept = this.kept.filter((d) => d.id !== id);
+		return this.#enqueue(async () => {
+			await db.deleteDictionary(id);
+			await this.load();
+		});
+	}
+
+	/** removeStrokes stops keeping a language's stroke file. */
+	removeStrokes(language: string): Promise<void> {
+		const db = this.#db;
+		if (db === null) return Promise.resolve();
+		if (this.#running?.key === strokesKey(language)) this.#running.abort.abort();
+		this.strokes = this.strokes.filter((s) => s.language !== language);
+		return this.#enqueue(async () => {
+			await db.deleteStrokeFile(language);
+			await this.load();
+		});
+	}
+
+	/** updateNow is the "Update available" button: the offered updates install now, metered or not. */
+	updateNow(userId: number): Promise<void> {
+		return this.check(userId, { force: true, manual: true });
+	}
+
+	/** keptBytes: the download size of everything kept (the active revisions). */
+	get keptBytes(): number {
+		return [...this.kept, ...this.strokes].reduce((n, r) => n + (r.active?.bytes ?? 0), 0);
+	}
+}
+
+function browserConnection(): ConnectionLike | undefined {
+	return typeof navigator === 'undefined' ? undefined : (navigator as { connection?: ConnectionLike }).connection;
+}
+
+function browserPersist(): (() => Promise<boolean>) | undefined {
+	if (typeof navigator === 'undefined' || navigator.storage?.persist === undefined) return undefined;
+	return () => navigator.storage.persist();
+}
+
+let shared: OfflineDictionaries | null = null;
+
+/** offlineDictionaries is the page's one instance over the browser's IndexedDB and the API. */
+export function offlineDictionaries(): OfflineDictionaries {
+	shared ??= new OfflineDictionaries({
+		factory: platformIndexedDB(),
+		catalogue: getOfflineCatalogue,
+		overlay: getOverlay,
+		sink: (db) => workerSink(db),
+		connection: browserConnection,
+		persist: browserPersist(),
+		now: () => Date.now()
+	});
+	return shared;
+}

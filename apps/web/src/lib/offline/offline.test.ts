@@ -1,0 +1,187 @@
+import 'fake-indexeddb/auto';
+import { IDBFactory } from 'fake-indexeddb';
+import { gzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
+import { describe, expect, it } from 'vitest';
+
+import type { OfflineCatalogue, OfflineDictionaryRow } from '#lib/api/offline.ts';
+import type { ConnectionLike } from './catalogue';
+import { inThreadSink } from './install';
+import { CHECK_EVERY_MS, OfflineDictionaries } from './offline.svelte';
+
+function fileOf(rev: number, gloss: string) {
+	const bytes = new Uint8Array(gzipSync(`["e",1,"word",0,false,{},[["好",[],0]],[["pinyin","hǎo","hao3",[],0]]]\n["s",1,0,[],[],["${gloss}"],[],""]\n`));
+	return { bytes, chunk: { sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length } };
+}
+
+function row(rev: number, gloss: string, over: Partial<OfflineDictionaryRow> = {}): { row: OfflineDictionaryRow; bytes: Uint8Array } {
+	const f = fileOf(rev, gloss);
+	return {
+		bytes: f.bytes,
+		row: {
+			id: 7,
+			packId: 'cedict',
+			name: 'CC-CEDICT',
+			version: '1',
+			language: 'zh',
+			scope: 'server',
+			state: 'ready',
+			formatVersion: 1,
+			revision: rev,
+			contentHash: `sha256:${String(rev).repeat(64).slice(0, 64)}`,
+			bytes: f.chunk.bytes,
+			entries: 1,
+			chunks: [f.chunk],
+			builtAt: '2026-12-07T00:00:00Z',
+			license: 'CC BY-SA 4.0',
+			attribution: 'CC-CEDICT',
+			notice: '',
+			...over
+		}
+	};
+}
+
+function world(opts: { persist?: boolean } = {}) {
+	let current = row(1, 'good');
+	let instance = 'inst-1';
+	let connection: ConnectionLike | undefined;
+	let clock = 0;
+	const fetched: string[] = [];
+	const overlays: string[] = [];
+	const persistCalls: number[] = [];
+	const factory = new IDBFactory();
+	const off = new OfflineDictionaries({
+		factory,
+		catalogue: async (): Promise<OfflineCatalogue> => ({ format: 1, instanceId: instance, dictionaries: [current.row], strokes: [] }),
+		overlay: async (language) => {
+			overlays.push(language);
+			return { format: 1, language, corrections: [] };
+		},
+		fetchChunk: async (path) => {
+			fetched.push(path);
+			return current.bytes.slice();
+		},
+		sink: (db) => inThreadSink(db),
+		connection: () => connection,
+		persist:
+			opts.persist === undefined
+				? undefined
+				: async () => {
+						persistCalls.push(1);
+						return opts.persist!;
+					},
+		now: () => clock
+	});
+	return {
+		off,
+		fetched,
+		overlays,
+		persistCalls,
+		publish: (r: ReturnType<typeof row>) => (current = r),
+		setInstance: (i: string) => (instance = i),
+		setConnection: (c: ConnectionLike | undefined) => (connection = c),
+		tick: (ms: number) => (clock += ms)
+	};
+}
+
+describe('OfflineDictionaries', () => {
+	it('keeping a dictionary downloads it at once and asks for persistent storage once', async () => {
+		const w = world({ persist: false });
+		await w.off.refreshCatalogue();
+		await w.off.keep(w.off.row(7)!, 5);
+		expect(w.fetched).toEqual(['/api/offline/dictionaries/7/1/0']);
+		expect(w.off.keptRecord(7)?.active?.revision).toBe(1);
+		expect(w.off.persistRefused).toBe(true);
+		expect(w.persistCalls).toHaveLength(1);
+		expect(w.overlays).toEqual(['zh']);
+		expect(w.off.keptBytes).toBe(w.off.row(7)!.bytes);
+	});
+
+	it('updates in the background on an unmetered connection, at most every five minutes', async () => {
+		const w = world();
+		await w.off.refreshCatalogue();
+		await w.off.keep(w.off.row(7)!, 5);
+		w.publish(row(2, 'fine'));
+		w.tick(60_000);
+		await w.off.check(5);
+		expect(w.off.keptRecord(7)?.active?.revision).toBe(1); // throttled
+		w.tick(CHECK_EVERY_MS);
+		await w.off.check(5);
+		expect(w.off.keptRecord(7)?.active?.revision).toBe(2);
+	});
+
+	it('offers the update on a metered connection and installs it on the button (owner ruling 3)', async () => {
+		const w = world();
+		await w.off.refreshCatalogue();
+		await w.off.keep(w.off.row(7)!, 5);
+		const next = row(2, 'fine');
+		w.publish(next);
+		w.setConnection({ type: 'cellular' });
+		await w.off.check(5, { force: true });
+		expect(w.off.keptRecord(7)).toMatchObject({ active: { revision: 1 }, updateAvailable: { revision: 2, bytes: next.row.bytes } });
+		await w.off.updateNow(5);
+		expect(w.off.keptRecord(7)).toMatchObject({ active: { revision: 2 }, updateAvailable: null });
+	});
+
+	it('updates automatically without the Network Information API', async () => {
+		const w = world();
+		await w.off.refreshCatalogue();
+		await w.off.keep(w.off.row(7)!, 5);
+		w.publish(row(2, 'fine'));
+		w.setConnection(undefined);
+		await w.off.check(5, { force: true });
+		expect(w.off.keptRecord(7)?.active?.revision).toBe(2);
+	});
+
+	it('removing deletes the dictionary; a dictionary that left the catalogue goes at the next check', async () => {
+		const w = world();
+		await w.off.refreshCatalogue();
+		await w.off.keep(w.off.row(7)!, 5);
+		await w.off.remove(7);
+		expect(w.off.kept).toEqual([]);
+		await w.off.keep(w.off.row(7)!, 5);
+		w.publish(row(1, 'good', { id: 8 }));
+		await w.off.check(5, { force: true });
+		expect(w.off.kept).toEqual([]);
+	});
+
+	it('another server instance deletes everything kept', async () => {
+		const w = world();
+		await w.off.refreshCatalogue();
+		await w.off.keep(w.off.row(7)!, 5);
+		w.setInstance('inst-2');
+		await w.off.check(5, { force: true });
+		expect(w.off.kept).toEqual([]);
+	});
+
+	it('a personal dictionary is deleted when another person checks', async () => {
+		const w = world();
+		w.publish(row(1, 'mine', { scope: 'personal', packId: '~u5.mine' }));
+		await w.off.refreshCatalogue();
+		await w.off.keep(w.off.row(7)!, 5);
+		expect(w.off.keptRecord(7)?.userId).toBe(5);
+		await w.off.check(6, { force: true });
+		expect(w.off.kept).toEqual([]);
+	});
+
+	it('is unsupported without IndexedDB', async () => {
+		const off = new OfflineDictionaries({
+			factory: null,
+			catalogue: async () => {
+				throw new Error('never');
+			},
+			overlay: async () => {
+				throw new Error('never');
+			},
+			sink: () => {
+				throw new Error('never');
+			},
+			connection: () => undefined,
+			persist: undefined,
+			now: () => 0
+		});
+		expect(off.supported).toBe(false);
+		await off.check(1, { force: true });
+		expect(off.kept).toEqual([]);
+	});
+});
