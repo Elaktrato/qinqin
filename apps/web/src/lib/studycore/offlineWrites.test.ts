@@ -9,6 +9,9 @@ vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
 import { StudyServer } from '#lib/testing/studyServer.ts';
 import { addCard, suspendCards } from '#lib/features/flashcards/commands/cards.ts';
+import { deckSessionPlan } from '#lib/features/flashcards/session/cardFlow.ts';
+import { DEFAULT_W } from './fsrsParams';
+import { UTC_CONTEXT } from './studyContext';
 import { getStudyData, loadStudyData } from './data';
 import { cardRow, type CardRow } from './rows';
 import type { StudyCard } from './types';
@@ -134,7 +137,9 @@ describe('a card added while the server cannot be reached', () => {
 		let pushes = 0;
 		vi.mocked(fetch).mockImplementation(async (input, init) => {
 			if (String(input) === '/api/sync/push' && pushes++ === 0) {
-				server.putTyped('cards', serverCard({ deckIds: ['d3'] }, new Date(Date.now() - 500).toISOString()));
+				// Two seconds back: the pull's window ends at the start of the current second (sync contract), so a row of
+				// this very second would only show in the next read.
+				server.putTyped('cards', serverCard({ deckIds: ['d3'] }, new Date(Date.now() - 2_000).toISOString()));
 				return Response.json({ dataAccepted: 0, dataSkipped: 1, dataRefused: 0, skipped: [{ collection: 'cards', id: `c-vocab-${ENTRY}` }] });
 			}
 			return answer(input, init);
@@ -234,6 +239,30 @@ describe('durability (fake-indexeddb)', () => {
 		await ctx.session.outbox.flush();
 		expect(server.typedRows('cards', WS)).toHaveLength(1);
 		expect(ctx.session.outbox.pendingCount(1)).toBe(0);
+	});
+});
+
+describe('the planner offline', () => {
+	it('plans the cards added offline as new cards the same day, within the new-card limit', async () => {
+		await getStudyData(ctx.session.study, WS);
+		offline = true;
+		for (const id of [ENTRY, ENTRY + 1, ENTRY + 2]) await addCard(ctx.session.study, WS, id, { written: '书' });
+		const data = await loadStudyData(ctx.session.study, WS);
+		const plan = deckSessionPlan({
+			ctx: UTC_CONTEXT,
+			cards: data.cards,
+			reviews: data.reviews,
+			deckIds: ['general'],
+			kinds: ['vocab'],
+			newLimit: 2,
+			reviewLimit: 100,
+			now: new Date(),
+			w: DEFAULT_W,
+			language: 'zh',
+			offline: true
+		});
+		expect(plan.queue.map((item) => item.cardId)).toEqual([`c-vocab-${ENTRY}`, `c-vocab-${ENTRY + 1}`]);
+		expect(plan.queue.every((item) => !item.virtual)).toBe(true);
 	});
 });
 
