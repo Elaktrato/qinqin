@@ -52,6 +52,16 @@ type storageState struct {
 // signed-in non-admin, a restricted session or an access token is refused
 // (403).
 func (s *server) requireStorageAdmin(w http.ResponseWriter, r *http.Request) *model.User {
+	p := s.storageAdminPrincipal(w, r)
+	if p == nil {
+		return nil
+	}
+	return &p.User
+}
+
+// storageAdminPrincipal is the check of requireStorageAdmin, the access of
+// the admin-signed-in routes (enforceAccess): it returns the principal.
+func (s *server) storageAdminPrincipal(w http.ResponseWriter, r *http.Request) *auth.Principal {
 	p := s.requirePrincipal(w, r)
 	if p == nil {
 		return nil
@@ -64,7 +74,7 @@ func (s *server) requireStorageAdmin(w http.ResponseWriter, r *http.Request) *mo
 		writeError(w, http.StatusForbidden, "forbidden", "Administrator access is required.")
 		return nil
 	}
-	return &p.User
+	return p
 }
 
 // storageStatus is the scan part of an answer.

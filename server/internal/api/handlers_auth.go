@@ -500,12 +500,22 @@ func (s *server) authenticate(r *http.Request) (*auth.Principal, error) {
 	return auth.Authenticate(r, s.db)
 }
 
+// resolvePrincipal is the principal the router already resolved for r
+// (enforceAccess), else authenticate's: a gate helper called behind the
+// router does not authenticate the request a second time.
+func (s *server) resolvePrincipal(r *http.Request) (*auth.Principal, error) {
+	if c := callerOf(r); c != nil {
+		return c.p, nil
+	}
+	return s.authenticate(r)
+}
+
 // requirePrincipal resolves the session behind r, writing 401 for an
 // anonymous caller and 403 password_change_required / mfa_enrollment_required
 // for a restricted session whose restriction is not in allow. It returns nil
 // after writing.
 func (s *server) requirePrincipal(w http.ResponseWriter, r *http.Request, allow ...string) *auth.Principal {
-	p, err := s.authenticate(r)
+	p, err := s.resolvePrincipal(r)
 	if err != nil {
 		writeInternal(w, r)
 		return nil
@@ -548,7 +558,7 @@ func (s *server) requireAdmin(w http.ResponseWriter, r *http.Request) *model.Use
 // requireAdminPrincipal is requireAdmin that also returns the session (the
 // acting administrator's current session is spared by "sign everyone out").
 func (s *server) requireAdminPrincipal(w http.ResponseWriter, r *http.Request) *auth.Principal {
-	p, err := s.authenticate(r)
+	p, err := s.resolvePrincipal(r)
 	if err != nil {
 		writeInternal(w, r)
 		return nil

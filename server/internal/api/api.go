@@ -345,7 +345,9 @@ func (s *server) handler() http.Handler {
 	mux := http.NewServeMux()
 	rules := map[string]tokenRule{}
 	for _, rt := range s.routes() {
-		rt.handler = s.withRevokeHook(rt.handler)
+		// The route's declared access (#417), innermost: it runs where each
+		// handler ran its own gate call, inside every layer below.
+		rt.handler = s.withRevokeHook(s.enforceAccess(rt))
 		if k, ok := gatedRoutes[rt.pattern]; ok {
 			rt.handler = s.gatePermission(k, rt.handler) // #319: inside the token gate, so tokens are gated too
 		}

@@ -50,26 +50,50 @@ func (s *server) requireGroup(w http.ResponseWriter, r *http.Request, allowPendi
 	if u == nil {
 		return nil, 0, groups.Standing{}, false
 	}
+	id, st, ok := s.groupStanding(w, r, u, allowPending)
+	return u, id, st, ok
+}
+
+// groupStanding is the caller's standing in the group {id}: not in it, or
+// only asked to join where allowPending is false, is 404 like an unknown
+// group. False: a response was written.
+func (s *server) groupStanding(w http.ResponseWriter, r *http.Request, u *model.User, allowPending bool) (int64, groups.Standing, bool) {
 	id, ok := groupPathID(w, r, "id", "group")
 	if !ok {
-		return nil, 0, groups.Standing{}, false
+		return 0, groups.Standing{}, false
 	}
 	st, err := groups.StandingOf(r.Context(), s.db, id, u.ID)
 	if err != nil {
 		writeInternal(w, r)
-		return nil, 0, groups.Standing{}, false
+		return 0, groups.Standing{}, false
 	}
 	if st.Status == "" || (st.Status == groups.StatusPending && !allowPending) {
 		writeNoGroup(w)
-		return nil, 0, groups.Standing{}, false
+		return 0, groups.Standing{}, false
 	}
-	return u, id, st, true
+	return id, st, true
 }
 
 // requireGroupAdmin is requireGroup for the group-admin routes: a member
 // who is not a group admin of {id} gets 403 forbidden.
 func (s *server) requireGroupAdmin(w http.ResponseWriter, r *http.Request) (*model.User, int64, bool) {
-	u, id, st, ok := s.requireGroup(w, r, false)
+	p, id, ok := s.groupAdminPrincipal(w, r)
+	if !ok {
+		return nil, 0, false
+	}
+	return &p.User, id, true
+}
+
+// groupAdminPrincipal is the access of the group-admin routes
+// (enforceAccess, accGroupAdmin): a full session (401, or the restriction's
+// 403), the caller's standing in the group {id} (404 when not in it), then a
+// group admin of it (403 forbidden). It returns the principal and the group.
+func (s *server) groupAdminPrincipal(w http.ResponseWriter, r *http.Request) (*auth.Principal, int64, bool) {
+	p := s.requirePrincipal(w, r)
+	if p == nil {
+		return nil, 0, false
+	}
+	id, st, ok := s.groupStanding(w, r, &p.User, false)
 	if !ok {
 		return nil, 0, false
 	}
@@ -77,7 +101,7 @@ func (s *server) requireGroupAdmin(w http.ResponseWriter, r *http.Request) (*mod
 		writeError(w, http.StatusForbidden, "forbidden", "Only the group's group admins can do this.")
 		return nil, 0, false
 	}
-	return u, id, true
+	return p, id, true
 }
 
 // writeGroupError maps the groups errors to responses; false when err is
