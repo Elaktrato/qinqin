@@ -40,7 +40,7 @@ export const PAGES: PageEntry[] = [
 	{ route: '/study/advanced', files: ['routes/study/advanced/+page.svelte'], owner: '#106', views: ['advanced study setup'] },
 	{ route: '/study/map', files: ['routes/study/map/+page.ts'], owner: 'none', views: ['redirect'] },
 	{ route: '/study/scheduling', files: ['routes/study/scheduling/+page.svelte'], owner: '#106', views: ['scheduling'] },
-	{ route: '/study/session', files: ['routes/study/session/+page.svelte'], owner: '#101', views: ['session'] },
+	{ route: '/study/session', files: ['routes/study/session/+page.svelte', 'lib/features/flashcards/session/SessionFace.svelte', 'lib/features/flashcards/session/SessionCard.svelte'], owner: '#101', views: ['session'] },
 	{ route: '/reader/[...rest]', files: ['routes/reader/[...rest]/+page.svelte', 'lib/features/reader/Library.svelte', 'lib/features/reader/BookView.svelte'], owner: '#102', views: ['library', 'book'] },
 	{ route: '/journal/[...rest]', files: ['routes/journal/[...rest]/+page.svelte', 'lib/features/FeaturePage.svelte', 'lib/features/journal/JournalPage.svelte'], owner: '#106', views: ['journal', 'switched off'] },
 	{ route: '/grammar/[...rest]', files: ['routes/grammar/[...rest]/+page.svelte', 'lib/features/FeaturePage.svelte', 'lib/features/grammar/GrammarPage.svelte'], owner: '#106', views: ['grammar', 'switched off'] },
