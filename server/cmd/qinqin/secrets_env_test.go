@@ -10,11 +10,11 @@ import (
 	"time"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/config"
 	"qinqin/internal/dbtest"
 	"qinqin/internal/mail"
 	"qinqin/internal/netguard"
 	"qinqin/internal/reminders"
-	"qinqin/internal/secretbox"
 )
 
 func b64seed(seed byte) string {
@@ -25,33 +25,15 @@ func b64seed(seed byte) string {
 	return base64.StdEncoding.EncodeToString(b)
 }
 
-func TestSecretsFromEnv(t *testing.T) {
-	get := func(m map[string]string) func(string) string { return func(k string) string { return m[k] } }
-	if s := secretsFromEnv(get(nil)); s.State != secretbox.SecretMissing || s.Current != nil {
-		t.Errorf("unset: %+v", s)
-	}
-	if s := secretsFromEnv(get(map[string]string{"QINQIN_SECRET": "short"})); s.State != secretbox.SecretInvalid || s.Current != nil {
-		t.Errorf("invalid: %+v", s)
-	}
-	s := secretsFromEnv(get(map[string]string{"QINQIN_SECRET": b64seed(1), "QINQIN_SECRET_PREVIOUS": b64seed(2)}))
-	if s.State != secretbox.SecretOK || s.Current == nil || s.Previous == nil || s.PreviousInvalid {
-		t.Errorf("both: %+v", s)
-	}
-	s = secretsFromEnv(get(map[string]string{"QINQIN_SECRET": b64seed(1), "QINQIN_SECRET_PREVIOUS": "garbage"}))
-	if s.Current == nil || s.Previous != nil || !s.PreviousInvalid {
-		t.Errorf("bad previous: %+v", s)
-	}
-}
-
 func TestRotateSecretsReSealsMailAndTOTP(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	ctx := context.Background()
-	get := func(cur, prev string) secrets {
+	get := func(cur, prev string) config.Secrets {
 		m := map[string]string{"QINQIN_SECRET": cur}
 		if prev != "" {
 			m["QINQIN_SECRET_PREVIOUS"] = prev
 		}
-		return secretsFromEnv(func(k string) string { return m[k] })
+		return config.LoadSecrets(func(k string) string { return m[k] })
 	}
 	old := get(b64seed(1), "")
 	u, _ := auth.CreateUser(ctx, sqlDB, "alice", "Secret-pass-1-1", false)
@@ -84,7 +66,7 @@ func TestRotateSecretsReSealsMailAndTOTP(t *testing.T) {
 	cur := get(b64seed(50), b64seed(1))
 	var logs []string
 	logf := func(f string, a ...any) { logs = append(logs, fmt.Sprintf(f, a...)) }
-	svc := mailFromEnv(sqlDB, cur, func(string) string { return "" }, logf)
+	svc := newMailService(sqlDB, cur, false, logf)
 	rotateSecrets(ctx, sqlDB, cur, svc, logf)
 	joined := strings.Join(logs, "\n")
 	if !strings.Contains(joined, "rotated 2 two-factor secrets and 1 mail passwords") {

@@ -175,3 +175,20 @@ func TestHealthRepairs(t *testing.T) {
 		t.Errorf("audited %v", scopes)
 	}
 }
+
+// The health checks read the configuration serve hands the API
+// (WithDoctorSettings, #420), not the environment: without settings the
+// secret is missing, with a malformed one it is invalid.
+func TestHealthReadsTheHandedSettings(t *testing.T) {
+	if got := healthCode(newHealthEnv(t).get(t, nil).Report, doctor.CheckSecret); got != "missing" {
+		t.Errorf("no settings: secret %s, want missing", got)
+	}
+	db := dbtest.Open(t)
+	ts := newTestServer(db, api.New(db, t.TempDir(), nil, api.WithHealthDial(offlineDial), api.WithPackRoots([]string{t.TempDir()}),
+		api.WithDoctorSettings(doctor.Settings{Secret: "not-32-bytes"})))
+	t.Cleanup(ts.Close)
+	e := healthEnv{ts: ts, db: db, owner: registerUser(t, ts.URL, "owner", "")}
+	if got := healthCode(e.get(t, nil).Report, doctor.CheckSecret); got != "invalid" {
+		t.Errorf("a malformed secret: %s, want invalid", got)
+	}
+}

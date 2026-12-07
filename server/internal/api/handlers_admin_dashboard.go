@@ -2,7 +2,6 @@ package api
 
 import (
 	"net/http"
-	"os"
 
 	"qinqin/internal/dashboard"
 	"qinqin/internal/doctor"
@@ -125,7 +124,7 @@ func (s *server) handleAdminDashboard(w http.ResponseWriter, r *http.Request) {
 
 	// The Health section's quick checks: their counts only.
 	s.health.run.Lock()
-	hr := doctor.Run(ctx, doctor.Env{DB: s.db, DataDir: s.dataDir, Roots: s.packRoots, Getenv: os.Getenv,
+	hr := doctor.Run(ctx, doctor.Env{DB: s.db, DataDir: s.dataDir, Roots: s.packRoots, Settings: s.doctorSet,
 		Now: s.now, Mode: doctor.Quick, Request: s.requestView(r)})
 	s.health.run.Unlock()
 	if ctx.Err() != nil {

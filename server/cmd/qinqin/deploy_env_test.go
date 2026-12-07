@@ -5,6 +5,8 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+
+	"qinqin/internal/config"
 )
 
 // Every variable the wiki's "Server variables" table (docs/wiki/
@@ -78,5 +80,26 @@ func TestComposeTrustsNoProxyByDefault(t *testing.T) {
 	compose := readRepoFile(t, "docker-compose.yml")
 	if !regexp.MustCompile(`(?m)^\s+QINQIN_TRUSTED_PROXIES: \$\{QINQIN_TRUSTED_PROXIES:-none\}\s*$`).MatchString(compose) {
 		t.Error("docker-compose.yml must default QINQIN_TRUSTED_PROXIES to none")
+	}
+}
+
+// The variables cmd/qinqin reads itself (config.Reference, reader "cmd")
+// keep the defaults the reference and the wiki state when unset (#420).
+func TestCommandVariableDefaults(t *testing.T) {
+	t.Setenv("QINQIN_DATA", "")
+	t.Setenv("QINQIN_PACKS", "")
+	for _, v := range config.Reference {
+		var got string
+		switch v.Name {
+		case "QINQIN_DATA":
+			got = defaultData()
+		case "QINQIN_PACKS":
+			got = defaultPacks()[0]
+		default:
+			continue
+		}
+		if got != v.Default {
+			t.Errorf("%s unset: %q, want %q", v.Name, got, v.Default)
+		}
 	}
 }

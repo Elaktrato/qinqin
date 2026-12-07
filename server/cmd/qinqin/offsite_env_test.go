@@ -10,7 +10,7 @@ import (
 	"qinqin/internal/dbtest"
 )
 
-func TestOffsiteFromEnv(t *testing.T) {
+func TestOffsiteRunner(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	data, nas := t.TempDir(), t.TempDir()
 	os.MkdirAll(filepath.Join(data, "backups"), 0o700)
@@ -19,8 +19,8 @@ func TestOffsiteFromEnv(t *testing.T) {
 	}
 	run := func(env map[string]string) (string, []string) {
 		var logs []string
-		r := offsiteFromEnv(context.Background(), sqlDB, data, secretsFromEnv(func(string) string { return "" }), nil,
-			func(k string) string { return env[k] }, func(f string, a ...any) { logs = append(logs, f) })
+		cfg := envConfig(t, env)
+		r := newOffsiteRunner(context.Background(), sqlDB, data, cfg.Secrets, nil, cfg.Backup, func(f string, a ...any) { logs = append(logs, f) })
 		return r.Store.LocalDir, logs
 	}
 	dir, logs := run(map[string]string{"QINQIN_BACKUP_LOCAL_DIR": nas})

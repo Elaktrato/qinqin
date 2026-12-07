@@ -9,15 +9,13 @@ import (
 	"strings"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/config"
 	"qinqin/internal/randx"
 )
 
-// The bootstrap administrator's name when QINQIN_BOOTSTRAP_ADMIN is empty,
-// and the value that switches the bootstrap off (#211).
-const (
-	defaultBootstrapAdmin = "admin"
-	bootstrapOff          = "off"
-)
+// bootstrapOff is the QINQIN_BOOTSTRAP_ADMIN that switches the bootstrap
+// off (#211).
+const bootstrapOff = "off"
 
 // offLookalikes are values an operator may mean as "off": refused rather
 // than taken as a username, so serve never creates an admin named "false".
@@ -34,7 +32,7 @@ const noActiveAdminHint = "bootstrap: users exist but no active administrator: m
 // race deterministically.
 var bootstrapAdmin = auth.BootstrapAdmin
 
-// bootstrapAdminFromEnv gives a fresh instance its administrator before the
+// bootstrapFirstAdmin gives a fresh instance its administrator before the
 // port opens, so no registration ever decides who is admin (#211). While
 // the users table is empty it creates QINQIN_BOOTSTRAP_ADMIN (default
 // "admin") with QINQIN_BOOTSTRAP_PASSWORD, or, when that is empty, a random
@@ -45,7 +43,8 @@ var bootstrapAdmin = auth.BootstrapAdmin
 // 0, ...) are refused. Once users exist the variables are ignored; a start
 // logs only when none of them is an active administrator, naming the fix. An invalid name or password is an error, so serve does
 // not start. A supplied password is never logged.
-func bootstrapAdminFromEnv(ctx context.Context, sqlDB *sql.DB, getenv func(string) string, logf func(string, ...any)) error {
+// common is the common-password list (QINQIN_COMMON_PASSWORDS_FILE).
+func bootstrapFirstAdmin(ctx context.Context, sqlDB *sql.DB, b config.Bootstrap, common *auth.CommonPasswords, logf func(string, ...any)) error {
 	users, err := auth.CountUsers(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("QINQIN_BOOTSTRAP_ADMIN: count users: %w", err)
@@ -61,11 +60,11 @@ func bootstrapAdminFromEnv(ctx context.Context, sqlDB *sql.DB, getenv func(strin
 		}
 		return nil
 	}
-	name := auth.NormalizeUsername(getenv("QINQIN_BOOTSTRAP_ADMIN"))
+	name := auth.NormalizeUsername(b.Admin)
 	if offLookalikes[strings.ToLower(name)] {
 		return fmt.Errorf("QINQIN_BOOTSTRAP_ADMIN=%q: use \"off\" to switch the bootstrap off", name)
 	}
-	password := getenv("QINQIN_BOOTSTRAP_PASSWORD")
+	password := b.Password
 	if strings.EqualFold(name, bootstrapOff) {
 		logf("bootstrap: off (QINQIN_BOOTSTRAP_ADMIN=off) and no user exists: create the administrator with `qinqin adduser --admin --username <name>`; registration stays closed until then")
 		if password != "" {
@@ -74,7 +73,7 @@ func bootstrapAdminFromEnv(ctx context.Context, sqlDB *sql.DB, getenv func(strin
 		return nil
 	}
 	if name == "" {
-		name = defaultBootstrapAdmin
+		name = config.DefaultBootstrapAdmin
 	}
 	if err := auth.CheckNewUsername(ctx, sqlDB, name); err != nil {
 		return fmt.Errorf("QINQIN_BOOTSTRAP_ADMIN: %s", reasonOr(err))
@@ -82,10 +81,6 @@ func bootstrapAdminFromEnv(ctx context.Context, sqlDB *sql.DB, getenv func(strin
 	generated := password == ""
 	if generated {
 		password = generatePassword()
-	}
-	common, err := auth.CommonPasswordsFromEnv(getenv)
-	if err != nil {
-		return err
 	}
 	if err := auth.CheckNewPassword(ctx, sqlDB, common, name, password); err != nil {
 		return fmt.Errorf("QINQIN_BOOTSTRAP_PASSWORD: %s", reasonOr(err))

@@ -5,13 +5,25 @@ import (
 	"context"
 	"encoding/base64"
 	"fmt"
+	"os"
 	"strings"
 	"testing"
 	"time"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/config"
 	"qinqin/internal/dbtest"
 )
+
+// envConfig is config.Load over env alone (the environment of a test).
+func envConfig(t *testing.T, env map[string]string) config.Config {
+	t.Helper()
+	c, err := config.Load(func(k string) string { return env[k] }, os.ReadFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return c
+}
 
 func b64(b byte) string { return base64.StdEncoding.EncodeToString(bytes.Repeat([]byte{b}, 32)) }
 
@@ -19,11 +31,12 @@ func newEnvSvc(t *testing.T, env map[string]string) (*ai.Service, string) {
 	t.Helper()
 	sqlDB := dbtest.Open(t)
 	var logs strings.Builder
-	svc := aiFromEnv(sqlDB, func(k string) string { return env[k] }, func(f string, a ...any) { fmt.Fprintf(&logs, f+"\n", a...) })
+	cfg := envConfig(t, env)
+	svc := newAIService(sqlDB, cfg.AI, cfg.Secrets, func(f string, a ...any) { fmt.Fprintf(&logs, f+"\n", a...) })
 	return svc, logs.String()
 }
 
-func TestAIFromEnv(t *testing.T) {
+func TestAIService(t *testing.T) {
 	secretA := b64(1)
 	cases := []struct {
 		name, secret, provider string
@@ -150,7 +163,7 @@ func TestAIEnvLogsNoSecret(t *testing.T) {
 	}
 }
 
-func TestAIFromEnvRotates(t *testing.T) {
+func TestAIServiceRotates(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	ctx := context.Background()
 	a, _ := ai.ParseSecret(b64(1))
@@ -160,7 +173,8 @@ func TestAIFromEnvRotates(t *testing.T) {
 	}
 	var logs strings.Builder
 	env := map[string]string{"QINQIN_SECRET": b64(2), "QINQIN_SECRET_PREVIOUS": b64(1)}
-	svc := aiFromEnv(sqlDB, func(k string) string { return env[k] }, func(f string, a ...any) { fmt.Fprintf(&logs, f+"\n", a...) })
+	cfg := envConfig(t, env)
+	svc := newAIService(sqlDB, cfg.AI, cfg.Secrets, func(f string, a ...any) { fmt.Fprintf(&logs, f+"\n", a...) })
 	c, err := svc.Keys.Credentials(ctx, 1, "anthropic")
 	if err != nil || c.APIKey != "sk-ant-rotate-1234" {
 		t.Fatalf("credentials after rotation: %v", err)
@@ -175,7 +189,8 @@ func TestAIFromEnvRotates(t *testing.T) {
 	// A malformed previous secret is ignored with a log line; the server still starts.
 	env = map[string]string{"QINQIN_SECRET": b64(2), "QINQIN_SECRET_PREVIOUS": "garbage"}
 	logs.Reset()
-	svc = aiFromEnv(sqlDB, func(k string) string { return env[k] }, func(f string, a ...any) { fmt.Fprintf(&logs, f+"\n", a...) })
+	cfg = envConfig(t, env)
+	svc = newAIService(sqlDB, cfg.AI, cfg.Secrets, func(f string, a ...any) { fmt.Fprintf(&logs, f+"\n", a...) })
 	if svc.Secret != ai.SecretOK || !strings.Contains(logs.String(), "QINQIN_SECRET_PREVIOUS") {
 		t.Errorf("secret=%s log=%s", svc.Secret, logs.String())
 	}
