@@ -64,6 +64,19 @@ describe('searchOrOffline and getEntryOrOffline', () => {
 	});
 });
 
+describe('the online answer is not delayed (#455 follow-up)', () => {
+	it('getEntryOrOffline settles in the same turn as the request with a catch: a page that shows the entry with its card does not change', async () => {
+		vi.mocked(getEntry).mockResolvedValue({ id: 5 } as Entry);
+		const order: string[] = [];
+		const helper = getEntryOrOffline(5, async () => null).then(() => order.push('helper'));
+		const plain = getEntry(5)
+			.catch(() => null)
+			.then(() => order.push('plain'));
+		await Promise.all([helper, plain]);
+		expect(order).toEqual(['helper', 'plain']);
+	});
+});
+
 describe('lookupOrOffline (#455)', () => {
 	const marked = { entryId: 9, offline: true } as unknown as LookupResult;
 	const served = { entryId: 7 } as unknown as LookupResult;

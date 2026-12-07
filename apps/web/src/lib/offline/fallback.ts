@@ -22,20 +22,25 @@ export function isUnreachable(err: unknown): boolean {
 	return err instanceof TypeError;
 }
 
+/** fallBack: the answer of offline() for the request that failed with `err`, or `err` again (the rule above). */
+async function fallBack<T>(err: unknown, offline: (() => Promise<T | null>) | undefined): Promise<T> {
+	if (offline === undefined || !isUnreachable(err)) throw err;
+	let value: T | null = null;
+	try {
+		value = await offline();
+	} catch {
+		// The device's database failed too: the server's error stands.
+	}
+	if (value === null) throw err;
+	return value;
+}
+
 /** withOffline runs online(); when it fails because the server cannot be reached, offline() may answer instead. */
 export async function withOffline<T>(online: () => Promise<T>, offline: (() => Promise<T | null>) | undefined): Promise<{ value: T; offline: boolean }> {
 	try {
 		return { value: await online(), offline: false };
 	} catch (err) {
-		if (offline === undefined || !isUnreachable(err)) throw err;
-		let value: T | null = null;
-		try {
-			value = await offline();
-		} catch {
-			// The device's database failed too: the server's error stands.
-		}
-		if (value === null) throw err;
-		return { value, offline: true };
+		return { value: await fallBack(err, offline), offline: true };
 	}
 }
 
@@ -48,9 +53,14 @@ export async function searchOrOffline(lang: string, q: string, opts: SearchOptio
 	return { hits: out.value, offline: out.offline };
 }
 
-/** getEntryOrOffline: GET /api/entries/{id}, else the entry from the kept dictionaries (marked offline). */
-export async function getEntryOrOffline(id: number, offline?: (id: number) => Promise<OfflineMarked<Entry> | null>): Promise<Entry> {
-	return (await withOffline<Entry>(() => getEntry(id), offline && (() => offline(id)))).value;
+/**
+ * getEntryOrOffline: GET /api/entries/{id}, else the entry from the kept dictionaries (marked offline). The server's
+ * answer settles as soon as the request's would with a catch: not an async wrapper, which would add turns. The study
+ * session shows a card's frame first and its entry when this settles; a few turns later the frame stands alone for a
+ * moment, which the session's DOM tests read as a missing entry.
+ */
+export function getEntryOrOffline(id: number, offline?: (id: number) => Promise<OfflineMarked<Entry> | null>): Promise<Entry> {
+	return getEntry(id).catch((err: unknown) => fallBack<Entry>(err, offline && (() => offline(id))));
 }
 
 /** isOfflineCopy: the answer was built on the device from the kept dictionaries. */

@@ -14,8 +14,7 @@ import { tick, untrack } from 'svelte';
 import { keepAwake } from '#lib/native/awake.ts';
 import { buzzOnGrade } from '#lib/native/haptics.ts';
 import { resolveAudio, type AudioResolution } from '#lib/api/audio.ts';
-import { getEntry } from '#lib/api/entries.ts';
-import { isUnreachable } from '#lib/offline/fallback.ts';
+import { getEntryOrOffline } from '#lib/offline/fallback.ts';
 import { segmentBatch } from '#lib/api/segment.ts';
 import { activate, canSound, headwordClips } from '#lib/audio/button.ts';
 import { withShownWritten } from '#lib/features/flashcards/cards/cardView.ts';
@@ -817,7 +816,8 @@ export class StudySessionController {
 		this.#pendingEntryId = entryId;
 		this.entryError = '';
 		try {
-			const entry = await getEntry(entryId).catch((err: unknown) => this.#offlineEntry(entryId, err));
+			// A word added offline has no saved entry page: the kept dictionaries' copy when the server cannot be reached.
+			const entry = await getEntryOrOffline(entryId, (id) => this.#session.offlineDictionaries.entry(id, this.#session.user));
 			if (seq !== this.#requestSeq) return;
 			this.entries = { ...this.entries, [entryId]: entry };
 		} catch (err) {
@@ -829,18 +829,6 @@ export class StudySessionController {
 			}
 		}
 	};
-
-	/**
-	 * The kept dictionaries' copy of an entry when the server cannot be reached (#455: a word added offline has no
-	 * saved entry page); any other failure, or no kept copy, keeps the server's error.
-	 */
-	async #offlineEntry(entryId: number, err: unknown): Promise<Entry> {
-		if (!isUnreachable(err)) throw err;
-		const session = this.#session;
-		const kept = await session.offlineDictionaries.entry(entryId, session.user).catch(() => null);
-		if (kept === null) throw err;
-		return kept;
-	}
 
 	/** ensureEntry loads a card's entry once, on its first display. */
 	ensureEntry = (item: FlowItem | undefined): void => {
