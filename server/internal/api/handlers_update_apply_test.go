@@ -82,6 +82,16 @@ type applyEnv struct {
 	data       string
 }
 
+// updateSettingsOf maps a provider environment, by variable name, to the
+// settings config.Load reads from it.
+func updateSettingsOf(m map[string]string) update.ProviderSettings {
+	return update.ProviderSettings{
+		Provider: m["QINQIN_UPDATE_PROVIDER"], URL: m["QINQIN_UPDATE_URL"], URLFile: m["QINQIN_UPDATE_URL_FILE"],
+		Token: m["QINQIN_UPDATE_PROVIDER_TOKEN"], TokenFile: m["QINQIN_UPDATE_PROVIDER_TOKEN_FILE"],
+		AgentDir: m["QINQIN_UPDATE_AGENT_DIR"], AllowPrivate: m["QINQIN_UPDATE_ALLOW_PRIVATE"],
+	}
+}
+
 // newApplyEnv runs version 0.6.0 with the release check on (0.7.0 out) and
 // the given provider environment; env values may use {deployer} for the fake
 // provider's URL.
@@ -93,7 +103,7 @@ func newApplyEnv(t *testing.T, image string, env map[string]string, opts ...api.
 	for k, v := range env {
 		env[k] = strings.ReplaceAll(v, "{deployer}", e.deployer.srv.URL)
 	}
-	cfg := update.ProviderFromEnv(func(k string) string { return env[k] }, os.ReadFile, e.data)
+	cfg := update.NewProviderConfig(updateSettingsOf(env), os.ReadFile, e.data)
 	if cfg.Kind != update.KindManual && cfg.Problem != "" {
 		t.Fatalf("provider problem %q", cfg.Problem)
 	}

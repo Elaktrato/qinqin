@@ -4,7 +4,9 @@ import (
 	"context"
 	"database/sql"
 	"log"
+	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"time"
 
@@ -13,21 +15,25 @@ import (
 	"qinqin/internal/api"
 	"qinqin/internal/auth"
 	"qinqin/internal/config"
+	"qinqin/internal/datapkg"
 	"qinqin/internal/journal"
 	"qinqin/internal/lemmapack"
 	"qinqin/internal/mail"
 	"qinqin/internal/maintenance"
 	"qinqin/internal/notify"
 	"qinqin/internal/offsite"
+	"qinqin/internal/packs"
 	"qinqin/internal/permissions"
 	"qinqin/internal/reminders"
+	"qinqin/internal/update"
 )
 
 // instance is what serve's wiring steps build and the later steps use (#420).
 type instance struct {
-	cfg  config.Config
-	data string
-	db   *sql.DB
+	cfg   config.Config
+	data  string
+	roots []string // the seed roots ($QINQIN_PACKS or plugins/data and its siblings), read once
+	db    *sql.DB
 	// bg is the background workers' context: cancelled only once the HTTP
 	// server has stopped.
 	bg context.Context
@@ -42,6 +48,11 @@ type instance struct {
 	maint    *maintenance.Switch
 	offsite  *offsite.Runner
 	tokens   auth.TokenPolicy
+	tess     *journal.Tesseract
+	pkgs     *datapkg.Builder
+	pkgsDone <-chan struct{} // closed once the package builder stopped
+	build    api.Build
+	updates  update.ProviderConfig
 }
 
 // runJanitor runs fn as one of the janitors.
@@ -51,6 +62,21 @@ func (in *instance) runJanitor(fn func()) {
 		defer in.janitors.Done()
 		fn()
 	}()
+}
+
+// firstStart runs before anything else uses the database. A fresh instance
+// gets its admin here (unless switched off), before the port opens, so first
+// registration never decides who is admin; an invalid bootstrap name or
+// password is the error that stops the start. Then the pack warnings: the
+// Sources page shows the stored terms (say when seed is due), and data
+// packages carry each pack's licence files (say which packs lack them).
+func (in *instance) firstStart(ctx context.Context) error {
+	if err := bootstrapFirstAdmin(ctx, in.db, in.cfg.Bootstrap, in.cfg.CommonPasswords, log.Printf); err != nil {
+		return err
+	}
+	warnStalePackTerms(ctx, in.db, in.roots, log.Printf)
+	warnMissingPackTexts(ctx, in.db, log.Printf)
+	return nil
 }
 
 // startServices builds the services the API uses and starts the background
@@ -120,4 +146,66 @@ func (in *instance) startServices(ctx context.Context) {
 	in.runJanitor(func() {
 		journal.RunJanitor(bg, journal.Photos{DB: sqlDB, Dir: filepath.Join(in.data, "journal")}, limiter, 15*time.Minute, log.Printf)
 	})
+}
+
+// detectOCR finds the offline OCR binary (QINQIN_TESSERACT, with the
+// operator's TESSDATA_PREFIX) and logs what it found.
+func (in *instance) detectOCR(ctx context.Context) {
+	in.tess = journal.DetectTesseract(ctx, in.cfg.Tesseract.Path, in.cfg.Tesseract.DataPrefix)
+	if in.tess.Available() {
+		log.Printf("offline OCR: tesseract 5.x, languages: %s", strings.Join(in.tess.Languages(), ", "))
+	} else {
+		log.Printf("offline OCR: not available (tesseract not found)")
+	}
+}
+
+// installBundled installs what the bundled packs bring and starts the
+// package builder.
+func (in *instance) installBundled(ctx context.Context) {
+	sqlDB, data := in.db, in.data
+	// First start: install the bundled packs (not the demos) when nothing is
+	// installed yet; synchronous, before the listener. A failure is logged and
+	// the server starts anyway (the next start retries; `qinqin seed` works).
+	// A signal aborts it: each pack is one transaction and the done marker is
+	// set only after the whole seed, so the next start seeds again.
+	if err := autoSeed(ctx, sqlDB, data, in.roots, in.cfg.AutoSeed, log.Printf); err != nil {
+		log.Printf("%v", err)
+	}
+
+	// Stroke data: install the bundled strokes pack when none is installed
+	// (v0.3 shipped it in the web build); a failure only loses strokes.
+	if err := autoInstallStrokes(ctx, sqlDB, in.roots, log.Printf); err != nil {
+		log.Printf("%v", err)
+	}
+
+	// The Latin reading fonts (#234): installed when absent, so an upgraded
+	// server offers them without a re-seed; an uninstall is respected.
+	if err := autoInstallReadingFonts(ctx, sqlDB, filepath.Join(data, "fonts"), in.roots, log.Printf); err != nil {
+		log.Printf("%v", err)
+	}
+
+	// Data packages: one builder goroutine; the startup reconcile builds what
+	// is missing or stale in the background (the catalogue says building).
+	// Lemmatizer rule tables first: sync the bundled lemma-rules packs (a
+	// changed one kicks its package), then load every installed table over
+	// the built-in ones (#176). The sync runs before the builder does: an
+	// import commits its rows and its licence texts in two transactions, and
+	// a build between them would publish a revision without the texts.
+	in.pkgs, in.pkgsDone = startPackages(in.bg, sqlDB, data, log.Printf, func(b *datapkg.Builder) {
+		b.SetPause(in.maint.Active, 30*time.Second)
+		loadLemmaTables(ctx, sqlDB, in.roots, log.Printf, packs.WithOnChange(b.PackChanged))
+	})
+}
+
+// settleUpdates prepares the updates applied from Settings (#153, #155): the
+// deployment provider comes from the configuration (manual unless set; never
+// the Docker socket), and an update asked for before this start is settled
+// against the version that runs now.
+func (in *instance) settleUpdates(ctx context.Context) {
+	in.build = buildInfo()
+	in.updates = update.NewProviderConfig(in.cfg.Update.Provider, os.ReadFile, in.data)
+	log.Print(in.updates.LogLine())
+	if err := update.SettleAttempts(ctx, in.db, in.build.Version, time.Now()); err != nil {
+		log.Printf("update: settle the update log: %v", err)
+	}
 }

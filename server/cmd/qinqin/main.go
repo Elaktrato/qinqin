@@ -30,17 +30,14 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
-	"strings"
 	"sync"
 	"syscall"
 	"time"
 
 	"qinqin/internal/api"
 	"qinqin/internal/config"
-	"qinqin/internal/datapkg"
 	"qinqin/internal/db"
 	"qinqin/internal/inactivity"
-	"qinqin/internal/journal"
 	"qinqin/internal/lang"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/library/sources"
@@ -48,7 +45,6 @@ import (
 	"qinqin/internal/library/sources/graded"
 	"qinqin/internal/library/sources/gutenberg"
 	"qinqin/internal/netguard"
-	"qinqin/internal/packs"
 	"qinqin/internal/secheaders"
 	"qinqin/internal/update"
 	"qinqin/internal/webdist"
@@ -208,72 +204,21 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 		return err
 	}
 
-	// A fresh instance gets its admin here (unless switched off), before the
-	// port opens, so first registration never decides who is admin.
-	if err := bootstrapAdminFromEnv(ctx, sqlDB, os.Getenv, log.Printf); err != nil {
+	in := &instance{cfg: cfg, data: data, db: sqlDB, roots: defaultPacks()}
+	if err := in.firstStart(ctx); err != nil {
 		return stopped(err)
 	}
-	// The Sources page shows the stored terms; say when seed is due.
-	warnStalePackTerms(ctx, sqlDB, defaultPacks(), log.Printf)
-	// Data packages carry each pack's licence files; say which packs lack them.
-	warnMissingPackTexts(ctx, sqlDB, log.Printf)
 
 	// Background workers live until the HTTP server has stopped.
 	bg, cancelBg := context.WithCancel(context.WithoutCancel(ctx))
 	defer cancelBg()
-	in := &instance{cfg: cfg, data: data, db: sqlDB, bg: bg}
+	in.bg = bg
 	in.startServices(ctx)
-
-	tess := journal.DetectTesseract(ctx, envOr("QINQIN_TESSERACT", "tesseract"))
-	if tess.Available() {
-		log.Printf("offline OCR: tesseract 5.x, languages: %s", strings.Join(tess.Languages(), ", "))
-	} else {
-		log.Printf("offline OCR: not available (tesseract not found)")
-	}
-
-	// First start: install the bundled packs (not the demos) when nothing is
-	// installed yet; synchronous, before the listener. A failure is logged and
-	// the server starts anyway (the next start retries; `qinqin seed` works).
-	// A signal aborts it: each pack is one transaction and the done marker is
-	// set only after the whole seed, so the next start seeds again.
-	if err := autoSeed(ctx, sqlDB, data, defaultPacks(), os.Getenv, log.Printf); err != nil {
-		log.Printf("%v", err)
-	}
-
-	// Stroke data: install the bundled strokes pack when none is installed
-	// (v0.3 shipped it in the web build); a failure only loses strokes.
-	if err := autoInstallStrokes(ctx, sqlDB, defaultPacks(), log.Printf); err != nil {
-		log.Printf("%v", err)
-	}
-
-	// The Latin reading fonts (#234): installed when absent, so an upgraded
-	// server offers them without a re-seed; an uninstall is respected.
-	if err := autoInstallReadingFonts(ctx, sqlDB, filepath.Join(data, "fonts"), defaultPacks(), log.Printf); err != nil {
-		log.Printf("%v", err)
-	}
-
-	// Data packages: one builder goroutine; the startup reconcile builds what
-	// is missing or stale in the background (the catalogue says building).
-	// Lemmatizer rule tables first: sync the bundled lemma-rules packs (a
-	// changed one kicks its package), then load every installed table over
-	// the built-in ones (#176). The sync runs before the builder does: an
-	// import commits its rows and its licence texts in two transactions, and
-	// a build between them would publish a revision without the texts.
-	pkgs, pkgsDone := startPackages(bg, sqlDB, data, log.Printf, func(b *datapkg.Builder) {
-		b.SetPause(in.maint.Active, 30*time.Second)
-		loadLemmaTables(ctx, sqlDB, defaultPacks(), log.Printf, packs.WithOnChange(b.PackChanged))
-	})
-
-	// Updates applied from Settings (#153, #155): the deployment provider
-	// comes from the environment (manual unless set; never the Docker
-	// socket), and an update asked for before this start is settled against
-	// the version that runs now.
-	build := buildInfo()
-	updCfg := update.ProviderFromEnv(os.Getenv, os.ReadFile, data)
-	log.Print(updCfg.LogLine())
-	if err := update.SettleAttempts(ctx, sqlDB, build.Version, time.Now()); err != nil {
-		log.Printf("update: settle the update log: %v", err)
-	}
+	in.detectOCR(ctx)
+	in.installBundled(ctx)
+	pkgs, pkgsDone := in.pkgs, in.pkgsDone
+	in.settleUpdates(ctx)
+	build, updCfg := in.build, in.updates
 
 	// Browser security headers (#326): HSTS when the public address is https.
 	headerCfg := headerConfig(cfg.PublicURL)
@@ -310,7 +255,7 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 			msrv := newMetricsServer(reg.Handler(cfg.Metrics.Token))
 			stopMetrics = serveMetrics(msrv, metricsLn, cfg.Metrics.Token != "", log.Printf)
 		}
-		handler := api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(in.ai), api.WithMail(in.mail), api.WithPush(cfg.VAPIDSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicy(cfg.ImportAllowPrivate, log.Printf)), api.WithSecrets(cfg.Secrets.Current, cfg.Secrets.Previous), api.WithTokenPolicy(in.tokens), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithOIDCPolicy(oidcPolicy(cfg.OIDCAllowPrivate, log.Printf)), api.WithInactivity(inactivity.DefaultEvery), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(cfg.TrustedProxies), api.WithExtensionOrigins(cfg.ExtensionOrigins), api.WithPublicURL(cfg.PublicURL), api.WithCommonPasswords(cfg.CommonPasswords), api.WithPackages(pkgs), api.WithPackRoots(defaultPacks()), api.WithBuild(build), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})), api.WithUpdateProvider(update.NewProvider(updCfg), update.ParseImage(os.Getenv("QINQIN_IMAGE"))), api.WithReseeder(&bundledReseeder{db: sqlDB, dataDir: data, roots: defaultPacks(), onChange: pkgs.PackChanged}), api.WithOffsite(in.offsite), api.WithMaintenance(cfg.Maintenance))
+		handler := api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(in.ai), api.WithMail(in.mail), api.WithPush(cfg.VAPIDSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicy(cfg.ImportAllowPrivate, log.Printf)), api.WithSecrets(cfg.Secrets.Current, cfg.Secrets.Previous), api.WithTokenPolicy(in.tokens), api.WithOCR(in.tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithOIDCPolicy(oidcPolicy(cfg.OIDCAllowPrivate, log.Printf)), api.WithInactivity(inactivity.DefaultEvery), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(cfg.TrustedProxies), api.WithExtensionOrigins(cfg.ExtensionOrigins), api.WithPublicURL(cfg.PublicURL), api.WithCommonPasswords(cfg.CommonPasswords), api.WithPackages(pkgs), api.WithPackRoots(in.roots), api.WithBuild(build), api.WithUpdateChecker(update.NewChecker(update.Config{Token: cfg.Update.Token})), api.WithUpdateProvider(update.NewProvider(updCfg), update.ParseImage(cfg.Update.Image)), api.WithReseeder(&bundledReseeder{db: sqlDB, dataDir: data, roots: in.roots, onChange: pkgs.PackChanged}), api.WithOffsite(in.offsite), api.WithMaintenance(cfg.Maintenance))
 		// Scheduled off-site backups (#233): checked every minute once the
 		// API has given the runner its backup slot; they stop with bg.
 		in.runJanitor(func() { in.offsite.Run(bg, time.Minute) })
@@ -541,12 +486,4 @@ func rootHandler(web fs.FS, apiHandler http.Handler, cfg secheaders.Config) http
 // (owner decision, 2026-11-27).
 func headerConfig(publicURL string) secheaders.Config {
 	return secheaders.Config{HSTS: secheaders.HSTSFromPublicURL(publicURL)}
-}
-
-// envOr returns the environment variable key, or def when it is empty.
-func envOr(key, def string) string {
-	if v := os.Getenv(key); v != "" {
-		return v
-	}
-	return def
 }

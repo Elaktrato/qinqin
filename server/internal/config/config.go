@@ -26,6 +26,7 @@ import (
 	"qinqin/internal/auth"
 	"qinqin/internal/mail"
 	"qinqin/internal/maintenance"
+	"qinqin/internal/update"
 )
 
 // Config is the configuration of a serving instance. It holds secrets: never
@@ -68,6 +69,16 @@ type Config struct {
 	// VAPIDSubject is QINQIN_VAPID_SUBJECT, the web push contact (#139);
 	// "": the project page.
 	VAPIDSubject string
+
+	// Bootstrap is the first administrator of a fresh instance (#211).
+	Bootstrap Bootstrap
+	// AutoSeed is false when QINQIN_AUTO_SEED is 0, false or off: the first
+	// start does not install the bundled packs.
+	AutoSeed bool
+	// Tesseract is the offline OCR binary (#150).
+	Tesseract Tesseract
+	// Update is the release check and the update provider (#153, #155).
+	Update Update
 }
 
 // Load reads and checks the configuration. getenv is os.Getenv, readFile
@@ -103,6 +114,25 @@ func Load(getenv func(string) string, readFile func(string) ([]byte, error)) (Co
 	c.Backup = Backup{AllowPrivate: truthy(getenv("QINQIN_BACKUP_ALLOW_PRIVATE")), LocalDir: getenv("QINQIN_BACKUP_LOCAL_DIR")}
 	c.Tokens = loadTokens(getenv)
 	c.VAPIDSubject = getenv("QINQIN_VAPID_SUBJECT")
+	c.Bootstrap = Bootstrap{Admin: getenv("QINQIN_BOOTSTRAP_ADMIN"), Password: getenv("QINQIN_BOOTSTRAP_PASSWORD")}
+	c.AutoSeed = !autoSeedOff(getenv("QINQIN_AUTO_SEED"))
+	c.Tesseract = Tesseract{Path: getenv("QINQIN_TESSERACT"), DataPrefix: getenv("TESSDATA_PREFIX")}
+	if c.Tesseract.Path == "" {
+		c.Tesseract.Path = DefaultTesseract
+	}
+	c.Update = Update{
+		Provider: update.ProviderSettings{
+			Provider:     getenv("QINQIN_UPDATE_PROVIDER"),
+			URL:          getenv("QINQIN_UPDATE_URL"),
+			URLFile:      getenv("QINQIN_UPDATE_URL_FILE"),
+			Token:        getenv("QINQIN_UPDATE_PROVIDER_TOKEN"),
+			TokenFile:    getenv("QINQIN_UPDATE_PROVIDER_TOKEN_FILE"),
+			AgentDir:     getenv("QINQIN_UPDATE_AGENT_DIR"),
+			AllowPrivate: getenv("QINQIN_UPDATE_ALLOW_PRIVATE"),
+		},
+		Token: getenv("QINQIN_UPDATE_TOKEN"),
+		Image: getenv("QINQIN_IMAGE"),
+	}
 	return c, nil
 }
 

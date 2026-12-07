@@ -72,7 +72,7 @@ func providerFor(t *testing.T, f *fakeProvider, kind, path string, allowPrivate 
 	if allowPrivate {
 		env["QINQIN_UPDATE_ALLOW_PRIVATE"] = "1"
 	}
-	c := ProviderFromEnv(envOf(env), noFile, t.TempDir())
+	c := NewProviderConfig(settingsOf(env), noFile, t.TempDir())
 	if c.Problem != "" {
 		t.Fatalf("config problem %q", c.Problem)
 	}
@@ -228,7 +228,7 @@ func TestProbeConnectsWithoutARequest(t *testing.T) {
 
 func agentProvider(t *testing.T, dir string) *Provider {
 	t.Helper()
-	c := ProviderFromEnv(envOf(map[string]string{"QINQIN_UPDATE_PROVIDER": "agent", "QINQIN_UPDATE_AGENT_DIR": dir}), noFile, "/data")
+	c := NewProviderConfig(settingsOf(map[string]string{"QINQIN_UPDATE_PROVIDER": "agent", "QINQIN_UPDATE_AGENT_DIR": dir}), noFile, "/data")
 	if c.Problem != "" {
 		t.Fatal(c.Problem)
 	}
