@@ -103,4 +103,4 @@ packages after each)
 - New tests: `TestHealthReadsTheHandedSettings` (api), `TestTesseractGetsTessdataPrefix` (journal),
   `TestCommandVariableDefaults` (cmd), the config package's tests. Moved tests keep their cases: the metrics parser,
   the secrets parse and the common-password list now run in `internal/config`.
-- A built `server/qinqin` binary slipped into `e80817106` and was removed in a later commit.
+- A `go build` in `server/` wrote binaries that slipped into a commit; they were filtered out of the unpushed branch before the push, and `.gitignore` now names both build outputs.
