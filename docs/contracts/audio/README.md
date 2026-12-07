@@ -51,6 +51,14 @@ user, no workspace, no surrounding text). `GET /api/ai/providers` lists a provid
 `{defaultModel, models, defaultVoice, voices}`; a provider without it cannot speak (OpenAI and Google Gemini have it;
 Anthropic has no speech output; custom endpoints do not declare it yet).
 
+## Recorded audio (`api.json`)
+
+The recordings of installed audio packs, beside the AI voices: `GET /api/audio/entries/{id}` (`{terms, syllables}`:
+the whole-word clips, and per pinyin reading the syllable clips or null; `syllables` null for a language without
+syllable clips) and `POST /api/audio/resolve {entryIds}` (the same per id, at most 200), signed in. Each clip is
+`{url, packId, license, attribution, source}`. Fixture: `api.json` (#419; Go:
+`server/internal/api/contract_dictionary_test.go`, a live server; web: `apps/web/src/lib/api/audio.contract.test.ts`).
+
 ## Storage, backups, deletion
 
 - One row per clip in `ai_speech_clips` (no text: the key, provider, model, voice, language, type, size and times),

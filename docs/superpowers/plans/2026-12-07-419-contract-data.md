@@ -49,7 +49,7 @@ modules have one (often decoded through `lib/<area>/` rather than `lib/api/`), o
 | 15 | `dictionaries.ts` | `/api/account/dictionaries`, the group and scoped lists | `yomitan/scopes-api.json` |
 | 16 | `frequency.ts` | `/api/frequency-packs`, `/top`, `/api/entries/frequency-ranks` | `frequency/api.json` |
 | 17 | `starter.ts` | `GET /api/starter-sets`, `GET /api/starter-sets/{id}` | `starter/api.json` |
-| 18 | `audio.ts` | `GET /api/audio/resolve`, `GET /api/audio/entries/{id}` | `audio/api.json` |
+| 18 | `audio.ts` | `GET /api/audio/entries/{id}`, `POST /api/audio/resolve` | `audio/api.json` |
 | 19 | `eligibility.ts` | `POST /api/study/eligibility` | `cards/eligibility-api.json` |
 
 ## Rulings
@@ -120,3 +120,7 @@ Filled in as the steps land: the module, what the fixture showed, which side was
   `loadEntryBases` typed the rows `EntryBase`, so its readers cast (`historyView.ts`, `browseRows.ts`). The new
   `EntryBaseRow` (`types.ts`) declares `glosses?: string[]` and `levels?: SearchLevel[]` (present only when asked:
   the server's documented rule); the cache and `loadEntryBases` use it and the casts are gone.
+- **`starter.ts`, `StarterSetBody.wordCount`** (TS fixed). `StarterSetBody` extended `StarterSetInfo`, so it
+  required `wordCount`; `GET /api/starter-sets/{id}` does not send it, as `starter/README.md` documents (`{id,
+  language, name, license, attribution, humanReviewed, entries}`), and no caller reads it from a set. The server
+  follows its contract; `StarterSetBody` is now `Omit<StarterSetInfo, 'wordCount'>` plus `entries`.

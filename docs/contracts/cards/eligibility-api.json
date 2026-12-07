@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "rule": "cards/eligibility-api",
+ "note": "POST /api/study/eligibility {ids} (signed in, 1 to 500 ids; #419): which companion card kinds each entry can make for the caller, by the rule of eligibility.json: {entries: {\"<id>\": [kind]}}. The seed: the JMdict excerpt of the Go eligibility test, 食べる and 私 asked by a user without sentences. Go: server/internal/api/contract_dictionary_test.go (TestContractAreaAnswers, a live server); web: apps/web/src/lib/api/eligibility.contract.test.ts.",
+ "eligibility": {
+  "route": "POST /api/study/eligibility {\"ids\": [食べる, 私]}",
+  "answer": {
+   "entries": {
+    "1": [
+     "reverse",
+     "listening",
+     "dictation",
+     "speaking"
+    ],
+    "3": [
+     "reverse",
+     "listening",
+     "dictation",
+     "speaking"
+    ]
+   }
+  }
+ }
+}

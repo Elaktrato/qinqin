@@ -20,6 +20,10 @@ test (members and value types) and decoded by the web module that reads it.
   the usage).
 - **`uploads/answers.json`**: the intake's refusals as an upload route answers them (`{error, message}`).
 - **`auth/admin-settings-api.json`**: the answers of the security and mail settings, invites and the audit log.
+- **`yomitan/scopes-api.json`** (group and personal dictionaries, the dry run, the admin's list), **`frequency/api.json`**
+  (the packs, ranks, a starter deck), **`starter/api.json`** (the sets, one set; the set answer has no `wordCount`, as
+  `starter/README.md` says), **`audio/api.json`** (an entry's recordings, the batch), **`cards/eligibility-api.json`**
+  (`POST /api/study/eligibility`).
 
 ## #377 follow-up — the move to the cookie survives a lost answer (contract 156)
 

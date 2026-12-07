@@ -12,7 +12,9 @@ import (
 	"strconv"
 	"testing"
 
+	"qinqin/internal/lang"
 	"qinqin/internal/levels"
+	"qinqin/internal/lexicon"
 	"qinqin/internal/pack"
 )
 
@@ -397,5 +399,117 @@ func TestContractUploadAnswers(t *testing.T) {
 		if got.Error != codes[member] {
 			t.Errorf("%s: live code %q, want %q", member, got.Error, codes[member])
 		}
+	}
+}
+
+// answersOf maps fixture members to live answers.
+type answersOf map[string]string
+
+// scopedDictionaryAnswers: yomitan/scopes-api.json, ben's own dictionary,
+// a dry run, the group's (ann, its group admin) and the admin's list.
+func scopedDictionaryAnswers(t *testing.T) answersOf {
+	t.Helper()
+	e := newScopeEnv(t)
+	g := "/api/groups/" + e.group + "/dictionaries"
+	out := answersOf{}
+	code, b := e.upload(t, "/api/account/dictionaries/check", e.ben)
+	if code != 200 {
+		t.Fatalf("check = %d %s", code, b)
+	}
+	out["check"] = b
+	if code, b = e.upload(t, "/api/account/dictionaries", e.ben); code != 201 {
+		t.Fatalf("personal import = %d %s", code, b)
+	}
+	out["add"] = b
+	if code, b = e.upload(t, g, e.ann); code != 201 {
+		t.Fatalf("group import = %d %s", code, b)
+	}
+	out["mine"] = e.want(t, "GET", "/api/account/dictionaries", e.ben, nil, 200)
+	out["group"] = e.want(t, "GET", g, e.ann, nil, 200)
+	out["admin"] = e.want(t, "GET", "/api/admin/dictionaries/scoped", e.admin, nil, 200)
+	return out
+}
+
+// frequencyAnswers: frequency/api.json.
+func frequencyAnswers(t *testing.T) answersOf {
+	t.Helper()
+	tsURL, sqlDB, packID := seedRanks(t)
+	alice := registerUser(t, tsURL, "alice", "")
+	suru := lexID(t, sqlDB, "ja", "word", "j:1157170")
+	return answersOf{
+		"packs": wantStatus(t, tsURL, "GET", "/api/frequency-packs", "", nil, 200),
+		"ranks": wantStatus(t, tsURL, "POST", "/api/entries/frequency-ranks", alice, map[string]any{"language": "ja", "ids": []int64{suru}}, 200),
+		"top":   wantStatus(t, tsURL, "GET", "/api/frequency-packs/"+strconv.FormatInt(packID, 10)+"/top?size=500", alice, nil, 200),
+	}
+}
+
+// starterAnswers: starter/api.json, the shipped sets and starter-ja with
+// two of its words in the dictionary.
+func starterAnswers(t *testing.T) answersOf {
+	t.Helper()
+	ts, sqlDB, _ := newServerWithDir(t)
+	token := registerUser(t, ts.URL, "alice", "")
+	var dictID int64
+	if err := sqlDB.QueryRow(`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at)
+		VALUES ('d', 'd', '1', 'x', 'x', '2026-01-01T00:00:00Z') RETURNING id`).Scan(&dictID); err != nil {
+		t.Fatal(err)
+	}
+	st := lexicon.Store{DB: sqlDB}
+	for _, w := range [][3]string{{"j:1", "犬", "いぬ"}, {"j:2", "猫", "ねこ"}} {
+		e := &lexicon.Entry{Language: "ja", Kind: "word", Key: w[0], Forms: []lexicon.Form{{Text: w[1]}},
+			Readings: []lexicon.Reading{{Type: "kana", Value: w[2], Plain: w[2]}},
+			Senses:   []lexicon.Sense{{Glosses: []string{"gloss of " + w[1]}}}}
+		if _, err := st.Put(context.Background(), e, dictID); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return answersOf{
+		"sets": wantStatus(t, ts.URL, "GET", "/api/starter-sets", "", nil, 200),
+		"set":  wantStatus(t, ts.URL, "GET", "/api/starter-sets/starter-ja", token, nil, 200),
+	}
+}
+
+// audioAnswers: audio/api.json, newAudioEnv's word 你好 and character 行.
+func audioAnswers(t *testing.T) answersOf {
+	t.Helper()
+	e := newAudioEnv(t)
+	return answersOf{
+		"entry":   wantStatus(t, e.ts.URL, "GET", "/api/audio/entries/"+strconv.FormatInt(e.xing, 10), e.token, nil, 200),
+		"resolve": wantStatus(t, e.ts.URL, "POST", "/api/audio/resolve", e.token, map[string]any{"entryIds": []int64{e.nihao, e.xing}}, 200),
+	}
+}
+
+// eligibilityAnswers: cards/eligibility-api.json, TestStudyEligibility's
+// JMdict excerpt.
+func eligibilityAnswers(t *testing.T) answersOf {
+	t.Helper()
+	lang.Register(lang.Ja{})
+	ts, sqlDB := newServer(t)
+	lookupImport(t, sqlDB, pack.Manifest{
+		ID: "jmdict-elig", Name: "JMdict test", Version: "1", Type: "dictionary", Language: "ja",
+		License: "CC BY-SA 4.0", Attribution: "EDRDG", Format: "jmdict",
+	}, "jmdict.xml", eligibilityJMdict)
+	store := lexicon.Store{DB: sqlDB}
+	alice := registerUser(t, ts.URL, "alice", "")
+	ids := []int64{wordID(t, store, "食べる"), wordID(t, store, "私")}
+	return answersOf{"eligibility": wantStatus(t, ts.URL, "POST", "/api/study/eligibility", alice, map[string]any{"ids": ids}, 200)}
+}
+
+// TestContractAreaAnswers: the last five fixtures of #419, each against its
+// seeded server.
+func TestContractAreaAnswers(t *testing.T) {
+	for file, answers := range map[string]func(*testing.T) answersOf{
+		"yomitan/scopes-api.json":    scopedDictionaryAnswers,
+		"frequency/api.json":         frequencyAnswers,
+		"starter/api.json":           starterAnswers,
+		"audio/api.json":             audioAnswers,
+		"cards/eligibility-api.json": eligibilityAnswers,
+	} {
+		t.Run(file, func(t *testing.T) {
+			f := contractFixture(t, file)
+			for member, live := range answers(t) {
+				liveShape(t, member, live, fixtureAnswer(t, f, member))
+			}
+		})
 	}
 }
