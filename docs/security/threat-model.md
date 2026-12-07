@@ -88,7 +88,7 @@ token in `localStorage` (`qinqin.token`, `apps/web/src/lib/api/client.ts`).
 | Quotas (#317) | Per-user storage quotas by category, refused before writing, a personal restore's books included (#330 review uploads-2); orphan sweeps | `server/internal/storage`, `server/internal/api/handlers_storage_quotas.go`, `docs/contracts/storage/` |
 | Outbound request guard | `netguard`: link-local, metadata, unspecified and multicast never; loopback and private only with the feature's `QINQIN_*_ALLOW_PRIVATE`; the dialled address checked after DNS; redirects checked or not followed; no environment proxy where it would bypass the check; push always on the strict policy | `server/internal/netguard`, `server/internal/ai/netguard.go`, `server/internal/library/textimport/fetch.go`, `server/internal/library/sources`, `server/internal/webpush/send.go`, `server/internal/offsite/target.go`, `server/internal/update/trigger.go`, `server/cmd/qinqin/*_env.go` |
 | Client addresses | `X-Forwarded-For` believed only from trusted proxies (`QINQIN_TRUSTED_PROXIES`; the compose file trusts none by default, because Docker's userland proxy makes outside clients look private), walked from the right; addresses only as hashed in-memory limiter keys | `server/internal/api/client_ip.go` |
-| Metrics | A separate listener, off by default, a token required off loopback, no labels a request can choose freely | `server/internal/metrics`, `server/cmd/qinqin/metrics_env.go` |
+| Metrics | A separate listener, off by default, a token required off loopback, no labels a request can choose freely | `server/internal/metrics`, `server/internal/config/config.go` (the checks), `server/cmd/qinqin/metrics_env.go` |
 | Update path | The container never gets the Docker socket; the host agent treats the shared directory as hostile (no symlink is followed, the request is moved into a root-only directory first); provider secrets from the environment only; applying needs the password, the second step and a recent backup (or a recorded skip) | `server/internal/update`, `server/internal/api/handlers_update_apply.go`, `deploy/host-agent/` |
 | Maintenance | A read-only mode that still lets sign-out, revocation, blocks and moderation through | `server/internal/maintenance`, `docs/contracts/maintenance/` |
 | Service worker | The API cache partitioned by SHA-256 of the `Authorization` value; other partitions deleted at sign-in, all at sign-out, a 401 deletes the partition; lookup rows scrubbed before caching; `no-store` answers never cached | `apps/web/src/service-worker.ts`, `apps/web/src/lib/pwa/sw/`, `docs/contracts/pwa/` |
@@ -206,6 +206,6 @@ Is the shipped deployment safe by default, and can the server be turned against 
   `server/internal/webpush/send.go`, mail `server/internal/mail/send.go`, OIDC `server/internal/api/oidc_client.go`,
   off-site `server/internal/offsite/target.go`, URL import `server/internal/library/textimport/fetch.go`, the sources
   client `server/internal/library/sources/sources.go`, the update provider `server/internal/update/trigger.go`), and
-  the switches in `server/cmd/qinqin/*_env.go`.
+  the switches, read once by `server/internal/config` and used by `server/cmd/qinqin/*_env.go`.
 - Listeners and exposure: `server/cmd/qinqin/main.go` (server timeouts), `metrics_env.go`, `/healthz`,
   `/api/version`, `perms.go` (umask and data directory modes).

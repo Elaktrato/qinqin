@@ -25,7 +25,7 @@ const aiBadKey = "sk-fake-bad-key-0001"
 
 // aiServer builds a server with the fake provider. secret is "ok", "missing"
 // or "invalid"; a missing or invalid secret leaves the key store nil, as
-// aiFromEnv does.
+// newAIService (cmd/qinqin) does.
 func aiServer(t *testing.T, secret ai.SecretState) (*httptest.Server, *sql.DB, string) {
 	t.Helper()
 	sqlDB := dbtest.Open(t)
@@ -41,7 +41,7 @@ func aiServer(t *testing.T, secret ai.SecretState) (*httptest.Server, *sql.DB, s
 	return ts, sqlDB, admin
 }
 
-// testAIService builds the service the way aiFromEnv does, with one adapter
+// testAIService builds the service the way newAIService (cmd/qinqin) does, with one adapter
 // answering for every provider family (a fake or a client pointed at an
 // httptest server). seed 0 means no key store.
 func testAIService(sqlDB *sql.DB, p ai.Provider, secret ai.SecretState, seed byte) *ai.Service {

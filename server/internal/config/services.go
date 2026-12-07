@@ -74,6 +74,9 @@ func parseProviders(list string) (map[string]bool, []string) {
 	}
 	out := map[string]bool{}
 	var warnings []string
+	// logf keeps a log line for the wiring step that logs it (named so the
+	// log-secret check of internal/atrest reads its arguments).
+	logf := func(format string, a ...any) { warnings = append(warnings, fmt.Sprintf(format, a...)) }
 	for _, id := range strings.Split(list, ",") {
 		id = strings.TrimSpace(id)
 		switch {
@@ -81,7 +84,7 @@ func parseProviders(list string) (map[string]bool, []string) {
 		case known[id]:
 			out[id] = true
 		default:
-			warnings = append(warnings, fmt.Sprintf("AI: QINQIN_AI_PROVIDERS: unknown provider %q ignored", id))
+			logf("AI: QINQIN_AI_PROVIDERS: unknown provider %q ignored", id)
 		}
 	}
 	return out, warnings
@@ -111,6 +114,9 @@ type Tokens struct {
 // default above the maximum becomes the maximum.
 func loadTokens(getenv func(string) string) Tokens {
 	t := Tokens{Policy: auth.DefaultTokenPolicy}
+	// logf keeps a log line for the wiring step that logs it (named so the
+	// log-secret check of internal/atrest reads its arguments).
+	logf := func(format string, a ...any) { t.Warnings = append(t.Warnings, fmt.Sprintf(format, a...)) }
 	read := func(name string, into *int) {
 		v := strings.TrimSpace(getenv(name))
 		if v == "" {
@@ -118,7 +124,7 @@ func loadTokens(getenv func(string) string) Tokens {
 		}
 		n, err := strconv.Atoi(v)
 		if err != nil || n < 1 || n > auth.MaxTokenDays {
-			t.Warnings = append(t.Warnings, fmt.Sprintf("access tokens: %s must be a number of days from 1 to %d; ignored", name, auth.MaxTokenDays))
+			logf("access tokens: %s must be a number of days from 1 to %d; ignored", name, auth.MaxTokenDays)
 			return
 		}
 		*into = n
@@ -126,7 +132,7 @@ func loadTokens(getenv func(string) string) Tokens {
 	read("QINQIN_TOKEN_MAX_DAYS", &t.Policy.MaxDays)
 	read("QINQIN_TOKEN_DAYS", &t.Policy.DefaultDays)
 	if t.Policy.DefaultDays > t.Policy.MaxDays {
-		t.Warnings = append(t.Warnings, fmt.Sprintf("access tokens: QINQIN_TOKEN_DAYS is above QINQIN_TOKEN_MAX_DAYS; new tokens default to %d days", t.Policy.MaxDays))
+		logf("access tokens: QINQIN_TOKEN_DAYS is above QINQIN_TOKEN_MAX_DAYS; new tokens default to %d days", t.Policy.MaxDays)
 		t.Policy.DefaultDays = t.Policy.MaxDays
 	}
 	return t
