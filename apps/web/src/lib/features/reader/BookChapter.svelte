@@ -1,0 +1,141 @@
+<script lang="ts">
+	// The open chapter (#418, from BookView): its heading, text and reading ruler in the <article>, the chapter
+	// links under it, and the room under a vertical column for the phone sheet.
+	import { t } from '#lib/i18n/index.ts';
+	import type { Chapter } from '#lib/api/types.ts';
+	import { IconButton } from '#lib/ui/index.ts';
+	import ChapterText from './ChapterText.svelte';
+	import ReadingRuler from './ReadingRuler.svelte';
+	import { wordCountsSupported } from './wordsPanel';
+	import { chapterTitle } from './position';
+	import { LIBRARY_HREF, bookHref } from './route';
+	import type { BookReader } from './bookReader.svelte';
+
+	let {
+		reader,
+		id,
+		chapter,
+		content,
+		chapterTitleId
+	}: { reader: BookReader; id: number; chapter: number; content: { n: number; data: Chapter }; chapterTitleId: string } = $props();
+</script>
+
+{#snippet chapterNav()}
+	{#if reader.chapterCount > 1}
+		<nav class="chapters" aria-label={t('reader.book.chaptersEnd')}>
+			{#if chapter > 0}
+				<IconButton href={bookHref(id, chapter - 1)} label={t('reader.book.previousChapter')} icon="back" placement="above" />
+			{/if}
+			{#if chapter < reader.chapterCount - 1}
+				<span class="next"
+					><IconButton href={bookHref(id, chapter + 1)} label={t('reader.book.nextChapter')} icon="forward" placement="above" /></span
+				>
+			{/if}
+		</nav>
+	{/if}
+	{#if chapter === reader.chapterCount - 1 && wordCountsSupported(reader.book?.language ?? '')}
+		<!-- The end of the book (#183): what to read next, on the library page. -->
+		<p class="read-next-link"><a href={`${LIBRARY_HREF}#read-next`}>{t('reader.readNext.endLink')}</a></p>
+	{/if}
+{/snippet}
+
+<!-- Vertical text (#150): the article is the one column, scrolling sideways; a labelled, focusable region
+     so the keyboard can scroll it (the page itself never scrolls sideways). -->
+<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+<article
+	class:vertical={reader.display.vertical}
+	bind:this={reader.display.column}
+	tabindex={reader.display.vertical ? 0 : undefined}
+	role={reader.display.vertical ? 'region' : undefined}
+	aria-labelledby={reader.display.vertical ? chapterTitleId : undefined}
+>
+	<h2 id={chapterTitleId} class="chapter-title" lang={content.data.title.trim() ? reader.textLang : undefined}>
+		{chapterTitle(content.data.title, content.n)}
+	</h2>
+	<ChapterText
+		paragraphs={reader.paragraphs}
+		display={reader.display.settings}
+		pieces={reader.readings.pieces}
+		words={reader.readings.words}
+		reveal={reader.reveal}
+		showAll={reader.showAll}
+		lang={reader.textLang}
+		lookup={reader.lookup}
+		marked={reader.marked}
+		highlights={reader.marks.visible.drawn}
+		onhighlight={reader.marks.editFromText}
+		vertical={reader.display.vertical}
+		bind:container={reader.container}
+	/>
+	<ReadingRuler column={reader.container} enabled={(reader.app.theme.preview ?? reader.app.theme.appearance).readingRuler} />
+</article>
+{@render chapterNav()}
+{#if reader.display.vertical && reader.lookup.info !== null}
+	<!-- Room under the column, so the phone sheet can lift a word at its foot (keepWordAbove). -->
+	<div class="sheet-room" aria-hidden="true"></div>
+{/if}
+
+<style>
+	/* The reading ruler (#234) is drawn behind the text: the article is its positioned, isolated host. */
+	article {
+		position: relative;
+		isolation: isolate;
+	}
+
+	.chapter-title {
+		margin: var(--space-4) 0;
+		font-size: var(--font-size-m);
+		font-weight: var(--weight-medium);
+		color: var(--readable-muted);
+	}
+
+	/* Vertical text (#150): one column of the window's height less the reader's chrome (between 16em and 40em of
+	   the reader text), its lines right to left, scrolling sideways inside the page. */
+	article.vertical {
+		writing-mode: vertical-rl;
+		/* An orthogonal flow sizes its block axis (the width) to its content: hold it to the reading column. */
+		width: 100%;
+		max-width: 100%;
+		inline-size: clamp(20rem, calc(100svh - 11rem - var(--bottom-bar-space, 0px)), 50rem);
+		max-inline-size: none;
+		overflow-x: auto;
+		overflow-y: hidden;
+		overscroll-behavior-x: contain;
+	}
+
+	article.vertical:focus-visible {
+		outline: 2px solid var(--focus-colour);
+		outline-offset: 2px;
+	}
+
+	article.vertical .chapter-title {
+		margin: 0 0 0 var(--space-4);
+	}
+
+	.sheet-room {
+		display: none;
+	}
+
+	@media (max-width: 719.98px) {
+		.sheet-room {
+			display: block;
+			block-size: 70svh;
+		}
+	}
+
+	.chapters {
+		display: flex;
+		justify-content: space-between;
+		gap: var(--space-3);
+		margin: var(--space-4) 0;
+	}
+
+	.read-next-link {
+		margin: var(--space-2) 0 var(--space-4);
+		text-align: end;
+	}
+
+	.chapters .next {
+		margin-inline-start: auto;
+	}
+</style>
