@@ -337,8 +337,13 @@ async function offlineDictionary(ctx, B) {
 		ctx.cdp.close();
 		ctx.cdp = (await ctx.coldStart('offline_dict')).cdp;
 		await ctx.cdp.eval("location.assign('/study')");
-		const note = await waitFor('the offline note', () => ctx.cdp.eval('document.querySelector("[data-offline-note]")?.innerText ?? ""'), { timeout: 40_000, interval: 500 });
-		if (!/1 new card waiting to be sent/.test(note)) throw new Error(`offline note: ${JSON.stringify(note)}`);
+		// The note says "You're offline / Study works with saved cards" first and switches to the queued line once the
+		// outbox is counted, so wait for that line rather than for the first text the note shows.
+		let seen = '';
+		const note = await waitFor('the waiting card in the offline note', async () => {
+			seen = await ctx.cdp.eval('document.querySelector("[data-offline-note]")?.innerText ?? ""');
+			return /1 new card waiting to be sent/.test(seen) ? seen : null;
+		}, { timeout: 40_000, interval: 500 }).catch(() => { throw new Error(`offline note: ${JSON.stringify(seen)}`); });
 		return { airplane: a, onLine: await ctx.cdp.eval('navigator.onLine'), note };
 	});
 
