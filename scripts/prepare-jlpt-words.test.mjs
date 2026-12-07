@@ -659,7 +659,7 @@ test('the CLI writes the pack byte for byte the same on a re-run', () => {
 	assert.equal(manifest.license, 'CC BY-SA 4.0');
 	assert.equal(manifest.notice, JLPT_WORDS_NOTICE);
 	assert.match(manifest.version, /\+openjlpt@0d1d341/);
-	assert.match(manifest.attribution, /Jonathan Waller's JLPT Resources \(tanos\.co\.uk\), CC BY, https:\/\/www\.tanos\.co\.uk\/jlpt\//);
+	assert.match(manifest.attribution, /Jonathan Waller's JLPT Resources \(tanos\.co\.uk\), CC BY, https:\/\/web\.archive\.org\/web\/20251114165345\/https:\/\/www\.tanos\.co\.uk\/jlpt\/sharing\//);
 	assert.match(manifest.attribution, /OpenJLPT \(CC BY-SA 4\.0\), https:\/\/github\.com\/evanclan\/OpenJLPT/);
 	const lv = JSON.parse(a[1]);
 	assert.equal(lv.unit, 'word');
@@ -694,7 +694,7 @@ test('the CLI writes no pack without OpenJLPT: the shipped levels are Waller\'s'
 test('the notice credits Waller, OpenJLPT and the estimate\'s inputs in the notice mini-markup', () => {
 	assert.match(JLPT_WORDS_NOTICE, /^The JLPT word levels are approximate: no official JLPT vocabulary list has been published since 2010\./);
 	for (const link of [
-		"[Jonathan Waller's JLPT Resources](https://www.tanos.co.uk/jlpt/)",
+		"[Jonathan Waller's JLPT Resources](https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/)",
 		'[OpenJLPT](https://github.com/evanclan/OpenJLPT)',
 		'(https://jiten.moe/frequency-dictionaries)',
 		'(https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)'
