@@ -47,6 +47,27 @@ type Config struct {
 	Maintenance *maintenance.Forced
 	// Metrics is the separate metrics listener (#158).
 	Metrics Metrics
+
+	// Secrets is QINQIN_SECRET and QINQIN_SECRET_PREVIOUS as parsed.
+	Secrets Secrets
+	// AI is the AI service's switches.
+	AI AI
+	// SMTPAllowPrivate is QINQIN_SMTP_ALLOW_PRIVATE: the mail server may be
+	// on loopback or a private network.
+	SMTPAllowPrivate bool
+	// OIDCAllowPrivate is QINQIN_OIDC_ALLOW_PRIVATE: sign-in providers may
+	// be reached at private addresses (#337).
+	OIDCAllowPrivate bool
+	// ImportAllowPrivate is QINQIN_IMPORT_ALLOW_PRIVATE: the reader's text
+	// import may fetch pages from private addresses (#69).
+	ImportAllowPrivate bool
+	// Backup is the off-site backups' switches (#233).
+	Backup Backup
+	// Tokens is the personal access token lifetime (#328).
+	Tokens Tokens
+	// VAPIDSubject is QINQIN_VAPID_SUBJECT, the web push contact (#139);
+	// "": the project page.
+	VAPIDSubject string
 }
 
 // Load reads and checks the configuration. getenv is os.Getenv, readFile
@@ -74,7 +95,25 @@ func Load(getenv func(string) string, readFile func(string) ([]byte, error)) (Co
 	if c.Metrics, err = loadMetrics(getenv, readFile); err != nil {
 		return Config{}, err
 	}
+	c.Secrets = LoadSecrets(getenv)
+	c.AI = loadAI(getenv)
+	c.SMTPAllowPrivate = truthy(getenv("QINQIN_SMTP_ALLOW_PRIVATE"))
+	c.OIDCAllowPrivate = truthy(getenv("QINQIN_OIDC_ALLOW_PRIVATE"))
+	c.ImportAllowPrivate = truthy(getenv("QINQIN_IMPORT_ALLOW_PRIVATE"))
+	c.Backup = Backup{AllowPrivate: truthy(getenv("QINQIN_BACKUP_ALLOW_PRIVATE")), LocalDir: getenv("QINQIN_BACKUP_LOCAL_DIR")}
+	c.Tokens = loadTokens(getenv)
+	c.VAPIDSubject = getenv("QINQIN_VAPID_SUBJECT")
 	return c, nil
+}
+
+// truthy is how serve reads its on/off switches (the *_ALLOW_PRIVATE ones):
+// 1 or true, in any case and with spaces around; anything else is off.
+func truthy(v string) bool {
+	switch strings.ToLower(strings.TrimSpace(v)) {
+	case "1", "true":
+		return true
+	}
+	return false
 }
 
 // CommonPasswords loads QINQIN_COMMON_PASSWORDS_FILE; nil, nil when it is

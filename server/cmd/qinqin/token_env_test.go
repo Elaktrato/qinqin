@@ -8,7 +8,7 @@ import (
 	"qinqin/internal/auth"
 )
 
-func TestTokenPolicyFromEnv(t *testing.T) {
+func TestTokenPolicy(t *testing.T) {
 	for _, c := range []struct {
 		days, max string
 		want      auth.TokenPolicy
@@ -22,7 +22,7 @@ func TestTokenPolicyFromEnv(t *testing.T) {
 		{"x", " 180 ", auth.TokenPolicy{DefaultDays: 90, MaxDays: 180}, 1},
 	} {
 		var lines []string
-		got := tokenPolicyFromEnv(envOf(map[string]string{"QINQIN_TOKEN_DAYS": c.days, "QINQIN_TOKEN_MAX_DAYS": c.max}),
+		got := tokenPolicy(envConfig(t, map[string]string{"QINQIN_TOKEN_DAYS": c.days, "QINQIN_TOKEN_MAX_DAYS": c.max}).Tokens,
 			func(f string, a ...any) { lines = append(lines, fmt.Sprintf(f, a...)) })
 		if got != c.want || len(lines) != c.logs {
 			t.Errorf("%q/%q: %+v %q, want %+v with %d log lines", c.days, c.max, got, lines, c.want, c.logs)

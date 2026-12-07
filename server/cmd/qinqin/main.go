@@ -35,28 +35,20 @@ import (
 	"syscall"
 	"time"
 
-	"qinqin/internal/ai"
-	"qinqin/internal/announcements"
 	"qinqin/internal/api"
-	"qinqin/internal/auth"
 	"qinqin/internal/config"
 	"qinqin/internal/datapkg"
 	"qinqin/internal/db"
 	"qinqin/internal/inactivity"
 	"qinqin/internal/journal"
 	"qinqin/internal/lang"
-	"qinqin/internal/lemmapack"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/library/sources"
 	"qinqin/internal/library/sources/aozora"
 	"qinqin/internal/library/sources/graded"
 	"qinqin/internal/library/sources/gutenberg"
-	"qinqin/internal/maintenance"
 	"qinqin/internal/netguard"
-	"qinqin/internal/notify"
 	"qinqin/internal/packs"
-	"qinqin/internal/permissions"
-	"qinqin/internal/reminders"
 	"qinqin/internal/secheaders"
 	"qinqin/internal/update"
 	"qinqin/internal/webdist"
@@ -229,75 +221,8 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	// Background workers live until the HTTP server has stopped.
 	bg, cancelBg := context.WithCancel(context.WithoutCancel(ctx))
 	defer cancelBg()
-
-	aiSvc := aiFromEnv(sqlDB, os.Getenv, log.Printf)
-	sec := secretsFromEnv(os.Getenv)
-	mailSvc := mailFromEnv(sqlDB, sec, os.Getenv, log.Printf)
-	// The janitors (AI call records, sessions, journal photos) stop with bg;
-	// serve waits for them before it closes the database.
-	var janitors sync.WaitGroup
-	runJanitor := func(fn func()) {
-		janitors.Add(1)
-		go func() {
-			defer janitors.Done()
-			fn()
-		}()
-	}
-	runJanitor(func() { aiJanitor(bg, aiSvc, 15*time.Minute, log.Printf) })
-	rotateSecrets(ctx, sqlDB, sec, mailSvc, log.Printf)
-	mailDone := make(chan struct{})
-	go func() {
-		mailSvc.Run(bg)
-		close(mailDone)
-	}()
-	runJanitor(func() { auth.RunJanitor(bg, sqlDB, time.Hour, log.Printf) })
-	// Study reminders by email and web push (#138, #139): one pass every few
-	// minutes, only for accounts that opted in; it stops with bg.
-	pushSubject := os.Getenv("QINQIN_VAPID_SUBJECT")
-	pushProvider := &reminders.PushProvider{DB: sqlDB, Cur: sec.Current, Prev: sec.Previous, Subject: pushSubject}
-	// Maintenance (#340) pauses the reminders and the package builds.
-	maint := &maintenance.Switch{DB: sqlDB, Forced: cfg.Maintenance}
-	reminderJob := &reminders.Scheduler{DB: sqlDB, Mail: mailSvc, PublicURL: mailSvc.PublicURL, Push: pushProvider.SenderFor, Seal: sec.Current, Prev: sec.Previous, Logf: log.Printf,
-		Paused: maint.Active}
-	runJanitor(func() { reminderJob.Run(bg) })
-	// The inbox's held pushes (#365): sent once a person's quiet hours end;
-	// and the push for a group challenge's new phase (#364 part 2), for people
-	// whose groups allow `social`.
-	inboxPush := &notify.Pusher{DB: sqlDB, Push: pushProvider.SenderFor, Logf: log.Printf, Paused: maint.Active,
-		Social: func(ctx context.Context, userID int64) (bool, error) {
-			d, err := permissions.AllowedUser(ctx, sqlDB, userID, permissions.Social)
-			return d.Allowed, err
-		}}
-	runJanitor(func() { inboxPush.Run(bg) })
-	// Announcements sent by email (#320): one mail per recipient after the
-	// start, paced by the mail service's hourly cap; it stops with bg.
-	// Maintenance (#340) pauses it like the reminders.
-	announcementMail := &announcements.Mailer{DB: sqlDB, Mail: mailSvc, PublicURL: mailSvc.PublicURL, Logf: log.Printf, Paused: maint.Active}
-	runJanitor(func() { announcementMail.Run(bg) })
-	offsiteJob := offsiteFromEnv(ctx, sqlDB, data, sec, mailSvc, os.Getenv, log.Printf)
-	// After every start-up rotation: values no secret opens (#328).
-	warnUnreadableSecrets(ctx, sqlDB, sec, log.Printf)
-	// Personal access token lifetime; a lowered maximum applies to older tokens.
-	tokens := tokenPolicyFromEnv(os.Getenv, log.Printf)
-	clampTokens(ctx, sqlDB, tokens, log.Printf)
-	// Rule tables changed by another process (`qinqin seed` while serving)
-	// take effect within half a minute (#176).
-	runJanitor(func() { lemmapack.Watch(bg, sqlDB, lemmaWatchEvery, nil) })
-	// Files of users that no longer exist (a deletion whose file removal failed).
-	if n, err := auth.SweepOrphanUserDirs(ctx, sqlDB, data); err != nil {
-		log.Printf("startup sweep of orphan user directories: %v", err)
-	} else if n > 0 {
-		log.Printf("startup sweep: removed %d orphan user director%s", n, map[bool]string{true: "y", false: "ies"}[n == 1])
-	}
-	// Interrupted restores and server backups leave staged files behind.
-	api.CleanBackupTemp(data)
-	var limiter *ai.Limiter
-	if aiSvc != nil {
-		limiter = aiSvc.Limiter
-	}
-	runJanitor(func() {
-		journal.RunJanitor(bg, journal.Photos{DB: sqlDB, Dir: filepath.Join(data, "journal")}, limiter, 15*time.Minute, log.Printf)
-	})
+	in := &instance{cfg: cfg, data: data, db: sqlDB, bg: bg}
+	in.startServices(ctx)
 
 	tess := journal.DetectTesseract(ctx, envOr("QINQIN_TESSERACT", "tesseract"))
 	if tess.Available() {
@@ -335,7 +260,7 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	// import commits its rows and its licence texts in two transactions, and
 	// a build between them would publish a revision without the texts.
 	pkgs, pkgsDone := startPackages(bg, sqlDB, data, log.Printf, func(b *datapkg.Builder) {
-		b.SetPause(maint.Active, 30*time.Second)
+		b.SetPause(in.maint.Active, 30*time.Second)
 		loadLemmaTables(ctx, sqlDB, defaultPacks(), log.Printf, packs.WithOnChange(b.PackChanged))
 	})
 
@@ -361,7 +286,7 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 		if metricsLn, err = net.Listen("tcp", cfg.Metrics.Addr); err != nil {
 			log.Printf("metrics listen: %v", err)
 			cancelBg()
-			<-mailDone
+			<-in.mailDone
 			<-pkgsDone
 			return fmt.Errorf("QINQIN_METRICS_ADDR: %w", err)
 		}
@@ -372,7 +297,7 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	} else if ln, err := listen(); err != nil {
 		log.Printf("listen: %v", err)
 		cancelBg()
-		<-mailDone
+		<-in.mailDone
 		<-pkgsDone
 		return err
 	} else {
@@ -380,15 +305,15 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 		var instrument func(http.Handler) http.Handler
 		var stopMetrics func()
 		if metricsLn != nil {
-			reg := newMetricsRegistry(sqlDB, data, mailSvc)
+			reg := newMetricsRegistry(sqlDB, data, in.mail)
 			instrument = reg.Instrument
 			msrv := newMetricsServer(reg.Handler(cfg.Metrics.Token))
 			stopMetrics = serveMetrics(msrv, metricsLn, cfg.Metrics.Token != "", log.Printf)
 		}
-		handler := api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicyFromEnv(os.Getenv, log.Printf)), api.WithSecrets(sec.Current, sec.Previous), api.WithTokenPolicy(tokens), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithOIDCPolicy(oidcPolicyFromEnv(os.Getenv, log.Printf)), api.WithInactivity(inactivity.DefaultEvery), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(cfg.TrustedProxies), api.WithExtensionOrigins(cfg.ExtensionOrigins), api.WithPublicURL(cfg.PublicURL), api.WithCommonPasswords(cfg.CommonPasswords), api.WithPackages(pkgs), api.WithPackRoots(defaultPacks()), api.WithBuild(build), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})), api.WithUpdateProvider(update.NewProvider(updCfg), update.ParseImage(os.Getenv("QINQIN_IMAGE"))), api.WithReseeder(&bundledReseeder{db: sqlDB, dataDir: data, roots: defaultPacks(), onChange: pkgs.PackChanged}), api.WithOffsite(offsiteJob), api.WithMaintenance(cfg.Maintenance))
+		handler := api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(in.ai), api.WithMail(in.mail), api.WithPush(cfg.VAPIDSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicy(cfg.ImportAllowPrivate, log.Printf)), api.WithSecrets(cfg.Secrets.Current, cfg.Secrets.Previous), api.WithTokenPolicy(in.tokens), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithOIDCPolicy(oidcPolicy(cfg.OIDCAllowPrivate, log.Printf)), api.WithInactivity(inactivity.DefaultEvery), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(cfg.TrustedProxies), api.WithExtensionOrigins(cfg.ExtensionOrigins), api.WithPublicURL(cfg.PublicURL), api.WithCommonPasswords(cfg.CommonPasswords), api.WithPackages(pkgs), api.WithPackRoots(defaultPacks()), api.WithBuild(build), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})), api.WithUpdateProvider(update.NewProvider(updCfg), update.ParseImage(os.Getenv("QINQIN_IMAGE"))), api.WithReseeder(&bundledReseeder{db: sqlDB, dataDir: data, roots: defaultPacks(), onChange: pkgs.PackChanged}), api.WithOffsite(in.offsite), api.WithMaintenance(cfg.Maintenance))
 		// Scheduled off-site backups (#233): checked every minute once the
 		// API has given the runner its backup slot; they stop with bg.
-		runJanitor(func() { offsiteJob.Run(bg, time.Minute) })
+		in.runJanitor(func() { in.offsite.Run(bg, time.Minute) })
 		srv := newHTTPServer(instrumented(instrument, rootHandler(webdist.Dist, handler, headerCfg)))
 		if err := runHTTP(ctx, srv, ln, httpGrace, log.Printf); err != nil {
 			log.Printf("%v", err)
@@ -398,13 +323,13 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 		}
 	}
 	if shutdownHooks.afterHTTP != nil {
-		shutdownHooks.afterHTTP(mailDone, pkgsDone)
+		shutdownHooks.afterHTTP(in.mailDone, pkgsDone)
 	}
 
 	cancelBg()
 	deadline := time.Now().Add(backgroundGrace)
-	waitStep("mail queue", mailDone, deadline, log.Printf)
-	if n := mailSvc.Pending(); n > 0 {
+	waitStep("mail queue", in.mailDone, deadline, log.Printf)
+	if n := in.mail.Pending(); n > 0 {
 		log.Printf("mail: %d queued mail(s) not sent", n)
 	}
 	waitStep("package builder", pkgsDone, deadline, log.Printf)
@@ -416,7 +341,7 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	waitStep("background jobs", jobsDone, deadline, log.Printf)
 	janitorsDone := make(chan struct{})
 	go func() {
-		janitors.Wait()
+		in.janitors.Wait()
 		close(janitorsDone)
 	}()
 	waitStep("janitors", janitorsDone, deadline, log.Printf)

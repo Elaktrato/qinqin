@@ -7,44 +7,15 @@ import (
 
 	"qinqin/internal/atrest"
 	"qinqin/internal/auth"
+	"qinqin/internal/config"
 	"qinqin/internal/mail"
 	"qinqin/internal/reminders"
-	"qinqin/internal/secretbox"
 )
 
-// secrets is QINQIN_SECRET and QINQIN_SECRET_PREVIOUS as read once, handed to
-// the AI key store, the mail settings and the two-factor store.
-type secrets struct {
-	State           secretbox.SecretState
-	Current         *secretbox.Sealer // nil unless State is ok
-	Previous        *secretbox.Sealer // nil when unset or unusable
-	PreviousInvalid bool              // QINQIN_SECRET_PREVIOUS was set but is not 32 bytes of base64
-}
-
-// secretsFromEnv parses the two variables. It never fails and logs nothing:
-// each consumer words its own state.
-func secretsFromEnv(getenv func(string) string) secrets {
-	raw, state := secretbox.ParseSecret(getenv("QINQIN_SECRET"))
-	sec := secrets{State: state}
-	if state != secretbox.SecretOK {
-		return sec
-	}
-	sec.Current = secretbox.NewSealer(raw)
-	if p := getenv("QINQIN_SECRET_PREVIOUS"); p != "" {
-		prev, pstate := secretbox.ParseSecret(p)
-		if pstate != secretbox.SecretOK {
-			sec.PreviousInvalid = true
-			return sec
-		}
-		sec.Previous = secretbox.NewSealer(prev)
-	}
-	return sec
-}
-
 // rotateSecrets re-seals what QINQIN_SECRET_PREVIOUS sealed in the mail
-// settings and the two-factor store (the AI keys rotate in aiFromEnv). It
+// settings and the two-factor store (the AI keys rotate in newAIService). It
 // logs counts only.
-func rotateSecrets(ctx context.Context, sqlDB *sql.DB, sec secrets, svc *mail.Service, logf func(string, ...any)) {
+func rotateSecrets(ctx context.Context, sqlDB *sql.DB, sec config.Secrets, svc *mail.Service, logf func(string, ...any)) {
 	if sec.Current == nil || sec.Previous == nil {
 		return
 	}
@@ -79,7 +50,7 @@ func rotateSecrets(ctx context.Context, sqlDB *sql.DB, sec secrets, svc *mail.Se
 // warnUnreadableSecrets logs, once at start, how many sealed values neither
 // QINQIN_SECRET nor QINQIN_SECRET_PREVIOUS opens (a restore from a server
 // with another secret, or a rotation that skipped a value). Counts only.
-func warnUnreadableSecrets(ctx context.Context, sqlDB *sql.DB, sec secrets, logf func(string, ...any)) {
+func warnUnreadableSecrets(ctx context.Context, sqlDB *sql.DB, sec config.Secrets, logf func(string, ...any)) {
 	if sec.Current == nil {
 		return
 	}
