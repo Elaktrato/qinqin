@@ -174,7 +174,7 @@ type passkeyRP struct {
 
 // passkeyAddress is the public address passkeys are bound to: the
 // QINQIN_PUBLIC_URL of the start, else the mail settings' public address.
-func (s *server) passkeyAddress(ctx context.Context) string {
+func (s *authAPI) passkeyAddress(ctx context.Context) string {
 	if s.publicURL != "" {
 		return s.publicURL
 	}
@@ -208,7 +208,7 @@ func passkeyOrigin(address string) (origin, rpID, reason string) {
 }
 
 // rp builds the relying party, or answers 409 passkeys_unavailable.
-func (s *server) rp(w http.ResponseWriter, r *http.Request) (passkeyRP, bool) {
+func (s *authAPI) rp(w http.ResponseWriter, r *http.Request) (passkeyRP, bool) {
 	origin, rpID, reason := passkeyOrigin(s.passkeyAddress(r.Context()))
 	if reason != "" {
 		writeError(w, http.StatusConflict, "passkeys_unavailable", "Passkeys need the server's public HTTPS address (QINQIN_PUBLIC_URL or the public address in the email settings).", map[string]any{"reason": reason})
@@ -244,7 +244,7 @@ func (s *server) rp(w http.ResponseWriter, r *http.Request) (passkeyRP, bool) {
 }
 
 // passkeysAvailable is the /api/auth/options switch.
-func (s *server) passkeysAvailable(ctx context.Context) bool {
+func (s *authAPI) passkeysAvailable(ctx context.Context) bool {
 	_, _, reason := passkeyOrigin(s.passkeyAddress(ctx))
 	return reason == ""
 }
@@ -261,7 +261,7 @@ func (u *passkeyUser) WebAuthnName() string                       { return u.nam
 func (u *passkeyUser) WebAuthnDisplayName() string                { return u.name }
 func (u *passkeyUser) WebAuthnCredentials() []webauthn.Credential { return u.creds }
 
-func (s *server) loadPasskeyUser(ctx context.Context, u model.User, create bool) (*passkeyUser, error) {
+func (s *authAPI) loadPasskeyUser(ctx context.Context, u model.User, create bool) (*passkeyUser, error) {
 	h, err := auth.PasskeyHandle(ctx, s.db, u.ID, create)
 	if err != nil {
 		return nil, err
@@ -274,7 +274,7 @@ func (s *server) loadPasskeyUser(ctx context.Context, u model.User, create bool)
 }
 
 // beginAnswer writes a ceremony's options.
-func (s *server) beginAnswer(w http.ResponseWriter, r *http.Request, pc passkeyCeremony, options any) {
+func (s *authAPI) beginAnswer(w http.ResponseWriter, r *http.Request, pc passkeyCeremony, options any) {
 	token, err := s.ceremonies.put(s.now(), pc)
 	if errors.Is(err, errCeremoniesFull) {
 		writeBusy(w)
@@ -297,7 +297,7 @@ func writePasskeyExpired(w http.ResponseWriter) {
 // ceremony: challenge, origin, RP ID, signature, user presence and
 // verification (the library), the UV flag again, and the counter (a cloned
 // authenticator is refused and audited). It records the use.
-func (s *server) verifyAssertion(ctx context.Context, rp passkeyRP, pu *passkeyUser, userID int64, pc passkeyCeremony, raw json.RawMessage) error {
+func (s *authAPI) verifyAssertion(ctx context.Context, rp passkeyRP, pu *passkeyUser, userID int64, pc passkeyCeremony, raw json.RawMessage) error {
 	parsed, err := protocol.ParseCredentialRequestResponseBytes(raw)
 	if err != nil {
 		return errPasskeyRejected
@@ -337,7 +337,7 @@ var errPasskeyRejected = errors.New("passkey rejected")
 // handlePasskeyLoginBegin serves POST /api/auth/passkey/begin {}: the
 // options of a username-less sign-in (also used for the browser's autofill
 // of passkeys, the conditional UI). Public; the passkey-begin bucket.
-func (s *server) handlePasskeyLoginBegin(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handlePasskeyLoginBegin(w http.ResponseWriter, r *http.Request) {
 	// Its own per-client bucket: the sign-in page asks for options on every
 	// visit (the browser's autofill), which must not use up the password
 	// sign-in's client bucket. Nothing is verified here; finish spends the
@@ -365,7 +365,7 @@ func (s *server) handlePasskeyLoginBegin(w http.ResponseWriter, r *http.Request)
 // factors), answered like a password sign-in that needed no second step.
 // The client bucket, then the account bucket of the passkey's user (the
 // password sign-in's L3), refunded on success.
-func (s *server) handlePasskeyLoginFinish(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handlePasskeyLoginFinish(w http.ResponseWriter, r *http.Request) {
 	if _, ok := s.clientTake(w, r, "sign-in attempts"); !ok {
 		return
 	}
@@ -455,7 +455,7 @@ func (s *server) handlePasskeyLoginFinish(w http.ResponseWriter, r *http.Request
 // handleLoginMFAPasskeyBegin serves POST /api/auth/login/mfa/passkey/begin
 // {challenge}: the options of the second step with a passkey, limited to the
 // challenge user's passkeys.
-func (s *server) handleLoginMFAPasskeyBegin(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleLoginMFAPasskeyBegin(w http.ResponseWriter, r *http.Request) {
 	if _, ok := s.clientTake(w, r, "attempts"); !ok {
 		return
 	}
@@ -498,7 +498,7 @@ func (s *server) handleLoginMFAPasskeyBegin(w http.ResponseWriter, r *http.Reque
 // {challenge, ceremony, credential}: the second step answered with a
 // passkey. It spends one of the challenge's five attempts and the per-user
 // code budget like a code; success creates the session.
-func (s *server) handleLoginMFAPasskeyFinish(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleLoginMFAPasskeyFinish(w http.ResponseWriter, r *http.Request) {
 	if _, ok := s.clientTake(w, r, "attempts"); !ok {
 		return
 	}
@@ -575,16 +575,10 @@ func (s *server) handleLoginMFAPasskeyFinish(w http.ResponseWriter, r *http.Requ
 
 // ── Own passkeys ────────────────────────────────────────────────────────
 
-// requirePasskeyOwner is the full session of a person (never an access
-// token, never a restricted session).
-func (s *server) requirePasskeyOwner(w http.ResponseWriter, r *http.Request) *auth.Principal {
-	return s.requireTokenManager(w, r)
-}
-
 // handleListPasskeys serves GET /api/account/passkeys: the caller's
 // passkeys (never a credential id or key) and whether passkeys work here.
-func (s *server) handleListPasskeys(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePasskeyOwner(w, r)
+func (s *authAPI) handleListPasskeys(w http.ResponseWriter, r *http.Request) {
+	p := s.requireTokenManager(w, r)
 	if p == nil {
 		return
 	}
@@ -608,8 +602,8 @@ func (s *server) handleListPasskeys(w http.ResponseWriter, r *http.Request) {
 // {name, password?, code?, passkeyConfirmation?}: re-authentication (the
 // password plus the account's second step, or a passkey confirmation), then
 // the creation options. Only the session that began may finish.
-func (s *server) handlePasskeyRegisterBegin(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePasskeyOwner(w, r)
+func (s *authAPI) handlePasskeyRegisterBegin(w http.ResponseWriter, r *http.Request) {
+	p := s.requireTokenManager(w, r)
 	if p == nil {
 		return
 	}
@@ -660,8 +654,8 @@ func (s *server) handlePasskeyRegisterBegin(w http.ResponseWriter, r *http.Reque
 // user verification; attestation "none" is accepted) and stores the public
 // key. 201 {passkey, recoveryCodes?} (the codes only with the account's
 // first second step).
-func (s *server) handlePasskeyRegisterFinish(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePasskeyOwner(w, r)
+func (s *authAPI) handlePasskeyRegisterFinish(w http.ResponseWriter, r *http.Request) {
+	p := s.requireTokenManager(w, r)
 	if p == nil {
 		return
 	}
@@ -731,8 +725,8 @@ func passkeyID(w http.ResponseWriter, r *http.Request) (int64, bool) {
 
 // handleRenamePasskey serves PATCH /api/account/passkeys/{id} {name}: own
 // passkeys only (404 for anyone else's).
-func (s *server) handleRenamePasskey(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePasskeyOwner(w, r)
+func (s *authAPI) handleRenamePasskey(w http.ResponseWriter, r *http.Request) {
+	p := s.requireTokenManager(w, r)
 	if p == nil {
 		return
 	}
@@ -762,8 +756,8 @@ func (s *server) handleRenamePasskey(w http.ResponseWriter, r *http.Request) {
 // code?, passkeyConfirmation?}: own passkeys only, re-authenticated. Under
 // enforced two-step sign-in the last second step cannot go (409
 // mfa_required); the password always stays, so a sign-in method remains.
-func (s *server) handleRemovePasskey(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePasskeyOwner(w, r)
+func (s *authAPI) handleRemovePasskey(w http.ResponseWriter, r *http.Request) {
+	p := s.requireTokenManager(w, r)
 	if p == nil {
 		return
 	}
@@ -815,8 +809,8 @@ func (s *server) handleRemovePasskey(w http.ResponseWriter, r *http.Request) {
 
 // handlePasskeyConfirmBegin serves POST /api/account/passkeys/confirm/begin
 // {}: the options of a confirmation with one of the caller's passkeys.
-func (s *server) handlePasskeyConfirmBegin(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePasskeyOwner(w, r)
+func (s *authAPI) handlePasskeyConfirmBegin(w http.ResponseWriter, r *http.Request) {
+	p := s.requireTokenManager(w, r)
 	if p == nil {
 		return
 	}
@@ -846,8 +840,8 @@ func (s *server) handlePasskeyConfirmBegin(w http.ResponseWriter, r *http.Reques
 // (single use, five minutes, this session only) that a sensitive action
 // takes as passkeyConfirmation in place of the password and code. Wrong
 // assertions spend the re-authentication budget.
-func (s *server) handlePasskeyConfirmFinish(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePasskeyOwner(w, r)
+func (s *authAPI) handlePasskeyConfirmFinish(w http.ResponseWriter, r *http.Request) {
+	p := s.requireTokenManager(w, r)
 	if p == nil {
 		return
 	}
@@ -917,7 +911,7 @@ type ownProof struct {
 // takePasskeyConfirmation spends a confirmation of this user and session;
 // false: 403 confirmation_invalid written.
 func (s *server) takePasskeyConfirmation(w http.ResponseWriter, p *auth.Principal, token string) bool {
-	pc, ok := s.ceremonies.take(s.now(), token, ceremonyConfirmed)
+	pc, ok := s.authArea.ceremonies.take(s.now(), token, ceremonyConfirmed)
 	if !ok || pc.userID != p.User.ID || pc.sessionID != p.SessionID {
 		writeError(w, http.StatusForbidden, "confirmation_invalid", "The passkey confirmation has expired or was already used. Confirm again.")
 		return false
@@ -930,7 +924,7 @@ func (s *server) takePasskeyConfirmation(w http.ResponseWriter, p *auth.Principa
 // and, when second is set, the account's second step: an authenticator or
 // recovery code, or a recovery code for an account whose second step is a
 // passkey. False: a response was written.
-func (s *server) confirmOwn(w http.ResponseWriter, r *http.Request, p *auth.Principal, proof ownProof, second bool) bool {
+func (s *authAPI) confirmOwn(w http.ResponseWriter, r *http.Request, p *auth.Principal, proof ownProof, second bool) bool {
 	if proof.PasskeyConfirmation != "" {
 		return s.takePasskeyConfirmation(w, p, proof.PasskeyConfirmation)
 	}
@@ -953,7 +947,7 @@ func (s *server) confirmOwn(w http.ResponseWriter, r *http.Request, p *auth.Prin
 // ownSecondStep checks the second step of an account that has one (the
 // authenticator, or a recovery code when it has only passkeys). True for an
 // account without a second step.
-func (s *server) ownSecondStep(w http.ResponseWriter, r *http.Request, userID int64, code string) bool {
+func (s *authAPI) ownSecondStep(w http.ResponseWriter, r *http.Request, userID int64, code string) bool {
 	st, err := auth.LoadMFAState(r.Context(), s.db, userID)
 	if err != nil {
 		writeInternal(w, r)

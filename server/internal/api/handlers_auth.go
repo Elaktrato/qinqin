@@ -37,7 +37,7 @@ type credentials struct {
 // the operator creates it with `qinqin adduser --admin` (#211); an empty
 // instance is closed whatever its stored mode. Every password hash runs behind
 // the gate and before any transaction opens.
-func (s *server) handleRegister(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleRegister(w http.ResponseWriter, r *http.Request) {
 	body, ok := readBody(w, r, maxAuthBody)
 	if !ok {
 		return
@@ -254,7 +254,7 @@ func (s *server) applyEmail(w http.ResponseWriter, r *http.Request, policy strin
 // known-good, then the hash behind the gate (L4). A locked key is refused
 // before the password is looked at; only auth.ErrBadCredentials counts as
 // a failure. Unknown usernames take exactly the same path as known ones.
-func (s *server) handleLogin(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleLogin(w http.ResponseWriter, r *http.Request) {
 	body, ok := readBody(w, r, maxAuthBody)
 	if !ok {
 		return
@@ -356,7 +356,7 @@ func (s *server) handleLogin(w http.ResponseWriter, r *http.Request) {
 // hideEmailWhenOff blanks a stored email in the user object while the
 // instance email policy is off: nothing personal is shown for a feature
 // that is switched off (the address is kept and returns with the policy).
-func (s *server) hideEmailWhenOff(r *http.Request, u *model.User) {
+func (s *authAPI) hideEmailWhenOff(r *http.Request, u *model.User) {
 	if u.Email == nil {
 		return
 	}
@@ -368,7 +368,7 @@ func (s *server) hideEmailWhenOff(r *http.Request, u *model.User) {
 // handleAuthOptions serves GET /api/auth/options: the instance-level
 // switches the sign-in and register pages need
 // before anyone is signed in. Public, never cached.
-func (s *server) handleAuthOptions(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleAuthOptions(w http.ResponseWriter, r *http.Request) {
 	set, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
@@ -399,11 +399,8 @@ func (s *server) handleAuthOptions(w http.ResponseWriter, r *http.Request) {
 
 // handleLogout deletes the session the request came in on (204). A
 // restricted session may log out: it is the way out of a forced change.
-func (s *server) handleLogout(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r, restrictionPasswordChange, restrictionMFAEnrollment)
-	if p == nil {
-		return
-	}
+func (s *authAPI) handleLogout(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	if _, err := auth.RevokeSession(r.Context(), s.db, p.User.ID, p.SessionID); err != nil {
 		writeInternal(w, r)
 		return
@@ -412,11 +409,8 @@ func (s *server) handleLogout(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleMe returns the authenticated user.
-func (s *server) handleMe(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r, restrictionPasswordChange, restrictionMFAEnrollment)
-	if p == nil {
-		return
-	}
+func (s *authAPI) handleMe(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	s.hideEmailWhenOff(r, &p.User)
 	// me is the user object plus what the session may do: "restriction" is
 	// "", "password_change" or "mfa_enrollment".

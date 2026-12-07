@@ -149,9 +149,9 @@ func RoutePatterns(sqlDB *sql.DB) []string {
 func NewWithCeremoniesForTest(sqlDB *sql.DB, dataDir string, opts ...Option) (http.Handler, func(token string) bool) {
 	s := newServer(sqlDB, dataDir, nil, opts...)
 	return s.handler(), func(token string) bool {
-		s.ceremonies.mu.Lock()
-		defer s.ceremonies.mu.Unlock()
-		_, ok := s.ceremonies.m[ceremonyKey(token)]
+		s.authArea.ceremonies.mu.Lock()
+		defer s.authArea.ceremonies.mu.Unlock()
+		_, ok := s.authArea.ceremonies.m[ceremonyKey(token)]
 		return ok
 	}
 }

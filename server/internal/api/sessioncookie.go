@@ -273,10 +273,7 @@ func (s *server) sessionAnswer(w http.ResponseWriter, r *http.Request, body map[
 // lifetime and restriction stay), the cookie set and the key answered; the
 // old token stops working.
 func (s *server) handleSessionCookie(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r, restrictionPasswordChange, restrictionMFAEnrollment)
-	if p == nil {
-		return
-	}
+	p := principalOf(r)
 	old := ""
 	if r.Header.Get("Authorization") != "" {
 		old = bearerOf(r)
