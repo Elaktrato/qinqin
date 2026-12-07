@@ -46,8 +46,8 @@ describe('offlineNote (the offline note in the frame, #356)', () => {
 		expect(offlineNote({ ...base, servedFromCacheAt: 'garbage' }, 0)?.text).toBe('Showing saved data.');
 	});
 
-	it('"All reviews sent." only for its five seconds', () => {
-		expect(offlineNote({ ...base, allSentAt: 1000 }, 1000 + ALL_SENT_MS - 1)).toEqual({ title: 'All reviews sent.', icon: 'check' });
+	it('"Everything saved offline is sent." only for its five seconds', () => {
+		expect(offlineNote({ ...base, allSentAt: 1000 }, 1000 + ALL_SENT_MS - 1)).toEqual({ title: 'Everything saved offline is sent.', icon: 'check' });
 		expect(offlineNote({ ...base, allSentAt: 1000 }, 1000 + ALL_SENT_MS)).toBeNull();
 	});
 
@@ -113,14 +113,14 @@ describe('Connectivity (the app context\'s)', () => {
 		expect(state.queued).toBe(4);
 	});
 
-	it('"All reviews sent." clears itself after five seconds', () => {
+	it('"Everything saved offline is sent." clears itself after five seconds', () => {
 		state.notifyAllSent();
 		expect(state.allSentAt).not.toBeNull();
 		vi.advanceTimersByTime(ALL_SENT_MS);
 		expect(state.allSentAt).toBeNull();
 	});
 
-	it('the end of a session forgets its queued and prepared counts and the pending "All reviews sent."', () => {
+	it('the end of a session forgets its queued and prepared counts and the pending "Everything saved offline is sent."', () => {
 		state.setQueued(3);
 		state.setPrepared({ workspaceId: 1, cards: 4, at: 't' });
 		state.notifyAllSent();

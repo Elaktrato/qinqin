@@ -2034,6 +2034,7 @@
 	"pwa.dictionaries.title": "Settings → App: the section of the dictionaries kept on the device (#455).",
 	"pwa.dictionaries.total": "{size} is a formatted size such as 7.2 MB: the download size of everything kept.",
 	"pwa.dictionaries.updateAvailable": "A button (owner ruling 3 of #455): installs the waiting update. {size} is a formatted size such as 7.2 MB.",
+	"pwa.offline.allSent": "The offline note for five seconds after everything that waited on the device was sent: reviews and, since #455, cards added or changed offline.",
 	"pwa.offline.noQueue": "Under the title \"You’re offline\": nothing waits to be sent.",
 	"pwa.offline.queued": "Under the title \"You’re offline\": reviews wait on the device.",
 	"pwa.offline.title": "Title of the offline note at the top of the page (#356, Offline board); the line under it says what still works.",

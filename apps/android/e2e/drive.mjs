@@ -705,7 +705,7 @@ async function shellSuite() {
 		adb(['shell', 'svc', 'data', 'enable'], { soft: true });
 		await startServer();
 		const t0 = Date.now();
-		await waitFor('"All reviews sent."', async () => /All reviews sent\./.test(await bodyText(cdp)), { timeout: 60_000, interval: 1000 }).catch(async () => {
+		await waitFor('"Everything saved offline is sent."', async () => /Everything saved offline is sent\./.test(await bodyText(cdp)), { timeout: 60_000, interval: 1000 }).catch(async () => {
 			// Not drained by the online event: opening the app flushes (the documented rule), so restart it.
 			num.drainedWithoutRestart = false;
 			cdp.close();

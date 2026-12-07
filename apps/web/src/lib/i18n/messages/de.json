@@ -4930,7 +4930,7 @@
 	"pwa.dictionaries.total": "Auf diesem Gerät: {size}",
 	"pwa.dictionaries.updateAvailable": "Update verfügbar ({size})",
 	"pwa.dictionaries.updateHint": "Deine Verbindung ist getaktet oder spart Daten, darum warten Updates auf dich.",
-	"pwa.offline.allSent": "Alle Wiederholungen gesendet.",
+	"pwa.offline.allSent": "Alles offline Gespeicherte ist gesendet.",
 	"pwa.offline.noQueue": "Mit den gespeicherten Karten kannst du trotzdem lernen.",
 	"pwa.offline.queued": "{count, plural, one {# Wiederholung ist auf diesem Gerät gespeichert und wird gesendet, sobald du wieder online bist.} other {# Wiederholungen sind auf diesem Gerät gespeichert und werden gesendet, sobald du wieder online bist.}}",
 	"pwa.offline.title": "Du bist offline",

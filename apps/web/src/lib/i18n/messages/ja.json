@@ -4930,7 +4930,7 @@
 	"pwa.dictionaries.total": "この端末に保存：{size}",
 	"pwa.dictionaries.updateAvailable": "更新があります（{size}）",
 	"pwa.dictionaries.updateHint": "従量制またはデータセーバーの接続のため、更新は手動で行います。",
-	"pwa.offline.allSent": "すべての復習を送信しました。",
+	"pwa.offline.allSent": "オフラインで保存した内容をすべて送信しました。",
 	"pwa.offline.noQueue": "保存済みのカードで学習できます。",
 	"pwa.offline.queued": "{count, plural, other {#件の復習結果がこの端末に保存されています。オンラインになると送信されます。}}",
 	"pwa.offline.title": "オフラインです",

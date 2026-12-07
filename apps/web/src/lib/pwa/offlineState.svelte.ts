@@ -83,7 +83,7 @@ export class Connectivity implements OfflineState {
 		this.prepared = prepared;
 	}
 
-	/** notifyAllSent: a flush emptied the queue; "All reviews sent." shows for five seconds. */
+	/** notifyAllSent: a flush emptied the queue; "Everything saved offline is sent." shows for five seconds. */
 	notifyAllSent(): void {
 		this.#clearSent();
 		this.allSentAt = this.#deps.now();
@@ -106,7 +106,7 @@ export class Connectivity implements OfflineState {
 		};
 	}
 
-	/** dispose: the pending "All reviews sent." timer stops. */
+	/** dispose: the pending "Everything saved offline is sent." timer stops. */
 	dispose(): void {
 		this.#clearSent();
 	}

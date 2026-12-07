@@ -4930,7 +4930,7 @@
 	"pwa.dictionaries.total": "On this device: {size}",
 	"pwa.dictionaries.updateAvailable": "Update available ({size})",
 	"pwa.dictionaries.updateHint": "Your connection is metered or saves data, so updates wait for you.",
-	"pwa.offline.allSent": "All reviews sent.",
+	"pwa.offline.allSent": "Everything saved offline is sent.",
 	"pwa.offline.noQueue": "Study works with saved cards.",
 	"pwa.offline.queued": "{count, plural, one {# review is saved on this device and will be sent when you’re back online.} other {# reviews are saved on this device and will be sent when you’re back online.}}",
 	"pwa.offline.title": "You’re offline",

@@ -103,7 +103,7 @@ export interface OutboxDeps {
 	flushRows?(user: number, rows: readonly RowItem[]): Promise<{ stopped: boolean; sent: number }>;
 	/** The queued card writes changed (the study cache lays them over its rows). */
 	rowsChanged?(workspaceIds: readonly number[]): void;
-	/** A flush emptied the queue ("All reviews sent."). */
+	/** A flush emptied the queue ("Everything saved offline is sent."). */
 	allSent(): void;
 	/** Reviews just sent, kept for the history until the log has them (recentSent.ts). */
 	rememberSent(userId: number, events: readonly StudyEventBody[]): void;
