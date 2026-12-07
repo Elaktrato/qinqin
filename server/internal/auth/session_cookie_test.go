@@ -58,7 +58,7 @@ func TestAuthenticateReadsTheCookieTokenOnlyWithoutAnAuthorizationHeader(t *test
 	}
 }
 
-func TestRotateSessionKeepsTheRowAndKillsTheOldToken(t *testing.T) {
+func TestRotateSessionKeepsTheRowAndRetiresTheOldToken(t *testing.T) {
 	ctx := context.Background()
 	sqlDB := dbtest.Open(t)
 	u, err := auth.CreateUser(ctx, sqlDB, "alice", "Secret-pass-1-1", false)
@@ -102,13 +102,22 @@ func TestRotateSessionKeepsTheRowAndKillsTheOldToken(t *testing.T) {
 		}
 		return p
 	}
-	if bearer(old) != nil {
-		t.Error("the old token still authenticates")
-	}
 	if p := bearer(fresh); p == nil || p.SessionID != id {
 		t.Errorf("the new token: %+v", p)
 	}
-	// The old token cannot rotate again (a second tab, a copied token).
+	// The old token works as a bearer until the new cookie is first used
+	// (retire on first use, session_move_race_test.go); then it is dead.
+	if p := bearer(old); p == nil || p.SessionID != id {
+		t.Errorf("the pending old token: %+v", p)
+	}
+	cr, _ := http.NewRequest("GET", "/", nil)
+	if p, err := auth.Authenticate(cr.WithContext(auth.WithCookieToken(cr.Context(), fresh)), sqlDB); err != nil || p == nil {
+		t.Fatalf("the cookie: %+v %v", p, err)
+	}
+	if bearer(old) != nil {
+		t.Error("the old token still authenticates after the cookie's first use")
+	}
+	// Retired, the old token cannot rotate again (a copied token).
 	if _, _, err := auth.RotateSession(ctx, sqlDB, id, old); !errors.Is(err, auth.ErrSessionGone) {
 		t.Errorf("second rotation: %v, want ErrSessionGone", err)
 	}

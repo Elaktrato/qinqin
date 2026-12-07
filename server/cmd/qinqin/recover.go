@@ -12,6 +12,7 @@ import (
 	"strings"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/config"
 )
 
 // recoverCmd runs `qinqin recover --data <dir> --username <name>
@@ -54,7 +55,7 @@ func recoverCmd(args []string, stdin io.Reader, stderr io.Writer) error {
 		return err
 	}
 	defer sqlDB.Close()
-	common, err := auth.CommonPasswordsFromEnv(os.Getenv)
+	common, err := config.CommonPasswords(os.Getenv)
 	if err != nil {
 		return fmt.Errorf("recover: %w", err)
 	}

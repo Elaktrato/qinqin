@@ -1,6 +1,8 @@
 # runtime data (SQLite database, installed packs)
 /data/
 /server/data/
+/server/qinqin
+/server/cmd/qinqin/qinqin
 
 # local-only seed packs (unclear licences; never committed)
 /plugins/data-local/

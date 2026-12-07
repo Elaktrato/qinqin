@@ -61,12 +61,12 @@ func TestMaintenanceContract(t *testing.T) {
 		t.Fatalf("limits %+v differ from the package's", c.Limits)
 	}
 	for _, v := range c.Env.On {
-		if f, err := maintenance.FromEnv(func(string) string { return v }); f == nil || err != nil {
+		if f, err := maintenance.ParseForced(v, ""); f == nil || err != nil {
 			t.Errorf("env %q: %v %v; want forced", v, f, err)
 		}
 	}
 	for _, v := range c.Env.Off {
-		if f, err := maintenance.FromEnv(func(string) string { return v }); f != nil || err != nil {
+		if f, err := maintenance.ParseForced(v, ""); f != nil || err != nil {
 			t.Errorf("env %q: %v %v; want not forced", v, f, err)
 		}
 	}

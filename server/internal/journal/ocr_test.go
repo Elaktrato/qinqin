@@ -30,7 +30,7 @@ func TestOCRLanguages(t *testing.T) {
 }
 
 func TestDetectTesseractMissing(t *testing.T) {
-	tess := DetectTesseract(context.Background(), "/nonexistent/tesseract")
+	tess := DetectTesseract(context.Background(), "/nonexistent/tesseract", os.Getenv("TESSDATA_PREFIX"))
 	if tess.Available() || tess.HasLanguages("eng") {
 		t.Fatal("a missing binary must be unavailable")
 	}
@@ -57,7 +57,7 @@ func fakeTesseract(t *testing.T, body string) string {
 
 func TestDetectTesseractParsesLanguages(t *testing.T) {
 	bin := fakeTesseract(t, `echo 'List of available languages in "/usr/share/tessdata/" (3):'; echo chi_sim; echo eng; echo osd`)
-	tess := DetectTesseract(context.Background(), bin)
+	tess := DetectTesseract(context.Background(), bin, os.Getenv("TESSDATA_PREFIX"))
 	if !tess.Available() || !tess.HasLanguages("eng") || !tess.HasLanguages("chi_sim+eng") || tess.HasLanguages("chi_sim+jpn") || tess.HasLanguages("") {
 		t.Fatalf("languages: %+v", tess)
 	}
@@ -76,7 +76,7 @@ func TestTesseractInvocation(t *testing.T) {
 	bin := fakeTesseract(t, `if [ "$1" = "--list-langs" ]; then echo header; echo eng; exit 0; fi
 echo "$#|$2|$3|$4|$5|$6|$OMP_THREAD_LIMIT|$SECRET_ENV_VALUE" > `+rec+`
 test -s "$1" && echo "  hello world  "`)
-	tess := DetectTesseract(context.Background(), bin)
+	tess := DetectTesseract(context.Background(), bin, os.Getenv("TESSDATA_PREFIX"))
 	got, err := tess.Recognize(context.Background(), []byte("jpegbytes"), "eng")
 	if err != nil || got != "hello world" {
 		t.Fatalf("Recognize = %q, %v", got, err)
@@ -95,7 +95,7 @@ func TestTesseractTimeout(t *testing.T) {
 	t.Setenv("TMPDIR", tmp)
 	bin := fakeTesseract(t, `if [ "$1" = "--list-langs" ]; then echo header; echo eng; exit 0; fi
 exec sleep 10`)
-	tess := DetectTesseract(context.Background(), bin)
+	tess := DetectTesseract(context.Background(), bin, os.Getenv("TESSDATA_PREFIX"))
 	tess.timeout = 100 * time.Millisecond
 	start := time.Now()
 	if _, err := tess.Recognize(context.Background(), []byte("x"), "eng"); err == nil {
@@ -112,7 +112,7 @@ exec sleep 10`)
 func TestTesseractBusyAndConcurrencyCap(t *testing.T) {
 	bin := fakeTesseract(t, `if [ "$1" = "--list-langs" ]; then echo header; echo eng; exit 0; fi
 exec sleep 3`)
-	tess := DetectTesseract(context.Background(), bin)
+	tess := DetectTesseract(context.Background(), bin, os.Getenv("TESSDATA_PREFIX"))
 	tess.timeout = 10 * time.Second
 	tess.wait = 100 * time.Millisecond
 	ctx, cancel := context.WithCancel(context.Background())
@@ -146,7 +146,7 @@ func TestTesseractRecognizesFixture(t *testing.T) {
 	if err := jpeg.Encode(&buf, big, &jpeg.Options{Quality: 95}); err != nil {
 		t.Fatal(err)
 	}
-	tess := DetectTesseract(context.Background(), path)
+	tess := DetectTesseract(context.Background(), path, os.Getenv("TESSDATA_PREFIX"))
 	if !tess.Available() || !tess.HasLanguages("eng") {
 		t.Fatalf("tesseract at %s has no eng model", path)
 	}
@@ -202,7 +202,7 @@ func TestTesseractReadsVertical(t *testing.T) {
 		}
 		t.Skip("tesseract not installed")
 	}
-	tess := DetectTesseract(context.Background(), path)
+	tess := DetectTesseract(context.Background(), path, os.Getenv("TESSDATA_PREFIX"))
 	models := OCRModels("ja", "vertical")
 	if !tess.HasLanguages(models) {
 		if os.Getenv("QINQIN_REQUIRE_TESSERACT") == "1" {
@@ -227,6 +227,30 @@ func TestTesseractReadsVertical(t *testing.T) {
 	for i := range want {
 		if strings.TrimSpace(lines[i]) != want[i] {
 			t.Errorf("line %d = %q, want %q (all: %q)", i+1, lines[i], want[i], got)
+		}
+	}
+}
+
+// The operator's TESSDATA_PREFIX (handed in, #420) reaches both runs of the
+// binary; without one the child gets none.
+func TestTesseractGetsTessdataPrefix(t *testing.T) {
+	for _, prefix := range []string{"/opt/tessdata", ""} {
+		rec := filepath.Join(t.TempDir(), "rec")
+		bin := fakeTesseract(t, `echo "$1|${TESSDATA_PREFIX-unset}" >> `+rec+`
+if [ "$1" = "--list-langs" ]; then echo header; echo eng; exit 0; fi
+echo text`)
+		tess := DetectTesseract(context.Background(), bin, prefix)
+		if _, err := tess.Recognize(context.Background(), []byte("jpeg"), "eng"); err != nil {
+			t.Fatal(err)
+		}
+		b, _ := os.ReadFile(rec)
+		want := prefix
+		if want == "" {
+			want = "unset"
+		}
+		lines := strings.Split(strings.TrimSpace(string(b)), "\n")
+		if len(lines) != 2 || !strings.HasSuffix(lines[0], "|"+want) || !strings.HasSuffix(lines[1], "|"+want) {
+			t.Errorf("prefix %q: runs saw %q", prefix, lines)
 		}
 	}
 }

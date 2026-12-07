@@ -8,6 +8,7 @@ import (
 	"strings"
 	"time"
 
+	"qinqin/internal/config"
 	"qinqin/internal/maintenance"
 )
 
@@ -62,7 +63,7 @@ func maintenanceCmd(args []string, stdout, stderr io.Writer, getenv func(string)
 	}
 	// QINQIN_MAINTENANCE in this environment (the server's, in a container)
 	// forces it on: status says so and off refuses.
-	forced, err := maintenance.FromEnv(getenv)
+	forced, err := config.Maintenance(getenv)
 	if err != nil {
 		return err
 	}

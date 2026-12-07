@@ -1,6 +1,7 @@
 package update
 
 import (
+	"fmt"
 	"net/netip"
 	"net/url"
 	"path/filepath"
@@ -84,14 +85,35 @@ func (c ProviderConfig) LogLine() string {
 	return s
 }
 
-// ProviderFromEnv reads the provider from the environment: QINQIN_UPDATE_PROVIDER
-// (manual, portainer, watchtower, agent), QINQIN_UPDATE_URL or
-// QINQIN_UPDATE_URL_FILE, QINQIN_UPDATE_PROVIDER_TOKEN or …_FILE,
-// QINQIN_UPDATE_AGENT_DIR (default <dataDir>/updates) and
-// QINQIN_UPDATE_ALLOW_PRIVATE. readFile reads a *_FILE (os.ReadFile).
-func ProviderFromEnv(getenv func(string) string, readFile func(string) ([]byte, error), dataDir string) ProviderConfig {
-	c := ProviderConfig{Kind: KindManual, AllowPrivate: truthy(getenv("QINQIN_UPDATE_ALLOW_PRIVATE"))}
-	switch k := strings.ToLower(strings.TrimSpace(getenv("QINQIN_UPDATE_PROVIDER"))); k {
+// ProviderSettings are the update provider's variables as set (config.Load
+// reads them): QINQIN_UPDATE_PROVIDER (manual, portainer, watchtower,
+// agent), QINQIN_UPDATE_URL or QINQIN_UPDATE_URL_FILE,
+// QINQIN_UPDATE_PROVIDER_TOKEN or QINQIN_UPDATE_PROVIDER_TOKEN_FILE,
+// QINQIN_UPDATE_AGENT_DIR and QINQIN_UPDATE_ALLOW_PRIVATE. NewProviderConfig
+// resolves them; a problem is shown on Server admin → Updates, never a start
+// failure.
+type ProviderSettings struct {
+	Provider     string
+	URL, URLFile string
+	Token        string // QINQIN_UPDATE_PROVIDER_TOKEN
+	TokenFile    string // QINQIN_UPDATE_PROVIDER_TOKEN_FILE
+	AgentDir     string
+	AllowPrivate string // 1, true, yes or on (any case)
+}
+
+// String, GoString and Format keep the secrets out of every log line and
+// %v/%+v/%#v: the provider kind only.
+func (s ProviderSettings) String() string { return "update.ProviderSettings{" + s.Provider + "}" }
+
+func (s ProviderSettings) GoString() string { return s.String() }
+
+func (s ProviderSettings) Format(f fmt.State, _ rune) { fmt.Fprint(f, s.String()) }
+
+// NewProviderConfig resolves the provider settings. readFile reads a *_FILE
+// (os.ReadFile); the agent's directory defaults to <dataDir>/updates.
+func NewProviderConfig(s ProviderSettings, readFile func(string) ([]byte, error), dataDir string) ProviderConfig {
+	c := ProviderConfig{Kind: KindManual, AllowPrivate: truthy(s.AllowPrivate)}
+	switch k := strings.ToLower(strings.TrimSpace(s.Provider)); k {
 	case "", KindManual:
 		return c
 	case KindPortainer, KindWatchtower, KindAgent:
@@ -101,7 +123,7 @@ func ProviderFromEnv(getenv func(string) string, readFile func(string) ([]byte, 
 		return c
 	}
 	if c.Kind == KindAgent {
-		dir := strings.TrimSpace(getenv("QINQIN_UPDATE_AGENT_DIR"))
+		dir := strings.TrimSpace(s.AgentDir)
 		if dir == "" {
 			dir = filepath.Join(dataDir, "updates")
 		}
@@ -112,7 +134,7 @@ func ProviderFromEnv(getenv func(string) string, readFile func(string) ([]byte, 
 		c.agentDir = filepath.Clean(dir)
 		return c
 	}
-	raw, problem := secretFrom(getenv, readFile, "QINQIN_UPDATE_URL")
+	raw, problem := secretFrom(readFile, s.URL, s.URLFile)
 	switch {
 	case problem == ProblemAmbiguous:
 		c.Problem = problem
@@ -128,7 +150,7 @@ func ProviderFromEnv(getenv func(string) string, readFile func(string) ([]byte, 
 	}
 	c.url = u
 	if c.Kind == KindWatchtower {
-		tok, problem := secretFrom(getenv, readFile, "QINQIN_UPDATE_PROVIDER_TOKEN")
+		tok, problem := secretFrom(readFile, s.Token, s.TokenFile)
 		switch {
 		case problem == ProblemAmbiguous:
 			c.Problem = problem
@@ -150,11 +172,11 @@ func truthy(s string) bool {
 	return false
 }
 
-// secretFrom reads name or name_FILE (not both). An unreadable or oversized
-// file reads as empty.
-func secretFrom(getenv func(string) string, readFile func(string) ([]byte, error), name string) (string, string) {
-	v := strings.TrimSpace(getenv(name))
-	file := strings.TrimSpace(getenv(name + "_FILE"))
+// secretFrom reads a value or the file named by its _FILE twin (not both).
+// An unreadable or oversized file reads as empty.
+func secretFrom(readFile func(string) ([]byte, error), value, file string) (string, string) {
+	v := strings.TrimSpace(value)
+	file = strings.TrimSpace(file)
 	if v != "" && file != "" {
 		return "", ProblemAmbiguous
 	}

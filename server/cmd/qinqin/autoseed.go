@@ -54,15 +54,6 @@ func markAutoSeedDone(ctx context.Context, sqlDB *sql.DB) error {
 	return setAutoSeedMarker(ctx, sqlDB, "done")
 }
 
-// autoSeedDisabled reports whether QINQIN_AUTO_SEED is 0, false or off.
-func autoSeedDisabled(getenv func(string) string) bool {
-	switch strings.ToLower(strings.TrimSpace(getenv("QINQIN_AUTO_SEED"))) {
-	case "0", "false", "off":
-		return true
-	}
-	return false
-}
-
 // autoSeed installs the bundled packs, except the demo packs, at the first
 // serve of a fresh instance, so no one has to run `qinqin seed` by hand. It
 // runs synchronously before the server listens (nothing else writes then).
@@ -73,7 +64,7 @@ func autoSeedDisabled(getenv func(string) string) bool {
 // seed finished, or when an installed pack shows the instance is not fresh,
 // so an upgraded or curated instance is never touched and an administrator
 // who uninstalled everything is not given the packs back. Nothing is done
-// (and no marker set) when QINQIN_AUTO_SEED is 0/false/off or when the roots
+// (and no marker set) when enabled is false (QINQIN_AUTO_SEED is 0/false/off) or when the roots
 // hold no pack.
 //
 // The marker is "running" from before the first import until the seed
@@ -82,8 +73,8 @@ func autoSeedDisabled(getenv func(string) string) bool {
 // next start seeds again although packs are installed (imports are
 // idempotent); `qinqin seed` can be run by hand meanwhile. Roots that do
 // not exist are skipped.
-func autoSeed(ctx context.Context, sqlDB *sql.DB, dataDir string, roots []string, getenv func(string) string, logf func(string, ...any)) error {
-	if autoSeedDisabled(getenv) {
+func autoSeed(ctx context.Context, sqlDB *sql.DB, dataDir string, roots []string, enabled bool, logf func(string, ...any)) error {
+	if !enabled {
 		return nil
 	}
 	marker, err := autoSeedMarker(ctx, sqlDB)
