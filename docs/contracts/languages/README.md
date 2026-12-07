@@ -38,3 +38,5 @@ kinds `vocab`, `sentence`, `reverse`, `cloze`, decks and levels. The Spanish dem
 | File | Rule | Decoded by |
 | --- | --- | --- |
 | `profiles.json` | the profiles and how a code resolves | `server/internal/lang/profile_test.go`, `apps/web/src/lib/languages/profiles.test.ts` |
+| `api.json` | `GET /api/languages`: every known language with `installed` and `kind` (#419) | `server/internal/api/contract_dictionary_test.go` (a live server), `apps/web/src/lib/api/languages.contract.test.ts` |
+| `admin-api.json` | the administrator's routes: register a data-only language, the usage, remove (#419) | `server/internal/api/contract_dictionary_test.go`, `apps/web/src/lib/api/adminLanguages.contract.test.ts` |

@@ -255,3 +255,16 @@ func TestContractStatsActivity(t *testing.T) {
 	live := wantStatus(t, u, "GET", "/api/stats/activity?from=2026-11-10&to=2026-11-14", token, nil, 200)
 	liveShape(t, "activity", live, fixtureAnswer(t, contractFixture(t, "stats/activity-api.json"), "activity"))
 }
+
+// TestContractLanguages: docs/contracts/languages/api.json and admin-api.json.
+func TestContractLanguages(t *testing.T) {
+	ts, sqlDB := newServer(t)
+	seedEntries(t, sqlDB)
+	admin := registerUser(t, ts.URL, "admin", "")
+	wantStatus(t, ts.URL, "POST", "/api/workspaces", admin, map[string]string{"language": "zh"}, 201)
+	adminFx := contractFixture(t, "languages/admin-api.json")
+	liveShape(t, "register", wantStatus(t, ts.URL, "POST", "/api/admin/languages", admin, map[string]string{"code": "eo"}, 201), fixtureAnswer(t, adminFx, "register"))
+	liveShape(t, "languages", wantStatus(t, ts.URL, "GET", "/api/languages", "", nil, 200), fixtureAnswer(t, contractFixture(t, "languages/api.json"), "languages"))
+	liveShape(t, "usage", wantStatus(t, ts.URL, "GET", "/api/admin/languages/usage", admin, nil, 200), fixtureAnswer(t, adminFx, "usage"))
+	wantStatus(t, ts.URL, "DELETE", "/api/admin/languages/eo", admin, proofOf("admin"), 204)
+}
