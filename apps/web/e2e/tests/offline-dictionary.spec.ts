@@ -4,59 +4,23 @@
 // popup matches the word on the device ("Offline match"), the word is added to a deck and studied, and back online the
 // server holds the card once and its review once. Then the same at phone width with the bottom sheet.
 
-import { cpSync, mkdirSync, mkdtempSync } from 'node:fs';
-import { join } from 'node:path';
-import type { BrowserContext, Page } from '@playwright/test';
 import { test as base, expect, type Learner } from '../support/fixtures';
-import { repoRoot } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
-import { pointAt } from '../support/pointer';
-import { startServer, type RunningServer } from '../support/server';
+import { keepDictionary, prepareOffline, startOfflineDictionaryServer, useWorkspace } from '../support/offline';
+import { pointAt, tapAt } from '../support/pointer';
+import type { RunningServer } from '../support/server';
 import { addBook } from '../support/study';
 
 const test = base.extend<object, { server: RunningServer }>({
 	server: [
 		async ({}, use, workerInfo) => {
-			// Only the two sample dictionaries: the other samples (courses, level lists) are not this spec's.
-			mkdirSync(workerInfo.project.outputDir, { recursive: true });
-			const seed = mkdtempSync(join(workerInfo.project.outputDir, 'offline-dictionary-packs-'));
-			for (const pack of ['zh-mini', 'ja-mini']) cpSync(join(repoRoot, 'plugins', 'samples', pack), join(seed, pack), { recursive: true });
-			const server = await startServer(workerInfo.project.outputDir, `offline-dict-w${workerInfo.workerIndex}`, { seed });
+			const server = await startOfflineDictionaryServer(workerInfo, `offline-dict-w${workerInfo.workerIndex}`);
 			await use(server);
 			await server.stop();
 		},
 		{ scope: 'worker', timeout: 60_000 }
 	]
 });
-
-/** Every page of the context opens in the workspace of `language`. */
-async function useWorkspace(context: BrowserContext, learner: Learner, language: string): Promise<void> {
-	await context.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces[language]);
-}
-
-/** Online: the worker takes control after a reload, then the app prepares for offline use (no cards yet). */
-async function prepareOffline(page: Page): Promise<void> {
-	await page.goto('/');
-	await page.evaluate(async () => {
-		await navigator.serviceWorker.ready;
-	});
-	await page.reload();
-	await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true);
-	await page.goto('/settings?tab=about');
-	await expect(page.getByText(/Offline: ready - 0 cards saved/)).toBeVisible({ timeout: 30_000 });
-}
-
-/** Online: Settings → Dictionaries keeps `name` on this device, and the switch says it is kept. */
-async function keepDictionary(page: Page, name: string): Promise<void> {
-	await page.goto('/settings?tab=data');
-	const keep = page.getByRole('switch', { name: new RegExp(name.replace(/[()]/g, '\\$&')) });
-	await expect(keep).toBeVisible({ timeout: 30_000 });
-	await expect(keep).toHaveAttribute('aria-checked', 'false');
-	await keep.click();
-	await expect(keep).toHaveAttribute('aria-checked', 'true');
-	// The server builds the offline files at start; the download starts once they are ready.
-	await expect(keep).toContainText(/Kept · /, { timeout: 60_000 });
-}
 
 /** The server's cards of `entryId` in the workspace, and its reviews of that card. */
 async function serverState(learner: Learner, language: string, entryId: number): Promise<{ cards: string[]; reviews: number }> {
@@ -155,23 +119,7 @@ test.describe('at phone width', () => {
 		await context.setOffline(true);
 
 		// A tap on 食 opens the sheet with the device's longest match.
-		const box = await paragraph.boundingBox();
-		expect(box, 'the paragraph is rendered').not.toBeNull();
-		const at = await paragraph.evaluate((el) => {
-			const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-			for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-				const i = (node as Text).data.indexOf('食');
-				if (i < 0) continue;
-				const range = document.createRange();
-				range.setStart(node, i);
-				range.setEnd(node, i + 1);
-				const r = range.getBoundingClientRect();
-				return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
-			}
-			return null;
-		});
-		expect(at, '食 is in the paragraph').not.toBeNull();
-		await paragraph.tap({ position: { x: at!.x - box!.x, y: at!.y - box!.y } });
+		await tapAt(paragraph, '食');
 		const sheet = page.getByRole('dialog', { name: /食べる/ });
 		await expect(sheet).toBeVisible();
 		await expect(sheet).toContainText('Offline match');
