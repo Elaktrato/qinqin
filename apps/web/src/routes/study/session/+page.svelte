@@ -4,28 +4,23 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { useShortcutScope } from '#lib/shortcuts/store.svelte.ts';
-	import { reviewCountFor } from '#lib/features/flashcards/session/cardFlow.ts';
 	import ReviewRound from '#lib/features/grammar/review/ReviewRound.svelte';
 	import { loadConfig, saveConfig, type StudySessionConfig } from '#lib/features/flashcards/session/session.ts';
-	import { hardOnesConfig, moreCardsConfig } from '#lib/features/flashcards/session/doneSummary.ts';
-	import SessionDone from '#lib/features/flashcards/face/SessionDone.svelte';
-	import CardMenu from '#lib/features/flashcards/face/CardMenu.svelte';
 	import { safeFrom } from '#lib/routing/here.ts';
-	import { LEECHES_QUERY } from '#lib/features/flashcards/session/leechStep.ts';
-	import { flashcardsHref } from '#lib/features/flashcards/route.ts';
 	import { provideCardFace } from '#lib/features/flashcards/face/cardFace.svelte.ts';
 	import type { CardHints } from '#lib/features/flashcards/face/cardHints.svelte.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { KIND_TASK_LABELS } from '#lib/features/flashcards/face/kinds.ts';
 	import StateNote from '#lib/ui/StateNote.svelte';
 	import Skeleton from '#lib/ui/Skeleton.svelte';
-	import UndoStrip from '#lib/ui/UndoStrip.svelte';
 	import { useApp } from '#lib/context/context.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { SessionHints } from '#lib/features/flashcards/session/sessionHints.svelte.ts';
 	import { StudySessionController, sessionConfigPresent } from '#lib/features/flashcards/session/sessionController.svelte.ts';
 	import { SessionSummary } from '#lib/features/flashcards/session/sessionSummary.svelte.ts';
 	import SessionFace from '#lib/features/flashcards/session/SessionFace.svelte';
+	import SessionDoneView from '#lib/features/flashcards/session/SessionDoneView.svelte';
+	import SessionMenus from '#lib/features/flashcards/session/SessionMenus.svelte';
 
 	const session = useSession();
 	const app = useApp();
@@ -129,73 +124,13 @@
 			action={{ label: t('study.session.back'), href: '/study', onclick: (e: MouseEvent) => backToStudy(e, true) }}
 		/>
 	{:else if (ctl.complete || ctl.queue.length === 0) && ctl.viewing === null}
-		<SessionDone
-			line={summary.doneLine}
-			xpLine={summary.doneXpLine}
-			split={summary.doneSplit}
-			goal={ctl.goalView}
-			trouble={summary.troubleRows}
-			next={summary.doneNext}
-			leeches={ctl.newLeeches}
-			leechHref={`${flashcardsHref({ view: 'cards' })}?${LEECHES_QUERY}`}
-			still={!(app.theme.preview ?? app.theme.appearance).waterMotion}
-			homeLabel={t('study.done.home')}
-			homeHref={safeFrom(config.from)}
-			onhome={(e: MouseEvent) => backToStudy(e, false)}
-			onmore={() => startFollowUp(moreCardsConfig(config))}
-			onhard={summary.troubleRows.length > 0 ? () => startFollowUp(hardOnesConfig(summary.troubleRows.map((row) => row.cardId), config)) : undefined}
-			onback={ctl.steps.length > 0 ? () => void ctl.goBack() : undefined}
-		>
-			{#snippet notes()}
-				{#if ctl.recordsAsPractice}
-					<p data-practice-unchanged>{t('study.session.practiceUnchanged')}</p>
-				{/if}
-				{#if ctl.sessionGrammarRuns.length > 0}
-					<p>{t('study.done.grammar', { count: ctl.sessionGrammarRuns.length })}</p>
-				{/if}
-				{#if ctl.reshown > 0}
-					<p>{t('study.done.reshown', { count: ctl.reshown })}</p>
-				{/if}
-			{/snippet}
-		</SessionDone>
+		<SessionDoneView {ctl} {summary} {config} {backToStudy} {startFollowUp} />
 	{:else if ctl.viewing !== null || ctl.currentItem !== undefined}
 		{@const item = ctl.shownCard?.item ?? ctl.viewing?.item ?? ctl.currentItem!}
 		{@const kindLabel = KIND_TASK_LABELS[item.kind]}
 		<SessionFace {ctl} {hints} {shortcuts} {item} {kindLabel} onend={() => backToStudy(null, true)} bind:cardHints />
 	{/if}
-	{#if ctl.menuCard !== null}
-		{@const entry = ctl.menuCard.entry}
-		{@const last = ctl.lastStep}
-		{@const seen = reviewCountFor(ctl.menuCard.item.cardId, [...ctl.reviews, ...ctl.sessionReviews])}
-		<CardMenu
-			bind:open={ctl.menuOpen}
-			word={entry.written}
-			wordLang={entry.language}
-			line={`${KIND_TASK_LABELS[ctl.menuCard.item.kind]} · ${seen > 0 ? t('study.menu.seen', { count: seen }) : t('study.menu.new')}`}
-			{entry}
-			undo={last !== undefined && last.grade !== null && ctl.backAt === null
-				? t('study.menu.undoSub', { grade: ctl.gradeNames[last.grade], word: last.shown.entry.written })
-				: null}
-			editHref={ctl.offlineSession ? null : `/entry/${entry.id}?edit=1`}
-			entryHref={`/entry/${entry.id}`}
-			canBury={ctl.canSuspend}
-			canSuspend={ctl.canSuspend}
-			canReport={!ctl.offlineSession}
-			onundo={() => void ctl.goBack()}
-			onbury={() => void ctl.buryCurrent()}
-			onsuspend={() => void ctl.suspendCurrent()}
-			onreported={(sent) => {
-				if (sent) ctl.gradedMessage = t('study.menu.reported');
-			}}
-		/>
-	{/if}
-	{#if ctl.buryUndo !== null}
-		<UndoStrip
-			message={t('study.menu.buried')}
-			onaction={() => void ctl.undoBury()}
-			ondismiss={() => (ctl.buryUndo = null)}
-		/>
-	{/if}
+	<SessionMenus {ctl} />
 	<!-- Always present: each grade is announced once, after its card has gone. -->
 	<p class="graded visually-hidden" role="status" aria-live="polite">{ctl.gradedMessage}</p>
 </div>
