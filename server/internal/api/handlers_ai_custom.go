@@ -83,7 +83,7 @@ func privateOrNever(raw string, err error) error {
 }
 
 // handleCreateCustomProvider serves POST /api/ai/custom-providers.
-func (s *server) handleCreateCustomProvider(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleCreateCustomProvider(w http.ResponseWriter, r *http.Request) {
 	if !s.customEndpointsOn(w) {
 		return
 	}
@@ -118,7 +118,7 @@ func (s *server) handleCreateCustomProvider(w http.ResponseWriter, r *http.Reque
 
 // handlePatchCustomProvider serves PATCH /api/ai/custom-providers/{id}: the
 // default model, vision flag, structured mode and token cap only.
-func (s *server) handlePatchCustomProvider(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handlePatchCustomProvider(w http.ResponseWriter, r *http.Request) {
 	if !s.customEndpointsOn(w) {
 		return
 	}
@@ -163,7 +163,7 @@ func (s *server) handlePatchCustomProvider(w http.ResponseWriter, r *http.Reques
 // endpoint, every user's key for it and every selection on it go together.
 // The acting administrator re-authenticates; audited ai_endpoint_removed with
 // the endpoint's server-made id (#367).
-func (s *server) handleDeleteCustomProvider(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleDeleteCustomProvider(w http.ResponseWriter, r *http.Request) {
 	if !s.customEndpointsOn(w) {
 		return
 	}

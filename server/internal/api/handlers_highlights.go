@@ -52,11 +52,8 @@ func highlightError(w http.ResponseWriter, err error) {
 
 // handleListHighlights serves GET /api/library/books/{id}/highlights:
 // the book's highlights ordered by chapter, paragraph and start.
-func (s *server) handleListHighlights(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleListHighlights(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := bookID(w, r)
 	if !ok {
 		return
@@ -77,11 +74,8 @@ func (s *server) handleListHighlights(w http.ResponseWriter, r *http.Request) {
 // {error}, an invalid range, colour, text or note a 422. The text must
 // be exactly the code points of [start, end). Bodies over 16 KiB are a
 // 413 with {error}; unknown keys and trailing data a 400.
-func (s *server) handleAddHighlight(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleAddHighlight(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := bookID(w, r)
 	if !ok {
 		return
@@ -112,11 +106,8 @@ func (s *server) handleAddHighlight(w http.ResponseWriter, r *http.Request) {
 // handleUpdateHighlight serves PUT /api/library/books/{id}/highlights/{hid}
 // with the body {"color"?: string, "note"?: string} (at least one) and
 // answers with the highlight; the range and text cannot change.
-func (s *server) handleUpdateHighlight(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleUpdateHighlight(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := bookID(w, r)
 	if !ok {
 		return
@@ -145,11 +136,8 @@ func (s *server) handleUpdateHighlight(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleDeleteHighlight serves DELETE /api/library/books/{id}/highlights/{hid}.
-func (s *server) handleDeleteHighlight(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleDeleteHighlight(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := bookID(w, r)
 	if !ok {
 		return

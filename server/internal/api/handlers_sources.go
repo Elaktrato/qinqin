@@ -59,10 +59,7 @@ func (s *server) source(w http.ResponseWriter, r *http.Request) (sources.Source,
 }
 
 // handleListSources serves GET /api/library/sources.
-func (s *server) handleListSources(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
+func (s *studyAPI) handleListSources(w http.ResponseWriter, r *http.Request) {
 	type entry struct {
 		ID        string   `json:"id"`
 		Name      string   `json:"name"`
@@ -80,10 +77,7 @@ func (s *server) handleListSources(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleSearchSource serves GET /api/library/sources/{source}/search.
-func (s *server) handleSearchSource(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
+func (s *studyAPI) handleSearchSource(w http.ResponseWriter, r *http.Request) {
 	src, ok := s.source(w, r)
 	if !ok {
 		return
@@ -118,11 +112,8 @@ func (s *server) handleSearchSource(w http.ResponseWriter, r *http.Request) {
 // caller's learner date today) and another for another seed. limit
 // defaults to 12 and is clamped to 1..50. A source without an assortment is a 501; a language
 // the source holds no books of is an empty list.
-func (s *server) handleBrowseSource(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleBrowseSource(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	src, ok := s.source(w, r)
 	if !ok {
 		return
@@ -213,10 +204,7 @@ func sourceServes(sourceID, language string) bool {
 
 // handleGradedCatalogue serves GET /api/library/graded?language=: the graded readers' catalogue
 // (docs/contracts/graded/README.md, Catalogue), every language or one; a language without texts is an empty list.
-func (s *server) handleGradedCatalogue(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
+func (s *studyAPI) handleGradedCatalogue(w http.ResponseWriter, r *http.Request) {
 	language := r.URL.Query().Get("language")
 	if !validLanguageParam(language) {
 		writeError(w, http.StatusBadRequest, "bad_request", "language must be a language code such as ja or zh.")
@@ -235,11 +223,8 @@ var sourceBookRule = intake.Rule{Quota: storage.CatBooks}
 // not the caller's), whose language the work must have (422 otherwise).
 // A work already in that workspace is a 409; another workspace may hold
 // its own copy.
-func (s *server) handleImportSource(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleImportSource(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	src, ok := s.source(w, r)
 	if !ok {
 		return

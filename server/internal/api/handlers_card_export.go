@@ -28,11 +28,8 @@ func (s *server) cardExportDir() string { return filepath.Join(s.dataDir, "tmp",
 // (docs/contracts/export/README.md): it checks the request and that some of
 // its cards are the caller's live cards in the caller's workspace, and
 // issues a 60 s single-use download ticket that carries the request.
-func (s *server) handleCardExportStart(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleCardExportStart(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	body, ok := readBody(w, r, deckexport.MaxBodyBytes)
 	if !ok {
 		return
@@ -89,7 +86,7 @@ func badRequestText(err error) string {
 // handleCardExportDownload serves GET /api/export/cards/{ticket}: the live
 // ticket is the credential. The CSV streams row by row; the Anki package is
 // built in a temporary file (removed at the end) and streamed from it.
-func (s *server) handleCardExportDownload(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleCardExportDownload(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
 	uid, extra, ok := s.tickets.consumeExtra(r.PathValue("ticket"), ticketCardExport, s.now())
 	if !ok {

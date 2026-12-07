@@ -61,11 +61,8 @@ func rowKeyAllowed(w http.ResponseWriter, key string, ws *int64) bool {
 
 // handleListRows serves GET /api/rows?workspace=&prefix=: the caller's live
 // rows of the scope whose key starts with prefix, ordered by key.
-func (s *server) handleListRows(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleListRows(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	ws, ok := s.rowScope(w, r, u.ID)
 	if !ok {
 		return
@@ -79,11 +76,8 @@ func (s *server) handleListRows(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleGetRow serves GET /api/rows/{key}?workspace=: the live row, or 404.
-func (s *server) handleGetRow(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleGetRow(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	ws, ok := s.rowScope(w, r, u.ID)
 	if !ok {
 		return
@@ -106,11 +100,8 @@ func (s *server) handleGetRow(w http.ResponseWriter, r *http.Request) {
 
 // handlePutRow serves PUT /api/rows/{key}?workspace= with the value (any JSON
 // document) as the body: the stored row, versioned up, a tombstone revived.
-func (s *server) handlePutRow(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handlePutRow(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	ws, ok := s.rowScope(w, r, u.ID)
 	if !ok {
 		return
@@ -148,11 +139,8 @@ func (s *server) handlePutRow(w http.ResponseWriter, r *http.Request) {
 
 // handleDeleteRow serves DELETE /api/rows/{key}?workspace=: the row is
 // tombstoned (204); a missing or deleted row is 404.
-func (s *server) handleDeleteRow(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleDeleteRow(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	ws, ok := s.rowScope(w, r, u.ID)
 	if !ok {
 		return

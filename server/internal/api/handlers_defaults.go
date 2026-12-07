@@ -97,10 +97,7 @@ func readApply(w http.ResponseWriter, r *http.Request) ([]string, bool, bool) {
 }
 
 // handleAdminGetDefaults serves GET /api/admin/defaults.
-func (s *server) handleAdminGetDefaults(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *studyAPI) handleAdminGetDefaults(w http.ResponseWriter, r *http.Request) {
 	p, err := defaults.Server(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
@@ -110,11 +107,8 @@ func (s *server) handleAdminGetDefaults(w http.ResponseWriter, r *http.Request) 
 }
 
 // handleAdminPutDefaults serves PUT /api/admin/defaults {profile}.
-func (s *server) handleAdminPutDefaults(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleAdminPutDefaults(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	p, ok := readProfile(w, r)
 	if !ok {
 		return
@@ -128,11 +122,8 @@ func (s *server) handleAdminPutDefaults(w http.ResponseWriter, r *http.Request) 
 
 // handleAdminApplyDefaults serves POST /api/admin/defaults/apply: the
 // server profile to every active account, for the chosen fields.
-func (s *server) handleAdminApplyDefaults(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleAdminApplyDefaults(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	fields, preview, ok := readApply(w, r)
 	if !ok {
 		return
@@ -188,10 +179,7 @@ func (s *server) applyGroupDefaults(w http.ResponseWriter, r *http.Request, acto
 }
 
 // handleAdminGetGroupDefaults serves GET /api/admin/groups/{id}/defaults.
-func (s *server) handleAdminGetGroupDefaults(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *studyAPI) handleAdminGetGroupDefaults(w http.ResponseWriter, r *http.Request) {
 	id, ok := s.adminGroupID(w, r)
 	if !ok {
 		return
@@ -200,11 +188,8 @@ func (s *server) handleAdminGetGroupDefaults(w http.ResponseWriter, r *http.Requ
 }
 
 // handleAdminPutGroupDefaults serves PUT /api/admin/groups/{id}/defaults.
-func (s *server) handleAdminPutGroupDefaults(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleAdminPutGroupDefaults(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := s.adminGroupID(w, r)
 	if !ok {
 		return
@@ -213,11 +198,8 @@ func (s *server) handleAdminPutGroupDefaults(w http.ResponseWriter, r *http.Requ
 }
 
 // handleAdminApplyGroupDefaults serves POST /api/admin/groups/{id}/defaults/apply.
-func (s *server) handleAdminApplyGroupDefaults(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleAdminApplyGroupDefaults(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := s.adminGroupID(w, r)
 	if !ok {
 		return
@@ -226,40 +208,28 @@ func (s *server) handleAdminApplyGroupDefaults(w http.ResponseWriter, r *http.Re
 }
 
 // handleGroupDefaults serves GET /api/groups/{id}/defaults (group admins).
-func (s *server) handleGroupDefaults(w http.ResponseWriter, r *http.Request) {
-	_, id, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *studyAPI) handleGroupDefaults(w http.ResponseWriter, r *http.Request) {
+	id := groupOf(r)
 	s.writeGroupDefaults(w, r, id)
 }
 
 // handlePutGroupDefaults serves PUT /api/groups/{id}/defaults (group admins).
-func (s *server) handlePutGroupDefaults(w http.ResponseWriter, r *http.Request) {
-	u, id, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *studyAPI) handlePutGroupDefaults(w http.ResponseWriter, r *http.Request) {
+	u, id := userOf(r), groupOf(r)
 	s.putGroupDefaults(w, r, u.ID, id)
 }
 
 // handleApplyGroupDefaults serves POST /api/groups/{id}/defaults/apply
 // (group admins): their group's defaults to its active members.
-func (s *server) handleApplyGroupDefaults(w http.ResponseWriter, r *http.Request) {
-	u, id, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *studyAPI) handleApplyGroupDefaults(w http.ResponseWriter, r *http.Request) {
+	u, id := userOf(r), groupOf(r)
 	s.applyGroupDefaults(w, r, u.ID, id)
 }
 
 // handleMyDefaultDecks serves GET /api/account/default-decks: the decks a
 // default granted the caller that their client has not copied yet.
-func (s *server) handleMyDefaultDecks(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleMyDefaultDecks(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	list, err := defaults.PendingDecks(r.Context(), s.db, u.ID)
 	if err != nil {
 		writeInternal(w, r)
@@ -272,11 +242,8 @@ func (s *server) handleMyDefaultDecks(w http.ResponseWriter, r *http.Request) {
 // {workspaceId, key}: the client copied the deck (or could not: the pack
 // is not installed); it is not offered again. 404 for no such pending
 // grant of the caller (another user's workspace included).
-func (s *server) handleDefaultDeckDone(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleDefaultDeckDone(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in struct {
 		WorkspaceID int64  `json:"workspaceId"`
 		Key         string `json:"key"`

@@ -121,11 +121,8 @@ func (s *server) recordAICalls(ctx context.Context, userID int64, kind, provider
 }
 
 // handleJournalReview serves POST /api/journal/review.
-func (s *server) handleJournalReview(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleJournalReview(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req struct {
 		WorkspaceID int64  `json:"workspaceId"`
 		EntryID     string `json:"entryId"`
@@ -200,11 +197,8 @@ func (s *server) handleJournalReview(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleJournalSuggestions serves POST /api/journal/suggestions.
-func (s *server) handleJournalSuggestions(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleJournalSuggestions(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req struct {
 		WorkspaceID int64 `json:"workspaceId"`
 	}
@@ -248,11 +242,8 @@ func (s *server) handleJournalSuggestions(w http.ResponseWriter, r *http.Request
 }
 
 // handleJournalCapabilities serves GET /api/journal/capabilities?workspace=.
-func (s *server) handleJournalCapabilities(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleJournalCapabilities(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, err := strconv.ParseInt(r.URL.Query().Get("workspace"), 10, 64)
 	if err != nil {
 		writeError(w, http.StatusBadRequest, "bad_request", "workspace must be an integer.")
