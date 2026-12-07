@@ -2,6 +2,9 @@ package offlinedict
 
 import (
 	"context"
+	"encoding/json"
+	"os"
+	"path/filepath"
 	"testing"
 	"time"
 
@@ -11,7 +14,9 @@ import (
 // TestRealPackSizes builds the offline files of the shipped dictionaries (plugins/data: CC-CEDICT, JMdict and
 // KANJIDIC2, whole) and logs their sizes; the numbers are the plan's sizes table
 // (docs/superpowers/plans/2026-12-07-455-offline.md). It holds the limits the device side is designed for: about 1
-// MiB per chunk, and downloads within twice the plan's estimates.
+// MiB per chunk, and downloads within twice the plan's estimates. With QINQIN_OFFLINE_FILES_OUT set to a directory it
+// also writes each file there (<pack>/<n>.ndjson.gz and <pack>/chunks.json), for the web's measure of the space the
+// files take on a device (apps/web/src/lib/offline/deviceSize.real.test.ts, QINQIN_OFFLINE_FILES).
 func TestRealPackSizes(t *testing.T) {
 	cases := []struct {
 		pack     string
@@ -44,6 +49,25 @@ func TestRealPackSizes(t *testing.T) {
 			}
 			t.Logf("%s: %d entries, NDJSON %d bytes, download %d bytes in %d chunks (largest %d); import %v, build %v",
 				c.pack, cur.items, plain, cur.bytes, len(cur.chunks), largest, imported.Round(time.Millisecond), took.Round(time.Millisecond))
+			if out := os.Getenv("QINQIN_OFFLINE_FILES_OUT"); out != "" {
+				dir := filepath.Join(out, c.pack)
+				if err := os.MkdirAll(dir, 0o755); err != nil {
+					t.Fatal(err)
+				}
+				for i := range cur.chunks {
+					raw, err := os.ReadFile(filepath.Join(w.store.revisionDir(dictionarySubject(id), cur.revision), chunkName(i)))
+					if err != nil {
+						t.Fatal(err)
+					}
+					if err := os.WriteFile(filepath.Join(dir, chunkName(i)), raw, 0o644); err != nil {
+						t.Fatal(err)
+					}
+				}
+				meta, _ := json.Marshal(map[string]any{"pack": c.pack, "entries": cur.items, "bytes": cur.bytes, "chunks": cur.chunks})
+				if err := os.WriteFile(filepath.Join(dir, "chunks.json"), meta, 0o644); err != nil {
+					t.Fatal(err)
+				}
+			}
 			if cur.bytes > c.maxBytes {
 				t.Errorf("download %d bytes, more than %d", cur.bytes, c.maxBytes)
 			}
