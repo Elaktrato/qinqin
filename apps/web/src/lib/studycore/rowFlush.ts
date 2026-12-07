@@ -9,7 +9,8 @@
 // of the server's current second: a row written in the same second as the pull only shows in a later one. So a
 // decision's pull starts at least SETTLE_MS after the moment it must cover (contract `reads`): the flush's start for the
 // first decision on a row that is not a deletion, and the arrival of the answer after a skipped push. The wait is at
-// most a second per pull and happens only while queued card writes are sent. What it cannot close: a write that lands
+// most a second per pull and happens only while queued card writes are sent and the server answers: a flush first
+// pulls at once, so an unreachable server stops it without a wait. What it cannot close: a write that lands
 // between the pull and the push in the same second is not seen and loses to the push as a plain last write (the server
 // compares edit times to the second); see the plan's record of the #455 follow-ups.
 
@@ -70,15 +71,8 @@ interface Pulled {
 	readAt: number | null;
 }
 
-/** pullCovering makes the held rows cover `moment` (readDue), waiting first when needed. false: stop the flush. */
-async function pullCovering(deps: RowFlushDeps, workspaceId: number, pulled: Pulled, moment: number | null): Promise<boolean> {
-	let due = readDue(pulled.readAt, moment, deps.now());
-	// A timer may fire a little before the clock agrees: wait again until it does.
-	while (due !== null && due > 0) {
-		await deps.wait(due);
-		due = readDue(pulled.readAt, moment, deps.now());
-	}
-	if (due === null) return true;
+/** pullNow reads the workspace's rows with a round of its own. false: no answer, stop the flush. */
+async function pullNow(deps: RowFlushDeps, workspaceId: number, pulled: Pulled): Promise<boolean> {
 	if (!deps.study.deps.alive()) return false;
 	pulled.readAt = deps.now();
 	try {
@@ -87,6 +81,24 @@ async function pullCovering(deps: RowFlushDeps, workspaceId: number, pulled: Pul
 		return false;
 	}
 	return true;
+}
+
+/** pullCovering makes the held rows cover `moment` (readDue), waiting first when needed. false: stop the flush. */
+async function pullCovering(deps: RowFlushDeps, workspaceId: number, pulled: Pulled, moment: number | null): Promise<boolean> {
+	let due = readDue(pulled.readAt, moment, deps.now());
+	if (due === null) return true;
+	// Nothing pulled yet: a pull now first, so a server that cannot be reached stops the flush without a wait.
+	if (due > 0 && pulled.readAt === null) {
+		if (!(await pullNow(deps, workspaceId, pulled))) return false;
+		due = readDue(pulled.readAt, moment, deps.now());
+		if (due === null) return true;
+	}
+	// A timer may fire a little before the clock agrees: wait again until it does.
+	while (due > 0) {
+		await deps.wait(due);
+		due = readDue(pulled.readAt, moment, deps.now()) ?? 0;
+	}
+	return pullNow(deps, workspaceId, pulled);
 }
 
 async function flushOne(deps: RowFlushDeps, item: RowItem, pulled: Pulled, start: number): Promise<Outcome> {
