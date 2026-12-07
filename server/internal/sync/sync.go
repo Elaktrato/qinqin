@@ -94,6 +94,17 @@ type PushResult struct {
 	// wrong scope (keyed.Check); they are not applied, the rest of the push
 	// is.
 	DataRefused int `json:"dataRefused"`
+	// Skipped names every row counted in DataSkipped (contract 158, #455): a typed row by its collection and id, a
+	// keyed row as collection "rows" and its key. A client merges the queued rows it names again or drops them. Never
+	// nil: an answer always carries the list.
+	Skipped []SkippedRow `json:"skipped"`
+}
+
+// SkippedRow is one row a push did not apply because the server holds a newer write (or the deletion found nothing
+// to delete).
+type SkippedRow struct {
+	Collection string `json:"collection"`
+	ID         string `json:"id"`
 }
 
 // typedItem is one decoded typed push item and its edit.
@@ -188,7 +199,7 @@ func Push(ctx context.Context, sqlDB *sql.DB, userID int64, body PushBody) (Push
 		}
 	}
 
-	var res PushResult
+	res := PushResult{Skipped: []SkippedRow{}}
 	if len(evts) > 0 {
 		accepted, dups, err := events.Append(ctx, sqlDB, evts)
 		if err != nil {
@@ -209,6 +220,7 @@ func Push(ctx context.Context, sqlDB *sql.DB, userID int64, body PushBody) (Push
 			res.DataAccepted++
 		} else {
 			res.DataSkipped++
+			res.Skipped = append(res.Skipped, SkippedRow{Collection: "rows", ID: row.Key})
 		}
 	}
 	for _, it := range typed {
@@ -218,6 +230,7 @@ func Push(ctx context.Context, sqlDB *sql.DB, userID int64, body PushBody) (Push
 		}
 		if outcome == study.Skipped {
 			res.DataSkipped++
+			res.Skipped = append(res.Skipped, SkippedRow{Collection: string(it.row.Family()), ID: it.row.Identity()})
 		} else {
 			res.DataAccepted++ // applied, or equal content that needed no write
 		}
