@@ -5,26 +5,23 @@
 // (docs/wiki/Development.md, "Rendering screenshots in CI").
 //
 // Stable the way the screenshot baselines are (e2e/screenshots/baselines.spec.ts): one learner per worker with a
-// fixed name, the theme set through the appearance row, the page clock started at a fixed instant and every seeded
-// date counted back from it, Math.random seeded, reduced motion, no service worker, the web font awaited; at capture
+// fixed name, the theme set through the appearance row, the page clock pinned and every seeded date counted back
+// from it (demo.ts), Math.random seeded, reduced motion, no service worker, the web font awaited; at capture
 // animations are stopped, the caret hidden and the CJK fallback fonts pinned (screenshots/capture.css).
 //
-// Demo data only: the fixture packs, a few hand-written demo words with levels (fixtures/readme, CC0), the opening
-// of Lu Xun's 故乡 (public domain), a made-up learner and the fake AI's journal review.
+// Demo data only (demo.ts): the bundled Chinese packs, the opening of Lu Xun's 故乡 (public domain) and a made-up
+// learner with ten weeks of history.
 
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
-import { Api, login, sessionState, ulid } from '../support/api';
-import { fixtureReadme, webRoot } from '../support/build';
+import { sessionState } from '../support/api';
+import { scratchDir, webRoot } from '../support/build';
 import { test as base, expect, seedRandom, type Learner } from '../support/fixtures';
 import { centreOf, pointAt } from '../support/pointer';
 import { startServer, type RunningServer } from '../support/server';
-import { addBook, settled } from '../support/study';
+import { HOMETOWN, NOW, readmeTemplate, seedDemo } from './demo';
 
-/** The instant every page's clock starts at, as in the baselines (a Tuesday morning in UTC, the suite's time zone). */
-const NOW = new Date('2026-12-01T09:30:00Z').getTime();
-const DAY = 86_400_000;
 const SEED = 402;
 const THEME = { id: 'qinqin-night', scheme: 'dark' } as const;
 
@@ -36,140 +33,66 @@ const CAPTURE_CSS = readFileSync(join(webRoot, 'e2e', 'screenshots', 'capture.cs
 const desktop = (width: number, height: number) => ({ viewport: { width, height }, isMobile: false, hasTouch: false });
 const phone = (height: number) => ({ viewport: { width: 360, height }, isMobile: true, hasTouch: true });
 
-/** The opening of 故乡 (Lu Xun, 1921; public domain). */
-const HOMETOWN = [
-	'我冒了严寒，回到相隔二千余里，别了二十余年的故乡去。',
-	'时候既然是深冬；渐近故乡时，天气又阴晦了，冷风吹进船舱中，呜呜的响，从篷隙向外一望，苍黄的天底下，远近横着几个萧索的荒村，没有一些活气。我的心禁不住悲凉起来了。',
-	'阿！这不是我二十年来时时记得的故乡？',
-	'我所记得的故乡全不如此。我的故乡好得多了。但要我记起他的美丽，说出他的佳处来，却又没有影像，没有言辞了。仿佛也就如此。于是我自己解释说：故乡本也如此，——虽然没有进步，也未必有如我所感的悲凉，这只是我自己心情的改变罢了，因为我这次回乡，本没有什么好心绪。',
-	'我这次是专为了别他而来的。我们多年聚族而居的老屋，已经公同卖给别姓了，交屋的期限，只在本年，所以必须赶在正月初一以前，永别了熟识的老屋，而且远离了熟识的故乡，搬家到我在谋食的异地去。'
-];
-
-/** Words studied for months, and 好, the one new card the session shows. */
-const STUDIED = ['你好', '学习', '中国', '鸡', '喝', '严寒', '故乡', '天气', '美丽', '心情', '深冬'];
-const NEW_CARD = '好';
-
-/** Three journal entries; the newest is reviewed by the fake AI (one mistake per sentence). */
-const JOURNAL = [
-	{ daysAgo: 21, title: '第一次做饺子', text: '今天我第一次做饺子。饺子不太好看，可是很好吃。' },
-	{ daysAgo: 17, title: '我的新工作', text: '我开始了新的工作。同事们都很友好，我很高兴。' },
-	{
-		daysAgo: 15,
-		title: '周末去爬山',
-		text: '上个周末我和朋友们去爬山了。天气很好，但是山很高，我们爬了三个小时才到了山顶。在山顶上我们看见了一个很漂亮的风景。下山的时候，我的朋友把脚扭伤了，所以我们走得很慢。'
-	}
-];
-
 interface Demo extends Learner {
 	bookId: number;
 	journalId: string;
 }
 
-/** A small deterministic generator: the same history on every run. */
-function generator(seed: number): () => number {
-	let a = seed >>> 0;
-	return () => {
-		a = (Math.imul(a, 1664525) + 1013904223) >>> 0;
-		return a / 4294967296;
-	};
+/** The page's clock, random numbers and workspace (Chinese), before the first navigation. */
+async function pin(page: Page, learner: Learner): Promise<void> {
+	await page.clock.setSystemTime(new Date(NOW));
+	await seedRandom(page, SEED);
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
 }
 
 /**
- * The demo history, every date counted back from NOW: a dozen words studied over thirteen weeks (each last
- * reviewed one to three days ago, so none is due), 好 as the one new card, reading time on most days, three
- * journal entries and the fake AI's review of the newest.
+ * One learner per worker, always called `mei`, with the demo history, on a server that holds the bundled Chinese
+ * packs and nothing of the suite's fixtures. The milestones the history reached are dismissed once, as a learner
+ * would, so the card is not in the shots.
  */
-async function seedDemo(learner: Learner): Promise<Demo> {
-	const ws = learner.workspaces.zh;
-	const random = generator(SEED);
-	const bookId = await addBook(learner, 'zh', '故乡', HOMETOWN);
-
-	const events: unknown[] = [];
-	const event = (ts: number, type: string, payload: unknown) =>
-		events.push({ id: ulid(ts), workspaceId: ws, device: 'readme', ts: new Date(ts).toISOString(), type, payload });
-
-	const cards = [];
-	const stamp = new Date(NOW).toISOString();
-	for (const [i, written] of [...STUDIED, NEW_CARD].entries()) {
-		const entryId = await learner.entryId('zh', written);
-		const id = `c-vocab-${entryId}`;
-		const isNew = written === NEW_CARD;
-		const start = 90 - i * 3;
-		cards.push({
-			workspaceId: ws,
-			id,
-			kind: 'vocab',
-			entryId,
-			written,
-			entryKind: null,
-			sentenceId: null,
-			skipKinds: [],
-			deckIds: ['general'],
-			createdAt: new Date(NOW - (isNew ? 2 : start + 1) * DAY + i * 1000).toISOString(),
-			extra: {},
-			updatedAt: stamp,
-			deletedAt: null
-		});
-		if (isNew) continue;
-		// Spaced reviews from the start, then a last one one to three days ago: well learnt, not due today.
-		const days = [start, start - 2, start - 6, start - 14, start - 30, start - 55].filter((d) => d > 3);
-		days.push(1 + (i % 3));
-		for (const [k, d] of days.entries()) {
-			const ts = NOW - d * DAY - 3600_000 - Math.floor(random() * 8 * 3600_000);
-			event(ts, 'review', { cardId: id, mode: 'vocab', grade: k === days.length - 1 ? 4 : 3 });
-		}
-	}
-	// Reading time on most of the last thirteen weeks' days.
-	for (let d = 90; d >= 1; d--) {
-		if (random() < 0.3) continue;
-		event(NOW - d * DAY + 8 * 3600_000, 'read', { bookId, seconds: 300 + Math.floor(random() * 1500) });
-	}
-	await learner.api.post('/api/sync/push', { cards, events });
-	await settled(learner, ws, cards.map((c) => c.id), false);
-
-	// The fake AI provider (QINQIN_AI_PROVIDER=fake) never calls out; the key is the suite's made-up test key.
-	await learner.api.call('PUT', '/api/ai/keys/anthropic', { key: 'sk-fake-good-key-e2e01' });
-	let journalId = '';
-	for (const [i, entry] of JOURNAL.entries()) {
-		const ts = NOW - entry.daysAgo * DAY + i;
-		journalId = ulid(ts);
-		const date = new Date(ts).toISOString().slice(0, 10);
-		await learner.api.call('PUT', `/api/journal/entries/${journalId}?workspace=${ws}`, { date, title: entry.title, text: entry.text, source: 'typed' });
-	}
-	await learner.api.post('/api/journal/review', { workspaceId: ws, entryId: journalId });
-	return { ...learner, bookId, journalId };
-}
-
-/** One learner per worker, always called `mei`, with the demo history; the server also holds fixtures/readme. */
 const test = base.extend<{}, { server: RunningServer; demo: Demo }>({
 	server: [
 		async ({}, use, workerInfo) => {
-			const server = await startServer(workerInfo.project.outputDir, `readme-w${workerInfo.workerIndex}`, { seed: fixtureReadme });
-			await use(server);
-			await server.stop();
+			const work = scratchDir('qinqin-readme-');
+			try {
+				const template = readmeTemplate(process.env.QINQIN_E2E_BIN!, work);
+				const server = await startServer(workerInfo.project.outputDir, `readme-w${workerInfo.workerIndex}`, { template });
+				await use(server);
+				await server.stop();
+			} finally {
+				rmSync(work, { recursive: true, force: true });
+			}
 		},
-		{ scope: 'worker', timeout: 60_000 }
+		{ scope: 'worker', timeout: 240_000 }
 	],
 	demo: [
-		async ({ server, admin }, use) => {
+		async ({ server, admin, browser }, use) => {
 			const username = 'mei';
 			const password = 'readme-Passw0rd!';
 			await admin.post('/api/auth/register', { username, password });
-			const api = new Api(server.url, await login(server.url, username, password));
-			const list = await api.get<{ id: number; language: string }[]>('/api/workspaces');
-			const workspaces = Object.fromEntries(list.map((w) => [w.language, w.id]));
-			const entryId = async (language: string, written: string) => {
-				const hits = await api.get<{ id: number; written: string }[]>(`/api/search?q=${encodeURIComponent(written)}&lang=${language}`);
-				const hit = hits.find((h) => h.written === written);
-				if (!hit) throw new Error(`no ${language} entry ${written} in the packs`);
-				return hit.id;
-			};
+			const data = await seedDemo(server.url, username, password, THEME);
 			const browserState = await sessionState(server.url, username, password);
-			// qinqin Night in the dark slot, accent null: the theme's own default, cyan.
-			await api.call('PUT', '/api/rows/appearance', { version: 1, mode: THEME.scheme, [THEME.scheme]: { theme: THEME.id, accent: null } });
-			await use(await seedDemo({ username, password, api, workspaces, entryId, browserState }));
+			const demo: Demo = { username, password, browserState, ...data };
+
+			const context = await browser.newContext({ baseURL: server.url, storageState: browserState, colorScheme: THEME.scheme, timezoneId: 'UTC', locale: 'en-US', serviceWorkers: 'block' });
+			try {
+				const page = await context.newPage();
+				await pin(page, demo);
+				await page.goto('/');
+				const dismiss = page.getByRole('button', { name: 'Dismiss' });
+				await dismiss.click();
+				await expect(dismiss).toHaveCount(0);
+				await page.waitForLoadState('networkidle');
+				await page.reload();
+				await expect(page.getByRole('heading', { level: 1 }).first()).toBeAttached();
+				await page.waitForLoadState('networkidle');
+				await expect(page.getByRole('button', { name: 'Dismiss' })).toHaveCount(0);
+			} finally {
+				await context.close();
+			}
+			await use(demo);
 		},
-		{ scope: 'worker', timeout: 120_000 }
+		{ scope: 'worker', timeout: 180_000 }
 	],
 	learner: async ({ demo }, use) => {
 		await use(demo);
@@ -187,9 +110,7 @@ async function usePhoneNavigation(learner: Learner, mode: 'bar' | 'drawer'): Pro
 /** The navigation row, the page's clock, random numbers and workspace (Chinese), before the first navigation. */
 async function prepare(page: Page, learner: Learner, mode: 'bar' | 'drawer' = 'bar'): Promise<void> {
 	await usePhoneNavigation(learner, mode);
-	await page.clock.setSystemTime(new Date(NOW));
-	await seedRandom(page, SEED);
-	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
+	await pin(page, learner);
 }
 
 /** Waits for the theme, the network and the fonts, then writes `<name>-qinqin-night.png`. */
@@ -224,26 +145,34 @@ test.describe('1440', () => {
 		await page.goto('/study');
 		await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
 		await expect(page).toHaveURL(/\/study\/session$/);
-		await expect(page.getByRole('article', { name: /^Recognise card$/ })).toContainText(NEW_CARD);
+		await expect(page.getByRole('article', { name: /^Recognise card$/ })).toBeVisible();
 		await page.getByRole('button', { name: 'Show answer' }).click();
 		await expect(page.getByRole('button', { name: /^Good\b/ })).toBeVisible();
 		await capture(page, 'session-1440');
 	});
 
+	// 响 is a word of one entry: its popup fits under the 26rem cap without scrolling, so the shot shows all of it.
+	// A two-character word (严寒) adds its first character's entry below and the popup scrolls inside, which a
+	// still picture shows as an entry cut at the bottom edge.
 	test('reader: a word of 故乡 with its lookup popup', async ({ page, learner }) => {
 		await prepare(page, learner);
 		await page.goto(`/reader/book/${(learner as Demo).bookId}/0`);
-		const paragraph = page.getByText(HOMETOWN[0]);
+		const paragraph = page.getByText(HOMETOWN[1]);
 		await expect(paragraph).toBeVisible();
-		await pointAt(page, paragraph, '严');
-		await expect(page.getByRole('dialog', { name: /严寒/ })).toContainText('severe cold');
+		await pointAt(page, paragraph, '响');
+		const popup = page.getByRole('dialog', { name: /响/ });
+		await expect(popup).toContainText('echo');
+		await page.waitForLoadState('networkidle');
+		const fit = await popup.evaluate((el) => ({ scroll: el.scrollHeight, client: el.clientHeight, bottom: el.getBoundingClientRect().bottom, viewport: innerHeight }));
+		expect(fit.scroll, `the popup scrolls inside (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.client + 1);
+		expect(fit.bottom, `the popup leaves the viewport (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.viewport);
 		await capture(page, 'reader-1440');
 	});
 
 	test('journal: an entry reviewed, the corrections in the right margin', async ({ page, learner }) => {
 		await prepare(page, learner);
 		await page.goto(`/journal/e/${(learner as Demo).journalId}`);
-		await expect(page.getByRole('complementary')).toContainText(/\d+ mistakes?/);
+		await expect(page.getByRole('complementary')).toContainText(/3 mistakes/);
 		await capture(page, 'journal-1440');
 	});
 
@@ -297,7 +226,7 @@ test.describe('360 × 900', () => {
 		const box = await paragraph.boundingBox();
 		expect(box, 'the paragraph is rendered').not.toBeNull();
 		await paragraph.tap({ position: { x: word.x - box!.x, y: word.y - box!.y } });
-		await expect(page.getByRole('dialog', { name: /严寒/ })).toContainText('severe cold');
+		await expect(page.getByRole('dialog', { name: /严寒/ })).toContainText('bitter cold');
 		await capture(page, 'reader-sheet-360');
 	});
 
@@ -307,6 +236,9 @@ test.describe('360 × 900', () => {
 		await expect(heading(page)).toBeAttached();
 		await page.getByRole('button', { name: 'Open menu' }).click();
 		await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Home' })).toBeVisible();
+		// The drawer focuses its first control, whose tooltip would cover the menu: the shot is of the menu at rest.
+		await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+		await expect(page.getByRole('tooltip')).toHaveCount(0);
 		await capture(page, 'drawer-360');
 	});
 

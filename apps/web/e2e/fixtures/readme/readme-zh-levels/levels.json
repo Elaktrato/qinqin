@@ -1,8 +1,0 @@
-{
-  "unit": "word",
-  "levels": [
-    {"name": "Demo 2", "entries": ["天气", "美丽", "心情"]},
-    {"name": "Demo 5", "entries": ["故乡", "深冬", "悲凉"]},
-    {"name": "Demo 6", "entries": ["严寒", "萧索", "荒村"]}
-  ]
-}
