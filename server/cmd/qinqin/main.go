@@ -34,19 +34,15 @@ import (
 	"syscall"
 	"time"
 
-	"qinqin/internal/api"
 	"qinqin/internal/config"
 	"qinqin/internal/db"
-	"qinqin/internal/inactivity"
 	"qinqin/internal/lang"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/library/sources"
 	"qinqin/internal/library/sources/aozora"
 	"qinqin/internal/library/sources/graded"
 	"qinqin/internal/library/sources/gutenberg"
-	"qinqin/internal/netguard"
 	"qinqin/internal/secheaders"
-	"qinqin/internal/update"
 	"qinqin/internal/webdist"
 )
 
@@ -212,91 +208,15 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	// Background workers live until the HTTP server has stopped.
 	bg, cancelBg := context.WithCancel(context.WithoutCancel(ctx))
 	defer cancelBg()
-	in.bg = bg
+	in.bg, in.stopBg = bg, cancelBg
 	in.startServices(ctx)
 	in.detectOCR(ctx)
 	in.installBundled(ctx)
-	pkgs, pkgsDone := in.pkgs, in.pkgsDone
 	in.settleUpdates(ctx)
-	build, updCfg := in.build, in.updates
-
-	// Browser security headers (#326): HSTS when the public address is https.
-	headerCfg := headerConfig(cfg.PublicURL)
-	if headerCfg.HSTS {
-		log.Printf("headers: Strict-Transport-Security on (QINQIN_PUBLIC_URL is https)")
-	}
-	var apiJobs api.Jobs
-	var metricsLn net.Listener
-	if cfg.Metrics.On() && ctx.Err() == nil {
-		if metricsLn, err = net.Listen("tcp", cfg.Metrics.Addr); err != nil {
-			log.Printf("metrics listen: %v", err)
-			cancelBg()
-			<-in.mailDone
-			<-pkgsDone
-			return fmt.Errorf("QINQIN_METRICS_ADDR: %w", err)
-		}
-		defer metricsLn.Close()
-	}
-	if ctx.Err() != nil {
-		log.Printf("shutting down: stopped during startup, before listening")
-	} else if ln, err := listen(); err != nil {
-		log.Printf("listen: %v", err)
-		cancelBg()
-		<-in.mailDone
-		<-pkgsDone
+	if err := in.serveHTTP(ctx, listen); err != nil {
 		return err
-	} else {
-		log.Printf("qinqin listening on %s (data: %s)", ln.Addr(), data)
-		var instrument func(http.Handler) http.Handler
-		var stopMetrics func()
-		if metricsLn != nil {
-			reg := newMetricsRegistry(sqlDB, data, in.mail)
-			instrument = reg.Instrument
-			msrv := newMetricsServer(reg.Handler(cfg.Metrics.Token))
-			stopMetrics = serveMetrics(msrv, metricsLn, cfg.Metrics.Token != "", log.Printf)
-		}
-		handler := api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(in.ai), api.WithMail(in.mail), api.WithPush(cfg.VAPIDSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicy(cfg.ImportAllowPrivate, log.Printf)), api.WithSecrets(cfg.Secrets.Current, cfg.Secrets.Previous), api.WithTokenPolicy(in.tokens), api.WithOCR(in.tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithOIDCPolicy(oidcPolicy(cfg.OIDCAllowPrivate, log.Printf)), api.WithInactivity(inactivity.DefaultEvery), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(cfg.TrustedProxies), api.WithExtensionOrigins(cfg.ExtensionOrigins), api.WithPublicURL(cfg.PublicURL), api.WithCommonPasswords(cfg.CommonPasswords), api.WithPackages(pkgs), api.WithPackRoots(in.roots), api.WithBuild(build), api.WithUpdateChecker(update.NewChecker(update.Config{Token: cfg.Update.Token})), api.WithUpdateProvider(update.NewProvider(updCfg), update.ParseImage(cfg.Update.Image)), api.WithReseeder(&bundledReseeder{db: sqlDB, dataDir: data, roots: in.roots, onChange: pkgs.PackChanged}), api.WithOffsite(in.offsite), api.WithMaintenance(cfg.Maintenance), api.WithDoctorSettings(cfg.Doctor))
-		// Scheduled off-site backups (#233): checked every minute once the
-		// API has given the runner its backup slot; they stop with bg.
-		in.runJanitor(func() { in.offsite.Run(bg, time.Minute) })
-		srv := newHTTPServer(instrumented(instrument, rootHandler(webdist.Dist, handler, headerCfg)))
-		if err := runHTTP(ctx, srv, ln, httpGrace, log.Printf); err != nil {
-			log.Printf("%v", err)
-		}
-		if stopMetrics != nil {
-			stopMetrics()
-		}
 	}
-	if shutdownHooks.afterHTTP != nil {
-		shutdownHooks.afterHTTP(in.mailDone, pkgsDone)
-	}
-
-	cancelBg()
-	deadline := time.Now().Add(backgroundGrace)
-	waitStep("mail queue", in.mailDone, deadline, log.Printf)
-	if n := in.mail.Pending(); n > 0 {
-		log.Printf("mail: %d queued mail(s) not sent", n)
-	}
-	waitStep("package builder", pkgsDone, deadline, log.Printf)
-	jobsDone := make(chan struct{})
-	go func() {
-		apiJobs.Wait()
-		close(jobsDone)
-	}()
-	waitStep("background jobs", jobsDone, deadline, log.Printf)
-	janitorsDone := make(chan struct{})
-	go func() {
-		in.janitors.Wait()
-		close(janitorsDone)
-	}()
-	waitStep("janitors", janitorsDone, deadline, log.Printf)
-	if shutdownHooks.afterJobs != nil {
-		shutdownHooks.afterJobs(sqlDB)
-	}
-	if err := closeDB(); err != nil {
-		log.Printf("close database: %v", err)
-	}
-	log.Printf("shutdown complete")
+	in.shutdown(closeDB)
 	return nil
 }
 

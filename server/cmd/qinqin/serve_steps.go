@@ -3,7 +3,10 @@ package main
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"log"
+	"net"
+	"net/http"
 	"os"
 	"path/filepath"
 	"strings"
@@ -16,16 +19,19 @@ import (
 	"qinqin/internal/auth"
 	"qinqin/internal/config"
 	"qinqin/internal/datapkg"
+	"qinqin/internal/inactivity"
 	"qinqin/internal/journal"
 	"qinqin/internal/lemmapack"
 	"qinqin/internal/mail"
 	"qinqin/internal/maintenance"
+	"qinqin/internal/netguard"
 	"qinqin/internal/notify"
 	"qinqin/internal/offsite"
 	"qinqin/internal/packs"
 	"qinqin/internal/permissions"
 	"qinqin/internal/reminders"
 	"qinqin/internal/update"
+	"qinqin/internal/webdist"
 )
 
 // instance is what serve's wiring steps build and the later steps use (#420).
@@ -34,9 +40,10 @@ type instance struct {
 	data  string
 	roots []string // the seed roots ($QINQIN_PACKS or plugins/data and its siblings), read once
 	db    *sql.DB
-	// bg is the background workers' context: cancelled only once the HTTP
-	// server has stopped.
-	bg context.Context
+	// bg is the background workers' context: cancelled (stopBg) only once
+	// the HTTP server has stopped.
+	bg     context.Context
+	stopBg context.CancelFunc
 
 	// janitors are the workers that stop with bg; serve waits for them
 	// before it closes the database.
@@ -53,6 +60,7 @@ type instance struct {
 	pkgsDone <-chan struct{} // closed once the package builder stopped
 	build    api.Build
 	updates  update.ProviderConfig
+	apiJobs  api.Jobs // the API's background jobs (stage sweeper, staged imports, restores)
 }
 
 // runJanitor runs fn as one of the janitors.
@@ -208,4 +216,135 @@ func (in *instance) settleUpdates(ctx context.Context) {
 	if err := update.SettleAttempts(ctx, in.db, in.build.Version, time.Now()); err != nil {
 		log.Printf("update: settle the update log: %v", err)
 	}
+}
+
+// serveHTTP serves the API and the web app until ctx ends: the metrics
+// listener first (when configured; a failure to open it stops the start),
+// then the main listener. A start stopped by a signal before listening
+// returns nil without listening; a failed listener stops the background
+// workers and returns its error.
+func (in *instance) serveHTTP(ctx context.Context, listen func() (net.Listener, error)) error {
+	cfg := in.cfg
+	// Browser security headers (#326): HSTS when the public address is https.
+	headerCfg := headerConfig(cfg.PublicURL)
+	if headerCfg.HSTS {
+		log.Printf("headers: Strict-Transport-Security on (QINQIN_PUBLIC_URL is https)")
+	}
+	var metricsLn net.Listener
+	if cfg.Metrics.On() && ctx.Err() == nil {
+		var err error
+		if metricsLn, err = net.Listen("tcp", cfg.Metrics.Addr); err != nil {
+			log.Printf("metrics listen: %v", err)
+			in.stopWorkers()
+			return fmt.Errorf("QINQIN_METRICS_ADDR: %w", err)
+		}
+		defer metricsLn.Close()
+	}
+	if ctx.Err() != nil {
+		log.Printf("shutting down: stopped during startup, before listening")
+		return nil
+	}
+	ln, err := listen()
+	if err != nil {
+		log.Printf("listen: %v", err)
+		in.stopWorkers()
+		return err
+	}
+	log.Printf("qinqin listening on %s (data: %s)", ln.Addr(), in.data)
+	var instrument func(http.Handler) http.Handler
+	var stopMetrics func()
+	if metricsLn != nil {
+		reg := newMetricsRegistry(in.db, in.data, in.mail)
+		instrument = reg.Instrument
+		msrv := newMetricsServer(reg.Handler(cfg.Metrics.Token))
+		stopMetrics = serveMetrics(msrv, metricsLn, cfg.Metrics.Token != "", log.Printf)
+	}
+	handler := api.New(in.db, in.data, librarySources(in.data, in.db), in.apiOptions()...)
+	// Scheduled off-site backups (#233): checked every minute once the
+	// API has given the runner its backup slot; they stop with bg.
+	in.runJanitor(func() { in.offsite.Run(in.bg, time.Minute) })
+	srv := newHTTPServer(instrumented(instrument, rootHandler(webdist.Dist, handler, headerCfg)))
+	if err := runHTTP(ctx, srv, ln, httpGrace, log.Printf); err != nil {
+		log.Printf("%v", err)
+	}
+	if stopMetrics != nil {
+		stopMetrics()
+	}
+	return nil
+}
+
+// stopWorkers stops the background workers after a failed start and waits
+// for the mail queue and the package builder.
+func (in *instance) stopWorkers() {
+	in.stopBg()
+	<-in.mailDone
+	<-in.pkgsDone
+}
+
+// apiOptions are the API's services and settings, as the steps before built
+// them.
+func (in *instance) apiOptions() []api.Option {
+	cfg := in.cfg
+	return []api.Option{
+		api.WithAI(in.ai),
+		api.WithMail(in.mail),
+		api.WithPush(cfg.VAPIDSubject, netguard.GuardPolicy{}),
+		api.WithImportPolicy(importPolicy(cfg.ImportAllowPrivate, log.Printf)),
+		api.WithSecrets(cfg.Secrets.Current, cfg.Secrets.Previous),
+		api.WithTokenPolicy(in.tokens),
+		api.WithOCR(in.tess),
+		api.WithStageSweeper(in.bg, 5*time.Minute),
+		api.WithOIDCPolicy(oidcPolicy(cfg.OIDCAllowPrivate, log.Printf)),
+		api.WithInactivity(inactivity.DefaultEvery),
+		api.WithBackgroundGroup(&in.apiJobs),
+		api.WithTrustedProxies(cfg.TrustedProxies),
+		api.WithExtensionOrigins(cfg.ExtensionOrigins),
+		api.WithPublicURL(cfg.PublicURL),
+		api.WithCommonPasswords(cfg.CommonPasswords),
+		api.WithPackages(in.pkgs),
+		api.WithPackRoots(in.roots),
+		api.WithBuild(in.build),
+		api.WithUpdateChecker(update.NewChecker(update.Config{Token: cfg.Update.Token})),
+		api.WithUpdateProvider(update.NewProvider(in.updates), update.ParseImage(cfg.Update.Image)),
+		api.WithReseeder(&bundledReseeder{db: in.db, dataDir: in.data, roots: in.roots, onChange: in.pkgs.PackChanged}),
+		api.WithOffsite(in.offsite),
+		api.WithMaintenance(cfg.Maintenance),
+		api.WithDoctorSettings(cfg.Doctor),
+	}
+}
+
+// shutdown stops what runs once the HTTP server has stopped, in order: the
+// mail queue, the package builder, the API's background jobs, the janitors
+// (sharing backgroundGrace), and last the database (closeDB).
+func (in *instance) shutdown(closeDB func() error) {
+	if shutdownHooks.afterHTTP != nil {
+		shutdownHooks.afterHTTP(in.mailDone, in.pkgsDone)
+	}
+
+	in.stopBg()
+	deadline := time.Now().Add(backgroundGrace)
+	waitStep("mail queue", in.mailDone, deadline, log.Printf)
+	if n := in.mail.Pending(); n > 0 {
+		log.Printf("mail: %d queued mail(s) not sent", n)
+	}
+	waitStep("package builder", in.pkgsDone, deadline, log.Printf)
+	jobsDone := make(chan struct{})
+	go func() {
+		in.apiJobs.Wait()
+		close(jobsDone)
+	}()
+	waitStep("background jobs", jobsDone, deadline, log.Printf)
+	janitorsDone := make(chan struct{})
+	go func() {
+		in.janitors.Wait()
+		close(janitorsDone)
+	}()
+	waitStep("janitors", janitorsDone, deadline, log.Printf)
+	if shutdownHooks.afterJobs != nil {
+		shutdownHooks.afterJobs(in.db)
+	}
+	if err := closeDB(); err != nil {
+		log.Printf("close database: %v", err)
+	}
+	log.Printf("shutdown complete")
 }
