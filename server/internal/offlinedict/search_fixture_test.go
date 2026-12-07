@@ -1,0 +1,121 @@
+package offlinedict
+
+import (
+	"context"
+	"testing"
+
+	"qinqin/internal/lang"
+	"qinqin/internal/lexicon"
+)
+
+// docs/contracts/offline/search.json: the device's search (apps/web/src/lib/offline/search.ts) against the server's.
+// plain holds SearchPlain cases produced by the language packs; cases are searches over the fixture lexicon with the
+// hits lexicon.Store.Search gives ([id, source], best first). A case whose offline member is set is one where the
+// device's whole-word prefix gloss tier (owner ruling 4) answers differently, by design: offline is what it answers.
+// UPDATE_OFFLINE_SEARCH_FIXTURE=1 rewrites the file.
+
+type searchCase struct {
+	Name    string   `json:"name"`
+	Lang    string   `json:"lang"`
+	Query   string   `json:"query"`
+	Kind    string   `json:"kind,omitempty"`
+	Limit   int      `json:"limit,omitempty"`
+	Expect  [][]any  `json:"expect"`
+	Offline *[][]any `json:"offline,omitempty"`
+}
+
+var plainQueries = map[string][]string{
+	"zh": {"zhongguo", "Zhōng Guó", "zhong1 guo2", "ZHONG", "nǚ'ér", "nü3", "nu:3", "lv4", "Xī'ān", "ê", "hǎo ", "", "ㄓㄨㄥ", "中国", "abc123", "zhōngwén"},
+	"ja": {"taberu", "TABERU", "たべる", "タベル", "コーヒー", "koohii", "kōhī", "toukyou", "Tōkyō", "kitte", "matcha", "kanpai", "kampai", "shin'ya",
+		"shinya", "nyuu", "konnichiwa", "KONBANWA", "konnichiha", "ﾄｳｷｮｳ", "まな.ぶ", "abc123", "", "n", "nn", "tsu", "fu", "ja", "wo", "di", "vu",
+		"sempai", "senpai", "x", "  hon  ", "東京", "hon'ya", "chotto", "kyou", "ryokou", "fa"},
+	"es": {"Árbol", "CASA", "niño"},
+}
+
+var searchQueries = []searchCase{
+	{Name: "zh: an exact written form", Lang: "zh", Query: "中国"},
+	{Name: "zh: toneless pinyin, exact then prefix", Lang: "zh", Query: "zhongguo"},
+	{Name: "zh: one syllable: exact readings by rank, then longer ones", Lang: "zh", Query: "zhong"},
+	{Name: "zh: tone marks and capitals normalise", Lang: "zh", Query: "Zhōng"},
+	{Name: "zh: tone numbers normalise", Lang: "zh", Query: "zhong1guo2"},
+	{Name: "zh: ü written v", Lang: "zh", Query: "nv"},
+	{Name: "zh: bopomofo prefix", Lang: "zh", Query: "ㄓㄨㄥ"},
+	{Name: "zh: a traditional form", Lang: "zh", Query: "書店"},
+	{Name: "zh: kind character", Lang: "zh", Query: "zhong", Kind: "character"},
+	{Name: "zh: kind word", Lang: "zh", Query: "zhong", Kind: "word"},
+	{Name: "zh: a limit", Lang: "zh", Query: "zhong", Limit: 2},
+	{Name: "zh: a gloss word", Lang: "zh", Query: "book"},
+	{Name: "zh: a gloss word prefix", Lang: "zh", Query: "Chin"},
+	{Name: "zh: a gloss of two words", Lang: "zh", Query: "Chinese person"},
+	{Name: "zh: a gloss substring inside a word (the device finds none)", Lang: "zh", Query: "ookstore"},
+	{Name: "zh: nothing", Lang: "zh", Query: "xyzzy"},
+	{Name: "ja: an exact written form", Lang: "ja", Query: "食べる"},
+	{Name: "ja: kana reading", Lang: "ja", Query: "たべる"},
+	{Name: "ja: katakana folds to hiragana", Lang: "ja", Query: "タベ"},
+	{Name: "ja: romaji", Lang: "ja", Query: "taberu"},
+	{Name: "ja: romaji prefix", Lang: "ja", Query: "tabe"},
+	{Name: "ja: a long vowel mark matches spelled out", Lang: "ja", Query: "koohii"},
+	{Name: "ja: konnichiwa", Lang: "ja", Query: "konnichiwa"},
+	{Name: "ja: hon: exact before prefix", Lang: "ja", Query: "hon"},
+	{Name: "ja: m before p", Lang: "ja", Query: "sempai"},
+	{Name: "ja: one reading, three entries: by rank", Lang: "ja", Query: "あめ"},
+	{Name: "ja: a kanji's kun reading", Lang: "ja", Query: "た.べる"},
+	{Name: "ja: a gloss word", Lang: "ja", Query: "drink"},
+	{Name: "ja: a gloss phrase", Lang: "ja", Query: "to see"},
+	{Name: "ja: a gloss prefix of several words", Lang: "ja", Query: "book"},
+	{Name: "ja: a gloss substring inside a word (the device finds none)", Lang: "ja", Query: "ink"},
+	{Name: "ja: kind character", Lang: "ja", Query: "食", Kind: "character"},
+}
+
+// offlineDiffers are the device answers of the cases its gloss tier answers differently (owner ruling 4).
+var offlineDiffers = map[string][][]any{
+	"zh: a gloss substring inside a word (the device finds none)": {},
+	"ja: a gloss substring inside a word (the device finds none)": {},
+	// telephone holds "hon" inside a word: the server's gloss tier adds 電話.
+	"ja: hon: exact before prefix": {{18, "kana"}, {19, "kana"}},
+}
+
+func TestSearchFixture(t *testing.T) {
+	w, lines := fixtureWorld(t)
+	store := lexicon.Store{DB: w.db}
+	var plains []map[string]string
+	for _, l := range []string{"zh", "ja", "es"} {
+		for _, q := range plainQueries[l] {
+			plains = append(plains, map[string]string{"lang": l, "query": q, "plain": lang.For(l).SearchPlain(q)})
+		}
+	}
+	cases := make([]searchCase, 0, len(searchQueries))
+	for _, c := range searchQueries {
+		hits, err := store.Search(context.Background(), lexicon.SearchQuery{Text: c.Query, Lang: c.Lang, Kind: c.Kind, Limit: c.Limit})
+		if err != nil {
+			t.Fatal(err)
+		}
+		c.Expect = [][]any{}
+		for _, h := range hits {
+			c.Expect = append(c.Expect, []any{h.Entry.ID, h.Source})
+		}
+		if off, ok := offlineDiffers[c.Name]; ok {
+			if len(c.Expect) == 0 {
+				t.Errorf("%s: the server finds nothing either", c.Name)
+			}
+			if off == nil {
+				off = [][]any{}
+			}
+			c.Offline = &off
+		}
+		cases = append(cases, c)
+	}
+	checkFixture(t, "search.json", "UPDATE_OFFLINE_SEARCH_FIXTURE", map[string]any{
+		"version": 1,
+		"rule":    "offline/search",
+		"_doc": "The device's search over the kept dictionaries (README.md, Device search) against the server's GET /api/search " +
+			"(lexicon.Store.Search). plain: the query normalisation of each language pack (SearchPlain; generic: lower case). " +
+			"dictionaries: the offline files of a small lexicon (every line, revision 1). cases: a search and its hits [entryId, source] " +
+			"best first; offline, when present, is the device's answer where its whole-word prefix gloss tier differs by design " +
+			"(owner ruling 4). Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); " +
+			"web: apps/web/src/lib/offline/search.test.ts.",
+		"plain":        plains,
+		"dictionaries": fixtureDictionaries(lines),
+		"cases":        cases,
+	})
+}

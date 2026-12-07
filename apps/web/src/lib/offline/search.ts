@@ -1,0 +1,147 @@
+// Search over the kept dictionaries (#455, docs/contracts/offline/search.json): the server's tiers
+// (server/internal/lexicon/search.go) over the device database. In order: the exact written form; the exact plain
+// reading (the query normalised by the language pack, searchPlain.ts); a plain-reading prefix (bopomofo excluded);
+// a bopomofo prefix of the query as typed, lower case; the glosses. Within a tier: usually-kana entries with a
+// priority first, then priority, then entry id. An entry appears once, at its best tier.
+//
+// The gloss tier matches whole-word prefixes (owner ruling 4): the query must start a word of a gloss (`book` finds
+// "bookstore", `ookstore` finds nothing), where the server matches any substring. The screen says offline results
+// can differ. A scheme or level filter needs the server's level lists: offline search answers null for it.
+
+import type { SearchHit } from '#lib/api/types.ts';
+import { glossWords } from './chunks';
+import type { DictionaryRecord, EntryRecord, OfflineDB } from './db';
+import { baseOf, keptDictionaries, recordsOf } from './entry';
+import { searchPlain } from './searchPlain';
+
+export interface OfflineSearchQuery {
+	lang: string;
+	text: string;
+	kind?: string;
+	scheme?: string;
+	level?: string;
+	limit?: number;
+}
+
+/** One device hit: the entry id and why it matched ("written", "gloss" or a reading type). */
+export interface OfflineHitId {
+	id: number;
+	source: string;
+}
+
+const DEFAULT_LIMIT = 50;
+const MAX_LIMIT = 200;
+/** The index hits one tier reads at most (a very short prefix of a large dictionary can pass it: ranks may then differ). */
+const TIER_CAP = 2000;
+
+function rankCompare(a: EntryRecord, b: EntryRecord): number {
+	const ak = a.uk && a.pri > 0 ? 1 : 0;
+	const bk = b.uk && b.pri > 0 ? 1 : 0;
+	return bk - ak || b.pri - a.pri || a.id - b.id;
+}
+
+function minType(types: string[]): string {
+	return types.reduce((m, t) => (t < m ? t : m));
+}
+
+/** startsAtWord: lower-case text holds q at its start or right after a character that is no letter or digit. */
+function startsAtWord(text: string, q: string): boolean {
+	let from = 0;
+	for (;;) {
+		const at = text.indexOf(q, from);
+		if (at < 0) return false;
+		if (at === 0 || !/[\p{L}\p{N}]/u.test(text.slice(0, at).at(-1) ?? '')) return true;
+		from = at + 1;
+	}
+}
+
+/**
+ * offlineSearchIds: the hits of a query over the kept dictionaries of its language, best first; null when the
+ * query has a filter the device cannot answer (a scheme or level).
+ */
+export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Promise<OfflineHitId[] | null> {
+	if (q.scheme || q.level) return null;
+	const text = q.text.trim();
+	const language = q.lang.toLowerCase();
+	if (text === '') return [];
+	const limit = Math.min(q.limit && q.limit > 0 ? q.limit : DEFAULT_LIMIT, MAX_LIMIT);
+	const dicts = await keptDictionaries(db);
+	const inScope = (e: EntryRecord) => dicts.get(e.dict)?.language === language && (!q.kind || e.kind === q.kind);
+
+	const out: OfflineHitId[] = [];
+	const seen = new Set<number>();
+	const tier = (hits: { entry: EntryRecord; source: string }[]) => {
+		const byId = new Map<number, { entry: EntryRecord; source: string }>();
+		for (const h of hits) {
+			if (!inScope(h.entry)) continue;
+			const had = byId.get(h.entry.id);
+			byId.set(h.entry.id, had === undefined ? h : { entry: had.entry, source: minType([had.source, h.source]) });
+		}
+		for (const h of [...byId.values()].sort((a, b) => rankCompare(a.entry, b.entry))) {
+			if (out.length >= limit) return;
+			if (seen.has(h.entry.id)) continue;
+			seen.add(h.entry.id);
+			out.push({ id: h.entry.id, source: h.source });
+		}
+	};
+	const readingTier = (entries: EntryRecord[], match: (r: EntryRecord['readings'][number]) => boolean) =>
+		tier(
+			entries.flatMap((entry) => {
+				const types = entry.readings.filter(match).map((r) => r.type);
+				return types.length === 0 ? [] : [{ entry, source: minType(types) }];
+			})
+		);
+
+	tier((await db.entriesByForm(text)).filter((e) => e.forms.some((f) => f.text === text)).map((entry) => ({ entry, source: 'written' })));
+	const plain = searchPlain(language, text);
+	if (plain !== '' && out.length < limit) {
+		readingTier(await db.entriesByPlain(plain), (r) => r.plain === plain);
+		if (out.length < limit) readingTier(await db.entriesByPlainPrefix(plain, TIER_CAP), (r) => r.plain.startsWith(plain) && r.type !== 'bopomofo');
+	}
+	const lower = text.toLowerCase();
+	if (out.length < limit) readingTier(await db.entriesByPlainPrefix(lower, TIER_CAP), (r) => r.plain.startsWith(lower) && r.type === 'bopomofo');
+	if (out.length < limit) tier(await glossTier(db, lower));
+	return out;
+}
+
+async function glossTier(db: OfflineDB, lower: string): Promise<{ entry: EntryRecord; source: string }[]> {
+	const words = glossWords([lower]);
+	if (words.length === 0) return [];
+	// The longest word narrows best; a single word that is the whole query needs no second look at the glosses.
+	const key = words.reduce((a, b) => (b.length > a.length ? b : a));
+	const candidates = await db.entriesByGlossWord(key, TIER_CAP);
+	const whole = words.length === 1 && words[0] === lower;
+	const out: { entry: EntryRecord; source: string }[] = [];
+	for (const entry of candidates) {
+		if (whole) {
+			if (entry.glossWords.some((w) => w.startsWith(lower))) out.push({ entry, source: 'gloss' });
+			continue;
+		}
+		const senses = await db.sensesOf(entry.dict, entry.rev, entry.id);
+		if (senses.some((s) => s.glosses.some((g) => startsAtWord(g.toLowerCase(), lower)))) out.push({ entry, source: 'gloss' });
+	}
+	return out;
+}
+
+/** offlineSearch: the hits as GET /api/search answers them (no levels: those need the server); null as above. */
+export async function offlineSearch(db: OfflineDB, q: OfflineSearchQuery): Promise<SearchHit[] | null> {
+	const ids = await offlineSearchIds(db, q);
+	if (ids === null) return null;
+	const dicts: Map<number, DictionaryRecord> = await keptDictionaries(db);
+	const hits: SearchHit[] = [];
+	for (const { id, source } of ids) {
+		const records = (await recordsOf(db, id)).filter((r) => dicts.has(r.dict));
+		if (records.length === 0) continue;
+		const glosses: { dictionaryId: number; gloss: string }[] = [];
+		let firstSense;
+		for (const r of records) {
+			const senses = await db.sensesOf(r.dict, r.rev, id);
+			firstSense ??= senses[0];
+			const gloss = senses.flatMap((s) => s.glosses)[0];
+			if (gloss !== undefined) glosses.push({ dictionaryId: r.dict, gloss });
+		}
+		const radical = (await Promise.all(records.map((r) => db.linksFrom(r.dict, r.rev, id)))).flat().filter((l) => l.type === 'radical').map((l) => l.toId).sort((a, b) => a - b)[0] ?? null;
+		hits.push({ ...baseOf(records, dicts.get(records[0].dict)?.language ?? q.lang, firstSense, radical), source, glosses, levels: [] });
+	}
+	return hits;
+}

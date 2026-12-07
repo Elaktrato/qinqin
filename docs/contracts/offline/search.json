@@ -1,0 +1,886 @@
+{
+ "_doc": "The device's search over the kept dictionaries (README.md, Device search) against the server's GET /api/search (lexicon.Store.Search). plain: the query normalisation of each language pack (SearchPlain; generic: lower case). dictionaries: the offline files of a small lexicon (every line, revision 1). cases: a search and its hits [entryId, source] best first; offline, when present, is the device's answer where its whole-word prefix gloss tier differs by design (owner ruling 4). Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); web: apps/web/src/lib/offline/search.test.ts.",
+ "cases": [
+  {
+   "name": "zh: an exact written form",
+   "lang": "zh",
+   "query": "中国",
+   "expect": [
+    [
+     1,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "zh: toneless pinyin, exact then prefix",
+   "lang": "zh",
+   "query": "zhongguo",
+   "expect": [
+    [
+     1,
+     "pinyin"
+    ],
+    [
+     3,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: one syllable: exact readings by rank, then longer ones",
+   "lang": "zh",
+   "query": "zhong",
+   "expect": [
+    [
+     2,
+     "pinyin"
+    ],
+    [
+     4,
+     "pinyin"
+    ],
+    [
+     12,
+     "pinyin"
+    ],
+    [
+     1,
+     "pinyin"
+    ],
+    [
+     3,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: tone marks and capitals normalise",
+   "lang": "zh",
+   "query": "Zhōng",
+   "expect": [
+    [
+     2,
+     "pinyin"
+    ],
+    [
+     4,
+     "pinyin"
+    ],
+    [
+     12,
+     "pinyin"
+    ],
+    [
+     1,
+     "pinyin"
+    ],
+    [
+     3,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: tone numbers normalise",
+   "lang": "zh",
+   "query": "zhong1guo2",
+   "expect": [
+    [
+     1,
+     "pinyin"
+    ],
+    [
+     3,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: ü written v",
+   "lang": "zh",
+   "query": "nv",
+   "expect": [
+    [
+     10,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: bopomofo prefix",
+   "lang": "zh",
+   "query": "ㄓㄨㄥ",
+   "expect": [
+    [
+     12,
+     "bopomofo"
+    ],
+    [
+     1,
+     "bopomofo"
+    ],
+    [
+     2,
+     "bopomofo"
+    ],
+    [
+     3,
+     "bopomofo"
+    ],
+    [
+     4,
+     "bopomofo"
+    ]
+   ]
+  },
+  {
+   "name": "zh: a traditional form",
+   "lang": "zh",
+   "query": "書店",
+   "expect": [
+    [
+     7,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "zh: kind character",
+   "lang": "zh",
+   "query": "zhong",
+   "kind": "character",
+   "expect": [
+    [
+     2,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: kind word",
+   "lang": "zh",
+   "query": "zhong",
+   "kind": "word",
+   "expect": [
+    [
+     4,
+     "pinyin"
+    ],
+    [
+     12,
+     "pinyin"
+    ],
+    [
+     1,
+     "pinyin"
+    ],
+    [
+     3,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: a limit",
+   "lang": "zh",
+   "query": "zhong",
+   "limit": 2,
+   "expect": [
+    [
+     2,
+     "pinyin"
+    ],
+    [
+     4,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: a gloss word",
+   "lang": "zh",
+   "query": "book",
+   "expect": [
+    [
+     8,
+     "gloss"
+    ],
+    [
+     7,
+     "gloss"
+    ]
+   ]
+  },
+  {
+   "name": "zh: a gloss word prefix",
+   "lang": "zh",
+   "query": "Chin",
+   "expect": [
+    [
+     12,
+     "gloss"
+    ],
+    [
+     1,
+     "gloss"
+    ],
+    [
+     3,
+     "gloss"
+    ]
+   ]
+  },
+  {
+   "name": "zh: a gloss of two words",
+   "lang": "zh",
+   "query": "Chinese person",
+   "expect": [
+    [
+     3,
+     "gloss"
+    ]
+   ]
+  },
+  {
+   "name": "zh: a gloss substring inside a word (the device finds none)",
+   "lang": "zh",
+   "query": "ookstore",
+   "expect": [
+    [
+     7,
+     "gloss"
+    ]
+   ],
+   "offline": []
+  },
+  {
+   "name": "zh: nothing",
+   "lang": "zh",
+   "query": "xyzzy",
+   "expect": []
+  },
+  {
+   "name": "ja: an exact written form",
+   "lang": "ja",
+   "query": "食べる",
+   "expect": [
+    [
+     13,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ja: kana reading",
+   "lang": "ja",
+   "query": "たべる",
+   "expect": [
+    [
+     13,
+     "kana"
+    ],
+    [
+     34,
+     "kun"
+    ]
+   ]
+  },
+  {
+   "name": "ja: katakana folds to hiragana",
+   "lang": "ja",
+   "query": "タベ",
+   "expect": [
+    [
+     13,
+     "kana"
+    ],
+    [
+     14,
+     "kana"
+    ],
+    [
+     34,
+     "kun"
+    ]
+   ]
+  },
+  {
+   "name": "ja: romaji",
+   "lang": "ja",
+   "query": "taberu",
+   "expect": [
+    [
+     13,
+     "kana"
+    ],
+    [
+     34,
+     "kun"
+    ]
+   ]
+  },
+  {
+   "name": "ja: romaji prefix",
+   "lang": "ja",
+   "query": "tabe",
+   "expect": [
+    [
+     13,
+     "kana"
+    ],
+    [
+     14,
+     "kana"
+    ],
+    [
+     34,
+     "kun"
+    ]
+   ]
+  },
+  {
+   "name": "ja: a long vowel mark matches spelled out",
+   "lang": "ja",
+   "query": "koohii",
+   "expect": [
+    [
+     16,
+     "kana"
+    ]
+   ]
+  },
+  {
+   "name": "ja: konnichiwa",
+   "lang": "ja",
+   "query": "konnichiwa",
+   "expect": [
+    [
+     17,
+     "kana"
+    ]
+   ]
+  },
+  {
+   "name": "ja: hon: exact before prefix",
+   "lang": "ja",
+   "query": "hon",
+   "expect": [
+    [
+     18,
+     "kana"
+    ],
+    [
+     19,
+     "kana"
+    ],
+    [
+     33,
+     "gloss"
+    ]
+   ],
+   "offline": [
+    [
+     18,
+     "kana"
+    ],
+    [
+     19,
+     "kana"
+    ]
+   ]
+  },
+  {
+   "name": "ja: m before p",
+   "lang": "ja",
+   "query": "sempai",
+   "expect": [
+    [
+     21,
+     "kana"
+    ]
+   ]
+  },
+  {
+   "name": "ja: one reading, three entries: by rank",
+   "lang": "ja",
+   "query": "あめ",
+   "expect": [
+    [
+     27,
+     "kana"
+    ],
+    [
+     28,
+     "kana"
+    ],
+    [
+     29,
+     "kana"
+    ]
+   ]
+  },
+  {
+   "name": "ja: a kanji's kun reading",
+   "lang": "ja",
+   "query": "た.べる",
+   "expect": [
+    [
+     13,
+     "kana"
+    ],
+    [
+     34,
+     "kun"
+    ]
+   ]
+  },
+  {
+   "name": "ja: a gloss word",
+   "lang": "ja",
+   "query": "drink",
+   "expect": [
+    [
+     25,
+     "gloss"
+    ]
+   ]
+  },
+  {
+   "name": "ja: a gloss phrase",
+   "lang": "ja",
+   "query": "to see",
+   "expect": [
+    [
+     26,
+     "gloss"
+    ]
+   ]
+  },
+  {
+   "name": "ja: a gloss prefix of several words",
+   "lang": "ja",
+   "query": "book",
+   "expect": [
+    [
+     18,
+     "gloss"
+    ],
+    [
+     19,
+     "gloss"
+    ]
+   ]
+  },
+  {
+   "name": "ja: a gloss substring inside a word (the device finds none)",
+   "lang": "ja",
+   "query": "ink",
+   "expect": [
+    [
+     25,
+     "gloss"
+    ]
+   ],
+   "offline": []
+  },
+  {
+   "name": "ja: kind character",
+   "lang": "ja",
+   "query": "食",
+   "kind": "character",
+   "expect": [
+    [
+     34,
+     "written"
+    ]
+   ]
+  }
+ ],
+ "dictionaries": [
+  {
+   "id": 1,
+   "language": "zh",
+   "lines": [
+    "[\"e\",1,\"word\",20,false,{},[[\"中国\",[],0]],[[\"pinyin\",\"zhōng guó\",\"zhongguo\",[],0],[\"bopomofo\",\"ㄓㄨㄥ ㄍㄨㄛˊ\",\"ㄓㄨㄥ ㄍㄨㄛˊ\",[],0]]]",
+    "[\"s\",1,0,[],[],[\"China\"],[],\"\"]",
+    "[\"e\",2,\"character\",0,false,{},[[\"中\",[],0]],[[\"pinyin\",\"zhōng\",\"zhong\",[],0],[\"bopomofo\",\"ㄓㄨㄥ\",\"ㄓㄨㄥ\",[],0]]]",
+    "[\"s\",2,0,[],[],[\"middle\",\"centre\"],[],\"\"]",
+    "[\"e\",3,\"word\",0,false,{},[[\"中国人\",[],0]],[[\"pinyin\",\"zhōng guó rén\",\"zhongguoren\",[],0],[\"bopomofo\",\"ㄓㄨㄥ ㄍㄨㄛˊ ㄖㄣˊ\",\"ㄓㄨㄥ ㄍㄨㄛˊ ㄖㄣˊ\",[],0]]]",
+    "[\"s\",3,0,[],[],[\"Chinese person\"],[],\"\"]",
+    "[\"e\",4,\"word\",0,false,{},[[\"钟\",[],0]],[[\"pinyin\",\"zhōng\",\"zhong\",[],0],[\"bopomofo\",\"ㄓㄨㄥ\",\"ㄓㄨㄥ\",[],0]]]",
+    "[\"s\",4,0,[],[],[\"clock\",\"bell\"],[],\"\"]",
+    "[\"e\",5,\"word\",50,false,{},[[\"好\",[],0]],[[\"pinyin\",\"hǎo\",\"hao\",[],0],[\"bopomofo\",\"ㄏㄠˇ\",\"ㄏㄠˇ\",[],0]]]",
+    "[\"s\",5,0,[],[],[\"good\",\"well\"],[],\"\"]",
+    "[\"e\",6,\"word\",0,false,{},[[\"号\",[],0]],[[\"pinyin\",\"hào\",\"hao\",[],0],[\"bopomofo\",\"ㄏㄠˋ\",\"ㄏㄠˋ\",[],0]]]",
+    "[\"s\",6,0,[],[],[\"number\",\"day of a month\"],[],\"\"]",
+    "[\"e\",7,\"word\",0,false,{},[[\"书店\",[],0],[\"書店\",[\"trad\"],0]],[[\"pinyin\",\"shū diàn\",\"shudian\",[],0],[\"bopomofo\",\"ㄕㄨ ㄉㄧㄢˋ\",\"ㄕㄨ ㄉㄧㄢˋ\",[],0]]]",
+    "[\"s\",7,0,[],[],[\"bookstore\"],[],\"\"]",
+    "[\"e\",8,\"word\",40,false,{},[[\"书\",[],0]],[[\"pinyin\",\"shū\",\"shu\",[],0],[\"bopomofo\",\"ㄕㄨ\",\"ㄕㄨ\",[],0]]]",
+    "[\"s\",8,0,[],[],[\"book\",\"letter\"],[],\"\"]",
+    "[\"e\",9,\"word\",0,false,{},[[\"图书馆\",[],0]],[[\"pinyin\",\"tú shū guǎn\",\"tushuguan\",[],0],[\"bopomofo\",\"ㄊㄨˊ ㄕㄨ ㄍㄨㄢˇ\",\"ㄊㄨˊ ㄕㄨ ㄍㄨㄢˇ\",[],0]]]",
+    "[\"s\",9,0,[],[],[\"library\"],[],\"\"]",
+    "[\"e\",10,\"word\",0,false,{},[[\"女儿\",[],0]],[[\"pinyin\",\"nǚ ér\",\"nver\",[],0],[\"bopomofo\",\"ㄋㄩˇ ㄦˊ\",\"ㄋㄩˇ ㄦˊ\",[],0]]]",
+    "[\"s\",10,0,[],[],[\"daughter\"],[],\"\"]",
+    "[\"e\",11,\"word\",60,false,{},[[\"人\",[],0]],[[\"pinyin\",\"rén\",\"ren\",[],0],[\"bopomofo\",\"ㄖㄣˊ\",\"ㄖㄣˊ\",[],0]]]",
+    "[\"s\",11,0,[],[],[\"person\",\"people\"],[],\"\"]",
+    "[\"e\",12,\"word\",30,false,{},[[\"中文\",[],0]],[[\"pinyin\",\"Zhōng wén\",\"zhongwen\",[],0],[\"bopomofo\",\"ㄓㄨㄥ ㄨㄣˊ\",\"ㄓㄨㄥ ㄨㄣˊ\",[],0]]]",
+    "[\"s\",12,0,[],[],[\"Chinese language\"],[],\"\"]"
+   ]
+  },
+  {
+   "id": 2,
+   "language": "ja",
+   "lines": [
+    "[\"e\",13,\"word\",92,false,{},[[\"食べる\",[],0]],[[\"kana\",\"たべる\",\"たべる\",[],0]]]",
+    "[\"s\",13,0,[\"v1\"],[],[\"to eat\"],[],\"\"]",
+    "[\"e\",14,\"word\",60,false,{},[[\"食べ物\",[],0]],[[\"kana\",\"たべもの\",\"たべもの\",[],0]]]",
+    "[\"s\",14,0,[\"n\"],[],[\"food\"],[],\"\"]",
+    "[\"e\",15,\"word\",60,false,{},[[\"東京\",[],0]],[[\"kana\",\"とうきょう\",\"とうきょう\",[],0]]]",
+    "[\"s\",15,0,[\"n\"],[],[\"Tokyo\"],[],\"\"]",
+    "[\"e\",16,\"word\",60,false,{},[],[[\"kana\",\"コーヒー\",\"こおひい\",[],0]]]",
+    "[\"s\",16,0,[\"n\"],[],[\"coffee\"],[],\"\"]",
+    "[\"e\",17,\"word\",60,true,{},[[\"今日は\",[],0]],[[\"kana\",\"こんにちは\",\"こんにちは\",[],0]]]",
+    "[\"s\",17,0,[\"exp\"],[\"uk\"],[\"hello\",\"good day\"],[],\"\"]",
+    "[\"e\",18,\"word\",92,false,{},[[\"本\",[],0]],[[\"kana\",\"ほん\",\"ほん\",[],0]]]",
+    "[\"s\",18,0,[\"n\"],[],[\"book\"],[],\"\"]",
+    "[\"e\",19,\"word\",60,false,{},[[\"本屋\",[],0]],[[\"kana\",\"ほんや\",\"ほんや\",[],0]]]",
+    "[\"s\",19,0,[\"n\"],[],[\"bookstore\",\"bookshop\"],[],\"\"]",
+    "[\"e\",20,\"word\",92,false,{},[[\"新聞\",[],0]],[[\"kana\",\"しんぶん\",\"しんぶん\",[],0]]]",
+    "[\"s\",20,0,[\"n\"],[],[\"newspaper\"],[],\"\"]",
+    "[\"e\",21,\"word\",60,false,{},[[\"先輩\",[],0]],[[\"kana\",\"せんぱい\",\"せんぱい\",[],0]]]",
+    "[\"s\",21,0,[\"n\"],[],[\"senior (at work or school)\"],[],\"\"]",
+    "[\"e\",22,\"word\",92,true,{},[[\"為る\",[\"rK\"],0]],[[\"kana\",\"する\",\"する\",[],0]]]",
+    "[\"s\",22,0,[\"vs-i\"],[\"uk\"],[\"to do\"],[],\"\"]",
+    "[\"e\",23,\"word\",92,false,{},[[\"勉強\",[],0]],[[\"kana\",\"べんきょう\",\"べんきょう\",[],0]]]",
+    "[\"s\",23,0,[\"n\",\"vs\"],[],[\"study\"],[],\"\"]",
+    "[\"e\",24,\"word\",92,false,{},[[\"高い\",[],0]],[[\"kana\",\"たかい\",\"たかい\",[],0]]]",
+    "[\"s\",24,0,[\"adj-i\"],[],[\"high\",\"expensive\"],[],\"\"]",
+    "[\"e\",25,\"word\",92,false,{},[[\"飲む\",[],0]],[[\"kana\",\"のむ\",\"のむ\",[],0]]]",
+    "[\"s\",25,0,[\"v5m\"],[],[\"to drink\"],[],\"\"]",
+    "[\"e\",26,\"word\",92,false,{},[[\"見る\",[],0]],[[\"kana\",\"みる\",\"みる\",[],0]]]",
+    "[\"s\",26,0,[\"v1\"],[],[\"to see\",\"to look\"],[],\"\"]",
+    "[\"e\",27,\"word\",92,false,{},[[\"雨\",[],0]],[[\"kana\",\"あめ\",\"あめ\",[],0]]]",
+    "[\"s\",27,0,[\"n\"],[],[\"rain\"],[],\"\"]",
+    "[\"e\",28,\"word\",60,false,{},[[\"飴\",[],0]],[[\"kana\",\"あめ\",\"あめ\",[],0]]]",
+    "[\"s\",28,0,[\"n\"],[],[\"candy\"],[],\"\"]",
+    "[\"e\",29,\"word\",0,false,{},[],[[\"kana\",\"アメ\",\"あめ\",[],0]]]",
+    "[\"s\",29,0,[\"n\"],[],[\"America (abbr.)\"],[],\"\"]",
+    "[\"e\",30,\"word\",92,false,{},[[\"来る\",[],0]],[[\"kana\",\"くる\",\"くる\",[],0]]]",
+    "[\"s\",30,0,[\"vk\"],[],[\"to come\"],[],\"\"]",
+    "[\"e\",31,\"word\",92,true,{},[[\"乎\",[\"oK\"],0]],[[\"kana\",\"を\",\"を\",[],0]]]",
+    "[\"s\",31,0,[\"prt\"],[\"uk\"],[\"object marker\"],[],\"\"]",
+    "[\"e\",32,\"word\",92,false,{},[[\"仕事\",[],0]],[[\"kana\",\"しごと\",\"しごと\",[],0]]]",
+    "[\"s\",32,0,[\"n\"],[],[\"work\",\"job\"],[],\"\"]",
+    "[\"e\",33,\"word\",92,false,{},[[\"電話\",[],0]],[[\"kana\",\"でんわ\",\"でんわ\",[],0]]]",
+    "[\"s\",33,0,[\"n\",\"vs\"],[],[\"telephone\"],[],\"\"]",
+    "[\"e\",34,\"character\",0,false,{},[[\"食\",[],0]],[[\"on\",\"ショク\",\"しょく\",[],0],[\"kun\",\"た.べる\",\"たべる\",[],0]]]",
+    "[\"s\",34,0,[],[],[\"eat\",\"food\"],[],\"\"]"
+   ]
+  }
+ ],
+ "plain": [
+  {
+   "lang": "zh",
+   "plain": "zhongguo",
+   "query": "zhongguo"
+  },
+  {
+   "lang": "zh",
+   "plain": "zhongguo",
+   "query": "Zhōng Guó"
+  },
+  {
+   "lang": "zh",
+   "plain": "zhongguo",
+   "query": "zhong1 guo2"
+  },
+  {
+   "lang": "zh",
+   "plain": "zhong",
+   "query": "ZHONG"
+  },
+  {
+   "lang": "zh",
+   "plain": "nver",
+   "query": "nǚ'ér"
+  },
+  {
+   "lang": "zh",
+   "plain": "nv",
+   "query": "nü3"
+  },
+  {
+   "lang": "zh",
+   "plain": "nv",
+   "query": "nu:3"
+  },
+  {
+   "lang": "zh",
+   "plain": "lv",
+   "query": "lv4"
+  },
+  {
+   "lang": "zh",
+   "plain": "xian",
+   "query": "Xī'ān"
+  },
+  {
+   "lang": "zh",
+   "plain": "e",
+   "query": "ê"
+  },
+  {
+   "lang": "zh",
+   "plain": "hao",
+   "query": "hǎo "
+  },
+  {
+   "lang": "zh",
+   "plain": "",
+   "query": ""
+  },
+  {
+   "lang": "zh",
+   "plain": "",
+   "query": "ㄓㄨㄥ"
+  },
+  {
+   "lang": "zh",
+   "plain": "",
+   "query": "中国"
+  },
+  {
+   "lang": "zh",
+   "plain": "abc",
+   "query": "abc123"
+  },
+  {
+   "lang": "zh",
+   "plain": "zhongwen",
+   "query": "zhōngwén"
+  },
+  {
+   "lang": "ja",
+   "plain": "たべる",
+   "query": "taberu"
+  },
+  {
+   "lang": "ja",
+   "plain": "たべる",
+   "query": "TABERU"
+  },
+  {
+   "lang": "ja",
+   "plain": "たべる",
+   "query": "たべる"
+  },
+  {
+   "lang": "ja",
+   "plain": "たべる",
+   "query": "タベル"
+  },
+  {
+   "lang": "ja",
+   "plain": "こおひい",
+   "query": "コーヒー"
+  },
+  {
+   "lang": "ja",
+   "plain": "こおひい",
+   "query": "koohii"
+  },
+  {
+   "lang": "ja",
+   "plain": "kōhī",
+   "query": "kōhī"
+  },
+  {
+   "lang": "ja",
+   "plain": "とうきょう",
+   "query": "toukyou"
+  },
+  {
+   "lang": "ja",
+   "plain": "tōkyō",
+   "query": "Tōkyō"
+  },
+  {
+   "lang": "ja",
+   "plain": "きって",
+   "query": "kitte"
+  },
+  {
+   "lang": "ja",
+   "plain": "まっちゃ",
+   "query": "matcha"
+  },
+  {
+   "lang": "ja",
+   "plain": "かんぱい",
+   "query": "kanpai"
+  },
+  {
+   "lang": "ja",
+   "plain": "かんぱい",
+   "query": "kampai"
+  },
+  {
+   "lang": "ja",
+   "plain": "しんや",
+   "query": "shin'ya"
+  },
+  {
+   "lang": "ja",
+   "plain": "しにゃ",
+   "query": "shinya"
+  },
+  {
+   "lang": "ja",
+   "plain": "にゅう",
+   "query": "nyuu"
+  },
+  {
+   "lang": "ja",
+   "plain": "こんにちは",
+   "query": "konnichiwa"
+  },
+  {
+   "lang": "ja",
+   "plain": "こんばんは",
+   "query": "KONBANWA"
+  },
+  {
+   "lang": "ja",
+   "plain": "こんにちは",
+   "query": "konnichiha"
+  },
+  {
+   "lang": "ja",
+   "plain": "ﾄｳｷｮｳ",
+   "query": "ﾄｳｷｮｳ"
+  },
+  {
+   "lang": "ja",
+   "plain": "まなぶ",
+   "query": "まな.ぶ"
+  },
+  {
+   "lang": "ja",
+   "plain": "abc123",
+   "query": "abc123"
+  },
+  {
+   "lang": "ja",
+   "plain": "",
+   "query": ""
+  },
+  {
+   "lang": "ja",
+   "plain": "ん",
+   "query": "n"
+  },
+  {
+   "lang": "ja",
+   "plain": "んん",
+   "query": "nn"
+  },
+  {
+   "lang": "ja",
+   "plain": "つ",
+   "query": "tsu"
+  },
+  {
+   "lang": "ja",
+   "plain": "ふ",
+   "query": "fu"
+  },
+  {
+   "lang": "ja",
+   "plain": "じゃ",
+   "query": "ja"
+  },
+  {
+   "lang": "ja",
+   "plain": "を",
+   "query": "wo"
+  },
+  {
+   "lang": "ja",
+   "plain": "di",
+   "query": "di"
+  },
+  {
+   "lang": "ja",
+   "plain": "ゔ",
+   "query": "vu"
+  },
+  {
+   "lang": "ja",
+   "plain": "せんぱい",
+   "query": "sempai"
+  },
+  {
+   "lang": "ja",
+   "plain": "せんぱい",
+   "query": "senpai"
+  },
+  {
+   "lang": "ja",
+   "plain": "x",
+   "query": "x"
+  },
+  {
+   "lang": "ja",
+   "plain": "ほん",
+   "query": "  hon  "
+  },
+  {
+   "lang": "ja",
+   "plain": "東京",
+   "query": "東京"
+  },
+  {
+   "lang": "ja",
+   "plain": "ほんや",
+   "query": "hon'ya"
+  },
+  {
+   "lang": "ja",
+   "plain": "ちょっと",
+   "query": "chotto"
+  },
+  {
+   "lang": "ja",
+   "plain": "きょう",
+   "query": "kyou"
+  },
+  {
+   "lang": "ja",
+   "plain": "りょこう",
+   "query": "ryokou"
+  },
+  {
+   "lang": "ja",
+   "plain": "ふぁ",
+   "query": "fa"
+  },
+  {
+   "lang": "es",
+   "plain": "árbol",
+   "query": "Árbol"
+  },
+  {
+   "lang": "es",
+   "plain": "casa",
+   "query": "CASA"
+  },
+  {
+   "lang": "es",
+   "plain": "niño",
+   "query": "niño"
+  }
+ ],
+ "rule": "offline/search",
+ "version": 1
+}

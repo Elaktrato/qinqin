@@ -25,6 +25,9 @@ Fixtures:
 - `corrections.json` — the overlay answer (compared with a live server) and the layer cases: an entry, the overlay
   items, and the corrected entry (equal to `corrections.Apply` for that viewer).
 - `versioning.json` — the client rule (`offlineAction`) cases.
+- `search.json` — the device's search against the server's: `SearchPlain` cases of each language pack, the offline
+  files of a small lexicon, and searches with the hits `lexicon.Store.Search` gives (Go:
+  `server/internal/offlinedict/search_fixture_test.go`; web: `apps/web/src/lib/offline/search.test.ts`).
 
 ## Routes
 
@@ -157,6 +160,18 @@ For each dictionary the person keeps, in this order:
 
 A download writes the new revision beside the installed one and switches to it in one transaction once every chunk
 is verified and written; the old rows are deleted after the switch. A dictionary is never used half-installed.
+
+## Device search
+
+A client searches its kept dictionaries when the server cannot be reached (`apps/web/src/lib/offline/search.ts`), with
+the server's tiers (`server/internal/lexicon/search.go`): the exact written form; the exact plain reading of the query
+normalised by the language pack (`SearchPlain`, ported in `searchPlain.ts`); a plain-reading prefix (bopomofo
+excluded); a bopomofo prefix of the query as typed, lower case; the glosses. Within a tier usually-kana entries with a
+priority come first, then priority, then entry id; an entry appears once, at its best tier. The gloss tier matches
+**whole-word prefixes** (owner ruling 4): the query must start a word of a gloss (`book` finds "bookstore",
+`ookstore` and `ink` find nothing), where the server matches any substring; the screen says offline results can
+differ. Scheme and level filters need the server and are not answered offline. The entry page is built from the same
+rows plus the overlay (`entry.ts`), without sentences, badges, notes or recordings.
 
 ## Server rules
 
