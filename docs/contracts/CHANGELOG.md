@@ -5,6 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #455 — offline dictionaries, and the skipped rows of a push (contract 158)
+
+- **New folder `offline/`**: `GET /api/offline/dictionaries` (the dictionaries the caller may see, each a file in
+  chunks of gzip-compressed NDJSON with a SHA-256 per chunk, and the stroke file of each language),
+  `GET /api/offline/dictionaries/{id}/{revision}/{chunk}`, `GET /api/offline/strokes/{lang}/{revision}/{chunk}` and
+  `GET /api/offline/corrections?language=` (the approved corrections that apply now for the caller). A full session
+  only. Fixtures `catalogue.json`, `chunks.json`, `corrections.json`, `versioning.json` (the client rule
+  `offlineAction`). Group and personal dictionaries only for the people who may see them; another user's answers 404.
+- **`sync/push-result.json`**: a push answer gains `skipped: [{collection, id}]`, one item per row counted in
+  `dataSkipped` (a typed row by its collection and id, a keyed row as collection `rows` and its key). Additive: the
+  counts are unchanged and an older client ignores it.
+- **`auth/errors.json`**: `package_revision_gone` and `download_busy` are also answered by the offline chunk routes
+  (shared with the package downloads: at most two at once per user).
+
 ## #419 — contract data for the web API modules that had none (contract 157)
 
 New fixtures for answers the server already gives; no answer changes. Each is compared with a live answer by a Go

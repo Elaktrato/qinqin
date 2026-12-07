@@ -868,6 +868,22 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/offline/corrections",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/offline/dictionaries",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/offline/dictionaries/{id}/{revision}/{chunk}",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/offline/strokes/{lang}/{revision}/{chunk}",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/origin-packs",
 		"access": "public"
 	},
