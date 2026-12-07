@@ -163,6 +163,11 @@ export interface Entry extends EntryBase {
 	characters?: EntryCharacter[];
 	/** The dictionary corrections applied to this answer (#333); absent when none. */
 	corrections?: AppliedCorrection[];
+	/**
+	 * The strings the entry's picture is looked up by (#274, docs/contracts/images/): offline pictures ask the same.
+	 * The server always sends it; an entry answer saved before #274 lacks it.
+	 */
+	pictureTargets?: string[];
 }
 
 /** A dictionary correction applied to an entry answer (#333, docs/contracts/corrections/). */

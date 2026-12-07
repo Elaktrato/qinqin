@@ -28,3 +28,5 @@ type: every declared member, plus the members a fixture test names as sent but n
 | --- | --- | --- |
 | `search.json` | `GET /api/search` (public): the entry base plus `source`, `glosses` (`[{dictionaryId, gloss}]`, at most three) and `levels` (`[{scheme, level}]`) | `search.ts` |
 | `lookup.json` | `GET /api/lookup` (public): the entries at an offset, with `matched`, `start`/`end`, `reasons`, `frequencies` (`display` only when the pack gives one), `senses` (`rich` only for a Yomitan sense) and `levels` (as in search) | `lookup.ts` |
+| `entry.json` | `GET /api/entries/{id}` (public; signed in with the caller's overlay and own sentences): the entry base plus `forms`, `senses`, `senseGroups`, `variants`, `badges`, `sentences`, `characters`, `pictureTargets`, `corrections` (only when one applies); `GET /api/entries/{id}/chars`; the sentence routes (`POST …/sentences` 201, `PUT …/translation`, `DELETE` 204) | `entries.ts` |
+| `edit.json` | `PUT /api/entries/{id}` (signed in): the caller's overlay replaced, the entry answered as `GET` answers the caller | `edit.ts` |

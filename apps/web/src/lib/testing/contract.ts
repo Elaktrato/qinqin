@@ -7,6 +7,23 @@
 
 import { vi } from 'vitest';
 
+/**
+ * A type as an imported JSON fixture reads: TypeScript widens the fixture's strings to `string` (and numbers, booleans),
+ * so a member typed `'word' | 'character'` is compared as a string; assign the fixture to `Wire<T>` to check every
+ * member and its JSON type at compile time, and check the union's values at run time.
+ */
+export type Wire<T> = T extends string
+	? string
+	: T extends number
+		? number
+		: T extends boolean
+			? boolean
+			: T extends readonly (infer U)[]
+				? Wire<U>[]
+				: T extends object
+					? { [K in keyof T]: Wire<T[K]> }
+					: T;
+
 /** The sorted member names of an answer object. */
 export const keys = (o: object): string[] => Object.keys(o).sort();
 

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"strconv"
 	"testing"
 
 	"qinqin/internal/levels"
@@ -139,4 +140,69 @@ func TestContractDictionaryLookup(t *testing.T) {
 	f := contractFixture(t, "dictionary/lookup.json")
 	live := wantStatus(t, tsURL, "GET", lookupPath("ja", "宿題をした", "3"), "", nil, 200)
 	liveShape(t, "lookup", live, fixtureAnswer(t, f, "lookup"))
+}
+
+// dictSeed is the server of the entry fixtures: seedEntries, the word 好好
+// (its characters), a levels pack with 好 at level 1 and the signed-in ann.
+type dictSeed struct {
+	url, ann                  string
+	hao, haohao, fu, nu, suru int64
+}
+
+func seedDictionary(t *testing.T) dictSeed {
+	t.Helper()
+	ts, sqlDB := newServer(t)
+	seedEntries(t, sqlDB)
+	lookupImport(t, sqlDB, pack.Manifest{
+		ID: "cedict-words", Name: "CC-CEDICT words", Version: "1", Type: "dictionary", Language: "zh",
+		License: "CC BY-SA 4.0", Attribution: "MDBG", Format: "cedict",
+	}, "dictionary.txt", "好好 好好 [hao3 hao3] /well/carefully/\n")
+	pk, err := pack.LoadPack(writeLevelsPack(t, "chars", `{"unit":"hanzi","levels":[{"name":"1","entries":["好"]},{"name":"2","entries":["行"]}]}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := levels.Import(context.Background(), sqlDB, pk); err != nil {
+		t.Fatal(err)
+	}
+	return dictSeed{
+		url: ts.URL, ann: registerUser(t, ts.URL, "ann", ""),
+		hao: lexID(t, sqlDB, "zh", "character", "好"), haohao: lexID(t, sqlDB, "zh", "word", "好好"),
+		fu: lexID(t, sqlDB, "zh", "character", "复"), nu: lexID(t, sqlDB, "zh", "character", "女"),
+		suru: lexID(t, sqlDB, "ja", "word", "j:1157170"),
+	}
+}
+
+func idPath(prefix string, id int64, rest string) string {
+	return prefix + strconv.FormatInt(id, 10) + rest
+}
+
+// entryAnswers calls the routes of entry.json in order and returns their
+// live answers by fixture member.
+func entryAnswers(t *testing.T, d dictSeed) map[string]string {
+	t.Helper()
+	out := map[string]string{}
+	out["addSentence"] = wantStatus(t, d.url, "POST", idPath("/api/entries/", d.hao, "/sentences"), d.ann, map[string]any{"hanzi": "你好。"}, 201)
+	var s struct {
+		ID int64 `json:"id"`
+	}
+	json.Unmarshal([]byte(out["addSentence"]), &s)
+	out["sentenceTranslation"] = wantStatus(t, d.url, "PUT", idPath("/api/entries/", d.hao, "/sentences/"+strconv.FormatInt(s.ID, 10)+"/translation"), d.ann, map[string]any{"translation": "Hello."}, 200)
+	out["character"] = wantStatus(t, d.url, "GET", idPath("/api/entries/", d.hao, ""), d.ann, nil, 200)
+	out["word"] = wantStatus(t, d.url, "GET", idPath("/api/entries/", d.haohao, ""), "", nil, 200)
+	out["japaneseWord"] = wantStatus(t, d.url, "GET", idPath("/api/entries/", d.suru, ""), "", nil, 200)
+	out["variants"] = wantStatus(t, d.url, "GET", idPath("/api/entries/", d.fu, ""), "", nil, 200)
+	out["charsUnderRadical"] = wantStatus(t, d.url, "GET", idPath("/api/entries/", d.nu, "/chars"), "", nil, 200)
+	wantStatus(t, d.url, "DELETE", idPath("/api/entries/", d.hao, "/sentences/"+strconv.FormatInt(s.ID, 10)), d.ann, nil, 204)
+	return out
+}
+
+func TestContractDictionaryEntry(t *testing.T) {
+	d := seedDictionary(t)
+	f := contractFixture(t, "dictionary/entry.json")
+	for member, live := range entryAnswers(t, d) {
+		liveShape(t, member, live, fixtureAnswer(t, f, member))
+	}
+	edit := wantStatus(t, d.url, "PUT", idPath("/api/entries/", d.hao, ""), d.ann,
+		map[string]any{"written": "好", "readings": []map[string]string{{"type": "pinyin", "value": "hǎo"}}}, 200)
+	liveShape(t, "edit", edit, fixtureAnswer(t, contractFixture(t, "dictionary/edit.json"), "edit"))
 }

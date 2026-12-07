@@ -109,3 +109,9 @@ modules have one (often decoded through `lib/<area>/` rather than `lib/api/`), o
 ## Disagreements found
 
 Filled in as the steps land: the module, what the fixture showed, which side was wrong and why.
+
+- **`entries.ts`, `Entry.pictureTargets`** (TS fixed). The server sends `pictureTargets` on every entry answer
+  (`entry_view.go`, contract `images/`, #274) and the web reads it (`packages/offlinePictures.ts`), but through its own
+  `OfflineEntry` interface: `Entry` did not declare it. `Entry` now declares `pictureTargets?: string[]` (optional: an
+  entry answer the worker saved before #274 lacks it) and `OfflineEntry` is `Pick<Entry, 'language' |
+  'pictureTargets'>`. The server is right: it is its documented contract.

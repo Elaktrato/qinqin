@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import fx from '../../../../../docs/contracts/dictionary/lookup.json';
-import { answerWith, keys, members, requestOf } from '#lib/testing/contract.ts';
+import { answerWith, keys, members, requestOf, type Wire } from '#lib/testing/contract.ts';
 import { lookupAt } from './lookup';
 import type { LookupResult } from './types';
 
@@ -17,7 +17,7 @@ describe('dictionary lookup.json', () => {
 	});
 
 	it('lookupAt() returns the results, start and end shifted by the offset', async () => {
-		const answer: { results: LookupResult[] } = fx.lookup.answer;
+		const answer: Wire<{ results: LookupResult[] }> = fx.lookup.answer;
 		// The client sends the window at offset 0; the fixture's server read 宿題をした at 3, so the window is した.
 		const fetchMock = answerWith({ results: answer.results.map((r) => ({ ...r, start: r.start - 3, end: r.end - 3 })) });
 		const got = await lookupAt('ja', '宿題をした', 3);
@@ -43,6 +43,7 @@ describe('dictionary lookup.json', () => {
 			for (const s of r.senses) {
 				expect(keys(s)).toEqual(members<Sense>({ dictionaryId: true, dictionaryName: true, pos: true, tags: true, glosses: true, xrefs: true, rich: false }));
 			}
+			expect(['word', 'character']).toContain(r.kind);
 			expect(r.levels).toEqual([]);
 		}
 	});
