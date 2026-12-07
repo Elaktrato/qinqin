@@ -1,0 +1,51 @@
+# Contributing to qinqin
+
+Thank you for helping. This page is the short version; [Development](docs/wiki/Development.md) on the wiki has the
+detail (running from a checkout, the checks, CI, the end-to-end tests).
+
+## Setting up
+
+Node 26 (`.nvmrc`; the `engines` field of each `package.json` says the same) and the Go of `server/go.mod`. Then:
+
+```sh
+make install      # npm ci in apps/web, apps/android and scripts/fonts
+make help         # the other targets
+```
+
+## Before you open a pull request
+
+```sh
+make test         # script tests, web, Android and font pack tests, go test
+make lint         # seed archives, type checks, go mod verify, go vet
+make docs-check   # sources, generated API pages, the schema page, the repository guard tests
+make build        # the web app and the browser add-on
+make e2e          # the browser end-to-end suite (needs Chromium: see Development)
+```
+
+Each target runs the commands CI runs ([Development](docs/wiki/Development.md#the-makefile)); CI runs them all on
+your pull request anyway.
+
+## Branches
+
+qinqin follows git-flow ([`docs/git-flow.md`](docs/git-flow.md),
+[Branches and releases](docs/wiki/Development.md#branches-and-releases)):
+
+- Branch from `develop` (`feature/<name>`) and open the pull request into `develop`. Pull requests are merged with
+  merge commits only, never squashed or rebased.
+- Releases are cut from `main` through a `release/<version>` branch and tagged `vX.Y.Z`; the
+  [release checklist](docs/release-checklist.md) is walked through before every tag.
+- Release notes go into [`docs/releases/NEXT.md`](docs/releases/NEXT.md) as you go; they move into
+  `docs/releases/vX.Y.Z.md` when the release is cut ([`CHANGELOG.md`](CHANGELOG.md)).
+
+## Contracts
+
+The rules every client must implement alike live in [`docs/contracts/`](docs/contracts/README.md) with their JSON
+fixtures. A change a client must follow bumps `ContractVersion` (`server/internal/api/version.go`) and gets an
+entry in [`docs/contracts/CHANGELOG.md`](docs/contracts/CHANGELOG.md), newest first. A fixture is changed only after
+re-deriving its value from its source of truth, never to match an implementation.
+
+## Data and licences
+
+Code is MIT, project content CC BY 4.0 ([`LICENSING.md`](LICENSING.md)). New data needs a clear licence and an entry
+in [`docs/sources.md`](docs/sources.md); data with an unclear or restrictive licence stays local and is never
+committed.
