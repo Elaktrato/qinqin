@@ -1,9 +1,12 @@
 package api_test
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
+	"mime/multipart"
+	"net/http"
 	"net/url"
 	"os"
 	"strconv"
@@ -287,4 +290,112 @@ func TestContractAdminSettings(t *testing.T) {
 	check("audit", "GET", "/api/admin/audit?limit=2", nil, 200)
 	// The fixture's token is the obvious fake of the other auth fixtures, never a real one.
 	secretFree(t, "admin-settings-api.json", fixtureAnswer(t, f, "createInvite"))
+}
+
+// postUpload sends one file as multipart/form-data and returns the status and body.
+func postUpload(t *testing.T, tsURL, path, token, field, filename string, content []byte) (int, string) {
+	t.Helper()
+	var buf bytes.Buffer
+	mw := multipart.NewWriter(&buf)
+	part, err := mw.CreateFormFile(field, filename)
+	if err != nil {
+		t.Fatal(err)
+	}
+	part.Write(content)
+	mw.Close()
+	req, err := http.NewRequest(http.MethodPost, tsURL+path, &buf)
+	if err != nil {
+		t.Fatal(err)
+	}
+	req.Header.Set("Content-Type", mw.FormDataContentType())
+	if token != "" {
+		req.Header.Set("Authorization", "Bearer "+token)
+	}
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return resp.StatusCode, readAll(t, resp)
+}
+
+// uploadAnswers calls the upload routes of uploads/answers.json and
+// returns each member's status and body.
+func uploadAnswers(t *testing.T) map[string]struct {
+	status int
+	body   string
+} {
+	t.Helper()
+	ts, _ := newServer(t)
+	admin := registerUser(t, ts.URL, "admin", "")
+	out := map[string]struct {
+		status int
+		body   string
+	}{}
+	put := func(member string, status int, body string) {
+		out[member] = struct {
+			status int
+			body   string
+		}{status, body}
+	}
+	st, b := postUpload(t, ts.URL, "/api/admin/packs", admin, "pack", "notes.txt", []byte("not a zip"))
+	put("badType", st, b)
+	st, b = postUpload(t, ts.URL, "/api/themes/own/import", admin, "file", "theme.json", bytes.Repeat([]byte("a"), 300*1024))
+	put("tooLarge", st, b)
+	st, b = postUpload(t, ts.URL, "/api/admin/packs", "", "pack", "pack.zip", []byte("PK\x03\x04"))
+	put("signedOut", st, b)
+	r := doJSON(t, "POST", ts.URL, "/api/admin/packs", admin, map[string]string{"not": "multipart"})
+	put("malformed", r.StatusCode, readAll(t, r))
+	return out
+}
+
+// TestContractUploadAnswers: docs/contracts/uploads/answers.json, the
+// intake's refusals as a route answers them, with the codes of intake.json.
+func TestContractUploadAnswers(t *testing.T) {
+	f := contractFixture(t, "uploads/answers.json")
+	var intake struct {
+		Shared struct {
+			Malformed struct{ Code string } `json:"malformed"`
+		} `json:"shared"`
+		Rules []struct {
+			Name     string
+			TooLarge struct{ Code string } `json:"tooLarge"`
+			BadType  struct{ Code string } `json:"badType"`
+		} `json:"rules"`
+	}
+	b, err := os.ReadFile("../../../docs/contracts/uploads/intake.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(b, &intake); err != nil {
+		t.Fatal(err)
+	}
+	codes := map[string]string{"signedOut": "forbidden", "malformed": intake.Shared.Malformed.Code}
+	for _, r := range intake.Rules {
+		switch r.Name {
+		case "pack":
+			codes["badType"] = r.BadType.Code
+		case "theme":
+			codes["tooLarge"] = r.TooLarge.Code
+		}
+	}
+	for member, live := range uploadAnswers(t) {
+		var want struct {
+			Status int `json:"status"`
+			Answer struct {
+				Error string `json:"error"`
+			} `json:"answer"`
+		}
+		json.Unmarshal(f[member], &want)
+		if live.status != want.Status || want.Answer.Error != codes[member] {
+			t.Errorf("%s: live status %d, fixture %d %q, intake.json's code %q", member, live.status, want.Status, want.Answer.Error, codes[member])
+		}
+		liveShape(t, member, live.body, fixtureAnswer(t, f, member))
+		var got struct {
+			Error string `json:"error"`
+		}
+		json.Unmarshal([]byte(live.body), &got)
+		if got.Error != codes[member] {
+			t.Errorf("%s: live code %q, want %q", member, got.Error, codes[member])
+		}
+	}
 }

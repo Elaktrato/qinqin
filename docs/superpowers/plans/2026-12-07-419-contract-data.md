@@ -45,7 +45,7 @@ modules have one (often decoded through `lib/<area>/` rather than `lib/api/`), o
 | 11 | `languages.ts` | `GET /api/languages` | `languages/api.json` |
 | 12 | `adminLanguages.ts` | `/api/admin/languages`, `/usage` | `languages/admin-api.json` |
 | 13 | `adminSettings.ts` | `/api/admin/settings/auth`, `/smtp`, `/api/admin/audit`, `/api/admin/invites` | `auth/admin-settings-api.json` |
-| 14 | `upload.ts` | the answers of every upload route | `uploads/intake.json` (exists; the web side is new) |
+| 14 | `upload.ts` | the refusals of the upload routes (the success answer is each route's own) | `uploads/answers.json` (with the codes of `uploads/intake.json`) |
 | 15 | `dictionaries.ts` | `/api/account/dictionaries`, the group and scoped lists | `yomitan/scopes-api.json` |
 | 16 | `frequency.ts` | `/api/frequency-packs`, `/top`, `/api/entries/frequency-ranks` | `frequency/api.json` |
 | 17 | `starter.ts` | `GET /api/starter-sets`, `GET /api/starter-sets/{id}` | `starter/api.json` |
