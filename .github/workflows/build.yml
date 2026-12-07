@@ -151,16 +151,11 @@ jobs:
         run: |
           npx playwright install chromium
           npx playwright install-deps chromium
-      - name: Build web
-        working-directory: apps/web
-        run: npm run build
-      # The global setup builds the binary from server/ with this build embedded
-      # (QINQIN_E2E_REUSE_BUILD: the web build above, not a second one).
-      - name: End-to-end tests
-        working-directory: apps/web
-        env:
-          QINQIN_E2E_REUSE_BUILD: "1"
-        run: npm run e2e
+      # `make e2e` (the Makefile): the web build (`npm run build` in apps/web), then `npm run e2e` with
+      # QINQIN_E2E_REUSE_BUILD=1, so the global setup builds the binary from server/ with that build embedded
+      # instead of building the web app a second time.
+      - name: Build web and run the end-to-end tests
+        run: make e2e
       - name: Where the screenshot baselines differ
         if: failure()
         working-directory: apps/web

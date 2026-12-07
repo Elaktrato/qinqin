@@ -45,13 +45,13 @@ func TestBundledLevelPacks(t *testing.T) {
 		// gap fill places (scripts/prepare-level-packs.mjs).
 		{"jlpt-kanji", "JLPT kanji (approximate)", "ja", "character", jlpt, 2387,
 			"CC BY-SA 4.0", []string{"ATTRIBUTION.md", "LICENSE", "LICENSE-KANJIDIC2"},
-			[]string{"The JLPT kanji levels are approximate", "(https://www.tanos.co.uk/jlpt/)", "(https://github.com/evanclan/OpenJLPT)", "KANJIDIC2"}},
+			[]string{"The JLPT kanji levels are approximate", "(https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/)", "(https://github.com/evanclan/OpenJLPT)", "KANJIDIC2"}},
 		// Waller's words (via OpenJLPT 0d1d341), the core list and the
 		// estimate, cut at the commonly cited size of 10,000 words, less the
 		// inflected forms dropped and the {form, reading} two entries share.
 		{"jlpt-words", "JLPT words (approximate)", "ja", "word", jlptApprox, 9989,
 			"CC BY-SA 4.0", []string{"ATTRIBUTION.md", "LICENSE", "UNMATCHED.tsv"},
-			[]string{"approximate", "since 2010", "(https://www.tanos.co.uk/jlpt/)", "(https://github.com/evanclan/OpenJLPT)", "(https://jiten.moe/frequency-dictionaries)", "JMdict"}},
+			[]string{"approximate", "since 2010", "(https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/)", "(https://github.com/evanclan/OpenJLPT)", "(https://jiten.moe/frequency-dictionaries)", "JMdict"}},
 		// 11,000 syllabus rows less 41 homographs with the reading of an
 		// easier one (本1, 本2 běn).
 		{"hsk-words", "HSK 3.0 (words)", "zh", "word", hsk, 10959,
