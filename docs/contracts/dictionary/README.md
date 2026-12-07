@@ -1,0 +1,28 @@
+# Dictionary answers (#419)
+
+The answers of the dictionary routes the web client reads, as a second client (Android, the offline copies of #455)
+must decode them. Each fixture holds one live answer per route, made from a small seeded server; the values are
+examples, the **members and their JSON types** are the contract. Server: `server/internal/api/handlers_search.go`,
+`handlers_lookup.go`, `handlers_entries.go`, `entry_view.go` and the other handlers named below. Web:
+`apps/web/src/lib/api/` and its types (`types.ts`).
+
+Format: `{"version": 1, "rule": "dictionary/<name>", "note": …, "<member>": {"route": "<METHOD> <path>", "answer": …}}`.
+Go (`server/internal/api/contract_dictionary_test.go`) seeds a server, calls each route and requires exactly the
+fixture's members and value types (every array element against the fixture's first). Web (`lib/api/*.contract.test.ts`)
+answers `fetch` with the fixture, calls the module's function and compares each answer's members with the module's
+type: every declared member, plus the members a fixture test names as sent but not read by the web client
+(`types.ts` declares only what the web reads; a second client may read them).
+
+## Shared shapes
+
+- **Entry base** (`EntryBase`): `id`, `language`, `kind` (`character` or `word`), `written` (the display form),
+  `readings` (`[{type, value, plain, ord}]`, never null), `attrs` (string map, never null), `radicalId` (an entry id
+  or null), `updatedAt` (RFC 3339), `deletedAt` (null on every live answer). Search hits, variants, entry bases and
+  the characters under a radical carry it.
+- Lists are never null: an empty answer is `[]`.
+
+## Fixtures
+
+| File | Routes | Web module |
+| --- | --- | --- |
+| `search.json` | `GET /api/search` (public): the entry base plus `source`, `glosses` (`[{dictionaryId, gloss}]`, at most three) and `levels` (`[{scheme, level}]`) | `search.ts` |
