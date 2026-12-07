@@ -208,8 +208,13 @@ export interface DeckSessionOptions {
 	ctx: StudyContext;
 	/** Per-deck card type switches; without them no reverse or cloze card is queued. */
 	deckSettings?: Record<string, DeckSettings>;
-	/** Offline: real cards only, no companions (see planCompanions). */
+	/** Offline: real cards only, no companions (see planCompanions), unless `offlineKnown` says which words may make one. */
 	offline?: boolean;
+	/**
+	 * Offline (#455): the words whose companions the session may still plan, the ones the eligibility index learned
+	 * online (EligibilityIndex.knows); their first grade writes the card, which waits in the outbox. Without it none.
+	 */
+	offlineKnown?: (entryId: number) => boolean;
 	/** The new-card order (#75, BuildQueueOptions.newKey); absent: the order added. */
 	newKey?: (card: StudyCard) => number | null;
 	/** Ignore the session and deck daily limits (the owner's Study all). */
@@ -306,6 +311,7 @@ export function deckSessionEntries({
 	ctx,
 	deckSettings,
 	offline,
+	offlineKnown,
 	newKey,
 	studyAll = false,
 	onlyCards
@@ -361,8 +367,9 @@ export function deckSessionEntries({
 		deckSettings,
 		exclude: new Set(real.filter((entry) => queuedReal.has(entry.cardId)).map((entry) => entry.item.entryId)),
 		skip,
-		offline
+		offline: offline === true && offlineKnown === undefined
 	})
+		.filter((item) => offline !== true || offlineKnown === undefined || offlineKnown(item.entryId))
 		.filter((item) => skip === undefined || !skip.has(`${item.kind}:${item.entryId}`))
 		// A word answered today already buried these (see siblings.ts).
 		.filter((item) => !buried.keys.has(`${item.kind}:${item.entryId}`))

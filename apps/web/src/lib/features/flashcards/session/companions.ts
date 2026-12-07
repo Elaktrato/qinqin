@@ -87,9 +87,10 @@ export function planCompanions({
 	/** `kind:entryId` keys ruled out (EligibilityIndex.skip: the server's answer and drops when shown). */
 	skip?: ReadonlySet<string>;
 	/**
-	 * Offline nothing is planned: a companion becomes a card only by a
-	 * typed-row write on its first grade, and the offline outbox carries
-	 * review events, not rows.
+	 * Offline nothing is planned here. Since #455 the card write of a first
+	 * grade waits in the outbox, so the session (cardFlow.ts) plans offline the
+	 * companions of the words the eligibility index learned online, and passes
+	 * false with them.
 	 */
 	offline?: boolean;
 }): CompanionItem[] {

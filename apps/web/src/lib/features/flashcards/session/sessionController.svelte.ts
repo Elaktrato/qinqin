@@ -15,6 +15,7 @@ import { keepAwake } from '#lib/native/awake.ts';
 import { buzzOnGrade } from '#lib/native/haptics.ts';
 import { resolveAudio, type AudioResolution } from '#lib/api/audio.ts';
 import { getEntry } from '#lib/api/entries.ts';
+import { isUnreachable } from '#lib/offline/fallback.ts';
 import { segmentBatch } from '#lib/api/segment.ts';
 import { activate, canSound, headwordClips } from '#lib/audio/button.ts';
 import { withShownWritten } from '#lib/features/flashcards/cards/cardView.ts';
@@ -520,9 +521,10 @@ export class StudySessionController {
 	/**
 	 * canSuspend: the card on screen is a stored card (a virtual item has no
 	 * row to mark until its first grade) and nothing else is running (#302).
+	 * Offline too (#455): the change waits in the outbox.
 	 */
 	readonly canSuspend = $derived.by(() =>
-		this.viewing === null && !this.complete && !this.grading && this.resolved !== null && this.resolved.item.virtual !== true && !this.offlineSession
+		this.viewing === null && !this.complete && !this.grading && this.resolved !== null && this.resolved.item.virtual !== true
 	);
 
 	constructor(opts: StudySessionOptions) {
@@ -815,7 +817,7 @@ export class StudySessionController {
 		this.#pendingEntryId = entryId;
 		this.entryError = '';
 		try {
-			const entry = await getEntry(entryId);
+			const entry = await getEntry(entryId).catch((err: unknown) => this.#offlineEntry(entryId, err));
 			if (seq !== this.#requestSeq) return;
 			this.entries = { ...this.entries, [entryId]: entry };
 		} catch (err) {
@@ -827,6 +829,18 @@ export class StudySessionController {
 			}
 		}
 	};
+
+	/**
+	 * The kept dictionaries' copy of an entry when the server cannot be reached (#455: a word added offline has no
+	 * saved entry page); any other failure, or no kept copy, keeps the server's error.
+	 */
+	async #offlineEntry(entryId: number, err: unknown): Promise<Entry> {
+		if (!isUnreachable(err)) throw err;
+		const session = this.#session;
+		const kept = await session.offlineDictionaries.entry(entryId, session.user).catch(() => null);
+		if (kept === null) throw err;
+		return kept;
+	}
 
 	/** ensureEntry loads a card's entry once, on its first display. */
 	ensureEntry = (item: FlowItem | undefined): void => {
@@ -1046,6 +1060,9 @@ export class StudySessionController {
 					ctx: contextForData(session.zone, data, workspaceId),
 					deckSettings: data.deckSettings,
 					offline: this.offlineSession,
+					// Offline the words the eligibility index learned online still plan their companions; the first
+					// grade writes the card, which waits in the outbox (#455).
+					offlineKnown: (id) => session.eligibility.knows(id),
 					language: language ?? '',
 					// Words the server (or this session, when shown) found unsuitable.
 					skip: session.eligibility.skip(),

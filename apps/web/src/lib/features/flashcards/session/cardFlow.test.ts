@@ -292,6 +292,17 @@ describe('deckSessionPlan offline', () => {
 		expect(offline.queue.map((item) => item.cardId)).toEqual(['v1', 'v2', 'v3']);
 		expect(offline.reserve).toEqual([]);
 	});
+
+	it('plans the companions of the words the eligibility index knows (#455), none of the others', () => {
+		const online = deckSessionPlan(options);
+		const onlineVirtual = online.queue.filter((item) => item.virtual).map((item) => item.entryId);
+		expect(onlineVirtual).toContain(2);
+		const offline = deckSessionPlan({ ...options, offline: true, offlineKnown: (id: number) => id === 2 });
+		const virtual = offline.queue.filter((item) => item.virtual);
+		expect(virtual.map((item) => item.entryId)).toEqual([2]);
+		expect(virtual.every((item) => item.kind === 'sentence')).toBe(true);
+		expect(deckSessionPlan({ ...options, offline: true, offlineKnown: () => false }).queue.every((item) => !item.virtual)).toBe(true);
+	});
 });
 
 describe('deckSessionPlan and dropItem', () => {
