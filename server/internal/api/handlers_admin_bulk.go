@@ -43,11 +43,8 @@ func writeBulkScopeError(w http.ResponseWriter, err error) bool {
 
 // handleAdminBulkPreview serves POST /api/admin/users/bulk/preview {scope}:
 // what a bulk action would reach, for the confirmation. It changes nothing.
-func (s *server) handleAdminBulkPreview(w http.ResponseWriter, r *http.Request) {
-	ap := s.requireAdminPrincipal(w, r)
-	if ap == nil {
-		return
-	}
+func (s *adminAPI) handleAdminBulkPreview(w http.ResponseWriter, r *http.Request) {
+	ap := principalOf(r)
 	var req struct {
 		Scope bulkScopeBody `json:"scope"`
 	}
@@ -73,11 +70,8 @@ func (s *server) handleAdminBulkPreview(w http.ResponseWriter, r *http.Request) 
 // administrator's re-authentication. The scope is checked before the
 // re-authentication (a refusal spends no attempt); then the per-admin
 // admin-bulk budget; then one transaction.
-func (s *server) handleAdminBulk(w http.ResponseWriter, r *http.Request) {
-	ap := s.requireAdminPrincipal(w, r)
-	if ap == nil {
-		return
-	}
+func (s *adminAPI) handleAdminBulk(w http.ResponseWriter, r *http.Request) {
+	ap := principalOf(r)
 	var req struct {
 		Scope                 bulkScopeBody `json:"scope"`
 		RequirePasswordChange bool          `json:"requirePasswordChange"`
@@ -132,7 +126,7 @@ func (s *server) handleAdminBulk(w http.ResponseWriter, r *http.Request) {
 // holds 100 mails, so a large action waits for room instead of dropping
 // them; the mail service's hourly cap still applies (dropped and logged
 // without addresses). Never blocks the request.
-func (s *server) notifyBulk(targets []auth.MailTarget, requireChange, tokens bool, acceptLanguage string) {
+func (s *adminAPI) notifyBulk(targets []auth.MailTarget, requireChange, tokens bool, acceptLanguage string) {
 	kind := mail.KindSignedOut
 	switch {
 	case requireChange:

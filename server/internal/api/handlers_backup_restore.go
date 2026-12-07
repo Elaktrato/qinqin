@@ -24,11 +24,8 @@ type stageView struct {
 // handleRestoreUpload serves POST /api/account/restore: the body is the zip
 // (application/zip, at most 128 MiB). It is stored under <data>/tmp/restore
 // and checked in the background; the answer is a token to poll.
-func (s *server) handleRestoreUpload(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *adminAPI) handleRestoreUpload(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	if ct := strings.ToLower(strings.TrimSpace(strings.SplitN(r.Header.Get("Content-Type"), ";", 2)[0])); ct != "application/zip" && ct != "application/octet-stream" && ct != "application/x-zip-compressed" {
 		writeError(w, http.StatusUnsupportedMediaType, "unsupported_media_type", "Send the backup file as application/zip.")
 		return
@@ -94,7 +91,7 @@ func (s *server) handleRestoreUpload(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusAccepted, map[string]string{"token": token})
 }
 
-func (s *server) ownStage(w http.ResponseWriter, r *http.Request, userID int64) *restoreStage {
+func (s *adminAPI) ownStage(w http.ResponseWriter, r *http.Request, userID int64) *restoreStage {
 	st := s.restores.get(r.PathValue("token"), userID, s.now())
 	if st == nil {
 		writeError(w, http.StatusNotFound, "not_found", "No such restore.")
@@ -103,11 +100,8 @@ func (s *server) ownStage(w http.ResponseWriter, r *http.Request, userID int64) 
 }
 
 // handleRestoreStatus serves GET /api/account/restore/{token}.
-func (s *server) handleRestoreStatus(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *adminAPI) handleRestoreStatus(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	st := s.ownStage(w, r, u.ID)
 	if st == nil {
 		return
@@ -120,11 +114,8 @@ func (s *server) handleRestoreStatus(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleRestoreDiscard serves DELETE /api/account/restore/{token}.
-func (s *server) handleRestoreDiscard(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *adminAPI) handleRestoreDiscard(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	st := s.ownStage(w, r, u.ID)
 	if st == nil {
 		return
@@ -144,11 +135,8 @@ func (s *server) handleRestoreDiscard(w http.ResponseWriter, r *http.Request) {
 // {confirm, password, code?, unresolved?}: the restore replaces all of the
 // user's data, so it needs the username typed, the password again and, for a
 // user with an authenticator, a current code (like PUT /api/account/email).
-func (s *server) handleRestoreApply(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r)
-	if p == nil {
-		return
-	}
+func (s *adminAPI) handleRestoreApply(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	u := &p.User
 	var req struct {
 		Confirm    string `json:"confirm"`
@@ -237,7 +225,7 @@ func (s *server) handleRestoreApply(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusAccepted, map[string]string{"status": rsRunning})
 }
 
-func (s *server) runRestore(st *restoreStage, keepSession int64, drop bool) {
+func (s *adminAPI) runRestore(st *restoreStage, keepSession int64, drop bool) {
 	var res backup.Result
 	var serr *stageError
 	defer func() {
@@ -293,11 +281,8 @@ func (s *server) runRestore(st *restoreStage, keepSession int64, drop bool) {
 
 // handleSafetyExportTicket serves POST /api/account/restore/safety-export:
 // a fresh 60 s ticket for the newest pre-restore export of the caller.
-func (s *server) handleSafetyExportTicket(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *adminAPI) handleSafetyExportTicket(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	if _, ok := backup.LatestSafetyExport(s.dataDir, u.ID); !ok {
 		writeError(w, http.StatusNotFound, "not_found", "There is no earlier backup of your data on this server.")
 		return
@@ -307,7 +292,7 @@ func (s *server) handleSafetyExportTicket(w http.ResponseWriter, r *http.Request
 }
 
 // handleSafetyExportDownload serves GET /api/account/restore/safety-export/{ticket}.
-func (s *server) handleSafetyExportDownload(w http.ResponseWriter, r *http.Request) {
+func (s *adminAPI) handleSafetyExportDownload(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
 	uid, ok := s.tickets.consume(r.PathValue("ticket"), ticketSafety, s.now())
 	if !ok {

@@ -195,11 +195,8 @@ func (s *server) gatePermission(k permissions.Key, next http.HandlerFunc) http.H
 
 // handleMyPermissions serves GET /api/account/permissions: the caller's
 // decision for every key, for the web to hide what is not granted.
-func (s *server) handleMyPermissions(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *adminAPI) handleMyPermissions(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	all, err := permissions.For(r.Context(), s.db, u.ID, u.Admin)
 	if err != nil {
 		writeInternal(w, r)
@@ -265,20 +262,14 @@ func (s *server) writeAdminPermissions(w http.ResponseWriter, r *http.Request) {
 
 // handleAdminGetPermissions serves GET /api/admin/permissions: the keys
 // and the server defaults.
-func (s *server) handleAdminGetPermissions(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleAdminGetPermissions(w http.ResponseWriter, r *http.Request) {
 	s.writeAdminPermissions(w, r)
 }
 
 // handleAdminPutPermissions serves PUT /api/admin/permissions
 // {defaults: {key: bool}}: the listed defaults change, the rest stay.
-func (s *server) handleAdminPutPermissions(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *adminAPI) handleAdminPutPermissions(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in struct {
 		Defaults map[string]bool `json:"defaults"`
 	}
@@ -344,10 +335,7 @@ func (s *server) adminGroupID(w http.ResponseWriter, r *http.Request) (int64, bo
 }
 
 // handleAdminGetGroupPermissions serves GET /api/admin/groups/{id}/permissions.
-func (s *server) handleAdminGetGroupPermissions(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleAdminGetGroupPermissions(w http.ResponseWriter, r *http.Request) {
 	id, ok := s.adminGroupID(w, r)
 	if !ok {
 		return
@@ -359,11 +347,8 @@ func (s *server) handleAdminGetGroupPermissions(w http.ResponseWriter, r *http.R
 // {values: {key: inherit|allow|deny}, narrowed: {key: false}}: the server
 // admin sets the group's values and may lift a group admin's narrowing
 // (never set one: deny does that).
-func (s *server) handleAdminPutGroupPermissions(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *adminAPI) handleAdminPutGroupPermissions(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := s.adminGroupID(w, r)
 	if !ok {
 		return
@@ -392,22 +377,16 @@ func (s *server) handleAdminPutGroupPermissions(w http.ResponseWriter, r *http.R
 
 // handleGroupPermissions serves GET /api/groups/{id}/permissions (group
 // admins): what the server admin gives the group and the narrowings.
-func (s *server) handleGroupPermissions(w http.ResponseWriter, r *http.Request) {
-	_, id, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *adminAPI) handleGroupPermissions(w http.ResponseWriter, r *http.Request) {
+	id := groupOf(r)
 	s.writeGroupPermissions(w, r, id)
 }
 
 // handlePutGroupPermissions serves PUT /api/groups/{id}/permissions
 // {narrowed: {key: bool}}: a group admin narrows (or lifts their
 // narrowing); they can never widen what the server admin gives.
-func (s *server) handlePutGroupPermissions(w http.ResponseWriter, r *http.Request) {
-	u, id, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *adminAPI) handlePutGroupPermissions(w http.ResponseWriter, r *http.Request) {
+	u, id := userOf(r), groupOf(r)
 	var in struct {
 		Narrowed map[string]bool `json:"narrowed"`
 	}

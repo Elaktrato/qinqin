@@ -25,10 +25,7 @@ type auditEntry struct {
 // handleAdminAudit serves GET /api/admin/audit?before=<id>&limit=50: the
 // newest events first, paged by id. next is the id to pass as before for
 // the following page, null at the end.
-func (s *server) handleAdminAudit(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleAdminAudit(w http.ResponseWriter, r *http.Request) {
 	limit := 50
 	if v := r.URL.Query().Get("limit"); v != "" {
 		n, err := strconv.Atoi(v)

@@ -66,10 +66,7 @@ func counter(name string, labels map[string]string) int64 { return int64(metrics
 // handleAdminDashboard serves GET /api/admin/dashboard?days=30|90 (#338):
 // server-wide totals only, never a per-user value or a name.
 // Administrators only (anonymous 401, others 403), no tokens, no-store.
-func (s *server) handleAdminDashboard(w http.ResponseWriter, r *http.Request) {
-	if s.requireStorageAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleAdminDashboard(w http.ResponseWriter, r *http.Request) {
 	days, ok := dashboard.ParseDays(r.URL.Query().Get("days"))
 	if !ok {
 		writeError(w, http.StatusBadRequest, "bad_request", "days must be 30 or 90.")

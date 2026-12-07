@@ -107,10 +107,7 @@ func (s *server) auditUninstall(r *http.Request, adminID int64, kind, packID str
 // here would make the mailbox the proof). False: a response was written.
 func (s *server) requireAdminReauth(w http.ResponseWriter, r *http.Request, adminID int64, proof adminProof) bool {
 	if proof.PasskeyConfirmation != "" || proof.ProviderConfirmation != "" {
-		p := s.requirePrincipal(w, r)
-		if p == nil {
-			return false
-		}
+		p := principalOf(r)
 		if p.User.ID != adminID {
 			writeError(w, http.StatusForbidden, "confirmation_invalid", "The confirmation has expired or was already used. Confirm again.")
 			return false
@@ -195,16 +192,13 @@ func (s *server) requireAdminPassword(w http.ResponseWriter, r *http.Request, ad
 	return true
 }
 
-func (s *server) hideStoredEmail(r *http.Request) bool {
+func (s *adminAPI) hideStoredEmail(r *http.Request) bool {
 	set, err := auth.LoadSettings(r.Context(), s.db)
 	return err == nil && set.EmailPolicy == "off"
 }
 
 // handleAdminListUsers serves GET /api/admin/users.
-func (s *server) handleAdminListUsers(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleAdminListUsers(w http.ResponseWriter, r *http.Request) {
 	list, err := s.users.ListUsers(r.Context(), s.hideStoredEmail(r))
 	if err != nil {
 		writeInternal(w, r)
@@ -214,10 +208,7 @@ func (s *server) handleAdminListUsers(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleAdminGetUser serves GET /api/admin/users/{id}.
-func (s *server) handleAdminGetUser(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleAdminGetUser(w http.ResponseWriter, r *http.Request) {
 	id, ok := userTarget(w, r)
 	if !ok {
 		return
@@ -236,11 +227,8 @@ func (s *server) handleAdminGetUser(w http.ResponseWriter, r *http.Request) {
 // temporary password and must change it at the first sign-in; an email an
 // administrator entered counts as verified. Creating an administrator
 // (admin: true) is granting admin and needs requireAdminReauth.
-func (s *server) handleAdminCreateUser(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handleAdminCreateUser(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	var req struct {
 		Username string  `json:"username"`
 		Password string  `json:"password"`
@@ -314,11 +302,8 @@ func (s *server) handleAdminCreateUser(w http.ResponseWriter, r *http.Request) {
 
 // handleAdminPatchUser serves PATCH /api/admin/users/{id} with any of
 // admin, disabled, email (string or null) and mustChangePassword (true only).
-func (s *server) handleAdminPatchUser(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handleAdminPatchUser(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	id, ok := userTarget(w, r)
 	if !ok {
 		return
@@ -399,11 +384,8 @@ func (s *server) handleAdminPatchUser(w http.ResponseWriter, r *http.Request) {
 // handleAdminRevokeSessions serves POST /api/admin/users/{id}/sessions/revoke
 // {adminProof}: signing an account out everywhere re-authenticates the acting
 // administrator (#367, design §12), like every action that signs someone out.
-func (s *server) handleAdminRevokeSessions(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handleAdminRevokeSessions(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	id, ok := userTarget(w, r)
 	if !ok {
 		return
@@ -430,11 +412,8 @@ func (s *server) handleAdminRevokeSessions(w http.ResponseWriter, r *http.Reques
 // code_invalid), as the server backup does: removing someone's second step
 // must not need less than a stolen session and a password. Not for oneself
 // (Settings, Account does that with the user's own factors).
-func (s *server) handleAdminResetMFA(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handleAdminResetMFA(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	id, ok := userTarget(w, r)
 	if !ok {
 		return
@@ -463,10 +442,7 @@ func (s *server) handleAdminResetMFA(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleAdminDeletionPreview serves GET /api/admin/users/{id}/deletion-preview.
-func (s *server) handleAdminDeletionPreview(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleAdminDeletionPreview(w http.ResponseWriter, r *http.Request) {
 	id, ok := userTarget(w, r)
 	if !ok {
 		return
@@ -488,11 +464,8 @@ func (s *server) writePreview(w http.ResponseWriter, r *http.Request, id int64) 
 // handleAdminDeleteUser serves DELETE /api/admin/users/{id} {confirm: the
 // username}. An administrator cannot delete themselves here (409
 // self_target: Settings -> Account does that, with re-authentication).
-func (s *server) handleAdminDeleteUser(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handleAdminDeleteUser(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	id, ok := userTarget(w, r)
 	if !ok {
 		return

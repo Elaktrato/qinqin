@@ -14,10 +14,7 @@ const maxLanguageBody = 4 << 10 // POST /api/admin/languages: one code
 // handleRegisterLanguage serves POST /api/admin/languages {code}: an
 // admin adds a data-only language on purpose (lang.AddData). Code-pack
 // languages are 409, an existing row 200, a new row 201 (name = code).
-func (s *server) handleRegisterLanguage(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleRegisterLanguage(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		Code string `json:"code"`
 	}
@@ -46,11 +43,8 @@ func (s *server) handleRegisterLanguage(w http.ResponseWriter, r *http.Request) 
 // dependency). A language in use is a 409 naming what uses it, with the
 // counts beside the code, never who uses it. The acting administrator
 // re-authenticates; audited language_removed (#367).
-func (s *server) handleDeleteLanguage(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *adminAPI) handleDeleteLanguage(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	if !s.requireAdminReauthBody(w, r, u.ID) {
 		return
 	}
@@ -81,10 +75,7 @@ func (s *server) handleDeleteLanguage(w http.ResponseWriter, r *http.Request) {
 
 // handleLanguageUsage serves GET /api/admin/languages/usage: the number
 // of workspaces of all users per language, sorted by code.
-func (s *server) handleLanguageUsage(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleLanguageUsage(w http.ResponseWriter, r *http.Request) {
 	counts, err := lang.WorkspaceCounts(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)

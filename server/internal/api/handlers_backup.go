@@ -92,11 +92,8 @@ func (b *backupState) isRestoring(userID int64) bool {
 
 // handleExportStart serves POST /api/account/export: it issues a 60 s
 // single-use download ticket for the caller's own data. Six per hour.
-func (s *server) handleExportStart(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *adminAPI) handleExportStart(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	if s.backups.isExporting(u.ID) {
 		writeError(w, http.StatusConflict, "export_running", "An export of your data is already running.")
 		return
@@ -137,7 +134,7 @@ func (s *server) handleExportStart(w http.ResponseWriter, r *http.Request) {
 }
 
 // exportLimit is the largest compressed export: what a restore accepts.
-func (s *server) exportLimit() int64 {
+func (s *adminAPI) exportLimit() int64 {
 	if s.test.exportCap > 0 {
 		return s.test.exportCap
 	}
@@ -174,7 +171,7 @@ func (t *trackWriter) Flush() {
 
 // handleExportDownload serves GET /api/account/export/{ticket}: the live
 // ticket is the credential; everything else is 404. The zip is streamed.
-func (s *server) handleExportDownload(w http.ResponseWriter, r *http.Request) {
+func (s *adminAPI) handleExportDownload(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
 	uid, ok := s.tickets.consume(r.PathValue("ticket"), ticketExport, s.now())
 	if !ok {

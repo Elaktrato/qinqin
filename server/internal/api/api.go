@@ -28,7 +28,6 @@ import (
 	"qinqin/internal/mail"
 	"qinqin/internal/maintenance"
 	"qinqin/internal/netguard"
-	"qinqin/internal/offsite"
 	"qinqin/internal/pack"
 	"qinqin/internal/readnext"
 	"qinqin/internal/secheaders"
@@ -107,7 +106,6 @@ type server struct {
 	users       *auth.Users   // admin changes of the users table (last-admin rule, deletion)
 
 	tickets     *ticketStore // single-use download tickets (personal export, admin backup)
-	backups     backupState  // in-flight exports, restores and server backups
 	cardExports perUserSlots // running card exports, one per user (#141)
 	ankiImports perUserSlots // running Anki imports, one per user (#60)
 
@@ -120,13 +118,6 @@ type server struct {
 	updates   *update.Checker  // nil: no release check (WithUpdateChecker)
 	push      *pushSetup       // nil: the defaults (WithPush)
 	testGate  reminderTestGate // one reminder test a minute per account
-	storage   storageState     // the last storage report and the running scan (#310)
-	overview  overviewState    // the user overview's activity cache (#315)
-	health    healthState      // the health checks and the repairs running (#309)
-	packRoots []string         // the seed roots the health checks read (WithPackRoots)
-	doctorSet doctor.Settings  // the configuration the health checks read (WithDoctorSettings)
-	apply     applyState       // the deployment provider, the image and the reseed (#153, #155)
-	offsite   *offsite.Runner  // off-site backups and restore tests (#233); set by newServer
 	// maint is the maintenance switch and its writes in flight (#340); set by
 	// newServer from maintForced (WithMaintenance).
 	maint       *maintState
@@ -134,7 +125,8 @@ type server struct {
 
 	// The areas (#417): each owns its handlers, its routes and the state
 	// only it uses.
-	authArea *authAPI
+	authArea  *authAPI
+	adminArea *adminAPI
 
 	// test holds the test-only hooks (#417); production leaves it zero.
 	test testHooks
@@ -265,7 +257,9 @@ func (s *server) tokenLifetime() auth.TokenPolicy {
 // dashboard's Health section) the configuration values they read
 // (QINQIN_SECRET, QINQIN_SECRET_PREVIOUS, QINQIN_PUBLIC_URL,
 // QINQIN_SMTP_ALLOW_PRIVATE as set); without it they see none set.
-func WithDoctorSettings(set doctor.Settings) Option { return func(s *server) { s.doctorSet = set } }
+func WithDoctorSettings(set doctor.Settings) Option {
+	return func(s *server) { s.adminArea.doctorSet = set }
+}
 
 // WithPublicURL sets the canonical public address (QINQIN_PUBLIC_URL,
 // already normalised by mail.NormalisePublicURL); passkeys bind to it.
@@ -308,6 +302,7 @@ func New(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Option) h
 func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Option) *server {
 	s := &server{db: sqlDB, dataDir: dataDir, sources: srcs, hash: defaultHashers()}
 	s.authArea = &authAPI{server: s}
+	s.adminArea = &adminAPI{server: s}
 	s.cspReports = &secheaders.Reports{Now: time.Now, Logf: log.Printf}
 	for _, o := range opts {
 		o(s)
@@ -319,7 +314,7 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	s.limits = newAuthLimits(policy)
 	s.users = auth.NewUsers(sqlDB)
 	s.tickets = newTicketStore()
-	s.backups = newBackupState()
+	s.adminArea.backups = newBackupState()
 	s.restores = newRestoreStore()
 	s.bg = context.Background()
 	if s.sweepCtx != nil {
@@ -327,7 +322,7 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	}
 	s.mfa = &auth.MFA{DB: sqlDB, Current: s.sealCur, Previous: s.sealPrev}
 	s.speech = &aispeech.Store{DB: sqlDB, DataDir: dataDir}
-	s.initOffsite()
+	s.adminArea.initOffsite()
 	s.initMaintenance()
 	auth.Warm() // the first unknown-user login must cost one argon2 run, like the rest
 	if s.sweepCtx != nil && s.sweepEvery > 0 {
@@ -482,7 +477,7 @@ const (
 
 // routes is the whole route table.
 func (s *server) routes() []route {
-	return slices.Concat(s.coreRoutes(), s.authArea.routes(), s.test.routes)
+	return slices.Concat(s.coreRoutes(), s.authArea.routes(), s.adminArea.routes(), s.test.routes)
 }
 
 // coreRoutes are the rows no area owns yet.
@@ -490,41 +485,12 @@ func (s *server) coreRoutes() []route {
 	return []route{
 		{"GET /healthz", handleHealthz, accPublic, nil, noTok, ownServer},
 		{"GET /api/version", s.handleVersion, accPublic, nil, noTok, ownServer},
-		// Maintenance mode (#340, docs/contracts/maintenance/): the public
-		// status the banner shows, and the administrator's switch.
-		{"GET /api/maintenance", s.handleGetMaintenance, accPublic, nil, noTok, ownServer},
-		{"GET /api/admin/maintenance", s.handleGetAdminMaintenance, accAdmin, nil, noTok, ownAdmin},
-		{"PUT /api/admin/maintenance", s.handlePutAdminMaintenance, accAdmin, nil, noTok, ownAdmin},
 		// Content security policy violation reports (#326): browsers send
 		// them without credentials; never cached, never CORS.
 		{"POST /api/csp-report", s.handleCSPReport, accPublic, nil, noTok, ownServer},
-		{"GET /api/admin/update", s.handleGetUpdate, accAdmin, nil, noTok, ownAdmin},
-		{"PATCH /api/admin/update/settings", s.handlePatchUpdateSettings, accAdmin, nil, noTok, ownAdmin},
-		{"POST /api/admin/update/check", s.handleCheckUpdate, accAdmin, nil, noTok, ownAdmin},
-		// Applying an update through the configured deployment provider
-		// (#153, #155): admin (anonymous 401, signed-in non-admin 403), no
-		// access tokens; the apply also re-authenticates.
-		{"GET /api/admin/update/apply", s.handleGetUpdateApply, accAdminSignedIn, nil, noTok, ownAdmin},
-		{"POST /api/admin/update/apply", s.handleApplyUpdate, accAdminSignedIn, nil, noTok, ownAdmin},
-		{"POST /api/admin/update/provider/test", s.handleTestUpdateProvider, accAdminSignedIn, nil, noTok, ownAdmin},
-		{"POST /api/admin/update/seed", s.handleRunSeed, accAdminSignedIn, nil, noTok, ownAdmin},
 		// #377: a bearer session of the web app moves to the HttpOnly cookie
 		// (docs/contracts/auth/session-cookie.json).
 		{"POST /api/auth/session/cookie", s.handleSessionCookie, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment}, noTok, ownSelf},
-		{"GET /api/admin/settings/auth", s.handleGetAuthSettings, accAdmin, nil, noTok, ownAdmin},
-		{"PATCH /api/admin/settings/auth", s.handlePatchAuthSettings, accAdmin, nil, noTok, ownAdmin},
-		{"GET /api/admin/settings/smtp", s.handleGetSMTP, accAdmin, nil, noTok, ownAdmin},
-		{"PUT /api/admin/settings/smtp", s.handlePutSMTP, accAdmin, nil, noTok, ownAdmin},
-		{"DELETE /api/admin/settings/smtp", s.handleDeleteSMTP, accAdmin, nil, noTok, ownAdmin},
-		{"POST /api/admin/settings/smtp/test", s.handleTestSMTP, accAdmin, nil, noTok, ownAdmin},
-		{"POST /api/auth/invite/check", s.handleCheckInvite, accPublic, nil, noTok, ownTicket},
-		{"POST /api/admin/invites", s.handleCreateInvite, accAdmin, nil, noTok, ownAdmin},
-		{"GET /api/admin/invites", s.handleListInvites, accAdmin, nil, noTok, ownAdmin},
-		{"DELETE /api/admin/invites/{id}", s.handleRevokeInvite, accAdmin, nil, noTok, ownAdmin},
-		// The registration approval queue (#321).
-		{"GET /api/admin/registrations", s.handleListRegistrations, accAdmin, nil, noTok, ownAdmin},
-		{"POST /api/admin/registrations/{id}/approve", s.handleApproveRegistration, accAdmin, nil, noTok, ownAdmin},
-		{"POST /api/admin/registrations/{id}/deny", s.handleDenyRegistration, accAdmin, nil, noTok, ownAdmin},
 		// User groups (#313, docs/contracts/groups/): the caller's own groups,
 		// the group admins' routes and the server admin's.
 		{"GET /api/groups", s.handleListMyGroups, accUser, nil, noTok, ownSelf},
@@ -659,27 +625,6 @@ func (s *server) coreRoutes() []route {
 		{"PUT /api/admin/shared-decks/settings", s.handlePutSharedDeckSettings, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/shared-decks/{id}/approve", s.handleApproveSharedDeck, accAdmin, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/shared-decks/{id}", s.handleAdminDeleteSharedDeck, accAdmin, nil, noTok, ownAdmin},
-		// The inactive account policy (#341): settings, the dry run, exemptions.
-		{"GET /api/admin/inactivity", s.handleAdminInactivity, accAdmin, nil, noTok, ownAdmin},
-		{"PUT /api/admin/inactivity", s.handleAdminSaveInactivity, accAdmin, nil, noTok, ownAdmin},
-		{"POST /api/admin/inactivity/preview", s.handleAdminInactivityPreview, accAdmin, nil, noTok, ownAdmin},
-		{"PUT /api/admin/users/{id}/inactivity-exempt", s.handleAdminInactivityExempt, accAdmin, nil, noTok, ownAdmin},
-		// Permissions per group (#319, docs/contracts/group-permissions/): the
-		// caller's own decisions, the server defaults and a group's values
-		// (server admin), and a group admin's narrowing.
-		{"GET /api/account/permissions", s.handleMyPermissions, accUser, nil, noTok, ownSelf},
-		{"GET /api/admin/permissions", s.handleAdminGetPermissions, accAdmin, nil, noTok, ownAdmin},
-		{"PUT /api/admin/permissions", s.handleAdminPutPermissions, accAdmin, nil, noTok, ownAdmin},
-		{"GET /api/admin/groups/{id}/permissions", s.handleAdminGetGroupPermissions, accAdmin, nil, noTok, ownAdmin},
-		{"PUT /api/admin/groups/{id}/permissions", s.handleAdminPutGroupPermissions, accAdmin, nil, noTok, ownAdmin},
-		{"GET /api/groups/{id}/permissions", s.handleGroupPermissions, accGroupAdmin, nil, noTok, ownGroup},
-		// The server dashboard (#338, docs/contracts/dashboard/): totals only.
-		{"GET /api/admin/dashboard", s.handleAdminDashboard, accAdminSignedIn, nil, noTok, ownAdmin},
-		// The user overview (#315, docs/contracts/user-overview/): numbers only.
-		{"GET /api/groups/{id}/overview", s.handleGroupOverview, accGroupAdmin, nil, noTok, ownGroup},
-		{"GET /api/admin/user-overview", s.handleAdminUserOverview, accAdminSignedIn, nil, noTok, ownAdmin},
-		{"GET /api/admin/user-overview/{id}", s.handleAdminUserOverviewDetail, accAdminSignedIn, nil, noTok, ownAdmin},
-		{"PUT /api/groups/{id}/permissions", s.handlePutGroupPermissions, accGroupAdmin, nil, noTok, ownGroup},
 		// Defaults for new users and groups (#314, docs/contracts/defaults/): the
 		// server profile and a group's (server admin), a group admin's own
 		// group, applying to existing members, and the caller's deck grants.
@@ -703,52 +648,12 @@ func (s *server) coreRoutes() []route {
 		{"POST /api/groups/{id}/defaults/apply", s.handleApplyGroupDefaults, accGroupAdmin, nil, noTok, ownGroup},
 		{"GET /api/account/default-decks", s.handleMyDefaultDecks, accUser, nil, noTok, ownSelf},
 		{"POST /api/account/default-decks/done", s.handleDefaultDeckDone, accUser, nil, noTok, ownWorkspace}, // the body names a workspace
-		{"GET /api/admin/users", s.handleAdminListUsers, accAdmin, nil, noTok, ownAdmin},
-		{"POST /api/admin/users", s.handleAdminCreateUser, accAdmin, nil, noTok, ownAdmin},
-		{"GET /api/admin/users/{id}", s.handleAdminGetUser, accAdmin, nil, noTok, ownAdmin},
-		{"PATCH /api/admin/users/{id}", s.handleAdminPatchUser, accAdmin, nil, noTok, ownAdmin},
-		{"POST /api/admin/users/{id}/sessions/revoke", s.handleAdminRevokeSessions, accAdmin, nil, noTok, ownAdmin},
-		{"POST /api/admin/users/bulk/preview", s.handleAdminBulkPreview, accAdmin, nil, noTok, ownAdmin},
-		{"POST /api/admin/users/bulk", s.handleAdminBulk, accAdmin, nil, noTok, ownAdmin},
-		{"POST /api/admin/users/{id}/mfa/reset", s.handleAdminResetMFA, accAdmin, nil, noTok, ownAdmin},
-		{"GET /api/admin/users/{id}/deletion-preview", s.handleAdminDeletionPreview, accAdmin, nil, noTok, ownAdmin},
-		{"DELETE /api/admin/users/{id}", s.handleAdminDeleteUser, accAdmin, nil, noTok, ownAdmin},
 		// Profile pictures (#189): any signed-in user of the server sees a
 		// picture, only its owner (or an administrator) changes it; no tokens.
 		{"POST /api/account/avatar", s.handleUploadAvatar, accUser, nil, noTok, ownSelf},
 		{"DELETE /api/account/avatar", s.handleRemoveAvatar, accUser, nil, noTok, ownSelf},
 		{"GET /api/avatars/{user}/{hash}", s.handleGetAvatar, accUser, nil, noTok, ownShared},
 		{"DELETE /api/admin/users/{id}/avatar", s.handleAdminRemoveAvatar, accAdmin, nil, noTok, ownAdmin},
-		{"GET /api/admin/audit", s.handleAdminAudit, accAdmin, nil, noTok, ownAdmin},
-		// Storage overview (#310, docs/contracts/storage/): sizes and counts
-		// only, never a file's content or name; admin (anonymous 401,
-		// signed-in non-admin 403), no access tokens.
-		{"GET /api/admin/storage", s.handleAdminStorage, accAdminSignedIn, nil, noTok, ownAdmin},
-		{"POST /api/admin/storage/refresh", s.handleAdminStorageRefresh, accAdminSignedIn, nil, noTok, ownAdmin},
-		{"GET /api/admin/storage/users", s.handleAdminStorageUsers, accAdminSignedIn, nil, noTok, ownAdmin},
-		{"DELETE /api/admin/storage/users/{id}/ai-audio", s.handleAdminClearAIAudio, accAdminSignedIn, nil, noTok, ownAdmin},
-		{"POST /api/admin/storage/backups/prune", s.handleAdminPruneBackups, accAdminSignedIn, nil, noTok, ownAdmin},
-		// Storage quotas, the file browser and orphaned files (#317, docs/contracts/storage/quotas.json).
-		{"GET /api/admin/storage/quotas", s.handleAdminStorageQuotas, accAdminSignedIn, nil, noTok, ownAdmin},
-		{"PUT /api/admin/storage/quotas/server", s.handleAdminPutStorageQuota("server"), accAdminSignedIn, nil, noTok, ownAdmin},
-		{"PUT /api/admin/storage/quotas/groups/{id}", s.handleAdminPutStorageQuota("group"), accAdminSignedIn, nil, noTok, ownAdmin},
-		{"PUT /api/admin/storage/quotas/users/{id}", s.handleAdminPutStorageQuota("user"), accAdminSignedIn, nil, noTok, ownAdmin},
-		{"GET /api/admin/storage/files", s.handleAdminStorageFiles, accAdminSignedIn, nil, noTok, ownAdmin},
-		{"GET /api/admin/storage/orphans", s.handleAdminStorageOrphans, accAdminSignedIn, nil, noTok, ownAdmin},
-		{"POST /api/admin/storage/orphans/remove", s.handleAdminRemoveStorageOrphans, accAdminSignedIn, nil, noTok, ownAdmin},
-		{"GET /api/account/storage", s.handleMyStorage, accUser, nil, noTok, ownSelf},
-		// Health checks (#309, docs/contracts/health/): qinqin doctor's quick
-		// checks and its safe repairs; admin (anonymous 401, signed-in
-		// non-admin 403), no access tokens.
-		{"GET /api/admin/health", s.handleAdminHealth, accAdminSignedIn, nil, noTok, ownAdmin},
-		{"POST /api/admin/health/repair", s.handleAdminHealthRepair, accAdminSignedIn, nil, noTok, ownAdmin},
-		{"GET /api/admin/offsite-backup", s.handleGetOffsite, accAdminSignedIn, nil, noTok, ownAdmin},
-		{"PUT /api/admin/offsite-backup", s.handlePutOffsite, accAdminSignedIn, nil, noTok, ownAdmin},
-		{"POST /api/admin/offsite-backup/key", s.handleOffsiteKey, accAdminSignedIn, nil, noTok, ownAdmin},
-		{"POST /api/admin/offsite-backup/run", s.handleOffsiteRun, accAdminSignedIn, nil, noTok, ownAdmin},
-		{"POST /api/admin/offsite-backup/restore-test", s.handleOffsiteRestoreTest, accAdminSignedIn, nil, noTok, ownAdmin},
-		{"POST /api/admin/backup", s.handleAdminBackupStart, accAdmin, nil, noTok, ownAdmin},
-		{"GET /api/admin/backup/{ticket}", s.handleAdminBackupDownload, accPublic, nil, noTok, ownTicket},
 		{"PUT /api/reminders/facts", s.handlePutFacts, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/reminders/plan", s.handleGetPlan, accUser, nil, noTok, ownSelf},
 		{"POST /api/reminders/test", s.handleReminderTest, accUser, nil, noTok, ownSelf},
@@ -761,11 +666,6 @@ func (s *server) coreRoutes() []route {
 		{"GET /api/me/time-zone", s.handleGetTimeZone, accUser, nil, tokReadAny, ownSelf},
 		{"PUT /api/me/time-zone", s.handlePutTimeZone, accUser, nil, noTok, ownSelf},
 		{"PUT /api/me/interface-language", s.handlePutInterfaceLanguage, accUser, nil, noTok, ownSelf},
-		// The ticket routes are unauthenticated by design: the single-use
-		// ticket in the path is the credential, and anything but a live
-		// ticket is a 404 (a browser navigation cannot send a bearer token).
-		{"POST /api/account/export", s.handleExportStart, accUser, nil, noTok, ownSelf},
-		{"GET /api/account/export/{ticket}", s.handleExportDownload, accPublic, nil, noTok, ownTicket},
 		{"POST /api/export/cards", s.handleCardExportStart, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/export/cards/{ticket}", s.handleCardExportDownload, accPublic, nil, noTok, ownTicket},
 		// The Anki import (#60, docs/contracts/anki-import/): an Anki package
@@ -774,12 +674,6 @@ func (s *server) coreRoutes() []route {
 		// nothing.
 		{"POST /api/import/anki/preview", s.handleAnkiImportPreview, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/import/anki", s.handleAnkiImport, accUser, nil, noTok, ownWorkspace},
-		{"POST /api/account/restore", s.handleRestoreUpload, accUser, nil, noTok, ownSelf},
-		{"POST /api/account/restore/safety-export", s.handleSafetyExportTicket, accUser, nil, noTok, ownSelf},
-		{"GET /api/account/restore/safety-export/{ticket}", s.handleSafetyExportDownload, accPublic, nil, noTok, ownTicket},
-		{"GET /api/account/restore/{token}", s.handleRestoreStatus, accUser, nil, noTok, ownObject},
-		{"DELETE /api/account/restore/{token}", s.handleRestoreDiscard, accUser, nil, noTok, ownObject},
-		{"POST /api/account/restore/{token}", s.handleRestoreApply, accUser, nil, noTok, ownObject},
 		{"GET /api/entries/{id}", s.handleGetEntry, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/entries/{id}/chars", s.handleCharsUnderRadical, accPublic, nil, tokReadGlobal, ownServer},
 		// The word map's compounds (#276): signed in, like the entry's picture; no tokens.
@@ -837,9 +731,6 @@ func (s *server) coreRoutes() []route {
 		{"PUT /api/workspaces/{id}", s.handleUpdateWorkspace, accUser, nil, noTok, ownObject},
 		{"DELETE /api/workspaces/{id}", s.handleDeleteWorkspace, accUser, nil, noTok, ownObject},
 		{"GET /api/languages", s.handleListLanguages, accPublic, nil, tokReadGlobal, ownServer},
-		{"POST /api/admin/languages", s.handleRegisterLanguage, accAdmin, nil, noTok, ownAdmin},
-		{"DELETE /api/admin/languages/{code}", s.handleDeleteLanguage, accAdmin, nil, noTok, ownAdmin},
-		{"GET /api/admin/languages/usage", s.handleLanguageUsage, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/characters", s.handleListCharacters, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/components", s.handleListComponents, accPublic, nil, tokReadGlobal, ownServer},
 		{"POST /api/events/batch", s.handleEventBatch, accUser, nil, tokWriteAny, ownWorkspace},
