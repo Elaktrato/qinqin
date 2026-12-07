@@ -13,7 +13,7 @@ import type { Course, CourseInfo } from '../api/courses';
 import type { ComponentIndex } from '../api/components';
 import type { StrokeShapes } from '../api/strokeShapes';
 import type { StarterEntry } from '../api/frequency';
-import type { EntryBase } from '../api/types';
+import type { EntryBase, EntryBaseRow } from '../api/types';
 import type { Slot } from '../audio/source';
 import type { JournalEntries } from '../features/journal/journalEntries.svelte';
 import type { SchemeLevelMembers } from '#lib/studycore/charGroups.ts';
@@ -96,7 +96,7 @@ export class StrokeShapesCache {
 
 /** EntryBasesCache: a per-session cache (record 0009). */
 export class EntryBasesCache {
-	readonly cache = new Map<number, EntryBase>();
+	readonly cache = new Map<number, EntryBaseRow>();
 	readonly inflight = new Map<number, Promise<void>>();
 
 	/** clear forgets everything (the session end). */

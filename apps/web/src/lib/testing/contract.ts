@@ -10,7 +10,8 @@ import { vi } from 'vitest';
 /**
  * A type as an imported JSON fixture reads: TypeScript widens the fixture's strings to `string` (and numbers, booleans),
  * so a member typed `'word' | 'character'` is compared as a string; assign the fixture to `Wire<T>` to check every
- * member and its JSON type at compile time, and check the union's values at run time.
+ * member and its JSON type at compile time, and check the union's values at run time. A string map reads as a map
+ * of optional members (TypeScript merges `{}` and `{gb: '1'}` of two array elements into optional members).
  */
 export type Wire<T> = T extends string
 	? string
@@ -21,7 +22,9 @@ export type Wire<T> = T extends string
 			: T extends readonly (infer U)[]
 				? Wire<U>[]
 				: T extends object
-					? { [K in keyof T]: Wire<T[K]> }
+					? string extends keyof T
+						? { [key: string]: Wire<T[keyof T]> | undefined }
+						: { [K in keyof T]: Wire<T[K]> }
 					: T;
 
 /** The sorted member names of an answer object. */

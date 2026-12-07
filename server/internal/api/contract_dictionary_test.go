@@ -142,8 +142,8 @@ func TestContractDictionaryLookup(t *testing.T) {
 	liveShape(t, "lookup", live, fixtureAnswer(t, f, "lookup"))
 }
 
-// dictSeed is the server of the entry fixtures: seedEntries, the word 好好
-// (its characters), a levels pack with 好 at level 1 and the signed-in ann.
+// dictSeed is the server of the dictionary fixtures: seedEntries, the words
+// 好好 (its characters) and its homophone 郝郝, a levels pack with 好 at level 1 and the signed-in ann.
 type dictSeed struct {
 	url, ann                  string
 	hao, haohao, fu, nu, suru int64
@@ -156,7 +156,7 @@ func seedDictionary(t *testing.T) dictSeed {
 	lookupImport(t, sqlDB, pack.Manifest{
 		ID: "cedict-words", Name: "CC-CEDICT words", Version: "1", Type: "dictionary", Language: "zh",
 		License: "CC BY-SA 4.0", Attribution: "MDBG", Format: "cedict",
-	}, "dictionary.txt", "好好 好好 [hao3 hao3] /well/carefully/\n")
+	}, "dictionary.txt", "好好 好好 [hao3 hao3] /well/carefully/\n郝郝 郝郝 [hao3 hao3] /an example homophone/\n")
 	pk, err := pack.LoadPack(writeLevelsPack(t, "chars", `{"unit":"hanzi","levels":[{"name":"1","entries":["好"]},{"name":"2","entries":["行"]}]}`))
 	if err != nil {
 		t.Fatal(err)
@@ -205,4 +205,24 @@ func TestContractDictionaryEntry(t *testing.T) {
 	edit := wantStatus(t, d.url, "PUT", idPath("/api/entries/", d.hao, ""), d.ann,
 		map[string]any{"written": "好", "readings": []map[string]string{{"type": "pinyin", "value": "hǎo"}}}, 200)
 	liveShape(t, "edit", edit, fixtureAnswer(t, contractFixture(t, "dictionary/edit.json"), "edit"))
+}
+
+// TestContractDictionaryLists: characters, entry bases, homophones and the
+// scheme routes.
+func TestContractDictionaryLists(t *testing.T) {
+	d := seedDictionary(t)
+	check := func(file, member, method, path, token string, body any) {
+		t.Helper()
+		live := wantStatus(t, d.url, method, path, token, body, 200)
+		liveShape(t, file+" "+member, live, fixtureAnswer(t, contractFixture(t, "dictionary/"+file), member))
+	}
+	check("characters.json", "characters", "GET", "/api/characters?language=zh", "", nil)
+	check("characters.json", "stale", "GET", "/api/characters?language=ja", "", nil)
+	check("entry-bases.json", "withExtras", "POST", "/api/entries/bases", d.ann, map[string]any{"ids": []int64{d.hao, d.haohao, d.suru}, "with": []string{"glosses", "levels"}})
+	check("entry-bases.json", "plain", "POST", "/api/entries/bases", d.ann, map[string]any{"ids": []int64{d.hao}})
+	check("homophones.json", "homophones", "GET", idPath("/api/entries/", d.haohao, "/homophones"), d.ann, nil)
+	check("schemes.json", "schemes", "GET", "/api/schemes", "", nil)
+	check("schemes.json", "characters", "GET", "/api/schemes/1/characters", "", nil)
+	check("schemes.json", "entries", "GET", "/api/schemes/1/entries", "", nil)
+	check("schemes.json", "levelEntries", "GET", "/api/schemes/1/entries?level=1", "", nil)
 }

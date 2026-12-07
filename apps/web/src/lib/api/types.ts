@@ -98,6 +98,14 @@ export interface EntryBase {
 	radicalId: number | null;
 }
 
+// EntryBaseRow is one answer row of POST /api/entries/bases: the base, plus
+// the members its `with` asked for (docs/contracts/dictionary/entry-bases.json):
+// every gloss in display order, and the lowest level per scheme.
+export interface EntryBaseRow extends EntryBase {
+	glosses?: string[];
+	levels?: SearchLevel[];
+}
+
 // SearchHit is one result of GET /api/search: the entry plus the source
 // of the match — "written", "gloss", or the type of the matching reading
 // ("pinyin", "bopomofo", "kana", …).

@@ -11,7 +11,9 @@ New fixtures for answers the server already gives; no answer changes. Each is co
 test (members and value types) and decoded by the web module that reads it.
 
 - **New folder `dictionary/`**: `search.json` (`GET /api/search`), `lookup.json` (`GET /api/lookup`), `entry.json` (`GET /api/entries/{id}`, its characters
-  under a radical, the own-sentence routes), `edit.json` (`PUT /api/entries/{id}`).
+  under a radical, the own-sentence routes), `edit.json` (`PUT /api/entries/{id}`), `characters.json` (`GET /api/characters`), `entry-bases.json`
+  (`POST /api/entries/bases`), `homophones.json` (`GET /api/entries/{id}/homophones`), `schemes.json` (`GET
+  /api/schemes`, its characters and entries).
 
 ## #377 follow-up — the move to the cookie survives a lost answer (contract 156)
 

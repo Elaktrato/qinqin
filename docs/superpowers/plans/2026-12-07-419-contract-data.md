@@ -115,3 +115,8 @@ Filled in as the steps land: the module, what the fixture showed, which side was
   `OfflineEntry` interface: `Entry` did not declare it. `Entry` now declares `pictureTargets?: string[]` (optional: an
   entry answer the worker saved before #274 lacks it) and `OfflineEntry` is `Pick<Entry, 'language' |
   'pictureTargets'>`. The server is right: it is its documented contract.
+- **`entryBases.ts`, the rows of `POST /api/entries/bases`** (TS fixed). The web always asks `with: ['glosses',
+  'levels']` (`BASE_EXTRAS`) and reads both (the lookup history's gloss, the card browser's rows), but
+  `loadEntryBases` typed the rows `EntryBase`, so its readers cast (`historyView.ts`, `browseRows.ts`). The new
+  `EntryBaseRow` (`types.ts`) declares `glosses?: string[]` and `levels?: SearchLevel[]` (present only when asked:
+  the server's documented rule); the cache and `loadEntryBases` use it and the casts are gone.
