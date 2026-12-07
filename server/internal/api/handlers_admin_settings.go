@@ -39,16 +39,13 @@ type mailView struct {
 	Configured bool `json:"configured"`
 }
 
-func (s *server) settingsView(ctx context.Context, set auth.Settings) authSettingsView {
+func (s *adminAPI) settingsView(ctx context.Context, set auth.Settings) authSettingsView {
 	return authSettingsView{set.Registration, set.EmailPolicy, set.MFAEnforced, s.mfaEnforcedEffective(ctx, set), set.EmailCodeLogin, mailView{s.mailConfigured(ctx)},
 		set.Password.MinLength, set.Password.MaxAgeDays, commonPasswordsView{s.common.Len() > 0, s.common.Len()}}
 }
 
 // handleGetAuthSettings serves GET /api/admin/settings/auth.
-func (s *server) handleGetAuthSettings(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleGetAuthSettings(w http.ResponseWriter, r *http.Request) {
 	set, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
@@ -60,11 +57,8 @@ func (s *server) handleGetAuthSettings(w http.ResponseWriter, r *http.Request) {
 // handlePatchAuthSettings serves PATCH /api/admin/settings/auth with any
 // subset of the keys. MFA enforcement and email-code sign-in can be turned
 // on only while mail is configured.
-func (s *server) handlePatchAuthSettings(w http.ResponseWriter, r *http.Request) {
-	ap := s.requireAdminPrincipal(w, r)
-	if ap == nil {
-		return
-	}
+func (s *adminAPI) handlePatchAuthSettings(w http.ResponseWriter, r *http.Request) {
+	ap := principalOf(r)
 	admin := &ap.User
 	var req struct {
 		Registration   *string `json:"registration"`

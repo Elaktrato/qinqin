@@ -88,10 +88,7 @@ func (s *server) resolveEntry(r *http.Request, e *lexicon.Entry) (resolutionJSON
 
 // handleAudioEntry serves GET /api/audio/entries/{id}: the clips of one
 // entry. Signed-in users only.
-func (s *server) handleAudioEntry(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
+func (s *dictAPI) handleAudioEntry(w http.ResponseWriter, r *http.Request) {
 	e, ok := s.entryFromPath(w, r)
 	if !ok {
 		return
@@ -107,10 +104,7 @@ func (s *server) handleAudioEntry(w http.ResponseWriter, r *http.Request) {
 // handleAudioResolve serves POST /api/audio/resolve {"entryIds":[...]}:
 // the resolutions of up to 200 entries keyed by id; unknown ids are left
 // out. Body up to 16 KiB. Signed-in users only.
-func (s *server) handleAudioResolve(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
+func (s *dictAPI) handleAudioResolve(w http.ResponseWriter, r *http.Request) {
 	var in struct {
 		EntryIDs []int64 `json:"entryIds"`
 	}
@@ -146,10 +140,7 @@ func (s *server) handleAudioResolve(w http.ResponseWriter, r *http.Request) {
 // <sha256>.<ext>: the stored clip, immutable and range-capable. A name
 // that is not exactly that shape, or a clip no active pack references
 // under that extension, is 404. Signed-in users only.
-func (s *server) handleAudioClip(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
+func (s *dictAPI) handleAudioClip(w http.ResponseWriter, r *http.Request) {
 	m := clipFilePattern.FindStringSubmatch(r.PathValue("file"))
 	if m == nil {
 		writeError(w, http.StatusNotFound, "not_found", "No such audio clip.")
@@ -185,7 +176,7 @@ func (s *server) handleAudioClip(w http.ResponseWriter, r *http.Request) {
 
 // handleListAudioPacks serves GET /api/audio-packs: the installed audio
 // packs with their terms and clip counts, for the Sources page. Public.
-func (s *server) handleListAudioPacks(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleListAudioPacks(w http.ResponseWriter, r *http.Request) {
 	packs, err := audio.Packs(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
@@ -211,7 +202,7 @@ func (s *server) handleListAudioPacks(w http.ResponseWriter, r *http.Request) {
 // handleAudioCredits serves GET /api/audio-packs/{id}/credits?offset=&limit=:
 // the per-recording credits of one pack as text fields only (no clip
 // URLs), limit at most 500 (audio.Credits). Public; an unknown pack is 404.
-func (s *server) handleAudioCredits(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleAudioCredits(w http.ResponseWriter, r *http.Request) {
 	offset, limit := 0, defaultCreditsLimit
 	q := r.URL.Query()
 	if v := q.Get("offset"); v != "" {

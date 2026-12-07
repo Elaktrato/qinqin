@@ -25,10 +25,7 @@ var errExamplesStored = errors.New("api: the request's drafts are stored")
 // examplesScope is the signed-in caller and the entry of the path: 401
 // before 404, an unknown or malformed entry id 404.
 func (s *server) examplesScope(w http.ResponseWriter, r *http.Request) (*model.User, *lexicon.Entry, bool) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return nil, nil, false
-	}
+	u := userOf(r)
 	e, ok := s.entryFromPath(w, r)
 	return u, e, ok
 }
@@ -70,7 +67,7 @@ func answerExamplesError(w http.ResponseWriter, r *http.Request, err error) {
 
 // handleGetExamples serves GET /api/entries/{id}/examples: the caller's
 // drafts of the entry and their default level.
-func (s *server) handleGetExamples(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleGetExamples(w http.ResponseWriter, r *http.Request) {
 	u, e, ok := s.examplesScope(w, r)
 	if !ok {
 		return
@@ -89,7 +86,7 @@ func (s *server) handleGetExamples(w http.ResponseWriter, r *http.Request) {
 // good ones replace the entry's drafts. A request id whose drafts are stored
 // answers them without a call (a retry after a lost answer); the drafts and
 // the kept count are read again while the call holds the user's one AI slot.
-func (s *server) handleGenerateExamples(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleGenerateExamples(w http.ResponseWriter, r *http.Request) {
 	u, e, ok := s.examplesScope(w, r)
 	if !ok {
 		return
@@ -195,7 +192,7 @@ func (s *server) handleGenerateExamples(w http.ResponseWriter, r *http.Request) 
 
 // handleKeepExample serves POST /api/entries/{id}/examples/{draftId}/keep:
 // 201 with the kept example (an own sentence marked as AI-written).
-func (s *server) handleKeepExample(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleKeepExample(w http.ResponseWriter, r *http.Request) {
 	u, e, ok := s.examplesScope(w, r)
 	if !ok {
 		return
@@ -215,7 +212,7 @@ func (s *server) handleKeepExample(w http.ResponseWriter, r *http.Request) {
 
 // handleDiscardExample serves DELETE /api/entries/{id}/examples/{draftId}
 // [?reason=]: the draft goes; with a reason it is also reported.
-func (s *server) handleDiscardExample(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleDiscardExample(w http.ResponseWriter, r *http.Request) {
 	u, e, ok := s.examplesScope(w, r)
 	if !ok {
 		return
@@ -241,7 +238,7 @@ func (s *server) handleDiscardExample(w http.ResponseWriter, r *http.Request) {
 // or one the reader saved (#279); with a reason an AI example is also
 // reported (a reason on another sentence is 400). Pack sentences and other
 // users' are 404.
-func (s *server) handleDeleteOwnSentence(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleDeleteOwnSentence(w http.ResponseWriter, r *http.Request) {
 	u, e, ok := s.examplesScope(w, r)
 	if !ok {
 		return

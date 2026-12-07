@@ -45,11 +45,8 @@ type sentenceRequest struct {
 // must be a place in one of the caller's books of the entry's language (422
 // otherwise, another user's book alike); the title is the book's. On the
 // same text, an own sentence without a source takes it.
-func (s *server) handleAddSentence(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleAddSentence(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	if err != nil {
 		writeError(w, http.StatusNotFound, "not_found", "Entry not found.")
@@ -144,11 +141,8 @@ func (s *server) handleAddSentence(w http.ResponseWriter, r *http.Request) {
 // manifest type, so sentence packs install through their own importer —
 // the seed CLI wires it. The acting administrator re-authenticates;
 // audited pack_uninstalled (#367).
-func (s *server) handleUninstallSentences(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleUninstallSentences(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	if !s.requireAdminReauthBody(w, r, u.ID) {
 		return
 	}

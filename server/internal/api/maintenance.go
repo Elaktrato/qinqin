@@ -133,7 +133,7 @@ func (s *server) writeSignInMaintenance(w http.ResponseWriter, r *http.Request) 
 
 // handleGetMaintenance serves GET /api/maintenance: public, never cached;
 // the banner every page shows (also on the sign-in page).
-func (s *server) handleGetMaintenance(w http.ResponseWriter, r *http.Request) {
+func (s *adminAPI) handleGetMaintenance(w http.ResponseWriter, r *http.Request) {
 	st, err := s.maint.sw.State(r.Context())
 	if err != nil {
 		writeInternal(w, r)
@@ -160,10 +160,7 @@ func (s *server) adminMaintenance(st maintenance.State) adminMaintenanceView {
 }
 
 // handleGetAdminMaintenance serves GET /api/admin/maintenance.
-func (s *server) handleGetAdminMaintenance(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleGetAdminMaintenance(w http.ResponseWriter, r *http.Request) {
 	st, err := s.maint.sw.State(r.Context())
 	if err != nil {
 		writeInternal(w, r)
@@ -176,11 +173,8 @@ func (s *server) handleGetAdminMaintenance(w http.ResponseWriter, r *http.Reques
 // handlePutAdminMaintenance serves PUT /api/admin/maintenance {active,
 // message, until}: switches maintenance on, changes its message or end, or
 // ends it; audited (maintenance_started, _updated, _ended).
-func (s *server) handlePutAdminMaintenance(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handlePutAdminMaintenance(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	var req struct {
 		Active  *bool   `json:"active"`
 		Message string  `json:"message"`

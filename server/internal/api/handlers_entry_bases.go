@@ -35,11 +35,8 @@ type entryBaseWith struct {
 // "with": ["glosses", "levels"] adds the entry's glosses (entryGlosses) and
 // its lowest level per scheme (the entry page's badge rule); unknown names
 // are ignored (docs/contracts/decks/README.md "Entry bases").
-func (s *server) handleEntryBases(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleEntryBases(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req struct {
 		IDs  []int64  `json:"ids"`
 		With []string `json:"with"`

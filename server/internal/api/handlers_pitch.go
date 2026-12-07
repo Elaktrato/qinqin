@@ -44,10 +44,7 @@ type pitchPackBody struct {
 // reading of the entry (search-only readings left out), the accents of the
 // first installed pitch pack of the entry's language that matches it
 // (pitch.Lookup). Nothing matching is {"pitch":[]}.
-func (s *server) handleEntryPitch(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
+func (s *dictAPI) handleEntryPitch(w http.ResponseWriter, r *http.Request) {
 	e, ok := s.entryFromPath(w, r)
 	if !ok {
 		return
@@ -76,7 +73,7 @@ func (s *server) handleEntryPitch(w http.ResponseWriter, r *http.Request) {
 
 // handleListPitchPacks serves GET /api/pitch-packs with every installed
 // pitch pack's credits, by pack id.
-func (s *server) handleListPitchPacks(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleListPitchPacks(w http.ResponseWriter, r *http.Request) {
 	list, err := pitch.List(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)

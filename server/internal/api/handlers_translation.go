@@ -32,7 +32,7 @@ var (
 )
 
 // handleTranslationPrompts serves GET /api/translation/prompts?workspace=&source=tatoeba|course.
-func (s *server) handleTranslationPrompts(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleTranslationPrompts(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -55,7 +55,7 @@ func (s *server) handleTranslationPrompts(w http.ResponseWriter, r *http.Request
 }
 
 // handleTranslationDrafts serves GET /api/translation/prompts/ai?workspace=.
-func (s *server) handleTranslationDrafts(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleTranslationDrafts(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -72,7 +72,7 @@ func (s *server) handleTranslationDrafts(w http.ResponseWriter, r *http.Request)
 // provider call writes prompts in the journal's explanation language at the
 // level, with some of the workspace's recently studied words; they replace
 // the workspace's drafts.
-func (s *server) handleTranslationDraftsAI(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleTranslationDraftsAI(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -131,7 +131,7 @@ func (s *server) handleTranslationDraftsAI(w http.ResponseWriter, r *http.Reques
 }
 
 // handleListExercises serves GET /api/translation/exercises?workspace=.
-func (s *server) handleListExercises(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleListExercises(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -145,7 +145,7 @@ func (s *server) handleListExercises(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleGetExercise serves GET /api/translation/exercises/{id}?workspace=.
-func (s *server) handleGetExercise(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleGetExercise(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -163,7 +163,7 @@ func (s *server) handleGetExercise(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleDeleteExercise serves DELETE /api/translation/exercises/{id}?workspace=.
-func (s *server) handleDeleteExercise(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleDeleteExercise(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -187,7 +187,7 @@ func (s *server) handleDeleteExercise(w http.ResponseWriter, r *http.Request) {
 // without a call; a failed call stores nothing. Only the prompt, its
 // original and the answer are sent, with the journal's explanation language
 // and guidance.
-func (s *server) handleCreateExercise(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleCreateExercise(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return

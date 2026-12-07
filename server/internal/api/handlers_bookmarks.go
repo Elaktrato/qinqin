@@ -21,11 +21,8 @@ func bookmarkID(w http.ResponseWriter, r *http.Request) (int64, bool) {
 
 // handleListBookmarks serves GET /api/library/books/{id}/bookmarks: the
 // book's bookmarks in creation order.
-func (s *server) handleListBookmarks(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleListBookmarks(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := bookID(w, r)
 	if !ok {
 		return
@@ -43,11 +40,8 @@ func (s *server) handleListBookmarks(w http.ResponseWriter, r *http.Request) {
 // bookmark, or 200 with the one already at that position. An empty
 // position or a label over 120 characters is a 422, the 201st bookmark
 // of a book a 409. Unknown keys and trailing data are a 400.
-func (s *server) handleAddBookmark(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleAddBookmark(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := bookID(w, r)
 	if !ok {
 		return
@@ -73,11 +67,8 @@ func (s *server) handleAddBookmark(w http.ResponseWriter, r *http.Request) {
 
 // handleRenameBookmark serves PUT /api/library/books/{id}/bookmarks/{bid}
 // with the body {"label": string} and answers with the bookmark.
-func (s *server) handleRenameBookmark(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleRenameBookmark(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := bookID(w, r)
 	if !ok {
 		return
@@ -105,11 +96,8 @@ func (s *server) handleRenameBookmark(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleDeleteBookmark serves DELETE /api/library/books/{id}/bookmarks/{bid}.
-func (s *server) handleDeleteBookmark(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleDeleteBookmark(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := bookID(w, r)
 	if !ok {
 		return

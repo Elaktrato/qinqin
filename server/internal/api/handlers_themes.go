@@ -64,7 +64,7 @@ func newThemeBody(t themes.Theme, packID string, builtin bool) themeBody {
 // sign-in page paints with a theme too, and nothing here is personal.
 // Strong ETag with no-cache: clients revalidate and get 304 when nothing
 // changed.
-func (s *server) handleListThemes(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleListThemes(w http.ResponseWriter, r *http.Request) {
 	out := themesBody{Themes: []themeBody{}, Packs: []themes.Pack{}}
 	builtinIDs := map[string]bool{}
 	for _, p := range themes.Builtin() {

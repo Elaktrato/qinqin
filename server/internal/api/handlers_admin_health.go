@@ -21,20 +21,16 @@ type healthState struct {
 	run       sync.Mutex
 	mu        sync.Mutex
 	repairing map[string]bool
-	done      chan string // test hook: receives a repair's name when it ends
-	// dial replaces the post-quantum check's connection to the public
-	// address (test hook; nil: the network guard's dialer).
-	dial func(ctx context.Context, network, addr string) (net.Conn, error)
 }
 
 // WithPackRoots names the seed roots (QINQIN_PACKS or plugins/data and its
 // siblings) the health checks compare the installed packs with.
-func WithPackRoots(roots []string) Option { return func(s *server) { s.packRoots = roots } }
+func WithPackRoots(roots []string) Option { return func(s *server) { s.adminArea.packRoots = roots } }
 
 // requestView is what the request showed the server: the origin it was
 // reached as (after a trusted proxy's forwarded headers), whether it came
 // with forwarded headers and whether its peer is a trusted proxy.
-func (s *server) requestView(r *http.Request) *doctor.RequestView {
+func (s *adminAPI) requestView(r *http.Request) *doctor.RequestView {
 	v := &doctor.RequestView{}
 	h := r.Header
 	v.Forwarded = h.Get("X-Forwarded-For") != "" || h.Get("X-Forwarded-Proto") != "" || h.Get("X-Forwarded-Host") != ""
@@ -84,13 +80,10 @@ func (st *healthState) list() []string {
 // handleAdminHealth serves GET /api/admin/health: the quick checks, run now
 // with this request's view (docs/contracts/health/), and the repairs still
 // running. Administrators only (anonymous 401, others 403), no tokens.
-func (s *server) handleAdminHealth(w http.ResponseWriter, r *http.Request) {
-	if s.requireStorageAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleAdminHealth(w http.ResponseWriter, r *http.Request) {
 	s.health.run.Lock()
 	rep := doctor.Run(r.Context(), doctor.Env{DB: s.db, DataDir: s.dataDir, Roots: s.packRoots, Settings: s.doctorSet,
-		Now: s.now, Mode: doctor.Quick, Request: s.requestView(r), Dial: s.health.dial})
+		Now: s.now, Mode: doctor.Quick, Request: s.requestView(r), Dial: s.test.healthDial})
 	s.health.run.Unlock()
 	if r.Context().Err() != nil {
 		return
@@ -103,11 +96,8 @@ func (s *server) handleAdminHealth(w http.ResponseWriter, r *http.Request) {
 // checkpoint runs at once (200), the package rebuild (through the server's
 // builder) and the reindex in the background (202). Each is audited
 // health_repair; none deletes user data.
-func (s *server) handleAdminHealthRepair(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireStorageAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handleAdminHealthRepair(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	var in struct {
 		Repair string `json:"repair"`
 	}
@@ -151,7 +141,7 @@ func (s *server) handleAdminHealthRepair(w http.ResponseWriter, r *http.Request)
 		}
 		st.mu.Lock()
 		delete(st.repairing, name)
-		done := st.done
+		done := s.test.healthDone
 		st.mu.Unlock()
 		if done != nil {
 			done <- name

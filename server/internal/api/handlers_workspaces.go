@@ -58,11 +58,8 @@ func writeWorkspaceError(w http.ResponseWriter, r *http.Request, err error) {
 // (workspaces.Create: an administrator may open a new data-only
 // language). A refused name is a 422; an existing (language, name) pair
 // of the caller is a 409.
-func (s *server) handleCreateWorkspace(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleCreateWorkspace(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req struct {
 		Language string `json:"language"`
 		Name     string `json:"name"`
@@ -88,11 +85,8 @@ func (s *server) handleCreateWorkspace(w http.ResponseWriter, r *http.Request) {
 // handleListWorkspaces serves GET /api/workspaces with the caller's
 // workspaces only, in creation order. A caller without any workspace
 // first gets one default, unnamed workspace per installed language.
-func (s *server) handleListWorkspaces(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleListWorkspaces(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	list, err := workspaces.List(r.Context(), s.db, u.ID)
 	if err != nil {
 		writeInternal(w, r)
@@ -111,11 +105,8 @@ func (s *server) handleListWorkspaces(w http.ResponseWriter, r *http.Request) {
 // the two is required and no other key is accepted. Other users'
 // workspaces are invisible: unknown and foreign ids are 404; merged
 // settings over 64 KiB are a 413.
-func (s *server) handleUpdateWorkspace(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleUpdateWorkspace(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	if err != nil {
 		writeError(w, http.StatusNotFound, "workspace_not_found", "No such workspace.")
@@ -180,11 +171,8 @@ func (s *server) handleUpdateWorkspace(w http.ResponseWriter, r *http.Request) {
 // foreign ids are 404; the caller's last workspace is a 409, since a user
 // without any would get every installed language back as defaults on the
 // next list.
-func (s *server) handleDeleteWorkspace(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleDeleteWorkspace(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	if err != nil {
 		writeError(w, http.StatusNotFound, "workspace_not_found", "No such workspace.")

@@ -38,7 +38,7 @@ func TestBackupContractCodesAreCatalogued(t *testing.T) {
 			t.Errorf("error code %q is not in errors.json", c)
 		}
 	}
-	src, _ := os.ReadFile("api.go")
+	src, _ := os.ReadFile("area_admin.go") // the backup rows sit in the admin area (#417)
 	for _, p := range []string{
 		"POST /api/account/export", "GET /api/account/export/{ticket}", "POST /api/account/restore",
 		"GET /api/account/restore/{token}", "DELETE /api/account/restore/{token}", "POST /api/account/restore/{token}",

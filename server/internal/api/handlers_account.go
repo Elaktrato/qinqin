@@ -50,11 +50,8 @@ type passwordChangeBody struct {
 // password (its id is above the watermark set when the change was forced); a
 // session that predates the flag must still prove it knows the current one. Other sessions are
 // signed out by default and always after a forced change.
-func (s *server) handleChangePassword(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r, restrictionPasswordChange)
-	if p == nil {
-		return
-	}
+func (s *authAPI) handleChangePassword(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	var req passwordChangeBody
 	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
@@ -139,11 +136,8 @@ func (s *server) handleChangePassword(w http.ResponseWriter, r *http.Request) {
 
 // handleListSessions lists the caller's sessions, newest use first. It never
 // carries a token or its hash.
-func (s *server) handleListSessions(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r)
-	if p == nil {
-		return
-	}
+func (s *authAPI) handleListSessions(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	list, err := auth.ListSessions(r.Context(), s.db, p.User.ID)
 	if err != nil {
 		writeInternal(w, r)
@@ -157,11 +151,8 @@ func (s *server) handleListSessions(w http.ResponseWriter, r *http.Request) {
 
 // handleRevokeSession ends one of the caller's sessions (204); another
 // user's id is a 404. Revoking the current session is a logout.
-func (s *server) handleRevokeSession(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r)
-	if p == nil {
-		return
-	}
+func (s *authAPI) handleRevokeSession(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	if err != nil {
 		writeError(w, http.StatusNotFound, "not_found", "No such session.")
@@ -181,11 +172,8 @@ func (s *server) handleRevokeSession(w http.ResponseWriter, r *http.Request) {
 
 // handleRevokeSessions ends the caller's other sessions ("others") or all of
 // them including this one ("all").
-func (s *server) handleRevokeSessions(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r)
-	if p == nil {
-		return
-	}
+func (s *authAPI) handleRevokeSessions(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	var req struct {
 		Scope string `json:"scope"`
 	}
@@ -210,11 +198,8 @@ func (s *server) handleRevokeSessions(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleAccountDeletionPreview serves GET /api/account/deletion-preview.
-func (s *server) handleAccountDeletionPreview(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *authAPI) handleAccountDeletionPreview(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	s.writePreview(w, r, u.ID)
 }
 
@@ -225,11 +210,8 @@ func (s *server) handleAccountDeletionPreview(w http.ResponseWriter, r *http.Req
 // be left without an administrator (and with zero users, the next start
 // would bootstrap a new one). A user with
 // an authenticator must also send a current code (403 code_invalid).
-func (s *server) handleDeleteAccount(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r)
-	if p == nil {
-		return
-	}
+func (s *authAPI) handleDeleteAccount(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	u := &p.User
 	var req struct {
 		Password string `json:"password"`
@@ -292,7 +274,7 @@ func (s *server) handleDeleteAccount(w http.ResponseWriter, r *http.Request) {
 }
 
 // deleteOwnAccount deletes the re-authenticated caller.
-func (s *server) deleteOwnAccount(w http.ResponseWriter, r *http.Request, u *model.User) {
+func (s *authAPI) deleteOwnAccount(w http.ResponseWriter, r *http.Request, u *model.User) {
 	if err := s.users.DeleteUser(r.Context(), u.ID, u.ID, s.dataDir); err != nil {
 		if !writeUserError(w, err) {
 			writeInternal(w, r)
@@ -316,11 +298,8 @@ func (s *server) deleteOwnAccount(w http.ResponseWriter, r *http.Request, u *mod
 // directly: the new one is unverified; with mail configured a six-digit
 // code goes to it ("verification": "sent"), otherwise "unavailable";
 // "none" when there is nothing to verify (cleared, or the same address).
-func (s *server) handlePutEmail(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r, restrictionMFAEnrollment)
-	if p == nil {
-		return
-	}
+func (s *authAPI) handlePutEmail(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	var req struct {
 		Email                *string `json:"email"`
 		CurrentPassword      string  `json:"currentPassword"`
@@ -450,7 +429,7 @@ func (s *server) verifyOwnPassword(w http.ResponseWriter, r *http.Request, userI
 
 // startEmailVerification replaces the user's verification challenge with a
 // new one and mails its first code.
-func (s *server) startEmailVerification(ctx context.Context, userID int64, email string, norm *string, acceptLanguage string) error {
+func (s *authAPI) startEmailVerification(ctx context.Context, userID int64, email string, norm *string, acceptLanguage string) error {
 	if err := auth.DropUserChallenges(ctx, s.db, userID, auth.ChallengeEmailVerify); err != nil {
 		return err
 	}
@@ -472,7 +451,7 @@ func (s *server) startEmailVerification(ctx context.Context, userID int64, email
 
 // mailCode queues a code mail unless the user's hourly budget of code mails
 // is spent (silently: the answer to the request must not depend on it).
-func (s *server) mailCode(userID int64, kind mail.Kind, to, code, acceptLanguage string) {
+func (s *authAPI) mailCode(userID int64, kind mail.Kind, to, code, acceptLanguage string) {
 	if ok, _ := s.authLimiter("mailcode").Allow(int64Key(userID)); !ok {
 		s.logThrottled("mailcode")
 		return
@@ -501,11 +480,8 @@ func writeCodeError(w http.ResponseWriter, err error, authenticated bool) bool {
 }
 
 // handleEmailVerify serves POST /api/account/email/verify {code}.
-func (s *server) handleEmailVerify(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r, restrictionMFAEnrollment)
-	if p == nil {
-		return
-	}
+func (s *authAPI) handleEmailVerify(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	var req struct {
 		Code string `json:"code"`
 	}
@@ -568,11 +544,8 @@ func (s *server) handleEmailVerify(w http.ResponseWriter, r *http.Request) {
 
 // handleEmailResend serves POST /api/account/email/resend: a new code for
 // the pending verification (at most three per challenge, 60 s apart).
-func (s *server) handleEmailResend(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r, restrictionMFAEnrollment)
-	if p == nil {
-		return
-	}
+func (s *authAPI) handleEmailResend(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	if !s.mailConfigured(r.Context()) {
 		writeError(w, http.StatusConflict, "mail_unavailable", "Email is not set up on this server.")
 		return

@@ -27,11 +27,8 @@ type eventBatch struct {
 // whatever the body claims; their timestamps are the client's own,
 // stored as UTC whole seconds (fraction truncated). Each event's workspace must belong to the caller: unknown
 // and foreign ids are 404.
-func (s *server) handleEventBatch(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleEventBatch(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req eventBatch
 	// Ruling (#411): lenient. A batch is the offline queue of a client,
 	// recorded by whichever app version was running: an event member a
@@ -90,11 +87,8 @@ func (s *server) handleEventBatch(w http.ResponseWriter, r *http.Request) {
 // docs/contracts/events/page.json); a continuation repeats the first
 // page's workspace (the access token gate reads it) and nothing else.
 // Without them it streams the whole legacy array (deprecated; old shells).
-func (s *server) handleListEvents(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleListEvents(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	q := r.URL.Query()
 	req, err := events.ParsePageRequest(q)
 	if errors.Is(err, events.ErrSinceInvalid) {
@@ -142,7 +136,7 @@ func (s *server) handleListEvents(w http.ResponseWriter, r *http.Request) {
 	h.Set("Link", `</api/events?limit=500>; rel="successor-version"`)
 	// A stalled client is cut one window after the last bytes went out.
 	out := &countingWriter{w: newDeadlineWriter(w, http.NewResponseController(w), streamWindow, time.Now)}
-	stream := s.streamEvents
+	stream := s.test.streamEvents
 	if stream == nil {
 		stream = events.StreamSince
 	}
@@ -167,11 +161,8 @@ func (s *server) handleListEvents(w http.ResponseWriter, r *http.Request) {
 // history's Clear, #72) and gets {"deleted": n}. The workspace is
 // required; unknown and foreign workspaces are 404. No other event type is
 // ever deleted.
-func (s *server) handleDeleteLookupEvents(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleDeleteLookupEvents(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	raw := r.URL.Query().Get("workspace")
 	if raw == "" {
 		writeError(w, http.StatusBadRequest, "bad_request", "workspace is required.")

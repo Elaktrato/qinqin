@@ -64,7 +64,7 @@ func answerFollowupError(w http.ResponseWriter, r *http.Request, err error) {
 }
 
 // handleGetFollowups serves GET /api/journal/{entries|conversations}/{id}/followups?workspace=.
-func (s *server) handleGetFollowups(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleGetFollowups(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -79,7 +79,7 @@ func (s *server) handleGetFollowups(w http.ResponseWriter, r *http.Request) {
 
 // handleMarkFollowup serves PUT /api/journal/{entries|conversations}/{id}/followups/marks?workspace=
 // {annotationId, notMistake}.
-func (s *server) handleMarkFollowup(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleMarkFollowup(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -116,7 +116,7 @@ func followupAnnotation(a journal.Annotation) ai.FollowUpAnnotation {
 // once the call succeeded, a failed call stores nothing. A retry with a
 // stored turnId answers the stored document without a call. What the call
 // sends is read again while the question holds the user's one AI slot.
-func (s *server) handleAskFollowup(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleAskFollowup(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return

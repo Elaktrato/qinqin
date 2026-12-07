@@ -130,7 +130,7 @@ func toLookupResult(r lookup.Result) lookupResult {
 // offset are required and kind (word or character, repeatable) is
 // optional, otherwise 400; text over maxLookupRunes is 413. An offset
 // outside the text is not an error: it finds nothing.
-func (s *server) handleLookup(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleLookup(w http.ResponseWriter, r *http.Request) {
 	if !s.allowLookup(w, r) {
 		return
 	}

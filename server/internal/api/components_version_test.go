@@ -21,7 +21,7 @@ func TestComponentsReadsVersionOnce(t *testing.T) {
 		return components.Version(ctx, d, language)
 	}
 	defer func() { componentsVersion = old }()
-	s := &server{db: sqlDB}
+	s := &dictAPI{server: &server{db: sqlDB}}
 	for _, fill := range []bool{false, true} {
 		if fill {
 			if _, err := sqlDB.Exec(`INSERT INTO component_packs (pack_id, name, version, language, license, attribution, content_hash, updated_at)

@@ -275,10 +275,7 @@ func (s *server) sessionAnswer(w http.ResponseWriter, r *http.Request, body map[
 // lost), until the new cookie's first request retires it (auth.RotateSession,
 // auth.Authenticate).
 func (s *server) handleSessionCookie(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r, restrictionPasswordChange, restrictionMFAEnrollment)
-	if p == nil {
-		return
-	}
+	p := principalOf(r)
 	old := ""
 	if r.Header.Get("Authorization") != "" {
 		old = bearerOf(r)

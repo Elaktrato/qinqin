@@ -36,7 +36,7 @@ func viewEmailChange(ch auth.EmailChange) *emailChangeView {
 }
 
 // loadEmailChangeView is the user's pending change, nil when there is none.
-func (s *server) loadEmailChangeView(ctx context.Context, userID int64) (*emailChangeView, error) {
+func (s *authAPI) loadEmailChangeView(ctx context.Context, userID int64) (*emailChangeView, error) {
 	ch, err := auth.LoadEmailChange(ctx, s.db, userID)
 	if errors.Is(err, auth.ErrNoEmailChange) {
 		return nil, nil
@@ -52,7 +52,7 @@ func (s *server) loadEmailChangeView(ctx context.Context, userID int64) (*emailC
 // changes (409 mail_unavailable); at most three requests an hour per user
 // (each mails the old address); then the change is stored, the old address
 // gets the link and the new one its code.
-func (s *server) startEmailChange(w http.ResponseWriter, r *http.Request, userID int64, oldEmail string, newEmail, newNorm *string) {
+func (s *authAPI) startEmailChange(w http.ResponseWriter, r *http.Request, userID int64, oldEmail string, newEmail, newNorm *string) {
 	ctx := r.Context()
 	if !s.mailConfigured(ctx) {
 		writeError(w, http.StatusConflict, "mail_unavailable", "A confirmed email address can only be changed when this server can send email. Ask an administrator.")
@@ -92,7 +92,7 @@ func (s *server) startEmailChange(w http.ResponseWriter, r *http.Request, userID
 }
 
 // notifyEmailChanged tells the old address that a change was applied.
-func (s *server) notifyEmailChanged(r *http.Request, out auth.EmailChangeOutcome) {
+func (s *authAPI) notifyEmailChanged(r *http.Request, out auth.EmailChangeOutcome) {
 	if out.Completed && out.OldEmail != "" {
 		s.notifyOldAddress(r, out.UserID, out.OldEmail, out.NewEmail == nil)
 	}
@@ -101,7 +101,7 @@ func (s *server) notifyEmailChanged(r *http.Request, out auth.EmailChangeOutcome
 // notifyOldAddress mails the address an account no longer has that it was
 // changed, or removed (#447): no link, no code, no new address. Only when
 // mail is configured.
-func (s *server) notifyOldAddress(r *http.Request, userID int64, oldEmail string, removed bool) {
+func (s *authAPI) notifyOldAddress(r *http.Request, userID int64, oldEmail string, removed bool) {
 	if !s.mailConfigured(r.Context()) {
 		return
 	}
@@ -114,11 +114,8 @@ func (s *server) notifyOldAddress(r *http.Request, userID int64, oldEmail string
 
 // handleGetEmailChange serves GET /api/account/email/change:
 // {emailChange: {newEmail, newConfirmed, oldConfirmed, createdAt, expiresAt} | null}.
-func (s *server) handleGetEmailChange(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r, restrictionMFAEnrollment)
-	if p == nil {
-		return
-	}
+func (s *authAPI) handleGetEmailChange(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	v, err := s.loadEmailChangeView(r.Context(), p.User.ID)
 	if err != nil {
 		writeInternal(w, r)
@@ -129,11 +126,8 @@ func (s *server) handleGetEmailChange(w http.ResponseWriter, r *http.Request) {
 
 // handleDeleteEmailChange serves DELETE /api/account/email/change: the
 // session cancels its pending change (204, also when there is none).
-func (s *server) handleDeleteEmailChange(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r, restrictionMFAEnrollment)
-	if p == nil {
-		return
-	}
+func (s *authAPI) handleDeleteEmailChange(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	if _, err := auth.CancelEmailChange(r.Context(), s.db, p.User.ID); err != nil {
 		writeInternal(w, r)
 		return
@@ -143,7 +137,7 @@ func (s *server) handleDeleteEmailChange(w http.ResponseWriter, r *http.Request)
 
 // emailChangeLinkThrottle bounds the link routes per client (the tokens are
 // 256-bit; the budget only bounds noise).
-func (s *server) emailChangeLinkThrottle(w http.ResponseWriter, r *http.Request) bool {
+func (s *authAPI) emailChangeLinkThrottle(w http.ResponseWriter, r *http.Request) bool {
 	if ok, retry := s.authLimiter("email-change-link").Allow(clientKeyString(s.clientIP(r))); !ok {
 		s.logThrottled("email-change-link")
 		writeRateLimitedAs(w, retry, "attempts")
@@ -160,7 +154,7 @@ func (s *server) emailChangeLinkThrottle(w http.ResponseWriter, r *http.Request)
 // email_required when a removal is no longer allowed because the email
 // policy became "required" since it was asked for (#448: the change is
 // dropped).
-func (s *server) handleEmailChangeConfirm(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleEmailChangeConfirm(w http.ResponseWriter, r *http.Request) {
 	if !s.emailChangeLinkThrottle(w, r) {
 		return
 	}
@@ -191,7 +185,7 @@ func (s *server) handleEmailChangeConfirm(w http.ResponseWriter, r *http.Request
 // handleEmailChangeCancel serves POST /api/auth/email-change/cancel {token}:
 // the old address cancels the change (also after confirming it, until it
 // is applied). 200 {status: "cancelled"}; 400 token_invalid.
-func (s *server) handleEmailChangeCancel(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleEmailChangeCancel(w http.ResponseWriter, r *http.Request) {
 	if !s.emailChangeLinkThrottle(w, r) {
 		return
 	}

@@ -25,11 +25,8 @@ func (s *server) avatars() avatar.Store {
 // handleUploadAvatar serves POST /api/account/avatar: the multipart field
 // "file", a JPEG, PNG or WebP of at most 5 MB. The picture is decoded and
 // stored as two fresh square JPEGs (internal/avatar); 200 {avatarUrl}.
-func (s *server) handleUploadAvatar(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleUploadAvatar(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	up, err := intake.Receive(w, r, intake.Avatar, "")
 	if err != nil {
 		writeUploadError(w, r, err)
@@ -64,8 +61,8 @@ func (s *server) handleUploadAvatar(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r)
 		return
 	}
-	if s.avatarHook != nil {
-		s.avatarHook()
+	if s.test.avatarHook != nil {
+		s.test.avatarHook()
 	}
 	var hash string
 	err = s.users.WithUserLock(func() error {
@@ -93,11 +90,8 @@ func (s *server) handleUploadAvatar(w http.ResponseWriter, r *http.Request) {
 
 // handleRemoveAvatar serves DELETE /api/account/avatar: 204, also when there
 // was no picture.
-func (s *server) handleRemoveAvatar(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleRemoveAvatar(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	err := s.users.WithUserLock(func() error {
 		_, e := s.avatars().Remove(r.Context(), u.ID)
 		return e
@@ -114,10 +108,7 @@ func (s *server) handleRemoveAvatar(w http.ResponseWriter, r *http.Request) {
 // signed-in user of this server: the 256 px file, or the 64 px one. Only the
 // user's current picture is served; revalidated on every use (no-cache), so
 // a removed picture stops showing.
-func (s *server) handleGetAvatar(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
+func (s *socialAPI) handleGetAvatar(w http.ResponseWriter, r *http.Request) {
 	size := avatar.LargeSize
 	switch r.URL.Query().Get("size") {
 	case "", "256":
@@ -154,11 +145,8 @@ func (s *server) handleGetAvatar(w http.ResponseWriter, r *http.Request) {
 // handleAdminRemoveAvatar serves DELETE /api/admin/users/{id}/avatar: an
 // administrator removes a user's picture, audited as avatar_removed. 404
 // when the user or the picture does not exist.
-func (s *server) handleAdminRemoveAvatar(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *socialAPI) handleAdminRemoveAvatar(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	id, ok := userTarget(w, r)
 	if !ok {
 		return

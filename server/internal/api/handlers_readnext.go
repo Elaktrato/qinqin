@@ -24,11 +24,8 @@ type readNextRequest struct {
 // handleReadNext serves POST /api/library/read-next (docs/contracts/readnext/README.md): the counted candidates of
 // one of the caller's workspaces with their figures against the posted known entries, and how many are still
 // pending. A language the segmenter does not serve has no candidates.
-func (s *server) handleReadNext(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleReadNext(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req readNextRequest
 	if !decodeBody(w, r, &req, maxReadNextBody, true) {
 		return

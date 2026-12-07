@@ -51,7 +51,7 @@ func (c *strokeShapesPayloads) get(ctx context.Context, sqlDB *sql.DB, language 
 // stroke data in the language (the strokes packs listing it), for the handwriting lookup. Public shared data; a
 // regional code asks for its primary language; a missing or malformed language is 400. Validators and gzip as GET
 // /api/characters.
-func (s *server) handleStrokeShapes(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleStrokeShapes(w http.ResponseWriter, r *http.Request) {
 	language := r.URL.Query().Get("language")
 	if language == "" || !validLanguageParam(language) {
 		writeError(w, http.StatusBadRequest, "bad_request", "Invalid language.")

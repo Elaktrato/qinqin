@@ -15,11 +15,8 @@ import (
 // handleListOIDC serves GET /api/account/oidc: the providers the caller can
 // link, the caller's links (also to a disabled provider) and whether the
 // account has a password.
-func (s *server) handleListOIDC(w http.ResponseWriter, r *http.Request) {
-	p := s.requireTokenManager(w, r)
-	if p == nil {
-		return
-	}
+func (s *authAPI) handleListOIDC(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	providers, err := s.publicProviders(r.Context())
 	if err != nil {
 		writeInternal(w, r)
@@ -58,11 +55,8 @@ func oidcPathID(w http.ResponseWriter, r *http.Request, what string) (int64, boo
 // code?, passkeyConfirmation?, providerConfirmation?}: own links only (404
 // otherwise), never the last way to sign in (409 last_sign_in_method,
 // checked before the re-authentication spends anything).
-func (s *server) handleUnlinkOIDC(w http.ResponseWriter, r *http.Request) {
-	p := s.requireTokenManager(w, r)
-	if p == nil {
-		return
-	}
+func (s *authAPI) handleUnlinkOIDC(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	id, ok := oidcPathID(w, r, "linked account")
 	if !ok {
 		return
@@ -154,7 +148,7 @@ func oidcUpdateNeedsReauth(cur auth.OIDCProvider, b adminOIDCBody) bool {
 
 // adminOIDCList is the answer of the admin routes: the providers, the
 // callback URL to register at each, and whether sign-ins can work.
-func (s *server) adminOIDCList(w http.ResponseWriter, r *http.Request, created bool) {
+func (s *authAPI) adminOIDCList(w http.ResponseWriter, r *http.Request, created bool) {
 	list, err := s.providers().List(r.Context())
 	if err != nil {
 		writeInternal(w, r)
@@ -176,10 +170,7 @@ func (s *server) adminOIDCList(w http.ResponseWriter, r *http.Request, created b
 }
 
 // handleAdminListOIDC serves GET /api/admin/oidc/providers.
-func (s *server) handleAdminListOIDC(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *authAPI) handleAdminListOIDC(w http.ResponseWriter, r *http.Request) {
 	s.adminOIDCList(w, r, false)
 }
 
@@ -208,7 +199,7 @@ func writeOIDCInputError(w http.ResponseWriter, r *http.Request, err error) {
 }
 
 // checkDiscovery refuses to enable a provider that cannot be discovered.
-func (s *server) checkDiscovery(w http.ResponseWriter, r *http.Request, p auth.OIDCProvider) bool {
+func (s *authAPI) checkDiscovery(w http.ResponseWriter, r *http.Request, p auth.OIDCProvider) bool {
 	if !p.Enabled {
 		return true
 	}
@@ -223,11 +214,8 @@ func (s *server) checkDiscovery(w http.ResponseWriter, r *http.Request, p auth.O
 
 // handleAdminCreateOIDC serves POST /api/admin/oidc/providers: always
 // re-authenticated; an enabled provider must be discoverable.
-func (s *server) handleAdminCreateOIDC(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *authAPI) handleAdminCreateOIDC(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	var b adminOIDCBody
 	if !decodeBody(w, r, &b, maxAuthBody, true) {
 		return
@@ -267,11 +255,8 @@ func (s *server) handleAdminCreateOIDC(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleAdminUpdateOIDC serves PUT /api/admin/oidc/providers/{id}.
-func (s *server) handleAdminUpdateOIDC(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *authAPI) handleAdminUpdateOIDC(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	id, ok := oidcPathID(w, r, "sign-in provider")
 	if !ok {
 		return
@@ -316,11 +301,8 @@ func (s *server) handleAdminUpdateOIDC(w http.ResponseWriter, r *http.Request) {
 // handleAdminDeleteOIDC serves DELETE /api/admin/oidc/providers/{id}
 // {currentPassword, code?}: re-authenticated; refused while accounts are
 // linked (409 provider_has_links).
-func (s *server) handleAdminDeleteOIDC(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *authAPI) handleAdminDeleteOIDC(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	id, ok := oidcPathID(w, r, "sign-in provider")
 	if !ok {
 		return
@@ -356,7 +338,7 @@ func (s *server) handleAdminDeleteOIDC(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
-func (s *server) auditOIDC(r *http.Request, actorID int64, action, slug string) {
+func (s *authAPI) auditOIDC(r *http.Request, actorID int64, action, slug string) {
 	if err := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: action, ActorID: actorID, Detail: map[string]any{"provider": slug}}); err != nil {
 		log.Printf("auth: audit %s failed: %v", action, err)
 	}

@@ -90,11 +90,8 @@ func (s *server) sweepInbox(ctx context.Context, u *model.User) {
 // handleNotifications serves GET /api/notifications: {items, unread}, the
 // caller's newest items (people out of reach left out), each friend request
 // with its open request (null once answered or expired).
-func (s *server) handleNotifications(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleNotifications(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	ctx := r.Context()
 	s.sweepInbox(ctx, u)
 	blocked, err := s.blockedPeers(r, u)
@@ -138,11 +135,8 @@ func (s *server) handleNotifications(w http.ResponseWriter, r *http.Request) {
 
 // handleNotificationsUnread serves GET /api/notifications/unread: {unread},
 // the bell's count (after the same sweep).
-func (s *server) handleNotificationsUnread(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleNotificationsUnread(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	s.sweepInbox(r.Context(), u)
 	n, err := s.notifyStore().Unread(r.Context(), u.ID)
 	if err != nil {
@@ -154,11 +148,8 @@ func (s *server) handleNotificationsUnread(w http.ResponseWriter, r *http.Reques
 
 // handleReadNotifications serves POST /api/notifications/read {ids} or
 // {all: true}: 204; another person's ids change nothing.
-func (s *server) handleReadNotifications(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleReadNotifications(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in struct {
 		IDs []int64 `json:"ids"`
 		All *bool   `json:"all"`

@@ -43,11 +43,8 @@ func timeZoneBody(changes []studyday.Change) timeZoneJSON {
 
 // handleGetTimeZone serves GET /api/me/time-zone: the caller's own zone
 // history. Zones are never logged.
-func (s *server) handleGetTimeZone(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleGetTimeZone(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	_, changes, err := studyday.Load(r.Context(), s.db, u.ID)
 	if err != nil {
 		writeInternal(w, r)
@@ -59,11 +56,8 @@ func (s *server) handleGetTimeZone(w http.ResponseWriter, r *http.Request) {
 // handlePutTimeZone serves PUT /api/me/time-zone: records the caller's
 // zone, effective from the server's now (never backdated); see
 // studyday.Set for the first-zone, ifUnset and same-zone rules.
-func (s *server) handlePutTimeZone(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handlePutTimeZone(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req struct {
 		Zone    string `json:"zone"`
 		IfUnset bool   `json:"ifUnset"`

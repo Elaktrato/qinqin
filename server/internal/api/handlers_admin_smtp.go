@@ -52,7 +52,7 @@ type smtpView struct {
 	UsersDependOnMail int `json:"usersDependOnMail"`
 }
 
-func (s *server) smtpView(ctx context.Context) (smtpView, error) {
+func (s *adminAPI) smtpView(ctx context.Context) (smtpView, error) {
 	v := smtpView{Port: 587, TLS: string(mail.ModeStartTLS), Password: string(mail.PasswordNone), Secret: string(s.mail.Secret), AllowPrivate: s.mail.AllowPrivate()}
 	c, err := s.mail.Store.Load(ctx)
 	if err != nil {
@@ -72,7 +72,7 @@ func (s *server) smtpView(ctx context.Context) (smtpView, error) {
 }
 
 // requireMailService answers 409 when the build has no mail service.
-func (s *server) requireMailService(w http.ResponseWriter) bool {
+func (s *adminAPI) requireMailService(w http.ResponseWriter) bool {
 	if s.mail == nil || s.mail.Store == nil {
 		writeError(w, http.StatusConflict, "mail_unavailable", "Email is not available on this server.")
 		return false
@@ -111,8 +111,8 @@ func writeSMTPInputError(w http.ResponseWriter, err error) bool {
 
 // handleGetSMTP serves GET /api/admin/settings/smtp. The password is never
 // part of the answer.
-func (s *server) handleGetSMTP(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil || !s.requireMailService(w) {
+func (s *adminAPI) handleGetSMTP(w http.ResponseWriter, r *http.Request) {
+	if !s.requireMailService(w) {
 		return
 	}
 	v, err := s.smtpView(r.Context())
@@ -128,11 +128,11 @@ func (s *server) handleGetSMTP(w http.ResponseWriter, r *http.Request) {
 // Every auth mail (reset links, sign-in codes) goes through these settings
 // and carries the public URL, so saving re-authenticates the administrator
 // (after validation: a typo spends no attempt).
-func (s *server) handlePutSMTP(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil || !s.requireMailService(w) {
+func (s *adminAPI) handlePutSMTP(w http.ResponseWriter, r *http.Request) {
+	if !s.requireMailService(w) {
 		return
 	}
+	admin := userOf(r)
 	var req smtpBody
 	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
@@ -163,11 +163,11 @@ func (s *server) handlePutSMTP(w http.ResponseWriter, r *http.Request) {
 // handleDeleteSMTP serves DELETE /api/admin/settings/smtp {currentPassword,
 // code?}: mail-dependent features become inactive (two-step enforcement and
 // emailed codes), so it re-authenticates the administrator.
-func (s *server) handleDeleteSMTP(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil || !s.requireMailService(w) {
+func (s *adminAPI) handleDeleteSMTP(w http.ResponseWriter, r *http.Request) {
+	if !s.requireMailService(w) {
 		return
 	}
+	admin := userOf(r)
 	var req struct {
 		adminProof // the acting administrator's re-authentication
 	}
@@ -187,7 +187,7 @@ func (s *server) handleDeleteSMTP(w http.ResponseWriter, r *http.Request) {
 
 // auditSMTP records that the settings changed: the field is "smtp", never a
 // host, user name or address.
-func (s *server) auditSMTP(ctx context.Context, adminID int64, to string) {
+func (s *adminAPI) auditSMTP(ctx context.Context, adminID int64, to string) {
 	if err := auth.Audit(ctx, s.db, auth.AuditEvent{Action: "settings_changed", ActorID: adminID,
 		Detail: map[string]any{"field": "smtp", "to": to}}); err != nil {
 		log.Printf("auth: audit of the mail settings failed: %v", err)
@@ -196,11 +196,11 @@ func (s *server) auditSMTP(ctx context.Context, adminID int64, to string) {
 
 // handleTestSMTP serves POST /api/admin/settings/smtp/test {to?, draft?}:
 // one synchronous test mail through the saved (or draft) settings.
-func (s *server) handleTestSMTP(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil || !s.requireMailService(w) {
+func (s *adminAPI) handleTestSMTP(w http.ResponseWriter, r *http.Request) {
+	if !s.requireMailService(w) {
 		return
 	}
+	admin := userOf(r)
 	var req struct {
 		To    string    `json:"to"`
 		Draft *smtpBody `json:"draft"`

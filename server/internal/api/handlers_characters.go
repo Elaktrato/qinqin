@@ -200,7 +200,7 @@ func encodePayload(body any, version, etag string) (*charactersPayload, error) {
 // weak ETag and `Cache-Control: private, max-age=0, must-revalidate`: the
 // browser revalidates each visit and a matching If-None-Match gets a
 // bodyless 304.
-func (s *server) handleListCharacters(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleListCharacters(w http.ResponseWriter, r *http.Request) {
 	language := r.URL.Query().Get("language")
 	if language == "" || !validLanguageParam(language) {
 		writeError(w, http.StatusBadRequest, "bad_request", "Invalid language.")
