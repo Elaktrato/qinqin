@@ -50,7 +50,7 @@ func groupOf(r *http.Request) int64 { return mustCaller(r).group }
 
 // customAdminRoutes are the admin-signed-in rows that refuse a signed-in
 // non-admin with the AI routes' own answer (requireCustomAdmin); the other
-// admin-signed-in rows answer as requireStorageAdmin.
+// admin-signed-in rows answer as storageAdminPrincipal.
 var customAdminRoutes = map[string]bool{
 	"POST /api/ai/custom-providers":        true,
 	"PATCH /api/ai/custom-providers/{id}":  true,

@@ -41,10 +41,10 @@ func writeNoGroup(w http.ResponseWriter) {
 	writeError(w, http.StatusNotFound, "not_found", "No such group.")
 }
 
-// requireGroup is the authorization helper of the member routes: a full
-// session (401, or the restriction's 403), then the caller's standing in
-// the group {id}. Not in it, or only asked to join where allowPending is
-// false: 404, the same as an unknown group. False: a response was written.
+// requireGroup is the membership check of the member routes, behind the
+// router's full session (accUser): the caller's standing in the group {id}.
+// Not in it, or only asked to join where allowPending is false: 404, the
+// same as an unknown group. False: a response was written.
 func (s *server) requireGroup(w http.ResponseWriter, r *http.Request, allowPending bool) (*model.User, int64, groups.Standing, bool) {
 	u := userOf(r)
 	id, st, ok := s.groupStanding(w, r, u, allowPending)
@@ -69,16 +69,6 @@ func (s *server) groupStanding(w http.ResponseWriter, r *http.Request, u *model.
 		return 0, groups.Standing{}, false
 	}
 	return id, st, true
-}
-
-// requireGroupAdmin is requireGroup for the group-admin routes: a member
-// who is not a group admin of {id} gets 403 forbidden.
-func (s *server) requireGroupAdmin(w http.ResponseWriter, r *http.Request) (*model.User, int64, bool) {
-	p, id, ok := s.groupAdminPrincipal(w, r)
-	if !ok {
-		return nil, 0, false
-	}
-	return &p.User, id, true
 }
 
 // groupAdminPrincipal is the access of the group-admin routes

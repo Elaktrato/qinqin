@@ -383,8 +383,9 @@ func (s *server) dictionaryViewer(next http.HandlerFunc) http.HandlerFunc {
 	}
 }
 
-// access is the route's declared policy, checked against the handler's real
-// behaviour by the route walk in gate_test.go.
+// access is the route's declared policy: the router enforces it before the
+// handler runs (enforceAccess, access.go), and the route walk in
+// gate_test.go checks the answers.
 type access string
 
 const (
@@ -396,7 +397,7 @@ const (
 	// and the storage overview (#310), the user overview (#315).
 	accAdminSignedIn access = "admin-signed-in"
 	accSession       access = "session" // requirePrincipal with the restrictions listed in route.allow
-	// accGroupAdmin is requireGroupAdmin (#313): a full session (anonymous
+	// accGroupAdmin is groupAdminPrincipal (#313): a full session (anonymous
 	// 401, restricted 403), then a group admin of the group in the path. Not
 	// in the group: 404 not_found, as for an unknown group; a member who is
 	// not a group admin: 403 forbidden.

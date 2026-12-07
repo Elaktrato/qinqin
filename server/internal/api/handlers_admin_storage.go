@@ -16,7 +16,6 @@ import (
 
 	"qinqin/internal/auth"
 	"qinqin/internal/backup"
-	"qinqin/internal/model"
 	"qinqin/internal/storage"
 )
 
@@ -46,20 +45,11 @@ type storageState struct {
 	progress *storage.Progress
 }
 
-// requireStorageAdmin is requireAdmin for the storage routes and the user
-// overview (#315) (accAdminSignedIn): an anonymous caller is told to sign in (401), a
-// signed-in non-admin, a restricted session or an access token is refused
-// (403).
-func (s *adminAPI) requireStorageAdmin(w http.ResponseWriter, r *http.Request) *model.User {
-	p := s.storageAdminPrincipal(w, r)
-	if p == nil {
-		return nil
-	}
-	return &p.User
-}
-
-// storageAdminPrincipal is the check of requireStorageAdmin, the access of
-// the admin-signed-in routes (enforceAccess): it returns the principal.
+// storageAdminPrincipal is the access of the admin-signed-in routes
+// (enforceAccess) but the AI custom-provider rows: the storage routes, the
+// user overview (#315), updates and off-site backups. An anonymous caller is
+// told to sign in (401); a signed-in non-admin, a restricted session or an
+// access token is refused (403).
 func (s *server) storageAdminPrincipal(w http.ResponseWriter, r *http.Request) *auth.Principal {
 	p := s.requirePrincipal(w, r)
 	if p == nil {
