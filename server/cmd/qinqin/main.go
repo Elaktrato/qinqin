@@ -39,6 +39,7 @@ import (
 	"qinqin/internal/announcements"
 	"qinqin/internal/api"
 	"qinqin/internal/auth"
+	"qinqin/internal/config"
 	"qinqin/internal/datapkg"
 	"qinqin/internal/db"
 	"qinqin/internal/inactivity"
@@ -194,39 +195,7 @@ const (
 // listen is called once startup is done. A shutdown, however it went, returns
 // nil; errors are startup failures and a failed listener.
 func serve(ctx context.Context, data string, listen func() (net.Listener, error)) error {
-	trusted, err := api.ParseTrustedProxies(os.Getenv("QINQIN_TRUSTED_PROXIES"))
-	if err != nil {
-		return fmt.Errorf("QINQIN_TRUSTED_PROXIES: %w", err)
-	}
-	// The browser add-on's origins (#58): CORS on the token routes only.
-	extOrigins, err := api.ParseExtensionOrigins(os.Getenv("QINQIN_EXTENSION_ORIGINS"))
-	if err != nil {
-		return fmt.Errorf("QINQIN_EXTENSION_ORIGINS: %w", err)
-	}
-	common, err := auth.CommonPasswordsFromEnv(os.Getenv)
-	if err != nil {
-		return err
-	}
-	if common.Len() > 0 {
-		log.Printf("password policy: common-password list with %d entries", common.Len())
-	}
-	publicURL, err := publicURLFromEnv(os.Getenv)
-	if err != nil {
-		return err
-	}
-	// Maintenance mode (#340): QINQIN_MAINTENANCE=on starts the server
-	// read-only whatever the database says; a value that is neither on nor
-	// off stops the start rather than guess.
-	maintForced, err := maintenance.FromEnv(os.Getenv)
-	if err != nil {
-		return err
-	}
-	if maintForced != nil {
-		log.Printf("maintenance: on (QINQIN_MAINTENANCE): writes are refused until it is removed and the server restarted")
-	}
-	// Prometheus metrics (#158): off unless QINQIN_METRICS_ADDR names a
-	// separate listener; never on the main port.
-	metricsCfg, err := metricsFromEnv(os.Getenv, os.ReadFile)
+	cfg, err := loadServeConfig(os.Getenv, log.Printf)
 	if err != nil {
 		return err
 	}
@@ -287,7 +256,7 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	pushSubject := os.Getenv("QINQIN_VAPID_SUBJECT")
 	pushProvider := &reminders.PushProvider{DB: sqlDB, Cur: sec.Current, Prev: sec.Previous, Subject: pushSubject}
 	// Maintenance (#340) pauses the reminders and the package builds.
-	maint := &maintenance.Switch{DB: sqlDB, Forced: maintForced}
+	maint := &maintenance.Switch{DB: sqlDB, Forced: cfg.Maintenance}
 	reminderJob := &reminders.Scheduler{DB: sqlDB, Mail: mailSvc, PublicURL: mailSvc.PublicURL, Push: pushProvider.SenderFor, Seal: sec.Current, Prev: sec.Previous, Logf: log.Printf,
 		Paused: maint.Active}
 	runJanitor(func() { reminderJob.Run(bg) })
@@ -382,14 +351,14 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	}
 
 	// Browser security headers (#326): HSTS when the public address is https.
-	headerCfg := headerConfig(publicURL)
+	headerCfg := headerConfig(cfg.PublicURL)
 	if headerCfg.HSTS {
 		log.Printf("headers: Strict-Transport-Security on (QINQIN_PUBLIC_URL is https)")
 	}
 	var apiJobs api.Jobs
 	var metricsLn net.Listener
-	if metricsCfg.on() && ctx.Err() == nil {
-		if metricsLn, err = net.Listen("tcp", metricsCfg.Addr); err != nil {
+	if cfg.Metrics.On() && ctx.Err() == nil {
+		if metricsLn, err = net.Listen("tcp", cfg.Metrics.Addr); err != nil {
 			log.Printf("metrics listen: %v", err)
 			cancelBg()
 			<-mailDone
@@ -413,10 +382,10 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 		if metricsLn != nil {
 			reg := newMetricsRegistry(sqlDB, data, mailSvc)
 			instrument = reg.Instrument
-			msrv := newMetricsServer(reg.Handler(metricsCfg.Token))
-			stopMetrics = serveMetrics(msrv, metricsLn, metricsCfg.Token != "", log.Printf)
+			msrv := newMetricsServer(reg.Handler(cfg.Metrics.Token))
+			stopMetrics = serveMetrics(msrv, metricsLn, cfg.Metrics.Token != "", log.Printf)
 		}
-		handler := api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicyFromEnv(os.Getenv, log.Printf)), api.WithSecrets(sec.Current, sec.Previous), api.WithTokenPolicy(tokens), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithOIDCPolicy(oidcPolicyFromEnv(os.Getenv, log.Printf)), api.WithInactivity(inactivity.DefaultEvery), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(trusted), api.WithExtensionOrigins(extOrigins), api.WithPublicURL(publicURL), api.WithCommonPasswords(common), api.WithPackages(pkgs), api.WithPackRoots(defaultPacks()), api.WithBuild(build), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})), api.WithUpdateProvider(update.NewProvider(updCfg), update.ParseImage(os.Getenv("QINQIN_IMAGE"))), api.WithReseeder(&bundledReseeder{db: sqlDB, dataDir: data, roots: defaultPacks(), onChange: pkgs.PackChanged}), api.WithOffsite(offsiteJob), api.WithMaintenance(maintForced))
+		handler := api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicyFromEnv(os.Getenv, log.Printf)), api.WithSecrets(sec.Current, sec.Previous), api.WithTokenPolicy(tokens), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithOIDCPolicy(oidcPolicyFromEnv(os.Getenv, log.Printf)), api.WithInactivity(inactivity.DefaultEvery), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(cfg.TrustedProxies), api.WithExtensionOrigins(cfg.ExtensionOrigins), api.WithPublicURL(cfg.PublicURL), api.WithCommonPasswords(cfg.CommonPasswords), api.WithPackages(pkgs), api.WithPackRoots(defaultPacks()), api.WithBuild(build), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})), api.WithUpdateProvider(update.NewProvider(updCfg), update.ParseImage(os.Getenv("QINQIN_IMAGE"))), api.WithReseeder(&bundledReseeder{db: sqlDB, dataDir: data, roots: defaultPacks(), onChange: pkgs.PackChanged}), api.WithOffsite(offsiteJob), api.WithMaintenance(cfg.Maintenance))
 		// Scheduled off-site backups (#233): checked every minute once the
 		// API has given the runner its backup slot; they stop with bg.
 		runJanitor(func() { offsiteJob.Run(bg, time.Minute) })
@@ -459,6 +428,25 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	}
 	log.Printf("shutdown complete")
 	return nil
+}
+
+// loadServeConfig is serve's first step: the configuration, read once from
+// the environment and checked (config.Load), before anything is opened. A
+// value that stops the start returns its error.
+func loadServeConfig(getenv func(string) string, logf func(string, ...any)) (config.Config, error) {
+	cfg, err := config.Load(getenv, os.ReadFile)
+	if err != nil {
+		return config.Config{}, err
+	}
+	if n := cfg.CommonPasswords.Len(); n > 0 {
+		logf("password policy: common-password list with %d entries", n)
+	}
+	// Maintenance mode (#340): QINQIN_MAINTENANCE=on starts the server
+	// read-only whatever the database says.
+	if cfg.Maintenance != nil {
+		logf("maintenance: on (QINQIN_MAINTENANCE): writes are refused until it is removed and the server restarted")
+	}
+	return cfg, nil
 }
 
 // shutdownHooks are test seams of serve's shutdown: afterHTTP runs once the
@@ -624,7 +612,7 @@ func rootHandler(web fs.FS, apiHandler http.Handler, cfg secheaders.Config) http
 }
 
 // headerConfig is what the browser headers depend on: HSTS when the
-// public address (QINQIN_PUBLIC_URL, as publicURLFromEnv read it) is https
+// public address (QINQIN_PUBLIC_URL, as config.Load read it) is https
 // (owner decision, 2026-11-27).
 func headerConfig(publicURL string) secheaders.Config {
 	return secheaders.Config{HSTS: secheaders.HSTSFromPublicURL(publicURL)}

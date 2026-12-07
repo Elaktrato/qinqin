@@ -1,0 +1,183 @@
+// Package config is the server's configuration: every QINQIN_* variable
+// `qinqin serve` reads, read once at start-up by Load, checked, and handed to
+// the packages as values (#420). No package below cmd/qinqin reads the
+// environment itself (the guard test in this package checks it); the names,
+// defaults and meanings are the wiki's reference
+// (docs/wiki/Admin-environment-variables.md), which Reference mirrors and
+// the reference test compares.
+//
+// Load fails only where a start fails today: a malformed
+// QINQIN_TRUSTED_PROXIES, QINQIN_EXTENSION_ORIGINS, QINQIN_PUBLIC_URL,
+// QINQIN_MAINTENANCE or its message, metrics settings, or an unreadable
+// QINQIN_COMMON_PASSWORDS_FILE. Every other wrong value is ignored with a log
+// line, as before: the section keeps the line in Warnings and the wiring step
+// that logged it logs it.
+package config
+
+import (
+	"errors"
+	"fmt"
+	"net"
+	"net/netip"
+	"strconv"
+	"strings"
+
+	"qinqin/internal/api"
+	"qinqin/internal/auth"
+	"qinqin/internal/mail"
+	"qinqin/internal/maintenance"
+)
+
+// Config is the configuration of a serving instance. It holds secrets: never
+// log or print it.
+type Config struct {
+	// TrustedProxies is QINQIN_TRUSTED_PROXIES as api.ParseTrustedProxies
+	// read it (empty: the private networks).
+	TrustedProxies []netip.Prefix
+	// ExtensionOrigins is QINQIN_EXTENSION_ORIGINS (the browser add-on's
+	// origins, #58) as api.ParseExtensionOrigins read it.
+	ExtensionOrigins []string
+	// CommonPasswords is the list QINQIN_COMMON_PASSWORDS_FILE names; nil
+	// when it is unset.
+	CommonPasswords *auth.CommonPasswords
+	// PublicURL is QINQIN_PUBLIC_URL, normalised; "" when unset.
+	PublicURL string
+	// Maintenance is QINQIN_MAINTENANCE=on with QINQIN_MAINTENANCE_MESSAGE;
+	// nil when maintenance is not forced (#340).
+	Maintenance *maintenance.Forced
+	// Metrics is the separate metrics listener (#158).
+	Metrics Metrics
+}
+
+// Load reads and checks the configuration. getenv is os.Getenv, readFile
+// os.ReadFile (a *_FILE variable). The checks that stop a start run in the
+// order serve always ran them, and the first failure is returned with the
+// message it always had.
+func Load(getenv func(string) string, readFile func(string) ([]byte, error)) (Config, error) {
+	var c Config
+	var err error
+	if c.TrustedProxies, err = api.ParseTrustedProxies(getenv("QINQIN_TRUSTED_PROXIES")); err != nil {
+		return Config{}, fmt.Errorf("QINQIN_TRUSTED_PROXIES: %w", err)
+	}
+	if c.ExtensionOrigins, err = api.ParseExtensionOrigins(getenv("QINQIN_EXTENSION_ORIGINS")); err != nil {
+		return Config{}, fmt.Errorf("QINQIN_EXTENSION_ORIGINS: %w", err)
+	}
+	if c.CommonPasswords, err = CommonPasswords(getenv); err != nil {
+		return Config{}, err
+	}
+	if c.PublicURL, err = publicURL(getenv("QINQIN_PUBLIC_URL")); err != nil {
+		return Config{}, err
+	}
+	if c.Maintenance, err = Maintenance(getenv); err != nil {
+		return Config{}, err
+	}
+	if c.Metrics, err = loadMetrics(getenv, readFile); err != nil {
+		return Config{}, err
+	}
+	return c, nil
+}
+
+// CommonPasswords loads QINQIN_COMMON_PASSWORDS_FILE; nil, nil when it is
+// unset. A set but unreadable file is an error: serve, `qinqin adduser` and
+// `qinqin recover` refuse to run rather than skip the check they were told
+// to make.
+func CommonPasswords(getenv func(string) string) (*auth.CommonPasswords, error) {
+	path := strings.TrimSpace(getenv("QINQIN_COMMON_PASSWORDS_FILE"))
+	if path == "" {
+		return nil, nil
+	}
+	c, err := auth.LoadCommonPasswordsFile(path)
+	if err != nil {
+		return nil, fmt.Errorf("QINQIN_COMMON_PASSWORDS_FILE: %w", err)
+	}
+	return c, nil
+}
+
+// Maintenance reads QINQIN_MAINTENANCE and QINQIN_MAINTENANCE_MESSAGE (serve,
+// and `qinqin maintenance`, whose status says when the environment forces
+// it on); see maintenance.ParseForced.
+func Maintenance(getenv func(string) string) (*maintenance.Forced, error) {
+	return maintenance.ParseForced(getenv("QINQIN_MAINTENANCE"), getenv("QINQIN_MAINTENANCE_MESSAGE"))
+}
+
+// publicURL checks QINQIN_PUBLIC_URL, the canonical public address (passkeys
+// bind to its host, #156). Unset is fine ("" then); a malformed value stops
+// the start.
+func publicURL(raw string) (string, error) {
+	if raw == "" {
+		return "", nil
+	}
+	u, err := mail.NormalisePublicURL(raw)
+	if err != nil {
+		return "", errors.New("QINQIN_PUBLIC_URL: use an address such as https://qinqin.example.org (no path, query or login)")
+	}
+	return u, nil
+}
+
+// MinMetricsToken is the shortest bearer token the metrics listener accepts.
+const MinMetricsToken = 32
+
+// Metrics is the metrics listener (#158): off unless Addr is set.
+type Metrics struct {
+	Addr  string // host:port of the separate listener; "" = off
+	Token string // bearer token; required unless Addr is a loopback address
+}
+
+// On reports whether the metrics listener is configured.
+func (m Metrics) On() bool { return m.Addr != "" }
+
+// loadMetrics reads QINQIN_METRICS_ADDR and QINQIN_METRICS_TOKEN or
+// QINQIN_METRICS_TOKEN_FILE. Metrics are off without an address. A listener
+// on anything but loopback needs a token, and a token must be at least 32
+// printable characters. Errors never show the token.
+func loadMetrics(getenv func(string) string, readFile func(string) ([]byte, error)) (Metrics, error) {
+	addr := strings.TrimSpace(getenv("QINQIN_METRICS_ADDR"))
+	if addr == "" {
+		return Metrics{}, nil
+	}
+	host, port, err := net.SplitHostPort(addr)
+	if err != nil {
+		return Metrics{}, fmt.Errorf("QINQIN_METRICS_ADDR: want host:port such as 127.0.0.1:9090, got %q", addr)
+	}
+	if n, err := strconv.Atoi(port); err != nil || n < 0 || n > 65535 {
+		return Metrics{}, fmt.Errorf("QINQIN_METRICS_ADDR: %q is not a port number", port)
+	}
+	cfg := Metrics{Addr: addr}
+
+	token, file := getenv("QINQIN_METRICS_TOKEN"), getenv("QINQIN_METRICS_TOKEN_FILE")
+	switch {
+	case token != "" && file != "":
+		return Metrics{}, errors.New("QINQIN_METRICS_TOKEN and QINQIN_METRICS_TOKEN_FILE: set one, not both")
+	case file != "":
+		b, err := readFile(file)
+		if err != nil {
+			return Metrics{}, fmt.Errorf("QINQIN_METRICS_TOKEN_FILE: cannot read %s", file)
+		}
+		token = strings.TrimRight(string(b), "\r\n")
+	}
+	if token != "" || file != "" {
+		if len(token) < MinMetricsToken {
+			return Metrics{}, fmt.Errorf("the metrics token must be at least %d characters (generate one with: head -c 32 /dev/urandom | base64)", MinMetricsToken)
+		}
+		for _, r := range token {
+			if r <= ' ' || r > '~' {
+				return Metrics{}, errors.New("the metrics token must be printable ASCII without spaces")
+			}
+		}
+		cfg.Token = token
+	}
+	if cfg.Token == "" && !loopbackHost(host) {
+		return Metrics{}, fmt.Errorf("QINQIN_METRICS_ADDR %q is reachable from the network: set QINQIN_METRICS_TOKEN or QINQIN_METRICS_TOKEN_FILE, or listen on 127.0.0.1", addr)
+	}
+	return cfg, nil
+}
+
+// loopbackHost reports whether host names only this machine: "localhost" or
+// a loopback IP. An empty host (all interfaces) is not.
+func loopbackHost(host string) bool {
+	if strings.EqualFold(host, "localhost") {
+		return true
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && ip.IsLoopback()
+}

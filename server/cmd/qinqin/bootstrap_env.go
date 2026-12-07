@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/config"
 	"qinqin/internal/randx"
 )
 
@@ -83,7 +84,7 @@ func bootstrapAdminFromEnv(ctx context.Context, sqlDB *sql.DB, getenv func(strin
 	if generated {
 		password = generatePassword()
 	}
-	common, err := auth.CommonPasswordsFromEnv(getenv)
+	common, err := config.CommonPasswords(getenv)
 	if err != nil {
 		return err
 	}
