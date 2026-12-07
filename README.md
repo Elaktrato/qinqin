@@ -26,8 +26,9 @@ database and the SvelteKit web app embedded in the binary.
   per-user setting, and each workspace may choose its own.
 - **Accounts**: registration modes and invites, two-step sign-in, password reset by mail, personal backup
   and restore, and a server backup for administrators.
-- **Installable app**: the web app installs as a PWA and keeps studying offline; reviews sync when you are
-  back online.
+- **Installable app**: the web app installs as a PWA and keeps studying offline; dictionaries kept on the device
+  answer search, word pages and the Reader's lookup offline, and cards added offline sync with the reviews when you
+  are back online. Installing and offline use need https.
 - **Browser add-on**: the reader's lookup popup on any web page in Chrome, Edge and Firefox (hold Shift and point),
   with Add to deck and the page sentence; it talks only to your own server with a revocable access token and sends
   only the sentence you point at. Installed by hand from the release zip.
