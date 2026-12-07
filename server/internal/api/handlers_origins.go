@@ -61,10 +61,7 @@ type originPackBody struct {
 // the headword has none, the first of its variants that has one. Each
 // component links to the character entry of the entry's language with that
 // written form, when there is one. No origin is {"origin":null}.
-func (s *server) handleEntryOrigin(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
+func (s *dictAPI) handleEntryOrigin(w http.ResponseWriter, r *http.Request) {
 	e, ok := s.entryFromPath(w, r)
 	if !ok {
 		return
@@ -131,7 +128,7 @@ func (s *server) handleEntryOrigin(w http.ResponseWriter, r *http.Request) {
 
 // handleListOriginPacks serves GET /api/origin-packs with every installed
 // origins pack's credits, by pack id.
-func (s *server) handleListOriginPacks(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleListOriginPacks(w http.ResponseWriter, r *http.Request) {
 	list, err := origins.List(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)

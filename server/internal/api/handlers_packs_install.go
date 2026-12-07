@@ -21,11 +21,8 @@ const maxInstallBody = 4 << 10 // {"license": "..."}
 // body must echo the staged manifest's licence string exactly, which
 // proves the admin was shown the licence the server parsed. The import
 // then runs in the background and the route answers 202.
-func (s *server) handleInstallStaged(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleInstallStaged(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req struct {
 		License string `json:"license"`
 	}
@@ -83,7 +80,7 @@ const filesWarning = "Installed, but the pack files could not be moved into plac
 // files into <data>/packs/<type>/<id>/<version>/ and records the outcome.
 // Whatever happens — an error, a panic — the pack mutex is released, the
 // stage directory removed, the status set and the done hook told.
-func (s *server) runStagedImport(ctx context.Context, token string, userID int64) {
+func (s *dictAPI) runStagedImport(ctx context.Context, token string, userID int64) {
 	var st stagedPack
 	s.stages().with(token, userID, s.now(), func(p *stagedPack) { st = *p })
 	started := time.Now()
@@ -158,11 +155,8 @@ func (s *server) runStagedImport(ctx context.Context, token string, userID int64
 }
 
 // handleStagedStatus serves GET /api/admin/packs/staged/{token}.
-func (s *server) handleStagedStatus(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleStagedStatus(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var out struct {
 		Status   string           `json:"status"`
 		Progress *stageProgress   `json:"progress,omitempty"`

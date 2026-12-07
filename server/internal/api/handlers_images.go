@@ -51,11 +51,8 @@ func pictureTargets(e *lexicon.Entry) []string {
 // The picture's svg is the pack's file in canonical form (images.CanonicalSVG); clients draw it
 // themselves (docs/contracts/images/). Signed-in users only. A picture the
 // caller reported for the entry (#274) is passed over.
-func (s *server) handleEntryPicture(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleEntryPicture(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	sense := 0
 	if v := r.URL.Query().Get("sense"); v != "" {
 		n, err := strconv.Atoi(v)
@@ -97,7 +94,7 @@ func (s *server) handleEntryPicture(w http.ResponseWriter, r *http.Request) {
 
 // handleListImagePacks serves GET /api/image-packs: the installed images
 // packs with their terms and counts, for the Sources page. Public.
-func (s *server) handleListImagePacks(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleListImagePacks(w http.ResponseWriter, r *http.Request) {
 	packs, err := images.Packs(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
@@ -128,11 +125,8 @@ const maxPictureReportBody = 1 << 10
 // concept, reason}: the caller reports a wrong picture of an entry (#274).
 // 204; the picture is not answered to them for that entry again. 400 for a
 // bad body or reason, 404 for an unknown entry or picture.
-func (s *server) handleReportPicture(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleReportPicture(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in struct {
 		EntryID int64  `json:"entryId"`
 		PackID  string `json:"packId"`
@@ -168,11 +162,8 @@ func (s *server) handleReportPicture(w http.ResponseWriter, r *http.Request) {
 // handleReportedPictures serves GET /api/images/reports: the pictures the
 // caller reported, {"reports": [{entryId, packId, concept}]}, so a client
 // that answers pictures offline passes them over too (#274).
-func (s *server) handleReportedPictures(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleReportedPictures(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	list, err := images.Reported(r.Context(), s.db, u.ID)
 	if err != nil {
 		writeInternal(w, r)

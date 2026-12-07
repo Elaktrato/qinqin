@@ -391,8 +391,8 @@ func TestPackageDownloadsAreLimitedPerUser(t *testing.T) {
 	w := newPkgWorld(t)
 	url := "/api/packages/lexicon.es/1"
 	// Two downloads of gate-user are running.
-	release1, ok1 := w.s.downloads.acquire(w.user1, maxDownloadsPerUser)
-	release2, ok2 := w.s.downloads.acquire(w.user1, maxDownloadsPerUser)
+	release1, ok1 := w.s.dictArea.downloads.acquire(w.user1, maxDownloadsPerUser)
+	release2, ok2 := w.s.dictArea.downloads.acquire(w.user1, maxDownloadsPerUser)
 	if !ok1 || !ok2 {
 		t.Fatal("the first two slots must be free")
 	}
@@ -427,7 +427,7 @@ func TestPackageDownloadsAreLimitedPerUser(t *testing.T) {
 	if rec := w.get(t, "/api/packages/lexicon.es/1", w.a.user, map[string]string{"Range": "bytes=999999999-"}); rec.Code != 416 {
 		t.Errorf("unsatisfiable range: %d", rec.Code)
 	}
-	if n := w.s.downloads.count(w.user1); n != 0 {
+	if n := w.s.dictArea.downloads.count(w.user1); n != 0 {
 		t.Errorf("%d slots still held", n)
 	}
 }

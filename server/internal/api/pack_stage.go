@@ -169,8 +169,8 @@ func (ss *stageStore) known(dir string) bool {
 
 // stages returns the server's stage store.
 func (s *server) stages() *stageStore {
-	s.stageOnce.Do(func() { s.stageStore = newStageStore() })
-	return s.stageStore
+	s.dictArea.stageOnce.Do(func() { s.dictArea.stageStore = newStageStore() })
+	return s.dictArea.stageStore
 }
 
 // now is the server's clock.

@@ -17,7 +17,7 @@ import (
 // entryResponse). Unknown and malformed ids are 404. An authenticated
 // caller sees the entry with their own patch applied; everyone else sees
 // the shared entry.
-func (s *server) handleGetEntry(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleGetEntry(w http.ResponseWriter, r *http.Request) {
 	e, ok := s.entryFromPath(w, r)
 	if !ok {
 		return
@@ -48,7 +48,7 @@ func (s *server) handleGetEntry(w http.ResponseWriter, r *http.Request) {
 // active characters classified under the radical entry {id}, ordered by
 // headword. A radical without characters answers an empty array;
 // unknown and malformed ids are 404.
-func (s *server) handleCharsUnderRadical(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleCharsUnderRadical(w http.ResponseWriter, r *http.Request) {
 	e, ok := s.entryFromPath(w, r)
 	if !ok {
 		return
@@ -72,11 +72,8 @@ func (s *server) handleCharsUnderRadical(w http.ResponseWriter, r *http.Request)
 // field to the shared value — and responds with the caller's patched
 // view. Unknown and malformed ids are 404 (checked before the body, which
 // is then 400 when invalid), unauthenticated calls 401.
-func (s *server) handlePutEntry(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handlePutEntry(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	// The entry is checked first: an unknown id is 404 even when the
 	// body would also be rejected (404 before 400).
 	e, ok := s.entryFromPath(w, r)

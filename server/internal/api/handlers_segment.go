@@ -25,7 +25,7 @@ func segmentable(language string) bool {
 // longest dictionary match starting at the code-point offset, as
 // {"match": Match|null}. The route is public. lang and text are required
 // and offset must be an integer, otherwise 400.
-func (s *server) handleSegmentAt(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleSegmentAt(w http.ResponseWriter, r *http.Request) {
 	if !s.allowLookup(w, r) {
 		return
 	}
@@ -66,11 +66,8 @@ type segmentRequest struct {
 // (one request can run thousands of lookups; the reader calls it, in
 // chunks, only when readings are on); the body is capped at maxSegmentBody.
 // With "readings": true each match carries the caller's reading.
-func (s *server) handleSegment(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleSegment(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	release, ok := s.segments.acquire(u.ID, MaxSegmentsInFlight)
 	if !ok {
 		w.Header().Set("Retry-After", "1")

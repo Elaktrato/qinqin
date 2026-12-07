@@ -39,8 +39,8 @@ func WithStorageDone(ch chan struct{}) Option { return func(s *server) { s.test.
 
 func WithPackLock(lock, unlock *func()) Option {
 	return func(s *server) {
-		*lock = s.packMu.Lock
-		*unlock = s.packMu.Unlock
+		*lock = s.dictArea.packMu.Lock
+		*unlock = s.dictArea.packMu.Unlock
 	}
 }
 

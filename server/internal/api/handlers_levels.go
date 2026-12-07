@@ -20,7 +20,7 @@ import (
 // member entries — words and derived characters — across all its active
 // levels, or only one level's when ?level names it. It is public; an
 // unknown scheme or level name is 404.
-func (s *server) handleSchemeEntries(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleSchemeEntries(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	if err != nil {
 		writeError(w, http.StatusNotFound, "not_found", "Scheme not found.")
@@ -56,7 +56,7 @@ func (s *server) handleSchemeEntries(w http.ResponseWriter, r *http.Request) {
 
 // handleListSchemes serves GET /api/schemes with every installed scheme,
 // in install order, each with its ordered levels.
-func (s *server) handleListSchemes(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleListSchemes(w http.ResponseWriter, r *http.Request) {
 	list, err := levels.List(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
@@ -70,11 +70,8 @@ func (s *server) handleListSchemes(w http.ResponseWriter, r *http.Request) {
 // survive. Admin upload routes dispatch packs by manifest type, so
 // levels packs install through their own importer — the seed CLI wires
 // it.
-func (s *server) handleUninstallScheme(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleUninstallScheme(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	if err != nil {
 		writeError(w, http.StatusNotFound, "not_found", "Scheme not found.")
@@ -115,7 +112,7 @@ const schemeCharsFormat = 1
 // or malformed scheme id is 404. The body carries a weak ETag over the
 // scheme's level and membership stamps and counts, revalidates each visit
 // (a match is a bodyless 304) and is gzip-compressed when accepted.
-func (s *server) handleSchemeCharacters(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleSchemeCharacters(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	if err != nil {
 		writeError(w, http.StatusNotFound, "not_found", "Scheme not found.")

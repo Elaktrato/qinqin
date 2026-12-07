@@ -16,7 +16,7 @@ import (
 // source of its match. The route is public, like entry reads. lang is
 // required; a non-numeric or negative limit is a 400, as is a level
 // without a scheme.
-func (s *server) handleSearch(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 	params := r.URL.Query()
 	q := lexicon.SearchQuery{
 		Text:      params.Get("q"),

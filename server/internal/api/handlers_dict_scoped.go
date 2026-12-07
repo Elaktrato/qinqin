@@ -28,11 +28,8 @@ import (
 
 // handleMyDictionaries serves GET /api/account/dictionaries: the caller's
 // personal dictionaries.
-func (s *server) handleMyDictionaries(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleMyDictionaries(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	list, err := dict.ListScoped(r.Context(), s.db, pack.PurgeUser, u.ID)
 	if err != nil {
 		writeInternal(w, r)
@@ -42,30 +39,21 @@ func (s *server) handleMyDictionaries(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleImportMyDictionary serves POST /api/account/dictionaries.
-func (s *server) handleImportMyDictionary(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleImportMyDictionary(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	s.importScoped(w, r, pack.InstallScope{Scope: pack.ScopePersonal, UserID: u.ID, InstalledBy: u.ID})
 }
 
 // handleDeleteMyDictionary serves DELETE /api/account/dictionaries/{id}:
 // another user's dictionary answers 404.
-func (s *server) handleDeleteMyDictionary(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleDeleteMyDictionary(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	s.deleteScoped(w, r, r.PathValue("id"), pack.PurgeUser, u.ID)
 }
 
 // handleGroupDictionaries serves GET /api/groups/{id}/dictionaries.
-func (s *server) handleGroupDictionaries(w http.ResponseWriter, r *http.Request) {
-	_, gid, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *dictAPI) handleGroupDictionaries(w http.ResponseWriter, r *http.Request) {
+	gid := groupOf(r)
 	list, err := dict.ListScoped(r.Context(), s.db, pack.PurgeGroup, gid)
 	if err != nil {
 		writeInternal(w, r)
@@ -75,21 +63,15 @@ func (s *server) handleGroupDictionaries(w http.ResponseWriter, r *http.Request)
 }
 
 // handleImportGroupDictionary serves POST /api/groups/{id}/dictionaries.
-func (s *server) handleImportGroupDictionary(w http.ResponseWriter, r *http.Request) {
-	u, gid, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *dictAPI) handleImportGroupDictionary(w http.ResponseWriter, r *http.Request) {
+	u, gid := userOf(r), groupOf(r)
 	s.importScoped(w, r, pack.InstallScope{Scope: pack.ScopeGroup, GroupID: gid, InstalledBy: u.ID})
 }
 
 // handleDeleteGroupDictionary serves DELETE
 // /api/groups/{id}/dictionaries/{dictId}: another group's answers 404.
-func (s *server) handleDeleteGroupDictionary(w http.ResponseWriter, r *http.Request) {
-	_, gid, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *dictAPI) handleDeleteGroupDictionary(w http.ResponseWriter, r *http.Request) {
+	gid := groupOf(r)
 	s.deleteScoped(w, r, r.PathValue("dictId"), pack.PurgeGroup, gid)
 }
 
@@ -215,8 +197,8 @@ func (s *server) importScoped(w http.ResponseWriter, r *http.Request, sc pack.In
 	sc.Bytes = counted
 	pk.Manifest.ID = pack.ScopedID(sc, pk.Manifest.ID)
 	ctx := pack.WithInstallScope(r.Context(), sc)
-	s.packMu.Lock()
-	defer s.packMu.Unlock()
+	s.dictArea.packMu.Lock()
+	defer s.dictArea.packMu.Unlock()
 	// No data package holds a scoped dictionary: no rebuild (packChanged).
 	if _, err := packs.Import(ctx, s.db, pk); err != nil {
 		writePackError(w, r, err, u.stage, s.dataDir)
@@ -247,20 +229,14 @@ type dictionaryCheck struct {
 }
 
 // handleCheckMyDictionary serves POST /api/account/dictionaries/check.
-func (s *server) handleCheckMyDictionary(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleCheckMyDictionary(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	s.checkScoped(w, r, u.ID)
 }
 
 // handleCheckGroupDictionary serves POST /api/groups/{id}/dictionaries/check.
-func (s *server) handleCheckGroupDictionary(w http.ResponseWriter, r *http.Request) {
-	u, _, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *dictAPI) handleCheckGroupDictionary(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	s.checkScoped(w, r, u.ID)
 }
 
@@ -310,8 +286,8 @@ func (s *server) deleteScoped(w http.ResponseWriter, r *http.Request, rawID, whe
 		writeError(w, http.StatusNotFound, "not_found", "Dictionary not found.")
 		return
 	}
-	s.packMu.Lock()
-	defer s.packMu.Unlock()
+	s.dictArea.packMu.Lock()
+	defer s.dictArea.packMu.Unlock()
 	packID, err := dict.ScopedPackOf(r.Context(), s.db, id, where, owner)
 	if errors.Is(err, dict.ErrNotFound) {
 		writeError(w, http.StatusNotFound, "not_found", "Dictionary not found.")
@@ -329,10 +305,7 @@ func (s *server) deleteScoped(w http.ResponseWriter, r *http.Request, rawID, whe
 }
 
 // handleAdminScopedDictionaries serves GET /api/admin/dictionaries/scoped.
-func (s *server) handleAdminScopedDictionaries(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *dictAPI) handleAdminScopedDictionaries(w http.ResponseWriter, r *http.Request) {
 	out, err := dict.ListAdminScoped(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)

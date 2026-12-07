@@ -14,10 +14,7 @@ import (
 // to signed-in users only (a local dictionary is the server's own copy).
 // Only the stored PNG, JPEG, GIF and WebP pictures exist; anything else is
 // 404. The body is never sniffed and runs nothing.
-func (s *server) handleDictionaryMedia(w http.ResponseWriter, r *http.Request) {
-	if u := s.requireUser(w, r); u == nil {
-		return
-	}
+func (s *dictAPI) handleDictionaryMedia(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	path := r.URL.Query().Get("path")
 	if err != nil || id <= 0 || !yomitan.CleanPath(path) {

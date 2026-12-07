@@ -27,10 +27,7 @@ type compoundGroup struct {
 // ranked (lexicon.RankCompounds: a level list's words first). A word with
 // no Han character answers no groups. Signed-in only, like the entry's
 // picture; nothing of the caller is read.
-func (s *server) handleEntryCompounds(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
+func (s *dictAPI) handleEntryCompounds(w http.ResponseWriter, r *http.Request) {
 	e, ok := s.entryFromPath(w, r)
 	if !ok {
 		return
