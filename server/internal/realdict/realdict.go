@@ -53,6 +53,26 @@ func Import(t testing.TB, sqlDB *sql.DB, language string, words ...string) {
 	}
 }
 
+// ImportAll imports the whole shipped dictionary pack plugins/data/<dir> (cedict, jmdict, kanjidic2) into sqlDB
+// with the real importer and returns its dictionary id. A full JMdict takes tens of seconds.
+func ImportAll(t testing.TB, sqlDB *sql.DB, dir string) int64 {
+	t.Helper()
+	lang.Register(lang.Zh{})
+	lang.Register(lang.Ja{})
+	p, err := pack.LoadPack(filepath.Join(root(t), "plugins", "data", dir))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := dict.ImportLexicon(context.Background(), sqlDB, &p); err != nil {
+		t.Fatalf("realdict: import %s: %v", dir, err)
+	}
+	var id int64
+	if err := sqlDB.QueryRow(`SELECT id FROM dictionaries WHERE pack_id = ? AND deleted_at IS NULL`, p.Manifest.ID).Scan(&id); err != nil {
+		t.Fatalf("realdict: %s: %v", dir, err)
+	}
+	return id
+}
+
 // root finds the repository root above the test's working directory.
 func root(t testing.TB) string {
 	t.Helper()

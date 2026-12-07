@@ -8,6 +8,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"hash"
 	"strings"
 )
 
@@ -27,9 +28,7 @@ import (
 // is not hashed. Row order comes from ORDER BY on the package database,
 // which makes the hash independent of insertion order and SQLite version.
 func contentHash(ctx context.Context, pkg *sql.DB, spec Spec, def typeDef, extras [][2]string) (string, error) {
-	h := sha256.New()
-	w := bufio.NewWriterSize(h, 64<<10)
-	fmt.Fprintf(w, "qinqin-package %s %d\n", spec.Type, FormatVersionOf(spec.Type))
+	w := NewContentHasher("qinqin-package", string(spec.Type), FormatVersionOf(spec.Type))
 	tables := append([]TableDef(nil), def.tables...)
 	tables = append(tables, TableDef{Name: "qq_sources", Order: []string{"type", "pack_id"},
 		cols: []string{"type", "pack_id", "name", "version", "license", "attribution", "notice", "license_files"}})
@@ -75,8 +74,31 @@ func contentHash(ctx context.Context, pkg *sql.DB, spec Spec, def typeDef, extra
 	for _, kv := range extras {
 		fmt.Fprintf(w, "key %s %d\n%s\n", kv[0], len(kv[1]), kv[1])
 	}
-	if err := w.Flush(); err != nil {
+	return w.Sum()
+}
+
+// ContentHasher is the canonical content stream a content hash is taken
+// over: a first line "<format> <type> <formatVersion>", then what the caller
+// writes. Sum is "sha256:" and the hex digest. The data packages and the
+// offline dictionary files (internal/offlinedict, "qinqin-offline") share it,
+// so both hashes have one shape and one rule: equal content, equal hash.
+type ContentHasher struct {
+	h hash.Hash
+	*bufio.Writer
+}
+
+// NewContentHasher starts a content stream with its first line.
+func NewContentHasher(format, typ string, formatVersion int) *ContentHasher {
+	h := sha256.New()
+	c := &ContentHasher{h: h, Writer: bufio.NewWriterSize(h, 64<<10)}
+	fmt.Fprintf(c.Writer, "%s %s %d\n", format, typ, formatVersion)
+	return c
+}
+
+// Sum flushes the stream and returns its hash.
+func (c *ContentHasher) Sum() (string, error) {
+	if err := c.Flush(); err != nil {
 		return "", err
 	}
-	return "sha256:" + hex.EncodeToString(h.Sum(nil)), nil
+	return "sha256:" + hex.EncodeToString(c.h.Sum(nil)), nil
 }

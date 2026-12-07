@@ -224,7 +224,7 @@ func (r Registry) Open(ctx context.Context, id string, revision int) (*os.File, 
 		return nil, FileInfo{}, err
 	}
 	retired := retire.Valid
-	if retired && expired(retire.String, r.now()) {
+	if retired && Expired(retire.String, r.now()) {
 		return nil, FileInfo{}, ErrGone
 	}
 	f, err := os.Open(r.filePath(id, revision))
@@ -494,7 +494,7 @@ func (r Registry) buildOrFail(ctx context.Context, id string, specs []Spec, fail
 	// A ready revision whose file is missing (a restored database) or not
 	// of the row's size: build that revision again and replace the file;
 	// only a content change makes a new one.
-	cand := maxRev + 1
+	cand := NextRevision(maxRev)
 	if row.state == stateReady && row.revision >= 1 && !r.fileIntact(row) {
 		cand = row.revision
 	}
@@ -526,11 +526,11 @@ func (r Registry) buildOrFail(ctx context.Context, id string, specs []Spec, fail
 	case cand == row.revision:
 		// Restored database, but the content differs: a new revision.
 		os.Remove(built.Path)
-		again, err := r.buildFile(ctx, spec, maxRev+1, now)
+		again, err := r.buildFile(ctx, spec, NextRevision(maxRev), now)
 		if err != nil {
 			return r.recordFailure(ctx, row, spec, err, stamp)
 		}
-		return r.place(ctx, row, spec, again, maxRev+1, now, stamp)
+		return r.place(ctx, row, spec, again, NextRevision(maxRev), now, stamp)
 	}
 	return r.place(ctx, row, spec, built, cand, now, stamp)
 }
@@ -695,9 +695,20 @@ func (r Registry) tombstone(ctx context.Context, id string, now time.Time) error
 	return tx.Commit()
 }
 
+// NextRevision is the revision a content change gets: one above the highest
+// the id ever had (maxEver, every file row counted, purged ones too), so a
+// number is never reused, even after an uninstall and a reinstall. The
+// offline dictionary files follow the same rule.
+func NextRevision(maxEver int) int { return max(maxEver, 0) + 1 }
+
 // purgeTemp deletes the .tmp files of interrupted builds.
-func (r Registry) purgeTemp() error {
-	ents, err := os.ReadDir(r.Dir)
+func (r Registry) purgeTemp() error { return PurgeTemp(r.Dir) }
+
+// PurgeTemp deletes the .tmp files and .tmp-* directories an interrupted
+// build left directly under dir (the offline dictionary files build into a
+// directory).
+func PurgeTemp(dir string) error {
+	ents, err := os.ReadDir(dir)
 	if errors.Is(err, os.ErrNotExist) {
 		return nil
 	}
@@ -705,8 +716,13 @@ func (r Registry) purgeTemp() error {
 		return err
 	}
 	for _, e := range ents {
-		if !e.IsDir() && strings.HasSuffix(e.Name(), ".tmp") {
-			if err := os.Remove(filepath.Join(r.Dir, e.Name())); err != nil && !errors.Is(err, os.ErrNotExist) {
+		switch {
+		case !e.IsDir() && strings.HasSuffix(e.Name(), ".tmp"):
+			if err := os.Remove(filepath.Join(dir, e.Name())); err != nil && !errors.Is(err, os.ErrNotExist) {
+				return err
+			}
+		case e.IsDir() && strings.HasPrefix(e.Name(), ".tmp-"):
+			if err := os.RemoveAll(filepath.Join(dir, e.Name())); err != nil {
 				return err
 			}
 		}
@@ -736,7 +752,7 @@ func (r Registry) purgeExpired(ctx context.Context) error {
 			rows.Close()
 			return err
 		}
-		if expired(retire, now) {
+		if Expired(retire, now) {
 			gone = append(gone, f)
 		}
 	}
@@ -755,9 +771,9 @@ func (r Registry) purgeExpired(ctx context.Context) error {
 	return nil
 }
 
-// expired reports whether a retire_after stamp has passed (an unreadable
-// stamp counts as passed).
-func expired(retire string, now time.Time) bool {
+// Expired reports whether a retire_after stamp has passed (an unreadable
+// stamp counts as passed). The offline dictionary files share it.
+func Expired(retire string, now time.Time) bool {
 	t, err := time.Parse(time.RFC3339, retire)
 	return err != nil || !now.Before(t)
 }
