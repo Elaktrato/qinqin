@@ -115,6 +115,35 @@ function senseCorrections(senses: readonly LayerSense[], items: readonly Overlay
 	return marks;
 }
 
+/** A sense after the overlay: the layered values, the pack's sense at that place (null: an added one) and the correction behind it. */
+export interface LayeredSense {
+	sense: LayerSense;
+	pack: SenseRecord | null;
+	mark: OverlayItem | null;
+}
+
+/**
+ * layerOverlay: an entry's readings and senses (every kept dictionary's, in order) with the overlay items applied
+ * (applyOverlay), each sense with the pack's sense at its place: tags and xrefs stay with it; an added sense has none.
+ */
+export function layerOverlay(
+	readings: readonly { type: string; value: string; plain: string }[],
+	senses: readonly SenseRecord[],
+	items: readonly OverlayItem[]
+): { readings: { type: string; value: string; plain: string }[]; senses: LayeredSense[]; applied: number[] } {
+	const layer = senses.map((s) => ({ dictionaryId: s.dict, ord: s.ord, pos: s.pos, glosses: s.glosses, rich: s.rich }));
+	const out = applyOverlay({ readings: readings.map((r) => ({ type: r.type, value: r.value, plain: r.plain })), senses: layer }, items);
+	const marks = senseCorrections(layer, items);
+	const layered: LayeredSense[] = [];
+	let k = 0;
+	out.senses.forEach((sense, i) => {
+		const mark = marks[i] ?? null;
+		const added = mark !== null && (mark.patch.sense?.ord ?? 0) < 0;
+		layered.push({ sense, pack: added ? null : (senses[k++] ?? null), mark });
+	});
+	return { readings: out.readings, senses: layered, applied: out.applied };
+}
+
 async function charactersOf(db: OfflineDB, dicts: Map<number, DictionaryRecord>, language: string, written: string): Promise<EntryCharacter[]> {
 	const out: EntryCharacter[] = [];
 	const seen = new Set<number>();
@@ -155,40 +184,19 @@ export async function offlineEntry(db: OfflineDB, id: number, userId: number | n
 	const language = dicts.get(first.dict)?.language ?? '';
 	const senses = await sensesOfAll(db, records);
 	const items = userId === null ? [] : overlayItemsOf(await storedOverlay(db, language, userId), id);
-	const layered = applyOverlay(
-		{
-			readings: first.readings.map((r) => ({ type: r.type, value: r.value, plain: r.plain })),
-			senses: senses.map((s) => ({ dictionaryId: s.dict, ord: s.ord, pos: s.pos, glosses: s.glosses, rich: s.rich }))
-		},
-		items
-	);
-	const marks = senseCorrections(
-		senses.map((s) => ({ dictionaryId: s.dict, ord: s.ord, pos: s.pos, glosses: s.glosses, rich: s.rich })),
-		items
-	);
-	// Tags and xrefs stay with the pack's sense at that place; an added sense has none.
-	const packAt: (SenseRecord | null)[] = [];
-	{
-		let k = 0;
-		for (let i = 0; i < layered.senses.length; i++) {
-			const added = marks[i] !== null && (marks[i]!.patch.sense?.ord ?? 0) < 0;
-			packAt.push(added ? null : (senses[k++] ?? null));
-		}
-	}
+	const layered = layerOverlay(first.readings, senses, items);
 	const radicalId = (await linkTargets(db, records, 'radical'))[0] ?? null;
 	const base = baseOf(records, language, senses[0], radicalId, layered.readings);
 	const senseGroups: SenseGroup[] = [];
 	const flat: SenseView[] = [];
-	layered.senses.forEach((s, i) => {
+	layered.senses.forEach(({ sense: s, pack, mark }) => {
 		const d = dicts.get(s.dictionaryId);
-		const pack = packAt[i];
 		const credit = { dictionaryId: s.dictionaryId, dictionaryName: d?.name || d?.packId || '', packId: d?.packId ?? '', license: d?.license ?? '', attribution: d?.attribution ?? '' };
 		const group: SenseGroup = { ...credit, pos: [...s.pos], tags: pack ? [...pack.tags] : [], glosses: [...s.glosses], xrefs: pack ? [...pack.xrefs] : [] };
 		const rich = richOf(s.rich);
 		if (rich !== undefined) group.rich = rich;
 		const scope = scopeOf(d);
 		if (scope !== undefined) group.scope = scope;
-		const mark = marks[i];
 		if (mark) {
 			group.corrected = mark.groupId === null ? 'server' : 'group';
 			group.correctionId = mark.id;

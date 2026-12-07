@@ -28,6 +28,9 @@ Fixtures:
 - `search.json` — the device's search against the server's: `SearchPlain` cases of each language pack, the offline
   files of a small lexicon, and searches with the hits `lexicon.Store.Search` gives (Go:
   `server/internal/offlinedict/search_fixture_test.go`; web: `apps/web/src/lib/offline/search.test.ts`).
+- `longest-match.json` — the Reader popup's offline match against the server's lookup: the same small lexicon, texts,
+  offsets and kinds with the ranked results `lookup.Service.Lookup` gives with the built-in Japanese table (Go:
+  `server/internal/offlinedict/longest_match_fixture_test.go`; web: `apps/web/src/lib/offline/longestMatch.test.ts`).
 
 ## Routes
 
@@ -172,6 +175,19 @@ priority come first, then priority, then entry id; an entry appears once, at its
 `ookstore` and `ink` find nothing), where the server matches any substring; the screen says offline results can
 differ. Scheme and level filters need the server and are not answered offline. The entry page is built from the same
 rows plus the overlay (`entry.ts`), without sentences, badges, notes or recordings.
+
+## Device lookup
+
+The Reader popup looks the tapped text up in the kept dictionaries when the server cannot be reached
+(`apps/web/src/lib/offline/longestMatch.ts`), with the server's lookup (`server/internal/lookup`): every prefix of
+the window (`LOOKUP_WINDOW`, 12 code points) by written form, and for Japanese also every class-checked
+deinflection of it and a compound's stem, with the same window budgets; text in the table's reading script also by
+plain reading (words only). Each entry keeps its best match and the entries are ordered by the server's sort chain.
+The device keeps no frequency pack and no levels, so the frequency key is 0 for every entry (as on a server without
+one) and `frequencies` and `levels` are empty; the signed-in person's corrections overlay is shown, as the lookup
+route shows it. The rule table is the kept `lemma-rules` package of the language (`docs/contracts/lemma/`,
+Rule-table packs; the web keeps it with its offline dictionaries); without one (none kept yet, or a table of a newer
+format) only surface forms match. The popup says "Offline match".
 
 ## Server rules
 
