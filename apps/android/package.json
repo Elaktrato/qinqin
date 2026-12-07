@@ -3,6 +3,9 @@
 	"version": "0.6.0",
 	"private": true,
 	"license": "MIT",
+	"engines": {
+		"node": ">=26 <27"
+	},
 	"description": "qinqin's Android shell: the web app of the user's own server in a Capacitor WebView.",
 	"scripts": {
 		"build:web": "node scripts/build-first-run.mjs",
