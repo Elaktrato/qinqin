@@ -222,6 +222,11 @@ func (s Store) commit(ctx context.Context, sub subject, lang string, b built, re
 	if err := os.MkdirAll(filepath.Dir(dest), 0o755); err != nil {
 		return err
 	}
+	// The damaged files of the same revision go before the write transaction begins, so it holds the write lock
+	// only for its rows and the rename.
+	if err := os.RemoveAll(dest); err != nil {
+		return err
+	}
 	chunks, _ := json.Marshal(b.chunks)
 	sources, _ := json.Marshal(b.sources)
 	var dictID any
@@ -246,9 +251,6 @@ func (s Store) commit(ctx context.Context, sub subject, lang string, b built, re
 		chunks = excluded.chunks, bytes = excluded.bytes, items = excluded.items, sources = excluded.sources, state = 'ready', error = '',
 		built_at = excluded.built_at, deleted_at = NULL`,
 		sub.String(), dictID, lang, rev, FormatVersion, b.contentHash, string(chunks), b.bytes, b.items, string(sources), stamp); err != nil {
-		return err
-	}
-	if err := os.RemoveAll(dest); err != nil { // the damaged files of the same revision
 		return err
 	}
 	if err := renameDir(b.dir, dest); err != nil {

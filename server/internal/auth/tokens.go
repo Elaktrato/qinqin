@@ -177,7 +177,10 @@ func CreateToken(ctx context.Context, sqlDB *sql.DB, userID int64, req TokenRequ
 	if err != nil {
 		return "", TokenInfo{}, err
 	}
-	tx, err := sqlDB.BeginTx(ctx, nil)
+	// The write lock first: a workspace-bound token reads the workspace before
+	// its INSERT, and a deferred transaction that read would fail at once with
+	// SQLITE_BUSY when another connection writes meanwhile (dbx.BeginWrite).
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return "", TokenInfo{}, fmt.Errorf("begin create token: %w", err)
 	}
