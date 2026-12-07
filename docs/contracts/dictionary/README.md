@@ -8,7 +8,8 @@ examples, the **members and their JSON types** are the contract. Server: `server
 
 Format: `{"version": 1, "rule": "dictionary/<name>", "note": …, "<member>": {"route": "<METHOD> <path>", "answer": …}}`.
 Go (`server/internal/api/contract_dictionary_test.go`) seeds a server, calls each route and requires exactly the
-fixture's members and value types (every array element against the fixture's first). Web (`lib/api/*.contract.test.ts`)
+fixture's members and value types (an array of the fixture's length element by element, another against the
+fixture's first element; an empty array matches only an empty one). Web (`lib/api/*.contract.test.ts`)
 answers `fetch` with the fixture, calls the module's function and compares each answer's members with the module's
 type: every declared member, plus the members a fixture test names as sent but not read by the web client
 (`types.ts` declares only what the web reads; a second client may read them).
@@ -26,3 +27,4 @@ type: every declared member, plus the members a fixture test names as sent but n
 | File | Routes | Web module |
 | --- | --- | --- |
 | `search.json` | `GET /api/search` (public): the entry base plus `source`, `glosses` (`[{dictionaryId, gloss}]`, at most three) and `levels` (`[{scheme, level}]`) | `search.ts` |
+| `lookup.json` | `GET /api/lookup` (public): the entries at an offset, with `matched`, `start`/`end`, `reasons`, `frequencies` (`display` only when the pack gives one), `senses` (`rich` only for a Yomitan sense) and `levels` (as in search) | `lookup.ts` |

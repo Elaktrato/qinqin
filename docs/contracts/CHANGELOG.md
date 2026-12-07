@@ -10,7 +10,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 New fixtures for answers the server already gives; no answer changes. Each is compared with a live answer by a Go
 test (members and value types) and decoded by the web module that reads it.
 
-- **New folder `dictionary/`**: `search.json` (`GET /api/search`).
+- **New folder `dictionary/`**: `search.json` (`GET /api/search`), `lookup.json` (`GET /api/lookup`).
 
 ## #377 follow-up — the move to the cookie survives a lost answer (contract 156)
 
