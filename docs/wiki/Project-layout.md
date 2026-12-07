@@ -1,6 +1,6 @@
 # Project layout
 
-Where things live in the repository ([github.com/Elaktrato/qinqin](https://github.com/Elaktrato/qinqin)). How to build and test: [Development](Development).
+Where things live in the repository ([github.com/Elaktrato/qinqin](https://github.com/Elaktrato/qinqin)). How to build and test: [Development](Development). How the parts fit together: [Architecture overview](Architecture-overview).
 
 | Path | Contents |
 |---|---|
@@ -31,7 +31,7 @@ Where things live in the repository ([github.com/Elaktrato/qinqin](https://githu
 | `docs/wiki/` | The source of this wiki |
 | `docs/releases/` | Release notes, used as the GitHub Release text of each tag |
 | `docs/git-flow.md`, `docs/release-checklist.md`, `docs/ROADMAP.md` | Branching, the pre-release browser checklist, the roadmap |
-| `docs/superpowers/` | Design specs, plans and handoffs of past work |
+| `docs/superpowers/` | Dated design specs, plans and handoffs of past work: history, not the current state ([its README](https://github.com/Elaktrato/qinqin/blob/develop/docs/superpowers/README.md) lists the latest per version) |
 | `docker-compose.yml`, `Dockerfile` | The one compose file (plain compose and Portainer) and the image build |
 | `.github/workflows/` | `build.yml` (tests, image, release), `audio-stage.yml` (the audio build stage), `tessdata-stage.yml` (the vertical Japanese OCR model) and `wiki.yml` (publishes `docs/wiki/` to the wiki) |
 
