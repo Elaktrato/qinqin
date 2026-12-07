@@ -59,8 +59,12 @@ export class Connectivity implements OfflineState {
 
 	/** reportResponse: called with the headers of every API answer (the API observer). */
 	reportResponse(headers: { get(name: string): string | null }): void {
-		this.online = true;
-		this.servedFromCacheAt = headers.get('x-qinqin-offline') === '1' ? (headers.get('x-qinqin-saved-at') ?? '') : null;
+		const saved = headers.get('x-qinqin-offline') === '1';
+		// A live answer proves the server is reachable. An answer from the worker's saved copy proves nothing about the
+		// connection: the browser's own word stands, so an offline browser keeps "You're offline" whichever comes
+		// first, the offline event or a saved answer, and "Can't reach the server" is left for a browser that is online.
+		this.online = saved ? this.#deps.browserOnline() : true;
+		this.servedFromCacheAt = saved ? (headers.get('x-qinqin-saved-at') ?? '') : null;
 	}
 
 	/** reportNetworkFailure: a request could not reach the server at all. */

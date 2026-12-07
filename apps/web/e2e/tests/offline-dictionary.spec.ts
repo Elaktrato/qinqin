@@ -60,6 +60,12 @@ test('offline: search, the entry, the Reader popup, add to a deck and study; bac
 	await expect(page.getByRole('heading', { name: '银行', exact: true })).toBeVisible();
 	await expect(page.getByText('Offline copy')).toBeVisible();
 	await expect(page.getByText(/Example sentences, levels, notes and recordings need a connection/)).toBeVisible();
+	// The note and the stroke order say calmly that they need a connection, not an error (no stroke file is kept: this
+	// server has no strokes pack), and the frame's note stays "You’re offline" after answers from the saved copy.
+	await expect(page.getByText('Your note needs a connection.')).toBeVisible();
+	await expect(page.getByText('Your note could not be loaded.')).toHaveCount(0);
+	await expect(page.getByText('Stroke order needs a connection.')).toBeVisible();
+	await expect(page.locator('[data-offline-note]')).toContainText('You’re offline');
 
 	// The Reader popup matches the longest word on the device, and the word goes to a deck from there.
 	await reader.bringToFront();

@@ -22,6 +22,9 @@
 	let unavailableFor = $state<string | null>(null);
 	// A transient failure: the failed text with Try again.
 	let failedFor = $state<string | null>(null);
+	// The server cannot be reached and no kept stroke file has the character (#455): a calm "needs a connection",
+	// no Try again; the player tries once more when the browser is back online.
+	let offlineFor = $state<string | null>(null);
 	// Bumped by Try again to run the load effect once more.
 	let attempt = $state(0);
 	let looping = $state(false);
@@ -89,7 +92,8 @@
 					found = await session.offlineDictionaries.stroke(symbol, language);
 					if (cancelled) return;
 					if (found === null || found === undefined) {
-						failedFor = symbol;
+						if (result.unreachable) offlineFor = symbol;
+						else failedFor = symbol;
 						return;
 					}
 				}
@@ -180,6 +184,13 @@
 		attempt++;
 	}
 
+	/** Back online: a character that waited for the connection loads again. */
+	function online(): void {
+		if (offlineFor === null) return;
+		offlineFor = null;
+		attempt++;
+	}
+
 	function toggleLoop(): void {
 		if (!writer) return;
 		looping = !looping;
@@ -194,7 +205,13 @@
 	}
 </script>
 
-{#if unavailableFor === char || failedFor === char}
+<svelte:window ononline={online} />
+
+{#if offlineFor === char}
+	<div class="stroke-player">
+		<p class="note" role="status" data-offline>{t('entry.strokes.offline')}</p>
+	</div>
+{:else if unavailableFor === char || failedFor === char}
 	<div class="stroke-player">
 		<p class="note" role="status">{t('entry.strokes.failed')}</p>
 		{#if failedFor === char}

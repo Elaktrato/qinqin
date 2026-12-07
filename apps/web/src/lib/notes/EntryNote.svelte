@@ -7,6 +7,7 @@
 	import type { Note } from './notes';
 	import { canSave, counterText, isOverCap, type NoteView } from './noteEditor';
 	import { deleteNote, loadNote, saveNote } from './store';
+	import { isUnreachable } from '#lib/offline/fallback.ts';
 	import { Button, ConfirmSheet, Field, IconButton, Section, Skeleton, StateNote } from '#lib/ui/index.ts';
 
 	let { workspaceId, entryId }: { workspaceId: number | null; entryId: number } = $props();
@@ -34,9 +35,15 @@
 			if (mine !== seq) return;
 			note = n;
 			view = n ? 'show' : 'empty';
-		} catch {
-			if (mine === seq) view = 'error';
+		} catch (err) {
+			// The server cannot be reached (#455): a calm "needs a connection", not an error with Retry.
+			if (mine === seq) view = isUnreachable(err) ? 'offline' : 'error';
 		}
+	}
+
+	/** Back online: a note that waited for the connection loads again. */
+	function online(): void {
+		if (view === 'offline' && workspaceId !== null) void load(workspaceId, entryId);
 	}
 
 	$effect(() => {
@@ -93,6 +100,8 @@
 	}
 </script>
 
+<svelte:window ononline={online} />
+
 <!-- Your note (#369: open style from the library): the section heading, the note as text with an edit icon and
      Delete as red text confirmed in the sheet; editing is an underline text area with its counter. -->
 {#if workspaceId !== null}
@@ -103,6 +112,8 @@
 			{:else if view === 'error'}
 				<StateNote kind="error" layout="inline" text={t('notes.loadFailed')}
 					action={{ label: t('common.action.retry'), onclick: () => workspaceId !== null && load(workspaceId, entryId) }} />
+			{:else if view === 'offline'}
+				<p class="hint" role="status" data-offline>{t('notes.offline')}</p>
 			{:else if view === 'empty'}
 				<Button variant="plain" icon="add" onclick={startEdit}>{t('notes.add')}</Button>
 			{:else if view === 'edit'}

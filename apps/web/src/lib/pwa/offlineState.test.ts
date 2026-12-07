@@ -101,6 +101,30 @@ describe('Connectivity (the app context\'s)', () => {
 		expect(state.online).toBe(true);
 	});
 
+	it('a response from the saved copy while the browser is offline keeps "You’re offline": the same state, one note', () => {
+		// The worker answers from its copy without the network: that is no sign of a connection. Before, the first such
+		// answer after the offline event flipped the note to "Can’t reach the server" with the worker's saved time.
+		online = false;
+		state.reportNetworkFailure();
+		state.reportResponse(new Headers({ 'x-qinqin-offline': '1', 'x-qinqin-saved-at': '2026-11-16T14:02:00.000Z' }));
+		expect(state.online).toBe(false);
+		expect(offlineNote(state, 0)?.title).toBe('You’re offline');
+	});
+
+	it('a response from the saved copy while the browser says online: the server is out of reach', () => {
+		state.reportNetworkFailure();
+		state.reportResponse(new Headers({ 'x-qinqin-offline': '1', 'x-qinqin-saved-at': '2026-11-16T14:02:00.000Z' }));
+		expect(state.online).toBe(true);
+		expect(offlineNote(state, 0)?.title).toBe('Can’t reach the server');
+	});
+
+	it('a live response marks online even when the browser said offline (the server answered)', () => {
+		online = false;
+		state.reportNetworkFailure();
+		state.reportResponse(new Headers());
+		expect(state.online).toBe(true);
+	});
+
 	it('a network failure marks offline; a later response marks online again', () => {
 		state.reportNetworkFailure();
 		expect(state.online).toBe(false);

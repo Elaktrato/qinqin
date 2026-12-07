@@ -31,7 +31,7 @@ afterEach(() => {
 
 describe('StrokePlayer offline (#455)', () => {
 	it('plays the kept stroke data when the server cannot be reached', async () => {
-		vi.mocked(fetchStrokeData).mockResolvedValue({ kind: 'error' });
+		vi.mocked(fetchStrokeData).mockResolvedValue({ kind: 'error', unreachable: true });
 		stroke.mockResolvedValue({ strokes: [{}, {}, {}, {}, {}, {}] });
 		render(StrokePlayer, { props: { char: '好', lang: 'zh' }, context: ctx.context });
 		await screen.findByRole('button', { name: 'Play' });
@@ -39,11 +39,33 @@ describe('StrokePlayer offline (#455)', () => {
 		expect(screen.getByText('好 · 0 of 6')).toBeTruthy();
 	});
 
-	it('still offers Try again when no kept file has the character', async () => {
-		vi.mocked(fetchStrokeData).mockResolvedValue({ kind: 'error' });
+	it('says calmly that stroke order needs a connection when no kept file has the character: no error, no Try again', async () => {
+		vi.mocked(fetchStrokeData).mockResolvedValue({ kind: 'error', unreachable: true });
+		stroke.mockResolvedValue(null);
+		render(StrokePlayer, { props: { char: '好', lang: 'zh' }, context: ctx.context });
+		expect(await screen.findByText('Stroke order needs a connection.')).toBeTruthy();
+		expect(screen.queryByText('Stroke order could not be loaded.')).toBeNull();
+		expect(screen.queryByRole('button')).toBeNull();
+		expect(screen.queryByRole('alert')).toBeNull();
+	});
+
+	it('loads again when the browser is back online', async () => {
+		const data = { strokes: [{}, {}, {}, {}, {}, {}] };
+		vi.mocked(fetchStrokeData).mockResolvedValueOnce({ kind: 'error', unreachable: true }).mockResolvedValueOnce({ kind: 'ok', data });
+		stroke.mockResolvedValue(null);
+		render(StrokePlayer, { props: { char: '好', lang: 'zh' }, context: ctx.context });
+		await screen.findByText('Stroke order needs a connection.');
+		window.dispatchEvent(new Event('online'));
+		expect(await screen.findByRole('button', { name: 'Play' })).toBeTruthy();
+		expect(fetchStrokeData).toHaveBeenCalledTimes(2);
+	});
+
+	it('still offers Try again for a server error the device cannot stand in for (not unreachable)', async () => {
+		vi.mocked(fetchStrokeData).mockResolvedValue({ kind: 'error', unreachable: false });
 		stroke.mockResolvedValue(null);
 		render(StrokePlayer, { props: { char: '好', lang: 'zh' }, context: ctx.context });
 		expect(await screen.findByRole('button', { name: 'Try again' })).toBeTruthy();
+		expect(screen.getByText('Stroke order could not be loaded.')).toBeTruthy();
 	});
 
 	it('never asks the device when the server answers, or says the character has no data', async () => {

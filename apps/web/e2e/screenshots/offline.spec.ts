@@ -7,6 +7,11 @@
 // holds the sample dictionaries (support/offline.ts) and one Chinese book per worker. Unlike baselines.spec.ts the
 // service worker runs: an offline page load is served by it. Settings is shot as the "Offline dictionaries" region
 // only, so the browser's storage estimate and the build details stay out of the picture.
+//
+// One offline state: the browser is offline before every offline shot, and the frame's note must say "You’re offline"
+// (the note never shows the worker's saved-at time then, which the page clock does not reach). The Reader is shot as
+// the viewport with the lookup open, once nothing in it is animating: a full-page capture reaches past the
+// viewport-sized backdrop and the sheet anchored to it.
 
 import type { Locator, Page } from '@playwright/test';
 import { expect, seedRandom } from '../support/fixtures';
@@ -40,14 +45,28 @@ const test = base.extend<object, { server: RunningServer; offlineBook: number }>
 // Offline page loads come from the service worker, which the rest of the project blocks.
 test.use({ serviceWorkers: 'allow' });
 
-/** Waits for the theme, the network and the web font, then compares `target` with <theme>/<name>.<width>.png. */
-async function capture(page: Page, t: Theme, name: string, width: Width, target?: Locator): Promise<void> {
+/** What a shot takes: the whole page, the viewport, or one element. */
+type Shot = 'page' | 'viewport' | Locator;
+
+/** Waits for the theme, the network and the web font, then compares the shot with <theme>/<name>.<width>.png. */
+async function capture(page: Page, t: Theme, name: string, width: Width, shot: Shot): Promise<void> {
 	await expect(page.locator('html')).toHaveAttribute('data-scheme', t.scheme);
 	await page.waitForLoadState('networkidle');
 	await page.evaluate(() => document.fonts.ready.then(() => undefined));
 	const file = [t.id, `${name}.${width}.png`];
-	if (target) await expect(target).toHaveScreenshot(file);
-	else await expect(page).toHaveScreenshot(file, { fullPage: true });
+	if (shot === 'page') await expect(page).toHaveScreenshot(file, { fullPage: true });
+	else if (shot === 'viewport') await expect(page).toHaveScreenshot(file);
+	else await expect(shot).toHaveScreenshot(file);
+}
+
+/** The frame's note says the one offline state: the browser is offline (not "Can’t reach the server"). */
+async function expectOffline(page: Page): Promise<void> {
+	await expect(page.locator('[data-offline-note]')).toContainText('You’re offline');
+}
+
+/** Nothing in the lookup animates any more (the sheet's slide-in, the popup's own transitions). */
+async function settled(lookup: Locator): Promise<void> {
+	await expect.poll(() => lookup.evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length)).toBe(0);
 }
 
 for (const width of Object.keys(WIDTHS) as Width[]) {
@@ -69,7 +88,8 @@ for (const width of Object.keys(WIDTHS) as Width[]) {
 					await context.setOffline(true);
 					await page.goto(`/search?q=${encodeURIComponent('银行')}`);
 					await expect(page.getByText('Offline results')).toBeVisible();
-					await capture(page, t, 'offline-search', width);
+					await expectOffline(page);
+					await capture(page, t, 'offline-search', width, 'page');
 				});
 
 				test(`${t.id} offline entry`, async ({ page, context, learner }) => {
@@ -77,7 +97,8 @@ for (const width of Object.keys(WIDTHS) as Width[]) {
 					await context.setOffline(true);
 					await page.goto(`/entry/${id}`);
 					await expect(page.getByText('Offline copy')).toBeVisible();
-					await capture(page, t, 'offline-entry', width);
+					await expectOffline(page);
+					await capture(page, t, 'offline-entry', width, 'page');
 				});
 
 				test(`${t.id} offline reader`, async ({ page, context, offlineBook }) => {
@@ -91,7 +112,9 @@ for (const width of Object.keys(WIDTHS) as Width[]) {
 					await expect(popup).toBeVisible();
 					await expect(popup).toContainText('Offline match');
 					await expect(popup).toContainText('bank');
-					await capture(page, t, 'offline-reader', width);
+					await expectOffline(page);
+					await settled(popup);
+					await capture(page, t, 'offline-reader', width, 'viewport');
 				});
 
 				test(`${t.id} offline settings`, async ({ page }) => {
