@@ -5,7 +5,8 @@
 // The server holds CC-CEDICT, the Unihan database and the 通用规范汉字表 levels from plugins/data (the packs the
 // app bundles; credits in docs/sources.md), not the suite's fixture packs. The journal entries, the review of the
 // newest and the book come in through a personal backup restore (docs/contracts/backup/), the one route that keeps
-// their own dates; the cards, reviews and reading time through the sync push, like the other specs.
+// their own dates; the cards, a second deck, reviews and reading time through the sync push, like the other specs;
+// three sentences of the book saved on the word 故乡 through the entry's sentences route, as the reader saves them.
 
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync } from 'node:fs';
@@ -250,6 +251,14 @@ export async function seedDemo(base: string, username: string, password: string,
 	// qinqin Night in the dark slot, accent null: the theme's own default, cyan.
 	await api.call('PUT', '/api/rows/appearance', { version: 1, mode: theme.scheme, [theme.scheme]: { theme: theme.id, accent: null } });
 
+	// Three sentences of 故乡 saved from the reader on the word 故乡, as a learner keeps them (the entry page lists
+	// them with the book as their source).
+	const hometown = await entryId('zh', '故乡');
+	for (const [paragraph, hanzi] of [[0, HOMETOWN[0]], [2, HOMETOWN[2]], [3, '我所记得的故乡全不如此。']] as const) {
+		const start = [...HOMETOWN[paragraph].slice(0, HOMETOWN[paragraph].indexOf('故乡'))].length;
+		await api.post(`/api/entries/${hometown}/sentences`, { hanzi, source: { bookId: book.id, chapter: 0, paragraph, start, end: start + 2 } });
+	}
+
 	const random = generator(402);
 	const events: unknown[] = [];
 	const event = (ts: number, type: string, payload: unknown) =>
@@ -266,6 +275,11 @@ export async function seedDemo(base: string, username: string, password: string,
 	};
 	const perDay = new Map<number, number>();
 
+	// The words from 故乡 at the end of the list have a deck of their own beside the general one, made the day the
+	// first of them was added.
+	const storyFrom = WORDS.indexOf('故乡');
+	const storyDeck = { workspaceId: ws, id: ulid(NOW - 20 * DAY), name: '故乡 · Lu Xun', createdAt: '', source: null, extra: {}, updatedAt: iso(NOW), deletedAt: null };
+
 	const cards = [];
 	const stamp = iso(NOW);
 	for (const [i, written] of WORDS.entries()) {
@@ -274,6 +288,13 @@ export async function seedDemo(base: string, username: string, password: string,
 		// About one and a half words a day, the last ones this week.
 		let d = Math.max(1, Math.round(days - (i * (days - 2)) / WORDS.length));
 		while (skipped.has(d) && d > 1) d--;
+		const inStory = i >= storyFrom && written !== '好';
+		if (i === storyFrom) storyDeck.createdAt = iso(startOf(d) - 120_000);
+		// About one word in eight, met for a while, was forgotten a few days ago (Again) and not reviewed since: these
+		// are due at NOW, so today's session has a queue to show.
+		let lapse = i % 8 === 3 ? 3 + (i % 3) : 0;
+		while (lapse > 0 && skipped.has(lapse)) lapse++;
+		if (lapse > 0 && d < lapse + 6) lapse = 0;
 		cards.push({
 			workspaceId: ws,
 			id,
@@ -283,7 +304,7 @@ export async function seedDemo(base: string, username: string, password: string,
 			entryKind: null,
 			sentenceId: null,
 			skipKinds: [],
-			deckIds: ['general'],
+			deckIds: inStory ? [storyDeck.id] : ['general'],
 			createdAt: iso(startOf(d) - 60_000),
 			extra: {},
 			updatedAt: stamp,
@@ -293,14 +314,18 @@ export async function seedDemo(base: string, username: string, password: string,
 		let interval = 1;
 		while (d >= 0) {
 			while (skipped.has(d) && d > 0) d--;
-			const again = random() < 0.1;
+			const forgotten = lapse > 0 && d <= lapse;
+			if (forgotten) d = lapse;
+			const again = forgotten || random() < 0.1;
 			const n = perDay.get(d) ?? 0;
 			perDay.set(d, n + 1);
 			const ts = startOf(d) + n * 25_000;
 			if (ts >= NOW) break;
 			event(ts, 'review', { cardId: id, mode: 'vocab', grade: again ? 1 : random() < 0.15 ? 4 : 3, meta: { durationMs: 3000 + Math.floor(random() * 9000) } });
+			if (forgotten) break;
 			interval = again ? 1 : Math.max(1, Math.round(interval * (1.6 + random() * 0.8)));
 			d -= interval;
+			if (lapse > 0 && d < lapse) d = lapse;
 		}
 	}
 	// Reading 故乡 on most days, in the evening; today at lunch.
@@ -309,7 +334,7 @@ export async function seedDemo(base: string, username: string, password: string,
 		const ts = d === 0 ? NOW - 6 * HOUR : NOW - d * DAY + 2.5 * HOUR;
 		event(ts, 'read', { bookId: book.id, seconds: 600 + Math.floor(random() * 1500) });
 	}
-	await api.post('/api/sync/push', { cards, events });
+	await api.post('/api/sync/push', { cards, decks: [storyDeck], events });
 	await settled({ api, workspaces } as unknown as Learner, ws, cards.map((c) => c.id), false);
 	return { api, workspaces, entryId, bookId: book.id, journalId: reviewed.id };
 }

@@ -38,11 +38,17 @@ interface Demo extends Learner {
 	journalId: string;
 }
 
-/** The page's clock, random numbers and workspace (Chinese), before the first navigation. */
+/**
+ * The page's clock, random numbers and workspace (Chinese), before the first navigation. Home's level-check note
+ * is answered "Not now" the way the app remembers it, on the device (lib/placement/levelCheckOffer.ts).
+ */
 async function pin(page: Page, learner: Learner): Promise<void> {
 	await page.clock.setSystemTime(new Date(NOW));
 	await seedRandom(page, SEED);
-	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
+	await page.addInitScript((id) => {
+		localStorage.setItem('qinqin.workspace', String(id));
+		localStorage.setItem(`qinqin.levelcheck.dismissed.${id}`, '1');
+	}, learner.workspaces.zh);
 }
 
 /**
@@ -151,17 +157,18 @@ test.describe('1440', () => {
 		await capture(page, 'session-1440');
 	});
 
-	// 响 is a word of one entry: its popup fits under the 26rem cap without scrolling, so the shot shows all of it.
-	// A two-character word (严寒) adds its first character's entry below and the popup scrolls inside, which a
-	// still picture shows as an entry cut at the bottom edge.
+	// 寒 (in 严寒，) is looked up on its own, since 寒， is no word: one character entry with three short glosses, no
+	// traditional form and no card, so its popup fits under the 26rem cap without scrolling and the shot shows all of
+	// it. 响 has a traditional form and eight glosses and scrolls inside; a two-character word (严寒) adds its first
+	// character's entry below. A still picture shows either as an entry cut at the bottom edge.
 	test('reader: a word of 故乡 with its lookup popup', async ({ page, learner }) => {
 		await prepare(page, learner);
 		await page.goto(`/reader/book/${(learner as Demo).bookId}/0`);
-		const paragraph = page.getByText(HOMETOWN[1]);
+		const paragraph = page.getByText(HOMETOWN[0]);
 		await expect(paragraph).toBeVisible();
-		await pointAt(page, paragraph, '响');
-		const popup = page.getByRole('dialog', { name: /响/ });
-		await expect(popup).toContainText('echo');
+		await pointAt(page, paragraph, '寒');
+		const popup = page.getByRole('dialog', { name: /寒/ });
+		await expect(popup).toContainText('to tremble');
 		await page.waitForLoadState('networkidle');
 		const fit = await popup.evaluate((el) => ({ scroll: el.scrollHeight, client: el.clientHeight, bottom: el.getBoundingClientRect().bottom, viewport: innerHeight }));
 		expect(fit.scroll, `the popup scrolls inside (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.client + 1);
@@ -176,11 +183,13 @@ test.describe('1440', () => {
 		await capture(page, 'journal-1440');
 	});
 
+	// 故乡 holds the three sentences the learner saved from the book (demo.ts), so the entry shows them.
 	test('search: the results with the selected entry beside them', async ({ page, learner }) => {
 		await prepare(page, learner);
-		await page.goto(`/search?q=${encodeURIComponent('学习')}`);
-		await expect(page.getByRole('list', { name: 'Words' }).getByRole('link', { name: /学习/ })).toBeVisible();
-		await expect(page.getByRole('heading', { level: 2, name: '学习' })).toBeVisible();
+		await page.goto(`/search?q=${encodeURIComponent('故乡')}`);
+		await expect(page.getByRole('list', { name: 'Words' }).getByRole('link', { name: /故乡/ })).toBeVisible();
+		await expect(page.getByRole('heading', { level: 2, name: '故乡' })).toBeVisible();
+		await expect(page.getByText('阿！这不是我二十年来时时记得的故乡？')).toBeVisible();
 		await capture(page, 'search-entry-1440');
 	});
 
@@ -236,9 +245,16 @@ test.describe('360 × 900', () => {
 		await expect(heading(page)).toBeAttached();
 		await page.getByRole('button', { name: 'Open menu' }).click();
 		await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Home' })).toBeVisible();
-		// The drawer focuses its first control, whose tooltip would cover the menu: the shot is of the menu at rest.
-		await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-		await expect(page.getByRole('tooltip')).toHaveCount(0);
+		// The drawer focuses its first control, the current workspace's flag, which also lies under the pointer that
+		// opened it; either would show the flag's tooltip over the menu. The shot is of the menu at rest: once the
+		// flag has focus, the pointer moves to the empty part of the drawer and the flag lets go of focus. Tips are
+		// always in the page (aria-hidden), so the check is on the open one.
+		const flag = page.getByRole('group', { name: 'Workspaces' }).getByRole('button', { name: 'Workspace: Chinese' });
+		await expect(flag).toBeFocused();
+		await page.mouse.move(150, 650);
+		await flag.blur();
+		await expect(flag).not.toBeFocused();
+		await expect(page.locator('[role="tooltip"][data-open="true"]')).toHaveCount(0);
 		await capture(page, 'drawer-360');
 	});
 
