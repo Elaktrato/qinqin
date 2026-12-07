@@ -166,8 +166,10 @@ permissions. It uploads one artifact, `rendered-screenshots`:
 - `readme/`: the 13 README gallery images (`<screen>-<width>-qinqin-night.png`), from the Playwright project
   `readme` (`e2e/readme/gallery.spec.ts`). The project exists only with `QINQIN_E2E_README=1`, so `npm run e2e`
   never runs it. The README gallery uses qinqin Night with its default accent, cyan (owner decision, 2026-12-07).
-  It seeds a demo learner the way the baselines do (fixed clock, seeded data, the fake AI's journal review) and a
-  small hand-written demo pack (`e2e/fixtures/readme`).
+  Its server holds only the bundled CC-CEDICT, Unihan and 通用规范汉字表 packs, none of the test fixtures, and
+  `e2e/readme/demo.ts` gives a made-up learner ten weeks of history counted back from the pinned page clock
+  (18 November 2026): cards and reviews through the sync push, the journal and the book through a personal backup
+  restore, which keeps their dates.
 - `baselines/` and `new-baselines.txt`: the baselines that did not exist yet, at their repository paths. They come
   from `--update-snapshots=missing` only, so an existing baseline is never rewritten; the last step fails if one
   changed anyway, and a baseline that differs fails the screenshots step as in the e2e job.
