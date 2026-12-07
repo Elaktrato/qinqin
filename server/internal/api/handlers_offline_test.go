@@ -36,13 +36,14 @@ func newOfflineWorld(t *testing.T) offlineWorld {
 	s.limits = newAuthLimits(walkPolicy())
 	b := datapkg.NewBuilder(datapkg.Registry{DB: sqlDB, Dir: filepath.Join(s.dataDir, "packages")}, t.Logf)
 	b.SetExtra(offlinedict.Store{DB: sqlDB, Dir: filepath.Join(s.dataDir, "offline")})
-	ctx, cancel := context.WithCancel(context.Background())
-	t.Cleanup(cancel)
-	go b.Run(ctx)
+	runBuilder(t, b)
 	s.packages = b
 	importJSONDict(t, s, "zh-test", "zh")
-	w := offlineWorld{pkgWorld: pkgWorld{s: s, h: h, a: a, tok: newTokenActors(t, sqlDB), reg: b.Registry()}, b: b}
+	w := offlineWorld{pkgWorld: pkgWorld{s: s, h: h, a: a, reg: b.Registry()}, b: b}
+	// The import queued the package and offline builds: the world's own
+	// writes start once they settled, as newPkgWorld's do.
 	w.wait(t)
+	w.tok = newTokenActors(t, sqlDB)
 	if err := sqlDB.QueryRow(`SELECT id FROM users WHERE username = 'gate-user'`).Scan(&w.user1); err != nil {
 		t.Fatal(err)
 	}
