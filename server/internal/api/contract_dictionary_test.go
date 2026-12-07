@@ -5,10 +5,12 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"mime/multipart"
 	"net/http"
 	"net/url"
 	"os"
+	"slices"
 	"strconv"
 	"testing"
 
@@ -18,8 +20,9 @@ import (
 	"qinqin/internal/pack"
 )
 
-// The dictionary answers of docs/contracts/dictionary/ (#419): each Go test
-// seeds a real server, calls the route and compares the live answer's
+// The route answers #419 added to docs/contracts/ (dictionary/ and the
+// api.json-style fixtures of other areas): each Go test seeds a real
+// server, calls the route and compares the live answer's
 // members and value types with the fixture's answer (sameMembers);
 // the web tests decode the same answers through lib/api.
 
@@ -115,6 +118,27 @@ func sameMembers(t *testing.T, where string, want, got any) {
 	}
 }
 
+// coversRoutes fails unless the members a test compared are exactly the
+// fixture's route members, so a member added to a fixture is checked too.
+func coversRoutes(t *testing.T, file string, f map[string]json.RawMessage, compared []string) {
+	t.Helper()
+	var routes []string
+	for k, raw := range f {
+		var m struct {
+			Route string `json:"route"`
+		}
+		if json.Unmarshal(raw, &m) == nil && m.Route != "" {
+			routes = append(routes, k)
+		}
+	}
+	slices.Sort(routes)
+	compared = slices.Clone(compared)
+	slices.Sort(compared)
+	if !slices.Equal(routes, compared) {
+		t.Errorf("%s: the test compares %v, the fixture's routes are %v", file, compared, routes)
+	}
+}
+
 // wantStatus calls a route and returns its body, failing on another status.
 func wantStatus(t *testing.T, tsURL, method, path, token string, body any, status int) string {
 	t.Helper()
@@ -205,9 +229,11 @@ func entryAnswers(t *testing.T, d dictSeed) map[string]string {
 func TestContractDictionaryEntry(t *testing.T) {
 	d := seedDictionary(t)
 	f := contractFixture(t, "dictionary/entry.json")
-	for member, live := range entryAnswers(t, d) {
+	answers := entryAnswers(t, d)
+	for member, live := range answers {
 		liveShape(t, member, live, fixtureAnswer(t, f, member))
 	}
+	coversRoutes(t, "entry.json", f, slices.Collect(maps.Keys(answers)))
 	edit := wantStatus(t, d.url, "PUT", idPath("/api/entries/", d.hao, ""), d.ann,
 		map[string]any{"written": "好", "readings": []map[string]string{{"type": "pinyin", "value": "hǎo"}}}, 200)
 	liveShape(t, "edit", edit, fixtureAnswer(t, contractFixture(t, "dictionary/edit.json"), "edit"))
@@ -217,11 +243,18 @@ func TestContractDictionaryEntry(t *testing.T) {
 // scheme routes.
 func TestContractDictionaryLists(t *testing.T) {
 	d := seedDictionary(t)
+	compared := map[string][]string{}
 	check := func(file, member, method, path, token string, body any) {
 		t.Helper()
 		live := wantStatus(t, d.url, method, path, token, body, 200)
 		liveShape(t, file+" "+member, live, fixtureAnswer(t, contractFixture(t, "dictionary/"+file), member))
+		compared[file] = append(compared[file], member)
 	}
+	defer func() {
+		for file, members := range compared {
+			coversRoutes(t, file, contractFixture(t, "dictionary/"+file), members)
+		}
+	}()
 	check("characters.json", "characters", "GET", "/api/characters?language=zh", "", nil)
 	check("characters.json", "stale", "GET", "/api/characters?language=ja", "", nil)
 	check("entry-bases.json", "withExtras", "POST", "/api/entries/bases", d.ann, map[string]any{"ids": []int64{d.hao, d.haohao, d.suru}, "with": []string{"glosses", "levels"}})
@@ -238,7 +271,7 @@ func TestContractSegment(t *testing.T) {
 	u := seedLookup(t)
 	ann := registerUser(t, u, "ann", "")
 	f := contractFixture(t, "segment/api.json")
-	for member, call := range map[string]struct {
+	calls := map[string]struct {
 		method, path string
 		body         any
 	}{
@@ -247,9 +280,11 @@ func TestContractSegment(t *testing.T) {
 		"chinese":  {"POST", "/api/segment", map[string]any{"lang": "zh", "text": "我学习", "readings": true}},
 		"at":       {"GET", "/api/segment/at?lang=ja&text=" + url.QueryEscape("したい") + "&offset=0", nil},
 		"noMatch":  {"GET", "/api/segment/at?lang=ja&text=" + url.QueryEscape("をを") + "&offset=0", nil},
-	} {
+	}
+	for member, call := range calls {
 		liveShape(t, member, wantStatus(t, u, call.method, call.path, ann, call.body, 200), fixtureAnswer(t, f, member))
 	}
+	coversRoutes(t, "segment/api.json", f, slices.Collect(maps.Keys(calls)))
 }
 
 // TestContractStatsActivity: docs/contracts/stats/activity-api.json.
@@ -278,10 +313,13 @@ func TestContractLanguages(t *testing.T) {
 func TestContractAdminSettings(t *testing.T) {
 	e := newMailEnv(t, mailOpts{configure: true})
 	f := contractFixture(t, "auth/admin-settings-api.json")
+	var compared []string
 	check := func(member, method, path string, body any, status int) {
 		t.Helper()
 		liveShape(t, member, wantStatus(t, e.ts.URL, method, path, e.owner, body, status), fixtureAnswer(t, f, member))
+		compared = append(compared, member)
 	}
+	defer func() { coversRoutes(t, "admin-settings-api.json", f, compared) }()
 	check("auth", "GET", "/api/admin/settings/auth", nil, 200)
 	check("patchAuth", "PATCH", "/api/admin/settings/auth", map[string]any{"registration": "invite", "currentPassword": "Secret-pass-1-owner"}, 200)
 	check("smtp", "GET", "/api/admin/settings/smtp", nil, 200)
@@ -380,7 +418,9 @@ func TestContractUploadAnswers(t *testing.T) {
 			codes["tooLarge"] = r.TooLarge.Code
 		}
 	}
-	for member, live := range uploadAnswers(t) {
+	answers := uploadAnswers(t)
+	coversRoutes(t, "uploads/answers.json", f, slices.Collect(maps.Keys(answers)))
+	for member, live := range answers {
 		var want struct {
 			Status int `json:"status"`
 			Answer struct {
@@ -507,9 +547,11 @@ func TestContractAreaAnswers(t *testing.T) {
 	} {
 		t.Run(file, func(t *testing.T) {
 			f := contractFixture(t, file)
-			for member, live := range answers(t) {
+			got := answers(t)
+			for member, live := range got {
 				liveShape(t, member, live, fixtureAnswer(t, f, member))
 			}
+			coversRoutes(t, file, f, slices.Collect(maps.Keys(got)))
 		})
 	}
 }

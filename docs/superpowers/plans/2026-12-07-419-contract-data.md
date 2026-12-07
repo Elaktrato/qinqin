@@ -124,3 +124,24 @@ Filled in as the steps land: the module, what the fixture showed, which side was
   required `wordCount`; `GET /api/starter-sets/{id}` does not send it, as `starter/README.md` documents (`{id,
   language, name, license, attribution, humanReviewed, entries}`), and no caller reads it from a set. The server
   follows its contract; `StarterSetBody` is now `Omit<StarterSetInfo, 'wordCount'>` plus `entries`.
+
+Not disagreements, left as they are (the type is looser than the answer, and the fixture tests pin the answer):
+optional members the server always sends — `SearchHit.glosses` and `levels`; `Entry.forms`, `senseGroups`,
+`characters`; `Scheme.packId`, `version`, `license`, `attribution`, `notice` (its comment already says the server
+always sends `packId`); the `flags` of a lookup result's forms and readings; `AuthSettings.mfaEnforcedEffective` and
+`commonPasswords`, `SmtpSettings.usersDependOnMail`, `InviteDto.group` (older servers); `StarterSetEntry.reading`,
+`StarterEntry.gloss`, `FrequencyPack.notice` and `local`. Several are optional on purpose (an answer cached or sent by
+an older server); tightening them is a question for the generated types (#458). Members the server sends and the web
+does not read (`updatedAt` and `deletedAt` of entry bases, sentences, schemes and levels; a level's `schemeId`) are
+named in the web tests as unread, per `types.ts`.
+
+Also noted, consistent with the documented contract: a reading sent in an overlay reads back `plain: ""`
+(`overlays/README.md`); an anonymous caller of an administrator route gets 403 `forbidden`, not 401
+(`auth/README.md`).
+
+## Result
+
+All 19 modules have a fixture compared with a live handler (`server/internal/api/contract_dictionary_test.go`; each
+test also checks that it compares every route member of its fixture) and a web test that decodes it through the
+module (`apps/web/src/lib/api/<module>.contract.test.ts`, with `lib/testing/contract.ts`). Contract 157.
+
