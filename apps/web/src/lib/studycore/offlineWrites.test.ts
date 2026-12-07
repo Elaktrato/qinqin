@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 
 import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
+import { browserTimers, type Timers } from '#lib/context/deps.ts';
 import { StudyServer } from '#lib/testing/studyServer.ts';
 import { addCard, suspendCards } from '#lib/features/flashcards/commands/cards.ts';
 import { deckSessionPlan } from '#lib/features/flashcards/session/cardFlow.ts';
@@ -24,6 +25,25 @@ let factory: IDBFactory;
 /** While true every push and event post fails as a network failure (the pull still answers: the saved pages). */
 let offline = false;
 let posted: string[] = [];
+/**
+ * The clock of the server and the session (ms). It moves only when a timer fires: a timer set for `ms` runs on the next
+ * turn and moves the clock to its due time. So a test decides which second a write and a pull fall into, and the
+ * flush's wait for the pull window costs no real time.
+ */
+let clock = 0;
+const warpTimers: Timers = {
+	...browserTimers,
+	set(fn, ms) {
+		const due = clock + ms;
+		return setTimeout(() => {
+			clock = Math.max(clock, due);
+			fn();
+		}, 0);
+	},
+	clear(handle) {
+		clearTimeout(handle as ReturnType<typeof setTimeout>);
+	}
+};
 
 function serverCard(over: Partial<StudyCard> = {}, at = '2026-12-07T06:00:00.000Z', deleted = false): CardRow {
 	const card: StudyCard = { id: `c-vocab-${ENTRY}`, kind: 'vocab', entryId: ENTRY, deckIds: ['general'], createdAt: '2026-12-06T20:00:00.000Z', ...over };
@@ -35,11 +55,13 @@ function storedCard(id = `c-vocab-${ENTRY}`): CardRow | undefined {
 }
 
 function context(): TestContext {
-	return studyContext({ deps: { indexedDB: factory } });
+	return studyContext({ deps: { indexedDB: factory, now: () => clock, timers: warpTimers } });
 }
 
 beforeEach(() => {
 	factory = new IDBFactory();
+	// A quarter past the start of a second of today.
+	clock = Math.floor(Date.now() / 1000) * 1000 + 250;
 	offline = false;
 	posted = [];
 	const local = new Map<string, string>([['qinqin.token', 'test-token']]);
@@ -52,7 +74,7 @@ beforeEach(() => {
 			return local.size;
 		}
 	});
-	server = new StudyServer({ now: () => Date.now() });
+	server = new StudyServer({ now: () => clock });
 	server.extra = (url, init) => {
 		if (url.pathname !== '/api/events/batch') return undefined;
 		const body = JSON.parse(String(init?.body)) as { events: { id: string }[] };
@@ -115,7 +137,7 @@ describe('a card added while the server cannot be reached', () => {
 		offline = true;
 		await addCard(ctx.session.study, WS, ENTRY, { written: '书', deckIds: ['d1'] });
 		// Device B added the word earlier, to another deck, and its write reached the server first.
-		server.putTyped('cards', serverCard({ deckIds: ['d2'] }, new Date(Date.now() - 1_000).toISOString()));
+		server.putTyped('cards', serverCard({ deckIds: ['d2'] }, new Date(clock - 1_000).toISOString()));
 
 		offline = false;
 		await ctx.session.outbox.flush();
@@ -124,6 +146,22 @@ describe('a card added while the server cannot be reached', () => {
 		expect(row.deckIds).toEqual(['d2', 'd1']);
 		expect(row.createdAt).toBe('2026-12-06T20:00:00.000Z');
 		expect(row.written).toBe('书');
+		expect(ctx.session.outbox.pendingCount(1)).toBe(0);
+	});
+
+	it('the same word added on another device within the second before the flush: merged, not overwritten', async () => {
+		await getStudyData(ctx.session.study, WS);
+		offline = true;
+		await addCard(ctx.session.study, WS, ENTRY, { written: '书', deckIds: ['d1'] });
+		// Device B's write reaches the server in the same second the flush starts: a pull now would not see it yet.
+		server.putTyped('cards', serverCard({ deckIds: ['d2'] }, new Date(clock).toISOString()));
+
+		offline = false;
+		await ctx.session.outbox.flush();
+		const row = storedCard()!;
+		expect(server.typedRows('cards', WS)).toHaveLength(1);
+		expect(row.deckIds).toEqual(['d2', 'd1']);
+		expect(row.createdAt).toBe('2026-12-06T20:00:00.000Z');
 		expect(ctx.session.outbox.pendingCount(1)).toBe(0);
 	});
 
@@ -137,9 +175,9 @@ describe('a card added while the server cannot be reached', () => {
 		let pushes = 0;
 		vi.mocked(fetch).mockImplementation(async (input, init) => {
 			if (String(input) === '/api/sync/push' && pushes++ === 0) {
-				// Two seconds back: the pull's window ends at the start of the current second (sync contract), so a row of
-				// this very second would only show in the next read.
-				server.putTyped('cards', serverCard({ deckIds: ['d3'] }, new Date(Date.now() - 2_000).toISOString()));
+				// Stamped this very second: the pull's window ends at the start of the current second (sync contract), so the
+				// read again waits until its window covers the skip.
+				server.putTyped('cards', serverCard({ deckIds: ['d3'] }, new Date(clock).toISOString()));
 				return Response.json({ dataAccepted: 0, dataSkipped: 1, dataRefused: 0, skipped: [{ collection: 'cards', id: `c-vocab-${ENTRY}` }] });
 			}
 			return answer(input, init);
@@ -153,7 +191,7 @@ describe('a card added while the server cannot be reached', () => {
 	it('an add brings a card deleted on another device back', async () => {
 		server.putTyped('cards', serverCard({}, '2026-12-01T00:00:00.000Z'));
 		await getStudyData(ctx.session.study, WS);
-		server.putTyped('cards', serverCard({}, new Date(Date.now() - 2_000).toISOString(), true));
+		server.putTyped('cards', serverCard({}, new Date(clock - 2_000).toISOString(), true));
 		// This device has not seen the deletion; its add of the word again (another card kind keeps the test honest) is queued.
 		offline = true;
 		await addCard(ctx.session.study, WS, ENTRY, { kind: 'sentence', deckIds: ['d1'] });
@@ -174,7 +212,7 @@ describe('a change to a card made offline', () => {
 		await suspendCards(ctx.session.study, WS, [`c-vocab-${ENTRY}`]);
 		expect((await getStudyData(ctx.session.study, WS)).cards[0].suspended).toBeDefined();
 		expect(ctx.session.outbox.pendingKinds(1)).toEqual({ reviews: 0, newCards: 0, changes: 1 });
-		server.putTyped('cards', serverCard({}, new Date(Date.now() - 1_000).toISOString(), true));
+		server.putTyped('cards', serverCard({}, new Date(clock - 1_000).toISOString(), true));
 
 		offline = false;
 		const shown = vi.spyOn(ctx.session.notices, 'show');
@@ -256,7 +294,7 @@ describe('the planner offline', () => {
 			kinds: ['vocab'],
 			newLimit: 2,
 			reviewLimit: 100,
-			now: new Date(),
+			now: new Date(clock),
 			w: DEFAULT_W,
 			language: 'zh',
 			offline: true

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/pwa/outbox-v4.json';
 import { flushOrder, flushable, itemKey, queuedCounts, replaceQueued, rowKey, settle, type OutboxItem, type QueuedRow, type RowItem } from './outbox';
 import { decideRow } from './rowMerge';
+import { SETTLE_MS, readDue } from './rowFlush';
 import type { StudyCollection, StudyRow } from './rows';
 
 describe('outbox v4: row items', () => {
@@ -40,6 +41,15 @@ describe('outbox v4: row items', () => {
 			expect(queuedCounts(c.items as unknown as OutboxItem[], c.user)).toEqual(c.expect);
 		});
 	}
+
+	it('settleMs', () => {
+		expect(SETTLE_MS).toBe(fixture.settleMs);
+	});
+
+	const at = (iso: string | null): number | null => (iso === null ? null : Date.parse(iso));
+	it.each(fixture.reads)('reads: $name', (c) => {
+		expect(readDue(at(c.readAt), at(c.moment), Date.parse(c.now))).toBe(c.expect);
+	});
 
 	for (const c of fixture.flush) {
 		it(`flush: ${c.name}`, () => {

@@ -4,6 +4,14 @@
 // skipped (a newer write landed in between) is read and merged again, at most REMERGES times, then kept for the next
 // flush. A tombstone drops an edit with a note; a 4xx refusal drops the row with a note; no answer, a 5xx or a session
 // problem stops the flush (nothing more is sent this round, the events wait too).
+//
+// The pull a decision is made on must see what another device wrote just before, but a pull's window ends at the start
+// of the server's current second: a row written in the same second as the pull only shows in a later one. So a
+// decision's pull starts at least SETTLE_MS after the moment it must cover (contract `reads`): the flush's start for the
+// first decision on a row that is not a deletion, and the arrival of the answer after a skipped push. The wait is at
+// most a second per pull and happens only while queued card writes are sent. What it cannot close: a write that lands
+// between the pull and the push in the same second is not seen and loses to the push as a plain last write (the server
+// compares edit times to the second); see the plan's record of the #455 follow-ups.
 
 import type { PushResult } from '#lib/sync/push.ts';
 import { skippedOf } from '#lib/sync/push.ts';
@@ -17,6 +25,20 @@ import { identityOf, studyKey, type StudyRow } from './rows';
 /** How often one flush reads and merges a skipped row again. */
 export const REMERGES = 3;
 
+/** How long after a moment a pull must start to see every row the server wrote before that moment. */
+export const SETTLE_MS = 1_000;
+
+/**
+ * readDue: whether a decision needs a new pull (contract `reads`). `readAt` is when the workspace's last pull of this
+ * flush was sent (null: none), `moment` what it must cover (null: a deletion, any pull will do). null: the held pull
+ * covers it; a number: wait that many milliseconds, then pull.
+ */
+export function readDue(readAt: number | null, moment: number | null, now: number): number | null {
+	if (moment === null) return readAt === null ? 0 : null;
+	if (readAt !== null && readAt >= moment + SETTLE_MS) return null;
+	return Math.max(0, moment + SETTLE_MS - now);
+}
+
 export interface RowFlushDeps {
 	study: StudyState;
 	/** Removes settled rows from the outbox. */
@@ -24,6 +46,8 @@ export interface RowFlushDeps {
 	/** POST /api/sync/push. */
 	send(body: Record<string, unknown[]>): Promise<PushResult>;
 	now(): number;
+	/** Resolves after `ms` milliseconds (the session's timers). */
+	wait(ms: number): Promise<void>;
 	/** A one-line notice (the session's Notices). */
 	notify(text: string): void;
 }
@@ -41,20 +65,39 @@ function serverRow(study: StudyState, row: RowItem['row']): StudyRow | null {
 	return study.cache.heldRow(row.workspaceId, studyKey(row.collection, identityOf(row.collection, row.body)));
 }
 
-async function flushOne(deps: RowFlushDeps, item: RowItem, fresh: { read: boolean }): Promise<Outcome> {
+/** The workspace's last pull in this flush: when it was sent (null: none yet). */
+interface Pulled {
+	readAt: number | null;
+}
+
+/** pullCovering makes the held rows cover `moment` (readDue), waiting first when needed. false: stop the flush. */
+async function pullCovering(deps: RowFlushDeps, workspaceId: number, pulled: Pulled, moment: number | null): Promise<boolean> {
+	let due = readDue(pulled.readAt, moment, deps.now());
+	// A timer may fire a little before the clock agrees: wait again until it does.
+	while (due !== null && due > 0) {
+		await deps.wait(due);
+		due = readDue(pulled.readAt, moment, deps.now());
+	}
+	if (due === null) return true;
+	if (!deps.study.deps.alive()) return false;
+	pulled.readAt = deps.now();
+	try {
+		await deps.study.cache.view(workspaceId, { force: true, newRound: true });
+	} catch {
+		return false;
+	}
+	return true;
+}
+
+async function flushOne(deps: RowFlushDeps, item: RowItem, pulled: Pulled, start: number): Promise<Outcome> {
 	const { study } = deps;
 	const queued = item.row;
 	const identity = identityOf(queued.collection, queued.body);
+	// A deletion only asks whether the row is live; anything else may be merged with what another device just wrote.
+	let moment: number | null = queued.deleted === true ? null : start;
 	for (let attempt = 0; attempt <= REMERGES; attempt++) {
 		if (!study.deps.alive()) return 'stop';
-		if (!fresh.read) {
-			try {
-				await study.cache.view(queued.workspaceId, { force: true });
-			} catch {
-				return 'stop';
-			}
-			fresh.read = true;
-		}
+		if (!(await pullCovering(deps, queued.workspaceId, pulled, moment))) return 'stop';
 		const decision = decideRow(queued, serverRow(study, queued), deps.now());
 		if (decision.action === 'done') return 'done';
 		if (decision.action === 'drop') return 'deleted';
@@ -72,23 +115,24 @@ async function flushOne(deps: RowFlushDeps, item: RowItem, fresh: { read: boolea
 			if (study.deps.alive()) study.cache.applyTyped(queued.workspaceId, queued.collection, [landed]);
 			return 'sent';
 		}
-		// A newer write landed in between: read it and merge again.
-		fresh.read = false;
+		// A newer write landed before this answer: read it once the pull window covers the answer, and merge again.
+		moment = deps.now();
 	}
 	return 'kept';
 }
 
 /** flushQueuedRows sends `rows` (one user's, oldest first) as described above. Never throws. */
 export async function flushQueuedRows(deps: RowFlushDeps, rows: readonly RowItem[]): Promise<RowFlushResult> {
-	const read = new Map<number, { read: boolean }>();
+	const start = deps.now();
+	const pulls = new Map<number, Pulled>();
 	let sent = 0;
 	let deleted = 0;
 	let refused = 0;
 	let stopped = false;
 	for (const item of rows) {
-		const fresh = read.get(item.row.workspaceId) ?? { read: false };
-		read.set(item.row.workspaceId, fresh);
-		const outcome = await flushOne(deps, item, fresh);
+		const pulled = pulls.get(item.row.workspaceId) ?? { readAt: null };
+		pulls.set(item.row.workspaceId, pulled);
+		const outcome = await flushOne(deps, item, pulled, start);
 		if (outcome === 'stop') {
 			stopped = true;
 			break;

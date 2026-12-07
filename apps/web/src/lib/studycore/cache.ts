@@ -112,9 +112,11 @@ export class StudyCache {
 	 * view); `force` reads a delta now (a widget's "Try again") and fails when it
 	 * fails; `full` reads a full round (offline preparation). A failed refresh of
 	 * a loaded slot otherwise serves the rows it holds (offline, the delta is not
-	 * in the worker's copy) and is reported to `onRefreshFailed`.
+	 * in the worker's copy) and is reported to `onRefreshFailed`. `newRound` never joins a round that is already in
+	 * flight (it started before this call, so its window may end too early): it waits for it and reads its own (the
+	 * card flush, rowFlush.ts).
 	 */
-	async view(workspaceId: number, opts: { force?: boolean; full?: boolean; current?: boolean } = {}): Promise<StudyView> {
+	async view(workspaceId: number, opts: { force?: boolean; full?: boolean; current?: boolean; newRound?: boolean } = {}): Promise<StudyView> {
 		const slot = this.#slot(workspaceId);
 		const now = this.#deps.now();
 		const generation = this.#generation;
@@ -140,6 +142,11 @@ export class StudyCache {
 			// A full read waits for a delta in flight, then reads its own full round.
 			if (opts.full === true && !slot.inFlightFull) {
 				const after = (): Promise<StudyView> => this.view(workspaceId, opts);
+				return slot.inFlight.then(after, after);
+			}
+			// A round that starts after this call may be joined: the other options decide.
+			if (opts.newRound === true) {
+				const after = (): Promise<StudyView> => this.view(workspaceId, { ...opts, newRound: false });
 				return slot.inFlight.then(after, after);
 			}
 			return held(slot.inFlight);

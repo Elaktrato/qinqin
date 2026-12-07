@@ -157,7 +157,17 @@ export class Session {
 			setQueued: (count, kinds) => deps.offline.setQueued(count, kinds),
 			// Queued card writes (#455): sent before the events, shown over the study rows while they wait.
 			flushRows: (_user, rows) =>
-				flushQueuedRows({ study: this.study, drop: (keys) => this.outbox.dropRows(keys), send: sendPush, now, notify: (text) => this.notices.show(text) }, rows),
+				flushQueuedRows(
+					{
+						study: this.study,
+						drop: (keys) => this.outbox.dropRows(keys),
+						send: sendPush,
+						now,
+						wait: (ms) => new Promise((resolve) => void deps.timers.set(resolve, ms)),
+						notify: (text) => this.notices.show(text)
+					},
+					rows
+				),
 			rowsChanged: (workspaceIds) => {
 				for (const id of workspaceIds) this.study?.cache.touch(id);
 			},
