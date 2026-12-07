@@ -138,27 +138,26 @@ func TestForcedByEnvironment(t *testing.T) {
 	}
 }
 
-func TestFromEnv(t *testing.T) {
-	env := func(m map[string]string) func(string) string { return func(k string) string { return m[k] } }
-	if f, err := FromEnv(env(nil)); f != nil || err != nil {
+func TestParseForced(t *testing.T) {
+	if f, err := ParseForced("", ""); f != nil || err != nil {
 		t.Fatalf("unset: %v, %v", f, err)
 	}
 	for _, v := range []string{"on", "ON", "1", "true"} {
-		f, err := FromEnv(env(map[string]string{"QINQIN_MAINTENANCE": v, "QINQIN_MAINTENANCE_MESSAGE": "x"}))
+		f, err := ParseForced(v, "x")
 		if err != nil || f == nil || f.Message != "x" {
 			t.Errorf("%q: %+v, %v", v, f, err)
 		}
 	}
 	for _, v := range []string{"off", "0", "false", ""} {
-		if f, err := FromEnv(env(map[string]string{"QINQIN_MAINTENANCE": v})); f != nil || err != nil {
+		if f, err := ParseForced(v, ""); f != nil || err != nil {
 			t.Errorf("%q: %+v, %v; want not forced", v, f, err)
 		}
 	}
 	// Anything else is a mistake: refuse to guess (the caller stops the start).
-	if _, err := FromEnv(env(map[string]string{"QINQIN_MAINTENANCE": "yes please"})); err == nil {
+	if _, err := ParseForced("yes please", ""); err == nil {
 		t.Error("an unknown value was accepted")
 	}
-	if _, err := FromEnv(env(map[string]string{"QINQIN_MAINTENANCE": "on", "QINQIN_MAINTENANCE_MESSAGE": strings.Repeat("a", MaxMessage+1)})); err == nil {
+	if _, err := ParseForced("on", strings.Repeat("a", MaxMessage+1)); err == nil {
 		t.Error("an over-long message was accepted")
 	}
 }

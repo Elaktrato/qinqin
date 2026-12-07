@@ -17,6 +17,7 @@ import (
 	"qinqin/internal/auth"
 	"qinqin/internal/courses"
 	"qinqin/internal/datapkg"
+	"qinqin/internal/doctor"
 	"qinqin/internal/freq"
 	"qinqin/internal/groups"
 	"qinqin/internal/inactivity"
@@ -154,6 +155,7 @@ type server struct {
 	overview   overviewState    // the user overview's activity cache (#315)
 	health     healthState      // the health checks and the repairs running (#309)
 	packRoots  []string         // the seed roots the health checks read (WithPackRoots)
+	doctorSet  doctor.Settings  // the configuration the health checks read (WithDoctorSettings)
 	apply      applyState       // the deployment provider, the image and the reseed (#153, #155)
 	offsite    *offsite.Runner  // off-site backups and restore tests (#233); set by newServer
 	// maint is the maintenance switch and its writes in flight (#340); set by
@@ -251,6 +253,12 @@ func (s *server) tokenLifetime() auth.TokenPolicy {
 	}
 	return auth.DefaultTokenPolicy
 }
+
+// WithDoctorSettings hands the health checks (the health page, the
+// dashboard's Health section) the configuration values they read
+// (QINQIN_SECRET, QINQIN_SECRET_PREVIOUS, QINQIN_PUBLIC_URL,
+// QINQIN_SMTP_ALLOW_PRIVATE as set); without it they see none set.
+func WithDoctorSettings(set doctor.Settings) Option { return func(s *server) { s.doctorSet = set } }
 
 // WithPublicURL sets the canonical public address (QINQIN_PUBLIC_URL,
 // already normalised by mail.NormalisePublicURL); passkeys bind to it.

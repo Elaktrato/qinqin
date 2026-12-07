@@ -34,14 +34,12 @@ func installedIDs(t *testing.T, sqlDB *sql.DB) map[string]bool {
 	return ids
 }
 
-func noEnv(string) string { return "" }
-
 func TestAutoSeedFreshInstanceSkipsDemos(t *testing.T) {
 	ctx := context.Background()
 	sqlDB, dir := openTestDB(t)
 	root := autoSeedRoot(t)
 	var rec logRecorder
-	if err := autoSeed(ctx, sqlDB, dir, []string{root}, noEnv, rec.logf); err != nil {
+	if err := autoSeed(ctx, sqlDB, dir, []string{root}, true, rec.logf); err != nil {
 		t.Fatalf("autoSeed: %v", err)
 	}
 	ids := installedIDs(t, sqlDB)
@@ -68,7 +66,7 @@ func TestAutoSeedRunsOnce(t *testing.T) {
 	ctx := context.Background()
 	sqlDB, dir := openTestDB(t)
 	root := autoSeedRoot(t)
-	if err := autoSeed(ctx, sqlDB, dir, []string{root}, noEnv, func(string, ...any) {}); err != nil {
+	if err := autoSeed(ctx, sqlDB, dir, []string{root}, true, func(string, ...any) {}); err != nil {
 		t.Fatal(err)
 	}
 	// Uninstall everything on purpose: the instance looks fresh, must stay empty.
@@ -79,7 +77,7 @@ func TestAutoSeedRunsOnce(t *testing.T) {
 		}
 	}
 	var rec logRecorder
-	if err := autoSeed(ctx, sqlDB, dir, []string{root}, noEnv, rec.logf); err != nil || len(rec.lines) != 0 {
+	if err := autoSeed(ctx, sqlDB, dir, []string{root}, true, rec.logf); err != nil || len(rec.lines) != 0 {
 		t.Fatalf("second run: %v %q", err, rec.lines)
 	}
 	if ids := installedIDs(t, sqlDB); len(ids) != 0 {
@@ -97,7 +95,7 @@ func TestAutoSeedLeavesAnExistingInstanceAlone(t *testing.T) {
 		t.Fatal(err)
 	}
 	var rec logRecorder
-	if err := autoSeed(ctx, sqlDB, dir, []string{root}, noEnv, rec.logf); err != nil {
+	if err := autoSeed(ctx, sqlDB, dir, []string{root}, true, rec.logf); err != nil {
 		t.Fatal(err)
 	}
 	if ids := installedIDs(t, sqlDB); len(ids) != 1 || !ids["es-demo"] {
@@ -113,13 +111,8 @@ func TestAutoSeedOptOut(t *testing.T) {
 		ctx := context.Background()
 		sqlDB, dir := openTestDB(t)
 		var rec logRecorder
-		getenv := func(k string) string {
-			if k == "QINQIN_AUTO_SEED" {
-				return v
-			}
-			return ""
-		}
-		if err := autoSeed(ctx, sqlDB, dir, []string{autoSeedRoot(t)}, getenv, rec.logf); err != nil {
+		enabled := envConfig(t, map[string]string{"QINQIN_AUTO_SEED": v}).AutoSeed
+		if err := autoSeed(ctx, sqlDB, dir, []string{autoSeedRoot(t)}, enabled, rec.logf); err != nil {
 			t.Fatal(err)
 		}
 		if ids := installedIDs(t, sqlDB); len(ids) != 0 || len(rec.lines) != 0 {
@@ -144,7 +137,7 @@ func TestAutoSeedFailureKeepsMarkerUnset(t *testing.T) {
 		t.Fatal(err)
 	}
 	var rec logRecorder
-	err := autoSeed(ctx, sqlDB, dir, []string{root}, noEnv, rec.logf)
+	err := autoSeed(ctx, sqlDB, dir, []string{root}, true, rec.logf)
 	if err == nil || !strings.Contains(err.Error(), "no-license") {
 		t.Fatalf("err = %v, want one naming no-license", err)
 	}
@@ -158,7 +151,7 @@ func TestAutoSeedWithoutPacksIsSilent(t *testing.T) {
 	sqlDB, dir := openTestDB(t)
 	var rec logRecorder
 	roots := []string{filepath.Join(t.TempDir(), "absent"), t.TempDir()}
-	if err := autoSeed(ctx, sqlDB, dir, roots, noEnv, rec.logf); err != nil || len(rec.lines) != 0 {
+	if err := autoSeed(ctx, sqlDB, dir, roots, true, rec.logf); err != nil || len(rec.lines) != 0 {
 		t.Fatalf("%v %q", err, rec.lines)
 	}
 	if done, _ := autoSeedDone(ctx, sqlDB); done {
@@ -190,7 +183,7 @@ func TestAutoSeedCutShortIsFinishedNextStart(t *testing.T) {
 			cancel()
 		}
 	}
-	if err := autoSeed(ctx, sqlDB, dir, []string{root}, noEnv, cutAfterFirstPack); err == nil {
+	if err := autoSeed(ctx, sqlDB, dir, []string{root}, true, cutAfterFirstPack); err == nil {
 		t.Fatal("the cut-short seed reported success")
 	}
 	if ids := installedIDs(t, sqlDB); len(ids) == 0 || len(ids) >= 5 {
@@ -199,7 +192,7 @@ func TestAutoSeedCutShortIsFinishedNextStart(t *testing.T) {
 	if done, _ := autoSeedDone(context.Background(), sqlDB); done {
 		t.Fatal("marker done after a cut-short seed")
 	}
-	if err := autoSeed(context.Background(), sqlDB, dir, []string{root}, noEnv, func(string, ...any) {}); err != nil {
+	if err := autoSeed(context.Background(), sqlDB, dir, []string{root}, true, func(string, ...any) {}); err != nil {
 		t.Fatalf("second start: %v", err)
 	}
 	ids := installedIDs(t, sqlDB)
@@ -230,14 +223,14 @@ func TestAutoSeedPartialFailureRetries(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(bad, "themes.json"), []byte(`{"themes": "not a list"}`), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if err := autoSeed(ctx, sqlDB, dir, []string{root}, noEnv, func(string, ...any) {}); err == nil {
+	if err := autoSeed(ctx, sqlDB, dir, []string{root}, true, func(string, ...any) {}); err == nil {
 		t.Fatal("want the failing pack's error")
 	}
 	if len(installedIDs(t, sqlDB)) == 0 {
 		t.Fatal("nothing installed before the failing pack")
 	}
 	var rec logRecorder
-	autoSeed(ctx, sqlDB, dir, []string{root}, noEnv, rec.logf)
+	autoSeed(ctx, sqlDB, dir, []string{root}, true, rec.logf)
 	if len(rec.lines) == 0 || !strings.Contains(rec.lines[0], "installing") {
 		t.Errorf("second start did not retry: %q", rec.lines)
 	}

@@ -11,7 +11,6 @@ import (
 	"database/sql"
 	"fmt"
 	"net"
-	"os"
 	"time"
 
 	"qinqin/internal/storage"
@@ -160,11 +159,13 @@ type Env struct {
 	DataDir string
 	// Roots are the seed roots (QINQIN_PACKS, or plugins/data and its
 	// siblings): the bundled packs and their pin files.
-	Roots   []string
-	Getenv  func(string) string
-	Now     func() time.Time
-	Mode    Mode
-	Request *RequestView // nil: run from the CLI
+	Roots []string
+	// Settings are the configuration values the checks read; the zero value
+	// is an instance with none of them set.
+	Settings Settings
+	Now      func() time.Time
+	Mode     Mode
+	Request  *RequestView // nil: run from the CLI
 	// DiskOf reads the data volume; nil: storage.DiskOf (tests replace it).
 	DiskOf func(dir string) *storage.Disk
 	// Dial is a test hook that replaces the post-quantum check's connection to
@@ -176,12 +177,23 @@ type Env struct {
 	RootCAs *x509.CertPool
 }
 
-func (e Env) getenv(k string) string {
-	if e.Getenv == nil {
-		return os.Getenv(k)
-	}
-	return e.Getenv(k)
+// Settings are the configuration values the checks read, as the operator
+// set them (config.Load and config.LoadDoctor read them; the doctor never
+// reads the environment). Raw: the checks word what is wrong with each.
+type Settings struct {
+	Secret           string // QINQIN_SECRET
+	SecretPrevious   string // QINQIN_SECRET_PREVIOUS
+	PublicURL        string // QINQIN_PUBLIC_URL
+	SMTPAllowPrivate string // QINQIN_SMTP_ALLOW_PRIVATE
 }
+
+// String, GoString and Format keep the secrets out of every log line and
+// %v/%+v/%#v.
+func (s Settings) String() string { return "doctor.Settings{…}" }
+
+func (s Settings) GoString() string { return s.String() }
+
+func (s Settings) Format(f fmt.State, _ rune) { fmt.Fprint(f, s.String()) }
 
 func (e Env) now() time.Time {
 	if e.Now != nil {
