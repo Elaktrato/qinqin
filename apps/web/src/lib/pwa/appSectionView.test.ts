@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { appSectionView, clearOfflineData } from './appSectionView';
+import { IDBFactory } from 'fake-indexeddb';
+import { OfflineDB } from '#lib/offline/db.ts';
 import { FakeCacheStorage } from '../testing/fakeCaches';
 
 const base = {
@@ -67,8 +69,14 @@ describe('clearOfflineData', () => {
 			setItem: (k: string, v: string) => void data.set(k, v),
 			removeItem: (k: string) => void data.delete(k)
 		} as Storage;
-		await clearOfflineData(caches, storage);
+		const factory = new IDBFactory();
+		const offline = new OfflineDB(factory);
+		await offline.ensureInstance('inst');
+		await offline.close();
+		await clearOfflineData(caches, storage, factory);
 		expect((await caches.keys()).sort()).toEqual(['qinqin-fonts-v1', 'qinqin-hanzi-v1', 'qinqin-shell-x']);
 		expect([...data.keys()].sort()).toEqual(['qinqin.study.pending.v2', 'qinqin.token']);
+		// The offline dictionaries (#455): the whole database, server-wide dictionaries too.
+		expect(await new OfflineDB(factory).meta()).toBeUndefined();
 	});
 });

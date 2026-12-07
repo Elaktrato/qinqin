@@ -1,6 +1,7 @@
 // What Settings -> Account -> App shows, as pure data, and what its
 // "Clear offline data" button deletes.
 
+import { forgetAllOffline, platformIndexedDB } from '#lib/offline/db.ts';
 import { cleanupPartitions, type CachesLike } from './partitions';
 import { t } from '#lib/i18n/index.ts';
 import { formatBytes } from './install';
@@ -61,14 +62,16 @@ export function appSectionView(i: AppViewInput): AppView {
 
 /**
  * clearOfflineData deletes every saved API copy (all credentials), the kept
- * packages (#274) and the "prepared" receipts. The review outbox is never touched: unsent reviews are
- * not a cache.
+ * packages (#274), the "prepared" receipts and the whole offline dictionary database (#455, server-wide
+ * dictionaries too). The review outbox is never touched: unsent reviews are not a cache.
  */
 export async function clearOfflineData(
 	caches: CachesLike | undefined,
-	storage: Pick<Storage, 'length' | 'key' | 'removeItem'> | null
+	storage: Pick<Storage, 'length' | 'key' | 'removeItem'> | null,
+	indexedDB: IDBFactory | null = platformIndexedDB()
 ): Promise<void> {
 	await cleanupPartitions(caches, null);
 	await clearPackages(caches);
 	clearReceipts(storage);
+	await forgetAllOffline(indexedDB);
 }
