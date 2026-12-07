@@ -9,10 +9,18 @@ import { ShownError } from '../api/userError';
 import { api } from '../api/client';
 import { t } from '../i18n';
 
+/** One row a push did not apply (#455): `rows` with the key for a keyed row, the family and identity of a typed one. */
+export interface SkippedRow {
+	collection: string;
+	id: string;
+}
+
 export interface PushResult {
 	dataAccepted?: number;
 	dataSkipped?: number;
 	dataRefused?: number;
+	/** The rows not applied (contract 158; absent from older servers). */
+	skipped?: SkippedRow[];
 }
 
 /**

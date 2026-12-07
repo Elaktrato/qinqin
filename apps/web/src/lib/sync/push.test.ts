@@ -2,7 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 
-import { PartialPushError, pushChunks, stampOf } from './push';
+import { PartialPushError, pushChunks, stampOf, type SkippedRow } from './push';
+import pushResult from '../../../../../docs/contracts/sync/push-result.json';
+import { keys, members } from '#lib/testing/contract.ts';
 
 describe('stampOf: last write wins on this stamp', () => {
 	it('is the clock, but never earlier than one millisecond after what the server holds', () => {
@@ -55,5 +57,23 @@ describe('pushChunks', () => {
 		expect(err).toBeInstanceOf(PartialPushError);
 		expect(err).toMatchObject({ done: 0, skipped: 0 });
 		expect(after).toEqual([0]);
+	});
+});
+
+describe('docs/contracts/sync/push-result.json: skipped (#455)', () => {
+	it('every 200 answer lists the skipped rows as the type declares them', () => {
+		const ok = (pushResult.cases as { expect: { status: number; json?: Record<string, unknown> } }[]).filter((c) => c.expect.status === 200);
+		expect(ok.length).toBeGreaterThan(0);
+		expect(pushResult.keys).toContain('skipped');
+		let seen = 0;
+		for (const c of ok) {
+			const skipped = c.expect.json?.skipped as SkippedRow[];
+			expect(Array.isArray(skipped)).toBe(true);
+			for (const row of skipped) {
+				expect(keys(row)).toEqual(members<SkippedRow>({ collection: true, id: true }));
+				seen++;
+			}
+		}
+		expect(seen).toBeGreaterThan(0);
 	});
 });
