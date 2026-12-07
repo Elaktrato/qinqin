@@ -168,8 +168,10 @@ permissions. It uploads one artifact, `rendered-screenshots`:
   never runs it. The README gallery uses qinqin Night with its default accent, cyan (owner decision, 2026-12-07).
   Its server holds only the bundled CC-CEDICT, Unihan and 通用规范汉字表 packs, none of the test fixtures, and
   `e2e/readme/demo.ts` gives a made-up learner ten weeks of history counted back from the pinned page clock
-  (18 November 2026): cards and reviews through the sync push, the journal and the book through a personal backup
-  restore, which keeps their dates.
+  (18 November 2026): cards, a second deck and reviews through the sync push, the journal and the book through a
+  personal backup restore, which keeps their dates, and three sentences saved from the book. A dozen cards were
+  forgotten a few days before, so the session has a queue. The journal's AI key hint stays in its shot: the demo
+  has no key, and a fake one is not demo data.
 - `baselines/` and `new-baselines.txt`: the baselines that did not exist yet, at their repository paths. They come
   from `--update-snapshots=missing` only, so an existing baseline is never rewritten; the last step fails if one
   changed anyway, and a baseline that differs fails the screenshots step as in the e2e job.
