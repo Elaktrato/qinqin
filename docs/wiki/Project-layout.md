@@ -32,6 +32,7 @@ Where things live in the repository ([github.com/Elaktrato/qinqin](https://githu
 | `docs/releases/` | Release notes, used as the GitHub Release text of each tag |
 | `docs/git-flow.md`, `docs/release-checklist.md`, `docs/ROADMAP.md` | Branching, the pre-release browser checklist, the roadmap |
 | `docs/superpowers/` | Design specs, plans and handoffs of past work |
+| `Makefile`, `CONTRIBUTING.md`, `CHANGELOG.md`, `.nvmrc` | The check and build targets ([Development](Development#the-makefile)), how to contribute, a pointer to the release notes, the Node version |
 | `docker-compose.yml`, `Dockerfile` | The one compose file (plain compose and Portainer) and the image build |
 | `.github/workflows/` | `build.yml` (tests, image, release), `audio-stage.yml` (the audio build stage), `tessdata-stage.yml` (the vertical Japanese OCR model) and `wiki.yml` (publishes `docs/wiki/` to the wiki) |
 

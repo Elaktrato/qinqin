@@ -4,7 +4,7 @@ Working on qinqin itself: running it from a checkout, the checks CI runs, branch
 
 ## Prerequisites
 
-Go 1.27.4 or newer (the version in `server/go.mod`; pure Go, no CGO) and Node.js 24 or newer (CI uses Node 26). Optional: `tesseract` with its language models for offline photo reading, `python3` for `scripts/smtp-sink.py` and the Jiten conversion.
+Go 1.27.4 or newer (the version in `server/go.mod`; pure Go, no CGO) and Node.js 26 (`.nvmrc`; the `engines` field of each `package.json` says the same, and CI and the Dockerfile use it). Optional: `tesseract` with its language models for offline photo reading, `python3` for `scripts/smtp-sink.py` and the Jiten conversion.
 
 ## Running from a checkout
 
@@ -52,6 +52,24 @@ npm --prefix apps/web run e2e
 - Repository checks, in `apps/web/tests/repo/` (the docs, the README, the wiki, the shipped licence texts, the bundle size, the web folder rules of [record 0004](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0004-web-folder-rules.md) in `folderRules.test.ts`; `npm test` runs them with the unit tests): `cd apps/web && npx vitest run tests/repo/` and `node scripts/gen-api-docs.mjs --check` (every wiki page is in `_Sidebar.md`, every link resolves, the generated API pages are current; every wiki link in `README.md` points at an existing `docs/wiki` page and heading; every architecture record follows the template of `docs/architecture/README.md` and is in its index).
 - Test helpers ([record 0005](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0005-test-conventions.md)): a Go test takes its database from `dbtest.Open(t)` (`server/internal/dbtest`; `OpenPath` also returns the file, `File` writes one where the code under test opens it), a copy of a template migrated once per test process; `dbtest.User`, `dbtest.Workspace` and `dbtest.DictPack` are the shared fixtures, and `dbtest.Counting` counts the SQL statements of a performance test. The api tests hash passwords at a lowered argon2id cost (`auth.SetHashCostForTests` in their `TestMain`). Web state lives in one app context per tab and one session per signed-in session ([record 0009](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0009-web-state-model.md), `apps/web/src/lib/context/`): components read it with `useApp()` / `useSession()`, and a web test builds a fresh context from fakes with `apps/web/src/lib/testing/context.ts` (`testContext()`, then `render(Component, { props, context: ctx.context })`); there are no global resets, and `stateModel.lint.test.ts` fails on a `svelte/store` import, an exported `…ForTests` or module-level state outside its allow-list. Web tests build cards, reviews and histories with `apps/web/src/lib/testing/study.ts`; the other test support (the legacy codec mirror, fake caches, DOM setup, a fake study server `studyServer.ts` that counts the requests a read or a write costs, wire keyed rows `keyed.ts`) is in `apps/web/src/lib/testing/` too. No unit test asserts a wall-clock time: performance tests count operations, and a guard test (`noWallClock.test.ts`) fails on a measured duration.
 - Concurrent builds in one worktree clobber `.svelte-kit`.
+
+## The Makefile
+
+The root `Makefile` runs the gates above in groups; each target runs the same commands as CI and adds no check of
+its own (`make help` lists them):
+
+| Target | Runs |
+|---|---|
+| `make install` | `npm ci` in `apps/web`, `apps/android` and `scripts/fonts` |
+| `make test` | `node --test scripts/*.test.mjs`, the web and Android unit tests (`npm test`), the font pack script test, `go test ./...` |
+| `make lint` | `scripts/check-archives.sh`, `npm run check` in `apps/web` and `apps/android`, `go mod verify`, `go vet ./...` |
+| `make docs-check` | `node scripts/check-sources.mjs`, `node scripts/gen-api-docs.mjs --check`, `go run ./tools/schemadoc --check`, the repository checks (`npx vitest run tests/repo/`) |
+| `make e2e` | The web build, then `npm run e2e` with `QINQIN_E2E_REUSE_BUILD=1` (below; Chromium must be installed) |
+| `make build` | The web build and the browser add-on (`node scripts/build-extension.mjs --out dist/addon`) |
+
+CI's `e2e` job calls `make e2e`; the other jobs run their steps directly, since they split the commands differently
+(the `test` job interleaves them with the installs, sets `QINQIN_REQUIRE_TESSERACT=1` for `go test`, and names the
+add-on after a release tag). `make test` without Tesseract skips the OCR test that CI requires.
 
 ## Browser end-to-end tests
 
@@ -270,7 +288,7 @@ switches.
 1. **test**: source and script checks (`check-sources.mjs`, `node --test scripts/*.test.mjs`), the seed archive check (`scripts/check-archives.sh`), web check and tests, the font pack script test, `go vet` and `go test` with Tesseract installed and `QINQIN_REQUIRE_TESSERACT=1`, the schema page check (`go run ./tools/schemadoc --check`), the web build, and the embed smoke test (`scripts/smoke-embed.sh`: the real binary with the real SPA, asserted through HTTP).
 2. **e2e** (beside `test`): installs Chromium (cached per Playwright version; its system libraries every run),
    builds the web app and runs the browser end-to-end suite
-   (`npm run e2e`; above), the screenshot baselines included. On a failure the traces, screenshots (and the
+   (`make e2e`: `npm run build`, then `npm run e2e`; above), the screenshot baselines included. On a failure the traces, screenshots (and the
    baselines' expected, actual and diff images), videos, the HTML report and the server logs are uploaded as the
    `e2e-failure` artifact, kept 7 days.
 3. **addon** (beside `test`, #406): the browser add-on's own gate, a named check on every pull request: the add-on's
