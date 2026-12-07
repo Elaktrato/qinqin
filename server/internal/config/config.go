@@ -24,6 +24,7 @@ import (
 
 	"qinqin/internal/api"
 	"qinqin/internal/auth"
+	"qinqin/internal/doctor"
 	"qinqin/internal/mail"
 	"qinqin/internal/maintenance"
 	"qinqin/internal/update"
@@ -79,6 +80,9 @@ type Config struct {
 	Tesseract Tesseract
 	// Update is the release check and the update provider (#153, #155).
 	Update Update
+	// Doctor is what the health checks read (the health page and the
+	// dashboard's Health section), as set: see LoadDoctor.
+	Doctor doctor.Settings
 }
 
 // Load reads and checks the configuration. getenv is os.Getenv, readFile
@@ -133,7 +137,21 @@ func Load(getenv func(string) string, readFile func(string) ([]byte, error)) (Co
 		Token: getenv("QINQIN_UPDATE_TOKEN"),
 		Image: getenv("QINQIN_IMAGE"),
 	}
+	c.Doctor = LoadDoctor(getenv)
 	return c, nil
+}
+
+// LoadDoctor reads what the health checks read, raw and unchecked: the
+// doctor words what is wrong with each, and `qinqin doctor` must run on
+// values serve would refuse (a malformed QINQIN_PUBLIC_URL) or skip (a bad
+// QINQIN_SECRET_PREVIOUS next to a missing QINQIN_SECRET).
+func LoadDoctor(getenv func(string) string) doctor.Settings {
+	return doctor.Settings{
+		Secret:           getenv("QINQIN_SECRET"),
+		SecretPrevious:   getenv("QINQIN_SECRET_PREVIOUS"),
+		PublicURL:        getenv("QINQIN_PUBLIC_URL"),
+		SMTPAllowPrivate: getenv("QINQIN_SMTP_ALLOW_PRIVATE"),
+	}
 }
 
 // truthy is how serve reads its on/off switches (the *_ALLOW_PRIVATE ones):

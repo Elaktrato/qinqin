@@ -7,7 +7,6 @@ import (
 	"net"
 	"net/http"
 	"net/netip"
-	"os"
 	"slices"
 	"strings"
 	"sync"
@@ -90,7 +89,7 @@ func (s *server) handleAdminHealth(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.health.run.Lock()
-	rep := doctor.Run(r.Context(), doctor.Env{DB: s.db, DataDir: s.dataDir, Roots: s.packRoots, Getenv: os.Getenv,
+	rep := doctor.Run(r.Context(), doctor.Env{DB: s.db, DataDir: s.dataDir, Roots: s.packRoots, Settings: s.doctorSet,
 		Now: s.now, Mode: doctor.Quick, Request: s.requestView(r), Dial: s.health.dial})
 	s.health.run.Unlock()
 	if r.Context().Err() != nil {
