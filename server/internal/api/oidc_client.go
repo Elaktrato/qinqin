@@ -34,7 +34,9 @@ const (
 // WithOIDCPolicy sets the network guard of the provider client
 // (QINQIN_OIDC_ALLOW_PRIVATE admits private addresses; tests use it for
 // their loopback provider).
-func WithOIDCPolicy(p netguard.GuardPolicy) Option { return func(s *server) { s.oidcPolicy = p } }
+func WithOIDCPolicy(p netguard.GuardPolicy) Option {
+	return func(s *server) { s.authArea.oidcPolicy = p }
+}
 
 // limitedBody caps what the client reads of one answer.
 type limitedBody struct {
@@ -82,7 +84,7 @@ func oidcEndpointOK(u *url.URL) bool {
 
 // oidcHTTPClient is the client of every provider request: a guarded dialer
 // (netguard), no proxy, no redirects, a timeout and a body cap.
-func (s *server) oidcHTTPClient() *http.Client {
+func (s *authAPI) oidcHTTPClient() *http.Client {
 	s.oidcClientOnce.Do(func() {
 		tr := &http.Transport{
 			Proxy:                 nil,
@@ -142,7 +144,7 @@ func discoveryKind(err error) string {
 // discover returns the provider's runtime, from the cache when fresh. The
 // discovered issuer must equal the configured one (go-oidc), and every
 // endpoint must be https (or loopback http).
-func (s *server) discover(ctx context.Context, p auth.OIDCProvider) (oidcRuntime, error) {
+func (s *authAPI) discover(ctx context.Context, p auth.OIDCProvider) (oidcRuntime, error) {
 	key := oidcCacheKey(p)
 	s.oidcRuntimes.mu.Lock()
 	rt, ok := s.oidcRuntimes.m[p.ID]
@@ -215,7 +217,7 @@ func oidcErrorKind(err error) string {
 }
 
 // oauthConfig is the authorization code configuration of a provider.
-func (s *server) oauthConfig(p auth.OIDCProvider, rt oidcRuntime, secret string) *oauth2.Config {
+func (s *authAPI) oauthConfig(p auth.OIDCProvider, rt oidcRuntime, secret string) *oauth2.Config {
 	scopes := strings.Fields(oidcScopesAlways + " " + p.Scopes)
 	return &oauth2.Config{
 		ClientID:     p.ClientID,
@@ -228,7 +230,7 @@ func (s *server) oauthConfig(p auth.OIDCProvider, rt oidcRuntime, secret string)
 
 // oidcRedirectURI is QINQIN_PUBLIC_URL + the callback path, "" when the
 // public address cannot carry provider sign-ins.
-func (s *server) oidcRedirectURI() string {
+func (s *authAPI) oidcRedirectURI() string {
 	if _, _, reason := s.oidcAddress(); reason != "" {
 		return ""
 	}
@@ -238,7 +240,7 @@ func (s *server) oidcRedirectURI() string {
 // oidcAddress checks QINQIN_PUBLIC_URL for provider sign-ins (the mail
 // settings' address is never used: the redirect URI is registered at the
 // provider and must not move at run time). Same rule as passkeys.
-func (s *server) oidcAddress() (origin, host, reason string) {
+func (s *authAPI) oidcAddress() (origin, host, reason string) {
 	if s.publicURL == "" {
 		return "", "", "no_public_url"
 	}

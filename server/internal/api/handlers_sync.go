@@ -14,11 +14,8 @@ import (
 // (handleSyncPullV2). The legacy streaming form (?cursor=, v0.3.x web
 // shells) was removed in #198: any request without v=2 is 404 not_found.
 // Authenticated.
-func (s *server) handleSyncPull(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r)
-	if p == nil {
-		return
-	}
+func (s *studyAPI) handleSyncPull(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	if r.URL.Query().Get("v") != "2" {
 		writeError(w, http.StatusNotFound, "not_found", "The pull is GET /api/sync/pull?v=2 (docs/contracts/sync/); the legacy form was removed.")
 		return
@@ -86,11 +83,8 @@ func writeStoredUnreadable(w http.ResponseWriter) {
 // typed rows are last-write-wins. A malformed item is 400, a foreign or
 // unknown workspace is 404, and then nothing in the
 // push is applied; an item above 256 KiB is 413. Authenticated.
-func (s *server) handleSyncPush(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleSyncPush(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	// Counted once signed in: "client_error" unless the push is applied.
 	outcome, items := "client_error", 0
 	defer func() { metrics.SyncRound("push", outcome, items) }()

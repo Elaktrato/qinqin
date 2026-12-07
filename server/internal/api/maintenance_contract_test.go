@@ -61,19 +61,19 @@ func TestMaintenanceContract(t *testing.T) {
 		t.Fatalf("limits %+v differ from the package's", c.Limits)
 	}
 	for _, v := range c.Env.On {
-		if f, err := maintenance.FromEnv(func(string) string { return v }); f == nil || err != nil {
+		if f, err := maintenance.ParseForced(v, ""); f == nil || err != nil {
 			t.Errorf("env %q: %v %v; want forced", v, f, err)
 		}
 	}
 	for _, v := range c.Env.Off {
-		if f, err := maintenance.FromEnv(func(string) string { return v }); f != nil || err != nil {
+		if f, err := maintenance.ParseForced(v, ""); f != nil || err != nil {
 			t.Errorf("env %q: %v %v; want not forced", v, f, err)
 		}
 	}
 
 	s, h, _, a, _ := newGateServerFresh(t)
 	now := time.Date(2026, 12, 2, 10, 0, 0, 0, time.UTC)
-	s.clock = func() time.Time { return now }
+	s.test.clock = func() time.Time { return now }
 	on := c.Status.On
 	until, _ := time.Parse(time.RFC3339, *on.Until)
 	if _, err := s.maint.sw.Set(context.Background(), maintenance.Actor{Name: "test"}, maintenance.Change{Active: true, Message: on.Message, Until: until}); err != nil {

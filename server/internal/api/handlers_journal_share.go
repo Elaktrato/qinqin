@@ -172,11 +172,8 @@ func (s *server) tellThroughReminderChannels(ctx context.Context, userID int64) 
 
 // handleGetEntryShare serves GET /api/journal/entries/{id}/share?workspace=:
 // {share: … | null}, the caller's own entry's audience.
-func (s *server) handleGetEntryShare(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleGetEntryShare(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	ws, ok := s.requiredWorkspace(w, r, u.ID)
 	if !ok {
 		return
@@ -198,11 +195,8 @@ func (s *server) handleGetEntryShare(w http.ResponseWriter, r *http.Request) {
 // (empty lists stop sharing: {share: null}). A person who is not the
 // caller's friend in reach, or a group the caller is not an active member
 // of, is 404.
-func (s *server) handlePutEntryShare(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handlePutEntryShare(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	ws, ok := s.requiredWorkspace(w, r, u.ID)
 	if !ok {
 		return
@@ -282,11 +276,8 @@ func (s *server) handlePutEntryShare(w http.ResponseWriter, r *http.Request) {
 // handleDeleteEntryShare serves DELETE /api/journal/entries/{id}/share?workspace=:
 // ends the share with its comments and corrections (204; 404 when the
 // entry is not shared).
-func (s *server) handleDeleteEntryShare(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleDeleteEntryShare(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	ws, ok := s.requiredWorkspace(w, r, u.ID)
 	if !ok {
 		return
@@ -301,11 +292,8 @@ func (s *server) handleDeleteEntryShare(w http.ResponseWriter, r *http.Request) 
 // handleSharedJournal serves GET /api/journal/shared: {withMe, mine}, the
 // entries others shared with the caller (owners out of reach left out) and
 // the caller's own shares.
-func (s *server) handleSharedJournal(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleSharedJournal(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	ctx, st := r.Context(), s.shareStore()
 	if err := st.Prune(ctx); err != nil {
 		writeInternal(w, r)
@@ -335,11 +323,8 @@ func (s *server) handleSharedJournal(w http.ResponseWriter, r *http.Request) {
 // handleSharedEntry serves GET /api/journal/shared/{id}: the entry as it is
 // now, its peer corrections (with replies) and its comments (with replies);
 // people out of the caller's reach are left out.
-func (s *server) handleSharedEntry(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleSharedEntry(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	sh, ok := s.openShare(w, r, u)
 	if !ok {
 		return
@@ -382,11 +367,8 @@ func (s *server) writeSharedEntry(w http.ResponseWriter, r *http.Request, u *mod
 
 // handleShareComment serves POST /api/journal/shared/{id}/comments
 // {text, replyTo?}: 201 with the comment.
-func (s *server) handleShareComment(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleShareComment(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in struct {
 		Text    string `json:"text"`
 		ReplyTo int64  `json:"replyTo"`
@@ -438,11 +420,8 @@ func (s *server) handleShareComment(w http.ResponseWriter, r *http.Request) {
 // handleShareCorrection serves POST /api/journal/shared/{id}/corrections
 // {start, end, textHash, correction, explanation, kind}: 201 with the
 // correction; 409 entry_changed for a stale textHash.
-func (s *server) handleShareCorrection(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleShareCorrection(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in journalshare.CorrectionInput
 	if !decodeBody(w, r, &in, maxShareBody, true) {
 		return
@@ -470,11 +449,8 @@ func (s *server) handleShareCorrection(w http.ResponseWriter, r *http.Request) {
 // handleDecideCorrection serves PUT /api/journal/shared/{id}/corrections/{commentId}
 // {status}: the entry's author accepts, dismisses or reopens a peer
 // correction (anyone else: 404).
-func (s *server) handleDecideCorrection(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleDecideCorrection(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in struct {
 		Status string `json:"status"`
 	}
@@ -523,11 +499,8 @@ func (s *server) ownShare(w http.ResponseWriter, r *http.Request, u *model.User)
 // handleDeleteShareComment serves DELETE /api/journal/shared/{id}/comments/{commentId}:
 // the caller's own comment, reply or correction, or any on their own share
 // (with its replies); 204.
-func (s *server) handleDeleteShareComment(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleDeleteShareComment(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "shared entry")
 	if !ok {
 		return
@@ -549,11 +522,8 @@ func (s *server) handleDeleteShareComment(w http.ResponseWriter, r *http.Request
 
 // handleShareNotices serves GET /api/journal/shared/notices: the caller's
 // unseen notices from people in reach.
-func (s *server) handleShareNotices(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleShareNotices(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	list, err := s.shareStore().Notices(r.Context(), u.ID)
 	if err != nil {
 		writeInternal(w, r)
@@ -572,11 +542,8 @@ func (s *server) handleShareNotices(w http.ResponseWriter, r *http.Request) {
 
 // handleSeeShareNotices serves POST /api/journal/shared/notices/seen
 // {ids?}: marks the listed notices (or all) seen; 204.
-func (s *server) handleSeeShareNotices(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleSeeShareNotices(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in struct {
 		IDs []int64 `json:"ids"`
 	}

@@ -2,7 +2,6 @@ package api
 
 import (
 	"net/http"
-	"os"
 
 	"qinqin/internal/dashboard"
 	"qinqin/internal/doctor"
@@ -67,10 +66,7 @@ func counter(name string, labels map[string]string) int64 { return int64(metrics
 // handleAdminDashboard serves GET /api/admin/dashboard?days=30|90 (#338):
 // server-wide totals only, never a per-user value or a name.
 // Administrators only (anonymous 401, others 403), no tokens, no-store.
-func (s *server) handleAdminDashboard(w http.ResponseWriter, r *http.Request) {
-	if s.requireStorageAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleAdminDashboard(w http.ResponseWriter, r *http.Request) {
 	days, ok := dashboard.ParseDays(r.URL.Query().Get("days"))
 	if !ok {
 		writeError(w, http.StatusBadRequest, "bad_request", "days must be 30 or 90.")
@@ -125,7 +121,7 @@ func (s *server) handleAdminDashboard(w http.ResponseWriter, r *http.Request) {
 
 	// The Health section's quick checks: their counts only.
 	s.health.run.Lock()
-	hr := doctor.Run(ctx, doctor.Env{DB: s.db, DataDir: s.dataDir, Roots: s.packRoots, Getenv: os.Getenv,
+	hr := doctor.Run(ctx, doctor.Env{DB: s.db, DataDir: s.dataDir, Roots: s.packRoots, Settings: s.doctorSet,
 		Now: s.now, Mode: doctor.Quick, Request: s.requestView(r)})
 	s.health.run.Unlock()
 	if ctx.Err() != nil {

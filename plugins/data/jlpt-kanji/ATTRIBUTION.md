@@ -7,7 +7,7 @@ an unofficial reconstruction. This pack follows the one most learning tools
 use, Jonathan Waller's, and fills its gaps.
 
 Levels: Jonathan Waller's JLPT Resources (tanos.co.uk),
-https://www.tanos.co.uk/jlpt/, licensed CC BY. Waller's site states
+https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, licensed CC BY. Waller's site states
 (snapshot of 2025-11-14,
 https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/):
 "Everything on this site (that I'm not selling), is licenced under Creative

@@ -6,6 +6,8 @@ Status: the APK comes with each release (from v0.7.0), for sideloading. It is bu
 
 ## Install
 
+The app needs Android 8.0 or newer. Releases up to v0.10.1 also install on Android 7.0 and 7.1; later ones do not (Capacitor 9, which the shell is built on, needs Android 8.0).
+
 1. On the [releases page](https://github.com/Elaktrato/qinqin/releases) open the release you want and download `qinqin-<version>.apk` and `qinqin-<version>.apk.sha256`.
 2. Check the download. On a computer, with both files in one folder:
 
@@ -69,3 +71,19 @@ Study reminders are optional and off until you turn them on (Settings → Notifi
 ## For the person running the server
 
 See [Reverse proxy](Admin-proxy-and-rate-limiting#the-android-app) for what a proxy must allow, and [record 0010](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0010-android-shell-and-native-bridge.md) for how the shell works.
+
+## Checking a new build
+
+Before a build with a new toolchain (Capacitor, the Android Gradle Plugin, Gradle, the SDK levels) is merged, the owner installs its debug APK on a real phone and checks, in this order:
+
+1. First run: enter the server address, **Continue** shows the server's version, **Open qinqin** opens it.
+2. Sign in.
+3. A study session: a few cards, then the summary.
+4. A reminder fires at its time, and again after the phone restarted (turn one on for a few minutes ahead, then restart).
+5. Tapping the notification opens the app.
+6. Sharing text from another app into qinqin.
+7. Saving a file (an export) and opening it again.
+8. The back gesture: back inside the app, and out of it from the first page.
+9. Light and dark: the page and the system bars follow the theme.
+
+The emulator workflow (`android-emulator.yml`) covers the offline start and a study session; this list is what only a phone shows. Building from source: [Development](Development#android-app).

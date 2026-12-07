@@ -67,6 +67,9 @@ user, in Settings → Data, when their groups allow `importDictionaries`, `group
 | `DELETE /api/groups/{id}/dictionaries/{dictId}` | the group's group admins | 204; another group's: 404 |
 | `GET /api/admin/dictionaries/scoped` | server admin | `{dictionaries: [{id, scope, name, language, bytes, updatedAt, userId, username \| groupId, groupName}]}`, largest first: **metadata only** |
 
+The answers of these routes, as a live server gives them: `scopes-api.json` (#419; Go:
+`server/internal/api/contract_dictionary_test.go`; web: `apps/web/src/lib/api/dictionaries.contract.test.ts`).
+
 **The read-back (#366 part 2, a dry run):** `…/dictionaries/check` takes the same upload as the import (multipart
 `pack`, field `language` first, optional) and reads it as the import does — a plain Yomitan zip, at most 256 MiB
 unpacked, the index, the tags and every term and kanji row parsed — then answers what the import would install:

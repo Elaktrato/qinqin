@@ -22,7 +22,7 @@ type lemmaPackBody struct {
 // handleListLemmaPacks serves GET /api/lemma-packs (#176) with every live
 // lemmatizer rule-table pack's credits, by pack id. Public shared data, like
 // /api/component-packs.
-func (s *server) handleListLemmaPacks(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleListLemmaPacks(w http.ResponseWriter, r *http.Request) {
 	list, err := lemmapack.List(r.Context(), s.db)
 	if err != nil {
 		log.Printf("lemma-packs: %v", err)

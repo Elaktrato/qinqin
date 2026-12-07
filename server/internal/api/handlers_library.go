@@ -82,11 +82,8 @@ func epubLanguage(tag string) string {
 // the epub's dc:language, or the "language" form field only when the
 // epub declares none; it must be zh or ja and the workspace's (422
 // otherwise).
-func (s *server) handleUploadBook(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleUploadBook(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	up, err := intake.Receive(w, r, intake.Epub, "")
 	if err != nil {
 		writeUploadError(w, r, err)
@@ -169,11 +166,8 @@ func (s *server) handleUploadBook(w http.ResponseWriter, r *http.Request) {
 // handleListBooks serves GET /api/library/books?workspace=<id>: the
 // books of one of the caller's workspaces (404 when it is not the
 // caller's), or of all the caller's workspaces without the parameter.
-func (s *server) handleListBooks(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleListBooks(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	store := s.library()
 	var workspaceID int64
 	if r.URL.Query().Has("workspace") {
@@ -200,11 +194,8 @@ func (s *server) handleListBooks(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleGetBook serves GET /api/library/books/{id}.
-func (s *server) handleGetBook(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleGetBook(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := bookID(w, r)
 	if !ok {
 		return
@@ -218,11 +209,8 @@ func (s *server) handleGetBook(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleGetChapter serves GET /api/library/books/{id}/chapters/{n}.
-func (s *server) handleGetChapter(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleGetChapter(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := bookID(w, r)
 	if !ok {
 		return
@@ -242,11 +230,8 @@ func (s *server) handleGetChapter(w http.ResponseWriter, r *http.Request) {
 
 // handleSetBookPosition serves PUT /api/library/books/{id}/position
 // with the body {"position": string}.
-func (s *server) handleSetBookPosition(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleSetBookPosition(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := bookID(w, r)
 	if !ok {
 		return
@@ -266,11 +251,8 @@ func (s *server) handleSetBookPosition(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleDeleteBook serves DELETE /api/library/books/{id}.
-func (s *server) handleDeleteBook(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleDeleteBook(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := bookID(w, r)
 	if !ok {
 		return

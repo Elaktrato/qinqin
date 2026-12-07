@@ -38,13 +38,13 @@ type secrets struct {
 	previousInvalid bool
 }
 
-func parseSecrets(getenv func(string) string) secrets {
-	raw, state := secretbox.ParseSecret(getenv("QINQIN_SECRET"))
+func parseSecrets(set Settings) secrets {
+	raw, state := secretbox.ParseSecret(set.Secret)
 	s := secrets{state: state}
 	if state == secretbox.SecretOK {
 		s.cur = secretbox.NewSealer(raw)
 	}
-	if p := getenv("QINQIN_SECRET_PREVIOUS"); p != "" {
+	if p := set.SecretPrevious; p != "" {
 		if prev, ps := secretbox.ParseSecret(p); ps == secretbox.SecretOK {
 			s.prev = secretbox.NewSealer(prev)
 		} else {
@@ -100,7 +100,7 @@ func fingerprints(ctx context.Context, db *sql.DB, s secrets) (current, previous
 }
 
 func checkSettings(ctx context.Context, env Env, r *Report) {
-	sec := parseSecrets(env.getenv)
+	sec := parseSecrets(env.Settings)
 	check(r, CheckSecret, "", nil, func(c *collector) error {
 		switch sec.state {
 		case secretbox.SecretMissing:
@@ -133,7 +133,7 @@ func checkSettings(ctx context.Context, env Env, r *Report) {
 	})
 
 	store := &mail.Store{DB: env.DB, Current: sec.cur, Previous: sec.prev,
-		Policy: netguard.GuardPolicy{AllowPrivate: truthy(env.getenv("QINQIN_SMTP_ALLOW_PRIVATE"))}}
+		Policy: netguard.GuardPolicy{AllowPrivate: truthy(env.Settings.SMTPAllowPrivate)}}
 	cfg, cfgErr := store.Load(ctx)
 	check(r, CheckMail, "", nil, func(c *collector) error {
 		if cfgErr != nil {

@@ -177,12 +177,12 @@ func hashBinding(b string) string {
 }
 
 // providers is the provider store of this server.
-func (s *server) providers() *auth.OIDCProviders {
+func (s *authAPI) providers() *auth.OIDCProviders {
 	return &auth.OIDCProviders{DB: s.db, Current: s.sealCur, Previous: s.sealPrev}
 }
 
 // oidcAvailable reports whether provider sign-ins can be offered at all.
-func (s *server) oidcAvailable() bool { return s.oidcRedirectURI() != "" }
+func (s *authAPI) oidcAvailable() bool { return s.oidcRedirectURI() != "" }
 
 // publicProviders is what the sign-in page shows: the enabled providers.
 type publicProvider struct {
@@ -190,7 +190,7 @@ type publicProvider struct {
 	Name string `json:"name"`
 }
 
-func (s *server) publicProviders(ctx context.Context) ([]publicProvider, error) {
+func (s *authAPI) publicProviders(ctx context.Context) ([]publicProvider, error) {
 	out := []publicProvider{}
 	if !s.oidcAvailable() {
 		return out, nil
@@ -213,7 +213,7 @@ func writeOIDCUnavailable(w http.ResponseWriter) {
 
 // enabledProvider loads the enabled provider of the {slug} path value;
 // false: 404 or 409 written.
-func (s *server) enabledProvider(w http.ResponseWriter, r *http.Request) (auth.OIDCProvider, bool) {
+func (s *authAPI) enabledProvider(w http.ResponseWriter, r *http.Request) (auth.OIDCProvider, bool) {
 	p, err := s.providers().BySlug(r.Context(), r.PathValue("slug"))
 	if errors.Is(err, auth.ErrOIDCProviderNotFound) || (err == nil && !p.Enabled) {
 		writeError(w, http.StatusNotFound, "not_found", "No such sign-in provider.")
@@ -232,7 +232,7 @@ func (s *server) enabledProvider(w http.ResponseWriter, r *http.Request) (auth.O
 
 // beginFlow discovers the provider and answers the authorization URL and
 // the binding secret.
-func (s *server) beginFlow(w http.ResponseWriter, r *http.Request, p auth.OIDCProvider, e oidcEntry) {
+func (s *authAPI) beginFlow(w http.ResponseWriter, r *http.Request, p auth.OIDCProvider, e oidcEntry) {
 	rt, err := s.discover(r.Context(), p)
 	if err != nil {
 		log.Printf("oidc: discovery of provider %q failed: %s", p.Slug, discoveryKind(err))
@@ -268,7 +268,7 @@ func (s *server) beginFlow(w http.ResponseWriter, r *http.Request, p auth.OIDCPr
 // handleOIDCStart serves POST /api/auth/oidc/{slug}/start {invite?,
 // return?}: a sign-in (or sign-up) with the provider. Public; the
 // oidc-start bucket.
-func (s *server) handleOIDCStart(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleOIDCStart(w http.ResponseWriter, r *http.Request) {
 	client := anonCeremonyClientKey(s.clientIP(r))
 	if !s.oidcStartAllowed(w, client) {
 		return
@@ -300,7 +300,7 @@ func (s *server) handleOIDCStart(w http.ResponseWriter, r *http.Request) {
 	s.beginFlow(w, r, p, oidcEntry{purpose: oidcLogin, client: client, invite: req.Invite, appReturn: req.Return == "app"})
 }
 
-func (s *server) oidcStartAllowed(w http.ResponseWriter, key string) bool {
+func (s *authAPI) oidcStartAllowed(w http.ResponseWriter, key string) bool {
 	if ok, retry := s.authLimiter("oidc-start").Allow(key); !ok {
 		s.logThrottled("oidc-start")
 		writeRateLimited(w, retry)
@@ -312,7 +312,7 @@ func (s *server) oidcStartAllowed(w http.ResponseWriter, key string) bool {
 // handleOIDCLinkStart serves POST /api/account/oidc/{slug}/link {password?,
 // code?, passkeyConfirmation?, providerConfirmation?}: re-authentication,
 // then a flow that links the provider account to the caller.
-func (s *server) handleOIDCLinkStart(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleOIDCLinkStart(w http.ResponseWriter, r *http.Request) {
 	p := s.requireTokenManager(w, r)
 	if p == nil {
 		return
@@ -345,7 +345,7 @@ func (s *server) handleOIDCLinkStart(w http.ResponseWriter, r *http.Request) {
 // handleOIDCConfirmStart serves POST /api/account/oidc/{slug}/confirm {}: a
 // fresh sign-in at a provider linked to the caller, which becomes a
 // confirmation of a sensitive action.
-func (s *server) handleOIDCConfirmStart(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleOIDCConfirmStart(w http.ResponseWriter, r *http.Request) {
 	p := s.requireTokenManager(w, r)
 	if p == nil {
 		return
@@ -367,7 +367,7 @@ func (s *server) handleOIDCConfirmStart(w http.ResponseWriter, r *http.Request) 
 	s.beginFlow(w, r, prov, oidcEntry{purpose: oidcConfirm, userID: p.User.ID, sessionID: p.SessionID})
 }
 
-func (s *server) linkOf(ctx context.Context, userID, providerID int64) (auth.OIDCLink, error) {
+func (s *authAPI) linkOf(ctx context.Context, userID, providerID int64) (auth.OIDCLink, error) {
 	links, err := auth.ListOIDCLinks(ctx, s.db, userID)
 	if err != nil {
 		return auth.OIDCLink{}, err
@@ -403,7 +403,7 @@ func (c oidcClaims) verified() bool {
 // handleOIDCCallback serves GET /api/auth/oidc/callback?state&code: the
 // provider's redirect. It answers with a redirect to the web app: the
 // handoff (or an error code) in the fragment, which no server sees.
-func (s *server) handleOIDCCallback(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleOIDCCallback(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	base := strings.TrimRight(s.publicURL, "/")
 	fail := func(dest, code string) {
@@ -459,7 +459,7 @@ func (s *server) handleOIDCCallback(w http.ResponseWriter, r *http.Request) {
 	s.redirectFragment(w, dest+"#oidc="+url.QueryEscape(handoff))
 }
 
-func (s *server) redirectFragment(w http.ResponseWriter, to string) {
+func (s *authAPI) redirectFragment(w http.ResponseWriter, to string) {
 	w.Header().Set("Cache-Control", "no-store")
 	w.Header().Set("Referrer-Policy", "no-referrer")
 	w.Header().Set("Location", to)
@@ -470,7 +470,7 @@ func (s *server) redirectFragment(w http.ResponseWriter, to string) {
 // ID token: signature, issuer, audience, expiry (go-oidc), the authorized
 // party, the nonce, and for a confirmation a fresh auth_time. It returns
 // the handoff, or a failure kind for the log (never a token or a claim).
-func (s *server) finishCode(ctx context.Context, prov auth.OIDCProvider, flow oidcEntry, code string) (oidcEntry, string) {
+func (s *authAPI) finishCode(ctx context.Context, prov auth.OIDCProvider, flow oidcEntry, code string) (oidcEntry, string) {
 	rt, err := s.discover(ctx, prov)
 	if err != nil {
 		return oidcEntry{}, "discovery"
@@ -533,7 +533,7 @@ func (s *server) finishCode(ctx context.Context, prov auth.OIDCProvider, flow oi
 // deviceName?}: the client that started the flow finishes it. A sign-in
 // answers like a password sign-in; a link {status: "linked"}; a
 // confirmation {status: "confirmed", confirmation}.
-func (s *server) handleOIDCComplete(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleOIDCComplete(w http.ResponseWriter, r *http.Request) {
 	if _, ok := s.clientTake(w, r, "sign-in attempts"); !ok {
 		return
 	}
@@ -584,7 +584,7 @@ func (s *server) handleOIDCComplete(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func (s *server) completeLink(w http.ResponseWriter, r *http.Request, p *auth.Principal, prov auth.OIDCProvider, h oidcEntry) {
+func (s *authAPI) completeLink(w http.ResponseWriter, r *http.Request, p *auth.Principal, prov auth.OIDCProvider, h oidcEntry) {
 	// complete is a sign-in step for maintenance (#340); a link is a write.
 	if refused, err := s.signInRefused(r.Context(), p.User); err != nil {
 		writeInternal(w, r)
@@ -611,7 +611,7 @@ func (s *server) completeLink(w http.ResponseWriter, r *http.Request, p *auth.Pr
 	}
 }
 
-func (s *server) completeConfirm(w http.ResponseWriter, r *http.Request, p *auth.Principal, prov auth.OIDCProvider, h oidcEntry) {
+func (s *authAPI) completeConfirm(w http.ResponseWriter, r *http.Request, p *auth.Principal, prov auth.OIDCProvider, h oidcEntry) {
 	uid, _, err := auth.OIDCLinkBySubject(r.Context(), s.db, prov.ID, h.subject)
 	if errors.Is(err, auth.ErrOIDCLinkNotFound) || (err == nil && uid != p.User.ID) {
 		writeError(w, http.StatusForbidden, "oidc_wrong_account", "Confirm with the provider account that is linked to your qinqin account.")
@@ -639,7 +639,7 @@ func (s *server) completeConfirm(w http.ResponseWriter, r *http.Request, p *auth
 // session; false: 403 confirmation_invalid written. twoFactor: the provider
 // is trusted for two-step sign-in.
 func (s *server) takeProviderConfirmation(w http.ResponseWriter, p *auth.Principal, token string) (twoFactor, ok bool) {
-	e, ok := s.oidcFlows.take(s.now(), oidcKindConfirmed, token)
+	e, ok := s.authArea.oidcFlows.take(s.now(), oidcKindConfirmed, token)
 	if !ok || e.userID != p.User.ID || e.sessionID != p.SessionID {
 		writeError(w, http.StatusForbidden, "confirmation_invalid", "The confirmation has expired or was already used. Confirm again.")
 		return false, false
@@ -650,7 +650,7 @@ func (s *server) takeProviderConfirmation(w http.ResponseWriter, p *auth.Princip
 // completeLogin signs in the linked account, or creates one when the
 // registration mode and the provider allow it. An email never finds an
 // account.
-func (s *server) completeLogin(w http.ResponseWriter, r *http.Request, prov auth.OIDCProvider, h oidcEntry, deviceName string) {
+func (s *authAPI) completeLogin(w http.ResponseWriter, r *http.Request, prov auth.OIDCProvider, h oidcEntry, deviceName string) {
 	device := deviceName
 	if device == "" {
 		device = auth.DeviceLabel(r.UserAgent())
@@ -693,7 +693,7 @@ func (s *server) completeLogin(w http.ResponseWriter, r *http.Request, prov auth
 
 // oidcSession answers a provider sign-in of u: complete when the provider
 // is trusted for two-step sign-in, else qinqin's own plan.
-func (s *server) oidcSession(w http.ResponseWriter, r *http.Request, prov auth.OIDCProvider, u model.User, device string) {
+func (s *authAPI) oidcSession(w http.ResponseWriter, r *http.Request, prov auth.OIDCProvider, u model.User, device string) {
 	plan := signInPlan{}
 	if !prov.TrustMFA {
 		var err error
@@ -740,13 +740,13 @@ func (s *server) oidcSession(w http.ResponseWriter, r *http.Request, prov auth.O
 // need the provider's subject stored for the link at approval, a new
 // column and an approval path for links; refusing is the smaller safe
 // change). Wiring it later: submit through auth.SubmitRegistration here.
-func (s *server) newAccountHold(ctx context.Context, source string) (bool, error) {
+func (s *authAPI) newAccountHold(ctx context.Context, source string) (bool, error) {
 	return false, nil
 }
 
 // oidcSignUp creates an account for an unlinked provider subject when the
 // instance and the provider allow new accounts.
-func (s *server) oidcSignUp(w http.ResponseWriter, r *http.Request, prov auth.OIDCProvider, h oidcEntry, device string) {
+func (s *authAPI) oidcSignUp(w http.ResponseWriter, r *http.Request, prov auth.OIDCProvider, h oidcEntry, device string) {
 	notLinked := func() {
 		writeError(w, http.StatusForbidden, "oidc_not_linked", "No qinqin account is linked to this provider account. Sign in another way and link it under Settings, Account.")
 	}

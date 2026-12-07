@@ -8,7 +8,7 @@ pack takes the one most learning tools use, Jonathan Waller's, and
 qinqin's estimate fills in the words it does not list.
 
 Base levels: Jonathan Waller's JLPT Resources (tanos.co.uk),
-https://www.tanos.co.uk/jlpt/, licensed CC BY. Waller's site states
+https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, licensed CC BY. Waller's site states
 (snapshot of 2025-11-14,
 https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/):
 "Everything on this site (that I'm not selling), is licenced under Creative
@@ -28,7 +28,7 @@ written for it:
   https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project,
   CC BY-SA 4.0 (EDRDG licence statement: https://www.edrdg.org/edrdg/licence.html);
 - the approximate JLPT kanji levels (`jlpt-kanji`, version openjlpt@0d1d341+kanjidic2@2026-11-11):
-  Jonathan Waller's JLPT Resources (tanos.co.uk, https://www.tanos.co.uk/jlpt/,
+  Jonathan Waller's JLPT Resources (tanos.co.uk, https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/,
   CC BY) via OpenJLPT (https://github.com/evanclan/OpenJLPT, CC BY-SA 4.0),
   with gap fill from KANJIDIC2 (CC BY-SA 4.0, EDRDG);
 - the jōyō kanji (`joyo-grades`, version kanjidic2@2026-315, from KANJIDIC2, CC BY-SA 4.0, EDRDG);

@@ -16,11 +16,8 @@ const (
 // (docs/contracts/conjugation/): each drilled Japanese verb or adjective with
 // its class, families and forms, in first-occurrence order; other entries
 // are absent. The caller's own entry patch applies, nobody else's.
-func (s *server) handleConjugationWords(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleConjugationWords(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req struct {
 		IDs []int64 `json:"ids"`
 	}

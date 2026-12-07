@@ -294,7 +294,7 @@ func decodingRoutes(t *testing.T) []string {
 			name, recv := fd.Name.Name, ""
 			if fd.Recv != nil && len(fd.Recv.List) == 1 && len(fd.Recv.List[0].Names) == 1 {
 				if star, ok := fd.Recv.List[0].Type.(*ast.StarExpr); ok {
-					if id, ok := star.X.(*ast.Ident); ok && id.Name == "server" {
+					if id, ok := star.X.(*ast.Ident); ok && apiReceivers[id.Name] {
 						name, recv = "s."+name, fd.Recv.List[0].Names[0].Name
 					}
 				}
@@ -498,3 +498,7 @@ func declared(path string, union map[string]any) map[string]any {
 	}
 	return union
 }
+
+// apiReceivers are the receiver types of the handlers and their helpers:
+// the server and its areas (#417), which embed it, so one "s." name space.
+var apiReceivers = map[string]bool{"server": true, "authAPI": true, "adminAPI": true, "socialAPI": true, "studyAPI": true, "dictAPI": true}

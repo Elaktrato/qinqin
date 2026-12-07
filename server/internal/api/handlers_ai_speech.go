@@ -31,11 +31,8 @@ var speechLang = regexp.MustCompile(`^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8}){0,3}$`)
 // Otherwise one speech call (the limiter's speech lane: 200 an hour, one in
 // flight) makes it with the caller's key for that provider; it is stored,
 // evicting the least recently used clips over 200 MB, and answered (miss).
-func (s *server) handleAISpeak(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleAISpeak(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in struct {
 		Text     *string `json:"text"`
 		Lang     *string `json:"lang"`
@@ -144,11 +141,8 @@ func writeSpeech(w http.ResponseWriter, mediaType string, audio []byte, cache st
 }
 
 // handleAISpeechUsage serves GET /api/ai/speech: the caller's cache.
-func (s *server) handleAISpeechUsage(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleAISpeechUsage(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	bytes, clips, err := s.speech.Usage(r.Context(), u.ID)
 	if err != nil {
 		writeInternal(w, r)
@@ -159,11 +153,8 @@ func (s *server) handleAISpeechUsage(w http.ResponseWriter, r *http.Request) {
 
 // handleAISpeechClear serves DELETE /api/ai/speech: the caller's clips go,
 // rows and files (204).
-func (s *server) handleAISpeechClear(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleAISpeechClear(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	if err := s.speech.Clear(r.Context(), u.ID); err != nil {
 		log.Printf("ai speech: clear the cache of user %d: %v", u.ID, err)
 		writeInternal(w, r)

@@ -14,10 +14,14 @@ import (
 // or lists tokens). Nothing here logs; the token string leaves the server
 // once, in the create answer.
 
-// requireTokenManager is requirePrincipal for the token routes: a full
-// session, never an access token (tokenGate refuses one first; this holds
-// even if a row were marked).
-func (s *server) requireTokenManager(w http.ResponseWriter, r *http.Request) *auth.Principal {
+// requireTokenManager is the caller of the routes that manage credentials
+// (tokens, passkeys, linked accounts): a person's full session, never an
+// access token. Behind the router it reads the principal the route's access
+// let through and refuses a token itself, whatever the row's token rule
+// says (the token gate refuses one first on these noTok rows); the public
+// provider completion calls it for its link and confirm steps, where it
+// also answers 401 or the restriction's 403.
+func (s *authAPI) requireTokenManager(w http.ResponseWriter, r *http.Request) *auth.Principal {
 	p := s.requirePrincipal(w, r)
 	if p != nil && p.ViaToken() {
 		writeError(w, http.StatusForbidden, "token_not_allowed", "Access tokens cannot be used on this route.")
@@ -46,7 +50,7 @@ type tokenCreateBody struct {
 // current code from a user with an authenticator (403 code_invalid), creations
 // spend the pat-create budget, and the answer is 201 {token, accessToken}
 // with Cache-Control: no-store.
-func (s *server) handleCreateToken(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleCreateToken(w http.ResponseWriter, r *http.Request) {
 	p := s.requireTokenManager(w, r)
 	if p == nil {
 		return
@@ -118,7 +122,7 @@ func (s *server) handleCreateToken(w http.ResponseWriter, r *http.Request) {
 }
 
 // createToken mints the token once the caller is re-authenticated.
-func (s *server) createToken(w http.ResponseWriter, r *http.Request, p *auth.Principal, treq auth.TokenRequest) {
+func (s *authAPI) createToken(w http.ResponseWriter, r *http.Request, p *auth.Principal, treq auth.TokenRequest) {
 	token, info, err := auth.CreateToken(r.Context(), s.db, p.User.ID, treq)
 	switch {
 	case errors.Is(err, auth.ErrWorkspaceNotFound):
@@ -159,7 +163,7 @@ func writeTokenRequestError(w http.ResponseWriter, err error) bool {
 // handleListTokens serves GET /api/account/tokens: the caller's tokens,
 // newest first, never a token or a hash, with the server's token lifetime
 // (defaultDays, maxDays) for the create form.
-func (s *server) handleListTokens(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleListTokens(w http.ResponseWriter, r *http.Request) {
 	p := s.requireTokenManager(w, r)
 	if p == nil {
 		return
@@ -175,7 +179,7 @@ func (s *server) handleListTokens(w http.ResponseWriter, r *http.Request) {
 
 // handleRevokeToken serves DELETE /api/account/tokens/{id} (204); unknown
 // and other users' ids are 404.
-func (s *server) handleRevokeToken(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleRevokeToken(w http.ResponseWriter, r *http.Request) {
 	p := s.requireTokenManager(w, r)
 	if p == nil {
 		return
@@ -198,7 +202,7 @@ func (s *server) handleRevokeToken(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleRevokeAllTokens serves DELETE /api/account/tokens: {revoked: n}.
-func (s *server) handleRevokeAllTokens(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleRevokeAllTokens(w http.ResponseWriter, r *http.Request) {
 	p := s.requireTokenManager(w, r)
 	if p == nil {
 		return

@@ -37,10 +37,7 @@ func (s *server) requiredWorkspace(w http.ResponseWriter, r *http.Request, userI
 
 // journalScope is the user and workspace of a journal document route.
 func (s *server) journalScope(w http.ResponseWriter, r *http.Request) (userID, ws int64, ok bool) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return 0, 0, false
-	}
+	u := userOf(r)
 	ws, ok = s.requiredWorkspace(w, r, u.ID)
 	return u.ID, ws, ok
 }
@@ -59,7 +56,7 @@ func answerJournalStoreError(w http.ResponseWriter, r *http.Request, err error) 
 }
 
 // handleListJournalEntries serves GET /api/journal/entries?workspace=.
-func (s *server) handleListJournalEntries(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleListJournalEntries(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -73,7 +70,7 @@ func (s *server) handleListJournalEntries(w http.ResponseWriter, r *http.Request
 }
 
 // handleGetJournalEntry serves GET /api/journal/entries/{id}?workspace=.
-func (s *server) handleGetJournalEntry(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleGetJournalEntry(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -88,7 +85,7 @@ func (s *server) handleGetJournalEntry(w http.ResponseWriter, r *http.Request) {
 
 // handlePutJournalEntry serves PUT /api/journal/entries/{id}?workspace=
 // {date, title, text, source, createdAt?}: the stored entry.
-func (s *server) handlePutJournalEntry(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handlePutJournalEntry(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -115,7 +112,7 @@ func (s *server) handlePutJournalEntry(w http.ResponseWriter, r *http.Request) {
 
 // handleDeleteJournalEntry serves DELETE /api/journal/entries/{id}?workspace=:
 // the entry and its review go; a missing entry is 404.
-func (s *server) handleDeleteJournalEntry(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleDeleteJournalEntry(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -133,7 +130,7 @@ func (s *server) handleDeleteJournalEntry(w http.ResponseWriter, r *http.Request
 
 // handleGetJournalReview serves GET /api/journal/entries/{id}/review?workspace=:
 // {review: … | null}.
-func (s *server) handleGetJournalReview(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleGetJournalReview(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -148,7 +145,7 @@ func (s *server) handleGetJournalReview(w http.ResponseWriter, r *http.Request) 
 
 // handleGetJournalSuggestions serves GET /api/journal/suggestions?workspace=:
 // {suggestions: … | null}.
-func (s *server) handleGetJournalSuggestions(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleGetJournalSuggestions(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -162,7 +159,7 @@ func (s *server) handleGetJournalSuggestions(w http.ResponseWriter, r *http.Requ
 }
 
 // handleGetJournalSettings serves GET /api/journal/settings?workspace=.
-func (s *server) handleGetJournalSettings(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleGetJournalSettings(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -177,7 +174,7 @@ func (s *server) handleGetJournalSettings(w http.ResponseWriter, r *http.Request
 
 // handlePutJournalSettings serves PUT /api/journal/settings?workspace=
 // {guidance, explanationLanguage}.
-func (s *server) handlePutJournalSettings(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handlePutJournalSettings(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return

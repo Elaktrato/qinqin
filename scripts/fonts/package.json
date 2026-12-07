@@ -2,6 +2,9 @@
 	"name": "qinqin-font-pack-tools",
 	"private": true,
 	"description": "Build-time tools of scripts/prepare-font-pack.mjs (never shipped; not a dependency of the app)",
+	"engines": {
+		"node": ">=26 <27"
+	},
 	"devDependencies": {
 		"fontverter": "2.1.0",
 		"subset-font": "2.10.0"

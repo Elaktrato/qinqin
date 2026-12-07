@@ -9,6 +9,7 @@ import (
 	"strings"
 	"testing"
 
+	"qinqin/internal/config"
 	"qinqin/internal/db"
 	"qinqin/internal/dbtest"
 	"qinqin/internal/mail"
@@ -151,12 +152,12 @@ func TestWarnUnreadableSecrets(t *testing.T) {
 	defer sqlDB.Close()
 	var lines []string
 	logf := func(f string, a ...any) { lines = append(lines, fmt.Sprintf(f, a...)) }
-	warnUnreadableSecrets(context.Background(), sqlDB, secretsFromEnv(envOf(map[string]string{"QINQIN_SECRET": b64(100)})), logf)
+	warnUnreadableSecrets(context.Background(), sqlDB, config.LoadSecrets(envOf(map[string]string{"QINQIN_SECRET": b64(100)})), logf)
 	if len(lines) != 1 || !strings.Contains(lines[0], "1 sealed values") {
 		t.Fatalf("lines = %q", lines)
 	}
 	lines = nil
-	warnUnreadableSecrets(context.Background(), sqlDB, secretsFromEnv(envOf(map[string]string{"QINQIN_SECRET": b64(1)})), logf)
+	warnUnreadableSecrets(context.Background(), sqlDB, config.LoadSecrets(envOf(map[string]string{"QINQIN_SECRET": b64(1)})), logf)
 	if len(lines) != 0 {
 		t.Fatalf("lines with the right secret = %q", lines)
 	}

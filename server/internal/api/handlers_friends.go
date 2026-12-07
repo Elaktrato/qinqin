@@ -88,11 +88,8 @@ type friendView struct {
 // handleFriends serves GET /api/friends: the caller's switches, their
 // friends (each with what they share and the pair's goal) and the waiting
 // requests both ways. People out of reach are left out.
-func (s *server) handleFriends(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleFriends(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	ctx, st, now := r.Context(), s.friendsStore(), s.now()
 	sharing, err := st.SharingOf(ctx, u.ID)
 	if err != nil {
@@ -190,11 +187,8 @@ func (s *server) friendViewOf(ctx context.Context, me int64, f friends.Friend, m
 
 // handlePutFriendSharing serves PUT /api/friends/sharing {streak, goal,
 // week, course}: the caller's switches (every member required).
-func (s *server) handlePutFriendSharing(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handlePutFriendSharing(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in struct {
 		Streak *bool `json:"streak"`
 		Goal   *bool `json:"goal"`
@@ -219,11 +213,8 @@ func (s *server) handlePutFriendSharing(w http.ResponseWriter, r *http.Request) 
 // handleFriendCandidates serves GET /api/friends/candidates: the people
 // the caller's groups already show them (their group admins, the members
 // of groups they lead), in reach, not yet friends or asked.
-func (s *server) handleFriendCandidates(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleFriendCandidates(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	list, err := s.friendsStore().Candidates(r.Context(), u.ID)
 	if err != nil {
 		writeInternal(w, r)
@@ -249,11 +240,8 @@ func (s *server) handleFriendCandidates(w http.ResponseWriter, r *http.Request) 
 // happened, so the form never tells whether an account exists, blocked
 // the caller or switched friends off. An id that is not a candidate is
 // 404 (like an unknown id).
-func (s *server) handleFriendRequest(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleFriendRequest(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in struct {
 		UserID *int64  `json:"userId"`
 		Name   *string `json:"name"`
@@ -344,11 +332,8 @@ func (s *server) handleFriendRequest(w http.ResponseWriter, r *http.Request) {
 // handleAcceptFriendRequest serves POST /api/friend-requests/{id}/accept:
 // 204; 404 for a request that is not to the caller (or whose sender is out
 // of reach); 409 friend_limit.
-func (s *server) handleAcceptFriendRequest(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleAcceptFriendRequest(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "request")
 	if !ok {
 		return
@@ -371,11 +356,8 @@ func (s *server) handleAcceptFriendRequest(w http.ResponseWriter, r *http.Reques
 
 // handleDeleteFriendRequest serves DELETE /api/friend-requests/{id}:
 // decline a request to the caller or cancel one of theirs.
-func (s *server) handleDeleteFriendRequest(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleDeleteFriendRequest(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "request")
 	if !ok {
 		return
@@ -389,11 +371,8 @@ func (s *server) handleDeleteFriendRequest(w http.ResponseWriter, r *http.Reques
 
 // handleUnfriend serves DELETE /api/friends/{userId}: always possible,
 // also across a block.
-func (s *server) handleUnfriend(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleUnfriend(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "userId", "friend")
 	if !ok {
 		return
@@ -406,11 +385,8 @@ func (s *server) handleUnfriend(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleMuteFriend serves PUT /api/friends/{userId}/mute {muted}.
-func (s *server) handleMuteFriend(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleMuteFriend(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "userId", "friend")
 	if !ok {
 		return
@@ -453,11 +429,8 @@ func (s *server) friendInReach(w http.ResponseWriter, r *http.Request, u *model.
 
 // handleNudgeFriend serves POST /api/friends/{userId}/nudges {kind}: 204
 // (also when the friend muted the caller); 429 past the daily budget.
-func (s *server) handleNudgeFriend(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleNudgeFriend(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in struct {
 		Kind string `json:"kind"`
 	}
@@ -488,11 +461,8 @@ func (s *server) handleNudgeFriend(w http.ResponseWriter, r *http.Request) {
 
 // handleFriendNudges serves GET /api/friends/nudges: the caller's unseen
 // nudges from friends in reach.
-func (s *server) handleFriendNudges(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleFriendNudges(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	list, err := s.friendsStore().Nudges(r.Context(), u.ID)
 	if err != nil {
 		writeInternal(w, r)
@@ -515,11 +485,8 @@ func (s *server) handleFriendNudges(w http.ResponseWriter, r *http.Request) {
 
 // handleSeeFriendNudge serves POST /api/friends/nudges/{id}/seen: 204;
 // another's nudge is 404.
-func (s *server) handleSeeFriendNudge(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleSeeFriendNudge(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "nudge")
 	if !ok {
 		return
@@ -534,11 +501,8 @@ func (s *server) handleSeeFriendNudge(w http.ResponseWriter, r *http.Request) {
 // handlePutFriendGoal serves PUT /api/friends/{userId}/goal {minutes}:
 // proposes minutes a day for the caller's current ISO week, or accepts the
 // friend's waiting proposal of the same minutes. 204.
-func (s *server) handlePutFriendGoal(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handlePutFriendGoal(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in struct {
 		Minutes int `json:"minutes"`
 	}
@@ -576,11 +540,8 @@ func (s *server) handlePutFriendGoal(w http.ResponseWriter, r *http.Request) {
 
 // handleEndFriendGoal serves DELETE /api/friends/{userId}/goal: 204 (also
 // without a goal); 404 for someone who is not a friend.
-func (s *server) handleEndFriendGoal(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleEndFriendGoal(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "userId", "friend")
 	if !ok {
 		return

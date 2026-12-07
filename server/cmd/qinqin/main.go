@@ -30,34 +30,19 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
-	"strings"
 	"sync"
 	"syscall"
 	"time"
 
-	"qinqin/internal/ai"
-	"qinqin/internal/announcements"
-	"qinqin/internal/api"
-	"qinqin/internal/auth"
-	"qinqin/internal/datapkg"
+	"qinqin/internal/config"
 	"qinqin/internal/db"
-	"qinqin/internal/inactivity"
-	"qinqin/internal/journal"
 	"qinqin/internal/lang"
-	"qinqin/internal/lemmapack"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/library/sources"
 	"qinqin/internal/library/sources/aozora"
 	"qinqin/internal/library/sources/graded"
 	"qinqin/internal/library/sources/gutenberg"
-	"qinqin/internal/maintenance"
-	"qinqin/internal/netguard"
-	"qinqin/internal/notify"
-	"qinqin/internal/packs"
-	"qinqin/internal/permissions"
-	"qinqin/internal/reminders"
 	"qinqin/internal/secheaders"
-	"qinqin/internal/update"
 	"qinqin/internal/webdist"
 )
 
@@ -194,39 +179,7 @@ const (
 // listen is called once startup is done. A shutdown, however it went, returns
 // nil; errors are startup failures and a failed listener.
 func serve(ctx context.Context, data string, listen func() (net.Listener, error)) error {
-	trusted, err := api.ParseTrustedProxies(os.Getenv("QINQIN_TRUSTED_PROXIES"))
-	if err != nil {
-		return fmt.Errorf("QINQIN_TRUSTED_PROXIES: %w", err)
-	}
-	// The browser add-on's origins (#58): CORS on the token routes only.
-	extOrigins, err := api.ParseExtensionOrigins(os.Getenv("QINQIN_EXTENSION_ORIGINS"))
-	if err != nil {
-		return fmt.Errorf("QINQIN_EXTENSION_ORIGINS: %w", err)
-	}
-	common, err := auth.CommonPasswordsFromEnv(os.Getenv)
-	if err != nil {
-		return err
-	}
-	if common.Len() > 0 {
-		log.Printf("password policy: common-password list with %d entries", common.Len())
-	}
-	publicURL, err := publicURLFromEnv(os.Getenv)
-	if err != nil {
-		return err
-	}
-	// Maintenance mode (#340): QINQIN_MAINTENANCE=on starts the server
-	// read-only whatever the database says; a value that is neither on nor
-	// off stops the start rather than guess.
-	maintForced, err := maintenance.FromEnv(os.Getenv)
-	if err != nil {
-		return err
-	}
-	if maintForced != nil {
-		log.Printf("maintenance: on (QINQIN_MAINTENANCE): writes are refused until it is removed and the server restarted")
-	}
-	// Prometheus metrics (#158): off unless QINQIN_METRICS_ADDR names a
-	// separate listener; never on the main port.
-	metricsCfg, err := metricsFromEnv(os.Getenv, os.ReadFile)
+	cfg, err := loadServeConfig(os.Getenv, log.Printf)
 	if err != nil {
 		return err
 	}
@@ -247,218 +200,43 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 		return err
 	}
 
-	// A fresh instance gets its admin here (unless switched off), before the
-	// port opens, so first registration never decides who is admin.
-	if err := bootstrapAdminFromEnv(ctx, sqlDB, os.Getenv, log.Printf); err != nil {
+	in := &instance{cfg: cfg, data: data, db: sqlDB, roots: defaultPacks()}
+	if err := in.firstStart(ctx); err != nil {
 		return stopped(err)
 	}
-	// The Sources page shows the stored terms; say when seed is due.
-	warnStalePackTerms(ctx, sqlDB, defaultPacks(), log.Printf)
-	// Data packages carry each pack's licence files; say which packs lack them.
-	warnMissingPackTexts(ctx, sqlDB, log.Printf)
 
 	// Background workers live until the HTTP server has stopped.
 	bg, cancelBg := context.WithCancel(context.WithoutCancel(ctx))
 	defer cancelBg()
-
-	aiSvc := aiFromEnv(sqlDB, os.Getenv, log.Printf)
-	sec := secretsFromEnv(os.Getenv)
-	mailSvc := mailFromEnv(sqlDB, sec, os.Getenv, log.Printf)
-	// The janitors (AI call records, sessions, journal photos) stop with bg;
-	// serve waits for them before it closes the database.
-	var janitors sync.WaitGroup
-	runJanitor := func(fn func()) {
-		janitors.Add(1)
-		go func() {
-			defer janitors.Done()
-			fn()
-		}()
-	}
-	runJanitor(func() { aiJanitor(bg, aiSvc, 15*time.Minute, log.Printf) })
-	rotateSecrets(ctx, sqlDB, sec, mailSvc, log.Printf)
-	mailDone := make(chan struct{})
-	go func() {
-		mailSvc.Run(bg)
-		close(mailDone)
-	}()
-	runJanitor(func() { auth.RunJanitor(bg, sqlDB, time.Hour, log.Printf) })
-	// Study reminders by email and web push (#138, #139): one pass every few
-	// minutes, only for accounts that opted in; it stops with bg.
-	pushSubject := os.Getenv("QINQIN_VAPID_SUBJECT")
-	pushProvider := &reminders.PushProvider{DB: sqlDB, Cur: sec.Current, Prev: sec.Previous, Subject: pushSubject}
-	// Maintenance (#340) pauses the reminders and the package builds.
-	maint := &maintenance.Switch{DB: sqlDB, Forced: maintForced}
-	reminderJob := &reminders.Scheduler{DB: sqlDB, Mail: mailSvc, PublicURL: mailSvc.PublicURL, Push: pushProvider.SenderFor, Seal: sec.Current, Prev: sec.Previous, Logf: log.Printf,
-		Paused: maint.Active}
-	runJanitor(func() { reminderJob.Run(bg) })
-	// The inbox's held pushes (#365): sent once a person's quiet hours end;
-	// and the push for a group challenge's new phase (#364 part 2), for people
-	// whose groups allow `social`.
-	inboxPush := &notify.Pusher{DB: sqlDB, Push: pushProvider.SenderFor, Logf: log.Printf, Paused: maint.Active,
-		Social: func(ctx context.Context, userID int64) (bool, error) {
-			d, err := permissions.AllowedUser(ctx, sqlDB, userID, permissions.Social)
-			return d.Allowed, err
-		}}
-	runJanitor(func() { inboxPush.Run(bg) })
-	// Announcements sent by email (#320): one mail per recipient after the
-	// start, paced by the mail service's hourly cap; it stops with bg.
-	// Maintenance (#340) pauses it like the reminders.
-	announcementMail := &announcements.Mailer{DB: sqlDB, Mail: mailSvc, PublicURL: mailSvc.PublicURL, Logf: log.Printf, Paused: maint.Active}
-	runJanitor(func() { announcementMail.Run(bg) })
-	offsiteJob := offsiteFromEnv(ctx, sqlDB, data, sec, mailSvc, os.Getenv, log.Printf)
-	// After every start-up rotation: values no secret opens (#328).
-	warnUnreadableSecrets(ctx, sqlDB, sec, log.Printf)
-	// Personal access token lifetime; a lowered maximum applies to older tokens.
-	tokens := tokenPolicyFromEnv(os.Getenv, log.Printf)
-	clampTokens(ctx, sqlDB, tokens, log.Printf)
-	// Rule tables changed by another process (`qinqin seed` while serving)
-	// take effect within half a minute (#176).
-	runJanitor(func() { lemmapack.Watch(bg, sqlDB, lemmaWatchEvery, nil) })
-	// Files of users that no longer exist (a deletion whose file removal failed).
-	if n, err := auth.SweepOrphanUserDirs(ctx, sqlDB, data); err != nil {
-		log.Printf("startup sweep of orphan user directories: %v", err)
-	} else if n > 0 {
-		log.Printf("startup sweep: removed %d orphan user director%s", n, map[bool]string{true: "y", false: "ies"}[n == 1])
-	}
-	// Interrupted restores and server backups leave staged files behind.
-	api.CleanBackupTemp(data)
-	var limiter *ai.Limiter
-	if aiSvc != nil {
-		limiter = aiSvc.Limiter
-	}
-	runJanitor(func() {
-		journal.RunJanitor(bg, journal.Photos{DB: sqlDB, Dir: filepath.Join(data, "journal")}, limiter, 15*time.Minute, log.Printf)
-	})
-
-	tess := journal.DetectTesseract(ctx, envOr("QINQIN_TESSERACT", "tesseract"))
-	if tess.Available() {
-		log.Printf("offline OCR: tesseract 5.x, languages: %s", strings.Join(tess.Languages(), ", "))
-	} else {
-		log.Printf("offline OCR: not available (tesseract not found)")
-	}
-
-	// First start: install the bundled packs (not the demos) when nothing is
-	// installed yet; synchronous, before the listener. A failure is logged and
-	// the server starts anyway (the next start retries; `qinqin seed` works).
-	// A signal aborts it: each pack is one transaction and the done marker is
-	// set only after the whole seed, so the next start seeds again.
-	if err := autoSeed(ctx, sqlDB, data, defaultPacks(), os.Getenv, log.Printf); err != nil {
-		log.Printf("%v", err)
-	}
-
-	// Stroke data: install the bundled strokes pack when none is installed
-	// (v0.3 shipped it in the web build); a failure only loses strokes.
-	if err := autoInstallStrokes(ctx, sqlDB, defaultPacks(), log.Printf); err != nil {
-		log.Printf("%v", err)
-	}
-
-	// The Latin reading fonts (#234): installed when absent, so an upgraded
-	// server offers them without a re-seed; an uninstall is respected.
-	if err := autoInstallReadingFonts(ctx, sqlDB, filepath.Join(data, "fonts"), defaultPacks(), log.Printf); err != nil {
-		log.Printf("%v", err)
-	}
-
-	// Data packages: one builder goroutine; the startup reconcile builds what
-	// is missing or stale in the background (the catalogue says building).
-	// Lemmatizer rule tables first: sync the bundled lemma-rules packs (a
-	// changed one kicks its package), then load every installed table over
-	// the built-in ones (#176). The sync runs before the builder does: an
-	// import commits its rows and its licence texts in two transactions, and
-	// a build between them would publish a revision without the texts.
-	pkgs, pkgsDone := startPackages(bg, sqlDB, data, log.Printf, func(b *datapkg.Builder) {
-		b.SetPause(maint.Active, 30*time.Second)
-		loadLemmaTables(ctx, sqlDB, defaultPacks(), log.Printf, packs.WithOnChange(b.PackChanged))
-	})
-
-	// Updates applied from Settings (#153, #155): the deployment provider
-	// comes from the environment (manual unless set; never the Docker
-	// socket), and an update asked for before this start is settled against
-	// the version that runs now.
-	build := buildInfo()
-	updCfg := update.ProviderFromEnv(os.Getenv, os.ReadFile, data)
-	log.Print(updCfg.LogLine())
-	if err := update.SettleAttempts(ctx, sqlDB, build.Version, time.Now()); err != nil {
-		log.Printf("update: settle the update log: %v", err)
-	}
-
-	// Browser security headers (#326): HSTS when the public address is https.
-	headerCfg := headerConfig(publicURL)
-	if headerCfg.HSTS {
-		log.Printf("headers: Strict-Transport-Security on (QINQIN_PUBLIC_URL is https)")
-	}
-	var apiJobs api.Jobs
-	var metricsLn net.Listener
-	if metricsCfg.on() && ctx.Err() == nil {
-		if metricsLn, err = net.Listen("tcp", metricsCfg.Addr); err != nil {
-			log.Printf("metrics listen: %v", err)
-			cancelBg()
-			<-mailDone
-			<-pkgsDone
-			return fmt.Errorf("QINQIN_METRICS_ADDR: %w", err)
-		}
-		defer metricsLn.Close()
-	}
-	if ctx.Err() != nil {
-		log.Printf("shutting down: stopped during startup, before listening")
-	} else if ln, err := listen(); err != nil {
-		log.Printf("listen: %v", err)
-		cancelBg()
-		<-mailDone
-		<-pkgsDone
+	in.bg, in.stopBg = bg, cancelBg
+	in.startServices(ctx)
+	in.detectOCR(ctx)
+	in.installBundled(ctx)
+	in.settleUpdates(ctx)
+	if err := in.serveHTTP(ctx, listen); err != nil {
 		return err
-	} else {
-		log.Printf("qinqin listening on %s (data: %s)", ln.Addr(), data)
-		var instrument func(http.Handler) http.Handler
-		var stopMetrics func()
-		if metricsLn != nil {
-			reg := newMetricsRegistry(sqlDB, data, mailSvc)
-			instrument = reg.Instrument
-			msrv := newMetricsServer(reg.Handler(metricsCfg.Token))
-			stopMetrics = serveMetrics(msrv, metricsLn, metricsCfg.Token != "", log.Printf)
-		}
-		handler := api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicyFromEnv(os.Getenv, log.Printf)), api.WithSecrets(sec.Current, sec.Previous), api.WithTokenPolicy(tokens), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithOIDCPolicy(oidcPolicyFromEnv(os.Getenv, log.Printf)), api.WithInactivity(inactivity.DefaultEvery), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(trusted), api.WithExtensionOrigins(extOrigins), api.WithPublicURL(publicURL), api.WithCommonPasswords(common), api.WithPackages(pkgs), api.WithPackRoots(defaultPacks()), api.WithBuild(build), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})), api.WithUpdateProvider(update.NewProvider(updCfg), update.ParseImage(os.Getenv("QINQIN_IMAGE"))), api.WithReseeder(&bundledReseeder{db: sqlDB, dataDir: data, roots: defaultPacks(), onChange: pkgs.PackChanged}), api.WithOffsite(offsiteJob), api.WithMaintenance(maintForced))
-		// Scheduled off-site backups (#233): checked every minute once the
-		// API has given the runner its backup slot; they stop with bg.
-		runJanitor(func() { offsiteJob.Run(bg, time.Minute) })
-		srv := newHTTPServer(instrumented(instrument, rootHandler(webdist.Dist, handler, headerCfg)))
-		if err := runHTTP(ctx, srv, ln, httpGrace, log.Printf); err != nil {
-			log.Printf("%v", err)
-		}
-		if stopMetrics != nil {
-			stopMetrics()
-		}
 	}
-	if shutdownHooks.afterHTTP != nil {
-		shutdownHooks.afterHTTP(mailDone, pkgsDone)
-	}
-
-	cancelBg()
-	deadline := time.Now().Add(backgroundGrace)
-	waitStep("mail queue", mailDone, deadline, log.Printf)
-	if n := mailSvc.Pending(); n > 0 {
-		log.Printf("mail: %d queued mail(s) not sent", n)
-	}
-	waitStep("package builder", pkgsDone, deadline, log.Printf)
-	jobsDone := make(chan struct{})
-	go func() {
-		apiJobs.Wait()
-		close(jobsDone)
-	}()
-	waitStep("background jobs", jobsDone, deadline, log.Printf)
-	janitorsDone := make(chan struct{})
-	go func() {
-		janitors.Wait()
-		close(janitorsDone)
-	}()
-	waitStep("janitors", janitorsDone, deadline, log.Printf)
-	if shutdownHooks.afterJobs != nil {
-		shutdownHooks.afterJobs(sqlDB)
-	}
-	if err := closeDB(); err != nil {
-		log.Printf("close database: %v", err)
-	}
-	log.Printf("shutdown complete")
+	in.shutdown(closeDB)
 	return nil
+}
+
+// loadServeConfig is serve's first step: the configuration, read once from
+// the environment and checked (config.Load), before anything is opened. A
+// value that stops the start returns its error.
+func loadServeConfig(getenv func(string) string, logf func(string, ...any)) (config.Config, error) {
+	cfg, err := config.Load(getenv, os.ReadFile)
+	if err != nil {
+		return config.Config{}, err
+	}
+	if n := cfg.CommonPasswords.Len(); n > 0 {
+		logf("password policy: common-password list with %d entries", n)
+	}
+	// Maintenance mode (#340): QINQIN_MAINTENANCE=on starts the server
+	// read-only whatever the database says.
+	if cfg.Maintenance != nil {
+		logf("maintenance: on (QINQIN_MAINTENANCE): writes are refused until it is removed and the server restarted")
+	}
+	return cfg, nil
 }
 
 // shutdownHooks are test seams of serve's shutdown: afterHTTP runs once the
@@ -624,16 +402,8 @@ func rootHandler(web fs.FS, apiHandler http.Handler, cfg secheaders.Config) http
 }
 
 // headerConfig is what the browser headers depend on: HSTS when the
-// public address (QINQIN_PUBLIC_URL, as publicURLFromEnv read it) is https
+// public address (QINQIN_PUBLIC_URL, as config.Load read it) is https
 // (owner decision, 2026-11-27).
 func headerConfig(publicURL string) secheaders.Config {
 	return secheaders.Config{HSTS: secheaders.HSTSFromPublicURL(publicURL)}
-}
-
-// envOr returns the environment variable key, or def when it is empty.
-func envOr(key, def string) string {
-	if v := os.Getenv(key); v != "" {
-		return v
-	}
-	return def
 }

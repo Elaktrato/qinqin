@@ -2,7 +2,7 @@
 // the sort and the list read precomputed once per load (and per arriving
 // chunk of entry bases), so filtering 20,000 rows is a plain scan. Pure.
 
-import type { EntryBase } from '#lib/api/types.ts';
+import type { EntryBaseRow } from '#lib/api/types.ts';
 import { isSuspended } from '#lib/studycore/suspend.ts';
 import type { Schedule } from '#lib/studycore/scheduler.ts';
 import type { StudyCard } from '#lib/studycore/types.ts';
@@ -94,7 +94,7 @@ export function makeRow({ card, base, schedule, lastMs, lapses, reviews, buried 
 }
 
 /** rowBaseOf: what a row reads from an entry base (glosses and levels when the server sent them). */
-export function rowBaseOf(base: EntryBase & { glosses?: string[]; levels?: { scheme: string; level: string }[] }): RowBase {
+export function rowBaseOf(base: EntryBaseRow): RowBase {
 	return {
 		written: base.written,
 		readings: base.readings.map((r) => ({ value: r.value, plain: r.plain })),

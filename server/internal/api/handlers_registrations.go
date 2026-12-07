@@ -89,10 +89,7 @@ func (s *server) notifyRegistrationWaiting(r *http.Request) {
 }
 
 // handleListRegistrations serves GET /api/admin/registrations.
-func (s *server) handleListRegistrations(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleListRegistrations(w http.ResponseWriter, r *http.Request) {
 	list, err := auth.ListRegistrations(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
@@ -133,7 +130,7 @@ func writeNoRegistration(w http.ResponseWriter) {
 }
 
 // sendDecision queues the decision mail when one is due.
-func (s *server) sendDecision(kind mail.Kind, userID int64, dec auth.Decision, message string) {
+func (s *adminAPI) sendDecision(kind mail.Kind, userID int64, dec auth.Decision, message string) {
 	if !dec.Notified || dec.Email == nil {
 		return
 	}
@@ -143,11 +140,8 @@ func (s *server) sendDecision(kind mail.Kind, userID int64, dec auth.Decision, m
 
 // handleApproveRegistration serves POST /api/admin/registrations/{id}/approve
 // {groupIds?, message?}: 201 {user, notified}.
-func (s *server) handleApproveRegistration(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handleApproveRegistration(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	id, ok := registrationID(w, r)
 	if !ok {
 		return
@@ -181,11 +175,8 @@ func (s *server) handleApproveRegistration(w http.ResponseWriter, r *http.Reques
 
 // handleDenyRegistration serves POST /api/admin/registrations/{id}/deny
 // {message?}: 200 {notified}; the request is deleted.
-func (s *server) handleDenyRegistration(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handleDenyRegistration(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	id, ok := registrationID(w, r)
 	if !ok {
 		return

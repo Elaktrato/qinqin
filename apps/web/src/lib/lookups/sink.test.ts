@@ -23,9 +23,10 @@ describe('recordLookup', () => {
 });
 
 describe('the reader and lessons pass the right source', () => {
-	it('BookView records reader lookups with the book id in the book workspace', async () => {
-		const src = (await import('../features/reader/BookView.svelte?raw')).default;
-		expect(src).toMatch(/onLookup:\s*\(entryId\)\s*=>\s*recordLookup\(session\.lookups\.recorder,\s*studyWorkspaceId,\s*\{\s*entryId,\s*source:\s*'reader',\s*bookId:\s*book\?\.id\s*\}\)/);
+	it('the book reader records reader lookups with the book id in the book workspace', async () => {
+		// BookView's state and data live in its controller (#418).
+		const src = (await import('../features/reader/bookReader.svelte.ts?raw')).default;
+		expect(src).toMatch(/onLookup:\s*\(entryId\)\s*=>\s*recordLookup\(this\.session\.lookups\.recorder,\s*this\.studyWorkspaceId,\s*\{\s*entryId,\s*source:\s*'reader',\s*bookId:\s*this\.book\?\.id\s*\}\)/);
 		expect(src).toContain('session.lookups.recorder.load(');
 	});
 

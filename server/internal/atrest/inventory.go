@@ -71,6 +71,7 @@ var Inventory = []Entry{
 	{"users", "hash", Hashed, "argon2id of the password"},
 	{"registration_requests", "hash", Hashed, "argon2id of a waiting sign-up's password (#321), moved to users on approval"},
 	{"sessions", "token_hash", Hashed, "SHA-256 of a 256-bit session token"},
+	{"sessions", "old_token_hash", Hashed, "SHA-256 of the session token a move to the cookie replaced, until the new cookie is first used (#377)"},
 	{"access_tokens", "token_hash", Hashed, "SHA-256 of a 256-bit personal access token"},
 	{"invites", "token_hash", Hashed, "SHA-256 of a 256-bit invite token"},
 	{"password_resets", "token_hash", Hashed, "SHA-256 of a 256-bit reset link token"},

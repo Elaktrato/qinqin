@@ -25,11 +25,11 @@ const offsiteRuns = 10
 // WithOffsite mounts the off-site backup runner; serve builds it (it also
 // runs the schedule). Without it the routes use a runner without a local
 // directory or failure mail.
-func WithOffsite(r *offsite.Runner) Option { return func(s *server) { s.offsite = r } }
+func WithOffsite(r *offsite.Runner) Option { return func(s *server) { s.adminArea.offsite = r } }
 
 // initOffsite fills in what the runner takes from the server: the shared
 // one-server-backup slot and the backup's metadata with the pictures' lock.
-func (s *server) initOffsite() {
+func (s *adminAPI) initOffsite() {
 	if s.offsite == nil {
 		s.offsite = &offsite.Runner{DB: s.db, DataDir: s.dataDir, Store: &offsite.Store{DB: s.db, Current: s.sealCur, Previous: s.sealPrev}}
 	}
@@ -44,7 +44,7 @@ func (s *server) initOffsite() {
 }
 
 // takeServerBackup takes the one-server-backup slot the download uses.
-func (s *server) takeServerBackup() (func(), bool) {
+func (s *adminAPI) takeServerBackup() (func(), bool) {
 	s.backups.mu.Lock()
 	defer s.backups.mu.Unlock()
 	if s.backups.server {
@@ -79,7 +79,7 @@ type offsiteView struct {
 	Runs []offsite.RunRecord `json:"runs"`
 }
 
-func (s *server) offsiteView(ctx context.Context) (offsiteView, error) {
+func (s *adminAPI) offsiteView(ctx context.Context) (offsiteView, error) {
 	var v offsiteView
 	st := s.offsite.Store
 	var err error
@@ -118,7 +118,7 @@ func (s *server) offsiteView(ctx context.Context) (offsiteView, error) {
 	return v, nil
 }
 
-func (s *server) writeOffsiteView(w http.ResponseWriter, r *http.Request) {
+func (s *adminAPI) writeOffsiteView(w http.ResponseWriter, r *http.Request) {
 	v, err := s.offsiteView(r.Context())
 	if err != nil {
 		writeInternal(w, r)
@@ -129,10 +129,7 @@ func (s *server) writeOffsiteView(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleGetOffsite serves GET /api/admin/offsite-backup.
-func (s *server) handleGetOffsite(w http.ResponseWriter, r *http.Request) {
-	if s.requireStorageAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleGetOffsite(w http.ResponseWriter, r *http.Request) {
 	s.writeOffsiteView(w, r)
 }
 
@@ -207,11 +204,8 @@ func writeOffsiteInputError(w http.ResponseWriter, err error) bool {
 // handlePutOffsite serves PUT /api/admin/offsite-backup: the whole
 // settings object, validated first, then the administrator's password (and
 // code), then saved and audited.
-func (s *server) handlePutOffsite(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireStorageAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handlePutOffsite(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	var req offsiteBody
 	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
@@ -242,11 +236,8 @@ func (s *server) handlePutOffsite(w http.ResponseWriter, r *http.Request) {
 // handleOffsiteKey serves POST /api/admin/offsite-backup/key {passphrase,
 // currentPassword, code}: a new backup key, its private half wrapped with
 // the passphrase. The passphrase is used here and forgotten.
-func (s *server) handleOffsiteKey(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireStorageAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handleOffsiteKey(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	var req struct {
 		Passphrase string `json:"passphrase"`
 		adminProof        // the acting administrator's re-authentication
@@ -300,7 +291,7 @@ func writeOffsiteStartError(w http.ResponseWriter, r *http.Request, err error) {
 // startOffsite checks the setup (409 before any rate limit is spent),
 // spends the limiter, begins a job (409 when one runs) and runs fn in the
 // background; false when it answered.
-func (s *server) startOffsite(w http.ResponseWriter, r *http.Request, kind, limiter, subject string, by int64, fn func(context.Context, *offsite.Job)) (*offsite.Job, bool) {
+func (s *adminAPI) startOffsite(w http.ResponseWriter, r *http.Request, kind, limiter, subject string, by int64, fn func(context.Context, *offsite.Job)) (*offsite.Job, bool) {
 	if err := s.offsite.Ready(r.Context()); err != nil {
 		writeOffsiteStartError(w, r, err)
 		return nil, false
@@ -328,11 +319,8 @@ func (s *server) startOffsite(w http.ResponseWriter, r *http.Request, kind, limi
 
 // handleOffsiteRun serves POST /api/admin/offsite-backup/run: a backup now
 // (202 with the run's id; its result shows in GET).
-func (s *server) handleOffsiteRun(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireStorageAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handleOffsiteRun(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	job, ok := s.startOffsite(w, r, offsite.KindBackup, "offsite-run", "off-site backups", admin.ID, func(ctx context.Context, j *offsite.Job) { j.Backup(ctx) })
 	if !ok {
 		return
@@ -347,11 +335,8 @@ func (s *server) handleOffsiteRun(w http.ResponseWriter, r *http.Request) {
 // {passphrase}: downloads the newest backup and checks it would restore,
 // without touching live data (202; the result shows in GET). The
 // passphrase lives in memory for that job only.
-func (s *server) handleOffsiteRestoreTest(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireStorageAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handleOffsiteRestoreTest(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	var req struct {
 		Passphrase string `json:"passphrase"`
 	}

@@ -99,10 +99,7 @@ func (s *server) updateAnswer(r *http.Request, ask, force bool) (updateView, boo
 
 // handleGetUpdate serves GET /api/admin/update: asks GitHub only when the
 // cache is stale (lazy; never in the background).
-func (s *server) handleGetUpdate(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleGetUpdate(w http.ResponseWriter, r *http.Request) {
 	v, ok := s.updateAnswer(r, true, false)
 	if !ok {
 		writeInternal(w, r)
@@ -113,11 +110,8 @@ func (s *server) handleGetUpdate(w http.ResponseWriter, r *http.Request) {
 }
 
 // handlePatchUpdateSettings serves PATCH /api/admin/update/settings.
-func (s *server) handlePatchUpdateSettings(w http.ResponseWriter, r *http.Request) {
-	ap := s.requireAdminPrincipal(w, r)
-	if ap == nil {
-		return
-	}
+func (s *adminAPI) handlePatchUpdateSettings(w http.ResponseWriter, r *http.Request) {
+	ap := principalOf(r)
 	var req struct {
 		Enabled     *bool `json:"enabled"`
 		Prereleases *bool `json:"prereleases"`
@@ -140,10 +134,7 @@ func (s *server) handlePatchUpdateSettings(w http.ResponseWriter, r *http.Reques
 
 // handleCheckUpdate serves POST /api/admin/update/check ("check now", at most
 // once per 30 s).
-func (s *server) handleCheckUpdate(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleCheckUpdate(w http.ResponseWriter, r *http.Request) {
 	v, ok := s.updateAnswer(r, true, true)
 	if !ok {
 		writeInternal(w, r)

@@ -1,0 +1,140 @@
+{
+ "version": 1,
+ "rule": "segment/api",
+ "note": "The answers of the segmentation routes (#419; the rules are README.md). POST /api/segment {lang, text, readings?} (signed in): {matches: [match]} in text order. GET /api/segment/at?lang=&text=&offset= (public): {match: match or null}, the longest match at the offset. A match: surface, start and end (code-point offsets), lemma, reason (\"\" or the deinflection), entries ([{id, kind, reading?}]: reading true only when the entry matched by a kana reading), and only when they apply stem (a compound's stem, reader/), reading ({type, value}: only with readings true) and function (true: a function word, languages with rules only). The seed: JMdict 為る and 下, CC-CEDICT 学习 (dictionary/lookup.json's server). Go: server/internal/api/contract_dictionary_test.go (TestContractSegment); web: apps/web/src/lib/api/segment.contract.test.ts.",
+ "batch": {
+  "route": "POST /api/segment {\"lang\": \"ja\", \"text\": \"下をした\"}",
+  "answer": {
+   "matches": [
+    {
+     "surface": "下",
+     "start": 0,
+     "end": 1,
+     "lemma": "下",
+     "reason": "",
+     "entries": [
+      {
+       "id": 2,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "した",
+     "start": 2,
+     "end": 4,
+     "lemma": "する",
+     "reason": "past",
+     "entries": [
+      {
+       "id": 1,
+       "kind": "word",
+       "reading": true
+      },
+      {
+       "id": 2,
+       "kind": "word",
+       "reading": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "readings": {
+  "route": "POST /api/segment {\"lang\": \"ja\", \"text\": \"下をした\", \"readings\": true}",
+  "answer": {
+   "matches": [
+    {
+     "surface": "下",
+     "start": 0,
+     "end": 1,
+     "lemma": "下",
+     "reason": "",
+     "entries": [
+      {
+       "id": 2,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "した"
+     }
+    },
+    {
+     "surface": "した",
+     "start": 2,
+     "end": 4,
+     "lemma": "する",
+     "reason": "past",
+     "entries": [
+      {
+       "id": 1,
+       "kind": "word",
+       "reading": true
+      },
+      {
+       "id": 2,
+       "kind": "word",
+       "reading": true
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "する"
+     }
+    }
+   ]
+  }
+ },
+ "chinese": {
+  "route": "POST /api/segment {\"lang\": \"zh\", \"text\": \"我学习\", \"readings\": true}",
+  "answer": {
+   "matches": [
+    {
+     "surface": "学习",
+     "start": 1,
+     "end": 3,
+     "lemma": "学习",
+     "reason": "",
+     "entries": [
+      {
+       "id": 3,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "pinyin",
+      "value": "xué xí"
+     }
+    }
+   ]
+  }
+ },
+ "at": {
+  "route": "GET /api/segment/at?lang=ja&text=したい&offset=0",
+  "answer": {
+   "match": {
+    "surface": "したい",
+    "start": 0,
+    "end": 3,
+    "lemma": "する",
+    "reason": "desire",
+    "entries": [
+     {
+      "id": 1,
+      "kind": "word",
+      "reading": true
+     }
+    ]
+   }
+  }
+ },
+ "noMatch": {
+  "route": "GET /api/segment/at?lang=ja&text=をを&offset=0",
+  "answer": {
+   "match": null
+  }
+ }
+}

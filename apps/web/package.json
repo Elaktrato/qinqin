@@ -3,6 +3,9 @@
 	"version": "0.10.1",
 	"private": true,
 	"license": "MIT",
+	"engines": {
+		"node": ">=26 <27"
+	},
 	"type": "module",
 	"imports": {
 		"#lib/*": "./src/lib/*"

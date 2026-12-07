@@ -107,10 +107,11 @@ and an `ATTRIBUTION.md` in `plugins/data/<pack>/`.
 
 ### The JLPT level packs (`jlpt-kanji`, `jlpt-words`): CC BY-SA 4.0, crediting Waller and OpenJLPT
 
-Both JLPT level packs take their levels from Jonathan Waller's JLPT Resources (tanos.co.uk,
-https://www.tanos.co.uk/jlpt/), which the site licenses under Creative Commons "BY" ("use anything here however you
-like (commercial or non-commercial), but credit my site. (A link would be nice.)", Wayback snapshot of 2025-11-14,
-quoted in `docs/sources.md`), as read from OpenJLPT (https://github.com/evanclan/OpenJLPT, CC BY-SA 4.0, pinned
+Both JLPT level packs take their levels from Jonathan Waller's JLPT Resources (tanos.co.uk; the site has been
+offline since December 2026, so the link is the Wayback snapshot of 2025-11-14,
+https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/), which the site licenses under
+Creative Commons "BY" ("use anything here however you like (commercial or non-commercial), but credit my site. (A
+link would be nice.)", Wayback snapshot of 2025-11-14, quoted in `docs/sources.md`), as read from OpenJLPT (https://github.com/evanclan/OpenJLPT, CC BY-SA 4.0, pinned
 commit 0d1d341; the clone stays outside the repository). Each pack credits "Jonathan Waller's JLPT Resources
 (tanos.co.uk), CC BY" with the link and "OpenJLPT (CC BY-SA 4.0)" with its link in its manifest, notice and
 `ATTRIBUTION.md`, and is shared under **CC BY-SA 4.0** (ShareAlike from OpenJLPT), not under the project's CC BY 4.0.

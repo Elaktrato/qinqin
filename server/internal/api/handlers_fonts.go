@@ -51,10 +51,7 @@ type fontsBody struct {
 // font pack with its slice URLs and unicode ranges, and the packs' credits
 // (docs/contracts/fonts/README.md). Signed in; fonts are instance-wide, so
 // every user gets the same bytes. Strong ETag with no-cache.
-func (s *server) handleListFonts(w http.ResponseWriter, r *http.Request) {
-	if u := s.requireUser(w, r); u == nil {
-		return
-	}
+func (s *dictAPI) handleListFonts(w http.ResponseWriter, r *http.Request) {
 	faces, err := fonts.Faces(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
@@ -103,7 +100,7 @@ var fontFile = regexp.MustCompile(`^([0-9a-f]{64})\.woff2$`)
 // font pack, byte for byte. Public and token-free like /hanzi/{file}:
 // browsers fetch @font-face URLs without credentials. The name is the
 // content's hash, so the answer is cached for a year as immutable.
-func (s *server) handleFontFile(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleFontFile(w http.ResponseWriter, r *http.Request) {
 	m := fontFile.FindStringSubmatch(r.PathValue("file"))
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	if m == nil {

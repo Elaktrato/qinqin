@@ -11,11 +11,8 @@ const maxFeatureBody = 4 << 10 // PUT /api/features/{id}: {"enabled": bool}
 
 // handleListFeatures serves GET /api/features: the caller's switch of every
 // core feature (docs/contracts/features/), in the navigation order.
-func (s *server) handleListFeatures(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleListFeatures(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	list, err := features.List(r.Context(), s.db, u.ID)
 	if err != nil {
 		writeInternal(w, r)
@@ -26,11 +23,8 @@ func (s *server) handleListFeatures(w http.ResponseWriter, r *http.Request) {
 
 // handleSetFeature serves PUT /api/features/{id} {enabled}: the caller's
 // switch of one feature, as stored. An unknown id is 404.
-func (s *server) handleSetFeature(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleSetFeature(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in struct {
 		Enabled *bool `json:"enabled"`
 	}

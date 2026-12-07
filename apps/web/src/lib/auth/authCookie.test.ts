@@ -153,6 +153,30 @@ describe('auth with the session cookie', () => {
 		expect(calls('/api/auth/me').at(-1)!.get('authorization')).toBe('Bearer legacy-token');
 	});
 
+	it('a move whose answer is lost keeps the bearer, and the next start moves it', async () => {
+		// The server committed the move but the answer never arrived (a reload, a dropped connection): the old token
+		// stays valid until the new cookie is first used (retire on first use, #377 follow-up), so the app goes on
+		// with it and moves again at its next start.
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+		localStorage.setItem('qinqin.token', 'legacy-token');
+		routes['/api/auth/session/cookie'] = () => {
+			throw new TypeError('Failed to fetch');
+		};
+		await app.auth.loadMe();
+		expect(app.auth.state).toEqual({ token: 'legacy-token', user });
+		expect(localStorage.getItem('qinqin.token')).toBe('legacy-token');
+		expect(warn).toHaveBeenCalled();
+		routes['/api/auth/session/cookie'] = () => json({ session: K });
+		await app.auth.loadMe();
+		const moved = calls('/api/auth/session/cookie');
+		expect(moved).toHaveLength(2);
+		expect(moved[1].get('authorization')).toBe('Bearer legacy-token');
+		expect(localStorage.getItem('qinqin.token')).toBeNull();
+		expect(localStorage.getItem('qinqin.sessionKey')).toBe(K);
+		expect(app.auth.state).toEqual({ token: K, user });
+		warn.mockRestore();
+	});
+
 	it('a legacy token the server no longer knows signs out', async () => {
 		localStorage.setItem('qinqin.token', 'legacy-token');
 		routes['/api/auth/session/cookie'] = () => json({ error: 'unauthorized', message: 'x' }, 401);

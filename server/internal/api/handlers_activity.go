@@ -47,11 +47,8 @@ func activityFail(w http.ResponseWriter, r *http.Request, err error) {
 }
 
 // handleActivitySharing serves GET /api/activity/sharing: {sharing}.
-func (s *server) handleActivitySharing(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleActivitySharing(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	sh, err := s.activityStore().Sharing(r.Context(), u.ID)
 	if err != nil {
 		activityFail(w, r, err)
@@ -62,11 +59,8 @@ func (s *server) handleActivitySharing(w http.ResponseWriter, r *http.Request) {
 
 // handlePutActivitySharing serves PUT /api/activity/sharing {kinds,
 // groups}: both required; groups must be the caller's active memberships.
-func (s *server) handlePutActivitySharing(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handlePutActivitySharing(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in struct {
 		Kinds  *activityfeed.KindSet `json:"kinds"`
 		Groups *[]int64              `json:"groups"`
@@ -88,7 +82,7 @@ func (s *server) handlePutActivitySharing(w http.ResponseWriter, r *http.Request
 
 // handleGroupActivity serves GET /api/groups/{id}/activity: {items} of the
 // members who share with the group and are in the caller's reach.
-func (s *server) handleGroupActivity(w http.ResponseWriter, r *http.Request) {
+func (s *socialAPI) handleGroupActivity(w http.ResponseWriter, r *http.Request) {
 	u, gid, _, ok := s.requireGroup(w, r, false)
 	if !ok {
 		return
@@ -124,7 +118,7 @@ func (s *server) handleGroupActivity(w http.ResponseWriter, r *http.Request) {
 
 // handleActivityPreview serves GET /api/groups/{id}/activity/preview: every
 // item of the caller's, of every kind, as the group would see it.
-func (s *server) handleActivityPreview(w http.ResponseWriter, r *http.Request) {
+func (s *socialAPI) handleActivityPreview(w http.ResponseWriter, r *http.Request) {
 	u, gid, _, ok := s.requireGroup(w, r, false)
 	if !ok {
 		return
@@ -140,7 +134,7 @@ func (s *server) handleActivityPreview(w http.ResponseWriter, r *http.Request) {
 // handleActivityReaction serves PUT /api/groups/{id}/activity/reaction
 // {userId, item, reacted}: {reactions, reacted}. An item the caller does not
 // see in the group, or its author out of reach: 404; one's own: 422.
-func (s *server) handleActivityReaction(w http.ResponseWriter, r *http.Request) {
+func (s *socialAPI) handleActivityReaction(w http.ResponseWriter, r *http.Request) {
 	u, gid, _, ok := s.requireGroup(w, r, false)
 	if !ok {
 		return

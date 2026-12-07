@@ -5,6 +5,34 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #419 — contract data for the web API modules that had none (contract 157)
+
+New fixtures for answers the server already gives; no answer changes. Each is compared with a live answer by a Go
+test (members and value types) and decoded by the web module that reads it.
+
+- **New folder `dictionary/`**: `search.json` (`GET /api/search`), `lookup.json` (`GET /api/lookup`), `entry.json` (`GET /api/entries/{id}`, its characters
+  under a radical, the own-sentence routes), `edit.json` (`PUT /api/entries/{id}`), `characters.json` (`GET /api/characters`), `entry-bases.json`
+  (`POST /api/entries/bases`), `homophones.json` (`GET /api/entries/{id}/homophones`), `schemes.json` (`GET
+  /api/schemes`, its characters and entries).
+- **`segment/api.json`**: the answers of `POST /api/segment` and `GET /api/segment/at`.
+- **`stats/activity-api.json`**: the answer of `GET /api/stats/activity`.
+- **`languages/api.json`** (`GET /api/languages`) and **`languages/admin-api.json`** (register a data-only language,
+  the usage).
+- **`uploads/answers.json`**: the intake's refusals as an upload route answers them (`{error, message}`).
+- **`auth/admin-settings-api.json`**: the answers of the security and mail settings, invites and the audit log.
+- **`yomitan/scopes-api.json`** (group and personal dictionaries, the dry run, the admin's list), **`frequency/api.json`**
+  (the packs, ranks, a starter deck), **`starter/api.json`** (the sets, one set; the set answer has no `wordCount`, as
+  `starter/README.md` says), **`audio/api.json`** (an entry's recordings, the batch), **`cards/eligibility-api.json`**
+  (`POST /api/study/eligibility`).
+
+## #377 follow-up — the move to the cookie survives a lost answer (contract 156)
+
+- **`auth/session-cookie.json`** (`move`): the old bearer token is retired on first use instead of at once. Until the
+  first request with the new cookie it still authenticates as a bearer, and `POST /api/auth/session/cookie` with it
+  succeeds again (a fresh cookie and key; the pair issued before dies) instead of `401`. After the cookie's first
+  request it is `401` as before. Ending the session, any credential revocation and a password change end it too. A
+  client whose move answer was lost keeps its bearer and moves again at its next start.
+
 ## #449 — health: the proxy's post-quantum key exchange (contract 155)
 
 - **`health/`**: a new check `settings.postQuantum` after `settings.proxy`: a TLS handshake with the public https

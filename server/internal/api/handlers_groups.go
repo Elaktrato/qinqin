@@ -24,7 +24,7 @@ import (
 // Server admins get no shortcut on the first two: they manage groups
 // through the admin routes. No group route takes an access token.
 
-func (s *server) groupStore() *groups.Store { return &groups.Store{DB: s.db, Now: s.clock} }
+func (s *server) groupStore() *groups.Store { return &groups.Store{DB: s.db, Now: s.test.clock} }
 
 // groupPathID parses a path wildcard as a positive id; false means a 404 was
 // written (an id that cannot exist answers like an unknown one).
@@ -41,35 +41,46 @@ func writeNoGroup(w http.ResponseWriter) {
 	writeError(w, http.StatusNotFound, "not_found", "No such group.")
 }
 
-// requireGroup is the authorization helper of the member routes: a full
-// session (401, or the restriction's 403), then the caller's standing in
-// the group {id}. Not in it, or only asked to join where allowPending is
-// false: 404, the same as an unknown group. False: a response was written.
+// requireGroup is the membership check of the member routes, behind the
+// router's full session (accUser): the caller's standing in the group {id}.
+// Not in it, or only asked to join where allowPending is false: 404, the
+// same as an unknown group. False: a response was written.
 func (s *server) requireGroup(w http.ResponseWriter, r *http.Request, allowPending bool) (*model.User, int64, groups.Standing, bool) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return nil, 0, groups.Standing{}, false
-	}
+	u := userOf(r)
+	id, st, ok := s.groupStanding(w, r, u, allowPending)
+	return u, id, st, ok
+}
+
+// groupStanding is the caller's standing in the group {id}: not in it, or
+// only asked to join where allowPending is false, is 404 like an unknown
+// group. False: a response was written.
+func (s *server) groupStanding(w http.ResponseWriter, r *http.Request, u *model.User, allowPending bool) (int64, groups.Standing, bool) {
 	id, ok := groupPathID(w, r, "id", "group")
 	if !ok {
-		return nil, 0, groups.Standing{}, false
+		return 0, groups.Standing{}, false
 	}
 	st, err := groups.StandingOf(r.Context(), s.db, id, u.ID)
 	if err != nil {
 		writeInternal(w, r)
-		return nil, 0, groups.Standing{}, false
+		return 0, groups.Standing{}, false
 	}
 	if st.Status == "" || (st.Status == groups.StatusPending && !allowPending) {
 		writeNoGroup(w)
-		return nil, 0, groups.Standing{}, false
+		return 0, groups.Standing{}, false
 	}
-	return u, id, st, true
+	return id, st, true
 }
 
-// requireGroupAdmin is requireGroup for the group-admin routes: a member
-// who is not a group admin of {id} gets 403 forbidden.
-func (s *server) requireGroupAdmin(w http.ResponseWriter, r *http.Request) (*model.User, int64, bool) {
-	u, id, st, ok := s.requireGroup(w, r, false)
+// groupAdminPrincipal is the access of the group-admin routes
+// (enforceAccess, accGroupAdmin): a full session (401, or the restriction's
+// 403), the caller's standing in the group {id} (404 when not in it), then a
+// group admin of it (403 forbidden). It returns the principal and the group.
+func (s *server) groupAdminPrincipal(w http.ResponseWriter, r *http.Request) (*auth.Principal, int64, bool) {
+	p := s.requirePrincipal(w, r)
+	if p == nil {
+		return nil, 0, false
+	}
+	id, st, ok := s.groupStanding(w, r, &p.User, false)
 	if !ok {
 		return nil, 0, false
 	}
@@ -77,7 +88,7 @@ func (s *server) requireGroupAdmin(w http.ResponseWriter, r *http.Request) (*mod
 		writeError(w, http.StatusForbidden, "forbidden", "Only the group's group admins can do this.")
 		return nil, 0, false
 	}
-	return u, id, true
+	return p, id, true
 }
 
 // writeGroupError maps the groups errors to responses; false when err is
@@ -132,11 +143,8 @@ func (s *server) writeView(w http.ResponseWriter, r *http.Request, groupID, user
 
 // handleListMyGroups serves GET /api/groups: the caller's groups and the
 // requests to join them, requests first.
-func (s *server) handleListMyGroups(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleListMyGroups(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	list, err := groups.MyGroups(r.Context(), s.db, u.ID)
 	if err != nil {
 		writeInternal(w, r)
@@ -166,10 +174,7 @@ func (s *server) readInvite(w http.ResponseWriter, r *http.Request) (string, boo
 
 // handleCheckGroupInvite serves POST /api/groups/join/check: which group a
 // code adds the caller to, before they join. Nothing is spent.
-func (s *server) handleCheckGroupInvite(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
+func (s *socialAPI) handleCheckGroupInvite(w http.ResponseWriter, r *http.Request) {
 	token, ok := s.readInvite(w, r)
 	if !ok {
 		return
@@ -187,11 +192,8 @@ func (s *server) handleCheckGroupInvite(w http.ResponseWriter, r *http.Request) 
 
 // handleJoinGroup serves POST /api/groups/join: a group invite makes the
 // caller an active member (the person chose to use it).
-func (s *server) handleJoinGroup(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleJoinGroup(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	token, ok := s.readInvite(w, r)
 	if !ok {
 		return
@@ -212,7 +214,7 @@ func (s *server) handleJoinGroup(w http.ResponseWriter, r *http.Request) {
 
 // handleGetGroup serves GET /api/groups/{id}: members and people asked to
 // join see the group, never its member list.
-func (s *server) handleGetGroup(w http.ResponseWriter, r *http.Request) {
+func (s *socialAPI) handleGetGroup(w http.ResponseWriter, r *http.Request) {
 	u, id, _, ok := s.requireGroup(w, r, true)
 	if !ok {
 		return
@@ -221,7 +223,7 @@ func (s *server) handleGetGroup(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleAcceptGroup serves POST /api/groups/{id}/accept.
-func (s *server) handleAcceptGroup(w http.ResponseWriter, r *http.Request) {
+func (s *socialAPI) handleAcceptGroup(w http.ResponseWriter, r *http.Request) {
 	u, id, _, ok := s.requireGroup(w, r, true)
 	if !ok {
 		return
@@ -237,7 +239,7 @@ func (s *server) handleAcceptGroup(w http.ResponseWriter, r *http.Request) {
 // handleLeaveGroup serves POST /api/groups/{id}/leave: leave, or decline a
 // request. 409 group_locked for a member of a locked group, 409
 // last_group_admin for the last group admin.
-func (s *server) handleLeaveGroup(w http.ResponseWriter, r *http.Request) {
+func (s *socialAPI) handleLeaveGroup(w http.ResponseWriter, r *http.Request) {
 	u, id, _, ok := s.requireGroup(w, r, true)
 	if !ok {
 		return
@@ -253,11 +255,8 @@ func (s *server) handleLeaveGroup(w http.ResponseWriter, r *http.Request) {
 
 // handlePatchGroup serves PATCH /api/groups/{id}: a group admin changes the
 // description and the lock (renaming is the server admin's).
-func (s *server) handlePatchGroup(w http.ResponseWriter, r *http.Request) {
-	u, id, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *socialAPI) handlePatchGroup(w http.ResponseWriter, r *http.Request) {
+	u, id := userOf(r), groupOf(r)
 	var req struct {
 		Description *string `json:"description"`
 		Locked      *bool   `json:"locked"`
@@ -274,11 +273,8 @@ func (s *server) handlePatchGroup(w http.ResponseWriter, r *http.Request) {
 
 // handleGroupMembers serves GET /api/groups/{id}/members (group admins):
 // usernames, roles, states and join dates; nothing of anyone's study data.
-func (s *server) handleGroupMembers(w http.ResponseWriter, r *http.Request) {
-	_, id, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *socialAPI) handleGroupMembers(w http.ResponseWriter, r *http.Request) {
+	id := groupOf(r)
 	list, err := s.groupStore().Members(r.Context(), id)
 	if err != nil {
 		writeInternal(w, r)
@@ -291,11 +287,8 @@ func (s *server) handleGroupMembers(w http.ResponseWriter, r *http.Request) {
 // asks an existing account to join (pending until they accept). 201 for a
 // new request, 200 for someone already in the group; 404 for an unknown or
 // disabled username. Throttled per client like invite checks.
-func (s *server) handleRequestGroupMember(w http.ResponseWriter, r *http.Request) {
-	u, id, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *socialAPI) handleRequestGroupMember(w http.ResponseWriter, r *http.Request) {
+	u, id := userOf(r), groupOf(r)
 	if _, ok := s.clientTake(w, r, "attempts"); !ok {
 		return
 	}
@@ -320,11 +313,8 @@ func (s *server) handleRequestGroupMember(w http.ResponseWriter, r *http.Request
 // handleRemoveGroupMember serves DELETE /api/groups/{id}/members/{userId}:
 // a group admin removes a member or withdraws a request; never another
 // group admin (403) or themselves (409 self_target).
-func (s *server) handleRemoveGroupMember(w http.ResponseWriter, r *http.Request) {
-	u, id, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *socialAPI) handleRemoveGroupMember(w http.ResponseWriter, r *http.Request) {
+	u, id := userOf(r), groupOf(r)
 	target, ok := groupPathID(w, r, "userId", "member")
 	if !ok {
 		return
@@ -337,11 +327,8 @@ func (s *server) handleRemoveGroupMember(w http.ResponseWriter, r *http.Request)
 }
 
 // handleGroupInvites serves GET /api/groups/{id}/invites (group admins).
-func (s *server) handleGroupInvites(w http.ResponseWriter, r *http.Request) {
-	_, id, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *socialAPI) handleGroupInvites(w http.ResponseWriter, r *http.Request) {
+	id := groupOf(r)
 	set, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
@@ -392,11 +379,8 @@ func (s *server) writeGroupInvite(w http.ResponseWriter, r *http.Request, inv au
 
 // handleCreateGroupInvite serves POST /api/groups/{id}/invites (group
 // admins): {maxUses 1-100 (1), expiresInDays 1-90 (7; never null), note}.
-func (s *server) handleCreateGroupInvite(w http.ResponseWriter, r *http.Request) {
-	u, id, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *socialAPI) handleCreateGroupInvite(w http.ResponseWriter, r *http.Request) {
+	u, id := userOf(r), groupOf(r)
 	var req struct {
 		MaxUses       *int            `json:"maxUses"`
 		ExpiresInDays json.RawMessage `json:"expiresInDays"`
@@ -427,11 +411,8 @@ func (s *server) handleCreateGroupInvite(w http.ResponseWriter, r *http.Request)
 
 // handleRevokeGroupInvite serves DELETE /api/groups/{id}/invites/{inviteId}:
 // only an invite of this group (another group's id answers 404).
-func (s *server) handleRevokeGroupInvite(w http.ResponseWriter, r *http.Request) {
-	u, id, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *socialAPI) handleRevokeGroupInvite(w http.ResponseWriter, r *http.Request) {
+	u, id := userOf(r), groupOf(r)
 	inviteID, ok := groupPathID(w, r, "inviteId", "invite")
 	if !ok {
 		return
@@ -450,10 +431,7 @@ func (s *server) handleRevokeGroupInvite(w http.ResponseWriter, r *http.Request)
 // ---- server admin routes ----
 
 // handleAdminListGroups serves GET /api/admin/groups.
-func (s *server) handleAdminListGroups(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *socialAPI) handleAdminListGroups(w http.ResponseWriter, r *http.Request) {
 	list, err := s.groupStore().List(r.Context())
 	if err != nil {
 		writeInternal(w, r)
@@ -463,11 +441,8 @@ func (s *server) handleAdminListGroups(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleAdminCreateGroup serves POST /api/admin/groups {name, description}.
-func (s *server) handleAdminCreateGroup(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *socialAPI) handleAdminCreateGroup(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	var req struct {
 		Name        string `json:"name"`
 		Description string `json:"description"`
@@ -485,10 +460,7 @@ func (s *server) handleAdminCreateGroup(w http.ResponseWriter, r *http.Request) 
 
 // handleAdminGetGroup serves GET /api/admin/groups/{id}: the group and its
 // members.
-func (s *server) handleAdminGetGroup(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *socialAPI) handleAdminGetGroup(w http.ResponseWriter, r *http.Request) {
 	id, ok := groupPathID(w, r, "id", "group")
 	if !ok {
 		return
@@ -519,11 +491,8 @@ func groupPatchNeedsReauth(cur groups.Group, allowNewAccounts *bool) bool {
 func groupMemberNeedsReauth(role string) bool { return role == groups.RoleGroupAdmin }
 
 // handleAdminPatchGroup serves PATCH /api/admin/groups/{id}.
-func (s *server) handleAdminPatchGroup(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *socialAPI) handleAdminPatchGroup(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	id, ok := groupPathID(w, r, "id", "group")
 	if !ok {
 		return
@@ -558,11 +527,8 @@ func (s *server) handleAdminPatchGroup(w http.ResponseWriter, r *http.Request) {
 // handleAdminDeleteGroup serves DELETE /api/admin/groups/{id} {confirm (the
 // group's name), currentPassword, code}: the group, its memberships and its
 // invites go.
-func (s *server) handleAdminDeleteGroup(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *socialAPI) handleAdminDeleteGroup(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	id, ok := groupPathID(w, r, "id", "group")
 	if !ok {
 		return
@@ -598,11 +564,8 @@ func (s *server) handleAdminDeleteGroup(w http.ResponseWriter, r *http.Request) 
 // {role, currentPassword?, code?}: adds the user at once, accepts their
 // request for them, or changes the role. Making a group admin
 // re-authenticates. 201 for a new membership, else 200.
-func (s *server) handleAdminSetGroupMember(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *socialAPI) handleAdminSetGroupMember(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	id, ok := groupPathID(w, r, "id", "group")
 	if !ok {
 		return
@@ -645,11 +608,8 @@ func (s *server) handleAdminSetGroupMember(w http.ResponseWriter, r *http.Reques
 
 // handleAdminRemoveGroupMember serves DELETE /api/admin/groups/{id}/members/{userId}:
 // anyone, the last group admin included (the group then has none).
-func (s *server) handleAdminRemoveGroupMember(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *socialAPI) handleAdminRemoveGroupMember(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	id, ok := groupPathID(w, r, "id", "group")
 	if !ok {
 		return
@@ -672,10 +632,7 @@ func (s *server) handleAdminRemoveGroupMember(w http.ResponseWriter, r *http.Req
 
 // handleAdminUserGroups serves GET /api/admin/users/{id}/groups: the user
 // overview's list of a user's groups and requests.
-func (s *server) handleAdminUserGroups(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *socialAPI) handleAdminUserGroups(w http.ResponseWriter, r *http.Request) {
 	id, ok := userTarget(w, r)
 	if !ok {
 		return

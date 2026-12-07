@@ -86,7 +86,7 @@ func (c *componentsPayloads) get(ctx context.Context, sqlDB *sql.DB, language st
 // radical and part lookup. It is public shared data, the same for every
 // caller. A missing or malformed language is 400; a language without
 // packs gets an empty index. Validators and gzip as GET /api/characters.
-func (s *server) handleListComponents(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleListComponents(w http.ResponseWriter, r *http.Request) {
 	language := r.URL.Query().Get("language")
 	if language == "" || !validLanguageParam(language) {
 		writeError(w, http.StatusBadRequest, "bad_request", "Invalid language.")
@@ -102,7 +102,7 @@ func (s *server) handleListComponents(w http.ResponseWriter, r *http.Request) {
 
 // handleListComponentPacks serves GET /api/component-packs with every
 // installed components pack's credits, by pack id.
-func (s *server) handleListComponentPacks(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleListComponentPacks(w http.ResponseWriter, r *http.Request) {
 	packs, err := components.List(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)

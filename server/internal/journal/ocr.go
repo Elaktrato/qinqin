@@ -93,16 +93,21 @@ type Tesseract struct {
 	sem     chan struct{}
 	timeout time.Duration
 	wait    time.Duration
+	// tessdata is TESSDATA_PREFIX as the operator set it ("" when unset),
+	// handed in by the caller (config.Load reads it).
+	tessdata string
 }
 
 // DetectTesseract asks "<path> --list-langs". A missing or broken binary
 // yields a Tesseract whose Available is false; it never fails the server.
-func DetectTesseract(ctx context.Context, path string) *Tesseract {
-	t := &Tesseract{langs: map[string]bool{}, sem: make(chan struct{}, ocrConcurrency), timeout: ocrTimeout, wait: ocrQueueWait}
+// tessdata is the operator's TESSDATA_PREFIX ("" when unset): every run of
+// the binary gets it.
+func DetectTesseract(ctx context.Context, path, tessdata string) *Tesseract {
+	t := &Tesseract{langs: map[string]bool{}, sem: make(chan struct{}, ocrConcurrency), timeout: ocrTimeout, wait: ocrQueueWait, tessdata: tessdata}
 	ctx, cancel := context.WithTimeout(ctx, 15*time.Second)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, path, "--list-langs")
-	cmd.Env = tesseractEnv()
+	cmd.Env = tesseractEnv(tessdata)
 	cmd.WaitDelay = 2 * time.Second
 	out, err := cmd.CombinedOutput()
 	if err != nil {
@@ -149,10 +154,10 @@ func (t *Tesseract) HasLanguages(langs string) bool {
 
 // tesseractEnv is the whole environment of the child: one OpenMP thread, and
 // TESSDATA_PREFIX when the operator set it.
-func tesseractEnv() []string {
+func tesseractEnv(tessdata string) []string {
 	env := []string{"OMP_THREAD_LIMIT=1"}
-	if v := os.Getenv("TESSDATA_PREFIX"); v != "" {
-		env = append(env, "TESSDATA_PREFIX="+v)
+	if tessdata != "" {
+		env = append(env, "TESSDATA_PREFIX="+tessdata)
 	}
 	return env
 }
@@ -202,7 +207,7 @@ func (t *Tesseract) Recognize(ctx context.Context, jpeg []byte, langs string) (s
 	defer cancel()
 	var out capBuffer
 	cmd := exec.CommandContext(ctx, t.path, f.Name(), "stdout", "-l", langs, "--psm", "3")
-	cmd.Env = tesseractEnv()
+	cmd.Env = tesseractEnv(t.tessdata)
 	cmd.Stdout = &out
 	cmd.WaitDelay = 2 * time.Second
 	if err := cmd.Run(); err != nil {

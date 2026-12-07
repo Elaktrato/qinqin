@@ -19,11 +19,8 @@ const (
 // order; every asked id is answered, an unknown entry with []. The caller's
 // own sentences and patch count, nobody else's. It segments sentences, so it
 // shares the per-user slots of POST /api/segment.
-func (s *server) handleStudyEligibility(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleStudyEligibility(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req struct {
 		IDs []int64 `json:"ids"`
 	}

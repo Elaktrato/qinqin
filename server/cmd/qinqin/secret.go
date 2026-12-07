@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"qinqin/internal/atrest"
+	"qinqin/internal/config"
 	"qinqin/internal/secretbox"
 )
 
@@ -42,7 +43,7 @@ func secretCmd(args []string, stdout, stderr io.Writer, getenv func(string) stri
 	default:
 		return fmt.Errorf("%w: unknown secret command %q (want status, rotate or forget-unreadable)", errUsage, sub)
 	}
-	sec := secretsFromEnv(getenv)
+	sec := config.LoadSecrets(getenv)
 	switch {
 	case sec.State == secretbox.SecretMissing:
 		return errors.New("secret: QINQIN_SECRET is not set")

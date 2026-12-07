@@ -16,7 +16,7 @@ const tokenInvalidMessage = "This link is not valid any more. Ask for a new one.
 
 // resetThrottle spends one token of the per-client "reset" budget; false
 // means a 429 was written.
-func (s *server) resetThrottle(w http.ResponseWriter, r *http.Request) bool {
+func (s *authAPI) resetThrottle(w http.ResponseWriter, r *http.Request) bool {
 	key := clientKeyString(s.clientIP(r))
 	if ok, retry := s.authLimiter("reset").Allow(key); !ok {
 		s.logThrottled("reset")
@@ -29,11 +29,8 @@ func (s *server) resetThrottle(w http.ResponseWriter, r *http.Request) bool {
 // handleAdminResetLink serves POST /api/admin/users/{id}/reset-link
 // {expiresInHours: 1-168, default 24}: the link is shown once, nothing
 // changes until it is used.
-func (s *server) handleAdminResetLink(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *authAPI) handleAdminResetLink(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	id, ok := userTarget(w, r)
 	if !ok {
 		return
@@ -69,7 +66,7 @@ func (s *server) handleAdminResetLink(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleResetCheck serves POST /api/auth/reset/check {token}.
-func (s *server) handleResetCheck(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleResetCheck(w http.ResponseWriter, r *http.Request) {
 	if !s.resetThrottle(w, r) {
 		return
 	}
@@ -95,7 +92,7 @@ func (s *server) handleResetCheck(w http.ResponseWriter, r *http.Request) {
 // usable), the digest is computed behind the hash gate before the
 // transaction, then the token is spent, the password set and every session
 // of the user deleted. The answer is login-shaped.
-func (s *server) handleReset(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleReset(w http.ResponseWriter, r *http.Request) {
 	if !s.resetThrottle(w, r) {
 		return
 	}
@@ -168,11 +165,8 @@ func (s *server) handleReset(w http.ResponseWriter, r *http.Request) {
 // handleAdminRevokeResetLink serves DELETE /api/admin/users/{id}/reset-link:
 // take back the user's pending reset link (no password needed: it only
 // removes a way in).
-func (s *server) handleAdminRevokeResetLink(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *authAPI) handleAdminRevokeResetLink(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	id, ok := userTarget(w, r)
 	if !ok {
 		return
@@ -197,7 +191,7 @@ func identKey(login string) string { return strings.ToLower(strings.TrimSpace(lo
 // is made later by the mail worker, so a known account costs the request no
 // extra write. Only an enabled user with a verified address gets mail.
 // Without mail the route answers 409 mail_unavailable (an instance fact).
-func (s *server) handleResetRequest(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleResetRequest(w http.ResponseWriter, r *http.Request) {
 	if !s.mailConfigured(r.Context()) {
 		writeError(w, http.StatusConflict, "mail_unavailable", "Password reset by email is not set up. Ask an administrator for a reset link.")
 		return
@@ -256,7 +250,7 @@ func (s *server) handleResetRequest(w http.ResponseWriter, r *http.Request) {
 // client may make per hour (reset requests and sign-in codes together), the
 // same for every identifier, so a single client cannot use up the server's
 // hourly mail allowance.
-func (s *server) mailRequestBudget(w http.ResponseWriter, r *http.Request) bool {
+func (s *authAPI) mailRequestBudget(w http.ResponseWriter, r *http.Request) bool {
 	if ok, retry := s.authLimiter("mailreq").Allow(clientKeyString(s.clientIP(r))); !ok {
 		s.logThrottled("mailreq")
 		writeRateLimitedAs(w, retry, "requests")

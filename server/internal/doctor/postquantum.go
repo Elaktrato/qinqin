@@ -32,7 +32,7 @@ var pqGroups = map[tls.CurveID]bool{
 // and valid, else the public address of Admin → Email (stored), as passkeys
 // pick it.
 func publicAddress(env Env, stored string) string {
-	if raw := env.getenv("QINQIN_PUBLIC_URL"); raw != "" {
+	if raw := env.Settings.PublicURL; raw != "" {
 		if u, err := mail.NormalisePublicURL(raw); err == nil {
 			return u
 		}

@@ -57,7 +57,7 @@ func (s *server) codeBudgetNamed(w http.ResponseWriter, key, short, day string) 
 
 // totpIssuer is the label authenticator apps show: "qinqin", plus the site
 // host when a public URL is known.
-func (s *server) totpIssuer(ctx context.Context) string {
+func (s *authAPI) totpIssuer(ctx context.Context) string {
 	if s.mail != nil && s.mail.Store != nil {
 		if c, err := s.mail.Store.Load(ctx); err == nil && c != nil && c.Site() != "" {
 			return "qinqin (" + c.Site() + ")"
@@ -76,7 +76,7 @@ func otpauthURI(issuer, username, secret string) string {
 	return "otpauth://totp/" + url.PathEscape(issuer) + ":" + url.PathEscape(username) + "?" + q.Encode()
 }
 
-func (s *server) writeMFAError(w http.ResponseWriter, r *http.Request, err error) {
+func (s *authAPI) writeMFAError(w http.ResponseWriter, r *http.Request, err error) {
 	switch {
 	case errors.Is(err, auth.ErrMFAUnavailable):
 		writeError(w, http.StatusConflict, "secret_unavailable", "Two-factor authentication needs QINQIN_SECRET to be set on the server.")
@@ -140,11 +140,8 @@ func (s *server) checkSecondFactor(w http.ResponseWriter, r *http.Request, userI
 // a full session re-asks the password (an enrolment session does not), and a
 // user who already has an authenticator must also give a current code before
 // a replacement may start. The secret is returned once.
-func (s *server) handleTOTPSetup(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r, restrictionMFAEnrollment)
-	if p == nil {
-		return
-	}
+func (s *authAPI) handleTOTPSetup(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	var req ownProof
 	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
@@ -186,11 +183,8 @@ func (s *server) handleTOTPSetup(w http.ResponseWriter, r *http.Request) {
 // handleTOTPConfirm serves POST /api/account/mfa/totp/confirm {code}: the
 // first code from the new authenticator turns TOTP on, returns the recovery
 // codes once, and promotes an enrolment session to a full one.
-func (s *server) handleTOTPConfirm(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r, restrictionMFAEnrollment)
-	if p == nil {
-		return
-	}
+func (s *authAPI) handleTOTPConfirm(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	var req struct {
 		Code string `json:"code"`
 	}
@@ -226,7 +220,7 @@ func (s *server) handleTOTPConfirm(w http.ResponseWriter, r *http.Request) {
 
 // otherMethodLeft reports whether the user would still have a second step
 // if the given method went away, with enforcement counted as it is now.
-func (s *server) otherMethodLeft(ctx context.Context, u model.User, st auth.MFAState, without string) bool {
+func (s *authAPI) otherMethodLeft(ctx context.Context, u model.User, st auth.MFAState, without string) bool {
 	if without != "totp" && st.TOTP {
 		return true
 	}
@@ -238,11 +232,8 @@ func (s *server) otherMethodLeft(ctx context.Context, u model.User, st auth.MFAS
 
 // handleTOTPDisable serves DELETE /api/account/mfa/totp {password, code} or
 // {passkeyConfirmation} (#156).
-func (s *server) handleTOTPDisable(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r)
-	if p == nil {
-		return
-	}
+func (s *authAPI) handleTOTPDisable(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	u := &p.User
 	var req ownProof
 	if !decodeBody(w, r, &req, maxAuthBody, true) {
@@ -276,11 +267,8 @@ func (s *server) handleTOTPDisable(w http.ResponseWriter, r *http.Request) {
 // {password, code} or {passkeyConfirmation}: a new set replaces the old one
 // (shown once). Recovery codes belong to a second step: an authenticator or
 // a passkey (#156).
-func (s *server) handleRecoveryCodes(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r)
-	if p == nil {
-		return
-	}
+func (s *authAPI) handleRecoveryCodes(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	u := &p.User
 	var req ownProof
 	if !decodeBody(w, r, &req, maxAuthBody, true) {
@@ -314,11 +302,8 @@ func (s *server) handleRecoveryCodes(w http.ResponseWriter, r *http.Request) {
 // code mailed to the address and stays restricted until
 // POST /api/account/mfa/email/confirm has verified that code (202), so a stale
 // or unreachable address can never end the restriction.
-func (s *server) handleMFAEmail(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r, restrictionMFAEnrollment)
-	if p == nil {
-		return
-	}
+func (s *authAPI) handleMFAEmail(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	var req struct {
 		Enabled  bool   `json:"enabled"`
 		Password string `json:"password"`
@@ -359,7 +344,7 @@ func (s *server) handleMFAEmail(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]bool{"email": req.Enabled})
 }
 
-func (s *server) setEmailMethod(ctx context.Context, userID int64, on bool) error {
+func (s *authAPI) setEmailMethod(ctx context.Context, userID int64, on bool) error {
 	if err := auth.SetMFAEmail(ctx, s.db, userID, on); err != nil {
 		return err
 	}
@@ -372,7 +357,7 @@ func (s *server) setEmailMethod(ctx context.Context, userID int64, on bool) erro
 
 // startEmailMethodConfirm mails a code to the (verified) address of an
 // enrolment session; a repeated call resends within the send limits.
-func (s *server) startEmailMethodConfirm(w http.ResponseWriter, r *http.Request, u model.User) {
+func (s *authAPI) startEmailMethodConfirm(w http.ResponseWriter, r *http.Request, u model.User) {
 	ch, err := auth.LoadUserChallenge(r.Context(), s.db, u.ID, auth.ChallengeMFAEnable)
 	if errors.Is(err, auth.ErrChallengeInvalid) {
 		_, ch, err = auth.NewChallenge(r.Context(), s.db, auth.ChallengeMFAEnable, &u.ID, "", "")
@@ -397,11 +382,8 @@ func (s *server) startEmailMethodConfirm(w http.ResponseWriter, r *http.Request,
 // handleMFAEmailConfirm serves POST /api/account/mfa/email/confirm {code}:
 // the mailed code turns the email method on and only then lifts an
 // enrolment session's restriction.
-func (s *server) handleMFAEmailConfirm(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r, restrictionMFAEnrollment)
-	if p == nil {
-		return
-	}
+func (s *authAPI) handleMFAEmailConfirm(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	var req struct {
 		Code string `json:"code"`
 	}

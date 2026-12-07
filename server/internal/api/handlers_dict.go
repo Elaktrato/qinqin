@@ -53,7 +53,7 @@ func toDictionaryBody(d dict.Installed) dictionaryBody {
 // handleListDictionaries serves GET /api/dictionaries with every
 // installed dictionary the caller may see (#318: the server's, their own
 // and their groups'), in install order.
-func (s *server) handleListDictionaries(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleListDictionaries(w http.ResponseWriter, r *http.Request) {
 	installed, err := dict.List(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
@@ -72,11 +72,7 @@ func (s *server) handleListDictionaries(w http.ResponseWriter, r *http.Request) 
 // <data>/packs/<id>-<version>/; a rejected upload never disturbs an
 // installed pack's files. Packs of other types (levels, sentences)
 // become installable through their own importers in later tasks.
-func (s *server) handleInstallDictionary(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleInstallDictionary(w http.ResponseWriter, r *http.Request) {
 	packsDir := filepath.Join(s.dataDir, "packs")
 	if err := os.MkdirAll(packsDir, 0o755); err != nil {
 		writeInternal(w, r)
@@ -159,11 +155,8 @@ func (s *server) handleInstallDictionary(w http.ResponseWriter, r *http.Request)
 // handleUninstallDictionary serves DELETE /api/admin/dictionaries/{id}:
 // the dictionary and its senses are soft-deleted; entries survive. The
 // acting administrator re-authenticates; audited pack_uninstalled (#367).
-func (s *server) handleUninstallDictionary(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleUninstallDictionary(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	if err != nil {
 		writeError(w, http.StatusNotFound, "not_found", "Dictionary not found.")
