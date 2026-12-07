@@ -25,6 +25,8 @@ export const fixtureConjugation = resolve(here, '..', 'fixtures', 'conjugation')
 export const fixtureCounters = resolve(here, '..', 'fixtures', 'counters');
 /** A one-word Korean pack: a language no drill applies to (the practice spec without a drill). */
 export const fixtureNoDrill = resolve(here, '..', 'fixtures', 'no-drill');
+/** Hand-written Chinese demo words and their levels only the README gallery (e2e/readme) installs. */
+export const fixtureReadme = resolve(here, '..', 'fixtures', 'readme');
 
 /** The admin of every e2e instance; the password exists only in the throw-away data directory. */
 export const ADMIN = { username: 'e2e-admin', password: 'e2e-admin-Passw0rd!' } as const;

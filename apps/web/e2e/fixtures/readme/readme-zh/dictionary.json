@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {"written": "严寒", "kind": "word", "readings": [{"type": "pinyin", "value": "yán hán"}], "glosses": ["severe cold", "the depth of winter"]},
+    {"written": "故乡", "kind": "word", "readings": [{"type": "pinyin", "value": "gù xiāng"}], "glosses": ["hometown", "the place where one was born"]},
+    {"written": "深冬", "kind": "word", "readings": [{"type": "pinyin", "value": "shēn dōng"}], "glosses": ["midwinter"]},
+    {"written": "天气", "kind": "word", "readings": [{"type": "pinyin", "value": "tiān qì"}], "glosses": ["weather"]},
+    {"written": "萧索", "kind": "word", "readings": [{"type": "pinyin", "value": "xiāo suǒ"}], "glosses": ["bleak", "desolate"]},
+    {"written": "荒村", "kind": "word", "readings": [{"type": "pinyin", "value": "huāng cūn"}], "glosses": ["deserted village"]},
+    {"written": "悲凉", "kind": "word", "readings": [{"type": "pinyin", "value": "bēi liáng"}], "glosses": ["sad and dreary"]},
+    {"written": "美丽", "kind": "word", "readings": [{"type": "pinyin", "value": "měi lì"}], "glosses": ["beautiful"]},
+    {"written": "心情", "kind": "word", "readings": [{"type": "pinyin", "value": "xīn qíng"}], "glosses": ["mood", "state of mind"]},
+    {"written": "严", "kind": "character", "readings": [{"type": "pinyin", "value": "yán"}], "glosses": ["strict", "severe"]},
+    {"written": "寒", "kind": "character", "readings": [{"type": "pinyin", "value": "hán"}], "glosses": ["cold"]}
+  ]
+}

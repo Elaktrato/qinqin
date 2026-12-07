@@ -70,7 +70,7 @@ export async function addCards(learner: Learner, language: string, cards: CardSp
  * the page's first pull sees them; with `deckSettings`, the general deck's
  * settings too (pushed with the cards, they may land a second later).
  */
-async function settled(learner: Learner, ws: number, cardIds: string[], deckSettings: boolean): Promise<void> {
+export async function settled(learner: Learner, ws: number, cardIds: string[], deckSettings: boolean): Promise<void> {
 	const deadline = Date.now() + 5000;
 	for (;;) {
 		const page = await learner.api.get<{

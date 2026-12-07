@@ -6,6 +6,7 @@ node_modules/
 !.env.example
 .DS_Store
 vite.config.ts.timestamp-*
-# end-to-end test output (#157)
+# end-to-end test output (#157) and the README gallery renders
 /e2e/test-results/
 /e2e/playwright-report/
+/e2e/readme-output/

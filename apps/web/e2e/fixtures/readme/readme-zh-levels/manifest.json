@@ -1,0 +1,10 @@
+{
+  "id": "readme-zh-levels",
+  "name": "Demo levels",
+  "version": "1",
+  "type": "levels",
+  "language": "zh",
+  "license": "CC0-1.0",
+  "attribution": "Qinqin project — hand-written demo data for the README screenshots",
+  "format": "json"
+}
