@@ -10,6 +10,9 @@ deliberately not specified. Where this page and a fixture disagree, the fixture 
 source of a rule (`docs/contracts/README.md`). Derived from the code on `develop`; each owner path below is
 where the rule is implemented today.
 
+How the server, the web app, sync, packs, the Android shell and the add-on fit together in the code: the wiki's
+[Architecture overview](../wiki/Architecture-overview.md).
+
 ## How the folders fit
 
 | Layer | Folders |
