@@ -1,0 +1,97 @@
+name: render-screenshots
+
+# Renders screenshots on CI's runner and uploads them; it never commits or pushes (docs/wiki/Development.md,
+# "Rendering screenshots in CI"). Two things, one artifact, `rendered-screenshots`:
+#   - readme/: the README gallery in qinqin Night (the Playwright project `readme`, e2e/readme/gallery.spec.ts);
+#   - baselines/ and new-baselines.txt: the screenshot baselines that did not exist yet, written by the
+#     `screenshots` project with --update-snapshots=missing. An existing baseline is never rewritten; the last step
+#     fails if one changed anyway.
+#
+# Start it by pushing a branch named render-screenshots/<name>. workflow_dispatch (Run workflow) works only once
+# this file is on the default branch.
+on:
+  push:
+    branches: ["render-screenshots/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    # The same setup as build.yml's e2e job: Node 26, Go, the cached Chromium of the pinned Playwright, the web build.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - name: Install web dependencies
+        working-directory: apps/web
+        run: npm ci
+      - name: Playwright version
+        id: playwright
+        working-directory: apps/web
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - name: Install Chromium
+        working-directory: apps/web
+        run: |
+          npx playwright install chromium
+          npx playwright install-deps chromium
+      - name: Build web
+        working-directory: apps/web
+        run: npm run build
+      # The global setup builds the binary with this build embedded (QINQIN_E2E_REUSE_BUILD=1, as `make e2e`).
+      - name: Render the README gallery
+        working-directory: apps/web
+        env:
+          QINQIN_E2E_REUSE_BUILD: "1"
+          QINQIN_E2E_README: "1"
+        run: npx playwright test -c e2e --project=readme
+      # Only baselines that do not exist yet are written; an existing one that differs fails here and is left as it is.
+      - name: Render the missing screenshot baselines
+        if: ${{ !cancelled() }}
+        working-directory: apps/web
+        env:
+          QINQIN_E2E_REUSE_BUILD: "1"
+        run: npx playwright test -c e2e --project=screenshots --update-snapshots=missing
+      - name: Collect the renders
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p rendered/readme rendered/baselines
+          if [ -d apps/web/e2e/readme-output ]; then cp apps/web/e2e/readme-output/*.png rendered/readme/ || true; fi
+          # New baselines are the untracked files under baselines/ (compared with git); they keep their repo path.
+          git ls-files --others --exclude-standard -- apps/web/e2e/screenshots/baselines > rendered/new-baselines.txt
+          while IFS= read -r f; do
+            mkdir -p "rendered/baselines/$(dirname "$f")"
+            cp "$f" "rendered/baselines/$f"
+          done < rendered/new-baselines.txt
+          echo "README images: $(find rendered/readme -name '*.png' | wc -l)"
+          echo "New baselines: $(wc -l < rendered/new-baselines.txt)"
+          cat rendered/new-baselines.txt
+      - name: Upload the renders
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rendered-screenshots
+          path: rendered/
+          retention-days: 14
+          if-no-files-found: error
+      - name: No existing baseline changed
+        if: ${{ !cancelled() }}
+        run: git diff --exit-code --stat -- apps/web/e2e/screenshots/baselines
