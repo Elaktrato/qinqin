@@ -5,19 +5,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
-- **The Android app needs Android 8.0 or newer (#426).** Capacitor 9 raised the lowest Android version from 7.0 to
-  8.0, so a phone on Android 7.0 or 7.1 cannot install this APK; v0.10.1's APK keeps working there. Install the new
-  APK over the old one as usual: the server address and the sign-in stay.
-- **Building the APK** needs the Android SDK platform 37 (the Android Gradle Plugin installs it when missing) and,
-  for Android Studio, version 2026.1.4 or newer. JDK 21 as before.
+(nothing yet)
 
 ## Changes
 
-- **Android toolchain (#426):** Capacitor 9.1.0 (`@capacitor/app` 9.0.2), the Android Gradle Plugin 9.4.1 and
-  Gradle 9.9.2, upgraded together (Gradle 9 alone fails with the Android Gradle Plugin 8; this replaces Dependabot's
-  #384). compileSdk 37, minSdk 26; targetSdk stays 36, because an app targeting Android 17 needs a new runtime
-  permission to reach a server on the home network, which the app does not ask for yet. The unused Cordova module is
-  gone, AndroidX libraries follow Capacitor 9's versions, and R8 stays off for the release build.
 - **Push notifications (#407):** a device subscription that keeps failing is now removed after five failed sends
   whether the push was a reminder or a one-off notice (journal sharing, the test push); before, only reminders
   counted. A failure to record a delivery is logged instead of ignored.
