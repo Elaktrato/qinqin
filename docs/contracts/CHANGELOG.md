@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #377 follow-up — the move to the cookie survives a lost answer (contract 156)
+
+- **`auth/session-cookie.json`** (`move`): the old bearer token is retired on first use instead of at once. Until the
+  first request with the new cookie it still authenticates as a bearer, and `POST /api/auth/session/cookie` with it
+  succeeds again (a fresh cookie and key; the pair issued before dies) instead of `401`. After the cookie's first
+  request it is `401` as before. Ending the session, any credential revocation and a password change end it too. A
+  client whose move answer was lost keeps its bearer and moves again at its next start.
+
 ## #449 — health: the proxy's post-quantum key exchange (contract 155)
 
 - **`health/`**: a new check `settings.postQuantum` after `settings.proxy`: a TLS handshake with the public https

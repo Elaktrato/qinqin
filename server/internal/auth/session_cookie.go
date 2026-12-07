@@ -67,25 +67,35 @@ func WithCookieToken(ctx context.Context, token string) context.Context {
 
 // sessionToken is the session credential of r: the bearer token, or, when the
 // request has no Authorization header at all, the cookie token the gate put
-// in its context.
-func sessionToken(r *http.Request) string {
+// in its context (cookie true).
+func sessionToken(r *http.Request) (token string, cookie bool) {
 	if r.Header.Get("Authorization") != "" {
-		return bearerToken(r)
+		return bearerToken(r), false
 	}
 	tok, _ := r.Context().Value(cookieTokenKey{}).(string)
-	return tok
+	return tok, tok != ""
 }
 
 // RotateSession gives session id a new token in place (same row: id, level,
-// device, creation time) when oldToken is its current one, and returns the
-// new token and the session's creation time. ErrSessionGone when the row does
-// not hold oldToken (revoked, already rotated).
-func RotateSession(ctx context.Context, sqlDB *sql.DB, id int64, oldToken string) (string, time.Time, error) {
+// device, creation time) and returns the new token and the session's creation
+// time. presented is the bearer token the move came with: the row's token
+// while nothing is pending (it becomes the pending old token), or the row's
+// pending old token (an earlier move whose answer was lost: the token that
+// move issued, never delivered, is replaced and dies; the pending old token
+// stays). The pending old token keeps working as a bearer until the new
+// cookie's first request clears it (Authenticate; retire on first use, #377).
+// ErrSessionGone when the row holds presented in neither way (revoked,
+// already retired).
+func RotateSession(ctx context.Context, sqlDB *sql.DB, id int64, presented string) (string, time.Time, error) {
 	fresh := randx.Hex(32) // a new session token, as NewSession makes
-	// One statement: the old token is never dead without the answer that names the new one.
+	h := hashToken(presented)
+	// One statement: the presented token is never dead without the answer that names the new one.
 	var created string
-	err := sqlDB.QueryRowContext(ctx, `UPDATE sessions SET token_hash = ? WHERE id = ? AND token_hash = ? RETURNING created_at`,
-		hashToken(fresh), id, hashToken(oldToken)).Scan(&created)
+	err := sqlDB.QueryRowContext(ctx, `
+		UPDATE sessions SET token_hash = ?1, old_token_hash = ?3
+		WHERE id = ?2 AND ((token_hash = ?3 AND old_token_hash IS NULL) OR old_token_hash = ?3)
+		RETURNING created_at`,
+		hashToken(fresh), id, h).Scan(&created)
 	if errors.Is(err, sql.ErrNoRows) {
 		return "", time.Time{}, ErrSessionGone
 	}
@@ -100,7 +110,8 @@ func RotateSession(ctx context.Context, sqlDB *sql.DB, id int64, oldToken string
 }
 
 // SessionAlive reports whether a session row still holds token (it may still
-// be idle or too old: this only answers whether it was ended).
+// be idle or too old: this only answers whether it was ended). It answers for
+// cookie tokens, so a pending old token (a bearer only) is not alive here.
 func SessionAlive(ctx context.Context, sqlDB *sql.DB, token string) (bool, error) {
 	var one int
 	err := sqlDB.QueryRowContext(ctx, `SELECT 1 FROM sessions WHERE token_hash = ?`, hashToken(token)).Scan(&one)

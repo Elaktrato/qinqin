@@ -163,7 +163,7 @@
     }
   },
   "move": {
-    "doc": "POST /api/auth/session/cookie: a bearer session (the web app before #377) moves to the cookie. The token is replaced in place (same session: id, level, device, creation time) by a fresh one, split into cookie and key; the old token stops working. Refused while the server is in maintenance (503), like any write. Errors: 400 bad_request without a bearer session token or outside cookie mode; 401 unauthorized for an unknown or already moved token; 403 token_not_allowed for an access token.",
+    "doc": "POST /api/auth/session/cookie: a bearer session (the web app before #377) moves to the cookie. The token is replaced in place (same session: id, level, device, creation time) by a fresh one, split into cookie and key. The old token is retired on first use (contract 156): it still authenticates as a bearer (never as a cookie and key) until the first request with the new cookie, so an answer that was lost does not sign the client out; moving it again meanwhile answers another fresh cookie and key, and the one issued before dies (exactly one live cookie token). Ending the session (sign-out, revocation, expiry, deletion), any credential revocation and a password change end the old token too. Refused while the server is in maintenance (503), like any write. Errors: 400 bad_request without a bearer session token or outside cookie mode; 401 unauthorized for an unknown or retired token; 403 token_not_allowed for an access token.",
     "request": {
       "method": "POST",
       "path": "/api/auth/session/cookie",

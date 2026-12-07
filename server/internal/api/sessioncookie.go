@@ -270,8 +270,10 @@ func (s *server) sessionAnswer(w http.ResponseWriter, r *http.Request, body map[
 // handleSessionCookie serves POST /api/auth/session/cookie: a session that
 // signs in with a bearer token (the web app before #377) moves to the
 // cookie. The token is replaced in place (the same session row, so its
-// lifetime and restriction stay), the cookie set and the key answered; the
-// old token stops working.
+// lifetime and restriction stay), the cookie set and the key answered. The
+// old token keeps working as a bearer, and may move again (an answer that was
+// lost), until the new cookie's first request retires it (auth.RotateSession,
+// auth.Authenticate).
 func (s *server) handleSessionCookie(w http.ResponseWriter, r *http.Request) {
 	p := principalOf(r)
 	old := ""
