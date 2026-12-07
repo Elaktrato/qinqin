@@ -13,17 +13,22 @@ export interface ChunkRequest {
 	index: number;
 }
 
-export type ChunkReply = { id: number; items: number } | { id: number; error: string };
-
-const db = new OfflineDB(indexedDB);
+/** The lines written, or a failed chunk (the cause goes to the worker's console). */
+export type ChunkReply = { id: number; items: number } | { id: number; failed: true };
 
 self.onmessage = async (e: MessageEvent<ChunkRequest>) => {
 	const { id, target, bytes, sha256, index } = e.data;
+	// One connection per chunk: the worker holds no state between messages, and a "Clear offline data" in between
+	// finds no connection open.
+	const db = new OfflineDB(indexedDB);
 	let reply: ChunkReply;
 	try {
 		reply = { id, items: await processChunk(await db.db(), target, bytes, sha256, index) };
 	} catch (err) {
-		reply = { id, error: err instanceof Error ? err.message : String(err) };
+		console.warn('offline: a chunk failed', err);
+		reply = { id, failed: true };
+	} finally {
+		await db.close();
 	}
 	(self as unknown as Worker).postMessage(reply);
 };

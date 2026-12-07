@@ -11,7 +11,7 @@ import { getOfflineCatalogue, getOverlay, type OfflineCatalogue, type OfflineDic
 import { metered, planChecks, type ConnectionLike, type PlanStep } from './catalogue';
 import { KNOWN_FORMATS } from './chunks';
 import { refreshOverlay } from './corrections';
-import { OfflineDB, platformIndexedDB, type DictionaryRecord, type StrokeFileRecord } from './db';
+import { OfflineDB, type DictionaryRecord, type StrokeFileRecord } from './db';
 import { installDictionary, installStrokes, keepRecord, keepStrokesRecord, workerSink, type ChunkSink, type InstallResult } from './install';
 
 /** CHECK_EVERY_MS: a background check runs at most this often (the plan: every five minutes). */
@@ -55,6 +55,7 @@ export class OfflineDictionaries {
 	#queue: Promise<unknown> = Promise.resolve();
 	#lastCheck = -Infinity;
 	#running: { key: string; abort: AbortController } | null = null;
+	#disposed = false;
 
 	constructor(deps: OfflineDeps) {
 		this.#deps = deps;
@@ -62,8 +63,9 @@ export class OfflineDictionaries {
 		this.supported = this.#db !== null;
 	}
 
-	#enqueue<T>(job: () => Promise<T>): Promise<T> {
-		const run = this.#queue.then(job, job);
+	#enqueue<T>(job: () => Promise<T>): Promise<T | undefined> {
+		const guarded = () => (this.#disposed ? Promise.resolve(undefined) : job());
+		const run = this.#queue.then(guarded, guarded);
 		this.#queue = run.catch(() => undefined);
 		return run;
 	}
@@ -184,13 +186,14 @@ export class OfflineDictionaries {
 				}
 			});
 		} catch (err) {
-			const message = err instanceof Error ? err.message : String(err);
+			// The screen says only that the download stopped; the cause goes to the console.
+			console.warn('offline: the download stopped', err);
 			if (who.dict !== undefined) {
 				const rec = await db.dictionary(who.dict);
-				if (rec !== undefined) await db.putDictionary({ ...rec, error: message });
+				if (rec !== undefined) await db.putDictionary({ ...rec, error: 'download' });
 			} else if (who.lang !== undefined) {
 				const rec = await db.strokeFile(who.lang);
-				if (rec !== undefined) await db.putStrokeFile({ ...rec, error: message });
+				if (rec !== undefined) await db.putStrokeFile({ ...rec, error: 'download' });
 			}
 		} finally {
 			sink.close();
@@ -277,6 +280,19 @@ export class OfflineDictionaries {
 		return this.check(userId, { force: true, manual: true });
 	}
 
+	/**
+	 * dispose ends the session's use (sign-out, another person): a running download stops at the next chunk and no
+	 * queued action runs any more. What sign-out deletes is deleted by the auth (forgetPersonalOffline).
+	 */
+	dispose(): void {
+		this.#disposed = true;
+		this.#running?.abort.abort();
+		this.kept = [];
+		this.strokes = [];
+		this.catalogue = null;
+		this.progress = {};
+	}
+
 	/** keptBytes: the download size of everything kept (the active revisions). */
 	get keptBytes(): number {
 		return [...this.kept, ...this.strokes].reduce((n, r) => n + (r.active?.bytes ?? 0), 0);
@@ -292,18 +308,15 @@ function browserPersist(): (() => Promise<boolean>) | undefined {
 	return () => navigator.storage.persist();
 }
 
-let shared: OfflineDictionaries | null = null;
-
-/** offlineDictionaries is the page's one instance over the browser's IndexedDB and the API. */
-export function offlineDictionaries(): OfflineDictionaries {
-	shared ??= new OfflineDictionaries({
-		factory: platformIndexedDB(),
+/** browserOfflineDeps: the real dependencies over an IndexedDB factory (the session creates its instance with them). */
+export function browserOfflineDeps(factory: IDBFactory | null): OfflineDeps {
+	return {
+		factory,
 		catalogue: getOfflineCatalogue,
 		overlay: getOverlay,
 		sink: (db) => workerSink(db),
 		connection: browserConnection,
 		persist: browserPersist(),
 		now: () => Date.now()
-	});
-	return shared;
+	};
 }

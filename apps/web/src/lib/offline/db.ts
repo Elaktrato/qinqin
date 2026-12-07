@@ -83,7 +83,7 @@ export interface DictionaryRecord {
 	 * shows "Update available (size)" with a button.
 	 */
 	updateAvailable: { revision: number; bytes: number } | null;
-	/** The last install failure, for the screen; cleared by a successful install. */
+	/** The last install failure ('download': the screen says it stopped; the cause is in the console), or null. */
 	error: string | null;
 	addedAt: string;
 }

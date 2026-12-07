@@ -164,6 +164,18 @@ describe('OfflineDictionaries', () => {
 		expect(w.off.kept).toEqual([]);
 	});
 
+	it('a disposed instance (the session ended) runs nothing more and forgets what it showed', async () => {
+		const w = world();
+		await w.off.refreshCatalogue();
+		await w.off.keep(w.off.row(7)!, 5);
+		w.off.dispose();
+		expect(w.off.kept).toEqual([]);
+		w.publish(row(2, 'fine'));
+		await w.off.check(5, { force: true });
+		expect(w.fetched).toHaveLength(1);
+		expect(w.off.kept).toEqual([]);
+	});
+
 	it('is unsupported without IndexedDB', async () => {
 		const off = new OfflineDictionaries({
 			factory: null,

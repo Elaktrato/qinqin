@@ -38,6 +38,7 @@ import { AiVoice } from '../audio/aiVoice.svelte';
 import { t } from '../i18n';
 import { clipObjectUrl, readyClipUrl } from '../audio/source';
 import { SessionCaches } from './caches';
+import { OfflineDictionaries, browserOfflineDeps } from '#lib/offline/offline.svelte.ts';
 import type { AppDeps } from './deps';
 
 /** Why the session ended: only `signOut` also forgets the device's workspace choice. */
@@ -100,12 +101,16 @@ export class Session {
 	readonly recordings: KeptRecordings;
 	/** How strict the speaking feedback is, for this person on this device (#136). */
 	readonly speakingStrictness: SpeakingStrictness;
+	/** The offline dictionaries of this device (#455): what is kept, the catalogue, the downloads. */
+	readonly offlineDictionaries: OfflineDictionaries;
 
 	constructor(deps: SessionDeps, user: number | null) {
 		this.deps = deps;
 		this.#user = user;
 		const { api, local, session, now } = deps;
 		this.features = new FeatureSwitches({ api, alive: () => this.alive });
+		this.offlineDictionaries = new OfflineDictionaries(browserOfflineDeps(deps.indexedDB ?? null));
+		this.onDispose(() => this.offlineDictionaries.dispose());
 		this.announcements = new Announcements({ api, now, alive: () => this.alive, document: deps.document });
 		this.onDispose(() => this.announcements.dispose());
 		this.inbox = new InboxState({ api, alive: () => this.alive, document: deps.document });

@@ -120,7 +120,13 @@ export async function sha256Hex(bytes: Uint8Array): Promise<string> {
 
 /** gunzip decompresses one gzip member (DecompressionStream: every target browser, Node 18+). */
 export async function gunzip(bytes: Uint8Array): Promise<string> {
-	const stream = new Blob([bytes as unknown as BlobPart]).stream().pipeThrough(new DecompressionStream('gzip'));
+	const source = new ReadableStream<Uint8Array>({
+		start(controller) {
+			controller.enqueue(bytes);
+			controller.close();
+		}
+	});
+	const stream = source.pipeThrough(new DecompressionStream('gzip') as unknown as ReadableWritablePair<Uint8Array, Uint8Array>);
 	return new Response(stream).text();
 }
 

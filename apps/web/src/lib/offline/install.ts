@@ -43,7 +43,7 @@ export function workerSink(db: OfflineDB, createWorker: () => Worker = defaultWo
 		const w = waiting.get(e.data.id);
 		if (w === undefined) return;
 		waiting.delete(e.data.id);
-		if ('error' in e.data) w.reject(new Error(e.data.error));
+		if ('failed' in e.data) w.reject(new Error('the install worker could not write a chunk'));
 		else w.resolve(e.data.items);
 	};
 	worker.onerror = (e) => {

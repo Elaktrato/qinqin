@@ -15,7 +15,6 @@ import { fetchStrokeData } from '#lib/writing/strokeData.ts';
 import { ownPartition } from './partitions';
 import { normalizeUrl } from './sw/classify';
 import { prepareOffline } from './prepareOffline';
-import { offlineDictionaries } from '#lib/offline/offline.svelte.ts';
 
 function controlled(): boolean {
 	if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return false;
@@ -50,7 +49,7 @@ export async function prepareActiveWorkspace(app: AppContext): Promise<void> {
 	if (me === null || session === null || ws === null) return;
 	// The offline dictionaries (#455): their own check, at most every five minutes, outside the 30-minute throttle
 	// below. Online only; the check itself decides what a metered connection downloads.
-	if (typeof navigator === 'undefined' || navigator.onLine !== false) void offlineDictionaries().check(me.id).catch(() => undefined);
+	if (typeof navigator === 'undefined' || navigator.onLine !== false) void session.offlineDictionaries.check(me.id).catch(() => undefined);
 	await prepareOffline(ws.id, {
 		userId: me.id,
 		// A full round: the worker saves full rounds for offline study, never a delta (#193).
