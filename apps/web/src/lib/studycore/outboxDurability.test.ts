@@ -8,7 +8,7 @@ import { ApiError } from '#lib/api/client.ts';
 import { browserTimers } from '#lib/context/deps.ts';
 import type { StudyEventBody } from '#lib/api/types.ts';
 import { ReviewOutbox } from './events';
-import type { OutboxItem } from './outbox';
+import { itemKey, type EventItem, type OutboxItem } from './outbox';
 import { OUTBOX_DB, OUTBOX_KEY_V2, createOutboxStore } from './outboxStore';
 
 let factory: IDBFactory;
@@ -98,7 +98,7 @@ describe('write-ahead', () => {
 			throw new TypeError('offline');
 		};
 		const event = await outbox.recordReview(7, 'c1', 3);
-		expect(seenAtPost.map((i) => i.event.id)).toEqual([event!.id]);
+		expect(seenAtPost.map(itemKey)).toEqual([event!.id]);
 	});
 
 	it('a hanging POST leaves the review durable (and out of the offline count)', async () => {
@@ -225,7 +225,7 @@ describe('sign-out and a user switch (#173)', () => {
 describe('migration and clearing', () => {
 	// Queued a minute ago: another user's items expire 30 days after queuedAt (OTHER_USER_EXPIRY_MS), so a fixed date
 	// here would make the test fail once the real clock passed it.
-	function v2Item(id: string, userId: number | null = 1): OutboxItem {
+	function v2Item(id: string, userId: number | null = 1): EventItem {
 		const at = new Date(Date.now() - 60_000).toISOString();
 		return { userId, queuedAt: at, event: { id, workspaceId: 7, device: 'web', ts: at, type: 'review', payload: {} } };
 	}
@@ -250,9 +250,9 @@ describe('migration and clearing', () => {
 		const outbox = outboxOn(factory, 1);
 		await outbox.ready();
 		await outbox.clearPending(1);
-		expect((await persisted()).map((i) => i.event.id)).toEqual(['B', 'C']);
+		expect((await persisted()).map(itemKey)).toEqual(['B', 'C']);
 		await outbox.dropWorkspace(9);
-		expect((await persisted()).map((i) => i.event.id)).toEqual(['B']);
+		expect((await persisted()).map(itemKey)).toEqual(['B']);
 		await seeder.load();
 		await seeder.put(v2Item('D', null));
 		await outbox.ready();

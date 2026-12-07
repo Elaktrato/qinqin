@@ -7,13 +7,32 @@
 // ReviewOutbox is owned by the session (record 0009): its timers and
 // listeners stop when the session ends, and it only ever sends the
 // session's own user's items with the session's token.
+// Since outbox v4 (#455) the same store also holds typed card writes the
+// server could not take (row items, docs/contracts/pwa/outbox-v4.json): the
+// study layer queues them (commands/write.ts) and reads them over its rows
+// (data.ts); a flush hands them to `flushRows` before it sends any event.
 
 import type { StudyEventBody } from '#lib/api/types.ts';
 import { ApiError, getToken, isRestrictionResponse, isWorkspaceGoneResponse } from '#lib/api/client.ts';
 import type { EventSource, Timers, VisibilitySource } from '#lib/context/deps.ts';
 import { t } from '#lib/i18n/index.ts';
 import { newUlid, ulidTime } from '#lib/events/ulid.ts';
-import { flushable, settle, type OutboxItem } from './outbox';
+import {
+	flushable,
+	flushOrder,
+	isEventItem,
+	isRowItem,
+	itemKey,
+	queuedCounts,
+	replaceQueued,
+	settle,
+	totalQueued,
+	type EventItem,
+	type OutboxItem,
+	type QueuedCounts,
+	type QueuedRow,
+	type RowItem
+} from './outbox';
 import { createOutboxStore, OUTBOX_KEY_V2, type OutboxStore } from './outboxStore';
 import { PRACTICE_EVENT, practicePayload } from './practice';
 import type {
@@ -75,8 +94,15 @@ export interface OutboxDeps {
 	token(): string | null;
 	/** A one-line notice for the shell (the session's Notices). */
 	notify(text: string): void;
-	/** How many of the user's reviews wait (the offline banner). */
-	setQueued(count: number): void;
+	/** How many of the user's items wait (the offline banner), and of which kind. */
+	setQueued(count: number, kinds: QueuedCounts): void;
+	/**
+	 * Sends the user's queued card writes (rowFlush.ts), before any event. `stopped`: the server cannot be reached
+	 * (or the session cannot send): no event is sent this round. Absent: rows wait.
+	 */
+	flushRows?(user: number, rows: readonly RowItem[]): Promise<{ stopped: boolean; sent: number }>;
+	/** The queued card writes changed (the study cache lays them over its rows). */
+	rowsChanged?(workspaceIds: readonly number[]): void;
 	/** A flush emptied the queue ("All reviews sent."). */
 	allSent(): void;
 	/** Reviews just sent, kept for the history until the log has them (recentSent.ts). */
@@ -121,23 +147,67 @@ export class ReviewOutbox {
 	/** pendingReviews: the not yet sent events of `userId` in one workspace. */
 	pendingReviews(userId: number, workspaceId: number): StudyEventBody[] {
 		return flushable(this.#items(), userId)
+			.filter(isEventItem)
 			.map((item) => item.event)
 			.filter((event) => event.workspaceId === workspaceId);
 	}
 
-	/** pendingCount: how many reviews of `userId` wait to be sent. */
+	/** pendingCount: how many items of `userId` wait to be sent (reviews and card writes). */
 	pendingCount(userId: number): number {
 		return flushable(this.#items(), userId).length;
 	}
 
-	/** clearPending deletes `userId`'s unsent reviews (an explicit "sign out and delete them"). */
+	/** pendingKinds: what waits for `userId`, by kind (the sign-out prompt). */
+	pendingKinds(userId: number): QueuedCounts {
+		return queuedCounts(this.#items(), userId);
+	}
+
+	/** queuedRows: the card writes of `userId` in one workspace that wait, oldest first. */
+	queuedRows(userId: number, workspaceId: number): QueuedRow[] {
+		return flushable(this.#items(), userId)
+			.filter(isRowItem)
+			.map((item) => item.row)
+			.filter((row) => row.workspaceId === workspaceId);
+	}
+
+	/**
+	 * queueRows commits card writes the server could not take, each replacing a queued write of the same row
+	 * (replaceQueued); resolves once they are stored. The session's user owns them (null: adopted by the next).
+	 */
+	async queueRows(rows: readonly QueuedRow[]): Promise<void> {
+		if (rows.length === 0) return;
+		const userId = this.#deps.user();
+		const queuedAt = new Date(this.#deps.now()).toISOString();
+		const held = new Map(this.#store.items().filter(isRowItem).map((item) => [item.row.key, item]));
+		const puts = rows.map((row) => {
+			const item = replaceQueued(held.get(row.key), { userId, queuedAt, row });
+			held.set(row.key, item);
+			return this.#store.put(item);
+		});
+		this.#rowsChanged(rows.map((row) => row.workspaceId));
+		this.#refreshQueued();
+		await Promise.all(puts);
+	}
+
+	/** dropRows removes queued card writes by key (a later write landed, or the flush settled them). */
+	dropRows(keys: readonly string[]): Promise<void> {
+		const wanted = new Set(keys);
+		return this.#drop((item) => isRowItem(item) && wanted.has(item.row.key));
+	}
+
+	/** clearPending deletes `userId`'s unsent items (an explicit "sign out and delete them"). */
 	clearPending(userId: number): Promise<void> {
 		return this.#drop((item) => item.userId === userId);
 	}
 
-	/** dropWorkspace deletes every queued review of a deleted workspace, whoever queued it (a workspace id is global). */
+	/** clearRows deletes `userId`'s queued card writes (sign-out, owner ruling 1). */
+	clearRows(userId: number): Promise<void> {
+		return this.#drop((item) => isRowItem(item) && item.userId === userId);
+	}
+
+	/** dropWorkspace deletes every queued item of a deleted workspace, whoever queued it (a workspace id is global). */
 	dropWorkspace(workspaceId: number): Promise<void> {
-		return this.#drop((item) => item.event.workspaceId === workspaceId);
+		return this.#drop((item) => workspaceOf(item) === workspaceId);
 	}
 
 	/**
@@ -152,10 +222,17 @@ export class ReviewOutbox {
 	}
 
 	#drop(match: (item: OutboxItem) => boolean): Promise<void> {
-		const ids = this.#store.items().filter(match).map((item) => item.event.id);
-		const done = this.#store.remove(ids);
+		const doomed = this.#store.items().filter(match);
+		if (doomed.length === 0) return Promise.resolve();
+		const done = this.#store.remove(doomed.map(itemKey));
+		const rows = doomed.filter(isRowItem);
+		if (rows.length > 0) this.#rowsChanged(rows.map((item) => item.row.workspaceId));
 		this.#refreshQueued();
 		return done;
+	}
+
+	#rowsChanged(workspaceIds: readonly number[]): void {
+		if (!this.#disposed) this.#deps.rowsChanged?.([...new Set(workspaceIds)]);
 	}
 
 	/**
@@ -328,11 +405,11 @@ export class ReviewOutbox {
 		const user = this.#deps.user();
 		if (user === null) return items;
 		const next = settle(items, user, this.#deps.now());
-		const kept = new Set(next.map((item) => item.event.id));
-		const expired = items.filter((item) => !kept.has(item.event.id)).map((item) => item.event.id);
+		const kept = new Set(next.map(itemKey));
+		const expired = items.filter((item) => !kept.has(itemKey(item))).map(itemKey);
 		if (expired.length > 0) void this.#store.remove(expired);
-		const before = new Map(items.map((item) => [item.event.id, item]));
-		for (const item of next) if (before.get(item.event.id)?.userId !== item.userId) void this.#store.put(item);
+		const before = new Map(items.map((item) => [itemKey(item), item]));
+		for (const item of next) if (before.get(itemKey(item))?.userId !== item.userId) void this.#store.put(item);
 		return next;
 	}
 
@@ -340,8 +417,10 @@ export class ReviewOutbox {
 	#refreshQueued(): void {
 		if (this.#disposed) return;
 		const user = this.#deps.user();
-		const waiting = user === null ? 0 : flushable(this.#items(), user).filter((item) => !this.#inFlight.has(item.event.id)).length;
-		this.#deps.setQueued(waiting);
+		const items = user === null ? [] : this.#items().filter((item) => !this.#inFlight.has(itemKey(item)));
+		const kinds = user === null ? queuedCounts([], 0) : queuedCounts(items, user);
+		const waiting = totalQueued(kinds);
+		this.#deps.setQueued(waiting, kinds);
 		this.#syncPolling(waiting > 0);
 	}
 
@@ -405,13 +484,31 @@ export class ReviewOutbox {
 		if (!mine()) return;
 		const all = this.#items();
 		this.#refreshQueued();
-		const queued = flushable(all, user).filter((item) => !this.#inFlight.has(item.event.id));
+		const queued = flushOrder(flushable(all, user).filter((item) => !this.#inFlight.has(itemKey(item))));
 		if (queued.length === 0) return;
 
 		let gone = 0;
 		let sent = 0;
 		let failures = 0;
-		for (const { event } of queued) {
+		// Card writes first (outbox v4): a review of a card added offline never reaches the server before its card.
+		const rows = queued.filter(isRowItem);
+		if (rows.length > 0 && this.#deps.flushRows !== undefined) {
+			let stopped = true;
+			try {
+				const result = await this.#deps.flushRows(user, rows);
+				stopped = result.stopped;
+				sent += result.sent;
+			} catch (err) {
+				console.warn('outbox: queued card writes not flushed; kept for retry', err);
+			}
+			if (!mine()) return;
+			this.#refreshQueued();
+			if (stopped) {
+				this.#backoffUntil = this.#deps.now() + backoffMs(++this.#failureRun);
+				return;
+			}
+		}
+		for (const { event } of queued.filter(isEventItem)) {
 			// Re-checked before every event: a sign-in elsewhere replaced the token.
 			if (!mine()) break;
 			try {
@@ -459,3 +556,9 @@ export class ReviewOutbox {
 		this.#refreshQueued();
 	}
 }
+
+function workspaceOf(item: OutboxItem): number {
+	return isRowItem(item) ? item.row.workspaceId : item.event.workspaceId;
+}
+
+export type { EventItem, RowItem };
