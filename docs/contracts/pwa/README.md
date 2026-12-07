@@ -11,10 +11,9 @@ A review recorded offline is the unchanged `review` event of
 `POST /api/events/batch`: the client-generated ULID `id`, `workspaceId`, `device`,
 `ts` (the device clock at grading time) and `payload`. The server stores an id once
 (`accepted` / `duplicates`), so a retry after an ambiguous failure can never count
-twice. Offline sessions create no cards: a companion card (sentence, writing, tone,
-reverse, cloze) is a typed card write and is only planned online. `PUT
-/api/sync/push` is last-write-wins per row key, so the offline path never writes
-rows and cannot create duplicate cards.
+twice. Since outbox v4 (#455) an offline session and the add buttons may create and change cards: the typed card
+write waits in the same outbox (below) and is merged with the server's row on the card's one id
+(`c-<kind>-<entryId>`), so the same word added on two devices stays one card.
 
 A changed grade (#131) is a new review event with `replaces: <id>` (`events/review-replace.json`), recorded the
 same way. Outbox items are never rewritten or dropped to change a grade: an item may already have reached the
@@ -67,6 +66,39 @@ about 5 s after grading lost reviews that localStorage had not yet written):
   signing-out user's items.
 - The fixture holds the `settle(state, user, now)` cases: adoption, per-user
   flush, the same user's return, expiry, unowned items.
+
+## Outbox v4 (`outbox-v4.json`, #455)
+
+The v3 store also holds **typed card writes** made while the server could not be reached (a network failure or a
+503). Records have out-of-line keys: an event item `{userId, queuedAt, event}` under `event.id` (unchanged), a row
+item `{userId, queuedAt, row}` under `row.key` = `row:<workspaceId>:<collection>:<id>`. `row` carries the typed body,
+`mode` (`add`: a new card or one brought back; `edit`), the stamp it was planned with and `knownAt`, the newest stamp
+the server held for the row when the first queued write was planned.
+
+- **Queued, applied at once.** A write the server could not take is committed to the store and shown at once: every
+  read of the study data lays the user's queued rows over the rows the server sent (also over the saved pull pages
+  after an offline reload). A later write to a queued row replaces it (an add stays an add; the first `knownAt` is
+  kept). A write that lands online removes a queued write of the same row: it was planned over it. Any other error
+  (a 4xx) shows at the tap as before.
+- **Ownership** is the v3 rule for both kinds of item (adoption, per-user flush, 30-day expiry of another user's
+  items).
+- **The flush sends rows before events**, so a review of a card added offline never reaches the server before its
+  card. Each row is pushed alone, after a pull of the workspace: a server row stamped at or before `knownAt` is the
+  one the write was planned against and the queued body is pushed as it is; a live server row written later
+  (another device) is merged by the `study/canonical.json` survivor rules on the one id (the earliest `createdAt`,
+  the union of `deckIds` with the server's first, the union of `skipKinds`, a missing `written`/`entryKind`/
+  `sentenceId` filled in, `extra` the server's overlaid by the queued one's). A push the server skipped (its
+  `skipped` list names the row: a newer write landed in between) is read and merged again, at most three times per
+  flush, then kept. A server tombstone drops an edit with a note ("the card was deleted on another device") and is
+  brought back by an add. A 4xx refusal drops the row with a note; a network failure, 401, 408, 429 or 5xx keeps it
+  and stops the flush before the events.
+- **Counts.** The status line and the sign-out prompt count reviews (event items), new cards (row items with mode
+  `add`) and card changes (mode `edit`).
+- **Sign-out** deletes the user's queued card writes (owner ruling 1: everything personal goes); reviews keep the
+  v3 rule (the prompt asks first).
+- **Migration.** Opening the v3 database (version 1, store keyed by `event.id`) moves every record into the v4 store
+  under its event id (`migration`). `outbox-v3.json` stays: its settle, order and v2 migration cases hold for event
+  items unchanged.
 
 ## Cache allowlist and partitions (web only, informational)
 

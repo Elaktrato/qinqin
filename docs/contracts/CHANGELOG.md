@@ -21,6 +21,11 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`sync/push-result.json`**: a push answer gains `skipped: [{collection, id}]`, one item per row counted in
   `dataSkipped` (a typed row by its collection and id, a keyed row as collection `rows` and its key). Additive: the
   counts are unchanged and an older client ignores it.
+- **`pwa/outbox-v4.json`** (new; `outbox-v3.json` stays for the migration test): the review outbox also queues typed
+  card writes made offline, keyed `row:<workspaceId>:<collection>:<id>`, flushed before the events and merged with
+  the server's row on the one id (canonical survivor rules); a skipped push is merged again at most three times, an
+  edit on a tombstone is dropped with a note, an add brings a tombstone back, a 4xx drops the row with a note. The
+  IndexedDB store moves to out-of-line keys (database version 2).
 - **`auth/errors.json`**: `package_revision_gone` and `download_busy` are also answered by the offline chunk routes
   (shared with the package downloads: at most two at once per user).
 
