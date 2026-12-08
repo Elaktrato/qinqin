@@ -7,8 +7,6 @@
 	import { onMount, tick } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { readAudioSettings } from '#lib/audio/settings.ts';
-	import { hasDeviceVoice } from '#lib/audio/player.ts';
-	import { probeVoice } from '#lib/native/speech.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
@@ -79,12 +77,16 @@
 		void start();
 	});
 
-	async function voiceFor(lang: string): Promise<boolean> {
-		// The AI voice (#301) speaks the listening steps when it is on and the device is online.
-		if (session.aiVoice.on && (typeof navigator === 'undefined' || navigator.onLine !== false)) return true;
-		if (!deviceVoice) return false;
-		await probeVoice(lang).catch(() => undefined);
-		return hasDeviceVoice(lang);
+	/**
+	 * moveOn (#488): a lesson this device does not offer (no voice for a listening lesson, a stale link) or one with
+	 * nothing to practise is never shown as an empty screen: the player goes on to the next step, or back to the course.
+	 */
+	async function moveOn(): Promise<void> {
+		const course = view?.course;
+		const state = view?.state;
+		const here = route.view === 'lesson' ? courseHref(route) : '';
+		const next = course && state ? roadmap(course, state, getLanguage()).next : null;
+		await goto(next !== null && next.href !== here ? next.href : back, { replace: true });
 	}
 
 	async function start(): Promise<void> {
@@ -102,7 +104,8 @@
 		const units = course.sections.flatMap((s) => s.units);
 		const met = new Set(state.met);
 		const seed = `${route.course}:${Date.now()}`;
-		const voice = await voiceFor(course.language);
+		// The voice the course view found (AI voice or device voice, shown.ts).
+		const voice = view.voice ?? false;
 		let steps: Step[] = [];
 		attempt += 1;
 		if (route.view !== 'lesson') {
@@ -130,17 +133,23 @@
 			if (report.failed) return void (status = 'unavailable');
 		} else {
 			const unit = units.find((u) => u.id === route.unit);
-			if (!unit) return void (status = 'gone');
+			if (!unit) return void (view.filledLesson(route.unit, route.lesson) !== null ? await moveOn() : (status = 'gone'));
 			const unitState = state.sections.flatMap((s) => s.units).find((u) => u.id === unit.id)!;
 			info = await loadWordInfo(unit.words);
 			const lesson = unit.lessons.find((l) => l.id === route.lesson) ?? unitState.catchUp.find((c) => c.id === route.lesson) ?? null;
-			if (lesson === null) return void (status = 'gone');
+			if (lesson === null) {
+				// A lesson the server filled that this device leaves out: on to the next step (#488).
+				if (view.filledLesson(unit.id, route.lesson) !== null) return void (await moveOn());
+				return void (status = 'gone');
+			}
 			const ls = unitState.lessons.find((l) => l.id === lesson.id);
 			found = { unit, lesson, title: lessonLabel(lesson), locked: ls?.status === 'locked' };
 			if (found.locked) return void (status = 'locked');
 			if (lesson.kind === 'words') info = await loadWordInfo([...unit.words, ...lesson.words.map((k) => units.flatMap((u) => u.words).find((w) => w.key === k)).filter((w) => w !== undefined)]);
 			if (lesson.kind === 'script') characters = await loadCharacterInfo(course.language, lesson.characters);
 			const flow = buildLessonFlow({ course, info, met, voice, seed, characters, unit: unit.id, lesson })!;
+			// Nothing to practise (a unit without words, a voice gone since): never an empty lesson (#488).
+			if (flow.steps.length === 0) return void (await moveOn());
 			steps = flow.steps;
 			words = flow.words;
 			cards = flow.cards;
@@ -392,8 +401,6 @@
 				{@const w = info.get(step.word)}
 				<p>{t('courses.player.say')}</p>
 				{#if w}<WordCard word={w} {language} {deviceVoice} heading={t('courses.player.sayWord')} />{/if}
-			{:else if step.kind === 'note'}
-				<p>{step.note === 'noVoice' ? t('courses.player.noVoice') : t('courses.player.noWords')}</p>
 			{:else if step.kind === 'reading'}
 				{#if unitText}<ReadingStep text={unitText} {language} {reached} />{:else}<p>{t('courses.player.noText')}</p>{/if}
 			{:else if step.kind === 'grammar' && view}
@@ -509,13 +516,14 @@
 		min-height: var(--hit);
 	}
 
+	/* Pinned to the bottom, clear of the phone's navigation bar (#483). */
 	.dock {
 		position: sticky;
-		inset-block-end: 0;
+		inset-block-end: var(--bottom-bar-space, 0px);
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-2);
-		padding-block: var(--space-3);
+		padding-block: var(--space-3) calc(var(--space-3) + var(--bottom-safe-pad));
 		background: var(--panel);
 		border-block-start: 1px solid var(--hair);
 	}

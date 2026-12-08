@@ -45,7 +45,11 @@ time.
 - **Script:** the unit's hanzi or kanji, and a link to the [Scripts trainer](Scripts-trainer) for kana.
 - **Grammar:** a [grammar lesson](Grammar-lessons) and its fill-the-gap exercises; it counts as a grammar run too.
 - **Practice:** a mixed round over the unit's words (meaning, word, and listening when your device has a voice).
-- **Listening** and **speaking:** hear a word and pick it; hear it and say it.
+- **Listening** and **speaking:** hear a word and pick it; hear it and say it. A listening lesson needs a voice for
+  the language: the AI voice, or a voice on your device (Settings → Sound and speaking). Without one, listening
+  lessons are left out of the path, its counts and the unit's progress (a unit is done without them), and the course
+  page says so once; they appear as soon as a voice is there. A lesson or unit with nothing to practise is never on
+  the path.
 - **Reading:** the unit's text, with the reading over every word you have not met yet and their meanings below; the
   translation is a tap away.
 

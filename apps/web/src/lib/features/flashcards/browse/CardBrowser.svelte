@@ -834,7 +834,7 @@
 
 	.toast-region {
 		position: fixed;
-		inset: auto 1rem calc(1rem + max(var(--bottom-bar-space, 0px), env(safe-area-inset-bottom, 0px))) 1rem;
+		inset: auto 1rem calc(1rem + max(var(--bottom-bar-space, 0px), var(--safe-bottom))) 1rem;
 		z-index: var(--layer-float);
 		display: flex;
 		justify-content: center;

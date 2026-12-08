@@ -171,7 +171,7 @@
 		overscroll-behavior: contain;
 		display: flex;
 		flex-direction: column;
-		padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+		padding-block: var(--safe-top) var(--safe-bottom);
 		touch-action: pan-y;
 	}
 	@keyframes drawer-in {
