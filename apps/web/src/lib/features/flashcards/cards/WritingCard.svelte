@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { entrySenses, shownGlosses, unitsOf } from '#lib/entry/entrySenses.ts';
+	import { shownGlosses, unitsOf } from '#lib/entry/entrySenses.ts';
+	import { cardDictionaries, cardSenses } from './cardView';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { untrack } from 'svelte';
@@ -28,9 +29,11 @@
 		chars: string[];
 		done: boolean;
 		onDone: (result: CardResult) => void;
+		/** The card's own workspace (the session's, #503): its dictionary order and hidden dictionaries; absent: the current one. */
+		workspaceId?: number | null;
 	}
 
-	let { item, entry, chars, done, onDone }: Props = $props();
+	let { item, entry, chars, done, onDone, workspaceId = null }: Props = $props();
 
 	// The pad's size follows the screen (#285, lib/writing/padSize.ts): the feedback line must stay above the
 	// docked actions. It takes the height the one-line tags free (#486), also when they change after the first fit.
@@ -75,8 +78,10 @@
 
 	const written = $derived(item.written ?? entry.written);
 	const masked = $derived(maskWritten(written, chars, done ? chars.length : position));
-	// The prompt's meaning: shown glosses only, never a folded slang or vulgar one (docs/contracts/senses).
-	const glosses = $derived(shownGlosses(unitsOf(entrySenses(entry), item.card?.reading), 3));
+	// The prompt's meaning: shown glosses only, never a folded slang or vulgar one (docs/contracts/senses), in the
+	// dictionary order of the card's own workspace, its hidden dictionaries left out (#503).
+	const dicts = $derived(cardDictionaries(session.workspaces.list, workspaceId, session.workspaces.current));
+	const glosses = $derived(shownGlosses(unitsOf(cardSenses(entry, dicts), item.card?.reading), 3));
 
 	async function loadChar(index: number): Promise<void> {
 		busy = true;
