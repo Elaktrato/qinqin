@@ -16,6 +16,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   "Something went wrong on this page", with Reload and a link Home, and the server log gets one line naming the
   page's route and the error (no address, no account, nothing you were studying); see
   [Troubleshooting](https://github.com/Elaktrato/qinqin/wiki/Troubleshooting).
+- **Some pages used a narrower column on a desktop.** Challenges, Assignments, Announcements, the Groups tab of
+  Community, a group and its subpages, a challenge, Sharing and the study plan now use the same column width as the
+  other pages, so their titles, rows and empty states line up with the rest. In the Design editor's preview, the
+  menu bar sample is inset like the content above it.
 
 ## Upgrading
 

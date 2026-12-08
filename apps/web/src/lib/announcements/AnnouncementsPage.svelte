@@ -57,7 +57,6 @@
 		display: grid;
 		gap: var(--space-4);
 		min-width: 0;
-		max-width: 40rem;
 	}
 	.list {
 		list-style: none;
