@@ -162,7 +162,9 @@
 		border-bottom: 1px solid var(--hair);
 	}
 
+	/* The text takes the room the action leaves; the action keeps its one line (#489). */
 	.info {
+		flex: 1;
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-1);

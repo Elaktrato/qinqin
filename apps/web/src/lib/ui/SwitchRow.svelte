@@ -58,12 +58,14 @@
 		outline: var(--focus-ring);
 		outline-offset: var(--focus-ring-offset);
 	}
+	/* A word that does not fit beside the value and the switch is hyphenated, not split anywhere (#489). */
 	.text {
 		flex: 1;
 		display: flex;
 		flex-direction: column;
 		gap: 2px;
 		min-width: 0;
+		hyphens: auto;
 	}
 	.label {
 		font-size: 0.9375rem;

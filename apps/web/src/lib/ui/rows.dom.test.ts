@@ -3,6 +3,8 @@ import { fireEvent, render, screen } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
 import CheckGrid from './CheckGrid.svelte';
 import InlineChoice from './InlineChoice.svelte';
+import PointRow from './PointRow.svelte';
+import pointRowSource from './PointRow.svelte?raw';
 import RadioList from './RadioList.svelte';
 import Row from './Row.svelte';
 import rowSource from './Row.svelte?raw';
@@ -53,6 +55,44 @@ describe('Row', () => {
 	it('is at least --row-min high with a --hair line under it', () => {
 		expect(css(rowSource)).toMatch(/min-height: var\(--row-min\)/);
 		expect(css(rowSource)).toMatch(/border-bottom: 1px solid var\(--hair\)/);
+	});
+});
+
+describe('PointRow (#491)', () => {
+	it('stacks the pattern, the meaning and the note in that order, in one link', () => {
+		render(PointRow, { pattern: '〜ながら（while）', lang: 'ja', meaning: 'while doing', note: 'Same point as 〜ながら (Level N5)', href: '/grammar/p/nagara' });
+		const link = screen.getByRole('link');
+		expect(link.getAttribute('href')).toBe('/grammar/p/nagara');
+		const lines = [...link.querySelectorAll('.text > span')].map((el) => [el.className.split(' ')[0], el.textContent]);
+		expect(lines).toEqual([
+			['pattern', '〜ながら（while）'],
+			['meaning', 'while doing'],
+			['note', 'Same point as 〜ながら (Level N5)']
+		]);
+		expect(link.querySelector('.pattern')!.getAttribute('lang')).toBe('ja');
+	});
+
+	it('keeps the trailing slot in every row; the check is there only when done, named by its label', () => {
+		render(PointRow, { pattern: '〜た', meaning: 'did', href: '/a', done: 'Done' });
+		render(PointRow, { pattern: '全然〜ない', meaning: 'not at all', href: '/b' });
+		const [done, open] = screen.getAllByRole('link');
+		expect(done.querySelector('.slot')).not.toBeNull();
+		expect(open.querySelector('.slot')).not.toBeNull();
+		expect(screen.getAllByRole('img', { name: 'Done' })).toHaveLength(1);
+		expect(done.querySelector('.slot [role="img"]')).not.toBeNull();
+		expect(open.querySelector('.slot svg')).toBeNull();
+		// The check's name is part of the row's name (a screen reader hears it with the pattern).
+		expect(screen.getByRole('link', { name: /〜た.*Done/ })).toBe(done);
+	});
+
+	it('shows a value before the slot; muted check and note in tokens, one left edge (no lead column)', () => {
+		render(PointRow, { pattern: '〜た', href: '/a', value: 'due', tone: 'accent' });
+		expect(screen.getByRole('link', { name: /〜た.*due/ })).toBeTruthy();
+		const style = css(pointRowSource);
+		expect(style).toMatch(/\.slot \{[^}]*width: var\(--icon-m\)/);
+		expect(style).toMatch(/\.check \{[^}]*color: var\(--readable-muted\)/);
+		expect(style).toMatch(/\.note \{[^}]*color: var\(--readable-muted\)/);
+		expect(pointRowSource).not.toMatch(/lead/);
 	});
 });
 

@@ -550,7 +550,10 @@
 		align-items: baseline;
 		gap: var(--space-3);
 	}
+	/* The heading takes the room the action leaves and wraps; the action keeps its one line (変 / 更, #489). */
 	.head h2 {
+		flex: 1;
+		min-width: 0;
 		margin: 0;
 		font-size: var(--font-size-m);
 		font-weight: var(--weight-heavy);
@@ -571,6 +574,8 @@
 		gap: var(--space-3);
 	}
 	.group-head h3 {
+		flex: 1;
+		min-width: 0;
 		margin: 0;
 		font-size: var(--font-size-s);
 		font-weight: var(--weight-heavy);
