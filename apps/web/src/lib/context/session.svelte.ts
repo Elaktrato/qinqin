@@ -27,7 +27,7 @@ import { forgetHomeCopies } from '#lib/widgets/homeData.ts';
 import { forgetCourseCopies } from '#lib/features/courses/courseData.ts';
 import { StudySetups } from '#lib/features/flashcards/setup/setupStore.svelte.ts';
 import { StudyModalState } from '#lib/features/flashcards/setup/studyModal.svelte.ts';
-import { EligibilityIndex } from '#lib/features/flashcards/session/eligibility.svelte.ts';
+import { EligibilityIndex, forgetKeptEligibility, keptEligibility } from '#lib/features/flashcards/session/eligibility.svelte.ts';
 import { fetchEligibility } from '#lib/api/eligibility.ts';
 import { STUDY_SETUP_KEY } from '#lib/features/flashcards/setup/setup.ts';
 import { keyedData } from '../sync/keyed';
@@ -41,7 +41,7 @@ import { t } from '../i18n';
 import { clipObjectUrl, readyClipUrl } from '../audio/source';
 import { SessionCaches } from './caches';
 import { OfflineDictionaries, browserOfflineDeps } from '#lib/offline/offline.svelte.ts';
-import type { AppDeps } from './deps';
+import type { Api, AppDeps } from './deps';
 
 /** Why the session ended: only `signOut` also forgets the device's workspace choice. */
 export type SessionEndReason = 'signOut' | 'expired' | 'switched';
@@ -110,7 +110,9 @@ export class Session {
 		this.deps = deps;
 		this.#user = user;
 		const { api, local, session, now } = deps;
-		this.features = new FeatureSwitches({ api, alive: () => this.alive });
+		// The worker's saved copies of this session (#485): the first reads show them, the answers replace them.
+		const saved = deps.saved ?? null;
+		this.features = new FeatureSwitches({ api, alive: () => this.alive, saved });
 		this.offlineDictionaries = new OfflineDictionaries(browserOfflineDeps(deps.indexedDB ?? null));
 		this.onDispose(() => this.offlineDictionaries.dispose());
 		this.announcements = new Announcements({ api, now, alive: () => this.alive, document: deps.document });
@@ -130,7 +132,8 @@ export class Session {
 			whenStudyDaySettled: () => this.zone.settled(),
 			onRefresh: (workspaceId, ok) => {
 				if (this.#alive) this.study.refresh.record('log', workspaceId, ok);
-			}
+			},
+			saved
 		});
 		this.onDispose(() => this.events.dispose());
 		this.workspaces = new Workspaces({
@@ -139,7 +142,12 @@ export class Session {
 			session,
 			alive: () => this.alive,
 			dropReviews: (id) => void this.outbox.dropWorkspace(id),
-			order: { load: () => loadWorkspaceOrder(api), save: (order) => saveWorkspaceOrder(api, order) }
+			order: {
+				load: () => loadWorkspaceOrder(api),
+				save: (order) => saveWorkspaceOrder(api, order),
+				...(saved ? { saved: () => loadWorkspaceOrder(((path: string) => saved.get(path)) as Api) } : {})
+			},
+			saved
 		});
 		this.onDispose((reason) => this.workspaces.dispose(reason));
 		this.recovery = new WorkspaceRecovery({ workspaces: this.workspaces, notices: this.notices, now, local, session, dropReviews: (id) => void this.outbox.dropWorkspace(id) });
@@ -183,7 +191,8 @@ export class Session {
 			user: () => this.#user,
 			alive: () => this.alive,
 			outbox: this.outbox,
-			events: this.events
+			events: this.events,
+			saved
 		});
 		this.setups = new StudySetups({
 			load: (ws) => keyedData(ws, api).find(STUDY_SETUP_KEY),
@@ -194,7 +203,8 @@ export class Session {
 			// A deleted workspace leaves the list; before the list loads every id counts.
 			exists: (ws) => !this.workspaces.loaded || this.workspaces.list.some((w) => w.id === ws)
 		});
-		this.eligibility = new EligibilityIndex({ fetch: (ids) => fetchEligibility(api, ids), now });
+		// The answers are kept on the device for the user (#485): a start plans Study all without asking first.
+		this.eligibility = new EligibilityIndex({ fetch: (ids) => fetchEligibility(api, ids), now, kept: keptEligibility(local, () => this.#user) });
 		this.recordings = new KeptRecordings({ indexedDB: deps.indexedDB ?? null, local, user: () => this.#user });
 		this.speakingStrictness = new SpeakingStrictness({ local, user: () => this.#user });
 		this.aiVoice = new AiVoice({
@@ -215,6 +225,7 @@ export class Session {
 				if (this.#user !== null) void this.outbox.clearRows(this.#user);
 				clearRecentSent(local());
 				forgetHomeCopies(local());
+				forgetKeptEligibility(local());
 				forgetCourseCopies(local());
 				this.setups.forget();
 				// Kept speaking takes never outlive an explicit sign-out on this device (#136).

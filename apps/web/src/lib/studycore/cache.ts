@@ -64,6 +64,11 @@ export interface StudyCacheDeps {
 	 * saved pull pages after an offline reload. `touch` tells the cache they changed.
 	 */
 	queued?: (workspaceId: number) => readonly QueuedTyped[];
+	/**
+	 * The worker's saved full round of a workspace (#485), or undefined: a slot's first read shows it at once and
+	 * reads a delta from its cursor behind it, as for a held slot (stale-while-revalidate).
+	 */
+	saved?: (workspaceId: number) => Promise<StudyRound | undefined>;
 }
 
 interface Slot {
@@ -86,6 +91,9 @@ interface Slot {
 	/** Keys written in place while a full round runs: kept over the round when newer. */
 	writtenDuringRound: Set<string> | null;
 	followUp: unknown;
+	/** The read of the saved round in progress; `restoreTried` once it ended (it is read once per slot). */
+	restoring: Promise<void> | null;
+	restoreTried: boolean;
 }
 
 type Kind = 'full' | 'delta';
@@ -118,6 +126,10 @@ export class StudyCache {
 	 */
 	async view(workspaceId: number, opts: { force?: boolean; full?: boolean; current?: boolean; newRound?: boolean } = {}): Promise<StudyView> {
 		const slot = this.#slot(workspaceId);
+		if (slot.rows === null && !slot.restoreTried && this.#deps.saved !== undefined) {
+			slot.restoring ??= this.#restore(workspaceId, slot, this.#deps.saved);
+			await slot.restoring;
+		}
 		const now = this.#deps.now();
 		const generation = this.#generation;
 		const fresh = now - slot.readAt < this.#freshMs;
@@ -152,6 +164,32 @@ export class StudyCache {
 			return held(slot.inFlight);
 		}
 		return held(this.#round(workspaceId, slot, opts.full === true ? 'full' : this.#kindFor(slot, now), true));
+	}
+
+	/**
+	 * #restore holds the saved full round of an empty slot (#485): never fresh, so the read that waited for it
+	 * refreshes it behind with a delta from its cursor (a full round when the cursor expired), or waits when it must.
+	 */
+	async #restore(workspaceId: number, slot: Slot, saved: (workspaceId: number) => Promise<StudyRound | undefined>): Promise<void> {
+		const generation = this.#generation;
+		const epoch = this.#deps.epoch();
+		try {
+			const round = await saved(workspaceId);
+			if (round === undefined || slot.rows !== null || generation !== this.#generation || epoch !== this.#deps.epoch()) return;
+			const rows = emptyRows();
+			mergeRows(rows, round.collections, workspaceId);
+			slot.rows = rows;
+			slot.cursor = round.cursor;
+			slot.readAt = Number.NEGATIVE_INFINITY;
+			slot.fullAt = this.#deps.now();
+			slot.pages = round.pages;
+			slot.version++;
+		} catch {
+			// No usable copy: the first read waits for the server as before.
+		} finally {
+			slot.restoreTried = true;
+			slot.restoring = null;
+		}
 	}
 
 	#kindFor(slot: Slot, now: number): Kind {
@@ -274,7 +312,9 @@ export class StudyCache {
 				view: null,
 				inFlight: null,
 				writtenDuringRound: null,
-				followUp: undefined
+				followUp: undefined,
+				restoring: null,
+				restoreTried: false
 			};
 			this.#slots.set(workspaceId, slot);
 		}
