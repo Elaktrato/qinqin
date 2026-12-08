@@ -35,8 +35,20 @@ async function expectOneTagLine(page: Page): Promise<void> {
 
 test('the tone card on a phone: pads side by side, no 1–5 row, a tone button per pad (#486)', async ({ page, learner }) => {
 	await useWorkspace(page, learner, 'zh');
-	await addCards(learner, 'zh', [{ kind: 'tone', written: '你好' }], ['tone']);
-	await startStudying(page);
+	// 你好 is in study (reviewed, not due today) and its tone card is new. Tone is not a deck opt-in (deckSettings
+	// cardTypes holds only the opt-in kinds): the study modal's Tone switch mixes it in.
+	await addCards(learner, 'zh', [
+		{ kind: 'vocab', written: '你好', reviewedDaysAgo: 3 },
+		{ kind: 'tone', written: '你好' }
+	]);
+	await page.goto('/study');
+	const modal = page.getByRole('dialog', { name: msg('study.start.title') });
+	const tone = modal.getByRole('switch', { name: new RegExp(`^${msg('study.cardType.tone')}`) });
+	await expect(tone).toBeEnabled();
+	if ((await tone.getAttribute('aria-checked')) !== 'true') await tone.click();
+	await expect(tone).toBeChecked();
+	await modal.getByRole('button', { name: startButton() }).click();
+	await expect(page).toHaveURL(/\/study\/session$/);
 
 	const card = page.getByRole('article', { name: msg('study.session.cardLabel', { kind: msg('study.session.kind.tone') }) });
 	await expect(card).toBeVisible();
