@@ -44,6 +44,8 @@ type built struct {
 	bytes       int64
 	items       int
 	sources     []Source
+	// deviceBytes estimates the space the file takes in the device database (devicesize.go); 0: no estimate.
+	deviceBytes int64
 }
 
 // countWriter counts and hashes what reaches the chunk file.
@@ -72,13 +74,16 @@ type chunkWriter struct {
 	gz     *gzip.Writer
 	enc    *json.Encoder
 	buf    bytes.Buffer
+	device *deviceEstimate
+	lineN  int // the lines of the open chunk so far
 	// pending counts the uncompressed bytes since the last flush: deflate holds its output back, so the writer
 	// flushes every quarter target of input and then reads the compressed size (at most one flush past the target).
 	pending int64
 }
 
 func newChunkWriter(dir string, sub subject, target int64) *chunkWriter {
-	c := &chunkWriter{dir: dir, target: target, hasher: datapkg.NewContentHasher("qinqin-offline", sub.formatType(), FormatVersion)}
+	c := &chunkWriter{dir: dir, target: target, hasher: datapkg.NewContentHasher("qinqin-offline", sub.formatType(), FormatVersion),
+		device: newDeviceEstimate(sub)}
 	c.enc = json.NewEncoder(&c.buf)
 	c.enc.SetEscapeHTML(false)
 	return c
@@ -101,6 +106,8 @@ func (c *chunkWriter) line(v ...any) error {
 	if _, err := c.gz.Write(c.buf.Bytes()); err != nil {
 		return err
 	}
+	c.device.add(c.buf.Bytes(), len(c.chunks), c.lineN)
+	c.lineN++
 	c.pending += int64(c.buf.Len())
 	if c.pending < max(c.target/4, 1) {
 		return nil
@@ -144,7 +151,7 @@ func (c *chunkWriter) close() error {
 		err = cerr
 	}
 	c.chunks = append(c.chunks, Chunk{SHA256: hex.EncodeToString(c.cw.sum.Sum(nil)), Bytes: c.cw.n})
-	c.f, c.cw, c.gz, c.pending = nil, nil, nil, 0
+	c.f, c.cw, c.gz, c.pending, c.lineN = nil, nil, nil, 0, 0
 	return err
 }
 

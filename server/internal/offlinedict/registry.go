@@ -25,20 +25,21 @@ type fileRow struct {
 	chunks        []Chunk
 	bytes         int64
 	items         int
+	deviceBytes   int64
 	sources       []Source
 	state, errMsg string
 	builtAt       sql.NullString
 	deletedAt     sql.NullString
 }
 
-const fileColumns = `subject, revision, format_version, content_hash, chunks, bytes, items, sources, state, error, built_at, deleted_at`
+const fileColumns = `subject, revision, format_version, content_hash, chunks, bytes, items, device_bytes, sources, state, error, built_at, deleted_at`
 
 func scanFile(row interface{ Scan(...any) error }) (fileRow, error) {
 	var (
 		f                    fileRow
 		sub, chunks, sources string
 	)
-	if err := row.Scan(&sub, &f.revision, &f.formatVersion, &f.contentHash, &chunks, &f.bytes, &f.items, &sources, &f.state, &f.errMsg,
+	if err := row.Scan(&sub, &f.revision, &f.formatVersion, &f.contentHash, &chunks, &f.bytes, &f.items, &f.deviceBytes, &sources, &f.state, &f.errMsg,
 		&f.builtAt, &f.deletedAt); err != nil {
 		return fileRow{}, err
 	}
@@ -132,10 +133,13 @@ func (s Store) buildLocked(ctx context.Context, sub subject) error {
 	defer os.RemoveAll(b.dir) // gone after a rename; a leftover on failure
 	same := cur != nil && cur.contentHash == b.contentHash && cur.formatVersion == FormatVersion
 	if same && s.intact(*cur) {
-		if cur.errMsg == "" {
+		// An equal rebuild changes nothing but the error and the device estimate (a file built before migration 121
+		// has none; a newer server may estimate better).
+		if cur.errMsg == "" && cur.deviceBytes == b.deviceBytes {
 			return nil
 		}
-		_, err := s.DB.ExecContext(ctx, `UPDATE offline_dictionary_files SET error = '' WHERE subject = ? AND revision = ?`, sub.String(), cur.revision)
+		_, err := s.DB.ExecContext(ctx, `UPDATE offline_dictionary_files SET error = '', device_bytes = ? WHERE subject = ? AND revision = ?`,
+			b.deviceBytes, sub.String(), cur.revision)
 		return err
 	}
 	rev := 0
@@ -211,6 +215,7 @@ func (s Store) writeInto(ctx context.Context, sub subject, dir string) (built, e
 		return built{}, err
 	}
 	b.contentHash, b.chunks, b.bytes, err = w.finish()
+	b.deviceBytes = w.device.bytes()
 	return b, err
 }
 
@@ -246,11 +251,11 @@ func (s Store) commit(ctx context.Context, sub subject, lang string, b built, re
 		return err
 	}
 	if _, err := tx.ExecContext(ctx, `INSERT INTO offline_dictionary_files (subject, dictionary_id, language, revision, format_version, content_hash,
-		chunks, bytes, items, sources, state, error, built_at, deleted_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ready', '', ?, NULL)
+		chunks, bytes, items, device_bytes, sources, state, error, built_at, deleted_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ready', '', ?, NULL)
 		ON CONFLICT (subject, revision) DO UPDATE SET format_version = excluded.format_version, content_hash = excluded.content_hash,
-		chunks = excluded.chunks, bytes = excluded.bytes, items = excluded.items, sources = excluded.sources, state = 'ready', error = '',
-		built_at = excluded.built_at, deleted_at = NULL`,
-		sub.String(), dictID, lang, rev, FormatVersion, b.contentHash, string(chunks), b.bytes, b.items, string(sources), stamp); err != nil {
+		chunks = excluded.chunks, bytes = excluded.bytes, items = excluded.items, device_bytes = excluded.device_bytes, sources = excluded.sources,
+		state = 'ready', error = '', built_at = excluded.built_at, deleted_at = NULL`,
+		sub.String(), dictID, lang, rev, FormatVersion, b.contentHash, string(chunks), b.bytes, b.items, b.deviceBytes, string(sources), stamp); err != nil {
 		return err
 	}
 	if err := renameDir(b.dir, dest); err != nil {
