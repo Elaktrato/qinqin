@@ -9,7 +9,8 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { COURSES_ID, featureEnabled } from '#lib/features/index.ts';
-	import { onCourseChange, workspaceCourse } from '#lib/features/courses/courseData.ts';
+	import { onCourseChange } from '#lib/features/courses/courseData.ts';
+	import { shownWorkspaceCourse } from '#lib/features/courses/shown.ts';
 	import { courseHome } from '#lib/features/courses/home.ts';
 	import { courseState } from '#lib/features/courses/progress.ts';
 	import { courseHref } from '#lib/features/courses/route.ts';
@@ -84,7 +85,7 @@
 			const code = ws.language.toLowerCase().split('-')[0];
 			const [history, found, sets, schemes] = await Promise.all([
 				quiet(loadStudyHistory(session.study, ws.id), null),
-				on ? quiet(workspaceCourse(session, { id: ws.id, language: ws.language }), null) : Promise.resolve(null),
+				on ? quiet(shownWorkspaceCourse(session, { id: ws.id, language: ws.language }), null) : Promise.resolve(null),
 				quiet(starterSets(), []),
 				quiet(getSchemes(), [])
 			]);

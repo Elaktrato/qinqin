@@ -99,7 +99,8 @@ describe('loadStudyPlan', () => {
 			position: 1,
 			words: { total: 2, remaining: 1, byDay: { '2026-12-09': 1 } },
 			grammar: { total: 1, remaining: 1, byDay: {} },
-			units: { total: 3, remaining: 1, byDay: { '2026-12-10': 1 } },
+			// hello and study: the start unit has only a listening lesson and no words, so it is not counted (#488).
+			units: { total: 2, remaining: 1, byDay: { '2026-12-10': 1 } },
 			reviews: { byDay: { '2026-12-09': 2 } }
 		});
 		expect(view.pace.daysLeft).toBe(53);

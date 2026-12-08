@@ -1473,6 +1473,14 @@ are inserted into described. **Agent reviews only; no person has reviewed these 
 - The rest OK from both, as drafted.
 - Second round (the same day, after the coordinator's ruling that the check never connects to a private address):
   `admin.health.f.settings.postQuantum.privateAddress`, read by two more reviewer runs (R1, R2): OK from both, as drafted.
+## Courses: listening without a voice (2026-12-08, #488)
+1 key (`courses.roadmap.listeningHidden`, the one quiet line under the course path when listening lessons are left out
+for want of a voice, followed by a link to „Audio und Sprachausgabe“), read by two native-German teacher agents (R1,
+R2, `claude -p --effort high`, no tools). **Agent reviews only; no person has reviewed this string.** Applied:
+- Both: a dash instead of the colon (the colon made it a list).
+- R1 taken: „sobald eine Stimme für diese Sprache verfügbar ist – auf diesem Gerät oder als KI-Stimme“ („Stimme“ no
+  longer three times; „KI-Stimme“ as the catalogue names it).
+- Removed with the empty lesson screen: `courses.player.noVoice`, `courses.player.noWords` (retired).
 ## The app's error page (2026-12-08, #490)
 3 keys (`common.errorPage.title`, `.text`, `.reload`), read by two native-German teacher agents (R1, R2, `claude -p
 --effort high`, no tools) with the page described (inside the app, a program error, one Reload button, Home as a link
