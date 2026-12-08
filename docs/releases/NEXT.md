@@ -20,6 +20,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Between cards there is no "Loading card…" flash: the next card is prepared while the current one shows, and the
   card options button stays in the top bar. A card that comes back adds one to the total ("3 / 21" instead of
   "3 / 20, 1 to repeat"), and the progress bar uses the same total.
+- **Grammar practice ended on a bare "500 Internal Error" (#490).** A grammar lesson practice (and a grammar review)
+  that ended on word-order exercises could break as it moved on, and the page showed SvelteKit's "500 / Internal
+  Error" instead of the result. It now reaches the result. When a page does break, the app shows its own page,
+  "Something went wrong on this page", with Reload and a link Home, and the server log gets one line naming the
+  page's route and the error (no address, no account, nothing you were studying); see
+  [Troubleshooting](https://github.com/Elaktrato/qinqin/wiki/Troubleshooting).
 
 ## Upgrading
 
@@ -39,3 +45,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   practise in this unit yet". A part with nothing to practise is no longer served or shown, and without a voice for
   the language listening lessons are left out of the path and its counts, with one line on the course page saying
   they appear once a voice is set up (Settings → Sound and speaking). Units still complete without them. Contract 160.
+- Short action labels such as "Change" (変更) no longer break onto two lines beside a long title on a phone; the title
+  wraps instead (Progress → Characters, the Graded readers list). A phone-width check now catches a
+  wrapped action label in English, German and Japanese (#489).
+- The step names on a course path no longer split inside a word ("Gramma / tik"): a name may be wider than its step,
+  centred under it, breaks between words and is hyphenated in the interface language when a word still does not fit
+  (#489).
+## Changes
+
+- **Grammar list:** each lesson row is stacked — the pattern, its meaning under it, then the quieter "same point as" note —
+  so every row starts at the same edge on a phone. A check at the end of the row marks the lessons you have finished
+  (a practice run, not just opening the lesson); screen readers hear it as "Done". (#491)

@@ -56,7 +56,7 @@ afterEach(() => {
 });
 
 describe('the grammar list (#360, Grammar board)', () => {
-	it('levels are section headings with the learned count, points are rows with a stage mark, and there is no primary action', async () => {
+	it('levels are section headings with the learned count, points are rows, and there is no primary action', async () => {
 		vi.mocked(browseView).mockReturnValue(
 			view([{ id: 'l1', title: 'は: the topic', summary: 'Topic marker', stage: 'young' }], ['HSK 2']) as never
 		);
@@ -66,7 +66,6 @@ describe('the grammar list (#360, Grammar board)', () => {
 		expect(screen.getByText('HSK 2')).toBeTruthy();
 		const row = screen.getByRole('link', { name: /the topic/ });
 		expect(row.getAttribute('href')).toBe('/grammar/basics/l1');
-		expect(row.querySelector('[data-stage="young"]')).toBeTruthy();
 		expect(screen.getByText('Basic grammar: CC BY-SA 4.0 · Someone')).toBeTruthy();
 		expect(primaryActions(document.body)).toHaveLength(0);
 	});
@@ -107,6 +106,38 @@ describe('the grammar list (#360, Grammar board)', () => {
 		box.dispatchEvent(new Event('input', { bubbles: true }));
 		await vi.waitFor(() => expect(vi.mocked(browseView).mock.lastCall?.[6]).toBe('zzz'));
 		expect(await screen.findByText('No grammar point matches.')).toBeTruthy();
+	});
+});
+
+describe('stacked rows with a check for a lesson done (#491)', () => {
+	const rows = [
+		{ id: 'ta', title: '〜た', summary: 'did (plain past)', progress: { best: 3, total: 3, completedAt: '2026-12-07T08:00:00Z', runs: 1 }, samePoint: { title: '〜た: the past', level: 'Level N5 · First sentences' } },
+		{ id: 'nagara', title: '〜ながら（while）', summary: 'while doing', progress: null },
+		{ id: 'ze', title: '是: A is B', summary: '', progress: null }
+	];
+
+	it('stacks the pattern (in the studied language), the meaning and the note, at one left edge', async () => {
+		vi.mocked(browseView).mockReturnValue(view(rows) as never);
+		render(GrammarBrowse, { context: ctx.context });
+		const ta = await screen.findByRole('link', { name: /^〜た did/ });
+		const lines = [...ta.querySelectorAll('.text > span')].map((el) => el.textContent);
+		expect(lines).toEqual(['〜た', 'did (plain past)', 'Same point as 〜た: the past (Level N5 · First sentences)']);
+		expect(ta.querySelector('.pattern')!.getAttribute('lang')).toBe('ja');
+		const ze = screen.getByRole('link', { name: /^是 A is B/ });
+		expect([...ze.querySelectorAll('.text > span')].map((el) => el.textContent)).toEqual(['是', 'A is B']);
+		// No column before the pattern: nothing in a row comes before its text.
+		for (const link of screen.getAllByRole('link', { name: /〜|是/ })) expect(link.firstElementChild!.classList.contains('text')).toBe(true);
+	});
+
+	it('shows a named check only for a lesson done (a finished run), in the same trailing slot of every row', async () => {
+		vi.mocked(browseView).mockReturnValue(view(rows) as never);
+		render(GrammarBrowse, { context: ctx.context });
+		const ta = await screen.findByRole('link', { name: /^〜た.*Done$/ });
+		expect(ta.querySelector('.slot [role="img"]')!.getAttribute('aria-label')).toBe('Done');
+		expect(screen.getAllByRole('img', { name: 'Done' })).toHaveLength(1);
+		const nagara = screen.getByRole('link', { name: /〜ながら/ });
+		expect(nagara.querySelector('.slot')).not.toBeNull();
+		expect(nagara.querySelector('.slot svg')).toBeNull();
 	});
 });
 

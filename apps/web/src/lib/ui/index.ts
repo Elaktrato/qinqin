@@ -50,6 +50,7 @@ export { default as OtpField } from './OtpField.svelte';
 export { default as PageHead } from './PageHead.svelte';
 export { default as Panel } from './Panel.svelte';
 export { default as PasswordField } from './PasswordField.svelte';
+export { default as PointRow } from './PointRow.svelte';
 export { default as PartsTree } from './PartsTree.svelte';
 export { default as ProgressLine } from './ProgressLine.svelte';
 export { default as ProgressRow } from './ProgressRow.svelte';
