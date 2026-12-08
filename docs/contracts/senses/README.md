@@ -1,4 +1,4 @@
-# Sense display (#345, #346)
+# Sense display (#345, #346, #503)
 
 How a client shows the senses of a dictionary entry: which meanings come first, which come last, which are folded
 behind "more", and which belong to a pinned reading.
@@ -13,8 +13,11 @@ cross-references ("山札・1") count stored senses, and an existing database fo
 ## Input
 
 An entry's senses in stored order (`(dictionaryId, ord, id)`, as the entry answer's `senseGroups` and the lookup
-answer's `senses` list them), each with its `tags` and its `glosses`, and optionally a **pinned reading** (`pinned`).
-The rule does not look at the dictionary: a caller keeps each unit's `sense` index to reach it.
+answer's `senses` list them) or in the person's dictionary order (#503: a client puts the senses of the dictionaries
+in Settings → Dictionaries' order first, `settings/dictionary-prefs.json`, before it applies the rule), each with its
+`tags`, its `glosses` and its `dictionaryId`, and optionally a **pinned reading** (`pinned`). The rule looks at the
+dictionary only to keep a dictionary's units together (absent in a fixture case: one dictionary); a caller keeps each
+unit's `sense` index to reach the rest.
 
 Tags are JMdict's `<misc>` entity names, plus **reading tags** `reading:<value>` (#346): the importer tags each
 CC-CEDICT sense with its line's reading as stored (`reading:Shū`, `reading:huáng sè`), each json-pack line's sense
@@ -59,41 +62,51 @@ classical line (书 "abbr. for 書經", 水 "surname Shui", 云 "(classical) to 
 sense is minor, its later glosses too ("Shui ethnic group"); a minor-looking gloss later in an everyday sense leaves
 it everyday (喝 "to drink; variant of 嗬"). Capitalised pinyin alone does not make a line minor.
 
-## Short senses (#373)
+## Short senses (#373, #503)
 
 A sense tagged **`short`** is a short meaning: a `glosses-json` dictionary (`ja-glosses-openjlpt`, Waller's glosses
 via OpenJLPT) tags every sense it adds, with the line's reading as a reading tag. Its unmarked glosses are a unit of
-class `short`; its marked glosses form a sensitive unit as usual. When an entry has a short unit (after the pin),
-every other unit is folded behind it: cards and the lookup popup show the short meaning with the rest behind "more",
-the entry page shows every unit (it ignores folding), the dictionary that gave it included. A client shows the tag
-nowhere as a chip. In the popup, the short sense of a dictionary the workspace hides counts as an ordinary sense (its
-tag is ignored), so hiding the dictionary brings the full popup back.
+class `short`; its marked glosses form a sensitive unit as usual. A short unit **never outranks the dictionary order**
+(#503): it sorts with the everyday units of its dictionary and folds nothing, so a short-meanings pack sits where the
+person placed it in Settings → Dictionaries. `short` keeps one other meaning: **the one gloss of a list** prefers it
+(rule 4 below), since a list wants a one-line meaning and a server list has no person's order. A client shows the tag
+nowhere as a chip.
 
 ## Units, order and folding
 
 1. Each sense gives at most two **units**, in this order: its unmarked glosses (class `short` for a short sense,
    `everyday`, or `minor` for a minor sense; `mark` null), then its marked glosses (class `sensitive`, `mark` the
    strongest of theirs). Glosses keep their order inside a unit; a sense without glosses gives none.
-2. **Order:** every short unit in sense order, then every everyday unit, then every minor unit, then every sensitive
-   unit.
+2. **Order (#503):** dictionary by dictionary, in the order each dictionary's first sense comes in the input; inside
+   one dictionary, its everyday and short units in sense order, then its minor units. Every sensitive unit comes after
+   all of them, in the same dictionary order. A minor sense never moves out of its dictionary: a first dictionary
+   that only has an archaic sense for a word still comes first.
 3. **Folding:** sensitive units are `folded` unless the entry has no short, no everyday and no minor unit (a word
-   whose only meaning is vulgar, 鸡巴: it is shown, marked, in the stored order). With a short unit, every everyday
-   and minor unit is folded too; otherwise minor units are never folded.
-4. **The one gloss** a list shows is the first gloss of the first unit (`gloss` in the fixture).
+   whose only meaning is vulgar, 鸡巴: it is shown, marked, in the stored order). Nothing else is ever folded.
+4. **The one gloss** a list shows (`gloss` in the fixture) is the first gloss of the first short unit; without one, of
+   the first everyday unit; without one, of the first minor unit; else of the first unit.
 
 ## Where clients apply it
 
-- **Cards** (vocab, Starter mode, reverse backs), with the card's pinned reading (the card row's `extra.reading`,
-  `study/README.md`; the Starter add flow sets it from the set's `reading`): the unfolded units, grouped by
-  dictionary in first-seen order;
-  the folded ones behind a "Show n more meanings" button, each marked. The reverse card's front and the writing
-  card's prompt take their glosses from the first unfolded units.
-- **Lookup popup and sheet:** the units in display order, the first three shown as before; a folded unit is never
-  among those shown before "Show more senses". A sensitive unit carries its mark as a chip.
-- **Entry page:** every unit in display order, grouped by dictionary, sensitive ones unfolded and marked (the full
-  entry keeps them for completeness).
+The person's order (`dictionaryOrder`), names (`dictionaryNames`) and the dictionaries left out
+(`hiddenDictionaries`, `lookupHiddenDictionaries`) are read from the workspace the view belongs to: the book's for the
+popup, the study session's for a card, the current one for the entry page.
+
+- **Cards** (vocab, Starter mode, reverse, listening, dictation and speaking backs), with the card's pinned reading
+  (the card row's `extra.reading`, `study/README.md`; the Starter add flow sets it from the set's `reading`): every
+  dictionary open, in the person's order, its glosses under its name; the dictionaries the workspace hides and those
+  off in lookups are left out (all of them shown when nothing would be left). Only the folded (sensitive) units sit
+  behind a "Show n more meanings" button, each marked. A Yomitan gloss shows its structured content (`rich`,
+  `yomitan/README.md`). The reverse card's front and the writing card's prompt take their glosses from the first
+  unfolded units of the same senses.
+- **Lookup popup and sheet** (the browser add-on's too): the units in display order. Before "Show more senses" the
+  popup shows the top dictionary's units only, at most three, never a folded one; the lower dictionaries follow in
+  order, three at a time. Once the senses shown span more than one dictionary, each dictionary's first sense starts
+  with its name. A sensitive unit carries its mark as a chip.
+- **Entry page:** every unit in display order, grouped by dictionary in the person's order, sensitive ones unfolded
+  and marked (the full entry keeps them for completeness).
 - **Server lists:** the `gloss` of `GET /api/starter-sets/{id}` entries (pinned to the word's `reading`) and of
   `GET /api/frequency-packs/{id}/top` entries, the
-  first gloss per dictionary of `GET /api/search` hits (there only folded sensitive units are skipped, not the units
-  a short sense folds), the `gloss` of an entry's `characters`, and the glosses an AI
-  example request is given (folded sensitive units left out).
+  first gloss per dictionary of `GET /api/search` hits (there only folded sensitive units are skipped), the `gloss`
+  of an entry's `characters`, and the glosses an AI example request is given (folded sensitive units left out). The
+  server has no person's order: it applies the rule to the stored order.
