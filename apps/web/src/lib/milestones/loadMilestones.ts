@@ -24,6 +24,7 @@ import type { StudyCard } from '#lib/studycore/types.ts';
 import { vacationRuns } from '#lib/studycore/vacation.ts';
 import type { Timelines } from '#lib/weekly/replay.ts';
 import { MILESTONE_KEY_PREFIX, courseFamilies, enabledFamilies, logFamilies } from './catalogue';
+import { shownAfterHide } from '#lib/home/homePrompts.ts';
 import { courseNames, reachedFromCourse } from './courseReached';
 import { milestoneTitle } from './milestoneText';
 import { milestoneCard, milestoneHistory, unseenReached, type CardPlan, type HistoryItem } from './plan';
@@ -178,11 +179,20 @@ async function loadLevels(
  * the replay families from `week` and the installed levels. Before the
  * feature switches are loaded nothing is computed: no card, seen rows only.
  * Callers guard against a stale answer (workspace switch) themselves.
+ * `hiddenAt` (Home) leaves milestones reached before the last Hide off the card; the history keeps them.
  */
 export async function loadMilestones(
 	session: Session,
 	workspaceId: number,
-	opts: { scope: 'home' | 'week'; language: string; states: FeatureSwitchesValue; now?: number; week?: WeekInputs }
+	opts: {
+		scope: 'home' | 'week';
+		language: string;
+		states: FeatureSwitchesValue;
+		now?: number;
+		week?: WeekInputs;
+		/** Home: when the card was last hidden (the `home-prompts` row); the card names only milestones reached after it. */
+		hiddenAt?: string | null;
+	}
 ): Promise<MilestonesView> {
 	hookOnline(session);
 	const now = opts.now ?? Date.now();
@@ -245,7 +255,8 @@ export async function loadMilestones(
 		}
 	}
 
-	const plan = states.status === 'ready' ? milestoneCard(unseenReached(reached, seenIds(live, pending)), today) : { kind: 'none' as const };
+	const unseen = shownAfterHide(unseenReached(reached, seenIds(live, pending)), { levelCheck: {}, milestonesHiddenAt: opts.hiddenAt ?? null });
+	const plan = states.status === 'ready' ? milestoneCard(unseen, today) : { kind: 'none' as const };
 	const titles = new Map<string, string>();
 	const title = (id: string): string | null => {
 		const known = titles.get(id);
