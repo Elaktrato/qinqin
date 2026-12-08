@@ -280,7 +280,7 @@
 			<Msg key="packs.list.none">{#snippet code(text: string)}<code>{text}</code>{/snippet}</Msg>
 		</p>
 	{:else}
-		<Tabs label={t('packs.tab.label')} {tabs} bind:selected={tab}>
+		<Tabs label={t('packs.tab.label')} {tabs} bind:selected={tab} scroll>
 			{#snippet panel()}
 				{#each shown as group (group.type)}
 					<section aria-labelledby="packs-{group.type}">

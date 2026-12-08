@@ -265,7 +265,8 @@ frame's (#356).
 | `Stepper` | `label`, `sub?`, `bind:value`, `min`, `max`, `step?`, `format?`, `lessLabel`, `moreLabel`, `onchange?` | named minus/plus around a live number |
 | `SortList` | `items`, `key`, `name`, `label`, `onmove(key, index)`, `row` snippet | a list in the person's own order: Move up / Move down (named, focus kept, the place announced) and a pointer-only grip to drag (#366) |
 | `SliderRow` | `label`, `bind:value`, `min`, `max`, `step?`, `format?`, `note?`, `onchange?` | a native range with its value in words |
-| `Tabs` | `label`, `tabs` (`{id, label, href?}`), `bind:selected`, `onselect?`, `panel?`, `fill?` | underline tabs; APG tabs, or links with `aria-current` for routes |
+| `Tabs` | `label`, `tabs` (`{id, label, href?}`), `bind:selected`, `onselect?`, `panel?`, `fill?`, `scroll?` | underline tabs; APG tabs, or links with `aria-current` for routes; `scroll`: one row that scrolls sideways, the selected tab brought into view, an edge fade where more lies (#487) |
+| `FilterTabs` | `label`, `items` (`{id, label, count?, name?}`), `pressed`, `ontoggle` | underline toggle tabs (several on, `aria-pressed`), one row that scrolls sideways, a toolbar with a roving tabindex (#487) |
 | `TabBar` | `label`, `items` (`{id, label, href, icon}`), `current?`, `more?` (`{label, expanded, controls?, onclick}`) | the bottom bar (#356): icon over a 12px label, the current place in the readable accent at 700 on a 56×30 `raised` pill, `aria-current="page"`; More opens the caller's sheet |
 | `Field` | `label`, `bind:value`, `type?`, `hint?`, `error?`, `hideLabel?`, `multiline?`, `start?`, `end?` | an underline; 2.5px accent on focus; hint and error linked; error has a `bad` bar |
 | `PasswordField` | `label`, `bind:value`, `hint?`, `error?`, …input attributes | a `Field` with a named eye (`aria-pressed`) that shows and hides the password; the autocomplete hint stays (#368) |

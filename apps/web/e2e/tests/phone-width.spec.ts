@@ -289,6 +289,56 @@ test('Home and the roadmap with a course fit a 360 px phone: the start card, the
 	await expect(page.getByTestId('course-widget').getByText(msg('widgets.course.done'))).toBeVisible();
 });
 
+// The activity widget is a Home widget (lib/stats/manifest.ts, surfaces: home); Progress has no heatmap.
+test('the activity widget\'s types are one row that scrolls sideways on Home (#487)', async ({ page, learner }) => {
+	await addCards(learner, 'ja', [{ kind: 'vocab', written: '学校', reviewedDaysAgo: 1 }]);
+	for (const path of ['/']) {
+		await test.step(path, async () => {
+			await open(page, path);
+			const bar = page.getByRole('toolbar', { name: msg('stats.activity.types') });
+			const tabs = bar.getByRole('button');
+			await expect(tabs.first()).toBeVisible();
+			// Every type the server lists, on one line: all tabs share a top edge.
+			const tops = await tabs.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
+			expect(tops.length).toBeGreaterThan(5);
+			expect(new Set(tops).size, `${path}: the types wrap onto ${new Set(tops).size} lines`).toBe(1);
+			// The row is wider than the phone and scrolls inside itself; the page does not.
+			const row = await bar.evaluate((el) => ({ scroll: el.scrollWidth, client: el.clientWidth, overflow: getComputedStyle(el).overflowX }));
+			expect(row.scroll).toBeGreaterThan(row.client);
+			expect(row.overflow).toBe('auto');
+			await expect(bar).toHaveAttribute('data-more-right', '');
+			// The cue: a fade at the right edge only (a mask, from the --space-6 token).
+			const fade = () =>
+				bar.evaluate((el) => {
+					const style = getComputedStyle(el);
+					return { left: style.getPropertyValue('--fade-left').trim(), right: style.getPropertyValue('--fade-right').trim(), mask: style.maskImage };
+				});
+			expect(await fade()).toEqual({ left: '0px', right: expect.stringMatching(/rem/), mask: expect.stringContaining('linear-gradient') });
+			await expectNoSidewaysScroll(page, path);
+			// One tab stop; End moves to the last type and brings it into view without scrolling the page.
+			await tabs.first().focus();
+			const pageY = await page.evaluate(() => window.scrollY);
+			await page.keyboard.press('End');
+			const last = tabs.last();
+			await expect(last).toBeFocused();
+			await expect
+				.poll(() =>
+					bar.evaluate((el) => {
+						const r = el.getBoundingClientRect();
+						const l = (el.lastElementChild as HTMLElement).getBoundingClientRect();
+						return l.left >= r.left - 0.5 && l.right <= r.right + 0.5;
+					})
+				)
+				.toBe(true);
+			await expect(bar).toHaveAttribute('data-more-left', '');
+			await expect(bar).not.toHaveAttribute('data-more-right');
+			expect(await fade()).toMatchObject({ left: expect.stringMatching(/rem/), right: '0px' });
+			expect(await page.evaluate(() => window.scrollY)).toBe(pageY);
+			await expectNoSidewaysScroll(page, `${path} (scrolled to the end)`);
+		});
+	}
+});
+
 test('the mistake notebook with items fits a 360 px phone (#227)', async ({ page, learner }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
 	await addCards(learner, 'zh', [{ kind: 'vocab', written: '你好', reviewedDaysAgo: 2 }]);

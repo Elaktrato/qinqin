@@ -19,16 +19,16 @@ async function savedSetup(learner: Learner): Promise<Record<string, unknown> | n
 	return rows.find((row) => row.key === 'study-setup')?.data ?? null;
 }
 
-/** Home, then the Flashcards widget's Study button. */
+/** Home, then its Study all button (the Flashcards widget's own Study button went with #487). */
 async function openFromHome(page: Page) {
 	await page.goto('/');
-	await page.getByRole('region', { name: 'Flashcards' }).getByRole('link', { name: 'Study' }).click();
+	await page.getByRole('button', { name: /^Study all/ }).click();
 	const modal = page.getByRole('dialog', { name: 'Study' });
 	await expect(modal).toBeVisible();
 	return modal;
 }
 
-test('the Study button opens the modal and Start studies', async ({ page, learner }) => {
+test('Study all on Home opens the modal and Start studies', async ({ page, learner }) => {
 	await addCards(learner, 'ja', WORDS.map((written) => ({ kind: 'vocab' as const, written })));
 	const modal = await openFromHome(page);
 	await expect(page).toHaveURL(/\/$/);
@@ -62,7 +62,7 @@ test('a chip is saved for the workspace: kept after a reload and in another brow
 	await expect.poll(async () => (await savedSetup(learner))?.cardTypes).toEqual(['vocab', 'sentence']);
 
 	await page.reload();
-	await page.getByRole('region', { name: 'Flashcards' }).getByRole('link', { name: 'Study' }).click();
+	await page.getByRole('button', { name: /^Study all/ }).click();
 	await expect(page.getByRole('dialog', { name: 'Study' }).getByRole('switch', { name: /^Word Salad/ })).toBeChecked();
 
 	// Another browser (no shared storage): the setup comes from the account.
