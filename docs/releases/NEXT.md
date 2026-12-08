@@ -23,6 +23,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   pinned to the bottom of a view (the study session's answer buttons, lesson and practice docks, action bars, the
   read-aloud bar) now stay above the phone's own navigation bar, with gesture or 3-button navigation. At the top,
   a scrolled page no longer shows through the status bar under the clock.
+- **Android: "Webpage not available" on an offline start.** Opening the app without a connection could now and then
+  end on Chrome's "Webpage not available" page instead of your saved study data: the offline copy was not ready in
+  time for the very first page. The app now tries that page once more a second later, which opens it from the offline
+  copy; if that fails too, it shows its own screen with Retry and Change server, never Chrome's error page.
 - **Grammar practice ended on a bare "500 Internal Error" (#490).** A grammar lesson practice (and a grammar review)
   that ended on word-order exercises could break as it moved on, and the page showed SvelteKit's "500 / Internal
   Error" instead of the result. It now reaches the result. When a page does break, the app shows its own page,

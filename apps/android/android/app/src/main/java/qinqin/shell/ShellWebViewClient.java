@@ -1,7 +1,12 @@
 package qinqin.shell;
 
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.net.http.SslError;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
+import android.view.View;
 import android.webkit.SslErrorHandler;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceResponse;
@@ -14,11 +19,25 @@ import com.getcapacitor.BridgeWebViewClient;
  * The stock Capacitor client, plus: when the saved server's own page fails to load (nothing answered, no service
  * worker could serve it, or its certificate is bad), the activity restarts into the first-run screen, which shows
  * the error with Retry and Change server. Chrome's error page is never shown for the app's own origin.
+ *
+ * The first page of a launch gets one retry after a second, whatever the error (LoadFailure): on an offline cold
+ * start the service worker sometimes misses the first navigation and Chromium answers it from the network with
+ * net::ERR_EMPTY_RESPONSE, while the second try is served by the worker. The WebView is hidden until then, so
+ * Chrome's error page does not flash. If the retry fails too, the first-run screen shows the error. Each retry logs
+ * one line, tag qinqin-shell, "offline retry" (no address), which the emulator driver counts (shellRetries).
  */
 class ShellWebViewClient extends BridgeWebViewClient {
+    static final String LOG_TAG = "qinqin-shell";
+
     private final MainActivity activity;
     private final String server;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    /** A page of this launch has loaded without an error. */
     private boolean started = false;
+    /** The first page was retried once in this launch. */
+    private boolean retried = false;
+    /** The main frame's current load failed: its onPageFinished is Chrome's error page, not a start. */
+    private boolean mainFrameFailed = false;
 
     ShellWebViewClient(Bridge bridge, MainActivity activity, String server) {
         super(bridge);
@@ -33,20 +52,27 @@ class ShellWebViewClient extends BridgeWebViewClient {
     @Override
     public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
         super.onReceivedError(view, request, error);
-        if (!request.isForMainFrame() || !isServerPage(request.getUrl())) return;
-        switch (error.getErrorCode()) {
-            case ERROR_HOST_LOOKUP:
-            case ERROR_CONNECT:
-            case ERROR_IO:
-            case ERROR_TIMEOUT:
-            case ERROR_PROXY_AUTHENTICATION:
-                activity.showFirstRunError(error.getErrorCode() == ERROR_TIMEOUT ? "timeout" : "unreachable");
+        boolean mainFrame = request.isForMainFrame();
+        boolean serverPage = isServerPage(request.getUrl());
+        if (mainFrame && serverPage) mainFrameFailed = true;
+        int code = error.getErrorCode();
+        switch (LoadFailure.decide(mainFrame, serverPage, started, retried, code)) {
+            case RETRY:
+                retried = true;
+                view.setVisibility(View.INVISIBLE);
+                String url = request.getUrl().toString();
+                handler.postDelayed(() -> {
+                    if (started || activity.isFinishing() || activity.isDestroyed()) return;
+                    Log.i(LOG_TAG, "offline retry (error " + code + ")");
+                    view.loadUrl(url);
+                }, LoadFailure.RETRY_DELAY_MS);
                 break;
-            case ERROR_FAILED_SSL_HANDSHAKE:
-                activity.showFirstRunError("tls");
+            case SHOW_ERROR:
+                activity.showFirstRunError(LoadFailure.reason(code));
                 break;
             default:
-                // ERROR_UNKNOWN (also an aborted navigation) and the rest: leave the page alone.
+                // A subframe or sub-resource, another origin, or (after the first page) ERROR_UNKNOWN, an aborted
+                // navigation and the rest: leave the page alone.
                 break;
         }
     }
@@ -65,9 +91,18 @@ class ShellWebViewClient extends BridgeWebViewClient {
     }
 
     @Override
+    public void onPageStarted(WebView view, String url, Bitmap favicon) {
+        super.onPageStarted(view, url, favicon);
+        mainFrameFailed = false;
+    }
+
+    /** A load that ended on Chrome's error page (mainFrameFailed) is not a start: the retry or the error screen follows. */
+    @Override
     public void onPageFinished(WebView view, String url) {
         super.onPageFinished(view, url);
+        if (mainFrameFailed) return;
         started = true;
+        view.setVisibility(View.VISIBLE);
     }
 
     @Override
