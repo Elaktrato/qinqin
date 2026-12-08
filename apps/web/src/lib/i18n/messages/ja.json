@@ -3298,6 +3298,7 @@
 	"flashcards.system.addedPartial": "{count}件を追加しました。残りを追加するには再試行してください",
 	"flashcards.system.adding": "追加中",
 	"flashcards.system.addingProgress": "追加中… {done}/{total}",
+	"flashcards.system.allAdded": "この級の内容はすべてマイデッキに追加済みです。",
 	"flashcards.system.characters": "{count, plural, other {#字}}",
 	"flashcards.system.couldNotLoad": "読み込めませんでした",
 	"flashcards.system.dataLicences": "データとライセンス",
