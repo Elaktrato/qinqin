@@ -29,6 +29,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   in view.
   The Flashcards widget no longer has its own Study button: Study all at the top of Home and on the Study place
   (Study in the bottom bar) opens the same sheet. (#487)
+- Home: tapping a day in the streak panel now chooses it instead of opening Stats; the line under the days shows
+  that day's date and study time, and the date opens that week in Progress → Your week. Today is chosen at first;
+  the arrow keys move between days. In the Android app (and on phones) a pressed button, link or panel no longer
+  turns translucent blue; it presses in slightly instead.
 ## Fixed
 - **Courses: no empty listening lesson** (#488). The first unit of the bundled Chinese and Japanese courses ("Sounds
   and tones", "The sounds of Japanese") had only a listening lesson and no words, so it opened on "There is nothing to

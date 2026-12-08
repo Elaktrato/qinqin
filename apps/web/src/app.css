@@ -158,6 +158,22 @@ body {
 	overflow-wrap: break-word;
 }
 
+/* No tap highlight (owner report, 2026-12-08): the Android WebView (and mobile Chrome) laid a translucent blue sheen
+   over the whole pressed element — a full panel when it was one link. Inherited, so html covers every element. */
+html {
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* Press feedback in its place, on touch screens only: there :hover arrives after the finger lifts, so without the
+   sheen most controls showed nothing while pressed. A slight press-in (a scale, never a fade, which would drop text
+   below its contrast: the opacity lint); zero specificity, so a component that sets its own scale wins. Keyboard
+   focus keeps each component's :focus-visible ring. */
+@media (hover: none) {
+	:where(button, a[href], [role='button'], [role='radio'], [role='tab'], [role='menuitem'], [role='option'], summary):active:not(:disabled, [aria-disabled='true']) {
+		scale: 0.97;
+	}
+}
+
 /* A link that brings no style of its own (#369): the readable accent, underlined — never the browser's blue and
    purple, which fail the contrast check on the dark themes. Zero specificity, so every component's own link style
    wins. */

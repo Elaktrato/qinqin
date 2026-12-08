@@ -99,9 +99,12 @@ export function stripDays(counts: ReadonlyMap<string, number>, today: string, va
 	});
 }
 
-/** minutesToday: today's flashcard answer time (the goals' amount), rounded to whole minutes. */
-export function minutesToday(reviews: readonly ReviewEvent[], dayOf: (ms: number) => string, today: string): number {
-	return Math.round((flashcardAmounts(reviews, dayOf).get(today)?.studySeconds ?? 0) / 60);
+/** minutesByDay: each learner day's flashcard answer time (the goals' amount), rounded to whole minutes; a day without
+ *  answers is missing (0). */
+export function minutesByDay(reviews: readonly ReviewEvent[], dayOf: (ms: number) => string): Map<string, number> {
+	const out = new Map<string, number>();
+	for (const [day, amounts] of flashcardAmounts(reviews, dayOf)) out.set(day, Math.round(amounts.studySeconds / 60));
+	return out;
 }
 
 export type StudyArea = 'flashcards' | 'drills' | 'grammar' | 'listening';

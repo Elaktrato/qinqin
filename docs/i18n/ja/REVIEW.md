@@ -1473,3 +1473,12 @@ in the line). **Agent reviews only; no person has reviewed these strings.** Appl
 - R1's wording taken: 「再読み込みして、もう一度お試しください。<link>ホーム</link>に戻ることもできます。」 (keeps the
   glossary's 「もう一度お試しください」 and offers Home as an option; R2's 「〜いただくか、〜に戻ってください」 not taken).
 - `title` and `reload` OK from both, as drafted.
+## Home: choosing a day in the streak panel (2026-12-08)
+3 keys (`app.home.strip.label` changed: the 28 days are now a group of day buttons, no longer a link to Progress;
+`app.home.minutesOn` new: the minutes of a chosen past day; `app.home.day.open` new: the accessible name of the chosen
+day's date, a link to that week in 進捗), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort
+high`, no tools) with the panel described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `day.open` その週 instead of この週 (この週 sounds like 今週, the current week).
+- `strip.label` 「過去{total}日間のうち#日学習」 and `minutesOn` 「{count}分学習」 (matches 「今日{count}分学習」): OK from both.
+- Second round (the same day): the first round named the section 統計; its name is 進捗 (`nav.progress`). Two more
+  reviewer runs (R1, R2) read 「{date}：その週の進捗を見る」: OK from both (進捗 is both the section and what it shows).
