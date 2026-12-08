@@ -233,7 +233,7 @@
 		.settings.open .list {
 			display: block;
 			position: sticky;
-			top: var(--space-4);
+			top: calc(var(--space-4) + var(--safe-top));
 		}
 	}
 </style>

@@ -204,6 +204,7 @@
 		justify-items: center;
 		gap: var(--space-1);
 		margin-top: auto;
-		padding-block: var(--space-4) var(--space-3);
+		/* The actions end the full-screen player: clear of the phone's navigation bar (#483). */
+		padding-block: var(--space-4) calc(var(--space-3) + var(--bottom-safe-pad));
 	}
 </style>

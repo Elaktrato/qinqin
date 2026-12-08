@@ -11,16 +11,21 @@
 import { adb, appPid, connectPage, screenshot, sleep, waitFor } from '../lib.mjs';
 import { back, barLink, bodyText, calibrate, click, clickNamed, collectErrors, find, focusField, resumedActivity, tap, typeText, waitText, where, LOGO, NAV } from '../page.mjs';
 import { addBook, addCards, apiLogin, resilient, reviewsOf, setBar } from './common.mjs';
+import { navigationBarTop, statusBarBottom, underNavigationBar } from '../chrome.mjs';
 
 const WORDS = ['私', '学校', '行く', '飲む'];
 
 const cardWord = (cdp) => cdp.eval(`(${JSON.stringify(WORDS)}).find((w) => (document.querySelector('article')?.innerText || '').includes(w)) || null`);
 const hasButton = (cdp, label) => cdp.eval(`!!(${find.named(label)})`);
+/** The page box of a control, `{ name, y, h }` in CSS px of the viewport (#483), or null. */
+const boxOf = (cdp, finder, name) =>
+	cdp.eval(`(() => { const e = ${finder}; if (!e) return null; const r = e.getBoundingClientRect(); return { name: ${JSON.stringify(name)}, y: r.top, h: r.height }; })()`);
 
 export async function run(ctx) {
 	const { rec, num } = ctx;
 	const B = ctx.learners.B;
 	let errors = [];
+	let dockBoxes = [];
 
 	await rec.step('core: seed the second learner (cards, a book) through the API', async () => {
 		await apiLogin(ctx, B);
@@ -75,6 +80,8 @@ export async function run(ctx) {
 		};
 		// Card 1: Again by mistake.
 		if ((await next()) !== 'card') throw new Error('no first card');
+		// Where the session's dock sits (#483; checked against the navigation bar in its own step below).
+		dockBoxes = [await boxOf(ctx.cdp, find.named('Show answer'), 'Show answer')].filter(Boolean);
 		const first = await cardWord(ctx.cdp);
 		if (!first) throw new Error('cannot read the first card');
 		await clickNamed(ctx.cdp, 'Show answer');
@@ -154,6 +161,29 @@ export async function run(ctx) {
 		const after = (await where(ctx.cdp)).path;
 		if (before !== after) throw new Error(`the page changed from ${before} to ${after}`);
 		return { path: after };
+	});
+
+	await rec.step('system bars (#483): the bottom bar places and the study dock end above the navigation bar; the status bar is covered', async () => {
+		const dumpsys = adb(['shell', 'dumpsys', 'window'], { soft: true, timeout: 30_000 });
+		const navTop = navigationBarTop(dumpsys);
+		const statusBottom = statusBarBottom(dumpsys);
+		if (navTop === null) return { skipped: 'dumpsys window names no navigation bar at the bottom' };
+		await ctx.cdp.eval("location.assign('/')");
+		await waitFor('the bar', () => ctx.cdp.eval(`!!${NAV}`), { timeout: 30_000 });
+		await sleep(800);
+		const cal = await calibrate(ctx.cdp);
+		const barBoxes = await ctx.cdp.eval(`[...(${NAV}).querySelectorAll('a, button')].map((a) => { const r = a.getBoundingClientRect(); return { name: 'bar ' + a.textContent.trim(), y: r.top, h: r.height }; })`);
+		const probe = (token) => ctx.cdp.eval(`(() => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;height:var(${token})'; document.body.appendChild(d); const h = d.getBoundingClientRect().height; d.remove(); return h; })()`);
+		const safeBottom = await probe('--safe-bottom');
+		const safeTop = await probe('--safe-top');
+		// The top (#483): the page's status bar strip (or the WebView's own start) reaches the status bar's bottom,
+		// so nothing scrolls visibly under the clock.
+		const coveredTo = Math.round(cal.oy + safeTop * cal.dpr);
+		if (statusBottom !== null && coveredTo < statusBottom - cal.dpr) throw new Error(`the page draws under the status bar: covered to ${coveredTo} px, the status bar ends at ${statusBottom} (safe-top ${safeTop} CSS px, WebView at ${cal.oy})`);
+		const boxes = [...barBoxes, ...dockBoxes];
+		const under = underNavigationBar(boxes, cal, navTop);
+		if (under.length > 0) throw new Error(`under the navigation bar (top ${navTop} px, the page's safe area ${safeBottom} CSS px): ${under.join('; ')}`);
+		return { navTop, statusBottom, cal, safeBottom, safeTop, checked: boxes.map((b) => b.name) };
 	});
 
 	await rec.step('bottom bar: the five places edge to edge above the system bar; a pinned sixth item brings More', async () => {

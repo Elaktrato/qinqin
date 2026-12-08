@@ -203,7 +203,8 @@ SvelteKit caught the failure (the client hook `handleError` hands it over), and 
 tab recovered from one (the retry counts failed starts in a row; a start that worked ends the count, #444).
 
 Not covered, still checked by hand: Firefox and Safari (WebKit), real phones and the installed app (install
-prompt, home-screen app, safe areas, the on-screen keyboard), the update bar after a new version, the stroke
+prompt, home-screen app, the on-screen keyboard; safe areas are checked by `safe-area.spec.ts` with an emulated
+navigation bar, #483), the update bar after a new version, the stroke
 animations, writing, tone, sentence and cloze cards, Japanese deinflection in the reader (the fixture has no
 rule-table pack), audio, the journal, grammar lessons, Settings → Server admin (users, packs, backup) and the account
 backup download, two-step sign-in and email, and anything that looks wrong without failing (layout, colours,
