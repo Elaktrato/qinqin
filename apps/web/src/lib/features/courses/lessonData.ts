@@ -6,6 +6,9 @@
 // could not load.
 
 import type { CourseWord } from '#lib/api/courses.ts';
+import type { CourseCache } from '#lib/context/caches.ts';
+import { DICTIONARY_ORDER_KEY, LOOKUP_HIDDEN_KEY } from '#lib/workspace/dictionaryPrefs.ts';
+import { HIDDEN_DICTIONARIES_KEY } from '#lib/workspace/dictionaryVisibility.ts';
 import { ApiError } from '#lib/api/client.ts';
 import { getEntry } from '#lib/api/entries.ts';
 import { search } from '#lib/api/search.ts';
@@ -37,6 +40,22 @@ export interface LoadReport {
 }
 
 const gone = (err: unknown) => err instanceof ApiError && err.status === 404;
+
+/**
+ * courseGlosses: the glosses a workspace's lessons read this session (CourseCache.glosses), for loadWordInfo's `held`.
+ * Each workspace has its own; they are dropped when the workspace's dictionary settings (order, hidden, lookup hidden)
+ * differ from those they were read under, whichever device changed them.
+ */
+export function courseGlosses(cache: Pick<CourseCache, 'glosses'>, workspace: { id: number; settings?: Record<string, unknown> }): Map<number, string | null> {
+	const s = workspace.settings ?? {};
+	const stamp = JSON.stringify([s[DICTIONARY_ORDER_KEY] ?? null, s[HIDDEN_DICTIONARIES_KEY] ?? null, s[LOOKUP_HIDDEN_KEY] ?? null]);
+	let held = cache.glosses.get(workspace.id);
+	if (held === undefined || held.stamp !== stamp) {
+		held = { stamp, byEntry: new Map() };
+		cache.glosses.set(workspace.id, held);
+	}
+	return held.byEntry;
+}
 
 /** loadWordInfo: the words by key, in order, each with the short gloss of its entry. Never rejects; an entry that
  * could not be loaded (not one that is gone) sets report.failed. `held` (the session's CourseCache.glosses) keeps the

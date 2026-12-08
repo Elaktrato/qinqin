@@ -25,7 +25,7 @@
 	import { CourseView } from './courseView.svelte';
 	import { buildLessonFlow, scoreOf, wordGrades, type Step, type WordInfo } from './flow';
 	import GrammarStep from './GrammarStep.svelte';
-	import { courseKnownIndex, loadCharacterInfo, loadGrammarItems, loadWordInfo } from './lessonData';
+	import { courseGlosses, courseKnownIndex, loadCharacterInfo, loadGrammarItems, loadWordInfo } from './lessonData';
 	import LessonStart from './LessonStart.svelte';
 	import { lessonParts, lessonWords } from './lessonStart';
 	import { courseEvent, recordCourseEvent } from './progress';
@@ -47,7 +47,6 @@
 	const deviceVoice = readAudioSettings(workspace?.settings).deviceVoice;
 	const roman = useRomanisation();
 	const back = courseHref({ view: 'roadmap', course: null });
-	const glosses = session.caches.courses.glosses;
 
 	type Found = { unit: CourseUnit | null; lesson: CourseLesson | null; title: string; locked: boolean };
 	let status = $state<'loading' | 'ready' | 'gone' | 'locked' | 'error' | 'unavailable'>('loading');
@@ -103,6 +102,8 @@
 			return;
 		}
 		const units = course.sections.flatMap((s) => s.units);
+		// This workspace's glosses, under its dictionary settings as they are now.
+		const glosses = courseGlosses(session.caches.courses, session.workspaces.current?.id === view.workspaceId ? session.workspaces.current : { id: view.workspaceId });
 		const met = new Set(state.met);
 		const seed = `${route.course}:${Date.now()}`;
 		// The voice the course view found (AI voice or device voice, shown.ts).

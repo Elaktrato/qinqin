@@ -17,8 +17,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   page's route and the error (no address, no account, nothing you were studying); see
   [Troubleshooting](https://github.com/Elaktrato/qinqin/wiki/Troubleshooting).
 - **Courses: lessons open faster, with a loading state.** A lesson read its words' meanings twice (once for the
-  unit, once more for the lesson) and asked the server again on every open; it now reads them once and keeps them for
-  the session, so a lesson opened again starts at once. The study history and the voice check, and a test's words and
+  unit, once more for the lesson) and asked the server again on every open; it now reads them once and keeps them, per
+  workspace, for the session (until its dictionary settings change or the entry is edited), so a lesson opened again
+  starts at once. The study history and the voice check, and a test's words and
   grammar, load side by side. While a lesson loads, grey lines in its shape pulse gently (still, with reduced motion)
   instead of a bare "Loading…" under "Courses"; Close stays usable.
 

@@ -285,7 +285,7 @@ describe('no empty lesson (#488)', () => {
 		expect(loadWordInfo).toHaveBeenCalledTimes(1);
 		const [words, , , held] = vi.mocked(loadWordInfo).mock.calls[0];
 		expect(words.map((w) => w.key)).toEqual(['你好', '谢谢', '你好', '谢谢']);
-		expect(held).toBe(ctx.session.caches.courses.glosses);
+		expect(held).toBe(ctx.session.caches.courses.glosses.get(7)?.byEntry);
 	});
 
 	it('a course not held yet is read beside the course list, not after it', async () => {

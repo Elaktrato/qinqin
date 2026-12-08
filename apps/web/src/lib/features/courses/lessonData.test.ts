@@ -2,7 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { ApiError } from '#lib/api/client.ts';
 import type { Entry, SearchHit } from '#lib/api/types.ts';
 import type { DisplayLesson } from '#lib/features/grammar/lessonData.ts';
-import { courseKnownIndex, loadCharacterInfo, loadGrammarItems, loadWordInfo } from './lessonData';
+import { CourseCache } from '#lib/context/caches.ts';
+import { courseGlosses, courseKnownIndex, loadCharacterInfo, loadGrammarItems, loadWordInfo } from './lessonData';
 import { history } from '#lib/testing/study.ts';
 import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
 import { word } from './testing/course';
@@ -55,6 +56,35 @@ describe('lesson data (#222)', () => {
 		expect(fetchEntry.mock.calls.map(([id]) => id)).toEqual([2, 3]);
 		expect(report.failed).toBe(true);
 		expect([...info.values()].map((w) => w.gloss)).toEqual(['hello', null, 'hello', null]);
+	});
+
+	it('courseGlosses: each workspace has its own; changed dictionary settings or an edited entry drop them', async () => {
+		const cache = new CourseCache();
+		const a = { id: 1, settings: { dictionaryOrder: [3, 2] } };
+		const b = { id: 2, settings: { dictionaryOrder: [2, 3] } };
+		await loadWordInfo([word('a', 1)], async (id) => entry(id, 'from A'), undefined, courseGlosses(cache, a));
+		// Workspace B (same language, another dictionary order) does not see A's gloss: it asks the server.
+		const fetchB = vi.fn(async (id: number) => entry(id, 'from B'));
+		expect((await loadWordInfo([word('a', 1)], fetchB, undefined, courseGlosses(cache, b))).get('a')?.gloss).toBe('from B');
+		expect(fetchB).toHaveBeenCalledTimes(1);
+		expect(courseGlosses(cache, a).get(1)).toBe('from A');
+		// A's settings as they were keep its glosses; a new order, a hidden dictionary or a lookup-hidden one drops them.
+		expect(courseGlosses(cache, { id: 1, settings: { dictionaryOrder: [3, 2], theme: 'night' } }).get(1)).toBe('from A');
+		expect(courseGlosses(cache, { id: 1, settings: { dictionaryOrder: [2, 3] } }).size).toBe(0);
+		courseGlosses(cache, b).set(5, 'kept');
+		expect(courseGlosses(cache, { id: 2, settings: { ...b.settings, hiddenDictionaries: [3] } }).size).toBe(0);
+		const c = { id: 3, settings: {} };
+		courseGlosses(cache, c).set(5, 'kept');
+		expect(courseGlosses(cache, { id: 3, settings: { lookupHiddenDictionaries: [2] } }).size).toBe(0);
+		// An edited entry is dropped in every workspace; forgetting all empties the cache.
+		courseGlosses(cache, a).set(1, 'x');
+		courseGlosses(cache, a).set(2, 'y');
+		courseGlosses(cache, b).set(1, 'z');
+		cache.forgetGlosses([1]);
+		expect([...courseGlosses(cache, a).keys()]).toEqual([2]);
+		expect(courseGlosses(cache, b).has(1)).toBe(false);
+		cache.forgetGlosses();
+		expect(cache.glosses.size).toBe(0);
 	});
 
 	it('loadCharacterInfo: the character entry a search finds, with its first reading and gloss; none when absent', async () => {

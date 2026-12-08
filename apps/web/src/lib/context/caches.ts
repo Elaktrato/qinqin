@@ -47,8 +47,17 @@ export class CourseCache {
 	readonly checked = new Set<string>();
 	/** Called when a refresh replaced a held list or course with a different one (components, removed on destroy). */
 	readonly listeners = new Set<() => void>();
-	/** The short gloss of each course word's entry read this session, by entry id (lessonData.ts loadWordInfo). */
-	readonly glosses = new Map<number, string | null>();
+	/**
+	 * The short gloss of each course word's entry read this session, per workspace: the workspace's dictionary
+	 * settings they were read under (`stamp`) and the glosses by entry id (features/courses/lessonData.ts courseGlosses).
+	 */
+	readonly glosses = new Map<number, { stamp: string; byEntry: Map<number, string | null> }>();
+
+	/** forgetGlosses drops the glosses of `entryIds` in every workspace (an entry was edited), or all of them. */
+	forgetGlosses(entryIds?: readonly number[]): void {
+		if (entryIds === undefined) return this.glosses.clear();
+		for (const { byEntry } of this.glosses.values()) for (const id of entryIds) byEntry.delete(id);
+	}
 
 	/** clear forgets everything (the session end). */
 	clear(): void {
