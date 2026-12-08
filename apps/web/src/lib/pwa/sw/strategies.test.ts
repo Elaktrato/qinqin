@@ -269,24 +269,42 @@ describe('navigate', () => {
 		expect(await res.text()).toBe('<html>net</html>');
 	});
 
-	it('falls back to the precached / on error, timeout and 503', async () => {
+	it("an app route opens the precached / at once, without the network (#485: the app's start never waits for it)", async () => {
 		await (await caches.open(SHELL)).put(ORIGIN + '/', new Response('<html>shell</html>'));
+		fetchMock.mockImplementation(() => new Promise(() => {}));
+		for (const path of ['/', '/study', '/stats/plan', '/entry/12?x=1']) {
+			expect(await (await run(request(path, { mode: 'navigate' }))).text(), path).toBe('<html>shell</html>');
+		}
+		expect(fetchMock).not.toHaveBeenCalled();
+	});
+
+	it('a file or a server route is still asked of the network first, the precached / its fallback', async () => {
+		await (await caches.open(SHELL)).put(ORIGIN + '/', new Response('<html>shell</html>'));
+		fetchMock.mockImplementation(async () => new Response('licences'));
+		for (const path of ['/third-party-licenses.txt', '/healthz', '/hanzi/U4E00.json', '/fonts/a', '/boot/retry.js', '/service-worker.js']) {
+			expect(await (await run(request(path, { mode: 'navigate' }))).text(), path).toBe('licences');
+		}
 		fetchMock.mockRejectedValueOnce(new TypeError('offline'));
-		expect(await (await run(request('/study', { mode: 'navigate' }))).text()).toBe('<html>shell</html>');
+		expect(await (await run(request('/notes.txt', { mode: 'navigate' }))).text()).toBe('<html>shell</html>');
 		fetchMock.mockResolvedValueOnce(new Response('x', { status: 503 }));
-		expect(await (await run(request('/stats', { mode: 'navigate' }))).text()).toBe('<html>shell</html>');
+		expect(await (await run(request('/notes.txt', { mode: 'navigate' }))).text()).toBe('<html>shell</html>');
 		fetchMock.mockImplementationOnce(() => new Promise(() => {}));
 		const before = fetchMock.mock.calls.length;
-		const slow = run(request('/', { mode: 'navigate' }));
+		const slow = run(request('/notes.txt', { mode: 'navigate' }));
 		await vi.waitFor(() => expect(fetchMock.mock.calls.length).toBe(before + 1));
 		await vi.advanceTimersByTimeAsync(4001);
 		expect(await (await slow).text()).toBe('<html>shell</html>');
 	});
 
+	it('without a precached shell an app route goes to the network', async () => {
+		fetchMock.mockResolvedValue(new Response('<html>net</html>'));
+		expect(await (await run(request('/study', { mode: 'navigate' }))).text()).toBe('<html>net</html>');
+	});
+
 	it('a 404 or 500 page is shown as is', async () => {
 		await (await caches.open(SHELL)).put(ORIGIN + '/', new Response('shell'));
 		fetchMock.mockResolvedValue(new Response('boom', { status: 500 }));
-		expect((await run(request('/x', { mode: 'navigate' }))).status).toBe(500);
+		expect((await run(request('/x.txt', { mode: 'navigate' }))).status).toBe(500);
 	});
 
 	it('never stores a navigation or reads an API partition', async () => {
