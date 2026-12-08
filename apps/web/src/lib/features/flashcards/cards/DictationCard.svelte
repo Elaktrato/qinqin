@@ -21,9 +21,8 @@
 	import { joinSentences } from '#lib/stats/forecast.ts';
 	import type { CardAudio } from '#lib/audio/cue.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
-	import { buildVocabFaces } from './cardView';
+	import { buildVocabFaces, cardDictionaries } from './cardView';
 	import { existingApp } from '#lib/context/context.ts';
-	import { dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
 	import { buildReverseFront } from './reverse';
 	import CardGlosses from './CardGlosses.svelte';
 	import type { ListeningSound, NoSound } from './listening';
@@ -68,17 +67,20 @@
 		onSkip?: () => void;
 		/** The word's audio pack clip, to compare a shadowing take with (Say it, #136). */
 		loadModel?: () => Promise<Blob | null>;
+		/** The card's own workspace (the session's, #503): its dictionary order and hidden dictionaries; absent: the current one. */
+		workspaceId?: number | null;
 	}
 
-	let { item, entry, revealed, language, onDone, audio, sound, noSound = null, settings, onPlay, onSkip, loadModel }: Props = $props();
+	let { item, entry, revealed, language, onDone, audio, sound, noSound = null, settings, onPlay, onSkip, loadModel, workspaceId = null }: Props = $props();
 	const roman = useRomanisation();
 
 	// A card pinned to a reading (#346) shows only that reading's meanings and accepts that reading only.
 	const pinned = $derived(item.card?.reading);
-	const front = $derived(buildReverseFront(entry, pinned));
-	// The person's own dictionary names and order on the source line (#397).
+	// The person's own dictionary names and order on the source line (#397), and the dictionaries the card's own
+	// workspace hides or keeps out of lookups left out (#503).
 	const cardSession = existingApp()?.session;
-	const prefs = $derived(dictionaryPrefs(cardSession?.workspaces.current));
+	const prefs = $derived(cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null));
+	const front = $derived(buildReverseFront(entry, pinned, prefs));
 	const faces = $derived(buildVocabFaces(entry, null, language, pinned, prefs).back);
 	const hasReadings = $derived(roman.shown(faces.readings).length > 0);
 	const credit = $derived(audio && sound === 'clip' ? creditLine(audio.clips) : '');

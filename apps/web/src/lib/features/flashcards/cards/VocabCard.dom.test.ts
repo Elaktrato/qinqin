@@ -6,6 +6,8 @@ import type { FlowItem } from '../session/cardFlow';
 vi.mock('#lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
 
 import VocabCard from './VocabCard.svelte';
+import { testContext } from '#lib/testing/context.ts';
+import type { Workspace } from '#lib/api/types.ts';
 import CardHarness from '../face/testing/CardHarness.svelte';
 
 // The card renders inside the study face (#101): the harness provides it.
@@ -223,5 +225,66 @@ describe('VocabCard pinned to a reading', () => {
 	it('shows every reading without a pin', () => {
 		renderCard({ item: { ...item, virtual: false, card: { ...card, reading: undefined } }, entry: he, revealed: true, onDone: vi.fn() });
 		expect(screen.getByText('to shout')).toBeTruthy();
+	});
+});
+
+// #503: the card's own workspace (the session's) decides the order and the dictionaries left out; every dictionary
+// shows open, under its name.
+describe('VocabCard in the card workspace\'s dictionary view (#503)', () => {
+	const group = (dictionaryId: number, dictionaryName: string, glosses: string[], tags: string[] = []) => ({
+		dictionaryId,
+		dictionaryName,
+		packId: 'p',
+		license: 'x',
+		attribution: 'x',
+		pos: [],
+		tags,
+		glosses,
+		xrefs: []
+	});
+	const suki = kanji({
+		kind: 'word',
+		written: '好き',
+		readings: [{ type: 'kana', value: 'すき', plain: 'suki', ord: 0 }],
+		sentences: [],
+		senseGroups: [
+			group(1, 'JMdict', ['liked', 'well-liked']),
+			group(2, 'Short meanings', ['likeable'], ['short']),
+			group(3, '大辞林', ['心がひかれること。']),
+			group(4, 'Hidden one', ['secret']),
+			group(5, 'Off in lookups', ['quiet'])
+		]
+	});
+
+	function mount(workspaceId: number | undefined) {
+		const ctx = testContext();
+		const current = { id: 1, language: 'ja', name: '', settings: { dictionaryOrder: [2, 1, 3] }, updatedAt: 't' } as Workspace;
+		const own = {
+			id: 2,
+			language: 'ja',
+			name: '',
+			settings: { dictionaryOrder: [3, 1, 2], hiddenDictionaries: [4], lookupHiddenDictionaries: [5] },
+			updatedAt: 't'
+		} as Workspace;
+		ctx.session.workspaces.set({ list: [current, own], current });
+		return render(CardHarness, {
+			props: { card: VocabCard, cardProps: { item, entry: suki, revealed: true, onDone: vi.fn(), workspaceId } },
+			context: ctx.context
+		});
+	}
+
+	it('follows the card workspace: its order, its hidden dictionaries left out, all open', () => {
+		const { container } = mount(2);
+		const names = [...container.querySelectorAll('article.dictionary .fa-source')].map((p) => p.textContent);
+		expect(names).toEqual(['大辞林', 'JMdict', 'Short meanings']);
+		expect(screen.queryByText('secret')).toBeNull();
+		expect(screen.queryByText('quiet')).toBeNull();
+		expect(screen.queryByRole('button', { name: /more meaning/ })).toBeNull();
+	});
+
+	it('falls back to the current workspace without one', () => {
+		const { container } = mount(undefined);
+		const names = [...container.querySelectorAll('article.dictionary .fa-source')].map((p) => p.textContent);
+		expect(names).toEqual(['Short meanings', 'JMdict', '大辞林', 'Hidden one', 'Off in lookups']);
 	});
 });

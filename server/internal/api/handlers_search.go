@@ -79,7 +79,7 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 // firstGlosses is the first gloss of each dictionary in the display order
 // of the entry's senses (docs/contracts/senses), at most three; a folded
 // sensitive unit is never one, so a dictionary that only has slang or
-// vulgar glosses is left out (the units a short sense folds count, #373).
+// vulgar glosses is left out.
 // The arrays are never nil.
 func firstGlosses(e lexicon.Entry) []searchGloss {
 	out := make([]searchGloss, 0, 3)
