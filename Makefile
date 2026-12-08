@@ -38,10 +38,12 @@ docs-check:
 	cd apps/web && npx vitest run tests/repo/
 
 # As CI's e2e job runs it: the web build, then the suite reusing that build. Chromium must be installed
-# (`cd apps/web && npx playwright install chromium`).
+# (`cd apps/web && npx playwright install chromium`). E2E_ARGS goes to Playwright: CI runs one shard per runner
+# (`make e2e E2E_ARGS=--shard=1/3`); `make e2e E2E_ARGS=study` runs one spec file.
+E2E_ARGS ?=
 e2e:
 	cd apps/web && npm run build
-	cd apps/web && QINQIN_E2E_REUSE_BUILD=1 npm run e2e
+	cd apps/web && QINQIN_E2E_REUSE_BUILD=1 npm run e2e -- $(E2E_ARGS)
 
 build:
 	cd apps/web && npm run build
