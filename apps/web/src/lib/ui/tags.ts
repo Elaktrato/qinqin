@@ -20,12 +20,17 @@ export const TAG_KINDS: readonly TagKind[] = ['level', 'frequency', 'wordKind', 
 export const TAG_MAX = 3;
 
 /**
- * tagKey: what makes two tags the same — the label with width (NFKC), case, spaces and punctuation folded away, so
+ * tagKey: what makes two tags the same — the label with width (NFKC), case, spaces and punctuation folded away (but
+ * a dot or comma inside a number), so
  * "HSK 3.0 (characters) · HSK 1" and "HSK 3.0 (characters) HSK 1" are one tag. A label of punctuation only is its
  * own key.
  */
 export function tagKey(label: string): string {
-	const folded = label.normalize('NFKC').toLocaleLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, '');
+	// A dot or comma between two digits is part of the number ("HSK 3.0" is not "HSK 30"), so it is kept.
+	const folded = label
+		.normalize('NFKC')
+		.toLocaleLowerCase()
+		.replace(/(?:(?!(?<=\p{N})[.,](?=\p{N}))[^\p{L}\p{N}\p{M}])+/gu, '');
 	return folded === '' ? label : folded;
 }
 

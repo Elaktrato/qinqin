@@ -53,6 +53,9 @@ describe('duplicate tags (#486)', () => {
 		expect(tagKey('ＨＳＫ１')).toBe(tagKey('HSK 1'));
 		expect(tagKey('JLPT N5')).toBe(tagKey('JLPT・N5'));
 		expect(tagKey('HSK 1')).not.toBe(tagKey('HSK 2'));
+		// A dot or comma between digits is part of the number: "HSK 3.0" is not "HSK 30".
+		expect(tagKey('HSK 3.0')).not.toBe(tagKey('HSK 30'));
+		expect(tagKey('Level 1,5')).not.toBe(tagKey('Level 15'));
 		expect(tagKey('故乡')).not.toBe(tagKey('故事'));
 	});
 
