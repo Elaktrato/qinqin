@@ -13,7 +13,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
 import { expect, test, type Learner } from '../support/fixtures';
-import { PHONE, expectNoSidewaysScroll, sidewaysOverflow } from '../support/layout';
+import { PHONE, expectNoSidewaysScroll, expectNoWrappedActions, sidewaysOverflow, wrappedActions } from '../support/layout';
 import { addBook, addBookChapters, addCards, putRow } from '../support/study';
 import { ulid, signInPage } from '../support/api';
 import { interfaceLang, msg, msgPattern, startButton } from '../support/messages';
@@ -46,6 +46,8 @@ async function check(page: Page, path: string): Promise<void> {
 	await test.step(path, async () => {
 		await open(page, path);
 		await expectNoSidewaysScroll(page, path);
+		// No short action label breaks across lines (#489).
+		await expectNoWrappedActions(page, path);
 	});
 }
 
@@ -768,6 +770,43 @@ test('a planted overflow fails the guard', async ({ page }) => {
 		document.querySelector<HTMLElement>('.planted-box')!.parentElement!.style.position = 'relative';
 	});
 	await expectNoSidewaysScroll(page, 'a label in a positioned scrolling wrapper');
+});
+
+test('a planted wrapped action fails the wrapped-action guard (#489)', async ({ page }) => {
+	await open(page, '/');
+	expect(await wrappedActions(page), 'Home has no wrapped action before anything is planted').toEqual([]);
+	// A short label squeezed to one character's width: it breaks between its characters (変 / 更).
+	await page.evaluate(() => {
+		const button = document.createElement('button');
+		button.className = 'planted-action';
+		button.style.width = '1.2em';
+		button.textContent = '変更';
+		document.querySelector('main')!.append(button);
+	});
+	expect((await wrappedActions(page)).join('\n')).toContain('planted-action');
+	await expect(expectNoWrappedActions(page, 'planted action')).rejects.toThrow(/more than one line/);
+	// Visually hidden text (clipped to a pixel) wraps by design and is not reported.
+	await page.evaluate(() => {
+		const button = document.querySelector<HTMLElement>('.planted-action')!;
+		button.style.width = '';
+		const hidden = document.createElement('span');
+		hidden.textContent = '閉じる';
+		hidden.style.cssText = 'position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)';
+		button.textContent = '';
+		button.append(hidden);
+	});
+	await expectNoWrappedActions(page, 'a visually hidden label');
+});
+
+test('a short action beside a long heading stays on one line: the character map\'s Change (#489)', async ({ page, learner }) => {
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
+	// The fixture's level list has a long name, so the map's heading fills its line (in Japanese: … · 1字中0字が定着以上).
+	await learner.api.call('PUT', `/api/workspaces/${learner.workspaces.zh}`, { settings: { masteryMap: { grading: 'pack:e2e-zh-levels' } } });
+	await check(page, '/stats/characters');
+	const change = page.getByRole('button', { name: msg('stats.map.change') });
+	await expect(change).toBeVisible();
+	await expect(page.getByRole('heading', { level: 2, name: /Chinese end-to-end test levels/ })).toBeVisible();
+	await expectNoWrappedActions(page, '/stats/characters with a long grading name');
 });
 
 test('a grammar diagram and a word map fit a 360 px phone, light and dark (#276)', async ({ page, learner }) => {

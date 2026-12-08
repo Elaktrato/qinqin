@@ -118,3 +118,56 @@ export async function expectNoSidewaysScroll(page: Page, where: string): Promise
 	expect(report.scrollWidth, `${where}: the page scrolls sideways`).toBeLessThanOrEqual(report.innerWidth);
 	expect(report.bodyScrollWidth, `${where}: the body scrolls sideways`).toBeLessThanOrEqual(report.innerWidth);
 }
+
+/** The longest label the wrapped-action guard checks (#489): a short action never needs a second line. */
+export const SHORT_ACTION = 12;
+
+/**
+ * wrappedActions finds the short actions that break across lines (#489): every rendered button, link, tab or menu
+ * item whose whole text is at most SHORT_ACTION characters and one of whose text pieces lies on more than one line
+ * (its range's client rectangles sit at different heights). In Japanese and Chinese a line may break between any two
+ * characters, so a label squeezed by a long title beside it ends up as 変 / 更. Text a screen reader alone reads
+ * (clipped to a pixel) and vertical text are left out. Reported as `tag.class "text" (n lines)`, at most 20.
+ */
+export function wrappedActions(page: Page): Promise<string[]> {
+	return page.evaluate((limit) => {
+		const offenders: string[] = [];
+		const range = document.createRange();
+		const actions = document.body.querySelectorAll('button, a[href], [role="button"], [role="link"], [role="tab"], [role="menuitem"], summary');
+		for (const el of actions) {
+			if (offenders.length >= 20) break;
+			const text = (el.textContent ?? '').replace(/\s+/g, ' ').trim();
+			const length = [...text].length;
+			if (length === 0 || length > limit) continue;
+			const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+			let lines = 1;
+			for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+				const parent = node.parentElement;
+				if (!parent || !node.textContent?.trim()) continue;
+				const style = getComputedStyle(parent);
+				if (style.visibility !== 'visible' || !style.writingMode.startsWith('horizontal')) continue;
+				// Visually hidden text (a 1 px clipped box) wraps by design.
+				const box = parent.getBoundingClientRect();
+				if (box.width <= 1 || box.height <= 1) continue;
+				range.selectNodeContents(node);
+				const tops: number[] = [];
+				for (const r of range.getClientRects()) {
+					if (r.width === 0 || r.height === 0) continue;
+					// A new line starts at least half a line below the last one's top.
+					if (!tops.some((top) => Math.abs(top - r.top) < r.height / 2)) tops.push(r.top);
+				}
+				lines = Math.max(lines, tops.length);
+			}
+			if (lines > 1) {
+				const cls = typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).join('.') : '';
+				offenders.push(`${el.tagName.toLowerCase()}${cls} "${text}" (${lines} lines)`);
+			}
+		}
+		return offenders;
+	}, SHORT_ACTION);
+}
+
+/** expectNoWrappedActions fails when a short action label breaks across lines (#489); `where` names the screen. */
+export async function expectNoWrappedActions(page: Page, where: string): Promise<void> {
+	expect(await wrappedActions(page), `${where}: short action labels on more than one line`).toEqual([]);
+}
