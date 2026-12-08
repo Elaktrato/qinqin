@@ -59,3 +59,9 @@ Rulings
 - Red first: the three new DOM cases (`expected 'xx' to be 'en'` after the reload, and no reload after the stale
   marker), the two load cases, and both e2e cases (after 言語を保存 the page reloaded and stayed Japanese:
   `ワークスペース：中国語`; after a switch into the English workspace, the same).
+- Green after the fix: the DOM and load cases; e2e `workspace-language` (3), `first-sign-in`, `boot-retry` in chromium:
+  8 passed; the chromium-de and chromium-ja projects (phone-width, group-permissions): 70 passed.
+- The start flag is module state like the catalogue's own language: allowed in the state-model lint with its reason.
+- Gates: svelte-check 0 errors; vitest 1203 files, 21565 tests, 0 failed after the allowlist line (the lint was the
+  one failure before it), no unhandled errors; go: gofmt and vet clean, go test only the two known `internal/ai`
+  environment failures; schemadoc --check, gen-api-docs --check, check-sources clean; scripts 456 passed, 4 skipped.
