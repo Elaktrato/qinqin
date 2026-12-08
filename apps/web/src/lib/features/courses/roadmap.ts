@@ -45,6 +45,7 @@ export interface RoadmapUnit {
 export interface RoadmapSection {
 	id: string;
 	title: string;
+	/** The section's level beside its title; null when there is none or the title already is the level. */
 	levelName: string | null;
 	status: Status;
 	examPassed: boolean;
@@ -144,10 +145,12 @@ export function roadmap(course: Course, state: CourseState, language = 'en'): Ro
 				milestones
 			};
 		});
+		const title = titleText(s.title, language);
 		return {
 			id: s.id,
-			title: titleText(s.title, language),
-			levelName: s.levelName,
+			title,
+			// A section named after its level ("≈ N5") says it once, not "≈ N5 · ≈ N5".
+			levelName: s.levelName !== null && s.levelName.trim() !== title.trim() ? s.levelName : null,
 			status: ss.status,
 			examPassed: ss.examPassed,
 			exam: s.exam && ss.status !== 'done' ? courseHref({ view: 'exam', course: course.id, section: s.id }) : null,
