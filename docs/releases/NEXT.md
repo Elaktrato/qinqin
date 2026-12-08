@@ -41,6 +41,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - The step names on a course path no longer split inside a word ("Gramma / tik"): a name may be wider than its step,
   centred under it, breaks between words and is hyphenated in the interface language when a word still does not fit
   (#489).
+- Sources: the pack tables read in the content column. Pack names have the same size as the other cells, a licence
+  such as "CC BY-SA 4.0" or "Unicode License v3" keeps to one line, and long attributions (URLs included) wrap
+  instead of being cut off, with every credit in full. Your corrections page now has its intro under the title, above
+  the list or the empty state, and the grammar page's tab title is in the interface language ("Grammatik · qinqin").
 ## Changes
 
 - **Grammar list:** each lesson row is stacked — the pattern, its meaning under it, then the quieter "same point as" note —
