@@ -50,6 +50,5 @@
 	.sub {
 		display: grid;
 		gap: var(--space-4);
-		max-width: 40rem;
 	}
 </style>
