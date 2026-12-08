@@ -5,6 +5,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
+import { fakeVoice } from '../support/voice';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
@@ -18,6 +19,14 @@ async function rightAnswer(page: Page): Promise<string> {
 	if (ask.startsWith('How is it read')) return READING[prompt];
 	const pair = Object.entries(GLOSS).find(([word, gloss]) => word === prompt || gloss === prompt)!;
 	return pair[0] === prompt ? pair[1] : pair[0];
+}
+
+/** Answers a lesson's questions right until it ends. */
+async function answerLesson(page: Page): Promise<void> {
+	for (let i = 0; i < 12 && (await page.locator('.question').count()) > 0; i++) {
+		await page.locator('.question').getByRole('button', { name: await rightAnswer(page), exact: true }).click();
+		await page.getByRole('button', { name: 'Continue' }).click();
+	}
 }
 
 /** Answers the questions of a test until it ends; `right` false picks a wrong choice each time. */
@@ -128,4 +137,45 @@ test('a failed unit test shows what to review, keeps progress and can be taken a
 	await expect(page.getByRole('heading', { level: 1, name: /^Passed/ })).toBeVisible();
 	await page.getByRole('link', { name: 'Back to the course' }).click();
 	await expect(page.getByRole('button', { name: /^First words/ })).toContainText('Skipped');
+});
+
+test('with no voice, a unit shows no listening lesson and can still be finished (#488)', async ({ page }) => {
+	// The level-2 unit "A country" has a listening focus and no unit test; this browser has no voice for Chinese.
+	await fakeVoice(page, false);
+	await switchToChinese(page);
+	// Skip the first unit with its test, so "A country" is next.
+	await page.goto('/courses/play/e2e-zh-course/first/test');
+	await expect(page.locator('.question')).toBeVisible();
+	await answerTest(page, true);
+	await expect(page.getByRole('heading', { level: 1, name: /^Passed/ })).toBeVisible();
+	await page.getByRole('link', { name: 'Back to the course' }).click();
+
+	await expect(page.getByRole('heading', { level: 2, name: 'A country' })).toBeVisible();
+	await expect(page.getByText('0 / 2')).toBeVisible();
+	await expect(page.getByRole('link', { name: /^Listening/ })).toHaveCount(0);
+	await expect(page.getByRole('img', { name: /^Listening/ })).toHaveCount(0);
+	await expect(page.getByText('Listening lessons appear once a voice can speak this language: a voice on this device, or the AI voice.')).toHaveCount(1);
+	await expect(page.getByRole('link', { name: 'Sound and speaking' })).toHaveAttribute('href', '/settings?tab=sound');
+	await expectNoSidewaysScroll(page, 'the course without a voice');
+
+	for (const name of ['New words 1', 'Practice']) {
+		await page.getByRole('link', { name: `Continue: ${name}` }).click();
+		await page.getByRole('button', { name: 'Start lesson' }).click();
+		if (name === 'New words 1') {
+			await expect(page.getByLabel('New word')).toBeVisible();
+			await page.getByRole('button', { name: 'Continue' }).click();
+		}
+		await expect(page.locator('.question')).toBeVisible();
+		await answerLesson(page);
+		await expect(page.getByRole('heading', { level: 1, name: 'Lesson done' })).toBeVisible();
+		await page.getByRole('link', { name: 'Back to the course' }).click();
+	}
+
+	// The unit is done without its listening lesson, and so is the course.
+	await expect(page.getByTestId('course-graduation')).toBeVisible();
+	await expect(page.getByRole('button', { name: /^A country/ })).toContainText('Done');
+	// An old link to the listening lesson never shows an empty lesson: it goes on, here back to the course.
+	await page.goto('/courses/play/e2e-zh-course/second/listening');
+	await expect(page).toHaveURL(/\/courses$/);
+	await expect(page.getByText(/nothing to practise/i)).toHaveCount(0);
 });

@@ -15,7 +15,8 @@ Japanese courses (#223, `plugins/data/zh-course`, `plugins/data/ja-course`). The
    the course's level pack, such as `hsk-words` or `jlpt-words`; without one, levels are estimated from the frequency
    pack), placed into units by theme first, then by frequency, each unit getting a fair share, and never before the
    unit that introduces their characters. Each unit gets its lessons: script, word lessons of at most 7 words,
-   grammar, practice, listening or speaking, reading. Words the rule cannot place are listed and logged. The result
+   grammar, practice, listening or speaking (only with words), reading. A unit with nothing to do (no lesson, no
+   test) is not served, nor a section left empty. Words the rule cannot place are listed and logged. The result
    is kept in memory until a pack changes and is served at `GET /api/courses/{id}`.
 3. **Progress** is study events of type `course` in the event log, like reviews: a lesson started or finished (with
    the words it taught), a unit test or section exam (passed or not; a unit test taken early), a placement. They sync

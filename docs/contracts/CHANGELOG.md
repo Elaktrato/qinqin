@@ -5,6 +5,18 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #488 — no empty course parts (contract 160)
+
+- **`courses/fill.json`**, `GET /api/courses/{id}`: a unit's `listening`/`speaking` lesson is served only when the
+  unit has words; a unit left with no lesson and no test is not served, nor a section left with no unit (README "The
+  fill rule", "Nothing to practise is not served"). The bundled courses' start units "The sounds of Japanese"
+  (`ja-start-sounds`) and "Sounds and tones" (`zh-start-sounds`) had only a listening lesson and, in a start section,
+  no words: they are no longer served. Their events are ignored like a removed unit's. Case 1's `expect` loses its
+  start section.
+- **Clients**: with no voice for the language, the listening lessons are left out of the course a client shows and
+  derives the path from, and the course page says once that they appear with a voice. A link to a lesson the client
+  does not show moves on to the next step.
+
 ## #455 — the version-checked push (contract 159)
 
 - **`sync/push-versions.json`** (new): `POST /api/sync/push` takes `baseVersions: [{collection, workspaceId, id,
