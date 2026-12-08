@@ -219,17 +219,6 @@
 		void loadGoal(workspaceId, true);
 	}}
 >
-	{#snippet actions()}
-		<Button
-			variant="primary"
-			href="/study"
-			onclick={(e: MouseEvent) => {
-				e.preventDefault();
-				session.studyModal.show();
-			}}>{t('flashcards.widget.study')}</Button
-		>
-	{/snippet}
-
 	<div class="buddy">
 		<Mascot {level} streak={streak.current} todayDone={streak.todayDone} />
 		<div class="progress">

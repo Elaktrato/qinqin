@@ -142,7 +142,7 @@
 			<StateNote kind="empty" title={t('study.notebook.emptyTitle')} text={t('study.notebook.empty')} />
 		{:else}
 			{#if tabs.length > 2}
-				<Tabs label={t('study.notebook.tabs')} tabs={tabs.map((x) => ({ id: x.id, label: x.label }))} bind:selected={tab} />
+				<Tabs label={t('study.notebook.tabs')} tabs={tabs.map((x) => ({ id: x.id, label: x.label }))} bind:selected={tab} scroll />
 			{/if}
 			<ul class="items">
 				{#each rows as row (row.key)}
