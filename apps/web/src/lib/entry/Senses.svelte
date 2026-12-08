@@ -122,9 +122,9 @@
 {/if}
 
 <style>
-	/* The scope tag and the list keep a step from the heading's rule above them. */
+	/* The meanings keep a 1rem step from the heading's rule above them; the scope tag, when shown, takes it and the list keeps its own 1rem below the tag. */
 	.scope {
-		margin: var(--space-4) 0;
+		margin: var(--space-4) 0 0;
 	}
 	.senses {
 		display: grid;
