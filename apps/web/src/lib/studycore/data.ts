@@ -61,6 +61,8 @@ export interface StudyDeps {
 	events: Pick<EventLog, 'load' | 'invalidate'>;
 	/** The worker's saved pull pages (#485): a workspace's first view shows its saved round and refreshes behind it. */
 	saved?: Pick<SavedCopies, 'get'> | null;
+	/** Whether a read may be answered with the saved round (#485; cache.ts `savedFirst`). Absent: always. */
+	savedFirst?: () => boolean;
 }
 
 /**
@@ -97,6 +99,7 @@ export class StudyState {
 						}
 					}
 				: {}),
+			...(deps.savedFirst ? { savedFirst: deps.savedFirst } : {}),
 			queued: (workspaceId) => {
 				const user = deps.user();
 				return user === null || deps.outbox.queuedRows === undefined ? [] : deps.outbox.queuedRows(user, workspaceId).map(queuedAsRow);

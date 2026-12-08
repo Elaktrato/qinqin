@@ -548,18 +548,27 @@ describe('StudyCache: the saved round first (#485)', () => {
 	 * A setup whose cache reads `saved` first; the server's answers wait while `hold` is set. `save()` keeps the
 	 * server's full round as it is now: the worker's copy.
 	 */
-	function savedSetup() {
-		const state: { round: StudyRound | undefined; hold: Promise<void> | null; reads: number } = { round: undefined, hold: null, reads: 0 };
+	function savedSetup(over: Partial<StudyCacheDeps> = {}) {
+		const state: { round: StudyRound | undefined; hold: Promise<void> | null; reads: number; home: boolean; fail: boolean } = {
+			round: undefined,
+			hold: null,
+			reads: 0,
+			home: true,
+			fail: false
+		};
 		const ref: { s?: ReturnType<typeof setup> } = {};
 		const s = setup({
 			pull: async (workspaceId, since) => {
 				await state.hold;
+				if (state.fail) throw new TypeError('Failed to fetch');
 				return pullStudyRound(async (path) => (await ref.s!.server.fetch(path)).json(), workspaceId, since);
 			},
 			saved: async () => {
 				state.reads++;
 				return state.round;
-			}
+			},
+			savedFirst: () => state.home,
+			...over
 		});
 		ref.s = s;
 		const save = async () => {
@@ -606,6 +615,46 @@ describe('StudyCache: the saved round first (#485)', () => {
 		expect(s.server.log[0]).not.toContain('since=');
 		await s.cache.view(WS, { force: true });
 		expect(s.state.reads).toBe(1);
+	});
+
+	it('away from Home the first view neither reads nor shows the saved round: it waits for a full round (#485)', async () => {
+		const s = savedSetup();
+		s.server.putTyped('cards', cardAt('a', 1, '2026-01-01T00:00:00Z'));
+		await s.save();
+		s.server.putTyped('cards', cardAt('b', 2, new Date(s.clock.now - 3_000).toISOString()));
+		s.state.home = false;
+		expect(ids((await s.cache.view(WS)).data.cards)).toEqual(['a', 'b']);
+		expect(s.state.reads).toBe(0);
+		expect(s.server.log[0]).not.toContain('since=');
+	});
+
+	it('a page left from Home before the refresh landed waits for it instead of taking the saved rows (#485)', async () => {
+		const s = savedSetup();
+		s.server.putTyped('cards', cardAt('a', 1, '2026-01-01T00:00:00Z'));
+		await s.save();
+		s.server.putTyped('cards', cardAt('b', 2, new Date(s.clock.now - 3_000).toISOString()));
+		let answer: () => void = () => undefined;
+		s.state.hold = new Promise<void>((resolve) => (answer = resolve));
+		expect(ids((await s.cache.view(WS)).data.cards)).toEqual(['a']);
+		s.state.home = false;
+		const away = s.cache.view(WS);
+		answer();
+		expect(ids((await away).data.cards)).toEqual(['a', 'b']);
+		// Once the server's round is stored, the rows are served at once everywhere.
+		expect(ids((await s.cache.view(WS)).data.cards)).toEqual(['a', 'b']);
+	});
+
+	it('away from Home a failed refresh still serves the saved rows (offline) and reports it', async () => {
+		const failures: number[] = [];
+		const s = savedSetup({ onRefreshFailed: (workspaceId) => failures.push(workspaceId) });
+		s.server.putTyped('cards', cardAt('a', 1, '2026-01-01T00:00:00Z'));
+		await s.save();
+		s.state.fail = true;
+		expect(ids((await s.cache.view(WS)).data.cards)).toEqual(['a']);
+		await settle();
+		s.state.home = false;
+		expect(ids((await s.cache.view(WS)).data.cards)).toEqual(['a']);
+		expect(failures).toEqual([WS, WS]);
 	});
 
 	it('a saved round read after the session ended is not held', async () => {

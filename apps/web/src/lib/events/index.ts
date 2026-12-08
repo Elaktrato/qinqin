@@ -89,6 +89,8 @@ export interface EventLogDeps {
 	onRefresh?(workspaceId: number, ok: boolean): void;
 	/** The worker's saved pages (#485): a workspace's first read answers with the saved log and reloads behind it. */
 	saved?: Pick<SavedCopies, 'get'> | null;
+	/** Whether a first read may take the saved log (#485), asked at that read; absent: always. Elsewhere it loads. */
+	savedFirst?: () => boolean;
 }
 
 /** savedLog: the whole saved log of a workspace, or undefined when a page of it is not saved. */
@@ -144,7 +146,12 @@ export class EventLog {
 						if (!this.#disposed) deps.onRefresh?.(workspaceId, true);
 					}
 				},
-				...(saved ? { saved: (workspaceId: number) => savedLog(saved, workspaceId) } : {})
+				...(saved
+					? {
+							saved: async (workspaceId: number) =>
+								deps.savedFirst === undefined || deps.savedFirst() ? savedLog(saved, workspaceId) : undefined
+						}
+					: {})
 			}
 		);
 	}

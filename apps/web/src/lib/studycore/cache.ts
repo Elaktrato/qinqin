@@ -69,6 +69,12 @@ export interface StudyCacheDeps {
 	 * reads a delta from its cursor behind it, as for a held slot (stale-while-revalidate).
 	 */
 	saved?: (workspaceId: number) => Promise<StudyRound | undefined>;
+	/**
+	 * Whether a read may be answered with the saved round (#485), asked at each read; absent: always. Home's readers
+	 * hear the refresh behind it (onChange); a page that reads once does not, so elsewhere the saved round is neither
+	 * read nor served: the read waits for the server, with the saved rows only as the fallback when it fails.
+	 */
+	savedFirst?: () => boolean;
 }
 
 interface Slot {
@@ -94,6 +100,8 @@ interface Slot {
 	/** The read of the saved round in progress; `restoreTried` once it ended (it is read once per slot). */
 	restoring: Promise<void> | null;
 	restoreTried: boolean;
+	/** The rows are the saved round: no round from the server was stored yet. */
+	restored: boolean;
 }
 
 type Kind = 'full' | 'delta';
@@ -126,14 +134,16 @@ export class StudyCache {
 	 */
 	async view(workspaceId: number, opts: { force?: boolean; full?: boolean; current?: boolean; newRound?: boolean } = {}): Promise<StudyView> {
 		const slot = this.#slot(workspaceId);
-		if (slot.rows === null && !slot.restoreTried && this.#deps.saved !== undefined) {
+		const savedFirst = this.#deps.savedFirst?.() ?? true;
+		if (slot.rows === null && !slot.restoreTried && this.#deps.saved !== undefined && savedFirst) {
 			slot.restoring ??= this.#restore(workspaceId, slot, this.#deps.saved);
 			await slot.restoring;
 		}
 		const now = this.#deps.now();
 		const generation = this.#generation;
 		const fresh = now - slot.readAt < this.#freshMs;
-		const waits = slot.rows === null || opts.force === true || opts.full === true || slot.stale;
+		// Saved rows are served only where the reader hears the refresh behind them (savedFirst).
+		const waits = slot.rows === null || opts.force === true || opts.full === true || slot.stale || (slot.restored && !savedFirst);
 		if (!waits && (fresh || opts.current !== true)) {
 			if (!fresh && slot.inFlight === null) {
 				// Stale-while-revalidate: the held rows now, the refresh behind them.
@@ -183,6 +193,7 @@ export class StudyCache {
 			slot.readAt = Number.NEGATIVE_INFINITY;
 			slot.fullAt = this.#deps.now();
 			slot.pages = round.pages;
+			slot.restored = true;
 			slot.version++;
 		} catch {
 			// No usable copy: the first read waits for the server as before.
@@ -314,7 +325,8 @@ export class StudyCache {
 				writtenDuringRound: null,
 				followUp: undefined,
 				restoring: null,
-				restoreTried: false
+				restoreTried: false,
+				restored: false
 			};
 			this.#slots.set(workspaceId, slot);
 		}
@@ -371,6 +383,7 @@ export class StudyCache {
 			}
 			if (!current()) return viewOf(rows);
 			slot.rows = rows;
+			slot.restored = false;
 			slot.cursor = round.cursor;
 			slot.readAt = this.#deps.now();
 			if (slot.staleMarks === marks) slot.stale = false;

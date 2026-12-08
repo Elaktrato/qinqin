@@ -112,6 +112,9 @@ export class Session {
 		const { api, local, session, now } = deps;
 		// The worker's saved copies of this session (#485): the first reads show them, the answers replace them.
 		const saved = deps.saved ?? null;
+		// The study rows and the log are shown from the saved copies on Home only, whose widgets hear the refresh
+		// behind them; a page that reads them once (the card browser, an entry) waits for the server instead.
+		const savedFirst = (): boolean => (deps.path?.() ?? '/') === '/';
 		this.features = new FeatureSwitches({ api, alive: () => this.alive, saved });
 		this.offlineDictionaries = new OfflineDictionaries(browserOfflineDeps(deps.indexedDB ?? null));
 		this.onDispose(() => this.offlineDictionaries.dispose());
@@ -133,7 +136,8 @@ export class Session {
 			onRefresh: (workspaceId, ok) => {
 				if (this.#alive) this.study.refresh.record('log', workspaceId, ok);
 			},
-			saved
+			saved,
+			savedFirst
 		});
 		this.onDispose(() => this.events.dispose());
 		this.workspaces = new Workspaces({
@@ -192,7 +196,8 @@ export class Session {
 			alive: () => this.alive,
 			outbox: this.outbox,
 			events: this.events,
-			saved
+			saved,
+			savedFirst
 		});
 		this.setups = new StudySetups({
 			load: (ws) => keyedData(ws, api).find(STUDY_SETUP_KEY),

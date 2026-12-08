@@ -51,6 +51,8 @@ export interface AppDeps {
 	 * them. Null or absent: nothing saved is read (tests, no Cache Storage).
 	 */
 	saved?: SavedCopies | null;
+	/** The page's path (location.pathname); absent outside a browser. */
+	path?(): string;
 }
 
 /** webStorage: a Web Storage area, or null where it is missing or access throws. */
@@ -91,6 +93,7 @@ export function browserDeps(): AppDeps {
 		indexedDB: webIndexedDB(),
 		online: () => typeof navigator === 'undefined' || navigator.onLine !== false,
 		worker: browserRegistrationEnv(),
-		saved: browserSavedCopies()
+		saved: browserSavedCopies(),
+		path: () => (typeof location === 'undefined' ? '/' : location.pathname)
 	};
 }
