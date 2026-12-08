@@ -88,3 +88,18 @@ order, under its name, with no "Show n more" fold (sensitive senses keep theirs)
 None of the baselines in `apps/web/e2e/screenshots/baselines` shows a popup with several dictionaries or a card back
 with a short-meanings pack, so none should change. A card back whose entry has a rich (Yomitan) sense would, but the
 baselines install no Yomitan dictionary.
+
+## Execution record
+
+- Red first: the five new `display.json` cases failed in Go and web before the rule changed; the sensitive-only
+  dictionary group test, the popup's `firstVisible`/`dictionaryStart` tests, `cardDictionaries`/`cardSenses`, the hide
+  settings and rich content on cards, the reverse front in the order, the card workspace's view on VocabCard and the
+  writing prompt's order all failed before their change; green after.
+- The popup's existing DOM tests (`EntryCard.dom.test.ts`: "shows everything by default", the lighter style's two
+  numbered senses; `EntryCard.prefs.dom.test.ts`: the first meaning from the first dictionary) changed with the
+  popup ruling: the second dictionary is behind "Show n more senses". Revealing hidden dictionaries now shows every
+  sense at once (no second button), so that test is unchanged.
+- `server/internal/api/sense_display_internal_test.go` "ListGlossesWithAShortSense": search hits list the
+  dictionaries in stored order (the short dictionary second); the one gloss stays the short one.
+- Local: full `apps/web` vitest (1205 files, 21,622 tests) and `npm run check` green; Go `lexicon`, `sentences`,
+  `api`, `counters`, `dict` green; `node --test scripts/` green. The e2e case was type-checked (`tsc -p e2e`), not run.

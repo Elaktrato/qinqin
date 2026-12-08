@@ -349,7 +349,7 @@ describe('cardDictionaries (#503)', () => {
 		const current = ws(1, { dictionaryOrder: [9] });
 		const view = cardDictionaries([current, own], 2, current);
 		expect(view.order).toEqual([5]);
-		expect([...view.hidden]).toEqual([7]);
+		expect([...(view.hidden ?? [])]).toEqual([7]);
 		expect([...view.lookupHidden]).toEqual([8]);
 		expect(cardDictionaries([current, own], null, current).order).toEqual([9]);
 		expect(cardDictionaries([current], 4, current).order).toEqual([9]);
