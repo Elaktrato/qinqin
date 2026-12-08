@@ -22,6 +22,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   once ("≈ N5", not "≈ N5 · ≈ N5"); the course page's koi swim in their own band at the end of the page instead of
   behind its text; and a level deck whose words are all in your decks makes Study this level the main button and
   says so.
+- **Android emulator job: Chromium's error page no longer passes as the app.** When the WebView showed "Webpage not
+  available … net::ERR_EMPTY_RESPONSE" (chrome-error://) instead of the app, the driver's start and render checks
+  took its text for the app, and the run showed several confusing step failures (among them "Cannot read properties
+  of undefined (reading 'getRegistrations')"). That step now fails once, saying the WebView showed Chromium's error
+  page instead of the app, not served by the service worker; the service worker probes answer on such a page.
 
 ## Upgrading
 

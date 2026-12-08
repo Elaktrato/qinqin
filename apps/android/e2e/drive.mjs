@@ -29,6 +29,7 @@ import { join, resolve } from 'node:path';
 import { PKG, OUT, Recorder, adb, relaunches, appPid, connectPage, gmsSettled, logcatTail, screenshot, sleep, startRelaunchWatch, waitFor, waitForPage } from './lib.mjs';
 import { appSessionToken, strokesPack } from './suites/common.mjs';
 import { showsApp, statusBarBottom, windowChrome } from './chrome.mjs';
+import { SW_STATE, WHERE, errorPage } from './diagnose.mjs';
 import * as core from './suites/core.mjs';
 import * as pages from './suites/pages.mjs';
 import * as ime from './suites/ime.mjs';
@@ -189,10 +190,16 @@ const MEASURE = `(async () => {
 	if (indexedDB.databases) out.idb = (await indexedDB.databases()).map((d) => d.name);
 	return out;
 })()`;
-const SW_STATE = `(async () => {
-	const regs = await navigator.serviceWorker.getRegistrations();
-	return { secure: isSecureContext, controller: !!navigator.serviceWorker.controller, registrations: regs.map((r) => ({ scope: r.scope, active: r.active && r.active.state })), ua: navigator.userAgent, onLine: navigator.onLine };
-})()`;
+/**
+ * rendered: waits until the attached page has text, then fails at once if that page is Chromium's error page
+ * (chrome-error://, diagnose.mjs errorPage): its "Webpage not available" text is not the app, and a load the worker
+ * did not answer is one clear failure here instead of confusing failures in the steps after it.
+ */
+async function rendered(cdp, what, minText, timeout) {
+	await waitFor(what, async () => (await bodyText(cdp)).trim().length > minText, { timeout });
+	const error = errorPage(await cdp.eval(WHERE));
+	if (error) throw new Error(error);
+}
 const FILL = (cap, chunk) => `(async () => {
 	const c = await caches.open('e2e-fill'); const buf = new Uint8Array(${chunk} * 1048576).fill(7);
 	let written = 0, error = null;
@@ -227,7 +234,7 @@ async function coldStart(label) {
 	await sleep(1500);
 	const l = launch();
 	const cdp = await connectPage(ORIGIN + '/', { timeout: 90_000 });
-	await waitFor('the app to render', async () => (await bodyText(cdp)).trim().length > 40, { timeout: 60_000 });
+	await rendered(cdp, 'the app to render', 40, 60_000);
 	const renderMs = Date.now() - l.t0;
 	num[`coldStart_${label}`] = { amStartTotalMs: l.totalTimeMs, amStartWaitMs: l.waitTimeMs, toRenderedPageMs: renderMs };
 	return { cdp, ...l, renderMs };
@@ -252,7 +259,7 @@ async function reattach() {
 	// The relaunch may have changed the page (the first-run screen instead of the server, or the other way round):
 	// whichever of the two appears first is attached, the page in use preferred.
 	cdp = await connectPage([was, ...[ORIGIN + '/', FIRST_RUN].filter((p) => p !== was)], { timeout: 60_000 });
-	await waitFor('the page to render', async () => (await bodyText(cdp)).trim().length > 20, { timeout: 45_000 });
+	await rendered(cdp, 'the page to render', 20, 45_000);
 	num.recoveries = (num.recoveries || 0) + 1;
 }
 
@@ -394,7 +401,7 @@ async function main() {
 	if (rec.failed) return;
 
 	await rec.step('web app: loads on the server origin, Capacitor bridge present, secure context', async () => {
-		await waitFor('the web app', async () => (await bodyText(cdp)).trim().length > 20, { timeout: 60_000 });
+		await rendered(cdp, 'the web app', 20, 60_000);
 		screenshot('03-web-app');
 		const r = await cdp.eval(`({ native: window.Capacitor?.isNativePlatform?.() === true, shell: typeof window.Capacitor?.Plugins?.QinqinShell, app: typeof window.Capacitor?.Plugins?.App, secure: isSecureContext, url: location.href })`);
 		if (!r.native || !r.secure) throw new Error(JSON.stringify(r));
@@ -407,7 +414,7 @@ async function main() {
 			cdp?.close();
 			launch();
 			cdp = await connectPage(ORIGIN + '/', { timeout: 90_000 });
-			await waitFor('the web app', async () => (await bodyText(cdp)).trim().length > 20, { timeout: 60_000 });
+			await rendered(cdp, 'the web app', 20, 60_000);
 		})
 	);
 	if (rec.failed) return;
@@ -517,7 +524,7 @@ async function shellSuite() {
 				cdp.close();
 				launch();
 				cdp = await connectPage(ORIGIN + '/', { timeout: 90_000 });
-				await waitFor('the app to render', async () => (await bodyText(cdp)).trim().length > 40, { timeout: 60_000 });
+				await rendered(cdp, 'the app to render', 40, 60_000);
 				base = cancelCalls();
 			}
 			// No cancelAll within 40 s of a page load means none is coming.
