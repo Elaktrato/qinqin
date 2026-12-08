@@ -15,6 +15,7 @@ vi.mock('#lib/writing/strokeData.ts', () => ({
 import WritingCard from './WritingCard.svelte';
 import CardHarness from '../face/testing/CardHarness.svelte';
 import padSource from './WritingPad.svelte?raw';
+import source from './WritingCard.svelte?raw';
 import { loadStrokeData } from '#lib/writing/strokeData.ts';
 
 let ctx: TestContext = testContext();
@@ -76,6 +77,22 @@ describe('WritingCard on the open page (#101)', () => {
 		});
 		const answer = document.querySelector('.face-answer')!;
 		expect(answer.textContent).toContain('The character is 你.');
+	});
+
+	it('the Hint button and the character dots share one row above the pad, so the pad gets the height (#486)', async () => {
+		const props = { item, entry, chars: ['你', '好'], done: false, onDone: vi.fn() };
+		render(CardHarness, { props: { card: WritingCard, cardProps: props, kindLabel: 'Write', hintPlan: { always: [], onRequest: ['reading'] } }, context: ctx.context });
+		await waitFor(() => expect(screen.getByRole('img')).toBeTruthy());
+		const hint = screen.getByRole('button', { name: 'Hint' });
+		const dots = screen.getByRole('list', { name: 'Characters' });
+		const row = hint.closest('.work-head');
+		expect(row).not.toBeNull();
+		expect(dots.closest('.work-head')).toBe(row);
+		const pad = document.querySelector('.pad-wrap')!;
+		expect(row!.compareDocumentPosition(pad) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		expect(source).toMatch(/\.work-head\s*\{[^}]*display:\s*flex/);
+		// The pad refits when the face's tags change size (lib/writing/padSize.ts `watch`).
+		expect(source).toMatch(/watch:\s*\(node: HTMLElement\) => \[node\.closest\('\.study-face'\)\?\.querySelector\('\.face-head'\)\]/);
 	});
 
 	it('the stroke hint is a secondary button in the work area', async () => {
