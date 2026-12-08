@@ -194,6 +194,11 @@ describe('the entry header and main column (#104)', () => {
 		expect(within(header).getByText(/HSK/)).toBeTruthy();
 		expect(within(header).getByText('Word')).toBeTruthy();
 		expect(within(header).getByRole('button', { name: 'Add to deck' })).toBeTruthy();
+		// Edit is a link styled as the plain button its siblings are, not a bare underlined link.
+		const edit = within(header).getByRole('link', { name: 'Edit' });
+		expect(edit.getAttribute('href')).toBe('/entry/5?edit=1');
+		expect(edit.classList.contains('button')).toBe(true);
+		expect(edit.classList.contains('plain')).toBe(true);
 	});
 
 	it('puts meanings before examples before related', async () => {

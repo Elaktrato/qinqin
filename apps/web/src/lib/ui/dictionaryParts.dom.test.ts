@@ -80,6 +80,10 @@ describe('PartsTree', () => {
 		// A part without a link is an image, still named.
 		expect(screen.getByRole('img', { name: '口, mouth' })).toBeTruthy();
 		expect(screen.getAllByRole('list')).toHaveLength(2);
+		// The tree sits in its own box (the group), which scrolls a wide tree instead of widening the page.
+		const group = screen.getByRole('group', { name: 'Parts of 故' });
+		expect(group.classList.contains('parts-tree')).toBe(true);
+		expect(group.querySelector(':scope > .tree > .level')).not.toBeNull();
 	});
 });
 

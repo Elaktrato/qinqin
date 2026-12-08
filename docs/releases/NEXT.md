@@ -16,6 +16,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   "Something went wrong on this page", with Reload and a link Home, and the server log gets one line naming the
   page's route and the error (no address, no account, nothing you were studying); see
   [Troubleshooting](https://github.com/Elaktrato/qinqin/wiki/Troubleshooting).
+- **Entry page: a wide parts tree widened the page.** A character with many parts (群) laid its parts out in one row
+  that ran past the column and made the whole page scroll sideways. The tree now scrolls inside its own box, with
+  its connector lines intact, and the page keeps its width on a desktop and a phone. In the entry's action row, Edit
+  now looks like the buttons beside it instead of a small underlined link.
 
 ## Upgrading
 

@@ -609,7 +609,7 @@
 					<Button variant="plain" aria-pressed={known} busy={knownBusy} onclick={() => void toggleKnown()}>{t('entry.known.mark')}</Button>
 				{/if}
 				{#if !editing}
-					<a class="edit" href={`/entry/${entry.id}?edit=1`}>{t('entry.page.edit')}</a>
+					<Button variant="plain" href={`/entry/${entry.id}?edit=1`}>{t('entry.page.edit')}</Button>
 				{/if}
 				<ShareButton text={entryShareText(entry)} label={t('entry.page.shareLabel')} />
 			</div>
@@ -868,14 +868,6 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--space-3);
-	}
-
-	.edit {
-		font-size: var(--font-size-label);
-		padding: var(--space-1) 0;
-		text-decoration: none;
-		color: var(--text);
-		box-shadow: inset 0 -1px 0 var(--line);
 	}
 
 	.entry-view {
