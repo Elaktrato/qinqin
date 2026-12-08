@@ -16,6 +16,7 @@ import { UTC_CONTEXT } from './studyContext';
 import { getStudyData, loadStudyData } from './data';
 import { cardRow, type CardRow } from './rows';
 import type { StudyCard } from './types';
+import versions from '../../../../../docs/contracts/sync/push-versions.json';
 
 const WS = 7;
 const ENTRY = 1201;
@@ -185,6 +186,86 @@ describe('a card added while the server cannot be reached', () => {
 		await ctx.session.outbox.flush();
 		expect(pushes).toBe(2);
 		expect(storedCard()!.deckIds).toEqual(['d3', 'd1']);
+		expect(ctx.session.outbox.pendingCount(1)).toBe(0);
+	});
+
+	// docs/contracts/sync/push-versions.json `race` (contract 159): the write lands after the flush's pull, in the same
+	// second, before its push. Without the version check the push won as a plain last write and the write was lost.
+	it('the same word added on another device between the flush pull and its push, in the same second: merged after the read again', async () => {
+		const { race } = versions;
+		await getStudyData(ctx.session.study, WS);
+		offline = true;
+		await addCard(ctx.session.study, WS, ENTRY, { deckIds: race.queued.deckIds });
+		offline = false;
+		const answer = server.fetch;
+		let pushes = 0;
+		const pullSeconds: number[] = [];
+		vi.mocked(fetch).mockImplementation(async (input, init) => {
+			if (String(input).startsWith('/api/sync/pull')) pullSeconds.push(Math.floor(clock / 1000));
+			if (String(input) === '/api/sync/push' && pushes++ === 0) {
+				// The other device's add reaches the server now: after the pull, in that pull's second, before this push.
+				expect(Math.floor(clock / 1000)).toBe(pullSeconds.at(-1));
+				server.putTyped('cards', serverCard({ deckIds: race.between.deckIds }, new Date(clock).toISOString()));
+			}
+			return answer(input, init);
+		});
+		await ctx.session.outbox.flush();
+		expect(pushes).toBe(race.expect.pushes);
+		expect(server.typedRows('cards', WS)).toHaveLength(1);
+		expect(storedCard()!.deckIds).toEqual(race.expect.deckIds);
+		expect(storedCard()!.version).toBe(race.expect.version);
+		expect(ctx.session.outbox.pendingCount(1)).toBe(0);
+	});
+
+	it('another device writes before every push: merged again three times, then kept for the next flush, nothing overwritten', async () => {
+		await getStudyData(ctx.session.study, WS);
+		offline = true;
+		await addCard(ctx.session.study, WS, ENTRY, { deckIds: ['d1'] });
+		offline = false;
+		const answer = server.fetch;
+		let pushes = 0;
+		let busy = true;
+		vi.mocked(fetch).mockImplementation(async (input, init) => {
+			if (busy && String(input) === '/api/sync/push') {
+				pushes++;
+				const held = storedCard();
+				server.putTyped('cards', { ...serverCard({ deckIds: [`b${pushes}`] }, new Date(clock).toISOString()), version: (held?.version ?? 0) + 1 });
+			}
+			return answer(input, init);
+		});
+		await ctx.session.outbox.flush();
+		expect(pushes).toBe(4);
+		expect(storedCard()).toMatchObject({ deckIds: ['b4'], version: 4 });
+		expect(ctx.session.outbox.pendingCount(1)).toBe(1);
+
+		// The other device stops; the next flush merges with its last write.
+		busy = false;
+		await ctx.session.outbox.flush();
+		expect(storedCard()).toMatchObject({ deckIds: ['b4', 'd1'], version: 5 });
+		expect(ctx.session.outbox.pendingCount(1)).toBe(0);
+	});
+
+	it('a card this tab wrote online, changed offline later: the flush reads its server version and sends the change', async () => {
+		await getStudyData(ctx.session.study, WS);
+		await addCard(ctx.session.study, WS, ENTRY, { deckIds: ['d1'] });
+		expect(storedCard()!.version).toBe(1);
+		// The server stamps its write stamp to the second (this stand-in keeps the pushed stamp): the pulled copy is then
+		// older than the tab's own, so the tab keeps holding its write, whose server version it does not know.
+		const landed = storedCard()!;
+		server.putTyped('cards', { ...landed, updatedAt: new Date(Math.floor(Date.parse(landed.updatedAt) / 1000) * 1000).toISOString() });
+		clock += 2_000;
+		await ctx.session.study.cache.view(WS, { force: true });
+		expect(ctx.session.study.cache.heldRow(WS, `cards:c-vocab-${ENTRY}`)?.version).toBe(0);
+		// Later the change is made offline.
+		clock += 120_000;
+		offline = true;
+		await suspendCards(ctx.session.study, WS, [`c-vocab-${ENTRY}`]);
+		offline = false;
+		posted = [];
+		await ctx.session.outbox.flush();
+		expect(posted).toEqual(['push']);
+		expect(storedCard()).toMatchObject({ deckIds: ['d1'], version: 2 });
+		expect(storedCard()!.extra.suspended).toBeDefined();
 		expect(ctx.session.outbox.pendingCount(1)).toBe(0);
 	});
 

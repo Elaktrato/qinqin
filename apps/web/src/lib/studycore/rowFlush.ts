@@ -10,9 +10,13 @@
 // decision's pull starts at least SETTLE_MS after the moment it must cover (contract `reads`): the flush's start for the
 // first decision on a row that is not a deletion, and the arrival of the answer after a skipped push. The wait is at
 // most a second per pull and happens only while queued card writes are sent and the server answers: a flush first
-// pulls at once, so an unreachable server stops it without a wait. What it cannot close: a write that lands
-// between the pull and the push in the same second is not seen and loses to the push as a plain last write (the server
-// compares edit times to the second); see the plan's record of the #455 follow-ups.
+// pulls at once, so an unreachable server stops it without a wait.
+//
+// A write that lands between the pull and the push (in the same second, which the pull cannot see) is not
+// overwritten: every push carries a version check (contract 159, docs/contracts/sync/push-versions.json, `baseVersions`)
+// naming the server version of the row the decision was made on (null: none), and the server skips the row when its
+// version moved since. The skip is read and merged again like any other. A held row of version 0 is one this tab wrote,
+// whose server version it does not know: a round from scratch reads it before the decision.
 
 import type { PushResult } from '#lib/sync/push.ts';
 import { skippedOf } from '#lib/sync/push.ts';
@@ -71,12 +75,15 @@ interface Pulled {
 	readAt: number | null;
 }
 
-/** pullNow reads the workspace's rows with a round of its own. false: no answer, stop the flush. */
-async function pullNow(deps: RowFlushDeps, workspaceId: number, pulled: Pulled): Promise<boolean> {
+/**
+ * pullNow reads the workspace's rows with a round of its own (`full`: from scratch, every row with its server
+ * version). false: no answer, stop the flush.
+ */
+async function pullNow(deps: RowFlushDeps, workspaceId: number, pulled: Pulled, full = false): Promise<boolean> {
 	if (!deps.study.deps.alive()) return false;
 	pulled.readAt = deps.now();
 	try {
-		await deps.study.cache.view(workspaceId, { force: true, newRound: true });
+		await deps.study.cache.view(workspaceId, full ? { force: true, newRound: true, full: true } : { force: true, newRound: true });
 	} catch {
 		return false;
 	}
@@ -110,12 +117,21 @@ async function flushOne(deps: RowFlushDeps, item: RowItem, pulled: Pulled, start
 	for (let attempt = 0; attempt <= REMERGES; attempt++) {
 		if (!study.deps.alive()) return 'stop';
 		if (!(await pullCovering(deps, queued.workspaceId, pulled, moment))) return 'stop';
-		const decision = decideRow(queued, serverRow(study, queued), deps.now());
+		let server = serverRow(study, queued);
+		// Version 0: a row this tab wrote, held as it sent it; a delta need not bring the server's copy back over it
+		// (the server's stamp is to the second). A round from scratch reads its version.
+		if (server !== null && server.version === 0) {
+			if (!(await pullNow(deps, queued.workspaceId, pulled, true))) return 'stop';
+			server = serverRow(study, queued);
+		}
+		const decision = decideRow(queued, server, deps.now());
 		if (decision.action === 'done') return 'done';
 		if (decision.action === 'drop') return 'deleted';
+		// The version check (contract 159): the push applies only while the server's row is still the one decided on.
+		const check = { collection: queued.collection, workspaceId: queued.workspaceId, id: identity, version: server === null ? null : server.version };
 		let result: PushResult;
 		try {
-			result = await deps.send({ [queued.collection]: [decision.row] });
+			result = await deps.send({ [queued.collection]: [decision.row], baseVersions: [check] });
 		} catch (err) {
 			return isPermanentFailure(err) ? 'refused' : 'stop';
 		}

@@ -2,7 +2,8 @@
 // `fetch` replacement: the paged pull v2 (docs/contracts/sync/: rounds,
 // `until` truncated to the second, cursors 30 s before it, tombstones with a
 // `since`), the push with last-write-wins on the edit time (second
-// precision, docs/contracts/study/lww.json) and the keyed row routes.
+// precision, docs/contracts/study/lww.json) and its version checks
+// (docs/contracts/sync/push-versions.json) and the keyed row routes.
 // It counts every request by kind, so tests can pin how many requests a read
 // or a write costs. It is not the server: shapes are the contract's, the
 // edge cases (limits, 413, refused keys) are not modelled.
@@ -269,6 +270,12 @@ export class StudyServer {
 		// The rows not applied, as the answer names them (contract 158).
 		const skippedRows: { collection: string; id: string }[] = [];
 		const nowMs = this.now();
+		// The version checks (docs/contracts/sync/push-versions.json, contract 159): a typed row named here applies only
+		// while the stored row is still that version (null: none stored). The 400s of a malformed check are not modelled.
+		const checks = new Map<string, number | null>();
+		for (const check of (body.baseVersions as Obj[] | undefined) ?? []) {
+			checks.set(`${check.collection as string}:${check.workspaceId as number}:${check.id as string}`, check.version as number | null);
+		}
 		for (const collection of STUDY_COLLECTIONS) {
 			for (const raw of (body[collection] as Obj[] | undefined) ?? []) {
 				const row = parseRow(collection, { version: 1, deletedAt: null, ...raw });
@@ -277,6 +284,11 @@ export class StudyServer {
 				const stored = this.typed.get(id);
 				const deleted = typeof raw.deletedAt === 'string';
 				const edited = Math.min(nowMs, Date.parse(deleted ? (raw.deletedAt as string) : row.updatedAt));
+				if (checks.has(id) && checks.get(id) !== (stored?.version ?? null)) {
+					skipped++;
+					skippedRows.push({ collection, id: identityOf(collection, row) });
+					continue;
+				}
 				if (deleted && (stored === undefined || stored.deletedAt !== null)) {
 					skipped++;
 					skippedRows.push({ collection, id: identityOf(collection, row) });
