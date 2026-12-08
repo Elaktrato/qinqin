@@ -1,5 +1,6 @@
-// The emulator check of #283: no window title ("qinqin") or action bar above the web app. Pure, so it is
-// unit-tested (chrome.test.mjs); the driver feeds it a `uiautomator dump` and `dumpsys window`.
+// The emulator check of #283: no window title ("qinqin") or action bar above the web app, and (#483) nothing the page
+// pins to the bottom under the phone's navigation bar. Pure, so it is unit-tested (chrome.test.mjs); the driver feeds
+// it a `uiautomator dump`, `dumpsys window` and the page's boxes.
 //
 // Where the WebView may start: Capacitor's SystemBars plugin lets the page paint under the status bar (WebView at
 // y = 0, the page clears the bars with env(safe-area-inset-*)) only on WebView 140+ with `viewport-fit=cover`
@@ -83,4 +84,32 @@ export function windowChrome(xml, pkg, barBottom) {
 	else if (barBottom === null || barBottom === undefined) reason = 'the status bar height is unknown';
 	else if (webViewTop > barBottom) reason = `the WebView starts ${webViewTop - barBottom} px below the status bar`;
 	return { ok: reason === '', webViewTop, statusBarBottom: barBottom ?? null, titles, reason };
+}
+
+/**
+ * navigationBarTop: the top edge, in px, of the navigation bar along the bottom of the screen (the gesture handle's
+ * strip or the 3-button bar), from `dumpsys window` (`type=navigationBars frame=[0,2337][1080,2400] visible=true`,
+ * before Android 12 `type=ITYPE_NAVIGATION_BAR`). Null when the dump has none at the bottom (hidden, or on the side).
+ */
+export function navigationBarTop(dumpsys) {
+	let best = null;
+	for (const m of dumpsys.matchAll(/type=(?:navigationBars|ITYPE_NAVIGATION_BAR)\b[^\n]*?frame=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]([^\n]*)/g)) {
+		const [left, top, right, bottom] = [+m[1], +m[2], +m[3], +m[4]];
+		if (/visible=false/.test(m[5])) continue;
+		if (top <= 0 || bottom <= top || right - left <= bottom - top) continue; // a band along the bottom edge only
+		if (best === null || top < best) best = top;
+	}
+	return best;
+}
+
+/**
+ * underNavigationBar (#483): the page boxes (`{ name, y, h }`, CSS px of the viewport) whose bottom edge reaches into
+ * the navigation bar on screen, as `<name>: bottom <px> > <navTop>`. `cal` is calibrate()'s CSS-to-screen mapping;
+ * half a CSS pixel of rounding is allowed.
+ */
+export function underNavigationBar(boxes, cal, navTop) {
+	return boxes
+		.map((b) => ({ name: b.name, bottom: Math.round(cal.oy + (b.y + b.h) * cal.dpr) }))
+		.filter((b) => b.bottom > navTop + cal.dpr / 2)
+		.map((b) => `${b.name}: bottom ${b.bottom} > ${navTop}`);
 }

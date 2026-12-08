@@ -387,12 +387,12 @@
 	/* The board's pair at the bottom of the view: sticky above the phone's bottom bar while words are selected. */
 	.selection {
 		position: sticky;
-		bottom: var(--bottom-bar-space, 0);
+		bottom: var(--bottom-bar-space, 0px);
 		display: flex;
 		gap: var(--space-3);
 		align-items: center;
 		margin-top: var(--space-4);
-		padding-block: var(--space-3);
+		padding-block: var(--space-3) calc(var(--space-3) + var(--bottom-safe-pad));
 		background: var(--panel);
 	}
 

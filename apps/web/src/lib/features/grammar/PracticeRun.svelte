@@ -68,7 +68,7 @@
 	// Word order needs the sentence cut into tiles: loaded per exercise, and the tiles of another exercise never show.
 	// No effect writes state the view reads while it runs (#490): when one did (`tokens = null` as the exercise
 	// changed, the results reset as the run changed), Svelte re-ran the view's blocks eagerly inside the flush, and
-	// the finished run's word-order board, already on its way out, reconciled its tile list once more and threw
+	// the word-order board of the exercise just left, already on its way out, reconciled its tiles once more and threw
 	// ("Cannot read properties of undefined (reading 'e')"): SvelteKit's bare 500 page instead of the result.
 	let cut = $state<{ key: string; tokens: string[] } | null>(null);
 	const tokenKey = (ex: Exercise): string => `${attempt}:${index}:${ex.example.id}`;
@@ -278,8 +278,8 @@
 
 	.dock {
 		position: sticky;
-		bottom: 0;
-		padding-block: var(--space-2) var(--space-3);
+		bottom: var(--bottom-bar-space, 0px);
+		padding-block: var(--space-2) calc(var(--space-3) + var(--bottom-safe-pad));
 		background: var(--panel);
 	}
 

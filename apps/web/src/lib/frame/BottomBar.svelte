@@ -110,8 +110,8 @@
 		z-index: calc(var(--layer-float) - 1);
 		box-sizing: border-box;
 		min-height: var(--bottom-bar-height);
-		padding-block-end: env(safe-area-inset-bottom, 0px);
-		padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+		padding-block-end: var(--safe-bottom);
+		padding-inline: var(--safe-left) var(--safe-right);
 		border-top: 1px solid var(--hair);
 		background: var(--chrome);
 		/* The bar fills the band, so its edge is the screen's edge. */
