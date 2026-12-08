@@ -34,36 +34,34 @@ describe('Continue course on Home (#225)', () => {
 		render(CourseWidget, { context: ctx.context });
 		await screen.findByRole('heading', { level: 2, name: 'Test course' });
 		expect(screen.getByText('Start at the very beginning, one short lesson at a time.')).toBeTruthy();
-		expect(screen.getByRole('link', { name: 'Start: Listening' }).getAttribute('href')).toBe('/courses/play/zh-test/sounds/listening');
+		// The start unit has only a listening lesson and no words: not on the path, not counted (#488).
+		expect(screen.getByRole('link', { name: 'Start: Script' }).getAttribute('href')).toBe('/courses/play/zh-test/hello/script');
 		expect(screen.getByRole('link', { name: 'Roadmap' }).getAttribute('href')).toBe('/courses');
-		expect(screen.getByText('0 of 4 units done · 0 of 5 words met')).toBeTruthy();
+		expect(screen.getByText('0 of 3 units done · 0 of 5 words met')).toBeTruthy();
 	});
 
 	it('midway, it names the section and unit and continues at the next lesson', async () => {
 		vi.mocked(loadStudyHistory).mockResolvedValue(
 			history({
-				courseEvents: [
-					ev('1', { kind: 'lesson-finished', unit: 'sounds', lesson: 'listening', score: 1, total: 1, words: [] }),
-					ev('2', { kind: 'lesson-finished', unit: 'hello', lesson: 'script', score: 1, total: 1, words: [] })
-				]
+				courseEvents: [ev('2', { kind: 'lesson-finished', unit: 'hello', lesson: 'script', score: 1, total: 1, words: [] })]
 			})
 		);
 		render(CourseWidget, { context: ctx.context });
 		await screen.findByText('Level 1 · hello');
 		expect(screen.getByRole('link', { name: 'Continue: New words 1' }).getAttribute('href')).toBe('/courses/play/zh-test/hello/words-1');
-		expect(screen.getByText('1 of 4 units done · 0 of 5 words met')).toBeTruthy();
+		expect(screen.getByText('0 of 3 units done · 0 of 5 words met')).toBeTruthy();
 	});
 
 	it('shows the held course at once and follows a new fill the refresh behind brings', async () => {
-		// The held copy (an earlier session): the first unit has no lesson left to start with but "sounds".
+		// The held copy (an earlier session) starts with the script lesson; the new fill has none.
 		ctx.session.caches.courses.lists.set('zh', [info]);
 		ctx.session.caches.courses.courses.set('zh-test', testCourse());
 		const refilled = testCourse();
 		refilled.fill = 'f2';
-		refilled.sections[0].units[0].lessons = [{ id: 'listening-2', kind: 'listening' }];
+		refilled.sections[1].units[0].lessons.shift();
 		vi.mocked(course).mockResolvedValue(refilled);
 		render(CourseWidget, { context: ctx.context });
-		await waitFor(() => expect(screen.getByRole('link', { name: 'Start: Listening' }).getAttribute('href')).toBe('/courses/play/zh-test/sounds/listening-2'));
+		await waitFor(() => expect(screen.getByRole('link', { name: 'Start: New words 1' }).getAttribute('href')).toBe('/courses/play/zh-test/hello/words-1'));
 		expect(course).toHaveBeenCalledTimes(1);
 	});
 
@@ -85,5 +83,27 @@ describe('Continue course on Home (#225)', () => {
 		const again = render(CourseWidget, { context: testContext().context });
 		await new Promise((r) => setTimeout(r, 0));
 		expect(again.container.textContent?.trim()).toBe('');
+	});
+
+	it('with no voice, a listening lesson neither waits as the next step nor keeps its unit open (#488)', async () => {
+		const c = testCourse();
+		const study = c.sections[1].units[1];
+		study.focus = 'listening';
+		study.test = false;
+		study.lessons.push({ id: 'listening', kind: 'listening' });
+		vi.mocked(course).mockResolvedValue(c);
+		vi.mocked(loadStudyHistory).mockResolvedValue(
+			history({
+				courseEvents: [
+					ev('1', { kind: 'unit-test', unit: 'hello', score: 1, total: 1, passed: true, early: false }),
+					ev('2', { kind: 'lesson-finished', unit: 'study', lesson: 'words-1', score: 1, total: 1, words: [] }),
+					ev('3', { kind: 'lesson-finished', unit: 'study', lesson: 'practice', score: 1, total: 1, words: [] })
+				]
+			})
+		);
+		render(CourseWidget, { context: ctx.context });
+		await screen.findByText('Level 2 · money');
+		expect(screen.getByRole('link', { name: 'Continue: New words 1' }).getAttribute('href')).toBe('/courses/play/zh-test/money/words-1');
+		expect(screen.getByText('2 of 3 units done · 0 of 5 words met')).toBeTruthy();
 	});
 });

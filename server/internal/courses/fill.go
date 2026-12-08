@@ -239,9 +239,16 @@ func Fill(c *Course, in Input) Filled {
 				uw = words[i]
 			}
 			f.Counts.Placed += len(uw)
-			fs.Units = append(fs.Units, fillUnit(u, uw, in.Grammar))
+			fu := fillUnit(u, uw, in.Grammar)
+			if len(fu.Lessons) == 0 && !fu.Test {
+				continue // nothing to do in it: not served (#488)
+			}
+			fs.Units = append(fs.Units, fu)
 		}
 		first += len(s.Units)
+		if len(fs.Units) == 0 {
+			continue // every unit was empty
+		}
 		f.Sections = append(f.Sections, fs)
 	}
 	f.Counts.Unplaced = len(f.Unplaced)
@@ -484,7 +491,8 @@ func fillUnit(u Unit, words []candidate, grammar map[string]bool) FilledUnit {
 	if len(words) > 0 {
 		fu.Lessons = append(fu.Lessons, LessonSpec{ID: "practice", Kind: KindPractice})
 	}
-	if u.Focus != "" {
+	// A listening or speaking lesson goes through the unit's words: without words it has nothing to practise (#488).
+	if u.Focus != "" && len(words) > 0 {
 		fu.Lessons = append(fu.Lessons, LessonSpec{ID: u.Focus, Kind: u.Focus})
 	}
 	if u.Text != nil {

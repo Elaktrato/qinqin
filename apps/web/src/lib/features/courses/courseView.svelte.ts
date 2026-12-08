@@ -1,14 +1,16 @@
 // One open course for a page (#222): the workspace's installed courses, the chosen (or named) course and the
 // learner's path state, shown from what is held at once and refreshed behind (#290, Rulings 6–8). The roadmap and the
 // player create one for their lifetime (record 0009); an answer that lands after the session ended changes nothing.
+// `course` is the course as this device shows it (shown.ts, #488): with no voice its listening lessons are left out.
 
-import type { Course, CourseInfo } from '#lib/api/courses.ts';
+import type { Course, CourseInfo, CourseLesson } from '#lib/api/courses.ts';
 import type { Session } from '#lib/context/session.svelte.ts';
 import type { CourseState } from '#lib/studycore/courseProgress.ts';
 import { loadStudyHistory } from '#lib/studycore/data.ts';
 import type { StudyHistory } from '#lib/studycore/types.ts';
 import { chosenCourse, heldCourse, heldCourseList, refreshCourse, refreshCourseList } from './courseData';
 import { courseState } from './progress';
+import { courseVoice, hidesListening, shownCourse } from './shown';
 
 export type CourseViewStatus = 'loading' | 'ready' | 'none' | 'missing' | 'error';
 
@@ -23,6 +25,12 @@ export class CourseView {
 	state = $state.raw<CourseState | null>(null);
 	/** A background refresh failed: what shows is the held copy. */
 	stale = $state(false);
+	/** A voice can speak the course's language here (null until known). */
+	voice = $state<boolean | null>(null);
+	/** Listening lessons are left out for want of a voice (the course page says so once). */
+	listeningHidden = $state(false);
+	/** The course as the server filled it, before shownCourse. */
+	#filled: Course | null = null;
 
 	constructor(session: Session, workspace: { id: number; language: string }, courseId: string | null) {
 		this.#session = session;
@@ -70,12 +78,23 @@ export class CourseView {
 
 	/** reread replays the study history again (after this page wrote progress, marks or cards). */
 	async reread(): Promise<void> {
-		if (this.course !== null) await this.#show(this.course);
+		if (this.#filled !== null) await this.#show(this.#filled);
 	}
 
-	async #show(course: Course): Promise<void> {
+	/** filledLesson: the unit's lesson as the server filled it, also one this device leaves out (null: none). */
+	filledLesson(unit: string, lesson: string): CourseLesson | null {
+		for (const s of this.#filled?.sections ?? []) for (const u of s.units) if (u.id === unit) return u.lessons.find((l) => l.id === lesson) ?? null;
+		return null;
+	}
+
+	async #show(filled: Course): Promise<void> {
 		const history = await loadStudyHistory(this.#session.study, this.#workspace.id);
+		const voice = this.voice ?? (await courseVoice(this.#session, filled.language).catch(() => false));
 		if (!this.#alive()) return;
+		const course = shownCourse(filled, voice);
+		this.#filled = filled;
+		this.voice = voice;
+		this.listeningHidden = hidesListening(filled, voice);
 		this.course = course;
 		this.history = history;
 		this.state = courseState(course, history);

@@ -68,7 +68,7 @@
 	}
 	.floating {
 		position: fixed;
-		inset: auto var(--space-4) calc(var(--space-4) + max(var(--bottom-bar-space, 0px), env(safe-area-inset-bottom, 0px)))
+		inset: auto var(--space-4) calc(var(--space-4) + max(var(--bottom-bar-space, 0px), var(--safe-bottom)))
 			var(--space-4);
 		z-index: var(--layer-float);
 		pointer-events: none;

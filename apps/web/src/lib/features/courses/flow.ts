@@ -43,7 +43,6 @@ export type Step =
 	| { kind: 'grammar'; point: string; available: boolean }
 	| { kind: 'reading' }
 	| { kind: 'say'; word: string }
-	| { kind: 'note'; note: 'noWords' | 'noVoice' }
 	| { kind: 'question'; question: Question };
 
 export interface LessonFlow {
@@ -141,7 +140,10 @@ function infos(keys: readonly string[], info: ReadonlyMap<string, WordInfo>): Wo
 	return keys.map((k) => info.get(k)).filter((w): w is WordInfo => w !== undefined);
 }
 
-/** buildLessonFlow: the steps of one lesson of a unit; null for a unit the course does not have. */
+/**
+ * buildLessonFlow: the steps of one lesson of a unit; null for a unit the course does not have. No steps: nothing to
+ * practise (a practice, listening or speaking lesson without words, a listening lesson without a voice).
+ */
 export function buildLessonFlow(input: FlowInput & { unit: string; lesson: FlowLesson }): LessonFlow | null {
 	const at = findUnit(input.course, input.unit);
 	if (at === null) return null;
@@ -176,7 +178,7 @@ export function buildLessonFlow(input: FlowInput & { unit: string; lesson: FlowL
 		case 'practice': {
 			const metWords = unitWords.filter((w) => input.met.has(w.key));
 			const ws = asked(metWords.length > 0 ? metWords : unitWords);
-			if (ws.length === 0) return { ...none, steps: [{ kind: 'note', note: 'noWords' }] };
+			if (ws.length === 0) return none;
 			const types: ('meaning' | 'form' | 'listen')[] = input.voice ? ['meaning', 'form', 'listen'] : ['meaning', 'form'];
 			const order = shuffleTokens(ws, `${seed}:practice`);
 			const steps: Step[] = [];
@@ -186,14 +188,13 @@ export function buildLessonFlow(input: FlowInput & { unit: string; lesson: FlowL
 			return { ...none, steps };
 		}
 		case 'listening': {
+			// No words, or no voice to speak them: nothing to practise; the path leaves such a lesson out (#488).
 			const ws = unitWords.slice(0, MAX_SOUND_WORDS);
-			if (ws.length === 0) return { ...none, steps: [{ kind: 'note', note: 'noWords' }] };
-			if (!input.voice) return { ...none, steps: [{ kind: 'note', note: 'noVoice' }] };
+			if (ws.length === 0 || !input.voice) return none;
 			return { ...none, steps: ws.map((w, i) => ({ kind: 'question', question: question('listen', w, others, seed, i) })) };
 		}
 		case 'speaking': {
 			const ws = unitWords.slice(0, MAX_SOUND_WORDS);
-			if (ws.length === 0) return { ...none, steps: [{ kind: 'note', note: 'noWords' }] };
 			return { ...none, steps: ws.map((w) => ({ kind: 'say', word: w.key })) };
 		}
 	}

@@ -1,6 +1,6 @@
 // The emulator check of #283: no title or action bar, and the WebView starts at or above the status bar's bottom.
 import { describe, expect, it } from 'vitest';
-import { showsApp, statusBarBottom, windowChrome } from './chrome.mjs';
+import { navigationBarTop, showsApp, statusBarBottom, underNavigationBar, windowChrome } from './chrome.mjs';
 
 const PKG = 'io.github.elaktrato.qinqin';
 const node = (attrs) =>
@@ -78,5 +78,32 @@ describe('windowChrome', () => {
 	it('fails without a WebView, and when the status bar height is unknown', () => {
 		expect(windowChrome(dump(node({})), PKG, bar)).toMatchObject({ ok: false, webViewTop: null, reason: 'no WebView in the dump' });
 		expect(windowChrome(dump(webView(128)), PKG, null)).toMatchObject({ ok: false, reason: 'the status bar height is unknown' });
+	});
+});
+
+describe('navigationBarTop (#483)', () => {
+	it('reads the navigation bar along the bottom from dumpsys window (API 34 and before Android 12)', () => {
+		expect(navigationBarTop(DUMPSYS_34)).toBe(2337);
+		expect(navigationBarTop(DUMPSYS_30)).toBe(2274);
+	});
+	it('ignores a hidden bar and one on the side (landscape)', () => {
+		expect(navigationBarTop('InsetsSource id=5 type=navigationBars frame=[0,2337][1080,2400] visible=false')).toBeNull();
+		expect(navigationBarTop('InsetsSource id=5 type=navigationBars frame=[2274,0][2400,1080] visible=true')).toBeNull();
+		expect(navigationBarTop('nothing here')).toBeNull();
+	});
+});
+
+describe('underNavigationBar (#483)', () => {
+	// Edge to edge on a Pixel 6: the WebView from the top of the screen, 2.625 screen px per CSS px.
+	const cal = { dpr: 2.625, ox: 0, oy: 0 };
+	it('passes a button whose bottom is above the bar (2337 px = 890.3 CSS px)', () => {
+		expect(underNavigationBar([{ name: 'Continue', y: 820, h: 52 }], cal, 2337)).toEqual([]);
+	});
+	it('lists a button that reaches into the bar', () => {
+		expect(underNavigationBar([{ name: 'Continue', y: 860, h: 52 }], cal, 2337)).toEqual(['Continue: bottom 2394 > 2337']);
+	});
+	it('counts where the WebView starts (a WebView padded below the status bar)', () => {
+		expect(underNavigationBar([{ name: 'Good', y: 780, h: 52 }], { ...cal, oy: 128 }, 2337)).toEqual([]);
+		expect(underNavigationBar([{ name: 'Good', y: 840, h: 52 }], { ...cal, oy: 128 }, 2337)).toEqual(['Good: bottom 2470 > 2337']);
 	});
 });
