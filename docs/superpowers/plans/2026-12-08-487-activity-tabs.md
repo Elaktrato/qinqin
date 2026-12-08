@@ -7,8 +7,8 @@ filter row markup and the flashcards widget's header button.
 
 ## What is there
 
-- The activity widget (`lib/activity/ActivityHeatmap.svelte`, on Home through `lib/widgets/ActivityHome.svelte` and on
-  Progress through `lib/stats/manifest.ts`) draws its own row of underline **toggle** tabs (`.filter-tab`, one per
+- The activity widget (`lib/activity/ActivityHeatmap.svelte`, on Home through `lib/widgets/ActivityHome.svelte`; its
+  manifest entry in `lib/stats/manifest.ts` has `surfaces: ['home']`, so Progress shows no heatmap today) draws its own row of underline **toggle** tabs (`.filter-tab`, one per
   activity type the server lists, `aria-pressed`, several on at once: they hide or show a type in the heatmap). The
   server lists every rule (`stats.Rules`, 15 today) whether it has activity or not. The row has `flex-wrap: wrap`: four
   rows at 360 px in Japanese.
@@ -33,7 +33,7 @@ filter row markup and the flashcards widget's header button.
 5. **Flashcards widget**: the header Study button goes; 苦手を練習 and the rest stay. `flashcards.widget.study`
    removed from en/de/ja (notes has no entry) and appended to `docs/contracts/i18n/retired-keys.json`. The DOM test of
    the button goes; the e2e specs that opened the modal through it open it with Home's Study all.
-6. **e2e at 360 px**: the activity widget's tab row is one line and the page has no sideways scroll (phone-width
+6. **e2e at 360 px** (Home; de and ja too): the activity widget's tab row is one line and the page has no sideways scroll (phone-width
    checks). Screenshot baselines that change on purpose are regenerated (listed in the Execution record).
 7. Release note, screenshots before/after (`docs/superpowers/screenshots/487/`).
 
@@ -62,4 +62,18 @@ filter row markup and the flashcards widget's header button.
 
 ## Execution record
 
-(filled in as the work lands)
+- Test first: the new Tabs scroll tests, `scrollRow`, `FilterTabs`, the heatmap's toolbar assertion and the widget's
+  "no Study button" test were run against the base implementation first: 6 Tabs tests failed and the four other files
+  failed to load (`FilterTabs`/`scrollRow` missing), then all passed with the change.
+- Tab rows measured at the Tabs font against a 328 px phone column (labels from en/de/ja): packs (up to 1802 px),
+  mistake notebook (578), admin audit (de 401), admin users (de 351), moderation (de 321), script modes (de 391),
+  Community (ja 327), shared journals (ja 324) overflow or touch the edge; the class assignments and the reader's
+  sources are data-driven. All of these use `scroll`; the reader rail's one-off scrolling CSS gives way to it. Rows
+  that fit (deck tabs, corrections, import, reports, group page, challenges, group feed) keep the wrapping row.
+- Progress has no activity widget today (`surfaces: ['home']`): the e2e checks Home only.
+- The scroll mode is pixel-identical to the wrapping row where the tabs fit: the row's 1px bottom padding reaches over
+  the rail's rule (justified in `sizes.justified.json`). First try (underline at `bottom: 0`, negative margin only)
+  moved the rule 1px and changed the Community baselines; fixed, no baseline changes.
+- Screenshot baselines: none changed (Home's activity and flashcards widgets are below the first screen at both
+  widths; Community's row fits). Before/after shots: `docs/superpowers/screenshots/487/` (ja, 360 px, Day and Night).
+- Size lint: `ActivityHeatmap.svelte` lost literal sizes (baseline lowered: font-size 133, radius 37, spacing 190).

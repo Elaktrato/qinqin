@@ -9,7 +9,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changes
 
-- Home and Progress: the activity widget's types are one row you swipe sideways instead of four wrapped rows; a soft
+- Home: the activity widget's types are one row you swipe sideways instead of four wrapped rows; a soft
   fade at the edge shows there is more, and the arrow keys move between them. Other long tab rows (packs, the mistake
   notebook, the admin filters, the script modes, Community and more) scroll the same way, with the selected tab kept
   in view.
