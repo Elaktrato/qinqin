@@ -12,6 +12,7 @@ import {
 	readingLine,
 	rubyReading,
 	firstVisible,
+	dictionaryLabelShown,
 	senseChips,
 	shownSenses
 } from './entryDisplay';
@@ -182,7 +183,7 @@ describe('shownSenses', () => {
 	});
 });
 
-describe('shownSenses with a short sense (#373)', () => {
+describe('shownSenses with a short sense (#373, #503)', () => {
 	const r = result({
 		senses: [
 			sense({ glosses: ['to meet', 'to encounter'] }),
@@ -191,28 +192,62 @@ describe('shownSenses with a short sense (#373)', () => {
 		]
 	});
 
-	it('shows the short meaning first and the other dictionaries behind "more"', () => {
+	it('keeps the dictionary order: the short meaning sits where its dictionary is, nothing folds', () => {
 		const senses = shownSenses(r);
 		expect(senses.map((s) => [s.dictionaryName, s.glosses, s.folded])).toEqual([
-			['Short meanings', ['to meet'], false],
-			['JMdict', ['to meet', 'to encounter'], true],
-			['JMdict', ['to have (an accident)'], true]
+			['JMdict', ['to meet', 'to encounter'], false],
+			['JMdict', ['to have (an accident)'], false],
+			['Short meanings', ['to meet'], false]
 		]);
-		expect(firstVisible(senses)).toBe(1);
+		// The popup shows the top dictionary's senses; the short meanings follow behind "more".
+		expect(firstVisible(senses)).toBe(2);
 	});
 
-	it('ignores the short sense of a dictionary the workspace hides', () => {
-		const senses = shownSenses(r, new Set([2]));
-		expect(senses.map((s) => [s.dictionaryName, s.folded])).toEqual([
-			['JMdict', false],
-			['JMdict', false],
-			['Short meanings', false]
-		]);
-		expect(firstVisible(senses)).toBe(3);
+	it('comes first when its dictionary is first in the order', () => {
+		const first = result({ senses: [r.senses[2], r.senses[0], r.senses[1]] });
+		const senses = shownSenses(first);
+		expect(senses.map((s) => s.dictionaryName)).toEqual(['Short meanings', 'JMdict', 'JMdict']);
+		expect(firstVisible(senses)).toBe(1);
 	});
 
 	it('shows no chip for the short tag', () => {
 		expect(senseChips(sense({ tags: ['short', 'reading:あう'] }))).toEqual([]);
+	});
+});
+
+describe('shownSenses: the dictionary order wins (#503)', () => {
+	// 好き with a monolingual dictionary set first, JMdict second, the short meanings last.
+	const r = result({
+		senses: [
+			sense({ dictionaryId: 3, dictionaryName: '大辞林', glosses: ['心がひかれること。'] }),
+			sense({ dictionaryId: 1, glosses: ['liked', 'well-liked'] }),
+			sense({ dictionaryId: 1, tags: ['arch'], glosses: ['old meaning'] }),
+			sense({ dictionaryId: 2, dictionaryName: 'Short meanings', tags: ['short'], glosses: ['likeable'] })
+		]
+	});
+
+	it('lists every unit in the order, a minor unit inside its own dictionary', () => {
+		expect(shownSenses(r).map((s) => s.glosses[0])).toEqual(['心がひかれること。', 'liked', 'old meaning', 'likeable']);
+	});
+
+	it('shows only the top dictionary before "more"', () => {
+		expect(firstVisible(shownSenses(r))).toBe(1);
+	});
+
+	it('marks the first sense of each dictionary', () => {
+		expect(shownSenses(r).map((s) => s.dictionaryStart)).toEqual([true, true, false, true]);
+	});
+
+	it('names a dictionary at its first sense only once those shown span several dictionaries', () => {
+		const senses = shownSenses(r);
+		expect(senses.map((_, i) => dictionaryLabelShown(senses, i))).toEqual([true, true, false, true]);
+		const top = senses.slice(0, firstVisible(senses));
+		expect(top.map((_, i) => dictionaryLabelShown(top, i))).toEqual([false]);
+	});
+
+	it('shows at most three of the top dictionary', () => {
+		const many = result({ senses: ['a', 'b', 'c', 'd'].map((g) => sense({ glosses: [g] })) });
+		expect(firstVisible(shownSenses(many))).toBe(3);
 	});
 });
 
