@@ -75,7 +75,7 @@
 			{:else}
 				{#if d.list.length <= 4}
 					<Tabs label={t('groups.class.page.which')} tabs={d.list.map((a) => ({ id: String(a.id), label: titleOf(a) }))}
-						selected={String(current?.id ?? '')} onselect={(id) => (selected = id)} />
+						selected={String(current?.id ?? '')} onselect={(id) => (selected = id)} scroll />
 				{:else}
 					<Select label={t('groups.class.page.which')} value={String(current?.id ?? '')} onchange={(e) => (selected = (e.currentTarget as HTMLSelectElement).value)}
 						options={d.list.map((a) => ({ value: String(a.id), label: titleOf(a) }))} />

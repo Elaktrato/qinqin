@@ -109,7 +109,7 @@
 
 <div class="run">
 	{#if modeTabs.length > 1}
-		<Tabs label={t('scripts.run.modes')} tabs={modeTabs} selected={mode} />
+		<Tabs label={t('scripts.run.modes')} tabs={modeTabs} selected={mode} scroll />
 	{/if}
 
 	{#if blocked}

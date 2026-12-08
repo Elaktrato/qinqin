@@ -61,7 +61,7 @@
 
 <SearchField label={t('admin.users.search')} placeholder={t('admin.users.search')} bind:value={query} autocomplete="off" />
 
-<Tabs label={t('admin.users.filters')} tabs={USER_FILTERS.map((id) => ({ id, label: t(USER_FILTER_KEYS[id]) }))} bind:selected={filter} />
+<Tabs label={t('admin.users.filters')} tabs={USER_FILTERS.map((id) => ({ id, label: t(USER_FILTER_KEYS[id]) }))} bind:selected={filter} scroll />
 
 <p class="notice" role="status">{notice}</p>
 

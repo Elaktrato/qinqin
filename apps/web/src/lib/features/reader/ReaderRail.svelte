@@ -163,6 +163,7 @@
 				selected={active}
 				onselect={(id) => onSelect(id as RailTab)}
 				panel={panel as Snippet<[string]>}
+				scroll
 			/>
 		</div>
 	</Sheet>
@@ -258,12 +259,9 @@
 		white-space: nowrap;
 	}
 
-	/* Five text tabs on one line at phone width: closer, scrolling sideways if need be. */
+	/* Five text tabs on one line at phone width: closer, scrolling sideways if need be (Tabs `scroll`, #487). */
 	.sheet-body :global([role='tablist']) {
-		flex-wrap: nowrap;
 		gap: var(--space-4);
-		overflow-x: auto;
-		scrollbar-width: none;
 	}
 
 	@keyframes rail-panel-in {
