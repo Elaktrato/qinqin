@@ -70,4 +70,13 @@ keyed rows; contract `settings/home-prompts.json`):
 
 ## Execution record
 
-(filled in at the end)
+- Red first: with the new DOM tests and the component still on the old helpers, `LevelCheckOffer.dom.test.ts` failed
+  (9 failed in placement + home); `HomeMilestones.dom.test.ts` failed with HomeMilestones.svelte reverted (no row
+  written on Hide). Green after the change.
+- One mistake of my own on the way: the test rows carried `updatedAt: 't'`, which `readableRow` rightly refuses
+  (the row read as missing); the fixtures now use an RFC 3339 stamp.
+- Contract 163: origin/develop is at 160, origin/fix/490-client-500 at 161, origin/fix/503-dictionary-order at 162.
+- The README gallery (`e2e/readme/gallery.spec.ts`) still answers the level check through the old device key; the
+  app turns it into the snooze, so the gallery is unchanged (comment updated). No screenshot baseline dismisses either
+  prompt, so none should change.
+- No new interface text, so no i18n.
