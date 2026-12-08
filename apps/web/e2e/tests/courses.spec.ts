@@ -145,6 +145,7 @@ test('with no voice, a unit shows no listening lesson and can still be finished 
 	await switchToChinese(page);
 	// Skip the first unit with its test, so "A country" is next.
 	await page.goto('/courses/play/e2e-zh-course/first/test');
+	await expect(page.locator('.question')).toBeVisible();
 	await answerTest(page, true);
 	await expect(page.getByRole('heading', { level: 1, name: /^Passed/ })).toBeVisible();
 	await page.getByRole('link', { name: 'Back to the course' }).click();
@@ -164,6 +165,7 @@ test('with no voice, a unit shows no listening lesson and can still be finished 
 			await expect(page.getByLabel('New word')).toBeVisible();
 			await page.getByRole('button', { name: 'Continue' }).click();
 		}
+		await expect(page.locator('.question')).toBeVisible();
 		await answerLesson(page);
 		await expect(page.getByRole('heading', { level: 1, name: 'Lesson done' })).toBeVisible();
 		await page.getByRole('link', { name: 'Back to the course' }).click();
