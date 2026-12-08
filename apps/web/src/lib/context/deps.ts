@@ -6,6 +6,7 @@
 
 import { api } from '../api/client';
 import { browserRegistrationEnv, type RegistrationEnv } from '../pwa/register.svelte';
+import { browserSavedCopies, type SavedCopies } from '../pwa/savedCopies';
 
 export type Api = typeof api;
 
@@ -45,6 +46,11 @@ export interface AppDeps {
 	online(): boolean;
 	/** The service worker container; null: no worker (tests, outside a browser). */
 	worker: RegistrationEnv | null;
+	/**
+	 * The worker's saved API copies of this session (#485): a start shows them first and the live answers replace
+	 * them. Null or absent: nothing saved is read (tests, no Cache Storage).
+	 */
+	saved?: SavedCopies | null;
 }
 
 /** webStorage: a Web Storage area, or null where it is missing or access throws. */
@@ -84,6 +90,7 @@ export function browserDeps(): AppDeps {
 		document: typeof document === 'undefined' ? null : document,
 		indexedDB: webIndexedDB(),
 		online: () => typeof navigator === 'undefined' || navigator.onLine !== false,
-		worker: browserRegistrationEnv()
+		worker: browserRegistrationEnv(),
+		saved: browserSavedCopies()
 	};
 }
