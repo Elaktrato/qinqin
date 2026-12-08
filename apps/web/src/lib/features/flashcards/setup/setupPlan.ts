@@ -58,6 +58,8 @@ export interface SetupPlanInput {
 	 * out too; the types stay offered (their companions return online).
 	 */
 	offline?: boolean;
+	/** Offline (#455): the words whose companions may still be planned (EligibilityIndex.knows), as in the session. */
+	offlineKnown?: (entryId: number) => boolean;
 	/**
 	 * Which opt-in kinds may be offered: `enabled` (the modal) those a selected
 	 * deck switches on; `any` (Advanced, whose switch turns them on for every
@@ -140,6 +142,7 @@ function deckItems(
 		ctx: input.ctx,
 		skip: input.skip,
 		offline: opts.online !== true && input.offline === true,
+		offlineKnown: input.offlineKnown,
 		...(opts.studyAll === true ? { studyAll: true } : {})
 	});
 }

@@ -140,7 +140,9 @@ clock started at 2026-12-01 09:30 UTC, `Math.random` seeded, reduced motion, no 
 every other spec still checks the policy), the web font loaded;
 at capture animations stop, the caret is hidden, and `screenshots/capture.css` pins the Chinese, Japanese and emoji
 fallbacks to the fonts Playwright's Linux dependencies install, so the same commit gives the same pixels in CI and in
-a cloud container. A shot may differ in at most 0.1 % of its pixels (per pixel the default colour distance), room for
+a cloud container. `screenshots/offline.spec.ts` (the offline search, entry, Reader lookup and Settings' "Offline
+dictionaries", as `offline-<screen>.<width>.png`) alone lets the service worker run, because an offline page load is
+served by it. A shot may differ in at most 0.1 % of its pixels (per pixel the default colour distance), room for
 font rendering, not for a changed word or colour. deviceScaleFactor 1 keeps the PNGs small.
 
 **A PR that changes a screen on purpose** updates its baselines in the same PR:

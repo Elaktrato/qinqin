@@ -27,6 +27,33 @@ type Builder struct {
 	// recheck is how often a paused builder looks again. nil: never.
 	paused  func(context.Context) bool
 	recheck time.Duration
+
+	// extra builds more than packages on the same goroutine (the offline
+	// dictionary files, #455); nil: packages only.
+	extra Extra
+}
+
+// Extra is other work the builder runs between package builds, one item at
+// a time, so its long read transactions never overlap a package build: the
+// offline dictionary files (internal/offlinedict). Keys it accepts are
+// queued like package ids; its Reconcile runs after the registry's.
+type Extra interface {
+	// Accepts reports whether key is one of its build keys.
+	Accepts(key string) bool
+	// Build builds one key.
+	Build(ctx context.Context, key string) error
+	// Reconcile brings its files in line with the database.
+	Reconcile(ctx context.Context) error
+	// PackChanged returns the keys a changed pack (type, registry id,
+	// language) touches.
+	PackChanged(ctx context.Context, typ, packID, language string) []string
+}
+
+// SetExtra adds e's work to the builder. Call it before Run.
+func (b *Builder) SetExtra(e Extra) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	b.extra = e
 }
 
 // SetPause makes the builder hold its queue while paused answers true,
@@ -84,12 +111,15 @@ func (b *Builder) Registry() Registry {
 	return r
 }
 
-// Kick queues package ids for a build; strings that are not package ids
-// are ignored.
+// Kick queues package ids (and keys of the Extra) for a build; other
+// strings are ignored.
 func (b *Builder) Kick(ids ...string) {
 	b.mu.Lock()
 	for _, id := range ids {
-		if _, _, err := ParseID(id); err != nil || b.queued[id] {
+		if b.queued[id] {
+			continue
+		}
+		if _, _, err := ParseID(id); err != nil && (b.extra == nil || !b.extra.Accepts(id)) {
 			continue
 		}
 		b.queued[id] = true
@@ -110,7 +140,15 @@ func (b *Builder) KickReconcile() {
 // PackChanged kicks the packages of a changed pack (AffectedIDs); it is the
 // hook for packs.WithOnChange.
 func (b *Builder) PackChanged(typ, packID, language string) {
-	b.Kick(AffectedIDs(context.Background(), b.reg.DB, typ, packID, language)...)
+	ctx := context.Background()
+	ids := AffectedIDs(ctx, b.reg.DB, typ, packID, language)
+	b.mu.Lock()
+	extra := b.extra
+	b.mu.Unlock()
+	if extra != nil {
+		ids = append(ids, extra.PackChanged(ctx, typ, packID, language)...)
+	}
+	b.Kick(ids...)
 }
 
 func (b *Builder) signal() {
@@ -165,6 +203,11 @@ func (b *Builder) Run(ctx context.Context) {
 			if err := b.reg.Reconcile(ctx); err != nil {
 				b.logf("packages: reconcile: %v", err)
 			}
+			if extra := b.extraOf(); extra != nil && ctx.Err() == nil {
+				if err := extra.Reconcile(ctx); err != nil {
+					b.logf("offline: reconcile: %v", err)
+				}
+			}
 		case id != "":
 			if err := b.build(ctx, id); err != nil {
 				b.logf("packages: %v", err)
@@ -189,7 +232,16 @@ func (b *Builder) Run(ctx context.Context) {
 }
 
 func (b *Builder) build(ctx context.Context, id string) error {
+	if extra := b.extraOf(); extra != nil && extra.Accepts(id) {
+		return extra.Build(ctx, id)
+	}
 	return b.reg.build(ctx, id)
+}
+
+func (b *Builder) extraOf() Extra {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.extra
 }
 
 // Wait returns once the builder is idle with nothing queued, or when ctx

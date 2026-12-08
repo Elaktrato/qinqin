@@ -10,6 +10,7 @@
 	import TranslationEditor from '#lib/entry/TranslationEditor.svelte';
 	import PopupStackView from '#lib/features/reader/PopupStackView.svelte';
 	import { LookupController } from '#lib/features/reader/useLookup.svelte.ts';
+	import { existingApp } from '#lib/context/context.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
@@ -64,11 +65,15 @@
 	});
 
 	let container = $state<HTMLElement | null>(null);
+	// The session when the card runs in the app (a component test renders it without one).
+	const session = existingApp()?.session ?? null;
 	const lookup = new LookupController({
 		container: () => container,
 		lang: () => language,
 		textLang: () => studyLang(language) ?? '',
-		runsOf: () => [{ text: current.hanzi }]
+		runsOf: () => [{ text: current.hanzi }],
+		// The kept dictionaries answer when the server cannot be reached (#455).
+		offline: session?.offlineDictionaries.lookupFor(() => session.user)
 	});
 	$effect(() => lookup.attach());
 	$effect(() => {

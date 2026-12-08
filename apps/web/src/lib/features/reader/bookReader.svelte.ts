@@ -145,7 +145,9 @@ export class BookReader {
 			if (hit) this.marks.editFromText(hit.id, hit.el);
 		},
 		// A sentence saved from a popup keeps the book, chapter and place (#280).
-		book: () => (this.book && this.content && this.content.n === this.chapter ? { bookId: this.book.id, chapter: this.content.n } : null)
+		book: () => (this.book && this.content && this.content.n === this.chapter ? { bookId: this.book.id, chapter: this.content.n } : null),
+		// Offline (#455): the kept dictionaries answer, for the person signed in; the popup says "Offline match".
+		offline: (lang, text, offset, kinds) => this.session.offlineDictionaries.lookup(lang, text, offset, kinds, this.session.user)
 	});
 
 	// --- loading ---

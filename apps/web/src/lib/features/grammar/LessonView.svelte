@@ -70,7 +70,9 @@
 		lang: () => language,
 		textLang: () => textLang,
 		runsOf: (p) => [{ text: texts[p] ?? '' }],
-		onLookup: (entryId) => recordLookup(session.lookups.recorder, studyWorkspaceId, { entryId, source: 'lesson' })
+		onLookup: (entryId) => recordLookup(session.lookups.recorder, studyWorkspaceId, { entryId, source: 'lesson' }),
+		// The kept dictionaries answer when the server cannot be reached (#455).
+		offline: session.offlineDictionaries.lookupFor(() => session.user)
 	});
 	$effect(() => lookup.attach());
 	$effect(() => {

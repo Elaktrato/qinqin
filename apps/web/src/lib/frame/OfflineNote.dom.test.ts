@@ -27,6 +27,13 @@ describe('OfflineNote (the Offline board as the frame\'s note, #356)', () => {
 		expect(region.getAttribute('aria-live')).not.toBe('assertive');
 	});
 
+	it('names the cards added offline beside the reviews (#455)', () => {
+		ctx.app.offline.reportNetworkFailure();
+		ctx.app.offline.setQueued(5, { reviews: 3, newCards: 2, changes: 0 });
+		const { container } = render(OfflineNote, { context: ctx.context });
+		expect(container.querySelector('[data-offline-note]')!.textContent).toContain('3 reviews and 2 new cards waiting to be sent');
+	});
+
 	it('updates as the state changes', async () => {
 		render(OfflineNote, { context: ctx.context });
 		ctx.app.offline.reportNetworkFailure();

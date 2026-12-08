@@ -55,7 +55,7 @@ Settings, Sources and the account pages are reached from here; they belong to no
 
 ## Offline
 
-When the device is offline, or the server cannot be reached, a note at the top of the page says so and how many reviews wait on the device to be sent; once they are sent it says "All reviews sent." for a moment. See [Install and offline](Install-and-offline).
+When the device is offline, or the server cannot be reached, a note at the top of the page says so and how many reviews wait on the device to be sent; once they are sent it says "Everything saved offline is sent." for a moment. See [Install and offline](Install-and-offline).
 
 ## The home page
 

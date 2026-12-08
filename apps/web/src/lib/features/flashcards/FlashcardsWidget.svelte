@@ -103,7 +103,7 @@
 		if (noWorkspace || cards.length === 0) {
 			return { reviews: 0, new: 0, unlimited: false, limitedOut: 0 };
 		}
-		const companions = { language: session.workspaces.current?.language ?? '', skip: session.eligibility.skip(), offline: plansOffline(app.offline) };
+		const companions = { language: session.workspaces.current?.language ?? '', skip: session.eligibility.skip(), offline: plansOffline(app.offline), offlineKnown: (id: number) => session.eligibility.knows(id) };
 		return leftToday({ cards, reviews, deckIds, kinds, deckSettings, now: new Date(), w: weights, ctx, companions });
 	});
 

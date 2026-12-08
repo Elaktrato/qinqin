@@ -17,7 +17,9 @@
 // and the back button (suites/core.mjs); `pages` = every route in Day and Night with layout invariants and
 // screenshots (suites/pages.mjs); `ime` = composition in search, a typing card, the journal (suites/ime.mjs);
 // `touch` = the writing pad and the tone pad under real adb touches (suites/touch.mjs); `perf` = the numbers for
-// the design doc (suites/perf.mjs). Every run does the setup and the first sign-in; `core` and later suites run
+// the design doc (suites/perf.mjs). `core` also keeps the sample dictionary ja-mini on the device and, in airplane
+// mode with the server stopped, searches, opens the entry, looks a word up in the Reader sheet, adds it, studies it and
+// sends it once back online (#455). Every run does the setup and the first sign-in; `core` and later suites run
 // as a second learner so that the shell suite's reviews and offline state do not interfere.
 import { execFileSync, spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
@@ -291,7 +293,8 @@ async function main() {
 	await rec.step('server: seed packs, create a learner with four cards', async () => {
 		// The fixture dictionaries plus a tiny generated strokes pack (two characters with two strokes each; the touch suite).
 		const extraPacks = strokesPack(join(work, 'strokes-pack'));
-		execFileSync(BIN, ['seed', '--data', dataDir, '--packs', [PACKS, ...extraPacks].join(',')], { env: serverEnv, stdio: 'pipe' });
+		// The sample dictionary ja-mini (plugins/samples): the core suite keeps it on the device for its offline path (#455).
+		execFileSync(BIN, ['seed', '--data', dataDir, '--packs', [PACKS, ...extraPacks, join(REPO, 'plugins/samples/ja-mini')].join(',')], { env: serverEnv, stdio: 'pipe' });
 		execFileSync(BIN, ['adduser', '--data', dataDir, '--username', username], { env: { ...serverEnv, QINQIN_PASSWORD: password }, stdio: 'pipe' });
 		// The learners of the suites after `shell`.
 		for (const l of Object.values(learners)) {
@@ -705,7 +708,7 @@ async function shellSuite() {
 		adb(['shell', 'svc', 'data', 'enable'], { soft: true });
 		await startServer();
 		const t0 = Date.now();
-		await waitFor('"All reviews sent."', async () => /All reviews sent\./.test(await bodyText(cdp)), { timeout: 60_000, interval: 1000 }).catch(async () => {
+		await waitFor('"Everything saved offline is sent."', async () => /Everything saved offline is sent\./.test(await bodyText(cdp)), { timeout: 60_000, interval: 1000 }).catch(async () => {
 			// Not drained by the online event: opening the app flushes (the documented rule), so restart it.
 			num.drainedWithoutRestart = false;
 			cdp.close();
@@ -777,6 +780,7 @@ function makeCtx() {
 		forceStop,
 		airplane,
 		startServer,
+		stopServer,
 		api: (tok) => async (path, body) => {
 			const res = await fetch(HOST + path, {
 				method: body === undefined ? 'GET' : 'POST',

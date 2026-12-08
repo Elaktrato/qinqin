@@ -20,6 +20,8 @@ import type { Connectivity } from '../pwa/offlineState.svelte';
 import { createStudyState, type StudyState } from '#lib/studycore/data.ts';
 import { ReviewOutbox } from '#lib/studycore/events.ts';
 import { createOutboxStore } from '#lib/studycore/outboxStore.ts';
+import { flushQueuedRows } from '#lib/studycore/rowFlush.ts';
+import { sendPush } from '#lib/sync/push.ts';
 import { clearRecentSent, rememberSent } from '#lib/studycore/recentSent.ts';
 import { forgetHomeCopies } from '#lib/widgets/homeData.ts';
 import { forgetCourseCopies } from '#lib/features/courses/courseData.ts';
@@ -38,6 +40,7 @@ import { AiVoice } from '../audio/aiVoice.svelte';
 import { t } from '../i18n';
 import { clipObjectUrl, readyClipUrl } from '../audio/source';
 import { SessionCaches } from './caches';
+import { OfflineDictionaries, browserOfflineDeps } from '#lib/offline/offline.svelte.ts';
 import type { AppDeps } from './deps';
 
 /** Why the session ended: only `signOut` also forgets the device's workspace choice. */
@@ -100,12 +103,16 @@ export class Session {
 	readonly recordings: KeptRecordings;
 	/** How strict the speaking feedback is, for this person on this device (#136). */
 	readonly speakingStrictness: SpeakingStrictness;
+	/** The offline dictionaries of this device (#455): what is kept, the catalogue, the downloads. */
+	readonly offlineDictionaries: OfflineDictionaries;
 
 	constructor(deps: SessionDeps, user: number | null) {
 		this.deps = deps;
 		this.#user = user;
 		const { api, local, session, now } = deps;
 		this.features = new FeatureSwitches({ api, alive: () => this.alive });
+		this.offlineDictionaries = new OfflineDictionaries(browserOfflineDeps(deps.indexedDB ?? null));
+		this.onDispose(() => this.offlineDictionaries.dispose());
 		this.announcements = new Announcements({ api, now, alive: () => this.alive, document: deps.document });
 		this.onDispose(() => this.announcements.dispose());
 		this.inbox = new InboxState({ api, alive: () => this.alive, document: deps.document });
@@ -147,7 +154,23 @@ export class Session {
 			user: () => this.#user,
 			token: () => deps.auth.token,
 			notify: (text) => this.notices.show(text),
-			setQueued: (count) => deps.offline.setQueued(count),
+			setQueued: (count, kinds) => deps.offline.setQueued(count, kinds),
+			// Queued card writes (#455): sent before the events, shown over the study rows while they wait.
+			flushRows: (_user, rows) =>
+				flushQueuedRows(
+					{
+						study: this.study,
+						drop: (keys) => this.outbox.dropRows(keys),
+						send: sendPush,
+						now,
+						wait: (ms) => new Promise((resolve) => void deps.timers.set(resolve, ms)),
+						notify: (text) => this.notices.show(text)
+					},
+					rows
+				),
+			rowsChanged: (workspaceIds) => {
+				for (const id of workspaceIds) this.study?.cache.touch(id);
+			},
 			allSent: () => deps.offline.notifyAllSent(),
 			rememberSent: (userId, events) => rememberSent(userId, events, now(), local())
 		});
@@ -188,6 +211,8 @@ export class Session {
 			this.eligibility.clear();
 			// Reviews sent lately are kept per user id; an explicit sign-out still drops them.
 			if (reason === 'signOut') {
+				// Queued card writes are personal (owner ruling 1, #455): they go with an explicit sign-out.
+				if (this.#user !== null) void this.outbox.clearRows(this.#user);
 				clearRecentSent(local());
 				forgetHomeCopies(local());
 				forgetCourseCopies(local());

@@ -1,10 +1,11 @@
 import { IDBFactory } from 'fake-indexeddb';
 import fixture from '../../../../../docs/contracts/pwa/outbox-v3.json';
 import { describe, expect, it } from 'vitest';
-import type { OutboxItem } from './outbox';
+import { isRowItem, itemKey, type EventItem, type OutboxItem, type RowItem } from './outbox';
+import fixtureV4 from '../../../../../docs/contracts/pwa/outbox-v4.json';
 import { OUTBOX_DB, OUTBOX_KEY_V2, createOutboxStore } from './outboxStore';
 
-function item(id: string, userId: number | null = 1, queuedAt = '2026-11-25T08:00:00.000Z'): OutboxItem {
+function item(id: string, userId: number | null = 1, queuedAt = "2026-11-25T08:00:00.000Z"): EventItem {
 	return {
 		userId,
 		queuedAt,
@@ -48,9 +49,9 @@ describe('IndexedDB outbox store', () => {
 		const store = createOutboxStore({ indexedDB: factory, local: () => null });
 		await store.load();
 		const pending = store.put(item('A'));
-		expect(store.items().map((i) => i.event.id)).toEqual(['A']);
+		expect(store.items().map(itemKey)).toEqual(['A']);
 		await pending;
-		expect((await persisted(factory)).map((i) => i.event.id)).toEqual(['A']);
+		expect((await persisted(factory)).map(itemKey)).toEqual(['A']);
 	});
 
 	it('keeps one record per event id (a repeat put replaces)', async () => {
@@ -70,8 +71,8 @@ describe('IndexedDB outbox store', () => {
 		await store.put(item('A'));
 		await store.put(item('B'));
 		await store.remove(['A']);
-		expect(store.items().map((i) => i.event.id)).toEqual(['B']);
-		expect((await persisted(factory)).map((i) => i.event.id)).toEqual(['B']);
+		expect(store.items().map(itemKey)).toEqual(['B']);
+		expect((await persisted(factory)).map(itemKey)).toEqual(['B']);
 	});
 
 	it('a new instance (a restart) finds what an older one committed, oldest first', async () => {
@@ -82,7 +83,7 @@ describe('IndexedDB outbox store', () => {
 		await first.put(item('A', 1, '2026-11-25T08:00:00.000Z'));
 		const second = createOutboxStore({ indexedDB: factory, local: () => null });
 		await second.load();
-		expect(second.items().map((i) => i.event.id)).toEqual(['A', 'B']);
+		expect(second.items().map(itemKey)).toEqual(['A', 'B']);
 	});
 
 	it('two tabs add and remove per record: no lost update', async () => {
@@ -94,9 +95,9 @@ describe('IndexedDB outbox store', () => {
 		await Promise.all([tab1.put(item('A')), tab2.put(item('B'))]);
 		await tab1.remove(['A']);
 		await tab2.load();
-		expect(tab2.items().map((i) => i.event.id)).toEqual(['B']);
+		expect(tab2.items().map(itemKey)).toEqual(['B']);
 		await tab1.load();
-		expect(tab1.items().map((i) => i.event.id)).toEqual(['B']);
+		expect(tab1.items().map(itemKey)).toEqual(['B']);
 	});
 
 	it('a load racing a put keeps the put in the mirror', async () => {
@@ -106,7 +107,7 @@ describe('IndexedDB outbox store', () => {
 		const loading = store.load();
 		const putting = store.put(item('A'));
 		await Promise.all([loading, putting]);
-		expect(store.items().map((i) => i.event.id)).toEqual(['A']);
+		expect(store.items().map(itemKey)).toEqual(['A']);
 	});
 
 	it('migrates the v2 localStorage queue once and removes the key', async () => {
@@ -114,9 +115,9 @@ describe('IndexedDB outbox store', () => {
 		const local = memoryStorage({ [OUTBOX_KEY_V2]: JSON.stringify([item('A'), item('B', 2), { junk: true }]) });
 		const store = createOutboxStore({ indexedDB: factory, local: () => local });
 		await store.load();
-		expect(store.items().map((i) => i.event.id)).toEqual(['A', 'B']);
+		expect(store.items().map(itemKey)).toEqual(['A', 'B']);
 		expect(local.getItem(OUTBOX_KEY_V2)).toBeNull();
-		expect((await persisted(factory)).map((i) => i.event.id)).toEqual(['A', 'B']);
+		expect((await persisted(factory)).map(itemKey)).toEqual(['A', 'B']);
 		// A second start finds nothing to migrate and changes nothing.
 		const again = createOutboxStore({ indexedDB: factory, local: () => local });
 		await again.load();
@@ -145,7 +146,7 @@ describe('IndexedDB outbox store', () => {
 		const local = memoryStorage({ [OUTBOX_KEY_V2]: JSON.stringify([item('A')]) });
 		const store = createOutboxStore({ indexedDB: broken, local: () => local });
 		await store.load();
-		expect(store.items().map((i) => i.event.id)).toEqual(['A']);
+		expect(store.items().map(itemKey)).toEqual(['A']);
 		await store.put(item('B'));
 		expect(JSON.parse(local.getItem(OUTBOX_KEY_V2)!)).toHaveLength(2);
 		expect(store.kind).toBe('localStorage');
@@ -181,7 +182,70 @@ describe('the contract fixture (docs/contracts/pwa/outbox-v3.json)', () => {
 			const store = createOutboxStore({ indexedDB: new IDBFactory(), local: () => null });
 			await store.load();
 			for (const i of c.items) await store.put(i as OutboxItem);
-			expect(store.items().map((i) => i.event.id)).toEqual(c.expect);
+			expect(store.items().map(itemKey)).toEqual(c.expect);
 		});
 	}
+});
+
+/** A v3 database as the previous version left it: version 1, store `items` keyed by `event.id`. */
+async function v3Database(factory: IDBFactory, records: readonly unknown[]): Promise<void> {
+	const db = await new Promise<IDBDatabase>((resolve, reject) => {
+		const open = factory.open(OUTBOX_DB, 1);
+		open.onupgradeneeded = () => open.result.createObjectStore('items', { keyPath: 'event.id' });
+		open.onsuccess = () => resolve(open.result);
+		open.onerror = () => reject(open.error);
+	});
+	await new Promise<void>((resolve, reject) => {
+		const tx = db.transaction('items', 'readwrite');
+		for (const record of records) tx.objectStore('items').put(record);
+		tx.oncomplete = () => resolve();
+		tx.onerror = () => reject(tx.error);
+	});
+	db.close();
+}
+
+describe('the contract fixture (docs/contracts/pwa/outbox-v4.json)', () => {
+	for (const c of fixtureV4.migration) {
+		it(`migration: ${c.name}`, async () => {
+			const factory = new IDBFactory();
+			await v3Database(factory, c.v3);
+			const store = createOutboxStore({ indexedDB: factory, local: () => null });
+			await store.load();
+			expect(store.items().map(itemKey)).toEqual(c.expect.keys);
+			expect(store.items()).toEqual(c.v3);
+			expect(store.kind).toBe('indexedDB');
+			// The records live on under their keys: a put of the same event id replaces, a remove deletes.
+			if (c.v3.length > 0) {
+				await store.remove([c.expect.keys[0]]);
+				const again = createOutboxStore({ indexedDB: factory, local: () => null });
+				await again.load();
+				expect(again.items().map(itemKey)).toEqual(c.expect.keys.slice(1));
+			}
+		});
+	}
+
+	it('keeps a row item under its row key beside the events, and a restart finds both', async () => {
+		const factory = new IDBFactory();
+		const store = createOutboxStore({ indexedDB: factory, local: () => null });
+		await store.load();
+		const row = fixtureV4.order.cases[0].items[2] as unknown as RowItem;
+		await store.put(item('E1'));
+		await store.put(row);
+		await store.put({ ...row, row: { ...row.row, mode: 'edit' } });
+		const restarted = createOutboxStore({ indexedDB: factory, local: () => null });
+		await restarted.load();
+		expect(restarted.items().map(itemKey).sort()).toEqual(['E1', row.row.key].sort());
+		expect((restarted.items().find(isRowItem) as RowItem).row.mode).toBe('edit');
+		await restarted.remove([row.row.key]);
+		expect(restarted.items().map(itemKey)).toEqual(['E1']);
+	});
+
+	it('the localStorage fallback keeps row items too', async () => {
+		const local = memoryStorage();
+		const store = createOutboxStore({ indexedDB: null, local: () => local });
+		const row = fixtureV4.order.cases[0].items[2] as unknown as RowItem;
+		await store.put(row);
+		await store.put(item('E1'));
+		expect(createOutboxStore({ indexedDB: null, local: () => local }).items().map(itemKey)).toEqual([row.row.key, 'E1']);
+	});
 });

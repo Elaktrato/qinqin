@@ -125,5 +125,11 @@ func (s *dictAPI) routes() []route {
 		{"GET /fonts/{file}", s.handleFontFile, accPublic, nil, noTok, ownServer},
 		{"GET /api/packages", s.handlePackageCatalogue, accUser, nil, tokReadGlobal, ownServer},
 		{"GET /api/packages/{id}/{revision}", s.handlePackageDownload, accUser, nil, tokReadGlobal, ownServer},
+		// Offline dictionaries (#455): a full session only; a group or personal dictionary for the people who may
+		// see it (another user's is 404 like an unknown id).
+		{"GET /api/offline/dictionaries", s.handleOfflineCatalogue, accUser, nil, noTok, ownSelf},
+		{"GET /api/offline/dictionaries/{id}/{revision}/{chunk}", s.handleOfflineDictionaryChunk, accUser, nil, noTok, ownObject},
+		{"GET /api/offline/strokes/{lang}/{revision}/{chunk}", s.handleOfflineStrokesChunk, accUser, nil, noTok, ownServer},
+		{"GET /api/offline/corrections", s.handleOfflineCorrections, accUser, nil, noTok, ownSelf},
 	}
 }

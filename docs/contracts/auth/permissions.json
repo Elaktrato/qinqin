@@ -1401,6 +1401,30 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "GET /api/offline/corrections",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/offline/dictionaries",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/offline/dictionaries/{id}/{revision}/{chunk}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "GET /api/offline/strokes/{lang}/{revision}/{chunk}",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/origin-packs",
 			"access": "public",
 			"token": null,

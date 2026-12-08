@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"os"
+	"reflect"
 	"strconv"
 	"strings"
 	"testing"
@@ -103,7 +104,7 @@ func TestContractPushThroughPush(t *testing.T) {
 			res, err := chinsync.Push(ctx, sqlDB, alice, body)
 			switch c.Expect.Status {
 			case 200:
-				if err != nil || c.Expect.JSON == nil || res != *c.Expect.JSON {
+				if err != nil || c.Expect.JSON == nil || !reflect.DeepEqual(res, *c.Expect.JSON) {
 					t.Errorf("Push = %+v, %v; want %+v", res, err, c.Expect.JSON)
 				}
 			case 400:

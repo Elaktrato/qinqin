@@ -21,6 +21,7 @@ import { loadProviderNames } from '../features/journal/providerNames';
 import { journalEntriesFor } from '../features/journal/journalEntries.svelte';
 import { studyPullPages, loadStudyHistory, getStudyData } from '#lib/studycore/data.ts';
 import type { StudyCard } from '#lib/studycore/types.ts';
+import { addCard } from '#lib/features/flashcards/commands/cards.ts';
 import { WidgetLoad } from '#lib/widgets/widgetLoad.svelte.ts';
 import { heldLayout, rememberLayout } from '#lib/widgets/homeData.ts';
 
@@ -233,5 +234,37 @@ describe('sign-out isolation (#173)', () => {
 		timers.advance(60 * 60 * 1000);
 		await Promise.resolve();
 		expect(vi.mocked(fetch).mock.calls.length).toBe(fetched);
+	});
+
+	it("A's card added offline is deleted at sign-out: B never sees it and never sends it (#455, owner ruling 1)", async () => {
+		signIn('tok-A');
+		await getStudyData(study(), WS);
+		const answering = vi.mocked(fetch).getMockImplementation()!;
+		const pushes: string[] = [];
+		vi.mocked(fetch).mockImplementation(async (input, init) => {
+			if (String(input).startsWith('/api/sync/push')) {
+				pushes.push(String(init?.body));
+				throw new TypeError('Failed to fetch');
+			}
+			return answering(input, init);
+		});
+		await addCard(study(), WS, 2, { written: 'AAA-offline' });
+		const outboxA = app.session!.outbox;
+		expect(outboxA.pendingKinds(USERS['tok-A'].id).newCards).toBe(1);
+		expect((await getStudyData(study(), WS)).cards.map((c) => c.id)).toContain('c-vocab-2');
+
+		app.auth.logout();
+		signIn('tok-B');
+		const outboxB = app.session!.outbox;
+		await outboxB.ready();
+		expect(outboxB.pendingCount(USERS['tok-A'].id)).toBe(0);
+		expect(outboxB.queuedRows(USERS['tok-A'].id, WS)).toEqual([]);
+		expect(outboxB.pendingCount(USERS['tok-B'].id)).toBe(0);
+		const data = await getStudyData(study(), WS);
+		expect(data.cards.map((c) => c.id)).toEqual(['c-vocab-1']);
+		expect(JSON.stringify(data)).not.toContain('AAA');
+		pushes.length = 0;
+		await outboxB.flush();
+		expect(pushes.join('')).not.toContain('AAA');
 	});
 });

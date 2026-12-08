@@ -250,6 +250,31 @@ export function putTyped(rows: StudyRows, collection: StudyCollection, row: Stud
 	setLast(rows.typed, key, row);
 }
 
+/** A typed write that waits in the outbox (#455), as the row it will be once it lands. */
+export interface QueuedTyped {
+	collection: StudyCollection;
+	row: StudyRow;
+}
+
+/**
+ * overlayQueued: `rows` with the queued writes laid over them (outbox v4, #455): a queued row replaces what is held
+ * for its key unless the held row is newer (the flush merges then). A row this version cannot read is never
+ * replaced. A copy when anything is queued; `rows` itself otherwise.
+ */
+export function overlayQueued(rows: StudyRows, queued: readonly QueuedTyped[]): StudyRows {
+	if (queued.length === 0) return rows;
+	const out = copyRows(rows);
+	for (const { collection, row } of queued) {
+		if (row.workspaceId === undefined) continue;
+		const key = studyKey(collection, identityOf(collection, row));
+		if (out.unreadable.has(key)) continue;
+		const held = out.typed.get(key);
+		if (held !== undefined && !newerOrSame(newestOf([row.updatedAt, row.deletedAt]), newestOf([held.updatedAt, held.deletedAt]))) continue;
+		setLast(out.typed, key, row);
+	}
+	return out;
+}
+
 /** putKeyed holds a keyed row this tab wrote. */
 export function putKeyed(rows: StudyRows, row: KeyedRow): void {
 	const key = keyedSlot(row.key, row.workspaceId === null);

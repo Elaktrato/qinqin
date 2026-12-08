@@ -16,6 +16,7 @@
 	import { languageLabel } from '#lib/languages/index.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { Button, ConfirmSheet, Row, Section, Select } from '#lib/ui/index.ts';
+	import KeepOffline from '#lib/pwa/KeepOffline.svelte';
 
 	let { groupId, canAdd = true }: { groupId?: number; canAdd?: boolean } = $props();
 
@@ -103,6 +104,12 @@
 					</Row>
 				{/each}
 			</div>
+			<!-- #455: a group or personal dictionary can be kept on this device too; sign-out deletes it again. -->
+			<Section title={t('pwa.dictionaries.keep')} level={3}>
+				{#each list as d (d.id)}
+					<KeepOffline id={d.id} label={d.name} />
+				{/each}
+			</Section>
 		{/if}
 	{/if}
 	{#if canAdd}

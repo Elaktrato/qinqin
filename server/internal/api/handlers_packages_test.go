@@ -56,14 +56,29 @@ func importJSONDict(t *testing.T, s *server, id, language string) {
 	}
 }
 
+// runBuilder runs b until the test ends. Its cleanup stops the builder and
+// waits until Run returned, so a build still running cannot write to the
+// database the test closes next, or log after the test ended.
+func runBuilder(t *testing.T, b *datapkg.Builder) {
+	t.Helper()
+	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		b.Run(ctx)
+	}()
+	t.Cleanup(func() {
+		cancel()
+		<-done
+	})
+}
+
 func newPkgWorld(t *testing.T) pkgWorld {
 	t.Helper()
 	s, h, _, a, sqlDB := newGateServerFresh(t)
 	s.limits = newAuthLimits(walkPolicy())
 	b := datapkg.NewBuilder(datapkg.Registry{DB: sqlDB, Dir: filepath.Join(t.TempDir(), "packages")}, t.Logf)
-	ctx, cancel := context.WithCancel(context.Background())
-	t.Cleanup(cancel)
-	go b.Run(ctx)
+	runBuilder(t, b)
 	s.packages = b
 	importJSONDict(t, s, "es-test", "es")
 	importJSONDict(t, s, "zh-test", "zh")

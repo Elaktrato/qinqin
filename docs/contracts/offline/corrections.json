@@ -1,0 +1,378 @@
+{
+ "version": 1,
+ "rule": "offline/corrections",
+ "_doc": "GET /api/offline/corrections?language= (README.md, Corrections overlay). answer: an overlay as a server gives it (server/internal/api handlers_offline_test.go compares a live answer's members with itemKeys; apps/web/src/lib/api/offline.contract.test.ts decodes it). itemKeys are always present. layer: the device applies items in order to entry (the kept senses of the entry, by dictionary in the server's order); want is the corrected entry, equal to corrections.Apply on the same entry (server/internal/offlinedict) and to applyOverlay (apps/web/src/lib/offline/corrections.test.ts). applied lists the ids that changed or annotate the entry; a sense correction of a dictionary with no sense on the entry is skipped.",
+ "answer": {
+  "format": 1,
+  "language": "zh",
+  "corrections": [
+   {
+    "id": 1,
+    "entryId": 1201,
+    "kind": "reading",
+    "groupId": null,
+    "groupName": null,
+    "patch": {
+     "readings": [
+      {
+       "type": "pinyin",
+       "value": "hǎo"
+      },
+      {
+       "type": "pinyin",
+       "value": "hào"
+      }
+     ]
+    },
+    "decidedAt": "2026-12-01T10:00:00Z"
+   },
+   {
+    "id": 3,
+    "entryId": 1201,
+    "kind": "meaning",
+    "groupId": 7,
+    "groupName": "Class 2b",
+    "patch": {
+     "sense": {
+      "dictionaryId": 1,
+      "ord": 0,
+      "pos": [
+       "adj"
+      ],
+      "glosses": [
+       "good"
+      ]
+     }
+    },
+    "decidedAt": "2026-12-02T10:00:00Z"
+   }
+  ]
+ },
+ "itemKeys": [
+  "id",
+  "entryId",
+  "kind",
+  "groupId",
+  "groupName",
+  "patch",
+  "decidedAt"
+ ],
+ "entry": {
+  "id": 1201,
+  "readings": [
+   {
+    "type": "pinyin",
+    "value": "hǎo",
+    "plain": "hao3"
+   }
+  ],
+  "senses": [
+   {
+    "dictionaryId": 1,
+    "ord": 0,
+    "pos": [
+     "adj"
+    ],
+    "glosses": [
+     "good",
+     "well"
+    ],
+    "rich": ""
+   },
+   {
+    "dictionaryId": 1,
+    "ord": 1,
+    "pos": [],
+    "glosses": [
+     "very"
+    ],
+    "rich": ""
+   },
+   {
+    "dictionaryId": 2,
+    "ord": 0,
+    "pos": [],
+    "glosses": [
+     "gut"
+    ],
+    "rich": "{\"c\":1}"
+   }
+  ]
+ },
+ "layer": [
+  {
+   "name": "the overlay above, in order",
+   "items": [
+    {
+     "id": 1,
+     "entryId": 1201,
+     "kind": "reading",
+     "groupId": null,
+     "groupName": null,
+     "patch": {
+      "readings": [
+       {
+        "type": "pinyin",
+        "value": "hǎo"
+       },
+       {
+        "type": "pinyin",
+        "value": "hào"
+       }
+      ]
+     },
+     "decidedAt": "2026-12-01T10:00:00Z"
+    },
+    {
+     "id": 3,
+     "entryId": 1201,
+     "kind": "meaning",
+     "groupId": 7,
+     "groupName": "Class 2b",
+     "patch": {
+      "sense": {
+       "dictionaryId": 1,
+       "ord": 0,
+       "pos": [
+        "adj"
+       ],
+       "glosses": [
+        "good"
+       ]
+      }
+     },
+     "decidedAt": "2026-12-02T10:00:00Z"
+    }
+   ],
+   "want": {
+    "readings": [
+     {
+      "type": "pinyin",
+      "value": "hǎo",
+      "plain": "hao3"
+     },
+     {
+      "type": "pinyin",
+      "value": "hào",
+      "plain": "hào"
+     }
+    ],
+    "senses": [
+     {
+      "dictionaryId": 1,
+      "ord": 0,
+      "pos": [
+       "adj"
+      ],
+      "glosses": [
+       "good"
+      ],
+      "rich": ""
+     },
+     {
+      "dictionaryId": 1,
+      "ord": 1,
+      "pos": [],
+      "glosses": [
+       "very"
+      ],
+      "rich": ""
+     },
+     {
+      "dictionaryId": 2,
+      "ord": 0,
+      "pos": [],
+      "glosses": [
+       "gut"
+      ],
+      "rich": "{\"c\":1}"
+     }
+    ],
+    "applied": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "name": "an added sense goes after its dictionary's last; a replaced one loses rich",
+   "items": [
+    {
+     "id": 4,
+     "entryId": 1201,
+     "kind": "partOfSpeech",
+     "groupId": null,
+     "groupName": null,
+     "patch": {
+      "sense": {
+       "dictionaryId": 2,
+       "ord": 0,
+       "pos": [
+        "adj"
+       ],
+       "glosses": [
+        "gut"
+       ]
+      }
+     },
+     "decidedAt": "2026-12-01T10:00:00Z"
+    },
+    {
+     "id": 5,
+     "entryId": 1201,
+     "kind": "meaning",
+     "groupId": null,
+     "groupName": null,
+     "patch": {
+      "sense": {
+       "dictionaryId": 1,
+       "ord": -1,
+       "pos": [],
+       "glosses": [
+        "fine"
+       ]
+      }
+     },
+     "decidedAt": "2026-12-02T10:00:00Z"
+    }
+   ],
+   "want": {
+    "readings": [
+     {
+      "type": "pinyin",
+      "value": "hǎo",
+      "plain": "hao3"
+     }
+    ],
+    "senses": [
+     {
+      "dictionaryId": 1,
+      "ord": 0,
+      "pos": [
+       "adj"
+      ],
+      "glosses": [
+       "good",
+       "well"
+      ],
+      "rich": ""
+     },
+     {
+      "dictionaryId": 1,
+      "ord": 1,
+      "pos": [],
+      "glosses": [
+       "very"
+      ],
+      "rich": ""
+     },
+     {
+      "dictionaryId": 1,
+      "ord": 2,
+      "pos": [],
+      "glosses": [
+       "fine"
+      ],
+      "rich": ""
+     },
+     {
+      "dictionaryId": 2,
+      "ord": 0,
+      "pos": [
+       "adj"
+      ],
+      "glosses": [
+       "gut"
+      ],
+      "rich": ""
+     }
+    ],
+    "applied": [
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "name": "a sense correction of a dictionary the device does not keep is skipped; an example changes nothing stored",
+   "items": [
+    {
+     "id": 6,
+     "entryId": 1201,
+     "kind": "meaning",
+     "groupId": null,
+     "groupName": null,
+     "patch": {
+      "sense": {
+       "dictionaryId": 9,
+       "ord": 0,
+       "pos": [],
+       "glosses": [
+        "x"
+       ]
+      }
+     },
+     "decidedAt": "2026-12-01T10:00:00Z"
+    },
+    {
+     "id": 7,
+     "entryId": 1201,
+     "kind": "example",
+     "groupId": null,
+     "groupName": null,
+     "patch": {
+      "example": {
+       "text": "你好",
+       "translation": "hello"
+      }
+     },
+     "decidedAt": "2026-12-02T10:00:00Z"
+    }
+   ],
+   "want": {
+    "readings": [
+     {
+      "type": "pinyin",
+      "value": "hǎo",
+      "plain": "hao3"
+     }
+    ],
+    "senses": [
+     {
+      "dictionaryId": 1,
+      "ord": 0,
+      "pos": [
+       "adj"
+      ],
+      "glosses": [
+       "good",
+       "well"
+      ],
+      "rich": ""
+     },
+     {
+      "dictionaryId": 1,
+      "ord": 1,
+      "pos": [],
+      "glosses": [
+       "very"
+      ],
+      "rich": ""
+     },
+     {
+      "dictionaryId": 2,
+      "ord": 0,
+      "pos": [],
+      "glosses": [
+       "gut"
+      ],
+      "rich": "{\"c\":1}"
+     }
+    ],
+    "applied": [
+     7
+    ]
+   }
+  }
+ ]
+}

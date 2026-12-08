@@ -10,6 +10,7 @@
 	import { ApiError } from '#lib/api/client.ts';
 	import { getEntryAudio, type AudioResolution } from '#lib/api/audio.ts';
 	import { getCharsUnderRadical, getEntry } from '#lib/api/entries.ts';
+	import { getEntryOrOffline, isOfflineCopy } from '#lib/offline/fallback.ts';
 	import type { Entry, EntryBase, EntryDetail } from '#lib/api/types.ts';
 	import Anatomy from '#lib/aids/Anatomy.svelte';
 	import CharacterOrigin from '#lib/aids/CharacterOrigin.svelte';
@@ -78,7 +79,7 @@
 	import { addCard, deleteCards } from '#lib/features/flashcards/commands/cards.ts';
 	import { saveBookSentence } from '#lib/features/reader/savedSentences.ts';
 	import TranslationEditor from './TranslationEditor.svelte';
-	import { Button, StateNote } from '#lib/ui/index.ts';
+	import { Button, Notice, StateNote } from '#lib/ui/index.ts';
 	import { removeOwnSentence } from './removeSentence';
 	import type { Sentence } from '#lib/api/types.ts';
 	import { loadProviderNames } from '#lib/features/journal/providerNames.ts';
@@ -283,7 +284,8 @@
 		chosenChar = null;
 		onstate?.('loading');
 		try {
-			const loaded = await getEntry(id);
+			// Offline (#455): the dictionaries kept on this device answer, with the person's corrections overlay.
+			const loaded = await getEntryOrOffline(id, (entryId) => session.offlineDictionaries.entry(entryId, app.auth.user?.id ?? null));
 			if (seq !== requestSeq) return;
 			entry = loaded;
 			ontitle?.(loaded.written);
@@ -543,6 +545,9 @@
 	{:else if error}
 		<StateNote kind="error" level={headingLevel === 1 ? 1 : 2} text={error} action={{ label: t('common.action.retry'), onclick: retry }} />
 	{:else if entry}
+		{#if isOfflineCopy(entry)}
+			<Notice title={t('entry.offline.title')} text={t('entry.offline.text')} />
+		{/if}
 		<header class="head">
 			{#if ring}
 				<div class="ring">

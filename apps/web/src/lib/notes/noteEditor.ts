@@ -2,7 +2,7 @@
 
 import { NOTE_MAX_CHARS, noteChars, normalizeNoteText } from './notes';
 
-export type NoteView = 'loading' | 'empty' | 'show' | 'edit' | 'confirmDelete' | 'error';
+export type NoteView = 'loading' | 'empty' | 'show' | 'edit' | 'confirmDelete' | 'error' | 'offline';
 
 function charsOf(draft: string): number {
 	const save = normalizeNoteText(draft);

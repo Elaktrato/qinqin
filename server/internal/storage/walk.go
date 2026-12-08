@@ -257,7 +257,7 @@ func (w *walk) classify(s []string, size int64) (cat string, uid int64, item str
 			w.fontBlobs[sha] = size
 		}
 		return CatPacks, 0, ""
-	case "packages":
+	case "packages", "offline": // #455: the offline dictionary files are built data, like the packages
 		return CatDataPackages, 0, ""
 	case "cache":
 		return CatCache, 0, ""

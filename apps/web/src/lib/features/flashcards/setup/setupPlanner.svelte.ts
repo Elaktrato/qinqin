@@ -109,6 +109,8 @@ export function createSetupPlanner(session: Session, app: AppContext, opts: { ac
 						skip: session.eligibility.skip(),
 						// Offline (or from the saved copy) Start plans no companions (plansOffline, as the session).
 						offline: plansOffline(app.offline),
+						// Offline the words the eligibility index learned online still plan their companions (#455).
+						offlineKnown: (id) => session.eligibility.knows(id),
 						level: {
 							scheme,
 							levelName: setup.levelName,

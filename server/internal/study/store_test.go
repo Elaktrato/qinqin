@@ -6,6 +6,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"os"
+	"strings"
 	"testing"
 	"time"
 
@@ -189,6 +190,62 @@ func TestApplyBumpsVersionAndRefusesInvalid(t *testing.T) {
 	bad.Kind = "Flash!" // not a kind token (a foreign kind such as "flash" is valid, contract 61)
 	if _, err := study.Apply(context.Background(), sqlDB, 1, bad, time.Now(), false); err == nil {
 		t.Error("invalid row applied")
+	}
+}
+
+// intruder runs another device's write of the card just before the write statement of ApplyChecked (after its
+// check): the moment a same-second race lands between the check and the statement.
+type intruder struct {
+	*sql.DB
+	t     *testing.T
+	write string
+}
+
+func (q intruder) ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error) {
+	if q.write != "" && (strings.HasPrefix(strings.TrimSpace(query), "INSERT INTO study_cards") || strings.HasPrefix(strings.TrimSpace(query), "UPDATE study_cards")) {
+		if _, err := q.DB.ExecContext(ctx, q.write); err != nil {
+			q.t.Fatal(err)
+		}
+	}
+	return q.DB.ExecContext(ctx, query, args...)
+}
+
+// A version-checked write (contract 159, #455) is guarded in the statement too: a write that lands between the
+// check and the statement is not overwritten, and the outcome is Skipped.
+func TestApplyCheckedGuardsTheStatement(t *testing.T) {
+	ctx := context.Background()
+	bump := `UPDATE study_cards SET version = version + 1, deck_ids = '["theirs"]' WHERE id = 'c1'`
+	add := `INSERT INTO study_cards (user_id, workspace_id, id, kind, entry_id, skip_kinds, deck_ids, created_at, extra, version, updated_at, modified_at)
+		VALUES (1, 7, 'c1', 'vocab', 1, '[]', '["theirs"]', 't', '{}', 1, '2026-11-01T00:00:00Z', '2026-11-01T00:00:00Z')`
+	for _, c := range []struct {
+		name    string
+		stored  bool
+		write   string
+		cond    study.Condition
+		deleted bool
+	}{
+		{"an edit of the version read", true, bump, study.Condition{Version: 1}, false},
+		{"a deletion of the version read", true, bump, study.Condition{Version: 1}, true},
+		{"an add of a row read as absent", false, add, study.Condition{Absent: true}, false},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			sqlDB := openDB(t)
+			if c.stored {
+				apply(t, sqlDB, 1, card(t, 7, "c1", 1), "2026-11-01T00:00:00Z", false)
+			}
+			defer clockAt(t, "2026-11-01T00:00:10Z")()
+			mine := card(t, 7, "c1", 1).(*rows.Card)
+			mine.DeckIDs = []string{"mine"}
+			cond := c.cond
+			got, err := study.ApplyChecked(ctx, intruder{sqlDB, t, c.write}, 1, mine, ts(t, "2026-11-01T00:00:10Z"), c.deleted, &cond)
+			if err != nil || got != study.Skipped {
+				t.Fatalf("ApplyChecked = %v, %v; want skipped", got, err)
+			}
+			stored, _, _ := study.Load(ctx, sqlDB, 1, 7, rows.Cards, "c1")
+			if d := stored.(*rows.Card).DeckIDs; len(d) != 1 || d[0] != "theirs" || stored.M().DeletedAt != nil {
+				t.Errorf("the other device's write was overwritten: %+v", stored)
+			}
+		})
 	}
 }
 

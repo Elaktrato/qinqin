@@ -21,16 +21,24 @@ vi.mock('#lib/api/library.ts', () => ({
 	updateHighlight: vi.fn(),
 	deleteHighlight: vi.fn()
 }));
-vi.mock('#lib/api/segment.ts', () => ({ segmentWithReadings: vi.fn(async () => []), segmentAt: vi.fn(async () => null), segmentBatch: vi.fn() }));
+vi.mock('#lib/api/segment.ts', async (orig) => ({
+	windowAt: (await orig<typeof import('#lib/api/segment.ts')>()).windowAt,
+	segmentWithReadings: vi.fn(async () => []),
+	segmentAt: vi.fn(async () => null),
+	segmentBatch: vi.fn()
+}));
 vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn(async () => ({ decks: [], cards: [], reviews: [], merged: 0 }))
 }));
 vi.mock('#lib/studycore/currentContext.ts', () => ({ contextForData: () => ({ clock: {} }) }));
 vi.mock('../flashcards/decks/deckStats', () => ({ scheduleIndex: vi.fn(() => new Map()) }));
+vi.mock('#lib/api/lookup.ts', async (orig) => ({ ...(await orig<typeof import('#lib/api/lookup.ts')>()), lookupAt: vi.fn() }));
 
 import { goto } from '$app/navigation';
 import { addBookmark, getBook, getChapter, listBookmarks, listHighlights, setPosition } from '#lib/api/library.ts';
+import { lookupAt } from '#lib/api/lookup.ts';
+import type { LookupResult } from '#lib/api/types.ts';
 import { BookReader } from './bookReader.svelte';
 import { bookHref } from './route';
 
@@ -277,6 +285,30 @@ describe('BookReader bookmarks', () => {
 		await settle();
 		reader.jumpToBookmark({ id: 1, bookId: 1, position: '9:0', label: '', createdAt: '' } as never);
 		expect(reader.bookmarks.error).not.toBe('');
+	});
+});
+
+describe('BookReader lookup offline (#455)', () => {
+	const marked = { entryId: 5, term: '你好', matched: '你好', start: 0, end: 2, offline: true } as unknown as LookupResult;
+
+	it('asks the kept dictionaries for the person signed in when the server cannot be reached', async () => {
+		vi.mocked(lookupAt).mockReset().mockRejectedValue(new TypeError('Failed to fetch'));
+		const device = vi.spyOn(ctx.session.offlineDictionaries, 'lookup').mockResolvedValue([marked]);
+		const { reader } = open();
+		await settle();
+		expect(await reader.lookup.find('zh', '你好世界', 0)).toEqual([marked]);
+		expect(device).toHaveBeenCalledWith('zh', '你好世界', 0, undefined, ctx.session.user);
+	});
+
+	it('keeps the server\'s answer and its other errors', async () => {
+		const device = vi.spyOn(ctx.session.offlineDictionaries, 'lookup').mockResolvedValue([marked]);
+		const { reader } = open();
+		await settle();
+		vi.mocked(lookupAt).mockReset().mockResolvedValue([]);
+		expect(await reader.lookup.find('zh', '世界', 0)).toEqual([]);
+		vi.mocked(lookupAt).mockReset().mockRejectedValue(Object.assign(new Error('nope'), { status: 400 }));
+		await expect(reader.lookup.find('zh', '你', 0)).rejects.toThrow('nope');
+		expect(device).not.toHaveBeenCalled();
 	});
 });
 

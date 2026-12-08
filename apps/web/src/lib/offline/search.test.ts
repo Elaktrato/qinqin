@@ -1,0 +1,67 @@
+import 'fake-indexeddb/auto';
+import { describe, expect, it } from 'vitest';
+
+import fixture from '../../../../../docs/contracts/offline/search.json';
+import { offlineDbWith } from '#lib/testing/offlineDb.ts';
+import { offlineSearch, offlineSearchIds } from './search';
+import { searchPlain } from './searchPlain';
+
+describe('docs/contracts/offline/search.json plain (searchPlain = the Go packs\' SearchPlain)', () => {
+	for (const c of fixture.plain) {
+		it(`${c.lang}: ${JSON.stringify(c.query)}`, () => {
+			expect(searchPlain(c.lang, c.query)).toBe(c.plain);
+		});
+	}
+});
+
+describe('docs/contracts/offline/search.json cases (offlineSearchIds = lexicon.Store.Search)', () => {
+	const db = offlineDbWith(fixture.dictionaries);
+	for (const c of fixture.cases as { name: string; lang: string; query: string; kind?: string; limit?: number; expect: [number, string][]; offline?: [number, string][] }[]) {
+		it(c.name, async () => {
+			const got = await offlineSearchIds(await db, { lang: c.lang, text: c.query, kind: c.kind, limit: c.limit });
+			expect(got?.map((h) => [h.id, h.source])).toEqual(c.offline ?? c.expect);
+		});
+	}
+});
+
+describe('offlineSearch', () => {
+	it('answers the GET /api/search shape: the base, the source, the first gloss of each dictionary, no levels', async () => {
+		const db = await offlineDbWith(fixture.dictionaries);
+		const hits = await offlineSearch(db, { lang: 'zh', text: '书店' });
+		expect(hits).toEqual([
+			{
+				id: 7,
+				language: 'zh',
+				kind: 'word',
+				written: '书店',
+				readings: [
+					{ type: 'pinyin', value: 'shū diàn', plain: 'shudian', ord: 0 },
+					{ type: 'bopomofo', value: 'ㄕㄨ ㄉㄧㄢˋ', plain: 'ㄕㄨ ㄉㄧㄢˋ', ord: 1 }
+				],
+				attrs: {},
+				radicalId: null,
+				source: 'written',
+				glosses: [{ dictionaryId: 1, gloss: 'bookstore' }],
+				levels: []
+			}
+		]);
+	});
+
+	it('shows a usually-kana word by its kana, as the server does', async () => {
+		const db = await offlineDbWith(fixture.dictionaries);
+		const [hit] = (await offlineSearch(db, { lang: 'ja', text: 'する' }))!;
+		expect(hit.written).toBe('する');
+	});
+
+	it('answers null for a scheme or level filter (the level lists are the server\'s)', async () => {
+		const db = await offlineDbWith(fixture.dictionaries);
+		expect(await offlineSearch(db, { lang: 'zh', text: 'zhong', scheme: 'hsk' })).toBeNull();
+		expect(await offlineSearch(db, { lang: 'zh', text: 'zhong', level: '1' })).toBeNull();
+	});
+
+	it('reads only the kept dictionaries of the language', async () => {
+		const db = await offlineDbWith(fixture.dictionaries);
+		expect(await offlineSearchIds(db, { lang: 'ja', text: '中国' })).toEqual([]);
+		expect(await offlineSearchIds(db, { lang: 'es', text: 'book' })).toEqual([]);
+	});
+});

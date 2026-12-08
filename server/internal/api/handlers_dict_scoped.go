@@ -209,6 +209,7 @@ func (s *server) importScoped(w http.ResponseWriter, r *http.Request, sc pack.In
 		writeInternal(w, r)
 		return
 	}
+	s.offlineScopedChanged(ctx, d.ID) // a re-import of a kept dictionary: its offline file again (#455)
 	writeJSON(w, http.StatusCreated, d)
 }
 
@@ -301,6 +302,7 @@ func (s *server) deleteScoped(w http.ResponseWriter, r *http.Request, rawID, whe
 		writeInternal(w, r)
 		return
 	}
+	s.offlineSweep() // its offline files leave the disk (#455)
 	w.WriteHeader(http.StatusNoContent)
 }
 

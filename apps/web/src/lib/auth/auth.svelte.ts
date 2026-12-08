@@ -9,6 +9,7 @@ import { hasSession, stepFor, type LoginStep, type MfaChallenge } from '#lib/acc
 import { emailLoginVerify, mfaStep, type LoginBody } from '#lib/api/mfa.ts';
 import { cleanupPartitions, ownPartition } from '#lib/pwa/partitions.ts';
 import { clearPackages } from '#lib/packages/store.ts';
+import { forgetPersonalOffline } from '#lib/offline/db.ts';
 import { clearReceipts } from '#lib/pwa/prepareOffline.ts';
 import { browserPushEnv, forgetThisDevice } from '#lib/pwa/push.ts';
 import { ApiError, SESSION_KEY, TOKEN_KEY, clearToken, getLegacyToken, getToken, setSessionKey } from '#lib/api/client.ts';
@@ -307,10 +308,15 @@ export class Auth {
 		else await move();
 	}
 
-	/** Offline copies of the API (all partitions), the kept packages (#274) and the "prepared" receipts. Best effort. */
+	/**
+	 * Offline copies of the API (all partitions), the kept packages (#274), the "prepared" receipts, and the personal
+	 * part of the offline dictionaries (#455, owner ruling 1: group and personal dictionaries and the overlay go, the
+	 * server-wide dictionaries stay for this instance). Best effort.
+	 */
 	#forgetOfflineCopies(): void {
 		void cleanupPartitions(undefined, null);
 		void clearPackages();
+		void forgetPersonalOffline();
 		try {
 			clearReceipts(this.#deps.local());
 		} catch {

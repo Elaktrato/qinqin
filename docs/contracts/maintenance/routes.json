@@ -870,6 +870,22 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/offline/corrections",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/offline/dictionaries",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/offline/dictionaries/{id}/{revision}/{chunk}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/offline/strokes/{lang}/{revision}/{chunk}",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/origin-packs",
 			"class": "read"
 		},

@@ -557,6 +557,7 @@ func (s *socialAPI) handleAdminDeleteGroup(w http.ResponseWriter, r *http.Reques
 		s.groupFail(w, r, err)
 		return
 	}
+	s.offlineSweep() // the group dictionaries' offline files leave the disk (#455)
 	w.WriteHeader(http.StatusNoContent)
 }
 
