@@ -66,13 +66,7 @@
 		total: ctl.queueProgress.total
 	})}
 	progress={ctl.queueProgress}
-	countText={ctl.queueProgress.pending > 0
-		? t('study.session.progressRepeat', {
-				position: ctl.queueProgress.position,
-				total: ctl.queueProgress.total,
-				count: ctl.queueProgress.pending
-			})
-		: t('study.session.count', { position: ctl.queueProgress.position, total: ctl.queueProgress.total })}
+	countText={t('study.session.count', { position: ctl.queueProgress.position, total: ctl.queueProgress.total })}
 	done={ctl.shownDone && ctl.shownCard !== null}
 	keys={ctl.ownKeys
 		? ctl.ownKeysLine

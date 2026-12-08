@@ -7518,7 +7518,6 @@
 	"study.session.practiceRegraded": "Changed to {grade}. Your schedule stays as it is.",
 	"study.session.practiceUnchanged": "Practice only: your schedule has not changed.",
 	"study.session.progressBar": "Cards done in this session",
-	"study.session.progressRepeat": "{position} / {total}, {count} to repeat",
 	"study.session.regrade.back": "Back",
 	"study.session.regrade.backLabel": "Back to the card graded before, to change its grade, key Z",
 	"study.session.regrade.changed": "Changed to {grade}. Next review {when}.",

@@ -7518,7 +7518,6 @@
 	"study.session.practiceRegraded": "Geändert in {grade}. Dein Wiederholungsplan bleibt, wie er ist.",
 	"study.session.practiceUnchanged": "Nur geübt: Dein Wiederholungsplan hat sich nicht geändert.",
 	"study.session.progressBar": "Erledigte Karten in dieser Lernsitzung",
-	"study.session.progressRepeat": "{position} / {total}, {count} zu wiederholen",
 	"study.session.regrade.back": "Zurück",
 	"study.session.regrade.backLabel": "Zurück zur zuvor bewerteten Karte, um ihre Bewertung zu ändern, Taste Z",
 	"study.session.regrade.changed": "Geändert in {grade}. Nächste Wiederholung {when}.",

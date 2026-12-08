@@ -7518,7 +7518,6 @@
 	"study.session.practiceRegraded": "{grade}に変更しました。復習スケジュールは変わりません。",
 	"study.session.practiceUnchanged": "練習のみのため、復習スケジュールは変わっていません。",
 	"study.session.progressBar": "このセッションで終えたカード",
-	"study.session.progressRepeat": "{position} / {total}、やり直し{count}",
 	"study.session.regrade.back": "戻る",
 	"study.session.regrade.backLabel": "前に評価したカードに戻って評価を変更、キーZ",
 	"study.session.regrade.changed": "{grade}に変更しました。次の復習は{when}です。",

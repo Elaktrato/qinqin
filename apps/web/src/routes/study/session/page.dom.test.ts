@@ -824,7 +824,8 @@ describe('Back: change a misclicked grade (#131)', () => {
 		expect(await screen.findByText('日')).toBeTruthy();
 		await gradeShown(/^Again/);
 		expect(await screen.findByText('月')).toBeTruthy();
-		expect(screen.getByText('2 / 3, 1 to repeat')).toBeTruthy();
+		// #486: the card that comes back is one more showing in the total.
+		expect(screen.getByText('2 / 4')).toBeTruthy();
 
 		await fireEvent.click(screen.getByRole('button', { name: /^Back to the card graded before/ }));
 		expect(await screen.findByText('日')).toBeTruthy();
@@ -945,7 +946,7 @@ describe('Back: change a misclicked grade (#131)', () => {
 		history([word(11), word(12), word(13)], []);
 		render(Page, { context: ctx.context });
 		await gradeShown(/^Again/);
-		expect(await screen.findByText('2 / 3, 1 to repeat')).toBeTruthy();
+		expect(await screen.findByText('2 / 4')).toBeTruthy();
 		await fireEvent.keyDown(window, { key: 'z' });
 		expect(await screen.findByText('Graded Again')).toBeTruthy();
 		await fireEvent.click(gradeButton('Good'));
@@ -1280,7 +1281,8 @@ describe('practice sessions: review ahead and cram (#303)', () => {
 		render(Page, { context: ctx.context });
 		expect(await screen.findByText('1 / 2')).toBeTruthy();
 		await gradeShown(/^Again/);
-		expect(await screen.findByText(/^2 \/ 2/)).toBeTruthy();
+		// The Again's re-show is one more showing (#486).
+		expect(await screen.findByText('2 / 3')).toBeTruthy();
 		await fireEvent.keyDown(window, { key: 'z' });
 		expect(await screen.findByText('Graded Again')).toBeTruthy();
 		await fireEvent.keyDown(window, { key: '3' });
