@@ -1,5 +1,17 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## Settings: romaji named, furigana left alone (2026-12-08, owner)
+2 new keys (`settings.romanisation.titleRomaji`, `settings.romanisation.introRomaji`: the heading and intro of Settings →
+Study → Romanisation in a Japanese workspace, which has the romaji switch alone) and 1 changed key
+(`settings.romanisation.romajiNote`), after the owner read the general title as covering furigana too. Read by two
+native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with the screen described. **Agent reviews
+only; no person has reviewed these strings.** Applied:
+- Both: `titleRomaji` ローマ字 OK.
+- Both: 非表示にできます instead of 隠します (the intro describes an option, and matches 表示しない), and the "Latin
+  letters" back in the example; R2's intro taken: アルファベット表記, 引き続き for "still", and 非表示にしたローマ字 instead
+  of 隠した読み (読み suggests the kana reading, the very confusion being fixed).
+- Both: この設定 instead of このスイッチ (a radio group) and 非表示になりません; R2's note taken (専用の設定で切り替えられます).
+
 ## The removal notice and a removal no longer allowed (2026-12-06, #447, #448)
 
 Three new keys (`mail.emailRemoved.subject`, `mail.emailRemoved.body`: the notice to an address that was removed;

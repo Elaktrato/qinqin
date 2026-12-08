@@ -1,5 +1,19 @@
 # Review record: German interface catalogue (de, #144)
 
+## Settings: romaji named, furigana left alone (2026-12-08, owner)
+2 new keys (`settings.romanisation.titleRomaji`, `settings.romanisation.introRomaji`: the heading and intro of Settings →
+Study → Romanisation in a Japanese workspace, which has the romaji switch alone) and 1 changed key
+(`settings.romanisation.romajiNote`), after the owner read „Umschrift“ as covering furigana too. Read by two native-German
+teacher agents (R1, R2, `claude -p --effort high`, no tools) with the screen described. **Agent reviews only; no person
+has reviewed these strings.** Applied:
+- Both: `titleRomaji` „Romaji“ OK.
+- Both: no imperative in the intro („Blende … aus“ read as an order); R1's „Hier kannst du … ausblenden“ taken, with R2's
+  „lateinische Buchstaben“ (closer to "Latin letters" than „Lateinschrift“). R1's „per Romaji-Eingabe“ and „erscheint …
+  als letzter Hinweis“ (the draft's „ist … der letzte Hinweis“ could read as "the latest hint").
+- Both: the note without „dieser Schalter“ (the control is a radio group) and without a capital „Sie“ after the colon (read
+  as the formal you); R1's „Furigana (Kana über Kanji) sind davon nicht betroffen: Dafür gibt es im Reader eine eigene
+  Einstellung.“ taken over R2's, which said „Einstellung“ twice.
+
 ## The removal notice and a removal no longer allowed (2026-12-06, #447, #448)
 
 Three new keys (`mail.emailRemoved.subject`, `mail.emailRemoved.body`: the notice to an address that was removed;
