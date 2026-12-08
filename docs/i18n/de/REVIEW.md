@@ -1481,3 +1481,9 @@ R2, `claude -p --effort high`, no tools). **Agent reviews only; no person has re
 - R1 taken: „sobald eine Stimme für diese Sprache verfügbar ist – auf diesem Gerät oder als KI-Stimme“ („Stimme“ no
   longer three times; „KI-Stimme“ as the catalogue names it).
 - Removed with the empty lesson screen: `courses.player.noVoice`, `courses.player.noWords` (retired).
+## Study cards: the re-show count and the tone button (2026-12-08, #486)
+No new key, so no reviewer run. Removed from every catalogue: `study.session.progressRepeat` („{position} / {total},
+{count} zu wiederholen“): a card that comes back now adds one to the total and the top bar shows `study.session.count`
+alone. The tone card's new button on each pad and the group of five tones it opens take their names from the existing
+`flashcards.tone.toneForN` („Ton für Silbe {n}“) and `flashcards.tone.toneFor`; `flashcards.tone.prompt` („nutze die
+Schaltflächen“) still fits, the five tones are buttons behind that one.

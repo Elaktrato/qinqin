@@ -10,6 +10,16 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   pinned to the bottom of a view (the study session's answer buttons, lesson and practice docks, action bars, the
   read-aloud bar) now stay above the phone's own navigation bar, with gesture or 3-button navigation. At the top,
   a scrolled page no longer shows through the status bar under the clock.
+- **Study cards on a phone (#486).** The tags above a card are one line again: the task, then at most three outline
+  tags (level first, "+n" for the rest), a long one cut short. A deck named after its level ("HSK 3.0 (characters) ·
+  HSK 1") no longer shows beside the level tag that says the same. The writing pad takes the height this frees (the
+  Hint button and the character dots now share a line). The readings in a hint are the readings table again, one row
+  per reading system with its label, and hidden romanisation stays hidden. On the tone card three syllable pads fit
+  side by side and the row of 1–5 under each pad is gone: swipe, tap and the 1–5 keys still work, and a small button
+  on each pad picks its tone without a gesture (for screen readers, switch access and anyone who cannot swipe).
+  Between cards there is no "Loading card…" flash: the next card is prepared while the current one shows, and the
+  card options button stays in the top bar. A card that comes back adds one to the total ("3 / 21" instead of
+  "3 / 20, 1 to repeat"), and the progress bar uses the same total.
 
 ## Upgrading
 
