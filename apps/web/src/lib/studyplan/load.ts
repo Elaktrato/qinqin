@@ -9,7 +9,7 @@ import type { Scheme, Workspace } from '#lib/api/types.ts';
 import type { Session } from '#lib/context/session.svelte.ts';
 import { COURSES_ID, FLASHCARDS_ID, featureEnabled } from '#lib/features/index.ts';
 import type { FeatureSwitch } from '#lib/features/switches.svelte.ts';
-import { workspaceCourse } from '#lib/features/courses/courseData.ts';
+import { shownWorkspaceCourse } from '#lib/features/courses/shown.ts';
 import { knownKeys } from '#lib/features/courses/progress.ts';
 import { loadLevelItems } from '#lib/features/flashcards/decks/systemDeckItems.ts';
 import { levelDecks } from '#lib/features/flashcards/decks/systemDecks.ts';
@@ -98,7 +98,7 @@ export async function loadStudyPlan(
 	const wanted = decks.filter((deck) => deck.ord <= row.level);
 	const lists = await Promise.all(wanted.map((deck) => loadLevelItems(session.caches.levelItems, deck)));
 
-	const course = featureEnabled(COURSES_ID, features) ? await workspaceCourse(session, workspace) : null;
+	const course = featureEnabled(COURSES_ID, features) ? await shownWorkspaceCourse(session, workspace) : null;
 	const day = session.zone.day();
 	const today = day.today(now);
 	const progress = planProgress({

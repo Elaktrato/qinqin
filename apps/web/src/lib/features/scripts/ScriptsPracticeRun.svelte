@@ -280,8 +280,8 @@
 
 	.dock {
 		position: sticky;
-		bottom: 0;
-		padding-block: var(--space-2) var(--space-3);
+		bottom: var(--bottom-bar-space, 0px);
+		padding-block: var(--space-2) calc(var(--space-3) + var(--bottom-safe-pad));
 		background: var(--panel);
 	}
 
