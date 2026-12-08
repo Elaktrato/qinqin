@@ -6,6 +6,9 @@ on:
     tags: ["v*"]
   pull_request:
     branches: [main, develop]
+  # dependabot-automerge starts test and e2e on develop after it merged something: a merge made with GITHUB_TOKEN
+  # starts no push run (issue #475, item 4). The image and release jobs stay push-only.
+  workflow_dispatch:
 
 # Least privilege by default; the image job asks for packages: write itself.
 permissions:

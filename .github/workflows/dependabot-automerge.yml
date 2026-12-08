@@ -5,7 +5,8 @@ name: dependabot-automerge
 # A schedule, not a pull_request trigger: #327 keeps workflow_run, pull_request_target and GITHUB_TOKEN out of
 # anything a pull request starts. A schedule runs the default branch's code, so this starts working once it is
 # on main; it never checks out a pull request's code, only reads its checks and merges through the API.
-# A merge made with GITHUB_TOKEN starts no push workflow on the target branch (GitHub's loop guard).
+# A merge made with GITHUB_TOKEN starts no push workflow on the target branch (GitHub's loop guard), so after a
+# merge the script starts build and security there by workflow_dispatch (issue #475, item 4).
 
 on:
   schedule:
@@ -32,7 +33,8 @@ jobs:
       contents: write
       pull-requests: write
       checks: read
-      actions: read
+      # write: start build and security on the target branch after a merge (workflow_dispatch).
+      actions: write
       statuses: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -50,6 +50,30 @@ test('majorUpdates finds a major hidden in a group body', () => {
 	assert.deepEqual(majorUpdates('build(docker): bump node from `aaa` to `bbb`', ''), []);
 });
 
+test('a real grouped Docker pull request (#386): tag minors, no major', () => {
+	const title = 'build(docker): bump the docker group with 2 updates';
+	const body = [
+		'Bumps the docker group with 2 updates: golang and alpine.',
+		'',
+		'Updates `golang` from 1.26-alpine to 1.27-alpine',
+		'',
+		'Updates `alpine` from 3.22 to 3.24',
+	].join('\n');
+	assert.deepEqual(versionChanges(title, body), [
+		{ from: '1.26-alpine', to: '1.27-alpine' },
+		{ from: '3.22', to: '3.24' },
+	]);
+	assert.deepEqual(majorUpdates(title, body), []);
+	assert.deepEqual(majorUpdates(title, 'Updates `node` from 22-alpine to 24-alpine'), ['22-alpine → 24-alpine']);
+});
+
+test('verdict marks a held-back major so it can be labelled', () => {
+	const v = verdict({ ...base, pr: pr({ title: 'build(deps): bump typescript from 5.9.3 to 7.0.2' }) });
+	assert.equal(v.merge, false);
+	assert.equal(v.major, true);
+	assert.equal(verdict({ ...base, pr: pr(), runs: [] }).major, undefined);
+});
+
 test('verdict merges a green minor/patch Dependabot pull request', () => {
 	assert.deepEqual(verdict({ ...base, pr: pr() }), { merge: true });
 });

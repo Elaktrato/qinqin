@@ -12,11 +12,17 @@
 //     (success, neutral or skipped), and no commit status is pending or failed;
 //   - its head commit is older than MIN_AGE_MS, so workflows that are still being created are not missed.
 // The merge names the head commit it checked (`sha`), so a commit pushed in between is never merged unchecked.
+// A held-back major gets the `needs-owner` label once, so it shows as waiting in the pull request list.
+// After a run that merged something, build and security are started on the target branch by workflow_dispatch.
 //
 // node scripts/dependabot-automerge.mjs   (GITHUB_TOKEN, GITHUB_REPOSITORY; DRY_RUN=1 only reports)
 
 const PASSED = new Set(['success', 'neutral', 'skipped']);
 export const MIN_AGE_MS = 3 * 60 * 1000;
+/** Put on a held-back major so it shows in the pull request list as waiting for the owner. */
+export const MAJOR_LABEL = 'needs-owner';
+/** Started on a branch after this run merged into it (a GITHUB_TOKEN merge starts no push run). */
+export const CI_AFTER_MERGE = ['build.yml', 'security.yml'];
 
 /** versionChanges reads the "from X to Y" pairs of Dependabot's title and its "Bumps …" / "Updates …" lines. */
 export function versionChanges(title, body) {
@@ -57,7 +63,9 @@ export function verdict({ pr, repo, runs, checks, statuses, commitDate, now }) {
 	if (pr.draft) return { merge: false, reason: 'draft' };
 	if (pr.head?.repo?.full_name !== repo) return { merge: false, reason: 'head is not in this repository' };
 	const majors = majorUpdates(pr.title, pr.body);
-	if (majors.length) return { merge: false, reason: `major update (${majors.join(', ')}) waits for the owner` };
+	if (majors.length) {
+		return { merge: false, major: true, reason: `major update (${majors.join(', ')}) waits for the owner` };
+	}
 	if (now - Date.parse(commitDate) < MIN_AGE_MS) return { merge: false, reason: 'head commit is too new' };
 	if (!runs.length) return { merge: false, reason: 'no workflow run on the head commit yet' };
 	if (!checks.length) return { merge: false, reason: 'no check run on the head commit yet' };
@@ -110,6 +118,7 @@ async function main() {
 	const prs = (await all(`/repos/${repo}/pulls?state=open`)).filter((p) => p.user?.login === 'dependabot[bot]');
 	console.log(`${prs.length} open Dependabot pull request(s)`);
 	let failed = 0;
+	const mergedInto = new Set();
 	for (const pr of prs) {
 		const sha = pr.head.sha;
 		try {
@@ -130,6 +139,11 @@ async function main() {
 			});
 			if (!v.merge) {
 				console.log(`#${pr.number} waits: ${v.reason}`);
+				if (v.major && !dry && !pr.labels?.some((l) => l.name === MAJOR_LABEL)) {
+					// The label makes a held-back major visible in the pull request list; GitHub creates it on first use.
+					await api(`/repos/${repo}/issues/${pr.number}/labels`, { method: 'POST', body: { labels: [MAJOR_LABEL] } });
+					console.log(`#${pr.number} labelled ${MAJOR_LABEL}`);
+				}
 				continue;
 			}
 			if (dry) {
@@ -141,10 +155,24 @@ async function main() {
 				body: { sha, merge_method: 'merge' },
 			});
 			console.log(`#${pr.number} merged (${sha})`);
+			mergedInto.add(pr.base.ref);
 		} catch (e) {
 			// A conflict, a head that moved or a merge another run made first: report it, try again next run.
 			failed++;
 			console.log(`#${pr.number} not merged: ${e.message}`);
+		}
+	}
+	// A merge made with GITHUB_TOKEN starts no push workflow, so the merged result would go untested until the next
+	// push. A workflow_dispatch sent with GITHUB_TOKEN does start one: run build and security on each target branch.
+	for (const ref of mergedInto) {
+		for (const wf of CI_AFTER_MERGE) {
+			try {
+				await api(`/repos/${repo}/actions/workflows/${wf}/dispatches`, { method: 'POST', body: { ref } });
+				console.log(`started ${wf} on ${ref}`);
+			} catch (e) {
+				failed++;
+				console.log(`${wf} on ${ref} not started: ${e.message}`);
+			}
 		}
 	}
 	if (failed) console.log(`::warning::${failed} Dependabot pull request(s) could not be merged, see the log`);
