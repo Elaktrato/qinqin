@@ -8,6 +8,7 @@
 	//   tone   'neutral' (default, the muted text colour) | 'accent' (the readable accent: the person's own tags)
 	//   lang   the text's language (a deck named in the studied language)
 	//   label  an accessible name when the text alone does not say it ("+2" → "2 more tags")
+	// A tag narrower than its text (max-width, a one-line row) cuts it short with an ellipsis.
 	import type { Snippet } from 'svelte';
 
 	let {
@@ -19,7 +20,7 @@
 </script>
 
 <span class="tag {tone}" data-tag={tone} {lang} role={label ? 'img' : undefined} aria-label={label}
-	>{@render children()}</span
+	><span class="text">{@render children()}</span></span
 >
 
 <style>
@@ -27,6 +28,7 @@
 		display: inline-flex;
 		align-items: center;
 		box-sizing: border-box;
+		min-width: 0;
 		max-width: 100%;
 		padding: 0.125rem 0.625rem;
 		border: var(--outline-width) solid var(--readable-muted);
@@ -37,6 +39,10 @@
 		font-weight: var(--weight-strong);
 		line-height: var(--line-body);
 		white-space: nowrap;
+	}
+	/* The text in its own box: an ellipsis needs a block, the pill is a flex box (#486: a long tag is cut short). */
+	.text {
+		min-width: 0;
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}

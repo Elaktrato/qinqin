@@ -7,6 +7,7 @@ import { useCardFace } from './cardFace.svelte';
 import faceSource from './StudyFace.svelte?raw';
 import topSource from './SessionTop.svelte?raw';
 import headerSource from './FaceHeader.svelte?raw';
+import tagSource from '#lib/ui/Tag.svelte?raw';
 import dockSource from './ActionDock.svelte?raw';
 import promptSource from './FacePrompt.svelte?raw';
 import workSource from './FaceWork.svelte?raw';
@@ -69,15 +70,35 @@ describe('StudyFace (#101)', () => {
 		expect(count.getAttribute('aria-atomic')).toBe('true');
 	});
 
-	it('the header shows the kind as the accent tag, then level, deck and the status tags (v0.11.0 Session board)', () => {
-		const chips = createRawSnippet(() => ({ render: () => '<span data-tag="neutral">Again, look 2 of 3</span>' }));
-		render(CardHarness, { card: PrimaryCard, kindLabel: 'Build the sentence', deck: 'General', level: 'HSK 1', chips });
+	it('the header shows the kind as the accent tag, then level, the status tags and the deck (v0.11.0 Session board)', () => {
+		render(CardHarness, { card: PrimaryCard, kindLabel: 'Build the sentence', deck: 'General', level: 'HSK 1', tags: ['Again, look 2 of 3'] });
 		const head = document.querySelector('.face-head')!;
 		expect(head.querySelector('.kind')?.textContent).toBe('Build the sentence');
 		const tags = [...head.querySelectorAll('[data-tag]')].map((el) => [el.textContent, el.getAttribute('data-tag')]);
-		expect(tags.map(([text]) => text)).toEqual(['Build the sentence', 'HSK 1', 'General', 'Again, look 2 of 3']);
+		expect(tags.map(([text]) => text)).toEqual(['Build the sentence', 'HSK 1', 'Again, look 2 of 3', 'General']);
 		expect(tags[0]?.[1]).toBe('accent');
-		expect(headerSource).toMatch(/\.face-head\s*\{[^}]*flex-wrap:\s*wrap/);
+		expect(tags[3]?.[1]).toBe('accent');
+	});
+
+	it('the tags are one line: no wrapping, a long tag cut with an ellipsis inside its pill (#486)', () => {
+		expect(headerSource).toMatch(/\.face-head\s*\{[^}]*flex-wrap:\s*nowrap/);
+		expect(headerSource).not.toMatch(/flex-wrap:\s*wrap/);
+		expect(headerSource).toMatch(/\.face-tags\s*\{[^}]*min-width:\s*0/);
+		expect(headerSource).toMatch(/\.face-tags\s*\{[^}]*overflow:\s*hidden/);
+		expect(tagSource).toMatch(/\.text\s*\{[^}]*text-overflow:\s*ellipsis/);
+		render(CardHarness, { card: PrimaryCard, level: 'HSK 3.0 (characters) HSK 1' });
+		expect(document.querySelector('.face-head [data-tag] .text')).not.toBeNull();
+	});
+
+	it('the level deck and the level show once, and at most three tags follow the task, the last "+n" (#486)', () => {
+		render(CardHarness, { card: PrimaryCard, kindLabel: 'Write', level: 'HSK 3.0 (characters) HSK 1', deck: 'HSK 3.0 (characters) · HSK 1' });
+		expect([...document.querySelectorAll('.face-head [data-tag]')].map((el) => el.textContent)).toEqual(['Write', 'HSK 3.0 (characters) HSK 1']);
+		cleanup();
+		render(CardHarness, { card: PrimaryCard, kindLabel: 'Write', level: 'HSK 1', deck: 'Travel', tags: ['Practice', 'Again, look 2 of 3', 'New'] });
+		const shown = [...document.querySelectorAll('.face-head [data-tag]')];
+		expect(shown.map((el) => el.textContent)).toEqual(['Write', 'HSK 1', 'Practice', '+3']);
+		expect(shown[3].getAttribute('aria-label')).toBe('3 more tags');
+		expect(document.querySelectorAll('.face-tags > li')).toHaveLength(3);
 	});
 
 	it('a card without deck or level shows only its kind (and its status)', () => {

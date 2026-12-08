@@ -1,7 +1,7 @@
 // The tag order (docs/contracts/themes/tags.json, #355): the shared fixture first, then the web's own edges.
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/themes/tags.json';
-import { TAG_KINDS, TAG_MAX, orderTags, type TagKind } from './tags';
+import { TAG_KINDS, TAG_MAX, orderTags, tagKey, type TagKind } from './tags';
 
 type Pair = [string, string];
 const toTags = (pairs: Pair[]) => pairs.map(([kind, label]) => ({ kind: kind as TagKind, label }));
@@ -38,5 +38,32 @@ describe('orderTags', () => {
 		const input = toTags([['own', 'A'], ['level', 'HSK 1']]);
 		orderTags(input);
 		expect(input.map((t) => t.label)).toEqual(['A', 'HSK 1']);
+	});
+});
+
+describe('duplicate tags (#486)', () => {
+	it('the deck named after the level shows once: the level tag stays, the deck goes', () => {
+		const out = orderTags(toTags([['own', 'HSK 3.0 (characters) · HSK 1'], ['level', 'HSK 3.0 (characters) HSK 1']]));
+		expect(out.shown.map((t) => [t.kind, t.label])).toEqual([['level', 'HSK 3.0 (characters) HSK 1']]);
+		expect(out.more).toBe(0);
+	});
+
+	it('case, width, spaces and punctuation do not make a tag different', () => {
+		expect(tagKey('HSK 3.0 · HSK 1')).toBe(tagKey('hsk3.0 hsk1'));
+		expect(tagKey('ＨＳＫ１')).toBe(tagKey('HSK 1'));
+		expect(tagKey('JLPT N5')).toBe(tagKey('JLPT・N5'));
+		expect(tagKey('HSK 1')).not.toBe(tagKey('HSK 2'));
+		expect(tagKey('故乡')).not.toBe(tagKey('故事'));
+	});
+
+	it('a duplicate takes no place: the "+n" counts only different tags', () => {
+		const out = orderTags(toTags([['level', 'HSK 1'], ['own', 'HSK · 1'], ['own', 'Travel'], ['own', 'Food']]));
+		expect(out.shown.map((t) => t.label)).toEqual(['HSK 1', 'Travel', 'Food']);
+		expect(out.more).toBe(0);
+	});
+
+	it('a label of punctuation only is kept as it is', () => {
+		const out = orderTags(toTags([['own', '·'], ['own', '–']]));
+		expect(out.shown.map((t) => t.label)).toEqual(['·', '–']);
 	});
 });

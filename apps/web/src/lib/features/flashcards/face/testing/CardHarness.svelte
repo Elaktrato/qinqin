@@ -11,7 +11,7 @@
 	let {
 		card,
 		cardProps = {},
-		chips,
+		tags = [],
 		status,
 		kindLabel = 'Recognise',
 		deck = null,
@@ -25,7 +25,7 @@
 	}: {
 		card: Component<any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 		cardProps?: Record<string, unknown>;
-		chips?: Snippet;
+		tags?: string[];
 		status?: Snippet;
 		kindLabel?: string;
 		deck?: string | null;
@@ -63,7 +63,7 @@
 	progress={{ position: 1, total: 3 }}
 	countText="1 / 3"
 	{done}
-	{chips}
+	{tags}
 	{status}
 	{onend}
 	{onmenu}
