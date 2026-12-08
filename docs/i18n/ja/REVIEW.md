@@ -1465,3 +1465,11 @@ teacher agents (R1, R2, `claude -p --effort high`, no tools) with the row and ho
 - R1: the draft 完了 OK. R2, taken: 学習済み — on a grammar list 完了 is also a grammar term (perfective, as in 〜た or
   〜てしまう), so 「〜た、過去（普通形）、完了」 would sound like part of the description; 学習済み is plainly a learner
   status and does not clash with 習得 (the level's "learned" count).
+## The app's error page (2026-12-08, #490)
+3 keys (`common.errorPage.title`, `.text`, `.reload`), read by two native-Japanese teacher agents (R1, R2, `claude -p
+--effort high`, no tools) with the page described (inside the app, a program error, one Reload button, Home as a link
+in the line). **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `text` without the sentence-initial 「または」 and without a second 「〜ください」.
+- R1's wording taken: 「再読み込みして、もう一度お試しください。<link>ホーム</link>に戻ることもできます。」 (keeps the
+  glossary's 「もう一度お試しください」 and offers Home as an option; R2's 「〜いただくか、〜に戻ってください」 not taken).
+- `title` and `reload` OK from both, as drafted.

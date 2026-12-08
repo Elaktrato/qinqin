@@ -30,6 +30,8 @@
 			(result) => {
 				if (cancelled) return;
 				data = result;
+				results = [];
+				index = 0;
 				status = result === null ? 'missing' : 'ready';
 			},
 			() => {
@@ -50,32 +52,34 @@
 		data ? buildExercises(data.lesson, attempt === 0 ? data.lesson.id : `${data.lesson.id}:${attempt}`) : []
 	);
 	let index = $state(0);
-	// Per exercise: null while open, then right on the first try or not.
+	// Per exercise: unset while open, then right on the first try or not. A new run (the lesson loaded, Retry) starts
+	// with none, set where the run starts, never by an effect (#490, below).
 	let results = $state<(boolean | null)[]>([]);
-	let tokens = $state<string[] | null>(null);
 	let nextButton = $state<HTMLElement | undefined>(undefined);
 	let instruction = $state<HTMLElement | null>(null);
 	let saved = $state<Progress | null>(null);
 	let saveError = $state('');
-
-	$effect(() => {
-		results = exercises.map(() => null);
-		index = 0;
-	});
 
 	const current = $derived<Exercise | null>(exercises[index] ?? null);
 	const answered = $derived(results[index] !== null && results[index] !== undefined);
 	const finished = $derived(exercises.length > 0 && index >= exercises.length);
 	const score = $derived(results.filter((r) => r === true).length);
 
-	// Word order needs the sentence cut into tiles.
+	// Word order needs the sentence cut into tiles: loaded per exercise, and the tiles of another exercise never show.
+	// No effect writes state the view reads while it runs (#490): when one did (`tokens = null` as the exercise
+	// changed, the results reset as the run changed), Svelte re-ran the view's blocks eagerly inside the flush, and
+	// the word-order board of the exercise just left, already on its way out, reconciled its tiles once more and threw
+	// ("Cannot read properties of undefined (reading 'e')"): SvelteKit's bare 500 page instead of the result.
+	let cut = $state<{ key: string; tokens: string[] } | null>(null);
+	const tokenKey = (ex: Exercise): string => `${attempt}:${index}:${ex.example.id}`;
+	const tokens = $derived(current !== null && current.kind === 'order' && cut?.key === tokenKey(current) ? cut.tokens : null);
 	$effect(() => {
 		const ex = current;
-		tokens = null;
 		if (ex === null || ex.kind !== 'order') return;
+		const key = tokenKey(ex);
 		let cancelled = false;
 		void loadTokens(language, ex.example.text, (l, t) => segmentBatch(l, t)).then((t) => {
-			if (!cancelled) tokens = t;
+			if (!cancelled) cut = { key, tokens: t };
 		});
 		return () => {
 			cancelled = true;
@@ -121,7 +125,7 @@
 
 	function retry(): void {
 		attempt += 1;
-		results = exercises.map(() => null);
+		results = [];
 		index = 0;
 		saved = null;
 		saveError = '';

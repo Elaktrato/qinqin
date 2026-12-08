@@ -94,6 +94,7 @@ What each route takes and answers, area by area. [API routes](API-Routes) is the
 | `GET /api/features`, `PUT /api/features/{id}` `{enabled}` | The caller's switch of each core feature (`flashcards`, `reader`, `journal`, `grammar`, `scripts`, `practice`, `courses`, `stats`); a feature never switched is on ([Core data API](Core-data-api)) |
 | `GET /api/rows?workspace=&prefix=`, `GET`/`PUT`/`DELETE /api/rows/{key}?workspace=` | Keyed rows: notes, lookups, known marks, milestones, goals, vacations, layouts, appearance ([Core data API](Core-data-api)) |
 | `GET /api/journal/entries`, `GET`/`PUT`/`DELETE /api/journal/entries/{id}`, `GET /api/journal/entries/{id}/review`, `GET /api/journal/suggestions`, `GET`/`PUT /api/journal/settings` (each `?workspace=`) | The journal's documents ([Journal and AI](Journal-and-AI)) |
+| `POST /api/client-errors` `{route, name, message, version, client}` | The web app's report of an uncaught error in the browser (#490): the SvelteKit route id (never the address), the error's name, its message scrubbed to at most 300 characters, the app's build id and `web` or `android`. A full session; 20 an account and hour (429 `rate_limited`); decoded strictly (400 `bad_request` for an unknown member or a field out of its form). 204; the server writes one `client error:` log line ([Troubleshooting](Troubleshooting), `docs/contracts/client-errors/`) |
 
 ## Workspaces
 
@@ -211,6 +212,7 @@ A body over its limit is a 413 with the JSON body `{"error": "too_large", "messa
 | `POST /api/entries/{id}/sentences`, `POST /api/library/books/{id}/highlights`, `POST /api/audio/resolve`, `POST /api/entries/bases`, `POST /api/entries/frequency-ranks` | 16 KiB |
 | `POST /api/library/books/{id}/bookmarks`, `POST /api/library/sources/{source}/import`, `PUT /api/me/time-zone` | 1 KiB |
 | `PUT /api/library/books/{id}/position` | 2 KiB |
+| `POST /api/client-errors` | 2 KiB (a report of an uncaught browser error, `docs/contracts/client-errors/`) |
 | `POST /api/events/batch` | 4 MiB |
 | `POST /api/sync/push` | Push offline events, keyed rows and the typed study rows (events idempotent by id, rows last write wins; a typed row named in `baseVersions` applies only while the stored row is still the version the client read, `docs/contracts/sync/push-versions.json`); an unknown or foreign workspace is 404 and nothing is applied. Body up to 8 MiB. A keyed row of an unknown family or in the wrong scope is skipped and counted in `dataRefused` ([Core data API](Core-data-api)) |
 | `POST /api/segment` | 256 KiB |
