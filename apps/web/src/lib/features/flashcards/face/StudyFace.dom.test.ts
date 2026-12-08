@@ -85,9 +85,13 @@ describe('StudyFace (#101)', () => {
 		expect(headerSource).not.toMatch(/flex-wrap:\s*wrap/);
 		expect(headerSource).toMatch(/\.face-tags\s*\{[^}]*min-width:\s*0/);
 		expect(headerSource).toMatch(/\.face-tags\s*\{[^}]*overflow:\s*hidden/);
-		expect(tagSource).toMatch(/\.text\s*\{[^}]*text-overflow:\s*ellipsis/);
-		render(CardHarness, { card: PrimaryCard, level: 'HSK 3.0 (characters) HSK 1' });
-		expect(document.querySelector('.face-head [data-tag] .text')).not.toBeNull();
+		// The ellipsis needs a block box: the pill is an inline block, not a flex box, and may shrink.
+		const tagRule = tagSource.match(/\n\t\.tag\s*\{([^}]*)\}/)?.[1] ?? '';
+		expect(tagRule).toMatch(/display:\s*inline-block/);
+		expect(tagRule).toMatch(/min-width:\s*0/);
+		expect(tagRule).toMatch(/overflow:\s*hidden/);
+		expect(tagRule).toMatch(/text-overflow:\s*ellipsis/);
+		expect(tagRule).toMatch(/white-space:\s*nowrap/);
 	});
 
 	it('the level deck and the level show once, and at most three tags follow the task, the last "+n" (#486)', () => {

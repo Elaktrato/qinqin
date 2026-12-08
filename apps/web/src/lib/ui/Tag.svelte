@@ -20,13 +20,13 @@
 </script>
 
 <span class="tag {tone}" data-tag={tone} {lang} role={label ? 'img' : undefined} aria-label={label}
-	><span class="text">{@render children()}</span></span
+	>{@render children()}</span
 >
 
 <style>
+	/* A block of text, not a flex box: the ellipsis of a tag cut short needs one. */
 	.tag {
-		display: inline-flex;
-		align-items: center;
+		display: inline-block;
 		box-sizing: border-box;
 		min-width: 0;
 		max-width: 100%;
@@ -39,10 +39,6 @@
 		font-weight: var(--weight-strong);
 		line-height: var(--line-body);
 		white-space: nowrap;
-	}
-	/* The text in its own box: an ellipsis needs a block, the pill is a flex box (#486: a long tag is cut short). */
-	.text {
-		min-width: 0;
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
