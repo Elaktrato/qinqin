@@ -408,7 +408,7 @@ gespeichert." for "…nicht gestartet und nichts wurde gespeichert."; applied).
 
 Five new keys of the Grammar page, read by two native-German teacher agents ("Becker", "Wolf"):
 
-- `grammar.browse.done`: both: „Erledigt“ claims the lesson is finished, but the check mark only means a practice
+- `grammar.browse.lessonDone`: both: „Erledigt“ claims the lesson is finished, but the check mark only means a practice
   result exists (and „Fertig“ is an action label nearby). Applied: „Geübt:“ (the English source became "Practised:"
   for the same reason).
 - `grammar.browse.sameAs`: both: {title} is a full lesson title with its own colon, so German needs „wie in“ and
@@ -1481,3 +1481,16 @@ R2, `claude -p --effort high`, no tools). **Agent reviews only; no person has re
 - R1 taken: „sobald eine Stimme für diese Sprache verfügbar ist – auf diesem Gerät oder als KI-Stimme“ („Stimme“ no
   longer three times; „KI-Stimme“ as the catalogue names it).
 - Removed with the empty lesson screen: `courses.player.noVoice`, `courses.player.noWords` (retired).
+## Grammar list: the check for a lesson done (2026-12-08, #491)
+1 key (`grammar.browse.lessonDone`, the accessible name of the check at the end of a grammar row), read by two native-German
+teacher agents (R1, R2, `claude -p --effort high`, no tools) with the row and how a screen reader reads it described.
+**Agent reviews only; no person has reviewed this string.** Applied:
+- Both: „Fertig“ instead of the draft „Erledigt“ (the course pages already say „Fertig“ for a finished lesson;
+  „Erledigt“ reads as a ticked-off to-do item).
+## The app's error page (2026-12-08, #490)
+3 keys (`common.errorPage.title`, `.text`, `.reload`), read by two native-German teacher agents (R1, R2, `claude -p
+--effort high`, no tools) with the page described (inside the app, a program error, one Reload button, Home as a link
+in the line). **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `text` „… oder geh zurück zum <link>Start</link>.“ („zu Start“ clipped; the link keeps `nav.home`'s „Start“).
+- R1 only, taken: `text` „Lade die Seite neu …“ (R2 kept „sie“; „die Seite“ needs no look back at the heading).
+- `title` and `reload` OK from both, as drafted.

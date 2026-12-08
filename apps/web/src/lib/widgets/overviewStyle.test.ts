@@ -40,12 +40,14 @@ describe('the Stats overview widgets in the lighter look', () => {
 		expect(wordStates).toMatch(/\{#each WORD_STATES as item/);
 	});
 
-	it('FlashcardsWidget: a 4px --accent level line on --raised and Study as the one primary action', () => {
+	it('FlashcardsWidget: a 4px --accent level line on --raised and no primary action of its own (#487)', () => {
 		const css = styleOf(flashcards);
 		expect(css).toMatch(/\.bar\s*\{[^}]*height:\s*4px/);
 		expect(css).toMatch(/\.bar\s*\{[^}]*background:\s*var\(--raised\)/);
 		expect(css).toMatch(/\.bar span\s*\{[^}]*background:\s*var\(--accent\)/);
-		expect(flashcards).toMatch(/<Button\s+variant="primary"\s+href="\/study"/);
+		// Study all on Home and on the Study place opens the study sheet: the widget has no Study button (#487).
+		expect(flashcards).not.toMatch(/variant="primary"/);
+		expect(flashcards).not.toMatch(/href="\/study"/);
 		expect(flashcards).not.toMatch(/class="study"/);
 	});
 

@@ -213,5 +213,15 @@
 		"file": "lib/features/flashcards/shared/sharedView.ts",
 		"text": "CC BY-SA 4.0",
 		"reason": "A licence name (#142 shared decks): written the same in every language."
+	},
+	{
+		"file": "lib/errors/report.ts",
+		"text": "error.message",
+		"reason": "A caught error's message goes, scrubbed, into the client error report for the server log (#490, docs/contracts/client-errors); it is never shown."
+	},
+	{
+		"file": "lib/errors/report.ts",
+		"text": "{ name, message } = error",
+		"reason": "The same report: the name and message of a thrown non-Error object, scrubbed, for the server log only (#490); never shown."
 	}
 ]

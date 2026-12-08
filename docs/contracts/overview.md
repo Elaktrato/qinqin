@@ -31,7 +31,7 @@ How the server, the web app, sync, packs, the Android shell and the add-on fit t
 | Lookup | `radicals/` (Kangxi table, `k` in the character universe, components index, radical and part lookup) |
 | Features | `features/` (the per-user switches of the four core features) |
 | Version | `version/` (`GET /api/version`, the contract version, the native bridge level and features, the administrator's release check) |
-| Security | `headers/` (the content security policy every web client lives under, the API's policy, the browser headers on every response, violation reports) |
+| Security | `headers/` (the content security policy every web client lives under, the API's policy, the browser headers on every response, violation reports), `client-errors/` (a client's report of an uncaught error to the server log) |
 | Administration | `storage/` (the storage overview per category, user and pack; sizes and counts only), `updates/` (applying an update through a deployment provider), `offsite-backup/` (scheduled, encrypted off-site backups), `health/` (the health checks and their safe repairs), `maintenance/` (maintenance mode: what every route does while the server is read-only, the 503 answer, the switch) |
 | Settings | `settings/` (workspace settings keys and their merge; the user-global keyed rows `home-layout`, `activity-view`, `widget-options`, `nav-layout` and `workspace-order`) |
 | Keyboard | `shortcuts/` (the shortcut registry, keys and matching, the learner's own keys in the `shortcuts` row) |
@@ -55,7 +55,7 @@ Every folder, in dependency order (this page's sync model and Events sections af
 
 `auth/` → `groups/` → `group-permissions/` → `user-overview/` → `dashboard/` → `announcements/` → `inactivity/` → `safety/` → `friends/` → `profiles/` → `notifications/` → `activity-feed/` → `challenges/` → `journal-sharing/` → `library-sharing/` → `shared-notes/` → `corrections/` → `languages/` → `dictionary/` → `study-day/` → `packages/` → `offline/` → `yomitan/` → `sync/` → `keyed/` → `features/` → `version/` → `events/` → `study/` → `cards/` → `tones/` → `scheduler/` → `decks/` → `shared-decks/` → `classes/` →
 `levels/` → `frequency/` → `senses/` → `goals/` → `studyplan/` → `weekly/` → `stages/` → `stats/` → `milestones/` → `lemma/` → `segment/` → `reader/` → `library/` → `graded/` → `notes/` → `lookups/` →
-`radicals/` → `strokes/` → `handwriting/` → `origins/` → `pitch/` → `images/` → `aids/` → `starter/` → `topics/` → `journal/` → `grammar/` → `courses/` → `readnext/` → `drills/` → `conjugation/` → `counters/` → `lookalikes/` → `translation/` → `notebook/` → `settings/` → `defaults/` → `audio/` → `shortcuts/` → `reminders/` → `themes/` → `fonts/` → `overlays/` → `examples/` → `backup/` → `uploads/` → `export/` → `anki-import/` → `search/` → `storage/` → `health/` → `offsite-backup/` → `updates/` → `maintenance/` → `pwa/` → `addon/` → `i18n/` → `headers/`
+`radicals/` → `strokes/` → `handwriting/` → `origins/` → `pitch/` → `images/` → `aids/` → `starter/` → `topics/` → `journal/` → `grammar/` → `courses/` → `readnext/` → `drills/` → `conjugation/` → `counters/` → `lookalikes/` → `translation/` → `notebook/` → `settings/` → `defaults/` → `audio/` → `shortcuts/` → `reminders/` → `themes/` → `fonts/` → `overlays/` → `examples/` → `backup/` → `uploads/` → `export/` → `anki-import/` → `search/` → `storage/` → `health/` → `offsite-backup/` → `updates/` → `maintenance/` → `pwa/` → `addon/` → `i18n/` → `headers/` → `client-errors/`
 
 ## Sync model
 

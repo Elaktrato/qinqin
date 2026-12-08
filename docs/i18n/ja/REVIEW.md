@@ -415,7 +415,7 @@ OpenJLPT grammar pack:
 
 - `grammar.browse.levels`: both: 「レベル」 breaks the glossary (級 for HSK, JLPT, course and list levels; レベル only
   for the XP level). Applied: 「級」.
-- `grammar.browse.done`: changed with the English source ("Practised:": the check mark means a practice result
+- `grammar.browse.lessonDone`: changed with the English source ("Practised:": the check mark means a practice result
   exists, not that the point is finished). Applied: 「練習済み：」 (orchestrator's wording; no teacher agent read it).
 - `grammar.browse.sameAs`: Sato (nit) proposed 「「{title}」（{level}）と同じ文法項目です」, since {level} is an English
   level name and reads heavily first. Not applied (orchestrator: keep as is): 「{level}の「{title}」と同じ文法項目です」.
@@ -1458,3 +1458,18 @@ for want of a voice, followed by a link to 「音声と読み上げ」), read by
 - R2's 端末の読み上げ音声 / AI音声 not taken: the catalogue's own names are 端末の音声 (`common.audio.deviceVoice`) and
   AIの読み上げ音声 (`common.audio.aiVoice`), which R1 also asked to keep.
 - Removed with the empty lesson screen: `courses.player.noVoice`, `courses.player.noWords` (retired).
+## Grammar list: the check for a lesson done (2026-12-08, #491)
+1 key (`grammar.browse.lessonDone`, the accessible name of the check at the end of a grammar row), read by two native-Japanese
+teacher agents (R1, R2, `claude -p --effort high`, no tools) with the row and how a screen reader reads it described.
+**Agent reviews only; no person has reviewed this string.** Applied:
+- R1: the draft 完了 OK. R2, taken: 学習済み — on a grammar list 完了 is also a grammar term (perfective, as in 〜た or
+  〜てしまう), so 「〜た、過去（普通形）、完了」 would sound like part of the description; 学習済み is plainly a learner
+  status and does not clash with 習得 (the level's "learned" count).
+## The app's error page (2026-12-08, #490)
+3 keys (`common.errorPage.title`, `.text`, `.reload`), read by two native-Japanese teacher agents (R1, R2, `claude -p
+--effort high`, no tools) with the page described (inside the app, a program error, one Reload button, Home as a link
+in the line). **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `text` without the sentence-initial 「または」 and without a second 「〜ください」.
+- R1's wording taken: 「再読み込みして、もう一度お試しください。<link>ホーム</link>に戻ることもできます。」 (keeps the
+  glossary's 「もう一度お試しください」 and offers Home as an option; R2's 「〜いただくか、〜に戻ってください」 not taken).
+- `title` and `reload` OK from both, as drafted.
