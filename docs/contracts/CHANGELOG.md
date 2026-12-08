@@ -21,6 +21,15 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   open, in the order, without the dictionaries the card's workspace hides or keeps out of lookups, and render a
   Yomitan gloss's structured content (`senses/README.md` "Where clients apply it").
 
+## #490 — client error reports (contract 161)
+
+- **New folder `client-errors/`**: `POST /api/client-errors` (a full session, no access token; at most 20 an account
+  and hour, 429 `rate_limited`; a body of at most 2 KiB, 413 `too_large`; decoded strictly, 400 `bad_request` for an
+  unknown member or a field out of its form) takes `{route, name, message, version, client}`: the SvelteKit route id
+  (never the address), the error's name, its message scrubbed to at most 300 characters, the web app's build id and
+  `web` or `android`. 204; the server writes one log line and scrubs the message again. Maintenance class `allow`.
+  Fixtures `scrub.json` (the scrub rule, both sides) and `reports.json` (accepted and refused bodies).
+
 ## #488 — no empty course parts (contract 160)
 
 - **`courses/fill.json`**, `GET /api/courses/{id}`: a unit's `listening`/`speaking` lesson is served only when the
