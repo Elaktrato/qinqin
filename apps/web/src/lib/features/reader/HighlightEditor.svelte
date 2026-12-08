@@ -307,7 +307,7 @@
 		overflow-y: auto;
 		overscroll-behavior: contain;
 		padding: 0.5rem 0.8rem 0.7rem;
-		border: 1px solid var(--hair);
+		border: 1px solid var(--float-edge);
 		border-radius: var(--radius-button);
 		background: var(--panel);
 		color: var(--text);

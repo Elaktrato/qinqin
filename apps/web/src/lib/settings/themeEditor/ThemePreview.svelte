@@ -179,7 +179,7 @@
 		background: var(--highlight-wash);
 		color: var(--text);
 	}
-	/* The lookup popup: a floating layer (panel, hairline, the float shadow). */
+	/* The lookup popup: a floating layer (panel, the floating layer edge, the float shadow). */
 	.popup {
 		display: grid;
 		gap: var(--space-1);
@@ -187,7 +187,7 @@
 		padding: var(--space-3);
 		background: var(--panel);
 		border-radius: var(--radius-large);
-		border: 1px solid var(--hair);
+		border: 1px solid var(--float-edge);
 		box-shadow: var(--shadow-float);
 	}
 	.head {

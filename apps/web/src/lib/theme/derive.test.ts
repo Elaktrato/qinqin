@@ -23,7 +23,7 @@ describe('cssVariables', () => {
 
 	it('sets exactly the properties of the README table', () => {
 		expect(Object.keys(vars).sort()).toEqual([...TOKEN_NAMES].sort());
-		expect(TOKEN_NAMES).toHaveLength(45);
+		expect(TOKEN_NAMES).toHaveLength(46);
 	});
 
 	it('maps theme colours, grades and derived tokens', () => {
@@ -34,6 +34,8 @@ describe('cssVariables', () => {
 		// Dark: hair = alpha(muted, 16).
 		expect(vars['--hair']).toBe('#a6adc829');
 		expect(vars['--accent-58']).toBe('#cba6f794');
+		// Dark: line is below 3:1, so the float edge is mix(panel, text, 55), the first step at 3:1 on all three surfaces.
+		expect(vars['--float-edge']).toBe('#7e839b');
 		expect(vars['--stage-none']).toBe('#a6adc829');
 		expect(vars['--stage-new']).toBe('#cba6f724');
 		expect(vars['--stage-learning']).toBe('#cba6f752');

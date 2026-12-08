@@ -848,7 +848,7 @@
 		gap: 0.5rem 1rem;
 		align-items: center;
 		padding: 0.5rem 1rem;
-		border: 1px solid var(--hair);
+		border: 1px solid var(--float-edge);
 		border-radius: 0.5rem;
 		background: var(--panel);
 		color: var(--text);

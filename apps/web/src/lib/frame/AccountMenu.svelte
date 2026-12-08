@@ -172,4 +172,10 @@
 		border-radius: var(--radius);
 		box-shadow: var(--shadow-float);
 	}
+	/* A dark theme: the float shadow does not show on a dark page, so the note takes the floating layer's edge
+	   (--float-edge, at least 3:1 on panel, raised and chrome); the error bar stays at the start. */
+	:global([data-scheme='dark']) .error {
+		border: 1px solid var(--float-edge);
+		border-inline-start: 3px solid var(--bad);
+	}
 </style>

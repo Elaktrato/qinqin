@@ -208,7 +208,7 @@
 		padding: 0;
 		display: flex;
 		flex-direction: column;
-		border: 1px solid var(--hair);
+		border: 1px solid var(--float-edge);
 		border-bottom: 0;
 		border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
 		background: var(--panel);
