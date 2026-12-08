@@ -5,6 +5,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixed
 
+- The meanings of a word (the entry page, the search) no longer sit right under the line below the dictionary's name
+  ("Meanings · JMdict"): the list and the scope tag keep a small step from it.
 - **Android: bottom buttons under the navigation bar (#483).** On a phone that draws the app edge to edge (the
   Android app, and a phone browser or the installed app), the course player's Continue button and the other bars
   pinned to the bottom of a view (the study session's answer buttons, lesson and practice docks, action bars, the
