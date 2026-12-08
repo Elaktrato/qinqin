@@ -16,6 +16,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   "Something went wrong on this page", with Reload and a link Home, and the server log gets one line naming the
   page's route and the error (no address, no account, nothing you were studying); see
   [Troubleshooting](https://github.com/Elaktrato/qinqin/wiki/Troubleshooting).
+- **Journal: "Ideas for today" once.** On a computer the journal list showed "Today's idea" and an "Ideas for today"
+  link above Write today's entry as well as the Ideas for today margin beside it. The margin is now the one place
+  for ideas there; on a phone the entries column keeps only the "Ideas for today" link, which opens the ideas
+  sheet. With AI off on the server, the disabled Get ideas is described by the note under it for screen readers.
 
 ## Upgrading
 

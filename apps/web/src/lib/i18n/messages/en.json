@@ -4095,7 +4095,6 @@
 	"journal.list.count": "{count, plural, one {# entry} other {# entries}}",
 	"journal.list.empty": "No entries yet. Write a few lines in the language you are learning; the AI can underline corrections when you press Review.",
 	"journal.list.entries": "Entries",
-	"journal.list.idea": "Today's idea",
 	"journal.list.ideasToday": "Ideas for today",
 	"journal.list.loadFailed": "Could not load your entries. Try again.",
 	"journal.list.loading": "Loading entries…",

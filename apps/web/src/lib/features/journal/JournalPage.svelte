@@ -80,7 +80,6 @@
 
 	let phone = $state(false);
 	let ideasOpen = $state(false);
-	let listMargin = $state<HTMLElement | null>(null);
 
 	onMount(() => {
 		if (typeof matchMedia !== 'function') return;
@@ -93,19 +92,14 @@
 		return () => mq.removeEventListener?.('change', change);
 	});
 
+	// The column's ideas link shows on the phone only (the margin holds the ideas from 45rem on): it opens the sheet.
 	function openIdeas(): void {
-		if (phone) ideasOpen = true;
-		else if (typeof listMargin?.scrollIntoView === 'function') listMargin.scrollIntoView({ block: 'start' });
+		ideasOpen = true;
 	}
 
 	function startIdea(title: string): void {
 		ideasOpen = false;
 		void goto(`/journal/new?title=${encodeURIComponent(title.trim())}`);
-	}
-
-	function openEntryIdeas(): void {
-		const margin = document.querySelector('.margin-col');
-		if (typeof margin?.scrollIntoView === 'function') margin.scrollIntoView({ block: 'start' });
 	}
 </script>
 
@@ -149,7 +143,6 @@
 						language={workspace.language}
 						currentId={route.view === 'entry' ? route.id : null}
 						primaryNew={false}
-						onideas={openEntryIdeas}
 					/>
 				{/key}
 			</div>
@@ -184,7 +177,7 @@
 				<Button variant="secondary" href={journalHref({ view: 'new' })}>{t('journal.list.write')}</Button>
 			</div>
 			{#if !phone}
-				<div class="list-margin" bind:this={listMargin}>
+				<div class="list-margin">
 					{#key workspace.id}
 						<JournalMargin
 							mode="ideas"
