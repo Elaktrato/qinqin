@@ -46,3 +46,6 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Grammar list:** each lesson row is stacked — the pattern, its meaning under it, then the quieter "same point as" note —
   so every row starts at the same edge on a phone. A check at the end of the row marks the lessons you have finished
   (a practice run, not just opening the lesson); screen readers hear it as "Done". (#491)
+- A workspace's interface language now shows as soon as it is saved, and the account's language on every start:
+  since the session moved to a cookie, each start was read as signed out and opened in the browser's language, so
+  Settings → Workspaces → Interface language (and the account's) stayed in the phone's language after saving (#484).
