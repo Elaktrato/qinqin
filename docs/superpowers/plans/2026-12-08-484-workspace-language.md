@@ -65,3 +65,25 @@ Rulings
 - Gates: svelte-check 0 errors; vitest 1203 files, 21565 tests, 0 failed after the allowlist line (the lint was the
   one failure before it), no unhandled errors; go: gofmt and vet clean, go test only the two known `internal/ai`
   environment failures; schemadoc --check, gen-api-docs --check, check-sources clean; scripts 456 passed, 4 skipped.
+
+## CI follow-up: group-permissions in chromium-de (build run 48074820470)
+
+- The failure: the server administrator's first page (Server admin → Roles) ran in German; the test's `page.goto` to
+  Groups right after it started a page in English, which stayed English (no reload in 10 s), so the German heading
+  `Berechtigungen` was never there. The trace shows the second page's `<html lang="en" dir="ltr">` set by the root
+  layout's load, i.e. its start language came from the mirrors, which only this branch reads for a cookie session.
+  It passed in chromium-ja in the same run and never failed on develop.
+- The gap: a page that decides on a language reload sets the marker and calls `location.reload()`; when another
+  navigation replaces that reload (here the test's `page.goto`; for a person, a link or an address opened at that
+  moment), the marker survives in sessionStorage and the next page's load took it as "this start is the reload". That
+  page then never reloaded into its language, even though the mirrors the aborted reload had written made it start in
+  another one. On develop the start ignored the mirrors (signed out at load), so the same leftover marker did no harm.
+- Fix: `beginStart` counts the marker only when the page load is a reload (Navigation Timing `type === 'reload'`; a
+  language reload always is one); a page reached another way drops it. A browser that cannot tell keeps the old guard.
+  The loop bound is unchanged: every start a language reload causes is a reload and still sees its marker.
+- Tests: `interfaceLanguage.reload.test.ts` (beginStart with a reload, another navigation, an unknown type;
+  `pageLoadIsReload`) and a layout case in `layoutLanguageSave.dom.test.ts` (a reload that never ran, then another
+  page in the mirrored language reloads once); both red on the old `beginStart`.
+- Not established: why the first page wanted English (the account follows the browser, de-DE; a fresh admin has no
+  workspace setting). The leftover marker is what kept the page in the wrong language; the fix restores the
+  self-correction develop had.

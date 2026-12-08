@@ -127,11 +127,27 @@ function takeReloadMarker(session: Storage | null): boolean {
 let startedByReload = false;
 
 /**
- * The root layout's load, once the start's catalogue is installed: takes the reload marker into this page load. A start
- * that fails before (a failed catalogue import, the boot retry) leaves it for the start that replaces it.
+ * Whether this page load is a reload (the Navigation Timing entry's type), or null when the browser cannot tell. A
+ * language reload is `location.reload()`, so the start it causes is always one.
  */
-export function beginStart(session: Storage | null): void {
-	startedByReload = takeReloadMarker(session);
+export function pageLoadIsReload(perf: Pick<Performance, 'getEntriesByType'> | undefined = globalThis.performance): boolean | null {
+	try {
+		const entry = perf?.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+		return entry === undefined || typeof entry.type !== 'string' ? null : entry.type === 'reload';
+	} catch {
+		return null;
+	}
+}
+
+/**
+ * The root layout's load, once the start's catalogue is installed: takes the reload marker into this page load. A start
+ * that fails before (a failed catalogue import, the boot retry) leaves it for the start that replaces it. A start that
+ * is no reload (`reloaded` false: the person went to another address, or the app opened again, before the language
+ * reload ran) drops the marker: it belongs to a reload that never happened, and kept, it would stop this start from
+ * reloading into its language once (#484 e2e: a page that started in another page's language stayed in it).
+ */
+export function beginStart(session: Storage | null, reloaded: boolean | null = pageLoadIsReload()): void {
+	startedByReload = takeReloadMarker(session) && reloaded !== false;
 }
 
 /** Reads and clears whether this page load is the start a language reload caused. */

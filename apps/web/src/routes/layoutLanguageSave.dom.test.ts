@@ -210,4 +210,31 @@ describe('#484: a workspace\'s interface language with a cookie session', () => 
 		expect(lang.running).toBe('en');
 		expect(reloadPage).not.toHaveBeenCalled();
 	});
+
+	it('a language reload that never ran (another address was opened first) does not stop the next page from reloading', async () => {
+		const howLoaded = (type: string) =>
+			vi.spyOn(performance, 'getEntriesByType').mockImplementation(((kind: string) => (kind === 'navigation' ? [{ type }] : [])) as never);
+		// The account is in English; the first page starts in the browser's language and decides on a language reload,
+		// but the person opens another address before it runs (the e2e's page.goto right after the first page).
+		server = { account: 'en', workspaces: [ws(JA), ws(ZH)] };
+		signIn(JA);
+		howLoaded('navigate');
+		await start();
+		expect(lang.running).toBe('xx');
+		expect(reloadPage).toHaveBeenCalledTimes(1);
+		expect(sessionStorage.getItem(RELOAD_MARKER_KEY)).not.toBeNull();
+		stop();
+		reloadPage.mockClear();
+
+		// Meanwhile the account went back to following the browser. The next page starts in the mirrored English, finds
+		// the marker of the reload that never ran, and still reloads into the browser's language once.
+		server = { ...server, account: '' };
+		await start();
+		expect(lang.running).toBe('en');
+		expect(reloadPage).toHaveBeenCalledTimes(1);
+		howLoaded('reload');
+		await reload();
+		expect(lang.running).toBe('xx');
+		expect(reloadPage).not.toHaveBeenCalled();
+	});
 });
