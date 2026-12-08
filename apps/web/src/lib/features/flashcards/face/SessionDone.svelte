@@ -134,7 +134,8 @@
 		max-width: 34rem;
 		min-height: calc(100dvh - 4.5rem);
 		margin: 0 auto;
-		padding: var(--space-4) var(--space-5) var(--space-5);
+		/* The actions end the page: clear of the phone's navigation bar (#483). */
+		padding: var(--space-4) var(--space-5) calc(var(--space-5) + var(--bottom-safe-pad));
 	}
 	.top {
 		display: grid;

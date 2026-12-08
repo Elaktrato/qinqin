@@ -1450,6 +1450,14 @@ are inserted into described. **Agent reviews only; no person has reviewed these 
 - Second round (the same day, after the coordinator's ruling that the check never connects to a private address):
   `admin.health.f.settings.postQuantum.privateAddress`, read by two more reviewer runs (R1, R2). R1 OK; R2 taken:
   ローカルアドレスまたはプライベートアドレス (the standard terms, kept parallel) instead of ローカルまたはプライベートのアドレス.
+## Courses: listening without a voice (2026-12-08, #488)
+1 key (`courses.roadmap.listeningHidden`, the one quiet line under the course path when listening lessons are left out
+for want of a voice, followed by a link to 「音声と読み上げ」), read by two native-Japanese teacher agents (R1, R2,
+`claude -p --effort high`, no tools). **Agent reviews only; no person has reviewed this string.** Applied:
+- R1 OK as drafted; R2 taken: があれば instead of があると (the voice is not there yet; があると reads as a general rule).
+- R2's 端末の読み上げ音声 / AI音声 not taken: the catalogue's own names are 端末の音声 (`common.audio.deviceVoice`) and
+  AIの読み上げ音声 (`common.audio.aiVoice`), which R1 also asked to keep.
+- Removed with the empty lesson screen: `courses.player.noVoice`, `courses.player.noWords` (retired).
 ## Grammar list: the check for a lesson done (2026-12-08, #491)
 1 key (`grammar.browse.lessonDone`, the accessible name of the check at the end of a grammar row), read by two native-Japanese
 teacher agents (R1, R2, `claude -p --effort high`, no tools) with the row and how a screen reader reads it described.

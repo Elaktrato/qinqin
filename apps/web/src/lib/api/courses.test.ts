@@ -31,7 +31,8 @@ describe('docs/contracts/courses/fill.json', () => {
 describe('decodeCourse', () => {
 	const good = (): Record<string, unknown> => structuredClone({ ...META, ...fixture.cases[0]!.expect });
 	const sectionsOf = (b: Record<string, unknown>) => b.sections as Record<string, unknown>[];
-	const unitsOf = (b: Record<string, unknown>) => sectionsOf(b)[1]!.units as Record<string, unknown>[];
+	// Case 1's first section is level one (its start section has nothing to practise and is not served, #488).
+	const unitsOf = (b: Record<string, unknown>) => sectionsOf(b)[0]!.units as Record<string, unknown>[];
 
 	it('refuses a body that is not a course', () => {
 		expect(decodeCourse(null)).toBeNull();
@@ -54,7 +55,7 @@ describe('decodeCourse', () => {
 		const lessons = unitsOf(b)[0]!.lessons as Record<string, unknown>[];
 		lessons.splice(1, 0, { id: 'drill', kind: 'drill' });
 		const course = decodeCourse(b);
-		expect(course?.sections[1]!.units[0]!.lessons.map((l) => l.id)).toEqual(['script', 'words-1', 'grammar-a', 'practice', 'reading']);
+		expect(course?.sections[0]!.units[0]!.lessons.map((l) => l.id)).toEqual(['script', 'words-1', 'grammar-a', 'practice', 'reading']);
 	});
 
 	it('decodes the course list', () => {

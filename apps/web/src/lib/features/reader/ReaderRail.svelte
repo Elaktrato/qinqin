@@ -174,11 +174,12 @@
 	   at the start of each part. */
 	.rail {
 		position: sticky;
-		top: 0;
+		/* Below the status bar's strip (#483). */
+		top: var(--safe-top);
 		align-self: start;
 		display: flex;
-		max-height: 100vh;
-		max-height: 100dvh;
+		max-height: calc(100vh - var(--safe-top));
+		max-height: calc(100dvh - var(--safe-top));
 		box-sizing: border-box;
 	}
 

@@ -22,6 +22,7 @@
 	import { freeStudyGuide, graduated } from './graduation';
 	import { featureKnownOff } from '#lib/features/index.ts';
 	import { courseHref } from './route';
+	import { settingsHref } from '#lib/settings/tabs.ts';
 
 	let { courseId }: { courseId: string | null } = $props();
 
@@ -191,6 +192,13 @@
 		{#if map.placement}
 			<p><Button variant="plain" href={map.placement}>{t('courses.roadmap.findPlace')}</Button></p>
 		{/if}
+		{#if view.listeningHidden}
+			<!-- #488: listening lessons are left out with no voice; said once, quietly, with where to get one. -->
+			<p class="quiet" data-testid="course-listening-hidden">
+				{t('courses.roadmap.listeningHidden')}
+				<Button variant="plain" href={settingsHref('sound')}>{t('settings.screens.sound')}</Button>
+			</p>
+		{/if}
 		{#if uncarded.length > 0}
 			<p class="quiet">
 				{t('courses.roadmap.uncarded', { count: uncarded.length })}
@@ -333,9 +341,9 @@
 	}
 	.dock {
 		position: sticky;
-		bottom: var(--bottom-bar-space, 0);
+		bottom: var(--bottom-bar-space, 0px);
 		margin-top: var(--space-4);
-		padding-block: var(--space-3);
+		padding-block: var(--space-3) calc(var(--space-3) + var(--bottom-safe-pad));
 		background: var(--panel);
 	}
 </style>
