@@ -1479,3 +1479,11 @@ in the line). **Agent reviews only; no person has reviewed these strings.** Appl
 - R1's wording taken: 「再読み込みして、もう一度お試しください。<link>ホーム</link>に戻ることもできます。」 (keeps the
   glossary's 「もう一度お試しください」 and offers Home as an option; R2's 「〜いただくか、〜に戻ってください」 not taken).
 - `title` and `reload` OK from both, as drafted.
+## Level deck: all of it in the decks (2026-12-08)
+1 key (`flashcards.system.allAdded`, the quiet line under the buttons of a level deck once every word or character of
+the level is in the learner's decks), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no
+tools) with the page and its buttons (「マイデッキに追加」, 「この級を学習」) described. **Agent reviews only; no person
+has reviewed this string.** Applied:
+- Both: 「この級の内容は…」 instead of the draft 「この級は…」 (the draft reads as if the level itself was added; 「の内容」
+  covers words and characters).
+- R1 only, taken: 「マイデッキ」 as on the add button. Result: 「この級の内容はすべてマイデッキに追加済みです。」

@@ -1325,6 +1325,7 @@
 	"flashcards.starter.addedKnown": "{text} is flashcards.starter.added (\"Added 480 words\").",
 	"flashcards.stats.cards": "The number of cards in the learner's decks, beside the word count (a word may have several cards).",
 	"flashcards.stats.retention": "The 30-day recall share, the same number as Stats' \"Recall, last 30 days\"; below the 10-review floor the value is a dash whose title is flashcards.stats.retentionLater.",
+	"flashcards.system.allAdded": "A quiet line on a level deck (Decks → Ready → a level) once every word or character of the level is in one of the learner's decks; studying is then the main action.",
 	"flashcards.system.levelsOf": "{scheme} is a level scheme's name, e.g. HSK 3.0.",
 	"flashcards.title.anki": "Document title of the Anki import page.",
 	"flashcards.title.cards": "Document title of the card browser (/flashcards/cards), every card of the workspace.",
