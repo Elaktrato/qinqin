@@ -97,7 +97,7 @@
 		max-height: calc(100dvh - 2 * var(--space-4));
 		overflow: auto;
 		padding: var(--space-5);
-		border: 1px solid var(--hair);
+		border: 1px solid var(--float-edge);
 		border-radius: var(--radius-large);
 		background: var(--panel);
 		color: var(--text);

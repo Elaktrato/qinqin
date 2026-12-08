@@ -104,6 +104,7 @@ per channel (integer arithmetic; `floor` toward minus infinity, so both directio
 | `readableMuted` | `muted` when `ratio(muted, panel) >= 4.5`, else `text` — secondary text (hints, group labels); `muted` itself stays for non-text uses |
 | `readableGrades` | `{again, hard, good, easy}`: each grade colour when `ratio(grade, panel) >= 4.5`, else `text` — the grade names on the grade buttons (#101); their underline keeps the grade colour (a line needs 3:1) |
 | `focusRing` | `accent` when its ratio is at least 3 on `panel`, `raised` and `chrome` (every surface a focused control sits on), else `text` — the keyboard focus ring |
+| `floatEdge` | the 1px outline of a floating layer (menu, popup, sheet, dialog, drawer, toast): `hair` on a `light` theme (the float shadow sets the layer apart); on a `dark` theme, where a shadow does not show, `line` when its ratio is at least 3 on `panel`, `raised` and `chrome`, else the first `mix(panel, text, p)` for `p` = 5, 10, …, 100 that reaches 3 on all three, else `text` (WCAG 1.4.11; Night `#797385`, 3.78:1 on its chrome; every built-in dark theme reaches 3:1 without the fallback, `builtin_test.go`) |
 | `highlightWash` | `alpha(warn, 24)` — reader highlights |
 | `highlights` | `{yellow, green, blue, pink}` — the four reader highlight colours, named by what they show: `yellow` is `warn`; the others are `hue(warn, 135)`, `hue(warn, 225)`, `hue(warn, 330)`. `hue(c, H)` keeps the largest and the smallest channel of `c` (`max`, `min`, 0–255, so HSL saturation and lightness stay) and puts the spread `d = max − min` on hue `H`: with `h = H/60`, `x = min + floor(d·(1 − |h mod 2 − 1|) + 0.5)`, the channels (R, G, B) are, by sector `floor(h)`, 0: (max, x, min), 1: (x, max, min), 2: (min, max, x), 3: (min, x, max), 4: (x, min, max), 5: (max, min, x). The steps used are quarters and halves of `d`, exact in doubles. Named by hue, not by role (never `accent` or `good`), so they keep their name in every theme and with every accent; marks are `alpha(colour, 24)` washes (yellow = `highlightWash`) under `text`, swatches the full colour |
 | `wordMarks` | `new`: `{color: accent, style: "solid"}`, `learning`: `{color: warn, style: "dotted"}`; known words have none |
@@ -117,7 +118,7 @@ camelCase):
 | --- | --- |
 | `--chrome`, `--panel`, `--raised`, `--line`, `--text`, `--muted`, `--good`, `--warn`, `--bad` | the theme's colours |
 | `--grade-again`, `--grade-hard`, `--grade-good`, `--grade-easy` | the grade colours |
-| `--accent`, `--on-accent`, `--hair`, `--reading-accent`, `--readable-bad`, `--readable-muted`, `--focus-colour` | derived (`--focus-colour` is `focusRing`) |
+| `--accent`, `--on-accent`, `--hair`, `--reading-accent`, `--readable-bad`, `--readable-muted`, `--focus-colour`, `--float-edge` | derived (`--focus-colour` is `focusRing`, `--float-edge` is `floatEdge`) |
 | `--readable-grade-again`, `--readable-grade-hard`, `--readable-grade-good`, `--readable-grade-easy` | `readableGrades` |
 | `--accent-14`, `--accent-32`, `--accent-58`, `--accent-100` | the accent tints |
 | `--primary-wash`, `--selected-wash`, `--highlight-wash` | the washes |
@@ -128,7 +129,7 @@ camelCase):
 Fixture: `derive.json` (the alpha table; qinqin Day and Night as built in, the high-contrast dark theme's strong
 hairline, a Mastered below 3:1 that falls back to `text`; Mocha and Latte, an accent below 3:1, an unknown and a missing accent,
 a theme whose every accent fails, both sides of the 4.5 and 3 roundings, `readableBad`, `readableMuted` and a grade (`readableGrades.hard`) on both sides of 4.5, Gruvbox as built in, the
-highlight hues with a half step rounding up, the focus ring on both sides of 3 on `raised` and below 3 on `chrome`).
+highlight hues with a half step rounding up, the focus ring on both sides of 3 on `raised` and below 3 on `chrome`, the float edge keeping `line` at 3.00, mixing at 2.99 and falling back to `text`).
 
 ## Fixed scale tokens
 
@@ -184,7 +185,7 @@ the same rules to its Compose components.
 
 - **Open style, no boxes.** Sections are separated by space, a section heading and hairlines. A fill, border, radius
   or shadow marks one element as separate: the content surface (`panel`, `--radius-large`), a floating layer (menu,
-  popup, sheet, dialog: `panel` + `--hair` outline + `--shadow-float`), the selected item (`--selected-wash`), a
+  popup, sheet, dialog: `panel` + a 1px `--float-edge` outline + `--shadow-float`), the selected item (`--selected-wash`), a
   banner (`--raised`). Never a box per block.
 - **Hairlines, not blocks.** Separators are 1px `--hair` (under each row); a section heading has a 1px `--line` rule.
 - **Section headings** are `--font-size-section`, `--weight-bold`, upper case, `--tracking-section`,

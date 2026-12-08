@@ -710,7 +710,7 @@
 		gap: var(--space-3);
 		align-items: center;
 		padding: var(--space-2) var(--space-3);
-		border: 1px solid var(--hair);
+		border: 1px solid var(--float-edge);
 		border-radius: var(--radius);
 		background: var(--panel);
 		color: var(--text);

@@ -165,7 +165,7 @@ describe('Menu', () => {
 	it('the popup is a floating layer in tokens and fades with the motion token', () => {
 		const css = source.slice(source.indexOf('<style>'));
 		expect(css).toMatch(/background: var\(--panel\)/);
-		expect(css).toMatch(/border: 1px solid var\(--hair\)/);
+		expect(css).toMatch(/border: 1px solid var\(--float-edge\)/);
 		expect(css).toMatch(/box-shadow: var\(--shadow-float\)/);
 		expect(css).toMatch(/var\(--motion-fast\)/);
 		expect(css).toMatch(/z-index: var\(--layer-float\)/);

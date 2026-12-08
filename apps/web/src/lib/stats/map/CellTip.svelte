@@ -84,7 +84,7 @@
 		max-width: min(18rem, calc(100vw - 16px));
 		padding: var(--space-2) var(--space-3);
 		border-radius: var(--radius);
-		border: 1px solid var(--hair);
+		border: 1px solid var(--float-edge);
 		background: var(--panel);
 		color: var(--text);
 		box-shadow: var(--shadow-float);
