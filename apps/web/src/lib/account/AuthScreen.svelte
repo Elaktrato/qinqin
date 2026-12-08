@@ -81,7 +81,7 @@
 		flex-direction: column;
 		width: 100%;
 		max-width: 26rem;
-		min-height: calc(100dvh - env(safe-area-inset-top, 0px));
+		min-height: calc(100dvh - var(--safe-top));
 		margin-inline: auto;
 		padding: 0 var(--space-5) var(--space-5);
 	}

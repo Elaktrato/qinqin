@@ -516,13 +516,14 @@
 		min-height: var(--hit);
 	}
 
+	/* Pinned to the bottom, clear of the phone's navigation bar (#483). */
 	.dock {
 		position: sticky;
-		inset-block-end: 0;
+		inset-block-end: var(--bottom-bar-space, 0px);
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-2);
-		padding-block: var(--space-3);
+		padding-block: var(--space-3) calc(var(--space-3) + var(--bottom-safe-pad));
 		background: var(--panel);
 		border-block-start: 1px solid var(--hair);
 	}

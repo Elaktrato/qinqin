@@ -129,9 +129,9 @@
 	}
 	.dock {
 		position: sticky;
-		inset-block-end: 0;
+		inset-block-end: var(--bottom-bar-space, 0px);
 		margin-top: auto;
-		padding-block: var(--space-3);
+		padding-block: var(--space-3) calc(var(--space-3) + var(--bottom-safe-pad));
 		background: var(--panel);
 	}
 </style>

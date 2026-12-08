@@ -54,7 +54,7 @@ describe('the bottom bar token', () => {
 		expect(outsidePhone(appCss)).toMatch(/--bottom-bar-space:\s*0px;/);
 		const phone = mediaBlocks(appCss, PHONE_MEDIA_QUERY).join('\n');
 		expect(phone).toMatch(
-			/:root\[data-bottom-bar\]:not\(\[data-keyboard\]\)\s*\{[^}]*--bottom-bar-space:\s*calc\(var\(--bottom-bar-height\) \+ env\(safe-area-inset-bottom, 0px\)\)/
+			/:root\[data-bottom-bar\]:not\(\[data-keyboard\]\)\s*\{[^}]*--bottom-bar-space:\s*calc\(var\(--bottom-bar-height\) \+ var\(--safe-bottom\)\)/
 		);
 	});
 });
@@ -84,7 +84,7 @@ describe('pages keep clear of the bar (phone frame, bar showing)', () => {
 
 	it('fixed toasts at the bottom of a page rise above the bar', () => {
 		for (const path of ['lib/features/flashcards/browse/CardBrowser.svelte', 'lib/ui/UndoStrip.svelte']) {
-			expect(read(path)).toContain('max(var(--bottom-bar-space, 0px), env(safe-area-inset-bottom, 0px))');
+			expect(read(path)).toContain('max(var(--bottom-bar-space, 0px), var(--safe-bottom))');
 		}
 		// The scheduling page's undo is the library's strip (#369).
 		expect(read('routes/study/scheduling/+page.svelte')).toContain('<UndoStrip');
@@ -103,9 +103,7 @@ describe('desktop and tablet (720px and up) do not change', () => {
 		expect(read('lib/frame/TopBar.svelte')).not.toMatch(/mode|navLayout/);
 	});
 
-	it('the safe-area padding of the frame is env() only (0 on desktop browsers)', () => {
-		expect(layoutCss).toContain(
-			'padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);'
-		);
+	it('the safe-area padding of the frame is the safe-area tokens only (0 on desktop browsers; #483)', () => {
+		expect(layoutCss).toContain('padding: var(--safe-top) var(--safe-right) 0 var(--safe-left);');
 	});
 });

@@ -156,9 +156,9 @@
 	}
 	.dock {
 		position: sticky;
-		bottom: 0;
+		bottom: var(--bottom-bar-space, 0px);
 		margin-top: auto;
-		padding: var(--space-3) 0 var(--space-5);
+		padding: var(--space-3) 0 calc(var(--space-5) + var(--bottom-safe-pad));
 		background: var(--panel);
 	}
 	.result {
@@ -173,7 +173,8 @@
 		justify-items: center;
 		gap: var(--space-2);
 		margin-top: auto;
-		padding-top: var(--space-4);
+		/* The actions end the page: clear of the phone's navigation bar (#483). */
+		padding-block: var(--space-4) var(--bottom-safe-pad);
 	}
 	.missed {
 		list-style: none;

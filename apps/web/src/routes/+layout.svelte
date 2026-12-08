@@ -508,7 +508,7 @@
 		box-sizing: border-box;
 		/* viewport-fit=cover (app.html, for the bottom bar's safe area): keep
 		   clear of a notch or the status bar; every inset is 0 on desktop. */
-		padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+		padding: var(--safe-top) var(--safe-right) 0 var(--safe-left);
 		display: flex;
 		flex-direction: column;
 		min-height: 100vh;
@@ -518,6 +518,22 @@
 
 	.frame.framed {
 		background: var(--chrome);
+	}
+
+	/* The status bar's strip (#483): the page scrolls with the window, so on
+	   a phone that draws the app under the status bar (the Android app; a
+	   phone browser or the installed app with a notch) the scrolled content
+	   would show through it. A fixed band of the frame's own colour covers
+	   the safe area at the top; it is 0 high where there is none. */
+	.frame::before {
+		content: '';
+		position: fixed;
+		inset-block-start: 0;
+		inset-inline: 0;
+		z-index: var(--layer-float);
+		block-size: var(--safe-top);
+		background: inherit;
+		pointer-events: none;
 	}
 
 	.panel {
@@ -547,7 +563,7 @@
 	.skip-link {
 		position: absolute;
 		top: 0.5rem;
-		left: calc(0.5rem + env(safe-area-inset-left, 0px));
+		left: calc(0.5rem + var(--safe-left));
 		z-index: var(--layer-modal);
 		padding: 0.5rem 0.9rem;
 		border-radius: var(--radius);
