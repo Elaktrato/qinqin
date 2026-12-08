@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #455 — the version-checked push (contract 159)
+
+- **`sync/push-versions.json`** (new): `POST /api/sync/push` takes `baseVersions: [{collection, workspaceId, id,
+  version}]`, one condition per typed row (`version` the server version the client read, `null` for no row). A row
+  with a condition applies only while the stored row is still that version, else it is skipped and named in
+  `skipped`. Additive: a row without a condition keeps last write wins, and an older server ignores the envelope
+  member. A malformed condition is 400 `bad_request`. No migration (the typed tables already carry `version`).
+- **`pwa/outbox-v4.json`** `loop`: the card flush sends the condition with every row push, so a write that lands
+  between its pull and its push in the same second is merged after a read again instead of overwritten.
+
 ## #455 — offline dictionaries, and the skipped rows of a push (contract 158)
 
 - **New folder `offline/`**: `GET /api/offline/dictionaries` (the dictionaries the caller may see, each a file in

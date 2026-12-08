@@ -89,7 +89,10 @@ the server held for the row when the first queued write was planned.
   the union of `deckIds` with the server's first, the union of `skipKinds`, a missing `written`/`entryKind`/
   `sentenceId` filled in, `extra` the server's overlaid by the queued one's). A push the server skipped (its
   `skipped` list names the row: a newer write landed in between) is read and merged again, at most three times per
-  flush, then kept. A server tombstone drops an edit with a note ("the card was deleted on another device") and is
+  flush, then kept. Every row push carries a version check (`sync/push-versions.json`, contract 159): the `version`
+  of the server row the decision was made on, or `null` when there was none, so a write another device makes between
+  the pull and the push, even in the same second, is skipped and merged instead of overwritten. A held row of version 0
+  (one this tab wrote, its server version unknown) is read with a round from scratch first. A server tombstone drops an edit with a note ("the card was deleted on another device") and is
   brought back by an add. A 4xx refusal drops the row with a note; a network failure, 401, 408, 429 or 5xx keeps it
   and stops the flush before the events.
 - **Counts.** The status line and the sign-out prompt count reviews (event items), new cards (row items with mode
