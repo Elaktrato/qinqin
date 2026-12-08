@@ -15,6 +15,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   pinned to the bottom of a view (the study session's answer buttons, lesson and practice docks, action bars, the
   read-aloud bar) now stay above the phone's own navigation bar, with gesture or 3-button navigation. At the top,
   a scrolled page no longer shows through the status bar under the clock.
+- **Grammar practice ended on a bare "500 Internal Error" (#490).** A grammar lesson practice (and a grammar review)
+  that ended on word-order exercises could break as it moved on, and the page showed SvelteKit's "500 / Internal
+  Error" instead of the result. It now reaches the result. When a page does break, the app shows its own page,
+  "Something went wrong on this page", with Reload and a link Home, and the server log gets one line naming the
+  page's route and the error (no address, no account, nothing you were studying); see
+  [Troubleshooting](https://github.com/Elaktrato/qinqin/wiki/Troubleshooting).
 
 ## Upgrading
 
@@ -45,3 +51,6 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Grammar list:** each lesson row is stacked — the pattern, its meaning under it, then the quieter "same point as" note —
   so every row starts at the same edge on a phone. A check at the end of the row marks the lessons you have finished
   (a practice run, not just opening the lesson); screen readers hear it as "Done". (#491)
+- A workspace's interface language now shows as soon as it is saved, and the account's language on every start:
+  since the session moved to a cookie, each start was read as signed out and opened in the browser's language, so
+  Settings → Workspaces → Interface language (and the account's) stayed in the phone's language after saving (#484).

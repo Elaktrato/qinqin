@@ -10,8 +10,10 @@ vi.mock('./negotiate', async (importOriginal) => ({
 import {
 	MIRROR_KEY,
 	RELOAD_MARKER_KEY,
+	beginStart,
 	followInterfaceLanguage,
 	mirrorWorkspaceLanguage,
+	pageLoadIsReload,
 	startupLanguage,
 	switchInterfaceLanguage,
 	workspaceMirrorKey
@@ -228,5 +230,49 @@ describe('switchInterfaceLanguage (Settings save)', () => {
 		expect(switchInterfaceLanguage('xx', { storage: blocked, reload })).toBe(false);
 		expect(switchInterfaceLanguage('xx', { storage: null, reload })).toBe(false);
 		expect(reload).toHaveBeenCalledTimes(1);
+	});
+});
+
+describe('beginStart: only a reload is the start a language reload caused (#484)', () => {
+	it('a reload with the marker: the start does not reload again', () => {
+		const session = memoryStorage({ [RELOAD_MARKER_KEY]: '1' });
+		beginStart(session, true);
+		expect(session.getItem(RELOAD_MARKER_KEY)).toBeNull();
+		const reload = vi.fn();
+		expect(follow({ storage: memoryStorage(), session, reload })).toBe(false);
+		expect(reload).not.toHaveBeenCalled();
+	});
+
+	it('a page reached another way finds the marker of a reload that never ran: dropped, the start reloads into its language once', () => {
+		// The page decided on a language reload and set the marker, but the person went to another address first.
+		const session = memoryStorage({ [RELOAD_MARKER_KEY]: '1' });
+		beginStart(session, false);
+		expect(session.getItem(RELOAD_MARKER_KEY)).toBeNull();
+		const reload = vi.fn();
+		expect(follow({ storage: memoryStorage(), session, reload })).toBe(true);
+		expect(reload).toHaveBeenCalledTimes(1);
+		// The reload it starts is guarded as before.
+		beginStart(session, true);
+		expect(follow({ storage: memoryStorage(), session, running: 'en', reload })).toBe(false);
+		expect(reload).toHaveBeenCalledTimes(1);
+	});
+
+	it('a browser that cannot tell how the page loaded keeps the marker\'s guard', () => {
+		const session = memoryStorage({ [RELOAD_MARKER_KEY]: '1' });
+		beginStart(session, null);
+		const reload = vi.fn();
+		expect(follow({ storage: memoryStorage(), session, reload })).toBe(false);
+		expect(reload).not.toHaveBeenCalled();
+	});
+
+	it('pageLoadIsReload reads the navigation entry, null without one', () => {
+		const perf = (entries: unknown[]) => ({ getEntriesByType: () => entries }) as unknown as Pick<Performance, 'getEntriesByType'>;
+		expect(pageLoadIsReload(perf([{ type: 'reload' }]))).toBe(true);
+		expect(pageLoadIsReload(perf([{ type: 'navigate' }]))).toBe(false);
+		expect(pageLoadIsReload(perf([{ type: 'back_forward' }]))).toBe(false);
+		expect(pageLoadIsReload(perf([]))).toBeNull();
+		expect(pageLoadIsReload(undefined)).toBeNull();
+		const throwing = { getEntriesByType: () => { throw new Error('no'); } } as unknown as Pick<Performance, 'getEntriesByType'>;
+		expect(pageLoadIsReload(throwing)).toBeNull();
 	});
 });
