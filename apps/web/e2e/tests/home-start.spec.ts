@@ -18,7 +18,8 @@ async function homeShown(page: Page): Promise<void> {
 	await expect(page.getByRole('button', { name: /^Study all, \d+/ })).toBeVisible();
 	const widgets = page.locator('[data-widget]:visible');
 	await expect(widgets).toHaveCount(4);
-	await expect(page.getByRole('region', { name: 'Flashcards' }).getByRole('link', { name: 'Study' })).toBeVisible();
+	// The Flashcards widget's content, not its loading line (its own Study button went with #487).
+	await expect(page.getByRole('region', { name: 'Flashcards' }).getByRole('progressbar', { name: 'Progress to the next level' })).toBeVisible();
 	await expect(page.locator('main [aria-busy="true"]')).toHaveCount(0);
 }
 
