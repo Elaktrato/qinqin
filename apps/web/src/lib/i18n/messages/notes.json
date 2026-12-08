@@ -1414,6 +1414,7 @@
 	"goals.sheet.unitCount": "Shown under the big number in the goal sheet, e.g. \"50\" over \"a day\".",
 	"goals.sheet.unitMinutes": "Shown under the big number in the goal sheet, e.g. \"20\" over \"minutes a day\".",
 	"grammar.browse.allTopics": "The topic filter's first option: no filter, every lesson shows.",
+	"grammar.browse.done": "Grammar page, the accessible name of the small check at the end of a lesson row: the learner has finished this lesson (at least one practice run), not merely opened it. Read by screen readers after the row's pattern and meaning; not shown as text.",
 	"grammar.browse.sameAs": "Grammar page, small line in a lesson row: another installed pack teaches the same point at another level. {title} is that lesson's title, {level} its level name, e.g. \"Level N4 · Everyday Japanese\".",
 	"grammar.browse.topic": "Label of the Grammar list's filter by grammar topic (a select listing the topics, e.g. \"Particles\", \"Conditions\").",
 	"grammar.lesson.related": "Heading on a grammar lesson above links to the lessons of other installed packs that teach the same point.",

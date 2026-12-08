@@ -3527,6 +3527,7 @@
 	"goals.streak.days": "{count, plural, one {Zielserie: # Tag} other {Zielserie: # Tage}}",
 	"grammar.browse.allTopics": "Alle Themen",
 	"grammar.browse.due": "fällig",
+	"grammar.browse.done": "Fertig",
 	"grammar.browse.emptyTitle": "Noch keine Grammatik",
 	"grammar.browse.learned": "{learned} von {total} gelernt",
 	"grammar.browse.noMatch": "Kein passender Grammatikpunkt.",

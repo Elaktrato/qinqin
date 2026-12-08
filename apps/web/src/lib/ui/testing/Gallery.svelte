@@ -22,6 +22,7 @@
 	import ProgressLine from '../ProgressLine.svelte';
 	import RadioList from '../RadioList.svelte';
 	import Row from '../Row.svelte';
+	import PointRow from '../PointRow.svelte';
 	import SearchField from '../SearchField.svelte';
 	import SectionHeading from '../SectionHeading.svelte';
 	import Skeleton from '../Skeleton.svelte';
@@ -312,6 +313,15 @@
 			</Row>
 			<Row label="Disabled link" href="#off" disabled />
 			<Row label="Grammar (the page you are on)" href="#grammar" current />
+		</div>
+	</section>
+
+	<section data-gallery="PointRow">
+		<SectionHeading text="Grammar points (stacked, a check when done)" />
+		<div class="phone">
+			<PointRow pattern="〜た" lang="ja" meaning="did (plain past)" note="Same point as 〜た: the past (Level N5 · First sentences)" href="#ta" done="Done" />
+			<PointRow pattern="〜ながら（while）" lang="ja" meaning="while doing" href="#nagara" value="due" tone="accent" />
+			<PointRow pattern="全然〜ない" lang="ja" meaning="not at all" href="#zenzen" />
 		</div>
 	</section>
 

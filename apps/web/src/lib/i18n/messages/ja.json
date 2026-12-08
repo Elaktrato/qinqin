@@ -3527,6 +3527,7 @@
 	"goals.streak.days": "{count, plural, other {目標の連続記録：#日}}",
 	"grammar.browse.allTopics": "すべてのトピック",
 	"grammar.browse.due": "復習予定",
+	"grammar.browse.done": "学習済み",
 	"grammar.browse.emptyTitle": "文法項目はまだありません",
 	"grammar.browse.learned": "{total}件中{learned}件習得",
 	"grammar.browse.noMatch": "一致する文法項目はありません。",

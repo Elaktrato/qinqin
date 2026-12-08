@@ -1473,3 +1473,9 @@ are inserted into described. **Agent reviews only; no person has reviewed these 
 - The rest OK from both, as drafted.
 - Second round (the same day, after the coordinator's ruling that the check never connects to a private address):
   `admin.health.f.settings.postQuantum.privateAddress`, read by two more reviewer runs (R1, R2): OK from both, as drafted.
+## Grammar list: the check for a lesson done (2026-12-08, #491)
+1 key (`grammar.browse.done`, the accessible name of the check at the end of a grammar row), read by two native-German
+teacher agents (R1, R2, `claude -p --effort high`, no tools) with the row and how a screen reader reads it described.
+**Agent reviews only; no person has reviewed this string.** Applied:
+- Both: „Fertig“ instead of the draft „Erledigt“ (the course pages already say „Fertig“ for a finished lesson;
+  „Erledigt“ reads as a ticked-off to-do item).

@@ -10,7 +10,7 @@
 	import { grammarHref } from './route';
 	import { loadReview, type ReviewData } from './review/review';
 	import type { Scheme } from '#lib/api/types.ts';
-	import { Button, PageHead, Row, SearchField, SectionHeading, Select, StageMark, Skeleton, StateNote } from '#lib/ui/index.ts';
+	import { Button, PageHead, PointRow, SearchField, SectionHeading, Select, Skeleton, StateNote } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
@@ -101,25 +101,21 @@
 				</SectionHeading>
 				{#each level.groups as group (group.packId)}
 					{#if level.groups.length > 1}<h3 class="pack">{group.packName}</h3>{/if}
-					{@const marked = group.lessons.some((l) => pointGlyph(l.title, l.summary).glyph !== null)}
 					<ul class="lessons">
 						{#each group.lessons as lesson (lesson.id)}
 							{@const mark = pointGlyph(lesson.title, lesson.summary)}
 							<li>
-								<Row
+								<!-- Stacked (#491): the pattern, its meaning, the note; a check once a lesson run is finished. -->
+								<PointRow
 									href={grammarHref({ view: 'lesson', pack: group.packId, lesson: lesson.id })}
-									label={mark.label || lesson.title}
-									sub={lesson.samePoint ? t('grammar.browse.sameAs', { title: lesson.samePoint.title, level: lesson.samePoint.level }) : undefined}
+									pattern={mark.glyph ?? mark.label}
+									lang={mark.glyph ? lang : undefined}
+									meaning={mark.glyph ? mark.label : undefined}
+									note={lesson.samePoint ? t('grammar.browse.sameAs', { title: lesson.samePoint.title, level: lesson.samePoint.level }) : undefined}
 									value={lesson.review?.due ? t('grammar.browse.due') : undefined}
 									tone="accent"
-									chevron={false}
-								>
-									{#snippet lead()}
-										<span class:mark={marked}>
-											{#if mark.glyph}<StageMark glyph={mark.glyph} stage={lesson.stage} {lang} size={17} />{/if}
-										</span>
-									{/snippet}
-								</Row>
+									done={lesson.progress ? t('grammar.browse.done') : undefined}
+								/>
 							</li>
 						{/each}
 					</ul>
@@ -162,11 +158,6 @@
 		list-style: none;
 		margin: 0;
 		padding: 0;
-	}
-	.mark {
-		display: inline-flex;
-		justify-content: center;
-		min-width: 4.5rem;
 	}
 	.credits {
 		margin-top: var(--space-5);

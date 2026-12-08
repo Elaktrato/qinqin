@@ -1450,3 +1450,10 @@ are inserted into described. **Agent reviews only; no person has reviewed these 
 - Second round (the same day, after the coordinator's ruling that the check never connects to a private address):
   `admin.health.f.settings.postQuantum.privateAddress`, read by two more reviewer runs (R1, R2). R1 OK; R2 taken:
   ローカルアドレスまたはプライベートアドレス (the standard terms, kept parallel) instead of ローカルまたはプライベートのアドレス.
+## Grammar list: the check for a lesson done (2026-12-08, #491)
+1 key (`grammar.browse.done`, the accessible name of the check at the end of a grammar row), read by two native-Japanese
+teacher agents (R1, R2, `claude -p --effort high`, no tools) with the row and how a screen reader reads it described.
+**Agent reviews only; no person has reviewed this string.** Applied:
+- R1: the draft 完了 OK. R2, taken: 学習済み — on a grammar list 完了 is also a grammar term (perfective, as in 〜た or
+  〜てしまう), so 「〜た、過去（普通形）、完了」 would sound like part of the description; 学習済み is plainly a learner
+  status and does not clash with 習得 (the level's "learned" count).
