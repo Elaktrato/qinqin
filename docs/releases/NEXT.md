@@ -16,6 +16,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   "Something went wrong on this page", with Reload and a link Home, and the server log gets one line naming the
   page's route and the error (no address, no account, nothing you were studying); see
   [Troubleshooting](https://github.com/Elaktrato/qinqin/wiki/Troubleshooting).
+- **Home and course page polish.** The course widget's first line no longer touches its heading's rule; the activity
+  widget's type tabs no longer show a scrollbar on a desktop (a click brings a cut-off tab into view); the course
+  page's "Find your place" link lines up with the text around it; a course section named after its level says it
+  once ("≈ N5", not "≈ N5 · ≈ N5"); the course page's koi swim in their own band at the end of the page instead of
+  behind its text; and a level deck whose words are all in your decks makes Study this level the main button and
+  says so.
 
 ## Upgrading
 
