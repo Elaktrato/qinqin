@@ -228,6 +228,16 @@ describe('CorrectionQueue', () => {
 });
 
 describe('MyCorrections', () => {
+	it('puts the intro right under the title, above the empty state', async () => {
+		vi.mocked(api.myCorrections).mockResolvedValue([]);
+		render(MyCorrections);
+		const empty = await screen.findByRole('heading', { name: 'You have not suggested a correction yet.' });
+		const title = screen.getByRole('heading', { level: 1 });
+		const intro = screen.getByText("Corrections you suggested on entry pages, with the decision and the reviewer's note.");
+		expect(title.compareDocumentPosition(intro) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		expect(intro.compareDocumentPosition(empty) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+	});
+
 	it('shows the States pattern: an error with Try again, then the empty list (#403)', async () => {
 		vi.mocked(api.myCorrections).mockRejectedValueOnce(new TypeError('Failed to fetch')).mockResolvedValueOnce([]);
 		render(MyCorrections);

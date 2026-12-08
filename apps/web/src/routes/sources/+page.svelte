@@ -428,8 +428,8 @@
 								<th scope="row" class="name">{@render cell(row.name, row.language)}</th>
 								{@render noteCell(dictionaryTable, row.noteId, row.name)}
 								<td>{row.version}</td>
-								<td>{@render cell(row.license, row.language)}</td>
-								<td>{@render cell(row.attribution, row.language)}</td>
+								<td class="licence">{@render cell(row.license, row.language)}</td>
+								<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 							</tr>
 						{/each}
 					</tbody>
@@ -475,8 +475,8 @@
 								{@render noteCell(frequencyTable, row.noteId, row.name)}
 								<td title={row.language}>{languageLabel(row.language)}</td>
 								<td>{row.version}</td>
-								<td>{@render cell(row.license, row.language)}</td>
-								<td>{@render cell(row.attribution, row.language)}</td>
+								<td class="licence">{@render cell(row.license, row.language)}</td>
+								<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 							</tr>
 						{/each}
 					</tbody>
@@ -519,8 +519,8 @@
 								{@render noteCell(sentencesTable, row.noteId, row.name)}
 								<td title={row.language}>{languageLabel(row.language)}</td>
 								<td>{row.version}</td>
-								<td>{@render cell(row.license, row.language)}</td>
-								<td>{@render cell(row.attribution, row.language)}</td>
+								<td class="licence">{@render cell(row.license, row.language)}</td>
+								<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 							</tr>
 						{/each}
 					</tbody>
@@ -556,8 +556,8 @@
 									{@render noteCell(components.table, row.noteId, row.name)}
 									<td title={row.language}>{languageLabel(row.language)}</td>
 									<td>{row.version}</td>
-									<td>{@render cell(row.license, row.language)}</td>
-									<td>{@render cell(row.attribution, row.language)}</td>
+									<td class="licence">{@render cell(row.license, row.language)}</td>
+									<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -597,8 +597,8 @@
 									{@render noteCell(origins.table, row.noteId, row.name)}
 									<td title={row.language}>{languageLabel(row.language)}</td>
 									<td>{row.version}</td>
-									<td>{@render cell(row.license, row.language)}</td>
-									<td>{@render cell(row.attribution, row.language)}</td>
+									<td class="licence">{@render cell(row.license, row.language)}</td>
+									<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -638,8 +638,8 @@
 									{@render noteCell(pitch.table, row.noteId, row.name)}
 									<td title={row.language}>{languageLabel(row.language)}</td>
 									<td>{row.version}</td>
-									<td>{@render cell(row.license, row.language)}</td>
-									<td>{@render cell(row.attribution, row.language)}</td>
+									<td class="licence">{@render cell(row.license, row.language)}</td>
+									<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -676,8 +676,8 @@
 									{@render noteCell(lemmaRules.table, row.noteId, row.name)}
 									<td title={row.language}>{languageLabel(row.language)}</td>
 									<td>{row.version}</td>
-									<td>{@render cell(row.license, row.language)}</td>
-									<td>{@render cell(row.attribution, row.language)}</td>
+									<td class="licence">{@render cell(row.license, row.language)}</td>
+									<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -719,8 +719,8 @@
 									<td>{themes.themeNames[row.key]}</td>
 									<td>{themes.builtin[row.key] ? t('sources.themes.builtin') : t('sources.themes.installed')}</td>
 									<td>{row.version}</td>
-									<td>{@render cell(row.license, row.language)}</td>
-									<td>{@render cell(row.attribution, row.language)}</td>
+									<td class="licence">{@render cell(row.license, row.language)}</td>
+									<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -766,14 +766,14 @@
 									{@render noteCell(strokes.table, row.noteId, row.name)}
 									<td title={row.language}>{languageLabel(row.language)}</td>
 									<td>{row.version}</td>
-									<td>
+									<td class="licence">
 										{#if strokes.licenseHref[row.key]}
 											<a href={strokes.licenseHref[row.key]} data-sveltekit-reload>{row.license}</a>
 										{:else}
 											{@render cell(row.license, row.language)}
 										{/if}
 									</td>
-									<td>{@render cell(row.attribution, row.language)}</td>
+									<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -813,14 +813,14 @@
 									{@render noteCell(images.table, row.noteId, row.name)}
 									<td title={(images.languages[row.key] ?? []).join(', ')}>{(images.languages[row.key] ?? []).map((code) => languageLabel(code)).join(', ')}</td>
 									<td>{row.version}</td>
-									<td>
+									<td class="licence">
 										{#if images.licenseHref[row.key]}
 											<a href={images.licenseHref[row.key]} rel="noopener">{row.license}</a>
 										{:else}
 											{@render cell(row.license, row.language)}
 										{/if}
 									</td>
-									<td>{@render cell(row.attribution, row.language)}</td>
+									<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -860,14 +860,14 @@
 									{@render noteCell(fonts.table, row.noteId, row.name)}
 									<td title={row.language}>{languageLabel(row.language)}</td>
 									<td>{row.version}</td>
-									<td>
+									<td class="licence">
 										{#if fonts.licenseHref[row.key]}
 											<a href={fonts.licenseHref[row.key]} rel="noreferrer">{row.license}</a>
 										{:else}
 											{@render cell(row.license, row.language)}
 										{/if}
 									</td>
-									<td>{@render cell(row.attribution, row.language)}</td>
+									<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -909,14 +909,14 @@
 								{@render noteCell(audio.table, row.noteId, row.name)}
 								<td title={row.language}>{languageLabel(row.language)}</td>
 								<td>{row.version}</td>
-								<td>
+								<td class="licence">
 									{#if audio.licenseHref[row.key]}
 										<a href={audio.licenseHref[row.key]} rel="noopener">{row.license}</a>
 									{:else}
 										{@render cell(row.license, row.language)}
 									{/if}
 								</td>
-								<td>{@render cell(row.attribution, row.language)}</td>
+								<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 								<td>
 									{#each audio.creditsPages[row.key] ?? [] as link (link.href)}
 										<a href={link.href}>{link.label}</a>{' '}
@@ -969,8 +969,8 @@
 								{@render noteCell(levelTable, row.noteId, row.name)}
 								<td title={row.language}>{languageLabel(row.language)}</td>
 								<td>{row.version}</td>
-								<td>{@render cell(row.license, row.language)}</td>
-								<td>{@render cell(row.attribution, row.language)}</td>
+								<td class="licence">{@render cell(row.license, row.language)}</td>
+								<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 							</tr>
 						{/each}
 					</tbody>
@@ -1014,8 +1014,8 @@
 								{@render noteCell(grammarTable, row.noteId, row.name)}
 								<td title={row.language}>{languageLabel(row.language)}</td>
 								<td>{row.version}</td>
-								<td>{@render cell(row.license, row.language)}</td>
-								<td>{@render cell(row.attribution, row.language)}</td>
+								<td class="licence">{@render cell(row.license, row.language)}</td>
+								<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 							</tr>
 						{/each}
 					</tbody>
@@ -1078,10 +1078,26 @@
 		white-space: nowrap;
 	}
 
-	/* A wide table scrolls inside its own named region; no box (#106). */
+	/* A wide table scrolls inside its own named region; no box (#106).
+	   The row header keeps the cells' size and colour, not the column
+	   header's label style, and wraps between words like the other cells. */
 	.name {
+		font-size: inherit;
 		font-weight: var(--weight-strong);
-		white-space: nowrap;
+		color: inherit;
+	}
+
+	/* A licence name ("Unicode License v3", "CC BY-SA 4.0") gets room for one
+	   line; a longer licence wraps between words. */
+	.licence {
+		min-inline-size: 9em;
+	}
+
+	/* A long attribution wraps, URLs included, instead of widening the table
+	   past the content column; the full text stays. */
+	.attribution {
+		min-inline-size: 10em;
+		overflow-wrap: anywhere;
 	}
 
 	.note-cell {
