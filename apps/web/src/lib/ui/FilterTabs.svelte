@@ -85,7 +85,8 @@
 </div>
 
 <style>
-	/* The rule is on the rail, so the row can clip (overflow) and still have the underline sit on it (Tabs.svelte). */
+	/* The rule is on the rail, so the row can clip (overflow) and still have the underline sit on it: the row's 1px
+	   bottom padding reaches over the rule (Tabs.svelte). */
 	.rail {
 		border-bottom: 1px solid var(--hair);
 	}
@@ -96,6 +97,7 @@
 		overflow-x: auto;
 		overflow-y: hidden;
 		overscroll-behavior-x: contain;
+		padding-bottom: 1px;
 		margin-bottom: -1px;
 		scrollbar-width: none;
 		--fade-left: 0px;
@@ -125,7 +127,7 @@
 		background: none;
 		color: var(--readable-muted);
 		font: inherit;
-		font-size: 0.85rem;
+		font-size: var(--font-size-s);
 		font-weight: var(--weight-medium);
 		white-space: nowrap;
 		cursor: pointer;
@@ -142,9 +144,8 @@
 		content: '';
 		position: absolute;
 		inset-inline: 0;
-		bottom: 0;
+		bottom: -1px;
 		height: 2px;
-		border-radius: 1px;
 		background: var(--accent);
 	}
 	/* The row clips: the focus ring goes inside the tab. */
@@ -153,7 +154,7 @@
 		outline-offset: calc(-1 * var(--focus-ring-offset) - 2px);
 	}
 	.count {
-		margin-inline-start: 0.3rem;
+		margin-inline-start: var(--space-1);
 		color: var(--readable-muted);
 		font-variant-numeric: tabular-nums;
 		font-weight: var(--weight-regular);

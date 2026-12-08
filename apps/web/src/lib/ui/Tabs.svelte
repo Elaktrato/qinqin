@@ -139,8 +139,9 @@
 		gap: 0;
 	}
 	/* The scrollable mode (#487): one row that scrolls sideways. The rule moves to the rail, so the row can clip
-	   (overflow) and still have the selected tab's underline sit on the rule: the row reaches 1px over it. The cue
-	   for more is a fade (a mask: alpha only, no colour) on the side where more lies, and the cut-off tab. */
+	   (overflow) and still have the selected tab's underline sit on the rule: the row's 1px bottom padding reaches
+	   over the rule (a negative margin), so every pixel is where the wrapping row has it. The cue for more is a fade
+	   (a mask: alpha only, no colour) on the side where more lies, and the cut-off tab. */
 	.rail.scroll {
 		border-bottom: 1px solid var(--line);
 	}
@@ -149,6 +150,7 @@
 		overflow-x: auto;
 		overflow-y: hidden;
 		overscroll-behavior-x: contain;
+		padding-bottom: 1px;
 		margin-bottom: -1px;
 		border-bottom: 0;
 		scrollbar-width: none;
@@ -171,9 +173,6 @@
 	.scroll .tab {
 		flex: none;
 		white-space: nowrap;
-	}
-	.scroll .tab::after {
-		bottom: 0;
 	}
 	/* The row clips: the focus ring goes inside the tab. */
 	.scroll .tab:focus-visible {
