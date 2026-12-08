@@ -204,14 +204,15 @@ describe('the lesson player (#222)', () => {
 		render(LessonPlayer, { props: { route: { view: 'placement', course: 'zh-test', section: 'level-1' } }, context: ctx.context });
 		await waitFor(() => expect(document.querySelector('.question')).not.toBeNull());
 		const asked = await answerAll({ right: false });
-		await screen.findByRole('heading', { level: 1, name: 'Start at Start' });
+		// The course starts in Level 1: the start section's only unit has nothing to practise and is not shown (#488).
+		await screen.findByRole('heading', { level: 1, name: 'Start at Level 1' });
 		// Decided early: 3 words, at most 6 questions, and a fail is certain after two wrong answers.
 		expect(asked).toBeLessThan(6);
 		expect(screen.getByText(/stopped early/)).toBeTruthy();
 		await waitFor(() => expect(recorded).toHaveLength(2));
 		expect(recorded.map((e) => e.payload)).toEqual([
 			{ kind: 'section-exam', course: 'zh-test', section: 'level-1', score: 0, total: asked, passed: false },
-			{ kind: 'placement', course: 'zh-test', section: 'start' }
+			{ kind: 'placement', course: 'zh-test', section: 'level-1' }
 		]);
 		expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull();
 	});

@@ -36,7 +36,7 @@ export function shownCourse(course: Course, voice: boolean): Course {
 				if (lessons.length > 0 || unit.test) units.push({ ...unit, lessons });
 			}
 		}
-		if (units.length > 0) sections.push(units.length === section.units.length ? section : { ...section, units });
+		if (units.length > 0) sections.push(units.every((u, i) => u === section.units[i]) && units.length === section.units.length ? section : { ...section, units });
 	}
 	return changed ? { ...course, sections } : course;
 }

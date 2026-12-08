@@ -155,7 +155,7 @@ describe('listening without a voice (#488)', () => {
 		vi.mocked(loadStudyHistory).mockResolvedValue(history({ courseEvents: [ev('1', { kind: 'unit-test', unit: 'hello', score: 1, total: 1, passed: true, early: true }), finished('2', 'study', 'words-1')] }));
 		render(Roadmap, { props: { courseId: null }, context: ctx.context });
 		await screen.findByRole('heading', { level: 2, name: 'study' });
-		expect(screen.getByText('1 of 2 done')).toBeTruthy();
+		expect(screen.getByText('1 / 2')).toBeTruthy();
 		expect(screen.queryByRole('link', { name: /^Listening/ })).toBeNull();
 		expect(screen.queryByRole('img', { name: /^Listening/ })).toBeNull();
 		expect(screen.getByRole('link', { name: 'Continue: Practice' }).getAttribute('href')).toBe('/courses/play/zh-test/study/practice');
@@ -183,7 +183,7 @@ describe('listening without a voice (#488)', () => {
 		vi.mocked(loadStudyHistory).mockResolvedValue(history({ courseEvents: [ev('1', { kind: 'unit-test', unit: 'hello', score: 1, total: 1, passed: true, early: true })] }));
 		render(Roadmap, { props: { courseId: null }, context: ctx.context });
 		await screen.findByRole('heading', { level: 2, name: 'study' });
-		expect(screen.getByText('0 of 3 done')).toBeTruthy();
+		expect(screen.getByText('0 / 3')).toBeTruthy();
 		expect(screen.getByRole('img', { name: 'Listening, Locked' })).toBeTruthy();
 		expect(screen.queryByTestId('course-listening-hidden')).toBeNull();
 	});
