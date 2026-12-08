@@ -33,7 +33,7 @@
 	{/if}
 	{#if kind === 'reading' && shown.length > 0}
 		<div class="hint-readings" data-hint="reading">
-			<ReadingTable readings={shown} language={entry.language} label={t('flashcards.card.readings')} />
+			<ReadingTable readings={shown} language={entry.language} label={t('flashcards.card.readings')} compact />
 		</div>
 	{/if}
 	{#if kind === 'written' && entry.written}
@@ -46,7 +46,7 @@
 	{/if}
 	{#if kind === 'romanisation' && hidden.length > 0}
 		<div class="hint-readings" data-hint="romanisation">
-			<ReadingTable readings={hidden} language={entry.language} label={t('flashcards.card.romanisation')} reveal />
+			<ReadingTable readings={hidden} language={entry.language} label={t('flashcards.card.romanisation')} reveal compact />
 		</div>
 	{/if}
 {/each}

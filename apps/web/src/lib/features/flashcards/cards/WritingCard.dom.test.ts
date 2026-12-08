@@ -91,6 +91,10 @@ describe('WritingCard on the open page (#101)', () => {
 		const pad = document.querySelector('.pad-wrap')!;
 		expect(row!.compareDocumentPosition(pad) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 		expect(source).toMatch(/\.work-head\s*\{[^}]*display:\s*flex/);
+		// The readings table costs a row per reading system: the writing face tightens its gaps instead (#486, CI's
+		// writing-pad.spec: the pad shrank to 169 px on a 360 × 740 phone with the table at full spacing).
+		expect(source).toMatch(/:global\(\.fc\.fc:has\(\.pad-wrap\)\)\s*\{[^}]*gap:\s*var\(--space-2\)/);
+		expect(source).toMatch(/\.face-prompt\.face-prompt\)\s*\{[^}]*gap:\s*var\(--space-1\)/);
 		// The pad refits when the face's tags change size (lib/writing/padSize.ts `watch`).
 		expect(source).toMatch(/watch:\s*\(node: HTMLElement\) => \[node\.closest\('\.study-face'\)\?\.querySelector\('\.face-head'\)\]/);
 	});

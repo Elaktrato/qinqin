@@ -7,6 +7,7 @@ import { testContext, updateWorkspaces } from '#lib/testing/context.ts';
 import HintFace from './testing/HintFace.svelte';
 import CardHarness from './testing/CardHarness.svelte';
 import type { HintPlan } from './hints';
+import tableSource from '../cards/ReadingTable.svelte?raw';
 
 afterEach(cleanup);
 
@@ -43,6 +44,9 @@ describe('HintShown readings (#486)', () => {
 		]);
 		expect(hint.textContent).not.toMatch(/Pinyin:|Bopomofo:/);
 		expect(table.querySelector('[lang="zh-Latn-pinyin"]')?.textContent).toBe('bān');
+		// Compact rows: a hint sits above the answer area and must not push a writing pad off the screen.
+		expect(table.classList.contains('compact')).toBe(true);
+		expect(tableSource).toMatch(/\.compact th,\s*\.compact td\s*\{[^}]*padding-block:\s*0/);
 	});
 
 	it('with pinyin hidden the reading hint has no pinyin row, and the romanisation hint is a table of the hidden ones', async () => {

@@ -257,7 +257,12 @@
 <style>
 	/* The pad needs the height (#285): on a writing face the prompt drops the face's extra breathing room. */
 	:global(.fc:has(.pad-wrap)) > :global(.face-prompt.face-prompt) {
+		gap: var(--space-1);
 		padding-block: 0;
+	}
+	/* The readings hint is a table (a row per reading system): the face's other gaps tighten so the pad keeps its size. */
+	:global(.fc.fc:has(.pad-wrap)) {
+		gap: var(--space-2);
 	}
 	.written {
 		letter-spacing: 0.05em;

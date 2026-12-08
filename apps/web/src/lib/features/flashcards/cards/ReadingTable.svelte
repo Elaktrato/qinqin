@@ -20,7 +20,8 @@
 		language,
 		label,
 		emphasis = false,
-		reveal = false
+		reveal = false,
+		compact = false
 	}: {
 		readings: readonly Reading[];
 		language: string;
@@ -30,6 +31,8 @@
 		emphasis?: boolean;
 		/** Every reading given, hidden romanisation included (the romanisation hint the learner asked for, #284). */
 		reveal?: boolean;
+		/** Rows without vertical padding, at the tight line height (a hint above a card's answer area, #486). */
+		compact?: boolean;
 	} = $props();
 	// Hidden romanisation (#284): a hidden type has no row, unless `reveal`.
 	const roman = useRomanisation();
@@ -52,7 +55,7 @@
 </script>
 
 {#if rows.length > 0}
-	<table class="reading-table" aria-label={label}>
+	<table class="reading-table" class:compact aria-label={label}>
 		<tbody>
 			{#each rows as row (row.type)}
 				<tr data-type={row.type}>
@@ -89,6 +92,11 @@
 	}
 	td {
 		text-align: start;
+	}
+	.compact th,
+	.compact td {
+		padding-block: 0;
+		line-height: var(--line-tight);
 	}
 	.sep {
 		color: var(--readable-muted);
