@@ -42,7 +42,7 @@ const { fakeCard } = vi.hoisted(() => ({
 vi.mock('#lib/features/flashcards/cards/WritingCard.svelte', fakeCard);
 vi.mock('#lib/features/flashcards/cards/SentenceCard.svelte', fakeCard);
 vi.mock('#lib/features/flashcards/cards/ToneCard.svelte', fakeCard);
-vi.mock('#lib/features/flashcards/cards/ReverseCard.svelte', fakeCard);
+vi.mock('#lib/features/flashcards/cards/ReverseCard.svelte', async () => ({ default: (await import('#lib/testing/FakeTypingCard.svelte')).default }));
 vi.mock('#lib/features/flashcards/cards/ClozeCard.svelte', fakeCard);
 vi.mock('#lib/api/segment.ts', () => ({ segmentBatch: vi.fn(async () => []) }));
 vi.mock('#lib/notes/store.ts', () => ({
@@ -837,6 +837,34 @@ describe('Back: change a misclicked grade (#131)', () => {
 		expect(seen).toEqual([]);
 		expect(screen.getByText('2 / 3')).toBeTruthy();
 		expect((screen.getByRole('button', { name: 'Card options' }) as HTMLButtonElement).disabled).toBe(false);
+	});
+
+	it('a prepared Recall card keeps the focus in its answer field after the grade (#486)', async () => {
+		sessionStorage.setItem(
+			SESSION_CONFIG_KEY,
+			JSON.stringify({ mode: 'decks', schemeId: null, levelName: null, deckIds: ['general'], newLimit: 20, reviewLimit: 100, cardTypes: ['vocab', 'reverse'], newOrder: 'deck', typeOrder: 'grouped' })
+		);
+		const old = new Date(Date.now() - 3 * 86_400_000).toISOString();
+		vi.mocked(loadStudyData).mockResolvedValue({
+			...build.history({
+				cards: [word(11), word(12), { ...word(12), id: 'r12', kind: 'reverse' }],
+				reviews: [build.review({ cardId: 'v12', ts: old, grade: 4, id: 'old12' })]
+			}),
+			deckSettings: { general: { deckId: 'general', cardTypes: ['reverse'], extra: {} } }
+		} as never);
+		vi.mocked(mixFlowQueue).mockImplementationOnce((queue) => [...queue].sort((a, b) => (a.kind === 'vocab' ? 0 : 1) - (b.kind === 'vocab' ? 0 : 1)));
+		// Recall is for words, not single characters.
+		vi.mocked(getEntry).mockImplementation(async (id: number) => ({ ...kanji(id, GLYPHS[id] ?? '?'), kind: 'word' }));
+		render(Page, { context: ctx.context });
+		await screen.findByLabelText('Recognise card');
+		await waitFor(() => expect(getEntry).toHaveBeenCalledWith(12));
+		await new Promise((r) => setTimeout(r, 0));
+		await gradeShown(/^Good/);
+		expect(await screen.findByLabelText('Recall card')).toBeTruthy();
+		const field = await screen.findByTestId('fake-typing');
+		await waitFor(() => expect(document.activeElement).toBe(field));
+		await new Promise((r) => setTimeout(r, 0));
+		expect(document.activeElement).toBe(field);
 	});
 
 	it('a card that is not ready yet keeps the options button in place, disabled, and says nothing at first (#486)', async () => {

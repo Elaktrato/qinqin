@@ -814,7 +814,7 @@ export class StudySessionController {
 			this.gradedMessage = t('study.menu.buried');
 			this.ensureEntry(this.queue[this.index]);
 			await tick();
-			this.faceHeading?.focus();
+			this.focusNewCard();
 		} catch (err) {
 			if (this.sessionWorkspaceId === workspaceId) this.gradeError = errorText(err, t('study.menu.buryFailed'));
 		} finally {
@@ -872,6 +872,25 @@ export class StudySessionController {
 		this.entryError = '';
 		if (this.entries[item.entryId] !== undefined) return;
 		void this.loadEntry(item.entryId);
+	};
+
+	/**
+	 * focusNewCard: after a step to the next card, focus goes to the face's heading, unless the new card already took it
+	 * into its own answer field (a Recall card's typing field, a pad). A prepared card (#486) is on screen before this
+	 * runs, so its own focus must not be taken away; before, the card came a moment later and focused itself after.
+	 */
+	focusNewCard = (): void => {
+		const active = typeof document === 'undefined' ? null : document.activeElement;
+		const card = this.faceHeading?.closest('.fc');
+		if (
+			active instanceof HTMLElement &&
+			active !== this.faceHeading &&
+			card?.contains(active) === true &&
+			active.matches('input, textarea, select, [contenteditable="true"], [data-card-input]')
+		) {
+			return;
+		}
+		this.faceHeading?.focus();
 	};
 
 	/** prefetchEntry loads the next card's entry ahead (#486), silently: the card's own load shows any error. */
@@ -1311,7 +1330,7 @@ export class StudySessionController {
 		this.dropIneligible(item, null);
 		this.gradedMessage = t('flashcards.listening.skipped');
 		await tick();
-		this.faceHeading?.focus();
+		this.focusNewCard();
 	};
 
 	/** segmentOf caches one sentence's segmenter matches for the session. */
@@ -1613,7 +1632,7 @@ export class StudySessionController {
 			this.gradedMessage = suspendedNote(this.#shortcuts.keysOf('study.back'));
 			this.ensureEntry(this.queue[this.index]);
 			await tick();
-			this.faceHeading?.focus();
+			this.focusNewCard();
 		} catch (err) {
 			if (this.sessionWorkspaceId === workspaceId) this.gradeError = errorText(err, t('study.session.suspendFailed'));
 		} finally {
@@ -1876,7 +1895,7 @@ export class StudySessionController {
 			this.ensureEntry(this.queue[this.index]);
 			// Screen readers hear the new card; keyboard users keep Space/Enter.
 			await tick();
-			this.faceHeading?.focus();
+			this.focusNewCard();
 		} finally {
 			this.grading = false;
 		}
