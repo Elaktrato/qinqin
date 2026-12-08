@@ -27,8 +27,8 @@ type clientErrorFixture struct {
 
 // POST /api/client-errors (#490, docs/contracts/client-errors/reports.json): a full session; each accepted
 // report is 204 and exactly its one line; each refused one 400 with no line; over 2 KiB 413; a message over 300
-// characters 400; the 21st report in an hour 429 with Retry-After; the line never carries the account or the
-// address the request came from.
+// characters 400; the 21st logged report in an hour 429 with Retry-After (refused bodies do not count); the line
+// never carries the account or the address the request came from.
 func TestClientErrorReports(t *testing.T) {
 	s, h, a, _ := newGateServer(t)
 	var mu sync.Mutex
@@ -90,9 +90,9 @@ func TestClientErrorReports(t *testing.T) {
 			t.Errorf("%s: lines %q, want [%q]", c.Name, got, c.Line)
 		}
 	}
+	// Refused bodies are not counted against the hour.
 	for _, c := range fx.Refused {
 		w := post(a.user, string(c.Body))
-		sent++
 		if w.Code != http.StatusBadRequest || !strings.Contains(w.Body.String(), `"bad_request"`) {
 			t.Errorf("%s: %d %s, want 400 bad_request", c.Name, w.Code, w.Body)
 		}
@@ -104,16 +104,13 @@ func TestClientErrorReports(t *testing.T) {
 	if w := post(a.user, long); w.Code != http.StatusBadRequest {
 		t.Errorf("301 characters: %d, want 400", w.Code)
 	}
-	sent++
 	huge := fmt.Sprintf(`{"route":"/","name":"Error","message":%q,"version":"1","client":"web"}`, strings.Repeat("x", clienterror.MaxBytes))
 	if w := post(a.user, huge); w.Code != http.StatusRequestEntityTooLarge || !strings.Contains(w.Body.String(), `"too_large"`) {
 		t.Errorf("over 2 KiB: %d %s, want 413 too_large", w.Code, w.Body)
 	}
-	sent++
 	if w := post(a.user, good+`{}`); w.Code != http.StatusBadRequest {
 		t.Errorf("trailing data: %d, want 400", w.Code)
 	}
-	sent++
 	if got := took(); len(got) != 0 {
 		t.Errorf("refused bodies logged %q", got)
 	}

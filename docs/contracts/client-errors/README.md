@@ -18,7 +18,8 @@ one line to its log. Before #490 such a page was a bare "500 / Internal Error" w
   | `client` | `web`, or `android` inside the Android app |
 
   A field out of its form is 400 `bad_request` (the whole report is refused). Over 2 KiB is 413 `too_large`.
-- **Rate:** at most 20 reports an account in a rolling hour; the 21st is 429 `rate_limited` with `Retry-After`.
+- **Rate:** at most 20 reports an account in a rolling hour (a refused body does not count); the 21st is 429
+  `rate_limited` with `Retry-After`.
   The app itself sends at most 5 a page load and the same error once.
 - **Answer:** 204, no body. The server writes one line, nothing else of the request (no address, no account):
 
