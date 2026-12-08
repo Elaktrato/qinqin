@@ -1473,3 +1473,10 @@ are inserted into described. **Agent reviews only; no person has reviewed these 
 - The rest OK from both, as drafted.
 - Second round (the same day, after the coordinator's ruling that the check never connects to a private address):
   `admin.health.f.settings.postQuantum.privateAddress`, read by two more reviewer runs (R1, R2): OK from both, as drafted.
+## The app's error page (2026-12-08, #490)
+3 keys (`common.errorPage.title`, `.text`, `.reload`), read by two native-German teacher agents (R1, R2, `claude -p
+--effort high`, no tools) with the page described (inside the app, a program error, one Reload button, Home as a link
+in the line). **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `text` „… oder geh zurück zum <link>Start</link>.“ („zu Start“ clipped; the link keeps `nav.home`'s „Start“).
+- R1 only, taken: `text` „Lade die Seite neu …“ (R2 kept „sie“; „die Seite“ needs no look back at the heading).
+- `title` and `reload` OK from both, as drafted.

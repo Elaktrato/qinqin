@@ -1450,3 +1450,11 @@ are inserted into described. **Agent reviews only; no person has reviewed these 
 - Second round (the same day, after the coordinator's ruling that the check never connects to a private address):
   `admin.health.f.settings.postQuantum.privateAddress`, read by two more reviewer runs (R1, R2). R1 OK; R2 taken:
   ローカルアドレスまたはプライベートアドレス (the standard terms, kept parallel) instead of ローカルまたはプライベートのアドレス.
+## The app's error page (2026-12-08, #490)
+3 keys (`common.errorPage.title`, `.text`, `.reload`), read by two native-Japanese teacher agents (R1, R2, `claude -p
+--effort high`, no tools) with the page described (inside the app, a program error, one Reload button, Home as a link
+in the line). **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `text` without the sentence-initial 「または」 and without a second 「〜ください」.
+- R1's wording taken: 「再読み込みして、もう一度お試しください。<link>ホーム</link>に戻ることもできます。」 (keeps the
+  glossary's 「もう一度お試しください」 and offers Home as an option; R2's 「〜いただくか、〜に戻ってください」 not taken).
+- `title` and `reload` OK from both, as drafted.
