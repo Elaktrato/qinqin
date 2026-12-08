@@ -49,6 +49,7 @@ function dict(over: Partial<OfflineDictionaryRow> = {}): OfflineDictionaryRow {
 let rows: OfflineDictionaryRow[];
 let connection: ConnectionLike | undefined;
 let persist: boolean;
+let estimate: { quota?: number; usage?: number } | undefined;
 
 function setViewport(): void {
 	vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('max-width'), media: query, addEventListener() {}, removeEventListener() {} }));
@@ -61,6 +62,7 @@ beforeEach(() => {
 	rows = [dict()];
 	connection = undefined;
 	persist = true;
+	estimate = undefined;
 	current = new OfflineDictionaries({
 		factory: new IDBFactory(),
 		catalogue: async (): Promise<OfflineCatalogue> => ({ format: 1, instanceId: 'inst', dictionaries: rows, strokes: [] }),
@@ -69,6 +71,7 @@ beforeEach(() => {
 		sink: (db) => inThreadSink(db),
 		connection: () => connection,
 		persist: async () => persist,
+		storage: async () => estimate ?? {},
 		now: () => 0
 	});
 	ctx = testContext();
@@ -125,6 +128,36 @@ describe('Keep on this device (#455, phone width)', () => {
 		await waitFor(() => expect(screen.queryByRole('button', { name: /Update available/ })).toBeNull());
 	});
 
+	it('names about how much the dictionary takes on this device before it is kept', async () => {
+		rows = [dict({ deviceBytes: 142_113_600 })];
+		render(KeepOffline, { props: { id: 7 }, context: ctx.context });
+		const sw = await screen.findByRole('switch', { name: /Keep on this device/ });
+		await waitFor(() => expect(sw.textContent).toMatch(/to download · about 136 MB on this device/));
+		await fireEvent.click(sw);
+		await waitFor(() => expect(screen.getByRole('switch').textContent).toMatch(/Kept · about 136 MB on this device/));
+	});
+
+	it('a calm note when the browser has less room than that, and keeping still works', async () => {
+		rows = [dict({ deviceBytes: 142_113_600 })];
+		estimate = { quota: 200 * 1024 * 1024, usage: 100 * 1024 * 1024 };
+		render(KeepOffline, { props: { id: 7 }, context: ctx.context });
+		expect(await screen.findByText('The browser reports about 100 MB free for this app, which may not be enough.')).toBeTruthy();
+		const sw = screen.getByRole('switch');
+		expect(sw.hasAttribute('disabled')).toBe(false);
+		await fireEvent.click(sw);
+		await waitFor(() => expect(current.keptRecord(7)?.active?.revision).toBe(1));
+		await waitFor(() => expect(screen.queryByText(/may not be enough/)).toBeNull());
+	});
+
+	it('no note when there is room', async () => {
+		rows = [dict({ deviceBytes: 142_113_600 })];
+		estimate = { quota: 2 * 1024 ** 3, usage: 0 };
+		render(KeepOffline, { props: { id: 7 }, context: ctx.context });
+		await screen.findByRole('switch');
+		await waitFor(() => expect(current.free).toBe(2 * 1024 ** 3));
+		expect(screen.queryByText(/may not be enough/)).toBeNull();
+	});
+
 	it('is hidden for a dictionary the catalogue does not list', async () => {
 		render(KeepOffline, { props: { id: 99 }, context: ctx.context });
 		await waitFor(() => expect(current.catalogue).not.toBeNull());
@@ -141,6 +174,15 @@ describe('Settings → App: offline dictionaries (#455, phone width)', () => {
 		await waitFor(() => expect(screen.getByText(/On this device: /)).toBeTruthy());
 		expect(screen.queryByText('No dictionary is kept on this device yet.')).toBeNull();
 		expect(screen.queryByRole('heading', { name: /Suggested for/ })).toBeNull();
+	});
+
+	it('the suggested dictionary shows both sizes, and the total is about its size on the device', async () => {
+		rows = [dict({ deviceBytes: 142_113_600 })];
+		render(OfflineDictionariesSection, { context: ctx.context });
+		const sw = await screen.findByRole('switch', { name: /CC-CEDICT/ });
+		await waitFor(() => expect(sw.textContent).toMatch(/to download · about 136 MB on this device/));
+		await fireEvent.click(sw);
+		expect(await screen.findByText('On this device: about 136 MB')).toBeTruthy();
 	});
 
 	it('says when the browser refused persistent storage', async () => {

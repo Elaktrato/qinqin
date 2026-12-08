@@ -41,8 +41,8 @@ function row(rev: number, gloss: string, over: Partial<OfflineDictionaryRow> = {
 	};
 }
 
-function world(opts: { persist?: boolean } = {}) {
-	let current = row(1, 'good');
+function world(opts: { persist?: boolean; storage?: () => Promise<{ quota?: number; usage?: number }>; first?: ReturnType<typeof row> } = {}) {
+	let current = opts.first ?? row(1, 'good');
 	let instance = 'inst-1';
 	let connection: ConnectionLike | undefined;
 	let clock = 0;
@@ -71,6 +71,7 @@ function world(opts: { persist?: boolean } = {}) {
 						persistCalls.push(1);
 						return opts.persist!;
 					},
+		storage: opts.storage,
 		now: () => clock,
 		rules: async () => null,
 		syncRules: async (language) => {
@@ -90,6 +91,29 @@ function world(opts: { persist?: boolean } = {}) {
 		tick: (ms: number) => (clock += ms)
 	};
 }
+
+describe('OfflineDictionaries: what keeping costs on the device (#455)', () => {
+	it('reads the free quota from the storage estimate, and none where the browser does not say', async () => {
+		const w = world({ storage: async () => ({ quota: 500, usage: 120 }) });
+		await w.off.load();
+		expect(w.off.free).toBe(380);
+		for (const storage of [undefined, async () => ({ quota: 500 }), async () => Promise.reject(new Error('no'))]) {
+			const v = world({ storage });
+			await v.off.load();
+			expect(v.off.free).toBeNull();
+		}
+	});
+
+	it('totals the kept dictionaries by their device estimate of the same revision, else the download', async () => {
+		const w = world({ first: row(1, 'good', { deviceBytes: 900_000 }) });
+		await w.off.refreshCatalogue();
+		await w.off.keep(w.off.row(7)!, 5);
+		expect(w.off.keptOnDevice).toEqual({ bytes: 900_000, estimated: true });
+		w.publish(row(2, 'fine', { deviceBytes: 950_000 }));
+		await w.off.refreshCatalogue(); // revision 2 is not installed yet: its estimate is not the device's
+		expect(w.off.keptOnDevice).toEqual({ bytes: w.off.keptBytes, estimated: false });
+	});
+});
 
 describe('OfflineDictionaries', () => {
 	it('keeping a dictionary downloads it at once and asks for persistent storage once', async () => {
