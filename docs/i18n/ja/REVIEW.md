@@ -1493,3 +1493,7 @@ strings.** Applied:
 - Removed with Settings → Home and navigation: `app.home.chooseWidgets`, `settings.home.{hiddenHere, hint, ifAdded,
   layout.*Description, loadFailed, loading, noWidgets, notFor, on, preview, previewEmpty, previewHint,
   previewHintLanguage, title}`, `settings.screens.layout` (retired).
+- Second round (the same day, after a code review: edit mode reads the layout again before changes build on it):
+  `app.home.edit.loading`, `app.home.edit.loadFailed`, read by two more reviewer runs (R1, R2). `loading` OK from both,
+  as drafted. Both: `loadFailed` 「…読み込めませんでした（{reason}）。読み込みが完了するまで変更できません。」 (the draft's
+  「そのため、まだ変更できません。」 read stiff; the new line says what has to happen first, before 「再試行」).

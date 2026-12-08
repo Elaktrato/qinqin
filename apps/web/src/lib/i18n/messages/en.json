@@ -1882,6 +1882,8 @@
 	"app.home.edit.emptyLink": "<link>Edit the home page</link> to add widgets.",
 	"app.home.edit.hint": "Changes save as you make them and apply on all your devices.",
 	"app.home.edit.listLabel": "Widgets on the home page",
+	"app.home.edit.loadFailed": "Could not load your latest home layout ({reason}), so it can’t be changed yet.",
+	"app.home.edit.loading": "Loading your latest home layout…",
 	"app.home.edit.remove": "Remove {widget}",
 	"app.home.edit.restored": "{widget} is back on the home page.",
 	"app.home.edit.tabWidgets": "Widgets",

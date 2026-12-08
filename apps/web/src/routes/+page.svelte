@@ -37,24 +37,32 @@
 	// what they show, and one quiet line says it may be out of date.
 	const notRefreshed = $derived(session.workspaces.current !== null && session.study.refresh.failed(session.workspaces.current.id));
 
+	// Requests while Home is showing; the one Home was opened with is taken in onMount (so it opens once).
+	let mounted = $state(false);
 	$effect(() => {
-		if (!layoutReady || app.homeEdit.pending === null) return;
+		if (!mounted || app.homeEdit.pending === null) return;
 		const part = app.homeEdit.take();
 		if (part !== null) openEdit = { part };
 	});
 
-	// The address goes back to plain Home: a reload shows Home, not the editor.
+	// The address goes back to plain Home (a reload shows Home, not the editor): only `edit` goes, any other query
+	// and the hash stay; shallow, so nothing reloads and focus and scroll stay.
 	function stripEdit(): void {
-		if (parseHomeEdit(location.search) !== null) void goto('/', { replace: true, reset: false });
+		const url = new URL(location.href);
+		if (!url.searchParams.has('edit')) return;
+		url.searchParams.delete('edit');
+		void goto(`${url.pathname}${url.search}${url.hash}`, { replace: true, shallow: true });
 	}
 
 	onMount(async () => {
+		// Whatever opened Home: the address or a request left by a link (taken now, so it cannot open edit mode later).
+		const asked = parseHomeEdit(location.search) ?? app.homeEdit.take();
+		app.homeEdit.take();
 		// A new account goes on to Setup once (#368).
 		if (takeSetupNext(tabStorage())) {
 			void goto('/setup', { replace: true });
 			return;
 		}
-		const asked = parseHomeEdit(location.search);
 		try {
 			layout.loaded(await refreshLayout(session));
 		} catch {
@@ -62,9 +70,9 @@
 			if (!layoutReady) layout.loaded(null);
 		} finally {
 			layoutReady = true;
+			mounted = true;
 		}
 		if (asked !== null) {
-			app.homeEdit.take();
 			openEdit = { part: asked };
 			stripEdit();
 		}

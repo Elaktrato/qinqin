@@ -1,3 +1,7 @@
+<script lang="ts" module>
+	export type NavSaveStatus = 'idle' | 'saving' | 'saved' | 'error';
+</script>
+
 <script lang="ts">
 	// The bottom bar in Home's edit mode (#493: the "Bottom bar" section on a phone, a tab of the side panel on a wide
 	// screen; before, Settings → Home and navigation, #366): "On a phone" as an underline choice, the bar's places as
@@ -39,12 +43,15 @@
 		store = app.navLayout,
 		load = loadNavLayout,
 		save = saveNavLayout,
-		level = 2
+		level = 2,
+		status = $bindable('idle')
 	}: {
 		store?: NavLayoutStore;
 		load?: typeof loadNavLayout;
 		save?: typeof saveNavLayout;
 		level?: 2 | 3;
+		/** The save state, for Home's Done (it waits for a save under way and stays open after a failed one). */
+		status?: NavSaveStatus;
 	} = $props();
 	const sub = $derived((level + 1) as 3 | 4);
 
@@ -67,17 +74,23 @@
 	const isDefault = $derived(JSON.stringify(bar) === JSON.stringify(DEFAULT_BAR));
 
 	let announcement = $state('');
-	let saveStatus = $state<'idle' | 'saving' | 'saved' | 'error'>('idle');
+	let saveStatus = $state<NavSaveStatus>('idle');
+	$effect(() => {
+		status = saveStatus;
+	});
 
 	// Set by the first change: the mount read below never overwrites it.
 	let touched = false;
 
 	onMount(() => {
 		if (session.features.status === 'idle') void session.features.load();
-		// Fresh from the server: another device may have changed it.
+		// Fresh from the server: another device may have changed it. The store drops the read when anything set the
+		// layout or a save began meanwhile, or one is still under way (an editor mounted again while the last one's
+		// save is in flight must not paint the old row over it).
+		const read = store.beginRead();
 		load().then(
 			(fresh) => {
-				if (!touched) store.set(fresh);
+				if (!touched) store.acceptRead(read, fresh);
 			},
 			() => {}
 		);

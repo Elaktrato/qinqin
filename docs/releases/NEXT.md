@@ -40,7 +40,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   heatmap layout is chosen on its card. **Settings → Home and navigation is gone**: `/settings?tab=layout` and
   `?tab=home` open Home in edit mode (`#bottom-bar` at the bottom bar), Appearance has an **Edit home page** row, and
   the bottom bar's **Edit the bar** goes there too. Your stored layout and bar stay as they were (the same
-  `home-layout` and `nav-layout` rows; no contract change). See
+  `home-layout` and `nav-layout` rows; no contract change). Edit mode reads your layout fresh as it opens (and when
+  you come back to the tab), so a change made on another device is never overwritten by an old copy; **Done** waits
+  for a save that is under way and stays open, with **Retry**, if it failed. See
   [Editing the home page](https://github.com/Elaktrato/qinqin/wiki/Finding-your-way#editing-the-home-page).
 - Home: the activity widget's types are one row you swipe sideways instead of four wrapped rows; a soft
   fade at the edge shows there is more, and the arrow keys move between them. Other long tab rows (packs, the mistake

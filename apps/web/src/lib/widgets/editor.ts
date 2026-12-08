@@ -1,4 +1,4 @@
-// Pure helpers for the Settings → Home layout editor. They edit the
+// Pure helpers for Home's layout editor (its edit mode, #493). They edit the
 // stored layout, not only what is listed: ids of widgets that are
 // unavailable right now (a switched-off feature, a widget this build no
 // longer has) keep their place, so switching the feature on restores them.

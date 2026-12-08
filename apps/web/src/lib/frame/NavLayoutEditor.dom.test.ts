@@ -195,4 +195,27 @@ describe('Home edit mode → Bottom bar: the bottom bar', () => {
 		await new Promise((r) => setTimeout(r));
 		expect(store.phone).toBe('drawer');
 	});
+
+	it('mounted again while the last editor’s pin is still saving: its read of the old row never lands (#493 review)', async () => {
+		let release: () => void = () => {};
+		const old: NavLayout = { phone: 'bar', bar: [...DEFAULT_BAR] };
+		const store = createNavLayoutStore({ load: async () => old, storage: () => null });
+		store.set(old);
+		const save = vi.fn(
+			(c: NavLayoutChange) =>
+				new Promise<NavLayout>((resolve) => (release = () => resolve({ phone: 'bar', bar: [...(c.bar ?? DEFAULT_BAR)] })))
+		);
+		const first = render(NavLayoutEditor, { props: { store, load: async () => old, save }, context: ctx.context });
+		await new Promise((r) => setTimeout(r));
+		await fireEvent.click(placeSwitch('Journal'));
+		expect(store.bar).toContain('journal');
+		first.unmount();
+		// A second editor (a tab switch, Done and back): its own read answers with the row before the pin.
+		render(NavLayoutEditor, { props: { store, load: async () => old, save }, context: ctx.context });
+		await new Promise((r) => setTimeout(r));
+		expect(store.bar).toContain('journal');
+		release();
+		await new Promise((r) => setTimeout(r));
+		expect(store.bar).toContain('journal');
+	});
 });

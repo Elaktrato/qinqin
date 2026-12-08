@@ -23,6 +23,8 @@ vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 }));
 
 import { goto } from '$app/navigation';
+import { loadLayout } from '#lib/widgets/layout.ts';
+import { markSetupNext } from '#lib/starter/setupNext.ts';
 import Page from './+page.svelte';
 
 let onEventLogChange!: MockInstance<EventLog['onChange']>;
@@ -60,7 +62,34 @@ describe('Home: the edit mode from the page (#493)', () => {
 		history.replaceState(null, '', '/?edit');
 		render(Page, { context: ctx.context });
 		await waitFor(() => expect(editHeading()).toBeTruthy());
-		expect(goto).toHaveBeenCalledWith('/', { replace: true, reset: false });
+		expect(goto).toHaveBeenCalledWith('/', { replace: true, shallow: true });
+	});
+
+	it('only `edit` leaves the address: other query parameters and the hash stay', async () => {
+		history.replaceState(null, '', '/?edit=bar&from=mail#top');
+		render(Page, { context: ctx.context });
+		await waitFor(() => expect(editHeading()).toBeTruthy());
+		expect(goto).toHaveBeenCalledWith('/?from=mail#top', { replace: true, shallow: true });
+	});
+
+	it('the address and a request left by the link open the edit mode once (one fresh read, the request cleared)', async () => {
+		ctx.app.homeEdit.ask('widgets');
+		history.replaceState(null, '', '/?edit');
+		render(Page, { context: ctx.context });
+		await waitFor(() => expect(editHeading()).toBeTruthy());
+		expect(ctx.app.homeEdit.pending).toBeNull();
+		// The page's read, then the edit mode's own fresh read: no second opening.
+		await waitFor(() => expect(loadLayout).toHaveBeenCalledTimes(2));
+		await new Promise((r) => setTimeout(r, 20));
+		expect(loadLayout).toHaveBeenCalledTimes(2);
+	});
+
+	it('a request is cleared when Home goes on to Setup instead, so it cannot open the edit mode later', async () => {
+		markSetupNext(sessionStorage, true);
+		ctx.app.homeEdit.ask('bar');
+		render(Page, { context: ctx.context });
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup', { replace: true }));
+		expect(ctx.app.homeEdit.pending).toBeNull();
 	});
 
 	it('a request while Home is showing (the bar’s “Edit the bar”) opens it in place, once', async () => {

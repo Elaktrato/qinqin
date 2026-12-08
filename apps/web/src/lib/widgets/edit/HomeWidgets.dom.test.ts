@@ -17,7 +17,8 @@ vi.mock('#lib/frame/navLayout.ts', async (importOriginal) => ({
 
 vi.mock('#lib/widgets/options.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/widgets/options.ts')>()),
-	saveHeatmapLayout: vi.fn(async () => {})
+	saveHeatmapLayout: vi.fn(async () => {}),
+	loadWidgetOptions: vi.fn(async () => Promise.reject(new Error('offline')))
 }));
 
 import { allWidgets } from '#lib/widgets/registry.ts';
@@ -63,15 +64,33 @@ afterEach(() => {
 	ctx.session.features.set({ list: [], status: 'idle' });
 });
 
-function mount(stored: string[] | null = ['a', 'b', 'c'], open: { part: 'widgets' | 'bar' } | null = null) {
-	const layout = new HomeLayout(ctx.session, stored, save);
+// The fresh read edit mode makes as it opens: by default the server has what Home showed.
+let load: ReturnType<typeof vi.fn<() => Promise<string[] | null>>>;
+let current: HomeLayout;
+
+function mount(stored: string[] | null = ['a', 'b', 'c'], open: { part: 'widgets' | 'bar' } | null = null, server: string[] | null = stored) {
+	load = vi.fn(async () => (server === null ? null : [...server]));
+	const layout = new HomeLayout(ctx.session, stored, save, load);
+	current = layout;
 	const view = render(HomeWidgets, { props: { layout, open }, context: ctx.context });
 	return { layout, ...view };
 }
 
+// Opens edit mode and waits for its fresh read (microtasks only, so fake timers do not stall it).
 async function edit(): Promise<void> {
 	await fireEvent.click(screen.getByRole('button', { name: 'Edit home page' }));
+	for (let i = 0; i < 10 && !current.canEdit; i++) await tick();
 	await tick();
+}
+
+function deferred<T>() {
+	let resolve!: (value: T) => void;
+	let reject!: (err: Error) => void;
+	const promise = new Promise<T>((res, rej) => {
+		resolve = res;
+		reject = rej;
+	});
+	return { promise, resolve, reject };
 }
 
 const names = () => within(screen.getByRole('list', { name: 'Widgets on the home page' })).getAllByRole('listitem').map((li) => li.getAttribute('aria-label'));
@@ -206,6 +225,148 @@ describe('Edit mode (wide screen)', () => {
 	});
 });
 
+describe('Edit mode: never on an old copy, never an unsaved layout without a word (#493 review)', () => {
+	it('opening reads the row again; changes wait for it and then build on the fresh layout', async () => {
+		const read = deferred<string[] | null>();
+		mount(['a', 'b', 'c']);
+		load.mockReturnValueOnce(read.promise);
+		await fireEvent.click(screen.getByRole('button', { name: 'Edit home page' }));
+		await tick();
+		expect(screen.getByText('Loading your latest home layout…')).toBeTruthy();
+		await fireEvent.click(screen.getByRole('button', { name: 'Remove Alpha' }));
+		expect(save).not.toHaveBeenCalled();
+		expect(names()).toEqual(['Alpha', 'Beta', 'Gamma']);
+		// Another device changed the layout meanwhile.
+		read.resolve(['c', 'b']);
+		await waitFor(() => expect(names()).toEqual(['Gamma', 'Beta']));
+		await fireEvent.click(screen.getByRole('button', { name: 'Remove Beta' }));
+		expect(save).toHaveBeenLastCalledWith(['c']);
+	});
+
+	it('a failed read says so and blocks changes until Retry lands', async () => {
+		mount(['a', 'b', 'c']);
+		load.mockRejectedValueOnce(new Error('offline'));
+		await fireEvent.click(screen.getByRole('button', { name: 'Edit home page' }));
+		const alert = await screen.findByRole('alert');
+		expect(alert.textContent).toMatch(/Could not load your latest home layout \(.+\), so it can’t be changed yet\./);
+		await fireEvent.click(screen.getByRole('button', { name: 'Remove Alpha' }));
+		expect(save).not.toHaveBeenCalled();
+		await fireEvent.click(within(alert).getByRole('button', { name: 'Retry' }));
+		await waitFor(() => expect(current.canEdit).toBe(true));
+		expect(screen.queryByRole('alert')).toBeNull();
+		await fireEvent.click(screen.getByRole('button', { name: 'Remove Alpha' }));
+		expect(save).toHaveBeenLastCalledWith(['b', 'c']);
+	});
+
+	it('back in the tab while editing, the row is read again', async () => {
+		mount(['a', 'b', 'c']);
+		await edit();
+		load.mockResolvedValueOnce(['b', 'a']);
+		Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true });
+		document.dispatchEvent(new Event('visibilitychange'));
+		await waitFor(() => expect(names()).toEqual(['Beta', 'Alpha']));
+		expect(load).toHaveBeenCalledTimes(2);
+	});
+
+	it('Done waits for a save under way, then leaves', async () => {
+		const put = deferred<void>();
+		mount();
+		await edit();
+		save.mockReturnValueOnce(put.promise);
+		await fireEvent.click(screen.getByRole('button', { name: 'Remove Alpha' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+		expect(screen.getByRole('heading', { level: 2, name: 'Edit home page' })).toBeTruthy();
+		expect(screen.getByText('Saving…')).toBeTruthy();
+		put.resolve();
+		await waitFor(() => expect(screen.queryByRole('heading', { level: 2, name: 'Edit home page' })).toBeNull());
+		await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Edit home page' })));
+	});
+
+	it('Done after a failed save stays in edit mode with Retry focused', async () => {
+		const put = deferred<void>();
+		mount();
+		await edit();
+		save.mockReturnValueOnce(put.promise);
+		await fireEvent.click(screen.getByRole('button', { name: 'Remove Alpha' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+		put.reject(new Error('offline'));
+		const alert = await screen.findByRole('alert');
+		await waitFor(() => expect(document.activeElement).toBe(within(alert).getByRole('button', { name: 'Retry' })));
+		expect(screen.getByRole('heading', { level: 2, name: 'Edit home page' })).toBeTruthy();
+	});
+
+	it('a save that fails out of edit mode (Undo after Done) still shows its alert; Undo focuses Edit home page', async () => {
+		mount();
+		await edit();
+		await fireEvent.click(screen.getByRole('button', { name: 'Remove Beta' }));
+		await waitFor(() => expect(current.saveStatus).toBe('saved'));
+		await fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+		await waitFor(() => expect(screen.queryByRole('heading', { level: 2, name: 'Edit home page' })).toBeNull());
+		save.mockRejectedValueOnce(new Error('offline'));
+		await fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+		await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Edit home page' })));
+		const alert = await screen.findByRole('alert');
+		expect(alert.textContent).toMatch(/Could not save your home layout/);
+		await fireEvent.click(within(alert).getByRole('button', { name: 'Discard change' }));
+		expect(current.stored).toEqual(['a', 'c']);
+		await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Edit home page' })));
+	});
+
+	it('Undo puts the widget back into its exact slot among ids this workspace does not show', async () => {
+		mount(['a', 'x', 'b']);
+		await edit();
+		await fireEvent.click(screen.getByRole('button', { name: 'Remove Alpha' }));
+		expect(save).toHaveBeenLastCalledWith(['x', 'b']);
+		await fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+		expect(save).toHaveBeenLastCalledWith(['a', 'x', 'b']);
+	});
+
+	it('removing the last widget while the panel shows the bottom bar: focus goes to the heading', async () => {
+		mount(['a']);
+		await edit();
+		const panel = screen.getByRole('complementary', { name: 'Edit home page' });
+		await fireEvent.click(within(panel).getByRole('tab', { name: 'Bottom bar' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Remove Alpha' }));
+		await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('heading', { level: 2, name: 'Edit home page' })));
+	});
+
+	it('asked for again while open (the address and a request), edit mode opens once and keeps focus', async () => {
+		const { rerender } = mount(['a', 'b', 'c'], { part: 'widgets' });
+		await waitFor(() => expect(current.canEdit).toBe(true));
+		screen.getByRole('button', { name: 'Remove Beta' }).focus();
+		await rerender({ open: { part: 'widgets' } });
+		await tick();
+		expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Remove Beta' }));
+		expect(load).toHaveBeenCalledTimes(1);
+	});
+});
+
+describe('Edit mode: the bottom bar tab (#493 review)', () => {
+	it('switching tabs keeps the bar editor: no second read lands on a pin still saving', async () => {
+		const { loadNavLayout, saveNavLayout } = await import('#lib/frame/navLayout.ts');
+		const put = deferred<{ phone: 'bar'; bar: string[] }>();
+		vi.mocked(saveNavLayout).mockReturnValueOnce(put.promise as never);
+		mount();
+		await edit();
+		const panel = screen.getByRole('complementary', { name: 'Edit home page' });
+		await fireEvent.click(within(panel).getByRole('tab', { name: 'Bottom bar' }));
+		await waitFor(() => expect(vi.mocked(loadNavLayout)).toHaveBeenCalledTimes(1));
+		const before = [...ctx.app.navLayout.bar];
+		const off = panel.querySelector<HTMLElement>('[data-section] [role="switch"][aria-checked="false"]')!;
+		await fireEvent.click(off);
+		const pinned = [...ctx.app.navLayout.bar];
+		expect(pinned.length).toBe(before.length + 1);
+		await fireEvent.click(within(panel).getByRole('tab', { name: 'Widgets' }));
+		await fireEvent.click(within(panel).getByRole('tab', { name: 'Bottom bar' }));
+		await tick();
+		expect(vi.mocked(loadNavLayout)).toHaveBeenCalledTimes(1);
+		expect([...ctx.app.navLayout.bar]).toEqual(pinned);
+		put.resolve({ phone: 'bar', bar: pinned });
+		await waitFor(() => expect(within(panel).getByText('Saved')).toBeTruthy());
+		expect([...ctx.app.navLayout.bar]).toEqual(pinned);
+	});
+});
+
 describe('Edit mode: the pointer drag', () => {
 	// Three widgets one under the other, 100px each.
 	function boxes(): void {
@@ -255,6 +416,76 @@ describe('Edit mode: the pointer drag', () => {
 		expect(document.querySelector('.widget.drop')?.textContent).toBe('Delta');
 		await fireEvent.pointerUp(window, { pointerId: 2, clientX: 50, clientY: 120 });
 		expect(save).toHaveBeenLastCalledWith(['a', 'd', 'b', 'c']);
+	});
+
+	it('the handle keeps the pointer (a release outside the window still ends the drag)', async () => {
+		mount();
+		await edit();
+		boxes();
+		const grip = document.querySelector<HTMLElement>('[data-widget="a"] .grip')!;
+		const capture = vi.fn();
+		grip.setPointerCapture = capture;
+		await fireEvent.pointerDown(grip, { button: 0, pointerId: 7, clientX: 10, clientY: 50 });
+		expect(capture).toHaveBeenCalledWith(7);
+	});
+
+	it('a scroll during the drag moves the boxes with the grid', async () => {
+		mount();
+		await edit();
+		boxes();
+		await fireEvent.pointerDown(document.querySelector<HTMLElement>('[data-widget="a"] .grip')!, { button: 0, pointerId: 1, clientX: 10, clientY: 50 });
+		// The page scrolled 200px down: the grid's top is now 200px higher on screen.
+		const grid = document.querySelector<HTMLElement>('[data-widget-slot]')!;
+		grid.getBoundingClientRect = () => ({ left: 0, top: -200, width: 300, height: 300, right: 300, bottom: 100, x: 0, y: -200, toJSON: () => ({}) }) as DOMRect;
+		await fireEvent.pointerMove(window, { pointerId: 1, clientX: 10, clientY: 50 });
+		expect(names()).toEqual(['Beta', 'Gamma', 'Alpha']);
+	});
+
+	it('the drop moves the widget that was dragged, even if the layout changed under the drag', async () => {
+		mount();
+		await edit();
+		boxes();
+		await fireEvent.pointerDown(document.querySelector<HTMLElement>('[data-widget="b"] .grip')!, { button: 0, pointerId: 1, clientX: 10, clientY: 150 });
+		await fireEvent.pointerMove(window, { pointerId: 1, clientX: 10, clientY: 50 });
+		current.stored = ['c', 'a', 'b'];
+		await tick();
+		await fireEvent.pointerUp(window, { pointerId: 1, clientX: 10, clientY: 50 });
+		expect(save).toHaveBeenLastCalledWith(['b', 'c', 'a']);
+	});
+
+	it('on a touch screen a finger on a hidden widget scrolls; holding it (or taking its handle) drags', async () => {
+		vi.useFakeTimers();
+		try {
+			mount();
+			await edit();
+			boxes();
+			const row = document.querySelector<HTMLElement>('[data-hidden-widget="d"]')!;
+			await fireEvent.pointerDown(row, { button: 0, pointerId: 5, pointerType: 'touch', clientX: 600, clientY: 20 });
+			await fireEvent.pointerMove(window, { pointerId: 5, pointerType: 'touch', clientX: 600, clientY: 80 });
+			vi.advanceTimersByTime(600);
+			await fireEvent.pointerUp(window, { pointerId: 5, clientX: 600, clientY: 80 });
+			expect(document.querySelector('.widget.drop')).toBeNull();
+			expect(save).not.toHaveBeenCalled();
+			// Held still: the drag starts.
+			await fireEvent.pointerDown(row, { button: 0, pointerId: 6, pointerType: 'touch', clientX: 600, clientY: 20 });
+			vi.advanceTimersByTime(600);
+			await fireEvent.pointerMove(window, { pointerId: 6, pointerType: 'touch', clientX: 50, clientY: 120 });
+			expect(document.querySelector('.widget.drop')?.textContent).toBe('Delta');
+			await fireEvent.pointerUp(window, { pointerId: 6, clientX: 50, clientY: 120 });
+			expect(save).toHaveBeenLastCalledWith(['a', 'd', 'b', 'c']);
+		} finally {
+			vi.useRealTimers();
+		}
+	});
+
+	it('on a touch screen the hidden widget’s handle drags at once', async () => {
+		mount();
+		await edit();
+		boxes();
+		const grip = document.querySelector<HTMLElement>('[data-hidden-widget="d"] .grip')!;
+		await fireEvent.pointerDown(grip, { button: 0, pointerId: 8, pointerType: 'touch', clientX: 600, clientY: 20 });
+		await fireEvent.pointerMove(window, { pointerId: 8, pointerType: 'touch', clientX: 50, clientY: 120 });
+		expect(document.querySelector('.widget.drop')?.textContent).toBe('Delta');
 	});
 
 	it('released outside the grid, the hidden widget stays hidden', async () => {

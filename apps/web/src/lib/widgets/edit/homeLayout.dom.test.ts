@@ -66,6 +66,44 @@ describe('HomeLayout', () => {
 	});
 });
 
+describe('HomeLayout.refresh (#493 review: never save on an old copy)', () => {
+	it('changes wait while the row is read again; the fresh row replaces the held copy', async () => {
+		let answer!: (ids: string[] | null) => void;
+		const save = vi.fn(async () => {});
+		const layout = new HomeLayout(ctx.session, ['a', 'b'], save, () => new Promise((resolve) => (answer = resolve)));
+		const done = layout.refresh();
+		expect(layout.canEdit).toBe(false);
+		expect(layout.set(['b'])).toBe(false);
+		expect(save).not.toHaveBeenCalled();
+		answer(['c', 'a']);
+		await done;
+		expect(layout.stored).toEqual(['c', 'a']);
+		expect(layout.set(['a'])).toBe(true);
+	});
+
+	it('a failed read blocks changes until a read lands', async () => {
+		const load = vi.fn<() => Promise<string[] | null>>().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(['x']);
+		const layout = new HomeLayout(ctx.session, ['a'], vi.fn(async () => {}), load);
+		await layout.refresh();
+		expect(layout.syncError).not.toBe('');
+		expect(layout.set(['b'])).toBe(false);
+		await layout.refresh();
+		expect(layout.canEdit).toBe(true);
+		expect(layout.stored).toEqual(['x']);
+	});
+
+	it('skipped while this page has a change the server does not have yet', async () => {
+		const put = deferred();
+		const load = vi.fn(async () => ['old']);
+		const layout = new HomeLayout(ctx.session, ['a'], vi.fn(() => put.promise), load);
+		layout.set(['b']);
+		await layout.refresh();
+		expect(load).not.toHaveBeenCalled();
+		expect(layout.stored).toEqual(['b']);
+		put.resolve();
+	});
+});
+
 describe('HeatmapChoice', () => {
 	it('saves the choice and holds it for the heatmap on Home', async () => {
 		const choice = new HeatmapChoice(ctx.session, 'garden', vi.fn(async () => {}));

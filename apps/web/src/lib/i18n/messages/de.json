@@ -1882,6 +1882,8 @@
 	"app.home.edit.emptyLink": "<link>Bearbeite die Startseite</link>, um Widgets hinzuzufügen.",
 	"app.home.edit.hint": "Änderungen werden sofort gespeichert und gelten auf all deinen Geräten.",
 	"app.home.edit.listLabel": "Widgets auf der Startseite",
+	"app.home.edit.loadFailed": "Dein aktuelles Startseiten-Layout ließ sich nicht laden ({reason}). Du kannst es erst ändern, wenn es geladen ist.",
+	"app.home.edit.loading": "Dein aktuelles Startseiten-Layout wird geladen…",
 	"app.home.edit.remove": "{widget} entfernen",
 	"app.home.edit.restored": "{widget} wieder zur Startseite hinzugefügt.",
 	"app.home.edit.tabWidgets": "Widgets",

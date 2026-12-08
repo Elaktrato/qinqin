@@ -104,10 +104,11 @@
 			href={homeEditHref('bar')}
 			onclick={(event) => {
 				open = false;
-				if (!app) return;
+				// Already on Home: it opens its edit mode in place, the address stays plain Home. From elsewhere the
+				// address (`/?edit=bar`) opens it, so no request is left (it would open it a second time).
+				if (!app || page.url?.pathname !== '/') return;
+				event.preventDefault();
 				app.homeEdit.ask('bar');
-				// Already on Home: it opens its edit mode in place, the address stays plain Home.
-				if (page.url?.pathname === '/') event.preventDefault();
 			}}
 		>
 			{#snippet lead()}<Icon name="edit" />{/snippet}

@@ -3,7 +3,10 @@
 	// and navigation). Out of edit mode: the user's widgets in the grid (one column on phones, two from ~900px; wide
 	// widgets and a normal one without a partner span the row, placeWidgets), then "Edit Home" at the end.
 	//
-	// In edit mode every change shows at once and saves as it happens (HomeLayout); a removal offers Undo.
+	// In edit mode every change shows at once and saves as it happens (HomeLayout); a removal offers Undo. Opening it
+	// (and coming back to the tab) reads the layout again, and changes wait for that read ("Loading…"; a failed read
+	// says so with Retry), so a save never builds on an old copy. Done waits for a save under way and stays open after a
+	// failed one; a save that fails out of edit mode (an Undo after Done) keeps its alert on Home.
 	//   Wide screen: each widget keeps its content (inert, so a click does not open it) under a bar with a drag handle,
 	//     Move up, Move down and Remove (×). A side panel has two tabs: the widgets that are not shown (a short
 	//     description each; drag one into the grid at a place, or Add puts it at the end) and the bottom bar.
@@ -35,7 +38,7 @@
 	import { LONG_PRESS_MS, LONG_PRESS_SLOP } from '#lib/ui/longPress.ts';
 	import { previewOrder } from '#lib/ui/sortList.ts';
 	import { PHONE_MEDIA_QUERY } from '#lib/frame/breakpoint.ts';
-	import NavLayoutEditor from '#lib/frame/NavLayoutEditor.svelte';
+	import NavLayoutEditor, { type NavSaveStatus } from '#lib/frame/NavLayoutEditor.svelte';
 	import { useSession } from '#lib/context/context.ts';
 	import { coreFeatures, widgetOffFeature } from '#lib/features/index.ts';
 	import { allWidgets } from '../registry';
@@ -43,7 +46,7 @@
 	import { DEFAULT_LAYOUT, homeEmptyReason, placeWidgets, resolveLayout } from '../layout';
 	import { addWidgetAt, editableLayout, moveWidgetTo, resetLayout, toggleWidget } from '../editor';
 	import { DEFAULT_HEATMAP_LAYOUT, HEATMAP_LAYOUTS, type HeatmapLayout } from '../options';
-	import { heldOptions } from '../homeData';
+	import { heldOptions, refreshOptions } from '../homeData';
 	import type { WidgetDef } from '../types';
 	import { insertIndex, nearestIndex, type Box } from './gridDrag';
 	import { HeatmapChoice, type HomeLayout } from './homeLayout.svelte.ts';
@@ -108,12 +111,25 @@
 
 	// ---- The drag ----------------------------------------------------------------------------------------------
 	// 'move': a widget of the grid; 'add': a hidden widget from the side panel. The boxes are measured once, when the
-	// drag begins.
+	// drag begins (measuring the preview order again would chase itself); a scroll meanwhile moves the grid, so each
+	// pointer position is shifted by how far the grid moved since (`origin`, the grid's corner then).
 	type Drag =
-		| { kind: 'move'; id: string; from: number; to: number; pointer: number; boxes: Box[] }
-		| { kind: 'add'; widget: WidgetDef; to: number | null; pointer: number; boxes: Box[]; area: Box | null; x: number; y: number };
+		| { kind: 'move'; id: string; from: number; to: number; pointer: number; boxes: Box[]; origin: Box | null }
+		| {
+				kind: 'add';
+				widget: WidgetDef;
+				to: number | null;
+				pointer: number;
+				boxes: Box[];
+				area: Box | null;
+				origin: Box | null;
+				x: number;
+				y: number;
+		  };
 	let drag = $state<Drag | null>(null);
 	let grid = $state<HTMLElement | null>(null);
+	// Changes wait while the layout is read again (HomeLayout.canEdit).
+	const locked = $derived(!layout.canEdit);
 
 	const shown = $derived.by((): WidgetDef[] => {
 		if (drag?.kind === 'move') return previewOrder(onHome, drag.from, drag.to);
@@ -136,10 +152,36 @@
 		return { boxes: [...grid.querySelectorAll(':scope > [data-widget]')].map(box), area: box(grid) };
 	}
 
-	function beginMove(id: string, pointer: number): void {
+	// The pointer in the coordinates the boxes were measured in: shifted by how far the grid scrolled since.
+	function at(event: PointerEvent, origin: Box | null): { x: number; y: number } {
+		if (!grid || !origin) return { x: event.clientX, y: event.clientY };
+		const now = grid.getBoundingClientRect();
+		return { x: event.clientX - (now.left - origin.left), y: event.clientY - (now.top - origin.top) };
+	}
+
+	// The element that started a drag keeps the pointer (a release outside the window still ends the drag).
+	function capture(el: Element | null, pointer: number): void {
+		try {
+			el?.setPointerCapture?.(pointer);
+		} catch {
+			// The pointer is gone already: its pointerup / pointercancel ends the drag.
+		}
+	}
+
+	function beginMove(id: string, pointer: number, el: Element | null): void {
+		if (locked) return;
 		const from = listed.indexOf(id);
 		if (from < 0 || listed.length < 2) return;
-		drag = { kind: 'move', id, from, to: from, pointer, boxes: measure().boxes };
+		const { boxes, area } = measure();
+		capture(el, pointer);
+		drag = { kind: 'move', id, from, to: from, pointer, boxes, origin: area };
+	}
+
+	function beginAdd(widget: WidgetDef, pointer: number, x: number, y: number, el: Element | null): void {
+		if (locked) return;
+		const { boxes, area } = measure();
+		capture(el, pointer);
+		drag = { kind: 'add', widget, to: null, pointer, boxes, area, origin: area, x, y };
 	}
 
 	// The handle: a drag at once, with any pointer (a finger too: the handle takes no scroll).
@@ -147,29 +189,40 @@
 		if (event.button !== 0) return;
 		event.preventDefault();
 		event.stopPropagation();
-		beginMove(id, event.pointerId);
+		beginMove(id, event.pointerId, event.currentTarget as Element);
 	}
 
-	// A hidden widget in the side panel: dragged into the grid at a place.
+	// A hidden widget in the side panel: dragged into the grid at a place. A mouse or pen drags at once; a finger
+	// holds first (as on a phone card) unless it is on the handle, so the panel still scrolls on a wide touch screen.
 	function grabHidden(event: PointerEvent, widget: WidgetDef): void {
-		if (event.button !== 0 || (event.target as Element).closest('button')) return;
+		const target = event.target as Element;
+		if (event.button !== 0 || target.closest('button')) return;
+		const el = event.currentTarget as Element;
+		if (event.pointerType === 'touch' && !target.closest('.grip')) {
+			holdThen(event, () => beginAdd(widget, event.pointerId, event.clientX, event.clientY, el));
+			return;
+		}
 		event.preventDefault();
-		const { boxes, area } = measure();
-		drag = { kind: 'add', widget, to: null, pointer: event.pointerId, boxes, area, x: event.clientX, y: event.clientY };
+		beginAdd(widget, event.pointerId, event.clientX, event.clientY, el);
 	}
 
-	// A long press on a phone card starts the drag; moving first is a scroll.
-	let press: { id: string; pointer: number; x: number; y: number; timer: ReturnType<typeof setTimeout> } | null = null;
+	// A long press starts the drag; moving first is a scroll.
+	let press: { pointer: number; x: number; y: number; timer: ReturnType<typeof setTimeout> } | null = null;
 
-	function pressStart(event: PointerEvent, id: string): void {
-		if (event.pointerType === 'mouse' || (event.target as Element).closest('button, a, input, [role="radio"]')) return;
+	function holdThen(event: PointerEvent, begin: () => void): void {
 		clearPress();
 		const timer = setTimeout(() => {
 			const held = press;
 			press = null;
-			if (held) beginMove(held.id, held.pointer);
+			if (held) begin();
 		}, LONG_PRESS_MS);
-		press = { id, pointer: event.pointerId, x: event.clientX, y: event.clientY, timer };
+		press = { pointer: event.pointerId, x: event.clientX, y: event.clientY, timer };
+	}
+
+	function pressStart(event: PointerEvent, id: string): void {
+		if (event.pointerType === 'mouse' || (event.target as Element).closest('button, a, input, [role="radio"]')) return;
+		const el = event.currentTarget as Element;
+		holdThen(event, () => beginMove(id, event.pointerId, el));
 	}
 
 	function clearPress(): void {
@@ -185,19 +238,20 @@
 			return;
 		}
 		if (!drag || event.pointerId !== drag.pointer) return;
+		const { x, y } = at(event, drag.origin);
 		if (drag.kind === 'move') {
-			const to = nearestIndex(event.clientX, event.clientY, drag.boxes);
+			const to = nearestIndex(x, y, drag.boxes);
 			if (to >= 0 && to !== drag.to) drag = { ...drag, to };
 			return;
 		}
 		const { area } = drag;
 		const inside =
 			area !== null &&
-			event.clientX >= area.left - NEAR &&
-			event.clientX <= area.left + area.width + NEAR &&
-			event.clientY >= area.top - NEAR &&
-			event.clientY <= area.top + Math.max(area.height, 1) + NEAR;
-		drag = { ...drag, x: event.clientX, y: event.clientY, to: inside ? insertIndex(event.clientX, event.clientY, drag.boxes) : null };
+			x >= area.left - NEAR &&
+			x <= area.left + area.width + NEAR &&
+			y >= area.top - NEAR &&
+			y <= area.top + Math.max(area.height, 1) + NEAR;
+		drag = { ...drag, x: event.clientX, y: event.clientY, to: inside ? insertIndex(x, y, drag.boxes) : null };
 	}
 
 	function pointerUp(event: PointerEvent): void {
@@ -206,7 +260,9 @@
 		const done = drag;
 		drag = null;
 		if (done.kind === 'move') {
-			if (done.to !== done.from) void move(onHome[done.from], done.to);
+			// The dragged widget by its id: the layout may have changed under the drag.
+			const widget = onHome.find((w) => w.id === done.id);
+			if (widget && done.to !== done.from) void move(widget, done.to);
 		} else if (done.to !== null) {
 			void add(done.widget, done.to);
 		}
@@ -235,15 +291,22 @@
 			if (drag) e.preventDefault();
 		};
 		document.addEventListener('touchmove', noScroll, { passive: false });
+		// Back in the tab while editing: another device may have changed the layout meanwhile.
+		const back = (): void => {
+			if (editing && document.visibilityState === 'visible') void syncFresh();
+		};
+		document.addEventListener('visibilitychange', back);
 		return () => {
 			query?.removeEventListener('change', follow);
 			document.removeEventListener('touchmove', noScroll);
+			document.removeEventListener('visibilitychange', back);
 			clearPress();
 		};
 	});
 
 	// ---- Changes ---------------------------------------------------------------------------------------------
 	let announcement = $state('');
+	// `index`: the widget's slot in the whole stored layout (ids of other workspaces and switched-off features too).
 	let undo = $state<{ message: string; id: string; title: string; index: number } | null>(null);
 	let confirmingReset = $state(false);
 	let sheetOpen = $state(false);
@@ -268,7 +331,7 @@
 	async function move(widget: WidgetDef, index: number, viaButton?: -1 | 1): Promise<void> {
 		const count = listed.length;
 		const at = Math.max(0, Math.min(count - 1, index));
-		layout.set(moveWidgetTo(layout.stored, widget.id, at, listed));
+		if (!layout.set(moveWidgetTo(layout.stored, widget.id, at, listed))) return;
 		say(t('common.sort.moved', { item: widget.title, position: at + 1, count }));
 		if (viaButton === undefined) return;
 		await tick();
@@ -276,32 +339,46 @@
 		focusAction(widget.id, (viaButton === -1) !== atEnd ? 'up' : 'down');
 	}
 
+	// Where focus goes when no widget is left to take it: Add widget (phone), the panel's first Add while its widget
+	// list shows, else the edit mode's heading.
+	function focusAfterLast(): void {
+		const panelAdd = panelTab === 'widgets' ? document.querySelector<HTMLElement>('[data-home-edit-panel] [data-action="add"]') : null;
+		const target = phone ? addButton : panelAdd;
+		if (target) target.focus();
+		else document.getElementById('home-edit-heading')?.focus();
+	}
+
 	async function remove(widget: WidgetDef): Promise<void> {
 		const index = listed.indexOf(widget.id);
 		const next = listed[index + 1] ?? listed[index - 1] ?? null;
-		layout.set(toggleWidget(layout.stored, widget.id, false));
+		const slot = editableLayout(layout.stored).indexOf(widget.id);
+		if (!layout.set(toggleWidget(layout.stored, widget.id, false))) return;
 		// The strip is a polite status: it says what happened.
-		undo = { message: t('settings.home.removed', { widget: widget.title }), id: widget.id, title: widget.title, index };
+		undo = { message: t('settings.home.removed', { widget: widget.title }), id: widget.id, title: widget.title, index: slot };
 		await tick();
 		if (next !== null) focusAction(next, 'remove');
-		else if (phone) addButton?.focus();
-		else document.querySelector<HTMLElement>('[data-home-edit-panel] [data-action="add"]')?.focus();
+		else focusAfterLast();
 	}
 
 	async function undoRemove(): Promise<void> {
 		const last = undo;
 		undo = null;
 		if (!last) return;
-		layout.set(addWidgetAt(layout.stored, last.id, last.index, listed));
+		// Back into its exact slot of the stored layout; anything changed since keeps its place.
+		const ids = editableLayout(layout.stored).filter((id) => id !== last.id);
+		ids.splice(Math.max(0, Math.min(ids.length, last.index)), 0, last.id);
+		if (!layout.set(ids)) return;
 		say(t('app.home.edit.restored', { widget: last.title }));
 		await tick();
+		// Out of edit mode the widget has nothing to focus: the Edit home page button stays the place to be.
 		if (editing) focusAction(last.id, 'name');
+		else editButton?.focus();
 	}
 
 	async function add(widget: WidgetDef, index?: number): Promise<void> {
 		const count = listed.length + 1;
 		const at = index === undefined ? count - 1 : Math.max(0, Math.min(count - 1, index));
-		layout.set(addWidgetAt(layout.stored, widget.id, index, listed));
+		if (!layout.set(addWidgetAt(layout.stored, widget.id, index, listed))) return;
 		say(t('settings.home.added', { widget: widget.title, position: at + 1, count }));
 		await tick();
 		focusAction(widget.id, 'name');
@@ -311,7 +388,7 @@
 	async function addFromSheet(widget: WidgetDef): Promise<void> {
 		sheetOpen = false;
 		const count = listed.length + 1;
-		layout.set(addWidgetAt(layout.stored, widget.id, undefined, listed));
+		if (!layout.set(addWidgetAt(layout.stored, widget.id, undefined, listed))) return;
 		say(t('settings.home.added', { widget: widget.title, position: count, count }));
 		await tick();
 		await Promise.resolve();
@@ -320,8 +397,7 @@
 
 	function confirmReset(): void {
 		confirmingReset = false;
-		layout.set(resetLayout());
-		say(t('settings.home.wasReset'));
+		if (layout.set(resetLayout())) say(t('settings.home.wasReset'));
 	}
 
 	// ---- The heatmap's layout (a widget option) ---------------------------------------------------------------
@@ -345,9 +421,27 @@
 	}
 
 	// ---- Entering and leaving -------------------------------------------------------------------------------
+	// The bottom bar editor's save state (NavLayoutEditor): Done waits for its save as for the layout's.
+	let barStatus = $state<NavSaveStatus>('idle');
+	let closing = $state(false);
+
+	// The layout (and the heatmap's layout) fresh from the server before changes build on them.
+	async function syncFresh(): Promise<void> {
+		refreshOptions(session).then(
+			(options) => heatmap.loaded(options.heatmapLayout),
+			() => {}
+		);
+		await layout.refresh();
+	}
+
 	async function start(part: HomeEditPart = 'widgets'): Promise<void> {
-		const options = heldOptions(session);
-		if (options) heatmap.loaded(options.heatmapLayout);
+		// Asked for the widgets while open: nothing to do (the panel and focus stay where they are).
+		if (editing && part === 'widgets') return;
+		if (!editing) {
+			const options = heldOptions(session);
+			if (options) heatmap.loaded(options.heatmapLayout);
+			void syncFresh();
+		}
 		editing = true;
 		if (!phone) panelTab = part;
 		await tick();
@@ -362,9 +456,59 @@
 		}
 	}
 
+	// The failed save's strip goes away with Retry (once saved) or Discard: focus moves on to where the person was
+	// working (the heading in edit mode, Edit home page out of it) instead of falling to the page.
+	async function afterStrip(): Promise<void> {
+		await tick();
+		if (document.activeElement !== document.body && document.activeElement !== null) return;
+		if (editing) document.getElementById('home-edit-heading')?.focus();
+		else editButton?.focus();
+	}
+
+	async function retrySave(): Promise<void> {
+		await layout.persist();
+		if (layout.saveStatus !== 'error') await afterStrip();
+	}
+
+	async function discardSave(): Promise<void> {
+		layout.discard();
+		say(t('settings.home.discarded'));
+		await afterStrip();
+	}
+
+	// Saves still under way: resolved once neither the layout nor the bar is saving.
+	let settledWaiters: (() => void)[] = [];
+	$effect(() => {
+		if (layout.saveStatus === 'saving' || barStatus === 'saving') return;
+		const waiting = settledWaiters;
+		settledWaiters = [];
+		for (const resolve of waiting) resolve();
+	});
+
+	function settled(): Promise<void> {
+		if (layout.saveStatus !== 'saving' && barStatus !== 'saving') return Promise.resolve();
+		return new Promise((resolve) => settledWaiters.push(resolve));
+	}
+
+	// Done waits for a save under way ("Saving…" shows meanwhile); a failed one keeps edit mode open with its
+	// Retry / Discard, so Home never shows a layout that is not saved without saying so.
 	async function done(): Promise<void> {
 		drag = null;
 		sheetOpen = false;
+		closing = true;
+		await settled();
+		closing = false;
+		if (!editing) return;
+		if (layout.saveStatus === 'error') {
+			document.querySelector<HTMLElement>('[data-home-save-error] button')?.focus();
+			return;
+		}
+		if (barStatus === 'error') {
+			if (!phone) panelTab = 'bar';
+			await tick();
+			document.querySelector<HTMLElement>('[data-home-edit-bar] .save-error button')?.focus();
+			return;
+		}
 		editing = false;
 		await tick();
 		editButton?.focus();
@@ -386,21 +530,26 @@
 		<Button variant="primary" onclick={done}>{t('common.action.done')}</Button>
 		<p class="hint">{t('app.home.edit.hint')}</p>
 		<p class="save-status" class:failed={layout.saveStatus === 'error'}>
-			{#if layout.saveStatus === 'saving'}{t('common.state.saving')}{:else if layout.saveStatus === 'saved'}{t('settings.home.saved')}{/if}
+			{#if layout.syncing}{t('app.home.edit.loading')}{:else if layout.saveStatus === 'saving' || closing}{t('common.state.saving')}{:else if layout.saveStatus === 'saved'}{t(
+					'settings.home.saved'
+				)}{/if}
 		</p>
-		{#if layout.saveStatus === 'error'}
+		{#if layout.syncError !== ''}
 			<div class="save-error" role="alert">
-				<p>{t('settings.home.saveFailed', { reason: layout.saveError })}</p>
-				<Button onclick={() => void layout.persist()}>{t('settings.home.retry')}</Button>
-				<Button
-					variant="plain"
-					onclick={() => {
-						layout.discard();
-						say(t('settings.home.discarded'));
-					}}>{t('settings.home.discard')}</Button
-				>
+				<p>{t('app.home.edit.loadFailed', { reason: layout.syncError })}</p>
+				<Button onclick={() => void syncFresh()}>{t('settings.home.retry')}</Button>
 			</div>
 		{/if}
+	</div>
+{/if}
+
+<!-- In and out of edit mode (a save can fail after Done, an Undo after it too): Home never shows a layout that is
+     not saved without saying so. -->
+{#if layout.saveStatus === 'error'}
+	<div class="save-error" class:outside={!editing} role="alert" data-home-save-error>
+		<p>{t('settings.home.saveFailed', { reason: layout.saveError })}</p>
+		<Button onclick={() => void retrySave()}>{t('settings.home.retry')}</Button>
+		<Button variant="plain" onclick={() => void discardSave()}>{t('settings.home.discard')}</Button>
 	</div>
 {/if}
 
@@ -518,12 +667,11 @@
 				]}
 				bind:selected={panelTab}
 			>
+				<!-- Both parts stay mounted, the other one hidden: switching tabs never reloads the bar editor (its read
+				     could land on top of a pin still saving) nor drops a change that failed to save. -->
 				{#snippet panel(id)}
-					{#if id === 'bar'}
-						<NavLayoutEditor level={3} />
-					{:else}
-						{@render hiddenList()}
-					{/if}
+					<div hidden={id !== 'widgets'}>{@render hiddenList()}</div>
+					<div hidden={id !== 'bar'} data-home-edit-bar><NavLayoutEditor level={3} bind:status={barStatus} /></div>
 				{/snippet}
 			</Tabs>
 		</aside>
@@ -532,8 +680,8 @@
 
 {#if editing && phone}
 	<!-- The bottom bar's part: its own sections are named by their headings; focus lands here for `?edit=bar`. -->
-	<div id="home-edit-bar" class="bar-part" tabindex="-1">
-		<NavLayoutEditor level={2} />
+	<div id="home-edit-bar" class="bar-part" tabindex="-1" data-home-edit-bar>
+		<NavLayoutEditor level={2} bind:status={barStatus} />
 	</div>
 	<div class="done-row">
 		<!-- The second Done, at the end of a long phone page; the primary one is at the top (one primary per view). -->
@@ -728,6 +876,10 @@
 		gap: var(--space-2);
 	}
 
+	.save-error.outside {
+		margin-top: var(--space-6);
+	}
+
 	.save-error p {
 		flex-basis: 100%;
 		margin: 0;
@@ -904,8 +1056,10 @@
 		min-height: var(--row-min);
 		border-bottom: 1px solid var(--hair);
 		cursor: grab;
-		touch-action: none;
+		/* A finger scrolls the panel; it holds (or takes the handle, which takes no scroll) to drag. */
 		user-select: none;
+		-webkit-user-select: none;
+		-webkit-touch-callout: none;
 	}
 
 	.hidden-list .text {

@@ -1882,6 +1882,8 @@
 	"app.home.edit.emptyLink": "<link>ホーム画面を編集</link>すると、ウィジェットを追加できます。",
 	"app.home.edit.hint": "変更はすぐに保存され、すべての端末に反映されます。",
 	"app.home.edit.listLabel": "ホーム画面のウィジェット",
+	"app.home.edit.loadFailed": "最新のホームのレイアウトを読み込めませんでした（{reason}）。読み込みが完了するまで変更できません。",
+	"app.home.edit.loading": "最新のホームのレイアウトを読み込み中…",
 	"app.home.edit.remove": "{widget}をホーム画面から削除",
 	"app.home.edit.restored": "{widget}をホーム画面に戻しました。",
 	"app.home.edit.tabWidgets": "ウィジェット",
