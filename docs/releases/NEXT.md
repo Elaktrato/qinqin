@@ -40,3 +40,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Grammar list:** each lesson row is stacked — the pattern, its meaning under it, then the quieter "same point as" note —
   so every row starts at the same edge on a phone. A check at the end of the row marks the lessons you have finished
   (a practice run, not just opening the lesson); screen readers hear it as "Done". (#491)
+- **Entry page: the readings are a table.** The header names each reading type once and lists all its values after
+  it, in reading order: "On | グン" and "Kun | む.れる、む.れ、むら、むら.がる" instead of "Kun:" before every value.
+  Words get the same rows (Pinyin, Bopomofo, Kana). Values in Japanese or Chinese script are joined with 、, pinyin
+  and romaji with a comma; each pinyin value keeps its play button, a romanisation hidden in Settings has no row,
+  and on a phone a long row wraps between values, never inside one.
