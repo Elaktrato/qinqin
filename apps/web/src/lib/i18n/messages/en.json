@@ -3530,6 +3530,7 @@
 	"grammar.browse.due": "due",
 	"grammar.browse.emptyTitle": "No grammar yet",
 	"grammar.browse.learned": "{learned} of {total} learned",
+	"grammar.browse.lessonDone": "Done",
 	"grammar.browse.noMatch": "No grammar point matches.",
 	"grammar.browse.review": "Review {count}",
 	"grammar.browse.sameAs": "Same point as {title} ({level})",

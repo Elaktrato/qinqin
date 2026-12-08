@@ -3530,6 +3530,7 @@
 	"grammar.browse.due": "fällig",
 	"grammar.browse.emptyTitle": "Noch keine Grammatik",
 	"grammar.browse.learned": "{learned} von {total} gelernt",
+	"grammar.browse.lessonDone": "Fertig",
 	"grammar.browse.noMatch": "Kein passender Grammatikpunkt.",
 	"grammar.browse.review": "{count} wiederholen",
 	"grammar.browse.sameAs": "Derselbe Punkt wie in „{title}“ ({level})",
