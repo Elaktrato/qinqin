@@ -121,6 +121,42 @@ function takeReloadMarker(session: Storage | null): boolean {
 	}
 }
 
+// Whether this page load is the start a language reload caused: the marker moves here from sessionStorage when the
+// start has its catalogue (beginStart), so it never outlives that start (#484: a start whose workspace list never
+// loaded left it behind, and a later start in the tab skipped a needed reload). The first follow of the start takes it.
+let startedByReload = false;
+
+/**
+ * Whether this page load is a reload (the Navigation Timing entry's type), or null when the browser cannot tell. A
+ * language reload is `location.reload()`, so the start it causes is always one.
+ */
+export function pageLoadIsReload(perf: Pick<Performance, 'getEntriesByType'> | undefined = globalThis.performance): boolean | null {
+	try {
+		const entry = perf?.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+		return entry === undefined || typeof entry.type !== 'string' ? null : entry.type === 'reload';
+	} catch {
+		return null;
+	}
+}
+
+/**
+ * The root layout's load, once the start's catalogue is installed: takes the reload marker into this page load. A start
+ * that fails before (a failed catalogue import, the boot retry) leaves it for the start that replaces it. A start that
+ * is no reload (`reloaded` false: the person went to another address, or the app opened again, before the language
+ * reload ran) drops the marker: it belongs to a reload that never happened, and kept, it would stop this start from
+ * reloading into its language once (#484 e2e: a page that started in another page's language stayed in it).
+ */
+export function beginStart(session: Storage | null, reloaded: boolean | null = pageLoadIsReload()): void {
+	startedByReload = takeReloadMarker(session) && reloaded !== false;
+}
+
+/** Reads and clears whether this page load is the start a language reload caused. */
+function takeStartedByReload(): boolean {
+	const was = startedByReload;
+	startedByReload = false;
+	return was;
+}
+
 /** Sets the one-shot reload marker; false when it cannot be stored (then no reload: it could not be bounded). */
 function setReloadMarker(session: Storage | null): boolean {
 	try {
@@ -139,8 +175,8 @@ function setReloadMarker(session: Storage | null): boolean {
  * Never loops: it reloads only when the next start would pick that language (both mirrors read back for the
  * workspace now selected; blocked storage would also drop an unstored session on reload), when that language's
  * catalogue (`catalogue`, as `loadCatalogue` would install it) differs from the running one, and never at a start a
- * language reload caused (a one-shot sessionStorage marker, taken by the first call of a start). Returns whether it
- * reloads.
+ * language reload caused (a one-shot sessionStorage marker, taken into the page load by beginStart and used up by the
+ * first call of that start). Returns whether it reloads.
  */
 export function followInterfaceLanguage(
 	input: {
@@ -161,7 +197,9 @@ export function followInterfaceLanguage(
 ): boolean {
 	const account = input.account ?? '';
 	const wanted = resolveWorkspaceLanguage(input.workspace, account, o.browser);
-	const reloadedOnce = takeReloadMarker(o.session);
+	// Both are taken: the start's (beginStart) and a marker in sessionStorage (a page whose load did not take it).
+	const startedByLanguageReload = takeStartedByReload();
+	const reloadedOnce = takeReloadMarker(o.session) || startedByLanguageReload;
 	writeMirror(o.storage, resolveInterfaceLanguage(account, o.browser));
 	if (input.workspace !== null) writeWorkspaceMirror(o.storage, input.workspace.id, workspaceSetting(input.workspace.settings));
 	const workspace = input.workspace?.id ?? o.remembered ?? null;

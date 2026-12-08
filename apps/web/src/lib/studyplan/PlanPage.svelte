@@ -186,7 +186,7 @@
 	}
 </script>
 
-<div class="page-body plan-page">
+<div class="page-body">
 <PageHead title={t('study.plan.headTitle')} back="/stats/goals" backLabel={t('stats.backToProgress')} />
 
 <LoadState resource={plan} count={5} errorText={loadErrorText} noWorkspace={{ text: t('study.plan.noWorkspace') }}>
@@ -331,14 +331,10 @@
 {/if}
 
 <style>
-	.plan-page {
-		max-width: 40rem;
-	}
 	.plan {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-5);
-		max-width: 40rem;
 		margin-top: var(--space-2);
 	}
 	.head {

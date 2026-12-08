@@ -155,6 +155,27 @@ describe('sources in the lighter look (#106)', () => {
 		expect(css).toMatch(/\.credit\s*\+\s*\.credit\s*\{[^}]*border-top:\s*1px solid var\(--hair\)/);
 		expect(css).toMatch(/\.notes dd\s*\{[^}]*border-inline-start:\s*1px solid var\(--hair\)/);
 	});
+
+	it('table cells read alike: the row header keeps the cell size, licences get a line, attributions wrap', async () => {
+		localStorage.setItem('qinqin.token', 'tok');
+		render(Page);
+		await screen.findByRole('heading', { name: 'Themes' });
+		await waitFor(() => expect(document.querySelectorAll('tbody tr').length).toBeGreaterThan(2));
+		// Every pack row marks its licence and attribution cells, whole text kept.
+		for (const row of document.querySelectorAll('tbody tr')) {
+			if (!row.querySelector('th[scope="row"].name')) continue;
+			expect(row.querySelectorAll('td.licence')).toHaveLength(1);
+			expect(row.querySelectorAll('td.attribution')).toHaveLength(1);
+		}
+		const credit = [...document.querySelectorAll('td')].find((td) => td.textContent?.trim() === pack.attribution);
+		expect(credit?.classList.contains('attribution')).toBe(true);
+		// The row header drops the column header's label size and colour, and no longer refuses to wrap.
+		expect(css).toMatch(/\.name\s*\{[^}]*font-size:\s*inherit/);
+		expect(css).toMatch(/\.name\s*\{[^}]*color:\s*inherit/);
+		expect(css).not.toMatch(/\.name\s*\{[^}]*white-space:\s*nowrap/);
+		expect(css).toMatch(/\.licence\s*\{[^}]*min-inline-size:/);
+		expect(css).toMatch(/\.attribution\s*\{[^}]*overflow-wrap:\s*anywhere/);
+	});
 });
 
 describe('sources page: character components', () => {
