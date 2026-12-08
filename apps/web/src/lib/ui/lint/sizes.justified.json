@@ -12,5 +12,33 @@
 		"text": "gap: 3px",
 		"count": 1,
 		"reason": "The bottom bar's icon-to-label gap from the v0.11.0 TabBar board (3px): finer than --space-1, and it must not grow with the spacing setting, or five labels no longer fit a 360px phone."
+	},
+	{
+		"rule": "spacing",
+		"file": "lib/ui/Tabs.svelte",
+		"text": "padding-bottom: 1px",
+		"count": 1,
+		"reason": "The scrollable underline tabs (#487): the row's 1px bottom padding reaches over the rail's 1px rule so the clipping row still shows the selected tab's underline on the rule; it is the rule's width, not a space, so no spacing token can stand for it."
+	},
+	{
+		"rule": "spacing",
+		"file": "lib/ui/Tabs.svelte",
+		"text": "margin-bottom: -1px",
+		"count": 1,
+		"reason": "The scrollable underline tabs (#487): the row's 1px bottom padding reaches over the rail's 1px rule so the clipping row still shows the selected tab's underline on the rule; it is the rule's width, not a space, so no spacing token can stand for it."
+	},
+	{
+		"rule": "spacing",
+		"file": "lib/ui/FilterTabs.svelte",
+		"text": "padding-bottom: 1px",
+		"count": 1,
+		"reason": "The scrollable underline tabs (#487): the row's 1px bottom padding reaches over the rail's 1px rule so the clipping row still shows the selected tab's underline on the rule; it is the rule's width, not a space, so no spacing token can stand for it."
+	},
+	{
+		"rule": "spacing",
+		"file": "lib/ui/FilterTabs.svelte",
+		"text": "margin-bottom: -1px",
+		"count": 1,
+		"reason": "The scrollable underline tabs (#487): the row's 1px bottom padding reaches over the rail's 1px rule so the clipping row still shows the selected tab's underline on the rule; it is the rule's width, not a space, so no spacing token can stand for it."
 	}
 ]

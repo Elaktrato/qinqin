@@ -17,7 +17,7 @@ async function openSaladCard(page: Page, learner: Parameters<typeof addCards>[0]
 	const id = await learner.entryId('ja', '学校');
 	await learner.api.post(`/api/entries/${id}/sentences`, { hanzi: SENTENCE });
 	await page.goto('/');
-	await page.getByRole('region', { name: 'Flashcards' }).getByRole('link', { name: 'Study' }).click();
+	await page.getByRole('button', { name: /^Study all/ }).click();
 	const sheet = page.getByRole('dialog', { name: 'Study' });
 	await sheet.getByRole('switch', { name: /^Word Salad/ }).click();
 	await sheet.getByRole('button', { name: /^Start · / }).click();

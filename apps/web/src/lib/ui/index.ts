@@ -27,6 +27,7 @@ export { default as Drawer } from './Drawer.svelte';
 export { default as Face } from './Face.svelte';
 export { default as FaceStack } from './FaceStack.svelte';
 export { default as Field } from './Field.svelte';
+export { default as FilterTabs } from './FilterTabs.svelte';
 export { default as GradeRow } from './GradeRow.svelte';
 export { default as GradeSplit } from './GradeSplit.svelte';
 export { default as GradeTrail } from './GradeTrail.svelte';

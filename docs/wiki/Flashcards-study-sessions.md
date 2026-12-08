@@ -4,7 +4,7 @@ Flashcards are part of the app (you can switch them off for yourself in [Setting
 
 ## Starting a session
 
-**Study** on the home page's flashcards widget and above your decks on the Decks page opens the **study modal** (a bottom sheet on a phone; Escape, the close button or the Android back button closes it). It holds:
+**Study all** on the home page and on the Study place (Study in the bottom bar), and **Study** above your decks on the Decks page, open the **study modal** (a bottom sheet on a phone; Escape, the close button or the Android back button closes it). It holds:
 
 - one line with what is waiting: "12 due · 8 new · 4 decks", or for a level "HSK 2 · 12 due · 8 new";
 - **This session: 20 cards**, exactly the cards **Start studying** will plan under your limits, and the session's count starts there: before it counts, the server tells the app which of your words can make a Word Salad or Cloze card (an example sentence), a Writing card (a character with stroke order), a Tone card (a clean pinyin reading) or a Reverse card (a gloss), so no card is promised that the session would then drop; or why nothing can start, such as "Nothing is due and no new cards are left in the selected decks", with Start disabled; on a vacation day the vacation line and a link to change it instead;

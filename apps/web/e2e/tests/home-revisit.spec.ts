@@ -17,7 +17,7 @@ async function widgetsShown(page: Page): Promise<void> {
 	const widgets = page.locator('[data-widget]:visible');
 	await expect(widgets).toHaveCount(4);
 	await expect(widgets.filter({ hasText: /Loading/ })).toHaveCount(0);
-	await expect(page.getByRole('region', { name: 'Flashcards' }).getByRole('link', { name: 'Study' })).toBeVisible();
+	await expect(page.getByRole('region', { name: 'Flashcards' }).getByRole('progressbar', { name: 'Progress to the next level' })).toBeVisible();
 }
 
 test('Home revisited shows its widgets at once and refreshes them behind', async ({ page, learner }) => {

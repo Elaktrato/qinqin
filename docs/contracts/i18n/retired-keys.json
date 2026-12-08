@@ -655,6 +655,7 @@
     "notes.editShort",
     "settings.account.sessions.revokeNamed",
     "settings.workspaces.deleteOf",
+    "flashcards.widget.study",
     "courses.player.noVoice",
     "courses.player.noWords"
   ]
