@@ -87,7 +87,6 @@
 	}
 	.cols {
 		grid-template-columns: 1.75rem repeat(5, minmax(0, 1fr));
-		margin-top: var(--space-2);
 		color: var(--readable-muted);
 		font-size: var(--font-size-xs);
 		text-align: center;

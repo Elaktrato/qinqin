@@ -158,9 +158,6 @@
 		color: var(--readable-muted);
 		font-size: var(--font-size-s);
 	}
-	.split {
-		margin-top: var(--space-3);
-	}
 	.goal {
 		display: grid;
 		gap: var(--space-2);

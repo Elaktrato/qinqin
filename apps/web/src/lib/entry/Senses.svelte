@@ -122,9 +122,9 @@
 {/if}
 
 <style>
-	/* The meanings keep a 1rem step from the heading's rule above them; the scope tag, when shown, takes it and the list keeps its own 1rem below the tag. */
+	/* The heading keeps its 1rem step to the scope tag or the list (SectionHeading); the tag keeps 1rem to the list. */
 	.scope {
-		margin: var(--space-4) 0 0;
+		margin: 0 0 var(--space-4);
 	}
 	.senses {
 		display: grid;
@@ -133,7 +133,7 @@
 
 
 	.glosses {
-		margin: var(--space-4) 0 0;
+		margin: 0;
 		padding-inline-start: 1.4em;
 		display: grid;
 		gap: var(--space-1);

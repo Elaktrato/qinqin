@@ -92,6 +92,10 @@
 		display: grid;
 		gap: var(--space-3);
 	}
+	/* The gap and the heading's margin make its 1rem step to the tiles. */
+	.group > :global(.section-heading) {
+		margin-bottom: var(--space-1);
+	}
 	.tiles {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));

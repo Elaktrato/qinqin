@@ -187,6 +187,10 @@
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-3);
 	}
+	/* The gap and the heading's margin make its 1rem step to the content. */
+	.page > :global(.section-heading) {
+		margin-bottom: var(--space-1);
+	}
 	.filters {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
