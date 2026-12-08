@@ -19,6 +19,7 @@
   {"key": "widget-options", "prefix": false, "scope": "user-global", "contract": "settings/"},
   {"key": "nav-layout", "prefix": false, "scope": "user-global", "contract": "settings/"},
   {"key": "workspace-order", "prefix": false, "scope": "user-global", "contract": "settings/"},
+  {"key": "home-prompts", "prefix": false, "scope": "user-global", "contract": "settings/"},
   {"key": "appearance", "prefix": false, "scope": "user-global", "contract": "themes/"},
   {"key": "reminders", "prefix": false, "scope": "user-global", "contract": "reminders/"},
   {"key": "shortcuts", "prefix": false, "scope": "user-global", "contract": "shortcuts/"},
@@ -51,6 +52,8 @@
   {"name": "a leech policy in a workspace", "key": "leech-policy", "scope": "workspace", "accept": false, "answer": "scope"},
   {"name": "the person's workspace order (#398)", "key": "workspace-order", "scope": "user-global", "accept": true},
   {"name": "a workspace order in a workspace", "key": "workspace-order", "scope": "workspace", "accept": false, "answer": "scope"},
+  {"name": "when Home's prompts were dismissed", "key": "home-prompts", "scope": "user-global", "accept": true},
+  {"name": "Home's prompts in a workspace", "key": "home-prompts", "scope": "workspace", "accept": false, "answer": "scope"},
   {"name": "an unknown key", "key": "knownfilter", "scope": "workspace", "accept": false, "answer": "unknown"}
  ]
 }

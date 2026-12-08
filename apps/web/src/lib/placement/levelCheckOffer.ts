@@ -1,6 +1,7 @@
 // When Home offers the level check (#82, experimental): a quiet note to a learner who has started (some cards or
 // known marks) in a language with a level list. It is the opposite of the placement and Starter offers, which are for
-// a brand-new workspace. "Not now" is remembered on this device only.
+// a brand-new workspace. "Not now" snoozes it for every workspace of the language, on every device
+// (lib/home/homePrompts.ts).
 
 /** Cards a learner needs before the offer shows: ruling — fewer cards give a coverage figure of no use. */
 export const LEVEL_CHECK_MIN_CARDS = 20;
@@ -18,22 +19,18 @@ export function shouldOfferLevelCheck(facts: LevelCheckOfferFacts): boolean {
 	return (facts.cards >= LEVEL_CHECK_MIN_CARDS || facts.marks > 0) && facts.schemes > 0 && !facts.dismissed;
 }
 
+/** The old "Not now" (this device only, per workspace); the synced snooze (lib/home/homePrompts.ts) replaces it. */
 export function levelCheckDismissKey(workspaceId: number): string {
 	return `qinqin.levelcheck.dismissed.${workspaceId}`;
 }
 
-export function isLevelCheckDismissed(storage: Storage | null, workspaceId: number): boolean {
+/** takeLegacyLevelCheckDismissal: whether the old key says "Not now", removing it (it becomes a snooze in the row). */
+export function takeLegacyLevelCheckDismissal(storage: Storage | null, workspaceId: number): boolean {
 	try {
-		return storage?.getItem(levelCheckDismissKey(workspaceId)) === '1';
+		if (storage?.getItem(levelCheckDismissKey(workspaceId)) !== '1') return false;
+		storage.removeItem(levelCheckDismissKey(workspaceId));
+		return true;
 	} catch {
 		return false;
-	}
-}
-
-export function setLevelCheckDismissed(storage: Storage | null, workspaceId: number): void {
-	try {
-		storage?.setItem(levelCheckDismissKey(workspaceId), '1');
-	} catch {
-		// Private mode or denied storage: the offer shows again next visit.
 	}
 }
