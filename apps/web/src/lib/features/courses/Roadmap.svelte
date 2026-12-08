@@ -134,7 +134,6 @@
 </svelte:head>
 
 <div class="page-body roadmap">
-	{#if look.koi}<KoiField seed={11} count={9} height={560} still={!look.waterMotion} />{/if}
 	<PageHead title={view?.course ? titleText(view.course.title, language) : t('features.courses.title')} back="/study">
 		{#snippet actions()}
 			{#if map}<span class="met">{t('courses.roadmap.words', { met: formatNumber(map.met), total: formatNumber(map.total) })}</span>{/if}
@@ -190,7 +189,7 @@
 		{/if}
 
 		{#if map.placement}
-			<p><Button variant="plain" href={map.placement}>{t('courses.roadmap.findPlace')}</Button></p>
+			<p class="link-line"><Button variant="plain" href={map.placement}>{t('courses.roadmap.findPlace')}</Button></p>
 		{/if}
 		{#if view.listeningHidden}
 			<!-- #488: listening lessons are left out with no voice; said once, quietly, with where to get one. -->
@@ -245,6 +244,10 @@
 		<footer class="credits">
 			<p>{course.name} · {course.license}{course.attribution ? ` · ${course.attribution}` : ''}</p>
 		</footer>
+		<!-- The pond: a band of water at the end of the course, never behind its text (as on Study). -->
+		{#if look.koi}
+			<div class="pond" aria-hidden="true"><KoiField seed={11} count={5} height={180} still={!look.waterMotion} /></div>
+		{/if}
 
 		<div class="dock">
 			{#if map.next}
@@ -257,10 +260,13 @@
 </div>
 
 <style>
-	/* The koi pond sits behind the page's content (#357). */
-	.roadmap {
+	/* The koi pond (#357): its own band, so no koi swims behind a line of text. */
+	.pond {
 		position: relative;
 		isolation: isolate;
+		height: 180px;
+		margin-top: var(--space-4);
+		overflow: hidden;
 	}
 	.met,
 	.quiet,
@@ -280,6 +286,10 @@
 	p {
 		margin: 0;
 		overflow-wrap: anywhere;
+	}
+	/* A text link alone on its line: its words line up with the text above and below, not its 8px padding. */
+	.link-line {
+		margin-inline-start: calc(-1 * var(--space-2));
 	}
 	.unit-head {
 		display: flex;

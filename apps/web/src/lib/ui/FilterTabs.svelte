@@ -3,7 +3,8 @@
 	// (the activity widget's types). The tabs' look (design §5): muted at rest, the shown ones in the text colour on
 	// a 2px accent underline, a count beside the label; 44px targets. One row that scrolls sideways (scrollRow.ts),
 	// with a fade on the side where more lies. A toolbar with one tab stop: Left/Right move (wrapping, mirrored in
-	// right-to-left text), Home/End jump, and the focused tab comes into view; Space and Enter toggle.
+	// right-to-left text), Home/End jump, and the focused tab comes into view; Space and Enter toggle. No scrollbar: a
+	// clicked tab comes into view too.
 	//
 	// API: <FilterTabs label items pressed ontoggle />
 	//   label     the toolbar's accessible name (t(…))
@@ -71,8 +72,9 @@
 				aria-label={item.name}
 				tabindex={i === at ? 0 : -1}
 				onfocus={() => (stop = i)}
-				onclick={() => {
+				onclick={(e) => {
 					stop = i;
+					if (row) revealIn(row, e.currentTarget, !prefersReducedMotion());
 					ontoggle(item.id);
 				}}
 				{onkeydown}
@@ -159,12 +161,10 @@
 		font-variant-numeric: tabular-nums;
 		font-weight: var(--weight-regular);
 	}
-	/* A mouse cannot swipe: a thin scrollbar where the pointer is fine. */
-	@media (hover: hover) and (pointer: fine) {
-		.row.scroll {
-			scrollbar-width: thin;
-			scrollbar-color: var(--line) transparent;
-		}
+	/* No scrollbar, also with a mouse: a sub-pixel overflow drew one under tabs that fit. The fade says there is
+	   more; a click brings a cut-off tab into view, and the arrow keys, Shift and the wheel, or a swipe scroll. */
+	.row.scroll::-webkit-scrollbar {
+		display: none;
 	}
 	/* High contrast: no fade; the cut-off tab says there is more. */
 	@media (forced-colors: active), (prefers-contrast: more) {
