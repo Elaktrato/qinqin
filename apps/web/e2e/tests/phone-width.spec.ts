@@ -287,9 +287,10 @@ test('Home and the roadmap with a course fit a 360 px phone: the start card, the
 	await expect(page.getByTestId('course-widget').getByText(msg('widgets.course.done'))).toBeVisible();
 });
 
-test('the activity widget\'s types are one row that scrolls sideways on Home and Progress (#487)', async ({ page, learner }) => {
+// The activity widget is a Home widget (lib/stats/manifest.ts, surfaces: home); Progress has no heatmap.
+test('the activity widget\'s types are one row that scrolls sideways on Home (#487)', async ({ page, learner }) => {
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '学校', reviewedDaysAgo: 1 }]);
-	for (const path of ['/', '/stats']) {
+	for (const path of ['/']) {
 		await test.step(path, async () => {
 			await open(page, path);
 			const bar = page.getByRole('toolbar', { name: msg('stats.activity.types') });
