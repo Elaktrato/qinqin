@@ -27,6 +27,11 @@ export interface OfflineDictionaryRow {
 	contentHash: string;
 	bytes: number;
 	entries: number;
+	/**
+	 * About how many bytes the dictionary takes on the device once kept (the server's estimate of the device
+	 * database); only on a ready row, and an older server sends none (the screens then show the download size alone).
+	 */
+	deviceBytes?: number;
 	chunks: OfflineChunk[];
 	builtAt: string | null;
 	license: string;
@@ -51,6 +56,8 @@ export interface OfflineStrokesRow {
 	contentHash: string;
 	bytes: number;
 	characters: number;
+	/** As on a dictionary row. */
+	deviceBytes?: number;
 	chunks: OfflineChunk[];
 	builtAt: string | null;
 	sources: OfflineStrokeSource[];
@@ -108,7 +115,10 @@ function parseChunks(v: unknown, where: string): OfflineChunk[] {
 	});
 }
 
-/** The file fields every row shares; a ready row has a revision, a hash and chunks adding up to bytes. */
+/**
+ * The file fields every row shares; a ready row has a revision, a hash and chunks adding up to bytes, and may have
+ * deviceBytes (a positive integer; never on a row without a file).
+ */
 function parseFile(r: Record<string, unknown>, where: string) {
 	if (!isStr(r.state) || !STATES.includes(r.state)) fail(`${where}: state`);
 	if (!isPos(r.formatVersion) || !isNat(r.revision) || !isStr(r.contentHash) || !isNat(r.bytes)) fail(`${where}: file fields`);
@@ -118,6 +128,7 @@ function parseFile(r: Record<string, unknown>, where: string) {
 		if (r.revision < 1 || !HASH.test(r.contentHash) || chunks.length === 0) fail(`${where}: a ready row without its file`);
 		if (chunks.reduce((n, c) => n + c.bytes, 0) !== r.bytes) fail(`${where}: bytes`);
 	}
+	if (r.deviceBytes !== undefined && (r.state !== 'ready' || !isPos(r.deviceBytes))) fail(`${where}: deviceBytes`);
 	return {
 		state: r.state as OfflineState,
 		formatVersion: r.formatVersion,
@@ -125,7 +136,8 @@ function parseFile(r: Record<string, unknown>, where: string) {
 		contentHash: r.contentHash,
 		bytes: r.bytes,
 		chunks,
-		builtAt: r.builtAt as string | null
+		builtAt: r.builtAt as string | null,
+		...(r.deviceBytes !== undefined ? { deviceBytes: r.deviceBytes as number } : {})
 	};
 }
 

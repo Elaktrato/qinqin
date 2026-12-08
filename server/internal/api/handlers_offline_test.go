@@ -113,6 +113,7 @@ func TestOfflineCatalogueShapeChunksAndErrors(t *testing.T) {
 	w := newOfflineWorld(t)
 	var fx struct {
 		DictionaryKeys []string `json:"dictionaryKeys"`
+		DeviceKeys     []string `json:"deviceKeys"`
 		StrokesKeys    []string `json:"strokesKeys"`
 		ChunkKeys      []string `json:"chunkKeys"`
 	}
@@ -130,8 +131,15 @@ func TestOfflineCatalogueShapeChunksAndErrors(t *testing.T) {
 	if d == nil {
 		t.Fatalf("zh-test not listed: %s", body)
 	}
-	if got := sorted(keysOf(d)); !slices.Equal(got, sorted(fx.DictionaryKeys)) {
-		t.Errorf("row keys %v, want %v", got, sorted(fx.DictionaryKeys))
+	// A ready row built by this server carries its device estimate (deviceKeys).
+	if want := sorted(append(slices.Clone(fx.DictionaryKeys), fx.DeviceKeys...)); !slices.Equal(sorted(keysOf(d)), want) {
+		t.Errorf("row keys %v, want %v", sorted(keysOf(d)), want)
+	}
+	var device, download int64
+	json.Unmarshal(d["deviceBytes"], &device)
+	json.Unmarshal(d["bytes"], &download)
+	if device <= download {
+		t.Errorf("deviceBytes %d, not more than the %d bytes download", device, download)
 	}
 	if string(d["state"]) != `"ready"` || string(d["revision"]) != "1" || string(d["scope"]) != `"server"` {
 		t.Fatalf("row %s", body)

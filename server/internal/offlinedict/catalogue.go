@@ -17,7 +17,7 @@ import (
 )
 
 // DictionaryRow is one dictionary of the catalogue (docs/contracts/offline/catalogue.json dictionaryKeys; groupId
-// and groupName only on a group dictionary).
+// and groupName only on a group dictionary; deviceBytes only on a ready row whose file has an estimate).
 type DictionaryRow struct {
 	ID            int64   `json:"id"`
 	PackID        string  `json:"packId"`
@@ -33,6 +33,7 @@ type DictionaryRow struct {
 	ContentHash   string  `json:"contentHash"`
 	Bytes         int64   `json:"bytes"`
 	Entries       int     `json:"entries"`
+	DeviceBytes   *int64  `json:"deviceBytes,omitempty"`
 	Chunks        []Chunk `json:"chunks"`
 	BuiltAt       *string `json:"builtAt"`
 	License       string  `json:"license"`
@@ -49,6 +50,7 @@ type StrokesRow struct {
 	ContentHash   string   `json:"contentHash"`
 	Bytes         int64    `json:"bytes"`
 	Characters    int      `json:"characters"`
+	DeviceBytes   *int64   `json:"deviceBytes,omitempty"`
 	Chunks        []Chunk  `json:"chunks"`
 	BuiltAt       *string  `json:"builtAt"`
 	Sources       []Source `json:"sources"`
@@ -61,6 +63,16 @@ type Catalogue struct {
 	Dictionaries []DictionaryRow `json:"dictionaries"`
 	Strokes      []StrokesRow    `json:"strokes"`
 	ETag         string          `json:"-"`
+}
+
+// deviceBytes is a ready file's device estimate for the catalogue, or nil (none: a file built before migration 121
+// until its next build).
+func deviceBytes(cur *fileRow) *int64 {
+	if cur == nil || cur.deviceBytes <= 0 {
+		return nil
+	}
+	n := cur.deviceBytes
+	return &n
 }
 
 // fill copies a file row (or its absence) into the catalogue fields.
@@ -128,6 +140,7 @@ func (s Store) Catalogue(ctx context.Context) (Catalogue, error) {
 		}
 		d.FormatVersion = FormatVersion
 		d.State, d.Revision, d.ContentHash, d.Bytes, d.Entries, d.Chunks, d.BuiltAt = fill(cur, pending)
+		d.DeviceBytes = deviceBytes(cur)
 		if cur != nil {
 			d.FormatVersion = cur.formatVersion
 		}
@@ -165,6 +178,7 @@ func (s Store) Catalogue(ctx context.Context) (Catalogue, error) {
 		}
 		r := StrokesRow{Language: l, FormatVersion: FormatVersion, Sources: []Source{}}
 		r.State, r.Revision, r.ContentHash, r.Bytes, r.Characters, r.Chunks, r.BuiltAt = fill(cur, pending)
+		r.DeviceBytes = deviceBytes(cur)
 		if cur != nil {
 			r.FormatVersion, r.Sources = cur.formatVersion, cur.sources
 		}

@@ -25,6 +25,9 @@ Fixtures:
 - `corrections.json` — the overlay answer (compared with a live server) and the layer cases: an entry, the overlay
   items, and the corrected entry (equal to `corrections.Apply` for that viewer).
 - `versioning.json` — the client rule (`offlineAction`) cases.
+- `device-size.json` — the catalogue's `deviceBytes` against the device: a few files as the writer cut them into
+  chunks, with the server's estimate, which equals the web's measure of the same chunks in its device database (Go:
+  `server/internal/offlinedict/devicesize_test.go`; web: `apps/web/src/lib/offline/deviceSize.test.ts`).
 - `search.json` — the device's search against the server's: `SearchPlain` cases of each language pack, the offline
   files of a small lexicon, and searches with the hits `lexicon.Store.Search` gives (Go:
   `server/internal/offlinedict/search_fixture_test.go`; web: `apps/web/src/lib/offline/search.test.ts`).
@@ -63,11 +66,11 @@ answers 400 `bad_request` for a missing or malformed `language`.
    "scope": "server",                       // server | group | personal
    // "groupId": 7, "groupName": "Class 2b"  only on a group dictionary
    "state": "ready", "formatVersion": 1, "revision": 2, "contentHash": "sha256:<64 hex>",
-   "bytes": 5242880, "entries": 125405, "chunks": [{"sha256": "<64 hex>", "bytes": 1048601}, ...],
+   "bytes": 5242880, "entries": 125405, "deviceBytes": 142113600, "chunks": [{"sha256": "<64 hex>", "bytes": 1048601}, ...],
    "builtAt": "2026-12-07T10:00:00Z", "license": "CC BY-SA 4.0", "attribution": "...", "notice": ""}],
  "strokes": [ /* by language */ {
    "language": "zh", "state": "ready", "formatVersion": 1, "revision": 1, "contentHash": "sha256:...",
-   "bytes": 9437184, "characters": 9512, "chunks": [...], "builtAt": "...",
+   "bytes": 9437184, "characters": 9512, "deviceBytes": 30150000, "chunks": [...], "builtAt": "...",
    "sources": [{"packId": "hanzi-writer", "name": "...", "version": "...", "license": "...", "attribution": "...", "notice": ""}]}]}
 ```
 
@@ -82,7 +85,16 @@ answers 400 `bad_request` for a missing or malformed `language`.
   the row `ready` with its current revision.
 - `bytes` is the sum of the chunks' bytes (the download size); `entries` counts the entry lines (`characters` the
   stroke lines). Every key of `dictionaryKeys` and `strokesKeys` is always present, except `groupId` and
-  `groupName`, which only a group dictionary has.
+  `groupName`, which only a group dictionary has, and `deviceBytes` (`deviceKeys`), below.
+- `deviceBytes` (optional, a positive integer, only on a `ready` row) — about how many bytes the file takes in the
+  device database once kept, which is far more than the download (the search index: CC-CEDICT 7.2 MiB to download,
+  about 136 MiB on the device). The server estimates it while it writes the file: each line as the record a web
+  client writes (`apps/web/src/lib/offline/chunks.ts` `writeLines`), counted as its V8 structured serialisation plus
+  its primary key and an entry's index entries in IndexedDB's key encoding, uncompressed (LevelDB's overhead and
+  compression left out). `device-size.json` pins it to the web's measure byte for byte; on the real CC-CEDICT,
+  JMdict and KANJIDIC2 it is within 0.01 % (`deviceSize.real.test.ts`, which allows 1 %). A client shows it as an
+  estimate ("about") next to the download size before the person keeps the file, and the download size alone when
+  the row has none (an older server, or a file built before migration 121 until its next build).
 - `strokes` lists every language with a live server dictionary when the server has a live stroke pack. A stroke file
   holds every character of the written forms of the language's server dictionaries that a stroke pack has, from the
   pack `GET /hanzi/U<HEX>.json?lang=<language>` would answer with (`../strokes/README.md`); `sources` credits the
@@ -193,5 +205,6 @@ format) only surface forms match. The popup says "Offline match".
 
 Files live under `<data>/offline/d<id>/r<revision>/<n>.ndjson.gz` and `<data>/offline/s-<language>/...`
 (not backed up: a restored database rebuilds them). The rows are the table `offline_dictionary_files` (migration
-120). A group or personal dictionary's rows go with it (its removal, the account's or the group's deletion); its
+120; `device_bytes`, the estimate behind `deviceBytes`, migration 121: 0 until a build fills it in, also an equal
+rebuild, which keeps the revision). A group or personal dictionary's rows go with it (its removal, the account's or the group's deletion); its
 files on disk follow at the next reconcile, and nothing serves them in between.

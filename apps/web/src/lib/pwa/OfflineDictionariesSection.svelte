@@ -1,8 +1,10 @@
 <script lang="ts">
 	// Settings → App: the offline dictionaries of this device (#455). The kept dictionaries with their size or
-	// progress, the main dictionaries of the workspace language not kept yet, its stroke file, the total, a waiting
-	// update on a metered connection (owner ruling 3) and the browser's refusal to keep the files. Turning a switch
-	// off deletes that dictionary from this device; "Clear offline data" below deletes them all.
+	// progress, the main dictionaries of the workspace language not kept yet (each with its download and about how
+	// much it takes on this device, and a calm note when the browser's free quota is smaller), its stroke file, the
+	// total (about its size on the device), a waiting update on a metered connection (owner ruling 3) and the
+	// browser's refusal to keep the files. Turning a switch off deletes that dictionary from this device; "Clear
+	// offline data" below deletes them all.
 	import { onMount } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
@@ -11,7 +13,7 @@
 	import { strokesKey } from '#lib/offline/offline.svelte.ts';
 	import { Section, StateNote, SwitchRow } from '#lib/ui/index.ts';
 	import KeepOffline from './KeepOffline.svelte';
-	import { formatBytes } from './install';
+	import { formatApproxBytes, formatBytes } from './install';
 	import { keepView } from './keepOfflineView';
 
 	const app = useApp();
@@ -22,7 +24,8 @@
 	const suggested = $derived(offline.catalogue !== null && language !== null ? offered(offline.catalogue, language, offline.kept) : []);
 	const strokesRow = $derived(offline.catalogue?.strokes.find((s) => s.language === language));
 	const strokesKept = $derived(language === null ? undefined : offline.strokes.find((s) => s.language === language));
-	const strokesView = $derived(language === null ? null : keepView(strokesKept, strokesRow, offline.progress[strokesKey(language)]));
+	const strokesView = $derived(language === null ? null : keepView(strokesKept, strokesRow, offline.progress[strokesKey(language)], offline.free));
+	const total = $derived(offline.keptOnDevice);
 	const waiting = $derived([...offline.kept, ...offline.strokes].some((r) => r.updateAvailable !== null));
 
 	onMount(() => {
@@ -78,11 +81,16 @@
 						disabled={userId === null}
 						onchange={toggleStrokes}
 					/>
+					{#if strokesView.low && offline.free !== null}
+						<p class="hint">{t('pwa.dictionaries.lowSpace', { free: formatApproxBytes(offline.free) })}</p>
+					{/if}
 				{/if}
 			</Section>
 		{/if}
-		{#if offline.keptBytes > 0}
-			<p class="hint">{t('pwa.dictionaries.total', { size: formatBytes(offline.keptBytes) })}</p>
+		{#if total.bytes > 0}
+			<p class="hint">{total.estimated
+					? t('pwa.dictionaries.totalDevice', { size: formatApproxBytes(total.bytes) })
+					: t('pwa.dictionaries.total', { size: formatBytes(total.bytes) })}</p>
 		{/if}
 		{#if waiting}<p class="hint">{t('pwa.dictionaries.updateHint')}</p>{/if}
 		{#if offline.persistRefused}<p class="hint" role="status">{t('pwa.dictionaries.persistRefused')}</p>{/if}

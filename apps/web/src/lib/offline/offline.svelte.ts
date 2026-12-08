@@ -11,7 +11,7 @@ import { getOfflineCatalogue, getOverlay, type OfflineCatalogue, type OfflineDic
 import { metered, planChecks, type ConnectionLike, type PlanStep } from './catalogue';
 import { KNOWN_FORMATS } from './chunks';
 import { refreshOverlay } from './corrections';
-import { OfflineDB, type DictionaryRecord, type StrokeFileRecord } from './db';
+import { OfflineDB, type DictionaryRecord, type InstalledRevision, type StrokeFileRecord } from './db';
 import type { Entry, LookupResult, OfflineMarked, SearchHit } from '#lib/api/types.ts';
 import { api, apiBlob } from '#lib/api/client.ts';
 import { parseCatalogue } from '#lib/api/packages.ts';
@@ -37,6 +37,8 @@ export interface OfflineDeps {
 	connection: () => ConnectionLike | undefined;
 	/** navigator.storage.persist; undefined where there is none. */
 	persist: (() => Promise<boolean>) | undefined;
+	/** navigator.storage.estimate; undefined where there is none (the screens then warn about nothing). */
+	storage?: () => Promise<{ quota?: number; usage?: number }>;
 	now: () => number;
 	/** The lemmatizer table of a language from the kept lemma-rules package (the Reader popup's offline match); null: none. */
 	rules?: (language: string) => Promise<LemmaTable | null>;
@@ -64,6 +66,11 @@ export class OfflineDictionaries {
 	persistRefused = $state(false);
 	/** The last check could not reach the server or read the catalogue. */
 	failed = $state(false);
+	/**
+	 * The bytes the browser still lets this site store (navigator.storage.estimate: quota minus usage), or null when
+	 * it does not say. A dictionary whose size on the device is larger gets a calm note before it is kept.
+	 */
+	free = $state<number | null>(null);
 
 	readonly #deps: OfflineDeps;
 	readonly #db: OfflineDB | null;
@@ -94,6 +101,17 @@ export class OfflineDictionaries {
 		} catch {
 			this.kept = [];
 			this.strokes = [];
+		}
+		await this.#refreshFree();
+	}
+
+	async #refreshFree(): Promise<void> {
+		try {
+			const e = await this.#deps.storage?.();
+			const ok = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n >= 0;
+			this.free = e !== undefined && ok(e.quota) && ok(e.usage) ? Math.max(0, e.quota - e.usage) : null;
+		} catch {
+			this.free = null;
 		}
 	}
 
@@ -380,6 +398,24 @@ export class OfflineDictionaries {
 	get keptBytes(): number {
 		return [...this.kept, ...this.strokes].reduce((n, r) => n + (r.active?.bytes ?? 0), 0);
 	}
+
+	/**
+	 * keptOnDevice: about how much everything kept takes on the device: each active revision's device estimate from
+	 * the catalogue (same revision), else its download size. `estimated` is false when no estimate was known.
+	 */
+	get keptOnDevice(): { bytes: number; estimated: boolean } {
+		let bytes = 0;
+		let estimated = false;
+		const add = (active: InstalledRevision | null, row: { revision: number; deviceBytes?: number } | undefined) => {
+			if (active === null) return;
+			const device = row !== undefined && row.revision === active.revision ? row.deviceBytes : undefined;
+			if (device !== undefined) estimated = true;
+			bytes += device ?? active.bytes;
+		};
+		for (const d of this.kept) add(d.active, this.row(d.id));
+		for (const s of this.strokes) add(s.active, this.catalogue?.strokes.find((r) => r.language === s.language));
+		return { bytes, estimated };
+	}
 }
 
 function browserConnection(): ConnectionLike | undefined {
@@ -389,6 +425,11 @@ function browserConnection(): ConnectionLike | undefined {
 function browserPersist(): (() => Promise<boolean>) | undefined {
 	if (typeof navigator === 'undefined' || navigator.storage?.persist === undefined) return undefined;
 	return () => navigator.storage.persist();
+}
+
+function browserStorage(): (() => Promise<{ quota?: number; usage?: number }>) | undefined {
+	if (typeof navigator === 'undefined' || navigator.storage?.estimate === undefined) return undefined;
+	return () => navigator.storage.estimate();
 }
 
 function browserPackageStore(): PackageStore | null {
@@ -407,6 +448,7 @@ export function browserOfflineDeps(factory: IDBFactory | null): OfflineDeps {
 		sink: (db) => workerSink(db),
 		connection: browserConnection,
 		persist: browserPersist(),
+		storage: browserStorage(),
 		now: () => Date.now(),
 		rules: (language) => keptLemmaTable(browserPackageStore(), language, tables),
 		syncRules: async (language) => {

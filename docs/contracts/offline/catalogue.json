@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "offline/catalogue",
- "_doc": "GET /api/offline/dictionaries (README.md, Catalogue). answer: an answer as a server gives it; server/internal/api handlers_offline_test.go compares a live answer's members with dictionaryKeys, strokesKeys and chunkKeys, and apps/web/src/lib/api/offline.contract.test.ts decodes it. dictionaryKeys and strokesKeys are always present (groupId and groupName only on a group dictionary). invalid: catalogues parseOfflineCatalogue refuses. visibility: a world of a server dictionary, alice's personal one, a group alice is an active member of (groupA) and one she is only invited to (groupInvited); sees lists the dictionaries the viewer's catalogue lists, probe the ones whose chunks answer 404 to that viewer.",
+ "_doc": "GET /api/offline/dictionaries (README.md, Catalogue). answer: an answer as a server gives it; server/internal/api handlers_offline_test.go compares a live answer's members with dictionaryKeys, strokesKeys and chunkKeys, and apps/web/src/lib/api/offline.contract.test.ts decodes it. dictionaryKeys and strokesKeys are always present (groupId and groupName only on a group dictionary; deviceKeys only on a ready row with a device estimate: the personal row here has none, as from an older server). invalid: catalogues parseOfflineCatalogue refuses. visibility: a world of a server dictionary, alice's personal one, a group alice is an active member of (groupA) and one she is only invited to (groupInvited); sees lists the dictionaries the viewer's catalogue lists, probe the ones whose chunks answer 404 to that viewer.",
  "answer": {
   "format": 1,
   "instanceId": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
@@ -19,6 +19,7 @@
     "contentHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
     "bytes": 48211,
     "entries": 30,
+    "deviceBytes": 940112,
     "chunks": [
      {
       "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
@@ -85,6 +86,7 @@
     "contentHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
     "bytes": 9001,
     "characters": 35,
+    "deviceBytes": 30150,
     "chunks": [
      {
       "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
@@ -127,6 +129,9 @@
  "groupKeys": [
   "groupId",
   "groupName"
+ ],
+ "deviceKeys": [
+  "deviceBytes"
  ],
  "strokesKeys": [
   "language",
@@ -742,6 +747,331 @@
       "contentHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
       "bytes": 9001,
       "characters": 35,
+      "chunks": [
+       {
+        "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "bytes": 9001
+       }
+      ],
+      "builtAt": "2026-12-07T10:00:00Z",
+      "sources": [
+       {
+        "packId": "hanzi-writer",
+        "name": "Hanzi Writer data",
+        "version": "2.0",
+        "license": "Arphic Public License",
+        "attribution": "Hanzi Writer",
+        "notice": ""
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "deviceBytes on a row without a file",
+   "catalogue": {
+    "format": 1,
+    "instanceId": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+    "dictionaries": [
+     {
+      "id": 1,
+      "packId": "zh-mini",
+      "name": "Mini CC-CEDICT",
+      "version": "2026-11-11",
+      "language": "zh",
+      "scope": "server",
+      "state": "ready",
+      "formatVersion": 1,
+      "revision": 1,
+      "contentHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "bytes": 48211,
+      "entries": 30,
+      "deviceBytes": 940112,
+      "chunks": [
+       {
+        "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "bytes": 48211
+       }
+      ],
+      "builtAt": "2026-12-07T10:00:00Z",
+      "license": "CC BY-SA 4.0",
+      "attribution": "CC-CEDICT, MDBG",
+      "notice": ""
+     },
+     {
+      "id": 4,
+      "packId": "~g7.class-words",
+      "name": "Class words",
+      "version": "1",
+      "language": "zh",
+      "scope": "group",
+      "groupId": 7,
+      "groupName": "Class 2b",
+      "state": "building",
+      "formatVersion": 1,
+      "revision": 0,
+      "contentHash": "",
+      "bytes": 0,
+      "entries": 0,
+      "chunks": [],
+      "builtAt": null,
+      "license": "CC BY 4.0",
+      "attribution": "Ms Li",
+      "notice": "",
+      "deviceBytes": 10
+     },
+     {
+      "id": 5,
+      "packId": "~u2.my-words",
+      "name": "My words",
+      "version": "1",
+      "language": "zh",
+      "scope": "personal",
+      "state": "ready",
+      "formatVersion": 1,
+      "revision": 2,
+      "contentHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "bytes": 1022,
+      "entries": 3,
+      "chunks": [
+       {
+        "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "bytes": 1022
+       }
+      ],
+      "builtAt": "2026-12-07T10:05:00Z",
+      "license": "",
+      "attribution": "",
+      "notice": ""
+     }
+    ],
+    "strokes": [
+     {
+      "language": "zh",
+      "state": "ready",
+      "formatVersion": 1,
+      "revision": 1,
+      "contentHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "bytes": 9001,
+      "characters": 35,
+      "deviceBytes": 30150,
+      "chunks": [
+       {
+        "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "bytes": 9001
+       }
+      ],
+      "builtAt": "2026-12-07T10:00:00Z",
+      "sources": [
+       {
+        "packId": "hanzi-writer",
+        "name": "Hanzi Writer data",
+        "version": "2.0",
+        "license": "Arphic Public License",
+        "attribution": "Hanzi Writer",
+        "notice": ""
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "deviceBytes 0",
+   "catalogue": {
+    "format": 1,
+    "instanceId": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+    "dictionaries": [
+     {
+      "id": 1,
+      "packId": "zh-mini",
+      "name": "Mini CC-CEDICT",
+      "version": "2026-11-11",
+      "language": "zh",
+      "scope": "server",
+      "state": "ready",
+      "formatVersion": 1,
+      "revision": 1,
+      "contentHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "bytes": 48211,
+      "entries": 30,
+      "deviceBytes": 0,
+      "chunks": [
+       {
+        "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "bytes": 48211
+       }
+      ],
+      "builtAt": "2026-12-07T10:00:00Z",
+      "license": "CC BY-SA 4.0",
+      "attribution": "CC-CEDICT, MDBG",
+      "notice": ""
+     },
+     {
+      "id": 4,
+      "packId": "~g7.class-words",
+      "name": "Class words",
+      "version": "1",
+      "language": "zh",
+      "scope": "group",
+      "groupId": 7,
+      "groupName": "Class 2b",
+      "state": "building",
+      "formatVersion": 1,
+      "revision": 0,
+      "contentHash": "",
+      "bytes": 0,
+      "entries": 0,
+      "chunks": [],
+      "builtAt": null,
+      "license": "CC BY 4.0",
+      "attribution": "Ms Li",
+      "notice": ""
+     },
+     {
+      "id": 5,
+      "packId": "~u2.my-words",
+      "name": "My words",
+      "version": "1",
+      "language": "zh",
+      "scope": "personal",
+      "state": "ready",
+      "formatVersion": 1,
+      "revision": 2,
+      "contentHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "bytes": 1022,
+      "entries": 3,
+      "chunks": [
+       {
+        "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "bytes": 1022
+       }
+      ],
+      "builtAt": "2026-12-07T10:05:00Z",
+      "license": "",
+      "attribution": "",
+      "notice": ""
+     }
+    ],
+    "strokes": [
+     {
+      "language": "zh",
+      "state": "ready",
+      "formatVersion": 1,
+      "revision": 1,
+      "contentHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "bytes": 9001,
+      "characters": 35,
+      "deviceBytes": 30150,
+      "chunks": [
+       {
+        "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "bytes": 9001
+       }
+      ],
+      "builtAt": "2026-12-07T10:00:00Z",
+      "sources": [
+       {
+        "packId": "hanzi-writer",
+        "name": "Hanzi Writer data",
+        "version": "2.0",
+        "license": "Arphic Public License",
+        "attribution": "Hanzi Writer",
+        "notice": ""
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "deviceBytes not an integer",
+   "catalogue": {
+    "format": 1,
+    "instanceId": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+    "dictionaries": [
+     {
+      "id": 1,
+      "packId": "zh-mini",
+      "name": "Mini CC-CEDICT",
+      "version": "2026-11-11",
+      "language": "zh",
+      "scope": "server",
+      "state": "ready",
+      "formatVersion": 1,
+      "revision": 1,
+      "contentHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "bytes": 48211,
+      "entries": 30,
+      "deviceBytes": 940112,
+      "chunks": [
+       {
+        "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "bytes": 48211
+       }
+      ],
+      "builtAt": "2026-12-07T10:00:00Z",
+      "license": "CC BY-SA 4.0",
+      "attribution": "CC-CEDICT, MDBG",
+      "notice": ""
+     },
+     {
+      "id": 4,
+      "packId": "~g7.class-words",
+      "name": "Class words",
+      "version": "1",
+      "language": "zh",
+      "scope": "group",
+      "groupId": 7,
+      "groupName": "Class 2b",
+      "state": "building",
+      "formatVersion": 1,
+      "revision": 0,
+      "contentHash": "",
+      "bytes": 0,
+      "entries": 0,
+      "chunks": [],
+      "builtAt": null,
+      "license": "CC BY 4.0",
+      "attribution": "Ms Li",
+      "notice": ""
+     },
+     {
+      "id": 5,
+      "packId": "~u2.my-words",
+      "name": "My words",
+      "version": "1",
+      "language": "zh",
+      "scope": "personal",
+      "state": "ready",
+      "formatVersion": 1,
+      "revision": 2,
+      "contentHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "bytes": 1022,
+      "entries": 3,
+      "chunks": [
+       {
+        "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "bytes": 1022
+       }
+      ],
+      "builtAt": "2026-12-07T10:05:00Z",
+      "license": "",
+      "attribution": "",
+      "notice": ""
+     }
+    ],
+    "strokes": [
+     {
+      "language": "zh",
+      "state": "ready",
+      "formatVersion": 1,
+      "revision": 1,
+      "contentHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "bytes": 9001,
+      "characters": 35,
+      "deviceBytes": 1.5,
       "chunks": [
        {
         "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
