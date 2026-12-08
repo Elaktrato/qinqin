@@ -70,7 +70,6 @@
 	.challenges {
 		display: grid;
 		gap: var(--space-4);
-		max-width: 40rem;
 	}
 	.panel {
 		padding-block-start: var(--space-2);

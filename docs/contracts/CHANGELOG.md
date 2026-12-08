@@ -11,8 +11,24 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `{version: 1, levelCheck: {<language>: RFC 3339}, milestonesHiddenAt: RFC 3339}`. The level-check offer's "Not now"
   snoozes it for 30 days in every workspace of the language; the milestones card's "Hide" keeps Home's card to
   milestones reached after it, in every workspace (`milestones/README.md`, "What is shown"). Stamps never move back;
-  unknown keys kept; re-read before write. No server route, no migration. Contract 161 and 162 are used by other
-  open changes.
+  unknown keys kept; re-read before write. No server route, no migration. Contracts 161 and 162 are #490's and
+  #503's.
+
+## #503 — the dictionary order wins over short senses; cards show every dictionary (contract 162)
+
+- **`senses/display.json`**, the display rule: a `short` unit (#373) no longer comes first and no longer folds the
+  other units; it sorts with the everyday units of its dictionary. Units now go dictionary by dictionary, in the order
+  each dictionary's first sense comes in the input (a sense's `dictionaryId`; a client passes the senses in the
+  person's `dictionaryOrder`), minor units after the everyday ones of their own dictionary, sensitive units last.
+  Only sensitive units are ever folded. The one gloss of a list (`gloss`) is unchanged: the first short gloss, else
+  the first everyday, else the first minor, else the first unit. The two #373 cases change; five new cases with
+  `dictionaryId`.
+- **Server:** `GET /api/search` hits list the first gloss per dictionary in the stored dictionary order (a short
+  dictionary no longer first); an AI example request gets the glosses in the new order. Starter sets, frequency lists
+  and an entry's `characters` keep their gloss.
+- **Clients:** the popup shows the top dictionary's senses (at most three) before "more"; cards show every dictionary
+  open, in the order, without the dictionaries the card's workspace hides or keeps out of lookups, and render a
+  Yomitan gloss's structured content (`senses/README.md` "Where clients apply it").
 
 ## #490 — client error reports (contract 161)
 
