@@ -154,7 +154,7 @@
 	}
 
 	.source {
-		margin: var(--space-4) 0 0;
+		margin: var(--space-2) 0 0;
 		font-size: 0.75rem;
 		color: var(--readable-muted);
 	}
