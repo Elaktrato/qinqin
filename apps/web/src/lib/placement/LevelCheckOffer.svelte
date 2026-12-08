@@ -1,13 +1,16 @@
 <script lang="ts">
 	// Home: a quiet note that the (experimental) level check exists, for a learner who has started (#82). It links to
 	// Settings → Study, where the check lives; nothing runs here. Quiet on any failure: the offer is a nicety.
+	// "Not now" snoozes it for every workspace of the language, on every device (lib/home/homePrompts.ts).
 	import { getSchemes } from '#lib/api/schemes.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { getStudyData } from '#lib/studycore/data.ts';
 	import { Button, Tag } from '#lib/ui/index.ts';
 	import { declarableSchemes } from './levels';
-	import { isLevelCheckDismissed, setLevelCheckDismissed, shouldOfferLevelCheck } from './levelCheckOffer';
+	import { isLevelCheckSnoozed } from '#lib/home/homePrompts.ts';
+	import { dismissHomePrompt, loadHomePrompts } from '#lib/home/homePromptsStore.ts';
+	import { shouldOfferLevelCheck, takeLegacyLevelCheckDismissal } from './levelCheckOffer';
 
 	const session = useSession();
 
@@ -17,10 +20,14 @@
 
 	function storage(): Storage | null {
 		try {
-			return typeof localStorage === 'undefined' ? null : localStorage;
+			return session.deps.local();
 		} catch {
 			return null;
 		}
+	}
+
+	function snooze(language: string): void {
+		void dismissHomePrompt(session, { levelCheck: { [language]: new Date(session.deps.now()).toISOString() } });
 	}
 
 	$effect(() => {
@@ -28,14 +35,16 @@
 		const mine = ++seq;
 		show = false;
 		if (ws === undefined || ws === null) return;
-		Promise.all([getStudyData(session.study, ws.id), getSchemes()]).then(
-			([data, schemes]) => {
+		// The old per-workspace "Not now" of this device becomes the synced snooze of the language.
+		if (takeLegacyLevelCheckDismissal(storage(), ws.id)) snooze(ws.language);
+		Promise.all([getStudyData(session.study, ws.id), getSchemes(), loadHomePrompts(session)]).then(
+			([data, schemes, prompts]) => {
 				if (mine !== seq) return;
 				show = shouldOfferLevelCheck({
 					cards: data.cards.length,
 					marks: data.known?.length ?? 0,
 					schemes: declarableSchemes(ws.language, schemes).length,
-					dismissed: isLevelCheckDismissed(storage(), ws.id)
+					dismissed: isLevelCheckSnoozed(prompts, ws.language, session.deps.now())
 				});
 			},
 			() => undefined
@@ -43,7 +52,7 @@
 	});
 
 	function later(): void {
-		if (workspace) setLevelCheckDismissed(storage(), workspace.id);
+		if (workspace) snooze(workspace.language);
 		show = false;
 	}
 </script>
