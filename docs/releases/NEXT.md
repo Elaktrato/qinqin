@@ -24,6 +24,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   once ("≈ N5", not "≈ N5 · ≈ N5"); the course page's koi swim in their own band at the end of the page instead of
   behind its text; and a level deck whose words are all in your decks makes Study this level the main button and
   says so.
+- **Some pages used a narrower column on a desktop.** Challenges, Assignments, Announcements, the Groups tab of
+  Community, a group and its subpages, a challenge, Sharing and the study plan now use the same column width as the
+  other pages, so their titles, rows and empty states line up with the rest. In the Design editor's preview, the
+  menu bar sample is inset like the content above it.
 
 ## Upgrading
 
