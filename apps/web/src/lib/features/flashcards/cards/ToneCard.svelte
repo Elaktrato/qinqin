@@ -130,6 +130,14 @@
 		pickButtons[index]?.focus();
 	}
 
+	/** Escape closes the five tones and returns focus to the pad's button. */
+	function onPickerKeydown(event: KeyboardEvent): void {
+		if (event.key !== 'Escape') return;
+		event.preventDefault();
+		event.stopPropagation();
+		void closePicker();
+	}
+
 	function pick(index: number, tone: Tone): void {
 		active = index;
 		setTone(index, tone);
@@ -374,12 +382,6 @@
 		id={pickerId}
 		role="group"
 		aria-label={pickLabel(index)}
-		onkeydown={(event) => {
-			if (event.key !== 'Escape') return;
-			event.preventDefault();
-			event.stopPropagation();
-			void closePicker();
-		}}
 	>
 		{#each TONES as option, i (option.tone)}
 			{@const tone = chosen[index] ?? null}
@@ -389,6 +391,7 @@
 				aria-pressed={tone === option.tone}
 				aria-label={t('flashcards.tone.button', { tone: option.tone, name: option.name })}
 				bind:this={toneButtons[i]}
+				onkeydown={onPickerKeydown}
 				onclick={() => pick(index, option.tone)}
 			>
 				<span aria-hidden="true">{option.tone}{option.glyph}</span>
