@@ -1,0 +1,56 @@
+{
+  "_doc": "What an error message may say in a client error report (#490, README.md): web lib/errors/report.ts scrubMessage and Go internal/clienterror Scrub both turn each `in` into its `out`. Addresses become <url>, email addresses <email>, every run of digits #, every run of characters outside printable ASCII one … (the learner's text), control characters and white space one space, trimmed, at most 300 characters. Scrubbing an `out` again gives the same `out`.",
+  "maxMessage": 300,
+  "cases": [
+    {
+      "name": "plain",
+      "in": "Cannot read properties of undefined (reading 'best')",
+      "out": "Cannot read properties of undefined (reading 'best')"
+    },
+    {
+      "name": "digits",
+      "in": "No lesson 42 in pack 7 at 1765187200000",
+      "out": "No lesson # in pack # at #"
+    },
+    {
+      "name": "url",
+      "in": "Failed to fetch https://qinqin.example.org/api/grammar/ja-grammar/n5-wa?workspace=12 (offline)",
+      "out": "Failed to fetch <url> (offline)"
+    },
+    {
+      "name": "email",
+      "in": "Unknown address learner.one@example.org in the list",
+      "out": "Unknown address <email> in the list"
+    },
+    {
+      "name": "learner text",
+      "in": "No token for 私は学生です。 in ja",
+      "out": "No token for … in ja"
+    },
+    {
+      "name": "mixed text",
+      "in": "Unexpected 学生 and 先生",
+      "out": "Unexpected … and …"
+    },
+    {
+      "name": "white space",
+      "in": "  line one\n\tline two\r\n  ",
+      "out": "line one line two"
+    },
+    {
+      "name": "control",
+      "in": "a\u0000b\u001bc",
+      "out": "a…b…c"
+    },
+    {
+      "name": "already scrubbed",
+      "in": "Failed at <url> for <email>: # … #",
+      "out": "Failed at <url> for <email>: # … #"
+    },
+    {
+      "name": "long",
+      "in": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "out": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+  ]
+}

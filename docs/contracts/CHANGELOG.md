@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #490 — client error reports (contract 160)
+
+- **New folder `client-errors/`**: `POST /api/client-errors` (a full session, no access token; at most 20 an account
+  and hour, 429 `rate_limited`; a body of at most 2 KiB, 413 `too_large`; decoded strictly, 400 `bad_request` for an
+  unknown member or a field out of its form) takes `{route, name, message, version, client}`: the SvelteKit route id
+  (never the address), the error's name, its message scrubbed to at most 300 characters, the web app's build id and
+  `web` or `android`. 204; the server writes one log line and scrubs the message again. Maintenance class `allow`.
+  Fixtures `scrub.json` (the scrub rule, both sides) and `reports.json` (accepted and refused bodies).
+
 ## #455 — the version-checked push (contract 159)
 
 - **`sync/push-versions.json`** (new): `POST /api/sync/push` takes `baseVersions: [{collection, workspaceId, id,

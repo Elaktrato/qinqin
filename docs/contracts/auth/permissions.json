@@ -2345,6 +2345,12 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "POST /api/client-errors",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/csp-report",
 			"access": "public",
 			"token": null,

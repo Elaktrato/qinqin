@@ -1450,6 +1450,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/client-errors",
+			"class": "allow"
+		},
+		{
 			"pattern": "POST /api/csp-report",
 			"class": "allow"
 		},
