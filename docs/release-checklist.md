@@ -56,8 +56,10 @@ apps/android/scripts/release-local.sh v0.7.0
 ```
 
 It validates the tag (`version-code.mjs`), requires a clean tree at the tag commit (`QINQIN_ALLOW_OFF_TAG=1`
-overrides, with a loud warning), runs `npm ci`, `npm test` and `npm run sync` with no signing input in the
-environment, then Gradle `assembleRelease` with the version from the tag. It verifies with `apksigner` (v2 signature
+overrides, with a loud warning), prepares `apps/web` (`npm ci` and `svelte-kit sync`: the Android tests and the
+first-run build import its sources, and its `tsconfig.json` extends the generated `$app/tsconfig`, which a fresh
+checkout lacks; both outputs are gitignored), then runs `npm ci`, `npm test` and `npm run sync` in `apps/android`,
+all with no signing input in the environment, then Gradle `assembleRelease` with the version from the tag. It verifies with `apksigner` (v2 signature
 verified, signer SHA-256 printed, debug certificate refused), compares the certificate with
 `apps/android/release-fingerprint.txt`, checks versionCode and versionName with `aapt2`, writes
 `dist/qinqin-<version>.apk` and `dist/qinqin-<version>.apk.sha256` (`dist/` is not committed) and prints the upload

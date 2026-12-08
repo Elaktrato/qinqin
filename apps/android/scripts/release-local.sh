@@ -16,7 +16,8 @@
 #   QINQIN_ALLOW_OFF_TAG=1     build although HEAD is not the tag's commit (a loud warning; the default is to stop)
 #
 # The passwords are never printed, logged or written to disk. They are read into shell variables that are not
-# exported, and handed to Gradle alone (the npm steps run with no signing input in their environment).
+# exported, and handed to Gradle alone (the npm steps, apps/web's included, run with no signing input in their
+# environment).
 # Output: dist/qinqin-<version>.apk and dist/qinqin-<version>.apk.sha256 (sha256sum format), then the command that
 # uploads them to the GitHub release (not run here).
 set -euo pipefail
@@ -104,6 +105,10 @@ echo "== qinqin $tag: versionName $version_name, versionCode $version_code"
 echo "== JDK $java_major ($JAVA_HOME), SDK $sdk, build-tools $bt_version"
 
 # --- install, test, sync (no secrets in this environment) -----------------------------------------------------
+# apps/web first: the Android tests and build:web import its sources, and its tsconfig.json extends $app/tsconfig,
+# which only `svelte-kit sync` writes (into apps/web/.svelte-kit). A fresh checkout of the tag has neither that nor
+# apps/web/node_modules (CI sets apps/web up in its own jobs). Both are gitignored, so the tree stays clean.
+(cd "$repo/apps/web" && npm ci && npx --no-install svelte-kit sync)
 cd "$android_dir"
 npm ci
 npm test
