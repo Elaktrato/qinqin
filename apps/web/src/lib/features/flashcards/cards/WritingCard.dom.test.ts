@@ -130,3 +130,23 @@ describe('WritingCard without stroke data (#101, prep-run item 2)', () => {
 		expect(screen.queryByRole('button', { name: 'Show strokes' })).toBeNull();
 	});
 });
+
+// #503: the prompt's meaning follows the card workspace's dictionary order and leaves its hidden dictionaries out.
+describe('WritingCard prompt in the dictionary order (#503)', () => {
+	it('takes the meaning from the first dictionary of the order', async () => {
+		const ws = { id: 7, language: 'zh', name: '', settings: { dictionaryOrder: [2, 1], hiddenDictionaries: [3] }, updatedAt: 't' } as never;
+		ctx.session.workspaces.set({ list: [ws], current: ws });
+		const ordered = {
+			...entry,
+			senses: [
+				{ dictionaryId: 1, dictionaryName: 'CC-CEDICT', packId: 'c', license: 'x', attribution: 'x', gloss: 'hello' },
+				{ dictionaryId: 2, dictionaryName: 'Mine', packId: 'm', license: 'x', attribution: 'x', gloss: 'hi there' },
+				{ dictionaryId: 3, dictionaryName: 'Hidden', packId: 'h', license: 'x', attribution: 'x', gloss: 'secret' }
+			]
+		} as unknown as Entry;
+		await setup({ entry: ordered, workspaceId: 7 });
+		const sub = document.querySelector('.fp-sub')!;
+		expect(sub.textContent).toContain('hi there; hello');
+		expect(sub.textContent).not.toContain('secret');
+	});
+});

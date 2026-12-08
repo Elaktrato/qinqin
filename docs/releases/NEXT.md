@@ -5,6 +5,19 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixed
 
+- **Dictionaries: your order wins everywhere (#503).** A dictionary you put first in Settings → Dictionaries and
+  packs (a monolingual Yomitan dictionary such as Daijirin, say) now answers first in the Reader's lookup, the
+  browser add-on, on the word page and on every flashcard; the short JLPT meanings ("likeable" for 好き) no longer
+  jump ahead of it and sit wherever you place them. The lookup shows your first dictionary's meanings and the others,
+  in your order, after "Show more senses", each starting with its name. Cards now show every dictionary at once, in
+  your order and under its name, without "Show n more meanings" (which is kept only for slang, vulgar and derogatory
+  meanings); they leave out the dictionaries you switched off or keep out of lookups in the workspace you study in,
+  and show a Yomitan dictionary's formatting as the lookup does. Contract 162.
+- **Home: dismissed prompts stay dismissed.** In "What you are learning", "Not now" on the level-check offer now puts
+  it away for 30 days in every workspace of that language, on every device, and "Hide" on the milestones card keeps
+  it away in every workspace until a new milestone is reached; it then names only the new ones (the older ones stay
+  in Progress → Milestones). Before, the level check came back in another workspace or on another device, and each
+  workspace showed its own "You reached 8 milestones" card. Both are now remembered with the account. Contract 163.
 - **Android: bottom buttons under the navigation bar (#483).** On a phone that draws the app edge to edge (the
   Android app, and a phone browser or the installed app), the course player's Continue button and the other bars
   pinned to the bottom of a view (the study session's answer buttons, lesson and practice docks, action bars, the
@@ -22,6 +35,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   once ("≈ N5", not "≈ N5 · ≈ N5"); the course page's koi swim in their own band at the end of the page instead of
   behind its text; and a level deck whose words are all in your decks makes Study this level the main button and
   says so.
+- **Some pages used a narrower column on a desktop.** Challenges, Assignments, Announcements, the Groups tab of
+  Community, a group and its subpages, a challenge, Sharing and the study plan now use the same column width as the
+  other pages, so their titles, rows and empty states line up with the rest. In the Design editor's preview, the
+  menu bar sample is inset like the content above it.
 - **Android emulator job: Chromium's error page no longer passes as the app.** When the WebView showed "Webpage not
   available … net::ERR_EMPTY_RESPONSE" (chrome-error://) instead of the app, the driver's start and render checks
   took its text for the app, and the run showed several confusing step failures (among them "Cannot read properties

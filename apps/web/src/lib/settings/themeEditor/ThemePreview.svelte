@@ -79,11 +79,12 @@
 		overflow: hidden;
 		forced-color-adjust: none;
 	}
+	/* The menu bar sample: its label and dot inset like the panel's content above (the panel's margin plus its padding). */
 	.chrome-bar {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		padding: var(--space-2) var(--space-4);
+		padding: var(--space-3) calc(var(--space-2) + var(--space-4));
 		color: var(--readable-muted);
 		font-size: var(--font-size-s);
 	}
