@@ -3,7 +3,7 @@
 // tones on an answer; off, sandhi is never shown. "Grade spoken tones" (off by default) grades the spoken tones
 // instead of accepting citation or spoken. The rules they steer: ./toneSandhi.ts and `toneVerdict` (./tones.ts).
 
-import { profileOf } from '$lib/languages/profiles';
+import { profileOf } from '#lib/languages/profiles.ts';
 
 /** The workspace-settings key (docs/contracts/settings/workspace-settings.json). */
 export const TONE_SETTINGS_KEY = 'tones';

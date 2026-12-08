@@ -2,9 +2,9 @@
 	// The sign-in page's announcements (#320): active, important announcements to everyone (a group's never shows
 	// here). Not dismissible: nobody is signed in to remember it for. A failed load shows nothing.
 	import { onMount } from 'svelte';
-	import { publicAnnouncements, type PublicAnnouncement } from '$lib/api/announcements';
-	import { getLanguage, t } from '$lib/i18n';
-	import { Banner } from '$lib/ui';
+	import { publicAnnouncements, type PublicAnnouncement } from '#lib/api/announcements.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
+	import { Banner } from '#lib/ui/index.ts';
 	import AnnouncementBody from './AnnouncementBody.svelte';
 	import { pickText } from './rules';
 

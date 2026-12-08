@@ -1,9 +1,9 @@
 // What the Passkeys section of Settings, Account shows (#156). Pure; the
 // component renders it.
 
-import type { PasskeyDto, PasskeyList } from '$lib/api/passkeys';
-import { t } from '$lib/i18n';
-import { formatDate } from '$lib/i18n/format';
+import type { PasskeyDto, PasskeyList } from '#lib/api/passkeys.ts';
+import { t } from '#lib/i18n/index.ts';
+import { formatDate } from '#lib/i18n/format.ts';
 import type { MfaState } from './mfaView';
 import { relativeTime } from './sessionsView';
 

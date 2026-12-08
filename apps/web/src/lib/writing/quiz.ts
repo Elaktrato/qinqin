@@ -1,4 +1,4 @@
-import type { CharOutcome } from '$lib/exercises/writing';
+import type { CharOutcome } from '#lib/exercises/writing.ts';
 import type { MatchResult } from './matcher';
 
 export interface QuizState {

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../../docs/contracts/cards/read-sentence.json';
-import type { SegmentMatch } from '$lib/api/types';
-import type { StudyCard } from '$lib/studycore/types';
-import { planSentenceSave } from '$lib/features/reader/savedSentences';
+import type { SegmentMatch } from '#lib/api/types.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
+import { planSentenceSave } from '#lib/features/reader/savedSentences.ts';
 import { MAX_TRANSLATION_RUNES, cleanTranslation, readSentenceOf, unknownWords } from './readSentence';
 
 // docs/contracts/cards/read-sentence.json (#184, Read the sentence): the

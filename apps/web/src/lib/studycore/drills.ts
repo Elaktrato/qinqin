@@ -4,9 +4,9 @@
 // card's reviews are (scheduler.ts), outside the flashcard queue. The core reads the answers for EXP and the
 // streak, the Practice feature for its rounds. Nothing here is stored.
 
-import { forgetting_curve } from 'ts-fsrs';
+import { forgettingCurve } from 'ts-fsrs/models/fsrs-6';
 
-import type { StudyEvent } from '$lib/events';
+import type { StudyEvent } from '#lib/events/index.ts';
 import { DEFAULT_W } from './fsrsParams';
 import { compareById } from './reviewOrder';
 import { scheduleTimeline, type Schedule } from './scheduler';
@@ -177,7 +177,7 @@ const DAY = 86_400_000;
 /** retrievability: FSRS's chance of a right answer at `now` (the forgetting curve over the study-clock days since the last answer). */
 export function retrievability(state: Pick<DrillItemState, 'stability' | 'fed'>, now: number, clock: StudyClock): number {
 	const elapsed = Math.max(0, clock.v(now) - state.fed) / DAY;
-	return forgetting_curve(DEFAULT_W as number[], elapsed, state.stability);
+	return forgettingCurve(DEFAULT_W, elapsed, state.stability);
 }
 
 export function isDrillDue(state: Pick<DrillItemState, 'due'>, now: number): boolean {

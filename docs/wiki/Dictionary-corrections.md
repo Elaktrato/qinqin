@@ -37,7 +37,7 @@ of an entry still come last and win.
 
 ## Reviewing (administrators and group admins)
 
-Server administrators: **Settings → Admin → Corrections**. Group admins: the group's page, **Corrections**.
+Server administrators: **Server admin → Moderation → Corrections**. Group admins: the group's page, **Corrections**.
 
 - **Waiting**: each suggestion with the value before and after, the reason, the source, the author and the licence.
   **Approve**, **Edit and approve** (change the value first) or **Reject**, each with an optional note to the author.

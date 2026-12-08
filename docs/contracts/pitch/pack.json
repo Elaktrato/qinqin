@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "rule": "pitch/pack",
+ "note": "Reading a pitch-tsv file (Go pitch.Parse). input is the file's text. rows are the rows the pack stores, in file order (a repeated term and reading is merged into its first row: its accents appended, exact repeats dropped); skipped are the rows left out, by line number and reason; error is the message of a file that is refused as a whole (it starts with the line number).",
+ "files": [
+  {
+   "name": "plain rows, a comment, a blank line, a byte order mark and CRLF",
+   "input": "﻿# term\treading\taccents\r\n橋\tはし\t2\r\n\r\n箸\tはし\t1\r\nかさかさ\t\t(副)1,(形動)0\r\n",
+   "rows": [
+    { "term": "橋", "reading": "はし", "key": "はし", "accents": "2" },
+    { "term": "箸", "reading": "はし", "key": "はし", "accents": "1" },
+    { "term": "かさかさ", "reading": "かさかさ", "key": "かさかさ", "accents": "(副)1,(形動)0" }
+   ],
+   "skipped": []
+  },
+  {
+   "name": "a repeated term and reading is merged",
+   "input": "１\tいち\t2\nβカロテン\tベータカロテン\t3\nβカロテン\tベータカロテン\t4,3\n",
+   "rows": [
+    { "term": "１", "reading": "いち", "key": "いち", "accents": "2" },
+    { "term": "βカロテン", "reading": "ベータカロテン", "key": "べーたかろてん", "accents": "3,4" }
+   ],
+   "skipped": []
+  },
+  {
+   "name": "a reading that is not kana and a downstep past the last mora are skipped",
+   "input": "ボージョレ・ヌーボー\t\t5\n言論機関\tげんろんきかん\t8,7\n雨\tあめ\t1\n",
+   "rows": [
+    { "term": "雨", "reading": "あめ", "key": "あめ", "accents": "1" }
+   ],
+   "skipped": [
+    { "line": 1, "reason": "reading" },
+    { "line": 2, "reason": "downstep" }
+   ]
+  }
+ ],
+ "invalid": [
+  { "name": "two columns", "input": "橋\tはし\n", "error": "line 1: want 3 tab-separated columns, got 2" },
+  { "name": "four columns", "input": "橋\tはし\t2\tx\n", "error": "line 1: want 3 tab-separated columns, got 4" },
+  { "name": "bad accents", "input": "雨\tあめ\t1\n橋\tはし\t2,\n", "error": "line 2: accents \"2,\": empty item" },
+  { "name": "empty term", "input": "\tはし\t2\n", "error": "line 1: empty term" },
+  { "name": "no rows", "input": "# nothing\n", "error": "no rows" }
+ ]
+}

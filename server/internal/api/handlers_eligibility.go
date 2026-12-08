@@ -1,8 +1,6 @@
 package api
 
 import (
-	"bytes"
-	"encoding/json"
 	"net/http"
 	"strconv"
 
@@ -17,24 +15,19 @@ const (
 // handleStudyEligibility serves POST /api/study/eligibility {"ids":[...]}:
 // for each of 1 to 500 entries, the companion card kinds a study session
 // can make of it for the caller (docs/contracts/cards/eligibility.json), as
-// {"entries": {"<id>": ["sentence", "writing", "tone", "reverse", "cloze", "listening", "dictation"]}} in kind
+// {"entries": {"<id>": ["sentence", "writing", "tone", "reverse", "cloze", "listening", "dictation", "speaking"]}} in kind
 // order; every asked id is answered, an unknown entry with []. The caller's
 // own sentences and patch count, nobody else's. It segments sentences, so it
 // shares the per-user slots of POST /api/segment.
-func (s *server) handleStudyEligibility(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
-	body, ok := readBody(w, r, maxEligibilityBody)
-	if !ok {
-		return
-	}
+func (s *studyAPI) handleStudyEligibility(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req struct {
 		IDs []int64 `json:"ids"`
 	}
-	if err := json.NewDecoder(bytes.NewReader(body)).Decode(&req); err != nil ||
-		len(req.IDs) == 0 || len(req.IDs) > maxEligibilityIDs {
+	if !decodeBody(w, r, &req, maxEligibilityBody, true) {
+		return
+	}
+	if len(req.IDs) == 0 || len(req.IDs) > maxEligibilityIDs {
 		writeError(w, http.StatusBadRequest, "bad_request", "ids must be 1 to 500 entry ids.")
 		return
 	}

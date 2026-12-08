@@ -1,13 +1,13 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Entry, Workspace } from '$lib/api/types';
+import type { Entry, Workspace } from '#lib/api/types.ts';
 import type { FlowItem } from '../session/cardFlow';
-import { testContext, updateWorkspaces } from '$lib/testing/context';
-import { readRomanisation } from '$lib/languages/romanisation';
+import { testContext, updateWorkspaces } from '#lib/testing/context.ts';
+import { readRomanisation } from '#lib/languages/romanisation.ts';
 import { hintsForEntry, readHintSettings, resolveHints } from './hints';
 import type { CardHints } from './cardHints.svelte';
 
-vi.mock('$lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
+vi.mock('#lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
 
 import VocabCard from '../cards/VocabCard.svelte';
 import ReverseCard from '../cards/ReverseCard.svelte';

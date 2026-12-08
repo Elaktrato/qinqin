@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { segmentBatch } from '$lib/api/segment';
-	import type { Entry, Sentence } from '$lib/api/types';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { segmentBatch } from '#lib/api/segment.ts';
+	import type { Entry, Sentence } from '#lib/api/types.ts';
 	import WordSaladBoard from './WordSaladBoard.svelte';
-	import AiTag from '$lib/components/AiTag.svelte';
-	import SentenceCredit from '$lib/entry/SentenceCredit.svelte';
-	import SentenceSource from '$lib/entry/SentenceSource.svelte';
+	import AiTag from '#lib/components/AiTag.svelte';
+	import SentenceCredit from '#lib/entry/SentenceCredit.svelte';
+	import SentenceSource from '#lib/entry/SentenceSource.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
 	import HintControl from '../face/HintControl.svelte';
@@ -20,7 +20,7 @@
 		splitWithin,
 		suggestSaladGrade,
 		type SaladTier
-	} from '$lib/exercises/wordSalad';
+	} from '#lib/exercises/wordSalad.ts';
 
 	interface Props {
 		item: FlowItem;

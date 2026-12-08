@@ -3,9 +3,9 @@
 // writes the card when online (commands/leeches.ts markLeeches) and says so.
 // Pure.
 
-import { t } from '$lib/i18n';
-import { leechDue, markedLeech, type LeechPolicy, type LeechTarget } from '$lib/studycore/leech';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
+import { t } from '#lib/i18n/index.ts';
+import { leechDue, markedLeech, type LeechPolicy, type LeechTarget } from '#lib/studycore/leech.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
 import { lapsesByCard } from '../commands/leeches';
 
 /** cardLapses: one card's lapses in a review log (the loaded history plus this session's reviews). */

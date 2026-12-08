@@ -4,12 +4,12 @@
 // after a lost answer (the server finishes a paid call even when the client
 // is gone, and the request id makes the retry free).
 
-import { t } from '$lib/i18n';
-import { ApiError } from '$lib/api/client';
-import { EXAMPLE_LIMITS, type ExampleLevel, type ExamplesView, type Generated, type ReportReason } from '$lib/api/examples';
-import type { SentenceAi } from '$lib/api/types';
-import { aiErrorView } from '$lib/features/journal/aiErrors';
-import { pollUntil, sendRetryingInFlight, type PollOptions } from '$lib/features/journal/reviewPoll';
+import { t } from '#lib/i18n/index.ts';
+import { ApiError } from '#lib/api/client.ts';
+import { EXAMPLE_LIMITS, type ExampleLevel, type ExamplesView, type Generated, type ReportReason } from '#lib/api/examples.ts';
+import type { SentenceAi } from '#lib/api/types.ts';
+import { aiErrorView } from '#lib/features/journal/aiErrors.ts';
+import { pollUntil, sendRetryingInFlight, type PollOptions } from '#lib/features/journal/reviewPoll.ts';
 
 /** needsExamples: the panel is offered while the entry has few sentences with text, or drafts wait. */
 export function needsExamples(sentences: readonly { hanzi: string }[], drafts: readonly unknown[]): boolean {

@@ -4,8 +4,8 @@
 // card's earlier reviews are already detached (studycore/reset.ts), so they
 // count for no card here. Pure; rule: docs/contracts/study/card-browser.json.
 
-import { compareById, instantOf, isValidReview } from '$lib/studycore/reviewOrder';
-import type { ReviewEvent } from '$lib/studycore/types';
+import { compareById, instantOf, isValidReview } from '#lib/studycore/reviewOrder.ts';
+import type { ReviewEvent } from '#lib/studycore/types.ts';
 
 /**
  * lapsesOf: the Again grades of a card's reviews (in replay order) after its

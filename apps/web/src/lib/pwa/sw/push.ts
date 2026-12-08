@@ -5,7 +5,7 @@
 
 import { pushText, type PushTexts, type PushTextKey } from './pushTexts';
 
-export type PushKind = 'due' | 'goal' | 'streak' | 'test' | 'journal' | 'generic';
+export type PushKind = 'due' | 'goal' | 'streak' | 'test' | 'journal' | 'inbox' | 'generic';
 
 export interface PushPayload {
 	kind: PushKind;
@@ -13,7 +13,7 @@ export interface PushPayload {
 	route: string;
 }
 
-const KINDS: readonly string[] = ['due', 'goal', 'streak', 'test', 'journal'];
+const KINDS: readonly string[] = ['due', 'goal', 'streak', 'test', 'journal', 'inbox'];
 const DEFAULT_ROUTE = '/study';
 const ICON = '/icons/icon-192.png';
 
@@ -50,6 +50,7 @@ const KEYS: Record<PushKind, { title: PushTextKey; body: PushTextKey }> = {
 	streak: { title: 'settings.reminders.notify.streak.title', body: 'settings.reminders.notify.streak.body' },
 	test: { title: 'settings.reminders.notify.test.title', body: 'settings.reminders.notify.test.body' },
 	journal: { title: 'settings.reminders.notify.journal.title', body: 'settings.reminders.notify.journal.body' },
+	inbox: { title: 'settings.reminders.notify.inbox.title', body: 'settings.reminders.notify.inbox.body' },
 	generic: { title: 'settings.reminders.notify.generic.title', body: 'settings.reminders.notify.generic.body' }
 };
 

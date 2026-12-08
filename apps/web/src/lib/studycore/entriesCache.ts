@@ -7,9 +7,9 @@
 // not contribute to a character score and the page reports how many
 // cards stayed unresolved.
 
-import { getEntry } from '$lib/api/entries';
+import { getEntry } from '#lib/api/entries.ts';
 import type { StudyCard } from './types';
-import type { WrittenCache } from '$lib/context/caches';
+import type { WrittenCache } from '#lib/context/caches.ts';
 
 
 // One page load resolves a modest number of legacy cards at a time; the

@@ -30,11 +30,8 @@ func (s *server) safetyFail(w http.ResponseWriter, r *http.Request, err error, w
 
 // handleListBlocks serves GET /api/safety/blocks: the people the caller
 // blocked, by username.
-func (s *server) handleListBlocks(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleListBlocks(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	list, err := s.safetyStore().Blocks(r.Context(), u.ID)
 	if err != nil {
 		writeInternal(w, r)
@@ -45,15 +42,12 @@ func (s *server) handleListBlocks(w http.ResponseWriter, r *http.Request) {
 
 // handleBlock serves POST /api/safety/blocks {userId}: 204; 404 for a
 // person the caller does not know (or no such account); 422 for oneself.
-func (s *server) handleBlock(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleBlock(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in struct {
 		UserID int64 `json:"userId"`
 	}
-	if !readAccountBodyStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
 	}
 	if err := s.safetyStore().Block(r.Context(), u.ID, in.UserID); err != nil {
@@ -65,11 +59,8 @@ func (s *server) handleBlock(w http.ResponseWriter, r *http.Request) {
 
 // handleUnblock serves DELETE /api/safety/blocks/{userId}: 204, also when
 // there was no block (it only ever touches the caller's own rows).
-func (s *server) handleUnblock(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleUnblock(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "userId", "person")
 	if !ok {
 		return
@@ -87,13 +78,10 @@ func (s *server) handleUnblock(w http.ResponseWriter, r *http.Request) {
 // note?, groupId?}: 202 with an empty object whether or not the report was
 // stored (a report never confirms that an id exists); 422 for an unknown
 // kind or reason or a bad note; 429 past the daily budget.
-func (s *server) handleReport(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleReport(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var in safety.ReportInput
-	if !readAccountBodyStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
 	}
 	if !s.socialBudget(w, u.ID, "report") {
@@ -110,11 +98,8 @@ func (s *server) handleReport(w http.ResponseWriter, r *http.Request) {
 
 // handleListWarnings serves GET /api/safety/warnings: the caller's unseen
 // warnings (never who reported).
-func (s *server) handleListWarnings(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleListWarnings(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	list, err := s.safetyStore().Warnings(r.Context(), u.ID)
 	if err != nil {
 		writeInternal(w, r)
@@ -125,11 +110,8 @@ func (s *server) handleListWarnings(w http.ResponseWriter, r *http.Request) {
 
 // handleSeeWarning serves POST /api/safety/warnings/{id}/seen: 204; 404
 // for another's or an unknown warning.
-func (s *server) handleSeeWarning(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleSeeWarning(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "warning")
 	if !ok {
 		return
@@ -157,9 +139,14 @@ func (s *server) actOnReport(w http.ResponseWriter, r *http.Request, actorID int
 		Action  string `json:"action"`
 		Message string `json:"message"`
 	}
-	if !readAccountBodyStrict(w, r, &in) {
+	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
 	}
+	s.actOnReportWith(w, r, actorID, sc, id, in.Action, in.Message)
+}
+
+func (s *server) actOnReportWith(w http.ResponseWriter, r *http.Request, actorID int64, sc safety.Scope, id int64, action, message string) {
+	in := struct{ Action, Message string }{action, message}
 	rep, err := s.safetyStore().Act(r.Context(), actorID, sc, id, in.Action, in.Message)
 	if err != nil {
 		s.safetyFail(w, r, err, "report")
@@ -170,45 +157,46 @@ func (s *server) actOnReport(w http.ResponseWriter, r *http.Request, actorID int
 
 // handleAdminReports serves GET /api/admin/reports?status=open|closed: the
 // server's queue, with the reporter.
-func (s *server) handleAdminReports(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *socialAPI) handleAdminReports(w http.ResponseWriter, r *http.Request) {
 	s.listReports(w, r, safety.ServerScope())
 }
 
 // handleAdminReportAction serves POST /api/admin/reports/{id}/actions
-// {action, message?}: dismiss, hide, unhide, warn or suspend.
-func (s *server) handleAdminReportAction(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+// {action, message?}: dismiss, hide, unhide, warn or suspend. Suspending
+// disables the account: the acting administrator re-authenticates with the
+// proof in the same body (#367).
+func (s *socialAPI) handleAdminReportAction(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "report")
 	if !ok {
 		return
 	}
-	s.actOnReport(w, r, u.ID, safety.ServerScope(), id)
+	var in struct {
+		Action  string `json:"action"`
+		Message string `json:"message"`
+		adminProof
+	}
+	if !decodeBody(w, r, &in, maxAuthBody, true) {
+		return
+	}
+	if in.Action == safety.ActionSuspend && !s.requireAdminReauth(w, r, u.ID, in.adminProof) {
+		return
+	}
+	s.actOnReportWith(w, r, u.ID, safety.ServerScope(), id, in.Action, in.Message)
 }
 
 // handleGroupReports serves GET /api/groups/{id}/reports: the reports filed
 // in the group, without the reporter and never one about the caller.
-func (s *server) handleGroupReports(w http.ResponseWriter, r *http.Request) {
-	u, gid, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *socialAPI) handleGroupReports(w http.ResponseWriter, r *http.Request) {
+	u, gid := userOf(r), groupOf(r)
 	s.listReports(w, r, safety.GroupScope(gid, u.ID))
 }
 
 // handleGroupReportAction serves POST
 // /api/groups/{id}/reports/{reportId}/actions: dismiss, hide, unhide or
 // warn (suspending is the server admins').
-func (s *server) handleGroupReportAction(w http.ResponseWriter, r *http.Request) {
-	u, gid, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *socialAPI) handleGroupReportAction(w http.ResponseWriter, r *http.Request) {
+	u, gid := userOf(r), groupOf(r)
 	id, ok := groupPathID(w, r, "reportId", "report")
 	if !ok {
 		return

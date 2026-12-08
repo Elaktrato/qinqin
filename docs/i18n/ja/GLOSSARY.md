@@ -54,6 +54,8 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | homophones / Sounds the same (listening answer) | 同じ発音の単語 | heading; avoid technical 同音異義語 in the UI |
 | written form (hint on listening cards) | 表記 | hint kind; row label 「聞き取りカードの表記」 |
 | dictation (card type / session task, #229) | 書き取り | card: 書き取りカード; both the card type and the task name, like 聞き取り; the learner types, so the action is 入力 (never 書く); not the Writing card (手書きカード); the writing pad's own text (pad label, hints, #70) uses 書く, only the card's action stays 入力 |
+| speaking (card type / session task, #136) | 発音 | card: 発音カード; both the card type and the task name; the model pronunciation is お手本; Say it (shadowing on a listening answer) is 発音練習; Record again is 再録音 (not もう一度録音, beside the grade もう一度) |
+| How strict (speaking feedback, #136) Easy / Normal / Strict | 指摘の厳しさ 甘め / 標準 / 厳しめ | 指摘 (when a mistake is pointed out), not 判定 (pass/fail); the feedback is a 目安 |
 | replay (play the word again, dictation) | もう一度再生 / 再生 | "counts as a hint" = ヒント1回として数えます |
 | slow playback / normal speed | ゆっくり再生 / 普通の速さで再生 | 0.75倍 |
 | text-to-speech voice (next to 録音・音声パック) | 読み上げ音声 | elsewhere 端末の音声 |
@@ -152,6 +154,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | English | Japanese | Note |
 |---|---|---|
 | General (the default deck) | 一般 | in running text 「一般」 |
+| Mastered (the fifth study stage, #354) | 習熟 | after 定着 (Mature); 習熟 reads clearly above 定着 (習得 only says "acquired"). The deck "mastered" count keeps 定着 |
 | mastered (deck/word stats) | 定着 | same word as mature; studied = 学習済み, not studied = 未学習 |
 | vacation / On vacation | 休暇 / 休暇中 | goal paused = 目標は一時停止 |
 | review ahead (practice session, #303) | 先取り復習 | the schedule does not change |
@@ -415,6 +418,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | English | Japanese | Note |
 |---|---|---|
 | character origin (glyph origin) | 字源 | |
+| pitch accent (Japanese) | アクセント | as in Japanese accent dictionaries; if a screen also shows the accent colour, use 高低アクセント in every pitch string together (#182) |
 | the six categories (六書) | 象形 / 指事 / 会意 / 形声 / 仮借 / 転注 | bare terms, as kanji dictionaries use them |
 | simplified form / other origin | 簡略化された字形 / その他の成り立ち | not 簡体字: the label also shows on Japanese kanji |
 | component roles (meaning, sound, part) | 意符 / 音符 / 部品 | always as a set; the list is 部品 |

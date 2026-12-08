@@ -21,6 +21,9 @@ func PurgeScopedSQL(where string) []string {
 		`DELETE FROM reports WHERE content_kind = 'correction' AND content_id IN (` + fixes + `)`,
 		`DELETE FROM hidden_content WHERE content_kind = 'correction' AND content_id IN (` + fixes + `)`,
 		`DELETE FROM dictionary_corrections WHERE dictionary_id IN (` + dicts + `)`,
+		// The offline files of the dictionaries (#455): their rows go now (nothing serves them from here on); the
+		// files on disk follow at the next reconcile of internal/offlinedict.
+		`DELETE FROM offline_dictionary_files WHERE dictionary_id IN (` + dicts + `)`,
 		`DELETE FROM senses WHERE dictionary_id IN (` + dicts + `)`,
 		`DELETE FROM dictionary_media WHERE dictionary_id IN (` + dicts + `)`,
 		`DELETE FROM pack_texts WHERE pack_type = '` + TypeDictionary + `' AND pack_id IN (` + packIDs + `)`,

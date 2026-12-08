@@ -1,9 +1,10 @@
-// Visual aids (#212, #276): pictures, tone colours, character anatomy, grammar diagrams and word maps, each switched
-// on or off per workspace (workspace settings key `visualAids`; docs/contracts/aids/). Defaults: all on - a picture
-// only shows where an installed images pack has one, anatomy only where a components pack has the character, a
-// diagram only on an annotated example, a word map only where related words exist.
+// Visual aids (#212, #276, #281): pictures, tone colours, character anatomy, grammar diagrams, word maps and the
+// pitch-accent lines, each switched on or off per workspace (workspace settings key `visualAids`; docs/contracts/aids/).
+// Defaults: all on - a picture only shows where an installed images pack has one, anatomy only where a components pack
+// has the character, a diagram only on an annotated example, a word map only where related words exist, a pitch line
+// only on a Japanese word that an installed pitch pack has.
 
-export const AID_KEYS = ['pictures', 'toneColors', 'toneContour', 'anatomy', 'grammarDiagrams', 'wordMaps'] as const;
+export const AID_KEYS = ['pictures', 'toneColors', 'toneContour', 'anatomy', 'grammarDiagrams', 'wordMaps', 'pitchAccent'] as const;
 export type AidKey = (typeof AID_KEYS)[number];
 export type VisualAids = Record<AidKey, boolean>;
 
@@ -16,7 +17,8 @@ export const AID_DEFAULTS: Readonly<VisualAids> = {
 	toneContour: true,
 	anatomy: true,
 	grammarDiagrams: true,
-	wordMaps: true
+	wordMaps: true,
+	pitchAccent: true
 };
 
 /** Every aid off: what a component outside a signed-in session sees. */
@@ -26,7 +28,8 @@ export const NO_AIDS: Readonly<VisualAids> = {
 	toneContour: false,
 	anatomy: false,
 	grammarDiagrams: false,
-	wordMaps: false
+	wordMaps: false,
+	pitchAccent: false
 };
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);

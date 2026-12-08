@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
-import { HighlightOverlapError } from '$lib/api/library';
+import { ApiError } from '#lib/api/client.ts';
+import { HighlightOverlapError } from '#lib/api/library.ts';
 import type { Highlight, HighlightColor } from './highlights';
 import { HighlightList, type HighlightApi, type NewHighlight } from './highlightList.svelte';
 

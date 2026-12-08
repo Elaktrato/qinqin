@@ -1,7 +1,7 @@
 // Recovery codes: how they are shown, copied and saved. The server sends
 // them once, already formatted ABCD-EFGH-IJKL-MNOP.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 
 function localDay(d: Date): string {
 	const p = (n: number) => String(n).padStart(2, '0');

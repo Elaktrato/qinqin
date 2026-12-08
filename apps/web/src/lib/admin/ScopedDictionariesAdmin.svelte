@@ -2,13 +2,13 @@
 	// Admin → Storage (#318): the group and personal dictionaries, metadata only — scope, owner, name, language,
 	// size and date. Their content is their owners' alone: no glosses, no licence texts, no remove action here.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { listAdminScopedDictionaries, type AdminScopedDictionary } from '$lib/api/dictionaries';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { listAdminScopedDictionaries, type AdminScopedDictionary } from '#lib/api/dictionaries.ts';
 	import { formatSize } from './storageView';
-	import { formatDate } from '$lib/i18n/format';
-	import { languageLabel } from '$lib/languages';
-	import { t } from '$lib/i18n';
-	import { Section } from '$lib/ui';
+	import { formatDate } from '#lib/i18n/format.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Row, SectionHeading } from '#lib/ui/index.ts';
 
 	let list = $state<AdminScopedDictionary[] | null>(null);
 	let error = $state('');
@@ -28,7 +28,8 @@
 	}
 </script>
 
-<Section title={t('admin.storage.dictionaries.title')}>
+<section aria-labelledby="scoped-dicts-head">
+	<SectionHeading text={t('admin.storage.dictionaries.title')} id="scoped-dicts-head" />
 	<p class="hint">{t('admin.storage.dictionaries.hint')}</p>
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	{#if list}
@@ -37,35 +38,28 @@
 		{:else}
 			<ul data-testid="admin-scoped-dictionaries">
 				{#each list as d (d.id)}
-					<li>
-						<span>{d.name} · {owner(d)}</span>
-						<span class="size">{languageLabel(d.language)} · {formatSize(d.bytes)} · {formatDate(d.updatedAt)}</span>
-					</li>
+					<li><Row label={d.name} sub={`${owner(d)} · ${languageLabel(d.language)} · ${formatDate(d.updatedAt)}`} value={formatSize(d.bytes)} /></li>
 				{/each}
 			</ul>
 		{/if}
 	{/if}
-</Section>
+</section>
 
 <style>
+	section {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-2);
+		margin-top: var(--space-4);
+	}
 	ul {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
-	li {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: var(--space-2);
-		padding: var(--space-1) 0;
-		overflow-wrap: anywhere;
-	}
-	.size {
-		font-variant-numeric: tabular-nums;
-	}
 	.hint {
+		margin: 0;
 		color: var(--readable-muted);
-		font-size: var(--font-size-label);
+		font-size: var(--font-size-s);
 	}
 </style>

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { SegmentMatch } from '$lib/api/types';
+import type { SegmentMatch } from '#lib/api/types.ts';
 import { chunkParagraphs, createAnnotationLoader } from './annotations';
 
 const cp = (s: string) => Array.from(s).length;

@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/dbx"
 	"qinqin/internal/stats"
 	"qinqin/internal/studyday"
 )
@@ -28,11 +29,6 @@ const tsLayout = time.RFC3339
 
 // DetailDays is how many learner days the detail lists.
 const DetailDays = 30
-
-// Queryer is what the reads need (a *sql.DB or a *sql.Tx).
-type Queryer interface {
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-}
 
 // Activity is one user's study activity, numbers only.
 type Activity struct {
@@ -56,7 +52,7 @@ const NotReplacing = `NOT (e.payload LIKE '%"replaces"%' AND json_valid(e.payloa
 // Activities returns the activity of every user with any study event
 // (users without one are missing: never active, no reviews). Events
 // stamped after now (a wrong device clock) are ignored. Two statements.
-func Activities(ctx context.Context, q Queryer, now time.Time) (map[int64]Activity, error) {
+func Activities(ctx context.Context, q dbx.Querier, now time.Time) (map[int64]Activity, error) {
 	nowS := now.UTC().Format(tsLayout)
 	d7 := now.UTC().Add(-7 * 24 * time.Hour).Format(tsLayout)
 	d30 := now.UTC().Add(-30 * 24 * time.Hour).Format(tsLayout)
@@ -156,7 +152,7 @@ type User struct {
 // (Activity and StorageBytes are left for the caller), ordered by id.
 // hideEmail blanks the stored addresses (the email policy is off). Two
 // statements.
-func Users(ctx context.Context, q Queryer, now time.Time, hideEmail bool) ([]User, error) {
+func Users(ctx context.Context, q dbx.Querier, now time.Time, hideEmail bool) ([]User, error) {
 	nowS := now.UTC().Format(tsLayout)
 	idle := now.UTC().Add(-auth.SessionIdle).Format(tsLayout)
 	oldest := now.UTC().Add(-auth.SessionMaxAge).Format(tsLayout)
@@ -243,7 +239,7 @@ type Member struct {
 
 // Members returns the group's active members whose account is not
 // disabled (Activity left for the caller). One statement.
-func Members(ctx context.Context, q Queryer, groupID int64) ([]Member, error) {
+func Members(ctx context.Context, q dbx.Querier, groupID int64) ([]Member, error) {
 	rows, err := q.QueryContext(ctx, `
 		SELECT u.id, u.username, m.role, m.joined_at FROM group_members m JOIN users u ON u.id = m.user_id
 		WHERE m.group_id = ? AND m.status = 'active' AND u.disabled_at IS NULL ORDER BY u.id`, groupID)
@@ -326,7 +322,7 @@ type Session struct {
 }
 
 // Sessions returns the user's live sessions, most recently used first.
-func Sessions(ctx context.Context, q Queryer, userID int64, now time.Time) ([]Session, error) {
+func Sessions(ctx context.Context, q dbx.Querier, userID int64, now time.Time) ([]Session, error) {
 	rows, err := q.QueryContext(ctx, `
 		SELECT device, created_at, last_used_at FROM sessions
 		WHERE user_id = ? AND last_used_at > ? AND created_at > ? ORDER BY last_used_at DESC, id DESC`,
@@ -359,7 +355,7 @@ type Token struct {
 }
 
 // Tokens returns the user's unexpired access tokens, soonest expiry first.
-func Tokens(ctx context.Context, q Queryer, userID int64, now time.Time) ([]Token, error) {
+func Tokens(ctx context.Context, q dbx.Querier, userID int64, now time.Time) ([]Token, error) {
 	rows, err := q.QueryContext(ctx, `
 		SELECT scope, created_at, expires_at, last_used_at FROM access_tokens
 		WHERE user_id = ? AND expires_at > ? ORDER BY expires_at, id`, userID, now.UTC().Format(tsLayout))

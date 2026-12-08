@@ -5,10 +5,10 @@
 // click the browser sends after the tap never activates a control that was
 // under the backdrop. The chapter text, the controller and the sheet are
 // real; the layout (which jsdom does not compute) and the server are faked.
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { LookupResult } from '$lib/api/types';
+import type { LookupResult } from '#lib/api/types.ts';
 
 const layout = vi.hoisted(() => ({ caret: null as { node: Node; offset: number } | null, under: null as Element | null }));
 vi.mock('./dom', async (orig) => ({
@@ -23,13 +23,13 @@ const entry = (entryId: number, matched: string): LookupResult =>
 		reasons: [], tags: [], frequencies: [], levels: [], pri: 0,
 		senses: [{ dictionaryId: 1, dictionaryName: 'Test', pos: [], tags: [], glosses: [`gloss ${matched}`], xrefs: [] }]
 	}) as unknown as LookupResult;
-vi.mock('$lib/api/lookup', async (orig) => ({
-	...(await orig<typeof import('$lib/api/lookup')>()),
+vi.mock('#lib/api/lookup.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/api/lookup.ts')>()),
 	lookupAt: async (_lang: string, text: string): Promise<LookupResult[]> =>
 		text.startsWith('水') ? [entry(7, '水')] : text.startsWith('飲') ? [entry(8, '飲み')] : []
 }));
-vi.mock('$lib/studycore/data', async (orig) => ({
-	...(await orig<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/studycore/data.ts')>()),
 	getStudyData: vi.fn(async () => ({ decks: [], cards: [] })),
 	hasCard: vi.fn(() => false)
 }));

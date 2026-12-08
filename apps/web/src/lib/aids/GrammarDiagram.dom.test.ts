@@ -1,7 +1,7 @@
-import { testContext, updateWorkspaces, type TestContext } from '$lib/testing/context';
+import { testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
-import type { Workspace } from '$lib/api/types';
+import type { Workspace } from '#lib/api/types.ts';
 import type { DiagramPart } from './diagrams';
 
 import GrammarDiagram from './GrammarDiagram.svelte';

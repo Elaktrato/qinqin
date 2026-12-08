@@ -1,10 +1,10 @@
 // Pure logic of Settings -> Admin -> Backup -> Off-site backups (#233, docs/contracts/offsite-backup/). The secret
 // access key, the WebDAV password and the passphrase are only ever typed in, sent once and forgotten: no answer
 // carries them.
-import { labelRecord, t } from '$lib/i18n';
-import { formatDateTime, formatWeekday } from '$lib/i18n/format';
-import type { OffsiteAnswer, OffsiteFrequency, OffsitePut, OffsiteRun, OffsiteS3, OffsiteSettings, OffsiteTarget, OffsiteWebDAV } from '$lib/api/adminOffsite';
-import { apiErrorText } from '$lib/api/apiErrors';
+import { labelRecord, t } from '#lib/i18n/index.ts';
+import { formatDateTime, formatWeekday } from '#lib/i18n/format.ts';
+import type { OffsiteAnswer, OffsiteFrequency, OffsitePut, OffsiteRun, OffsiteS3, OffsiteSettings, OffsiteTarget, OffsiteWebDAV } from '#lib/api/adminOffsite.ts';
+import { apiErrorText } from '#lib/api/apiErrors.ts';
 import { formatSize } from './storageView';
 
 /** The contract's passphrase limits (characters; surrounding space does not count towards the minimum). */

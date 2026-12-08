@@ -1,10 +1,10 @@
-import { testContext, type TestContext } from '$lib/testing/context';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 
-import { primaryActions } from '$lib/ui/testing/primary';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import { scriptPayload } from './events';
 import { systemById } from './packs';
 import ScriptsPage from './ScriptsPage.svelte';
@@ -57,39 +57,52 @@ describe('the writing-system trainer page', () => {
 		open('ja');
 		render(ScriptsPage, { props: { rest: '' }, context: ctx.context });
 		expect(await screen.findByRole('link', { name: 'Katakana' })).toBeTruthy();
-		expect(screen.getByRole('button', { name: 'あ, a, Not seen yet' })).toBeTruthy();
+		expect(screen.getByRole('button', { name: 'あ, a, Not studied' })).toBeTruthy();
 		expect(screen.getByRole('heading', { name: 'With dakuten' })).toBeTruthy();
-		for (const mode of ['Recognise', 'Recall', 'Read', 'Type']) expect(screen.getByRole('link', { name: mode })).toBeTruthy();
+		for (const mode of ['Recognise', 'Recall', 'Read', 'Type']) expect(screen.getByRole('link', { name: new RegExp(`^${mode}`) })).toBeTruthy();
 		expect(primaryActions(document.body)).toHaveLength(1);
 	});
 
 	it('marks what the event log says is known', async () => {
 		open('ja', known('hiragana:あ'));
 		render(ScriptsPage, { props: { rest: '' }, context: ctx.context });
-		expect(await screen.findByRole('button', { name: /^あ, a, Known/ })).toBeTruthy();
-		expect(screen.getByText('1 / 104')).toBeTruthy();
+		expect(await screen.findByRole('button', { name: /^あ, a, Young/ })).toBeTruthy();
+		expect(screen.getByText('1 of 104 known')).toBeTruthy();
 	});
 
 	it('shows the katakana chart by its route', async () => {
 		open('ja');
 		render(ScriptsPage, { props: { rest: 'katakana' }, context: ctx.context });
-		expect(await screen.findByRole('button', { name: 'ア, a, Not seen yet' })).toBeTruthy();
+		expect(await screen.findByRole('button', { name: 'ア, a, Not studied' })).toBeTruthy();
 	});
 
 	it('opens the detail of a cell', async () => {
 		open('ru');
 		render(ScriptsPage, { props: { rest: '' }, context: ctx.context });
 		await fireEvent.click(await screen.findByRole('button', { name: /^Р, r/ }));
-		expect(screen.getByText('Keyboard key: H')).toBeTruthy();
-		expect(screen.getByText('Looks like a Latin letter but sounds different.')).toBeTruthy();
+		// The letter opens in a sheet (#360 ScriptsLetter board).
+		const sheet = await screen.findByRole('dialog', { name: 'Р' });
+		expect(within(sheet).getByText('On the keyboard').closest('.row')?.textContent).toContain('H');
+		expect(within(sheet).getByText('Looks like a Latin letter but sounds different.')).toBeTruthy();
 	});
 
 	it('Korean shows the Hangul chart and the syllable builder', async () => {
 		open('ko');
 		render(ScriptsPage, { props: { rest: '' }, context: ctx.context });
-		expect(await screen.findByRole('heading', { name: 'Build a syllable' })).toBeTruthy();
-		expect(screen.getByText('Reads as ga')).toBeTruthy();
+		// The syllable builder is its own page (#360 HangulBuild board).
+		expect((await screen.findByRole('link', { name: /^Build a syllable/ })).getAttribute('href')).toBe('/scripts/hangul/build');
 		expect(screen.queryByRole('link', { name: 'Katakana' })).toBeNull();
+	});
+
+	it('builds a Hangul syllable on its own page from grids of jamo', async () => {
+		open('ko');
+		render(ScriptsPage, { props: { rest: 'hangul/build' }, context: ctx.context });
+		expect(await screen.findByRole('heading', { level: 1, name: 'Build a syllable' })).toBeTruthy();
+		expect(await screen.findByText('Reads as ga')).toBeTruthy();
+		await fireEvent.click(within(screen.getByRole('radiogroup', { name: 'First consonant' })).getByRole('radio', { name: 'ㅎ' }));
+		await fireEvent.click(within(screen.getByRole('radiogroup', { name: 'Final consonant' })).getByRole('radio', { name: 'ㄴ' }));
+		expect(screen.getByText('Reads as han')).toBeTruthy();
+		expect(screen.getByRole('link', { name: 'Back' }).getAttribute('href')).toBe('/scripts/hangul');
 	});
 
 	it('offers nothing for a language without a writing system', async () => {
@@ -125,7 +138,7 @@ describe('a practice round', () => {
 			expect(s).not.toBe(first);
 			return s;
 		});
-		const wrong = screen.getAllByRole('button').find((b) => b.classList.contains('option') && b.textContent !== romanOf(second))!;
+		const wrong = screen.getAllByRole('button').find((b) => b.classList.contains('choice') && b.textContent?.trim() !== romanOf(second))!;
 		await fireEvent.click(wrong);
 		expect(await screen.findByText(`Not quite. The answer is ${romanOf(second)}.`)).toBeTruthy();
 		expect(post.mock.calls[1][0][0]).toMatchObject({ payload: { item: `hiragana:${second}`, ok: false } });
@@ -159,7 +172,7 @@ describe('a practice round', () => {
 		const { container } = render(ScriptsPage, { props: { rest: 'cyrillic/practice/recall' }, context: ctx.context });
 		for (let n = 0; n < 10; n++) {
 			const options = await waitFor(() => {
-				const list = [...container.querySelectorAll<HTMLButtonElement>('.option')];
+				const list = [...container.querySelectorAll<HTMLButtonElement>('.choice-grid .choice')];
 				expect(list.length).toBe(4);
 				return list;
 			});
@@ -195,14 +208,14 @@ describe('the kana trainer with romaji hidden (#284)', () => {
 	it('the chart has no romaji labels, a tap shows the romaji, and the romaji-answer modes are gone', async () => {
 		openHidden();
 		const { container } = render(ScriptsPage, { props: { rest: '' }, context: ctx.context });
-		const cell = await screen.findByRole('button', { name: 'あ, Not seen yet' });
+		const cell = await screen.findByRole('button', { name: 'あ, Not studied' });
 		expect(container.querySelector('.cell .roman')).toBeNull();
-		expect(screen.queryByRole('link', { name: 'Recognise' })).toBeNull();
-		expect(screen.queryByRole('link', { name: 'Read' })).toBeNull();
-		expect(screen.getByRole('link', { name: 'Recall' })).toBeTruthy();
+		expect(screen.queryByRole('link', { name: /^Recognise/ })).toBeNull();
+		expect(screen.queryByRole('link', { name: /^Read/ })).toBeNull();
+		expect(screen.getByRole('link', { name: /^Recall/ })).toBeTruthy();
 		expect(screen.getByTestId('romaji-hidden')).toBeTruthy();
 		await fireEvent.click(cell);
-		expect(container.querySelector('.detail .sound')?.textContent).toBe('a');
+		expect((await screen.findByRole('dialog')).querySelector('.sound')?.textContent).toBe('a');
 	});
 
 	it('a Recall prompt is the sound, with the romaji behind a hint', async () => {
@@ -219,6 +232,6 @@ describe('the kana trainer with romaji hidden (#284)', () => {
 		const { container } = render(ScriptsPage, { props: { rest: 'hiragana/practice/recognise' }, context: ctx.context });
 		expect(await screen.findByTestId('romaji-hidden')).toBeTruthy();
 		expect(container.querySelector('.run')).not.toBeNull();
-		expect(container.querySelector('.options')).toBeNull();
+		expect(container.querySelector('.choice-grid')).toBeNull();
 	});
 });

@@ -25,7 +25,7 @@ type watchOutAnswer struct {
 // journal.WatchOutItems with the rest counted in more. Computed on read;
 // nothing is stored. An unknown point is 404 not_found; a point of another
 // language than the workspace's has no items.
-func (s *server) handleJournalWatchOut(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleJournalWatchOut(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return

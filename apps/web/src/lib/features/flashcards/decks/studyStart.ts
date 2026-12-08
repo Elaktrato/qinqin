@@ -3,11 +3,11 @@
 // orders. The saved setup itself is never changed; only the tab's running
 // session (session.ts) is written.
 
-import { enabledKinds, type DeckSettings } from '$lib/studycore/deckSettings';
+import { enabledKinds, type DeckSettings } from '#lib/studycore/deckSettings.ts';
 import { newSessionSeed, type StudySessionConfig } from '../session/session';
 import { setupKinds, setupSessionConfig, type StudySetup } from '../setup/setup';
 import type { StudySetups } from '../setup/setupStore.svelte';
-import { OPT_IN_KINDS, type OptInKind, type StudyCardKind } from '$lib/studycore/types';
+import { OPT_IN_KINDS, type OptInKind, type StudyCardKind } from '#lib/studycore/types.ts';
 
 /**
  * loadedSetup: the workspace's saved setup once the server answered in this

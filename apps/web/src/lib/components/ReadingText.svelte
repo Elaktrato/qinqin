@@ -3,11 +3,11 @@
 	// reading's own (zh-Latn-pinyin, zh-Bopo, ja, ja-Latn) so it is read in the right voice.
 	// Hidden romanisation (#284): a reading of a type the workspace hides renders nothing, unless `reveal` (the
 	// romanisation hint the learner asked for).
-	import { readingLabel } from '$lib/languages/format';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import ToneText from '$lib/aids/ToneText.svelte';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { readingLang } from '$lib/i18n/lang';
+	import { readingLabel } from '#lib/languages/format.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import ToneText from '#lib/aids/ToneText.svelte';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { readingLang } from '#lib/i18n/lang.ts';
 
 	let {
 		type,

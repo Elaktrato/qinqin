@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { useSession } from '$lib/context/context';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 	import { readStarterSettings, starterPatch, starterProfile, type StarterSettings } from './starter';
-	import Section from '$lib/ui/Section.svelte';
-	import Select from '$lib/ui/Select.svelte';
+	import Section from '#lib/ui/Section.svelte';
+	import Select from '#lib/ui/Select.svelte';
 	import StarterAdd from './StarterAdd.svelte';
 
 	// Settings > Study: Starter mode (#214). On or off per workspace; whether it covers only the Starter words or every

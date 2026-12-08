@@ -1,7 +1,7 @@
 // The emulator check of #283: no window title ("qinqin") or action bar above the web app. Pure, so it is
 // unit-tested (chrome.test.mjs); the driver feeds it a `uiautomator dump` and `dumpsys window`.
 //
-// Where the WebView may start: Capacitor 8's SystemBars plugin lets the page paint under the status bar (WebView at
+// Where the WebView may start: Capacitor's SystemBars plugin lets the page paint under the status bar (WebView at
 // y = 0, the page clears the bars with env(safe-area-inset-*)) only on WebView 140+ with `viewport-fit=cover`
 // (both of our pages have it); on an older WebView it pads the window by the system bar insets, so the WebView
 // starts right under the status bar (Chromium bug 40699457). Either is right. A window title adds its height

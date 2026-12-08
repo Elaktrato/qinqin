@@ -16,7 +16,8 @@ This page is for people writing a client or a script (the web app is the referen
 
 ## Authentication
 
-Send `Authorization: Bearer <token>`.
+Send `Authorization: Bearer <token>`. (The web app instead signs in with an `HttpOnly` session cookie and sends the
+session's key in `X-Qinqin-Csrf`; that mode is for the web app only. Contract `auth/session-cookie.json`.)
 
 1. `GET /api/auth/options` (public, never cached) tells the client what the sign-in page may offer: registration mode, email policy, whether password reset and emailed-code sign-in exist, and the minimum password length.
 2. `POST /api/auth/login` with `{username, password, deviceName?}` answers `{"status": "ok" | "password_change_required", "token", "user"}`. Both statuses carry a usable token. The token is 64 hex characters, shown once; store it in secure storage and never log it. `deviceName` (max 64 characters) names the session in the session list.
@@ -70,7 +71,7 @@ Start with `docs/contracts/overview.md` (the read order, device-local state and 
 | Area | Folders |
 |---|---|
 | Sign-in and accounts | `auth/` (sessions, errors, two-step sign-in, invites, reset links, access tokens, throttling, profile pictures) |
-| Sync and shared data | `sync/` (the paged pull and the push answer), `packages/` (data packages), `events/` (the event envelope and payloads), `study/` (typed study rows), `settings/`, `overlays/` (a user's edits of entries) |
+| Sync and shared data | `sync/` (the paged pull and the push answer), `dictionary/` (the dictionary answers: search, lookup, the entry), `packages/` (data packages), `events/` (the event envelope and payloads), `study/` (typed study rows), `settings/`, `overlays/` (a user's edits of entries) |
 | Studying | `study-day/` (the learner's day and time zone), `scheduler/` (FSRS, vacation, limits), `cards/`, `decks/`, `levels/`, `frequency/`, `goals/`, `milestones/`, `weekly/`, `stats/`, `radicals/` |
 | Reading and writing | `reader/` (display settings, furigana), `library/` (books, bookmarks, highlights), `journal/`, `notes/`, `lookups/` |
 | Appearance and text | `themes/`, `fonts/`, `i18n/` |

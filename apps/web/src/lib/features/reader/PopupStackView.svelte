@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { PHONE_MEDIA_QUERY } from '$lib/frame/breakpoint';
+	import { PHONE_MEDIA_QUERY } from '#lib/frame/breakpoint.ts';
 	import LookupSheet from './LookupSheet.svelte';
 	import PopupFrameView from './PopupFrameView.svelte';
 	import type { HighlightActions } from './highlightUi';

@@ -6,7 +6,7 @@ import { ulid } from './api';
 import type { Learner } from './fixtures';
 
 export interface CardSpec {
-	kind: 'vocab' | 'reverse' | 'listening' | 'dictation';
+	kind: 'vocab' | 'reverse' | 'listening' | 'dictation' | 'speaking';
 	written: string;
 	/** Days ago of one earlier review graded Easy (not due today; buries nothing today). */
 	reviewedDaysAgo?: number;
@@ -70,7 +70,7 @@ export async function addCards(learner: Learner, language: string, cards: CardSp
  * the page's first pull sees them; with `deckSettings`, the general deck's
  * settings too (pushed with the cards, they may land a second later).
  */
-async function settled(learner: Learner, ws: number, cardIds: string[], deckSettings: boolean): Promise<void> {
+export async function settled(learner: Learner, ws: number, cardIds: string[], deckSettings: boolean): Promise<void> {
 	const deadline = Date.now() + 5000;
 	for (;;) {
 		const page = await learner.api.get<{

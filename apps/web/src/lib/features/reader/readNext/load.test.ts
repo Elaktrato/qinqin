@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import suggest from '../../../../../../../docs/contracts/readnext/suggest.json';
-import type { CourseState } from '$lib/studycore/courseProgress';
+import type { CourseState } from '#lib/studycore/courseProgress.ts';
 import { decodeReadNext } from './api';
 import { keepCourseTexts, knownIds, openReadingUnits } from './load';
 

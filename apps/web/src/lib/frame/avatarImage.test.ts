@@ -29,6 +29,6 @@ describe('avatarSrc', () => {
 	});
 
 	it('has a drawn size for every avatar size', () => {
-		expect(AVATAR_PX).toEqual({ m: 28, l: 36, xl: 96 });
+		expect(AVATAR_PX).toEqual({ xs: 26, s: 28, m: 32, l: 36, xl: 52, xxl: 96 });
 	});
 });

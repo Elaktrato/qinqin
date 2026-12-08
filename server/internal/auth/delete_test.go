@@ -70,6 +70,7 @@ var seedSQL = map[string][]string{
 	"oidc_links": {`INSERT OR IGNORE INTO oidc_providers (id, slug, name, issuer, client_id, created_at, updated_at) VALUES (900, 'seed', 'Seed', 'https://id.example.org', 'c', 't', 't')`,
 		`INSERT INTO oidc_links (user_id, provider_id, subject, created_at) VALUES (?1, 900, 'sub-' || ?1, 't')`},
 	"auth_challenges": {`INSERT INTO auth_challenges (token_hash, kind, user_id, expires_at, created_at) VALUES ('ch' || ?1, 'mfa', ?1, 't', 't')`},
+	"email_changes":   {`INSERT INTO email_changes (user_id, new_email, new_email_norm, old_email_norm, token_hash, created_at, expires_at) VALUES (?1, 'n@example.org', 'n@example.org', 'o@example.org', 'ec' || ?1, 't', 't')`},
 	"invites":         {`INSERT INTO invites (token_hash, max_uses, created_by, created_at) VALUES ('ih' || ?1, 1, ?1, 't')`},
 	// #313: a group per seeded user (a group is server data and stays), and the membership.
 	// #341: the durable last activity (a session's trigger may have written it
@@ -91,7 +92,12 @@ var seedSQL = map[string][]string{
 	"friend_requests": {`INSERT INTO friend_requests (user_id, target_id, label, created_at) SELECT ?1, MIN(id), 'x', 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},
 	"friends":         {`INSERT INTO friends (user_id, target_id, created_at) SELECT ?1, MIN(id), 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},
 	"friend_sharing":  {`INSERT INTO friend_sharing (user_id, streak, updated_at) VALUES (?1, 1, 't')`},
-	"friend_nudges":   {`INSERT INTO friend_nudges (user_id, target_id, kind, created_at) SELECT ?1, MIN(id), 'keepGoing', 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},
+	// #365: an item for the user from the first account, and the push state.
+	"notifications":     {`INSERT INTO notifications (user_id, kind, actor_id, dedupe, created_at) SELECT ?1, 'cheer', MIN(id), 'seed' || ?1, 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},
+	"notification_push": {`INSERT INTO notification_push (user_id, held) VALUES (?1, 1)`},
+	// #364: the user's profile.
+	"profiles":      {`INSERT INTO profiles (user_id, name, about, updated_at) VALUES (?1, 'n', 'a', 't')`},
+	"friend_nudges": {`INSERT INTO friend_nudges (user_id, target_id, kind, created_at) SELECT ?1, MIN(id), 'keepGoing', 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},
 	// #59: a share of the user's own (missing) entry with one target, a comment and a notice on it.
 	"journal_shares":         {`INSERT INTO journal_shares (user_id, workspace_id, entry_id, created_at) SELECT ?1, MIN(id), 'seed', 't' FROM workspaces WHERE user_id = ?1`},
 	"journal_share_targets":  {`INSERT INTO journal_share_targets (share_id, user_id, group_id, created_at) SELECT id, ?1, 1, 't' FROM journal_shares WHERE user_id = ?1`},
@@ -457,6 +463,14 @@ func TestExportAndRestoreDecisionsPerTable(t *testing.T) {
 			if tb.Export != auth.ExportRows || tb.Restore != auth.RestoreKeep {
 				t.Errorf("%s: exported for information, kept on restore", tb.Name)
 			}
+		case tb.Name == "profiles" || tb.Name == "friend_sharing" || tb.Name == "notifications":
+			// #364, #365: the profile, its audiences and the inbox are listed in
+			// account.json for information; a restore never writes them (what
+			// others see changes only by the person's own hand; the inbox names
+			// this server's people).
+			if tb.Export != auth.ExportRows || tb.Restore != auth.RestoreKeep {
+				t.Errorf("%s: exported for information, kept on restore", tb.Name)
+			}
 		case tb.Name == "library_deletions":
 			if tb.Export != auth.ExportSkip || tb.Restore != auth.RestoreDrop {
 				t.Errorf("library_deletions: skip export (sync bookkeeping), drop on restore")
@@ -652,5 +666,32 @@ func TestReenableRestartsInactivityClock(t *testing.T) {
 	}
 	if !clock.Valid || clock.String < "2026" || gone != 1 {
 		t.Errorf("after re-enabling: clock_from %v, state cleared %d", clock, gone)
+	}
+}
+
+// An inbox item whose other person is deleted goes with them (#365): the
+// deleted account must not stay named in someone else's inbox.
+func TestDeleteUserRemovesTheirItemsFromOthersInboxes(t *testing.T) {
+	sqlDB, users := usersFixture(t)
+	ctx := context.Background()
+	admin := mkUser(t, sqlDB, "alice", true)
+	a := mkUser(t, sqlDB, "doomed", false)
+	b := mkUser(t, sqlDB, "stays", false)
+	for _, q := range []string{
+		`INSERT INTO notifications (user_id, kind, actor_id, dedupe, created_at) VALUES (?2, 'cheer', ?1, 'cheer:a', 't')`,
+		`INSERT INTO notifications (user_id, kind, actor_id, dedupe, created_at) VALUES (?2, 'cheer', ?3, 'cheer:admin', 't')`,
+	} {
+		if _, err := sqlDB.Exec(q, a, b, admin); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := users.DeleteUser(ctx, admin, a, t.TempDir()); err != nil {
+		t.Fatal(err)
+	}
+	var mine, other int
+	sqlDB.QueryRow(`SELECT COUNT(*) FROM notifications WHERE actor_id = ?`, a).Scan(&mine)
+	sqlDB.QueryRow(`SELECT COUNT(*) FROM notifications WHERE user_id = ?`, b).Scan(&other)
+	if mine != 0 || other != 1 {
+		t.Errorf("after deleting the actor: %d of their items left, %d items of the other person (want 0 and 1)", mine, other)
 	}
 }

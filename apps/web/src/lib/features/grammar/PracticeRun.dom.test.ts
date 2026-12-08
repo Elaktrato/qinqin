@@ -1,8 +1,8 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('./lessonData', () => ({ loadDisplayLesson: vi.fn() }));
 vi.mock('./progress', () => ({
 	recordRun: vi.fn(async () => ({ best: 1, total: 1, completedAt: '2026-11-27T10:00:00Z', runs: 2 })),
@@ -29,7 +29,7 @@ vi.mock('./exercises', async (importOriginal) => ({
 
 import { loadDisplayLesson } from './lessonData';
 import { recordRun } from './progress';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import PracticeRun from './PracticeRun.svelte';
 
 let ctx: TestContext = testContext();
@@ -67,7 +67,7 @@ afterEach(() => {
 describe('grammar practice in the lighter look (#106)', () => {
 	it('has no primary before the answer, then Next is the one primary, then Retry', async () => {
 		render(PracticeRun, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
-		await screen.findByRole('heading', { name: 'The は particle' });
+		await screen.findByRole('heading', { name: /^The は particle/ });
 		expect(primaryActions(document.body)).toHaveLength(0);
 		await fireEvent.click(screen.getByRole('button', { name: '学生' }));
 		const next = await screen.findByRole('button', { name: 'Finish' });
@@ -80,7 +80,7 @@ describe('grammar practice in the lighter look (#106)', () => {
 
 	it('records the finished run as an event with the progress before it, and shows the best score (#277)', async () => {
 		render(PracticeRun, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
-		await screen.findByRole('heading', { name: 'The は particle' });
+		await screen.findByRole('heading', { name: /^The は particle/ });
 		await fireEvent.click(screen.getByRole('button', { name: '学生' }));
 		await fireEvent.click(await screen.findByRole('button', { name: 'Finish' }));
 		await screen.findByText('Best so far: 1/1');

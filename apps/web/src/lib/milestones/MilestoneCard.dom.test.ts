@@ -92,7 +92,7 @@ describe('MilestoneCard', () => {
 		expect(document.querySelectorAll('li')).toHaveLength(3);
 		expect(screen.getByText('and 11 more')).toBeTruthy();
 		const link = screen.getByRole('link', { name: 'See all milestones' });
-		expect(link.getAttribute('href')).toBe('/stats/week#milestones');
+		expect(link.getAttribute('href')).toBe('/stats/milestones');
 	});
 
 	it('summary without the history link: Stats switched off (#295)', () => {

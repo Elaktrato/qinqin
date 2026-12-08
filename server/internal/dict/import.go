@@ -14,6 +14,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/lang"
 	"qinqin/internal/model"
 	"qinqin/internal/pack"
@@ -88,7 +89,7 @@ func upsertDictionary(ctx context.Context, tx *sql.Tx, packID, name, version, la
 // them — and re-importing the pack revives both. An unknown or already
 // uninstalled dictionary returns ErrNotFound.
 func Uninstall(ctx context.Context, sqlDB *sql.DB, id int64) error {
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("uninstall dictionary %d: %w", id, err)
 	}

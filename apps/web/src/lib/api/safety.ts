@@ -1,5 +1,6 @@
 // Safety (#329, docs/contracts/safety/): the caller's blocked list, reports, warnings, and the moderation queues of
 // the server administrator and of a group's group admins.
+import type { Reauth } from '#lib/admin/reauth.ts';
 import { api } from './client';
 
 export interface NameRef {
@@ -92,7 +93,9 @@ export async function listReports(scope: ReportScope, status: 'open' | 'closed')
 	return Array.isArray(out?.reports) ? out.reports : [];
 }
 
-export async function actOnReport(scope: ReportScope, id: number, action: string, message = ''): Promise<Report> {
-	const out = await api<{ report: Report }>(`${queue(scope)}/${id}/actions`, { method: 'POST', body: { action, message } });
+/** Acts on a report; a server admin's suspend carries the re-authentication (#367, admin-reauth.json). */
+export async function actOnReport(scope: ReportScope, id: number, action: string, message = '', reauth?: Reauth): Promise<Report> {
+	const body = reauth && scope.kind === 'server' ? { action, message, ...reauth } : { action, message };
+	const out = await api<{ report: Report }>(`${queue(scope)}/${id}/actions`, { method: 'POST', body });
 	return out.report;
 }

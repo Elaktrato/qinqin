@@ -2,7 +2,7 @@
 // nothing), and the notebook replayed from those outcomes and the learner's marks. Pure; derived from the study
 // history like every schedule, nothing stored but the `notebook` mark events.
 
-import type { StudyEvent } from '$lib/events';
+import type { StudyEvent } from '#lib/events/index.ts';
 import { parseCourseEvent, type CourseEvent } from './courseProgress';
 import { isLearned } from './grammarReview';
 import { compareById, isValidReview } from './reviewOrder';

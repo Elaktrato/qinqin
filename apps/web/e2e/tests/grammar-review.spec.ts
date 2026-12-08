@@ -57,11 +57,12 @@ test('a learned grammar point comes back for review and its review is an event',
 	await learnPoint(learner);
 
 	await page.goto('/grammar');
-	await expect(page.getByText('1 grammar point to review')).toBeVisible();
-	await expect(page.getByText(/Due for review\s*·\s*learned/)).toBeVisible();
+	// The list (#360): Review with its count in the head, the row marked due.
+	await expect(page.getByRole('link', { name: 'Review 1' })).toBeVisible();
+	await expect(page.getByRole('link', { name: new RegExp(`${LESSON.title}.*due`) })).toBeVisible();
 	await expectNoSidewaysScroll(page, '/grammar (a point due)');
 
-	await page.getByRole('link', { name: 'Review now' }).tap();
+	await page.getByRole('link', { name: 'Review 1' }).tap();
 	await expect(page).toHaveURL(/\/grammar\/review$/);
 	await expect(page.getByRole('heading', { level: 1, name: 'Grammar review' })).toBeVisible();
 	await expect(page.getByRole('heading', { level: 2, name: LESSON.title })).toBeVisible();
@@ -86,12 +87,13 @@ test('a learned grammar point comes back for review and its review is an event',
 			{ point: 'e2e-grammar:wa', mode: 'review', score: 3, total: 3 }
 		]);
 
-	// Reviewed: no longer due; the page says when it comes back, and the row when it was last reviewed.
+	// Reviewed: no longer due; the point's page says when it comes back.
 	await page.getByRole('link', { name: 'Done' }).tap();
 	await expect(page).toHaveURL(/\/grammar$/);
-	await expect(page.getByText(/^Next review: /)).toBeVisible();
-	await expect(page.getByText(/·\s*last reviewed/)).toBeVisible();
-	await expect(page.getByRole('link', { name: 'Review now' })).toHaveCount(0);
+	await expect(page.getByRole('link', { name: /^Review \d/ })).toHaveCount(0);
+	await expect(page.getByRole('link', { name: new RegExp(`${LESSON.title}.*due`) })).toHaveCount(0);
+	await page.getByRole('link', { name: new RegExp(LESSON.title) }).tap();
+	await expect(page.getByText(/· next /)).toBeVisible();
 });
 
 test('a study session that includes grammar review runs the round after the cards', async ({ page, learner }) => {
@@ -101,10 +103,11 @@ test('a study session that includes grammar review runs the round after the card
 	await page.getByRole('region', { name: 'Flashcards' }).getByRole('link', { name: 'Study' }).tap();
 	const modal = page.getByRole('dialog', { name: 'Study' });
 	// No card at all: only the grammar point is due once the setup includes it.
-	const chip = modal.getByRole('checkbox', { name: 'Grammar review · 1' });
+	const chip = modal.getByRole('switch', { name: /^Grammar review/ });
 	await expect(chip).toBeEnabled();
-	await chip.check();
-	const start = modal.getByRole('button', { name: 'Start studying' });
+	await expect(chip).toContainText('1');
+	await chip.tap();
+	const start = modal.getByRole('button', { name: /^Start · / });
 	await expect(start).toBeEnabled();
 	await expectNoSidewaysScroll(page, 'the study modal with grammar review');
 	await start.tap();
@@ -114,8 +117,10 @@ test('a study session that includes grammar review runs the round after the card
 		await page.getByRole('button', { name: focus, exact: true }).tap();
 		await page.getByRole('button', { name: i === 2 ? 'Finish' : 'Next' }).tap();
 	}
-	await expect(page.getByText('Session complete')).toBeVisible();
-	await expect(page.getByRole('list', { name: 'XP by card type' })).toContainText('Grammar +20');
+	await expect(page.getByText('Done for now')).toBeVisible();
+	await expect(page.getByText('1 grammar point reviewed')).toBeVisible();
+	// The grammar run's 20 XP (and the day's bonus when it is the first study today).
+	await expect(page.locator('.session-done .xp')).toHaveText(/^\+(20|30) XP/);
 	await expectNoSidewaysScroll(page, 'the session summary with grammar');
 	await expect
 		.poll(async () => (await learner.api.events(learner.workspaces.ja)).filter((e) => e.type === 'grammar' && (e.payload as { mode: string }).mode === 'review').length)

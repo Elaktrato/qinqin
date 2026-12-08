@@ -11,6 +11,7 @@ import (
 	"slices"
 	"strings"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
 )
 
@@ -78,7 +79,7 @@ func Import(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, storeDir string) (
 	}
 
 	old := map[blobKey]bool{}
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return ImportResult{}, fmt.Errorf("import audio %s: %w", m.ID, err)
 	}
@@ -87,7 +88,7 @@ func Import(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, storeDir string) (
 	for i, c := range clips {
 		want[i] = clipRow{c.row.Kind, c.row.Form, c.key, c.cf.sha, c.cf.ext, c.cf.size, c.row.License, c.row.Attribution, c.row.Source}
 	}
-	have, err := packClips(ctx, tx, m.ID)
+	have, err := packClips(ctx, tx.Tx, m.ID)
 	if err != nil {
 		return ImportResult{}, fmt.Errorf("import audio %s: %w", m.ID, err)
 	}

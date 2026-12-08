@@ -17,6 +17,8 @@ export const repoRoot = resolve(webRoot, '..', '..');
 export const fixturePacks = resolve(here, '..', 'fixtures', 'packs');
 /** A small images pack only the offline pictures spec installs (#274). */
 export const fixtureImages = resolve(here, '..', 'fixtures', 'images');
+/** A small pitch-accent pack (#281) only the pitch-accent spec installs. */
+export const fixturePitch = resolve(here, '..', 'fixtures', 'pitch');
 /** A small JMdict-format pack of verbs and adjectives only the conjugation spec installs (#178). */
 export const fixtureConjugation = resolve(here, '..', 'fixtures', 'conjugation');
 /** Small CC-CEDICT and JMdict packs of nouns only the measure-word and counter spec installs (#179). */
@@ -99,13 +101,14 @@ export function serverEnv(packs: string): NodeJS.ProcessEnv {
 /**
  * makeTemplate seeds the fixture packs into a fresh data directory and adds
  * the admin. Takes well under a second (the full first-start seed takes minutes).
+ * `packs` are other pack roots to seed instead, in order (the README gallery's bundled packs, e2e/readme).
  */
-export function makeTemplate(bin: string, work: string): string {
+export function makeTemplate(bin: string, work: string, packs: string[] = [fixturePacks]): string {
 	const data = join(work, 'template');
-	const packs = join(work, 'no-packs');
-	mkdirSync(packs, { recursive: true });
-	const env = serverEnv(packs);
-	execFileSync(bin, ['seed', '--data', data, '--packs', fixturePacks], { env, stdio: 'pipe' });
+	const noPacks = join(work, 'no-packs');
+	mkdirSync(noPacks, { recursive: true });
+	const env = serverEnv(noPacks);
+	for (const root of packs) execFileSync(bin, ['seed', '--data', data, '--packs', root], { env, stdio: 'pipe' });
 	execFileSync(bin, ['adduser', '--data', data, '--username', ADMIN.username, '--admin'], {
 		env: { ...env, QINQIN_PASSWORD: ADMIN.password },
 		stdio: 'pipe'

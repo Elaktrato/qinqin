@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { InviteDto } from '$lib/api/adminSettings';
+import type { InviteDto } from '#lib/api/adminSettings.ts';
 import { EXPIRY_CHOICES, inviteLink, invitePayload, inviteRows, stateLabel } from './invitesView';
 
 describe('invites view', () => {

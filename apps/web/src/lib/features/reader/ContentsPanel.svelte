@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 
 	// The reader rail's Contents panel (design §9 "Reader"): the book's
 	// chapters as links, the open one marked aria-current="page" with an

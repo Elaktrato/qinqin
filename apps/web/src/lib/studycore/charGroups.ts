@@ -3,11 +3,12 @@
 // per-glyph mastery becomes one state per cell. A cell shares its score
 // with its variant forms (a card written 愛 lights 爱), taking the maximum.
 
-import type { CharRow, Scheme } from '$lib/api/types';
-import { t, type MessageKey } from '$lib/i18n';
-import { MASTERY_THRESHOLD, stageOf, type CharMastery, type MasteryStage } from './mastery';
+import type { CharRow, Scheme } from '#lib/api/types.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
+import { MASTERY_THRESHOLD, type CharMastery } from './mastery';
+import { charStage, type Stage } from '#lib/stages/stages.ts';
 
-export type Stage = MasteryStage;
+export type { Stage };
 
 // Re-exported from mastery.ts, the single source of the `learned` edge.
 export { MASTERY_THRESHOLD };
@@ -219,19 +220,6 @@ export interface SchemeLevelMembers {
 	chars: ReadonlySet<string>;
 }
 
-/**
- * variantFormCount counts the rows of a scheme section whose own glyph is
- * not a member of the level: they sit there through a variant form (a
- * traditional form of a listed simplified character), so the section is
- * larger than the level's list.
- */
-export function variantFormCount(chars: readonly CharRow[], levelChars: ReadonlySet<string> | undefined): number {
-	if (levelChars === undefined) return 0;
-	let n = 0;
-	for (const row of chars) if (!levelChars.has(row.c)) n += 1;
-	return n;
-}
-
 function schemeSlotter(members: readonly SchemeLevelMembers[] | undefined): (row: CharRow) => Slot {
 	const levels = (members ?? []).map((level, index) => ({
 		slot: { id: `level-${level.levelId}`, label: level.name, rank: index } satisfies Slot,
@@ -336,13 +324,13 @@ export function cellStates(
 			}
 		}
 		const paused = reviewedCards > 0 && suspended === reviewedCards;
-		return { char: row, score, stage: stageOf(score), reviewedCards, ...(paused ? { paused: true as const } : {}) };
+		return { char: row, score, stage: charStage(score), reviewedCards, ...(paused ? { paused: true as const } : {}) };
 	});
 }
 
 /** sectionStats counts a section's cells per stage and those learned. */
 export function sectionStats(cells: readonly CellState[]): SectionStats {
-	const byStage: Record<Stage, number> = { unknown: 0, fresh: 0, learning: 0, mature: 0, learned: 0 };
+	const byStage: Record<Stage, number> = { none: 0, new: 0, learning: 0, young: 0, mature: 0, mastered: 0 };
 	let learned = 0;
 	for (const cell of cells) {
 		byStage[cell.stage] += 1;
@@ -390,11 +378,11 @@ function haystackOf(row: CharRow): string {
 function matchesStage(cell: CellState, filter: StageFilter): boolean {
 	switch (filter) {
 		case 'not-started':
-			return cell.stage === 'unknown';
+			return cell.stage === 'none';
 		case 'learning':
-			return cell.stage !== 'unknown' && cell.stage !== 'learned';
+			return cell.stage !== 'none' && cell.stage !== 'mastered';
 		case 'learned':
-			return cell.stage === 'learned';
+			return cell.stage === 'mastered';
 		default:
 			return true;
 	}

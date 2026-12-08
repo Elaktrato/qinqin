@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { formatDate, formatNumber } from '$lib/i18n/format';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDate, formatNumber } from '#lib/i18n/format.ts';
 	import type { Fit } from '../fsrs/evaluate';
 	import type { ApplyCheck, Preview } from '../fsrs/preview';
-	import { Button, Section } from '$lib/ui';
+	import { Button, Section } from '#lib/ui/index.ts';
 
 	let {
 		preview,

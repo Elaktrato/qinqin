@@ -41,7 +41,7 @@ test('a book sentence becomes a Read the sentence card, studied with its AI tran
 	await expect(page.getByText(SENTENCE)).toBeVisible();
 	await tapIn(page, SENTENCE, '水');
 	const sheet = page.getByRole('dialog', { name: /水/ });
-	await expect(sheet.getByText('In study')).toBeVisible();
+	await expect(sheet.getByRole('button', { name: '水 is in study' })).toBeVisible();
 	const make = sheet.getByRole('button', { name: 'Make a Read the sentence card of the sentence with 水' });
 	await expect(make).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the reader sheet with Reading card');
@@ -50,7 +50,7 @@ test('a book sentence becomes a Read the sentence card, studied with its AI tran
 	await expect.poll(async () => (await readCards(learner)).map((c) => c.entryId)).toEqual([entryId]);
 
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: 'Start studying' }).click();
+	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 	const card = page.getByRole('article', { name: /^Read the sentence card/ });
 	await expect(card.getByText(SENTENCE, { exact: true })).toBeVisible();

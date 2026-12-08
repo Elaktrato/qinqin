@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/dbx"
 )
 
 // ActorName labels the policy's own audit rows (ActorID 0).
@@ -16,11 +17,6 @@ const ActorName = "inactivity policy"
 
 // ErrUnknownGroup: an exempt group that does not exist.
 var ErrUnknownGroup = errors.New("inactivity: unknown group")
-
-type querier interface {
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}
 
 // stamp is the timestamp convention of every write (RFC 3339, UTC, seconds).
 func stamp(t time.Time) string { return t.UTC().Format(time.RFC3339) }
@@ -42,7 +38,7 @@ func parsePtr(s sql.NullString) *time.Time {
 }
 
 // Load reads the stored policy with its exempt groups.
-func Load(ctx context.Context, q querier) (Policy, error) {
+func Load(ctx context.Context, q dbx.Querier) (Policy, error) {
 	var p Policy
 	var enabled, tokens int
 	var enabledAt sql.NullString
@@ -170,7 +166,7 @@ type row struct {
 
 // MailState is whether warnings can go at all: a mail server is set up and
 // the server's email policy is not off.
-func MailState(ctx context.Context, q querier, configured bool) (bool, error) {
+func MailState(ctx context.Context, q dbx.Querier, configured bool) (bool, error) {
 	if !configured {
 		return false, nil
 	}
@@ -194,7 +190,7 @@ const accountSelect = `
 
 // accounts reads the accounts (all, or the one with id when id > 0) as the
 // planner sees them at now; mailOK says whether warnings can go at all.
-func accounts(ctx context.Context, q querier, now time.Time, mailOK bool, id int64) ([]row, error) {
+func accounts(ctx context.Context, q dbx.Querier, now time.Time, mailOK bool, id int64) ([]row, error) {
 	query, args := accountSelect+` ORDER BY u.id`, []any{stamp(now)}
 	if id > 0 {
 		query, args = accountSelect+` WHERE u.id = ?2`, append(args, id)

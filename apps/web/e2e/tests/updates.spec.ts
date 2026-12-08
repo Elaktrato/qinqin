@@ -3,13 +3,15 @@
 // fake servers in the Go tests; the real providers are on the plan's local follow-up.
 
 import { expect, test } from '../support/fixtures';
+import { signInPage } from '../support/api';
+import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
 test('an administrator sees the update provider of the server', async ({ page, admin }) => {
-	await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
+	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	await page.goto('/settings?tab=admin&section=updates');
 	await expect(page.getByRole('heading', { name: msg('admin.update.apply.title') })).toBeVisible();
 	await expect(page.getByText(msg('admin.update.apply.provider.manual'))).toBeVisible();

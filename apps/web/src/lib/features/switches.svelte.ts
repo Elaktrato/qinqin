@@ -2,7 +2,7 @@
 // one per session (record 0009): one fetch feeds the shell nav, the feature
 // pages, the widgets and Settings → Features.
 
-import type { Api } from '$lib/context/deps';
+import type { Api } from '#lib/context/deps.ts';
 
 /** One user's switch of one core feature; updatedAt is null while never set (on). */
 export interface FeatureSwitch {

@@ -56,14 +56,29 @@ func importJSONDict(t *testing.T, s *server, id, language string) {
 	}
 }
 
+// runBuilder runs b until the test ends. Its cleanup stops the builder and
+// waits until Run returned, so a build still running cannot write to the
+// database the test closes next, or log after the test ended.
+func runBuilder(t *testing.T, b *datapkg.Builder) {
+	t.Helper()
+	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		b.Run(ctx)
+	}()
+	t.Cleanup(func() {
+		cancel()
+		<-done
+	})
+}
+
 func newPkgWorld(t *testing.T) pkgWorld {
 	t.Helper()
 	s, h, _, a, sqlDB := newGateServerFresh(t)
 	s.limits = newAuthLimits(walkPolicy())
 	b := datapkg.NewBuilder(datapkg.Registry{DB: sqlDB, Dir: filepath.Join(t.TempDir(), "packages")}, t.Logf)
-	ctx, cancel := context.WithCancel(context.Background())
-	t.Cleanup(cancel)
-	go b.Run(ctx)
+	runBuilder(t, b)
 	s.packages = b
 	importJSONDict(t, s, "es-test", "es")
 	importJSONDict(t, s, "zh-test", "zh")
@@ -391,7 +406,9 @@ func TestPackageDownloadsAreLimitedPerUser(t *testing.T) {
 	w := newPkgWorld(t)
 	url := "/api/packages/lexicon.es/1"
 	// Two downloads of gate-user are running.
-	if !w.s.downloads.acquire(w.user1) || !w.s.downloads.acquire(w.user1) {
+	release1, ok1 := w.s.dictArea.downloads.acquire(w.user1, maxDownloadsPerUser)
+	release2, ok2 := w.s.dictArea.downloads.acquire(w.user1, maxDownloadsPerUser)
+	if !ok1 || !ok2 {
 		t.Fatal("the first two slots must be free")
 	}
 	rec := w.get(t, url, w.a.user, nil)
@@ -411,12 +428,12 @@ func TestPackageDownloadsAreLimitedPerUser(t *testing.T) {
 	if rec := w.get(t, "/api/packages", w.a.user, nil); rec.Code != 200 {
 		t.Errorf("catalogue while downloads run: %d", rec.Code)
 	}
-	w.s.downloads.release(w.user1)
+	release1()
 	if rec := w.get(t, url, w.a.user, nil); rec.Code != 200 {
 		t.Errorf("after one finished: %d %s", rec.Code, rec.Body)
 	}
 	// A finished (or refused) download gives its slot back.
-	w.s.downloads.release(w.user1)
+	release2()
 	for i := 0; i < 3; i++ {
 		if rec := w.get(t, url, w.a.user, nil); rec.Code != 200 {
 			t.Errorf("sequential download %d: %d", i, rec.Code)
@@ -425,7 +442,7 @@ func TestPackageDownloadsAreLimitedPerUser(t *testing.T) {
 	if rec := w.get(t, "/api/packages/lexicon.es/1", w.a.user, map[string]string{"Range": "bytes=999999999-"}); rec.Code != 416 {
 		t.Errorf("unsatisfiable range: %d", rec.Code)
 	}
-	if n := w.s.downloads.count(w.user1); n != 0 {
+	if n := w.s.dictArea.downloads.count(w.user1); n != 0 {
 		t.Errorf("%d slots still held", n)
 	}
 }

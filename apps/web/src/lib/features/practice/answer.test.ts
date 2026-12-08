@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseDrillAnswer } from '$lib/studycore/drills';
+import { parseDrillAnswer } from '#lib/studycore/drills.ts';
 import { answerEvent, roundResult } from './answer';
 
 describe('answerEvent', () => {

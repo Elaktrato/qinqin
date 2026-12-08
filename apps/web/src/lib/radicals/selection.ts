@@ -1,6 +1,6 @@
 // Edits of a radical lookup selection and the page's labels. Pure; the
 // /search/parts page and the entry page only wire these up.
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import { radicalChar, radicalForms, radicalNumber, radicalsListing } from './kangxi';
 import type { Selection } from './lookup';
 import { MAX_PARTS, partsHref } from './url';

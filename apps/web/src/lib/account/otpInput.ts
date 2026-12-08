@@ -1,8 +1,8 @@
 // The one-time-code field of the sign-in steps: what to strip, what
 // attributes to set, and the sentences for a refused code. Pure.
 
-import { API_ERROR_KEYS, apiErrorText } from '$lib/api/apiErrors';
-import { t } from '$lib/i18n';
+import { API_ERROR_KEYS, apiErrorText } from '#lib/api/apiErrors.ts';
+import { t } from '#lib/i18n/index.ts';
 import type { MfaMethod } from './loginFlow';
 
 export interface OtpAttrs {

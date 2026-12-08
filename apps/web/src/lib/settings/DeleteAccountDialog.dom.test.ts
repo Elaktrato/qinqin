@@ -1,13 +1,13 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/account', () => ({ accountDeletionPreview: vi.fn(), deleteAccount: vi.fn() }));
-vi.mock('$lib/api/backup', () => ({ downloadMyData: vi.fn() }));
+vi.mock('#lib/api/account.ts', () => ({ accountDeletionPreview: vi.fn(), deleteAccount: vi.fn() }));
+vi.mock('#lib/api/backup.ts', () => ({ downloadMyData: vi.fn() }));
 
-import { accountDeletionPreview, deleteAccount } from '$lib/api/account';
-import { ApiError } from '$lib/api/client';
-import { deferred, escape, pressEnter } from '$lib/ui/testing/dialogForm';
+import { accountDeletionPreview, deleteAccount } from '#lib/api/account.ts';
+import { ApiError } from '#lib/api/client.ts';
+import { deferred, escape, pressEnter } from '#lib/ui/testing/dialogForm.ts';
 import DeleteAccountDialog from './DeleteAccountDialog.svelte';
 
 let ctx: TestContext = testContext();
@@ -44,12 +44,13 @@ afterEach(() => {
 });
 
 describe('DeleteAccountDialog', () => {
-	it('password and confirmation are Field underlines; the confirm is a danger primary', () => {
+	it('password and confirmation are Field underlines; the confirm is red text, not a big red button (#366)', () => {
 		const f = setup();
 		expect(f.password.closest('.field')).toBeTruthy();
 		expect(f.typed.closest('.field')).toBeTruthy();
 		expect(f.submit.className).toContain('danger');
-		expect(f.submit.className).toContain('primary');
+		expect(f.submit.className).toContain('plain');
+		expect(f.submit.className).not.toContain('primary');
 	});
 
 	it('starts in the password field, described by what goes', () => {

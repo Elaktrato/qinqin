@@ -60,6 +60,8 @@ type mailOpts struct {
 	authPolicy *api.AuthPolicy
 	configure  bool // save settings through the admin route
 	apiOpts    []api.Option
+	// apiOptsDB adds options that need the database (an AI service).
+	apiOptsDB func(*sql.DB) []api.Option
 }
 
 func newMailEnv(t *testing.T, o mailOpts) *mailEnv {
@@ -82,10 +84,16 @@ func newMailEnv(t *testing.T, o mailOpts) *mailEnv {
 	}
 	svc := &mail.Service{Store: store, Secret: state, Policy: policy, RootCAs: fake.RootCAs(), Timeout: 5 * time.Second}
 	workerCtx, stopWorker := context.WithCancel(context.Background())
-	go svc.Run(workerCtx)
-	t.Cleanup(stopWorker)
+	workerDone := make(chan struct{})
+	go func() { defer close(workerDone); svc.Run(workerCtx) }()
+	// Wait for the worker to stop before the database and its temporary folder go: a mail still being written when
+	// the test ends left files behind ("TempDir RemoveAll cleanup: directory not empty").
+	t.Cleanup(func() { stopWorker(); <-workerDone })
 	clk := &testClock{t: time.Now()}
 	opts := append([]api.Option{api.WithMail(svc), api.WithClock(clk.now)}, o.apiOpts...)
+	if o.apiOptsDB != nil {
+		opts = append(opts, o.apiOptsDB(sqlDB)...)
+	}
 	if !o.noSecret {
 		opts = append(opts, api.WithSecrets(testSealer(), nil))
 	}

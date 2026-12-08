@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+
+	"qinqin/internal/dbx"
 )
 
 // The journal side of the watch-out line (#375,
@@ -39,7 +41,7 @@ func CountsForWatchOut(a Annotation, notMistakes []string) bool {
 // GrammarMistakes returns the corrections of the workspace's entries that
 // count (CountsForWatchOut), newest entry first (the entry list's order),
 // then in the review's order; never nil.
-func GrammarMistakes(ctx context.Context, q Querier, userID, workspaceID int64) ([]GrammarMistake, error) {
+func GrammarMistakes(ctx context.Context, q dbx.Execer, userID, workspaceID int64) ([]GrammarMistake, error) {
 	rows, err := q.QueryContext(ctx, `
 		SELECT e.id, e.date, e.title, r.annotations, r.created_at, COALESCE(f.not_mistakes, '[]'), COALESCE(f.review_at, '')
 		FROM journal_entries e

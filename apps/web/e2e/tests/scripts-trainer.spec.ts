@@ -14,9 +14,9 @@ test('kana practice is recorded as script events and shows in the chart', async 
 
 	await expect(page.getByRole('heading', { name: 'Scripts' })).toBeVisible();
 	await expect(page.getByRole('link', { name: 'Katakana' })).toBeVisible();
-	await expect(page.getByRole('button', { name: 'あ, a, Not seen yet' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'あ, a, Not studied' })).toBeVisible();
 
-	await page.getByRole('link', { name: 'Recognise' }).click();
+	await page.getByRole('link', { name: /^Recognise/ }).click();
 	await expect(page).toHaveURL(/\/scripts\/hiragana\/practice\/recognise$/);
 	const glyph = (await page.locator('.shown').textContent()) ?? '';
 	const answers: Record<string, string> = { あ: 'a', い: 'i', う: 'u', え: 'e', お: 'o', か: 'ka', き: 'ki', く: 'ku', け: 'ke', こ: 'ko' };

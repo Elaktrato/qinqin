@@ -31,8 +31,11 @@ func TestAWaitingSignUpReachesNoRoute(t *testing.T) {
 		t.Fatal(err)
 	}
 	const name, password, email = "waiter", "Waiting-password-1", "waiter@example.org"
-	creds := map[string]any{"username": name, "password": password, "email": email, "identifier": name,
-		"login": name, "newPassword": password, "currentPassword": password}
+	creds := map[string]any{"username": name, "password": password, "email": email}
+	// Every route reads only the members it declares (#411), so the walk
+	// sends the waiting sign-up's credentials in each shape a route takes.
+	shapes := []map[string]any{creds, {"username": name, "password": password}, {"login": name},
+		{"newPassword": password, "currentPassword": password}}
 	call := func(pattern, bearer string, body any) (int, string) {
 		method, path, _ := strings.Cut(pattern, " ")
 		path = pathVar.ReplaceAllString(path, "1")
@@ -76,9 +79,11 @@ func TestAWaitingSignUpReachesNoRoute(t *testing.T) {
 	}
 	for _, rt := range routes {
 		if rt.access == accPublic {
-			st, body := call(rt.pattern, "", creds)
-			if token.MatchString(body) {
-				t.Errorf("%s handed a token to a waiting sign-up: %d %s", rt.pattern, st, body)
+			for _, shape := range shapes {
+				st, body := call(rt.pattern, "", shape)
+				if token.MatchString(body) {
+					t.Errorf("%s handed a token to a waiting sign-up: %d %s", rt.pattern, st, body)
+				}
 			}
 			continue
 		}
@@ -96,7 +101,7 @@ func TestAWaitingSignUpReachesNoRoute(t *testing.T) {
 	if after := counts(); after != before {
 		t.Errorf("the walk changed the credential tables:\nbefore %s\nafter  %s", before, after)
 	}
-	if st, body := call("POST /api/auth/login", "", creds); st != http.StatusForbidden || !strings.Contains(body, "account_pending") {
+	if st, body := call("POST /api/auth/login", "", shapes[1]); st != http.StatusForbidden || !strings.Contains(body, "account_pending") {
 		t.Errorf("sign-in after the walk = %d %s", st, body)
 	}
 }

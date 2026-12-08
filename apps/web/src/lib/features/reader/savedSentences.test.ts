@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../../docs/contracts/reader/saved-sentences.json';
-import type { StudyCard } from '$lib/studycore/types';
+import type { StudyCard } from '#lib/studycore/types.ts';
 import {
 	autoSaveApplies,
 	normalizeSentence,

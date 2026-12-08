@@ -6,17 +6,18 @@
 // One schedule replay per reviewed card (`scheduleIndex`) serves every
 // deck on the page, the due counts included.
 
-import { t } from '$lib/i18n';
-import { GENERAL_DECK_ID } from '$lib/studycore/types';
-import { cardScore, MASTERY_THRESHOLD } from '$lib/studycore/mastery';
-import { isSuspended } from '$lib/studycore/suspend';
+import { t } from '#lib/i18n/index.ts';
+import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+import { cardScore, MASTERY_THRESHOLD } from '#lib/studycore/mastery.ts';
+import { isSuspended } from '#lib/studycore/suspend.ts';
 import { dueCounts } from '../session/dueCounts';
-import { isValidReview, scheduleFor, type Schedule } from '$lib/studycore/scheduler';
-import type { DeckSettings } from '$lib/studycore/deckSettings';
-import type { Deck, ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
-import { classifySchedule, emptyCounts, type WordStateCounts } from '$lib/stats/wordStates';
-import type { StudyContext } from '$lib/studycore/studyContext';
-import type { StudyClock } from '$lib/studycore/studyClock';
+import { isValidReview, scheduleFor, type Schedule } from '#lib/studycore/scheduler.ts';
+import type { DeckSettings } from '#lib/studycore/deckSettings.ts';
+import type { Deck, ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
+import { emptyCounts, type WordStateCounts } from '#lib/stats/wordStates.ts';
+import { wordStage } from '#lib/stages/stages.ts';
+import type { StudyContext } from '#lib/studycore/studyContext.ts';
+import type { StudyClock } from '#lib/studycore/studyClock.ts';
 
 /** Reviewed card ids only; a missing id means "never reviewed". */
 export type ScheduleIndex = Map<string, Schedule | null>;
@@ -154,7 +155,7 @@ export function deckNumbers(input: DeckNumbersInput): DeckNumbers {
 	for (const card of scope) {
 		if (card.kind !== 'vocab') continue;
 		const schedule = index.get(card.id) ?? null;
-		const state = classifySchedule(schedule);
+		const state = wordStage(schedule);
 		states[state] += 1;
 		states.total += 1;
 		if (schedule !== null && cardScore(schedule.stability) >= MASTERY_THRESHOLD) mastered += 1;

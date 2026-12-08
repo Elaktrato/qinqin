@@ -17,7 +17,7 @@ import (
 // WithImportPolicy sets the network guard of the text import's URL fetch
 // (QINQIN_IMPORT_ALLOW_PRIVATE); the default refuses private targets.
 func WithImportPolicy(p netguard.GuardPolicy) Option {
-	return func(s *server) { s.importPolicy = p }
+	return func(s *server) { s.studyArea.importPolicy = p }
 }
 
 // importPreviewChapter is one chapter of an import preview.
@@ -71,11 +71,8 @@ func importError(w http.ResponseWriter, r *http.Request, err error) {
 // guard, read into chapters and either previewed (preview=1: 200 with
 // the title, languages, format and chapters) or stored in the library of
 // the caller's workspace named by "workspace" (201 with the book).
-func (s *server) handleImportText(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleImportText(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	up, err := intake.Receive(w, r, intake.TextImport, "")
 	if err != nil {
 		writeUploadError(w, r, err)
@@ -117,11 +114,12 @@ func (s *server) handleImportText(w http.ResponseWriter, r *http.Request) {
 		}
 		// A fetch takes the user's one import slot (shared with the
 		// source import), which bounds outbound requests.
-		if !s.startImport(u.ID) {
+		releaseImport, ok := s.imports.acquire(u.ID, 1)
+		if !ok {
 			writeError(w, http.StatusTooManyRequests, "import_busy", "Another import is already running.")
 			return
 		}
-		defer s.endImport(u.ID)
+		defer releaseImport()
 	default:
 		importError(w, r, textimport.ErrBadKind)
 		return

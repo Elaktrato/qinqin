@@ -9,6 +9,8 @@ export interface HealthFix {
 	command: string;
 	settings: string;
 	repair: HealthRepair | '';
+	/** A page of the project wiki with its anchor (#449); absent from an older server. */
+	docs?: string;
 }
 
 export interface HealthFinding {

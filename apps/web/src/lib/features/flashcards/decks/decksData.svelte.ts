@@ -6,21 +6,21 @@
 // again show it at once and refresh it behind; a failed refresh keeps it with
 // a quiet notice (`stale`).
 
-import type { Session } from '$lib/context/session.svelte';
+import type { Session } from '#lib/context/session.svelte.ts';
 import { untrack } from 'svelte';
-import { errorText } from '$lib/api/apiErrors';
-import { t } from '$lib/i18n';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import type { DeckSettings } from '$lib/studycore/deckSettings';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { activeWeights } from '$lib/studycore/readModel';
-import type { Deck, ReviewEvent, StudyCard } from '$lib/studycore/types';
-import type { LeechPolicy } from '$lib/studycore/leech';
-import { addDays } from '$lib/time/studyDay';
-import { contextForData } from '$lib/studycore/currentContext';
-import type { StudyContext } from '$lib/studycore/studyContext';
+import { errorText } from '#lib/api/apiErrors.ts';
+import { t } from '#lib/i18n/index.ts';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import type { DeckSettings } from '#lib/studycore/deckSettings.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { activeWeights } from '#lib/studycore/readModel.ts';
+import type { Deck, ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+import type { LeechPolicy } from '#lib/studycore/leech.ts';
+import { addDays } from '#lib/time/studyDay.ts';
+import { contextForData } from '#lib/studycore/currentContext.ts';
+import type { StudyContext } from '#lib/studycore/studyContext.ts';
 import { scheduleIndex, type ScheduleIndex } from './deckStats';
-import { heldValue, holdValue } from '$lib/widgets/widgetLoad.svelte';
+import { heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
 
 export interface DecksSnapshot {
 	workspaceId: number;

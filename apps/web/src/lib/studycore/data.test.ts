@@ -1,15 +1,15 @@
-import { newSession, studyContext, type TestContext } from '$lib/testing/context';
+import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
 // The reads over the session's study cache (#193), on the fake study server:
 // what replaced history.ts (8 s, merged) and studyData.ts (30 s, raw).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 
-import { StudyServer } from '$lib/testing/studyServer';
-import * as build from '$lib/testing/study';
+import { StudyServer } from '#lib/testing/studyServer.ts';
+import * as build from '#lib/testing/study.ts';
 import { cardRow, deckRow } from './rows';
-import { addCard } from '$lib/features/flashcards/commands/cards';
-import { renameDeck } from '$lib/features/flashcards/commands/decks';
+import { addCard } from '#lib/features/flashcards/commands/cards.ts';
+import { renameDeck } from '#lib/features/flashcards/commands/decks.ts';
 import { getStudyData, hasCard, loadRawStudyData, loadStudyData, loadStudyHistory, onStudyChange, studyPullPages } from './data';
 
 let ctx: TestContext = studyContext();

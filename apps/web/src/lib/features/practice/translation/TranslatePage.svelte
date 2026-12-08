@@ -6,21 +6,21 @@
 	import { onDestroy, tick } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { t } from '$lib/i18n';
-	import { formatDate } from '$lib/i18n/format';
-	import { Button, Field, Select } from '$lib/ui';
-	import { newUlid } from '$lib/events/ulid';
-	import { useSession } from '$lib/context/context';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { romanisationsOf } from '$lib/languages/romanisation';
-	import { aiErrorView } from '$lib/features/journal/aiErrors';
-	import { hidesRomanisation } from '$lib/features/journal/followups/followups';
-	import { LEVELS } from '$lib/features/journal/conversation/conversations';
-	import { levelLabel } from '$lib/features/journal/conversation/talk';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDate } from '#lib/i18n/format.ts';
+	import { Button, Field, InlineChoice, PageHead, RadioList, Row, SectionHeading, Skeleton } from '#lib/ui/index.ts';
+	import { newUlid } from '#lib/events/ulid.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { romanisationsOf } from '#lib/languages/romanisation.ts';
+	import { aiErrorView } from '#lib/features/journal/aiErrors.ts';
+	import { hidesRomanisation } from '#lib/features/journal/followups/followups.ts';
+	import { LEVELS } from '#lib/features/journal/conversation/conversations.ts';
+	import { levelLabel } from '#lib/features/journal/conversation/talk.ts';
 	import { submitsAnswer } from '../conjugation/ime';
 	import { practiceHref } from '../route';
 	import { createExercise, generateDrafts, getExercise, listDrafts, listExercises, listPrompts, runExercise } from './api';
-	import { exerciseEvent, latestByKey, mistakes, promptSource, type Exercise, type ExercisePrompt, type PromptSource } from './exercise';
+	import { exerciseEvent, latestByKey, mistakes, promptSource, translationCandidates, type Exercise, type ExercisePrompt, type PromptSource } from './exercise';
 	import PromptSourceLine from './PromptSourceLine.svelte';
 	import { SOURCES, answerProblem, oneLine, sourceLabel } from './view';
 
@@ -56,6 +56,9 @@
 	let seq = 0;
 
 	const levelOptions = LEVELS.map((value) => ({ value, label: levelLabel(value) }));
+	const sourceOptions = SOURCES.map((value) => ({ value, label: sourceLabel(value) }));
+	// The prompts the learner got wrong before: the translation drill's round (#307).
+	const again = $derived(exercises === null ? 0 : translationCandidates(exercises).length);
 
 	async function load(src: PromptSource): Promise<void> {
 		const mine = ++seq;
@@ -153,8 +156,7 @@
 	}
 </script>
 
-<h1>{t('practice.translation.pageTitle')}</h1>
-<p class="intro">{t('practice.translation.intro')}</p>
+<PageHead title={t('practice.translation.pageTitle')} back={practiceHref({ view: 'list' })} />
 {#if aiAvailable === false}
 	<p class="hint" role="note">
 		{aiBanner ?? t('journal.gate.noKey')}
@@ -163,16 +165,12 @@
 {/if}
 
 <section aria-labelledby="tr-source">
-	<h2 id="tr-source">{t('practice.translation.chooseSource')}</h2>
-	<div class="sources" role="group" aria-labelledby="tr-source">
-		{#each SOURCES as s (s)}
-			<Button variant={source === s ? 'primary' : 'secondary'} aria-pressed={source === s} onclick={() => (source = s)}>{sourceLabel(s)}</Button>
-		{/each}
-	</div>
+	<h2 id="tr-source" class="visually-hidden">{t('practice.translation.chooseSource')}</h2>
+	<InlineChoice label={t('practice.translation.from')} bind:value={() => source, (v) => (source = v as PromptSource)} options={sourceOptions} />
 	{#if source === 'ai'}
+		<InlineChoice label={t('practice.translation.level')} bind:value={level} options={levelOptions} />
 		<div class="generate">
-			<Select label={t('practice.translation.level')} bind:value={level} options={levelOptions} />
-			<Button onclick={generate} disabled={generating || aiAvailable !== true}>
+			<Button variant="plain" onclick={generate} disabled={generating || aiAvailable !== true}>
 				{generating ? t('practice.translation.generating') : t('practice.translation.generate')}
 			</Button>
 		</div>
@@ -185,7 +183,7 @@
 		{/if}
 	{/if}
 	{#if choices === null}
-		<p role="status">{t('common.loading')}</p>
+		<Skeleton count={3} />
 	{:else if listError}
 		<p role="alert">{listError}</p>
 	{:else if choices.length === 0}
@@ -197,24 +195,27 @@
 					: t('practice.translation.noneAi')}
 		</p>
 	{:else}
-		<ul class="choices">
-			{#each choices as c (c.key)}
-				<li>
-					<button type="button" class="choice" aria-pressed={picked?.key === c.key} onclick={() => pick(c)} lang={c.prompt.language || undefined}>{c.prompt.text}</button>
-				</li>
-			{/each}
-		</ul>
+		<div class="choices" lang={choices[0]?.prompt.language || undefined}>
+			<RadioList
+				label={t('practice.translation.chooseSource')}
+				value={picked?.key ?? ''}
+				options={choices.map((c) => ({ value: c.key, label: c.prompt.text }))}
+				onchange={(key) => {
+					const c = choices?.find((x) => x.key === key);
+					if (c) pick(c);
+				}}
+			/>
+		</div>
 	{/if}
 </section>
 
 {#if picked}
 	<form class="answer" onsubmit={send} aria-labelledby="tr-picked">
-		<h2 id="tr-picked">{t('practice.translation.translateThis')}</h2>
+		<SectionHeading id="tr-picked" text={t('practice.translation.translateThis')} />
 		<p class="prompt" lang={picked.prompt.language || undefined}>{picked.prompt.text}</p>
 		<PromptSourceLine prompt={picked.prompt} />
 		<Field
 			label={t('practice.translation.answerLabel')}
-			hint={t('practice.translation.answerHint')}
 			bind:value={answer}
 			bind:element={field}
 			readonly={sending}
@@ -228,11 +229,9 @@
 			oncompositionstart={() => (composing = true)}
 			oncompositionend={() => (composing = false)}
 		/>
-		<div class="actions">
-			<Button variant="primary" type="submit" disabled={sending || aiAvailable !== true}>
-				{sending ? t('practice.translation.checking') : t('practice.translation.check')}
-			</Button>
-		</div>
+		<Button variant="primary" wide type="submit" disabled={sending || aiAvailable !== true}>
+			{sending ? t('practice.translation.checking') : t('practice.translation.check')}
+		</Button>
 		<p class="muted">{t('practice.translation.privacy')}</p>
 		{#if waiting}<p role="status">{t('practice.translation.waiting')}</p>{/if}
 		{#if failure}
@@ -245,20 +244,24 @@
 {/if}
 
 <section aria-labelledby="tr-history">
-	<h2 id="tr-history">{t('practice.translation.history')}</h2>
+	<SectionHeading id="tr-history" text={t('practice.translation.history')} />
+	{#if again > 0}
+		<Row href={practiceHref({ view: 'drill', drill: 'translation' })} label={t('practice.translation.again')} value={t('practice.translation.againCount', { count: again })} tone="accent" />
+	{/if}
 	{#if exercises === null}
-		<p role="status">{t('common.loading')}</p>
+		<Skeleton count={2} />
 	{:else if exercises.length === 0}
 		<p class="muted">{t('practice.translation.historyEmpty')}</p>
 	{:else}
 		<ul class="history">
 			{#each exercises.slice(0, 50) as ex (ex.id)}
 				<li>
-					<a href={practiceHref({ view: 'exercise', id: ex.id })} lang={ex.prompt.language || undefined}>{ex.prompt.text}</a>
-					<span class="muted">
-						· {mistakes(ex) === 0 ? t('practice.translation.noMistakes') : t('practice.translation.mistakes', { count: mistakes(ex) })}
-						· {formatDate(ex.createdAt)}
-					</span>
+					<Row
+						href={practiceHref({ view: 'exercise', id: ex.id })}
+						label={ex.prompt.text}
+						lang={ex.prompt.language || undefined}
+						sub={`${formatDate(ex.createdAt)} · ${mistakes(ex) === 0 ? t('practice.translation.noMistakes') : t('practice.translation.mistakes', { count: mistakes(ex) })}`}
+					/>
 				</li>
 			{/each}
 		</ul>
@@ -266,56 +269,40 @@
 </section>
 
 <style>
-	h2 {
-		margin: var(--space-4) 0 var(--space-1);
-		font-size: var(--font-size-m);
-	}
-	p,
-	li {
+	p {
 		overflow-wrap: anywhere;
 	}
-	.intro,
-	.muted {
+	.muted,
+	.hint {
 		color: var(--readable-muted);
+		font-size: var(--font-size-label);
 	}
-	.sources,
-	.actions,
 	.generate {
 		display: flex;
-		flex-wrap: wrap;
-		align-items: end;
-		gap: var(--space-2);
-		margin-block: var(--space-2);
+		justify-content: flex-end;
 	}
-	.choices,
+	.choices {
+		margin-top: var(--space-2);
+	}
+	.answer {
+		display: grid;
+		gap: var(--space-3);
+		margin-top: var(--space-5);
+	}
+	.answer p {
+		margin: 0;
+	}
 	.history {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
-	.choices li + li,
-	.history li + li {
-		margin-top: var(--space-1);
-	}
-	.choice {
-		display: block;
-		width: 100%;
-		text-align: start;
-		padding: var(--space-2);
-		border: 1px solid var(--hair);
-		border-radius: var(--radius-s, 6px);
-		background: none;
-		color: inherit;
-		font: inherit;
-		overflow-wrap: anywhere;
-		cursor: pointer;
-	}
-	.choice[aria-pressed='true'] {
-		border-color: currentColor;
-		font-weight: 600;
-	}
 	.prompt {
-		margin: 0;
 		font-size: var(--font-size-l);
+		font-weight: var(--weight-bold);
+		line-height: 1.4;
+	}
+	section + section {
+		margin-top: var(--space-5);
 	}
 </style>

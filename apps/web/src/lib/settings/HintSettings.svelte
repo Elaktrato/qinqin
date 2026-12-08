@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { useSession } from '$lib/context/context';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 	import {
 		STORED_HINT_KINDS,
 		HINT_MODES,
@@ -10,10 +10,10 @@
 		readHintSettings,
 		type StoredHintKind,
 		type HintMode
-	} from '$lib/features/flashcards/face/hints';
-	import { CARD_KINDS, type StudyCardKind } from '$lib/studycore/types';
-	import Section from '$lib/ui/Section.svelte';
-	import Select from '$lib/ui/Select.svelte';
+	} from '#lib/features/flashcards/face/hints.ts';
+	import { CARD_KINDS, type StudyCardKind } from '#lib/studycore/types.ts';
+	import Section from '#lib/ui/Section.svelte';
+	import Select from '#lib/ui/Select.svelte';
 
 	// Settings > Study: which hints a flashcard may offer, per hint kind and card type (#215). Stored in the
 	// workspace's settings (synced and part of a backup); the rules are in lib/features/flashcards/face/hints.ts.
@@ -46,7 +46,8 @@
 		cloze: t('study.session.kind.cloze'),
 		read: t('study.session.kind.read'),
 		listening: t('study.session.kind.listening'),
-		dictation: t('study.session.kind.dictation')
+		dictation: t('study.session.kind.dictation'),
+		speaking: t('study.session.kind.speaking')
 	};
 	// A card kind no hint applies to (Read the sentence, #184) has no row.
 	const HINTED_CARDS = CARD_KINDS.filter((card) => STORED_HINT_KINDS.some((kind) => hintApplies(kind, card)));

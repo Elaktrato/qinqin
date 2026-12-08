@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AuditEvent } from '$lib/api/adminSettings';
+import type { AuditEvent } from '#lib/api/adminSettings.ts';
 import { EMAIL_CHOICES, needsEmail, REGISTRATION_CHOICES, auditLine, switchStates } from './securityView';
 
 describe('security view', () => {

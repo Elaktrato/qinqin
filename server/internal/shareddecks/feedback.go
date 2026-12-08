@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"math"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/safety"
 )
 
@@ -55,7 +56,7 @@ func (s *Store) RecordImport(ctx context.Context, deckID, userID int64) error {
 	return err
 }
 
-func imported(ctx context.Context, q Queryer, deckID, userID int64) (bool, error) {
+func imported(ctx context.Context, q dbx.Querier, deckID, userID int64) (bool, error) {
 	var n int
 	err := q.QueryRowContext(ctx, `SELECT COUNT(*) FROM shared_deck_imports WHERE deck_id = ? AND user_id = ?`, deckID, userID).Scan(&n)
 	return n > 0, err
@@ -152,7 +153,7 @@ func scanComment(sc interface{ Scan(...any) error }) (Comment, error) {
 	return c, nil
 }
 
-func comment(ctx context.Context, q Queryer, id int64) (Comment, error) {
+func comment(ctx context.Context, q dbx.Querier, id int64) (Comment, error) {
 	c, err := scanComment(q.QueryRowContext(ctx, commentSelect+` WHERE c.id = ?`, id))
 	if errors.Is(err, sql.ErrNoRows) {
 		return Comment{}, ErrNotFound
@@ -209,7 +210,7 @@ func (s *Store) AddComment(ctx context.Context, d Deck, userID int64, text strin
 }
 
 // own is user's comment id on deck, or ErrNotFound.
-func own(ctx context.Context, q Queryer, deckID, userID, id int64) (Comment, error) {
+func own(ctx context.Context, q dbx.Querier, deckID, userID, id int64) (Comment, error) {
 	c, err := comment(ctx, q, id)
 	if err == nil && (c.deckID != deckID || c.UserID != userID) {
 		err = ErrNotFound
@@ -305,7 +306,7 @@ func (s *Store) Comments(ctx context.Context, deckID, viewer int64, leave func(i
 // (#329): its writer is the subject, the deck's group admins moderate it,
 // and it is visible while the deck is and it is not hidden (but to its
 // writer).
-func LookupComment(ctx context.Context, q safety.Queryer, viewer, id int64) (safety.Content, error) {
+func LookupComment(ctx context.Context, q dbx.Querier, viewer, id int64) (safety.Content, error) {
 	c, err := comment(ctx, q, id)
 	if errors.Is(err, ErrNotFound) {
 		return safety.Content{}, safety.ErrNotFound

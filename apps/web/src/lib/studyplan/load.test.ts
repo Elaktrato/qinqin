@@ -2,18 +2,18 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/schemes', async (importOriginal) => ({ ...(await importOriginal<typeof import('$lib/api/schemes')>()), getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
-vi.mock('$lib/api/courses', async (importOriginal) => ({ ...(await importOriginal<typeof import('$lib/api/courses')>()), courses: vi.fn(), course: vi.fn() }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({ ...(await importOriginal<typeof import('$lib/studycore/data')>()), loadStudyHistory: vi.fn() }));
+vi.mock('#lib/api/schemes.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/schemes.ts')>()), getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
+vi.mock('#lib/api/courses.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/courses.ts')>()), courses: vi.fn(), course: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/studycore/data.ts')>()), loadStudyHistory: vi.fn() }));
 
-import { course, courses } from '$lib/api/courses';
-import { getSchemeEntries, getSchemes } from '$lib/api/schemes';
-import type { EntryBase, Scheme } from '$lib/api/types';
-import { testCourse } from '$lib/features/courses/testing/course';
-import { loadStudyHistory } from '$lib/studycore/data';
-import type { StudyEvent } from '$lib/events';
-import { testContext, type TestContext } from '$lib/testing/context';
-import * as build from '$lib/testing/study';
+import { course, courses } from '#lib/api/courses.ts';
+import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
+import type { EntryBase, Scheme } from '#lib/api/types.ts';
+import { testCourse } from '#lib/features/courses/testing/course.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import * as build from '#lib/testing/study.ts';
 import { loadStudyPlan } from './load';
 import { parseStudyPlanRow, type StudyPlanRow } from './row';
 

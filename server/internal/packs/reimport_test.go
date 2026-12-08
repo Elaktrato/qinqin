@@ -41,6 +41,7 @@ var typeCases = map[string]func(t *testing.T) pack.Pack{
 	pack.TypeImages:  imagesPack,
 	pack.TypeCourse:  coursePack,
 	pack.TypeOrigins: originsPack,
+	pack.TypePitch:   pitchPack,
 	pack.TypeTheme:   themePack,
 	pack.TypeFont:    func(t *testing.T) pack.Pack { p, _ := fontPack(t); return p },
 }

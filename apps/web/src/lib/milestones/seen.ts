@@ -5,7 +5,7 @@
 // in localStorage. Pure except the pending list.
 // Rule and fixtures: docs/contracts/milestones/ (seen-rows.json, seen-merge.json).
 
-import { isDay } from '$lib/time/studyDay';
+import { isDay } from '#lib/time/studyDay.ts';
 import { MILESTONE_KEY_PREFIX } from './catalogue';
 import type { Reached } from './reached';
 

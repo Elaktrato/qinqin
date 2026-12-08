@@ -1,4 +1,4 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -54,6 +54,18 @@ describe('sign-out with unsent reviews', () => {
 		render(LogoutDialog, { context: ctx.context });
 		expect(screen.getByText('2 reviews have not been sent yet. If you sign out now they are deleted from this device.')).toBeTruthy();
 		expect(document.activeElement?.textContent).toBe('Stay signed in');
+	});
+
+	it('names the card changes made offline beside the reviews (#455)', async () => {
+		queue(1, ['a']);
+		const items = JSON.parse(localStorage.getItem('qinqin.study.pending.v2')!);
+		const body = { id: 'c-vocab-5', kind: 'vocab', entryId: 5, deckIds: ['general'], skipKinds: [], createdAt: 't', extra: {} };
+		items.push({ userId: 1, queuedAt: new Date().toISOString(), row: { key: 'row:1:cards:c-vocab-5', workspaceId: 1, collection: 'cards', mode: 'add', body, stamp: 't' } });
+		localStorage.setItem('qinqin.study.pending.v2', JSON.stringify(items));
+		await requestSignOut(ctx.app);
+		render(LogoutDialog, { context: ctx.context });
+		expect(screen.getByText('Sign out with unsent changes?')).toBeTruthy();
+		expect(screen.getByText('Not sent yet: 1 review and 1 new card. If you sign out now, they are deleted from this device.')).toBeTruthy();
 	});
 
 	it('Stay keeps the token and the queue; Escape does the same', async () => {

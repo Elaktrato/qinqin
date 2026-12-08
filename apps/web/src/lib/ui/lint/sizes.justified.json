@@ -1,0 +1,16 @@
+[
+	{
+		"rule": "spacing",
+		"file": "app.css",
+		"text": "margin: -1px",
+		"count": 1,
+		"reason": "The sr-only class: the standard 1px clip that keeps text for screen readers off the screen; not a space anyone sees, so no token can stand for it."
+	},
+	{
+		"rule": "spacing",
+		"file": "lib/ui/TabBar.svelte",
+		"text": "gap: 3px",
+		"count": 1,
+		"reason": "The bottom bar's icon-to-label gap from the v0.11.0 TabBar board (3px): finer than --space-1, and it must not grow with the spacing setting, or five labels no longer fit a 360px phone."
+	}
+]

@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "rule": "yomitan/scopes-api",
+ "note": "The answers of the group and personal dictionary routes (#318, #366, #419; the rules: README.md, Scopes). GET /api/account/dictionaries and GET /api/groups/{id}/dictionaries (its group admins): {dictionaries: [{id, name, version, language, license, attribution, bytes, updatedAt}]}. POST to either (multipart: language, then the zip as pack): 201 and the dictionary as listed. POST …/check: the dry run {format, name, version, language (what the import would store), fileLanguage (the file's own, \"\" when none), license, attribution, terms, kanji, bytes, fits}; nothing stored. GET /api/admin/dictionaries/scoped (server admin): metadata only, {dictionaries: [{id, scope (personal or group), name, language, bytes, updatedAt, and userId and username for a personal one, groupId and groupName for a group's}]}. The seed: the committed Yomitan test fixture, imported by ben for himself and by ann for her group Class. Go: server/internal/api/contract_dictionary_test.go (TestContractAreaAnswers, a live server); web: apps/web/src/lib/api/dictionaries.contract.test.ts.",
+ "check": {
+  "route": "POST /api/account/dictionaries/check (ben)",
+  "answer": {
+   "format": "yomitan",
+   "name": "qinqin fixture Yomitan dictionary",
+   "version": "fixture-2026-11-28",
+   "language": "ja",
+   "fileLanguage": "ja",
+   "license": "Your own copy: the terms are those its attribution states",
+   "attribution": "qinqin Yomitan test fixture, released under CC0 1.0 (written for the tests, no rights reserved)",
+   "terms": 7,
+   "kanji": 2,
+   "bytes": 4184,
+   "fits": true
+  }
+ },
+ "add": {
+  "route": "POST /api/account/dictionaries (ben)",
+  "answer": {
+   "id": 1,
+   "name": "qinqin fixture Yomitan dictionary",
+   "version": "fixture-2026-11-28",
+   "language": "ja",
+   "license": "Your own copy: the terms are those its attribution states",
+   "attribution": "qinqin Yomitan test fixture, released under CC0 1.0 (written for the tests, no rights reserved)",
+   "bytes": 4184,
+   "updatedAt": "2026-12-07T10:00:00Z"
+  }
+ },
+ "mine": {
+  "route": "GET /api/account/dictionaries (ben)",
+  "answer": {
+   "dictionaries": [
+    {
+     "id": 1,
+     "name": "qinqin fixture Yomitan dictionary",
+     "version": "fixture-2026-11-28",
+     "language": "ja",
+     "license": "Your own copy: the terms are those its attribution states",
+     "attribution": "qinqin Yomitan test fixture, released under CC0 1.0 (written for the tests, no rights reserved)",
+     "bytes": 4184,
+     "updatedAt": "2026-12-07T10:00:00Z"
+    }
+   ]
+  }
+ },
+ "group": {
+  "route": "GET /api/groups/{Class}/dictionaries (ann)",
+  "answer": {
+   "dictionaries": [
+    {
+     "id": 2,
+     "name": "qinqin fixture Yomitan dictionary",
+     "version": "fixture-2026-11-28",
+     "language": "ja",
+     "license": "Your own copy: the terms are those its attribution states",
+     "attribution": "qinqin Yomitan test fixture, released under CC0 1.0 (written for the tests, no rights reserved)",
+     "bytes": 4184,
+     "updatedAt": "2026-12-07T10:00:00Z"
+    }
+   ]
+  }
+ },
+ "admin": {
+  "route": "GET /api/admin/dictionaries/scoped",
+  "answer": {
+   "dictionaries": [
+    {
+     "id": 1,
+     "scope": "personal",
+     "name": "qinqin fixture Yomitan dictionary",
+     "language": "ja",
+     "bytes": 4184,
+     "updatedAt": "2026-12-07T10:00:00Z",
+     "userId": 3,
+     "username": "ben"
+    },
+    {
+     "id": 2,
+     "scope": "group",
+     "name": "qinqin fixture Yomitan dictionary",
+     "language": "ja",
+     "bytes": 4184,
+     "updatedAt": "2026-12-07T10:00:00Z",
+     "groupId": 1,
+     "groupName": "Class"
+    }
+   ]
+  }
+ }
+}

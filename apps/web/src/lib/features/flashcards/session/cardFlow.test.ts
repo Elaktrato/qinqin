@@ -1,10 +1,10 @@
-import { IDENTITY_CLOCK } from '$lib/studycore/studyClock';
-import { contextFor, NO_LIMIT_ROWS, UTC_CONTEXT, type LimitRows, type StudyContext } from '$lib/studycore/studyContext';
+import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
+import { contextFor, NO_LIMIT_ROWS, UTC_CONTEXT, type LimitRows, type StudyContext } from '#lib/studycore/studyContext.ts';
 import { describe, expect, it } from 'vitest';
 
 import deckSessionFixture from '../../../../../../../docs/contracts/cards/deck-session.json';
-import { studyDay, type ZoneChange } from '$lib/time/studyDay';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
+import { studyDay, type ZoneChange } from '#lib/time/studyDay.ts';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 import {
 	cardedSentenceIds,
 	deckSessionItems,
@@ -26,11 +26,11 @@ import {
 } from './cardFlow';
 import { backfillLimit } from './sessionQueue';
 import type { DeckSessionOptions, DeckSessionPlan, EligibilityContext, EntryLike, FlowItem } from './cardFlow';
-import type { LimitPair } from '$lib/studycore/limits';
-import type { Run } from '$lib/studycore/vacation';
+import type { LimitPair } from '#lib/studycore/limits.ts';
+import type { Run } from '#lib/studycore/vacation.ts';
 import type { LevelQueueItem } from './levelQueue';
-import type { OptInKind, ReviewEvent, ReviewGrade, StudyCard, StudyCardKind } from '$lib/studycore/types';
-import * as build from '$lib/testing/study';
+import type { OptInKind, ReviewEvent, ReviewGrade, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
+import * as build from '#lib/testing/study.ts';
 
 function card(
 	id: string,
@@ -292,6 +292,17 @@ describe('deckSessionPlan offline', () => {
 		expect(offline.queue.map((item) => item.cardId)).toEqual(['v1', 'v2', 'v3']);
 		expect(offline.reserve).toEqual([]);
 	});
+
+	it('plans the companions of the words the eligibility index knows (#455), none of the others', () => {
+		const online = deckSessionPlan(options);
+		const onlineVirtual = online.queue.filter((item) => item.virtual).map((item) => item.entryId);
+		expect(onlineVirtual).toContain(2);
+		const offline = deckSessionPlan({ ...options, offline: true, offlineKnown: (id: number) => id === 2 });
+		const virtual = offline.queue.filter((item) => item.virtual);
+		expect(virtual.map((item) => item.entryId)).toEqual([2]);
+		expect(virtual.every((item) => item.kind === 'sentence')).toBe(true);
+		expect(deckSessionPlan({ ...options, offline: true, offlineKnown: () => false }).queue.every((item) => !item.virtual)).toBe(true);
+	});
 });
 
 describe('deckSessionPlan and dropItem', () => {
@@ -468,7 +479,7 @@ describe('sessionCounts', () => {
 		expect(sessionCounts(items, reviews)).toEqual({
 			due: 1,
 			fresh: 3,
-			byKind: { vocab: 2, sentence: 0, writing: 0, tone: 2, reverse: 0, cloze: 0, read: 0, listening: 0, dictation: 0 }
+			byKind: { vocab: 2, sentence: 0, writing: 0, tone: 2, reverse: 0, cloze: 0, read: 0, listening: 0, dictation: 0, speaking: 0 }
 		});
 	});
 });

@@ -1,10 +1,10 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
-import type { LookupResult } from '$lib/api/types';
+import type { LookupResult } from '#lib/api/types.ts';
 import source from './EntryCard.svelte?raw';
 import EntryCard from './EntryCard.svelte';
-import { testContext, updateWorkspaces } from '$lib/testing/context';
-import type { Workspace } from '$lib/api/types';
+import { testContext, updateWorkspaces } from '#lib/testing/context.ts';
+import type { Workspace } from '#lib/api/types.ts';
 
 function sense(dictionaryId: number, gloss: string) {
 	return { dictionaryId, dictionaryName: `d${dictionaryId}`, pos: [], tags: [], glosses: [gloss], xrefs: [] };
@@ -57,19 +57,20 @@ describe('EntryCard in the lighter style (#102)', () => {
 		frequencies: [{ packId: 1, packName: 'SUBTLEX', rank: 1200 }]
 	} as unknown as LookupResult;
 
-	it('shows the term, the reading in the accent class, level chips before frequency chips, numbered glosses and the source line', () => {
+	it('shows the term, the reading in the accent class, the tags (level before frequency), numbered glosses and the source line (#362)', () => {
 		const { container } = render(EntryCard, { result: rich, lang: 'zh', textLang: 'zh-Hans' });
 		const term = container.querySelector('.term')!;
 		expect(term.textContent?.trim()).toBe('你好');
 		expect(term.getAttribute('lang')).toBe('zh-Hans');
 		expect(container.querySelector('.reading')?.classList.contains('accent')).toBe(true);
-		const chips = [...container.querySelectorAll('.chips > li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim());
-		expect(chips[0]).toBe('HSK 3');
-		expect(chips[1]).toContain('1,200');
-		expect(container.querySelectorAll('.chips .ui-chip, .chips .chip').length).toBeGreaterThan(0);
+		const tags = within(screen.getByRole('list', { name: 'Tags' }))
+			.getAllByRole('listitem')
+			.map((li) => li.textContent?.replace(/\s+/g, ' ').trim());
+		expect(tags[0]).toBe('HSK 3');
+		expect(tags[1]).toContain('1,200');
 		expect(container.querySelector('ol.senses')).toBeTruthy();
 		expect(container.querySelectorAll('ol.senses > li')).toHaveLength(2);
-		expect(container.querySelector('.source')?.textContent).toContain('d1, d2');
+		expect(container.querySelector('.source')?.textContent).toContain('d1 · d2');
 	});
 
 	it('the source line comes after the glosses', () => {

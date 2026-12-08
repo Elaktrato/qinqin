@@ -1,8 +1,8 @@
-// The mastery map's grading (#163) at 360 px: a Chinese workspace without an
-// HSK pack starts on Common; the learner picks the fixture's level list, which
-// shows only its characters (the fixture's one character, 好, is in Level 1);
-// the study levels and the outside switch are saved in the workspace settings
-// and survive a reload. The map's rules themselves are the DOM tests'
+// The mastery map's grading (#163, #363's Change sheet) at 360 px: a Chinese
+// workspace without an HSK pack starts on Common; the learner picks the
+// fixture's level list in the sheet, which shows only its characters (the
+// fixture's one character, 好, is in Level 1); the study levels and the outside
+// switch are saved in the workspace settings and survive a reload. The map's rules themselves are the DOM tests'
 // (routes/stats/characters/page.dom.test.ts).
 
 import { expect, test } from '../support/fixtures';
@@ -15,16 +15,18 @@ const LIST = 'Chinese end-to-end test levels';
 test('the map goes by one grading with study levels and the outside switch, saved for the workspace', async ({ page, learner }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
 	await page.goto('/stats/characters');
-	const grading = page.getByLabel('Grading');
-	await expect(grading).toHaveValue('common');
-	const sections = page.locator('.block-head .label');
+	const groups = page.locator('.group h3');
 	const cells = page.locator('.cell');
 	await expect(cells).toHaveText(['好']);
 
-	await grading.selectOption({ label: LIST });
-	await expect(grading).toHaveValue('pack:e2e-zh-levels');
-	await expect(sections).toHaveText(['Level 1']);
-	const levels = page.getByRole('group', { name: 'Study levels' });
+	const change = page.getByRole('button', { name: 'Change' });
+	await change.click();
+	const sheet = page.getByRole('dialog', { name: 'Which characters the map shows' });
+	await expect(sheet.getByRole('radio', { name: 'Common' })).toHaveAttribute('aria-checked', 'true');
+	await sheet.getByRole('radio', { name: LIST }).click();
+	await expect(sheet.getByRole('radio', { name: LIST })).toHaveAttribute('aria-checked', 'true');
+	await expect(groups).toHaveText(['Level 1']);
+	const levels = sheet.getByRole('group', { name: 'Study levels' });
 	const one = levels.getByRole('checkbox', { name: 'Level 1' });
 	const two = levels.getByRole('checkbox', { name: 'Level 2' });
 	await expect(one).toBeChecked();
@@ -38,9 +40,14 @@ test('the map goes by one grading with study levels and the outside switch, save
 	await two.uncheck();
 	await expect(cells).toHaveText(['好']);
 	await expect(one).toBeDisabled();
-	await page.getByRole('checkbox', { name: `Include characters outside ${LIST}` }).check();
-	await expect(page.getByLabel('Level').locator('option')).toHaveText(['All study levels', 'Level 1', `Outside ${LIST}`]);
-	await expectNoSidewaysScroll(page, '/stats/characters with a grading');
+	const outside = sheet.getByRole('switch', { name: new RegExp(`Include characters outside ${LIST}`) });
+	await outside.click();
+	await expect(outside).toHaveAttribute('aria-checked', 'true');
+	await expectNoSidewaysScroll(page, '/stats/characters with the grading sheet');
+	await sheet.getByRole('button', { name: 'Done' }).click();
+	await expect(sheet).toHaveCount(0);
+	// The fixture has no character outside the list, so no Outside group appears.
+	await expect(groups).toHaveText(['Level 1']);
 
 	await expect
 		.poll(async () => {
@@ -50,8 +57,9 @@ test('the map goes by one grading with study levels and the outside switch, save
 		.toMatchObject({ grading: 'pack:e2e-zh-levels', includeOutside: true, levels: { 'e2e-zh-levels': [expect.any(Number)] } });
 
 	await page.reload();
-	await expect(grading).toHaveValue('pack:e2e-zh-levels');
-	await expect(cells).toHaveText(['好']);
-	await expect(page.getByRole('group', { name: 'Study levels' }).getByRole('checkbox', { name: 'Level 2' })).not.toBeChecked();
-	await expect(page.getByRole('checkbox', { name: `Include characters outside ${LIST}` })).toBeChecked();
+	await expect(cells.first()).toHaveText('好');
+	await change.click();
+	await expect(sheet.getByRole('radio', { name: LIST })).toHaveAttribute('aria-checked', 'true');
+	await expect(sheet.getByRole('group', { name: 'Study levels' }).getByRole('checkbox', { name: 'Level 2' })).not.toBeChecked();
+	await expect(sheet.getByRole('switch', { name: new RegExp(`Include characters outside ${LIST}`) })).toHaveAttribute('aria-checked', 'true');
 });

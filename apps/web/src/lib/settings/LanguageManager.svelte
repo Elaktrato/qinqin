@@ -1,18 +1,26 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { onMount, tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { languageUsage, registerLanguage, removeLanguage } from '$lib/api/adminLanguages';
-	import { listLanguages } from '$lib/api/languages';
-	import { listPacks } from '$lib/api/packs';
-	import { languageLabel } from '$lib/languages';
+	// Server admin → Languages (#367; AdminLanguages board): every study language this server knows, each a row (name,
+	// code, built in or data only, its packs, how many workspaces use it), and Remove as red text on the data-only ones
+	// nobody uses; removing goes through the confirm sheet with the administrator's re-authentication (admin-reauth.json,
+	// contract 149). A language in use is refused with the counts of what uses it. Then "Add a language" by its code.
+	//
+	// API: <LanguageManager />
+	import { onMount } from 'svelte';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { languageUsage, registerLanguage, removeLanguage } from '#lib/api/adminLanguages.ts';
+	import { listLanguages } from '#lib/api/languages.ts';
+	import { listPacks } from '#lib/api/packs.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { Button, Field, Row, SectionHeading, Skeleton, StateNote } from '#lib/ui/index.ts';
+	import AdminConfirmSheet from '#lib/admin/AdminConfirmSheet.svelte';
+	import { AdminConfirm, type AdminAction } from '#lib/admin/adminConfirm.svelte.ts';
+	import { adminSectionHref } from '#lib/admin/sections.ts';
 	import { inUseLines, languageRows, normalizeCode, type LanguageRow } from './languagesView';
-	import { Button, Field } from '$lib/ui';
 
-	// Admin view of every known language: where its data comes from, how
-	// many workspaces use it, and registration/removal of data-only ones.
-	// `refreshKey` changes when the Packs section installs or uninstalls.
-	let { refreshKey = 0 }: { refreshKey?: number } = $props();
+	const app = useApp();
+	const confirm = new AdminConfirm({ here: () => adminSectionHref('languages'), mfa: () => app.auth.user?.mfa });
 
 	let rows = $state<LanguageRow[]>([]);
 	let loading = $state(true);
@@ -23,22 +31,6 @@
 	// The counts under a refused removal (language_in_use).
 	let inUse = $state<string[]>([]);
 	let notice = $state('');
-	let confirmCode = $state<string | null>(null);
-	let confirmButton = $state<HTMLElement | undefined>(undefined);
-	const removeButtons: Record<string, HTMLElement | undefined> = {};
-
-	async function askRemove(code: string): Promise<void> {
-		confirmCode = code;
-		await tick();
-		confirmButton?.focus();
-	}
-
-	async function cancelRemove(code: string): Promise<void> {
-		confirmCode = null;
-		await tick();
-		removeButtons[code]?.focus();
-	}
-	let heading = $state<HTMLHeadingElement>();
 
 	const normalized = $derived(normalizeCode(code));
 	const preview = $derived(normalized ? languageLabel(normalized) : '');
@@ -55,16 +47,8 @@
 		}
 	}
 
-	onMount(load);
-
-	let first = true;
-	$effect(() => {
-		void refreshKey;
-		if (first) {
-			first = false;
-			return;
-		}
-		void load();
+	onMount(() => {
+		void load().then(() => confirm.resume(actionFor));
 	});
 
 	async function add(event: SubmitEvent): Promise<void> {
@@ -89,86 +73,77 @@
 		}
 	}
 
-	async function remove(row: LanguageRow): Promise<void> {
+	/** Removing `id` ("remove:<code>"), also for the way back from a linked-account sign-in. */
+	function actionFor(id: string): AdminAction | null {
+		const row = rows.find((r) => `remove:${r.code}` === id && r.removable);
+		if (!row) return null;
+		return {
+			id,
+			title: t('settings.languages.removeTitle', { language: row.label }),
+			text: row.code,
+			confirmLabel: t('common.action.remove'),
+			reauth: true,
+			failed: t('settings.languages.removeFailed'),
+			run: async (proof) => {
+				inUse = [];
+				try {
+					await removeLanguage(row.code, proof ?? { currentPassword: '' });
+				} catch (err) {
+					inUse = inUseLines(err);
+					throw err;
+				}
+				notice = t('settings.languages.removed', { language: row.label, code: row.code });
+				await load();
+			}
+		};
+	}
+
+	function remove(row: LanguageRow): void {
 		error = '';
-		inUse = [];
 		notice = '';
-		try {
-			await removeLanguage(row.code);
-			notice = t('settings.languages.removed', { language: row.label, code: row.code });
-			await load();
-		} catch (err) {
-			error = errorText(err, t('settings.languages.removeFailed'));
-			inUse = inUseLines(err);
-		} finally {
-			confirmCode = null;
-			heading?.focus();
-		}
+		inUse = [];
+		const a = actionFor(`remove:${row.code}`);
+		if (a) confirm.ask(a);
+	}
+
+	function sub(row: LanguageRow): string {
+		const kind = row.kind === 'code' ? t('settings.languages.builtIn') : t('settings.languages.dataOnly');
+		const packs = row.packs.length === 0 ? t('settings.languages.none') : row.packs.join(', ');
+		return [row.code, row.valid ? '' : t('settings.languages.invalid'), kind, packs].filter(Boolean).join(' · ');
 	}
 </script>
 
-<section class="languages" aria-labelledby="languages-heading">
-	<h3 id="languages-heading" bind:this={heading} tabindex="-1">{t('settings.languages.title')}</h3>
-	{#if loading}
-		<p class="hint" aria-live="polite">{t('settings.languages.loading')}</p>
-	{:else if loadError}
-		<p class="error" role="alert">{loadError}</p>
-		<Button onclick={load}>{t('common.action.retry')}</Button>
-	{:else}
-		<!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrolling region is keyboard reachable, WCAG 2.1.1) -->
-		<div class="ui-table-scroll" tabindex="0" role="region" aria-labelledby="languages-heading">
-			<table class="ui-table" aria-labelledby="languages-heading">
-				<thead>
-					<tr>
-						<th>{t('settings.languages.colLanguage')}</th>
-						<th>{t('settings.languages.colCode')}</th>
-						<th>{t('settings.languages.colKind')}</th>
-						<th>{t('settings.languages.colPacks')}</th>
-						<th>{t('settings.languages.colWorkspaces')}</th>
-						<th><span class="sr-only">{t('settings.languages.colActions')}</span></th>
-					</tr>
-				</thead>
-				<tbody>
-					{#each rows as row (row.code)}
-						<tr>
-							<td>{row.label}</td>
-							<td>
-								<code>{row.code}</code>
-								{#if !row.valid}<span class="flag">{t('settings.languages.invalid')}</span>{/if}
-							</td>
-							<td>{row.kind === 'code' ? t('settings.languages.builtIn') : t('settings.languages.dataOnly')}</td>
-							<td>
-								{#if row.packs.length === 0}<span class="none">{t('settings.languages.none')}</span>{/if}
-								{#each row.packs as pack (pack)}<div>{pack}</div>{/each}
-							</td>
-							<td>{row.workspaces}</td>
-							<td>
-								{#if row.removable}
-									{#if confirmCode === row.code}
-										<Button tone="danger" bind:element={confirmButton} onclick={() => remove(row)}>
-											{t('settings.languages.confirmRemove', { language: row.label })}
-										</Button>
-										<Button onclick={() => cancelRemove(row.code)}>{t('common.action.cancel')}</Button>
-									{:else}
-										<Button
-											bind:element={removeButtons[row.code]}
-											onclick={() => askRemove(row.code)}
-											aria-label={t('settings.languages.removeLabel', { language: row.label, code: row.code })}
-										>
-											{t('common.action.remove')}
-										</Button>
-									{/if}
-								{/if}
-							</td>
-						</tr>
-					{/each}
-				</tbody>
-			</table>
-		</div>
-	{/if}
+<p class="hint">{t('settings.languages.intro')}</p>
+<p class="notice" role="status">{notice}</p>
+{#if error}<p class="error" role="alert">{error}</p>{/if}
 
+{#if loading}
+	<Skeleton shape="rows" count={4} />
+{:else if loadError}
+	<StateNote kind="error" text={loadError} action={{ label: t('common.action.retry'), onclick: () => void load() }} />
+{:else}
+	<ul class="rows" aria-label={t('settings.languages.title')}>
+		{#each rows as row (row.code)}
+			<li>
+				<Row label={row.label} sub={sub(row)} value={t('settings.languages.workspaces', { count: row.workspaces })} />
+				{#if row.removable}
+					<Button
+						variant="plain"
+						tone="danger"
+						onclick={() => remove(row)}
+						aria-label={t('settings.languages.removeLabel', { language: row.label, code: row.code })}
+					>
+						{t('common.action.remove')}
+					</Button>
+				{/if}
+			</li>
+		{/each}
+	</ul>
+{/if}
+
+<section aria-labelledby="languages-add">
+	<SectionHeading text={t('settings.languages.add')} id="languages-add" />
 	<form class="add" onsubmit={add}>
-		<h4>{t('settings.languages.add')}</h4>
 		<Field
 			label={t('settings.languages.code')}
 			id="language-code"
@@ -177,83 +152,66 @@
 			spellcheck="false"
 			maxlength={20}
 			placeholder={t('settings.languages.codePlaceholder')}
-			aria-describedby="language-code-help"
+			hint={preview ? `${t('settings.languages.codeHelp')} ${preview}` : t('settings.languages.codeHelp')}
 		/>
-		<p id="language-code-help" class="hint">
-			{t('settings.languages.codeHelp')}
-			{#if preview}<strong>{preview}</strong>{/if}
-		</p>
-		<p class="hint">{t('settings.languages.addHint')}</p>
-		<Button type="submit" disabled={!normalized} busy={adding}>
+		<Button type="submit" variant="primary" wide disabled={!normalized} busy={adding}>
 			{adding ? t('settings.languages.adding') : t('settings.languages.addSubmit')}
 		</Button>
 	</form>
-	{#if notice}<p class="hint" role="status">{notice}</p>{/if}
-	{#if error}<p class="error" role="alert">{error}</p>{/if}
-	{#if error && inUse.length > 0}
+</section>
+
+<AdminConfirmSheet {confirm}>
+	{#if inUse.length > 0}
 		<ul class="in-use">
 			{#each inUse as line (line)}<li>{line}</li>{/each}
 		</ul>
 	{/if}
-</section>
+</AdminConfirmSheet>
 
 <style>
-	.languages {
-		margin-top: var(--space-6);
-		display: grid;
-		gap: var(--space-2);
-	}
-
-	h3,
-	h4 {
+	.rows {
+		list-style: none;
 		margin: 0;
+		padding: 0;
 	}
-
-	h3 {
-		font-size: var(--font-size-l);
-		font-weight: var(--weight-strong);
+	.rows > li {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: end;
 	}
-
-	h4 {
-		font-size: var(--font-size-label);
-		font-weight: var(--weight-strong);
+	.rows > li > :global(:first-child) {
+		justify-self: stretch;
 	}
-
-	.flag {
-		margin-left: var(--space-1);
-		font-size: var(--font-size-label);
-		color: var(--readable-bad);
-		font-weight: var(--weight-strong);
+	section {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-2);
+		margin-top: var(--space-5);
 	}
-
-	.sr-only {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip: rect(0 0 0 0);
-		white-space: nowrap;
-	}
-
-	.none {
-		color: var(--readable-muted);
-	}
-
 	.add {
 		display: grid;
-		gap: var(--space-1);
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-3);
 		max-width: 28rem;
 	}
-
 	.hint {
 		margin: 0;
 		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
-
+	.notice {
+		margin: 0;
+	}
+	.notice:empty {
+		display: none;
+	}
 	.error {
 		margin: 0;
 		color: var(--readable-bad);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
+	}
+	.in-use {
+		margin: 0;
+		padding-inline-start: var(--space-5);
+		font-size: var(--font-size-s);
 	}
 </style>

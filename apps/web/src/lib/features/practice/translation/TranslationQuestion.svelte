@@ -4,10 +4,10 @@
 	// prompt's latest exercise, and the learner grades it: "I had it" (Good) or "Not yet" (Again). No AI call; "Ask
 	// the AI" opens a new exercise of the prompt. The component stays mounted across items and keeps the field's focus.
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { studyLang } from '$lib/i18n/lang';
-	import { useSession } from '$lib/context/context';
-	import { Button, Field } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { Button, Field } from '#lib/ui/index.ts';
 	import type { DrillQuestionProps } from '../types';
 	import { submitsAnswer } from '../conjugation/ime';
 	import { practiceHref } from '../route';

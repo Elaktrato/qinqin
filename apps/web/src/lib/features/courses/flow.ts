@@ -2,8 +2,8 @@
 // the questions of its short check; how a finished run is scored and graded. The unit tests and section exams are
 // tests.ts (#224), built from the same questions. Pure and deterministic for a seed: the components only show the steps.
 
-import type { Course, CourseLesson, CourseUnit } from '$lib/api/courses';
-import { shuffleTokens } from '$lib/exercises/wordSalad';
+import type { Course, CourseLesson, CourseUnit } from '#lib/api/courses.ts';
+import { shuffleTokens } from '#lib/exercises/wordSalad.ts';
 
 /** A word as a lesson shows it: its course word plus the first gloss of its dictionary entry (null: not loaded). */
 export interface WordInfo {

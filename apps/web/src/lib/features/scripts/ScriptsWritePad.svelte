@@ -4,14 +4,14 @@
 	// The pad judges the strokes; this component only loads the data, offers the stroke hint and the reveal, and
 	// reports the outcome once the glyph is finished.
 	import { untrack } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { useSession } from '$lib/context/context';
-	import { fetchStrokeData } from '$lib/writing/strokeData';
-	import type { CharOutcome } from '$lib/exercises/writing';
-	import { parseStrokeData, type CharStrokes } from '$lib/writing/strokes';
-	import { fitPad } from '$lib/writing/padSize';
-	import WritingPad from '$lib/features/flashcards/cards/WritingPad.svelte';
-	import Button from '$lib/ui/Button.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { fetchStrokeData } from '#lib/writing/strokeData.ts';
+	import type { CharOutcome } from '#lib/exercises/writing.ts';
+	import { parseStrokeData, type CharStrokes } from '#lib/writing/strokes.ts';
+	import { fitPad } from '#lib/writing/padSize.ts';
+	import WritingPad from '#lib/features/flashcards/cards/WritingPad.svelte';
+	import Button from '#lib/ui/Button.svelte';
 
 	let {
 		glyph,

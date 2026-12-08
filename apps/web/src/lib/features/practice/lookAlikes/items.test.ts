@@ -2,8 +2,8 @@
 // sets of the workspace, the number of answers each set has (its mode), and the data files by language.
 import { describe, expect, it } from 'vitest';
 import setsFixture from '../../../../../../../docs/contracts/lookalikes/sets.json';
-import { drillAnswersOf } from '$lib/studycore/drills';
-import type { StudyCard, ReviewEvent } from '$lib/studycore/types';
+import { drillAnswersOf } from '#lib/studycore/drills.ts';
+import type { StudyCard, ReviewEvent } from '#lib/studycore/types.ts';
 import { lookAlikeItems, studiedWritten, type LookAlikeItemData } from './items';
 import { loadSetsFile } from './data';
 import { parseSetsFile } from './sets';

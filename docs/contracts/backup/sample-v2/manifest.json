@@ -21,8 +21,8 @@
  "files": [
   {
    "name": "account.json",
-   "bytes": 234,
-   "sha256": "92e53537b02bc00ba47e038bb6ab2b1df418b413569c6202eff7d2c070b116a5"
+   "bytes": 887,
+   "sha256": "e4de548353548d121219c20189897cabfaccef4b0b5c8d13dab5f82d7ab82d3b"
   },
   {
    "name": "events/000001.jsonl",

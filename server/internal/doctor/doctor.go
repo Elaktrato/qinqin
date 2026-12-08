@@ -7,9 +7,10 @@ package doctor
 
 import (
 	"context"
+	"crypto/x509"
 	"database/sql"
 	"fmt"
-	"os"
+	"net"
 	"time"
 
 	"qinqin/internal/storage"
@@ -52,6 +53,7 @@ const (
 	CheckPush            = "settings.push"
 	CheckPublicURL       = "settings.publicUrl"
 	CheckProxy           = "settings.proxy"
+	CheckPostQuantum     = "settings.postQuantum"
 	CheckDisk            = "storage.disk"
 	CheckUserDirsOrphans = "storage.orphans"
 	CheckBackup          = "storage.backup"
@@ -64,7 +66,7 @@ var Checks = []string{
 	CheckDBIntegrity, CheckDBForeignKeys, CheckDBMigrations, CheckDBWAL,
 	CheckPacksManifest, CheckPacksLicence, CheckPacksFiles, CheckPacksOrphans,
 	CheckPackagesState, CheckPackagesFiles, CheckSearchIndex,
-	CheckSecret, CheckMail, CheckPush, CheckPublicURL, CheckProxy,
+	CheckSecret, CheckMail, CheckPush, CheckPublicURL, CheckProxy, CheckPostQuantum,
 	CheckDisk, CheckUserDirsOrphans, CheckBackup,
 	CheckSeedMissing, CheckSeedPins,
 }
@@ -80,11 +82,14 @@ const (
 var Repairs = []string{RepairCheckpoint, RepairRebuildPackages, RepairReindexSearch}
 
 // Fix is how a finding is fixed: a command to run, a Settings section of
-// the Admin tab to open, or a safe repair. Any may be empty.
+// the Admin tab to open, a safe repair, or a wiki page (and anchor) that
+// explains it, such as "Admin-hardening#post-quantum-key-exchange-at-the-proxy".
+// Any may be empty.
 type Fix struct {
 	Command  string `json:"command"`
 	Settings string `json:"settings"`
 	Repair   string `json:"repair"`
+	Docs     string `json:"docs"`
 }
 
 // Finding is one result of a check. Code is the check's stable outcome
@@ -154,21 +159,41 @@ type Env struct {
 	DataDir string
 	// Roots are the seed roots (QINQIN_PACKS, or plugins/data and its
 	// siblings): the bundled packs and their pin files.
-	Roots   []string
-	Getenv  func(string) string
-	Now     func() time.Time
-	Mode    Mode
-	Request *RequestView // nil: run from the CLI
+	Roots []string
+	// Settings are the configuration values the checks read; the zero value
+	// is an instance with none of them set.
+	Settings Settings
+	Now      func() time.Time
+	Mode     Mode
+	Request  *RequestView // nil: run from the CLI
 	// DiskOf reads the data volume; nil: storage.DiskOf (tests replace it).
 	DiskOf func(dir string) *storage.Disk
+	// Dial is a test hook that replaces the post-quantum check's connection to
+	// the public address (its lookup and dial); nil: the host is resolved, a
+	// loopback, private or link-local one is not checked, and the network
+	// guard's dialer connects (private targets not allowed). RootCAs verifies
+	// the certificate; nil: the system's.
+	Dial    func(ctx context.Context, network, addr string) (net.Conn, error)
+	RootCAs *x509.CertPool
 }
 
-func (e Env) getenv(k string) string {
-	if e.Getenv == nil {
-		return os.Getenv(k)
-	}
-	return e.Getenv(k)
+// Settings are the configuration values the checks read, as the operator
+// set them (config.Load and config.LoadDoctor read them; the doctor never
+// reads the environment). Raw: the checks word what is wrong with each.
+type Settings struct {
+	Secret           string // QINQIN_SECRET
+	SecretPrevious   string // QINQIN_SECRET_PREVIOUS
+	PublicURL        string // QINQIN_PUBLIC_URL
+	SMTPAllowPrivate string // QINQIN_SMTP_ALLOW_PRIVATE
 }
+
+// String, GoString and Format keep the secrets out of every log line and
+// %v/%+v/%#v.
+func (s Settings) String() string { return "doctor.Settings{…}" }
+
+func (s Settings) GoString() string { return s.String() }
+
+func (s Settings) Format(f fmt.State, _ rune) { fmt.Fprint(f, s.String()) }
 
 func (e Env) now() time.Time {
 	if e.Now != nil {

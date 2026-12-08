@@ -14,7 +14,7 @@ function positiveInt(raw: string | null, max: number): number | undefined {
 }
 
 /** selectionFromParams reads a selection, dropping anything invalid. */
-export function selectionFromParams(params: URLSearchParams): Selection {
+export function selectionFromParams(params: Pick<URLSearchParams, 'get' | 'getAll'>): Selection {
 	const sel: Selection = { p: [] };
 	const r = positiveInt(params.get('r'), 214);
 	if (r !== undefined && isRadical(r)) sel.r = r;

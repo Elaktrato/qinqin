@@ -18,6 +18,7 @@ import (
 	"unicode/utf8"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/dbx"
 )
 
 // MaxMessage is the longest message, in characters.
@@ -59,18 +60,19 @@ type Forced struct {
 	Message string
 }
 
-// FromEnv reads QINQIN_MAINTENANCE (on, 1 or true force it on; off, 0, false
-// or unset do not) and QINQIN_MAINTENANCE_MESSAGE. Any other value is an
-// error: a typo must not silently leave the server writable.
-func FromEnv(getenv func(string) string) (*Forced, error) {
-	switch strings.ToLower(strings.TrimSpace(getenv("QINQIN_MAINTENANCE"))) {
+// ParseForced reads the environment switch from its two values (config.Load
+// hands them over): mode is QINQIN_MAINTENANCE (on, 1 or true force it on;
+// off, 0, false or empty do not), message is QINQIN_MAINTENANCE_MESSAGE. Any
+// other mode is an error: a typo must not silently leave the server writable.
+func ParseForced(mode, message string) (*Forced, error) {
+	switch strings.ToLower(strings.TrimSpace(mode)) {
 	case "", "off", "0", "false":
 		return nil, nil
 	case "on", "1", "true":
 	default:
 		return nil, errors.New("QINQIN_MAINTENANCE: want on or off")
 	}
-	msg, err := cleanMessage(getenv("QINQIN_MAINTENANCE_MESSAGE"))
+	msg, err := cleanMessage(message)
 	if err != nil {
 		return nil, fmt.Errorf("QINQIN_MAINTENANCE_MESSAGE: %w", err)
 	}
@@ -106,12 +108,8 @@ func (s *Switch) now() time.Time {
 	return time.Now()
 }
 
-type queryer interface {
-	QueryRowContext(context.Context, string, ...any) *sql.Row
-}
-
 // load reads the row.
-func load(ctx context.Context, q queryer) (State, error) {
+func load(ctx context.Context, q dbx.Querier) (State, error) {
 	var active int
 	var msg string
 	var until, since sql.NullString

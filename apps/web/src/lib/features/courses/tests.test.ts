@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../docs/contracts/courses/tests.json';
-import { EMPTY_KNOWN_INDEX, type KnownIndex } from '$lib/studycore/known';
+import { EMPTY_KNOWN_INDEX, type KnownIndex } from '#lib/studycore/known.ts';
 import type { Question, Step, WordInfo } from './flow';
 import {
 	budget,

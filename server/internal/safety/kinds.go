@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"slices"
 	"sync"
+
+	"qinqin/internal/dbx"
 )
 
 // KindUser is the target kind of a report about a person (its id is the
@@ -43,7 +45,7 @@ type Content struct {
 type ContentKind struct {
 	Name string
 	// Lookup describes item id as viewer sees it; ErrNotFound for none.
-	Lookup func(ctx context.Context, q Queryer, viewer, id int64) (Content, error)
+	Lookup func(ctx context.Context, q dbx.Querier, viewer, id int64) (Content, error)
 }
 
 var (
@@ -92,7 +94,7 @@ func Kinds() []string {
 }
 
 // IsHidden reports whether a moderator hid an item.
-func IsHidden(ctx context.Context, q Queryer, kind string, id int64) (bool, error) {
+func IsHidden(ctx context.Context, q dbx.Querier, kind string, id int64) (bool, error) {
 	var n int
 	err := q.QueryRowContext(ctx, `SELECT COUNT(*) FROM hidden_content WHERE content_kind = ? AND content_id = ?`, kind, id).Scan(&n)
 	if err != nil {
@@ -115,7 +117,7 @@ func NotHiddenSQL(kind, idColumn string) string {
 // the feature calls it in the transaction that deletes the item (deletion
 // follows the feature's normal rules; the audit log keeps what moderators
 // did).
-func ForgetContent(ctx context.Context, ex Execer, kind string, id int64) error {
+func ForgetContent(ctx context.Context, ex dbx.Execer, kind string, id int64) error {
 	if _, err := ex.ExecContext(ctx, `DELETE FROM hidden_content WHERE content_kind = ? AND content_id = ?`, kind, id); err != nil {
 		return fmt.Errorf("forget hidden content: %w", err)
 	}

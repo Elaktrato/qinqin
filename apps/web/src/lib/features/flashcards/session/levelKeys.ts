@@ -3,8 +3,8 @@
 // decks view's level item cache (one request per level, kept for the
 // session). Entries outside the scheme have no key.
 
-import type { Scheme } from '$lib/api/types';
-import type { LevelItemsCache } from '$lib/context/caches';
+import type { Scheme } from '#lib/api/types.ts';
+import type { LevelItemsCache } from '#lib/context/caches.ts';
 import { loadLevelItems } from '../decks/systemDeckItems';
 import { levelDecks } from '../decks/systemDecks';
 

@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/safety"
 )
 
@@ -18,7 +19,7 @@ func init() {
 	safety.RegisterKind(safety.ContentKind{Name: KindComment, Lookup: lookupComment})
 }
 
-func viewedThrough(ctx context.Context, q safety.Queryer, viewer, shareID int64) (owner int64, group *int64, err error) {
+func viewedThrough(ctx context.Context, q dbx.Querier, viewer, shareID int64) (owner int64, group *int64, err error) {
 	err = q.QueryRowContext(ctx, `SELECT s.user_id FROM journal_shares s WHERE s.id = ?2 AND `+viewerSQL, viewer, shareID).Scan(&owner)
 	if errors.Is(err, sql.ErrNoRows) {
 		return 0, nil, safety.ErrNotFound
@@ -40,7 +41,7 @@ func viewedThrough(ctx context.Context, q safety.Queryer, viewer, shareID int64)
 	return owner, &g, nil
 }
 
-func lookupShare(ctx context.Context, q safety.Queryer, viewer, id int64) (safety.Content, error) {
+func lookupShare(ctx context.Context, q dbx.Querier, viewer, id int64) (safety.Content, error) {
 	owner, group, err := viewedThrough(ctx, q, viewer, id)
 	if err != nil {
 		return safety.Content{}, err
@@ -48,7 +49,7 @@ func lookupShare(ctx context.Context, q safety.Queryer, viewer, id int64) (safet
 	return safety.Content{Owner: owner, GroupID: group, Visible: true}, nil
 }
 
-func lookupComment(ctx context.Context, q safety.Queryer, viewer, id int64) (safety.Content, error) {
+func lookupComment(ctx context.Context, q dbx.Querier, viewer, id int64) (safety.Content, error) {
 	var shareID, author int64
 	err := q.QueryRowContext(ctx, `SELECT share_id, user_id FROM journal_share_comments WHERE id = ?`, id).Scan(&shareID, &author)
 	if errors.Is(err, sql.ErrNoRows) {

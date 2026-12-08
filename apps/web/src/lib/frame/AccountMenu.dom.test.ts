@@ -1,14 +1,14 @@
-import type { User } from '$lib/auth/auth.svelte';
-import { testContext, type TestContext } from '$lib/testing/context';
+import type { User } from '#lib/auth/auth.svelte.ts';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/account/signOut', () => ({ requestSignOut: vi.fn(() => Promise.resolve()) }));
+vi.mock('#lib/account/signOut.ts', () => ({ requestSignOut: vi.fn(() => Promise.resolve()) }));
 
-import { requestSignOut } from '$lib/account/signOut';
-import type { ListedTheme } from '$lib/api/themes';
-import { FALLBACK_THEMES } from '$lib/theme/fallback';
-import { createThemeStore, type ThemeStore } from '$lib/theme/store.svelte';
+import { requestSignOut } from '#lib/account/signOut.ts';
+import type { ListedTheme } from '#lib/api/themes.ts';
+import { FALLBACK_THEMES } from '#lib/theme/fallback.ts';
+import { createThemeStore, type ThemeStore } from '#lib/theme/store.svelte.ts';
 import AccountMenu from './AccountMenu.svelte';
 
 let ctx: TestContext = testContext();
@@ -78,25 +78,24 @@ describe('AccountMenu', () => {
 		expect(trigger.parentElement?.querySelector('[role="tooltip"]')?.textContent).toBe('Account menu');
 	});
 
-	it('lists the name (not an item), Settings, Theme · current, Sources and Sign out', async () => {
+	it('lists the name (not an item), Your profile, Settings, Theme · current, Sources and Sign out', async () => {
 		const trigger = await mount(me());
 		await fireEvent.click(trigger);
 		const menu = screen.getByRole('menu', { name: 'Account menu' });
 		const group = menu.querySelector('[role="group"]') as HTMLElement;
 		expect(group.getAttribute('aria-labelledby')).toBeTruthy();
 		expect(document.getElementById(group.getAttribute('aria-labelledby')!)?.textContent?.trim()).toBe('mei');
-		expect(names()).toEqual(['Settings', 'Announcements', 'Assigned to me', 'Theme qinqin Day', 'Sources', 'Sign out']);
+		expect(names()).toEqual(['Your profile', 'Settings', 'Theme qinqin Day', 'Sources', 'Sign out']);
 		expect(screen.getByRole('menuitem', { name: 'Settings' }).getAttribute('href')).toBe('/settings');
 		expect(screen.getByRole('menuitem', { name: 'Sources' }).getAttribute('href')).toBe('/sources');
 		// Laid out as "Theme   Day ›", named as one phrase.
 		expect(screen.getByRole('menuitem', { name: 'Theme: qinqin Day' })).toBeTruthy();
 	});
 
-	it('Admin settings only for admins', async () => {
+	it('has no Admin item even for admins: Admin is reached from Settings (#356)', async () => {
 		const trigger = await mount(me(true));
 		await fireEvent.click(trigger);
-		expect(names()).toEqual(['Settings', 'Announcements', 'Assigned to me', 'Theme qinqin Day', 'Admin settings', 'Sources', 'Sign out']);
-		expect(screen.getByRole('menuitem', { name: 'Admin settings' }).getAttribute('href')).toBe('/settings?tab=admin');
+		expect(names()).toEqual(['Your profile', 'Settings', 'Theme qinqin Day', 'Sources', 'Sign out']);
 	});
 
 	it('Theme opens the theme level in place: Back, the painted slot as radio items, Appearance settings…', async () => {
@@ -128,7 +127,7 @@ describe('AccountMenu', () => {
 		await fireEvent.click(screen.getByRole('menuitem', { name: /^Theme/ }));
 		await fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' });
 		await fireEvent.click(trigger);
-		expect(names()).toEqual(['Settings', 'Announcements', 'Assigned to me', 'Theme qinqin Day', 'Sources', 'Sign out']);
+		expect(names()).toEqual(['Your profile', 'Settings', 'Theme qinqin Day', 'Sources', 'Sign out']);
 	});
 
 	it('Sign out calls requestSignOut', async () => {

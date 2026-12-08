@@ -1,12 +1,13 @@
 <script lang="ts">
-	// The caller's groups (#313): requests, the groups they are in, joining with an invite.
-	import { t } from '$lib/i18n';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import MyGroups from '$lib/groups/MyGroups.svelte';
+	// /groups opens the Community place on its Groups tab (#364); the server's invite link `/groups#join=…` keeps
+	// working (MyGroups reads the fragment).
+	import CommunityPlace from '#lib/community/CommunityPlace.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
 </script>
 
 <svelte:head>
 	<title>{pageTitle(t('groups.title'))}</title>
 </svelte:head>
 
-<MyGroups />
+<CommunityPlace tab="groups" />

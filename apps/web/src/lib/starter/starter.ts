@@ -11,9 +11,9 @@
 // Hard pauses the word. Again drops it one stage (to the entry point of the previous stage). The stage is the
 // highest one whose threshold the points reach, up to the word's final stage (its normal card).
 
-import { readingLang, studyLang } from '$lib/i18n/lang';
-import type { HintKind, HintMode } from '$lib/features/flashcards/face/hints';
-import type { ReviewEvent, ReviewGrade } from '$lib/studycore/types';
+import { readingLang, studyLang } from '#lib/i18n/lang.ts';
+import type { HintKind, HintMode } from '#lib/features/flashcards/face/hints.ts';
+import type { ReviewEvent, ReviewGrade } from '#lib/studycore/types.ts';
 
 export type StarterProfile = 'ja' | 'zh';
 

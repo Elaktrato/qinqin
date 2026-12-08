@@ -20,9 +20,9 @@ body{margin:0}
     </a>
     <span style="flex-grow: 1"></span>
     <sc-for list="{{tools}}" as="t" hint-placeholder-count="3">
-      <button aria-label="{{t.label}}" style="width: 44px; height: 44px; border: none; background: transparent; color: {{c.muted}}; display: flex; align-items: center; justify-content: center">
+      <a href="{{t.href}}" aria-label="{{t.label}}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.muted}}">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
-      </button>
+      </a>
     </sc-for>
   </header>
 
@@ -93,9 +93,9 @@ class Component extends DCLogic {
     return {
       theme, c,
       tools: [
-        { label: 'Play', icon: 'M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11' },
-        { label: 'Practise writing', icon: 'M4 20l4-1 10-10-3-3L5 16zM14 7l3 3' },
-        { label: 'More', icon: 'M5 12h.5M12 12h.5M19 12h.5' }
+        { label: 'Play', href: 'Entry.dc.html', icon: 'M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11' },
+        { label: 'Practise writing', href: 'CardWriting.dc.html', icon: 'M4 20l4-1 10-10-3-3L5 16zM14 7l3 3' },
+        { label: 'More: origin, word map, AI examples', href: 'EntryMore.dc.html', icon: 'M5 12h.5M12 12h.5M19 12h.5' }
       ],
       chars: [
         { glyph: '故', gloss: 'old, former', aria: '故: open the character' },

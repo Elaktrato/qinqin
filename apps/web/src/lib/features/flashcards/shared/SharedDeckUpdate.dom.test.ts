@@ -1,27 +1,27 @@
 // An update the server only partly applied (it held a newer card row: another device wrote it meanwhile) must not
 // leave a half-updated copy: the deck row's new `shared` link must not turn a word that never arrived into a word
 // the learner "took out" (review web-1, unverified follow-up).
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
-vi.mock('$lib/api/sharedDecks', () => ({ importSharedDeck: vi.fn(), sharedDeckFile: vi.fn(), unpublishDeck: vi.fn() }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/api/sharedDecks.ts', () => ({ importSharedDeck: vi.fn(), sharedDeckFile: vi.fn(), unpublishDeck: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadRawStudyData: vi.fn()
 }));
-vi.mock('$lib/studycore/commands/write', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/commands/write')>()),
+vi.mock('#lib/studycore/commands/write.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/commands/write.ts')>()),
 	pushStudy: vi.fn()
 }));
 
-import type { SharedPreview } from '$lib/api/sharedDecks';
-import { loadRawStudyData } from '$lib/studycore/data';
-import { pushStudy } from '$lib/studycore/commands/write';
-import type { StudyWrite } from '$lib/studycore/plan';
-import type { StudyCard } from '$lib/studycore/types';
-import { PartialPushError } from '$lib/sync/push';
+import type { SharedPreview } from '#lib/api/sharedDecks.ts';
+import { loadRawStudyData } from '#lib/studycore/data.ts';
+import { pushStudy } from '#lib/studycore/commands/write.ts';
+import type { StudyWrite } from '#lib/studycore/plan.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
+import { PartialPushError } from '#lib/sync/push.ts';
 import SharedDeckPreview from './SharedDeckPreview.svelte';
 import { sharedDeckId, sharedLinkOf } from './sharedImport';
 

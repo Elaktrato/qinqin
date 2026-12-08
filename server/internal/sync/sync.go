@@ -11,11 +11,13 @@
 package sync
 
 import (
+	"bytes"
 	"context"
 	"database/sql"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 	"time"
 
 	"qinqin/internal/events"
@@ -70,6 +72,46 @@ type PushBody struct {
 	Limits       []json.RawMessage `json:"limits"`
 	FsrsSets     []json.RawMessage `json:"fsrsSets"`
 	FsrsActive   []json.RawMessage `json:"fsrsActive"`
+
+	// BaseVersions are the version checks of typed rows (contract 159, #455,
+	// docs/contracts/sync/push-versions.json): a typed row named here applies
+	// only while the stored row is still the version the client based it on.
+	// A typed row not named keeps last write wins alone (an older client).
+	BaseVersions []BaseVersion `json:"baseVersions"`
+}
+
+// BaseVersion is one version check: the typed row of Collection, WorkspaceID
+// and ID (its identity, as in SkippedRow) and Version, the stored version the
+// client read (a JSON integer of at least 0), or null when it read no row. The
+// member must be present: a missing version is refused, never read as null.
+type BaseVersion struct {
+	Collection  string          `json:"collection"`
+	WorkspaceID int64           `json:"workspaceId"`
+	ID          string          `json:"id"`
+	Version     json.RawMessage `json:"version"`
+}
+
+// condition reads the check's version: Absent for null.
+func (b BaseVersion) condition() (study.Condition, error) {
+	v := bytes.TrimSpace(b.Version)
+	if len(v) == 0 {
+		return study.Condition{}, errors.New("needs a version (null: no row was read)")
+	}
+	if string(v) == "null" {
+		return study.Condition{Absent: true}, nil
+	}
+	var n int
+	if err := json.Unmarshal(v, &n); err != nil || n < 0 {
+		return study.Condition{}, fmt.Errorf("version %s is not an integer of at least 0", v)
+	}
+	return study.Condition{Version: n}, nil
+}
+
+// rowRef names one typed row of a push.
+type rowRef struct {
+	family    rows.Family
+	workspace int64
+	identity  string
 }
 
 // Typed returns the typed items of the body by collection, in wire order.
@@ -94,6 +136,17 @@ type PushResult struct {
 	// wrong scope (keyed.Check); they are not applied, the rest of the push
 	// is.
 	DataRefused int `json:"dataRefused"`
+	// Skipped names every row counted in DataSkipped (contract 158, #455): a typed row by its collection and id, a
+	// keyed row as collection "rows" and its key. A client merges the queued rows it names again or drops them. Never
+	// nil: an answer always carries the list.
+	Skipped []SkippedRow `json:"skipped"`
+}
+
+// SkippedRow is one row a push did not apply because the server holds a newer write (or the deletion found nothing
+// to delete).
+type SkippedRow struct {
+	Collection string `json:"collection"`
+	ID         string `json:"id"`
 }
 
 // typedItem is one decoded typed push item and its edit.
@@ -101,6 +154,8 @@ type typedItem struct {
 	row     rows.Row
 	edited  time.Time
 	deleted bool
+	// cond is the item's version check (nil: none sent).
+	cond *study.Condition
 }
 
 // Push applies body for userID. It validates the whole body first —
@@ -176,6 +231,9 @@ func Push(ctx context.Context, sqlDB *sql.DB, userID int64, body PushBody) (Push
 			typed = append(typed, typedItem{row: r, edited: study.EditTime(m.UpdatedAt, m.DeletedAt), deleted: m.DeletedAt != nil})
 		}
 	}
+	if err := attachConditions(body.BaseVersions, typed); err != nil {
+		return PushResult{}, err
+	}
 	// A typed item whose stored row this server cannot read back would
 	// replace data it does not understand: the push is refused whole, before
 	// anything applies, like a malformed item.
@@ -188,7 +246,7 @@ func Push(ctx context.Context, sqlDB *sql.DB, userID int64, body PushBody) (Push
 		}
 	}
 
-	var res PushResult
+	res := PushResult{Skipped: []SkippedRow{}}
 	if len(evts) > 0 {
 		accepted, dups, err := events.Append(ctx, sqlDB, evts)
 		if err != nil {
@@ -209,18 +267,60 @@ func Push(ctx context.Context, sqlDB *sql.DB, userID int64, body PushBody) (Push
 			res.DataAccepted++
 		} else {
 			res.DataSkipped++
+			res.Skipped = append(res.Skipped, SkippedRow{Collection: "rows", ID: row.Key})
 		}
 	}
 	for _, it := range typed {
-		outcome, err := study.ApplyOutcome(ctx, sqlDB, userID, it.row, it.edited, it.deleted)
+		outcome, err := study.ApplyChecked(ctx, sqlDB, userID, it.row, it.edited, it.deleted, it.cond)
 		if err != nil {
 			return res, fmt.Errorf("sync push: %w", err)
 		}
 		if outcome == study.Skipped {
 			res.DataSkipped++
+			res.Skipped = append(res.Skipped, SkippedRow{Collection: string(it.row.Family()), ID: it.row.Identity()})
 		} else {
 			res.DataAccepted++ // applied, or equal content that needed no write
 		}
 	}
 	return res, nil
+}
+
+// attachConditions gives each typed item the version check that names it. A
+// check of a collection that is not typed, of no typed item of the push, a
+// second check of one row, or a version that is not null or an integer of at
+// least 0 is ErrInvalid: the whole push is refused before anything applies.
+func attachConditions(checks []BaseVersion, typed []typedItem) error {
+	if len(checks) == 0 {
+		return nil
+	}
+	conds := make(map[rowRef]*study.Condition, len(checks))
+	used := make(map[rowRef]bool, len(checks))
+	for i, b := range checks {
+		f := rows.Family(b.Collection)
+		if !slices.Contains(rows.Families, f) {
+			return fmt.Errorf("%w: baseVersions %d: %q is not a typed collection", ErrInvalid, i, b.Collection)
+		}
+		c, err := b.condition()
+		if err != nil {
+			return fmt.Errorf("%w: baseVersions %d: %v", ErrInvalid, i, err)
+		}
+		ref := rowRef{f, b.WorkspaceID, b.ID}
+		if conds[ref] != nil {
+			return fmt.Errorf("%w: baseVersions %d: a second check of %s %q", ErrInvalid, i, f, b.ID)
+		}
+		conds[ref] = &c
+	}
+	for i := range typed {
+		ref := rowRef{typed[i].row.Family(), typed[i].row.M().WorkspaceID, typed[i].row.Identity()}
+		if c := conds[ref]; c != nil {
+			typed[i].cond = c
+			used[ref] = true
+		}
+	}
+	for i, b := range checks {
+		if !used[rowRef{rows.Family(b.Collection), b.WorkspaceID, b.ID}] {
+			return fmt.Errorf("%w: baseVersions %d: %s %q is no row of this push", ErrInvalid, i, b.Collection, b.ID)
+		}
+	}
+	return nil
 }

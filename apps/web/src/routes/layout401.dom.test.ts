@@ -1,18 +1,18 @@
-import { EventLog } from '$lib/events';
+import { EventLog } from '#lib/events/index.ts';
 import type { MockInstance } from 'vitest';
 import { cleanup, render, waitFor } from '@testing-library/svelte';
 import { createRawSnippet } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
-vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()), afterNavigate: vi.fn() }));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
+vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()), afterNavigate: vi.fn(), beforeNavigate: vi.fn() }));
 
 import { goto } from '$app/navigation';
-import { api } from '$lib/api/client';
-import { createAppContext, type AppContext } from '$lib/context/app.svelte';
-import { contextOf } from '$lib/context/context';
-import { fakeDeps } from '$lib/testing/context';
-import { setUrl } from '$lib/testing/appState.svelte';
+import { api } from '#lib/api/client.ts';
+import { createAppContext, type AppContext } from '#lib/context/app.svelte.ts';
+import { contextOf } from '#lib/context/context.ts';
+import { fakeDeps } from '#lib/testing/context.ts';
+import { setUrl } from '#lib/testing/appState.svelte.ts';
 import Layout from './+layout.svelte';
 
 // The session's event log (record 0009): its methods, faked on the class.
@@ -60,7 +60,7 @@ describe('layout with the real api client', () => {
 		const { findByText } = render(Layout, { props: { children }, context: freshApp() });
 		await findByText('page body');
 		await expect(api('/api/expired')).rejects.toMatchObject({ status: 401 });
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/login', { replaceState: true }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/login', { replace: true }));
 		expect(localStorage.getItem('qinqin.token')).toBeNull();
 		expect(localStorage.getItem('qinqin.workspace')).toBe('4');
 		expect(goto).toHaveBeenCalledTimes(1);

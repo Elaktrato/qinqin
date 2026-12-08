@@ -2,8 +2,8 @@
 	// One member on a look-alike answer (#228): drawn from the stroke data with the strokes that make the difference in
 	// the accent colour and the other strokes in the muted text colour (a cue that is not a hue; forced colours: Highlight), or the font's glyph where there is no usable data (a kana, a
 	// character no installed pack has, data with another stroke count). The member's note says the same in words.
-	import { useSession } from '$lib/context/context';
-	import { fetchStrokeData } from '$lib/writing/strokeData';
+	import { useSession } from '#lib/context/context.ts';
+	import { fetchStrokeData } from '#lib/writing/strokeData.ts';
 	import { strokesFor, type DrawnStroke } from './glyph';
 
 	let {

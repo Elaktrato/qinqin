@@ -1,17 +1,17 @@
-import { newSession, studyContext, type TestContext } from '$lib/testing/context';
+import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadRawStudyData: vi.fn()
 }));
-vi.mock('$lib/studycore/commands/write', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/commands/write')>()),
+vi.mock('#lib/studycore/commands/write.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/commands/write.ts')>()),
 	pushStudy: vi.fn()
 }));
 
-import { loadRawStudyData } from '$lib/studycore/data';
-import { pushStudy } from '$lib/studycore/commands/write';
+import { loadRawStudyData } from '#lib/studycore/data.ts';
+import { pushStudy } from '#lib/studycore/commands/write.ts';
 import { addDeckFromOverview } from './addDeckFromOverview';
 
 let ctx: TestContext = studyContext();

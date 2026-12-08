@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fx from '../../../../../docs/contracts/group-permissions/api.json';
-import type { AdminPermissions, GroupPermissions } from '$lib/api/permissions';
+import type { AdminPermissions, GroupPermissions } from '#lib/api/permissions.ts';
 import { adminGroupRows, defaultRows, narrowRows } from './permissionsView';
 
 const group = fx.group.answer as GroupPermissions;

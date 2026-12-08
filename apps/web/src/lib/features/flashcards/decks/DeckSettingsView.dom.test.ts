@@ -1,11 +1,11 @@
-import { testContext, type TestContext } from '$lib/testing/context';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 vi.mock('$app/navigation', () => ({ goto }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn(),
 	invalidateStudyHistory: vi.fn(),
 	getStudyData: vi.fn(() => Promise.resolve({ decks: [], cards: [] }))
@@ -17,18 +17,18 @@ vi.mock('../commands/decks', async (importOriginal) => ({
 	saveDeckCardTypes: vi.fn(),
 	saveDeckNewOrder: vi.fn()
 }));
-vi.mock('$lib/api/frequency', () => ({ getFrequencyPacks: vi.fn(async () => []) }));
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(async () => []) }));
+vi.mock('#lib/api/frequency.ts', () => ({ getFrequencyPacks: vi.fn(async () => []) }));
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(async () => []) }));
 
-import { loadStudyHistory } from '$lib/studycore/data';
-import { getFrequencyPacks } from '$lib/api/frequency';
-import { getSchemes } from '$lib/api/schemes';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { getFrequencyPacks } from '#lib/api/frequency.ts';
+import { getSchemes } from '#lib/api/schemes.ts';
 import { deleteDeck, renameDeck, saveDeckCardTypes, saveDeckNewOrder } from '../commands/decks';
-import type { Deck, StudyCard } from '$lib/studycore/types';
-import { primaryActions } from '$lib/ui/testing/primary';
+import type { Deck, StudyCard } from '#lib/studycore/types.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import DeckSettingsView from './DeckSettingsView.svelte';
 import LimitsStub from './testing/LimitsStub.svelte';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 let ctx: TestContext = testContext();
 beforeEach(() => {
@@ -62,12 +62,13 @@ afterEach(() => {
 });
 
 describe('DeckSettingsView', () => {
-	it('has one primary Save; the name and order are base underlines', async () => {
+	it('no primary; the name and order are base underlines, Save name shows once the name changed (#360)', async () => {
 		render(DeckSettingsView, { props: { deckId: 'd1' }, context: ctx.context });
 		await screen.findByRole('heading', { level: 1, name: 'Greetings settings' });
-		const nameForm = screen.getByRole('button', { name: 'Save name' }).closest('form')!;
-		expect(primaryActions(nameForm)).toHaveLength(1);
-		expect(screen.getByRole('button', { name: 'Save name' }).className).toContain('primary');
+		expect(primaryActions(document.body)).toHaveLength(0);
+		expect(screen.queryByRole('button', { name: 'Save name' })).toBeNull();
+		await fireEvent.input(screen.getByLabelText('Deck name'), { target: { value: 'Hello' } });
+		expect(screen.getByRole('button', { name: 'Save name' }).className).toContain('plain');
 		expect(screen.getByLabelText('Deck name').closest('.field')).toBeTruthy();
 		expect(screen.getByLabelText('Order of new cards').closest('.field')).toBeTruthy();
 	});
@@ -77,7 +78,7 @@ describe('DeckSettingsView', () => {
 		const input = (await screen.findByLabelText('Deck name')) as HTMLInputElement;
 		expect(input.value).toBe('Greetings');
 		await fireEvent.input(input, { target: { value: '   ' } });
-		await fireEvent.click(screen.getByRole('button', { name: 'Save name' }));
+		await fireEvent.submit(input.closest('form')!);
 		expect(renameDeck).not.toHaveBeenCalled();
 		expect((await screen.findByRole('alert')).textContent).toContain('name');
 		await fireEvent.input(input, { target: { value: 'Hello' } });
@@ -102,10 +103,10 @@ describe('DeckSettingsView', () => {
 		render(DeckSettingsView, { props: { deckId: 'd1' }, context: ctx.context });
 		await screen.findByLabelText('Deck name');
 		await fireEvent.click(screen.getByRole('button', { name: 'Delete deck' }));
-		const dialog = screen.getByRole('alertdialog');
-		expect(dialog.textContent).toContain('Delete “Greetings”? Its 3 cards: 1 stays in Verbs and 2 move to General.');
+		const dialog = await screen.findByRole('dialog', { name: /Delete “Greetings”\?/ });
+		expect(dialog.textContent).toContain('Its 3 cards: 1 stays in Verbs and 2 move to General.');
 		expect(deleteDeck).not.toHaveBeenCalled();
-		await fireEvent.click(screen.getByRole('button', { name: 'Delete “Greetings”' }));
+		await fireEvent.click(within(dialog).getByRole('button', { name: 'Delete deck' }));
 		await waitFor(() => expect(deleteDeck).toHaveBeenCalledWith(expect.anything(), 1, 'd1'));
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/flashcards'));
 	});
@@ -114,8 +115,8 @@ describe('DeckSettingsView', () => {
 		render(DeckSettingsView, { props: { deckId: 'd1' }, context: ctx.context });
 		await screen.findByLabelText('Deck name');
 		await fireEvent.click(screen.getByRole('button', { name: 'Delete deck' }));
-		await fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
-		expect(screen.queryByRole('alertdialog')).toBeNull();
+		await fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Cancel' }));
+		await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
 		expect(deleteDeck).not.toHaveBeenCalled();
 	});
 

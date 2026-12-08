@@ -3,7 +3,7 @@
 // minutes ago would show as due again. Merged into the history like queued
 // reviews (store.ts), deduplicated by id, so a refreshed log makes them moot.
 
-import type { StudyEventBody } from '$lib/api/types';
+import type { StudyEventBody } from '#lib/api/types.ts';
 import { drillOfType } from './drills';
 
 export const RECENT_SENT_KEY = 'qinqin.study.sent.v1';

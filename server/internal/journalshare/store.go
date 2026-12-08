@@ -21,6 +21,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/journal"
 	"qinqin/internal/safety"
 )
@@ -108,12 +109,6 @@ type Share struct {
 	Groups      []Group  `json:"groups"`
 }
 
-type queryer interface {
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-	ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error)
-}
-
 func scanIDs(rows *sql.Rows, err error) ([]int64, error) {
 	if err != nil {
 		return nil, err
@@ -131,7 +126,7 @@ func scanIDs(rows *sql.Rows, err error) ([]int64, error) {
 }
 
 // audienceOf is everyone a share reaches now, without its owner, sorted.
-func audienceOf(ctx context.Context, q queryer, shareID int64) ([]int64, error) {
+func audienceOf(ctx context.Context, q dbx.Execer, shareID int64) ([]int64, error) {
 	return scanIDs(q.QueryContext(ctx, `
 		SELECT target_id FROM journal_share_targets t JOIN journal_shares s ON s.id = t.share_id
 			WHERE t.share_id = ?1 AND t.target_id IS NOT NULL AND t.target_id <> s.user_id
@@ -147,7 +142,7 @@ func (s *Store) Audience(ctx context.Context, shareID int64) ([]int64, error) {
 	return audienceOf(ctx, s.DB, shareID)
 }
 
-func (s *Store) load(ctx context.Context, q queryer, where string, args ...any) (*Share, error) {
+func (s *Store) load(ctx context.Context, q dbx.Execer, where string, args ...any) (*Share, error) {
 	var sh Share
 	err := q.QueryRowContext(ctx, `SELECT id, user_id, workspace_id, entry_id, created_at FROM journal_shares WHERE `+where, args...).
 		Scan(&sh.ID, &sh.OwnerID, &sh.WorkspaceID, &sh.EntryID, &sh.CreatedAt)
@@ -307,7 +302,7 @@ func (s *Store) SetShare(ctx context.Context, owner, workspaceID int64, entryID 
 
 // deleteShares removes the shares a WHERE clause on journal_shares (alias
 // s) selects, with everything about them, and forgets their reports.
-func deleteShares(ctx context.Context, q queryer, where string, args ...any) error {
+func deleteShares(ctx context.Context, q dbx.Execer, where string, args ...any) error {
 	ids, err := scanIDs(q.QueryContext(ctx, `SELECT s.id FROM journal_shares s WHERE `+where, args...))
 	if err != nil {
 		return err

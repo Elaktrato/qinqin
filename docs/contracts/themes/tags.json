@@ -1,0 +1,14 @@
+{
+  "_doc": "The tags shown on a word, card or result (v0.11.0 design §5, #355): outline pills ordered by kind — level first, then frequency, then word kind, then the person's own tags (decks, notes) in the accent — and within a kind in the order given. At most `max` (3) are shown; when more exist, the last shown place becomes a count of the rest (`more`), so at most `max` pills are drawn in all. `kinds` is the order of every case's input; `shown` the kinds and labels drawn, `more` the hidden count (0: no count).",
+  "max": 3,
+  "order": ["level", "frequency", "wordKind", "own"],
+  "cases": [
+    {"name": "already in order", "tags": [["level", "HSK 3"], ["frequency", "Top 2000"], ["wordKind", "noun"]], "shown": [["level", "HSK 3"], ["frequency", "Top 2000"], ["wordKind", "noun"]], "more": 0},
+    {"name": "own tags go last, the level first", "tags": [["own", "Travel"], ["wordKind", "verb"], ["level", "HSK 1"]], "shown": [["level", "HSK 1"], ["wordKind", "verb"], ["own", "Travel"]], "more": 0},
+    {"name": "four tags: two shown and +2", "tags": [["own", "Travel"], ["level", "HSK 2"], ["frequency", "Top 500"], ["wordKind", "noun"]], "shown": [["level", "HSK 2"], ["frequency", "Top 500"]], "more": 2},
+    {"name": "two own tags keep their order", "tags": [["own", "Book: 故乡"], ["own", "Travel"]], "shown": [["own", "Book: 故乡"], ["own", "Travel"]], "more": 0},
+    {"name": "six tags: two shown and +4", "tags": [["own", "A"], ["own", "B"], ["own", "C"], ["wordKind", "noun"], ["level", "JLPT N4"], ["frequency", "Top 1000"]], "shown": [["level", "JLPT N4"], ["frequency", "Top 1000"]], "more": 4},
+    {"name": "no tags", "tags": [], "shown": [], "more": 0},
+    {"name": "exactly three never collapses", "tags": [["own", "A"], ["own", "B"], ["own", "C"]], "shown": [["own", "A"], ["own", "B"], ["own", "C"]], "more": 0}
+  ]
+}

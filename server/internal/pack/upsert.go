@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+
+	"qinqin/internal/dbx"
 )
 
 // Column is one column of a registry row an import writes. Value is its
@@ -45,11 +47,6 @@ func ManifestColumns(m Manifest, own ...Column) []Column {
 	return TermColumns(m.Name, m.Version, m.License, m.Attribution, m.Notice, own...)
 }
 
-// RowQuerier is what UpsertRegistry writes through (*sql.Tx).
-type RowQuerier interface {
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}
-
 // UpsertRegistry writes the registry row r and returns its rowid (the id
 // column of a table that has one) and whether it wrote. A new pack is
 // inserted. An installed pack whose columns are all unchanged (IS NOT, so
@@ -58,7 +55,7 @@ type RowQuerier interface {
 // but the insert-only ones is updated, updated_at is stamped and an
 // uninstalled pack is revived (deleted_at NULL). The table must have a
 // unique pack_id and the columns updated_at and deleted_at.
-func UpsertRegistry(ctx context.Context, q RowQuerier, r Registry) (rowID int64, changed bool, err error) {
+func UpsertRegistry(ctx context.Context, q dbx.Querier, r Registry) (rowID int64, changed bool, err error) {
 	// A scoped registry's row takes the import's scope (#318): a column the
 	// import set itself (local) is overridden.
 	if extra := scopeColumns(ctx, r.Table); extra != nil {

@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/uploads/intake.json';
 import { API_ERROR_KEYS } from './apiErrors';
 import { MAX_PACK_UPLOAD } from './packs';
-import { MAX_UPLOAD_BYTES } from '$lib/features/journal/photoFlow';
-import { IMPORT_MAX_BYTES } from '$lib/features/reader/textImport';
+import { MAX_UPLOAD_BYTES } from '#lib/features/journal/photoFlow.ts';
+import { IMPORT_MAX_BYTES } from '#lib/features/reader/textImport.ts';
 import { MAX_THEME_FILE } from './ownThemes';
+import { ANKI_MAX_BYTES } from './ankiImport';
 
 // docs/contracts/uploads/intake.json (#324): the caps the client checks before it sends a file are the server's,
 // and every answer of the shared intake has a catalogue text.
@@ -26,6 +27,7 @@ describe('docs/contracts/uploads/intake.json', () => {
 		expect(MAX_UPLOAD_BYTES).toBe(rule('photo').maxBytes);
 		expect(IMPORT_MAX_BYTES).toBe(rule('text').maxBytes);
 		expect(MAX_THEME_FILE).toBe(rule('theme').maxBytes);
+		expect(ANKI_MAX_BYTES).toBe(rule('anki').maxBytes);
 	});
 
 	it('has a catalogue text for every answer', () => {

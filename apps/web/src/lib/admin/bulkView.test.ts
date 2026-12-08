@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/auth/admin-bulk.json';
-import { bulkNeedsCode, bulkRequest, canApply, doneText, effectiveOptions, NO_OPTIONS, previewLines } from './bulkView';
+import { bulkRequest, canApply, doneText, effectiveOptions, NO_OPTIONS, previewLines } from './bulkView';
 
 describe('bulk account actions (docs/contracts/auth/admin-bulk.json)', () => {
 	it('says when accounts without a password are signed out instead (#337)', () => {
@@ -32,12 +32,6 @@ describe('bulk account actions (docs/contracts/auth/admin-bulk.json)', () => {
 		expect(bulkRequest({ all: true }, { ...NO_OPTIONS, signOut: true, notify: true }, { currentPassword: 'x' }, false).notify).toBe(false);
 	});
 
-	it('asks for a code from an administrator with any second step', () => {
-		expect(bulkNeedsCode({ totp: false, passkeys: 0 }, false)).toBe(false);
-		expect(bulkNeedsCode({ totp: true }, false)).toBe(true);
-		expect(bulkNeedsCode({ totp: false, passkeys: 1 }, false)).toBe(true);
-		expect(bulkNeedsCode(undefined, true)).toBe(true);
-	});
 
 	it('describes the preview and the result', () => {
 		expect(previewLines(fixture.preview.body)).toEqual([

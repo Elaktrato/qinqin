@@ -8,7 +8,7 @@
 // One lookup is in flight at a time: a newer scan, leaving the
 // scan region, or the parent popup closing aborts it, and a late result for
 // a closed parent opens nothing (the stack refuses an unknown parent too).
-import type { LookupResult } from '$lib/api/types';
+import type { LookupResult } from '#lib/api/types.ts';
 import { hoverable } from './lookup';
 import type { LookupFn } from './lookupCache';
 import { sliceCodePoints } from './paragraphText';

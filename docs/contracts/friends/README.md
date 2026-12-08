@@ -22,7 +22,8 @@ File: `api.json` (the answers, the limits and the streak cases).
 ## Finding people
 
 - **Candidates** (`GET /api/friends/candidates`): only the people #313 already shows the caller — the group admins of
-  their active groups and the members of groups they lead — in reach, not yet friends or asked. Plain members of a
+  their active groups and the members of groups they lead — in reach, not yet friends or asked, and not those who
+  turned "friend requests from group members" off (`groupRequests`, #364). Plain members of a
   group are not listed to each other.
 - **By exact user name or email** (`POST /api/friend-requests {name}`): the user name compares as at sign-in
   (NFKC, case folded), an address with `@` as an email (lower-cased).
@@ -37,7 +38,9 @@ File: `api.json` (the answers, the limits and the streak cases).
 ## The shared view
 
 Each person has **four switches**, all **off** by default, the same for every friend (`PUT /api/friends/sharing`,
-all four members required). Nothing else is ever shared: never decks, cards, journal entries, notes or study history.
+all four members required). Since #364 (contract 146) they are the audiences of the same parts of the profile
+(`profiles/README.md`): off is "only me", on is "friends" or a wider audience the part already has, and a friend sees
+every part shared with friends or wider. Nothing else is ever shared: never decks, cards, journal entries, notes or study history.
 The numbers are **computed on request** from the friend's event log and rows, never stored:
 
 | item | value |

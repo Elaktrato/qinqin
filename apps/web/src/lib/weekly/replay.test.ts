@@ -1,14 +1,14 @@
 import { describe, expect, it, beforeEach } from 'vitest';
 import fixture from '../../../../../docs/contracts/weekly/week-summary.json';
 import type { CharRow } from '../api/types';
-import { usesHan } from '$lib/languages';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { cellStates, masteryGlyphs, sectionStats } from '$lib/studycore/charGroups';
-import { masteryFromSchedules } from '$lib/studycore/mastery';
-import { scheduleAt, type TimelinePoint } from '$lib/studycore/scheduler';
-import { IDENTITY_CLOCK, clockFromRuns } from '$lib/studycore/studyClock';
-import { GENERAL_DECK_ID } from '$lib/studycore/types';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
+import { usesHan } from '#lib/languages/index.ts';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { cellStates, masteryGlyphs, sectionStats } from '#lib/studycore/charGroups.ts';
+import { masteryFromSchedules } from '#lib/studycore/mastery.ts';
+import { scheduleAt, type TimelinePoint } from '#lib/studycore/scheduler.ts';
+import { IDENTITY_CLOCK, clockFromRuns } from '#lib/studycore/studyClock.ts';
+import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
 import { addDays, studyDay, type ZoneChange } from '../time/studyDay';
 import {
 	charactersLearned,
@@ -18,7 +18,7 @@ import {
 	wordsReachingMature,
 	type Timelines
 } from './replay';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 // A fresh memo per test (record 0009: the session owns one).
 let timelineMemo = new Map<string, Timelines>();

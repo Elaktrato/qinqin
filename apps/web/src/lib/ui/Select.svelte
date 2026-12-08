@@ -91,20 +91,22 @@
 		min-width: 0;
 	}
 	.label {
-		font-size: var(--font-size-label);
+		font-size: var(--font-size-xs);
+		font-weight: var(--weight-bold);
 		color: var(--readable-muted);
 	}
 	select {
 		box-sizing: border-box;
 		width: 100%;
-		min-height: 2.25rem;
+		min-height: var(--hit);
 		padding: var(--space-1) 0;
 		border: 0;
-		border-bottom: 1px solid var(--line);
+		border-bottom: var(--outline-width) solid var(--line);
 		border-radius: 0;
 		background: transparent;
 		color: var(--text);
 		font: inherit;
+		font-size: 1.0625rem;
 		line-height: var(--line-body);
 		transition: box-shadow var(--motion-fast) var(--ease-standard);
 	}

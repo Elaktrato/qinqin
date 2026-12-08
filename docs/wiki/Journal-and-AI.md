@@ -31,7 +31,7 @@ The review is stored with the entry. Editing the text afterwards marks it as **W
 
 Every correction can be asked about (#298): open it in the margin (or the phone's bottom sheet) and press **Ask**. Type your question in any language ("Why not 了 here?", "Is my version also possible?", "Give me another example") and press **Ask** again (Ctrl+Enter or ⌘+Enter on a keyboard); the answer comes in the explanation language of the Journal settings, may quote the language you study, and names the provider and model that wrote it ("Answered by …"). Under the overall review, **Questions about the review** is the same for the whole review ("What should I practise?"). The corrections of a [conversation](#conversation-partner) can be asked about the same way.
 
-- What is sent: the entry text (or your message in the conversation), the correction (or, for the review, every correction and the summary), the questions and answers so far and your correction guidance, on your own key, nothing else. When you hide a romanisation (Settings → Appearance), the AI is asked to write none.
+- What is sent: the entry text (or your message in the conversation), the correction (or, for the review, every correction and the summary), the questions and answers so far and your correction guidance, on your own key, nothing else. When you hide a romanisation (Settings → Appearance and layout), the AI is asked to write none.
 - **Not a mistake:** once a mistake has an answer, you can mark it **Not a mistake** (the answer says so when the AI thinks what you wrote was fine). It then no longer counts as a mistake: the margin counts it as "not a mistake" and its dot is a dashed ring. **Count it as a mistake again** undoes it.
 - A thread holds up to 5 questions, an entry or a conversation up to 30, a question up to 500 characters (answers are cut at 1,500). As with the partner, a lost answer is picked up when it arrives, and asking the same question again never asks the AI twice.
 - The questions are stored with the review: they sync, are part of [your data](Your-data) and backups, and go with the entry, a new review, or the conversation (discarding or saving it). After you edit the entry, a question about the earlier text is marked **About an earlier version of the entry**.
@@ -105,7 +105,7 @@ Only when you press an AI button, and only to the active provider: the entry tex
 ## AI voices
 
 An optional voice for words and sentences that have no recording, made by your own provider with your own key (**off
-by default**). Switch it on per workspace in Settings → Workspaces → Audio → **AI voice**, choose the provider (OpenAI
+by default**). Switch it on per workspace in Settings → Sound and speaking → **AI voice**, choose the provider (OpenAI
 or Google Gemini, when you hold a working key for one; the active provider of the journal can be another), the voice,
 the model and the speed, and **Listen** to a sample. It then speaks every play button without a recording, listening
 and dictation cards, course lessons and read aloud in the reader; a recording from an audio pack always plays first,

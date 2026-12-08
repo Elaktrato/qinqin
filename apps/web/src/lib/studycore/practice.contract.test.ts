@@ -4,9 +4,9 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../docs/contracts/study/practice.json';
-import type { StudyEvent } from '$lib/events';
-import { planPractice, practiceCandidates, type PracticeRequest } from '$lib/features/flashcards/session/practicePlan';
-import { studyDay } from '$lib/time/studyDay';
+import type { StudyEvent } from '#lib/events/index.ts';
+import { planPractice, practiceCandidates, type PracticeRequest } from '#lib/features/flashcards/session/practicePlan.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
 import { dailyStreak, GRADE_BONUS, PRACTICE_ANSWER_XP, xpFromReviews } from './exp';
 import { DEFAULT_W } from './fsrsParams';
 import { parsePractice, practiceOf, practicePayload, PRACTICE_EVENT, PRACTICE_SESSIONS, type PracticeInput } from './practice';

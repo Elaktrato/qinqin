@@ -21,6 +21,13 @@ describe('parseScriptsRoute', () => {
 		expect(parseScriptsRoute('hiragana/practice/recall/extra', kana)).toEqual({ view: 'overview', system: 'hiragana' });
 	});
 
+	it('the Hangul syllable builder is its own page; other systems have none (#360 HangulBuild board)', () => {
+		expect(parseScriptsRoute('hangul/build', ['hangul'])).toEqual({ view: 'build', system: 'hangul' });
+		expect(parseScriptsRoute('hiragana/build', kana)).toEqual({ view: 'overview', system: 'hiragana' });
+		expect(parseScriptsRoute('hangul/build/extra', ['hangul'])).toEqual({ view: 'overview', system: 'hangul' });
+		expect(scriptsHref({ view: 'build', system: 'hangul' })).toBe('/scripts/hangul/build');
+	});
+
 	it('has no system when the language has none', () => {
 		expect(parseScriptsRoute('hiragana', [])).toEqual({ view: 'overview', system: '' });
 	});

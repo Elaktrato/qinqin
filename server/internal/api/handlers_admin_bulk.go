@@ -43,15 +43,12 @@ func writeBulkScopeError(w http.ResponseWriter, err error) bool {
 
 // handleAdminBulkPreview serves POST /api/admin/users/bulk/preview {scope}:
 // what a bulk action would reach, for the confirmation. It changes nothing.
-func (s *server) handleAdminBulkPreview(w http.ResponseWriter, r *http.Request) {
-	ap := s.requireAdminPrincipal(w, r)
-	if ap == nil {
-		return
-	}
+func (s *adminAPI) handleAdminBulkPreview(w http.ResponseWriter, r *http.Request) {
+	ap := principalOf(r)
 	var req struct {
 		Scope bulkScopeBody `json:"scope"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	p, err := auth.PreviewBulk(r.Context(), s.db, ap.User.ID, ap.SessionID, req.Scope.scope())
@@ -73,22 +70,17 @@ func (s *server) handleAdminBulkPreview(w http.ResponseWriter, r *http.Request) 
 // administrator's re-authentication. The scope is checked before the
 // re-authentication (a refusal spends no attempt); then the per-admin
 // admin-bulk budget; then one transaction.
-func (s *server) handleAdminBulk(w http.ResponseWriter, r *http.Request) {
-	ap := s.requireAdminPrincipal(w, r)
-	if ap == nil {
-		return
-	}
+func (s *adminAPI) handleAdminBulk(w http.ResponseWriter, r *http.Request) {
+	ap := principalOf(r)
 	var req struct {
 		Scope                 bulkScopeBody `json:"scope"`
 		RequirePasswordChange bool          `json:"requirePasswordChange"`
 		SignOut               bool          `json:"signOut"`
 		RevokeTokens          bool          `json:"revokeTokens"`
 		Notify                bool          `json:"notify"`
-		CurrentPassword       string        `json:"currentPassword"`
-		Code                  string        `json:"code"`
-		PasskeyConfirmation   string        `json:"passkeyConfirmation"`
+		adminProof                          // the acting administrator's re-authentication
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if !req.RequirePasswordChange && !req.SignOut {
@@ -102,7 +94,7 @@ func (s *server) handleAdminBulk(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
-	if !s.requireAdminReauth(w, r, ap.User.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
+	if !s.requireAdminReauth(w, r, ap.User.ID, req.adminProof) {
 		return
 	}
 	l := s.authLimiter("admin-bulk")
@@ -134,7 +126,7 @@ func (s *server) handleAdminBulk(w http.ResponseWriter, r *http.Request) {
 // holds 100 mails, so a large action waits for room instead of dropping
 // them; the mail service's hourly cap still applies (dropped and logged
 // without addresses). Never blocks the request.
-func (s *server) notifyBulk(targets []auth.MailTarget, requireChange, tokens bool, acceptLanguage string) {
+func (s *adminAPI) notifyBulk(targets []auth.MailTarget, requireChange, tokens bool, acceptLanguage string) {
 	kind := mail.KindSignedOut
 	switch {
 	case requireChange:

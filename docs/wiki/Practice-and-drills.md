@@ -32,11 +32,11 @@ two characters and its dictionary readings agree on one pattern, so words with t
   the field (`3 4`, `34`; `0` or `5` is the neutral tone; `ni3 hao3` or `nǐ hǎo` work too), or tap them with the tone
   buttons under each character, then **Check** or Enter. On a phone the field opens the number keyboard and keeps it
   open from one word to the next: Enter checks, Enter again goes on.
-- **Grading** follows Settings → Study → Tones, the same switches as the Tones flashcards: by default the dictionary
+- **Grading** follows Settings → Reading aids → Tones, the same switches as the Tones flashcards: by default the dictionary
   (citation) tones are graded, and a tone changed by tone sandhi also counts (你好: 3-3, or 2-3 as spoken). With
   **Grade spoken tones** only the spoken tones are right. With **Show tone sandhi** the answer shows the spoken tone
   after the citation tone (`nǐ → ní`). A word is always practised under its dictionary pattern: 你好 is the pair 3-3.
-- **With pinyin hidden** (Settings → Study, romanisation) nothing changes in the exercise: you see the characters,
+- **With pinyin hidden** (Settings → Reading aids, romanisation) nothing changes in the exercise: you see the characters,
   and the answer shows tone numbers and tone contours instead of pinyin.
 - **The grid** on the Practice page shows each pair's share of right answers over its last 10 answers, marked weak
   (below 60 %), fair or strong; pairs without any word are dimmed. **Practise my weakest pairs** starts a round of
@@ -46,7 +46,7 @@ two characters and its dictionary readings agree on one pattern, so words with t
 
 In a Japanese workspace, **Conjugation** drills the verbs and adjectives of the words you study (a word counts once
 you have reviewed one of its cards). Each word has an item per **form family**: polite (〜ます, 〜ません, 〜ましょう),
-polite past, plain negative, plain past, て-form, and, when you switch them on in Settings → Study → Conjugation,
+polite past, plain negative, plain past, て-form, and, when you switch them on in Settings → Study → More study options → Conjugation,
 potential, volitional, the conditionals (〜ば, 〜たら), passive and causative. Within a family the questions take turns
 through its forms.
 
@@ -56,7 +56,7 @@ through its forms.
   Enter that finishes converting does not check), or **Check**. Stuck? **Show choices** offers four forms; a right
   choice counts as right after a hint (Hard). A variant such as 食べれる or 高くありません is right too, and the
   answer shows the standard form.
-- The kana reading is shown with every form written in kanji (来ない【こない】); romaji only while Settings → Study →
+- The kana reading is shown with every form written in kanji (来ない【こない】); romaji only while Settings → Reading aids →
   Romanisation shows it.
 - Irregular verbs (する, 来る, 行く, ある, 問う, the honorific verbs), いい and な-adjectives follow their own rules. Forms
   a verb does not use are not asked (分かる has no potential, ござる only its polite forms). The word class comes from
@@ -76,7 +76,7 @@ some lists are put in a better order, a few glosses are clearer); nouns without 
 - Every measure word the dictionary lists is right; the answer names the usual one first and the others under "Also
   right". Where 个 is understood but not the standard word (一个猫), it counts as right after a hint, and the answer says
   which word is standard. 个 is never accepted for nouns where it is wrong (一个纸, 一个衣服, 一个水).
-- Pinyin and bopomofo show only while Settings → Study → Romanisation shows them. A noun you write in traditional
+- Pinyin and bopomofo show only while Settings → Reading aids → Romanisation shows them. A noun you write in traditional
   characters gets its measure words in traditional characters.
 
 ## Counters and counter readings (Japanese)
@@ -92,7 +92,7 @@ nouns; reviewed by agents acting as Japanese teachers, not yet by a person):
   何 (dates also 14, 20 and 24; ages 20; o'clock and months 11 and 12), one counter after the other. Type the reading in
   kana or romaji; if your keyboard turns it into kanji (三本), you are asked again in kana. Common variants are right
   too (じっぽん, はちほん, さんかい), and the choices are the classic slips (さんほん, さんぽん, ようか for the 4th).
-- Romaji shows only while Settings → Study → Romanisation shows it; kana always shows.
+- Romaji shows only while Settings → Reading aids → Romanisation shows it; kana always shows.
 
 ## Look-alike characters (Chinese and Japanese)
 
@@ -107,8 +107,8 @@ are there from the start. A traditional-Chinese workspace (zh-Hant) gets the tra
 - **The answer** lists every character of the set with its readings, meaning and example word, what to look at ("the
   upper stroke is the shorter one") and the strokes that make the difference drawn in colour (from the installed stroke
   data; the other strokes faded).
-- Pinyin, bopomofo and romaji show only while Settings → Study → Romanisation shows them; kana always shows.
-- The characters are set large in your hanzi font (Settings → Appearance) for your workspace's script, at a regular
+- Pinyin, bopomofo and romaji show only while Settings → Reading aids → Romanisation shows them; kana always shows.
+- The characters are set large in your hanzi font (Settings → Appearance and layout) for your workspace's script, at a regular
   weight, so the small differences stay visible on a phone.
 - **Word pages** name the look-alikes of their characters: "Easily confused with: 末", each a link.
 

@@ -1,12 +1,12 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/tokens', () => ({ createToken: vi.fn() }));
+vi.mock('#lib/api/tokens.ts', () => ({ createToken: vi.fn() }));
 
-import { createToken } from '$lib/api/tokens';
-import { ApiError } from '$lib/api/client';
-import { deferred, escape, pressEnter } from '$lib/ui/testing/dialogForm';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { createToken } from '#lib/api/tokens.ts';
+import { ApiError } from '#lib/api/client.ts';
+import { deferred, escape, pressEnter } from '#lib/ui/testing/dialogForm.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import CreateTokenDialog from './CreateTokenDialog.svelte';
 
 const created = { token: 'qq_secret', accessToken: { id: 3 } };
@@ -29,7 +29,7 @@ afterEach(() => {
 });
 
 describe('CreateTokenDialog', () => {
-	it('name, password, workspace and expiry are base controls; the token sits in a raised Panel', async () => {
+	it('name, password, workspace and expiry are base controls; the token sits in a plain read-only field, no box (#366)', async () => {
 		vi.mocked(createToken).mockResolvedValue(created as never);
 		const f = setup();
 		expect(screen.getByLabelText('Name').closest('.field')).toBeTruthy();
@@ -41,7 +41,7 @@ describe('CreateTokenDialog', () => {
 		await fireEvent.input(f.password, { target: { value: 'pw' } });
 		await fireEvent.click(f.submit);
 		const token = await screen.findByLabelText('Your new access token', { selector: 'input' });
-		expect(token.closest('.panel.raised')).toBeTruthy();
+		expect(token.closest('.panel')).toBeNull();
 		expect(screen.getByRole('button', { name: 'Copy' }).className).toContain('icon-button');
 	});
 

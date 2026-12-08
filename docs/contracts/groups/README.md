@@ -111,7 +111,7 @@ membership-scoped: a server administrator who is not in the group gets 404 there
 | `PATCH /api/admin/groups/{id}` | admin | `{group}` like `admin_create`; `reauth.json` |
 | `DELETE /api/admin/groups/{id}` | admin | 204; `confirm` the name, re-authentication |
 | `PUT /api/admin/groups/{id}/members/{userId}` | admin | `admin_set_member` (201 new, else 200); `reauth.json` |
-| `DELETE /api/admin/groups/{id}/members/{userId}` | admin | 204 |
+| `DELETE /api/admin/groups/{id}/members/{userId}` | admin | 204; re-authenticated (`auth/admin-reauth.json`, #367) |
 | `GET /api/admin/users/{id}/groups` | admin | `admin_user_groups` |
 
 No group route takes an access token (403 `token_not_allowed`), and the service worker caches none.

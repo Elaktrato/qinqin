@@ -6,12 +6,12 @@
 // calls known left out first. Judging, the placement exams' early stop and the placement chain live here too. Pure
 // and deterministic for a seed.
 
-import type { Course, CourseSection, CourseUnit, CourseWord } from '$lib/api/courses';
-import { blankSpans, pickDistractors } from '$lib/exercises/cloze';
-import { markedSyllable, parsePinyin, type Tone } from '$lib/exercises/tones';
-import { shuffleTokens } from '$lib/exercises/wordSalad';
-import { planCheck } from '$lib/placement/levelCheck';
-import { EMPTY_KNOWN_INDEX, familiarity, type KnownIndex } from '$lib/studycore/known';
+import type { Course, CourseSection, CourseUnit, CourseWord } from '#lib/api/courses.ts';
+import { blankSpans, pickDistractors } from '#lib/exercises/cloze.ts';
+import { markedSyllable, parsePinyin, type Tone } from '#lib/exercises/tones.ts';
+import { shuffleTokens } from '#lib/exercises/wordSalad.ts';
+import { planCheck } from '#lib/placement/levelCheck.ts';
+import { EMPTY_KNOWN_INDEX, familiarity, type KnownIndex } from '#lib/studycore/known.ts';
 import { CHOICES, choicePool, findUnit, question, type Answer, type Question, type Step, type WordInfo } from './flow';
 
 /** A fill-the-gap item of a grammar lesson (grammar's cloze exercise), as a test asks it. */

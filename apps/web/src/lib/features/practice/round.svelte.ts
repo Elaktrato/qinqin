@@ -1,7 +1,7 @@
 // One round of questions (record 0009: a runes class, owned by the view that runs the round). Each entry is asked
 // once; its answer is recorded once (the caller writes the event); `next` moves on only after an answer.
 
-import type { ReviewGrade } from '$lib/studycore/types';
+import type { ReviewGrade } from '#lib/studycore/types.ts';
 import { roundResult, type RoundResult } from './answer';
 import type { DrillAnswerInput, RoundEntry } from './types';
 

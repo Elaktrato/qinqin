@@ -27,7 +27,8 @@ test('Home revisited shows its widgets at once and refreshes them behind', async
 	await widgetsShown(page);
 
 	const bar = page.getByRole('navigation', { name: 'Main' });
-	await bar.getByRole('link', { name: 'Decks' }).click();
+	await bar.getByRole('link', { name: 'Study' }).click();
+	await page.getByRole('list', { name: 'Ways to study' }).getByRole('link', { name: 'Decks' }).click();
 	await expect(page).toHaveURL(/\/flashcards$/);
 	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 
@@ -51,7 +52,7 @@ test('Home revisited shows its widgets at once and refreshes them behind', async
 	});
 	await page.clock.fastForward(20_000);
 
-	await bar.getByRole('link', { name: 'Home' }).click();
+	await page.getByRole('banner').getByRole('link', { name: 'qinqin, home' }).click();
 	await expect(page).toHaveURL(/\/$/);
 	await widgetsShown(page);
 	await expect.poll(() => pulls.length, { message: 'the refresh behind the held rows went out' }).toBeGreaterThan(0);

@@ -1,15 +1,15 @@
-import { newSession, studyContext, type TestContext } from '$lib/testing/context';
+import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
 // Writes plan against the study cache and update it in place (#193); a write
 // the server skips refreshes the cache and plans once more.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 
-import { PartialPushError } from '$lib/sync/push';
-import { StudyServer } from '$lib/testing/studyServer';
+import { PartialPushError } from '#lib/sync/push.ts';
+import { StudyServer } from '#lib/testing/studyServer.ts';
 import { deckRow, type DeckRow } from '../rows';
 import { getStudyData } from '../data';
-import { renameDeck } from '$lib/features/flashcards/commands/decks';
+import { renameDeck } from '#lib/features/flashcards/commands/decks.ts';
 import { saveVacation, setKnownMark, setKnownMarks } from './keyed';
 
 let ctx: TestContext = studyContext();

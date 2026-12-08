@@ -195,7 +195,7 @@ func TestServeFontSlice(t *testing.T) {
 		}
 	}
 	// A slice file left on disk without a row is not served.
-	doJSON(t, http.MethodDelete, e.ts.URL, "/api/admin/packs/font/test-font", e.admin, nil)
+	doJSON(t, http.MethodDelete, e.ts.URL, "/api/admin/packs/font/test-font", e.admin, proofOf("admin"))
 	if resp, _ := fontGet(t, e.ts.URL, "/fonts/"+sha+".woff2", "", nil); resp.StatusCode != http.StatusNotFound {
 		t.Errorf("after the uninstall: %d, want 404", resp.StatusCode)
 	}

@@ -1,7 +1,7 @@
 // The journal feature (/journal): `sources` credits what the server image
 // ships for it.
-import type { FeatureDef } from '$lib/features';
-import { t } from '$lib/i18n';
+import type { FeatureDef } from '#lib/features/index.ts';
+import { t } from '#lib/i18n/index.ts';
 
 /** A link to a licence file; the label is read when shown ("Apache-2.0 license text"). */
 function licenceText(name: string, path: string): { readonly label: string; path: string } {

@@ -1,7 +1,7 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { FLASHCARDS_ID, READER_ID } from '$lib/features';
+import { FLASHCARDS_ID, READER_ID } from '#lib/features/index.ts';
 import { PHONE_MEDIA_QUERY } from './breakpoint';
 import { frameSections } from './sections';
 import PhoneHarness from './testing/PhoneHarness.svelte';
@@ -46,36 +46,21 @@ describe('PhoneBar', () => {
 		expect(button.getAttribute('aria-controls')).toBe(drawer.id);
 	});
 
-	it('the page title is plain text (pages keep their own h1): the section label', () => {
-		const { container } = render(PhoneHarness, { props: { sections, current: 'reader' }, context: ctx.context });
-		const title = container.querySelector('.title') as HTMLElement;
-		expect(title.textContent).toBe('Reader');
-		expect(title.tagName).not.toMatch(/^H\d$/);
-		expect(container.querySelector('h1, h2, [role="heading"]')).toBeNull();
-	});
-
-	it('the order is menu button, title, page actions, flag', async () => {
+	it('side-menu mode: menu button, logo, bell, flag, avatar; no page title (pages keep their own h1)', () => {
 		const { container } = render(PhoneHarness, { props: { sections, current: 'reader', page: true }, context: ctx.context });
-		const order = [...container.querySelector('.phone-bar')!.querySelectorAll('button')].map((b) => b.getAttribute('aria-label') ?? b.textContent);
-		expect(order).toEqual(['Open menu', 'Add to deck', 'Workspace: Chinese']);
+		const bar = container.querySelector('.phone-bar') as HTMLElement;
+		const order = [...bar.querySelectorAll('a, button')].map((b) => b.getAttribute('aria-label') ?? b.textContent);
+		expect(order).toEqual(['Open menu', 'qinqin, home', 'Notifications', 'Workspace: Chinese', 'Account menu']);
+		expect(bar.querySelector('.title, h1, h2, [role="heading"]')).toBeNull();
+		expect(bar.textContent).not.toContain('Read');
 	});
 
-	it('the flag opens the workspace menu', async () => {
+	it('the flag opens the workspace switcher sheet', async () => {
 		render(PhoneHarness, { props: { sections, current: null }, context: ctx.context });
-		await fireEvent.click(screen.getByRole('button', { name: 'Workspace: Chinese' }));
-		expect(screen.getByRole('menu', { name: 'Workspaces' })).toBeTruthy();
-	});
-
-	it('a page sets the title and the actions; leaving the page takes both away', async () => {
-		const view = render(PhoneHarness, { props: { sections, current: 'search', page: true, title: true }, context: ctx.context });
-		const bar = view.container.querySelector('.phone-bar') as HTMLElement;
-		await waitFor(() => expect(bar.querySelector('.title')?.textContent).toBe('学习'));
-		expect(within(bar).getByRole('button', { name: 'Add to deck' })).toBeTruthy();
-		await view.rerender({ word: '学生' });
-		await waitFor(() => expect(bar.querySelector('.title')?.textContent).toBe('学生'));
-		await view.rerender({ page: false });
-		await waitFor(() => expect(bar.querySelector('.title')?.textContent).toBe('Search'));
-		expect(within(bar).queryByRole('button', { name: 'Add to deck' })).toBeNull();
+		const flag = screen.getByRole('button', { name: 'Workspace: Chinese' });
+		expect(flag.getAttribute('aria-haspopup')).toBe('dialog');
+		await fireEvent.click(flag);
+		expect(await screen.findByRole('dialog', { name: 'Workspaces' })).toBeTruthy();
 	});
 
 	it('the drawer closes when the window grows past the phone breakpoint; focus goes to the page', async () => {
@@ -123,60 +108,50 @@ describe('PhoneBar', () => {
 	});
 });
 
-describe('PhoneBar in bottom-bar mode (#188)', () => {
-	it('logo, page actions, flag, avatar: no menu button, no drawer and no title (#293)', async () => {
+describe('PhoneBar in bottom-bar mode (#188, #356)', () => {
+	it('logo, bell, flag, avatar: no menu button, no drawer and no title', () => {
 		const { container } = render(PhoneHarness, { props: { sections, current: 'reader', page: true, mode: 'bar' }, context: ctx.context });
 		const bar = container.querySelector('.phone-bar') as HTMLElement;
 		const order = [...bar.querySelectorAll('a, button')].map((b) => b.getAttribute('aria-label') ?? b.textContent);
-		expect(order).toEqual(['qinqin, home', 'Add to deck', 'Workspace: Chinese', 'Account menu']);
+		expect(order).toEqual(['qinqin, home', 'Notifications', 'Workspace: Chinese', 'Account menu']);
 		expect(screen.queryByRole('button', { name: 'Open menu' })).toBeNull();
 		expect(bar.querySelector('.title')).toBeNull();
-		expect(bar.textContent).not.toContain('Reader');
 	});
 
-	it('the logo is a link to Home named "qinqin, home", the first focusable item, current only on Home', async () => {
+	it('the logo is a 46 px link to Home named "qinqin, home", the first focusable item, current only on Home', async () => {
 		const view = render(PhoneHarness, { props: { sections, current: 'reader', mode: 'bar' }, context: ctx.context });
 		const bar = view.container.querySelector('.phone-bar') as HTMLElement;
 		const logo = within(bar).getByRole('link', { name: 'qinqin, home' });
 		expect(logo.getAttribute('href')).toBe('/');
-		expect(logo.querySelector('svg.logo')).toBeTruthy();
+		expect(logo.querySelector('svg.logo')?.getAttribute('width')).toBe('46');
 		expect(logo.getAttribute('aria-current')).toBeNull();
 		expect(bar.querySelector('a[href], button, input, select, textarea, [tabindex]')).toBe(logo);
 		await view.rerender({ sections, current: 'home', mode: 'bar' });
 		expect(logo.getAttribute('aria-current')).toBe('page');
 	});
 
-	it('a page with its own title shows only the logo; the title stays the page\'s own heading', async () => {
-		const view = render(PhoneHarness, { props: { sections, current: 'search', page: true, title: true, mode: 'bar' }, context: ctx.context });
-		const bar = view.container.querySelector('.phone-bar') as HTMLElement;
-		await waitFor(() => expect(within(bar).getByRole('button', { name: 'Add to deck' })).toBeTruthy());
-		expect(bar.textContent).not.toContain('学习');
-		expect(bar.textContent).not.toContain('Search');
-		expect(within(bar).getByRole('link', { name: 'qinqin, home' })).toBeTruthy();
-		expect(bar.querySelector('h1, h2, [role="heading"]')).toBeNull();
+	it('the bell links to the inbox (#365); while something is unread it carries the dot and says so', () => {
+		ctx.session.inbox.set(2);
+		render(PhoneHarness, { props: { sections, current: null, mode: 'bar' }, context: ctx.context });
+		const bell = screen.getByRole('link', { name: 'Notifications, 2 new' });
+		expect(bell.getAttribute('href')).toBe('/notifications');
+		expect(bell.querySelector('.dot')?.getAttribute('aria-hidden')).toBe('true');
 	});
 
-	it('the logo link is a 44 px touch target in the 3 rem bar', () => {
+	it('the bell has no dot when nothing is new', () => {
+		render(PhoneHarness, { props: { sections, current: null, mode: 'bar' }, context: ctx.context });
+		expect(screen.getByRole('link', { name: 'Notifications' }).querySelector('.dot')).toBeNull();
+	});
+
+	it('the bar is 4 rem high', () => {
 		const css = source.slice(source.indexOf('<style>'));
-		expect(css).toMatch(/\.brand\s*\{[^}]*width:\s*2\.75rem;[^}]*height:\s*2\.75rem/);
-		expect(css).toMatch(/\.phone-bar\s*\{[^}]*min-height:\s*3rem/);
+		expect(css).toMatch(/\.phone-bar\s*\{[^}]*min-height:\s*4rem/);
 	});
 
 	it('the avatar opens the account menu (Settings within reach without the drawer)', async () => {
 		render(PhoneHarness, { props: { sections, current: null, mode: 'bar' }, context: ctx.context });
 		await fireEvent.click(screen.getByRole('button', { name: 'Account menu' }));
 		expect(screen.getByRole('menuitem', { name: 'Settings' }).getAttribute('href')).toBe('/settings');
-	});
-
-	it('side-menu mode is unchanged: menu button first, the title, no logo and no avatar in the bar', async () => {
-		const { container, rerender } = render(PhoneHarness, { props: { sections, current: 'reader', mode: 'drawer' }, context: ctx.context });
-		const bar = container.querySelector('.phone-bar') as HTMLElement;
-		const order = [...bar.querySelectorAll('a, button')].map((b) => b.getAttribute('aria-label') ?? b.textContent);
-		expect(order).toEqual(['Open menu', 'Workspace: Chinese']);
-		expect(bar.querySelector('.title')?.textContent).toBe('Reader');
-		expect(within(bar).queryByRole('link', { name: 'qinqin, home' })).toBeNull();
-		await rerender({ sections, current: 'search', page: true, title: true, mode: 'drawer' });
-		await waitFor(() => expect(bar.querySelector('.title')?.textContent).toBe('学习'));
 	});
 
 	it('switching to bottom-bar mode closes an open drawer', async () => {

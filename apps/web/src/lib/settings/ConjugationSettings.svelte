@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { useSession } from '$lib/context/context';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 	import {
 		CONJUGATION_FAMILIES,
 		conjugationFamilyPatch,
 		enabledFamilies,
 		hasConjugationSettings,
 		type ConjugationFamily
-	} from '$lib/exercises/conjugationSettings';
-	import { familyLabel } from '$lib/features/practice/conjugation/labels';
-	import Section from '$lib/ui/Section.svelte';
+	} from '#lib/exercises/conjugationSettings.ts';
+	import { familyLabel } from '#lib/features/practice/conjugation/labels.ts';
+	import Section from '#lib/ui/Section.svelte';
 
 	// Settings > Study > Conjugation (#178): one switch per form family of the conjugation drill (Practice), for a
 	// Japanese workspace. Stored in the workspace's settings (`conjugation.families`, synced, part of a backup); the

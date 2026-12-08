@@ -4,7 +4,7 @@
  * package under /hanzi/ with codepoint names (U597D.json, upper-case hex), so
  * the URL is computed rather than shipped as a map. It is not in the web bundle.
  */
-import type { StrokeCache } from '$lib/context/caches';
+import type { StrokeCache } from '#lib/context/caches.ts';
 
 /**
  * usableLang is the language code the route accepts (two or three lower-case letters), else null: a profile
@@ -29,9 +29,11 @@ export function strokeUrl(ch: string, lang?: string): string {
 /**
  * StrokeResult says why there is no data: `missing` is definitive (404 or
  * unreadable JSON, the character has no stroke data), `error` is transient
- * (offline, server error) and worth a retry.
+ * (offline, server error) and worth a retry. `unreachable` says nothing
+ * answered at all (the fetch rejected: offline, and the worker has no saved
+ * copy of the file), as opposed to a server that answered with an error.
  */
-export type StrokeResult = { kind: 'ok'; data: unknown } | { kind: 'missing' } | { kind: 'error' };
+export type StrokeResult = { kind: 'ok'; data: unknown } | { kind: 'missing' } | { kind: 'error'; unreachable: boolean };
 
 // One promise per character and language; ok and missing results are cached so a known
 // character is not refetched on every render. Transient errors are not.
@@ -45,10 +47,10 @@ export function fetchStrokeData(cache: StrokeCache, ch: string, fetchFn: typeof 
 		try {
 			response = await fetchFn(strokeUrl(ch, lang));
 		} catch {
-			return { kind: 'error' };
+			return { kind: 'error', unreachable: true };
 		}
 		if (response.status === 404) return { kind: 'missing' };
-		if (!response.ok) return { kind: 'error' };
+		if (!response.ok) return { kind: 'error', unreachable: false };
 		try {
 			return { kind: 'ok', data: (await response.json()) as unknown };
 		} catch {

@@ -1,16 +1,18 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { authErrorMessage } from '$lib/api/authErrors';
-	import { checkInvite, getAuthOptions, type AuthOptions } from '$lib/api/account';
-	import ProviderButtons from '$lib/account/ProviderButtons.svelte';
-	import { readFragment } from '$lib/account/fragment';
-	import { DEFAULT_POLICY, type PasswordPolicy } from '$lib/account/passwordRules';
-	import PasswordRules from '$lib/account/PasswordRules.svelte';
-	import { Button, Field } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { authErrorMessage } from '#lib/api/authErrors.ts';
+	import { checkInvite, getAuthOptions, type AuthOptions } from '#lib/api/account.ts';
+	import ProviderButtons from '#lib/account/ProviderButtons.svelte';
+	import { readFragment } from '#lib/account/fragment.ts';
+	import { DEFAULT_POLICY, type PasswordPolicy } from '#lib/account/passwordRules.ts';
+	import PasswordRules from '#lib/account/PasswordRules.svelte';
+	import { Button, Field, PasswordField } from '#lib/ui/index.ts';
+	import AuthScreen from '#lib/account/AuthScreen.svelte';
+	import { markSetupNext, tabStorage } from '#lib/starter/setupNext.ts';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	let username = $state('');
@@ -70,15 +72,19 @@
 
 		error = '';
 		busy = true;
+		// A created account goes on to Setup (Home takes the mark once it is signed in).
+		markSetupNext(tabStorage(), true);
 		try {
 			const result = await app.auth.register(username.trim(), password, { email: email.trim(), invite, website });
 			// A created account is signed in and the layout guard moves it off this
 			// page; a sign-up in the approval mode waits, with nothing signed in.
 			if (result.kind === 'pending') {
+				markSetupNext(tabStorage(), false);
 				pending = true;
 				password = '';
 			}
 		} catch (err) {
+			markSetupNext(tabStorage(), false);
 			error = authErrorMessage(err, t('auth.register.failed'), 'register');
 		} finally {
 			busy = false;
@@ -90,86 +96,93 @@
 	<title>{pageTitle(t('auth.register.title'))}</title>
 </svelte:head>
 
-<div class="page-body auth">
-	<h1>{pending ? t('auth.register.pendingTitle') : t('auth.register.title')}</h1>
-
-	{#if pending}
-		<div role="status">
+{#if pending}
+	<AuthScreen title={t('auth.register.pendingTitle')} logo>
+		<div class="pending" role="status">
 			<p>{t('auth.register.pending')}</p>
 			<p>{t('auth.register.pendingMail')}</p>
-			<p class="hint">{t('auth.register.pendingExpiry')}</p>
+			<p>{t('auth.register.pendingExpiry')}</p>
 		</div>
-		<p class="hint"><a href="/login">{t('auth.register.signIn')}</a></p>
-	{:else if !loaded}
-		<p class="hint" role="status">{t('app.loading')}</p>
-	{:else if inviteProblem}
-		<p class="error" role="alert">{inviteProblem}</p>
-		<p class="hint">
-			<Msg key="auth.register.askNewInvite">{#snippet link(text: string)}<a href="/login">{text}</a>{/snippet}</Msg>
-		</p>
-	{:else if closed}
-		<p role="status">
-			{options?.registration === 'invite'
-				? t('auth.register.needInvite')
-				: t('auth.register.closed')}
-		</p>
-		<p class="hint"><a href="/login">{t('auth.register.signIn')}</a></p>
-	{:else}
-		{#if approval && !invite}
-			<p class="hint" role="note">{t('auth.register.approvalNote')}</p>
-		{/if}
-		<form onsubmit={submit}>
-			<!-- The honeypot (#321): off screen and out of the tab order and the accessibility tree. -->
-			<div class="hp" aria-hidden="true">
-				<Field label={t('auth.register.website')} name="website" autocomplete="off" tabindex={-1} bind:value={website} />
-			</div>
-			<Field
-				label={t('auth.signIn.username')}
-				name="username"
-				autocomplete="username"
-				hint={t('auth.register.usernameRules')}
-				bind:value={username}
-				required
-			/>
-
-			{#if emailPolicy !== 'off'}
+		{#snippet footer()}
+			<p><a href="/login">{t('auth.mfa.backToSignIn')}</a></p>
+		{/snippet}
+	</AuthScreen>
+{:else}
+	<AuthScreen title={t('auth.register.title')} logo>
+		{#if !loaded}
+			<p class="hint" role="status">{t('app.loading')}</p>
+		{:else if inviteProblem}
+			<p class="error" role="alert">{inviteProblem}</p>
+			<p class="hint">
+				<Msg key="auth.register.askNewInvite">{#snippet link(text: string)}<a href="/login">{text}</a>{/snippet}</Msg>
+			</p>
+		{:else if closed}
+			<p role="status">
+				{options?.registration === 'invite'
+					? t('auth.register.needInvite')
+					: t('auth.register.closed')}
+			</p>
+		{:else}
+			{#if approval && !invite}
+				<p class="hint" role="note">{t('auth.register.approvalNote')}</p>
+			{/if}
+			<form onsubmit={submit}>
+				<!-- The honeypot (#321): off screen and out of the tab order and the accessibility tree. -->
+				<div class="hp" aria-hidden="true">
+					<Field label={t('auth.register.website')} name="website" autocomplete="off" tabindex={-1} bind:value={website} />
+				</div>
 				<Field
-					label={emailLabel}
-					name="email"
-					type="email"
-					autocomplete="email"
-					bind:value={email}
-					required={emailPolicy === 'required'}
+					label={t('auth.signIn.username')}
+					name="username"
+					autocomplete="username"
+					autocapitalize="off"
+					spellcheck="false"
+					hint={t('auth.register.usernameRules')}
+					bind:value={username}
+					required
 				/>
-			{/if}
 
-			<Field
-				label={t('account.field.password')}
-				name="password"
-				type="password"
-				autocomplete="new-password"
-				aria-describedby="register-password-rules"
-				bind:value={password}
-				required
-			/>
-			<PasswordRules id="register-password-rules" {password} {username} {policy} />
+				{#if emailPolicy !== 'off'}
+					<Field
+						label={emailLabel}
+						name="email"
+						type="email"
+						autocomplete="email"
+						bind:value={email}
+						required={emailPolicy === 'required'}
+					/>
+				{/if}
 
-			{#if error}
-				<p class="error" role="alert">{error}</p>
-			{/if}
+				<div class="password">
+					<PasswordField
+						label={t('account.field.password')}
+						name="password"
+						autocomplete="new-password"
+						aria-describedby="register-password-rules"
+						bind:value={password}
+						required
+					/>
+					<PasswordRules id="register-password-rules" {password} {username} {policy} />
+				</div>
 
-			<Button type="submit" variant="primary" busy={busy}
-				>{busy ? t('auth.register.creating') : t('auth.register.submit')}</Button
-			>
-		</form>
+				{#if error}
+					<p class="error" role="alert">{error}</p>
+				{/if}
 
-		<ProviderButtons providers={options?.providers} {invite} heading={t('auth.oidc.orSignUpWith')} />
+				<Button type="submit" variant="primary" wide busy={busy}
+					>{busy ? t('auth.register.creating') : t('auth.register.submit')}</Button
+				>
+			</form>
 
-		<p class="hint">
-			<Msg key="auth.register.haveAccount">{#snippet link(text: string)}<a href="/login">{text}</a>{/snippet}</Msg>
-		</p>
-	{/if}
-</div>
+			<ProviderButtons providers={options?.providers} {invite} heading={t('auth.oidc.orSignUpWith')} />
+		{/if}
+		{#snippet footer()}
+			<p>
+				<Msg key="auth.register.haveAccount">{#snippet link(text: string)}<a href="/login">{text}</a>{/snippet}</Msg>
+			</p>
+		{/snippet}
+	</AuthScreen>
+{/if}
 
 <style>
 	/* The honeypot: kept in the form for bots, never seen or reached by people. */
@@ -179,5 +192,18 @@
 		width: 1px;
 		height: 1px;
 		overflow: hidden;
+	}
+	.password {
+		display: grid;
+		gap: var(--space-2);
+	}
+	.pending {
+		display: grid;
+		gap: var(--space-3);
+		text-align: center;
+		color: var(--readable-muted);
+	}
+	.pending p {
+		margin: 0;
 	}
 </style>

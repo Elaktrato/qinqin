@@ -3,15 +3,16 @@
 // and manageable), with the state of the word, a folded search string
 // built once, filters and sorts. Pure; the component only renders.
 
-import { isSuspended } from '$lib/studycore/suspend';
-import { shownWritten } from '$lib/entry/displayForm';
-import { t } from '$lib/i18n';
-import type { EntryBase } from '$lib/api/types';
-import { cleanSkipKinds } from '$lib/studycore/canonical';
-import { foldSearch } from '$lib/studycore/charGroups';
-import { cardScore } from '$lib/studycore/mastery';
-import type { StudyCard, StudyCardKind } from '$lib/studycore/types';
-import { WORD_STATES, classifySchedule, type WordState } from '$lib/stats/wordStates';
+import { isSuspended } from '#lib/studycore/suspend.ts';
+import { shownWritten } from '#lib/entry/displayForm.ts';
+import { t } from '#lib/i18n/index.ts';
+import type { EntryBase } from '#lib/api/types.ts';
+import { cleanSkipKinds } from '#lib/studycore/canonical.ts';
+import { foldSearch } from '#lib/studycore/charGroups.ts';
+import { cardScore } from '#lib/studycore/mastery.ts';
+import type { StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
+import { WORD_STATES, type WordState } from '#lib/stats/wordStates.ts';
+import { wordStage } from '#lib/stages/stages.ts';
 import type { ScheduleIndex } from './deckStats';
 
 export interface DeckRow {
@@ -80,7 +81,7 @@ export function deckRows(
 			vocab,
 			siblings,
 			skipped: cleanSkipKinds(vocab?.skipKinds ?? []),
-			state: classifySchedule(schedule),
+			state: wordStage(schedule),
 			score: schedule === null ? 0 : cardScore(schedule.stability),
 			nextDue,
 			suspended: group.filter(isSuspended).length,
@@ -101,12 +102,23 @@ export function wordSuspended(row: Pick<DeckRow, 'vocab' | 'siblings'>): boolean
 	return cards.length > 0 && cards.every(isSuspended);
 }
 
+/** rowDue: what a word row says at its end (#360, DeckMine): suspended, not started yet, due now, or when. */
+export type RowDue = { kind: 'suspended' } | { kind: 'notStarted' } | { kind: 'now' } | { kind: 'later'; at: string };
+
+export function rowDue(row: DeckRow, now: Date): RowDue {
+	if (wordSuspended(row)) return { kind: 'suspended' };
+	if (row.nextDue === null) return { kind: 'notStarted' };
+	return instant(row.nextDue) <= now.getTime() ? { kind: 'now' } : { kind: 'later', at: row.nextDue };
+}
+
 export interface RowQuery {
 	text: string;
 	state: WordState | 'all';
 	kind: StudyCardKind | 'all';
 	dueNow: boolean;
 	sort: 'added' | 'due' | 'state';
+	/** Only words with a suspended card (the deck page's Suspended tab, #360). */
+	suspended?: boolean;
 }
 
 const STATE_ORDER = new Map(WORD_STATES.map(({ state }, i) => [state, i]));
@@ -124,7 +136,8 @@ export function filterRows(rows: readonly DeckRow[], q: RowQuery, now: Date): De
 			(needle === '' || row.search.includes(needle)) &&
 			(q.state === 'all' || row.state === q.state) &&
 			(q.kind === 'all' || hasKind(row, q.kind)) &&
-			(!q.dueNow || (row.nextDue !== null && instant(row.nextDue) <= nowMs))
+			(!q.dueNow || (row.nextDue !== null && instant(row.nextDue) <= nowMs)) &&
+			(!q.suspended || row.suspended > 0)
 	);
 	const byId = (a: DeckRow, b: DeckRow) => a.entryId - b.entryId;
 	switch (q.sort) {

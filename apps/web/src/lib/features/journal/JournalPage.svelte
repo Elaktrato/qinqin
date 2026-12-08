@@ -1,19 +1,19 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { pageTitle } from '$lib/routing/pageTitle';
+	import { t } from '#lib/i18n/index.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
-	import { getAiStatus } from '$lib/api/ai';
-	import { aiBanner as bannerOf } from '$lib/settings/aiSettingsView';
+	import { getAiStatus } from '#lib/api/ai.ts';
+	import { aiBanner as bannerOf } from '#lib/settings/aiSettingsView.ts';
 	import { aiButtonGate, entryTitle } from './editorLogic';
 	import EntryEditor from './EntryEditor.svelte';
 	import EntriesColumn from './EntriesColumn.svelte';
 	import JournalMargin from './JournalMargin.svelte';
 	import CorrectionSheet from './CorrectionSheet.svelte';
-	import { studyLang } from '$lib/i18n/lang';
-	import { PHONE_MEDIA_QUERY } from '$lib/frame/breakpoint';
-	import Button from '$lib/ui/Button.svelte';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { PHONE_MEDIA_QUERY } from '#lib/frame/breakpoint.ts';
+	import Button from '#lib/ui/Button.svelte';
 	import PhotoImport from './PhotoImport.svelte';
 	import JournalSettingsView from './JournalSettings.svelte';
 	import TalkPage from './conversation/TalkPage.svelte';
@@ -21,7 +21,7 @@
 	import { getCapabilities } from './api';
 	import { journalHref, parseJournalRoute } from './route';
 	import type { Capabilities } from './types';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	let { rest }: { rest: string } = $props();
@@ -67,7 +67,7 @@
 		const id = workspace?.id;
 		if (route.view === 'entry' || route.view === 'new' || route.view === 'photo' || route.view === 'conversation') {
 			if (openedIn !== undefined && id !== undefined && id !== openedIn) {
-				void goto(journalHref({ view: 'list' }), { replaceState: true });
+				void goto(journalHref({ view: 'list' }), { replace: true });
 			}
 			openedIn = id;
 		} else {
@@ -181,7 +181,7 @@
 			</div>
 			<div class="empty-page">
 				<p>{t('journal.list.pick')}</p>
-				<Button variant="secondary" href={journalHref({ view: 'new' })}>{t('journal.list.new')}</Button>
+				<Button variant="secondary" href={journalHref({ view: 'new' })}>{t('journal.list.write')}</Button>
 			</div>
 			{#if !phone}
 				<div class="list-margin" bind:this={listMargin}>
@@ -275,12 +275,18 @@
 			display: inline-block;
 		}
 	}
+	/* Desktop (#369): the entries 16rem wide so their rows do not wrap word by word; the list view shows its page
+	   again between the entries and the margin (it was hidden from 45rem on and never came back, which left the
+	   third column empty). */
 	@media (min-width: 62.5rem) {
 		.journal-grid.list {
-			grid-template-columns: 13rem minmax(0, 1fr) 16rem;
+			grid-template-columns: 16rem minmax(0, 1fr) 16rem;
+		}
+		.journal-grid.list .empty-page {
+			display: grid;
 		}
 		.journal-grid.entry {
-			grid-template-columns: 13rem minmax(0, 1fr);
+			grid-template-columns: 16rem minmax(0, 1fr);
 		}
 		.journal-grid.list .entries-col,
 		.journal-grid.entry .entries-col {

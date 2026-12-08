@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const { find, put } = vi.hoisted(() => ({ find: vi.fn(), put: vi.fn() }));
 
-vi.mock('$lib/sync/keyed', () => ({
+vi.mock('#lib/sync/keyed.ts', () => ({
 	CORE_NAMESPACE: 'qinqin-core',
 	keyedData: () => ({ find, put })
 }));

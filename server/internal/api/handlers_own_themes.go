@@ -54,11 +54,8 @@ func writeThemeFileError(w http.ResponseWriter, err error) {
 
 // handleListOwnThemes serves GET /api/themes/own: the caller's themes,
 // oldest first.
-func (s *server) handleListOwnThemes(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleListOwnThemes(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	list, err := themes.ListOwn(r.Context(), s.db, u.ID)
 	if err != nil {
 		log.Printf("own themes: %v", err)
@@ -75,11 +72,8 @@ func (s *server) handleListOwnThemes(w http.ResponseWriter, r *http.Request) {
 // handlePutOwnTheme serves PUT /api/themes/own/{id}: the body is the theme
 // (the theme-file form, at most themes.MaxOwnBytes), its id the path's.
 // 201 when it is new, 200 when it replaced one.
-func (s *server) handlePutOwnTheme(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handlePutOwnTheme(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	body, ok := readBody(w, r, themes.MaxOwnBytes)
 	if !ok {
 		return
@@ -116,11 +110,8 @@ func (s *server) handlePutOwnTheme(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleDeleteOwnTheme serves DELETE /api/themes/own/{id}.
-func (s *server) handleDeleteOwnTheme(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleDeleteOwnTheme(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	switch err := themes.DeleteOwn(r.Context(), s.db, u.ID, r.PathValue("id")); {
 	case errors.Is(err, themes.ErrOwnNotFound):
 		writeError(w, http.StatusNotFound, "not_found", "Theme not found.")
@@ -135,11 +126,7 @@ func (s *server) handleDeleteOwnTheme(w http.ResponseWriter, r *http.Request) {
 // handleImportOwnThemes serves POST /api/themes/own/import: a theme file
 // through the shared intake (rule theme), validated as a themes.json and
 // answered as drafts with their checks. Nothing is stored.
-func (s *server) handleImportOwnThemes(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleImportOwnThemes(w http.ResponseWriter, r *http.Request) {
 	up, err := intake.Receive(w, r, intake.Theme, "")
 	if err != nil {
 		writeUploadError(w, r, err)
@@ -168,11 +155,8 @@ func (s *server) handleImportOwnThemes(w http.ResponseWriter, r *http.Request) {
 // handleExportOwnTheme serves GET /api/themes/own/{id}/export?as=file|pack:
 // a download of a theme file (themes.json, which imports back) or of a
 // theme pack zip for an administrator's staged upload.
-func (s *server) handleExportOwnTheme(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleExportOwnTheme(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	as := r.URL.Query().Get("as")
 	if as != "file" && as != "pack" {
 		writeError(w, http.StatusBadRequest, "bad_request", `Query parameter "as" must be file or pack.`)

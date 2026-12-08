@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type HanziWriter from 'hanzi-writer';
 	import type { CharacterJson } from 'hanzi-writer';
-	import { fetchStrokeData } from '$lib/writing/strokeData';
-	import { t } from '$lib/i18n';
-	import Button from '$lib/ui/Button.svelte';
-	import { useSession } from '$lib/context/context';
+	import { fetchStrokeData } from '#lib/writing/strokeData.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	interface Props {
@@ -22,6 +22,9 @@
 	let unavailableFor = $state<string | null>(null);
 	// A transient failure: the failed text with Try again.
 	let failedFor = $state<string | null>(null);
+	// The server cannot be reached and no kept stroke file has the character (#455): a calm "needs a connection",
+	// no Try again; the player tries once more when the browser is back online.
+	let offlineFor = $state<string | null>(null);
 	// Bumped by Try again to run the load effect once more.
 	let attempt = $state(0);
 	let looping = $state(false);
@@ -83,11 +86,18 @@
 					unavailableFor = symbol;
 					return;
 				}
+				let found: unknown = result.kind === 'ok' ? result.data : null;
 				if (result.kind === 'error') {
-					failedFor = symbol;
-					return;
+					// The server could not be reached: a kept stroke file (#455) may have the character.
+					found = await session.offlineDictionaries.stroke(symbol, language);
+					if (cancelled) return;
+					if (found === null || found === undefined) {
+						if (result.unreachable) offlineFor = symbol;
+						else failedFor = symbol;
+						return;
+					}
 				}
-				const data = result.data as CharacterJson;
+				const data = found as CharacterJson;
 				total = data.strokes?.length ?? 0;
 				// The player follows the theme (design §6): the stroke is the
 				// readable accent, the outline the line colour, read at runtime.
@@ -174,6 +184,13 @@
 		attempt++;
 	}
 
+	/** Back online: a character that waited for the connection loads again. */
+	function online(): void {
+		if (offlineFor === null) return;
+		offlineFor = null;
+		attempt++;
+	}
+
 	function toggleLoop(): void {
 		if (!writer) return;
 		looping = !looping;
@@ -188,7 +205,13 @@
 	}
 </script>
 
-{#if unavailableFor === char || failedFor === char}
+<svelte:window ononline={online} />
+
+{#if offlineFor === char}
+	<div class="stroke-player">
+		<p class="note" role="status" data-offline>{t('entry.strokes.offline')}</p>
+	</div>
+{:else if unavailableFor === char || failedFor === char}
 	<div class="stroke-player">
 		<p class="note" role="status">{t('entry.strokes.failed')}</p>
 		{#if failedFor === char}

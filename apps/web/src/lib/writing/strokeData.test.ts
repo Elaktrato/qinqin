@@ -1,4 +1,4 @@
-import { StrokeCache } from '$lib/context/caches';
+import { StrokeCache } from '#lib/context/caches.ts';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { fetchStrokeData, loadStrokeData, strokeUrl } from './strokeData';
 
@@ -103,11 +103,21 @@ describe('fetchStrokeData', () => {
 		cache.clear();
 		expect(
 			await fetchStrokeData(cache, '学', as(vi.fn(async () => { throw new Error('offline'); })))
-		).toEqual({ kind: 'error' });
+		).toEqual({ kind: 'error', unreachable: true });
 		cache.clear();
 		expect(await fetchStrokeData(cache, '学', as(vi.fn(async () => jsonResponse({}, 503))))).toEqual({
-			kind: 'error'
+			kind: 'error',
+			unreachable: false
 		});
+	});
+
+	it('says unreachable only when nothing answered (#455): a server error is an answer', async () => {
+		cache.clear();
+		expect(await fetchStrokeData(cache, '学', as(vi.fn(async () => { throw new TypeError('Failed to fetch'); })))).toEqual({ kind: 'error', unreachable: true });
+		for (const status of [500, 502, 503, 504]) {
+			cache.clear();
+			expect(await fetchStrokeData(cache, '学', as(vi.fn(async () => jsonResponse({}, status))))).toEqual({ kind: 'error', unreachable: false });
+		}
 	});
 
 	it('does not cache a server error, so a retry can succeed', async () => {

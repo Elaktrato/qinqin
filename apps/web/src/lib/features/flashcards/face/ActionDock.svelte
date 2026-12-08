@@ -1,10 +1,9 @@
 <script lang="ts">
-	// The actions docked at the bottom (#101, design §9): before the answer
-	// the card's one primary (soft accent), after it the grade bar; the key
-	// map under them. Sticky at the viewport's bottom; a --hair line shows
-	// only while content scrolls under it.
+	// The actions docked at the bottom (#101; v0.11.0 Session board): before the answer the card's one 52px primary
+	// across the width, after it the grade row; the key map under them on a wide screen. Sticky at the viewport's
+	// bottom; a --hair line shows only while content scrolls under it.
 	import type { Snippet } from 'svelte';
-	import Button from '$lib/ui/Button.svelte';
+	import Button from '#lib/ui/Button.svelte';
 	import { useCardFace } from './cardFace.svelte';
 
 	// `aux` (#131): the session's Back controls, beside the actions.
@@ -41,9 +40,10 @@
 		<div class="main">
 			<Button
 				variant="primary"
-				disabled={primary.disabled ?? false}
+				wide
+				disabled={primary?.disabled ?? false}
 				bind:element={primaryElement}
-				onclick={() => primary.run()}>{primary.label}</Button
+				onclick={() => primary?.run()}>{primary?.label}</Button
 			>
 		</div>
 	{/if}
@@ -67,16 +67,12 @@
 		gap: var(--space-2);
 		width: 100%;
 		padding-top: var(--space-3);
-		padding-bottom: max(var(--space-3), env(safe-area-inset-bottom));
+		padding-bottom: max(var(--space-5), env(safe-area-inset-bottom));
 		background: var(--panel);
 		border-top: 1px solid transparent;
 	}
 	.dock.under {
 		border-top-color: var(--hair);
-	}
-	.main :global(.button) {
-		width: 100%;
-		min-height: var(--hit);
 	}
 	.keys {
 		margin: 0;

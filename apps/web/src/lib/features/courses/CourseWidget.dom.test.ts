@@ -1,14 +1,14 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/courses', async (importOriginal) => ({ ...(await importOriginal<typeof import('$lib/api/courses')>()), courses: vi.fn(), course: vi.fn() }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({ ...(await importOriginal<typeof import('$lib/studycore/data')>()), loadStudyHistory: vi.fn() }));
+vi.mock('#lib/api/courses.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/courses.ts')>()), courses: vi.fn(), course: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/studycore/data.ts')>()), loadStudyHistory: vi.fn() }));
 
-import { course, courses } from '$lib/api/courses';
-import type { StudyEvent } from '$lib/events';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { testContext, type TestContext } from '$lib/testing/context';
-import { history } from '$lib/testing/study';
+import { course, courses } from '#lib/api/courses.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { history } from '#lib/testing/study.ts';
 import CourseWidget from './CourseWidget.svelte';
 import { testCourse } from './testing/course';
 

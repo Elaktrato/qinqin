@@ -7,8 +7,8 @@ import { describe, expect, it } from 'vitest';
 import drillsFixture from '../../../../../docs/contracts/drills/drills.json';
 import scheduleFixture from '../../../../../docs/contracts/drills/schedule.json';
 import pickFixture from '../../../../../docs/contracts/drills/pick.json';
-import { drillPayload } from '$lib/events/eventPayloads';
-import type { StudyEvent } from '$lib/events';
+import { drillPayload } from '#lib/events/eventPayloads.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
 import { DEFAULT_W } from './fsrsParams';
 import { clockFromRuns } from './studyClock';
 import {

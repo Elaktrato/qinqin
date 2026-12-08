@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
+	import { isImeKey } from '#lib/ui/ime.ts';
 	// A modal dialog: the native <dialog> (lib/ui/modal.ts) with a title, an
 	// optional description, content and an actions row. A floating layer
 	// (panel, --radius-large, --shadow-float) over a backdrop dimmed from
@@ -97,7 +97,7 @@
 		max-height: calc(100dvh - 2 * var(--space-4));
 		overflow: auto;
 		padding: var(--space-5);
-		border: 1px solid var(--hair);
+		border: 1px solid var(--float-edge);
 		border-radius: var(--radius-large);
 		background: var(--panel);
 		color: var(--text);

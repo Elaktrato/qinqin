@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { activityLabel } from '$lib/activity/sources';
-	import { fetchActivity, type ActivityResponse } from '$lib/api/stats';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { activityLabel } from '#lib/activity/sources.ts';
+	import { fetchActivity, type ActivityResponse } from '#lib/api/stats.ts';
 	import {
 		HEATMAP_DAYS,
 		dayTooltip,
@@ -15,20 +15,20 @@
 		windowStart,
 		windowSummary,
 		type DayActivity
-	} from '$lib/activity/activity';
-	import type { HeatCell } from '$lib/activity/cells';
-	import HeatmapGarden from '$lib/activity/HeatmapGarden.svelte';
-	import HeatmapMonth from '$lib/activity/HeatmapMonth.svelte';
-	import HeatmapWeek from '$lib/activity/HeatmapWeek.svelte';
-	import { earliestMonth, monthOf, monthWindow, nextMonth, prevMonth, weekDays, windowMonth, type Month } from '$lib/activity/calendar';
-	import { toGoText } from '$lib/goals/goalText';
-	import { stageAmounts, stagesFor, type DayStage } from '$lib/activity/stages';
-	import type { GoalsRow } from '$lib/goals/goals';
-	import { formatNumber } from '$lib/i18n/format';
-	import { loadStudyHistory, getStudyData } from '$lib/studycore/data';
-	import type { ReviewEvent } from '$lib/studycore/types';
-	import { vacationRuns } from '$lib/studycore/vacation';
-	import type { HeatmapLayout } from '$lib/widgets/options';
+	} from '#lib/activity/activity.ts';
+	import type { HeatCell } from '#lib/activity/cells.ts';
+	import HeatmapGarden from '#lib/activity/HeatmapGarden.svelte';
+	import HeatmapMonth from '#lib/activity/HeatmapMonth.svelte';
+	import HeatmapWeek from '#lib/activity/HeatmapWeek.svelte';
+	import { earliestMonth, monthOf, monthWindow, nextMonth, prevMonth, weekDays, windowMonth, type Month } from '#lib/activity/calendar.ts';
+	import { toGoText } from '#lib/goals/goalText.ts';
+	import { stageAmounts, stagesFor, type DayStage } from '#lib/activity/stages.ts';
+	import type { GoalsRow } from '#lib/goals/goals.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import { loadStudyHistory, getStudyData } from '#lib/studycore/data.ts';
+	import type { ReviewEvent } from '#lib/studycore/types.ts';
+	import { vacationRuns } from '#lib/studycore/vacation.ts';
+	import type { HeatmapLayout } from '#lib/widgets/options.ts';
 	import {
 		activityViewFor,
 		chipLabel,
@@ -40,18 +40,18 @@
 		prefsChanged,
 		prefsLoaded,
 		toggleHidden
-	} from '$lib/activity/heatmapState';
+	} from '#lib/activity/heatmapState.ts';
 	import {
 		loadActivityView,
 		saveActivityView,
 		type StoredActivityView
-	} from '$lib/activity/viewPrefs';
-	import type { VacationPeriod } from '$lib/studycore/vacation';
-	import { workspaceDisplay } from '$lib/languages';
-	import WidgetCard from '$lib/widgets/WidgetCard.svelte';
-	import { heldValue, holdValue } from '$lib/widgets/widgetLoad.svelte';
-	import type { WidgetStatus } from '$lib/widgets/types';
-	import { useSession } from '$lib/context/context';
+	} from '#lib/activity/viewPrefs.ts';
+	import type { VacationPeriod } from '#lib/studycore/vacation.ts';
+	import { workspaceDisplay } from '#lib/languages/index.ts';
+	import WidgetCard from '#lib/widgets/WidgetCard.svelte';
+	import { heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
+	import type { WidgetStatus } from '#lib/widgets/types.ts';
+	import { useSession } from '#lib/context/context.ts';
 
 
 	const session = useSession();
@@ -145,6 +145,8 @@
 	// The learner's today: state, not derived, so a tab left open overnight moves
 	// on (a minute tick, a zone change and each load set it; #100 review).
 	let today = $state(untrack(() => studyDay.today(Date.now())));
+	// The water (#357, #358): the week's ripples stay still; Home's 28-day strip (lib/home/HomeHead.svelte) plays the
+	// day's ripples on its first open.
 	/** syncToday moves `today` to the clock's learner day; true when it changed. */
 	function syncToday(): boolean {
 		const now = studyDay.today(Date.now());
@@ -479,13 +481,16 @@
 				{t('stats.activity.pointsInWindow', { count: windowTotal, weeks })}
 			{/if}
 		</span>
-		<span class="scale heatmap" aria-hidden="true">
-			{t('stats.activity.less')}
-			{#each [0, 1, 2, 3, 4] as level (level)}
-				<span class="tile level-{level}"></span>
-			{/each}
-			{t('stats.activity.more')}
-		</span>
+		<!-- The week's water marks need no scale: the rings say how much, the day list says it in words (#357). -->
+		{#if layout !== 'week'}
+			<span class="scale heatmap" aria-hidden="true">
+				{t('stats.activity.less')}
+				{#each [0, 1, 2, 3, 4] as level (level)}
+					<span class="tile level-{level}"></span>
+				{/each}
+				{t('stats.activity.more')}
+			</span>
+		{/if}
 	</footer>
 </WidgetCard>
 
@@ -638,14 +643,15 @@
 	/* The tiles of every layout (design §6 heatmap tint; tint only until the
 	   flower drawings exist, #107). Never colour alone: level, stage and today
 	   are in the tooltip and the list. Level 0 is an empty box: the page's
-	   --panel inside a --hair ring (on --raised it matched level 1 in several
-	   themes and fell below 3:1 against level 4 in Solarized Dark; #100
-	   review, ActivityHeatmap.contrast.test.ts). Levels 1–4 are ring-less fills. */
+	   --panel inside a --line ring (on --raised it matched level 1 in several
+	   themes and fell below 3:1 against level 4 in Solarized Dark, then built in; #100
+	   review, ActivityHeatmap.contrast.test.ts; --hair became too faint for the
+	   ring on light themes with #354). Levels 1–4 are ring-less fills. */
 	.heatmap :global(.tile) {
 		box-sizing: border-box;
 		border-radius: calc(var(--radius) * 0.3);
 		background: var(--panel);
-		box-shadow: inset 0 0 0 1px var(--hair);
+		box-shadow: inset 0 0 0 1px var(--line);
 	}
 
 	.heatmap :global(.tile.level-1) {
@@ -676,7 +682,8 @@
 	/* Today: a --panel gap inside an accent ring, so the ring shows on the
 	   accent-filled level-4 tile too (#100 review). */
 	.heatmap :global(.tile.today) {
-		box-shadow: 0 0 0 1.5px var(--panel), 0 0 0 3px var(--accent);
+		outline: var(--outline-width) solid var(--accent);
+		outline-offset: 1.5px;
 	}
 
 	/* A day still to come: a dashed outline, so it never reads as an empty past day. */

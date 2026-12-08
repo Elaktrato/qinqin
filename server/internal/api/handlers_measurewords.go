@@ -1,8 +1,6 @@
 package api
 
 import (
-	"bytes"
-	"encoding/json"
 	"net/http"
 
 	"qinqin/internal/counters"
@@ -19,20 +17,15 @@ const (
 // words or counters, in first-occurrence order, and the pools of wrong
 // choices of their languages. The caller's own entry patch applies,
 // nobody else's.
-func (s *server) handleMeasureWordsWords(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
-	body, ok := readBody(w, r, maxMeasureWordsBody)
-	if !ok {
-		return
-	}
+func (s *dictAPI) handleMeasureWordsWords(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req struct {
 		IDs []int64 `json:"ids"`
 	}
-	if err := json.NewDecoder(bytes.NewReader(body)).Decode(&req); err != nil ||
-		len(req.IDs) == 0 || len(req.IDs) > maxMeasureWordsIDs {
+	if !decodeBody(w, r, &req, maxMeasureWordsBody, true) {
+		return
+	}
+	if len(req.IDs) == 0 || len(req.IDs) > maxMeasureWordsIDs {
 		writeError(w, http.StatusBadRequest, "bad_request", "ids must be 1 to 500 entry ids.")
 		return
 	}
@@ -53,9 +46,6 @@ func (s *server) handleMeasureWordsWords(w http.ResponseWriter, r *http.Request)
 // handleCounterReadings serves GET /api/drills/counters: every counter of
 // the Japanese counters table with the readings of every number the
 // readings drill asks (docs/contracts/counters/readings.json).
-func (s *server) handleCounterReadings(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
+func (s *dictAPI) handleCounterReadings(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string][]counters.CounterReadings{"counters": counters.AllReadings()})
 }

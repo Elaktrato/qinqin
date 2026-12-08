@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { scheduleFor } from '$lib/studycore/scheduler';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { IDENTITY_CLOCK } from '$lib/studycore/studyClock';
+import { scheduleFor } from '#lib/studycore/scheduler.ts';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
 import { card, eventId, history, review, strongReviews } from './study';
 
 describe('card', () => {

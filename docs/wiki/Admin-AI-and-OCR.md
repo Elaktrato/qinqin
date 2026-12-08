@@ -36,9 +36,9 @@ Users may type any model id (1 to 200 characters of `[A-Za-z0-9._:/@-]`); the li
 
 The built-in providers honour `HTTPS_PROXY` and follow no redirects. Proton's Lumo has no public API today, so it is not built in; if Proton ships an OpenAI-compatible API it can be added as a custom endpoint.
 
-## Custom endpoints (Settings → AI → Custom endpoints)
+## Custom endpoints (Server admin → AI)
 
-An administrator can **Add endpoint**: an OpenAI-compatible server such as Ollama, LM Studio, vLLM, Together, a company gateway, an Azure-style gateway or Cohere's compatibility API, with a **Name** (up to 40 characters), a **Base URL**, a **Default model**, **Reads photos**, **Needs an API key**, and a **Structured mode** (JSON schema if the endpoint supports it, JSON mode, which works almost everywhere, or prompt only). Everyone on the server can then store their own key for it and sees "Added by your admin · <host>" wherever they type one. **Edit** changes the default model, photo reading and structured mode (the API also takes a token cap); the name, address and key setting cannot be changed later (remove and add again). Removing an endpoint deletes everyone's key for it.
+An administrator can **Add endpoint**: an OpenAI-compatible server such as Ollama, LM Studio, vLLM, Together, a company gateway, an Azure-style gateway or Cohere's compatibility API, with a **Name** (up to 40 characters), a **Base URL**, a **Default model**, **Reads photos**, **Needs an API key**, and a **Structured mode** (JSON schema if the endpoint supports it, JSON mode, which works almost everywhere, or prompt only). Everyone on the server can then store their own key for it and sees "Added by your admin · <host>" wherever they type one. **Edit** changes the default model, photo reading and structured mode (the API also takes a token cap); the name, address and key setting cannot be changed later (remove and add again). Removing an endpoint deletes everyone's key for it, so it asks for your own password again (#367).
 
 Because any user can trigger calls to it, the server treats the address as a threat:
 

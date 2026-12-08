@@ -1,8 +1,8 @@
 // The mail server form: draft <-> payload, the password tri-state, port
 // defaults and the sentences for a failed test mail. Pure.
 
-import type { SmtpPayload, SmtpSettings } from '$lib/api/adminSettings';
-import { t, type MessageKey } from '$lib/i18n';
+import type { SmtpPayload, SmtpSettings } from '#lib/api/adminSettings.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 
 export type TlsMode = 'starttls' | 'tls' | 'none';
 export type PasswordChoice = 'keep' | 'replace' | 'remove';

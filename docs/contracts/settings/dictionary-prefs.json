@@ -1,0 +1,75 @@
+{
+ "version": 1,
+ "rule": "settings/dictionary-prefs",
+ "note": "The person's own view of their dictionaries (#397), per workspace, in the workspace settings: dictionaryOrder (ids, which answers first), dictionaryNames ({\"<id>\": name}, a name for oneself) and lookupHiddenDictionaries (ids left out of the reader popup and hover lookup; still on the full entry). Nothing here changes a dictionary for anyone else. hiddenDictionaries (the existing on/off) keeps its own rule (workspace-settings.json).",
+ "keys": {"order": "dictionaryOrder", "names": "dictionaryNames", "lookupHidden": "lookupHiddenDictionaries"},
+ "maxNameLength": 80,
+ "parseOrder": [
+  {"name": "absent", "settings": {}, "expect": []},
+  {"name": "ids in order", "settings": {"dictionaryOrder": [7, 3, 4]}, "expect": [7, 3, 4]},
+  {"name": "only positive integers count, the first of a duplicate wins", "settings": {"dictionaryOrder": [7, 3, 7, -1, 2.5, "4", 0, null, 4]}, "expect": [7, 3, 4]},
+  {"name": "not a list", "settings": {"dictionaryOrder": "7,3"}, "expect": []}
+ ],
+ "parseNames": [
+  {"name": "absent", "settings": {}, "expect": {}},
+  {"name": "names by id, trimmed", "settings": {"dictionaryNames": {"3": "  My notes ", "12": "Cantonese"}}, "expect": {"3": "My notes", "12": "Cantonese"}},
+  {"name": "a key that is not a canonical positive id is ignored", "settings": {"dictionaryNames": {"03": "a", "0": "b", "-2": "c", "x": "d", "1.5": "e", "4": "ok"}}, "expect": {"4": "ok"}},
+  {"name": "an empty, blank or non-string name is ignored", "settings": {"dictionaryNames": {"1": "", "2": "   ", "3": 7, "4": null, "5": ["a"]}}, "expect": {}},
+  {"name": "a name over 80 characters (code points) is ignored", "settings": {"dictionaryNames": {"1": "$string:81", "2": "$string:80"}}, "expect": {"2": "$string:80"}},
+  {"name": "not an object", "settings": {"dictionaryNames": ["a"]}, "expect": {}}
+ ],
+ "parseLookupHidden": [
+  {"name": "absent", "settings": {}, "expect": []},
+  {"name": "ids", "settings": {"lookupHiddenDictionaries": [5, 5, "6", 0, 2]}, "expect": [5, 2]},
+  {"name": "not a list", "settings": {"lookupHiddenDictionaries": {"5": true}}, "expect": []}
+ ],
+ "label": [
+  {"name": "the pack's name without a name of one's own", "settings": {}, "id": 3, "packName": "CC-CEDICT", "expect": "CC-CEDICT"},
+  {"name": "one's own name", "settings": {"dictionaryNames": {"3": "Everyday"}}, "id": 3, "packName": "CC-CEDICT", "expect": "Everyday"},
+  {"name": "another dictionary's name does not apply", "settings": {"dictionaryNames": {"4": "Everyday"}}, "id": 3, "packName": "CC-CEDICT", "expect": "CC-CEDICT"}
+ ],
+ "namePatch": [
+  {"name": "a name is trimmed", "id": 3, "value": "  Everyday ", "expect": {"dictionaryNames": {"3": "Everyday"}}},
+  {"name": "an empty name removes it (the pack's name again)", "id": 3, "value": "  ", "expect": {"dictionaryNames": {"3": null}}}
+ ],
+ "rank": [
+  {"name": "no order: the server's order", "dictionaries": [1, 2, 3], "order": [], "expect": [1, 2, 3]},
+  {"name": "the order first, the rest after in the server's order", "dictionaries": [1, 2, 3, 4], "order": [3, 1], "expect": [3, 1, 2, 4]},
+  {"name": "ids of dictionaries that are not there are skipped", "dictionaries": [1, 2], "order": [9, 2], "expect": [2, 1]}
+ ],
+ "moveTo": [
+  {"name": "to the top", "dictionaries": [1, 2, 3], "order": [], "id": 3, "index": 0, "expect": [3, 1, 2]},
+  {"name": "one down", "dictionaries": [1, 2, 3], "order": [3, 1, 2], "id": 3, "index": 1, "expect": [1, 3, 2]},
+  {"name": "past the end is the end", "dictionaries": [1, 2, 3], "order": [], "id": 1, "index": 9, "expect": [2, 3, 1]},
+  {"name": "an unknown id writes the order shown", "dictionaries": [1, 2], "order": [2], "id": 9, "index": 0, "expect": [2, 1]},
+  {"name": "ids of other languages' dictionaries stay at the end of the stored order", "dictionaries": [1, 2], "order": [8, 2, 7], "id": 1, "index": 0, "expect": [1, 2, 8, 7]}
+ ],
+ "lookup": [
+  {
+   "name": "renamed and in the person's order; each dictionary's senses keep their order",
+   "settings": {"dictionaryOrder": [2], "dictionaryNames": {"2": "Mine"}},
+   "senses": [{"dictionaryId": 1, "dictionaryName": "CC-CEDICT", "gloss": "a"}, {"dictionaryId": 2, "dictionaryName": "Notes v3", "gloss": "b"}, {"dictionaryId": 1, "dictionaryName": "CC-CEDICT", "gloss": "c"}, {"dictionaryId": 2, "dictionaryName": "Notes v3", "gloss": "d"}],
+   "expect": [{"dictionaryId": 2, "dictionaryName": "Mine", "gloss": "b"}, {"dictionaryId": 2, "dictionaryName": "Mine", "gloss": "d"}, {"dictionaryId": 1, "dictionaryName": "CC-CEDICT", "gloss": "a"}, {"dictionaryId": 1, "dictionaryName": "CC-CEDICT", "gloss": "c"}]
+  },
+  {
+   "name": "a dictionary off in the lookup is left out of it",
+   "settings": {"lookupHiddenDictionaries": [1]},
+   "senses": [{"dictionaryId": 1, "dictionaryName": "CC-CEDICT", "gloss": "a"}, {"dictionaryId": 2, "dictionaryName": "Notes", "gloss": "b"}],
+   "expect": [{"dictionaryId": 2, "dictionaryName": "Notes", "gloss": "b"}]
+  },
+  {
+   "name": "a lookup that would be empty keeps its senses",
+   "settings": {"lookupHiddenDictionaries": [1]},
+   "senses": [{"dictionaryId": 1, "dictionaryName": "CC-CEDICT", "gloss": "a"}],
+   "expect": [{"dictionaryId": 1, "dictionaryName": "CC-CEDICT", "gloss": "a"}]
+  }
+ ],
+ "entry": [
+  {
+   "name": "the full entry renames and orders but keeps a dictionary that is off in the lookup",
+   "settings": {"dictionaryOrder": [2, 1], "dictionaryNames": {"1": "Everyday"}, "lookupHiddenDictionaries": [1]},
+   "senses": [{"dictionaryId": 1, "dictionaryName": "CC-CEDICT", "gloss": "a"}, {"dictionaryId": 2, "dictionaryName": "Notes", "gloss": "b"}],
+   "expect": [{"dictionaryId": 2, "dictionaryName": "Notes", "gloss": "b"}, {"dictionaryId": 1, "dictionaryName": "Everyday", "gloss": "a"}]
+  }
+ ]
+}

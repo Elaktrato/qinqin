@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { getAuthOptions, type AuthOptions } from '$lib/api/account';
-	import { t } from '$lib/i18n';
+	import { getAuthOptions, type AuthOptions } from '#lib/api/account.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { emailBannerText, emailSection } from './emailView';
-	import { useApp } from '$lib/context/context';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	// A soft prompt: under the "required" email policy, accounts that have no
@@ -24,7 +24,7 @@
 {#if show}
 	<p class="banner" role="note">
 		{emailBannerText()}
-		{#if link}<a href="/settings?tab=account">{t('account.email.openSettings')}</a>{/if}
+		{#if link}<a href="/settings?tab=signin#email">{t('account.email.openSettings')}</a>{/if}
 	</p>
 {/if}
 

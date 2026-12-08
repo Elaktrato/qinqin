@@ -15,7 +15,7 @@ and built-in manifest text (below).
   (below) and keeps Android-only keys under `android.*` in its own file.
 - Optional translator notes: `apps/web/src/lib/i18n/messages/notes.json` (`key → note`, English, never shown).
 - The server's mails: `server/internal/mail/messages/<lang>.json`, same format, keys `mail.<kind>.subject` and
-  `mail.<kind>.body` (`reset`, `loginCode`, `mfaCode`, `verifyEmail`, `test`, `emailChanged`), arguments `site`,
+  `mail.<kind>.body` (`reset`, `loginCode`, `mfaCode`, `verifyEmail`, `test`, `emailChanged`, `emailRemoved`), arguments `site`,
   `link`, `code`, `minutes`, `hours`; a subject never names `code` or `link`. A mail's language: the recipient's
   stored setting if set, else the triggering request's `Accept-Language` (by q-value), negotiated against the
   languages with a mail catalogue; `en` when nothing matches. The Go formatter (`server/internal/i18n`) decodes the
@@ -33,7 +33,7 @@ at most 120 characters. The first segment is one of this closed list:
 `app`, `nav`, `common`, `auth`, `account`, `search`, `entry`, `study`, `flashcards`, `reader`, `journal`,
 `grammar`, `stats`, `weekly`, `goals`, `notes`, `lookups`, `settings`, `admin`, `sources`, `packs`, `pwa`,
 `widgets`, `activity`, `apiError`, `format`, `features`, `milestones`, `scripts`, `topics`, `practice`, `courses`,
-`groups`, `announcements`, `safety`, `friends`, `journalShare`, `challenges`
+`groups`, `announcements`, `safety`, `friends`, `journalShare`, `challenges`, `profile`, `inbox`, `community`, `banners`
 <!-- areas:end -->
 
 - A key is **stable and never reused**. Changing a message's meaning means a new key; a removed key is appended

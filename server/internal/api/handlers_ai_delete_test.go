@@ -28,7 +28,7 @@ func TestDeleteCustomProviderTakesKeysAndSelections(t *testing.T) {
 		}
 	}
 	mustExec(t, e.db, `INSERT INTO ai_selection (user_id, provider, updated_at) VALUES (1, '`+sp.ID+`', 't'), (2, 'anthropic', 't')`)
-	resp = doJSON(t, http.MethodDelete, e.ts.URL, "/api/ai/custom-providers/"+sp.ID, e.admin, nil)
+	resp = doJSON(t, http.MethodDelete, e.ts.URL, "/api/ai/custom-providers/"+sp.ID, e.admin, proofOf("root"))
 	if resp.StatusCode != http.StatusNoContent {
 		b, _ := io.ReadAll(resp.Body)
 		t.Fatalf("delete: %d %s", resp.StatusCode, b)
@@ -52,7 +52,7 @@ func TestDeleteCustomProviderTakesKeysAndSelections(t *testing.T) {
 	if n := count(`SELECT COUNT(*) FROM ai_keys WHERE provider = 'anthropic'`) + count(`SELECT COUNT(*) FROM ai_selection`); n != 3 {
 		t.Errorf("other rows = %d, want 3", n)
 	}
-	resp = doJSON(t, http.MethodDelete, e.ts.URL, "/api/ai/custom-providers/"+sp.ID, e.admin, nil)
+	resp = doJSON(t, http.MethodDelete, e.ts.URL, "/api/ai/custom-providers/"+sp.ID, e.admin, proofOf("root"))
 	if er := errOf(t, resp); resp.StatusCode != http.StatusNotFound || er.Error != "unknown_provider" {
 		t.Errorf("second delete: %d %+v", resp.StatusCode, er)
 	}

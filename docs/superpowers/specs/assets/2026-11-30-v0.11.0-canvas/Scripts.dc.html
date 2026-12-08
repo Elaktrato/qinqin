@@ -33,7 +33,7 @@ input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
     <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px"><span style="font-size: 15px; font-weight: 800">{{known}} of 46 known</span><span style="font-size: 13px; color: {{c.muted}}">Tap one to hear it and see its strokes</span></div>
     <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 2px; margin-top: 10px">
       <sc-for list="{{cells}}" as="k" hint-placeholder-count="46">
-        <a href="CardWriting.dc.html" lang="ja" title="{{k.tip}}" style="height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: {{k.fg}}; text-decoration: none">
+        <a href="ScriptsLetter.dc.html" lang="ja" title="{{k.tip}}" style="height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: {{k.fg}}; text-decoration: none">
           <span style="font-family: 'Noto Sans JP', sans-serif; font-size: 21px; line-height: 1">{{k.ch}}</span>
           <span style="font-size: 10px; color: {{c.muted}}">{{k.ro}}</span>
           <span style="width: 14px; height: 3px; border-radius: 2px; background: {{k.mark}}"></span>

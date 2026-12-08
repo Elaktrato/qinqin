@@ -1,6 +1,5 @@
 <script lang="ts">
-	// Test harness: two Sections (one with actions) inside a Panel, and Chips.
-	import Chip from '../Chip.svelte';
+	// Test harness: two Sections (one with actions) inside a Panel.
 	import Panel from '../Panel.svelte';
 	import Section from '../Section.svelte';
 </script>
@@ -15,6 +14,3 @@
 	</Section>
 	<Section><p>untitled</p></Section>
 </Panel>
-<Chip>HSK 1</Chip>
-<Chip tone="accent">Top 500</Chip>
-<Chip tone="good">In 2 decks</Chip>

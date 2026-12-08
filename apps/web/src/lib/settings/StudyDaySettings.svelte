@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { unusableZones } from '$lib/time/studyDay';
-	import { browserZone } from '$lib/time/zone';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { unusableZones } from '#lib/time/studyDay.ts';
+	import { browserZone } from '#lib/time/zone.ts';
 	import { changeErrorMessage, mismatch, zoneLabel, zoneMatchText, zoneOptions } from './zoneSettings';
-	import { Button, Field, Section, Select } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
+	import { Button, Field, Section, Select } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	let day = $state(session.zone.day());
@@ -91,7 +91,7 @@
 				onchange={(e) => (picked = e.currentTarget.value)}
 			/>
 		</div>
-		<Button variant="primary" disabled={busy || selected === current} onclick={() => apply(selected)}
+		<Button disabled={busy || selected === current} onclick={() => apply(selected)}
 			>{t('settings.studyDay.change')}</Button
 		>
 	</div>

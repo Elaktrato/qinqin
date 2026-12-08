@@ -5,9 +5,9 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import reviewFixture from '../../../../../docs/contracts/grammar/review.json';
-import { grammarPayload } from '$lib/events/eventPayloads';
-import type { StudyEvent } from '$lib/events';
-import { studyDay } from '$lib/time/studyDay';
+import { grammarPayload } from '#lib/events/eventPayloads.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
 import { DEFAULT_W } from './fsrsParams';
 import { clockFromRuns } from './studyClock';
 import { grammarRunsOf } from './grammarRuns';

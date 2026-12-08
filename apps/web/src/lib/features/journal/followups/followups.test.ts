@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 import { runAsk } from './api';
 import { hidesRomanisation, lastAnswer, threadIsOlder, threadFor, WHOLE_REVIEW } from './followups';
 import { FollowupsState, type FollowupsIo } from './followupsState.svelte';

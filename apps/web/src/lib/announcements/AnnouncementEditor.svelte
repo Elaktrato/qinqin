@@ -2,9 +2,9 @@
 	// The announcement form (#320), shared by Settings → Admin → Announcements and a group's page: title, text (plain
 	// text; web addresses become links), language, importance, start and end, translations, and for the server
 	// administrator the audience (everyone or groups) and email.
-	import type { AnnouncementText } from '$lib/api/announcements';
-	import { t } from '$lib/i18n';
-	import { Button, Field, Select } from '$lib/ui';
+	import type { AnnouncementText } from '#lib/api/announcements.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, CheckRow, Field, InlineChoice, Select } from '#lib/ui/index.ts';
 	import { MAX_BODY, MAX_TITLE, MAX_TRANSLATIONS, formProblem, type AnnouncementForm } from './editor';
 
 	let {
@@ -76,36 +76,27 @@
 	</div>
 
 	{#if scope === 'server'}
-		<fieldset>
-			<legend>{t('announcements.editor.audience')}</legend>
-			<label><input type="radio" name="{uid}-audience" value="all" bind:group={form.audience} /> {t('announcements.audience.all')}</label>
-			<label><input type="radio" name="{uid}-audience" value="groups" bind:group={form.audience} /> {t('announcements.audience.groups')}</label>
-			{#if form.audience === 'groups'}
-				{#if groups.length === 0}
-					<p class="muted">{t('announcements.editor.noGroups')}</p>
-				{:else}
-					<ul class="groups">
-						{#each groups as g (g.id)}
-							<li>
-								<label
-									><input
-										type="checkbox"
-										checked={form.groupIds.includes(g.id)}
-										onchange={(e) => toggleGroup(g.id, e.currentTarget.checked)}
-									/>
-									{g.name}</label
-								>
-							</li>
-						{/each}
-					</ul>
-				{/if}
+		<InlineChoice
+			label={t('announcements.editor.audience')}
+			bind:value={form.audience}
+			options={[
+				{ value: 'all', label: t('announcements.audience.all') },
+				{ value: 'groups', label: t('announcements.audience.groups') }
+			]}
+		/>
+		{#if form.audience === 'groups'}
+			{#if groups.length === 0}
+				<p class="muted">{t('announcements.editor.noGroups')}</p>
+			{:else}
+				<div role="group" aria-label={t('announcements.audience.groups')}>
+					{#each groups as g (g.id)}
+						<CheckRow label={g.name} checked={form.groupIds.includes(g.id)} onchange={(on) => toggleGroup(g.id, on)} />
+					{/each}
+				</div>
 			{/if}
-		</fieldset>
-		<label class="check">
-			<input type="checkbox" bind:checked={form.email} disabled={!mail && !form.email} />
-			{t('announcements.editor.email')}
-		</label>
-		<p class="muted">{mail ? t('announcements.editor.emailHint') : t('announcements.editor.emailOff')}</p>
+		{/if}
+		<CheckRow label={t('announcements.editor.email')} bind:checked={form.email} disabled={!mail && !form.email}
+			sub={mail ? t('announcements.editor.emailHint') : t('announcements.editor.emailOff')} />
 		{#if form.severity === 'important' && form.audience === 'all'}
 			<p class="muted">{t('announcements.editor.signInHint')}</p>
 		{/if}
@@ -121,11 +112,11 @@
 				<Field label={t('announcements.editor.lang')} bind:value={tr.lang} maxlength={16} autocomplete="off" />
 				<Field label={t('announcements.editor.title')} bind:value={tr.title} maxlength={MAX_TITLE} autocomplete="off" />
 				<Field label={t('announcements.editor.body')} multiline bind:value={tr.body} maxlength={MAX_BODY} />
-				<Button onclick={() => removeTranslation(i)}>{t('announcements.editor.removeTranslation')}</Button>
+				<div><Button variant="plain" tone="danger" onclick={() => removeTranslation(i)}>{t('announcements.editor.removeTranslation')}</Button></div>
 			</div>
 		{/each}
 		{#if form.translations.length < MAX_TRANSLATIONS}
-			<Button onclick={addTranslation}>{t('announcements.editor.addTranslation')}</Button>
+			<div><Button variant="plain" icon="add" onclick={addTranslation}>{t('announcements.editor.addTranslation')}</Button></div>
 		{/if}
 	</fieldset>
 
@@ -133,7 +124,7 @@
 	<div class="actions">
 		<!-- On a group's page the page's own primary action stays the only one. -->
 		<Button type="submit" variant={scope === 'server' ? 'primary' : 'secondary'} disabled={busy}>{submitLabel}</Button>
-		{#if oncancel}<Button onclick={oncancel}>{t('announcements.editor.cancel')}</Button>{/if}
+		{#if oncancel}<Button variant="plain" tone="muted" onclick={oncancel}>{t('announcements.editor.cancel')}</Button>{/if}
 	</div>
 </form>
 
@@ -164,18 +155,6 @@
 		font-weight: var(--weight-strong);
 		padding: 0;
 		margin-block-end: var(--space-2);
-	}
-
-	.groups {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: var(--space-1);
-	}
-
-	label {
-		overflow-wrap: anywhere;
 	}
 
 	.translation {

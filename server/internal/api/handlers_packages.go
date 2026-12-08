@@ -7,7 +7,6 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
-	"sync"
 	"time"
 
 	"qinqin/internal/auth"
@@ -30,41 +29,6 @@ var catalogueLanguage = regexp.MustCompile(`^[a-z]{2,3}(-[a-z0-9]+)*$`)
 // without sign or leading zero, short enough to fit an int.
 var packageRevision = regexp.MustCompile(`^[1-9][0-9]{0,8}$`)
 
-// downloadSlots counts the running package downloads per user.
-type downloadSlots struct {
-	mu sync.Mutex
-	n  map[int64]int
-}
-
-func (d *downloadSlots) acquire(user int64) bool {
-	d.mu.Lock()
-	defer d.mu.Unlock()
-	if d.n[user] >= maxDownloadsPerUser {
-		return false
-	}
-	if d.n == nil {
-		d.n = map[int64]int{}
-	}
-	d.n[user]++
-	return true
-}
-
-func (d *downloadSlots) release(user int64) {
-	d.mu.Lock()
-	defer d.mu.Unlock()
-	if d.n[user] <= 1 {
-		delete(d.n, user)
-		return
-	}
-	d.n[user]--
-}
-
-func (d *downloadSlots) count(user int64) int {
-	d.mu.Lock()
-	defer d.mu.Unlock()
-	return d.n[user]
-}
-
 // packageRegistry is the builder's registry, or (without WithPackages) a
 // registry over <data>/packages that only reads.
 func (s *server) packageRegistry() datapkg.Registry {
@@ -79,11 +43,8 @@ func (s *server) packageRegistry() datapkg.Registry {
 // tombstones included. It holds no user data; the build error of a row is
 // shown to an administrator's own session only. ETag and If-None-Match
 // make a poll cheap.
-func (s *server) handlePackageCatalogue(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r)
-	if p == nil {
-		return
-	}
+func (s *dictAPI) handlePackageCatalogue(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	var languages []string
 	if r.URL.Query().Has("languages") {
 		var ok bool
@@ -154,11 +115,8 @@ func etagListed(header, etag string) bool {
 // package file, resumable (Range, If-Range) through http.ServeContent on
 // the open file. The path is built by the registry from the validated id
 // and the integer revision only. At most two downloads per user run at once.
-func (s *server) handlePackageDownload(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handlePackageDownload(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	notFound := func() {
 		writeError(w, http.StatusNotFound, "package_not_found", "No data package with that id and revision.")
 	}
@@ -185,13 +143,14 @@ func (s *server) handlePackageDownload(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer f.Close()
-	if !s.downloads.acquire(u.ID) {
+	releaseDownload, ok := s.downloads.acquire(u.ID, maxDownloadsPerUser)
+	if !ok {
 		w.Header().Set("Retry-After", "5")
 		writeError(w, http.StatusTooManyRequests, "download_busy",
 			"Two package downloads are already running for this account. Try again when one has finished.")
 		return
 	}
-	defer s.downloads.release(u.ID)
+	defer releaseDownload()
 	h := w.Header()
 	h.Set("ETag", `"`+info.SHA256+`"`)
 	// Not immutable: a server restored from a backup may build a revision

@@ -76,6 +76,10 @@ function mergeInto(survivor: StudyCard, others: readonly StudyCard[]): StudyCard
 		if (merged.suspended === undefined && other.suspended !== undefined) {
 			merged.suspended = { ...other.suspended };
 		}
+		// The latest bury day of the duplicates wins (#359, study/bury.json).
+		if (other.buried !== undefined && (merged.buried === undefined || other.buried.day > merged.buried.day)) {
+			merged.buried = { ...other.buried };
+		}
 		// Tags join; the latest reset wins (#305, study/card-browser.json).
 		if (other.tags !== undefined) merged.tags = mergeTags(merged.tags ?? [], other.tags);
 		const reset = laterReset(merged.reset, other.reset);

@@ -6,8 +6,9 @@ import { expect, test } from '../support/fixtures';
 test('searching a word and adding it to study creates its card', async ({ page, learner }) => {
 	await page.goto('/search');
 	await page.getByRole('searchbox', { name: 'Search entries' }).fill('学校');
-	await page.getByRole('button', { name: 'Search', exact: true }).click();
-	const results = page.getByRole('list', { name: 'Search results' });
+	// The Dictionary (#361) has no Search button: Enter submits.
+	await page.getByRole('searchbox', { name: 'Search entries' }).press('Enter');
+	const results = page.getByRole('list', { name: 'Words' });
 	await expect(results.getByRole('link', { name: /学校/ })).toContainText('school');
 	await expect(page.getByRole('heading', { level: 2, name: '学校' })).toBeVisible();
 
@@ -33,8 +34,8 @@ test('switching the workspace changes the language of search', async ({ page }) 
 	await expect(page.getByRole('button', { name: 'Workspace: Chinese' })).toBeVisible();
 
 	await page.getByRole('searchbox', { name: 'Search entries' }).fill('学习');
-	await page.getByRole('button', { name: 'Search', exact: true }).click();
-	await expect(page.getByRole('list', { name: 'Search results' }).getByRole('link', { name: /学习/ })).toContainText('to study');
+	await page.getByRole('searchbox', { name: 'Search entries' }).press('Enter');
+	await expect(page.getByRole('list', { name: 'Words' }).getByRole('link', { name: /学习/ })).toContainText('to study');
 
 	// The choice is kept across a reload.
 	await page.reload();

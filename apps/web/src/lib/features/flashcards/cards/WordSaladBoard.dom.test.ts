@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { shuffleTokens } from '$lib/exercises/wordSalad';
+import { shuffleTokens } from '#lib/exercises/wordSalad.ts';
 import WordSaladBoard from './WordSaladBoard.svelte';
 
 // #291: drag and drop and the keyboard move on the Word salad board.

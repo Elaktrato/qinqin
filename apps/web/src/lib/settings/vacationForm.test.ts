@@ -9,8 +9,8 @@ import {
 	vacationLine,
 	vacationStatus
 } from './vacationForm';
-import type { VacationPeriod } from '$lib/studycore/vacation';
-import { studyDay } from '$lib/time/studyDay';
+import type { VacationPeriod } from '#lib/studycore/vacation.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
 
 const period = (over: Partial<VacationPeriod> = {}): VacationPeriod => ({
 	version: 1, id: 'A', start: '2026-12-03', end: '2026-12-17', scope: 'all', createdDay: '2026-11-15', createdAt: '2026-11-15T08:00:00Z', ...over

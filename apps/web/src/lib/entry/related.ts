@@ -1,8 +1,8 @@
 // The entry page's Related section (#104): the dictionaries' cross-references,
 // in order, distinct, never the word itself.
 
-import { parseXref } from '$lib/features/reader/entryDisplay';
-import type { Entry } from '$lib/api/types';
+import { parseXref } from '#lib/features/reader/entryDisplay.ts';
+import type { Entry } from '#lib/api/types.ts';
 
 export function relatedWords(entry: Entry): string[] {
 	const out: string[] = [];

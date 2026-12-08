@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { onMount, tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { ApiError } from '$lib/api/client';
-	import type { Workspace } from '$lib/api/types';
-	import { fetchWorkspaceContents, type WorkspaceContents } from '$lib/api/workspaceContents';
-	import { confirmLabel, labelMatches } from '$lib/workspace/workspaceDelete';
-	import Button from '$lib/ui/Button.svelte';
-	import Dialog from '$lib/ui/Dialog.svelte';
-	import Field from '$lib/ui/Field.svelte';
-	import { useSession } from '$lib/context/context';
+	import { t } from '#lib/i18n/index.ts';
+	import { ApiError } from '#lib/api/client.ts';
+	import type { Workspace } from '#lib/api/types.ts';
+	import { fetchWorkspaceContents, type WorkspaceContents } from '#lib/api/workspaceContents.ts';
+	import { confirmLabel, labelMatches } from '#lib/workspace/workspaceDelete.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import Dialog from '#lib/ui/Dialog.svelte';
+	import Field from '#lib/ui/Field.svelte';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	// The confirmation for deleting a workspace: a modal Dialog (lib/ui: the

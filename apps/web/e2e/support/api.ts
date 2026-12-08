@@ -89,3 +89,63 @@ export function ulid(time: number): string {
 	for (const byte of randomBytes(16)) tail += CROCKFORD[byte % 32];
 	return head + tail;
 }
+
+/**
+ * A browser session (#377, docs/contracts/auth/session-cookie.json): a cookie-mode sign-in from Node. The page gets
+ * the HttpOnly cookie and keeps only the session key, exactly as a sign-in in the browser leaves it. It is a session
+ * of its own, so an Api of the same user keeps working.
+ */
+export interface BrowserSession {
+	cookie: { name: string; value: string };
+	key: string;
+}
+
+export async function browserSession(base: string, username: string, password: string): Promise<BrowserSession> {
+	const address = `10.${randomBytes(1)[0]}.${randomBytes(1)[0]}.${1 + (randomBytes(1)[0] % 250)}`;
+	const res = await fetch(`${base}/api/auth/login`, {
+		method: 'POST',
+		headers: { 'content-type': 'application/json', 'x-forwarded-for': address, 'x-qinqin-csrf': '-' },
+		body: JSON.stringify({ username, password, deviceName: 'e2e browser' })
+	});
+	const body = (await res.json()) as { status?: string; session?: string };
+	const line = res.headers.get('set-cookie') ?? '';
+	const [pair] = line.split(';');
+	const eq = pair.indexOf('=');
+	if (!res.ok || !body.session || eq < 0) throw new Error(`browser sign-in ${username}: ${res.status} ${JSON.stringify(body)}`);
+	return { cookie: { name: pair.slice(0, eq), value: pair.slice(eq + 1) }, key: body.session };
+}
+
+/** The storage state of a browser signed in with `session` at `origin` (the cookie and the session key). */
+export function sessionStorageState(origin: string, session: BrowserSession) {
+	return {
+		cookies: [
+			{
+				...session.cookie,
+				domain: new URL(origin).hostname,
+				path: '/',
+				expires: -1,
+				httpOnly: true,
+				secure: false,
+				sameSite: 'Strict' as const
+			}
+		],
+		origins: [{ origin, localStorage: [{ name: 'qinqin.sessionKey', value: session.key }] }]
+	};
+}
+
+/** A cookie-mode sign-in made into a storage state, for `browser.newContext({ storageState })`. */
+export async function sessionState(origin: string, username: string, password: string) {
+	return sessionStorageState(origin, await browserSession(origin, username, password));
+}
+
+/** Signs a page's browser in as another user: its cookie replaces the context's, its key is set before every load. */
+export async function signInPage(
+	page: { context(): { addCookies(c: ReturnType<typeof sessionStorageState>['cookies']): Promise<void> }; addInitScript(fn: (key: string) => void, arg: string): Promise<unknown> },
+	origin: string,
+	username: string,
+	password: string
+): Promise<void> {
+	const state = await sessionState(origin, username, password);
+	await page.context().addCookies(state.cookies);
+	await page.addInitScript((key) => localStorage.setItem('qinqin.sessionKey', key), state.origins[0].localStorage[0].value);
+}

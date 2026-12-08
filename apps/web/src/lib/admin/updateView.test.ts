@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { UpdateStatus } from '$lib/api/adminUpdate';
+import type { UpdateStatus } from '#lib/api/adminUpdate.ts';
 import { canCheck, errorNote, safeReleaseUrl, statusLine } from './updateView';
 
 const latest = { version: '0.7.0', tag: 'v0.7.0', name: 'qinqin v0.7.0', url: 'https://github.com/Elaktrato/qinqin/releases/tag/v0.7.0', publishedAt: '2026-11-20T10:00:00Z', prerelease: false, notes: 'n' };

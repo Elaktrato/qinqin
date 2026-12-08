@@ -15,7 +15,7 @@
 // - a lookup that finds nothing shows no popup: it counts as "no word"
 //   (a not-found hint is for selections only);
 // - close() does both at once (Escape, scroll, re-render, outside click).
-import type { LookupResult } from '$lib/api/types';
+import type { LookupResult } from '#lib/api/types.ts';
 import { apiErrorMessage } from './errors';
 import type { LookupFn } from './lookupCache';
 import { sliceCodePoints } from './paragraphText';

@@ -54,7 +54,7 @@ type inactivityView struct {
 	Exempt    []inactivity.ExemptAccount `json:"exemptAccounts"`
 }
 
-func (s *server) writeInactivity(w http.ResponseWriter, r *http.Request) {
+func (s *adminAPI) writeInactivity(w http.ResponseWriter, r *http.Request) {
 	p, err := inactivity.Load(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
@@ -75,10 +75,7 @@ func (s *server) writeInactivity(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleAdminInactivity serves GET /api/admin/inactivity.
-func (s *server) handleAdminInactivity(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdminPrincipal(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleAdminInactivity(w http.ResponseWriter, r *http.Request) {
 	s.writeInactivity(w, r)
 }
 
@@ -86,18 +83,13 @@ func (s *server) handleAdminInactivity(w http.ResponseWriter, r *http.Request) {
 // checked first (a refusal spends no attempt); a policy that is on after the
 // save needs the administrator's strong re-authentication (it can delete
 // accounts); switching it off does not.
-func (s *server) handleAdminSaveInactivity(w http.ResponseWriter, r *http.Request) {
-	ap := s.requireAdminPrincipal(w, r)
-	if ap == nil {
-		return
-	}
+func (s *adminAPI) handleAdminSaveInactivity(w http.ResponseWriter, r *http.Request) {
+	ap := principalOf(r)
 	var req struct {
 		inactivityPolicyBody
-		CurrentPassword     string `json:"currentPassword"`
-		Code                string `json:"code"`
-		PasskeyConfirmation string `json:"passkeyConfirmation"`
+		adminProof // the acting administrator's re-authentication
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	p := req.policy()
@@ -105,7 +97,7 @@ func (s *server) handleAdminSaveInactivity(w http.ResponseWriter, r *http.Reques
 		writeInactivityError(w, verr)
 		return
 	}
-	if p.Enabled && !s.requireAdminReauth(w, r, ap.User.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
+	if p.Enabled && !s.requireAdminReauth(w, r, ap.User.ID, req.adminProof) {
 		return
 	}
 	if _, err := inactivity.Save(r.Context(), s.db, ap.User.ID, p, time.Now()); err != nil {
@@ -120,12 +112,9 @@ func (s *server) handleAdminSaveInactivity(w http.ResponseWriter, r *http.Reques
 // handleAdminInactivityPreview serves POST /api/admin/inactivity/preview: the
 // dry run of a draft (switched on as of now when the stored policy is off).
 // It changes nothing.
-func (s *server) handleAdminInactivityPreview(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdminPrincipal(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleAdminInactivityPreview(w http.ResponseWriter, r *http.Request) {
 	var req inactivityPolicyBody
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	p := req.policy()
@@ -146,11 +135,8 @@ func (s *server) handleAdminInactivityPreview(w http.ResponseWriter, r *http.Req
 
 // handleAdminInactivityExempt serves PUT /api/admin/users/{id}/inactivity-exempt
 // {exempt}: mark an account exempt from the policy or remove the mark.
-func (s *server) handleAdminInactivityExempt(w http.ResponseWriter, r *http.Request) {
-	ap := s.requireAdminPrincipal(w, r)
-	if ap == nil {
-		return
-	}
+func (s *adminAPI) handleAdminInactivityExempt(w http.ResponseWriter, r *http.Request) {
+	ap := principalOf(r)
 	id, ok := userTarget(w, r)
 	if !ok {
 		return
@@ -158,7 +144,7 @@ func (s *server) handleAdminInactivityExempt(w http.ResponseWriter, r *http.Requ
 	var req struct {
 		Exempt *bool `json:"exempt"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if req.Exempt == nil {

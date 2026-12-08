@@ -1,7 +1,7 @@
 // UserError (#168): an error raised by the app itself whose text the learner sees. It carries a catalogue key and
 // its arguments, so `errorText` (apiErrors.ts) shows it translated. Developer errors stay
 // plain `Error`s and screens show their own fallback for them.
-import { t, type MessageKey } from '$lib/i18n';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 
 export class UserError extends Error {
 	readonly key: MessageKey;

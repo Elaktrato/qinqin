@@ -4,7 +4,7 @@ Working on qinqin itself: running it from a checkout, the checks CI runs, branch
 
 ## Prerequisites
 
-Go 1.26 or newer (the `modernc.org/sqlite` floor; pure Go, no CGO) and Node.js 24 or newer (CI uses Node 26). Optional: `tesseract` with its language models for offline photo reading, `python3` for `scripts/smtp-sink.py` and the Jiten conversion.
+Go 1.27.4 or newer (the version in `server/go.mod`; pure Go, no CGO) and Node.js 26 (`.nvmrc`; the `engines` field of each `package.json` says the same, and CI and the Dockerfile use it). Optional: `tesseract` with its language models for offline photo reading, `python3` for `scripts/smtp-sink.py` and the Jiten conversion.
 
 ## Running from a checkout
 
@@ -33,6 +33,8 @@ npm --prefix apps/web install
 npm --prefix apps/web run dev
 ```
 
+Speaking feedback (#213, `apps/web/src/lib/speaking/`): `npm --prefix apps/web run speaking-lab` serves a page on its own (no server needed) to record yourself and see the pitch line, the Mandarin tone verdicts or the Japanese downstep; give it a model clip to compare with. localhost counts as secure, so the browser offers the microphone; nothing leaves the page. The lab never enters the app build.
+
 Mail: `python3 scripts/smtp-sink.py --port 2525 --dir ./mail` ([Email, two-step sign-in and security](Admin-email-and-security)). AI without a key: `QINQIN_AI_PROVIDER=fake` (a deterministic test provider that never leaves the server). Without `tesseract` offline OCR shows as unavailable, which is normal.
 
 ## Gates
@@ -41,7 +43,7 @@ Mail: `python3 scripts/smtp-sink.py --port 2525 --dir ./mail` ([Email, two-step 
 npm --prefix apps/web run check
 npm --prefix apps/web test
 npm --prefix apps/web run build
-cd server && go vet ./... && go test ./...
+cd server && go vet ./... && go test ./... && go run ./tools/schemadoc --check
 node scripts/check-sources.mjs && node --test scripts/*.test.mjs
 npm --prefix apps/web run e2e
 ```
@@ -50,6 +52,24 @@ npm --prefix apps/web run e2e
 - Repository checks, in `apps/web/tests/repo/` (the docs, the README, the wiki, the shipped licence texts, the bundle size, the web folder rules of [record 0004](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0004-web-folder-rules.md) in `folderRules.test.ts`; `npm test` runs them with the unit tests): `cd apps/web && npx vitest run tests/repo/` and `node scripts/gen-api-docs.mjs --check` (every wiki page is in `_Sidebar.md`, every link resolves, the generated API pages are current; every wiki link in `README.md` points at an existing `docs/wiki` page and heading; every architecture record follows the template of `docs/architecture/README.md` and is in its index).
 - Test helpers ([record 0005](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0005-test-conventions.md)): a Go test takes its database from `dbtest.Open(t)` (`server/internal/dbtest`; `OpenPath` also returns the file, `File` writes one where the code under test opens it), a copy of a template migrated once per test process; `dbtest.User`, `dbtest.Workspace` and `dbtest.DictPack` are the shared fixtures, and `dbtest.Counting` counts the SQL statements of a performance test. The api tests hash passwords at a lowered argon2id cost (`auth.SetHashCostForTests` in their `TestMain`). Web state lives in one app context per tab and one session per signed-in session ([record 0009](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0009-web-state-model.md), `apps/web/src/lib/context/`): components read it with `useApp()` / `useSession()`, and a web test builds a fresh context from fakes with `apps/web/src/lib/testing/context.ts` (`testContext()`, then `render(Component, { props, context: ctx.context })`); there are no global resets, and `stateModel.lint.test.ts` fails on a `svelte/store` import, an exported `…ForTests` or module-level state outside its allow-list. Web tests build cards, reviews and histories with `apps/web/src/lib/testing/study.ts`; the other test support (the legacy codec mirror, fake caches, DOM setup, a fake study server `studyServer.ts` that counts the requests a read or a write costs, wire keyed rows `keyed.ts`) is in `apps/web/src/lib/testing/` too. No unit test asserts a wall-clock time: performance tests count operations, and a guard test (`noWallClock.test.ts`) fails on a measured duration.
 - Concurrent builds in one worktree clobber `.svelte-kit`.
+
+## The Makefile
+
+The root `Makefile` runs the gates above in groups; each target runs the same commands as CI and adds no check of
+its own (`make help` lists them):
+
+| Target | Runs |
+|---|---|
+| `make install` | `npm ci` in `apps/web`, `apps/android` and `scripts/fonts` |
+| `make test` | `node --test scripts/*.test.mjs`, the web and Android unit tests (`npm test`), the font pack script test, `go test ./...` |
+| `make lint` | `scripts/check-archives.sh`, `npm run check` in `apps/web` and `apps/android`, `go mod verify`, `go vet ./...` |
+| `make docs-check` | `node scripts/check-sources.mjs`, `node scripts/gen-api-docs.mjs --check`, `go run ./tools/schemadoc --check`, the repository checks (`npx vitest run tests/repo/`) |
+| `make e2e` | The web build, then `npm run e2e` with `QINQIN_E2E_REUSE_BUILD=1` (below; Chromium must be installed) |
+| `make build` | The web build and the browser add-on (`node scripts/build-extension.mjs --out dist/addon`) |
+
+CI's `e2e` job calls `make e2e`; the other jobs run their steps directly, since they split the commands differently
+(the `test` job interleaves them with the installs, sets `QINQIN_REQUIRE_TESSERACT=1` for `go test`, and names the
+add-on after a release tag). `make test` without Tesseract skips the OCR test that CI requires.
 
 ## Browser end-to-end tests
 
@@ -94,7 +114,7 @@ Every screen fits a 360 px phone without scrolling sideways (#296). The guard is
 text reaches past the screen's left or right edge. Content inside a box that scrolls or clips sideways is
 bounded by that box (an absolutely positioned element only by its containing block), so a wide table in its own
 scroller is fine; the page root's `overflow-x: hidden` does not hide anything. `tests/phone-width.spec.ts` runs
-it over every main page, every Settings tab and Admin section, the sign-in pages and Settings → Data with a
+it over every main page, every Settings tab and Admin section, the sign-in pages and Settings → Dictionaries and packs with a
 pack whose id, attribution and package line are 120 characters without a space, and shows that a planted
 overflow fails it.
 
@@ -106,14 +126,69 @@ overflow fails it.
   it scrolls sideways inside it and the box is positioned, so a visually hidden label cannot escape it.
   `src/lib/ui/lint/tableScroll.test.ts` fails on a `.ui-table` without one.
 
+### Screenshot baselines
+
+`apps/web/e2e/screenshots/baselines.spec.ts` (#402, the Playwright project `screenshots`) photographs the core
+screens (Home, Study, Cards, Read, Search, an entry, Journal, Progress, Settings → Appearance and layout) in qinqin Day and
+Night, and Home in every other theme of the qinqin pack and the first theme of each other bundled pack, at the
+360 × 740 phone and at 1280 × 800, and compares each with its PNG in
+`apps/web/e2e/screenshots/baselines/<theme>/<screen>.<width>.png`. `npm run e2e` runs them with the rest; CI's
+**e2e** job fails on a difference and uploads the expected, actual and diff images in `e2e-failure`.
+
+The shots are deterministic: one learner per worker named `mei`, the theme set through the appearance row, the page
+clock started at 2026-12-01 09:30 UTC, `Math.random` seeded, reduced motion, no service worker, the content security policy bypassed (Playwright's capture styles are inline;
+every other spec still checks the policy), the web font loaded;
+at capture animations stop, the caret is hidden, and `screenshots/capture.css` pins the Chinese, Japanese and emoji
+fallbacks to the fonts Playwright's Linux dependencies install, so the same commit gives the same pixels in CI and in
+a cloud container. `screenshots/offline.spec.ts` (the offline search, entry, Reader lookup and Settings' "Offline
+dictionaries", as `offline-<screen>.<width>.png`) alone lets the service worker run, because an offline page load is
+served by it. A shot may differ in at most 0.1 % of its pixels (per pixel the default colour distance), room for
+font rendering, not for a changed word or colour. deviceScaleFactor 1 keeps the PNGs small.
+
+**A PR that changes a screen on purpose** updates its baselines in the same PR:
+
+```bash
+cd apps/web
+npm run build                  # the shots are of the built app
+npm run e2e:baselines          # rewrites only the baselines that differ (--update-snapshots=changed)
+git add e2e/screenshots/baselines
+```
+
+and its description names the screens whose baselines changed and why. A changed baseline nobody asked for is a
+bug in the PR, not a new baseline. A new bundled theme pack gets a Home baseline the same way (the spec reads the
+packs). Only Linux baselines exist: update them in CI's image (Ubuntu with `npx playwright install-deps chromium`)
+or a cloud container, never on macOS or Windows.
+
+**Rendering screenshots in CI.** `.github/workflows/render-screenshots.yml` renders on CI's runner, with the same
+setup as the **e2e** job, so nobody has to run Playwright on their own machine. Push a branch named
+`render-screenshots/<name>` (for example from the PR branch: `git push origin HEAD:render-screenshots/my-screen`);
+Run workflow by hand works only once the file is on the default branch. The job commits nothing and has read-only
+permissions. It uploads one artifact, `rendered-screenshots`:
+
+- `readme/`: the 13 README gallery images (`<screen>-<width>-qinqin-night.png`), from the Playwright project
+  `readme` (`e2e/readme/gallery.spec.ts`). The project exists only with `QINQIN_E2E_README=1`, so `npm run e2e`
+  never runs it. The README gallery uses qinqin Night with its default accent, cyan (owner decision, 2026-12-07).
+  Its server holds only the bundled CC-CEDICT, Unihan and 通用规范汉字表 packs, none of the test fixtures, and
+  `e2e/readme/demo.ts` gives a made-up learner ten weeks of history counted back from the pinned page clock
+  (18 November 2026): cards, a second deck and reviews through the sync push, the journal and the book through a
+  personal backup restore, which keeps their dates, and three sentences saved from the book. A dozen cards were
+  forgotten a few days before, so the session has a queue. The journal's AI key hint stays in its shot: the demo
+  has no key, and a fake one is not demo data.
+- `baselines/` and `new-baselines.txt`: the baselines that did not exist yet, at their repository paths. They come
+  from `--update-snapshots=missing` only, so an existing baseline is never rewritten; the last step fails if one
+  changed anyway, and a baseline that differs fails the screenshots step as in the e2e job.
+
+Copy the files you asked for into the branch and commit them yourself; delete the `render-screenshots/` branch
+afterwards.
+
 Covered: signing in and out (and a wrong password); registration in open mode; search and adding a word to
 study; switching the workspace; a study session mixing two card types (#132) and changing grades with Z and
 Back (#131), with the reviews the server stores; the reader popup on hover (desktop; the longest match first,
 no stale lookup) and from a selection (phone sheet), and on a phone a long entry in a sheet capped at 60 % of the screen that scrolls
 inside, with the word above it; offline study after the service worker cached the app and
 today's cards (a deck's reverse cards included), and the sync of each review exactly once, with its grade and
-grading time, when back online and after a reload; the phone bottom bar at 360 px (on the bottom edge while a
-long page scrolls), the top bar's logo link to Home on every page in bottom-bar mode with the page's one h1, More, and the side menu option of Settings → Layout, kept for the account, and back; a
+grading time, when back online and after a reload; the phone bottom bar at 360 px (the five places, the Study place and its tiles, on the bottom edge while a
+long page scrolls), the top bar's logo link to Home on every page in bottom-bar mode with the page's one h1, and the side menu option of Settings → Appearance and layout → Home and navigation, kept for the account, and back; a
 journal conversation with the fake AI partner (its opening, the lookup popup on a reply, corrections in the
 margin, saving it as an entry); AI example sentences on an entry with the fake provider (generating them, the
 one without the word left out, keeping one, reporting one, the AI-written mark after a reload); no sideways
@@ -123,14 +198,16 @@ requests, no main-thread task of 1.5 s, a route change in 5 s and "Offline: read
 names the requests or the long tasks), and a long session in the same spec (four rounds over fourteen routes in one
 page: event listeners after a garbage collection and live timers do not grow, Home goes quiet afterwards); a first
 import that fails at start reloads the page instead of leaving it blank (`tests/boot-retry.spec.ts`, the boot retry
-in `src/app.html`).
+`static/boot/retry.js` loaded by `src/app.html`), also when it is the interface catalogue the root layout loads and
+SvelteKit caught the failure (the client hook `handleError` hands it over), and also after earlier pages of the same
+tab recovered from one (the retry counts failed starts in a row; a start that worked ends the count, #444).
 
 Not covered, still checked by hand: Firefox and Safari (WebKit), real phones and the installed app (install
 prompt, home-screen app, safe areas, the on-screen keyboard), the update bar after a new version, the stroke
 animations, writing, tone, sentence and cloze cards, Japanese deinflection in the reader (the fixture has no
-rule-table pack), audio, the journal, grammar lessons, Settings → Admin (users, packs, backup) and the account
+rule-table pack), audio, the journal, grammar lessons, Settings → Server admin (users, packs, backup) and the account
 backup download, two-step sign-in and email, and anything that looks wrong without failing (layout, colours,
-themes).
+themes) beyond the screens the screenshot baselines cover.
 
 ## How the build fits together
 
@@ -230,19 +307,27 @@ switches.
 
 ## CI
 
-`.github/workflows/build.yml` runs on pushes to `main` and `develop`, on `v*` tags and on pull requests into `main` and `develop`:
+`.github/workflows/build.yml` runs on pushes to `main` and `develop`, on `v*` tags and on pull requests into `main`, `develop` and the integration branches (`feature/**`):
 
-1. **test**: source and script checks (`check-sources.mjs`, `node --test scripts/*.test.mjs`), the seed archive check (`scripts/check-archives.sh`), web check and tests, the font pack script test, `go vet` and `go test` with Tesseract installed and `QINQIN_REQUIRE_TESSERACT=1`, the web build, and the embed smoke test (`scripts/smoke-embed.sh`: the real binary with the real SPA, asserted through HTTP).
+1. **test**: source and script checks (`check-sources.mjs`, `node --test scripts/*.test.mjs`), the seed archive check (`scripts/check-archives.sh`), web check and tests, the font pack script test, `go vet` and `go test` with Tesseract installed and `QINQIN_REQUIRE_TESSERACT=1`, the schema page check (`go run ./tools/schemadoc --check`), the web build, and the embed smoke test (`scripts/smoke-embed.sh`: the real binary with the real SPA, asserted through HTTP).
 2. **e2e** (beside `test`): installs Chromium (cached per Playwright version; its system libraries every run),
    builds the web app and runs the browser end-to-end suite
-   (`npm run e2e`; above). On a failure the traces, screenshots, videos, the HTML report and the server logs
-   are uploaded as the `e2e-failure` artifact, kept 7 days.
-3. **image** (pushes to `main` and `v*` tags only, after `test` and `e2e`): builds the image, scans it with Trivy (a HIGH or CRITICAL finding with a fix available stops the job before anything is pushed), then pushes `ghcr.io/elaktrato/qinqin` with the tags `latest` (from `main`), the version tag and `sha-<commit>`, with BuildKit's SBOM and provenance attestations, and keeps an SPDX and a CycloneDX SBOM as the `image-sbom` artifact. A release tag that is not semver fails here.
-4. **release** (`v*` tags only, after the image): creates the GitHub Release `qinqin <tag>` as a **draft**, with `docs/releases/<tag>.md` as its text when that file exists and GitHub's generated notes otherwise, and attaches the add-on zips, `SHA256SUMS` and the image SBOMs (`qinqin-<tag>-image.spdx.json`, `qinqin-<tag>-image.cdx.json`). A tag with a hyphen becomes a pre-release. A re-run for a tag that already has a release only replaces those files.
+   (`make e2e`: `npm run build`, then `npm run e2e`; above), the screenshot baselines included. On a failure the traces, screenshots (and the
+   baselines' expected, actual and diff images), videos, the HTML report and the server logs are uploaded as the
+   `e2e-failure` artifact, kept 7 days.
+3. **addon** (beside `test`, #406): the browser add-on's own gate, a named check on every pull request: the add-on's
+   unit tests and the folder rule that keeps `apps/extension` on `lib/features/reader/addon/index.ts`, the build
+   test (it fails if it was skipped) and `browser-addon.spec.ts` with the unpacked add-on in Chromium. A redesign
+   PR that breaks the add-on fails here by name.
+4. **image** (pushes to `main` and `v*` tags only, after `test`, `e2e` and `addon`): builds the image, scans it with Trivy (a HIGH or CRITICAL finding with a fix available stops the job before anything is pushed), then pushes `ghcr.io/elaktrato/qinqin` with the tags `latest` (from `main`), the version tag and `sha-<commit>`, with BuildKit's SBOM and provenance attestations, and keeps an SPDX and a CycloneDX SBOM as the `image-sbom` artifact. A release tag that is not semver fails here.
+5. **release** (`v*` tags only, after the image): creates the GitHub Release `qinqin <tag>` as a **draft**, with `docs/releases/<tag>.md` as its text when that file exists and GitHub's generated notes otherwise, and attaches the add-on zips, `SHA256SUMS` and the image SBOMs (`qinqin-<tag>-image.spdx.json`, `qinqin-<tag>-image.cdx.json`). A tag with a hyphen becomes a pre-release. A re-run for a tag that already has a release only replaces those files.
 
 The Android APK is **not built or signed in CI**. The owner builds it on their own machine with `apps/android/scripts/release-local.sh <tag>`, uploads it to the draft release and publishes it ([release checklist](https://github.com/Elaktrato/qinqin/blob/develop/docs/release-checklist.md)); the keystore never leaves that machine and GitHub holds no signing secret. Pull requests that touch the shell still run the emulator workflow (`android-emulator.yml`).
 
 `.github/workflows/tessdata-stage.yml` builds only the `tessdata` stage (the pinned `jpn_vert` model, #152) and reads `server/internal/journal/testdata/vertical-ja.jpg` with it on Alpine's Tesseract, on the same triggers. CI's Go job installs `tesseract-ocr-jpn-vert`, so the vertical reading test runs for real there (`QINQIN_REQUIRE_TESSERACT=1`).
+
+`.github/workflows/render-screenshots.yml` runs on pushes to `render-screenshots/**` branches and renders the
+README gallery and the missing screenshot baselines as an artifact ([Screenshot baselines](#screenshot-baselines)).
 
 `.github/workflows/audio-stage.yml` builds only the Dockerfile's `audio` stage on pull requests that touch the Dockerfile, `.github/` or the audio scripts, weekly, and by hand, so a broken pin or an unreachable `media.kanjialive.com` shows before release day.
 
@@ -285,9 +370,11 @@ Pull requests are merged with merge commits only (no squash or rebase), so git-f
 
 These pages are generated from `docs/wiki/` in the repository; edit them there, never on the wiki (`docs/wiki/README.md` explains publishing).
 
+After adding a migration under `server/internal/db/migrations`, run `go run ./tools/schemadoc` from `server/` to refresh [Database schema](Database-schema); it replays every migration into a temporary database with the server's migrator, and `--check` (CI, and `go test ./tools/schemadoc`) fails when the committed page is stale.
+
 ## Android app
 
-`apps/android` is a Capacitor project (the shell, [record 0010](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0010-android-shell-and-native-bridge.md)). It needs Node, JDK 21 and the Android SDK (platform 36, build-tools 36; `ANDROID_HOME` set, licences accepted). Gradle comes with the project (`./gradlew`).
+`apps/android` is a Capacitor project (the shell, [record 0010](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0010-android-shell-and-native-bridge.md)). It needs Node, JDK 21 and the Android SDK (platform 37, build-tools 36; `ANDROID_HOME` set, licences accepted; the Android Gradle Plugin installs a missing platform itself). Gradle comes with the project (`./gradlew`). The toolchain: Capacitor 9, the Android Gradle Plugin 9.4, Gradle 9.9; compileSdk 37, targetSdk 36, minSdk 26 (Android 8.0). targetSdk stays below Capacitor 9's 37 until the app asks for Android 17's local network permission: an app that targets 37 cannot reach a server on the home network without it. Android Studio 2026.1.4 or newer opens it (Capacitor 9 asks for that version).
 
 ```sh
 cd apps/android

@@ -12,6 +12,7 @@ import (
 	"path/filepath"
 	"syscall"
 
+	"qinqin/internal/config"
 	"qinqin/internal/db"
 	"qinqin/internal/doctor"
 	"qinqin/internal/storage"
@@ -67,7 +68,7 @@ func doctorCmd(args []string, stdout, stderr io.Writer) (int, error) {
 	if *quick {
 		mode = doctor.Quick
 	}
-	env := doctor.Env{DB: sqlDB, DataDir: *data, Roots: roots.roots, Getenv: os.Getenv, Mode: mode, DiskOf: doctorDisk}
+	env := doctor.Env{DB: sqlDB, DataDir: *data, Roots: roots.roots, Settings: config.LoadDoctor(os.Getenv), Mode: mode, DiskOf: doctorDisk}
 	rep := doctor.Run(ctx, env)
 
 	if *fix || *removeOrphans {

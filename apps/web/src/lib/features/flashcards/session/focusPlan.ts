@@ -5,14 +5,14 @@
 // now, of the chosen card types, from every deck. The answers are ordinary
 // reviews (the session page records them as such). Pure.
 
-import { shuffleTokens } from '$lib/exercises/wordSalad';
-import { isLeech } from '$lib/studycore/leech';
-import { MASTERY_KINDS, MASTERY_THRESHOLD, masteryFromSchedules } from '$lib/studycore/mastery';
-import { compareById } from '$lib/studycore/reviewOrder';
-import type { Schedule } from '$lib/studycore/scheduler';
-import { isSuspended } from '$lib/studycore/suspend';
-import type { ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
-import type { StudyDay } from '$lib/time/studyDay';
+import { shuffleTokens } from '#lib/exercises/wordSalad.ts';
+import { isLeech } from '#lib/studycore/leech.ts';
+import { MASTERY_KINDS, MASTERY_THRESHOLD, masteryFromSchedules } from '#lib/studycore/mastery.ts';
+import { compareById } from '#lib/studycore/reviewOrder.ts';
+import type { Schedule } from '#lib/studycore/scheduler.ts';
+import { isSuspended } from '#lib/studycore/suspend.ts';
+import type { ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
+import type { StudyDay } from '#lib/time/studyDay.ts';
 import { buriedNow } from './siblings';
 
 export const FOCUS_SOURCES = ['weak', 'leeches'] as const;

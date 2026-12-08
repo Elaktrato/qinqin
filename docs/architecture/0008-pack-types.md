@@ -15,7 +15,7 @@ the types; the type's behaviour, the manifest, pack loading and the not-found er
 manifest, `packs` held a twelve-way `errors.Is` chain, and the registry rows were written in three different
 ways (some rewrote every row on every import). #192 made one pack system; the plan is
 `docs/superpowers/plans/2026-11-24-pack-system.md`. #179 (measure words) and #182 (pitch accent) may add
-types. #179 decided against a pack type (its plan's Ruling): the Chinese measure words are read from the installed CC-CEDICT at request time, and the Japanese counters table is project data embedded in `server/internal/counters`, like the Starter lists. #216 added `images` (pictures and a word mapping) as the last row, the way the record asks of a type that only adds; #274 gave it its data package (`images`), steps 6 and 7 below; #221 appended `course` (one course's skeleton, no data package) after it, and #230 `origins` (character origins, no data package, served per entry) after that.
+types. #179 decided against a pack type (its plan's Ruling): the Chinese measure words are read from the installed CC-CEDICT at request time, and the Japanese counters table is project data embedded in `server/internal/counters`, like the Starter lists. #216 added `images` (pictures and a word mapping) as the last row, the way the record asks of a type that only adds; #274 gave it its data package (`images`), steps 6 and 7 below; #221 appended `course` (one course's skeleton, no data package) after it, and #230 `origins` (character origins, no data package, served per entry) after that. #182 appended `pitch` (Japanese pitch accent, format `pitch-tsv`, served per entry and as the data package `pitch`) last.
 
 ## Decision
 
@@ -42,7 +42,7 @@ types. #179 decided against a pack type (its plan's Ruling): the Chinese measure
   not written, and its data rows are skipped (by a `content_hash` column, or by comparing the stored rows and
   passing `Force` when they differ), so a re-import of an unchanged pack changes no row. A changed column or
   data row is stored (`TestReimportOfAChangedPackStoresTheChange`).
-- **Pack transactions take the write lock first** (`BeginWrite`): a transaction that read before writing
+- **Pack transactions take the write lock first** (`dbx.BeginWrite`, #411): a transaction that read before writing
   failed with SQLITE_BUSY when another connection (the data package builder) committed in between.
 - **Local packs** (#299): a registry with `LocalColumn` in the table (dictionaries, frequency) has a `local` column; a
   local pack (a Yomitan dictionary, the server's own copy of a user's file) builds no data package (`Descriptor.NotLocal`
@@ -58,8 +58,8 @@ types. #179 decided against a pack type (its plan's Ruling): the Chinese measure
    shape (`language`, or `languages` as a JSON array; none for `None`), plus its data tables.
 2. **Type package** (a package under `server/internal`, like `server/internal/lemmapack`): `Import` validates
    the manifest type and format, parses the files (`pack.ErrInvalidPack` for a bad pack), begins its
-   transaction with `BeginWrite`, writes the registry row with `UpsertRegistry` and its data rows only when
-   that wrote; `Uninstall` (also in a `BeginWrite` transaction) soft-deletes and answers an unknown pack with
+   transaction with `dbx.BeginWrite`, writes the registry row with `UpsertRegistry` and its data rows only when
+   that wrote; `Uninstall` (also in a `dbx.BeginWrite` transaction) soft-deletes and answers an unknown pack with
    its `NotFound` error. Every value the import stores either is a registry column the upsert compares, or is
    covered by one (a `content_hash` of the data rows), or is compared row by row and passed as `Force`.
 3. **Table row** in `All` (`server/internal/pack/types.go`), at the position the seed order needs, with a

@@ -4,26 +4,26 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { goto } = vi.hoisted(() => ({ goto: vi.fn(() => Promise.resolve()) }));
 vi.mock('$app/navigation', () => ({ goto }));
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(async () => []), getSchemeEntries: vi.fn(async () => []) }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(async () => []), getSchemeEntries: vi.fn(async () => []) }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
 }));
 
 const { loadReview } = vi.hoisted(() => ({ loadReview: vi.fn() }));
-vi.mock('$lib/features/grammar/review/review', () => ({ loadReview }));
+vi.mock('#lib/features/grammar/review/review.ts', () => ({ loadReview }));
 
-import { getSchemes } from '$lib/api/schemes';
-import type { Scheme } from '$lib/api/types';
-import { loadStudyHistory } from '$lib/studycore/data';
+import { getSchemes } from '#lib/api/schemes.ts';
+import type { Scheme } from '#lib/api/types.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
 import { SESSION_CONFIG_KEY } from '../session/session';
 import { defaultSetup, type StudySetup } from './setup';
 import { StudySetups } from './setupStore.svelte';
-import { ApiError } from '$lib/api/client';
-import { t } from '$lib/i18n';
-import { testContext, type TestContext } from '$lib/testing/context';
-import * as build from '$lib/testing/study';
-import { studyDay } from '$lib/time/studyDay';
+import { ApiError } from '#lib/api/client.ts';
+import { t } from '#lib/i18n/index.ts';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import * as build from '#lib/testing/study.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
 import StudyModal from './StudyModal.svelte';
 
 let ctx: TestContext;
@@ -45,7 +45,7 @@ function workspace(language: string): void {
 async function open(): Promise<HTMLElement> {
 	ctx.session.studyModal.show();
 	render(StudyModal, { context: ctx.context });
-	return screen.findByRole('dialog', { name: 'Study' });
+	return screen.findByRole('dialog', { name: 'Study all' });
 }
 
 // The rows API the session's real store talks to: GET answers `saved` (after `rowsGate`, when set),
@@ -91,56 +91,70 @@ afterEach(() => {
 });
 
 describe('the study modal', () => {
-	it('is a dialog titled Study with the summary, this session, the chips and focus on Start', async () => {
+	it('is a dialog titled Study all (Start board): What, Mix in, Length and focus on Start · n; no koi under the controls', async () => {
 		const dialog = await open();
-		await waitFor(() => expect(dialog.textContent).toContain('0 due · 2 new · 2 decks'));
-		expect(dialog.textContent).toContain('This session: 2 cards');
-		const start = within(dialog).getByRole('button', { name: 'Start studying' });
+		await waitFor(() => expect(dialog.textContent).toContain('Today’s plan · 2'));
+		const start = within(dialog).getByRole('button', { name: 'Start · 2' });
 		await waitFor(() => expect(document.activeElement).toBe(start));
-		expect(within(dialog).getByRole('checkbox', { name: 'Vocab' })).toBeTruthy();
-		expect(within(dialog).getByRole('button', { name: 'Study all' })).toBeTruthy();
-		expect(within(dialog).getByRole('link', { name: /Advanced settings/ }).getAttribute('href')).toBe(
-			`/study/advanced?from=${encodeURIComponent(location.pathname)}`
-		);
+		expect(within(dialog).getByRole('button', { name: /^What/ }).textContent).toContain('All my decks');
+		expect(within(dialog).getByRole('heading', { level: 3, name: 'Mix in' })).toBeTruthy();
+		expect(within(dialog).getByRole('switch', { name: /^Vocab/ }).textContent).toContain('2');
+		expect(within(dialog).getByRole('radio', { name: 'Today’s plan · 2' }).getAttribute('aria-checked')).toBe('true');
+		expect(within(dialog).getByRole('radio', { name: 'All due · 2' })).toBeTruthy();
+		expect(dialog.querySelector('.koi-field')).toBeNull();
+	});
+
+	it('What opens "What to study": decks with what each holds today, a level, Advanced, Done back to Start', async () => {
+		const dialog = await open();
+		await waitFor(() => expect(dialog.textContent).toContain('Today’s plan · 2'));
+		await fireEvent.click(within(dialog).getByRole('button', { name: /^What/ }));
+		expect(await within(dialog).findByRole('heading', { name: 'What to study' })).toBeTruthy();
+		expect(within(dialog).getByRole('checkbox', { name: 'General · 1 due' })).toBeTruthy();
+		expect(within(dialog).getByRole('checkbox', { name: 'Verbs · 1 due' })).toBeTruthy();
+		await fireEvent.click(within(dialog).getByRole('checkbox', { name: 'Verbs · 1 due' }));
+		expect(update).toHaveBeenCalledWith(1, { decks: ['general'] });
+		expect(within(dialog).getByRole('link', { name: /^Advanced/ }).getAttribute('href')).toBe(`/study/advanced?from=${encodeURIComponent(location.pathname)}`);
+		await fireEvent.click(within(dialog).getByRole('button', { name: 'Done' }));
+		await waitFor(() => expect(within(dialog).getByRole('button', { name: /^What/ }).textContent).toContain('My decks · 1 of 2'));
 	});
 
 	it('is the bottom sheet on the phone, still titled', async () => {
 		vi.stubGlobal('matchMedia', (query: string) => ({ matches: true, media: query, addEventListener() {}, removeEventListener() {} }));
 		const sheet = await open();
 		expect(sheet.className).toContain('sheet');
-		expect(within(sheet).getByRole('heading', { name: 'Study' })).toBeTruthy();
+		expect(within(sheet).getByRole('heading', { name: 'Study all' })).toBeTruthy();
 	});
 
 	it('shows only the kinds the language offers', async () => {
 		workspace('es');
 		const dialog = await open();
-		await within(dialog).findByRole('checkbox', { name: 'Vocab' });
-		expect(within(dialog).queryByRole('checkbox', { name: 'Writing' })).toBeNull();
-		expect(within(dialog).queryByRole('checkbox', { name: 'Tone' })).toBeNull();
+		await within(dialog).findByRole('switch', { name: /^Vocab/ });
+		expect(within(dialog).queryByRole('switch', { name: /^Writing/ })).toBeNull();
+		expect(within(dialog).queryByRole('switch', { name: /^Tone/ })).toBeNull();
 	});
 
 	it('shows Reverse only when a selected deck switches it on', async () => {
 		const dialog = await open();
-		await waitFor(() => expect(dialog.textContent).toContain('2 decks'));
-		expect(within(dialog).queryByRole('checkbox', { name: 'Reverse' })).toBeNull();
+		await waitFor(() => expect(dialog.textContent).toContain('Today’s plan · 2'));
+		expect(within(dialog).queryByRole('switch', { name: /^Reverse/ })).toBeNull();
 		cleanup();
 		vi.mocked(loadStudyHistory).mockResolvedValue(
 			build.history({ decks: [DECK], cards: [vocab(1, ['d1'])], deckSettings: { d1: { deckId: 'd1', cardTypes: ['reverse'], extra: {} } } })
 		);
 		const again = await open();
-		expect(((await within(again).findByRole('checkbox', { name: 'Reverse' })) as HTMLInputElement).checked).toBe(true);
+		expect(((await within(again).findByRole('switch', { name: /^Reverse/ })) as HTMLElement).getAttribute('aria-checked')).toBe('true');
 	});
 
 	it('the last chip stays selected', async () => {
 		const dialog = await open();
-		const vocabChip = (await within(dialog).findByRole('checkbox', { name: 'Vocab' })) as HTMLInputElement;
-		expect(vocabChip.checked).toBe(true);
+		const vocabChip = (await within(dialog).findByRole('switch', { name: /^Vocab/ })) as HTMLButtonElement;
+		expect(vocabChip.getAttribute('aria-checked')).toBe('true');
 		expect(vocabChip.disabled).toBe(true);
 	});
 
 	it('a chip saves the setup at once, for the workspace it was clicked in', async () => {
 		const dialog = await open();
-		await fireEvent.click(await within(dialog).findByRole('checkbox', { name: 'Writing' }));
+		await fireEvent.click(await within(dialog).findByRole('switch', { name: /^Writing/ }));
 		expect(update).toHaveBeenCalledWith(1, { cardTypes: ['vocab', 'writing'] });
 		await waitFor(() => expect(saved.cardTypes).toEqual(['vocab', 'writing']));
 	});
@@ -150,7 +164,7 @@ describe('the study modal', () => {
 		rowsGate = new Promise<void>((r) => (release = r));
 		saved = { ...defaultSetup(), decks: ['d1'], newLimit: 7, typeOrder: 'grouped' };
 		const dialog = await open();
-		const writing = (await within(dialog).findByRole('checkbox', { name: 'Writing' })) as HTMLInputElement;
+		const writing = (await within(dialog).findByRole('switch', { name: /^Writing/ })) as HTMLButtonElement;
 		expect(writing.disabled).toBe(true);
 		release();
 		await waitFor(() => expect(writing.disabled).toBe(false));
@@ -168,7 +182,7 @@ describe('the study modal', () => {
 	it('Start writes the running session from the saved setup and goes to the session, closing the modal', async () => {
 		saved = { ...defaultSetup(), newLimit: 7 };
 		const dialog = await open();
-		const start = within(dialog).getByRole('button', { name: 'Start studying' });
+		const start = within(dialog).getByRole('button', { name: /^Start · / });
 		await waitFor(() => expect((start as HTMLButtonElement).disabled).toBe(false));
 		await fireEvent.click(start);
 		const config = JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY)!);
@@ -180,11 +194,12 @@ describe('the study modal', () => {
 		expect(update).not.toHaveBeenCalled();
 	});
 
-	it('Study all marks the session', async () => {
+	it('Length "All due" marks the session Study all', async () => {
 		const dialog = await open();
-		const all = within(dialog).getByRole('button', { name: 'Study all' });
-		await waitFor(() => expect((all as HTMLButtonElement).disabled).toBe(false));
-		await fireEvent.click(all);
+		await fireEvent.click(await within(dialog).findByRole('radio', { name: /^All due/ }));
+		const start = within(dialog).getByRole('button', { name: /^Start · / }) as HTMLButtonElement;
+		await waitFor(() => expect(start.disabled).toBe(false));
+		await fireEvent.click(start);
 		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY)!).studyAll).toBe(true);
 	});
 
@@ -194,10 +209,10 @@ describe('the study modal', () => {
 		vi.mocked(loadStudyHistory).mockResolvedValue(build.history({ decks: [], cards: [vocab(1)], reviews: [reviewed] }));
 		const dialog = await open();
 		await waitFor(() => expect(dialog.textContent).toContain('Nothing is due and no new cards are left in the selected decks.'));
-		expect((within(dialog).getByRole('button', { name: 'Start studying' }) as HTMLButtonElement).disabled).toBe(true);
+		expect((within(dialog).getByRole('button', { name: /^Start · / }) as HTMLButtonElement).disabled).toBe(true);
 	});
 
-	it('a vacation day replaces both lines with the vacation note', async () => {
+	it('a vacation day shows the vacation note and Start is disabled', async () => {
 		const today = studyDay([]).today();
 		vi.mocked(loadStudyHistory).mockResolvedValue(
 			build.history({
@@ -207,28 +222,28 @@ describe('the study modal', () => {
 		);
 		const dialog = await open();
 		await waitFor(() => expect(dialog.textContent).toMatch(/On vacation|Vacation/));
-		expect(dialog.textContent).not.toContain('This session');
+		expect((within(dialog).getByRole('button', { name: /^Start · / }) as HTMLButtonElement).disabled).toBe(true);
 		expect(within(dialog).getByRole('link', { name: 'Change' }).getAttribute('href')).toBe('/settings?tab=study');
 	});
 
 	it('an unsaved change says so: offline it is kept, a refusal says why (record 0001)', async () => {
 		putError = new TypeError('Failed to fetch');
 		const dialog = await open();
-		await fireEvent.click(await within(dialog).findByRole('checkbox', { name: 'Writing' }));
+		await fireEvent.click(await within(dialog).findByRole('switch', { name: /^Writing/ }));
 		expect(await within(dialog).findByText(/^Not saved yet/)).toBeTruthy();
 		putError = new ApiError(413, JSON.stringify({ error: 'too_large', message: 'x' }));
-		await fireEvent.click(within(dialog).getByRole('checkbox', { name: 'Word Salad' }));
+		await fireEvent.click(within(dialog).getByRole('switch', { name: /^Word Salad/ }));
 		// A refusal drops the change and shows the error's own text, not the offline line.
 		await waitFor(() => expect(within(dialog).getByRole('alert').textContent).toBe(t('apiError.tooLarge')));
-		expect((within(dialog).getByRole('checkbox', { name: 'Word Salad' }) as HTMLInputElement).checked).toBe(false);
+		expect(within(dialog).getByRole('switch', { name: /^Word Salad/ }).getAttribute('aria-checked')).toBe('false');
 	});
 
-	it('a level setup sums up the scheme and level', async () => {
+	it('a level setup shows the scheme and level in What', async () => {
 		const scheme = { id: 3, name: 'JLPT', unit: 'word', language: 'ja', levels: [{ id: 1, ord: 1, name: 'N5' }] } as Scheme;
 		vi.mocked(getSchemes).mockResolvedValue([scheme]);
 		saved = { ...defaultSetup(), mode: 'levels', schemeId: 3, levelName: 'N5' };
 		const dialog = await open();
-		await waitFor(() => expect(dialog.textContent).toContain('JLPT N5 ·'));
+		await waitFor(() => expect(dialog.textContent).toContain('JLPT · N5'));
 	});
 
 	it('a failed scheme read keeps a level setup a level setup (review)', async () => {
@@ -237,7 +252,7 @@ describe('the study modal', () => {
 		const dialog = await open();
 		await waitFor(() => expect(dialog.textContent).toContain('Could not load level schemes.'));
 		expect(dialog.textContent).not.toContain('Your level is no longer installed');
-		expect((within(dialog).getByRole('button', { name: 'Start studying' }) as HTMLButtonElement).disabled).toBe(true);
+		expect((within(dialog).getByRole('button', { name: /^Start · / }) as HTMLButtonElement).disabled).toBe(true);
 	});
 
 	it('hides a card type with nothing to study and says why; it comes back with its cards (#289)', async () => {
@@ -245,11 +260,11 @@ describe('the study modal', () => {
 		eligible = (id) => (id === 1 ? ['writing'] : ['writing', 'reverse']);
 		const dialog = await open();
 		await waitFor(() => expect(dialog.textContent).toContain('Word Salad: no example sentences for these words yet.'));
-		expect(within(dialog).queryByRole('checkbox', { name: 'Word Salad' })).toBeNull();
-		expect(within(dialog).getByRole('checkbox', { name: 'Writing' })).toBeTruthy();
+		expect(within(dialog).queryByRole('switch', { name: /^Word Salad/ })).toBeNull();
+		expect(within(dialog).getByRole('switch', { name: /^Writing/ })).toBeTruthy();
 		// Vocab is the last visible selected chip: locked, and the hidden choice is kept.
-		expect((within(dialog).getByRole('checkbox', { name: 'Vocab' }) as HTMLInputElement).disabled).toBe(true);
-		expect(dialog.textContent).toContain('This session: 2 cards');
+		expect((within(dialog).getByRole('switch', { name: /^Vocab/ }) as HTMLButtonElement).disabled).toBe(true);
+		expect(dialog.textContent).toContain('Start · 2');
 		expect(update).not.toHaveBeenCalled();
 
 		// A sentence arrives for 学校: the type is offered again, still checked.
@@ -258,9 +273,9 @@ describe('the study modal', () => {
 		eligible = (id) => (id === 1 ? ['sentence', 'writing'] : ['writing']);
 		ctx.session.eligibility.forget(1);
 		const again = await open();
-		const salad = (await within(again).findByRole('checkbox', { name: 'Word Salad' })) as HTMLInputElement;
-		expect(salad.checked).toBe(true);
-		await waitFor(() => expect(again.textContent).toContain('This session: 3 cards'));
+		const salad = (await within(again).findByRole('switch', { name: /^Word Salad/ })) as HTMLButtonElement;
+		expect(salad.getAttribute('aria-checked')).toBe('true');
+		await waitFor(() => expect(again.textContent).toContain('Start · 3'));
 		expect(again.textContent).not.toContain('no example sentences');
 	});
 
@@ -270,7 +285,7 @@ describe('the study modal', () => {
 		vi.mocked(loadStudyHistory).mockResolvedValue(build.history({ decks: [DECK], cards: [vocab(1), vocab(2, ['d1'])], reviews: reviewed }));
 		const dialog = await open();
 		await waitFor(() => expect(dialog.textContent).toContain('Nothing is due and no new cards are left in the selected decks.'));
-		expect(within(dialog).queryAllByRole('checkbox')).toEqual([]);
+		expect(within(dialog).queryAllByRole('switch')).toEqual([]);
 	});
 
 	it('Escape closes it', async () => {
@@ -283,8 +298,8 @@ describe('the study modal', () => {
 		// A deck setting written in the second of the load arrives only with the next pull round (the same-second
 		// follow-up): the open modal must show it then, as the advanced page does.
 		const dialog = await open();
-		await waitFor(() => expect(dialog.textContent).toContain('2 decks'));
-		expect(within(dialog).queryByRole('checkbox', { name: 'Reverse' })).toBeNull();
+		await waitFor(() => expect(dialog.textContent).toContain('Today’s plan · 2'));
+		expect(within(dialog).queryByRole('switch', { name: /^Reverse/ })).toBeNull();
 		const calls = vi.mocked(loadStudyHistory).mock.calls.length;
 		vi.mocked(loadStudyHistory).mockResolvedValue(
 			build.history({
@@ -297,7 +312,7 @@ describe('the study modal', () => {
 		await tick();
 		expect(vi.mocked(loadStudyHistory).mock.calls.length).toBe(calls);
 		ctx.session.study.cache.markStale(1);
-		expect(((await within(dialog).findByRole('checkbox', { name: 'Reverse' })) as HTMLInputElement).checked).toBe(true);
+		expect(((await within(dialog).findByRole('switch', { name: /^Reverse/ })) as HTMLElement).getAttribute('aria-checked')).toBe('true');
 	});
 });
 
@@ -309,18 +324,19 @@ describe('grammar review in the study modal (#181)', () => {
 
 	it('is no choice while the grammar feature is off or unknown', async () => {
 		const dialog = await open();
-		await within(dialog).findByRole('checkbox', { name: 'Writing' });
-		expect(within(dialog).queryByRole('checkbox', { name: /Grammar review/ })).toBeNull();
+		await within(dialog).findByRole('switch', { name: /^Writing/ });
+		expect(within(dialog).queryByRole('switch', { name: /^Grammar review/ })).toBeNull();
 		ctx.session.features.set({ list: [{ id: 'grammar', enabled: false }], status: 'ready' });
 		await Promise.resolve();
-		expect(within(dialog).queryByRole('checkbox', { name: /Grammar review/ })).toBeNull();
+		expect(within(dialog).queryByRole('switch', { name: /^Grammar review/ })).toBeNull();
 	});
 
-	it('is a chip with the points due that saves the setup at once', async () => {
+	it('is a switch with the points due that saves the setup at once', async () => {
 		grammarOn();
 		const dialog = await open();
-		const chip = (await within(dialog).findByRole('checkbox', { name: 'Grammar review · 3' })) as HTMLInputElement;
-		expect(chip.checked).toBe(false);
+		const chip = (await within(dialog).findByRole('switch', { name: /^Grammar review/ })) as HTMLButtonElement;
+		expect(chip.getAttribute('aria-checked')).toBe('false');
+		await waitFor(() => expect(chip.textContent).toContain('3'));
 		await waitFor(() => expect(chip.disabled).toBe(false));
 		await fireEvent.click(chip);
 		expect(update).toHaveBeenCalledWith(1, { grammar: true });
@@ -334,7 +350,7 @@ describe('grammar review in the study modal (#181)', () => {
 		const reviewed = build.review({ cardId: 'c-vocab-1', ts: new Date().toISOString(), grade: 4 });
 		vi.mocked(loadStudyHistory).mockResolvedValue(build.history({ decks: [], cards: [vocab(1)], reviews: [reviewed] }));
 		const dialog = await open();
-		const start = within(dialog).getByRole('button', { name: 'Start studying' }) as HTMLButtonElement;
+		const start = within(dialog).getByRole('button', { name: /^Start · / }) as HTMLButtonElement;
 		await waitFor(() => expect(start.disabled).toBe(false));
 		await fireEvent.click(start);
 		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY)!).grammar).toBe(true);
@@ -348,8 +364,8 @@ describe('grammar review in the study modal (#181)', () => {
 		const reviewed = build.review({ cardId: 'c-vocab-1', ts: new Date().toISOString(), grade: 4 });
 		vi.mocked(loadStudyHistory).mockResolvedValue(build.history({ decks: [], cards: [vocab(1)], reviews: [reviewed] }));
 		const dialog = await open();
-		await within(dialog).findByRole('checkbox', { name: 'Grammar review · 0' });
-		expect((within(dialog).getByRole('button', { name: 'Start studying' }) as HTMLButtonElement).disabled).toBe(true);
+		await waitFor(() => expect(within(dialog).getByRole('switch', { name: /^Grammar review/ }).textContent).toContain('0'));
+		expect((within(dialog).getByRole('button', { name: /^Start · / }) as HTMLButtonElement).disabled).toBe(true);
 	});
 });
 
@@ -359,7 +375,7 @@ describe('the study modal: review ahead and cram (#303)', () => {
 		const link = within(dialog).getByRole('button', { name: 'Review ahead or cram…' }) as HTMLButtonElement;
 		await waitFor(() => expect(link.disabled).toBe(false));
 		await fireEvent.click(link);
-		await within(dialog).findByRole('heading', { name: 'Review ahead or cram' });
+		await within(dialog).findByRole('heading', { name: 'More ways to study' });
 		return dialog;
 	}
 
@@ -371,9 +387,9 @@ describe('the study modal: review ahead and cram (#303)', () => {
 			build.history({ decks: [DECK], cards: [vocab(1), vocab(2, ['d1']), vocab(3)], reviews: [reviewed(1, 0), reviewed(2, 0)] })
 		);
 		const dialog = await openPractice();
-		expect((within(dialog).getByRole('radio', { name: 'Review ahead' }) as HTMLInputElement).checked).toBe(true);
-		const real = within(dialog).getByRole('checkbox', { name: 'Count these as real reviews' }) as HTMLInputElement;
-		expect(real.checked).toBe(false);
+		expect(within(dialog).getByRole('radio', { name: /^Review ahead/ }).getAttribute('aria-checked')).toBe('true');
+		const real = within(dialog).getByRole('switch', { name: /^Count these as real reviews/ });
+		expect(real.getAttribute('aria-checked')).toBe('false');
 		// Two cards reviewed today with Good are due within the next days; c-vocab-3 is new.
 		await fireEvent.click(within(dialog).getByRole('radio', { name: '7 days' }));
 		await waitFor(() => expect(dialog.querySelector('[data-practice-count]')?.textContent).toContain('2 cards to practise'));
@@ -387,7 +403,7 @@ describe('the study modal: review ahead and cram (#303)', () => {
 
 	it('cram covers every card of the decks, new ones included, and starts with the chosen size', async () => {
 		const dialog = await openPractice();
-		await fireEvent.click(within(dialog).getByRole('radio', { name: 'Cram' }));
+		await fireEvent.click(within(dialog).getByRole('radio', { name: /^Cram/ }));
 		expect(within(dialog).queryByRole('checkbox', { name: 'Count these as real reviews' })).toBeNull();
 		await waitFor(() => expect(dialog.querySelector('[data-practice-count]')?.textContent).toContain('2 cards to practise'));
 		await fireEvent.click(within(dialog).getByRole('radio', { name: '10' }));
@@ -398,7 +414,7 @@ describe('the study modal: review ahead and cram (#303)', () => {
 
 	it('nothing failed recently: Start practice is disabled', async () => {
 		const dialog = await openPractice();
-		await fireEvent.click(within(dialog).getByRole('radio', { name: 'Cram' }));
+		await fireEvent.click(within(dialog).getByRole('radio', { name: /^Cram/ }));
 		await fireEvent.click(within(dialog).getByRole('radio', { name: 'Failed recently' }));
 		await waitFor(() => expect(dialog.querySelector('[data-practice-count]')?.textContent).toContain('0 cards to practise'));
 		expect((within(dialog).getByRole('button', { name: 'Start practice' }) as HTMLButtonElement).disabled).toBe(true);
@@ -408,19 +424,35 @@ describe('the study modal: review ahead and cram (#303)', () => {
 		const dialog = await openPractice();
 		const promise = 'Your schedule stays as it is.';
 		expect(within(dialog).getByText(promise)).toBeTruthy();
-		await fireEvent.click(within(dialog).getByRole('checkbox', { name: 'Count these as real reviews' }));
+		await fireEvent.click(within(dialog).getByRole('switch', { name: /^Count these as real reviews/ }));
 		expect(within(dialog).queryByText(promise)).toBeNull();
 		expect(dialog.textContent).not.toContain('stays as it is');
 		expect(dialog.textContent).not.toContain('without changing');
 		// Cram never counts as real reviews: the promise is back.
-		await fireEvent.click(within(dialog).getByRole('radio', { name: 'Cram' }));
+		await fireEvent.click(within(dialog).getByRole('radio', { name: /^Cram/ }));
 		expect(within(dialog).getByText(promise)).toBeTruthy();
+	});
+
+	it('More ways to study is one view: the four ways as a radio list, each with its own choices (StudyCustom, #359)', async () => {
+		const dialog = await openPractice();
+		const ways = within(dialog).getByRole('radiogroup', { name: 'Way to study' });
+		expect(within(ways).getAllByRole('radio').map((r) => r.querySelector('.label')?.textContent)).toEqual([
+			'Review ahead',
+			'Cram',
+			'Weakest characters',
+			'Leeches'
+		]);
+		expect(dialog.querySelector('[data-practice-start]')).not.toBeNull();
+		await fireEvent.click(within(ways).getByRole('radio', { name: /^Leeches/ }));
+		expect(dialog.querySelector('[data-practice-start]')).toBeNull();
+		expect(dialog.querySelector('[data-focus-start]')?.classList.contains('primary')).toBe(true);
+		expect(dialog.querySelectorAll('.primary')).toHaveLength(1);
 	});
 
 	it('Back returns to the main view', async () => {
 		const dialog = await openPractice();
 		await fireEvent.click(within(dialog).getByRole('button', { name: 'Back' }));
-		expect(within(dialog).getByRole('button', { name: 'Start studying' })).toBeTruthy();
+		expect(within(dialog).getByRole('button', { name: /^Start · / })).toBeTruthy();
 	});
 });
 
@@ -437,8 +469,8 @@ describe('the study modal: focus sessions (#76)', () => {
 	async function openOn(source: 'weak' | 'leeches'): Promise<HTMLElement> {
 		ctx.session.studyModal.show({ focus: source });
 		render(StudyModal, { context: ctx.context });
-		const dialog = await screen.findByRole('dialog', { name: 'Study' });
-		await within(dialog).findByRole('heading', { name: 'Focus session' });
+		const dialog = await screen.findByRole('dialog', { name: 'Study all' });
+		await within(dialog).findByRole('heading', { name: 'More ways to study' });
 		return dialog;
 	}
 
@@ -448,9 +480,9 @@ describe('the study modal: focus sessions (#76)', () => {
 		const link = within(dialog).getByRole('button', { name: 'Focus session…' }) as HTMLButtonElement;
 		await waitFor(() => expect(link.disabled).toBe(false));
 		await fireEvent.click(link);
-		await within(dialog).findByRole('heading', { name: 'Focus session' });
-		expect((within(dialog).getByRole('radio', { name: 'Weakest characters' }) as HTMLInputElement).checked).toBe(true);
-		expect((within(dialog).getByRole('radio', { name: '20' }) as HTMLInputElement).checked).toBe(true);
+		await within(dialog).findByRole('heading', { name: 'More ways to study' });
+		expect(within(dialog).getByRole('radio', { name: /^Weakest characters/ }).getAttribute('aria-checked')).toBe('true');
+		expect(within(dialog).getByRole('radio', { name: '20' }).getAttribute('aria-checked')).toBe('true');
 		// 学校, 水 and 私 are reviewed and weak; 本 is new. One card per word.
 		await waitFor(() => expect(dialog.querySelector('[data-focus-count]')?.textContent).toContain('4 weak characters'));
 		expect(dialog.querySelector('[data-focus-count]')?.textContent).toContain('3 cards to focus on');
@@ -465,16 +497,16 @@ describe('the study modal: focus sessions (#76)', () => {
 	it('opened on the leeches, it counts them and offers All; a suspended leech is named and left out', async () => {
 		focusHistory({ suspendLeech: true });
 		const dialog = await openOn('leeches');
-		expect((within(dialog).getByRole('radio', { name: 'Leeches' }) as HTMLInputElement).checked).toBe(true);
+		expect(within(dialog).getByRole('radio', { name: /^Leeches/ }).getAttribute('aria-checked')).toBe('true');
 		await waitFor(() => expect(dialog.querySelector('[data-focus-count]')?.textContent).toContain('0 cards to focus on'));
 		expect(dialog.textContent).toContain('1 leech is suspended and left out.');
 		expect(within(dialog).getByRole('link', { name: 'Show leeches' }).getAttribute('href')).toBe('/flashcards/cards?leech=1');
 		expect((within(dialog).getByRole('button', { name: 'Start focus session' }) as HTMLButtonElement).disabled).toBe(true);
 		await fireEvent.click(within(dialog).getByRole('radio', { name: 'All' }));
-		expect((within(dialog).getByRole('radio', { name: 'All' }) as HTMLInputElement).checked).toBe(true);
+		expect(within(dialog).getByRole('radio', { name: 'All' }).getAttribute('aria-checked')).toBe('true');
 		// Back to the weakest characters: All is not offered there, the size is 20 again.
-		await fireEvent.click(within(dialog).getByRole('radio', { name: 'Weakest characters' }));
-		expect((within(dialog).getByRole('radio', { name: '20' }) as HTMLInputElement).checked).toBe(true);
+		await fireEvent.click(within(dialog).getByRole('radio', { name: /^Weakest characters/ }));
+		expect(within(dialog).getByRole('radio', { name: '20' }).getAttribute('aria-checked')).toBe('true');
 	});
 
 	it('a language without a character map offers only the leeches', async () => {
@@ -503,6 +535,6 @@ describe('the study modal: focus sessions (#76)', () => {
 		focusHistory();
 		const dialog = await openOn('weak');
 		await fireEvent.click(within(dialog).getByRole('button', { name: 'Back' }));
-		expect(within(dialog).getByRole('button', { name: 'Start studying' })).toBeTruthy();
+		expect(within(dialog).getByRole('button', { name: /^Start · / })).toBeTruthy();
 	});
 });

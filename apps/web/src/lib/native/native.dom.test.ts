@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { dismissTop, registerDismissable } from '$lib/ui/dismissStack';
+import { dismissTop, registerDismissable } from '#lib/ui/dismissStack.ts';
 import { pressEscape } from './back';
 import { startBars } from './bars';
 import { canChangeServer, changeServer, isShell, startNative } from './index';

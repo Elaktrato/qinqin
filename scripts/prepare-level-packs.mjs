@@ -80,7 +80,7 @@ export const OPENJLPT_SHA256 = {
 };
 
 /** The credits every pack built from OpenJLPT carries (the OpenJLPT Ruling "credit both"). */
-export const WALLER_CREDIT = "Jonathan Waller's JLPT Resources (tanos.co.uk), CC BY, https://www.tanos.co.uk/jlpt/";
+export const WALLER_CREDIT = "Jonathan Waller's JLPT Resources (tanos.co.uk), CC BY, https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/";
 export const OPENJLPT_CREDIT = 'OpenJLPT (CC BY-SA 4.0), https://github.com/evanclan/OpenJLPT';
 
 // The ivankra/hsk30 files (HSK mode), read from <hsk-dir>.
@@ -119,7 +119,7 @@ nothing beyond them.`;
 // 4,000 bytes).
 export const JLPT_KANJI_NOTICE =
 	'The JLPT kanji levels are approximate: the JLPT has published no official kanji lists since 2010. ' +
-	"Most come from [Jonathan Waller's JLPT Resources](https://www.tanos.co.uk/jlpt/) (CC BY), the community " +
+	"Most come from [Jonathan Waller's JLPT Resources](https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/) (CC BY), the community " +
 	'lists most learning tools use, as cleaned up by [OpenJLPT](https://github.com/evanclan/OpenJLPT) (CC BY-SA 4.0). ' +
 	"Kanji Waller's lists leave out take the level of the easiest word on his lists written with them when that " +
 	'is N3 or harder (頃 and 謎 N3; a word met at N5 or N4 is met in kana). qinqin gives the remaining ones a level estimated from ' +
@@ -838,7 +838,7 @@ an unofficial reconstruction. This pack follows the one most learning tools
 use, Jonathan Waller's, and fills its gaps.
 
 Levels: Jonathan Waller's JLPT Resources (tanos.co.uk),
-https://www.tanos.co.uk/jlpt/, licensed CC BY. Waller's site states
+https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, licensed CC BY. Waller's site states
 (snapshot of 2025-11-14,
 https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/):
 "Everything on this site (that I'm not selling), is licenced under Creative

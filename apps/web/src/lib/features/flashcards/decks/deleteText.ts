@@ -2,10 +2,10 @@
 // (store.ts) strips the deck from every card and moves a card left in no
 // deck to General; this names that outcome before the learner confirms.
 
-import { GENERAL_DECK_ID } from '$lib/studycore/types';
-import type { Deck, StudyCard } from '$lib/studycore/types';
-import { t } from '$lib/i18n';
-import { formatList } from '$lib/i18n/format';
+import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+import type { Deck, StudyCard } from '#lib/studycore/types.ts';
+import { t } from '#lib/i18n/index.ts';
+import { formatList } from '#lib/i18n/format.ts';
 
 export function deleteDeckText(
 	deck: Deck,

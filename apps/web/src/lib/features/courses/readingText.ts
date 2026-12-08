@@ -3,7 +3,7 @@
 // list of those words for their glosses. A function word (`function`, #348) never gets a reading. Offsets are code
 // points, as the segmenter counts them. Pure.
 
-import type { SegmentMatch } from '$lib/api/types';
+import type { SegmentMatch } from '#lib/api/types.ts';
 
 export interface ReadingPart {
 	text: string;

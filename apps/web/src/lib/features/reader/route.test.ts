@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../docs/contracts/reader/sentence-sources.json';
-import type { SentenceSource } from '$lib/api/types';
+import type { SentenceSource } from '#lib/api/types.ts';
 import { LIBRARY_HREF, SOURCES_HREF, bookHref, parseAt, parseRoute, safeHttpUrl, sourceHref } from './route';
 
 describe('sentence source links (contract reader/sentence-sources.json)', () => {
@@ -26,6 +26,7 @@ describe('parseRoute', () => {
 		expect(parseRoute('/')).toEqual(library);
 		expect(parseRoute('sources')).toEqual({ view: 'sources' });
 		expect(parseRoute('/sources/')).toEqual({ view: 'sources' });
+		expect(parseRoute('import')).toEqual({ view: 'import' });
 	});
 
 	it('parses book routes with a default chapter of 0', () => {
@@ -48,7 +49,8 @@ describe('parseRoute', () => {
 			'book/12/-1',
 			'book/12/1.5',
 			'book/12/3/extra',
-			'sources/extra'
+			'sources/extra',
+			'import/x'
 		]) {
 			expect(parseRoute(rest), rest).toEqual(library);
 		}

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { Button } from '$lib/ui';
-	import { existingApp } from '$lib/context/context';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button } from '#lib/ui/index.ts';
+	import { existingApp } from '#lib/context/context.ts';
 	import { browserPasskeys, PasskeyCancelled, passkeyConfirm } from './passkeyFlow';
 	import { passkeysSupported } from './webauthn';
 	// Outside an app context (a dialog rendered alone in a test) it shows nothing.

@@ -1,5 +1,5 @@
 // Texts of the shared-deck screens (#142) that do not belong in a component.
-import { t, type MessageKey } from '$lib/i18n';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 import { CARD_TYPES } from './deckFile';
 import type { MergeResult } from './sharedImport';
 
@@ -18,7 +18,8 @@ const KIND_LABELS: Record<string, MessageKey> = {
 	reverse: 'study.cardType.reverse',
 	cloze: 'study.cardType.cloze',
 	listening: 'study.cardType.listening',
-	dictation: 'study.cardType.dictation'
+	dictation: 'study.cardType.dictation',
+	speaking: 'study.cardType.speaking'
 };
 
 /** cardKindsText: "Words" plus the deck's extra card kinds, in kind order. */

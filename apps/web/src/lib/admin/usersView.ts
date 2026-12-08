@@ -1,13 +1,16 @@
-import type { AdminUserDto } from '$lib/api/adminUsers';
-import { t, type MessageKey } from '$lib/i18n';
-import { formatRelative } from '$lib/i18n/format';
+import type { AdminUserDto } from '#lib/api/adminUsers.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
+import { formatRelative } from '#lib/i18n/format.ts';
 import { hasSecondStep } from './mfaResetView';
 import { userPatchNeedsReauth, type UserPatchChange } from './adminReauthRules';
 
-/** Actions that always ask the acting administrator for their own password (and code, with an authenticator) first. */
-const ALWAYS_REAUTH: ReadonlySet<UserActionId> = new Set(['makeAdmin', 'resetLink', 'delete']);
+/**
+ * Actions that always ask the acting administrator to confirm it's them (docs/contracts/auth/admin-reauth.json,
+ * contract 146, #367): everything that signs someone out, locks them out or removes their data.
+ */
+const ALWAYS_REAUTH: ReadonlySet<UserActionId> = new Set(['makeAdmin', 'resetLink', 'delete', 'signOutEverywhere', 'removePicture', 'resetMfa']);
 
-/** The PATCH a row action sends (none for the other actions). */
+/** The PATCH an account action sends (none for the other actions). */
 export function actionPatch(id: UserActionId): UserPatchChange | null {
 	switch (id) {
 		case 'makeAdmin':
@@ -25,11 +28,7 @@ export function actionPatch(id: UserActionId): UserPatchChange | null {
 	}
 }
 
-/**
- * Whether a row action asks for re-authentication first, by the server's
- * rule (docs/contracts/auth/admin-reauth.json). The two-step reset has its
- * own dialog with the same fields.
- */
+/** Whether an account action re-authenticates, by the server's rule. */
 export function actionNeedsReauth(id: UserActionId, target: { admin: boolean; self: boolean }): boolean {
 	if (ALWAYS_REAUTH.has(id)) return true;
 	const p = actionPatch(id);
@@ -49,48 +48,9 @@ export type UserActionId =
 	| 'resetLink'
 	| 'revokeResetLink'
 	| 'signOutEverywhere'
-	| 'groups'
 	| 'resetMfa'
 	| 'removePicture'
 	| 'delete';
-
-export interface UserAction {
-	id: UserActionId;
-	label: string;
-	disabled: boolean;
-	/** Why the action is unavailable, shown as text (the server still decides). */
-	reason?: string;
-}
-
-export interface UserRow {
-	id: number;
-	username: string;
-	email: string;
-	/** "Administrator" or "User", in the interface language. */
-	role: string;
-	/** Text badges, never colour alone. */
-	status: string[];
-	lastSeen: string;
-	self: boolean;
-	/** The profile picture's path, or null: the letter. */
-	avatarUrl: string | null;
-	actions: UserAction[];
-}
-
-const ACTION_LABELS: Record<UserActionId, MessageKey> = {
-	makeAdmin: 'admin.users.action.makeAdmin',
-	removeAdmin: 'admin.users.action.removeAdmin',
-	disable: 'admin.users.action.disable',
-	enable: 'admin.users.action.enable',
-	requirePasswordChange: 'admin.users.action.requirePasswordChange',
-	resetLink: 'admin.users.action.resetLink',
-	revokeResetLink: 'admin.users.action.revokeResetLink',
-	signOutEverywhere: 'admin.users.action.signOutEverywhere',
-	groups: 'admin.users.action.groups',
-	resetMfa: 'admin.users.action.resetMfa',
-	removePicture: 'admin.users.action.removePicture',
-	delete: 'admin.users.action.delete'
-};
 
 /** "Never", "Just now", "5 minutes ago", ... from an injected now. */
 export function lastSeenLabel(iso: string | null, now: Date): string {
@@ -110,47 +70,85 @@ function activeAdmins(users: readonly AdminUserDto[]): number {
 	return users.filter((u) => u.admin && !u.disabled).length;
 }
 
-/**
- * userRows turns the server's user list into table rows with the actions
- * each row offers. The own row has no disable and no delete (Settings,
- * Account deletes yourself) and no two-step reset; "Reset two-step sign-in"
- * appears only for a user who has a second step; the last active administrator cannot be
- * demoted, disabled or deleted, and says why.
- */
-export function userRows(users: readonly AdminUserDto[], selfId: number, now: Date): UserRow[] {
-	const admins = activeAdmins(users);
-	return users.map((u) => {
-		const self = u.id === selfId;
-		const lastAdmin = u.admin && !u.disabled && admins <= 1;
-		const guard = (id: UserActionId): UserAction => ({
-			id,
-			label: t(ACTION_LABELS[id]),
-			disabled: lastAdmin,
-			...(lastAdmin ? { reason: lastAdminReason() } : {})
-		});
-		const plain = (id: UserActionId): UserAction => ({ id, label: t(ACTION_LABELS[id]), disabled: false });
-		const actions: UserAction[] = [u.admin ? guard('removeAdmin') : plain('makeAdmin')];
-		if (!self) actions.push(u.disabled ? plain('enable') : guard('disable'));
-		actions.push(plain('requirePasswordChange'), plain('resetLink'), plain('revokeResetLink'), plain('signOutEverywhere'), plain('groups'));
-		// Not for oneself: Settings, Account manages one's own factors (the server answers self_target).
-		if (!self && hasSecondStep(u)) actions.push(plain('resetMfa'));
-		if (u.avatarUrl) actions.push(plain('removePicture'));
-		if (!self) actions.push(guard('delete'));
-		const status = [u.disabled ? t('admin.users.status.disabled') : t('admin.users.status.active')];
-		if (u.mustChangePassword) status.push(t('admin.users.status.mustChangePassword'));
-		if (u.mfa?.passkeys) status.push(t('admin.users.status.passkeys', { count: u.mfa.passkeys }));
-		return {
+export const USER_FILTERS = ['all', 'admins', 'disabled', 'noTwoStep'] as const;
+export type UserFilter = (typeof USER_FILTERS)[number];
+
+export const USER_FILTER_KEYS: Readonly<Record<UserFilter, MessageKey>> = {
+	all: 'admin.users.filter.all',
+	admins: 'admin.users.filter.admins',
+	disabled: 'admin.users.filter.disabled',
+	noTwoStep: 'admin.users.filter.noTwoStep'
+};
+
+export interface UserListRow {
+	id: number;
+	username: string;
+	/** "Admin · 2 hours ago". */
+	sub: string;
+	/** What needs attention, in words (never colour alone). */
+	flag?: string;
+	/** The flag is a problem (disabled), not just a note. */
+	bad: boolean;
+	self: boolean;
+	avatarUrl: string | null;
+}
+
+function flagOf(u: AdminUserDto): string | undefined {
+	if (u.disabled) return t('admin.users.flag.disabled');
+	if (u.mustChangePassword) return t('admin.users.flag.mustChangePassword');
+	if (u.mfa && !hasSecondStep(u)) return t('admin.users.flag.noTwoStep');
+	return undefined;
+}
+
+/** The accounts list (AdminUsers board): the filter, then a search over the user name and the address. */
+export function userListRows(users: readonly AdminUserDto[], filter: UserFilter, query: string, selfId: number, now: Date): UserListRow[] {
+	const q = query.trim().toLowerCase();
+	return users
+		.filter((u) => {
+			if (filter === 'admins' && !u.admin) return false;
+			if (filter === 'disabled' && !u.disabled) return false;
+			if (filter === 'noTwoStep' && (!u.mfa || hasSecondStep(u))) return false;
+			return q === '' || u.username.toLowerCase().includes(q) || (u.email ?? '').toLowerCase().includes(q);
+		})
+		.map((u) => ({
 			id: u.id,
 			username: u.username,
-			email: u.email ?? '',
-			role: u.admin ? t('admin.users.role.admin') : t('admin.users.role.user'),
-			status,
-			lastSeen: lastSeenLabel(u.lastSeenAt, now),
-			self,
-			avatarUrl: u.avatarUrl ?? null,
-			actions
-		};
-	});
+			sub: t('admin.users.sub', { role: u.admin ? t('admin.users.role.admin') : t('admin.users.role.member'), seen: lastSeenLabel(u.lastSeenAt, now) }),
+			flag: flagOf(u),
+			bad: u.disabled,
+			self: u.id === selfId,
+			avatarUrl: u.avatarUrl ?? null
+		}));
+}
+
+export interface AccountView {
+	self: boolean;
+	/** The last active administrator: no demote, disable or delete. */
+	lastAdmin: boolean;
+	lastAdminReason?: string;
+	canDisable: boolean;
+	canDelete: boolean;
+	canResetMfa: boolean;
+	hasPicture: boolean;
+}
+
+/**
+ * What one account's page offers (AdminUser board). The own account has no disable, delete or two-step reset
+ * (Settings, Account does those); the last active administrator cannot be demoted, disabled or deleted, and says
+ * why; the two-step reset only for someone with a second step; Remove picture only with a picture.
+ */
+export function accountView(user: AdminUserDto, users: readonly AdminUserDto[], selfId: number): AccountView {
+	const self = user.id === selfId;
+	const lastAdmin = user.admin && !user.disabled && activeAdmins(users) <= 1;
+	return {
+		self,
+		lastAdmin,
+		...(lastAdmin ? { lastAdminReason: lastAdminReason() } : {}),
+		canDisable: !self && !lastAdmin,
+		canDelete: !self && !lastAdmin,
+		canResetMfa: !self && hasSecondStep(user),
+		hasPicture: !!user.avatarUrl
+	};
 }
 
 // No look-alike characters (0/O, 1/l/I) so the password survives being read out.
@@ -160,7 +158,7 @@ const UPPER = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 const LOWER = 'abcdefghijkmnopqrstuvwxyz';
 const DIGITS = '23456789';
 
-type Fill = (bytes: Uint8Array) => Uint8Array;
+type Fill = (bytes: Uint8Array<ArrayBuffer>) => Uint8Array<ArrayBuffer>;
 const cryptoFill: Fill = (b) => crypto.getRandomValues(b);
 
 /** Rounds of random bytes a draw may take before the source counts as broken (a real one needs one or two). */

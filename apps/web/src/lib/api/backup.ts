@@ -1,6 +1,6 @@
 import { api } from './client';
 import { uploadWithProgress, type UploadProgress } from './upload';
-import type { StageView } from '$lib/account/backupView';
+import type { StageView } from '#lib/account/backupView.ts';
 
 export interface TicketReply {
 	url: string;

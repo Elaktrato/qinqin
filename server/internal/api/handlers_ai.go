@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"log"
@@ -155,11 +154,8 @@ func (s *server) aiUsable() error {
 }
 
 // handleAIStatus serves GET /api/ai/status.
-func (s *server) handleAIStatus(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleAIStatus(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	st, err := s.aiStatus(r.Context(), u.ID)
 	if err != nil {
 		writeInternal(w, r)
@@ -195,11 +191,8 @@ type providerOut struct {
 }
 
 // handleAIProviders serves GET /api/ai/providers.
-func (s *server) handleAIProviders(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleAIProviders(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	out := struct {
 		Providers       []providerOut `json:"providers"`
 		CanManageCustom bool          `json:"canManageCustom"`
@@ -272,9 +265,13 @@ func (s *server) validateAIKey(ctx context.Context, userID int64, spec ai.Provid
 		verr = adapter.Validate(vctx, creds)
 	}
 	// One row per provider call: a fallback to a second call counts twice.
+	// A row that cannot be written is logged, not returned: the key check
+	// went through, and the user is not failed for our bookkeeping (#408).
 	for i := 1; i <= max(calls, 1); i++ {
 		ok := verr == nil || i < calls
-		_ = s.ai.Limiter.Record(ctx, ai.Call{UserID: userID, Kind: "validate", Model: model, Provider: spec.ID, OK: ok})
+		if rerr := s.ai.Limiter.Record(ctx, ai.Call{UserID: userID, Kind: "validate", Model: model, Provider: spec.ID, OK: ok}); rerr != nil {
+			log.Printf("ai: record validate call: %v", rerr)
+		}
 	}
 	if verr != nil {
 		log.Printf("ai validate failed: provider=%s code=%q", spec.ID, ai.Code(verr))
@@ -285,21 +282,13 @@ func (s *server) validateAIKey(ctx context.Context, userID int64, spec ai.Provid
 // handlePutAIKey serves PUT /api/ai/keys/{provider}. With a key it is checked
 // against the provider (one call toward the hourly limit) and stored; without
 // one only the model changes. The first stored key becomes the active one.
-func (s *server) handlePutAIKey(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
-	body, ok := readBody(w, r, maxAIKeyBody)
-	if !ok {
-		return
-	}
+func (s *studyAPI) handlePutAIKey(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req struct {
 		Key   string `json:"key"`
 		Model string `json:"model"`
 	}
-	if err := json.Unmarshal(body, &req); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &req, maxAIKeyBody, true) {
 		return
 	}
 	spec, ok := s.aiProvider(w, r)
@@ -360,11 +349,8 @@ func (s *server) handlePutAIKey(w http.ResponseWriter, r *http.Request) {
 
 // handleTestAIKey serves POST /api/ai/keys/{provider}/test: the stored key is
 // validated again (one call toward the hourly limit).
-func (s *server) handleTestAIKey(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleTestAIKey(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	spec, ok := s.aiProvider(w, r)
 	if !ok {
 		return
@@ -383,19 +369,15 @@ func (s *server) handleTestAIKey(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleSetActiveAI serves PUT /api/ai/active.
-func (s *server) handleSetActiveAI(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
-	body, ok := readBody(w, r, maxAIKeyBody)
-	if !ok {
-		return
-	}
+func (s *studyAPI) handleSetActiveAI(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req struct {
 		Provider string `json:"provider"`
 	}
-	if err := json.Unmarshal(body, &req); err != nil || req.Provider == "" {
+	if !decodeBody(w, r, &req, maxAIKeyBody, true) {
+		return
+	}
+	if req.Provider == "" {
 		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
 		return
 	}
@@ -426,11 +408,8 @@ func (s *server) writeAIStatus(w http.ResponseWriter, r *http.Request, userID in
 
 // handleDeleteAIKey serves DELETE /api/ai/keys/{provider}; deleting nothing is
 // fine. A selection on that provider is cleared, never moved to another one.
-func (s *server) handleDeleteAIKey(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleDeleteAIKey(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id := r.PathValue("provider")
 	// Straight on the tables (ai.DeleteUserKey): deleting must work without
 	// a usable secret and for a provider that no longer exists.

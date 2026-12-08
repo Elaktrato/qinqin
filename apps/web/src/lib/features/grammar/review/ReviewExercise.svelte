@@ -1,15 +1,15 @@
 <script lang="ts">
 	// One exercise of a grammar review (#181): fill the gap with the lesson's authored distractors, or put the
 	// sentence's words in order; then the sentence (its reading through the romanisation switches) and Next.
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { tick } from 'svelte';
-	import { segmentBatch } from '$lib/api/segment';
-	import { loadTokens } from '$lib/exercises/wordSalad';
-	import WordSaladBoard from '$lib/features/flashcards/cards/WordSaladBoard.svelte';
+	import { segmentBatch } from '#lib/api/segment.ts';
+	import { loadTokens } from '#lib/exercises/wordSalad.ts';
+	import WordSaladBoard from '#lib/features/flashcards/cards/WordSaladBoard.svelte';
 	import ClozeChoice from '../ClozeChoice.svelte';
 	import { clozeParts, firstTry, type Exercise } from '../exercises';
-	import { Button } from '$lib/ui';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { Button } from '#lib/ui/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 
 	interface Props {
 		exercise: Exercise;
@@ -87,7 +87,7 @@
 		<p class="sentence" lang={textLang}>{exercise.example.text}</p>
 		{#if roman.text(exercise.example.reading, language)}<p class="reading">{exercise.example.reading}</p>{/if}
 	</section>
-	<Button variant="primary" bind:element={nextButton} onclick={() => onNext(result === true)}>
+	<Button variant="primary" wide bind:element={nextButton} onclick={() => onNext(result === true)}>
 		{last ? t('grammar.practice.finish') : t('grammar.practice.next')}
 	</Button>
 {/if}

@@ -1,6 +1,6 @@
 // Home's optional "Read next" widget (#183): the two texts nearest the target, the link to the full list, the empty
 // state; not in the default layout.
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -8,7 +8,7 @@ const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 vi.mock('$app/navigation', () => ({ goto }));
 vi.mock('./load', async (orig) => ({ ...(await orig<typeof import('./load')>()), loadReadNext: vi.fn(), addGraded: vi.fn() }));
 
-import { DEFAULT_LAYOUT } from '$lib/widgets/layout';
+import { DEFAULT_LAYOUT } from '#lib/widgets/layout.ts';
 import { readerDef } from '../manifest';
 import type { ReadNextCandidate } from './api';
 import { loadReadNext } from './load';

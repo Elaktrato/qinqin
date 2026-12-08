@@ -9,10 +9,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
 
-import { studyContext, type TestContext } from '$lib/testing/context';
-import { StudyServer } from '$lib/testing/studyServer';
-import * as build from '$lib/testing/study';
-import { cardRow, deckRow } from '$lib/studycore/rows';
+import { studyContext, type TestContext } from '#lib/testing/context.ts';
+import { StudyServer } from '#lib/testing/studyServer.ts';
+import * as build from '#lib/testing/study.ts';
+import { cardRow, deckRow } from '#lib/studycore/rows.ts';
 import Page from './+page.svelte';
 
 const WS = 1;

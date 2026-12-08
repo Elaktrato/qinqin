@@ -2,13 +2,15 @@
 // passed checks folded away by area, rebuilds the search index from the page, and a learner cannot reach the route.
 
 import { expect, test } from '../support/fixtures';
+import { signInPage } from '../support/api';
+import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
 test('an administrator checks the server and runs a repair', async ({ page, admin }) => {
-	await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
+	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	await page.goto('/settings?tab=admin&section=health');
 	await expect(page.getByRole('heading', { name: msg('admin.health.title'), exact: true }).first()).toBeVisible();
 	const summary = page.getByTestId('health-summary');

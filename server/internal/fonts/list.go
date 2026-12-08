@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"slices"
 	"sort"
+
+	"qinqin/internal/dbx"
 )
 
 // InstalledFace is one face of an installed pack with the credits of its
@@ -25,7 +27,7 @@ type Pack struct {
 // Faces returns every face of every installed font pack, ordered by face
 // (sans, serif, kai, legible, dyslexic), script (Hans, Hant, Jpan, Latn), style, the lower weight
 // bound, then pack id; each face's slices in faces.json order.
-func Faces(ctx context.Context, q Querier) ([]InstalledFace, error) {
+func Faces(ctx context.Context, q dbx.Querier) ([]InstalledFace, error) {
 	rows, err := q.QueryContext(ctx, `
 		SELECT s.pack_id, s.face, s.script, s.weight, s.style, s.original, s.sha, s.unicode_range, p.license, p.attribution
 		FROM font_slices s JOIN font_packs p ON p.pack_id = s.pack_id AND p.deleted_at IS NULL
@@ -73,7 +75,7 @@ func Faces(ctx context.Context, q Querier) ([]InstalledFace, error) {
 }
 
 // Packs returns the installed font packs by name, then id.
-func Packs(ctx context.Context, q Querier) ([]Pack, error) {
+func Packs(ctx context.Context, q dbx.Querier) ([]Pack, error) {
 	rows, err := q.QueryContext(ctx, `
 		SELECT pack_id, name, version, license, attribution, notice, updated_at
 		FROM font_packs WHERE deleted_at IS NULL ORDER BY name, pack_id`)
@@ -94,7 +96,7 @@ func Packs(ctx context.Context, q Querier) ([]Pack, error) {
 
 // Installed reports whether a slice of an installed pack has the sha256
 // sha (GET /fonts/{file} serves only those).
-func Installed(ctx context.Context, q Querier, sha string) (bool, error) {
+func Installed(ctx context.Context, q dbx.Querier, sha string) (bool, error) {
 	var one int
 	err := q.QueryRowContext(ctx, `
 		SELECT 1 FROM font_slices s JOIN font_packs p ON p.pack_id = s.pack_id AND p.deleted_at IS NULL
@@ -107,7 +109,7 @@ func Installed(ctx context.Context, q Querier, sha string) (bool, error) {
 
 // Known reports whether font_packs has a row for packID, installed or
 // uninstalled (an uninstall keeps the row with deleted_at set).
-func Known(ctx context.Context, q Querier, packID string) (bool, error) {
+func Known(ctx context.Context, q dbx.Querier, packID string) (bool, error) {
 	var n int
 	if err := q.QueryRowContext(ctx, `SELECT COUNT(*) FROM font_packs WHERE pack_id = ?`, packID).Scan(&n); err != nil {
 		return false, fmt.Errorf("fonts: known %s: %w", packID, err)

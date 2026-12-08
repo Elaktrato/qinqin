@@ -236,9 +236,14 @@ type cardExtra struct {
 	Reading   json.RawMessage `json:"reading"`
 }
 
+// extraOf reads the members above. An extra that is not a JSON object
+// (none at all, too) has none of them: each then reads as absent, as the
+// contracts say of a member that is not understood.
 func extraOf(c rows.Card) cardExtra {
 	var x cardExtra
-	_ = json.Unmarshal(c.Extra, &x)
+	if json.Unmarshal(c.Extra, &x) != nil {
+		return cardExtra{}
+	}
 	return x
 }
 

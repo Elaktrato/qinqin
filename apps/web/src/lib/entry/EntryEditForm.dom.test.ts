@@ -1,16 +1,16 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
-import type { EntryDetail } from '$lib/api/types';
+import type { EntryDetail } from '#lib/api/types.ts';
 
-vi.mock('$lib/api/entries', () => ({ getSharedEntry: vi.fn() }));
-vi.mock('$lib/api/edit', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/edit')>()),
+vi.mock('#lib/api/entries.ts', () => ({ getSharedEntry: vi.fn() }));
+vi.mock('#lib/api/edit.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/edit.ts')>()),
 	updateEntry: vi.fn()
 }));
 
-import { updateEntry } from '$lib/api/edit';
-import { getSharedEntry } from '$lib/api/entries';
+import { updateEntry } from '#lib/api/edit.ts';
+import { getSharedEntry } from '#lib/api/entries.ts';
 import EntryEditForm from './EntryEditForm.svelte';
 
 let ctx: TestContext = testContext();

@@ -1,7 +1,7 @@
 // The announcement editor's form (#320): what it shows for a new or a stored announcement and what it sends. Times
 // are edited in the device's local time (an <input type="datetime-local">) and sent as RFC 3339 UTC.
-import type { MessageKey } from '$lib/i18n';
-import type { Announcement, AnnouncementInput, AnnouncementText, Audience, Severity } from '$lib/api/announcements';
+import type { MessageKey } from '#lib/i18n/index.ts';
+import type { Announcement, AnnouncementInput, AnnouncementText, Audience, Severity } from '#lib/api/announcements.ts';
 
 export const MAX_TITLE = 120;
 export const MAX_BODY = 2000;

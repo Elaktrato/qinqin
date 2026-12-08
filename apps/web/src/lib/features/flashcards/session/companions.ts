@@ -3,18 +3,18 @@
 // virtual item, and the real card is created on its first grade (see
 // gradeItem). Planning is pure; it never writes.
 
-import { studyDay as utcDay, type StudyDay } from '$lib/time/studyDay';
-import { enabledKinds, type DeckSettings } from '$lib/studycore/deckSettings';
-import { isValidReview, sortedReviews } from '$lib/studycore/scheduler';
-import { isSuspended } from '$lib/studycore/suspend';
-import { OPT_IN_KINDS, type OptInKind, type ReviewEvent, type StudyCard, type StudyCardKind } from '$lib/studycore/types';
+import { studyDay as utcDay, type StudyDay } from '#lib/time/studyDay.ts';
+import { enabledKinds, type DeckSettings } from '#lib/studycore/deckSettings.ts';
+import { isValidReview, sortedReviews } from '#lib/studycore/scheduler.ts';
+import { isSuspended } from '#lib/studycore/suspend.ts';
+import { OPT_IN_KINDS, type OptInKind, type ReviewEvent, type StudyCard, type StudyCardKind } from '#lib/studycore/types.ts';
 
 export const COMPANION_PREFIX = 'companion:';
 
 export type CompanionKind = 'sentence' | 'writing' | 'tone' | OptInKind;
 
-/** Kind order; the opt-in kinds come last (reverse is preferred over cloze, cloze over listening, listening over dictation). */
-const COMPANION_KINDS: readonly CompanionKind[] = ['sentence', 'writing', 'tone', 'reverse', 'cloze', 'listening', 'dictation'];
+/** Kind order; the opt-in kinds come last (reverse is preferred over cloze, cloze over listening, listening over dictation, dictation over speaking). */
+const COMPANION_KINDS: readonly CompanionKind[] = ['sentence', 'writing', 'tone', 'reverse', 'cloze', 'listening', 'dictation', 'speaking'];
 
 /** A not-yet-created card of `kind` for a vocab card's entry. */
 export interface CompanionItem {
@@ -87,9 +87,10 @@ export function planCompanions({
 	/** `kind:entryId` keys ruled out (EligibilityIndex.skip: the server's answer and drops when shown). */
 	skip?: ReadonlySet<string>;
 	/**
-	 * Offline nothing is planned: a companion becomes a card only by a
-	 * typed-row write on its first grade, and the offline outbox carries
-	 * review events, not rows.
+	 * Offline nothing is planned here. Since #455 the card write of a first
+	 * grade waits in the outbox, so the session (cardFlow.ts) plans offline the
+	 * companions of the words the eligibility index learned online, and passes
+	 * false with them.
 	 */
 	offline?: boolean;
 }): CompanionItem[] {

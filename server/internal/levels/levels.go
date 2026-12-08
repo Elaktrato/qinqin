@@ -19,6 +19,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/model"
 	"qinqin/internal/pack"
@@ -199,7 +200,7 @@ func Import(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) (Result, error) {
 // reference them — and re-importing the pack revives the scheme. An
 // unknown or already-uninstalled scheme returns ErrNotFound.
 func Uninstall(ctx context.Context, sqlDB *sql.DB, id int64) error {
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("uninstall scheme %d: %w", id, err)
 	}
@@ -509,7 +510,7 @@ func readLevelsPack(dir string) (string, []packLevel, error) {
 // tombstoned and the pack's list then upserted, reviving the rows this
 // scheme used before — level ids stay stable across re-imports.
 func writeScheme(ctx context.Context, sqlDB *sql.DB, m pack.Manifest, unit string, lvls []packLevel, ms []member) error {
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("import scheme %s: %w", m.ID, err)
 	}
@@ -531,11 +532,11 @@ func writeScheme(ctx context.Context, sqlDB *sql.DB, m pack.Manifest, unit strin
 	// rows are updated or revived in place, and rows the pack no longer
 	// lists are tombstoned so a re-import never leaves stale levels or
 	// members behind.
-	levelIDs, err := diffLevels(ctx, tx, schemeID, lvls, stamp)
+	levelIDs, err := diffLevels(ctx, tx.Tx, schemeID, lvls, stamp)
 	if err != nil {
 		return fmt.Errorf("import scheme %s: %w", m.ID, err)
 	}
-	if err := diffMembers(ctx, tx, schemeID, levelIDs, ms, stamp); err != nil {
+	if err := diffMembers(ctx, tx.Tx, schemeID, levelIDs, ms, stamp); err != nil {
 		return fmt.Errorf("import scheme %s: %w", m.ID, err)
 	}
 	if err := tx.Commit(); err != nil {

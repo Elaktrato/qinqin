@@ -1,27 +1,27 @@
 // The tone-pair drill (#180) in the Practice area of a Chinese workspace: the grid on the list, a round answered by
 // typing (the field keeps the focus across items) and by the tone buttons, the verdict with tone sandhi, the
 // workspace's tone settings and hidden pinyin.
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
 }));
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
-vi.mock('$lib/api/entryBases', () => ({ loadEntryBases: vi.fn() }));
-vi.mock('$lib/api/audio', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/audio')>()),
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
+vi.mock('#lib/api/entryBases.ts', () => ({ loadEntryBases: vi.fn() }));
+vi.mock('#lib/api/audio.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/audio.ts')>()),
 	getEntryAudio: vi.fn(async () => ({ terms: [], syllables: null }))
 }));
 
-import type { EntryBase, StudyEventBody } from '$lib/api/types';
-import { getSchemeEntries, getSchemes } from '$lib/api/schemes';
-import { loadEntryBases } from '$lib/api/entryBases';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { drillAnswersOf } from '$lib/studycore/drills';
-import type { StudyEvent } from '$lib/events';
+import type { EntryBase, StudyEventBody } from '#lib/api/types.ts';
+import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
+import { loadEntryBases } from '#lib/api/entryBases.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { drillAnswersOf } from '#lib/studycore/drills.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
 import PracticePage from '../PracticePage.svelte';
 
 const NOW = Date.parse('2026-11-28T12:00:00Z');
@@ -96,7 +96,7 @@ const field = () => screen.getByLabelText('Tones') as HTMLInputElement;
 describe('the tone-pair grid on the Practice list', () => {
 	it('shows the 20 pairs, the ones with words and none weak before an answer', async () => {
 		show('');
-		expect(await screen.findByRole('heading', { level: 2, name: 'Tone pairs' })).toBeTruthy();
+		expect(await screen.findByRole('link', { name: /^Tone pairs/ })).toBeTruthy();
 		expect(screen.getByText('4 new')).toBeTruthy();
 		const grid = screen.getByRole('region', { name: 'Your tone pairs' });
 		expect(grid.querySelectorAll('[data-pair]')).toHaveLength(20);
@@ -121,8 +121,8 @@ describe('the tone-pair grid on the Practice list', () => {
 		ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'ja', name: 'ja', settings: {} } as never });
 		show('');
 		// Japanese has the conjugation drill (#178), not this one.
-		expect(await screen.findByRole('heading', { level: 2, name: 'Conjugation' })).toBeTruthy();
-		expect(screen.queryByRole('heading', { level: 2, name: 'Tone pairs' })).toBeNull();
+		expect(await screen.findByRole('link', { name: /^Conjugation/ })).toBeTruthy();
+		expect(screen.queryByRole('link', { name: /^Tone pairs/ })).toBeNull();
 	});
 });
 

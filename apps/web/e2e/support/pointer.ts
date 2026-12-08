@@ -34,3 +34,11 @@ export async function pointAt(page: Page, container: Locator, text: string): Pro
 	await page.mouse.move(x - 40, y);
 	await page.mouse.move(x, y, { steps: 4 });
 }
+
+/** Taps `text` inside `container` the way a phone reader does: the lookup sheet opens from the character tapped. */
+export async function tapAt(container: Locator, text: string): Promise<void> {
+	const box = await container.boundingBox();
+	if (box === null) throw new Error(`the text holding ${text} is not rendered`);
+	const { x, y } = await centreOf(container, text);
+	await container.tap({ position: { x: x - box.x, y: y - box.y } });
+}

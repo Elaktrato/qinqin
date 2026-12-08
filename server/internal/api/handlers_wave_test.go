@@ -249,18 +249,24 @@ func TestChangingTheEmailNeedsTheAuthenticatorDropsResetLinksAndNotifiesTheOldAd
 	if r := doJSON(t, "PUT", e.ts.URL, "/api/account/email", bob, body); r.StatusCode != 200 {
 		t.Fatalf("with a code = %d", r.StatusCode)
 	}
+	// #378: the change waits for the old address's consent and the new
+	// address's code; then the reset link goes and the old address is told.
 	mails := e.waitMails(t, 2)
-	var notice, verify bool
-	for _, m := range mails {
-		if m.To == "bobby@example.org" && strings.Contains(m.Body, "was changed") {
-			notice = true
-		}
-		if m.To == "new@example.org" {
-			verify = true
-		}
+	toNew, toOld := mailTo(mails, "new@example.org"), mailTo(mails, "bobby@example.org")
+	if len(toNew) != 1 || len(toOld) != 1 {
+		t.Fatalf("mails = %+v", mails)
 	}
-	if !notice || !verify {
-		t.Errorf("mails = %+v", mails)
+	if r := doJSON(t, "POST", e.ts.URL, "/api/auth/reset/check", "", map[string]any{"token": tok}); r.StatusCode != 200 {
+		t.Errorf("the reset link went before the change applied: %d", r.StatusCode)
+	}
+	if st, _ := e.linkCall(t, "confirm", linkToken(t, toOld[0])); st != 200 {
+		t.Fatalf("old address confirm = %d", st)
+	}
+	if r := doJSON(t, "POST", e.ts.URL, "/api/account/email/verify", bob, map[string]any{"code": codeIn(t, toNew[0])}); r.StatusCode != 200 {
+		t.Fatalf("new address code = %d", r.StatusCode)
+	}
+	if notice := e.waitMails(t, 3)[2]; notice.To != "bobby@example.org" || !strings.Contains(notice.Body, "was changed") {
+		t.Errorf("notice = %+v", notice)
 	}
 	if r := doJSON(t, "POST", e.ts.URL, "/api/auth/reset/check", "", map[string]any{"token": tok}); r.StatusCode != 400 {
 		t.Errorf("the pending reset link survived: %d", r.StatusCode)

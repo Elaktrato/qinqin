@@ -78,7 +78,7 @@ describe('slotTokens / applySlot', () => {
 		const slot = slotTokens(mocha, 'sky');
 		applySlot(slot, adjustmentVars(parseAppearance(null)), root);
 		for (const name of TOKEN_NAMES) expect(root.style.getPropertyValue(name)).not.toBe('');
-		expect(root.style.getPropertyValue('--panel')).toBe('#252446');
+		expect(root.style.getPropertyValue('--panel')).toBe('#201533');
 		expect(root.style.getPropertyValue('--accent')).toBe('#7ab8ff');
 		expect(root.style.getPropertyValue('--radius')).toBe('10px');
 		expect(root.style.getPropertyValue('--space')).toBe('1');
@@ -99,7 +99,7 @@ describe('slotTokens / applySlot', () => {
 		meta.content = '#0b6bcb';
 		document.head.append(meta);
 		applySlot(slotTokens(latte, null), adjustmentVars(parseAppearance(null)), root);
-		expect(meta.content).toBe('#e3f4fa');
+		expect(meta.content).toBe('#ffffff');
 		meta.remove();
 	});
 });
@@ -141,7 +141,7 @@ describe('last tokens', () => {
 		applyLastTokens({ ...last, mode: 'system' }, false, root);
 		expect(root.style.getPropertyValue('--panel')).toBe('#ffffff');
 		applyLastTokens({ ...last, mode: 'system' }, true, root);
-		expect(root.style.getPropertyValue('--panel')).toBe('#252446');
+		expect(root.style.getPropertyValue('--panel')).toBe('#201533');
 		expect(root.style.getPropertyValue('--accent')).toBe('#ff7ab8');
 		applyLastTokens(last, false, root);
 		expect(root.style.colorScheme).toBe('dark');
@@ -161,7 +161,7 @@ describe('applyStartupTheme (before the app mounts)', () => {
 		expect(applyStartupTheme(memoryStorage(), false, root)).toBe('fallback');
 		expect(root.style.getPropertyValue('--panel')).toBe('#ffffff');
 		expect(applyStartupTheme(throwingStorage(), true, root)).toBe('fallback');
-		expect(root.style.getPropertyValue('--panel')).toBe('#252446');
+		expect(root.style.getPropertyValue('--panel')).toBe('#201533');
 	});
 });
 

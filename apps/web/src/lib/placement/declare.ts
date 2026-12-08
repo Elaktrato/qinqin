@@ -4,7 +4,7 @@
 // a declaration adds a batch id to the rows it writes. Design:
 // docs/superpowers/specs/2026-11-26-placement-design.md.
 
-import type { KnownBatch } from '$lib/studycore/knownMarks';
+import type { KnownBatch } from '#lib/studycore/knownMarks.ts';
 
 /** One level of a scheme: its members (words, or characters for a character scheme). */
 export interface LevelMembers {

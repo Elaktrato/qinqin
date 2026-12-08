@@ -3,11 +3,11 @@
 // server deletes the workspace's data; these are only conveniences, so
 // every storage access is best-effort and never throws.
 
-import type { Workspace } from '$lib/api/types';
-import { workspaceDisplay } from '$lib/languages';
-import { setupCacheWorkspace } from '$lib/features/flashcards/setup/setupStore.svelte';
-import { PENDING_REVIEWS_KEY } from '$lib/studycore/events';
-import { forgetWorkspaceMirror } from '$lib/i18n/interfaceLanguage';
+import type { Workspace } from '#lib/api/types.ts';
+import { workspaceDisplay } from '#lib/languages/index.ts';
+import { setupCacheWorkspace } from '#lib/features/flashcards/setup/setupStore.svelte.ts';
+import { PENDING_REVIEWS_KEY } from '#lib/studycore/events.ts';
+import { forgetWorkspaceMirror } from '#lib/i18n/interfaceLanguage.ts';
 
 /**
  * confirmLabel is what the user types to confirm deleting `ws`: the name

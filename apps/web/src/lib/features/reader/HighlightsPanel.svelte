@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
+	import { isImeKey } from '#lib/ui/ime.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { Button, SectionHeading } from '#lib/ui/index.ts';
 	import { tick } from 'svelte';
 	import { snippetAt } from './bookmarks';
 	import type { HighlightList } from './highlightList.svelte';
@@ -85,9 +86,7 @@
 </script>
 
 <section class="highlights" aria-labelledby="highlights-heading">
-	<h2 id="highlights-heading" tabindex="-1">
-		{list.ready ? t('reader.highlights.titleCount', { count: list.items.length }) : t('reader.highlights.title')}
-	</h2>
+	<SectionHeading id="highlights-heading" focusable text={list.ready ? t('reader.highlights.titleCount', { count: list.items.length }) : t('reader.highlights.title')} />
 	<p class="hint">
 		<Msg key="reader.highlights.hint">{#snippet kbd(text: string)}<kbd>{text}</kbd>{/snippet}</Msg>
 	</p>
@@ -95,7 +94,7 @@
 	{#if list.loadError && !list.loading}
 		<p class="error" id="highlights-load-error">
 			{list.loadError}
-			<button type="button" onclick={onretry}>{t('reader.highlights.retry')}</button>
+			<Button variant="plain" onclick={onretry}>{t('reader.highlights.retry')}</Button>
 		</p>
 	{/if}
 	{#if list.error}<p class="error">{list.error}</p>{/if}
@@ -137,23 +136,24 @@
 								onkeydown={(e) => confirmKey(e, h.id)}
 							>
 								{t('reader.editor.deleteQuestion')}
-								<button type="button" onclick={() => confirmDelete(h)}>{t('reader.editor.yesDelete')}</button>
-								<button id="hl-cancel-{h.id}" type="button" onclick={() => cancelDelete(h.id)}>{t('common.action.cancel')}</button>
+								<Button variant="plain" tone="danger" onclick={() => confirmDelete(h)}>{t('reader.editor.yesDelete')}</Button>
+								<Button id="hl-cancel-{h.id}" variant="plain" tone="muted" onclick={() => cancelDelete(h.id)}>{t('common.action.cancel')}</Button>
 							</span>
 						{:else}
 							<span class="actions">
-								<button
+								<Button
 									id="hl-edit-{h.id}"
-									type="button"
-									onclick={(e) => onedit(h, e.currentTarget)}
-									aria-label={t('reader.highlights.editNamed', { name: name(h) })}>{t('reader.highlights.edit')}</button
+									variant="plain"
+									onclick={(e) => onedit(h, e.currentTarget as HTMLButtonElement)}
+									aria-label={t('reader.highlights.editNamed', { name: name(h) })}>{t('reader.highlights.edit')}</Button
 								>
-								<button
+								<Button
 									id="hl-delete-{h.id}"
-									type="button"
+									variant="plain"
+									tone="danger"
 									onclick={() => askDelete(h)}
 									disabled={list.busy(h.id)}
-									aria-label={t('reader.highlights.deleteNamed', { name: name(h) })}>{t('reader.editor.delete')}</button
+									aria-label={t('reader.highlights.deleteNamed', { name: name(h) })}>{t('reader.editor.delete')}</Button
 								>
 							</span>
 						{/if}
@@ -165,16 +165,6 @@
 </section>
 
 <style>
-	h2 {
-		font-size: var(--font-size-s);
-		font-weight: var(--weight-strong);
-		margin: 0.25rem 0 0.4rem;
-	}
-
-	h2:focus {
-		outline: none;
-	}
-
 	h3 {
 		font-size: 0.85rem;
 		margin: 0.9rem 0 0.2rem;
@@ -237,6 +227,7 @@
 	.jump {
 		flex: 1 1 100%;
 		min-width: 0;
+		min-height: 44px;
 		text-align: start;
 		background: none;
 		border: none;

@@ -63,12 +63,13 @@ func TestEmailVerificationFlow(t *testing.T) {
 	if st != 200 || !v.EmailVerified || v.Verification != "none" {
 		t.Errorf("re-save = %d %+v", st, v)
 	}
-	// changing it clears the verification
+	// changing a confirmed address waits for both addresses (#378): the
+	// account keeps the confirmed one meanwhile
 	st, v, _ = put(bob, map[string]any{"email": "other@example.org", "currentPassword": "Secret-pass-1-bobby"})
-	if st != 200 || v.EmailVerified || v.Verification != "sent" {
+	if st != 200 || !v.EmailVerified || v.Verification != "sent" || v.Email == nil || *v.Email != "B@example.org" {
 		t.Errorf("change = %d %+v", st, v)
 	}
-	e.waitMails(t, 3) // the code for the new address and the notice to the old one
+	e.waitMails(t, 3) // the code for the new address and the consent link to the old one
 	// wrong password: nothing is sent
 	if st, _, eb := put(bob, map[string]any{"email": "third@example.org", "currentPassword": "nope-nope-nope"}); st != 403 || eb.Error != "wrong_password" {
 		t.Errorf("wrong password = %d %s", st, eb.Error)

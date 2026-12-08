@@ -129,7 +129,7 @@ const PROJECT_CREDIT = 'qinqin contributors, CC BY 4.0';
 
 export const JLPT_WORDS_NOTICE =
 	'The JLPT word levels are approximate: no official JLPT vocabulary list has been published since 2010. ' +
-	"About 7,700 words take their level from [Jonathan Waller's JLPT Resources](https://www.tanos.co.uk/jlpt/) " +
+	"About 7,700 words take their level from [Jonathan Waller's JLPT Resources](https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/) " +
 	'(CC BY), the community lists most learning tools use, as cleaned up by ' +
 	'[OpenJLPT](https://github.com/evanclan/OpenJLPT) (CC BY-SA 4.0). About 630 basic textbook words have their ' +
 	'≈ N5 or ≈ N4 level set directly, from a list written for qinqin (CC BY 4.0) and reviewed by agents; it ' +
@@ -1489,7 +1489,7 @@ pack takes the one most learning tools use, Jonathan Waller's, and
 qinqin's estimate fills in the words it does not list.
 
 Base levels: Jonathan Waller's JLPT Resources (tanos.co.uk),
-https://www.tanos.co.uk/jlpt/, licensed CC BY. Waller's site states
+https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, licensed CC BY. Waller's site states
 (snapshot of 2025-11-14,
 https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/):
 "Everything on this site (that I'm not selling), is licenced under Creative
@@ -1509,7 +1509,7 @@ written for it:
   https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project,
   CC BY-SA 4.0 (EDRDG licence statement: https://www.edrdg.org/edrdg/licence.html);
 - the approximate JLPT kanji levels (\`jlpt-kanji\`, version ${v.kanji}):
-  Jonathan Waller's JLPT Resources (tanos.co.uk, https://www.tanos.co.uk/jlpt/,
+  Jonathan Waller's JLPT Resources (tanos.co.uk, https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/,
   CC BY) via OpenJLPT (https://github.com/evanclan/OpenJLPT, CC BY-SA 4.0),
   with gap fill from KANJIDIC2 (CC BY-SA 4.0, EDRDG);
 - the jōyō kanji (\`joyo-grades\`, version ${v.joyo}, from KANJIDIC2, CC BY-SA 4.0, EDRDG);

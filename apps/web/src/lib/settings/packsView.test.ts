@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { InstalledPack, PackType, StagedPack } from '$lib/api/packs';
-import type { CatalogueRow } from '$lib/api/packages';
+import type { InstalledPack, PackType, StagedPack } from '#lib/api/packs.ts';
+import type { CatalogueRow } from '#lib/api/packages.ts';
 import {
 	licenceCautionText,
 	licenceConfirmation,

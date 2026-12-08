@@ -2,10 +2,10 @@
 	// Settings -> Admin -> Health (#309, docs/contracts/health/): the quick checks of `qinqin doctor`, what needs
 	// attention with its fix, and the safe repairs.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { getHealth, runRepair, type HealthAnswer, type HealthFinding, type HealthRepair } from '$lib/api/adminHealth';
-	import { t } from '$lib/i18n';
-	import { Button, Section } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { getHealth, runRepair, type HealthAnswer, type HealthFinding, type HealthRepair } from '#lib/api/adminHealth.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Section, SectionHeading } from '#lib/ui/index.ts';
 	import { LEVEL_LABELS, REPAIR_LABELS, areas, findingText, fixOf, summaryLine, tookLine } from './healthView';
 
 	let answer = $state<HealthAnswer | null>(null);
@@ -71,7 +71,7 @@
 	{#if answer}
 		<div data-testid="health-attention">
 			{#each attention as area (area.id)}
-				<h3>{area.label}</h3>
+				<SectionHeading text={area.label} level={3} />
 				<ul class="findings">
 					{#each area.attention as f, i (f.check + f.code + i)}
 						{@const fix = fixOf(f)}
@@ -80,6 +80,8 @@
 							<p class="line">{findingText(f)}</p>
 							{#if fix.command}
 								<p class="fix">{t('admin.health.fixCommand')} <code>{fix.command}</code></p>
+							{:else if fix.docs}
+								<p class="fix"><a href={fix.docs} target="_blank" rel="noopener noreferrer">{t('admin.health.readGuide')}</a></p>
 							{:else if fix.href}
 								<p class="fix"><a href={fix.href}>{t('admin.health.openSection', { section: fix.section ?? '' })}</a></p>
 							{:else if fix.repair && firstOfRepair(f, allFindings)}
@@ -120,11 +122,6 @@
 		gap: var(--space-2);
 		align-items: center;
 		justify-content: space-between;
-	}
-	h3 {
-		margin: var(--space-5) 0 var(--space-2);
-		font-size: var(--font-size-l);
-		font-weight: var(--weight-strong);
 	}
 	.findings {
 		list-style: none;

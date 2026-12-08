@@ -1,4 +1,4 @@
-import { newSession, studyContext, type TestContext } from '$lib/testing/context';
+import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
 // How many requests a read or a write costs (#193), on the fake study server
 // with a workspace of 2,000 cards at 100 rows per page (a full round is 21
 // pages). Before #193 every write pulled a full round first (21 pages), the
@@ -8,13 +8,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 
-import { StudyServer } from '$lib/testing/studyServer';
-import * as build from '$lib/testing/study';
-import { cardRow, deckRow } from '$lib/studycore/rows';
+import { StudyServer } from '#lib/testing/studyServer.ts';
+import * as build from '#lib/testing/study.ts';
+import { cardRow, deckRow } from '#lib/studycore/rows.ts';
 import { addCard, deleteCards } from './cards';
 import { renameDeck } from './decks';
-import { setKnownMark } from '$lib/studycore/commands/keyed';
-import { getStudyData, loadStudyData, loadStudyHistory, onStudyChange } from '$lib/studycore/data';
+import { setKnownMark } from '#lib/studycore/commands/keyed.ts';
+import { getStudyData, loadStudyData, loadStudyHistory, onStudyChange } from '#lib/studycore/data.ts';
 
 let ctx: TestContext = studyContext();
 beforeEach(() => {

@@ -8,8 +8,8 @@
 // Why the Cache API and not IndexedDB: a cache is reachable from both the page and the worker without a schema or
 // a version upgrade, and the worker already holds `caches`. The entry never holds user data: interface text only.
 
-import type { MessageKey } from '$lib/i18n';
-import { formatMessage } from '$lib/i18n/message';
+import type { MessageKey } from '#lib/i18n/index.ts';
+import { formatMessage } from '#lib/i18n/message.ts';
 import type { CacheStorageLike } from './strategies';
 
 export const PUSH_TEXTS_CACHE = 'qinqin-push-texts-v1';
@@ -27,6 +27,8 @@ export const PUSH_TEXT_KEYS = [
 	'settings.reminders.notify.test.body',
 	'settings.reminders.notify.journal.title',
 	'settings.reminders.notify.journal.body',
+	'settings.reminders.notify.inbox.title',
+	'settings.reminders.notify.inbox.body',
 	'settings.reminders.notify.generic.title',
 	'settings.reminders.notify.generic.body'
 ] as const satisfies readonly MessageKey[];
@@ -52,6 +54,8 @@ export const ENGLISH_FALLBACK: Readonly<Record<PushTextKey, string>> = {
 	'settings.reminders.notify.test.body': 'Reminders work on this device.',
 	'settings.reminders.notify.journal.title': 'Shared journal',
 	'settings.reminders.notify.journal.body': 'There is something new on a shared journal entry.',
+	'settings.reminders.notify.inbox.title': 'Something new',
+	'settings.reminders.notify.inbox.body': '{count, plural, one {# new notification in qinqin.} other {# new notifications in qinqin.}}',
 	'settings.reminders.notify.generic.title': 'qinqin',
 	'settings.reminders.notify.generic.body': 'Open qinqin to see what is waiting.'
 };

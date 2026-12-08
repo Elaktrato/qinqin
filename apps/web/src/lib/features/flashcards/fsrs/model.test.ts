@@ -1,7 +1,8 @@
-import { createEmptyCard, default_w, forgetting_curve, fsrs, Rating, type Grade } from 'ts-fsrs';
+import { createEmptyCard, default_w, fsrs, Rating, type Grade } from 'ts-fsrs';
+import { forgettingCurve } from 'ts-fsrs/models/fsrs-6';
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 import { daysBetween, numberNum, replay, retrievability, type Step } from './model';
 
 function mulberry32(seed: number): () => number {
@@ -99,14 +100,14 @@ describe('model parity with ts-fsrs', () => {
 		});
 	}
 
-	it('retrievability equals forgetting_curve', () => {
+	it('retrievability equals ts-fsrs forgettingCurve', () => {
 		const rand = mulberry32(3);
 		for (let i = 0; i < 200; i++) {
 			const w = perturbed(rand);
 			const t = Math.floor(rand() * 60);
 			const s = 0.5 + rand() * 200;
 			const own = retrievability(numberNum, w, t, s);
-			expect(Math.abs(own - forgetting_curve(w, t, s))).toBeLessThan(1e-8);
+			expect(Math.abs(own - forgettingCurve(w, t, s))).toBeLessThan(1e-8);
 		}
 		expect(retrievability(numberNum, [...default_w], 0, 5)).toBe(1);
 	});

@@ -6,9 +6,9 @@
 
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../../docs/contracts/cards/eligibility.json';
-import { clozeCandidates, resolveClozeShowing, type SegmentLike } from '$lib/exercises/cloze';
+import { clozeCandidates, resolveClozeShowing, type SegmentLike } from '#lib/exercises/cloze.ts';
 import { SERVER_KINDS } from './eligibility.svelte';
-import { writableChars } from '$lib/exercises/writing';
+import { writableChars } from '#lib/exercises/writing.ts';
 import { isEligible, pickSentence, type EntryLike } from './cardFlow';
 
 interface Case {
@@ -33,7 +33,7 @@ describe('companion eligibility (docs/contracts/cards/eligibility.json)', () => 
 	it('has the header', () => {
 		expect(fixture.version).toBe(1);
 		expect(fixture.rule).toBe('cards/eligibility');
-		expect(SERVER_KINDS).toEqual(['sentence', 'writing', 'tone', 'reverse', 'cloze', 'listening', 'dictation']);
+		expect(SERVER_KINDS).toEqual(['sentence', 'writing', 'tone', 'reverse', 'cloze', 'listening', 'dictation', 'speaking']);
 	});
 
 	for (const c of fixture.cases as Case[]) {

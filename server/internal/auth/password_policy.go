@@ -223,21 +223,6 @@ func LoadCommonPasswordsFile(path string) (*CommonPasswords, error) {
 	return LoadCommonPasswords(f)
 }
 
-// CommonPasswordsFromEnv loads QINQIN_COMMON_PASSWORDS_FILE; nil, nil when it
-// is unset. A set but unreadable file is an error (the server refuses to
-// start rather than run without the check it was told to make).
-func CommonPasswordsFromEnv(getenv func(string) string) (*CommonPasswords, error) {
-	path := strings.TrimSpace(getenv("QINQIN_COMMON_PASSWORDS_FILE"))
-	if path == "" {
-		return nil, nil
-	}
-	c, err := LoadCommonPasswordsFile(path)
-	if err != nil {
-		return nil, fmt.Errorf("QINQIN_COMMON_PASSWORDS_FILE: %w", err)
-	}
-	return c, nil
-}
-
 // Len is the number of entries (0 for nil).
 func (c *CommonPasswords) Len() int {
 	if c == nil {

@@ -157,6 +157,6 @@ describe('ReaderRail styles', () => {
 		const forced = style.slice(style.indexOf('@media (forced-colors: active)'));
 		expect(forced).toMatch(/Highlight/);
 		expect(forced).toMatch(/ButtonText/);
-		expect(source).toMatch(/import \{[^}]*Sheet[^}]*\} from '\$lib\/ui'|import Sheet from '\$lib\/ui\/Sheet.svelte'/);
+		expect(source).toMatch(/import \{[^}]*Sheet[^}]*\} from '#lib\/ui\/index\.ts'|import Sheet from '#lib\/ui\/Sheet.svelte'/);
 	});
 });

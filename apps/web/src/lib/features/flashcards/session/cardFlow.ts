@@ -2,15 +2,15 @@
 // an item can be shown, and the small derived values the card components
 // need. Kept out of the Svelte pages so they are covered by tests.
 
-import { profileOf } from '$lib/languages/profiles';
-import type { StudyContext } from '$lib/studycore/studyContext';
-import type { StudyClock } from '$lib/studycore/studyClock';
+import { profileOf } from '#lib/languages/profiles.ts';
+import type { StudyContext } from '#lib/studycore/studyContext.ts';
+import type { StudyClock } from '#lib/studycore/studyClock.ts';
 import { planCompanions } from './companions';
 import type { LevelQueueItem } from './levelQueue';
-import { scheduleFor } from '$lib/studycore/scheduler';
+import { scheduleFor } from '#lib/studycore/scheduler.ts';
 import { queueCandidates } from './queue';
-import { dayCountsCached } from '$lib/studycore/limits';
-import type { ClozeMode } from '$lib/exercises/cloze';
+import { dayCountsCached } from '#lib/studycore/limits.ts';
+import type { ClozeMode } from '#lib/exercises/cloze.ts';
 import {
 	admitSession,
 	buildSessionQueue,
@@ -19,11 +19,11 @@ import {
 	type QueueEntry
 } from './sessionQueue';
 
-import { enabledKinds, type DeckSettings } from '$lib/studycore/deckSettings';
+import { enabledKinds, type DeckSettings } from '#lib/studycore/deckSettings.ts';
 import { buriedNow, buries, type Buried } from './siblings';
-import { eligibleForTone, pinyinReadings } from '$lib/exercises/tones';
-import { tierFor, type SaladTier } from '$lib/exercises/wordSalad';
-import { writableChars } from '$lib/exercises/writing';
+import { eligibleForTone, pinyinReadings } from '#lib/exercises/tones.ts';
+import { tierFor, type SaladTier } from '#lib/exercises/wordSalad.ts';
+import { writableChars } from '#lib/exercises/writing.ts';
 import {
 	GENERAL_DECK_ID,
 	OPT_IN_KINDS,
@@ -33,7 +33,7 @@ import {
 	type ReviewMeta,
 	type StudyCard,
 	type StudyCardKind
-} from '$lib/studycore/types';
+} from '#lib/studycore/types.ts';
 
 /**
  * What a card component reports when the learner has finished it: the
@@ -155,6 +155,9 @@ export function isEligible(
 		case 'dictation':
 			// The front shows the meaning to tell homophones apart (#229): a word with a gloss. The sound is checked when shown.
 			return entry.kind === 'word' && (entry.senses?.length ?? 0) > 0;
+		case 'speaking':
+			// The answer shows the meaning (#136): a word with a gloss. The model and the microphone are checked when shown.
+			return entry.kind === 'word' && (entry.senses?.length ?? 0) > 0;
 		default:
 			return false;
 	}
@@ -205,8 +208,13 @@ export interface DeckSessionOptions {
 	ctx: StudyContext;
 	/** Per-deck card type switches; without them no reverse or cloze card is queued. */
 	deckSettings?: Record<string, DeckSettings>;
-	/** Offline: real cards only, no companions (see planCompanions). */
+	/** Offline: real cards only, no companions (see planCompanions), unless `offlineKnown` says which words may make one. */
 	offline?: boolean;
+	/**
+	 * Offline (#455): the words whose companions the session may still plan, the ones the eligibility index learned
+	 * online (EligibilityIndex.knows); their first grade writes the card, which waits in the outbox. Without it none.
+	 */
+	offlineKnown?: (entryId: number) => boolean;
 	/** The new-card order (#75, BuildQueueOptions.newKey); absent: the order added. */
 	newKey?: (card: StudyCard) => number | null;
 	/** Ignore the session and deck daily limits (the owner's Study all). */
@@ -303,6 +311,7 @@ export function deckSessionEntries({
 	ctx,
 	deckSettings,
 	offline,
+	offlineKnown,
 	newKey,
 	studyAll = false,
 	onlyCards
@@ -358,8 +367,9 @@ export function deckSessionEntries({
 		deckSettings,
 		exclude: new Set(real.filter((entry) => queuedReal.has(entry.cardId)).map((entry) => entry.item.entryId)),
 		skip,
-		offline
+		offline: offline === true && offlineKnown === undefined
 	})
+		.filter((item) => offline !== true || offlineKnown === undefined || offlineKnown(item.entryId))
 		.filter((item) => skip === undefined || !skip.has(`${item.kind}:${item.entryId}`))
 		// A word answered today already buried these (see siblings.ts).
 		.filter((item) => !buried.keys.has(`${item.kind}:${item.entryId}`))
@@ -529,7 +539,8 @@ export function sessionCounts(
 		cloze: 0,
 		read: 0,
 		listening: 0,
-		dictation: 0
+		dictation: 0,
+		speaking: 0
 	};
 	let due = 0;
 	for (const item of items) {

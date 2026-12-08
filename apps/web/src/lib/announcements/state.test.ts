@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { fakeApi, fakeDocument } from '$lib/testing/context';
-import type { AnnouncementItem } from '$lib/api/announcements';
+import { fakeApi, fakeDocument } from '#lib/testing/context.ts';
+import type { AnnouncementItem } from '#lib/api/announcements.ts';
 import { Announcements } from './state.svelte';
 
 const item = (o: Partial<AnnouncementItem>): AnnouncementItem => ({

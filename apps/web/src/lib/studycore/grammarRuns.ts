@@ -6,7 +6,7 @@
 // courses key on the point; grammar review (#181, grammarReview.ts) writes
 // runs of the mode `review` and schedules each learned point from its runs.
 
-import type { StudyEvent } from '$lib/events';
+import type { StudyEvent } from '#lib/events/index.ts';
 
 /** The most exercises a run can have. */
 export const GRAMMAR_MAX_EXERCISES = 1000;

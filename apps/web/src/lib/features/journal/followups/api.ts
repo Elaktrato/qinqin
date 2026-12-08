@@ -2,7 +2,7 @@
 // the same three for an entry's review and a conversation. Every answer is
 // decoded leniently (followups.json `reads`).
 
-import { ApiError, api } from '$lib/api/client';
+import { ApiError, api } from '#lib/api/client.ts';
 import { aiErrorView } from '../aiErrors';
 import { pollUntil, sendRetryingInFlight, type PollOptions } from '../reviewPoll';
 import { parseFollowups } from './followups';

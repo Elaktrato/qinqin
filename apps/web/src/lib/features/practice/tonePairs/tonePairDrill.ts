@@ -3,8 +3,8 @@
 // typing them or with the tone buttons. Items are the citation pairs (`3-4`); the grid on the Practice list shows each
 // pair's accuracy.
 
-import { t } from '$lib/i18n';
-import { hasToneSettings } from '$lib/exercises/toneSettings';
+import { t } from '#lib/i18n/index.ts';
+import { hasToneSettings } from '#lib/exercises/toneSettings.ts';
 import type { DrillDef } from '../types';
 import TonePairGrid from './TonePairGrid.svelte';
 import TonePairQuestion from './TonePairQuestion.svelte';
@@ -12,6 +12,7 @@ import { loadPairItems, TONE_PAIRS_DRILL, type PairItemData } from './words';
 
 export const tonePairDrill: DrillDef = {
 	id: TONE_PAIRS_DRILL,
+	icon: 'sound',
 	get title() {
 		return t('practice.tonePairs.title');
 	},

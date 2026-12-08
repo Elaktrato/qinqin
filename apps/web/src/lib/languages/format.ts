@@ -1,4 +1,4 @@
-import { t, type MessageKey } from '$lib/i18n';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 
 // Reading types a language pack may attach to an entry. Types outside
 // this map are pack-defined extensions and render as their value alone.

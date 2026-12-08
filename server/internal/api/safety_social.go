@@ -9,6 +9,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/model"
 	"qinqin/internal/permissions"
 	"qinqin/internal/ratelimit"
@@ -43,6 +44,10 @@ var socialRoutes = map[string]string{
 	"POST /api/friends/{userId}/nudges":     "the friend in the path",
 	"GET /api/friends/nudges":               "list: each nudge's sender (canReach)",
 	"PUT /api/friends/{userId}/goal":        "the friend in the path",
+	// Profiles (#364): the person in the path (canReach), then their audiences.
+	"GET /api/people/{id}": "the person in the path (canReach); only someone linked to them",
+	// The notification inbox (#365): each item's actor (CanInteract).
+	"GET /api/notifications": "list: each item's actor (blockedPeers, CanInteract)",
 	// Group challenges (#334): the participants a viewer sees.
 	"GET /api/challenges/{id}": "list: each participant (reachOf, their social permission, active in the group)",
 	// Journal sharing (#59): every one also checks the other person's shareJournal permission (journalReach).
@@ -59,6 +64,7 @@ var socialRoutes = map[string]string{
 	"GET /api/library/books/{id}/shared-highlights": "list: each highlight's author (libraryReach)",
 	// Shared notes (#332): every one also checks the other person's shareNotes permission (noteReach).
 	"GET /api/entries/{id}/shared-notes":  "list: each note's author, also of an anonymous note (noteReach)",
+	"GET /api/shared-notes":               "list: each note's author on the caller's words, also of an anonymous note (noteReach)",
 	"POST /api/entries/{id}/shared-notes": "the audience: none is reached here; each reader's list checks the author",
 	"PUT /api/shared-notes/{id}/vote":     "the note's author (noteReach)",
 	// Dictionary corrections (#333): a suggestion reaches only the scope's reviewers.
@@ -114,6 +120,8 @@ var notSocial = map[string]string{
 	"DELETE /api/corrections/{id}":            "withdrawing one's own suggestion reaches nobody",
 	"GET /api/admin/corrections/export":       "the approved corrections without any person named",
 	"GET /api/groups/{id}/corrections/export": "the group's approved corrections without any person named",
+	// Offline dictionaries (#455).
+	"GET /api/offline/corrections": "the approved corrections the caller sees, without any person named",
 }
 
 // undeclaredSocialRoutes is the rule of TestEverySocialRouteIsDeclared:
@@ -235,11 +243,11 @@ func (s *server) guardSocial(pattern string, next http.HandlerFunc) http.Handler
 // safetyStore is the safety store of this server: the account disable
 // for suspensions, and the contact rule once #236 ships directContact.
 func (s *server) safetyStore() *safety.Store {
-	st := &safety.Store{DB: s.db, Now: s.clock, Suspend: func(ctx context.Context, actorID, userID int64) error {
+	st := &safety.Store{DB: s.db, Now: s.test.clock, Suspend: func(ctx context.Context, actorID, userID int64) error {
 		return s.users.SetDisabled(ctx, actorID, userID, true)
 	}}
 	if permissions.Known(string(permissions.DirectContact)) {
-		st.Contact = func(ctx context.Context, q safety.Queryer, userID int64) (bool, error) {
+		st.Contact = func(ctx context.Context, q dbx.Querier, userID int64) (bool, error) {
 			d, err := permissions.AllowedUser(ctx, q, userID, permissions.DirectContact)
 			return d.Allowed, err
 		}

@@ -4,8 +4,8 @@
 // (colours `#rrggbb`, accents non-empty, the default accent among them); a
 // broken entry is dropped, never painted.
 
-import { isAccentKey, isThemeId } from '$lib/theme/appearance';
-import { COLOR_KEYS, type Theme } from '$lib/theme/types';
+import { isAccentKey, isThemeId } from '#lib/theme/appearance.ts';
+import { COLOR_KEYS, type Theme } from '#lib/theme/types.ts';
 import { api } from './client';
 
 export interface ListedTheme extends Theme {

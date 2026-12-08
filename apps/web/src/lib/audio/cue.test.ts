@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { AudioClip, AudioResolution } from '$lib/api/audio';
-import type { Entry } from '$lib/api/types';
+import type { AudioClip, AudioResolution } from '#lib/api/audio.ts';
+import type { Entry } from '#lib/api/types.ts';
 import { autoplayDue, cardAudio } from './cue';
 
 const clip = (n: string): AudioClip => ({ url: `/c/${n}.opus`, packId: 'p', license: 'CC0', attribution: 'A', source: '' });

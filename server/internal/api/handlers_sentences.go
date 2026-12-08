@@ -1,7 +1,6 @@
 package api
 
 import (
-	"encoding/json"
 	"errors"
 	"net/http"
 	"strconv"
@@ -46,24 +45,15 @@ type sentenceRequest struct {
 // must be a place in one of the caller's books of the entry's language (422
 // otherwise, another user's book alike); the title is the book's. On the
 // same text, an own sentence without a source takes it.
-func (s *server) handleAddSentence(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleAddSentence(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	if err != nil {
 		writeError(w, http.StatusNotFound, "not_found", "Entry not found.")
 		return
 	}
-	r.Body = http.MaxBytesReader(w, r.Body, maxSentenceBody)
 	var req sentenceRequest
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		if errors.As(err, new(*http.MaxBytesError)) {
-			writeError(w, http.StatusRequestEntityTooLarge, "too_large", "Request body too large.")
-			return
-		}
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &req, maxSentenceBody, true) {
 		return
 	}
 	if strings.TrimSpace(req.Hanzi) == "" {
@@ -149,10 +139,11 @@ func (s *server) handleAddSentence(w http.ResponseWriter, r *http.Request) {
 // the pack's sentences are soft-deleted; user-owned ones never carry a
 // source pack and survive. Admin upload routes dispatch packs by
 // manifest type, so sentence packs install through their own importer —
-// the seed CLI wires it.
-func (s *server) handleUninstallSentences(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
+// the seed CLI wires it. The acting administrator re-authenticates;
+// audited pack_uninstalled (#367).
+func (s *dictAPI) handleUninstallSentences(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
+	if !s.requireAdminReauthBody(w, r, u.ID) {
 		return
 	}
 	s.packMu.Lock()
@@ -166,5 +157,9 @@ func (s *server) handleUninstallSentences(w http.ResponseWriter, r *http.Request
 		return
 	}
 	s.packChanged(pack.TypeSentences, r.PathValue("pack"), "")
+	if err := s.auditUninstall(r, u.ID, pack.TypeSentences, r.PathValue("pack")); err != nil {
+		writeInternal(w, r)
+		return
+	}
 	w.WriteHeader(http.StatusNoContent)
 }

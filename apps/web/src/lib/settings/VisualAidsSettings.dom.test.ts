@@ -1,7 +1,7 @@
-import { testContext, updateWorkspaces, type TestContext } from '$lib/testing/context';
+import { testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Workspace } from '$lib/api/types';
+import type { Workspace } from '#lib/api/types.ts';
 
 import VisualAidsSettings from './VisualAidsSettings.svelte';
 
@@ -25,7 +25,7 @@ afterEach(() => {
 describe('Settings > Study > Visual aids (#212)', () => {
 	it('has a switch per aid, all on by default', () => {
 		open();
-		for (const name of ['Pictures', 'Tone colours', 'Tone contour', 'Character anatomy', 'Grammar diagrams', 'Word maps']) {
+		for (const name of ['Pictures', 'Tone colours', 'Tone contour', 'Character anatomy', 'Grammar diagrams', 'Word maps', 'Pitch-accent lines']) {
 			expect((screen.getByRole('checkbox', { name }) as HTMLInputElement).checked).toBe(true);
 		}
 	});
@@ -73,5 +73,19 @@ describe('Settings > Study > Visual aids (#212)', () => {
 		open();
 		await fireEvent.click(screen.getByRole('checkbox', { name: 'Pictures' }));
 		await waitFor(() => expect(screen.getByRole('alert')).toBeTruthy());
+	});
+
+	it('the pitch-accent lines are their own switch with a preview that names each line (#281)', async () => {
+		open({ visualAids: { pitchAccent: false } });
+		const preview = screen.getByTestId('pitch-preview');
+		expect([...preview.querySelectorAll('[role="img"]')].map((i) => i.getAttribute('aria-label'))).toEqual([
+			'Pitch of はし: odaka, drops after mora 2',
+			'Pitch of さくら: heiban, no drop'
+		]);
+		expect(preview.querySelector('.pitch-credit')).toBeNull();
+		await fireEvent.click(screen.getByRole('checkbox', { name: 'Pitch-accent lines' }));
+		await waitFor(() =>
+			expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { visualAids: { pitchAccent: true } })
+		);
 	});
 });

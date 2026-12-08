@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { localLicensePath } from '$lib/sources/credits';
+import { localLicensePath } from '#lib/sources/credits.ts';
 import { coreFeatures } from '../index';
 import { journalDef } from './manifest';
 

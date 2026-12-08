@@ -3,7 +3,7 @@
 // ones the anchoring kept in the list only, then the ones no longer in the
 // text. Rule: docs/contracts/journal/README.md.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import type { Anchoring } from './anchor';
 import { annotationKind, type AnnotationKind } from './review';
 import type { Annotation, Review } from './types';

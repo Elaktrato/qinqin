@@ -6,7 +6,7 @@
 //     event, so the lookup popup opens as before
 //   - keyboard: `R` (outside fields) or the panel's button shows all
 import type { KeyLike } from './bookmarkList.svelte';
-import { defaultMatcher } from '$lib/shortcuts/bindings';
+import { defaultMatcher } from '#lib/shortcuts/bindings.ts';
 
 export const REVEAL_MS = 4000;
 export const TAP_SLOP_PX = 6;

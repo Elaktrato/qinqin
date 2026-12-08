@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+
+	"qinqin/internal/dbx"
 )
 
 // ErrAuditDetail marks an audit event whose detail could hold a secret.
@@ -61,6 +63,10 @@ var auditKeys = map[string]bool{
 	// Dictionary corrections (#333): the correction's id; its kind goes in
 	// "kind", its group in "groupId". Never the text, the reason or the note.
 	"correctionId": true,
+	// Uninstalls and removals (#367): a pack's manifest id (chosen by the
+	// pack's maker; its type goes in "kind") and a language code. The AI
+	// endpoint removal uses "provider" (the endpoint's server-made id).
+	"packId": true, "language": true,
 	// Sign-in providers (#337) use "provider" (the provider's slug, chosen by
 	// an administrator) and "field"; never a subject, an email or a token.
 }
@@ -88,7 +94,7 @@ func checkAuditDetail(d map[string]any) error {
 
 // Audit writes e through ex (a *sql.DB or a *sql.Tx, so a state change and
 // its audit row can commit together).
-func Audit(ctx context.Context, ex execer, e AuditEvent) error {
+func Audit(ctx context.Context, ex dbx.Execer, e AuditEvent) error {
 	if err := checkAuditDetail(e.Detail); err != nil {
 		return err
 	}

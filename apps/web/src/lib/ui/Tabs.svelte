@@ -1,18 +1,20 @@
 <script lang="ts">
-	// Text tabs (design §5, §9 Stats): a 2px accent underline marks the
-	// selected one. Two forms:
+	// Underline tabs (v0.11.0 design §5, §9; #355): the selected tab in the
+	// accent with a 2.5px accent underline and weight 700, the rest muted at
+	// 600, 44px high over a 1px --line rule; never pills. Two forms:
 	//   in-page tabs (no href): the APG tabs pattern — role tablist/tab/tabpanel,
 	//     automatic activation, roving tabindex, Left/Right (wrapping, mirrored
 	//     in right-to-left text), Home/End;
 	//   route tabs (every tab has href): a <nav> of links, the current one
 	//     aria-current="page" — links that navigate are not ARIA tabs.
 	//
-	// API: <Tabs label tabs bind:selected? onselect? panel? />
+	// API: <Tabs label tabs bind:selected? onselect? panel? fill? />
 	//   label     the tablist's / nav's accessible name (t(…))
 	//   tabs      { id, label, href? }[]
 	//   selected  bindable id of the selected tab
 	//   onselect  called with the id when the person selects a tab
 	//   panel     Snippet<[id]> rendered in the tabpanel (in-page form only)
+	//   fill      the tabs share the width equally (a view switch such as Progress's four views)
 	import { tick, type Snippet } from 'svelte';
 
 	type Tab = { id: string; label: string; href?: string };
@@ -21,13 +23,15 @@
 		tabs,
 		selected = $bindable(tabs[0]?.id ?? ''),
 		onselect,
-		panel
+		panel,
+		fill = false
 	}: {
 		label: string;
 		tabs: Tab[];
 		selected?: string;
 		onselect?: (id: string) => void;
 		panel?: Snippet<[string]>;
+		fill?: boolean;
 	} = $props();
 
 	const uid = $props.id();
@@ -61,7 +65,7 @@
 </script>
 
 {#if routes}
-	<nav class="tabs" aria-label={label}>
+	<nav class="tabs" class:fill aria-label={label}>
 		{#each tabs as tab (tab.id)}
 			<a
 				class="tab"
@@ -73,7 +77,7 @@
 		{/each}
 	</nav>
 {:else}
-	<div class="tabs" role="tablist" aria-label={label} bind:this={list}>
+	<div class="tabs" class:fill role="tablist" aria-label={label} bind:this={list}>
 		{#each tabs as tab (tab.id)}
 			{@const on = tab.id === selected}
 			<button
@@ -100,17 +104,29 @@
 	.tabs {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-5);
-		border-bottom: 1px solid var(--hair);
+		gap: 0 var(--space-5);
+		border-bottom: 1px solid var(--line);
+	}
+	.fill {
+		gap: 0;
+	}
+	.fill .tab {
+		flex: 1 1 0;
+		text-align: center;
 	}
 	.tab {
 		position: relative;
-		padding: var(--space-2) 0;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: var(--hit);
+		padding: 0;
 		border: 0;
 		background: none;
 		color: var(--readable-muted);
 		font: inherit;
-		font-weight: var(--weight-medium);
+		font-size: 0.9375rem;
+		font-weight: var(--weight-strong);
 		text-decoration: none;
 		cursor: pointer;
 		transition: color var(--motion-fast) var(--ease-standard);
@@ -120,18 +136,17 @@
 	}
 	.tab[aria-selected='true'],
 	.tab[aria-current='page'] {
-		color: var(--text);
-		font-weight: var(--weight-strong);
+		color: var(--reading-accent);
+		font-weight: var(--weight-bold);
 	}
-	/* The selected tab's underline sits on the row's hairline. */
+	/* The selected tab's underline sits on the row's rule. */
 	.tab[aria-selected='true']::after,
 	.tab[aria-current='page']::after {
 		content: '';
 		position: absolute;
 		inset-inline: 0;
 		bottom: -1px;
-		height: 2px;
-		border-radius: 1px;
+		height: 2.5px;
 		background: var(--accent);
 	}
 	.tab:focus-visible,

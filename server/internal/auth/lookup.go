@@ -6,11 +6,13 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+
+	"qinqin/internal/dbx"
 )
 
 // CountUsers counts every user row, disabled ones included (zero means the
 // instance has not been set up yet).
-func CountUsers(ctx context.Context, q querier) (int, error) {
+func CountUsers(ctx context.Context, q dbx.Querier) (int, error) {
 	var n int
 	err := q.QueryRowContext(ctx, `SELECT COUNT(*) FROM users`).Scan(&n)
 	return n, err
@@ -24,7 +26,7 @@ type ActiveUserInfo struct {
 
 // ActiveUser returns the name and admin flag of a user who is not
 // disabled; ErrUserNotFound for a disabled or unknown user.
-func ActiveUser(ctx context.Context, q querier, id int64) (ActiveUserInfo, error) {
+func ActiveUser(ctx context.Context, q dbx.Querier, id int64) (ActiveUserInfo, error) {
 	var u ActiveUserInfo
 	err := q.QueryRowContext(ctx, `SELECT admin, username FROM users WHERE id = ? AND disabled_at IS NULL`, id).Scan(&u.Admin, &u.Username)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -35,7 +37,7 @@ func ActiveUser(ctx context.Context, q querier, id int64) (ActiveUserInfo, error
 
 // Username returns the name of a user, disabled or not; ErrUserNotFound
 // for an unknown id.
-func Username(ctx context.Context, q querier, id int64) (string, error) {
+func Username(ctx context.Context, q dbx.Querier, id int64) (string, error) {
 	var name string
 	err := q.QueryRowContext(ctx, `SELECT username FROM users WHERE id = ?`, id).Scan(&name)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -46,7 +48,7 @@ func Username(ctx context.Context, q querier, id int64) (string, error) {
 
 // Disabled reports whether a user is disabled; ErrUserNotFound for an
 // unknown id.
-func Disabled(ctx context.Context, q querier, id int64) (bool, error) {
+func Disabled(ctx context.Context, q dbx.Querier, id int64) (bool, error) {
 	var disabled bool
 	err := q.QueryRowContext(ctx, `SELECT disabled_at IS NOT NULL FROM users WHERE id = ?`, id).Scan(&disabled)
 	if errors.Is(err, sql.ErrNoRows) {

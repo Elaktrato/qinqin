@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
-vi.mock('$lib/api/entryBases', () => ({ loadEntryBases: vi.fn() }));
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
+vi.mock('#lib/api/entryBases.ts', () => ({ loadEntryBases: vi.fn() }));
 
-import { getSchemeEntries, getSchemes } from '$lib/api/schemes';
-import { loadEntryBases } from '$lib/api/entryBases';
-import type { EntryBase, Scheme } from '$lib/api/types';
-import type { DrillAnswer } from '$lib/studycore/drills';
-import type { StudyCard } from '$lib/studycore/types';
-import { testContext } from '$lib/testing/context';
+import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
+import { loadEntryBases } from '#lib/api/entryBases.ts';
+import type { EntryBase, Scheme } from '#lib/api/types.ts';
+import type { DrillAnswer } from '#lib/studycore/drills.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
+import { testContext } from '#lib/testing/context.ts';
 import {
 	MAX_DECK_WORDS,
 	PAIR_WORDS,

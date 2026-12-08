@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { LookupResult } from '$lib/api/types';
+import type { LookupResult } from '#lib/api/types.ts';
 import { HOVER_GRACE_MS, HoverLookup, type HoverShown } from './hoverLookup';
 
 interface Deferred {

@@ -1,10 +1,10 @@
 // One answer of a drill round as a study event (docs/contracts/drills/), and what a finished round shows.
 
-import type { StudyEventBody } from '$lib/api/types';
-import { drillPayload } from '$lib/events/eventPayloads';
-import { newUlid } from '$lib/events/ulid';
-import { drillEventType } from '$lib/studycore/drills';
-import type { ReviewGrade } from '$lib/studycore/types';
+import type { StudyEventBody } from '#lib/api/types.ts';
+import { drillPayload } from '#lib/events/eventPayloads.ts';
+import { newUlid } from '#lib/events/ulid.ts';
+import { drillEventType } from '#lib/studycore/drills.ts';
+import type { ReviewGrade } from '#lib/studycore/types.ts';
 import type { RoundEntry } from './types';
 
 /**

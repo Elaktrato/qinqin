@@ -4,7 +4,7 @@
 // renders with Svelte elements, so no notice is ever parsed as HTML.
 // Anything that is not a well-formed https link (http:, javascript:,
 // data:, relative paths, unbalanced brackets) stays plain text.
-import { studyLang } from '$lib/i18n/lang';
+import { studyLang } from '#lib/i18n/lang.ts';
 
 export type NoticePart = { type: 'text'; text: string } | { type: 'link'; text: string; href: string };
 

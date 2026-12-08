@@ -3,11 +3,11 @@
 	// the installed components packs (#71) and the meanings from the dictionary's characters, so nothing new is
 	// bundled; a language or character without parts shows nothing. The meaning is text beside each part, never
 	// only a colour. Opt out: Settings > Study > Visual aids.
-	import { fetchCharacters } from '$lib/api/characters';
-	import { fetchComponents } from '$lib/api/components';
-	import { existingApp } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { glossLang, studyLang } from '$lib/i18n/lang';
+	import { fetchCharacters } from '#lib/api/characters.ts';
+	import { fetchComponents } from '#lib/api/components.ts';
+	import { existingApp } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { glossLang, studyLang } from '#lib/i18n/lang.ts';
 	import { loadAnatomy, type AnatomyPart } from './anatomy';
 	import { useVisualAids } from './useAids';
 

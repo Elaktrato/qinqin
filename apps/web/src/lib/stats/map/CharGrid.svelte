@@ -1,5 +1,5 @@
 <script module lang="ts">
-	import { nextBatchOwner } from '$lib/studycore/mapGrid';
+	import { nextBatchOwner } from '#lib/studycore/mapGrid.ts';
 
 	interface BatchJob {
 		order: number;
@@ -39,15 +39,15 @@
 
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import type { CellState } from '$lib/studycore/charGroups';
+	import { t } from '#lib/i18n/index.ts';
+	import type { CellState } from '#lib/studycore/charGroups.ts';
 	import {
 		STAGE_INFO,
 		columnCount,
 		gridMove,
 		renderedCount,
 		type TipRequest
-	} from '$lib/studycore/mapGrid';
+	} from '#lib/studycore/mapGrid.ts';
 
 	let {
 		sectionId,
@@ -203,7 +203,7 @@
 		const hit = cellAt(event.target);
 		if (hit === null) return;
 		// Touch has no hover: the first tap shows the popover, the second
-		// one on the same cell opens the entry.
+		// one on the same cell opens the character's stats (#399).
 		if (lastPointer === 'touch' && tipId !== cells[hit.index].char.i) {
 			event.preventDefault();
 			active = hit.index;
@@ -232,7 +232,7 @@
 >
 	{#each visible as cell, i (cell.char.i)}
 		<a
-			href="/entry/{cell.char.i}"
+			href="/entry/{cell.char.i}/stats"
 			class="cell st-{cell.stage}"
 			class:paused={cell.paused === true}
 			data-i={i}
@@ -240,148 +240,76 @@
 			aria-label={cell.paused === true
 				? t('stats.map.cellPaused', { char: cell.char.c, stage: STAGE_NAME[cell.stage] })
 				: t('stats.map.cell', { char: cell.char.c, stage: STAGE_NAME[cell.stage] })}
-			><span class="glyph">{cell.char.c}</span></a
+			><span class="glyph">{cell.char.c}</span><span class="bar" aria-hidden="true"></span></a
 		>
 	{/each}
 </div>
 
 <style>
-	/* The single-hue mastery ramp (design §9): stage 0 is an outline, then
-	   the accent at 14 / 32 / 58 / 100 %. Shape cues (the bottom bar's
-	   length and the learned tick) repeat the stage without colour. The
-	   glyph sits on a --panel tile: the ramp's mid-tones cannot carry text
-	   at 4.5:1, while --text on --panel is the theme contract's pair. */
+	/* The map's cells are stage marks (v0.11.0 design §6, the ProgressCharacters board; lib/ui/StageMark): the glyph
+	   in --text with a short bar under it in its stage colour from the shared stage module; New and Learning share
+	   the lighter bar; not studied is a muted glyph with no bar. The label says the stage in words. Ten columns on a
+	   phone, more on a wider screen. */
 	.grid {
-		--cell-size: 34px;
 		display: grid;
-		grid-template-columns: repeat(auto-fill, var(--cell-size));
-		gap: 4px;
-		padding: var(--space-1) 0 var(--space-2);
+		grid-template-columns: repeat(auto-fill, minmax(32px, 1fr));
+		row-gap: calc(var(--space-1) / 2);
+		padding: var(--space-1) 0 var(--space-1);
 	}
 
 	.cell {
-		--glyph-inset: 3px;
 		position: relative;
 		display: flex;
+		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		width: var(--cell-size);
-		height: var(--cell-size);
-		box-sizing: border-box;
-		border: 1px solid transparent;
-		border-radius: calc(var(--radius) * 0.5);
-		font-size: 18px;
+		gap: calc(var(--space-1) / 2);
+		height: 34px;
+		color: var(--text);
+		font-size: var(--font-size-l);
 		line-height: 1;
 		text-decoration: none;
 	}
 
-	/* The contrast-backed glyph: a panel tile inside the tinted cell. */
 	.glyph {
-		position: absolute;
-		inset: var(--glyph-inset);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		border-radius: calc(var(--radius) * 0.35);
-		background: var(--panel);
+		line-height: 1;
 	}
 
-	/* Every reviewed card behind the cell is suspended (#302): a dashed
-	   edge on the glyph tile; the tip and the label say it in words. */
+	.bar {
+		width: 14px;
+		height: 3px;
+		border-radius: calc(var(--radius) * 0.2);
+		background: transparent;
+	}
+
+	.st-none {
+		color: var(--readable-muted);
+	}
+	.st-new .bar,
+	.st-learning .bar {
+		background: var(--stage-learning);
+	}
+	.st-young .bar {
+		background: var(--stage-young);
+	}
+	.st-mature .bar {
+		background: var(--stage-mature);
+	}
+	.st-mastered .bar {
+		background: var(--stage-mastered);
+	}
+
+	/* Every reviewed card behind the cell is suspended (#302): a dashed edge round the glyph; the tip and the label
+	   say it in words. */
 	.cell.paused .glyph {
 		outline: 1px dashed var(--muted);
-		outline-offset: -2px;
+		outline-offset: 2px;
 	}
 
 	.cell:focus-visible {
 		outline: var(--focus-ring);
 		outline-offset: var(--focus-ring-offset);
-		z-index: 1;
-	}
-
-	/* Not studied: an outline, no fill. --muted is the ≥ 3:1 edge every
-	   built-in theme carries (--line is 1.33-2.79 on the panel in 14 of 15;
-	   Dracula's 3.03 line is the exception). */
-	.st-unknown {
-		background: transparent;
-		box-shadow: inset 0 0 0 1px var(--muted);
-		color: var(--text);
-	}
-
-	.st-unknown .glyph {
-		background: transparent;
-	}
-
-	.st-fresh {
-		background: var(--mastery-1);
-		color: var(--text);
-	}
-
-	.st-learning {
-		background: var(--mastery-2);
-		color: var(--text);
-	}
-
-	.st-mature {
-		background: var(--mastery-3);
-		color: var(--text);
-	}
-
-	.st-learned {
-		background: var(--mastery-4);
-		color: var(--text);
-	}
-
-	/* Started but not learned: a bar on the glyph's panel tile whose length
-	   grows with the band (a quarter, a half, three quarters), so fresh,
-	   learning and mature differ from each other and from "not studied"
-	   without colour. */
-	.st-fresh::after,
-	.st-learning::after,
-	.st-mature::after {
-		content: '';
-		position: absolute;
-		left: calc(var(--glyph-inset) + 0.2rem);
-		bottom: calc(var(--glyph-inset) + 0.18rem);
-		width: calc((100% - 2 * var(--glyph-inset) - 0.4rem) * 0.25);
-		height: 0.16rem;
-		border-radius: 0.1rem;
-		background: currentColor;
-	}
-
-	.st-learning::after {
-		width: calc((100% - 2 * var(--glyph-inset) - 0.4rem) * 0.5);
-	}
-
-	.st-mature::after {
-		width: calc((100% - 2 * var(--glyph-inset) - 0.4rem) * 0.75);
-	}
-
-	/* Learned: a corner tick on the panel tile, so the band does not rely on
-	   colour alone. --text on --panel is the same ≥ 4.5:1 pair as the glyph;
-	   the check is a --panel notch in the tick. */
-	.st-learned::after {
-		content: '';
-		position: absolute;
-		top: var(--glyph-inset);
-		right: var(--glyph-inset);
-		width: 0.7rem;
-		height: 0.7rem;
-		border-top-right-radius: 0.25rem;
-		background: var(--text);
-		clip-path: polygon(0 0, 100% 0, 100% 100%);
-	}
-
-	.st-learned::before {
-		content: '';
-		position: absolute;
-		top: calc(var(--glyph-inset) + 0.08rem);
-		right: calc(var(--glyph-inset) + 0.06rem);
-		width: 0.18rem;
-		height: 0.3rem;
-		border: solid var(--panel);
-		border-width: 0 0.1rem 0.1rem 0;
-		transform: rotate(45deg);
+		border-radius: calc(var(--radius) * 0.5);
 		z-index: 1;
 	}
 
@@ -392,79 +320,57 @@
 	@keyframes flash {
 		0%,
 		40% {
-			box-shadow: 0 0 0 4px var(--focus-colour);
+			background: var(--selected-wash);
 		}
 		100% {
-			box-shadow: 0 0 0 0 transparent;
+			background: transparent;
 		}
 	}
 
-	@media (max-width: 719px) {
-		.grid {
-			--cell-size: 30px;
-		}
-		.cell {
-			font-size: 16px;
-		}
-	}
-
-	/* A coarse pointer keeps the 30/34 px visual but gives each cell the
-	   app's --hit (2.75rem) target through the glyph's invisible overlay. */
+	/* A coarse pointer keeps the 34px look and gives each cell the app's --hit target. */
 	@media (pointer: coarse) {
-		.glyph::before {
+		.cell::before {
 			content: '';
 			position: absolute;
-			inset: calc((var(--cell-size) - 2 * var(--glyph-inset) - var(--hit)) / 2);
+			inset: calc((34px - var(--hit)) / 2) 0;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
 		.cell:global(.flash) {
 			animation: none;
-			box-shadow: 0 0 0 3px var(--focus-colour);
+			background: var(--selected-wash);
 		}
 	}
 
-	/* Forced colours: fills carry no meaning; the border style does (a
-	   shape cue per stage), and the glyph stays CanvasText. */
+	/* Forced colours: the bar's length per stage repeats it without colour. */
 	@media (forced-colors: active) {
 		.cell {
-			background: Canvas;
 			color: CanvasText;
-			border-color: CanvasText;
-			box-shadow: none;
 		}
-		.glyph {
+		.bar {
 			background: transparent;
 		}
-		.st-unknown {
-			border-style: dotted;
-			border-width: 1px;
-		}
-		.st-fresh {
-			border-style: dashed;
-			border-width: 1px;
-		}
-		.st-learning {
-			border-style: solid;
-			border-width: 1px;
-		}
-		.st-mature {
-			border-style: solid;
-			border-width: 2px;
-		}
-		.st-learned {
-			border-style: double;
-			border-width: 3px;
-		}
-		.st-fresh::after,
-		.st-learning::after,
-		.st-mature::after,
-		.st-learned::after {
+		.st-new .bar {
+			width: 4px;
 			background: CanvasText;
 		}
-		.st-learned::before {
-			border-color: Canvas;
+		.st-learning .bar {
+			width: 7px;
+			background: CanvasText;
+		}
+		.st-young .bar {
+			width: 10px;
+			background: CanvasText;
+		}
+		.st-mature .bar {
+			width: 14px;
+			background: CanvasText;
+		}
+		.st-mastered .bar {
+			width: 18px;
+			height: 4px;
+			background: CanvasText;
 		}
 	}
 </style>

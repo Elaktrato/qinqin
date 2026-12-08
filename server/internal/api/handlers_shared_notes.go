@@ -4,9 +4,13 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"strconv"
 
+	"qinqin/internal/lexicon"
+	"qinqin/internal/notify"
 	"qinqin/internal/permissions"
 	"qinqin/internal/sharednotes"
+	"qinqin/internal/workspaces"
 )
 
 // Shared mnemonics and notes on entries (#332, docs/contracts/shared-notes/):
@@ -50,20 +54,25 @@ type sharedNoteBody struct {
 	Text      *string `json:"text"`
 	Language  *string `json:"language"`
 	GroupID   *int64  `json:"groupId"`
+	AllGroups bool    `json:"allGroups"`
 	Anonymous bool    `json:"anonymous"`
 }
 
 // readNoteInput reads a strict note body; text and language are required.
 func readNoteInput(w http.ResponseWriter, r *http.Request) (sharednotes.Input, bool) {
 	var in sharedNoteBody
-	if !readShareBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxShareBody, true) {
 		return sharednotes.Input{}, false
 	}
 	if in.Text == nil || in.Language == nil {
 		writeError(w, http.StatusBadRequest, "bad_request", "text and language are required.")
 		return sharednotes.Input{}, false
 	}
-	return sharednotes.Input{Text: *in.Text, Language: *in.Language, GroupID: in.GroupID, Anonymous: in.Anonymous}, true
+	if in.AllGroups && in.GroupID != nil {
+		writeError(w, http.StatusBadRequest, "bad_request", "allGroups and groupId exclude each other.")
+		return sharednotes.Input{}, false
+	}
+	return sharednotes.Input{Text: *in.Text, Language: *in.Language, GroupID: in.GroupID, AllGroups: in.AllGroups, Anonymous: in.Anonymous}, true
 }
 
 // noteAuthors is the list's reach decision per author after blockedPeers,
@@ -95,11 +104,8 @@ func (a *noteAuthors) keep(author int64) bool {
 
 // handleSharedNotes serves GET /api/entries/{id}/shared-notes: {notes: [...]}
 // the caller sees on the entry, most votes first, then newest.
-func (s *server) handleSharedNotes(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleSharedNotes(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	e, ok := s.entryFromPath(w, r)
 	if !ok {
 		return
@@ -109,7 +115,7 @@ func (s *server) handleSharedNotes(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r)
 		return
 	}
-	authors := &noteAuthors{s: s, r: r, me: u.ID, blocked: blocked, seen: map[int64]bool{}}
+	authors := &noteAuthors{s: s.server, r: r, me: u.ID, blocked: blocked, seen: map[int64]bool{}}
 	notes, err := s.sharedNotesStore().List(r.Context(), u.ID, e.ID, authors.keep)
 	if err == nil {
 		err = authors.failed
@@ -122,13 +128,10 @@ func (s *server) handleSharedNotes(w http.ResponseWriter, r *http.Request) {
 }
 
 // handlePublishSharedNote serves POST /api/entries/{id}/shared-notes {text,
-// language, groupId?, anonymous}: 201 with the note. Nobody is reached here:
+// language, groupId?, allGroups?, anonymous}: 201 with the note. Nobody is reached here:
 // every reader's list checks reach (the guard's check is blockedPeers).
-func (s *server) handlePublishSharedNote(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handlePublishSharedNote(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	e, ok := s.entryFromPath(w, r)
 	if !ok {
 		return
@@ -154,11 +157,8 @@ func (s *server) handlePublishSharedNote(w http.ResponseWriter, r *http.Request)
 
 // handleUpdateSharedNote serves PUT /api/shared-notes/{id}: the caller's own
 // note changed (another's or none: 404).
-func (s *server) handleUpdateSharedNote(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleUpdateSharedNote(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "note")
 	if !ok {
 		return
@@ -176,11 +176,8 @@ func (s *server) handleUpdateSharedNote(w http.ResponseWriter, r *http.Request) 
 }
 
 // handleWithdrawSharedNote serves DELETE /api/shared-notes/{id}: 204.
-func (s *server) handleWithdrawSharedNote(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleWithdrawSharedNote(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "note")
 	if !ok {
 		return
@@ -195,11 +192,8 @@ func (s *server) handleWithdrawSharedNote(w http.ResponseWriter, r *http.Request
 // handleVoteSharedNote serves PUT /api/shared-notes/{id}/vote {voted}:
 // {votes, voted}. A note out of the caller's sight or reach is 404; their
 // own is 422.
-func (s *server) handleVoteSharedNote(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleVoteSharedNote(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "note")
 	if !ok {
 		return
@@ -207,7 +201,7 @@ func (s *server) handleVoteSharedNote(w http.ResponseWriter, r *http.Request) {
 	var in struct {
 		Voted *bool `json:"voted"`
 	}
-	if !readShareBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxShareBody, true) {
 		return
 	}
 	if in.Voted == nil {
@@ -239,5 +233,50 @@ func (s *server) handleVoteSharedNote(w http.ResponseWriter, r *http.Request) {
 		sharedNoteFail(w, r, err)
 		return
 	}
+	if *in.Voted && voted && !n.Mine {
+		// The inbox (#365): the note's author sees the votes, never who cast them.
+		word := ""
+		if es, err := (lexicon.Store{DB: s.db}).GetMany(r.Context(), []int64{n.EntryID}); err == nil && len(es) == 1 {
+			word = es[0].Headword()
+		}
+		s.inboxAdd(r.Context(), n.AuthorID(), notify.Event{Kind: notify.Upvote, Ref: n.EntryID, Subject: word,
+			Key: "upvote:" + strconv.FormatInt(n.ID, 10), Count: votes})
+	}
 	writeJSON(w, http.StatusOK, map[string]any{"votes": votes, "voted": voted})
+}
+
+// handleNotesForWords serves GET /api/shared-notes?workspace=<id>: {notes},
+// the notes other people shared on the entries of the caller's cards in one
+// of their workspaces (#364 part 2, the Shared tab's "Mnemonics for your
+// words"), each with the word as the caller's card writes it; authors out of
+// reach (noteReach) are left out. Another person's workspace is 404.
+func (s *socialAPI) handleNotesForWords(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
+	ws, err := strconv.ParseInt(r.URL.Query().Get("workspace"), 10, 64)
+	if err != nil || ws <= 0 {
+		writeError(w, http.StatusBadRequest, "bad_request", "workspace must be a workspace id.")
+		return
+	}
+	if _, err := workspaces.Language(r.Context(), s.db, u.ID, ws); errors.Is(err, workspaces.ErrNotFound) {
+		writeError(w, http.StatusNotFound, "workspace_not_found", "No such workspace.")
+		return
+	} else if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	blocked, err := s.blockedPeers(r, u)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	authors := &noteAuthors{s: s.server, r: r, me: u.ID, blocked: blocked, seen: map[int64]bool{}}
+	notes, err := s.sharedNotesStore().ForWords(r.Context(), u.ID, ws, authors.keep)
+	if err == nil {
+		err = authors.failed
+	}
+	if err != nil {
+		sharedNoteFail(w, r, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"notes": notes})
 }

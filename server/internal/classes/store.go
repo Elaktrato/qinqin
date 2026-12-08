@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"qinqin/internal/courses"
+	"qinqin/internal/dbx"
 )
 
 // Store reads and writes the assignments of one database.
@@ -59,11 +60,6 @@ type Student struct {
 	DoneCount int     `json:"doneCount"`
 }
 
-type queryer interface {
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}
-
 const columns = `a.id, a.group_id, a.kind, a.target, a.note, a.due_date, a.created_at`
 
 // byDue orders by due date (none last), then by id.
@@ -95,7 +91,7 @@ func scanAll(rows *sql.Rows, withGroup bool) ([]Assignment, error) {
 
 // resolver finds targets' titles, parsing each course once.
 type resolver struct {
-	q       queryer
+	q       dbx.Querier
 	courses map[string]*courses.Course
 }
 

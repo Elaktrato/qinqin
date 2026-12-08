@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import api from '../../../../../docs/contracts/corrections/api.json';
 import rules from '../../../../../docs/contracts/corrections/rules.json';
-import { CORRECTION_KINDS, type Correction } from '$lib/api/corrections';
-import type { SenseGroup } from '$lib/api/types';
+import { CORRECTION_KINDS, type Correction } from '#lib/api/corrections.ts';
+import type { SenseGroup } from '#lib/api/types.ts';
 import { buildPatch, CORRECTION_LIMITS, entryLicense, licenseFor, senseChoices, valueText } from './corrections';
 
 // docs/contracts/corrections/ (replayed by Go too): kinds, limits, the licence; every answer has exactly the

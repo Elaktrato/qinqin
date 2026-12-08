@@ -5,10 +5,10 @@
 	// one joins the entry's examples (onkept). Logic: examples.ts; routes:
 	// $lib/api/examples.ts; contract: docs/contracts/examples/.
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { Button, Select } from '$lib/ui';
-	import { studyLang, readingLang, glossLang } from '$lib/i18n/lang';
-	import { getAiStatus } from '$lib/api/ai';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Select } from '#lib/ui/index.ts';
+	import { studyLang, readingLang, glossLang } from '#lib/i18n/lang.ts';
+	import { getAiStatus } from '#lib/api/ai.ts';
 	import {
 		discardExample,
 		EXAMPLE_LEVELS,
@@ -19,14 +19,15 @@
 		type ExampleLevel,
 		type ExamplesView,
 		type ReportReason
-	} from '$lib/api/examples';
-	import type { Sentence } from '$lib/api/types';
-	import { useSession } from '$lib/context/context';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { loadProviderNames } from '$lib/features/journal/providerNames';
-	import { newUlid } from '$lib/events/ulid';
+	} from '#lib/api/examples.ts';
+	import type { Sentence } from '#lib/api/types.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { loadProviderNames } from '#lib/features/journal/providerNames.ts';
+	import { newUlid } from '#lib/events/ulid.ts';
 	import ExampleActions from './ExampleActions.svelte';
 	import { aiLabel, generatedText, generateErrorText, levelLabel, needsExamples, runGenerate } from './examples';
+	import SectionHeading from '#lib/ui/SectionHeading.svelte';
 
 	let {
 		entry,
@@ -160,7 +161,7 @@
 
 {#if shown}
 	<section class="ai-examples" aria-labelledby="ai-examples-heading">
-		<h2 id="ai-examples-heading" tabindex="-1">{t('entry.examples.heading')}</h2>
+		<SectionHeading id="ai-examples-heading" focusable text={t('entry.examples.heading')} />
 		{#if drafts.length === 0}<p class="intro">{t('entry.examples.intro')}</p>{/if}
 		{#if available === false && denied}
 			<p class="hint">{t('groups.permissions.off.aiOwnKey')}</p>
@@ -200,14 +201,12 @@
 		gap: var(--space-2);
 	}
 
-	.ai-examples h2,
 	.ai-examples h3,
 	.ai-examples p,
 	.ai-examples ul {
 		margin: 0;
 	}
 
-	.ai-examples h2,
 	.ai-examples h3 {
 		font-size: var(--font-size-label);
 		font-weight: var(--weight-medium);

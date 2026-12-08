@@ -12,11 +12,11 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
-import { expect, test } from '../support/fixtures';
+import { expect, test, type Learner } from '../support/fixtures';
 import { PHONE, expectNoSidewaysScroll, sidewaysOverflow } from '../support/layout';
 import { addBook, addBookChapters, addCards, putRow } from '../support/study';
-import { ulid } from '../support/api';
-import { interfaceLang, msg, msgPattern } from '../support/messages';
+import { ulid, signInPage } from '../support/api';
+import { interfaceLang, msg, msgPattern, startButton } from '../support/messages';
 import { fakeVoice } from '../support/voice';
 import { ADMIN } from '../support/build';
 
@@ -24,10 +24,10 @@ test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 // Many pages per test: a longer hang backstop than the suite's 60 s.
 test.describe.configure({ timeout: 120_000 });
 
-/** The learner's Settings tabs (lib/settings/tabs.ts; Admin is the administrator's; Data holds one's own dictionaries, #318). */
-const LEARNER_TABS = ['workspaces', 'layout', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account', 'privacy', 'data'];
-/** The Admin tab's sections (ADMIN_SECTIONS in lib/settings/tabs.ts). */
-const ADMIN_SECTIONS = ['dashboard', 'users', 'groups', 'announcements', 'reports', 'invites', 'signups', 'email', 'security', 'signin', 'backup', 'storage', 'health', 'updates', 'maintenance'];
+/** The learner's Settings screens (lib/settings/tabs.ts SETTINGS_SCREENS; Admin is the administrator's; the dictionary page needs an id). */
+const LEARNER_TABS = ['account', 'password', 'twostep', 'tokens', 'signin', 'files', 'yourdata', 'privacy', 'study', 'known', 'timeoff', 'scheduling', 'studymore', 'display', 'aids', 'sound', 'features', 'ai', 'appearance', 'access', 'layout', 'notifications', 'keyboard', 'workspaces', 'data', 'dictionary-add', 'about'];
+/** The admin area's pages (ADMIN_SECTIONS in lib/admin/sections.ts, #367; '' is the home; user needs an id). */
+const ADMIN_SECTIONS = ['', 'dashboard', 'audit', 'users', 'user-new', 'overview', 'roles', 'groups', 'signups', 'security', 'signin', 'email', 'backup', 'updates', 'health', 'defaults', 'storage', 'reports', 'announcements', 'inactivity', 'languages', 'ai'];
 
 /** A run of 120 characters with no break opportunity. */
 const LONG = 'x'.repeat(120);
@@ -49,7 +49,10 @@ async function check(page: Page, path: string): Promise<void> {
 	});
 }
 
-test('every main page fits a 360 px phone', async ({ page, learner }) => {
+type MainIds = { bookId: number; entry: number; verticalBook: number };
+
+/** The cards and books the main pages are checked with (fresh for every group). */
+async function seedMainPages(learner: Learner): Promise<MainIds> {
 	await addCards(learner, 'ja', [
 		{ kind: 'vocab', written: '学校', reviewedDaysAgo: 3 },
 		{ kind: 'reverse', written: '学校' },
@@ -67,66 +70,133 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 		{ rtl: true }
 	);
 
-	const paths = [
-		'/',
-		'/flashcards',
-		'/flashcards/cards',
-		// Shared decks (#142): the browse list, the deck file import and the publish link.
-		'/flashcards/shared',
-		'/study',
-		'/study/scheduling',
-		'/study/advanced',
-		'/reader',
-		`/reader/book/${bookId}/0`,
-		// A saved sentence's link (#280): the reader opened at a word.
-		`/reader/book/${bookId}/0?at=1:0-1`,
-		`/reader/book/${verticalBook}/0`,
-		'/reader/sources',
-		'/search',
-		`/search?q=${encodeURIComponent('学校')}`,
-		// The handwriting lookup (#70): the pad and, without a strokes pack on the e2e server, the no-data note.
-		'/search/draw',
-		`/entry/${entry}`,
-		// Your dictionary correction suggestions (#333).
-		'/corrections',
-		'/lookups',
-		'/journal',
-		'/grammar',
-		'/grammar/review',
-		'/notebook',
-		'/notebook/practise',
-		'/plan',
-		'/groups',
-		'/friends',
-		'/challenges',
-		'/shared-journal',
-		'/announcements',
-		'/assignments',
-		'/scripts',
-		'/practice',
-		'/practice/conjugation',
-		'/practice/measure-words',
-		'/practice/counters',
-		'/practice/counter-readings',
-		'/practice/look-alikes',
-		'/practice/translation/new',
-		'/stats',
-		'/stats/week',
-		'/stats/characters',
-		'/courses',
-		'/courses/e2e-zh-course',
-		'/courses/play/e2e-zh-course/first/words-1',
-		'/courses/play/e2e-zh-course/first/test',
-		'/courses/play/e2e-zh-course/section/level-1/exam',
-		'/courses/play/e2e-zh-course/section/level-1/placement',
-		'/sources',
-		'/account/password',
-		...LEARNER_TABS.map((tab) => `/settings?tab=${tab}`),
-		// The theme editor (#311): the preview on top, the controls below.
-		'/settings/themes'
-	];
-	for (const path of paths) await check(page, path);
-});
+	return { bookId, entry, verticalBook };
+}
+
+// Every main page, in groups: one test per group, so each group has its own time budget (one test for all of them
+// outgrew 120 s on a busy runner). The pages and the checks are the same as when they were one test.
+const MAIN_PAGE_GROUPS: [string, (ids: MainIds, learner: Learner) => string[]][] = [
+	[
+		'home, setup, decks and study',
+		({ bookId, entry, verticalBook }, learner) => [
+			'/',
+			// Setup (#368): step 1 (the language tiles and the app language) and step 4 (the feature switches).
+			'/setup',
+			`/setup?step=4&ws=${learner.workspaces.zh}`,
+			'/flashcards',
+			'/flashcards/cards',
+			// Ready-made decks (#360).
+			'/flashcards/ready',
+			// Shared decks (#142): the browse list, the deck file import and the publish link.
+			'/flashcards/shared',
+			// The Anki import (#60).
+			'/flashcards/anki',
+			'/study',
+			'/study/scheduling',
+			'/study/advanced',
+		]
+	],
+	[
+		'Read, search and the dictionary',
+		({ bookId, entry, verticalBook }, learner) => [
+			'/reader',
+			`/reader/book/${bookId}/0`,
+			// A saved sentence's link (#280): the reader opened at a word.
+			`/reader/book/${bookId}/0?at=1:0-1`,
+			`/reader/book/${verticalBook}/0`,
+			'/reader/sources',
+			'/search',
+			`/search?q=${encodeURIComponent('学校')}`,
+			// The handwriting lookup (#70): the pad and, without a strokes pack on the e2e server, the no-data note.
+			'/search/draw',
+			`/entry/${entry}`,
+			// Your dictionary correction suggestions (#333).
+			'/corrections',
+			'/lookups',
+		]
+	],
+	[
+		'journal, grammar, notebook and plan',
+		({ bookId, entry, verticalBook }, learner) => [
+			'/journal',
+			'/grammar',
+			'/grammar/review',
+			'/notebook',
+			'/notebook/practise',
+			'/plan',
+		]
+	],
+	[
+		'Community, profiles and the inbox',
+		({ bookId, entry, verticalBook }, learner) => [
+			// The Community place (#356).
+			'/community',
+			'/groups',
+			'/friends',
+			// The Community place's tabs and profiles (#364).
+			'/community?tab=shared',
+			'/community/add-friend',
+			'/community/sharing',
+			'/profile',
+			'/profile/edit',
+			'/profile/privacy',
+			'/profile/preview?as=friend',
+			// The inbox (#365).
+			'/notifications',
+			'/challenges',
+			'/shared-journal',
+			'/announcements',
+			'/assignments',
+		]
+	],
+	[
+		'scripts and practice',
+		({ bookId, entry, verticalBook }, learner) => [
+			'/scripts',
+			'/practice',
+			'/practice/conjugation',
+			'/practice/measure-words',
+			'/practice/counters',
+			'/practice/counter-readings',
+			'/practice/look-alikes',
+			'/practice/translation/new',
+		]
+	],
+	[
+		'Progress, courses and sources',
+		({ bookId, entry, verticalBook }, learner) => [
+			'/stats',
+			'/stats/week',
+			'/stats/goals',
+			'/stats/milestones',
+			'/stats/characters',
+			'/stats/forecast',
+			'/courses',
+			'/courses/e2e-zh-course',
+			'/courses/play/e2e-zh-course/first/words-1',
+			'/courses/play/e2e-zh-course/first/test',
+			'/courses/play/e2e-zh-course/section/level-1/exam',
+			'/courses/play/e2e-zh-course/section/level-1/placement',
+			'/sources',
+		]
+	],
+	[
+		'Settings',
+		({ bookId, entry, verticalBook }, learner) => [
+			'/account/password',
+			...LEARNER_TABS.map((tab) => `/settings?tab=${tab}`),
+			// The theme editor (#311): the preview on top, the controls below.
+			'/settings/themes'
+		]
+	]
+];
+
+for (const [name, pagesOf] of MAIN_PAGE_GROUPS) {
+	test(`every main page fits a 360 px phone: ${name}`, async ({ page, learner }) => {
+		const ids = await seedMainPages(learner);
+		for (const path of pagesOf(ids, learner)) await check(page, path);
+	});
+}
 
 test('the search in your own texts fits a 360 px phone: a long title, a long snippet, the filter (#308)', async ({ page, learner }) => {
 	const ws = learner.workspaces.ja;
@@ -139,7 +209,8 @@ test('the search in your own texts fits a 360 px phone: a long title, a long sni
 		source: 'typed'
 	});
 	await addBook(learner, 'ja', `${LONG}の本`, [`${long}学校${long}`]);
-	const path = `/search?q=${encodeURIComponent('学校')}`;
+	// Your own texts are the Dictionary's My notes tab (#361).
+	const path = `/search?q=${encodeURIComponent('学校')}&kind=notes`;
 	await check(page, path);
 	await expect(page.getByTestId('own-results').locator('mark').first()).toBeVisible();
 	await expectNoSidewaysScroll(page, `${path} own results`);
@@ -175,27 +246,27 @@ test('the tone-pair drill fits a 360 px phone (#180)', async ({ page, learner })
 
 test('the text import fits a 360 px phone: each tab, the confirm step with a long title, the imported line (#69)', async ({ page, learner }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
-	await open(page, '/reader');
+	await open(page, '/reader/import');
 	for (const tab of ['reader.import.tab.file', 'reader.import.tab.url', 'reader.import.tab.paste']) {
 		await page.getByRole('tab', { name: msg(tab) }).click();
-		await expectNoSidewaysScroll(page, `/reader ${tab}`);
+		await expectNoSidewaysScroll(page, `/reader/import ${tab}`);
 	}
 	const long = 'とても長い題名の最初の行'.repeat(12);
 	await page.getByLabel(msg('reader.import.textLabel'), { exact: true }).fill(`${long}\n第一章\n水を飲みます。\n第二章\n本を読みます。`);
 	await page.getByRole('button', { name: msg('reader.import.next') }).click();
 	const confirm = page.getByRole('region', { name: msg('reader.import.confirmHeading') });
 	await expect(confirm.getByRole('button', { name: msg('reader.import.import') })).toBeVisible();
-	await expectNoSidewaysScroll(page, '/reader import confirm');
+	await expectNoSidewaysScroll(page, '/reader/import confirm');
 	await confirm.getByRole('button', { name: msg('reader.import.import') }).click();
 	await expect(page.getByRole('link', { name: msg('reader.import.read') })).toBeVisible();
-	await expectNoSidewaysScroll(page, '/reader imported');
+	await expectNoSidewaysScroll(page, '/reader/import imported');
 });
 
 test('Home and the roadmap with a course fit a 360 px phone: the start card, the widget, the graduation guide (#225)', async ({ page, learner }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
 	// A fresh Chinese workspace: the start card and the widget.
 	await check(page, '/');
-	await expect(page.getByTestId('course-start-offer')).toBeVisible();
+	await expect(page.getByTestId('start-offer')).toBeVisible();
 	await expect(page.getByTestId('course-widget')).toBeVisible();
 	// The last exam passed: the course is done, the roadmap shows what comes next and Home says so.
 	await learner.api.post('/api/events/batch', {
@@ -252,7 +323,7 @@ test('a Read the sentence card and the entry page that makes one fit a 360 px ph
 	await check(page, `/entry/${entry}`);
 	await test.step('/study/session with a Read the sentence card', async () => {
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+		await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
 		await page.getByRole('button', { name: msg('flashcards.read.showMeaning') }).click();
 		await expect(page.getByText(LONG)).toBeVisible();
 		await expectNoSidewaysScroll(page, '/study/session (Read the sentence, back)');
@@ -273,7 +344,7 @@ test('a listening card without a sound, its answer and the deck switches fit a 3
 	await check(page, '/flashcards/deck/general/settings');
 	await test.step('/study/session with a listening card', async () => {
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+		await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
 		await expect(page.getByRole('button', { name: msg('flashcards.listening.skip') })).toBeVisible();
 		await expectNoSidewaysScroll(page, '/study/session (listening, no sound)');
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
@@ -296,7 +367,7 @@ test('a dictation card, its marked answer and its settings fit a 360 px phone (#
 	);
 	await test.step('/study/session with a dictation card', async () => {
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+		await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
 		const field = page.getByRole('textbox', { name: msg('flashcards.dictation.field') });
 		await expect(field).toBeVisible();
 		await expect(page.getByRole('button', { name: msg('flashcards.dictation.slower') })).toBeVisible();
@@ -306,10 +377,10 @@ test('a dictation card, its marked answer and its settings fit a 360 px phone (#
 		await expect(page.getByTestId('dictation-marks')).toBeVisible();
 		await expectNoSidewaysScroll(page, '/study/session (dictation, marked answer)');
 	});
-	await test.step('Settings > Study > Dictation', async () => {
-		await open(page, '/settings?tab=study');
+	await test.step('Settings > More study options > Dictation', async () => {
+		await open(page, '/settings?tab=studymore');
 		await expect(page.getByRole('heading', { name: msg('settings.dictation.title') })).toBeVisible();
-		await expectNoSidewaysScroll(page, '/settings study (dictation)');
+		await expectNoSidewaysScroll(page, '/settings studymore (dictation)');
 	});
 });
 
@@ -324,7 +395,7 @@ test('a suspended word fits a 360 px phone: the entry page, the decks, the card 
 	await page.getByRole('button', { name: msg('entry.study.suspendLabel') }).click();
 	await expect(page.getByRole('button', { name: msg('entry.study.unsuspend') })).toBeVisible();
 	await expectNoSidewaysScroll(page, `/entry/${entry} (suspended)`);
-	for (const path of ['/flashcards', '/flashcards/deck/general', '/stats']) await check(page, path);
+	for (const path of ['/flashcards', '/flashcards/deck/general', `/flashcards/deck/general/word/${entry}`, '/stats']) await check(page, path);
 	await test.step('/flashcards/cards: the filter sheet, a selection with its bulk bar, the card panel', async () => {
 		await open(page, '/flashcards/cards');
 		await page.getByRole('button', { name: msg('flashcards.browse.filters'), exact: true }).click();
@@ -343,15 +414,17 @@ test('a suspended word fits a 360 px phone: the entry page, the decks, the card 
 		// The export dialog (#141) with the Anki choice and its notes.
 		await page.getByRole('button', { name: msg('flashcards.browse.export.open') }).click();
 		const exportDialog = page.getByRole('dialog', { name: msg('flashcards.browse.export.title', { count: 3 }) });
-		await exportDialog.locator('[data-export-format="apkg"]').check();
-		await exportDialog.locator('[data-export-scheduling]').check();
+		await exportDialog.getByRole('radio', { name: new RegExp(msg('flashcards.browse.export.apkg').replace(/[().]/g, '\\$&')) }).click();
+		await exportDialog.getByRole('switch', { name: new RegExp(msg('flashcards.browse.export.scheduling')) }).click();
 		await expectNoSidewaysScroll(page, '/flashcards/cards (export dialog)');
 		await page.keyboard.press('Escape');
 	});
-	await test.step('/study/session with Suspend and Back on a suspended card', async () => {
+	await test.step('/study/session with the card menu, Suspend and Back on a suspended card', async () => {
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
-		await page.getByRole('button', { name: msg('study.session.suspendLabel') }).click();
+		await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
+		await page.getByRole('button', { name: msg('study.menu.open') }).click();
+		await expectNoSidewaysScroll(page, '/study/session (the card menu)');
+		await page.getByRole('button', { name: new RegExp(`^${msg('study.menu.suspend')}`) }).click();
 		await expectNoSidewaysScroll(page, '/study/session (after Suspend)');
 		await page.getByRole('button', { name: msg('study.session.regrade.backLabel') }).click();
 		await expect(page.getByRole('button', { name: msg('study.session.unsuspend') })).toBeVisible();
@@ -372,7 +445,7 @@ test('a new leech fits a 360 px phone: the note in the session, the summary, the
 	await learner.api.post('/api/sync/push', { events });
 	await test.step('/study/session: the leech note, then the summary', async () => {
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+		await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
 		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.again')}[,、]`) }).click();
 		await expect(page.locator('[data-leech-note]')).toHaveText(msg('study.session.leech.tagged', { count: 8 }));
@@ -380,7 +453,7 @@ test('a new leech fits a 360 px phone: the note in the session, the summary, the
 		// The re-show of the Again, then the summary with the leech line.
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
 		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.good')}[,、]`) }).click();
-		await expect(page.locator('[data-new-leeches]')).toContainText(msg('study.session.leech.summary', { count: 1 }));
+		await expect(page.locator('[data-new-leeches]')).toContainText(msg('study.done.leeches', { count: 1 }));
 		await expectNoSidewaysScroll(page, '/study/session (summary with a new leech)');
 	});
 	await test.step('/flashcards/cards?leech=1 with the filter sheet', async () => {
@@ -395,14 +468,14 @@ test('a new leech fits a 360 px phone: the note in the session, the summary, the
 			.toEqual(['leech']);
 		await open(page, '/flashcards/cards?leech=1');
 		await page.getByRole('button', { name: msg('flashcards.browse.filtersCount', { count: 1 }), exact: true }).click();
-		await expect(page.getByLabel(msg('flashcards.browse.filter.leech'))).toBeChecked();
+		await expect(page.getByRole('switch', { name: msg('flashcards.browse.filter.leech') })).toBeChecked();
 		await expectNoSidewaysScroll(page, '/flashcards/cards?leech=1 (filters)');
 		await page.keyboard.press('Escape');
 	});
-	await test.step('/settings?tab=study: the leech settings', async () => {
-		await open(page, '/settings?tab=study');
+	await test.step('/settings?tab=scheduling: the leech settings', async () => {
+		await open(page, '/settings?tab=scheduling');
 		await expect(page.locator('[data-leech-settings]').getByLabel(msg('settings.leeches.threshold'))).toBeVisible();
-		await expectNoSidewaysScroll(page, '/settings?tab=study (leeches)');
+		await expectNoSidewaysScroll(page, '/settings?tab=scheduling (leeches)');
 	});
 });
 
@@ -412,7 +485,7 @@ test('the practice choices and a cram session fit a 360 px phone (#303)', async 
 		{ kind: 'vocab', written: '水' }
 	]);
 	await open(page, '/study');
-	const dialog = page.getByRole('dialog', { name: msg('study.modal.title') });
+	const dialog = page.getByRole('dialog', { name: msg('study.start.title') });
 	await dialog.getByRole('button', { name: msg('study.practice.open') }).click();
 	await dialog.getByRole('radio', { name: msg('study.practice.otherDays') }).check();
 	await expect(dialog.getByLabel(msg('study.practice.daysInput'))).toBeVisible();
@@ -435,7 +508,7 @@ test('the focus choices, a focus session and the entry on Home fit a 360 px phon
 	await expect(page.getByRole('button', { name: msg('flashcards.widget.focus') })).toBeVisible();
 	await expectNoSidewaysScroll(page, '/ (focus entry)');
 	await page.getByRole('button', { name: msg('flashcards.widget.focus') }).click();
-	const dialog = page.getByRole('dialog', { name: msg('study.modal.title') });
+	const dialog = page.getByRole('dialog', { name: msg('study.start.title') });
 	await expect(dialog.locator('[data-focus-count]')).toContainText(msg('study.focus.weakCount', { count: 2 }));
 	await expectNoSidewaysScroll(page, '/ (focus choices, weakest characters)');
 	await dialog.getByRole('radio', { name: msg('study.focus.sourceLeeches') }).check();
@@ -459,15 +532,15 @@ test('the review forecast fits a 360 px phone: 90 days, a long deck name and the
 		{ kind: 'vocab', written: '本', reviewedDaysAgo: 20 },
 		{ kind: 'vocab', written: '水' }
 	]);
-	await open(page, '/stats');
-	const widget = page.getByRole('region', { name: msg('widgets.forecast.title') });
+	await open(page, '/stats/forecast');
+	const widget = page.getByRole('region', { name: msg('stats.tabs.forecast') });
 	await expect(widget.getByTestId('forecast-summary')).toBeVisible();
 	await expect(widget.getByRole('combobox', { name: msg('stats.forecast.deck') }).locator('option', { hasText: deckName })).toBeAttached();
 	await widget.getByRole('radio', { name: msg('stats.forecast.rangeDays', { count: 90 }) }).check();
-	await expect(widget.locator('.chart [data-day]')).toHaveCount(90);
+	await expect(widget.locator('.column')).toHaveCount(90);
 	await widget.getByText(msg('stats.forecast.showTable')).click();
 	await expect(widget.getByRole('table', { name: msg('stats.forecast.caption') })).toBeVisible();
-	await expectNoSidewaysScroll(page, '/stats (forecast, 90 days, table open)');
+	await expectNoSidewaysScroll(page, '/stats/forecast (90 days, table open)');
 });
 
 test('a reviewed journal entry and a conversation with follow-up questions fit a 360 px phone (#298)', async ({ page, learner }) => {
@@ -506,7 +579,8 @@ test('the journal photo import with the vertical Japanese choice fits a 360 px p
 	await open(page, '/journal/photo');
 	const photo = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../../../server/internal/journal/testdata/vertical-ja.jpg'));
 	await page.getByLabel(msg('journal.photo.choose')).setInputFiles({ name: 'page.jpg', mimeType: 'image/jpeg', buffer: photo });
-	await expect(page.getByRole('checkbox', { name: msg('journal.photo.vertical') })).toBeVisible();
+	await page.getByRole('radio', { name: msg('journal.photo.engineOffline') }).click();
+	await expect(page.getByRole('switch', { name: msg('journal.photo.vertical') })).toBeVisible();
 	await expectNoSidewaysScroll(page, '/journal/photo (vertical Japanese choice)');
 	// Leave nothing behind for the next test: discard the uploaded draft.
 	page.once('dialog', (d) => void d.accept());
@@ -516,13 +590,13 @@ test('the journal photo import with the vertical Japanese choice fits a 360 px p
 test.describe('signed out', () => {
 	test.use({ signedIn: false });
 	test('the sign-in and registration pages fit a 360 px phone', async ({ page }) => {
-		for (const path of ['/login', '/register', '/reset']) await check(page, path);
+		for (const path of ['/login', '/register', '/reset', '/email-change#t=example']) await check(page, path);
 	});
 });
 
-test('Settings → Data with a long pack, and every Admin section, fit a 360 px phone', async ({ page, admin }) => {
+test('Server admin → Packs with a long pack, and every Admin section, fit a 360 px phone', async ({ page, admin }) => {
 	// The administrator's session instead of the learner's, before the first page loads.
-	await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
+	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	// One more pack in the server's real answers, 120 characters without a space in its id,
 	// attribution and package line: installing it would change the worker's shared server.
 	const packId = `e2e-${LONG}`;
@@ -554,19 +628,20 @@ test('Settings → Data with a long pack, and every Admin section, fit a 360 px 
 		await route.fulfill({ response, json: catalogue });
 	});
 
-	await test.step('/settings?tab=data', async () => {
-		await open(page, '/settings?tab=data');
-		await expect(page.getByText(packId, { exact: true })).toBeVisible();
+	await test.step('/settings?tab=admin&section=packs', async () => {
+		await open(page, '/settings?tab=admin&section=packs');
+		await expect(page.getByText(packId)).toBeVisible();
 		await expect(page.getByText(`lexicon.zh-${'x'.repeat(109)}`)).toBeVisible();
-		await expectNoSidewaysScroll(page, 'Settings → Data');
+		await expectNoSidewaysScroll(page, 'Server admin → Packs');
 	});
-	for (const section of ADMIN_SECTIONS) await check(page, `/settings?tab=admin&section=${section}`);
+	for (const section of ADMIN_SECTIONS) await check(page, section ? `/settings?tab=admin&section=${section}` : '/settings?tab=admin');
+	await check(page, `/settings?tab=admin&section=user&id=${(await admin.get<{ id: number }>('/api/auth/me')).id}`);
 	// #316: the bulk dialog (counts, options, re-authentication) at phone width; nothing is applied.
 	await test.step('the sign-everyone-out dialog', async () => {
 		await open(page, '/settings?tab=admin&section=security');
-		await page.getByRole('button', { name: msg('admin.bulk.everyone.open') }).click();
+		await page.getByRole('button', { name: new RegExp(`^${msg('admin.bulk.everyone.open')}`) }).click();
 		const dialog = page.getByRole('dialog', { name: msg('admin.bulk.dialog.titleAll') });
-		await expect(dialog.getByLabel(msg('admin.bulk.option.requireChange'))).toBeVisible();
+		await expect(dialog.getByRole('switch', { name: new RegExp(`^${msg('admin.bulk.option.requireChange')}`) })).toBeVisible();
 		await expectNoSidewaysScroll(page, 'the sign-everyone-out dialog');
 		await dialog.getByRole('button', { name: msg('common.action.cancel') }).click();
 	});
@@ -581,11 +656,13 @@ test('the group pages fit a 360 px phone: a long name and description (#313)', a
 	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${me.id}`, { role: 'groupAdmin', currentPassword: ADMIN.password });
 	await check(page, '/groups');
 	await check(page, `/groups/${group.id}`);
+	// #364 part 2: the group's own pages.
+	for (const sub of ['admin', 'manage', 'invites', 'activity', 'feed', 'class', 'admin/announcements', 'admin/reports']) await check(page, `/groups/${group.id}/${sub}`);
 });
 
 test('the Sign-ups section and its approve dialog fit a 360 px phone: a long name, address and group (#321)', async ({ page, admin }) => {
 	// The administrator's session instead of the learner's, before the first page loads.
-	await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
+	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	const groupName = `${'g'.repeat(70)}${Date.now().toString(36)}`.slice(0, 80);
 	const { group } = await admin.post<{ group: { id: number } }>('/api/admin/groups', { name: groupName, description: '' });
 	const username = 'u'.repeat(32);
@@ -625,7 +702,7 @@ test('an announcement banner with a long title and address fits a 360 px phone (
 	});
 	try {
 		await check(page, '/');
-		await expect(page.locator('.announcement-banners section')).toHaveCount(1);
+		await expect(page.getByRole('region', { name: 'x'.repeat(120) })).toHaveCount(1);
 		await check(page, '/announcements');
 	} finally {
 		await admin.call('DELETE', `/api/admin/announcements/${announcement.id}`);
@@ -794,22 +871,21 @@ test('two grammar packs as one list per level, the topic filter and a lesson\'s 
 	);
 
 	await check(page, '/grammar');
-	await expect(page.getByRole('navigation', { name: msg('grammar.browse.levels') })).toBeVisible();
 	await expect(page.getByRole('heading', { name: points.name })).toBeVisible();
-	await expect(page.getByText(msg('grammar.browse.alsoIn', { pack: points.name }))).toBeVisible();
-	await expect(page.getByRole('link', { name: '〜ませんか' })).toBeVisible();
+	await expect(page.getByRole('link', { name: /〜でしょう/ })).toBeVisible();
 	await expect(page.getByText(msg('grammar.browse.sameAs', { title: ownLessons[1].title, level: levels[1].name }))).toBeVisible();
 
 	// The topic filter (#373): one topic keeps its rows and fits the phone.
 	await page.getByRole('combobox', { name: msg('grammar.browse.topic') }).selectOption('obligation');
 	await expect(page.getByRole('link', { name: /〜なければならない/ })).toBeVisible();
-	await expect(page.getByRole('link', { name: '〜ませんか' })).toHaveCount(0);
+	await expect(page.getByRole('link', { name: /〜でしょう/ })).toHaveCount(0);
 	await expectNoSidewaysScroll(page, '/grammar (topic filter)');
 
 	await check(page, '/grammar/e2e-own/n5-mashou');
 	await expect(page.getByRole('heading', { name: msg('grammar.lesson.related') })).toBeVisible();
 	await expect(page.getByRole('link', { name: '〜ましょうか' })).toBeVisible();
-	await expect(page.getByText(msg('grammar.tag.invitation'))).toBeVisible();
+	// Level first, at most three tags (#360): the level, the first topic and +2.
+	await expect(page.getByText(msg('grammar.tag.suggestion'))).toBeVisible();
 });
 
 test('the watch-out line from your own journal corrections fits a 360 px phone, light and dark (#375)', async ({ page, learner }) => {
@@ -824,7 +900,7 @@ test('the watch-out line from your own journal corrections fits a 360 px phone, 
 	for (const scheme of ['light', 'dark'] as const) {
 		await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
 		await check(page, '/grammar/e2e-watch/tame-ni');
-		const box = page.getByRole('complementary', { name: msg('grammar.watchOut.title') });
+		const box = page.getByRole('region', { name: msg('grammar.watchOut.title') });
 		await expect(box).toBeVisible();
 		await expect(box.getByRole('link')).toHaveCount(2);
 		await expect(box.getByText(msg('grammar.watchOut.more', { count: 4 }))).toBeVisible();
@@ -844,7 +920,7 @@ test('five daily goals fit a 360 px phone: the list on Home, the forms in Settin
 	});
 	await check(page, '/');
 	await expect(page.getByRole('list', { name: msg('widgets.goal.others') }).getByRole('listitem')).toHaveCount(4);
-	await check(page, '/settings?tab=study');
+	await check(page, '/stats/goals');
 	await expect(page.getByText(msg('settings.goal.full', { max: 5 }))).toBeVisible();
 	await check(page, '/stats/week');
 });
@@ -880,7 +956,7 @@ test('the largest reading settings fit a 360 px phone: 150 % interface, 200 % st
 	expect(test.info().errors).toEqual([]);
 	await test.step('/study/session at the largest sizes', async () => {
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+		await page.getByRole('dialog', { name: msg('study.start.title') }).getByRole('button', { name: startButton() }).click();
 		await expect(page.getByRole('button', { name: msg('flashcards.card.showAnswer') })).toBeVisible();
 		await expectNoSidewaysScroll(page, '/study/session (largest reading settings)');
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();

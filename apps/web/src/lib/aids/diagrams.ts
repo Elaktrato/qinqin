@@ -4,9 +4,9 @@
 // readable in the painted theme) and a line pattern, and every block is labelled with its role's name, so colour
 // is never the only cue. Contract: docs/contracts/aids/diagrams.json.
 
-import { t } from '$lib/i18n';
-import { MIN_GRAPH, MIN_TEXT, ratio } from '$lib/theme/contrast';
-import type { ThemeColors } from '$lib/theme/types';
+import { t } from '#lib/i18n/index.ts';
+import { MIN_GRAPH, MIN_TEXT, ratio } from '#lib/theme/contrast.ts';
+import type { ThemeColors } from '#lib/theme/types.ts';
 import { mixColor, readableOn } from './tones';
 
 export const DIAGRAM_ROLES = [

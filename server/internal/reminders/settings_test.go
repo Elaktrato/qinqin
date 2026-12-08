@@ -58,3 +58,12 @@ func TestInQuietFixture(t *testing.T) {
 		}
 	}
 }
+
+// A quiet object whose members do not decode is not understood and keeps
+// the default, even when a repeated key decoded first (#408).
+func TestParseSettingsQuietThatDoesNotDecodeKeepsTheDefault(t *testing.T) {
+	got := ParseSettings(json.RawMessage(`{"version":1,"quiet":{"start":"23:00","end":"07:00","start":5}}`))
+	if want := DefaultSettings().Quiet; !reflect.DeepEqual(got.Quiet, want) {
+		t.Errorf("quiet = %+v, want the default %+v", got.Quiet, want)
+	}
+}

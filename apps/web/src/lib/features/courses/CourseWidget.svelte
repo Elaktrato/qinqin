@@ -3,14 +3,14 @@
 	// Nothing shows while the course list is first read, nor when the workspace's language has no course (Ruling 18):
 	// the widget is in the default layout, and a card saying "no course" on every visit would be noise. The model is
 	// home.ts (docs/contracts/courses/home.json); the course comes from what the session or device holds (courseData).
-	import { t, getLanguage } from '$lib/i18n';
-	import { onStudyChange, touches, loadStudyHistory } from '$lib/studycore/data';
-	import { useSession } from '$lib/context/context';
-	import { Button } from '$lib/ui';
-	import WidgetCard from '$lib/widgets/WidgetCard.svelte';
-	import { WidgetLoad } from '$lib/widgets/widgetLoad.svelte';
-	import type { Course } from '$lib/api/courses';
-	import { NEXT_TEST } from '$lib/studycore/courseProgress';
+	import { t, getLanguage } from '#lib/i18n/index.ts';
+	import { onStudyChange, touches, loadStudyHistory } from '#lib/studycore/data.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { Button } from '#lib/ui/index.ts';
+	import WidgetCard from '#lib/widgets/WidgetCard.svelte';
+	import { WidgetLoad } from '#lib/widgets/widgetLoad.svelte.ts';
+	import type { Course } from '#lib/api/courses.ts';
+	import { NEXT_TEST } from '#lib/studycore/courseProgress.ts';
 	import { onCourseChange, workspaceCourse } from './courseData';
 	import { courseHome, type CourseHomeModel } from './home';
 	import { courseState } from './progress';

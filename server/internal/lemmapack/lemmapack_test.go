@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"qinqin/internal/dbtest"
+	"qinqin/internal/dbx"
 	"qinqin/internal/lang"
 	"qinqin/internal/lemma"
 	"qinqin/internal/lemmapack"
@@ -320,7 +321,7 @@ func TestReloadSkipsASecondPackOfALanguage(t *testing.T) {
 func TestReloadFailureAfterTheCommitIsLogged(t *testing.T) {
 	sqlDB := newDB(t)
 	ctx := context.Background()
-	defer lemmapack.SetReloadForTest(func(context.Context, lemmapack.Querier) error { return errors.New("boom") })()
+	defer lemmapack.SetReloadForTest(func(context.Context, dbx.Querier) error { return errors.New("boom") })()
 	if _, err := lemmapack.Import(ctx, sqlDB, rulesPack(t, "xa-rules", "xa", table("xa", "1"))); err != nil {
 		t.Errorf("Import = %v, want nil (committed)", err)
 	}

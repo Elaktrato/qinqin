@@ -1,14 +1,14 @@
 // Test helper: decodes one case of docs/contracts/milestones/reached.json into
 // the inputs of reachedFromLog / reachedFromReplay. Not used by the app.
 
-import type { CharRow } from '$lib/api/types';
-import type { StudyEvent } from '$lib/events';
-import { usesHan } from '$lib/languages';
-import { GENERAL_DECK_ID } from '$lib/studycore/types';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
-import type { Run } from '$lib/studycore/vacation';
-import { studyDay, type StudyDay, type ZoneChange } from '$lib/time/studyDay';
-import { givenTimelines, type Timelines } from '$lib/weekly/replay';
+import type { CharRow } from '#lib/api/types.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
+import { usesHan } from '#lib/languages/index.ts';
+import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+import type { Run } from '#lib/studycore/vacation.ts';
+import { studyDay, type StudyDay, type ZoneChange } from '#lib/time/studyDay.ts';
+import { givenTimelines, type Timelines } from '#lib/weekly/replay.ts';
 import { FAMILIES, enabledFamilies, type MilestoneFamily } from '../catalogue';
 import type { Reached } from '../reached';
 import type { LevelInput } from '../replayReached';

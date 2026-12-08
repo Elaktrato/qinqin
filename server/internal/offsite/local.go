@@ -2,14 +2,14 @@ package offsite
 
 import (
 	"context"
-	"crypto/rand"
-	"encoding/hex"
 	"errors"
 	"fmt"
 	"io"
 	"os"
 	"path/filepath"
 	"strings"
+
+	"qinqin/internal/randx"
 )
 
 // Local is a directory on the server (a mounted NAS share, a second disk),
@@ -62,9 +62,7 @@ func (l Local) Prepare(context.Context) error {
 
 // Put writes a hidden temporary file and renames it into place.
 func (l Local) Put(ctx context.Context, name string, body io.Reader, size int64, _ string) error {
-	var rnd [6]byte
-	rand.Read(rnd[:])
-	tmp := filepath.Join(l.Dir, ".part-"+hex.EncodeToString(rnd[:]))
+	tmp := filepath.Join(l.Dir, ".part-"+randx.Hex(6))
 	f, err := os.OpenFile(tmp, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)
 	if err != nil {
 		return fail(CodeLocalDir, err)

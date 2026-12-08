@@ -1,12 +1,12 @@
-import type { EventLog } from '$lib/events';
+import type { EventLog } from '#lib/events/index.ts';
 // The journal's documents (docs/contracts/journal/): entries, reviews, topic
 // ideas and settings of one workspace, through /api/journal/*. Every answer
 // is decoded here; a malformed one reads as absent.
 
 import { ApiError, api } from '../../api/client';
 import type { StudyDay } from '../../time/studyDay';
-import { journalPayload } from '$lib/events/eventPayloads';
-import { newUlid } from '$lib/events/ulid';
+import { journalPayload } from '#lib/events/eventPayloads.ts';
+import { newUlid } from '#lib/events/ulid.ts';
 import { EXPLANATION_LANGUAGES } from './languages';
 import { parseReview } from './review';
 import type { JournalEntry, JournalSettings, Review, Suggestions } from './types';

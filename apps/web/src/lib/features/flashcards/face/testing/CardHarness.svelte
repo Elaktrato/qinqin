@@ -18,6 +18,7 @@
 		level = null,
 		done = false,
 		onend,
+		onmenu,
 		hintPlan = EMPTY_PLAN,
 		onhints,
 		instance = $bindable()
@@ -31,6 +32,8 @@
 		level?: string | null;
 		done?: boolean;
 		onend?: () => void;
+		/** The card menu (#359): the options button and a long press. */
+		onmenu?: () => void;
 		/** The hints of the card (#215); none by default. */
 		hintPlan?: HintPlan;
 		/** Receives the card's hint state (how many hints were used). */
@@ -63,6 +66,7 @@
 	{chips}
 	{status}
 	{onend}
+	{onmenu}
 	keys="Keys: test"
 >
 	<HintScope plan={hintPlan} locked={done} bind:hints={bound}>

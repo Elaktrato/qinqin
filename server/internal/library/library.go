@@ -21,6 +21,7 @@ import (
 	"modernc.org/sqlite"
 	sqlite3 "modernc.org/sqlite/lib"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/sentences"
 )
 
@@ -222,14 +223,9 @@ func scan(row interface{ Scan(...any) error }) (Book, error) {
 	return b, nil
 }
 
-// queryer is what both *sql.DB and *sql.Tx offer for a single-row read.
-type queryer interface {
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}
-
 // workspaceLanguage returns the language of one of the user's
 // workspaces, or ErrWorkspaceNotFound.
-func workspaceLanguage(ctx context.Context, q queryer, userID, workspaceID int64) (string, error) {
+func workspaceLanguage(ctx context.Context, q dbx.Querier, userID, workspaceID int64) (string, error) {
 	var language string
 	err := q.QueryRowContext(ctx,
 		`SELECT language FROM workspaces WHERE id = ? AND user_id = ?`, workspaceID, userID).Scan(&language)
@@ -479,18 +475,13 @@ var childCollections = []struct{ name, table string }{
 	{"highlights", "library_highlights"},
 }
 
-// execer is what *sql.DB and *sql.Tx offer for a statement.
-type execer interface {
-	ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error)
-}
-
 // logDeletions records, in the caller's transaction, one library_deletions
 // row per (user_id, workspace_id, row id) that rowsQuery selects, before
 // the caller deletes those rows. The live tables keep hard deletes; the
 // log is what a delta sync pages for tombstones (migration 038). Ids are
 // never reused (AUTOINCREMENT), so (collection, row_id) is unique; a
 // conflict (an id restored verbatim, then deleted again) refreshes the row.
-func logDeletions(ctx context.Context, q execer, collection, rowsQuery string, args ...any) error {
+func logDeletions(ctx context.Context, q dbx.Execer, collection, rowsQuery string, args ...any) error {
 	_, err := q.ExecContext(ctx, `INSERT INTO library_deletions (user_id, workspace_id, row_id, collection, deleted_at)
 		SELECT d.*, '`+collection+`', '`+nowStamp()+`' FROM (`+rowsQuery+`) d WHERE true
 		ON CONFLICT (collection, row_id) DO UPDATE SET user_id = excluded.user_id,

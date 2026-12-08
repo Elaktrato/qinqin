@@ -1,7 +1,7 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { installCatalogue, resetCatalogue } from '$lib/i18n';
-import de from '$lib/i18n/messages/de.json';
+import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
+import de from '#lib/i18n/messages/de.json';
 import AddonPopup from './AddonPopup.svelte';
 import type { AddonBrowser } from './browserApi';
 import { HELP_URL } from './popup';
@@ -56,21 +56,21 @@ describe('AddonPopup', () => {
 		const { browser } = await show({});
 		expect(screen.getByRole('heading', { name: 'Not set up yet' })).toBeTruthy();
 		expect(screen.queryByRole('switch')).toBeNull();
-		expect((screen.getByRole('button', { name: 'Search' }) as HTMLButtonElement).disabled).toBe(true);
+		expect(screen.queryByRole('searchbox')).toBeNull();
+		expect(screen.queryByRole('button', { name: 'Open qinqin' })).toBeNull();
 		await fireEvent.click(screen.getByRole('button', { name: 'Open settings' }));
 		expect(browser.openOptions).toHaveBeenCalledOnce();
 	});
 
 	it('set up: the workspace, the switch with the trigger hint, and no token anywhere', async () => {
 		const { view } = await show({ settings: SET_UP });
-		const select = (await screen.findByLabelText('Workspace')) as HTMLSelectElement;
-		expect(select.value).toBe('5');
-		expect([...select.options].map((o) => o.textContent)).toEqual(['Chinese', 'Reading (Japanese)']);
-		const toggle = screen.getByRole('switch', { name: 'Look up words' }) as HTMLInputElement;
-		expect(toggle.checked).toBe(true);
-		expect(view.container.textContent).toContain('On');
+		const group = await screen.findByRole('radiogroup', { name: 'Workspace' });
+		expect(within(group).getAllByRole('radio').map((o) => o.textContent)).toEqual(['Chinese', 'Reading (Japanese)']);
+		expect(within(group).getByRole('radio', { name: 'Reading (Japanese)' }).getAttribute('aria-checked')).toBe('true');
+		const toggle = screen.getByRole('switch', { name: 'Look up words' });
+		expect(toggle.getAttribute('aria-checked')).toBe('true');
 		expect(screen.getByText('Hold Shift and point at a word to look it up.')).toBeTruthy();
-		expect(toggle.getAttribute('aria-describedby')).toBe('popup-hint');
+		expect(screen.getByText('q.example · signed in')).toBeTruthy();
 		expect(view.container.innerHTML).not.toContain(TOKEN);
 	});
 
@@ -79,25 +79,21 @@ describe('AddonPopup', () => {
 		const toggle = (await screen.findByRole('switch')) as HTMLInputElement;
 		await fireEvent.click(toggle);
 		expect(state.enabled).toBe(false);
-		expect(toggle.checked).toBe(false);
-		expect(view.container.textContent).toContain('Off');
+		expect(toggle.getAttribute('aria-checked')).toBe('false');
 		expect(screen.getByText('Lookups are off on every page.')).toBeTruthy();
-		await fireEvent.change(screen.getByLabelText('Workspace'), { target: { value: '3' } });
+		await fireEvent.click(screen.getByRole('radio', { name: 'Chinese' }));
 		expect(state.settings).toEqual({ ...SET_UP, workspaceId: 3 });
 	});
 
-	it('Search opens a field whose word opens on the server; Help opens the wiki', async () => {
+	it('the search field opens its word on the server; Open qinqin opens the server; Help opens the wiki', async () => {
 		const { browser } = await show({ settings: { ...SET_UP, trigger: 'none' }, enabled: true });
 		expect(await screen.findByText('Point at a word to look it up.')).toBeTruthy();
-		const search = screen.getByRole('button', { name: 'Search' });
-		await fireEvent.click(search);
-		expect(search.getAttribute('aria-expanded')).toBe('true');
-		const field = screen.getByLabelText('Word to look up');
-		await vi.waitFor(() => expect(document.activeElement).toBe(field));
+		const field = screen.getByRole('searchbox', { name: 'Word to look up' });
 		await fireEvent.input(field, { target: { value: '水' } });
 		await fireEvent.submit(field.closest('form')!);
+		await fireEvent.click(screen.getByRole('button', { name: 'Open qinqin' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Help' }));
-		expect(browser.openTab.mock.calls.map((c) => c[0])).toEqual(['https://q.example/search?q=%E6%B0%B4', HELP_URL]);
+		expect(browser.openTab.mock.calls.map((c) => c[0])).toEqual(['https://q.example/search?q=%E6%B0%B4', 'https://q.example/', HELP_URL]);
 	});
 
 	it('speaks the installed catalogue (German here)', async () => {

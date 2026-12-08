@@ -4,7 +4,7 @@
 // strokes (Hungarian method), a stroke may be drawn backwards at a small cost, and the difference in stroke count
 // costs extra (the owner's ranking by stroke count). Plain loops over typed arrays: it runs after every stroke on a
 // phone.
-import type { Pt } from '$lib/writing/strokes';
+import type { Pt } from '#lib/writing/strokes.ts';
 import { HANDWRITING } from './params';
 import { decodeShape, resampleShape } from './shapes';
 

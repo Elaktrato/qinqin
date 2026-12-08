@@ -1,49 +1,12 @@
 package api
 
 import (
-	"encoding/json"
-	"errors"
-	"io"
 	"net/http"
 	"strconv"
 )
 
 // maxBookmarkBody caps the body of the bookmark write routes.
 const maxBookmarkBody = 1 << 10
-
-// errTrailingJSON reports data after the JSON body.
-var errTrailingJSON = errors.New("trailing data after the JSON body")
-
-// decodeBookmarkBody reads a bookmark write body into v strictly (see
-// decodeStrictJSON) with the maxBookmarkBody cap. It answers a failure
-// itself (413 or 400, see badBody) and reports success.
-func decodeBookmarkBody(w http.ResponseWriter, r *http.Request, v any) bool {
-	if err := decodeStrictJSON(w, r, v, maxBookmarkBody); err != nil {
-		badBody(w, err)
-		return false
-	}
-	return true
-}
-
-// decodeStrictJSON reads a JSON body into v strictly: at most limit
-// bytes (an *http.MaxBytesError beyond), no unknown keys, nothing after
-// the value.
-func decodeStrictJSON(w http.ResponseWriter, r *http.Request, v any, limit int64) error {
-	r.Body = http.MaxBytesReader(w, r.Body, limit)
-	dec := json.NewDecoder(r.Body)
-	dec.DisallowUnknownFields()
-	if err := dec.Decode(v); err != nil {
-		return err
-	}
-	if extra := dec.Decode(&json.RawMessage{}); extra != io.EOF {
-		var tooBig *http.MaxBytesError
-		if errors.As(extra, &tooBig) {
-			return extra
-		}
-		return errTrailingJSON
-	}
-	return nil
-}
 
 // bookmarkID reads the {bid} path value; a malformed id is a missing
 // bookmark.
@@ -58,11 +21,8 @@ func bookmarkID(w http.ResponseWriter, r *http.Request) (int64, bool) {
 
 // handleListBookmarks serves GET /api/library/books/{id}/bookmarks: the
 // book's bookmarks in creation order.
-func (s *server) handleListBookmarks(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleListBookmarks(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := bookID(w, r)
 	if !ok {
 		return
@@ -80,11 +40,8 @@ func (s *server) handleListBookmarks(w http.ResponseWriter, r *http.Request) {
 // bookmark, or 200 with the one already at that position. An empty
 // position or a label over 120 characters is a 422, the 201st bookmark
 // of a book a 409. Unknown keys and trailing data are a 400.
-func (s *server) handleAddBookmark(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleAddBookmark(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := bookID(w, r)
 	if !ok {
 		return
@@ -93,7 +50,7 @@ func (s *server) handleAddBookmark(w http.ResponseWriter, r *http.Request) {
 		Position string `json:"position"`
 		Label    string `json:"label"`
 	}
-	if !decodeBookmarkBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxBookmarkBody, true) {
 		return
 	}
 	m, created, err := s.library().AddBookmark(r.Context(), u.ID, id, in.Position, in.Label)
@@ -110,11 +67,8 @@ func (s *server) handleAddBookmark(w http.ResponseWriter, r *http.Request) {
 
 // handleRenameBookmark serves PUT /api/library/books/{id}/bookmarks/{bid}
 // with the body {"label": string} and answers with the bookmark.
-func (s *server) handleRenameBookmark(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleRenameBookmark(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := bookID(w, r)
 	if !ok {
 		return
@@ -126,7 +80,7 @@ func (s *server) handleRenameBookmark(w http.ResponseWriter, r *http.Request) {
 	var in struct {
 		Label *string `json:"label"`
 	}
-	if !decodeBookmarkBody(w, r, &in) {
+	if !decodeBody(w, r, &in, maxBookmarkBody, true) {
 		return
 	}
 	if in.Label == nil {
@@ -142,11 +96,8 @@ func (s *server) handleRenameBookmark(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleDeleteBookmark serves DELETE /api/library/books/{id}/bookmarks/{bid}.
-func (s *server) handleDeleteBookmark(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleDeleteBookmark(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := bookID(w, r)
 	if !ok {
 		return

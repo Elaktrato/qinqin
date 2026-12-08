@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { loadStudyHistory } = vi.hoisted(() => ({ loadStudyHistory: vi.fn() }));
-vi.mock('$lib/studycore/data', async (original) => ({
-	...(await original<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (original) => ({
+	...(await original<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory
 }));
 
-import type { StudyEventBody } from '$lib/api/types';
-import { grammarPayload } from '$lib/events/eventPayloads';
-import { grammarRunsOf } from '$lib/studycore/grammarRuns';
+import type { StudyEventBody } from '#lib/api/types.ts';
+import { grammarPayload } from '#lib/events/eventPayloads.ts';
+import { grammarRunsOf } from '#lib/studycore/grammarRuns.ts';
 import { loadProgress, progressKey, recordRun, runEvent } from './progress';
 
 const NOW = Date.parse('2026-11-27T10:00:00.250Z');

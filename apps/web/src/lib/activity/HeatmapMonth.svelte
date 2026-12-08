@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { formatDay, formatNumber, formatWeekday } from '$lib/i18n/format';
-	import { addDays } from '$lib/time/studyDay';
-	import IconButton from '$lib/ui/IconButton.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDay, formatNumber, formatWeekday } from '#lib/i18n/format.ts';
+	import { addDays } from '#lib/time/studyDay.ts';
+	import IconButton from '#lib/ui/IconButton.svelte';
 	import { monthGrid, weekdayIndex, type Month } from './calendar';
 	import type { HeatCell } from './cells';
 	import HeatmapDayList from './HeatmapDayList.svelte';
@@ -96,6 +96,8 @@
 	}
 
 	.wd {
+		max-width: 100%;
+		overflow: hidden;
 		font-size: var(--font-size-xs);
 		color: var(--readable-muted);
 		text-align: center;

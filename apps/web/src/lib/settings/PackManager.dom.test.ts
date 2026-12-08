@@ -1,8 +1,21 @@
+import { testContext, testUser } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { primaryActions } from '$lib/ui/testing/primary';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
+import { confirmWithPassword } from '#lib/admin/testing/confirm.ts';
+vi.mock('#lib/api/oidc.ts', () => ({
+	listLinkedAccounts: vi.fn().mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
+	startProviderConfirm: vi.fn()
+}));
 import PackManager from './PackManager.svelte';
+
+let ctx = testContext();
+function show(): ReturnType<typeof render> {
+	ctx = testContext();
+	ctx.app.auth.set({ token: 't', user: testUser({ id: 1, username: 'owner', admin: true, mfa: { totp: false } } as never) });
+	return render(PackManager, { context: ctx.context });
+}
 
 const installed = [
 	{ type: 'dictionary', packId: 'cedict', name: 'CC-CEDICT', version: '1', language: 'zh', license: 'CC BY-SA 4.0', attribution: 'MDBG', notice: '', updatedAt: '2026-11-01T00:00:00Z' },
@@ -52,10 +65,10 @@ afterEach(() => {
 
 describe('Settings > Data: package state per pack', () => {
 	it('shows each pack its package (revision, size in MB, state) and that packages are being built', async () => {
-		render(PackManager);
-		const item = (await screen.findByText('CC-CEDICT', { selector: 'strong' })).closest('li')!;
+		show();
+		const item = (await screen.findByText('CC-CEDICT', { selector: '.label' })).closest('li')!;
 		await waitFor(() => expect(within(item).getByText(/lexicon\.zh: revision 3, 23\.0 MB, ready/)).toBeTruthy());
-		const sentences = screen.getByText('Demo sentences', { selector: 'strong' }).closest('li')!;
+		const sentences = screen.getByText('Demo sentences', { selector: '.label' }).closest('li')!;
 		expect(within(sentences).getByText(/sentences\.zh-demo: being built/)).toBeTruthy();
 		// the building notice is a status (#106)
 		expect(screen.getByRole('status').textContent).toContain('Packages are being built');
@@ -63,18 +76,18 @@ describe('Settings > Data: package state per pack', () => {
 
 	it('shows the build error text of a package', async () => {
 		cat = () => json(catalogue(false, true));
-		render(PackManager);
-		await screen.findByText('CC-CEDICT', { selector: 'strong' });
+		show();
+		await screen.findByText('CC-CEDICT', { selector: '.label' });
 		await waitFor(() => expect(screen.getByText(/disk full/)).toBeTruthy());
 		expect(screen.queryByText('Packages are being built')).toBeNull();
 	});
 
 	it('keeps the pack list when the catalogue cannot be read', async () => {
 		cat = () => json({ nope: 1 });
-		render(PackManager);
-		await screen.findByText('CC-CEDICT', { selector: 'strong' });
+		show();
+		await screen.findByText('CC-CEDICT', { selector: '.label' });
 		await waitFor(() => expect(screen.getByText(/package state is not available/i)).toBeTruthy());
-		expect(screen.getByText('Demo sentences', { selector: 'strong' })).toBeTruthy();
+		expect(screen.getByText('Demo sentences', { selector: '.label' })).toBeTruthy();
 	});
 });
 
@@ -92,38 +105,39 @@ describe('Settings > Data in the lighter look (#106)', () => {
 			if (url.pathname === '/api/packages') return json(catalogue(false));
 			return json([]);
 		}) as never);
-		render(PackManager);
-		await screen.findByText('Hanzi Writer stroke data', { selector: 'strong' });
+		show();
+		await screen.findByText('Hanzi Writer stroke data', { selector: '.label' });
 		const labels = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent?.trim());
 		expect(labels).toEqual(['Dictionaries', 'Sentences', 'Stroke data', 'Themes']);
 		const stroke = screen.getByRole('heading', { name: 'Stroke data' }).closest('section')!;
-		expect(within(stroke).getByText('Hanzi Writer stroke data', { selector: 'strong' })).toBeTruthy();
+		expect(within(stroke).getByText('Hanzi Writer stroke data', { selector: '.label' })).toBeTruthy();
 	});
 
-	it('the install form has one primary, Upload; an uninstall is a secondary danger Button', async () => {
-		render(PackManager);
+	it('the install form has one primary, Upload; an uninstall is red text', async () => {
+		show();
 		const upload = await screen.findByRole('button', { name: 'Upload' });
 		expect(primaryActions(document.body)).toEqual([upload]);
 		const uninstall = await screen.findByRole('button', { name: /Uninstall CC-CEDICT/ });
-		expect(uninstall.className).toContain('secondary');
+		expect(uninstall.className).toContain('plain');
 		expect(uninstall.className).toContain('danger');
 	});
 
-	it('uninstall opens the Dialog; Escape cancels', async () => {
-		render(PackManager);
+	it('uninstall opens the confirm sheet; Escape cancels', async () => {
+		show();
 		await fireEvent.click(await screen.findByRole('button', { name: /Uninstall CC-CEDICT/ }));
-		const dialog = await screen.findByRole('dialog');
-		expect(dialog.textContent).toContain('CC-CEDICT');
+		const dialog = await screen.findByRole('dialog', { name: 'Uninstall CC-CEDICT?' });
 		await fireEvent.keyDown(dialog, { key: 'Escape' });
 		await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
 	});
 
-	it('the uninstall confirmation is the dialog\'s danger action', async () => {
-		render(PackManager);
+	it('uninstalling re-authenticates: the proof goes with the request (#367)', async () => {
+		show();
 		await fireEvent.click(await screen.findByRole('button', { name: /Uninstall CC-CEDICT/ }));
-		const dialog = await screen.findByRole('dialog');
-		const confirm = within(dialog).getAllByRole('button', { name: 'Uninstall' }).at(-1)!;
-		expect(confirm.className).toContain('danger');
-		expect(confirm.className).toContain('primary');
+		await confirmWithPassword('Uninstall CC-CEDICT?', 'Uninstall');
+		await waitFor(() => {
+			const call = vi.mocked(fetch).mock.calls.find(([u, init]) => String(u).includes('/api/admin/packs/dictionary/cedict') && init?.method === 'DELETE');
+			expect(call).toBeDefined();
+			expect(JSON.parse(String(call?.[1]?.body))).toEqual({ currentPassword: 'own-pw' });
+		});
 	});
 });

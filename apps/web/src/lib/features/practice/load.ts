@@ -1,12 +1,12 @@
 // What the Practice area reads: the workspace's study history (its drill answers, queued and just-sent ones
 // included), the study clock, and each drill's candidate items.
 
-import type { Workspace } from '$lib/api/types';
-import type { Session } from '$lib/context/session.svelte';
-import { contextForData } from '$lib/studycore/currentContext';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { drillStates, type DrillAnswer, type DrillStates } from '$lib/studycore/drills';
-import type { StudyClock } from '$lib/studycore/studyClock';
+import type { Workspace } from '#lib/api/types.ts';
+import type { Session } from '#lib/context/session.svelte.ts';
+import { contextForData } from '#lib/studycore/currentContext.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { drillStates, type DrillAnswer, type DrillStates } from '#lib/studycore/drills.ts';
+import type { StudyClock } from '#lib/studycore/studyClock.ts';
 import type { DrillDef, DrillItem } from './types';
 
 export interface PracticeData {

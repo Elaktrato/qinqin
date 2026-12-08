@@ -1,11 +1,11 @@
-import { WrittenCache } from '$lib/context/caches';
+import { WrittenCache } from '#lib/context/caches.ts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { getEntry } from '$lib/api/entries';
-import type { Entry } from '$lib/api/types';
+import { getEntry } from '#lib/api/entries.ts';
+import type { Entry } from '#lib/api/types.ts';
 import { fillMissingWritten, fillMissingWrittenProgressively, missingWrittenEntryIds, withWritten } from './entriesCache';
 import type { StudyCard } from './types';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 // A fresh WrittenCache per test (record 0009: the session owns one).
 let cache = new WrittenCache();
@@ -13,7 +13,7 @@ beforeEach(() => {
 	cache = new WrittenCache();
 });
 
-vi.mock('$lib/api/entries', () => ({ getEntry: vi.fn() }));
+vi.mock('#lib/api/entries.ts', () => ({ getEntry: vi.fn() }));
 
 const getEntryMock = vi.mocked(getEntry);
 

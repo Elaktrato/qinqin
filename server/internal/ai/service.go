@@ -3,6 +3,7 @@ package ai
 import (
 	"context"
 	"errors"
+	"log"
 )
 
 // Service ties the adapters, the registry, the key store, the selection and
@@ -102,6 +103,15 @@ func (s *Service) Adapter(spec ProviderSpec) (Provider, error) {
 	return nil, ErrProviderDisabled
 }
 
+// clearDangling drops a selection that points at a provider that is gone.
+// A failure is logged, not returned: the answer (no key) is the same, and
+// the next call tries again (#408).
+func (s *Service) clearDangling(ctx context.Context, userID int64) {
+	if err := s.Selection.Clear(ctx, userID); err != nil {
+		log.Printf("ai: clear the dangling selection of user %d: %v", userID, err)
+	}
+}
+
 // For resolves the user's active provider: adapter, spec and decrypted
 // credentials (BaseURL and Provider filled in). ErrNoSelection when the user
 // chose none; a selection that points at a deleted custom endpoint is
@@ -120,7 +130,7 @@ func (s *Service) For(ctx context.Context, userID int64) (Provider, ProviderSpec
 	}
 	spec, err := s.registry().Lookup(ctx, id)
 	if errors.Is(err, ErrUnknownProvider) {
-		_ = s.Selection.Clear(ctx, userID)
+		s.clearDangling(ctx, userID)
 		return nil, ProviderSpec{}, Credentials{}, ErrNoKey
 	}
 	if err != nil {
@@ -249,7 +259,7 @@ func (s *Service) Status(ctx context.Context, userID int64) (Status, error) {
 	spec, err := s.registry().Lookup(ctx, id)
 	switch {
 	case errors.Is(err, ErrUnknownProvider):
-		_ = s.Selection.Clear(ctx, userID)
+		s.clearDangling(ctx, userID)
 		st.Reason, st.Provider = "no_selection", ""
 		return st, nil
 	case errors.Is(err, ErrProviderDisabled):

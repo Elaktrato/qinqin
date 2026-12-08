@@ -1,6 +1,6 @@
 // View helpers of rich glosses (#299): the labels of a kanji sense's info and the tag notes as a title.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import type { RichInfo } from './richGloss';
 
 /** infoLabel: the label of one info line; a stat keeps the dictionary's own label. */

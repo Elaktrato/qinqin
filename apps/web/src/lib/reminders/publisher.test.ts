@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { manualTimers } from '$lib/testing/context';
+import { manualTimers } from '#lib/testing/context.ts';
 import { createFactsPublisher } from './publisher';
 
 function setup(over: { enabled?: () => Promise<boolean>; publish?: (ws: number) => Promise<void> } = {}) {

@@ -3,41 +3,28 @@
 // writing and tone cards practise a word already counted, so they are
 // left out of these numbers.
 //
-// New = never reviewed; Learning = the FSRS learning or relearning
-// state; Young = in review with a stability under 21 days; Mature = 21
-// days or more (the same edge the Word Salad tiers use).
+// The states are the study stages of lib/stages (`wordStage`): New,
+// Learning, Young, Mature (21 days of stability) and Mastered (180 days).
 
-import { t, type MessageKey } from '$lib/i18n';
-import { GENERAL_DECK_ID } from '$lib/studycore/types';
-import { scheduleFor, type Schedule } from '$lib/studycore/scheduler';
-import type { StudyClock } from '$lib/studycore/studyClock';
-import type { Deck, ReviewEvent, StudyCard } from '$lib/studycore/types';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
+import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+import { scheduleFor, type Schedule } from '#lib/studycore/scheduler.ts';
+import type { StudyClock } from '#lib/studycore/studyClock.ts';
+import type { Deck, ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+import { STAGE_INFO, STUDIED_STAGES, wordStage, type StudiedStage } from '#lib/stages/stages.ts';
 
-export type WordState = 'new' | 'learning' | 'young' | 'mature';
+export type WordState = StudiedStage;
 
-/** The four states in display order, with their visible names. */
-function wordState(state: WordState, label: MessageKey): { state: WordState; readonly label: string } {
+/** The five states in display order, with their visible names. */
+export const WORD_STATES: readonly { state: WordState; readonly label: string }[] = STUDIED_STAGES.map((state) => {
+	const info = STAGE_INFO.find((s) => s.stage === state)!;
 	return {
 		state,
 		get label() {
-			return t(label);
+			return info.label;
 		}
 	};
-}
-
-export const WORD_STATES: readonly { state: WordState; readonly label: string }[] = [
-	wordState('new', 'stats.wordState.new'),
-	wordState('learning', 'stats.wordState.learning'),
-	wordState('young', 'stats.wordState.young'),
-	wordState('mature', 'stats.wordState.mature')
-];
-
-/** Stability in days from which a word in review counts as mature. */
-export const MATURE_STABILITY_DAYS = 21;
-
-// ts-fsrs State values.
-const STATE_NEW = 0;
-const STATE_REVIEW = 2;
+});
 
 export type WordStateCounts = Record<WordState, number> & { total: number };
 
@@ -55,14 +42,7 @@ export interface WordStatesResult {
 }
 
 export function emptyCounts(): WordStateCounts {
-	return { new: 0, learning: 0, young: 0, mature: 0, total: 0 };
-}
-
-/** classifySchedule maps a derived schedule (null = never reviewed) to a word state. */
-export function classifySchedule(schedule: Pick<Schedule, 'state' | 'stability'> | null): WordState {
-	if (schedule === null || schedule.state === STATE_NEW) return 'new';
-	if (schedule.state !== STATE_REVIEW) return 'learning';
-	return schedule.stability >= MATURE_STABILITY_DAYS ? 'mature' : 'young';
+	return { new: 0, learning: 0, young: 0, mature: 0, mastered: 0, total: 0 };
 }
 
 type ScheduleFn = (cardId: string, history: readonly ReviewEvent[], now: Date,
@@ -115,7 +95,7 @@ export function wordStateCounts(
 			.filter((row): row is DeckWordStates => row !== undefined);
 		if (inRows.length === 0) continue;
 
-		const state = classifySchedule(schedule(card.id, history.get(card.id) ?? [], now, w, clock));
+		const state = wordStage(schedule(card.id, history.get(card.id) ?? [], now, w, clock));
 		overall[state] += 1;
 		overall.total += 1;
 		for (const row of inRows) {
@@ -134,7 +114,8 @@ const SUMMARY: Record<WordState, MessageKey> = {
 	new: 'stats.wordStateSummary.new',
 	learning: 'stats.wordStateSummary.learning',
 	young: 'stats.wordStateSummary.young',
-	mature: 'stats.wordStateSummary.mature'
+	mature: 'stats.wordStateSummary.mature',
+	mastered: 'stats.wordStateSummary.mastered'
 };
 
 /** wordStateSummary is the bar's text alternative, e.g. "16 words: 3 new, 1 learning, …". */

@@ -10,7 +10,7 @@ import {
 	starterProfile,
 	usuallyKanaOf
 } from './starter';
-import type { ReviewEvent } from '$lib/studycore/types';
+import type { ReviewEvent } from '#lib/studycore/types.ts';
 
 function review(cardId: string, grade: number, ts: string): ReviewEvent {
 	return { id: `${cardId}-${ts}`, workspaceId: 1, device: 'd', ts, type: 'review', payload: { cardId, mode: 'vocab', grade: grade as 1 } };

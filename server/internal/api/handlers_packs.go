@@ -19,6 +19,7 @@ import (
 	"qinqin/internal/lemmapack"
 	"qinqin/internal/pack"
 	"qinqin/internal/packs"
+	"qinqin/internal/randx"
 	"qinqin/internal/sentences"
 	"qinqin/internal/themes"
 	"qinqin/internal/yomitan"
@@ -29,10 +30,7 @@ import (
 // pack stated them. Packs without a recorded licence (sentence packs
 // imported before the registry) list with empty fields; the web shows
 // them as "Licence not recorded".
-func (s *server) handleListPacks(w http.ResponseWriter, r *http.Request) {
-	if u := s.requireAdmin(w, r); u == nil {
-		return
-	}
+func (s *dictAPI) handleListPacks(w http.ResponseWriter, r *http.Request) {
 	list, err := packs.List(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
@@ -46,12 +44,14 @@ func (s *server) handleListPacks(w http.ResponseWriter, r *http.Request) {
 
 // handleUninstallPack serves DELETE /api/admin/packs/{type}/{packId}:
 // uninstalls one pack of any type. Pack files under <data>/packs stay.
-func (s *server) handleUninstallPack(w http.ResponseWriter, r *http.Request) {
-	if u := s.requireAdmin(w, r); u == nil {
-		return
-	}
+// The acting administrator re-authenticates; audited pack_uninstalled (#367).
+func (s *dictAPI) handleUninstallPack(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	if scopedPackID(r.PathValue("packId")) {
 		writeError(w, http.StatusNotFound, "not_found", "Pack not found.") // #318: a group or personal pack is its owner's
+		return
+	}
+	if !s.requireAdminReauthBody(w, r, u.ID) {
 		return
 	}
 	s.packMu.Lock()
@@ -67,6 +67,10 @@ func (s *server) handleUninstallPack(w http.ResponseWriter, r *http.Request) {
 	case err != nil:
 		writeInternal(w, r)
 	default:
+		if err := s.auditUninstall(r, u.ID, r.PathValue("type"), r.PathValue("packId")); err != nil {
+			writeInternal(w, r)
+			return
+		}
 		w.WriteHeader(http.StatusNoContent)
 	}
 }
@@ -86,7 +90,7 @@ type sentencePackBody struct {
 // registered sentence packs by name, public like the other pack lists so
 // the Sources page can credit them. Legacy packs without a registry row
 // have nothing to credit and are not listed.
-func (s *server) handleListSentencePacks(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleListSentencePacks(w http.ResponseWriter, r *http.Request) {
 	packs, err := sentences.ListPacks(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
@@ -207,11 +211,8 @@ type stagedResponse struct {
 // can review the licence before anything is imported. A stage slot is
 // reserved before the body is read, so concurrent uploads cannot each
 // spool a full-size pack.
-func (s *server) handleStagePack(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleStagePack(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	packsDir := filepath.Join(s.dataDir, "packs")
 	if err := os.MkdirAll(packsDir, 0o755); err != nil {
 		writeInternal(w, r)
@@ -230,11 +231,7 @@ func (s *server) handleStagePack(w http.ResponseWriter, r *http.Request) {
 		}
 	}()
 
-	token, err := newToken()
-	if err != nil {
-		writeInternal(w, r)
-		return
-	}
+	token := randx.Hex(16) // 128 bits
 	dir := filepath.Join(packsDir, ".stage-"+token)
 	zipPath := dir + ".zip"
 	staged := false
@@ -382,11 +379,8 @@ func (s *server) handleStagePack(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleDiscardStaged serves DELETE /api/admin/packs/staged/{token}.
-func (s *server) handleDiscardStaged(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleDiscardStaged(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	dir, found, busy := s.stages().discard(r.PathValue("token"), u.ID, s.now())
 	switch {
 	case !found:

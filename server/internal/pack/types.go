@@ -33,6 +33,9 @@ const (
 	// character, how its shape came about (docs/contracts/origins/). It
 	// builds no data package: the server serves an entry's origin.
 	TypeOrigins = "origins"
+	// TypePitch is a pitch-accent pack (#182): accents per term and
+	// reading (docs/contracts/pitch/). Its data package is pitch.<packId>.
+	TypePitch = "pitch"
 	// TypeTheme is a colour theme pack; it states no language.
 	TypeTheme = "theme"
 	// TypeFont is a hanzi/kanji font pack; it states no language.
@@ -120,6 +123,7 @@ var All = []Descriptor{
 	{Type: TypeImages, Registry: "image_packs", Languages: Many, Uploadable: true, Package: "images", Format: FormatImagesSVG},
 	{Type: TypeCourse, Registry: "course_packs", Languages: One, Uploadable: true, Format: FormatCourseJSON},
 	{Type: TypeOrigins, Registry: "origin_packs", Languages: One, Uploadable: true, Format: FormatOriginsJSONL},
+	{Type: TypePitch, Registry: "pitch_packs", Languages: One, Uploadable: true, Package: "pitch", Format: FormatPitchTSV},
 }
 
 // NotLocal is the condition, after a WHERE, that leaves the type's local

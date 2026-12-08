@@ -1,14 +1,14 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Entry, SegmentMatch, Sentence } from '$lib/api/types';
+import type { Entry, SegmentMatch, Sentence } from '#lib/api/types.ts';
 import type { FlowItem } from '../session/cardFlow';
 
-vi.mock('$lib/api/segment', () => ({ segmentWithReadings: vi.fn() }));
-vi.mock('$lib/api/entries', () => ({ putSentenceTranslation: vi.fn(), translateSentenceWithAI: vi.fn() }));
-vi.mock('$lib/features/reader/PopupStackView.svelte', () => ({ default: () => ({}) }));
+vi.mock('#lib/api/segment.ts', () => ({ segmentWithReadings: vi.fn() }));
+vi.mock('#lib/api/entries.ts', () => ({ putSentenceTranslation: vi.fn(), translateSentenceWithAI: vi.fn() }));
+vi.mock('#lib/features/reader/PopupStackView.svelte', () => ({ default: () => ({}) }));
 
-import { segmentWithReadings } from '$lib/api/segment';
-import { putSentenceTranslation, translateSentenceWithAI } from '$lib/api/entries';
+import { segmentWithReadings } from '#lib/api/segment.ts';
+import { putSentenceTranslation, translateSentenceWithAI } from '#lib/api/entries.ts';
 import ReadCard from './ReadCard.svelte';
 import CardHarness from '../face/testing/CardHarness.svelte';
 

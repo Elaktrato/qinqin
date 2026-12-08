@@ -3,9 +3,9 @@
 // undo the same. The timings are in the #305 plan (browse.bench.ts).
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { newSession, studyContext, type TestContext } from '$lib/testing/context';
-import { WORKSPACE_ID, card, deck, isPush, itemsOf, jsonResponse, pluginRow, pushBodies, rawResponse, useStudyStoreMocks } from '$lib/testing/studyFetch';
-import type { StudyCard } from '$lib/studycore/types';
+import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
+import { WORKSPACE_ID, card, deck, isPush, itemsOf, jsonResponse, pluginRow, pushBodies, rawResponse, useStudyStoreMocks } from '#lib/testing/studyFetch.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
 import { bulkCards, bulkRestore } from './bulk';
 
 let ctx: TestContext = studyContext();

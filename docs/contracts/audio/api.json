@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "rule": "audio/api",
+ "note": "The answers of the recorded-audio routes (#419). GET /api/audio/entries/{id} (signed in): what an entry can play, {terms, syllables}: terms the recordings of the whole word, syllables null for a language without syllable clips, otherwise one slot per pinyin reading of the entry, in its order: the clips to play in sequence, or null when the syllable has none. A clip: {url (GET it for the file), packId, license, attribution, source (\"\" when none)}. POST /api/audio/resolve {entryIds} (signed in, at most 200): the same per entry id, as a map from the id. The seed: a synthetic zh audio pack (a term clip for 你好, a syllable clip for xíng) and the entries 你好 and 行. Go: server/internal/api/contract_dictionary_test.go (TestContractAreaAnswers, a live server); web: apps/web/src/lib/api/audio.contract.test.ts.",
+ "entry": {
+  "route": "GET /api/audio/entries/{行}",
+  "answer": {
+   "terms": [],
+   "syllables": [
+    [
+     {
+      "url": "/api/audio/clips/22d207cf6d463c5f8a7928616b0a801de6b55dc34422c1e930d30d3c77f43d0b.ogg",
+      "packId": "zh-audio",
+      "license": "CC BY 4.0",
+      "attribution": "Bob",
+      "source": ""
+     }
+    ],
+    null
+   ]
+  }
+ },
+ "resolve": {
+  "route": "POST /api/audio/resolve {\"entryIds\": [你好, 行]}",
+  "answer": {
+   "1": {
+    "terms": [
+     {
+      "url": "/api/audio/clips/6dc275f273a34d1a7c6d8de275c22ccf77c46a502da6495402e3800131593ab2.ogg",
+      "packId": "zh-audio",
+      "license": "CC0",
+      "attribution": "Ann",
+      "source": "https://example.test/t"
+     }
+    ],
+    "syllables": [
+     null
+    ]
+   },
+   "2": {
+    "terms": [],
+    "syllables": [
+     [
+      {
+       "url": "/api/audio/clips/22d207cf6d463c5f8a7928616b0a801de6b55dc34422c1e930d30d3c77f43d0b.ogg",
+       "packId": "zh-audio",
+       "license": "CC BY 4.0",
+       "attribution": "Bob",
+       "source": ""
+      }
+     ],
+     null
+    ]
+   }
+  }
+ }
+}

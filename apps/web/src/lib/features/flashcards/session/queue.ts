@@ -1,14 +1,14 @@
 // The queue of one session (#278: split from scheduler.ts, which keeps the derived schedules): the due cards,
 // earliest due first, then the never-reviewed ones, admitted under the session caps and the daily limits.
 
-import { orderNew } from '$lib/studycore/newOrder';
-import { compareById, instantOf, isValidReview } from '$lib/studycore/reviewOrder';
-import { isDueNow, type StudyContext } from '$lib/studycore/studyContext';
-import { dayCountsCached, type Candidate, type DayCounts } from '$lib/studycore/limits';
+import { orderNew } from '#lib/studycore/newOrder.ts';
+import { compareById, instantOf, isValidReview } from '#lib/studycore/reviewOrder.ts';
+import { isDueNow, type StudyContext } from '#lib/studycore/studyContext.ts';
+import { dayCountsCached, type Candidate, type DayCounts } from '#lib/studycore/limits.ts';
 import { admitSession } from './sessionQueue';
-import { scheduleFor, type Schedule } from '$lib/studycore/scheduler';
-import { isSuspended } from '$lib/studycore/suspend';
-import type { ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
+import { scheduleFor, type Schedule } from '#lib/studycore/scheduler.ts';
+import { isSuspended } from '#lib/studycore/suspend.ts';
+import type { ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
 
 const instant = instantOf;
 const byId = compareById;

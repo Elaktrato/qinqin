@@ -87,7 +87,7 @@ func TestStageAndInstallFontPack(t *testing.T) {
 	if text := bodyText(resp); !strings.Contains(text, `"type":"font","packId":"test-font"`) {
 		t.Errorf("admin list = %s", text)
 	}
-	resp = doJSON(t, http.MethodDelete, e.ts.URL, "/api/admin/packs/font/test-font", e.admin, nil)
+	resp = doJSON(t, http.MethodDelete, e.ts.URL, "/api/admin/packs/font/test-font", e.admin, proofOf("admin"))
 	if resp.StatusCode != http.StatusNoContent {
 		t.Fatalf("uninstall = %d %s", resp.StatusCode, bodyText(resp))
 	}

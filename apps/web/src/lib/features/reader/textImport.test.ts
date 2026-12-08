@@ -1,15 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../docs/contracts/library/import.json';
-import { API_ERROR_KEYS } from '$lib/api/apiErrors';
-import { t } from '$lib/i18n';
+import { API_ERROR_KEYS } from '#lib/api/apiErrors.ts';
+import { t } from '#lib/i18n/index.ts';
 import {
 	IMPORT_ACCEPT,
 	IMPORT_MAX_BYTES,
 	PREVIEW_CHAPTERS,
 	formatLabel,
 	importProblem,
-	languageConflict,
-	sourceLabel
+	languageConflict
 } from './textImport';
 
 describe('text import rules (library/import.json)', () => {
@@ -23,15 +22,10 @@ describe('text import rules (library/import.json)', () => {
 		for (const code of fixture.errors) expect(Object.hasOwn(API_ERROR_KEYS, code), code).toBe(true);
 	});
 
-	it('every source and format has a readable label', () => {
-		for (const source of new Set(Object.values(fixture.sources))) {
-			expect(sourceLabel(source), source).not.toBe(source);
-		}
+	it('every format has a readable label', () => {
 		for (const format of [...new Set(Object.values(fixture.extensions)), 'html']) {
 			expect(formatLabel(format), format).not.toBe(format);
 		}
-		// Another source (a public-domain library) keeps its own name.
-		expect(sourceLabel('gutenberg')).toBe('gutenberg');
 	});
 });
 

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../docs/contracts/aids/diagrams.json';
-import { ratio } from '$lib/theme/contrast';
-import { FALLBACK_THEMES } from '$lib/theme/fallback';
+import { ratio } from '#lib/theme/contrast.ts';
+import { FALLBACK_THEMES } from '#lib/theme/fallback.ts';
 import {
 	DIAGRAM_ROLES,
 	MAX_PARTS,

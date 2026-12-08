@@ -1,4 +1,4 @@
-import { newSession, studyContext, type TestContext } from '$lib/testing/context';
+import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
 // docs/contracts/sync/unreadable-rows.json through the study load: one page
 // with an unreadable row of every typed family (malformed, or from a newer
 // client) loads the readable rows, reports the others, and no write ever
@@ -6,12 +6,12 @@ import { newSession, studyContext, type TestContext } from '$lib/testing/context
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import fixture from '../../../../../docs/contracts/sync/unreadable-rows.json';
-import { parsePullPage } from '$lib/sync/pager';
+import { parsePullPage } from '#lib/sync/pager.ts';
 import { STUDY_COLLECTIONS, type StudyCollection } from './rows';
-import { addCard, unskipKind } from '$lib/features/flashcards/commands/cards';
-import { deleteDeck, saveDeckCardTypes, saveDeckCardTypesForDecks } from '$lib/features/flashcards/commands/decks';
+import { addCard, unskipKind } from '#lib/features/flashcards/commands/cards.ts';
+import { deleteDeck, saveDeckCardTypes, saveDeckCardTypesForDecks } from '#lib/features/flashcards/commands/decks.ts';
 import { loadRawStudyData, loadStudyData, studyPullPages } from './data';
-import { saveDeckLimits, saveWorkspaceLimits, setActiveSet } from '$lib/features/flashcards/commands/settings';
+import { saveDeckLimits, saveWorkspaceLimits, setActiveSet } from '#lib/features/flashcards/commands/settings.ts';
 import { saveGoals, setKnownMark } from './commands/keyed';
 import { UnreadableRowError } from './unreadable';
 

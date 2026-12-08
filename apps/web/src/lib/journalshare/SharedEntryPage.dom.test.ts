@@ -1,14 +1,14 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fx from '../../../../../docs/contracts/journal-sharing/api.json';
 
-vi.mock('$lib/api/journalShare', async (orig) => {
-	const real = await orig<typeof import('$lib/api/journalShare')>();
+vi.mock('#lib/api/journalShare.ts', async (orig) => {
+	const real = await orig<typeof import('#lib/api/journalShare.ts')>();
 	return { ...real, sharedEntry: vi.fn(), addComment: vi.fn(), addCorrection: vi.fn(), decideCorrection: vi.fn(), deleteComment: vi.fn() };
 });
 
-import * as api from '$lib/api/journalShare';
+import * as api from '#lib/api/journalShare.ts';
 import SharedEntryPage from './SharedEntryPage.svelte';
 
 let ctx: TestContext = testContext();

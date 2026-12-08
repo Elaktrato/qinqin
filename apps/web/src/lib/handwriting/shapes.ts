@@ -2,7 +2,7 @@
 // the unit box resampled by arc length to SHAPE_POINTS points, each coordinate quantised to 64 steps and written as
 // one base64url character. The server builds these (strokes.Shapes); encodeShape is the same rule for tests and
 // measurements.
-import type { Pt } from '$lib/writing/strokes';
+import type { Pt } from '#lib/writing/strokes.ts';
 
 export const SHAPE_POINTS = 6;
 export const SHAPE_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';

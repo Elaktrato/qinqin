@@ -8,19 +8,19 @@ import {
 	scheduleIndex,
 	STATS_WINDOW_DAYS,
 	type ScheduleIndex
-} from '$lib/features/flashcards/decks/deckStats';
-import { flashcardAmounts } from '$lib/goals/amounts';
-import type { DeckSettings } from '$lib/studycore/deckSettings';
-import { dailyStreak } from '$lib/studycore/exp';
-import type { CourseStep } from '$lib/studycore/courseCounting';
-import type { DrillAnswer } from '$lib/studycore/drills';
-import type { GrammarRun } from '$lib/studycore/grammarRuns';
-import { knownEntries } from '$lib/studycore/known';
-import { isValidReview, type Schedule } from '$lib/studycore/scheduler';
-import { contextFor } from '$lib/studycore/studyContext';
-import type { Deck, PracticeEvent, ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
-import type { Run } from '$lib/studycore/vacation';
-import { addDays, type StudyDay } from '$lib/time/studyDay';
+} from '#lib/features/flashcards/decks/deckStats.ts';
+import { flashcardAmounts } from '#lib/goals/amounts.ts';
+import type { DeckSettings } from '#lib/studycore/deckSettings.ts';
+import { dailyStreak } from '#lib/studycore/exp.ts';
+import type { CourseStep } from '#lib/studycore/courseCounting.ts';
+import type { DrillAnswer } from '#lib/studycore/drills.ts';
+import type { GrammarRun } from '#lib/studycore/grammarRuns.ts';
+import { knownEntries } from '#lib/studycore/known.ts';
+import { isValidReview, type Schedule } from '#lib/studycore/scheduler.ts';
+import { contextFor } from '#lib/studycore/studyContext.ts';
+import type { Deck, PracticeEvent, ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
+import type { Run } from '#lib/studycore/vacation.ts';
+import { addDays, type StudyDay } from '#lib/time/studyDay.ts';
 
 export { STATS_WINDOW_DAYS };
 

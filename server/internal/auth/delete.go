@@ -225,8 +225,27 @@ var userTables = []UserTable{
 	{Name: "friends", Columns: []string{"user_id", "target_id"},
 		Statements: []string{`DELETE FROM friends WHERE user_id = ?1 OR target_id = ?1`},
 		PreviewKey: "friends", Count: `SELECT COUNT(*) FROM friends WHERE user_id = ?1`, Export: ExportSkip, ExportReason: skipFriends, Restore: RestoreKeep},
+	// friend_sharing holds the audience of each profile part (#364): listed in
+	// account.json's profile for information, never restored (what others see
+	// changes only by the person's own hand).
 	{Name: "friend_sharing", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM friend_sharing WHERE user_id = ?1`},
-		Export: ExportSkip, ExportReason: skipFriends, Restore: RestoreKeep},
+		Export: ExportRows, Restore: RestoreKeep},
+	// Profiles (#364, migration 116): what the person wrote on their profile
+	// (name, about, face colour, languages shown). Removed with the account;
+	// in account.json's profile for information, never restored (it is shown
+	// to other people of this server).
+	{Name: "profiles", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM profiles WHERE user_id = ?1`},
+		Export: ExportRows, Restore: RestoreKeep},
+	// The notification inbox (#365, migration 117): the person's items (and
+	// every item whose other person they are) and their push state. Removed
+	// with the account; the items in account.json's notifications for
+	// information (other people by user name), never restored (another
+	// server's people are not this one's).
+	{Name: "notifications", Columns: []string{"user_id", "actor_id"},
+		Statements: []string{`DELETE FROM notifications WHERE user_id = ?1 OR actor_id = ?1`},
+		Export:     ExportRows, Restore: RestoreKeep},
+	{Name: "notification_push", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM notification_push WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: "the inbox's push state (#365)", Restore: RestoreKeep},
 	{Name: "friend_nudges", Columns: []string{"user_id", "target_id"},
 		Statements: []string{`DELETE FROM friend_nudges WHERE user_id = ?1 OR target_id = ?1`},
 		Export:     ExportSkip, ExportReason: skipFriends, Restore: RestoreKeep},
@@ -422,6 +441,10 @@ var userTables = []UserTable{
 	{Name: "oidc_links", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM oidc_links WHERE user_id = ?1`},
 		PreviewKey: "linkedAccounts", Count: `SELECT COUNT(*) FROM oidc_links WHERE user_id = ?1`, Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
 	{Name: "auth_challenges", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM auth_challenges WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
+	// A pending change of the confirmed address (#378): the hash of the old
+	// address's link and the address asked for; security data.
+	{Name: "email_changes", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM email_changes WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
 }
 

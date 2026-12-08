@@ -1,10 +1,10 @@
-import type { AudioResolution } from '$lib/api/audio';
-import type { Entry } from '$lib/api/types';
+import type { AudioResolution } from '#lib/api/audio.ts';
+import type { Entry } from '#lib/api/types.ts';
 import { headwordClips } from './button';
 import { clipObjectUrl } from './source';
-import type { ClipCache } from '$lib/context/caches';
+import type { ClipCache } from '#lib/context/caches.ts';
 import type { AudioSettings } from './settings';
-import type { AudioClip } from '$lib/api/audio';
+import type { AudioClip } from '#lib/api/audio.ts';
 
 /** What a study card can play for its entry. */
 export interface CardAudio {

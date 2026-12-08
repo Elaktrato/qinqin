@@ -1,12 +1,12 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/sharedDecks', () => ({ publishDeck: vi.fn() }));
-vi.mock('$lib/api/groups', () => ({ myGroups: vi.fn() }));
+vi.mock('#lib/api/sharedDecks.ts', () => ({ publishDeck: vi.fn() }));
+vi.mock('#lib/api/groups.ts', () => ({ myGroups: vi.fn() }));
 
-import { myGroups } from '$lib/api/groups';
-import { publishDeck } from '$lib/api/sharedDecks';
+import { myGroups } from '#lib/api/groups.ts';
+import { publishDeck } from '#lib/api/sharedDecks.ts';
 import PublishDeckDialog from './PublishDeckDialog.svelte';
 
 let ctx: TestContext;
@@ -30,17 +30,17 @@ describe('PublishDeckDialog', () => {
 		expect((screen.getByLabelText('Name') as HTMLInputElement).value).toBe('Animals');
 		expect((screen.getByLabelText('Author name shown') as HTMLInputElement).value).toBe('ada');
 		expect((screen.getByRole('button', { name: 'Share' }) as HTMLButtonElement).disabled).toBe(true);
-		await waitFor(() => expect(screen.getByRole('option', { name: 'Class 2b' })).toBeTruthy());
-		expect(screen.queryByRole('option', { name: 'Asked to join' })).toBeNull();
+		await waitFor(() => expect(screen.getByRole('radio', { name: /^Class 2b/ })).toBeTruthy());
+		expect(screen.queryByRole('radio', { name: /^Asked to join/ })).toBeNull();
 		expect(screen.getByText(/Your progress, notes and edits stay private/)).toBeTruthy();
 	});
 
 	it('publishes to a group and says when the deck waits for approval', async () => {
 		vi.mocked(publishDeck).mockResolvedValue({ id: 3, version: 1, status: 'pending' } as never);
 		render(PublishDeckDialog, { props, context: ctx.context });
-		await waitFor(() => expect(screen.getByRole('option', { name: 'Class 2b' })).toBeTruthy());
+		await waitFor(() => expect(screen.getByRole('radio', { name: /^Class 2b/ })).toBeTruthy());
 		await fireEvent.change(screen.getByLabelText(/^Licence/), { target: { value: 'CC0-1.0' } });
-		await fireEvent.change(screen.getByLabelText('Who can see it'), { target: { value: '4' } });
+		await fireEvent.click(screen.getByRole('radio', { name: /^Class 2b/ }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Share' }));
 		await screen.findByText('Sent. The deck appears for others once the server admin approves it.');
 		expect(publishDeck).toHaveBeenCalledWith({

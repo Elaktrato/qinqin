@@ -1,12 +1,20 @@
-import type { SentenceSource } from '$lib/api/types';
+import type { SentenceSource } from '#lib/api/types.ts';
 
 export type ReaderRoute =
 	| { view: 'library' }
 	| { view: 'sources' }
+	| { view: 'import' }
 	| { view: 'book'; id: number; chapter: number };
 
 export const LIBRARY_HREF = '/reader';
 export const SOURCES_HREF = '/reader/sources';
+/** The Import page (#362): your own text and the free libraries. */
+export const IMPORT_HREF = '/reader/import';
+
+/** sourceHref of the browser opened on one source's tab (the Read place's Graded tile, the Import page's rows). */
+export function sourceTabHref(id: string): string {
+	return `${SOURCES_HREF}?source=${encodeURIComponent(id)}`;
+}
 
 export function bookHref(id: number, chapter = 0): string {
 	return `${LIBRARY_HREF}/book/${id}/${chapter}`;
@@ -31,6 +39,7 @@ export function parseRoute(rest: string): ReaderRoute {
 	const parts = rest.split('/').filter((part) => part !== '');
 	if (parts.length === 0) return library;
 	if (parts[0] === 'sources' && parts.length === 1) return { view: 'sources' };
+	if (parts[0] === 'import' && parts.length === 1) return { view: 'import' };
 	if (parts[0] === 'book' && (parts.length === 2 || parts.length === 3)) {
 		const id = parseIndex(parts[1]);
 		const chapter = parts.length === 3 ? parseIndex(parts[2]) : 0;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import keysFx from '../../../../../docs/contracts/group-permissions/keys.json';
 import resolveFx from '../../../../../docs/contracts/group-permissions/resolve.json';
-import type { PermissionValue } from '$lib/api/permissions';
+import type { PermissionValue } from '#lib/api/permissions.ts';
 import { PERMISSION_KEYS, PERMISSION_TEXT, given, grants, resolvePermission } from './permissionKeys';
 
 describe('permission keys (contract)', () => {

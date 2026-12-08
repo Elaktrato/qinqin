@@ -1,7 +1,6 @@
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"net/http"
 	"strconv"
@@ -36,20 +35,15 @@ type entryRankBody struct {
 // has no pack. It reads shared data only: every user gets the same
 // answer. A new-card order "most frequent first" asks only for the
 // entries of new cards (docs/contracts/frequency/README.md).
-func (s *server) handleFrequencyRanks(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
-	body, ok := readBody(w, r, maxEntryBasesBody)
-	if !ok {
-		return
-	}
+func (s *dictAPI) handleFrequencyRanks(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		Language string  `json:"language"`
 		IDs      []int64 `json:"ids"`
 	}
-	if err := json.NewDecoder(bytes.NewReader(body)).Decode(&req); err != nil ||
-		len(req.IDs) == 0 || len(req.IDs) > maxEntryBasesIDs {
+	if !decodeBody(w, r, &req, maxEntryBasesBody, true) {
+		return
+	}
+	if len(req.IDs) == 0 || len(req.IDs) > maxEntryBasesIDs {
 		writeError(w, http.StatusBadRequest, "bad_request", "ids must be 1 to 500 entry ids.")
 		return
 	}
@@ -128,10 +122,7 @@ func firstGloss(e lexicon.Entry) string {
 // top 2000 is resolved once per pack content (s.freqTop). Shared data,
 // no overlay: every user gets the same answer. Signed in because the
 // first call per pack is expensive.
-func (s *server) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
+func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 	size, ok := starterSizes[r.URL.Query().Get("size")]
 	if !ok {
 		writeError(w, http.StatusBadRequest, "bad_request", "size must be 500, 1000 or 2000.")

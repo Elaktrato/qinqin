@@ -51,7 +51,7 @@ export type Credentials = () => { server: string; token: string };
 
 /**
  * addonFetch wraps the frame's fetch: a request for an add-on route, given as a same-origin `/api/` path, goes to
- * the server with `Authorization: Bearer <token>` and no cookies; every other request rejects with
+ * the server with `Authorization: Bearer <token>`, no cookies and no session header; every other request rejects with
  * AddonBlockedError.
  */
 export function addonFetch(base: typeof fetch, credentials: Credentials): typeof fetch {
@@ -68,6 +68,8 @@ export function addonFetch(base: typeof fetch, credentials: Credentials): typeof
 		if (server === '' || token === '') return Promise.reject(new AddonBlockedError('requests before sign-in'));
 		const headers = new Headers(init?.headers);
 		headers.set('authorization', `Bearer ${token}`);
+		// The web app's cookie-session header (#377): the add-on signs in with its token only, and CORS refuses it.
+		headers.delete('x-qinqin-csrf');
 		return base(`${server}${path}`, { ...init, headers, credentials: 'omit' });
 	};
 }

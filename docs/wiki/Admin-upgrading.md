@@ -2,9 +2,9 @@
 
 ## The routine
 
-1. **Back up first** ([Backup, recovery and the command line](Admin-backup-and-recovery)). Read the release notes of the new version on the repository's Releases page; Settings → Admin → Updates shows them and tells you when a newer release exists ([Updates and the release check](Admin-updates)).
-2. Change the tag in `QINQIN_IMAGE` (or pull `latest`) and redeploy; in Portainer enable *Pull latest image*. With a deployment provider set up, Settings → Admin → Updates does this step for you ([Applying an update](Admin-updates#applying-an-update)).
-3. Read the container log of the first start. It tells you when a `qinqin seed` is due; Settings → Admin → Updates lists those packs and has **Run seed**.
+1. **Back up first** ([Backup, recovery and the command line](Admin-backup-and-recovery)). Read the release notes of the new version on the repository's Releases page; Server admin → Updates shows them and tells you when a newer release exists ([Updates and the release check](Admin-updates)).
+2. Change the tag in `QINQIN_IMAGE` (or pull `latest`) and redeploy; in Portainer enable *Pull latest image*. With a deployment provider set up, Server admin → Updates does this step for you ([Applying an update](Admin-updates#applying-an-update)).
+3. Read the container log of the first start. It tells you when a `qinqin seed` is due; Server admin → Updates lists those packs and has **Run seed**.
 
 Database migrations are embedded in the binary and run automatically at start (`server/internal/db`). They are one-way. **Downgrading is not supported**: that includes running an older image on an upgraded database. Going back needs the backup you took before the upgrade.
 
@@ -30,23 +30,23 @@ In the Portainer console the seed is `qinqin seed`; with plain compose `docker c
 - Server backups now include `avatars/` (profile pictures) with the database.
 - **v0.3.x clients are no longer supported.** Before you upgrade, open the app online on every device (every browser and every installed copy) and let it finish syncing: a copy of the app from before v0.4.0 may hold reviews it cached offline and never sent, and the upgraded server no longer accepts them from that old copy. Afterwards nothing is lost.
 - The old sync form (`GET /api/sync/pull` without `v=2`) is gone and answers 404; scripts use the paged pull ([API access tokens](API-Access-tokens)). The plugin-data routes no longer serve or accept cards, decks, deck settings, limits or FSRS sets under their old `qinqin-flashcards` keys.
-- Every installed grammar pack now shows on the Grammar page (manage packs in Settings → Data).
+- Every installed grammar pack now shows on the Grammar page (manage packs in Server admin → Packs).
 - **There are no plugins any more (#199).** Migrations 044 to 047 move the journal's entries, reviews, topic ideas and settings, grammar progress and the core's settings rows into their own tables and the four features' switches into `feature_switches`, then drop `plugin_data`, `plugin_states` and `plugin_registry`. What does not convert cleanly is wiped: admin-registered plugins, the plugin order, rows of other plugins, journal and grammar rows that do not decode, the plugin origin of copied decks. The plugin routes are gone (`/api/plugins…`, `POST /api/admin/plugins`).
 - Personal backups made before this release no longer restore (backup format 2): make a new one after upgrading.
 - Flashcards rows that a v0.3 binary run on an upgraded database wrote are no longer taken over at start (running an older binary on a newer database stays unsupported).
-- `GET /api/admin/packs` (Settings → Data) no longer lists sentences imported before v0.2.0 without a registry row. If removing a language answers 409 "sentences from an older pack", the message names each such pack: remove it with `DELETE /api/admin/sentences/<pack>`.
+- `GET /api/admin/packs` (Server admin → Packs) no longer lists sentences imported before v0.2.0 without a registry row. If removing a language answers 409 "sentences from an older pack", the message names each such pack: remove it with `DELETE /api/admin/sentences/<pack>`.
 
 ### To v0.5.0
 
 - No database migrations.
-- Run `qinqin seed` once to install the new Chinese (≈ HSK) and Japanese (≈ JLPT) grammar packs: the first-start auto-seed runs only on a fresh instance. The old `zh-grammar-demo` pack stays installed until you uninstall it in Settings → Data ([Data packs on the server](Admin-data-packs)).
+- Run `qinqin seed` once to install the new Chinese (≈ HSK) and Japanese (≈ JLPT) grammar packs: the first-start auto-seed runs only on a fresh instance. The old `zh-grammar-demo` pack stays installed until you uninstall it in Server admin → Packs ([Data packs on the server](Admin-data-packs)).
 - An open tab of the old app counts both reviews of a changed grade until it is reloaded.
 
 ### To v0.4.0
 
 - **Migration 038** moves the flashcards data (cards, decks, deck settings, daily limits, FSRS parameter sets and the active set) from plugin data into typed tables, keeping every card id, review, setting, version and stamp. Nothing is lost; a row no v0.3 client could read stays where it was. Open tabs of a cached v0.3 app keep reading and writing their cards until they are reloaded. Old `/p/flashcards` and `/p/reader` links redirect to `/flashcards` and `/reader`.
 - A v0.3 personal backup restores on v0.4, and a v0.4 backup restores on v0.3: that is the way back for a user. Running the v0.3 binary on the upgraded database is unsupported; if it happened, the flashcards rows it wrote are taken over at the next v0.4 start, except changes to rows v0.4 already holds.
-- **Migration 039 (data packages).** At the first start the server installs the image's stroke-order pack, then builds the data packages into `/data/packages` in the background: about a minute for Chinese and Japanese on a full seed; the app works meanwhile and Settings → Data says "Packages are being built". Plan disk space for them ([Data packs on the server](Admin-data-packs)). Packs installed before this release have no licence files stored: run `qinqin seed` once.
+- **Migration 039 (data packages).** At the first start the server installs the image's stroke-order pack, then builds the data packages into `/data/packages` in the background: about a minute for Chinese and Japanese on a full seed; the app works meanwhile and Server admin → Packs says "Packages are being built". Plan disk space for them ([Data packs on the server](Admin-data-packs)). Packs installed before this release have no licence files stored: run `qinqin seed` once.
 - **The sync pull no longer carries dictionary data.** Scripts that read the lexicon collections (`entries`, `links`, `senses`, `levelMembers`, `dictionaries`, `schemes`, `levels`) from `GET /api/sync/pull` now get 400 `sync_collection_moved` and must download the data packages instead ([API access tokens](API-Access-tokens)).
 - **Migration 040** adds each user's interface language (empty: follow the browser).
 

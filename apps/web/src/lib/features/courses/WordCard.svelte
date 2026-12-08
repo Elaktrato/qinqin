@@ -1,12 +1,12 @@
 <script lang="ts">
-	// A word (or character) introduced in a lesson (#222, Ruling 13): its form, its reading as the workspace's
-	// romanisation setting allows (#284), its gloss and the device voice; a single character also shows its
-	// origin (#230), without links out of the lesson.
-	import CharacterOrigin from '$lib/aids/CharacterOrigin.svelte';
-	import PlayButton from '$lib/components/PlayButton.svelte';
-	import { studyLang } from '$lib/i18n/lang';
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	// A word (or character) introduced in a lesson (#222, Ruling 13; v0.11.0 LessonWord board, #360): the kicker, its
+	// reading in the accent as the workspace's romanisation setting allows (#284), the form large, its gloss and the
+	// device voice; a single character also shows its origin (#230), without links out of the lesson.
+	import CharacterOrigin from '#lib/aids/CharacterOrigin.svelte';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { WordInfo } from './flow';
 
 	let { word, language, deviceVoice, heading }: { word: WordInfo; language: string; deviceVoice: boolean; heading: string } = $props();
@@ -17,20 +17,21 @@
 
 <section class="word" aria-label={heading}>
 	<p class="kicker">{heading}</p>
-	<p class="form" lang={studyLang(language) ?? language}>{word.form}</p>
-	{#if reading}<p class="reading">{reading}</p>{/if}
-	<p class="gloss">{word.gloss ?? t('courses.player.noGloss')}</p>
-	<PlayButton clips={[]} speakText={word.form} lang={language} {deviceVoice} label={word.form} />
+	<div class="card">
+		{#if reading}<p class="reading">{reading}</p>{/if}
+		<p class="form" lang={studyLang(language) ?? language}>{word.form}</p>
+		<p class="gloss">{word.gloss ?? t('courses.player.noGloss')}</p>
+		<PlayButton clips={[]} speakText={word.form} lang={language} {deviceVoice} label={word.form} />
+	</div>
 	<div class="origin"><CharacterOrigin entryId={word.entryId} written={word.form} {language} heading={null} links={false} /></div>
 </section>
 
 <style>
 	.word {
 		display: flex;
+		flex: 1;
 		flex-direction: column;
-		align-items: center;
 		gap: var(--space-2);
-		text-align: center;
 	}
 
 	.word p {
@@ -38,25 +39,44 @@
 		overflow-wrap: anywhere;
 	}
 
-	.kicker,
-	.reading {
+	.kicker {
 		color: var(--readable-muted);
+		font-size: var(--font-size-label);
+		font-weight: var(--weight-bold);
+	}
+
+	.card {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-2);
+		padding-block: var(--space-4);
+		text-align: center;
+	}
+
+	.reading {
+		color: var(--reading-accent);
+		font-size: var(--font-size-l);
+		font-weight: var(--weight-strong);
 	}
 
 	.form {
 		font-family: var(--font-hanzi);
-		font-size: var(--font-size-xxl);
-		line-height: var(--line-tight);
+		font-size: calc(2 * var(--font-size-xxl));
+		line-height: 1;
 	}
 
 	.gloss {
 		font-size: var(--font-size-l);
+		font-weight: var(--weight-strong);
 	}
 
 	.origin {
 		width: 100%;
 		max-width: 32rem;
-		text-align: start;
+		align-self: center;
 	}
 
 	.origin:empty {

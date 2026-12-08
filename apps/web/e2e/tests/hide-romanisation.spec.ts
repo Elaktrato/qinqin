@@ -31,7 +31,7 @@ async function noHorizontalScroll(page: Page): Promise<void> {
 
 async function startStudying(page: Page): Promise<void> {
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: 'Start studying' }).click();
+	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 }
 
@@ -46,7 +46,7 @@ test('Chinese with pinyin and bopomofo hidden: none on the word page, the card o
 	await expect(page.getByLabel('Readings')).toContainText('nǐ hǎo');
 
 	// Settings → Study → Romanisation: both Never, saved on the server.
-	await page.goto('/settings?tab=study');
+	await page.goto('/settings?tab=display');
 	for (const name of ['Show pinyin', 'Show bopomofo (zhuyin)']) {
 		const saved = page.waitForResponse((r) => r.request().method() === 'PUT' && /\/api\/workspaces\/\d+$/.test(r.url()));
 		await page.getByRole('group', { name }).getByRole('radio', { name: 'Never' }).check();

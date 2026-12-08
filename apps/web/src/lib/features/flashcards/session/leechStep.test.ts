@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_LEECH_POLICY } from '$lib/studycore/leech';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
-import * as build from '$lib/testing/study';
+import { DEFAULT_LEECH_POLICY } from '#lib/studycore/leech.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+import * as build from '#lib/testing/study.ts';
 import { cardLapses, leechAtAnswer, sessionCopy, withMarks } from './leechStep';
 
 const AT = '2026-11-30T10:00:00Z';

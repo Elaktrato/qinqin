@@ -4,7 +4,7 @@
 // the variant-converted runs, never the ruby. These are the coordinates
 // dom.ts selectionSpan and the lookup already use, so a selection maps to
 // a highlight without conversion.
-import type { Highlight, HighlightColor } from '$lib/api/types';
+import type { Highlight, HighlightColor } from '#lib/api/types.ts';
 import { sliceCodePoints, type Run } from './paragraphText';
 
 export type { Highlight, HighlightColor };

@@ -20,6 +20,9 @@ func bytesText(n int64) string {
 	return fmt.Sprintf("%.1f GB", float64(n)/(k*k*k))
 }
 
+// WikiBase is where a fix's Docs page lives.
+const WikiBase = "https://github.com/Elaktrato/qinqin/wiki/"
+
 // areaOf is the part of a check's name before the dot.
 func areaOf(check string) string {
 	a, _, _ := strings.Cut(check, ".")
@@ -50,6 +53,8 @@ func WriteText(w io.Writer, r *Report, title string) {
 			fmt.Fprintf(w, "  %-8s %-12s fix: %s\n", "", "", f.Fix.Command)
 		case f.Fix.Settings != "":
 			fmt.Fprintf(w, "  %-8s %-12s fix: Settings → Admin → %s\n", "", "", f.Fix.Settings)
+		case f.Fix.Docs != "":
+			fmt.Fprintf(w, "  %-8s %-12s fix: see %s%s\n", "", "", WikiBase, f.Fix.Docs)
 		}
 	}
 }

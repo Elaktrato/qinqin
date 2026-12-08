@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Workspace } from '$lib/api/types';
+import type { Workspace } from '#lib/api/types.ts';
 import { confirmLabel, forgetWorkspace, labelMatches } from './workspaceDelete';
 
 function fakeStorage(entries: Record<string, string> = {}): Storage {

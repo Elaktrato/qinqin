@@ -2,8 +2,8 @@
 // they were (for one undo), partial failure.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { newSession, studyContext, type TestContext } from '$lib/testing/context';
-import type { StudyCard } from '$lib/studycore/types';
+import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
 import {
 	WORKSPACE_ID,
 	card,
@@ -17,7 +17,7 @@ import {
 	rawResponse,
 	useStudyStoreMocks,
 	writtenRows
-} from '$lib/testing/studyFetch';
+} from '#lib/testing/studyFetch.ts';
 import { PartialCardsError } from './cards';
 import { bulkCards, bulkRestore } from './bulk';
 

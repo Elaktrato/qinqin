@@ -1,0 +1,148 @@
+{
+ "description": "Review outbox v4 (#455): the v3 queue (IndexedDB database 'qinqin-outbox', object store 'items') also holds typed card writes made while the server could not be reached. The store's records have out-of-line keys: an event item {userId, queuedAt, event} under event.id (unchanged from v3), a row item {userId, queuedAt, row} under row.key. row = {key, workspaceId, collection, mode, body, stamp, knownAt?, deleted?}: key 'row:<workspaceId>:<collection>:<id>', mode 'add' (a new card, or a card brought back) or 'edit', body the typed row's body (docs/contracts/study/), stamp the last-write-wins stamp it was planned with, knownAt the newest stamp the server held for the row when the first queued write was planned (absent: the server held none). `keys` names a row item's key. `replace`: a later write to a queued row replaces it; an add stays an add and the first knownAt is kept (the queued stamps never reached the server). The settle rules of v3 (adoption, per-user flush, 30-day expiry of another user's items) apply to row items unchanged (`settle`). `order`: a flush sends the user's row items before their event items, each oldest first (queuedAt, then key). `counts`: what the status line and the sign-out prompt count for a user (reviews: event items; newCards: row items with mode add; changes: row items with mode edit). `flush`: what a flush does with one row item, given the server's row (null: none) read by a pull just before: push a row (the wire item of POST /api/sync/push: the body, workspaceId, updatedAt = the push stamp and deletedAt for a tombstone), drop it with a note, or nothing more to do. A server row stamped at or before knownAt is the row the write was planned against: the queued body is pushed as it is. A live server row written after knownAt (another device) is merged with the queued card by the canonical.json survivor rules on the one id: the queued body's members, the earliest createdAt, deckIds the server's first then the queued ones it lacks, skipKinds the union (known kinds in kind order, then unknown tokens as given, the server's first), written/entryKind/sentenceId filled from the server when the queued body has null, extra the server's members overlaid by the queued body's. A server tombstone drops an edit (note 'deleted') and is brought back by an add. A pushed row is stamped one millisecond after the server's newest stamp (else after knownAt), or at `now` when that is later (stampOf). `reads`: the pull a decision is made on must see every row the server wrote before a given moment, and a pull's window ends at the start of the server's current second (docs/contracts/sync/), so a row written in the same second as the pull is not in it. A decision's pull therefore starts at least `settleMs` after its moment: the flush's start for the first decision on a non-deletion row (a row written by another device just before the flush is merged, not overwritten), and the moment the answer arrived after a skipped push (the newer write landed before that answer). readAt is when the last pull of the workspace was sent (null: none yet this flush), moment null a deletion (any pull will do: only whether the row is live matters). expect null: the held pull covers the moment; a number: wait that many milliseconds, then pull (0: pull now). The wait is at most `settleMs` per pull and happens only when queued rows are flushed and the server answers: before its first wait a flush pulls at once, so a server that cannot be reached stops it without waiting. `loop`: every row push carries a version check (docs/contracts/sync/push-versions.json, contract 159: baseVersions [{collection, workspaceId, id, version}], version the server row's version the decision was made on, null when there was none; a held row of version 0 is one this tab wrote, its server version unknown, read first with a round from scratch), so a write that lands between the pull and the push, even in the same second, makes the server skip the push. A skipped push (the answer's `skipped` names the row) is read and merged again, at most `remerges` times in one flush, then kept for the next flush; a 4xx refusal (other than 401, 408, 429) drops the row with note 'refused'; a network failure, a 401, 408, 429 or a 5xx keeps it and stops the flush before any event is sent. `migration`: opening the v3 database (version 1, keyPath 'event.id') moves every record into the v4 store under its event id; nothing is lost and nothing is added.",
+ "expiryDays": 30,
+ "remerges": 3,
+ "settleMs": 1000,
+ "keys": [
+  { "workspaceId": 7, "collection": "cards", "id": "c-vocab-1201", "expect": "row:7:cards:c-vocab-1201" },
+  { "workspaceId": 12, "collection": "cards", "id": "c-sentence-55", "expect": "row:12:cards:c-sentence-55" }
+ ],
+ "replace": [
+  {
+   "name": "an edit of a card added offline stays an add and keeps the first knownAt",
+   "queued": { "userId": 1, "queuedAt": "2026-12-07T08:00:00.000Z", "row": { "key": "row:7:cards:c-vocab-1201", "workspaceId": 7, "collection": "cards", "mode": "add", "body": { "id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": "书", "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-12-07T08:00:00.000Z", "extra": {} }, "stamp": "2026-12-07T08:00:00.000Z" } },
+   "next": { "userId": 1, "queuedAt": "2026-12-07T08:05:00.000Z", "row": { "key": "row:7:cards:c-vocab-1201", "workspaceId": 7, "collection": "cards", "mode": "edit", "body": { "id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": "书", "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-12-07T08:00:00.000Z", "extra": { "suspended": { "at": "2026-12-07T08:05:00.000Z", "reason": "manual" } } }, "stamp": "2026-12-07T08:05:00.000Z", "knownAt": "2026-12-07T08:00:00.000Z" } },
+   "expect": { "userId": 1, "queuedAt": "2026-12-07T08:00:00.000Z", "row": { "key": "row:7:cards:c-vocab-1201", "workspaceId": 7, "collection": "cards", "mode": "add", "body": { "id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": "书", "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-12-07T08:00:00.000Z", "extra": { "suspended": { "at": "2026-12-07T08:05:00.000Z", "reason": "manual" } } }, "stamp": "2026-12-07T08:05:00.000Z" } }
+  },
+  {
+   "name": "a second edit replaces the first and keeps the server's knownAt",
+   "queued": { "userId": 1, "queuedAt": "2026-12-07T08:00:00.000Z", "row": { "key": "row:7:cards:c-vocab-9", "workspaceId": 7, "collection": "cards", "mode": "edit", "body": { "id": "c-vocab-9", "kind": "vocab", "entryId": 9, "written": "水", "entryKind": null, "sentenceId": null, "skipKinds": ["tone"], "deckIds": ["general"], "createdAt": "2026-11-01T08:00:00.000Z", "extra": {} }, "stamp": "2026-12-07T08:00:00.000Z", "knownAt": "2026-11-30T10:00:00.000Z" } },
+   "next": { "userId": 1, "queuedAt": "2026-12-07T08:01:00.000Z", "row": { "key": "row:7:cards:c-vocab-9", "workspaceId": 7, "collection": "cards", "mode": "edit", "body": { "id": "c-vocab-9", "kind": "vocab", "entryId": 9, "written": "水", "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-01T08:00:00.000Z", "extra": {} }, "stamp": "2026-12-07T08:01:00.000Z", "knownAt": "2026-12-07T08:00:00.000Z" } },
+   "expect": { "userId": 1, "queuedAt": "2026-12-07T08:00:00.000Z", "row": { "key": "row:7:cards:c-vocab-9", "workspaceId": 7, "collection": "cards", "mode": "edit", "body": { "id": "c-vocab-9", "kind": "vocab", "entryId": 9, "written": "水", "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-01T08:00:00.000Z", "extra": {} }, "stamp": "2026-12-07T08:01:00.000Z", "knownAt": "2026-11-30T10:00:00.000Z" } }
+  }
+ ],
+ "settle": [
+  {
+   "name": "another user's row items are kept and never flushed; unowned ones are adopted",
+   "now": "2026-12-07T12:00:00Z",
+   "user": 2,
+   "state": [
+    { "userId": 1, "queuedAt": "2026-12-07T08:00:00.000Z", "row": { "key": "row:7:cards:c-vocab-1", "workspaceId": 7, "collection": "cards", "mode": "add", "body": { "id": "c-vocab-1", "kind": "vocab", "entryId": 1, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-12-07T08:00:00.000Z", "extra": {} }, "stamp": "2026-12-07T08:00:00.000Z" } },
+    { "userId": null, "queuedAt": "2026-12-07T09:00:00.000Z", "row": { "key": "row:8:cards:c-vocab-2", "workspaceId": 8, "collection": "cards", "mode": "add", "body": { "id": "c-vocab-2", "kind": "vocab", "entryId": 2, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-12-07T09:00:00.000Z", "extra": {} }, "stamp": "2026-12-07T09:00:00.000Z" } }
+   ],
+   "expect": { "owners": [1, 2], "flush": ["row:8:cards:c-vocab-2"] }
+  },
+  {
+   "name": "another user's row items older than 30 days are removed",
+   "now": "2027-01-10T00:00:00Z",
+   "user": 2,
+   "state": [
+    { "userId": 1, "queuedAt": "2026-12-07T08:00:00.000Z", "row": { "key": "row:7:cards:c-vocab-1", "workspaceId": 7, "collection": "cards", "mode": "edit", "body": { "id": "c-vocab-1", "kind": "vocab", "entryId": 1, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-07T08:00:00.000Z", "extra": {} }, "stamp": "2026-12-07T08:00:00.000Z", "knownAt": "2026-11-07T08:00:00.000Z" } }
+   ],
+   "expect": { "owners": [], "flush": [] }
+  }
+ ],
+ "order": {
+  "rule": "the user's row items before their event items; each by queuedAt, then key",
+  "cases": [
+   {
+    "name": "a review of a card added offline is sent after the card",
+    "items": [
+     { "userId": 1, "queuedAt": "2026-12-07T08:00:01.000Z", "event": { "id": "01JEA00000000000000000000A", "workspaceId": 7, "device": "web", "ts": "2026-12-07T08:00:01.000Z", "type": "review", "payload": { "cardId": "c-vocab-1201", "mode": "vocab", "grade": 3 } } },
+     { "userId": 1, "queuedAt": "2026-12-07T08:00:02.000Z", "row": { "key": "row:7:cards:c-sentence-1201", "workspaceId": 7, "collection": "cards", "mode": "add", "body": { "id": "c-sentence-1201", "kind": "sentence", "entryId": 1201, "written": "书", "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-12-07T08:00:02.000Z", "extra": {} }, "stamp": "2026-12-07T08:00:02.000Z" } },
+     { "userId": 1, "queuedAt": "2026-12-07T08:00:00.000Z", "row": { "key": "row:7:cards:c-vocab-1201", "workspaceId": 7, "collection": "cards", "mode": "add", "body": { "id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": "书", "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-12-07T08:00:00.000Z", "extra": {} }, "stamp": "2026-12-07T08:00:00.000Z" } }
+    ],
+    "expect": ["row:7:cards:c-vocab-1201", "row:7:cards:c-sentence-1201", "01JEA00000000000000000000A"]
+   }
+  ]
+ },
+ "counts": [
+  {
+   "name": "3 reviews and 2 new cards, one edit; another user's items are not counted",
+   "user": 1,
+   "items": [
+    { "userId": 1, "queuedAt": "2026-12-07T08:00:00.000Z", "event": { "id": "E1", "workspaceId": 7, "device": "web", "ts": "2026-12-07T08:00:00.000Z", "type": "review", "payload": { "cardId": "c", "mode": "vocab", "grade": 3 } } },
+    { "userId": 1, "queuedAt": "2026-12-07T08:00:00.000Z", "event": { "id": "E2", "workspaceId": 7, "device": "web", "ts": "2026-12-07T08:00:00.000Z", "type": "review", "payload": { "cardId": "c", "mode": "vocab", "grade": 3 } } },
+    { "userId": 1, "queuedAt": "2026-12-07T08:00:00.000Z", "event": { "id": "E3", "workspaceId": 7, "device": "web", "ts": "2026-12-07T08:00:00.000Z", "type": "review", "payload": { "cardId": "c", "mode": "vocab", "grade": 3 } } },
+    { "userId": 2, "queuedAt": "2026-12-07T08:00:00.000Z", "event": { "id": "E4", "workspaceId": 9, "device": "web", "ts": "2026-12-07T08:00:00.000Z", "type": "review", "payload": { "cardId": "c", "mode": "vocab", "grade": 3 } } },
+    { "userId": 1, "queuedAt": "2026-12-07T08:00:00.000Z", "row": { "key": "row:7:cards:c-vocab-1", "workspaceId": 7, "collection": "cards", "mode": "add", "body": { "id": "c-vocab-1", "kind": "vocab", "entryId": 1, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-12-07T08:00:00.000Z", "extra": {} }, "stamp": "2026-12-07T08:00:00.000Z" } },
+    { "userId": 1, "queuedAt": "2026-12-07T08:00:00.000Z", "row": { "key": "row:7:cards:c-vocab-2", "workspaceId": 7, "collection": "cards", "mode": "add", "body": { "id": "c-vocab-2", "kind": "vocab", "entryId": 2, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-12-07T08:00:00.000Z", "extra": {} }, "stamp": "2026-12-07T08:00:00.000Z" } },
+    { "userId": 1, "queuedAt": "2026-12-07T08:00:00.000Z", "row": { "key": "row:7:cards:c-vocab-3", "workspaceId": 7, "collection": "cards", "mode": "edit", "body": { "id": "c-vocab-3", "kind": "vocab", "entryId": 3, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-07T08:00:00.000Z", "extra": {} }, "stamp": "2026-12-07T08:00:00.000Z", "knownAt": "2026-11-07T08:00:00.000Z" } }
+   ],
+   "expect": { "reviews": 3, "newCards": 2, "changes": 1 }
+  }
+ ],
+ "flush": [
+  {
+   "name": "a card the server does not hold is pushed as queued",
+   "now": "2026-12-07T12:00:00.000Z",
+   "queued": { "key": "row:7:cards:c-vocab-1201", "workspaceId": 7, "collection": "cards", "mode": "add", "body": { "id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": "书", "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["d1"], "createdAt": "2026-12-07T08:00:00.000Z", "extra": {} }, "stamp": "2026-12-07T08:00:00.000Z" },
+   "server": null,
+   "expect": { "action": "push", "row": { "id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": "书", "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["d1"], "createdAt": "2026-12-07T08:00:00.000Z", "extra": {}, "workspaceId": 7, "updatedAt": "2026-12-07T12:00:00.000Z" } }
+  },
+  {
+   "name": "the same word added on two devices: merged with the live server row on the one id",
+   "now": "2026-12-07T12:00:00.000Z",
+   "queued": { "key": "row:7:cards:c-vocab-1201", "workspaceId": 7, "collection": "cards", "mode": "add", "body": { "id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": "书", "entryKind": null, "sentenceId": 88, "skipKinds": ["writing", "x-future"], "deckIds": ["d1", "general"], "createdAt": "2026-12-07T08:00:00.000Z", "extra": { "tags": ["mine"] } }, "stamp": "2026-12-07T08:00:00.000Z" },
+   "server": { "id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": ["tone"], "deckIds": ["general", "d2"], "createdAt": "2026-12-06T20:00:00.000Z", "extra": { "tags": ["theirs"], "note": "kept" }, "workspaceId": 7, "version": 3, "updatedAt": "2026-12-07T13:00:00.000Z", "deletedAt": null },
+   "expect": { "action": "push", "row": { "id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": "书", "entryKind": null, "sentenceId": 88, "skipKinds": ["writing", "tone", "x-future"], "deckIds": ["general", "d2", "d1"], "createdAt": "2026-12-06T20:00:00.000Z", "extra": { "tags": ["mine"], "note": "kept" }, "workspaceId": 7, "updatedAt": "2026-12-07T13:00:00.001Z" } }
+  },
+  {
+   "name": "a server row not changed since the write was planned: the queued edit is pushed as it is",
+   "now": "2026-12-07T12:00:00.000Z",
+   "queued": { "key": "row:7:cards:c-vocab-9", "workspaceId": 7, "collection": "cards", "mode": "edit", "body": { "id": "c-vocab-9", "kind": "vocab", "entryId": 9, "written": "水", "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-01T08:00:00.000Z", "extra": { "suspended": { "at": "2026-12-07T08:00:00.000Z", "reason": "manual" } } }, "stamp": "2026-12-07T08:00:00.000Z", "knownAt": "2026-11-30T10:00:00.000Z" },
+   "server": { "id": "c-vocab-9", "kind": "vocab", "entryId": 9, "written": "水", "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general", "d2"], "createdAt": "2026-11-01T08:00:00.000Z", "extra": {}, "workspaceId": 7, "version": 2, "updatedAt": "2026-11-30T10:00:00.000Z", "deletedAt": null },
+   "expect": { "action": "push", "row": { "id": "c-vocab-9", "kind": "vocab", "entryId": 9, "written": "水", "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-01T08:00:00.000Z", "extra": { "suspended": { "at": "2026-12-07T08:00:00.000Z", "reason": "manual" } }, "workspaceId": 7, "updatedAt": "2026-12-07T12:00:00.000Z" } }
+  },
+  {
+   "name": "an edit of a card deleted on another device is dropped with a note",
+   "now": "2026-12-07T12:00:00.000Z",
+   "queued": { "key": "row:7:cards:c-vocab-9", "workspaceId": 7, "collection": "cards", "mode": "edit", "body": { "id": "c-vocab-9", "kind": "vocab", "entryId": 9, "written": "水", "entryKind": null, "sentenceId": null, "skipKinds": ["tone"], "deckIds": ["general"], "createdAt": "2026-11-01T08:00:00.000Z", "extra": {} }, "stamp": "2026-12-07T08:00:00.000Z", "knownAt": "2026-11-30T10:00:00.000Z" },
+   "server": { "id": "c-vocab-9", "kind": "vocab", "entryId": 9, "written": "水", "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-01T08:00:00.000Z", "extra": {}, "workspaceId": 7, "version": 3, "updatedAt": "2026-12-07T09:00:00.000Z", "deletedAt": "2026-12-07T09:00:00.000Z" },
+   "expect": { "action": "drop", "note": "deleted" }
+  },
+  {
+   "name": "an add brings a card deleted on another device back",
+   "now": "2026-12-07T12:00:00.000Z",
+   "queued": { "key": "row:7:cards:c-vocab-9", "workspaceId": 7, "collection": "cards", "mode": "add", "body": { "id": "c-vocab-9", "kind": "vocab", "entryId": 9, "written": "水", "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["d1"], "createdAt": "2026-12-07T08:00:00.000Z", "extra": {} }, "stamp": "2026-12-07T08:00:00.000Z" },
+   "server": { "id": "c-vocab-9", "kind": "vocab", "entryId": 9, "written": "水", "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-01T08:00:00.000Z", "extra": {}, "workspaceId": 7, "version": 3, "updatedAt": "2026-12-07T13:30:00.000Z", "deletedAt": "2026-12-07T13:30:00.000Z" },
+   "expect": { "action": "push", "row": { "id": "c-vocab-9", "kind": "vocab", "entryId": 9, "written": "水", "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["d1"], "createdAt": "2026-12-07T08:00:00.000Z", "extra": {}, "workspaceId": 7, "updatedAt": "2026-12-07T13:30:00.001Z" } }
+  },
+  {
+   "name": "a queued tombstone of a row the server no longer holds live: nothing more to do",
+   "now": "2026-12-07T12:00:00.000Z",
+   "queued": { "key": "row:7:cards:c-vocab-9", "workspaceId": 7, "collection": "cards", "mode": "edit", "body": { "id": "c-vocab-9", "kind": "vocab", "entryId": 9, "written": "水", "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-01T08:00:00.000Z", "extra": {} }, "stamp": "2026-12-07T08:00:00.000Z", "knownAt": "2026-11-30T10:00:00.000Z", "deleted": true },
+   "server": null,
+   "expect": { "action": "done" }
+  }
+ ],
+ "reads": [
+  { "name": "the first pull of a flush waits until a second after its start", "readAt": null, "moment": "2026-12-07T12:00:00.250Z", "now": "2026-12-07T12:00:00.250Z", "expect": 1000 },
+  { "name": "part of that second already passed", "readAt": null, "moment": "2026-12-07T12:00:00.250Z", "now": "2026-12-07T12:00:00.900Z", "expect": 350 },
+  { "name": "a pull sent a second or more after the moment covers it: no new pull", "readAt": "2026-12-07T12:00:01.250Z", "moment": "2026-12-07T12:00:00.250Z", "now": "2026-12-07T12:00:01.600Z", "expect": null },
+  { "name": "after a skipped push the held pull is older than the skip: wait a second after the answer", "readAt": "2026-12-07T12:00:01.250Z", "moment": "2026-12-07T12:00:01.700Z", "now": "2026-12-07T12:00:01.700Z", "expect": 1000 },
+  { "name": "the moment is long past and nothing was pulled yet: pull now", "readAt": null, "moment": "2026-12-07T12:00:00.250Z", "now": "2026-12-07T12:00:05.000Z", "expect": 0 },
+  { "name": "a deletion needs a pull, any pull", "readAt": null, "moment": null, "now": "2026-12-07T12:00:00.250Z", "expect": 0 },
+  { "name": "a deletion with a held pull: no new pull", "readAt": "2026-12-07T12:00:00.300Z", "moment": null, "now": "2026-12-07T12:00:00.400Z", "expect": null }
+ ],
+ "loop": [
+  { "name": "accepted at once", "answers": ["accepted"], "expect": { "pushes": 1, "kept": false, "note": null, "stopped": false } },
+  { "name": "skipped once (a newer write landed in between), merged again and accepted", "answers": ["skipped", "accepted"], "expect": { "pushes": 2, "kept": false, "note": null, "stopped": false } },
+  { "name": "skipped every time: three merges again, then kept for the next flush", "answers": ["skipped", "skipped", "skipped", "skipped"], "expect": { "pushes": 4, "kept": true, "note": null, "stopped": false } },
+  { "name": "a 4xx refusal drops the row with a note", "answers": ["http 400"], "expect": { "pushes": 1, "kept": false, "note": "refused", "stopped": false } },
+  { "name": "a 401 keeps it and stops", "answers": ["http 401"], "expect": { "pushes": 1, "kept": true, "note": null, "stopped": true } },
+  { "name": "a network failure keeps it and stops", "answers": ["network"], "expect": { "pushes": 1, "kept": true, "note": null, "stopped": true } },
+  { "name": "a 503 keeps it and stops", "answers": ["http 503"], "expect": { "pushes": 1, "kept": true, "note": null, "stopped": true } }
+ ],
+ "migration": [
+  {
+   "name": "v3 records move into the v4 store under their event ids",
+   "v3": [
+    { "userId": 1, "queuedAt": "2026-11-10T08:00:00.000Z", "event": { "id": "A", "workspaceId": 7, "device": "web", "ts": "2026-11-10T08:00:00.000Z", "type": "review", "payload": { "cardId": "c", "mode": "vocab", "grade": 3 } } },
+    { "userId": null, "queuedAt": "2026-11-10T09:00:00.000Z", "event": { "id": "B", "workspaceId": 7, "device": "web", "ts": "2026-11-10T09:00:00.000Z", "type": "review", "payload": { "cardId": "c", "mode": "vocab", "grade": 2 } } }
+   ],
+   "expect": { "keys": ["A", "B"] }
+  },
+  { "name": "an empty v3 store", "v3": [], "expect": { "keys": [] } }
+ ]
+}

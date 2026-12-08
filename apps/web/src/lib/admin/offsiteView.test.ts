@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/offsite-backup/offsite-backup.json';
-import { parseOffsite, type OffsiteAnswer, type OffsiteRun } from '$lib/api/adminOffsite';
+import { parseOffsite, type OffsiteAnswer, type OffsiteRun } from '#lib/api/adminOffsite.ts';
 import {
 	FIELD_TEXT,
 	RUN_ERROR_TEXT,

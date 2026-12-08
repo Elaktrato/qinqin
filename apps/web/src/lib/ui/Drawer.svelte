@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
+	import { isImeKey } from '#lib/ui/ime.ts';
 	// The side drawer (design §9, the phone menu): a modal dialog like Sheet
 	// (lib/ui/modal.ts: focus moves in, Tab stays inside, Escape closes,
 	// focus returns, the page behind is inert) anchored to the inline-start
@@ -146,7 +146,7 @@
 		margin: 0;
 		padding: 0;
 		border: 0;
-		border-inline-end: 1px solid var(--hair);
+		border-inline-end: 1px solid var(--float-edge);
 		background: var(--chrome);
 		color: var(--text);
 		box-shadow: var(--shadow-float);

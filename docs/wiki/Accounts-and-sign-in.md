@@ -19,7 +19,7 @@ On a new server the administrator signs in as `admin` (or the name the server ow
 When the administrator has set up a sign-in service (your school's or company's login, Google, Microsoft), the
 sign-in page shows **Continue with …**.
 
-- **Link it** in Settings → Account → **Linked accounts** (**Link**, then your password): you go to the service, sign
+- **Link it** in Settings → Account → Ways to sign in → **Linked accounts** (**Link**, then your password): you go to the service, sign
   in there and come back linked. Afterwards **Continue with …** signs you in. If you have an authenticator or a
   passkey, qinqin still asks for it, unless the administrator trusts the service's own two-step sign-in.
 - **A new account** through the service is possible only where the administrator allows it (and with an invite link
@@ -34,7 +34,7 @@ sign-in page shows **Continue with …**.
 
 Signing in gives your browser a random token (64 hex characters). The server stores only a hash of it, so a copy of the database or a backup hands out no live session. A session you have not used for 90 days stops working, and every session ends a year after you signed in, so you sign in again at least once a year. **Sign out** ends the session on the server too, and the app forgets everything it kept in memory for you (cards, decks, entries, audio, the journal, offline copies), so the next person who signs in on the same device sees none of it. The same happens when a session expires or another tab signs in as someone else; only an explicit sign-out also forgets the chosen workspace.
 
-Settings → Account → Sessions lists your signed-in devices with a coarse label such as "Firefox on Linux" (never the raw User-Agent, never an address), when each signed in and when it was last active. You can end one, **Log out everywhere else**, or **Log out everywhere**.
+Settings → Account → Signed in on lists your signed-in devices with a coarse label such as "Firefox on Linux" (never the raw User-Agent, never an address), when each signed in and when it was last active. You can end one, **Log out everywhere else**, or **Log out everywhere**.
 
 If a session ends (it expired, you revoked it elsewhere, or an administrator signed you out), the app returns you to sign-in. Reviews you made offline stay queued for your account and are sent after you sign in again ([Install as an app and study offline](Install-and-offline)).
 
@@ -53,7 +53,7 @@ If a session ends (it expired, you revoked it elsewhere, or an administrator sig
 A **passkey** signs you in with your fingerprint, face or device PIN instead of your password: kept in your phone or
 computer, in a password manager that syncs it, or on a security key. Only a public key is stored on the server.
 
-- **Add one** in Settings → Account → Passkeys (**Add a passkey**): give it a name, confirm with your password (plus
+- **Add one** in Settings → Account → Ways to sign in → Passkeys (**Add a passkey**): give it a name, confirm with your password (plus
   your authenticator code, or a recovery code when your second step is a passkey), and your device asks for your
   fingerprint, face or PIN. You can add up to 20, rename them and remove them; each shows when it was added and last
   used and whether it is synced or on this device only.
@@ -86,17 +86,21 @@ Changing your password also revokes all your [access tokens](API-Access-tokens),
 
 ## Access tokens
 
-Settings, Account, Access tokens: personal access tokens for your own scripts (read only or read and write, all workspaces or one, 7 to 365 days). Creating one asks for your password; the token is shown once. Logging out other devices, a password change or reset, and the administrator's security actions revoke them. See [API access tokens](API-Access-tokens).
+Settings → Account → Access tokens: personal access tokens for your own scripts (read only or read and write, all workspaces or one, 7 to 365 days). Creating one asks for your password; the token is shown once. Logging out other devices, a password change or reset, and the administrator's security actions revoke them. See [API access tokens](API-Access-tokens).
 
 ## Profile picture
 
-Settings → Account → Profile: **Choose a picture** opens your device's picker; on a phone or tablet **Take a photo** opens the front camera. A JPEG, PNG or WebP works; other files (GIF, SVG, HEIC, AVIF, BMP) and animated pictures do not. Crop it to the circle: drag the picture (mouse or finger), zoom with the slider, the mouse wheel or two fingers, or focus the crop area and use the arrow keys to move and `+` / `−` to zoom (Escape cancels). **Save picture** uploads the square you chose. **Replace picture** starts again, **Remove picture** goes back to the letter.
+Settings → Account → Name and profile: **Choose a picture** opens your device's picker; on a phone or tablet **Take a photo** opens the front camera. A JPEG, PNG or WebP works; other files (GIF, SVG, HEIC, AVIF, BMP) and animated pictures do not. Crop it to the circle: drag the picture (mouse or finger), zoom with the slider, the mouse wheel or two fingers, or focus the crop area and use the arrow keys to move and `+` / `−` to zoom (Escape cancels). **Save picture** uploads the square you chose. **Replace picture** starts again, **Remove picture** goes back to the letter.
 
 The picture shows on the account button of the top bar and the phone bar, in the account menu and in the administrators' user list; wherever there is no picture, or it cannot load (offline, for example), the first letter of your username stays. Everyone signed in to this server can see it; it is never public. The server decodes every upload and stores new square files (256 and 64 pixels), so nothing of the original file is kept: no location, camera data or other metadata. Limits: 5 MB per upload, 25 megapixels (half that for 16-bit pictures), 10 changes an hour. An administrator can remove a picture (recorded in the audit log). The picture is in [your data](Your-data) downloads and is deleted with your account.
 
 ## Email address
 
-If the server's email policy is `optional` or `required`, set or change your address in Settings, Account. Changing it needs your password and, if you have one, an authenticator code; it cancels open reset links and notifies the old address. A new address is unconfirmed until you enter the code mailed to it. An address belongs to the account that confirms it: neither registering nor changing your address tells you whether someone else uses it, so nobody can find out who has an account by trying addresses. If another account has already confirmed the address, entering the code says so, and you choose a different one. Reset links and sign-in codes only go to a confirmed address. With email policy `off` (the default) no address is asked for or shown.
+If the server's email policy is `optional` or `required`, set or change your address in Settings → Account → Ways to sign in → Email. Changing it needs your password and, if you have one, an authenticator code (or a passkey, or a sign-in with a linked account).
+
+**Changing a confirmed address** takes both addresses: your current address gets a link to agree to the change (or to cancel it), and the new address gets a code that you enter in Settings, Account. Only when both have agreed does the address change; until then reset links and codes still go to the current address. Removing a confirmed address needs the link only. The request lasts 24 hours; Settings, Account shows what it still waits for and lets you cancel it, and changing your password or signing out everywhere cancels it too. If you no longer have access to your current address, ask an administrator to set the new one. When the change is done, open reset links are cancelled and the old address is told. A server without email cannot change a confirmed address this way (ask an administrator).
+
+An address that is not confirmed yet changes at once, and the new address is unconfirmed until you enter the code mailed to it. An address belongs to the account that confirms it: neither registering nor changing your address tells you whether someone else uses it, so nobody can find out who has an account by trying addresses. If another account has already confirmed the address, entering the code says so, and you choose a different one. Reset links and sign-in codes only go to a confirmed address. With email policy `off` (the default) no address is asked for or shown.
 
 ## Mails in your language
 
@@ -108,7 +112,7 @@ If the server has email, the sign-in page links "Forgot password?" and sends a o
 
 ## Deleting your account
 
-Settings, Account, Delete account. The dialog shows what is removed: workspaces, study history, flashcards, journal entries, reader settings, your dictionary edits and sentences, library books with bookmarks and highlights and their files, the search index of your own texts, your profile picture, photo drafts, AI keys and usage, time-zone history, sessions, reset links and invites you created. Confirm with your password and by typing your username. Kept: admin-registered AI endpoints, installed packs and languages, and the audit log (your name becomes `deleted user #id`). The last active administrator cannot delete themselves. The full list, also for an administrator deleting someone else's account, is on [Users, registration and invites](Admin-users-and-registration#what-deleting-an-account-removes). Consider downloading [your data](Your-data) first.
+Settings → Account → Your data → Delete my account. The dialog shows what is removed: workspaces, study history, flashcards, journal entries, reader settings, your dictionary edits and sentences, library books with bookmarks and highlights and their files, the search index of your own texts, your profile picture, photo drafts, AI keys and usage, time-zone history, sessions, reset links and invites you created. Confirm with your password and by typing your username. Kept: admin-registered AI endpoints, installed packs and languages, and the audit log (your name becomes `deleted user #id`). The last active administrator cannot delete themselves. The full list, also for an administrator deleting someone else's account, is on [Users, registration and invites](Admin-users-and-registration#what-deleting-an-account-removes). Consider downloading [your data](Your-data) first.
 
 ## Sign-in throttling
 

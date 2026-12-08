@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ImagePackInfo } from '$lib/api/images';
+import type { ImagePackInfo } from '#lib/api/images.ts';
 import { imagesSection } from './imagesSection';
 
 const openmoji: ImagePackInfo = {

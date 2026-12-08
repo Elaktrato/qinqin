@@ -18,6 +18,8 @@ import (
 	"strings"
 	"syscall"
 	"time"
+
+	"qinqin/internal/randx"
 )
 
 // ServerFormat names the whole-server archive.
@@ -124,7 +126,7 @@ func SnapshotDB(ctx context.Context, db *sql.DB, dataDir string) (string, error)
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return "", fmt.Errorf("backup: tmp dir: %w", err)
 	}
-	path := filepath.Join(dir, "backup-"+time.Now().UTC().Format("20060102-150405")+"-"+randHex()+".db")
+	path := filepath.Join(dir, "backup-"+time.Now().UTC().Format("20060102-150405")+"-"+randx.Hex(8)+".db")
 	// The name is generated here from fixed characters, never from input.
 	if _, err := db.ExecContext(ctx, `VACUUM INTO `+quoteSQL(path)); err != nil {
 		os.Remove(path)
@@ -329,7 +331,7 @@ func stagePictures(dataDir string) (string, error) {
 	if _, err := os.Stat(src); errors.Is(err, os.ErrNotExist) {
 		return "", nil
 	}
-	stage := filepath.Join(dataDir, "tmp", "backup-"+randHex(), "avatars")
+	stage := filepath.Join(dataDir, "tmp", "backup-"+randx.Hex(8), "avatars")
 	err := filepath.WalkDir(src, func(p string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err

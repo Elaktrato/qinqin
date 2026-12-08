@@ -3,9 +3,9 @@
 	// example not. Report opens a reason picker (no keyboard on a phone) and
 	// deletes with that reason. Buttons stay enabled while an action runs
 	// (aria-disabled) so the focus and an Android keyboard never jump.
-	import { t } from '$lib/i18n';
-	import { Button, Select } from '$lib/ui';
-	import { REPORT_REASONS, type ReportReason } from '$lib/api/examples';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Select } from '#lib/ui/index.ts';
+	import { REPORT_REASONS, type ReportReason } from '#lib/api/examples.ts';
 	import { reasonLabel } from './examples';
 
 	let {

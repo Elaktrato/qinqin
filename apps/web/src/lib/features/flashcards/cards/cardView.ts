@@ -5,10 +5,11 @@
 // glosses last, folded behind "more"). Building this separately from the
 // page keeps the reveal rules testable.
 
-import type { Entry, Sentence } from '$lib/api/types';
-import { shownWritten } from '$lib/entry/displayForm';
-import { entrySenses, unitsOf } from '$lib/entry/entrySenses';
-import type { SenseMark } from '$lib/entry/senseDisplay';
+import type { Entry, Sentence } from '#lib/api/types.ts';
+import { shownWritten } from '#lib/entry/displayForm.ts';
+import { entrySenses, unitsOf } from '#lib/entry/entrySenses.ts';
+import type { SenseMark } from '#lib/entry/senseDisplay.ts';
+import { entrySenses as personsSenses, type DictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
 
 /**
  * withShownWritten is the entry a card is drawn with: its written form is
@@ -89,11 +90,12 @@ function sentenceLines(entry: Entry, sentence: Sentence | null | undefined): str
  * Grouping is by name because that is what the card shows; a dictionary
  * renamed between responses still collapses to one group.
  */
-function groupGlosses(entry: Entry, pinned: string | undefined): Pick<VocabBackFace, 'glosses' | 'folded'> {
+function groupGlosses(entry: Entry, pinned: string | undefined, prefs: DictionaryPrefs | undefined): Pick<VocabBackFace, 'glosses' | 'folded'> {
 	const shown: VocabGlossGroup[] = [];
 	const folded: VocabGlossGroup[] = [];
 	const byName = new Map<string, VocabGlossGroup>();
-	for (const unit of unitsOf(entrySenses(entry), pinned)) {
+	const senses = prefs ? personsSenses(entrySenses(entry), prefs) : entrySenses(entry);
+	for (const unit of unitsOf(senses, pinned)) {
 		const name = unit.of.dictionaryName;
 		const key = `${unit.folded ? 1 : 0}\u0000${name}`;
 		let group = byName.get(key);
@@ -116,7 +118,8 @@ function groupReadings(readings: readonly VocabReading[]): VocabReading[] {
 /**
  * buildVocabFaces turns one resolved entry and its optional example
  * sentence into the two card faces; `pinned` is the card's pinned reading
- * (#346): the back shows only that reading's meanings. `language` is accepted so callers do
+ * (#346): the back shows only that reading's meanings; `prefs` the workspace's dictionary names and order (#397:
+ * the source line shows the person's own name). `language` is accepted so callers do
  * not have to special-case a workspace's scripts; the blanking rule is
  * language-independent.
  */
@@ -124,7 +127,8 @@ export function buildVocabFaces(
 	entry: Entry,
 	sentence: Sentence | null | undefined,
 	language: string,
-	pinned?: string
+	pinned?: string,
+	prefs?: DictionaryPrefs
 ): VocabFaces {
 	void language;
 
@@ -139,7 +143,7 @@ export function buildVocabFaces(
 				written: entry.written,
 				readings: groupReadings(readings),
 				sentenceLines: [],
-				...groupGlosses(entry, pinned)
+				...groupGlosses(entry, pinned, prefs)
 			}
 		};
 	}
@@ -154,7 +158,7 @@ export function buildVocabFaces(
 		front,
 		back: {
 			...front,
-			...groupGlosses(entry, pinned)
+			...groupGlosses(entry, pinned, prefs)
 		}
 	};
 }

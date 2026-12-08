@@ -1,15 +1,16 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { readingLang, studyLang } from '$lib/i18n/lang';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { segmentWithReadings } from '$lib/api/segment';
-	import type { Entry, Sentence } from '$lib/api/types';
-	import type { KnownIndex } from '$lib/studycore/known';
-	import AiTag from '$lib/components/AiTag.svelte';
-	import SentenceSource from '$lib/entry/SentenceSource.svelte';
-	import TranslationEditor from '$lib/entry/TranslationEditor.svelte';
-	import PopupStackView from '$lib/features/reader/PopupStackView.svelte';
-	import { LookupController } from '$lib/features/reader/useLookup.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { segmentWithReadings } from '#lib/api/segment.ts';
+	import type { Entry, Sentence } from '#lib/api/types.ts';
+	import type { KnownIndex } from '#lib/studycore/known.ts';
+	import AiTag from '#lib/components/AiTag.svelte';
+	import SentenceSource from '#lib/entry/SentenceSource.svelte';
+	import TranslationEditor from '#lib/entry/TranslationEditor.svelte';
+	import PopupStackView from '#lib/features/reader/PopupStackView.svelte';
+	import { LookupController } from '#lib/features/reader/useLookup.svelte.ts';
+	import { existingApp } from '#lib/context/context.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
@@ -64,11 +65,15 @@
 	});
 
 	let container = $state<HTMLElement | null>(null);
+	// The session when the card runs in the app (a component test renders it without one).
+	const session = existingApp()?.session ?? null;
 	const lookup = new LookupController({
 		container: () => container,
 		lang: () => language,
 		textLang: () => studyLang(language) ?? '',
-		runsOf: () => [{ text: current.hanzi }]
+		runsOf: () => [{ text: current.hanzi }],
+		// The kept dictionaries answer when the server cannot be reached (#455).
+		offline: session?.offlineDictionaries.lookupFor(() => session.user)
 	});
 	$effect(() => lookup.attach());
 	$effect(() => {
@@ -190,7 +195,7 @@
 
 	.word-reading {
 		color: var(--readable-muted);
-		font-size: 0.9rem;
+		font-size: var(--font-size-s);
 	}
 
 	.muted {

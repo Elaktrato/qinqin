@@ -1,7 +1,7 @@
 // Display names of the providers, fetched once per session and shared by the
 // journal's "Answered by" lines. A provider the server no longer lists shows
 // its id.
-import { getAiProviders } from '$lib/api/ai';
+import { getAiProviders } from '#lib/api/ai.ts';
 import type { ProviderNamesCache } from '../../context/caches';
 
 

@@ -2,9 +2,9 @@
 // answer of the own-content search (#308): where a result opens and how a
 // snippet is cut at its highlights.
 
-import type { OwnLink, OwnResult, OwnSource } from '$lib/api/ownSearch';
-import { journalHref } from '$lib/features/journal/route';
-import { bookHref } from '$lib/features/reader/route';
+import type { OwnLink, OwnResult, OwnSource } from '#lib/api/ownSearch.ts';
+import { journalHref } from '#lib/features/journal/route.ts';
+import { bookHref } from '#lib/features/reader/route.ts';
 
 /** ownHref is the page a result opens: the journal entry, the reader at the paragraph, the entry page. */
 export function ownHref(link: OwnLink): string {

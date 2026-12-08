@@ -3,7 +3,7 @@
 // publishes nothing); then `after` runs (the device scheduler's replan: facts FIRST, then replan). It never
 // throws into the UI: every failure is a console warning and the next request tries again.
 
-import type { Timers } from '$lib/context/deps';
+import type { Timers } from '#lib/context/deps.ts';
 
 export const DEBOUNCE_MS = 5000;
 export const MIN_GAP_MS = 60_000;

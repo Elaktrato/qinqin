@@ -5,8 +5,8 @@
 // (localStorage `qinqin.course.v1.<user>.<key>`) is only ever read for its own user and is removed at sign-out
 // (context/session.svelte.ts); storage that is full or denied leaves the session's copy only.
 
-import { course as loadCourse, courses as loadCourses, decodeCourse, decodeCourseList, type Course, type CourseInfo } from '$lib/api/courses';
-import type { Session } from '$lib/context/session.svelte';
+import { course as loadCourse, courses as loadCourses, decodeCourse, decodeCourseList, type Course, type CourseInfo } from '#lib/api/courses.ts';
+import type { Session } from '#lib/context/session.svelte.ts';
 
 export const COURSE_COPY_PREFIX = 'qinqin.course.v1.';
 

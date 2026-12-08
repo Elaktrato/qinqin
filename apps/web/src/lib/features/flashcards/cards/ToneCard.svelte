@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { readingLang, studyLang } from '$lib/i18n/lang';
-	import ReadingTable from '$lib/features/flashcards/cards/ReadingTable.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
+	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
 	import { onDestroy } from 'svelte';
-	import type { Entry } from '$lib/api/types';
-	import PlayButton from '$lib/components/PlayButton.svelte';
-	import { creditLine } from '$lib/audio/button';
-	import type { CardAudio } from '$lib/audio/cue';
+	import type { Entry } from '#lib/api/types.ts';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import { creditLine } from '#lib/audio/button.ts';
+	import type { CardAudio } from '#lib/audio/cue.ts';
 	import { type CardResult, type FlowItem } from '../session/cardFlow';
 	import {
 		markedSyllable,
@@ -20,19 +20,19 @@
 		toneVerdict,
 		TONE_CONTOURS,
 		type ToneVerdict
-	} from '$lib/exercises/tones';
-	import ToneContour from '$lib/components/ToneContour.svelte';
-	import Icon from '$lib/ui/Icon.svelte';
+	} from '#lib/exercises/tones.ts';
+	import ToneContour from '#lib/components/ToneContour.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
 	import HintControl from '../face/HintControl.svelte';
 	import HintShown from '../face/HintShown.svelte';
 	import FaceWork from '../face/FaceWork.svelte';
 	import { usePrimary } from '../face/cardFace.svelte';
-	import { useSession } from '$lib/context/context';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { readToneSettings } from '$lib/exercises/toneSettings';
-	import { useShortcutScope } from '$lib/shortcuts/store.svelte';
+	import { useSession } from '#lib/context/context.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { readToneSettings } from '#lib/exercises/toneSettings.ts';
+	import { useShortcutScope } from '#lib/shortcuts/store.svelte.ts';
 	const session = useSession();
 	// The tone card's keys come from the shortcut registry (#306, scope study.tone).
 	const shortcuts = useShortcutScope('study.tone');
@@ -408,19 +408,16 @@
 
 	.syllable.active .pad {
 		border-color: var(--accent);
-		box-shadow: inset 0 0 0 0.5px var(--accent);
 	}
 
 	.pad.right {
 		--contour: var(--good);
 		border-color: var(--good);
-		box-shadow: inset 0 0 0 0.5px var(--good);
 	}
 
 	.pad.wrong {
 		--contour: var(--bad);
 		border-color: var(--bad);
-		box-shadow: inset 0 0 0 0.5px var(--bad);
 	}
 
 	.contour {
@@ -484,20 +481,20 @@
 
 	.plain.char {
 		font-family: var(--font-hanzi);
-		font-size: 1.875rem;
+		font-size: calc(var(--font-size-xxl) * 0.9375);
 		font-weight: var(--weight-regular);
 		line-height: 1;
 	}
 
 	.tone-buttons {
 		display: flex;
-		gap: 0.125rem;
+		gap: calc(var(--space-1) / 2);
 	}
 
 	.tone-buttons button {
 		min-width: 1.25rem;
 		min-height: 1.5rem;
-		padding: 0 0.125rem;
+		padding: 0 calc(var(--space-1) / 2);
 		border: 0;
 		border-radius: 0;
 		background: transparent;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/milestones/show-plan.json';
-import { studyDay, type ZoneChange } from '$lib/time/studyDay';
+import { studyDay, type ZoneChange } from '#lib/time/studyDay.ts';
 import { milestoneCard, milestoneHistory, milestonesInWeek, unseenReached, type HistoryItem } from './plan';
 import type { Reached } from './reached';
 import { parseSeenRows, type SeenMilestone } from './seen';

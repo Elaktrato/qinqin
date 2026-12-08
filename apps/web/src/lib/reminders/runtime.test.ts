@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fakeDocument, fakeWindow, manualTimers, studyContext, type TestContext } from '$lib/testing/context';
+import { fakeDocument, fakeWindow, manualTimers, studyContext, type TestContext } from '#lib/testing/context.ts';
 import { defaultReminderSettings } from './settings';
 import { fakePort } from './device/port';
 
 const listeners: ((ws: number) => void)[] = [];
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	onStudyChange: vi.fn((_study: unknown, l: (ws: number) => void) => {
 		listeners.push(l);
 		return () => listeners.splice(listeners.indexOf(l), 1);

@@ -4,11 +4,11 @@ const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 
 vi.mock('$app/navigation', () => ({ goto }));
 
-import { api } from '$lib/api/client';
-import { browserTimers, webStorage } from '$lib/context/deps';
-import { EVENT_WRITE_TIMEOUT_MS, EventLog, WORKSPACE_EVENTS_TTL_MS, sinceDaysAgo } from '$lib/events';
-import { studyDay } from '$lib/time/studyDay';
-import { StudyDays } from '$lib/time/studyDays';
+import { api } from '#lib/api/client.ts';
+import { browserTimers, webStorage } from '#lib/context/deps.ts';
+import { EVENT_WRITE_TIMEOUT_MS, EventLog, WORKSPACE_EVENTS_TTL_MS, sinceDaysAgo } from '#lib/events/index.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
+import { StudyDays } from '#lib/time/studyDays.ts';
 
 // A fresh event log and study day per test (record 0009: the session's).
 let eventLog: EventLog;

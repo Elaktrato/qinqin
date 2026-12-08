@@ -175,6 +175,11 @@ var typeChanges = map[string][]change{
 		{"language", both(setManifest("language", "pt"), replaceIn("course.json", `"language":"es"`, `"language":"pt"`)), registryColumn(pack.TypeCourse, "language"), "pt", false},
 		{"the course", replaceIn("course.json", `"en":"Hello"`, `"en":"Hi"`), registryColumn(pack.TypeCourse, "course_json"), `"en":"Hi"`, true},
 	},
+	pack.TypePitch: {
+		{"language", setManifest("language", "pt"), registryColumn(pack.TypePitch, "language"), "pt", false},
+		{"an accent", replaceIn("pitch.tsv", "橋\tはし\t2", "橋\tはし\t0"),
+			`SELECT group_concat(term || ':' || accents, '|') FROM pitch_accents WHERE pack_id = ?`, "橋:0", true},
+	},
 	pack.TypeOrigins: {
 		{"language", setManifest("language", "pt"), registryColumn(pack.TypeOrigins, "language"), "pt", false},
 		{"a record", replaceIn("origins.jsonl", "– the sun.", "of the sun."),

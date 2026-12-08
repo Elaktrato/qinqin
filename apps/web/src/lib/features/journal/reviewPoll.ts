@@ -3,7 +3,7 @@
 // `in_flight` is different: the request never ran (another call of the user
 // held the AI slot), so it is sent again with the same id (sendRetryingInFlight).
 
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 
 export interface PollOptions {
 	intervalMs?: number;

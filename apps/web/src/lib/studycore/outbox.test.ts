@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/pwa/outbox-v3.json';
-import { flushable, settle, type OutboxItem } from './outbox';
+import { flushable, itemKey, settle, type OutboxItem } from './outbox';
 
 describe('outbox v2 contract fixture', () => {
 	for (const c of fixture.cases) {
 		it(c.name, () => {
 			const next = settle(c.state as unknown as OutboxItem[], c.user, Date.parse(c.now));
 			expect(next).toEqual(c.expect.items);
-			expect(flushable(next, c.user).map((i) => i.event.id)).toEqual(c.expect.flush);
+			expect(flushable(next, c.user).map(itemKey)).toEqual(c.expect.flush);
 		});
 	}
 

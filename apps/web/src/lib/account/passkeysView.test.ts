@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { needsSecondStep, passkeyRows, passkeySection, defaultPasskeyName } from './passkeysView';
-import type { PasskeyList } from '$lib/api/passkeys';
+import type { PasskeyList } from '#lib/api/passkeys.ts';
 
 const fixture = JSON.parse(readFileSync(join(__dirname, '../../../../../docs/contracts/auth/passkeys.json'), 'utf8')) as Record<
 	string,

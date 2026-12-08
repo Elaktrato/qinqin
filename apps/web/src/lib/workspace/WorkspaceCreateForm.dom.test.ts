@@ -1,11 +1,11 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
 
-vi.mock('$lib/api/languages', () => ({ listLanguages: vi.fn() }));
+vi.mock('#lib/api/languages.ts', () => ({ listLanguages: vi.fn() }));
 
-import { listLanguages } from '$lib/api/languages';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { listLanguages } from '#lib/api/languages.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import WorkspaceCreateForm from './WorkspaceCreateForm.svelte';
 
 let ctx: TestContext = testContext();

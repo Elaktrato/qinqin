@@ -17,6 +17,9 @@ test.use({ viewport: PHONE, hasTouch: true, isMobile: true, serviceWorkers: 'blo
 async function padBox(page: Page) {
 	const pad = page.getByTestId('handwriting-pad');
 	await expect(pad).toBeVisible();
+	// The 52 px buttons (#355) push the pad below the fold on a phone, behind the sticky answer bar: draw on it the way
+	// a person would, after scrolling it to the middle of the screen.
+	await pad.evaluate((el) => el.scrollIntoView({ block: 'center' }));
 	return (await pad.boundingBox())!;
 }
 
@@ -26,7 +29,7 @@ test('search: 好 drawn in reverse stroke order is the first match and opens its
 	await page.goto('/search');
 	await page.getByRole('link', { name: 'Draw a character' }).click();
 	await expect(page).toHaveURL(/\/search\/draw$/);
-	await expect(page.getByRole('heading', { level: 1, name: 'Find a character by drawing it' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: 'Draw a character' })).toBeVisible();
 	await expect(page.getByText('Matches appear after each stroke.')).toBeVisible();
 
 	const hao = mediansOf('好');
@@ -45,7 +48,8 @@ test('search: 好 drawn in reverse stroke order is the first match and opens its
 	await expect.poll(lookups).toBe(before + 2);
 	await expect(results.getByRole('link').first()).toHaveText('好');
 
-	await results.getByRole('link', { name: '好' }).click();
+	// A match is a stage mark: its name says your stage of it ("好, Not studied").
+	await results.getByRole('link', { name: /^好, / }).click();
 	await expect(page).toHaveURL(/\/entry\/\d+$/);
 	await expect(page.getByRole('heading', { level: 1 }).first()).toContainText('好');
 });
@@ -65,8 +69,8 @@ test('dictation: Write by hand types the chosen character into the answer', asyn
 	await serveStrokeShapes(page, 'ja');
 	await page.goto('/study');
 	const modal = page.getByRole('dialog', { name: 'Study' });
-	await expect(modal.getByRole('checkbox', { name: 'Dictation' })).toBeChecked();
-	await modal.getByRole('button', { name: 'Start studying' }).click();
+	await expect(modal.getByRole('switch', { name: /^Dictation/ })).toBeChecked();
+	await modal.getByRole('button', { name: /^Start · / }).click();
 
 	const card = page.getByRole('article', { name: /^Listen and type card/ });
 	const field = card.getByRole('textbox', { name: 'Type what you hear' });

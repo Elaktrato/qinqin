@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import type { SentenceCredit } from '$lib/api/types';
+	import { t } from '#lib/i18n/index.ts';
+	import type { SentenceCredit } from '#lib/api/types.ts';
 	import { creditWho } from './shareText';
 
 	/** The credit of a pack sentence (Tatoeba: CC BY 2.0 FR needs the author named). */

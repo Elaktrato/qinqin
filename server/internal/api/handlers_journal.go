@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"log"
 	"net/http"
@@ -78,9 +77,9 @@ func (s *server) runAI(r *http.Request, userID int64, kind string, call func(ctx
 		return aiRun{}, err
 	}
 	defer release()
-	if s.aiSlotHook != nil {
-		s.aiSlotHook(kind, "acquired")
-		defer s.aiSlotHook(kind, "releasing")
+	if s.test.aiSlotHook != nil {
+		s.test.aiSlotHook(kind, "acquired")
+		defer s.test.aiSlotHook(kind, "releasing")
 	}
 	// Only a call that may run decrypts the key and stamps last_used_at.
 	provider, spec, creds, err := s.ai.For(r.Context(), userID)
@@ -122,20 +121,16 @@ func (s *server) recordAICalls(ctx context.Context, userID int64, kind, provider
 }
 
 // handleJournalReview serves POST /api/journal/review.
-func (s *server) handleJournalReview(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
-	body, ok := readBody(w, r, maxJournalBody)
-	if !ok {
-		return
-	}
+func (s *studyAPI) handleJournalReview(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req struct {
 		WorkspaceID int64  `json:"workspaceId"`
 		EntryID     string `json:"entryId"`
 	}
-	if json.Unmarshal(body, &req) != nil || req.EntryID == "" || len(req.EntryID) > 200 {
+	if !decodeBody(w, r, &req, maxJournalBody, true) {
+		return
+	}
+	if req.EntryID == "" || len(req.EntryID) > 200 {
 		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
 		return
 	}
@@ -202,20 +197,12 @@ func (s *server) handleJournalReview(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleJournalSuggestions serves POST /api/journal/suggestions.
-func (s *server) handleJournalSuggestions(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
-	body, ok := readBody(w, r, maxJournalBody)
-	if !ok {
-		return
-	}
+func (s *studyAPI) handleJournalSuggestions(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req struct {
 		WorkspaceID int64 `json:"workspaceId"`
 	}
-	if json.Unmarshal(body, &req) != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &req, maxJournalBody, true) {
 		return
 	}
 	t, ok := s.journalTarget(w, r, u.ID, req.WorkspaceID)
@@ -255,11 +242,8 @@ func (s *server) handleJournalSuggestions(w http.ResponseWriter, r *http.Request
 }
 
 // handleJournalCapabilities serves GET /api/journal/capabilities?workspace=.
-func (s *server) handleJournalCapabilities(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleJournalCapabilities(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, err := strconv.ParseInt(r.URL.Query().Get("workspace"), 10, 64)
 	if err != nil {
 		writeError(w, http.StatusBadRequest, "bad_request", "workspace must be an integer.")

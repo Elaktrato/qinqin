@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import list from '../../../../../docs/contracts/topics/topics.json';
-import en from '$lib/i18n/messages/en.json';
+import en from '#lib/i18n/messages/en.json';
 import { TOPIC_IDS, TOPIC_NAMES, isTopicId } from './topics';
 
 describe('topics (docs/contracts/topics/topics.json)', () => {

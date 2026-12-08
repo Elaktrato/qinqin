@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { getLanguage, t } from '$lib/i18n';
-	import { languageName } from '$lib/i18n/format';
-	import { mirrorWorkspaceLanguage, resolveInterfaceLanguage } from '$lib/i18n/interfaceLanguage';
-	import { SUPPORTED_LANGUAGES } from '$lib/i18n/negotiate';
-	import { resolveWorkspaceLanguage, workspaceLanguagePatch, workspaceSetting } from '$lib/i18n/workspaceLanguage';
-	import { useApp, useSession } from '$lib/context/context';
-	import { Button, Section, Select } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
+	import { languageName } from '#lib/i18n/format.ts';
+	import { mirrorWorkspaceLanguage, resolveInterfaceLanguage } from '#lib/i18n/interfaceLanguage.ts';
+	import { SUPPORTED_LANGUAGES } from '#lib/i18n/negotiate.ts';
+	import { resolveWorkspaceLanguage, workspaceLanguagePatch, workspaceSetting } from '#lib/i18n/workspaceLanguage.ts';
+	import { useApp, useSession } from '#lib/context/context.ts';
+	import { Button, Section, Select } from '#lib/ui/index.ts';
 
 	// Settings → Workspaces → Interface language (#297): the current workspace's own interface language, or "Use my
 	// account setting" (the default). One choice per catalogue in lib/i18n/messages (a new catalogue file is a new

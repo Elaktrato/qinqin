@@ -1,8 +1,8 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { render } from 'svelte/server';
 import { describe, expect, it, beforeEach } from 'vitest';
-import type { Entry } from '$lib/api/types';
-import type { CardAudio } from '$lib/audio/cue';
+import type { Entry } from '#lib/api/types.ts';
+import type { CardAudio } from '#lib/audio/cue.ts';
 import type { FlowItem } from '../session/cardFlow';
 import ToneCard from './ToneCard.svelte';
 import VocabCard from './VocabCard.svelte';

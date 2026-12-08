@@ -1,25 +1,27 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
-	import ReadingTable from '$lib/features/flashcards/cards/ReadingTable.svelte';
-	import { studyLang } from '$lib/i18n/lang';
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { isImeKey } from '#lib/ui/ime.ts';
+	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { onMount } from 'svelte';
-	import type { Entry } from '$lib/api/types';
-	import PlayButton from '$lib/components/PlayButton.svelte';
-	import { creditLine } from '$lib/audio/button';
-	import type { CardAudio } from '$lib/audio/cue';
+	import type { Entry } from '#lib/api/types.ts';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import { creditLine } from '#lib/audio/button.ts';
+	import type { CardAudio } from '#lib/audio/cue.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import { buildVocabFaces } from './cardView';
+	import { existingApp } from '#lib/context/context.ts';
+	import { dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
 	import CardGlosses from './CardGlosses.svelte';
 	import {
 		acceptedReverseAnswers,
 		buildReverseFront,
 		suggestReverseGrade
 	} from './reverse';
-	import type { ReviewMeta } from '$lib/studycore/types';
-	import Field from '$lib/ui/Field.svelte';
-	import Icon from '$lib/ui/Icon.svelte';
+	import type { ReviewMeta } from '#lib/studycore/types.ts';
+	import Field from '#lib/ui/Field.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
 	import AnswerAids from '../face/AnswerAids.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
@@ -44,7 +46,10 @@
 
 	// A card pinned to a reading (#346) shows only that reading's meanings.
 	const front = $derived(buildReverseFront(entry, item.card?.reading));
-	const faces = $derived(buildVocabFaces(entry, null, language, item.card?.reading).back);
+	// The person's own dictionary names and order on the source line (#397).
+	const cardSession = existingApp()?.session;
+	const prefs = $derived(dictionaryPrefs(cardSession?.workspaces.current));
+	const faces = $derived(buildVocabFaces(entry, null, language, item.card?.reading, prefs).back);
 	const accepted = $derived(acceptedReverseAnswers(entry));
 	const credit = $derived(audio ? creditLine(audio.clips) : '');
 
@@ -82,6 +87,8 @@
 		if (typed.trim() === '') return;
 		finish();
 	}
+	// The pitch-accent lines of the answer (#281): the word's, or only the reading the card is pinned to (#346).
+	const pitchOf = $derived({ entryId: entry.id, language: entry.language, reading: item.card?.reading ?? null });
 </script>
 
 <FacePrompt>
@@ -124,7 +131,7 @@
 </FaceWork>
 
 {#if revealed}
-	<FaceAnswer>
+	<FaceAnswer pitch={pitchOf}>
 		{#if verdict !== null}
 			<p class="feedback" class:bad={verdict === 'wrong'} role="status" aria-live="polite">
 				<Icon name={verdict === 'right' ? 'check' : 'close'} size="s" />
@@ -176,11 +183,11 @@
 	}
 	.entry :global(input) {
 		font-family: var(--font-hanzi);
-		font-size: 1.25rem;
+		font-size: var(--font-size-l);
 		text-align: center;
 	}
 	.entry.right :global(input) {
-		border-bottom: 2px solid var(--good);
+		box-shadow: inset 0 -2px 0 var(--good);
 	}
 	.feedback {
 		display: inline-flex;

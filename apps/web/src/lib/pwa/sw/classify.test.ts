@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import routes from './routes.fixture.json';
 import permissions from '../../../../../../docs/contracts/auth/permissions.json';
 import { CACHEABLE_PULL_COLLECTIONS, classify, normalizeUrl, type ReqLike } from './classify';
-import { STUDY_COLLECTIONS } from '$lib/studycore/rows';
+import { STUDY_COLLECTIONS } from '#lib/studycore/rows.ts';
 
 const ORIGIN = 'https://qinqin.example';
 const ctx = { origin: ORIGIN, shellUrls: new Set(['/_app/immutable/entry/start.abc.js', '/_app/version.json']) };
@@ -113,6 +113,13 @@ describe('classify: spec table', () => {
 
 	it('character origins are never cached offline (#230, decision: bypass; offline the section is absent)', () => {
 		for (const url of ['/api/entries/12/origin', '/api/origin-packs']) {
+			expect(kind(url), url).toBe('bypass');
+			expect(kind(url, { auth: false }), url).toBe('bypass');
+		}
+	});
+
+	it('pitch accents are never cached offline (#182, decision: bypass; offline clients read the pitch data package)', () => {
+		for (const url of ['/api/entries/12/pitch', '/api/pitch-packs']) {
 			expect(kind(url), url).toBe('bypass');
 			expect(kind(url, { auth: false }), url).toBe('bypass');
 		}

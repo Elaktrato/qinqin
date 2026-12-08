@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Dictionary, Scheme } from '$lib/api/types';
+import type { Dictionary, Scheme } from '#lib/api/types.ts';
 import { coverage, dictionaryHint, levelsHint } from './coverage';
 
 const dict = (id: number, language: string): Dictionary => ({

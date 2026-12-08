@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { resetReviewId } from '$lib/studycore/reset';
-import { IDENTITY_CLOCK } from '$lib/studycore/studyClock';
-import * as build from '$lib/testing/study';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { resetReviewId } from '#lib/studycore/reset.ts';
+import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
+import * as build from '#lib/testing/study.ts';
 import { cardHistory } from './cardHistory';
 
 describe('cardHistory (#305)', () => {

@@ -6,8 +6,8 @@
 // and deleted at sign-out. Every function takes its dependencies (api, browser environment, user).
 
 import { api as defaultApi, ApiError } from '../api/client';
-import { isShell } from '$lib/native/shell';
-import { t } from '$lib/i18n';
+import { isShell } from '#lib/native/shell.ts';
+import { t } from '#lib/i18n/index.ts';
 
 export type PushUnsupported = 'shell' | 'insecure' | 'unsupported' | 'iosInstall';
 export type PushSupport = { ok: true } | { ok: false; reason: PushUnsupported };

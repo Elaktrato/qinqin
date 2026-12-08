@@ -6,7 +6,7 @@
 //   literals. Never a template literal (`t(\`x.${y}\`)`): the catalogue test fails on it.
 // - Never call `t` at module top level: a non-English catalogue is installed before the app mounts, after
 //   modules are evaluated. Call it in a function, a `$derived`, or markup.
-// - Numbers and dates in `{name}` arguments are pre-formatted with `$lib/i18n/format` helpers; a plural's `#` is
+// - Numbers and dates in `{name}` arguments are pre-formatted with `#lib/i18n/format.ts` helpers; a plural's `#` is
 //   formatted for you.
 import en from './messages/en.json';
 import { formatMessage, formatParts, type Part } from './message';

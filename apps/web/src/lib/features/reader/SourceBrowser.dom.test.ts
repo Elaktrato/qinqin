@@ -1,8 +1,8 @@
-import { testContext, type TestContext } from '$lib/testing/context';
-import { cleanup, render, screen } from '@testing-library/svelte';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/library', () => ({
+vi.mock('#lib/api/library.ts', () => ({
 	listSources: vi.fn(),
 	listBooks: vi.fn(),
 	browseSource: vi.fn(),
@@ -11,9 +11,9 @@ vi.mock('$lib/api/library', () => ({
 	gradedCatalogue: vi.fn()
 }));
 
-import { browseSource, listBooks, listSources } from '$lib/api/library';
-import type { SourceInfo, SourceResult } from '$lib/api/types';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { browseSource, listBooks, listSources } from '#lib/api/library.ts';
+import type { SourceInfo, SourceResult } from '#lib/api/types.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import SourceBrowser from './SourceBrowser.svelte';
 
 let ctx: TestContext = testContext();
@@ -53,13 +53,28 @@ afterEach(() => {
 });
 
 describe('SourceBrowser in the lighter look (#106)', () => {
-	it('uses base tabs and a Field search, hairline result rows and no primary', async () => {
+	it('uses base tabs and a search field, hairline result rows with quiet actions and no primary', async () => {
 		render(SourceBrowser, { context: ctx.context });
 		expect(await screen.findByRole('tab', { name: 'Project Gutenberg' })).toBeTruthy();
 		await screen.findByText('故乡');
 		expect(primaryActions(document.body)).toHaveLength(0);
 		expect(screen.getByRole('searchbox').closest('.field')).toBeTruthy();
 		const row = screen.getByText('故乡').closest('li') as HTMLElement;
-		expect(row.querySelector('.button.secondary')).toBeTruthy();
+		expect(row.querySelector('.button.plain')).toBeTruthy();
+	});
+});
+
+describe('SourceBrowser opened on a source (#362: the Read place\'s Graded tile, the Import page\'s rows)', () => {
+	it('starts on the source the link names, when there is one', async () => {
+		vi.mocked(listSources).mockResolvedValue([SOURCE, { ...SOURCE, id: 'aozora', name: 'Aozora Bunko', languages: ['ja', 'zh'] }]);
+		render(SourceBrowser, { props: { initial: 'aozora' }, context: ctx.context });
+		const tab = await screen.findByRole('tab', { name: 'Aozora Bunko' });
+		await waitFor(() => expect(tab.getAttribute('aria-selected')).toBe('true'));
+	});
+
+	it('an unknown source falls back to the first of the workspace language', async () => {
+		render(SourceBrowser, { props: { initial: 'nope' }, context: ctx.context });
+		const tab = await screen.findByRole('tab', { name: 'Project Gutenberg' });
+		expect(tab.getAttribute('aria-selected')).toBe('true');
 	});
 });

@@ -60,13 +60,6 @@
    ]
   },
   {
-   "packId": "solarized",
-   "themes": [
-    "solarized-light",
-    "solarized-dark"
-   ]
-  },
-  {
    "packId": "tokyo-night",
    "themes": [
     "tokyo-night"

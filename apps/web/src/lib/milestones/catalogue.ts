@@ -3,7 +3,7 @@
 // (a seen row is keyed by the id). Pure. Rule and fixtures:
 // docs/contracts/milestones/ (catalogue.json).
 
-import { ownedLevelDeckId } from '$lib/features/flashcards/decks/systemDecks';
+import { ownedLevelDeckId } from '#lib/features/flashcards/decks/systemDecks.ts';
 
 /** The prefix of a seen row's key: `milestone:<id>`. */
 export const MILESTONE_KEY_PREFIX = 'milestone:';

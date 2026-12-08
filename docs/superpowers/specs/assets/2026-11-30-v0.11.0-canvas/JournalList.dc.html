@@ -22,16 +22,18 @@ input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
     </a>
     <span style="flex-grow: 1; font-size: 17px; font-weight: 800">Journal</span>
+    <a href="SharedJournal.dc.html" style="height: 44px; padding: 0 10px; display: flex; align-items: center; color: {{c.accent}}; font-size: 14px; font-weight: 700; text-decoration: none">Shared</a>
+    <a href="JournalSettings.dc.html" aria-label="Journal settings" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.muted}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M14 5v4M8 15v4"></path></svg></a>
   </header>
   <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 18px 20px">
-    <a href="Journal.dc.html" style="display: flex; flex-direction: column; gap: 4px; padding: 4px 0 8px 0; color: {{c.text}}; text-decoration: none">
+    <a href="JournalEditor.dc.html" style="display: flex; flex-direction: column; gap: 4px; padding: 4px 0 8px 0; color: {{c.text}}; text-decoration: none">
       <span style="font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Today's idea</span>
       <span style="font-size: 17px; font-weight: 700">What did you eat today, and where?</span>
       <span lang="zh-Hans" style="font-size: 14px; color: {{c.muted}}">Try 了 and a measure word or two.</span>
       <span style="margin-top: 8px; display: flex; align-items: center; gap: 8px; color: {{c.accent}}; font-size: 15px; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Write today's entry</span>
     </a>
     <div style="display: flex; gap: 22px; padding: 4px 0; border-bottom: 1px solid {{c.line}}; font-size: 14px; font-weight: 700">
-      <a href="JournalTalk.dc.html" style="min-height: 44px; display: flex; align-items: center; color: {{c.accent}}; text-decoration: none">Talk it through</a>
+      <a href="TalkStart.dc.html" style="min-height: 44px; display: flex; align-items: center; color: {{c.accent}}; text-decoration: none">Talk it through</a>
       <a href="JournalPhoto.dc.html" style="min-height: 44px; display: flex; align-items: center; color: {{c.accent}}; text-decoration: none">From a photo of a page</a>
     </div>
     <sc-for list="{{entries}}" as="e" hint-placeholder-count="5">

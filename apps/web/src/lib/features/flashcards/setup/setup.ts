@@ -4,9 +4,9 @@
 // members survive. The running session's own copy (seed, Study all, the page
 // it was started from) stays in the tab (session.ts).
 
-import { profileOf } from '$lib/languages/profiles';
-import type { Scheme } from '$lib/api/types';
-import { parseNewOrder, type SessionNewOrder } from '$lib/studycore/newOrder';
+import { profileOf } from '#lib/languages/profiles.ts';
+import type { Scheme } from '#lib/api/types.ts';
+import { parseNewOrder, type SessionNewOrder } from '#lib/studycore/newOrder.ts';
 import type { StudySessionConfig, StudySessionMode } from '../session/session';
 import type { TypeOrder } from '../session/sessionMix';
 import {
@@ -19,7 +19,7 @@ import {
 	type OwnKind,
 	type StudyCardKind,
 	type UncheckableKind
-} from '$lib/studycore/types';
+} from '#lib/studycore/types.ts';
 
 export const STUDY_SETUP_KEY = 'study-setup';
 

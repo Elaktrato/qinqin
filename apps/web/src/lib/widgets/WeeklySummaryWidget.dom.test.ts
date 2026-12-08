@@ -1,15 +1,15 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/weekly/loadWeek', () => ({ loadWeek: vi.fn(), loadWeekCharacters: vi.fn() }));
-vi.mock('$lib/studycore/currentContext', () => ({ onContextStale: vi.fn(() => () => {}) }));
+vi.mock('#lib/weekly/loadWeek.ts', () => ({ loadWeek: vi.fn(), loadWeekCharacters: vi.fn() }));
+vi.mock('#lib/studycore/currentContext.ts', () => ({ onContextStale: vi.fn(() => () => {}) }));
 
-import { onContextStale } from '$lib/studycore/currentContext';
-import { loadWeek, loadWeekCharacters, type WeekView } from '$lib/weekly/loadWeek';
-import type { WeekSummary } from '$lib/weekly/summary';
-import { weekOf } from '$lib/weekly/week';
+import { onContextStale } from '#lib/studycore/currentContext.ts';
+import { loadWeek, loadWeekCharacters, type WeekView } from '#lib/weekly/loadWeek.ts';
+import type { WeekSummary } from '#lib/weekly/summary.ts';
+import { weekOf } from '#lib/weekly/week.ts';
 import WeeklySummaryWidget from './WeeklySummaryWidget.svelte';
 
 let ctx: TestContext = testContext();

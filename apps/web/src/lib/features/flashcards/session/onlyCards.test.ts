@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
 import { deckSessionPlan } from './cardFlow';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { UTC_CONTEXT } from '$lib/studycore/studyContext';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { UTC_CONTEXT } from '#lib/studycore/studyContext.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
 
 // A session limited to some cards (#227, the mistake notebook's cards): only those cards, only when due (or new: the
 // notebook lists none, every card in it has a review), and no companions.

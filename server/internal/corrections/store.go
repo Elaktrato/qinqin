@@ -1,15 +1,18 @@
 package corrections
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/dbx"
 	"qinqin/internal/dict"
 	"qinqin/internal/groups"
 	"qinqin/internal/lexicon"
@@ -147,7 +150,7 @@ func licenseFor(ctx context.Context, db *sql.DB, e *lexicon.Entry, kind string, 
 // checkDictionary refuses a sense correction of a dictionary outside the
 // scope: a server correction corrects server dictionaries, a group one a
 // server dictionary or the group's own; a personal dictionary never.
-func checkDictionary(ctx context.Context, q safety.Queryer, group *int64, p Patch) error {
+func checkDictionary(ctx context.Context, q dbx.Querier, group *int64, p Patch) error {
 	if p.Sense == nil {
 		return nil
 	}
@@ -515,6 +518,28 @@ func (s *Store) Approved(ctx context.Context, entryIDs, groupIDs []int64) (map[i
 	for _, id := range entryIDs {
 		args = append(args, id)
 	}
+	list, err := s.approved(ctx, `c.entry_id IN (`+marks(len(entryIDs))+`)`, args, groupIDs)
+	for _, c := range list {
+		out[c.EntryID] = append(out[c.EntryID], c)
+	}
+	return out, err
+}
+
+// ApprovedForLanguage loads the approved, not hidden corrections of the live
+// entries of a language that a viewer in the given groups sees (the
+// offline overlay, #455), by entry id and then layer order.
+func (s *Store) ApprovedForLanguage(ctx context.Context, language string, groupIDs []int64) ([]Correction, error) {
+	list, err := s.approved(ctx, `c.entry_id IN (SELECT id FROM entries WHERE language = ? AND deleted_at IS NULL)`, []any{language}, groupIDs)
+	if err != nil {
+		return nil, err
+	}
+	slices.SortStableFunc(list, func(a, b Correction) int { return cmp.Compare(a.EntryID, b.EntryID) })
+	return list, nil
+}
+
+// approved loads the approved, not hidden corrections matching where (its
+// args first) in the scope of a viewer in groupIDs.
+func (s *Store) approved(ctx context.Context, where string, args []any, groupIDs []int64) ([]Correction, error) {
 	scope := `c.group_id IS NULL`
 	if len(groupIDs) > 0 {
 		scope = `(c.group_id IS NULL OR c.group_id IN (` + marks(len(groupIDs)) + `))`
@@ -524,12 +549,13 @@ func (s *Store) Approved(ctx context.Context, entryIDs, groupIDs []int64) (map[i
 	}
 	rows, err := s.DB.QueryContext(ctx, `SELECT c.id, c.entry_id, c.kind, c.group_id, COALESCE(g.name, ''), c.patch, c.base, COALESCE(c.decided_at, '')
 		FROM dictionary_corrections c LEFT JOIN user_groups g ON g.id = c.group_id
-		WHERE c.status = 'approved' AND c.entry_id IN (`+marks(len(entryIDs))+`) AND `+scope+`
-		AND `+safety.NotHiddenSQL(KindCorrection, "c.id"), args...)
+		WHERE c.status = 'approved' AND `+where+` AND `+scope+`
+		AND `+safety.NotHiddenSQL(KindCorrection, "c.id")+` ORDER BY c.entry_id, c.id`, args...)
 	if err != nil {
 		return nil, fmt.Errorf("load corrections: %w", err)
 	}
 	defer rows.Close()
+	var out []Correction
 	for rows.Next() {
 		var c Correction
 		var group sql.NullInt64
@@ -547,7 +573,7 @@ func (s *Store) Approved(ctx context.Context, entryIDs, groupIDs []int64) (map[i
 		if err := json.Unmarshal([]byte(base), &c.Base); err != nil {
 			return nil, fmt.Errorf("base of correction %d: %w", c.ID, err)
 		}
-		out[c.EntryID] = append(out[c.EntryID], c)
+		out = append(out, c)
 	}
 	return out, rows.Err()
 }
@@ -636,7 +662,7 @@ func (s *Store) Export(ctx context.Context, group *int64) ([]ExportItem, error) 
 // a group's the viewer is an active member of); the subject is its author,
 // the group's admins moderate a group correction. A correction whose author
 // is gone is not reportable.
-func Lookup(ctx context.Context, q safety.Queryer, viewer, id int64) (safety.Content, error) {
+func Lookup(ctx context.Context, q dbx.Querier, viewer, id int64) (safety.Content, error) {
 	var owner, group sql.NullInt64
 	err := q.QueryRowContext(ctx, `SELECT c.user_id, c.group_id FROM dictionary_corrections c WHERE c.id = ?2 AND c.status = 'approved'
 		AND (c.group_id IS NULL OR EXISTS (SELECT 1 FROM group_members m WHERE m.group_id = c.group_id AND m.user_id = ?1 AND m.status = 'active'))`,

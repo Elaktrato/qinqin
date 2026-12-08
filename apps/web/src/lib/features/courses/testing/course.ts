@@ -1,6 +1,6 @@
 // A small filled course for the courses feature's tests (#222): a start unit without words, two units of words in
 // level 1 and one in level 2, shaped like GET /api/courses/{id} after decodeCourse.
-import type { Course, CourseUnit, CourseWord } from '$lib/api/courses';
+import type { Course, CourseUnit, CourseWord } from '#lib/api/courses.ts';
 
 export function word(key: string, entryId: number, reading = '', topics: string[] = []): CourseWord {
 	return { key, form: key, reading, entryId, rank: null, topics };

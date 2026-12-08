@@ -110,7 +110,7 @@ func TestLemmaPackTakesEffectWithoutARestart(t *testing.T) {
 		t.Errorf("admin list = %s", text)
 	}
 
-	resp = doJSON(t, http.MethodDelete, e.ts.URL, "/api/admin/packs/lemma-rules/xh-rules", e.admin, nil)
+	resp = doJSON(t, http.MethodDelete, e.ts.URL, "/api/admin/packs/lemma-rules/xh-rules", e.admin, proofOf("admin"))
 	if resp.StatusCode != http.StatusNoContent {
 		t.Fatalf("uninstall = %d %s", resp.StatusCode, bodyText(resp))
 	}

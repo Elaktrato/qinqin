@@ -15,7 +15,7 @@
 # --build-web runs `npm run build` first (the default reuses apps/web/build,
 # and builds it when missing). Needs node/npm for that, apps/web/node_modules
 # (npm --prefix apps/web ci) for the strokes pack, curl, and either go
-# (>= the version in server/go.mod) or docker (golang:1.26 is used as the
+# (>= the version in server/go.mod) or docker (golang:1.27 is used as the
 # current user). The worktree is not modified.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -49,7 +49,7 @@ else
   mkdir -p "$gp" "$gc"
   docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e GOCACHE="$gc" -e GOPATH="$gp" \
     -e GOTOOLCHAIN=auto -e GOFLAGS=-buildvcs=false -e CGO_ENABLED=0 \
-    -v "$work:$work" -v "$gp:$gp" -v "$gc:$gc" -w "$work/src" golang:1.26 \
+    -v "$work:$work" -v "$gp:$gp" -v "$gc:$gc" -w "$work/src" golang:1.27 \
     go build -trimpath -o "$work/qinqin" ./cmd/qinqin
 fi
 

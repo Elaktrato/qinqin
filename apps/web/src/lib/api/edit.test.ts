@@ -1,4 +1,4 @@
-import { EntryBasesCache } from '$lib/context/caches';
+import { EntryBasesCache } from '#lib/context/caches.ts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));

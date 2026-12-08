@@ -4,15 +4,15 @@
 // of skipped units are marked known as one declaration; "Add these as cards" adds them as new cards. Written through
 // the study core's write primitives (record 0004: the course never imports the flashcards feature).
 
-import type { Course, CourseWord } from '$lib/api/courses';
-import type { Session } from '$lib/context/session.svelte';
-import { pushStudy, replanned, requireWorkspaceArg } from '$lib/studycore/commands/write';
-import { setKnownMarks } from '$lib/studycore/commands/keyed';
-import type { StudyState } from '$lib/studycore/data';
-import { newUlid } from '$lib/events/ulid';
-import { extraOf, freshCardId, studyWrite, type Snap, type StudyWrite } from '$lib/studycore/plan';
-import { cardRow, deckRow } from '$lib/studycore/rows';
-import type { Deck, ReviewGrade, StudyCard } from '$lib/studycore/types';
+import type { Course, CourseWord } from '#lib/api/courses.ts';
+import type { Session } from '#lib/context/session.svelte.ts';
+import { pushStudy, replanned, requireWorkspaceArg } from '#lib/studycore/commands/write.ts';
+import { setKnownMarks } from '#lib/studycore/commands/keyed.ts';
+import type { StudyState } from '#lib/studycore/data.ts';
+import { newUlid } from '#lib/events/ulid.ts';
+import { extraOf, freshCardId, studyWrite, type Snap, type StudyWrite } from '#lib/studycore/plan.ts';
+import { cardRow, deckRow } from '#lib/studycore/rows.ts';
+import type { Deck, ReviewGrade, StudyCard } from '#lib/studycore/types.ts';
 import { wordsByKey } from './progress';
 import { titleText } from './roadmap';
 

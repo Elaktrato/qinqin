@@ -13,6 +13,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"qinqin/internal/dbx"
 )
 
 // Challenge kinds.
@@ -148,7 +150,7 @@ func DropUserChallenges(ctx context.Context, sqlDB *sql.DB, userID int64, kind s
 }
 
 // DeleteChallenge removes a challenge by id (after a successful use).
-func DeleteChallenge(ctx context.Context, ex execer, id int64) error {
+func DeleteChallenge(ctx context.Context, ex dbx.Execer, id int64) error {
 	_, err := ex.ExecContext(ctx, `DELETE FROM auth_challenges WHERE id = ?`, id)
 	return err
 }

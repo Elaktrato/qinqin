@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../docs/contracts/segment/cases.json';
 import zhFixture from '../../../../../../docs/contracts/segment/zh-cases.json';
-import type { SegmentMatch } from '$lib/api/types';
-import { EMPTY_KNOWN_INDEX } from '$lib/studycore/known';
+import type { SegmentMatch } from '#lib/api/types.ts';
+import { EMPTY_KNOWN_INDEX } from '#lib/studycore/known.ts';
 import { tallyChapter } from './coverage';
 import { wordRanges } from './wordRanges';
 

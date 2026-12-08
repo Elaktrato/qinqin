@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { LookupResult } from '$lib/api/types';
+import type { LookupResult } from '#lib/api/types.ts';
 import {
 	dictionaryNames,
 	levelChips,

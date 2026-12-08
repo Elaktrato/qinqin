@@ -1,7 +1,7 @@
 // The fixed lists of safety (#329, docs/contracts/safety/rules.json; rules.test.ts keeps them equal) and the pure
 // decisions the views make from them.
-import { t } from '$lib/i18n';
-import type { Report, ReportScope } from '$lib/api/safety';
+import { t } from '#lib/i18n/index.ts';
+import type { Report, ReportScope } from '#lib/api/safety.ts';
 
 export const REASONS = ['spam', 'harassment', 'hate', 'sexual', 'violence', 'selfHarm', 'personalInfo', 'impersonation', 'other'] as const;
 export type Reason = (typeof REASONS)[number];

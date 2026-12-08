@@ -1,10 +1,10 @@
-import { newSession, studyContext, type TestContext } from '$lib/testing/context';
+import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 
 import { fetchWorkspaceContents } from './workspaceContents';
-import { pagedPull } from '$lib/testing/legacyCodec';
+import { pagedPull } from '#lib/testing/legacyCodec.ts';
 
 let ctx: TestContext = studyContext();
 beforeEach(() => {

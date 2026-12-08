@@ -42,6 +42,7 @@ export const ROW_FAMILIES: readonly RowFamily[] = [
 	{ key: 'activity-view', prefix: false, scope: 'user-global' },
 	{ key: 'widget-options', prefix: false, scope: 'user-global' },
 	{ key: 'nav-layout', prefix: false, scope: 'user-global' },
+	{ key: 'workspace-order', prefix: false, scope: 'user-global' },
 	{ key: 'appearance', prefix: false, scope: 'user-global' },
 	{ key: 'reminders', prefix: false, scope: 'user-global' },
 	{ key: 'shortcuts', prefix: false, scope: 'user-global' },

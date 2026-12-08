@@ -99,7 +99,7 @@ the beginning of the course, nothing skipped. Everything you pass is skipped as 
   - **I'm new to <language>:** **Start the course** at its first lesson, and **Also add the Starter words** (the
     picture words of [Starter mode](Settings-tour), which the course does not include) with Starter mode on.
   - **I know some already:** **Find your place** (below), or **Tell us which levels you know** (the level
-    declaration in Settings → Study).
+    declaration in Settings → Study → What you already know).
 
   The card replaces the separate Starter and placement offers for such a language and goes away once you have a
   card, a known word or a finished lesson, or when you choose **Not now** (on this device).
@@ -122,6 +122,6 @@ units whose words were loaded while you were online (the current unit and the ne
 Android app shows the same pages.
 
 Courses is a feature you can switch off in Settings → Features; switching it off hides it and deletes nothing. It is
-a section of the bottom bar (under **More** until you pin it in Settings → Layout).
+one of the Study place's tiles; you can also pin it to the bottom bar in Settings → Appearance and layout → Home and navigation.
 
 For developers: [Courses data model](Courses-data-model).

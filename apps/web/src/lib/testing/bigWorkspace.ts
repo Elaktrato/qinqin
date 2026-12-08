@@ -3,11 +3,11 @@
 // reviewed 1 to 9 times (about 75,000 reviews), some tagged `leech`, some
 // suspended, every entry with a reading, two glosses and a level.
 
-import type { ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
-import * as build from '$lib/testing/study';
-import type { QueryEnv } from '$lib/features/flashcards/browse/query';
-import type { RowBase } from '$lib/features/flashcards/browse/browseRows';
-import { studyDay } from '$lib/time/studyDay';
+import type { ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
+import * as build from '#lib/testing/study.ts';
+import type { QueryEnv } from '#lib/features/flashcards/browse/query.ts';
+import type { RowBase } from '#lib/features/flashcards/browse/browseRows.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
 
 export const BIG_CARDS = 20_000;
 export const BIG_NOW = Date.parse('2026-11-30T12:00:00Z');

@@ -1,12 +1,12 @@
-import { UTC_CONTEXT } from '$lib/studycore/studyContext';
+import { UTC_CONTEXT } from '#lib/studycore/studyContext.ts';
 import { describe, expect, it, vi } from 'vitest';
 
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 import { gradeItem, type GradeableItem } from './grade';
 import { planCompanions } from './companions';
 import { buildQueue } from './queue';
-import type { ReviewGrade, StudyCard } from '$lib/studycore/types';
-import * as build from '$lib/testing/study';
+import type { ReviewGrade, StudyCard } from '#lib/studycore/types.ts';
+import * as build from '#lib/testing/study.ts';
 
 function card(id: string, entryId: number, written?: string): StudyCard {
 	return build.card({ id, entryId, written, createdAt: '2025-01-01T00:00:00.000Z' });

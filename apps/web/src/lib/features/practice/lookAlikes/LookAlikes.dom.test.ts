@@ -2,22 +2,22 @@
 // recognise (the character → its meaning) and choose (a word with a gap → the character) take turns, readings only
 // through the romanisation settings, the answer lists every member with the strokes that make the difference drawn
 // from the stroke data, and drill.look-alikes events carry the character asked and the one given.
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
 }));
 // The tone-pair drill (Chinese) reads the level lists and the entry bases; none here.
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(async () => []), getSchemeEntries: vi.fn(async () => []) }));
-vi.mock('$lib/api/entryBases', () => ({ loadEntryBases: vi.fn(async () => new Map()) }));
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(async () => []), getSchemeEntries: vi.fn(async () => []) }));
+vi.mock('#lib/api/entryBases.ts', () => ({ loadEntryBases: vi.fn(async () => new Map()) }));
 
-import type { StudyEventBody, Workspace } from '$lib/api/types';
-import type { StudyEvent } from '$lib/events';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { drillAnswersOf } from '$lib/studycore/drills';
+import type { StudyEventBody, Workspace } from '#lib/api/types.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { drillAnswersOf } from '#lib/studycore/drills.ts';
 import PracticePage from '../PracticePage.svelte';
 
 const NOW = Date.parse('2026-11-28T12:00:00Z');
@@ -92,21 +92,21 @@ describe('the look-alike drill on the Practice list', () => {
 	it('lists the sets of the studied characters (Chinese)', async () => {
 		open('zh', ['未来']);
 		show('');
-		const heading = await screen.findByRole('heading', { level: 2, name: 'Look-alike characters' });
+		const heading = await screen.findByRole('link', { name: /^Look-alike characters/ });
 		expect(within(heading.closest('li')!).getByText('1 new')).toBeTruthy();
 	});
 
 	it('has nothing to practise in Chinese before a character is studied', async () => {
 		open('zh', []);
 		show('');
-		const heading = await screen.findByRole('heading', { level: 2, name: 'Look-alike characters' });
+		const heading = await screen.findByRole('link', { name: /^Look-alike characters/ });
 		expect(within(heading.closest('li')!).getByText('Nothing to practise in this drill yet.')).toBeTruthy();
 	});
 
 	it('always has the kana sets in Japanese', async () => {
 		open('ja', []);
 		show('');
-		const heading = await screen.findByRole('heading', { level: 2, name: 'Look-alike characters' });
+		const heading = await screen.findByRole('link', { name: /^Look-alike characters/ });
 		expect(within(heading.closest('li')!).queryByText('Nothing to practise in this drill yet.')).toBeNull();
 	});
 });

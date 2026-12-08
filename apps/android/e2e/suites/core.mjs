@@ -2,11 +2,15 @@
 //   1. sign in on the sign-in page (a wrong password first), as a second learner;
 //   2. a study session that goes BACK a card and regrades it; the server holds the replacement exactly once;
 //   3. a reader lookup by a real touch (adb tap) on a word; the sheet shows the dictionary entry;
-//   4. the bottom bar (phone layout, sections, More) and the Android back button: overlay first, then history,
-//      then the app leaves to the background (it must not crash).
+//   4. the bottom bar (#356: the five places edge to edge; a pinned sixth item brings More) and the Android back
+//      button: sheet, menu and dialog first, then history, then the app leaves to the background (it must not crash);
+//   5. offline dictionaries (#455): keep the sample dictionary ja-mini on the device; with the server stopped a tap in
+//      the open chapter ("Offline match", books are not kept offline) and Add to deck; then in airplane mode a cold
+//      start, search ("Offline results"), the entry ("Offline copy") and a study session; back online the server
+//      holds the card once and its review once.
 import { adb, appPid, connectPage, screenshot, sleep, waitFor } from '../lib.mjs';
-import { back, bodyText, calibrate, click, clickNamed, collectErrors, find, focusField, resumedActivity, tap, typeText, waitText, where, NAV } from '../page.mjs';
-import { addBook, addCards, apiLogin, resilient, reviewsOf } from './common.mjs';
+import { back, barLink, bodyText, calibrate, click, clickNamed, collectErrors, find, focusField, resumedActivity, tap, typeText, waitText, where, LOGO, NAV } from '../page.mjs';
+import { addBook, addCards, apiLogin, resilient, reviewsOf, setBar } from './common.mjs';
 
 const WORDS = ['私', '学校', '行く', '飲む'];
 
@@ -57,13 +61,14 @@ export async function run(ctx) {
 	if (rec.suiteFailed()) return;
 
 	await rec.step('study: grade a card, go BACK, regrade it; the server holds the replacement exactly once', async () => {
+		// A direct visit to the Study place opens the study modal over it (#356).
 		await ctx.cdp.eval("location.assign('/study')");
-		await clickNamed(ctx.cdp, 'Start studying', { timeout: 40_000 });
+		await clickNamed(ctx.cdp, 'Start · ', { timeout: 40_000 });
 		await waitFor('the session', async () => (await where(ctx.cdp)).path === '/study/session', { timeout: 20_000 });
 		const seen = [];
 		const next = async () => {
 			const s = await waitFor('a card or the end', async () => {
-				if (/Session complete/.test(await bodyText(ctx.cdp))) return 'done';
+				if (/Done for now/.test(await bodyText(ctx.cdp))) return 'done';
 				return (await hasButton(ctx.cdp, 'Show answer')) ? 'card' : null;
 			}, { timeout: 30_000, interval: 250 });
 			return s;
@@ -95,7 +100,7 @@ export async function run(ctx) {
 			await clickNamed(ctx.cdp, 'Show answer');
 			await click(ctx.cdp, find.named('Good'));
 		}
-		await waitText(ctx.cdp, /Session complete/);
+		await waitText(ctx.cdp, /Done for now/);
 		screenshot('core-04-session-done');
 		// The server: one review per card plus one replacement that names the review it voids (events/review-replace.json).
 		const reviews = await waitFor('the reviews on the server', async () => {
@@ -151,30 +156,41 @@ export async function run(ctx) {
 		return { path: after };
 	});
 
-	await rec.step('bottom bar: phone layout, sections, More; edge to edge above the system bar', async () => {
-		await ctx.cdp.eval("location.assign('/')");
-		await waitFor('the bar', () => ctx.cdp.eval(`!!${NAV}`), { timeout: 30_000 });
-		const bar = await ctx.cdp.eval(`(() => {
+	await rec.step('bottom bar: the five places edge to edge above the system bar; a pinned sixth item brings More', async () => {
+		const barNow = () => ctx.cdp.eval(`(() => {
 			const n = ${NAV}; const r = n.getBoundingClientRect();
 			return { names: [...n.querySelectorAll('a')].map((a) => a.textContent.trim()), more: !![...n.querySelectorAll('button')].find((b) => b.textContent.trim().startsWith('More')), bottom: r.bottom, innerHeight, width: innerWidth };
 		})()`);
-		if (bar.names.slice(0, 3).join() !== 'Home,Decks,Reader') throw new Error(`bar items: ${JSON.stringify(bar)}`);
-		if (!bar.more) throw new Error('no More button');
-		if (bar.bottom > bar.innerHeight + 1) throw new Error(`the bar is below the viewport: ${bar.bottom} > ${bar.innerHeight}`);
+		await ctx.cdp.eval("location.assign('/')");
+		await waitFor('the bar', () => ctx.cdp.eval(`!!${NAV}`), { timeout: 30_000 });
+		const bar = await barNow();
+		if (bar.names.join() !== 'Study,Read,Dictionary,Progress,Community') throw new Error(`bar items: ${JSON.stringify(bar)}`);
+		if (bar.more) throw new Error(`More with only the five places: ${JSON.stringify(bar)}`);
+		// Edge to edge: the bar's band reaches the bottom of the viewport (its own padding keeps the items above the
+		// system bar), so its bottom is the viewport's within a pixel of rounding either way.
+		if (Math.abs(bar.bottom - bar.innerHeight) > 1) throw new Error(`the bar does not end at the viewport's bottom: ${bar.bottom} vs ${bar.innerHeight}`);
 		screenshot('core-06-home-bar');
-		// Sections.
-		await click(ctx.cdp, find.named('Reader', 'nav[aria-label=Main] a'));
+		// A place.
+		await click(ctx.cdp, barLink('Read'));
 		await waitFor('/reader', async () => (await where(ctx.cdp)).path === '/reader', { timeout: 20_000 });
 		const current = await ctx.cdp.eval(`(${NAV}).querySelector('a[aria-current=page]')?.textContent.trim()`);
-		if (current !== 'Reader') throw new Error(`current item: ${current}`);
-		// More opens the sheet with the other sections.
+		if (current !== 'Read') throw new Error(`current item: ${current}`);
+		// Decks pinned (through the API, as Settings, Layout writes it): six items, so four and More.
+		await setBar(ctx, B, ['flashcards']);
+		await ctx.cdp.eval("location.assign('/reader')");
+		const pinned = await waitFor('the bar with Decks pinned', async () => {
+			const b = await ctx.cdp.eval(`(() => { const n = ${NAV}; return n ? [...n.querySelectorAll('a')].map((a) => a.textContent.trim()).join() : ''; })()`);
+			return b === 'Decks,Study,Read,Dictionary' ? b : null;
+		}, { timeout: 30_000, interval: 300 });
+		if (!(await barNow()).more) throw new Error('no More button with six items');
+		// More opens the sheet with the rest (Progress, Community and the unpinned Study members).
 		await click(ctx.cdp, find.named('More', 'nav[aria-label=Main] button'));
-		await waitFor('the More sheet', () => ctx.cdp.eval(`!!(${find.css('dialog[open], [role=dialog]')}) && !!(${find.named('Stats', 'dialog[open] a, [role=dialog] a')})`), { timeout: 10_000 });
+		await waitFor('the More sheet', () => ctx.cdp.eval(`!!(${find.css('dialog[open], [role=dialog]')}) && !!(${find.named('Progress', 'dialog[open] a, [role=dialog] a')})`), { timeout: 10_000 });
 		screenshot('core-07-more-sheet');
-		return { ...bar, current };
+		return { ...bar, current, pinned };
 	});
 
-	await rec.step('back button: sheet, then menu, then dialog, then history, then the app leaves', async () => {
+	await rec.step('back button: the More sheet, then the account menu, then the study modal, then history, then the app leaves', async () => {
 		const trail = [];
 		// BACK pressed while a page is still wiring its handlers (a fresh load on the slow emulator) can be lost: settle, and
 		// press once more when the overlay is still there after a few seconds (a second press never closes anything twice:
@@ -195,25 +211,28 @@ export async function run(ctx) {
 		await gone(find.css('dialog[open], [role=dialog]'));
 		trail.push(['more-sheet', (await where(ctx.cdp)).path]);
 		if ((await where(ctx.cdp)).path !== '/reader') throw new Error(`BACK with the sheet open changed the page: ${JSON.stringify(trail)}`);
-		// The account menu.
+		// The account menu (the avatar in the top bar).
 		await clickNamed(ctx.cdp, 'Account menu');
 		await waitFor('the menu', () => ctx.cdp.eval(`!!(${find.css('[role=menu]')})`), { timeout: 10_000 });
 		back();
 		await gone(find.css('[role=menu]'));
 		trail.push(['account-menu', (await where(ctx.cdp)).path]);
 		if ((await where(ctx.cdp)).path !== '/reader') throw new Error(`BACK with the menu open changed the page: ${JSON.stringify(trail)}`);
-		// A dialog: the study modal is a dialog over Home; BACK closes it and the page stays Home.
-		await click(ctx.cdp, find.named('Home', 'nav[aria-label=Main] a'));
+		// The logo goes Home.
+		await click(ctx.cdp, LOGO);
 		await waitFor('/', async () => (await where(ctx.cdp)).path === '/', { timeout: 15_000 });
+		// A dialog: a direct visit to /study opens the study modal over the Study place; BACK closes it and the page
+		// stays the Study place.
 		await ctx.cdp.eval("location.href = '/study'").catch(() => {});
 		await waitFor('the study dialog', () => ctx.cdp.eval(`!!(${find.dialog('Study')})`), { timeout: 30_000 });
 		await closeByBack(find.dialog('Study'));
 		trail.push(['study-dialog', (await where(ctx.cdp)).path]);
-		// History: Home -> Decks -> Reader; BACK twice returns to the page before Decks.
+		if ((await where(ctx.cdp)).path !== '/study') throw new Error(`BACK with the study modal open changed the page: ${JSON.stringify(trail)}`);
+		// History: Study -> Decks (pinned) -> Read; BACK twice returns to the page before Decks.
 		await waitFor('the bar', () => ctx.cdp.eval(`!!${NAV}`), { timeout: 30_000 });
-		await click(ctx.cdp, find.named('Decks', 'nav[aria-label=Main] a'));
+		await click(ctx.cdp, barLink('Decks'));
 		await waitFor('/flashcards', async () => (await where(ctx.cdp)).path === '/flashcards', { timeout: 15_000 });
-		await click(ctx.cdp, find.named('Reader', 'nav[aria-label=Main] a'));
+		await click(ctx.cdp, barLink('Read'));
 		await waitFor('/reader', async () => (await where(ctx.cdp)).path === '/reader', { timeout: 15_000 });
 		back();
 		await waitFor('history back to /flashcards', async () => (await where(ctx.cdp)).path === '/flashcards', { timeout: 10_000 });
@@ -238,11 +257,151 @@ export async function run(ctx) {
 		ctx.launch();
 		ctx.cdp = await connectPage(ctx.ORIGIN + '/', { timeout: 60_000 });
 		await waitFor('the page after returning', async () => (await bodyText(ctx.cdp)).trim().length > 40, { timeout: 30_000 });
+		// Back to the default bar (the five places) for whatever runs next as this learner.
+		await setBar(ctx, B, []);
 		return trail;
 	});
+
+	await offlineDictionary(ctx, B);
 
 	rec.numbers.coreErrors = errors.slice(0, 20);
 	await rec.step('core: no uncaught page errors during the suite', async () => {
 		if (errors.length > 0) throw new Error(errors.slice(0, 5).join(' | '));
+	});
+}
+
+/** The cards of `entryId` the server holds for `user` in the Japanese workspace, and the reviews of that card. */
+async function serverHolds(user, entryId) {
+	const pull = await user.api(`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${user.ws.ja}`);
+	const cardId = `c-vocab-${entryId}`;
+	const cards = pull.collections.cards.filter((c) => c.id === cardId && c.deletedAt === null).length;
+	const reviews = (await reviewsOf(user, 'ja')).filter((r) => r.payload.cardId === cardId).length;
+	return { cards, reviews };
+}
+
+/** Step 5: the offline path of #455 in airplane mode (the same path as apps/web/e2e/tests/offline-dictionary.spec.ts). */
+async function offlineDictionary(ctx, B) {
+	const { rec, num } = ctx;
+	const PARAGRAPH = '私はパンを食べる。';
+	await rec.step('offline dictionaries: keep the sample ja-mini on the device, open a chapter', async () => {
+		const hits = await B.api(`/api/search?q=${encodeURIComponent('食べる')}&lang=ja`);
+		B.eatId = hits.find((h) => h.written === '食べる')?.id;
+		if (!B.eatId) throw new Error('no entry 食べる');
+		B.eatBook = await addBook(ctx, B, 'ja', 'パンの本', [PARAGRAPH]);
+		await ctx.cdp.eval(`localStorage.setItem('qinqin.workspace', ${JSON.stringify(String(B.ws.ja))}); location.assign('/settings?tab=data')`);
+		const keep = find.named('Japanese mini dictionary (sample)', '[role=switch]');
+		await waitFor('the keep switch', () => ctx.cdp.eval(`!!(${keep})`), { timeout: 40_000, interval: 500 });
+		await click(ctx.cdp, keep);
+		// The server builds the offline files at start; the download starts once they are ready.
+		const sub = await waitFor('"Kept · size"', () => ctx.cdp.eval(`(() => { const k = ${keep}; return k && /Kept · /.test(k.textContent) ? k.textContent.trim() : ''; })()`), { timeout: 120_000, interval: 1000 });
+		screenshot('core-08-dictionary-kept');
+		await ctx.cdp.eval(`location.assign('/reader/book/${B.eatBook}/0')`);
+		await waitText(ctx.cdp, /私はパンを食べる/, { timeout: 40_000 });
+		return { kept: sub, entryId: B.eatId, bookId: B.eatBook };
+	});
+	if (rec.suiteFailed()) return;
+
+	await rec.step('offline dictionaries: server stopped, a tap in the open chapter matches on the device; Add to deck', async () => {
+		// Books are not kept offline (#455): the lookup works on text already open. Airplane mode restarts Google Play
+		// services on the google_apis image, which kills the app about 20 s later (the shell suite), and the chapter
+		// with it; so the open chapter meets a stopped server first, the same failed request the fallback answers.
+		await ctx.stopServer();
+		const reachable = await fetch(`${ctx.HOST}/healthz`).then(() => true, () => false);
+		if (reachable) throw new Error('server still reachable');
+		const cal = await calibrate(ctx.cdp);
+		const point = () => ctx.cdp.eval(`(() => {
+			const p = [...document.querySelectorAll('p, div, span')].find((e) => e.children.length === 0 && e.textContent.includes(${JSON.stringify(PARAGRAPH)}));
+			p.scrollIntoView({ block: 'center' });
+			const n = document.createTreeWalker(p, NodeFilter.SHOW_TEXT).nextNode();
+			const i = n.data.indexOf('食');
+			const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1);
+			const b = r.getBoundingClientRect();
+			return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
+		})()`);
+		await point();
+		await sleep(500); // the scroll settles
+		tap(cal, await point());
+		const sheet = await waitFor('the offline sheet', () => ctx.cdp.eval(`(() => { const d = ${find.dialog('食べる')}; return d ? d.innerText : ''; })()`), { timeout: 20_000, interval: 400 });
+		screenshot('core-09-offline-match');
+		if (!/Offline match/.test(sheet) || !/to eat/.test(sheet)) throw new Error(`sheet text: ${sheet.slice(0, 200)}`);
+		await click(ctx.cdp, find.named('Add to deck: 食べる'));
+		await waitFor('in study', () => ctx.cdp.eval(`!![...document.querySelectorAll('[aria-label]')].find((x) => x.getAttribute('aria-label') === '食べる is in study')`), { timeout: 20_000, interval: 400 });
+		return { sheet: sheet.slice(0, 120) };
+	});
+	if (rec.suiteFailed()) return;
+
+	await rec.step('offline dictionaries: airplane mode on, the app opens from its cache with the card waiting', async () => {
+		const a = ctx.airplane(true);
+		// The radios' restart kills the app about 20 s later: wait it out, then start the app cold.
+		await sleep(45_000);
+		ctx.cdp.close();
+		ctx.cdp = (await ctx.coldStart('offline_dict')).cdp;
+		await ctx.cdp.eval("location.assign('/study')");
+		// The note says "You're offline / Study works with saved cards" first and switches to the queued line once the
+		// outbox is counted, so wait for that line rather than for the first text the note shows.
+		let seen = '';
+		const note = await waitFor('the waiting card in the offline note', async () => {
+			seen = await ctx.cdp.eval('document.querySelector("[data-offline-note]")?.innerText ?? ""');
+			return /1 new card waiting to be sent/.test(seen) ? seen : null;
+		}, { timeout: 40_000, interval: 500 }).catch(() => { throw new Error(`offline note: ${JSON.stringify(seen)}`); });
+		return { airplane: a, onLine: await ctx.cdp.eval('navigator.onLine'), note };
+	});
+
+	await rec.step('offline dictionaries: search and the entry answer from the device', async () => {
+		await ctx.cdp.eval(`location.assign('/search?q=${encodeURIComponent('食べる')}')`);
+		await waitText(ctx.cdp, /Offline results/, { timeout: 40_000 });
+		const search = await bodyText(ctx.cdp);
+		if (!/to eat/.test(search)) throw new Error(`search: ${search.slice(0, 200)}`);
+		screenshot('core-10-offline-results');
+		await ctx.cdp.eval(`location.assign('/entry/${B.eatId}')`);
+		await waitText(ctx.cdp, /Offline copy/, { timeout: 40_000 });
+		screenshot('core-11-offline-copy');
+		return { search: search.slice(0, 120) };
+	});
+
+	await rec.step('offline dictionaries: study the new card offline', async () => {
+		await ctx.cdp.eval("location.assign('/study')");
+		await clickNamed(ctx.cdp, 'Start · ', { timeout: 40_000 });
+		let graded = 0;
+		for (let n = 0; n < 8; n++) {
+			const state = await waitFor('a card or the end', async () => {
+				if (/Done for now/.test(await bodyText(ctx.cdp))) return 'done';
+				return (await hasButton(ctx.cdp, 'Show answer')) ? 'card' : null;
+			}, { timeout: 30_000, interval: 250 });
+			if (state === 'done') break;
+			if ((await ctx.cdp.eval(`(document.querySelector('article')?.innerText || '').includes('食べる')`)) === true) graded++;
+			await clickNamed(ctx.cdp, 'Show answer');
+			await click(ctx.cdp, find.named('Good'));
+		}
+		await waitText(ctx.cdp, /Done for now/);
+		if (graded !== 1) throw new Error(`食べる graded ${graded} times`);
+		screenshot('core-12-offline-studied');
+		return { graded };
+	});
+
+	await rec.step('offline dictionaries: back online, the server holds the card once and its review once', async () => {
+		ctx.airplane(false);
+		adb(['shell', 'svc', 'wifi', 'enable'], { soft: true });
+		adb(['shell', 'svc', 'data', 'enable'], { soft: true });
+		await ctx.startServer();
+		await waitFor('"Everything saved offline is sent."', async () => /Everything saved offline is sent\./.test(await bodyText(ctx.cdp)), { timeout: 60_000, interval: 1000 }).catch(async () => {
+			// Not drained by the online event (the app may have been killed by the radios' restart): opening it flushes.
+			num.offlineDictDrainedWithoutRestart = false;
+			ctx.cdp.close();
+			ctx.cdp = (await ctx.coldStart('online_dict')).cdp;
+		});
+		const held = await waitFor('the card and its review on the server', async () => {
+			const h = await serverHolds(B, B.eatId);
+			return h.cards >= 1 && h.reviews >= 1 ? h : null;
+		}, { timeout: 60_000, interval: 1000 });
+		if (held.cards !== 1 || held.reviews !== 1) throw new Error(`server holds ${JSON.stringify(held)}`);
+		// A restart sends nothing twice.
+		ctx.cdp.close();
+		ctx.cdp = (await ctx.coldStart('online_dict_restart')).cdp;
+		await sleep(10_000); // the outbox flushes on open
+		const again = await serverHolds(B, B.eatId);
+		if (again.cards !== 1 || again.reviews !== 1) throw new Error(`after a restart the server holds ${JSON.stringify(again)}`);
+		num.offlineDictionary = again;
+		return again;
 	});
 }

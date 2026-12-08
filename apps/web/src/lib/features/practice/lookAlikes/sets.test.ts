@@ -5,7 +5,7 @@ import setsFixture from '../../../../../../../docs/contracts/lookalikes/sets.jso
 import checkFixture from '../../../../../../../docs/contracts/lookalikes/check.json';
 import zhFile from './data/look-alikes-zh.json';
 import jaFile from './data/look-alikes-ja.json';
-import { validItemKey } from '$lib/studycore/drills';
+import { validItemKey } from '#lib/studycore/drills.ts';
 import { LOOK_ALIKES_DRILL, answerOf, candidateSets, gapPrompt, modeFor, parseSetsFile, setsProblem, validSetKey, type SetsFile } from './sets';
 
 const fileOf = setsFixture.fileOf as unknown as Record<string, unknown>;

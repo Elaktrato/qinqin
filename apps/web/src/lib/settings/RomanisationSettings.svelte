@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { useSession } from '$lib/context/context';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 	import {
 		ROMANISATION_MODES,
 		readRomanisation,
@@ -9,8 +9,8 @@
 		romanisationsOf,
 		type RomanisationMode,
 		type RomanisationType
-	} from '$lib/languages/romanisation';
-	import Section from '$lib/ui/Section.svelte';
+	} from '#lib/languages/romanisation.ts';
+	import Section from '#lib/ui/Section.svelte';
 
 	// Settings > Study > Romanisation (#284): Show pinyin / bopomofo (Chinese), Show romaji (Japanese): Always or
 	// Never, only the switches of the workspace's language. Stored in the workspace's settings (synced, part of a

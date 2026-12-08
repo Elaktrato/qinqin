@@ -1,5 +1,5 @@
-import { profileOf } from '$lib/languages/profiles';
-import type { ReviewGrade } from '$lib/studycore/types';
+import { profileOf } from '#lib/languages/profiles.ts';
+import type { ReviewGrade } from '#lib/studycore/types.ts';
 import { spokenTones } from './toneSandhi';
 import { isHan } from './writing';
 

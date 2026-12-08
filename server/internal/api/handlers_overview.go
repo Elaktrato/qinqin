@@ -25,7 +25,7 @@ type overviewState struct {
 // activities answers the cached activity, computing it when missing or
 // older than overviewFresh. One computation at a time; a caller waits for
 // it (a few hundred milliseconds on a large server).
-func (s *server) activities(r *http.Request) (map[int64]overview.Activity, time.Time, error) {
+func (s *adminAPI) activities(r *http.Request) (map[int64]overview.Activity, time.Time, error) {
 	st := &s.overview
 	st.mu.Lock()
 	defer st.mu.Unlock()
@@ -56,7 +56,7 @@ func overviewQuery(w http.ResponseWriter, r *http.Request, admin bool) (overview
 // and when it was computed (nil before any). It starts a scan when the
 // report is missing or stale, in the background, as the Storage section
 // does.
-func (s *server) storageTotals() (map[int64]int64, *string) {
+func (s *adminAPI) storageTotals() (map[int64]int64, *string) {
 	st := &s.storage
 	st.mu.Lock()
 	s.startStorageScan(false)
@@ -78,10 +78,7 @@ func overviewStamp(t time.Time) string { return t.UTC().Format(time.RFC3339) }
 // handleAdminUserOverview serves GET /api/admin/user-overview: every user's
 // numbers (account, groups, activity, storage, security), filtered, sorted
 // and paged.
-func (s *server) handleAdminUserOverview(w http.ResponseWriter, r *http.Request) {
-	if s.requireStorageAdmin(w, r) == nil { // admin-signed-in: anonymous 401, non-admin 403
-		return
-	}
+func (s *adminAPI) handleAdminUserOverview(w http.ResponseWriter, r *http.Request) {
 	q, ok := overviewQuery(w, r, true)
 	if !ok {
 		return
@@ -113,10 +110,7 @@ func (s *server) handleAdminUserOverview(w http.ResponseWriter, r *http.Request)
 // handleAdminUserOverviewDetail serves GET /api/admin/user-overview/{id}:
 // one user's row, the last 30 learner days, the live sessions and the
 // unexpired tokens.
-func (s *server) handleAdminUserOverviewDetail(w http.ResponseWriter, r *http.Request) {
-	if s.requireStorageAdmin(w, r) == nil { // admin-signed-in: anonymous 401, non-admin 403
-		return
-	}
+func (s *adminAPI) handleAdminUserOverviewDetail(w http.ResponseWriter, r *http.Request) {
 	id, ok := userTarget(w, r)
 	if !ok {
 		return
@@ -171,11 +165,8 @@ func (s *server) handleAdminUserOverviewDetail(w http.ResponseWriter, r *http.Re
 // handleGroupOverview serves GET /api/groups/{id}/overview: the group's
 // active members (accounts not disabled) with their activity numbers, for
 // its group admins only (not in the group: 404; a member: 403).
-func (s *server) handleGroupOverview(w http.ResponseWriter, r *http.Request) {
-	_, id, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *adminAPI) handleGroupOverview(w http.ResponseWriter, r *http.Request) {
+	id := groupOf(r)
 	q, ok := overviewQuery(w, r, false)
 	if !ok {
 		return

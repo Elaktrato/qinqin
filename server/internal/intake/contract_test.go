@@ -141,7 +141,7 @@ func TestContractArchives(t *testing.T) {
 	if a.RatioFloor != RatioFloor || a.MaxMemberNameBytes != MaxMemberName || a.MaxMemberDepth != MaxMemberDepth {
 		t.Errorf("archive constants %+v", a)
 	}
-	kinds := map[string]ZipLimits{"pack": PackZip, "yomitan": YomitanZip, "epub": EpubZip, "backup": BackupZip}
+	kinds := map[string]ZipLimits{"pack": PackZip, "yomitan": YomitanZip, "epub": EpubZip, "backup": BackupZip, "anki": AnkiZip}
 	if len(a.Kinds) != len(kinds) {
 		t.Errorf("kinds %v", a.Kinds)
 	}

@@ -1,11 +1,11 @@
-import { IDENTITY_CLOCK } from '$lib/studycore/studyClock';
+import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import type { CharRow } from '$lib/api/types';
-import type { ReviewEvent, ReviewGrade, StudyCard } from '$lib/studycore/types';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import type { CharRow } from '#lib/api/types.ts';
+import type { ReviewEvent, ReviewGrade, StudyCard } from '#lib/studycore/types.ts';
 import { characterSummary } from './characterMap';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 const NOW = new Date('2026-11-14T12:00:00.000Z');
 
@@ -30,15 +30,15 @@ function strongHistory(cardId: string): ReviewEvent[] {
 }
 
 describe('characterSummary', () => {
-	it('is all unknown and empty without characters or reviews', () => {
+	it('is all not studied and empty without characters or reviews', () => {
 		expect(characterSummary([], [], [], NOW, DEFAULT_W, IDENTITY_CLOCK)).toEqual({
 			total: 0,
 			learned: 0,
-			byStage: { unknown: 0, fresh: 0, learning: 0, mature: 0, learned: 0 }
+			byStage: { none: 0, new: 0, learning: 0, young: 0, mature: 0, mastered: 0 }
 		});
 		const stats = characterSummary([row(1, '好'), row(2, '人')], [card('a', '好人')], [], NOW, DEFAULT_W, IDENTITY_CLOCK);
 		expect(stats.total).toBe(2);
-		expect(stats.byStage.unknown).toBe(2);
+		expect(stats.byStage.none).toBe(2);
 		expect(stats.learned).toBe(0);
 	});
 
@@ -49,8 +49,8 @@ describe('characterSummary', () => {
 		const stats = characterSummary(chars, cards, reviews, NOW, DEFAULT_W, IDENTITY_CLOCK);
 		expect(stats.total).toBe(3);
 		expect(stats.learned).toBe(2);
-		expect(stats.byStage.learned).toBe(2);
-		expect(stats.byStage.unknown + stats.byStage.fresh).toBe(1);
+		expect(stats.byStage.mastered).toBe(2);
+		expect(stats.byStage.none + stats.byStage.new).toBe(1);
 	});
 
 	it('lets a variant form light its cell (the map rule)', () => {
@@ -61,6 +61,6 @@ describe('characterSummary', () => {
 
 	it('ignores cards without a written snapshot', () => {
 		const stats = characterSummary([row(1, '好')], [card('legacy')], strongHistory('legacy'), NOW, DEFAULT_W, IDENTITY_CLOCK);
-		expect(stats.byStage.unknown).toBe(1);
+		expect(stats.byStage.none).toBe(1);
 	});
 });

@@ -115,9 +115,9 @@ test('the switch is remembered per book; a Chinese book stays horizontal', async
 	await page.goto(`/reader/book/${bookId}/0`);
 	await expect(column(page)).toBeVisible();
 	await page.getByRole('tab', { name: 'Display' }).click();
-	const group = page.getByRole('group', { name: 'Writing direction' });
-	await expect(group.getByText('This book is set vertically.')).toBeVisible();
-	await group.getByRole('radio', { name: 'Horizontal' }).check();
+	const group = page.getByRole('radiogroup', { name: 'Writing direction' });
+	await expect(page.getByText('This book is set vertically.')).toBeVisible();
+	await group.getByRole('radio', { name: 'Horizontal' }).click();
 	await expect(column(page)).toHaveCount(0);
 	await expect(page.locator('.tcy')).toHaveCount(0);
 	await expect.poll(() => writingModes(learner)).toEqual({ [String(bookId)]: 'horizontal' });
@@ -130,7 +130,7 @@ test('the switch is remembered per book; a Chinese book stays horizontal', async
 	await expect(page.getByText('你好世界。')).toBeVisible();
 	await expect(column(page)).toHaveCount(0);
 	await page.getByRole('tab', { name: 'Display' }).click();
-	await expect(page.getByRole('group', { name: 'Writing direction' })).toHaveCount(0);
+	await expect(page.getByRole('radiogroup', { name: 'Writing direction' })).toHaveCount(0);
 });
 
 test.describe('on a phone', () => {

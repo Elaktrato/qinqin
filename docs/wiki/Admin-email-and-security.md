@@ -30,9 +30,9 @@ In **Admin → Security** an administrator can:
 
 A change that lowers a protection (turning the requirement off, allowing sign-in by emailed code, opening registration, lowering the email policy) or signs everyone else out asks for your own password (and authenticator code) first; tightening does not.
 
-A password reset or reset link never removes two-step sign-in, and a reset link or emailed code is never accepted as a second step after itself. People whose only second step is an emailed code are protected by their mailbox alone, by construction: while email does not work they cannot sign in (503), and Admin → Email says how many people that is. Give them an authenticator app. Changing one's email address asks for the authenticator code too, cancels open reset links and tells the old address.
+A password reset or reset link never removes two-step sign-in, and a reset link or emailed code is never accepted as a second step after itself. People whose only second step is an emailed code are protected by their mailbox alone, by construction: while email does not work they cannot sign in (503), and Admin → Email says how many people that is. Give them an authenticator app. Changing one's email address asks for the authenticator code too. A confirmed address only changes after the old address agrees through a link mailed to it and the new one is confirmed with a code (a password alone is not enough to move someone's recovery address); when it changes or is removed, open reset links are cancelled and the old address is told. A removal waits for the old address to agree; if you set the email policy to "required" before it does, the removal is cancelled instead (the link page says so), so no account loses its address under that policy. People who lost their old mailbox ask you: set the address under Server admin → Accounts (that cancels their pending change). Each step is in the audit log (`email_change_requested`, `email_change_old_confirmed`, `email_change_new_confirmed`, `email_changed`, `email_change_cancelled`, `email_change_expired`).
 
-Locked-out users: a recovery code, an administrator's **Reset two-step sign-in** (Admin → Users; see [Users, registration and invites](Admin-users-and-registration)), or `qinqin recover --username NAME --reset-mfa`.
+Locked-out users: a recovery code, an administrator's **Reset two-step sign-in** (Server admin → Accounts; see [Users, registration and invites](Admin-users-and-registration)), or `qinqin recover --username NAME --reset-mfa`.
 
 ## Passkeys
 
@@ -47,7 +47,7 @@ fingerprint, face or PIN, so it is a complete sign-in and also the second step a
   listed and can be removed); people add new ones.
 - **One address only:** a person who opens qinqin under another name (a second domain, the bare IP) is told to open
   the public address. Behind a reverse proxy, set `QINQIN_PUBLIC_URL` to the address people type.
-- **Admin → Users** shows how many passkeys someone has; **Reset two-step sign-in** removes all of them (audited
+- **Server admin → Accounts** shows how many passkeys someone has; **Reset two-step sign-in** removes all of them (audited
   `mfa_reset` with the count). The audit log records `passkey_added`, `passkey_renamed`, `passkey_removed` and
   `passkey_clone_warning` (a passkey whose signature counter went backwards, refused: a sign of a copied key).
 - Passkey sign-ins are throttled like password sign-ins (per client and per account); asking for the sign-in options
@@ -99,7 +99,7 @@ Authentik or Authelia, or Google or Microsoft (#337). GitHub, Discord and X come
   gzip) and set `QINQIN_COMMON_PASSWORDS_FILE` to its path; the server refuses to start when the file cannot be
   read. Admin → Security shows whether a list is installed, and the password forms list the rule only then. An optional maximum age (off by default) asks for a new password at the first sign-in
   after it. Existing passwords are not checked until you require new passwords.
-- **Sign everyone out** (Admin → Security) and **Act on selected** (Admin → Users, after ticking people): require a
+- **Sign everyone out** (Admin → Security) and **Select** (Server admin → Accounts, then the people): require a
   new password at the next sign-in, sign out on every device, or both, optionally revoking access tokens and
   emailing the people (verified addresses, when mail is set up). The dialog counts the people, sessions and tokens
   first. A required change also ends the sessions and tokens; passkeys and two-step sign-in stay, and someone who

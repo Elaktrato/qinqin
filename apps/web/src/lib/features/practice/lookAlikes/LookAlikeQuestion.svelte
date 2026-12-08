@@ -5,10 +5,10 @@
 	// hanzi face for the workspace's script (`lang`), large and at a regular weight, so look-alikes stay apart on a
 	// phone. Readings only through the romanisation settings (#284); kana readings of kanji always. After the answer every
 	// member is shown with its readings, meaning, example, note and highlighted strokes.
-	import { t } from '$lib/i18n';
-	import { studyLang } from '$lib/i18n/lang';
-	import { Button } from '$lib/ui';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { t } from '#lib/i18n/index.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { Button } from '#lib/ui/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { DrillQuestionProps } from '../types';
 	import type { LookAlikeItemData } from './items';
 	import { meaningOf, soundsOf } from './labels';
@@ -104,7 +104,7 @@
 		font-synthesis: none;
 	}
 	.shown {
-		font-size: clamp(4rem, 22vw, 6rem);
+		font-size: clamp(calc(var(--font-size-xxl) * 2), 22vw, calc(var(--font-size-xxl) * 3));
 		text-align: center;
 	}
 	.gap {
@@ -136,14 +136,13 @@
 	.choice {
 		display: inline-block;
 		min-inline-size: 1em;
-		font-size: 3.5rem;
+		font-size: calc(var(--font-size-xxl) * 1.75);
 	}
 	.verdict {
 		margin: 0;
 		overflow-wrap: anywhere;
 	}
 	.verdict.wrong {
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
+		color: var(--readable-bad);
 	}
 </style>

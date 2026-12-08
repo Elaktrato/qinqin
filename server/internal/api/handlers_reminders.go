@@ -52,14 +52,10 @@ func (s *server) pushProvider() *reminders.PushProvider {
 
 // handlePutFacts serves PUT /api/reminders/facts: the client's derived study
 // snapshot of one workspace (reminders/ contract, "Facts").
-func (s *server) handlePutFacts(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handlePutFacts(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var f reminders.Facts
-	if err := decodeStrictJSON(w, r, &f, maxFactsBody); err != nil {
-		badBody(w, err)
+	if !decodeBody(w, r, &f, maxFactsBody, true) {
 		return
 	}
 	now := s.now()
@@ -92,11 +88,8 @@ type planAnswer struct {
 }
 
 // handleGetPlan serves GET /api/reminders/plan?days=N.
-func (s *server) handleGetPlan(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleGetPlan(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	days := 3
 	if v := r.URL.Query().Get("days"); v != "" {
 		n, err := strconv.Atoi(v)
@@ -134,10 +127,7 @@ func (s *server) handleGetPlan(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleGetVAPIDKey serves GET /api/push/vapid-key.
-func (s *server) handleGetVAPIDKey(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
+func (s *studyAPI) handleGetVAPIDKey(w http.ResponseWriter, r *http.Request) {
 	v, err := s.pushProvider().VAPID(r.Context())
 	if err != nil {
 		writePushUnavailable(w)
@@ -151,11 +141,8 @@ func writePushUnavailable(w http.ResponseWriter) {
 	writeError(w, http.StatusServiceUnavailable, "push_unavailable", "Web push is not available on this server (QINQIN_SECRET is missing or invalid).")
 }
 
-func (s *server) handleListSubscriptions(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleListSubscriptions(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	list, err := reminders.ListSubscriptions(r.Context(), s.db, u.ID)
 	if err != nil {
 		writeInternal(w, r)
@@ -166,11 +153,8 @@ func (s *server) handleListSubscriptions(w http.ResponseWriter, r *http.Request)
 }
 
 // handleAddSubscription serves POST /api/push/subscriptions.
-func (s *server) handleAddSubscription(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleAddSubscription(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req struct {
 		Endpoint string `json:"endpoint"`
 		Keys     struct {
@@ -179,8 +163,7 @@ func (s *server) handleAddSubscription(w http.ResponseWriter, r *http.Request) {
 		} `json:"keys"`
 		Label string `json:"label"`
 	}
-	if err := decodeStrictJSON(w, r, &req, maxSubscriptionBody); err != nil {
-		badBody(w, err)
+	if !decodeBody(w, r, &req, maxSubscriptionBody, true) {
 		return
 	}
 	p256dh, e1 := base64.RawURLEncoding.DecodeString(strings.TrimRight(req.Keys.P256dh, "="))
@@ -205,11 +188,8 @@ func (s *server) handleAddSubscription(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleDeleteSubscription serves DELETE /api/push/subscriptions/{id}.
-func (s *server) handleDeleteSubscription(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleDeleteSubscription(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	if err != nil {
 		writeError(w, http.StatusNotFound, "not_found", "No such subscription.")
@@ -245,16 +225,12 @@ func (g *reminderTestGate) allow(user int64, now time.Time) (bool, time.Duration
 }
 
 // handleReminderTest serves POST /api/reminders/test {channel}.
-func (s *server) handleReminderTest(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleReminderTest(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req struct {
 		Channel string `json:"channel"`
 	}
-	if err := decodeStrictJSON(w, r, &req, maxTestBody); err != nil {
-		badBody(w, err)
+	if !decodeBody(w, r, &req, maxTestBody, true) {
 		return
 	}
 	if req.Channel != "email" && req.Channel != "push" {
@@ -350,7 +326,7 @@ func (s *server) unsubscribePage(w http.ResponseWriter, r *http.Request, token s
 }
 
 // handleUnsubscribe serves GET and POST /api/reminders/unsubscribe?t=.
-func (s *server) handleUnsubscribe(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleUnsubscribe(w http.ResponseWriter, r *http.Request) {
 	token := r.URL.Query().Get("t")
 	id, ok := reminders.VerifyUnsubscribeToken(token, s.sealCur, s.sealPrev)
 	if !ok {

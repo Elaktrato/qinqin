@@ -1,20 +1,20 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 vi.mock('./knownIndexLoad', () => ({ loadKnownIndex: vi.fn() }));
-vi.mock('$lib/features/flashcards/decks/studyStart', () => ({
+vi.mock('#lib/features/flashcards/decks/studyStart.ts', () => ({
 	loadedSetup: vi.fn(() => Promise.resolve({})),
 	levelSessionConfig: vi.fn((_setup: unknown, schemeId: number, levelName: string) => ({ mode: 'levels', schemeId, levelName }))
 }));
-vi.mock('$lib/features/flashcards/session/session', () => ({ saveConfig: vi.fn() }));
+vi.mock('#lib/features/flashcards/session/session.ts', () => ({ saveConfig: vi.fn() }));
 
 import { goto } from '$app/navigation';
-import { getSchemeEntries, getSchemes } from '$lib/api/schemes';
-import { knownIndex } from '$lib/studycore/known';
-import { saveConfig } from '$lib/features/flashcards/session/session';
+import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
+import { knownIndex } from '#lib/studycore/known.ts';
+import { saveConfig } from '#lib/features/flashcards/session/session.ts';
 import { loadKnownIndex } from './knownIndexLoad';
 import LevelCheck from './LevelCheck.svelte';
 

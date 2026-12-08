@@ -1,0 +1,799 @@
+{
+ "version": 1,
+ "rule": "pitch/answer",
+ "note": "GET /api/entries/{id}/pitch and the entry matching rule (Go pitch.Lookup and api handleEntryPitch, web lib/pitch/answer.ts decodePitch). lookups: installed packs (rows in pitch-tsv), an entry (its forms in order, its kana readings with their flags, uk: JMdict's usually-kana tag) and the pitch list the route serves for it. decode: what a client makes of an answer (null: the answer is unusable and the client shows no pitch).",
+ "lookups": [
+  {
+   "name": "one reading, the written form matches",
+   "packs": [
+    {
+     "packId": "unidic-pitch",
+     "name": "UniDic accent types",
+     "language": "ja",
+     "license": "BSD-3-Clause",
+     "rows": [
+      "橋\tはし\t2",
+      "箸\tはし\t1",
+      "端\tはし\t0",
+      "今日\tきょう\t1",
+      "今日\tこんにち\t1",
+      "これ\tこれ\t0",
+      "テレビ\tてれび\t1",
+      "かさかさ\t\t(副)1,(形動)0",
+      "はし\tはし\t1"
+     ]
+    }
+   ],
+   "entry": {
+    "language": "ja",
+    "forms": [
+     "橋"
+    ],
+    "readings": [
+     {
+      "value": "はし"
+     }
+    ],
+    "uk": false
+   },
+   "pitch": [
+    {
+     "reading": "はし",
+     "morae": [
+      "は",
+      "し"
+     ],
+     "accents": [
+      {
+       "downstep": 2,
+       "kind": "odaka",
+       "pattern": "LHL"
+      }
+     ],
+     "source": {
+      "packId": "unidic-pitch",
+      "name": "UniDic accent types",
+      "license": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "name": "two readings; a pack sorting first wins for the reading it has, whole",
+   "packs": [
+    {
+     "packId": "unidic-pitch",
+     "name": "UniDic accent types",
+     "language": "ja",
+     "license": "BSD-3-Clause",
+     "rows": [
+      "橋\tはし\t2",
+      "箸\tはし\t1",
+      "端\tはし\t0",
+      "今日\tきょう\t1",
+      "今日\tこんにち\t1",
+      "これ\tこれ\t0",
+      "テレビ\tてれび\t1",
+      "かさかさ\t\t(副)1,(形動)0",
+      "はし\tはし\t1"
+     ]
+    },
+    {
+     "packId": "a-local",
+     "name": "Local accents",
+     "language": "ja",
+     "license": "CC BY-SA 4.0",
+     "rows": [
+      "今日\tこんにち\t1,0"
+     ]
+    }
+   ],
+   "entry": {
+    "language": "ja",
+    "forms": [
+     "今日"
+    ],
+    "readings": [
+     {
+      "value": "きょう"
+     },
+     {
+      "value": "こんにち"
+     }
+    ],
+    "uk": false
+   },
+   "pitch": [
+    {
+     "reading": "きょう",
+     "morae": [
+      "きょ",
+      "う"
+     ],
+     "accents": [
+      {
+       "downstep": 1,
+       "kind": "atamadaka",
+       "pattern": "HLL"
+      }
+     ],
+     "source": {
+      "packId": "unidic-pitch",
+      "name": "UniDic accent types",
+      "license": "BSD-3-Clause"
+     }
+    },
+    {
+     "reading": "こんにち",
+     "morae": [
+      "こ",
+      "ん",
+      "に",
+      "ち"
+     ],
+     "accents": [
+      {
+       "downstep": 1,
+       "kind": "atamadaka",
+       "pattern": "HLLLL"
+      },
+      {
+       "downstep": 0,
+       "kind": "heiban",
+       "pattern": "LHHHH"
+      }
+     ],
+     "source": {
+      "packId": "a-local",
+      "name": "Local accents",
+      "license": "CC BY-SA 4.0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a word written in kana only matches a kana term; tags are served",
+   "packs": [
+    {
+     "packId": "unidic-pitch",
+     "name": "UniDic accent types",
+     "language": "ja",
+     "license": "BSD-3-Clause",
+     "rows": [
+      "橋\tはし\t2",
+      "箸\tはし\t1",
+      "端\tはし\t0",
+      "今日\tきょう\t1",
+      "今日\tこんにち\t1",
+      "これ\tこれ\t0",
+      "テレビ\tてれび\t1",
+      "かさかさ\t\t(副)1,(形動)0",
+      "はし\tはし\t1"
+     ]
+    }
+   ],
+   "entry": {
+    "language": "ja",
+    "forms": [],
+    "readings": [
+     {
+      "value": "かさかさ"
+     }
+    ],
+    "uk": false
+   },
+   "pitch": [
+    {
+     "reading": "かさかさ",
+     "morae": [
+      "か",
+      "さ",
+      "か",
+      "さ"
+     ],
+     "accents": [
+      {
+       "downstep": 1,
+       "kind": "atamadaka",
+       "pattern": "HLLLL",
+       "tag": "副"
+      },
+      {
+       "downstep": 0,
+       "kind": "heiban",
+       "pattern": "LHHHH",
+       "tag": "形動"
+      }
+     ],
+     "source": {
+      "packId": "unidic-pitch",
+      "name": "UniDic accent types",
+      "license": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a usually-kana word matches its kana term",
+   "packs": [
+    {
+     "packId": "unidic-pitch",
+     "name": "UniDic accent types",
+     "language": "ja",
+     "license": "BSD-3-Clause",
+     "rows": [
+      "橋\tはし\t2",
+      "箸\tはし\t1",
+      "端\tはし\t0",
+      "今日\tきょう\t1",
+      "今日\tこんにち\t1",
+      "これ\tこれ\t0",
+      "テレビ\tてれび\t1",
+      "かさかさ\t\t(副)1,(形動)0",
+      "はし\tはし\t1"
+     ]
+    }
+   ],
+   "entry": {
+    "language": "ja",
+    "forms": [
+     "此れ"
+    ],
+    "readings": [
+     {
+      "value": "これ"
+     }
+    ],
+    "uk": true
+   },
+   "pitch": [
+    {
+     "reading": "これ",
+     "morae": [
+      "こ",
+      "れ"
+     ],
+     "accents": [
+      {
+       "downstep": 0,
+       "kind": "heiban",
+       "pattern": "LHH"
+      }
+     ],
+     "source": {
+      "packId": "unidic-pitch",
+      "name": "UniDic accent types",
+      "license": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a word with a written form never takes a kana term's accent",
+   "packs": [
+    {
+     "packId": "unidic-pitch",
+     "name": "UniDic accent types",
+     "language": "ja",
+     "license": "BSD-3-Clause",
+     "rows": [
+      "橋\tはし\t2",
+      "箸\tはし\t1",
+      "端\tはし\t0",
+      "今日\tきょう\t1",
+      "今日\tこんにち\t1",
+      "これ\tこれ\t0",
+      "テレビ\tてれび\t1",
+      "かさかさ\t\t(副)1,(形動)0",
+      "はし\tはし\t1"
+     ]
+    }
+   ],
+   "entry": {
+    "language": "ja",
+    "forms": [
+     "梯"
+    ],
+    "readings": [
+     {
+      "value": "はし"
+     }
+    ],
+    "uk": false
+   },
+   "pitch": []
+  },
+  {
+   "name": "katakana and hiragana readings meet on the key; morae keep the entry's script",
+   "packs": [
+    {
+     "packId": "unidic-pitch",
+     "name": "UniDic accent types",
+     "language": "ja",
+     "license": "BSD-3-Clause",
+     "rows": [
+      "橋\tはし\t2",
+      "箸\tはし\t1",
+      "端\tはし\t0",
+      "今日\tきょう\t1",
+      "今日\tこんにち\t1",
+      "これ\tこれ\t0",
+      "テレビ\tてれび\t1",
+      "かさかさ\t\t(副)1,(形動)0",
+      "はし\tはし\t1"
+     ]
+    }
+   ],
+   "entry": {
+    "language": "ja",
+    "forms": [],
+    "readings": [
+     {
+      "value": "テレビ"
+     }
+    ],
+    "uk": false
+   },
+   "pitch": [
+    {
+     "reading": "テレビ",
+     "morae": [
+      "テ",
+      "レ",
+      "ビ"
+     ],
+     "accents": [
+      {
+       "downstep": 1,
+       "kind": "atamadaka",
+       "pattern": "HLLL"
+      }
+     ],
+     "source": {
+      "packId": "unidic-pitch",
+      "name": "UniDic accent types",
+      "license": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a katakana term matches a katakana reading",
+   "packs": [
+    {
+     "packId": "unidic-pitch",
+     "name": "UniDic accent types",
+     "language": "ja",
+     "license": "BSD-3-Clause",
+     "rows": [
+      "橋\tはし\t2",
+      "箸\tはし\t1",
+      "端\tはし\t0",
+      "今日\tきょう\t1",
+      "今日\tこんにち\t1",
+      "これ\tこれ\t0",
+      "テレビ\tてれび\t1",
+      "かさかさ\t\t(副)1,(形動)0",
+      "はし\tはし\t1"
+     ]
+    }
+   ],
+   "entry": {
+    "language": "ja",
+    "forms": [
+     "テレビ"
+    ],
+    "readings": [
+     {
+      "value": "テレビ"
+     }
+    ],
+    "uk": false
+   },
+   "pitch": [
+    {
+     "reading": "テレビ",
+     "morae": [
+      "テ",
+      "レ",
+      "ビ"
+     ],
+     "accents": [
+      {
+       "downstep": 1,
+       "kind": "atamadaka",
+       "pattern": "HLLL"
+      }
+     ],
+     "source": {
+      "packId": "unidic-pitch",
+      "name": "UniDic accent types",
+      "license": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a search-only reading is left out",
+   "packs": [
+    {
+     "packId": "unidic-pitch",
+     "name": "UniDic accent types",
+     "language": "ja",
+     "license": "BSD-3-Clause",
+     "rows": [
+      "橋\tはし\t2",
+      "箸\tはし\t1",
+      "端\tはし\t0",
+      "今日\tきょう\t1",
+      "今日\tこんにち\t1",
+      "これ\tこれ\t0",
+      "テレビ\tてれび\t1",
+      "かさかさ\t\t(副)1,(形動)0",
+      "はし\tはし\t1"
+     ]
+    }
+   ],
+   "entry": {
+    "language": "ja",
+    "forms": [
+     "橋"
+    ],
+    "readings": [
+     {
+      "value": "はし"
+     },
+     {
+      "value": "きょう",
+      "flags": [
+       "sk"
+      ]
+     }
+    ],
+    "uk": false
+   },
+   "pitch": [
+    {
+     "reading": "はし",
+     "morae": [
+      "は",
+      "し"
+     ],
+     "accents": [
+      {
+       "downstep": 2,
+       "kind": "odaka",
+       "pattern": "LHL"
+      }
+     ],
+     "source": {
+      "packId": "unidic-pitch",
+      "name": "UniDic accent types",
+      "license": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "name": "only the entry language's packs count",
+   "packs": [
+    {
+     "packId": "zz-other",
+     "name": "Other language",
+     "language": "ko",
+     "license": "CC0-1.0",
+     "rows": [
+      "橋\tはし\t0"
+     ]
+    }
+   ],
+   "entry": {
+    "language": "ja",
+    "forms": [
+     "橋"
+    ],
+    "readings": [
+     {
+      "value": "はし"
+     }
+    ],
+    "uk": false
+   },
+   "pitch": []
+  },
+  {
+   "name": "another language's entry has no pitch from a ja pack",
+   "packs": [
+    {
+     "packId": "unidic-pitch",
+     "name": "UniDic accent types",
+     "language": "ja",
+     "license": "BSD-3-Clause",
+     "rows": [
+      "橋\tはし\t2",
+      "箸\tはし\t1",
+      "端\tはし\t0",
+      "今日\tきょう\t1",
+      "今日\tこんにち\t1",
+      "これ\tこれ\t0",
+      "テレビ\tてれび\t1",
+      "かさかさ\t\t(副)1,(形動)0",
+      "はし\tはし\t1"
+     ]
+    }
+   ],
+   "entry": {
+    "language": "zh",
+    "forms": [
+     "橋"
+    ],
+    "readings": [
+     {
+      "value": "はし"
+     }
+    ],
+    "uk": false
+   },
+   "pitch": []
+  }
+ ],
+ "decode": [
+  {
+   "name": "a full answer",
+   "answer": {
+    "pitch": [
+     {
+      "reading": "はし",
+      "morae": [
+       "は",
+       "し"
+      ],
+      "accents": [
+       {
+        "downstep": 2,
+        "kind": "odaka",
+        "pattern": "LHL"
+       }
+      ],
+      "source": {
+       "packId": "unidic-pitch",
+       "name": "UniDic accent types",
+       "license": "BSD-3-Clause"
+      }
+     }
+    ]
+   },
+   "pitch": [
+    {
+     "reading": "はし",
+     "morae": [
+      "は",
+      "し"
+     ],
+     "accents": [
+      {
+       "downstep": 2,
+       "kind": "odaka",
+       "pattern": "LHL"
+      }
+     ],
+     "source": {
+      "packId": "unidic-pitch",
+      "name": "UniDic accent types",
+      "license": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "name": "unknown keys are ignored",
+   "answer": {
+    "pitch": [
+     {
+      "reading": "あめ",
+      "morae": [
+       "あ",
+       "め"
+      ],
+      "accents": [
+       {
+        "downstep": 1,
+        "kind": "atamadaka",
+        "pattern": "HLL",
+        "extra": 1
+       }
+      ],
+      "source": {
+       "packId": "unidic-pitch",
+       "name": "UniDic accent types",
+       "license": "BSD-3-Clause",
+       "more": true
+      }
+     }
+    ],
+    "later": true
+   },
+   "pitch": [
+    {
+     "reading": "あめ",
+     "morae": [
+      "あ",
+      "め"
+     ],
+     "accents": [
+      {
+       "downstep": 1,
+       "kind": "atamadaka",
+       "pattern": "HLL"
+      }
+     ],
+     "source": {
+      "packId": "unidic-pitch",
+      "name": "UniDic accent types",
+      "license": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "name": "no pitch",
+   "answer": {
+    "pitch": []
+   },
+   "pitch": []
+  },
+  {
+   "name": "a reading whose pattern breaks the rule is dropped",
+   "answer": {
+    "pitch": [
+     {
+      "reading": "あめ",
+      "morae": [
+       "あ",
+       "め"
+      ],
+      "accents": [
+       {
+        "downstep": 1,
+        "kind": "atamadaka",
+        "pattern": "LHH"
+       }
+      ],
+      "source": {
+       "packId": "unidic-pitch",
+       "name": "UniDic accent types",
+       "license": "BSD-3-Clause"
+      }
+     },
+     {
+      "reading": "はし",
+      "morae": [
+       "は",
+       "し"
+      ],
+      "accents": [
+       {
+        "downstep": 0,
+        "kind": "heiban",
+        "pattern": "LHH"
+       }
+      ],
+      "source": {
+       "packId": "unidic-pitch",
+       "name": "UniDic accent types",
+       "license": "BSD-3-Clause"
+      }
+     }
+    ]
+   },
+   "pitch": [
+    {
+     "reading": "はし",
+     "morae": [
+      "は",
+      "し"
+     ],
+     "accents": [
+      {
+       "downstep": 0,
+       "kind": "heiban",
+       "pattern": "LHH"
+      }
+     ],
+     "source": {
+      "packId": "unidic-pitch",
+      "name": "UniDic accent types",
+      "license": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "name": "morae that are not the reading's are dropped",
+   "answer": {
+    "pitch": [
+     {
+      "reading": "あめ",
+      "morae": [
+       "あめ"
+      ],
+      "accents": [
+       {
+        "downstep": 0,
+        "kind": "heiban",
+        "pattern": "LH"
+       }
+      ],
+      "source": {
+       "packId": "unidic-pitch",
+       "name": "UniDic accent types",
+       "license": "BSD-3-Clause"
+      }
+     }
+    ]
+   },
+   "pitch": []
+  },
+  {
+   "name": "a source without packId is dropped",
+   "answer": {
+    "pitch": [
+     {
+      "reading": "あめ",
+      "morae": [
+       "あ",
+       "め"
+      ],
+      "accents": [
+       {
+        "downstep": 1,
+        "kind": "atamadaka",
+        "pattern": "HLL"
+       }
+      ],
+      "source": {
+       "name": "x",
+       "license": "y"
+      }
+     }
+    ]
+   },
+   "pitch": []
+  },
+  {
+   "name": "no accents is dropped",
+   "answer": {
+    "pitch": [
+     {
+      "reading": "あめ",
+      "morae": [
+       "あ",
+       "め"
+      ],
+      "accents": [],
+      "source": {
+       "packId": "unidic-pitch",
+       "name": "UniDic accent types",
+       "license": "BSD-3-Clause"
+      }
+     }
+    ]
+   },
+   "pitch": []
+  },
+  {
+   "name": "not an object",
+   "answer": [
+    1
+   ],
+   "pitch": null
+  },
+  {
+   "name": "pitch not a list",
+   "answer": {
+    "pitch": "x"
+   },
+   "pitch": null
+  }
+ ]
+}

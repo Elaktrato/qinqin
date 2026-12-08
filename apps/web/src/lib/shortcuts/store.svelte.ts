@@ -4,8 +4,8 @@
 // state. Handlers ask `matches(id, event)`; nothing else compares keys.
 
 import { untrack } from 'svelte';
-import { existingApp } from '$lib/context/context';
-import { keyedData } from '$lib/sync/keyed';
+import { existingApp } from '#lib/context/context.ts';
+import { keyedData } from '#lib/sync/keyed.ts';
 import { checkRemap, matchShortcut, resolveBindings, writeReset, SHORTCUTS_KEY, type Bindings, type RemapResult } from './bindings';
 import { takesText, type KeyEventLike } from './keys';
 import { SCOPES, type ScopeId } from './registry';

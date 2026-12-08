@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
@@ -65,7 +64,7 @@ func answerFollowupError(w http.ResponseWriter, r *http.Request, err error) {
 }
 
 // handleGetFollowups serves GET /api/journal/{entries|conversations}/{id}/followups?workspace=.
-func (s *server) handleGetFollowups(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleGetFollowups(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -80,12 +79,8 @@ func (s *server) handleGetFollowups(w http.ResponseWriter, r *http.Request) {
 
 // handleMarkFollowup serves PUT /api/journal/{entries|conversations}/{id}/followups/marks?workspace=
 // {annotationId, notMistake}.
-func (s *server) handleMarkFollowup(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleMarkFollowup(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
-	if !ok {
-		return
-	}
-	body, ok := readBody(w, r, maxFollowupMarkBody)
 	if !ok {
 		return
 	}
@@ -93,7 +88,10 @@ func (s *server) handleMarkFollowup(w http.ResponseWriter, r *http.Request) {
 		AnnotationID string `json:"annotationId"`
 		NotMistake   *bool  `json:"notMistake"`
 	}
-	if json.Unmarshal(body, &in) != nil || in.NotMistake == nil || in.AnnotationID == "" {
+	if !decodeBody(w, r, &in, maxFollowupMarkBody, true) {
+		return
+	}
+	if in.NotMistake == nil || in.AnnotationID == "" {
 		writeError(w, http.StatusBadRequest, "bad_request", "The body must be {annotationId, notMistake}.")
 		return
 	}
@@ -118,12 +116,8 @@ func followupAnnotation(a journal.Annotation) ai.FollowUpAnnotation {
 // once the call succeeded, a failed call stores nothing. A retry with a
 // stored turnId answers the stored document without a call. What the call
 // sends is read again while the question holds the user's one AI slot.
-func (s *server) handleAskFollowup(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleAskFollowup(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
-	if !ok {
-		return
-	}
-	body, ok := readBody(w, r, maxFollowupAskBody)
 	if !ok {
 		return
 	}
@@ -133,7 +127,10 @@ func (s *server) handleAskFollowup(w http.ResponseWriter, r *http.Request) {
 		TurnID           string `json:"turnId"`
 		HideRomanisation bool   `json:"hideRomanisation"`
 	}
-	if json.Unmarshal(body, &in) != nil || !journal.ValidEntryID(in.TurnID) || len(in.AnnotationID) > 64 {
+	if !decodeBody(w, r, &in, maxFollowupAskBody, true) {
+		return
+	}
+	if !journal.ValidEntryID(in.TurnID) || len(in.AnnotationID) > 64 {
 		writeError(w, http.StatusBadRequest, "bad_request", "The body must be {annotationId, text, turnId} with turnId of 1 to 64 letters, digits, '-' or '_'.")
 		return
 	}

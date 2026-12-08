@@ -2,7 +2,7 @@
 // learner's study (a character of a reviewed card's written form), Japanese kana sets always, each with the number of
 // answers it has (which decides the mode of its next question).
 
-import type { StudyHistory } from '$lib/studycore/types';
+import type { StudyHistory } from '#lib/studycore/types.ts';
 import type { DrillItem } from '../types';
 import { candidateSets, LOOK_ALIKES_DRILL, type LookAlikeSet, type SetsFile } from './sets';
 

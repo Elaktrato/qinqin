@@ -40,6 +40,9 @@ Owner code (web): `apps/web/src/lib/milestones/` (`catalogue.ts`, `reached.ts`, 
   `seen.test.ts`.
 - `seen-merge.json` — two devices (`union`), the write plan of a dismiss (`writePlan`), seen = live ∪ pending
   (`seen`), the push answer (`push`), pruning the pending list (`prune`). Decoded by `seen.test.ts`.
+- `next-up.json` — cases `{name, note, enabled, totals, expect}`: the log totals (reading in seconds) and the
+  enabled families; `expect` lists the next-up items `{id, value, threshold, left}` in order. Decoded by
+  `nextUp.test.ts`.
 - `show-plan.json` — the card plan (`card`), the history list (`history`) and the week's items (`week`).
   Decoded by `plan.test.ts`.
 - `backup/remap.json` — two `row` cases (`milestone:reviews:1000`, `milestone:level-complete:<id>`):
@@ -54,7 +57,7 @@ Families in this fixed order (the order breaks ties in lists):
 | --- | --- | --- | --- |
 | `reviews` | `reviews:<n>` | 100, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000 | valid reviews (`isValidReview`) of the local log (outbox included), any card, deleted cards included |
 | `words-studied` | `words-studied:<n>` | 10, 50, 100, 250, 500, 1000, 2500, 5000, 10000 | distinct entries of live vocab cards in an existing deck with at least one valid review |
-| `words-mature` | `words-mature:<n>` | 10, 50, 100, 250, 500, 1000, 2500, 5000 | live vocab cards in an existing deck whose replayed schedule is mature (`classifySchedule`) |
+| `words-mature` | `words-mature:<n>` | 10, 50, 100, 250, 500, 1000, 2500, 5000 | live vocab cards in an existing deck whose replayed schedule is mature or mastered (`stages/` `matureOrBeyond`) |
 | `characters-learned` | `characters-learned:<n>` | 10, 50, 100, 250, 500, 1000, 2000, 3000, 5000 | Han languages only: universe cells learned (`cellStates`, score ≥ `MASTERY_THRESHOLD`) |
 | `streak` | `streak:<n>` | 3, 7, 14, 30, 60, 100, 180, 365, 500, 730, 1000 | the vacation-neutral daily streak of reviews, grammar lessons, drill answers and practice answers (`study/practice.json`, #303) (`dailyStreak` rule), any run |
 | `days-active` | `days-active:<n>` | 10, 30, 50, 100, 200, 365, 500, 1000 | non-vacation learner dates with a valid review, a counted `read` event (`readSeconds > 0`), a counted `journal` event (string `entryId`), a grammar lesson run, a drill answer (`drills/`) or a practice answer (`study/practice.json`) |
@@ -125,7 +128,7 @@ At the first event at which its quantity, applied in event order, reaches the th
 - `days-active`: a date counts once, when it is not a vacation date and has a valid review, a `read` event with
   `readSeconds > 0`, a `journal` event with a non-empty string `entryId` or a grammar lesson run.
 - `reading-hours:<n>`: reached when the running sum of `readSeconds` is at least `n × 3600`.
-- Mature: `classifySchedule` = review state (2) and stability ≥ 21 days. Scope: live vocab cards with at least one
+- Mature: `stages/` `matureOrBeyond` (Mature or Mastered) = review state (2) and stability ≥ 21 days. Scope: live vocab cards with at least one
   existing deck (a card in no existing deck, a reverse card, a deleted card never count).
 - Characters: the universe cells of the workspace language (`chars`); a glyph's score is the rounded mean of the
   per-card strength (`decks/char-mastery.json`) over the cards of the mastery kinds (vocab, sentence, writing,
@@ -261,7 +264,7 @@ ties in catalogue order: family order, then the higher threshold first, level id
   ones. Following the card's link marks them too. Nothing else marks.
 - Home computes the log families only (reviews, words studied, streak, days active, reading, journal); Stats →
   Week computes every family (it already has the replay and the character universe).
-- History (Stats → Week, `#milestones`): every seen milestone (stored `reachedDay`, else the derived day, else
+- History (Progress → Milestones, `/stats/milestones`, #363; `/stats/week#milestones` leads there): every seen milestone (stored `reachedDay`, else the derived day, else
   `seenAt`'s learner day, else left out) plus every unseen reached one (derived day, marked "New"), newest day
   first, then catalogue order; unknown ids left out. The week's summary lists the history items whose day lies
   in the shown week.
@@ -274,6 +277,26 @@ ties in catalogue order: family order, then the higher threshold first, level id
 - Ruling: replay families (mature, characters, levels) are detected on Stats → Week only — home must not add the
   character universe and a second replay to every load — cost: a "500 mature words" card first appears on Stats →
   Week, not on home.
+
+## Next up (#363, `next-up.json`)
+
+The Milestones page lists, under the history's count, up to three milestones the learner is closest to.
+
+- The totals are the log pass's running values at `now` (the quantities of the table above, the same pass that
+  finds the reached log milestones): valid reviews, words studied, days active, reading **seconds**, journal
+  entries, and the **current** streak: the run of the last study date when that date is today, or the nearest
+  non-vacation date before today (yesterday, or earlier across vacation dates); else 0.
+- For each enabled family of `reviews`, `words-studied`, `streak`, `days-active`, `reading-hours`,
+  `journal-entries` (catalogue order) with a total above 0: the first threshold above the total (reading:
+  `n × 3600` seconds). A family with no threshold left is skipped. `share` = total / threshold, `left` = threshold
+  − total, both in the family's measure.
+- Sorted by share descending, ties in catalogue order; at most three.
+
+- Ruling: only the log families are "next up" — the replay families (mature words, characters, levels) and the course
+  families need the schedule replay or the course, and a level has no running count — cost: "500 mature words" is
+  never shown as close.
+- Ruling: a family with nothing yet is not next up — "0 of 100 reviews" is no milestone a learner is close to —
+  cost: a new learner sees no list until the first study.
 
 ## Backup and restore
 

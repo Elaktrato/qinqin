@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/auth/admin-reauth.json';
 import settingsFixture from '../../../../../docs/contracts/auth/admin-settings.json';
 import { settingsPatchNeedsReauth, userPatchNeedsReauth, type SettingsPatch, type UserPatchChange } from './adminReauthRules';
-import type { AuthSettings } from '$lib/api/adminSettings';
+import type { AuthSettings } from '#lib/api/adminSettings.ts';
 
 // docs/contracts/auth/admin-reauth.json: the server enforces the same rule
 // (server/internal/api/admin_reauth_rules.go), so the web asks exactly when needed.

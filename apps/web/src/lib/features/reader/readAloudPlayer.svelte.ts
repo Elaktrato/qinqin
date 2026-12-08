@@ -2,7 +2,7 @@
 // pause, resume, previous, next, speed and shadowing (the learner's turn after each sentence, readAloud.ts). The
 // reader gives it the plan, draws the sentence it names (onSentence) and turns the chapter when it runs out
 // (onChapterEnd). Voice, clock, timer and the screen-on hold are injected (tests use fakes).
-import type { VoiceCheck, VoiceSource } from '$lib/audio/voice';
+import type { VoiceCheck, VoiceSource } from '#lib/audio/voice.ts';
 import { DEFAULT_RATE, shadowPauseMs, type PlannedUtterance } from './readAloud';
 
 /**

@@ -4,9 +4,9 @@
 // activity route lists them; this table is the fallback offline and the
 // source of their words (catalogue text).
 
-import { t, type MessageKey } from '$lib/i18n';
-import type { ActivitySource } from '$lib/api/stats';
-import { DRILL_FEATURE, DRILL_IDS, drillEventType, drillOfType } from '$lib/studycore/drills';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
+import type { ActivitySource } from '#lib/api/stats.ts';
+import { DRILL_FEATURE, DRILL_IDS, drillEventType, drillOfType } from '#lib/studycore/drills.ts';
 
 /** The activity sources, in the order the activity route lists them. */
 export const ACTIVITY_SOURCES: readonly ActivitySource[] = [

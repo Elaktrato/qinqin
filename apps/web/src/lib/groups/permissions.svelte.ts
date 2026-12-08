@@ -1,8 +1,8 @@
 // The caller's permissions (#319, GET /api/account/permissions), one per session (record 0009): the pages hide what
 // the caller's groups do not allow. The server enforces every key; until the answer is in (or when it fails) every
 // key counts as allowed, so nothing disappears offline and the server still refuses what is not.
-import type { Api } from '$lib/context/deps';
-import type { PermissionDecision, PermissionKey } from '$lib/api/permissions';
+import type { Api } from '#lib/context/deps.ts';
+import type { PermissionDecision, PermissionKey } from '#lib/api/permissions.ts';
 
 export interface PermissionsDeps {
 	api: Api;

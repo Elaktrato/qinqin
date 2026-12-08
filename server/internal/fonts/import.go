@@ -7,11 +7,13 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"os"
 	"path/filepath"
 	"slices"
 	"strings"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
 )
 
@@ -24,12 +26,6 @@ var ErrNotFound = pack.NotFound("fonts: pack not found")
 
 // Result counts an import.
 type Result struct{ Faces, Slices int }
-
-// Querier is what the readers go through (*sql.DB or *sql.Tx).
-type Querier interface {
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}
 
 // LoadFile reads and validates the faces.json of the pack in dir. Errors
 // are pack.ErrInvalidPack naming the file, the code and the path.
@@ -119,7 +115,11 @@ func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack, storeDir string) (r
 	committed := false
 	defer func() {
 		if !committed && len(stored) > 0 {
-			_ = collectBlobs(context.WithoutCancel(ctx), sqlDB, storeDir, stored)
+			// The import's own error is what the caller gets; a failed
+			// clean-up only leaves orphan files, so it is logged (#408).
+			if cerr := collectBlobs(context.WithoutCancel(ctx), sqlDB, storeDir, stored); cerr != nil {
+				log.Printf("fonts: import font pack %s: remove the stored slices: %v", m.ID, cerr)
+			}
 		}
 	}()
 	for _, sf := range files {
@@ -132,7 +132,7 @@ func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack, storeDir string) (r
 		afterStoreHook()
 	}
 
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return Result{}, fmt.Errorf("import font pack %s: %w", m.ID, err)
 	}
@@ -206,7 +206,7 @@ func (a sliceRow) compare(b sliceRow) int {
 }
 
 // packSlices returns the stored slice rows of a pack, sorted (compare).
-func packSlices(ctx context.Context, q Querier, packID string) ([]sliceRow, error) {
+func packSlices(ctx context.Context, q dbx.Querier, packID string) ([]sliceRow, error) {
 	rows, err := q.QueryContext(ctx, `SELECT face, script, weight, style, original, sha, unicode_range, ord
 		FROM font_slices WHERE pack_id = ?`, packID)
 	if err != nil {
@@ -226,7 +226,7 @@ func packSlices(ctx context.Context, q Querier, packID string) ([]sliceRow, erro
 }
 
 // packShas returns the slice hashes the pack's rows reference.
-func packShas(ctx context.Context, q Querier, packID string) (map[string]bool, error) {
+func packShas(ctx context.Context, q dbx.Querier, packID string) (map[string]bool, error) {
 	rows, err := q.QueryContext(ctx, `SELECT DISTINCT sha FROM font_slices WHERE pack_id = ?`, packID)
 	if err != nil {
 		return nil, err

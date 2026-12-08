@@ -1,0 +1,162 @@
+{
+ "version": 1,
+ "rule": "dictionary/schemes",
+ "note": "The level schemes (installed levels packs, #419). GET /api/schemes (public): [{id, packId, name, unit, language, version, license, attribution, notice, levels: [{id, schemeId, ord, name, updatedAt, deletedAt}], updatedAt, deletedAt}] in install order. GET /api/schemes/{id}/characters (public): {levels: [{id, name, chars}]}, chars the Han characters of that level as one string (lowest level wins). GET /api/schemes/{id}/entries?level= (public): the entry bases of the scheme, of one level when level names it. The seed: entry.json's levels pack (好 at level 1, 行 at level 2). Go: server/internal/api/contract_dictionary_test.go (TestContractDictionaryLists); web: apps/web/src/lib/api/schemes.contract.test.ts.",
+ "schemes": {
+  "route": "GET /api/schemes",
+  "answer": [
+   {
+    "id": 1,
+    "packId": "chars",
+    "name": "Empty scheme",
+    "unit": "character",
+    "language": "zh",
+    "version": "1.0",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Qinqin test fixtures",
+    "notice": "",
+    "levels": [
+     {
+      "id": 1,
+      "schemeId": 1,
+      "ord": 0,
+      "name": "1",
+      "updatedAt": "2026-12-07T10:00:00Z",
+      "deletedAt": null
+     },
+     {
+      "id": 2,
+      "schemeId": 1,
+      "ord": 1,
+      "name": "2",
+      "updatedAt": "2026-12-07T10:00:00Z",
+      "deletedAt": null
+     }
+    ],
+    "updatedAt": "2026-12-07T10:00:00Z",
+    "deletedAt": null
+   }
+  ]
+ },
+ "characters": {
+  "route": "GET /api/schemes/1/characters",
+  "answer": {
+   "levels": [
+    {
+     "id": 1,
+     "name": "1",
+     "chars": "好"
+    },
+    {
+     "id": 2,
+     "name": "2",
+     "chars": "行"
+    }
+   ]
+  }
+ },
+ "entries": {
+  "route": "GET /api/schemes/1/entries",
+  "answer": [
+   {
+    "id": 4,
+    "language": "zh",
+    "kind": "character",
+    "written": "好",
+    "readings": [
+     {
+      "type": "pinyin",
+      "value": "hǎo",
+      "plain": "hao",
+      "ord": 0
+     },
+     {
+      "type": "bopomofo",
+      "value": "ㄏㄠˇ",
+      "plain": "ㄏㄠˇ",
+      "ord": 1
+     }
+    ],
+    "attrs": {
+     "gb": "1",
+     "hkgrade": "1",
+     "strokes": "6",
+     "tghz": "1"
+    },
+    "radicalId": 9,
+    "updatedAt": "2026-12-07T10:00:00Z",
+    "deletedAt": null
+   },
+   {
+    "id": 5,
+    "language": "zh",
+    "kind": "character",
+    "written": "行",
+    "readings": [
+     {
+      "type": "pinyin",
+      "value": "xíng",
+      "plain": "xing",
+      "ord": 0
+     },
+     {
+      "type": "pinyin",
+      "value": "háng",
+      "plain": "hang",
+      "ord": 1
+     },
+     {
+      "type": "bopomofo",
+      "value": "ㄒㄧㄥˊ",
+      "plain": "ㄒㄧㄥˊ",
+      "ord": 2
+     },
+     {
+      "type": "bopomofo",
+      "value": "ㄏㄤˊ",
+      "plain": "ㄏㄤˊ",
+      "ord": 3
+     }
+    ],
+    "attrs": {},
+    "radicalId": null,
+    "updatedAt": "2026-12-07T10:00:00Z",
+    "deletedAt": null
+   }
+  ]
+ },
+ "levelEntries": {
+  "route": "GET /api/schemes/1/entries?level=1",
+  "answer": [
+   {
+    "id": 4,
+    "language": "zh",
+    "kind": "character",
+    "written": "好",
+    "readings": [
+     {
+      "type": "pinyin",
+      "value": "hǎo",
+      "plain": "hao",
+      "ord": 0
+     },
+     {
+      "type": "bopomofo",
+      "value": "ㄏㄠˇ",
+      "plain": "ㄏㄠˇ",
+      "ord": 1
+     }
+    ],
+    "attrs": {
+     "gb": "1",
+     "hkgrade": "1",
+     "strokes": "6",
+     "tghz": "1"
+    },
+    "radicalId": 9,
+    "updatedAt": "2026-12-07T10:00:00Z",
+    "deletedAt": null
+   }
+  ]
+ }
+}

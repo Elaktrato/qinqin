@@ -63,12 +63,12 @@
     "body": null
   },
   "admin_remove": {
-    "request": {"method": "DELETE", "path": "/api/admin/users/{id}/avatar"},
+    "request": {"method": "DELETE", "path": "/api/admin/users/{id}/avatar", "body": {"currentPassword": "<your own password>", "code": "<only when YOU have an authenticator>"}},
     "status": 204,
     "body": null
   },
   "admin_remove_none": {
-    "request": {"method": "DELETE", "path": "/api/admin/users/{id}/avatar", "note": "the user has no picture"},
+    "request": {"method": "DELETE", "path": "/api/admin/users/{id}/avatar", "body": {"currentPassword": "<your own password>"}, "note": "the user has no picture (after the re-authentication)"},
     "status": 404,
     "body": {"error": "not_found", "message": "This user has no profile picture."}
   }

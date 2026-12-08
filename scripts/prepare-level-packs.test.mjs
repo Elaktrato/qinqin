@@ -323,7 +323,7 @@ test('JLPT mode writes the approximate pack deterministically', () => {
 		assert.equal(manifest.name, 'JLPT kanji (approximate)');
 		assert.equal(manifest.license, 'CC BY-SA 4.0');
 		assert.match(manifest.version, /^openjlpt@0d1d341\+kanjidic2@2026-11-11$/);
-		assert.match(manifest.attribution, /Jonathan Waller's JLPT Resources \(tanos\.co\.uk\), CC BY, https:\/\/www\.tanos\.co\.uk\/jlpt\//);
+		assert.match(manifest.attribution, /Jonathan Waller's JLPT Resources \(tanos\.co\.uk\), CC BY, https:\/\/web\.archive\.org\/web\/20251114165345\/https:\/\/www\.tanos\.co\.uk\/jlpt\/sharing\//);
 		assert.match(manifest.attribution, /OpenJLPT \(CC BY-SA 4\.0\), https:\/\/github\.com\/evanclan\/OpenJLPT/);
 		assert.match(manifest.attribution, /KANJIDIC2/);
 		assert.doesNotMatch(manifest.attribution, /kanjiapi/);
@@ -336,7 +336,7 @@ test('JLPT mode writes the approximate pack deterministically', () => {
 		assert.match(a[4], /approximation/);
 		assert.match(a[4], /EDRDG/);
 		assert.match(a[4], /2010/);
-		assert.match(a[4], /https:\/\/www\.tanos\.co\.uk\/jlpt\//);
+		assert.match(a[4], /https:\/\/web\.archive\.org\/web\/20251114165345\/https:\/\/www\.tanos\.co\.uk\/jlpt\/sharing\//);
 		assert.match(a[4], /https:\/\/github\.com\/evanclan\/OpenJLPT/);
 		assert.doesNotMatch(a[4], /kanjiapi/);
 	} finally {
@@ -414,7 +414,7 @@ test('--hsk writes the local-only packs deterministically', () => {
 test('the pack notices carry the Sources page caveats in the notice mini-markup', () => {
 	for (const notice of [JLPT_KANJI_NOTICE, HSK30_NOTICE]) assertValidNotice(notice);
 	assert.match(JLPT_KANJI_NOTICE, /^The JLPT kanji levels are approximate: the JLPT has published no official kanji lists since 2010\./);
-	assert.match(JLPT_KANJI_NOTICE, /\[Jonathan Waller's JLPT Resources\]\(https:\/\/www\.tanos\.co\.uk\/jlpt\/\) \(CC BY\)/);
+	assert.match(JLPT_KANJI_NOTICE, /\[Jonathan Waller's JLPT Resources\]\(https:\/\/web\.archive\.org\/web\/20251114165345\/https:\/\/www\.tanos\.co\.uk\/jlpt\/sharing\/\) \(CC BY\)/);
 	assert.match(JLPT_KANJI_NOTICE, /\[OpenJLPT\]\(https:\/\/github\.com\/evanclan\/OpenJLPT\) \(CC BY-SA 4\.0\)/);
 	assert.doesNotMatch(JLPT_KANJI_NOTICE, /kanjiapi/);
 	assert.match(JLPT_KANJI_NOTICE, /\[KANJIDIC2\]\(https:\/\/www\.edrdg\.org\/wiki\/index\.php\/KANJIDIC_Project\)/);

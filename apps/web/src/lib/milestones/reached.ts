@@ -6,18 +6,18 @@
 // at the first event at which its quantity reaches the threshold. Pure and
 // memoised. Rule and fixtures: docs/contracts/milestones/ (reached.json).
 
-import type { StudyEvent } from '$lib/events';
-import { readSeconds } from '$lib/stats/readingTime';
-import { streakRuns } from '$lib/studycore/exp';
-import { courseStepOf } from '$lib/studycore/courseCounting';
-import { drillOfType, parseDrillAnswer } from '$lib/studycore/drills';
-import { parseGrammarRun } from '$lib/studycore/grammarRuns';
-import { PRACTICE_EVENT, parsePractice } from '$lib/studycore/practice';
-import { isValidReview } from '$lib/studycore/scheduler';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
-import { isVacationDay, type Run } from '$lib/studycore/vacation';
-import type { StudyDay } from '$lib/time/studyDay';
-import { reviewsKey } from '$lib/weekly/replay';
+import type { StudyEvent } from '#lib/events/index.ts';
+import { readSeconds } from '#lib/stats/readingTime.ts';
+import { streakRuns } from '#lib/studycore/exp.ts';
+import { courseStepOf } from '#lib/studycore/courseCounting.ts';
+import { drillOfType, parseDrillAnswer } from '#lib/studycore/drills.ts';
+import { parseGrammarRun } from '#lib/studycore/grammarRuns.ts';
+import { PRACTICE_EVENT, parsePractice } from '#lib/studycore/practice.ts';
+import { isValidReview } from '#lib/studycore/scheduler.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+import { isVacationDay, type Run } from '#lib/studycore/vacation.ts';
+import { addDays, type StudyDay } from '#lib/time/studyDay.ts';
+import { reviewsKey } from '#lib/weekly/replay.ts';
 import { FAMILIES, compareIds, type MilestoneFamily, type ThresholdFamily } from './catalogue';
 
 /** One reached milestone: `at` the instant (epoch ms), `day` its learner day. */
@@ -41,6 +41,27 @@ export interface LogInputs {
 	families: ReadonlySet<MilestoneFamily>;
 	/** When set, events of other workspaces in `events` are ignored. */
 	workspaceId?: number;
+}
+
+/**
+ * The running values of the log families at `now` (contract "Next up"): reading in seconds, the streak the current
+ * run (alive while its last study date is today or the nearest non-vacation date before today).
+ */
+export interface LogTotals {
+	reviews: number;
+	'words-studied': number;
+	streak: number;
+	'days-active': number;
+	'reading-hours': number;
+	'journal-entries': number;
+}
+
+// The totals of a pass, kept beside its result (the memo holds the result).
+const totalsOf = new WeakMap<readonly Reached[], LogTotals>();
+
+/** logTotals: the running values of the pass that returned `reached` (reachedFromLog), else null. */
+export function logTotals(reached: readonly Reached[]): LogTotals | null {
+	return totalsOf.get(reached) ?? null;
 }
 
 /** Counts full log passes; the tests read it (a memo hit adds nothing). */
@@ -168,13 +189,30 @@ function compute(input: LogInputs): Reached[] {
 	}
 
 	const streak = crossing('streak');
-	if (streak !== null) {
-		// Dates arrive in order (dayOf is monotone), so the map is sorted.
-		const dates = [...firstStudy.keys()];
-		const runs = streakRuns(dates, vacation);
-		dates.forEach((date, i) => streak.reach(runs[i], firstStudy.get(date) as number, date));
-	}
-	return out.sort((a, b) => a.at - b.at || compareIds(a.id, b.id));
+	// Dates arrive in order (dayOf is monotone), so the map is sorted.
+	const dates = [...firstStudy.keys()];
+	const runs = streakRuns(dates, vacation);
+	if (streak !== null) dates.forEach((date, i) => streak.reach(runs[i], firstStudy.get(date) as number, date));
+	const sorted = out.sort((a, b) => a.at - b.at || compareIds(a.id, b.id));
+	totalsOf.set(sorted, {
+		reviews: reviewCount,
+		'words-studied': studied.size,
+		streak: currentRun(dates, runs, day.today(now), vacation),
+		'days-active': activeDays.size,
+		'reading-hours': seconds,
+		'journal-entries': entries.size
+	});
+	return sorted;
+}
+
+/** The current run: the last run while its date is today or the nearest non-vacation date before today, else 0. */
+function currentRun(dates: readonly string[], runs: readonly number[], today: string, vacation: readonly Run[]): number {
+	const last = dates.at(-1);
+	if (last === undefined) return 0;
+	if (last === today) return runs[runs.length - 1];
+	let before = addDays(today, -1);
+	while (before > last && isVacationDay(vacation, before)) before = addDays(before, -1);
+	return before === last ? runs[runs.length - 1] : 0;
 }
 
 // A few answers kept by content, so a reloaded history (a new array with the

@@ -2,8 +2,6 @@ package api
 
 import (
 	"context"
-	"crypto/rand"
-	"encoding/hex"
 	"errors"
 	"log"
 	"os"
@@ -13,6 +11,7 @@ import (
 	"time"
 
 	"qinqin/internal/backup"
+	"qinqin/internal/randx"
 )
 
 // Staged restores: an uploaded personal backup is written to
@@ -65,11 +64,7 @@ func newRestoreStore() *restoreStore {
 }
 
 func newRestoreToken() (token, hash string) {
-	var b [16]byte
-	if _, err := rand.Read(b[:]); err != nil {
-		panic("api: no randomness: " + err.Error())
-	}
-	token = hex.EncodeToString(b[:])
+	token = randx.Hex(16)
 	return token, hashTicket(token)
 }
 
@@ -190,14 +185,14 @@ func stageErrorFor(err error) *stageError {
 }
 
 // validateStage runs in the background: open (validate) and plan.
-func (s *server) validateStage(st *restoreStage) {
+func (s *adminAPI) validateStage(st *restoreStage) {
 	finish := func(status string, rep *backup.Report, serr *stageError) {
 		s.restores.mu.Lock()
 		st.status, st.report, st.err = status, rep, serr
 		s.restores.mu.Unlock()
-		if s.stageDone != nil {
+		if s.test.stageDone != nil {
 			select {
-			case s.stageDone <- st.userID:
+			case s.test.stageDone <- st.userID:
 			default:
 			}
 		}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { attemptsText, codeFailure, otpAttrs, otpComplete, reconcileOtp, resendText, sanitizeOtp } from './otpInput';
-import { apiErrorText } from '$lib/api/apiErrors';
+import { apiErrorText } from '#lib/api/apiErrors.ts';
 
 describe('otpInput', () => {
 	it('sets the attributes password managers and phones look for', () => {

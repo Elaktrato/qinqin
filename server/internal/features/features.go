@@ -7,11 +7,12 @@ package features
 
 import (
 	"context"
-	"database/sql"
 	"errors"
 	"fmt"
 	"slices"
 	"time"
+
+	"qinqin/internal/dbx"
 )
 
 // IDs are the core features, in the order of the navigation.
@@ -28,14 +29,8 @@ type Switch struct {
 	UpdatedAt *time.Time `json:"updatedAt"`
 }
 
-// Querier is what the reads need of a database or a transaction.
-type Querier interface {
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}
-
 // List returns the user's switch of every feature, in IDs order.
-func List(ctx context.Context, q Querier, userID int64) ([]Switch, error) {
+func List(ctx context.Context, q dbx.Querier, userID int64) ([]Switch, error) {
 	rows, err := q.QueryContext(ctx, `SELECT feature, enabled, updated_at FROM feature_switches WHERE user_id = ?`, userID)
 	if err != nil {
 		return nil, fmt.Errorf("features: list: %w", err)
@@ -72,7 +67,7 @@ func List(ctx context.Context, q Querier, userID int64) ([]Switch, error) {
 }
 
 // Set stores the user's switch of one feature and answers it as stored.
-func Set(ctx context.Context, q Querier, userID int64, id string, enabled bool) (Switch, error) {
+func Set(ctx context.Context, q dbx.Querier, userID int64, id string, enabled bool) (Switch, error) {
 	if !slices.Contains(IDs, id) {
 		return Switch{}, ErrUnknown
 	}

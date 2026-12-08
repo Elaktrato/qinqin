@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { Dataset } from './dataset';
 import { evaluate } from './evaluate';
 import { optimize } from './optimize';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 import { canApply } from './preview';
 import { simulate } from './synthetic';
 

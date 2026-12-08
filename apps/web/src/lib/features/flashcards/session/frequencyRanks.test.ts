@@ -1,12 +1,12 @@
-import { RanksCache } from '$lib/context/caches';
+import { RanksCache } from '#lib/context/caches.ts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/client', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/client')>()),
+vi.mock('#lib/api/client.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/client.ts')>()),
 	api: vi.fn()
 }));
 
-import { api } from '$lib/api/client';
+import { api } from '#lib/api/client.ts';
 import { loadRanks } from './frequencyRanks';
 
 // A fresh RanksCache per test (record 0009: the session owns one).

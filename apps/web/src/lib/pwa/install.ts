@@ -22,8 +22,8 @@ export function isStandalone(env: {
 	}
 }
 
-export function formatBytes(bytes: number): string {
-	if (bytes < 1024) return `${Math.round(bytes)} B`;
+/** scaled: bytes in the largest unit (KB to TB) that keeps the value below 1024. */
+function scaled(bytes: number): { value: number; unit: string } {
 	const units = ['KB', 'MB', 'GB', 'TB'];
 	let value = bytes / 1024;
 	let unit = 0;
@@ -31,7 +31,23 @@ export function formatBytes(bytes: number): string {
 		value /= 1024;
 		unit++;
 	}
-	return `${value.toFixed(1)} ${units[unit]}`;
+	return { value, unit: units[unit] };
+}
+
+export function formatBytes(bytes: number): string {
+	if (bytes < 1024) return `${Math.round(bytes)} B`;
+	const { value, unit } = scaled(bytes);
+	return `${value.toFixed(1)} ${unit}`;
+}
+
+/**
+ * formatApproxBytes formats an estimate ("about …"): as formatBytes, but whole units from 10 up (136 MB, not
+ * 135.5 MB), so the number claims no more precision than it has.
+ */
+export function formatApproxBytes(bytes: number): string {
+	if (bytes < 1024) return formatBytes(bytes);
+	const { value, unit } = scaled(bytes);
+	return value < 10 ? `${value.toFixed(1)} ${unit}` : `${Math.round(value)} ${unit}`;
 }
 
 const PERSIST_KEY = 'qinqin.pwa.persist';

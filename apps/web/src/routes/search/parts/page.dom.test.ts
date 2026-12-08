@@ -1,10 +1,10 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', async () => {
-	const state = await import('$lib/testing/appState.svelte');
+	const state = await import('#lib/testing/appState.svelte.ts');
 	return {
 		goto: vi.fn((href: string) => {
 			state.setUrl(href);
@@ -12,14 +12,30 @@ vi.mock('$app/navigation', async () => {
 		})
 	};
 });
-vi.mock('$lib/api/characters', () => ({ fetchCharacters: vi.fn() }));
-vi.mock('$lib/api/components', () => ({ fetchComponents: vi.fn() }));
+vi.mock('#lib/api/characters.ts', () => ({ fetchCharacters: vi.fn() }));
+vi.mock('#lib/api/components.ts', () => ({ fetchComponents: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/studycore/data.ts')>()),
+	loadStudyHistory: vi.fn(async () => ({ cards: [], reviews: [] }))
+}));
+vi.mock('#lib/studycore/readModel.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/studycore/readModel.ts')>()),
+	activeWeights: vi.fn(() => [])
+}));
+vi.mock('#lib/studycore/currentContext.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/studycore/currentContext.ts')>()),
+	contextForData: vi.fn(() => ({ clock: {} }))
+}));
+vi.mock('#lib/studycore/mastery.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/studycore/mastery.ts')>()),
+	masteryForChars: vi.fn(() => new Map([['河', { score: 80, stage: 'mature' }]]))
+}));
 
-import { fetchCharacters } from '$lib/api/characters';
-import { fetchComponents } from '$lib/api/components';
-import type { CharRow } from '$lib/api/types';
-import { page, setUrl } from '$lib/testing/appState.svelte';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { fetchCharacters } from '#lib/api/characters.ts';
+import { fetchComponents } from '#lib/api/components.ts';
+import type { CharRow } from '#lib/api/types.ts';
+import { page, setUrl } from '#lib/testing/appState.svelte.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import Page from './+page.svelte';
 
 let ctx: TestContext = testContext();
@@ -60,7 +76,7 @@ function workspace(language: string): void {
 
 function cells(): string[] {
 	const grid = screen.queryByRole('list', { name: 'Matching characters' });
-	return grid ? within(grid).queryAllByRole('link').map((a) => a.textContent ?? '') : [];
+	return grid ? within(grid).queryAllByRole('link').map((a) => (a.textContent ?? '').trim()) : [];
 }
 
 beforeEach(() => {
@@ -76,11 +92,12 @@ afterEach(() => {
 });
 
 describe('radical and part lookup page', () => {
-	it('has one primary Add and a Field for the typed part', async () => {
+	it('has no primary (the board draws none: picking is the action), a secondary Add and a Field for the typed part (#369)', async () => {
 		render(Page, { context: ctx.context });
 		await screen.findByLabelText('Type a radical or part');
-		expect(primaryActions(document.body)).toHaveLength(1);
-		expect(screen.getByRole('button', { name: 'Add' }).className).toContain('primary');
+		expect(primaryActions(document.body)).toHaveLength(0);
+		expect(screen.getByRole('button', { name: 'Add' }).className).toContain('secondary');
+		expect(screen.getByText('Pick the parts you can see. Results narrow as you go.')).toBeTruthy();
 		expect(screen.getByLabelText('Type a radical or part').closest('.field')).toBeTruthy();
 	});
 
@@ -105,7 +122,9 @@ describe('radical and part lookup page', () => {
 		expect(screen.getByRole('status').textContent).toBe('4 characters');
 		expect(screen.getByRole('heading', { name: '8 strokes' })).toBeTruthy();
 		expect(screen.getByRole('button', { name: /^水/ }).getAttribute('aria-pressed')).toBe('true');
-		const link = screen.getByRole('link', { name: '河' });
+		// Each result is a stage mark (#361): its name says the stage in words.
+		const link = await screen.findByRole('link', { name: '河, Mature' });
+		expect(screen.getByRole('link', { name: '池, Not studied' })).toBeTruthy();
 		expect(link.getAttribute('href')).toBe('/entry/2');
 	});
 

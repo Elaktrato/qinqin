@@ -33,12 +33,12 @@ function computed(page: Page, selector: string, property: string): Promise<strin
 }
 
 async function pick(page: Page, group: string, option: string): Promise<void> {
-	await page.getByRole('group', { name: group }).getByRole('radio', { name: option, exact: true }).check();
+	await page.getByRole('radiogroup', { name: group }).getByRole('radio', { name: option, exact: true }).click();
 }
 
 test('the reading settings apply everywhere, follow the account and the next start', async ({ page, learner }) => {
-	await page.goto('/settings?tab=appearance');
-	await expect(page.getByRole('heading', { name: 'Reading' })).toBeVisible();
+	await page.goto('/settings?tab=access');
+	await expect(page.getByRole('heading', { level: 1, name: 'Easier reading' })).toBeVisible();
 	await pick(page, 'Interface text size', '150%');
 	await pick(page, 'Study text size', '200%');
 	await pick(page, 'Font for Latin text', 'OpenDyslexic');
@@ -46,7 +46,7 @@ test('the reading settings apply everywhere, follow the account and the next sta
 	await pick(page, 'Letter spacing', 'Wider');
 	await pick(page, 'Word spacing', 'Wider');
 	await pick(page, 'Contrast', 'High');
-	await page.getByRole('checkbox', { name: 'Reading ruler in the reader' }).check();
+	await page.getByRole('switch', { name: /Reading ruler in the reader/ }).click();
 
 	// The preview is the page itself: the root font size, the Latin face from the pack, spacing on Latin text only.
 	await expect.poll(() => computed(page, 'html', 'font-size')).toBe('24px');

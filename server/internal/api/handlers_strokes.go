@@ -23,7 +23,7 @@ var strokeFile = regexp.MustCompile(`^U([1-9A-F][0-9A-F]{0,5})\.json$`)
 // replaces; anything but the canonical name of a code point with data is 404.
 // The optional ?lang=ja asks for the shapes of that language where packs differ
 // (strokes.LookupFor); a malformed code is 400.
-func (s *server) handleStrokeFile(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleStrokeFile(w http.ResponseWriter, r *http.Request) {
 	m := strokeFile.FindStringSubmatch(r.PathValue("file"))
 	if m == nil {
 		writeError(w, http.StatusNotFound, "not_found", "No such stroke file.")
@@ -88,7 +88,7 @@ type strokePackBody struct {
 // handleListStrokePacks serves GET /api/stroke-packs: every installed
 // strokes pack's credits, in lookup order (the first serves a character
 // several packs carry).
-func (s *server) handleListStrokePacks(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleListStrokePacks(w http.ResponseWriter, r *http.Request) {
 	list, err := strokes.Packs(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)

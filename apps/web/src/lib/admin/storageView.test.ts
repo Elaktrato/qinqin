@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/storage/storage.json';
-import type { StorageAnswer, StorageUser } from '$lib/api/adminStorage';
+import type { StorageAnswer, StorageUser } from '#lib/api/adminStorage.ts';
 import {
 	CATEGORY_LABELS,
 	GROUP_LABELS,

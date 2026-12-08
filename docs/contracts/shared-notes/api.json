@@ -1,15 +1,20 @@
 {
- "version": 1,
+ "version": 2,
  "rule": "shared-notes/api",
- "note": "The answers of the shared notes routes (#332, README.md). Decoded by Go (server/internal/sharednotes/contract_test.go: the limits; server/internal/api/contract_shared_notes_test.go: live answers have exactly these shapes) and by the web (apps/web/src/lib/notes/sharedNotes.test.ts). author is null for another user's anonymous note; group null means the whole server; hidden is true only on the author's own hidden note.",
- "limits": {"maxChars": 1000, "maxPerEntry": 5, "maxList": 200, "maxLanguage": 35, "budgets": {"publish": 10}},
+ "note": "The answers of the shared notes routes (#332, README.md). Decoded by Go (server/internal/sharednotes/contract_test.go: the limits; server/internal/api/contract_shared_notes_test.go: live answers have exactly these shapes) and by the web (apps/web/src/lib/notes/sharedNotes.test.ts). author is null for another user's anonymous note; group null means the whole server, or all of the author's groups when allGroups is true (#361); hidden is true only on the author's own hidden note.",
+ "limits": {"maxChars": 1000, "maxPerEntry": 5, "maxList": 200, "maxLanguage": 35, "maxForWords": 20, "budgets": {"publish": 10}},
+ "forWords": {
+  "route": "GET /api/shared-notes?workspace={id}",
+  "note": "#364 part 2: notes other people shared on the entries of the caller's cards in one of their workspaces, each with the word as the caller's card writes it.",
+  "answer": {"notes": [{"id": 12, "entryId": 7001, "text": "女 + 子 = a woman with her child: good", "language": "en", "group": null, "allGroups": false, "anonymous": false, "author": {"userId": 9, "username": "tom"}, "mine": false, "votes": 3, "voted": true, "hidden": false, "createdAt": "2026-12-02T09:00:00Z", "updatedAt": "2026-12-02T09:00:00Z", "headword": "好"}]}
+ },
  "list": {
   "route": "GET /api/entries/{id}/shared-notes",
   "answer": {"notes": [
-   {"id": 12, "entryId": 7001, "text": "女 + 子 = a woman with her child: good", "language": "en", "group": null, "anonymous": false,
+   {"id": 12, "entryId": 7001, "text": "女 + 子 = a woman with her child: good", "language": "en", "group": null, "allGroups": false, "anonymous": false,
     "author": {"userId": 9, "username": "tom"}, "mine": false, "votes": 3, "voted": true, "hidden": false,
     "createdAt": "2026-12-02T09:00:00Z", "updatedAt": "2026-12-02T09:00:00Z"},
-   {"id": 15, "entryId": 7001, "text": "Frau und Kind", "language": "de", "group": {"id": 3, "name": "Class 3B"}, "anonymous": true,
+   {"id": 15, "entryId": 7001, "text": "Frau und Kind", "language": "de", "group": {"id": 3, "name": "Class 3B"}, "allGroups": false, "anonymous": true,
     "author": null, "mine": false, "votes": 0, "voted": false, "hidden": false,
     "createdAt": "2026-12-02T10:00:00Z", "updatedAt": "2026-12-02T10:30:00Z"}
   ]}
@@ -18,10 +23,19 @@
   "route": "POST /api/entries/{id}/shared-notes",
   "body": {"text": "Frau und Kind", "language": "de", "groupId": 3, "anonymous": true},
   "status": 201,
-  "answer": {"id": 15, "entryId": 7001, "text": "Frau und Kind", "language": "de", "group": {"id": 3, "name": "Class 3B"}, "anonymous": true,
+  "answer": {"id": 15, "entryId": 7001, "text": "Frau und Kind", "language": "de", "group": {"id": 3, "name": "Class 3B"}, "allGroups": false, "anonymous": true,
    "author": {"userId": 4, "username": "ana"}, "mine": true, "votes": 0, "voted": false, "hidden": false,
    "createdAt": "2026-12-02T10:00:00Z", "updatedAt": "2026-12-02T10:00:00Z"},
-  "errors": {"notInGroup": 404, "unknownEntry": 404, "badText": 422, "badLanguage": 422, "tooMany": 422, "unknownMember": 400, "overBudget": 429}
+  "errors": {"notInGroup": 404, "unknownEntry": 404, "badText": 422, "badLanguage": 422, "tooMany": 422, "unknownMember": 400, "overBudget": 429, "allGroupsWithGroup": 400}
+ },
+ "publishAllGroups": {
+  "route": "POST /api/entries/{id}/shared-notes",
+  "note": "Shared with all my groups (#361, design §12): seen by everyone who is an active member of a group the author is also an active member of, decided when the note is read; group is null; reports go to the server administrators. allGroups with groupId is 400.",
+  "body": {"text": "故 + 乡: the old village", "language": "en", "allGroups": true, "anonymous": false},
+  "status": 201,
+  "answer": {"id": 16, "entryId": 7001, "text": "故 + 乡: the old village", "language": "en", "group": null, "allGroups": true, "anonymous": false,
+   "author": {"userId": 4, "username": "ana"}, "mine": true, "votes": 0, "voted": false, "hidden": false,
+   "createdAt": "2026-12-05T10:00:00Z", "updatedAt": "2026-12-05T10:00:00Z"}
  },
  "edit": {"route": "PUT /api/shared-notes/{id}", "body": {"text": "Frau und Kind", "language": "de", "anonymous": false}, "status": 200, "notMine": 404},
  "withdraw": {"route": "DELETE /api/shared-notes/{id}", "status": 204, "notMine": 404},

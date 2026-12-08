@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import contract from '../../../../../docs/contracts/updates/apply.json';
-import type { ApplyStatus, UpdateAttempt } from '$lib/api/adminUpdate';
+import type { ApplyStatus, UpdateAttempt } from '#lib/api/adminUpdate.ts';
 import {
 	BLOCKED_KEYS,
 	FAILURE_TEXT,
@@ -59,12 +59,10 @@ describe('backupLine', () => {
 });
 
 describe('canSubmit', () => {
-	const form = { confirm: true, skipBackup: false, password: 'pw', code: '', needsCode: false, busy: false };
-	it('needs the confirmation, the password and a recent backup or the explicit skip', () => {
+	const form = { confirm: true, skipBackup: false, busy: false };
+	it('needs the confirmation and a recent backup or the explicit skip; the proof is the confirm sheet’s (#367)', () => {
 		expect(canSubmit(status, form)).toBe(true);
 		expect(canSubmit(status, { ...form, confirm: false })).toBe(false);
-		expect(canSubmit(status, { ...form, password: '' })).toBe(false);
-		expect(canSubmit(status, { ...form, needsCode: true })).toBe(false);
 		expect(canSubmit(status, { ...form, busy: true })).toBe(false);
 		const stale = { ...status, backup: { ...status.backup, fresh: false } };
 		expect(canSubmit(stale, form)).toBe(false);

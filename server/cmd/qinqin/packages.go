@@ -9,16 +9,20 @@ import (
 	"strings"
 
 	"qinqin/internal/datapkg"
+	"qinqin/internal/offlinedict"
 )
 
 // packageBuilder is the data package builder of a data directory: files in
 // <data>/packages, audio clips read from <data>/audio.
 func packageBuilder(sqlDB *sql.DB, dataDir string, logf func(string, ...any)) *datapkg.Builder {
-	return datapkg.NewBuilder(datapkg.Registry{
+	b := datapkg.NewBuilder(datapkg.Registry{
 		DB:       sqlDB,
 		Dir:      filepath.Join(dataDir, "packages"),
 		AudioDir: filepath.Join(dataDir, "audio"),
 	}, logf)
+	// The offline dictionary files (#455) build on the same goroutine, in <data>/offline.
+	b.SetExtra(offlinedict.Store{DB: sqlDB, Dir: filepath.Join(dataDir, "offline"), Logf: logf})
+	return b
 }
 
 // startPackages starts the builder for serve and queues the startup

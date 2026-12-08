@@ -9,7 +9,7 @@
 // applyReading; a test runs both and compares).
 
 import { ADJUSTMENTS, type Appearance, type LatinFont } from './appearance';
-import type { InstalledFaces } from '$lib/fonts/hanzi';
+import type { InstalledFaces } from '#lib/fonts/hanzi.ts';
 
 /** Per device, like the last theme tokens: the frame paints before the user is known. */
 export const LAST_READING_KEY = 'qinqin.reading.last.v1';

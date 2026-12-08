@@ -70,6 +70,11 @@ func DefaultAuthPolicy() AuthPolicy {
 			"ident": {Burst: 5, Every: 12 * time.Minute, MaxKeys: authTableCap},
 			// Reset mails per user: 3 per hour, beyond that silently skipped.
 			"reset-mail": {Burst: 3, Every: 20 * time.Minute, MaxKeys: authTableCap},
+			// Changes of a confirmed address started per user (#378): each
+			// mails the old address, so 3 an hour. The links that confirm or
+			// cancel one, per client: like reset links (10, then one per 30 s).
+			"email-change":      {Burst: 3, Every: 20 * time.Minute, MaxKeys: authTableCap},
+			"email-change-link": {Burst: 10, Every: 30 * time.Second, MaxKeys: authTableCap},
 			// Wrong one-time codes per user across challenges: 10 per 15
 			// minutes and 30 per day (MFA, email-code sign-in, setup).
 			"mfa":     {Burst: 10, Every: 90 * time.Second, MaxKeys: authTableCap},
@@ -301,22 +306,6 @@ func (s *server) logThrottled(layer string) {
 		return
 	}
 	log.Printf("auth: sign-in throttled (layer %s)", layer)
-}
-
-// readAuthBody reads a login/register body (4 KiB cap) and answers 413
-// too_large itself.
-func readAuthBody(w http.ResponseWriter, r *http.Request) ([]byte, bool) {
-	body, err := readBodyErr(w, r, maxAuthBody)
-	if err != nil {
-		var tooBig *http.MaxBytesError
-		if errors.As(err, &tooBig) {
-			writeError(w, http.StatusRequestEntityTooLarge, "too_large", "Request body too large.")
-		} else {
-			writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
-		}
-		return nil, false
-	}
-	return body, true
 }
 
 // clientTake spends one L1 token of the request's client; false means a

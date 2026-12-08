@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/user-overview/overview.json';
-import { overviewSearch, type OverviewDetail, type OverviewMembersPage, type OverviewUsersPage } from '$lib/api/overview';
+import { overviewSearch, type OverviewDetail, type OverviewMembersPage, type OverviewUsersPage } from '#lib/api/overview.ts';
 import {
 	ADMIN_SORTS,
 	CSV_COLUMNS,

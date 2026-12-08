@@ -12,7 +12,7 @@ search index, the settings, the storage and the seed state. One set of checks
  "findings": [{"check": "packages.files", "code": "damaged", "level": "problem",
                "params": {"package": "lexicon.zh", "detail": "..."},
                "message": "The file of data package lexicon.zh is damaged (...); clients refuse it.",
-               "fix": {"command": "", "settings": "", "repair": "rebuildPackages"}}]}
+               "fix": {"command": "", "settings": "", "repair": "rebuildPackages", "docs": ""}}]}
 ```
 
 - `findings` are in check order (`report.json` `checks`). A check that found nothing gives one finding with level `ok`;
@@ -24,7 +24,10 @@ search index, the settings, the storage and the seed state. One set of checks
 - `params` holds numbers and short names (pack ids, package ids, table names, an SQLite or verification message): never
   a secret, a file's content or anything a user wrote.
 - `fix` is `null`, or names how to fix it: `command` (run on the server, e.g. `qinqin seed`), `settings` (an Admin
-  section: `email`, `backup`, `storage`, `health`), `repair` (one of the safe repairs below). Any may be `""`.
+  section: `email`, `backup`, `storage`, `health`), `repair` (one of the safe repairs below), `docs` (a page of the
+  project wiki with its anchor, e.g. `Admin-hardening#post-quantum-key-exchange-at-the-proxy`: a client links
+  `https://github.com/Elaktrato/qinqin/wiki/<docs>`; #449). Any may be `""`; a client that does not know `docs`
+  ignores it.
 - `summary` counts the findings by level (`more` findings count once).
 
 ## Modes
@@ -53,6 +56,7 @@ search index, the settings, the storage and the seed state. One set of checks
 | `settings.push` | the web push key's fingerprint |
 | `settings.publicUrl` | the public URL is set; from the web, the request's origin (after a trusted proxy's forwarded headers) is it |
 | `settings.proxy` | from the web: forwarded headers from a peer outside `QINQIN_TRUSTED_PROXIES`; the command line says `cliOnly` |
+| `settings.postQuantum` | a TLS handshake with the public address (`QINQIN_PUBLIC_URL`, else the public URL of the email settings) with the server's own client settings (TLS 1.2 or 1.3, X25519MLKEM768 offered first) through the network guard unchanged (no private targets), nothing sent after it (#449): `ok` (TLS 1.3 with an ML-KEM hybrid), `classical` (TLS 1.3, a classical group), `oldTls` (below TLS 1.3), `noPublicUrl` and `plainHttp` (not checked), `privateAddress` (not checked, nothing dialled: the host is, or resolves only to, a loopback, private, link-local or other address the guard refuses), `unreachable` (a warning: the handshake failed; `params.reason`: `blocked`, `dns`, `refused`, `timeout`, `certificate` or `handshake`). `params`: `host`, `version` (`TLS 1.3`), `group` (`X25519MLKEM768`, `none` without an ECDHE exchange). `classical` and `oldTls` have `fix.docs` |
 | `storage.disk` | free space of the data volume: warning below 10 % or 2 GiB, problem below 2 % or 500 MiB |
 | `storage.orphans` | folders of users who no longer exist (`orphans`); books and journal photos of live users that no row points to, older than an hour (`strays`, #317) |
 | `storage.backup` | the last `server_backup_created` audit row: `none`, `old` (over 7 days); `qinqin backup` is not recorded |

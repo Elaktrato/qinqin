@@ -1,7 +1,7 @@
-import { testContext, updateWorkspaces } from '$lib/testing/context';
+import { testContext, updateWorkspaces } from '#lib/testing/context.ts';
 import { cleanup, render } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
-import type { Workspace } from '$lib/api/types';
+import type { Workspace } from '#lib/api/types.ts';
 
 import ReadingText from './ReadingText.svelte';
 

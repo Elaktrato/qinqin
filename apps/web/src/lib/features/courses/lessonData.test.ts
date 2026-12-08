@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
-import type { Entry, SearchHit } from '$lib/api/types';
-import type { DisplayLesson } from '$lib/features/grammar/lessonData';
+import { ApiError } from '#lib/api/client.ts';
+import type { Entry, SearchHit } from '#lib/api/types.ts';
+import type { DisplayLesson } from '#lib/features/grammar/lessonData.ts';
 import { courseKnownIndex, loadCharacterInfo, loadGrammarItems, loadWordInfo } from './lessonData';
-import { history } from '$lib/testing/study';
-import { IDENTITY_CLOCK } from '$lib/studycore/studyClock';
+import { history } from '#lib/testing/study.ts';
+import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
 import { word } from './testing/course';
 
 const entry = (id: number, gloss: string): Entry => ({ id, senses: gloss ? [{ gloss }] : [] }) as unknown as Entry;

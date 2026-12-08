@@ -3,14 +3,14 @@
 	// "Glyph origin" sections, contract 74): its kind, its parts with their roles (linked to their own entries
 	// when `links`), the explanation, and the Wiktionary page it comes from with the CC BY-SA credit. It draws
 	// nothing when there is no origin, no pack, no session, or the request fails (offline included).
-	import { getEntryOrigin } from '$lib/api/origins';
-	import { existingApp } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { glossLang, studyLang } from '$lib/i18n/lang';
-	import { languageLabel } from '$lib/languages';
-	import { mayHaveOrigin, originView, type OriginView } from '$lib/origins/answer';
-	import { licenseUrl } from '$lib/sources/licenses';
-	import Msg from '$lib/ui/Msg.svelte';
+	import { getEntryOrigin } from '#lib/api/origins.ts';
+	import { existingApp } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { glossLang, studyLang } from '#lib/i18n/lang.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { mayHaveOrigin, originView, type OriginView } from '#lib/origins/answer.ts';
+	import { licenseUrl } from '#lib/sources/licenses.ts';
+	import Msg from '#lib/ui/Msg.svelte';
 
 	let {
 		entryId,

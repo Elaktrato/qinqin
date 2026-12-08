@@ -6,7 +6,7 @@ Before an update or a restore, put the server into a **read-only** state so noth
 
 ## Switching it on and off
 
-- **Settings → Admin → Maintenance**: write a message (at most 500 characters, shown to **everyone**, also on the
+- **Server admin → Announcements → Maintenance**: write a message (at most 500 characters, shown to **everyone**, also on the
   sign-in page), optionally an expected end, then **Start maintenance**. **Save message** changes them while it is on;
   **End maintenance** ends it.
 - **Command line**, also when the web is down (run it where the server's data directory is, for example
@@ -25,7 +25,7 @@ Before an update or a restore, put the server into a **read-only** state so noth
   removing the variable and restarting. A value other than `on`/`off` (`1`/`0`, `true`/`false`) stops the start.
 
 The expected end is information only (the banner shows it, and refused requests carry it as `Retry-After`):
-**maintenance never ends by itself**. Every change is in the audit log (Settings → Admin → Security).
+**maintenance never ends by itself**. Every change is in the audit log (Settings → Server admin → Log).
 
 ## What keeps working
 
@@ -51,7 +51,7 @@ written. Wait until none are before you start an update.
 
 ## A typical update
 
-1. Settings → Admin → Maintenance: start maintenance with a message.
+1. Server admin → Announcements → Maintenance: start maintenance with a message.
 2. Wait until no changes are being written; make a server backup ([Backup](Admin-backup-and-recovery)).
 3. Apply the update ([Updates](Admin-updates)). The new version starts in maintenance too (the setting is in the
    database).

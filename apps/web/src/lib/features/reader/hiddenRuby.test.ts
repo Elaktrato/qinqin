@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isReadingTextShown, readRomanisation } from '$lib/languages/romanisation';
+import { isReadingTextShown, readRomanisation } from '#lib/languages/romanisation.ts';
 import { shownPieces, shownRuns } from './smartReadings';
 
 // Hidden romanisation in the reader text (#284): generated readings and a book's own ruby of a hidden type are

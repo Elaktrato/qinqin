@@ -1,7 +1,7 @@
 // The group activity feed's rules (#335, docs/contracts/activity-feed/): which items the preview shows for a set of
 // switches, the title of a course part in the interface language, and the sentence each item reads as.
-import type { FeedItem, FeedKind, FeedKinds, TitleMap } from '$lib/api/activityFeed';
-import type { MessageKey } from '$lib/i18n';
+import type { FeedItem, FeedKind, FeedKinds, TitleMap } from '#lib/api/activityFeed.ts';
+import type { MessageKey } from '#lib/i18n/index.ts';
 
 /** The kinds in display order (api.json kinds). */
 export const FEED_KINDS: readonly FeedKind[] = ['streak', 'unit', 'section', 'level', 'deck'];

@@ -2,11 +2,11 @@
 // "none" for most words, which is remembered too). A network error shows nothing and is not remembered. When the
 // server cannot be reached, the images packages kept on the device answer (#274, lib/packages/offlinePictures.ts).
 
-import { api, ApiError } from '$lib/api/client';
-import { getEntry } from '$lib/api/entries';
-import { entryPicture, type EntryPicture } from '$lib/api/images';
-import { OfflinePictures } from '$lib/packages/offlinePictures';
-import { PackageStore, platformCaches } from '$lib/packages/store';
+import { api, ApiError } from '#lib/api/client.ts';
+import { getEntry } from '#lib/api/entries.ts';
+import { entryPicture, type EntryPicture } from '#lib/api/images.ts';
+import { OfflinePictures } from '#lib/packages/offlinePictures.ts';
+import { PackageStore, platformCaches } from '#lib/packages/store.ts';
 
 /** The reasons a learner gives for a wrong picture (docs/contracts/images/README.md, "Reports"). */
 export const PICTURE_REPORT_REASONS = ['wrong', 'unclear', 'offensive', 'other'] as const;

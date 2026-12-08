@@ -1,4 +1,4 @@
-import { newSession, studyContext, type TestContext } from '$lib/testing/context';
+import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
 // Deck commands (split from the old store tests, #193).
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
@@ -9,10 +9,10 @@ const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 
 vi.mock("$app/navigation", () => ({ goto }));
 
-import { rememberSent } from "$lib/studycore/recentSent";
+import { rememberSent } from "#lib/studycore/recentSent.ts";
 import { gradeItem } from "../session/grade";
-import type { StudyEvent } from "$lib/events";
-import type { Deck, StudyCard } from "$lib/studycore/types";
+import type { StudyEvent } from "#lib/events/index.ts";
+import type { Deck, StudyCard } from "#lib/studycore/types.ts";
 import {
   addCard,
   PartialCardsError,
@@ -24,7 +24,7 @@ import {
   restoreCards
 } from './cards';
 import { createDeck, deleteDeck, saveDeckCardTypes, saveDeckNewOrder, renameDeck } from './decks';
-import { loadStudyData, onStudyChange, loadRawStudyData, ALL_WORKSPACES } from '$lib/studycore/data';
+import { loadStudyData, onStudyChange, loadRawStudyData, ALL_WORKSPACES } from '#lib/studycore/data.ts';
 import {
   saveParamSet,
   setActiveSet,
@@ -32,9 +32,9 @@ import {
   saveWorkspaceLimits,
   saveDeckLimits
 } from './settings';
-import { pushStudy } from '$lib/studycore/commands/write';
-import { PartialPushError } from '$lib/sync/push';
-import { studyRowKey } from '$lib/studycore/plan';
+import { pushStudy } from '#lib/studycore/commands/write.ts';
+import { PartialPushError } from '#lib/sync/push.ts';
+import { studyRowKey } from '#lib/studycore/plan.ts';
 import {
   saveVacation,
   deleteVacation,
@@ -42,14 +42,14 @@ import {
   setKnownMark,
   setKnownMarks,
   saveSeenMilestones
-} from '$lib/studycore/commands/keyed';
-import { GENERAL_DECK_ID } from '$lib/studycore/types';
-import { cardsInDecks, activeWeights } from '$lib/studycore/readModel';
+} from '#lib/studycore/commands/keyed.ts';
+import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+import { cardsInDecks, activeWeights } from '#lib/studycore/readModel.ts';
 import seenMergeFixture from "../../../../../../../docs/contracts/milestones/seen-merge.json";
-import { DEFAULT_W, type ParamSet } from "$lib/studycore/fsrsParams";
-import { legacyFamily, pageOf, pagedPull, toLegacy } from '$lib/testing/legacyCodec';
-import { STUDY_COLLECTIONS, cardRow, type StudyCollection } from "$lib/studycore/rows";
-import * as build from '$lib/testing/study';
+import { DEFAULT_W, type ParamSet } from "#lib/studycore/fsrsParams.ts";
+import { legacyFamily, pageOf, pagedPull, toLegacy } from '#lib/testing/legacyCodec.ts';
+import { STUDY_COLLECTIONS, cardRow, type StudyCollection } from "#lib/studycore/rows.ts";
+import * as build from '#lib/testing/study.ts';
 
 // Every test starts a session of its own: the study cache holds nothing.
 beforeEach(() => newSession(ctx));
@@ -78,7 +78,7 @@ import {
   reviewEvent,
   expectOneStorage,
   useStudyStoreMocks
-} from "$lib/testing/studyFetch";
+} from "#lib/testing/studyFetch.ts";
 
 let ctx: TestContext = studyContext();
 beforeEach(() => {

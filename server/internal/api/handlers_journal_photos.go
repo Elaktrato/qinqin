@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"log"
 	"net/http"
@@ -35,11 +34,8 @@ func (s *server) photos() journal.Photos {
 }
 
 // handleUploadPhoto serves POST /api/journal/photos.
-func (s *server) handleUploadPhoto(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleUploadPhoto(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	up, err := intake.Receive(w, r, intake.Photo, "")
 	if err != nil {
 		writeUploadError(w, r, err)
@@ -107,11 +103,8 @@ func photoNotFound(w http.ResponseWriter, err error) {
 }
 
 // handleGetPhoto serves GET /api/journal/photos/{id}.
-func (s *server) handleGetPhoto(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleGetPhoto(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	_, data, err := s.photos().Get(r.Context(), u.ID, r.PathValue("id"))
 	if err != nil {
 		photoNotFound(w, err)
@@ -123,11 +116,8 @@ func (s *server) handleGetPhoto(w http.ResponseWriter, r *http.Request) {
 }
 
 // handlePhotoKeepalive serves PUT /api/journal/photos/{id}/keepalive.
-func (s *server) handlePhotoKeepalive(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handlePhotoKeepalive(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	if err := s.photos().Touch(r.Context(), u.ID, r.PathValue("id")); err != nil {
 		photoNotFound(w, err)
 		return
@@ -136,11 +126,8 @@ func (s *server) handlePhotoKeepalive(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleDeletePhoto serves DELETE /api/journal/photos/{id}.
-func (s *server) handleDeletePhoto(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleDeletePhoto(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	if err := s.photos().Delete(r.Context(), u.ID, r.PathValue("id")); err != nil {
 		photoNotFound(w, err)
 		return
@@ -154,7 +141,9 @@ const (
 	photoUploadsHour  = 30
 )
 
-// hourlyUse counts actions per user over a rolling hour, in memory.
+// hourlyUse counts actions per user over a rolling hour, in memory. It is
+// a rate, not a count of work running, so it is not a perUserSlots (#411):
+// a taken action stays counted for the hour after the request ended.
 type hourlyUse struct {
 	mu        sync.Mutex
 	at        map[int64][]time.Time
@@ -210,22 +199,18 @@ func (s *server) ocrAvailable() bool { return s.ocr != nil && s.ocr.Available() 
 // handleJournalTranscribe serves POST /api/journal/transcribe. Neither engine
 // writes anything but the photo's last_seen_at, and there is no fallback from
 // one engine to the other: the learner picks.
-func (s *server) handleJournalTranscribe(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
-	body, ok := readBody(w, r, maxTranscribeBody)
-	if !ok {
-		return
-	}
+func (s *studyAPI) handleJournalTranscribe(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req struct {
 		WorkspaceID int64  `json:"workspaceId"`
 		PhotoID     string `json:"photoId"`
 		Engine      string `json:"engine"`
 		Layout      string `json:"layout"` // "", "horizontal" or "vertical" (#152)
 	}
-	if json.Unmarshal(body, &req) != nil || req.PhotoID == "" || len(req.PhotoID) > 64 || (req.Engine != "ai" && req.Engine != "offline") {
+	if !decodeBody(w, r, &req, maxTranscribeBody, true) {
+		return
+	}
+	if req.PhotoID == "" || len(req.PhotoID) > 64 || (req.Engine != "ai" && req.Engine != "offline") {
 		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
 		return
 	}

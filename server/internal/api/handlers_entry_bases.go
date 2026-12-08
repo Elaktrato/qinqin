@@ -1,8 +1,6 @@
 package api
 
 import (
-	"bytes"
-	"encoding/json"
 	"net/http"
 	"strings"
 
@@ -37,21 +35,16 @@ type entryBaseWith struct {
 // "with": ["glosses", "levels"] adds the entry's glosses (entryGlosses) and
 // its lowest level per scheme (the entry page's badge rule); unknown names
 // are ignored (docs/contracts/decks/README.md "Entry bases").
-func (s *server) handleEntryBases(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
-	body, ok := readBody(w, r, maxEntryBasesBody)
-	if !ok {
-		return
-	}
+func (s *dictAPI) handleEntryBases(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req struct {
 		IDs  []int64  `json:"ids"`
 		With []string `json:"with"`
 	}
-	if err := json.NewDecoder(bytes.NewReader(body)).Decode(&req); err != nil ||
-		len(req.IDs) == 0 || len(req.IDs) > maxEntryBasesIDs {
+	if !decodeBody(w, r, &req, maxEntryBasesBody, true) {
+		return
+	}
+	if len(req.IDs) == 0 || len(req.IDs) > maxEntryBasesIDs {
 		writeError(w, http.StatusBadRequest, "bad_request", "ids must be 1 to 500 entry ids.")
 		return
 	}

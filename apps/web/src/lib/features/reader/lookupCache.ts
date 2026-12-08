@@ -1,6 +1,6 @@
-import { LOOKUP_WINDOW } from '$lib/api/lookup';
-import { windowAt } from '$lib/api/segment';
-import type { LookupResult } from '$lib/api/types';
+import { LOOKUP_WINDOW } from '#lib/api/lookup.ts';
+import { windowAt } from '#lib/api/segment.ts';
+import type { LookupResult } from '#lib/api/types.ts';
 
 /** The shape of lookupAt, injected so the lookup logic runs without a server. */
 export type LookupFn = (

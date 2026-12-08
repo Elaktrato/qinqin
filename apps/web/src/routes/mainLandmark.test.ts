@@ -71,16 +71,12 @@ describe('the main landmark', () => {
 	});
 
 	// The pages that brought a <main> got their column (centred, 48rem, padded)
-	// from the global main rule; their root container keeps it as .page-body.
+	// from the global main rule; their root container keeps it as .page-body. The signed-out and forced pages (sign in,
+	// sign up, reset, the forced password and two-step setup) have their own column, lib/account/AuthScreen (#368).
 	const columns = [
 		'routes/+page.svelte',
-		'routes/account/password/+page.svelte',
-		'routes/account/two-factor-setup/+page.svelte',
 		'routes/entry/[id]/+page.svelte',
-		'routes/login/+page.svelte',
 		'routes/lookups/+page.svelte',
-		'routes/register/+page.svelte',
-		'routes/reset/+page.svelte',
 		'routes/search/+page.svelte',
 		'routes/search/parts/+page.svelte',
 		'routes/settings/+page.svelte',

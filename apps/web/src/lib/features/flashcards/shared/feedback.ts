@@ -1,7 +1,7 @@
 // Ratings and comments on shared decks (#336, docs/contracts/shared-decks/ratings.json): the limits, the listing's
 // sorts and the text rule the server applies, so the page refuses what the server would.
-import type { SharedDeckSort } from '$lib/api/sharedDecks';
-import { formatNumber } from '$lib/i18n/format';
+import type { SharedDeckSort } from '#lib/api/sharedDecks.ts';
+import { formatNumber } from '#lib/i18n/format.ts';
 
 export const STARS = [1, 2, 3, 4, 5] as const;
 export const COMMENT_MAX = 1000;

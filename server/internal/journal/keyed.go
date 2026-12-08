@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"strings"
 	"time"
+
+	"qinqin/internal/dbx"
 )
 
 // The keyed form of the journal's documents: how a personal backup carries
@@ -50,7 +52,7 @@ type KeyedDoc struct {
 // settings, the conversations, the translation exercises and the follow-ups
 // (a restore needs an entry before its review, and both before their
 // follow-ups).
-func EachKeyed(ctx context.Context, q Querier, userID int64, fn func(KeyedDoc) error) error {
+func EachKeyed(ctx context.Context, q dbx.Execer, userID int64, fn func(KeyedDoc) error) error {
 	rows, err := q.QueryContext(ctx, `SELECT DISTINCT workspace_id FROM (
 		SELECT workspace_id FROM journal_entries WHERE user_id = ?1
 		UNION SELECT workspace_id FROM journal_suggestions WHERE user_id = ?1
@@ -179,7 +181,7 @@ func EachKeyed(ctx context.Context, q Querier, userID int64, fn func(KeyedDoc) e
 // ok is false for a document that does not decode or that the store refuses
 // (a review of an entry the archive did not restore first): the caller drops
 // and counts it.
-func RestoreKeyed(ctx context.Context, q Querier, userID, ws int64, key string, data json.RawMessage) (ok bool, err error) {
+func RestoreKeyed(ctx context.Context, q dbx.Execer, userID, ws int64, key string, data json.RawMessage) (ok bool, err error) {
 	switch {
 	case strings.HasPrefix(key, entryKey):
 		var e Entry

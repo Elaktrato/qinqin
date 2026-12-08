@@ -1,20 +1,20 @@
-import { StudyDays } from '$lib/time/studyDays';
+import { StudyDays } from '#lib/time/studyDays.ts';
 import type { MockInstance } from 'vitest';
-import { studyDay as studyDayOf } from '$lib/time/studyDay';
+import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/stats', () => ({ fetchActivity: vi.fn() }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/api/stats.ts', () => ({ fetchActivity: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	getStudyData: vi.fn(),
 	loadStudyHistory: vi.fn()
 }));
-vi.mock('$lib/activity/viewPrefs', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/activity/viewPrefs')>()),
+vi.mock('#lib/activity/viewPrefs.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/activity/viewPrefs.ts')>()),
 	loadActivityView: vi.fn(() => Promise.resolve({ scope: 'workspace', hidden: [] })),
 	saveActivityView: vi.fn(() => Promise.resolve())
 }));
@@ -23,9 +23,9 @@ vi.mock('./options', async (importOriginal) => ({
 	loadWidgetOptions: vi.fn()
 }));
 
-import { fetchActivity } from '$lib/api/stats';
-import { loadStudyHistory, getStudyData } from '$lib/studycore/data';
-import { studyDay } from '$lib/time/studyDay';
+import { fetchActivity } from '#lib/api/stats.ts';
+import { loadStudyHistory, getStudyData } from '#lib/studycore/data.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
 import ActivityHome from './ActivityHome.svelte';
 import { loadWidgetOptions } from './options';
 

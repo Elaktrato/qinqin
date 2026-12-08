@@ -144,3 +144,8 @@ address lets no page act as a signed-in user.
 `npm --prefix apps/web ci`, then `node scripts/build-extension.mjs` writes the unpacked add-ons
 (`apps/extension/dist/chromium` and `.../firefox`), the two zips and `SHA256SUMS`. One commit built with one
 toolchain gives byte-identical zips. See [Development](Development).
+
+The add-on's code lives in `apps/web/src/lib/features/reader/addon`, and `index.ts` there is its one entry point:
+`apps/extension/src` imports only that (and two stylesheets), so a change to the web app that the add-on depends on
+shows in that file. The `addon` job of the CI runs the add-on's unit tests, its build test and its end-to-end test on
+every pull request ([record 0004](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0004-web-folder-rules.md)).

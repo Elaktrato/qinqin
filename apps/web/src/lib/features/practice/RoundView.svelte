@@ -1,10 +1,14 @@
 <script lang="ts">
 	// One round: the drill's question for each entry, Next, then the result. The question component stays mounted
 	// across items (a typed answer keeps focus); after an answer the Next button takes the focus only when the focus
-	// was lost (the answer buttons went away), never from a field.
+	// was lost (the answer buttons went away), never from a field. The question has the session look (v0.11.0
+	// CardConjugation, CardMeasure, CardTonePair, CardLookalike boards; #359): close, the progress line and the count,
+	// the drill as the accent tag, the question centred and a docked wide Next. A drill keeps its own answer check and
+	// Next, no grade row (a drill answer feeds no scheduler).
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { Button } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import { Button, IconButton, PageHead, ProgressLine, ResultHead, Row, SectionHeading, StateNote, Tag } from '#lib/ui/index.ts';
 	import { PracticeRound, type RecordAnswer } from './round.svelte';
 	import type { DrillAnswerInput, DrillDef, RoundEntry } from './types';
 
@@ -55,62 +59,129 @@
 	}
 </script>
 
-<h1>{title}</h1>
 {#if round.entries.length === 0}
-	<p>{t('practice.round.empty')}</p>
-	<Button href={backHref}>{t('practice.round.back')}</Button>
+	<PageHead title={title} back={backHref} backLabel={t('practice.round.back')} />
+	<StateNote kind="empty" title={t('practice.round.emptyTitle')} text={t('practice.round.empty')} action={{ label: t('practice.round.back'), href: backHref }} />
 {:else if round.done}
 	{@const result = round.result}
-	<section class="result" aria-labelledby="practice-result">
-		<h2 id="practice-result">{t('practice.result.title')}</h2>
-		<p role="status">{t('practice.result.score', { right: String(result.right), total: String(result.total) })}</p>
+	<div class="result">
+		<div class="back"><IconButton href={backHref} icon="back" label={t('practice.round.back')} tooltip={false} /></div>
+		<ResultHead
+			title={t('practice.result.title')}
+			line={t('practice.result.line', { drill: title, right: formatNumber(result.right), total: formatNumber(result.total) })}
+			score={{ value: result.right, max: result.total, text: t('practice.result.score', { right: String(result.right), total: String(result.total) }) }}
+		/>
 		{#if result.missed.length > 0}
-			<h3>{t('practice.result.missed')}</h3>
+			<SectionHeading id="practice-result" text={t('practice.result.missed')} />
 			<ul class="missed">
 				{#each result.missed as entry (`${entry.drill}:${entry.item.key}`)}
-					<li>{labelOf(entry)}</li>
+					<li><Row label={labelOf(entry)} sub={drills.length > 1 ? drills.find((d) => d.id === entry.drill)?.title : undefined} /></li>
 				{/each}
 			</ul>
 		{/if}
 		{#if round.notSaved}<p class="error" role="alert">{t('practice.round.notSaved')}</p>{/if}
 		<div class="actions">
-			<Button variant="primary" onclick={onAgain}>{t('practice.result.again')}</Button>
-			<Button href={backHref}>{t('practice.round.back')}</Button>
+			<Button variant="primary" wide onclick={onAgain}>{t('practice.result.again')}</Button>
+			<Button variant="plain" href={backHref}>{t('practice.round.back')}</Button>
 		</div>
-	</section>
+	</div>
 {:else if current !== null && def !== undefined}
 	{@const Question = def.question}
-	<p class="position">{t('practice.round.position', { n: String(round.position.n), of: String(round.position.of) })}</p>
-	<div class="question">
-		<Question item={current.item} answered={round.answered} onAnswer={(a) => void answer(a)} onNext={next} />
-	</div>
-	{#if round.answered}
-		<div class="actions">
-			<Button variant="primary" bind:element={nextButton} onpointerdown={keepFieldFocus} onclick={next}>
-				{round.position.n === round.position.of ? t('practice.round.finish') : t('practice.round.next')}
-			</Button>
+	<div class="drill">
+		<div class="top">
+			<IconButton href={backHref} icon="close" label={t('practice.round.back')} />
+			<div class="line">
+				<ProgressLine label={t('practice.round.position', { n: String(round.position.n), of: String(round.position.of) })} value={round.position.n - 1} max={round.position.of} />
+			</div>
+			<span class="count" aria-hidden="true">{formatNumber(round.position.n)} / {formatNumber(round.position.of)}</span>
 		</div>
-	{/if}
-	{#if round.notSaved}<p class="error" role="alert">{t('practice.round.notSaved')}</p>{/if}
+		<h1 class="kind"><Tag tone="accent">{title}</Tag></h1>
+		<p class="position visually-hidden">{t('practice.round.position', { n: String(round.position.n), of: String(round.position.of) })}</p>
+		<div class="question">
+			<Question item={current.item} answered={round.answered} onAnswer={(a) => void answer(a)} onNext={next} />
+		</div>
+		{#if round.notSaved}<p class="error" role="alert">{t('practice.round.notSaved')}</p>{/if}
+		{#if round.answered}
+			<div class="dock">
+				<Button variant="primary" wide bind:element={nextButton} onpointerdown={keepFieldFocus} onclick={next}>
+					{round.position.n === round.position.of ? t('practice.round.finish') : t('practice.round.next')}
+				</Button>
+			</div>
+		{/if}
+	</div>
 {/if}
 
 <style>
-	.position {
+	.drill {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+		max-width: 34rem;
+		min-height: calc(100dvh - 8rem);
+		margin: 0 auto;
+	}
+	.top {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
 		color: var(--readable-muted);
+	}
+	.line {
+		flex: 1;
+		min-width: 0;
+	}
+	.count {
+		min-width: 3rem;
+		text-align: end;
+		font-size: var(--font-size-s);
+		font-weight: var(--weight-bold);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+	.kind {
+		display: flex;
+		margin: 0;
+		font-size: inherit;
 	}
 	.question {
 		display: grid;
 		gap: var(--space-3);
+		justify-items: center;
 		min-width: 0;
 		overflow-wrap: anywhere;
+		text-align: center;
+	}
+	.question > :global(*) {
+		max-width: 100%;
+	}
+	.dock {
+		position: sticky;
+		bottom: 0;
+		margin-top: auto;
+		padding: var(--space-3) 0 var(--space-5);
+		background: var(--panel);
+	}
+	.result {
+		display: flex;
+		flex-direction: column;
+		min-height: calc(100dvh - 8rem);
+		max-width: 34rem;
+		margin: 0 auto;
 	}
 	.actions {
-		display: flex;
-		flex-wrap: wrap;
+		display: grid;
+		justify-items: center;
 		gap: var(--space-2);
-		margin-top: var(--space-3);
+		margin-top: auto;
+		padding-top: var(--space-4);
 	}
 	.missed {
-		overflow-wrap: anywhere;
+		list-style: none;
+		margin: 0;
+		padding: 0;
 	}
+	.error {
+		color: var(--readable-bad);
+	}
+
 </style>

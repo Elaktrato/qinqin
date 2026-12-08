@@ -2,8 +2,8 @@
 // its readings, only those the romanisation settings show (#284; kana readings of a kanji always), its meaning and its
 // example word. A kana's reading is the same kana in the other script, with its romaji where shown.
 
-import { readingLang, studyLang } from '$lib/i18n/lang';
-import type { RomanisationView } from '$lib/languages/useRomanisation';
+import { readingLang, studyLang } from '#lib/i18n/lang.ts';
+import type { RomanisationView } from '#lib/languages/useRomanisation.ts';
 import { exampleWord, type LookAlikeCharacter } from './sets';
 
 /** A piece of text with the `lang` it is read in. */

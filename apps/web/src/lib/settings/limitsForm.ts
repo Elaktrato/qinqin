@@ -1,7 +1,7 @@
 // The daily limit forms (workspace and deck): field states <-> rows. Pure.
 
-import { t } from '$lib/i18n';
-import { DEFAULT_LIMITS, MAX_LIMIT, type LimitPair } from '$lib/studycore/limits';
+import { t } from '#lib/i18n/index.ts';
+import { DEFAULT_LIMITS, MAX_LIMIT, type LimitPair } from '#lib/studycore/limits.ts';
 
 export type FieldMode = 'workspace' | 'value' | 'unlimited';
 

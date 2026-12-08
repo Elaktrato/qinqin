@@ -4,7 +4,7 @@
 
 import { test as base, expect, type Page } from '@playwright/test';
 import { randomBytes } from 'node:crypto';
-import { Api, login } from './api';
+import { Api, login, sessionState } from './api';
 import { ADMIN } from './build';
 import { startServer, type RunningServer } from './server';
 
@@ -16,6 +16,8 @@ export interface Learner {
 	workspaces: Record<string, number>;
 	/** The id of the entry written `written` in `language` (exact match). */
 	entryId: (language: string, written: string) => Promise<number>;
+	/** The browser's own session of this learner (#377: the cookie and the session key), apart from `api`'s. */
+	browserState: Awaited<ReturnType<typeof sessionState>>;
 }
 
 interface WorkerFixtures {
@@ -70,7 +72,8 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
 			if (!hit) throw new Error(`no ${language} entry ${written} in the fixture packs`);
 			return hit.id;
 		};
-		await use({ username, password, api, workspaces, entryId });
+		const browserState = await sessionState(server.url, username, password);
+		await use({ username, password, api, workspaces, entryId, browserState });
 	},
 	storageState: async ({ signedIn, learner, baseURL }, use) => {
 		await use(signedIn ? signedInState(baseURL!, learner) : { cookies: [], origins: [] });
@@ -116,13 +119,11 @@ const CSP_CONSOLE = /Content Security Policy|Trusted ?Type|Permissions-Policy|pe
 const NOT_LOOPBACK = /^https?:\/\/(?!(127\.0\.0\.1|localhost|\[::1\])(:\d+)?\/)/;
 
 /**
- * The browser storage of a signed-in learner: only the session token, under
- * the app's key (`TOKEN_KEY` in apps/web/src/lib/api/client.ts; that module
- * cannot be imported here without the app's runtime, so the key is repeated
- * in this one place).
+ * The browser storage of a signed-in learner: the session cookie and the session key (#377), a session of its own
+ * (the learner's `api` token keeps working whatever the browser does).
  */
-export function signedInState(origin: string, learner: Learner) {
-	return { cookies: [], origins: [{ origin, localStorage: [{ name: 'qinqin.token', value: learner.api.token }] }] };
+export function signedInState(_origin: string, learner: Learner) {
+	return learner.browserState;
 }
 
 export { expect };

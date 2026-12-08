@@ -3,9 +3,9 @@
 // (`toneVerdict`, the tone contract's sandhi rules and the workspace's "Grade spoken tones"); both tones right is
 // Good, anything wrong Again.
 
-import { parseTypedTones } from '$lib/exercises/tonePairs';
-import { cleanReadings, pinyinReadings, tonePadLabels, toneVerdict, type Tone, type ToneVerdict } from '$lib/exercises/tones';
-import type { ReviewGrade } from '$lib/studycore/types';
+import { parseTypedTones } from '#lib/exercises/tonePairs.ts';
+import { cleanReadings, pinyinReadings, tonePadLabels, toneVerdict, type Tone, type ToneVerdict } from '#lib/exercises/tones.ts';
+import type { ReviewGrade } from '#lib/studycore/types.ts';
 import type { PairWord } from './words';
 
 /** The drill's one mode: see (or hear) the word, mark both tones. */

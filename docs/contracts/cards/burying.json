@@ -52,7 +52,8 @@
         "reverse:1",
         "cloze:1",
         "listening:1",
-        "dictation:1"
+        "dictation:1",
+        "speaking:1"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"
@@ -107,7 +108,8 @@
         "reverse:1",
         "cloze:1",
         "listening:1",
-        "dictation:1"
+        "dictation:1",
+        "speaking:1"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"
@@ -169,7 +171,8 @@
         "cloze:1",
         "read:1",
         "listening:1",
-        "dictation:1"
+        "dictation:1",
+        "speaking:1"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"
@@ -231,7 +234,8 @@
         "reverse:1",
         "read:1",
         "listening:1",
-        "dictation:1"
+        "dictation:1",
+        "speaking:1"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"
@@ -279,7 +283,8 @@
         "reverse:1",
         "cloze:1",
         "listening:1",
-        "dictation:1"
+        "dictation:1",
+        "speaking:1"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"
@@ -432,7 +437,8 @@
         "reverse:1",
         "cloze:1",
         "listening:1",
-        "dictation:1"
+        "dictation:1",
+        "speaking:1"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"
@@ -466,7 +472,8 @@
         "reverse:1",
         "cloze:1",
         "listening:1",
-        "dictation:1"
+        "dictation:1",
+        "speaking:1"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"
@@ -493,7 +500,8 @@
         "reverse:1",
         "cloze:1",
         "listening:1",
-        "dictation:1"
+        "dictation:1",
+        "speaking:1"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"
@@ -537,7 +545,8 @@
         "reverse:9",
         "cloze:9",
         "read:9",
-        "dictation:9"
+        "dictation:9",
+        "speaking:9"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"
@@ -571,7 +580,8 @@
         "reverse:8",
         "cloze:8",
         "listening:8",
-        "dictation:8"
+        "dictation:8",
+        "speaking:8"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"
@@ -615,7 +625,8 @@
         "reverse:7",
         "cloze:7",
         "read:7",
-        "listening:7"
+        "listening:7",
+        "speaking:7"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"
@@ -649,7 +660,88 @@
         "reverse:6",
         "cloze:6",
         "listening:6",
-        "dictation:6"
+        "dictation:6",
+        "speaking:6"
+      ],
+      "now": "2026-03-10T12:00:00Z",
+      "today": "2026-03-10"
+    },
+    {
+      "name": "speaking (#136) is opt-in: its answer buries every sibling, a dictation card too",
+      "cards": [
+        {
+          "id": "c-vocab-5",
+          "kind": "vocab",
+          "entryId": 5
+        },
+        {
+          "id": "c-dictation-5",
+          "kind": "dictation",
+          "entryId": 5
+        },
+        {
+          "id": "c-speaking-5",
+          "kind": "speaking",
+          "entryId": 5
+        }
+      ],
+      "reviews": [
+        {
+          "cardId": "c-speaking-5",
+          "ts": "2026-03-10T09:00:00Z",
+          "day": "2026-03-10",
+          "grade": 3
+        }
+      ],
+      "buriedCardIds": [
+        "c-vocab-5",
+        "c-dictation-5"
+      ],
+      "buriedKeys": [
+        "vocab:5",
+        "sentence:5",
+        "writing:5",
+        "tone:5",
+        "reverse:5",
+        "cloze:5",
+        "read:5",
+        "listening:5",
+        "dictation:5"
+      ],
+      "now": "2026-03-10T12:00:00Z",
+      "today": "2026-03-10"
+    },
+    {
+      "name": "a vocab answer buries the speaking card (#136) and its virtual key",
+      "cards": [
+        {
+          "id": "c-vocab-4",
+          "kind": "vocab",
+          "entryId": 4
+        },
+        {
+          "id": "c-speaking-4",
+          "kind": "speaking",
+          "entryId": 4
+        }
+      ],
+      "reviews": [
+        {
+          "cardId": "c-vocab-4",
+          "ts": "2026-03-10T09:00:00Z",
+          "day": "2026-03-10",
+          "grade": 3
+        }
+      ],
+      "buriedCardIds": [
+        "c-speaking-4"
+      ],
+      "buriedKeys": [
+        "reverse:4",
+        "cloze:4",
+        "listening:4",
+        "dictation:4",
+        "speaking:4"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"

@@ -1,7 +1,7 @@
 // The permission keys and the rule (#319, docs/contracts/group-permissions/keys.json and resolve.json; Go:
 // internal/permissions). The web uses the rule only to explain a view; the server decides.
-import type { PermissionDecision, PermissionKey, PermissionValue } from '$lib/api/permissions';
-import type { MessageKey } from '$lib/i18n';
+import type { PermissionDecision, PermissionKey, PermissionValue } from '#lib/api/permissions.ts';
+import type { MessageKey } from '#lib/i18n/index.ts';
 
 /** The shipped keys in display order. */
 export const PERMISSION_KEYS: readonly PermissionKey[] = [
