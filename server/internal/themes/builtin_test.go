@@ -268,6 +268,33 @@ func TestBuiltinStageAndChartTokens(t *testing.T) {
 	}
 }
 
+// The floating layer's edge: on every built-in dark theme at least 3:1 on
+// panel, raised and chrome (WCAG 1.4.11, a menu or popup stands apart where
+// the float shadow does not show) and never the text fallback; on a light
+// theme the hairline it always had.
+func TestBuiltinFloatEdge(t *testing.T) {
+	for _, p := range Builtin() {
+		for _, th := range p.Themes {
+			d := Derive(th, "")
+			if th.Scheme == "light" {
+				if d.FloatEdge != d.Hair {
+					t.Errorf("%s: float edge %s, want the hair %s", th.ID, d.FloatEdge, d.Hair)
+				}
+				continue
+			}
+			// The high-contrast dark theme's line is its text colour: that is line kept, not the fallback.
+			if d.FloatEdge == th.Colors.Text && th.Colors.Line != th.Colors.Text {
+				t.Errorf("%s: float edge fell back to text", th.ID)
+			}
+			for _, s := range []string{th.Colors.Panel, th.Colors.Raised, th.Colors.Chrome} {
+				if r := Ratio(d.FloatEdge, s); r < MinGraph {
+					t.Errorf("%s: float edge %s is %.2f:1 on %s", th.ID, d.FloatEdge, r, s)
+				}
+			}
+		}
+	}
+}
+
 // Solarized Light and Dark left the built-in themes (2026-12-06, owner: a
 // built-in theme that fails a required contrast pair goes): the initial on a
 // face stayed below 4.5:1 on its tints. The ids are not reserved (README,

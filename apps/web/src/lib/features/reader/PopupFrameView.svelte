@@ -162,8 +162,8 @@
 
 <style>
 	/* The lookup popup (design §9 "Reader"; AddonFrame board, #362 part 2): a floating card below the word
-	   (placePopup; above only when there is no room below), 18px corners and the float shadow, no outline;
-	   entries separated by hairlines. The same card on a web page (the add-on) and on a wide reader. */
+	   (placePopup; above only when there is no room below), 18px corners and the float shadow, no outline
+	   on a light theme (the floating layer's edge on a dark one); entries separated by hairlines. The same card on a web page (the add-on) and on a wide reader. */
 	.popup {
 		position: fixed;
 		width: 18.75rem;
@@ -180,6 +180,12 @@
 		font-size: var(--font-size-s);
 		line-height: var(--line-body);
 		animation: popup-in var(--motion-fast) var(--ease-standard);
+	}
+
+	/* A dark theme: the float shadow does not show on a dark page, so the card takes the floating layer's edge
+	   (--float-edge, at least 3:1 on panel, raised and chrome). A light theme keeps the card without an outline. */
+	:global([data-scheme='dark']) .popup {
+		border-color: var(--float-edge);
 	}
 
 	@keyframes popup-in {
