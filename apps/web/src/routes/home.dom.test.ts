@@ -81,7 +81,7 @@ describe('home milestones', () => {
 	it('shows the card for the log families above the widgets', async () => {
 		render(Page, { context: ctx.context });
 		await waitFor(() => expect(cardHeading()).toBeTruthy());
-		expect(loadMilestones).toHaveBeenCalledWith(expect.anything(), 1, { scope: 'home', language: 'zh', states: expect.anything() });
+		expect(loadMilestones).toHaveBeenCalledWith(expect.anything(), 1, { scope: 'home', language: 'zh', states: expect.anything(), hiddenAt: null });
 		expect(screen.getByText(/^100 reviews, reached/)).toBeTruthy();
 	});
 
@@ -139,7 +139,7 @@ describe('home milestones', () => {
 		await tick();
 		select(2);
 		await waitFor(() => expect(screen.getByText(/^from workspace 2, reached/)).toBeTruthy());
-		expect(loadMilestones).toHaveBeenLastCalledWith(expect.anything(), 2, { scope: 'home', language: 'zh', states: expect.anything() });
+		expect(loadMilestones).toHaveBeenLastCalledWith(expect.anything(), 2, { scope: 'home', language: 'zh', states: expect.anything(), hiddenAt: null });
 		first.resolve(milestones('from workspace 1'));
 		await tick();
 		await Promise.resolve();
