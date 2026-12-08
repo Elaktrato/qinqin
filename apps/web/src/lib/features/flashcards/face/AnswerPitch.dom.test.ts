@@ -54,7 +54,7 @@ describe('pitch-accent lines on a card (#281)', () => {
 		setup(true);
 		const img = await screen.findByRole('img', { name: 'Pitch of ねこ: atamadaka, drops after mora 1' });
 		expect(img.closest('section')?.getAttribute('aria-labelledby')).toBeTruthy();
-		expect(screen.getByText('Pitch accent: UniDic accent types, BSD-3-Clause')).toBeTruthy();
+		expect(screen.getByText('Pitch accent from UniDic accent types (BSD-3-Clause)')).toBeTruthy();
 	});
 
 	it('draws nothing before the answer is shown', async () => {

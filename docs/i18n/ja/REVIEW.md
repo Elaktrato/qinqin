@@ -1481,3 +1481,10 @@ has reviewed this string.** Applied:
 - Both: 「この級の内容は…」 instead of the draft 「この級は…」 (the draft reads as if the level itself was added; 「の内容」
   covers words and characters).
 - R1 only, taken: 「マイデッキ」 as on the add button. Result: 「この級の内容はすべてマイデッキに追加済みです。」
+## Pitch-accent credit worded as a credit (2026-12-08, #504)
+1 key re-read (`study.aids.pitch.credit`, the small grey source credit under the pitch-accent lines on the entry page,
+the card answer and the reader popup; English and German changed from "label: value" because they read as the accent's
+value), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with the places and
+the app's other 「出典：…」 credits described. **Agent reviews only; no person has reviewed this string.** Applied:
+- OK from both, kept unchanged: 「アクセント出典：{name}（{license}）」 (built like 画像出典; 出典 before the colon makes
+  it read as a source, not as the accent; 全角括弧 as in the Wiktionary credit).

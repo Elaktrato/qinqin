@@ -7070,7 +7070,7 @@
 	"study.aids.diagram.role.topic": "Thema",
 	"study.aids.diagram.showText": "Als Text anzeigen",
 	"study.aids.diagram.title": "Satzglieder",
-	"study.aids.pitch.credit": "Tonhöhenakzent: {name}, {license}",
+	"study.aids.pitch.credit": "Tonhöhenakzent aus {name} ({license})",
 	"study.aids.pitch.dropAfter": "fällt nach More {n}",
 	"study.aids.pitch.kind.atamadaka": "Atamadaka",
 	"study.aids.pitch.kind.heiban": "Heiban",

@@ -2698,7 +2698,7 @@
 	"stats.tabs.goals": "Progress view tab: the daily goals and the exam target.",
 	"stats.tabsLabel": "Accessible name of the row of view tabs on Progress (Overview, Characters, Forecast).",
 	"stats.week.title": "Title of the page with the summary of one study week, reached from Progress.",
-	"study.aids.pitch.credit": "Credit line under Japanese pitch-accent lines (#281). {name} is the pitch pack's name (e.g. \"UniDic accent types\"), {license} its licence (e.g. \"BSD-3-Clause\").",
+	"study.aids.pitch.credit": "Small source credit under Japanese pitch-accent lines (#281). It must read as a credit, not as the accent's value (#504): no \"label: value\" form. {name} is the pitch pack's name (e.g. \"UniDic accent types\"), {license} its licence (e.g. \"BSD-3-Clause\").",
 	"study.aids.pitch.dropAfter": "Part of the screen-reader name of a pitch-accent line: the pitch falls after the n-th mora (the n-th kana unit) of the word. {n} is a number from 1.",
 	"study.aids.pitch.kind.heiban": "The Japanese pitch-accent type 平板 (flat, no fall), named as the term learners meet in textbooks. The kind names are interface terms, not a romanisation of the word.",
 	"study.aids.pitch.name": "Screen-reader name of one pitch-accent line (#281). {reading} is the word's reading in kana, {kind} one of study.aids.pitch.kind.*, {drop} study.aids.pitch.noDrop or study.aids.pitch.dropAfter.",

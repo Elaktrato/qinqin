@@ -1501,3 +1501,10 @@ tools) with the page and its buttons („Zu meinen Decks hinzufügen“, „Dies
 only; no person has reviewed this string.** Applied:
 - OK from both, as drafted: „Alles aus dieser Stufe ist schon in deinen Decks.“ („Stufe“ as in „Diese Stufe lernen“;
   „schon“ fits the du tone).
+## Pitch-accent credit worded as a credit (2026-12-08, #504)
+1 changed key (`study.aids.pitch.credit`, the small grey source credit under the pitch-accent lines on the entry page,
+the card answer and the reader popup; the old „Tonhöhenakzent: {name}, {license}“ read like a label and its value),
+read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with the places and the app's
+other „Aus …“ credits described. **Agent reviews only; no person has reviewed this string.** Applied:
+- OK from both, as drafted: „Tonhöhenakzent aus {name} ({license})“ (no colon, so no label and value; „aus“ as in
+  the other credits). R1's „laut {name}“ and R2's „nach {name}“ considered and set aside by both for „aus“.

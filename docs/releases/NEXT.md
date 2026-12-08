@@ -22,6 +22,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   once ("≈ N5", not "≈ N5 · ≈ N5"); the course page's koi swim in their own band at the end of the page instead of
   behind its text; and a level deck whose words are all in your decks makes Study this level the main button and
   says so.
+- **The pitch-accent credit read like the accent (#504).** The small line under the pitch-accent lines said "Pitch
+  accent: UniDic accent types, BSD-3-Clause", as if that were the word's accent. It now reads as a credit, "Pitch
+  accent from UniDic accent types (BSD-3-Clause)", in smaller, quieter type (German „Tonhöhenakzent aus …“; the
+  Japanese 「アクセント出典：…」 already read as a credit).
 
 ## Upgrading
 
