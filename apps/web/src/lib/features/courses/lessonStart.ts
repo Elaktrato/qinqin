@@ -5,15 +5,14 @@ import type { Step, WordInfo } from './flow';
 
 export type LessonPart = 'meet' | 'characters' | 'scripts' | 'grammar' | 'read' | 'say' | 'practise';
 
-const PART: Record<Step['kind'], LessonPart | null> = {
+const PART: Record<Step['kind'], LessonPart> = {
 	intro: 'meet',
 	character: 'characters',
 	scripts: 'scripts',
 	grammar: 'grammar',
 	reading: 'read',
 	say: 'say',
-	question: 'practise',
-	note: null
+	question: 'practise'
 };
 
 /** lessonParts: each part of the run once, in the order of its first step, with its number of steps. */
@@ -21,7 +20,6 @@ export function lessonParts(steps: readonly Step[]): { part: LessonPart; count: 
 	const out: { part: LessonPart; count: number }[] = [];
 	for (const step of steps) {
 		const part = PART[step.kind];
-		if (part === null) continue;
 		const seen = out.find((p) => p.part === part);
 		if (seen) seen.count += 1;
 		else out.push({ part, count: 1 });

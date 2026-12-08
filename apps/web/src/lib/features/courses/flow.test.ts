@@ -77,9 +77,12 @@ describe('lesson flows (#222)', () => {
 		expect(qs.every((q) => q.word === '学习')).toBe(true);
 	});
 
-	it('listening needs a voice and words; speaking says each word; a unit without words gets a note', () => {
-		expect(buildLessonFlow({ ...base, unit: 'sounds', lesson: { id: 'listening', kind: 'listening' } })!.steps).toEqual([{ kind: 'note', note: 'noWords' }]);
-		expect(buildLessonFlow({ ...base, unit: 'hello', lesson: { id: 'listening', kind: 'listening' } })!.steps).toEqual([{ kind: 'note', note: 'noVoice' }]);
+	it('listening needs a voice and words; speaking says each word; with nothing to practise a lesson has no step (#488)', () => {
+		expect(buildLessonFlow({ ...base, unit: 'sounds', lesson: { id: 'listening', kind: 'listening' } })!.steps).toEqual([]);
+		expect(buildLessonFlow({ ...base, voice: true, unit: 'sounds', lesson: { id: 'listening', kind: 'listening' } })!.steps).toEqual([]);
+		expect(buildLessonFlow({ ...base, unit: 'hello', lesson: { id: 'listening', kind: 'listening' } })!.steps).toEqual([]);
+		expect(buildLessonFlow({ ...base, unit: 'sounds', lesson: { id: 'speaking', kind: 'speaking' } })!.steps).toEqual([]);
+		expect(buildLessonFlow({ ...base, unit: 'sounds', lesson: { id: 'practice', kind: 'practice' } })!.steps).toEqual([]);
 		const listening = buildLessonFlow({ ...base, voice: true, unit: 'hello', lesson: { id: 'listening', kind: 'listening' } })!;
 		expect(questions(listening.steps).map((q) => q.type)).toEqual(['listen', 'listen']);
 		const speaking = buildLessonFlow({ ...base, unit: 'hello', lesson: { id: 'speaking', kind: 'speaking' } })!;

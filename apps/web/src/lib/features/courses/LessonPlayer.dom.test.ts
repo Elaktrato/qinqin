@@ -17,6 +17,7 @@ vi.mock('./lessonData', async (importOriginal) => ({
 	loadGrammarItems: vi.fn(async () => new Map())
 }));
 
+import { goto } from '$app/navigation';
 import { course, courses } from '#lib/api/courses.ts';
 import type { StudyEventBody } from '#lib/api/types.ts';
 import { loadStudyHistory } from '#lib/studycore/data.ts';
@@ -213,5 +214,50 @@ describe('the lesson player (#222)', () => {
 			{ kind: 'placement', course: 'zh-test', section: 'start' }
 		]);
 		expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull();
+	});
+});
+
+describe('no empty lesson (#488)', () => {
+	const ev = (id: string, unit: string, lesson: string) => ({
+		id,
+		workspaceId: 7,
+		device: 'web' as const,
+		ts: `2026-12-08T08:00:0${id}Z`,
+		type: 'course',
+		payload: { kind: 'lesson-finished', course: 'zh-test', unit, lesson, score: 1, total: 1, words: [] }
+	});
+	const testPassed = { id: '0', workspaceId: 7, device: 'web' as const, ts: '2026-12-08T07:59:00Z', type: 'course', payload: { kind: 'unit-test', course: 'zh-test', unit: 'hello', score: 1, total: 1, passed: true, early: false } };
+
+	function withListening() {
+		const c = testCourse();
+		const study = c.sections[1].units[1];
+		study.focus = 'listening';
+		study.test = false;
+		study.lessons.push({ id: 'listening', kind: 'listening' });
+		return c;
+	}
+
+	it('a link to a listening lesson with no voice moves on to the next step, recording nothing', async () => {
+		vi.mocked(course).mockResolvedValue(withListening());
+		vi.mocked(loadStudyHistory).mockResolvedValue(history({ courseEvents: [testPassed, ev('1', 'study', 'words-1')] }));
+		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'study', lesson: 'listening' } }, context: ctx.context });
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/courses/play/zh-test/study/practice', { replace: true }));
+		expect(recorded).toEqual([]);
+		expect(screen.queryByText(/nothing to practise/i)).toBeNull();
+		expect(screen.queryByText('This lesson is not in the course any more.')).toBeNull();
+	});
+
+	it('a link to the start unit with nothing to practise moves on to where the path starts', async () => {
+		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'sounds', lesson: 'listening' } }, context: ctx.context });
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/courses/play/zh-test/hello/script', { replace: true }));
+		expect(recorded).toEqual([]);
+	});
+
+	it('a lesson whose words have nothing to ask goes back to the course rather than to itself', async () => {
+		vi.mocked(loadWordInfo).mockImplementation(async (words) => new Map(words.map((w) => [w.key, { key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: null }])));
+		vi.mocked(loadStudyHistory).mockResolvedValue(history({ courseEvents: [ev('1', 'hello', 'script'), ev('2', 'hello', 'words-1'), ev('3', 'hello', 'grammar-shi')] }));
+		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'practice' } }, context: ctx.context });
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/courses', { replace: true }));
+		expect(recorded).toEqual([]);
 	});
 });

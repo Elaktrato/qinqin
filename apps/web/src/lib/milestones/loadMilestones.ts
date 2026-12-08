@@ -12,7 +12,7 @@ import { fetchSchemeCharacters, getSchemeEntries, getSchemes } from '#lib/api/sc
 import type { CharRow } from '#lib/api/types.ts';
 
 import { COURSES_ID, FLASHCARDS_ID, JOURNAL_ID, READER_ID, featureEnabled } from '#lib/features/index.ts';
-import { workspaceCourse } from '#lib/features/courses/courseData.ts';
+import { shownWorkspaceCourse } from '#lib/features/courses/shown.ts';
 import { levelDecks, levelItems, ownedLevelDeckId } from '#lib/features/flashcards/decks/systemDecks.ts';
 import { usesHan } from '#lib/languages/index.ts';
 import type { FeatureSwitchesValue } from '#lib/features/switches.svelte.ts';
@@ -237,7 +237,7 @@ export async function loadMilestones(
 			reached = [...reached, ...replayed].sort((a, b) => a.at - b.at);
 		}
 		if (courseFamilies(families).size > 0 && data.courseEvents.length > 0) {
-			const course = await workspaceCourse(session, { id: workspaceId, language: opts.language });
+			const course = await shownWorkspaceCourse(session, { id: workspaceId, language: opts.language });
 			if (course !== null) {
 				names = new Map([...names, ...courseNames(course, getLanguage())]);
 				reached = [...reached, ...reachedFromCourse(course, data.courseEvents, day, now)].sort((a, b) => a.at - b.at);
