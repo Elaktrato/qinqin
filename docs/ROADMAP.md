@@ -7,9 +7,9 @@ group issues by release, labels by area (`backend`, `web`, `mobile`, `flashcards
 
 ## Shipped
 
-- **v0.11.0** (to be released) — the phone-first redesign (five places, the Day and Night themes, a shared component
-  library), speaking and sound, pitch accent, Anki import, profiles, a notifications inbox and a Server admin area
-  ([notes](releases/v0.11.0.md)).
+- **v0.11.0** — the phone-first redesign (five places, the Day and Night themes, a shared component
+  library), speaking and sound, pitch accent, Anki import, profiles, a notifications inbox, a Server admin area and
+  offline dictionaries and cards ([notes](releases/v0.11.0.md)).
 - **v0.10.1** — the v0.10.0 content with the release build fixed; the first published release of the v0.10 line
   ([notes](releases/v0.10.1.md)).
 - **v0.10.0** — learning together (groups, friends, shared decks, journals, books and mnemonics, corrections, classes,
