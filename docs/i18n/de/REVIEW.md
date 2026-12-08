@@ -1501,3 +1501,20 @@ tools) with the page and its buttons („Zu meinen Decks hinzufügen“, „Dies
 only; no person has reviewed this string.** Applied:
 - OK from both, as drafted: „Alles aus dieser Stufe ist schon in deinen Decks.“ („Stufe“ as in „Diese Stufe lernen“;
   „schon“ fits the du tone).
+## Say it: the sound waves side by side (2026-12-08, #492)
+17 keys (`study.speaking.slide.*`: the button under the pitch lines, the two tabs, the track labels, the slider's name
+and value texts, Align and Play both, the announcement after Align), read by two native-German teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with the view described (model on top, the learner's take below and draggable,
+the existing „Vorlage abspielen“, „Deine Aufnahme abspielen“ beside the new buttons). **Agent reviews only; no person
+has reviewed these strings.** Applied:
+- Both: `group` „Vorlage und deine Aufnahme im Vergleich“ (the tracks are stacked, „nebeneinander“ means left and
+  right); `overlay` „Tonhöhen übereinander“ (plural, two lines); `hint` „Zieh deine Aufnahme nach links oder rechts …“
+  („zur Seite ziehen“ reads as pushing it out of the way); `even` „Gleichzeitig mit der Vorlage“ („Beginnt mit der
+  Vorlage“ is ambiguous); `aligned` „Bestmöglich ausgerichtet: {position}“ (the draft was stiff, with the wrong
+  preposition).
+- R2 only, taken: `open` „Schallwellen vergleichen“ and `modelWave` „Schallwelle der Vorlage“ (the standard word; R1
+  kept „Klangwelle“); `playBoth` „Beide zusammen abspielen“ (plain „Beide abspielen“ could mean one after the other;
+  the Japanese reviewers said the same, and English became „Play both together“); `later`/`earlier` with „Sekunden“
+  instead of „s“ (a screen reader may read „s“ as a letter; English now says „seconds“ too).
+- Not taken: R1's lower-case after the colon in `aligned` (the line is only announced, never shown).
+- `view`, `waves`, `pitch`, `model`, `take`, `position`, `align` OK from both, as drafted.

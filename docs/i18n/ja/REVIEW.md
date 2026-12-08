@@ -1481,3 +1481,19 @@ has reviewed this string.** Applied:
 - Both: 「この級の内容は…」 instead of the draft 「この級は…」 (the draft reads as if the level itself was added; 「の内容」
   covers words and characters).
 - R1 only, taken: 「マイデッキ」 as on the add button. Result: 「この級の内容はすべてマイデッキに追加済みです。」
+## Say it: the sound waves side by side (2026-12-08, #492)
+17 keys (`study.speaking.slide.*`: the button under the pitch lines, the two tabs, the track labels, the slider's name
+and value texts, Align and Play both, the announcement after Align), read by two native-Japanese teacher agents (R1,
+R2, `claude -p --effort high`, no tools) with the view described (model on top, the learner's take below and
+draggable, the existing 「お手本を再生」, 「自分の録音を再生」 and 「お手本と自分の録音の音の高さ」 beside it).
+**Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: 「音の高さ」 for pitch, as the app already says (`pitch` 「音の高さの線」, `overlay` with 音の高さ); `open` with
+  見比べる (pairs with 「発音して聞き比べ」); `align` 「自動で合わせる」 (plain 合わせる is lining up by hand, as in
+  the hint); `playBoth` 「両方を同時に再生」; `later` 「お手本より{seconds}秒遅れて開始」, `earlier` 「…秒早く開始」,
+  `even` 「お手本と同時に開始」 (遅い alone can mean speaking slowly; the three values end alike); `hint` as one way
+  to the goal, two means (R1's 「自分の録音を左右にドラッグするか矢印キーで動かして、お手本に合わせてください。」).
+- R1 taken: `open` 「音の波形を見比べる」 (R2 dropped 音の); `overlay` 「音の高さを重ねて表示」 (R2: 「音の高さ」, which
+  loses the overlay); `aligned` 「最適な位置に合わせました：{position}」 (R2's 「いちばん合う位置に移動しました」 not
+  taken; both avoid the repeated 合う/合わせる).
+- R2 taken: `view` 「表示方法」 (R1: 「表示の切り替え」; both: 「表示」 alone is vague as a tab list's name).
+- `group`, `waves`, `model`, `take`, `modelWave`, `position` OK from both, as drafted.

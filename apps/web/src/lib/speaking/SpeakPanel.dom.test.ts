@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/svelte';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import SpeakPanel from './SpeakPanel.svelte';
 import { createAnalyser } from './worker';
 import type { MicrophoneState } from './microphone';
@@ -75,6 +75,9 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 	});
 
 	it('compares with a model clip: both lines', async () => {
+		// jsdom draws no canvas: the side-by-side view skips its drawing.
+		const canvas = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+		onTestFinished(() => canvas.mockRestore());
 		const model = word(level(0.3));
 		const decode = vi.fn(async () => ({ samples: model.slice(), sampleRate: RATE }));
 		const loadModel = vi.fn(async () => new Blob(['clip']));
@@ -83,6 +86,23 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
 		expect(await screen.findByRole('img', { name: 'Pitch of the model and of your recording' })).not.toBeNull();
 		expect(loadModel).toHaveBeenCalledTimes(1);
+		// The side-by-side waves (#492) are offered, collapsed; opened, they stay open for the next take.
+		const open = screen.getByRole('button', { name: 'Compare the sound waves' });
+		expect(open.getAttribute('aria-expanded')).toBe('false');
+		await fireEvent.click(open);
+		expect(screen.getByRole('slider', { name: 'Position of your recording' })).not.toBeNull();
+		await fireEvent.click(screen.getByRole('button', { name: 'Record again' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
+		await waitFor(() => expect(screen.getByRole('slider', { name: 'Position of your recording' })).not.toBeNull());
+		expect(loadModel).toHaveBeenCalledTimes(1);
+	});
+
+	it('offers no side-by-side waves without a model clip (a device voice cannot be drawn)', async () => {
+		setup({ samples: word(level(0.3)), sampleRate: RATE });
+		await fireEvent.click(screen.getByRole('button', { name: 'Record' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
+		await screen.findByRole('img', { name: 'Pitch of your recording' });
+		expect(screen.queryByRole('button', { name: 'Compare the sound waves' })).toBeNull();
 	});
 
 	it('shows a refused microphone as a state and stays usable', async () => {

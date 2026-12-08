@@ -53,6 +53,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the list or the empty state, and the grammar page's tab title is in the interface language ("Grammatik · qinqin").
 ## Changes
 
+- **Say it: compare the sound waves (#492).** After a take, where there is a model recording, "Compare the sound
+  waves" opens the model's sound wave above yours on one time line, each with its pitch line (or both pitch lines on
+  top of each other, "Pitch on top"). Drag your recording sideways to line it up, or move it with the arrow keys
+  (10 ms a step, the position read out); Align snaps it to the analysis's best match as a start. Play the model, your
+  recording, or both lined up. On the speaking cards and everywhere Say it appears (entry page, vocab answer, reader,
+  grammar examples); everything stays on the device and nothing is kept beyond Keep my recordings. A device voice
+  cannot be drawn, so the view needs a model recording.
 - **Grammar list:** each lesson row is stacked — the pattern, its meaning under it, then the quieter "same point as" note —
   so every row starts at the same edge on a phone. A check at the end of the row marks the lessons you have finished
   (a practice run, not just opening the lesson); screen readers hear it as "Done". (#491)

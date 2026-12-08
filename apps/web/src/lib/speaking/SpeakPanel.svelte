@@ -3,6 +3,8 @@
 	// lines with one line of advice (#213 stages 1 and 2, on the device). The microphone is asked for only when Record
 	// is first pressed and is released as soon as a take ends. A take lives in memory (an object URL for playback) and
 	// is dropped when the panel goes; the caller may keep it (`onTake`, Keep my recordings). Nothing is sent anywhere.
+	// With a model clip, the two sound waves can be opened side by side and slid over each other (SlideCompare, #492);
+	// they live in memory with the take and go with the panel.
 	import { onDestroy, untrack } from 'svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import { t } from '#lib/i18n/index.ts';
@@ -16,6 +18,9 @@
 		type TakeOutcome
 	} from '#lib/features/flashcards/cards/speaking.ts';
 	import PitchLines from './PitchLines.svelte';
+	import SlideCompare from './SlideCompare.svelte';
+	import type { SlidePlayer } from './slidePlayer';
+	import type { Waveform } from './waveform';
 	import { compareContours, type LinePoint } from './compare';
 	import type { Contour } from './contour';
 	import { expectedTones, judgeTones } from './mandarin';
@@ -54,6 +59,7 @@
 		analyser?: PitchAnalyser;
 		decode?: (blob: Blob) => Promise<{ samples: Float32Array; sampleRate: number }>;
 		playTake?: (url: string) => void;
+		slidePlayer?: SlidePlayer;
 	}
 
 	let {
@@ -72,7 +78,8 @@
 		microphone,
 		analyser,
 		decode = decodeTake,
-		playTake
+		playTake,
+		slidePlayer
 	}: Props = $props();
 
 	const uid = $props.id();
@@ -87,7 +94,21 @@
 	let earlierUrl: string | null = null;
 	let audio: HTMLAudioElement | null = null;
 	let ownAnalyser: PitchAnalyser | null = null;
-	let modelContour: Promise<Contour | null> | null = null;
+	let theModelClip: Promise<ModelClip | null> | null = null;
+	// Opened once, the side-by-side view stays open for the next take.
+	let slideOpen = $state(false);
+	let slide = $state<{
+		model: { wave: Waveform; contour: Contour };
+		take: { wave: Waveform; contour: Contour };
+		suggested: number;
+		sources: { model: Blob; take: Blob };
+	} | null>(null);
+
+	interface ModelClip {
+		blob: Blob;
+		contour: Contour;
+		wave: Waveform;
+	}
 
 	const feedback = $derived(speakingFeedback({ language, model, readings, accents: accents.length }));
 	// Before a take: how to go about it; while a take is analysed: nothing; then what the analysis found.
@@ -160,32 +181,41 @@
 		return c.points.map((p) => ({ time: p.time - c.start, st: p.st }));
 	}
 
-	async function theModel(a: PitchAnalyser): Promise<Contour | null> {
+	async function theModel(a: PitchAnalyser): Promise<ModelClip | null> {
 		if (feedback.compare !== 'model' || !loadModel) return null;
-		modelContour ??= (async () => {
+		theModelClip ??= (async () => {
 			try {
 				const blob = await loadModel();
 				if (!blob) return null;
 				const { samples, sampleRate } = await decode(blob);
-				return (await a.analyse(samples, sampleRate)).contour;
+				const analysis = await a.analyse(samples, sampleRate);
+				return { blob, contour: analysis.contour, wave: analysis.waveform };
 			} catch {
 				return null;
 			}
 		})();
-		return modelContour;
+		return theModelClip;
 	}
 
-	async function judge(samples: Float32Array, sampleRate: number): Promise<void> {
+	async function judge(samples: Float32Array, sampleRate: number, blob: Blob): Promise<void> {
 		busy = true;
 		try {
 			const a = analyserOf();
-			const take = (await a.analyse(samples, sampleRate)).contour;
-			const ref = await theModel(a);
+			const analysis = await a.analyse(samples, sampleRate);
+			const take = analysis.contour;
+			const clip = await theModel(a);
+			const ref = clip?.contour ?? null;
 			const next: TakeOutcome = { failed: false };
-			if (ref) {
+			if (clip && ref) {
 				const c = compareContours(ref, take);
 				next.comparison = { sure: c.sure };
 				lines = { learner: c.learner, model: c.model };
+				slide = {
+					model: { wave: clip.wave, contour: ref },
+					take: { wave: analysis.waveform, contour: take },
+					suggested: c.offset,
+					sources: { model: clip.blob, take: blob }
+				};
 			} else {
 				lines = { learner: line(take), model: null };
 			}
@@ -197,6 +227,7 @@
 		} catch {
 			outcome = { failed: true };
 			lines = null;
+			slide = null;
 		} finally {
 			busy = false;
 		}
@@ -216,8 +247,9 @@
 			takeUrl = URL.createObjectURL(take.blob);
 			outcome = null;
 			lines = null;
+			slide = null;
 			onTake?.(take.blob);
-			await judge(take.samples, take.sampleRate);
+			await judge(take.samples, take.sampleRate, take.blob);
 			return;
 		}
 		await mic.start();
@@ -267,6 +299,18 @@
 				<span class="you">{t('study.speaking.legend.you')}</span>
 			</figcaption>
 		</figure>
+	{/if}
+	{#if slide}
+		{#key slide}
+			<SlideCompare
+				model={slide.model}
+				take={slide.take}
+				suggested={slide.suggested}
+				sources={slide.sources}
+				player={slidePlayer}
+				bind:open={slideOpen}
+			/>
+		{/key}
 	{/if}
 	<div class="buttons">
 		<IconButton
