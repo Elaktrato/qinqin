@@ -49,6 +49,7 @@
 	import type { VacationPeriod } from '#lib/studycore/vacation.ts';
 	import { workspaceDisplay } from '#lib/languages/index.ts';
 	import WidgetCard from '#lib/widgets/WidgetCard.svelte';
+	import FilterTabs from '#lib/ui/FilterTabs.svelte';
 	import { heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
 	import type { WidgetStatus } from '#lib/widgets/types.ts';
 	import { useSession } from '#lib/context/context.ts';
@@ -420,19 +421,19 @@
 	{/snippet}
 
 	{#if sources.length > 0}
-		<div class="filters" role="group" aria-label={t('stats.activity.types')}>
-			{#each sources as source (source.type)}
-				<button
-					type="button"
-					class="filter-tab"
-					aria-pressed={!stored.hidden.includes(source.type)}
-					aria-label={chipLabel(activityLabel(source), chipPoints[source.type] ?? 0)}
-					onclick={() => remember({ ...stored, hidden: toggleHidden(stored.hidden, source.type) })}
-				>
-					{activityLabel(source)}
-					<span class="count">{chipPoints[source.type] ?? 0}</span>
-				</button>
-			{/each}
+		<!-- The types as the library's toggle tabs (#487): one row that scrolls sideways at phone width. -->
+		<div class="filters">
+			<FilterTabs
+				label={t('stats.activity.types')}
+				items={sources.map((source) => ({
+					id: source.type,
+					label: activityLabel(source),
+					count: chipPoints[source.type] ?? 0,
+					name: chipLabel(activityLabel(source), chipPoints[source.type] ?? 0)
+				}))}
+				pressed={sources.filter((source) => !stored.hidden.includes(source.type)).map((source) => source.type)}
+				ontoggle={(type) => remember({ ...stored, hidden: toggleHidden(stored.hidden, type) })}
+			/>
 		</div>
 	{/if}
 
@@ -589,55 +590,7 @@
 	}
 
 	.filters {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-4);
 		margin-top: var(--space-2);
-		border-bottom: 1px solid var(--hair);
-	}
-
-	.filter-tab {
-		position: relative;
-		padding: var(--space-2) 0;
-		border: 0;
-		background: none;
-		color: var(--readable-muted);
-		font: inherit;
-		font-size: 0.85rem;
-		font-weight: var(--weight-medium);
-		cursor: pointer;
-		transition: color var(--motion-fast) var(--ease-standard);
-	}
-
-	.filter-tab:hover {
-		color: var(--text);
-	}
-
-	.filter-tab[aria-pressed='true'] {
-		color: var(--text);
-		font-weight: var(--weight-strong);
-	}
-
-	.filter-tab[aria-pressed='true']::after {
-		content: '';
-		position: absolute;
-		inset-inline: 0;
-		bottom: -1px;
-		height: 2px;
-		border-radius: 1px;
-		background: var(--accent);
-	}
-
-	.filter-tab:focus-visible {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
-	}
-
-	.count {
-		margin-left: 0.3rem;
-		color: var(--readable-muted);
-		font-variant-numeric: tabular-nums;
-		font-weight: var(--weight-regular);
 	}
 
 	/* The tiles of every layout (design §6 heatmap tint; tint only until the
@@ -711,10 +664,6 @@
 		}
 
 		.switch input:checked + .track {
-			background: Highlight;
-		}
-
-		.filter-tab[aria-pressed='true']::after {
 			background: Highlight;
 		}
 	}

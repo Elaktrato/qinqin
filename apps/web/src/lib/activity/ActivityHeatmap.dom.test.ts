@@ -295,6 +295,11 @@ describe('ActivityHeatmap controls', () => {
 		render(ActivityHeatmap, { context: ctx.context });
 		const tab = await screen.findByRole('button', { name: 'Flashcard reviews, 2 points' });
 		expect(tab.getAttribute('aria-pressed')).toBe('true');
+		// The library's toggle tabs (#487): one row that scrolls sideways, one tab stop.
+		const bar = screen.getByRole('toolbar', { name: 'Activity types' });
+		expect(bar.contains(tab)).toBe(true);
+		expect(bar.classList.contains('scroll')).toBe(true);
+		expect(tab.getAttribute('tabindex')).toBe('0');
 		await fireEvent.click(tab);
 		await waitFor(() => expect(saveActivityView).toHaveBeenCalledWith({ scope: 'workspace', hidden: ['review'] }));
 		await waitFor(() => expect(tab.getAttribute('aria-pressed')).toBe('false'));

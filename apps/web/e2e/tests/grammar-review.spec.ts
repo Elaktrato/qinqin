@@ -100,7 +100,7 @@ test('a study session that includes grammar review runs the round after the card
 	await plantPack(page);
 	await learnPoint(learner);
 	await page.goto('/');
-	await page.getByRole('region', { name: 'Flashcards' }).getByRole('link', { name: 'Study' }).tap();
+	await page.getByRole('button', { name: /^Study all/ }).tap();
 	const modal = page.getByRole('dialog', { name: 'Study' });
 	// No card at all: only the grammar point is due once the setup includes it.
 	const chip = modal.getByRole('switch', { name: /^Grammar review/ });

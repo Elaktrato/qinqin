@@ -343,6 +343,7 @@
 			tabs={sources.map((source) => ({ id: source.id, label: source.name }))}
 			selected={active}
 			onselect={(id) => pick(id)}
+			scroll
 		>
 			{#snippet panel()}
 				<div class="panel">
