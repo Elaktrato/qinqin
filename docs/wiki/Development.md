@@ -118,6 +118,17 @@ it over every main page, every Settings tab and Admin section, the sign-in pages
 pack whose id, attribution and package line are 120 characters without a space, and shows that a planted
 overflow fails it.
 
+The same pages are checked for wrapped action labels (#489): `expectNoWrappedActions(page, where)` (also in
+`layout.ts`) fails when a button, link, tab or menu item whose text is at most 12 characters (`SHORT_ACTION`)
+renders on more than one line, which in Japanese and Chinese happens between any two characters (変 / 更) when a
+long title beside it takes the room. In a flex row the title takes the room the action leaves (`flex: 1;
+min-width: 0`, as `PageHead` does) and wraps, so the action keeps its one line.
+Only a label squeezed by what sits beside it counts: one that would fit on a line in its container's room (a link in
+running text and a label wider than its own grid cell, a tile's, are left out). The same guard fails when a word of a
+spaced script (Latin, Greek, Cyrillic, Hangul) in an action or a labelled mark breaks between two letters without
+hyphenation although it is narrower than the phone's text column ("Gramma / tik" on the course path); a label that
+may have to break a word uses `hyphens: auto` (the page's `lang` picks the dictionary).
+
 - **A new screen adds its path** to `tests/phone-width.spec.ts` (with the data that makes it long or wide), or
   calls `expectNoSidewaysScroll` in its own spec at `test.use({ viewport: PHONE, hasTouch: true, isMobile: true })`.
 - Long ids, URLs and other strings without spaces get `overflow-wrap: anywhere`; a flex or grid child that holds
