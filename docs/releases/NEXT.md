@@ -6,3 +6,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 ## Upgrading
 
 (nothing yet)
+
+## Changes
+
+- **Grammar list:** each lesson row is stacked — the pattern, its meaning under it, then the quieter "same point as" note —
+  so every row starts at the same edge on a phone. A check at the end of the row marks the lessons you have finished
+  (a practice run, not just opening the lesson); screen readers hear it as "Done". (#491)
