@@ -13,6 +13,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   your order and under its name, without "Show n more meanings" (which is kept only for slang, vulgar and derogatory
   meanings); they leave out the dictionaries you switched off or keep out of lookups in the workspace you study in,
   and show a Yomitan dictionary's formatting as the lookup does. Contract 162.
+- **Home: dismissed prompts stay dismissed.** In "What you are learning", "Not now" on the level-check offer now puts
+  it away for 30 days in every workspace of that language, on every device, and "Hide" on the milestones card keeps
+  it away in every workspace until a new milestone is reached; it then names only the new ones (the older ones stay
+  in Progress → Milestones). Before, the level check came back in another workspace or on another device, and each
+  workspace showed its own "You reached 8 milestones" card. Both are now remembered with the account. Contract 163.
 - **Android: bottom buttons under the navigation bar (#483).** On a phone that draws the app edge to edge (the
   Android app, and a phone browser or the installed app), the course player's Continue button and the other bars
   pinned to the bottom of a view (the study session's answer buttons, lesson and practice docks, action bars, the

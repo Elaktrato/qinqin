@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Home prompts stay dismissed (contract 163)
+
+- **New `settings/home-prompts.json`** and the user-global keyed family `home-prompts` (`keyed/families.json`):
+  `{version: 1, levelCheck: {<language>: RFC 3339}, milestonesHiddenAt: RFC 3339}`. The level-check offer's "Not now"
+  snoozes it for 30 days in every workspace of the language; the milestones card's "Hide" keeps Home's card to
+  milestones reached after it, in every workspace (`milestones/README.md`, "What is shown"). Stamps never move back;
+  unknown keys kept; re-read before write. No server route, no migration. Contracts 161 and 162 are #490's and
+  #503's.
+
 ## #503 — the dictionary order wins over short senses; cards show every dictionary (contract 162)
 
 - **`senses/display.json`**, the display rule: a `short` unit (#373) no longer comes first and no longer folds the
