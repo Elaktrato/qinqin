@@ -39,6 +39,19 @@
 		cardHints?: CardHints | null;
 	} = $props();
 
+	// Between cards (#486): the next card is usually prepared already; when one still loads, "Loading card…" appears
+	// only after a moment, so a quick swap never flashes it. The status region is there from the start.
+	const LOADING_TEXT_DELAY_MS = 600;
+	let slowCard = $state(false);
+	$effect(() => {
+		if (ctl.shownCard !== null) {
+			slowCard = false;
+			return;
+		}
+		const timer = setTimeout(() => (slowCard = true), LOADING_TEXT_DELAY_MS);
+		return () => clearTimeout(timer);
+	});
+
 	// The status tags of this showing (#486: plain text, so the header counts them in its three places).
 	const statusTags = $derived.by(() => {
 		const out: string[] = [];
@@ -55,7 +68,8 @@
 <StudyFace
 	{kindLabel}
 	{onend}
-	onmenu={ctl.menuCard !== null ? ctl.openMenu : undefined}
+	onmenu={ctl.openMenu}
+	menuDisabled={ctl.menuCard === null}
 	menuOpen={ctl.menuOpen}
 	{...ctl.deckAndLevel(item)}
 	tags={statusTags}
@@ -151,7 +165,7 @@
 			<Button onclick={ctl.retryEntry}>{t('study.session.retry')}</Button>
 		</div>
 	{:else if ctl.shownCard === null}
-		<p class="hint loading-card" role="status">{t('study.session.loadingCard')}</p>
+		<p class="hint loading-card" role="status">{slowCard ? t('study.session.loadingCard') : ''}</p>
 	{:else}
 		{@const current = ctl.shownCard}
 		{@const starter = hints.starterOf(current)}

@@ -404,6 +404,11 @@ export class StudySessionController {
 	// A non-reactive in-flight marker: only the cache and the error are
 	// rendered, so an entry load must not re-trigger itself.
 	#pendingEntryId: number | null = null;
+	// The next card, prepared while this one shows (#486): its entry loaded ahead (silently) and the item resolved,
+	// so a grade swaps the face at once instead of passing through "Loading card…". Non-reactive: used once.
+	#prefetching = new Set<number>();
+	#prepared: { item: FlowItem; entry: Entry; cards: readonly StudyCard[]; result: Resolved | null } | null = null;
+	#prepareSeq = 0;
 
 	// Guards a slow load from an earlier workspace overwriting the session.
 	#requestSeq = 0;
@@ -657,6 +662,8 @@ export class StudySessionController {
 			const item = this.currentItem;
 			const entry = this.currentEntry;
 			const seq = ++this.#resolveSeq;
+			// The card prepared while the previous one showed (#486), when it is still this item with this entry.
+			const ready = untrack(() => this.takePrepared(item, entry));
 			untrack(() => {
 				this.resolved = null;
 				this.done = false;
@@ -664,8 +671,12 @@ export class StudySessionController {
 				this.doneMeta = {};
 				this.gradeError = '';
 				this.finishedAt = null;
+				if (ready !== null) {
+					this.#shownAt = Date.now();
+					this.resolved = ready;
+				}
 			});
-			if (item === undefined || entry === undefined) return;
+			if (item === undefined || entry === undefined || ready !== null) return;
 
 			void untrack(() => this.resolveItem(item, entry)).then(
 				(result) => {
@@ -679,6 +690,31 @@ export class StudySessionController {
 				},
 				() => {
 					if (seq === this.#resolveSeq) this.dropIneligible(item, null);
+				}
+			);
+		});
+
+		// Prepare the next card while this one shows (#486): load its entry and resolve it, so grading moves straight on.
+		// Not for a showing of the same card or word: its resolution may change with this one's grade.
+		$effect(() => {
+			const current = this.resolved;
+			const next = this.queue[this.index + 1];
+			if (current === null || next === undefined || this.viewing !== null) return;
+			if (next.cardId === current.item.cardId || next.entryId === current.item.entryId) return;
+			const entry = this.entries[next.entryId];
+			if (entry === undefined) {
+				untrack(() => this.prefetchEntry(next.entryId));
+				return;
+			}
+			if (this.#prepared !== null && this.#prepared.item === next && this.#prepared.entry === entry) return;
+			const seq = ++this.#prepareSeq;
+			const cards = untrack(() => this.cards);
+			void untrack(() => this.resolveItem(next, entry)).then(
+				(result) => {
+					if (seq === this.#prepareSeq) this.#prepared = { item: next, entry, cards, result };
+				},
+				() => {
+					// Resolved again when it is shown; a failure there is handled there.
 				}
 			);
 		});
@@ -838,6 +874,38 @@ export class StudySessionController {
 		void this.loadEntry(item.entryId);
 	};
 
+	/** prefetchEntry loads the next card's entry ahead (#486), silently: the card's own load shows any error. */
+	prefetchEntry = (entryId: number): void => {
+		if (this.entries[entryId] !== undefined || this.#prefetching.has(entryId) || this.#pendingEntryId === entryId) return;
+		const seq = this.#requestSeq;
+		this.#prefetching.add(entryId);
+		getEntryOrOffline(entryId, (id) => this.#session.offlineDictionaries.entry(id, this.#session.user))
+			.then(
+				(entry) => {
+					if (seq === this.#requestSeq && this.entries[entryId] === undefined) this.entries = { ...this.entries, [entryId]: entry };
+				},
+				() => {
+					// Loaded again (and its error shown) when the card comes up.
+				}
+			)
+			.finally(() => this.#prefetching.delete(entryId));
+	};
+
+	/**
+	 * takePrepared: the card prepared for this item and entry (#486), once; null when there is none, it was dropped
+	 * as ineligible (resolved again, so the usual path drops it) or the cards changed under a sentence or cloze card
+	 * (their sentence depends on the cards).
+	 */
+	takePrepared = (item: FlowItem | undefined, entry: Entry | undefined): Resolved | null => {
+		const prepared = this.#prepared;
+		if (item === undefined || entry === undefined || prepared === null) return null;
+		if (prepared.item !== item || prepared.entry !== entry) return null;
+		this.#prepared = null;
+		if (prepared.result === null) return null;
+		if ((item.kind === 'sentence' || item.kind === 'cloze') && prepared.cards !== this.cards) return null;
+		return prepared.result;
+	};
+
 	load = async (workspaceId: number | null, language: string | null): Promise<void> => {
 		const session = this.#session;
 		const app = this.#app;
@@ -881,6 +949,8 @@ export class StudySessionController {
 		this.gradeError = '';
 		this.grading = false;
 		this.#pendingEntryId = null;
+		this.#prepared = null;
+		this.#prepareSeq += 1;
 
 		this.sessionNotes = new Map();
 		this.deckNames = new Map();

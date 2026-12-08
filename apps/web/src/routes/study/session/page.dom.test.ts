@@ -817,6 +817,46 @@ describe('Back: change a misclicked grade (#131)', () => {
 		return screen.getAllByRole('button').find((b) => b.querySelector('.name')?.textContent === name)!;
 	}
 
+	it('the next card is prepared while this one shows: a grade moves straight on, no "Loading card…" between (#486)', async () => {
+		configureDecks();
+		history([word(11), word(12), word(13)], []);
+		render(Page, { context: ctx.context });
+		expect(await screen.findByText('日')).toBeTruthy();
+		// While card 1 is on screen the entry of card 2 is fetched.
+		await waitFor(() => expect(getEntry).toHaveBeenCalledWith(12));
+		await new Promise((r) => setTimeout(r, 0));
+		const seen: string[] = [];
+		const watch = new MutationObserver(() => {
+			if (document.querySelector('.loading-card') !== null) seen.push('loading');
+			if (screen.queryByRole('button', { name: 'Card options' }) === null) seen.push('no options button');
+		});
+		watch.observe(document.body, { childList: true, subtree: true, characterData: true });
+		await gradeShown(/^Good/);
+		expect(await screen.findByText('月')).toBeTruthy();
+		watch.disconnect();
+		expect(seen).toEqual([]);
+		expect(screen.getByText('2 / 3')).toBeTruthy();
+		expect((screen.getByRole('button', { name: 'Card options' }) as HTMLButtonElement).disabled).toBe(false);
+	});
+
+	it('a card that is not ready yet keeps the options button in place, disabled, and says nothing at first (#486)', async () => {
+		configureDecks();
+		history([word(11), word(12), word(13)], []);
+		let release: (() => void) | null = null;
+		vi.mocked(getEntry).mockImplementation(async (id: number) => {
+			if (id === 11) await new Promise<void>((r) => (release = r));
+			return kanji(id, GLYPHS[id] ?? '?');
+		});
+		render(Page, { context: ctx.context });
+		const options = (await screen.findByRole('button', { name: 'Card options' })) as HTMLButtonElement;
+		expect(options.disabled).toBe(true);
+		expect(document.querySelector('.loading-card')?.textContent ?? '').toBe('');
+		await waitFor(() => expect(release).not.toBeNull());
+		release!();
+		expect(await screen.findByText('日')).toBeTruthy();
+		expect((screen.getByRole('button', { name: 'Card options' }) as HTMLButtonElement).disabled).toBe(false);
+	});
+
 	it('goes back to the card graded Again and changes it to Good: one replacement, no re-show', async () => {
 		configureDecks();
 		history([word(11), word(12), word(13)], []);

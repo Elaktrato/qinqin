@@ -19,6 +19,7 @@
 		done = false,
 		onend,
 		onmenu,
+		menuDisabled = false,
 		hintPlan = EMPTY_PLAN,
 		onhints,
 		instance = $bindable()
@@ -34,6 +35,8 @@
 		onend?: () => void;
 		/** The card menu (#359): the options button and a long press. */
 		onmenu?: () => void;
+		/** No card to open the menu for (between cards, #486): the button stays, disabled. */
+		menuDisabled?: boolean;
 		/** The hints of the card (#215); none by default. */
 		hintPlan?: HintPlan;
 		/** Receives the card's hint state (how many hints were used). */
@@ -67,6 +70,7 @@
 	{status}
 	{onend}
 	{onmenu}
+	{menuDisabled}
 	keys="Keys: test"
 >
 	<HintScope plan={hintPlan} locked={done} bind:hints={bound}>
