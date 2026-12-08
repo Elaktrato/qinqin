@@ -3527,6 +3527,7 @@
 	"grammar.browse.due": "復習予定",
 	"grammar.browse.emptyTitle": "文法項目はまだありません",
 	"grammar.browse.learned": "{total}件中{learned}件習得",
+	"grammar.browse.lessonDone": "学習済み",
 	"grammar.browse.noMatch": "一致する文法項目はありません。",
 	"grammar.browse.review": "{count}件を復習",
 	"grammar.browse.sameAs": "{level}の「{title}」と同じ文法項目です",

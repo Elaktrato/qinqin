@@ -1009,10 +1009,27 @@ test('two grammar packs as one list per level, the topic filter and a lesson\'s 
 		route.fulfill({ json: { pack: ownPack, lesson, prev: '', next: 'n4-deshou', related, tags: ownLessons[0].tags } })
 	);
 
+	// A finished run of 〜でしょう (#491): its row shows the check; the others keep the slot empty.
+	const now = Date.now();
+	await learner.api.post('/api/events/batch', {
+		events: [{ id: ulid(now), workspaceId: learner.workspaces.ja, device: 'web', ts: new Date(now).toISOString(), type: 'grammar', payload: { point: 'e2e-points:deshou', mode: 'lesson', score: 3, total: 3 } }]
+	});
+
 	await check(page, '/grammar');
 	await expect(page.getByRole('heading', { name: points.name })).toBeVisible();
-	await expect(page.getByRole('link', { name: /〜でしょう/ })).toBeVisible();
+	const deshou = page.getByRole('link', { name: /〜でしょう/ });
+	await expect(deshou).toBeVisible();
 	await expect(page.getByText(msg('grammar.browse.sameAs', { title: ownLessons[1].title, level: levels[1].name }))).toBeVisible();
+	// Stacked rows (#491): every pattern starts at the same left edge, the meaning under it; the check only where done.
+	await expect(deshou.getByRole('img', { name: msg('grammar.browse.lessonDone') })).toBeVisible();
+	await expect(page.getByRole('img', { name: msg('grammar.browse.lessonDone') })).toHaveCount(1);
+	const lefts = await page.locator('.point-row .pattern').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().left)));
+	expect(lefts.length).toBeGreaterThan(2);
+	expect(new Set(lefts).size).toBe(1);
+	const [pattern, meaning] = await Promise.all([deshou.locator('.pattern').boundingBox(), deshou.locator('.meaning').boundingBox()]);
+	expect(meaning!.y).toBeGreaterThanOrEqual(pattern!.y + pattern!.height - 1);
+	const slots = await page.locator('.point-row .slot').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().right)));
+	expect(new Set(slots).size).toBe(1);
 
 	// The topic filter (#373): one topic keeps its rows and fits the phone.
 	await page.getByRole('combobox', { name: msg('grammar.browse.topic') }).selectOption('obligation');
