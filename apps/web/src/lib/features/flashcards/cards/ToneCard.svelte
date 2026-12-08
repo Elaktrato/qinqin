@@ -2,7 +2,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
-	import { onDestroy } from 'svelte';
+	import { onDestroy, tick } from 'svelte';
 	import type { Entry } from '#lib/api/types.ts';
 	import PlayButton from '#lib/components/PlayButton.svelte';
 	import { creditLine } from '#lib/audio/button.ts';
@@ -94,6 +94,47 @@
 	});
 	let announcement = $state('');
 	let pads = $state<(HTMLElement | null)[]>([]);
+	// The tone choice without a gesture (#486, WCAG 2.5.1): each pad's corner button opens the five tones of that
+	// syllable below the pads; a choice or Escape closes them and focus goes back to the button. No 1–5 row is drawn
+	// under every pad.
+	let picking = $state<number | null>(null);
+	let pickButtons = $state<(HTMLButtonElement | null)[]>([]);
+	let toneButtons = $state<(HTMLButtonElement | null)[]>([]);
+	const pickerId = `tone-picker-${Math.random().toString(36).slice(2, 10)}`;
+
+	function pickLabel(index: number): string {
+		const syllable = syllables[index];
+		return labels === null && showPinyin && syllable !== undefined
+			? t('flashcards.tone.toneFor', { syllable: syllable.plain })
+			: t('flashcards.tone.toneForN', { n: index + 1 });
+	}
+
+	async function openPicker(index: number): Promise<void> {
+		if (done) return;
+		if (picking === index) {
+			picking = null;
+			return;
+		}
+		picking = index;
+		active = index;
+		await tick();
+		const chosenTone = chosen[index];
+		toneButtons[chosenTone === null || chosenTone === undefined ? 0 : chosenTone - 1]?.focus();
+	}
+
+	async function closePicker(): Promise<void> {
+		const index = picking;
+		picking = null;
+		if (index === null) return;
+		await tick();
+		pickButtons[index]?.focus();
+	}
+
+	function pick(index: number, tone: Tone): void {
+		active = index;
+		setTone(index, tone);
+		void closePicker();
+	}
 
 	$effect(() => {
 		// One slot per syllable; the card is keyed per item, so this runs once.
@@ -272,25 +313,19 @@
 				{#if mark === true}<span class="mark"><Icon name="check" size="s" /></span>{:else if mark === false}<span class="mark"><Icon name="close" size="s" /></span>{/if}
 				{#if padText(index, syllable.plain) !== ''}<span class="plain" class:char={labels !== null} lang={labels === null ? readingLang('pinyin', entry.language) : textLang}>{padText(index, syllable.plain)}</span>{/if}
 			</div>
-			<div class="tone-buttons" role="group" aria-label={labels === null && showPinyin
-					? t('flashcards.tone.toneFor', { syllable: syllable.plain })
-					: t('flashcards.tone.toneForN', { n: index + 1 })}>
-				{#each TONES as option (option.tone)}
-					<button
-						type="button"
-						class:selected={tone === option.tone}
-						aria-pressed={tone === option.tone}
-						aria-label={t('flashcards.tone.button', { tone: option.tone, name: option.name })}
-						disabled={done}
-						onclick={() => {
-							active = index;
-							setTone(index, option.tone);
-						}}
-					>
-						<span aria-hidden="true">{option.tone}{option.glyph}</span>
-					</button>
-				{/each}
-			</div>
+			{#if !done}
+				<button
+					type="button"
+					class="pick"
+					aria-label={pickLabel(index)}
+					aria-expanded={picking === index}
+					aria-controls={picking === index ? pickerId : undefined}
+					bind:this={pickButtons[index]}
+					onclick={() => void openPicker(index)}
+				>
+					<Icon name="expand-down" size="s" />
+				</button>
+			{/if}
 			{#if verdict !== null}
 				{@const answer = verdict.best?.[index] ?? syllable}
 				{@const spokenTone = verdict.spoken?.[index] ?? answer.tone}
@@ -331,6 +366,36 @@
 		</li>
 	{/each}
 </ol>
+
+{#if picking !== null && !done}
+	{@const index = picking}
+	<div
+		class="tone-buttons"
+		id={pickerId}
+		role="group"
+		aria-label={pickLabel(index)}
+		onkeydown={(event) => {
+			if (event.key !== 'Escape') return;
+			event.preventDefault();
+			event.stopPropagation();
+			void closePicker();
+		}}
+	>
+		{#each TONES as option, i (option.tone)}
+			{@const tone = chosen[index] ?? null}
+			<button
+				type="button"
+				class:selected={tone === option.tone}
+				aria-pressed={tone === option.tone}
+				aria-label={t('flashcards.tone.button', { tone: option.tone, name: option.name })}
+				bind:this={toneButtons[i]}
+				onclick={() => pick(index, option.tone)}
+			>
+				<span aria-hidden="true">{option.tone}{option.glyph}</span>
+			</button>
+		{/each}
+	</div>
+{/if}
 
 <p class="feedback" class:bad={verdict !== null && !verdict.correct} role="status" aria-live="polite">
 	{announcement}
@@ -373,27 +438,33 @@
 		max-width: 26rem;
 	}
 
+	/* Three pads in a row on a phone: a syllable takes at most a third of the row, the pad stays square. */
 	.syllables {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
 		gap: var(--space-3);
+		width: 100%;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	.syllable {
+		position: relative;
 		display: grid;
 		justify-items: center;
 		gap: var(--space-2);
+		flex: 0 1 6.875rem;
+		min-width: 0;
+		max-width: calc((100% - 2 * var(--space-3)) / 3);
 	}
 
 	.pad {
 		position: relative;
 		box-sizing: border-box;
-		width: 6.875rem;
-		height: 6.875rem;
+		width: 100%;
+		aspect-ratio: 1;
 		border: 1px solid var(--hair);
 		border-radius: var(--radius);
 		background: transparent;
@@ -486,21 +557,44 @@
 		line-height: 1;
 	}
 
+	/* The corner button of a pad: the tone choice without a gesture, quiet until used (WCAG 2.5.1). */
+	.pick {
+		position: absolute;
+		top: 0;
+		inset-inline-end: 0;
+		display: inline-grid;
+		place-items: center;
+		min-width: 1.5rem;
+		min-height: 1.5rem;
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius);
+		background: transparent;
+		color: var(--readable-muted);
+		cursor: pointer;
+	}
+
+	.pick[aria-expanded='true'] {
+		color: var(--reading-accent);
+	}
+
 	.tone-buttons {
 		display: flex;
-		gap: calc(var(--space-1) / 2);
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--space-1);
 	}
 
 	.tone-buttons button {
-		min-width: 1.25rem;
-		min-height: 1.5rem;
-		padding: 0 calc(var(--space-1) / 2);
+		min-width: 2rem;
+		min-height: 2rem;
+		padding: 0 var(--space-1);
 		border: 0;
 		border-radius: 0;
 		background: transparent;
 		color: var(--readable-muted);
 		font: inherit;
-		font-size: var(--font-size-xs);
+		font-size: var(--font-size-m);
 		font-weight: var(--weight-medium);
 		cursor: pointer;
 	}
@@ -508,10 +602,6 @@
 	.tone-buttons button.selected {
 		color: var(--reading-accent);
 		box-shadow: inset 0 -1.5px 0 var(--accent);
-	}
-
-	.tone-buttons button:disabled {
-		cursor: default;
 	}
 
 	.answer {
@@ -568,7 +658,7 @@
 
 	@media (pointer: coarse) {
 		.tone-buttons button {
-			min-width: 2rem;
+			min-width: var(--hit);
 			min-height: var(--hit);
 		}
 	}
@@ -583,6 +673,9 @@
 		}
 		.tone-buttons button.selected {
 			text-decoration: underline;
+		}
+		.pick {
+			color: ButtonText;
 		}
 	}
 </style>
