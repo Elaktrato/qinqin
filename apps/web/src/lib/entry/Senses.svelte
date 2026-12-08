@@ -124,7 +124,7 @@
 <style>
 	/* The scope tag and the list keep a step from the heading's rule above them. */
 	.scope {
-		margin: var(--space-2) 0;
+		margin: var(--space-4) 0;
 	}
 	.senses {
 		display: grid;
@@ -133,7 +133,7 @@
 
 
 	.glosses {
-		margin: var(--space-2) 0 0;
+		margin: var(--space-4) 0 0;
 		padding-inline-start: 1.4em;
 		display: grid;
 		gap: var(--space-1);
@@ -154,7 +154,7 @@
 	}
 
 	.source {
-		margin: var(--space-2) 0 0;
+		margin: var(--space-4) 0 0;
 		font-size: 0.75rem;
 		color: var(--readable-muted);
 	}
