@@ -5,6 +5,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixed
 
+- **Dictionaries: your order wins everywhere (#503).** A dictionary you put first in Settings → Dictionaries and
+  packs (a monolingual Yomitan dictionary such as Daijirin, say) now answers first in the Reader's lookup, the
+  browser add-on, on the word page and on every flashcard; the short JLPT meanings ("likeable" for 好き) no longer
+  jump ahead of it and sit wherever you place them. The lookup shows your first dictionary's meanings and the others,
+  in your order, after "Show more senses", each starting with its name. Cards now show every dictionary at once, in
+  your order and under its name, without "Show n more meanings" (which is kept only for slang, vulgar and derogatory
+  meanings); they leave out the dictionaries you switched off or keep out of lookups in the workspace you study in,
+  and show a Yomitan dictionary's formatting as the lookup does. Contract 162.
 - Settings → Study → Romanisation in a Japanese workspace is now called "Romaji" and says that it does not hide
   furigana (they keep their own setting in the reader); the intro no longer sits right on the first switch's label.
 - **Android: bottom buttons under the navigation bar (#483).** On a phone that draws the app edge to edge (the

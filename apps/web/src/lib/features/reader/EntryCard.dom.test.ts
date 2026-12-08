@@ -44,9 +44,14 @@ describe('EntryCard hidden dictionaries', () => {
 		expect(screen.getByText('Shown although its dictionaries are hidden in this workspace')).toBeTruthy();
 	});
 
-	it('shows everything by default', () => {
-		render(EntryCard, { result, lang: 'zh', textLang: 'zh' });
-		expect(screen.getByText(/greeting/)).toBeTruthy();
+	it('shows the top dictionary, the next one behind "more", named once both show (#503)', async () => {
+		const { container } = render(EntryCard, { result, lang: 'zh', textLang: 'zh' });
+		expect(screen.getByText(/hello/)).toBeTruthy();
+		expect(screen.queryByText(/greeting/)).toBeNull();
+		expect(container.querySelector('.dictionary')).toBeNull();
+		await fireEvent.click(screen.getByRole('button', { name: 'Show 1 more sense' }));
+		const items = [...container.querySelectorAll('ol.senses > li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim());
+		expect(items).toEqual(['d1 hello', 'd2 greeting']);
 	});
 });
 
@@ -69,7 +74,9 @@ describe('EntryCard in the lighter style (#102)', () => {
 		expect(tags[0]).toBe('HSK 3');
 		expect(tags[1]).toContain('1,200');
 		expect(container.querySelector('ol.senses')).toBeTruthy();
-		expect(container.querySelectorAll('ol.senses > li')).toHaveLength(2);
+		// The top dictionary's sense; the second dictionary's behind "more" (#503).
+		expect(container.querySelectorAll('ol.senses > li')).toHaveLength(1);
+		expect(screen.getByRole('button', { name: 'Show 1 more sense' })).toBeTruthy();
 		expect(container.querySelector('.source')?.textContent).toContain('d1 · d2');
 	});
 
