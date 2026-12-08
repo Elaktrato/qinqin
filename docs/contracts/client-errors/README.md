@@ -33,7 +33,7 @@ one line to its log. Before #490 such a page was a bare "500 / Internal Error" w
 The message may hold what the person was looking at, so both sides scrub it (the server again, whatever the client
 sent): addresses become `<url>`, email addresses `<email>`, every run of digits `#`, every run of characters
 outside printable ASCII one `…` (the learner's text: a sentence, a name), control characters and white space one
-space; trimmed; at most 300 characters. Scrubbing a scrubbed message changes nothing.
+space; trimmed; at most 300 characters (trimmed again after the cut). Scrubbing a scrubbed message changes nothing.
 
 ## Fixtures
 

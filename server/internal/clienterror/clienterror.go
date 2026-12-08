@@ -46,7 +46,7 @@ var (
 
 // Scrub is what a message may say: addresses become <url>, email addresses <email>, every run of digits #
 // (ids, counts, times), every run of characters outside printable ASCII … (the learner's text: a sentence, a
-// name), control characters and runs of white space one space; at most MaxMessage characters. Scrubbing a
+// name), control characters and runs of white space one space; at most MaxMessage characters, trimmed. Scrubbing a
 // scrubbed message changes nothing. docs/contracts/client-errors/scrub.json holds the cases both sides pass.
 func Scrub(s string) string {
 	s = strings.ToValidUTF8(s, "�")
@@ -72,7 +72,7 @@ func Scrub(s string) string {
 	}
 	s = strings.TrimSpace(spaces.ReplaceAllString(b.String(), " "))
 	if utf8.RuneCountInString(s) > MaxMessage {
-		s = string([]rune(s)[:MaxMessage])
+		s = strings.TrimSpace(string([]rune(s)[:MaxMessage]))
 	}
 	return s
 }
