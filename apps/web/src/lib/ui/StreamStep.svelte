@@ -39,11 +39,14 @@
 {/if}
 
 <style>
+	/* As wide as its name (up to the label's limit), whatever room the path leaves at its side: a step at the
+	   path's right edge would otherwise squeeze its name to the room left of that edge ("Gramma / tik", #489). */
 	.stream-step {
 		display: inline-flex;
 		flex-direction: column;
 		align-items: center;
 		gap: var(--space-1);
+		width: max-content;
 		min-width: var(--hit);
 		color: var(--text);
 		text-decoration: none;
@@ -79,12 +82,17 @@
 	.locked .dot {
 		color: var(--readable-muted);
 	}
+	/* The name is centred under the mark and may be wider than it, up to about the room between two steps
+	   (stream.ts STREAM_STEP, 104 px), so names never meet. It breaks between words; a word that still does not fit
+	   is hyphenated in the interface language (the page's lang), and only a word longer than the whole line breaks
+	   anywhere (#489). */
 	.label {
-		max-width: 8rem;
+		max-width: 6.5rem;
 		font-size: var(--font-size-s);
 		font-weight: var(--weight-bold);
 		text-align: center;
-		overflow-wrap: anywhere;
+		overflow-wrap: break-word;
+		hyphens: auto;
 	}
 	.current .label {
 		color: var(--reading-accent);

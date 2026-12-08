@@ -29,3 +29,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   practise in this unit yet". A part with nothing to practise is no longer served or shown, and without a voice for
   the language listening lessons are left out of the path and its counts, with one line on the course page saying
   they appear once a voice is set up (Settings → Sound and speaking). Units still complete without them. Contract 160.
+- Short action labels such as "Change" (変更) no longer break onto two lines beside a long title on a phone; the title
+  wraps instead (Progress → Characters, the Graded readers list). A phone-width check now catches a
+  wrapped action label in English, German and Japanese (#489).
+- The step names on a course path no longer split inside a word ("Gramma / tik"): a name may be wider than its step,
+  centred under it, breaks between words and is hyphenated in the interface language when a word still does not fit
+  (#489).
