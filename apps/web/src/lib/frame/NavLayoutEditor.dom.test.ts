@@ -5,7 +5,7 @@ import type { FeatureSwitch } from '#lib/features/switches.svelte.ts';
 import { FLASHCARDS_ID, READER_ID } from '#lib/features/index.ts';
 import { DEFAULT_BAR, type NavLayout, type NavLayoutChange } from '#lib/frame/navLayout.ts';
 import { createNavLayoutStore } from '#lib/frame/navLayoutStore.svelte.ts';
-import NavLayoutSettings from './NavLayoutSettings.svelte';
+import NavLayoutEditor from './NavLayoutEditor.svelte';
 
 let ctx: TestContext = testContext();
 beforeEach(() => {
@@ -28,7 +28,7 @@ function setup(initial: NavLayout = { phone: 'bar', bar: [...DEFAULT_BAR] }, sav
 				return { phone: change.phone ?? 'bar', bar: [...(change.bar ?? DEFAULT_BAR)] };
 			})
 	);
-	const view = render(NavLayoutSettings, { props: { store, load: async () => initial, save }, context: ctx.context });
+	const view = render(NavLayoutEditor, { props: { store, load: async () => initial, save }, context: ctx.context });
 	return { store, save, ...view };
 }
 
@@ -49,7 +49,7 @@ afterEach(() => {
 	ctx.session.features.set({ list: [], status: 'idle' });
 });
 
-describe('Settings → Layout: phone navigation', () => {
+describe('Home edit mode → Bottom bar: phone navigation', () => {
 	it('two choices, Bottom bar checked by default, each with a one-line description', () => {
 		setup();
 		const bar = screen.getByRole('radio', { name: 'Bottom bar' });
@@ -69,7 +69,7 @@ describe('Settings → Layout: phone navigation', () => {
 	});
 });
 
-describe('Settings → Layout: the bottom bar', () => {
+describe('Home edit mode → Bottom bar: the bottom bar', () => {
 	it('lists Home, the places and the members: pins first in bar order, then the others in frame order', () => {
 		setup();
 		expect(rowNames()).toEqual(['Study', 'Read', 'Dictionary', 'Progress', 'Community', 'Home', 'Decks', 'Journal', 'Grammar', 'Courses']);
@@ -185,7 +185,7 @@ describe('Settings → Layout: the bottom bar', () => {
 	it('the mount read never overwrites a change made before it lands', async () => {
 		let answer: (v: NavLayout) => void = () => {};
 		const store = createNavLayoutStore({ load: async () => ({ phone: 'bar', bar: [...DEFAULT_BAR] }), storage: () => null });
-		render(NavLayoutSettings, { props: {
+		render(NavLayoutEditor, { props: {
 			store,
 			load: () => new Promise<NavLayout>((resolve) => (answer = resolve)),
 			save: async (c: NavLayoutChange) => ({ phone: c.phone ?? 'bar', bar: [...DEFAULT_BAR] })

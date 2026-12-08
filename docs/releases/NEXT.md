@@ -29,6 +29,19 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changes
 
+- **Home: edit the home page where it is (#493).** **Edit home page**, at the end of Home, switches it into an edit
+  mode in place, like a dashboard editor; **Done** leaves it. Every change saves as you make it, and a removed widget
+  comes with a short **Undo**. On a wide screen each widget keeps its content under a bar with a drag handle, Move
+  up, Move down and × (remove), and a side panel lists the widgets that are not shown (drag one into the grid at a
+  place, or **Add** puts it at the end) with a second tab for the **Bottom bar**. On a phone the widgets become
+  compact cards (press and hold, or the handle, to drag), **Add widget** opens a sheet of the hidden ones, and the
+  **Bottom bar** section follows. Remove, Move up, Move down and Add are buttons, so nothing needs a drag; focus stays
+  on the button used, every change is announced, and nothing animates with reduced motion. The Activity widget's
+  heatmap layout is chosen on its card. **Settings → Home and navigation is gone**: `/settings?tab=layout` and
+  `?tab=home` open Home in edit mode (`#bottom-bar` at the bottom bar), Appearance has an **Edit home page** row, and
+  the bottom bar's **Edit the bar** goes there too. Your stored layout and bar stay as they were (the same
+  `home-layout` and `nav-layout` rows; no contract change). See
+  [Editing the home page](https://github.com/Elaktrato/qinqin/wiki/Finding-your-way#editing-the-home-page).
 - Home: the activity widget's types are one row you swipe sideways instead of four wrapped rows; a soft
   fade at the edge shows there is more, and the arrow keys move between them. Other long tab rows (packs, the mistake
   notebook, the admin filters, the script modes, Community and more) scroll the same way, with the selected tab kept

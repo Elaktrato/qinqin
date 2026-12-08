@@ -18,6 +18,8 @@
 	import { barItems, MORE } from './barItems';
 	import { onLeavePhoneFrame } from './breakpoint';
 	import { watchKeyboard } from './keyboard';
+	import { homeEditHref } from '#lib/widgets/edit/editRequest.svelte.ts';
+	import { existingApp } from '#lib/context/context.ts';
 	import type { FrameSection } from './sections';
 
 	let {
@@ -36,6 +38,7 @@
 	const items = $derived(layout.items.filter((i): i is FrameSection => i !== MORE) as TabBarItem[]);
 	const hasMore = $derived(layout.items.includes(MORE));
 	const uid = $props.id();
+	const app = existingApp();
 	let open = $state(false);
 	let keyboard = $state(false);
 
@@ -95,7 +98,18 @@
 				</li>
 			{/each}
 		</ul>
-		<Row label={t('nav.bar.edit')} href="/settings?tab=layout#bottom-bar" onclick={() => (open = false)}>
+		<!-- Home's edit mode, at the bottom bar (#493); the request (app.homeEdit) opens it when Home is already showing. -->
+		<Row
+			label={t('nav.bar.edit')}
+			href={homeEditHref('bar')}
+			onclick={(event) => {
+				open = false;
+				if (!app) return;
+				app.homeEdit.ask('bar');
+				// Already on Home: it opens its edit mode in place, the address stays plain Home.
+				if (page.url?.pathname === '/') event.preventDefault();
+			}}
+		>
 			{#snippet lead()}<Icon name="edit" />{/snippet}
 		</Row>
 	</div>

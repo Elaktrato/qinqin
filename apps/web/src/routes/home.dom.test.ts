@@ -188,8 +188,8 @@ describe('home with a feature switched off', () => {
 		render(Page, { context: ctx.context });
 		await waitFor(() => expect(screen.getByText(/None of your home widgets is available in this workspace/)).toBeTruthy());
 		expect(document.querySelector('[data-widget="flashcards-summary"]')).toBeNull();
-		const link = screen.getByRole('link', { name: 'Choose widgets in Settings' });
-		expect(link.getAttribute('href')).toBe('/settings?tab=layout');
+		// Edit mode on Home itself (#493), no longer a Settings screen.
+		expect(screen.getByRole('button', { name: 'Edit the home page' })).toBeTruthy();
 	});
 
 	it('shows no Stats widget while Stats is switched off; the other features stay (#295)', async () => {

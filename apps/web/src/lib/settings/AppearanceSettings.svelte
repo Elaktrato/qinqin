@@ -44,6 +44,7 @@
 	import { accentOptions, changeFrom, isDirty, previewOf, slotThemeGroups } from './appearanceForm';
 	import { ActionPair, Button, InlineChoice, Row, Section, SwitchRow } from '#lib/ui/index.ts';
 	import { settingsHref } from './tabs.ts';
+	import { homeEditHref } from '#lib/widgets/edit/editRequest.svelte.ts';
 	import { useApp, useOptionalSession } from '#lib/context/context.ts';
 	const app = useApp();
 	// #319: the caller's groups may fix the theme choice (mode, themes, accents); the reading and accessibility
@@ -310,7 +311,7 @@
 
 		<Section title={t('settings.appearance.more.title')} level={3}>
 			{#if themeAllowed}<Row label={t('settings.appearance.makeTheme')} href="/settings/themes" />{/if}
-			<Row label={t('settings.screens.layout')} href={settingsHref('layout')} />
+			<Row label={t('app.home.edit.title')} href={homeEditHref()} />
 			<Row
 				label={t('settings.screens.access')}
 				value={contrastOn ? t('settings.account.rows.on') : undefined}

@@ -60,6 +60,24 @@ export function moveWidget(
 	return moveWidgetTo(stored, id, to, isListed);
 }
 
+/**
+ * addWidgetAt puts a widget on the home page at `target` (0-based) among the `listed` ids, or at the end when
+ * `target` is left out or past the end (#493: dropped into the grid at a place, or Add). A widget already on the
+ * page moves there.
+ */
+export function addWidgetAt(
+	stored: readonly string[] | null,
+	id: string,
+	target: number | undefined,
+	listed: Iterable<string>
+): string[] {
+	const isListed = new Set(listed);
+	isListed.add(id);
+	const layout = toggleWidget(stored, id, true);
+	if (target === undefined) return layout;
+	return moveWidgetTo(layout, id, target, isListed);
+}
+
 /** resetLayout is the default layout, as a list to store. */
 export function resetLayout(): string[] {
 	return [...DEFAULT_LAYOUT];

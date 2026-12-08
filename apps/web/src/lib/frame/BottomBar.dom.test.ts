@@ -85,7 +85,8 @@ describe('BottomBar', () => {
 		expect(more.getAttribute('aria-expanded')).toBe('true');
 		const links = within(sheet).getAllByRole('link');
 		expect(links.map((a) => a.textContent?.trim())).toEqual(['Community', 'Garden', 'Decks', 'Grammar', 'Edit the bar']);
-		expect(links.at(-1)!.getAttribute('href')).toBe('/settings?tab=layout#bottom-bar');
+		// Home's edit mode at the bottom bar (#493).
+		expect(links.at(-1)!.getAttribute('href')).toBe('/?edit=bar');
 	});
 
 	it('More is current on a page of one of its rows, and the sheet marks that row', async () => {

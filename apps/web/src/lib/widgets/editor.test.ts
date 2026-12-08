@@ -3,6 +3,7 @@ import type { Component } from 'svelte';
 import type { WidgetDef } from './types';
 import { DEFAULT_LAYOUT } from './layout';
 import {
+	addWidgetAt,
 	displayItems,
 	editableLayout,
 	moveWidget,
@@ -182,5 +183,23 @@ describe('displayItems', () => {
 			['flashcards-summary', 1]
 		]);
 		expect(items[0].onCount).toBe(1);
+	});
+});
+
+describe('addWidgetAt (#493: a widget dropped into the grid at a place)', () => {
+	it('puts a widget at a place among the listed ones; the other stored ids keep their slots', () => {
+		// x is stored but not listed (another language): it keeps its slot.
+		expect(addWidgetAt(['a', 'x', 'b'], 'c', 1, ['a', 'b'])).toEqual(['a', 'x', 'c', 'b']);
+		expect(addWidgetAt(['a', 'b'], 'c', 0, ['a', 'b'])).toEqual(['c', 'a', 'b']);
+	});
+
+	it('an index past the end, or none, puts it at the end', () => {
+		expect(addWidgetAt(['a', 'b'], 'c', 9, ['a', 'b'])).toEqual(['a', 'b', 'c']);
+		expect(addWidgetAt(['a', 'b'], 'c', undefined, ['a', 'b'])).toEqual(['a', 'b', 'c']);
+	});
+
+	it('null is the default layout; a widget already on Home moves', () => {
+		expect(addWidgetAt(null, 'z', 0, DEFAULT_LAYOUT)[0]).toBe('z');
+		expect(addWidgetAt(['a', 'b', 'c'], 'c', 0, ['a', 'b', 'c'])).toEqual(['c', 'a', 'b']);
 	});
 });

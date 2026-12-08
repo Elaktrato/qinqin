@@ -1481,3 +1481,15 @@ has reviewed this string.** Applied:
 - Both: 「この級の内容は…」 instead of the draft 「この級は…」 (the draft reads as if the level itself was added; 「の内容」
   covers words and characters).
 - R1 only, taken: 「マイデッキ」 as on the add button. Result: 「この級の内容はすべてマイデッキに追加済みです。」
+## Editing the home page in place (2026-12-08, #493)
+12 keys (`app.home.edit.*`: the edit mode's heading, hint, Add/Remove buttons, the hidden-widgets panel, the undo line
+and the empty state with its link), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no
+tools) with the edit mode, the panel and the undo strip described. **Agent reviews only; no person has reviewed these
+strings.** Applied:
+- Both (R1 as optional): `emptyLink` 「<link>ホーム画面を編集</link>すると、ウィジェットを追加できます。」.
+- R2 only, taken: `remove` 「{widget}をホーム画面から削除」 (R1 kept 「{widget}を削除」; the longer one says the widget is
+  only hidden from Home, not deleted).
+- The rest OK from both, as drafted.
+- Removed with Settings → Home and navigation: `app.home.chooseWidgets`, `settings.home.{hiddenHere, hint, ifAdded,
+  layout.*Description, loadFailed, loading, noWidgets, notFor, on, preview, previewEmpty, previewHint,
+  previewHintLanguage, title}`, `settings.screens.layout` (retired).

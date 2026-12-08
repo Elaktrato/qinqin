@@ -33,9 +33,7 @@
 	import FeatureSettings from '#lib/settings/FeatureSettings.svelte';
 	import FeedbackSettings from '#lib/settings/FeedbackSettings.svelte';
 	import HintSettings from '#lib/settings/HintSettings.svelte';
-	import HomeLayoutEditor from '#lib/settings/HomeLayoutEditor.svelte';
 	import LeechSettings from '#lib/settings/LeechSettings.svelte';
-	import NavLayoutSettings from '#lib/settings/NavLayoutSettings.svelte';
 	import NotificationSettings from '#lib/settings/NotificationSettings.svelte';
 	import RomanisationSettings from '#lib/settings/RomanisationSettings.svelte';
 	import SettingsAbout from '#lib/settings/SettingsAbout.svelte';
@@ -49,7 +47,7 @@
 	import KnownSettings from '#lib/placement/KnownSettings.svelte';
 	import LevelCheck from '#lib/placement/LevelCheck.svelte';
 	import StarterSettings from '#lib/starter/StarterSettings.svelte';
-	import { RENAMED_TABS, type SettingsScreen, parseSettingsScreen, screenLabel, screenParentHref, settingsHref, settingsTitleParts } from '#lib/settings/tabs.ts';
+	import { movedTabHref, type SettingsScreen, parseSettingsScreen, screenLabel, screenParentHref, settingsHref, settingsTitleParts } from '#lib/settings/tabs.ts';
 
 	const app = useApp();
 	const session = useSession();
@@ -62,7 +60,8 @@
 	const child = (s: SettingsScreen) => ({ label: screenLabel(s), href: settingsHref(s) });
 	const below = { known: child('known'), scheduling: child('scheduling'), timeoff: child('timeoff'), studymore: child('studymore'), aids: child('aids') };
 
-	// A renamed tab's old link (`?tab=home`) lands on the new screen, and the URL follows (the fragment kept).
+	// Home and navigation's old links (`?tab=layout`, `?tab=home`) open Home in edit mode (#493), `#bottom-bar` at the
+	// bottom bar; the old address is replaced.
 	// A sign-in provider's answer (#337: the server sends it to `?tab=account#oidc=…` or `#oidc-error=…`) is completed
 	// by Ways to sign in, where the linked accounts are now (#366): it goes there with its fragment.
 	$effect(() => {
@@ -70,10 +69,8 @@
 			void goto(`${settingsHref('signin')}${page.url.hash}`, { replace: true, reset: false });
 			return;
 		}
-		const raw = page.url.searchParams.get('tab');
-		if (raw !== null && Object.hasOwn(RENAMED_TABS, raw)) {
-			void goto(`${settingsHref(RENAMED_TABS[raw])}${page.url.hash}`, { replace: true, reset: false });
-		}
+		const moved = movedTabHref(page.url.searchParams.get('tab'), page.url.hash);
+		if (moved !== null) void goto(moved, { replace: true });
 	});
 </script>
 
@@ -167,9 +164,6 @@
 						<AppearanceSettings part="look" />
 					{:else if screen === 'access'}
 						<AppearanceSettings part="reading" />
-					{:else if screen === 'layout'}
-						<HomeLayoutEditor />
-						<NavLayoutSettings />
 					{:else if screen === 'notifications'}
 						<NotificationSettings />
 					{:else if screen === 'keyboard'}

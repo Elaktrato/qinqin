@@ -31,7 +31,7 @@ An account whose workspaces are all gone sees **Make your first workspace** on t
 
 ## The home page and the menus
 
-After signing in you land on the home page: a greeting, today's date, a search box and your widgets. A new account shows the activity heatmap, the flashcards summary, the daily goal and this week; choose and order them under Settings → Appearance and layout → Home and navigation. A widget that does not apply to the current workspace's language is left out.
+After signing in you land on the home page: a greeting, today's date, a search box and your widgets. A new account shows the activity heatmap, the flashcards summary, the daily goal and this week; choose and order them with **Edit home page** at the end of the home page ([Editing the home page](Finding-your-way#editing-the-home-page)). A widget that does not apply to the current workspace's language is left out.
 
 The top bar (on a phone, the menu) leads to Search, Decks, Reader, Journal, Grammar and Stats; the flag switches workspace and your avatar opens Settings, the theme switch, Sources and Sign out. [Finding your way](Finding-your-way) describes the frame in detail.
 

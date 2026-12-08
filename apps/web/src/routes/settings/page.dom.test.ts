@@ -11,8 +11,7 @@ vi.mock('#lib/api/client.ts', async (importOriginal) => ({
 
 import { goto } from '$app/navigation';
 import { api } from '#lib/api/client.ts';
-import { setUrl } from '#lib/testing/appState.svelte.ts';
-import { primaryActions } from '#lib/ui/testing/primary.ts';
+import { setUrl } from '#lib/testing/appState.svelte.ts';import { primaryActions } from '#lib/ui/testing/primary.ts';
 import Page from './+page.svelte';
 
 let ctx: TestContext = testContext();
@@ -73,11 +72,19 @@ describe('the Settings list (#366)', () => {
 		expect(within(list).getByRole('heading', { level: 2, name: 'Settings' })).toBeTruthy();
 	});
 
-	it('the old Home tab link lands on Home and navigation, and the URL follows (the fragment kept)', async () => {
-		setUrl('/settings?tab=home#bottom-bar');
-		render(Page, { context: ctx.context });
-		expect(screen.getByRole('heading', { level: 1, name: 'Home and navigation' })).toBeTruthy();
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/settings?tab=layout#bottom-bar', { replace: true, reset: false }));
+	it('Home and navigation’s old links open Home in edit mode, #bottom-bar at the bottom bar (#493)', async () => {
+		for (const [url, to] of [
+			['/settings?tab=layout', '/?edit'],
+			['/settings?tab=home', '/?edit'],
+			['/settings?tab=layout#bottom-bar', '/?edit=bar'],
+			['/settings?tab=home#bottom-bar', '/?edit=bar']
+		] as const) {
+			vi.mocked(goto).mockClear();
+			setUrl(url);
+			const { unmount } = render(Page, { context: ctx.context });
+			await waitFor(() => expect(goto).toHaveBeenCalledWith(to, { replace: true }));
+			unmount();
+		}
 	});
 
 	it('Server admin is not opened for a member: the list', () => {
