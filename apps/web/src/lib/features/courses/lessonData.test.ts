@@ -39,6 +39,24 @@ describe('lesson data (#222)', () => {
 		expect(info.get('a')?.gloss).toBeNull();
 	});
 
+	it('loadWordInfo keeps what it read in `held`: read again, only new entries are asked for; a failure is not kept', async () => {
+		const held = new Map<number, string | null>();
+		const fetchEntry = vi.fn(async (id: number) => {
+			if (id === 2) throw new TypeError('offline');
+			if (id === 4) throw new ApiError(404, '{"error":"not_found","message":"no entry"}');
+			return entry(id, 'hello; hi');
+		});
+		await loadWordInfo([word('a', 1), word('b', 2), word('d', 4)], fetchEntry, undefined, held);
+		expect(fetchEntry).toHaveBeenCalledTimes(3);
+		expect([...held.entries()]).toEqual([[1, 'hello'], [4, null]]);
+		fetchEntry.mockClear();
+		const report = { failed: false };
+		const info = await loadWordInfo([word('a', 1), word('b', 2), word('c', 3), word('d', 4)], fetchEntry, report, held);
+		expect(fetchEntry.mock.calls.map(([id]) => id)).toEqual([2, 3]);
+		expect(report.failed).toBe(true);
+		expect([...info.values()].map((w) => w.gloss)).toEqual(['hello', null, 'hello', null]);
+	});
+
 	it('loadCharacterInfo: the character entry a search finds, with its first reading and gloss; none when absent', async () => {
 		const hit = { id: 9, kind: 'character', written: '好', readings: [{ type: 'pinyin', value: 'hǎo', plain: 'hao', ord: 0 }], glosses: [{ dictionaryId: 1, gloss: 'good; well' }] } as unknown as SearchHit;
 		const searchFn = vi.fn(async (_lang: string, q: string) => (q === '好' ? [{ ...hit, written: '好好', kind: 'word' } as SearchHit, hit] : []));

@@ -47,12 +47,15 @@ export class CourseCache {
 	readonly checked = new Set<string>();
 	/** Called when a refresh replaced a held list or course with a different one (components, removed on destroy). */
 	readonly listeners = new Set<() => void>();
+	/** The short gloss of each course word's entry read this session, by entry id (lessonData.ts loadWordInfo). */
+	readonly glosses = new Map<number, string | null>();
 
 	/** clear forgets everything (the session end). */
 	clear(): void {
 		this.lists.clear();
 		this.courses.clear();
 		this.checked.clear();
+		this.glosses.clear();
 	}
 }
 

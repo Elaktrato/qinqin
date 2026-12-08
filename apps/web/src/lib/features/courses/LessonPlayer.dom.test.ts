@@ -261,4 +261,40 @@ describe('no empty lesson (#488)', () => {
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/courses', { replace: true }));
 		expect(recorded).toEqual([]);
 	});
+	it('while loading: an announced, busy skeleton under a usable Close, no bare heading or text (#403 States)', async () => {
+		let release!: () => void;
+		vi.mocked(loadStudyHistory).mockImplementation(() => new Promise((res) => (release = () => res(history()))));
+		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'words-1' } }, context: ctx.context });
+		const busy = await screen.findByRole('status');
+		await waitFor(() => expect(loadStudyHistory).toHaveBeenCalled());
+		expect(busy.getAttribute('aria-busy')).toBe('true');
+		expect(busy.textContent?.trim()).toBe('Loading…');
+		expect(busy.closest('.loading')).toBeTruthy();
+		expect(busy.querySelectorAll('.row').length).toBe(4);
+		// The heading stays for screen readers; the screen shows the skeleton, not a bare "Courses".
+		expect(screen.getByRole('heading', { level: 1, name: 'Courses' }).classList.contains('visually-hidden')).toBe(true);
+		expect(screen.getByRole('link', { name: 'Leave the lesson' }).getAttribute('href')).toBe('/courses');
+		release();
+		await waitFor(() => expect(screen.queryByRole('status')).toBeNull());
+	});
+
+	it('a word lesson reads its words once, through the session gloss cache', async () => {
+		vi.mocked(loadStudyHistory).mockResolvedValue(history({ courseEvents: [ev('1', 'sounds', 'listening'), ev('2', 'hello', 'script')] }));
+		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'words-1' } }, context: ctx.context });
+		await screen.findByRole('button', { name: 'Start lesson' });
+		expect(loadWordInfo).toHaveBeenCalledTimes(1);
+		const [words, , , held] = vi.mocked(loadWordInfo).mock.calls[0];
+		expect(words.map((w) => w.key)).toEqual(['你好', '谢谢', '你好', '谢谢']);
+		expect(held).toBe(ctx.session.caches.courses.glosses);
+	});
+
+	it('a course not held yet is read beside the course list, not after it', async () => {
+		let list!: (v: (typeof info)[]) => void;
+		vi.mocked(courses).mockImplementation(() => new Promise((res) => (list = res)));
+		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'words-1' } }, context: ctx.context });
+		await waitFor(() => expect(course).toHaveBeenCalledWith('zh-test'));
+		expect(courses).toHaveBeenCalledTimes(1);
+		list([info]);
+		expect(await screen.findByRole('heading', { level: 1, name: 'New words 1' })).toBeTruthy();
+	});
 });
