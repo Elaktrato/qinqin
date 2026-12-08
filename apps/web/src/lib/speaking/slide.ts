@@ -69,6 +69,24 @@ export function axisFor(modelSeconds: number, takeSeconds: number, offset: numbe
 	return { from: from - pad, to: to + pad };
 }
 
+/** The part of the take that stays on the drawn time line at either end of the slider: a quarter of the line. */
+const VISIBLE_SHARE = 0.25;
+
+/**
+ * visibleRange: the slider's range on a fixed `axis`, so the take never leaves the drawing (a value text naming an
+ * offset with nothing to see would mislead): at either end at least a quarter of the line (or the whole take, if
+ * shorter) is still drawn. Within offsetRange; it always holds 0, and the suggested offset the axis was made for.
+ */
+export function visibleRange(modelSeconds: number, takeSeconds: number, axis: Axis): OffsetRange {
+	const full = offsetRange(modelSeconds, takeSeconds);
+	const take = Math.max(0, takeSeconds);
+	const visible = Math.min(take, (axis.to - axis.from) * VISIBLE_SHARE);
+	return {
+		min: roundOffset(Math.min(0, Math.max(full.min, axis.from - take + visible))),
+		max: roundOffset(Math.max(0, Math.min(full.max, axis.to - visible)))
+	};
+}
+
 /** dragOffset: the offset after dragging `dx` pixels on a track `width` pixels wide showing `axis`. */
 export function dragOffset(start: number, dx: number, width: number, axis: Axis, range: OffsetRange): number {
 	if (!(width > 0)) return clampOffset(start, range);
@@ -122,6 +140,11 @@ export interface PlayPart {
 	delay: number;
 	/** Seconds into the clip where it starts. */
 	from: number;
+	/**
+	 * How many seconds of it play: up to the end of what is drawn (the analysis keeps at most MAX_TAKE_SECONDS, so a
+	 * longer clip stops where its drawing does and sound, drawing and play head agree).
+	 */
+	length: number;
 }
 
 export interface PlayPlan {
@@ -137,10 +160,11 @@ export interface PlayPlan {
  * offset, so they sound lined up as drawn (a take moved earlier than the model's start begins part-way in).
  */
 export function playPlan(which: Playback, offset: number, modelSeconds: number, takeSeconds: number): PlayPlan {
-	if (which === 'model') return { parts: [{ track: 'model', delay: 0, from: 0 }], axisStart: 0, seconds: modelSeconds };
-	if (which === 'take') return { parts: [{ track: 'take', delay: 0, from: 0 }], axisStart: offset, seconds: takeSeconds };
-	const take: PlayPart = offset >= 0 ? { track: 'take', delay: offset, from: 0 } : { track: 'take', delay: 0, from: -offset };
-	const parts: PlayPart[] = [{ track: 'model', delay: 0, from: 0 }];
-	if (take.from < takeSeconds) parts.push(take);
+	const model: PlayPart = { track: 'model', delay: 0, from: 0, length: modelSeconds };
+	if (which === 'model') return { parts: [model], axisStart: 0, seconds: modelSeconds };
+	if (which === 'take') return { parts: [{ track: 'take', delay: 0, from: 0, length: takeSeconds }], axisStart: offset, seconds: takeSeconds };
+	const from = offset >= 0 ? 0 : roundOffset(-offset);
+	const parts: PlayPart[] = [model];
+	if (from < takeSeconds) parts.push({ track: 'take', delay: Math.max(0, offset), from, length: roundOffset(takeSeconds - from) });
 	return { parts, axisStart: 0, seconds: Math.max(modelSeconds, offset + takeSeconds) };
 }

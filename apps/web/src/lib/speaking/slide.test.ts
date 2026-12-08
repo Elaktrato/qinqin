@@ -12,7 +12,8 @@ import {
 	pathOffset,
 	playPlan,
 	STEP,
-	timeToX
+	timeToX,
+	visibleRange
 } from './slide';
 
 /** A contour with frames every 10 ms from `start`; `st(i)` per frame (null: unvoiced). */
@@ -62,6 +63,39 @@ describe('offsets (#492)', () => {
 		expect(timeToX(1, 100, axis)).toBe(50);
 	});
 
+	it('keeps the take on the fixed time line at either end of the slider (model 2 s, take 2 s)', () => {
+		const axis = axisFor(2, 2, 0);
+		const r = visibleRange(2, 2, axis);
+		// Home or a drag to the left end: the take's last quarter-line is still drawn, not [-2, 0] off the canvas.
+		const quarter = (axis.to - axis.from) / 4;
+		expect(r.min).toBeGreaterThan(-2);
+		expect(r.min + 2 - axis.from).toBeCloseTo(quarter, 2);
+		// End: the take's first quarter-line is still drawn.
+		expect(axis.to - r.max).toBeCloseTo(quarter, 2);
+		expect(keyOffset('Home', 0, r)).toBe(r.min);
+		expect(dragOffset(0, -10000, 300, axis, r)).toBe(r.min);
+		expect(dragOffset(0, 10000, 300, axis, r)).toBe(r.max);
+	});
+
+	it('the visible range holds the unmoved take and the suggested offset, within the full range', () => {
+		for (const [m, k, s] of [
+			[1, 1, 0.25],
+			[1, 3, -1.2],
+			[3, 0.4, 2.5],
+			[0.5, 0.5, 0]
+		]) {
+			const axis = axisFor(m, k, s);
+			const r = visibleRange(m, k, axis);
+			const full = offsetRange(m, k);
+			expect(r.min).toBeLessThanOrEqual(0);
+			expect(r.max).toBeGreaterThanOrEqual(0);
+			expect(r.min).toBeLessThanOrEqual(s + 0.001);
+			expect(r.max).toBeGreaterThanOrEqual(s - 0.001);
+			expect(r.min).toBeGreaterThanOrEqual(full.min);
+			expect(r.max).toBeLessThanOrEqual(full.max);
+		}
+	});
+
 	it('shows both clips, unmoved and at the suggested offset, with a little room', () => {
 		const a = axisFor(1, 1.5, -0.4);
 		expect(a.from).toBeLessThan(-0.4);
@@ -107,16 +141,16 @@ describe('the announcement', () => {
 });
 
 describe('playing lined up', () => {
-	it('plays one clip whole', () => {
-		expect(playPlan('model', 0.3, 1, 2)).toEqual({ parts: [{ track: 'model', delay: 0, from: 0 }], axisStart: 0, seconds: 1 });
-		expect(playPlan('take', 0.3, 1, 2)).toEqual({ parts: [{ track: 'take', delay: 0, from: 0 }], axisStart: 0.3, seconds: 2 });
+	it('plays one clip whole, as long as it is drawn', () => {
+		expect(playPlan('model', 0.3, 1, 2)).toEqual({ parts: [{ track: 'model', delay: 0, from: 0, length: 1 }], axisStart: 0, seconds: 1 });
+		expect(playPlan('take', 0.3, 1, 2)).toEqual({ parts: [{ track: 'take', delay: 0, from: 0, length: 2 }], axisStart: 0.3, seconds: 2 });
 	});
 
 	it('plays both from the model’s start, the take delayed by a later offset', () => {
 		expect(playPlan('both', 0.25, 1, 1)).toEqual({
 			parts: [
-				{ track: 'model', delay: 0, from: 0 },
-				{ track: 'take', delay: 0.25, from: 0 }
+				{ track: 'model', delay: 0, from: 0, length: 1 },
+				{ track: 'take', delay: 0.25, from: 0, length: 1 }
 			],
 			axisStart: 0,
 			seconds: 1.25
@@ -124,7 +158,13 @@ describe('playing lined up', () => {
 	});
 
 	it('starts a take moved earlier part-way in, and leaves it out when it ends before the model starts', () => {
-		expect(playPlan('both', -0.4, 1, 1).parts[1]).toEqual({ track: 'take', delay: 0, from: 0.4 });
-		expect(playPlan('both', -1.5, 1, 1).parts).toEqual([{ track: 'model', delay: 0, from: 0 }]);
+		expect(playPlan('both', -0.4, 1, 1).parts[1]).toEqual({ track: 'take', delay: 0, from: 0.4, length: 0.6 });
+		expect(playPlan('both', -1.5, 1, 1).parts).toEqual([{ track: 'model', delay: 0, from: 0, length: 1 }]);
+	});
+
+	it('stops a clip cut by the analysis (over 20 s) where its drawing ends', () => {
+		// The waves are cut at MAX_TAKE_SECONDS: the drawn length is what plays, not the whole recording.
+		expect(playPlan('model', 0, 20, 3).parts[0].length).toBe(20);
+		expect(playPlan('both', 2, 20, 20).parts[1]).toEqual({ track: 'take', delay: 2, from: 0, length: 20 });
 	});
 });

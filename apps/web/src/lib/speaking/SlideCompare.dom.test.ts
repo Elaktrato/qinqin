@@ -100,8 +100,45 @@ describe('SlideCompare (#492)', () => {
 		expect(slider().getAttribute('aria-valuenow')).toBe('-90');
 		expect(slider().getAttribute('aria-valuetext')).toBe('0.09 seconds earlier than the model');
 		expect(screen.getByTestId('slide-where').textContent).toBe('0.09 seconds earlier than the model');
-		expect(slider().getAttribute('aria-valuemin')).toBe('-1000');
-		expect(slider().getAttribute('aria-valuemax')).toBe('1000');
+		// The range keeps the take on the fixed time line (-0.03…1.28 s here): a quarter of it stays drawn at either end.
+		expect(slider().getAttribute('aria-valuemin')).toBe('-700');
+		expect(slider().getAttribute('aria-valuemax')).toBe('950');
+		await fireEvent.keyDown(slider(), { key: 'Home' });
+		expect(slider().getAttribute('aria-valuenow')).toBe('-700');
+		await fireEvent.keyDown(slider(), { key: 'End' });
+		expect(slider().getAttribute('aria-valuenow')).toBe('950');
+	});
+
+	it('stops the play head when the audio clock stands still (iOS "interrupted")', async () => {
+		reduced = false;
+		let wall = 0;
+		vi.spyOn(performance, 'now').mockImplementation(() => wall);
+		let frames = 0;
+		const raf = window.requestAnimationFrame.bind(window);
+		vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
+			frames++;
+			return raf(cb);
+		});
+		const player: SlidePlayer = {
+			play: vi.fn(async () => ({ startsAt: 5, now: () => 5, active: () => true })),
+			stop: vi.fn(),
+			dispose: vi.fn()
+		};
+		render(SlideCompare, {
+			model: { wave: waveform(second(), RATE), contour: line(0.25) },
+			take: { wave: waveform(second(), RATE), contour: line(0.5) },
+			suggested: 0.25,
+			sources: { model: new Blob(['m']), take: new Blob(['t']) },
+			player
+		});
+		await fireEvent.click(screen.getByRole('button', { name: 'Compare the sound waves' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Play the model' }));
+		await waitFor(() => expect(frames).toBeGreaterThan(2));
+		wall = 5000;
+		await new Promise((r) => setTimeout(r, 100));
+		const settled = frames;
+		await new Promise((r) => setTimeout(r, 100));
+		expect(frames).toBe(settled);
 	});
 
 	it('Align snaps to the engine’s match and announces it (at once with reduced motion)', async () => {
@@ -146,8 +183,8 @@ describe('SlideCompare (#492)', () => {
 		expect(player.play).toHaveBeenLastCalledWith(
 			{
 				parts: [
-					{ track: 'model', delay: 0, from: 0 },
-					{ track: 'take', delay: 0.1, from: 0 }
+					{ track: 'model', delay: 0, from: 0, length: 1 },
+					{ track: 'take', delay: 0.1, from: 0, length: 1 }
 				],
 				axisStart: 0,
 				seconds: 1.1
@@ -155,9 +192,9 @@ describe('SlideCompare (#492)', () => {
 			sources
 		);
 		await fireEvent.click(screen.getByRole('button', { name: 'Play the model' }));
-		expect(vi.mocked(player.play).mock.lastCall?.[0].parts).toEqual([{ track: 'model', delay: 0, from: 0 }]);
+		expect(vi.mocked(player.play).mock.lastCall?.[0].parts).toEqual([{ track: 'model', delay: 0, from: 0, length: 1 }]);
 		await fireEvent.click(screen.getByRole('button', { name: 'Play your recording' }));
-		expect(vi.mocked(player.play).mock.lastCall?.[0].parts).toEqual([{ track: 'take', delay: 0, from: 0 }]);
+		expect(vi.mocked(player.play).mock.lastCall?.[0].parts).toEqual([{ track: 'take', delay: 0, from: 0, length: 1 }]);
 		// Closing the view stops the sound.
 		await fireEvent.click(screen.getByRole('button', { name: 'Compare the sound waves' }));
 		expect(player.stop).toHaveBeenCalled();

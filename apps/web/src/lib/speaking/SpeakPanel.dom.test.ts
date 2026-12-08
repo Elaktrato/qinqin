@@ -81,7 +81,8 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 		const model = word(level(0.3));
 		const decode = vi.fn(async () => ({ samples: model.slice(), sampleRate: RATE }));
 		const loadModel = vi.fn(async () => new Blob(['clip']));
-		setup({ samples: word(level(0.3)), sampleRate: RATE }, { model: 'clip', loadModel, decode });
+		const slidePlayer = { play: vi.fn(async () => null), stop: vi.fn(), dispose: vi.fn() };
+		setup({ samples: word(level(0.3)), sampleRate: RATE }, { model: 'clip', loadModel, decode, slidePlayer });
 		await fireEvent.click(screen.getByRole('button', { name: 'Record' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
 		expect(await screen.findByRole('img', { name: 'Pitch of the model and of your recording' })).not.toBeNull();
@@ -91,7 +92,12 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 		expect(open.getAttribute('aria-expanded')).toBe('false');
 		await fireEvent.click(open);
 		expect(screen.getByRole('slider', { name: 'Position of your recording' })).not.toBeNull();
+		await fireEvent.click(screen.getByRole('button', { name: 'Play both together' }));
+		expect(slidePlayer.play).toHaveBeenCalledTimes(1);
+		slidePlayer.stop.mockClear();
+		// A new recording silences the speaker first, so the playback does not bleed into the take.
 		await fireEvent.click(screen.getByRole('button', { name: 'Record again' }));
+		expect(slidePlayer.stop).toHaveBeenCalled();
 		await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
 		await waitFor(() => expect(screen.getByRole('slider', { name: 'Position of your recording' })).not.toBeNull());
 		expect(loadModel).toHaveBeenCalledTimes(1);

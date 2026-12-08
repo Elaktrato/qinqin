@@ -13,6 +13,8 @@ export interface Playing {
 	/** The audio clock's time (seconds) at which the plan's start sounds, and that clock. */
 	startsAt: number;
 	now: () => number;
+	/** False once stopped (or replaced by another play): a play head stops then. */
+	active: () => boolean;
 }
 
 export interface SlidePlayer {
@@ -33,13 +35,24 @@ export interface AudioContextLike {
 	createBufferSource(): AudioBufferSourceNode;
 }
 
+/** Safari's navigator.audioSession (iOS 17+): its type decides whether the silent switch mutes Web Audio. */
+export interface AudioSessionLike {
+	type: string;
+}
+
 export interface SlidePlayerDeps {
 	makeContext?: () => AudioContextLike | null;
+	/** The audio session, where there is one (default: navigator.audioSession). */
+	audioSession?: () => AudioSessionLike | null | undefined;
 }
 
 function defaultContext(): AudioContextLike | null {
 	const Ctx = globalThis.AudioContext ?? (globalThis as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
 	return Ctx ? new Ctx() : null;
+}
+
+function defaultSession(): AudioSessionLike | null | undefined {
+	return (globalThis.navigator as unknown as { audioSession?: AudioSessionLike } | undefined)?.audioSession;
 }
 
 /** A little lead so both sources are scheduled before the first one sounds. */
@@ -51,6 +64,8 @@ export function createSlidePlayer(deps: SlidePlayerDeps = {}): SlidePlayer {
 	let sources: AudioBufferSourceNode[] = [];
 	let decoded = new WeakMap<Blob, Promise<AudioBuffer>>();
 	let run = 0;
+	/** The session type before playback set it, to give back on stop (recording needs its own type on iOS). */
+	let priorSession: string | null = null;
 
 	function context(): AudioContextLike | null {
 		if (ctx) return ctx;
@@ -62,6 +77,39 @@ export function createSlidePlayer(deps: SlidePlayerDeps = {}): SlidePlayer {
 		return ctx;
 	}
 
+	function session(): AudioSessionLike | null {
+		try {
+			const s = (deps.audioSession ?? defaultSession)();
+			return s && typeof s.type === 'string' ? s : null;
+		} catch {
+			return null;
+		}
+	}
+
+	// On iOS the silent switch mutes Web Audio unless the session is for playback (the panel's <audio> buttons are
+	// not muted, so the side-by-side view would be silent beside them). Elsewhere there is no audioSession: nothing.
+	function claimSession(): void {
+		const s = session();
+		if (!s || s.type === 'playback') return;
+		try {
+			priorSession ??= s.type;
+			s.type = 'playback';
+		} catch {
+			priorSession = null;
+		}
+	}
+
+	function releaseSession(): void {
+		if (priorSession === null) return;
+		const s = session();
+		try {
+			if (s) s.type = priorSession;
+		} catch {
+			// Left as it is.
+		}
+		priorSession = null;
+	}
+
 	function buffer(c: AudioContextLike, blob: Blob): Promise<AudioBuffer> {
 		let p = decoded.get(blob);
 		if (!p) {
@@ -71,7 +119,7 @@ export function createSlidePlayer(deps: SlidePlayerDeps = {}): SlidePlayer {
 		return p;
 	}
 
-	function stop(): void {
+	function silence(): void {
 		run++;
 		for (const s of sources) {
 			try {
@@ -84,14 +132,21 @@ export function createSlidePlayer(deps: SlidePlayerDeps = {}): SlidePlayer {
 		sources = [];
 	}
 
+	function stop(): void {
+		silence();
+		releaseSession();
+	}
+
 	return {
 		async play(plan, clips) {
-			stop();
+			silence();
 			const mine = run;
 			const c = context();
 			if (!c) return null;
 			try {
-				if (c.state === 'suspended') await c.resume?.();
+				claimSession();
+				// Suspended, or "interrupted" on iOS (a call, another app's audio): the clock stands still until resumed.
+				if (c.state !== undefined && c.state !== 'running') await c.resume?.();
 				const buffers = await Promise.all(plan.parts.map((p) => buffer(c, p.track === 'model' ? clips.model : clips.take)));
 				if (mine !== run) return null;
 				const startsAt = c.currentTime + LEAD;
@@ -99,10 +154,11 @@ export function createSlidePlayer(deps: SlidePlayerDeps = {}): SlidePlayer {
 					const s = c.createBufferSource();
 					s.buffer = buffers[k];
 					s.connect(c.destination);
-					s.start(startsAt + part.delay, Math.min(part.from, buffers[k].duration));
+					const from = Math.min(part.from, buffers[k].duration);
+					s.start(startsAt + part.delay, from, Math.max(0, part.length));
 					sources.push(s);
 				});
-				return { startsAt, now: () => c.currentTime };
+				return { startsAt, now: () => c.currentTime, active: () => mine === run };
 			} catch {
 				return null;
 			}

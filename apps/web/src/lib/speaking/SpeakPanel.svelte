@@ -19,7 +19,7 @@
 	} from '#lib/features/flashcards/cards/speaking.ts';
 	import PitchLines from './PitchLines.svelte';
 	import SlideCompare from './SlideCompare.svelte';
-	import type { SlidePlayer } from './slidePlayer';
+	import { createSlidePlayer, type SlidePlayer } from './slidePlayer';
 	import type { Waveform } from './waveform';
 	import { compareContours, type LinePoint } from './compare';
 	import type { Contour } from './contour';
@@ -94,10 +94,12 @@
 	let earlierUrl: string | null = null;
 	let audio: HTMLAudioElement | null = null;
 	let ownAnalyser: PitchAnalyser | null = null;
+	let ownSlidePlayer: SlidePlayer | null = null;
 	let theModelClip: Promise<ModelClip | null> | null = null;
 	// Opened once, the side-by-side view stays open for the next take.
 	let slideOpen = $state(false);
-	let slide = $state<{
+	// Raw: replaced whole, never changed in place; no deep proxies over the contours drawn every frame.
+	let slide = $state.raw<{
 		model: { wave: Waveform; contour: Contour };
 		take: { wave: Waveform; contour: Contour };
 		suggested: number;
@@ -252,7 +254,18 @@
 			await judge(take.samples, take.sampleRate, take.blob);
 			return;
 		}
+		// The speaker must be quiet while the microphone listens: what plays here would bleed into the take.
+		audio?.pause();
+		ownSlidePlayer?.stop();
+		slidePlayer?.stop();
 		await mic.start();
+	}
+
+	/** The side-by-side view's playback: one per panel, so a new recording can silence it. */
+	function slidePlayerOf(): SlidePlayer {
+		if (slidePlayer) return slidePlayer;
+		ownSlidePlayer ??= createSlidePlayer();
+		return ownSlidePlayer;
 	}
 
 	function play(url: string): void {
@@ -279,6 +292,7 @@
 			if (takeUrl) URL.revokeObjectURL(takeUrl);
 			if (earlierUrl) URL.revokeObjectURL(earlierUrl);
 			ownAnalyser?.dispose();
+			ownSlidePlayer?.dispose();
 		});
 	});
 
@@ -307,7 +321,7 @@
 				take={slide.take}
 				suggested={slide.suggested}
 				sources={slide.sources}
-				player={slidePlayer}
+				player={slidePlayerOf()}
 				bind:open={slideOpen}
 			/>
 		{/key}

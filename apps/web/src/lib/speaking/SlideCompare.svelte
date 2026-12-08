@@ -23,6 +23,7 @@
 		offsetRange,
 		playPlan,
 		roundOffset,
+		visibleRange,
 		type Playback
 	} from './slide';
 	import { drawOverlay, drawTrack, pitchScale, type Ink, type Size } from './slideDraw';
@@ -67,9 +68,11 @@
 	let headFrame = 0;
 	let drag: { id: number; x: number; start: number } | null = null;
 
-	const range = $derived(offsetRange(model.wave.seconds, take.wave.seconds));
-	const target = $derived(clampOffset(suggested, range));
-	const axis = $derived(axisFor(model.wave.seconds, take.wave.seconds, target));
+	// The axis is fixed (made for the unmoved take and the match); the slider's range keeps the take on it.
+	const suggestedOffset = $derived(clampOffset(suggested, offsetRange(model.wave.seconds, take.wave.seconds)));
+	const axis = $derived(axisFor(model.wave.seconds, take.wave.seconds, suggestedOffset));
+	const range = $derived(visibleRange(model.wave.seconds, take.wave.seconds, axis));
+	const target = $derived(clampOffset(suggestedOffset, range));
 	const ms = (s: number) => Math.round(s * 1000);
 
 	function seconds(s: number): string {
@@ -156,9 +159,12 @@
 		const playing = await playerOf().play(plan, sources);
 		// The play head moves; with reduced motion it is left out (the sound says where it is).
 		if (!playing || prefersReducedMotion() || typeof requestAnimationFrame !== 'function') return;
+		// Bounded by the wall clock too: an audio clock that stands still (iOS "interrupted") must not keep it going.
+		const wallStart = performance.now();
 		const frame = () => {
 			const elapsed = playing.now() - playing.startsAt;
-			if (elapsed > plan.seconds) {
+			const wall = (performance.now() - wallStart) / 1000;
+			if (!playing.active() || elapsed > plan.seconds || wall > plan.seconds + 1) {
 				headFrame = 0;
 				head = null;
 				return;
