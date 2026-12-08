@@ -18,6 +18,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   it away in every workspace until a new milestone is reached; it then names only the new ones (the older ones stay
   in Progress → Milestones). Before, the level check came back in another workspace or on another device, and each
   workspace showed its own "You reached 8 milestones" card. Both are now remembered with the account. Contract 163.
+- Settings → Study → Romanisation in a Japanese workspace is now called "Romaji" and says that it does not hide
+  furigana (they keep their own setting in the reader); the intro no longer sits right on the first switch's label.
 - **Android: bottom buttons under the navigation bar (#483).** On a phone that draws the app edge to edge (the
   Android app, and a phone browser or the installed app), the course player's Continue button and the other bars
   pinned to the bottom of a view (the study session's answer buttons, lesson and practice docks, action bars, the
