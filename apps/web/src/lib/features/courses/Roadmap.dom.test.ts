@@ -114,25 +114,30 @@ describe('the course roadmap (#222)', () => {
 	});
 });
 
-describe('the koi pond behind the course (#357)', () => {
-	it('swims behind the roadmap, hidden from screen readers', async () => {
+describe('the koi pond of the course (#357)', () => {
+	it('is a band after the course credits, never behind the text, hidden from screen readers', async () => {
 		render(Roadmap, { props: { courseId: null }, context: ctx.context });
 		await screen.findByRole('heading', { level: 1, name: 'Test course' });
-		const field = document.querySelector('.roadmap .koi-field') as HTMLElement;
-		expect(field.getAttribute('aria-hidden')).toBe('true');
-		expect(field.querySelectorAll('.koi')).toHaveLength(9);
+		const pond = (await waitFor(() => document.querySelector('.roadmap .pond'))) as HTMLElement;
+		expect(pond.getAttribute('aria-hidden')).toBe('true');
+		expect(document.querySelector('.credits')!.compareDocumentPosition(pond) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		// Nothing but the pond in its band: no text and no control sits over the koi.
+		expect(pond.textContent?.trim()).toBe('');
+		const field = pond.querySelector('.koi-field') as HTMLElement;
+		expect(field.querySelectorAll('.koi')).toHaveLength(5);
+		expect(document.querySelectorAll('.koi-field')).toHaveLength(1);
 	});
 
 	it('the setting hides the koi; "Ripples and movement" off keeps them still', async () => {
 		ctx.app.theme.setPreview({ ...ctx.app.theme.appearance, koi: true, waterMotion: false });
 		const { unmount } = render(Roadmap, { props: { courseId: null }, context: ctx.context });
 		await screen.findByRole('heading', { level: 1, name: 'Test course' });
-		expect(document.querySelector('.koi-field')).not.toBeNull();
+		await waitFor(() => expect(document.querySelector('.koi-field')).not.toBeNull());
 		expect(document.querySelector('.koi-field.swim')).toBeNull();
 		unmount();
 		ctx.app.theme.setPreview({ ...ctx.app.theme.appearance, koi: false });
 		render(Roadmap, { props: { courseId: null }, context: ctx.context });
-		await screen.findByRole('heading', { level: 1, name: 'Test course' });
+		await screen.findByText(/Test course ·/);
 		expect(document.querySelector('.koi-field')).toBeNull();
 		ctx.app.theme.setPreview(null);
 	});

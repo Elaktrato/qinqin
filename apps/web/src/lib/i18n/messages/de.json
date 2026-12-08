@@ -3298,6 +3298,7 @@
 	"flashcards.system.addedPartial": "{count} hinzugefügt; versuch es noch einmal, um den Rest hinzuzufügen",
 	"flashcards.system.adding": "Wird hinzugefügt",
 	"flashcards.system.addingProgress": "{done} von {total} werden hinzugefügt…",
+	"flashcards.system.allAdded": "Alles aus dieser Stufe ist schon in deinen Decks.",
 	"flashcards.system.characters": "{count, plural, one {# Zeichen} other {# Zeichen}}",
 	"flashcards.system.couldNotLoad": "Ließ sich nicht laden",
 	"flashcards.system.dataLicences": "Daten und Lizenzen",

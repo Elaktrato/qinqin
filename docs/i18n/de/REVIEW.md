@@ -1508,3 +1508,10 @@ in the line). **Agent reviews only; no person has reviewed these strings.** Appl
 - Both: `text` „… oder geh zurück zum <link>Start</link>.“ („zu Start“ clipped; the link keeps `nav.home`'s „Start“).
 - R1 only, taken: `text` „Lade die Seite neu …“ (R2 kept „sie“; „die Seite“ needs no look back at the heading).
 - `title` and `reload` OK from both, as drafted.
+## Level deck: all of it in the decks (2026-12-08)
+1 key (`flashcards.system.allAdded`, the quiet line under the buttons of a level deck once every word or character of
+the level is in the learner's decks), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no
+tools) with the page and its buttons („Zu meinen Decks hinzufügen“, „Diese Stufe lernen“) described. **Agent reviews
+only; no person has reviewed this string.** Applied:
+- OK from both, as drafted: „Alles aus dieser Stufe ist schon in deinen Decks.“ („Stufe“ as in „Diese Stufe lernen“;
+  „schon“ fits the du tone).

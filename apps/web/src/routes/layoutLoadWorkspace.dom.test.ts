@@ -33,6 +33,22 @@ describe('root layout load in a workspace (#297)', () => {
 		fetchSpy.mockRestore();
 	});
 
+	it('a cookie session (#377: the session key, no legacy token) is signed in too: the workspace\'s language (#484)', async () => {
+		localStorage.setItem('qinqin.sessionKey', 'key');
+		localStorage.setItem('qinqin.workspace', '7');
+		localStorage.setItem('qq.interfaceLanguage', 'en');
+		localStorage.setItem('qq.interfaceLanguage.workspace.7', 'xx');
+		await load();
+		expect(loadCatalogue).toHaveBeenCalledWith('xx');
+	});
+
+	it('a cookie session in a workspace without its own language: the account mirror, not the browser (#484)', async () => {
+		localStorage.setItem('qinqin.sessionKey', 'key');
+		localStorage.setItem('qq.interfaceLanguage', 'xx');
+		await load();
+		expect(loadCatalogue).toHaveBeenCalledWith('xx');
+	});
+
 	it('another remembered workspace without its own language: the account mirror', async () => {
 		localStorage.setItem('qinqin.token', 'tok');
 		localStorage.setItem('qinqin.workspace', '8');

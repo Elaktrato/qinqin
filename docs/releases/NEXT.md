@@ -18,6 +18,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   "Something went wrong on this page", with Reload and a link Home, and the server log gets one line naming the
   page's route and the error (no address, no account, nothing you were studying); see
   [Troubleshooting](https://github.com/Elaktrato/qinqin/wiki/Troubleshooting).
+- **Home and course page polish.** The course widget's first line no longer touches its heading's rule; the activity
+  widget's type tabs no longer show a scrollbar on a desktop (a click brings a cut-off tab into view); the course
+  page's "Find your place" link lines up with the text around it; a course section named after its level says it
+  once ("≈ N5", not "≈ N5 · ≈ N5"); the course page's koi swim in their own band at the end of the page instead of
+  behind its text; and a level deck whose words are all in your decks makes Study this level the main button and
+  says so.
 
 ## Upgrading
 
@@ -43,8 +49,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - The step names on a course path no longer split inside a word ("Gramma / tik"): a name may be wider than its step,
   centred under it, breaks between words and is hyphenated in the interface language when a word still does not fit
   (#489).
+- Sources: the pack tables read in the content column. Pack names have the same size as the other cells, a licence
+  such as "CC BY-SA 4.0" or "Unicode License v3" keeps to one line, and long attributions (URLs included) wrap
+  instead of being cut off, with every credit in full. Your corrections page now has its intro under the title, above
+  the list or the empty state, and the grammar page's tab title is in the interface language ("Grammatik · qinqin").
 ## Changes
 
 - **Grammar list:** each lesson row is stacked — the pattern, its meaning under it, then the quieter "same point as" note —
   so every row starts at the same edge on a phone. A check at the end of the row marks the lessons you have finished
   (a practice run, not just opening the lesson); screen readers hear it as "Done". (#491)
+- A workspace's interface language now shows as soon as it is saved, and the account's language on every start:
+  since the session moved to a cookie, each start was read as signed out and opened in the browser's language, so
+  Settings → Workspaces → Interface language (and the account's) stayed in the phone's language after saving (#484).
