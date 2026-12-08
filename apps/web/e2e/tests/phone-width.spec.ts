@@ -775,20 +775,26 @@ test('a planted overflow fails the guard', async ({ page }) => {
 test('a planted wrapped action fails the wrapped-action guard (#489)', async ({ page }) => {
 	await open(page, '/');
 	expect(await wrappedActions(page), 'Home has no wrapped action before anything is planted').toEqual([]);
-	// A short label squeezed to one character's width: it breaks between its characters (変 / 更).
+	// A short label beside a long title in a flex row: the title takes the room and the label breaks between its
+	// characters (変 / 更).
 	await page.evaluate(() => {
+		const row = document.createElement('div');
+		row.style.cssText = 'display: flex; gap: 8px; width: 300px';
+		const title = document.createElement('h2');
+		title.style.margin = '0';
+		title.textContent = 'HSK 3.0（漢字）· 3,106字中7字が定着以上'.repeat(2);
 		const button = document.createElement('button');
 		button.className = 'planted-action';
-		button.style.width = '1.2em';
 		button.textContent = '変更';
-		document.querySelector('main')!.append(button);
+		row.append(title, button);
+		document.querySelector('main')!.append(row);
 	});
 	expect((await wrappedActions(page)).join('\n')).toContain('planted-action');
-	await expect(expectNoWrappedActions(page, 'planted action')).rejects.toThrow(/more than one line/);
+	await expect(expectNoWrappedActions(page, 'planted action')).rejects.toThrow(/broken across lines/);
 	// Visually hidden text (clipped to a pixel) wraps by design and is not reported.
 	await page.evaluate(() => {
 		const button = document.querySelector<HTMLElement>('.planted-action')!;
-		button.style.width = '';
+		button.style.flexShrink = '0';
 		const hidden = document.createElement('span');
 		hidden.textContent = '閉じる';
 		hidden.style.cssText = 'position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)';
@@ -796,6 +802,30 @@ test('a planted wrapped action fails the wrapped-action guard (#489)', async ({ 
 		button.append(hidden);
 	});
 	await expectNoWrappedActions(page, 'a visually hidden label');
+
+	// A word split between two letters in a box narrower than the word ("Gramma / tik") fails; hyphenated it passes,
+	// and a word wider than the phone's column may break anywhere (the last resort against sideways scrolling).
+	await page.evaluate(() => {
+		const link = document.createElement('a');
+		link.href = '#';
+		link.className = 'planted-word';
+		link.style.cssText = 'display: inline-block; width: 3em; overflow-wrap: anywhere';
+		link.lang = 'de';
+		link.textContent = 'Neue Grammatik';
+		document.querySelector('main')!.append(link);
+	});
+	expect((await wrappedActions(page)).join('\n')).toMatch(/planted-word .*word split/);
+	await page.evaluate(() => {
+		document.querySelector<HTMLElement>('.planted-word')!.style.hyphens = 'auto';
+	});
+	await expectNoWrappedActions(page, 'a hyphenated word');
+	await page.evaluate((long) => {
+		const link = document.querySelector<HTMLElement>('.planted-word')!;
+		link.style.hyphens = '';
+		link.style.width = '';
+		link.textContent = long;
+	}, LONG);
+	await expectNoWrappedActions(page, 'a word wider than the screen');
 });
 
 test('a short action beside a long heading stays on one line: the character map\'s Change (#489)', async ({ page, learner }) => {
@@ -803,10 +833,30 @@ test('a short action beside a long heading stays on one line: the character map\
 	// The fixture's level list has a long name, so the map's heading fills its line (in Japanese: … · 1字中0字が定着以上).
 	await learner.api.call('PUT', `/api/workspaces/${learner.workspaces.zh}`, { settings: { masteryMap: { grading: 'pack:e2e-zh-levels' } } });
 	await check(page, '/stats/characters');
-	const change = page.getByRole('button', { name: msg('stats.map.change') });
-	await expect(change).toBeVisible();
+	await expect(page.getByRole('button', { name: msg('stats.map.change') })).toBeVisible();
 	await expect(page.getByRole('heading', { level: 2, name: /Chinese end-to-end test levels/ })).toBeVisible();
 	await expectNoWrappedActions(page, '/stats/characters with a long grading name');
+});
+
+test('the course path\'s step names break only between words, under each step (#489)', async ({ page, learner }) => {
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
+	await check(page, '/courses/e2e-zh-course');
+	const steps = page.locator('.stream-step');
+	await expect(steps.last().locator('.label')).toHaveText(msg('courses.stream.test'));
+	// The fixture's unit has no grammar lesson: every step name in turn on the step at the path's right edge (its
+	// third), where the room beside the step is smallest ("Gramma / tik" in German, from an owner's phone).
+	const names = ['grammar', 'listening', 'speaking', 'practice', 'reading', 'script'].map((kind) => msg(`courses.lesson.${kind}`));
+	names.push(msg('courses.lesson.words', { n: 12 }), msg('courses.lesson.catchUp', { n: 12 }), msg('courses.stream.test'));
+	const right = steps.nth(2);
+	for (const name of names) {
+		await right.locator('.label').evaluate((el, text) => (el.textContent = text), name);
+		await expectNoWrappedActions(page, `the course path with "${name}" on the right`);
+		await expectNoSidewaysScroll(page, `the course path with "${name}" on the right`);
+		// The name is centred under its step.
+		const dot = (await right.locator('.dot').boundingBox())!;
+		const label = (await right.locator('.label').boundingBox())!;
+		expect(Math.abs(dot.x + dot.width / 2 - (label.x + label.width / 2)), `"${name}" centred under its step`).toBeLessThan(1);
+	}
 });
 
 test('a grammar diagram and a word map fit a 360 px phone, light and dark (#276)', async ({ page, learner }) => {
