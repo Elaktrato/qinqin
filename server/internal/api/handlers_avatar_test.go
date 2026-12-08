@@ -285,16 +285,19 @@ func TestAdminRemovesAUsersPicture(t *testing.T) {
 		t.Fatalf("the admin list does not name bob's picture: %+v", list.Users)
 	}
 	path := "/api/admin/users/" + strconv.FormatInt(e.bobID, 10) + "/avatar"
-	if r := doJSON(t, http.MethodDelete, e.url, path, e.root, nil); r.StatusCode != http.StatusNoContent {
+	if r := doJSON(t, http.MethodDelete, e.url, path, e.root, nil); r.StatusCode != http.StatusUnprocessableEntity {
+		t.Fatalf("admin remove without re-authentication: %d", r.StatusCode)
+	}
+	if r := doJSON(t, http.MethodDelete, e.url, path, e.root, map[string]any{"currentPassword": "Secret-pass-1-root"}); r.StatusCode != http.StatusNoContent {
 		t.Fatalf("admin remove: %d", r.StatusCode)
 	}
 	if meAvatar(t, e, e.bob) != "" {
 		t.Fatal("bob still has a picture")
 	}
-	if r := doJSON(t, http.MethodDelete, e.url, path, e.root, nil); r.StatusCode != http.StatusNotFound || codeOf(t, r) != "not_found" {
+	if r := doJSON(t, http.MethodDelete, e.url, path, e.root, map[string]any{"currentPassword": "Secret-pass-1-root"}); r.StatusCode != http.StatusNotFound || codeOf(t, r) != "not_found" {
 		t.Fatalf("admin remove of none: %d", r.StatusCode)
 	}
-	if r := doJSON(t, http.MethodDelete, e.url, "/api/admin/users/99999/avatar", e.root, nil); r.StatusCode != http.StatusNotFound {
+	if r := doJSON(t, http.MethodDelete, e.url, "/api/admin/users/99999/avatar", e.root, map[string]any{"currentPassword": "Secret-pass-1-root"}); r.StatusCode != http.StatusNotFound {
 		t.Fatalf("admin remove of an unknown user: %d", r.StatusCode)
 	}
 	var audit struct {
@@ -408,7 +411,7 @@ func TestAvatarUploadRacingAnAccountDeletionStoresNothing(t *testing.T) {
 				if gone == "deleted" {
 					r = doJSON(t, http.MethodDelete, e.url, path, e.root, map[string]string{"currentPassword": "Secret-pass-1-root", "confirm": "bobby"})
 				} else {
-					r = doJSON(t, http.MethodPatch, e.url, path, e.root, map[string]any{"disabled": true})
+					r = doJSON(t, http.MethodPatch, e.url, path, e.root, map[string]any{"disabled": true, "currentPassword": "Secret-pass-1-root"})
 				}
 				if r.StatusCode >= 300 {
 					t.Errorf("%s bob in the hook: %d %s", gone, r.StatusCode, body(t, r))

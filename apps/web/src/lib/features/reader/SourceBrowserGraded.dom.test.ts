@@ -1,8 +1,8 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/library', () => ({
+vi.mock('#lib/api/library.ts', () => ({
 	listSources: vi.fn(),
 	listBooks: vi.fn(),
 	browseSource: vi.fn(),
@@ -13,9 +13,9 @@ vi.mock('$lib/api/library', () => ({
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
 
 import { goto } from '$app/navigation';
-import { ApiError } from '$lib/api/client';
-import { browseSource, gradedCatalogue, importFromSource, listBooks, listSources } from '$lib/api/library';
-import type { Book, GradedText, SourceInfo } from '$lib/api/types';
+import { ApiError } from '#lib/api/client.ts';
+import { browseSource, gradedCatalogue, importFromSource, listBooks, listSources } from '#lib/api/library.ts';
+import type { Book, GradedText, SourceInfo } from '#lib/api/types.ts';
 import fixture from '../../../../../../docs/contracts/graded/catalogue.json';
 import SourceBrowser from './SourceBrowser.svelte';
 

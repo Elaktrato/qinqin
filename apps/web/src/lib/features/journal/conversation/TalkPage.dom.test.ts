@@ -1,4 +1,4 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -11,7 +11,7 @@ vi.mock('./conversations', async (importOriginal) => ({
 vi.mock('../IdeasPanel.svelte', async () => ({ default: (await import('./EmptyStub.test.svelte')).default }));
 
 import { goto } from '$app/navigation';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import { listConversations, startConversation } from './conversations';
 import TalkPage from './TalkPage.svelte';
 
@@ -36,7 +36,7 @@ describe('TalkPage', () => {
 		const open = await screen.findByRole('link', { name: /周末/ });
 		expect(open.getAttribute('href')).toBe('/journal/talk/c1');
 		expect(open.textContent).toContain('3 messages');
-		await waitFor(() => expect((screen.getByRole('combobox', { name: 'Your level' }) as HTMLSelectElement).value).toBe('intermediate'));
+		await waitFor(() => expect(screen.getByRole('radio', { name: 'Intermediate' }).getAttribute('aria-checked')).toBe('true'));
 		expect(screen.getByText(/last 12 messages/)).toBeTruthy();
 		await fireEvent.input(screen.getByRole('textbox', { name: 'Topic (optional)' }), { target: { value: ' 学校 ' } });
 		const start = screen.getByRole('button', { name: 'Start' });
@@ -50,16 +50,15 @@ describe('TalkPage', () => {
 		let resolve!: (l: never[]) => void;
 		vi.mocked(listConversations).mockImplementation(() => new Promise((r) => (resolve = r as never)));
 		render(TalkPage, { props: { workspaceId: 3, gate, studyLang: 'zh-Hans' }, context: ctx.context });
-		const select = screen.getByRole('combobox', { name: 'Your level' }) as HTMLSelectElement;
-		await fireEvent.change(select, { target: { value: 'advanced' } });
+		await fireEvent.click(screen.getByRole('radio', { name: 'Advanced' }));
 		resolve([{ id: 'c1', topic: '', level: 'elementary', messageCount: 1, createdAt: '', updatedAt: '2026-11-24' }] as never);
 		await screen.findByRole('link', { name: /without a topic/ });
-		expect(select.value).toBe('advanced');
+		expect(screen.getByRole('radio', { name: 'Advanced' }).getAttribute('aria-checked')).toBe('true');
 	});
 
 	it('shows a refused start by its error code', async () => {
 		vi.mocked(listConversations).mockResolvedValue([]);
-		const { ApiError } = await import('$lib/api/client');
+		const { ApiError } = await import('#lib/api/client.ts');
 		vi.mocked(startConversation).mockRejectedValue(new ApiError(409, JSON.stringify({ error: 'conversation_limit', message: 'x' })));
 		render(TalkPage, { props: { workspaceId: 3, gate, studyLang: 'zh-Hans' }, context: ctx.context });
 		expect(await screen.findByText('No open conversations.')).toBeTruthy();

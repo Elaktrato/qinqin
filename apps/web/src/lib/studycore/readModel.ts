@@ -51,12 +51,12 @@ import { VACATION_PREFIX, parseVacation, type VacationPeriod } from './vacation'
 import { LEECH_POLICY_KEY, parseLeechPolicy } from './leech';
 import { KNOWN_PREFIX, parseKnownBatch, parseKnownMark } from './knownMarks';
 import type { StudySnapshot } from './plan';
-import { GOALS_KEY, parseGoalsRow, type ParsedGoals } from '$lib/goals/goals';
-import { STUDY_PLAN_KEY, parseStudyPlanRow, type ParsedStudyPlan } from '$lib/studyplan/row';
-import { MILESTONE_KEY_PREFIX } from '$lib/milestones/catalogue';
-import { parseSeenRows, tombstoneStamps } from '$lib/milestones/seen';
-import { keyedRowOf, type KeyedRow } from '$lib/sync/keyed';
-import type { StudyEvent } from '$lib/events';
+import { GOALS_KEY, parseGoalsRow, type ParsedGoals } from '#lib/goals/goals.ts';
+import { STUDY_PLAN_KEY, parseStudyPlanRow, type ParsedStudyPlan } from '#lib/studyplan/row.ts';
+import { MILESTONE_KEY_PREFIX } from '#lib/milestones/catalogue.ts';
+import { parseSeenRows, tombstoneStamps } from '#lib/milestones/seen.ts';
+import { keyedRowOf, type KeyedRow } from '#lib/sync/keyed.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
 import type { ReviewEvent, StudyCard, StudyData, StudyHistory, Deck } from './types';
 
 /** activeWeights is the workspace's FSRS weights; the defaults without a set. */
@@ -248,6 +248,31 @@ export function putTyped(rows: StudyRows, collection: StudyCollection, row: Stud
 	const key = studyKey(collection, identityOf(collection, row));
 	rows.unreadable.delete(key);
 	setLast(rows.typed, key, row);
+}
+
+/** A typed write that waits in the outbox (#455), as the row it will be once it lands. */
+export interface QueuedTyped {
+	collection: StudyCollection;
+	row: StudyRow;
+}
+
+/**
+ * overlayQueued: `rows` with the queued writes laid over them (outbox v4, #455): a queued row replaces what is held
+ * for its key unless the held row is newer (the flush merges then). A row this version cannot read is never
+ * replaced. A copy when anything is queued; `rows` itself otherwise.
+ */
+export function overlayQueued(rows: StudyRows, queued: readonly QueuedTyped[]): StudyRows {
+	if (queued.length === 0) return rows;
+	const out = copyRows(rows);
+	for (const { collection, row } of queued) {
+		if (row.workspaceId === undefined) continue;
+		const key = studyKey(collection, identityOf(collection, row));
+		if (out.unreadable.has(key)) continue;
+		const held = out.typed.get(key);
+		if (held !== undefined && !newerOrSame(newestOf([row.updatedAt, row.deletedAt]), newestOf([held.updatedAt, held.deletedAt]))) continue;
+		setLast(out.typed, key, row);
+	}
+	return out;
 }
 
 /** putKeyed holds a keyed row this tab wrote. */

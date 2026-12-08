@@ -39,16 +39,13 @@ type mailView struct {
 	Configured bool `json:"configured"`
 }
 
-func (s *server) settingsView(ctx context.Context, set auth.Settings) authSettingsView {
+func (s *adminAPI) settingsView(ctx context.Context, set auth.Settings) authSettingsView {
 	return authSettingsView{set.Registration, set.EmailPolicy, set.MFAEnforced, s.mfaEnforcedEffective(ctx, set), set.EmailCodeLogin, mailView{s.mailConfigured(ctx)},
 		set.Password.MinLength, set.Password.MaxAgeDays, commonPasswordsView{s.common.Len() > 0, s.common.Len()}}
 }
 
 // handleGetAuthSettings serves GET /api/admin/settings/auth.
-func (s *server) handleGetAuthSettings(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleGetAuthSettings(w http.ResponseWriter, r *http.Request) {
 	set, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
@@ -60,11 +57,8 @@ func (s *server) handleGetAuthSettings(w http.ResponseWriter, r *http.Request) {
 // handlePatchAuthSettings serves PATCH /api/admin/settings/auth with any
 // subset of the keys. MFA enforcement and email-code sign-in can be turned
 // on only while mail is configured.
-func (s *server) handlePatchAuthSettings(w http.ResponseWriter, r *http.Request) {
-	ap := s.requireAdminPrincipal(w, r)
-	if ap == nil {
-		return
-	}
+func (s *adminAPI) handlePatchAuthSettings(w http.ResponseWriter, r *http.Request) {
+	ap := principalOf(r)
 	admin := &ap.User
 	var req struct {
 		Registration   *string `json:"registration"`
@@ -79,11 +73,9 @@ func (s *server) handlePatchAuthSettings(w http.ResponseWriter, r *http.Request)
 		SignOutOthers bool `json:"signOutOthers"`
 		// Re-authentication when the change lowers a protection or signs
 		// everyone out (settingsPatchNeedsReauth).
-		CurrentPassword     string `json:"currentPassword"`
-		Code                string `json:"code"`
-		PasskeyConfirmation string `json:"passkeyConfirmation"`
+		adminProof // the acting administrator's re-authentication
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if !s.mailConfigured(r.Context()) && ((req.MFAEnforced != nil && *req.MFAEnforced) || (req.EmailCodeLogin != nil && *req.EmailCodeLogin)) {
@@ -101,7 +93,7 @@ func (s *server) handlePatchAuthSettings(w http.ResponseWriter, r *http.Request)
 		writeError(w, http.StatusUnprocessableEntity, "invalid_setting", err.Error())
 		return
 	}
-	if settingsPatchNeedsReauth(cur, patch, req.SignOutOthers) && !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
+	if settingsPatchNeedsReauth(cur, patch, req.SignOutOthers) && !s.requireAdminReauth(w, r, admin.ID, req.adminProof) {
 		return
 	}
 	set, err := auth.UpdateSettings(r.Context(), s.db, admin.ID, patch)

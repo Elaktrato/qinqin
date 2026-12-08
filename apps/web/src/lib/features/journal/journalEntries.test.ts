@@ -37,15 +37,17 @@ describe('JournalEntries', () => {
 		expect(store.items).toEqual([]);
 	});
 
-	it('markReviewed sets the flag and the badge load reads reviews', async () => {
-		const review = { entryId: 'a' } as Review;
-		const a = api([entry('a', '2026-11-01'), entry('b', '2026-11-02')], review);
+	it('keeps each read review as its summary; an entry without one is a draft; setReview updates it', async () => {
+		const reviewed = { entryId: 'a', textHash: 'h', annotations: [{ kind: 'mistake' }] } as Review;
+		const a = api([entry('a', '2026-11-01'), entry('b', '2026-11-02')]);
+		vi.mocked(a.review).mockImplementation(async (_ws, id) => (id === 'a' ? reviewed : null));
 		const store = new JournalEntries(a, 1);
+		expect(store.reviews.get('a')).toBeUndefined();
 		await store.load();
-		await vi.waitFor(() => expect(store.reviewed.has('a')).toBe(true));
-		expect(store.reviewed.has('b')).toBe(true);
-		store.markReviewed('c');
-		expect(store.reviewed.has('c')).toBe(true);
+		await vi.waitFor(() => expect(store.reviews.get('a')).toEqual({ textHash: 'h', mistakes: 1 }));
+		expect(store.reviews.get('b')).toBeNull();
+		store.setReview('c', { entryId: 'c', textHash: 'k', annotations: [] } as unknown as Review);
+		expect(store.reviews.get('c')).toEqual({ textHash: 'k', mistakes: 0 });
 	});
 
 	it('a load failure shows the catalogue error and retry loads again', async () => {

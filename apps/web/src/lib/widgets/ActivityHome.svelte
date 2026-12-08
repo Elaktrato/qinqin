@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { t } from '$lib/i18n';
-	import ActivityHeatmap from '$lib/activity/ActivityHeatmap.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import ActivityHeatmap from '#lib/activity/ActivityHeatmap.svelte';
 	import { DEFAULT_HEATMAP_LAYOUT, type HeatmapLayout } from './options';
 	import { heldOptions, refreshOptions } from './homeData';
 	import WidgetCard from './WidgetCard.svelte';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 
 	// The activity heatmap on the home page: the layout the person chose in
 	// Settings → Home (the `widget-options` row). The heatmap mounts only once

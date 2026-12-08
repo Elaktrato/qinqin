@@ -3,13 +3,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Settings → Workspaces → Interface language (#297). A fake second catalogue `de` is mocked in: the choices are the
 // catalogues that exist, so de.json (#144) becomes a choice by being added.
-vi.mock('$lib/i18n/negotiate', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/i18n/negotiate')>()),
+vi.mock('#lib/i18n/negotiate.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/i18n/negotiate.ts')>()),
 	SUPPORTED_LANGUAGES: ['en', 'de']
 }));
 
-import type { Workspace } from '$lib/api/types';
-import { testContext, updateWorkspaces, type TestContext } from '$lib/testing/context';
+import type { Workspace } from '#lib/api/types.ts';
+import { testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
 import WorkspaceLanguageSettings from './WorkspaceLanguageSettings.svelte';
 
 let ctx: TestContext = testContext();
@@ -66,7 +66,8 @@ describe('Settings → Workspaces → Interface language (#297)', () => {
 	});
 
 	it('a save the next start would not show (storage blocked) says so', async () => {
-		const setItem = vi.spyOn(localStorage, 'setItem').mockImplementation(() => {
+		// On the prototype: jsdom's Storage keeps a property set on the instance as an item, not a method.
+		const setItem = vi.spyOn(Object.getPrototypeOf(localStorage) as Storage, 'setItem').mockImplementation(() => {
 			throw new Error('denied');
 		});
 		open();

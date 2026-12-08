@@ -20,12 +20,21 @@ const lockPoll = 50 * time.Millisecond
 // lock takes the registry's exclusive lock, waiting until it is free or ctx
 // ends, and returns its release.
 func (r Registry) lock(ctx context.Context) (unlock func(), err error) {
-	if err := os.MkdirAll(r.Dir, 0o755); err != nil {
+	return LockDir(ctx, r.Dir)
+}
+
+// LockDir takes the builder lock of a file store directory (<dir>/.lock),
+// waiting until it is free or ctx ends, and returns its release. The data
+// packages hold it on <data>/packages and the offline dictionary files
+// (internal/offlinedict) on <data>/offline, so a second process on the same
+// data directory takes turns with every build.
+func LockDir(ctx context.Context, dir string) (unlock func(), err error) {
+	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return nil, err
 	}
 	// Read-only: flock needs no write access, so a lock file another user
 	// (root) created still works.
-	path := filepath.Join(r.Dir, lockFileName)
+	path := filepath.Join(dir, lockFileName)
 	f, err := os.OpenFile(path, os.O_RDONLY|os.O_CREATE, 0o644)
 	if err != nil {
 		if f, err = os.Open(path); err != nil {

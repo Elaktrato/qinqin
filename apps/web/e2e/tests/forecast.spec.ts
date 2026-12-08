@@ -1,4 +1,4 @@
-// Flow: the review forecast on Stats (#304, docs/contracts/stats/forecast.json). A learner with a card due in a few
+// Flow: the review forecast on Progress → Forecast (#304, #363, docs/contracts/stats/forecast.json). A learner with a card due in a few
 // days, an overdue card and two new cards sees the reviews of the next 30 days with today's, the new cards at the
 // daily limit and the overdue line; 7 days narrows the range; the table carries the numbers; a suspended card
 // (#302) leaves the forecast.
@@ -16,8 +16,8 @@ test('the forecast counts due, overdue and new cards, narrows to 7 days, and lea
 		{ kind: 'vocab', written: '私' }
 	]);
 
-	await page.goto('/stats');
-	const widget = page.getByRole('region', { name: msg('widgets.forecast.title') });
+	await page.goto('/stats/forecast');
+	const widget = page.getByRole('region', { name: msg('stats.tabs.forecast') });
 	const summary = widget.getByTestId('forecast-summary');
 	await expect(summary).toContainText(msg('stats.forecast.summary', { count: 2, days: 30, today: 1 }));
 	await expect(summary).toContainText(msg('stats.forecast.newCards', { count: 2 }));
@@ -25,7 +25,7 @@ test('the forecast counts due, overdue and new cards, narrows to 7 days, and lea
 
 	await widget.getByRole('radio', { name: msg('stats.forecast.rangeDays', { count: 7 }) }).check();
 	await expect(summary).toContainText(msg('stats.forecast.summary', { count: 2, days: 7, today: 1 }));
-	await expect(widget.locator('.chart [data-day]')).toHaveCount(7);
+	await expect(widget.locator('.column')).toHaveCount(7);
 
 	await widget.getByText(msg('stats.forecast.showTable')).click();
 	const table = widget.getByRole('table', { name: msg('stats.forecast.caption') });
@@ -50,7 +50,7 @@ test('the forecast counts due, overdue and new cards, narrows to 7 days, and lea
 			return pulled.collections.cards.some((card) => card.extra.suspended !== undefined);
 		})
 		.toBe(true);
-	await page.goto('/stats');
+	await page.goto('/stats/forecast');
 	await expect(summary).toContainText(msg('stats.forecast.summary', { count: 1, days: 30, today: 0 }));
 	await expect(widget.getByText(msg('stats.forecast.overdue', { count: 1 }))).toHaveCount(0);
 });

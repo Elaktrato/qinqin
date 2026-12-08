@@ -1,31 +1,31 @@
-import { testContext, updateWorkspaces, type TestContext } from '$lib/testing/context';
+import { testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import popupFixture from '../../../../../../docs/contracts/reader/popup-written.json';
 import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
-import type { LookupResult, Workspace } from '$lib/api/types';
+import type { LookupResult, Workspace } from '#lib/api/types.ts';
 
-vi.mock('$lib/api/entries', () => ({ addSentence: vi.fn(), getEntry: vi.fn() }));
-vi.mock('$lib/features/flashcards/commands/cards', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/features/flashcards/commands/cards')>()),
+vi.mock('#lib/api/entries.ts', () => ({ addSentence: vi.fn(), getEntry: vi.fn() }));
+vi.mock('#lib/features/flashcards/commands/cards.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/features/flashcards/commands/cards.ts')>()),
 	addCard: vi.fn(async () => ({}))
 }));
-vi.mock('$lib/studycore/commands/keyed', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/commands/keyed')>()),
+vi.mock('#lib/studycore/commands/keyed.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/commands/keyed.ts')>()),
 	setKnownMark: vi.fn(async () => {})
 }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	getStudyData: vi.fn(async () => ({ decks: [], cards: [] })),
 	hasCard: vi.fn(() => false)
 }));
 
 
-import { LookupRecorder } from '$lib/lookups/recorder';
-import { addSentence, getEntry } from '$lib/api/entries';
-import { addCard } from '$lib/features/flashcards/commands/cards';
-import { setKnownMark } from '$lib/studycore/commands/keyed';
-import { getStudyData, hasCard } from '$lib/studycore/data';
+import { LookupRecorder } from '#lib/lookups/recorder.ts';
+import { addSentence, getEntry } from '#lib/api/entries.ts';
+import { addCard } from '#lib/features/flashcards/commands/cards.ts';
+import { setKnownMark } from '#lib/studycore/commands/keyed.ts';
+import { getStudyData, hasCard } from '#lib/studycore/data.ts';
 import AddToStudyButtons from './AddToStudyButtons.svelte';
 
 let ctx: TestContext = testContext();
@@ -177,7 +177,7 @@ describe("You've looked this up N times (#72)", () => {
 		await recorder(5);
 		vi.mocked(hasCard).mockReturnValueOnce(true);
 		mount();
-		await screen.findByText('In study');
+		await screen.findByRole('button', { name: '学 is in study' });
 		expect(screen.queryByText(HINT)).toBeNull();
 	});
 
@@ -212,31 +212,36 @@ describe('the lighter popup actions (#102)', () => {
 	const mount = (over: Record<string, unknown> = {}) =>
 		render(AddToStudyButtons, { props: { result: result('word'), workspaceId: 3, paragraph: null, hold: vi.fn(), ...over } as never, context: ctx.context });
 	const ready = async (name: string | RegExp) => {
-		const b = (await screen.findByRole('button', { name })) as HTMLButtonElement;
-		await waitFor(() => expect(b.disabled).toBe(false));
-		return b;
+		// Re-queried: with decks the Deck action becomes the deck menu's button once the study data is in.
+		let b: HTMLButtonElement | null = null;
+		await waitFor(() => {
+			b = screen.getByRole('button', { name }) as HTMLButtonElement;
+			expect(b.disabled).toBe(false);
+			expect(b.getAttribute('aria-busy')).not.toBe('true');
+		});
+		return b!;
 	};
 
-	it('"Add to deck" is the primary button and adds to General in one click (as before)', async () => {
+	it('Deck is the first icon action and adds to General in one tap when there are no other decks (#362)', async () => {
 		mount();
 		const add = await ready('Add to deck: 学');
-		expect(add.textContent).toContain('Add to deck');
-		expect(add.classList.contains('primary')).toBe(true);
+		expect(add.textContent).toContain('Deck');
+		expect(add.closest('[role="toolbar"]')?.getAttribute('aria-label')).toBe('Word actions');
 		await fireEvent.click(add);
 		await waitFor(() => expect(addCard).toHaveBeenCalled());
 		const [, ws, , opts] = vi.mocked(addCard).mock.calls[0] as unknown as [unknown, number, number, Record<string, unknown>];
 		expect(opts.deckIds).toEqual(['general']);
 		expect(ws, 'the book\'s workspace').toBe(3);
-		expect(await screen.findByText('In study')).toBeTruthy();
+		expect(await screen.findByRole('button', { name: '学 is in study' })).toBeTruthy();
 	});
 
-	it('"Choose a deck" opens a Menu of decks, Escape returns focus to it, choosing one adds there', async () => {
+	it('with decks, Deck opens a Menu of decks (General first), Escape returns focus to it, choosing one adds there', async () => {
 		vi.mocked(getStudyData).mockResolvedValue({
 			decks: [{ id: 'd1', name: 'Lu Xun', createdAt: '2026-11-01T00:00:00Z' }],
 			cards: []
 		} as never);
 		mount();
-		const choose = await ready('Choose a deck');
+		const choose = await ready('Add to deck: 学');
 		await fireEvent.click(choose);
 		const menu = await screen.findByRole('menu');
 		expect(within(menu).getAllByRole('menuitem').map((i) => i.textContent?.trim())).toEqual(['General', 'Lu Xun']);
@@ -316,7 +321,8 @@ describe('Save this sentence (#279)', () => {
 		await screen.findByText('Sentence saved as a new card.');
 		expect(addSentence).toHaveBeenCalledWith(11, '我在学中文。');
 		expect(addCard).toHaveBeenCalledWith(expect.anything(), 3, 11, { kind: 'sentence', sentenceId: 5, deckIds: ['d1'], written: '学' });
-		expect(screen.queryByRole('button', { name: 'Save this sentence for 学' })).toBeNull();
+		// The Sentence action keeps its place, off now (#362).
+		expect((screen.getByRole('button', { name: 'Save this sentence for 学' }) as HTMLButtonElement).disabled).toBe(true);
 	});
 
 	it('Reading card (#184) saves the sentence with its place as a Read the sentence card in the word\'s decks', async () => {
@@ -373,20 +379,21 @@ describe('Save this sentence (#279)', () => {
 		expect(screen.getByRole('button', { name: 'Save this sentence for 学' })).toBeTruthy();
 	});
 
-	it('is not offered without a sentence, for a character, or for a word not in study', async () => {
+	it('is off (in its place) without a sentence, for a character, or for a word not in study (#362)', async () => {
+		const off = () => (screen.getByRole('button', { name: /Save this sentence/ }) as HTMLButtonElement).disabled;
 		studied();
 		mount({ paragraph: null });
-		await screen.findByText('In study');
-		expect(screen.queryByRole('button', { name: /Save this sentence/ })).toBeNull();
+		await screen.findByRole('button', { name: '学 is in study' });
+		expect(off()).toBe(true);
 		cleanup();
 		mount({ result: { ...result('character'), start: 2, end: 3 } });
-		await screen.findByText('In study');
-		expect(screen.queryByRole('button', { name: /Save this sentence/ })).toBeNull();
+		await screen.findByRole('button', { name: '学 is in study' });
+		expect(off()).toBe(true);
 		cleanup();
 		vi.mocked(hasCard).mockReturnValue(false);
 		mount();
 		await screen.findByRole('button', { name: 'Add to deck: 学' });
-		expect(screen.queryByRole('button', { name: /Save this sentence/ })).toBeNull();
+		expect(off()).toBe(true);
 	});
 
 	it('the automatic mode saves on look-up when the workspace turns it on', async () => {

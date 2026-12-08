@@ -9,7 +9,7 @@ import { addCards } from '../support/study';
 
 async function startSession(page: import('@playwright/test').Page): Promise<void> {
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: 'Start studying' }).click();
+	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 	// The card is resolved once its Hint button is there.
 	await expect(page.getByRole('button', { name: 'Hint' })).toBeVisible();

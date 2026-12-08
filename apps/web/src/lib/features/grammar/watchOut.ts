@@ -3,7 +3,7 @@
 // GET /api/journal/watch-out/{pack}/{lesson}?workspace=. The server decides the match;
 // a client only reads the answer, leniently.
 
-import { api } from '$lib/api/client';
+import { api } from '#lib/api/client.ts';
 
 export interface WatchOutItem {
 	entryId: string;

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { LookupResult } from '$lib/api/types';
-import { LOOKUP_WINDOW } from '$lib/api/lookup';
+import type { LookupResult } from '#lib/api/types.ts';
+import { LOOKUP_WINDOW } from '#lib/api/lookup.ts';
 import { cachedLookup } from './lookupCache';
 
 function result(term: string, start: number): LookupResult {

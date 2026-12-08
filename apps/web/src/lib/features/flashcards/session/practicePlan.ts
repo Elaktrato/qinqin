@@ -4,12 +4,12 @@
 // shuffled with the session seed). Only stored cards that are not suspended;
 // no companions, no limits. Pure.
 
-import { shuffleTokens } from '$lib/exercises/wordSalad';
-import { compareById, instantOf, isValidReview } from '$lib/studycore/reviewOrder';
-import type { Schedule } from '$lib/studycore/scheduler';
-import { isSuspended } from '$lib/studycore/suspend';
-import type { PracticeEvent, ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
-import { addDays, type StudyDay } from '$lib/time/studyDay';
+import { shuffleTokens } from '#lib/exercises/wordSalad.ts';
+import { compareById, instantOf, isValidReview } from '#lib/studycore/reviewOrder.ts';
+import type { Schedule } from '#lib/studycore/scheduler.ts';
+import { isSuspended } from '#lib/studycore/suspend.ts';
+import type { PracticeEvent, ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
+import { addDays, type StudyDay } from '#lib/time/studyDay.ts';
 
 /** The cards a setup covers: its decks, or the entries of its level. */
 export type PracticeScope = { deckIds: readonly string[] } | { entryIds: readonly number[] };

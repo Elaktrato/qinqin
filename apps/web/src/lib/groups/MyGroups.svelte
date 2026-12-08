@@ -1,26 +1,33 @@
 <script lang="ts">
-	// The caller's groups (#313): requests to join (accept or decline), the groups they are in, and joining with
-	// an invite link or code. A link `/groups#join=<token>` opens the join step with the code filled in; the
+	// The caller's groups (#313), the Groups tab of the Community place (#364 CommunityGroups, GroupInvite, GroupJoin and
+	// GroupNew boards): invitations to join (Accept, No thanks), the groups they are in as rows (members, your role,
+	// the group admins' faces), "Join with an invite" (a sheet) and, for a server administrator, "Start a group" (a
+	// sheet; only they create groups). A link `/groups#join=<token>` opens the join sheet with the code filled in; the
 	// fragment never reaches a server and is dropped from the address once read.
+	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { acceptGroup, checkJoin, joinGroup, leaveGroup, myGroups, type GroupView } from '$lib/api/groups';
-	import { t } from '$lib/i18n';
-	import { Button, Chip, Field, Section } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { acceptGroup, leaveGroup, myGroups, type GroupView } from '#lib/api/groups.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { adminSectionHref } from '#lib/settings/tabs.ts';
+	import { Button, FaceStack, Icon, Row, Section, StateNote } from '#lib/ui/index.ts';
+	import GroupJoin from './GroupJoin.svelte';
+	import GroupNew from './GroupNew.svelte';
 	import { adminNames, joinToken, roleLabel } from './rules';
 
+	const app = useApp();
+	const admin = $derived(app.auth.user?.admin === true);
 	let groups = $state<GroupView[]>([]);
 	let loaded = $state(false);
 	let error = $state('');
 	let notice = $state('');
 	let busy = $state(false);
-
+	let joining = $state(false);
+	let starting = $state(false);
 	let code = $state('');
-	let joinError = $state('');
-	// The group a checked code adds the caller to, before they join.
-	let found = $state<{ token: string; name: string; description: string } | null>(null);
 
-	const requests = $derived(groups.filter((g) => g.status === 'pending'));
+	const invitations = $derived(groups.filter((g) => g.status === 'pending'));
 	const mine = $derived(groups.filter((g) => g.status === 'active'));
 
 	async function load(): Promise<void> {
@@ -31,41 +38,6 @@
 			error = errorText(err, t('groups.error.load'));
 		} finally {
 			loaded = true;
-		}
-	}
-
-	async function check(token: string): Promise<void> {
-		joinError = '';
-		found = null;
-		if (token === '') {
-			joinError = t('groups.join.noCode');
-			return;
-		}
-		busy = true;
-		try {
-			const out = await checkJoin(token);
-			found = { token, name: out.group.name, description: out.group.description };
-		} catch (err) {
-			joinError = errorText(err, t('groups.join.error'));
-		} finally {
-			busy = false;
-		}
-	}
-
-	async function join(): Promise<void> {
-		if (!found || busy) return;
-		busy = true;
-		joinError = '';
-		try {
-			const out = await joinGroup(found.token);
-			notice = t('groups.join.done', { name: out.group.name });
-			found = null;
-			code = '';
-			await load();
-		} catch (err) {
-			joinError = errorText(err, t('groups.join.error'));
-		} finally {
-			busy = false;
 		}
 	}
 
@@ -90,163 +62,88 @@
 		if (token !== '') {
 			history.replaceState(history.state, '', location.pathname + location.search);
 			code = token;
-			void check(token);
+			joining = true;
 		}
 		void load();
 	});
 </script>
 
 <div class="groups">
-	<h1>{t('groups.title')}</h1>
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
-	<p class="notice" role="status">{notice}</p>
+	<p class="status" role="status">{notice}</p>
 
-	{#if requests.length > 0}
+	{#if invitations.length > 0}
 		<Section title={t('groups.requests.title')}>
-			<ul class="list">
-				{#each requests as g (g.id)}
-					<li>
-						<div class="what">
-							<span class="name">{g.name}</span>
-							{#if g.description}<span class="muted">{g.description}</span>{/if}
-							{#if g.admins.length > 0}
-								<span class="muted">{t('groups.admins', { names: adminNames(g.admins) })}</span>
-							{/if}
-						</div>
-						<div class="actions">
-							<Button disabled={busy} onclick={() => answer(g, true)}
-								aria-label={t('groups.request.acceptNamed', { name: g.name })}>{t('groups.request.accept')}</Button
-							>
-							<Button disabled={busy} onclick={() => answer(g, false)}
-								aria-label={t('groups.request.declineNamed', { name: g.name })}>{t('groups.request.decline')}</Button
-							>
-						</div>
-					</li>
-				{/each}
-			</ul>
+			{#each invitations as g (g.id)}
+				<Row label={g.name} sub={[t('groups.invite.youre'), g.admins.length > 0 ? t('groups.admins', { names: adminNames(g.admins) }) : '', t('groups.memberCount', { count: g.memberCount })].filter(Boolean).join(' · ')}
+					href={`/groups/${g.id}`} />
+				<div class="answer">
+					<Button variant="plain" tone="muted" disabled={busy} aria-label={t('groups.request.declineNamed', { name: g.name })} onclick={() => answer(g, false)}
+						>{t('groups.invite.noThanks')}</Button
+					>
+					<Button variant="filled" disabled={busy} aria-label={t('groups.request.acceptNamed', { name: g.name })} onclick={() => answer(g, true)}
+						>{t('groups.request.accept')}</Button
+					>
+				</div>
+			{/each}
 		</Section>
 	{/if}
 
 	<Section title={t('groups.mine.title')}>
-		{#if mine.length > 0}
-			<ul class="list">
-				{#each mine as g (g.id)}
-					<li>
-						<div class="what">
-							<a class="name" href="/groups/{g.id}">{g.name}</a>
-							<span class="muted">{t('groups.memberCount', { count: g.memberCount })}</span>
-						</div>
-						<div class="tags">
-							{#if g.role === 'groupAdmin'}<Chip>{roleLabel(g.role)}</Chip>{/if}
-							{#if g.locked}<Chip>{t('groups.locked')}</Chip>{/if}
-						</div>
-					</li>
-				{/each}
-			</ul>
-		{:else if loaded}
-			<p class="muted">{t('groups.mine.none')}</p>
-		{/if}
-	</Section>
-
-	<Section title={t('groups.join.title')}>
-		<form
-			class="stack"
-			onsubmit={(e) => {
-				e.preventDefault();
-				void check(joinToken(code));
-			}}
-		>
-			<Field label={t('groups.join.code')} hint={t('groups.join.hint')} bind:value={code} autocomplete="off"
-				spellcheck="false" autocapitalize="off" />
-			<Button type="submit" disabled={busy}>{t('groups.join.check')}</Button>
-		</form>
-		{#if joinError}<p class="error" role="alert">{joinError}</p>{/if}
-		{#if found}
-			<div class="found" role="group" aria-label={t('groups.join.confirm', { name: found.name })}>
-				<p>{t('groups.join.confirm', { name: found.name })}</p>
-				{#if found.description}<p class="muted">{found.description}</p>{/if}
-				<p class="muted">{t('groups.join.privacy')}</p>
-				<div class="actions">
-					<Button variant="primary" disabled={busy} onclick={join}>{t('groups.join.submit')}</Button>
-					<Button disabled={busy} onclick={() => (found = null)}>{t('common.action.cancel')}</Button>
-				</div>
-			</div>
+		{#each mine as g (g.id)}
+			<Row label={g.name} sub={[t('groups.memberCount', { count: g.memberCount }), g.role === 'groupAdmin' ? roleLabel(g.role) : '', g.locked ? t('groups.locked') : ''].filter(Boolean).join(' · ')}
+				href={`/groups/${g.id}`}>
+				{#snippet trail()}
+					{#if g.admins.length > 0}<FaceStack people={g.admins.map((a) => ({ name: a.name }))} label={t('groups.admins', { names: adminNames(g.admins) })} max={3} />{/if}
+				{/snippet}
+			</Row>
+		{:else}
+			{#if loaded}<StateNote kind="empty" layout="inline" title={t('groups.mine.none')} text={t('groups.join.how')} />{/if}
+		{/each}
+		<Row label={t('groups.join.title')} onclick={() => (joining = true)}>
+			{#snippet lead()}<Icon name="add" />{/snippet}
+		</Row>
+		{#if admin}
+			<Row label={t('groups.start')} onclick={() => (starting = true)}>
+				{#snippet lead()}<Icon name="groups" />{/snippet}
+			</Row>
 		{/if}
 	</Section>
 </div>
 
+<GroupJoin bind:open={joining} bind:code onjoined={(name) => {
+	notice = t('groups.join.done', { name });
+	void load();
+}} />
+{#if admin}
+	<GroupNew bind:open={starting} oncreated={() => void goto(adminSectionHref('groups'))} />
+{/if}
+
 <style>
 	.groups {
+		display: grid;
+		gap: var(--space-4);
 		max-width: 40rem;
 	}
-
-	h1 {
-		margin: 0 0 var(--space-4);
-	}
-
-	.list {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: var(--space-3);
-	}
-
-	.list li {
+	.answer {
 		display: flex;
-		flex-wrap: wrap;
+		justify-content: flex-end;
 		gap: var(--space-2);
-		justify-content: space-between;
-		align-items: center;
+		padding-block: var(--space-2);
+		border-bottom: 1px solid var(--hair);
 	}
-
-	.what {
-		display: grid;
-		gap: var(--space-1);
-		min-width: 0;
-		overflow-wrap: anywhere;
-	}
-
-	.name {
-		font-weight: var(--weight-strong);
-	}
-
-	.tags,
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		align-items: center;
-	}
-
-	.stack {
-		display: grid;
-		gap: var(--space-3);
-		max-width: 26rem;
-	}
-
-	.found {
-		margin-top: var(--space-4);
-		display: grid;
-		gap: var(--space-2);
-	}
-
-	.found p {
+	.status,
+	.error {
 		margin: 0;
-		overflow-wrap: anywhere;
+		font-size: var(--font-size-s);
 	}
-
-	.muted {
+	.status {
 		color: var(--readable-muted);
 	}
-
-	.notice:empty {
+	.status:empty {
 		display: none;
 	}
-
 	.error {
 		color: var(--readable-bad);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
 	}
 </style>

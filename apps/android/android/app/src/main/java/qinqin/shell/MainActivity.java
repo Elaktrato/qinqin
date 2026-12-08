@@ -2,6 +2,7 @@ package qinqin.shell;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.webkit.CookieManager;
 import androidx.activity.EdgeToEdge;
 import androidx.core.splashscreen.SplashScreen;
 import com.getcapacitor.BridgeActivity;
@@ -109,6 +110,16 @@ public class MainActivity extends BridgeActivity {
         new Thread(() -> {
             if (ServerCheck.check(origin) == ServerCheck.Result.NOT_QINQIN) showFirstRunError("notQinqin");
         }, "qinqin-server-check").start();
+    }
+
+    /**
+     * The session is an HttpOnly cookie (#377): write the WebView's cookies to disk whenever the app leaves the
+     * front, so a sign-in survives the app being killed right after it.
+     */
+    @Override
+    public void onPause() {
+        super.onPause();
+        CookieManager.getInstance().flush();
     }
 
     /** The saved server's page failed to load: show the first-run screen with the failure. */

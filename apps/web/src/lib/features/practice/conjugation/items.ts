@@ -3,9 +3,9 @@
 // the family (it rotates with the item's answers) and is recognised first and after a wrong answer, produced
 // otherwise.
 
-import type { DrillAnswer } from '$lib/studycore/drills';
-import type { StudyHistory } from '$lib/studycore/types';
-import { FAMILY_FORMS, isConjugationFamily, type ConjugationFamily } from '$lib/exercises/conjugationSettings';
+import type { DrillAnswer } from '#lib/studycore/drills.ts';
+import type { StudyHistory } from '#lib/studycore/types.ts';
+import { FAMILY_FORMS, isConjugationFamily, type ConjugationFamily } from '#lib/exercises/conjugationSettings.ts';
 import type { DrillItem } from '../types';
 import type { ConjugationWord } from './words';
 

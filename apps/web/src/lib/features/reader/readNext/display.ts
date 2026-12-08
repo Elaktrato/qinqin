@@ -1,8 +1,8 @@
 // What a "read next" row says and where it leads (#183). Pure, over translated messages.
-import { getLanguage, t } from '$lib/i18n';
-import { formatPercent } from '$lib/i18n/format';
-import { titleText } from '$lib/features/courses/roadmap';
-import { courseHref } from '$lib/features/courses/route';
+import { getLanguage, t } from '#lib/i18n/index.ts';
+import { formatPercent } from '#lib/i18n/format.ts';
+import { titleText } from '#lib/features/courses/roadmap.ts';
+import { courseHref } from '#lib/features/courses/route.ts';
 import { bookHref } from '../route';
 import type { ReadNextCandidate } from './api';
 import { READING_LESSON } from './load';

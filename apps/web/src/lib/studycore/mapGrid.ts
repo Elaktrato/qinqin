@@ -3,9 +3,10 @@
 // "Group by" choice and finding a character to jump to. charGroups.ts owns
 // the grouping and mastery logic; this module only shapes the page.
 
-import type { CharRow } from '$lib/api/types';
-import { t, type MessageKey } from '$lib/i18n';
-import { formatNumber } from '$lib/i18n/format';
+import type { CharRow } from '#lib/api/types.ts';
+import { t } from '#lib/i18n/index.ts';
+import { STAGE_INFO } from '#lib/stages/stages.ts';
+import { formatNumber } from '#lib/i18n/format.ts';
 import {
 	buildSections,
 	dataGap,
@@ -17,38 +18,8 @@ import {
 	type Stage
 } from './charGroups';
 
-/**
- * The five stages in legend order, with their visible names. The names are
- * deliberately not the word states' (New/Learning/Young/Mature, see
- * lib/stats/wordStates.ts): a word's schedule state and a character's mastery
- * band are different things. The stage ids stay as they are in code.
- */
-function stage(id: Stage, label: MessageKey): { stage: Stage; readonly label: string } {
-	return {
-		stage: id,
-		get label() {
-			return t(label);
-		}
-	};
-}
-
-export const STAGE_INFO: readonly { stage: Stage; readonly label: string }[] = [
-	stage('unknown', 'stats.map.stage.unknown'),
-	stage('fresh', 'stats.map.stage.fresh'),
-	stage('learning', 'stats.map.stage.learning'),
-	stage('mature', 'stats.map.stage.mature'),
-	stage('learned', 'stats.map.stage.learned')
-];
-
-/**
- * defaultOpenSections is the open state a grouping starts with: every
- * non-empty section, so a learner sees literally every character. The
- * batched renderer (see renderedCount) keeps that cheap: each section
- * paints a first batch and the biggest ones stream in.
- */
-export function defaultOpenSections(sections: readonly { id: string; size: number }[]): Set<string> {
-	return new Set(sections.filter((section) => section.size > 0).map((section) => section.id));
-}
+/** The stages in legend order, with their visible names (lib/stages, one scale for words and characters). */
+export { STAGE_INFO };
 
 /**
  * gridMove is the roving-tabindex step inside one section laid out in
@@ -118,31 +89,6 @@ export function learnedSummary(learned: number, total: number): string {
 
 function primarySubtag(code: string): string {
 	return code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
-}
-
-/** jumpGlyph is the character a "Jump to" input asks for: its first code point. */
-export function jumpGlyph(input: string): string | null {
-	const first = Array.from(input.trim())[0];
-	return first === undefined ? null : first;
-}
-
-/**
- * locateGlyph finds the cell showing `glyph`: the cell of that glyph
- * first, else the first cell listing it as a variant (愛 finds 爱).
- */
-export function locateGlyph(
-	sections: readonly { id: string; cells: readonly CellState[] }[],
-	glyph: string
-): { sectionId: string; index: number } | null {
-	for (const section of sections) {
-		const index = section.cells.findIndex((cell) => cell.char.c === glyph);
-		if (index >= 0) return { sectionId: section.id, index };
-	}
-	for (const section of sections) {
-		const index = section.cells.findIndex((cell) => cell.char.v?.includes(glyph) ?? false);
-		if (index >= 0) return { sectionId: section.id, index };
-	}
-	return null;
 }
 
 /** filterAnnouncement is the live-region text after a filter changes. */

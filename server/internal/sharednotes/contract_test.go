@@ -22,11 +22,11 @@ func TestRulesMatchTheContract(t *testing.T) {
 	}
 	var api struct {
 		Limits struct {
-			MaxChars, MaxPerEntry, MaxList, MaxLanguage int
+			MaxChars, MaxPerEntry, MaxList, MaxLanguage, MaxForWords int
 		} `json:"limits"`
 	}
 	read("api.json", &api)
-	if l := api.Limits; l.MaxChars != sharednotes.MaxChars || l.MaxPerEntry != sharednotes.MaxPerEntry || l.MaxList != sharednotes.MaxList || l.MaxLanguage != sharednotes.MaxLanguage {
+	if l := api.Limits; l.MaxChars != sharednotes.MaxChars || l.MaxPerEntry != sharednotes.MaxPerEntry || l.MaxList != sharednotes.MaxList || l.MaxLanguage != sharednotes.MaxLanguage || l.MaxForWords != sharednotes.MaxForWords {
 		t.Errorf("limits %+v differ from the store's", l)
 	}
 	var rules struct {

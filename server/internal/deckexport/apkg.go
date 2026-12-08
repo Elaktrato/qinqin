@@ -457,6 +457,9 @@ func (b *builder) finish(ctx context.Context, db *sql.DB) error {
 		"activeDecks": []int64{firstDeck}, "curDeck": firstDeck, "newSpread": 0, "collapseTime": 1200, "timeLim": 0,
 		"estTimes": true, "dueCounts": true, "curModel": VocabModelID, "nextPos": b.newPos, "sortType": "noteFld",
 		"sortBackwards": false, "addToCur": true,
+		// The revlog's learning rows use four buttons: the v2 scheduler (an
+		// absent schedVer reads as v1, #60).
+		"schedVer": 2,
 	}
 	j := func(v any) string {
 		out, _ := json.Marshal(v)

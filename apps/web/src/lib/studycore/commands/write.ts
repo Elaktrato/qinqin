@@ -6,9 +6,12 @@
 // so the next plan reads a delta first. Either way the cache's listeners hear
 // which workspace changed (data.ts onStudyChange).
 
-import { PartialPushError } from '$lib/sync/push';
-import { keyedData, pushKeyed, type KeyedRow, type KeyedWrite } from '$lib/sync/keyed';
-import { stampOf } from '$lib/sync/push';
+import { PartialPushError } from '#lib/sync/push.ts';
+import { keyedData, pushKeyed, type KeyedRow, type KeyedWrite } from '#lib/sync/keyed.ts';
+import { stampOf } from '#lib/sync/push.ts';
+import { isUnreachable } from '#lib/offline/fallback.ts';
+import { rowKey, type QueuedRow, type RowMode } from '../outbox';
+import { identityOf } from '../rows';
 import { ALL_WORKSPACES, assertReadableKeyed, planningView, type StudyState } from '../data';
 import type { StudyView } from '../readModel';
 import type { StudyWrite } from '../plan';
@@ -29,7 +32,7 @@ function heldRow(workspaceId: number, write: StudyWrite, stamp: string): StudyRo
 }
 
 /** The cache of the session that started a write: once that session ended, its answer changes nothing (#173). */
-type Bound = Pick<StudyState['cache'], 'applyTyped' | 'applyKeyed' | 'markStale'>;
+type Bound = Pick<StudyState['cache'], 'applyTyped' | 'applyKeyed' | 'markStale' | 'touch'>;
 
 function bound(study: StudyState): Bound {
 	const { cache } = study;
@@ -37,7 +40,8 @@ function bound(study: StudyState): Bound {
 	return {
 		applyTyped: (...args) => (live() ? cache.applyTyped(...args) : undefined),
 		applyKeyed: (...args) => (live() ? cache.applyKeyed(...args) : undefined),
-		markStale: (...args) => (live() ? cache.markStale(...args) : undefined)
+		markStale: (...args) => (live() ? cache.markStale(...args) : undefined),
+		touch: (...args) => (live() ? cache.touch(...args) : undefined)
 	};
 }
 
@@ -52,32 +56,69 @@ function hold(cache: Bound, workspaceId: number, writes: readonly StudyWrite[], 
 	for (const [collection, rows] of byCollection) cache.applyTyped(workspaceId, collection, rows);
 }
 
+/** The outbox key of a typed write. */
+function keyOf(workspaceId: number, write: StudyWrite): string {
+	return rowKey(workspaceId, write.collection, identityOf(write.collection, write.row));
+}
+
 /**
  * pushStudy writes typed study rows through POST /api/sync/push in sequential
  * chunks (last write wins on `updatedAt`, see stampOf). A chunk the server only
  * partly applied (a newer row won, or it refused one) is a PartialPushError:
  * callers must never report success for it.
+ *
+ * `offline` (#455, outbox v4): when the server cannot be reached (no answer, or 502/503/504) the writes not yet
+ * landed are committed to the session's outbox as `add` or `edit` and shown at once (the study cache lays them over
+ * its rows); the call then resolves as if they had landed, and the outbox sends them later. A write that lands
+ * removes a queued write of the same row: it was planned over it.
  */
 export async function pushStudy(
 	study: StudyState,
 	workspaceId: number,
 	writes: readonly StudyWrite[],
-	opts: { chunk?: number; onProgress?: (done: number, total: number) => void } = {}
+	opts: { chunk?: number; onProgress?: (done: number, total: number) => void; offline?: RowMode } = {}
 ): Promise<void> {
 	const cache = bound(study);
 	const stamps: string[] = [];
-	await pushTyped(
-		workspaceId,
-		writes,
-		{
-			...opts,
-			after: (from, to, ok) => {
-				if (ok) hold(cache, workspaceId, writes.slice(from, to), stamps.slice(from, to));
-				else cache.markStale(workspaceId);
-			}
-		},
-		stamps
-	);
+	const { outbox } = study.deps;
+	let failedAt = 0;
+	try {
+		await pushTyped(
+			workspaceId,
+			writes,
+			{
+				...opts,
+				after: (from, to, ok) => {
+					if (ok) {
+						hold(cache, workspaceId, writes.slice(from, to), stamps.slice(from, to));
+						if (study.deps.alive()) void outbox.dropRows?.(writes.slice(from, to).map((write) => keyOf(workspaceId, write)));
+					} else {
+						failedAt = from;
+						cache.markStale(workspaceId);
+					}
+				}
+			},
+			stamps
+		);
+	} catch (err) {
+		const queue = opts.offline !== undefined && outbox.queueRows !== undefined && study.deps.alive();
+		if (!queue || !(err instanceof PartialPushError) || err.skipped > 0 || !isUnreachable(err.cause)) throw err;
+		const nowMs = study.deps.now();
+		const rows = writes.slice(failedAt).map(
+			(write): QueuedRow => ({
+				key: keyOf(workspaceId, write),
+				workspaceId,
+				collection: write.collection,
+				mode: opts.offline!,
+				body: write.row,
+				stamp: stampOf(nowMs, write.knownAt),
+				...(write.knownAt === undefined ? {} : { knownAt: write.knownAt }),
+				...(write.deleted === true ? { deleted: true as const } : {})
+			})
+		);
+		await outbox.queueRows!(rows);
+		cache.touch(workspaceId);
+	}
 }
 
 /**

@@ -1,16 +1,17 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { readingBeside } from '$lib/entry/displayForm';
-	import { getFrequencyPacks } from '$lib/api/frequency';
-	import type { StarterEntry } from '$lib/api/frequency';
-	import { WORD_STATES, classifySchedule } from '$lib/stats/wordStates';
-	import { errorText } from '$lib/api/apiErrors';
-	import { knownEntries } from '$lib/studycore/known';
-	import { PartialPushError } from '$lib/sync/push';
-	import { loadRawStudyData } from '$lib/studycore/data';
-	import { pushStudy } from '$lib/studycore/commands/write';
-	import { GENERAL_DECK_ID } from '$lib/studycore/types';
-	import { glossLang, studyLang, wordReadingLang, readingLang } from '$lib/i18n/lang';
+	import { t } from '#lib/i18n/index.ts';
+	import { readingBeside } from '#lib/entry/displayForm.ts';
+	import { getFrequencyPacks } from '#lib/api/frequency.ts';
+	import type { StarterEntry } from '#lib/api/frequency.ts';
+	import { WORD_STATES } from '#lib/stats/wordStates.ts';
+	import { wordStage } from '#lib/stages/stages.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { knownEntries } from '#lib/studycore/known.ts';
+	import { PartialPushError } from '#lib/sync/push.ts';
+	import { loadRawStudyData } from '#lib/studycore/data.ts';
+	import { pushStudy } from '#lib/studycore/commands/write.ts';
+	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+	import { glossLang, studyLang, wordReadingLang, readingLang } from '#lib/i18n/lang.ts';
 	import { flashcardsHref, type FlashcardsRoute } from '../route';
 	import { addPlanRows, planAddToDeck } from './addToDeck';
 	import { createDecksData } from './decksData.svelte';
@@ -25,15 +26,16 @@
 		duplicateGlosses,
 		type StarterDeck
 	} from './starterDecks';
-	import { Button } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
+	import { Button, PageHead, ProgressLine, Row, SectionHeading, Skeleton, StateNote } from '#lib/ui/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	const roman = useRomanisation();
 
-	// A starter deck (#75): the pack's top words as the server resolves them,
-	// with the learner's state; known words are skipped and never added. It
-	// has no session of its own: add it, then study the copy like any deck.
+	// A starter deck (#75; v0.11.0 LevelDeck board, #360): the pack's top words as the server resolves them, with the
+	// learner's state; known words are skipped and never added. It has no session of its own: "Add the n to my decks"
+	// is the one primary, then study the copy like any deck.
 	let { route }: { route: Extract<FlashcardsRoute, { view: 'system-frequency' }> } = $props();
 
 	const store = createDecksData(session);
@@ -86,13 +88,15 @@
 		return map;
 	});
 	const ownedCount = $derived(view.shown.filter((e) => vocabByEntry.has(e.id)).length);
+	const missing = $derived(view.shown.filter((e) => !vocabByEntry.has(e.id)));
+	const owned = $derived(view.shown.filter((e) => vocabByEntry.has(e.id)));
 	const target = $derived(deck ? starterTarget(deck) : null);
 	const existingCopy = $derived(target === null ? null : (data?.decks.find((d) => d.id === target.id) ?? null));
 
 	function stateLabel(entryId: number): string {
 		const cardId = vocabByEntry.get(entryId);
 		if (cardId === undefined || data === null) return t('flashcards.system.notStudied');
-		const state = classifySchedule(data.index.get(cardId) ?? null);
+		const state = wordStage(data.index.get(cardId) ?? null);
 		return WORD_STATES.find((s) => s.state === state)?.label ?? t('flashcards.system.notStudied');
 	}
 
@@ -159,31 +163,48 @@
 	}
 </script>
 
+{#snippet itemRow(item: StarterEntry, value?: string)}
+	{@const reading = roman.text(readingBeside(item.written, item.readings), workspace?.language ?? '')}
+	<li>
+		<Row
+			href={`/entry/${item.id}`}
+			label={item.written}
+			lang={studyLang(workspace?.language)}
+			sub={[reading, glosses.get(item.id) ?? ''].filter(Boolean).join(' · ') || undefined}
+			{value}
+		/>
+	</li>
+{/snippet}
+
 {#if loadError}
-	<p role="alert">{loadError}</p>
+	<StateNote kind="error" level={1} text={loadError} />
 {:else if deck === undefined || store.status === 'loading'}
-	<p role="status">{t('flashcards.deck.loading')}</p>
+	<PageHead title={t('flashcards.list.ready')} back={flashcardsHref({ view: 'ready' })} />
+	<Skeleton count={6} />
 {:else if deck === null || target === null}
-	<p role="status">{t('flashcards.deck.notFound')}</p>
-	<a href={flashcardsHref({ view: 'list' })}>{t('flashcards.deck.backToDecks')}</a>
+	<StateNote kind="not-found" level={1} text={t('flashcards.deck.notFound')} action={{ label: t('flashcards.deck.backToDecks'), href: flashcardsHref({ view: 'list' }) }} />
 {:else}
-	<p><a href={flashcardsHref({ view: 'list' })}>{t('flashcards.deck.back')}</a></p>
-	<h1>{target.name}</h1>
+	<PageHead
+		title={target.name}
+		big
+		back={flashcardsHref({ view: 'ready' })}
+		backLabel={t('flashcards.list.ready')}
+		sub={entries === null ? undefined : `${t('flashcards.system.words', { count: view.shown.length })} · ${t('flashcards.system.inYourDecks', { count: ownedCount })} · ${t('flashcards.system.notYetCount', { count: view.shown.length - ownedCount })}`}
+	/>
 	<p class="hint">
 		<span>{starterCredit(deck)}</span> · <a href="/sources">{t('flashcards.system.dataLicences')}</a>
 	</p>
-	<p class="hint">{t('flashcards.starter.intro')}</p>
 	{#if entries === null}
-		<p role="status">{t('flashcards.system.loadingWords')}</p>
+		<Skeleton count={6} label={t('flashcards.system.loadingWords')} />
 	{:else}
-		<p>{t('flashcards.system.owned', { owned: ownedCount, total: view.shown.length })}</p>
+		<ProgressLine label={t('flashcards.system.inYourDecks', { count: ownedCount })} value={ownedCount} max={Math.max(1, view.shown.length)} text={`${formatNumber(ownedCount)} / ${formatNumber(view.shown.length)}`} />
 		{#if view.knownLine !== null}
 			<p class="hint">{view.knownLine}</p>
 		{/if}
 		<div class="actions">
-			<Button variant="primary" disabled={busy} onclick={add}>{t('flashcards.system.addToMine')}</Button>
+			<Button variant="primary" wide disabled={busy} onclick={add}>{missing.length > 0 ? t('flashcards.system.addCount', { count: missing.length }) : t('flashcards.system.addToMine')}</Button>
 			{#if existingCopy !== null}
-				<Button href={flashcardsHref({ view: 'deck', deckId: existingCopy.id })}>{t('flashcards.starter.openCopy')}</Button>
+				<Button wide href={flashcardsHref({ view: 'deck', deckId: existingCopy.id })}>{t('flashcards.starter.openCopy')}</Button>
 			{/if}
 		</div>
 		{#if progress !== null}
@@ -196,70 +217,47 @@
 		{/if}
 		{#if error}
 			<p class="error" role="alert">{error}</p>
-			<Button disabled={busy} onclick={add}>{t('flashcards.deck.tryAgain')}</Button>
+			<Button variant="plain" disabled={busy} onclick={add}>{t('flashcards.deck.tryAgain')}</Button>
 		{/if}
-		<ul class="items">
-			{#each view.shown as item (item.id)}
-				<li>
-					<span class="word" lang={studyLang(workspace?.language)}>{item.written}</span>
-					<span class="reading" lang={wordReadingLang(workspace?.language)}>{roman.text(readingBeside(item.written, item.readings), workspace?.language ?? '')}</span>
-					{#if glosses.has(item.id)}
-						<span class="gloss" lang={glossLang(undefined)}>{glosses.get(item.id)}</span>
-					{/if}
-					<span class="state">{stateLabel(item.id)}</span>
-				</li>
-			{/each}
-		</ul>
+		{#if missing.length > 0}
+			<section aria-labelledby="starter-missing">
+				<SectionHeading id="starter-missing" text={t('flashcards.system.notYet')} />
+				<ul class="items">{#each missing as item (item.id)}{@render itemRow(item)}{/each}</ul>
+			</section>
+		{/if}
+		{#if owned.length > 0}
+			<section aria-labelledby="starter-owned">
+				<SectionHeading id="starter-owned" text={t('flashcards.system.inYourDecksTitle')} />
+				<ul class="items">{#each owned as item (item.id)}{@render itemRow(item, stateLabel(item.id))}{/each}</ul>
+			</section>
+		{/if}
 	{/if}
 {/if}
 
 <style>
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		align-items: center;
-		margin-block: var(--space-3);
-	}
-
-	.items {
-		list-style: none;
-		margin: var(--space-3) 0;
-		padding: 0;
-	}
-
-	.items li {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-3);
-		align-items: baseline;
-		padding-block: var(--space-2);
-		border-bottom: 1px solid var(--hair);
-	}
-
-	.word {
-		font-size: var(--font-size-xl);
-		font-family: var(--font-hanzi);
-	}
-
-	.reading,
-	.gloss,
-	.state {
+	.hint {
+		margin: 0 0 var(--space-3);
 		color: var(--readable-muted);
 		font-size: var(--font-size-label);
 	}
 
-	.gloss {
-		color: var(--text);
+	.actions {
+		display: grid;
+		gap: var(--space-2);
+		margin-block: var(--space-3);
+	}
+
+	section {
+		margin-top: var(--space-4);
+	}
+
+	.items {
+		list-style: none;
+		margin: 0;
+		padding: 0;
 	}
 
 	.error {
 		color: var(--readable-bad);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
-	}
-
-	.hint {
-		color: var(--readable-muted);
 	}
 </style>

@@ -1,9 +1,9 @@
-import { StudyDays } from '$lib/time/studyDays';
+import { StudyDays } from '#lib/time/studyDays.ts';
 import type { MockInstance } from 'vitest';
-import { studyDay as studyDayOf } from '$lib/time/studyDay';
+import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
-import { newSession, studyContext, type TestContext } from '$lib/testing/context';
+import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // The real study history (sync pull, event log, canonical merge); only the
@@ -12,8 +12,8 @@ const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 vi.mock('$app/navigation', () => ({ goto }));
 
 import { loadGoalStatus } from './loadGoal';
-import { pagedPull } from '$lib/testing/legacyCodec';
-import * as build from '$lib/testing/study';
+import { pagedPull } from '#lib/testing/legacyCodec.ts';
+import * as build from '#lib/testing/study.ts';
 
 // The session's StudyDays (record 0009): its methods, faked on the class.
 beforeEach(() => {

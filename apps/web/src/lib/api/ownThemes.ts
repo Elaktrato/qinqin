@@ -2,9 +2,9 @@
 // is checked like GET /api/themes (a broken entry is dropped, never painted); a draft from an import is checked as a
 // personal theme (parseOwnTheme) before the editor shows it.
 
-import { review, type Check } from '$lib/theme/contrast';
-import { blockingChecks, parseOwnTheme } from '$lib/theme/editor';
-import type { Theme } from '$lib/theme/types';
+import { review, type Check } from '#lib/theme/contrast.ts';
+import { blockingChecks, parseOwnTheme } from '#lib/theme/editor.ts';
+import type { Theme } from '#lib/theme/types.ts';
 import { api, apiBlob } from './client';
 import { parseListedTheme, type ListedTheme } from './themes';
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { SmtpSettings } from '$lib/api/adminSettings';
+import type { SmtpSettings } from '#lib/api/adminSettings.ts';
 import { draftFrom, needsReentry, passwordNote, payloadFrom, portForMode, testFailure } from './smtpForm';
 
 const saved: SmtpSettings = { configured: true, host: 'mail.example.org', port: 587, tls: 'starttls', username: 'u', password: 'set',

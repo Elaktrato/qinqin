@@ -6,8 +6,8 @@
 
 import type { FlowItem } from './cardFlow';
 import { MAX_RESHOWS, REQUEUE_GAP } from './requeue';
-import type { AnswerEvent, ReviewGrade, StudyCard } from '$lib/studycore/types';
-import type { SaladTier } from '$lib/exercises/wordSalad';
+import type { AnswerEvent, ReviewGrade, StudyCard } from '#lib/studycore/types.ts';
+import type { SaladTier } from '#lib/exercises/wordSalad.ts';
 
 /** Graded showings Back can reach (spec Ruling: bounded, more than anyone scrolls back). */
 export const BACK_LIMIT = 20;

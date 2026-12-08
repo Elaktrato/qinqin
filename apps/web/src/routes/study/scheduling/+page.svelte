@@ -1,27 +1,27 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { UserError } from '$lib/api/userError';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { t } from '$lib/i18n';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { UserError } from '#lib/api/userError.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { onDestroy, untrack } from 'svelte';
-	import ImportExport from '$lib/features/flashcards/scheduling/ImportExport.svelte';
-	import OptimizePanel from '$lib/features/flashcards/scheduling/OptimizePanel.svelte';
-	import PreviewPanel from '$lib/features/flashcards/scheduling/PreviewPanel.svelte';
-	import SavedSets from '$lib/features/flashcards/scheduling/SavedSets.svelte';
-import { contextForData, currentContext } from '$lib/studycore/currentContext';
-import type { StudyContext } from '$lib/studycore/studyContext';
-	import { buildDataset, type Dataset } from '$lib/features/flashcards/fsrs/dataset';
-	import { evaluate, type Fit } from '$lib/features/flashcards/fsrs/evaluate';
-	import type { HeldOut, OptimizeResult } from '$lib/features/flashcards/fsrs/optimize';
-	import { runOptimizer, runPreview } from '$lib/features/flashcards/fsrs/optimizerClient';
-	import { activeProblem, sameWeights, shouldRestorePointer } from '$lib/features/flashcards/fsrs/guard';
-	import { DEFAULT_W, type FsrsState } from '$lib/studycore/fsrsParams';
-	import { canApply, type Preview } from '$lib/features/flashcards/fsrs/preview';
-	import { deleteParamSet, saveParamSet, setActiveSet } from '$lib/features/flashcards/commands/settings';
-	import { loadStudyData } from '$lib/studycore/data';
-	import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
-	import { Button } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
+	import ImportExport from '#lib/features/flashcards/scheduling/ImportExport.svelte';
+	import OptimizePanel from '#lib/features/flashcards/scheduling/OptimizePanel.svelte';
+	import PreviewPanel from '#lib/features/flashcards/scheduling/PreviewPanel.svelte';
+	import SavedSets from '#lib/features/flashcards/scheduling/SavedSets.svelte';
+import { contextForData, currentContext } from '#lib/studycore/currentContext.ts';
+import type { StudyContext } from '#lib/studycore/studyContext.ts';
+	import { buildDataset, type Dataset } from '#lib/features/flashcards/fsrs/dataset.ts';
+	import { evaluate, type Fit } from '#lib/features/flashcards/fsrs/evaluate.ts';
+	import type { HeldOut, OptimizeResult } from '#lib/features/flashcards/fsrs/optimize.ts';
+	import { runOptimizer, runPreview } from '#lib/features/flashcards/fsrs/optimizerClient.ts';
+	import { activeProblem, sameWeights, shouldRestorePointer } from '#lib/features/flashcards/fsrs/guard.ts';
+	import { DEFAULT_W, type FsrsState } from '#lib/studycore/fsrsParams.ts';
+	import { canApply, type Preview } from '#lib/features/flashcards/fsrs/preview.ts';
+	import { deleteParamSet, saveParamSet, setActiveSet } from '#lib/features/flashcards/commands/settings.ts';
+	import { loadStudyData } from '#lib/studycore/data.ts';
+	import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+	import { Button, PageHead, Skeleton, StateNote, UndoStrip } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	interface Candidate {
@@ -68,9 +68,6 @@ import type { StudyContext } from '$lib/studycore/studyContext';
 		wrote: string | null;
 		workspaceId: number;
 	} | null>(null);
-	let undoTimer: ReturnType<typeof setTimeout> | undefined;
-	let undoLeft = UNDO_MS;
-	let undoStarted = 0;
 
 	// While a run is going nothing else may change the weights it compares with.
 	const locked = $derived(busy || running);
@@ -78,7 +75,6 @@ import type { StudyContext } from '$lib/studycore/studyContext';
 
 	onDestroy(() => {
 		controller?.abort();
-		clearTimeout(undoTimer);
 	});
 
 	async function load(id: number | null): Promise<void> {
@@ -227,22 +223,8 @@ import type { StudyContext } from '$lib/studycore/studyContext';
 				})
 	);
 
-	function startUndoTimer(): void {
-		clearTimeout(undoTimer);
-		undoStarted = Date.now();
-		undoTimer = setTimeout(() => (undo = null), undoLeft);
-	}
-
-	function pauseUndoTimer(): void {
-		if (undo === null) return;
-		clearTimeout(undoTimer);
-		undoLeft = Math.max(1000, undoLeft - (Date.now() - undoStarted));
-	}
-
 	function offerUndo(text: string, previousId: string | null, wrote: string | null, id: number): void {
 		undo = { text, previousId, wrote, workspaceId: id };
-		undoLeft = UNDO_MS;
-		startUndoTimer();
 	}
 
 	/**
@@ -331,7 +313,6 @@ import type { StudyContext } from '$lib/studycore/studyContext';
 	async function undoLast(): Promise<void> {
 		const slot = undo;
 		if (slot === null || locked || slot.workspaceId !== workspaceId) return;
-		clearTimeout(undoTimer);
 		busy = true;
 		try {
 			// Read the stored pointer again: another device may have moved it.
@@ -367,25 +348,25 @@ import type { StudyContext } from '$lib/studycore/studyContext';
 	<title>{pageTitle(t('study.sched.title'), t('study.setup.title'))}</title>
 </svelte:head>
 
+<!-- SettingsScheduling's full page (#369): the screen head back to Settings → Scheduling (where the leech rows and
+     the row to this page live, #366), the states in the content's place, the undo as the library's strip. -->
 <div class="page-body page">
-	<p><a href="/study/advanced">{t('study.sched.back')}</a></p>
-	<h1>{t('study.sched.title')}</h1>
+	<PageHead title={t('study.sched.title')} back="/settings?tab=scheduling" backLabel={t('study.sched.backToSettings')} />
 
 	{#if workspaceId === null}
-		<p>{t('study.sched.noWorkspace')}</p>
+		<StateNote kind="no-workspace" />
 	{:else if loading}
-		<p role="status">{t('study.sched.loading')}</p>
+		<Skeleton count={4} label={t('study.sched.loading')} />
 	{:else if loadError}
-		<p class="error" role="alert">{loadError}</p>
-		<Button onclick={() => load(workspaceId)}>{t('common.action.retry')}</Button>
+		<StateNote kind="error" text={loadError} action={{ label: t('common.action.retry'), onclick: () => load(workspaceId) }} />
 	{:else}
 		{#if problem}
 			<p class="error" role="alert">{problem}</p>
 		{/if}
-		<p>
+		<p class="active">
 			{t('study.sched.active', { label: activeLabel })}
 			{#if fsrs.active !== null}
-				<Button disabled={locked} onclick={() => use(null)}>{t('study.sched.useDefaults')}</Button>
+				<Button variant="plain" disabled={locked} onclick={() => use(null)}>{t('study.sched.useDefaults')}</Button>
 			{/if}
 		</p>
 
@@ -432,49 +413,23 @@ import type { StudyContext } from '$lib/studycore/studyContext';
 	{/if}
 </div>
 
-<div class="toast-region" role="status" aria-live="polite">
-	{#if undo}
-		<div
-			class="toast"
-			role="presentation"
-			onmouseenter={pauseUndoTimer}
-			onmouseleave={startUndoTimer}
-			onfocusin={pauseUndoTimer}
-			onfocusout={startUndoTimer}
-		>
-			<span>{undo.text}</span>
-			<Button disabled={locked} onclick={undoLast}>{t('common.action.undo')}</Button>
-		</div>
-	{/if}
-</div>
+{#if undo}
+	<UndoStrip message={undo.text} duration={UNDO_MS} onaction={() => void undoLast()} ondismiss={() => (undo = null)} />
+{/if}
 
 <style>
 	/* No second page container: .page-body owns the column and its margins (#106). */
+	.active {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-1) var(--space-3);
+		color: var(--readable-muted);
+	}
+
 	.error {
 		color: var(--readable-bad);
 		padding-inline-start: var(--space-2);
 		border-inline-start: 3px solid var(--bad);
-	}
-
-	.toast-region {
-		position: fixed;
-		inset: auto 0 calc(1rem + max(var(--bottom-bar-space, 0px), env(safe-area-inset-bottom, 0px))) 0;
-		display: flex;
-		justify-content: center;
-		pointer-events: none;
-		z-index: var(--layer-float);
-	}
-
-	.toast {
-		pointer-events: auto;
-		display: flex;
-		align-items: center;
-		gap: var(--space-4);
-		background: var(--panel);
-		color: var(--text);
-		border: 1px solid var(--hair);
-		border-radius: var(--radius);
-		padding: var(--space-2) var(--space-4);
-		box-shadow: var(--shadow-float);
 	}
 </style>

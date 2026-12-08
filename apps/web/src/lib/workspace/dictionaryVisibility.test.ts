@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Workspace } from '$lib/api/types';
+import type { Workspace } from '#lib/api/types.ts';
 import { HIDDEN_DICTIONARIES_KEY, hiddenDictionaries, hiddenFor, partitionSenses } from './dictionaryVisibility';
 import settingsFixture from '../../../../../docs/contracts/settings/workspace-settings.json';
 

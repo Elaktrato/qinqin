@@ -141,6 +141,17 @@ describe('Sheet', () => {
 		expect(css).toMatch(/\.body\s*\{[^}]*min-height:\s*0;[^}]*overflow-y:\s*auto/);
 	});
 
+	it('a fixed height (the reader popup, #362) sets the height and the cap together', async () => {
+		const css = source.slice(source.indexOf('<style>'));
+		expect(css).toMatch(/\.sheet\s*\{[^}]*height:\s*var\(--sheet-height,\s*auto\)/);
+		const { sheet } = await open();
+		expect(sheet.style.getPropertyValue('--sheet-height')).toBe('');
+		cleanup();
+		const fixed = await open({ height: '55dvh' });
+		expect(fixed.sheet.style.getPropertyValue('--sheet-height')).toBe('55dvh');
+		expect(fixed.sheet.style.getPropertyValue('--sheet-max-height')).toBe('55dvh');
+	});
+
 	it('dragging the handle up never moves or grows the sheet', async () => {
 		const { sheet } = await open({ maxHeight: '55dvh' });
 		const grab = handle(sheet);

@@ -2,10 +2,10 @@
 // review (the ones before a reset too, marked), its grade and the interval
 // the schedule gave after it, newest first. Pure.
 
-import { resetReviewId } from '$lib/studycore/reset';
-import { isValidReview, scheduleTimeline, sortedReviews } from '$lib/studycore/scheduler';
-import type { StudyClock } from '$lib/studycore/studyClock';
-import type { ReviewEvent } from '$lib/studycore/types';
+import { resetReviewId } from '#lib/studycore/reset.ts';
+import { isValidReview, scheduleTimeline, sortedReviews } from '#lib/studycore/scheduler.ts';
+import type { StudyClock } from '#lib/studycore/studyClock.ts';
+import type { ReviewEvent } from '#lib/studycore/types.ts';
 
 export interface HistoryLine {
 	id: string;

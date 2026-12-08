@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fx from '../../../../../docs/contracts/announcements/announcements.json';
-import type { Announcement } from '$lib/api/announcements';
+import type { Announcement } from '#lib/api/announcements.ts';
 import { emptyForm, formOf, formProblem, fromLocalInput, inputOf, toLocalInput } from './editor';
 
 describe('the announcement editor', () => {

@@ -1,11 +1,11 @@
 import { IDENTITY_CLOCK } from './studyClock';
 import { describe, expect, it } from 'vitest';
 
-import type { CharRow } from '$lib/api/types';
+import type { CharRow } from '#lib/api/types.ts';
 import { DEFAULT_W } from './fsrsParams';
 import { levelMastery } from './levelMastery';
 import type { StudyCard } from './types';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 const NOW = new Date('2027-06-01T00:00:00.000Z');
 

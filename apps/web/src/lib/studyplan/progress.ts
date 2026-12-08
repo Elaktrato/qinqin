@@ -2,7 +2,7 @@
 // learner day, the course units up to the target's level and their grammar points, and the reviews by day. Pure. Rule
 // and fixture: docs/contracts/studyplan/ (progress.json); the counts are pace.ts's input.
 
-import { isLearned } from '$lib/studycore/grammarReview';
+import { isLearned } from '#lib/studycore/grammarReview.ts';
 
 export interface ProgressLevel {
 	ord: number;

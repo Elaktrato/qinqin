@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CharRow } from '$lib/api/types';
+import type { CharRow } from '#lib/api/types.ts';
 import type { CellState } from './charGroups';
 import {
 	FIRST_BATCH,
@@ -8,13 +8,10 @@ import {
 	nextBatchOwner,
 	renderedCount,
 	columnCount,
-	defaultOpenSections,
 	filterAnnouncement,
 	formatCount,
 	gridMove,
-	jumpGlyph,
 	learnedSummary,
-	locateGlyph,
 	sectionsFor,
 	stageSegments
 } from './mapGrid';
@@ -24,24 +21,8 @@ function row(i: number, c: string, extra: Partial<CharRow> = {}): CharRow {
 }
 
 function cell(r: CharRow, score = 0): CellState {
-	return { char: r, score, stage: score === 0 ? 'unknown' : 'fresh', reviewedCards: 0 };
+	return { char: r, score, stage: score === 0 ? 'none' : 'new', reviewedCards: 0 };
 }
-
-describe('defaultOpenSections', () => {
-	it('opens every non-empty section, however many characters there are', () => {
-		const open = defaultOpenSections([
-			{ id: 'a', size: 80 },
-			{ id: 'b', size: 0 },
-			{ id: 'c', size: 10109 },
-			{ id: 'd', size: 3755 }
-		]);
-		expect([...open]).toEqual(['a', 'c', 'd']);
-	});
-
-	it('handles an empty list', () => {
-		expect(defaultOpenSections([]).size).toBe(0);
-	});
-});
 
 describe('gridMove', () => {
 	// 10 cells in 4 columns:
@@ -123,38 +104,6 @@ describe('formatCount and learnedSummary', () => {
 	});
 });
 
-describe('jumpGlyph and locateGlyph', () => {
-	const sections = [
-		{ id: 'g1', cells: [cell(row(1, '日')), cell(row(2, '月'))] },
-		{ id: 'g2', cells: [cell(row(3, '爱', { v: ['愛'] })), cell(row(4, '学', { v: ['學'] }))] }
-	];
-
-	it('takes the first code point of the trimmed input', () => {
-		expect(jumpGlyph('  日本 ')).toBe('日');
-		expect(jumpGlyph('𠮷x')).toBe('𠮷');
-		expect(jumpGlyph('   ')).toBeNull();
-	});
-
-	it('finds a glyph by itself or by a variant form', () => {
-		expect(locateGlyph(sections, '月')).toEqual({ sectionId: 'g1', index: 1 });
-		expect(locateGlyph(sections, '學')).toEqual({ sectionId: 'g2', index: 1 });
-		expect(locateGlyph(sections, '愛')).toEqual({ sectionId: 'g2', index: 0 });
-	});
-
-	it('prefers the glyph over an earlier variant match', () => {
-		const tricky = [
-			{ id: 'a', cells: [cell(row(1, '么', { v: ['麼'] }))] },
-			{ id: 'b', cells: [cell(row(2, '麼'))] }
-		];
-		expect(locateGlyph(tricky, '麼')).toEqual({ sectionId: 'b', index: 0 });
-	});
-
-	it('returns null when absent', () => {
-		expect(locateGlyph(sections, '火')).toBeNull();
-		expect(locateGlyph([], '火')).toBeNull();
-	});
-});
-
 describe('filterAnnouncement', () => {
 	it('describes the result of a filter', () => {
 		expect(filterAnnouncement(12, 13108, true)).toBe('12 of 13,108 characters match.');
@@ -166,17 +115,17 @@ describe('filterAnnouncement', () => {
 
 describe('stageSegments', () => {
 	it('lists the non-empty stages in order with their share', () => {
-		const segments = stageSegments({ unknown: 6, fresh: 0, learning: 2, mature: 0, learned: 2 });
+		const segments = stageSegments({ none: 6, new: 0, learning: 2, young: 0, mature: 0, mastered: 2 });
 		expect(segments).toEqual([
-			{ stage: 'unknown', count: 6, share: 60 },
+			{ stage: 'none', count: 6, share: 60 },
 			{ stage: 'learning', count: 2, share: 20 },
-			{ stage: 'learned', count: 2, share: 20 }
+			{ stage: 'mastered', count: 2, share: 20 }
 		]);
-		expect(stageSegments({ unknown: 0, fresh: 0, learning: 0, mature: 0, learned: 0 })).toEqual([]);
+		expect(stageSegments({ none: 0, new: 0, learning: 0, young: 0, mature: 0, mastered: 0 })).toEqual([]);
 	});
 
 	it('names every stage once', () => {
-		expect(STAGE_INFO.map((s) => s.stage)).toEqual(['unknown', 'fresh', 'learning', 'mature', 'learned']);
+		expect(STAGE_INFO.map((s) => s.stage)).toEqual(['none', 'new', 'learning', 'young', 'mature', 'mastered']);
 		expect(STAGE_INFO[0].label).toBe('Not studied');
 	});
 });
@@ -238,22 +187,10 @@ describe('nextBatchOwner', () => {
 	});
 });
 
-describe('stage names versus word-state names', () => {
-	it('share no visible term, so Stats and the home tiles never use one word for two things', async () => {
-		const { WORD_STATES } = await import('$lib/stats/wordStates');
-		const wordTerms = WORD_STATES.map((s) => s.label.toLowerCase());
-		for (const { label } of STAGE_INFO) {
-			expect(wordTerms).not.toContain(label.toLowerCase());
-		}
-	});
-
-	it('names the stages Not studied, Started, Growing, Solid, Learned', () => {
-		expect(STAGE_INFO.map((s) => s.label)).toEqual([
-			'Not studied',
-			'Started',
-			'Growing',
-			'Solid',
-			'Learned'
-		]);
+describe('stage names', () => {
+	it('are the word states’ names (one scale for words and characters, lib/stages)', async () => {
+		const { WORD_STATES } = await import('#lib/stats/wordStates.ts');
+		expect(STAGE_INFO.slice(1).map((s) => s.label)).toEqual(WORD_STATES.map((s) => s.label));
+		expect(STAGE_INFO.map((s) => s.label)).toEqual(['Not studied', 'New', 'Learning', 'Young', 'Mature', 'Mastered']);
 	});
 });

@@ -2,15 +2,15 @@
 	// Home: "Read next" (#183), an optional widget (not in the default layout): the two texts nearest the learner's
 	// target, one tap away; the full list and the target are on the library page.
 	import { goto } from '$app/navigation';
-	import { t } from '$lib/i18n';
-	import { errorText } from '$lib/api/apiErrors';
-	import { Button } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
-	import { onStudyChange } from '$lib/studycore/data';
-	import { onCourseChange } from '$lib/features/courses/courseData';
-	import WidgetCard from '$lib/widgets/WidgetCard.svelte';
-	import { heldValue, holdValue } from '$lib/widgets/widgetLoad.svelte';
-	import type { WidgetStatus } from '$lib/widgets/types';
+	import { t } from '#lib/i18n/index.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { Button } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { onStudyChange } from '#lib/studycore/data.ts';
+	import { onCourseChange } from '#lib/features/courses/courseData.ts';
+	import WidgetCard from '#lib/widgets/WidgetCard.svelte';
+	import { heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
+	import type { WidgetStatus } from '#lib/widgets/types.ts';
 	import { LIBRARY_HREF, bookHref } from '../route';
 	import type { ReadNextAnswer, ReadNextCandidate } from './api';
 	import { addGraded, loadReadNext, type LearnerMemo } from './load';

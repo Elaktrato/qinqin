@@ -1,8 +1,8 @@
 // The words of the friends page (#236, docs/contracts/friends/): what a friend shares as lines, a course title in the
 // interface language, and the shared goal's bar. Pure: the page stays thin.
-import type { PairGoal, Shared, Title } from '$lib/api/friends';
-import { getLanguage, t } from '$lib/i18n';
-import { languageLabel } from '$lib/languages';
+import type { PairGoal, Shared, Title } from '#lib/api/friends.ts';
+import { getLanguage, t } from '#lib/i18n/index.ts';
+import { languageLabel } from '#lib/languages/index.ts';
 
 /** titleIn picks the interface language's text of a title, else English, else any. */
 export function titleIn(title: Title | null, lang: string = getLanguage()): string {

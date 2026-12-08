@@ -2,10 +2,10 @@
 // by family), which accents a theme offers (3:1 on panel), the draft's
 // change, and what the live preview paints.
 
-import type { ListedTheme } from '$lib/api/themes';
-import { PLAIN_MEMBERS, type Appearance, type AppearanceChange, type Slot } from '$lib/theme/appearance';
-import { accentChoices } from '$lib/theme/derive';
-import type { Theme } from '$lib/theme/types';
+import type { ListedTheme } from '#lib/api/themes.ts';
+import { PLAIN_MEMBERS, type Appearance, type AppearanceChange, type Slot } from '#lib/theme/appearance.ts';
+import { accentChoices } from '#lib/theme/derive.ts';
+import type { Theme } from '#lib/theme/types.ts';
 
 export interface ThemeGroup {
 	/** The family name ("" for a theme without one; "" for your themes too). */

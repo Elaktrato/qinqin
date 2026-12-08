@@ -1,15 +1,15 @@
-import type { StudyState } from '$lib/studycore/data';
+import type { StudyState } from '#lib/studycore/data.ts';
 // Deck commands (#193): create, rename, delete, and the deck settings rows
 // (opt-in card kinds, new-card order). Each plans against the workspace's
 // view (data.ts) and writes through commands/write.ts.
 
-import { GENERAL_DECK_ID, type Deck, type OptInKind } from '$lib/studycore/types';
-import { cleanCardTypes, type DeckSettings } from '$lib/studycore/deckSettings';
-import type { NewOrder } from '$lib/studycore/newOrder';
-import { cardRow, deckRow, settingsRow, studyKey } from '$lib/studycore/rows';
-import { newUlid } from '$lib/events/ulid';
-import { extraOf, studyDelete, studyWrite, type StudyWrite } from '$lib/studycore/plan';
-import { pushOptional, pushStudy, replanned, requireWorkspaceArg } from '$lib/studycore/commands/write';
+import { GENERAL_DECK_ID, type Deck, type OptInKind } from '#lib/studycore/types.ts';
+import { cleanCardTypes, type DeckSettings } from '#lib/studycore/deckSettings.ts';
+import type { NewOrder } from '#lib/studycore/newOrder.ts';
+import { cardRow, deckRow, settingsRow, studyKey } from '#lib/studycore/rows.ts';
+import { newUlid } from '#lib/events/ulid.ts';
+import { extraOf, studyDelete, studyWrite, type StudyWrite } from '#lib/studycore/plan.ts';
+import { pushOptional, pushStudy, replanned, requireWorkspaceArg } from '#lib/studycore/commands/write.ts';
 
 /** createDeck stores a new ULID-keyed deck and returns it. */
 export async function createDeck(study: StudyState, workspaceId: number, name: string): Promise<Deck> {

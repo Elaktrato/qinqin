@@ -6,8 +6,10 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
 import type { Api } from '../support/api';
+import { signInPage } from '../support/api';
+import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
-import { msg } from '../support/messages';
+import { msg, startButton } from '../support/messages';
 import { addCards } from '../support/study';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
@@ -24,7 +26,7 @@ function banner(page: Page) {
 
 test('the administrator starts and ends maintenance in Settings; the banner shows the message', async ({ page, admin }) => {
 	try {
-		await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
+		await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 		await page.goto('/settings?tab=admin&section=maintenance');
 		await expect(page.getByTestId('maintenance-status')).toHaveText(msg('admin.maintenance.statusOff'));
 		await page.getByLabel(msg('admin.maintenance.message')).fill(MESSAGE);
@@ -55,11 +57,11 @@ test('reviews given during maintenance wait on the device and are sent once afte
 		await expect(banner(page)).toContainText(MESSAGE);
 		await expectNoSidewaysScroll(page, 'the study page with the maintenance banner');
 
-		const modal = page.getByRole('dialog', { name: msg('study.modal.title') });
-		await modal.getByRole('button', { name: msg('study.summary.start') }).click();
+		const modal = page.getByRole('dialog', { name: msg('study.start.title') });
+		await modal.getByRole('button', { name: startButton() }).click();
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
 		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.good')}\\b`) }).click();
-		await expect(page.getByText(msg('study.session.complete'))).toBeVisible();
+		await expect(page.getByText(msg('study.done.title'))).toBeVisible();
 
 		// The server refused the review and stored nothing; the device keeps it.
 		expect(await learner.api.reviews(ws)).toHaveLength(0);

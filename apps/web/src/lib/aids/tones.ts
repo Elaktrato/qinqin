@@ -3,10 +3,10 @@
 // colours start from the Okabe-Ito set (distinguishable under the common colour vision deficiencies) and are
 // darkened or lightened toward the theme's text colour until they read on the panel. Contract: docs/contracts/aids/.
 
-import { t } from '$lib/i18n';
-import { parsePinyin } from '$lib/exercises/tones';
-import { MIN_TEXT, ratio } from '$lib/theme/contrast';
-import type { ThemeColors } from '$lib/theme/types';
+import { t } from '#lib/i18n/index.ts';
+import { parsePinyin } from '#lib/exercises/tones.ts';
+import { MIN_TEXT, ratio } from '#lib/theme/contrast.ts';
+import type { ThemeColors } from '#lib/theme/types.ts';
 
 export type ToneNumber = 1 | 2 | 3 | 4 | 5;
 

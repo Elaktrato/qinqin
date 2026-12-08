@@ -1,32 +1,32 @@
-import { EventLog } from '$lib/events';
+import { EventLog } from '#lib/events/index.ts';
 import type { MockInstance } from 'vitest';
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Entry } from '$lib/api/types';
+import type { Entry } from '#lib/api/types.ts';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
-vi.mock('$lib/api/entries', () => ({
+vi.mock('#lib/api/entries.ts', () => ({
 	getEntry: vi.fn(),
 	getCharsUnderRadical: vi.fn(),
 	getSharedEntry: vi.fn()
 }));
-vi.mock('$lib/entry/AddToStudy.svelte', () => ({ default: () => ({}) }));
-vi.mock('$lib/entry/StrokePlayer.svelte', () => ({ default: () => ({}) }));
-vi.mock('$lib/api/audio', () => ({ getEntryAudio: vi.fn(async () => ({ terms: [], syllables: null })) }));
-vi.mock('$lib/api/frequency', () => ({ getEntryRanks: vi.fn(async () => ({ pack: null, ranks: [] })) }));
-vi.mock('$lib/notes/store', async (orig) => ({
-	...(await orig<typeof import('$lib/notes/store')>()),
+vi.mock('#lib/entry/AddToStudy.svelte', () => ({ default: () => ({}) }));
+vi.mock('#lib/entry/StrokePlayer.svelte', () => ({ default: () => ({}) }));
+vi.mock('#lib/api/audio.ts', () => ({ getEntryAudio: vi.fn(async () => ({ terms: [], syllables: null })) }));
+vi.mock('#lib/api/frequency.ts', () => ({ getEntryRanks: vi.fn(async () => ({ pack: null, ranks: [] })) }));
+vi.mock('#lib/notes/store.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/notes/store.ts')>()),
 	loadNote: vi.fn(async () => ({ entryId: 5, text: 'my mnemonic', extra: {} }))
 }));
 
-import { getCharsUnderRadical, getEntry, getSharedEntry } from '$lib/api/entries';
-import { ApiError } from '$lib/api/client';
-import { page, setUrl } from '$lib/testing/appState.svelte';
-import { loadNote } from '$lib/notes/store';
-import type { Workspace } from '$lib/api/types';
+import { getCharsUnderRadical, getEntry, getSharedEntry } from '#lib/api/entries.ts';
+import { ApiError } from '#lib/api/client.ts';
+import { page, setUrl } from '#lib/testing/appState.svelte.ts';
+import { loadNote } from '#lib/notes/store.ts';
+import type { Workspace } from '#lib/api/types.ts';
 import Page from './+page.svelte';
 
 // The session's event log (record 0009): its methods, faked on the class.
@@ -228,13 +228,12 @@ describe('entry page written forms', () => {
 });
 
 
-describe('entry page titles and the phone bar (#104)', () => {
-	it('names the frame and the document after the word', async () => {
+describe('entry page titles (#104)', () => {
+	it('names the document after the word', async () => {
 		vi.mocked(getEntry).mockResolvedValue(entry({ written: '你' }));
 		render(Page, { context: ctx.context });
 		await screen.findByRole('heading', { name: '你' });
-		await waitFor(() => expect(ctx.app.frame.title).toBe('你'));
-		expect(document.title).toBe('你 · qinqin');
+		await waitFor(() => expect(document.title).toBe('你 · qinqin'));
 	});
 
 	it('does not say "not found" while the entry is loading or after a network error', async () => {
@@ -263,6 +262,5 @@ describe('entry page titles and the phone bar (#104)', () => {
 		(page as unknown as { params: Record<string, string> }).params = { id: '999' };
 		await tick();
 		await waitFor(() => expect(document.title).toBe('Entry not found · qinqin'));
-		expect(ctx.app.frame.title === null || ctx.app.frame.title === '').toBe(true);
 	});
 });

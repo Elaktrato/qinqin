@@ -1,13 +1,13 @@
 // The queue builder (queue.ts): which cards one session holds, before the session mix orders them.
 import { describe, expect, it } from 'vitest';
 
-import type { ReviewEvent, ReviewGrade, StudyCard } from '$lib/studycore/types';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { IDENTITY_CLOCK } from '$lib/studycore/studyClock';
-import { UTC_CONTEXT, type StudyContext } from '$lib/studycore/studyContext';
-import { scheduleFor } from '$lib/studycore/scheduler';
+import type { ReviewEvent, ReviewGrade, StudyCard } from '#lib/studycore/types.ts';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
+import { UTC_CONTEXT, type StudyContext } from '#lib/studycore/studyContext.ts';
+import { scheduleFor } from '#lib/studycore/scheduler.ts';
 import { buildQueue } from './queue';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 const eventId = (n: number): string => build.eventId(n);
 

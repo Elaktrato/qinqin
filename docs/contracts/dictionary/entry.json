@@ -1,0 +1,456 @@
+{
+ "version": 1,
+ "rule": "dictionary/entry",
+ "note": "The entry routes of the web's entries.ts (#419). GET /api/entries/{id} (public; signed in, the caller's overlay and own sentences): the entry base (README.md) plus forms ([{text, flags, pri?}]: pri only when the form has a ranking score), senses (one row per gloss: {dictionaryId, dictionaryName, packId, license, attribution, gloss}), senseGroups (one row per sense: the same credit plus pos, tags, glosses, xrefs, and rich, scope, corrected and correctionId only when they apply: yomitan/, #318, corrections/), variants (entry bases), badges ([{schemeId, schemeName, levelName, derived}]), sentences (sentences, below), characters (a word's Han characters: {id, written, reading ({type, value} or null), gloss, radical ({id, written} or null), strokes, levels}), pictureTargets (the strings its picture is looked up by, images/) and corrections (only when a dictionary correction applies, corrections/api.json). Every list is present and never null. A sentence: id, entryId, sourcePack, userId (null for a pack sentence), hanzi, pinyin, translation, updatedAt, deletedAt, ai ({provider, model} or null), and credit, source and translationAi only when they apply (examples/, reader/sentence-sources.json, cards/read-sentence.json). GET /api/entries/{id}/chars (public): the entry bases of the characters under a radical entry. POST /api/entries/{id}/sentences {hanzi, source?} (signed in): 201 and the sentence (200 for the same text again); PUT …/sentences/{sentenceId}/translation {translation} and POST …/translation/ai: the sentence; DELETE …/sentences/{sentenceId}: 204. The seed: CC-CEDICT and Unihan (好, 复 with its variants 複 and 復, 女), the word 好好, a levels pack with 好 at level 1, ann's own sentence on 好. Go: server/internal/api/contract_dictionary_test.go; web: apps/web/src/lib/api/entries.contract.test.ts.",
+ "character": {
+  "route": "GET /api/entries/{好} (signed in as ann)",
+  "answer": {
+   "id": 4,
+   "language": "zh",
+   "kind": "character",
+   "written": "好",
+   "readings": [
+    {
+     "type": "pinyin",
+     "value": "hǎo",
+     "plain": "hao",
+     "ord": 0
+    },
+    {
+     "type": "bopomofo",
+     "value": "ㄏㄠˇ",
+     "plain": "ㄏㄠˇ",
+     "ord": 1
+    }
+   ],
+   "attrs": {
+    "gb": "1",
+    "hkgrade": "1",
+    "strokes": "6",
+    "tghz": "1"
+   },
+   "radicalId": 9,
+   "updatedAt": "2026-12-07T10:00:00Z",
+   "deletedAt": null,
+   "forms": [
+    {
+     "text": "好",
+     "flags": []
+    }
+   ],
+   "senses": [
+    {
+     "dictionaryId": 2,
+     "dictionaryName": "CC-CEDICT test",
+     "packId": "cedict-test",
+     "license": "CC BY-SA 4.0",
+     "attribution": "MDBG",
+     "gloss": "good"
+    },
+    {
+     "dictionaryId": 3,
+     "dictionaryName": "Unihan database",
+     "packId": "unihan",
+     "license": "Unicode License v3 (fixture)",
+     "attribution": "Unicode Consortium (fixture attribution)",
+     "gloss": "good, excellent, fine; well"
+    }
+   ],
+   "senseGroups": [
+    {
+     "dictionaryId": 2,
+     "dictionaryName": "CC-CEDICT test",
+     "packId": "cedict-test",
+     "license": "CC BY-SA 4.0",
+     "attribution": "MDBG",
+     "pos": [],
+     "tags": [
+      "reading:hǎo"
+     ],
+     "glosses": [
+      "good"
+     ],
+     "xrefs": []
+    },
+    {
+     "dictionaryId": 3,
+     "dictionaryName": "Unihan database",
+     "packId": "unihan",
+     "license": "Unicode License v3 (fixture)",
+     "attribution": "Unicode Consortium (fixture attribution)",
+     "pos": [],
+     "tags": [],
+     "glosses": [
+      "good, excellent, fine; well"
+     ],
+     "xrefs": []
+    }
+   ],
+   "variants": [],
+   "badges": [
+    {
+     "schemeId": 1,
+     "schemeName": "Empty scheme",
+     "levelName": "1",
+     "derived": false
+    }
+   ],
+   "sentences": [
+    {
+     "id": 1,
+     "entryId": 4,
+     "sourcePack": "",
+     "userId": 1,
+     "hanzi": "你好。",
+     "pinyin": "",
+     "translation": "Hello.",
+     "updatedAt": "2026-12-07T10:00:00Z",
+     "deletedAt": null,
+     "ai": null
+    }
+   ],
+   "characters": [],
+   "pictureTargets": [
+    "好",
+    "好"
+   ]
+  }
+ },
+ "word": {
+  "route": "GET /api/entries/{好好}",
+  "answer": {
+   "id": 10,
+   "language": "zh",
+   "kind": "word",
+   "written": "好好",
+   "readings": [
+    {
+     "type": "pinyin",
+     "value": "hǎo hǎo",
+     "plain": "haohao",
+     "ord": 0
+    },
+    {
+     "type": "bopomofo",
+     "value": "ㄏㄠˇ ㄏㄠˇ",
+     "plain": "ㄏㄠˇ ㄏㄠˇ",
+     "ord": 1
+    }
+   ],
+   "attrs": {},
+   "radicalId": null,
+   "updatedAt": "2026-12-07T10:00:00Z",
+   "deletedAt": null,
+   "forms": [
+    {
+     "text": "好好",
+     "flags": []
+    }
+   ],
+   "senses": [
+    {
+     "dictionaryId": 4,
+     "dictionaryName": "CC-CEDICT words",
+     "packId": "cedict-words",
+     "license": "CC BY-SA 4.0",
+     "attribution": "MDBG",
+     "gloss": "well"
+    },
+    {
+     "dictionaryId": 4,
+     "dictionaryName": "CC-CEDICT words",
+     "packId": "cedict-words",
+     "license": "CC BY-SA 4.0",
+     "attribution": "MDBG",
+     "gloss": "carefully"
+    }
+   ],
+   "senseGroups": [
+    {
+     "dictionaryId": 4,
+     "dictionaryName": "CC-CEDICT words",
+     "packId": "cedict-words",
+     "license": "CC BY-SA 4.0",
+     "attribution": "MDBG",
+     "pos": [],
+     "tags": [
+      "reading:hǎo hǎo"
+     ],
+     "glosses": [
+      "well",
+      "carefully"
+     ],
+     "xrefs": []
+    }
+   ],
+   "variants": [],
+   "badges": [],
+   "sentences": [],
+   "characters": [
+    {
+     "id": 4,
+     "written": "好",
+     "reading": {
+      "type": "pinyin",
+      "value": "hǎo"
+     },
+     "gloss": "good",
+     "radical": {
+      "id": 9,
+      "written": "女"
+     },
+     "strokes": 6,
+     "levels": [
+      {
+       "scheme": "Empty scheme",
+       "level": "1"
+      }
+     ]
+    }
+   ],
+   "pictureTargets": [
+    "好好",
+    "好好"
+   ]
+  }
+ },
+ "japaneseWord": {
+  "route": "GET /api/entries/{為る}",
+  "answer": {
+   "id": 2,
+   "language": "ja",
+   "kind": "word",
+   "written": "する",
+   "readings": [
+    {
+     "type": "kana",
+     "value": "する",
+     "plain": "する",
+     "ord": 0
+    },
+    {
+     "type": "romaji",
+     "value": "suru",
+     "plain": "suru",
+     "ord": 1
+    }
+   ],
+   "attrs": {},
+   "radicalId": null,
+   "updatedAt": "2026-12-07T10:00:00Z",
+   "deletedAt": null,
+   "forms": [
+    {
+     "text": "為る",
+     "flags": [
+      "rK"
+     ],
+     "pri": 60
+    }
+   ],
+   "senses": [
+    {
+     "dictionaryId": 1,
+     "dictionaryName": "JMdict test",
+     "packId": "jmdict-test",
+     "license": "CC BY-SA 4.0",
+     "attribution": "EDRDG",
+     "gloss": "to do"
+    },
+    {
+     "dictionaryId": 1,
+     "dictionaryName": "JMdict test",
+     "packId": "jmdict-test",
+     "license": "CC BY-SA 4.0",
+     "attribution": "EDRDG",
+     "gloss": "to carry out"
+    },
+    {
+     "dictionaryId": 1,
+     "dictionaryName": "JMdict test",
+     "packId": "jmdict-test",
+     "license": "CC BY-SA 4.0",
+     "attribution": "EDRDG",
+     "gloss": "to make"
+    }
+   ],
+   "senseGroups": [
+    {
+     "dictionaryId": 1,
+     "dictionaryName": "JMdict test",
+     "packId": "jmdict-test",
+     "license": "CC BY-SA 4.0",
+     "attribution": "EDRDG",
+     "pos": [
+      "vs-i",
+      "vt"
+     ],
+     "tags": [
+      "uk"
+     ],
+     "glosses": [
+      "to do",
+      "to carry out"
+     ],
+     "xrefs": []
+    },
+    {
+     "dictionaryId": 1,
+     "dictionaryName": "JMdict test",
+     "packId": "jmdict-test",
+     "license": "CC BY-SA 4.0",
+     "attribution": "EDRDG",
+     "pos": [
+      "vs-i",
+      "vt"
+     ],
+     "tags": [],
+     "glosses": [
+      "to make"
+     ],
+     "xrefs": [
+      "為さる"
+     ]
+    }
+   ],
+   "variants": [],
+   "badges": [],
+   "sentences": [],
+   "characters": [],
+   "pictureTargets": [
+    "j:1157170",
+    "為る"
+   ]
+  }
+ },
+ "variants": {
+  "route": "GET /api/entries/{复}",
+  "answer": {
+   "id": 7,
+   "language": "zh",
+   "kind": "character",
+   "written": "复",
+   "readings": [],
+   "attrs": {},
+   "radicalId": null,
+   "updatedAt": "2026-12-07T10:00:00Z",
+   "deletedAt": null,
+   "forms": [
+    {
+     "text": "复",
+     "flags": []
+    }
+   ],
+   "senses": [],
+   "senseGroups": [],
+   "variants": [
+    {
+     "id": 6,
+     "language": "zh",
+     "kind": "character",
+     "written": "複",
+     "readings": [
+      {
+       "type": "pinyin",
+       "value": "fù",
+       "plain": "fu",
+       "ord": 0
+      },
+      {
+       "type": "bopomofo",
+       "value": "ㄈㄨˋ",
+       "plain": "ㄈㄨˋ",
+       "ord": 1
+      }
+     ],
+     "attrs": {},
+     "radicalId": null,
+     "updatedAt": "2026-12-07T10:00:00Z",
+     "deletedAt": null
+    },
+    {
+     "id": 8,
+     "language": "zh",
+     "kind": "character",
+     "written": "復",
+     "readings": [],
+     "attrs": {},
+     "radicalId": null,
+     "updatedAt": "2026-12-07T10:00:00Z",
+     "deletedAt": null
+    }
+   ],
+   "badges": [],
+   "sentences": [],
+   "characters": [],
+   "pictureTargets": [
+    "复",
+    "复"
+   ]
+  }
+ },
+ "charsUnderRadical": {
+  "route": "GET /api/entries/{女}/chars",
+  "answer": [
+   {
+    "id": 4,
+    "language": "zh",
+    "kind": "character",
+    "written": "好",
+    "readings": [
+     {
+      "type": "pinyin",
+      "value": "hǎo",
+      "plain": "hao",
+      "ord": 0
+     },
+     {
+      "type": "bopomofo",
+      "value": "ㄏㄠˇ",
+      "plain": "ㄏㄠˇ",
+      "ord": 1
+     }
+    ],
+    "attrs": {
+     "gb": "1",
+     "hkgrade": "1",
+     "strokes": "6",
+     "tghz": "1"
+    },
+    "radicalId": 9,
+    "updatedAt": "2026-12-07T10:00:00Z",
+    "deletedAt": null
+   }
+  ]
+ },
+ "addSentence": {
+  "route": "POST /api/entries/{好}/sentences {\"hanzi\": \"你好。\"}",
+  "answer": {
+   "id": 1,
+   "entryId": 4,
+   "sourcePack": "",
+   "userId": 1,
+   "hanzi": "你好。",
+   "pinyin": "",
+   "translation": "",
+   "updatedAt": "2026-12-07T10:00:00Z",
+   "deletedAt": null,
+   "ai": null
+  }
+ },
+ "sentenceTranslation": {
+  "route": "PUT /api/entries/{好}/sentences/{id}/translation {\"translation\": \"Hello.\"}",
+  "answer": {
+   "id": 1,
+   "entryId": 4,
+   "sourcePack": "",
+   "userId": 1,
+   "hanzi": "你好。",
+   "pinyin": "",
+   "translation": "Hello.",
+   "updatedAt": "2026-12-07T10:00:00Z",
+   "deletedAt": null,
+   "ai": null
+  }
+ }
+}

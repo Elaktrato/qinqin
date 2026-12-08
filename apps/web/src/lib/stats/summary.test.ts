@@ -1,27 +1,27 @@
 import { describe, expect, it, vi } from 'vitest';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { studyDay, type ZoneChange } from '$lib/time/studyDay';
-import { addDays } from '$lib/time/studyDay';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
-import type { Run } from '$lib/studycore/vacation';
-import type { Schedule } from '$lib/studycore/scheduler';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { studyDay, type ZoneChange } from '#lib/time/studyDay.ts';
+import { addDays } from '#lib/time/studyDay.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+import type { Run } from '#lib/studycore/vacation.ts';
+import type { Schedule } from '#lib/studycore/scheduler.ts';
 import fixture from '../../../../../docs/contracts/stats/summary-numbers.json';
-import { drillPayload, grammarPayload } from '$lib/events/eventPayloads';
-import { parseGrammarRun, type GrammarRun } from '$lib/studycore/grammarRuns';
-import { parseDrillAnswer, type DrillAnswer } from '$lib/studycore/drills';
-import { courseStepOf, type CourseStep } from '$lib/studycore/courseCounting';
+import { drillPayload, grammarPayload } from '#lib/events/eventPayloads.ts';
+import { parseGrammarRun, type GrammarRun } from '#lib/studycore/grammarRuns.ts';
+import { parseDrillAnswer, type DrillAnswer } from '#lib/studycore/drills.ts';
+import { courseStepOf, type CourseStep } from '#lib/studycore/courseCounting.ts';
 
 // The recall figure must be the decks page's own function, called once for
 // the overall scope; the spy proves the reuse (the rest of the module stays
 // the real implementation).
-vi.mock('$lib/features/flashcards/decks/deckStats', async (importOriginal) => {
-	const actual = await importOriginal<typeof import('$lib/features/flashcards/decks/deckStats')>();
+vi.mock('#lib/features/flashcards/decks/deckStats.ts', async (importOriginal) => {
+	const actual = await importOriginal<typeof import('#lib/features/flashcards/decks/deckStats.ts')>();
 	return { ...actual, deckNumbers: vi.fn(actual.deckNumbers) };
 });
 import {
 	deckNumbers,
 	STATS_WINDOW_DAYS as DECK_WINDOW_DAYS
-} from '$lib/features/flashcards/decks/deckStats';
+} from '#lib/features/flashcards/decks/deckStats.ts';
 import { reviewsPerDay, STATS_WINDOW_DAYS, summaryNumbers, type SummaryInput } from './summary';
 
 interface FixtureCard {

@@ -1,14 +1,15 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { api, apiErrorBody } from '$lib/api/client';
-	import { DEFAULT_POLICY, confirmProblem, loadPasswordPolicy, passwordProblem, type PasswordPolicy } from '$lib/account/passwordRules';
-	import PasswordRules from '$lib/account/PasswordRules.svelte';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { t } from '$lib/i18n';
-	import { Button, Field } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	import { api, apiErrorBody } from '#lib/api/client.ts';
+	import { DEFAULT_POLICY, confirmProblem, loadPasswordPolicy, passwordProblem, type PasswordPolicy } from '#lib/account/passwordRules.ts';
+	import PasswordRules from '#lib/account/PasswordRules.svelte';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, PasswordField } from '#lib/ui/index.ts';
+	import AuthScreen from '#lib/account/AuthScreen.svelte';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	let current = $state('');
@@ -18,12 +19,12 @@
 	// Ask for it up front when `me` says this session must give it.
 	let needCurrent = $state(app.auth.user?.needsCurrentPassword ?? false);
 	let busy = $state(false);
-	let heading: HTMLHeadingElement | undefined = $state();
+	let screenRef: AuthScreen | undefined = $state();
 
 	let policy = $state<PasswordPolicy>(DEFAULT_POLICY);
 
 	onMount(() => {
-		heading?.focus();
+		void screenRef?.focusTitle();
 		void loadPasswordPolicy().then((p) => (policy = p));
 	});
 
@@ -50,7 +51,7 @@
 			});
 			// The session is a full one now; the layout guard lets it in.
 			await app.auth.loadMe();
-			await goto('/', { replaceState: true });
+			await goto('/', { replace: true });
 		} catch (err) {
 			const body = apiErrorBody(err);
 			if (body?.error === 'wrong_password' || body?.error === 'current_password_required') {
@@ -74,48 +75,48 @@
 	<title>{pageTitle(t('auth.forced.passwordTitle'))}</title>
 </svelte:head>
 
-<div class="page-body auth">
-	<h1 tabindex="-1" bind:this={heading}>{t('auth.forced.passwordTitle')}</h1>
-	<p>{t('auth.forced.passwordIntro')}</p>
-
+<!-- ForcedPassword board (#368): no back chevron, a restricted session has nowhere to go back to; "Sign out
+     instead" is the way out. -->
+<AuthScreen bind:this={screenRef} title={t('auth.forced.passwordTitle')} sub={t('auth.forced.passwordIntro')} logo>
 	<form onsubmit={submit}>
 		{#if needCurrent}
-			<Field
-				label={t('auth.forced.current')}
-				name="current"
-				type="password"
-				autocomplete="current-password"
-				bind:value={current}
-				required
-			/>
+			<PasswordField label={t('auth.forced.current')} name="current" autocomplete="current-password" bind:value={current} required />
 		{/if}
 
-		<Field
-			label={t('auth.reset.newPassword')}
-			name="new"
-			type="password"
-			autocomplete="new-password"
-			aria-describedby="forced-password-rules"
-			bind:value={next}
-			required
-		/>
-		<PasswordRules id="forced-password-rules" password={next} username={app.auth.user?.username ?? ''} {policy} />
+		<div class="password">
+			<PasswordField
+				label={t('auth.reset.newPassword')}
+				name="new"
+				autocomplete="new-password"
+				aria-describedby="forced-password-rules"
+				bind:value={next}
+				required
+			/>
+			<PasswordRules id="forced-password-rules" password={next} username={app.auth.user?.username ?? ''} {policy} />
+		</div>
 
-		<Field
-			label={t('auth.reset.repeat')}
-			name="confirm"
-			type="password"
-			autocomplete="new-password"
-			bind:value={confirm}
-			required
-		/>
+		<PasswordField label={t('auth.reset.repeat')} name="confirm" autocomplete="new-password" bind:value={confirm} required />
 
 		{#if error}
 			<p class="error" role="alert">{error}</p>
 		{/if}
 
-		<Button type="submit" variant="primary" busy={busy}
+		<Button type="submit" variant="primary" wide busy={busy}
 			>{busy ? t('auth.forced.changing') : t('auth.forced.submit')}</Button
 		>
 	</form>
-</div>
+	<div class="out">
+		<Button variant="plain" tone="muted" onclick={() => app.auth.logout()}>{t('auth.forced.signOutInstead')}</Button>
+	</div>
+</AuthScreen>
+
+<style>
+	.password {
+		display: grid;
+		gap: var(--space-2);
+	}
+	.out {
+		display: flex;
+		justify-content: center;
+	}
+</style>

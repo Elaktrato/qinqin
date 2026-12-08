@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { useSession } from '$lib/context/context';
-	import { onStudyChange } from '$lib/studycore/data';
+	import { useSession } from '#lib/context/context.ts';
+	import { onStudyChange } from '#lib/studycore/data.ts';
 	import PopupFrameView from '../PopupFrameView.svelte';
 	import { popupRects } from './frame';
 	import type { FrameHost } from './frameHost.svelte';

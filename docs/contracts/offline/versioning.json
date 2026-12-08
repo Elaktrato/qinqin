@@ -1,0 +1,256 @@
+{
+ "version": 1,
+ "rule": "offline/versioning",
+ "_doc": "The client rule offlineAction (README.md, Client rule) for one dictionary the person keeps: installed is the installed revision or null, row the catalogue row of that dictionary or null when it is not in the catalogue, knownFormats the line formats the client reads, localInstance the instance id the device database belongs to (null: none yet). Web: apps/web/src/lib/offline/catalogue.test.ts.",
+ "actions": [
+  "keep",
+  "download",
+  "delete",
+  "wait",
+  "unsupported",
+  "reset"
+ ],
+ "cases": [
+  {
+   "name": "another server instance: reset, before anything else",
+   "installed": {
+    "revision": 2,
+    "contentHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "formatVersion": 1
+   },
+   "row": {
+    "id": 3,
+    "state": "ready",
+    "revision": 2,
+    "formatVersion": 1,
+    "contentHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   },
+   "knownFormats": [
+    1
+   ],
+   "localInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "remoteInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2Y",
+   "action": "reset"
+  },
+  {
+   "name": "the dictionary left the catalogue (uninstalled, group left): delete",
+   "installed": {
+    "revision": 2,
+    "contentHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "formatVersion": 1
+   },
+   "row": null,
+   "knownFormats": [
+    1
+   ],
+   "localInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "remoteInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "action": "delete"
+  },
+  {
+   "name": "not in the catalogue and nothing installed: delete (forget the switch)",
+   "installed": null,
+   "row": null,
+   "knownFormats": [
+    1
+   ],
+   "localInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "remoteInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "action": "delete"
+  },
+  {
+   "name": "first build pending, nothing installed: wait",
+   "installed": null,
+   "row": {
+    "id": 3,
+    "state": "building",
+    "revision": 0,
+    "formatVersion": 1,
+    "contentHash": ""
+   },
+   "knownFormats": [
+    1
+   ],
+   "localInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "remoteInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "action": "wait"
+  },
+  {
+   "name": "first build failed, nothing installed: wait",
+   "installed": null,
+   "row": {
+    "id": 3,
+    "state": "failed",
+    "revision": 0,
+    "formatVersion": 1,
+    "contentHash": ""
+   },
+   "knownFormats": [
+    1
+   ],
+   "localInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "remoteInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "action": "wait"
+  },
+  {
+   "name": "building with a revision installed: keep",
+   "installed": {
+    "revision": 2,
+    "contentHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "formatVersion": 1
+   },
+   "row": {
+    "id": 3,
+    "state": "building",
+    "revision": 0,
+    "formatVersion": 1,
+    "contentHash": ""
+   },
+   "knownFormats": [
+    1
+   ],
+   "localInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "remoteInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "action": "keep"
+  },
+  {
+   "name": "an unknown format: unsupported (an installed revision stays in use)",
+   "installed": {
+    "revision": 2,
+    "contentHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "formatVersion": 1
+   },
+   "row": {
+    "id": 3,
+    "state": "ready",
+    "revision": 3,
+    "formatVersion": 2,
+    "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "knownFormats": [
+    1
+   ],
+   "localInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "remoteInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "action": "unsupported"
+  },
+  {
+   "name": "nothing installed, ready row: download",
+   "installed": null,
+   "row": {
+    "id": 3,
+    "state": "ready",
+    "revision": 2,
+    "formatVersion": 1,
+    "contentHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   },
+   "knownFormats": [
+    1
+   ],
+   "localInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "remoteInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "action": "download"
+  },
+  {
+   "name": "first run (no local instance yet): download",
+   "installed": null,
+   "row": {
+    "id": 3,
+    "state": "ready",
+    "revision": 2,
+    "formatVersion": 1,
+    "contentHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   },
+   "knownFormats": [
+    1
+   ],
+   "localInstance": null,
+   "remoteInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "action": "download"
+  },
+  {
+   "name": "same revision, hash and format: keep",
+   "installed": {
+    "revision": 2,
+    "contentHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "formatVersion": 1
+   },
+   "row": {
+    "id": 3,
+    "state": "ready",
+    "revision": 2,
+    "formatVersion": 1,
+    "contentHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   },
+   "knownFormats": [
+    1
+   ],
+   "localInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "remoteInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "action": "keep"
+  },
+  {
+   "name": "a newer revision: download",
+   "installed": {
+    "revision": 1,
+    "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "formatVersion": 1
+   },
+   "row": {
+    "id": 3,
+    "state": "ready",
+    "revision": 2,
+    "formatVersion": 1,
+    "contentHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   },
+   "knownFormats": [
+    1
+   ],
+   "localInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "remoteInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "action": "download"
+  },
+  {
+   "name": "an older revision (a server restored from an older backup): download, never compare magnitudes",
+   "installed": {
+    "revision": 3,
+    "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "formatVersion": 1
+   },
+   "row": {
+    "id": 3,
+    "state": "ready",
+    "revision": 2,
+    "formatVersion": 1,
+    "contentHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   },
+   "knownFormats": [
+    1
+   ],
+   "localInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "remoteInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "action": "download"
+  },
+  {
+   "name": "same revision, other hash (an id reused for another dictionary): download",
+   "installed": {
+    "revision": 2,
+    "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "formatVersion": 1
+   },
+   "row": {
+    "id": 3,
+    "state": "ready",
+    "revision": 2,
+    "formatVersion": 1,
+    "contentHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   },
+   "knownFormats": [
+    1
+   ],
+   "localInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "remoteInstance": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+   "action": "download"
+  }
+ ]
+}

@@ -1,9 +1,9 @@
-import { t } from '$lib/i18n';
-import type { AiStatus } from '$lib/api/ai';
+import { t } from '#lib/i18n/index.ts';
+import type { AiStatus } from '#lib/api/ai.ts';
 // The photo import flow as a pure state machine. The component performs
 // the side effects (upload, read, delete) and feeds results back as events.
 
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 import { aiErrorView, type AiErrorView } from './aiErrors';
 
 export type Engine = 'ai' | 'offline';

@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/dbx"
 	"qinqin/internal/groups"
 )
 
@@ -19,11 +20,6 @@ var (
 	// ErrInput: a value out of its set.
 	ErrInput = errors.New("invalid permission value")
 )
-
-type queryer interface {
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-}
 
 // Store changes the stored permissions of one database; every change is
 // audited with who made it.
@@ -42,7 +38,7 @@ func (s *Store) now() string {
 }
 
 // Defaults returns every key's server default.
-func Defaults(ctx context.Context, q queryer) (map[Key]bool, error) {
+func Defaults(ctx context.Context, q dbx.Querier) (map[Key]bool, error) {
 	out := make(map[Key]bool, len(keys))
 	for _, k := range keys {
 		out[k] = BuiltinDefault(k)
@@ -120,7 +116,7 @@ func (s *Store) SetDefaults(ctx context.Context, actorID int64, change map[Key]b
 // GroupSettings returns every key's setting in a group (inherit, not
 // narrowed, where nothing is stored). It does not check that the group
 // exists.
-func GroupSettings(ctx context.Context, q queryer, groupID int64) (map[Key]GroupValue, error) {
+func GroupSettings(ctx context.Context, q dbx.Querier, groupID int64) (map[Key]GroupValue, error) {
 	out := make(map[Key]GroupValue, len(keys))
 	for _, k := range keys {
 		out[k] = GroupValue{Value: ValueInherit}
@@ -299,7 +295,7 @@ func (s *Store) SetNarrowed(ctx context.Context, actorID, groupID int64, change 
 // For returns the user's decision for every key: their active groups (in
 // join order, groups.ActiveMemberships), each group's settings and the
 // server defaults.
-func For(ctx context.Context, q queryer, userID int64, serverAdmin bool) (map[Key]Decision, error) {
+func For(ctx context.Context, q dbx.Querier, userID int64, serverAdmin bool) (map[Key]Decision, error) {
 	defs, err := Defaults(ctx, q)
 	if err != nil {
 		return nil, err
@@ -345,7 +341,7 @@ func For(ctx context.Context, q queryer, userID int64, serverAdmin bool) (map[Ke
 }
 
 // Allowed is For for one key: the check every gated route makes.
-func Allowed(ctx context.Context, q queryer, userID int64, serverAdmin bool, k Key) (Decision, error) {
+func Allowed(ctx context.Context, q dbx.Querier, userID int64, serverAdmin bool, k Key) (Decision, error) {
 	if !Known(string(k)) {
 		return Decision{}, fmt.Errorf("%w: %q", ErrUnknownKey, k)
 	}
@@ -358,7 +354,7 @@ func Allowed(ctx context.Context, q queryer, userID int64, serverAdmin bool, k K
 
 // AllowedUser is Allowed for a user known by id only (a call chain such as
 // an AI call): it reads whether the user is a server admin.
-func AllowedUser(ctx context.Context, q queryer, userID int64, k Key) (Decision, error) {
+func AllowedUser(ctx context.Context, q dbx.Querier, userID int64, k Key) (Decision, error) {
 	var admin bool
 	if err := q.QueryRowContext(ctx, `SELECT admin FROM users WHERE id = ?`, userID).Scan(&admin); err != nil {
 		return Decision{}, fmt.Errorf("read user: %w", err)

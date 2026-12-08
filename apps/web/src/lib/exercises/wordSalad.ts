@@ -1,8 +1,8 @@
 // Word Salad: pure tokenising, tiering, shuffling and grading logic. No UI.
 // All offsets and splitting work in code points, never UTF-16 units.
 
-import { profileOf } from '$lib/languages/profiles';
-import type { ReviewGrade } from '$lib/studycore/types';
+import { profileOf } from '#lib/languages/profiles.ts';
+import type { ReviewGrade } from '#lib/studycore/types.ts';
 
 /** 0 = whole words, 1 = words (stability >= 4), 2 = single characters (>= 21). */
 export type SaladTier = 0 | 1 | 2;

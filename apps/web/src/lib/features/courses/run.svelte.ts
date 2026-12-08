@@ -49,6 +49,12 @@ export class FlowRun {
 	}
 
 	/** The share of the steps passed, 0 to 1. */
+	/** The step being shown (1-based; the last one once done) and the steps planned so far (a retry adds one). */
+	get position(): { n: number; of: number } {
+		const of = this.#steps.length;
+		return { n: Math.max(1, Math.min(of, this.#index + 1)), of };
+	}
+
 	get progress(): number {
 		return this.#steps.length === 0 || this.#stopped ? 1 : Math.min(1, this.#index / this.#steps.length);
 	}

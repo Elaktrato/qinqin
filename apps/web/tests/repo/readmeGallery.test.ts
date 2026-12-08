@@ -10,20 +10,22 @@ const links = [...section.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)].map((m) => ({
 	path: m[2]
 }));
 
+// The README gallery in the house theme qinqin Night (owner decision 2026-12-07), rendered in CI by the
+// Playwright project `readme` (apps/web/e2e/readme/gallery.spec.ts).
 const WANT = [
-	'home-1440-latte.png',
-	'session-1440-mocha.png',
-	'reader-1440-rosepine-dawn.png',
-	'reader-sheet-360-rosepine.png',
-	'journal-1440-nord.png',
-	'search-entry-1440-gruvbox.png',
-	'stats-overview-1440-latte.png',
-	'stats-characters-1024-gruvbox.png',
-	'stats-week-360-mocha.png',
-	'drawer-360-mocha.png',
-	'decks-1024-macchiato.png',
-	'settings-appearance-360-frappe.png',
-	'sign-in-360-latte.png'
+	'home-1440-qinqin-night.png',
+	'session-1440-qinqin-night.png',
+	'reader-1440-qinqin-night.png',
+	'reader-sheet-360-qinqin-night.png',
+	'journal-1440-qinqin-night.png',
+	'search-entry-1440-qinqin-night.png',
+	'stats-overview-1440-qinqin-night.png',
+	'stats-characters-1024-qinqin-night.png',
+	'stats-week-360-qinqin-night.png',
+	'drawer-360-qinqin-night.png',
+	'decks-1024-qinqin-night.png',
+	'settings-appearance-360-qinqin-night.png',
+	'sign-in-360-qinqin-night.png'
 ];
 
 const dir = resolve(repo, 'docs/assets/screenshots');

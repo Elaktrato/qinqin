@@ -1,9 +1,9 @@
 // The logic of the shared journal pages (#59, docs/contracts/journal-sharing/): where peer corrections sit in the
 // current text (the review's anchoring), the code-point span of a marked quote, and the words of a notice. Pure:
 // the pages stay thin.
-import type { ShareComment, ShareNotice } from '$lib/api/journalShare';
-import { anchorAnnotations, type Placed } from '$lib/features/journal/anchor';
-import { t, type MessageKey } from '$lib/i18n';
+import type { ShareComment, ShareNotice } from '#lib/api/journalShare.ts';
+import { anchorAnnotations, type Placed } from '#lib/features/journal/anchor.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 
 const cp = (s: string): number => Array.from(s).length;
 

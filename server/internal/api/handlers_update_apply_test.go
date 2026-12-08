@@ -82,6 +82,16 @@ type applyEnv struct {
 	data       string
 }
 
+// updateSettingsOf maps a provider environment, by variable name, to the
+// settings config.Load reads from it.
+func updateSettingsOf(m map[string]string) update.ProviderSettings {
+	return update.ProviderSettings{
+		Provider: m["QINQIN_UPDATE_PROVIDER"], URL: m["QINQIN_UPDATE_URL"], URLFile: m["QINQIN_UPDATE_URL_FILE"],
+		Token: m["QINQIN_UPDATE_PROVIDER_TOKEN"], TokenFile: m["QINQIN_UPDATE_PROVIDER_TOKEN_FILE"],
+		AgentDir: m["QINQIN_UPDATE_AGENT_DIR"], AllowPrivate: m["QINQIN_UPDATE_ALLOW_PRIVATE"],
+	}
+}
+
 // newApplyEnv runs version 0.6.0 with the release check on (0.7.0 out) and
 // the given provider environment; env values may use {deployer} for the fake
 // provider's URL.
@@ -93,7 +103,7 @@ func newApplyEnv(t *testing.T, image string, env map[string]string, opts ...api.
 	for k, v := range env {
 		env[k] = strings.ReplaceAll(v, "{deployer}", e.deployer.srv.URL)
 	}
-	cfg := update.ProviderFromEnv(func(k string) string { return env[k] }, os.ReadFile, e.data)
+	cfg := update.NewProviderConfig(updateSettingsOf(env), os.ReadFile, e.data)
 	if cfg.Kind != update.KindManual && cfg.Problem != "" {
 		t.Fatalf("provider problem %q", cfg.Problem)
 	}
@@ -303,6 +313,30 @@ func TestUpdateApplyProviderRefuses(t *testing.T) {
 	e.db.QueryRow(`SELECT COUNT(*) FROM auth_audit WHERE action = 'update_failed' AND detail = '{"reason":"unauthorized"}'`).Scan(&n)
 	if n != 1 {
 		t.Errorf("update_failed audits = %d", n)
+	}
+}
+
+// An accepted update whose "sent" state cannot be recorded still answers
+// 202 (the provider has the request), and the failure is logged (#408).
+func TestUpdateApplyMarkSentFailureIsLogged(t *testing.T) {
+	var logs bytes.Buffer
+	log.SetOutput(&logs)
+	t.Cleanup(func() { log.SetOutput(os.Stderr) })
+	e := newApplyEnv(t, "ghcr.io/elaktrato/qinqin:latest", portainerEnv())
+	e.backupNow(t, true)
+	if _, err := e.db.Exec(`CREATE TRIGGER boom BEFORE UPDATE OF state ON update_attempts WHEN NEW.state = 'sent' BEGIN SELECT RAISE(ABORT, 'attempts down'); END`); err != nil {
+		t.Fatal(err)
+	}
+	st, m := getMap(t, e.ts, "POST", "/api/admin/update/apply", e.admin, applyBody(nil))
+	a, _ := m["attempt"].(map[string]any)
+	if st != 202 || a["state"] != "requested" {
+		t.Fatalf("apply = %d %v", st, m)
+	}
+	if !strings.Contains(logs.String(), "as sent") || !strings.Contains(logs.String(), "attempts down") {
+		t.Errorf("the failed record was not logged:\n%s", logs.String())
+	}
+	if strings.Contains(logs.String(), applySecret) {
+		t.Errorf("the log holds the provider's address:\n%s", logs.String())
 	}
 }
 

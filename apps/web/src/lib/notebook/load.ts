@@ -3,19 +3,19 @@
 // courses the session holds. A name that cannot be loaded falls back to the item's id; the notebook itself never
 // waits for the network beyond the history.
 
-import type { Workspace } from '$lib/api/types';
-import type { Course } from '$lib/api/courses';
-import type { Session } from '$lib/context/session.svelte';
-import { getLanguage } from '$lib/i18n';
-import { heldCourse, refreshCourse } from '$lib/features/courses/courseData';
-import { listGrammar } from '$lib/features/grammar/api';
-import { availableDrills, deviceStorage } from '$lib/features/practice/drills';
-import type { DrillDef, DrillItem } from '$lib/features/practice/types';
-import { contextForData } from '$lib/studycore/currentContext';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { notebookItems, type NotebookItem } from '$lib/studycore/notebook';
-import { activeWeights } from '$lib/studycore/readModel';
-import type { StudyHistory } from '$lib/studycore/types';
+import type { Workspace } from '#lib/api/types.ts';
+import type { Course } from '#lib/api/courses.ts';
+import type { Session } from '#lib/context/session.svelte.ts';
+import { getLanguage } from '#lib/i18n/index.ts';
+import { heldCourse, refreshCourse } from '#lib/features/courses/courseData.ts';
+import { listGrammar } from '#lib/features/grammar/api.ts';
+import { availableDrills, deviceStorage } from '#lib/features/practice/drills.ts';
+import type { DrillDef, DrillItem } from '#lib/features/practice/types.ts';
+import { contextForData } from '#lib/studycore/currentContext.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { notebookItems, type NotebookItem } from '#lib/studycore/notebook.ts';
+import { activeWeights } from '#lib/studycore/readModel.ts';
+import type { StudyHistory } from '#lib/studycore/types.ts';
 import { dueCardIds } from './practise';
 import { drillsNamed, notebookCardIds, type NotebookContext } from './view';
 

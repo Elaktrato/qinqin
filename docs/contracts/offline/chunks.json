@@ -1,0 +1,217 @@
+{
+ "version": 1,
+ "rule": "offline/chunks",
+ "_doc": "The line format of offline files (README.md, The file), formatVersion 1. valid: a line as the server writes it (line: the exact text, JSON with no spaces and no HTML escaping) and the record a client decodes it to (decoded). refused: lines a client must refuse. hash: the contentHash of a dictionary file made of the given lines in order (the header line, then each line and \\n). Go: server/internal/offlinedict (the writer gives these lines and this hash); web: apps/web/src/lib/offline/install.test.ts (parseLine).",
+ "formatVersion": 1,
+ "valid": [
+  {
+   "name": "a Chinese word",
+   "line": "[\"e\",1201,\"word\",50,false,{},[[\"好\",[],0],[\"好\",[\"trad\"],0]],[[\"pinyin\",\"hǎo\",\"hao3\",[],0],[\"bopomofo\",\"ㄏㄠˇ\",\"ㄏㄠˇ\",[],0]]]",
+   "decoded": {
+    "kind": "entry",
+    "id": 1201,
+    "entryKind": "word",
+    "pri": 50,
+    "uk": false,
+    "attrs": {},
+    "forms": [
+     {
+      "text": "好",
+      "flags": [],
+      "pri": 0
+     },
+     {
+      "text": "好",
+      "flags": [
+       "trad"
+      ],
+      "pri": 0
+     }
+    ],
+    "readings": [
+     {
+      "type": "pinyin",
+      "value": "hǎo",
+      "plain": "hao3",
+      "flags": [],
+      "pri": 0
+     },
+     {
+      "type": "bopomofo",
+      "value": "ㄏㄠˇ",
+      "plain": "ㄏㄠˇ",
+      "flags": [],
+      "pri": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "its first sense",
+   "line": "[\"s\",1201,0,[\"adj\"],[],[\"good\",\"well\"],[],\"\"]",
+   "decoded": {
+    "kind": "sense",
+    "entryId": 1201,
+    "ord": 0,
+    "pos": [
+     "adj"
+    ],
+    "tags": [],
+    "glosses": [
+     "good",
+     "well"
+    ],
+    "xrefs": [],
+    "rich": ""
+   }
+  },
+  {
+   "name": "a Japanese word usually written in kana, with attrs",
+   "line": "[\"e\",3005,\"word\",120,true,{\"jlpt\":\"5\"},[[\"猫\",[\"oK\"],2]],[[\"kana\",\"ねこ\",\"ねこ\",[],1]]]",
+   "decoded": {
+    "kind": "entry",
+    "id": 3005,
+    "entryKind": "word",
+    "pri": 120,
+    "uk": true,
+    "attrs": {
+     "jlpt": "5"
+    },
+    "forms": [
+     {
+      "text": "猫",
+      "flags": [
+       "oK"
+      ],
+      "pri": 2
+     }
+    ],
+    "readings": [
+     {
+      "type": "kana",
+      "value": "ねこ",
+      "plain": "ねこ",
+      "flags": [],
+      "pri": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "a sense with structured content",
+   "line": "[\"s\",3005,1,[],[\"uk\"],[\"cat\"],[\"猫舌\"],\"{\\\"content\\\":\\\"cat\\\"}\"]",
+   "decoded": {
+    "kind": "sense",
+    "entryId": 3005,
+    "ord": 1,
+    "pos": [],
+    "tags": [
+     "uk"
+    ],
+    "glosses": [
+     "cat"
+    ],
+    "xrefs": [
+     "猫舌"
+    ],
+    "rich": "{\"content\":\"cat\"}"
+   }
+  },
+  {
+   "name": "a variant link",
+   "line": "[\"l\",1201,1202,\"variant\"]",
+   "decoded": {
+    "kind": "link",
+    "fromId": 1201,
+    "toId": 1202,
+    "type": "variant"
+   }
+  },
+  {
+   "name": "a stroke character",
+   "line": "[\"k\",\"好\",{\"medians\":[[[1,2],[3,4]]],\"strokes\":[\"M 1 2\"]}]",
+   "decoded": {
+    "kind": "stroke",
+    "char": "好",
+    "data": {
+     "medians": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "strokes": [
+      "M 1 2"
+     ]
+    }
+   }
+  }
+ ],
+ "refused": [
+  {
+   "name": "not JSON",
+   "line": "[\"e\",1"
+  },
+  {
+   "name": "not an array",
+   "line": "{\"e\":1}"
+  },
+  {
+   "name": "an unknown kind",
+   "line": "[\"x\",1]"
+  },
+  {
+   "name": "an entry id that is not a positive integer",
+   "line": "[\"e\",0,\"word\",0,false,{},[],[]]"
+  },
+  {
+   "name": "an entry id that is a string",
+   "line": "[\"e\",\"1\",\"word\",0,false,{},[],[]]"
+  },
+  {
+   "name": "an entry with a member missing",
+   "line": "[\"e\",1,\"word\",0,false,{},[]]"
+  },
+  {
+   "name": "uk that is not a boolean",
+   "line": "[\"e\",1,\"word\",0,1,{},[],[]]"
+  },
+  {
+   "name": "a form that is not [text, flags, pri]",
+   "line": "[\"e\",1,\"word\",0,false,{},[[\"好\"]],[]]"
+  },
+  {
+   "name": "a sense whose glosses are not strings",
+   "line": "[\"s\",1,0,[],[],[1],[],\"\"]"
+  },
+  {
+   "name": "a link with a non-integer target",
+   "line": "[\"l\",1,1.5,\"variant\"]"
+  },
+  {
+   "name": "a stroke line whose character is two code points",
+   "line": "[\"k\",\"好的\",{}]"
+  },
+  {
+   "name": "a stroke line whose data is not an object",
+   "line": "[\"k\",\"好\",[]]"
+  }
+ ],
+ "hash": {
+  "type": "dictionary",
+  "lines": [
+   "[\"e\",1201,\"word\",50,false,{},[[\"好\",[],0],[\"好\",[\"trad\"],0]],[[\"pinyin\",\"hǎo\",\"hao3\",[],0],[\"bopomofo\",\"ㄏㄠˇ\",\"ㄏㄠˇ\",[],0]]]",
+   "[\"s\",1201,0,[\"adj\"],[],[\"good\",\"well\"],[],\"\"]",
+   "[\"e\",3005,\"word\",120,true,{\"jlpt\":\"5\"},[[\"猫\",[\"oK\"],2]],[[\"kana\",\"ねこ\",\"ねこ\",[],1]]]",
+   "[\"s\",3005,1,[],[\"uk\"],[\"cat\"],[\"猫舌\"],\"{\\\"content\\\":\\\"cat\\\"}\"]",
+   "[\"l\",1201,1202,\"variant\"]"
+  ],
+  "contentHash": "sha256:004ec18f029847e69d191a03acc95993d803087c621892147f2153d8efaa6c54"
+ }
+}

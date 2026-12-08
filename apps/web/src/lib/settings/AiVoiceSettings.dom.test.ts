@@ -1,8 +1,8 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AiStatus, ProviderInfo } from '$lib/api/ai';
+import type { AiStatus, ProviderInfo } from '#lib/api/ai.ts';
 
-vi.mock('$lib/api/ai', () => ({
+vi.mock('#lib/api/ai.ts', () => ({
 	getAiStatus: vi.fn(),
 	getAiProviders: vi.fn(),
 	getSpeechUsage: vi.fn(),
@@ -10,8 +10,8 @@ vi.mock('$lib/api/ai', () => ({
 	fetchSpeech: vi.fn()
 }));
 
-import * as ai from '$lib/api/ai';
-import { testContext, type TestContext } from '$lib/testing/context';
+import * as ai from '#lib/api/ai.ts';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import AiVoiceSettings from './AiVoiceSettings.svelte';
 
 // #301: Settings → Workspaces → Audio → AI voice.
@@ -106,7 +106,7 @@ describe('AiVoiceSettings', () => {
 	});
 
 	it('a failing sample shows the provider error', async () => {
-		const { ApiError } = await import('$lib/api/client');
+		const { ApiError } = await import('#lib/api/client.ts');
 		m.fetchSpeech.mockRejectedValue(new ApiError(422, JSON.stringify({ error: 'key_rejected', message: 'x' })));
 		setup({ aiVoice: { enabled: true, provider: 'openai' } }, ['openai']);
 		await fireEvent.click(await screen.findByRole('button', { name: 'Listen' }));

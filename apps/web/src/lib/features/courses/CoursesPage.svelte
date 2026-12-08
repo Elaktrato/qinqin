@@ -2,9 +2,9 @@
 	// The courses feature's page (#222): the roadmap or the lesson player, by `rest` (route.ts). A new route or
 	// workspace is a new view: nothing of one lesson leaks into the next. On a fresh load the workspaces arrive after
 	// the page mounts, so the views wait for the current workspace.
-	import { useSession } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { pageTitle } from '$lib/routing/pageTitle';
+	import { useSession } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import LessonPlayer from './LessonPlayer.svelte';
 	import Roadmap from './Roadmap.svelte';
 	import { parseCourseRoute } from './route';

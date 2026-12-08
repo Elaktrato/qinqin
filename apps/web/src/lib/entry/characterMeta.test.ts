@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { EntryCharacter } from '$lib/api/types';
+import type { EntryCharacter } from '#lib/api/types.ts';
 import { characterMeta, levelLabel } from './characterMeta';
 
 function character(over: Partial<EntryCharacter> = {}): EntryCharacter {

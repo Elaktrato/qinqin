@@ -5,11 +5,11 @@
 export const ssr = false;
 export const prerender = false;
 
-import { getLanguage, loadCatalogue } from '$lib/i18n';
-import { applyDocumentLanguage, startupLanguage } from '$lib/i18n/interfaceLanguage';
-import { TOKEN_KEY } from '$lib/api/client';
-import { rememberedWorkspace } from '$lib/workspace/workspaces.svelte';
-import { applyStartupTheme } from '$lib/theme/apply';
+import { getLanguage, loadCatalogue } from '#lib/i18n/index.ts';
+import { applyDocumentLanguage, startupLanguage } from '#lib/i18n/interfaceLanguage.ts';
+import { TOKEN_KEY } from '#lib/api/client.ts';
+import { rememberedWorkspace } from '#lib/workspace/workspaces.svelte.ts';
+import { applyStartupTheme } from '#lib/theme/apply.ts';
 
 function storage(): Storage | null {
 	try {

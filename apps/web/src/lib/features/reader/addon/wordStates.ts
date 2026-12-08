@@ -2,11 +2,11 @@
 // schedules, and the known marks) of the lookup workspace, read the way the reader reads it. With no page overlay
 // the popup is the only place a word's state shows, so the line is always on.
 
-import type { Session } from '$lib/context/session.svelte';
-import { contextForData } from '$lib/studycore/currentContext';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { knownIndex } from '$lib/studycore/known';
-import { activeWeights } from '$lib/studycore/readModel';
+import type { Session } from '#lib/context/session.svelte.ts';
+import { contextForData } from '#lib/studycore/currentContext.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { knownIndex } from '#lib/studycore/known.ts';
+import { activeWeights } from '#lib/studycore/readModel.ts';
 import { scheduleIndex } from '../../flashcards/decks/deckStats';
 import { parseDisplay } from '../displaySettings';
 import { stateLineText } from '../wordsPanel';

@@ -21,6 +21,7 @@ import (
 	"unicode/utf8"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/dbx"
 	"qinqin/internal/i18n"
 )
 
@@ -153,16 +154,6 @@ func GroupScope(groupID int64) Scope { return Scope{GroupID: groupID} }
 
 func (sc Scope) server() bool { return sc.GroupID == 0 }
 
-type queryer interface {
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-}
-
-type execer interface {
-	queryer
-	ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error)
-}
-
 // Store changes and reads the announcements of one database.
 type Store struct {
 	DB *sql.DB
@@ -239,7 +230,7 @@ type state struct {
 	email        bool
 }
 
-func (st *state) check(ctx context.Context, q queryer, mailOK bool) error {
+func (st *state) check(ctx context.Context, q dbx.Querier, mailOK bool) error {
 	var err error
 	if st.title, err = CleanTitle(st.title); err != nil {
 		return err
@@ -315,7 +306,7 @@ func (st *state) check(ctx context.Context, q queryer, mailOK bool) error {
 	return nil
 }
 
-func audit(ctx context.Context, ex execer, action string, actorID, id, groupID int64) error {
+func audit(ctx context.Context, ex dbx.Execer, action string, actorID, id, groupID int64) error {
 	d := map[string]any{"announcementId": id}
 	if groupID != 0 {
 		d["groupId"] = groupID
@@ -419,7 +410,7 @@ func writeParts(ctx context.Context, tx *sql.Tx, id int64, st state) error {
 }
 
 // owned reads the editable state of id if sc may manage it (ErrNotFound).
-func owned(ctx context.Context, q queryer, sc Scope, id int64) (state, error) {
+func owned(ctx context.Context, q dbx.Querier, sc Scope, id int64) (state, error) {
 	var st state
 	var group sql.NullInt64
 	var ends sql.NullString
@@ -528,7 +519,7 @@ func (s *Store) Update(ctx context.Context, actorID int64, sc Scope, id int64, p
 }
 
 // deleteRows removes an announcement and everything hanging on it.
-func deleteRows(ctx context.Context, ex execer, id int64) error {
+func deleteRows(ctx context.Context, ex dbx.Execer, id int64) error {
 	for _, q := range []string{
 		`DELETE FROM announcement_texts WHERE announcement_id = ?`,
 		`DELETE FROM announcement_groups WHERE announcement_id = ?`,
@@ -598,7 +589,7 @@ func ForgetGroup(ctx context.Context, tx *sql.Tx, groupID int64) error {
 	return nil
 }
 
-func translations(ctx context.Context, q queryer, id int64) ([]Text, error) {
+func translations(ctx context.Context, q dbx.Querier, id int64) ([]Text, error) {
 	rows, err := q.QueryContext(ctx, `SELECT lang, title, body FROM announcement_texts WHERE announcement_id = ? ORDER BY lang`, id)
 	if err != nil {
 		return nil, fmt.Errorf("read translations: %w", err)
@@ -619,7 +610,7 @@ const fullColumns = `a.id, a.group_id, og.name, a.audience, a.severity, a.lang, 
 	a.email, a.mail_done_at IS NOT NULL, a.created_by, u.username, a.created_at, a.updated_at
 	FROM announcements a LEFT JOIN user_groups og ON og.id = a.group_id LEFT JOIN users u ON u.id = a.created_by`
 
-func scanFull(ctx context.Context, q queryer, sc interface{ Scan(...any) error }) (Announcement, error) {
+func scanFull(ctx context.Context, q dbx.Querier, sc interface{ Scan(...any) error }) (Announcement, error) {
 	var a Announcement
 	var group, author sql.NullInt64
 	var groupName, authorName, ends sql.NullString
@@ -640,7 +631,7 @@ func scanFull(ctx context.Context, q queryer, sc interface{ Scan(...any) error }
 }
 
 // fill adds the translations and the audience's groups.
-func fill(ctx context.Context, q queryer, a *Announcement) error {
+func fill(ctx context.Context, q dbx.Querier, a *Announcement) error {
 	var err error
 	if a.Translations, err = translations(ctx, q, a.ID); err != nil {
 		return err
@@ -723,7 +714,7 @@ const seesSQL = `(a.audience = 'all' OR EXISTS (SELECT 1 FROM announcement_group
 // Visible lists what userID sees at now: started announcements of their
 // audience (current and past, newest start first, at most MaxVisible),
 // each with whether it is active and whether the user dismissed it.
-func Visible(ctx context.Context, q queryer, userID int64, now time.Time) ([]Item, error) {
+func Visible(ctx context.Context, q dbx.Querier, userID int64, now time.Time) ([]Item, error) {
 	t := Stamp(now)
 	rows, err := q.QueryContext(ctx, `
 		SELECT a.id, a.group_id, og.name, a.severity, a.lang, a.title, a.body, a.starts_at, a.ends_at,
@@ -766,7 +757,7 @@ func Visible(ctx context.Context, q queryer, userID int64, now time.Time) ([]Ite
 
 // Public lists the sign-in page's announcements at now: active, important
 // and to everyone (a group's never reaches someone signed out).
-func Public(ctx context.Context, q queryer, now time.Time) ([]PublicItem, error) {
+func Public(ctx context.Context, q dbx.Querier, now time.Time) ([]PublicItem, error) {
 	t := Stamp(now)
 	rows, err := q.QueryContext(ctx, `
 		SELECT id, severity, lang, title, body, starts_at, ends_at FROM announcements

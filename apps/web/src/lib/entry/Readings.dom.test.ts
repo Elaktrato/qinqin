@@ -1,9 +1,9 @@
 import { cleanup, render, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Reading, Workspace } from '$lib/api/types';
-import { testContext } from '$lib/testing/context';
+import type { Reading, Workspace } from '#lib/api/types.ts';
+import { testContext } from '#lib/testing/context.ts';
 
-vi.mock('$lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
+vi.mock('#lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
 
 import Readings from './Readings.svelte';
 

@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
-	import type { CharOutcome } from '$lib/exercises/writing';
-	import { joinPaths } from '$lib/writing/geometry';
-	import { appendInk, createPalmGate, morphPath, toPadUnit } from '$lib/writing/ink';
-	import { matchStroke } from '$lib/writing/matcher';
-	import { applyResult, hintsOf, outcomeOf, requestHint, startQuiz } from '$lib/writing/quiz';
-	import type { CharStrokes, Pt } from '$lib/writing/strokes';
+	import type { CharOutcome } from '#lib/exercises/writing.ts';
+	import { joinPaths } from '#lib/writing/geometry.ts';
+	import { appendInk, createPalmGate, morphPath, toPadUnit } from '#lib/writing/ink.ts';
+	import { matchStroke } from '#lib/writing/matcher.ts';
+	import { applyResult, hintsOf, outcomeOf, requestHint, startQuiz } from '#lib/writing/quiz.ts';
+	import type { CharStrokes, Pt } from '#lib/writing/strokes.ts';
 
 	interface Props {
 		strokes: CharStrokes;

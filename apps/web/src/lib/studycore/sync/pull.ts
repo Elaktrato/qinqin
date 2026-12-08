@@ -5,7 +5,7 @@
 // tombstones (a re-add from a slower clock must not lose to them). With a
 // cursor it is a delta: the rows written since, tombstones included.
 
-import { firstPageUrl, pullAll } from '$lib/sync/pager';
+import { firstPageUrl, pullAll } from '#lib/sync/pager.ts';
 import { STUDY_COLLECTIONS } from '../rows';
 
 /**

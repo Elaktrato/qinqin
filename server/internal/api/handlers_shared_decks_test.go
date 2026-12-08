@@ -245,7 +245,7 @@ func TestPublishBrowseImportAndTheDeckFile(t *testing.T) {
 	e.call("DELETE", "/api/shared-decks/"+id, e.ann, nil, 204)
 	e.call("GET", "/api/shared-decks/"+id, e.cat, nil, 404)
 	other := decodeDeck(t, e.call("POST", "/api/shared-decks", e.ann, e.publishBody("d-1"), 201))
-	e.call("DELETE", "/api/admin/shared-decks/"+itoa(other.Deck.ID), e.root, nil, 204)
+	e.call("DELETE", "/api/admin/shared-decks/"+itoa(other.Deck.ID), e.root, proofOf("root"), 204)
 	var audited int
 	e.db.QueryRow(`SELECT COUNT(*) FROM auth_audit WHERE action = 'shared_deck_removed'`).Scan(&audited)
 	if audited != 1 {

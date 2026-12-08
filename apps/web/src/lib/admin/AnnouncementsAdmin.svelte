@@ -2,8 +2,8 @@
 	// Settings → Admin → Announcements (#320): every announcement of the server, the groups' own included; the
 	// audience is everyone or any groups.
 	import { onMount } from 'svelte';
-	import { adminGroups } from '$lib/api/groups';
-	import AnnouncementsManager from '$lib/announcements/AnnouncementsManager.svelte';
+	import { adminGroups } from '#lib/api/groups.ts';
+	import AnnouncementsManager from '#lib/announcements/AnnouncementsManager.svelte';
 
 	let groups = $state<{ id: number; name: string }[]>([]);
 	let ready = $state(false);

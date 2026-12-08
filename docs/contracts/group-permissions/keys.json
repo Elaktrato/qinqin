@@ -51,7 +51,7 @@
   {
    "key": "importDictionaries",
    "default": true,
-   "routes": ["POST /api/account/dictionaries"],
+   "routes": ["POST /api/account/dictionaries", "POST /api/account/dictionaries/check"],
    "parts": []
   },
   {
@@ -71,6 +71,7 @@
     "POST /api/friends/nudges/{id}/seen",
     "PUT /api/friends/{userId}/goal",
     "DELETE /api/friends/{userId}/goal",
+    "GET /api/people/{id}",
     "GET /api/challenges",
     "POST /api/groups/{id}/challenges",
     "GET /api/challenges/{id}",
@@ -124,6 +125,7 @@
    "default": true,
    "routes": [
     "GET /api/entries/{id}/shared-notes",
+    "GET /api/shared-notes",
     "POST /api/entries/{id}/shared-notes",
     "PUT /api/shared-notes/{id}",
     "DELETE /api/shared-notes/{id}",

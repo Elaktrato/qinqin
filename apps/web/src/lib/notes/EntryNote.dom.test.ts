@@ -6,6 +6,7 @@ vi.mock('./store', async (orig) => {
 	return { ...real, loadNote: vi.fn(), saveNote: vi.fn(), deleteNote: vi.fn() };
 });
 
+import { ApiError } from '#lib/api/client.ts';
 import EntryNote from './EntryNote.svelte';
 import { deleteNote, loadNote, saveNote } from './store';
 
@@ -74,7 +75,7 @@ describe('EntryNote', () => {
 		render(EntryNote, { workspaceId: 3, entryId: 5 });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Delete note' }));
 		expect(screen.getByText('Delete this note?')).toBeTruthy();
-		await fireEvent.click(screen.getByRole('button', { name: 'Keep' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
 		expect(deleteNote).not.toHaveBeenCalled();
 		expect(screen.getByTestId('note-text').textContent).toBe('bye');
 		await fireEvent.click(screen.getByRole('button', { name: 'Delete note' }));
@@ -118,5 +119,30 @@ describe('EntryNote', () => {
 		render(EntryNote, { workspaceId: 3, entryId: 5 });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
 		await waitFor(() => expect(screen.getByTestId('note-text').textContent).toBe('back'));
+	});
+
+	it('says calmly that the note needs a connection when the server cannot be reached (#455): no error, no retry', async () => {
+		vi.mocked(loadNote).mockRejectedValue(new TypeError('Failed to fetch'));
+		render(EntryNote, { workspaceId: 3, entryId: 5 });
+		expect(await screen.findByText('Your note needs a connection.')).toBeTruthy();
+		expect(screen.queryByText('Your note could not be loaded.')).toBeNull();
+		expect(screen.queryByRole('alert')).toBeNull();
+		expect(screen.queryByRole('button')).toBeNull();
+	});
+
+	it('the worker\'s 503 without a saved copy counts as out of reach too; back online the note loads', async () => {
+		vi.mocked(loadNote).mockRejectedValueOnce(new ApiError(503, 'unavailable')).mockResolvedValueOnce(note('back'));
+		render(EntryNote, { workspaceId: 3, entryId: 5 });
+		await screen.findByText('Your note needs a connection.');
+		window.dispatchEvent(new Event('online'));
+		await waitFor(() => expect(screen.getByTestId('note-text').textContent).toBe('back'));
+	});
+
+	it('keeps the error with Try again for a server error while online', async () => {
+		vi.mocked(loadNote).mockRejectedValue(new ApiError(500, 'boom'));
+		render(EntryNote, { workspaceId: 3, entryId: 5 });
+		expect(await screen.findByRole('button', { name: 'Try again' })).toBeTruthy();
+		expect(screen.getByText('Your note could not be loaded.')).toBeTruthy();
+		expect(screen.queryByText('Your note needs a connection.')).toBeNull();
 	});
 });

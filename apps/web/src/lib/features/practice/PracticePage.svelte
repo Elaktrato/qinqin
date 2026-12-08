@@ -1,11 +1,11 @@
 <script lang="ts">
 	// The Practice area (docs/contracts/drills/): the drills that apply to the workspace language, a drill's round and
 	// the round across drills. The page loads the answers and the items; the views only show and ask.
-	import { t } from '$lib/i18n';
-	import { errorText } from '$lib/api/apiErrors';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { setFrameTitle } from '$lib/frame/pageFrame.svelte';
-	import { useSession } from '$lib/context/context';
+	import { t } from '#lib/i18n/index.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { PageHead, Skeleton, StateNote } from '#lib/ui/index.ts';
 	import { answerEvent } from './answer';
 	import { availableDrills, deviceStorage } from './drills';
 	import { loadPractice, type PracticeData } from './load';
@@ -90,9 +90,9 @@
 				: (drill?.title ?? '')
 	);
 
-	setFrameTitle(() =>
-		translationView ? t('practice.translation.pageTitle') : route.view === 'list' ? t('practice.title') : roundTitle || t('practice.title')
-	);
+	// The head of the list and of a round while it loads or failed.
+	const headTitle = $derived(route.view === 'list' ? t('practice.title') : roundTitle);
+	const headBack = $derived(route.view === 'list' ? '/study' : practiceHref({ view: 'list' }));
 
 	async function record(entry: RoundEntry, answer: DrillAnswerInput): Promise<boolean> {
 		const ws = workspace;
@@ -109,16 +109,16 @@
 
 <div class="page-body practice">
 	{#if workspace === null}
-		<h1>{t('practice.title')}</h1>
-		<p>{t('practice.chooseWorkspace')}</p>
+		<PageHead title={t('practice.title')} back="/study" />
+		<StateNote kind="no-workspace" text={t('practice.chooseWorkspace')} />
 	{:else if route.view === 'translate' || route.view === 'exercise'}
 		<TranslationArea {workspace} exerciseId={route.view === 'exercise' ? route.id : null} />
 	{:else if error}
-		<h1>{t('practice.title')}</h1>
-		<p class="error" role="alert">{error}</p>
+		<PageHead title={headTitle} back={headBack} />
+		<StateNote kind="error" text={error} action={{ label: t('common.action.retry'), onclick: () => (generation += 1) }} />
 	{:else if data === null}
-		<h1>{route.view === 'list' ? t('practice.title') : roundTitle}</h1>
-		<p role="status">{t('common.loading')}</p>
+		<PageHead title={headTitle} back={headBack} />
+		<Skeleton count={5} />
 	{:else if route.view === 'list'}
 		<PracticeList {summaries} weakestCount={weakest.length} states={data.states} {now} />
 	{:else}

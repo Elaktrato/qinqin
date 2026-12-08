@@ -1,29 +1,30 @@
-import { StudyDays } from '$lib/time/studyDays';
+import { StudyDays } from '#lib/time/studyDays.ts';
 import type { MockInstance } from 'vitest';
-import { studyDay as studyDayOf } from '$lib/time/studyDay';
+import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/stats', () => ({ fetchActivity: vi.fn() }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/api/stats.ts', () => ({ fetchActivity: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	getStudyData: vi.fn(),
 	loadStudyHistory: vi.fn()
 }));
-vi.mock('$lib/activity/viewPrefs', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/activity/viewPrefs')>()),
+vi.mock('#lib/activity/viewPrefs.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/activity/viewPrefs.ts')>()),
 	loadActivityView: vi.fn(() => Promise.resolve({ scope: 'workspace', hidden: [] })),
 	saveActivityView: vi.fn(() => Promise.resolve())
 }));
 
-import { HEATMAP_DAYS } from '$lib/activity/activity';
-import { fetchActivity, type ActivityResponse } from '$lib/api/stats';
-import ActivityHeatmap from '$lib/activity/ActivityHeatmap.svelte';
-import { loadStudyHistory, getStudyData } from '$lib/studycore/data';
-import { addDays, studyDay } from '$lib/time/studyDay';
+import { HEATMAP_DAYS } from '#lib/activity/activity.ts';
+import { fetchActivity, type ActivityResponse } from '#lib/api/stats.ts';
+import ActivityHeatmap from '#lib/activity/ActivityHeatmap.svelte';
+import { claimRipples } from '#lib/activity/rippleDay.ts';
+import { loadStudyHistory, getStudyData } from '#lib/studycore/data.ts';
+import { addDays, studyDay } from '#lib/time/studyDay.ts';
 
 // The session's StudyDays (record 0009): its methods, faked on the class.
 let currentStudyDay!: MockInstance<StudyDays['day']>;
@@ -82,9 +83,9 @@ const CELLS = [
 ];
 
 describe('HeatmapWeek', () => {
-	it('shows seven large tiles Monday..Sunday with weekday names, from the 52-week response', async () => {
+	it('shows seven water marks Monday..Sunday with weekday names, from the 52-week response', async () => {
 		render(ActivityHeatmap, { props: { layout: 'week' }, context: ctx.context });
-		await waitFor(() => expect(document.querySelectorAll('.week-days .tile')).toHaveLength(7));
+		await waitFor(() => expect(document.querySelectorAll('.week-days .mark')).toHaveLength(7));
 		const names = [...document.querySelectorAll('.week-days .wd')].map((e) => e.textContent);
 		expect(names).toEqual(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']);
 		expect(vi.mocked(fetchActivity)).toHaveBeenCalledTimes(1);
@@ -94,7 +95,7 @@ describe('HeatmapWeek', () => {
 		]);
 	});
 
-	it('shows "21/50" under each past or today tile with a goal, else the points', async () => {
+	it('shows "21/50" under each past or today mark with a goal, else the points', async () => {
 		vi.mocked(fetchActivity).mockImplementation(async (from, to) => reply(from, to, CELLS));
 		const { unmount } = render(ActivityHeatmap, { props: { layout: 'week' }, context: ctx.context });
 		await waitFor(() =>
@@ -124,10 +125,14 @@ describe('HeatmapWeek', () => {
 		);
 	});
 
-	it('future days are empty outlines', async () => {
+	it('future days are faint outlines, today the lotus', async () => {
 		render(ActivityHeatmap, { props: { layout: 'week' }, context: ctx.context });
-		await waitFor(() => expect(document.querySelectorAll('.week-days .tile.future')).toHaveLength(4));
-		expect(document.querySelector('.week-days .tile.today')?.getAttribute('data-day')).toBe('2026-11-18');
+		await waitFor(() => expect(document.querySelectorAll('.week-days .mark.future')).toHaveLength(4));
+		expect(document.querySelectorAll('.week-days .mark.future svg')).toHaveLength(0);
+		const today = document.querySelector('.week-days .mark.today');
+		expect(today?.getAttribute('data-day')).toBe('2026-11-18');
+		expect(today?.querySelector('.lotus-mark')).not.toBeNull();
+		expect(document.querySelectorAll('.week-days .lotus-mark')).toHaveLength(1);
 	});
 
 	it('the block is one link to /stats/week with an accessible name', async () => {
@@ -157,5 +162,27 @@ describe('HeatmapWeek', () => {
 		withGoal(20);
 		render(ActivityHeatmap, { props: { layout: 'week' }, context: ctx.context });
 		expect(await screen.findByText('Goal reached')).toBeTruthy();
+	});
+});
+
+describe('the ripples on the week (#357)', () => {
+	const played = () => document.querySelectorAll('.week-days .ripple-mark[data-animated="true"]').length;
+	const marks = () => document.querySelectorAll('.week-days .ripple-mark').length;
+
+	beforeEach(() => {
+		localStorage.clear();
+		vi.mocked(fetchActivity).mockImplementation(async (from, to) => reply(from, to, CELLS));
+	});
+
+	it("studied days ripple by their level, still: Home's 28-day strip plays the day's ripples (#358)", async () => {
+		render(ActivityHeatmap, { props: { layout: 'week' }, context: ctx.context });
+		await waitFor(() => expect(marks()).toBe(2));
+		// Mon (60 points) is a full day with three rings, Tue (3 points) a light one.
+		const [mon, tue] = [...document.querySelectorAll('.week-days .ripple-mark')];
+		expect(mon.querySelectorAll('.rip')).toHaveLength(3);
+		expect(tue.querySelectorAll('.rip').length).toBeLessThan(3);
+		expect(played()).toBe(0);
+		// The week never claims the day: Home's first open still plays it.
+		expect(claimRipples(localStorage, ctx.session.user, '2026-11-18')).toBe(true);
 	});
 });

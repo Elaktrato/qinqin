@@ -46,14 +46,15 @@ async function waitHealthy(url: string, proc: ChildProcess, logFile: string, dea
 /**
  * startServer serves a copy of the template. `seed` names a directory of more packs the copy gets before it starts
  * (a spec whose server must hold a pack the others must not see, such as the images pack of the offline pictures).
+ * `template` is another template to copy instead of the suite's (the README gallery's, without the fixture packs).
  */
 export async function startServer(
 	logDir: string,
 	name: string,
-	opts: { seed?: string; localhost?: boolean; env?: Record<string, string> } = {}
+	opts: { seed?: string; localhost?: boolean; env?: Record<string, string>; template?: string } = {}
 ): Promise<RunningServer> {
 	const bin = process.env.QINQIN_E2E_BIN;
-	const template = process.env.QINQIN_E2E_TEMPLATE;
+	const template = opts.template ?? process.env.QINQIN_E2E_TEMPLATE;
 	if (!bin || !template) throw new Error('QINQIN_E2E_BIN / QINQIN_E2E_TEMPLATE unset: run through the e2e config (global setup)');
 	const root = scratchDir(`qinqin-e2e-${name}-`);
 	const dataDir = join(root, 'data');

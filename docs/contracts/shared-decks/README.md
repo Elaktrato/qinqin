@@ -11,7 +11,7 @@ Fixtures: `deck-file.json` (rule `shared-decks/deck-file`, Go and web), `merge.j
 ## What a shared deck holds
 
 **Words** (a written form and an optional reading, in the author's order, at most 2,000), the deck's **opt-in card
-kinds** (`reverse`, `cloze`, `listening`, `dictation`: the deck settings' `cardTypes`), a name (1–100 characters), a
+kinds** (`reverse`, `cloze`, `listening`, `dictation`, `speaking`: the deck settings' `cardTypes`), a name (1–100 characters), a
 description (0–2,000, line breaks allowed), the language (the author's workspace), a level (0–40, free text), a
 **licence** (`CC-BY-4.0`, `CC-BY-SA-4.0` or `CC0-1.0`, required), the **author** as shown (1–100), a **source id**
 (32 lower-case hex digits, random at the first publication, never changed) and a **version** (1, + 1 per update).

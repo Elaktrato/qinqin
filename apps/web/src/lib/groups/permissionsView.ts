@@ -1,7 +1,7 @@
 // The rows of the permission views (#319): Settings → Admin → Groups (server defaults, a group's values) and a group
 // admin's narrowing on /groups/[id]. Pure: the components only render these rows.
-import type { AdminPermissions, GroupPermissions, PermissionKey, PermissionValue } from '$lib/api/permissions';
-import { t } from '$lib/i18n';
+import type { AdminPermissions, GroupPermissions, PermissionKey, PermissionValue } from '#lib/api/permissions.ts';
+import { t } from '#lib/i18n/index.ts';
 import { PERMISSION_KEYS, PERMISSION_TEXT } from './permissionKeys';
 
 /** The keys of an answer in display order: the answer's own order, known keys only. */

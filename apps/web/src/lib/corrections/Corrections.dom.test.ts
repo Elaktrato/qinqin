@@ -1,13 +1,13 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Correction } from '$lib/api/corrections';
-import type { Entry } from '$lib/api/types';
+import type { Correction } from '#lib/api/corrections.ts';
+import type { Entry } from '#lib/api/types.ts';
 
 // Dictionary corrections on the web (#333): the suggest form, the entry page's labels and report, the review queue
 // (diff, conflict, edit and approve, reject with a note, export) and the learner's own list.
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
-vi.mock('$lib/api/corrections', async (orig) => {
-	const real = await orig<typeof import('$lib/api/corrections')>();
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
+vi.mock('#lib/api/corrections.ts', async (orig) => {
+	const real = await orig<typeof import('#lib/api/corrections.ts')>();
 	return {
 		...real,
 		suggestCorrection: vi.fn(),
@@ -18,19 +18,19 @@ vi.mock('$lib/api/corrections', async (orig) => {
 		exportCorrections: vi.fn()
 	};
 });
-vi.mock('$lib/api/groups', async (orig) => {
-	const real = await orig<typeof import('$lib/api/groups')>();
+vi.mock('#lib/api/groups.ts', async (orig) => {
+	const real = await orig<typeof import('#lib/api/groups.ts')>();
 	return { ...real, myGroups: vi.fn() };
 });
-vi.mock('$lib/native/files', async (orig) => {
-	const real = await orig<typeof import('$lib/native/files')>();
+vi.mock('#lib/native/files.ts', async (orig) => {
+	const real = await orig<typeof import('#lib/native/files.ts')>();
 	return { ...real, saveFile: vi.fn() };
 });
 
-import * as api from '$lib/api/corrections';
-import * as groups from '$lib/api/groups';
-import { saveFile } from '$lib/native/files';
-import { setUrl } from '$lib/testing/appState.svelte';
+import * as api from '#lib/api/corrections.ts';
+import * as groups from '#lib/api/groups.ts';
+import { saveFile } from '#lib/native/files.ts';
+import { setUrl } from '#lib/testing/appState.svelte.ts';
 import CorrectionQueue from './CorrectionQueue.svelte';
 import EntryCorrections from './EntryCorrections.svelte';
 import MyCorrections from './MyCorrections.svelte';
@@ -228,6 +228,14 @@ describe('CorrectionQueue', () => {
 });
 
 describe('MyCorrections', () => {
+	it('shows the States pattern: an error with Try again, then the empty list (#403)', async () => {
+		vi.mocked(api.myCorrections).mockRejectedValueOnce(new TypeError('Failed to fetch')).mockResolvedValueOnce([]);
+		render(MyCorrections);
+		expect((await screen.findByRole('alert')).textContent).toContain('Check your connection and try again.');
+		await fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+		expect(await screen.findByRole('heading', { name: 'You have not suggested a correction yet.' })).toBeTruthy();
+	});
+
 	it('shows the status and the note and withdraws a waiting one', async () => {
 		vi.mocked(api.myCorrections).mockResolvedValue([
 			{

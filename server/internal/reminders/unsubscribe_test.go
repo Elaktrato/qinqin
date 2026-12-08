@@ -67,3 +67,22 @@ func TestEmailOffKeepsANewerVersion(t *testing.T) {
 		t.Fatalf("%s", r.Data)
 	}
 }
+
+// channels that are not an object are replaced by one with email off.
+func TestEmailOffReplacesChannelsThatAreNotAnObject(t *testing.T) {
+	for _, channels := range []string{`5`, `null`, `["email"]`, `"x"`} {
+		db := dbtest.Open(t)
+		u := dbtest.User(t, db, "ann")
+		ctx := context.Background()
+		keyed.Put(ctx, db, u, nil, Key, json.RawMessage(`{"version":1,"enabled":true,"channels":`+channels+`}`), nil)
+		if err := EmailOff(ctx, db, u); err != nil {
+			t.Fatal(err)
+		}
+		r, _ := keyed.Get(ctx, db, u, nil, Key)
+		var m map[string]json.RawMessage
+		json.Unmarshal(r.Data, &m)
+		if string(m["channels"]) != `{"email":false}` {
+			t.Errorf("channels %s: %s", channels, r.Data)
+		}
+	}
+}

@@ -37,4 +37,5 @@ Without `WIKI_TOKEN` the job prints a notice ("Wiki not published") and succeeds
 - Links between pages are standard Markdown links without extension: `[text](Page-name)`.
 - No images: the pages describe the interface in words.
 - `API-Routes.md` and `API-Errors.md` are generated. After a route or an error code changes run `node scripts/gen-api-docs.mjs`; `node scripts/gen-api-docs.mjs --check` (and the tests) fail when the committed pages are stale.
+- `Database-schema.md` is generated from the migrations. After adding one run `go run ./tools/schemadoc` from `server/`; `go run ./tools/schemadoc --check` (in CI, and `go test ./tools/schemadoc`) fails when the committed page is stale.
 - Every page file must be linked from `_Sidebar.md`, and every link in the sidebar must exist (checked by `apps/web/tests/repo/wikiDocs.test.ts`).

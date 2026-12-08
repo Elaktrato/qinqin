@@ -38,7 +38,7 @@ var Licences = []string{"CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0"}
 
 // CardTypes are the opt-in card kinds a deck may switch on, in kind order
 // (cards/README.md).
-var CardTypes = []string{"reverse", "cloze", "listening", "dictation"}
+var CardTypes = []string{"reverse", "cloze", "listening", "dictation", "speaking"}
 
 // Word is one word of a deck: its written form and, optionally, the reading
 // it is pinned to.

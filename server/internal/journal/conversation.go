@@ -2,9 +2,7 @@ package journal
 
 import (
 	"context"
-	"crypto/rand"
 	"database/sql"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -12,7 +10,9 @@ import (
 	"unicode/utf8"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/dbx"
 	"qinqin/internal/lang"
+	"qinqin/internal/randx"
 )
 
 // The conversation partner (#185, docs/contracts/journal/conversations.json):
@@ -80,11 +80,7 @@ type ConversationSummary struct {
 
 // NewConversationID returns a random id of 16 hex characters.
 func NewConversationID() string {
-	b := make([]byte, 8)
-	if _, err := rand.Read(b); err != nil {
-		panic("journal: no randomness: " + err.Error())
-	}
-	return "c" + hex.EncodeToString(b)
+	return "c" + randx.Hex(8)
 }
 
 // ValidateStart checks the topic and the level of a new conversation.
@@ -206,38 +202,9 @@ func HasTurn(c Conversation, turnID string) bool {
 	return false
 }
 
-// takeWriteLock is a write statement that changes no row: run first in a
-// transaction it takes SQLite's write lock, as BEGIN IMMEDIATE does (the
-// pattern of pack.BeginWrite, #192).
-const takeWriteLock = `UPDATE journal_conversations SET id = id WHERE 0`
-
-// afterBegin, when set by a test of this package, runs right after
-// beginWrite took the lock.
-var afterBegin func(*sql.Tx)
-
-// beginWrite begins a transaction that holds the write lock from the start.
-// A deferred transaction that reads first takes a WAL snapshot; its first
-// write then fails at once with SQLITE_BUSY_SNAPSHOT when another
-// connection committed in between (a 500 after a paid AI call), and the busy
-// timeout does not help. With the lock taken first the other writer waits.
-func beginWrite(ctx context.Context, sqlDB *sql.DB) (*sql.Tx, error) {
-	tx, err := sqlDB.BeginTx(ctx, nil)
-	if err != nil {
-		return nil, err
-	}
-	if _, err := tx.ExecContext(ctx, takeWriteLock); err != nil {
-		_ = tx.Rollback()
-		return nil, fmt.Errorf("journal: take the write lock: %w", err)
-	}
-	if afterBegin != nil {
-		afterBegin(tx)
-	}
-	return tx, nil
-}
-
 // CreateConversation starts a conversation; ErrConversationLimit when the
 // workspace already has MaxConversations (checked in the insert itself).
-func CreateConversation(ctx context.Context, q Querier, userID, workspaceID int64, id, topic, level string) (Conversation, error) {
+func CreateConversation(ctx context.Context, q dbx.Execer, userID, workspaceID int64, id, topic, level string) (Conversation, error) {
 	if !ValidEntryID(id) {
 		return Conversation{}, invalid("id must be 1 to 64 letters, digits, '-' or '_'.")
 	}
@@ -263,7 +230,7 @@ func CreateConversation(ctx context.Context, q Querier, userID, workspaceID int6
 
 // ListConversations returns the workspace's conversations, most recently
 // updated first, without their messages.
-func ListConversations(ctx context.Context, q Querier, userID, workspaceID int64) ([]ConversationSummary, error) {
+func ListConversations(ctx context.Context, q dbx.Execer, userID, workspaceID int64) ([]ConversationSummary, error) {
 	rows, err := q.QueryContext(ctx, `SELECT c.id, c.topic, c.level, c.created_at, c.updated_at,
 		(SELECT COUNT(*) FROM journal_messages m WHERE m.user_id = c.user_id AND m.workspace_id = c.workspace_id AND m.conversation_id = c.id)
 		FROM journal_conversations c WHERE c.user_id = ? AND c.workspace_id = ? ORDER BY c.updated_at DESC, c.id`, userID, workspaceID)
@@ -283,7 +250,7 @@ func ListConversations(ctx context.Context, q Querier, userID, workspaceID int64
 }
 
 // GetConversation returns one conversation with its messages, or ErrNotFound.
-func GetConversation(ctx context.Context, q Querier, userID, workspaceID int64, id string) (Conversation, error) {
+func GetConversation(ctx context.Context, q dbx.Execer, userID, workspaceID int64, id string) (Conversation, error) {
 	c := Conversation{Messages: []Message{}}
 	err := q.QueryRowContext(ctx, `SELECT id, topic, level, created_at, updated_at FROM journal_conversations
 		WHERE user_id = ? AND workspace_id = ? AND id = ?`, userID, workspaceID, id).Scan(&c.ID, &c.Topic, &c.Level, &c.CreatedAt, &c.UpdatedAt)
@@ -318,7 +285,7 @@ func GetConversation(ctx context.Context, q Querier, userID, workspaceID int64, 
 	return c, rows.Err()
 }
 
-func deleteConversationTx(ctx context.Context, q Querier, userID, workspaceID int64, id string) error {
+func deleteConversationTx(ctx context.Context, q dbx.Execer, userID, workspaceID int64, id string) error {
 	res, err := q.ExecContext(ctx, `DELETE FROM journal_conversations WHERE user_id = ? AND workspace_id = ? AND id = ?`, userID, workspaceID, id)
 	if err != nil {
 		return fmt.Errorf("journal: delete conversation: %w", err)
@@ -338,7 +305,7 @@ func deleteConversationTx(ctx context.Context, q Querier, userID, workspaceID in
 // follow-ups; a missing
 // one is ErrNotFound.
 func DeleteConversation(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, id string) error {
-	tx, err := beginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("journal: delete conversation: %w", err)
 	}
@@ -349,7 +316,7 @@ func DeleteConversation(ctx context.Context, sqlDB *sql.DB, userID, workspaceID 
 	return tx.Commit()
 }
 
-func insertMessage(ctx context.Context, q Querier, userID, workspaceID int64, convID string, m Message) error {
+func insertMessage(ctx context.Context, q dbx.Execer, userID, workspaceID int64, convID string, m Message) error {
 	anns := m.Annotations
 	if anns == nil {
 		anns = []Annotation{}
@@ -378,7 +345,7 @@ func AppendTurn(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, i
 	if !ValidEntryID(turnID) {
 		return Conversation{}, invalid("turnId must be 1 to 64 letters, digits, '-' or '_'.")
 	}
-	tx, err := beginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return Conversation{}, fmt.Errorf("journal: append turn: %w", err)
 	}
@@ -429,7 +396,7 @@ func AppendTurn(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, i
 // transaction. ErrNotFound when it is gone, ErrNothingToSave without
 // messages, an InvalidError for a bad entry id or date.
 func SaveConversation(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, id, entryID, date string) (Entry, error) {
-	tx, err := beginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return Entry{}, fmt.Errorf("journal: save conversation: %w", err)
 	}
@@ -531,7 +498,7 @@ func turnIDs(msgs []Message) []string {
 // when it keeps the live rules (validStored) and the workspace has room
 // (MaxConversations). ok is false for one refused, also for an id the
 // workspace already holds (a duplicate row of the archive).
-func restoreConversation(ctx context.Context, q Querier, userID, workspaceID int64, c Conversation) (bool, error) {
+func restoreConversation(ctx context.Context, q dbx.Execer, userID, workspaceID int64, c Conversation) (bool, error) {
 	if !validStored(c) {
 		return false, nil
 	}

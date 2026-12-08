@@ -1,10 +1,10 @@
 import { cleanup, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Entry } from '$lib/api/types';
+import type { Entry } from '#lib/api/types.ts';
 import type { FlowItem } from '../session/cardFlow';
-import { starterFront } from '$lib/starter/starter';
+import { starterFront } from '#lib/starter/starter.ts';
 
-vi.mock('$lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
+vi.mock('#lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
 
 import VocabCard from './VocabCard.svelte';
 import CardHarness from '../face/testing/CardHarness.svelte';

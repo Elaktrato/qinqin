@@ -4,12 +4,12 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../../../docs/contracts/study/focus.json';
-import type { StudyEvent } from '$lib/events';
-import { reviewsOf } from '$lib/studycore/readModel';
-import type { Schedule } from '$lib/studycore/scheduler';
-import { MASTERY_THRESHOLD } from '$lib/studycore/mastery';
-import type { StudyCard } from '$lib/studycore/types';
-import { studyDay } from '$lib/time/studyDay';
+import type { StudyEvent } from '#lib/events/index.ts';
+import { reviewsOf } from '#lib/studycore/readModel.ts';
+import type { Schedule } from '#lib/studycore/scheduler.ts';
+import { MASTERY_THRESHOLD } from '#lib/studycore/mastery.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
 import {
 	DEFAULT_FOCUS_SIZE,
 	FOCUS_SIZES,

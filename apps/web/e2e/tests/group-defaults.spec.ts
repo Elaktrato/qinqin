@@ -5,14 +5,14 @@
 import { randomBytes } from 'node:crypto';
 import type { Browser, Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
-import { Api } from '../support/api';
+import { Api, sessionState } from '../support/api';
 import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-async function account(server: { url: string }, admin: Api, prefix: string): Promise<{ id: number; api: Api }> {
+async function account(server: { url: string }, admin: Api, prefix: string): Promise<{ id: number; username: string; password: string; api: Api }> {
 	const username = `${prefix}-${randomBytes(4).toString('hex')}`;
 	const password = `e2e-${randomBytes(8).toString('hex')}-Pw!`;
 	await admin.post('/api/auth/register', { username, password });
@@ -24,15 +24,15 @@ async function account(server: { url: string }, admin: Api, prefix: string): Pro
 	const { token } = (await res.json()) as { token: string };
 	const api = new Api(server.url, token);
 	const me = await api.get<{ id: number }>('/api/auth/me');
-	return { id: me.id, api };
+	return { id: me.id, username, password, api };
 }
 
-async function signedInPage(browser: Browser, baseURL: string, token: string): Promise<Page> {
+async function signedInPage(browser: Browser, baseURL: string, who: { username: string; password: string }): Promise<Page> {
 	const ctx = await browser.newContext({
 		viewport: PHONE,
 		hasTouch: true,
 		isMobile: true,
-		storageState: { cookies: [], origins: [{ origin: baseURL, localStorage: [{ name: 'qinqin.token', value: token }] }] }
+		storageState: await sessionState(baseURL, who.username, who.password)
 	});
 	return ctx.newPage();
 }
@@ -54,9 +54,9 @@ test('a group admin sets a default; a new member gets it, existing members after
 	await ann.api.call('PUT', '/api/features/journal', { enabled: true });
 
 	// The group admin: the group's page → Defaults for new members → Journal off → Save.
-	const kimPage = await signedInPage(browser, baseURL!, kim.api.token);
-	await kimPage.goto(`/groups/${group.id}`);
-	await expect(kimPage.getByRole('heading', { name: msg('groups.defaults.heading.group') })).toBeVisible();
+	const kimPage = await signedInPage(browser, baseURL!, kim);
+	await kimPage.goto(`/groups/${group.id}/admin/defaults`);
+	await expect(kimPage.getByRole('heading', { name: msg('groups.defaults.heading.group'), exact: true })).toBeVisible();
 	await kimPage.getByRole('combobox', { name: msg('features.journal.title') }).selectOption('off');
 	await kimPage.getByRole('button', { name: msg('groups.defaults.save') }).click();
 	await expect(kimPage.getByRole('status').filter({ hasText: msg('groups.defaults.saved') })).toBeVisible();

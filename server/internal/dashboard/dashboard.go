@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"time"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/overview"
 )
 
@@ -88,16 +89,10 @@ type Data struct {
 	AdminActions []ActionCount
 }
 
-// Queryer is what the reads need (a *sql.DB or a *sql.Tx).
-type Queryer interface {
-	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}
-
 // Compute reads the aggregates for the last days UTC days up to now (today
 // included). Events and rows stamped after now are ignored. A fixed number
 // of statements, whatever the number of users.
-func Compute(ctx context.Context, q Queryer, now time.Time, days int) (Data, error) {
+func Compute(ctx context.Context, q dbx.Querier, now time.Time, days int) (Data, error) {
 	now = now.UTC()
 	nowS := now.Format(tsLayout)
 	first := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC).AddDate(0, 0, -(days - 1))
@@ -179,7 +174,7 @@ func Compute(ctx context.Context, q Queryer, now time.Time, days int) (Data, err
 
 // eachDay runs a statement answering (day, a, b) rows and hands each day in
 // the window to set.
-func eachDay(ctx context.Context, q Queryer, query, from, to string, index map[string]int, set func(i int, a, b int64)) error {
+func eachDay(ctx context.Context, q dbx.Querier, query, from, to string, index map[string]int, set func(i int, a, b int64)) error {
 	rows, err := q.QueryContext(ctx, query, from, to)
 	if err != nil {
 		return err

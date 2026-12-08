@@ -1,4 +1,4 @@
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 
 /**
  * pageTitle builds a document title: the most specific part first, the

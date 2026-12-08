@@ -1,13 +1,13 @@
 // Wires the deck grants of defaults (#314, runner.ts) to a session: the level decks through the installed schemes
 // and the add-to-deck plan, the Starter set through its own copy. Runs once per session after the workspaces load.
 
-import { defaultDeckDone, pendingDefaultDecks } from '$lib/api/defaults';
-import { getSchemeEntries, getSchemes } from '$lib/api/schemes';
-import { starterSets } from '$lib/api/starter';
-import type { Session } from '$lib/context/session.svelte';
-import { addDeckFromOverview } from '$lib/features/flashcards/decks/addDeckFromOverview';
-import { addStarterSet } from '$lib/features/flashcards/decks/starterSet';
-import { levelDecks, levelItems, ownedLevelDeckId } from '$lib/features/flashcards/decks/systemDecks';
+import { defaultDeckDone, pendingDefaultDecks } from '#lib/api/defaults.ts';
+import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
+import { starterSets } from '#lib/api/starter.ts';
+import type { Session } from '#lib/context/session.svelte.ts';
+import { addDeckFromOverview } from '#lib/features/flashcards/decks/addDeckFromOverview.ts';
+import { addStarterSet } from '#lib/features/flashcards/decks/starterSet.ts';
+import { levelDecks, levelItems, ownedLevelDeckId } from '#lib/features/flashcards/decks/systemDecks.ts';
 import { DeckUnavailable, runDefaultDecks } from './runner';
 
 export function copyDefaultDecks(session: Session): Promise<number> {

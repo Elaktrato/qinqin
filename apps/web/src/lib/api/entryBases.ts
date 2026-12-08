@@ -5,7 +5,7 @@
 // edit. Failures are never cached; successes of the same call stay.
 
 import { api } from './client';
-import type { EntryBase } from './types';
+import type { EntryBaseRow } from './types';
 import type { EntryBasesCache } from '../context/caches';
 
 
@@ -38,7 +38,7 @@ export async function loadEntryBases(
 	cache: EntryBasesCache,
 	ids: readonly number[],
 	opts: { priority?: readonly number[] } = {}
-): Promise<Map<number, EntryBase>> {
+): Promise<Map<number, EntryBaseRow>> {
 	const wanted = [...new Set(ids)];
 	const wantedSet = new Set(wanted);
 	const first = (opts.priority ?? []).filter((id) => wantedSet.has(id));
@@ -76,7 +76,7 @@ export async function loadEntryBases(
 				continue;
 			}
 			try {
-				const rows = await api<EntryBase[]>('/api/entries/bases', {
+				const rows = await api<EntryBaseRow[]>('/api/entries/bases', {
 					method: 'POST',
 					body: { ids: job.ids, with: BASE_EXTRAS }
 				});
@@ -95,7 +95,7 @@ export async function loadEntryBases(
 	if (failed) throw failure;
 	await Promise.all(shared);
 
-	const out = new Map<number, EntryBase>();
+	const out = new Map<number, EntryBaseRow>();
 	for (const id of wanted) {
 		const row = cache.cache.get(id);
 		if (row !== undefined) out.set(id, row);

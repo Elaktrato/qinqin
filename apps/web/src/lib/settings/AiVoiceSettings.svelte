@@ -3,16 +3,16 @@
 	// a working key for that has voices), the voice, the model, the speed, a sample, what is sent and kept, and the
 	// learner's AI audio on the server with a button to clear it.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { clearSpeech, getAiProviders, getAiStatus, getSpeechUsage, type ProviderInfo, type SpeechUsage } from '$lib/api/ai';
-	import { AI_VOICE_SPEEDS, aiVoicePatch, aiVoiceSample, readAiVoice, type AiVoiceSettings } from '$lib/audio/aiVoice';
-	import { aiClip } from '$lib/audio/player';
-	import { useSession } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { formatNumber } from '$lib/i18n/format';
-	import Button from '$lib/ui/Button.svelte';
-	import Section from '$lib/ui/Section.svelte';
-	import Select from '$lib/ui/Select.svelte';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { clearSpeech, getAiProviders, getAiStatus, getSpeechUsage, type ProviderInfo, type SpeechUsage } from '#lib/api/ai.ts';
+	import { AI_VOICE_SPEEDS, aiVoicePatch, aiVoiceSample, readAiVoice, type AiVoiceSettings } from '#lib/audio/aiVoice.ts';
+	import { aiClip } from '#lib/audio/player.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import Section from '#lib/ui/Section.svelte';
+	import Select from '#lib/ui/Select.svelte';
 
 	let {
 		settings,

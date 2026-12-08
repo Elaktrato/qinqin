@@ -3,95 +3,111 @@
  "rule": "settings/nav-layout",
  "key": "nav-layout",
  "scope": "user-global",
- "defaults": {
-  "phone": "bar",
-  "bar": ["home", "flashcards", "reader", "search"]
- },
+ "defaults": {"phone": "bar", "bar": ["study", "reader", "search", "stats", "community"]},
+ "oldDefault": ["home", "flashcards", "reader", "search"],
  "phoneModes": ["bar", "drawer"],
  "maxItems": 5,
- "row": {
-  "version": 1,
-  "phone": "bar",
-  "bar": ["home", "reader", "journal", "flashcards"]
- },
+ "row": {"version": 1, "phone": "bar", "bar": ["home", "reader", "journal", "flashcards"]},
  "parse": [
   {
    "name": "a version 1 row",
-   "value": { "version": 1, "phone": "drawer", "bar": ["reader", "home"] },
-   "expect": { "phone": "drawer", "bar": ["reader", "home"] }
+   "value": {"version": 1, "phone": "drawer", "bar": ["reader", "home"]},
+   "expect": {"phone": "drawer", "bar": ["reader", "home"]}
   },
   {
    "name": "no row",
    "note": "a never-saved row reads as the defaults",
    "value": null,
-   "expect": { "phone": "bar", "bar": ["home", "flashcards", "reader", "search"] }
+   "expect": {"phone": "bar", "bar": ["study", "reader", "search", "stats", "community"]}
   },
   {
    "name": "not an object",
    "value": "drawer",
-   "expect": { "phone": "bar", "bar": ["home", "flashcards", "reader", "search"] }
+   "expect": {"phone": "bar", "bar": ["study", "reader", "search", "stats", "community"]}
   },
   {
    "name": "an array",
-   "value": [{ "version": 1, "phone": "drawer" }],
-   "expect": { "phone": "bar", "bar": ["home", "flashcards", "reader", "search"] }
+   "value": [{"version": 1, "phone": "drawer"}],
+   "expect": {"phone": "bar", "bar": ["study", "reader", "search", "stats", "community"]}
   },
   {
    "name": "version missing",
-   "value": { "phone": "drawer", "bar": ["reader"] },
-   "expect": { "phone": "bar", "bar": ["home", "flashcards", "reader", "search"] }
+   "value": {"phone": "drawer", "bar": ["reader"]},
+   "expect": {"phone": "bar", "bar": ["study", "reader", "search", "stats", "community"]}
   },
   {
    "name": "version 0",
-   "value": { "version": 0, "phone": "drawer", "bar": ["reader"] },
-   "expect": { "phone": "bar", "bar": ["home", "flashcards", "reader", "search"] }
+   "value": {"version": 0, "phone": "drawer", "bar": ["reader"]},
+   "expect": {"phone": "bar", "bar": ["study", "reader", "search", "stats", "community"]}
   },
   {
    "name": "version as a string",
-   "value": { "version": "1", "phone": "drawer", "bar": ["reader"] },
-   "expect": { "phone": "bar", "bar": ["home", "flashcards", "reader", "search"] }
+   "value": {"version": "1", "phone": "drawer", "bar": ["reader"]},
+   "expect": {"phone": "bar", "bar": ["study", "reader", "search", "stats", "community"]}
   },
   {
    "name": "a newer version is read leniently",
    "note": "its phone and bar count when they read as version 1 would",
-   "value": { "version": 4, "phone": "drawer", "bar": ["stats"], "tablet": "rail" },
-   "expect": { "phone": "drawer", "bar": ["stats"] }
+   "value": {"version": 4, "phone": "drawer", "bar": ["stats"], "tablet": "rail"},
+   "expect": {"phone": "drawer", "bar": ["stats"]}
   },
   {
    "name": "an unknown phone mode reads as bar",
-   "value": { "version": 1, "phone": "rail", "bar": ["reader"] },
-   "expect": { "phone": "bar", "bar": ["reader"] }
+   "value": {"version": 1, "phone": "rail", "bar": ["reader"]},
+   "expect": {"phone": "bar", "bar": ["reader"]}
   },
   {
    "name": "phone missing reads as bar",
-   "value": { "version": 1, "bar": ["reader"] },
-   "expect": { "phone": "bar", "bar": ["reader"] }
+   "value": {"version": 1, "bar": ["reader"]},
+   "expect": {"phone": "bar", "bar": ["reader"]}
   },
   {
    "name": "phone not a string reads as bar",
-   "value": { "version": 1, "phone": true },
-   "expect": { "phone": "bar", "bar": ["home", "flashcards", "reader", "search"] }
+   "value": {"version": 1, "phone": true},
+   "expect": {"phone": "bar", "bar": ["study", "reader", "search", "stats", "community"]}
   },
   {
    "name": "bar missing is the default pins",
-   "value": { "version": 1, "phone": "drawer" },
-   "expect": { "phone": "drawer", "bar": ["home", "flashcards", "reader", "search"] }
+   "value": {"version": 1, "phone": "drawer"},
+   "expect": {"phone": "drawer", "bar": ["study", "reader", "search", "stats", "community"]}
   },
   {
    "name": "bar not a list is the default pins",
-   "value": { "version": 1, "bar": "home" },
-   "expect": { "phone": "bar", "bar": ["home", "flashcards", "reader", "search"] }
+   "value": {"version": 1, "bar": "home"},
+   "expect": {"phone": "bar", "bar": ["study", "reader", "search", "stats", "community"]}
   },
   {
    "name": "an empty bar stays empty",
    "note": "the person took every section out of the bar: all of them are under More",
-   "value": { "version": 1, "bar": [] },
-   "expect": { "phone": "bar", "bar": [] }
+   "value": {"version": 1, "bar": []},
+   "expect": {"phone": "bar", "bar": []}
   },
   {
    "name": "only non-empty strings count, the first of a duplicate wins",
-   "value": { "version": 1, "bar": ["reader", 7, "", null, "home", "reader", "future-plugin"] },
-   "expect": { "phone": "bar", "bar": ["reader", "home", "future-plugin"] }
+   "value": {"version": 1, "bar": ["reader", 7, "", null, "home", "reader", "future-plugin"]},
+   "expect": {"phone": "bar", "bar": ["reader", "home", "future-plugin"]}
+  },
+  {
+   "name": "the old default reads as the new default",
+   "note": "the person never changed the bar (#356): they move to the five places",
+   "value": {"version": 1, "phone": "bar", "bar": ["home", "flashcards", "reader", "search"]},
+   "expect": {"phone": "bar", "bar": ["study", "reader", "search", "stats", "community"]}
+  },
+  {
+   "name": "the old default with a duplicate is the old default",
+   "note": "ids count once, so this is the same list",
+   "value": {"version": 1, "bar": ["home", "flashcards", "flashcards", "reader", "search"]},
+   "expect": {"phone": "bar", "bar": ["study", "reader", "search", "stats", "community"]}
+  },
+  {
+   "name": "the old pins in another order are the person's own",
+   "value": {"version": 1, "bar": ["flashcards", "home", "reader", "search"]},
+   "expect": {"phone": "bar", "bar": ["flashcards", "home", "reader", "search"]}
+  },
+  {
+   "name": "a part of the old default is the person's own",
+   "value": {"version": 1, "phone": "drawer", "bar": ["home", "flashcards", "reader"]},
+   "expect": {"phone": "drawer", "bar": ["home", "flashcards", "reader"]}
   }
  ],
  "write": [
@@ -99,185 +115,203 @@
    "name": "phone on no row",
    "note": "bar is not written: a missing bar keeps reading as the default pins",
    "stored": null,
-   "change": { "phone": "drawer" },
-   "expect": { "version": 1, "phone": "drawer" }
+   "change": {"phone": "drawer"},
+   "expect": {"version": 1, "phone": "drawer"}
   },
   {
    "name": "bar on no row",
    "stored": null,
-   "change": { "bar": ["reader", "home"] },
-   "expect": { "version": 1, "bar": ["reader", "home"] }
+   "change": {"bar": ["reader", "home"]},
+   "expect": {"version": 1, "bar": ["reader", "home"]}
   },
   {
    "name": "phone keeps the bar and unknown keys",
-   "stored": { "version": 1, "phone": "bar", "bar": ["stats"], "tablet": "rail" },
-   "change": { "phone": "drawer" },
-   "expect": { "version": 1, "phone": "drawer", "bar": ["stats"], "tablet": "rail" }
+   "stored": {"version": 1, "phone": "bar", "bar": ["stats"], "tablet": "rail"},
+   "change": {"phone": "drawer"},
+   "expect": {"version": 1, "phone": "drawer", "bar": ["stats"], "tablet": "rail"}
   },
   {
    "name": "bar keeps phone and unknown keys",
-   "stored": { "version": 1, "phone": "drawer", "tablet": "rail" },
-   "change": { "bar": ["journal", "home"] },
-   "expect": { "version": 1, "phone": "drawer", "bar": ["journal", "home"], "tablet": "rail" }
+   "stored": {"version": 1, "phone": "drawer", "tablet": "rail"},
+   "change": {"bar": ["journal", "home"]},
+   "expect": {"version": 1, "phone": "drawer", "bar": ["journal", "home"], "tablet": "rail"}
   },
   {
    "name": "a newer version is kept",
    "note": "never written back as version 1",
-   "stored": { "version": 3, "phone": "bar", "future": { "x": 1 } },
-   "change": { "phone": "drawer" },
-   "expect": { "version": 3, "phone": "drawer", "future": { "x": 1 } }
+   "stored": {"version": 3, "phone": "bar", "future": {"x": 1}},
+   "change": {"phone": "drawer"},
+   "expect": {"version": 3, "phone": "drawer", "future": {"x": 1}}
   },
   {
    "name": "a missing or bad version becomes 1",
-   "stored": { "version": "2", "tablet": "rail" },
-   "change": { "phone": "bar" },
-   "expect": { "version": 1, "phone": "bar", "tablet": "rail" }
+   "stored": {"version": "2", "tablet": "rail"},
+   "change": {"phone": "bar"},
+   "expect": {"version": 1, "phone": "bar", "tablet": "rail"}
   },
   {
    "name": "a malformed row is replaced",
    "stored": [1, 2],
-   "change": { "phone": "drawer" },
-   "expect": { "version": 1, "phone": "drawer" }
+   "change": {"phone": "drawer"},
+   "expect": {"version": 1, "phone": "drawer"}
   },
   {
    "name": "the written bar has each id once, strings only",
-   "stored": { "version": 1 },
-   "change": { "bar": ["home", "home", "", "reader"] },
-   "expect": { "version": 1, "bar": ["home", "reader"] }
+   "stored": {"version": 1},
+   "change": {"bar": ["home", "home", "", "reader"]},
+   "expect": {"version": 1, "bar": ["home", "reader"]}
   },
   {
    "name": "ids of sections switched off stay in the written bar",
    "note": "the editor changes the stored list; it never drops what it cannot show",
-   "stored": { "version": 1, "bar": ["home", "journal", "reader"] },
-   "change": { "bar": ["reader", "journal", "home"] },
-   "expect": { "version": 1, "bar": ["reader", "journal", "home"] }
+   "stored": {"version": 1, "bar": ["home", "journal", "reader"]},
+   "change": {"bar": ["reader", "journal", "home"]},
+   "expect": {"version": 1, "bar": ["reader", "journal", "home"]}
   }
  ],
  "items": [
   {
-   "name": "default pins, everything fits",
-   "note": "four visible sections: all shown, pins first, no More",
-   "visible": ["home", "search", "flashcards", "reader"],
+   "name": "the new default: the five places, no More",
+   "note": "the members are reached through their place",
+   "visible": ["home", "study", "reader", "search", "stats", "community", "flashcards", "journal", "grammar"],
    "bar": null,
    "current": "reader",
-   "expect": { "items": ["home", "flashcards", "reader", "search"], "more": [], "current": "reader" }
+   "expect": {"items": ["study", "reader", "search", "stats", "community"], "more": [], "current": "reader"}
   },
   {
-   "name": "default pins, five fit",
-   "note": "Stats is not pinned but five fit, so it is shown after the pins",
-   "visible": ["home", "search", "flashcards", "reader", "stats"],
-   "bar": null,
-   "current": "stats",
-   "expect": { "items": ["home", "flashcards", "reader", "search", "stats"], "more": [], "current": "stats" }
-  },
-  {
-   "name": "default pins with Journal on",
-   "visible": ["home", "search", "flashcards", "reader", "journal", "stats"],
-   "bar": null,
-   "current": "home",
-   "expect": { "items": ["home", "flashcards", "reader", "search", "more"], "more": ["journal", "stats"], "current": "home" }
-  },
-  {
-   "name": "More is current for one of its rows",
-   "visible": ["home", "search", "flashcards", "reader", "journal", "grammar", "stats"],
+   "name": "a member is current under its place",
+   "visible": ["home", "study", "reader", "search", "stats", "community", "flashcards", "journal", "grammar"],
    "bar": null,
    "current": "grammar",
-   "expect": {
-    "items": ["home", "flashcards", "reader", "search", "more"],
-    "more": ["journal", "grammar", "stats"],
-    "current": "more"
-   }
+   "expect": {"items": ["study", "reader", "search", "stats", "community"], "more": [], "current": "study"}
+  },
+  {
+   "name": "Home is no item: the logo is Home",
+   "visible": ["home", "study", "reader", "search", "stats", "community", "flashcards", "journal", "grammar"],
+   "bar": null,
+   "current": "home",
+   "expect": {"items": ["study", "reader", "search", "stats", "community"], "more": [], "current": null}
+  },
+  {
+   "name": "a place switched off leaves the bar",
+   "note": "Stats off: four places, nothing moves in",
+   "visible": ["home", "study", "reader", "search", "community", "flashcards"],
+   "bar": null,
+   "current": "community",
+   "expect": {"items": ["study", "reader", "search", "community"], "more": [], "current": "community"}
   },
   {
    "name": "a page of no section: nothing is current",
-   "visible": ["home", "search", "flashcards", "reader", "journal", "grammar", "stats"],
+   "visible": ["home", "study", "reader", "search", "stats", "community", "flashcards", "journal", "grammar"],
    "bar": null,
    "current": null,
-   "expect": {
-    "items": ["home", "flashcards", "reader", "search", "more"],
-    "more": ["journal", "grammar", "stats"],
-    "current": null
-   }
+   "expect": {"items": ["study", "reader", "search", "stats", "community"], "more": [], "current": null}
   },
   {
-   "name": "hidden and unknown ids are skipped",
-   "visible": ["home", "search", "reader", "journal", "grammar", "stats"],
-   "bar": ["flashcards", "removed-plugin", "journal", "home", "stats"],
-   "current": "search",
+   "name": "a plugin section: more than five, four and More",
+   "visible": ["home", "study", "reader", "search", "stats", "community", "cards-plus", "flashcards", "journal"],
+   "bar": null,
+   "current": "cards-plus",
    "expect": {
-    "items": ["journal", "home", "stats", "more"],
-    "more": ["search", "reader", "grammar"],
+    "items": ["study", "reader", "search", "stats", "more"],
+    "more": ["community", "cards-plus", "flashcards", "journal"],
     "current": "more"
    }
   },
   {
-   "name": "a section switched on later comes back in its place",
-   "visible": ["home", "search", "flashcards", "reader", "journal", "grammar", "stats"],
-   "bar": ["flashcards", "removed-plugin", "journal", "home", "stats"],
+   "name": "a member under More while its place is in the bar marks the place",
+   "visible": ["home", "study", "reader", "search", "stats", "community", "cards-plus", "flashcards", "journal"],
+   "bar": null,
    "current": "flashcards",
    "expect": {
-    "items": ["flashcards", "journal", "home", "stats", "more"],
-    "more": ["search", "reader", "grammar"],
-    "current": "flashcards"
+    "items": ["study", "reader", "search", "stats", "more"],
+    "more": ["community", "cards-plus", "flashcards", "journal"],
+    "current": "study"
+   }
+  },
+  {
+   "name": "an old custom layout keeps its pins",
+   "note": "the places it did not pin and the other members go under More",
+   "visible": ["home", "study", "reader", "search", "stats", "community", "flashcards", "journal", "grammar"],
+   "bar": ["home", "reader", "journal", "flashcards"],
+   "current": "journal",
+   "expect": {
+    "items": ["home", "reader", "journal", "flashcards", "more"],
+    "more": ["study", "search", "stats", "community", "grammar"],
+    "current": "journal"
+   }
+  },
+  {
+   "name": "a member under More with its place under More marks More",
+   "visible": ["home", "study", "reader", "search", "stats", "community", "flashcards", "journal", "grammar"],
+   "bar": ["home", "reader", "journal", "flashcards"],
+   "current": "grammar",
+   "expect": {
+    "items": ["home", "reader", "journal", "flashcards", "more"],
+    "more": ["study", "search", "stats", "community", "grammar"],
+    "current": "more"
+   }
+  },
+  {
+   "name": "a pinned Home is current on Home",
+   "visible": ["home", "study", "reader", "search", "stats", "community", "flashcards", "journal", "grammar"],
+   "bar": ["home", "reader", "journal", "flashcards"],
+   "current": "home",
+   "expect": {
+    "items": ["home", "reader", "journal", "flashcards", "more"],
+    "more": ["study", "search", "stats", "community", "grammar"],
+    "current": "home"
    }
   },
   {
    "name": "pins beyond four go first under More",
-   "visible": ["home", "search", "flashcards", "reader", "journal", "grammar", "stats"],
+   "visible": ["home", "study", "reader", "search", "stats", "community", "flashcards", "journal", "grammar"],
    "bar": ["stats", "grammar", "journal", "reader", "home", "search"],
    "current": "home",
    "expect": {
     "items": ["stats", "grammar", "journal", "reader", "more"],
-    "more": ["home", "search", "flashcards"],
+    "more": ["home", "search", "study", "community", "flashcards"],
     "current": "more"
    }
+  },
+  {
+   "name": "hidden and unknown ids are skipped",
+   "note": "they stay stored and come back with their section",
+   "visible": ["home", "study", "search", "stats", "community", "flashcards"],
+   "bar": ["reader", "removed-plugin", "journal", "home", "stats"],
+   "current": "search",
+   "expect": {"items": ["home", "stats", "study", "search", "community"], "more": [], "current": "search"}
   },
   {
    "name": "duplicates: the first wins",
-   "visible": ["home", "search", "flashcards", "reader", "journal", "stats"],
+   "visible": ["home", "study", "reader", "search", "stats", "community"],
    "bar": ["reader", "home", "reader", "home"],
-   "current": "reader",
-   "expect": {
-    "items": ["reader", "home", "more"],
-    "more": ["search", "flashcards", "journal", "stats"],
-    "current": "reader"
-   }
+   "current": "stats",
+   "expect": {"items": ["reader", "home", "study", "search", "more"], "more": ["stats", "community"], "current": "more"}
   },
   {
-   "name": "an empty bar: everything under More",
-   "visible": ["home", "search", "flashcards", "reader", "journal", "stats"],
+   "name": "an empty bar: the places fill it",
+   "visible": ["home", "study", "reader", "search", "stats", "community", "flashcards"],
    "bar": [],
-   "current": "journal",
-   "expect": {
-    "items": ["more"],
-    "more": ["home", "search", "flashcards", "reader", "journal", "stats"],
-    "current": "more"
-   }
+   "current": "flashcards",
+   "expect": {"items": ["study", "reader", "search", "stats", "community"], "more": [], "current": "study"}
   },
   {
-   "name": "an empty bar where everything fits: all shown in frame order",
-   "visible": ["home", "search", "stats"],
-   "bar": [],
-   "current": "search",
-   "expect": { "items": ["home", "search", "stats"], "more": [], "current": "search" }
-  },
-  {
-   "name": "one section",
-   "visible": ["home"],
+   "name": "one place",
+   "visible": ["home", "search"],
    "bar": null,
    "current": "home",
-   "expect": { "items": ["home"], "more": [], "current": "home" }
-  },
-  {
-   "name": "eight sections",
-   "visible": ["home", "search", "flashcards", "reader", "journal", "grammar", "cards-plus", "stats"],
-   "bar": null,
-   "current": "cards-plus",
-   "expect": {
-    "items": ["home", "flashcards", "reader", "search", "more"],
-    "more": ["journal", "grammar", "cards-plus", "stats"],
-    "current": "more"
-   }
+   "expect": {"items": ["search"], "more": [], "current": null}
   }
- ]
+ ],
+ "note": "The phone navigation (#188; v0.11.0 frame #356). bar lists section ids; the sections are the five places (study, reader = Read, search = Dictionary, stats = Progress, community), Home and the places' members (parents). The default is the five places; a stored bar equal to oldDefault (the v0.10 default) reads as the default, every other stored bar is kept as it is.",
+ "items_note": "visible: the visible sections in frame order (Home first, the places, top-level plugin sections, then the members); parents: a member's place. The bar: the visible pins, then the unpinned top-level sections but Home, in frame order. Five or fewer: all, no More. Otherwise the first four and More; More lists the rest, then the unpinned members in frame order (Home only when pinned). Current: the section's own item, else its place's item, else more when it or its place is a More row, else null.",
+ "parents": {
+  "flashcards": "study",
+  "practice": "study",
+  "grammar": "study",
+  "scripts": "study",
+  "courses": "study",
+  "journal": "study"
+ }
 }

@@ -1,6 +1,6 @@
 // Labels of the class assignments (#187).
-import type { AssignmentKind } from '$lib/api/classes';
-import { t } from '$lib/i18n';
+import type { AssignmentKind } from '#lib/api/classes.ts';
+import { t } from '#lib/i18n/index.ts';
 
 export function kindLabel(kind: AssignmentKind): string {
 	switch (kind) {

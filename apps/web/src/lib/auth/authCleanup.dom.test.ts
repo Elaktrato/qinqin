@@ -1,8 +1,10 @@
+import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { FakeCacheStorage } from '$lib/testing/fakeCaches';
-import { notifyUnauthorized } from '$lib/api/client';
-import { createAppContext, type AppContext } from '$lib/context/app.svelte';
-import { fakeDeps } from '$lib/testing/context';
+import { FakeCacheStorage } from '#lib/testing/fakeCaches.ts';
+import { notifyUnauthorized } from '#lib/api/client.ts';
+import { createAppContext, type AppContext } from '#lib/context/app.svelte.ts';
+import { fakeDeps } from '#lib/testing/context.ts';
+import { OfflineDB, type DictionaryRecord } from '#lib/offline/db.ts';
 
 let fake: FakeCacheStorage;
 let app: AppContext;
@@ -84,5 +86,42 @@ describe('the lookup recorder follows the signed-in user (#72 review)', () => {
 		expect(r.countOf(3, 7)).toBe(1);
 		app.auth.set({ token: 'b', user: { id: 2, username: 'bob' } as never });
 		expect(r.countOf(3, 7)).toBe(0);
+	});
+});
+
+describe('the offline dictionaries follow sign-out (#455, owner ruling 1)', () => {
+	const rec = (id: number, scope: DictionaryRecord['scope'], userId: number | null): DictionaryRecord => ({
+		id,
+		packId: `p${id}`,
+		name: `D${id}`,
+		version: '1',
+		language: 'zh',
+		scope,
+		groupId: null,
+		groupName: null,
+		userId,
+		license: 'CC0',
+		attribution: '',
+		notice: '',
+		active: null,
+		installing: null,
+		updateAvailable: null,
+		error: null,
+		addedAt: ''
+	});
+
+	it('logout deletes the group and personal dictionaries and the overlay and keeps the server ones', async () => {
+		const db = new OfflineDB(indexedDB);
+		await db.ensureInstance('inst');
+		await db.putDictionary(rec(1, 'server', null));
+		await db.putDictionary(rec(2, 'personal', 1));
+		await db.putDictionary(rec(3, 'group', 1));
+		await db.putCorrections({ language: 'zh', userId: 1, body: '[]', items: [], fetchedAt: '' });
+		localStorage.setItem('qinqin.token', 'tok');
+		app.auth.logout();
+		await vi.waitFor(async () => expect((await db.dictionaries()).map((d) => d.id)).toEqual([1]));
+		expect(await db.corrections('zh')).toBeUndefined();
+		expect((await db.meta())?.instanceId).toBe('inst');
+		await db.close();
 	});
 });

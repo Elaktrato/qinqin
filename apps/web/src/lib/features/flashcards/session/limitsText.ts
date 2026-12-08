@@ -1,7 +1,7 @@
 // Wording of the daily limits (pure; components only place the strings).
 
-import { t } from '$lib/i18n';
-import type { Admission } from '$lib/studycore/limits';
+import { t } from '#lib/i18n/index.ts';
+import type { Admission } from '#lib/studycore/limits.ts';
 
 function reviewsText(n: number): string {
 	return t('study.limits.reviews', { count: n });

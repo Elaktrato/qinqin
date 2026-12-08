@@ -5,16 +5,13 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
-)
 
-// queryer is what InterfaceLanguage reads through: the pool or a transaction.
-type queryer interface {
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}
+	"qinqin/internal/dbx"
+)
 
 // InterfaceLanguage returns the user's stored interface language ("" =
 // follow the browser/device, also for an unknown user).
-func InterfaceLanguage(ctx context.Context, q queryer, userID int64) (string, error) {
+func InterfaceLanguage(ctx context.Context, q dbx.Querier, userID int64) (string, error) {
 	var lang string
 	err := q.QueryRowContext(ctx, `SELECT interface_language FROM users WHERE id = ?`, userID).Scan(&lang)
 	if errors.Is(err, sql.ErrNoRows) {

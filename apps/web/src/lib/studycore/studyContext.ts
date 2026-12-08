@@ -4,7 +4,7 @@
 // date changes. Required everywhere (no silent default outside tests).
 
 import { IDENTITY_CLOCK, type StudyClock } from './studyClock';
-import { studyDay, type StudyDay, type ZoneChange } from '$lib/time/studyDay';
+import { studyDay, type StudyDay, type ZoneChange } from '#lib/time/studyDay.ts';
 import type { Schedule } from './scheduler';
 import { studyClock } from './studyClock';
 import type { LimitPair } from './limits';

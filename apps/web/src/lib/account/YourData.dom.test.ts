@@ -1,13 +1,13 @@
-import { testContext, testUser, type TestContext } from '$lib/testing/context';
+import { testContext, testUser, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 
-vi.mock('$lib/api/backup', () => ({
+vi.mock('#lib/api/backup.ts', () => ({
 	downloadMyData: vi.fn(), uploadRestore: vi.fn(), restoreStatus: vi.fn(), applyRestore: vi.fn(), discardRestore: vi.fn(), safetyExportTicket: vi.fn()
 }));
-import * as api from '$lib/api/backup';
-import { primaryActions } from '$lib/ui/testing/primary';
+import * as api from '#lib/api/backup.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import YourData from './YourData.svelte';
 
 const initial = { username: 'alice', mfa: { totp: false } };
@@ -116,7 +116,7 @@ describe('YourData', () => {
 		await fireEvent.input(screen.getByLabelText(/Type your username/), { target: { value: 'alice' } });
 		const restore = screen.getByRole('button', { name: 'Restore' }) as HTMLButtonElement;
 		expect(restore.disabled).toBe(true);
-		await fireEvent.click(screen.getByLabelText(/Drop them and restore the rest/));
+		await fireEvent.click(screen.getByRole('switch', { name: /Drop them and restore the rest/ }));
 		expect(restore.disabled).toBe(true);
 		await fireEvent.input(screen.getByLabelText(/Authenticator or recovery code/), { target: { value: '123456' } });
 		expect(restore.disabled).toBe(false);

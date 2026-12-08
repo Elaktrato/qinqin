@@ -95,9 +95,9 @@ test('a mixed session: both card types interleave, Z and Back change a grade', a
 	// /study opens the study modal over home (the study modal design, 4.3).
 	await page.goto('/study');
 	const modal = page.getByRole('dialog', { name: 'Study' });
-	await expect(modal).toContainText(/0 due · 8 new/);
-	await expect(modal.getByRole('checkbox', { name: 'Reverse' })).toBeChecked();
-	await modal.getByRole('button', { name: 'Start studying' }).click();
+	await expect(modal).toContainText('All due · 8');
+	await expect(modal.getByRole('switch', { name: /^Reverse/ })).toBeChecked();
+	await modal.getByRole('button', { name: /^Start · / }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 
 	const faces: Face[] = [];
@@ -152,7 +152,7 @@ test('a mixed session: both card types interleave, Z and Back change a grade', a
 			await grade(page, 'Good');
 		}
 	}
-	await expect(page.getByText('Session complete')).toBeVisible();
+	await expect(page.getByText('Done for now')).toBeVisible();
 	expect(typedZ, 'the session had a Recall card').toBe(true);
 
 	// #132: both types in one session, interleaved rather than one block each.

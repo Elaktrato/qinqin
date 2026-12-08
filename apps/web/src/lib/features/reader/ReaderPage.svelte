@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { pageTitle } from '$lib/routing/pageTitle';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import BookView from './BookView.svelte';
+	import ImportView from './ImportView.svelte';
 	import Library from './Library.svelte';
 	import SourceBrowser from './SourceBrowser.svelte';
 	import { page } from '$app/state';
@@ -14,11 +15,13 @@
 </script>
 
 <svelte:head>
-	<title>{pageTitle(route.view === 'book' ? 'Book' : route.view === 'sources' ? 'Sources' : '', 'Reader')}</title>
+	<title>{pageTitle(route.view === 'book' ? 'Book' : route.view === 'sources' ? 'Sources' : route.view === 'import' ? 'Import' : '', 'Reader')}</title>
 </svelte:head>
 
 {#if route.view === 'sources'}
-	<SourceBrowser />
+	<SourceBrowser initial={page.url.searchParams.get('source')} />
+{:else if route.view === 'import'}
+	<ImportView />
 {:else if route.view === 'book'}
 	<BookView id={route.id} chapter={route.chapter} {at} />
 {:else}

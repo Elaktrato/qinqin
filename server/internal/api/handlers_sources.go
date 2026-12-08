@@ -59,10 +59,7 @@ func (s *server) source(w http.ResponseWriter, r *http.Request) (sources.Source,
 }
 
 // handleListSources serves GET /api/library/sources.
-func (s *server) handleListSources(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
+func (s *studyAPI) handleListSources(w http.ResponseWriter, r *http.Request) {
 	type entry struct {
 		ID        string   `json:"id"`
 		Name      string   `json:"name"`
@@ -80,10 +77,7 @@ func (s *server) handleListSources(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleSearchSource serves GET /api/library/sources/{source}/search.
-func (s *server) handleSearchSource(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
+func (s *studyAPI) handleSearchSource(w http.ResponseWriter, r *http.Request) {
 	src, ok := s.source(w, r)
 	if !ok {
 		return
@@ -118,11 +112,8 @@ func (s *server) handleSearchSource(w http.ResponseWriter, r *http.Request) {
 // caller's learner date today) and another for another seed. limit
 // defaults to 12 and is clamped to 1..50. A source without an assortment is a 501; a language
 // the source holds no books of is an empty list.
-func (s *server) handleBrowseSource(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleBrowseSource(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	src, ok := s.source(w, r)
 	if !ok {
 		return
@@ -204,26 +195,6 @@ func sourceError(w http.ResponseWriter, err error) {
 	}
 }
 
-// startImport reserves the user's single import slot.
-func (s *server) startImport(userID int64) bool {
-	s.importMu.Lock()
-	defer s.importMu.Unlock()
-	if s.importing[userID] {
-		return false
-	}
-	if s.importing == nil {
-		s.importing = map[int64]bool{}
-	}
-	s.importing[userID] = true
-	return true
-}
-
-func (s *server) endImport(userID int64) {
-	s.importMu.Lock()
-	delete(s.importing, userID)
-	s.importMu.Unlock()
-}
-
 // sourceServes reports whether a source can hold books of language: a
 // source without listed languages may hold any.
 func sourceServes(sourceID, language string) bool {
@@ -233,10 +204,7 @@ func sourceServes(sourceID, language string) bool {
 
 // handleGradedCatalogue serves GET /api/library/graded?language=: the graded readers' catalogue
 // (docs/contracts/graded/README.md, Catalogue), every language or one; a language without texts is an empty list.
-func (s *server) handleGradedCatalogue(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
+func (s *studyAPI) handleGradedCatalogue(w http.ResponseWriter, r *http.Request) {
 	language := r.URL.Query().Get("language")
 	if !validLanguageParam(language) {
 		writeError(w, http.StatusBadRequest, "bad_request", "language must be a language code such as ja or zh.")
@@ -255,22 +223,17 @@ var sourceBookRule = intake.Rule{Quota: storage.CatBooks}
 // not the caller's), whose language the work must have (422 otherwise).
 // A work already in that workspace is a 409; another workspace may hold
 // its own copy.
-func (s *server) handleImportSource(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleImportSource(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	src, ok := s.source(w, r)
 	if !ok {
 		return
 	}
-	r.Body = http.MaxBytesReader(w, r.Body, maxImportBody)
 	var in struct {
 		SourceID    string `json:"sourceId"`
 		WorkspaceID int64  `json:"workspaceId"`
 	}
-	if err := json.NewDecoder(r.Body).Decode(&in); err != nil {
-		badBody(w, err)
+	if !decodeBody(w, r, &in, maxImportBody, true) {
 		return
 	}
 	if in.SourceID == "" || len(in.SourceID) > maxSourceIDLen {
@@ -298,11 +261,12 @@ func (s *server) handleImportSource(w http.ResponseWriter, r *http.Request) {
 	if s.refuseOverQuota(w, r, u.ID, sourceBookRule, 1) {
 		return
 	}
-	if !s.startImport(u.ID) {
+	releaseImport, ok := s.imports.acquire(u.ID, 1)
+	if !ok {
 		writeError(w, http.StatusTooManyRequests, "import_busy", "Another import is already running.")
 		return
 	}
-	defer s.endImport(u.ID)
+	defer releaseImport()
 
 	ctx, cancel := context.WithTimeout(r.Context(), importTimeout)
 	defer cancel()

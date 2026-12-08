@@ -1,7 +1,7 @@
 // The radical and part lookup: filter the character universe by radical,
 // contained parts and total strokes, and say which further picks can still
 // narrow it. Pure. Rule and fixtures: docs/contracts/radicals/ (lookup.json).
-import type { CharRow, ComponentPart } from '$lib/api/types';
+import type { CharRow, ComponentPart } from '#lib/api/types.ts';
 
 /** The picker lists parts used by at least this many characters (unless "Show all"). */
 export const MIN_PART_USE = 10;

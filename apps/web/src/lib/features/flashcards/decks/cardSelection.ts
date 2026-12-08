@@ -1,6 +1,6 @@
 // Pure helpers of the card manager: selection and the list it shows.
 
-import type { StudyCard } from '$lib/studycore/types';
+import type { StudyCard } from '#lib/studycore/types.ts';
 
 /** toggleId returns `ids` with `id` added, or removed if present. */
 export function toggleId(ids: readonly string[], id: string): string[] {

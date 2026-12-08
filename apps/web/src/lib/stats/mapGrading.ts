@@ -4,8 +4,8 @@
 // With a pack grading the map shows only the pack's characters unless `includeOutside`, and only the levels of the
 // pack's study set (`levels[packId]`, level ords; absent = every level). Pure, so the rule is tested on the fixture.
 
-import type { Scheme } from '$lib/api/types';
-import { groupOptions, type GroupKey } from '$lib/studycore/charGroups';
+import type { Scheme } from '#lib/api/types.ts';
+import { groupOptions, type GroupKey } from '#lib/studycore/charGroups.ts';
 
 export const MASTERY_MAP_KEY = 'masteryMap';
 

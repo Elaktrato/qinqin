@@ -3,8 +3,8 @@
 // readings of number + counter with their sound changes (3本 → さんぼん). Items: the noun's entry id, or
 // `<counterId>:<number>`. The server derives the data (POST /api/drills/measure-words/words, GET /api/drills/counters).
 
-import { t } from '$lib/i18n';
-import { hasToneSettings } from '$lib/exercises/toneSettings';
+import { t } from '#lib/i18n/index.ts';
+import { hasToneSettings } from '#lib/exercises/toneSettings.ts';
 import type { DrillDef, DrillItem } from '../types';
 import MeasureQuestion from './MeasureQuestion.svelte';
 import ReadingQuestion from './ReadingQuestion.svelte';
@@ -21,6 +21,7 @@ const nounLabel = (item: DrillItem) => {
 
 export const measureWordsDrill: DrillDef = {
 	id: MEASURE_WORDS_DRILL,
+	icon: 'contents',
 	get title() {
 		return t('practice.measureWords.title');
 	},
@@ -41,6 +42,7 @@ export const measureWordsDrill: DrillDef = {
 
 export const countersDrill: DrillDef = {
 	id: COUNTERS_DRILL,
+	icon: 'contents',
 	get title() {
 		return t('practice.counters.title');
 	},
@@ -59,6 +61,7 @@ export const countersDrill: DrillDef = {
 
 export const counterReadingsDrill: DrillDef = {
 	id: READINGS_DRILL,
+	icon: 'sound',
 	get title() {
 		return t('practice.counterReadings.title');
 	},

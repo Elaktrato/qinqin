@@ -51,6 +51,7 @@ var typeDefs = map[Type]typeDef{
 	TypeStrokes:    strokesDef,
 	TypeLemmaRules: lemmaRulesDef,
 	TypeImages:     imagesDef,
+	TypePitch:      pitchDef,
 }
 
 var commonStatements = []string{

@@ -1,0 +1,116 @@
+import 'fake-indexeddb/auto';
+import { describe, expect, it } from 'vitest';
+
+import fixture from '../../../../../docs/contracts/offline/search.json';
+import type { OverlayItem } from '#lib/api/offline.ts';
+import { offlineDbWith } from '#lib/testing/offlineDb.ts';
+import { offlineEntry } from './entry';
+
+const linked = {
+	id: 3,
+	language: 'zh',
+	name: 'Personal list',
+	scope: 'personal' as const,
+	lines: [
+		'["e",100,"word",0,false,{},[["学",[],0],["學",["trad"],0]],[["pinyin","xué","xue",[],0]]]',
+		'["s",100,0,["v"],["tag1"],["to learn","to study"],["學習"],"{\\"content\\":\\"x\\"}"]',
+		'["s",100,1,[],[],["-ology"],[],""]',
+		'["l",100,101,"variant"]',
+		'["l",100,102,"radical"]',
+		'["e",101,"word",0,false,{},[["斈",[],0]],[["pinyin","xué","xue",[],0]]]',
+		'["s",101,0,[],[],["variant of 学"],[],""]',
+		'["e",102,"character",0,false,{"strokes":"3"},[["子",[],0]],[["pinyin","zǐ","zi",[],0]]]',
+		'["s",102,0,[],[],["child"],[],""]'
+	]
+};
+
+describe('offlineEntry (lib/offline/entry.ts)', () => {
+	it('answers the GET /api/entries/{id} shape from the kept rows, marked offline, without sentences or badges', async () => {
+		const db = await offlineDbWith([...fixture.dictionaries, linked]);
+		const e = await offlineEntry(db, 100, 5);
+		expect(e).toEqual({
+			id: 100,
+			language: 'zh',
+			kind: 'word',
+			written: '学',
+			readings: [{ type: 'pinyin', value: 'xué', plain: 'xue', ord: 0 }],
+			attrs: {},
+			radicalId: 102,
+			badges: [],
+			variants: [{ id: 101, language: 'zh', kind: 'word', written: '斈', readings: [{ type: 'pinyin', value: 'xué', plain: 'xue', ord: 0 }], attrs: {}, radicalId: null }],
+			sentences: [],
+			senses: [
+				{ dictionaryId: 3, dictionaryName: 'Personal list', packId: 'zh-fixture', license: 'CC0-1.0', attribution: 'tests', gloss: 'to learn' },
+				{ dictionaryId: 3, dictionaryName: 'Personal list', packId: 'zh-fixture', license: 'CC0-1.0', attribution: 'tests', gloss: 'to study' },
+				{ dictionaryId: 3, dictionaryName: 'Personal list', packId: 'zh-fixture', license: 'CC0-1.0', attribution: 'tests', gloss: '-ology' }
+			],
+			forms: [
+				{ text: '学', flags: [] },
+				{ text: '學', flags: ['trad'] }
+			],
+			senseGroups: [
+				{
+					dictionaryId: 3,
+					dictionaryName: 'Personal list',
+					packId: 'zh-fixture',
+					license: 'CC0-1.0',
+					attribution: 'tests',
+					pos: ['v'],
+					tags: ['tag1'],
+					glosses: ['to learn', 'to study'],
+					xrefs: ['學習'],
+					rich: { content: 'x' },
+					scope: 'personal'
+				},
+				{ dictionaryId: 3, dictionaryName: 'Personal list', packId: 'zh-fixture', license: 'CC0-1.0', attribution: 'tests', pos: [], tags: [], glosses: ['-ology'], xrefs: [], scope: 'personal' }
+			],
+			characters: [],
+			pictureTargets: ['学', '學'],
+			offline: true
+		});
+	});
+
+	it('lists a word\'s characters from the kept character entries', async () => {
+		const db = await offlineDbWith(fixture.dictionaries);
+		const e = await offlineEntry(db, 1, null);
+		expect(e?.written).toBe('中国');
+		expect(e?.characters).toEqual([{ id: 2, written: '中', reading: { type: 'pinyin', value: 'zhōng' }, gloss: 'middle', radical: null, strokes: 0, levels: [] }]);
+	});
+
+	it('is null for an entry no kept dictionary has', async () => {
+		const db = await offlineDbWith(fixture.dictionaries);
+		expect(await offlineEntry(db, 9999, 5)).toBeNull();
+	});
+
+	it('layers the signed-in person\'s overlay in order and labels what it changed', async () => {
+		const db = await offlineDbWith(fixture.dictionaries);
+		const items: OverlayItem[] = [
+			{ id: 11, entryId: 5, kind: 'reading', groupId: null, groupName: null, patch: { readings: [{ type: 'pinyin', value: 'hǎo' }, { type: 'pinyin', value: 'hào' }] }, decidedAt: '' },
+			{ id: 12, entryId: 5, kind: 'meaning', groupId: 7, groupName: 'Class 2b', patch: { sense: { dictionaryId: 1, ord: 0, pos: ['adj'], glosses: ['fine'] } }, decidedAt: '' },
+			{ id: 13, entryId: 5, kind: 'meaning', groupId: null, groupName: null, patch: { sense: { dictionaryId: 1, ord: -1, pos: [], glosses: ['to like'] } }, decidedAt: '' },
+			{ id: 14, entryId: 5, kind: 'example', groupId: null, groupName: null, patch: { example: { text: '你好', translation: 'hello' } }, decidedAt: '' },
+			{ id: 15, entryId: 5, kind: 'meaning', groupId: null, groupName: null, patch: { sense: { dictionaryId: 99, ord: 0, pos: [], glosses: ['skipped'] } }, decidedAt: '' }
+		];
+		await db.putCorrections({ language: 'zh', userId: 5, body: JSON.stringify(items), items, fetchedAt: '' });
+		const e = (await offlineEntry(db, 5, 5))!;
+		expect(e.readings).toEqual([
+			{ type: 'pinyin', value: 'hǎo', plain: 'hao', ord: 0 },
+			{ type: 'pinyin', value: 'hào', plain: 'hào', ord: 1 }
+		]);
+		expect(e.senseGroups?.map((g) => [g.glosses, g.corrected, g.correctionId])).toEqual([
+			[['fine'], 'group', 12],
+			[['to like'], 'server', 13]
+		]);
+		expect(e.senses.map((s) => s.gloss)).toEqual(['fine', 'to like']);
+		expect(e.corrections).toEqual([
+			{ id: 11, kind: 'reading', group: null },
+			{ id: 12, kind: 'meaning', group: { id: 7, name: 'Class 2b' } },
+			{ id: 13, kind: 'meaning', group: null },
+			{ id: 14, kind: 'example', group: null, example: { text: '你好', translation: 'hello' } }
+		]);
+		// Another person never sees it.
+		const other = (await offlineEntry(db, 5, 6))!;
+		expect(other.senses.map((s) => s.gloss)).toEqual(['good', 'well']);
+		expect(other.corrections).toBeUndefined();
+	});
+});

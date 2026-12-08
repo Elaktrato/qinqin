@@ -1,16 +1,16 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
-vi.mock('$lib/api/client', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/client')>()),
+vi.mock('#lib/api/client.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/client.ts')>()),
 	api: vi.fn()
 }));
 
-import { api } from '$lib/api/client';
-import type { FeatureSwitch } from '$lib/features/switches.svelte';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { api } from '#lib/api/client.ts';
+import type { FeatureSwitch } from '#lib/features/switches.svelte.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import FeatureSettings from './FeatureSettings.svelte';
 
 let ctx: TestContext = testContext();

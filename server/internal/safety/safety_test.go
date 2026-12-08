@@ -11,6 +11,7 @@ import (
 
 	"qinqin/internal/auth"
 	"qinqin/internal/dbtest"
+	"qinqin/internal/dbx"
 	"qinqin/internal/groups"
 	"qinqin/internal/safety"
 )
@@ -114,7 +115,7 @@ func TestKnownPeopleAreWhatTheCallerCanAlreadySee(t *testing.T) {
 		}
 	}
 	// A later feature's source (friends, #236) adds people.
-	w.s.Acquaintances = []safety.Acquaintance{func(_ context.Context, _ safety.Queryer, a, b int64) (bool, error) {
+	w.s.Acquaintances = []safety.Acquaintance{func(_ context.Context, _ dbx.Querier, a, b int64) (bool, error) {
 		return a == w.ben && b == w.cat, nil
 	}}
 	if ok, _ := w.s.Knows(ctx, w.ben, w.cat); !ok {
@@ -215,7 +216,7 @@ func TestCanInteract(t *testing.T) {
 func TestTheContactRuleLimitsToGroupAdmins(t *testing.T) {
 	w := newWorld(t)
 	// Ben's groups switch off direct contact (#319 directContact).
-	w.s.Contact = func(_ context.Context, _ safety.Queryer, userID int64) (bool, error) { return userID != w.ben, nil }
+	w.s.Contact = func(_ context.Context, _ dbx.Querier, userID int64) (bool, error) { return userID != w.ben, nil }
 	check := func(a, b int64, want bool, why string) {
 		t.Helper()
 		got, err := w.s.CanInteract(ctx, a, b)
@@ -358,7 +359,7 @@ const testKindName = "testComment"
 // owner, in group (0: none); item 3 is not visible to anyone but the owner.
 func testKind(t *testing.T, owner, group int64) {
 	t.Helper()
-	undo := safety.RegisterTestKind(safety.ContentKind{Name: testKindName, Lookup: func(_ context.Context, _ safety.Queryer, viewer, id int64) (safety.Content, error) {
+	undo := safety.RegisterTestKind(safety.ContentKind{Name: testKindName, Lookup: func(_ context.Context, _ dbx.Querier, viewer, id int64) (safety.Content, error) {
 		if id < 1 || id > 3 {
 			return safety.Content{}, safety.ErrNotFound
 		}

@@ -22,7 +22,7 @@ input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
     </a>
     <span style="flex-grow: 1; font-size: 17px; font-weight: 800"></span>
-    <a href="GroupManage.dc.html" style="height: 44px; padding: 0 12px; display: flex; align-items: center; color: {{c.accent}}; font-size: 14px; font-weight: 700; text-decoration: none">Manage</a>
+    <a href="GroupAdmin.dc.html" style="height: 44px; padding: 0 12px; display: flex; align-items: center; color: {{c.accent}}; font-size: 14px; font-weight: 700; text-decoration: none">Manage</a>
   </header>
   <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 18px 20px">
     <span style="font-size: 26px; font-weight: 800">Book club</span>
@@ -42,7 +42,7 @@ input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
     </div>
 
     <sc-if value="{{isNow}}" hint-placeholder-val="{{ true }}">
-      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px"><span style="font-size: 16px; font-weight: 800">Reach unit 5 together</span><span style="font-size: 13px; color: {{c.muted}}">4 days left</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px"><a href="ChallengePage.dc.html" style="font-size: 16px; font-weight: 800; color: {{c.text}}; text-decoration: none">Reach unit 5 together</a><span style="font-size: 13px; color: {{c.muted}}">4 days left</span></div>
       <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px">
         <sc-for list="{{race}}" as="m" hint-placeholder-count="4">
           <div style="display: flex; align-items: center; gap: 12px">

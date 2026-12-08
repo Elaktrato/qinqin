@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/scheduler/study-clock.json';
-import { studyDay, type ZoneChange } from '$lib/time/studyDay';
+import { studyDay, type ZoneChange } from '#lib/time/studyDay.ts';
 import { clockFromRuns, feedInstants, IDENTITY_CLOCK, studyClock } from './studyClock';
 
 const ms = (s: string) => Date.parse(s);

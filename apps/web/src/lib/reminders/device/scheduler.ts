@@ -17,9 +17,9 @@
 // stops at its next step, so a replan cannot schedule after sign-out. It never throws: a failed plan fetch keeps
 // what is scheduled (unless a local study change made it stale).
 
-import { isShell as shellPredicate } from '$lib/native/shell';
-import type { MessageArgs, MessageKey } from '$lib/i18n';
-import type { Timers } from '$lib/context/deps';
+import { isShell as shellPredicate } from '#lib/native/shell.ts';
+import type { MessageArgs, MessageKey } from '#lib/i18n/index.ts';
+import type { Timers } from '#lib/context/deps.ts';
 import { slotText, type ReminderPlan } from '../plan';
 import type { ReminderSettings } from '../settings';
 import type { DevicePort } from './port';

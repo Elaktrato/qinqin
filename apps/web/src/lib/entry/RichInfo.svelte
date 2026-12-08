@@ -1,7 +1,7 @@
 <script lang="ts">
 	// The info lines of a Yomitan kanji sense (#299): on and kun readings, the dictionary's stats under its own
 	// labels, and the frequency.
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import type { RichInfo } from './richGloss';
 	import { infoLabel } from './richView';
 

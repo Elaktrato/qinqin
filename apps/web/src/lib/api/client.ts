@@ -1,7 +1,15 @@
 
-// The bearer token lives in localStorage under this exact key: the
-// static SPA has no server session, so every reload rehydrates from here.
+// The session (#377, docs/contracts/auth/session-cookie.json): the token's first half is an HttpOnly cookie the page
+// never sees. The page keeps the second half, the session key, under SESSION_KEY: half of the credential (useless
+// without the cookie, but never to be logged or put in a URL), and
+// sends it as X-Qinqin-Csrf on every request to its own API; while signed out it sends "-", which asks a sign-in for
+// the cookie. TOKEN_KEY is where earlier versions kept the bearer token: a token found there is used as a bearer
+// until it moves to the cookie (POST /api/auth/session/cookie, Auth.loadMe).
+export const SESSION_KEY = 'qinqin.sessionKey';
 export const TOKEN_KEY = 'qinqin.token';
+export const CSRF_HEADER = 'x-qinqin-csrf';
+/** The X-Qinqin-Csrf value of a signed-out page: no session, and cookie mode for a sign-in. */
+export const NO_SESSION = '-';
 
 // ApiError carries the HTTP status of a 4xx/5xx answer and its body, parsed once here: every API error is
 // `{error, message}` (docs/contracts/auth/errors.json). `code` is the `error` string, `body` the parsed object;
@@ -43,7 +51,7 @@ function parseErrorBody(text: string): Record<string, unknown> | undefined {
 export interface ApiOptions {
 	method?: string;
 	body?: unknown;
-	/** Attach the stored bearer token. Defaults to true. */
+	/** Send the session (its key; a legacy bearer token). Defaults to true; false sends the request as signed out. */
 	auth?: boolean;
 	/** Aborts the request. */
 	signal?: AbortSignal;
@@ -106,40 +114,96 @@ const RESTRICTION_CODES: ReadonlySet<string> = new Set([
 
 // Only used when storage refuses the write (blocked or private mode): the
 // session then lasts until the tab is closed instead of failing at once.
+let memoryKey: string | null = null;
 let memoryToken: string | null = null;
 
-export function getToken(): string | null {
+function read(key: string): string | null {
 	try {
-		// A token held in memory (storage refused it) is newer than anything stored.
-		if (memoryToken !== null) return memoryToken;
-		return typeof localStorage === 'undefined' ? null : localStorage.getItem(TOKEN_KEY);
+		return typeof localStorage === 'undefined' ? null : localStorage.getItem(key);
 	} catch {
-		return memoryToken;
+		return null;
 	}
 }
 
+function remove(key: string): void {
+	try {
+		localStorage.removeItem(key);
+	} catch {
+		// Storage is unusable; nothing to clear.
+	}
+}
+
+/** The session key of a cookie session, or null. */
+export function getSessionKey(): string | null {
+	return memoryKey ?? read(SESSION_KEY);
+}
+
+/** The bearer token of a session that has not moved to the cookie yet, or null. */
+export function getLegacyToken(): string | null {
+	if (getSessionKey() !== null) return null;
+	return memoryToken ?? read(TOKEN_KEY);
+}
+
+/**
+ * getToken names the tab's session: its key, or a legacy bearer token not yet moved to the cookie; null when signed
+ * out. It is an identity (two calls agree while the session stays), not a credential to send anywhere.
+ */
+export function getToken(): string | null {
+	return getSessionKey() ?? getLegacyToken();
+}
+
+/** setSessionKey stores the key a cookie sign-in answered; a legacy token is forgotten. */
+export function setSessionKey(key: string): void {
+	memoryToken = null;
+	remove(TOKEN_KEY);
+	try {
+		localStorage.setItem(SESSION_KEY, key);
+		memoryKey = null;
+	} catch {
+		memoryKey = key;
+		remove(SESSION_KEY);
+	}
+}
+
+/** setToken stores a legacy bearer token: what an earlier version kept (tests set one up); the app never writes one (#377). */
 export function setToken(token: string): void {
+	memoryKey = null;
+	remove(SESSION_KEY);
 	try {
 		localStorage.setItem(TOKEN_KEY, token);
 		memoryToken = null;
 	} catch {
 		memoryToken = token;
 		// Do not leave an older stored token behind to be sent or reloaded.
-		try {
-			localStorage.removeItem(TOKEN_KEY);
-		} catch {
-			// Storage is unusable; memory holds the session.
-		}
+		remove(TOKEN_KEY);
 	}
 }
 
+/** clearToken forgets the session (key and legacy token). The cookie is cleared by the server's answers. */
 export function clearToken(): void {
+	memoryKey = null;
 	memoryToken = null;
-	try {
-		localStorage.removeItem(TOKEN_KEY);
-	} catch {
-		// Nothing to clear.
-	}
+	remove(SESSION_KEY);
+	remove(TOKEN_KEY);
+}
+
+/**
+ * partitionCredential is the string the service worker digests into the cache partition of a request made under
+ * session `token` (a getToken() value): its Authorization value for a legacy bearer, else `Session <key>`
+ * (lib/pwa/sw/partition.ts, requestCredential).
+ */
+export function partitionCredential(token: string): string {
+	return getSessionKey() === null && getLegacyToken() === token ? `Bearer ${token}` : `Session ${token}`;
+}
+
+/** The session headers of a request to the app's own API (`auth` false: as signed out). */
+export function sessionHeaders(path: string, auth = true): Record<string, string> {
+	if (!isOwnApiPath(path)) return {};
+	if (!auth) return { [CSRF_HEADER]: NO_SESSION };
+	const key = getSessionKey();
+	if (key !== null) return { [CSRF_HEADER]: key };
+	const legacy = getLegacyToken();
+	return legacy !== null ? { authorization: `Bearer ${legacy}`, [CSRF_HEADER]: NO_SESSION } : { [CSRF_HEADER]: NO_SESSION };
 }
 
 // The bearer token goes only to this app's own API: a same-origin absolute
@@ -150,29 +214,28 @@ export function isOwnApiPath(path: string): boolean {
 }
 
 /**
- * notifyUnauthorized is what any 401 does: drop the token and tell the auth
- * store. It never navigates: the layout guard (lib/routing/routeAccess.ts) is the
+ * notifyUnauthorized is what any 401 does: drop the session (when it is still
+ * the one the request was sent with, `sentAs`) and tell the auth store. It never navigates: the layout guard (lib/routing/routeAccess.ts) is the
  * single owner of the redirect to /login. api() and the XHR upload helper
  * share it, so a session that drops mid-upload logs out too.
  */
-export function notifyUnauthorized(): void {
+export function notifyUnauthorized(sentAs: string | null = getToken()): void {
+	// Another tab replaced the session while this request was out: its new session is not the one that failed.
+	if (getToken() !== sentAs) return;
 	clearToken();
 	observer?.unauthorized?.();
 }
 
 /**
- * api performs a same-origin JSON request. A stored token is attached as
- * `Authorization: Bearer` unless `auth` is false. Non-2xx responses throw
+ * api performs a same-origin JSON request with the session headers (the
+ * session key, or a legacy bearer token) unless `auth` is false. Non-2xx responses throw
  * ApiError; a 401 also clears the token and tells the auth store, and the
  * layout guard (lib/routing/routeAccess.ts) is the one place that navigates to
  * /login — on an auth or open page the user simply stays put.
  */
 async function request(path: string, options: ApiOptions): Promise<Response> {
-	const headers: Record<string, string> = { accept: 'application/json' };
-	const token = getToken();
-	if (options.auth !== false && token && isOwnApiPath(path)) {
-		headers.authorization = `Bearer ${token}`;
-	}
+	const sentAs = getToken();
+	const headers: Record<string, string> = { accept: 'application/json', ...sessionHeaders(path, options.auth !== false) };
 
 	const hasBody = options.body !== undefined;
 	// FormData is passed through untouched: the browser must set the
@@ -203,7 +266,7 @@ async function request(path: string, options: ApiOptions): Promise<Response> {
 		const text = (await response.text()).trim() || response.statusText || `HTTP ${response.status}`;
 		const retry = Number.parseInt(response.headers.get('retry-after') ?? '', 10);
 		const err = new ApiError(response.status, text, Number.isFinite(retry) && retry > 0 ? retry : undefined);
-		notifyErrorAnswer(err);
+		notifyErrorAnswer(err, sentAs);
 		throw err;
 	}
 	return response;
@@ -213,8 +276,8 @@ async function request(path: string, options: ApiOptions): Promise<Response> {
  * notifyErrorAnswer is what every error answer of the API does, fetched or uploaded by XHR: a 401 drops the token,
  * a 404 workspace_not_found tells the workspace store, a restriction code tells the auth store.
  */
-export function notifyErrorAnswer(err: ApiError): void {
-	if (err.status === 401) notifyUnauthorized();
+export function notifyErrorAnswer(err: ApiError, sentAs: string | null = getToken()): void {
+	if (err.status === 401) notifyUnauthorized(sentAs);
 	if (isWorkspaceGoneResponse(err.status, err.code)) observer?.workspaceGone?.();
 	if (isRestrictionResponse(err.status, err.code)) observer?.restricted?.();
 	if (isMaintenanceResponse(err.status, err.code)) observer?.maintenance?.(err.body?.maintenance);
@@ -236,7 +299,7 @@ export async function api<T>(path: string, options: ApiOptions = {}): Promise<T>
 }
 
 /**
- * apiBlob is api() for a binary body (a photo): the same bearer token,
+ * apiBlob is api() for a binary body (a photo): the same session,
  * 401 and workspace-gone handling, but the response comes back as a Blob.
  */
 export async function apiBlob(path: string, options: ApiOptions = {}): Promise<Blob> {

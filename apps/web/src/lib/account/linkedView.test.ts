@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { LinkedAccounts } from '$lib/api/oidc';
+import type { LinkedAccounts } from '#lib/api/oidc.ts';
 import { canUnlink, linkedRows, linkedSectionShown } from './linkedView';
 
 const fixture = JSON.parse(readFileSync(join(__dirname, '../../../../../docs/contracts/auth/oidc.json'), 'utf8')) as Record<

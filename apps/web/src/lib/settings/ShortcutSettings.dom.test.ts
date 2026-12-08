@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { testContext, type TestContext } from '$lib/testing/context';
-import { ShortcutStore } from '$lib/shortcuts/store.svelte';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { ShortcutStore } from '#lib/shortcuts/store.svelte.ts';
 import ShortcutSettings from './ShortcutSettings.svelte';
 
 let ctx: TestContext;

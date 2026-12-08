@@ -13,7 +13,7 @@ import { DEFAULT_W } from './fsrsParams';
 import { nextIntervals, scheduleFor } from './scheduler';
 import { clockFromRuns, IDENTITY_CLOCK } from './studyClock';
 import type { ReviewEvent, ReviewGrade } from './types';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 interface Case {
 	name: string;

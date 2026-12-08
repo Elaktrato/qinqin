@@ -2,7 +2,7 @@
 // /api/drills/conjugation/words in chunks of 500. The server conjugates; this reads its answer defensively (an
 // entry or a form it cannot read is left out).
 
-import type { api as apiFn } from '$lib/api/client';
+import type { api as apiFn } from '#lib/api/client.ts';
 
 type Api = typeof apiFn;
 

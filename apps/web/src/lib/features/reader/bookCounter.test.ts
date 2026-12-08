@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { SegmentMatch } from '$lib/api/types';
+import type { SegmentMatch } from '#lib/api/types.ts';
 import { createBookCounter } from './bookCounter';
 import type { Run } from './paragraphText';
 

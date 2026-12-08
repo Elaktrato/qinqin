@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { installCatalogue, resetCatalogue } from '$lib/i18n';
-import en from '$lib/i18n/messages/en.json';
-import { pseudoCatalogue } from '$lib/i18n/pseudo';
+import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
+import en from '#lib/i18n/messages/en.json';
+import { pseudoCatalogue } from '#lib/i18n/pseudo.ts';
 import { intervalParts, longInterval, shortInterval } from './intervalText';
 
 const fixture = JSON.parse(

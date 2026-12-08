@@ -20,7 +20,7 @@ test('the card back folds the slang meaning behind a button', async ({ page, lea
 	await useWorkspace(page, learner, 'zh');
 	await addCards(learner, 'zh', [{ kind: 'vocab', written: '鸡' }]);
 	await page.goto('/study');
-	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: 'Start studying' }).click();
+	await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: /^Start · / }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 	await page.getByRole('button', { name: 'Show answer' }).click();
 
@@ -75,14 +75,14 @@ test('the word page shows every meaning, the slang one last and marked', async (
 // shout" (hè); 三's surname line comes after "three" on its card.
 test('a Starter word shows only its pinned reading, surname lines last', async ({ page, learner }) => {
 	await useWorkspace(page, learner, 'zh');
-	await page.goto('/settings?tab=study');
+	await page.goto('/settings?tab=studymore');
 	const add = page.getByTestId('starter-add');
 	await add.getByRole('button', { name: 'Add the Starter words to my decks' }).click();
 	await expect(add.getByRole('status')).toContainText(/Added \d+ Starter words?\./);
 
 	// The copy's deck page studies that deck.
 	await add.getByRole('link', { name: 'Open my copy' }).click();
-	await page.getByRole('button', { name: 'Study', exact: true }).click();
+	await page.getByRole('button', { name: 'Study this deck' }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 	const seen: string[] = [];
 	for (let i = 0; i < 6 && seen.length < 2; i++) {

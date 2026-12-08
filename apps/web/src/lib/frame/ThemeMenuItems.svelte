@@ -6,10 +6,10 @@
 	// row, keeping an offered accent; a failed save is reported through
 	// onerror (the caller shows it outside the closed popup). Moved from the
 	// retired ThemeSwitch (#98).
-	import { t } from '$lib/i18n';
-	import MenuItem from '$lib/ui/MenuItem.svelte';
-	import { type ThemeStore } from '$lib/theme/store.svelte';
-	import { useApp } from '$lib/context/context';
+	import { t } from '#lib/i18n/index.ts';
+	import MenuItem from '#lib/ui/MenuItem.svelte';
+	import { type ThemeStore } from '#lib/theme/store.svelte.ts';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	let {

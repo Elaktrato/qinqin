@@ -3,21 +3,21 @@
 // and, on the Week tab only, the language's character universe. Failures
 // of the activity request leave the local rows (offline).
 
-import type { Session } from '$lib/context/session.svelte';
-import { errorText } from '$lib/api/apiErrors';
+import type { Session } from '#lib/context/session.svelte.ts';
+import { errorText } from '#lib/api/apiErrors.ts';
 import { fetchActivity, type ActivitySource } from '../api/stats';
 import { t } from '../i18n';
 import type { GoalsRow } from '../goals/goals';
-import { usesHan } from '$lib/languages';
+import { usesHan } from '#lib/languages/index.ts';
 import { loadCharacterMapData, withLegacyWritten } from '../stats/characterMap';
-import { contextForData } from '$lib/studycore/currentContext';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { GENERAL_DECK_ID } from '$lib/studycore/types';
-import { activeWeights } from '$lib/studycore/readModel';
-import { vacationRuns } from '$lib/studycore/vacation';
+import { contextForData } from '#lib/studycore/currentContext.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+import { activeWeights } from '#lib/studycore/readModel.ts';
+import { vacationRuns } from '#lib/studycore/vacation.ts';
 import { addDays } from '../time/studyDay';
 import type { CharRow } from '../api/types';
-import type { StudyCard } from '$lib/studycore/types';
+import type { StudyCard } from '#lib/studycore/types.ts';
 import { charactersLearned, timelinesFor, wordsReachingMature, type Timelines } from './replay';
 import { weekCutoffs, weekSummary, type Pair, type WeekSummary } from './summary';
 import { previousWeek } from './week';

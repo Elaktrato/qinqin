@@ -2,7 +2,7 @@
   "version": 1,
   "rule": "scheduler/vacation-schedule",
   "generator": "scripts/contracts/gen-scheduler-fixtures.mjs",
-  "tsFsrs": "5.4.2",
+  "tsFsrs": "6.0.1",
   "parameters": "ts-fsrs default parameters, short-term on, fuzz off",
   "cases": [
     {

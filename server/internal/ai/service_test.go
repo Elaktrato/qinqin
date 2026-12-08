@@ -1,8 +1,12 @@
 package ai
 
 import (
+	"bytes"
 	"context"
 	"errors"
+	"log"
+	"os"
+	"strings"
 	"testing"
 	"time"
 
@@ -182,6 +186,41 @@ func TestForUnknownCustomGone(t *testing.T) {
 	}
 	if _, err := svc.Selection.Active(ctx, 1); !errors.Is(err, ErrNoSelection) {
 		t.Errorf("selection after delete = %v, want cleared", err)
+	}
+}
+
+// A dangling selection that cannot be cleared still reads as no key (the
+// next call tries again), and the failure is logged (#408).
+func TestDanglingSelectionClearFailureIsLogged(t *testing.T) {
+	var logs bytes.Buffer
+	log.SetOutput(&logs)
+	t.Cleanup(func() { log.SetOutput(os.Stderr) })
+	ctx := context.Background()
+	svc, keys := newTestService(t, nil)
+	sp, err := svc.Registry.Custom.Create(ctx, 1, CustomInput{Name: "Local", BaseURL: "https://llm.example.com/v1", DefaultModel: "m", KeyRequired: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := keys.Put(ctx, 1, sp.ID, "sk-fake-custom-key-0001", "m", PutOptions{}); err != nil {
+		t.Fatal(err)
+	}
+	if err := svc.Selection.SetActive(ctx, 1, sp.ID); err != nil {
+		t.Fatal(err)
+	}
+	if err := svc.Registry.Custom.Delete(ctx, sp.ID); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := svc.Selection.DB.Exec(`CREATE TRIGGER boom BEFORE DELETE ON ai_selection BEGIN SELECT RAISE(ABORT, 'selection down'); END`); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, _, err := svc.For(ctx, 1); !errors.Is(err, ErrNoKey) {
+		t.Errorf("For = %v, want ErrNoKey", err)
+	}
+	if st, err := svc.Status(ctx, 1); err != nil || st.Reason != "no_selection" {
+		t.Errorf("Status = %+v %v, want no_selection", st, err)
+	}
+	if n := strings.Count(logs.String(), "selection down"); n != 2 {
+		t.Errorf("logged %d failed clears, want 2:\n%s", n, logs.String())
 	}
 }
 

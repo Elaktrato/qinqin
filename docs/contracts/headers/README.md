@@ -46,8 +46,8 @@ frame-ancestors 'none'; base-uri 'none'; form-action 'none'; sandbox`) unless a 
 
 `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`,
 `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin` (CORS requests such as the
-add-on's are not affected) and a `Permissions-Policy` that allows only the camera, the screen wake lock, the
-clipboard, the share sheet, full screen and passkeys, each only to the app's own origin.
+add-on's are not affected) and a `Permissions-Policy` that allows only the camera, the microphone (speaking
+practice, #213), the screen wake lock, the clipboard, the share sheet, full screen and passkeys, each only to the app's own origin.
 
 **HSTS:** `Strict-Transport-Security: max-age=31536000` on every response when `QINQIN_PUBLIC_URL` is an `https`
 address (owner decision); never otherwise, so a plain-HTTP home server is unaffected. No `includeSubDomains`, no

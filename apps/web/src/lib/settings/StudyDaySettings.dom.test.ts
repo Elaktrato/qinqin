@@ -1,16 +1,16 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/time/zone', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/time/zone')>()),
+vi.mock('#lib/time/zone.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/time/zone.ts')>()),
 	browserZone: vi.fn()
 }));
 
-import { ApiError } from '$lib/api/client';
-import { studyDay } from '$lib/time/studyDay';
-import * as zone from '$lib/time/zone';
-import { testContext, type TestContext } from '$lib/testing/context';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { ApiError } from '#lib/api/client.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
+import * as zone from '#lib/time/zone.ts';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import StudyDaySettings from './StudyDaySettings.svelte';
 
 let ctx: TestContext;
@@ -98,10 +98,10 @@ describe('StudyDaySettings', () => {
 		expect(options).toEqual(['Europe/Berlin']);
 	});
 
-	it('has one primary action; the search and zone are Field and Select underlines', async () => {
+	it('has no primary of its own (the Study screen’s is the goal’s Save); the search and zone are Field and Select underlines', async () => {
 		setup([{ zone: 'Europe/Berlin', from: null }], 'Europe/Berlin');
-		expect(primaryActions(document.body)).toHaveLength(1);
-		expect(screen.getByRole('button', { name: 'Change time zone' }).className).toContain('primary');
+		expect(primaryActions(document.body)).toHaveLength(0);
+		expect(screen.getByRole('button', { name: 'Change time zone' }).className).toContain('secondary');
 		expect(screen.getByRole('searchbox', { name: 'Search time zones' }).closest('.field')).toBeTruthy();
 		expect(screen.getByLabelText('Time zone').closest('.field')).toBeTruthy();
 	});

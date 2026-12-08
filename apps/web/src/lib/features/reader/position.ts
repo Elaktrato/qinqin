@@ -1,5 +1,5 @@
 // A book's reading position is stored server-side as "<chapter>:<paragraph>".
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 
 export interface Position {
 	chapter: number;

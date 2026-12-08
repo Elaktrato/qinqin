@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createAppContext, type AppContext } from '$lib/context/app.svelte';
-import { fakeDeps } from '$lib/testing/context';
+import { createAppContext, type AppContext } from '#lib/context/app.svelte.ts';
+import { fakeDeps } from '#lib/testing/context.ts';
 
 const user = (id: number) => ({ id, username: `u${id}`, admin: false, email: null, emailVerified: false, mustChangePassword: false, createdAt: 't' });
 

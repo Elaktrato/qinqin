@@ -64,7 +64,7 @@ describe('Field', () => {
 
 	it('is an underline, not a box; the accent line marks focus', () => {
 		const css = source.slice(source.indexOf('<style>'));
-		expect(css).toMatch(/border-bottom: 1px solid var\(--line\)/);
+		expect(css).toMatch(/border-bottom: var\(--outline-width\) solid var\(--line\)/);
 		expect(css).toMatch(/:focus[^{]*\{[^}]*box-shadow: 0 1px 0 0 var\(--accent\)/);
 		expect(css).toMatch(/color: var\(--readable-bad\)/);
 		expect(css).toMatch(/var\(--bad\)/);

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "rule": "anki-import/event-ids",
+  "note": "The id of the review event an Anki revlog row becomes: a ULID whose 48-bit time is the revlog id (milliseconds) and whose 80 random bits are the first 10 bytes of SHA-256 of \"qinqin-anki-review\\u0000<userId>\\u0000<workspaceId>\\u0000<note guid>\\u0000<template ord>\\u0000<revlog id>\" (decimal numbers, UTF-8). The same row imported again gives the same id, so the event store keeps it once.",
+  "cases": [
+    {
+      "name": "a review",
+      "userId": 7,
+      "workspaceId": 12,
+      "guid": "f8Kq2#zP",
+      "ord": 0,
+      "revlogId": 1768035600000,
+      "id": "01KEKJ4HM06QCAXPHKG81EN2B3"
+    },
+    {
+      "name": "another template of the note: another id",
+      "userId": 7,
+      "workspaceId": 12,
+      "guid": "f8Kq2#zP",
+      "ord": 1,
+      "revlogId": 1768035600000,
+      "id": "01KEKJ4HM01QXBKTZ495CEEYBV"
+    },
+    {
+      "name": "another user: another id",
+      "userId": 8,
+      "workspaceId": 12,
+      "guid": "f8Kq2#zP",
+      "ord": 0,
+      "revlogId": 1768035600000,
+      "id": "01KEKJ4HM0VKGF9S5P3KW189T0"
+    },
+    {
+      "name": "another workspace and a guid outside ASCII",
+      "userId": 7,
+      "workspaceId": 13,
+      "guid": "学习",
+      "ord": 0,
+      "revlogId": 1768122000000,
+      "id": "01KEP4H8M04FW57V3CGA0FNH80"
+    },
+    {
+      "name": "the next millisecond",
+      "userId": 7,
+      "workspaceId": 12,
+      "guid": "f8Kq2#zP",
+      "ord": 0,
+      "revlogId": 1768035600001,
+      "id": "01KEKJ4HM1797M72YBYFNJ6ESZ"
+    }
+  ]
+}

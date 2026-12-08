@@ -1,15 +1,15 @@
-import { EventLog } from '$lib/events';
+import { EventLog } from '#lib/events/index.ts';
 import type { MockInstance } from 'vitest';
 import { cleanup, render, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
-vi.mock('$lib/api/search', () => ({ search: vi.fn(() => Promise.resolve([])) }));
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(() => Promise.resolve([])) }));
+vi.mock('#lib/api/search.ts', () => ({ search: vi.fn(() => Promise.resolve([])) }));
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(() => Promise.resolve([])) }));
 
-import { setUrl } from '$lib/testing/appState.svelte';
-import { testContext } from '$lib/testing/context';
+import { setUrl } from '#lib/testing/appState.svelte.ts';
+import { testContext } from '#lib/testing/context.ts';
 import Login from '../../routes/login/+page.svelte';
 import Register from '../../routes/register/+page.svelte';
 import Search from '../../routes/search/+page.svelte';
@@ -30,10 +30,10 @@ afterEach(() => {
 describe('per-route document titles', () => {
 	for (const [name, component, title] of [
 		['login', Login, 'Sign in · qinqin'],
-		['register', Register, 'Create account · qinqin'],
+		['register', Register, 'Create your account · qinqin'],
 		['search', Search, 'Search · qinqin'],
 		['sources', Sources, 'Sources · qinqin'],
-		['settings', Settings, 'Workspaces · Settings · qinqin'],
+		['settings', Settings, 'Settings · qinqin'],
 		['home', Home, 'qinqin']
 	] as const) {
 		it(`${name} sets "${title}"`, async () => {

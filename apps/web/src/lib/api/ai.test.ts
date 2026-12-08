@@ -74,7 +74,7 @@ describe('ai api client', () => {
 			method: 'PATCH',
 			body: { vision: false }
 		});
-		await deleteCustomProvider('custom-abc');
-		expect(mocked).toHaveBeenLastCalledWith('/api/ai/custom-providers/custom-abc', { method: 'DELETE' });
+		await deleteCustomProvider('custom-abc', { currentPassword: 'pw' });
+		expect(mocked).toHaveBeenLastCalledWith('/api/ai/custom-providers/custom-abc', { method: 'DELETE', body: { currentPassword: 'pw' } });
 	});
 });

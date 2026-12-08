@@ -1,4 +1,4 @@
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 
 /**
  * resultCountText is the status line of a source search: the number of

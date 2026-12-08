@@ -2,7 +2,7 @@
 // history list and the week's items. Pure.
 // Rule and fixtures: docs/contracts/milestones/ (show-plan.json).
 
-import { addDays, isDay, type StudyDay } from '$lib/time/studyDay';
+import { addDays, isDay, type StudyDay } from '#lib/time/studyDay.ts';
 import { compareIds, parseMilestoneId } from './catalogue';
 import type { Reached } from './reached';
 import type { SeenMilestone } from './seen';

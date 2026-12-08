@@ -1,8 +1,8 @@
 // Pure helpers behind the journal editor and review views.
 
-import { t } from '$lib/i18n';
-import { formatNumber } from '$lib/i18n/format';
-import { ApiError } from '$lib/api/client';
+import { t } from '#lib/i18n/index.ts';
+import { formatNumber } from '#lib/i18n/format.ts';
+import { ApiError } from '#lib/api/client.ts';
 import { MAX_REVIEW_CHARS } from './entryDraft';
 import type { Anchoring } from './anchor';
 import type { Annotation } from './types';

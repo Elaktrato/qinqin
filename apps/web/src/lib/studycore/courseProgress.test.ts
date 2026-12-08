@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import deriveFixture from '../../../../../docs/contracts/courses/derive.json';
 import changesFixture from '../../../../../docs/contracts/courses/changes.json';
-import type { StudyEvent } from '$lib/events';
-import { coursePayload, type CoursePayload } from '$lib/events/eventPayloads';
+import type { StudyEvent } from '#lib/events/index.ts';
+import { coursePayload, type CoursePayload } from '#lib/events/eventPayloads.ts';
 import { COURSE_EVENT, deriveCourseState, parseCourseEvent, type DeriveCourse } from './courseProgress';
 import { historyOf } from './readModel';
 

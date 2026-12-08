@@ -98,7 +98,7 @@ func mapOpenAIError(kind, provider string, status int, body []byte, h http.Heade
 			Type string `json:"type"`
 		} `json:"error"`
 	}
-	_ = json.Unmarshal(body, &parsed)
+	note := errorBodyNote(body, json.Unmarshal(body, &parsed))
 	code, _ := parsed.Error.Code.(string)
 	var err error
 	switch {
@@ -119,8 +119,18 @@ func mapOpenAIError(kind, provider string, status int, body []byte, h http.Heade
 	default: // 3xx (never followed), other 4xx
 		err = ErrBadRequest
 	}
-	log.Printf("ai: %s provider=%s status=%d code=%s", kind, provider, status, Code(err))
+	log.Printf("ai: %s provider=%s status=%d code=%s%s", kind, provider, status, Code(err), note)
 	return err
+}
+
+// errorBodyNote marks the log line of an error answer whose body could not
+// be read as JSON (a proxy's HTML page, say): the error then maps by the
+// status alone. The body itself is never logged (#408).
+func errorBodyNote(body []byte, err error) string {
+	if err == nil || len(bytes.TrimSpace(body)) == 0 {
+		return ""
+	}
+	return " body=not_json"
 }
 
 // maxRetryAfter caps what a provider may ask us to tell the learner to wait.

@@ -2,7 +2,7 @@
 // contract (docs/contracts/reminders/README.md "Push: routes") become plain messages from the catalogue.
 
 import { api as defaultApi, ApiError } from '../api/client';
-import type { MessageKey } from '$lib/i18n';
+import type { MessageKey } from '#lib/i18n/index.ts';
 
 export type TestChannel = 'email' | 'push';
 

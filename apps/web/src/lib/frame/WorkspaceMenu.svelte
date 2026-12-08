@@ -4,14 +4,14 @@
 	// language and name, a check on the current one (radio items) — and
 	// "Manage workspaces" (Settings → Workspaces, where new ones are made).
 	// The menu behaviour is lib/ui Menu's.
-	import { t } from '$lib/i18n';
-	import Flag from '$lib/components/Flag.svelte';
-	import WorkspaceLabel from '$lib/workspace/WorkspaceLabel.svelte';
-	import { workspaceDisplay } from '$lib/languages';
-	import Icon from '$lib/ui/Icon.svelte';
-	import Menu from '$lib/ui/Menu.svelte';
-	import MenuItem from '$lib/ui/MenuItem.svelte';
-	import { useSession } from '$lib/context/context';
+	import { t } from '#lib/i18n/index.ts';
+	import Flag from '#lib/components/Flag.svelte';
+	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
+	import { workspaceDisplay } from '#lib/languages/index.ts';
+	import Icon from '#lib/ui/Icon.svelte';
+	import Menu from '#lib/ui/Menu.svelte';
+	import MenuItem from '#lib/ui/MenuItem.svelte';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	let { align = 'end', direction = 'down' }: { align?: 'start' | 'end'; direction?: 'down' | 'up' } = $props();

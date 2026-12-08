@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "rule": "pitch/morae",
+ "note": "How a kana reading is split into morae (Go pitch.Morae, web lib/pitch/pitch.ts morae). A reading is hiragana U+3041-U+3096, katakana U+30A1-U+30FA and the long-vowel mark U+30FC only. A small ya, yu, yo, wa or small vowel (ぁぃぅぇぉゃゅょゎ ァィゥェォャュョヮ) joins the mora before it; at the start of a reading it is a mora of its own. っ/ッ, ん/ン, ー and the small ヵ, ヶ, ゕ, ゖ are a mora each. key is the reading's lookup key: katakana U+30A1-U+30F6 turned into hiragana, everything else kept.",
+ "cases": [
+  { "reading": "はし", "morae": ["は", "し"], "key": "はし" },
+  { "reading": "きょう", "morae": ["きょ", "う"], "key": "きょう" },
+  { "reading": "がっこう", "morae": ["が", "っ", "こ", "う"], "key": "がっこう" },
+  { "reading": "しんぶん", "morae": ["し", "ん", "ぶ", "ん"], "key": "しんぶん" },
+  { "reading": "コーヒー", "morae": ["コ", "ー", "ヒ", "ー"], "key": "こーひー" },
+  { "reading": "ティーシャツ", "morae": ["ティ", "ー", "シャ", "ツ"], "key": "てぃーしゃつ" },
+  { "reading": "ヴァイオリン", "morae": ["ヴァ", "イ", "オ", "リ", "ン"], "key": "ゔぁいおりん" },
+  { "reading": "ヷイン", "morae": ["ヷ", "イ", "ン"], "key": "ヷいん" },
+  { "reading": "ゃあ", "morae": ["ゃ", "あ"], "key": "ゃあ" },
+  { "reading": "いっかげつ", "morae": ["い", "っ", "か", "げ", "つ"], "key": "いっかげつ" },
+  { "reading": "ヶ", "morae": ["ヶ"], "key": "ゖ" },
+  { "reading": "くゎし", "morae": ["くゎ", "し"], "key": "くゎし" }
+ ],
+ "invalid": ["", "ボージョレ・ヌーボー", "hashi", "橋", "は し", "はし\n", "ゝ"]
+}

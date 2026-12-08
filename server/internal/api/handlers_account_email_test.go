@@ -70,6 +70,12 @@ func TestAccountEmailFollowsThePolicy(t *testing.T) {
 		t.Errorf("clear under required = %d %s", st, e.Error)
 	}
 	setAuthSetting(t, sqlDB, "email_policy", "optional")
+	// a confirmed address needs the old mailbox's consent, which this
+	// server (no mail) cannot ask (#378)
+	if st, e := put(bob, map[string]any{"email": nil, "currentPassword": pw}); st != 409 || e.Error != "mail_unavailable" {
+		t.Errorf("clear a confirmed address without mail = %d %s", st, e.Error)
+	}
+	sqlDB.Exec(`UPDATE users SET email_verified_at = NULL WHERE username = 'bobby'`)
 	if st, _ := put(bob, map[string]any{"email": nil, "currentPassword": pw}); st != 200 {
 		t.Errorf("clear under optional = %d", st)
 	}

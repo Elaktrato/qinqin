@@ -28,8 +28,8 @@ async function dictationSetup(learner: Learner, page: Page): Promise<void> {
 async function start(page: Page): Promise<void> {
 	await page.goto('/study');
 	const modal = page.getByRole('dialog', { name: 'Study' });
-	await expect(modal.getByRole('checkbox', { name: 'Dictation' })).toBeChecked();
-	await modal.getByRole('button', { name: 'Start studying' }).click();
+	await expect(modal.getByRole('switch', { name: /^Dictation/ })).toBeChecked();
+	await modal.getByRole('button', { name: /^Start · / }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 }
 

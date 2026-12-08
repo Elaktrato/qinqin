@@ -161,7 +161,7 @@ func (s *Server) serve(c net.Conn) {
 		<-s.done
 		return
 	}
-	cfg := &tls.Config{Certificates: []tls.Certificate{s.cert}, MinVersion: tls.VersionTLS12}
+	cfg := &tls.Config{Certificates: []tls.Certificate{s.cert}, MinVersion: tls.VersionTLS13} // qinqin is both ends (#422)
 	if s.opt.ImplicitTLS {
 		c = tls.Server(c, cfg)
 	}

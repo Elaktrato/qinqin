@@ -1,13 +1,14 @@
 {
  "version": 1,
  "rule": "sync/push-result",
- "_doc": "POST /api/sync/push as built (server/internal/sync/sync.go Push, api/handlers_sync.go handleSyncPush), re-derived from the code, plus item 4's typed counting. Each case runs on a fresh server: user alice with workspace $ws, bob with $bobWs, setup rows are stored first with their stamps. A 200 answer is JSON with exactly keys (every one always present); json is the whole body. Other statuses: text is the whole plain-text body (http.Error appends a newline), textPrefix its start, json a JSON body. stored: what must hold afterwards (events: count of alice's events; rows: alice's live keyed row keys besides the setup rows; cards: alice's live typed card ids; rowsValue: stored data by key; cardVersionUnchanged: the setup card kept its version). \"$string:n\" is a JSON string of n 'x' characters; \"$jsonPadded:n\" a valid JSON body of n bytes. Decoded by server/internal/sync and api contract_push_test.go (B5) and the web's PushResult (C2).",
+ "_doc": "POST /api/sync/push as built (server/internal/sync/sync.go Push, api/handlers_sync.go handleSyncPush), re-derived from the code, plus item 4's typed counting and the skipped list (contract 158, #455). Each case runs on a fresh server: user alice with workspace $ws, bob with $bobWs, setup rows are stored first with their stamps. A 200 answer is JSON with exactly keys (every one always present); json is the whole body. Other statuses: text is the whole plain-text body (http.Error appends a newline), textPrefix its start, json a JSON body. stored: what must hold afterwards (events: count of alice's events; rows: alice's live keyed row keys besides the setup rows; cards: alice's live typed card ids; rowsValue: stored data by key; cardVersionUnchanged: the setup card kept its version). \"$string:n\" is a JSON string of n 'x' characters; \"$jsonPadded:n\" a valid JSON body of n bytes. Decoded by server/internal/sync and api contract_push_test.go (B5) and the web's PushResult (C2).",
  "keys": [
   "eventsAccepted",
   "eventDuplicates",
   "dataAccepted",
   "dataSkipped",
-  "dataRefused"
+  "dataRefused",
+  "skipped"
  ],
  "limits": {
   "bodyBytes": 8388608,
@@ -64,7 +65,8 @@
      "eventDuplicates": 0,
      "dataAccepted": 2,
      "dataSkipped": 0,
-     "dataRefused": 0
+     "dataRefused": 0,
+     "skipped": []
     }
    },
    "stored": {
@@ -118,7 +120,8 @@
      "eventDuplicates": 1,
      "dataAccepted": 0,
      "dataSkipped": 0,
-     "dataRefused": 0
+     "dataRefused": 0,
+     "skipped": []
     }
    }
   },
@@ -155,7 +158,13 @@
      "eventDuplicates": 0,
      "dataAccepted": 0,
      "dataSkipped": 1,
-     "dataRefused": 0
+     "dataRefused": 0,
+     "skipped": [
+      {
+       "collection": "rows",
+       "id": "notecfg"
+      }
+     ]
     }
    },
    "stored": {
@@ -199,7 +208,8 @@
      "eventDuplicates": 0,
      "dataAccepted": 1,
      "dataSkipped": 0,
-     "dataRefused": 0
+     "dataRefused": 0,
+     "skipped": []
     }
    },
    "stored": {
@@ -232,7 +242,13 @@
      "eventDuplicates": 0,
      "dataAccepted": 0,
      "dataSkipped": 1,
-     "dataRefused": 0
+     "dataRefused": 0,
+     "skipped": [
+      {
+       "collection": "rows",
+       "id": "note:999"
+      }
+     ]
     }
    }
   },
@@ -287,12 +303,78 @@
      "eventDuplicates": 0,
      "dataAccepted": 1,
      "dataSkipped": 0,
-     "dataRefused": 0
+     "dataRefused": 0,
+     "skipped": []
     }
    },
    "stored": {
     "cardVersionUnchanged": true
    }
+  },
+  {
+   "name": "an older typed card than the stored one is skipped and named in skipped (#455)",
+   "setup": {
+    "cards": [
+     {
+      "workspaceId": "$ws",
+      "id": "c-vocab-1201",
+      "kind": "vocab",
+      "entryId": 1201,
+      "written": null,
+      "entryKind": null,
+      "sentenceId": null,
+      "skipKinds": [],
+      "deckIds": [
+       "general"
+      ],
+      "createdAt": "2026-11-10T08:00:00Z",
+      "extra": {},
+      "updatedAt": "2026-11-12T10:00:00Z",
+      "deletedAt": null
+     }
+    ]
+   },
+   "body": {
+    "cards": [
+     {
+      "workspaceId": "$ws",
+      "id": "c-vocab-1201",
+      "kind": "vocab",
+      "entryId": 1201,
+      "written": null,
+      "entryKind": null,
+      "sentenceId": null,
+      "skipKinds": [],
+      "deckIds": [
+       "other"
+      ],
+      "createdAt": "2026-11-10T08:00:00Z",
+      "extra": {},
+      "updatedAt": "2026-11-01T00:00:00Z",
+      "deletedAt": null
+     }
+    ]
+   },
+   "expect": {
+    "status": 200,
+    "json": {
+     "eventsAccepted": 0,
+     "eventDuplicates": 0,
+     "dataAccepted": 0,
+     "dataSkipped": 1,
+     "dataRefused": 0,
+     "skipped": [
+      {
+       "collection": "cards",
+       "id": "c-vocab-1201"
+      }
+     ]
+    }
+   },
+   "stored": {
+    "cardVersionUnchanged": true
+   },
+   "note": "skipped names each row counted in dataSkipped: a typed row by its collection and id, a keyed row as collection \"rows\" and its key (contract 158). An offline flush merges the rows it names again."
   },
   {
    "name": "a row of a key no family accepts is refused alone; the rest applies",
@@ -333,7 +415,8 @@
      "eventDuplicates": 0,
      "dataAccepted": 1,
      "dataSkipped": 0,
-     "dataRefused": 1
+     "dataRefused": 1,
+     "skipped": []
     }
    },
    "stored": {
@@ -382,7 +465,8 @@
      "eventDuplicates": 0,
      "dataAccepted": 1,
      "dataSkipped": 0,
-     "dataRefused": 1
+     "dataRefused": 1,
+     "skipped": []
     }
    },
    "stored": {
@@ -427,7 +511,8 @@
      "eventDuplicates": 0,
      "dataAccepted": 1,
      "dataSkipped": 0,
-     "dataRefused": 1
+     "dataRefused": 1,
+     "skipped": []
     }
    },
    "stored": {

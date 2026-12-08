@@ -1,11 +1,12 @@
 package api
 
 import (
-	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
 	"sync"
 	"time"
+
+	"qinqin/internal/randx"
 )
 
 // Download tickets: a browser navigation cannot send the bearer token, so a
@@ -42,11 +43,7 @@ func (ts *ticketStore) issue(userID int64, kind string, ttl time.Duration, now t
 
 // issueExtra is issue with a payload that consumeExtra hands back.
 func (ts *ticketStore) issueExtra(userID int64, kind string, ttl time.Duration, now time.Time, extra string) string {
-	var b [16]byte
-	if _, err := rand.Read(b[:]); err != nil {
-		panic("api: no randomness: " + err.Error())
-	}
-	token := hex.EncodeToString(b[:])
+	token := randx.Hex(16)
 	ts.mu.Lock()
 	defer ts.mu.Unlock()
 	for k, t := range ts.m {

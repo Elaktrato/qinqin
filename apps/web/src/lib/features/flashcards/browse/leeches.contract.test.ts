@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../../../docs/contracts/study/leeches.json';
-import type { StudyCard } from '$lib/studycore/types';
+import type { StudyCard } from '#lib/studycore/types.ts';
 import { makeRow, type BrowseRow } from './browseRows';
 import { FILTERS, filterRows, parseQuery, writeQuery, type QueryEnv } from './query';
 

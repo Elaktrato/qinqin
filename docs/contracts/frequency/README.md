@@ -121,6 +121,9 @@ mastery map, writing companion planning) show the old snapshot until the card is
 
 Both answers are shared data (no per-user overlay); the service worker does not cache them.
 
+The answers of the three routes, as a live server gives them: `api.json` (#419; Go:
+`server/internal/api/contract_dictionary_test.go`; web: `apps/web/src/lib/api/frequency.contract.test.ts`).
+
 ## Derivation
 
 `starter-deck-ids.json` was derived with a throwaway Python script independent of the web code (NFC,

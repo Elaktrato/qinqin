@@ -16,7 +16,7 @@ test('tone colours show on a word page and switch off in Settings', async ({ pag
 	// The pinyin still reads as the same text.
 	await expect(page.getByLabel('Readings')).toContainText('nǐ hǎo');
 
-	await page.goto('/settings?tab=study');
+	await page.goto('/settings?tab=aids');
 	const saved = page.waitForResponse((r) => r.request().method() === 'PUT' && /\/api\/workspaces\/\d+$/.test(r.url()));
 	await page.getByRole('checkbox', { name: 'Tone colours' }).uncheck();
 	const response = await saved;
@@ -31,7 +31,7 @@ test('tone colours show on a word page and switch off in Settings', async ({ pag
 	await expect(page.locator('.syl')).toHaveCount(0);
 
 	// The choice survives a reload: the switch is read back from the server.
-	await page.goto('/settings?tab=study');
+	await page.goto('/settings?tab=aids');
 	await expect(page.getByRole('checkbox', { name: 'Tone colours' })).not.toBeChecked();
 	await expect(page.getByRole('checkbox', { name: 'Pictures' })).toBeChecked();
 });

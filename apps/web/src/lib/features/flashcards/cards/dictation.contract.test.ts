@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../../../docs/contracts/cards/dictation.json';
-import { SPEECH_RATE } from '$lib/native/speech';
+import { SPEECH_RATE } from '#lib/native/speech.ts';
 import type { HintEntry } from '../face/hints';
 import {
 	DICTATION_SLOW,

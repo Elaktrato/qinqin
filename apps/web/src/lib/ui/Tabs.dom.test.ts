@@ -63,10 +63,11 @@ describe('Tabs (routes)', () => {
 });
 
 describe('Tabs look', () => {
-	it('selected: strong text with a 2px accent underline; others readable-muted', () => {
+	it('selected: accent text at 700 with a 2.5px accent underline; others readable-muted (v0.11.0 design §5)', () => {
 		const css = source.slice(source.indexOf('<style>'));
-		expect(css).toMatch(/\[aria-selected='true'\][^{]*\{[^}]*color: var\(--text\)/);
-		expect(css).toMatch(/height: 2px;[^}]*background: var\(--accent\)|background: var\(--accent\);[^}]*height: 2px/);
+		expect(css).toMatch(/\[aria-selected='true'\][^{]*\{[^}]*color: var\(--reading-accent\);[^}]*font-weight: var\(--weight-bold\)/);
+		expect(css).toMatch(/height: 2\.5px;[^}]*background: var\(--accent\)/);
+		expect(css).toMatch(/min-height: var\(--hit\)/);
 		expect(css).toMatch(/color: var\(--readable-muted\)/);
 		expect(css).toMatch(/@media \(forced-colors: active\)/);
 	});

@@ -1,18 +1,18 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/defaults', () => ({
+vi.mock('#lib/api/defaults.ts', () => ({
 	getDefaults: vi.fn(),
 	putDefaults: vi.fn(),
 	applyDefaults: vi.fn()
 }));
-vi.mock('$lib/api/languages', () => ({
+vi.mock('#lib/api/languages.ts', () => ({
 	listLanguages: vi.fn(async () => [{ code: 'zh', name: 'Chinese', installed: true, kind: 'code' }])
 }));
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(async () => []) }));
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(async () => []) }));
 
-import * as api from '$lib/api/defaults';
+import * as api from '#lib/api/defaults.ts';
 import DefaultsEditor from './DefaultsEditor.svelte';
 
 let ctx: TestContext = testContext();

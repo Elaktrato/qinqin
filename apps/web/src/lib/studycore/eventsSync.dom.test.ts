@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ALL_SENT_MS } from '$lib/pwa/offlineState.svelte';
-import { browserTimers } from '$lib/context/deps';
-import { testContext, type TestContext } from '$lib/testing/context';
+import { ALL_SENT_MS } from '#lib/pwa/offlineState.svelte.ts';
+import { browserTimers } from '#lib/context/deps.ts';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 
 let ctx: TestContext;
 
@@ -90,7 +90,7 @@ describe('review sync triggers', () => {
 		expect(ctx.app.offline.queued).toBe(0);
 	});
 
-	it('shows "All reviews sent." after a flush emptied a queue, for five seconds', async () => {
+	it('shows "Everything saved offline is sent." after a flush emptied a queue, for five seconds', async () => {
 		await ctx.session.outbox.recordReview(1, 'c1', 3);
 		vi.mocked(fetch).mockImplementation(async () => ok());
 		await ctx.session.outbox.flush();

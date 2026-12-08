@@ -74,6 +74,16 @@ var (
 		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "too_large", "The theme file is larger than 256 KiB."},
 		BadType:  Refusal{http.StatusBadRequest, "theme_invalid", "Not a theme file: choose a themes.json."},
 	}
+	// Anki is POST /api/import/anki/preview and POST /api/import/anki (#60):
+	// an Anki package (a zip) or a CSV or text export. Nothing of it is kept:
+	// it is read and removed, so no quota counts it.
+	Anki = Rule{
+		Name: "anki", Field: "file", MaxBytes: 128 << 20, Types: []Type{TypeZip, TypeText},
+		Fields: []string{"workspace", "mapping", "deck"},
+		Total:  TotalLarge, Idle: IdleWindow,
+		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "too_large", "The file is larger than 128 MiB. In Anki, export it without media, or a deck at a time."},
+		BadType:  Refusal{http.StatusUnsupportedMediaType, "anki_import_unsupported", "Choose an Anki package (.apkg, .colpkg) or a CSV or text export."},
+	}
 	// Backup is POST /api/account/restore: the body is the zip.
 	Backup = Rule{
 		Name: "backup", MaxBytes: 128 << 20, Types: []Type{TypeZip},
@@ -84,7 +94,9 @@ var (
 )
 
 // Rules lists every upload rule, in the contract's order.
-func Rules() []Rule { return []Rule{Pack, Dictionary, Epub, TextImport, Avatar, Photo, Backup, Theme} }
+func Rules() []Rule {
+	return []Rule{Pack, Dictionary, Epub, TextImport, Avatar, Photo, Backup, Theme, Anki}
+}
 
 // The archive limits by kind (docs/contracts/uploads/intake.json
 // "archives"). Each reader may hold its own lower caps on top.
@@ -93,4 +105,7 @@ var (
 	YomitanZip = ZipLimits{MaxEntries: 50_000, MaxEntry: 256 << 20, MaxTotal: 2 << 30, MaxRatio: 200}
 	EpubZip    = ZipLimits{MaxEntries: 2000, MaxEntry: 50 << 20, MaxTotal: 200 << 20, MaxRatio: 200}
 	BackupZip  = ZipLimits{MaxEntries: 10_000, MaxEntry: 64 << 20, MaxTotal: 2 << 30, MaxRatio: 200}
+	// AnkiZip: an Anki package; only its collection is read (at most
+	// 256 MiB), its media members are counted, never read.
+	AnkiZip = ZipLimits{MaxEntries: 100_000, MaxEntry: 512 << 20, MaxTotal: 4 << 30, MaxRatio: 200}
 )

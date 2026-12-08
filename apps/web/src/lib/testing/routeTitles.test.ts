@@ -24,9 +24,9 @@ describe('setsTitle', () => {
 });
 
 describe('featurePageImports', () => {
-	const index = `import APage from '$lib/features/a/APage.svelte';
-import BPage from '$lib/features/b/BPage.svelte';
-import W from '$lib/features/a/Widget.svelte';
+	const index = `import APage from '#lib/features/a/APage.svelte';
+import BPage from '#lib/features/b/BPage.svelte';
+import W from '#lib/features/a/Widget.svelte';
 export const coreFeatures = [
 	feature(A_ID, 'features.a.title', aDef, APage),
 	feature(B_ID, 'features.b.title', bDef, BPage)
@@ -36,7 +36,7 @@ export const coreFeatures = [
 		expect(featurePageImports(index)).toEqual(['features/a/APage.svelte', 'features/b/BPage.svelte']);
 	});
 
-	it('fails loudly when a page component has no $lib import', () => {
+	it('fails loudly when a page component has no #lib import', () => {
 		expect(() => featurePageImports("\tfeature(X_ID, 'x', xDef, Missing)")).toThrow(/Missing/);
 	});
 });

@@ -2,13 +2,14 @@
 
 Every file that reaches the server goes through one intake: the same size caps, type checks, archive rules and
 deadlines for every upload. This page lists them for administrators; the exact rules are the contract
-`docs/contracts/uploads/` ([source](https://github.com/Elaktrato/qinqin/tree/main/docs/contracts/uploads)).
+`docs/contracts/uploads/` ([source](https://github.com/Elaktrato/qinqin/tree/main/docs/contracts/uploads)). What each import accepts, from a
+user's point of view, is on [Import formats](Import-formats).
 
 ## What may be uploaded
 
 | Upload | Where | Largest file | Accepted content | Time allowed |
 |---|---|---|---|---|
-| Data pack or Yomitan dictionary | Settings → Data packs (admins) | 128 MiB | a zip | 30 minutes |
+| Data pack or Yomitan dictionary | Server admin → Packs | 128 MiB | a zip | 30 minutes |
 | Dictionary pack (older route) | `POST /api/admin/dictionaries` (admins) | 128 MiB | a zip | 30 minutes |
 | Book (epub) | Library → Upload | 20 MiB | an epub (a zip) | 5 minutes |
 | Your own text | Library → Import | 20 MiB | text (UTF-8, UTF-16, Shift_JIS, EUC-JP, GB18030, Big5), subtitles (srt, vtt, ass), an epub; a web page through the network guard | 5 minutes |

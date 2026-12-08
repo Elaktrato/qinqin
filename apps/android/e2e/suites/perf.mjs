@@ -7,7 +7,7 @@ import { statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { OUT, adb, sleep, waitFor } from '../lib.mjs';
 import { addBook, addCards, useLearner } from './common.mjs';
-import { calibrate, click, clickNamed, find, swipe, waitText, where, NAV } from '../page.mjs';
+import { barLink, calibrate, click, clickNamed, find, swipe, waitText, where, LOGO, NAV } from '../page.mjs';
 
 const WORDS = ['私', '学校', '行く', '飲む', '水', '本', '食べる', '読む'];
 const median = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
@@ -85,7 +85,7 @@ export async function run(ctx) {
 
 	await rec.step('perf: study card flip latency (click to second frame) over eight cards', async () => {
 		await ctx.cdp.eval("location.assign('/study')");
-		await clickNamed(ctx.cdp, 'Start studying', { timeout: 40_000 });
+		await clickNamed(ctx.cdp, 'Start · ', { timeout: 40_000 });
 		const flips = [];
 		for (let i = 0; i < WORDS.length; i++) {
 			await waitFor('the card', () => ctx.cdp.eval(`!!(${find.named('Show answer')})`), { timeout: 20_000, interval: 250 });
@@ -101,17 +101,18 @@ export async function run(ctx) {
 			flips.push(Math.round(ms));
 			await click(ctx.cdp, find.named('Good'));
 		}
-		await waitText(ctx.cdp, /Session complete/, { timeout: 20_000 });
+		await waitText(ctx.cdp, /Done for now/, { timeout: 20_000 });
 		perf.cardFlipMs = stats(flips);
 		perf.cardFlipSamples = flips;
 		return perf.cardFlipMs;
 	});
 
-	await rec.step('perf: five client-side route transitions through the bottom bar (click to second frame with content)', async () => {
+	await rec.step('perf: five client-side route transitions through the bottom bar and the logo (click to second frame with content)', async () => {
 		await ctx.cdp.eval("location.assign('/')");
 		await waitFor('Home', () => ctx.cdp.eval(`!!${NAV}`), { timeout: 30_000 });
 		await sleep(1500);
-		const hops = [['Decks', '/flashcards'], ['Reader', '/reader'], ['Search', '/search'], ['Home', '/'], ['Reader', '/reader']];
+		// The places of the bar (#356), and the logo for Home (Home is not in the bar).
+		const hops = [['Study', '/study'], ['Read', '/reader'], ['Dictionary', '/search'], ['Home', '/'], ['Read', '/reader']];
 		const times = {};
 		for (const [label, path] of hops) {
 			await ctx.cdp.eval(`(() => {
@@ -123,7 +124,7 @@ export async function run(ctx) {
 				};
 				requestAnimationFrame(tick);
 			})()`);
-			await click(ctx.cdp, find.named(label, 'nav[aria-label=Main] a'));
+			await click(ctx.cdp, label === 'Home' ? LOGO : barLink(label));
 			const t = await waitFor(`the transition to ${path}`, () => ctx.cdp.eval('window.__nav.t1 && window.__nav.t0 ? Math.round(window.__nav.t1 - window.__nav.t0) : null'), { timeout: 15_000, interval: 150 });
 			(times[`${label} (${path})`] ||= []).push(t);
 			await sleep(700);

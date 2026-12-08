@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "rule": "settings/workspace-order",
+ "key": "workspace-order",
+ "scope": "user-global",
+ "note": "The person's order of their workspaces (#398): the switcher sheet, the desktop menu, the side menu and Settings → Workspaces list them in it. order lists workspace ids (positive integers), each once. Applying it: the stored ids that still exist, in their order, then every other workspace in the server's order (a new one goes last). A move rewrites the whole order of the workspaces shown.",
+ "row": {"version": 1, "order": [12, 3, 7]},
+ "parse": [
+  {"name": "a version 1 row", "value": {"version": 1, "order": [12, 3, 7]}, "expect": [12, 3, 7]},
+  {"name": "no row", "value": null, "expect": []},
+  {"name": "not an object", "value": [3, 7], "expect": []},
+  {"name": "version missing", "value": {"order": [3, 7]}, "expect": []},
+  {"name": "version 0", "value": {"version": 0, "order": [3, 7]}, "expect": []},
+  {"name": "a newer version is read leniently", "value": {"version": 2, "order": [7, 3], "archived": [9]}, "expect": [7, 3]},
+  {"name": "order missing", "value": {"version": 1}, "expect": []},
+  {"name": "order not a list", "value": {"version": 1, "order": "3,7"}, "expect": []},
+  {
+   "name": "only positive integers count, the first of a duplicate wins",
+   "value": {"version": 1, "order": [7, "3", 0, -2, 1.5, null, 3, 7, 9007199254740993]},
+   "expect": [7, 3]
+  }
+ ],
+ "write": [
+  {"name": "on no row", "stored": null, "order": [7, 3], "expect": {"version": 1, "order": [7, 3]}},
+  {
+   "name": "unknown keys and a newer version are kept",
+   "stored": {"version": 2, "order": [3, 7], "archived": [9]},
+   "order": [7, 3],
+   "expect": {"version": 2, "order": [7, 3], "archived": [9]}
+  },
+  {"name": "a malformed row is replaced", "stored": [1], "order": [3], "expect": {"version": 1, "order": [3]}},
+  {"name": "the written order has each id once", "stored": {"version": 1}, "order": [3, 3, 7], "expect": {"version": 1, "order": [3, 7]}}
+ ],
+ "apply": [
+  {"name": "no order: the server's order", "workspaces": [3, 7, 12], "order": [], "expect": [3, 7, 12]},
+  {"name": "the stored order", "workspaces": [3, 7, 12], "order": [12, 3, 7], "expect": [12, 3, 7]},
+  {"name": "a new workspace goes last", "workspaces": [3, 7, 12, 15], "order": [12, 3, 7], "expect": [12, 3, 7, 15]},
+  {"name": "a deleted workspace is skipped", "workspaces": [3, 12], "order": [12, 7, 3], "expect": [12, 3]},
+  {"name": "a partial order: the rest after it in the server's order", "workspaces": [3, 7, 12, 15], "order": [15], "expect": [15, 3, 7, 12]}
+ ],
+ "move": [
+  {"name": "up", "workspaces": [3, 7, 12], "order": [], "id": 12, "direction": -1, "expect": [3, 12, 7]},
+  {"name": "down", "workspaces": [3, 7, 12], "order": [12, 3, 7], "id": 12, "direction": 1, "expect": [3, 12, 7]},
+  {"name": "the first cannot go up", "workspaces": [3, 7], "order": [], "id": 3, "direction": -1, "expect": [3, 7]},
+  {"name": "the last cannot go down", "workspaces": [3, 7], "order": [], "id": 7, "direction": 1, "expect": [3, 7]},
+  {"name": "an unknown id changes nothing", "workspaces": [3, 7], "order": [7, 3], "id": 9, "direction": 1, "expect": [7, 3]},
+  {"name": "ids of deleted workspaces are dropped by a move", "workspaces": [3, 7], "order": [9, 7, 3], "id": 3, "direction": -1, "expect": [3, 7]}
+ ],
+ "moveTo": [
+  {"name": "to the top", "workspaces": [3, 7, 12], "order": [], "id": 12, "index": 0, "expect": [12, 3, 7]},
+  {"name": "past the end is the end", "workspaces": [3, 7, 12], "order": [], "id": 3, "index": 9, "expect": [7, 12, 3]},
+  {"name": "before the start is the start", "workspaces": [3, 7, 12], "order": [], "id": 7, "index": -1, "expect": [7, 3, 12]}
+ ]
+}

@@ -2,11 +2,11 @@
 // deliberate: a licence is only ever shown "as stated by the pack", and
 // nothing here says or hints that a licence was checked or is fine.
 
-import type { InstalledPack, PackType, StagedPack, StagedTheme } from '$lib/api/packs';
-import type { CatalogueRow } from '$lib/api/packages';
-import type { UploadProgress } from '$lib/api/upload';
-import { labelRecord, t, type MessageKey } from '$lib/i18n';
-import { formatNumber } from '$lib/i18n/format';
+import type { InstalledPack, PackType, StagedPack, StagedTheme } from '#lib/api/packs.ts';
+import type { CatalogueRow } from '#lib/api/packages.ts';
+import type { UploadProgress } from '#lib/api/upload.ts';
+import { labelRecord, t, type MessageKey } from '#lib/i18n/index.ts';
+import { formatNumber } from '#lib/i18n/format.ts';
 
 /** The heading over a pack's licence. */
 export function licenceLabel(): string {
@@ -36,11 +36,12 @@ export const PACK_TYPE_LABELS: Readonly<Record<PackType, string>> = labelRecord(
 	theme: 'packs.type.theme',
 	images: 'packs.type.images',
 	course: 'packs.type.course',
-	origins: 'packs.type.origins'
+	origins: 'packs.type.origins',
+	pitch: 'packs.type.pitch'
 });
 
 // The server's list order (docs/contracts/packages/pack-types.json).
-const TYPE_ORDER: PackType[] = ['dictionary', 'frequency', 'levels', 'sentences', 'grammar', 'audio', 'components', 'strokes', 'lemma-rules', 'theme', 'font', 'images', 'course', 'origins'];
+const TYPE_ORDER: PackType[] = ['dictionary', 'frequency', 'levels', 'sentences', 'grammar', 'audio', 'components', 'strokes', 'lemma-rules', 'theme', 'font', 'images', 'course', 'origins', 'pitch'];
 
 /** packLanguages is the languages a listed pack covers: a strokes pack's list, else its one language. */
 export function packLanguages(pack: InstalledPack): string[] {
@@ -125,7 +126,8 @@ const UNINSTALL: Record<PackType, MessageKey> = {
 	theme: 'packs.uninstall.theme',
 	images: 'packs.uninstall.images',
 	course: 'packs.uninstall.course',
-	origins: 'packs.uninstall.origins'
+	origins: 'packs.uninstall.origins',
+	pitch: 'packs.uninstall.pitch'
 };
 
 /** uninstallWarning says what an uninstall removes and what stays. */

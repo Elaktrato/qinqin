@@ -4,7 +4,7 @@
 
 import { randomBytes } from 'node:crypto';
 import { expect, test } from '../support/fixtures';
-import { Api } from '../support/api';
+import { Api, signInPage } from '../support/api';
 import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
@@ -53,9 +53,9 @@ test('the administrator sees numbers only; a group admin sees the group activity
 		.toBe(1);
 
 	// The administrator's overview, on a phone.
-	await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
+	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	await page.goto('/settings?tab=admin&section=overview');
-	await expect(page.getByRole('heading', { name: msg('admin.overview.title'), exact: true })).toBeVisible();
+	await expect(page.getByRole('heading', { name: msg('admin.section.overview'), level: 1 })).toBeVisible();
 	await page.getByRole('searchbox', { name: msg('admin.overview.search') }).fill(learner.username);
 	await page.getByRole('button', { name: msg('admin.overview.apply'), exact: true }).click();
 	const list = page.getByTestId('overview-users');
@@ -64,7 +64,7 @@ test('the administrator sees numbers only; a group admin sees the group activity
 	await expect(list).toContainText(msg('admin.overview.since.today'));
 	await expect(list).toContainText(name);
 	await expectNoSidewaysScroll(page, 'Settings → Admin → Overview');
-	await page.getByRole('button', { name: msg('admin.overview.detailsFor', { name: learner.username }) }).click();
+	await page.getByRole('button', { name: new RegExp(`^${learner.username}`) }).click();
 	const dialog = page.getByRole('dialog');
 	await expect(dialog.getByTestId('overview-chart')).toBeVisible();
 	await expect(dialog).toContainText(msg('admin.overview.detail.activeDays', { count: 1 }));
@@ -78,11 +78,11 @@ test('the administrator sees numbers only; a group admin sees the group activity
 		viewport: PHONE,
 		hasTouch: true,
 		isMobile: true,
-		storageState: { cookies: [], origins: [{ origin: baseURL!, localStorage: [{ name: 'qinqin.token', value: learner.api.token }] }] }
+		storageState: learner.browserState
 	});
 	const gpage = await ctx.newPage();
-	await gpage.goto(`/groups/${group.id}`);
-	await expect(gpage.getByRole('heading', { name: msg('groups.activity.title') })).toBeVisible();
+	await gpage.goto(`/groups/${group.id}/activity`);
+	await expect(gpage.getByRole('heading', { level: 1, name: msg('groups.sub.title', { name, what: msg('groups.sub.activity') }) })).toBeVisible();
 	const activity = gpage.getByTestId('group-activity');
 	await expect(activity).toContainText(tom.username);
 	await expect(activity).toContainText(msg('admin.overview.since.never'));

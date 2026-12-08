@@ -38,11 +38,8 @@ type activityResponse struct {
 // timeZone is the caller's current zone (UTC while none is set).
 // An optional workspace restricts the cells; unknown and foreign ones
 // are 404. Every rule is listed in sources, also those without cells.
-func (s *server) handleActivity(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleActivity(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	hist, _, err := studyday.Load(r.Context(), s.db, u.ID)
 	if err != nil {
 		writeInternal(w, r)

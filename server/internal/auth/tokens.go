@@ -3,7 +3,6 @@ package auth
 import (
 	"context"
 	"database/sql"
-	"encoding/hex"
 	"errors"
 	"fmt"
 	"net/http"
@@ -11,6 +10,9 @@ import (
 	"time"
 	"unicode"
 	"unicode/utf8"
+
+	"qinqin/internal/dbx"
+	"qinqin/internal/randx"
 )
 
 // Personal access tokens (docs/contracts/auth/tokens-format.json): the
@@ -175,7 +177,10 @@ func CreateToken(ctx context.Context, sqlDB *sql.DB, userID int64, req TokenRequ
 	if err != nil {
 		return "", TokenInfo{}, err
 	}
-	tx, err := sqlDB.BeginTx(ctx, nil)
+	// The write lock first: a workspace-bound token reads the workspace before
+	// its INSERT, and a deferred transaction that read would fail at once with
+	// SQLITE_BUSY when another connection writes meanwhile (dbx.BeginWrite).
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return "", TokenInfo{}, fmt.Errorf("begin create token: %w", err)
 	}
@@ -193,7 +198,7 @@ func CreateToken(ctx context.Context, sqlDB *sql.DB, userID int64, req TokenRequ
 	at := nowFunc().UTC().Truncate(time.Second)
 	created := at.Format(time.RFC3339)
 	expires := at.Add(time.Duration(req.ExpiresInDays) * 24 * time.Hour).Format(time.RFC3339)
-	token := TokenPrefix + hex.EncodeToString(randomBytes(tokenHexLen/2))
+	token := TokenPrefix + randx.Hex(tokenHexLen/2)
 	var ws any
 	if req.WorkspaceID != nil {
 		ws = *req.WorkspaceID
@@ -297,7 +302,7 @@ func RevokeAllTokens(ctx context.Context, sqlDB *sql.DB, userID int64) (int64, e
 
 // revokeTokens deletes every access token of userID in the caller's
 // transaction.
-func revokeTokens(ctx context.Context, ex execer, userID int64) (int64, error) {
+func revokeTokens(ctx context.Context, ex dbx.Execer, userID int64) (int64, error) {
 	res, err := ex.ExecContext(ctx, `DELETE FROM access_tokens WHERE user_id = ?`, userID)
 	if err != nil {
 		return 0, fmt.Errorf("revoke tokens: %w", err)

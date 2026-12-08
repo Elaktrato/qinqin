@@ -1,32 +1,31 @@
 <script lang="ts">
-	// The journal's entries column (#103): New entry (the view's primary on
-	// the list), the entries as hairline rows with their date and title, a
-	// dot for a reviewed entry, Ideas for today, the conversation partner, and the photo/settings
-	// actions at the bottom. The list is the cached per-workspace store.
-	import { t } from '$lib/i18n';
-	import { formatDay } from '$lib/i18n/format';
-	import { studyLang } from '$lib/i18n/lang';
+	// The journal's entries column (#103; #362 JournalList board): Today's idea (the ideas on demand: an AI call only
+	// when asked), Write today's entry (the view's primary on the list), Talk it through and From a photo of a page,
+	// then the entries as dated rows (DateMark, the title, the status from the stored review and the length), the
+	// count line and the settings. The list is the cached per-workspace store.
+	import { t } from '#lib/i18n/index.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
 	import { onMount } from 'svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import IconButton from '$lib/ui/IconButton.svelte';
+	import { Button, DateMark, Icon, IconButton, Row, SectionHeading } from '#lib/ui/index.ts';
 	import { photoObjectUrl } from './api';
 	import { entryLabel } from './entryLabel';
+	import { entryStatus, entryStatusLabel } from './entryStatus';
 	import { journalEntriesFor } from './journalEntries.svelte';
 	import { clearDraft, loadDraft } from './photoDraftStore';
 	import { journalHref } from './route';
-	import { useSession } from '$lib/context/context';
+	import type { JournalEntry } from './types';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	let {
 		workspaceId,
-		workspaceName,
 		language,
 		currentId = null,
 		primaryNew = true,
 		onideas
 	}: {
 		workspaceId: number;
-		workspaceName: string;
+		workspaceName?: string;
 		language: string;
 		currentId?: string | null;
 		primaryNew?: boolean;
@@ -56,15 +55,33 @@
 		void checkDraft();
 	});
 
-	function date(day: string): string {
-		return formatDay(day, { weekday: 'short', day: 'numeric', month: 'short' });
+	/** "2 corrections · 42 characters": the status (when known) and the length. */
+	function sub(entry: JournalEntry): string {
+		const status = entryStatus(entry, store.reviews.get(entry.id));
+		const chars = t('journal.list.chars', { count: [...entry.text].length });
+		return status === null ? chars : `${entryStatusLabel(status)} · ${chars}`;
 	}
 </script>
 
 <div class="column">
-	<Button variant={primaryNew ? 'primary' : 'secondary'} href={journalHref({ view: 'new' })}
-		>{t('journal.list.new')}</Button
-	>
+	<section class="idea" aria-labelledby="idea-heading">
+		<SectionHeading id="idea-heading" text={t('journal.list.idea')} />
+		<button type="button" class="ideas" onclick={onideas}>{t('journal.list.ideasToday')}</button>
+		<Button variant={primaryNew ? 'primary' : 'secondary'} wide href={journalHref({ view: 'new' })}>{t('journal.list.write')}</Button>
+	</section>
+
+	<ul class="ways">
+		<li>
+			<Row label={t('journal.list.talk')} href={journalHref({ view: 'talk' })}>
+				{#snippet lead()}<Icon name="community" />{/snippet}
+			</Row>
+		</li>
+		<li>
+			<Row label={t(resumable ? 'journal.list.resume' : 'journal.list.photo')} href={journalHref({ view: 'photo' })}>
+				{#snippet lead()}<Icon name="camera" />{/snippet}
+			</Row>
+		</li>
+	</ul>
 
 	{#if store.loading && store.items.length === 0}
 		<p role="status">{t('journal.list.loading')}</p>
@@ -74,141 +91,79 @@
 	{:else if store.items.length === 0}
 		<p class="hint">{t('journal.list.empty')}</p>
 	{:else}
-		<ul class="entries">
+		<ul class="entries" aria-label={t('journal.list.entries')}>
 			{#each store.items as entry (entry.id)}
-				{@const current = currentId === entry.id}
 				<li>
-					<a
-						class="row"
-						class:current
+					<Row
+						label={entryLabel(entry)}
+						lang={studyLang(language)}
+						sub={sub(entry)}
 						href={journalHref({ view: 'entry', id: entry.id })}
-						aria-current={current ? 'page' : undefined}
+						current={currentId === entry.id}
+						chevron={false}
 					>
-						<span class="date">{date(entry.date)}</span>
-						<span class="title" lang={studyLang(language)}>{entryLabel(entry)}</span>
-						{#if store.reviewed.has(entry.id)}
-							<span class="reviewed-dot" title={t('journal.list.reviewed')} aria-hidden="true"></span>
-							<span class="visually-hidden">{t('journal.list.reviewed')}</span>
-						{/if}
-					</a>
+						{#snippet lead()}<DateMark day={entry.date} />{/snippet}
+					</Row>
 				</li>
 			{/each}
 		</ul>
+		<p class="count">{t('journal.list.count', { count: store.items.length })}</p>
 	{/if}
 
-	<button type="button" class="ideas" onclick={onideas}>{t('journal.list.ideasToday')}</button>
-	<a class="talk" href={journalHref({ view: 'talk' })}>{t('journal.list.talk')}</a>
-
 	<div class="foot">
-		<Button variant="secondary" href={journalHref({ view: 'photo' })}>{t('journal.list.upload')}</Button>
-		{#if resumable}
-			<Button variant="secondary" href={journalHref({ view: 'photo' })}>{t('journal.list.resume')}</Button>
-		{/if}
-		<IconButton
-			href={journalHref({ view: 'settings' })}
-			icon="settings"
-			label={t('journal.list.settings')}
-		/>
+		<IconButton href={journalHref({ view: 'settings' })} icon="settings" label={t('journal.list.settings')} />
 	</div>
 </div>
 
 <style>
 	.column {
 		display: grid;
-		gap: var(--space-3);
+		gap: var(--space-4);
 		align-content: start;
 		min-width: 0;
 	}
+	.idea {
+		display: grid;
+		gap: var(--space-2);
+	}
+	.ways,
 	.entries {
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		display: grid;
 	}
-	.entries li + li .row {
-		border-top: 1px solid var(--hair);
-	}
-	.row {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto auto;
-		gap: var(--space-1) var(--space-2);
-		align-items: center;
-		padding: var(--space-2);
-		border-radius: var(--radius);
-		color: var(--text);
-		text-decoration: none;
-	}
-	.row:hover {
-		background: var(--raised);
-	}
-	.row.current {
-		background: var(--selected-wash);
-		box-shadow: inset 2px 0 0 var(--accent);
-	}
-	.date {
-		grid-column: 1;
-		font-size: var(--font-size-label);
-		color: var(--readable-muted);
-	}
-	.title {
-		grid-column: 1;
-		min-width: 0;
-		overflow-wrap: anywhere;
-	}
-	.reviewed-dot {
-		grid-column: 2;
-		grid-row: 1 / span 2;
-		width: 0.375rem;
-		height: 0.375rem;
-		border-radius: 50%;
-		background: var(--good);
+	.ways :global(.lead) {
+		color: var(--reading-accent);
 	}
 	.hint,
-	.error {
+	.error,
+	.count {
 		margin: 0;
 		color: var(--readable-muted);
+	}
+	.count {
+		font-size: var(--font-size-label);
 	}
 	.error {
 		color: var(--readable-bad);
 	}
 	.ideas {
 		justify-self: start;
-		padding: var(--space-1) var(--space-2);
+		min-height: var(--hit);
+		padding: 0;
 		border: 0;
 		background: transparent;
-		color: var(--text);
+		color: var(--reading-accent);
 		font: inherit;
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
+		font-weight: var(--weight-strong);
 		cursor: pointer;
 	}
-	.talk {
-		justify-self: start;
-		display: inline-flex;
-		align-items: center;
-		min-height: var(--hit);
-		padding: 0 var(--space-2);
-		color: var(--text);
-		text-underline-offset: 0.2em;
-	}
-	.talk:focus-visible {
+	.ideas:focus-visible {
 		outline: var(--focus-ring);
 		outline-offset: var(--focus-ring-offset);
 	}
 	.foot {
 		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-2);
-	}
-	@media (forced-colors: active) {
-		.row.current {
-			box-shadow: none;
-			border-inline-start: 3px solid Highlight;
-		}
-		.reviewed-dot {
-			background: CanvasText;
-			forced-color-adjust: none;
-		}
+		justify-content: flex-end;
 	}
 </style>

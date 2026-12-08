@@ -6,8 +6,8 @@
 // with the handoff and the secret. A handoff without the secret is worthless,
 // so a stolen link or a flow started in another browser cannot sign anyone in.
 
-import type { MessageKey } from '$lib/i18n';
-import type { OidcComplete, OidcStart, ProviderButton } from '$lib/api/oidc';
+import type { MessageKey } from '#lib/i18n/index.ts';
+import type { OidcComplete, OidcStart, ProviderButton } from '#lib/api/oidc.ts';
 
 export const OIDC_FLOW_KEY = 'qinqin.oidc.flow';
 
@@ -17,7 +17,9 @@ export type PendingAction =
 	| { kind: 'link'; slug: string }
 	| { kind: 'confirm'; then: 'link'; slug: string }
 	| { kind: 'confirm'; then: 'unlink'; linkId: number }
-	| { kind: 'confirm'; then: 'password' };
+	| { kind: 'confirm'; then: 'password' }
+	/** An admin action waiting on its confirm sheet (#367): `back` is the admin page, `action` the sheet to reopen. */
+	| { kind: 'confirm'; then: 'admin'; back: string; action: string; provider: string };
 
 export interface FlowStorage {
 	getItem(key: string): string | null;

@@ -3,7 +3,7 @@
 // server's callback (which sends the browser back with #oidc=<handoff>) →
 // complete with the binding secret the start answered.
 
-import type { Reauth } from '$lib/admin/reauth';
+import type { Reauth } from '#lib/admin/reauth.ts';
 import { api } from './client';
 import type { LoginBody } from './mfa';
 import type { OwnProof } from './passkeys';

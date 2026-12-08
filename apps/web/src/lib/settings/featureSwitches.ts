@@ -2,8 +2,8 @@
 // docs/contracts/features/). Switching off hides the feature for this user
 // only and deletes nothing.
 
-import { coreFeatures, featureEnabled } from '$lib/features';
-import type { FeatureSwitch as StoredSwitch, FeatureSwitches } from '$lib/features/switches.svelte';
+import { coreFeatures, featureEnabled } from '#lib/features/index.ts';
+import type { FeatureSwitch as StoredSwitch, FeatureSwitches } from '#lib/features/switches.svelte.ts';
 
 export interface FeatureSwitch {
 	id: string;

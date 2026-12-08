@@ -2,8 +2,6 @@ package api
 
 import (
 	"context"
-	"crypto/rand"
-	"encoding/hex"
 	"log"
 	"os"
 	"path/filepath"
@@ -68,15 +66,6 @@ type stageStore struct {
 }
 
 func newStageStore() *stageStore { return &stageStore{m: map[string]*stagedPack{}} }
-
-// newToken returns a 128-bit random hex token.
-func newToken() (string, error) {
-	var b [16]byte
-	if _, err := rand.Read(b[:]); err != nil {
-		return "", err
-	}
-	return hex.EncodeToString(b[:]), nil
-}
 
 // reserve takes a slot for an upload about to be read, unless maxStages
 // slots are taken at now. Only staged (not expired) and importing stages
@@ -180,14 +169,14 @@ func (ss *stageStore) known(dir string) bool {
 
 // stages returns the server's stage store.
 func (s *server) stages() *stageStore {
-	s.stageOnce.Do(func() { s.stageStore = newStageStore() })
-	return s.stageStore
+	s.dictArea.stageOnce.Do(func() { s.dictArea.stageStore = newStageStore() })
+	return s.dictArea.stageStore
 }
 
 // now is the server's clock.
 func (s *server) now() time.Time {
-	if s.clock != nil {
-		return s.clock()
+	if s.test.clock != nil {
+		return s.test.clock()
 	}
 	return time.Now()
 }

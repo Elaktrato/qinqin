@@ -60,6 +60,13 @@ func originsPack(t *testing.T) pack.Pack {
 	return buildPack(t, "origins", "es-origins", "Character origins", "CC BY-SA 4.0", "origins-jsonl", map[string]string{"origins.jsonl": esOrigins})
 }
 
+// esPitch is a small pitch.tsv in the format of docs/contracts/pitch/ (#182).
+const esPitch = "橋\tはし\t2\n箸\tはし\t1\n"
+
+func pitchPack(t *testing.T) pack.Pack {
+	return buildPack(t, "pitch", "es-pitch", "Pitch accents", "CC0-1.0", "pitch-tsv", map[string]string{"pitch.tsv": esPitch})
+}
+
 func dictPack(t *testing.T) pack.Pack {
 	return buildPack(t, "dictionary", "es-test", "Zeta dictionary", "CC0-1.0", "json", map[string]string{"dictionary.json": esDict})
 }

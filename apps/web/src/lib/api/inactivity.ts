@@ -1,5 +1,6 @@
 // The inactive account policy (#341, docs/contracts/inactivity/): the administrators' settings, the dry run and
 // per-account exemptions.
+import type { Reauth } from '#lib/admin/reauth.ts';
 import { api, ApiError } from './client';
 
 export interface InactivityPolicy {
@@ -55,7 +56,7 @@ export interface InactivityPreview {
 }
 
 /** The strong re-authentication switching the policy on needs (#316's, as the bulk actions). */
-export type InactivityProof = { currentPassword: string; code?: string } | { passkeyConfirmation: string } | Record<string, never>;
+export type InactivityProof = Reauth | Record<string, never>;
 
 export function getInactivity(): Promise<InactivityView> {
 	return api('/api/admin/inactivity');

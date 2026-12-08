@@ -25,8 +25,8 @@ Check the container log first (Portainer: Containers, `qinqin`, Logs; or `docker
 | Search finds nothing right after the first start, or the log says `auto-seed failed ...` | A fresh instance installs the bundled packs before it listens (about 2 minutes). A failed pack is retried at the next start; check `QINQIN_AUTO_SEED` is not `0`, or run `qinqin seed` ([Deploying](Admin-deploying#the-auto-seed-on-the-first-start)) |
 | "database is locked" during seed | Seed while the app is idle (5 s busy timeout) |
 | `seed: no packs ... under ...` | The pack roots are wrong. Under Docker the image's roots are set already; extra folders must be mounted and named in `--packs` ([Data packs on the server](Admin-data-packs)) |
-| `seed: data packages failed to build` | The lines above it name the package and the error; Settings → Data shows the same error under the pack |
-| Settings → Data says "Packages are being built" | Normal for about a minute after the first start of a release with data packages, or after installing a large pack |
+| `seed: data packages failed to build` | The lines above it name the package and the error; Server admin → Packs shows the same error under the pack |
+| Server admin → Packs says "Packages are being built" | Normal for about a minute after the first start of a release with data packages, or after installing a large pack |
 | "Level data missing" banner on the character map | Run `qinqin seed` once after upgrading |
 | Stroke animation missing | The server serves stroke data from a strokes pack. At start it installs the image's pack when none is installed (log: `strokes: installed the bundled stroke data ...`), but not after an administrator uninstalled one. Run `qinqin seed` (it installs `/opt/qinqin/strokes`); in a checkout build the pack first (`node scripts/prepare-strokes-pack.mjs --out plugins/data-strokes/hanzi-writer-strokes`) |
 | Log: `pack <id>: no licence texts stored; run "qinqin seed"` | The pack was installed before licence files were kept; run `qinqin seed` once so its data package carries them |
@@ -63,7 +63,7 @@ Check the container log first (Portainer: Containers, `qinqin`, Logs; or `docker
 | Symptom | Cause and fix |
 |---|---|
 | Locked out of an account | A recovery code, an administrator's reset link or **Reset two-step sign-in**, or `qinqin recover` ([Accounts and sign-in](Accounts-and-sign-in)) |
-| Nobody can register | The default registration mode is `closed`: create accounts or invite links in Settings → Admin |
+| Nobody can register | The default registration mode is `closed`: create accounts or invite links in Server admin → Sign-up |
 | AI says "Turned off by the server" or is unavailable | The provider is not in `QINQIN_AI_PROVIDERS`, no key is stored, or the secret is missing; Settings → AI shows the reason |
 | "Read offline" is unavailable | The image was built without Tesseract (`WITH_OCR=0`), or the workspace language has no offline model ([AI providers and offline OCR](Admin-AI-and-OCR#offline-photo-reading-ocr)) |
 | "Vertical Japanese" is unavailable | The server's Tesseract has no `jpn_vert` model (a self-build or a host install without it; [AI providers and offline OCR](Admin-AI-and-OCR#offline-photo-reading-ocr)) |

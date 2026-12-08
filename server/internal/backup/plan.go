@@ -9,6 +9,7 @@ import (
 	"strconv"
 	"strings"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/grammar"
 	"qinqin/internal/journal"
 	"qinqin/internal/lang"
@@ -72,10 +73,7 @@ const maxListed = 100
 // (language, kind, ext_key), else by the unique live entry of that language
 // and kind whose first form equals the written text. Two sources that land on
 // one target keep it only when exactly one of them matched by ext_key.
-func resolveEntries(ctx context.Context, q interface {
-	QueryRowContext(context.Context, string, ...any) *sql.Row
-	QueryContext(context.Context, string, ...any) (*sql.Rows, error)
-}, refs []EntryRef) (map[int64]int64, error) {
+func resolveEntries(ctx context.Context, q dbx.Querier, refs []EntryRef) (map[int64]int64, error) {
 	type cand struct {
 		src   int64
 		exact bool

@@ -111,7 +111,7 @@ describe('Select', () => {
 
 	it('is an underline with the native arrow and no literal colour', () => {
 		const css = source.slice(source.indexOf('<style>'));
-		expect(css).toMatch(/border-bottom: 1px solid var\(--line\)/);
+		expect(css).toMatch(/border-bottom: var\(--outline-width\) solid var\(--line\)/);
 		expect(css).toMatch(/:focus[^{]*\{[^}]*box-shadow: 0 1px 0 0 var\(--accent\)/);
 		expect(css).not.toMatch(/appearance:\s*none/);
 		expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(/i);

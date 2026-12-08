@@ -1,13 +1,13 @@
 // loadReadNext replays the review log once per memo: the polls while texts are counted reuse the known set.
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', () => ({ loadStudyHistory: vi.fn() }));
-vi.mock('$lib/features/flashcards/decks/deckStats', () => ({ scheduleIndex: vi.fn(() => new Map()) }));
-vi.mock('$lib/studycore/currentContext', () => ({ contextForData: vi.fn(() => ({ clock: 0 })) }));
-vi.mock('$lib/studycore/readModel', () => ({ activeWeights: vi.fn(() => null) }));
+vi.mock('#lib/studycore/data.ts', () => ({ loadStudyHistory: vi.fn() }));
+vi.mock('#lib/features/flashcards/decks/deckStats.ts', () => ({ scheduleIndex: vi.fn(() => new Map()) }));
+vi.mock('#lib/studycore/currentContext.ts', () => ({ contextForData: vi.fn(() => ({ clock: 0 })) }));
+vi.mock('#lib/studycore/readModel.ts', () => ({ activeWeights: vi.fn(() => null) }));
 vi.mock('./api', () => ({ fetchReadNext: vi.fn() }));
 
-import { loadStudyHistory } from '$lib/studycore/data';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
 import { fetchReadNext } from './api';
 import { loadReadNext, type LearnerMemo } from './load';
 

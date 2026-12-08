@@ -89,7 +89,7 @@ func TestConversationRoutesAccess(t *testing.T) {
 		if r := doJSON(t, rt.method, e.url, rt.path+wsQ(e.ws), "", map[string]any{}); r.StatusCode != 401 {
 			t.Errorf("%s %s without a token: %d", rt.method, rt.path, r.StatusCode)
 		}
-		if r := doJSON(t, rt.method, e.url, rt.path+wsQ(e.ws), bob, map[string]any{"topic": "", "level": "beginner", "text": "x"}); r.StatusCode != 404 {
+		if r := doJSON(t, rt.method, e.url, rt.path+wsQ(e.ws), bob, declared(rt.path, map[string]any{"topic": "", "level": "beginner", "text": "x", "turnId": "tb"})); r.StatusCode != 404 {
 			t.Errorf("%s %s in another user's workspace: %d, want 404", rt.method, rt.path, r.StatusCode)
 		}
 		if r := doJSON(t, rt.method, e.url, rt.path, e.token, map[string]any{}); r.StatusCode != 400 {
@@ -98,7 +98,7 @@ func TestConversationRoutesAccess(t *testing.T) {
 	}
 	// Bob in his own workspace, with Alice's conversation id: not found, and nothing of it changes.
 	for _, rt := range routes[2:] {
-		r := doJSON(t, rt.method, e.url, rt.path+wsQ(bobWS), bob, map[string]any{"text": "我很好。", "turnId": "tb", "entryId": "E1", "date": "2026-11-24"})
+		r := doJSON(t, rt.method, e.url, rt.path+wsQ(bobWS), bob, declared(rt.path, map[string]any{"text": "我很好。", "turnId": "tb", "entryId": "E1", "date": "2026-11-24"}))
 		if r.StatusCode != 404 {
 			t.Errorf("bob %s %s: %d, want 404", rt.method, rt.path, r.StatusCode)
 		}

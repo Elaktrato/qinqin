@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../../../docs/contracts/decks/system-deck-ids.json';
-import type { EntryBase, Scheme } from '$lib/api/types';
+import type { EntryBase, Scheme } from '#lib/api/types.ts';
 import {
 	copiedFrom,
 	fnv1a32,

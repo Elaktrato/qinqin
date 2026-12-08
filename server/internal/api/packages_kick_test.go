@@ -61,7 +61,7 @@ func TestAdminPackChangesKickPackageBuilds(t *testing.T) {
 	if got := state("sentences.es-sent"); got != "ready" {
 		t.Fatalf("sentences.es-sent after reconcile: %s", got)
 	}
-	resp := doJSON(t, http.MethodDelete, e.ts.URL, "/api/admin/sentences/es-sent", e.admin, nil)
+	resp := doJSON(t, http.MethodDelete, e.ts.URL, "/api/admin/sentences/es-sent", e.admin, proofOf("admin"))
 	resp.Body.Close()
 	if resp.StatusCode != http.StatusNoContent {
 		t.Fatalf("legacy sentence uninstall = %d", resp.StatusCode)
@@ -70,7 +70,7 @@ func TestAdminPackChangesKickPackageBuilds(t *testing.T) {
 		t.Fatalf("sentences.es-sent after the legacy uninstall: %s, want deleted", got)
 	}
 
-	resp = doJSON(t, http.MethodDelete, e.ts.URL, "/api/admin/packs/dictionary/es-test", e.admin, nil)
+	resp = doJSON(t, http.MethodDelete, e.ts.URL, "/api/admin/packs/dictionary/es-test", e.admin, proofOf("admin"))
 	resp.Body.Close()
 	if resp.StatusCode != http.StatusNoContent {
 		t.Fatalf("uninstall = %d", resp.StatusCode)

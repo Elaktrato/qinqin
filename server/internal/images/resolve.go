@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"strings"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
 )
 
@@ -32,7 +33,7 @@ type Found struct {
 // pack id and concept, so the answer is stable. ok is false when none maps.
 // A picture in skip (the caller's reported pictures of the entry, #274) is
 // passed over.
-func Resolve(ctx context.Context, q Querier, language string, targets []string, sense int, skip []Key) (f Found, ok bool, err error) {
+func Resolve(ctx context.Context, q dbx.Querier, language string, targets []string, sense int, skip []Key) (f Found, ok bool, err error) {
 	seen := map[string]bool{}
 	var uniq []string
 	for _, t := range targets {

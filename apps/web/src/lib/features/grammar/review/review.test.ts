@@ -1,15 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { loadStudyHistory, listGrammar } = vi.hoisted(() => ({ loadStudyHistory: vi.fn(), listGrammar: vi.fn() }));
-vi.mock('$lib/studycore/data', async (original) => ({
-	...(await original<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (original) => ({
+	...(await original<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory
 }));
 vi.mock('../api', () => ({ listGrammar }));
 
-import type { StudyEventBody } from '$lib/api/types';
-import { grammarPayload } from '$lib/events/eventPayloads';
-import { grammarRunsOf } from '$lib/studycore/grammarRuns';
+import type { StudyEventBody } from '#lib/api/types.ts';
+import { grammarPayload } from '#lib/events/eventPayloads.ts';
+import { grammarRunsOf } from '#lib/studycore/grammarRuns.ts';
 import type { Example, Lesson, PackInfo } from '../types';
 import { candidatePoints, loadReview, pointStatus, recordReview, reviewEvent, reviewExercises } from './review';
 

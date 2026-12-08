@@ -3,18 +3,18 @@
 	// the start form (an optional topic, from the journal's topic ideas or
 	// typed, and a level) and the open conversations. Logic: talk.ts,
 	// conversations.ts.
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { goto } from '$app/navigation';
-	import { formatDate } from '$lib/i18n/format';
-	import { errorText } from '$lib/api/apiErrors';
-	import { Button, Field, Select } from '$lib/ui';
+	import { formatDate } from '#lib/i18n/format.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { Button, Field, InlineChoice, PageHead, Row, SectionHeading, StateNote } from '#lib/ui/index.ts';
 	import IdeasPanel from '../IdeasPanel.svelte';
 	import type { AiGate } from '../editorLogic';
 	import { entryTitle } from '../editorLogic';
 	import { journalHref } from '../route';
 	import { LEVELS, LIMITS, listConversations, startConversation } from './conversations';
 	import { defaultLevel, levelLabel, startBody, turnErrorText } from './talk';
-	import { ApiError } from '$lib/api/client';
+	import { ApiError } from '#lib/api/client.ts';
 	import type { ConversationSummary, Level } from './types';
 
 	let {
@@ -63,20 +63,19 @@
 	}
 </script>
 
+<!-- #362 part 2 (TalkStart board): the head, the intro, the level as an underline choice, the topic and Start as the
+     one primary, the topic ideas, your conversations as rows. -->
 <div class="talk">
-	<p class="back"><a href={journalHref({ view: 'list' })}>{t('journal.list.allEntries')}</a></p>
-	<h1>{t('journal.talk.title')}</h1>
+	<PageHead title={t('journal.talk.title')} back={journalHref({ view: 'list' })} backLabel={t('journal.list.allEntries')} />
 	<p class="intro">{t('journal.talk.intro')}</p>
-	<p class="privacy">{t('journal.talk.privacy', { messages: LIMITS.contextMessages, words: LIMITS.wordSample })}</p>
 
 	<form class="start" onsubmit={start} aria-labelledby="talk-start">
-		<h2 id="talk-start">{t('journal.talk.startHeading')}</h2>
+		<SectionHeading id="talk-start" text={t('journal.talk.startHeading')} />
+		<InlineChoice label={t('journal.talk.levelLabel')} bind:value={level} options={levelOptions} onchange={() => (levelPicked = true)} />
 		<Field label={t('journal.talk.topic')} bind:value={topic} hint={t('journal.talk.topicHint')} maxlength={LIMITS.topicRunes} lang={studyLang} />
-		<Select label={t('journal.talk.levelLabel')} bind:value={level} options={levelOptions} onchange={() => (levelPicked = true)} />
-		<div class="actions">
-			<Button variant="primary" type="submit" disabled={starting}>{starting ? t('journal.talk.starting') : t('journal.talk.start')}</Button>
-		</div>
+		<Button variant="primary" wide type="submit" disabled={starting}>{starting ? t('journal.talk.starting') : t('journal.talk.start')}</Button>
 		{#if startError}<p class="error" role="alert">{startError}</p>{/if}
+		<p class="privacy">{t('journal.talk.privacy', { messages: LIMITS.contextMessages, words: LIMITS.wordSample })}</p>
 	</form>
 
 	<section class="ideas" aria-labelledby="talk-ideas">
@@ -85,9 +84,9 @@
 	</section>
 
 	<section aria-labelledby="talk-open">
-		<h2 id="talk-open">{t('journal.talk.openHeading')}</h2>
+		<SectionHeading id="talk-open" text={t('journal.talk.openHeading')} />
 		{#if listError}
-			<p class="error" role="alert">{listError}</p>
+			<StateNote kind="error" layout="inline" text={listError} />
 		{:else if list === null}
 			<p role="status">{t('common.loading')}</p>
 		{:else if list.length === 0}
@@ -96,12 +95,12 @@
 			<ul class="open">
 				{#each list as c (c.id)}
 					<li>
-						<a href={journalHref({ view: 'conversation', id: c.id })}>
-							<span class="topic" lang={c.topic ? studyLang : undefined}>{c.topic || t('journal.talk.untitled')}</span>
-							<span class="meta"
-								>{levelLabel(c.level)} · {t('journal.talk.messages', { count: c.messageCount })} · {formatDate(c.updatedAt)}</span
-							>
-						</a>
+						<Row
+							label={c.topic || t('journal.talk.untitled')}
+							lang={c.topic ? studyLang : undefined}
+							sub={`${levelLabel(c.level)} · ${t('journal.talk.messages', { count: c.messageCount })} · ${formatDate(c.updatedAt)}`}
+							href={journalHref({ view: 'conversation', id: c.id })}
+						/>
 					</li>
 				{/each}
 			</ul>
@@ -112,15 +111,8 @@
 <style>
 	.talk {
 		display: grid;
-		gap: var(--space-4);
+		gap: var(--space-5);
 		max-width: 44rem;
-	}
-	h1,
-	h2 {
-		margin: 0;
-	}
-	h2 {
-		font-size: var(--font-size-l);
 	}
 	.intro,
 	.privacy,
@@ -128,24 +120,13 @@
 		margin: 0;
 	}
 	.privacy,
-	.hint,
-	.meta {
+	.hint {
 		color: var(--readable-muted);
 		font-size: var(--font-size-label);
-	}
-	.back a {
-		display: inline-flex;
-		align-items: center;
-		min-height: var(--hit);
-		color: var(--readable-muted);
 	}
 	.start {
 		display: grid;
 		gap: var(--space-3);
-	}
-	.actions {
-		display: flex;
-		gap: var(--space-2);
 	}
 	.error {
 		margin: 0;
@@ -155,28 +136,5 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		display: grid;
-	}
-	.open li + li a {
-		border-top: 1px solid var(--hair);
-	}
-	.open a {
-		display: grid;
-		gap: var(--space-1);
-		padding: var(--space-2);
-		min-height: var(--hit);
-		color: var(--text);
-		text-decoration: none;
-		border-radius: var(--radius);
-	}
-	.open a:hover {
-		background: var(--raised);
-	}
-	.open a:focus-visible {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
-	}
-	.topic {
-		overflow-wrap: anywhere;
 	}
 </style>

@@ -5,6 +5,7 @@ import (
 	"database/sql"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/dbx"
 )
 
 // Settings is the one-row update_settings table.
@@ -20,9 +21,7 @@ type SettingsPatch struct {
 }
 
 // LoadSettings reads the settings row.
-func LoadSettings(ctx context.Context, q interface {
-	QueryRowContext(context.Context, string, ...any) *sql.Row
-}) (Settings, error) {
+func LoadSettings(ctx context.Context, q dbx.Querier) (Settings, error) {
 	var e, p int
 	if err := q.QueryRowContext(ctx, `SELECT enabled, prereleases FROM update_settings WHERE id = 1`).Scan(&e, &p); err != nil {
 		return Settings{}, err

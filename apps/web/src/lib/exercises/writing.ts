@@ -1,4 +1,4 @@
-import type { ReviewGrade } from '$lib/studycore/types';
+import type { ReviewGrade } from '#lib/studycore/types.ts';
 
 // Script=Han also admits 々 〆 〇; usableChars drops them (no stroke files).
 const HAN =/^\p{Script=Han}$/u;

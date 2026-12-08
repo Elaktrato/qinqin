@@ -3,6 +3,8 @@ package safety
 import (
 	"context"
 	"fmt"
+
+	"qinqin/internal/dbx"
 )
 
 // Block is one person on a user's blocked list.
@@ -113,7 +115,7 @@ func (s *Store) Blocks(ctx context.Context, userID int64) ([]Block, error) {
 }
 
 // Blocked reports a block between a and b in either direction.
-func Blocked(ctx context.Context, q Queryer, a, b int64) (bool, error) {
+func Blocked(ctx context.Context, q dbx.Querier, a, b int64) (bool, error) {
 	var n int
 	err := q.QueryRowContext(ctx, `SELECT COUNT(*) FROM user_blocks
 		WHERE (user_id = ?1 AND target_id = ?2) OR (user_id = ?2 AND target_id = ?1)`, a, b).Scan(&n)
@@ -125,7 +127,7 @@ func Blocked(ctx context.Context, q Queryer, a, b int64) (bool, error) {
 
 // BlockedPeers is everyone userID has blocked or is blocked by: what a
 // list route (a feed, shared decks) leaves out.
-func BlockedPeers(ctx context.Context, q Queryer, userID int64) (map[int64]bool, error) {
+func BlockedPeers(ctx context.Context, q dbx.Querier, userID int64) (map[int64]bool, error) {
 	rows, err := q.QueryContext(ctx, `SELECT target_id FROM user_blocks WHERE user_id = ?1
 		UNION SELECT user_id FROM user_blocks WHERE target_id = ?1`, userID)
 	if err != nil {

@@ -6,7 +6,7 @@ vi.mock('./options', async (importOriginal) => ({ ...(await importOriginal<typeo
 import { loadLayout } from './layout';
 import { loadWidgetOptions, parseWidgetOptions } from './options';
 import { forgetHomeCopies, heldLayout, heldOptions, refreshLayout, refreshOptions, rememberHeatmapLayout, rememberLayout } from './homeData';
-import { memoryStorage, newSession, testContext, type TestContext } from '$lib/testing/context';
+import { memoryStorage, newSession, testContext, type TestContext } from '#lib/testing/context.ts';
 
 let ctx: TestContext;
 // The device's storage, shared by every session of the test (one browser).

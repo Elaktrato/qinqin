@@ -1,5 +1,5 @@
-import type { Dictionary, Scheme } from '$lib/api/types';
-import { t } from '$lib/i18n';
+import type { Dictionary, Scheme } from '#lib/api/types.ts';
+import { t } from '#lib/i18n/index.ts';
 
 /**
  * coverage tells what a language has installed: its dictionaries and the

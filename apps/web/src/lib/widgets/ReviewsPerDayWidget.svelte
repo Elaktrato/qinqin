@@ -3,17 +3,17 @@
 	// one bar for each of the last 30 learner days, today emphasised. The
 	// bars are decorative; the visible summary and a visually hidden list
 	// carry every number (design §9, "never colour alone").
-	import { featureEnabled, FLASHCARDS_ID } from '$lib/features';
-	import { t } from '$lib/i18n';
-	import { formatDay } from '$lib/i18n/format';
-	import { errorText } from '$lib/api/apiErrors';
-	import { reviewsPerDay, type ReviewDay } from '$lib/stats/summary';
-	import { contextForData, onContextStale } from '$lib/studycore/currentContext';
-	import { ALL_WORKSPACES, onStudyChange, loadStudyHistory } from '$lib/studycore/data';
+	import { featureEnabled, FLASHCARDS_ID } from '#lib/features/index.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDay } from '#lib/i18n/format.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { reviewsPerDay, type ReviewDay } from '#lib/stats/summary.ts';
+	import { contextForData, onContextStale } from '#lib/studycore/currentContext.ts';
+	import { ALL_WORKSPACES, onStudyChange, loadStudyHistory } from '#lib/studycore/data.ts';
 	import WidgetCard from './WidgetCard.svelte';
 	import { WidgetLoad } from './widgetLoad.svelte';
 	import type { WidgetStatus } from './types';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 
 
 	const session = useSession();

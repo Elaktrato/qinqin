@@ -25,17 +25,20 @@ const maintenanceRoutesDoc = "GENERATED from server/internal/api/maintenance_rou
 // and store nothing. A POST joins this list only after its handler was
 // read for writes.
 var queryPOSTs = map[string]bool{
-	"POST /api/entries/bases":              true,
-	"POST /api/drills/conjugation/words":   true,
-	"POST /api/drills/measure-words/words": true,
-	"POST /api/entries/frequency-ranks":    true,
-	"POST /api/study/eligibility":          true,
-	"POST /api/segment":                    true,
-	"POST /api/library/read-next":          true,
-	"POST /api/audio/resolve":              true,
-	"POST /api/admin/users/bulk/preview":   true,
-	"POST /api/admin/inactivity/preview":   true, // #341: the dry run reads only (inactivity.PreviewOf)
-	"POST /api/shared-decks/file":          true, // #142: reads a deck file and resolves its words; stores nothing
+	"POST /api/entries/bases":                  true,
+	"POST /api/drills/conjugation/words":       true,
+	"POST /api/drills/measure-words/words":     true,
+	"POST /api/entries/frequency-ranks":        true,
+	"POST /api/study/eligibility":              true,
+	"POST /api/segment":                        true,
+	"POST /api/library/read-next":              true,
+	"POST /api/audio/resolve":                  true,
+	"POST /api/admin/users/bulk/preview":       true,
+	"POST /api/admin/inactivity/preview":       true, // #341: the dry run reads only (inactivity.PreviewOf)
+	"POST /api/shared-decks/file":              true, // #142: reads a deck file and resolves its words; stores nothing
+	"POST /api/import/anki/preview":            true, // #60: reads an Anki file and matches its notes; stores nothing (its temp files go)
+	"POST /api/account/dictionaries/check":     true, // #366: reads a Yomitan file back; stores nothing (its temp files go)
+	"POST /api/groups/{id}/dictionaries/check": true, // #366: the same for a group
 }
 
 func TestEveryRouteHasAMaintenanceClass(t *testing.T) {

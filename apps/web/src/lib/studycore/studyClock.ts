@@ -2,7 +2,7 @@
 // the UTC time of day (and ts-fsrs's UTC calendar elapsed days) is kept.
 // Rule and fixtures: docs/contracts/scheduler/.
 
-import { daysBetweenDates, type StudyDay } from '$lib/time/studyDay';
+import { daysBetweenDates, type StudyDay } from '#lib/time/studyDay.ts';
 import type { Run } from './vacation';
 
 const DAY = 86_400_000;

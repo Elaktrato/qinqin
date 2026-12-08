@@ -3,14 +3,14 @@
 // keys for the entries that can be new. Offline, or when a request fails,
 // the session keeps the order added and says so.
 
-import type { FrequencyPack, Scheme } from '$lib/api/types';
+import type { FrequencyPack, Scheme } from '#lib/api/types.ts';
 import type { LevelUnit } from './levelQueue';
-import { randomKey, resolveSessionOrder, type NewOrder, type ResolvedOrder, type SessionNewOrder } from '$lib/studycore/newOrder';
+import { randomKey, resolveSessionOrder, type NewOrder, type ResolvedOrder, type SessionNewOrder } from '#lib/studycore/newOrder.ts';
 import { mixedNote, offlineNote, resolveAvailableOrder } from './newOrderView';
 import type { RanksResult } from './frequencyRanks';
-import { isValidReview } from '$lib/studycore/scheduler';
-import { GENERAL_DECK_ID, type ReviewEvent, type StudyCard, type StudyCardKind } from '$lib/studycore/types';
-import type { DeckSettings } from '$lib/studycore/deckSettings';
+import { isValidReview } from '#lib/studycore/scheduler.ts';
+import { GENERAL_DECK_ID, type ReviewEvent, type StudyCard, type StudyCardKind } from '#lib/studycore/types.ts';
+import type { DeckSettings } from '#lib/studycore/deckSettings.ts';
 
 export interface SessionKeyDeps {
 	packs: () => Promise<FrequencyPack[]>;

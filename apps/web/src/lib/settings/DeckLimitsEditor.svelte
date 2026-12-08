@@ -1,22 +1,18 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { DEFAULT_LIMITS, type LimitPair } from '$lib/studycore/limits';
-	import { saveDeckLimits } from '$lib/features/flashcards/commands/settings';
-	import { getStudyData } from '$lib/studycore/data';
-	import LimitField from './LimitField.svelte';
-	import {
-		deckFieldFrom,
-		deckRowFrom,
-		workspaceChoiceLabel,
-		type FieldState
-	} from './limitsForm';
-	import { Button } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
+	import { t } from '#lib/i18n/index.ts';
+	import { DEFAULT_LIMITS, type LimitPair } from '#lib/studycore/limits.ts';
+	import { saveDeckLimits } from '#lib/features/flashcards/commands/settings.ts';
+	import { getStudyData } from '#lib/studycore/data.ts';
+		import { deckFieldFrom, deckRowFrom, type FieldMode, type FieldState } from './limitsForm';
+	import { Button, InlineChoice, Stepper } from '#lib/ui/index.ts';
+	import { MAX_LIMIT } from '#lib/studycore/limits.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
-	// The per-deck daily limit control (deck settings page, General included):
-	// each field follows the workspace, has its own number, or is unlimited.
+	// The per-deck daily limit control (deck settings page, General included; v0.11.0 DeckSettings board, #360): each
+	// field follows the workspace, has its own number (a stepper), or is unlimited — an inline choice per limit, and
+	// Save limits.
 	let { deckId, deckName }: { deckId: string; deckName: string } = $props();
 
 	let newState = $state<FieldState>({ mode: 'workspace', value: '' });
@@ -55,6 +51,23 @@
 	}
 	onMount(() => void load());
 
+	const workspaceText = (value: number | null): string =>
+		t('settings.deckLimits.workspace', { value: value === null ? t('settings.limits.unlimited') : value });
+	const modes = (workspaceValue: number | null) => [
+		{ value: 'workspace', label: workspaceText(workspaceValue) },
+		{ value: 'value', label: t('settings.deckLimits.own') },
+		{ value: 'unlimited', label: t('settings.limitField.unlimited') }
+	];
+	// Switching to an own number starts from what applies now.
+	function setMode(state: FieldState, mode: string, start: number | null): FieldState {
+		const value = state.value !== '' ? state.value : String(start ?? 0);
+		return { mode: mode as FieldMode, value };
+	}
+	const numberOf = (state: FieldState): number => {
+		const n = Number(state.value);
+		return Number.isFinite(n) ? n : 0;
+	};
+
 	async function save(event: SubmitEvent): Promise<void> {
 		event.preventDefault();
 		message = '';
@@ -81,22 +94,46 @@
 </script>
 
 {#if loaded}
-	<form novalidate onsubmit={save} aria-label={t('settings.deckLimits.label', { deck: deckName })}>
-		<p class="hint">{t('settings.deckLimits.hint', { deck: deckName })}</p>
-		<LimitField
-			legend={t('settings.deckLimits.newPerDay')}
-			name={`new-${deckId}`}
-			bind:state={newState}
-			workspaceLabel={workspaceChoiceLabel(newWorkspace)}
+	<form class="limits" novalidate onsubmit={save} aria-label={t('settings.deckLimits.label', { deck: deckName })}>
+		<InlineChoice
+			label={t('settings.deckLimits.newPerDay')}
+			value={newState.mode}
+			options={modes(newWorkspace)}
+			onchange={(mode) => (newState = setMode(newState, mode, newWorkspace))}
 		/>
-		<LimitField
-			legend={t('settings.deckLimits.reviewsPerDay')}
-			name={`reviews-${deckId}`}
-			bind:state={reviewsState}
-			workspaceLabel={workspaceChoiceLabel(reviewsWorkspace)}
+		{#if newState.mode === 'value'}
+			<Stepper
+				label={t('settings.deckLimits.newPerDay')}
+				value={numberOf(newState)}
+				min={0}
+				max={MAX_LIMIT}
+				lessLabel={t('settings.deckLimits.less')}
+				moreLabel={t('settings.deckLimits.more')}
+				onchange={(n) => (newState = { mode: 'value', value: String(n) })}
+			/>
+		{/if}
+		<InlineChoice
+			label={t('settings.deckLimits.reviewsPerDay')}
+			value={reviewsState.mode}
+			options={modes(reviewsWorkspace)}
+			onchange={(mode) => (reviewsState = setMode(reviewsState, mode, reviewsWorkspace))}
 		/>
-		<Button type="submit" variant="primary" disabled={busy}>{t('settings.deckLimits.save')}</Button>
-		{#if message}<span role="status">{message}</span>{/if}
+		{#if reviewsState.mode === 'value'}
+			<Stepper
+				label={t('settings.deckLimits.reviewsPerDay')}
+				value={numberOf(reviewsState)}
+				min={0}
+				max={MAX_LIMIT}
+				step={10}
+				lessLabel={t('settings.deckLimits.less')}
+				moreLabel={t('settings.deckLimits.more')}
+				onchange={(n) => (reviewsState = { mode: 'value', value: String(n) })}
+			/>
+		{/if}
+		<div class="save">
+			<Button type="submit" disabled={busy}>{t('settings.deckLimits.save')}</Button>
+			{#if message}<span role="status">{message}</span>{/if}
+		</div>
 	</form>
 {/if}
 {#if error}
@@ -104,10 +141,16 @@
 {/if}
 
 <style>
+	.save {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3);
+		margin-top: var(--space-3);
+		color: var(--readable-muted);
+	}
 	.error {
 		margin-block: var(--space-2);
 		color: var(--readable-bad);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
 	}
 </style>

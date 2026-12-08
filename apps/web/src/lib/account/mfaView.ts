@@ -1,8 +1,8 @@
 // What the two-factor section shows, from the instance options and the
 // account's own state. Pure; the components only render it.
 
-import type { AuthOptions } from '$lib/api/account';
-import { t } from '$lib/i18n';
+import type { AuthOptions } from '#lib/api/account.ts';
+import { t } from '#lib/i18n/index.ts';
 
 export interface MfaState {
 	totp: boolean;

@@ -1,23 +1,25 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { deleteBook, listAllBooks, listBooks } from '$lib/api/library';
-	import type { Book } from '$lib/api/types';
-	import WorkspaceLabel from '$lib/workspace/WorkspaceLabel.svelte';
-	import { languageLabel } from '$lib/languages';
+	// The Read place (#362, design §10 "Read"): the place tiles (Library: the free libraries; Graded; Journal, while
+	// the journal is on; Add text: /reader/import), Continue (the books of this workspace as rows: a book face, the
+	// chapter reached and the author, a menu with Share and Delete), Read next, Shared with you. No primary here: the
+	// one big action of reading is a book row.
+	import { t } from '#lib/i18n/index.ts';
+	import { deleteBook, listAllBooks, listBooks } from '#lib/api/library.ts';
+	import type { Book } from '#lib/api/types.ts';
+	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
 	import { apiErrorMessage } from './errors';
 	import { workspacesWithBooks } from './libraryElsewhere';
 	import { initialUploadLanguage } from './uploadLanguage';
 	import { savedChapter } from './position';
-	import { SOURCES_HREF, bookHref } from './route';
-	import { Button } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
-	import { heldValue, holdValue } from '$lib/widgets/widgetLoad.svelte';
+	import { IMPORT_HREF, SOURCES_HREF, bookHref, sourceTabHref } from './route';
+	import { Button, ConfirmSheet, Face, IconTile, Menu, MenuItem, Row, SectionHeading, Sheet } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
 	import ReadNextSection from './readNext/ReadNextSection.svelte';
-	import ImportPanel from './ImportPanel.svelte';
-	import { sourceLabel } from './textImport';
-	import { joinSentences } from '$lib/stats/forecast';
-	import { isLinkedCopy } from '$lib/api/libraryShare';
+	import { joinSentences } from '#lib/stats/forecast.ts';
+	import { isLinkedCopy } from '#lib/api/libraryShare.ts';
+	import { frameSections, membersOf, STUDY_ID } from '#lib/frame/sections.ts';
+	import { GRADED_SOURCE } from './graded/catalogue';
 	import BookSharePanel from './BookSharePanel.svelte';
 	import SharedBooks from './SharedBooks.svelte';
 	const session = useSession();
@@ -37,10 +39,17 @@
 	let stale = $state('');
 	let actionError = $state('');
 	let status = $state('');
-	let confirmingId = $state<number | null>(null);
-	let deletingId = $state<number | null>(null);
-	// The book whose share panel is open (#322).
+	// The book the delete sheet asks about, and whether its delete is under way.
+	let confirming = $state<Book | null>(null);
+	let confirmOpen = $state(false);
+	let deleting = $state(false);
+	// The book whose share sheet is open (#322).
 	let sharingId = $state<number | null>(null);
+	let shareOpen = $state(false);
+	// The Journal tile shows while the journal is a visible member of Study (the frame's own rule).
+	const journalOn = $derived(
+		membersOf(STUDY_ID, frameSections(session.features, workspace?.language ?? null)).some((s) => s.id === 'journal')
+	);
 	const canShare = $derived(session.permissions.can('shareTexts'));
 	// When this library is empty: the user's books in other workspaces
 	// (after the upgrade they may sit in another workspace than this one).
@@ -91,7 +100,7 @@
 		elsewhere = [];
 		actionError = '';
 		status = '';
-		confirmingId = null;
+		confirmOpen = false;
 		if (id === null) {
 			loadSeq++;
 			loading = true;
@@ -100,15 +109,19 @@
 		void load(id, held !== undefined);
 	});
 
-	/** A text imported in this workspace goes to the top of the list (the import panel says so and links it). */
-	function imported(book: Book): void {
+	function askDelete(book: Book): void {
+		confirming = book;
 		actionError = '';
-		status = '';
-		if (book.workspaceId === workspaceId) show(book.workspaceId, [book, ...books.filter((b) => b.id !== book.id)]);
+		confirmOpen = true;
+	}
+
+	function share(book: Book): void {
+		sharingId = book.id;
+		shareOpen = true;
 	}
 
 	async function remove(book: Book): Promise<void> {
-		deletingId = book.id;
+		deleting = true;
 		actionError = '';
 		status = '';
 		try {
@@ -117,125 +130,103 @@
 			if (workspaceId === book.workspaceId) show(book.workspaceId, left);
 			else books = left;
 			status = t('reader.library.deleted', { title: book.title });
-			confirmingId = null;
+			confirmOpen = false;
 		} catch (err) {
 			actionError = apiErrorMessage(err, 'delete');
 		} finally {
-			deletingId = null;
+			deleting = false;
 		}
+	}
+
+	/** "Chapter 2 of 3 · Lu Xun": the chapter a book row opens, of all, and the author. */
+	function bookSub(book: Book): string {
+		const chapter = savedChapter(book.position, book.chapterCount) + 1;
+		return t('reader.library.bookSub', {
+			chapter,
+			count: book.chapterCount,
+			author: book.author || t('reader.library.unknownAuthor')
+		});
 	}
 </script>
 
 <div class="page-body library">
-	<h1 class="heading">
-		{t('reader.library.title')}
-		{#if workspace}<WorkspaceLabel {workspace} list={session.workspaces.list} size={18} />{/if}
-	</h1>
+	<h1 class="visually-hidden">{t('nav.read')}</h1>
 
 	{#if workspace}
-		{#key workspace.id}<ReadNextSection {workspace} />{/key}
-		<section class="upload" aria-labelledby="upload-heading">
-			<h2 id="upload-heading">{t('reader.import.heading')}</h2>
-			{#if bookLanguage && workspaceId !== null}
-				{#if session.permissions.can('uploadTexts')}
-					<p class="hint">
-						{t('reader.import.hint', { language: languageLabel(bookLanguage) })}
-					</p>
-					{#key workspaceId}<ImportPanel {workspaceId} language={bookLanguage} onimported={imported} />{/key}
-				{:else}
-					<!-- #319: the server refuses uploads and imports; the curated sources stay open. -->
-					<p class="hint">{t('groups.permissions.off.uploadTexts')}</p>
-				{/if}
-				<p>
-					<Msg key="reader.library.browse">{#snippet link(text: string)}<a href={SOURCES_HREF}>{text}</a>{/snippet}</Msg>
-				</p>
-			{:else}
-				<p class="hint">
-					{t('reader.library.unsupported')}
-				</p>
-			{/if}
-		</section>
+		<nav class="places" aria-label={t('reader.places.label')}>
+			<IconTile icon="library" label={t('reader.places.library')} href={SOURCES_HREF} />
+			<IconTile icon="graded" label={t('reader.places.graded')} href={sourceTabHref(GRADED_SOURCE)} />
+			{#if journalOn}<IconTile icon="journal" label={t('reader.places.journal')} href="/journal" />{/if}
+			{#if bookLanguage}<IconTile icon="add" label={t('reader.places.addText')} href={IMPORT_HREF} />{/if}
+		</nav>
 	{/if}
 
 	<p class="status" role="status" aria-live="polite">
 		{status}
 	</p>
-	{#if actionError}
-		<p class="error" role="alert">{actionError}</p>
+
+	<section class="continue" aria-labelledby="continue-heading">
+		<SectionHeading id="continue-heading" text={t('reader.library.continue')}>
+			{#snippet actions()}
+				{#if workspace}<WorkspaceLabel {workspace} list={session.workspaces.list} size={18} />{/if}
+			{/snippet}
+		</SectionHeading>
+		{#if actionError}
+			<p class="error" role="alert">{actionError}</p>
+		{/if}
+		{#if stale}
+			<p class="not-refreshed" role="status" title={stale}>{t('common.notRefreshed')}</p>
+		{/if}
+		{#if loading}
+			<p class="hint">{t('reader.library.loading')}</p>
+		{:else if loadError}
+			<p class="error" role="alert">{loadError}</p>
+			<Button onclick={() => workspaceId !== null && load(workspaceId)}>{t('reader.library.retry')}</Button>
+		{:else if books.length === 0}
+			<p class="hint">
+				{#if workspace && !bookLanguage}{t('reader.library.unsupported')}{:else}{joinSentences([
+						t('reader.library.empty'),
+						bookLanguage ? t('reader.library.emptyHintAdd') : ''
+					])}{/if}
+			</p>
+		{:else}
+			<ul class="books">
+				{#each books as book (book.id)}
+					<li>
+						<Row label={book.title} lang={book.language} sub={bookSub(book)} href={bookHref(book.id, savedChapter(book.position, book.chapterCount))}>
+							{#snippet lead()}<Face name={book.title} shape="book" lang={book.language} />{/snippet}
+						</Row>
+						<Menu icon="more" label={t('reader.library.moreNamed', { title: book.title })}>
+							{#if canShare && !isLinkedCopy(book)}
+								<MenuItem icon="share" onselect={() => share(book)}>{t('reader.share.button')}</MenuItem>
+							{/if}
+							<MenuItem icon="delete" tone="bad" onselect={() => askDelete(book)}>{t('reader.editor.delete')}</MenuItem>
+						</Menu>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</section>
+
+	{#if workspace}
+		{#key workspace.id}<ReadNextSection {workspace} />{/key}
 	{/if}
 
-	{#if stale}
-		<p class="not-refreshed" role="status" title={stale}>{t('common.notRefreshed')}</p>
-	{/if}
-	{#if loading}
-		<p>{t('reader.library.loading')}</p>
-	{:else if loadError}
-		<p class="error" role="alert">{loadError}</p>
-		<Button onclick={() => workspaceId !== null && load(workspaceId)}>{t('reader.library.retry')}</Button>
-	{:else if books.length === 0}
-		<p>
-			{joinSentences([t('reader.library.empty'), bookLanguage ? t('reader.library.emptyHintImport') : ''])}
-		</p>
-		{#if others.length > 0}
-			<section class="elsewhere" aria-labelledby="elsewhere-heading">
-				<h2 id="elsewhere-heading">{t('reader.library.elsewhere')}</h2>
-				<ul>
-					{#each others as { workspace: other, count } (other.id)}
-						<li>
-							<span>
-								{t('reader.library.booksIn', { count })}
-								<WorkspaceLabel workspace={other} list={session.workspaces.list} withLanguage />
-							</span>
-							<Button onclick={() => session.workspaces.select(other.id)}>{t('reader.library.switch')}</Button>
-						</li>
-					{/each}
-				</ul>
-			</section>
-		{/if}
-	{:else}
-		<ul class="books">
-			{#each books as book (book.id)}
-				<li>
-					<div class="info">
-						<a
-							class="title"
-							lang={book.language}
-							href={bookHref(book.id, savedChapter(book.position, book.chapterCount))}>{book.title}</a
-						>
-						<span class="meta">
-							<span lang={book.language}>{book.author || t('reader.library.unknownAuthor')}</span> · {languageLabel(
-								book.language
-							)} · {sourceLabel(book.source)} · {t('reader.library.chapters', { count: book.chapterCount })}
+	{#if !loading && !loadError && books.length === 0 && others.length > 0}
+		<section class="elsewhere" aria-labelledby="elsewhere-heading">
+			<SectionHeading id="elsewhere-heading" text={t('reader.library.elsewhere')} />
+			<ul>
+				{#each others as { workspace: other, count } (other.id)}
+					<li>
+						<span>
+							{t('reader.library.booksIn', { count })}
+							<WorkspaceLabel workspace={other} list={session.workspaces.list} withLanguage />
 						</span>
-					</div>
-					{#if confirmingId === book.id}
-						<span class="confirm" role="group" aria-label={t('reader.library.confirmDelete', { title: book.title })}>
-							{t('reader.library.deleteQuestion')}
-							<Button variant="primary" tone="danger" onclick={() => remove(book)} disabled={deletingId === book.id}>
-								{t('reader.editor.yesDelete')}
-							</Button>
-							<Button onclick={() => (confirmingId = null)}>{t('common.action.cancel')}</Button>
-						</span>
-					{:else}
-						{#if canShare && !isLinkedCopy(book)}
-							<Button
-								aria-label={t('reader.share.buttonNamed', { title: book.title })}
-								aria-expanded={sharingId === book.id}
-								onclick={() => (sharingId = sharingId === book.id ? null : book.id)}>{t('reader.share.button')}</Button
-							>
-						{/if}
-						<Button
-							tone="danger"
-							aria-label={t('reader.library.deleteNamed', { title: book.title })}
-							onclick={() => (confirmingId = book.id)}>{t('reader.editor.delete')}</Button
-						>
-					{/if}
-					{#if sharingId === book.id}
-						<BookSharePanel bookId={book.id} onclose={() => (sharingId = null)} />
-					{/if}
-				</li>
-			{/each}
-		</ul>
+						<Button onclick={() => session.workspaces.select(other.id)}>{t('reader.library.switch')}</Button>
+					</li>
+				{/each}
+			</ul>
+		</section>
 	{/if}
 
 	{#if canShare && workspace && workspaceId !== null}
@@ -243,23 +234,46 @@
 	{/if}
 </div>
 
+{#if confirming}
+	{@const book = confirming}
+	<ConfirmSheet
+		bind:open={confirmOpen}
+		title={t('reader.library.deleteQuestion')}
+		text={t('reader.library.deleteText', { title: book.title })}
+		confirmLabel={t('reader.editor.yesDelete')}
+		busy={deleting}
+		error={actionError}
+		onconfirm={() => void remove(book)}
+	/>
+{/if}
+
+{#if sharingId !== null}
+	{@const id = sharingId}
+	<Sheet bind:open={shareOpen} title={t('reader.share.title')} label={t('reader.share.title')} onclose={() => (sharingId = null)}>
+		<BookSharePanel bookId={id} />
+	</Sheet>
+{/if}
+
 <style>
+	.places {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: var(--space-2);
+		margin-top: var(--space-2);
+	}
+
+	.status:empty {
+		margin: 0;
+	}
+
+	.continue {
+		margin-top: var(--space-4);
+	}
+
 	.not-refreshed {
 		margin: 0 0 var(--space-3);
 		font-size: var(--font-size-s);
 		color: var(--readable-muted);
-	}
-
-	.upload,
-	.books {
-		margin-top: var(--space-6);
-	}
-
-	.heading {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-2);
 	}
 
 	.hint {
@@ -267,9 +281,22 @@
 		color: var(--readable-muted);
 	}
 
+	.books,
 	.elsewhere ul {
 		list-style: none;
+		margin: 0;
 		padding: 0;
+	}
+
+	.books li {
+		display: flex;
+		align-items: center;
+		gap: var(--space-1);
+	}
+
+	.books li > :global(.row) {
+		flex: 1;
+		min-width: 0;
 	}
 
 	.elsewhere li {
@@ -279,41 +306,6 @@
 		gap: var(--space-2) var(--space-4);
 		padding-block: var(--space-2);
 		border-bottom: 1px solid var(--hair);
-	}
-
-	.books {
-		list-style: none;
-		padding: 0;
-	}
-
-	.books li {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		align-items: center;
-		gap: var(--space-2);
-		padding-block: var(--space-3);
-		border-bottom: 1px solid var(--hair);
-	}
-
-	.info {
-		display: flex;
-		flex-direction: column;
-	}
-
-	.title {
-		font-weight: var(--weight-strong);
-	}
-
-	.meta {
-		font-size: var(--font-size-label);
-		color: var(--readable-muted);
-	}
-
-	.confirm {
-		display: inline-flex;
-		gap: var(--space-1);
-		align-items: center;
 	}
 
 	.error {

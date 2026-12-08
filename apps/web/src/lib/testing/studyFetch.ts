@@ -3,10 +3,10 @@
 // server serves for v0.3.0-style keyed rows (legacyCodec typedPull), the pushes
 // and keyed-row writes read back as legacy rows, and the one-storage check.
 import { afterEach, beforeEach, expect, vi } from "vitest";
-import type { StudyEvent } from "$lib/events";
-import type { Deck, StudyCard } from "$lib/studycore/types";
+import type { StudyEvent } from "#lib/events/index.ts";
+import type { Deck, StudyCard } from "#lib/studycore/types.ts";
 import { legacyFamily, pagedPull, toLegacy } from "./legacyCodec";
-import { STUDY_COLLECTIONS, type StudyCollection } from "$lib/studycore/rows";
+import { STUDY_COLLECTIONS, type StudyCollection } from "#lib/studycore/rows.ts";
 import * as build from "./study";
 
 export const WORKSPACE_ID = 7;

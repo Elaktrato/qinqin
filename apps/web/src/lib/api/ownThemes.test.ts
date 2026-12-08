@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../docs/contracts/themes/own-themes.json';
 import { deleteOwnTheme, importThemeFile, listOwnThemes, parseImported, parseOwnThemes, saveOwnTheme, themeFileForm } from './ownThemes';
-import type { Theme } from '$lib/theme/types';
+import type { Theme } from '#lib/theme/types.ts';
 
 const { family: _family, ...valid } = fixture.parse[0].in as unknown as Theme;
 void _family;

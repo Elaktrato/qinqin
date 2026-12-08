@@ -1,7 +1,7 @@
 // User groups (#313, docs/contracts/groups/): the caller's groups, the group
 // admins' routes and the server administrator's.
 import { api } from './client';
-import type { Reauth } from '$lib/admin/reauth';
+import type { Reauth } from '#lib/admin/reauth.ts';
 import type { InviteDto } from './adminSettings';
 
 export type GroupRole = 'member' | 'groupAdmin';
@@ -154,8 +154,9 @@ export function adminSetMember(id: number, userId: number, role: GroupRole, reau
 	return api(`${a(id)}/members/${userId}`, { method: 'PUT', body: { role, ...reauth } });
 }
 
-export function adminRemoveMember(id: number, userId: number): Promise<void> {
-	return api(`${a(id)}/members/${userId}`, { method: 'DELETE' });
+/** Takes someone out of a group; re-authenticated (#367, contract 146). */
+export function adminRemoveMember(id: number, userId: number, reauth: Reauth): Promise<void> {
+	return api(`${a(id)}/members/${userId}`, { method: 'DELETE', body: { ...reauth } });
 }
 
 export async function adminUserGroups(userId: number): Promise<UserGroup[]> {

@@ -1,8 +1,8 @@
 // The user overview's view logic (#315, docs/contracts/user-overview/): labels, sort options, the CSV export and the
 // 30-day chart. Numbers only; components stay thin.
-import type { AdminSort, GroupSort, OverviewActivity, OverviewDetail, OverviewSecurity, OverviewUser } from '$lib/api/overview';
-import { t } from '$lib/i18n';
-import { formatDay, formatNumber, formatList } from '$lib/i18n/format';
+import type { AdminSort, GroupSort, OverviewActivity, OverviewDetail, OverviewSecurity, OverviewUser } from '#lib/api/overview.ts';
+import { t } from '#lib/i18n/index.ts';
+import { formatDay, formatNumber, formatList } from '#lib/i18n/format.ts';
 
 /** The "inactive for N days" choices of the filter. */
 export const INACTIVE_CHOICES = [7, 14, 30, 90] as const;

@@ -12,7 +12,7 @@ import { NestedScan } from './nestedScan';
 import type { PopupStack } from './popupStack.svelte';
 import type { PopupFrame } from './popupStackCore';
 import { scanTarget } from './scanText';
-import { shortcutDef } from '$lib/shortcuts/registry';
+import { shortcutDef } from '#lib/shortcuts/registry.ts';
 
 // The held key of `reader.scan` (#306, fixed: Shift).
 const SCAN_KEYS: readonly string[] = shortcutDef('reader.scan')?.keys ?? ['Shift'];

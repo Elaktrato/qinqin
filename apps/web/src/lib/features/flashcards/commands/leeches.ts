@@ -7,16 +7,16 @@
 // is still due there, so a card another device already marked is not written
 // again; writes go in chunks (pushStudy). They return the rows as they were.
 
-import { errorText } from '$lib/api/apiErrors';
-import { t } from '$lib/i18n';
-import { planningView, type StudyState } from '$lib/studycore/data';
-import { DEFAULT_LEECH_POLICY, leechDue, markedLeech, pendingLeeches, type LeechPolicy, type LeechTarget } from '$lib/studycore/leech';
-import { extraOf, studyWrite, type StudyWrite } from '$lib/studycore/plan';
-import { cardKey } from '$lib/studycore/reviewParse';
-import { cardRow } from '$lib/studycore/rows';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
-import { PartialPushError } from '$lib/sync/push';
-import { pushStudy, requireWorkspaceArg } from '$lib/studycore/commands/write';
+import { errorText } from '#lib/api/apiErrors.ts';
+import { t } from '#lib/i18n/index.ts';
+import { planningView, type StudyState } from '#lib/studycore/data.ts';
+import { DEFAULT_LEECH_POLICY, leechDue, markedLeech, pendingLeeches, type LeechPolicy, type LeechTarget } from '#lib/studycore/leech.ts';
+import { extraOf, studyWrite, type StudyWrite } from '#lib/studycore/plan.ts';
+import { cardKey } from '#lib/studycore/reviewParse.ts';
+import { cardRow } from '#lib/studycore/rows.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+import { PartialPushError } from '#lib/sync/push.ts';
+import { pushStudy, requireWorkspaceArg } from '#lib/studycore/commands/write.ts';
 import { cardFacts } from '../browse/facts';
 import { PartialCardsError } from './cards';
 

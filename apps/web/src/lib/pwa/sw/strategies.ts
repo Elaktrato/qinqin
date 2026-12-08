@@ -4,6 +4,7 @@
 
 import { normalizeUrl, type Kind } from './classify';
 import { scrubForCache } from './scrub';
+import { requestCredential } from './partition';
 
 export const HANZI_CACHE = 'qinqin-hanzi-v1';
 export const HANZI_CAP = 4000;
@@ -106,10 +107,10 @@ function marked(hit: Response): Response {
 }
 
 async function apiRequest(req: Request, d: Deps): Promise<Response> {
-	const authorization = req.headers.get('authorization');
+	const credential = requestCredential(req.headers);
 	// classify() never sends such a request here; stay safe if one arrives.
-	if (!authorization) return d.fetch(req);
-	const name = await d.digest(authorization);
+	if (credential === null) return d.fetch(req);
+	const name = await d.digest(credential);
 	const key = new URL(normalizeUrl(req.url), d.origin).href;
 	const cache = await d.caches.open(name);
 	return networkFirst(

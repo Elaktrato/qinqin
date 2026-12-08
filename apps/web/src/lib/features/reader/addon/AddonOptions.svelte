@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import type { MessageKey } from '$lib/i18n';
-	import type { Workspace } from '$lib/api/types';
-	import { languageLabel } from '$lib/languages';
-	import { Button, Field, Panel, Section, Select } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import type { MessageKey } from '#lib/i18n/index.ts';
+	import type { Workspace } from '#lib/api/types.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { Button, Field, InlineChoice, SectionHeading } from '#lib/ui/index.ts';
 	import type { AddonBrowser } from './browserApi';
 	import { checkServer, pickWorkspace, type CheckProblem } from './options';
 	import { ownOrigin } from './origin';
@@ -23,6 +23,9 @@
 	let problem = $state<CheckProblem | null>(null);
 	let saved = $state(false);
 	let loaded = $state(false);
+	/** The token the add-on has stored: none yet is the first run (AddonSetup). */
+	let storedToken = $state('');
+	const setup = $derived(loaded && storedToken === '');
 
 	const origin = $derived(ownOrigin(browser.url('')) ?? '');
 	const PROBLEMS: Record<CheckProblem, MessageKey> = {
@@ -52,6 +55,7 @@
 			const s = readSettings(raw);
 			server = s.server;
 			token = s.token;
+			storedToken = s.token;
 			trigger = s.trigger;
 			workspaceId = s.workspaceId === null ? '' : String(s.workspaceId);
 			loaded = true;
@@ -84,6 +88,7 @@
 		}
 		server = origin;
 		await browser.saveSettings({ server: origin, token: token.trim(), workspaceId: workspaceId === '' ? null : Number(workspaceId), trigger });
+		storedToken = token.trim();
 		saved = true;
 	}
 
@@ -92,52 +97,77 @@
 		workspaces = [];
 		workspaceId = '';
 		await browser.saveSettings({ server, token: '', workspaceId: null, trigger });
+		storedToken = '';
 		saved = false;
 	}
 </script>
 
+<!-- #362 part 2 (AddonSetup and AddonOptions boards): one page, two states. While no token is stored (the first
+     run): "Connect to your server", the two fields, Check, then the workspace and Save, and what to do when it does
+     not work. Once one is: the fields, the workspace and the hold key as underline choices, Save as the primary. -->
 <div class="options">
 	<h1>{t('reader.addon.options.title')}</h1>
-	<p class="intro">{t('reader.addon.options.intro')}</p>
+	{#if setup}
+		<h2 class="setup">{t('reader.addon.options.setup.title')}</h2>
+		<p class="intro">{t('reader.addon.options.setup.text')}</p>
+	{:else}
+		<p class="intro">{t('reader.addon.options.intro')}</p>
+	{/if}
 	<form onsubmit={save}>
-		<Section title={t('reader.addon.options.server.title')}>
-			<Field label={t('reader.addon.options.server.label')} bind:value={server} disabled={!loaded} autocomplete="url" inputmode="url" spellcheck={false} />
-			<Field
-				label={t('reader.addon.options.token.label')}
-				hint={t('reader.addon.options.token.hint')}
-				type="password"
-				bind:value={token}
-				disabled={!loaded}
-				autocomplete="off"
-				spellcheck={false}
-			/>
+		<section aria-labelledby="server-heading">
+			<SectionHeading id="server-heading" text={t('reader.addon.options.server.title')} />
+			<div class="fields">
+				<Field label={t('reader.addon.options.server.label')} bind:value={server} disabled={!loaded} autocomplete="url" inputmode="url" spellcheck={false} />
+				<Field
+					label={t('reader.addon.options.token.label')}
+					hint={t('reader.addon.options.token.hint')}
+					type="password"
+					bind:value={token}
+					disabled={!loaded}
+					autocomplete="off"
+					spellcheck={false}
+				/>
+			</div>
 			<div class="actions">
 				<Button onclick={check} busy={checking} disabled={!loaded}>{t('reader.addon.options.check')}</Button>
-				{#if token !== ''}<Button variant="plain" onclick={signOut}>{t('reader.addon.options.signOut')}</Button>{/if}
+				{#if token !== ''}<Button variant="plain" tone="danger" onclick={signOut}>{t('reader.addon.options.signOut')}</Button>{/if}
 			</div>
 			{#if problem}<p class="problem" role="alert">{t(PROBLEMS[problem])}</p>{/if}
 			{#if workspaces.length > 0}<p class="ok" role="status">{t('reader.addon.options.connected')}</p>{/if}
-		</Section>
-		<Section title={t('reader.addon.options.lookup.title')}>
+		</section>
+		<section aria-labelledby="lookup-heading">
+			<SectionHeading id="lookup-heading" text={t('reader.addon.options.lookup.title')} />
 			{#if workspaces.length > 0}
-				<Select label={t('reader.addon.options.workspace.label')} hint={t('reader.addon.options.workspace.hint')} bind:value={workspaceId} options={workspaceOptions} />
+				<InlineChoice label={t('reader.addon.options.workspace.label')} bind:value={workspaceId} options={workspaceOptions} />
+				<p class="hint">{t('reader.addon.options.workspace.hint')}</p>
 			{:else}
 				<p class="hint">{t('reader.addon.options.workspace.none')}</p>
 			{/if}
-			<Select label={t('reader.addon.options.trigger.label')} hint={t('reader.addon.options.trigger.hint')} bind:value={trigger} options={triggerOptions} />
-		</Section>
-		<div class="actions">
-			<Button variant="primary" type="submit" disabled={!loaded || workspaceId === ''}>{t('reader.addon.options.save')}</Button>
-			{#if saved}<span class="ok" role="status">{t('reader.addon.options.saved')}</span>{/if}
-		</div>
+			<InlineChoice label={t('reader.addon.options.trigger.label')} bind:value={trigger} options={triggerOptions} />
+			<p class="hint">{t('reader.addon.options.trigger.hint')}</p>
+		</section>
+		<Button variant="primary" wide type="submit" disabled={!loaded || workspaceId === ''}>{t('reader.addon.options.save')}</Button>
+		<p class="ok saved" role="status">{saved ? t('reader.addon.options.saved') : ''}</p>
 	</form>
-	{#if origin}
-		<Section title={t('reader.addon.options.origin.title')}>
-			<p class="hint">{t('reader.addon.options.origin.hint')}</p>
-			<Panel raised><code class="origin">{origin}</code></Panel>
-		</Section>
+	{#if setup}
+		<section aria-labelledby="trouble-heading">
+			<SectionHeading id="trouble-heading" text={t('reader.addon.options.trouble.title')} />
+			<ul class="trouble">
+				<li>{t('reader.addon.options.trouble.insecure')}</li>
+				<li>{t('reader.addon.options.trouble.token')}</li>
+				<li>{t('reader.addon.options.trouble.workspace')}</li>
+				<li>{t('reader.addon.options.trouble.unreachable')}</li>
+			</ul>
+		</section>
 	{/if}
-	<p class="hint">{t('reader.addon.options.privacy')}</p>
+	{#if origin}
+		<section aria-labelledby="origin-heading">
+			<SectionHeading id="origin-heading" text={t('reader.addon.options.origin.title')} />
+			<p class="hint">{t('reader.addon.options.origin.hint')}</p>
+			<code class="origin">{origin}</code>
+		</section>
+	{/if}
+	<p class="hint privacy">{t('reader.addon.options.privacy')}</p>
 </div>
 
 <style>
@@ -149,11 +179,25 @@
 		color: var(--text);
 	}
 	h1 {
-		font-size: var(--font-size-xl);
+		font-size: var(--font-size-l);
+		font-weight: var(--weight-heavy);
 		margin: 0 0 var(--space-2);
+	}
+	.setup {
+		margin: var(--space-4) 0 var(--space-1);
+		font-size: var(--font-size-xl);
+		font-weight: var(--weight-heavy);
+	}
+	section {
+		margin-top: var(--space-5);
+	}
+	.fields {
+		display: grid;
+		gap: var(--space-3);
 	}
 	.intro,
 	.hint {
+		margin: var(--space-1) 0 var(--space-3);
 		color: var(--readable-muted);
 		font-size: var(--font-size-s);
 	}
@@ -161,8 +205,12 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
+		justify-content: space-between;
 		gap: var(--space-2);
 		margin: var(--space-3) 0;
+	}
+	form > :global(.button.primary) {
+		margin-top: var(--space-5);
 	}
 	.problem {
 		color: var(--readable-bad);
@@ -170,8 +218,23 @@
 	.ok {
 		color: var(--good);
 	}
+	.saved:empty {
+		display: none;
+	}
+	.trouble {
+		margin: 0;
+		padding-inline-start: var(--space-5);
+		font-size: var(--font-size-s);
+	}
+	.trouble li + li {
+		margin-top: var(--space-1);
+	}
 	.origin {
+		display: block;
 		overflow-wrap: anywhere;
 		font-size: var(--font-size-s);
+	}
+	.privacy {
+		margin-top: var(--space-5);
 	}
 </style>

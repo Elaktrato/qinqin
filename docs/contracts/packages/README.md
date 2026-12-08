@@ -36,6 +36,7 @@ Fixtures:
 | `grammar` | `grammar.<packId>` | the pack's lessons and its levels | — |
 | `strokes` | `strokes.<packId>` | the pack's stroke-order data; `languages: ["ja", "zh"]` | — |
 | `lemma-rules` | `lemma-rules.<packId>` | the pack's lemmatizer rule table: one `lemma_rules` row, `rules_json` byte for byte as imported (`docs/contracts/lemma/README.md`, Rule-table packs) | — |
+| `pitch` | `pitch.<packId>` | the pack's pitch-accent rows (`term`, `reading`, `key`, canonical `accents`), the matching rule in `../pitch/README.md` (#182) | — |
 | `images` | `images.<packId>` | the pack's word → picture map (`map`, the rows the server resolves) and the pictures a map row uses (`pictures`, each SVG in the stored canonical form); `languages` the pack's (#274; `../images/README.md`, "Offline") | — |
 
 An id matches `catalogue.json` `idPattern`. `.` separates type and pack id (pack ids and language codes have

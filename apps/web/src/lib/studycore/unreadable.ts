@@ -4,8 +4,8 @@
 // (unreadableReport.svelte.ts) keeps the last load's count per workspace for
 // the study page's notice. This module holds the pure parts.
 
-import { t } from '$lib/i18n';
-import { ShownError } from '$lib/api/userError';
+import { t } from '#lib/i18n/index.ts';
+import { ShownError } from '#lib/api/userError.ts';
 import type { StudyCollection } from './rows';
 
 /** Unreadable rows per collection (typed collections and rows). */

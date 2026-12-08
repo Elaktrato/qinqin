@@ -6,10 +6,10 @@
 	// in selection mode (a long press, or the Select button) a tap toggles it
 	// and every row shows a checkbox; Shift-click selects a range.
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { studyLang, wordReadingLang } from '$lib/i18n/lang';
-	import { Chip } from '$lib/ui';
-	import type { RomanisationView } from '$lib/languages/useRomanisation';
+	import { t } from '#lib/i18n/index.ts';
+	import { studyLang, wordReadingLang } from '#lib/i18n/lang.ts';
+	import { Tag } from '#lib/ui/index.ts';
+	import type { RomanisationView } from '#lib/languages/useRomanisation.ts';
 	import type { BrowseRow } from './browseRows';
 	import type { SortDir, SortKey } from './query';
 	import { columnLabel, dueText, intervalText, kindLabel, lastText, levelLabel, type DayEnv } from './browseView';
@@ -261,7 +261,7 @@
 								<button type="button" class="open word" lang={studyLang(language)} onclick={(e) => activate(e, row, index)} onkeydown={(e) => rowKey(e, index)}
 									>{row.written}</button
 								>
-								{#if row.suspended}<Chip>{t('flashcards.browse.state.suspended')}</Chip>{/if}
+								{#if row.suspended}<Tag>{t('flashcards.browse.state.suspended')}</Tag>{/if}
 							</span>
 							{#if showReading}
 								<span role="cell" class="c-reading muted" lang={wordReadingLang(language)}>{roman.text(row.reading, language)}</span>

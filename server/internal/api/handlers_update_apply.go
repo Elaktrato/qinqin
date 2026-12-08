@@ -2,8 +2,6 @@ package api
 
 import (
 	"context"
-	"crypto/rand"
-	"encoding/hex"
 	"errors"
 	"log"
 	"net/http"
@@ -13,6 +11,7 @@ import (
 	"qinqin/internal/auth"
 	"qinqin/internal/model"
 	"qinqin/internal/offsite"
+	"qinqin/internal/randx"
 	"qinqin/internal/update"
 )
 
@@ -60,14 +59,14 @@ type BackupClock func(ctx context.Context) (time.Time, error)
 // WithUpdateProvider sets the deployment provider and the image the
 // container runs (QINQIN_IMAGE).
 func WithUpdateProvider(p *update.Provider, image update.Image) Option {
-	return func(s *server) { s.apply.provider, s.apply.image = p, image }
+	return func(s *server) { s.adminArea.apply.provider, s.adminArea.apply.image = p, image }
 }
 
 // WithReseeder sets the reseeder of the update page.
-func WithReseeder(r Reseeder) Option { return func(s *server) { s.apply.reseeder = r } }
+func WithReseeder(r Reseeder) Option { return func(s *server) { s.adminArea.apply.reseeder = r } }
 
 // WithBackupClock replaces how the backup gate learns the newest backup.
-func WithBackupClock(c BackupClock) Option { return func(s *server) { s.apply.backups = c } }
+func WithBackupClock(c BackupClock) Option { return func(s *server) { s.adminArea.apply.backups = c } }
 
 // applyState is the update flow's part of the server.
 type applyState struct {
@@ -84,14 +83,14 @@ type applyState struct {
 	seedN    int
 }
 
-func (s *server) providerConfig() update.ProviderConfig {
+func (s *adminAPI) providerConfig() update.ProviderConfig {
 	if s.apply.provider == nil {
 		return update.ProviderConfig{Kind: update.KindManual}
 	}
 	return s.apply.provider.Config()
 }
 
-func (s *server) backupClock() BackupClock {
+func (s *adminAPI) backupClock() BackupClock {
 	if s.apply.backups != nil {
 		return s.apply.backups
 	}
@@ -121,7 +120,7 @@ type backupView struct {
 	MaxAgeSeconds int64   `json:"maxAgeSeconds"`
 }
 
-func (s *server) backupGate(ctx context.Context, now time.Time) (backupView, time.Time, error) {
+func (s *adminAPI) backupGate(ctx context.Context, now time.Time) (backupView, time.Time, error) {
 	v := backupView{MaxAgeSeconds: int64(BackupMaxAge.Seconds())}
 	at, err := s.backupClock()(ctx)
 	if err != nil || at.IsZero() {
@@ -168,7 +167,7 @@ type applyView struct {
 // applyTarget is the release an update would install, from the cached
 // release check (never a new request to GitHub), and why it cannot be
 // applied now ("" when it can).
-func (s *server) applyTarget(r *http.Request) (*targetView, string, error) {
+func (s *adminAPI) applyTarget(r *http.Request) (*targetView, string, error) {
 	cfg := s.providerConfig()
 	switch {
 	case cfg.Kind == update.KindManual && cfg.Problem == "":
@@ -186,7 +185,7 @@ func (s *server) applyTarget(r *http.Request) (*targetView, string, error) {
 	return t, "", nil
 }
 
-func (s *server) cachedTarget(r *http.Request, blocked string) (*targetView, string, error) {
+func (s *adminAPI) cachedTarget(r *http.Request, blocked string) (*targetView, string, error) {
 	set, err := update.LoadSettings(r.Context(), s.db)
 	if err != nil {
 		return nil, "", err
@@ -213,10 +212,7 @@ func firstNonEmpty(a, b string) string {
 // check they share), never an access token.
 
 // handleGetUpdateApply serves GET /api/admin/update/apply.
-func (s *server) handleGetUpdateApply(w http.ResponseWriter, r *http.Request) {
-	if s.requireStorageAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleGetUpdateApply(w http.ResponseWriter, r *http.Request) {
 	v, err := s.applyAnswer(r)
 	if err != nil {
 		writeInternal(w, r)
@@ -226,7 +222,7 @@ func (s *server) handleGetUpdateApply(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, v)
 }
 
-func (s *server) applyAnswer(r *http.Request) (applyView, error) {
+func (s *adminAPI) applyAnswer(r *http.Request) (applyView, error) {
 	ctx := r.Context()
 	now := s.now()
 	if err := update.SettleAttempts(ctx, s.db, s.buildVersion(), now); err != nil {
@@ -259,7 +255,7 @@ func (s *server) applyAnswer(r *http.Request) (applyView, error) {
 	return v, nil
 }
 
-func (s *server) seedAnswer(ctx context.Context) seedView {
+func (s *adminAPI) seedAnswer(ctx context.Context) seedView {
 	v := seedView{Due: []string{}}
 	if s.apply.reseeder == nil {
 		return v
@@ -289,31 +285,18 @@ func failKind(err error) string {
 	return update.FailUnreachable
 }
 
-func newNonce() (string, error) {
-	b := make([]byte, 16)
-	if _, err := rand.Read(b); err != nil {
-		return "", err
-	}
-	return hex.EncodeToString(b), nil
-}
-
 // handleApplyUpdate serves POST /api/admin/update/apply {target, confirm,
 // currentPassword, code?, skipBackup?}: the checks in the order of the
 // contract, then the provider; 202 with the attempt.
-func (s *server) handleApplyUpdate(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireStorageAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handleApplyUpdate(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	var req struct {
-		Target              string `json:"target"`
-		Confirm             bool   `json:"confirm"`
-		CurrentPassword     string `json:"currentPassword"`
-		Code                string `json:"code"`
-		PasskeyConfirmation string `json:"passkeyConfirmation"`
-		SkipBackup          bool   `json:"skipBackup"`
+		Target     string `json:"target"`
+		Confirm    bool   `json:"confirm"`
+		adminProof        // the acting administrator's re-authentication
+		SkipBackup bool   `json:"skipBackup"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	if !req.Confirm {
@@ -363,7 +346,7 @@ func (s *server) handleApplyUpdate(w http.ResponseWriter, r *http.Request) {
 	if !bv.Fresh {
 		backupAt = time.Time{}
 	}
-	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
+	if !s.requireAdminReauth(w, r, admin.ID, req.adminProof) {
 		return
 	}
 	if ok, retry := s.authLimiter("update-apply").Allow("all"); !ok {
@@ -383,12 +366,7 @@ func (s *server) handleApplyUpdate(w http.ResponseWriter, r *http.Request) {
 		s.apply.applying = false
 		s.apply.mu.Unlock()
 	}
-	nonce, err := newNonce()
-	if err != nil {
-		release()
-		writeInternal(w, r)
-		return
-	}
+	nonce := randx.Hex(16)
 	cfg := s.providerConfig()
 	a, err := update.RecordAttempt(ctx, s.db, update.NewAttempt{ActorID: admin.ID, Provider: cfg.Kind, From: s.buildVersion(), Target: target.Version,
 		Image: s.apply.image.Ref, BackupAt: backupAt, BackupSkipped: req.SkipBackup && !bv.Fresh, Nonce: nonce, Now: now})
@@ -400,12 +378,21 @@ func (s *server) handleApplyUpdate(w http.ResponseWriter, r *http.Request) {
 	s.sendToProvider(w, r, admin, a, target.Version, release)
 }
 
+// markSent records that the provider accepted attempt id. A failure is
+// logged, not answered: the provider already has the request, so the
+// attempt stays "requested" until the new version completes it (#408).
+func (s *adminAPI) markSent(ctx context.Context, id int64) {
+	if err := update.MarkSent(ctx, s.db, id); err != nil {
+		log.Printf("update: record attempt %d as sent: %v", id, err)
+	}
+}
+
 // sendToProvider calls the provider in the background and waits up to
 // providerAnswerWait for its answer: an answer decides (2xx sent, else
 // rejected with the kind); no answer yet counts as sent, and a later
 // refusal is still recorded. A call cut short by this server's shutdown
 // records nothing (the update is what stops the server).
-func (s *server) sendToProvider(w http.ResponseWriter, r *http.Request, admin *model.User, a update.Attempt, target string, release func()) {
+func (s *adminAPI) sendToProvider(w http.ResponseWriter, r *http.Request, admin *model.User, a update.Attempt, target string, release func()) {
 	done := make(chan error, 1)
 	parent := s.bg
 	if parent == nil {
@@ -423,7 +410,7 @@ func (s *server) sendToProvider(w http.ResponseWriter, r *http.Request, admin *m
 		}
 		dbctx := context.WithoutCancel(ctx)
 		if err == nil {
-			_ = update.MarkSent(dbctx, s.db, a.ID)
+			s.markSent(dbctx, a.ID)
 			return
 		}
 		kind := failKind(err)
@@ -440,11 +427,11 @@ func (s *server) sendToProvider(w http.ResponseWriter, r *http.Request, admin *m
 			writeError(w, http.StatusBadGateway, "provider_failed", "The deployment provider did not accept the update.", map[string]any{"reason": failKind(err), "attemptId": a.ID})
 			return
 		}
-		_ = update.MarkSent(r.Context(), s.db, a.ID)
+		s.markSent(r.Context(), a.ID)
 	case <-timer.C:
-		_ = update.MarkSent(r.Context(), s.db, a.ID)
+		s.markSent(r.Context(), a.ID)
 	case <-r.Context().Done():
-		_ = update.MarkSent(context.WithoutCancel(r.Context()), s.db, a.ID)
+		s.markSent(context.WithoutCancel(r.Context()), a.ID)
 		writeClientGone(w)
 		return
 	}
@@ -459,11 +446,8 @@ func (s *server) sendToProvider(w http.ResponseWriter, r *http.Request, admin *m
 
 // handleTestUpdateProvider serves POST /api/admin/update/provider/test: a
 // check that asks the provider for nothing (a connection, or a probe file).
-func (s *server) handleTestUpdateProvider(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireStorageAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handleTestUpdateProvider(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	cfg := s.providerConfig()
 	if !cfg.Configured() {
 		reason := blockNoProvider
@@ -487,11 +471,8 @@ func (s *server) handleTestUpdateProvider(w http.ResponseWriter, r *http.Request
 
 // handleRunSeed serves POST /api/admin/update/seed: reimports the due
 // packs in the background (one run at a time), audited packs_reseeded.
-func (s *server) handleRunSeed(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireStorageAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handleRunSeed(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	if s.apply.reseeder == nil {
 		writeError(w, http.StatusConflict, "nothing_to_seed", "No bundled pack needs a new seed.")
 		return

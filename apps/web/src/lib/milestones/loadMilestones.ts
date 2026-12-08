@@ -6,28 +6,29 @@
 // the timelines and the character universe it already loaded. Rule:
 // docs/contracts/milestones/.
 
-import { getLanguage } from '$lib/i18n';
-import type { Session } from '$lib/context/session.svelte';
-import { fetchSchemeCharacters, getSchemeEntries, getSchemes } from '$lib/api/schemes';
-import type { CharRow } from '$lib/api/types';
+import { getLanguage } from '#lib/i18n/index.ts';
+import type { Session } from '#lib/context/session.svelte.ts';
+import { fetchSchemeCharacters, getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
+import type { CharRow } from '#lib/api/types.ts';
 
-import { COURSES_ID, FLASHCARDS_ID, JOURNAL_ID, READER_ID, featureEnabled } from '$lib/features';
-import { workspaceCourse } from '$lib/features/courses/courseData';
-import { levelDecks, levelItems, ownedLevelDeckId } from '$lib/features/flashcards/decks/systemDecks';
-import { usesHan } from '$lib/languages';
-import type { FeatureSwitchesValue } from '$lib/features/switches.svelte';
-import { buildSections } from '$lib/studycore/charGroups';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { saveSeenMilestones } from '$lib/studycore/commands/keyed';
-import { GENERAL_DECK_ID } from '$lib/studycore/types';
-import type { StudyCard } from '$lib/studycore/types';
-import { vacationRuns } from '$lib/studycore/vacation';
-import type { Timelines } from '$lib/weekly/replay';
+import { COURSES_ID, FLASHCARDS_ID, JOURNAL_ID, READER_ID, featureEnabled } from '#lib/features/index.ts';
+import { workspaceCourse } from '#lib/features/courses/courseData.ts';
+import { levelDecks, levelItems, ownedLevelDeckId } from '#lib/features/flashcards/decks/systemDecks.ts';
+import { usesHan } from '#lib/languages/index.ts';
+import type { FeatureSwitchesValue } from '#lib/features/switches.svelte.ts';
+import { buildSections } from '#lib/studycore/charGroups.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { saveSeenMilestones } from '#lib/studycore/commands/keyed.ts';
+import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
+import { vacationRuns } from '#lib/studycore/vacation.ts';
+import type { Timelines } from '#lib/weekly/replay.ts';
 import { MILESTONE_KEY_PREFIX, courseFamilies, enabledFamilies, logFamilies } from './catalogue';
 import { courseNames, reachedFromCourse } from './courseReached';
 import { milestoneTitle } from './milestoneText';
 import { milestoneCard, milestoneHistory, unseenReached, type CardPlan, type HistoryItem } from './plan';
-import { reachedFromLog, type Reached } from './reached';
+import { nextUp, type NextUp } from './nextUp';
+import { logTotals, reachedFromLog, type Reached } from './reached';
 import { reachedFromReplay, type LevelInput } from './replayReached';
 import {
 	addPending,
@@ -52,6 +53,8 @@ export interface MilestonesView {
 	live: ReadonlyMap<string, SeenMilestone>;
 	/** Tombstoned seen rows: id → newest stamp (a re-dismiss is stamped after it). */
 	tombstones?: ReadonlyMap<string, string>;
+	/** The milestones closest to their next threshold (contract "Next up", #363); [] before the switches load. */
+	next?: NextUp[];
 }
 
 export interface WeekInputs {
@@ -201,6 +204,7 @@ export async function loadMilestones(
 	const states = opts.states;
 	let reached: Reached[] = [];
 	let names = new Map<string, string>();
+	let next: NextUp[] = [];
 	if (states.status === 'ready') {
 		const all = enabledFamilies({
 			flashcards: featureEnabled(FLASHCARDS_ID, states.list),
@@ -214,6 +218,8 @@ export async function loadMilestones(
 		const vacation = vacationRuns(data.vacations ?? [], workspaceId, today);
 		// The log as loaded (filtered inside, keyed by content): a reload is a memo hit.
 		reached = reachedFromLog(session.caches.reached, { reviews: data.reviews, events: log, workspaceId, cards: data.cards, deckIds, day, vacation, now, families });
+		const totals = logTotals(reached);
+		if (totals !== null) next = nextUp(totals, families);
 		if (opts.scope === 'week' && opts.week !== undefined && families.has('words-mature')) {
 			const chars = families.has('characters-learned') ? opts.week.chars : null;
 			const loaded = families.has('level-complete') ? await loadLevels(session, opts.language, opts.week.chars) : null;
@@ -251,7 +257,7 @@ export async function loadMilestones(
 	// A level no longer installed has no name: it stays seen, unlisted.
 	const history = milestoneHistory(reached, live, pending, day).filter((item) => title(item.id) !== null);
 	if (plan.kind !== 'none') for (const id of plan.ids) title(id);
-	return { workspaceId, plan, history, titles, reached, live, tombstones };
+	return { workspaceId, plan, history, titles, reached, live, tombstones, next };
 }
 
 /**

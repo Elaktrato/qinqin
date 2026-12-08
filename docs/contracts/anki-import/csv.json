@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "rule": "anki-import/csv",
+  "limits": { "maxRows": 50000, "maxColumns": 64, "maxCellBytes": 65536 },
+  "cases": [
+    {
+      "name": "Anki's plain-text export: headers, tab, html, tags and deck columns",
+      "input": "#separator:tab\n#html:true\n#deck column:1\n#tags column:4\n#columns:Deck\tFront\tBack\tTags\nChinese::HSK1\t<b>学习</b>\tto study\tverb hsk1\nChinese::HSK1\t水\twater\t\n",
+      "expect": {
+        "html": true,
+        "fields": ["Front", "Back"],
+        "notes": [
+          { "fields": ["<b>学习</b>", "to study"], "deck": "Chinese::HSK1", "tags": ["verb", "hsk1"], "guid": "" },
+          { "fields": ["水", "water"], "deck": "Chinese::HSK1", "tags": [], "guid": "" }
+        ]
+      }
+    },
+    {
+      "name": "a guid column and a fixed deck header",
+      "input": "#separator:Comma\n#html:false\n#guid column:1\n#deck:Japanese\n\"a1b2\",猫,ねこ\n",
+      "expect": {
+        "html": false,
+        "fields": ["Field 1", "Field 2"],
+        "notes": [{ "fields": ["猫", "ねこ"], "deck": "Japanese", "tags": [], "guid": "a1b2" }]
+      }
+    },
+    {
+      "name": "no headers: the separator is sniffed from the first line (tab before semicolon before comma)",
+      "input": "猫;ねこ;cat\n犬;いぬ;dog\n",
+      "expect": {
+        "html": false,
+        "fields": ["Field 1", "Field 2", "Field 3"],
+        "notes": [
+          { "fields": ["猫", "ねこ", "cat"], "deck": "", "tags": [], "guid": "" },
+          { "fields": ["犬", "いぬ", "dog"], "deck": "", "tags": [], "guid": "" }
+        ]
+      }
+    },
+    {
+      "name": "a first row naming a known field is a header",
+      "input": "\ufeffWord,Reading,Meaning\n学习,xuéxí,to study\n",
+      "expect": {
+        "html": false,
+        "fields": ["Word", "Reading", "Meaning"],
+        "notes": [{ "fields": ["学习", "xuéxí", "to study"], "deck": "", "tags": [], "guid": "" }]
+      }
+    },
+    {
+      "name": "qinqin's own export: its decks and tags columns are read",
+      "input": "card_id,entry_id,kind,written,reading,meaning,decks,tags\nc-vocab-1,1,vocab,水,shuǐ,water,HSK 1,hsk1 noun\n",
+      "expect": {
+        "html": false,
+        "fields": ["card_id", "entry_id", "kind", "written", "reading", "meaning"],
+        "notes": [{ "fields": ["c-vocab-1", "1", "vocab", "水", "shuǐ", "water"], "deck": "HSK 1", "tags": ["hsk1", "noun"], "guid": "" }]
+      }
+    },
+    {
+      "name": "quoted cells keep separators and line breaks; short rows are padded, blank rows skipped",
+      "input": "#separator:comma\n\"a,b\",\"line\nbreak\"\n\nc\n",
+      "expect": {
+        "html": false,
+        "fields": ["Field 1", "Field 2"],
+        "notes": [
+          { "fields": ["a,b", "line\nbreak"], "deck": "", "tags": [], "guid": "" },
+          { "fields": ["c", ""], "deck": "", "tags": [], "guid": "" }
+        ]
+      }
+    },
+    {
+      "name": "invalid UTF-8 is replaced, not refused",
+      "inputBase64": "/yznjKsK",
+      "expect": {
+        "html": false,
+        "fields": ["Field 1", "Field 2"],
+        "notes": [{ "fields": ["\ufffd", "猫"], "deck": "", "tags": [], "guid": "" }]
+      }
+    },
+    { "name": "an empty file has no notes", "input": "#separator:tab\n", "error": "anki_import_empty" },
+    { "name": "a header-only file has no notes", "input": "Word,Reading\n", "error": "anki_import_empty" }
+  ]
+}

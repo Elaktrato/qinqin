@@ -3,11 +3,11 @@ import type { StudyState } from '../data';
 // (user-global), the daily goal, known marks and seen milestones — through
 // commands/write.ts (lib/sync/keyed.ts underneath).
 
-import { ApiError } from '$lib/api/client';
-import { GOALS_KEY, type GoalsRow } from '$lib/goals/goals';
-import { MILESTONE_KEY_PREFIX } from '$lib/milestones/catalogue';
-import { STUDY_PLAN_KEY } from '$lib/studyplan/row';
-import { PartialPushError } from '$lib/sync/push';
+import { ApiError } from '#lib/api/client.ts';
+import { GOALS_KEY, type GoalsRow } from '#lib/goals/goals.ts';
+import { MILESTONE_KEY_PREFIX } from '#lib/milestones/catalogue.ts';
+import { STUDY_PLAN_KEY } from '#lib/studyplan/row.ts';
+import { PartialPushError } from '#lib/sync/push.ts';
 import { knownMarkKey, knownMarkRow, type KnownBatch } from '../knownMarks';
 import { VACATION_PREFIX, type VacationPeriod } from '../vacation';
 import { LEECH_POLICY_KEY } from '../leech';

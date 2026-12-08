@@ -5,10 +5,10 @@
 // (EligibilityIndex) planning never plans such a card.
 
 import { describe, expect, it } from 'vitest';
-import * as build from '$lib/testing/study';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { UTC_CONTEXT } from '$lib/studycore/studyContext';
-import type { StudyCard, StudyCardKind } from '$lib/studycore/types';
+import * as build from '#lib/testing/study.ts';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { UTC_CONTEXT } from '#lib/studycore/studyContext.ts';
+import type { StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
 import { deckSessionPlan, dropItem, type DeckSessionPlan } from '../session/cardFlow';
 import { EligibilityIndex } from '../session/eligibility.svelte';
 import { planSetup, type SetupPlanInput } from './setupPlan';

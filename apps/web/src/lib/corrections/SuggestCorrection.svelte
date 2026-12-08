@@ -6,13 +6,13 @@
 	//
 	// API: <SuggestCorrection entry initialKind? onclose />
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { CORRECTION_KINDS, suggestCorrection, type CorrectionKind } from '$lib/api/corrections';
-	import { myGroups, type GroupView } from '$lib/api/groups';
-	import type { Entry } from '$lib/api/types';
-	import { t } from '$lib/i18n';
-	import { studyLang } from '$lib/i18n/lang';
-	import { Button, Field, Section, Select } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { CORRECTION_KINDS, suggestCorrection, type CorrectionKind } from '#lib/api/corrections.ts';
+	import { myGroups, type GroupView } from '#lib/api/groups.ts';
+	import type { Entry } from '#lib/api/types.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { Button, Field, Section, Select } from '#lib/ui/index.ts';
 	import { buildPatch, CORRECTION_LIMITS, entryLicense, senseChoices, type CorrectionForm } from './corrections';
 	import { kindLabel } from './labels';
 

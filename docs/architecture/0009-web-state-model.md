@@ -24,8 +24,8 @@ the registry #173 added (onSessionEnd, with sessionEpoch checks against late ans
   reaches a browser global or another module's instance by itself.
 - **One app context** per tab (`AppContext`, `apps/web/src/lib/context/app.svelte.ts`): what is tab-wide and
   outlives a sign-in: auth (`apps/web/src/lib/auth/auth.svelte.ts`), connectivity and the PWA state (the install
-  prompt, the service worker's update), the sign-out prompt, the theme, the navigation layout, the font faces,
-  the page frame (`apps/web/src/lib/frame/pageFrame.svelte.ts`), and the current session. The root layout
+  prompt, the service worker's update), the sign-out prompt, the theme, the navigation layout, the font faces
+  and the current session (the page frame's title and actions slot went with #356). The root layout
   (`apps/web/src/routes/+layout.svelte`) creates it, starts it (it installs the API client's one observer,
   `setApiObserver`) and disposes it when it unmounts.
 - **One session context** per signed-in session (`Session`, `apps/web/src/lib/context/session.svelte.ts`):

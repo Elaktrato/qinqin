@@ -1,6 +1,6 @@
 // The labels of dictionary corrections (#333): a kind, where a correction applies and a suggestion's status.
-import type { CorrectionKind, CorrectionStatus } from '$lib/api/corrections';
-import { t } from '$lib/i18n';
+import type { CorrectionKind, CorrectionStatus } from '#lib/api/corrections.ts';
+import { t } from '#lib/i18n/index.ts';
 
 export function kindLabel(kind: CorrectionKind): string {
 	switch (kind) {

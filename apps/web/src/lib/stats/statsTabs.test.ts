@@ -1,37 +1,43 @@
 import { describe, expect, it } from 'vitest';
-import { activeStatsTab, statsPanelLabel, statsTabs, tabKeyTarget } from './statsTabs';
+import { activeStatsTab, isStatsTab, statsPanelLabel, statsTabs, tabKeyTarget } from './statsTabs';
 
 describe('statsTabs', () => {
-	it('offers Overview, Week and Characters for Han languages', () => {
-		expect(statsTabs('zh').map((tab) => tab.id)).toEqual(['overview', 'week', 'characters']);
-		expect(statsTabs('ja').map((tab) => tab.id)).toEqual(['overview', 'week', 'characters']);
-		expect(statsTabs('zh-TW').map((tab) => tab.id)).toEqual(['overview', 'week', 'characters']);
+	it('offers Overview, Characters, Forecast and Goals for Han languages with flashcards on', () => {
+		expect(statsTabs('zh', true).map((tab) => tab.id)).toEqual(['overview', 'characters', 'forecast', 'goals']);
+		expect(statsTabs('ja', true).map((tab) => tab.id)).toEqual(['overview', 'characters', 'forecast', 'goals']);
+		expect(statsTabs('zh-TW', true).map((tab) => tab.id)).toEqual(['overview', 'characters', 'forecast', 'goals']);
 	});
 
-	it('offers Overview and Week for other languages', () => {
-		expect(statsTabs('es').map((tab) => tab.id)).toEqual(['overview', 'week']);
-		expect(statsTabs('ko').map((tab) => tab.id)).toEqual(['overview', 'week']);
+	it('leaves Characters out for other languages and Forecast out with flashcards off; Goals always (#363)', () => {
+		expect(statsTabs('es', true).map((tab) => tab.id)).toEqual(['overview', 'forecast', 'goals']);
+		expect(statsTabs('zh', false).map((tab) => tab.id)).toEqual(['overview', 'characters', 'goals']);
+		expect(statsTabs('ko', false).map((tab) => tab.id)).toEqual(['overview', 'goals']);
 	});
 
 	it('offers only Overview while no workspace is chosen', () => {
-		expect(statsTabs(null).map((tab) => tab.id)).toEqual(['overview']);
+		expect(statsTabs(null, true).map((tab) => tab.id)).toEqual(['overview']);
 	});
 
 	it('links each tab to its own URL', () => {
-		expect(statsTabs('zh')).toEqual([
+		expect(statsTabs('zh', true)).toEqual([
 			{ id: 'overview', label: 'Overview', href: '/stats' },
-			{ id: 'week', label: 'Week', href: '/stats/week' },
-			{ id: 'characters', label: 'Characters', href: '/stats/characters' }
+			{ id: 'characters', label: 'Characters', href: '/stats/characters' },
+			{ id: 'forecast', label: 'Forecast', href: '/stats/forecast' },
+			{ id: 'goals', label: 'Goals', href: '/stats/goals' }
 		]);
 	});
 });
 
 describe('activeStatsTab', () => {
-	it('maps the Stats URLs to their tab', () => {
+	it('maps the Progress URLs to their view; your week is a page of its own', () => {
 		expect(activeStatsTab('/stats')).toBe('overview');
 		expect(activeStatsTab('/stats/')).toBe('overview');
 		expect(activeStatsTab('/stats/characters')).toBe('characters');
 		expect(activeStatsTab('/stats/characters/')).toBe('characters');
+		expect(activeStatsTab('/stats/forecast')).toBe('forecast');
+		expect(activeStatsTab('/stats/week')).toBe('week');
+		expect(activeStatsTab('/stats/goals')).toBe('goals');
+		expect(activeStatsTab('/stats/milestones')).toBe('milestones');
 	});
 
 	it('is null anywhere else', () => {
@@ -39,6 +45,17 @@ describe('activeStatsTab', () => {
 		expect(activeStatsTab('/statsx')).toBeNull();
 		expect(activeStatsTab('/study/map')).toBeNull();
 		expect(activeStatsTab('/')).toBeNull();
+	});
+});
+
+describe('isStatsTab', () => {
+	it('the four views are tabs; your week and milestones are not', () => {
+		expect(isStatsTab('overview')).toBe(true);
+		expect(isStatsTab('forecast')).toBe(true);
+		expect(isStatsTab('goals')).toBe(true);
+		expect(isStatsTab('week')).toBe(false);
+		expect(isStatsTab('milestones')).toBe(false);
+		expect(isStatsTab(null)).toBe(false);
 	});
 });
 
@@ -73,22 +90,17 @@ describe('tabKeyTarget', () => {
 	});
 });
 
-describe('the Week tab', () => {
-	it('sits between Overview and Characters whenever a workspace is chosen', () => {
-		expect(statsTabs('zh').map((tab) => tab.id)).toEqual(['overview', 'week', 'characters']);
-		expect(statsTabs('es').map((tab) => tab.id)).toEqual(['overview', 'week']);
-		expect(statsTabs(null).map((tab) => tab.id)).toEqual(['overview']);
-		expect(statsTabs('es')[1]).toEqual({ id: 'week', label: 'Week', href: '/stats/week' });
-	});
-
-	it('is active on /stats/week, with or without a query', () => {
+describe('your week', () => {
+	it('is never a tab, and is active on /stats/week, with or without a slash', () => {
+		expect(statsTabs('zh', true).map((tab) => tab.id)).not.toContain('week');
 		expect(activeStatsTab('/stats/week')).toBe('week');
 		expect(activeStatsTab('/stats/week/')).toBe('week');
 	});
 
 	it('names the panel', () => {
-		expect(statsPanelLabel('week')).toBe('Week');
+		expect(statsPanelLabel('week')).toBe('Your week');
 		expect(statsPanelLabel('characters')).toBe('Characters');
+		expect(statsPanelLabel('forecast')).toBe('Forecast');
 		expect(statsPanelLabel('overview')).toBe('Overview');
 		expect(statsPanelLabel(null)).toBe('Overview');
 	});

@@ -1,9 +1,9 @@
 // Pure logic of Settings -> Account -> Your data (export and restore).
 
-import { API_ERROR_KEYS, apiErrorText } from '$lib/api/apiErrors';
-import { t, type MessageKey } from '$lib/i18n';
-import { formatList, formatNumber } from '$lib/i18n/format';
-import { PENDING_REVIEWS_KEY } from '$lib/studycore/events';
+import { API_ERROR_KEYS, apiErrorText } from '#lib/api/apiErrors.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
+import { formatList, formatNumber } from '#lib/i18n/format.ts';
+import { PENDING_REVIEWS_KEY } from '#lib/studycore/events.ts';
 
 export interface Counts {
 	workspaces: number;

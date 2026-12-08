@@ -11,6 +11,7 @@ import (
 	"log"
 	"strings"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
 )
 
@@ -179,7 +180,7 @@ func ExportPack(t Theme) ([]byte, error) {
 
 // ListOwn returns the user's personal themes, oldest first. A stored row
 // that no longer parses is skipped and logged (it was validated on write).
-func ListOwn(ctx context.Context, q Querier, userID int64) ([]Theme, error) {
+func ListOwn(ctx context.Context, q dbx.Querier, userID int64) ([]Theme, error) {
 	rows, err := q.QueryContext(ctx, `SELECT theme_id, data FROM user_themes WHERE user_id = ? ORDER BY created_at, rowid`, userID)
 	if err != nil {
 		return nil, fmt.Errorf("themes: list own: %w", err)
@@ -205,7 +206,7 @@ func ListOwn(ctx context.Context, q Querier, userID int64) ([]Theme, error) {
 }
 
 // GetOwn returns one personal theme of the user, or ErrOwnNotFound.
-func GetOwn(ctx context.Context, q Querier, userID int64, id string) (Theme, error) {
+func GetOwn(ctx context.Context, q dbx.Querier, userID int64, id string) (Theme, error) {
 	var data string
 	err := q.QueryRowContext(ctx, `SELECT data FROM user_themes WHERE user_id = ? AND theme_id = ?`, userID, id).Scan(&data)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -237,7 +238,7 @@ func PutOwn(ctx context.Context, sqlDB *sql.DB, userID int64, t Theme) (created 
 	if err != nil {
 		return false, fmt.Errorf("themes: put own: %w", err)
 	}
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return false, fmt.Errorf("themes: put own: %w", err)
 	}

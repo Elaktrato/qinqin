@@ -1,7 +1,7 @@
 // The signed-in user's announcements (#320): owned by the session (record 0009). Loaded when the session starts and
 // again when the tab comes back into view; dismissing hides the banner at once and tells the server.
-import type { AnnouncementItem } from '$lib/api/announcements';
-import type { Api, VisibilitySource } from '$lib/context/deps';
+import type { AnnouncementItem } from '#lib/api/announcements.ts';
+import type { Api, VisibilitySource } from '#lib/context/deps.ts';
 import { bannerOrder, inBanner } from './rules';
 
 export interface AnnouncementsDeps {

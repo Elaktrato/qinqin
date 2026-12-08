@@ -7,19 +7,19 @@
 // studied); buried cards and "skip" flags are not applied, and new cards are never counted. `dueNow` is the
 // decks page's overall due count (deckNumbers), daily limits not applied.
 
-import { isSuspended } from '$lib/studycore/suspend';
+import { isSuspended } from '#lib/studycore/suspend.ts';
 import { api as defaultApi } from '../api/client';
-import type { Session } from '$lib/context/session.svelte';
-import { loadGoalStatus, type GoalView } from '$lib/goals/loadGoal';
-import { deckNumbers, scheduleIndex } from '$lib/features/flashcards/decks/deckStats';
-import { sessionKinds } from '$lib/features/flashcards/decks/studyStart';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { contextForData } from '$lib/studycore/currentContext';
-import { activeWeights } from '$lib/studycore/readModel';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { GENERAL_DECK_ID } from '$lib/studycore/types';
-import { vacationRuns, type Run } from '$lib/studycore/vacation';
-import { addDays } from '$lib/time/studyDay';
+import type { Session } from '#lib/context/session.svelte.ts';
+import { loadGoalStatus, type GoalView } from '#lib/goals/loadGoal.ts';
+import { deckNumbers, scheduleIndex } from '#lib/features/flashcards/decks/deckStats.ts';
+import { sessionKinds } from '#lib/features/flashcards/decks/studyStart.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { contextForData } from '#lib/studycore/currentContext.ts';
+import { activeWeights } from '#lib/studycore/readModel.ts';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+import { vacationRuns, type Run } from '#lib/studycore/vacation.ts';
+import { addDays } from '#lib/time/studyDay.ts';
 
 export const MAX_BUCKETS = 400;
 export const BUCKET_DAYS = 14;

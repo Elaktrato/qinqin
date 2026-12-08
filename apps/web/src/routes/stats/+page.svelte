@@ -1,65 +1,271 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { placeWidgets } from '$lib/widgets/layout';
-	import { allWidgets } from '$lib/widgets/registry';
-	import { statsOrder } from '$lib/stats/order';
-	import { useSession } from '$lib/context/context';
+	// Progress → Overview (#363, Progress board): the characters donut on the map's set with three numbers, reviews
+	// over 30 days as a line, time this week by area, and the month as dots. Every number comes from
+	// lib/stats/loadOverview.ts (the rules: docs/contracts/stats/ "The overview"); this page only lays them out.
+	import { loadErrorText } from '#lib/api/apiErrors.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { featureEnabled, FLASHCARDS_ID } from '#lib/features/index.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDay, formatNumber, formatPercent, formatWeekday } from '#lib/i18n/format.ts';
+	import { loadOverview, type OverviewView } from '#lib/stats/loadOverview.ts';
+	import { downCount } from '#lib/stats/mapSet.ts';
+	import type { MonthCell } from '#lib/stats/overview.ts';
+	import { formatDuration } from '#lib/stats/readingTime.ts';
+	import type { ReviewDay } from '#lib/stats/summary.ts';
+	import { STUDIED_STAGES, stageLabel } from '#lib/stages/stages.ts';
+	import { ALL_WORKSPACES, onStudyChange } from '#lib/studycore/data.ts';
+	import { onContextStale } from '#lib/studycore/currentContext.ts';
+	import { addDays } from '#lib/time/studyDay.ts';
+	import Donut from '#lib/ui/Donut.svelte';
+	import LoadState from '#lib/ui/LoadState.svelte';
+	import MonthDots from '#lib/ui/MonthDots.svelte';
+	import { resource } from '#lib/ui/resource.svelte.ts';
+	import SectionHeading from '#lib/ui/SectionHeading.svelte';
+	import ShareBar from '#lib/ui/ShareBar.svelte';
+	import StateNote from '#lib/ui/StateNote.svelte';
+	import TrendLine from '#lib/ui/TrendLine.svelte';
 
 	const session = useSession();
-	// The design's default arrangement first, then every other available
-	// widget in registry order (core, then the features'); only the home
-	// page is arranged by the user. Feature widgets join once the feature
-	// switches are loaded, as on home.
-	const states = $derived(session.features.status === 'ready' ? session.features.list : []);
-	const placed = $derived(
-		placeWidgets(
-			statsOrder(
-				allWidgets(states, session.workspaces.language).filter((widget) =>
-					widget.surfaces.includes('stats')
-				)
-			)
-		)
+	const workspace = $derived(session.workspaces.current);
+	const flashcards = $derived(
+		session.features.status === 'ready' ? featureEnabled(FLASHCARDS_ID, session.features.list) : true
 	);
+
+	const overview = resource<OverviewView>(
+		() => {
+			const ws = workspace!;
+			return loadOverview(session, { id: ws.id, language: ws.language, settings: ws.settings }, { flashcards });
+		},
+		{
+			key: () => [workspace?.id, workspace?.language, flashcards, JSON.stringify(workspace?.settings?.masteryMap ?? null)],
+			gate: () => (workspace === null ? 'no-workspace' : null),
+			empty: () => false
+		}
+	);
+
+	// A new learner day, a posted review or a study-data write changes the numbers.
+	$effect(() => onContextStale(session.zone, () => void overview.reload()));
+	$effect(() => {
+		const id = workspace?.id ?? null;
+		const again = (touched: number): void => {
+			if (id !== null && (touched === id || touched === ALL_WORKSPACES)) void overview.reload();
+		};
+		const offLog = session.events.onChange(again);
+		const offWrite = onStudyChange(session.study, again);
+		return () => {
+			offLog();
+			offWrite();
+		};
+	});
+
+	const DONUT_ORDER = [...STUDIED_STAGES].reverse();
+
+	function reviewTip(day: ReviewDay): string {
+		const date = formatDay(day.day, { day: 'numeric', month: 'short' });
+		return t(day.today ? 'stats.reviewsPerDay.dayToday' : 'stats.reviewsPerDay.day', { day: date, count: day.count });
+	}
+
+	function dayTip(cell: MonthCell, goal: boolean): string {
+		if (cell.day === null) return '';
+		const day = formatDay(cell.day, { day: 'numeric', month: 'short' });
+		if (cell.vacation) return t('stats.forecast.dayVacation', { day });
+		if (goal && cell.share > 0) return t('stats.overview.dayGoal', { day, percent: formatPercent(cell.share) });
+		return t(cell.done || cell.share > 0 ? 'stats.overview.dayStudied' : 'stats.overview.dayNone', { day });
+	}
+
+	function weekdays(today: string): string[] {
+		const monday = addDays(today, -((new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7));
+		return Array.from({ length: 7 }, (_, i) => formatWeekday(addDays(monday, i), 'narrow'));
+	}
 </script>
 
-{#if placed.length > 0}
-	<div class="widgets" data-widget-slot="stats">
-		{#each placed as { widget, span } (widget.id)}
-			{@const Widget = widget.component}
-			<div class="widget" class:span data-widget={widget.id}>
-				<Widget />
-			</div>
-		{/each}
-	</div>
-{:else}
-	<p class="empty">{t('stats.empty')}</p>
-{/if}
+<LoadState
+	resource={overview}
+	count={4}
+	errorText={loadErrorText}
+	noWorkspace={{ text: t('stats.overview.noWorkspace') }}
+>
+	{#snippet children(view: OverviewView)}
+		{@const donut = view.donut}
+		{@const monthName = formatDay(`${view.month.month}-01`, { month: 'long' })}
+		{@const line = t(view.month.goal ? 'stats.overview.monthGoal' : 'stats.overview.monthStudied', {
+			done: formatNumber(view.month.line.done),
+			of: formatNumber(view.month.line.of)
+		})}
+		<div class="overview">
+			{#if donut !== null || view.numbers !== null}
+				<section class="head" aria-label={t('stats.overview.summary')}>
+					{#if donut !== null}
+						{@const down = downCount(donut.stats.byStage)}
+						<Donut
+							href="/stats/characters"
+							value={formatNumber(down)}
+							caption={t('stats.overview.of', { total: formatNumber(donut.stats.total) })}
+							total={donut.stats.total}
+							label={t('stats.overview.donutLabel', { down: formatNumber(down), total: formatNumber(donut.stats.total), set: donut.label })}
+							segments={DONUT_ORDER.map((stage) => ({ label: stageLabel(stage), value: donut.stats.byStage[stage], tone: stage }))}
+						/>
+					{/if}
+					<div class="numbers">
+						{#if donut !== null}<p class="kicker">{t('stats.overview.charactersOf', { set: donut.label })}</p>{/if}
+						{#if view.numbers !== null}
+							<dl>
+								<div><dt>{t('stats.summary.streak')}</dt><dd>{t('stats.overview.streakDays', { count: view.numbers.streak })}</dd></div>
+								<div><dt>{t('stats.summary.wordsKnown')}</dt><dd>{formatNumber(view.numbers.wordsKnown)}</dd></div>
+								<div>
+									<dt>{t('stats.summary.recall')}</dt>
+									<dd>{view.numbers.recall.share === null ? t('stats.overview.noValue') : formatPercent(view.numbers.recall.share)}</dd>
+								</div>
+							</dl>
+						{/if}
+					</div>
+				</section>
+			{/if}
+
+			{#if view.reviews !== null}
+				{@const series = view.reviews.series}
+				{@const counts = series.map((d) => d.count)}
+				<section aria-labelledby="reviews-heading">
+					<SectionHeading id="reviews-heading" text={t('stats.overview.reviews')}>
+						{#snippet actions()}<span class="meta">{t('stats.overview.reviewsMeta', { average: formatNumber(view.reviews!.average) })}</span>{/snippet}
+					</SectionHeading>
+					{#if counts.every((n) => n === 0)}
+						<StateNote kind="empty" layout="inline" title={t('stats.overview.reviewsNone')} />
+					{:else}
+						<TrendLine
+							average={view.reviews.average}
+							label={t('stats.overview.reviewsLabel', {
+								min: formatNumber(Math.min(...counts)),
+								max: formatNumber(Math.max(...counts)),
+								average: formatNumber(view.reviews.average)
+							})}
+							points={series.map((d) => ({ value: d.count, tip: reviewTip(d) }))}
+						/>
+					{/if}
+				</section>
+			{/if}
+
+			<section aria-labelledby="week-heading">
+				<SectionHeading id="week-heading" text={t('stats.overview.week')}>
+					{#snippet actions()}
+						<a class="link" href="/stats/week">{t('stats.overview.weekLink', { time: formatDuration(view.week.total) })}</a>
+					{/snippet}
+				</SectionHeading>
+				{#if view.week.areas.length === 0}
+					<p class="quiet">{t('stats.overview.weekNone')}</p>
+				{:else}
+					<ShareBar
+						label={t('stats.overview.weekLabel')}
+						parts={view.week.areas.map((a) => ({
+							label: a.area === 'flashcards' ? t('stats.overview.area.flashcards') : t('stats.overview.area.reading'),
+							value: a.seconds,
+							text: formatDuration(a.seconds)
+						}))}
+					/>
+				{/if}
+			</section>
+
+			<section aria-labelledby="month-heading">
+				<SectionHeading id="month-heading" text={monthName}>
+					{#snippet actions()}<a class="link" href="/stats/milestones">{t('stats.overview.monthLink', { line })}</a>{/snippet}
+				</SectionHeading>
+				<MonthDots
+					label={t('stats.overview.monthLabel', { month: monthName, line })}
+					weekdays={weekdays(view.today)}
+					cells={view.month.cells.map((cell) => ({ ...cell, tip: dayTip(cell, view.month.goal) }))}
+				/>
+			</section>
+
+			{#if view.activityFailed}
+				<p class="quiet" role="status">{t('stats.overview.activityFailed')}</p>
+			{/if}
+		</div>
+	{/snippet}
+</LoadState>
 
 <style>
-	/* One column on phones, two from ~900 px; wide widgets and a normal
-	   one without a partner span the row (placeWidgets). No box: space
-	   groups the widgets (design §5). */
-	.widgets {
+	.overview {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--space-6) var(--space-5);
+		gap: var(--space-5);
 	}
-
-	@media (min-width: 900px) {
-		.widgets {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
-		.widget.span {
-			grid-column: 1 / -1;
-		}
+	.head {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+		padding-bottom: var(--space-3);
+		border-bottom: 1px solid var(--hair);
 	}
-
-	.widget {
+	.numbers {
+		flex: 1 1 auto;
 		min-width: 0;
+		display: grid;
+		gap: var(--space-1);
 	}
-
-	.empty {
+	.kicker {
+		margin: 0;
+		font-size: var(--font-size-xs);
+		font-weight: var(--weight-bold);
 		color: var(--readable-muted);
+	}
+	dl {
+		display: grid;
+		gap: var(--space-1);
+		margin: 0;
+	}
+	dl div {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: var(--space-3);
+	}
+	dt {
+		font-size: var(--font-size-label);
+		font-weight: var(--weight-strong);
+		color: var(--readable-muted);
+	}
+	dd {
+		margin: 0;
+		font-size: var(--font-size-l);
+		font-weight: var(--weight-heavy);
+	}
+	/* Desktop (#369): the three numbers side by side, each over its label, instead of a label at one edge of the
+	   column and its number at the other. */
+	@media (min-width: 720px) {
+		dl {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--space-4);
+		}
+		dl div {
+			flex-direction: column-reverse;
+			justify-content: flex-end;
+			align-items: flex-start;
+			gap: 0;
+		}
+		dd {
+			font-size: var(--font-size-xl);
+		}
+	}
+	.meta,
+	.quiet {
+		font-size: var(--font-size-xs);
+		color: var(--readable-muted);
+	}
+	.quiet {
+		margin: 0;
+	}
+	.link {
+		font-size: var(--font-size-xs);
+		font-weight: var(--weight-bold);
+		color: var(--reading-accent);
+		text-decoration: none;
+	}
+	.link:hover {
+		text-decoration: underline;
+	}
+	section > :global(.trend),
+	section > :global(.share),
+	section > :global(.month) {
+		margin-top: var(--space-2);
 	}
 </style>

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { manualTimers } from '$lib/testing/context';
-import { t as translate } from '$lib/i18n';
+import { manualTimers } from '#lib/testing/context.ts';
+import { t as translate } from '#lib/i18n/index.ts';
 import type { ReminderPlan } from '../plan';
 import { defaultReminderSettings, type ReminderSettings } from '../settings';
 import { fakePort } from './port';

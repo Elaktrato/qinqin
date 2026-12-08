@@ -4,7 +4,7 @@
 // revalidates by ETag.
 import { api } from './client';
 import type { StrokeShapesCache } from '../context/caches';
-import { buildCandidates, type Candidates } from '$lib/handwriting/recognise';
+import { buildCandidates, type Candidates } from '#lib/handwriting/recognise.ts';
 
 export interface StrokeShapesBody {
 	language: string;

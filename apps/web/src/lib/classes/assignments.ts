@@ -1,6 +1,6 @@
 // The class assignment rules the web shares with the server (#187, docs/contracts/classes/rules.json): the
 // target's shape per kind, the due date, where a student opens each kind, and the order of Assigned to me.
-import type { Assignment, AssignmentKind } from '$lib/api/classes';
+import type { Assignment, AssignmentKind } from '#lib/api/classes.ts';
 
 export const KINDS: readonly AssignmentKind[] = ['deck', 'text', 'grammarLesson', 'courseUnit'];
 export const LIMITS = { maxPerGroup: 200, maxNote: 500 } as const;
@@ -79,4 +79,10 @@ export function dueState(a: Pick<Assignment, 'dueDate' | 'done'>, day: string): 
 	if (a.dueDate === null || a.done !== null) return null;
 	if (a.dueDate < day) return 'overdue';
 	return a.dueDate === day ? 'today' : null;
+}
+
+/** splitDone: Assigned to me in two sections (#364 part 2): still to do and done, each in sortMine's order. */
+export function splitDone<T extends Pick<Assignment, 'id' | 'dueDate' | 'done'>>(list: readonly T[]): { todo: T[]; done: T[] } {
+	const sorted = sortMine(list);
+	return { todo: sorted.filter((a) => a.done === null), done: sorted.filter((a) => a.done !== null) };
 }

@@ -1,4 +1,4 @@
-import { newSession, studyContext, type TestContext } from '$lib/testing/context';
+import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
 import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
 
 import { rawIdentity, unreadableNotice } from './unreadable';

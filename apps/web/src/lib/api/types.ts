@@ -98,6 +98,14 @@ export interface EntryBase {
 	radicalId: number | null;
 }
 
+// EntryBaseRow is one answer row of POST /api/entries/bases: the base, plus
+// the members its `with` asked for (docs/contracts/dictionary/entry-bases.json):
+// every gloss in display order, and the lowest level per scheme.
+export interface EntryBaseRow extends EntryBase {
+	glosses?: string[];
+	levels?: SearchLevel[];
+}
+
 // SearchHit is one result of GET /api/search: the entry plus the source
 // of the match — "written", "gloss", or the type of the matching reading
 // ("pinyin", "bopomofo", "kana", …).
@@ -163,6 +171,11 @@ export interface Entry extends EntryBase {
 	characters?: EntryCharacter[];
 	/** The dictionary corrections applied to this answer (#333); absent when none. */
 	corrections?: AppliedCorrection[];
+	/**
+	 * The strings the entry's picture is looked up by (#274, docs/contracts/images/): offline pictures ask the same.
+	 * The server always sends it; an entry answer saved before #274 lacks it.
+	 */
+	pictureTargets?: string[];
 }
 
 /** A dictionary correction applied to an entry answer (#333, docs/contracts/corrections/). */
@@ -521,3 +534,10 @@ export interface SourceResult {
 	/** The phonetic reading that matched the query (hiragana for ja, toneless pinyin for zh). */
 	reading?: string;
 }
+
+/**
+ * An answer built on the device from the kept dictionaries because the server could not be reached (#455:
+ * lib/offline/entry.ts, longestMatch.ts). Never on the wire: the server's answers lack the member, so the wire types
+ * above stay as the server sends them.
+ */
+export type OfflineMarked<T> = T & { offline: true };

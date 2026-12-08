@@ -6,11 +6,11 @@
 // and selections into text offsets. The timing (grace, aborts, stale
 // results) lives in the DOM-free HoverLookup and NestedScan, what a tap is
 // in tapGesture, and where the word scrolls to in keepAbove.
-import { isImeKey } from '$lib/ui/ime';
-import { defaultMatcher } from '$lib/shortcuts/bindings';
-import { lookupAt } from '$lib/api/lookup';
-import type { LookupResult } from '$lib/api/types';
-import { DwellCounter } from '$lib/lookups/dwell';
+import { isImeKey } from '#lib/ui/ime.ts';
+import { defaultMatcher } from '#lib/shortcuts/bindings.ts';
+import { lookupAt } from '#lib/api/lookup.ts';
+import type { LookupResult } from '#lib/api/types.ts';
+import { DwellCounter } from '#lib/lookups/dwell.ts';
 import {
 	caretFromPoint,
 	highlightSpan,
@@ -26,7 +26,8 @@ import type { ParagraphSpan } from './highlightUi';
 import { HoverLookup, type HoverShown, type Span } from './hoverLookup';
 import { scrollDeltaAbove, scrollParent } from './keepAbove';
 import { hoverable } from './lookup';
-import { cachedLookup } from './lookupCache';
+import { cachedLookup, type LookupFn } from './lookupCache';
+import { lookupOrOffline, type OfflineLookup } from '#lib/offline/fallback.ts';
 import { offsetFromRun, paragraphString, sliceCodePoints } from './paragraphText';
 import { anchorOf, inPopup, onLookupBackdrop, PopupPointer } from './popupPointer.svelte';
 import type { PopupHost } from './popupHost';
@@ -100,6 +101,11 @@ export interface LookupOptions {
 	onTapNoWord?: (target: Element) => void;
 	/** The book and chapter on screen (the reader); absent elsewhere: saved sentences then get no source (#280). */
 	book?: () => { bookId: number; chapter: number } | null;
+	/**
+	 * The kept dictionaries' match (#455: the session's offlineDictionaries.lookup), asked when the server cannot be
+	 * reached; its results are marked offline and the popup says "Offline match". Absent: the server's error shows.
+	 */
+	offline?: OfflineLookup;
 }
 
 /** A word under a point: paragraph p, its text, and the code point there. */
@@ -124,7 +130,7 @@ export class LookupController implements PopupHost {
 	readonly popups: PopupPointer;
 
 	#opts: LookupOptions;
-	#lookup = cachedLookup(lookupAt);
+	#lookup: LookupFn;
 	#hover: HoverLookup;
 	#hoverTimer: ReturnType<typeof setTimeout> | undefined;
 	#pointer = { x: 0, y: 0, target: null as EventTarget | null };
@@ -158,6 +164,7 @@ export class LookupController implements PopupHost {
 
 	constructor(opts: LookupOptions) {
 		this.#opts = opts;
+		this.#lookup = lookupOrOffline(cachedLookup(lookupAt), opts.offline);
 		this.#now = opts.now ?? (() => performance.now());
 		this.#dwell = new DwellCounter((entryId) => this.#opts.onLookup?.(entryId, 'hover'));
 		this.#hover = new HoverLookup({
@@ -179,6 +186,11 @@ export class LookupController implements PopupHost {
 			},
 			left: () => this.#hover.leavePopup()
 		});
+	}
+
+	/** The lookup every popup of this controller runs: the server's (cached), else the kept dictionaries' (#455). */
+	get find(): LookupFn {
+		return this.#lookup;
 	}
 
 	/** Document-level listeners; returns the cleanup. */

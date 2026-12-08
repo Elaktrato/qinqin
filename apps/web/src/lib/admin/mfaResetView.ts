@@ -1,10 +1,9 @@
-// Pure logic of the "Reset two-step sign-in" dialog in Settings, Admin, Users.
+// Pure logic of "Reset two-step sign-in" on an account's admin page (#367, AdminUser).
 // The route (POST /api/admin/users/{id}/mfa/reset) removes the authenticator
 // (also a pending setup), every passkey, every recovery code and the email-code method,
 // deletes every session and revokes every personal access token.
 
-import { t, type MessageKey } from '$lib/i18n';
-import { reauthError } from './reauth';
+import { t } from '#lib/i18n/index.ts';
 
 export interface MfaFactors {
 	totp: boolean;
@@ -26,20 +25,6 @@ export function resetLines(mfa: MfaFactors): string[] {
 	if (mfa.passkeys) lines.push(t('admin.mfaReset.line.passkeys', { count: mfa.passkeys }));
 	lines.push(t('admin.mfaReset.line.signedOut'), t('admin.mfaReset.line.next'));
 	return lines;
-}
-
-export function resetErrorFallback(): string {
-	return t('admin.mfaReset.error.fallback');
-}
-
-const TEXT: Record<string, MessageKey> = {
-	not_found: 'admin.mfaReset.error.notFound',
-	self_target: 'admin.mfaReset.error.selfTarget'
-};
-
-/** Fixed sentences, never the server's message (re-authentication ones from reauth.ts). */
-export function resetError(code: string | undefined): string {
-	return code && Object.hasOwn(TEXT, code) ? t(TEXT[code]) : reauthError(code, resetErrorFallback());
 }
 
 export function resetNotice(username: string): string {

@@ -8,14 +8,14 @@
 // them as the session plans them).
 
 import { allowedReal, deckSessionEntries, vocabEntryIds } from './cardFlow';
-import type { DeckSettings } from '$lib/studycore/deckSettings';
+import type { DeckSettings } from '#lib/studycore/deckSettings.ts';
 import { buriedNow } from './siblings';
-import type { Schedule } from '$lib/studycore/scheduler';
+import type { Schedule } from '#lib/studycore/scheduler.ts';
 import { queueCandidates, type BuildQueueOptions } from './queue';
-import type { LimitRows, StudyContext } from '$lib/studycore/studyContext';
-import { dayCountsCached, NO_LIMIT, type Admission, type DayCounts } from '$lib/studycore/limits';
+import type { LimitRows, StudyContext } from '#lib/studycore/studyContext.ts';
+import { dayCountsCached, NO_LIMIT, type Admission, type DayCounts } from '#lib/studycore/limits.ts';
 import { admitSession, skipKindsByEntry } from './sessionQueue';
-import type { ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
+import type { ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
 
 /** Limits that never refuse anything. */
 const NO_DAILY_LIMITS: LimitRows = {
@@ -55,7 +55,7 @@ export interface DueCountsInput {
 	 * too (#288): the workspace language, the eligibility index's `skip`, and
 	 * offline (no companions then).
 	 */
-	companions?: { language: string; skip?: ReadonlySet<string>; offline?: boolean };
+	companions?: { language: string; skip?: ReadonlySet<string>; offline?: boolean; offlineKnown?: (entryId: number) => boolean };
 }
 
 /** The queue options of a count: buried and switched-off cards left out first. */
@@ -126,7 +126,8 @@ export function leftToday(input: DueCountsInput): Admission['left'] {
 			deckSettings: input.deckSettings,
 			language: input.companions.language,
 			skip: input.companions.skip,
-			offline: input.companions.offline
+			offline: input.companions.offline,
+			offlineKnown: input.companions.offlineKnown
 		});
 		if (planned === null) return { reviews: 0, new: 0, unlimited: false, limitedOut: 0 };
 		return admitSession({ ...planned.admission, candidates: planned.entries, caps: { newLimit: NO_LIMIT, reviewLimit: NO_LIMIT } }).left;

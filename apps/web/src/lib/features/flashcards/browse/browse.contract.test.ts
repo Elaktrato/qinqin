@@ -4,11 +4,11 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../../../docs/contracts/study/card-browser.json';
-import { cardOf, cardRow, type CardBody } from '$lib/studycore/rows';
-import { addTag, normalizeTag, parseTags, removeTag, TAG_MAX_LENGTH, TAGS_PER_CARD } from '$lib/studycore/tags';
-import { applyResets, parseReset } from '$lib/studycore/reset';
-import type { StudyCard } from '$lib/studycore/types';
-import * as build from '$lib/testing/study';
+import { cardOf, cardRow, type CardBody } from '#lib/studycore/rows.ts';
+import { addTag, normalizeTag, parseTags, removeTag, TAG_MAX_LENGTH, TAGS_PER_CARD } from '#lib/studycore/tags.ts';
+import { applyResets, parseReset } from '#lib/studycore/reset.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
+import * as build from '#lib/testing/study.ts';
 import { lapsesOf } from './facts';
 import { makeRow, type BrowseRow } from './browseRows';
 import { filterRows, parseQuery, writeQuery, type QueryEnv } from './query';

@@ -1,7 +1,7 @@
 // The add-on's options page boot (#58): the house theme, the browser's language (#372), then AddonOptions.
 
 import { mount } from 'svelte';
-import { applyStartupTheme } from '$lib/theme/apply';
+import { applyStartupTheme } from '#lib/theme/apply.ts';
 import AddonOptions from './AddonOptions.svelte';
 import type { AddonBrowser } from './browserApi';
 import { useBrowserLanguage } from './language';

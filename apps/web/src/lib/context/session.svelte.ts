@@ -5,35 +5,42 @@
 // disposed objects, which nothing reads any more: the next session is a new set
 // of objects, so nothing of one account is reachable from the next.
 
-import type { Auth } from '$lib/auth/auth.svelte';
-import { EventLog } from '$lib/events';
+import type { Auth } from '#lib/auth/auth.svelte.ts';
+import { EventLog } from '#lib/events/index.ts';
 import { LookupsState } from '../lookups/state';
 import { FeatureSwitches } from '../features/switches.svelte';
 import { Permissions } from '../groups/permissions.svelte';
+import { loadWorkspaceOrder, saveWorkspaceOrder } from '../workspace/order';
 import { StudyDays } from '../time/studyDays';
-import { Notices } from '$lib/frame/notices.svelte';
-import { Announcements } from '$lib/announcements/state.svelte';
-import { Warnings } from '$lib/safety/warnings.svelte';
+import { Notices } from '#lib/frame/notices.svelte.ts';
+import { Announcements } from '#lib/announcements/state.svelte.ts';
+import { InboxState } from '#lib/notifications/inbox.svelte.ts';
+import { Warnings } from '#lib/safety/warnings.svelte.ts';
 import type { Connectivity } from '../pwa/offlineState.svelte';
-import { createStudyState, type StudyState } from '$lib/studycore/data';
-import { ReviewOutbox } from '$lib/studycore/events';
-import { createOutboxStore } from '$lib/studycore/outboxStore';
-import { clearRecentSent, rememberSent } from '$lib/studycore/recentSent';
-import { forgetHomeCopies } from '$lib/widgets/homeData';
-import { forgetCourseCopies } from '$lib/features/courses/courseData';
-import { StudySetups } from '$lib/features/flashcards/setup/setupStore.svelte';
-import { StudyModalState } from '$lib/features/flashcards/setup/studyModal.svelte';
-import { EligibilityIndex } from '$lib/features/flashcards/session/eligibility.svelte';
-import { fetchEligibility } from '$lib/api/eligibility';
-import { STUDY_SETUP_KEY } from '$lib/features/flashcards/setup/setup';
+import { createStudyState, type StudyState } from '#lib/studycore/data.ts';
+import { ReviewOutbox } from '#lib/studycore/events.ts';
+import { createOutboxStore } from '#lib/studycore/outboxStore.ts';
+import { flushQueuedRows } from '#lib/studycore/rowFlush.ts';
+import { sendPush } from '#lib/sync/push.ts';
+import { clearRecentSent, rememberSent } from '#lib/studycore/recentSent.ts';
+import { forgetHomeCopies } from '#lib/widgets/homeData.ts';
+import { forgetCourseCopies } from '#lib/features/courses/courseData.ts';
+import { StudySetups } from '#lib/features/flashcards/setup/setupStore.svelte.ts';
+import { StudyModalState } from '#lib/features/flashcards/setup/studyModal.svelte.ts';
+import { EligibilityIndex } from '#lib/features/flashcards/session/eligibility.svelte.ts';
+import { fetchEligibility } from '#lib/api/eligibility.ts';
+import { STUDY_SETUP_KEY } from '#lib/features/flashcards/setup/setup.ts';
 import { keyedData } from '../sync/keyed';
-import { WorkspaceRecovery } from '$lib/workspace/workspaceGone';
-import { Workspaces } from '$lib/workspace/workspaces.svelte';
+import { KeptRecordings } from '#lib/speaking/kept.svelte.ts';
+import { SpeakingStrictness } from '#lib/speaking/strictness.svelte.ts';
+import { WorkspaceRecovery } from '#lib/workspace/workspaceGone.ts';
+import { Workspaces } from '#lib/workspace/workspaces.svelte.ts';
 import { createPlayer, type Player } from '../audio/player';
 import { AiVoice } from '../audio/aiVoice.svelte';
 import { t } from '../i18n';
 import { clipObjectUrl, readyClipUrl } from '../audio/source';
 import { SessionCaches } from './caches';
+import { OfflineDictionaries, browserOfflineDeps } from '#lib/offline/offline.svelte.ts';
 import type { AppDeps } from './deps';
 
 /** Why the session ended: only `signOut` also forgets the device's workspace choice. */
@@ -59,6 +66,8 @@ export class Session {
 	readonly notices = new Notices();
 	/** The announcements the user sees (#320): the banner and the list. */
 	readonly announcements: Announcements;
+	/** The bell's unread count of the notification inbox (#365). */
+	readonly inbox: InboxState;
 	/** The moderators' warnings to the user (#329), each shown once. */
 	readonly warnings: Warnings;
 	/** The caller's feature switches. */
@@ -90,14 +99,24 @@ export class Session {
 	readonly studyModal = new StudyModalState();
 	/** Which companion cards each entry can make (#288): what planning leaves out. */
 	readonly eligibility: EligibilityIndex;
+	/** Keep my recordings (#136): this person's speaking takes kept on this device, if they chose to. */
+	readonly recordings: KeptRecordings;
+	/** How strict the speaking feedback is, for this person on this device (#136). */
+	readonly speakingStrictness: SpeakingStrictness;
+	/** The offline dictionaries of this device (#455): what is kept, the catalogue, the downloads. */
+	readonly offlineDictionaries: OfflineDictionaries;
 
 	constructor(deps: SessionDeps, user: number | null) {
 		this.deps = deps;
 		this.#user = user;
 		const { api, local, session, now } = deps;
 		this.features = new FeatureSwitches({ api, alive: () => this.alive });
+		this.offlineDictionaries = new OfflineDictionaries(browserOfflineDeps(deps.indexedDB ?? null));
+		this.onDispose(() => this.offlineDictionaries.dispose());
 		this.announcements = new Announcements({ api, now, alive: () => this.alive, document: deps.document });
 		this.onDispose(() => this.announcements.dispose());
+		this.inbox = new InboxState({ api, alive: () => this.alive, document: deps.document });
+		this.onDispose(() => this.inbox.dispose());
 		this.warnings = new Warnings({ api, alive: () => this.alive });
 		this.permissions = new Permissions({ api, alive: () => this.alive });
 		this.zone = new StudyDays({ local });
@@ -114,7 +133,14 @@ export class Session {
 			}
 		});
 		this.onDispose(() => this.events.dispose());
-		this.workspaces = new Workspaces({ api, local, session, alive: () => this.alive, dropReviews: (id) => void this.outbox.dropWorkspace(id) });
+		this.workspaces = new Workspaces({
+			api,
+			local,
+			session,
+			alive: () => this.alive,
+			dropReviews: (id) => void this.outbox.dropWorkspace(id),
+			order: { load: () => loadWorkspaceOrder(api), save: (order) => saveWorkspaceOrder(api, order) }
+		});
 		this.onDispose((reason) => this.workspaces.dispose(reason));
 		this.recovery = new WorkspaceRecovery({ workspaces: this.workspaces, notices: this.notices, now, local, session, dropReviews: (id) => void this.outbox.dropWorkspace(id) });
 		this.outbox = new ReviewOutbox({
@@ -128,7 +154,23 @@ export class Session {
 			user: () => this.#user,
 			token: () => deps.auth.token,
 			notify: (text) => this.notices.show(text),
-			setQueued: (count) => deps.offline.setQueued(count),
+			setQueued: (count, kinds) => deps.offline.setQueued(count, kinds),
+			// Queued card writes (#455): sent before the events, shown over the study rows while they wait.
+			flushRows: (_user, rows) =>
+				flushQueuedRows(
+					{
+						study: this.study,
+						drop: (keys) => this.outbox.dropRows(keys),
+						send: sendPush,
+						now,
+						wait: (ms) => new Promise((resolve) => void deps.timers.set(resolve, ms)),
+						notify: (text) => this.notices.show(text)
+					},
+					rows
+				),
+			rowsChanged: (workspaceIds) => {
+				for (const id of workspaceIds) this.study?.cache.touch(id);
+			},
 			allSent: () => deps.offline.notifyAllSent(),
 			rememberSent: (userId, events) => rememberSent(userId, events, now(), local())
 		});
@@ -153,6 +195,8 @@ export class Session {
 			exists: (ws) => !this.workspaces.loaded || this.workspaces.list.some((w) => w.id === ws)
 		});
 		this.eligibility = new EligibilityIndex({ fetch: (ids) => fetchEligibility(api, ids), now });
+		this.recordings = new KeptRecordings({ indexedDB: deps.indexedDB ?? null, local, user: () => this.#user });
+		this.speakingStrictness = new SpeakingStrictness({ local, user: () => this.#user });
 		this.aiVoice = new AiVoice({
 			settings: () => this.workspaces.current?.settings,
 			clips: this.caches.clips,
@@ -167,10 +211,14 @@ export class Session {
 			this.eligibility.clear();
 			// Reviews sent lately are kept per user id; an explicit sign-out still drops them.
 			if (reason === 'signOut') {
+				// Queued card writes are personal (owner ruling 1, #455): they go with an explicit sign-out.
+				if (this.#user !== null) void this.outbox.clearRows(this.#user);
 				clearRecentSent(local());
 				forgetHomeCopies(local());
 				forgetCourseCopies(local());
 				this.setups.forget();
+				// Kept speaking takes never outlive an explicit sign-out on this device (#136).
+				void this.recordings.forget();
 			}
 		});
 	}

@@ -19,8 +19,8 @@ async function openSaladCard(page: Page, learner: Parameters<typeof addCards>[0]
 	await page.goto('/');
 	await page.getByRole('region', { name: 'Flashcards' }).getByRole('link', { name: 'Study' }).click();
 	const sheet = page.getByRole('dialog', { name: 'Study' });
-	await sheet.getByRole('checkbox', { name: 'Word Salad' }).check();
-	await sheet.getByRole('button', { name: 'Start studying' }).click();
+	await sheet.getByRole('switch', { name: /^Word Salad/ }).click();
+	await sheet.getByRole('button', { name: /^Start · / }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 	await expect(page.getByRole('list', { name: 'Word tiles' })).toBeVisible();
 }

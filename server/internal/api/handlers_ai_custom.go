@@ -9,15 +9,15 @@ import (
 	"strings"
 
 	"qinqin/internal/ai"
-	"qinqin/internal/model"
+	"qinqin/internal/auth"
 )
 
 const maxCustomBody = 4 << 10
 
-// requireCustomAdmin gates the custom-endpoint routes: 401 without a token
-// (the shared auth rule), 403 JSON for a non-admin, 409 provider_disabled
-// when the operator turned custom endpoints off.
-func (s *server) requireCustomAdmin(w http.ResponseWriter, r *http.Request) (*model.User, bool) {
+// requireCustomAdmin is the access of the custom-endpoint routes
+// (enforceAccess, accAdminSignedIn): 401 without a session (the shared auth
+// rule), 403 JSON for a non-admin in the AI routes' own words.
+func (s *server) requireCustomAdmin(w http.ResponseWriter, r *http.Request) (*auth.Principal, bool) {
 	p := s.requirePrincipal(w, r)
 	if p == nil {
 		return nil, false
@@ -28,16 +28,21 @@ func (s *server) requireCustomAdmin(w http.ResponseWriter, r *http.Request) (*mo
 		writeError(w, http.StatusForbidden, "token_not_allowed", "Access tokens cannot be used on this route.")
 		return nil, false
 	}
-	u := &p.User
-	if !u.Admin {
+	if !p.User.Admin {
 		writeAIError(w, errForbidden)
 		return nil, false
 	}
+	return p, true
+}
+
+// customEndpointsOn answers 409 provider_disabled when the operator turned
+// custom endpoints off; false means it wrote that.
+func (s *server) customEndpointsOn(w http.ResponseWriter) bool {
 	if s.ai == nil || s.ai.Registry == nil || s.ai.Registry.Custom == nil || !s.ai.CustomEnabled() {
 		writeAIError(w, ai.ErrProviderDisabled)
-		return nil, false
+		return false
 	}
-	return u, true
+	return true
 }
 
 // writeCustomError maps the store's refusals; a blocked URL says which rule
@@ -78,15 +83,11 @@ func privateOrNever(raw string, err error) error {
 }
 
 // handleCreateCustomProvider serves POST /api/ai/custom-providers.
-func (s *server) handleCreateCustomProvider(w http.ResponseWriter, r *http.Request) {
-	u, ok := s.requireCustomAdmin(w, r)
-	if !ok {
+func (s *studyAPI) handleCreateCustomProvider(w http.ResponseWriter, r *http.Request) {
+	if !s.customEndpointsOn(w) {
 		return
 	}
-	body, ok := readBody(w, r, maxCustomBody)
-	if !ok {
-		return
-	}
+	u := userOf(r)
 	var req struct {
 		Name            string        `json:"name"`
 		BaseURL         string        `json:"baseUrl"`
@@ -96,8 +97,7 @@ func (s *server) handleCreateCustomProvider(w http.ResponseWriter, r *http.Reque
 		Structured      ai.Structured `json:"structured"`
 		MaxOutputTokens *int          `json:"maxOutputTokens"`
 	}
-	if err := json.Unmarshal(body, &req); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &req, maxCustomBody, true) {
 		return
 	}
 	sp, err := s.ai.Registry.Custom.Create(context.WithoutCancel(r.Context()), u.ID, ai.CustomInput{
@@ -118,17 +118,15 @@ func (s *server) handleCreateCustomProvider(w http.ResponseWriter, r *http.Reque
 
 // handlePatchCustomProvider serves PATCH /api/ai/custom-providers/{id}: the
 // default model, vision flag, structured mode and token cap only.
-func (s *server) handlePatchCustomProvider(w http.ResponseWriter, r *http.Request) {
-	if _, ok := s.requireCustomAdmin(w, r); !ok {
+func (s *studyAPI) handlePatchCustomProvider(w http.ResponseWriter, r *http.Request) {
+	if !s.customEndpointsOn(w) {
 		return
 	}
-	body, ok := readBody(w, r, maxCustomBody)
-	if !ok {
-		return
-	}
+	// Ruling (#411): an unknown member is not the generic 400 here but the
+	// 422 below that names what can change (the rest is fixed at creation),
+	// so the body is read as a map first.
 	var fields map[string]json.RawMessage
-	if err := json.Unmarshal(body, &fields); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &fields, maxCustomBody, true) {
 		return
 	}
 	for f := range fields {
@@ -145,8 +143,9 @@ func (s *server) handlePatchCustomProvider(w http.ResponseWriter, r *http.Reques
 		Structured      *ai.Structured `json:"structured"`
 		MaxOutputTokens *int           `json:"maxOutputTokens"`
 	}
-	if err := json.Unmarshal(body, &req); err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	known, _ := json.Marshal(fields) // only the four members above are left
+	if err := json.Unmarshal(known, &req); err != nil {
+		writeMalformed(w)
 		return
 	}
 	clear := string(bytes.TrimSpace(fields["maxOutputTokens"])) == "null" // a JSON null removes the cap
@@ -162,8 +161,14 @@ func (s *server) handlePatchCustomProvider(w http.ResponseWriter, r *http.Reques
 
 // handleDeleteCustomProvider serves DELETE /api/ai/custom-providers/{id}: the
 // endpoint, every user's key for it and every selection on it go together.
-func (s *server) handleDeleteCustomProvider(w http.ResponseWriter, r *http.Request) {
-	if _, ok := s.requireCustomAdmin(w, r); !ok {
+// The acting administrator re-authenticates; audited ai_endpoint_removed with
+// the endpoint's server-made id (#367).
+func (s *studyAPI) handleDeleteCustomProvider(w http.ResponseWriter, r *http.Request) {
+	if !s.customEndpointsOn(w) {
+		return
+	}
+	u := userOf(r)
+	if !s.requireAdminReauthBody(w, r, u.ID) {
 		return
 	}
 	id := r.PathValue("id")
@@ -174,6 +179,11 @@ func (s *server) handleDeleteCustomProvider(w http.ResponseWriter, r *http.Reque
 		return
 	}
 	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	if err := auth.Audit(ctx, s.db, auth.AuditEvent{Action: "ai_endpoint_removed", ActorID: u.ID,
+		Detail: map[string]any{"provider": auditPackID(id)}}); err != nil {
 		writeInternal(w, r)
 		return
 	}

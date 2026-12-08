@@ -1,0 +1,104 @@
+// Setup (#368, Setup and Setup2–4 boards): what each step writes. The writes are the starter flow's own: a workspace
+// per language (WorkspaceCreateForm), the account's interface language (Settings → Account), the levels declared
+// known (Settings → Study → What you already know), the daily goal (Settings → Study → Daily goal), the reminder
+// (Settings → Notifications) and the feature switches (Settings → Features).
+import { describe, expect, it } from 'vitest';
+import {
+	PACES,
+	endTarget,
+	featureChoices,
+	parseSetupUrl,
+	setupHref,
+	stepWrites,
+	type SetupState
+} from './setup';
+
+const base: SetupState = { step: 1, workspaces: [], check: [] };
+
+describe('the setup address', () => {
+	it('keeps the step, the workspaces it made and the ones to check across a reload (the app language)', () => {
+		const url = setupHref({ step: 3, workspaces: [12, 13], check: [13] });
+		expect(url).toBe('/setup?step=3&ws=12,13&check=13');
+		expect(parseSetupUrl(new URL(`https://q.example${url}`).searchParams)).toEqual({ step: 3, workspaces: [12, 13], check: [13] });
+	});
+
+	it('a bad or missing step is step 1; steps past 1 need the workspaces Setup made', () => {
+		const p = (s: string) => parseSetupUrl(new URLSearchParams(s));
+		expect(p('')).toEqual(base);
+		expect(p('step=9&ws=1')).toEqual({ ...base, step: 1, workspaces: [1] });
+		expect(p('step=2')).toEqual(base);
+		expect(p('step=2&ws=a,0,-3,4')).toEqual({ step: 2, workspaces: [4], check: [] });
+		// A workspace to check must be one Setup made.
+		expect(p('step=4&ws=4&check=4,5')).toEqual({ step: 4, workspaces: [4], check: [4] });
+	});
+});
+
+describe('what each step writes', () => {
+	it('step 1: a workspace per chosen language not yet a workspace, then the app language when it changes', () => {
+		expect(stepWrites({ step: 1, languages: ['zh', 'ja', 'ko'], existing: ['ja'], appLanguage: 'de', currentAppLanguage: '' })).toEqual([
+			{ kind: 'workspace', language: 'zh' },
+			{ kind: 'workspace', language: 'ko' },
+			{ kind: 'appLanguage', language: 'de' }
+		]);
+		expect(stepWrites({ step: 1, languages: ['zh'], existing: [], appLanguage: '', currentAppLanguage: '' })).toEqual([
+			{ kind: 'workspace', language: 'zh' }
+		]);
+		expect(stepWrites({ step: 1, languages: ['zh'], existing: [], appLanguage: 'en', currentAppLanguage: 'en' })).toEqual([
+			{ kind: 'workspace', language: 'zh' }
+		]);
+	});
+
+	it('step 2: "I know some" declares the levels up to the chosen one; brand new writes nothing; a check is remembered', () => {
+		expect(
+			stepWrites({
+				step: 2,
+				starts: [
+					{ workspace: 12, choice: 'some', upTo: 2 },
+					{ workspace: 13, choice: 'new', upTo: 0 },
+					{ workspace: 14, choice: 'check', upTo: 0 },
+					{ workspace: 15, choice: 'some', upTo: 0 }
+				]
+			})
+		).toEqual([{ kind: 'known', workspace: 12, upTo: 2 }]);
+	});
+
+	it('step 3: the daily goal in minutes for every workspace Setup made, and the reminder when it is on', () => {
+		expect(stepWrites({ step: 3, workspaces: [12, 13], minutes: 20, remind: true })).toEqual([
+			{ kind: 'goal', workspace: 12, minutes: 20 },
+			{ kind: 'goal', workspace: 13, minutes: 20 },
+			{ kind: 'reminder' }
+		]);
+		expect(stepWrites({ step: 3, workspaces: [12], minutes: 10, remind: false })).toEqual([{ kind: 'goal', workspace: 12, minutes: 10 }]);
+	});
+
+	it('step 4: a switch for each feature turned off (no row means on, so on writes nothing)', () => {
+		expect(stepWrites({ step: 4, off: ['journal', 'scripts'] })).toEqual([
+			{ kind: 'feature', id: 'journal', enabled: false },
+			{ kind: 'feature', id: 'scripts', enabled: false }
+		]);
+		expect(stepWrites({ step: 4, off: [] })).toEqual([]);
+	});
+
+	it('the three paces are 10, 20 and 40 minutes, Steady first chosen', () => {
+		expect(PACES.map((p) => p.minutes)).toEqual([10, 20, 40]);
+		expect(PACES.find((p) => p.default)?.minutes).toBe(20);
+	});
+});
+
+describe('the end and the features offered', () => {
+	it('"Find my level" ends on the placement test of the first workspace to check, else Home', () => {
+		expect(endTarget({ ...base, step: 4, workspaces: [12, 13], check: [] })).toEqual({ href: '/', workspace: null });
+		expect(endTarget({ ...base, step: 4, workspaces: [12, 13], check: [13] })).toEqual({ href: '/settings?tab=known#known', workspace: 13 });
+	});
+
+	it('offers every core feature but Flashcards, each only where one of the languages takes it', () => {
+		const features = [
+			{ id: 'flashcards', title: 'Flashcards' },
+			{ id: 'reader', title: 'Reader' },
+			{ id: 'scripts', title: 'Scripts', appliesTo: (l: string) => l === 'ja' },
+			{ id: 'stats', title: 'Stats' }
+		];
+		expect(featureChoices(features, ['zh']).map((f) => f.id)).toEqual(['reader', 'stats']);
+		expect(featureChoices(features, ['zh', 'ja']).map((f) => f.id)).toEqual(['reader', 'scripts', 'stats']);
+	});
+});

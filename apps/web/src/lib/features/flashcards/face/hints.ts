@@ -9,8 +9,8 @@
 // `romanisation` kind, revealed last and never stored (its mode follows the reading kind's: `never` stays `never`,
 // `always` and `hint` become `hint`, so asking for it always counts as a hint).
 
-import { CARD_KINDS, type ReviewGrade, type ReviewMeta, type StudyCardKind } from '$lib/studycore/types';
-import { ROMANISATION_DEFAULTS, hiddenReadings, shownReadings, type Romanisation } from '$lib/languages/romanisation';
+import { CARD_KINDS, type ReviewGrade, type ReviewMeta, type StudyCardKind } from '#lib/studycore/types.ts';
+import { ROMANISATION_DEFAULTS, hiddenReadings, shownReadings, type Romanisation } from '#lib/languages/romanisation.ts';
 
 export const HINT_KINDS = ['reading', 'picture', 'written', 'romanisation'] as const;
 export type HintKind = (typeof HINT_KINDS)[number];
@@ -59,7 +59,7 @@ export const HINT_REGISTRY: readonly HintKindDef[] = [
 		applies: (cardKind) => cardKind !== 'tone' && cardKind !== 'read',
 		available: (entry) => entry.hasReading,
 		// The writing card has always shown the reading with the word.
-		defaults: { vocab: 'hint', sentence: 'hint', writing: 'always', tone: 'never', reverse: 'hint', cloze: 'hint', read: 'never', listening: 'hint', dictation: 'hint' }
+		defaults: { vocab: 'hint', sentence: 'hint', writing: 'always', tone: 'never', reverse: 'hint', cloze: 'hint', read: 'never', listening: 'hint', dictation: 'hint', speaking: 'always' }
 	},
 	{
 		id: 'picture',
@@ -70,7 +70,7 @@ export const HINT_REGISTRY: readonly HintKindDef[] = [
 		applies: (cardKind) => cardKind !== 'read',
 		available: (entry) => entry.hasPicture,
 		// Listening (#135) is graded on the meaning: a picture would show it.
-		defaults: { vocab: 'hint', sentence: 'never', writing: 'hint', tone: 'hint', reverse: 'hint', cloze: 'never', read: 'never', listening: 'never', dictation: 'never' }
+		defaults: { vocab: 'hint', sentence: 'never', writing: 'hint', tone: 'hint', reverse: 'hint', cloze: 'never', read: 'never', listening: 'never', dictation: 'never', speaking: 'never' }
 	},
 	{
 		id: 'written',
@@ -79,7 +79,7 @@ export const HINT_REGISTRY: readonly HintKindDef[] = [
 		ready: true,
 		applies: (cardKind) => cardKind === 'listening',
 		available: (entry) => entry.hasWritten === true,
-		defaults: { vocab: 'never', sentence: 'never', writing: 'never', tone: 'never', reverse: 'never', cloze: 'never', read: 'never', listening: 'hint', dictation: 'never' }
+		defaults: { vocab: 'never', sentence: 'never', writing: 'never', tone: 'never', reverse: 'never', cloze: 'never', read: 'never', listening: 'hint', dictation: 'never', speaking: 'never' }
 	},
 	{
 		id: 'romanisation',
@@ -87,7 +87,7 @@ export const HINT_REGISTRY: readonly HintKindDef[] = [
 		ready: true,
 		applies: (cardKind) => cardKind !== 'tone' && cardKind !== 'read',
 		available: (entry) => entry.hasRomanisation === true,
-		defaults: { vocab: 'hint', sentence: 'hint', writing: 'hint', tone: 'never', reverse: 'hint', cloze: 'hint', read: 'never', listening: 'hint', dictation: 'hint' }
+		defaults: { vocab: 'hint', sentence: 'hint', writing: 'hint', tone: 'never', reverse: 'hint', cloze: 'hint', read: 'never', listening: 'hint', dictation: 'hint', speaking: 'hint' }
 	}
 ];
 

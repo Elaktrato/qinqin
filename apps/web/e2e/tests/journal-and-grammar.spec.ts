@@ -6,7 +6,7 @@ import { expect, test } from '../support/fixtures';
 
 test('a journal entry is saved at /journal and grammar answers at /grammar', async ({ page, learner }) => {
 	await page.goto('/journal');
-	await page.getByRole('link', { name: 'New entry' }).first().click();
+	await page.getByRole('link', { name: "Write today's entry" }).first().click();
 	await expect(page).toHaveURL(/\/journal\/new/);
 	const text = '今天我去了学校。';
 	await page.getByRole('textbox', { name: 'Entry' }).fill(text);

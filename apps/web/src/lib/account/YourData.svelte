@@ -1,18 +1,18 @@
 <script lang="ts">
 	import { onDestroy, tick } from 'svelte';
-	import { apiErrorBody } from '$lib/api/client';
+	import { apiErrorBody } from '#lib/api/client.ts';
 	import {
 		applyRestore, discardRestore, downloadMyData, restoreStatus, safetyExportTicket, uploadRestore
-	} from '$lib/api/backup';
-	import { t } from '$lib/i18n';
-	import { downloadUrl } from '$lib/native/files';
-	import Msg from '$lib/ui/Msg.svelte';
+	} from '#lib/api/backup.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { downloadUrl } from '#lib/native/files.ts';
+	import Msg from '#lib/ui/Msg.svelte';
 	import {
 		canApply, clearLocalAfterRestore, errorText, formatBytes, needsDropAck, nextPollDelay, replaceSentence,
 		restoreSentence, skippedKey, stageProblem, unresolvedLines, type StageView
 	} from './backupView';
-	import { Button, Field, Section } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	import { Button, Field, Section, SwitchRow } from '#lib/ui/index.ts';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	/** A browser navigates to the ticket; the Android app fetches it and opens the save screen (lib/native). */
@@ -172,14 +172,15 @@
 	onDestroy(stopPolling);
 </script>
 
-<Section title={t('account.data.title')} headingId="account-data-heading" focusable>
+<Section title={t('account.data.backupTitle')} headingId="account-data-heading" focusable>
 	<p class="hint">{t('account.data.downloadHint')}</p>
-	<Button disabled={busy} onclick={download}>{t('account.data.download')}</Button>
+	<div><Button disabled={busy} onclick={download}>{t('account.data.download')}</Button></div>
 	<p class="hint">
 		<Msg key="account.data.lookupsHint">{#snippet link(text: string)}<a href="/lookups">{text}</a>{/snippet}</Msg>
 	</p>
+</Section>
 
-	<h3>{t('account.data.restoreTitle')}</h3>
+<Section title={t('account.data.restoreTitle')}>
 	<p class="hint">
 		<Msg key="account.data.restoreHint">{#snippet strong(text: string)}<strong>{text}</strong>{/snippet}</Msg>
 	</p>
@@ -210,7 +211,7 @@
 				<p>{t('account.data.missingWordsText')}</p>
 				<ul>{#each unresolvedLines(r) as l, i (i)}<li>{l}</li>{/each}</ul>
 				{#if r.unresolved.sentences}<p>{t('account.data.missingSentences', { count: r.unresolved.sentences })}</p>{/if}
-				<label><input type="checkbox" bind:checked={ackDrop} /> {t('account.data.dropAck')}</label>
+				<SwitchRow label={t('account.data.dropAck')} bind:checked={ackDrop} />
 			</div>
 		{/if}
 		<p><Button disabled={busy} onclick={downloadCurrent}>{t('account.data.downloadCurrent')}</Button></p>
@@ -222,7 +223,7 @@
 				bind:value={password}
 			/>
 			{#if hasTotp}
-				<label>{t('account.data.code')} <input autocomplete="one-time-code" bind:value={code} /></label>
+				<Field label={t('account.data.code')} autocomplete="one-time-code" spellcheck="false" autocapitalize="off" bind:value={code} />
 			{/if}
 			<Field label={t('account.data.typeUsername', { username })} autocomplete="off" bind:value={typed} />
 			<div class="actions">
@@ -259,16 +260,22 @@
 <style>
 	.stack {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-3);
-		max-width: 24rem;
 	}
 
 	.file {
-		max-width: 24rem;
+		display: grid;
+		gap: var(--space-1);
+		min-height: var(--hit);
 		margin-block: var(--space-2);
+		font-size: var(--font-size-s);
+		font-weight: var(--weight-strong);
+		color: var(--readable-muted);
 	}
 
 	.hint {
+		margin: 0;
 		color: var(--readable-muted);
 	}
 

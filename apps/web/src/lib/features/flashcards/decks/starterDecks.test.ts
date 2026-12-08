@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../../docs/contracts/frequency/starter-deck-ids.json';
 import resolution from '../../../../../../../docs/contracts/frequency/starter-resolution.json';
-import type { FrequencyPack } from '$lib/api/types';
+import type { FrequencyPack } from '#lib/api/types.ts';
 import { ownedStarterDeckId } from './systemDecks';
 import {
 	STARTER_SIZES,

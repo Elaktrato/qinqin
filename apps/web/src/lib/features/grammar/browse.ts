@@ -4,13 +4,16 @@
 import type { Level, LessonSummary, PackInfo, Progress } from './types';
 import { progressKey } from './progress';
 import { pointStatus, type PointStatus } from './review/review';
-import type { GrammarPointState } from '$lib/studycore/grammarReview';
+import type { GrammarPointState } from '#lib/studycore/grammarReview.ts';
+import { grammarStage, type Stage } from '#lib/stages/stages.ts';
 
 export interface BrowseLesson extends LessonSummary {
 	packId: string;
 	progress: Progress | null;
 	/** A learned lesson's review (#181): due or when, and the last review; null before it is learned. */
 	review: PointStatus | null;
+	/** The point's stage (lib/stages grammarStage, #360). */
+	stage: Stage;
 }
 
 /** A point of a later pack that teaches the same as a row of the same level, shown inside that row. */
@@ -38,6 +41,9 @@ export interface BrowseLevel {
 	badges: string[];
 	/** In pack order; the Grammar page names the packs only when a level has more than one group. */
 	groups: BrowseGroup[];
+	/** The level's rows that are learned (a review state), and all its rows (#360). */
+	learned: number;
+	total: number;
 }
 
 export interface PackCredit {
@@ -96,7 +102,8 @@ export function browseView(
 	progress: Map<string, Progress>,
 	reviews: ReadonlyMap<string, GrammarPointState> = new Map(),
 	now: number = Date.now(),
-	topic: string = ''
+	topic: string = '',
+	search: string = ''
 ): BrowseView {
 	const ordered = orderPacks(packs);
 	const levelNames = new Map<string, Map<string, string>>(); // packId -> level id -> name
@@ -113,7 +120,7 @@ export function browseView(
 	for (const p of ordered) {
 		for (const level of p.levels) {
 			if (byId.has(level.id)) continue;
-			const entry = { id: level.id, name: level.name, badges: badgesFor(level, schemes), groups: [] };
+			const entry = { id: level.id, name: level.name, badges: badgesFor(level, schemes), groups: [], learned: 0, total: 0 };
 			byId.set(level.id, entry);
 			levels.push(entry);
 		}
@@ -130,7 +137,8 @@ export function browseView(
 					...l,
 					packId: p.packId,
 					progress: progress.get(progressKey(p.packId, l.id)) ?? null,
-					review: pointStatus(reviews.get(key), now)
+					review: pointStatus(reviews.get(key), now),
+					stage: grammarStage(progress.has(progressKey(p.packId, l.id)), reviews.get(key) ?? null)
 				};
 				const names = (l.sameAs ?? []).filter((s) => !s.startsWith(`${p.packId}:`));
 				const host = names.map((s) => rows.get(s)).find((r) => r !== undefined && r.level === level.id);
@@ -158,6 +166,20 @@ export function browseView(
 		}
 	}
 
+	const q = search.trim().toLocaleLowerCase();
+	if (q !== '') {
+		const hit = (r: BrowseRow) => r.title.toLocaleLowerCase().includes(q) || r.summary.toLocaleLowerCase().includes(q);
+		for (const level of levels) {
+			for (const group of level.groups) group.lessons = group.lessons.filter(hit);
+			level.groups = level.groups.filter((g) => g.lessons.length > 0);
+		}
+	}
+	for (const level of levels) {
+		const all = level.groups.flatMap((g) => g.lessons);
+		level.total = all.length;
+		level.learned = all.filter((r) => reviews.has(point(r.packId, r.id))).length;
+	}
+
 	return {
 		levels: levels.filter((l) => l.groups.length > 0),
 		credits: ordered.map((p) => ({ packId: p.packId, packName: p.name, license: p.license, attribution: p.attribution, version: p.version }))
@@ -175,4 +197,29 @@ export function topicsOf(packs: readonly PackInfo[]): string[] {
 	const out = new Set<string>();
 	for (const p of packs) for (const l of p.lessons ?? []) for (const tag of l.tags ?? []) out.add(tag);
 	return [...out].sort();
+}
+
+/** Han, kana, Hangul and the marks grammar titles write with them (〜, …, ・). */
+const WRITTEN = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}〜～…・]/u;
+const MAX_GLYPH = 8;
+
+function isGlyph(text: string): boolean {
+	const bare = text.replace(/（[^）]*）/g, '');
+	return bare.length > 0 && bare.length <= MAX_GLYPH && WRITTEN.test(text[0]) && !/[A-Za-z]/.test(bare);
+}
+
+/**
+ * pointGlyph: the form a grammar point is drawn with in its stage mark (#360, Grammar board) and the words beside it.
+ * "是: A is B" → 是 and "A is B"; a title written wholly in the language ("〜は") is the glyph and the summary the
+ * words; a title in the interface language ("Modal verbs: 会 能 …") has no glyph.
+ */
+export function pointGlyph(title: string, summary = ''): { glyph: string | null; label: string } {
+	const at = title.indexOf(':');
+	if (at > 0) {
+		const head = title.slice(0, at).trim();
+		if (isGlyph(head)) return { glyph: head, label: title.slice(at + 1).trim() };
+		return { glyph: null, label: title };
+	}
+	if (isGlyph(title.trim())) return { glyph: title.trim(), label: summary };
+	return { glyph: null, label: title };
 }

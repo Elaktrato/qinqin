@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/themes/appearance.json';
-import { installedFaces } from '$lib/fonts/hanzi';
+import { installedFaces } from '#lib/fonts/hanzi.ts';
 import { parseAppearance } from './appearance';
 import {
 	LAST_READING_KEY,

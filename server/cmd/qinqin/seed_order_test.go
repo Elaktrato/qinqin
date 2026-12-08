@@ -16,12 +16,12 @@ import (
 // seedOrder is the seed order the owner pinned for #192: dictionaries first
 // (the other packs refer to their entries), then frequency, levels,
 // sentences, grammar, audio, components, strokes, lemma-rules, theme,
-// font and images (appended last by #216, so no other type moved), then course (appended by #221) and origins (appended by #230); within a type, path order. It is written out here on purpose, not
+// font and images (appended last by #216, so no other type moved), then course (appended by #221), origins (appended by #230) and pitch (appended by #182); within a type, path order. It is written out here on purpose, not
 // read from the pack-type table: a change of the table's order must fail
 // this test.
 var seedOrder = []string{
 	"dictionary", "frequency", "levels", "sentences", "grammar", "audio",
-	"components", "strokes", "lemma-rules", "theme", "font", "images", "course", "origins",
+	"components", "strokes", "lemma-rules", "theme", "font", "images", "course", "origins", "pitch",
 }
 
 // writeOrderPack writes a pack directory root/dir from its files.
@@ -75,6 +75,10 @@ func TestSeedOrderIsPinned(t *testing.T) {
 	writeOrderPack(t, root, "0-origins", map[string]string{
 		"manifest.json": manifest("order-origins", "origins", "zh", "origins-jsonl"),
 		"origins.jsonl": `{"char":"日","kind":"pictogram","text":"Pictogram – the sun."}` + "\n",
+	})
+	writeOrderPack(t, root, "0-pitch", map[string]string{
+		"manifest.json": manifest("order-pitch", "pitch", "ja", "pitch-tsv"),
+		"pitch.tsv":     "橋\tはし\t2\n",
 	})
 	writeOrderPack(t, root, "b-theme", map[string]string{
 		"manifest.json": manifest("order-theme", "theme", "", "themes-json"),
@@ -144,6 +148,7 @@ func TestSeedOrderIsPinned(t *testing.T) {
 		"order-images images",
 		"order-course course",
 		"order-origins origins",
+		"order-pitch pitch",
 	}
 	if !slices.Equal(got, want) {
 		t.Errorf("seed order\n%s\nwant\n%s\nfull output:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"), out.String())

@@ -95,7 +95,9 @@ var (
 		"mailcode", "smtp-test", "ident", "reset", "mailreq", "pat-create", "passkey-begin", "admin-bulk",
 		// The social actions' daily budgets (#329): one generic name per action.
 		"social-friend-request", "social-nudge", "social-comment", "social-share", "social-publish", "social-report", "social-suggest", "social-rate", "social-challenge",
-		"signup", "signup-all", "oidc-start")
+		"signup", "signup-all", "oidc-start",
+		// Changes of a confirmed address (#378): requests per user, link routes per client.
+		"email-change", "email-change-link")
 	backupKinds  = set("server", "offsite")
 	mailResults  = set("sent", "failed", "dropped")
 	updateResult = set("ok", "offline", "rate_limited", "bad_response")

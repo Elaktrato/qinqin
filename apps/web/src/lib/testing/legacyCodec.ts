@@ -13,8 +13,8 @@ import {
 	type StudyCollection,
 	type StudyRow,
 	type StudyRowBody
-} from '$lib/studycore/rows';
-import { CARD_KINDS, OPT_IN_KINDS, isForeignKind, isKindToken } from '$lib/studycore/types';
+} from '#lib/studycore/rows.ts';
+import { CARD_KINDS, OPT_IN_KINDS, isForeignKind, isKindToken } from '#lib/studycore/types.ts';
 
 type Obj = Record<string, unknown>;
 

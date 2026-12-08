@@ -9,7 +9,7 @@
 // is part of the app.
 
 import type { SourceCredit } from './credits';
-import { t, type MessageKey } from '$lib/i18n';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 
 /**
  * A credit whose own words (the notice; the licence where it is prose) are read in the interface language when

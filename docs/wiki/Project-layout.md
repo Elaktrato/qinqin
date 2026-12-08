@@ -1,13 +1,13 @@
 # Project layout
 
-Where things live in the repository ([github.com/Elaktrato/qinqin](https://github.com/Elaktrato/qinqin)). How to build and test: [Development](Development).
+Where things live in the repository ([github.com/Elaktrato/qinqin](https://github.com/Elaktrato/qinqin)). How to build and test: [Development](Development). How the parts fit together: [Architecture overview](Architecture-overview).
 
 | Path | Contents |
 |---|---|
 | `server/` | The Go server: the `qinqin` command (`cmd/qinqin`: `serve`, `seed`, `adduser`, `recover`, `backup`) and its packages under `internal/` |
 | `server/internal/api` | HTTP routes and handlers: they decode, authorise, call a domain package and answer (no SQL here); the route table is in `api.go` |
 | `server/internal/workspaces`, `lang` | Workspaces (create, list, rename, delete with everything in them); the language rules and the language registry |
-| `server/internal/db` | SQLite access and the embedded migrations |
+| `server/internal/db` | SQLite access and the embedded migrations: how they are numbered and applied, and how to add one, in [`migrations/README.md`](https://github.com/Elaktrato/qinqin/blob/develop/server/internal/db/migrations/README.md); the schema they build is on [Database schema](Database-schema) |
 | `server/internal/pack`, `dict`, `freq`, `packs`, `lexicon` | Pack manifests and the pack-type table, importers (dictionaries, frequency lists, the per-type dispatch), the lexicon store |
 | `server/internal/lookup`, `segment` | The lookup engine and the tokenizer |
 | `server/internal/datapkg`, `sync` | Data packages (ids, writers, builder, registry) and the paged sync pull |
@@ -18,8 +18,8 @@ Where things live in the repository ([github.com/Elaktrato/qinqin](https://githu
 | `server/internal/webdist` | The embedded web app |
 | `apps/web/` | The SvelteKit web app (adapter-static, a single-page app); catalogue in `src/lib/i18n/messages/`, the service worker in `src/lib/pwa/sw/`, settings screens in `src/lib/settings/`, the rules of which pages need a sign-in in `src/lib/routing/routeAccess.ts`, core features (flashcards, reader, journal, grammar) in `src/lib/features/`, the language profiles in `src/lib/languages/profiles.ts`, the app and session contexts that hold the app's state in `src/lib/context/` |
 | `apps/web/src/lib/` | Folders by owner ([record 0004](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0004-web-folder-rules.md)): `ui/` the generic building blocks, `frame/` the app chrome, `features/<feature>/` the four switchable core features, the other feature folders beside them (`entry/`, `stats/`, `settings/`, `widgets/`, `workspace/`, ...), `components/` only the widgets two or more features share, and logic-only layers with no component (`api/`, `studycore/` (the shared study core: the study cache and read model, events, FSRS schedules, mastery, the study day; it never imports flashcards), `exercises/` (cloze, word salad, tones, writing), `sync/`, `events/`, `routing/`, `auth/`, `languages/`, `i18n/`, `context/`, `native/` (the one door to the Android shell), ...). Nothing loose at the top of `lib/` |
-| `apps/android/` | The Android shell: a Capacitor project that loads the web app from the user's own server. `src/firstrun/` is the bundled first-run screen (address rules and verification as tested TypeScript), `android/app/src/main/java/qinqin/shell/` the native side (saved address, the config built at start, the `QinqinShell` plugin) |
-| `apps/extension/` | The browser add-on (#58): the Manifest V3 template with its Chromium and Firefox parts, the three entry points (content script, frame page, options page) and their HTML. Its logic lives in `apps/web/src/lib/features/reader/addon/`; `scripts/build-extension.mjs` builds it with apps/web's toolchain ([Browser add-on](Browser-Add-on)) |
+| `apps/android/` | The Android shell: a Capacitor project that loads the web app from the user's own server. `src/firstrun/` is the bundled first-run screen (address rules and verification as tested TypeScript; its colours and en/de/ja words are generated from the web app's fallback theme and catalogue at build time, #405), `android/app/src/main/java/qinqin/shell/` the native side (saved address, the config built at start, the `QinqinShell` plugin) |
+| `apps/extension/` | The browser add-on (#58): the Manifest V3 template with its Chromium and Firefox parts, the three entry points (content script, frame page, options page) and their HTML. Its logic lives in `apps/web/src/lib/features/reader/addon/`, which it imports through that folder's `index.ts` only (#406); `scripts/build-extension.mjs` builds it with apps/web's toolchain ([Browser add-on](Browser-Add-on)) |
 | `apps/web/tests/repo/` | The checks of the repository itself: the docs, the README, the wiki, the shipped licence texts, the bundle size and the folder rules (`folderRules.test.ts`) |
 | `plugins/data/` | Bundled seed packs (dictionaries, the Jiten frequency list, the level lists, the KanjiVG component index, the demos) with their licences and attribution notices; `plugins/data/README.md` documents the formats |
 | `plugins/data-local/` | Gitignored: local-only packs with unclear or restrictive licences |
@@ -31,7 +31,8 @@ Where things live in the repository ([github.com/Elaktrato/qinqin](https://githu
 | `docs/wiki/` | The source of this wiki |
 | `docs/releases/` | Release notes, used as the GitHub Release text of each tag |
 | `docs/git-flow.md`, `docs/release-checklist.md`, `docs/ROADMAP.md` | Branching, the pre-release browser checklist, the roadmap |
-| `docs/superpowers/` | Design specs, plans and handoffs of past work |
+| `docs/superpowers/` | Dated design specs, plans and handoffs of past work: history, not the current state ([its README](https://github.com/Elaktrato/qinqin/blob/develop/docs/superpowers/README.md) lists the latest per version) |
+| `Makefile`, `CONTRIBUTING.md`, `CHANGELOG.md`, `.nvmrc` | The check and build targets ([Development](Development#the-makefile)), how to contribute, a pointer to the release notes, the Node version |
 | `docker-compose.yml`, `Dockerfile` | The one compose file (plain compose and Portainer) and the image build |
 | `.github/workflows/` | `build.yml` (tests, image, release), `audio-stage.yml` (the audio build stage), `tessdata-stage.yml` (the vertical Japanese OCR model) and `wiki.yml` (publishes `docs/wiki/` to the wiki) |
 

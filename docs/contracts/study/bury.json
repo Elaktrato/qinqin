@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "rule": "study/bury",
+  "member": "extra.buried",
+  "parse": [
+    {
+      "name": "a day",
+      "value": {
+        "day": "2026-12-05"
+      },
+      "expect": {
+        "day": "2026-12-05"
+      }
+    },
+    {
+      "name": "other members are ignored",
+      "value": {
+        "day": "2026-12-05",
+        "at": "2026-12-05T09:00:00Z"
+      },
+      "expect": {
+        "day": "2026-12-05"
+      }
+    },
+    {
+      "name": "a day that does not exist is no bury",
+      "value": {
+        "day": "2026-02-30"
+      },
+      "expect": null
+    },
+    {
+      "name": "a date-time is no bury",
+      "value": {
+        "day": "2026-12-05T09:00:00Z"
+      },
+      "expect": null
+    },
+    {
+      "name": "a bare day is no bury",
+      "value": "2026-12-05",
+      "expect": null
+    },
+    {
+      "name": "true is no bury",
+      "value": true,
+      "expect": null
+    },
+    {
+      "name": "an empty object is no bury",
+      "value": {},
+      "expect": null
+    },
+    {
+      "name": "null is no bury",
+      "value": null,
+      "expect": null
+    }
+  ],
+  "write": [
+    {
+      "name": "burying adds the member and keeps the rest of extra",
+      "card": {
+        "id": "c-vocab-1201",
+        "kind": "vocab",
+        "entryId": 1201,
+        "deckIds": [
+          "general"
+        ],
+        "createdAt": "2026-11-10T08:00:00Z",
+        "buried": {
+          "day": "2026-12-05"
+        }
+      },
+      "stored": {
+        "later": 1
+      },
+      "expect": {
+        "id": "c-vocab-1201",
+        "kind": "vocab",
+        "entryId": 1201,
+        "written": null,
+        "entryKind": null,
+        "sentenceId": null,
+        "skipKinds": [],
+        "deckIds": [
+          "general"
+        ],
+        "createdAt": "2026-11-10T08:00:00Z",
+        "extra": {
+          "later": 1,
+          "buried": {
+            "day": "2026-12-05"
+          }
+        }
+      }
+    },
+    {
+      "name": "a card that is not buried drops a readable member",
+      "card": {
+        "id": "c-vocab-1201",
+        "kind": "vocab",
+        "entryId": 1201,
+        "deckIds": [
+          "general"
+        ],
+        "createdAt": "2026-11-10T08:00:00Z"
+      },
+      "stored": {
+        "later": 1,
+        "buried": {
+          "day": "2026-12-04"
+        }
+      },
+      "expect": {
+        "id": "c-vocab-1201",
+        "kind": "vocab",
+        "entryId": 1201,
+        "written": null,
+        "entryKind": null,
+        "sentenceId": null,
+        "skipKinds": [],
+        "deckIds": [
+          "general"
+        ],
+        "createdAt": "2026-11-10T08:00:00Z",
+        "extra": {
+          "later": 1
+        }
+      }
+    },
+    {
+      "name": "a member this version cannot read is kept",
+      "card": {
+        "id": "c-vocab-1201",
+        "kind": "vocab",
+        "entryId": 1201,
+        "deckIds": [
+          "general"
+        ],
+        "createdAt": "2026-11-10T08:00:00Z"
+      },
+      "stored": {
+        "buried": {
+          "until": "tomorrow"
+        }
+      },
+      "expect": {
+        "id": "c-vocab-1201",
+        "kind": "vocab",
+        "entryId": 1201,
+        "written": null,
+        "entryKind": null,
+        "sentenceId": null,
+        "skipKinds": [],
+        "deckIds": [
+          "general"
+        ],
+        "createdAt": "2026-11-10T08:00:00Z",
+        "extra": {
+          "buried": {
+            "until": "tomorrow"
+          }
+        }
+      }
+    },
+    {
+      "name": "a buried and suspended card keeps both",
+      "card": {
+        "id": "c-vocab-1201",
+        "kind": "vocab",
+        "entryId": 1201,
+        "deckIds": [
+          "general"
+        ],
+        "createdAt": "2026-11-10T08:00:00Z",
+        "buried": {
+          "day": "2026-12-05"
+        },
+        "suspended": {
+          "at": "2026-12-05T09:00:00Z",
+          "reason": "manual"
+        }
+      },
+      "stored": {},
+      "expect": {
+        "id": "c-vocab-1201",
+        "kind": "vocab",
+        "entryId": 1201,
+        "written": null,
+        "entryKind": null,
+        "sentenceId": null,
+        "skipKinds": [],
+        "deckIds": [
+          "general"
+        ],
+        "createdAt": "2026-11-10T08:00:00Z",
+        "extra": {
+          "suspended": {
+            "at": "2026-12-05T09:00:00Z",
+            "reason": "manual"
+          },
+          "buried": {
+            "day": "2026-12-05"
+          }
+        }
+      }
+    }
+  ],
+  "buried": [
+    {
+      "name": "a card buried for today is buried",
+      "today": "2026-12-05",
+      "now": "2026-12-05T12:00:00Z",
+      "cards": [
+        {
+          "id": "c-1",
+          "kind": "vocab",
+          "entryId": 1,
+          "buried": {
+            "day": "2026-12-05"
+          }
+        },
+        {
+          "id": "c-2",
+          "kind": "vocab",
+          "entryId": 2
+        }
+      ],
+      "buriedCardIds": [
+        "c-1"
+      ],
+      "zone": "UTC"
+    },
+    {
+      "name": "a bury of an earlier day is over",
+      "today": "2026-12-06",
+      "now": "2026-12-06T00:30:00Z",
+      "cards": [
+        {
+          "id": "c-1",
+          "kind": "vocab",
+          "entryId": 1,
+          "buried": {
+            "day": "2026-12-05"
+          }
+        }
+      ],
+      "buriedCardIds": [],
+      "zone": "UTC"
+    },
+    {
+      "name": "a bury of a later day does not bury today",
+      "today": "2026-12-05",
+      "now": "2026-12-05T12:00:00Z",
+      "cards": [
+        {
+          "id": "c-1",
+          "kind": "vocab",
+          "entryId": 1,
+          "buried": {
+            "day": "2026-12-06"
+          }
+        }
+      ],
+      "buriedCardIds": [],
+      "zone": "UTC"
+    },
+    {
+      "name": "the learner's day decides, not the UTC date",
+      "today": "2026-12-04",
+      "now": "2026-12-05T02:00:00Z",
+      "cards": [
+        {
+          "id": "c-1",
+          "kind": "writing",
+          "entryId": 1,
+          "buried": {
+            "day": "2026-12-04"
+          }
+        }
+      ],
+      "buriedCardIds": [
+        "c-1"
+      ],
+      "zone": "America/New_York"
+    },
+    {
+      "name": "a manual bury does not bury the word's other cards",
+      "today": "2026-12-05",
+      "now": "2026-12-05T12:00:00Z",
+      "cards": [
+        {
+          "id": "c-1",
+          "kind": "vocab",
+          "entryId": 1,
+          "buried": {
+            "day": "2026-12-05"
+          }
+        },
+        {
+          "id": "c-2",
+          "kind": "reverse",
+          "entryId": 1
+        }
+      ],
+      "buriedCardIds": [
+        "c-1"
+      ],
+      "zone": "UTC"
+    }
+  ]
+}

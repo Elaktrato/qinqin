@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { ProviderInfo } from '$lib/api/ai';
-	import { t } from '$lib/i18n';
+	import type { ProviderInfo } from '#lib/api/ai.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { modelSuggestions, privacyNote } from './aiSettingsView';
-	import { Button, Field, Select } from '$lib/ui';
+	import { Button, Field, Section, Select } from '#lib/ui/index.ts';
 
 	let {
 		builtin,
@@ -51,8 +51,8 @@
 </script>
 
 {#if builtin.length + custom.length > 0}
+	<Section title={t('settings.ai.add.title')}>
 	<form class="addform" onsubmit={submit} autocomplete="off">
-		<h3>{t('settings.ai.add.title')}</h3>
 		<Select
 			label={t('settings.ai.add.provider')}
 			value={selectedId}
@@ -108,18 +108,14 @@
 			</div>
 		{/if}
 	</form>
+	</Section>
 {/if}
 
 <style>
 	.addform {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-3);
-		max-width: 28rem;
-		margin-block: var(--space-4);
-	}
-
-	h3 {
-		margin: 0;
 	}
 
 	.privacy,

@@ -1,7 +1,7 @@
 // The Android back button and back gesture. The shell tells the page (App `backButton`) and the page decides, in
 // this order: the innermost open thing (a menu, a dialog, a sheet, the drawer), then the browser history, then
 // leave the app (to the background: the Android habit; a second press from the launcher closes it).
-import { dismissTop } from '$lib/ui/dismissStack';
+import { dismissTop } from '#lib/ui/dismissStack.ts';
 import { appPlugin, type PluginListener } from './shell';
 
 export interface BackDeps {

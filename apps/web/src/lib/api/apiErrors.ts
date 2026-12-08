@@ -2,7 +2,7 @@
 // for developers and logs; the interface shows the catalogue text of the `error` code. Every code of
 // docs/contracts/auth/errors.json has a key (apiErrors.test.ts reads the file); a code this version does not know
 // (a newer server) shows `apiError.unknown` with the code.
-import { t, type MessageKey } from '$lib/i18n';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 import { ApiError } from './client';
 import { ShownError, UserError } from './userError';
 
@@ -97,6 +97,11 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	current_password_required: 'apiError.currentPasswordRequired',
 	export_running: 'apiError.exportRunning',
 	export_no_cards: 'apiError.exportNoCards',
+	anki_import_running: 'apiError.ankiImportRunning',
+	anki_import_unsupported: 'apiError.ankiImportUnsupported',
+	anki_import_unreadable: 'apiError.ankiImportUnreadable',
+	anki_import_empty: 'apiError.ankiImportEmpty',
+	anki_import_too_large: 'apiError.ankiImportTooLarge',
 	export_no_anki_cards: 'apiError.exportNoAnkiCards',
 	export_too_large: 'apiError.exportTooLarge',
 	restore_running: 'apiError.restoreRunning',
@@ -254,6 +259,15 @@ export function errorText(err: unknown, fallback: string): string {
 		if (Array.isArray(rules) && rules.length === 1 && rules[0] === 'notCommon') return t('apiError.weakPasswordCommon');
 	}
 	return code !== undefined && Object.hasOwn(API_ERROR_KEYS, code) ? t(API_ERROR_KEYS[code]) : fallback;
+}
+
+/**
+ * The error line of a load that failed (#403, the States pattern): the catalogue text of a known API code, else the
+ * States error line ("Check your connection and try again."), so a screen on LoadState needs no "could not be
+ * loaded" string of its own.
+ */
+export function loadErrorText(err: unknown): string {
+	return errorText(err, t('common.state.error.text'));
 }
 
 /**

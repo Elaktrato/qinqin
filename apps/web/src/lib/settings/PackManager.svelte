@@ -1,6 +1,13 @@
 <script lang="ts">
-	import { onDestroy, onMount, tick } from 'svelte';
-	import { errorText, packErrorDetail } from '$lib/api/apiErrors';
+	// Server admin → Packs (#367; AdminPacks and AdminPackReview boards): the installed packs under underline tabs by
+	// type (All first), each a row with its licence, credit and the packages the server built from it, and Uninstall as
+	// red text; then "Upload a pack" and the staged pack's review — what the server read from it, its licence, the
+	// "I've checked the licence" switch, Install as the one primary and Discard as text. Uninstalling goes through the
+	// confirm sheet with the administrator's re-authentication (admin-reauth.json, contract 149).
+	//
+	// API: <PackManager onchange? />
+	import { onDestroy, onMount } from 'svelte';
+	import { errorText, packErrorDetail } from '#lib/api/apiErrors.ts';
 	import {
 		discardStaged,
 		installStaged,
@@ -10,14 +17,18 @@
 		waitForImport,
 		type InstalledPack,
 		type StagedPack
-	} from '$lib/api/packs';
-	import { getCatalogue, type Catalogue } from '$lib/api/packages';
-	import type { UploadProgress } from '$lib/api/upload';
-	import { languageLabel } from '$lib/languages';
-	import { listLanguages } from '$lib/api/languages';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { Button, Dialog, Panel, Section } from '$lib/ui';
+	} from '#lib/api/packs.ts';
+	import { getCatalogue, type Catalogue } from '#lib/api/packages.ts';
+	import type { UploadProgress } from '#lib/api/upload.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { listLanguages } from '#lib/api/languages.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { Button, Panel, Row, SectionHeading, Select, SwitchRow, Tabs } from '#lib/ui/index.ts';
+	import AdminConfirmSheet from '#lib/admin/AdminConfirmSheet.svelte';
+	import { AdminConfirm, type AdminAction } from '#lib/admin/adminConfirm.svelte.ts';
+	import { adminSectionHref } from '#lib/admin/sections.ts';
 	import {
 		groupPacks,
 		licenceCaution,
@@ -78,11 +89,13 @@
 	let upload: AbortController | null = null;
 	let poll: AbortController | null = null;
 
-	let pending = $state<InstalledPack | null>(null);
-	let uninstalling = $state(false);
-	let listHeading = $state<HTMLHeadingElement>();
+	const app = useApp();
+	const confirm = new AdminConfirm({ here: () => adminSectionHref('packs'), mfa: () => app.auth.user?.mfa });
+	let tab = $state('all');
 
 	const groups = $derived(groupPacks(packs));
+	const tabs = $derived([{ id: 'all', label: t('packs.tab.all') }, ...groups.map((g) => ({ id: g.type, label: g.label }))]);
+	const shown = $derived(tab === 'all' ? groups : groups.filter((g) => g.type === tab));
 	const checking = $derived(phase === 'uploading' && progress.total > 0 && progress.loaded >= progress.total);
 	const caution = $derived(staged ? licenceCaution(staged.manifest.license) : null);
 	const replaces = $derived(staged ? replaceLines(staged) : []);
@@ -102,7 +115,7 @@
 	}
 
 	onMount(() => {
-		void load();
+		void load().then(() => confirm.resume(actionFor));
 		listLanguages()
 			.then((list) => (languages = list.map((l) => l.code)))
 			.catch(() => (languages = []));
@@ -207,34 +220,32 @@
 		}
 	}
 
+	/** The uninstall of `id` ("uninstall:<type>/<packId>"), also for the way back from a linked-account sign-in. */
+	function actionFor(id: string): AdminAction | null {
+		const pack = packs.find((p) => `uninstall:${p.type}/${p.packId}` === id);
+		if (!pack) return null;
+		const name = pack.name || pack.packId;
+		return {
+			id,
+			title: t('packs.uninstallDialog.title', { name }),
+			text: uninstallWarning(pack.type),
+			confirmLabel: t('packs.list.uninstall'),
+			reauth: true,
+			failed: t('packs.error.uninstall'),
+			run: async (proof) => {
+				await uninstallPack(pack.type, pack.packId, proof ?? { currentPassword: '' });
+				notice = t('packs.uninstalled', { name });
+				error = '';
+				await load();
+				onchange?.();
+			}
+		};
+	}
+
 	function askUninstall(pack: InstalledPack): void {
-		pending = pack;
-	}
-
-	function closeDialog(): void {
-		pending = null;
-	}
-
-	async function confirmUninstall(): Promise<void> {
-		if (!pending) return;
-		const pack = pending;
-		uninstalling = true;
-		error = '';
 		notice = '';
-		try {
-			await uninstallPack(pack.type, pack.packId);
-			notice = t('packs.uninstalled', { name: pack.name || pack.packId });
-			await load();
-			onchange?.();
-		} catch (err) {
-			error = errorText(err, t('packs.error.uninstall'));
-		} finally {
-			uninstalling = false;
-			closeDialog();
-			// The uninstalled row's button is gone: keep keyboard focus on the list.
-			await tick();
-			listHeading?.focus();
-		}
+		const a = actionFor(`uninstall:${pack.type}/${pack.packId}`);
+		if (a) confirm.ask(a);
 	}
 
 	function fmtDate(iso: string): string {
@@ -242,90 +253,136 @@
 		return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10);
 	}
 </script>
-
-<section class="packs" aria-labelledby="packs-heading">
-	<h2 id="packs-heading" tabindex="-1" bind:this={listHeading}>{t('packs.title')}</h2>
-	<p class="hint">{t('packs.intro')}</p>
-
-	<form class="install" onsubmit={(event) => { event.preventDefault(); void startUpload(); }}>
-		<label class="file">
-			<span>{t('packs.upload.file')}</span>
-			<input
-				bind:this={fileInput}
-				type="file"
-				accept=".zip,application/zip"
-				onchange={pick}
-				disabled={phase !== 'idle'}
-			/>
-		</label>
-		<label class="file">
-			<span>{t('packs.upload.language')}</span>
-			<select bind:value={language} disabled={phase !== 'idle'}>
-				<option value="">{t('packs.upload.languageFromFile')}</option>
-				{#each languages as code (code)}
-					<option value={code}>{languageLabel(code)}</option>
-				{/each}
-			</select>
-			<span class="hint">{t('packs.upload.languageHint')}</span>
-		</label>
-		<Button
-			type="submit"
-			variant={staged ? 'secondary' : 'primary'}
-			disabled={!file || phase !== 'idle'}
-		>
-			{t('packs.upload.submit')}
-		</Button>
-	</form>
-
-	{#if phase === 'uploading'}
-		<div class="progress" role="status">
-			{#if checking}
-				<p>{t('packs.upload.checking')}</p>
-				<progress aria-label={t('packs.upload.checkingLabel')}></progress>
-			{:else}
-				<p>{t('packs.upload.progress', { progress: progressText(progress) })}</p>
-				<progress max={progress.total || 1} value={progress.loaded} aria-label={t('packs.upload.progressLabel')}></progress>
-			{/if}
-			<Button variant="plain" onclick={cancelUpload}>{t('common.action.cancel')}</Button>
-		</div>
+<div class="packs">
+	{#if notice}<p class="notice" role="status">{notice}</p>{/if}
+	{#if error}
+		<p class="error" role="alert">{error}</p>
+		{#if errorDetail}
+			<details class="detail">
+				<summary>{t('packs.error.serverDetail')}</summary>
+				<p>{errorDetail}</p>
+			</details>
+		{/if}
+	{/if}
+	{#if catalogue?.building}
+		<p class="notice" role="status">{packagesBuilding()}</p>
+	{:else if catalogueFailed}
+		<p class="hint">{packagesUnavailable()}</p>
 	{/if}
 
+	{#if loading}
+		<p class="hint">{t('packs.list.loading')}</p>
+	{:else if loadError}
+		<p class="error" role="alert">{loadError}</p>
+		<Button variant="plain" onclick={load}>{t('packs.list.retry')}</Button>
+	{:else if packs.length === 0}
+		<p class="hint">
+			<Msg key="packs.list.none">{#snippet code(text: string)}<code>{text}</code>{/snippet}</Msg>
+		</p>
+	{:else}
+		<Tabs label={t('packs.tab.label')} {tabs} bind:selected={tab}>
+			{#snippet panel()}
+				{#each shown as group (group.type)}
+					<section aria-labelledby="packs-{group.type}">
+						<SectionHeading text={group.label} level={3} id="packs-{group.type}" />
+						<ul class="pack-list">
+							{#each group.packs as pack (pack.packId)}
+								{@const lic = licenceLine(pack.license)}
+								<li>
+									<Row
+										label={pack.name || pack.packId}
+										sub={[pack.packId, ...packLanguages(pack).map((l) => languageLabel(l))].join(' · ')}
+										value={[pack.version, pack.updatedAt ? fmtDate(pack.updatedAt) : ''].filter(Boolean).join(' · ')}
+									/>
+									<p class:unrecorded={!lic.recorded}>
+										{#if lic.recorded}<span class="label">{t('packs.list.licence', { label: licenceLabel() })}</span> {/if}{lic.text}
+									</p>
+									{#if pack.attribution}
+										<p><span class="label">{t('packs.list.attribution')}</span> {pack.attribution}</p>
+									{/if}
+									{#each packagesOf(pack, catalogue?.packages ?? []) as row (row.id)}
+										{@const line = packageLine(row)}
+										<p class="package"><span class="label">{t('packs.list.package')}</span> {line.text}</p>
+										{#if line.error}<p class="error package-error">{t('packs.list.buildFailed', { error: line.error })}</p>{/if}
+									{/each}
+									<div class="end">
+										<Button
+											variant="plain"
+											tone="danger"
+											aria-label={`${t('packs.list.uninstall')} ${pack.name || pack.packId}`}
+											onclick={() => askUninstall(pack)}
+										>
+											{t('packs.list.uninstall')}
+										</Button>
+									</div>
+								</li>
+							{/each}
+						</ul>
+					</section>
+				{/each}
+			{/snippet}
+		</Tabs>
+	{/if}
+
+	<section aria-labelledby="packs-upload">
+		<SectionHeading text={t('packs.upload.title')} id="packs-upload" />
+		<form class="install" onsubmit={(event) => { event.preventDefault(); void startUpload(); }}>
+			<label class="file">
+				<span>{t('packs.upload.file')}</span>
+				<input bind:this={fileInput} type="file" accept=".zip,application/zip" onchange={pick} disabled={phase !== 'idle'} />
+			</label>
+			<Select
+				label={t('packs.upload.language')}
+				bind:value={language}
+				disabled={phase !== 'idle'}
+				hint={t('packs.upload.languageHint')}
+				options={[{ value: '', label: t('packs.upload.languageFromFile') }, ...languages.map((code) => ({ value: code, label: languageLabel(code) }))]}
+			/>
+			<Button type="submit" variant={staged ? 'secondary' : 'primary'} disabled={!file || phase !== 'idle'}>
+				{t('packs.upload.submit')}
+			</Button>
+		</form>
+
+		{#if phase === 'uploading'}
+			<div class="progress" role="status">
+				{#if checking}
+					<p>{t('packs.upload.checking')}</p>
+					<progress aria-label={t('packs.upload.checkingLabel')}></progress>
+				{:else}
+					<p>{t('packs.upload.progress', { progress: progressText(progress) })}</p>
+					<progress max={progress.total || 1} value={progress.loaded} aria-label={t('packs.upload.progressLabel')}></progress>
+				{/if}
+				<Button variant="plain" onclick={cancelUpload}>{t('common.action.cancel')}</Button>
+			</div>
+		{/if}
+	</section>
+
 	{#if staged && (phase === 'review' || phase === 'importing')}
-		<div class="review" role="region" aria-labelledby="review-heading">
-			<h3 id="review-heading">{t('packs.review.title')}</h3>
+		<section class="review" aria-labelledby="review-heading">
+			<SectionHeading text={t('packs.review.title')} id="review-heading" />
 			<p class="hint">{t('packs.review.intro')}</p>
-			<dl>
-				<dt>{t('packs.review.name')}</dt>
-				<dd>{staged.manifest.name}</dd>
-				<dt>{t('packs.review.id')}</dt>
-				<dd><code>{staged.manifest.id}</code></dd>
-				<dt>{t('packs.review.version')}</dt>
-				<dd>{staged.manifest.version}</dd>
-				<dt>{t('packs.review.type')}</dt>
-				<dd>{staged.manifest.type}</dd>
+			<ul class="pack-list">
+				<li><Row label={t('packs.review.name')} value={staged.manifest.name} /></li>
+				<li><Row label={t('packs.review.id')} value={staged.manifest.id} /></li>
+				<li><Row label={t('packs.review.version')} value={staged.manifest.version} /></li>
+				<li><Row label={t('packs.review.type')} value={staged.manifest.type} /></li>
 				{#if staged.manifest.languages?.length}
-					<dt>{t('packs.review.languages')}</dt>
-					<dd>{staged.manifest.languages.map((l) => languageLabel(l)).join(', ')}</dd>
+					<li><Row label={t('packs.review.languages')} value={staged.manifest.languages.map((l) => languageLabel(l)).join(', ')} /></li>
 				{:else if staged.manifest.language}
-					<dt>{t('packs.review.language')}</dt>
-					<dd>{languageLabel(staged.manifest.language)}</dd>
+					<li><Row label={t('packs.review.language')} value={languageLabel(staged.manifest.language)} /></li>
 				{/if}
-				<dt>{licenceLabel()}</dt>
-				<dd class="licence">
-					<!-- Panel raised: the licence text under review, read as one object (#106). -->
-					<div class="licence-panel"><Panel raised>{staged.manifest.license}</Panel></div>
-				</dd>
-				<dt>{t('packs.review.attribution')}</dt>
-				<dd>{staged.manifest.attribution}</dd>
-				{#if staged.manifest.notice}
-					<dt>{t('packs.review.notice')}</dt>
-					<dd class="notice-text">{staged.manifest.notice}</dd>
-				{/if}
-			</dl>
+				<li><Row label={t('packs.review.attribution')} value={staged.manifest.attribution} /></li>
+			</ul>
+			<SectionHeading text={licenceLabel()} level={3} />
+			<!-- Panel raised: the licence text under review, read as one object (#106). -->
+			<div class="licence"><Panel raised>{staged.manifest.license}</Panel></div>
+			{#if staged.manifest.notice}
+				<p class="notice-text"><span class="label">{t('packs.review.notice')}</span> {staged.manifest.notice}</p>
+			{/if}
 			{#if staged.themes?.length}
 				<!-- A theme pack: the measured contrast of every theme (reported, never enforced). -->
 				<div class="contrast">
-					<h4>{t('packs.contrast.title')}</h4>
+					<SectionHeading text={t('packs.contrast.title')} level={3} />
 					<p>{contrastSummary(staged.themes)}</p>
 					{#each staged.themes as theme (theme.id)}
 						{@const view = contrastView(theme)}
@@ -366,15 +423,12 @@
 					{/each}
 				</ul>
 			{/if}
-			<label class="confirm">
-				<input type="checkbox" bind:checked={confirmed} disabled={phase !== 'review'} />
-				<span>{licenceConfirmation()}</span>
-			</label>
-			<div class="actions">
-				<Button variant="primary" onclick={install} disabled={!confirmed || phase !== 'review'}>
-					{t('packs.review.install')}
-				</Button>
-				<Button onclick={discard} disabled={phase !== 'review'}>{t('packs.review.discard')}</Button>
+			<SwitchRow label={licenceConfirmation()} bind:checked={confirmed} disabled={phase !== 'review'} />
+			<Button variant="primary" wide onclick={install} disabled={!confirmed || phase !== 'review'}>
+				{t('packs.review.install')}
+			</Button>
+			<div class="end">
+				<Button variant="plain" tone="muted" onclick={discard} disabled={phase !== 'review'}>{t('packs.review.discard')}</Button>
 			</div>
 			{#if phase === 'importing'}
 				<div class="progress" role="status">
@@ -387,207 +441,90 @@
 					{/if}
 				</div>
 			{/if}
-		</div>
+		</section>
 	{/if}
 
-	{#if notice}
-		<p class="notice" role="status">{notice}</p>
-	{/if}
-	{#if error}
-		<p class="error" role="alert">{error}</p>
-		{#if errorDetail}
-			<details class="detail">
-				<summary>{t('packs.error.serverDetail')}</summary>
-				<p>{errorDetail}</p>
-			</details>
-		{/if}
-	{/if}
+	<Row label={t('packs.list.sources')} href="/sources" />
+	<p class="hint">{t('packs.intro')}</p>
+</div>
 
-	{#if catalogue?.building}
-		<p class="notice" role="status">{packagesBuilding()}</p>
-	{:else if catalogueFailed}
-		<p class="hint">{packagesUnavailable()}</p>
-	{/if}
-
-	{#if loading}
-		<p>{t('packs.list.loading')}</p>
-	{:else if loadError}
-		<p class="error" role="alert">{loadError}</p>
-		<Button onclick={load}>{t('packs.list.retry')}</Button>
-	{:else if packs.length === 0}
-		<p>
-			<Msg key="packs.list.none">{#snippet code(text: string)}<code>{text}</code>{/snippet}</Msg>
-		</p>
-	{:else}
-		{#each groups as group (group.type)}
-			<Section title={group.label} level={3}>
-			<ul class="pack-list">
-				{#each group.packs as pack (pack.packId)}
-					{@const lic = licenceLine(pack.license)}
-					<li>
-						<div class="pack-head">
-							<strong>{pack.name || pack.packId}</strong>
-							<code>{pack.packId}</code>
-							{#each packLanguages(pack) as lang (lang)}<span>{languageLabel(lang)}</span>{/each}
-							{#if pack.version}<span>{pack.version}</span>{/if}
-							{#if pack.updatedAt}<span>{fmtDate(pack.updatedAt)}</span>{/if}
-						</div>
-						<p class:unrecorded={!lic.recorded}>
-							{#if lic.recorded}<span class="label">{t('packs.list.licence', { label: licenceLabel() })}</span> {/if}{lic.text}
-						</p>
-						{#if pack.attribution}
-							<p><span class="label">{t('packs.list.attribution')}</span> {pack.attribution}</p>
-						{/if}
-						{#each packagesOf(pack, catalogue?.packages ?? []) as row (row.id)}
-							{@const line = packageLine(row)}
-							<p class="package"><span class="label">{t('packs.list.package')}</span> {line.text}</p>
-							{#if line.error}<p class="error package-error">{t('packs.list.buildFailed', { error: line.error })}</p>{/if}
-						{/each}
-						<Button
-							tone="danger"
-							aria-label={`${t('packs.list.uninstall')} ${pack.name || pack.packId}`}
-							onclick={() => askUninstall(pack)}
-						>
-							{t('packs.list.uninstall')}
-						</Button>
-					</li>
-				{/each}
-			</ul>
-			</Section>
-		{/each}
-	{/if}
-
-	<p><a href="/sources">{t('packs.list.sources')}</a></p>
-
-	{#if pending}
-		<Dialog
-			open
-			title={t('packs.uninstallDialog.title', { name: pending.name || pending.packId })}
-			description={uninstallWarning(pending.type)}
-			dismissible={!uninstalling}
-			onclose={closeDialog}
-		>
-			{#snippet actions()}
-				<Button onclick={closeDialog} disabled={uninstalling}>{t('common.action.cancel')}</Button>
-				<Button variant="primary" tone="danger" onclick={confirmUninstall} busy={uninstalling}>
-					{uninstalling ? t('packs.uninstallDialog.uninstalling') : t('packs.list.uninstall')}
-				</Button>
-			{/snippet}
-		</Dialog>
-	{/if}
-</section>
+<AdminConfirmSheet {confirm} />
 
 <style>
-	.packs :global(button),
-	.packs input[type='file'] {
-		min-height: var(--hit);
+	.packs {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-3);
+	}
+	section {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-2);
 	}
 	.install {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-end;
-		gap: var(--space-2) var(--space-3);
-		margin-block: var(--space-4);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-3);
 	}
 	.file {
 		display: grid;
 		gap: var(--space-1);
+		font-size: var(--font-size-label);
+		font-weight: var(--weight-bold);
+		color: var(--readable-muted);
+	}
+	.file input {
+		min-height: var(--hit);
+		max-width: 100%;
+		color: var(--text);
+		font-weight: var(--weight-regular);
 	}
 	.progress {
 		display: grid;
 		gap: var(--space-2);
-		margin-block: var(--space-3);
 	}
 	.progress progress {
 		width: 100%;
 		max-width: 28rem;
 	}
-	/* The review is a group, not a box; only its licence text is a Panel
-	   raised (a block under review, #106). */
-	.review {
-		margin-block: var(--space-4);
-	}
-	.licence-panel {
-		margin-block: var(--space-1);
-	}
-	dl {
-		display: grid;
-		grid-template-columns: max-content 1fr;
-		gap: var(--space-1) var(--space-4);
-		margin-block: var(--space-2);
-	}
-	dt {
-		font-weight: var(--weight-strong);
-	}
-	dd {
-		margin: 0;
-		overflow-wrap: anywhere;
-	}
 	.licence {
-		font-weight: var(--weight-medium);
+		overflow-wrap: anywhere;
 	}
 	.notice-text {
 		white-space: pre-line;
+		overflow-wrap: anywhere;
 	}
 	.caution {
-		padding-inline-start: var(--space-3);
-		box-shadow: inset 2px 0 0 var(--warn);
-		font-weight: var(--weight-medium);
+		margin: 0;
+		font-weight: var(--weight-bold);
 	}
 	.replaces {
-		margin-block: var(--space-2);
+		margin: 0;
 		padding-inline-start: var(--space-5);
 	}
 	.replaces .changed {
 		font-weight: var(--weight-strong);
 		text-decoration: underline;
 	}
-	.confirm {
+	.end {
 		display: flex;
-		gap: var(--space-2);
-		align-items: flex-start;
-		margin-block: var(--space-3);
+		justify-content: flex-end;
 	}
-	.confirm input {
-		width: 1.4rem;
-		height: 1.4rem;
-		flex: none;
-	}
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-	}
-	/* One hairline row per installed pack, grouped by type (#106). */
+	/* One hairline row per installed pack; a pack's text never widens the page on a phone (#296). */
 	.pack-list {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
-	/* A pack's text never widens the page on a phone (#296): ids, URLs in
-	   attributions and package lines have no break opportunity of their own. */
-	.pack-list li {
-		padding-block: var(--space-3);
+	.pack-list > li {
 		min-width: 0;
 		overflow-wrap: anywhere;
 	}
-	.pack-list li + li {
-		border-top: 1px solid var(--hair);
-	}
 	.pack-list p {
 		margin-block: var(--space-1);
-	}
-	.pack-head {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-3);
-		align-items: baseline;
-	}
-	.pack-head > * {
-		min-width: 0;
+		font-size: var(--font-size-s);
 	}
 	.package {
-		font-size: var(--font-size-label);
 		font-variant-numeric: tabular-nums;
 	}
 	.label {
@@ -597,7 +534,12 @@
 		font-style: italic;
 	}
 	.hint {
+		margin: 0;
 		color: var(--readable-muted);
+		font-size: var(--font-size-s);
+	}
+	.notice {
+		margin: 0;
 	}
 	.error {
 		color: var(--readable-bad);
@@ -605,11 +547,8 @@
 		padding-inline-start: var(--space-2);
 		border-inline-start: 3px solid var(--bad);
 	}
-	/* The contrast tables of a staged theme pack are .ui-tables: the result
-	   is a word; a row below its minimum is also strong (never colour alone). */
-	.contrast h4 {
-		margin-block: var(--space-4) var(--space-1);
-	}
+	/* The contrast tables of a staged theme pack are .ui-tables: the result is a word; a row below its minimum is
+	   also strong (never colour alone). */
 	.contrast .ui-table-scroll {
 		margin-block: var(--space-2);
 	}

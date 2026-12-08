@@ -1,6 +1,6 @@
 // The graded readers' catalogue as the Sources page shows it (#231, docs/contracts/graded/README.md): the level
 // choices of a language and the texts of a choice, in catalogue order (level by level).
-import type { GradedText } from '$lib/api/types';
+import type { GradedText } from '#lib/api/types.ts';
 
 /** GRADED_SOURCE is the library source of the graded readers: a graded book's `source`. */
 export const GRADED_SOURCE = 'graded';

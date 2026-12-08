@@ -1,20 +1,21 @@
-import type { StudyState } from '$lib/studycore/data';
+import type { StudyState } from '#lib/studycore/data.ts';
 // Card commands (#193): add, delete, restore, move, and the per-word card kind
 // switches (skipKinds). Each plans against the workspace's view (data.ts) and
 // writes through commands/write.ts; multi-row writes report what landed with
 // PartialCardsError.
 
-import { errorText } from '$lib/api/apiErrors';
-import { ShownError } from '$lib/api/userError';
-import { t } from '$lib/i18n';
-import { cleanSkipKinds, compareCanonical } from '$lib/studycore/canonical';
-import { cardKey } from '$lib/studycore/reviewParse';
-import { cardRow } from '$lib/studycore/rows';
-import { GENERAL_DECK_ID, type StudyCard, type StudyCardKind } from '$lib/studycore/types';
-import { extraOf, freshCardId, studyDelete, studyWrite, type StudySnapshot } from '$lib/studycore/plan';
-import { planningView } from '$lib/studycore/data';
-import { withSuspension, type SuspendReason } from '$lib/studycore/suspend';
-import { pushOptional, pushStudy, replanned, requireWorkspaceArg } from '$lib/studycore/commands/write';
+import { errorText } from '#lib/api/apiErrors.ts';
+import { ShownError } from '#lib/api/userError.ts';
+import { t } from '#lib/i18n/index.ts';
+import { cleanSkipKinds, compareCanonical } from '#lib/studycore/canonical.ts';
+import { cardKey } from '#lib/studycore/reviewParse.ts';
+import { cardRow } from '#lib/studycore/rows.ts';
+import { GENERAL_DECK_ID, type StudyCard, type StudyCardKind } from '#lib/studycore/types.ts';
+import { extraOf, freshCardId, studyDelete, studyRowKey, studyWrite, type StudySnapshot } from '#lib/studycore/plan.ts';
+import { planningView } from '#lib/studycore/data.ts';
+import { withSuspension, type SuspendReason } from '#lib/studycore/suspend.ts';
+import { withBury } from '#lib/studycore/bury.ts';
+import { pushOptional, pushStudy, replanned, requireWorkspaceArg } from '#lib/studycore/commands/write.ts';
 
 /**
  * addCard stores a new card (vocab unless `kind` says otherwise) and
@@ -75,9 +76,9 @@ export async function addCard(
 		if (opts.sentenceId !== undefined) {
 			card.sentenceId = opts.sentenceId;
 		}
-		// The id of a deleted card revives its tombstone (and its extra).
+		// The id of a deleted card revives its tombstone (and its extra). Offline it waits in the outbox (#455).
 		const write = studyWrite(snap, 'cards', cardRow(card, extraOf(snap, 'cards', card.id)));
-		if (write !== null) await pushStudy(study, workspaceId, [write]);
+		if (write !== null) await pushStudy(study, workspaceId, [write], { offline: 'add' });
 		return card;
 	});
 }
@@ -209,7 +210,9 @@ export async function restoreCards(
 	for (let i = 0; i < todo.length; i++) {
 		try {
 			const write = studyWrite(snap, 'cards', cardRow(todo[i], extraOf(snap, 'cards', todo[i].id)));
-			if (write !== null) await pushStudy(study, workspaceId, [write]);
+			// Offline it waits (#455): bringing a tombstone back is an add, anything else an edit.
+			const revives = snap.stored.get(studyRowKey.card(todo[i].id))?.deletedAt != null;
+			if (write !== null) await pushStudy(study, workspaceId, [write], { offline: revives ? 'add' : 'edit' });
 		} catch (err) {
 			throw new PartialCardsError(
 				errorText(err, t('study.store.undoFailed')),
@@ -252,7 +255,7 @@ export async function moveCards(
 				'cards',
 				cardRow({ ...row, deckIds: [deckId] }, extraOf(snap, 'cards', row.id)),
 			);
-			if (write !== null) await pushStudy(study, workspaceId, [write]);
+			if (write !== null) await pushStudy(study, workspaceId, [write], { offline: 'edit' });
 			moved.push(row);
 		} catch (err) {
 			throw new PartialCardsError(
@@ -296,7 +299,7 @@ async function setSuspension(
 	for (const row of rows.filter((candidate) => (candidate.suspended !== undefined) !== suspended)) {
 		try {
 			const write = studyWrite(snap, 'cards', cardRow(next(row), extraOf(snap, 'cards', row.id)));
-			if (write !== null) await pushStudy(study, workspaceId, [write]);
+			if (write !== null) await pushStudy(study, workspaceId, [write], { offline: 'edit' });
 			changed.push(row);
 		} catch (err) {
 			throw new PartialCardsError(errorText(err, t('study.store.updateFailed')), changed, err);
@@ -342,6 +345,34 @@ export async function unsuspendCards(
 }
 
 /**
+ * buryCards buries cards until the learner's next day (#359, "Not today"; docs/contracts/study/bury.json): each
+ * card's own key (the card and its stored duplicates) gains `extra.buried = {day}`; `day` null takes the bury away
+ * (Undo). Rows already in that state are not rewritten. Returns the rows as they were; a failure throws
+ * PartialCardsError with the rows already written.
+ */
+export async function buryCards(
+	study: StudyState,
+	workspaceId: number,
+	ids: readonly string[],
+	day: string | null,
+): Promise<StudyCard[]> {
+	requireWorkspaceArg(workspaceId, 'buryCards');
+	if (ids.length === 0) return [];
+	const { data: { cards }, snapshot: snap } = await planningView(study, workspaceId);
+	const changed: StudyCard[] = [];
+	for (const row of rowsOfKeys(cards, ids).filter((candidate) => (candidate.buried?.day ?? null) !== day)) {
+		try {
+			const write = studyWrite(snap, 'cards', cardRow(withBury(row, day), extraOf(snap, 'cards', row.id)));
+			if (write !== null) await pushStudy(study, workspaceId, [write], { offline: 'edit' });
+			changed.push(row);
+		} catch (err) {
+			throw new PartialCardsError(errorText(err, t('study.store.updateFailed')), changed, err);
+		}
+	}
+	return changed;
+}
+
+/**
  * vocabRowsOf: every stored vocab row (duplicates included) of an entry.
  * skipKinds lives on them, so all of them are rewritten together.
  */
@@ -370,7 +401,7 @@ async function rewriteSkips(
 		if (JSON.stringify(updated.skipKinds ?? []) === JSON.stringify(row.skipKinds ?? [])) continue;
 		try {
 			const write = studyWrite(snap, 'cards', cardRow(updated, extraOf(snap, 'cards', row.id)));
-			if (write !== null) await pushStudy(study, workspaceId, [write]);
+			if (write !== null) await pushStudy(study, workspaceId, [write], { offline: 'edit' });
 			changed.push(row);
 		} catch (err) {
 			throw new PartialCardsError(

@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
-	import { errorText } from '$lib/api/apiErrors';
-	import { ApiError } from '$lib/api/client';
+	import { isImeKey } from '#lib/ui/ime.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { ApiError } from '#lib/api/client.ts';
 	import { onMount, tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { listLanguages } from '$lib/api/languages';
-	import type { Language, Workspace } from '$lib/api/types';
-	import { languageOptions } from '$lib/languages';
-	import { Button, Field, Select } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
+	import { t } from '#lib/i18n/index.ts';
+	import { listLanguages } from '#lib/api/languages.ts';
+	import type { Language, Workspace } from '#lib/api/types.ts';
+	import { languageOptions } from '#lib/languages/index.ts';
+	import { Button, Field, Select } from '#lib/ui/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	// Creates a workspace from an installed language (or one the user

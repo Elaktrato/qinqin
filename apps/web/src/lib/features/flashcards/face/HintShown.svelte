@@ -2,14 +2,14 @@
 	// The hints on view for the card (#215), in the fixed order: the readings (as the Recall card's
 	// "Show reading" showed them), later the picture (#212/#216). One place draws every hint kind, so
 	// Starter mode (#214) and every card kind show a hint the same way.
-	import EntryPicture from '$lib/aids/EntryPicture.svelte';
-	import ReadingText from '$lib/components/ReadingText.svelte';
-	import { t } from '$lib/i18n';
-	import type { Entry } from '$lib/api/types';
+	import EntryPicture from '#lib/aids/EntryPicture.svelte';
+	import ReadingText from '#lib/components/ReadingText.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import type { Entry } from '#lib/api/types.ts';
 	import { useCardHints } from './cardHints.svelte';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 
-	import { studyLang } from '$lib/i18n/lang';
+	import { studyLang } from '#lib/i18n/lang.ts';
 
 	let { entry }: { entry: Pick<Entry, 'readings' | 'language'> & Partial<Pick<Entry, 'id' | 'written'>> } = $props();
 	const hints = useCardHints();
@@ -59,7 +59,7 @@
 	.hint-written {
 		margin: 0;
 		font-family: var(--font-hanzi);
-		font-size: 1.5rem;
+		font-size: var(--font-size-xl);
 		text-align: center;
 	}
 	.hint-readings {

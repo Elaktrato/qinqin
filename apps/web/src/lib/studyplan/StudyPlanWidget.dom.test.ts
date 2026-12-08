@@ -1,16 +1,16 @@
 // The study plan widget (#226): nothing on Home without a target, "Set a target" on Stats, the status and the pace
 // with one; and Stats → Week's line for the current week only.
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/studycore/data', async (importOriginal) => ({ ...(await importOriginal<typeof import('$lib/studycore/data')>()), loadStudyHistory: vi.fn() }));
-vi.mock('$lib/api/schemes', async (importOriginal) => ({ ...(await importOriginal<typeof import('$lib/api/schemes')>()), getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/studycore/data.ts')>()), loadStudyHistory: vi.fn() }));
+vi.mock('#lib/api/schemes.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/schemes.ts')>()), getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
 
-import { getSchemeEntries, getSchemes } from '$lib/api/schemes';
-import type { EntryBase, Scheme } from '$lib/api/types';
-import { loadStudyHistory } from '$lib/studycore/data';
-import * as build from '$lib/testing/study';
+import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
+import type { EntryBase, Scheme } from '#lib/api/types.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import * as build from '#lib/testing/study.ts';
 import { parseStudyPlanRow } from './row';
 import PlanWeekLine from './PlanWeekLine.svelte';
 import StudyPlanHome from './StudyPlanHome.svelte';

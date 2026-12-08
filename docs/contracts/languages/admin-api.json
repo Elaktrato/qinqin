@@ -1,0 +1,23 @@
+{
+ "version": 1,
+ "rule": "languages/admin-api",
+ "note": "The administrator's language routes (#419). POST /api/admin/languages {code}: registers a data-only language, the code normalised (BCP 47, lower case); 201 and the language as GET /api/languages lists it (api.json), 200 when it exists, 422 for a code that is not one. GET /api/admin/languages/usage: [{code, workspaces}], the workspaces of all users per language. DELETE /api/admin/languages/{code} {currentPassword, code?} (re-authenticated, auth/admin-reauth.json): 204; a built-in language 409 language_built_in, a language in use 409. The seed: one zh workspace. Go: server/internal/api/contract_dictionary_test.go (TestContractLanguages); web: apps/web/src/lib/api/adminLanguages.contract.test.ts.",
+ "register": {
+  "route": "POST /api/admin/languages {\"code\": \"eo\"}",
+  "answer": {
+   "code": "eo",
+   "name": "eo",
+   "installed": false,
+   "kind": "data"
+  }
+ },
+ "usage": {
+  "route": "GET /api/admin/languages/usage",
+  "answer": [
+   {
+    "code": "zh",
+    "workspaces": 1
+   }
+  ]
+ }
+}

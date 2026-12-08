@@ -2,8 +2,8 @@
 // meaning and its example word; kana answer with the same kana in the other script, romaji only where shown.
 import { describe, expect, it } from 'vitest';
 import setsFixture from '../../../../../../../docs/contracts/lookalikes/sets.json';
-import { romanisationView } from '$lib/languages/useRomanisation';
-import { ROMANISATION_DEFAULTS, type Romanisation } from '$lib/languages/romanisation';
+import { romanisationView } from '#lib/languages/useRomanisation.ts';
+import { ROMANISATION_DEFAULTS, type Romanisation } from '#lib/languages/romanisation.ts';
 import { exampleOf, meaningOf, soundsOf } from './labels';
 import { parseSetsFile } from './sets';
 

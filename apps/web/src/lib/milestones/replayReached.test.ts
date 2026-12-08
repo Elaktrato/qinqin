@@ -1,16 +1,16 @@
 import { describe, expect, it, beforeEach } from 'vitest';
 import fixture from '../../../../../docs/contracts/milestones/reached.json';
-import type { CharRow } from '$lib/api/types';
-import { classifySchedule } from '$lib/stats/wordStates';
-import { cellStates, masteryGlyphs } from '$lib/studycore/charGroups';
-import { MASTERY_THRESHOLD, masteryFromSchedules } from '$lib/studycore/mastery';
-import { scheduleAt } from '$lib/studycore/scheduler';
-import { GENERAL_DECK_ID } from '$lib/studycore/types';
-import { studyClock } from '$lib/studycore/studyClock';
-import type { ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
-import { studyDay } from '$lib/time/studyDay';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { givenTimelines, replayStats, timelinesFor, type Timelines } from '$lib/weekly/replay';
+import type { CharRow } from '#lib/api/types.ts';
+import { isMatureOrBeyond, wordStage } from '#lib/stages/stages.ts';
+import { cellStates, masteryGlyphs } from '#lib/studycore/charGroups.ts';
+import { MASTERY_THRESHOLD, masteryFromSchedules } from '#lib/studycore/mastery.ts';
+import { scheduleAt } from '#lib/studycore/scheduler.ts';
+import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+import { studyClock } from '#lib/studycore/studyClock.ts';
+import type { ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { givenTimelines, replayStats, timelinesFor, type Timelines } from '#lib/weekly/replay.ts';
 import { enabledFamilies } from './catalogue';
 import { reachedFromReplay, sweep, type LevelInput, type ReplayInputs } from './replayReached';
 import { asFixture, decodeCase, expectedOf, type ReachedCase } from './testing/reachedCase';
@@ -108,7 +108,7 @@ describe('the sweep equals a snapshot at every point (seeded)', () => {
 				(t, state) => {
 					steps += 1;
 					const at = (id: string) => scheduleAt(w.timelines.of(id), t + 1);
-					expect(state.mature, `mature at ${t}`).toBe(scoped.filter((c) => classifySchedule(at(c.id)) === 'mature').length);
+					expect(state.mature, `mature at ${t}`).toBe(scoped.filter((c) => isMatureOrBeyond(wordStage(at(c.id)))).length);
 					const mastery = masteryFromSchedules(glyphs, w.cards, at);
 					const learned = cellStates(w.chars, mastery).filter((cell) => cell.score >= MASTERY_THRESHOLD).length;
 					expect(state.learned, `learned at ${t}`).toBe(learned);
@@ -118,7 +118,7 @@ describe('the sweep equals a snapshot at every point (seeded)', () => {
 							const m = masteryFromSchedules(level.cells!.flat(), w.cards, at);
 							members = level.cells!.filter((forms) => forms.some((g) => (m.get(g)?.score ?? 0) >= MASTERY_THRESHOLD)).length;
 						} else {
-							members = new Set(level.entryIds).size - [...new Set(level.entryIds)].filter((e) => !scoped.some((c) => c.entryId === e && classifySchedule(at(c.id)) === 'mature')).length;
+							members = new Set(level.entryIds).size - [...new Set(level.entryIds)].filter((e) => !scoped.some((c) => c.entryId === e && isMatureOrBeyond(wordStage(at(c.id))))).length;
 						}
 						expect(state.levels[i], `level ${i} at ${t}`).toBe(members);
 					});
@@ -134,7 +134,7 @@ describe('the sweep equals a snapshot at every point (seeded)', () => {
 		const scoped = w.cards.filter((c) => c.kind === 'vocab' && c.deckIds.some((d) => deckIds.has(d)));
 		const got = reachedFromReplay({ cards: w.cards, deckIds, timelines: w.timelines, day: UTC, now: w.now, families: ALL, chars: w.chars, levels: w.levels });
 		const instants = [...new Set(Object.values(w.map).flat().map((p) => Date.parse(p.ts)))].sort((a, b) => a - b);
-		const matureAt = (t: number) => scoped.filter((c) => classifySchedule(scheduleAt(w.timelines.of(c.id), t + 1)) === 'mature').length;
+		const matureAt = (t: number) => scoped.filter((c) => isMatureOrBeyond(wordStage(scheduleAt(w.timelines.of(c.id), t + 1)))).length;
 		for (const n of [10, 50]) {
 			const first = instants.find((t) => matureAt(t) >= n);
 			expect(got.find((r) => r.id === `words-mature:${n}`)?.at, `words-mature:${n}`).toBe(first);

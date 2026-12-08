@@ -1,0 +1,55 @@
+{
+ "version": 1,
+ "rule": "dictionary/characters",
+ "note": "GET /api/characters?language= (public, #419): every character of the language's dictionary universe in compact form: language, count, chars, and stale (true) only while the database predates the importer's level fields (re-seed needed). A char row: i (entry id) and c (the glyph) always; the others only when the character has them: s (strokes), g and f (ja: KANJIDIC2 grade and frequency rank), t, b and h (zh: 通用规范汉字表, GB2312 level, Hong Kong grade), r (first reading), m (first gloss), v (variant forms sharing the cell), k (Kangxi radical number). The seed: entry.json's; Japanese has no characters there, so its answer is the stale empty list. Go: server/internal/api/contract_dictionary_test.go (TestContractDictionaryLists); web: apps/web/src/lib/api/characters.contract.test.ts (fetchCharacters).",
+ "characters": {
+  "route": "GET /api/characters?language=zh",
+  "answer": {
+   "language": "zh",
+   "count": 4,
+   "chars": [
+    {
+     "i": 3,
+     "c": "发",
+     "r": "fā",
+     "m": "to send out"
+    },
+    {
+     "i": 4,
+     "c": "好",
+     "s": 6,
+     "t": 1,
+     "b": 1,
+     "h": 1,
+     "r": "hǎo",
+     "m": "good",
+     "k": 38
+    },
+    {
+     "i": 5,
+     "c": "行",
+     "r": "xíng",
+     "m": "to walk"
+    },
+    {
+     "i": 6,
+     "c": "複",
+     "r": "fù",
+     "m": "complex",
+     "v": [
+      "复"
+     ]
+    }
+   ]
+  }
+ },
+ "stale": {
+  "route": "GET /api/characters?language=ja",
+  "answer": {
+   "language": "ja",
+   "count": 0,
+   "stale": true,
+   "chars": []
+  }
+ }
+}

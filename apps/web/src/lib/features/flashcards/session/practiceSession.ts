@@ -2,7 +2,7 @@
 // tab's session config (session.ts) beside the setup it was started from.
 // Pure. The planner is practicePlan.ts; the rule docs/contracts/study/practice.json.
 
-import { CARD_KINDS, GENERAL_DECK_ID, type StudyCardKind } from '$lib/studycore/types';
+import { CARD_KINDS, GENERAL_DECK_ID, type StudyCardKind } from '#lib/studycore/types.ts';
 import { FOCUS_SOURCES, validFocusSize, type FocusRequest, type FocusSource } from './focusPlan';
 import { validPracticeDays, validPracticeSize, type PracticeRequest } from './practicePlan';
 import { newSessionSeed, type StudySessionConfig } from './session';

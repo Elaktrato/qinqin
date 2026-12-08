@@ -5,9 +5,9 @@
 // the review is recorded against the real id addCard returns. A creation
 // failure must leave the queue untouched and record nothing.
 
-import { errorText } from '$lib/api/apiErrors';
-import { t } from '$lib/i18n';
-import { GENERAL_DECK_ID, type AnswerEvent, type ReviewGrade, type ReviewMeta, type StudyCard, type StudyCardKind } from '$lib/studycore/types';
+import { errorText } from '#lib/api/apiErrors.ts';
+import { t } from '#lib/i18n/index.ts';
+import { GENERAL_DECK_ID, type AnswerEvent, type ReviewGrade, type ReviewMeta, type StudyCard, type StudyCardKind } from '#lib/studycore/types.ts';
 
 /** One queue item as both session modes represent it. */
 export interface GradeableItem {

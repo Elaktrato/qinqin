@@ -1,31 +1,33 @@
 <script lang="ts">
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
 	import { onMount } from 'svelte';
-	import { api } from '$lib/api/client';
-	import { Button } from '$lib/ui';
-	import type { ComponentPack, Dictionary, FrequencyPack, LemmaPack, Scheme, StrokePack } from '$lib/api/types';
-	import { getComponentPacks, getLemmaPacks } from '$lib/api/components';
-	import { getOriginPacks, type OriginPack } from '$lib/api/origins';
-	import { getStrokePacks } from '$lib/api/packages';
-	import { imagePacks, type ImagePackInfo } from '$lib/api/images';
-	import { imagesSection } from '$lib/sources/imagesSection';
-	import { getFonts, type FontList } from '$lib/api/fonts';
-	import { audioSection, type AudioPackInfo } from '$lib/sources/audioSection';
-	import { languageLabel } from '$lib/languages';
-	import { coreFeatures } from '$lib/features';
-	import { listGrammar } from '$lib/features/grammar/api';
-	import type { PackInfo } from '$lib/features/grammar/types';
-	import { coreCredits } from '$lib/sources/coreCredits';
-	import { cjkLang, scriptRuns, type NoticeParagraph } from '$lib/sources/notice';
-	import { listSentencePacks, type SentencePack } from '$lib/api/packs';
-	import { getThemes, type ThemesAnswer } from '$lib/api/themes';
+	import { api } from '#lib/api/client.ts';
+	import { Button, PageHead, Section } from '#lib/ui/index.ts';
+	import type { ComponentPack, Dictionary, FrequencyPack, LemmaPack, Scheme, StrokePack } from '#lib/api/types.ts';
+	import { getComponentPacks, getLemmaPacks } from '#lib/api/components.ts';
+	import { getOriginPacks, type OriginPack } from '#lib/api/origins.ts';
+	import { getPitchPacks, type PitchPack } from '#lib/api/pitch.ts';
+	import { getStrokePacks } from '#lib/api/packages.ts';
+	import { imagePacks, type ImagePackInfo } from '#lib/api/images.ts';
+	import { imagesSection } from '#lib/sources/imagesSection.ts';
+	import { getFonts, type FontList } from '#lib/api/fonts.ts';
+	import { audioSection, type AudioPackInfo } from '#lib/sources/audioSection.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { coreFeatures } from '#lib/features/index.ts';
+	import { listGrammar } from '#lib/features/grammar/api.ts';
+	import type { PackInfo } from '#lib/features/grammar/types.ts';
+	import { coreCredits } from '#lib/sources/coreCredits.ts';
+	import { cjkLang, scriptRuns, type NoticeParagraph } from '#lib/sources/notice.ts';
+	import { listSentencePacks, type SentencePack } from '#lib/api/packs.ts';
+	import { getThemes, type ThemesAnswer } from '#lib/api/themes.ts';
 	import {
 		componentsSection,
 		lemmaSection,
 		originsSection,
+		pitchSection,
 		creditView,
 		fontsSection,
 		packTable,
@@ -35,7 +37,7 @@
 		themesSection,
 		type CreditView,
 		type PackTable
-	} from '$lib/sources/sections';
+	} from '#lib/sources/sections.ts';
 
 	// Credits declared in code: the app's own, and each core feature's.
 	const coreViews = coreCredits.map(creditView);
@@ -163,6 +165,21 @@
 		}
 	}
 
+	// The Pitch accent section (#182) exists only while a pitch pack is installed.
+	let pitchPacks = $state<PitchPack[]>([]);
+	let pitchError = $state('');
+	const pitch = $derived(pitchSection(pitchPacks, pitchError));
+
+	async function loadPitch(): Promise<void> {
+		pitchError = '';
+		try {
+			pitchPacks = await getPitchPacks();
+		} catch (err) {
+			pitchPacks = [];
+			pitchError = message(err, t('sources.error.pitch'));
+		}
+	}
+
 	// The Stroke data section exists only while a stroke pack is installed.
 	let strokePacks = $state<StrokePack[]>([]);
 	let strokesError = $state('');
@@ -274,6 +291,7 @@
 		loadSchemes();
 		loadComponents();
 		loadOrigins();
+		loadPitch();
 		loadLemma();
 		loadStrokes();
 		loadImages();
@@ -372,13 +390,14 @@
 {/snippet}
 
 <div class="page-body sources">
-	<h1>{t('sources.title')}</h1>
+	<!-- Sources board (#369): the screen head with the way back to Settings → About, each kind of pack under a section
+	     heading. The tables stay (Ruling: a licence's notice and text links do not fit a row's sub line). -->
+	<PageHead title={t('sources.title')} back="/settings?tab=about" />
 	<p class="lede">
 		{t('sources.lede')}
 	</p>
 
-	<section>
-		<h2 id="sources-dictionaries">{t('sources.dictionaries.title')}</h2>
+	<Section title={t('sources.dictionaries.title')} headingId="sources-dictionaries">
 
 		{#if loading}
 			<p>{t('sources.dictionaries.loading')}</p>
@@ -424,10 +443,9 @@
 		<p class="notice">
 			<Msg key="sources.dictionaries.notice">{#snippet code(text: string)}<code>{text}</code>{/snippet}</Msg>
 		</p>
-	</section>
+	</Section>
 
-	<section>
-		<h2 id="sources-frequency">{t('sources.frequency.title')}</h2>
+	<Section title={t('sources.frequency.title')} headingId="sources-frequency">
 
 		{#if frequencyLoading}
 			<p>{t('sources.frequency.loading')}</p>
@@ -472,17 +490,15 @@
 		<p class="notice">
 			{t('sources.frequency.notice')}
 		</p>
-	</section>
+	</Section>
 
 	{#if sentencesError}
-		<section>
-			<h2 id="sources-sentences">{t('sources.sentences.title')}</h2>
+		<Section title={t('sources.sentences.title')} headingId="sources-sentences">
 			<p class="error" role="alert">{sentencesError}</p>
 			<Button onclick={loadSentences}>{t('sources.retry')}</Button>
-		</section>
+		</Section>
 	{:else if sentencePacks.length > 0}
-		<section>
-			<h2 id="sources-sentences">{t('sources.sentences.title')}</h2>
+		<Section title={t('sources.sentences.title')} headingId="sources-sentences">
 			<!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrollable region is keyboard reachable, WCAG 2.1.1) -->
 			<div class="ui-table-scroll" tabindex="0" role="region" aria-labelledby="sources-sentences">
 				<table class="ui-table" aria-labelledby="sources-sentences">
@@ -511,12 +527,11 @@
 				</table>
 			</div>
 			{@render notes(sentencesTable)}
-		</section>
+		</Section>
 	{/if}
 
 	{#if components.show}
-		<section>
-			<h2 id="sources-components">{t('sources.components.title')}</h2>
+		<Section title={t('sources.components.title')} headingId="sources-components">
 			{#if componentsError}
 				<p class="error" role="alert">{componentsError}</p>
 				<Button onclick={loadComponents}>{t('sources.retry')}</Button>
@@ -553,12 +568,11 @@
 			<p class="notice">
 				{t('sources.components.notice')}
 			</p>
-		</section>
+		</Section>
 	{/if}
 
 	{#if origins.show}
-		<section>
-			<h2 id="sources-origins">{t('sources.origins.title')}</h2>
+		<Section title={t('sources.origins.title')} headingId="sources-origins">
 			{#if originsError}
 				<p class="error" role="alert">{originsError}</p>
 				<Button onclick={loadOrigins}>{t('sources.retry')}</Button>
@@ -595,12 +609,49 @@
 			<p class="notice">
 				{t('sources.origins.notice')}
 			</p>
-		</section>
+		</Section>
+	{/if}
+
+	{#if pitch.show}
+		<Section title={t('sources.pitch.title')} headingId="sources-pitch">
+			{#if pitchError}
+				<p class="error" role="alert">{pitchError}</p>
+				<Button onclick={loadPitch}>{t('sources.retry')}</Button>
+			{:else}
+				<!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrollable region is keyboard reachable, WCAG 2.1.1) -->
+				<div class="ui-table-scroll" tabindex="0" role="region" aria-labelledby="sources-pitch">
+					<table class="ui-table" aria-labelledby="sources-pitch">
+						<thead>
+							<tr>
+								<th scope="col">{t('sources.col.name')}</th>
+								{@render noteHeader(pitch.table)}
+								<th scope="col">{t('sources.col.language')}</th>
+								<th scope="col">{t('sources.col.version')}</th>
+								<th scope="col">{t('sources.license')}</th>
+								<th scope="col">{t('sources.attribution')}</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each pitch.table.rows as row (row.key)}
+								<tr>
+									<th scope="row" class="name">{@render cell(row.name, row.language)}</th>
+									{@render noteCell(pitch.table, row.noteId, row.name)}
+									<td title={row.language}>{languageLabel(row.language)}</td>
+									<td>{row.version}</td>
+									<td>{@render cell(row.license, row.language)}</td>
+									<td>{@render cell(row.attribution, row.language)}</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+				{@render notes(pitch.table)}
+			{/if}
+		</Section>
 	{/if}
 
 	{#if lemmaRules.show}
-		<section>
-			<h2 id="sources-lemma">{t('sources.lemma.title')}</h2>
+		<Section title={t('sources.lemma.title')} headingId="sources-lemma">
 			{#if lemmaError}
 				<p class="error" role="alert">{lemmaError}</p>
 				<Button onclick={loadLemma}>{t('sources.retry')}</Button>
@@ -637,12 +688,11 @@
 			<p class="notice">
 				{t('sources.lemma.notice')}
 			</p>
-		</section>
+		</Section>
 	{/if}
 
 	{#if themes.show}
-		<section>
-			<h2 id="sources-themes">{t('sources.themes.title')}</h2>
+		<Section title={t('sources.themes.title')} headingId="sources-themes">
 			{#if themesError}
 				<p class="error" role="alert">{themesError}</p>
 				<Button onclick={loadThemes}>{t('sources.retry')}</Button>
@@ -687,12 +737,11 @@
 			<p class="notice">
 				{t('sources.themes.notice')}
 			</p>
-		</section>
+		</Section>
 	{/if}
 
 	{#if strokes.show}
-		<section>
-			<h2 id="sources-strokes">{t('sources.strokes.title')}</h2>
+		<Section title={t('sources.strokes.title')} headingId="sources-strokes">
 			{#if strokesError}
 				<p class="error" role="alert">{strokesError}</p>
 				<Button onclick={loadStrokes}>{t('sources.retry')}</Button>
@@ -735,12 +784,11 @@
 			<p class="notice">
 				{t('sources.strokes.notice')}
 			</p>
-		</section>
+		</Section>
 	{/if}
 
 	{#if images.show}
-		<section>
-			<h2 id="sources-images">{t('sources.images.title')}</h2>
+		<Section title={t('sources.images.title')} headingId="sources-images">
 			{#if imagesError}
 				<p class="error" role="alert">{imagesError}</p>
 				<Button onclick={loadImages}>{t('sources.retry')}</Button>
@@ -783,12 +831,11 @@
 			<p class="notice">
 				{t('sources.images.notice')}
 			</p>
-		</section>
+		</Section>
 	{/if}
 
 	{#if fonts.show}
-		<section>
-			<h2 id="sources-fonts">{t('sources.fonts.title')}</h2>
+		<Section title={t('sources.fonts.title')} headingId="sources-fonts">
 			{#if fontsError}
 				<p class="error" role="alert">{fontsError}</p>
 				<Button onclick={loadFonts}>{t('sources.retry')}</Button>
@@ -835,12 +882,11 @@
 				{t('sources.fonts.notice')}
 			</p>
 			{#if fonts.latinPacks}<p class="notice">{t('sources.fonts.readingNotice')}</p>{/if}
-		</section>
+		</Section>
 	{/if}
 
 	{#if audio}
-		<section>
-			<h2 id="sources-audio">{t('sources.audio.title')}</h2>
+		<Section title={t('sources.audio.title')} headingId="sources-audio">
 
 			<!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrollable region is keyboard reachable, WCAG 2.1.1) -->
 			<div class="ui-table-scroll" tabindex="0" role="region" aria-labelledby="sources-audio">
@@ -888,13 +934,12 @@
 			</p>
 			<!-- AI voices (#301) are marked as AI, as AI-written text is. -->
 			<p class="notice">{t('sources.audio.aiVoice')}</p>
-		</section>
+		</Section>
 	{:else if audioError}
 		<p class="error" role="alert">{audioError}</p>
 	{/if}
 
-	<section>
-		<h2 id="sources-levels">{t('sources.levels.title')}</h2>
+	<Section title={t('sources.levels.title')} headingId="sources-levels">
 
 		{#if schemesLoading}
 			<p>{t('sources.levels.loading')}</p>
@@ -937,10 +982,9 @@
 		<p class="notice">
 			{t('sources.levels.notice')}
 		</p>
-	</section>
+	</Section>
 
-	<section>
-		<h2 id="sources-grammar">{t('sources.grammar.title')}</h2>
+	<Section title={t('sources.grammar.title')} headingId="sources-grammar">
 
 		{#if grammarLoading}
 			<p>{t('sources.grammar.loading')}</p>
@@ -983,11 +1027,10 @@
 		<p class="notice">
 			{t('sources.grammar.notice')}
 		</p>
-	</section>
+	</Section>
 
 	{#if features.length > 0}
-		<section>
-			<h2 id="sources-features">{t('sources.features.title')}</h2>
+		<Section title={t('sources.features.title')} headingId="sources-features">
 			<p class="lede">{t('sources.features.lede')}</p>
 			{#each features as feature (feature.id)}
 				<h3 class="feature-name">{feature.name}</h3>
@@ -997,37 +1040,26 @@
 					{/each}
 				</ul>
 			{/each}
-		</section>
+		</Section>
 	{/if}
 
-	<section>
-		<h2 id="sources-core">{t('sources.core.title')}</h2>
+	<Section title={t('sources.core.title')} headingId="sources-core">
 		<ul class="credits" aria-labelledby="sources-core">
 			{#each coreViews as view (view.name)}
 				{@render credit(view, 'h3')}
 			{/each}
 		</ul>
-	</section>
+	</Section>
 
-	<section>
-		<h2>{t('sources.more.title')}</h2>
+	<Section title={t('sources.more.title')}>
 		<p>
 			<Msg key="sources.more.text">{#snippet code(text: string)}<code>{text}</code>{/snippet}</Msg>
 		</p>
-	</section>
+	</Section>
 </div>
 
 <style>
 	/* Sections keep today's order and ids; the hairline separates them. */
-	.sources section {
-		margin-top: var(--space-5);
-	}
-
-	.sources section + section {
-		padding-top: var(--space-5);
-		border-top: 1px solid var(--hair);
-	}
-
 	.lede {
 		margin-top: 0;
 		color: var(--readable-muted);

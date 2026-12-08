@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { RegistrationList, RegistrationRequest } from '$lib/api/registrations';
-import { API_ERROR_KEYS } from '$lib/api/apiErrors';
+import type { RegistrationList, RegistrationRequest } from '#lib/api/registrations.ts';
+import { API_ERROR_KEYS } from '#lib/api/apiErrors.ts';
 import fixture from '../../../../../docs/contracts/auth/registrations.json';
 import { decidedText, noMailReason, preselectedGroups, registrationRows } from './registrationsView';
 

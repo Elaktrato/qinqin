@@ -1,11 +1,11 @@
-import { testContext, updateWorkspaces, type TestContext } from '$lib/testing/context';
+import { testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Workspace } from '$lib/api/types';
+import type { Workspace } from '#lib/api/types.ts';
 
-vi.mock('$lib/api/starter', () => ({ starterSets: vi.fn(), starterSet: vi.fn() }));
+vi.mock('#lib/api/starter.ts', () => ({ starterSets: vi.fn(), starterSet: vi.fn() }));
 
-import { starterSets } from '$lib/api/starter';
+import { starterSets } from '#lib/api/starter.ts';
 import StarterSettings from './StarterSettings.svelte';
 
 let ctx: TestContext = testContext();

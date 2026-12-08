@@ -18,11 +18,11 @@ test('a look-alike set: recognised, then chosen in a word with a gap; the answer
 	await addCards(learner, 'zh', [{ kind: 'vocab', written: '喝', reviewedDaysAgo: 2 }]);
 
 	await page.goto('/practice');
-	const drill = page.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 2, name: 'Look-alike characters' }) });
+	const drill = page.getByRole('link', { name: /^Look-alike characters/ });
 	await expect(drill.getByText('1 new')).toBeVisible();
 	await expectNoSidewaysScroll(page, '/practice with the look-alike drill');
 
-	await drill.getByRole('link', { name: 'Practise', exact: true }).click();
+	await drill.click();
 	await expect(page).toHaveURL(/\/practice\/look-alikes$/);
 	await expect(page.getByText('What is this character?')).toBeVisible();
 	const asked = (await page.locator('p.shown').textContent())?.trim() ?? '';

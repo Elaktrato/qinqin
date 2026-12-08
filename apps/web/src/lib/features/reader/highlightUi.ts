@@ -1,8 +1,8 @@
 // Pure glue between the reader's DOM and the highlights: the remembered
 // colour, the `h` shortcut, what a selection turns into, the panel's
 // grouping and the segment mapping ChapterText and dom.ts share.
-import { labelRecord, t, type MessageKey } from '$lib/i18n';
-import type { NewHighlight } from '$lib/api/library';
+import { labelRecord, t, type MessageKey } from '#lib/i18n/index.ts';
+import type { NewHighlight } from '#lib/api/library.ts';
 import { WIDGET_SELECTOR, OPEN_WIDGET_SELECTOR, isTextEntry, type KeyLike } from './bookmarkList.svelte';
 import {
 	buildHighlightBody,
@@ -13,7 +13,7 @@ import {
 	type Seg
 } from './highlights';
 import type { PrefsStorage } from './prefs';
-import { defaultMatcher } from '$lib/shortcuts/bindings';
+import { defaultMatcher } from '#lib/shortcuts/bindings.ts';
 
 export { segmentAt } from './paragraphText';
 

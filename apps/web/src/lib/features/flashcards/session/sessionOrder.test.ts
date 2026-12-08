@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { FrequencyPack, Scheme } from '$lib/api/types';
-import { randomKey } from '$lib/studycore/newOrder';
+import type { FrequencyPack, Scheme } from '#lib/api/types.ts';
+import { randomKey } from '#lib/studycore/newOrder.ts';
 import { mixedNote, offlineNote } from './newOrderView';
 import { candidateNewEntries, deckOrdersOf, sessionNewKey, type SessionKeyDeps } from './sessionOrder';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
 
 const jiten = {
 	id: 3,

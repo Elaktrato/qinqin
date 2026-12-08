@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { drillAnswersOf, drillStates } from '$lib/studycore/drills';
-import { IDENTITY_CLOCK } from '$lib/studycore/studyClock';
-import type { StudyEvent } from '$lib/events';
+import { drillAnswersOf, drillStates } from '#lib/studycore/drills.ts';
+import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
 import { drillSummary, roundOf, weakestRound } from './overview';
 
 let n = 0;

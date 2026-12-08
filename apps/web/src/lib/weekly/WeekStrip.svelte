@@ -4,7 +4,7 @@
 	// ("Monday 16 November: active, 42 reviews") is the item's text for
 	// screen readers and its tooltip. Words: weekText.ts.
 	import type { DayState, WeekDay } from './summary';
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { dayName, dayShort } from './weekText';
 
 	interface Props {
@@ -54,9 +54,18 @@
 		justify-items: center;
 		gap: 0.15rem;
 		padding: 0.3rem 0;
-		border: 2px solid color-mix(in srgb, currentColor 60%, transparent);
+		border: var(--outline-width) solid color-mix(in srgb, currentColor 60%, transparent);
 		border-radius: 0.4rem;
 		font-size: 0.75rem;
+	}
+
+	/* A seventh of the row at most (200 % text, #369): the short weekday is clipped, the item's text says the day. */
+	.day {
+		min-width: 0;
+	}
+	.wd {
+		max-width: 100%;
+		overflow: hidden;
 	}
 
 	.mark {

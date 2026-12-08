@@ -1,0 +1,11 @@
+/* Applied by the screenshot baselines (#402) at capture only (toHaveScreenshot's stylePath, playwright.config.ts).
+   The interface font, Figtree, ships with the app; Chinese, Japanese and emoji fall back to system fonts, which differ
+   between machines. Pin them to the fonts Playwright's own Linux dependencies install on every machine that runs the
+   suite (`npx playwright install-deps chromium`: fonts-wqy-zenhei, fonts-ipafont-gothic, fonts-noto-color-emoji), so
+   a runner's other fonts never change a shot. */
+:root {
+	--font-ui: 'Figtree', 'WenQuanYi Zen Hei', 'Noto Color Emoji', sans-serif !important;
+	--font-hanzi-hans: 'WenQuanYi Zen Hei', 'Noto Color Emoji', sans-serif !important;
+	--font-hanzi-hant: 'WenQuanYi Zen Hei', 'Noto Color Emoji', sans-serif !important;
+	--font-hanzi-jpan: 'IPAGothic', 'WenQuanYi Zen Hei', 'Noto Color Emoji', sans-serif !important;
+}

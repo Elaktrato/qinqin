@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import runsFixture from '../../../../../docs/contracts/grammar/runs.json';
-import { grammarPayload } from '$lib/events/eventPayloads';
-import type { StudyEvent } from '$lib/events';
+import { grammarPayload } from '#lib/events/eventPayloads.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
 import { historyOf } from './readModel';
 import { GRAMMAR_MAX_EXERCISES, grammarPoint, grammarProgress, grammarRunsOf, parseGrammarRun, splitPoint } from './grammarRuns';
 

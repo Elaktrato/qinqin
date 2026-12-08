@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../../../docs/contracts/cards/card-ids.json';
-import { newCardId } from '$lib/studycore/canonical';
+import { newCardId } from '#lib/studycore/canonical.ts';
 import { COMPANION_PREFIX } from './companions';
-import { BASE_XP } from '$lib/studycore/exp';
-import { cardKey, parseReview } from '$lib/studycore/reviewParse';
-import { CARD_KINDS, OPT_IN_KINDS, type StudyCardKind } from '$lib/studycore/types';
+import { BASE_XP } from '#lib/studycore/exp.ts';
+import { cardKey, parseReview } from '#lib/studycore/reviewParse.ts';
+import { CARD_KINDS, OPT_IN_KINDS, type StudyCardKind } from '#lib/studycore/types.ts';
 
 interface Case {
 	kind: StudyCardKind;
@@ -28,8 +28,8 @@ describe('card ids contract', () => {
 	}
 
 	it('keeps the global kind order', () => {
-		expect([...CARD_KINDS]).toEqual(['vocab', 'sentence', 'writing', 'tone', 'reverse', 'cloze', 'read', 'listening', 'dictation']);
-		expect([...OPT_IN_KINDS]).toEqual(['reverse', 'cloze', 'listening', 'dictation']);
+		expect([...CARD_KINDS]).toEqual(['vocab', 'sentence', 'writing', 'tone', 'reverse', 'cloze', 'read', 'listening', 'dictation', 'speaking']);
+		expect([...OPT_IN_KINDS]).toEqual(['reverse', 'cloze', 'listening', 'dictation', 'speaking']);
 	});
 
 	it('has base XP for all six kinds', () => {

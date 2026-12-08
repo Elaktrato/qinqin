@@ -46,7 +46,13 @@ test('nothing retries a failed test: config, specs, support code and the CI comm
 	expect(offenders(code, RETRIES, (line) => /^\s*retries: 0,$/.test(line))).toEqual([]);
 	const workflow = join(repo, '.github', 'workflows', 'build.yml');
 	expect(offenders([workflow], /--retries\b/)).toEqual([]);
-	expect(readFileSync(workflow, 'utf8')).toContain('run: npm run e2e');
+	// CI calls the Makefile's e2e target; that target is the command that must not retry.
+	expect(readFileSync(workflow, 'utf8')).toContain('run: make e2e');
+	const makefile = join(repo, 'Makefile');
+	const target = readFileSync(makefile, 'utf8').match(/^e2e:.*\n((?:\t.*\n)+)/m)?.[1] ?? '';
+	expect(target).toContain('npm run e2e');
+	expect(target).not.toMatch(/--retries\b/);
+	expect(offenders([makefile], /--retries\b/)).toEqual([]);
 });
 
 test('the rules catch what they are for', () => {

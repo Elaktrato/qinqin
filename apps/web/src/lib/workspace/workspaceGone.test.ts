@@ -4,10 +4,10 @@ const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 
 vi.mock('$app/navigation', () => ({ goto }));
 
-import { ApiError, api } from '$lib/api/client';
-import type { Workspace } from '$lib/api/types';
+import { ApiError, api } from '#lib/api/client.ts';
+import type { Workspace } from '#lib/api/types.ts';
 import { isWorkspaceGone } from './workspaceGone';
-import { testContext, workspacesState, type TestContext } from '$lib/testing/context';
+import { testContext, workspacesState, type TestContext } from '#lib/testing/context.ts';
 
 let ctx: TestContext;
 

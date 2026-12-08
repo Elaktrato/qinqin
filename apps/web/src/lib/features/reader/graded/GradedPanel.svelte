@@ -3,11 +3,11 @@
 	// each text's level, kind, length and review state, its new words (glosses, readings through the hidden
 	// romanisation rule), and Read (add to the library and open) or Open. Logic: ./catalogue.ts; the add itself is
 	// the Sources page's (onread).
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { gradedCatalogue } from '$lib/api/library';
-	import type { Book, GradedText } from '$lib/api/types';
-	import { Button, Chip, Select } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { gradedCatalogue } from '#lib/api/library.ts';
+	import type { Book, GradedText } from '#lib/api/types.ts';
+	import { Button, InlineChoice, StateNote, Tag } from '#lib/ui/index.ts';
 	import { apiErrorMessage } from '../errors';
 	import { bookHref } from '../route';
 	import { KIND_KEYS, levelChoices, textsAt } from './catalogue';
@@ -68,42 +68,39 @@
 	const shown = $derived(textsAt(texts, level === 'all' ? null : Number(level)));
 </script>
 
+<!-- #362 part 2 (GradedBrowse board): the level as an underline choice, each text a row — the title in its language,
+     its level tag, kind · length (and who reviewed it) on the sub line, the new words as a quiet disclosure — with
+     Read (or Open it) as accent text at the end. -->
 <section class="graded" aria-labelledby="graded-heading">
-	<h2 id="graded-heading">{t('reader.graded.title')}</h2>
+	<h2 id="graded-heading" class="visually-hidden">{t('reader.graded.title')}</h2>
 	<p class="hint">{t('reader.graded.intro')}</p>
 	{#if !language}
 		<p class="hint">{t('reader.sources.chooseWorkspace')}</p>
 	{:else if loading}
 		<p role="status" aria-live="polite">{t('reader.graded.loading')}</p>
 	{:else if error}
-		<p class="error" role="alert">{error}</p>
-		<Button onclick={() => attempt++}>{t('reader.sources.retry')}</Button>
+		<StateNote kind="error" layout="inline" text={error} action={{ label: t('reader.sources.retry'), onclick: () => attempt++ }} />
 	{:else if texts.length === 0}
 		<p class="hint">{t('reader.graded.none')}</p>
 	{:else}
-		<div class="filter">
-			<Select
-				label={t('reader.graded.level')}
-				id="graded-level"
-				bind:value={level}
-				options={[
-					{ value: 'all', label: t('reader.graded.allLevels') },
-					...choices.map((c) => ({ value: String(c.level), label: c.name }))
-				]}
-			/>
-		</div>
+		<InlineChoice
+			label={t('reader.graded.level')}
+			bind:value={level}
+			options={[{ value: 'all', label: t('reader.graded.allLevels') }, ...choices.map((c) => ({ value: String(c.level), label: c.name }))]}
+		/>
 		<ul class="texts" data-testid="graded-texts">
 			{#each shown as text (text.id)}
 				{@const book = books[text.id]}
 				<li>
 					<div class="info">
-						<strong lang={text.language}>{text.title}</strong>
-						<span class="chips">
-							<Chip tone="accent">{text.levelName}</Chip>
-							<Chip>{t(KIND_KEYS[text.kind])}</Chip>
-							<Chip>{t('reader.graded.length', { count: text.length })}</Chip>
-							{#if !text.humanReviewed}<Chip>{t('reader.graded.reviewedByAgents')}</Chip>{/if}
+						<span class="title-line">
+							<strong lang={text.language}>{text.title}</strong>
+							<Tag>{text.levelName}</Tag>
 						</span>
+						<span class="meta"
+							>{t(KIND_KEYS[text.kind])} · {t('reader.graded.length', { count: text.length })}{#if !text.humanReviewed}
+								· {t('reader.graded.reviewedByAgents')}{/if}</span
+						>
 						{#if text.glosses.length > 0}
 							<details>
 								<summary>{t('reader.graded.newWords', { count: text.glosses.length })}</summary>
@@ -122,11 +119,11 @@
 					</div>
 					{#if text.id in books}
 						<span class="in-library">
-							{t('reader.sources.inLibrary')}
+							<span class="meta">{t('reader.sources.inLibrary')}</span>
 							{#if book}<a href={bookHref(book.id, 0)}>{t('reader.sources.open')}</a>{/if}
 						</span>
 					{:else}
-						<Button variant="primary" disabled={busy !== null} onclick={() => onread(text)}>
+						<Button variant="plain" disabled={busy !== null} onclick={() => onread(text)}>
 							{busy === text.id ? t('reader.graded.adding') : t('reader.graded.read')}
 						</Button>
 					{/if}
@@ -137,32 +134,30 @@
 </section>
 
 <style>
-	h2 {
-		font-size: var(--font-size-l);
-		margin-block: var(--space-2);
-	}
-
 	.hint,
 	.reading,
-	.meaning {
+	.meaning,
+	.meta {
 		color: var(--readable-muted);
 	}
 
-	.filter {
-		max-width: 16rem;
+	.hint {
+		margin: var(--space-2) 0;
+		font-size: var(--font-size-label);
 	}
 
 	.texts {
 		list-style: none;
+		margin: var(--space-2) 0 0;
 		padding: 0;
 	}
 
 	.texts > li {
 		display: flex;
-		flex-wrap: wrap;
 		justify-content: space-between;
 		align-items: center;
-		gap: var(--space-2);
+		gap: var(--space-3);
+		min-height: 3.875rem;
 		padding-block: var(--space-2);
 		border-bottom: 1px solid var(--hair);
 	}
@@ -174,14 +169,33 @@
 		min-width: 0;
 	}
 
-	.chips {
+	.title-line {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-1);
+		align-items: center;
+		gap: var(--space-1) var(--space-2);
+	}
+
+	.title-line strong {
+		font-size: var(--font-size-m);
+		overflow-wrap: anywhere;
+	}
+
+	.meta {
+		font-size: var(--font-size-xs);
+	}
+
+	summary {
+		min-height: var(--hit);
+		display: flex;
+		align-items: center;
+		font-size: var(--font-size-xs);
+		color: var(--reading-accent);
+		cursor: pointer;
 	}
 
 	.glosses {
-		margin: var(--space-1) 0 0;
+		margin: 0;
 		padding-inline-start: var(--space-4);
 		font-size: var(--font-size-label);
 		overflow-wrap: anywhere;
@@ -189,13 +203,17 @@
 
 	.in-library {
 		display: inline-flex;
-		gap: var(--space-2);
-		align-items: baseline;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: var(--space-1);
+		flex: none;
 	}
 
-	.error {
-		color: var(--readable-bad);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
+	.in-library a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--hit);
+		color: var(--reading-accent);
+		font-weight: var(--weight-bold);
 	}
 </style>

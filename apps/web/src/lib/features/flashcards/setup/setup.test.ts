@@ -12,7 +12,7 @@ import {
 	withSetup,
 	type StudySetup
 } from './setup';
-import type { OptInKind } from '$lib/studycore/types';
+import type { OptInKind } from '#lib/studycore/types.ts';
 
 interface Fixture {
 	key: string;

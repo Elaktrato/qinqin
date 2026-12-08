@@ -709,3 +709,33 @@ func mustRead(t *testing.T, p string) []byte {
 	}
 	return b
 }
+
+// An error body that is not JSON (a proxy's HTML page, say) still maps by
+// the status, and the log says the body could not be read, without its
+// content (#408).
+func TestProviderErrorBodyNotJSONIsLogged(t *testing.T) {
+	var logs bytes.Buffer
+	log.SetOutput(&logs)
+	t.Cleanup(func() { log.SetOutput(os.Stderr) })
+	page := []byte("<html>Bad gateway for " + oaKey + "</html>")
+	for name, mapErr := range map[string]func([]byte) error{
+		"openai": func(b []byte) error { return mapOpenAIError("review", "openai", 502, b, http.Header{}) },
+		"gemini": func(b []byte) error { return mapGeminiError("review", 502, b, http.Header{}) },
+	} {
+		logs.Reset()
+		var busy *BusyError
+		if err := mapErr(page); !errors.As(err, &busy) {
+			t.Errorf("%s: err = %v, want busy", name, err)
+		}
+		if !strings.Contains(logs.String(), "body=not_json") || strings.Contains(logs.String(), oaKey) || strings.Contains(logs.String(), "html") {
+			t.Errorf("%s: log = %q", name, logs.String())
+		}
+		logs.Reset()
+		if err := mapErr([]byte(`{"error":{"code":"server_error","status":"UNAVAILABLE"}}`)); !errors.As(err, &busy) {
+			t.Errorf("%s: err = %v, want busy", name, err)
+		}
+		if strings.Contains(logs.String(), "body=") {
+			t.Errorf("%s: a JSON body was reported unreadable: %q", name, logs.String())
+		}
+	}
+}

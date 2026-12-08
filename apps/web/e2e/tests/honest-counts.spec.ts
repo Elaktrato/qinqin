@@ -39,8 +39,8 @@ test('Word Salad is hidden with the reason while no word has a sentence', async 
 	await addCards(learner, 'ja', WORDS.map((written) => ({ kind: 'vocab' as const, written, reviewedDaysAgo: 3 })));
 	const sheet = await openModal(page);
 	await expect(sheet).toContainText('Word Salad: no example sentences for these words yet.');
-	await expect(sheet.getByRole('checkbox', { name: 'Word Salad' })).toHaveCount(0);
-	await expect(sheet.getByRole('button', { name: 'Start studying' })).toBeDisabled();
+	await expect(sheet.getByRole('switch', { name: /^Word Salad/ })).toHaveCount(0);
+	await expect(sheet.getByRole('button', { name: /^Start · / })).toBeDisabled();
 	await noHorizontalScroll(page);
 });
 
@@ -49,12 +49,12 @@ test('half the words have a sentence: the modal count is the session length, and
 	await addSentence(learner, '学校', '学校に行く。');
 	await addSentence(learner, '水', '水を飲む。');
 	const sheet = await openModal(page);
-	const salad = sheet.getByRole('checkbox', { name: 'Word Salad' });
+	const salad = sheet.getByRole('switch', { name: /^Word Salad/ });
 	await expect(salad).not.toBeChecked();
-	await salad.check();
-	await expect(sheet).toContainText('This session: 2 cards');
+	await salad.click();
+	await expect(sheet).toContainText('Start · 2');
 	await noHorizontalScroll(page);
-	await sheet.getByRole('button', { name: 'Start studying' }).click();
+	await sheet.getByRole('button', { name: /^Start · / }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 
 	for (const n of [1, 2]) {
@@ -63,6 +63,6 @@ test('half the words have a sentence: the modal count is the session length, and
 		await page.getByRole('button', { name: 'Show answer' }).click();
 		await page.getByRole('button', { name: /^Good\b/ }).click();
 	}
-	await expect(page.getByText('Session complete')).toBeVisible();
+	await expect(page.getByText('Done for now')).toBeVisible();
 	await expect(page.getByText(/no cards/i)).toHaveCount(0);
 });

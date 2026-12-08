@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/dashboard/dashboard.json';
-import type { DashboardAnswer } from '$lib/api/dashboard';
+import type { DashboardAnswer } from '#lib/api/dashboard.ts';
 import { METRIC_LABELS, USAGE_METRICS, runResult, updateResult, usageBars, usageTotal } from './dashboardView';
 
 // docs/contracts/dashboard/dashboard.json: the answer the server sends.

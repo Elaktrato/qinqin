@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { UTC_CONTEXT, type StudyContext } from '$lib/studycore/studyContext';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { UTC_CONTEXT, type StudyContext } from '#lib/studycore/studyContext.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
 import { deckLeftToday, type LeftInput } from './deckLimits';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 const NOW = new Date('2026-03-10T12:00:00Z');
 const card = (id: string, deckIds: string[], n: number): StudyCard =>

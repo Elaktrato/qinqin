@@ -57,6 +57,15 @@ describe('addonFetch', () => {
 		expect(new Headers(base.mock.calls[0][1]?.headers).get('authorization')).toBe('Bearer qq_pat_x');
 	});
 
+	it('drops the web app\'s session header: the add-on has no cookie session, and CORS would refuse it (#377)', async () => {
+		const base = vi.fn(async (_url: string, _init?: RequestInit) => ok());
+		const f = addonFetch(base as unknown as typeof fetch, () => ({ server, token: 'qq_pat_x' }));
+		await f('/api/workspaces', { headers: { 'x-qinqin-csrf': '-', 'X-Qinqin-Csrf': 'a'.repeat(64) } });
+		const headers = new Headers(base.mock.calls[0][1]?.headers);
+		expect(headers.has('x-qinqin-csrf')).toBe(false);
+		expect(headers.get('authorization')).toBe('Bearer qq_pat_x');
+	});
+
 	it.each([
 		['a route not in the list', '/api/segment', 'POST'],
 		['a session-only route', '/api/auth/me', 'GET'],

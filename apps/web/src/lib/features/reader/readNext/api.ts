@@ -1,7 +1,7 @@
 // POST /api/library/read-next (#183; docs/contracts/readnext/README.md): the counted candidates of a workspace with
 // their figures against the known entries the client posts, and how many are still being counted. A strict decoder:
 // an answer that breaks the contract is refused whole.
-import { api } from '$lib/api/client';
+import { api } from '#lib/api/client.ts';
 
 interface Base {
 	key: string;

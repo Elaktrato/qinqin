@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/radicals/lookup.json';
-import type { CharRow } from '$lib/api/types';
+import type { CharRow } from '#lib/api/types.ts';
 import { buildIndex, lookup, pickerParts, MIN_PART_USE, RESULT_CAP, type Selection } from './lookup';
 
 interface Case {

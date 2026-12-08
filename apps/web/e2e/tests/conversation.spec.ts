@@ -11,10 +11,10 @@ test('a conversation with the partner is corrected, looked up and saved as an en
 	await learner.api.call('PUT', '/api/ai/keys/anthropic', { key: 'sk-fake-good-key-e2e01' });
 
 	await page.goto('/journal');
-	await page.getByRole('link', { name: 'Talk with the AI' }).click();
+	await page.getByRole('link', { name: 'Talk it through' }).click();
 	await expect(page).toHaveURL(/\/journal\/talk$/);
 	await page.getByRole('textbox', { name: 'Topic (optional)' }).fill('学校');
-	await page.getByRole('combobox', { name: 'Your level' }).selectOption('elementary');
+	await page.getByRole('radio', { name: 'Elementary' }).click();
 	await page.getByRole('button', { name: 'Start' }).click();
 	await expect(page).toHaveURL(/\/journal\/talk\/[0-9a-z]+$/);
 

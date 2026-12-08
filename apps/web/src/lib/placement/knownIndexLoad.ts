@@ -3,12 +3,12 @@
 // schedules and the marks, read fresh. The same three lines as the lookup
 // history's; the predicate itself is never forked.
 
-import type { Session } from '$lib/context/session.svelte';
-import { scheduleIndex } from '$lib/features/flashcards/decks/deckStats';
-import { contextForData } from '$lib/studycore/currentContext';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { knownIndex, type KnownIndex } from '$lib/studycore/known';
-import { activeWeights } from '$lib/studycore/readModel';
+import type { Session } from '#lib/context/session.svelte.ts';
+import { scheduleIndex } from '#lib/features/flashcards/decks/deckStats.ts';
+import { contextForData } from '#lib/studycore/currentContext.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { knownIndex, type KnownIndex } from '#lib/studycore/known.ts';
+import { activeWeights } from '#lib/studycore/readModel.ts';
 
 export async function loadKnownIndex(session: Session, workspaceId: number): Promise<KnownIndex> {
 	const data = await loadStudyHistory(session.study, workspaceId, { force: true });

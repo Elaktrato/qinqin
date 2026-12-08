@@ -1026,6 +1026,75 @@
    "note": ""
   },
   {
+   "name": "the dictionary order, names and lookup switch (#397) are remapped by pack, unknown dropped",
+   "op": "workspaceSettings",
+   "maps": {
+    "dicts": {
+     "3": 8,
+     "5": 9
+    }
+   },
+   "input": {
+    "dictionaryOrder": [
+     5,
+     4,
+     3
+    ],
+    "dictionaryNames": {
+     "3": "Everyday",
+     "4": "Gone",
+     "x": "Not an id"
+    },
+    "lookupHiddenDictionaries": [
+     4,
+     5
+    ],
+    "theme": "x"
+   },
+   "expect": {
+    "dictionaryOrder": [
+     9,
+     8
+    ],
+    "dictionaryNames": {
+     "8": "Everyday"
+    },
+    "lookupHiddenDictionaries": [
+     9
+    ],
+    "theme": "x"
+   },
+   "note": "dictionaryNames keys are dictionary ids as decimal strings; a key that is not one, or names no dictionary on this server, is dropped with its name"
+  },
+  {
+   "name": "malformed dictionary keys (#397) are kept as stored",
+   "op": "workspaceSettings",
+   "maps": {
+    "dicts": {
+     "3": 8
+    }
+   },
+   "input": {
+    "dictionaryOrder": "3",
+    "dictionaryNames": [
+     "a"
+    ],
+    "lookupHiddenDictionaries": {
+     "3": true
+    }
+   },
+   "expect": {
+    "dictionaryOrder": "3",
+    "dictionaryNames": [
+     "a"
+    ],
+    "lookupHiddenDictionaries": {
+     "3": true
+    }
+   },
+   "note": "readers treat them as not set (settings/dictionary-prefs.json)"
+  },
+  {
    "name": "the hints setting (#215) survives a restore next to a remapped hiddenDictionaries",
    "op": "workspaceSettings",
    "maps": {

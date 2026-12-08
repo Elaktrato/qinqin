@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
+	import { isImeKey } from '#lib/ui/ime.ts';
 	// The reviewed text (#103): every placed annotation is a button that
 	// opens its note in the margin (wide) or the sheet (phone). The class
 	// comes from the closed kind only, never from model text; the open mark
 	// is tinted. The text is exact (pre-wrap, no added whitespace).
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { tick } from 'svelte';
 	import { segments, type Placed } from './anchor';
 	import { annotationKind } from './review';

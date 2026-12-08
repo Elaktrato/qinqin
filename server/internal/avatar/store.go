@@ -12,6 +12,8 @@ import (
 	"regexp"
 	"strconv"
 	"time"
+
+	"qinqin/internal/dbx"
 )
 
 // ErrNotFound: the user has no picture with that hash (or no picture).
@@ -73,11 +75,7 @@ func (s Store) Current(ctx context.Context, userID int64) (string, error) {
 	return current(ctx, s.DB, userID)
 }
 
-type queryRower interface {
-	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
-}
-
-func current(ctx context.Context, q queryRower, userID int64) (string, error) {
+func current(ctx context.Context, q dbx.Querier, userID int64) (string, error) {
 	var hash string
 	err := q.QueryRowContext(ctx, `SELECT hash FROM user_avatars WHERE user_id = ?`, userID).Scan(&hash)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -221,7 +219,7 @@ func (s Store) Read(ctx context.Context, userID int64, hash string, size int) ([
 
 // ReadLarge returns the 256 px file of the user's picture and its hash, ""
 // and no error when there is none (the personal export).
-func ReadLarge(ctx context.Context, q queryRower, dir string, userID int64) (string, []byte, error) {
+func ReadLarge(ctx context.Context, q dbx.Querier, dir string, userID int64) (string, []byte, error) {
 	hash, err := current(ctx, q, userID)
 	if err != nil || hash == "" {
 		return "", nil, err

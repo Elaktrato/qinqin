@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Warnings } from './warnings.svelte';
-import type { Api } from '$lib/context/deps';
+import type { Api } from '#lib/context/deps.ts';
 
 const warning = { id: 1, source: 'server' as const, group: null, reason: 'spam', message: '', createdAt: '2026-12-02T10:00:00Z' };
 

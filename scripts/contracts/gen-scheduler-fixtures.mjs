@@ -28,7 +28,10 @@ if (!existsSync(tsfsrsDir)) {
 	console.error('ts-fsrs not found: run `npm --prefix apps/web ci` first');
 	process.exit(2);
 }
-const { createEmptyCard, fsrs, Rating, generatorParameters, CLAMP_PARAMETERS, checkParameters, migrateParameters, default_w } = await import(pathToFileURL(join(tsfsrsDir, 'dist', 'index.mjs')).href);
+const { createEmptyCard, fsrs, Rating, generatorParameters, CLAMP_PARAMETERS, checkParameters, default_w } = await import(pathToFileURL(join(tsfsrsDir, 'dist', 'index.mjs')).href);
+const { clipFSRS6Parameters, migrateFSRS6Parameters } = await import(pathToFileURL(join(tsfsrsDir, 'dist', 'models', 'fsrs-6.mjs')).href);
+// ts-fsrs 6 split ts-fsrs 5's migrateParameters into clipping and migrating; the two in its order are the same step.
+const migrateParameters = (w) => migrateFSRS6Parameters(clipFSRS6Parameters(w));
 const version = JSON.parse(readFileSync(join(tsfsrsDir, 'package.json'), 'utf8')).version;
 
 // ts-fsrs announces every 17/19 -> 21 migration on console.debug.

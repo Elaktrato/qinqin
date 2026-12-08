@@ -2,8 +2,8 @@
 // component renders it. The re-authentication rule mirrors the server's
 // (docs/contracts/auth/admin-reauth.json, "oidcProvider").
 
-import type { AdminProvider, AdminProviders, ProviderInput } from '$lib/api/oidc';
-import type { MessageKey } from '$lib/i18n';
+import type { AdminProvider, AdminProviders, ProviderInput } from '#lib/api/oidc.ts';
+import type { MessageKey } from '#lib/i18n/index.ts';
 
 export interface ProviderDraft {
 	slug: string;

@@ -23,13 +23,13 @@
 // an unreadable identity is left alone and counted in `unreadable`. Cards
 // still join the target (its deck row exists on the server).
 
-import { newCardId } from '$lib/studycore/canonical';
-import type { DeckSettings } from '$lib/studycore/deckSettings';
-import type { NewOrder } from '$lib/studycore/newOrder';
-import { cardRow, deckRow, settingsRow, studyKey } from '$lib/studycore/rows';
-import { extraOf, freshCardId, studyWrite, type StudySnapshot, type StudyWrite } from '$lib/studycore/plan';
-import { GENERAL_DECK_ID } from '$lib/studycore/types';
-import type { Deck, StudyCard } from '$lib/studycore/types';
+import { newCardId } from '#lib/studycore/canonical.ts';
+import type { DeckSettings } from '#lib/studycore/deckSettings.ts';
+import type { NewOrder } from '#lib/studycore/newOrder.ts';
+import { cardRow, deckRow, settingsRow, studyKey } from '#lib/studycore/rows.ts';
+import { extraOf, freshCardId, studyWrite, type StudySnapshot, type StudyWrite } from '#lib/studycore/plan.ts';
+import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+import type { Deck, StudyCard } from '#lib/studycore/types.ts';
 
 export interface AddItem {
 	entryId: number;

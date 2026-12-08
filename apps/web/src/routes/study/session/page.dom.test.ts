@@ -1,82 +1,82 @@
-import { StudyDays } from '$lib/time/studyDays';
+import { StudyDays } from '#lib/time/studyDays.ts';
 import type { MockInstance } from 'vitest';
-import { studyDay as studyDayOf } from '$lib/time/studyDay';
+import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Entry, Scheme } from '$lib/api/types';
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
+import type { Entry, Scheme } from '#lib/api/types.ts';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
-vi.mock('$lib/api/entries', () => ({ getEntry: vi.fn() }));
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
-vi.mock('$lib/api/audio', () => ({ resolveAudio: vi.fn(async () => ({})) }));
-vi.mock('$lib/api/images', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/images')>()),
+vi.mock('#lib/api/entries.ts', () => ({ getEntry: vi.fn() }));
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
+vi.mock('#lib/api/audio.ts', () => ({ resolveAudio: vi.fn(async () => ({})) }));
+vi.mock('#lib/api/images.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/images.ts')>()),
 	entryPicture: vi.fn(async () => null)
 }));
 // The session's outbox, faked (record 0009: the page records through useSession().outbox).
 const outboxFakes = vi.hoisted(() => ({
 	flush: vi.fn(async () => {}),
-	recordReview: vi.fn<import('$lib/studycore/events').ReviewOutbox['recordReview']>(async () => null),
-	recordReplacement: vi.fn<import('$lib/studycore/events').ReviewOutbox['recordReplacement']>(async () => null),
-	recordPractice: vi.fn<import('$lib/studycore/events').ReviewOutbox['recordPractice']>(async () => null)
+	recordReview: vi.fn<import('#lib/studycore/events.ts').ReviewOutbox['recordReview']>(async () => null),
+	recordReplacement: vi.fn<import('#lib/studycore/events.ts').ReviewOutbox['recordReplacement']>(async () => null),
+	recordPractice: vi.fn<import('#lib/studycore/events.ts').ReviewOutbox['recordPractice']>(async () => null)
 }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyData: vi.fn()
 }));
-vi.mock('$lib/features/flashcards/commands/cards', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/features/flashcards/commands/cards')>()),
+vi.mock('#lib/features/flashcards/commands/cards.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/features/flashcards/commands/cards.ts')>()),
 	addCard: vi.fn()
 }));
-vi.mock('$lib/exercises/writing', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/exercises/writing')>()),
+vi.mock('#lib/exercises/writing.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/exercises/writing.ts')>()),
 	usableChars: vi.fn()
 }));
 const { fakeCard } = vi.hoisted(() => ({
-	fakeCard: async () => ({ default: (await import('$lib/testing/FakeCard.svelte')).default })
+	fakeCard: async () => ({ default: (await import('#lib/testing/FakeCard.svelte')).default })
 }));
-vi.mock('$lib/features/flashcards/cards/WritingCard.svelte', fakeCard);
-vi.mock('$lib/features/flashcards/cards/SentenceCard.svelte', fakeCard);
-vi.mock('$lib/features/flashcards/cards/ToneCard.svelte', fakeCard);
-vi.mock('$lib/features/flashcards/cards/ReverseCard.svelte', fakeCard);
-vi.mock('$lib/features/flashcards/cards/ClozeCard.svelte', fakeCard);
-vi.mock('$lib/api/segment', () => ({ segmentBatch: vi.fn(async () => []) }));
-vi.mock('$lib/notes/store', () => ({
+vi.mock('#lib/features/flashcards/cards/WritingCard.svelte', fakeCard);
+vi.mock('#lib/features/flashcards/cards/SentenceCard.svelte', fakeCard);
+vi.mock('#lib/features/flashcards/cards/ToneCard.svelte', fakeCard);
+vi.mock('#lib/features/flashcards/cards/ReverseCard.svelte', fakeCard);
+vi.mock('#lib/features/flashcards/cards/ClozeCard.svelte', fakeCard);
+vi.mock('#lib/api/segment.ts', () => ({ segmentBatch: vi.fn(async () => []) }));
+vi.mock('#lib/notes/store.ts', () => ({
 	loadNotes: vi.fn(async () => new Map()),
 	loadNoteCfg: vi.fn(async () => ({ onAnswer: true, extra: {} }))
 }));
-vi.mock('$lib/features/flashcards/Mascot.svelte', () => ({ default: () => ({}) }));
-vi.mock('$lib/features/grammar/review/ReviewRound.svelte', async () => ({ default: (await import('$lib/testing/FakeGrammarReview.svelte')).default }));
-vi.mock('$lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
-vi.mock('$lib/features/flashcards/session/sessionMix', async (importOriginal) => {
-	const real = await importOriginal<typeof import('$lib/features/flashcards/session/sessionMix')>();
+vi.mock('#lib/features/flashcards/Mascot.svelte', () => ({ default: () => ({}) }));
+vi.mock('#lib/features/grammar/review/ReviewRound.svelte', async () => ({ default: (await import('#lib/testing/FakeGrammarReview.svelte')).default }));
+vi.mock('#lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
+vi.mock('#lib/features/flashcards/session/sessionMix.ts', async (importOriginal) => {
+	const real = await importOriginal<typeof import('#lib/features/flashcards/session/sessionMix.ts')>();
 	return { ...real, mixFlowQueue: vi.fn(real.mixFlowQueue) };
 });
 
-import { getEntry } from '$lib/api/entries';
-import { entryPicture } from '$lib/api/images';
-import { loadNoteCfg, loadNotes } from '$lib/notes/store';
-import { getSchemeEntries, getSchemes } from '$lib/api/schemes';
+import { getEntry } from '#lib/api/entries.ts';
+import { entryPicture } from '#lib/api/images.ts';
+import { loadNoteCfg, loadNotes } from '#lib/notes/store.ts';
+import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
 const { recordPractice, recordReplacement, recordReview } = outboxFakes;
-import { SESSION_CONFIG_KEY } from '$lib/features/flashcards/session/session';
-import { mixFlowQueue } from '$lib/features/flashcards/session/sessionMix';
-import { addCard } from '$lib/features/flashcards/commands/cards';
-import { loadStudyData } from '$lib/studycore/data';
-import { usableChars } from '$lib/exercises/writing';
-import { studyDay } from '$lib/time/studyDay';
+import { SESSION_CONFIG_KEY } from '#lib/features/flashcards/session/session.ts';
+import { mixFlowQueue } from '#lib/features/flashcards/session/sessionMix.ts';
+import { addCard } from '#lib/features/flashcards/commands/cards.ts';
+import { loadStudyData } from '#lib/studycore/data.ts';
+import { usableChars } from '#lib/exercises/writing.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
 import Page from './+page.svelte';
 import { goto } from '$app/navigation';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
-import { shortInterval } from '$lib/features/flashcards/session/intervalText';
-import { scheduleFor } from '$lib/studycore/scheduler';
-import { IDENTITY_CLOCK } from '$lib/studycore/studyClock';
-import * as build from '$lib/testing/study';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
+import { shortInterval } from '#lib/features/flashcards/session/intervalText.ts';
+import { scheduleFor } from '#lib/studycore/scheduler.ts';
+import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
+import * as build from '#lib/testing/study.ts';
 
 // The session's StudyDays (record 0009): its methods, faked on the class.
 let currentStudyDay!: MockInstance<StudyDays['day']>;
@@ -437,7 +437,7 @@ describe('session states keep the page outline (#101)', () => {
 
 describe('the open page (#101)', () => {
 	function shown(): string[] {
-		return screen.getAllByRole('button').filter((b) => b.closest('[role="group"]')).map((b) => b.querySelector('.when')?.textContent ?? '');
+		return screen.getAllByRole('button').filter((b) => b.closest('[role="group"]')).map((b) => b.querySelector('.detail')?.textContent ?? '');
 	}
 
 	it('shows the next interval on each grade button once the card is done', async () => {
@@ -484,7 +484,7 @@ describe('the open page (#101)', () => {
 			DEFAULT_W,
 			IDENTITY_CLOCK
 		)!.due;
-		expect(shortInterval(Date.parse(due) - r.at.getTime())).toBe(good.querySelector('.when')!.textContent);
+		expect(shortInterval(Date.parse(due) - r.at.getTime())).toBe(good.querySelector('.detail')!.textContent);
 	});
 
 	it('announces "Good. Next review in 10 minutes." in a polite status after a grade', async () => {
@@ -575,7 +575,7 @@ describe('the open page (#101)', () => {
 		await screen.findByLabelText('Recognise card');
 		const head = document.querySelector('.face-head')!;
 		expect(head.querySelector('.kind')?.textContent).toBe('Recognise');
-		expect([...head.querySelectorAll('[data-tag]')].map((el) => el.textContent)).toEqual(['JLPT kanji N5']);
+		expect([...head.querySelectorAll('[data-tag]')].map((el) => el.textContent)).toEqual(['Recognise', 'JLPT kanji N5']);
 	});
 });
 
@@ -599,8 +599,9 @@ describe('deck and level tags in a deck session (#101, #286)', () => {
 		await screen.findByLabelText('Recognise card');
 		await waitFor(() =>
 			expect([...document.querySelectorAll('.face-head [data-tag]')].map((el) => [el.textContent, el.getAttribute('data-tag')])).toEqual([
-				['Kanji', 'neutral'],
-				['JLPT kanji N5', 'accent']
+				['Recognise', 'accent'],
+				['JLPT kanji N5', 'neutral'],
+				['Kanji', 'accent']
 			])
 		);
 	});
@@ -702,7 +703,7 @@ describe('order of card types (#132)', () => {
 	});
 
 	it('mixed follows the session seed, Recognise first for a new word', async () => {
-		const { mixFlowQueue: real } = await vi.importActual<typeof import('$lib/features/flashcards/session/sessionMix')>('$lib/features/flashcards/session/sessionMix');
+		const { mixFlowQueue: real } = await vi.importActual<typeof import('#lib/features/flashcards/session/sessionMix.ts')>('#lib/features/flashcards/session/sessionMix.ts');
 		const first = (seed: number) => real(plan, [], { seed, order: 'mixed', vocabFirst: true })[0];
 		const seeds = Array.from({ length: 60 }, (_, i) => i + 1);
 		// A new word's writing card waits for its vocab card: the first card is always a vocab card.
@@ -880,13 +881,13 @@ describe('Back: change a misclicked grade (#131)', () => {
 		history([word(11)], []);
 		render(Page, { context: ctx.context });
 		await gradeShown(/^Good/);
-		expect(await screen.findByText('Session complete')).toBeTruthy();
+		expect(await screen.findByText('Done for now')).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: 'Change the last grade' }));
 		expect(await screen.findByText('Graded Good')).toBeTruthy();
 		await fireEvent.click(gradeButton('Again'));
 		await waitFor(() => expect(recordReplacement).toHaveBeenCalledWith(recorded[0], 1));
 		expect(await screen.findByText('Again, look 2 of 4')).toBeTruthy();
-		expect(screen.queryByText('Session complete')).toBeNull();
+		expect(screen.queryByText('Done for now')).toBeNull();
 	});
 
 	it('Z typed into a field or a card input never goes back (review fix 3)', async () => {
@@ -924,17 +925,18 @@ describe('Back: change a misclicked grade (#131)', () => {
 		await gradeShown(/^Good/);
 		expect(await screen.findByText('月')).toBeTruthy();
 		await gradeShown(/^Good/);
-		expect(await screen.findByText('Session complete')).toBeTruthy();
+		expect(await screen.findByText('Done for now')).toBeTruthy();
 		// Two Good vocab reviews: 2 x (10 + 5) + the daily bonus 10.
-		expect(screen.getByText('+40')).toBeTruthy();
+		expect(document.querySelector('.session-done .xp')?.textContent).toMatch(/^\+40 XP · level 1, \d+ % to 2 · daily bonus \+10$/);
 		await fireEvent.click(screen.getByRole('button', { name: 'Change the last grade' }));
 		await fireEvent.click(gradeButton('Easy'));
 		await waitFor(() => expect(recordReplacement).toHaveBeenCalledWith(recorded[1], 4));
-		expect(await screen.findByText('Session complete')).toBeTruthy();
+		expect(await screen.findByText('Done for now')).toBeTruthy();
 		// Easy replaces Good: + 5 more, still two reviews.
-		expect(screen.getByText('+45')).toBeTruthy();
-		expect(screen.getByText('+35')).toBeTruthy();
-		expect(screen.getByText('2')).toBeTruthy();
+		expect(document.querySelector('.session-done .xp')?.textContent).toMatch(/^\+45 XP/);
+		expect(document.querySelector('.session-done .line')?.textContent).toMatch(/^2 cards in 1 minute/);
+		// How it went: one Good, one Easy (the change replaced the Good).
+		expect(screen.getByRole('img', { name: /Good 1 and Easy 1/ })).toBeTruthy();
 	});
 
 	it('a grade whose review was not kept is changed in the session only (review fix 8)', async () => {
@@ -977,7 +979,7 @@ describe('leaving the session (the study modal)', () => {
 
 	it('without a running session it opens the study modal in place of the old address', async () => {
 		render(Page, { context: ctx.context });
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/study', { replaceState: true }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/study', { replace: true }));
 	});
 
 	it('an empty session goes back where it was started and opens the modal', async () => {
@@ -993,8 +995,8 @@ describe('leaving the session (the study modal)', () => {
 		history([word(11)], []);
 		render(Page, { context: ctx.context });
 		await gradeShown(/^Good/);
-		expect(await screen.findByText('Session complete')).toBeTruthy();
-		await fireEvent.click(screen.getByRole('link', { name: 'Done' }));
+		expect(await screen.findByText('Done for now')).toBeTruthy();
+		await fireEvent.click(screen.getByRole('link', { name: 'Back home' }));
 		expect(goto).toHaveBeenCalledWith('/flashcards/deck/d1');
 		await Promise.resolve();
 		expect(ctx.session.studyModal.open).toBe(false);
@@ -1181,9 +1183,10 @@ describe('grammar review in a session (#181)', () => {
 		await fireEvent.click(await screen.findByRole('button', { name: 'Show answer' }));
 		await fireEvent.click(screen.getByRole('button', { name: /^Good/ }));
 		await fireEvent.click(await screen.findByRole('button', { name: 'Finish grammar' }));
-		expect(await screen.findByText('Session complete')).toBeTruthy();
-		expect(screen.getByText('grammar point')).toBeTruthy();
-		expect(screen.getByRole('list', { name: 'XP by card type' }).textContent).toContain('Grammar +20');
+		expect(await screen.findByText('Done for now')).toBeTruthy();
+		expect(screen.getByText('1 grammar point reviewed')).toBeTruthy();
+		// One Good vocab review (15), the grammar run (20) and the daily bonus (10).
+		expect(document.querySelector('.session-done .xp')?.textContent).toMatch(/^\+45 XP/);
 	});
 
 	it('runs the round when no card is due', async () => {
@@ -1193,7 +1196,7 @@ describe('grammar review in a session (#181)', () => {
 		render(Page, { context: ctx.context });
 		expect(await screen.findByRole('heading', { name: 'Grammar review', level: 1 })).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: 'Finish grammar' }));
-		expect(await screen.findByText('Session complete')).toBeTruthy();
+		expect(await screen.findByText('Done for now')).toBeTruthy();
 	});
 
 	it('runs no round when the setup leaves it out or the grammar feature is off', async () => {
@@ -1263,11 +1266,11 @@ describe('practice sessions: review ahead and cram (#303)', () => {
 		expect(await screen.findByText('Good. Your schedule stays as it is.')).toBeTruthy();
 		await gradeShown(/^Good/);
 		await gradeShown(/^Easy/);
-		expect(await screen.findByText('Session complete')).toBeTruthy();
+		expect(await screen.findByText('Done for now')).toBeTruthy();
 		expect(recordReview).not.toHaveBeenCalled();
-		expect(screen.getByText('practice answers')).toBeTruthy();
+		expect(document.querySelector('.session-done .line')?.textContent).toMatch(/^3 cards in/);
 		// 3 x 5 + Good 5 + Good 5 + Easy 10 = 35, no daily bonus.
-		expect(screen.getAllByText('+35').length).toBeGreaterThan(0);
+		expect(document.querySelector('.session-done .xp')?.textContent).toMatch(/^\+35 XP · level \d+, \d+ % to \d+$/);
 		expect(screen.getByText('Practice only: your schedule has not changed.')).toBeTruthy();
 	});
 

@@ -25,10 +25,12 @@ const HSTSValue = "max-age=31536000"
 
 // PermissionsPolicy allows only what the app uses, and only to itself:
 // the camera (the issue's journal photos; <input capture> itself needs no
-// permission), keeping the screen awake while studying, the clipboard
-// (copy buttons), the share sheet, full screen and passkeys (#156).
+// permission), the microphone (speaking practice, #213: the pitch is
+// analysed on the device, nothing is uploaded), keeping the screen awake
+// while studying, the clipboard (copy buttons), the share sheet, full screen
+// and passkeys (#156).
 // Everything else a page could ask for is off.
-const PermissionsPolicy = "camera=(self), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), " +
+const PermissionsPolicy = "camera=(self), microphone=(self), geolocation=(), payment=(), usb=(), serial=(), hid=(), " +
 	"midi=(), accelerometer=(), gyroscope=(), magnetometer=(), display-capture=(), screen-wake-lock=(self), " +
 	"clipboard-write=(self), web-share=(self), fullscreen=(self), publickey-credentials-get=(self), " +
 	"publickey-credentials-create=(self)"

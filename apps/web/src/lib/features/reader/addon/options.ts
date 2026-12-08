@@ -2,7 +2,7 @@
 // workspace. The check is GET /api/workspaces with the token, from the add-on's own origin (so it also proves the
 // server's CORS lets the add-on in); GET /api/auth/me is session-only for tokens.
 
-import type { Workspace } from '$lib/api/types';
+import type { Workspace } from '#lib/api/types.ts';
 import { normalizeServer, serverProblem } from './settings';
 
 /** Why a check failed: the address, the network or CORS, the token, a workspace-limited token, anything else. */

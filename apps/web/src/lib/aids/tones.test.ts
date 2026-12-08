@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ratio } from '$lib/theme/contrast';
-import { FALLBACK_THEMES } from '$lib/theme/fallback';
+import { ratio } from '#lib/theme/contrast.ts';
+import { FALLBACK_THEMES } from '#lib/theme/fallback.ts';
 import { TONE_CONTOURS, TONE_SPECTRUM, toneColors, toneName, toneSegments } from './tones';
 
 describe('toneSegments', () => {

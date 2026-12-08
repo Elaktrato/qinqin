@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "rule": "pitch/pattern",
+ "note": "The pitch of each mora for a downstep (Go pitch.Pattern, web lib/pitch/pitch.ts pattern). downstep is the number of the last high mora before the fall, 0 for none (heiban). pattern has one letter per mora, H high and L low, and one more for a particle that follows the word. 0: the first mora low, the rest and the particle high. 1: the first mora high, the rest and the particle low. n >= 2: the first mora low, morae 2..n high, the rest and the particle low. kind: 0 heiban, 1 atamadaka, n = morae (n >= 2) odaka, else nakadaka. A downstep above the number of morae, or a word of no morae, is invalid.",
+ "cases": [
+  { "morae": 1, "downstep": 0, "kind": "heiban", "pattern": "LH" },
+  { "morae": 1, "downstep": 1, "kind": "atamadaka", "pattern": "HL" },
+  { "morae": 2, "downstep": 0, "kind": "heiban", "pattern": "LHH" },
+  { "morae": 2, "downstep": 1, "kind": "atamadaka", "pattern": "HLL" },
+  { "morae": 2, "downstep": 2, "kind": "odaka", "pattern": "LHL" },
+  { "morae": 3, "downstep": 2, "kind": "nakadaka", "pattern": "LHLL" },
+  { "morae": 4, "downstep": 0, "kind": "heiban", "pattern": "LHHHH" },
+  { "morae": 4, "downstep": 3, "kind": "nakadaka", "pattern": "LHHLL" },
+  { "morae": 4, "downstep": 4, "kind": "odaka", "pattern": "LHHHL" },
+  { "morae": 5, "downstep": 1, "kind": "atamadaka", "pattern": "HLLLLL" }
+ ],
+ "invalid": [
+  { "morae": 2, "downstep": 3 },
+  { "morae": 0, "downstep": 0 },
+  { "morae": 3, "downstep": -1 }
+ ]
+}

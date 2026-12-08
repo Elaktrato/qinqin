@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { canShare, shareText } from '$lib/native/share';
-	import Button from '$lib/ui/Button.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { canShare, shareText } from '#lib/native/share.ts';
+	import Button from '#lib/ui/Button.svelte';
 
 	// A Share action where it makes sense: nothing is drawn when the device can neither share nor copy.
 	// In the Android app it opens the system share sheet; in a browser navigator.share or the clipboard.

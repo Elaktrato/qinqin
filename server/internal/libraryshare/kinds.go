@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/library"
 	"qinqin/internal/safety"
 )
@@ -19,7 +20,7 @@ func init() {
 	safety.RegisterKind(safety.ContentKind{Name: KindBook, Lookup: lookupBook})
 }
 
-func lookupBook(ctx context.Context, q safety.Queryer, viewer, id int64) (safety.Content, error) {
+func lookupBook(ctx context.Context, q dbx.Querier, viewer, id int64) (safety.Content, error) {
 	var owner int64
 	err := q.QueryRowContext(ctx, `SELECT o.user_id FROM library_books o WHERE o.id = ?2 AND o.source <> '`+library.SourceShared+`'
 		AND EXISTS (SELECT 1 FROM library_shares WHERE book_id = o.id)

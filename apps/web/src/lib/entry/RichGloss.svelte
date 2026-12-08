@@ -6,7 +6,7 @@
 	import { searchUrl } from './richGloss';
 	import RichImage from './RichImage.svelte';
 	import RichGloss from './RichGloss.svelte';
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 
 	let { nodes, dictionaryId }: { nodes: RichNode[]; dictionaryId: number } = $props();
 

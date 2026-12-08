@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { formatNumber } from '$lib/i18n/format';
-	import { Button, IconButton } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import { Button, IconButton, ProgressLine } from '#lib/ui/index.ts';
 	import { RATES } from './readAloud';
 	import type { ReadAloudPlayer } from './readAloudPlayer.svelte';
 	import { problemText } from './readAloudText';
@@ -61,11 +61,25 @@
 			<Button variant="plain" onclick={() => player.close()}>{t('reader.aloud.close')}</Button>
 		</div>
 	{:else}
+		<!-- #362 part 2 (ReaderAloud board): where the voice is, as words and a line, then the four controls with Pause
+		     as the large filled one. -->
+		{#if player.plan.length > 0}
+			<div class="where">
+				<ProgressLine
+					label={t('reader.aloud.bar')}
+					value={Math.min(player.index + 1, player.plan.length)}
+					max={player.plan.length}
+					text={t('reader.aloud.position', { n: Math.min(player.index + 1, player.plan.length), total: player.plan.length })}
+					showText
+				/>
+			</div>
+		{/if}
 		<div class="controls">
 			<IconButton label={t('reader.aloud.previous')} icon="back" placement="above" disabled={!canMove} onclick={() => player.previous()} />
 			<IconButton
 				label={playing ? t('reader.aloud.pause') : t('reader.aloud.resume')}
 				icon={playing ? 'pause' : 'play'}
+				tone="filled"
 				placement="above"
 				bind:element={pauseButton}
 				onclick={() => player.toggle()}
@@ -121,6 +135,10 @@
 		border-top: 1px solid var(--hair);
 		border-radius: var(--radius) var(--radius) 0 0;
 		font-size: var(--font-size-s);
+	}
+
+	.where {
+		flex-basis: 100%;
 	}
 
 	.controls,

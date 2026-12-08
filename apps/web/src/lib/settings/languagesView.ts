@@ -1,8 +1,8 @@
-import { ApiError } from '$lib/api/client';
-import { t } from '$lib/i18n';
-import type { InstalledPack } from '$lib/api/packs';
-import type { Language } from '$lib/api/types';
-import { languageLabel } from '$lib/languages';
+import { ApiError } from '#lib/api/client.ts';
+import { t } from '#lib/i18n/index.ts';
+import type { InstalledPack } from '#lib/api/packs.ts';
+import type { Language } from '#lib/api/types.ts';
+import { languageLabel } from '#lib/languages/index.ts';
 import { PACK_TYPE_LABELS } from './packsView';
 
 const CODE = /^[a-z]{2,3}(-[a-z0-9]{2,8}){0,2}$/;

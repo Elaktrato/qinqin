@@ -1,21 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dismissKey, isDismissed, setDismissed, shouldOffer } from './offer';
-
-const base = { cards: 0, marks: 0, schemes: 1, dismissed: false };
-
-describe('shouldOffer', () => {
-	it('offers on a fresh workspace with a level list', () => {
-		expect(shouldOffer(base)).toBe(true);
-	});
-	it('does not once there is a card, a mark or a declaration', () => {
-		expect(shouldOffer({ ...base, cards: 1 })).toBe(false);
-		expect(shouldOffer({ ...base, marks: 1 })).toBe(false);
-	});
-	it('does not without a level list or after Not now', () => {
-		expect(shouldOffer({ ...base, schemes: 0 })).toBe(false);
-		expect(shouldOffer({ ...base, dismissed: true })).toBe(false);
-	});
-});
+import { dismissKey, isDismissed, setDismissed } from './offer';
 
 function fakeStorage(): Storage {
 	const map = new Map<string, string>();

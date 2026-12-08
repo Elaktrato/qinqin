@@ -103,7 +103,10 @@ func TestAdminPatchUsersLastAdminAndDisable(t *testing.T) {
 	}
 	// disable bob: his session is gone, login is 403 account_disabled
 	var u adminUserBody
-	decodeJSON(t, doJSON(t, "PATCH", ts.URL, path(bobID), owner, map[string]any{"disabled": true}), &u)
+	if r := doJSON(t, "PATCH", ts.URL, path(bobID), owner, map[string]any{"disabled": true}); r.StatusCode != 422 || code(r) != "password_required" {
+		t.Errorf("disable without re-authentication = %d", r.StatusCode)
+	}
+	decodeJSON(t, doJSON(t, "PATCH", ts.URL, path(bobID), owner, map[string]any{"disabled": true, "currentPassword": "Secret-pass-1-owner"}), &u)
 	if !u.Disabled {
 		t.Fatalf("disable = %+v", u)
 	}
@@ -131,7 +134,7 @@ func TestAdminPatchUsersLastAdminAndDisable(t *testing.T) {
 	}
 	// force a change: every session of the user goes
 	second := login(t, ts.URL, "owner")
-	if r := doJSON(t, "PATCH", ts.URL, path(ownerID), bobTok, map[string]any{"mustChangePassword": true}); r.StatusCode != 200 {
+	if r := doJSON(t, "PATCH", ts.URL, path(ownerID), bobTok, map[string]any{"mustChangePassword": true, "currentPassword": "Secret-pass-1-bobby"}); r.StatusCode != 200 {
 		t.Fatalf("force = %d", r.StatusCode)
 	}
 	for _, tok := range []string{owner, second} {
@@ -145,7 +148,7 @@ func TestAdminPatchUsersLastAdminAndDisable(t *testing.T) {
 	}
 	// revoke sessions
 	var rev struct{ Revoked int }
-	decodeJSON(t, doJSON(t, "POST", ts.URL, path(ownerID)+"/sessions/revoke", bobTok, nil), &rev)
+	decodeJSON(t, doJSON(t, "POST", ts.URL, path(ownerID)+"/sessions/revoke", bobTok, map[string]any{"currentPassword": "Secret-pass-1-bobby"}), &rev)
 	if rev.Revoked != 1 {
 		t.Errorf("revoked = %d, want 1", rev.Revoked)
 	}

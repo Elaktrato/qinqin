@@ -247,7 +247,7 @@ func TestFilesAndOrphans(t *testing.T) {
 	if code != 200 || o["files"].(float64) != 1 || o["bytes"].(float64) != 30 {
 		t.Fatalf("orphans = %d %v", code, o)
 	}
-	code, rm := adminJSON(t, e, "POST", "/api/admin/storage/orphans/remove", e.owner, nil)
+	code, rm := adminJSON(t, e, "POST", "/api/admin/storage/orphans/remove", e.owner, ownerReauth)
 	if code != 200 || rm["files"].(float64) != 1 {
 		t.Fatalf("remove = %d %v", code, rm)
 	}

@@ -81,7 +81,7 @@ describe('turnGate', () => {
 	});
 });
 
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 import { runTurn, saveAsEntry, startBody, turnErrorText } from './talk';
 import type { Conversation } from './types';
 

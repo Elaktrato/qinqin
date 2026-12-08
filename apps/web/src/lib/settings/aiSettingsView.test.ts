@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AiStatus, ProviderInfo, ProvidersResponse, StoredKey } from '$lib/api/ai';
+import type { AiStatus, ProviderInfo, ProvidersResponse, StoredKey } from '#lib/api/ai.ts';
 import { aiBanner, aiSettingsView, modelSuggestions, privacyNote } from './aiSettingsView';
 
 const provider = (over: Partial<ProviderInfo> & { id: string }): ProviderInfo => ({

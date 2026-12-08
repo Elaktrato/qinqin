@@ -1,4 +1,4 @@
-import type { Workspace } from '$lib/api/types';
+import type { Workspace } from '#lib/api/types.ts';
 
 /** The workspace settings key holding the hidden dictionary ids. */
 export const HIDDEN_DICTIONARIES_KEY = 'hiddenDictionaries';

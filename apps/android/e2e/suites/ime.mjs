@@ -83,7 +83,7 @@ export async function run(ctx) {
 				await waitFor(`the ${name} chip to be ${want ? 'checked' : 'unchecked'}`, async () => (await checked()) === want, { timeout: 10_000 });
 			}
 		}
-		await clickNamed(ctx.cdp, 'Start studying', { timeout: 40_000 });
+		await clickNamed(ctx.cdp, 'Start · ', { timeout: 40_000 });
 		const field = find.field('Type the word');
 		// The step must really run: a missing typing field is a failure (it used to be recorded as ran:false and pass).
 		await waitFor('the typing card (a Reverse card with a "Type the word" field)', () => ctx.cdp.eval(`!!(${field})`), { timeout: 30_000 });

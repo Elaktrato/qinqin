@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ApiError } from '$lib/api/client';
-import { StudyServer } from '$lib/testing/studyServer';
-import * as build from '$lib/testing/study';
+import { ApiError } from '#lib/api/client.ts';
+import { StudyServer } from '#lib/testing/studyServer.ts';
+import * as build from '#lib/testing/study.ts';
 import { cardRow, deckRow, type StudyRow } from './rows';
 import { pullStudyRound } from './sync/pull';
 import { StudyCache, type StudyCacheDeps } from './cache';
@@ -119,6 +119,20 @@ describe('StudyCache: rounds', () => {
 		expect(s.server.log[0]).toContain('since=');
 		await s.cache.view(WS, { full: true });
 		expect(s.server.log[1]).not.toContain('since=');
+	});
+
+	it('newRound never joins a round already in flight: it waits for it and reads its own (#455, the card flush)', async () => {
+		await s.cache.view(WS);
+		// A round starts; its window ends at the start of this second.
+		const inFlight = s.cache.view(WS, { force: true });
+		// A second later another device's row lands, stamped after that window.
+		s.clock.now += 1_000;
+		s.server.putTyped('cards', cardAt('late', 9, new Date(s.clock.now - 500).toISOString()));
+		const joined = s.cache.view(WS, { force: true });
+		const own = s.cache.view(WS, { force: true, newRound: true });
+		expect(ids((await inFlight).data.cards)).not.toContain('late');
+		expect(ids((await joined).data.cards)).not.toContain('late');
+		expect(ids((await own).data.cards)).toContain('late');
 	});
 
 	it('a stale slot (a skipped write) reads a delta on its next use', async () => {

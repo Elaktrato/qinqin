@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { formatPercent } from '$lib/i18n/format';
-	import { Section, Stat } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatPercent } from '#lib/i18n/format.ts';
+	import { Section, Stat } from '#lib/ui/index.ts';
 	import type { DeckNumbers } from './deckStats';
 
 	// The overall numbers above the deck list: words, cards, studied and

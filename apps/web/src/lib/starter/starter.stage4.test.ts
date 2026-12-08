@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readHintSettings, resolveHints } from '$lib/features/flashcards/face/hints';
+import { readHintSettings, resolveHints } from '#lib/features/flashcards/face/hints.ts';
 import { stageNote, starterForcedHints } from './starter';
 
 describe('a stage that announces "no pinyin" shows none, whatever the reading setting says', () => {

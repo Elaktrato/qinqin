@@ -1,30 +1,30 @@
-import { EventLog } from '$lib/events';
+import { EventLog } from '#lib/events/index.ts';
 import type { MockInstance } from 'vitest';
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
-vi.mock('$lib/weekly/loadWeek', () => ({ loadWeek: vi.fn(), loadWeekCharacters: vi.fn() }));
-vi.mock('$lib/milestones/loadMilestones', () => ({ loadMilestones: vi.fn(), markSeen: vi.fn() }));
-vi.mock('$lib/studycore/currentContext', () => ({ onContextStale: vi.fn(() => () => {}) }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/weekly/loadWeek.ts', () => ({ loadWeek: vi.fn(), loadWeekCharacters: vi.fn() }));
+vi.mock('#lib/milestones/loadMilestones.ts', () => ({ loadMilestones: vi.fn(), markSeen: vi.fn() }));
+vi.mock('#lib/studycore/currentContext.ts', () => ({ onContextStale: vi.fn(() => () => {}) }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	onStudyChange: vi.fn(() => () => {})
 }));
 
 import { goto } from '$app/navigation';
 import { fireEvent, within } from '@testing-library/svelte';
-import { loadMilestones, markSeen, type MilestonesView } from '$lib/milestones/loadMilestones';
-import { givenTimelines } from '$lib/weekly/replay';
-import { onContextStale } from '$lib/studycore/currentContext';
-import { onStudyChange } from '$lib/studycore/data';
-import { setUrl } from '$lib/testing/appState.svelte';
-import { loadWeek, loadWeekCharacters, type WeekView } from '$lib/weekly/loadWeek';
-import type { WeekSummary } from '$lib/weekly/summary';
-import { oldestWeek } from '$lib/weekly/week';
+import { loadMilestones, markSeen, type MilestonesView } from '#lib/milestones/loadMilestones.ts';
+import { givenTimelines } from '#lib/weekly/replay.ts';
+import { onContextStale } from '#lib/studycore/currentContext.ts';
+import { onStudyChange } from '#lib/studycore/data.ts';
+import { setUrl } from '#lib/testing/appState.svelte.ts';
+import { loadWeek, loadWeekCharacters, type WeekView } from '#lib/weekly/loadWeek.ts';
+import type { WeekSummary } from '#lib/weekly/summary.ts';
+import { oldestWeek } from '#lib/weekly/week.ts';
 import Page from './+page.svelte';
 
 // The session's event log (record 0009): its methods, faked on the class.
@@ -109,7 +109,7 @@ afterEach(() => {
 	vi.useRealTimers();
 });
 
-const firstValue = () => document.querySelector('.stats .value')?.textContent;
+const firstValue = () => document.querySelector('.week-body .row .value')?.textContent;
 
 describe('Stats week page', () => {
 	it('shows the current week without a parameter; Previous is enabled and Next disabled, both named and tooltipped', async () => {
@@ -138,9 +138,9 @@ describe('Stats week page', () => {
 		expect((prev as HTMLButtonElement).disabled).toBe(false);
 		expect((next as HTMLButtonElement).disabled).toBe(false);
 		await fireEvent.click(next);
-		expect(goto).toHaveBeenCalledWith('/stats/week', { keepFocus: true, noScroll: true });
+		expect(goto).toHaveBeenCalledWith('/stats/week', { reset: false });
 		await fireEvent.click(prev);
-		expect(goto).toHaveBeenCalledWith('/stats/week?week=2026-11-02', { keepFocus: true, noScroll: true });
+		expect(goto).toHaveBeenCalledWith('/stats/week?week=2026-11-02', { reset: false });
 	});
 
 	it('pressing Previous goes to ?week=<monday−7> and asks goto to keep the focus', async () => {
@@ -149,7 +149,7 @@ describe('Stats week page', () => {
 		const prev = screen.getByRole('button', { name: 'Previous week' }) as HTMLButtonElement;
 		prev.focus();
 		await fireEvent.click(prev);
-		expect(goto).toHaveBeenCalledWith('/stats/week?week=2026-11-09', { keepFocus: true, noScroll: true });
+		expect(goto).toHaveBeenCalledWith('/stats/week?week=2026-11-09', { reset: false });
 		expect(document.activeElement).toBe(prev);
 	});
 
@@ -162,7 +162,7 @@ describe('Stats week page', () => {
 		setUrl(`/stats/week?week=${param}`);
 		render(Page, { context: ctx.context });
 		await waitFor(() => expect(goto).toHaveBeenCalled());
-		expect(vi.mocked(goto).mock.calls[0]).toEqual([href, { replaceState: true, keepFocus: true, noScroll: true }]);
+		expect(vi.mocked(goto).mock.calls[0]).toEqual([href, { replace: true, reset: false }]);
 	});
 
 	it('disables Previous on the oldest browsable week', async () => {
@@ -263,8 +263,44 @@ describe('Stats week page', () => {
 		expect(screen.getByRole('button', { name: 'Retry' })).toBeTruthy();
 	});
 
+	it('an old link to the milestone history goes to Milestones (#363)', async () => {
+		setUrl('/stats/week#milestones');
+		render(Page, { context: ctx.context });
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/stats/milestones', { replace: true }));
+	});
+
+	it('the headline, the time compared, the day bars and every row with its comparison (#363)', async () => {
+		const seven = ['16', '17', '18', '19', '20', '21', '22'].map((d, i) => ({
+			date: `2026-11-${d}`,
+			state: (i < 2 ? 'active' : i === 2 ? 'inactive' : 'upcoming') as 'active' | 'inactive' | 'upcoming',
+			reviews: i < 2 ? 5 : null,
+			points: i < 2 ? 10 * (i + 1) : i === 2 ? 0 : null
+		}));
+		vi.mocked(loadWeek).mockImplementation(async (_study, _ws, monday) => {
+			const v = view(monday);
+			v.summary = {
+				...v.summary,
+				days: seven,
+				nothingToCompare: false,
+				rows: [
+					{ key: 'reviews', value: 12, previous: 2, unit: 'count' },
+					{ key: 'studyTime', value: 1800, previous: 600, unit: 'seconds' },
+					{ key: 'reading', value: 600, previous: 0, unit: 'seconds' }
+				]
+			};
+			return v;
+		});
+		render(Page, { context: ctx.context });
+		await waitFor(() => expect(document.querySelector('.headline')?.textContent?.trim()).toBe('1 of 3 days · 40 min'));
+		expect(document.querySelector('.change')?.textContent).toBe('30 min more than last week');
+		const bars = screen.getByRole('list', { name: 'Activity by day' });
+		expect(within(bars).getAllByRole('listitem')).toHaveLength(7);
+		const compared = screen.getByRole('heading', { level: 3, name: 'Compared with last week' }).closest('section')!;
+		expect(compared.querySelector('.row .value')?.textContent).toBe('12 · 10 more than last week');
+	});
+
 	describe('milestones', () => {
-		it('loads every family with the tab\'s timelines and universe: card above the summary, history below', async () => {
+		it('loads every family with the page\'s timelines and universe: the card above the week, the week\'s milestones as rows to Milestones', async () => {
 			const timelines = givenTimelines({});
 			const universe = { chars: [{ i: 1, c: '好' }], cards: [], timelines };
 			vi.mocked(loadWeek).mockImplementation(async (_study, _ws, monday) => ({ ...view(monday), timelines }));
@@ -281,21 +317,13 @@ describe('Stats week page', () => {
 				week: { timelines, chars: universe.chars, cards: universe.cards }
 			});
 			const card = document.querySelector('.milestone-card')!;
-			const summary = document.querySelector('.week-summary')!;
-			expect(card.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-			const history = document.getElementById('milestones')!;
-			expect(history.querySelector('h2')?.textContent).toBe('Milestones');
-			const items = [...history.querySelectorAll('ol li')].map((li) => ({
-				title: li.querySelector('.title')?.textContent,
-				date: li.querySelector('.date')?.textContent,
-				isNew: li.querySelector('.new')?.textContent ?? null
-			}));
-			expect(items).toEqual([
-				{ title: '100 reviews', date: 'reached 17 November 2026', isNew: 'New' },
-				{ title: '3-day streak', date: 'reached 2 November 2026', isNew: null }
-			]);
-			// The week's own line: only the item of the shown week.
-			expect(document.querySelector('.milestone-line')?.textContent).toBe('Milestone this week: 100 reviews');
+			const body = document.querySelector('.week-body')!;
+			expect(card.compareDocumentPosition(body) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+			// Only the item of the shown week, linking to Milestones; the history is a page of its own (#363).
+			const reached = screen.getByRole('heading', { level: 3, name: 'Reached this week' }).closest('section')!;
+			const links = within(reached).getAllByRole('link');
+			expect(links.map((a) => [a.textContent?.replace(/\s+/g, ' ').trim(), a.getAttribute('href')])).toEqual([['100 reviews Tuesday New', '/stats/milestones']]);
+			expect(document.getElementById('milestones')).toBeNull();
 		});
 
 		it('the status region is there before the week loads; the card sits outside it', async () => {
@@ -329,8 +357,8 @@ describe('Stats week page', () => {
 			await fireEvent.click(button);
 			expect(markSeen).toHaveBeenCalledWith(expect.anything(), ms);
 			expect(screen.queryByRole('heading', { name: 'Milestone reached' })).toBeNull();
-			// The history stays.
-			expect(document.getElementById('milestones')).not.toBeNull();
+			// The week's milestones stay.
+			expect(screen.getByRole('heading', { level: 3, name: 'Reached this week' })).toBeTruthy();
 		});
 
 		it('a workspace switch removes the old card at once', async () => {

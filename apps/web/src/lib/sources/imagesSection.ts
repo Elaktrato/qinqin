@@ -1,5 +1,5 @@
-import { licenseUrl } from '$lib/sources/licenses';
-import type { ImagePackInfo } from '$lib/api/images';
+import { licenseUrl } from '#lib/sources/licenses.ts';
+import type { ImagePackInfo } from '#lib/api/images.ts';
 import { packTable, type PackTable } from './sections';
 
 export interface ImagesSection {

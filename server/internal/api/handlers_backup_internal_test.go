@@ -22,16 +22,16 @@ func TestExportRefusesAConcurrentExportAndARestore(t *testing.T) {
 		h.ServeHTTP(w, r)
 		return w.Code, w.Body.String()
 	}
-	if ok, _ := s.backups.beginExport(uid); !ok {
+	if ok, _ := s.adminArea.backups.beginExport(uid); !ok {
 		t.Fatal("could not begin")
 	}
 	if code, body := post(); code != 409 || !strings.Contains(body, "export_running") {
 		t.Errorf("second export = %d %s", code, body)
 	}
-	s.backups.endExport(uid)
-	s.backups.mu.Lock()
-	s.backups.restoring[uid] = true
-	s.backups.mu.Unlock()
+	s.adminArea.backups.endExport(uid)
+	s.adminArea.backups.mu.Lock()
+	s.adminArea.backups.restoring[uid] = true
+	s.adminArea.backups.mu.Unlock()
 	if code, body := post(); code != 409 || !strings.Contains(body, "restore_running") {
 		t.Errorf("export during restore = %d %s", code, body)
 	}
@@ -41,9 +41,9 @@ func TestServerBackupAllowsOneAtATime(t *testing.T) {
 	s, h, a, sqlDB := newGateServer(t)
 	var adminID int64
 	sqlDB.QueryRow(`SELECT id FROM users WHERE username = 'gate-admin'`).Scan(&adminID)
-	s.backups.mu.Lock()
-	s.backups.server = true
-	s.backups.mu.Unlock()
+	s.adminArea.backups.mu.Lock()
+	s.adminArea.backups.server = true
+	s.adminArea.backups.mu.Unlock()
 	do := func(method, path, token, body string) (int, string) {
 		r := httptest.NewRequest(method, path, strings.NewReader(body))
 		r.Header.Set("Content-Type", "application/json")
@@ -73,7 +73,7 @@ func TestOnlyOneRestoreIsAppliedAtATime(t *testing.T) {
 	st := &restoreStage{hash: hash, userID: uid, expires: s.now().Add(restoreStageTTL), status: rsReady}
 	s.restores.byHash[hash], s.restores.byUser[uid] = st, st
 	s.restores.mu.Unlock()
-	if !s.backups.tryApply() { // somebody else's restore is running
+	if !s.adminArea.backups.tryApply() { // somebody else's restore is running
 		t.Fatal("could not take the slot")
 	}
 	r := httptest.NewRequest(http.MethodPost, "/api/account/restore/"+token, strings.NewReader(`{"confirm":"gate-user","password":"x"}`))

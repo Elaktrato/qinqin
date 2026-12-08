@@ -2,10 +2,10 @@
 // the first shown sense's glosses (never the written form), the back reuses
 // buildVocabFaces.
 
-import type { Entry } from '$lib/api/types';
-import { entrySenses, shownGlosses, unitsOf } from '$lib/entry/entrySenses';
-import { normalizeAnswer } from '$lib/exercises/cloze';
-import type { ReviewGrade } from '$lib/studycore/types';
+import type { Entry } from '#lib/api/types.ts';
+import { entrySenses, shownGlosses, unitsOf } from '#lib/entry/entrySenses.ts';
+import { normalizeAnswer } from '#lib/exercises/cloze.ts';
+import type { ReviewGrade } from '#lib/studycore/types.ts';
 
 export interface ReverseFront {
 	/** Parts of speech of the first sense group. */

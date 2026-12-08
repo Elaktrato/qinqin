@@ -18,7 +18,7 @@ import {
 } from './layout';
 import type { WidgetDef, WidgetSurface } from './types';
 import { allWidgets } from './registry';
-import { coreFeatures } from '$lib/features';
+import { coreFeatures } from '#lib/features/index.ts';
 import coreRowsFixture from '../../../../../docs/contracts/settings/core-rows.json';
 import { dataRow } from '../testing/keyed';
 

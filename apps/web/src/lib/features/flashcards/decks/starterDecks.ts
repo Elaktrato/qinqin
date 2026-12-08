@@ -4,10 +4,10 @@
 // copy is an ordinary deck with a deterministic id (ownedStarterDeckId) and
 // the pack named on it. Contract: docs/contracts/frequency/README.md.
 
-import type { FrequencyPack } from '$lib/api/types';
-import { t } from '$lib/i18n';
-import { getStarterEntries, type StarterEntry } from '$lib/api/frequency';
-import type { Deck } from '$lib/studycore/types';
+import type { FrequencyPack } from '#lib/api/types.ts';
+import { t } from '#lib/i18n/index.ts';
+import { getStarterEntries, type StarterEntry } from '#lib/api/frequency.ts';
+import type { Deck } from '#lib/studycore/types.ts';
 import type { AddItem, AddPlan } from './addToDeck';
 import { ownedStarterDeckId } from './systemDecks';
 import type { StarterCache } from '../../../context/caches';

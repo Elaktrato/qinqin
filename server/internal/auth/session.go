@@ -3,7 +3,6 @@ package auth
 import (
 	"context"
 	"database/sql"
-	"encoding/hex"
 	"errors"
 	"fmt"
 	"log"
@@ -11,7 +10,9 @@ import (
 	"strings"
 	"time"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/model"
+	"qinqin/internal/randx"
 )
 
 // SessionIdle is how long a session may go unused before it stops
@@ -68,7 +69,7 @@ func NewSession(ctx context.Context, sqlDB *sql.DB, userID int64, o LoginOptions
 	if level != LevelFull && level != LevelEnroll {
 		return "", fmt.Errorf("new session: unknown level %q", level)
 	}
-	token := hex.EncodeToString(randomBytes(32))
+	token := randx.Hex(32)
 	at := now()
 	tx, err := sqlDB.BeginTx(ctx, nil)
 	if err != nil {
@@ -122,7 +123,7 @@ func expirePasswordTx(ctx context.Context, tx *sql.Tx, userID int64) error {
 
 // MustChangePassword reports the user's forced-change flag as stored now
 // (a sign-in may have just set it: expirePasswordTx).
-func MustChangePassword(ctx context.Context, q querier, userID int64) (bool, error) {
+func MustChangePassword(ctx context.Context, q dbx.Querier, userID int64) (bool, error) {
 	var must int
 	err := q.QueryRowContext(ctx, `SELECT must_change_password FROM users WHERE id = ?`, userID).Scan(&must)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -134,11 +135,17 @@ func MustChangePassword(ctx context.Context, q querier, userID int64) (bool, err
 	return must != 0, nil
 }
 
-// Authenticate resolves the bearer token of r. nil, nil means the request
-// is not authenticated (no token, unknown, idle too long, older than
+// Authenticate resolves the session token of r: its bearer token, or the
+// session cookie's token the API's cookie gate accepted (session_cookie.go).
+// nil, nil means the request is not authenticated (no token, unknown, idle too long, older than
 // SessionMaxAge, or the user is disabled); an error means the lookup failed.
+//
+// A bearer token also matches a session's pending old token (the token a move
+// to the cookie replaced, kept until the new cookie is used: retire on first
+// use, #377); a cookie token matches only the session's token, and its first
+// request clears the pending old token.
 func Authenticate(r *http.Request, sqlDB *sql.DB) (*Principal, error) {
-	token := bearerToken(r)
+	token, fromCookie := sessionToken(r)
 	// An access token is never looked up as a session (and the reverse:
 	// AuthenticateToken refuses anything not shaped like a token).
 	if token == "" || strings.HasPrefix(token, TokenPrefix) {
@@ -150,16 +157,19 @@ func Authenticate(r *http.Request, sqlDB *sql.DB) (*Principal, error) {
 	var email, verified sql.NullString
 	var mustAfter sql.NullInt64
 	var lastUsed string
+	var pending int
+	// ?4: whether the pending old token may match (bearer requests only).
 	err := sqlDB.QueryRowContext(r.Context(), `
 		SELECT users.id, users.username, users.admin, users.email, users.email_verified_at,
 		       users.must_change_password, users.must_change_after, users.created_at,
-		       sessions.id, sessions.level, sessions.last_used_at
+		       sessions.id, sessions.level, sessions.last_used_at, sessions.old_token_hash IS NOT NULL
 		FROM sessions JOIN users ON users.id = sessions.user_id
-		WHERE sessions.token_hash = ? AND users.disabled_at IS NULL AND sessions.last_used_at > ?
-		  AND sessions.created_at > ?`,
-		hashToken(token), at.Add(-SessionIdle).Format(time.RFC3339), at.Add(-SessionMaxAge).Format(time.RFC3339)).Scan(
+		WHERE (sessions.token_hash = ?1 OR (?4 AND sessions.old_token_hash = ?1))
+		  AND users.disabled_at IS NULL AND sessions.last_used_at > ?2
+		  AND sessions.created_at > ?3`,
+		hashToken(token), at.Add(-SessionIdle).Format(time.RFC3339), at.Add(-SessionMaxAge).Format(time.RFC3339), !fromCookie).Scan(
 		&p.User.ID, &p.User.Username, &admin, &email, &verified, &must, &mustAfter, &p.User.CreatedAt,
-		&p.SessionID, &p.Level, &lastUsed)
+		&p.SessionID, &p.Level, &lastUsed, &pending)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, nil
 	}
@@ -173,6 +183,16 @@ func Authenticate(r *http.Request, sqlDB *sql.DB) (*Principal, error) {
 		p.User.Email = &email.String
 	}
 	p.TemporarySession = p.User.MustChangePassword && mustAfter.Valid && p.SessionID > mustAfter.Int64
+	if fromCookie && pending != 0 {
+		// The new cookie's first use: the token the move replaced is retired.
+		// A clear that cannot write now (a long writer holds the lock) is
+		// logged and done by a later cookie request; the session's own end
+		// still ends that token.
+		if _, err := sqlDB.ExecContext(r.Context(),
+			`UPDATE sessions SET old_token_hash = NULL WHERE id = ? AND token_hash = ?`, p.SessionID, hashToken(token)); err != nil {
+			log.Printf("auth: session %d: old token not retired yet: %v", p.SessionID, err)
+		}
+	}
 	// A read that sees a recent stamp writes nothing, and a due touch that
 	// cannot write (another writer holds the lock, as a pack import does for
 	// minutes) is skipped: the stamp only bounds the idle expiry, which a
@@ -208,10 +228,6 @@ func RevokeSessions(ctx context.Context, sqlDB *sql.DB, userID, exceptSessionID 
 	return n, err
 }
 
-type execer interface {
-	ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error)
-}
-
 // revokeCredentials is the one containment helper: it deletes every
 // session of userID except exceptSessionID (0: all), every access token and
 // every pending sign-in challenge of the user, in the caller's transaction,
@@ -219,7 +235,7 @@ type execer interface {
 // out (password change or reset, recovery, MFA reset, disable, session
 // revocation) goes through here, so none can forget the tokens; a static
 // test refuses per-user session deletes elsewhere.
-func revokeCredentials(ctx context.Context, ex execer, userID, exceptSessionID int64) (sessions, tokens int64, err error) {
+func revokeCredentials(ctx context.Context, ex dbx.Execer, userID, exceptSessionID int64) (sessions, tokens int64, err error) {
 	tokens, err = revokeTokens(ctx, ex, userID)
 	if err != nil {
 		return 0, 0, err
@@ -235,12 +251,15 @@ func revokeCredentials(ctx context.Context, ex execer, userID, exceptSessionID i
 // sessions but exceptSessionID, the sign-ins under way and the in-memory
 // passkey state. Only a sign-out that keeps tokens on purpose (#316's bulk
 // sign-out without the token option) calls it directly.
-func revokeSessionsOnly(ctx context.Context, ex execer, userID, exceptSessionID int64) (int64, error) {
+func revokeSessionsOnly(ctx context.Context, ex dbx.Execer, userID, exceptSessionID int64) (int64, error) {
 	res, err := ex.ExecContext(ctx, `DELETE FROM sessions WHERE user_id = ? AND id <> ?`, userID, exceptSessionID)
 	if err != nil {
 		return 0, fmt.Errorf("revoke sessions: %w", err)
 	}
 	sessions, _ := res.RowsAffected()
+	if err := retireOldTokens(ctx, ex, userID); err != nil {
+		return 0, err
+	}
 	if err := dropSignInChallenges(ctx, ex, userID); err != nil {
 		return 0, err
 	}
@@ -251,6 +270,18 @@ func revokeSessionsOnly(ctx context.Context, ex execer, userID, exceptSessionID 
 		hook(userID, exceptSessionID)
 	}
 	return sessions, nil
+}
+
+// retireOldTokens clears the pending old tokens of userID's sessions (the
+// tokens moves to the cookie replaced, #377): a revocation or a password change
+// that spares a session does not spare a legacy token that may have been
+// copied. A client still on that token (its move answer was lost) signs in
+// again.
+func retireOldTokens(ctx context.Context, ex dbx.Execer, userID int64) error {
+	if _, err := ex.ExecContext(ctx, `UPDATE sessions SET old_token_hash = NULL WHERE user_id = ? AND old_token_hash IS NOT NULL`, userID); err != nil {
+		return fmt.Errorf("retire old session tokens: %w", err)
+	}
+	return nil
 }
 
 type revokeHookKey struct{}
@@ -265,12 +296,14 @@ func WithRevokeHook(ctx context.Context, hook func(userID, exceptSessionID int64
 // dropSignInChallenges deletes the user's sign-ins under way (a second step
 // whose password was already proven, an emailed sign-in code), so none can
 // finish after a containment or a password change (#325).
-func dropSignInChallenges(ctx context.Context, ex execer, userID int64) error {
+func dropSignInChallenges(ctx context.Context, ex dbx.Execer, userID int64) error {
 	if _, err := ex.ExecContext(ctx, `DELETE FROM auth_challenges WHERE user_id = ? AND kind IN (?, ?)`,
 		userID, ChallengeMFA, ChallengeEmailLogin); err != nil {
 		return fmt.Errorf("drop sign-in challenges: %w", err)
 	}
-	return nil
+	// A pending change of the confirmed address ends too (#378): an owner
+	// who reacts to a compromise ends the attacker's change.
+	return dropEmailChange(ctx, ex, userID, cancelContainment)
 }
 
 // ListSessions returns the sessions of userID, most recently used first.
@@ -365,6 +398,10 @@ func RevokeAllExcept(ctx context.Context, sqlDB *sql.DB, actorID, exceptSessionI
 		return 0, fmt.Errorf("revoke all sessions: %w", err)
 	}
 	n, _ := res.RowsAffected()
+	// The spared session's pending old token goes too (#377).
+	if _, err := tx.ExecContext(ctx, `UPDATE sessions SET old_token_hash = NULL WHERE old_token_hash IS NOT NULL`); err != nil {
+		return 0, fmt.Errorf("retire old session tokens: %w", err)
+	}
 	res, err = tx.ExecContext(ctx, `DELETE FROM access_tokens`)
 	if err != nil {
 		return 0, fmt.Errorf("revoke all access tokens: %w", err)
@@ -377,6 +414,15 @@ func RevokeAllExcept(ctx context.Context, sqlDB *sql.DB, actorID, exceptSessionI
 	}
 	if _, err := tx.ExecContext(ctx, `DELETE FROM password_resets WHERE used_at IS NULL`); err != nil {
 		return 0, fmt.Errorf("drop all pending resets: %w", err)
+	}
+	changed, err := queryIDs(ctx, tx, `SELECT user_id FROM email_changes`) // #378
+	if err != nil {
+		return 0, err
+	}
+	for _, id := range changed {
+		if err := dropEmailChange(ctx, tx, id, cancelContainment); err != nil {
+			return 0, err
+		}
 	}
 	if hook, ok := ctx.Value(revokeHookKey{}).(func(userID, exceptSessionID int64)); ok && hook != nil {
 		ids, err := queryIDs(ctx, tx, `SELECT id FROM users`)

@@ -1,13 +1,13 @@
 // The Words rail tab's view model (#68): texts, paging and the deck list.
 // Pure; WordsPanel.svelte only renders it.
-import { profileOf } from '$lib/languages/profiles';
-import { GENERAL_DECK_ID } from '$lib/studycore/types';
-import { familiarity, type KnownIndex } from '$lib/studycore/known';
-import type { Deck } from '$lib/studycore/types';
+import { profileOf } from '#lib/languages/profiles.ts';
+import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+import { familiarity, type KnownIndex } from '#lib/studycore/known.ts';
+import type { Deck } from '#lib/studycore/types.ts';
 import type { Coverage } from './coverage';
 import type { AddWordsResult } from './wordActions';
-import { t } from '$lib/i18n';
-import { formatNumber, formatPercent } from '$lib/i18n/format';
+import { t } from '#lib/i18n/index.ts';
+import { formatNumber, formatPercent } from '#lib/i18n/format.ts';
 
 export const PAGE_SIZE = 50;
 

@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { formatNumber } from '$lib/i18n/format';
-	import { useSession } from '$lib/context/context';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
+	import { useSession } from '#lib/context/context.ts';
 	import {
 		MAX_FREE_REPLAYS,
 		dictationPatch,
 		readDictationSettings,
 		type DictationSettings
-	} from '$lib/features/flashcards/cards/dictation';
-	import Section from '$lib/ui/Section.svelte';
-	import Select from '$lib/ui/Select.svelte';
+	} from '#lib/features/flashcards/cards/dictation.ts';
+	import Section from '#lib/ui/Section.svelte';
+	import Select from '#lib/ui/Select.svelte';
 
 	// Settings > Study > Dictation (#229): play slowly (0.75×, off by default) and the replays before the answer that do
 	// not count as a hint (3 by default, 0–10). Stored in the workspace's settings (synced, part of a backup), a member

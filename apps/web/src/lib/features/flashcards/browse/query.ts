@@ -5,10 +5,10 @@
 // and one member of BrowseQuery. Pure; rule:
 // docs/contracts/study/card-browser.json ("Card browser" in study/README.md).
 
-import { daysBetweenDates } from '$lib/time/studyDay';
-import { CARD_KINDS, type StudyCardKind } from '$lib/studycore/types';
-import { normalizeTag, tagKey, hasTag } from '$lib/studycore/tags';
-import { isLeech } from '$lib/studycore/leech';
+import { daysBetweenDates } from '#lib/time/studyDay.ts';
+import { CARD_KINDS, type StudyCardKind } from '#lib/studycore/types.ts';
+import { normalizeTag, tagKey, hasTag } from '#lib/studycore/tags.ts';
+import { isLeech } from '#lib/studycore/leech.ts';
 import { fold, type BrowseRow } from './browseRows';
 
 /** The card states the state filter offers, in their canonical order. */
@@ -24,6 +24,23 @@ export interface DueRange {
 	/** Whole learner days from today (negative: overdue); null: open. */
 	from: number | null;
 	to: number | null;
+}
+
+/** The due choice of the card filters (#360 CardFilters board): no range, or a range from no limit to a day. */
+export const DUE_PRESETS = ['any', 'overdue', 'today', 'week', 'custom'] as const;
+export type DuePreset = (typeof DUE_PRESETS)[number];
+const PRESET_TO: Record<Exclude<DuePreset, 'any' | 'custom'>, number> = { overdue: -1, today: 0, week: 7 };
+
+/** dueOfPreset: the range a preset stands for; Any (and Custom, which keeps its own) is none. */
+export function dueOfPreset(preset: DuePreset): DueRange | null {
+	return preset === 'any' || preset === 'custom' ? null : { from: null, to: PRESET_TO[preset] };
+}
+
+/** duePreset: the preset a range is, or custom. */
+export function duePreset(due: DueRange | null): DuePreset {
+	if (due === null) return 'any';
+	if (due.from === null) for (const [p, to] of Object.entries(PRESET_TO)) if (due.to === to) return p as DuePreset;
+	return 'custom';
 }
 
 export interface BrowseQuery {
@@ -225,7 +242,7 @@ export const FILTERS: readonly FilterDef[] = [
 const WRITE_ORDER = ['q', 'deck', 'kind', 'state', 'due', 'lapses', 'leech', 'level', 'tag'];
 
 /** parseQuery reads an address query (with or without '?'); unknown parameters and values are dropped. */
-export function parseQuery(search: string | URLSearchParams): BrowseQuery {
+export function parseQuery(search: string | Pick<URLSearchParams, 'get' | 'getAll'>): BrowseQuery {
 	const params = typeof search === 'string' ? new URLSearchParams(search.startsWith('?') ? search.slice(1) : search) : search;
 	const q = emptyQuery();
 	for (const filter of FILTERS) filter.read(params.getAll(filter.param), q);

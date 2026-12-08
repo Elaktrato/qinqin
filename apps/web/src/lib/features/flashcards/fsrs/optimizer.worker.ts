@@ -2,10 +2,10 @@
 // Protocol in: {type:'run', data, current?} or {type:'preview', cards,
 // reviews, from, to, now}; out: progress, result, preview or error.
 
-import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
-import { clockFromRuns, type ClockRun } from '$lib/studycore/studyClock';
-import { NO_LIMIT_ROWS, type StudyContext } from '$lib/studycore/studyContext';
-import { studyDay, type ZoneChange } from '$lib/time/studyDay';
+import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+import { clockFromRuns, type ClockRun } from '#lib/studycore/studyClock.ts';
+import { NO_LIMIT_ROWS, type StudyContext } from '#lib/studycore/studyContext.ts';
+import { studyDay, type ZoneChange } from '#lib/time/studyDay.ts';
 import type { Dataset } from './dataset';
 import { optimize } from './optimize';
 import { previewChange } from './preview';

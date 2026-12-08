@@ -125,7 +125,7 @@ as a miss — cost: the in-progress week's denominator grows when today's goal i
 
 ### Words reaching mature
 
-Mature: the vocab card's schedule is in Review with stability ≥ 21 days (`classifySchedule`). Scope: live vocab
+Mature: the vocab card's schedule is in Review with stability ≥ 21 days (Mature or Mastered, `stages/` `matureOrBeyond`). Scope: live vocab
 cards in at least one existing deck (General or a deck that exists). A word **reached mature** in the week when its
 state at the end of `last` is mature and its state at the end of `d₁ − 1` is not. "State at the end of day D" is
 the schedule replayed from the card's valid reviews with `ts < dayStart(D + 1)` (the workspace's study clock and

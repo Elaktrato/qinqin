@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { useSession } from '$lib/context/context';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 	import {
 		TONE_SETTINGS_MEMBERS,
 		hasToneSettings,
 		readToneSettings,
 		toneSettingPatch,
 		type ToneSettingMember
-	} from '$lib/exercises/toneSettings';
-	import Section from '$lib/ui/Section.svelte';
+	} from '#lib/exercises/toneSettings.ts';
+	import Section from '#lib/ui/Section.svelte';
 
 	// Settings > Study > Tones (#300, #180): Show tone sandhi (on by default) and Grade spoken tones (off by
 	// default), for a workspace whose language has tones. Stored in the workspace's settings (synced, part of a

@@ -1,14 +1,17 @@
 <script lang="ts">
-	// A group's invite links, for its group admins (#313): make one (uses, an expiry of 1 to 90 days: a group
-	// invite always expires, a note), show it once, list and revoke. The register link appears only when the
-	// server administrator lets the group's invites create accounts.
+	// A group's invite links (#313; #364 GroupManage "Invite link" and GroupInvite boards), for its group admins: make
+	// one (how many uses, an expiry of 1 to 90 days — a group invite always expires — and a note), shown once in full
+	// with Copy, then listed with its state, uses and expiry, and revoked as text. The register link appears only when
+	// the server administrator lets the group's invites create accounts.
+	//
+	// API: <GroupInvites groupId />
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { createGroupInvite, groupInvites, revokeGroupInvite } from '$lib/api/groups';
-	import type { InviteDto } from '$lib/api/adminSettings';
-	import { inviteLink, invitePayload, inviteRows } from '$lib/admin/invitesView';
-	import { t } from '$lib/i18n';
-	import { Button, Chip, Field, IconButton, Section, Select } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { createGroupInvite, groupInvites, revokeGroupInvite } from '#lib/api/groups.ts';
+	import type { InviteDto } from '#lib/api/adminSettings.ts';
+	import { inviteLink, invitePayload, inviteRows } from '#lib/admin/invitesView.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Field, IconButton, InlineChoice, Row, Section, Stepper } from '#lib/ui/index.ts';
 	import { GROUP_INVITE_DAYS } from './rules';
 
 	let { groupId }: { groupId: number } = $props();
@@ -17,7 +20,7 @@
 	let loaded = $state(false);
 	let error = $state('');
 	let busy = $state(false);
-	let maxUses = $state(1);
+	let maxUses = $state(10);
 	let expiry = $state('7');
 	let note = $state('');
 	// Shown once, in full; closing forgets them.
@@ -83,122 +86,74 @@
 	}
 </script>
 
-<Section title={t('groups.invites.title')} level={2}>
-	<p class="muted">{t('groups.invites.intro')}</p>
-	{#if error}<p class="error" role="alert">{error}</p>{/if}
-	<form onsubmit={create} class="stack">
-		<Field
-			label={t('admin.invites.uses.label')}
-			type="number"
-			min={1}
-			max={100}
-			value={String(maxUses)}
-			oninput={(event) => (maxUses = Number(event.currentTarget.value))}
-			required
-		/>
-		<Select
-			label={t('admin.invites.expires')}
-			bind:value={expiry}
-			options={GROUP_INVITE_DAYS.map((d) => ({ value: String(d), label: t('admin.invites.expiry.days', { count: d }) }))}
-		/>
+<p class="quiet">{t('groups.invites.intro')}</p>
+{#if error}<p class="error" role="alert">{error}</p>{/if}
+
+{#if created}
+	<Section title={t('admin.invites.newLink')}>
+		<p class="quiet">{t('admin.invites.shownOnce')}</p>
+		<Field label={t('groups.invites.joinLink')} readonly value={created.join} onfocus={(e) => e.currentTarget.select()}>
+			{#snippet end()}<IconButton icon="copy" label={t('groups.invites.copyJoin')} onclick={() => copy('join', created!.join)} />{/snippet}
+		</Field>
+		{#if created.register}
+			<Field label={t('groups.invites.registerLink')} readonly value={created.register} onfocus={(e) => e.currentTarget.select()}>
+				{#snippet end()}<IconButton icon="copy" label={t('groups.invites.copyRegister')} onclick={() => copy('register', created!.register!)} />{/snippet}
+			</Field>
+		{:else}
+			<p class="quiet">{t('groups.invites.noNewAccounts')}</p>
+		{/if}
+		<p class="status" role="status">{copied ? t('common.action.copied') : ''}</p>
+		<Button variant="plain" onclick={() => (created = null)}>{t('admin.invites.close')}</Button>
+	</Section>
+{/if}
+
+<Section title={t('admin.invites.create')}>
+	<form class="make" onsubmit={create}>
+		<Stepper label={t('admin.invites.uses.label')} bind:value={maxUses} min={1} max={100} lessLabel={t('groups.invites.fewer')} moreLabel={t('groups.invites.more')} />
+		<InlineChoice label={t('admin.invites.expires')} bind:value={expiry}
+			options={GROUP_INVITE_DAYS.map((d) => ({ value: String(d), label: t('admin.invites.expiry.days', { count: d }) }))} />
 		<Field label={t('admin.invites.note')} bind:value={note} maxlength={100} autocomplete="off" />
-		<Button type="submit" variant="primary" disabled={busy}>{t('admin.invites.create')}</Button>
+		<Button type="submit" variant="primary" wide {busy}>{t('admin.invites.create')}</Button>
 	</form>
+</Section>
 
-	{#if created}
-		<div class="link" role="group" aria-label={t('admin.invites.newLink')}>
-			<p>{t('admin.invites.shownOnce')}</p>
-			<Field label={t('groups.invites.joinLink')} readonly value={created.join} onfocus={(e) => e.currentTarget.select()} />
-			<div class="actions">
-				<IconButton icon="copy" label={t('groups.invites.copyJoin')} onclick={() => copy('join', created!.join)} />
-				<span role="status">{copied === 'join' ? t('common.action.copied') : ''}</span>
-			</div>
-			{#if created.register}
-				<Field label={t('groups.invites.registerLink')} readonly value={created.register} onfocus={(e) => e.currentTarget.select()} />
-				<div class="actions">
-					<IconButton icon="copy" label={t('groups.invites.copyRegister')} onclick={() => copy('register', created!.register!)} />
-					<span role="status">{copied === 'register' ? t('common.action.copied') : ''}</span>
-				</div>
-			{:else}
-				<p class="muted">{t('groups.invites.noNewAccounts')}</p>
-			{/if}
-			<div class="actions">
-				<Button onclick={() => (created = null)}>{t('admin.invites.close')}</Button>
-			</div>
-		</div>
-	{/if}
-
-	{#if loaded && rows.length > 0}
-		<ul class="rows" aria-label={t('groups.invites.title')}>
-			{#each rows as row (row.id)}
-				<li>
-					<span class="note">{row.note}</span>
-					<Chip>{row.state}</Chip>
-					<span class="muted">{row.uses} · {row.expires}</span>
+{#if loaded}
+	<Section title={t('groups.invites.title')}>
+		{#each rows as row (row.id)}
+			<Row label={row.note} sub={`${row.uses} · ${row.expires}`} value={row.state}>
+				{#snippet trail()}
 					{#if row.canRevoke}
-						<Button disabled={busy} aria-label={t('admin.invites.revokeNamed', { note: row.note })} onclick={() => revoke(row.id)}
+						<Button variant="plain" tone="muted" disabled={busy} aria-label={t('admin.invites.revokeNamed', { note: row.note })} onclick={() => revoke(row.id)}
 							>{t('admin.invites.revoke')}</Button
 						>
 					{/if}
-				</li>
-			{/each}
-		</ul>
-	{:else if loaded}
-		<p class="muted">{t('admin.invites.none')}</p>
-	{/if}
-</Section>
+				{/snippet}
+			</Row>
+		{:else}
+			<p class="quiet">{t('admin.invites.none')}</p>
+		{/each}
+	</Section>
+{/if}
 
 <style>
-	.stack {
+	.make {
 		display: grid;
 		gap: var(--space-3);
-		max-width: 22rem;
-		margin-bottom: var(--space-4);
 	}
-
-	.link {
-		display: grid;
-		gap: var(--space-2);
-		margin-bottom: var(--space-4);
-	}
-
-	.link p {
+	.quiet,
+	.status,
+	.error {
 		margin: 0;
+		font-size: var(--font-size-s);
 	}
-
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		align-items: center;
-	}
-
-	.rows {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: var(--space-2);
-	}
-
-	.rows li {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		align-items: center;
-	}
-
-	.note {
-		overflow-wrap: anywhere;
-	}
-
-	.muted {
+	.quiet,
+	.status {
 		color: var(--readable-muted);
 	}
-
+	.status:empty {
+		display: none;
+	}
 	.error {
 		color: var(--readable-bad);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
 	}
 </style>

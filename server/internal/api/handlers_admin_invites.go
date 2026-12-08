@@ -14,18 +14,15 @@ import (
 // #321).
 // groupId makes a group invite (#313): it adds its user to the group and,
 // made by a server admin, may create accounts whatever the group allows.
-func (s *server) handleCreateInvite(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handleCreateInvite(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	var req struct {
 		MaxUses       *int            `json:"maxUses"`
 		ExpiresInDays json.RawMessage `json:"expiresInDays"`
 		Note          string          `json:"note"`
 		GroupID       *int64          `json:"groupId"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	maxUses := 1
@@ -66,10 +63,7 @@ func (s *server) handleCreateInvite(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleListInvites serves GET /api/admin/invites (never a token).
-func (s *server) handleListInvites(w http.ResponseWriter, r *http.Request) {
-	if s.requireAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleListInvites(w http.ResponseWriter, r *http.Request) {
 	set, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
@@ -84,11 +78,8 @@ func (s *server) handleListInvites(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleRevokeInvite serves DELETE /api/admin/invites/{id}.
-func (s *server) handleRevokeInvite(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handleRevokeInvite(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	if err != nil {
 		writeError(w, http.StatusNotFound, "not_found", "No such invite.")
@@ -108,14 +99,14 @@ func (s *server) handleRevokeInvite(w http.ResponseWriter, r *http.Request) {
 // handleCheckInvite serves POST /api/auth/invite/check: the register page
 // asks whether a link is still usable. One 403 invite_invalid for every
 // kind of bad token (and for any token while registration is closed).
-func (s *server) handleCheckInvite(w http.ResponseWriter, r *http.Request) {
+func (s *adminAPI) handleCheckInvite(w http.ResponseWriter, r *http.Request) {
 	if _, ok := s.clientTake(w, r, "attempts"); !ok {
 		return
 	}
 	var req struct {
 		Invite string `json:"invite"`
 	}
-	if !readAccountBody(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	set, err := auth.LoadSettings(r.Context(), s.db)

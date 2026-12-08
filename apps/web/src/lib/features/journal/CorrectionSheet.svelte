@@ -5,8 +5,8 @@
 	// to the mark of the correction shown last. The ideas variant uses the
 	// same Sheet. With `ask` (#298) the correction shows its follow-up
 	// questions under it (swiping inside the question field never pages).
-	import { t } from '$lib/i18n';
-	import Sheet from '$lib/ui/Sheet.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import Sheet from '#lib/ui/Sheet.svelte';
 	import type { Correction } from './corrections';
 	import { nextId } from './corrections';
 	import CorrectionNote from './CorrectionNote.svelte';

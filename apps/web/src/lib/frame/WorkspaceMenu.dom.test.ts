@@ -1,4 +1,4 @@
-import { testContext, type TestContext, workspacesState } from '$lib/testing/context';
+import { testContext, type TestContext, workspacesState } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import WorkspaceMenu from './WorkspaceMenu.svelte';

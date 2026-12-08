@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
-	import type { AudioClip } from '$lib/api/audio';
-	import { activate, buttonState, playLabel } from '$lib/audio/button';
-	import { clipObjectUrl } from '$lib/audio/source';
-	import { hasDeviceVoice } from '$lib/audio/player';
-	import { probeVoice } from '$lib/native/speech';
-	import { useSession } from '$lib/context/context';
+	import type { AudioClip } from '#lib/api/audio.ts';
+	import { activate, buttonState, playLabel } from '#lib/audio/button.ts';
+	import { clipObjectUrl } from '#lib/audio/source.ts';
+	import { hasDeviceVoice } from '#lib/audio/player.ts';
+	import { probeVoice } from '#lib/native/speech.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	let {

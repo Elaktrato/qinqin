@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { Language } from '$lib/api/types';
-import type { InstalledPack } from '$lib/api/packs';
-import { ApiError } from '$lib/api/client';
+import type { Language } from '#lib/api/types.ts';
+import type { InstalledPack } from '#lib/api/packs.ts';
+import { ApiError } from '#lib/api/client.ts';
 import { inUseLines, languageRows, normalizeCode } from './languagesView';
 
 const lang = (code: string, kind: 'code' | 'data', installed = false): Language => ({

@@ -4,7 +4,7 @@
 // nothing. The text is real DOM; only the layout (caret and boxes, which
 // jsdom does not compute) and the server lookup are faked.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { LookupResult } from '$lib/api/types';
+import type { LookupResult } from '#lib/api/types.ts';
 
 const layout = vi.hoisted(() => ({
 	caret: null as { node: Node; offset: number } | null,
@@ -20,8 +20,8 @@ vi.mock('./dom', async (orig) => ({
 		({ getBoundingClientRect: () => new DOMRect(40, layout.rect.top, 20, layout.rect.height) }) as unknown as Range
 }));
 const server = vi.hoisted(() => ({ calls: 0 }));
-vi.mock('$lib/api/lookup', async (orig) => ({
-	...(await orig<typeof import('$lib/api/lookup')>()),
+vi.mock('#lib/api/lookup.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/api/lookup.ts')>()),
 	// 水 is a word of its own; everything else has no entry.
 	lookupAt: async (_lang: string, text: string): Promise<LookupResult[]> => {
 		server.calls++;

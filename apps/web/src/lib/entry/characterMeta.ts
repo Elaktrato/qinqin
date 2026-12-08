@@ -2,8 +2,8 @@
 // HSK 5", with each part only when the data carries it (the server sends
 // strokes 0 for unknown, never to be printed).
 
-import { t } from '$lib/i18n';
-import type { EntryCharacter, SearchLevel } from '$lib/api/types';
+import { t } from '#lib/i18n/index.ts';
+import type { EntryCharacter, SearchLevel } from '#lib/api/types.ts';
 
 /** levelLabel is a hit's or character's first level, e.g. "HSK 5". */
 export function levelLabel(level: SearchLevel | undefined): string {

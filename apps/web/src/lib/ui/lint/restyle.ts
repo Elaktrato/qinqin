@@ -1,7 +1,10 @@
-// The restyle rules (#106): weight (type tops out at 600), caps (sentence
-// case, no text-transform), border (a border wider than 1px outside focus and
-// selected states), shadow (only --shadow-float, none or a hairline inset) and
-// control (a raw text-like control in a page file; lib/ui owns the controls).
+// The restyle rules (#106, moved to the v0.11.0 design §5 by #355): weight
+// (type tops out at 800), caps (sentence case, no text-transform: the upper-case
+// section heading is lib/ui/SectionHeading, an allowlist entry), border (a
+// border wider than 1px outside focus, selected, checked and pressed states:
+// the 1.5px outline is the --outline-width token), shadow (only --shadow-float,
+// none or a hairline inset) and control (a raw text-like control in a page
+// file; lib/ui owns the controls).
 
 export type RestyleRule = 'weight' | 'caps' | 'border' | 'shadow' | 'control';
 
@@ -40,7 +43,7 @@ function ruleBlocks(style: string): { selector: string; body: string; start: num
 }
 
 function exemptBorder(selector: string, prop: string, value: string): boolean {
-	if (/:focus-visible|\[aria-selected|\[aria-current|\.selected/.test(selector)) return true;
+	if (/:focus-visible|\[aria-selected|\[aria-current|\[aria-checked|\[aria-pressed|\.selected/.test(selector)) return true;
 	// Forced colours replace a state fill with a 2px system-colour border (design §5, Accessibility).
 	if (/Highlight|CanvasText|ButtonText/.test(value)) return true;
 	// The 3px inline-start bar is the non-colour cue of an error or a caution (design §5: never colour alone);
@@ -63,7 +66,7 @@ export function restyleFindings(src: string, kind: 'svelte' | 'css'): Finding[] 
 			const text = `${prop}: ${value}`;
 			if (prop === 'font-weight') {
 				const n = Number(value);
-				if (value === 'bold' || value === 'bolder' || (Number.isFinite(n) && n > 600))
+				if (value === 'bolder' || (Number.isFinite(n) && n > 800))
 					out.push({ rule: 'weight', line, text: value });
 			}
 			if (prop === 'text-transform' && /uppercase|capitalize/.test(value))

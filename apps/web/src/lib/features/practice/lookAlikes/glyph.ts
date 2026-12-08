@@ -2,7 +2,7 @@
 // packs), its marked strokes (the ones that make the difference) in the accent colour. Data with another stroke count
 // than the set's (a pack that draws the character another way) is not used: the answer shows the font's glyph.
 
-import { parseStrokeData } from '$lib/writing/strokes';
+import { parseStrokeData } from '#lib/writing/strokes.ts';
 
 export interface DrawnStroke {
 	outline: string;

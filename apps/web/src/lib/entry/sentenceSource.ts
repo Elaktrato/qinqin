@@ -2,9 +2,9 @@
 // docs/contracts/reader/sentence-sources.json): "From title, chapter n" in
 // place of the user number, linking to the reader at the word while the
 // book is there.
-import { t } from '$lib/i18n';
-import type { SentenceSource } from '$lib/api/types';
-import { sourceHref } from '$lib/features/reader/route';
+import { t } from '#lib/i18n/index.ts';
+import type { SentenceSource } from '#lib/api/types.ts';
+import { sourceHref } from '#lib/features/reader/route.ts';
 
 export interface SourceLabel {
 	/** The book's title; null for an untitled book. */

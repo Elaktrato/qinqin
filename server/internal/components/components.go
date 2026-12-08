@@ -16,6 +16,7 @@ import (
 	"slices"
 	"strings"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
 )
 
@@ -87,7 +88,7 @@ func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 	slices.Sort(parts)
 	hash := fingerprint(chars, parts, d)
 
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return Result{}, fmt.Errorf("import components pack %s: %w", m.ID, err)
 	}
@@ -106,16 +107,16 @@ func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 		// are too, and nothing is written.
 		return Result{Chars: len(chars), Parts: len(used)}, nil
 	}
-	if err := deleteRows(ctx, tx, m.ID); err != nil {
+	if err := deleteRows(ctx, tx.Tx, m.ID); err != nil {
 		return Result{}, fmt.Errorf("import components pack %s: %w", m.ID, err)
 	}
-	if err := insert(ctx, tx, "components (pack_id, char, parts)", len(chars), func(i int) []any {
+	if err := insert(ctx, tx.Tx, "components (pack_id, char, parts)", len(chars), func(i int) []any {
 		raw, _ := json.Marshal(d.Chars[chars[i]])
 		return []any{m.ID, chars[i], string(raw)}
 	}); err != nil {
 		return Result{}, fmt.Errorf("import components pack %s: %w", m.ID, err)
 	}
-	if err := insert(ctx, tx, "component_parts (pack_id, part, strokes)", len(parts), func(i int) []any {
+	if err := insert(ctx, tx.Tx, "component_parts (pack_id, part, strokes)", len(parts), func(i int) []any {
 		return []any{m.ID, parts[i], d.Strokes[parts[i]]}
 	}); err != nil {
 		return Result{}, fmt.Errorf("import components pack %s: %w", m.ID, err)
@@ -185,7 +186,7 @@ func insert(ctx context.Context, tx *sql.Tx, table string, n int, row func(i int
 // rows, in one transaction. An unknown or already uninstalled pack
 // returns ErrNotFound.
 func Uninstall(ctx context.Context, sqlDB *sql.DB, packID string) error {
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("uninstall components pack %s: %w", packID, err)
 	}
@@ -199,7 +200,7 @@ func Uninstall(ctx context.Context, sqlDB *sql.DB, packID string) error {
 	if n, _ := res.RowsAffected(); n == 0 {
 		return ErrNotFound
 	}
-	if err := deleteRows(ctx, tx, packID); err != nil {
+	if err := deleteRows(ctx, tx.Tx, packID); err != nil {
 		return fmt.Errorf("uninstall components pack %s: %w", packID, err)
 	}
 	return tx.Commit()

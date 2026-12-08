@@ -1,6 +1,6 @@
 // The names of the conjugation forms and families (catalogue keys, literal so the catalogue lint sees each one).
 
-import { t, type MessageKey } from '$lib/i18n';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 
 const FORM_KEYS: Readonly<Record<string, MessageKey>> = {
 	polite: 'practice.conjugation.form.polite',

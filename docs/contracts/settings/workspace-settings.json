@@ -17,6 +17,24 @@
    "owner": "apps/web/src/lib/workspace/dictionaryVisibility.ts"
   },
   {
+   "key": "dictionaryOrder",
+   "shape": "array of positive integer dictionary ids",
+   "default": [],
+   "owner": "apps/web/src/lib/workspace/dictionaryPrefs.ts"
+  },
+  {
+   "key": "dictionaryNames",
+   "shape": "object: dictionary id (decimal string) -> name (trimmed, 1..80 characters)",
+   "default": {},
+   "owner": "apps/web/src/lib/workspace/dictionaryPrefs.ts"
+  },
+  {
+   "key": "lookupHiddenDictionaries",
+   "shape": "array of positive integer dictionary ids",
+   "default": [],
+   "owner": "apps/web/src/lib/workspace/dictionaryPrefs.ts"
+  },
+  {
    "key": "audioAutoplay",
    "shape": "boolean",
    "default": false,

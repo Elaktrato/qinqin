@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { newSession, testContext, type TestContext } from '$lib/testing/context';
+import { newSession, testContext, type TestContext } from '#lib/testing/context.ts';
 import { WidgetLoad } from './widgetLoad.svelte';
 
 function deferred<T>() {

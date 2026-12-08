@@ -3,7 +3,7 @@
 // unlocked and locked units and lessons, the words to mark known, the catch-up lessons) is derived from them over the
 // filled course, never stored. The same rule as the server's courses.Derive, pinned by derive.json and changes.json.
 
-import type { StudyEvent } from '$lib/events';
+import type { StudyEvent } from '#lib/events/index.ts';
 
 /** The event type of course progress. */
 export const COURSE_EVENT = 'course';

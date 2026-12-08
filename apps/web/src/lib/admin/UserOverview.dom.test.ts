@@ -1,21 +1,21 @@
-import { testContext } from '$lib/testing/context';
+import { testContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../docs/contracts/user-overview/overview.json';
-import type { OverviewDetail, OverviewMembersPage, OverviewUsersPage } from '$lib/api/overview';
+import type { OverviewDetail, OverviewMembersPage, OverviewUsersPage } from '#lib/api/overview.ts';
 
-vi.mock('$lib/api/overview', async (orig) => ({
-	...(await orig<typeof import('$lib/api/overview')>()),
+vi.mock('#lib/api/overview.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/api/overview.ts')>()),
 	getUserOverview: vi.fn(),
 	getUserOverviewDetail: vi.fn(),
 	getGroupOverview: vi.fn()
 }));
-vi.mock('$lib/api/groups', () => ({ adminGroups: vi.fn().mockResolvedValue([{ id: 1, name: 'Class 3B' }]) }));
-vi.mock('$lib/native/files', () => ({ saveFile: vi.fn().mockResolvedValue('saved') }));
-import * as api from '$lib/api/overview';
-import { saveFile } from '$lib/native/files';
+vi.mock('#lib/api/groups.ts', () => ({ adminGroups: vi.fn().mockResolvedValue([{ id: 1, name: 'Class 3B' }]) }));
+vi.mock('#lib/native/files.ts', () => ({ saveFile: vi.fn().mockResolvedValue('saved') }));
+import * as api from '#lib/api/overview.ts';
+import { saveFile } from '#lib/native/files.ts';
 import UserOverview from './UserOverview.svelte';
-import GroupActivity from '$lib/groups/GroupActivity.svelte';
+import GroupActivity from '#lib/groups/GroupActivity.svelte';
 
 const page = structuredClone(fixture.adminPage.answer) as unknown as OverviewUsersPage;
 const detail = structuredClone(fixture.adminDetail.answer) as unknown as OverviewDetail;
@@ -47,7 +47,7 @@ describe('UserOverview', () => {
 		await fireEvent.change(screen.getByLabelText('Sort by'), { target: { value: 'reviews7' } });
 		await fireEvent.change(screen.getByLabelText('Order'), { target: { value: 'desc' } });
 		await fireEvent.change(screen.getByLabelText('Activity'), { target: { value: '7' } });
-		await fireEvent.click(screen.getByLabelText('Only without two-step sign-in'));
+		await fireEvent.click(screen.getByRole('switch', { name: 'Only without two-step sign-in' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Show' }));
 		await waitFor(() =>
 			expect(api.getUserOverview).toHaveBeenLastCalledWith(
@@ -73,7 +73,7 @@ describe('UserOverview', () => {
 		vi.mocked(api.getUserOverview).mockResolvedValue(page);
 		vi.mocked(api.getUserOverviewDetail).mockResolvedValue(detail);
 		render(UserOverview, { context: testContext().context });
-		await fireEvent.click(await screen.findByRole('button', { name: 'Details of ben' }));
+		await fireEvent.click(await screen.findByRole('button', { name: /^ben/ }));
 		expect(await screen.findByText('Overview of ben')).toBeTruthy();
 		expect(screen.getByTestId('overview-chart').children).toHaveLength(3);
 		expect(screen.getByText('Studied on 2 of the last 30 days')).toBeTruthy();

@@ -1,7 +1,7 @@
 import { profileOf } from './profiles';
-import type { Language, Workspace } from '$lib/api/types';
-import { getLanguage } from '$lib/i18n';
-import { languageName } from '$lib/i18n/format';
+import type { Language, Workspace } from '#lib/api/types.ts';
+import { getLanguage } from '#lib/i18n/index.ts';
+import { languageName } from '#lib/i18n/format.ts';
 
 /** A language the UI can offer: its code and a human label. */
 export interface LanguageInfo {

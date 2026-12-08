@@ -1,8 +1,8 @@
 // What the Settings → AI tab says, derived from the server's status and the
 // provider registry.
-import type { AiStatus, ModelInfo, ProviderInfo, ProvidersResponse, Structured } from '$lib/api/ai';
-import { t, type MessageKey } from '$lib/i18n';
-import { formatNumber } from '$lib/i18n/format';
+import type { AiStatus, ModelInfo, ProviderInfo, ProvidersResponse, Structured } from '#lib/api/ai.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
+import { formatNumber } from '#lib/i18n/format.ts';
 
 export interface ProviderRow {
 	id: string;

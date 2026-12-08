@@ -1,7 +1,6 @@
 package api
 
 import (
-	"errors"
 	"net/http"
 
 	"qinqin/internal/auth"
@@ -15,20 +14,15 @@ const maxInterfaceLanguageBody = 1 << 10
 // the caller's interface language, "" (follow the browser/device) or a
 // canonical language tag (docs/contracts/i18n/). Syntax only: a well-formed
 // tag no client supports is stored. GET /api/auth/me reads it back.
-func (s *server) handlePutInterfaceLanguage(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handlePutInterfaceLanguage(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req struct {
 		Language *string `json:"language"`
 	}
-	if err := decodeStrictJSON(w, r, &req, maxInterfaceLanguageBody); err != nil || req.Language == nil {
-		var tooBig *http.MaxBytesError
-		if errors.As(err, &tooBig) {
-			writeError(w, http.StatusRequestEntityTooLarge, "too_large", "Request body too large.")
-			return
-		}
+	if !decodeBody(w, r, &req, maxInterfaceLanguageBody, true) {
+		return
+	}
+	if req.Language == nil {
 		writeError(w, http.StatusBadRequest, "bad_request", "Invalid request body: send {\"language\": string}.")
 		return
 	}

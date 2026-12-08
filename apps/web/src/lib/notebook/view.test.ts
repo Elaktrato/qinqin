@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Course } from '$lib/api/courses';
-import type { DrillDef, DrillItem } from '$lib/features/practice/types';
-import type { NotebookItem } from '$lib/studycore/notebook';
-import type { StudyCard } from '$lib/studycore/types';
-import { drillsNamed, linkedItems, notebookCardIds, notebookSections, parseNotebookRoute, practiseRound, rowOf, type NotebookContext } from './view';
+import type { Course } from '#lib/api/courses.ts';
+import type { DrillDef, DrillItem } from '#lib/features/practice/types.ts';
+import type { NotebookItem } from '#lib/studycore/notebook.ts';
+import type { StudyCard } from '#lib/studycore/types.ts';
+import { drillsNamed, linkedItems, notebookCardIds, notebookSections, notebookTabs, parseNotebookRoute, practiseRound, rowOf, tabRows, type NotebookContext } from './view';
 
 const card: StudyCard = { id: 'c-vocab-1', kind: 'vocab', entryId: 1, written: '学习', deckIds: ['general'], createdAt: '2026-11-01T00:00:00Z' };
 const drill = { id: 'tone-pairs', title: 'Tone pairs', label: (item: DrillItem) => `pair ${item.key}` } as unknown as DrillDef;
@@ -67,6 +67,20 @@ describe('the notebook view', () => {
 			['grammar', 'Grammar', 1],
 			['course', 'Course lessons and tests', 1]
 		]);
+	});
+
+	it('the kind tabs (#360 Notebook board): All with the count, then each group that has items', () => {
+		const sections = notebookSections([cardItem, otherDrill, drillItem, grammarItem], ctx);
+		expect(notebookTabs(sections)).toEqual([
+			{ id: 'all', label: 'All · 4', count: 4 },
+			{ id: 'words', label: 'Words', count: 2 },
+			{ id: 'tones', label: 'Tones', count: 1 },
+			{ id: 'grammar', label: 'Grammar', count: 1 }
+		]);
+		expect(tabRows(sections, 'all').map((r) => r.key)).toEqual(['card:c-vocab-1', 'drill.counters:9', 'drill.tone-pairs:3-4', 'grammar:hsk1:shi']);
+		expect(tabRows(sections, 'tones').map((r) => r.key)).toEqual(['drill.tone-pairs:3-4']);
+		// A tab whose group emptied (the last item removed) shows nothing rather than failing.
+		expect(tabRows(sections, 'course')).toEqual([]);
 	});
 
 	it('the round asks the drill items a drill of this language can ask now', () => {

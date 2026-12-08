@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/events/activity.json';
-import { DRILL_IDS } from '$lib/studycore/drills';
+import { DRILL_IDS } from '#lib/studycore/drills.ts';
 import { DRILL_WORDS } from './sources';
 import { ACTIVITY_SOURCES, LOG_CHANGING_TYPES, activityLabel, activityText, changesLog } from './sources';
 

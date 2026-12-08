@@ -6,8 +6,8 @@ import { scheduleFor } from './scheduler';
 import { DEFAULT_W } from './fsrsParams';
 import { IDENTITY_CLOCK } from './studyClock';
 import { xpFromReviews } from './exp';
-import * as build from '$lib/testing/study';
-import type { StudyEvent } from '$lib/events';
+import * as build from '#lib/testing/study.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
 import type { StudyCard } from './types';
 
 const card = (over: Partial<StudyCard> = {}): StudyCard => ({

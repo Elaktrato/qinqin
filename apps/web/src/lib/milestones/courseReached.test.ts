@@ -3,8 +3,8 @@
 
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/milestones/course.json';
-import type { StudyEvent } from '$lib/events';
-import { studyDay, type ZoneChange } from '$lib/time/studyDay';
+import type { StudyEvent } from '#lib/events/index.ts';
+import { studyDay, type ZoneChange } from '#lib/time/studyDay.ts';
 import { courseNames, reachedFromCourse, type MilestoneCourse } from './courseReached';
 
 interface Case {

@@ -14,15 +14,15 @@ test('an AI sentence translated and checked, asked about, and practised again in
 	await learner.api.call('PUT', '/api/ai/keys/anthropic', { key: 'sk-fake-good-key-e2e01' });
 
 	await page.goto('/practice');
-	const drill = page.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 2, name: 'Translation' }) });
-	await drill.getByRole('link', { name: 'Translate a sentence' }).click();
+	// The drill's row opens the exercise page (#360 Practice board).
+	await page.getByRole('link', { name: /^Translation/ }).click();
 	await expect(page).toHaveURL(/\/practice\/translation\/new$/);
 	await expect(page.getByRole('heading', { level: 1, name: 'Translate a sentence' })).toBeVisible();
 	await expectNoSidewaysScroll(page, '/practice/translation/new');
 
-	await page.getByRole('button', { name: 'AI sentences' }).click();
+	await page.getByRole('radio', { name: 'AI sentences' }).click();
 	await page.getByRole('button', { name: 'Write new sentences' }).click();
-	await page.getByRole('button', { name: 'Fake prompt 1 at beginner level.' }).click();
+	await page.getByRole('radio', { name: 'Fake prompt 1 at beginner level.' }).click();
 	await expect(page.getByText('Written by AI (claude-opus-5-5)').first()).toBeVisible();
 	const field = page.getByRole('textbox', { name: 'Your translation' });
 	await expect(field).toBeFocused();

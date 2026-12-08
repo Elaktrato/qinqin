@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { entrySenses, shownGlosses, unitsOf } from '$lib/entry/entrySenses';
-	import { studyLang } from '$lib/i18n/lang';
-	import { t } from '$lib/i18n';
+	import { entrySenses, shownGlosses, unitsOf } from '#lib/entry/entrySenses.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { untrack } from 'svelte';
-	import type { Entry } from '$lib/api/types';
+	import type { Entry } from '#lib/api/types.ts';
 	import { type CardResult, type FlowItem } from '../session/cardFlow';
-	import { loadStrokeData } from '$lib/writing/strokeData';
-	import { suggestWritingGrade, type CharOutcome, maskWritten } from '$lib/exercises/writing';
-	import { parseStrokeData, type CharStrokes } from '$lib/writing/strokes';
-	import { fitPad } from '$lib/writing/padSize';
+	import { loadStrokeData } from '#lib/writing/strokeData.ts';
+	import { suggestWritingGrade, type CharOutcome, maskWritten } from '#lib/exercises/writing.ts';
+	import { parseStrokeData, type CharStrokes } from '#lib/writing/strokes.ts';
+	import { fitPad } from '#lib/writing/padSize.ts';
 	import WritingPad from './WritingPad.svelte';
-	import Button from '$lib/ui/Button.svelte';
+	import Button from '#lib/ui/Button.svelte';
 	import AnswerAids from '../face/AnswerAids.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
@@ -18,7 +18,7 @@
 	import HintControl from '../face/HintControl.svelte';
 	import HintShown from '../face/HintShown.svelte';
 	import { usePrimary } from '../face/cardFace.svelte';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	interface Props {
@@ -252,13 +252,21 @@
 {/if}
 
 <style>
+	/* The pad needs the height (#285): on a writing face the prompt drops the face's extra breathing room. */
+	:global(.fc:has(.pad-wrap)) > :global(.face-prompt.face-prompt) {
+		padding-block: 0;
+	}
 	.written {
 		letter-spacing: 0.05em;
+	}
+	/* The masked word is a placeholder, not the headword: it stays at the former size so the pad keeps the height. */
+	.fp-word.written.written {
+		font-size: calc(var(--font-size-xxl) * 1.625 * min(var(--study-scale, 1), 1.5));
 	}
 
 	.dots {
 		display: flex;
-		gap: 0.375rem;
+		gap: calc(var(--space-1) * 1.5);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -288,7 +296,7 @@
 
 	.dot.revealed {
 		background: transparent;
-		border: 1.5px solid var(--bad);
+		border: var(--outline-width) solid var(--bad);
 	}
 
 	.pad-wrap {
@@ -344,8 +352,6 @@
 		margin: 0;
 		color: var(--readable-bad);
 		font-weight: var(--weight-strong);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
 	}
 
 	@media (forced-colors: active) {

@@ -49,6 +49,7 @@ var packTables = []packTable{
 	{pack.TypeComponents, "component_parts", `SELECT pack_id, COUNT(*) FROM component_parts GROUP BY 1`, false},
 	{pack.TypeStrokes, "strokes", `SELECT pack_id, COUNT(*) FROM strokes GROUP BY 1`, false},
 	{pack.TypeOrigins, "origins", `SELECT pack_id, COUNT(*) FROM origins GROUP BY 1`, false},
+	{pack.TypePitch, "pitch_accents", `SELECT pack_id, COUNT(*) FROM pitch_accents GROUP BY 1`, false},
 	{pack.TypeImages, "image_map", `SELECT pack_id, COUNT(*) FROM image_map GROUP BY 1`, false},
 	{pack.TypeImages, "image_pictures", `SELECT pack_id, COUNT(*) FROM image_pictures GROUP BY 1`, false},
 	{pack.TypeTheme, "themes", `SELECT pack_id, COUNT(*) FROM themes GROUP BY 1`, false},
@@ -64,6 +65,7 @@ var lexiconTables = []string{"entries", "forms", "readings", "entry_links"}
 // registry, the schema's bookkeeping and the tables of no one user.
 var serverTables = []string{
 	"ai_custom_providers", "auth_audit", "auth_settings", "invites", "languages", "offsite_backup_runs", "offsite_backup_settings", "package_files", "packages",
+	"offline_dictionary_files", // #455: the offline dictionary files per subject and revision; no user column
 	"push_vapid", "schema_migrations", "server_meta", "smtp_settings", "update_settings", "update_attempts",
 	// #320: announcements, their translations and audiences; dismissals are user data
 	"announcements", "announcement_texts", "announcement_groups",

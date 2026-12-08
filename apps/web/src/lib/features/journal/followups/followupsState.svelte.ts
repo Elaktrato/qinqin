@@ -5,8 +5,8 @@
 // typed, and a retry reuses the turn id), and the busy and error state.
 // Logic: followups.ts; routes: api.ts.
 
-import { t } from '$lib/i18n';
-import { ApiError } from '$lib/api/client';
+import { t } from '#lib/i18n/index.ts';
+import { ApiError } from '#lib/api/client.ts';
 import { aiErrorView } from '../aiErrors';
 import type { PollOptions } from '../reviewPoll';
 import { runAsk, type AskBody } from './api';

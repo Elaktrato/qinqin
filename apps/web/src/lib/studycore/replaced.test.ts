@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { StudyEvent } from '$lib/events';
+import type { StudyEvent } from '#lib/events/index.ts';
 import fixture from '../../../../../docs/contracts/events/review-replace.json';
 import { DEFAULT_W } from './fsrsParams';
 import { liveReviews } from './replaced';

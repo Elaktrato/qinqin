@@ -1,7 +1,7 @@
 // The Sign-ups section (#321): the rows of the waiting sign-ups and the sentences around a decision.
-import type { RegistrationRequest } from '$lib/api/registrations';
-import { t } from '$lib/i18n';
-import { formatDate } from '$lib/i18n/format';
+import type { RegistrationRequest } from '#lib/api/registrations.ts';
+import { t } from '#lib/i18n/index.ts';
+import { formatDate } from '#lib/i18n/format.ts';
 
 export interface RegistrationRow {
 	id: number;

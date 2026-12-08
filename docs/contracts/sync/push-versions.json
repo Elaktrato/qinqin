@@ -1,0 +1,541 @@
+{
+ "version": 1,
+ "rule": "sync/push-versions",
+ "_doc": "The version-checked push (contract 159, #455): POST /api/sync/push may carry baseVersions, one condition per typed row: {collection, workspaceId, id, version}, version the `version` of the server's row the client based the item on (as its pull shipped it, tombstone included), or null when the client read no row. A typed row with a condition applies only while the stored row is still that version (null: still absent); otherwise it is skipped and named in `skipped`, and the client reads, merges and pushes again. A row without a condition (an older client) keeps last write wins alone. The condition only adds to last write wins: a newer stored edit still skips the row, and a live write equal to the stored live row is still accepted unchanged. Each case runs on a fresh server, user alice with workspace $ws: `stored` is the card c-vocab-1201 stored first at that version (editedAt its stored edit time, deleted a tombstone; null none), `push` the card pushed with those deckIds (the rest is `card`), `condition` its baseVersions entry (absent: none sent). expect.skipped: the answer names the row in `skipped` (else dataAccepted 1); expect.row: the stored card afterwards (null: none). `invalid`: bodies refused whole with 400 bad_request (Go: sync.ErrInvalid with that text prefix), nothing applied; the web stand-in does not model them. `race`: the same-second case end to end: the client's pull shows no card, another device's add with `between` lands after it in the same second, the client's push of `queued` with its condition is skipped, the read again shows the other device's card, the merge (deckIds the server's first, then the queued ones it lacks) is pushed and lands. Read by server/internal/sync contract_versions_test.go (Push and HTTP), apps/web/src/lib/testing/studyServer.contract.test.ts (the test server follows the same rule) and lib/studycore/offlineWrites.test.ts (the flush end to end).",
+ "card": {
+  "id": "c-vocab-1201",
+  "kind": "vocab",
+  "entryId": 1201,
+  "written": null,
+  "entryKind": null,
+  "sentenceId": null,
+  "skipKinds": [],
+  "createdAt": "2026-12-06T20:00:00.000Z",
+  "extra": {}
+ },
+ "cases": [
+  {
+   "name": "the row is still the version the client read: applied, the version bumped",
+   "stored": {
+    "version": 4,
+    "deckIds": [
+     "d2"
+    ],
+    "editedAt": "2026-12-07T12:00:00Z",
+    "deleted": false
+   },
+   "push": {
+    "deckIds": [
+     "d2",
+     "d1"
+    ],
+    "updatedAt": "2026-12-07T12:00:00.500Z",
+    "deleted": false
+   },
+   "condition": {
+    "version": 4
+   },
+   "expect": {
+    "skipped": false,
+    "row": {
+     "version": 5,
+     "deckIds": [
+      "d2",
+      "d1"
+     ],
+     "deleted": false
+    }
+   }
+  },
+  {
+   "name": "another device wrote the row after the client's read, in the same second: skipped, its write kept",
+   "stored": {
+    "version": 5,
+    "deckIds": [
+     "d3"
+    ],
+    "editedAt": "2026-12-07T12:00:00Z",
+    "deleted": false
+   },
+   "push": {
+    "deckIds": [
+     "d2",
+     "d1"
+    ],
+    "updatedAt": "2026-12-07T12:00:00.500Z",
+    "deleted": false
+   },
+   "condition": {
+    "version": 4
+   },
+   "expect": {
+    "skipped": true,
+    "row": {
+     "version": 5,
+     "deckIds": [
+      "d3"
+     ],
+     "deleted": false
+    }
+   }
+  },
+  {
+   "name": "an old client sends no condition: last write wins as before, the same-second write is overwritten",
+   "stored": {
+    "version": 5,
+    "deckIds": [
+     "d3"
+    ],
+    "editedAt": "2026-12-07T12:00:00Z",
+    "deleted": false
+   },
+   "push": {
+    "deckIds": [
+     "d2",
+     "d1"
+    ],
+    "updatedAt": "2026-12-07T12:00:00.500Z",
+    "deleted": false
+   },
+   "expect": {
+    "skipped": false,
+    "row": {
+     "version": 6,
+     "deckIds": [
+      "d2",
+      "d1"
+     ],
+     "deleted": false
+    }
+   }
+  },
+  {
+   "name": "the client read no row and there is still none: applied as version 1",
+   "stored": null,
+   "push": {
+    "deckIds": [
+     "d1"
+    ],
+    "updatedAt": "2026-12-07T12:00:00.500Z",
+    "deleted": false
+   },
+   "condition": {
+    "version": null
+   },
+   "expect": {
+    "skipped": false,
+    "row": {
+     "version": 1,
+     "deckIds": [
+      "d1"
+     ],
+     "deleted": false
+    }
+   }
+  },
+  {
+   "name": "the client read no row, another device added it since: skipped",
+   "stored": {
+    "version": 1,
+    "deckIds": [
+     "d3"
+    ],
+    "editedAt": "2026-12-07T12:00:00Z",
+    "deleted": false
+   },
+   "push": {
+    "deckIds": [
+     "d1"
+    ],
+    "updatedAt": "2026-12-07T12:00:00.500Z",
+    "deleted": false
+   },
+   "condition": {
+    "version": null
+   },
+   "expect": {
+    "skipped": true,
+    "row": {
+     "version": 1,
+     "deckIds": [
+      "d3"
+     ],
+     "deleted": false
+    }
+   }
+  },
+  {
+   "name": "the client read a row the server no longer holds: skipped",
+   "stored": null,
+   "push": {
+    "deckIds": [
+     "d1"
+    ],
+    "updatedAt": "2026-12-07T12:00:00.500Z",
+    "deleted": false
+   },
+   "condition": {
+    "version": 3
+   },
+   "expect": {
+    "skipped": true,
+    "row": null
+   }
+  },
+  {
+   "name": "the version matches but the stored edit is newer: last write wins still skips it",
+   "stored": {
+    "version": 4,
+    "deckIds": [
+     "d2"
+    ],
+    "editedAt": "2026-12-07T12:00:05Z",
+    "deleted": false
+   },
+   "push": {
+    "deckIds": [
+     "d1"
+    ],
+    "updatedAt": "2026-12-07T12:00:00.500Z",
+    "deleted": false
+   },
+   "condition": {
+    "version": 4
+   },
+   "expect": {
+    "skipped": true,
+    "row": {
+     "version": 4,
+     "deckIds": [
+      "d2"
+     ],
+     "deleted": false
+    }
+   }
+  },
+  {
+   "name": "a deletion of the version read: tombstoned",
+   "stored": {
+    "version": 4,
+    "deckIds": [
+     "d2"
+    ],
+    "editedAt": "2026-12-07T12:00:00Z",
+    "deleted": false
+   },
+   "push": {
+    "deckIds": [
+     "d2"
+    ],
+    "updatedAt": "2026-12-07T12:00:00.500Z",
+    "deleted": true
+   },
+   "condition": {
+    "version": 4
+   },
+   "expect": {
+    "skipped": false,
+    "row": {
+     "version": 5,
+     "deckIds": [
+      "d2"
+     ],
+     "deleted": true
+    }
+   }
+  },
+  {
+   "name": "a deletion after another device's write: skipped",
+   "stored": {
+    "version": 5,
+    "deckIds": [
+     "d3"
+    ],
+    "editedAt": "2026-12-07T12:00:00Z",
+    "deleted": false
+   },
+   "push": {
+    "deckIds": [
+     "d2"
+    ],
+    "updatedAt": "2026-12-07T12:00:00.500Z",
+    "deleted": true
+   },
+   "condition": {
+    "version": 4
+   },
+   "expect": {
+    "skipped": true,
+    "row": {
+     "version": 5,
+     "deckIds": [
+      "d3"
+     ],
+     "deleted": false
+    }
+   }
+  },
+  {
+   "name": "a tombstone read is a row: an add on its version brings the card back",
+   "stored": {
+    "version": 3,
+    "deckIds": [
+     "d2"
+    ],
+    "editedAt": "2026-12-07T12:00:00Z",
+    "deleted": true
+   },
+   "push": {
+    "deckIds": [
+     "d1"
+    ],
+    "updatedAt": "2026-12-07T12:00:00.500Z",
+    "deleted": false
+   },
+   "condition": {
+    "version": 3
+   },
+   "expect": {
+    "skipped": false,
+    "row": {
+     "version": 4,
+     "deckIds": [
+      "d1"
+     ],
+     "deleted": false
+    }
+   }
+  }
+ ],
+ "invalid": [
+  {
+   "name": "a negative version",
+   "body": {
+    "cards": [
+     {
+      "id": "c-vocab-1201",
+      "kind": "vocab",
+      "entryId": 1201,
+      "written": null,
+      "entryKind": null,
+      "sentenceId": null,
+      "skipKinds": [],
+      "createdAt": "2026-12-06T20:00:00.000Z",
+      "extra": {},
+      "deckIds": [
+       "d1"
+      ],
+      "workspaceId": "$ws",
+      "updatedAt": "2026-12-07T12:00:00.500Z"
+     }
+    ],
+    "baseVersions": [
+     {
+      "collection": "cards",
+      "workspaceId": "$ws",
+      "id": "c-vocab-1201",
+      "version": -1
+     }
+    ]
+   },
+   "expect": {
+    "textPrefix": "sync: invalid: baseVersions 0:"
+   }
+  },
+  {
+   "name": "a version that is not an integer",
+   "body": {
+    "cards": [
+     {
+      "id": "c-vocab-1201",
+      "kind": "vocab",
+      "entryId": 1201,
+      "written": null,
+      "entryKind": null,
+      "sentenceId": null,
+      "skipKinds": [],
+      "createdAt": "2026-12-06T20:00:00.000Z",
+      "extra": {},
+      "deckIds": [
+       "d1"
+      ],
+      "workspaceId": "$ws",
+      "updatedAt": "2026-12-07T12:00:00.500Z"
+     }
+    ],
+    "baseVersions": [
+     {
+      "collection": "cards",
+      "workspaceId": "$ws",
+      "id": "c-vocab-1201",
+      "version": 1.5
+     }
+    ]
+   },
+   "expect": {
+    "textPrefix": "sync: invalid: baseVersions 0:"
+   }
+  },
+  {
+   "name": "no version member (null is the explicit 'no row')",
+   "body": {
+    "cards": [
+     {
+      "id": "c-vocab-1201",
+      "kind": "vocab",
+      "entryId": 1201,
+      "written": null,
+      "entryKind": null,
+      "sentenceId": null,
+      "skipKinds": [],
+      "createdAt": "2026-12-06T20:00:00.000Z",
+      "extra": {},
+      "deckIds": [
+       "d1"
+      ],
+      "workspaceId": "$ws",
+      "updatedAt": "2026-12-07T12:00:00.500Z"
+     }
+    ],
+    "baseVersions": [
+     {
+      "collection": "cards",
+      "workspaceId": "$ws",
+      "id": "c-vocab-1201"
+     }
+    ]
+   },
+   "expect": {
+    "textPrefix": "sync: invalid: baseVersions 0:"
+   }
+  },
+  {
+   "name": "a keyed row: the condition is for typed rows only",
+   "body": {
+    "cards": [
+     {
+      "id": "c-vocab-1201",
+      "kind": "vocab",
+      "entryId": 1201,
+      "written": null,
+      "entryKind": null,
+      "sentenceId": null,
+      "skipKinds": [],
+      "createdAt": "2026-12-06T20:00:00.000Z",
+      "extra": {},
+      "deckIds": [
+       "d1"
+      ],
+      "workspaceId": "$ws",
+      "updatedAt": "2026-12-07T12:00:00.500Z"
+     }
+    ],
+    "baseVersions": [
+     {
+      "collection": "rows",
+      "workspaceId": "$ws",
+      "id": "notecfg",
+      "version": 1
+     }
+    ]
+   },
+   "expect": {
+    "textPrefix": "sync: invalid: baseVersions 0:"
+   }
+  },
+  {
+   "name": "a condition that names no row of the push",
+   "body": {
+    "cards": [
+     {
+      "id": "c-vocab-1201",
+      "kind": "vocab",
+      "entryId": 1201,
+      "written": null,
+      "entryKind": null,
+      "sentenceId": null,
+      "skipKinds": [],
+      "createdAt": "2026-12-06T20:00:00.000Z",
+      "extra": {},
+      "deckIds": [
+       "d1"
+      ],
+      "workspaceId": "$ws",
+      "updatedAt": "2026-12-07T12:00:00.500Z"
+     }
+    ],
+    "baseVersions": [
+     {
+      "collection": "cards",
+      "workspaceId": "$ws",
+      "id": "c-vocab-9",
+      "version": 1
+     }
+    ]
+   },
+   "expect": {
+    "textPrefix": "sync: invalid: baseVersions 0:"
+   }
+  },
+  {
+   "name": "two conditions for one row",
+   "body": {
+    "cards": [
+     {
+      "id": "c-vocab-1201",
+      "kind": "vocab",
+      "entryId": 1201,
+      "written": null,
+      "entryKind": null,
+      "sentenceId": null,
+      "skipKinds": [],
+      "createdAt": "2026-12-06T20:00:00.000Z",
+      "extra": {},
+      "deckIds": [
+       "d1"
+      ],
+      "workspaceId": "$ws",
+      "updatedAt": "2026-12-07T12:00:00.500Z"
+     }
+    ],
+    "baseVersions": [
+     {
+      "collection": "cards",
+      "workspaceId": "$ws",
+      "id": "c-vocab-1201",
+      "version": 1
+     },
+     {
+      "collection": "cards",
+      "workspaceId": "$ws",
+      "id": "c-vocab-1201",
+      "version": 2
+     }
+    ]
+   },
+   "expect": {
+    "textPrefix": "sync: invalid: baseVersions 1:"
+   }
+  }
+ ],
+ "race": {
+  "queued": {
+   "deckIds": [
+    "d1"
+   ]
+  },
+  "between": {
+   "deckIds": [
+    "d3"
+   ]
+  },
+  "expect": {
+   "pushes": 2,
+   "deckIds": [
+    "d3",
+    "d1"
+   ],
+   "version": 2
+  }
+ }
+}

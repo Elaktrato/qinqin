@@ -10,6 +10,7 @@ import (
 	"sort"
 	"strings"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
 )
 
@@ -116,14 +117,14 @@ func Import(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) (Result, error) {
 		return Result{}, fmt.Errorf("import grammar %s: %w", m.ID, err)
 	}
 
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return Result{}, fmt.Errorf("import grammar %s: %w", m.ID, err)
 	}
 	defer tx.Rollback()
 	stamp := pack.Now()
 
-	packRow, err := upsertPack(ctx, tx, m, string(levelsJSON), stamp)
+	packRow, err := upsertPack(ctx, tx.Tx, m, string(levelsJSON), stamp)
 	if err != nil {
 		return Result{}, err
 	}
@@ -203,7 +204,7 @@ func Import(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) (Result, error) {
 // lessons in one transaction; a reinstall revives both (see Import). An
 // unknown or already uninstalled pack returns ErrNotFound.
 func Uninstall(ctx context.Context, sqlDB *sql.DB, packID string) error {
-	tx, err := pack.BeginWrite(ctx, sqlDB)
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return fmt.Errorf("uninstall grammar pack %s: %w", packID, err)
 	}

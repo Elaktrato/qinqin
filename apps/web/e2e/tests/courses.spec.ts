@@ -35,7 +35,8 @@ async function answerTest(page: Page, right: boolean): Promise<void> {
 async function switchToChinese(page: Page): Promise<void> {
 	await page.goto('/search');
 	await page.getByRole('button', { name: 'Workspace: Japanese' }).click();
-	await page.getByRole('menuitemradio', { name: 'Chinese' }).click();
+	// On the phone the flag opens the workspace switcher sheet (#356).
+	await page.getByRole('dialog', { name: 'Workspaces' }).getByRole('button', { name: /^Chinese/ }).click();
 	await expect(page.getByRole('button', { name: 'Workspace: Chinese' })).toBeVisible();
 }
 
@@ -50,6 +51,11 @@ test('a learner finishes the first word lesson of the course and the path moves 
 	await expect(page).toHaveURL(/\/courses\/play\/e2e-zh-course\/first\/words-1$/);
 	// Full screen: no bottom bar.
 	await expect(page.getByRole('navigation', { name: 'Main' })).toHaveCount(0);
+	// The lesson's start page (#360): its words and parts, then Start lesson.
+	await expect(page.getByRole('heading', { level: 1, name: 'New words 1' })).toBeVisible();
+	await expect(page.getByRole('region', { name: "You'll learn" })).toBeVisible();
+	await expectNoSidewaysScroll(page, 'the lesson start');
+	await page.getByRole('button', { name: 'Start lesson' }).click();
 	await expect(page.getByRole('progressbar', { name: 'Lesson progress' })).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the lesson player');
 
@@ -77,7 +83,8 @@ test('a learner finishes the first word lesson of the course and the path moves 
 	// The words are cards in the course's deck.
 	// In the app (the session holds the rows it wrote; a reload within the same second could miss them, the pull's
 	// round cut).
-	await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Decks' }).click();
+	await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Study' }).click();
+	await page.getByRole('list', { name: 'Ways to study' }).getByRole('link', { name: 'Decks' }).click();
 	await expect(page.getByRole('link', { name: /End-to-end course/ }).first()).toBeVisible();
 });
 
@@ -91,16 +98,15 @@ test('a learner who knows some finds their place through the section exams (#224
 	await expectNoSidewaysScroll(page, 'a placement exam');
 
 	await answerTest(page, true);
-	await expect(page.getByRole('heading', { level: 1, name: 'Passed' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: /^Passed/ })).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the placement summary');
 	await expect(page.getByRole('link', { name: 'Next: the Level 2 exam' })).toBeVisible();
-	await page.getByRole('button', { name: 'Start here' }).click();
+	await page.getByRole('button', { name: /^Start at .+ instead$/ }).click();
 
 	// Back on the roadmap: level 1 is skipped (its words marked known), the learner starts in level 2.
 	await expect(page).toHaveURL(/\/courses$/);
 	await expect(page.getByRole('link', { name: 'Continue: New words 1' })).toHaveAttribute('href', '/courses/play/e2e-zh-course/second/words-1');
-	const first = page.getByRole('heading', { level: 3, name: 'First words' }).locator('xpath=ancestor::li[1]');
-	await expect(first.getByText('Skipped')).toBeVisible();
+	await expect(page.getByRole('button', { name: /^First words/ })).toContainText('Skipped');
 	await expect(page.getByRole('link', { name: 'Already know some? Find your place' })).toHaveCount(0);
 });
 
@@ -109,7 +115,7 @@ test('a failed unit test shows what to review, keeps progress and can be taken a
 	await page.goto('/courses/play/e2e-zh-course/first/test');
 	await expect(page.locator('.question')).toBeVisible();
 	await answerTest(page, false);
-	await expect(page.getByRole('heading', { level: 1, name: 'Not passed yet' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: /^Not passed yet/ })).toBeVisible();
 	await expect(page.getByText('You need 80 % to pass. Try again whenever you are ready.')).toBeVisible();
 	await expect(page.getByText(/Your progress is kept/)).toBeVisible();
 	const review = page.getByRole('region', { name: 'What to review' });
@@ -119,8 +125,7 @@ test('a failed unit test shows what to review, keeps progress and can be taken a
 	await page.getByRole('button', { name: 'Try again' }).click();
 	await expect(page.locator('.question')).toBeVisible();
 	await answerTest(page, true);
-	await expect(page.getByRole('heading', { level: 1, name: 'Passed' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: /^Passed/ })).toBeVisible();
 	await page.getByRole('link', { name: 'Back to the course' }).click();
-	const first = page.getByRole('heading', { level: 3, name: 'First words' }).locator('xpath=ancestor::li[1]');
-	await expect(first.getByText('Skipped')).toBeVisible();
+	await expect(page.getByRole('button', { name: /^First words/ })).toContainText('Skipped');
 });

@@ -1,6 +1,6 @@
 // Pure logic of Settings -> Admin -> Updates.
-import { t } from '$lib/i18n';
-import type { UpdateError, UpdateStatus } from '$lib/api/adminUpdate';
+import { t } from '#lib/i18n/index.ts';
+import type { UpdateError, UpdateStatus } from '#lib/api/adminUpdate.ts';
 
 /** The release page link is shown only for a GitHub URL (the server checks it too). */
 export function safeReleaseUrl(url: string): string | null {

@@ -4,7 +4,6 @@ import (
 	"context"
 	crand "crypto/rand"
 	"database/sql"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -29,6 +28,7 @@ import (
 	"qinqin/internal/lang"
 	"qinqin/internal/library"
 	"qinqin/internal/permissions"
+	"qinqin/internal/randx"
 	"qinqin/internal/storage"
 	"qinqin/internal/study"
 	"qinqin/internal/study/rows"
@@ -204,12 +204,6 @@ func SweepSafetyExports(dataDir string, _ time.Duration, now time.Time) {
 	}
 }
 
-func randHex() string {
-	var b [8]byte
-	crand.Read(b[:])
-	return hex.EncodeToString(b[:])
-}
-
 // Restore replaces ALL of the user's data with the archive's, in one
 // transaction. Order: plan (nothing written), safety export, book files into
 // a staging directory, then under the users lock one transaction (guarded
@@ -231,7 +225,7 @@ func Restore(ctx context.Context, d RestoreDeps, userID, keepSessionID int64, a 
 	}
 	uid := strconv.FormatInt(userID, 10)
 	userBooks := filepath.Join(d.DataDir, "books", uid)
-	stage := filepath.Join(userBooks, ".restore-"+randHex())
+	stage := filepath.Join(userBooks, ".restore-"+randx.Hex(8))
 	cleanStage := func() { os.RemoveAll(stage) }
 
 	var oldBooks []int64

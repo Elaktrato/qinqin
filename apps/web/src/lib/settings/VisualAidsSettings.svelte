@@ -1,17 +1,19 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { useSession } from '$lib/context/context';
-	import { readingLang, studyLang } from '$lib/i18n/lang';
-	import GrammarDiagram from '$lib/aids/GrammarDiagram.svelte';
-	import ToneText from '$lib/aids/ToneText.svelte';
-	import type { DiagramPart } from '$lib/aids/diagrams';
-	import WordMap from '$lib/aids/WordMap.svelte';
-	import type { MapBranch } from '$lib/aids/wordMap';
-	import { AID_KEYS, readVisualAids, visualAidPatch, type AidKey } from '$lib/aids/visualAids';
-	import Section from '$lib/ui/Section.svelte';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
+	import GrammarDiagram from '#lib/aids/GrammarDiagram.svelte';
+	import PitchAccentLine from '#lib/aids/PitchAccentLine.svelte';
+	import type { ReadingPitch } from '#lib/pitch/answer.ts';
+	import ToneText from '#lib/aids/ToneText.svelte';
+	import type { DiagramPart } from '#lib/aids/diagrams.ts';
+	import WordMap from '#lib/aids/WordMap.svelte';
+	import type { MapBranch } from '#lib/aids/wordMap.ts';
+	import { AID_KEYS, readVisualAids, visualAidPatch, type AidKey } from '#lib/aids/visualAids.ts';
+	import Section from '#lib/ui/Section.svelte';
 
-	// Settings > Study > Visual aids (#212, #276): one switch per aid, with a preview. Stored in the workspace's
+	// Settings > Study > Visual aids (#212, #276, #281): one switch per aid, with a preview. Stored in the workspace's
 	// settings (synced and part of a backup); the rules are in lib/aids/visualAids.ts.
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);
@@ -25,7 +27,8 @@
 		toneContour: t('settings.aids.toneContour'),
 		anatomy: t('settings.aids.anatomy'),
 		grammarDiagrams: t('settings.aids.grammarDiagrams'),
-		wordMaps: t('settings.aids.wordMaps')
+		wordMaps: t('settings.aids.wordMaps'),
+		pitchAccent: t('settings.aids.pitchAccent')
 	};
 	const NOTES: Record<AidKey, string> = {
 		pictures: t('settings.aids.picturesNote'),
@@ -33,7 +36,8 @@
 		toneContour: t('settings.aids.toneContourNote'),
 		anatomy: t('settings.aids.anatomyNote'),
 		grammarDiagrams: t('settings.aids.grammarDiagramsNote'),
-		wordMaps: t('settings.aids.wordMapsNote')
+		wordMaps: t('settings.aids.wordMapsNote'),
+		pitchAccent: t('settings.aids.pitchAccentNote')
 	};
 
 	// The diagram preview: a first-level sentence (zh-grammar, hsk1-modal-verbs-3).
@@ -48,6 +52,14 @@
 	const PREVIEW_MAP: MapBranch[] = [
 		{ kind: 'compounds', groups: [{ char: '好', words: [{ text: '你好', gloss: 'hello' }, { text: '好人', gloss: 'good person' }] }] },
 		{ kind: 'opposites', groups: [{ char: null, words: [{ text: '坏', gloss: 'bad' }] }] }
+	];
+
+	// The pitch-accent preview (#281): はし with the drop at its end (odaka) beside さくら, whose line runs on to the
+	// particle (heiban); drawn whatever the switch says, without a credit (no pack's data).
+	const PREVIEW_SOURCE = { packId: 'preview', name: '', license: '' };
+	const PREVIEW_PITCH: ReadingPitch[] = [
+		{ reading: 'はし', morae: ['は', 'し'], accents: [{ downstep: 2, kind: 'odaka', pattern: 'LHL' }], source: PREVIEW_SOURCE },
+		{ reading: 'さくら', morae: ['さ', 'く', 'ら'], accents: [{ downstep: 0, kind: 'heiban', pattern: 'LHHH' }], source: PREVIEW_SOURCE }
 	];
 
 	async function change(key: AidKey, on: boolean): Promise<void> {
@@ -93,6 +105,10 @@
 				{:else if key === 'grammarDiagrams'}
 					<div class="preview" role="group" data-testid="diagram-preview" aria-label={t('settings.aids.preview')}>
 						<GrammarDiagram text="我想去中国。" parts={PREVIEW_DIAGRAM} lang={studyLang('zh') ?? 'zh'} force />
+					</div>
+				{:else if key === 'pitchAccent'}
+					<div class="preview" role="group" data-testid="pitch-preview" aria-label={t('settings.aids.preview')}>
+						<PitchAccentLine readings={PREVIEW_PITCH} credit={false} />
 					</div>
 				{:else if key === 'wordMaps'}
 					<div class="preview" role="group" data-testid="word-map-preview" aria-label={t('settings.aids.preview')}>

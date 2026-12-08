@@ -1,7 +1,7 @@
-import { testContext, updateWorkspaces, type TestContext } from '$lib/testing/context';
+import { testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
-import { installedFaces } from '$lib/fonts/hanzi';
+import { installedFaces } from '#lib/fonts/hanzi.ts';
 import ChapterText from './ChapterText.svelte';
 import source from './ChapterText.svelte?raw';
 import { DEFAULT_DISPLAY, type ReaderDisplay } from './displaySettings';

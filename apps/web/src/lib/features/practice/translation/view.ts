@@ -1,8 +1,8 @@
 // What the translation pages show (#307): the Tatoeba credit of a prompt as the entry page shows a sentence's, the
 // level and source names, and the answer field's gate. Pure, so the components stay thin.
 
-import { t } from '$lib/i18n';
-import type { SentenceCredit } from '$lib/api/types';
+import { t } from '#lib/i18n/index.ts';
+import type { SentenceCredit } from '#lib/api/types.ts';
 import { ANSWER_RUNES, type PromptCredit, type PromptSource } from './exercise';
 
 export const TATOEBA_SENTENCE_URL = 'https://tatoeba.org/en/sentences/show/';

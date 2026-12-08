@@ -1,7 +1,7 @@
 <script lang="ts">
 	// The sample drill's question (a test harness): the item, then Right or Wrong; after the answer, which one it was.
-	import { t } from '$lib/i18n';
-	import { Button } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button } from '#lib/ui/index.ts';
 	import type { DrillQuestionProps } from '../types';
 
 	let { item, answered, onAnswer }: DrillQuestionProps = $props();

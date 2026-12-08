@@ -1,6 +1,6 @@
 import fx from '../../../../../docs/contracts/activity-feed/api.json';
 import { describe, expect, it } from 'vitest';
-import type { FeedItem, FeedKinds } from '$lib/api/activityFeed';
+import type { FeedItem, FeedKinds } from '#lib/api/activityFeed.ts';
 import { FEED_KINDS, itemMessage, titleIn, visibleItems } from './feed';
 
 // docs/contracts/activity-feed/api.json (compared with a live server by contract_activity_test.go).

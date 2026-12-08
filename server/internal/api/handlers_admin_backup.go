@@ -17,18 +17,13 @@ import (
 // holds password hashes, hashed session tokens and sealed secrets, so it
 // asks for the administrator's own password like every destructive admin
 // action. The answer is a 60 s single-use ticket URL.
-func (s *server) handleAdminBackupStart(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handleAdminBackupStart(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	var req struct {
-		CurrentPassword     string   `json:"currentPassword"`
-		Code                string   `json:"code"` // authenticator or recovery code, for admins who have one
-		PasskeyConfirmation string   `json:"passkeyConfirmation"`
-		Include             []string `json:"include"`
+		adminProof          // the acting administrator's re-authentication
+		Include    []string `json:"include"`
 	}
-	if !readAccountBodyStrict(w, r, &req) {
+	if !decodeBody(w, r, &req, maxAuthBody, true) {
 		return
 	}
 	inc, err := backup.ParseInclude(req.Include)
@@ -41,7 +36,7 @@ func (s *server) handleAdminBackupStart(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	// The archive holds every password hash: password, and a code from an admin with an authenticator.
-	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
+	if !s.requireAdminReauth(w, r, admin.ID, req.adminProof) {
 		return
 	}
 	if inc.DB {
@@ -58,7 +53,7 @@ func (s *server) handleAdminBackupStart(w http.ResponseWriter, r *http.Request) 
 	writeJSON(w, http.StatusOK, map[string]any{"url": "/api/admin/backup/" + token, "expiresInSeconds": int(ticketTTL.Seconds()), "include": inc.Names()})
 }
 
-func (s *server) writeSpaceError(w http.ResponseWriter, r *http.Request, err error) {
+func (s *adminAPI) writeSpaceError(w http.ResponseWriter, r *http.Request, err error) {
 	if errors.Is(err, backup.ErrInsufficientStorage) {
 		writeError(w, http.StatusInsufficientStorage, "insufficient_storage",
 			"There is not enough free space on the data volume for a snapshot of the database. Free some space and try again.")
@@ -76,7 +71,7 @@ func (b *backupState) isServerRunning() bool {
 // handleAdminBackupDownload serves GET /api/admin/backup/{ticket}: the live
 // ticket (issued to an administrator, who must still be one) is the
 // credential; anything else is a 404. The tar.gz is streamed.
-func (s *server) handleAdminBackupDownload(w http.ResponseWriter, r *http.Request) {
+func (s *adminAPI) handleAdminBackupDownload(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
 	uid, extra, ok := s.tickets.consumeExtra(r.PathValue("ticket"), ticketServerBackup, s.now())
 	notFound := func() {

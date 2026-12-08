@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"log"
@@ -43,7 +42,7 @@ func answerConversationError(w http.ResponseWriter, r *http.Request, err error) 
 }
 
 // handleListConversations serves GET /api/journal/conversations?workspace=.
-func (s *server) handleListConversations(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleListConversations(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -58,12 +57,8 @@ func (s *server) handleListConversations(w http.ResponseWriter, r *http.Request)
 
 // handleStartConversation serves POST /api/journal/conversations?workspace=
 // {topic, level}: 201 with the new conversation; no AI call.
-func (s *server) handleStartConversation(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleStartConversation(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
-	if !ok {
-		return
-	}
-	body, ok := readBody(w, r, maxConversationBody)
 	if !ok {
 		return
 	}
@@ -71,8 +66,7 @@ func (s *server) handleStartConversation(w http.ResponseWriter, r *http.Request)
 		Topic string `json:"topic"`
 		Level string `json:"level"`
 	}
-	if json.Unmarshal(body, &in) != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &in, maxConversationBody, true) {
 		return
 	}
 	c, err := journal.CreateConversation(r.Context(), s.db, userID, ws, journal.NewConversationID(), in.Topic, in.Level)
@@ -84,7 +78,7 @@ func (s *server) handleStartConversation(w http.ResponseWriter, r *http.Request)
 }
 
 // handleGetConversation serves GET /api/journal/conversations/{id}?workspace=.
-func (s *server) handleGetConversation(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleGetConversation(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -98,7 +92,7 @@ func (s *server) handleGetConversation(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleDeleteConversation serves DELETE /api/journal/conversations/{id}?workspace=.
-func (s *server) handleDeleteConversation(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleDeleteConversation(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -149,12 +143,8 @@ func answerTurnError(w http.ResponseWriter, r *http.Request, err error) {
 // call. The conversation the call sends (the history, the next seq) is read
 // again while the turn holds the user's one AI slot, so no other turn of the
 // user can land in between.
-func (s *server) handleConversationTurn(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleConversationTurn(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
-	if !ok {
-		return
-	}
-	body, ok := readBody(w, r, maxTurnBody)
 	if !ok {
 		return
 	}
@@ -162,7 +152,10 @@ func (s *server) handleConversationTurn(w http.ResponseWriter, r *http.Request) 
 		Text   string `json:"text"`
 		TurnID string `json:"turnId"`
 	}
-	if json.Unmarshal(body, &in) != nil || !journal.ValidEntryID(in.TurnID) {
+	if !decodeBody(w, r, &in, maxTurnBody, true) {
+		return
+	}
+	if !journal.ValidEntryID(in.TurnID) {
 		writeError(w, http.StatusBadRequest, "bad_request", "The body must be {text, turnId} with turnId of 1 to 64 letters, digits, '-' or '_'.")
 		return
 	}
@@ -265,12 +258,8 @@ func (s *server) handleConversationTurn(w http.ResponseWriter, r *http.Request) 
 
 // handleSaveConversation serves POST /api/journal/conversations/{id}/save?workspace=
 // {entryId, date}: the conversation becomes a journal entry and is removed.
-func (s *server) handleSaveConversation(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleSaveConversation(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
-	if !ok {
-		return
-	}
-	body, ok := readBody(w, r, maxConversationBody)
 	if !ok {
 		return
 	}
@@ -278,8 +267,7 @@ func (s *server) handleSaveConversation(w http.ResponseWriter, r *http.Request) 
 		EntryID string `json:"entryId"`
 		Date    string `json:"date"`
 	}
-	if json.Unmarshal(body, &in) != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
+	if !decodeBody(w, r, &in, maxConversationBody, true) {
 		return
 	}
 	e, err := journal.SaveConversation(r.Context(), s.db, userID, ws, r.PathValue("id"), in.EntryID, in.Date)

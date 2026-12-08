@@ -1,5 +1,5 @@
-import { testContext, type TestContext } from '$lib/testing/context';
-import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
 import DisplayPanel from './DisplayPanel.svelte';
 import { DEFAULT_DISPLAY, type ReaderDisplay } from './displaySettings';
@@ -53,12 +53,12 @@ describe('DisplayPanel', () => {
 
 	it('shows the script choice for Chinese books and saves it', async () => {
 		mount();
-		expect(screen.queryByRole('combobox', { name: 'Script' })).toBeNull();
+		expect(screen.queryByRole('radiogroup', { name: 'Script' })).toBeNull();
 		cleanup();
 		const { onscript } = mount({}, { script: { value: 'original' } });
-		const select = screen.getByRole('combobox', { name: 'Script' }) as HTMLSelectElement;
-		expect(select.value).toBe('original');
-		await fireEvent.change(select, { target: { value: 'traditional' } });
+		const group = screen.getByRole('radiogroup', { name: 'Script' });
+		expect(within(group).getByRole('radio', { checked: true }).textContent).toBe('Original');
+		await fireEvent.click(within(group).getByRole('radio', { name: 'Traditional' }));
 		expect(onscript).toHaveBeenLastCalledWith('traditional');
 		cleanup();
 		mount({}, { script: { value: 'simplified', error: 'Could not load the converter.' } });
@@ -94,11 +94,11 @@ describe('DisplayPanel', () => {
 		cleanup();
 		mount({ readings: 'never', highlightWords: true, smartThreshold: 80 });
 		await open();
-		expect(screen.getByRole('slider', { name: 'A word counts as known from a memory score of 80' })).toBeTruthy();
+		expect(screen.getByRole('slider', { name: 'Known from score' }).getAttribute('aria-valuetext')).toBe('80');
 		cleanup();
 		const smart = mount({ readings: 'smart', smartThreshold: 80 });
 		await open();
-		const slider = screen.getByRole('slider', { name: 'A word counts as known from a memory score of 80' }) as HTMLInputElement;
+		const slider = screen.getByRole('slider', { name: 'Known from score' }) as HTMLInputElement;
 		expect(slider.min).toBe('10');
 		expect(slider.max).toBe('100');
 		expect(slider.step).toBe('5');
@@ -118,18 +118,18 @@ describe('DisplayPanel', () => {
 		ctx.session.features.set({ list: [], status: 'idle' });
 	});
 
-	it('the highlighting checkbox reports its value, the legend shows when on', async () => {
+	it('the highlighting switch reports its value, the legend shows when on', async () => {
 		const { onchange } = mount({ highlightWords: false });
 		await open();
-		const box = screen.getByRole('checkbox', { name: 'Mark words by how well I know them' }) as HTMLInputElement;
-		expect(box.checked).toBe(false);
+		const box = screen.getByRole('switch', { name: 'Mark words by how well I know them' });
+		expect(box.getAttribute('aria-checked')).toBe('false');
 		expect(screen.queryByText('New: solid underline')).toBeNull();
 		await fireEvent.click(box);
 		expect(onchange).toHaveBeenLastCalledWith({ highlightWords: true });
 		cleanup();
 		mount({ highlightWords: true });
 		await open();
-		expect((screen.getByRole('checkbox', { name: 'Mark words by how well I know them' }) as HTMLInputElement).checked).toBe(true);
+		expect(screen.getByRole('switch', { name: 'Mark words by how well I know them' }).getAttribute('aria-checked')).toBe('true');
 		expect(screen.getByText('New: solid underline')).toBeTruthy();
 		expect(screen.getByText('Learning: dotted underline')).toBeTruthy();
 		expect(screen.getByText(/Known words are not marked/)).toBeTruthy();
@@ -138,11 +138,11 @@ describe('DisplayPanel', () => {
 	it('the Book ruby control is hidden for a book without ruby', async () => {
 		mount({}, { hasBookRuby: false });
 		await open();
-		expect(screen.queryByRole('checkbox', { name: /Book ruby/ })).toBeNull();
+		expect(screen.queryByRole('switch', { name: /Book ruby/ })).toBeNull();
 		cleanup();
 		const { onchange } = mount({ bookRuby: true }, { hasBookRuby: true });
 		await open();
-		await fireEvent.click(screen.getByRole('checkbox', { name: /Book ruby/ }));
+		await fireEvent.click(screen.getByRole('switch', { name: /Book ruby/ }));
 		expect(onchange).toHaveBeenLastCalledWith({ bookRuby: false });
 	});
 
@@ -180,33 +180,32 @@ describe('DisplayPanel', () => {
 describe('DisplayPanel: saved sentences (#279)', () => {
 	it('is off by default and switches the automatic mode', async () => {
 		const { onchange } = mount();
-		const box = screen.getByRole('checkbox', { name: 'Save new sentences of words in study' }) as HTMLInputElement;
-		expect(box.checked).toBe(false);
-		expect(box.getAttribute('aria-describedby')).toBeTruthy();
+		const box = screen.getByRole('switch', { name: /^Save new sentences of words in study/ });
+		expect(box.getAttribute('aria-checked')).toBe('false');
+		expect(box.textContent).toContain('Build the sentence card');
 		await fireEvent.click(box);
 		expect(onchange).toHaveBeenCalledWith({ saveSentences: true });
 	});
 
 	it('shows the stored setting', () => {
 		mount({ saveSentences: true });
-		expect((screen.getByRole('checkbox', { name: 'Save new sentences of words in study' }) as HTMLInputElement).checked).toBe(true);
+		expect(screen.getByRole('switch', { name: /^Save new sentences of words in study/ }).getAttribute('aria-checked')).toBe('true');
 	});
 });
 
 describe('DisplayPanel writing direction (#150)', () => {
 	it('is absent unless the book can be vertical', () => {
 		mount();
-		expect(screen.queryByRole('group', { name: 'Writing direction' })).toBeNull();
+		expect(screen.queryByRole('radiogroup', { name: 'Writing direction' })).toBeNull();
 	});
 
 	it('shows the current direction, reports a choice and says when the book declares vertical', async () => {
 		const onchange = vi.fn();
 		mount({}, { writing: { mode: 'vertical', declared: true, onchange } });
-		const group = screen.getByRole('group', { name: 'Writing direction' });
+		const group = screen.getByRole('radiogroup', { name: 'Writing direction' });
 		expect(group).toBeTruthy();
-		const vertical = screen.getByRole('radio', { name: 'Vertical (top to bottom)' }) as HTMLInputElement;
-		expect(vertical.checked).toBe(true);
-		expect(vertical.getAttribute('aria-describedby')).toBeTruthy();
+		const vertical = screen.getByRole('radio', { name: 'Vertical (top to bottom)' });
+		expect(vertical.getAttribute('aria-checked')).toBe('true');
 		expect(screen.getByText('This book is set vertically.')).toBeTruthy();
 		await fireEvent.click(screen.getByRole('radio', { name: 'Horizontal' }));
 		expect(onchange).toHaveBeenCalledWith('horizontal');
@@ -214,7 +213,7 @@ describe('DisplayPanel writing direction (#150)', () => {
 
 	it('has no hint for a book that does not declare vertical', () => {
 		mount({}, { writing: { mode: 'horizontal', declared: false, onchange: vi.fn() } });
-		expect((screen.getByRole('radio', { name: 'Horizontal' }) as HTMLInputElement).checked).toBe(true);
+		expect(screen.getByRole('radio', { name: 'Horizontal' }).getAttribute('aria-checked')).toBe('true');
 		expect(screen.queryByText('This book is set vertically.')).toBeNull();
 	});
 });

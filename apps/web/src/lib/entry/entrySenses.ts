@@ -3,9 +3,9 @@
 // rule (senseDisplay.ts, docs/contracts/senses), with each unit's sense and
 // dictionary kept. Cards, the entry page and the lookup popup all use it.
 
-import type { Entry } from '$lib/api/types';
-import { t } from '$lib/i18n';
-import { partitionSenses } from '$lib/workspace/dictionaryVisibility';
+import type { Entry } from '#lib/api/types.ts';
+import { t } from '#lib/i18n/index.ts';
+import { partitionSenses } from '#lib/workspace/dictionaryVisibility.ts';
 import { displaySenses, type SenseLike, type SenseMark, type SenseUnit } from './senseDisplay';
 
 /** One sense of an entry with the dictionary that gives it (the answer's SenseGroup). */

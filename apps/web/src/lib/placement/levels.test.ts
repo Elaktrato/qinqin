@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Scheme } from '$lib/api/types';
-import { LevelItemsCache } from '$lib/context/caches';
+import type { Scheme } from '#lib/api/types.ts';
+import { LevelItemsCache } from '#lib/context/caches.ts';
 
-vi.mock('$lib/api/schemes', () => ({ getSchemeEntries: vi.fn() }));
-import { getSchemeEntries } from '$lib/api/schemes';
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemeEntries: vi.fn() }));
+import { getSchemeEntries } from '#lib/api/schemes.ts';
 import { declarableSchemes, loadSchemeLevels } from './levels';
 
 const entry = (id: number, kind = 'word') => ({

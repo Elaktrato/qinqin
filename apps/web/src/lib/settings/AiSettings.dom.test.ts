@@ -1,8 +1,8 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AiStatus, ProviderInfo, ProvidersResponse, StoredKey } from '$lib/api/ai';
+import type { AiStatus, ProviderInfo, ProvidersResponse, StoredKey } from '#lib/api/ai.ts';
 
-vi.mock('$lib/api/ai', () => ({
+vi.mock('#lib/api/ai.ts', () => ({
 	getAiStatus: vi.fn(),
 	getAiProviders: vi.fn(),
 	saveAiKey: vi.fn(),
@@ -15,9 +15,9 @@ vi.mock('$lib/api/ai', () => ({
 	deleteCustomProvider: vi.fn()
 }));
 
-import * as ai from '$lib/api/ai';
-import { ApiError } from '$lib/api/client';
-import { primaryActions } from '$lib/ui/testing/primary';
+import * as ai from '#lib/api/ai.ts';
+import { ApiError } from '#lib/api/client.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import AiSettings from './AiSettings.svelte';
 
 const m = vi.mocked(ai);
@@ -124,25 +124,18 @@ describe('Settings → AI key field and progress', () => {
 		await waitFor(() => expect(screen.getByRole('status').textContent).toContain('works'));
 	});
 
-	it('a failed reload after a successful endpoint creation is not reported as a failure', async () => {
-		setup(configured, providers({ canManageCustom: true }));
-		await fireEvent.input(await screen.findByLabelText('Name'), { target: { value: 'Local' } });
-		await fireEvent.input(screen.getByLabelText('Base URL'), { target: { value: 'https://llm.example.com/v1' } });
-		await fireEvent.input(screen.getByLabelText('Default model'), { target: { value: 'llama3' } });
-		m.createCustomProvider.mockResolvedValue(CUSTOM);
-		m.getAiProviders.mockRejectedValue(new Error('offline'));
-		await fireEvent.click(screen.getByRole('button', { name: 'Add endpoint' }));
-		await waitFor(() => expect(m.createCustomProvider).toHaveBeenCalled());
-		await waitFor(() => expect(m.getAiProviders).toHaveBeenCalledTimes(2));
-		await waitFor(() => expect(screen.getByText(/Endpoint added/)).toBeTruthy());
-		expect(screen.queryByText(/Something went wrong/)).toBeNull();
-		expect(screen.getByText(/could not refresh the list/i)).toBeTruthy();
-		// The add form was reset: the endpoint exists.
-		expect((screen.getByLabelText('Name') as HTMLInputElement).value).toBe('');
-	});
 });
 
 describe('Settings → AI', () => {
+	it('links an administrator to the shared endpoints in Server admin (#367)', async () => {
+		setup(configured);
+		await screen.findByRole('list', { name: 'Your providers' });
+		expect(screen.queryByRole('link', { name: 'Custom endpoints' })).toBeNull();
+		cleanup();
+		setup(configured, providers({ canManageCustom: true }));
+		expect((await screen.findByRole('link', { name: 'Custom endpoints' })).getAttribute('href')).toBe('/settings?tab=admin&section=ai');
+	});
+
 	it('renders configured rows with Active first', async () => {
 		setup(status({ ...configured, active: active('openai', 'OpenAI', 'gpt-6-astra') }));
 		await screen.findByRole('list', { name: 'Your providers' });
@@ -152,7 +145,7 @@ describe('Settings → AI', () => {
 		expect(within(r[0]).getByText('Active')).toBeTruthy();
 		expect(within(r[1]).queryByText('Active')).toBeNull();
 		expect(within(r[0]).getByText('Reads photos')).toBeTruthy();
-		expect(within(r[0]).getByText('GPT-6 Astra')).toBeTruthy();
+		expect(within(r[0]).getByText(/GPT-6 Astra/)).toBeTruthy();
 	});
 
 	it('adding a key calls saveAiKey with the selected provider and clears the field', async () => {
@@ -227,55 +220,17 @@ describe('Settings → AI', () => {
 		await screen.findByRole('list', { name: 'Your providers' });
 		const remove = within(rows()[1]).getByRole('button', { name: /Remove OpenAI key/ });
 		await fireEvent.click(remove);
-		const group = within(rows()[1]).getByRole('group', { name: /Remove the OpenAI key\?/ });
+		const sheet = await screen.findByRole('dialog', { name: /Remove the OpenAI key\?/ });
 		expect(m.deleteAiKey).not.toHaveBeenCalled();
-		await fireEvent.keyDown(group, { key: 'Escape' });
-		await waitFor(() => expect(within(rows()[1]).queryByRole('group')).toBeNull());
-		expect(document.activeElement).toBe(within(rows()[1]).getByRole('button', { name: /Remove OpenAI key/ }));
+		await fireEvent.keyDown(sheet, { key: 'Escape' });
+		await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+		await waitFor(() => expect(document.activeElement).toBe(within(rows()[1]).getByRole('button', { name: /Remove OpenAI key/ })));
 		await fireEvent.click(within(rows()[1]).getByRole('button', { name: /Remove OpenAI key/ }));
 		m.deleteAiKey.mockResolvedValue(undefined);
 		m.getAiStatus.mockResolvedValue(status({ keys: [key('anthropic', 'claude-opus-5-5')], active: active('anthropic', 'Anthropic', 'claude-opus-5-5'), available: true, reason: '' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Yes, remove' }));
 		await waitFor(() => expect(m.deleteAiKey).toHaveBeenCalledWith('openai'));
 		await waitFor(() => expect(rows()).toHaveLength(1));
-	});
-
-	it('custom endpoint form hidden for non-admins and shown for admins', async () => {
-		setup(configured);
-		await screen.findByRole('list', { name: 'Your providers' });
-		expect(screen.queryByRole('heading', { name: 'Custom endpoints' })).toBeNull();
-		cleanup();
-		setup(configured, providers({ canManageCustom: true }));
-		expect(await screen.findByRole('heading', { name: 'Custom endpoints' })).toBeTruthy();
-		expect(screen.getByLabelText('Base URL')).toBeTruthy();
-	});
-
-	it('endpoint_blocked message is linked to the URL field', async () => {
-		setup(configured, providers({ canManageCustom: true }));
-		await fireEvent.input(await screen.findByLabelText('Name'), { target: { value: 'Local' } });
-		const url = screen.getByLabelText('Base URL') as HTMLInputElement;
-		await fireEvent.input(url, { target: { value: 'http://169.254.169.254/v1' } });
-		await fireEvent.input(screen.getByLabelText('Default model'), { target: { value: 'm' } });
-		m.createCustomProvider.mockRejectedValue(new ApiError(422, JSON.stringify({ error: 'endpoint_blocked', message: 'That address is never allowed.' })));
-		await fireEvent.click(screen.getByRole('button', { name: 'Add endpoint' }));
-		const msg = await screen.findByText('That address is not allowed.');
-		expect(msg.id).toBeTruthy();
-		expect(url.getAttribute('aria-describedby')).toContain(msg.id);
-		expect(url.getAttribute('aria-invalid')).toBe('true');
-	});
-
-	it('creating an endpoint sends the form and reloads', async () => {
-		setup(configured, providers({ canManageCustom: true }));
-		await fireEvent.input(await screen.findByLabelText('Name'), { target: { value: 'Local' } });
-		await fireEvent.input(screen.getByLabelText('Base URL'), { target: { value: 'https://llm.example.com/v1' } });
-		await fireEvent.input(screen.getByLabelText('Default model'), { target: { value: 'llama3' } });
-		await fireEvent.click(screen.getByLabelText('Reads photos'));
-		m.createCustomProvider.mockResolvedValue(CUSTOM);
-		await fireEvent.click(screen.getByRole('button', { name: 'Add endpoint' }));
-		await waitFor(() => expect(m.createCustomProvider).toHaveBeenCalledWith({
-			name: 'Local', baseUrl: 'https://llm.example.com/v1', defaultModel: 'llama3', vision: true, keyRequired: true, structured: 'json_object'
-		}));
-		await waitFor(() => expect(m.getAiProviders).toHaveBeenCalledTimes(2));
 	});
 
 	it('privacy note names the chosen provider and links to the key page', async () => {

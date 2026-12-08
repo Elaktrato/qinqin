@@ -4,8 +4,8 @@
 // "today", so `onContextStale` tells pages when to rebuild it (the learner's
 // midnight, a zone change).
 
-import { addDays } from '$lib/time/studyDay';
-import type { StudyDays } from '$lib/time/studyDays';
+import { addDays } from '#lib/time/studyDay.ts';
+import type { StudyDays } from '#lib/time/studyDays.ts';
 import { contextFor, type LimitRows, type StudyContext } from './studyContext';
 import type { StudyLimits } from './types';
 

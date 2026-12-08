@@ -5,23 +5,25 @@
 	// marks the typed characters against the closest written form. Without any sound the card says so and offers Skip
 	// (the listening card's rule); there is then nothing to transcribe, so no field.
 	import { onMount } from 'svelte';
-	import ReadingTable from '$lib/features/flashcards/cards/ReadingTable.svelte';
-	import PlayButton from '$lib/components/PlayButton.svelte';
-	import HandwritingInput from '$lib/components/HandwritingInput.svelte';
-	import { usesHan } from '$lib/languages';
-	import Button from '$lib/ui/Button.svelte';
-	import Field from '$lib/ui/Field.svelte';
-	import Icon from '$lib/ui/Icon.svelte';
-	import { isImeKey } from '$lib/ui/ime';
-	import { studyLang } from '$lib/i18n/lang';
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import type { Entry } from '$lib/api/types';
-	import { creditLine } from '$lib/audio/button';
-	import { joinSentences } from '$lib/stats/forecast';
-	import type { CardAudio } from '$lib/audio/cue';
+	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import HandwritingInput from '#lib/components/HandwritingInput.svelte';
+	import { usesHan } from '#lib/languages/index.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import Field from '#lib/ui/Field.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
+	import { isImeKey } from '#lib/ui/ime.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import type { Entry } from '#lib/api/types.ts';
+	import { creditLine } from '#lib/audio/button.ts';
+	import { joinSentences } from '#lib/stats/forecast.ts';
+	import type { CardAudio } from '#lib/audio/cue.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import { buildVocabFaces } from './cardView';
+	import { existingApp } from '#lib/context/context.ts';
+	import { dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
 	import { buildReverseFront } from './reverse';
 	import CardGlosses from './CardGlosses.svelte';
 	import type { ListeningSound, NoSound } from './listening';
@@ -41,6 +43,8 @@
 	import HintControl from '../face/HintControl.svelte';
 	import HintShown from '../face/HintShown.svelte';
 	import { usePrimary } from '../face/cardFace.svelte';
+	import ShadowControl from '#lib/speaking/ShadowControl.svelte';
+	import { prefersReducedMotion } from '#lib/ui/water.ts';
 
 	interface Props {
 		item: FlowItem;
@@ -62,15 +66,20 @@
 		onPlay: (rate: number) => void;
 		/** Skip for now: the card leaves this session, nothing is recorded, it stays due. */
 		onSkip?: () => void;
+		/** The word's audio pack clip, to compare a shadowing take with (Say it, #136). */
+		loadModel?: () => Promise<Blob | null>;
 	}
 
-	let { item, entry, revealed, language, onDone, audio, sound, noSound = null, settings, onPlay, onSkip }: Props = $props();
+	let { item, entry, revealed, language, onDone, audio, sound, noSound = null, settings, onPlay, onSkip, loadModel }: Props = $props();
 	const roman = useRomanisation();
 
 	// A card pinned to a reading (#346) shows only that reading's meanings and accepts that reading only.
 	const pinned = $derived(item.card?.reading);
 	const front = $derived(buildReverseFront(entry, pinned));
-	const faces = $derived(buildVocabFaces(entry, null, language, pinned).back);
+	// The person's own dictionary names and order on the source line (#397).
+	const cardSession = existingApp()?.session;
+	const prefs = $derived(dictionaryPrefs(cardSession?.workspaces.current));
+	const faces = $derived(buildVocabFaces(entry, null, language, pinned, prefs).back);
 	const hasReadings = $derived(roman.shown(faces.readings).length > 0);
 	const credit = $derived(audio && sound === 'clip' ? creditLine(audio.clips) : '');
 	const mainRate = $derived(settings.slow ? DICTATION_SLOW : 1);
@@ -149,7 +158,8 @@
 	function keepInView(): void {
 		const el = field;
 		if (!el) return;
-		const centre = () => el.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
+		// Reduced motion (#369): the jump is instant.
+		const centre = () => el.scrollIntoView?.({ block: 'center', behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
 		setTimeout(centre, 300);
 		const vv = typeof window === 'undefined' ? undefined : window.visualViewport;
 		if (!vv) return;
@@ -159,13 +169,15 @@
 		vv.addEventListener('resize', onResize);
 		el.addEventListener('blur', () => vv.removeEventListener('resize', onResize), { once: true });
 	}
+	// The pitch-accent lines of the answer (#281): the word's, or only the reading the card is pinned to (#346).
+	const pitchOf = $derived({ entryId: entry.id, language: entry.language, reading: item.card?.reading ?? null });
 </script>
 
 <FacePrompt>
 	<section class="front" aria-label={t('flashcards.dictation.front')}>
 		<p class="fp-sub">{t('flashcards.dictation.prompt')}</p>
 		{#if sound !== 'none'}
-			<div class="plays">
+			<div class="listen-controls">
 				<button type="button" class="listen" data-testid="dictation-play" onclick={() => play(mainRate)}>
 					<Icon name="sound" size="l" />
 					<span>{plays > 0 ? t('flashcards.listening.playAgain') : t('flashcards.listening.play')}</span>
@@ -247,7 +259,7 @@
 </FaceWork>
 
 {#if revealed}
-	<FaceAnswer>
+	<FaceAnswer pitch={pitchOf}>
 		{#if check !== null}
 			<p class="feedback" class:bad={check.verdict === 'wrong'} class:near={check.verdict === 'reading'} role="status" aria-live="polite" data-testid="dictation-verdict">
 				<Icon name={check.verdict === 'wrong' ? 'close' : 'check'} size="s" />
@@ -296,6 +308,7 @@
 		{#if faces.glosses.length > 0}
 			{#key entry.id}<CardGlosses glosses={faces.glosses} folded={faces.folded} />{/key}
 		{/if}
+		<ShadowControl {entry} {sound} onPlayModel={() => onPlay(1)} {loadModel} />
 		{#if credit}
 			<p class="credit fa-source">{credit}</p>
 		{/if}
@@ -316,7 +329,7 @@
 		text-align: center;
 		width: 100%;
 	}
-	.plays {
+	.listen-controls {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -333,17 +346,20 @@
 		min-width: min(12rem, 100%);
 		max-width: 100%;
 		padding: var(--space-2) var(--space-3);
-		border: 1px solid var(--line);
-		border-radius: var(--radius-large);
-		background: var(--panel);
-		color: var(--text);
+		border: var(--outline-width) solid var(--accent);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--reading-accent);
 		font: inherit;
-		font-weight: var(--weight-strong);
+		font-weight: var(--weight-bold);
 		cursor: pointer;
 	}
-	.listen:hover,
+	.listen:hover {
+		background: var(--selected-wash);
+	}
 	.listen:focus-visible {
-		border-color: var(--accent);
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
 	}
 	.replays,
 	.source {
@@ -384,11 +400,11 @@
 	.entry {
 		width: 100%;
 		max-width: 20rem;
-		scroll-margin-block: var(--space-6, 3rem);
+		scroll-margin-block: var(--space-6);
 	}
 	.entry :global(input) {
 		font-family: var(--font-hanzi);
-		font-size: 1.25rem;
+		font-size: var(--font-size-l);
 		text-align: center;
 	}
 	.entry.right :global(input) {
@@ -421,7 +437,7 @@
 	.marks dd {
 		margin: 0;
 		font-family: var(--font-hanzi);
-		font-size: 1.25rem;
+		font-size: var(--font-size-l);
 		overflow-wrap: anywhere;
 	}
 	/* Not colour alone: a wrong character is struck through, a missing one is underlined with dots. */

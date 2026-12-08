@@ -2,21 +2,25 @@
 	// The listening card (#135): the front is the word's sound, the learner recalls its meaning and grades
 	// themselves. The written form and the reading are hints (HintShown); the answer shows the written form, the
 	// reading, the meaning and the words that sound the same. Without any sound the card says so and offers Skip.
-	import ReadingTable from '$lib/features/flashcards/cards/ReadingTable.svelte';
-	import ReadingText from '$lib/components/ReadingText.svelte';
-	import PlayButton from '$lib/components/PlayButton.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import Icon from '$lib/ui/Icon.svelte';
-	import { studyLang } from '$lib/i18n/lang';
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import type { Entry } from '$lib/api/types';
-	import type { Homophone } from '$lib/api/homophones';
-	import { creditLine } from '$lib/audio/button';
-	import { joinSentences } from '$lib/stats/forecast';
-	import type { CardAudio } from '$lib/audio/cue';
+	// The play controls sit in one row (`.listen-controls`, CardListening board): Slower before the answer (#134); after
+	// it, Say it opens the recorder to shadow the word (#136: free practice, nothing kept, nothing counted).
+	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
+	import ReadingText from '#lib/components/ReadingText.svelte';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import type { Entry } from '#lib/api/types.ts';
+	import type { Homophone } from '#lib/api/homophones.ts';
+	import { creditLine } from '#lib/audio/button.ts';
+	import { joinSentences } from '#lib/stats/forecast.ts';
+	import type { CardAudio } from '#lib/audio/cue.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import { buildVocabFaces } from './cardView';
+	import { existingApp } from '#lib/context/context.ts';
+	import { dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
 	import CardGlosses from './CardGlosses.svelte';
 	import type { ListeningSound, NoSound } from './listening';
 	import AnswerAids from '../face/AnswerAids.svelte';
@@ -26,6 +30,8 @@
 	import HintControl from '../face/HintControl.svelte';
 	import HintShown from '../face/HintShown.svelte';
 	import { usePrimary } from '../face/cardFace.svelte';
+	import { DICTATION_SLOW } from './dictation';
+	import ShadowControl from '#lib/speaking/ShadowControl.svelte';
 
 	interface Props {
 		item: FlowItem;
@@ -39,29 +45,34 @@
 		sound: ListeningSound;
 		/** Why there is no sound (with `sound: 'none'`). */
 		noSound?: NoSound | null;
-		/** Plays the word (the session's player, so a newer sound stops it). */
-		onPlay: () => void;
+		/** Plays the word (the session's player, so a newer sound stops it); `rate` 0.75 is Slower. */
+		onPlay: (rate?: number) => void;
+		/** The word's audio pack clip, to compare a shadowing take with (Say it, #136). */
+		loadModel?: () => Promise<Blob | null>;
 		/** Skip for now: the card leaves this session, nothing is recorded, it stays due. */
 		onSkip?: () => void;
 		/** The words that sound the same (GET /api/entries/{id}/homophones); null while unknown or unavailable. */
 		homophones?: Homophone[] | null;
 	}
 
-	let { item, entry, revealed, onDone, audio, sound, noSound = null, onPlay, onSkip, homophones = null }: Props = $props();
+	let { item, entry, revealed, onDone, audio, sound, noSound = null, onPlay, loadModel, onSkip, homophones = null }: Props = $props();
 	// Hidden romanisation (#284): the answer's readings and the homophones' readings drop a hidden type.
 	const roman = useRomanisation();
 
 	// A card pinned to a reading (#346) shows only that reading's meanings.
-	const faces = $derived(buildVocabFaces(entry, null, entry.language, item.card?.reading).back);
+	// The person's own dictionary names and order on the source line (#397).
+	const cardSession = existingApp()?.session;
+	const prefs = $derived(dictionaryPrefs(cardSession?.workspaces.current));
+	const faces = $derived(buildVocabFaces(entry, null, entry.language, item.card?.reading, prefs).back);
 	const hasReadings = $derived(roman.shown(faces.readings).length > 0);
 	const credit = $derived(audio && sound === 'clip' ? creditLine(audio.clips) : '');
 	const shownHomophones = $derived((homophones ?? []).filter((word) => word.id !== entry.id));
 
 	let played = $state(false);
 
-	function play(): void {
+	function play(rate?: number): void {
 		played = true;
-		onPlay();
+		onPlay(rate);
 	}
 
 	/** markPlayed: the session played the word on its own (the card's first showing). */
@@ -78,16 +89,23 @@
 	function firstReading(word: Homophone) {
 		return roman.shown(word.readings)[0] ?? null;
 	}
+	// The pitch-accent lines of the answer (#281): the word's, or only the reading the card is pinned to (#346).
+	const pitchOf = $derived({ entryId: entry.id, language: entry.language, reading: item.card?.reading ?? null });
 </script>
 
 <FacePrompt>
 	<section class="front" aria-label={t('flashcards.listening.front')}>
 		<p class="fp-sub">{t('flashcards.listening.prompt')}</p>
 		{#if sound !== 'none'}
-			<button type="button" class="listen" data-testid="listening-play" onclick={play}>
+			<button type="button" class="listen" data-testid="listening-play" onclick={() => play()}>
 				<Icon name="sound" size="l" />
 				<span>{played ? t('flashcards.listening.playAgain') : t('flashcards.listening.play')}</span>
 			</button>
+			{#if !revealed}
+				<div class="listen-controls">
+					<Button variant="plain" onclick={() => play(DICTATION_SLOW)} data-testid="listening-slower">{t('flashcards.listening.slower')}</Button>
+				</div>
+			{/if}
 			{#if sound === 'voice'}
 				<p class="fp-sub source">{t('common.audio.deviceVoice')}</p>
 			{/if}
@@ -122,7 +140,7 @@
 </FaceWork>
 
 {#if revealed}
-	<FaceAnswer>
+	<FaceAnswer pitch={pitchOf}>
 		<p class="fa-word" lang={studyLang(entry.language)}>{faces.written}</p>
 		<AnswerAids {entry} />
 		{#if hasReadings || (audio && sound !== 'none')}
@@ -148,6 +166,7 @@
 		{:else}
 			<p class="hint">{t('flashcards.card.noGlosses')}</p>
 		{/if}
+		<ShadowControl {entry} {sound} onPlayModel={() => onPlay()} {loadModel} />
 		{#if shownHomophones.length > 0}
 			<section class="homophones" aria-labelledby="listening-homophones" data-testid="listening-homophones">
 				<h3 id="listening-homophones" class="fa-source">{t('flashcards.listening.homophones')}</h3>
@@ -189,20 +208,29 @@
 		min-width: min(16rem, 100%);
 		max-width: 100%;
 		padding: var(--space-2) var(--space-4);
-		border: 1px solid var(--line);
-		border-radius: var(--radius-large);
-		background: var(--panel);
-		color: var(--text);
+		border: var(--outline-width) solid var(--accent);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--reading-accent);
 		font: inherit;
-		font-weight: var(--weight-strong);
+		font-weight: var(--weight-bold);
 		cursor: pointer;
 	}
-	.listen:hover,
+	.listen:hover {
+		background: var(--selected-wash);
+	}
 	.listen:focus-visible {
-		border-color: var(--accent);
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
 	}
 	.source {
 		margin: 0;
+	}
+	.listen-controls {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--space-2);
 	}
 	.no-sound {
 		display: grid;
@@ -254,7 +282,7 @@
 	}
 	.hw {
 		font-family: var(--font-hanzi);
-		font-size: 1.1rem;
+		font-size: var(--font-size-l);
 	}
 	.hr {
 		color: var(--reading-accent);
