@@ -74,7 +74,8 @@ func TestCourseRoutes(t *testing.T) {
 		} `json:"source"`
 		Sections []json.RawMessage `json:"sections"`
 	}
-	if err := json.Unmarshal(rawA, &body); err != nil || body.ID != "zh-course-mini" || body.Source.Kind != "levels" || len(body.Sections) != 3 || body.Fill == "" {
+	// Two sections: the start section's sound unit has no words and is not served (#488).
+	if err := json.Unmarshal(rawA, &body); err != nil || body.ID != "zh-course-mini" || body.Source.Kind != "levels" || len(body.Sections) != 2 || body.Fill == "" {
 		t.Fatalf("body %s (%v)", rawA, err)
 	}
 

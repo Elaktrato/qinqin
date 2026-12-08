@@ -5,7 +5,7 @@
  "cases": [
   {
    "name": "topics first, then frequency; quotas; characters before the words that need them; a word whose character comes later is unplaced",
-   "note": "one: 12 placeable words over 2 units, quota 6 each. Pass 1 by topic in frequency order fills hello with 你好 谢谢 and food with 吃 喝 水 茶 米饭; pass 2 puts the rest in frequency order into the earliest allowed unit with room: 的 needs food (food introduces 的), 是 一 好 二 go to hello. 行 is a level-1 word, but its character comes in section two: unplaced. 龙 is level 3, which has no section: not a candidate. 喝's sense row (actions) comes after its word row (drink). Grammar point c is not installed.",
+   "note": "one: 12 placeable words over 2 units, quota 6 each. Pass 1 by topic in frequency order fills hello with 你好 谢谢 and food with 吃 喝 水 茶 米饭; pass 2 puts the rest in frequency order into the earliest allowed unit with room: 的 needs food (food introduces 的), 是 一 好 二 go to hello. 行 is a level-1 word, but its character comes in section two: unplaced. 龙 is level 3, which has no section: not a candidate. 喝's sense row (actions) comes after its word row (drink). Grammar point c is not installed. The start unit `sounds` has a listening focus and, in a start section, no words: nothing to practise, so it is not served, nor its section, which is left with no unit (#488).",
    "course": {
     "version": 1,
     "language": "zh",
@@ -476,37 +476,6 @@
      }
     },
     "sections": [
-     {
-      "id": "start",
-      "level": null,
-      "levelName": null,
-      "title": {
-       "en": "Start"
-      },
-      "exam": false,
-      "units": [
-       {
-        "id": "sounds",
-        "title": {
-         "en": "Sounds"
-        },
-        "topics": [],
-        "grammar": [],
-        "characters": [],
-        "scripts": [],
-        "text": null,
-        "focus": "listening",
-        "test": false,
-        "words": [],
-        "lessons": [
-         {
-          "id": "listening",
-          "kind": "listening"
-         }
-        ]
-       }
-      ]
-     },
      {
       "id": "one",
       "level": 1,
