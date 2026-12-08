@@ -68,11 +68,10 @@
 		flex: 1;
 		display: flex;
 		flex-direction: column;
-		gap: 2px;
 		min-width: 0;
 	}
 	.pattern {
-		font-size: 1.0625rem;
+		font-size: var(--font-size-m);
 		font-weight: var(--weight-strong);
 		line-height: var(--line-tight);
 		overflow-wrap: anywhere;

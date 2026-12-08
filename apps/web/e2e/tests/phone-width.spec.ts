@@ -882,8 +882,8 @@ test('two grammar packs as one list per level, the topic filter and a lesson\'s 
 	await expect(deshou).toBeVisible();
 	await expect(page.getByText(msg('grammar.browse.sameAs', { title: ownLessons[1].title, level: levels[1].name }))).toBeVisible();
 	// Stacked rows (#491): every pattern starts at the same left edge, the meaning under it; the check only where done.
-	await expect(deshou.getByRole('img', { name: msg('grammar.browse.done') })).toBeVisible();
-	await expect(page.getByRole('img', { name: msg('grammar.browse.done') })).toHaveCount(1);
+	await expect(deshou.getByRole('img', { name: msg('grammar.browse.lessonDone') })).toBeVisible();
+	await expect(page.getByRole('img', { name: msg('grammar.browse.lessonDone') })).toHaveCount(1);
 	const lefts = await page.locator('.point-row .pattern').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().left)));
 	expect(lefts.length).toBeGreaterThan(2);
 	expect(new Set(lefts).size).toBe(1);

@@ -114,7 +114,7 @@
 									note={lesson.samePoint ? t('grammar.browse.sameAs', { title: lesson.samePoint.title, level: lesson.samePoint.level }) : undefined}
 									value={lesson.review?.due ? t('grammar.browse.due') : undefined}
 									tone="accent"
-									done={lesson.progress ? t('grammar.browse.done') : undefined}
+									done={lesson.progress ? t('grammar.browse.lessonDone') : undefined}
 								/>
 							</li>
 						{/each}
