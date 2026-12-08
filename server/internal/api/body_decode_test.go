@@ -223,6 +223,7 @@ var bodyCases = []bodyCase{
 	{pattern: "PUT /api/features/{id}", path: "/api/features/none", body: `{"enabled":true}`},
 	{pattern: "PUT /api/me/interface-language", body: `{"language":"!"}`},
 	{pattern: "PUT /api/me/time-zone", body: `{"zone":"Nowhere/Nothing","ifUnset":true}`},
+	{pattern: "POST /api/client-errors", body: `{"route":"/","name":"Error","message":"","version":"1","client":"web"}`, big: 2<<10 + 1},
 	{pattern: "PUT /api/reminders/facts", body: `{"workspace":{wsB},"dueNow":0}`},
 	{pattern: "POST /api/push/subscriptions", body: `{"endpoint":"","keys":{"p256dh":"","auth":""},"label":""}`},
 	{pattern: "POST /api/reminders/test", body: `{"channel":"none"}`},

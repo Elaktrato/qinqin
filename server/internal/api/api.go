@@ -36,6 +36,9 @@ import (
 type server struct {
 	// cspReports logs the browsers' CSP violation reports (#326).
 	cspReports *secheaders.Reports
+	// clientErrors counts each account's client error reports (#490); clientErrorLog writes their lines.
+	clientErrors   hourlyUse
+	clientErrorLog func(format string, args ...any)
 	// publicURL is QINQIN_PUBLIC_URL (normalised; "" when unset): the
 	// passkeys' relying party before the mail settings' address (#156).
 	publicURL string
@@ -278,6 +281,7 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	s.studyArea = &studyAPI{server: s}
 	s.dictArea = &dictAPI{server: s}
 	s.cspReports = &secheaders.Reports{Now: time.Now, Logf: log.Printf}
+	s.clientErrorLog = log.Printf
 	for _, o := range opts {
 		o(s)
 	}
@@ -463,6 +467,9 @@ func (s *server) coreRoutes() []route {
 		// Content security policy violation reports (#326): browsers send
 		// them without credentials; never cached, never CORS.
 		{"POST /api/csp-report", s.handleCSPReport, accPublic, nil, noTok, ownServer},
+		// #490: the web app's report of an uncaught error in the browser (docs/contracts/client-errors/): one
+		// log line, rate-limited per account.
+		{"POST /api/client-errors", s.handleClientError, accUser, nil, noTok, ownSelf},
 		// #377: a bearer session of the web app moves to the HttpOnly cookie
 		// (docs/contracts/auth/session-cookie.json).
 		{"POST /api/auth/session/cookie", s.handleSessionCookie, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment}, noTok, ownSelf},

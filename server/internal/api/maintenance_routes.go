@@ -441,6 +441,8 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/account/default-decks/done":       mWrite,
 	// #326: browsers report CSP violations; the handler only logs a sanitised line.
 	"POST /api/csp-report": mAllow,
+	// #490: a client error report only logs a line; a page that broke during maintenance still reports it.
+	"POST /api/client-errors": mAllow,
 	// Safety (#329): blocking someone, reporting harm and a server
 	// administrator's moderation never wait (like revoking a credential);
 	// unblocking, marking a warning seen and group admins' actions do.

@@ -1,0 +1,30 @@
+{
+  "_doc": "POST /api/client-errors (#490, README.md): the bodies the server takes (204, one log line `line`) and refuses (400 bad_request: an unknown member, a field out of its form, a message over 300 characters). Web: lib/errors/report.ts builds only `accepted` shapes (report.test.ts); Go: internal/api/handlers_client_errors_test.go posts each.",
+  "accepted": [
+    {
+      "name": "grammar page",
+      "body": { "route": "/grammar/[...rest]", "name": "TypeError", "message": "Cannot read properties of undefined (reading 'best')", "version": "8701c119.mio2k3x1", "client": "android" },
+      "line": "client error: TypeError on /grammar/[...rest] (android 8701c119.mio2k3x1): \"Cannot read properties of undefined (reading 'best')\""
+    },
+    {
+      "name": "a route group, an empty message",
+      "body": { "route": "/(app)/study", "name": "Error", "message": "", "version": "nogit.1", "client": "web" },
+      "line": "client error: Error on /(app)/study (web nogit.1): \"\""
+    },
+    {
+      "name": "the server scrubs again",
+      "body": { "route": "/", "name": "RangeError", "message": "Index 12 out of range for 私", "version": "v0.11.1", "client": "web" },
+      "line": "client error: RangeError on / (web v0.11.1): \"Index # out of range for …\""
+    }
+  ],
+  "refused": [
+    { "name": "an unknown member", "body": { "route": "/", "name": "Error", "message": "", "version": "1", "client": "web", "url": "/entry/42" } },
+    { "name": "an address, not a route id", "body": { "route": "/entry/42?q=x", "name": "Error", "message": "", "version": "1", "client": "web" } },
+    { "name": "no route", "body": { "route": "", "name": "Error", "message": "", "version": "1", "client": "web" } },
+    { "name": "a name with spaces", "body": { "route": "/", "name": "Type Error", "message": "", "version": "1", "client": "web" } },
+    { "name": "another client", "body": { "route": "/", "name": "Error", "message": "", "version": "1", "client": "ios" } },
+    { "name": "no version", "body": { "route": "/", "name": "Error", "message": "", "version": "", "client": "web" } },
+    { "name": "a missing field", "body": { "route": "/", "name": "Error", "message": "", "version": "1" } },
+    { "name": "a number for a string", "body": { "route": "/", "name": "Error", "message": 7, "version": "1", "client": "web" } }
+  ]
+}
