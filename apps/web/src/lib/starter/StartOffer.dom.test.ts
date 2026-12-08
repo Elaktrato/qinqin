@@ -64,7 +64,8 @@ describe('the start offer on Home (#225, #358 StartOffer board)', () => {
 		]);
 		expect(within(group).getByRole('radio', { name: /Follow the course/ }).getAttribute('aria-checked')).toBe('true');
 		await fireEvent.click(screen.getByRole('button', { name: 'Start' }));
-		expect(goto).toHaveBeenLastCalledWith('/courses/play/zh-test/sounds/listening');
+		// The start unit has only a listening lesson and no words: the course starts at the first lesson with something to do (#488).
+		expect(goto).toHaveBeenLastCalledWith('/courses/play/zh-test/hello/script');
 		await fireEvent.click(within(group).getByRole('radio', { name: /Find my level first/ }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Start' }));
 		expect(goto).toHaveBeenLastCalledWith('/courses/play/zh-test/section/level-1/placement');
