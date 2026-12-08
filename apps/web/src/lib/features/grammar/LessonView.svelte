@@ -334,13 +334,13 @@
 	/* The stage line and the one primary at the bottom (GrammarPoint board). */
 	.dock {
 		position: sticky;
-		bottom: var(--bottom-bar-space, 0);
+		bottom: var(--bottom-bar-space, 0px);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--space-3);
 		margin-top: var(--space-4);
-		padding-block: var(--space-3);
+		padding-block: var(--space-3) calc(var(--space-3) + var(--bottom-safe-pad));
 		background: var(--panel);
 	}
 
