@@ -1569,15 +1569,37 @@ with tests.
 id `sources-speech`, from `GET /api/speech`'s pack credits, plus a core credit "Speech front ends and engine": misaki,
 cutlet, jpreprocess, naist-jdic, onnxruntime, ort), `page.dom.test.ts`, the i18n files.
 
-- [ ] `docs/sources.md`: replace the "Kokoro-82M … REJECT for v1" row with a **USE (owner decisions 2026-12-09,
+- [x] `docs/sources.md`: replace the "Kokoro-82M … REJECT for v1" row with a **USE (owner decisions 2026-12-09,
   synthesized on the server)** row. The new section "Speech packs (natural voice)" covers: the pinned inputs, the
   licence evidence (model cards quoted, with their dates), the CC BY training-data credits, the synthetic-data caveat,
   the image packages and their licences (from S1), and the rejected alternatives (sherpa's repack; phrase-pinyin-data;
   `ja_words.txt`; the in-browser engine of revision 1, rejected for the CSP).
-- [ ] `LICENSING.md`: "### Speech packs (Kokoro): Apache-2.0"; the misaki-derived `server/internal/speech/frontend/`
+- [x] `LICENSING.md`: "### Speech packs (Kokoro): Apache-2.0"; the misaki-derived `server/internal/speech/frontend/`
   added to "Not everything inside the Go server is MIT"; the Rust crates and Alpine's onnxruntime in
   "Dependencies"/the image paragraph.
-- [ ] Commit `docs(licensing): speech packs, front ends and engine credited`.
+- [x] Commit `docs(licensing): the natural voice's licences and sources` (the orchestrator's wording of the planned
+  `docs(licensing): speech packs, front ends and engine credited`).
+
+**As built (2026-12-10; corrections of the plan against the code):**
+
+- The misaki exception and the Rust line in `LICENSING.md` were already there (C5, B2); F1 added the speech-pack
+  section and the image paragraph (onnxruntime, abseil-cpp, protobuf with utf8_range, re2, libgcc/libstdc++/icu, and
+  where their texts are in the image).
+- **Rule k** of `check-sources.mjs` (the optional check, taken): when `server/internal/fetchpack/recipes.json` exists,
+  the `## Speech packs` section of `docs/sources.md` must name each recipe's id in backticks, its licence as stated and
+  every pinned commit (`/resolve/<sha>/`) and release tag (`/releases/download/<tag>/`) of its downloads. A test
+  checks that every recipe of the real file is in `FETCHED_PACKS`.
+- `docs/sources.md` also records the alternatives the owner did not take on 2026-12-09: **Supertonic** (OpenRAIL-M)
+  and a **Spanish** natural voice (every Spanish G2P is GPL espeak-ng).
+- **Corrected (Sources page):** the section is "Natural voice" (`sources-speech`), placed after Audio and **always
+  shown**: the speech front ends are in every server, so their credits are not tied to an installed pack. Its table
+  lists `GET /api/speech`'s languages (pack id, version, licence and attribution as stated), only for a signed-in
+  visitor (the route needs a session; signed out it says so and asks nothing). The credits are a separate list
+  `speechCredits` in `lib/sources/coreCredits.ts` (not under "Built into the app"): Kokoro-82M (with the CC BY
+  training audio, LongMaoData and the synthetic-audio note), misaki, PaddleSpeech, cutlet, jpreprocess, naist-jdic,
+  ONNX Runtime (with its Alpine libraries) and ort. `sections.test.ts` checks that the `Speech packs` section of
+  `docs/sources.md` names every one of them, so the page and the doc cannot drift apart. The copyright lines are in
+  `lib/i18n/allowlist.json`; 14 new keys (`sources.speech.*`, `sources.error.speech`) with de/ja drafts in REVIEW.md.
 
 ### Task F2: Wiki, NEXT.md, roadmap, architecture record
 

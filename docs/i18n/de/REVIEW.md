@@ -1559,3 +1559,12 @@ together with the D2 strings and the error texts above. Open: whether the tile s
 „Natürliche Stimme“ like the page's heading; „Engine“ and „Clip-Cache“ are kept as admin terms; the state parts of a
 language (`admin.speech.lang.*`) are joined with „ · “, so they start lower case after the first. `packs.list.filesMissing`
 quotes `packs.available.title`; the two must match.
+## Natural voice: the Sources page section (2026-12-10, drafts, not yet reviewed)
+14 keys, added with task F1 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`: `sources.speech.*` (the
+section „Natürliche Stimme“ at `/sources#sources-speech`: `title`, `lede`, `none`, `signedOut`, `engine.title`
+„Modelle, Aufbereitung und Engine“ and the eight credit notices `credit.*` for Kokoro-82M, misaki, PaddleSpeech,
+cutlet, jpreprocess, naist-jdic, ONNX Runtime and ort) and `sources.error.speech`. **Drafts only: no reviewer run and
+no person yet.** The reviewer run takes them together with the other natural-voice strings above. „Aufbereitung“
+stands for the speech front ends (text → Laute); „Engine“ follows `admin.speech.*`; „die Administration“ follows the
+existing „Frag die Administration deines Servers“. Dataset names, licences and links in `credit.kokoro` and
+`credit.onnxRuntime` stay exactly as in English.

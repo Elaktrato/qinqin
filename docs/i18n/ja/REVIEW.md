@@ -1536,3 +1536,12 @@ the D2 strings and the error texts above. Open: whether the tile should read 「
 page's heading; 「エンジン」 and 「クリップキャッシュ」 are kept as admin terms; the state parts of a language
 (`admin.speech.lang.*`) are joined with 「 · 」. `packs.list.filesMissing` quotes `packs.available.title`; the two must
 match.
+## Natural voice: the Sources page section (2026-12-10, drafts, not yet reviewed)
+14 keys, added with task F1 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`: `sources.speech.*` (the
+section 「自然な音声」 at `/sources#sources-speech`: `title`, `lede`, `none`, `signedOut`, `engine.title`
+「モデル・テキスト処理・エンジン」 and the eight credit notices `credit.*` for Kokoro-82M, misaki, PaddleSpeech, cutlet,
+jpreprocess, naist-jdic, ONNX Runtime and ort) and `sources.error.speech`. **Drafts only: no reviewer run and no
+person yet.** The reviewer run takes them together with the other natural-voice strings above. 「テキスト処理」 stands
+for the speech front ends (text → sounds); 「エンジン」 follows `admin.speech.*`; naist-jdic's institute is written
+奈良先端科学技術大学院大学. Dataset names, licences and links in `credit.kokoro` and `credit.onnxRuntime` stay
+exactly as in English.

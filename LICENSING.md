@@ -42,6 +42,22 @@ their own:
 
 ONNX Runtime itself is not a crate: it is Alpine's `onnxruntime` package (MIT), loaded at run time.
 
+The Docker image installs it for the speech engine (`--build-arg WITH_SPEECH=1`, the default; `WITH_SPEECH=0` leaves
+the engine and these packages out), from Alpine 3.25, with its run-time libraries:
+
+- `onnxruntime` 1.30.0: MIT (Microsoft Corporation);
+- `abseil-cpp` 20260817.0 (its `abseil-cpp-*` libraries): Apache-2.0;
+- `protobuf` 31.1 (`libprotobuf-lite`, and through Alpine's `protobuf` package `libprotobuf`, `libprotoc` and
+  `protoc`): BSD-3-Clause; `libprotobuf` contains utf8_range (Yibo Cai and Google), MIT;
+- `re2` 2025.11.05: BSD-3-Clause;
+- libgcc, libstdc++ (GPL-2.0-or-later AND LGPL-2.1-or-later with the GCC Runtime Library Exception) and icu (ICU
+  licence), which the image already has through Tesseract.
+
+Alpine's packages install no licence files, so the texts are committed in `speech-engine/licences/alpine/` (each
+project's `LICENSE` at the packaged version, verbatim, pinned by SHA-256 in `scripts/speech-third-party.test.mjs`) and
+the image carries them in `/usr/share/licenses/qinqin-speech/`, with the sidecar's `LICENSE`, `THIRD-PARTY.md` and the
+notices `protoc --notices` prints (`alpine/protobuf-NOTICES.txt`).
+
 The Docker image carries the licence texts of the Go modules compiled into the server: `/usr/share/licenses/qinqin-go/`
 holds each module's `LICENSE`, `NOTICE` and `COPYING` files under its module path (for example
 `/usr/share/licenses/qinqin-go/modernc.org/sqlite/LICENSE`) and the Go standard library's licence under `std/LICENSE`.
@@ -187,6 +203,21 @@ project takes is that a program which reads a separate data file and shows it, s
 the data (a collection, as with the dictionaries above), so the MIT code stays MIT. To keep that true the pictures are
 never compiled into the binary and never bundled in the web build: the server serves them from the installed packs.
 This position is the project owner's to confirm; it is not legal advice. See `docs/sources.md`, "Pictures".
+
+### Speech packs (Kokoro): Apache-2.0
+
+The natural voice's packs `kokoro-ja` and `kokoro-zh` hold hexgrad's Kokoro-82M models (v1.0 for Japanese, v1.1-zh for
+Chinese, in onnx-community's ONNX conversions), their voices and tokenizers, under the **Apache License 2.0**; the
+Japanese pack also holds jpreprocess's build of the naist-jdic dictionary (NAIST, BSD-3-Clause style), so its licence
+reads "Apache-2.0 AND BSD-3-Clause". They are never committed, never in the Docker image and never compiled into the
+binary: the server downloads the pinned upstream files (`server/internal/fetchpack/recipes.json`) only when an
+administrator installs a pack, and each installed pack carries `LICENSE` (Apache-2.0), `ATTRIBUTION.md` (the model
+cards' credits, quoted: the CC BY training audio Koniwa, CC BY 3.0, and SIWIS, CC BY 4.0; LongMaoData's Chinese data;
+the synthetic training audio as a provenance note) and, for Japanese, `LICENSE-jpreprocess.txt` and
+`NOTICE-naist-jdic.txt`. The texts are embedded in the server from `server/internal/fetchpack/licences/`. Speech the
+server makes from them is cached on that server only, holds no text and no account, and is left out of backups. The
+code that runs them is credited above (the speech front ends, the sidecar's crates, Alpine's ONNX Runtime). See
+`docs/sources.md`, "Speech packs (natural voice)".
 
 ### Pitch accents (UniDic): BSD 3-clause
 
