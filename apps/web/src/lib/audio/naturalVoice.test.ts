@@ -97,16 +97,22 @@ describe('NaturalVoice: the status', () => {
 		expect(s.gets()).toBe(2);
 	});
 
-	it('is read again when the device comes back online, until the watch ends', async () => {
-		const s = setup({ status: [STATUS, OFF] });
+	it('a reconnect sends nothing; the next need reads the status again, until the watch ends', async () => {
+		const s = setup({ status: [STATUS, OFF, STATUS] });
 		await s.voice.getSpeechStatus();
 		const target = new EventTarget();
 		const stop = s.voice.watch(target);
 		target.dispatchEvent(new Event('online'));
-		await vi.waitFor(() => expect(s.voice.available('zh')).toBe(false));
+		await Promise.resolve();
+		expect(s.gets()).toBe(1); // the event itself: no request
+		expect(s.voice.available('zh')).toBe(true);
+		expect(await s.voice.getSpeechStatus()).toEqual(OFF); // the next need reads again
+		expect(s.voice.available('zh')).toBe(false);
+		expect(await s.voice.getSpeechStatus()).toEqual(OFF); // once only
+		expect(s.gets()).toBe(2);
 		stop();
 		target.dispatchEvent(new Event('online'));
-		await Promise.resolve();
+		expect(await s.voice.getSpeechStatus()).toEqual(OFF);
 		expect(s.gets()).toBe(2);
 	});
 });

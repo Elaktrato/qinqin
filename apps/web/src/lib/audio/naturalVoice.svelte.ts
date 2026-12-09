@@ -1,6 +1,7 @@
 // The session's natural voice (docs/contracts/speech/, README.md): the voice the qinqin server makes itself. It
-// knows whether the server offers it (GET /api/speech, read once per session and again when the device is back
-// online), the learner's choice (the workspace setting `naturalVoice`) and whether it is cooling down after a
+// knows whether the server offers it (GET /api/speech, read lazily: when Settings or a play first needs it, and again
+// on the next need after the device came back online; never on the reconnect itself, which belongs to the sync), the
+// learner's choice (the workspace setting `naturalVoice`) and whether it is cooling down after a
 // failure; `speak` turns a request into a playable object URL, kept in the session's clip slots like recordings. It
 // never rejects: anything that keeps the voice from sounding is null, and the caller uses its next voice (the device
 // voice). The text goes in the POST body only, never in a URL (api.json); nothing runs in the browser but playback.
@@ -67,6 +68,8 @@ export class NaturalVoice {
 	status = $state.raw<SpeechStatus | null>(null);
 	#coolUntil = $state(0);
 	#loading: Promise<SpeechStatus | null> | null = null;
+	// The device came back online since the status was read: the next need reads it again (no request on the event).
+	#stale = false;
 	// The clip path of each request answered this session, so a clip already fetched plays again offline. Held by the
 	// session object only (record 0009); the session's end drops it with the clip slots.
 	readonly #answered = new Map<string, string>();
@@ -99,11 +102,12 @@ export class NaturalVoice {
 	}
 
 	/**
-	 * getSpeechStatus: the server's answer, read once per session (a second call waits for the same request); null
-	 * while it cannot be read (offline). An answer that is not a status (an older server's 404) is nothing offered.
+	 * getSpeechStatus: the server's answer, read once per session (a second call waits for the same request) and once
+	 * more after a reconnect (watch); null while it cannot be read (offline). An answer that is not a status (an older
+	 * server's 404) is nothing offered.
 	 */
 	getSpeechStatus(): Promise<SpeechStatus | null> {
-		if (this.status !== null) return Promise.resolve(this.status);
+		if (this.status !== null && !this.#stale) return Promise.resolve(this.status);
 		return this.refresh();
 	}
 
@@ -111,11 +115,17 @@ export class NaturalVoice {
 	refresh(): Promise<SpeechStatus | null> {
 		this.#loading ??= fetchSpeechStatus(this.#api)
 			.then(
-				(s) => (this.status = s),
+				(s) => {
+					this.#stale = false;
+					return (this.status = s);
+				},
 				(err: unknown) => {
 					// The server answered (an older server without the route, a refusal): nothing is offered. Without an
 					// answer (offline) the last status stays and the next call asks again.
-					if (err instanceof ApiError) this.status = speechOff();
+					if (err instanceof ApiError) {
+						this.#stale = false;
+						this.status = speechOff();
+					}
 					return this.status;
 				}
 			)
@@ -199,10 +209,15 @@ export class NaturalVoice {
 		return reading === '' ? { lang, text, voice } : { lang, text, reading, voice };
 	}
 
-	/** watch reads the status again whenever the device comes back online; returns the unsubscribe. */
+	/**
+	 * watch marks the status stale whenever the device comes back online, so the next need reads it again; the event
+	 * itself sends nothing (the reconnect's requests are the sync's). Returns the unsubscribe.
+	 */
 	watch(target: EventSource | null): () => void {
 		if (target === null) return () => undefined;
-		const online = (): void => void this.refresh();
+		const online = (): void => {
+			this.#stale = true;
+		};
 		target.addEventListener('online', online);
 		return () => target.removeEventListener('online', online);
 	}

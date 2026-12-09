@@ -1338,7 +1338,8 @@ B3 notes (2026-12-09):
 - **Corrected (where the state lives):** "cached per session" follows record 0009: the session owns a `NaturalVoice`
   (`session.naturalVoice`, `lib/audio/naturalVoice.svelte.ts`), next to `session.aiVoice`. Its `getSpeechStatus()` reads
   `GET /api/speech` once per session (concurrent calls share one request; offline it stays unknown and is asked again),
-  and `watch(window)` reads it again on every `online` event. `speak(req)` is the method of that object; it uses the
+  and `watch(window)` marks it stale on an `online` event, so the next need (Settings, a play) reads it again; the event
+  itself sends no request, which keeps the reconnect's requests the sync's (`eventsSync.dom.test.ts`). `speak(req)` is the method of that object; it uses the
   session's clip slots (`ClipCache`), so a clip already played plays again offline. `available(lang)`, `usable(lang)`,
   `choice` (the setting), `pack(lang)` (the credit) and `cooling` are what D2 and E1–E3 read. `SessionDeps.offline`
   now also passes the connectivity's `online`.
