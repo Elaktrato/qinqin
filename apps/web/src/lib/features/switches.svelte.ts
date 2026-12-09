@@ -3,6 +3,7 @@
 // pages, the widgets and Settings → Features.
 
 import type { Api } from '#lib/context/deps.ts';
+import type { SavedCopies } from '#lib/pwa/savedCopies.ts';
 
 /** One user's switch of one core feature; updatedAt is null while never set (on). */
 export interface FeatureSwitch {
@@ -20,6 +21,8 @@ export interface FeatureSwitchesDeps {
 	api: Api;
 	/** False once the session ended: a late answer then sets nothing. */
 	alive(): boolean;
+	/** The worker's saved copy (#485): the first load shows it until the answer arrives. */
+	saved?: Pick<SavedCopies, 'read'> | null;
 }
 
 function parse(raw: unknown): FeatureSwitch[] {
@@ -53,17 +56,30 @@ export class FeatureSwitches implements FeatureSwitchesValue {
 		this.#value = value;
 	}
 
-	/** load fetches the caller's switches; never throws. */
+	/**
+	 * load fetches the caller's switches; never throws. The first load shows the saved copy, when there is one, while
+	 * the answer is on its way (#485); a failed load keeps that copy instead of an error.
+	 */
 	async load(): Promise<void> {
+		const first = this.#value.status === 'idle';
 		this.#value = { list: [], status: 'loading' };
+		let answered = false;
+		const copy = first && this.#deps.saved ? this.#deps.saved.read<unknown>('/api/features') : Promise.resolve(undefined);
+		void copy.then((saved) => {
+			if (saved === undefined || answered || !this.#deps.alive() || this.#value.status !== 'loading') return;
+			this.set({ list: parse(saved), status: 'ready' });
+		});
 		try {
 			const list = parse(await this.#deps.api<unknown>('/api/features'));
+			answered = true;
 			// An answer for a session that has ended belongs to someone else (#173).
 			if (!this.#deps.alive()) return;
 			this.set({ list, status: 'ready' });
 		} catch {
+			answered = true;
+			const saved = await copy;
 			if (!this.#deps.alive()) return;
-			this.#value = { list: [], status: 'error' };
+			this.#value = saved === undefined ? { list: [], status: 'error' } : { list: parse(saved), status: 'ready' };
 		}
 	}
 
