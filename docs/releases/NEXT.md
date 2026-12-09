@@ -74,6 +74,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   practise in this unit yet". A part with nothing to practise is no longer served or shown, and without a voice for
   the language listening lessons are left out of the path and its counts, with one line on the course page saying
   they appear once a voice is set up (Settings → Sound and speaking). Units still complete without them. Contract 160.
+- Home no longer waits for the server every time the app opens: the app and Home show at once from what the device
+  saved last time for your sign-in (account, workspaces, features, study data and history) and refresh behind it;
+  the installed app also opens its pages without asking the network first. On a slow phone connection Home appears
+  in a fraction of the time it took before (#485).
 - Short action labels such as "Change" (変更) no longer break onto two lines beside a long title on a phone; the title
   wraps instead (Progress → Characters, the Graded readers list). A phone-width check now catches a
   wrapped action label in English, German and Japanese (#489).
