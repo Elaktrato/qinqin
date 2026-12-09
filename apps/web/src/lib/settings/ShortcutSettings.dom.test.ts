@@ -39,6 +39,15 @@ describe('Settings → Keyboard (#306)', () => {
 		expect(screen.getByTestId('shortcut-reset-all')).toHaveProperty('disabled', true);
 	});
 
+	it('the text-field note sits on its own line, outside the keys (so it doesn’t widen them)', async () => {
+		await setup();
+		const hint = row('study.hint');
+		const note = within(hint).getByText('Alt+H in a text field');
+		expect(note.classList.contains('field')).toBe(true);
+		expect(note.closest('.keys')).toBeNull();
+		expect(hint.querySelector('.keys')!.textContent).not.toContain('text field');
+	});
+
 	it('Change listens for the next key and saves it to the row', async () => {
 		await setup({ version: 1, keys: { 'reader.bookmark': 'M' } });
 		const button = changeButton('study.grade.1');
