@@ -1074,6 +1074,35 @@ B2 notes (2026-12-09):
   environment).
 - [ ] Commit `feat(speech): detect the speech engine and run it as a managed sidecar`.
 
+**As built (2026-12-09; corrections of the plan against the code):**
+
+- `Detect(ctx, path, ortDylib)`: the hello's `ortVersion` depends on the library the sidecar loads, so `--version`
+  runs with the same environment as the serving sidecar. A hello with `ortVersion: null` is `Available: false` with
+  its own reason, like an unknown protocol (decided for C4).
+- `ORT_DYLIB_PATH` is read by `internal/config` (`Speech.ORTDylib`) like `TESSDATA_PREFIX`: passed through when the
+  operator sets it, else the sidecar gets `ORT_DYLIB_PATH=/usr/lib/libonnxruntime.so.1`. Its environment is that one
+  variable; it runs in `/` with no arguments.
+- The manager's API (for C6): `NewManager(Status, Options)`, `Synth(ctx, lang, Pack, voice, ids, speed)`,
+  `NJD(ctx, lang, Pack, text)`, `Running(lang)`, `Shutdown(ctx)`; `PackFromManifest(dir, manifest)` builds the `Pack`
+  (directory plus relative names; every load path is checked absolute and under it). `ErrFailed` (an `*EngineError`
+  unwraps to it) is 502 `speech_failed`, `ErrUnavailable` 404 `speech_unavailable`. Errors carry codes only; the
+  sidecar's error message is dropped. A process loads the whole pack (model, voices and, for ja, the dictionary) at
+  start; a changed pack is loaded again into the running process. A refused load stops the process.
+- The caller's context bounds only its own wait; a written request runs to its answer or the 30 s timeout in the
+  background, so the stream never loses step.
+- The stdin/stdout pipes are the server's own `os.Pipe`s (not exec's), so a kill interrupts a blocked read or write
+  with a deadline; `cmd.WaitDelay` bounds the stderr copy.
+- The fake engine reads its misbehave flags also from `<argv[0]>.flags` (one per line): the manager starts the sidecar
+  without arguments, and a shell wrapper would add `PWD` to its environment. Flags: `--protocol`, `--no-ort`,
+  `--version-exit`, `--crash-once`, `--hang-once`, `--hang`, `--oversize header|payload`, `--nan-once`, `--slow`,
+  `--ignore-eof`, `--log`, `--stderr-lines`.
+- The D4 variables also go into `docker-compose.yml` (`TestDocumentedEnvReachesTheStack` requires every documented
+  server variable there). `QINQIN_PACK_FETCH` reads like `QINQIN_AUTO_SEED` (`0`, `false`, `off` turn it off).
+  Wrong values of the others are ignored with a log line: threads 1–8, idle `1m`–`24h`, cache 1–1,000,000 MB.
+- Serve: `detectSpeech` runs after `detectOCR`; the ordered shutdown kills the sidecars right after the HTTP server
+  stopped (before the mail queue), within `backgroundGrace`. The manager is not yet handed to the API (C6/C7).
+- The `CGO_ENABLED=0` build test is `internal/speech/engine/build_test.go`.
+
 ### Task C5: Front ends, tokens, guard, WAV (Go)
 
 **Files:** create `server/internal/speech/frontend/{ja.go,zh.go,zhmap.go,sandhi.go,LICENSE-misaki,NOTICE}` with tests
