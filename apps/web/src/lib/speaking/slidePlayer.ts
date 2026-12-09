@@ -5,7 +5,8 @@
 import type { PlayPlan } from './slide';
 
 export interface PlaySources {
-	model: Blob;
+	/** The model clip; null where the model is a voice (nothing to decode): only the take plays then. */
+	model: Blob | null;
 	take: Blob;
 }
 
@@ -143,11 +144,13 @@ export function createSlidePlayer(deps: SlidePlayerDeps = {}): SlidePlayer {
 			const mine = run;
 			const c = context();
 			if (!c) return null;
+			const blobs = plan.parts.map((p) => (p.track === 'model' ? clips.model : clips.take));
+			if (blobs.some((b) => b === null)) return null;
 			try {
 				claimSession();
 				// Suspended, or "interrupted" on iOS (a call, another app's audio): the clock stands still until resumed.
 				if (c.state !== undefined && c.state !== 'running') await c.resume?.();
-				const buffers = await Promise.all(plan.parts.map((p) => buffer(c, p.track === 'model' ? clips.model : clips.take)));
+				const buffers = await Promise.all(blobs.map((b) => buffer(c, b as Blob)));
 				if (mine !== run) return null;
 				const startsAt = c.currentTime + LEAD;
 				plan.parts.forEach((part, k) => {

@@ -1,10 +1,11 @@
 <script lang="ts">
-	// Say it (#136, CardSpeaking board): play the model, record yourself, play your take back, and see both pitch
-	// lines with one line of advice (#213 stages 1 and 2, on the device). The microphone is asked for only when Record
+	// Say it (#136, CardSpeaking board): play the model, record yourself, play your take back, and see both sound waves
+	// with one line of advice (#213 stages 1 and 2, on the device). The microphone is asked for only when Record
 	// is first pressed and is released as soon as a take ends. A take lives in memory (an object URL for playback) and
 	// is dropped when the panel goes; the caller may keep it (`onTake`, Keep my recordings). Nothing is sent anywhere.
-	// With a model clip, the two sound waves can be opened side by side and slid over each other (SlideCompare, #492);
-	// they live in memory with the take and go with the panel.
+	// After a take its sound wave shows as voice-message bars, with the model clip's above it to slide and play together
+	// (SlideCompare, #492; the pitch lines are a switch there). A device voice cannot be decoded: the take's wave alone,
+	// with a note. The waves live in memory with the take and go with the panel.
 	import { onDestroy, untrack } from 'svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import { t } from '#lib/i18n/index.ts';
@@ -17,11 +18,10 @@
 		type SpeakingAdvice,
 		type TakeOutcome
 	} from '#lib/features/flashcards/cards/speaking.ts';
-	import PitchLines from './PitchLines.svelte';
 	import SlideCompare from './SlideCompare.svelte';
 	import { createSlidePlayer, type SlidePlayer } from './slidePlayer';
 	import type { Waveform } from './waveform';
-	import { compareContours, type LinePoint } from './compare';
+	import { compareContours } from './compare';
 	import type { Contour } from './contour';
 	import { expectedTones, judgeTones } from './mandarin';
 	import { judgeAccent, type PitchAccentPattern } from './japanese';
@@ -89,22 +89,24 @@
 	let micState = $state<MicrophoneState>({ kind: 'idle' });
 	let takeUrl = $state<string | null>(null);
 	let outcome = $state<TakeOutcome | null>(null);
-	let lines = $state<{ learner: LinePoint[]; model: LinePoint[] | null } | null>(null);
 	let busy = $state(false);
 	let earlierUrl: string | null = null;
 	let audio: HTMLAudioElement | null = null;
 	let ownAnalyser: PitchAnalyser | null = null;
 	let ownSlidePlayer: SlidePlayer | null = null;
 	let theModelClip: Promise<ModelClip | null> | null = null;
-	// Opened once, the side-by-side view stays open for the next take.
-	let slideOpen = $state(false);
+	// Chosen once, Overlay and Show pitch stay as they are for the next take.
+	let overlay = $state(false);
+	let showPitch = $state(false);
 	// Raw: replaced whole, never changed in place; no deep proxies over the contours drawn every frame.
 	let slide = $state.raw<{
-		model: { wave: Waveform; contour: Contour };
+		model: { wave: Waveform; contour: Contour } | null;
 		take: { wave: Waveform; contour: Contour };
 		suggested: number;
-		sources: { model: Blob; take: Blob };
+		sources: { model: Blob | null; take: Blob };
 	} | null>(null);
+	// Why there is no model wave beside the take: a voice (nothing to decode) or a clip that would not decode.
+	let modelMissing = $state<'voice' | 'unreadable' | null>(null);
 
 	interface ModelClip {
 		blob: Blob;
@@ -179,10 +181,6 @@
 		}
 	}
 
-	function line(c: Contour): LinePoint[] {
-		return c.points.map((p) => ({ time: p.time - c.start, st: p.st }));
-	}
-
 	async function theModel(a: PitchAnalyser): Promise<ModelClip | null> {
 		if (feedback.compare !== 'model' || !loadModel) return null;
 		theModelClip ??= (async () => {
@@ -211,15 +209,16 @@
 			if (clip && ref) {
 				const c = compareContours(ref, take);
 				next.comparison = { sure: c.sure };
-				lines = { learner: c.learner, model: c.model };
 				slide = {
 					model: { wave: clip.wave, contour: ref },
 					take: { wave: analysis.waveform, contour: take },
 					suggested: c.offset,
 					sources: { model: clip.blob, take: blob }
 				};
+				modelMissing = null;
 			} else {
-				lines = { learner: line(take), model: null };
+				slide = { model: null, take: { wave: analysis.waveform, contour: take }, suggested: 0, sources: { model: null, take: blob } };
+				modelMissing = model === 'voice' ? 'voice' : model === 'clip' ? 'unreadable' : null;
 			}
 			const pinyin = speakingPinyin(readings);
 			const thresholds = strictThresholds(level);
@@ -228,8 +227,8 @@
 			outcome = next;
 		} catch {
 			outcome = { failed: true };
-			lines = null;
 			slide = null;
+			modelMissing = null;
 		} finally {
 			busy = false;
 		}
@@ -248,16 +247,15 @@
 			if (takeUrl) URL.revokeObjectURL(takeUrl);
 			takeUrl = URL.createObjectURL(take.blob);
 			outcome = null;
-			lines = null;
 			slide = null;
+			modelMissing = null;
 			onTake?.(take.blob);
 			await judge(take.samples, take.sampleRate, take.blob);
 			return;
 		}
 		// The speaker must be quiet while the microphone listens: what plays here would bleed into the take.
 		audio?.pause();
-		ownSlidePlayer?.stop();
-		slidePlayer?.stop();
+		quietWaves();
 		await mic.start();
 	}
 
@@ -268,7 +266,14 @@
 		return ownSlidePlayer;
 	}
 
+	/** The waves' playback stops when a round button plays something else, so two sounds never mix by accident. */
+	function quietWaves(): void {
+		ownSlidePlayer?.stop();
+		slidePlayer?.stop();
+	}
+
 	function play(url: string): void {
+		quietWaves();
 		if (playTake) return playTake(url);
 		try {
 			audio?.pause();
@@ -301,19 +306,6 @@
 
 <div class="speak" role="group" aria-labelledby="{uid}-h">
 	<h3 id="{uid}-h" class="visually-hidden">{t('study.speaking.panel')}</h3>
-	{#if lines}
-		<figure class="lines">
-			<PitchLines
-				learner={lines.learner}
-				model={lines.model}
-				label={lines.model ? t('study.speaking.lines.both') : t('study.speaking.lines.yours')}
-			/>
-			<figcaption class="legend" aria-hidden="true">
-				{#if lines.model}<span class="model">{t('study.speaking.legend.model')}</span>{/if}
-				<span class="you">{t('study.speaking.legend.you')}</span>
-			</figcaption>
-		</figure>
-	{/if}
 	{#if slide}
 		{#key slide}
 			<SlideCompare
@@ -322,9 +314,15 @@
 				suggested={slide.suggested}
 				sources={slide.sources}
 				player={slidePlayerOf()}
-				bind:open={slideOpen}
+				bind:overlay
+				bind:pitch={showPitch}
 			/>
 		{/key}
+		{#if modelMissing}
+			<p class="note" data-testid="speak-wave-note">
+				{modelMissing === 'voice' ? t('study.speaking.slide.needsClip') : t('study.speaking.slide.unreadable')}
+			</p>
+		{/if}
 	{/if}
 	<div class="buttons">
 		<IconButton
@@ -332,7 +330,10 @@
 			icon="sound"
 			label={t('study.speaking.playModel')}
 			disabled={model === 'none' || !onPlayModel}
-			onclick={() => onPlayModel?.()}
+			onclick={() => {
+				quietWaves();
+				onPlayModel?.();
+			}}
 			data-testid="speak-model"
 		/>
 		<IconButton
@@ -381,28 +382,6 @@
 	}
 	.speak p {
 		margin: 0;
-	}
-	.lines {
-		display: grid;
-		gap: var(--space-1);
-		width: 100%;
-		max-width: 26rem;
-		margin: 0;
-	}
-	.legend {
-		display: flex;
-		justify-content: space-between;
-		color: var(--readable-muted);
-		font-size: var(--font-size-label);
-	}
-	.legend .model::before {
-		content: '- - ';
-	}
-	.legend .you {
-		color: var(--accent);
-	}
-	.legend .you::before {
-		content: '—— ';
 	}
 	.buttons {
 		display: flex;

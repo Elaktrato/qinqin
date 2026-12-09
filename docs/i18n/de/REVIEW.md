@@ -1518,3 +1518,21 @@ has reviewed these strings.** Applied:
   instead of „s“ (a screen reader may read „s“ as a letter; English now says „seconds“ too).
 - Not taken: R1's lower-case after the colon in `aligned` (the line is only announced, never shown).
 - `view`, `waves`, `pitch`, `model`, `take`, `position`, `align` OK from both, as drafted.
+## Say it: two voice-message waves instead of the pitch chart (2026-12-09, #492 rework)
+After the owner tried #519: the take and the model are now drawn as rounded bars (a messenger's voice message), one
+labelled row each or both on one row, with Play buttons under them; the pitch lines became a switch. **Drafted with
+the change; not reviewed yet (no agent or person).** Changed or new:
+- `take` „Deine Aufnahme“ → „Du“ (the row label beside „Vorlage“, as the old pitch legend „du“; capitalised at the start
+  of a row).
+- `overlay` „Tonhöhen übereinander“ → „Übereinander“ (a switch: both waves on one row); `pitch` „Tonhöhenlinien“ →
+  „Tonhöhe zeigen“ (a switch, off by default).
+- `playBoth` „Beide zusammen abspielen“ → „Beide zusammen“, in a group labelled `play` „Abspielen“ with `playModel`
+  „Vorlage“ and `playTake` „Deine Aufnahme“ (new; distinct from the round „Vorlage abspielen“ and „Deine Aufnahme
+  abspielen“ above).
+- New: `takeWave` „Schallwelle deiner Aufnahme“; `duration` „{seconds} s“ (shown) and `durationLong` „{seconds}
+  Sekunden“ (read out); `needsClip` „Zum Vergleichen der Wellen braucht es eine aufgenommene Vorlage. Die Stimme, die
+  hier vorliest, lässt sich nicht als Welle zeigen.“; `unreadable` „Die Aufnahme des Worts ließ sich nicht lesen,
+  deshalb siehst du nur deine Welle.“
+- `advice.compare` / `advice.practiceCompare`: „Linien“ → „Wellen“.
+- Removed: `slide.open`, `slide.view`, `slide.waves`, `lines.both`, `lines.yours`, `legend.model`, `legend.you` (the
+  collapsed button, the tabs and the pitch chart are gone).

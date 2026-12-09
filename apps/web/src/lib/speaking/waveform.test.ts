@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { columns, waveform, WAVEFORM_RATE } from './waveform';
+import { BAR_GAP, BAR_WIDTH, barLayout, bars, columns, waveform, WAVEFORM_RATE } from './waveform';
 
 describe('waveform (#492)', () => {
 	it('keeps the lowest and highest sample of every 5 ms bucket, and the peak', () => {
@@ -53,5 +53,43 @@ describe('columns', () => {
 	it('gives nothing for no pixels or an empty span', () => {
 		expect(columns(w, 0, 1, 0).min.length).toBe(0);
 		expect([...columns(w, 1, 1, 3).max]).toEqual([0, 0, 0]);
+	});
+});
+
+describe('voice-message bars (#492)', () => {
+	// 1 s at 1 kHz: a quiet half (±0.2), then a loud one whose peak is below the line (−0.8 / +0.4).
+	const x = new Float32Array(1000).map((_, i) => (i < 500 ? (i % 2 ? 0.2 : -0.2) : i % 2 ? 0.4 : -0.8));
+	const w = waveform(x, 1000);
+	const round = (b: Float32Array) => [...b].map((v) => Math.round(v * 100) / 100);
+
+	it('takes the loudest sample under each bar, either side of the line, over the clip’s peak', () => {
+		expect(round(bars(w, 0.25))).toEqual([0.25, 0.25, 1, 1]);
+	});
+
+	it('normalises each voice to its own peak: a quiet take is drawn as tall as a loud one', () => {
+		const quiet = waveform(x.map((v) => v / 10), 1000);
+		expect(round(bars(quiet, 0.25))).toEqual([0.25, 0.25, 1, 1]);
+	});
+
+	it('covers the clip to its end: a last bar that runs past it takes what is left', () => {
+		const b = bars(w, 0.3);
+		expect(b.length).toBe(4);
+		expect(b[3]).toBeCloseTo(1, 6);
+		expect(bars(w, 0.5).length).toBe(2);
+	});
+
+	it('is flat for silence and empty for no clip or no step', () => {
+		expect([...bars(waveform(new Float32Array(1000), 1000), 0.25)]).toEqual([0, 0, 0, 0]);
+		expect(bars(waveform(new Float32Array(0), 1000), 0.25).length).toBe(0);
+		expect(bars(w, 0).length).toBe(0);
+	});
+
+	it('lays out as many 3 px bars with 2 px gaps as fit the track', () => {
+		expect(BAR_WIDTH + BAR_GAP).toBe(5);
+		expect(barLayout(300, 1.5)).toEqual({ count: 60, step: 0.025 });
+		expect(barLayout(302, 1).count).toBe(60);
+		expect(barLayout(303, 1).count).toBe(61);
+		expect(barLayout(0, 1)).toEqual({ count: 1, step: 1 });
+		expect(barLayout(300, 0).step).toBe(0);
 	});
 });

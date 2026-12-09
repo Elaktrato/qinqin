@@ -81,3 +81,35 @@ export function columns(w: Waveform, from: number, to: number, pixels: number): 
 	}
 	return { min, max };
 }
+
+/** The bars of the voice-message drawing (#492, the owner's reference): 3 px wide with 2 px between, at any width. */
+export const BAR_WIDTH = 3;
+export const BAR_GAP = 2;
+
+export interface BarLayout {
+	/** How many bars fit across the track. */
+	count: number;
+	/** Seconds each bar stands for on the drawn time line. */
+	step: number;
+}
+
+/** barLayout: as many bars as fit `width` CSS pixels showing `span` seconds (at least one). */
+export function barLayout(width: number, span: number): BarLayout {
+	const count = Math.max(1, Math.floor((Math.max(0, width) + BAR_GAP) / (BAR_WIDTH + BAR_GAP)));
+	return { count, step: span > 0 ? span / count : 0 };
+}
+
+/**
+ * bars: the wave as voice-message bars, one per `step` seconds from the clip's own start to its end: the loudest
+ * sample under each bar (the larger of its lowest and highest) over the clip's peak, so each voice fills its own
+ * height (a quiet take is drawn as tall as a loud model). 0 to 1; all 0 for silence.
+ */
+export function bars(w: Waveform, step: number): Float32Array {
+	if (!(step > 0) || !(w.seconds > 0)) return new Float32Array(0);
+	const count = Math.max(1, Math.ceil(w.seconds / step - 1e-9));
+	const c = columns(w, 0, count * step, count);
+	const out = new Float32Array(count);
+	if (!(w.peak > 0)) return out;
+	for (let k = 0; k < count; k++) out[k] = Math.min(1, Math.max(Math.abs(c.min[k]), Math.abs(c.max[k])) / w.peak);
+	return out;
+}

@@ -1,15 +1,18 @@
-// Drawing the side-by-side view (#492) on a canvas at its real pixel size. The colours come from the page (the
-// theme's tokens, or the system colours in forced-colors mode) and the two voices differ by more than colour: the
-// model is a hollow wave with a dashed pitch line, the take a filled wave with a solid, thicker one.
+// Drawing the comparison view (#492) on a canvas at its real pixel size: each voice as a row of rounded bars like a
+// messenger's voice message (the owner's reference), on one time line. The colours come from the page (the theme's
+// tokens, or the system colours in forced-colors mode) and the two voices differ by more than colour: each stacked
+// row has its own label, and on top of each other the model's bars are outlines and the take's are filled. While a
+// clip plays, the bars already heard are drawn full and the rest faded (a moving play head; none with reduced
+// motion). The pitch lines are optional: the model's dashed, the take's solid and thicker.
 
 import type { Contour } from './contour';
 import { timeToX, type Axis } from './slide';
-import { columns, type Waveform } from './waveform';
+import { BAR_WIDTH } from './waveform';
 
 export interface Ink {
 	model: string;
 	take: string;
-	/** The middle line and the play head. */
+	/** The play head. */
 	rule: string;
 }
 
@@ -27,6 +30,16 @@ export function pitchScale(...contours: (Contour | null)[]): number {
 	return top;
 }
 
+/** The shortest bar, so a silent stretch inside a clip still reads as part of it (a messenger's dotted line). */
+const MIN_BAR = 3;
+/** How faded the bars not yet heard are while a clip plays. */
+const UNHEARD = 0.35;
+
+/** heard: whether the bar starting at `start` (seconds on the model's line, `step` long) has played by `head`. */
+export function heard(start: number, step: number, head: number | null): boolean {
+	return head !== null && start + step / 2 <= head;
+}
+
 function begin(ctx: CanvasRenderingContext2D, size: Size): void {
 	ctx.setTransform(size.dpr, 0, 0, size.dpr, 0, 0);
 	ctx.clearRect(0, 0, size.width, size.height);
@@ -36,38 +49,49 @@ function begin(ctx: CanvasRenderingContext2D, size: Size): void {
 	ctx.lineJoin = 'round';
 }
 
-function midline(ctx: CanvasRenderingContext2D, size: Size, ink: Ink): void {
-	ctx.strokeStyle = ink.rule;
-	ctx.globalAlpha = 0.5;
-	ctx.lineWidth = 1;
+function pill(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void {
 	ctx.beginPath();
-	ctx.moveTo(0, Math.round(size.height / 2) + 0.5);
-	ctx.lineTo(size.width, Math.round(size.height / 2) + 0.5);
-	ctx.stroke();
-	ctx.globalAlpha = 1;
+	if (typeof ctx.roundRect === 'function') ctx.roundRect(x, y, w, h, w / 2);
+	else ctx.rect(x, y, w, h);
 }
 
-/** The wave, one column per CSS pixel: filled (the take) or as an outline (the model). */
-function wave(ctx: CanvasRenderingContext2D, size: Size, w: Waveform, shift: number, axis: Axis, colour: string, filled: boolean): void {
-	const cols = Math.max(1, Math.round(size.width));
-	const c = columns(w, axis.from - shift, axis.to - shift, cols);
-	const half = size.height / 2 - 2;
-	const scale = w.peak > 0 ? half / w.peak : 0;
-	const mid = size.height / 2;
-	ctx.beginPath();
-	for (let p = 0; p < cols; p++) ctx[p === 0 ? 'moveTo' : 'lineTo'](p + 0.5, mid - c.max[p] * scale);
-	for (let p = cols - 1; p >= 0; p--) ctx.lineTo(p + 0.5, mid - c.min[p] * scale);
-	ctx.closePath();
-	if (filled) {
-		ctx.fillStyle = colour;
-		ctx.globalAlpha = 0.45;
-		ctx.fill();
-		ctx.globalAlpha = 1;
-	} else {
-		ctx.strokeStyle = colour;
-		ctx.lineWidth = 1;
-		ctx.stroke();
+export interface Voice {
+	/** Levels 0–1, one per `step` seconds from the clip's start (waveform.ts bars). */
+	bars: Float32Array;
+	contour: Contour | null;
+}
+
+interface BarStyle {
+	colour: string;
+	filled: boolean;
+	/** The alpha of a bar drawn full. */
+	alpha: number;
+}
+
+/** The bars of one voice, `shift` seconds along the model's line; the heard ones full while it plays. */
+function voiceBars(ctx: CanvasRenderingContext2D, size: Size, levels: Float32Array, step: number, shift: number, axis: Axis, head: number | null, style: BarStyle): void {
+	const span = axis.to - axis.from;
+	if (!(span > 0) || !(step > 0)) return;
+	const stepPx = (step / span) * size.width;
+	const w = Math.max(1, Math.min(BAR_WIDTH, stepPx * 0.6));
+	const room = Math.max(MIN_BAR, size.height - 6);
+	ctx.lineWidth = 1.25;
+	for (let k = 0; k < levels.length; k++) {
+		const start = shift + k * step;
+		const x = timeToX(start, size.width, axis) + (stepPx - w) / 2;
+		if (x + w < 0 || x > size.width) continue;
+		const h = Math.max(MIN_BAR, levels[k] * room);
+		ctx.globalAlpha = style.alpha * (head === null || heard(start, step, head) ? 1 : UNHEARD);
+		pill(ctx, x, (size.height - h) / 2, w, h);
+		if (style.filled) {
+			ctx.fillStyle = style.colour;
+			ctx.fill();
+		} else {
+			ctx.strokeStyle = style.colour;
+			ctx.stroke();
+		}
 	}
+	ctx.globalAlpha = 1;
 }
 
 /** A pitch line with a break wherever the voice is unvoiced. */
@@ -107,41 +131,47 @@ function playhead(ctx: CanvasRenderingContext2D, size: Size, at: number | null, 
 
 export interface TrackDrawing {
 	track: 'model' | 'take';
-	wave: Waveform;
-	contour: Contour | null;
+	voice: Voice;
+	/** Seconds each bar stands for. */
+	step: number;
 	/** Seconds added to the clip's time (0 for the model). */
 	shift: number;
 	axis: Axis;
-	/** The pitch scale shared by both tracks, or null to leave the pitch line out. */
+	/** The pitch scale shared by both rows, or null to leave the pitch line out. */
 	top: number | null;
 	/** The play head on the model's time line, or null. */
 	head: number | null;
 }
 
-/** drawTrack: one voice's wave, and its pitch line over it. */
+/** drawTrack: one voice's bars in its own row, and its pitch line over them when asked for. */
 export function drawTrack(ctx: CanvasRenderingContext2D, size: Size, ink: Ink, d: TrackDrawing): void {
 	begin(ctx, size);
-	midline(ctx, size, ink);
 	const colour = d.track === 'model' ? ink.model : ink.take;
-	wave(ctx, size, d.wave, d.shift, d.axis, colour, d.track === 'take');
-	if (d.top !== null && d.contour) pitch(ctx, size, d.contour, d.shift, d.axis, d.top, colour, d.track === 'model');
+	voiceBars(ctx, size, d.voice.bars, d.step, d.shift, d.axis, d.head, { colour, filled: true, alpha: 1 });
+	if (d.top !== null && d.voice.contour) pitch(ctx, size, d.voice.contour, d.shift, d.axis, d.top, colour, d.track === 'model');
 	playhead(ctx, size, d.head, d.axis, ink);
 }
 
 export interface OverlayDrawing {
-	model: Contour | null;
-	take: Contour | null;
+	model: Voice;
+	take: Voice;
+	step: number;
 	shift: number;
 	axis: Axis;
+	/** Draw both pitch lines over the bars. */
+	pitch: boolean;
 	head: number | null;
 }
 
-/** drawOverlay: both pitch lines on one track, the take shifted. */
+/** drawOverlay: both voices on one row: the model's bars as outlines, the take's filled and see-through over them. */
 export function drawOverlay(ctx: CanvasRenderingContext2D, size: Size, ink: Ink, d: OverlayDrawing): void {
 	begin(ctx, size);
-	midline(ctx, size, ink);
-	const top = pitchScale(d.model, d.take);
-	if (d.model) pitch(ctx, size, d.model, 0, d.axis, top, ink.model, true);
-	if (d.take) pitch(ctx, size, d.take, d.shift, d.axis, top, ink.take, false);
+	voiceBars(ctx, size, d.model.bars, d.step, 0, d.axis, d.head, { colour: ink.model, filled: false, alpha: 1 });
+	voiceBars(ctx, size, d.take.bars, d.step, d.shift, d.axis, d.head, { colour: ink.take, filled: true, alpha: 0.6 });
+	if (d.pitch) {
+		const top = pitchScale(d.model.contour, d.take.contour);
+		if (d.model.contour) pitch(ctx, size, d.model.contour, 0, d.axis, top, ink.model, true);
+		if (d.take.contour) pitch(ctx, size, d.take.contour, d.shift, d.axis, top, ink.take, false);
+	}
 	playhead(ctx, size, d.head, d.axis, ink);
 }

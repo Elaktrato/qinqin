@@ -1497,3 +1497,17 @@ draggable, the existing 「お手本を再生」, 「自分の録音を再生」
   taken; both avoid the repeated 合う/合わせる).
 - R2 taken: `view` 「表示方法」 (R1: 「表示の切り替え」; both: 「表示」 alone is vague as a tab list's name).
 - `group`, `waves`, `model`, `take`, `modelWave`, `position` OK from both, as drafted.
+## Say it: two voice-message waves instead of the pitch chart (2026-12-09, #492 rework)
+After the owner tried #519: the take and the model are now drawn as rounded bars (a messenger's voice message), one
+labelled row each or both on one row, with Play buttons under them; the pitch lines became a switch. **Drafted with
+the change; not reviewed yet (no agent or person).** Changed or new:
+- `take` 「自分の録音」 → 「自分」 (the row label beside 「お手本」, as the old legend 「自分」).
+- `overlay` 「音の高さを重ねて表示」 → 「重ねて表示」 (a switch: both waves on one row); `pitch` 「音の高さの線」 →
+  「音の高さを表示」 (a switch, off by default).
+- `playBoth` 「両方を同時に再生」 → 「両方同時に」, in a group labelled `play` 「再生」 with `playModel` 「お手本」 and
+  `playTake` 「自分の録音」 (new; distinct from the round 「お手本を再生」 and 「自分の録音を再生」 above).
+- New: `takeWave` 「自分の録音の波形」; `duration` and `durationLong` both 「{seconds}秒」; `needsClip`
+  「波形を比べるには、録音されたお手本が必要です。ここで読み上げる音声は波形にできません。」; `unreadable`
+  「この語の録音を読み込めなかったため、自分の波形だけを表示しています。」
+- `advice.compare` / `advice.practiceCompare`: 「2本の線」 → 「2つの波形」.
+- Removed: `slide.open`, `slide.view`, `slide.waves`, `lines.both`, `lines.yours`, `legend.model`, `legend.you`.

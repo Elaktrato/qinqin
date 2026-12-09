@@ -168,3 +168,17 @@ export function playPlan(which: Playback, offset: number, modelSeconds: number, 
 	if (from < takeSeconds) parts.push({ track: 'take', delay: Math.max(0, offset), from, length: roundOffset(takeSeconds - from) });
 	return { parts, axisStart: 0, seconds: Math.max(modelSeconds, offset + takeSeconds) };
 }
+
+/** How the waves are laid out: the take alone (no model clip), one row each, or both on one row. */
+export type WaveLayout = 'single' | 'stacked' | 'overlay';
+
+/** waveLayout: Overlay puts both on one row; without a model clip there is only the take, whatever the switch says. */
+export function waveLayout(hasModel: boolean, overlay: boolean): WaveLayout {
+	if (!hasModel) return 'single';
+	return overlay ? 'overlay' : 'stacked';
+}
+
+/** playbacks: what can be played: the model, the take and both together; the take alone without a model clip. */
+export function playbacks(hasModel: boolean): Playback[] {
+	return hasModel ? ['model', 'take', 'both'] : ['take'];
+}

@@ -45,6 +45,29 @@ describe('the lined-up playback (#492)', () => {
 		expect(f.started[1].at).toBeCloseTo(10.3, 6);
 	});
 
+	it('plays both at once from the aligned offset: a take moved earlier starts with the model, part-way in', async () => {
+		const f = fakeContext();
+		const player = createSlidePlayer({ makeContext: () => f.ctx, audioSession: () => null });
+		await player.play(playPlan('both', -0.5, 8, 4), sources);
+		expect(f.started).toHaveLength(2);
+		expect(f.started[0].at).toBeCloseTo(f.started[1].at, 9);
+		expect(f.started.map((s) => [s.from, s.length])).toEqual([
+			[0, 8],
+			[0.5, 3.5]
+		]);
+	});
+
+	it('plays the take where the model is a voice (no clip), and nothing for a plan that needs the model', async () => {
+		const f = fakeContext();
+		const player = createSlidePlayer({ makeContext: () => f.ctx, audioSession: () => null });
+		const take = { model: null, take: sources.take };
+		expect(await player.play(playPlan('take', 0, 0, 4), take)).not.toBeNull();
+		expect(f.started.map((s) => s.duration)).toEqual([4]);
+		expect(await player.play(playPlan('both', 0, 8, 4), take)).toBeNull();
+		expect(await player.play(playPlan('model', 0, 8, 4), take)).toBeNull();
+		expect(f.started).toHaveLength(1);
+	});
+
 	it('plays only as much as is drawn (a clip cut at 20 s stops there)', async () => {
 		const f = fakeContext();
 		const player = createSlidePlayer({ makeContext: () => f.ctx, audioSession: () => null });

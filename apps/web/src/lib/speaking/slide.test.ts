@@ -11,9 +11,11 @@ import {
 	offsetRange,
 	pathOffset,
 	playPlan,
+	playbacks,
 	STEP,
 	timeToX,
-	visibleRange
+	visibleRange,
+	waveLayout
 } from './slide';
 
 /** A contour with frames every 10 ms from `start`; `st(i)` per frame (null: unvoiced). */
@@ -166,5 +168,19 @@ describe('playing lined up', () => {
 		// The waves are cut at MAX_TAKE_SECONDS: the drawn length is what plays, not the whole recording.
 		expect(playPlan('model', 0, 20, 3).parts[0].length).toBe(20);
 		expect(playPlan('both', 2, 20, 20).parts[1]).toEqual({ track: 'take', delay: 2, from: 0, length: 20 });
+	});
+});
+
+describe('the waves’ layout and what plays (#492, the owner’s view)', () => {
+	it('stacks one row each by default, puts both on one row with Overlay, and shows the take alone without a model', () => {
+		expect(waveLayout(true, false)).toBe('stacked');
+		expect(waveLayout(true, true)).toBe('overlay');
+		expect(waveLayout(false, false)).toBe('single');
+		expect(waveLayout(false, true)).toBe('single');
+	});
+
+	it('offers the model, the take and both together; only the take without a model clip', () => {
+		expect(playbacks(true)).toEqual(['model', 'take', 'both']);
+		expect(playbacks(false)).toEqual(['take']);
 	});
 });
