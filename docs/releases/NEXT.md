@@ -57,6 +57,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   starts at once. The study history and the voice check, and a test's words and
   grammar, load side by side. While a lesson loads, grey lines in its shape pulse gently (still, with reduced motion)
   instead of a bare "Loading…" under "Courses"; Close stays usable.
+- **Dictation cards no longer scroll while you write by hand.** When a dictation card opened, its answer field was
+  scrolled to the middle of the screen a moment later even if you had already tapped "Write by hand", so the page
+  could move under your pen mid-stroke. The field is now centred only while it still has focus.
 
 ## Upgrading
 
