@@ -106,6 +106,8 @@ for (const width of Object.keys(WIDTHS) as Width[]) {
 					const paragraph = page.getByText(TEXT);
 					await expect(paragraph).toBeVisible();
 					await context.setOffline(true);
+					// The offline note pushes the page down when it appears; wait for it before aiming at 银.
+					await expectOffline(page);
 					if (width === 'phone') await tapAt(paragraph, '银');
 					else await pointAt(page, paragraph, '银');
 					const popup = page.getByRole('dialog', { name: /银行/ });
