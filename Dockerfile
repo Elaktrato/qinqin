@@ -117,8 +117,8 @@ RUN mkdir -p /out && if [ "$WITH_OCR" = "1" ]; then sh /src/scripts/fetch-tessda
 # Crates come from crates.io as Cargo.lock pins them (--locked). /out/licenses gets the sidecar's licence,
 # THIRD-PARTY.md (every crate with its licence text, scripts/speech-third-party.mjs) and, in alpine/, the licence texts
 # of Alpine's onnxruntime and the libraries it pulls in (Alpine's packages install none; committed in
-# speech-engine/licences/alpine, abseil-cpp's is the Apache-2.0 text; the notices of the code protobuf bundles, such as
-# utf8_range, MIT, come from Alpine's own `protoc --notices`). --build-arg WITH_SPEECH=0 skips the build; /out then
+# speech-engine/licences/alpine, utf8_range's MIT text among them; abseil-cpp's is the Apache-2.0 text; the notices of
+# the code protobuf bundles also come from Alpine's own `protoc --notices`). --build-arg WITH_SPEECH=0 skips the build; /out then
 # stays empty.
 FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS speech
 ARG WITH_SPEECH=1

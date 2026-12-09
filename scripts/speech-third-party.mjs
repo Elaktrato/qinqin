@@ -46,7 +46,8 @@ export const COMMITTED_TEXTS = {
 export const ALPINE_TEXTS = [
 	'speech-engine/licences/alpine/onnxruntime-LICENSE.txt',
 	'speech-engine/licences/alpine/protobuf-LICENSE.txt',
-	'speech-engine/licences/alpine/re2-LICENSE.txt'
+	'speech-engine/licences/alpine/re2-LICENSE.txt',
+	'speech-engine/licences/alpine/utf8_range-LICENSE.txt'
 ];
 
 const readRepoFile = (file) => (existsSync(join(root, file)) ? readFileSync(join(root, file), 'utf8') : null);

@@ -134,7 +134,10 @@ const VERBATIM = {
 	// https://raw.githubusercontent.com/protocolbuffers/protobuf/v31.1/LICENSE (BSD-3-Clause)
 	'speech-engine/licences/alpine/protobuf-LICENSE.txt': '6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d',
 	// https://raw.githubusercontent.com/google/re2/2025-11-05/LICENSE (BSD-3-Clause)
-	'speech-engine/licences/alpine/re2-LICENSE.txt': '6040cda75d90b1738292a631d89934c411ef7ffd543c4d6a1b7edfc8edf29449'
+	'speech-engine/licences/alpine/re2-LICENSE.txt': '6040cda75d90b1738292a631d89934c411ef7ffd543c4d6a1b7edfc8edf29449',
+	// https://raw.githubusercontent.com/protocolbuffers/protobuf/v31.1/third_party/utf8_range/LICENSE (MIT; the
+	// utf8_range code compiled into libprotobuf 31.1)
+	'speech-engine/licences/alpine/utf8_range-LICENSE.txt': '02de69b64fc36d9e938f418e52723e42f0b2b226d58a9cb3c8dcbdf7059f5074'
 };
 
 test('the committed lindera and Alpine licence texts are the upstream LICENSE files, verbatim', () => {
