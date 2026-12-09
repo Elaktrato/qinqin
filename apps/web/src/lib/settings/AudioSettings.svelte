@@ -14,6 +14,7 @@
 	import {
 		AUDIO_AUTOPLAY_KEY,
 		AUDIO_DEVICE_VOICE_KEY,
+		NATURAL_VOICE_CHOICES,
 		NATURAL_VOICE_KEY,
 		readAudioSettings,
 		readNaturalVoice,
@@ -47,8 +48,13 @@
 	let error = $state('');
 	let saving = $state(false);
 	// The value shown while a save is in flight; dropped on failure, so the box
-	// goes back to the stored setting instead of showing a change that never saved.
-	let pending = $state<Record<string, unknown>>({});
+	// goes back to the stored setting instead of showing a change that never saved. One typed field per setting.
+	interface PendingAudio {
+		[AUDIO_AUTOPLAY_KEY]?: boolean;
+		[AUDIO_DEVICE_VOICE_KEY]?: boolean;
+		[NATURAL_VOICE_KEY]?: NaturalVoiceChoice;
+	}
+	let pending = $state<PendingAudio>({});
 
 	// In the Android app the device voice is the phone's text-to-speech engine, and it may have no Chinese or
 	// Japanese voice installed: say so, with where to fix it. Nothing is asked in a browser.
@@ -63,7 +69,7 @@
 
 	// The natural voice: shown only while the server offers it for this language (GET /api/speech).
 	const offered = $derived(natural !== null && language !== '' && natural.available(language));
-	const voice = $derived((pending[NATURAL_VOICE_KEY] as NaturalVoiceChoice | undefined) ?? readNaturalVoice(settings));
+	const voice = $derived(pending[NATURAL_VOICE_KEY] ?? readNaturalVoice(settings));
 	const credit = $derived(natural?.pack(language) ?? null);
 	const sample = $derived(aiVoiceSample(language));
 	// Why the device voice speaks now although a natural voice is chosen: offline, or the server failed just now.
@@ -96,19 +102,33 @@
 		}
 	}
 
-	async function change(key: string, value: unknown) {
+	async function change<K extends keyof PendingAudio>(key: K, value: NonNullable<PendingAudio[K]>): Promise<void> {
 		error = '';
 		saving = true;
-		pending = { ...pending, [key]: value };
+		const next: PendingAudio = { ...pending };
+		next[key] = value;
+		pending = next;
 		try {
 			await onChange({ [key]: value });
 		} catch (err) {
 			error = errorText(err, t('settings.saveFailed'));
 		} finally {
-			const { [key]: _done, ...rest } = pending;
-			pending = rest;
+			settle(key);
 			saving = false;
 		}
+	}
+
+	/** settle drops the value shown while `key` was saving. */
+	function settle(key: keyof PendingAudio): void {
+		const rest: PendingAudio = { ...pending };
+		delete rest[key];
+		pending = rest;
+	}
+
+	/** The radio list hands a string: only a known choice is saved. */
+	function chooseVoice(value: string): void {
+		const choice = NATURAL_VOICE_CHOICES.find((c) => c === value);
+		if (choice !== undefined) void change(NATURAL_VOICE_KEY, choice);
 	}
 </script>
 
@@ -153,7 +173,7 @@
 					{ value: 'male', label: t('settings.audio.natural.male') },
 					{ value: 'off', label: t('settings.audio.natural.off') }
 				]}
-				onchange={(value) => change(NATURAL_VOICE_KEY, value)}
+				onchange={chooseVoice}
 			/>
 			<p class="note">{t('settings.audio.natural.needsServer')}</p>
 			{#if fallback}
