@@ -6,6 +6,7 @@
 	import { onMount } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import StartOffer from '#lib/starter/StartOffer.svelte';
+	import { StartOfferSection } from '#lib/starter/startOfferSection.svelte.ts';
 	import LevelCheckOffer from '#lib/placement/LevelCheckOffer.svelte';
 	import HomeMilestones from '#lib/milestones/HomeMilestones.svelte';
 	import HomeHead from '#lib/home/HomeHead.svelte';
@@ -32,6 +33,8 @@
 	// A request to open the edit mode: the address (`?edit`, read when Home mounts) or a link while Home is open (the
 	// bottom bar's "Edit the bar", app.homeEdit). A new object each time, so the same part can be asked for again.
 	let openEdit = $state<{ part: HomeEditPart } | null>(null);
+	// The start offer sits above the head, outside the widget grid, yet edit mode takes it off and brings it back.
+	const startSection = new StartOfferSection();
 
 	// A refresh behind the held study rows or log failed (#290): the widgets keep
 	// what they show, and one quiet line says it may be out of date.
@@ -88,7 +91,7 @@
 
 	<!-- Out of the way while Home is edited, but kept: Done brings them back as they were. -->
 	<div class="head" hidden={editing}>
-		<StartOffer />
+		<StartOffer section={startSection} />
 		<HomeHead />
 		<LevelCheckOffer />
 
@@ -101,7 +104,7 @@
 	</div>
 
 	{#if layoutReady}
-		<HomeWidgets {layout} bind:editing open={openEdit} />
+		<HomeWidgets {layout} bind:editing open={openEdit} sections={[startSection]} />
 	{/if}
 </div>
 

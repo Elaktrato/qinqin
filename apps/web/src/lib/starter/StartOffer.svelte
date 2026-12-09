@@ -3,6 +3,7 @@
 	// startWays). One choice, one Start: follow the course (#225), the Starter words with Starter mode (#214), find my
 	// place in the course (#224) or declare the levels I know (#74). It took the place of the separate course-start,
 	// Starter and placement offers; their "Not now" keys still count. Quiet on any failure: the offer is a nicety.
+	// Home's edit mode (#493) lists it through `section`: its × is "Not now", and its hidden list brings it back.
 	import { goto } from '$app/navigation';
 	import { getSchemes } from '#lib/api/schemes.ts';
 	import { starterSets } from '#lib/api/starter.ts';
@@ -17,17 +18,27 @@
 	import { placementFirst } from '#lib/features/courses/tests.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
 	import { declarableSchemes } from '#lib/placement/levels.ts';
-	import { isDismissed, setDismissed } from '#lib/placement/offer.ts';
+	import { isDismissed } from '#lib/placement/offer.ts';
 	import { loadStudyHistory, onStudyChange, touches } from '#lib/studycore/data.ts';
 	import { Button, RadioList } from '#lib/ui/index.ts';
-	import { isStarterDismissed, setStarterDismissed } from './offer';
+	import { isStarterDismissed } from './offer';
 	import { readStarterSettings, starterProfile } from './starter';
-	import { isCourseStartDismissed, setCourseStartDismissed, startWays, type StartWay } from './startOffer';
+	import { clearStartDismissed, dismissStart, isCourseStartDismissed, startWays, type StartWay } from './startOffer';
+	import type { StartOfferSection } from './startOfferSection.svelte.ts';
 	import StarterAdd from './StarterAdd.svelte';
+
+	let {
+		section = null
+	}: {
+		/** Home's handle for the edit mode (#493): it lists the offer while it shows and offers it back while it is off. */
+		section?: StartOfferSection | null;
+	} = $props();
 
 	const session = useSession();
 
 	let ways = $state.raw<StartWay[]>([]);
+	// The ways a "Not now" took away (every dismissal key ignored): what the edit mode's hidden list brings back.
+	let offered = $state.raw<StartWay[]>([]);
 	let course = $state.raw<{ start: string; placement: string | null } | null>(null);
 	let choice = $state<string>('');
 	let seq = 0;
@@ -80,6 +91,7 @@
 		void changes;
 		const mine = ++seq;
 		ways = [];
+		offered = [];
 		if (ws === undefined || ws === null || !ready) return;
 		void (async () => {
 			const code = ws.language.toLowerCase().split('-')[0];
@@ -98,7 +110,7 @@
 					placement: first === null ? null : courseHref({ view: 'placement', course: found.id, section: first })
 				};
 			}
-			const next = startWays({
+			const facts = {
 				fresh: history.cards.length === 0 && (history.known?.length ?? 0) === 0 && history.courseEvents.length === 0,
 				course: start,
 				courseDismissed: isCourseStartDismissed(storage(), ws.id),
@@ -106,9 +118,11 @@
 				starterDismissed: isStarterDismissed(storage(), ws.id),
 				schemes: declarableSchemes(ws.language, Array.isArray(schemes) ? schemes : []).length,
 				placementDismissed: isDismissed(storage(), ws.id)
-			});
+			};
+			const next = startWays(facts);
 			course = start;
 			ways = next;
+			offered = startWays({ ...facts, courseDismissed: false, starterDismissed: false, placementDismissed: false });
 			if (!next.includes(choice as StartWay)) choice = next[0] ?? '';
 		})();
 	});
@@ -127,15 +141,38 @@
 		else if (choice === 'known') void goto('/settings?tab=known#known');
 	}
 
+	// "Not now", and × in Home's edit mode (#493): the same keys, so either one hides it and the other agrees.
 	function later(): void {
 		const ws = workspace;
-		if (ws) {
-			if (course !== null) setCourseStartDismissed(storage(), ws.id);
-			setStarterDismissed(storage(), ws.id);
-			setDismissed(storage(), ws.id);
-		}
+		if (ws) dismissStart(storage(), ws.id, course !== null);
 		ways = [];
 	}
+
+	// Back from the edit mode's hidden list (#493): every "Not now" of this workspace goes.
+	function restore(): void {
+		const ws = workspace;
+		if (!ws || offered.length === 0) return;
+		clearStartDismissed(storage(), ws.id);
+		ways = offered;
+		if (!offered.includes(choice as StartWay)) choice = offered[0] ?? '';
+	}
+
+	// Starter words added: nothing is offered any more (the workspace is no longer fresh).
+	function added(): void {
+		ways = [];
+		offered = [];
+	}
+
+	$effect(() => {
+		if (section === null) return;
+		return section.attach({ remove: later, restore });
+	});
+
+	$effect(() => {
+		if (section === null) return;
+		section.language = workspace?.language ?? '';
+		section.state = ways.length > 0 && workspace ? 'shown' : offered.length > 0 && workspace ? 'hidden' : 'none';
+	});
 </script>
 
 {#if ways.length > 0 && workspace}
@@ -145,7 +182,7 @@
 		<RadioList label={t('app.home.start.title')} bind:value={choice} {options} />
 		<div class="actions">
 			{#if choice === 'starter'}
-				<StarterAdd language={workspace.language} workspaceId={workspace.id} label={t('app.home.start.go')} enableMode wide onadded={() => (ways = [])} />
+				<StarterAdd language={workspace.language} workspaceId={workspace.id} label={t('app.home.start.go')} enableMode wide onadded={added} />
 			{:else}
 				<Button variant="primary" wide onclick={go}>{t('app.home.start.go')}</Button>
 			{/if}

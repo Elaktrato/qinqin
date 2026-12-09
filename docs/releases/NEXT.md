@@ -84,7 +84,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the bottom bar's **Edit the bar** goes there too. Your stored layout and bar stay as they were (the same
   `home-layout` and `nav-layout` rows; no contract change). Edit mode reads your layout fresh as it opens (and when
   you come back to the tab), so a change made on another device is never overwritten by an old copy; **Done** waits
-  for a save that is under way and stays open, with **Retry**, if it failed. See
+  for a save that is under way and stays open, with **Retry**, if it failed. A new workspace's **How would you like
+  to start?** is listed too, above the widgets: × takes it off Home just like its **Not now** (for that workspace, on
+  this device), with **Undo**, and the hidden widgets' list brings it back, after a **Not now** as well. See
   [Editing the home page](https://github.com/Elaktrato/qinqin/wiki/Finding-your-way#editing-the-home-page).
 - Home: the activity widget's types are one row you swipe sideways instead of four wrapped rows; a soft
   fade at the edge shows there is more, and the arrow keys move between them. Other long tab rows (packs, the mistake

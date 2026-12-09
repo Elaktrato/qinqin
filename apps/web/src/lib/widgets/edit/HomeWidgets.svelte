@@ -51,17 +51,24 @@
 	import { insertIndex, nearestIndex, type Box } from './gridDrag';
 	import { HeatmapChoice, type HomeLayout } from './homeLayout.svelte.ts';
 	import type { HomeEditPart } from './editRequest.svelte.ts';
+	import type { HomeSection } from './homeSection.ts';
 
 	let {
 		layout,
 		editing = $bindable(false),
-		open = null
+		open = null,
+		sections = []
 	}: {
 		layout: HomeLayout;
 		/** Edit mode is on (Home hides its head meanwhile). */
 		editing?: boolean;
 		/** A request to open edit mode at a part (the address `?edit`, a link from elsewhere): a new object each time. */
 		open?: { part: HomeEditPart } | null;
+		/**
+		 * Parts of Home outside the grid that edit mode still lists (the start offer, homeSection.ts): a card with × above
+		 * the widgets while one shows, an entry of the hidden list while it is off. They keep their place on Home.
+		 */
+		sections?: readonly HomeSection[];
 	} = $props();
 
 	const session = useSession();
@@ -76,6 +83,8 @@
 	const onHome = $derived(resolveLayout(layout.stored, available, 'home'));
 	const listed = $derived(onHome.map((widget) => widget.id));
 	const hidden = $derived(available.filter((widget) => widget.surfaces.includes('home') && !listed.includes(widget.id)));
+	const shownSections = $derived(sections.filter((section) => section.state === 'shown'));
+	const hiddenSections = $derived(sections.filter((section) => section.state === 'hidden'));
 	const emptyReason = $derived(homeEmptyReason(layout.stored, onHome.length));
 	const isDefault = $derived(JSON.stringify(editableLayout(layout.stored)) === JSON.stringify([...DEFAULT_LAYOUT]));
 
@@ -306,8 +315,9 @@
 
 	// ---- Changes ---------------------------------------------------------------------------------------------
 	let announcement = $state('');
-	// `index`: the widget's slot in the whole stored layout (ids of other workspaces and switched-off features too).
-	let undo = $state<{ message: string; id: string; title: string; index: number } | null>(null);
+	// `index`: the widget's slot in the whole stored layout (ids of other workspaces and switched-off features too);
+	// `section`: a part outside the grid was taken off instead (it comes back to its own place).
+	let undo = $state<{ message: string; id: string; title: string; index: number; section?: HomeSection } | null>(null);
 	let confirmingReset = $state(false);
 	let sheetOpen = $state(false);
 	let panelTab = $state<string>('widgets');
@@ -360,10 +370,42 @@
 		else focusAfterLast();
 	}
 
+	function focusSection(id: string): void {
+		document.querySelector<HTMLElement>(`[data-home-section="${id}"] [data-name]`)?.focus();
+	}
+
+	// A part outside the grid (the start offer): its owner keeps the choice; focus goes on to the first widget's ×.
+	async function removeSection(section: HomeSection): Promise<void> {
+		section.remove();
+		undo = { message: t('settings.home.removed', { widget: section.title }), id: section.id, title: section.title, index: -1, section };
+		await tick();
+		if (listed.length > 0) focusAction(listed[0], 'remove');
+		else focusAfterLast();
+	}
+
+	async function restoreSection(section: HomeSection): Promise<void> {
+		section.restore();
+		say(t('app.home.edit.restored', { widget: section.title }));
+		await tick();
+		if (editing) focusSection(section.id);
+		else editButton?.focus();
+	}
+
+	async function restoreSectionFromSheet(section: HomeSection): Promise<void> {
+		sheetOpen = false;
+		await tick();
+		await Promise.resolve();
+		await restoreSection(section);
+	}
+
 	async function undoRemove(): Promise<void> {
 		const last = undo;
 		undo = null;
 		if (!last) return;
+		if (last.section) {
+			await restoreSection(last.section);
+			return;
+		}
 		// Back into its exact slot of the stored layout; anything changed since keeps its place.
 		const ids = editableLayout(layout.stored).filter((id) => id !== last.id);
 		ids.splice(Math.max(0, Math.min(ids.length, last.index)), 0, last.id);
@@ -555,6 +597,27 @@
 
 <div class="edit-layout" class:editing class:wide={editing && !phone}>
 	<div class="main">
+		{#if editing && shownSections.length > 0}
+			<!-- Parts above the head (the start offer): they keep their place, so only × (no handle, no moving). -->
+			<div class="widgets editing compact sections">
+				{#each shownSections as section (section.id)}
+					<div class="widget" role="group" aria-label={section.title} data-home-section={section.id}>
+						<div class="tools">
+							<span class="grip-space" aria-hidden="true"></span>
+							<span class="name" tabindex="-1" data-name>{section.title}</span>
+							<IconButton
+								icon="close"
+								size="s"
+								label={t('app.home.edit.remove', { widget: section.title })}
+								data-action="remove"
+								onclick={() => void removeSection(section)}
+							/>
+						</div>
+						{#if section.description}<p class="description">{section.description}</p>{/if}
+					</div>
+				{/each}
+			</div>
+		{/if}
 		{#if placed.length > 0 || editing}
 			<div
 				class="widgets"
@@ -701,10 +764,17 @@
 	title={t('app.home.edit.add')}
 	returnFocus={() => addButton ?? null}
 >
-	{#if hidden.length === 0}
+	{#if hidden.length === 0 && hiddenSections.length === 0}
 		<p class="hint">{t('app.home.edit.allShown')}</p>
 	{:else}
 		<ul class="sheet-list">
+			{#each hiddenSections as section (section.id)}
+				<li data-hidden-section={section.id}>
+					<Row label={section.title} sub={section.description} onclick={() => void restoreSectionFromSheet(section)}>
+						{#snippet lead()}<Icon name="add" />{/snippet}
+					</Row>
+				</li>
+			{/each}
 			{#each hidden as widget (widget.id)}
 				<li>
 					<Row label={widget.title} sub={widget.description} onclick={() => addFromSheet(widget)}>
@@ -743,10 +813,27 @@
 			<Button variant="plain" onclick={() => session.features.load()}>{t('settings.home.retry')}</Button>
 		</p>
 	{/if}
-	{#if hidden.length === 0}
+	{#if hidden.length === 0 && hiddenSections.length === 0}
 		<p class="hint">{t('app.home.edit.allShown')}</p>
 	{:else}
 		<ul class="hidden-list">
+			<!-- A part above the head comes back to its own place: Add only, no drag into the grid. -->
+			{#each hiddenSections as section (section.id)}
+				<li class="fixed" data-hidden-section={section.id}>
+					<span class="grip-space" aria-hidden="true"></span>
+					<span class="text">
+						<span class="title">{section.title}</span>
+						{#if section.description}<span class="description">{section.description}</span>{/if}
+					</span>
+					<Button
+						variant="plain"
+						icon="add"
+						data-action="add"
+						aria-label={t('app.home.edit.addNamed', { widget: section.title })}
+						onclick={() => void restoreSection(section)}>{t('app.home.edit.addShort')}</Button
+					>
+				</li>
+			{/each}
 			{#each hidden as widget (widget.id)}
 				<li data-hidden-widget={widget.id} onpointerdown={(event) => grabHidden(event, widget)}>
 					<span class="grip" aria-hidden="true"><Icon name="grip" /></span>
@@ -957,6 +1044,16 @@
 		color: var(--readable-muted);
 		cursor: grab;
 		touch-action: none;
+	}
+
+	/* The handle's room where nothing can be dragged (a part above the head): names line up with the widgets'. */
+	.grip-space {
+		flex: none;
+		inline-size: var(--hit);
+	}
+
+	.hidden-list li.fixed {
+		cursor: default;
 	}
 
 	.widget.dragging .grip {
