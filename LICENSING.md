@@ -16,7 +16,7 @@ CC BY 4.0, see below: the Japanese lemmatizer rule table `server/internal/lemma/
 themes `server/internal/themes/builtin/qinqin` and `server/internal/themes/builtin/qinqin-extras`. The other themes in
 `server/internal/themes/builtin/` (Catppuccin, Dracula, Everforest, Gruvbox, Kanagawa, Nord, Rosé Pine, Tokyo
 Night) are third-party palettes under their own licences, each with a `LICENSE` file in its folder.
-The speech front ends `server/internal/speech/frontend/` (except `sandhi.go`) are a port of misaki (hexgrad, Apache-2.0; its Chinese part adapted from PaddleSpeech, Apache-2.0, its Japanese part from cutlet, MIT, Paul O'Leary McCann) and stay under Apache-2.0, with `LICENSE-misaki` and `NOTICE` in the folder.
+The speech front ends `server/internal/speech/frontend/` (except `sandhi.go`) are a port of misaki (hexgrad, Apache-2.0; its Chinese part adapted from PaddleSpeech, Apache-2.0, its Japanese part from cutlet, MIT, Paul O'Leary McCann) and stay under Apache-2.0, with `LICENSE-misaki`, cutlet's MIT text `LICENSE-cutlet` and `NOTICE` in the folder.
 
 ### Dependencies
 

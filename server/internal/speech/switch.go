@@ -1,7 +1,3 @@
-// Package speech is the natural voice on the server (docs/contracts/speech/):
-// for now the administrator's switch "Offer the natural voice"; the speech
-// service (front ends, cache, limits) joins it in later tasks. The sidecar
-// process is speech/engine.
 package speech
 
 import (

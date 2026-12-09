@@ -30,6 +30,7 @@ import (
 	"qinqin/internal/packs"
 	"qinqin/internal/permissions"
 	"qinqin/internal/reminders"
+	"qinqin/internal/speech"
 	"qinqin/internal/speech/engine"
 	"qinqin/internal/update"
 	"qinqin/internal/webdist"
@@ -331,6 +332,9 @@ func (in *instance) apiOptions() []api.Option {
 		api.WithDoctorSettings(cfg.Doctor),
 		// Available to install (QINQIN_PACK_FETCH) and Server admin → Speech.
 		api.WithPackFetch(cfg.Speech.PackFetch),
+		// The natural voice's clip cache (QINQIN_SPEECH_CACHE_MB, decimal
+		// MB), which Server admin → Speech reports and empties.
+		api.WithSpeechCache(speech.NewCache(in.db, in.data, int64(cfg.Speech.CacheMB)*1_000_000)),
 	}
 	if in.speech != nil {
 		opts = append(opts, api.WithSpeechEngine(in.speech))

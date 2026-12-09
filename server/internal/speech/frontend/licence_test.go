@@ -2,6 +2,8 @@ package frontend
 
 import (
 	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
 	"os"
 	"strings"
 	"testing"
@@ -49,6 +51,27 @@ func TestLicenceFiles(t *testing.T) {
 		if !bytes.Contains(src, []byte("misaki")) || !bytes.Contains(src, []byte("Apache")) {
 			t.Errorf("%s: the header does not credit misaki (Apache-2.0)", name)
 		}
+	}
+}
+
+// LICENSE-cutlet is cutlet's MIT licence, verbatim, from
+// https://raw.githubusercontent.com/polm/cutlet/8503424854f02214b3a2f5a6ed50461561314907/LICENSE
+// ("Copyright (c) 2020 Paul O'Leary McCann"), and NOTICE points to it.
+func TestCutletLicenceIsVerbatim(t *testing.T) {
+	raw, err := os.ReadFile("LICENSE-cutlet")
+	if err != nil {
+		t.Fatal(err)
+	}
+	sum := sha256.Sum256(raw)
+	if got, want := hex.EncodeToString(sum[:]), "8736ad0d4636cb6dabae3e97e99c08f5c0c08b8c451f1d489b29a0d63bebf074"; got != want {
+		t.Errorf("LICENSE-cutlet sha256 = %s, want %s", got, want)
+	}
+	notice, err := os.ReadFile("NOTICE")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Contains(notice, []byte("LICENSE-cutlet")) {
+		t.Error("NOTICE does not point to LICENSE-cutlet")
 	}
 }
 

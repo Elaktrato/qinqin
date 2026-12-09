@@ -35,9 +35,10 @@ type SpeechEngine interface {
 }
 
 // SpeechCache is the natural voice's clip cache as Server admin → Speech
-// sees it: its size, and emptying it. Until the speech service brings its
-// own (task C6), the server works on the speech_clips rows and the files
-// under <data>/speech-cache/ (speech.ClipTable).
+// sees it: its size, and emptying it. The speech service's *speech.Cache
+// is one (serve passes it with WithSpeechCache); without it the server
+// works on the speech_clips rows and the files under <data>/speech-cache/
+// directly (speech.ClipTable).
 type SpeechCache interface {
 	Bytes(ctx context.Context) (int64, error)
 	Clear(ctx context.Context) error
@@ -54,7 +55,8 @@ func WithPackFetch(enabled bool) Option { return func(s *server) { s.fetchArea.f
 func WithSpeechEngine(e SpeechEngine) Option { return func(s *server) { s.fetchArea.engine = e } }
 
 // WithSpeechCache replaces the clip cache Server admin → Speech reports and
-// empties (the speech service's, once it exists).
+// empties: the speech service's (*speech.Cache), so emptying it waits for
+// a clip being stored.
 func WithSpeechCache(c SpeechCache) Option { return func(s *server) { s.fetchArea.cache = c } }
 
 // fetchStagePrefix names the directory a fetch stages its pack in, under
@@ -572,7 +574,11 @@ func (s *adminFetchAPI) speechCache() SpeechCache {
 	if s.cache != nil {
 		return s.cache
 	}
-	// Until the speech service (task C6) passes its cache with
-	// WithSpeechCache: the rows and files themselves.
+	// Without WithSpeechCache (tests, tools): the rows and files
+	// themselves, with no locking against a writer.
 	return speech.NewClipTable(s.db, s.dataDir)
 }
+
+// The speech service's clip cache is what Server admin → Speech reads and
+// empties (serve passes it with WithSpeechCache).
+var _ SpeechCache = (*speech.Cache)(nil)
