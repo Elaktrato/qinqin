@@ -55,6 +55,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Community, a group and its subpages, a challenge, Sharing and the study plan now use the same column width as the
   other pages, so their titles, rows and empty states line up with the rest. In the Design editor's preview, the
   menu bar sample is inset like the content above it.
+- **Android emulator job: Chromium's error page no longer passes as the app.** When the WebView showed "Webpage not
+  available … net::ERR_EMPTY_RESPONSE" (chrome-error://) instead of the app, the driver's start and render checks
+  took its text for the app, and the run showed several confusing step failures (among them "Cannot read properties
+  of undefined (reading 'getRegistrations')"). That step now fails once, saying the WebView showed Chromium's error
+  page instead of the app, not served by the service worker; the service worker probes answer on such a page.
 - **Courses: lessons open faster, with a loading state.** A lesson read its words' meanings twice (once for the
   unit, once more for the lesson) and asked the server again on every open; it now reads them once and keeps them, per
   workspace, for the session (until its dictionary settings change or the entry is edited), so a lesson opened again
