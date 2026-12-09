@@ -1080,8 +1080,13 @@
 
 	/* A wide table scrolls inside its own named region; no box (#106).
 	   The row header keeps the cells' size and colour, not the column
-	   header's label style, and wraps between words like the other cells. */
+	   header's label style, and wraps between words like the other cells.
+	   It keeps room for about twenty characters a line, so a long pack name
+	   takes two or three lines instead of five, and the minimums together
+	   still fit the content column; on a phone the table scrolls inside its
+	   region. */
 	.name {
+		min-inline-size: 12em;
 		font-size: inherit;
 		font-weight: var(--weight-strong);
 		color: inherit;
