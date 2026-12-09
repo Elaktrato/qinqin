@@ -44,6 +44,11 @@ export interface FitPadOptions {
 	end: () => Element | null | undefined;
 	/** A sticky bar at the bottom of the screen whose height is not free space (the card's docked actions). */
 	dock?: () => Element | null | undefined;
+	/**
+	 * Elements above the pad whose height changes the free space (the study face's tags, #486): a change of their
+	 * size refits the pad, as a change of the container's does.
+	 */
+	watch?: (node: HTMLElement) => readonly (Element | null | undefined)[];
 }
 
 /** The nearest ancestor that scrolls vertically, or null for the page itself. */
@@ -99,6 +104,7 @@ export function fitPad(node: HTMLElement, options: FitPadOptions): { update: (o:
 	fit();
 	const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(schedule) : null;
 	if (node.parentElement) observer?.observe(node.parentElement);
+	for (const el of opts.watch?.(node) ?? []) if (el) observer?.observe(el);
 	window.addEventListener('resize', schedule);
 	return {
 		update(o: FitPadOptions) {

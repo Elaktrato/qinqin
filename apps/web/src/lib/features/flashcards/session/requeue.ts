@@ -66,30 +66,19 @@ export function reviewRecorded(item: FlowItem): boolean {
 }
 
 export interface QueueProgress {
-	/** Unique cards reached, counting the current one unless it is a re-show. */
+	/** Showings reached, the current one included (a re-show counts like any card). */
 	position: number;
-	/** Unique cards in the session. */
+	/** Showings in the session: every card and every re-show queued so far (#486: a card that comes back adds one). */
 	total: number;
-	/** Re-shows still ahead, the current one included. */
-	pending: number;
-	/** The current item is a re-show. */
-	reshowing: boolean;
 }
 
-/** progressOf counts unique cards; re-shows never grow the total. */
+/**
+ * progressOf counts showings (#486): a re-show adds one to the total ("3 / 21" instead of "3 / 20, 1 to repeat"), so
+ * the count and the progress bar share one total and the position never goes back.
+ */
 export function progressOf(queue: readonly FlowItem[], index: number): QueueProgress {
-	let position = 0;
-	let total = 0;
-	let pending = 0;
-	queue.forEach((item, i) => {
-		if (item.reshow === undefined) {
-			total += 1;
-			if (i <= index) position += 1;
-		} else if (i >= index) {
-			pending += 1;
-		}
-	});
-	return { position, total, pending, reshowing: queue[index]?.reshow !== undefined };
+	const total = queue.length;
+	return { position: Math.max(0, Math.min(total, index + 1)), total };
 }
 
 /** removeAt drops one position, leaving earlier items of the same card. */
