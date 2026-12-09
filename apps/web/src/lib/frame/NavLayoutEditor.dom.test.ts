@@ -77,6 +77,27 @@ describe('Home edit mode → Bottom bar: the bottom bar', () => {
 		expect(placeSwitch('Journal').getAttribute('aria-checked')).toBe('false');
 	});
 
+	it('every row keeps the same trailing space: pins have the move controls, the others an empty slot, so the switches line up', () => {
+		setup();
+		const rows = [...document.querySelectorAll('[data-section]')].map((place) => place.closest('li')!);
+		expect(rows).toHaveLength(10);
+		for (const li of rows.slice(0, 5)) expect(li.lastElementChild?.classList.contains('controls')).toBe(true);
+		for (const li of rows.slice(5)) {
+			const slot = li.lastElementChild as HTMLElement;
+			expect(slot.hasAttribute('data-sort-slot')).toBe(true);
+			expect(slot.getAttribute('aria-hidden')).toBe('true');
+			expect(slot.childElementCount).toBe(0);
+		}
+	});
+
+	it('a lone pin keeps the empty slot too, lined up with the others', () => {
+		setup({ phone: 'bar', bar: ['study'] });
+		const lone = document.querySelector('[data-section="study"]')!.closest('li')!;
+		expect(within(lone).queryByRole('button', { name: /^Move/ })).toBeNull();
+		expect(lone.lastElementChild?.classList.contains('controls')).toBe(true);
+		expect(lone.lastElementChild?.getAttribute('aria-hidden')).toBe('true');
+	});
+
 	it('explains the five-item rule in one line: all when they fit, else four then More', async () => {
 		setup();
 		expect(screen.getByText('All your places fit, so the bar shows them all.')).toBeTruthy();

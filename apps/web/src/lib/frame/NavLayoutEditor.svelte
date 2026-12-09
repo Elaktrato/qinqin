@@ -222,6 +222,7 @@
 				key={(section) => section.id}
 				name={(section) => section.label}
 				label={t('settings.navLayout.inBar')}
+				keepSlot={others.length > 0}
 				onmove={(id, index) => moveTo(String(id), index)}
 			>
 				{#snippet row(section, index)}
@@ -230,9 +231,14 @@
 			</SortList>
 		{/if}
 		{#if others.length > 0}
+			<!-- The pins carry Move up, Move down and the grip at the end; these rows keep that space empty
+			     (--sort-controls), so every switch sits at the same place and the hairline still runs the full width. -->
 			<ul class="items">
 				{#each others as section (section.id)}
-					<li>{@render placeSwitch(section, -1)}</li>
+					<li>
+						<div class="content">{@render placeSwitch(section, -1)}</div>
+						{#if pins.length > 0}<span class="slot" aria-hidden="true" data-sort-slot></span>{/if}
+					</li>
 				{/each}
 			</ul>
 		{/if}
@@ -277,6 +283,25 @@
 		list-style: none;
 		margin: 0;
 		padding: 0;
+	}
+	/* Drawn like a SortList row: the hairline under the whole row, not under the switch alone. */
+	.items li {
+		display: flex;
+		align-items: center;
+		gap: var(--space-1);
+		min-height: var(--row-min);
+		border-bottom: 1px solid var(--hair);
+	}
+	.items .content {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+	.items .content :global(.switch-row) {
+		border-bottom: 0;
+	}
+	.slot {
+		flex: none;
+		inline-size: var(--sort-controls);
 	}
 	.save-status {
 		margin: 0;
