@@ -15,11 +15,13 @@
 	import { formatSize } from '#lib/admin/storageView.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
 	import { t } from '#lib/i18n/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 	import { Button, ConfirmSheet, Row, Section, Select } from '#lib/ui/index.ts';
 	import KeepOffline from '#lib/pwa/KeepOffline.svelte';
 
 	let { groupId, canAdd = true }: { groupId?: number; canAdd?: boolean } = $props();
 
+	const session = useSession();
 	const base = $derived(dictionariesBase(groupId));
 	let list = $state<ScopedDictionary[] | null>(null);
 	let error = $state('');
@@ -53,6 +55,8 @@
 		error = '';
 		try {
 			await addScopedDictionary(base, file, language);
+			// A dictionary added or removed changes entries' senses: course lessons read their glosses again.
+			session.caches.courses.forgetGlosses();
 			file = null;
 			if (fileInput) fileInput.value = '';
 			await load();
@@ -69,6 +73,7 @@
 		removeError = '';
 		try {
 			await removeScopedDictionary(base, id);
+			session.caches.courses.forgetGlosses();
 			confirming = null;
 			await load();
 		} catch (err) {
