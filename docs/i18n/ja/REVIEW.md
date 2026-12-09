@@ -1511,4 +1511,5 @@ has reviewed this string.** Applied:
 `apiError.speechClipGone`), added with the speech contract (`docs/contracts/speech/`, contract 164) so every catalogue
 code has a text. **Drafts only: no reviewer run and no person yet.** They get their reviewer run together with the
 natural-voice settings strings (task D2 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`); 「自然な音声」 is a
-working term until then.
+working term until then. `speechClipGone` and `speechFailed` say 「音声」, never 「録音」 (the learner's own recording
+in Say it).
