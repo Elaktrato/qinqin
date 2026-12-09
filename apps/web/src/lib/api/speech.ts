@@ -54,9 +54,9 @@ export function speechOff(): SpeechStatus {
 	return { enabled: false, languages: [], maxTextRunes: SPEECH_MAX_TEXT_RUNES };
 }
 
-// A clip path the server may answer: the cache key and an audio extension (api.json clipPattern; a later format keeps
-// the field and changes the extension). Anything else is never fetched.
-const CLIP_PATH = /^\/api\/speech\/clips\/[0-9a-f]{64}\.[a-z0-9]{2,5}$/;
+// A clip path the server may answer, exactly api.json's clipPattern: the 64-hex cache key and `.wav` (a later format
+// changes the contract and this pattern together). Anything else is never fetched.
+const CLIP_PATH = /^\/api\/speech\/clips\/[0-9a-f]{64}\.wav$/;
 
 /** isClipPath: whether `path` is a clip path of this server's natural voice. */
 export function isClipPath(path: unknown): path is string {
