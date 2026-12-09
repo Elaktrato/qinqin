@@ -388,6 +388,29 @@ describe('loadWorkspaceEvents', () => {
 		expect(failed).toHaveBeenCalledWith(7, false);
 	});
 
+	it('the first read takes the saved log on Home and reads the server behind it; elsewhere it waits for the server (#485)', async () => {
+		const savedItem = { id: 'saved', userId: 1, workspaceId: 7, device: 'web', ts: '2026-01-01T00:00:00Z', type: 'review', payload: null };
+		const reads: string[] = [];
+		const saved = {
+			get: async (path: string) => {
+				reads.push(path);
+				return { events: [savedItem], more: false, next: null };
+			}
+		};
+		let home = true;
+		const onHome = new EventLog({ ...logDeps(), saved, savedFirst: () => home });
+		expect((await onHome.load(7)).map((e) => e.id)).toEqual(['saved']);
+		await new Promise((r) => setTimeout(r, 0));
+		expect(logReads()).toHaveLength(1);
+		expect((await onHome.load(7)).map((e) => e.id)).toEqual(['e1']);
+
+		home = false;
+		const away = new EventLog({ ...logDeps(), saved, savedFirst: () => home });
+		reads.length = 0;
+		expect((await away.load(7)).map((e) => e.id)).toEqual(['e1']);
+		expect(reads).toEqual([]);
+	});
+
 	it.each(['session', 'view', 'lookup'])('a posted %s event keeps the cached log', async (type) => {
 		await eventLog.load(7);
 		await eventLog.post([{ id: 'x', workspaceId: 7, device: 'web', ts: '2026-01-01T00:00:00Z', type, payload: null }]);

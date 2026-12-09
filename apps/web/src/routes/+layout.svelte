@@ -189,6 +189,8 @@
 		void persistOnceNow();
 		// The theme list and the device's light/dark switch, signed in or out.
 		void app.theme.start();
+		// The saved `me` of this session first (#485): the app shows at once and `me` refreshes it behind.
+		if (await app.auth.restore().catch(() => false)) booted = true;
 		// Rehydrate the session (qinqin.sessionKey; a legacy qinqin.token moves to the cookie) before guarding.
 		try {
 			await app.auth.loadMe();

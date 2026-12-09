@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ELIGIBILITY_BATCH, ELIGIBILITY_TTL_MS, EligibilityIndex } from './eligibility.svelte';
+import { ELIGIBILITY_BATCH, ELIGIBILITY_TTL_MS, EligibilityIndex, forgetKeptEligibility, keptEligibility } from './eligibility.svelte';
+import { memoryStorage } from '#lib/testing/context.ts';
 
 function index(answer: (ids: number[]) => Record<string, string[]> | Promise<Record<string, string[]>>) {
 	let now = 1_000_000;
@@ -149,5 +150,49 @@ describe('companionEntryIds', () => {
 				{ kind: 'vocab', entryId: 3 }
 			])
 		).toEqual([1, 3]);
+	});
+});
+
+describe('EligibilityIndex: the answers kept on the device (#485)', () => {
+	async function settle(): Promise<void> {
+		for (let i = 0; i < 10; i++) await Promise.resolve();
+	}
+
+	it('a new session plans with the kept answers at once and asks them again behind', async () => {
+		const storage = memoryStorage();
+		let now = 1_000_000;
+		const first = new EligibilityIndex({ fetch: async () => ({ '1': ['reverse'], '2': [] }), now: () => now, kept: keptEligibility(() => storage, () => 4) });
+		await first.ensure([1, 2]);
+
+		now += 60_000;
+		let answer: (a: Record<string, string[]>) => void = () => undefined;
+		const fetch = vi.fn(() => new Promise<Record<string, string[]>>((resolve) => (answer = resolve)));
+		const next = new EligibilityIndex({ fetch, now: () => now, kept: keptEligibility(() => storage, () => 4) });
+		// Known at once: ensure does not wait for the server.
+		await next.ensure([1, 2]);
+		expect(next.knows(1)).toBe(true);
+		expect(next.skip().has('reverse:1')).toBe(false);
+		expect(next.skip().has('reverse:2')).toBe(true);
+		expect(fetch).not.toHaveBeenCalled();
+		// Older than the time to live: asked again behind, the new answer replaces it.
+		now += ELIGIBILITY_TTL_MS;
+		await next.ensure([1, 2]);
+		expect(fetch).toHaveBeenCalledTimes(1);
+		answer({ '1': [], '2': ['reverse'] });
+		await settle();
+		expect(next.skip().has('reverse:1')).toBe(true);
+		expect(next.skip().has('reverse:2')).toBe(false);
+	});
+
+	it("another user's kept answers are never read; an unreadable copy is none; sign-out removes them", async () => {
+		const storage = memoryStorage();
+		const mine = new EligibilityIndex({ fetch: async () => ({ '1': ['reverse'] }), now: () => 1, kept: keptEligibility(() => storage, () => 4) });
+		await mine.ensure([1]);
+		const other = new EligibilityIndex({ fetch: async () => ({}), now: () => 1, kept: keptEligibility(() => storage, () => 5) });
+		expect(other.knows(1)).toBe(false);
+		storage.setItem('qinqin.eligibility.v1.6', '{"version":1,"rows":[["x",1,2]]}');
+		expect(new EligibilityIndex({ fetch: async () => ({}), now: () => 1, kept: keptEligibility(() => storage, () => 6) }).knows(1)).toBe(false);
+		forgetKeptEligibility(storage);
+		expect(new EligibilityIndex({ fetch: async () => ({}), now: () => 1, kept: keptEligibility(() => storage, () => 4) }).knows(1)).toBe(false);
 	});
 });
