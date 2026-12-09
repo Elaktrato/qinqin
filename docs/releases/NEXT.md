@@ -5,6 +5,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixed
 
+- **Announcements: creating, editing or deleting one could answer "internal error"** when another of your requests
+  wrote at the same moment (seen once in CI, while the page saved your time zone). Every announcement change now
+  takes the database's write lock first, so it waits for the other write instead of failing; such a failure is also
+  logged on the server now.
 - **Dictionaries: your order wins everywhere (#503).** A dictionary you put first in Settings → Dictionaries and
   packs (a monolingual Yomitan dictionary such as Daijirin, say) now answers first in the Reader's lookup, the
   browser add-on, on the word page and on every flashcard; the short JLPT meanings ("likeable" for 好き) no longer
@@ -55,6 +59,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Community, a group and its subpages, a challenge, Sharing and the study plan now use the same column width as the
   other pages, so their titles, rows and empty states line up with the rest. In the Design editor's preview, the
   menu bar sample is inset like the content above it.
+- **Android emulator job: Chromium's error page no longer passes as the app.** When the WebView showed "Webpage not
+  available … net::ERR_EMPTY_RESPONSE" (chrome-error://) instead of the app, the driver's start and render checks
+  took its text for the app, and the run showed several confusing step failures (among them "Cannot read properties
+  of undefined (reading 'getRegistrations')"). That step now fails once, saying the WebView showed Chromium's error
+  page instead of the app, not served by the service worker; the service worker probes answer on such a page.
 - **Courses: lessons open faster, with a loading state.** A lesson read its words' meanings twice (once for the
   unit, once more for the lesson) and asked the server again on every open; it now reads them once and keeps them, per
   workspace, for the session (until its dictionary settings change or the entry is edited), so a lesson opened again
@@ -88,6 +97,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   to start?** is listed too, above the widgets: × takes it off Home just like its **Not now** (for that workspace, on
   this device), with **Undo**, and the hidden widgets' list brings it back, after a **Not now** as well. See
   [Editing the home page](https://github.com/Elaktrato/qinqin/wiki/Finding-your-way#editing-the-home-page).
+- **Entry page: the actions are icons.** "Add to deck" is a + in the accent, "I know this" a check (in the accent
+  once the word is marked known), "Edit" a pencil and "Share" the share icon, all the same size, so the row fits on a
+  phone. Each name shows on hover and keyboard focus and is read out by screen readers.
 - Home: the activity widget's types are one row you swipe sideways instead of four wrapped rows; a soft
   fade at the edge shows there is more, and the arrow keys move between them. Other long tab rows (packs, the mistake
   notebook, the admin filters, the script modes, Community and more) scroll the same way, with the selected tab kept
@@ -114,6 +126,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   such as "CC BY-SA 4.0" or "Unicode License v3" keeps to one line, and long attributions (URLs included) wrap
   instead of being cut off, with every credit in full. Your corrections page now has its intro under the title, above
   the list or the empty state, and the grammar page's tab title is in the interface language ("Grammatik · qinqin").
+- Small screen fixes: in Settings → Keyboard the "in a text field" note sits on its own line, so the key lines up
+  with the other rows; the AI tab's link to the journal settings has the row's chevron only, no second arrow;
+  Features no longer repeats its title under the back bar; the Sources tables give pack names room for two or three
+  lines instead of five; and on a word page the mastery ring has its own column, so a long readings line (with its
+  play button) wraps before the ring and its label instead of running under them.
 ## Changes
 
 - **Grammar list:** each lesson row is stacked — the pattern, its meaning under it, then the quieter "same point as" note —

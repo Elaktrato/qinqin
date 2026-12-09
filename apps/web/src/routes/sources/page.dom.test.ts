@@ -173,6 +173,7 @@ describe('sources in the lighter look (#106)', () => {
 		expect(css).toMatch(/\.name\s*\{[^}]*font-size:\s*inherit/);
 		expect(css).toMatch(/\.name\s*\{[^}]*color:\s*inherit/);
 		expect(css).not.toMatch(/\.name\s*\{[^}]*white-space:\s*nowrap/);
+		expect(css).toMatch(/\.name\s*\{[^}]*min-inline-size:/);
 		expect(css).toMatch(/\.licence\s*\{[^}]*min-inline-size:/);
 		expect(css).toMatch(/\.attribution\s*\{[^}]*overflow-wrap:\s*anywhere/);
 	});
