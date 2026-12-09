@@ -46,6 +46,7 @@ var Families = []Family{
 	{"widget-options", false, ScopeGlobal},
 	{"nav-layout", false, ScopeGlobal},
 	{"workspace-order", false, ScopeGlobal},
+	{"home-prompts", false, ScopeGlobal},
 	{"appearance", false, ScopeGlobal},
 	{"reminders", false, ScopeGlobal},
 	{"shortcuts", false, ScopeGlobal},

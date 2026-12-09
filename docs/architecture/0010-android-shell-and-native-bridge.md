@@ -38,7 +38,10 @@ UI in native code.
 - **A failed load never shows Chrome's error page for the app's own origin.** `ShellWebViewClient.java` turns a
   main-frame failure of the saved server (no connection, timeout, certificate) into the first-run screen with
   Retry and Change server. When a service worker can serve the app offline, the navigation does not fail, so the
-  web app's own offline start (#35) is untouched. A saved origin that answers with something that is not qinqin
+  web app's own offline start (#35) is untouched. The first page of a launch is retried once after a second, whatever
+  the error (`LoadFailure.java`), with the WebView hidden meanwhile: on an offline cold start the worker sometimes
+  misses the first navigation (Chromium then reports net::ERR_EMPTY_RESPONSE), and the second try is served by it.
+  A saved origin that answers with something that is not qinqin
   (an HTTP error for the first page, or on an online start a native `GET /api/version` re-check, `ServerCheck.java`,
   that is not `"app": "qinqin"`) gets the same screen (`error=notQinqin`); a failure to reach it at all never does.
   A launcher shortcut "Change server" (long-press the icon) forgets the address from outside the web app.
@@ -179,7 +182,8 @@ Not allowed:
   `docs/contracts/version/bridge-compat.json`), `main.dom.test.ts` and `style.test.ts` (the house-theme colours
   against `apps/web/src/lib/theme/fallback.ts`) cover the first-run screen;
   `apps/android/android/app/src/test/java/qinqin/shell/ServerStoreTest.java` covers the address guard and the cleartext
-  rule, `ServerCheckTest.java` the not-qinqin classification. The build workflow runs the first-run screen's tests; the
+  rule, `ServerCheckTest.java` the not-qinqin classification, `LoadFailureTest.java` the retry-or-error rule for a
+  failed load. The build workflow runs the first-run screen's tests; the
   emulator job runs the Java tests.
 - Review: that no allowNavigation or a second server URL is added in MainActivity, and that a new overlay is
   reachable by the back button.

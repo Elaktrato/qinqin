@@ -7,6 +7,7 @@
 import { ApiError } from '#lib/api/client.ts';
 import type { Workspace } from '#lib/api/types.ts';
 import type { Api } from '#lib/context/deps.ts';
+import type { SavedCopies } from '#lib/pwa/savedCopies.ts';
 import { forgetWorkspace } from './workspaceDelete';
 import { applyWorkspaceOrder, moveWorkspace, moveWorkspaceTo } from './order';
 
@@ -41,7 +42,12 @@ export interface WorkspacesDeps {
 	 * The person's workspace order (#398, lib/workspace/order.ts: the keyed row `workspace-order`). Absent: the
 	 * server's order, nothing read or written (tests that do not need it).
 	 */
-	order?: { load(): Promise<number[]>; save(order: readonly number[]): Promise<number[]> };
+	order?: { load(): Promise<number[]>; save(order: readonly number[]): Promise<number[]>; saved?(): Promise<number[]> };
+	/**
+	 * The worker's saved copies (#485): the first load shows the saved list at once when it holds the workspace this
+	 * device selected, and the answer replaces it. Absent: the first load waits for the answer.
+	 */
+	saved?: Pick<SavedCopies, 'read'> | null;
 }
 
 export class Workspaces {
@@ -116,6 +122,7 @@ export class Workspaces {
 	async load(): Promise<Workspace[]> {
 		const seq = ++this.#loadSeq;
 		this.#loading = true;
+		if (!this.#loaded) void this.#restore(seq);
 		let list: Workspace[];
 		try {
 			list = await this.#deps.api<Workspace[]>('/api/workspaces');
@@ -195,6 +202,29 @@ export class Workspaces {
 			if (seq === this.#orderSeq && this.#deps.alive()) this.#order = before;
 			throw err;
 		}
+	}
+
+	/**
+	 * #restore shows the saved list of a first load while its answer is on its way (#485): only with the selection
+	 * this device remembers in it (the first of a list is chosen with the person's order, which the answer brings),
+	 * and never over an answer that came first.
+	 */
+	async #restore(seq: number): Promise<void> {
+		const saved = this.#deps.saved;
+		const persisted = this.#readSelection();
+		if (saved == null || persisted === null) return;
+		const orderSeq = this.#orderSeq;
+		const [list, order] = await Promise.all([
+			saved.read<unknown>('/api/workspaces'),
+			this.#deps.order?.saved?.().catch(() => undefined)
+		]);
+		if (seq !== this.#loadSeq || this.#loaded || !this.#deps.alive() || !Array.isArray(list)) return;
+		const workspaces = list.filter((w): w is Workspace => typeof w === 'object' && w !== null && Number.isInteger((w as Workspace).id));
+		const current = workspaces.find((workspace) => workspace.id === persisted) ?? null;
+		if (current === null) return;
+		if (order !== undefined && orderSeq === this.#orderSeq) this.#order = order;
+		this.#state = { list: workspaces, current };
+		this.#loaded = true;
 	}
 
 	async #readOrder(): Promise<void> {

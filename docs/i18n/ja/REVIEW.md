@@ -1,5 +1,17 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## Settings: romaji named, furigana left alone (2026-12-08, owner)
+2 new keys (`settings.romanisation.titleRomaji`, `settings.romanisation.introRomaji`: the heading and intro of Settings →
+Study → Romanisation in a Japanese workspace, which has the romaji switch alone) and 1 changed key
+(`settings.romanisation.romajiNote`), after the owner read the general title as covering furigana too. Read by two
+native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with the screen described. **Agent reviews
+only; no person has reviewed these strings.** Applied:
+- Both: `titleRomaji` ローマ字 OK.
+- Both: 非表示にできます instead of 隠します (the intro describes an option, and matches 表示しない), and the "Latin
+  letters" back in the example; R2's intro taken: アルファベット表記, 引き続き for "still", and 非表示にしたローマ字 instead
+  of 隠した読み (読み suggests the kana reading, the very confusion being fixed).
+- Both: この設定 instead of このスイッチ (a radio group) and 非表示になりません; R2's note taken (専用の設定で切り替えられます).
+
 ## The removal notice and a removal no longer allowed (2026-12-06, #447, #448)
 
 Three new keys (`mail.emailRemoved.subject`, `mail.emailRemoved.body`: the notice to an address that was removed;
@@ -1458,6 +1470,12 @@ for want of a voice, followed by a link to 「音声と読み上げ」), read by
 - R2's 端末の読み上げ音声 / AI音声 not taken: the catalogue's own names are 端末の音声 (`common.audio.deviceVoice`) and
   AIの読み上げ音声 (`common.audio.aiVoice`), which R1 also asked to keep.
 - Removed with the empty lesson screen: `courses.player.noVoice`, `courses.player.noWords` (retired).
+## Study cards: the re-show count and the tone button (2026-12-08, #486)
+No new key, so no reviewer run. Removed from every catalogue: `study.session.progressRepeat`
+（「{position} / {total}、やり直し{count}」）: a card that comes back now adds one to the total and the top bar shows
+`study.session.count` alone. The tone card's new button on each pad and the group of five tones it opens take their
+names from the existing `flashcards.tone.toneForN`（「{n}音節目の声調」）and `flashcards.tone.toneFor`;
+`flashcards.tone.prompt`（「ボタンを使うか」）still fits, the five tones are buttons behind that one.
 ## Grammar list: the check for a lesson done (2026-12-08, #491)
 1 key (`grammar.browse.lessonDone`, the accessible name of the check at the end of a grammar row), read by two native-Japanese
 teacher agents (R1, R2, `claude -p --effort high`, no tools) with the row and how a screen reader reads it described.

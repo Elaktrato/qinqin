@@ -81,3 +81,21 @@ describe('Home setup held for the session (#290)', () => {
 		expect(localStorage.getItem('qinqin.home.v1.1')).toBeNull();
 	});
 });
+
+describe('Home widget values kept on the device (#485)', () => {
+	it("a kept widget's last value is shown by the next session of the same user, per scope, and goes at sign-out", async () => {
+		const { heldValue, holdValue } = await import('./widgetLoad.svelte');
+		holdValue(ctx.session, 'home-head', 7, { streak: 3 });
+		holdValue(ctx.session, 'reviews-per-day', 7, [{ day: 'x' }]);
+		newSession(ctx, 'expired');
+		expect(heldValue(ctx.session, 'home-head', 7)).toEqual({ streak: 3 });
+		// Another workspace, a widget that is not kept: nothing.
+		expect(heldValue(ctx.session, 'home-head', 8)).toBeUndefined();
+		expect(heldValue(ctx.session, 'reviews-per-day', 7)).toBeUndefined();
+		// Another user on this device never reads it.
+		const other = testContext({ user: { id: 2, username: 'bo' }, deps: { local: () => localStorage } });
+		expect(heldValue(other.session, 'home-head', 7)).toBeUndefined();
+		newSession(ctx, 'signOut');
+		expect(heldValue(ctx.session, 'home-head', 7)).toBeUndefined();
+	});
+});

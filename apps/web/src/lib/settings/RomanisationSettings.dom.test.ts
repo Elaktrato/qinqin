@@ -39,6 +39,18 @@ describe('Settings > Study > Romanisation (#284)', () => {
 		expect(screen.queryByRole('group', { name: 'Show pinyin' })).toBeNull();
 	});
 
+	it('Japanese: the section names romaji and says furigana stay (owner, 2026-12-08)', () => {
+		open('ja');
+		expect(screen.getByRole('heading', { name: 'Romaji' })).toBeTruthy();
+		expect(screen.getByText(/^Hide romaji \(Latin letters/)).toBeTruthy();
+		expect(screen.getByText(/does not hide furigana/)).toBeTruthy();
+	});
+
+	it('Chinese: the section keeps the general title', () => {
+		open('zh');
+		expect(screen.getByRole('heading', { name: 'Romanisation' })).toBeTruthy();
+	});
+
 	it('a language without romanisation shows nothing', () => {
 		const { container } = open('es');
 		expect(container.textContent?.trim()).toBe('');

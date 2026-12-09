@@ -146,11 +146,31 @@ async function apiRequest(req: Request, d: Deps): Promise<Response> {
 	);
 }
 
+/** Paths the server answers itself, not the app: a navigation to one is asked of the network first. */
+const SERVER_ROUTE = /^\/(api|hanzi|fonts|boot|healthz)(\/|$)/;
+
+/** appRoute: a path the app's shell answers (a route of the SPA: no file name, not a server route). */
+export function appRoute(pathname: string): boolean {
+	return !pathname.slice(pathname.lastIndexOf('/') + 1).includes('.') && !SERVER_ROUTE.test(pathname);
+}
+
+/**
+ * A navigation to an app route opens the precached shell of this worker's version at once (#485): it is the same
+ * file for every route, its hashed files are in the same cache, and a new version is installed beside it and offered
+ * with the update banner (lifecycle.ts), so waiting for the network gains nothing. Anything else, and a worker
+ * without its shell, asks the network first with the shell as the fallback.
+ */
 async function navigateRequest(req: Request, d: Deps): Promise<Response> {
 	const shell = async (): Promise<Response | undefined> => {
+		// keys() first: open() would create an empty shell cache.
+		if (!(await d.caches.keys()).includes(d.shellCache)) return undefined;
 		const cache = await d.caches.open(d.shellCache);
 		return cache.match(new URL('/', d.origin).href);
 	};
+	if (appRoute(new URL(req.url).pathname)) {
+		const hit = await shell();
+		if (hit) return hit;
+	}
 	return networkFirst(req, d, d.timeouts.navigate, shell, async () => undefined);
 }
 
