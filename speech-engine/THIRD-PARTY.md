@@ -158,14 +158,14 @@ Alpine's `onnxruntime` package, loaded at run time (see `LICENSING.md`).
 
 ## Crates without a licence file in their package
 
-- `jlabel` 0.1.10 (BSD-3-Clause): licence text in https://github.com/jpreprocess/jlabel
-- `jpreprocess` 0.17.0 (BSD-3-Clause): licence text in https://github.com/jpreprocess/jpreprocess
-- `jpreprocess-core` 0.17.0 (BSD-3-Clause): licence text in https://github.com/jpreprocess/jpreprocess
-- `jpreprocess-jpcommon` 0.17.0 (BSD-3-Clause): licence text in https://github.com/jpreprocess/jpreprocess
-- `jpreprocess-njd` 0.17.0 (BSD-3-Clause): licence text in https://github.com/jpreprocess/jpreprocess
-- `jpreprocess-window` 0.17.0 (BSD-3-Clause): licence text in https://github.com/jpreprocess/jpreprocess
-- `lindera-dictionary` 7.0.0 (MIT): licence text in https://github.com/lindera/lindera
-- `lindera-segmenter` 7.0.0 (MIT): licence text in https://github.com/lindera/lindera
+- `jlabel` 0.1.10 (BSD-3-Clause): licence text in https://github.com/jpreprocess/jlabel; text committed as `server/internal/fetchpack/licences/JPREPROCESS-LICENSE.txt`
+- `jpreprocess` 0.17.0 (BSD-3-Clause): licence text in https://github.com/jpreprocess/jpreprocess; text committed as `server/internal/fetchpack/licences/JPREPROCESS-LICENSE.txt`
+- `jpreprocess-core` 0.17.0 (BSD-3-Clause): licence text in https://github.com/jpreprocess/jpreprocess; text committed as `server/internal/fetchpack/licences/JPREPROCESS-LICENSE.txt`
+- `jpreprocess-jpcommon` 0.17.0 (BSD-3-Clause): licence text in https://github.com/jpreprocess/jpreprocess; text committed as `server/internal/fetchpack/licences/JPREPROCESS-LICENSE.txt`
+- `jpreprocess-njd` 0.17.0 (BSD-3-Clause): licence text in https://github.com/jpreprocess/jpreprocess; text committed as `server/internal/fetchpack/licences/JPREPROCESS-LICENSE.txt`
+- `jpreprocess-window` 0.17.0 (BSD-3-Clause): licence text in https://github.com/jpreprocess/jpreprocess; text committed as `server/internal/fetchpack/licences/JPREPROCESS-LICENSE.txt`
+- `lindera-dictionary` 7.0.0 (MIT): licence text in https://github.com/lindera/lindera; **pending**: commit the text as `speech-engine/licences/LINDERA-LICENSE.txt`
+- `lindera-segmenter` 7.0.0 (MIT): licence text in https://github.com/lindera/lindera; **pending**: commit the text as `speech-engine/licences/LINDERA-LICENSE.txt`
 
 ## Licence texts
 
@@ -2053,6 +2053,41 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+```
+
+### `jlabel` 0.1.10 (committed text), `jpreprocess` 0.17.0 (committed text), `jpreprocess-core` 0.17.0 (committed text), `jpreprocess-jpcommon` 0.17.0 (committed text), `jpreprocess-njd` 0.17.0 (committed text), `jpreprocess-window` 0.17.0 (committed text)
+
+Committed as `server/internal/fetchpack/licences/JPREPROCESS-LICENSE.txt`.
+
+```text
+BSD 3-Clause License
+
+Copyright (c) 2022 by JPreprocess Team.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
 ### `jpreprocess-dictionary` 0.17.0 (NOTICE.txt)

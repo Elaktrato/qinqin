@@ -19,6 +19,8 @@ on:
       - "Dockerfile"
       - "scripts/check-licences.mjs"
       - "scripts/speech-third-party.mjs"
+      # THIRD-PARTY.md prints the committed jpreprocess LICENSE for the crates whose package has none.
+      - "server/internal/fetchpack/licences/**"
   push:
     branches: [main, develop]
     paths:
@@ -28,6 +30,8 @@ on:
       - "Dockerfile"
       - "scripts/check-licences.mjs"
       - "scripts/speech-third-party.mjs"
+      # THIRD-PARTY.md prints the committed jpreprocess LICENSE for the crates whose package has none.
+      - "server/internal/fetchpack/licences/**"
   # Weekly: a new Alpine package or an index change shows up without a commit.
   schedule:
     - cron: "17 5 * * 1"

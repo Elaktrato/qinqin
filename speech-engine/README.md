@@ -37,12 +37,13 @@ qinqin-speech --version   # the hello answer as one JSON line, e.g.
 
 ## Build
 
-The image builds it in the runtime's own base, `alpine:3.25`, with Alpine's Rust packages (`rust`, `cargo` 1.100.1)
-and `onnxruntime-dev` (task B3). Without Docker you need Rust 1.100.1 (`rust-toolchain.toml` pins it for rustup) and
-a system ONNX Runtime 1.30 or newer:
+The image builds it in the Dockerfile's `speech` stage, on the runtime's own base `alpine:3.25`, with Alpine's Rust
+packages (`rust`, `cargo` 1.100.1) and `onnxruntime-dev`, and installs it as `/usr/libexec/qinqin/qinqin-speech` next to
+Alpine's `onnxruntime` (`--build-arg WITH_SPEECH=0` leaves both out). Without Docker you need Rust 1.100.1
+(`rust-toolchain.toml` pins it for rustup) and a system ONNX Runtime 1.30 or newer:
 
 ```sh
-cargo build --locked --release     # target/release/qinqin-speech
+cargo build --locked --release     # target/release/qinqin-speech; `make speech-engine` from the repository root
 ```
 
 `.cargo/config.toml` turns off `crt-static`: a statically linked musl binary cannot load a shared library.
@@ -74,7 +75,9 @@ MIT (this directory's `LICENSE`). The crates, their licences and their licence t
 when it is stale). Their licences are checked against `LICENSING.md` by
 `cargo metadata --locked --format-version 1 | node scripts/check-licences.mjs cargo -`. Both run in the
 `speech-engine` workflow. jpreprocess and naist-jdic are BSD-3-Clause; ONNX Runtime is MIT; `ort` is MIT OR
-Apache-2.0.
+Apache-2.0. A crate whose published package has no licence file gets a committed text (`COMMITTED_TEXTS` in the
+script); `--check` also fails while one is missing. The image ships `LICENSE`, `THIRD-PARTY.md` and the licence texts
+of Alpine's ONNX Runtime packages in `/usr/share/licenses/qinqin-speech/`.
 
 With rustup, `rust-toolchain.toml` makes cargo inside this directory install the pinned toolchain and its components
 (rustfmt, clippy) if they are missing, which downloads them. Set `RUSTUP_TOOLCHAIN` to an installed toolchain to avoid
