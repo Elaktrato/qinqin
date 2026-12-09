@@ -233,7 +233,7 @@ The Dockerfile has eight stages: `web` (the SPA and the stroke pack), `build` (t
 
 The rules of the code's structure (what the API layer may do, where web code lives, how errors are answered and
 shown, how unreadable sync rows are handled, test conventions, browser end-to-end tests, core features instead
-of code plugins) are
+of code plugins, the natural voice in a sidecar process instead of cgo or the browser) are
 written down as architecture records in [`docs/architecture/`](https://github.com/Elaktrato/qinqin/tree/develop/docs/architecture),
 each with how it is enforced. The data rules every client shares are the contracts in `docs/contracts/`. Read
 the record before changing the structure it covers; an issue that changes a rule updates its record.

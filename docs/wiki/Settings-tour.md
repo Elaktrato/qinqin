@@ -10,6 +10,8 @@ Your workspaces in your order: drag a row by its grip, or use **Move up** / **Mo
 
 For the current workspace: **Play audio on reveal** (after a flashcard's answer), **Use device voice when no recording exists** (pronunciation buttons appear on entries and, after the answer, on study cards) and the AI voice.
 
+**Natural voice (from the server)** shows when your server offers it for the workspace's language (Chinese or Japanese; an administrator installs the voices, [Data packs on the server](Admin-data-packs#the-natural-voice-speech-packs)): **Female** (the default), **Male** or **Device voice only**. The server makes the audio itself, so the voice is the same on every device; where there is no recording or AI voice it reads the play buttons instead of your device's voice. **Play a sample** plays a sentence in the chosen voice. It needs a connection to your server: offline, or while the server is busy, your device's voice speaks, and the line under the choice says so. The credit names the voice models and their licence as stated, with a link to their entry on the Sources page. Nothing is downloaded to your device.
+
 ## Home and navigation
 
 Under Appearance and layout. 

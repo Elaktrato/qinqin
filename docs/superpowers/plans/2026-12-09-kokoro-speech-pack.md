@@ -1617,7 +1617,29 @@ cutlet, jpreprocess, naist-jdic, onnxruntime, ort), `page.dom.test.ts`, the i18n
   (in-browser rejected for the CSP), the decision D1 with the options table, the consequences.
 - Update `apps/web/tests/repo/wikiDocs.test.ts`/`architectureDocs.test.ts` if they list pages.
 
-- [ ] Commit `docs: natural voice in the wiki, release notes and an architecture record`.
+- [x] Commit `docs: natural voice wiki, roadmap and architecture record` (the orchestrator's wording of the planned
+  `docs: natural voice in the wiki, release notes and an architecture record`).
+
+**As built (2026-12-10; corrections of the plan against the code):**
+
+- Record `0012-server-speech-engine.md` is **Accepted** (the server side it describes is built), "Touched by: #519",
+  and records the owner decisions of 2026-12-09: int8 for ja and zh; the engine on the server, the CSP unchanged; the
+  engine in the default image, gated by CI's image scan; the `speech` stage on `alpine:3.25`; every play button; the
+  order clip → AI voice → natural voice → device voice on every platform (Android: the server voice before the
+  phone's); Supertonic not taken (OpenRAIL-M); Spanish on the device voice (every Spanish G2P is GPL espeak-ng).
+  `Architecture-overview.md` now cites records 0001 to 0012 and has a paragraph on it; `Development.md` names it.
+- `Admin-environment-variables.md`, `Admin-backup-and-recovery.md`, `Project-layout.md` (`speech-engine/`) and
+  `Development.md` (the stage, `make speech-engine`) already had C4/C7/B1/B3's text; F2 added links, the
+  `qinqin packs fetch` row in the command-line table of `Admin-backup-and-recovery.md` (C3 left the wiki's CLI page
+  without it) and a `Project-layout.md` row for `server/internal/speech`, `speechpack` and `fetchpack`.
+- **Moved to phase E:** `Flashcards-study-sessions.md` (Say it's sources and Play the model). The Say it integration
+  (E1–E3) waits for #519, so the page keeps describing what exists; the other pages and NEXT.md say that Say it's model
+  wave from the natural voice comes with #519. The pages describe the decided play-button order (E3) as the feature's
+  behaviour, so E3 must land before this branch merges, or those lines change with it.
+- The C7 note "other lexicon errors that quote a form or a search text are noted for a later clean-up" is now a
+  Maintenance line in `docs/ROADMAP.md` (no issue yet).
+- No `wikiDocs.test.ts`/`architectureDocs.test.ts` change was needed: both discover pages and records themselves; the
+  record has its row in `docs/architecture/README.md`.
 
 ### Task F3: End-to-end with the fake engine
 

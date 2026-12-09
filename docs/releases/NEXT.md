@@ -3,6 +3,36 @@
 Notes collected for the next release; they move into its `vX.Y.Z.md` when it is cut. v0.11.0's are in
 [`v0.11.0.md`](v0.11.0.md).
 
+## Added
+
+- **A natural voice, made by your server (Kokoro).** Where a word has no recording and no AI voice, the server can now
+  speak it itself with the Kokoro voice models: Japanese (Kokoro-82M v1.0, a female and a male voice) and Chinese
+  (Kokoro-82M v1.1-zh, a female and a male voice). It is the same voice on every device and in every browser, and it
+  comes before the phone's own voice on Android too (recording → AI voice → natural voice → device voice), so the
+  model sounds the same everywhere. Learners choose **Female**, **Male** or **Device voice only** in Settings → Sound
+  and speaking, with a sample to play. It needs the connection to your server: offline your device's voice speaks as
+  before. Spanish stays on the device voice. Say it's model wave from the natural voice comes with #519.
+  - **Made on the server, not in the browser.** The browser only plays an ordinary audio file from your own server;
+    no speech engine runs in the browser and the Content-Security-Policy is unchanged. The text to speak travels only
+    in the request body, never in a URL or a log; the shared clip cache holds no text and no account.
+  - **For administrators:** the image now carries the speech engine (`qinqin-speech` and Alpine's ONNX Runtime,
+    about +58 MB, about 21 MB to download; `--build-arg WITH_SPEECH=0` leaves it out), but no voice. Install the
+    voices in Server admin → Packs → **Available to install** (`kokoro-ja` about 110 MB to download and 138 MB on
+    disk, `kokoro-zh` about 128 MB): the server downloads the pinned files and checks every size and checksum, and only
+    when you press Install. Without internet: `qinqin packs fetch <id>` on another machine, then
+    `qinqin seed --packs`; `QINQIN_PACK_FETCH=off` hides the list. Server admin → **Speech** switches the voice on or
+    off and shows each language, the engine and the clip cache (with **Empty cache**).
+  - **Memory and CPU:** about 400 MB per language while it is loaded (it unloads after 10 minutes without use,
+    `QINQIN_SPEECH_IDLE`), about a second of CPU per new word; a word played before comes from the clip cache
+    (500 MB at most by default, `QINQIN_SPEECH_CACHE_MB`). The queue and per-learner limits keep a busy server
+    bounded. A server without the packs runs nothing. See
+    [Data packs on the server](https://github.com/Elaktrato/qinqin/wiki/Admin-data-packs#the-natural-voice-speech-packs)
+    and [Deploying](https://github.com/Elaktrato/qinqin/wiki/Admin-deploying#the-natural-voice).
+  - **Licences:** the models are Apache-2.0 (the Japanese pack also carries naist-jdic, BSD-3-Clause style), credited
+    with their training data on the Sources page under Natural voice and in each pack; the speech front ends are a port
+    of misaki and stay Apache-2.0. Speech packs and clips are not in server backups: after a restore, reinstall the
+    packs from Available to install. Contract 164.
+
 ## Fixed
 
 - **Announcements: creating, editing or deleting one could answer "internal error"** when another of your requests
@@ -76,7 +106,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
-(nothing yet)
+- The image is about 58 MB larger: it now carries the natural voice's speech engine (Alpine's `onnxruntime` and its
+  libraries). Build with `--build-arg WITH_SPEECH=0` to leave it out. Nothing runs and nothing is downloaded until an
+  administrator installs a speech pack. The database gains the speech tables (migration 122) on the first start.
 
 ## Changes
 
