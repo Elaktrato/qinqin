@@ -68,11 +68,14 @@ server**:
 
 - Go 1.27 stdlib (`archive/tar`, `compress/gzip`, `crypto/hmac`, `os/exec`), netguard, the existing ratelimit
   package, modernc SQLite.
-- Rust (pinned by `speech-engine/rust-toolchain.toml`, musl target in the Docker stage): jpreprocess 0.17.0
-  (BSD-3-Clause) and its crate tree (MIT/Apache-2.0/Unicode-3.0/Unlicense/BSL-1.0/BSD-3-Clause), and `ort` (MIT OR
-  Apache-2.0, `default-features = false`, `load-dynamic`), at the version S1 pairs with Alpine's onnxruntime.
-- Alpine package `onnxruntime` (MIT; Alpine v3.23 has 1.23.0 in community, and S1 checks the image's Alpine 3.25)
-  and its dependencies, whose licences S1 lists.
+- Rust 1.100.1 (pinned by `speech-engine/rust-toolchain.toml`, musl target in the Docker stage, linked dynamically
+  against musl: `-C target-feature=-crt-static`, since a static musl binary cannot dlopen): jpreprocess 0.17.0
+  (BSD-3-Clause, feature `tokenizer`) and its crate tree (S1: 129 crates; MIT/Apache-2.0, `Unicode-3.0` alone in 18,
+  ISC in `libloading`, Unlicense, Zlib and BSL-1.0 as options, BSD-3-Clause), and `ort` **`=2.0.0-rc.15`** (MIT OR
+  Apache-2.0, `default-features = false`, features `load-dynamic`, `std`, **`api-30`**), paired by S1 with Alpine's
+  onnxruntime 1.30.
+- Alpine 3.25 package `onnxruntime` **1.30.0-r0** (MIT) and its dependencies (abseil-cpp Apache-2.0; protobuf and re2
+  BSD-3-Clause; libgcc/libstdc++ and icu, already in the image through Tesseract); S1 lists them.
 - SvelteKit 2 / Svelte 5, vitest.
 - **No new npm dependency, no wasm, no cgo.**
 
@@ -104,7 +107,18 @@ Worktree `<wt>` = the executing session's worktree. The ledger (gitignored) is
 
 ---
 
-## Open questions for the owner (each with my recommendation; the plan follows it unless overruled)
+## Open questions for the owner (decided 2026-12-09)
+
+**Owner decisions (2026-12-09):**
+
+1. **Yes:** the natural voice reads every play button (task E3 runs).
+2. **Yes, conditionally:** the image includes the engine by default (`WITH_SPEECH=1`) if S1 measures ≤ 60 MB and the
+   vulnerability scan finds no unfixed HIGH/CRITICAL issue. S1 measured **≈ 57.7 MB** in the published image (see S1
+   results); the scan is **not yet conclusive** (the local Trivy database has no Alpine 3.25 data), so the default is
+   settled by a scan with a current database (CI `security.yml` on the B3 image, or an approved local database update).
+3. **Order on every platform:** clip → AI voice → server natural voice → Android device audio → none.
+
+The questions as they were put, with the recommendations the owner accepted:
 
 1. **(a) Should the natural voice read every play button, not only Say it?** **Recommendation: yes, as task E3,
    after E1/E2.** When the server offers it and the learner is online, it speaks wherever a play button would
@@ -114,7 +128,8 @@ Worktree `<wt>` = the executing session's worktree. The ledger (gitignored) is
    - Why: one consistent, better voice everywhere, and most words become cache hits after their first play.
    - Cost: server CPU, bounded by the queue and the per-user limits.
 2. **(b) Should the published image include the speech engine (`WITH_SPEECH=1` by default)?** The engine is the
-   sidecar (a few MB) plus Alpine's `onnxruntime` and its libraries. S1 measures the exact size; I expect 30–60 MB.
+   sidecar (2.4 MB) plus Alpine's `onnxruntime` and its libraries. S1 measured ≈ 57.7 MB on top of the image's
+   Tesseract layer (≈ 68.6 MB with `WITH_OCR=0`; about 21 MB to download).
    That is over your 20 MB line, which is why it gets its own build argument. **Recommendation: yes, default on,
    if S1 measures ≤ 60 MB and Trivy reports no unfixed HIGH/CRITICAL finding in those packages.**
    - Without it, an admin of the published image cannot install the packs without building the image themselves.
@@ -159,8 +174,9 @@ Why the sidecar:
   - the sidecar gets only the pack's files, through absolute paths in its `load` message, and an empty environment;
   - it opens no socket. stdin/stdout is the only channel, so no port is exposed even inside the container;
   - its output is size-capped by the Go reader.
-- **Memory:** a loaded model takes about 0.6–0.9 GB (spike, RSS in Node). The process starts on the first request for
-  its language and exits after 10 minutes idle, which returns the memory. One process per language.
+- **Memory:** a loaded model takes about 0.3 GB (ja int8) to 0.4 GB (zh int8) peak RSS in the native sidecar (S1;
+  the spike's 0.6–0.9 GB was Node + wasm). The process starts on the first request for its language and exits after
+  10 minutes idle, which returns the memory. One process per language.
 - **Licences:**
   - `ort` is MIT OR Apache-2.0. With `default-features = false` it downloads **no** prebuilt binary at build time; the
     `download-binaries` feature (pyke's CDN) is never enabled, and a `cargo tree -e features` check enforces it.
@@ -172,6 +188,20 @@ Why the sidecar:
 
 **Rust toolchain in builds:** the Docker stage `speech` is `FROM rust:<ver>-alpine@sha256:<digest>`, runs
 `apk add onnxruntime-dev` only to check the headers and the version, and builds with `cargo build --locked --release`.
+
+> **S1 correction (2026-12-09):** there is **no `rust:*-alpine3.25` image** yet (newest: `rust:1.100.1-alpine3.24`
+> `@sha256:18f976945a72e7862f00f6aa3b3c96e4abb0db4316dbb098498b0eb1b936c915`), and Alpine 3.24's `onnxruntime-dev` is
+> 1.24.4, not the runtime's 1.30.0, so a headers check there checks the wrong version. S1 built in the 3.24 rust image
+> (with `-crt-static` off) and the binary ran on Alpine 3.25 against ORT 1.30. Two ways for B3:
+> (a) `FROM alpine:3.25@sha256:6944…78bc` (the runtime's own pinned base) + `apk add rust cargo onnxruntime-dev`
+> (Alpine 3.25 packages Rust **1.100.1-r0**, Apache-2.0 OR MIT; headers match 1.30; dynamic musl by default); or
+> (b) the 3.24 rust image pinned by digest, without the headers check, the version check moved to the run-time `hello`.
+> **Recommended: (a)** (one base, one Alpine release, Dependabot already tracks it). DL1 then is that base plus
+> Alpine's `rust`/`cargo` packages instead of the rust image; the owner confirms before B3.
+> The binary dlopens `/usr/lib/libonnxruntime.so.1` (the runtime package has no unversioned `.so`; that symlink is in
+> `-dev`), so `ORT_DYLIB_PATH` defaults to that path.
+> The session is created with `GraphOptimizationLevel::Level3`, never ORT's default `All`: with `All`,
+> `model_q8f16.onnx` segfaults in session creation on Alpine's ORT 1.30 (S1, reproducible at 1 and 2 threads).
 The final stage installs `onnxruntime` (run time) and copies the binary. For non-Docker installs, `make speech-engine`
 needs Rust and a system onnxruntime (documented). The CI workflow `speech-engine.yml` builds and tests inside the same
 Alpine image.
@@ -208,11 +238,13 @@ Alpine image.
     `kokoro-int8-multi-lang-v1_1` stays rejected (GPL espeak-ng-data in its tarball, an unknown `lexicon-zh.txt`, a
     repack).
   - **Japanese G2P dictionary:** jpreprocess's own release asset
-    `https://github.com/jpreprocess/jpreprocess/releases/download/v0.17.0/naist-jdic-jpreprocess.tar.gz` (15.7 MB).
-    Its MD5 `ec4d403e63de62ad6ae0a3d25b50c9f4` is from the crate's `prebuilt.json`; the SHA-256 is recorded on the
-    first approved download. Only the nine dictionary files are extracted (`metadata.json`, `char_def.bin`,
-    `matrix.mtx`, `dict.trie`, `dict.vals`, `dict.valsidx`, `unk.bin`, `dict.wordsidx`, `dict.words`, about 44.5 MB),
-    each pinned. Any other member, a link or a `..` path is refused.
+    `https://github.com/jpreprocess/jpreprocess/releases/download/v0.17.0/naist-jdic-jpreprocess.tar.gz`
+    (16,484,063 bytes, SHA-256 `d4eeca55d17830325c8d837f12dd003c60d9ccc2ed89dabbbe6fb02c1e275a74`, S1). Its MD5
+    `ec4d403e63de62ad6ae0a3d25b50c9f4` matches the crate's `prebuilt.json`. Only the nine dictionary files are
+    extracted (`metadata.json`, `char_def.bin`, `matrix.mtx`, `dict.trie`, `dict.vals`, `dict.valsidx`, `unk.bin`,
+    `dict.wordsidx`, `dict.words`, 44,450,262 bytes), each pinned. In the archive they are named
+    `naist-jdic/<file>`, and there is one directory entry `naist-jdic/`, which the extractor skips (a directory, no
+    data). Any other member, a link or a `..` path is refused.
 - **Runtime-version coupling is no longer an issue.** The sidecar and onnxruntime come from the same image as the
   server. The sidecar reports `{protocol, ortVersion, jpreprocess}` on `hello`, and the server refuses a protocol it
   does not know (feature hidden, admin told why).
@@ -279,8 +311,9 @@ Alpine image.
 - **Server (admin).** Server admin → Speech, one switch "Offer the natural voice" (default on once a pack is installed
   and the engine is present). It is stored like the other server settings, and next to it:
   - the state of each language: installed or not, engine present or not, process running or idle;
-  - the notes "Each language uses about 1 GB of memory while it is loaded (it unloads after 10 minutes idle)",
-    "Making a word takes about a second of CPU", "Clips are cached (up to 500 MB)";
+  - the notes "Each language uses about 400 MB of memory while it is loaded (it unloads after 10 minutes idle)",
+    "Making a word takes about a second of CPU", "Clips are cached (up to 500 MB)" (S1: 0.3–0.4 GB peak RSS with
+    int8; a one-second word took about 0.75 s on the dev machine; re-check the numbers after the model choice);
   - **Empty cache**.
 
   The engine's environment settings live in `internal/config` and are documented in
@@ -331,7 +364,7 @@ Alpine image.
 | naist-jdic in jpreprocess's build, NAIST | BSD-3-Clause style (the crate's `NOTICE.txt`) | `LICENSES/kokoro-ja/NAIST-JDIC-NOTICE.txt` in the pack (committed verbatim, embedded) |
 | jpreprocess 0.17.0 and the sidecar's crate tree | BSD-3-Clause; the rest MIT/Apache-2.0/Unicode-3.0/Unlicense/BSL-1.0 | `speech-engine/THIRD-PARTY.md` (generated from `cargo metadata`); the image's `/usr/share/licenses/qinqin-speech/`; the new `check-licences.mjs cargo` mode |
 | `ort` crate (pyke) | MIT OR Apache-2.0 | same |
-| onnxruntime (Alpine package) and its run-time dependencies (S1 lists them with `apk info -R`/`-L`; for example abseil-cpp Apache-2.0, protobuf BSD-3-Clause, re2 BSD-3-Clause, and libstdc++/libgomp under GPL-3.0 with the GCC Runtime Library Exception, which Tesseract already pulls in) | MIT and the listed licences | `LICENSING.md` (the image section), `docs/sources.md`, Alpine's own `/usr/share/licenses` |
+| onnxruntime 1.30.0 (Alpine package) and its run-time dependencies (S1, APKINDEX `L:`): abseil-cpp 20260817.0 (48 sub-packages) Apache-2.0; protobuf 31.1 (`libprotobuf-lite`, and through Alpine's `protobuf` package also `libprotobuf`, `libprotoc`, `protoc`) BSD-3-Clause; re2 2025.11.05 BSD-3-Clause; already in the image through Tesseract: libgcc/libstdc++ 15.2.0 (Alpine: "GPL-2.0-or-later AND LGPL-2.1-or-later", with the GCC Runtime Library Exception) and icu 78.3 (ICU). No libgomp. | MIT and the listed licences | `LICENSING.md` (the image section), `docs/sources.md`. Alpine packages install **no** licence files (S1), so B3 copies the onnxruntime, abseil, protobuf and re2 licence texts into `/usr/share/licenses/qinqin-speech/` (from the `-dev`/source package or committed texts) |
 | misaki (hexgrad): the cutlet path for ja and `ZH_MAP` and the zh rules, ported into Go | Apache-2.0 (cutlet originally MIT, Paul O'Leary McCann; zh_frontend adapted from PaddleSpeech, Apache-2.0) | file headers in `server/internal/speech/frontend/`, a `LICENSE-misaki` (Apache-2.0 text) and `NOTICE` there; **`LICENSING.md` "The code: MIT" gains this folder as an exception, as for the lemma tables and themes**; the Sources page "Speech front ends" |
 
 - **Left out on purpose (unchanged):** misaki's `ja_words.txt` (spacing only, provenance not stated); pypinyin's and
@@ -387,9 +420,10 @@ Alpine image.
 ## Pinned upstream inputs
 
 Checked on 2026-12-09 against the Hugging Face API (LFS SHA-256s). The spike's local `model_q8f16.onnx`,
-`jf_alpha.bin`, `jm_kumo.bin` and v1.0 `tokenizer.json` were hashed and match. "First fetch" values are written into
-`recipes.json` on the first approved download (C2), as was done for Kanji alive. The model rows that S1 does not
-choose are dropped.
+`jf_alpha.bin`, `jm_kumo.bin` and v1.0 `tokenizer.json` were hashed and match. **S1 (2026-12-09) downloaded DL4, DL5,
+DL6 and DL8 at the pinned URLs: every byte count and SHA-256 below matches, and the former "first fetch" values are
+filled in.** The model rows that S1 does not choose are dropped; **S1 has not chosen yet** (the int8 and q8f16 models
+miss the speed rule and the fp32 test needs DL7, see S1 results), so all candidate rows stay.
 
 | Pack | File | URL (prefix `https://huggingface.co/`) | Bytes | SHA-256 |
 | --- | --- | --- | --- | --- |
@@ -398,13 +432,27 @@ choose are dropped.
 | kokoro-ja | model fp32 (candidate) | `…/onnx/model.onnx` | 325,532,232 | `8fbea51ea711f2af382e88c833d9e288c6dc82ce5e98421ea61c058ce21a34cb` |
 | kokoro-ja | voice jf_alpha | `…/voices/jf_alpha.bin` | 522,240 | `56b479360aad9f367aeb8cef908f9201cf48b4555e488c5f4590c9dfcd978bb6` |
 | kokoro-ja | voice jm_kumo | `…/voices/jm_kumo.bin` | 522,240 | `09e959d239724c734d65661f06f14cdabcddfd476bfaaad905a937099ae9e64f` |
-| kokoro-ja | tokenizer | `…/tokenizer.json` | 3,497 | `77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34` (the spike's copy; confirm at the pinned commit on the first fetch) |
-| kokoro-ja | G2P dictionary | `https://github.com/jpreprocess/jpreprocess/releases/download/v0.17.0/naist-jdic-jpreprocess.tar.gz` | about 15.7 MB | first fetch, plus the nine members' sizes and SHA-256s |
+| kokoro-ja | tokenizer | `…/tokenizer.json` | 3,497 | `77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34` (confirmed at the pinned commit, DL8) |
+| kokoro-ja | G2P dictionary | `https://github.com/jpreprocess/jpreprocess/releases/download/v0.17.0/naist-jdic-jpreprocess.tar.gz` | 16,484,063 | `d4eeca55d17830325c8d837f12dd003c60d9ccc2ed89dabbbe6fb02c1e275a74` (members below) |
 | kokoro-zh | model int8 (candidate) | `onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3/onnx/model_quantized.onnx` | 127,356,597 | `a39469be791eeaa3089c1ed5e58b8731d1f2462ea0e7dae2bc44388e58f973d8` |
 | kokoro-zh | model fp32 (candidate) | `…/onnx/model.onnx` | 339,369,442 | `94b973941b1852754f979be5d5e20be666d5c81d9bb886b88ae1dc85c9b895ca` |
 | kokoro-zh | voice zf_001 | `…/voices/zf_001.bin` | 522,240 | `0a89ec12bb93fb9c74077924daf02568baad64e1f869389f5aaee01a386035f8` |
 | kokoro-zh | voice zm_010 | `…/voices/zm_010.bin` | 522,240 | `73b088f7e0dc47adca4d6a642ee68843df90ff56ec2800c29d96609989d6de0a` |
-| kokoro-zh | tokenizer | `…/tokenizer.json` | 4,944 | first fetch (git blob `247f772cbeee4f318601334cccf0c15b92914bfc`) |
+| kokoro-zh | tokenizer | `…/tokenizer.json` | 4,944 | `5715a60b09d5e4b9074435d68c6ccd5675b9d48b220e109fdea3cda681e23d15` (git blob `247f772cbeee4f318601334cccf0c15b92914bfc`, checked) |
+
+The dictionary archive's members (S1; archive names carry the `naist-jdic/` prefix):
+
+| Member | Bytes | SHA-256 |
+| --- | --- | --- |
+| `naist-jdic/metadata.json` | 760 | `aafe076426ca4770b6ec895cd9a33100472c2e6b035ee662eec305e3a2256c36` |
+| `naist-jdic/char_def.bin` | 2,360 | `ea2a920d9543b1cca9c55bff6f5b130b022e59eb6448d943fbf566c304f33d33` |
+| `naist-jdic/matrix.mtx` | 3,792,264 | `a64b58ac89b2ca21f3ae6c56ca772f8d4488cc636f47b821b4cca9c0c67c95d2` |
+| `naist-jdic/dict.trie` | 10,582,324 | `59ac0fe43bfaaa96ad3c08c6fb030b80196e51f50f40582563c47f17bb75f42b` |
+| `naist-jdic/dict.vals` | 7,889,020 | `cbc03894dc18ff492aef6785d5fa7abd0f6fe614092906b49df00a6fa34caf09` |
+| `naist-jdic/dict.valsidx` | 2,710,696 | `f071e5ae155326f8e8c3d7322ff897ebabe4d26dd119f826e54df52dcc32e5ab` |
+| `naist-jdic/unk.bin` | 2,492 | `1ff6b44ab3145cd8ac731b9cb0500804feae5fa257aee8bc78a65a8dc80bb454` |
+| `naist-jdic/dict.wordsidx` | 3,155,608 | `e6024e16879c7758daf960dc2c0e5733a6186c78cd26712eb7a55e4c3d70b240` |
+| `naist-jdic/dict.words` | 16,314,738 | `2bdcb40c3e92c14544e83c14eef5dd119c01fadc21842e2520519a887b0040c2` |
 
 **Licence texts committed under `server/internal/fetchpack/licences/`** (verbatim; a byte-compare test runs on the
 maintainer's machine and writes nothing):
@@ -530,10 +578,11 @@ SHA-256). No model file is ever downloaded in CI.
 
 **Files:** the ledger only: `<wt>/.superpowers/sdd/2026-12-09-kokoro-speech/spike/`.
 
-- [ ] Copy `spike/jpp-wasm/{Cargo.toml,Cargo.lock,src/}`, `spike/node/*.mjs`, `samples/index.txt` and `zh_run.log`
+- [x] Copy `spike/jpp-wasm/{Cargo.toml,Cargo.lock,src/}`, `spike/node/*.mjs`, `samples/index.txt` and `zh_run.log`
   from the scratchpad path above. Record which files B1 and C5 start from (`ja_g2p.mjs` for the Go ja front end;
   `run_ja.mjs`/`run_zh_ort.mjs` for tokenisation and the style row; `zh_run.log` for the zh token examples).
-- [ ] Acceptance: the copies exist; nothing is committed.
+- [x] Acceptance: the copies exist; nothing is committed. (Done 2026-12-09; B1 starts from S1's `s1-proto/` in the
+  ledger rather than `jpp-wasm`.)
 
 ### Task S1: Sidecar prototype, ORT pairing, model choice, image cost [RUST][DOCKER][DOWNLOAD DL1–DL6, (DL7)]
 
@@ -572,6 +621,64 @@ SHA-256). No model file is ever downloaded in CI.
     image delta, the dependency licences and the Trivy result;
   - this plan's "Pinned upstream inputs" table and open question 2's estimate are corrected (amend the plan in the
     S1 commit: `docs(plan): kokoro speech — S1 results`).
+
+#### S1 results (2026-12-09; details and raw numbers in the ledger)
+
+**Status: partly done, stopped at the model choice.** Every int8/q8f16 run misses the speed rule, so decision rule 1
+calls for the fp32 test (DL7), which is not approved. The pairing, dictionary, image-cost and licence parts are done;
+the Trivy result is inconclusive.
+
+- **Base and pairing.** Alpine 3.25.0 has `onnxruntime` 1.30.0-r0. Pair: `ort =2.0.0-rc.15` with `api-30`
+  (`api-31` refuses 1.30, verified). No `rust:*-alpine3.25` image exists; see the S1 correction under D1.
+- **jpreprocess check: passed.** `run_frontend` from the dictionary directory is byte-identical to the bundled build
+  for all 12 sentences listed above. Dictionary load 1 ms, 2.5 MB RSS (memory-mapped). Hashes: see "Pinned upstream
+  inputs".
+- **Probe list deviation.** The Starter sets have 146 (zh) and 145 (ja) words and no sentences. So the words were
+  filled to 200 from `hsk-words` and `jlpt-words`, and the 50 sentences per language came from the bundled Tatoeba
+  packs. With the 5 spike items that is 255 items × 2 voices = 510 syntheses per run.
+- **Models on native CPU (WSL2, 4 vCPU of an i7-1360P), GraphOptimizationLevel 3.** RTF is the synthesis time divided
+  by the audio time:
+
+  | Model | Threads 1 | Threads 2 | Threads 4 | Peak RSS | Failures (first try / after retry) |
+  | --- | --- | --- | --- | --- | --- |
+  | ja `model_quantized` (int8) | 0.874 | **0.758** | 0.805 | 0.30 GB | 0 / 0 |
+  | ja `model_q8f16` | 0.823 | 0.843 | 0.886 | 0.33 GB | 0 / 0 |
+  | zh `model_quantized` (int8) | 0.826 | **0.767** | 0.959 | 0.39 GB | 0 / 0 |
+
+  - **NaN rule: passes.** There were 0 all-NaN, partly non-finite or near-silent outputs in 5,100 syntheses (the
+    spike's NaN was a one-thread wasm effect). No retry was needed.
+  - **Speed rule: fails.** The best RTF at 2 threads is 0.76, against the limit of 0.5. On this machine, 4 threads are
+    slower than 2.
+  - `model_q8f16` with ORT's default optimization level (`All`) segfaults when the session is created. Level 3 is
+    safe, and the sidecar pins it.
+- **zh model.** The inputs are `input_ids`/`style`/`speed`, and the outputs `waveform`/`duration`. The vocab of
+  `tokenizer.json` equals sherpa's `tokens.txt` for every symbol. The pinyin → token rules reproduce the spike's five
+  token strings.
+- **Samples for the owner** (5 spike items × 2 voices; not judged by ear in the session): `scratchpad/kokoro-s1/out/`
+  `ja-int8-t2/`, `ja-q8f16-t2/`, `zh-int8-t2/`.
+- **Image cost.**
+  - Measured over plain Alpine 3.25: +68.6 MB (66.2 MB of packages + the 2.4 MB binary).
+  - In the published image, Tesseract already brings libgcc, libstdc++ and icu (10.9 MB). So `WITH_SPEECH=1` adds
+    **≈ 57.7 MB** (55 packages), about 21 MB to download.
+  - Alpine's `protobuf` package drags in `protoc` and `libprotoc` (≈ 10 MB of it).
+- **Dependency licences.**
+  - onnxruntime: MIT.
+  - abseil-cpp (48 sub-packages): Apache-2.0.
+  - protobuf and re2: BSD-3-Clause.
+  - libgcc/libstdc++ (GPL-2.0-or-later AND LGPL-2.1-or-later, with the runtime exception) and icu (ICU) are already
+    in the image.
+  - No package installs licence files.
+  - In the crate tree, `Unicode-3.0` stands alone in 18 crates, and `libloading` is ISC. B2 adds both to `ALLOWED`,
+    with a line in `LICENSING.md`.
+- **Trivy (0.77.0, offline): 0 HIGH/CRITICAL, but inconclusive.** The newest local database (2026-11-24) has no
+  Alpine 3.25 data. A current database is a download outside DL1–DL9, so the check falls to CI's `security.yml` on
+  the B3 image, or to an approved local update.
+- **Open for the owner.**
+  1. Approve DL7 (fp32, 325.5 MB ja / 339.4 MB zh) to finish the model choice. Or relax the RTF limit: int8 makes a
+     one-second word in about 0.75 s and has no failures, and the rule's 0.5 may simply be strict for a 4-vCPU WSL
+     laptop.
+  2. Approve a Trivy database update, or accept CI's scan as the gate for open question 2.
+  3. Confirm the B3 build base (D1 correction, option a).
 
 ---
 
@@ -666,9 +773,13 @@ SHA-256). No model file is ever downloaded in CI.
   `src/njd.rs`, `src/synth.rs`, `tests/protocol.rs`, `tests/njd.rs`, `README.md`, `LICENSE` (MIT), `.gitignore`.
 - Modify `docs/wiki/Project-layout.md`.
 
-- [ ] Start from S1's prototype. Dependencies: `jpreprocess = { version = "=0.17.0", default-features = false }`,
-  `ort` at S1's version with `default-features = false, features = ["load-dynamic"]` (plus what tensors need), and
-  `serde`/`serde_json`. No network code, no async runtime.
+- [ ] Start from S1's prototype (ledger `s1-proto/`). Dependencies:
+  `jpreprocess = { version = "=0.17.0", default-features = false, features = ["tokenizer"] }` (without `tokenizer`
+  there is no `with_dictionaries`/`run_frontend`), `ort = { version = "=2.0.0-rc.15", default-features = false,
+  features = ["load-dynamic", "std", "api-30"] }` (`api-30` = ORT 1.30; the crate default `api-31` fails to load
+  Alpine's 1.30 with `BadVersion`), and `serde`/`serde_json`. `.cargo/config.toml` sets
+  `-C target-feature=-crt-static`. The session uses `GraphOptimizationLevel::Level3`. No network code, no async
+  runtime.
 - [ ] `main`:
   - `--version` prints the `hello` JSON;
   - otherwise it serves frames on stdin/stdout until EOF;
@@ -1104,7 +1215,8 @@ cutlet, jpreprocess, naist-jdic, onnxruntime, ort), `page.dom.test.ts`, the i18n
 
 - **Quality:** `docs/sources.md` graded Kokoro's Mandarin D and its Japanese C. The owner's decision accepts them for
   the comparison. S1 leaves samples for listening, and fp32 models are an option at a server-disk cost only.
-- **Server load:** about 1 GB of memory per loaded language and roughly a second of CPU per new word. The queue, the
+- **Server load:** about 0.3–0.4 GB of memory per loaded language (S1, int8) and roughly a second of CPU per new
+  word. The queue, the
   per-user limits, the idle unload and the shared cache keep it bounded. Small servers can leave the packs
   uninstalled: nothing runs then.
 - **The synthetic training audio** (model card) is a provenance caveat, not a licence term on us. It is documented,
