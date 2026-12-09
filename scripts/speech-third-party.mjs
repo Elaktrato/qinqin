@@ -25,7 +25,8 @@ const outFile = join(crateDir, 'THIRD-PARTY.md');
 // Crates whose published package has no licence file (B2): the licence they must declare and the committed text that
 // stands in for it, by path from the repository root. jpreprocess's LICENSE (fetchpack commits it verbatim for the
 // Japanese speech pack) covers its workspace crates and jlabel, which the same JPreprocess team publishes from
-// github.com/jpreprocess. A text that is not committed yet is pending: --check fails until it is.
+// github.com/jpreprocess. lindera's LICENSE at v7.0.0 (the lindera workspace's) covers lindera-dictionary and
+// lindera-segmenter. A text that is not committed yet is pending: --check fails until it is.
 const JPREPROCESS = 'server/internal/fetchpack/licences/JPREPROCESS-LICENSE.txt';
 const LINDERA = 'speech-engine/licences/LINDERA-LICENSE.txt';
 export const COMMITTED_TEXTS = {

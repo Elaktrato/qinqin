@@ -1,5 +1,6 @@
 // node --test scripts/speech-third-party.test.mjs
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -111,15 +112,9 @@ test('a crate without a licence file in its package gets its committed text, cre
 });
 
 // The licence texts still to be committed (like fetchpack's pendingLicences): --check fails while any is missing, and
-// this list must change in the same commit that adds the text. lindera's MIT copyright line awaits a download the
-// owner approves, and so do the LICENSE files of onnxruntime 1.30.0, protobuf 31.1 and re2 2025.11.05 (B3, 2026-12-09:
-// no local copy, and Alpine 3.25 has no -doc package with them).
-const pendingTexts = [
-	'speech-engine/licences/LINDERA-LICENSE.txt',
-	'speech-engine/licences/alpine/onnxruntime-LICENSE.txt',
-	'speech-engine/licences/alpine/protobuf-LICENSE.txt',
-	'speech-engine/licences/alpine/re2-LICENSE.txt'
-];
+// this list must change in the same commit that adds the text. Empty since 2026-12-09: lindera's LICENSE and those of
+// onnxruntime 1.30.0, protobuf 31.1 and re2 2025-11-05 are committed (owner-approved download).
+const pendingTexts = [];
 
 test('every committed licence text exists, except the pending ones', () => {
 	const files = [...new Set([...Object.values(COMMITTED_TEXTS).map((e) => e.file), ...ALPINE_TEXTS])].sort();
@@ -127,4 +122,25 @@ test('every committed licence text exists, except the pending ones', () => {
 	assert.deepEqual(missing, pendingTexts);
 	const jp = readFileSync(join(repo, COMMITTED_TEXTS.jpreprocess.file), 'utf8');
 	assert.match(jp, /^BSD 3-Clause License\n\nCopyright \(c\) 2022 by JPreprocess Team\./);
+});
+
+// The committed texts are their projects' LICENSE files at the packaged versions, byte for byte (like fetchpack's
+// TestLicenceTextsAreVerbatim). A changed byte changes the SHA-256; another version's text needs a new pin.
+const VERBATIM = {
+	// https://raw.githubusercontent.com/lindera/lindera/v7.0.0/LICENSE (MIT)
+	'speech-engine/licences/LINDERA-LICENSE.txt': 'd37249886de3136db31717f15f6ade215a36fbed1c782381e38b2bf6047e8ec4',
+	// https://raw.githubusercontent.com/microsoft/onnxruntime/v1.30.0/LICENSE (MIT)
+	'speech-engine/licences/alpine/onnxruntime-LICENSE.txt': '2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c',
+	// https://raw.githubusercontent.com/protocolbuffers/protobuf/v31.1/LICENSE (BSD-3-Clause)
+	'speech-engine/licences/alpine/protobuf-LICENSE.txt': '6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d',
+	// https://raw.githubusercontent.com/google/re2/2025-11-05/LICENSE (BSD-3-Clause)
+	'speech-engine/licences/alpine/re2-LICENSE.txt': '6040cda75d90b1738292a631d89934c411ef7ffd543c4d6a1b7edfc8edf29449'
+};
+
+test('the committed lindera and Alpine licence texts are the upstream LICENSE files, verbatim', () => {
+	assert.deepEqual(Object.keys(VERBATIM).sort(), [COMMITTED_TEXTS['lindera-segmenter'].file, ...ALPINE_TEXTS].sort());
+	for (const [file, want] of Object.entries(VERBATIM)) {
+		const got = createHash('sha256').update(readFileSync(join(repo, file))).digest('hex');
+		assert.equal(got, want, `${file} SHA-256`);
+	}
 });

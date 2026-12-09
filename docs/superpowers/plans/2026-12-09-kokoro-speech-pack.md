@@ -371,7 +371,7 @@ Alpine image.
 | naist-jdic in jpreprocess's build, NAIST | BSD-3-Clause style (the crate's `NOTICE.txt`) | `LICENSES/kokoro-ja/NAIST-JDIC-NOTICE.txt` in the pack (committed verbatim, embedded) |
 | jpreprocess 0.17.0 and the sidecar's crate tree | BSD-3-Clause; the rest MIT/Apache-2.0/Unicode-3.0/Unlicense/BSL-1.0 | `speech-engine/THIRD-PARTY.md` (generated from `cargo metadata`); the image's `/usr/share/licenses/qinqin-speech/`; the new `check-licences.mjs cargo` mode |
 | `ort` crate (pyke) | MIT OR Apache-2.0 | same |
-| onnxruntime 1.30.0 (Alpine package) and its run-time dependencies (S1, APKINDEX `L:`): abseil-cpp 20260817.0 (48 sub-packages) Apache-2.0; protobuf 31.1 (`libprotobuf-lite`, and through Alpine's `protobuf` package also `libprotobuf`, `libprotoc`, `protoc`) BSD-3-Clause; re2 2025.11.05 BSD-3-Clause; already in the image through Tesseract: libgcc/libstdc++ 15.2.0 (Alpine: "GPL-2.0-or-later AND LGPL-2.1-or-later", with the GCC Runtime Library Exception) and icu 78.3 (ICU). No libgomp. | MIT and the listed licences | `LICENSING.md` (the image section), `docs/sources.md`. Alpine packages install **no** licence files (S1), so B3 copies the onnxruntime, abseil, protobuf and re2 licence texts into `/usr/share/licenses/qinqin-speech/` (from the `-dev`/source package or committed texts) |
+| onnxruntime 1.30.0 (Alpine package) and its run-time dependencies (S1, APKINDEX `L:`): abseil-cpp 20260817.0 (48 sub-packages) Apache-2.0; protobuf 31.1 (`libprotobuf-lite`, and through Alpine's `protobuf` package also `libprotobuf`, `libprotoc`, `protoc`) BSD-3-Clause, with utf8_range (MIT, Yibo Cai and Google) compiled into `libprotobuf` (found in B3 via `protoc --notices`); re2 2025.11.05 BSD-3-Clause; already in the image through Tesseract: libgcc/libstdc++ 15.2.0 (Alpine: "GPL-2.0-or-later AND LGPL-2.1-or-later", with the GCC Runtime Library Exception) and icu 78.3 (ICU). No libgomp. | MIT and the listed licences | `LICENSING.md` (the image section), `docs/sources.md`. Alpine packages install **no** licence files (S1), so B3 copies the onnxruntime, abseil, protobuf and re2 licence texts into `/usr/share/licenses/qinqin-speech/` (from the `-dev`/source package or committed texts). **As built:** committed texts in `speech-engine/licences/alpine/` (resolved 2026-12-09, owner-approved download); utf8_range's MIT text ships in `alpine/protobuf-NOTICES.txt`, which the `speech` stage writes with `protoc --notices` |
 | misaki (hexgrad): the cutlet path for ja and `ZH_MAP` and the zh rules, ported into Go | Apache-2.0 (cutlet originally MIT, Paul O'Leary McCann; zh_frontend adapted from PaddleSpeech, Apache-2.0) | file headers in `server/internal/speech/frontend/`, a `LICENSE-misaki` (Apache-2.0 text) and `NOTICE` there; **`LICENSING.md` "The code: MIT" gains this folder as an exception, as for the lemma tables and themes**; the Sources page "Speech front ends" |
 
 - **Left out on purpose (unchanged):** misaki's `ja_words.txt` (spacing only, provenance not stated); pypinyin's and
@@ -928,18 +928,23 @@ B3 notes (2026-12-09):
     code inside libprotobuf)**, zlib, rules_cc and Bazel. The stage writes it to `alpine/protobuf-NOTICES.txt`.
   - abseil-cpp: the Apache-2.0 text (`server/internal/fetchpack/licences/APACHE-2.0.txt`) as
     `alpine/abseil-cpp-LICENSE.txt`.
-  - **Pending:** the `LICENSE` files of onnxruntime 1.30.0 (MIT), protobuf 31.1 and re2 2025.11.05 (BSD-3-Clause), to
-    be committed in `speech-engine/licences/alpine/` (README there). No local copy exists; this needs a download the
-    owner approves. Until then `node scripts/speech-third-party.mjs --check` exits 1 (`ALPINE_TEXTS`).
+  - **Resolved (2026-12-09, owner-approved download):** the `LICENSE` files of onnxruntime 1.30.0
+    (MIT), protobuf 31.1 and re2 2025-11-05 (BSD-3-Clause), from each project's tag on raw.githubusercontent.com, are
+    committed verbatim in `speech-engine/licences/alpine/` as `onnxruntime-LICENSE.txt`, `protobuf-LICENSE.txt` and
+    `re2-LICENSE.txt` (README there names the URLs; `scripts/speech-third-party.test.mjs` pins each SHA-256).
+    `node scripts/speech-third-party.mjs --check` exits 0.
+  - utf8_range (MIT) is listed in the README's table and in D6; its text is not committed separately, since the
+    stage's `protoc --notices` output (`alpine/protobuf-NOTICES.txt`) already carries it.
 - **Crates without a licence file** (B2's eight): `speech-third-party.mjs` takes committed texts from
   `COMMITTED_TEXTS`. jpreprocess's `LICENSE` (`server/internal/fetchpack/licences/JPREPROCESS-LICENSE.txt`) covers
   `jpreprocess`, `-core`, `-jpcommon`, `-njd`, `-window` and `jlabel` (repository `github.com/jpreprocess/jlabel`, the
   same JPreprocess organisation; its `Cargo.toml` names no authors). A committed text stands in only for the SPDX
-  licence it was committed for. **Pending:** lindera's MIT text and copyright line for `lindera-dictionary` and
-  `lindera-segmenter` 7.0.0, as `speech-engine/licences/LINDERA-LICENSE.txt`; `--check` exits 1 until then. (The
-  only local Lindera text is the copy of lindera-dictionary **v3.0.7**'s MIT licence inside jpreprocess-dictionary's
-  `NOTICE.txt`, "Copyright (c) 2019 by the project authors."; not used, since it is not the 7.0.0 package's.)
-  `scripts/speech-third-party.test.mjs` pins the four pending files, like fetchpack's `pendingLicences`.
+  licence it was committed for. **Resolved (2026-12-09, owner-approved download):** lindera's MIT
+  text for `lindera-dictionary` and `lindera-segmenter` 7.0.0 is committed as
+  `speech-engine/licences/LINDERA-LICENSE.txt`, verbatim from
+  `https://raw.githubusercontent.com/lindera/lindera/v7.0.0/LICENSE` ("Copyright (c) 2019 by the project authors.").
+  `scripts/speech-third-party.test.mjs`'s pending list is now empty, and it pins the SHA-256 of the lindera text and
+  the three Alpine texts.
 - `speech-engine.yml` now also runs on changes to `server/internal/fetchpack/licences/**` (THIRD-PARTY.md prints the
   jpreprocess text from there).
 - `docs/wiki/Development.md` said six stages; there were seven (`tessdata` was missing) and now eight.
@@ -1060,6 +1065,14 @@ B3 notes (2026-12-09):
   `license: apache-2.0` and no credits; the credits live in the upstream `hexgrad/Kokoro-82M` and
   `hexgrad/Kokoro-82M-v1.1-zh` cards, which F1 quotes after a separate download approval. Until then
   `KOKORO-ATTRIBUTION.md` keeps its own wording of the recorded credits.
+- **Resolved (2026-12-09, owner-approved download):** the two hexgrad model cards were downloaded at their commits
+  (`hexgrad/Kokoro-82M` `f3ff3571791e39611d31c381e3a41a3af07b4987`, `hexgrad/Kokoro-82M-v1.1-zh`
+  `01e7505bd6a7a2ac4975463114c3a7650a9f7218`; not committed), and `KOKORO-ATTRIBUTION.md` now quotes them verbatim
+  and briefly, with the card URLs at those commits: the v1.0 card's CC BY table rows (Koniwa `tnc`, CC BY 3.0; SIWIS,
+  CC BY 4.0) with the sentence above them, its synthetic-audio line, the v1.1-zh card's LongMaoData sentence and its
+  synthetic-English sentence, plus the Apache-2.0 statement (both cards: `license: apache-2.0`). This replaces F1's
+  quoting step for the attribution file. No test pins the file's wording (`TestLicenceFiles` checks only that each
+  recipe carries it).
 - Maintainer-only tests: `QQ_CARGO_REGISTRY` (the naist-jdic notice byte-compare) and `QQ_NAIST_JDIC_TARBALL` (the
   real archive's hash and extraction); both passed on 2026-12-09. The Apache-2.0 text is compared with the
   repository's `apps/web/static/TESSERACT-APACHE-2.0.TXT` on every run.

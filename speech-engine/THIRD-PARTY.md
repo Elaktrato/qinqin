@@ -164,8 +164,8 @@ Alpine's `onnxruntime` package, loaded at run time (see `LICENSING.md`).
 - `jpreprocess-jpcommon` 0.17.0 (BSD-3-Clause): licence text in https://github.com/jpreprocess/jpreprocess; text committed as `server/internal/fetchpack/licences/JPREPROCESS-LICENSE.txt`
 - `jpreprocess-njd` 0.17.0 (BSD-3-Clause): licence text in https://github.com/jpreprocess/jpreprocess; text committed as `server/internal/fetchpack/licences/JPREPROCESS-LICENSE.txt`
 - `jpreprocess-window` 0.17.0 (BSD-3-Clause): licence text in https://github.com/jpreprocess/jpreprocess; text committed as `server/internal/fetchpack/licences/JPREPROCESS-LICENSE.txt`
-- `lindera-dictionary` 7.0.0 (MIT): licence text in https://github.com/lindera/lindera; **pending**: commit the text as `speech-engine/licences/LINDERA-LICENSE.txt`
-- `lindera-segmenter` 7.0.0 (MIT): licence text in https://github.com/lindera/lindera; **pending**: commit the text as `speech-engine/licences/LINDERA-LICENSE.txt`
+- `lindera-dictionary` 7.0.0 (MIT): licence text in https://github.com/lindera/lindera; text committed as `speech-engine/licences/LINDERA-LICENSE.txt`
+- `lindera-segmenter` 7.0.0 (MIT): licence text in https://github.com/lindera/lindera; text committed as `speech-engine/licences/LINDERA-LICENSE.txt`
 
 ## Licence texts
 
@@ -2173,6 +2173,34 @@ AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR 
 WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT,
 NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
+```
+
+### `lindera-dictionary` 7.0.0 (committed text), `lindera-segmenter` 7.0.0 (committed text)
+
+Committed as `speech-engine/licences/LINDERA-LICENSE.txt`.
+
+```text
+MIT License
+
+Copyright (c) 2019 by the project authors.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ```
 
 ### `matrixmultiply` 0.3.11 (LICENSE-MIT)

@@ -9,12 +9,17 @@ licence files and Alpine 3.25 has no `-doc` package for these, so the texts are 
 | `onnxruntime` 1.30.0 | MIT | `onnxruntime-LICENSE.txt` |
 | `abseil-cpp` 20260817.0 (the `abseil-cpp-*` libraries) | Apache-2.0 | `abseil-cpp-LICENSE.txt`, the Apache-2.0 text, copied at build time from `server/internal/fetchpack/licences/APACHE-2.0.txt` |
 | `protobuf` 31.1 (`libprotobuf-lite`, `libprotobuf`, `libprotoc`, `protoc`) | BSD-3-Clause | `protobuf-LICENSE.txt`; and `protobuf-NOTICES.txt`, written at build time by Alpine's `protoc --notices`: the licences of the code protobuf bundles or uses (Abseil, Apache-2.0; utf8_range, MIT; zlib; rules_cc and Bazel, Apache-2.0) |
+| utf8_range (code inside `libprotobuf` 31.1, by Yibo Cai and Google) | MIT | no file of its own: its MIT text is in `protobuf-NOTICES.txt` (Alpine's `protoc --notices`, above) |
 | `re2` 2025.11.05 | BSD-3-Clause | `re2-LICENSE.txt` |
 
 libgcc, libstdc++ and icu, which `onnxruntime` also needs, are in the image already through Tesseract.
 
-**Pending (2026-12-09):** `onnxruntime-LICENSE.txt`, `protobuf-LICENSE.txt` and `re2-LICENSE.txt` are not committed
-yet. There is no local copy and no Alpine package carries them, so they wait for a download the owner approves.
+Each committed text is the project's own `LICENSE` file at the packaged version, verbatim (owner-approved download,
+2026-12-09):
 
-Each text is the project's own `LICENSE` file at the packaged version, verbatim. `node scripts/speech-third-party.mjs
---check` fails while one listed in `ALPINE_TEXTS` there is missing.
+- `onnxruntime-LICENSE.txt`: <https://raw.githubusercontent.com/microsoft/onnxruntime/v1.30.0/LICENSE>
+- `protobuf-LICENSE.txt`: <https://raw.githubusercontent.com/protocolbuffers/protobuf/v31.1/LICENSE>
+- `re2-LICENSE.txt`: <https://raw.githubusercontent.com/google/re2/2025-11-05/LICENSE>
+
+`scripts/speech-third-party.test.mjs` pins each file's SHA-256, and `node scripts/speech-third-party.mjs --check`
+fails while one listed in `ALPINE_TEXTS` there is missing.
