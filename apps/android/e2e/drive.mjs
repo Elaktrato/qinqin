@@ -26,7 +26,7 @@ import { randomBytes } from 'node:crypto';
 import { mkdirSync, mkdtempSync, createWriteStream, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { PKG, OUT, Recorder, adb, relaunches, appPid, connectPage, gmsSettled, logcatTail, screenshot, sleep, startRelaunchWatch, waitFor, waitForPage } from './lib.mjs';
+import { PKG, OUT, Recorder, adb, relaunches, shellRetries, appPid, connectPage, gmsSettled, logcatTail, screenshot, sleep, startRelaunchWatch, waitFor, waitForPage } from './lib.mjs';
 import { appSessionToken, strokesPack } from './suites/common.mjs';
 import { showsApp, statusBarBottom, windowChrome } from './chrome.mjs';
 import { SW_STATE, WHERE, errorPage } from './diagnose.mjs';
@@ -823,6 +823,9 @@ try {
 	}
 	await stopServer();
 	stopRelaunchWatch();
+	// The shell's retries of the server's first page (ShellWebViewClient): on an offline cold start the service worker
+	// can miss the first navigation. A retry is not a failure; the steps still fail on any error page.
+	num.shellRetries = shellRetries.count;
 	console.log(`out dir: ${OUT}`);
 	rec.write();
 	process.exit(rec.summary().ok ? 0 : 1);
