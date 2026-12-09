@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { EventLog } from '#lib/events/index.ts';
 import type { MockInstance } from 'vitest';
 import { testContext, type TestContext } from '#lib/testing/context.ts';
@@ -489,6 +491,21 @@ describe('the Entry and Character boards (#361)', () => {
 		render(EntryView, { props: { entryId: 5, recordView: false }, context: ctx.context });
 		const ring = await screen.findByRole('img', { name: /Mastery 0 percent/ });
 		expect(ring.closest('a')).toBeNull();
+	});
+
+	it('the ring has a column of its own beside the word and readings, so a long readings line wraps before it', async () => {
+		getEntryMock.mockResolvedValue(entry());
+		render(EntryView, { props: { entryId: 5, recordView: false }, context: ctx.context });
+		const ring = await screen.findByRole('img', { name: /Mastery 0 percent/ });
+		const head = ring.closest('header.head')!;
+		expect(head.classList.contains('with-ring')).toBe(true);
+		const title = head.querySelector(':scope > .title')!;
+		expect(title.querySelector('.written')).not.toBeNull();
+		expect(title.querySelector('.reads')).not.toBeNull();
+		expect(ring.closest('.ring')?.parentElement).toBe(head);
+		const css = readFileSync(join(__dirname, 'EntryView.svelte'), 'utf8').split('<style>')[1];
+		expect(css).toMatch(/\.head\.with-ring\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) auto/);
+		expect(css).not.toMatch(/\.ring\s*\{[^}]*position:\s*absolute/);
 	});
 
 	it('a character ring opens its stats page', async () => {

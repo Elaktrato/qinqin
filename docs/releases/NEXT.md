@@ -109,6 +109,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   such as "CC BY-SA 4.0" or "Unicode License v3" keeps to one line, and long attributions (URLs included) wrap
   instead of being cut off, with every credit in full. Your corrections page now has its intro under the title, above
   the list or the empty state, and the grammar page's tab title is in the interface language ("Grammatik · qinqin").
+- Small screen fixes: in Settings → Keyboard the "in a text field" note sits on its own line, so the key lines up
+  with the other rows; the AI tab's link to the journal settings has the row's chevron only, no second arrow;
+  Features no longer repeats its title under the back bar; the Sources tables give pack names room for two or three
+  lines instead of five; and on a word page the mastery ring has its own column, so a long readings line (with its
+  play button) wraps before the ring and its label instead of running under them.
 ## Changes
 
 - **Grammar list:** each lesson row is stacked — the pattern, its meaning under it, then the quieter "same point as" note —
