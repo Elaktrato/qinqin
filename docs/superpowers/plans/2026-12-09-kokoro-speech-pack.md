@@ -966,6 +966,37 @@ every earlier case.
     no URL with `sherpa` or `espeak`.
 - [ ] Commit `feat(fetchpack): pinned, checksummed pack fetching with the Kokoro recipes`.
 
+**As built (2026-12-09; corrections of the plan against the code):**
+
+- `recipes.json` is `{version: 1, recipes: [kokoro-ja, kokoro-zh]}`; the two recipes are the contract's `valid`
+  recipes value for value (a test compares them, and the `available` answer's download sizes). Every size and
+  SHA-256 is S1's, re-checked with `sha256sum` against S1's local copies; nothing was downloaded. **Corrected:** no
+  `--print-hashes` run: every value was pinned already, and the CLI is C3's.
+- API for C3: `fetchpack.Recipes()`, `Find(id)`, `Recipe.{Validate,Bytes,Manifest,MissingLicences}`, and a
+  `Fetcher` (zero value ready) with `Fetch(ctx, r, out, progress)` (a complete pack directory for
+  `qinqin packs fetch --out`) and `Install(ctx, db, r, tmpRoot, progress, packs.Option...)` (stage, `packs.Import`,
+  stage removed). Errors: `ErrBusy`, `ErrFailed` (`pack_fetch_failed`), `ErrRecipe`/`ErrUnpinned`; a cancellation
+  returns the context's error, not `ErrFailed`. `Progress{State, Done, Total}` uses the contract's states.
+- The client: a `net.Dialer` whose `Control` applies `netguard.AllowedAddr` (no private targets) to the dialled
+  address, `CheckRedirect` (HTTPS, at most 5 hops, `netguard.CheckHost`), no proxy, no compression. The tests' policy
+  is three unexported fields (loopback only, a test root, host → test server), so no production path can admit a
+  private address.
+- **Corrected (licence file names):** the server keeps a pack's licence texts only from root files named
+  `LICENSE*`, `NOTICE*`, `ATTRIBUTION*` (`packs.StoreTexts`), and a speech pack's manifest allows no folder but
+  `naist-jdic/`. The embedded texts are therefore copied as `LICENSE` (Apache-2.0), `LICENSE-jpreprocess.txt`,
+  `NOTICE-naist-jdic.txt` and `ATTRIBUTION.md`, not under their `licences/` names and not as
+  `LICENSES/kokoro-ja/…` (D6). The recipes have `notice: ""` (the contract's value), so no pack carries a separate
+  `NOTICE.md`.
+- **Open:** jpreprocess's `LICENSE` at v0.17.0 is not in the cargo registry (the crates ship none) or the DL4
+  archive, so `JPREPROCESS-LICENSE.txt` is not committed. `kokoro-ja` lists it and refuses to install
+  (`ErrUnpinned`, nothing fetched) until the text is committed verbatim; the test's `pendingLicences` names it and
+  must be emptied then. `KOKORO-ATTRIBUTION.md` states the model-card credits (Koniwa CC BY 3.0, SIWIS CC BY 4.0,
+  LongMaoData, the synthetic-data note) without verbatim quotes, as the model cards are not available offline; F1
+  quotes them.
+- Maintainer-only tests: `QQ_CARGO_REGISTRY` (the naist-jdic notice byte-compare) and `QQ_NAIST_JDIC_TARBALL` (the
+  real archive's hash and extraction); both passed on 2026-12-09. The Apache-2.0 text is compared with the
+  repository's `apps/web/static/TESSERACT-APACHE-2.0.TXT` on every run.
+
 ### Task C3: Admin routes and the CLI
 
 **Files:**
