@@ -80,6 +80,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changes
 
+- **Entry page: the actions are icons.** "Add to deck" is a + in the accent, "I know this" a check (in the accent
+  once the word is marked known), "Edit" a pencil and "Share" the share icon, all the same size, so the row fits on a
+  phone. Each name shows on hover and keyboard focus and is read out by screen readers.
 - Home: the activity widget's types are one row you swipe sideways instead of four wrapped rows; a soft
   fade at the edge shows there is more, and the arrow keys move between them. Other long tab rows (packs, the mistake
   notebook, the admin filters, the script modes, Community and more) scroll the same way, with the selected tab kept
