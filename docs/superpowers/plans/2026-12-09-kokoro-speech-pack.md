@@ -1734,6 +1734,11 @@ F4 results (2026-12-10, branch at 98826bea5, everything but phase E; items 1 and
   miss still goes `njd`, `load` of the full pack, `synth`. The cost: a Japanese miss on a stopped sidecar now loads
   the dictionary twice (alone, then with the model); the real-app timing of that and the real dictionary-only RSS are
   for the next real-app check.
+  **Measured on the real scratch server (2026-12-10, `QINQIN_SPEECH_IDLE=1m`):** a cached Japanese clip after a
+  restart answers in 8 ms and starts a dictionary-only sidecar of 3.7 MB RSS; the repeat is a memory hit in 6 ms; after
+  the idle unload the repeat starts nothing (6 ms); a cached clip not yet in memory starts a 5.9 MB dictionary-only
+  sidecar (8 ms). A new Japanese text (a miss) took 2,281 ms including the model load, and the sidecar then held
+  212 MB. Before the fix, a hit after the unload took 511 ms and brought back about 200 MB.
 - **Chinese text without a reading** answers 422 `speech_no_reading` here because no dictionary pack is installed
   (`QINQIN_AUTO_SEED=0`); with the seeded CC-CEDICT the lexicon supplies it. That matches the contract.
 - **Privacy.** The server's log (all 12 clips and the 422 attempts) holds none of the texts or readings: only
