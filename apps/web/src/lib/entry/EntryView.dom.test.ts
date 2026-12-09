@@ -528,6 +528,20 @@ describe('the Entry and Character boards (#361)', () => {
 		expect(vi.mocked(setKnownMark)).toHaveBeenLastCalledWith(expect.anything(), 1, 5, false);
 	});
 
+	it('the action row is icons with names: add, I know this, edit, share (owner request 2026-12-09)', async () => {
+		vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: [], known: [] } as never);
+		getEntryMock.mockResolvedValue(entry());
+		const { container } = render(EntryView, { props: { entryId: 5, recordView: false }, context: ctx.context });
+		await screen.findByRole('button', { name: 'I know this' });
+		const row = container.querySelector('.actions') as HTMLElement;
+		expect(within(row).getByRole('link', { name: 'Edit' }).getAttribute('href')).toBe('/entry/5?edit=1');
+		for (const control of row.querySelectorAll('button, a')) {
+			expect(control.textContent?.trim()).toBe('');
+			expect(control.getAttribute('aria-label')).toBeTruthy();
+			expect(control.querySelector('svg')).toBeTruthy();
+		}
+	});
+
 	it('a character shows its parts tree and the words that start with it', async () => {
 		vi.mocked(fetchComponents).mockResolvedValue({ chars: { 故: ['古', '攵'], 古: ['十', '口'] } } as never);
 		vi.mocked(fetchCharacters).mockResolvedValue({ chars: [{ i: 2, c: '古', r: 'gǔ', m: 'old' }] } as never);
