@@ -7616,6 +7616,8 @@
 	"study.speaking.slide.hint": "Zieh deine Aufnahme nach links oder rechts, bis sie zur Vorlage passt, oder nutze die Pfeiltasten.",
 	"study.speaking.slide.later": "{seconds} Sekunden später als die Vorlage",
 	"study.speaking.slide.model": "Vorlage",
+	"study.speaking.slide.modelAi": "Vorlage · KI-Stimme",
+	"study.speaking.slide.modelDevice": "Vorlage · Gerätestimme",
 	"study.speaking.slide.modelWave": "Schallwelle der Vorlage",
 	"study.speaking.slide.needsClip": "Zum Vergleichen der Wellen braucht es eine aufgenommene Vorlage. Die Stimme, die hier vorliest, lässt sich nicht als Welle zeigen.",
 	"study.speaking.slide.overlay": "Übereinander",

@@ -7616,6 +7616,8 @@
 	"study.speaking.slide.hint": "Drag your recording sideways to line it up with the model, or use the arrow keys.",
 	"study.speaking.slide.later": "{seconds} seconds later than the model",
 	"study.speaking.slide.model": "Model",
+	"study.speaking.slide.modelAi": "Model · AI voice",
+	"study.speaking.slide.modelDevice": "Model · device voice",
 	"study.speaking.slide.modelWave": "Sound wave of the model",
 	"study.speaking.slide.needsClip": "Comparing the waves needs a recorded model. The voice that reads it out here can’t be shown as a wave.",
 	"study.speaking.slide.overlay": "Overlay",

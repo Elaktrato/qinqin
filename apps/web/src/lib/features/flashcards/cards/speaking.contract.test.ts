@@ -11,7 +11,8 @@ describe('speaking cards (docs/contracts/cards/speaking.json)', () => {
 				language: c.language,
 				model: c.model as 'clip' | 'voice' | 'none',
 				readings: c.readings,
-				accents: c.accents
+				accents: c.accents,
+				...('voiceAudio' in c ? { voiceAudio: c.voiceAudio as boolean } : {})
 			});
 			expect(got).toEqual(c.expect);
 		});

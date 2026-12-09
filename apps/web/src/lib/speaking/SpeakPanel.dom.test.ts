@@ -89,7 +89,7 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 	it('compares with a model clip: both waves at once, no pitch chart, Overlay kept for the next take', async () => {
 		const model = word(level(0.3));
 		const decode = vi.fn(async () => ({ samples: model.slice(), sampleRate: RATE }));
-		const loadModel = vi.fn(async () => new Blob(['clip']));
+		const loadModel = vi.fn(async () => ({ blob: new Blob(['clip']), source: 'clip' as const }));
 		const slidePlayer = { play: vi.fn(async () => null), stop: vi.fn(), dispose: vi.fn() };
 		const { playTake } = setup({ samples: word(level(0.3)), sampleRate: RATE }, { model: 'clip', loadModel, decode, slidePlayer });
 		await fireEvent.click(screen.getByRole('button', { name: 'Record' }));
@@ -101,6 +101,8 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 		expect(screen.getByRole('switch', { name: 'Show pitch' }).getAttribute('aria-checked')).toBe('false');
 		expect(screen.queryByTestId('speak-wave-note')).toBeNull();
 		expect(loadModel).toHaveBeenCalledTimes(1);
+		// A clip's row says only Model.
+		expect(screen.getByText('Model', { selector: '.label' })).not.toBeNull();
 		await fireEvent.click(screen.getByRole('button', { name: 'Both together' }));
 		expect(slidePlayer.play).toHaveBeenCalledTimes(1);
 		// A round button plays alone: the waves' playback stops first.
@@ -120,7 +122,49 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 		expect(loadModel).toHaveBeenCalledTimes(1);
 	});
 
-	it('without a model clip (a device voice cannot be decoded) shows the take’s wave alone and says why', async () => {
+	describe('a voice as the model’s wave (#519)', () => {
+		const model = word(level(0.3));
+		const decode = vi.fn(async () => ({ samples: model.slice(), sampleRate: RATE }));
+
+		it('the AI voice’s clip: both waves, the model’s row names the voice, and they compare', async () => {
+			const loadModel = vi.fn(async () => ({ blob: new Blob(['ai'], { type: 'audio/mpeg' }), source: 'ai' as const }));
+			setup({ samples: word(level(0.3)), sampleRate: RATE }, { model: 'voice', loadModel, decode });
+			await fireEvent.click(screen.getByRole('button', { name: 'Record' }));
+			await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
+			expect(await screen.findByRole('img', { name: 'Sound wave of the model' })).not.toBeNull();
+			expect(screen.getByTestId('slide-compare').getAttribute('data-layout')).toBe('stacked');
+			expect(screen.getByText('Model · AI voice', { selector: '.label' })).not.toBeNull();
+			expect(screen.getByRole('slider', { name: 'Position of your recording' })).not.toBeNull();
+			expect(screen.queryByTestId('speak-wave-note')).toBeNull();
+			expect(loadModel).toHaveBeenCalledTimes(1);
+			// Tones are still judged; the waves are there to compare too.
+			await waitFor(() => expect(screen.getByTestId('speak-advice').textContent).toBe('The tones sound right.'));
+		});
+
+		it('the device voice spoken into a file in the Android app: both waves, named as the device voice', async () => {
+			const loadModel = vi.fn(async () => ({ blob: new Blob(['RIFF'], { type: 'audio/wav' }), source: 'device' as const }));
+			setup({ samples: word(level(0.3)), sampleRate: RATE }, { model: 'voice', loadModel, decode });
+			await fireEvent.click(screen.getByRole('button', { name: 'Record' }));
+			await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
+			expect(await screen.findByRole('img', { name: 'Sound wave of the model' })).not.toBeNull();
+			expect(screen.getByText('Model · device voice', { selector: '.label' })).not.toBeNull();
+			expect(screen.getByRole('button', { name: 'Both together' })).not.toBeNull();
+			expect(screen.queryByTestId('speak-wave-note')).toBeNull();
+		});
+
+		it('a voice whose audio could not be had after all: the take’s wave alone, with the note', async () => {
+			setup({ samples: word(level(0.3)), sampleRate: RATE }, { model: 'voice', loadModel: async () => null, decode });
+			await fireEvent.click(screen.getByRole('button', { name: 'Record' }));
+			await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
+			await screen.findByRole('img', { name: 'Sound wave of your recording' });
+			expect(screen.getByTestId('slide-compare').getAttribute('data-layout')).toBe('single');
+			expect(screen.getByTestId('speak-wave-note').textContent?.trim()).toBe(
+				'Comparing the waves needs a recorded model. The voice that reads it out here can’t be shown as a wave.'
+			);
+		});
+	});
+
+	it('the browser’s device voice (no model audio can be had: no loader) shows the take’s wave alone and says why', async () => {
 		setup({ samples: word(level(0.3)), sampleRate: RATE });
 		await fireEvent.click(screen.getByRole('button', { name: 'Record' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
@@ -138,7 +182,7 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 			if ((await blob.text()) === 'clip') throw new Error('undecodable');
 			return { samples: word(level(0.3)), sampleRate: RATE };
 		});
-		setup({ samples: word(level(0.3)), sampleRate: RATE }, { model: 'clip', loadModel: async () => new Blob(['clip']), decode });
+		setup({ samples: word(level(0.3)), sampleRate: RATE }, { model: 'clip', loadModel: async () => ({ blob: new Blob(['clip']), source: 'clip' }), decode });
 		await fireEvent.click(screen.getByRole('button', { name: 'Record' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
 		await screen.findByRole('img', { name: 'Sound wave of your recording' });

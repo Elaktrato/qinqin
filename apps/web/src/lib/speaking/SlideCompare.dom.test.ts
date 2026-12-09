@@ -254,4 +254,21 @@ describe('SlideCompare (#492, the owner’s view: two voice-message waves)', () 
 		expect(player.play).toHaveBeenLastCalledWith({ parts: [{ track: 'take', delay: 0, from: 0, length: 1 }], axisStart: 0, seconds: 1 }, sources);
 		await waitFor(() => expect(drawn()).toContain('roundRect(5)'));
 	});
+
+	it('names the voice on a voice’s model row (#519), in both layouts; a clip’s row says only Model', async () => {
+		const player: SlidePlayer = { play: vi.fn(async () => null), stop: vi.fn(), dispose: vi.fn() };
+		const sources = { model: new Blob(['wav']), take: new Blob(['take']) };
+		const voice = () => ({ wave: waveform(second(), RATE), contour: line(0.25) });
+		const { unmount } = render(SlideCompare, { model: voice(), modelSource: 'device', take: voice(), sources, player });
+		expect(view().getAttribute('data-layout')).toBe('stacked');
+		expect(screen.getByText('Model · device voice', { selector: '.label' })).not.toBeNull();
+		expect(screen.getByRole('img', { name: 'Sound wave of the model' })).not.toBeNull();
+		await fireEvent.click(screen.getByRole('switch', { name: 'Overlay' }));
+		expect(screen.getByText('Model · device voice', { selector: '.label' })).not.toBeNull();
+		unmount();
+		render(SlideCompare, { model: voice(), modelSource: 'ai', take: voice(), sources, player });
+		expect(screen.getByText('Model · AI voice', { selector: '.label' })).not.toBeNull();
+		expect(within(playGroup()).getAllByRole('button').map((b) => b.textContent?.trim())).toEqual(['Model', 'Your recording', 'Both together']);
+	});
 });
+

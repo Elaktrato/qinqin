@@ -1,9 +1,11 @@
 <script lang="ts">
 	// Say it outside a speaking card (#136 part 2): on the entry page, the vocab card's answer, the reader selection
 	// and grammar examples. One "Say it" control (ShadowControl) that opens the recorder; it resolves its model only
-	// when first opened, never at page load: a word's audio-pack clip (online; a clip is compared with), else the AI
-	// voice (online) or the device voice, else none (the panel still records and plays back). A word with readings is
-	// judged as on a speaking card (tones, the downstep from its pitch accents); a sentence gets the pitch line only.
+	// when first opened, never at page load: a word's audio-pack clip (online), else the AI voice (online) or the device
+	// voice, else none (the panel still records and plays back). The model's wave is that sound when it can be had as
+	// audio (#519, modelSource.ts): the clip, the AI voice's clip, or the device voice spoken into a file in the Android
+	// app; the browser's device voice has none. A word with readings is judged as on a speaking card (tones, the
+	// downstep from its pitch accents); a sentence gets the pitch line only.
 	// Free practice: no grade, no review, no statistic, nothing kept, nothing sent.
 	import { onDestroy } from 'svelte';
 	import ShadowControl from './ShadowControl.svelte';
@@ -14,11 +16,11 @@
 	import { activate, headwordClips } from '#lib/audio/button.ts';
 	import type { CardAudio } from '#lib/audio/cue.ts';
 	import { readAudioSettings } from '#lib/audio/settings.ts';
-	import { clipObjectUrl } from '#lib/audio/source.ts';
 	import { existingApp } from '#lib/context/context.ts';
 	import { listeningSound, listeningSpeakText, voiceReady, type ListeningSound } from '#lib/features/flashcards/cards/listening.ts';
 	import { profileOf } from '#lib/languages/profiles.ts';
 	import { accentPatterns } from '#lib/pitch/answer.ts';
+	import { modelLoader } from './modelSource';
 
 	let {
 		text,
@@ -109,13 +111,11 @@
 		void activate(session.player, audio, language);
 	}
 
-	async function loadModel(): Promise<Blob | null> {
-		const clip = audio?.clips[0];
+	// Found once the model is resolved: undefined when no audio of it can be had here (the panel's note says why).
+	const loadModel = $derived.by(() => {
 		const session = app?.session;
-		if (!clip || !session) return null;
-		const url = await clipObjectUrl(session.caches.clips, clip.url);
-		return (await fetch(url)).blob();
-	}
+		return audio && session ? modelLoader({ audio, clips: session.caches.clips, ai: session.aiVoice }) : undefined;
+	});
 
 	onDestroy(() => {
 		if (mine) app?.session?.player.stop();

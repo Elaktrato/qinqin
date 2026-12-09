@@ -4,8 +4,10 @@
 	// is first pressed and is released as soon as a take ends. A take lives in memory (an object URL for playback) and
 	// is dropped when the panel goes; the caller may keep it (`onTake`, Keep my recordings). Nothing is sent anywhere.
 	// After a take its sound wave shows as voice-message bars, with the model clip's above it to slide and play together
-	// (SlideCompare, #492; the pitch lines are a switch there). A device voice cannot be decoded: the take's wave alone,
-	// with a note. The waves live in memory with the take and go with the panel.
+	// (SlideCompare, #492; the pitch lines are a switch there). A voice is the model's wave too when its speech can be
+	// had as audio (#519, modelSource.ts): the AI voice's clip, or the device voice spoken into a file in the Android
+	// app; the row then names the voice. The page's speech synthesis cannot be captured: the take's wave alone, with a
+	// note. The waves live in memory with the take and go with the panel.
 	import { onDestroy, untrack } from 'svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import { t } from '#lib/i18n/index.ts';
@@ -22,6 +24,7 @@
 	import { createSlidePlayer, type SlidePlayer } from './slidePlayer';
 	import type { Waveform } from './waveform';
 	import { compareContours } from './compare';
+	import type { ModelAudio, ModelSource } from './modelSource';
 	import type { Contour } from './contour';
 	import { expectedTones, judgeTones } from './mandarin';
 	import { judgeAccent, type PitchAccentPattern } from './japanese';
@@ -40,8 +43,11 @@
 		model: ListeningSound;
 		/** Plays the model through the session's player. */
 		onPlayModel?: () => void;
-		/** The model clip to compare with (only asked for when the model is a clip). */
-		loadModel?: () => Promise<Blob | null>;
+		/**
+		 * The model's audio to compare with (modelSource.ts): a clip, or a voice's speech when it can be had as audio
+		 * (#519). Absent: there is none here (no model, or the browser's device voice).
+		 */
+		loadModel?: () => Promise<ModelAudio | null>;
 		/** The word's pitch-accent patterns (Japanese, #182). */
 		accents?: readonly PitchAccentPattern[];
 		/** Whether takes are kept on this device (Settings → Keep my recordings): only what the privacy line says. */
@@ -100,7 +106,7 @@
 	let showPitch = $state(false);
 	// Raw: replaced whole, never changed in place; no deep proxies over the contours drawn every frame.
 	let slide = $state.raw<{
-		model: { wave: Waveform; contour: Contour } | null;
+		model: { wave: Waveform; contour: Contour; source: ModelSource } | null;
 		take: { wave: Waveform; contour: Contour };
 		suggested: number;
 		sources: { model: Blob | null; take: Blob };
@@ -110,11 +116,14 @@
 
 	interface ModelClip {
 		blob: Blob;
+		source: ModelSource;
 		contour: Contour;
 		wave: Waveform;
 	}
 
-	const feedback = $derived(speakingFeedback({ language, model, readings, accents: accents.length }));
+	const feedback = $derived(
+		speakingFeedback({ language, model, readings, accents: accents.length, voiceAudio: model === 'voice' && loadModel !== undefined })
+	);
 	// Before a take: how to go about it; while a take is analysed: nothing; then what the analysis found.
 	const advice = $derived<SpeakingAdvice | null>(busy ? null : speakingAdvice(takeUrl === null ? null : outcome));
 	const recording = $derived(micState.kind === 'recording');
@@ -185,11 +194,11 @@
 		if (feedback.compare !== 'model' || !loadModel) return null;
 		theModelClip ??= (async () => {
 			try {
-				const blob = await loadModel();
-				if (!blob) return null;
-				const { samples, sampleRate } = await decode(blob);
+				const got = await loadModel();
+				if (!got) return null;
+				const { samples, sampleRate } = await decode(got.blob);
 				const analysis = await a.analyse(samples, sampleRate);
-				return { blob, contour: analysis.contour, wave: analysis.waveform };
+				return { blob: got.blob, source: got.source, contour: analysis.contour, wave: analysis.waveform };
 			} catch {
 				return null;
 			}
@@ -210,7 +219,7 @@
 				const c = compareContours(ref, take);
 				next.comparison = { sure: c.sure };
 				slide = {
-					model: { wave: clip.wave, contour: ref },
+					model: { wave: clip.wave, contour: ref, source: clip.source },
 					take: { wave: analysis.waveform, contour: take },
 					suggested: c.offset,
 					sources: { model: clip.blob, take: blob }
@@ -310,6 +319,7 @@
 		{#key slide}
 			<SlideCompare
 				model={slide.model}
+				modelSource={slide.model?.source}
 				take={slide.take}
 				suggested={slide.suggested}
 				sources={slide.sources}

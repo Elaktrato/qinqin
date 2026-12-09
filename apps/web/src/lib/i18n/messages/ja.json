@@ -7616,6 +7616,8 @@
 	"study.speaking.slide.hint": "自分の録音を左右にドラッグするか矢印キーで動かして、お手本に合わせてください。",
 	"study.speaking.slide.later": "お手本より{seconds}秒遅れて開始",
 	"study.speaking.slide.model": "お手本",
+	"study.speaking.slide.modelAi": "お手本・AI音声",
+	"study.speaking.slide.modelDevice": "お手本・端末の音声",
 	"study.speaking.slide.modelWave": "お手本の波形",
 	"study.speaking.slide.needsClip": "波形を比べるには、録音されたお手本が必要です。ここで読み上げる音声は波形にできません。",
 	"study.speaking.slide.overlay": "重ねて表示",

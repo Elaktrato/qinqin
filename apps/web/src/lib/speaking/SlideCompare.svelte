@@ -5,7 +5,9 @@
 	// the arrow keys (10 ms; Page Up/Down 100 ms; the position is the slider's value text), or to the engine's best
 	// match (Align, from the banded DTW path) as a start for adjusting. Model, take or both together play, lined up as
 	// drawn, with the heard bars filled in as it plays (left out with reduced motion). The pitch lines are a switch
-	// (Show pitch, off by default). Without a model clip (a device voice cannot be decoded) only the take's row shows.
+	// (Show pitch, off by default). A voice's model row names the voice (the AI voice, or the device voice spoken into
+	// a file in the Android app, #519). Without model audio (the browser's device voice cannot be captured) only the
+	// take's row shows.
 	// Everything stays on the device and in memory: the waves and clips go when the panel goes.
 	import { onDestroy, untrack } from 'svelte';
 	import Button from '#lib/ui/Button.svelte';
@@ -31,6 +33,7 @@
 	} from './slide';
 	import { drawOverlay, drawTrack, pitchScale, type Ink, type Size } from './slideDraw';
 	import { createSlidePlayer, type PlaySources, type SlidePlayer } from './slidePlayer';
+	import type { ModelSource } from './modelSource';
 
 	interface Voice {
 		wave: Waveform;
@@ -38,8 +41,10 @@
 	}
 
 	interface Props {
-		/** The model clip's wave, or null when there is none to draw (a device voice, or a clip that would not decode). */
+		/** The model's wave, or null when there is none to draw (the browser's device voice, or audio that would not decode). */
 		model: Voice | null;
+		/** Where the model's audio came from (#519): a voice's row says which voice; a clip's says only Model. */
+		modelSource?: ModelSource;
 		take: Voice;
 		/** The engine's best match: seconds added to the take's time (Align). */
 		suggested?: number;
@@ -53,7 +58,7 @@
 		pitch?: boolean;
 	}
 
-	let { model, take, suggested = 0, sources, player, overlay = $bindable(false), pitch = $bindable(false) }: Props = $props();
+	let { model, modelSource, take, suggested = 0, sources, player, overlay = $bindable(false), pitch = $bindable(false) }: Props = $props();
 
 	const uid = $props.id();
 	let offset = $state(0);
@@ -321,6 +326,14 @@
 		});
 	});
 
+	const modelLabel = $derived(
+		modelSource === 'ai'
+			? t('study.speaking.slide.modelAi')
+			: modelSource === 'device'
+				? t('study.speaking.slide.modelDevice')
+				: t('study.speaking.slide.model')
+	);
+
 	const playLabel: Record<Playback, () => string> = {
 		model: () => t('study.speaking.slide.playModel'),
 		take: () => t('study.speaking.slide.playTake'),
@@ -370,7 +383,7 @@
 		{#if layout === 'overlay' && model}
 			<div class="row">
 				<p class="head legend">
-					<span class="who"><span class="label model" bind:this={modelInk}>{t('study.speaking.slide.model')}</span>{@render duration(model.wave.seconds)}</span>
+					<span class="who"><span class="label model" bind:this={modelInk}>{modelLabel}</span>{@render duration(model.wave.seconds)}</span>
 					<span class="who"><span class="label take" bind:this={takeInk}>{t('study.speaking.slide.take')}</span>{@render duration(take.wave.seconds)}</span>
 				</p>
 				{@render slider('overlay')}
@@ -379,7 +392,7 @@
 			{#if model}
 				<div class="row">
 					<p class="head">
-						<span class="label model" bind:this={modelInk}>{t('study.speaking.slide.model')}</span>{@render duration(model.wave.seconds)}
+						<span class="label model" bind:this={modelInk}>{modelLabel}</span>{@render duration(model.wave.seconds)}
 					</p>
 					<div class="bars" role="img" aria-label={t('study.speaking.slide.modelWave')}>
 						<canvas bind:this={modelCanvas} aria-hidden="true"></canvas>

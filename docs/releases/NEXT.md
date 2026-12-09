@@ -123,8 +123,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   bars fill in as it plays (no moving play head with reduced motion), and pressing the playing button again stops it.
   Drag your recording sideways to line it up, or move it with the arrow keys (10 ms a step, the position read out);
   Align snaps it to the analysis's best match as a start. The pitch lines are now a switch (**Show pitch**, off by
-  default) instead of the main view. A device or AI voice cannot be drawn as a wave: then only your wave shows, with a
-  note that the comparison needs a recorded model. On the speaking cards and everywhere Say it appears (entry page,
+  default) instead of the main view. Without a recording the voice that reads the word out is the model's wave too
+  (#519), labelled by voice: the **AI voice** when you switched it on (its clip is the one Play the model plays, not
+  fetched twice; while it is cooling down after a failure it is skipped), else the **device voice** in the Android
+  app, spoken into a short file on the phone and deleted as soon as it is read. In a browser the device voice cannot
+  be captured: then only your wave shows, with a note that the comparison needs a recorded model. On the speaking cards and everywhere Say it appears (entry page,
   vocab answer, reader, grammar examples); everything stays on the device and nothing is kept beyond Keep my
   recordings.
 - **Grammar list:** each lesson row is stacked — the pattern, its meaning under it, then the quieter "same point as" note —

@@ -1535,3 +1535,11 @@ the change; not reviewed yet (no agent or person).** Changed or new:
   「この語の録音を読み込めなかったため、自分の波形だけを表示しています。」
 - `advice.compare` / `advice.practiceCompare`: 「2本の線」 → 「2つの波形」.
 - Removed: `slide.open`, `slide.view`, `slide.waves`, `lines.both`, `lines.yours`, `legend.model`, `legend.you`.
+## Say it: the model's wave from a voice (2026-12-09, #519)
+Without a recording the voice that reads the word out is now the model's wave too (the AI voice's clip, or the device
+voice spoken into a file in the Android app), and its row label says which voice. **Drafted with the change; not
+reviewed yet (no agent or person).** New:
+- `slide.modelAi` 「お手本・AI音声」 (shorter than `common.audio.aiVoice` 「AIの読み上げ音声」: a row label beside the
+  length, and in Overlay beside 「自分」 on one line); `slide.modelDevice` 「お手本・端末の音声」 (as
+  `common.audio.deviceVoice`). The nakaguro joins the two as a compact label; a reviewer may prefer 「お手本（AI音声）」.
+- `needsClip` unchanged: it now shows only for the browser's device voice, which still cannot be captured.

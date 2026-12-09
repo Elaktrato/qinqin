@@ -1562,3 +1562,11 @@ the change; not reviewed yet (no agent or person).** Changed or new:
 - `advice.compare` / `advice.practiceCompare`: „Linien“ → „Wellen“.
 - Removed: `slide.open`, `slide.view`, `slide.waves`, `lines.both`, `lines.yours`, `legend.model`, `legend.you` (the
   collapsed button, the tabs and the pitch chart are gone).
+## Say it: the model's wave from a voice (2026-12-09, #519)
+Without a recording the voice that reads the word out is now the model's wave too (the AI voice's clip, or the device
+voice spoken into a file in the Android app), and its row label says which voice. **Drafted with the change; not
+reviewed yet (no agent or person).** New:
+- `slide.modelAi` „Vorlage · KI-Stimme“ (as `common.audio.aiVoice`); `slide.modelDevice` „Vorlage · Gerätestimme“
+  (shorter than `common.audio.deviceVoice` „Stimme des Geräts“: a row label beside the length, and in Overlay beside
+  „Du“ on one line). The middle dot as in the credit line („Urheber · Lizenz“).
+- `needsClip` unchanged: it now shows only for the browser's device voice, which still cannot be captured.
