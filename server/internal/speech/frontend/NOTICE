@@ -27,7 +27,9 @@ PaddleSpeech
 cutlet
   https://github.com/polm/cutlet
   misaki's cutlet.py is adapted from cutlet, MIT licence, by Paul O'Leary
-  McCann.
+  McCann. Copyright (c) 2020 Paul O'Leary McCann; the MIT licence text is
+  LICENSE-cutlet in this folder (cutlet's LICENSE at commit
+  8503424854f02214b3a2f5a6ed50461561314907).
 
 The NJD lines the Japanese front end reads come from jpreprocess (BSD-3-Clause)
 with the naist-jdic dictionary (NAIST, BSD-3-Clause style), run by the
