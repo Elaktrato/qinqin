@@ -1281,6 +1281,46 @@ B3 notes (2026-12-09):
   - `-race`.
 - [ ] Commit `feat(speech): speak with a shared, private clip cache and bounded resources`.
 
+**As built (2026-12-09; corrections of the plan against the code):**
+
+- API for C7: `speech.NewService(Options{DB, DataDir, Engine, Sealer, Cache, Limits, Logf, Now})`;
+  `Service.Speak(ctx, userID, Request{Lang, Text *string, EntryID *int64, Reading *string, Voice}) (Result, error)`;
+  `Result{Key, Seconds}` with `Clip()` (`/api/speech/clips/<key>.wav`). A failure is a `*speech.Error{Status, Code,
+  Message, RetryAfter}` with the codes of `auth/errors.json` (`bad_request`, `not_found`, `speech_unavailable`,
+  `speech_too_long`, `speech_no_reading`, `rate_limited`, `speech_busy` with `RetryAfter` 5, `speech_failed`); any other
+  error is internal, a context error the client's. The route maps them and writes `Retry-After`. `Engine` is an
+  interface (`Available`, `Synth`, `NJD`); `*engine.Manager` is one. A nil `Sealer` (no usable `QINQIN_SECRET`), a
+  missing engine, the switch off or no ready pack of the language is `speech_unavailable`.
+- `speech.Cache` (`NewCache(db, dataDir, capBytes)`): `ClipKey`, `ValidKey`, `Path`, `Lookup` (refreshes `used_at`; a
+  row whose file is gone is dropped and misses), `Put` (temporary file, rename, row, LRU eviction in one write
+  transaction, files removed after the commit), `Bytes`, `Clear`. Writes are serialized, so emptying never races a
+  store. It is `api.SpeechCache`: serve now passes it with `WithSpeechCache` (`QINQIN_SPEECH_CACHE_MB` × 1,000,000);
+  C7 builds the service with the same cache.
+- Limits: the two hourly budgets are `ratelimit.Buckets` (a full bucket of the hour's budget refilling evenly, so a
+  rolling hour never allows more), keyed by `ratelimit.Keyer` HMACs of the user id. Every valid-shaped POST spends a
+  request; a miss spends a synthesis before it queues. The queue counts a request as waiting from its admission
+  until it runs (its user's slot, then the language's slot, one 15 s deadline for both); a request that joins
+  another's synthesis of the same clip (singleflight by key) stops counting. Once a synthesis starts it runs to its
+  end even when its request is gone (the manager's 30 s timeout bounds it), so the clip is there for the waiters.
+  **Added:** a Japanese request needs the sidecar's `njd` before the key is known (hit or miss), and it may wait
+  behind a synthesis; it waits at most the queue's 15 s, then `speech_busy`.
+- `entryId`: `lexicon.Store.Get` loads only what ctx's viewer may see, plus the `LocalHidden` check of
+  `entryFromPath`; an entry of another language than `lang` is 400 `bad_request` (the contract had no case). The
+  user's own patch of the entry (overlay) is not applied: the shared entry's first form and first reading
+  (`pinyin` for zh, `kana` for ja) are read.
+- The lexicon query is `lexicon.Store.PinyinReadings(ctx, forms)`: the stored (tone-marked) first pinyin reading of
+  the best-ranked entry per form, local headwords filtered as the Best resolutions do (`NoLocal` set from
+  `pack.LocalHidden`); its errors carry only a count.
+- A reading longer than 1,024 bytes after normalising is `speech_too_long` (the sidecar's `njd` limit); the texts and
+  readings are normalised the same way (NFC, white space collapsed).
+- **Moved to C7 (privacy through the API):** the routes come in C7, so C6's marker test runs the service and the real
+  sidecar boundary (`qinqin-speech-fake` with the new test flag `--echo-stderr`, which writes every `njd` text to its
+  stderr) and checks the service's, the manager's and the standard logger's output, the errors, the rows, the file
+  names and the database files. C7 adds the same marker check of the request log through the API test server.
+- **For C7 (contract):** `api.json`'s `seconds: 0.5` for "the fake engine's sine" does not match
+  `qinqin-speech-fake`, which answers 600 samples per id (学校's 8 ids: 0.2 s). C6's in-process fake answers 0.5 s;
+  C7 either changes the fake binary's sine length or the fixture's `seconds`.
+
 ### Task C7: Routes, reconcile, backup
 
 **Files:**

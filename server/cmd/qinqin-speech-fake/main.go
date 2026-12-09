@@ -29,6 +29,7 @@
 //	--ignore-eof           keep running at the end of input (to be killed)
 //	--log FILE             append one JSON line per start (its environment) and per request (its type)
 //	--stderr-lines N       write N lines to stderr at start
+//	--echo-stderr          write each njd request's text to stderr (a chatty engine; the server must never echo it)
 package main
 
 import (
@@ -64,6 +65,7 @@ var (
 	ignoreEOF   = flag.Bool("ignore-eof", false, "keep running at end of input")
 	logFile     = flag.String("log", "", "append JSON lines of starts and requests")
 	stderrLines = flag.Int("stderr-lines", 0, "lines written to stderr at start")
+	echoStderr  = flag.Bool("echo-stderr", false, "write each njd text to stderr")
 )
 
 func main() {
@@ -202,6 +204,9 @@ func (e *engine) handle(kind string, req map[string]any, out *bufio.Writer) int 
 		write(out, e.load(req), nil)
 	case "njd":
 		text, ok := req["text"].(string)
+		if ok && *echoStderr {
+			fmt.Fprintf(os.Stderr, "qinqin-speech-fake: njd %s\n", text)
+		}
 		switch {
 		case !ok || len(text) < 1 || len(text) > 1024:
 			write(out, errFrame("bad_request", "text must be 1 to 1024 bytes"), nil)
