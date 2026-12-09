@@ -1,0 +1,562 @@
+// Package engine runs the speech sidecar qinqin-speech
+// (docs/contracts/speech/engine.json): Detect finds it at start, and a
+// Manager runs one sidecar process per language on demand, talks to it over
+// stdin/stdout frames, unloads it when idle and kills it on a crash, a
+// timeout, a protocol violation or the server's shutdown.
+//
+// The boundary (plan D1, review focus 3): the sidecar gets an empty
+// environment except ORT_DYLIB_PATH, only absolute paths under its pack's
+// directory, and never a user id; frames are capped both ways; nothing a
+// user typed reaches a log line or an error message: errors carry codes,
+// and the sidecar's stderr is logged only as a line count.
+package engine
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"path"
+	"regexp"
+	"strings"
+	"sync"
+	"time"
+
+	"qinqin/internal/pack"
+)
+
+// The defaults of the plan (D3, D4).
+const (
+	DefaultThreads = 2
+	DefaultIdle    = 10 * time.Minute
+	DefaultTimeout = 30 * time.Second
+)
+
+// Errors of a request. ErrFailed (and an *EngineError, which unwraps to it)
+// is the server's 502 speech_failed; ErrUnavailable its 404
+// speech_unavailable.
+var (
+	// ErrUnavailable: the engine was not detected (Status.Available false).
+	ErrUnavailable = errors.New("speech engine: not available")
+	// ErrClosed: the manager has shut down.
+	ErrClosed = errors.New("speech engine: shut down")
+	// ErrFailed: the sidecar crashed, timed out, broke the protocol or
+	// refused the request. After a crash, a timeout or a protocol violation
+	// it was killed; the next request starts a fresh one.
+	ErrFailed = errors.New("speech engine: failed")
+	// ErrBadRequest: the request or the pack is not one the sidecar
+	// accepts; nothing was sent.
+	ErrBadRequest = errors.New("speech engine: bad request")
+)
+
+// EngineError is an error frame of the sidecar: its code only (the
+// sidecar's message is dropped, so nothing it says reaches an error or a
+// log). It is ErrFailed for errors.Is.
+type EngineError struct{ Code string }
+
+func (e *EngineError) Error() string { return "speech engine: " + e.Code }
+func (e *EngineError) Unwrap() error { return ErrFailed }
+
+// errorCode is an error code as the contract writes them; anything else
+// from the sidecar is reported as "unknown".
+var errorCode = regexp.MustCompile(`^[a-z_]{1,32}$`)
+
+// language is a slot key: a language code (logged, so never free text).
+var language = regexp.MustCompile(`^[a-z]{2,3}$`)
+
+// Pack is what a sidecar loads: the pack's directory (absolute) and its
+// files' names relative to it ('/'-separated, from the manifest). Dict is
+// the dictionary's folder, for Japanese only.
+type Pack struct {
+	Dir    string
+	Model  string
+	Female string
+	Male   string
+	Dict   string
+}
+
+// PackFromManifest is the Pack of an installed speech pack whose files are
+// in dir: its model, its two voices and, when it has g2p-dict files, the
+// dictionary folder.
+func PackFromManifest(dir string, m pack.Manifest) (Pack, error) {
+	model, ok1 := m.SpeechFile(pack.RoleModel, "")
+	female, ok2 := m.SpeechFile(pack.RoleVoice, pack.VoiceFemale)
+	male, ok3 := m.SpeechFile(pack.RoleVoice, pack.VoiceMale)
+	if !ok1 || !ok2 || !ok3 {
+		return Pack{}, fmt.Errorf("%w: the speech pack %q lacks its model or a voice", ErrBadRequest, m.ID)
+	}
+	pk := Pack{Dir: dir, Model: model.Name, Female: female.Name, Male: male.Name}
+	if _, ok := m.SpeechFile(pack.RoleG2PDict, ""); ok {
+		pk.Dict = pack.SpeechDictDir
+	}
+	if _, err := pk.load(DefaultThreads); err != nil {
+		return Pack{}, err
+	}
+	return pk, nil
+}
+
+// key identifies what a load request loads.
+func (r loadRequest) key() string {
+	return fmt.Sprintf("%q %q %q %q %d", r.Model, r.Voices.Female, r.Voices.Male, r.Dict, r.Threads)
+}
+
+// load is the pack's load request: every path absolute and under Dir.
+func (pk Pack) load(threads int) (loadRequest, error) {
+	dir := pk.Dir
+	if !path.IsAbs(dir) || path.Clean(dir) != dir || dir == "/" {
+		return loadRequest{}, fmt.Errorf("%w: the pack directory is not a clean absolute path", ErrBadRequest)
+	}
+	join := func(name string) (string, error) {
+		if name == "" || strings.HasPrefix(name, "/") {
+			return "", fmt.Errorf("%w: a pack file name is empty or absolute", ErrBadRequest)
+		}
+		for _, seg := range strings.Split(name, "/") {
+			if seg == "" || seg == "." || seg == ".." {
+				return "", fmt.Errorf("%w: a pack file name is not a plain relative name", ErrBadRequest)
+			}
+		}
+		return dir + "/" + name, nil
+	}
+	req := loadRequest{Type: "load", Voices: &loadVoices{}, Threads: threads}
+	var err error
+	if req.Model, err = join(pk.Model); err != nil {
+		return loadRequest{}, err
+	}
+	if req.Voices.Female, err = join(pk.Female); err != nil {
+		return loadRequest{}, err
+	}
+	if req.Voices.Male, err = join(pk.Male); err != nil {
+		return loadRequest{}, err
+	}
+	if pk.Dict != "" {
+		if req.Dict, err = join(pk.Dict); err != nil {
+			return loadRequest{}, err
+		}
+	}
+	return req, nil
+}
+
+// Options are the manager's settings (internal/config's Speech).
+type Options struct {
+	// Path is the sidecar binary (QINQIN_SPEECH_ENGINE).
+	Path string
+	// ORTDylib is ORT_DYLIB_PATH as the operator set it ("" = the default).
+	ORTDylib string
+	// Threads is the load's threads (1..8; 0 = DefaultThreads).
+	Threads int
+	// Idle is how long a sidecar may stay unused before it is unloaded and
+	// stopped (0 = DefaultIdle).
+	Idle time.Duration
+	// Timeout bounds one request, the start's load included (0 =
+	// DefaultTimeout).
+	Timeout time.Duration
+	// Logf logs codes and counts (nil: nothing is logged).
+	Logf func(format string, a ...any)
+}
+
+// Manager runs the sidecars, one per language. Its methods are safe for
+// concurrent use; requests to one language are serialized.
+type Manager struct {
+	st  Status
+	opt Options
+
+	mu      sync.Mutex
+	closed  bool
+	closing chan struct{}
+	slots   map[string]*slot
+	wg      sync.WaitGroup // request and idle goroutines
+}
+
+// slot is one language's sidecar.
+type slot struct {
+	lang string
+	// sem serializes the use of the sidecar: requests, the start and the
+	// idle stop hold it.
+	sem chan struct{}
+	// p is the running sidecar (guarded by Manager.mu, changed only while
+	// sem is held).
+	p *proc
+	// idle is the idle timer (guarded by Manager.mu).
+	idle *time.Timer
+	// loaded (the loaded pack's key) and lastUse are guarded by sem.
+	loaded  string
+	lastUse time.Time
+}
+
+// NewManager makes the manager for the engine Detect found. It starts
+// nothing: a sidecar starts on the first request for its language.
+func NewManager(st Status, opt Options) *Manager {
+	if opt.Threads < 1 || opt.Threads > 8 {
+		opt.Threads = DefaultThreads
+	}
+	if opt.Idle <= 0 {
+		opt.Idle = DefaultIdle
+	}
+	if opt.Timeout <= 0 {
+		opt.Timeout = DefaultTimeout
+	}
+	if opt.Logf == nil {
+		opt.Logf = func(string, ...any) {}
+	}
+	return &Manager{st: st, opt: opt, closing: make(chan struct{}), slots: map[string]*slot{}}
+}
+
+// Status is what Detect found.
+func (m *Manager) Status() Status { return m.st }
+
+// Available reports whether requests can be served at all.
+func (m *Manager) Available() bool { return m != nil && m.st.Available }
+
+// Running reports whether lang's sidecar is running (Server admin →
+// Speech: running or idle).
+func (m *Manager) Running(lang string) bool {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	s := m.slots[lang]
+	return s != nil && s.p != nil && !s.p.exited()
+}
+
+// Samples is a synthesis: the float32 samples and how many are not finite.
+type Samples struct {
+	Values    []float32
+	NonFinite int
+}
+
+// Synth synthesizes the token ids with voice (female or male) at speed on
+// lang's sidecar, starting it with pk when needed.
+func (m *Manager) Synth(ctx context.Context, lang string, pk Pack, voice string, ids []int, speed float64) (Samples, error) {
+	if voice != pack.VoiceFemale && voice != pack.VoiceMale {
+		return Samples{}, fmt.Errorf("%w: voice is female or male", ErrBadRequest)
+	}
+	if len(ids) < 2 || len(ids) > 512 {
+		return Samples{}, fmt.Errorf("%w: 2 to 512 ids", ErrBadRequest)
+	}
+	for _, id := range ids {
+		if id < 0 || id > 255 {
+			return Samples{}, fmt.Errorf("%w: an id outside 0..255", ErrBadRequest)
+		}
+	}
+	if !(speed >= 0.5 && speed <= 2) {
+		return Samples{}, fmt.Errorf("%w: speed outside 0.5..2", ErrBadRequest)
+	}
+	a, payload, err := m.call(ctx, lang, pk, synthRequest{Type: "synth", Voice: voice, IDs: ids, Speed: speed}, "samples")
+	if err != nil {
+		return Samples{}, err
+	}
+	values, err := float32s(payload, a.Samples)
+	if err != nil {
+		// call checked the frame; a mismatch here is the sidecar's fault.
+		return Samples{}, fmt.Errorf("%w: %v", ErrFailed, err)
+	}
+	return Samples{Values: values, NonFinite: a.NonFinite}, nil
+}
+
+// NJD analyses text with the pack's dictionary (Japanese) and returns the
+// NJD lines.
+func (m *Manager) NJD(ctx context.Context, lang string, pk Pack, text string) ([]string, error) {
+	if pk.Dict == "" {
+		return nil, fmt.Errorf("%w: the pack has no dictionary", ErrBadRequest)
+	}
+	if len(text) < 1 || len(text) > 1024 {
+		return nil, fmt.Errorf("%w: the text is 1 to 1024 bytes", ErrBadRequest)
+	}
+	a, _, err := m.call(ctx, lang, pk, njdRequest{Type: "njd", Text: text}, "njd")
+	if err != nil {
+		return nil, err
+	}
+	return a.Lines, nil
+}
+
+// result is one request's outcome, handed from the goroutine that holds the
+// sidecar to the caller.
+type result struct {
+	a       answer
+	payload []byte
+	err     error
+}
+
+// call runs one request on lang's sidecar. The caller's ctx bounds the wait
+// for the sidecar and the caller's own wait; once a request is written it
+// runs to its answer or the timeout in the background, so the stream never
+// loses step with the requests.
+func (m *Manager) call(ctx context.Context, lang string, pk Pack, req any, want string) (answer, []byte, error) {
+	if !m.Available() {
+		return answer{}, nil, ErrUnavailable
+	}
+	if !language.MatchString(lang) {
+		return answer{}, nil, fmt.Errorf("%w: not a language code", ErrBadRequest)
+	}
+	load, err := pk.load(m.opt.Threads)
+	if err != nil {
+		return answer{}, nil, err
+	}
+	m.mu.Lock()
+	if m.closed {
+		m.mu.Unlock()
+		return answer{}, nil, ErrClosed
+	}
+	s := m.slots[lang]
+	if s == nil {
+		s = &slot{lang: lang, sem: make(chan struct{}, 1)}
+		m.slots[lang] = s
+	}
+	m.wg.Add(1)
+	m.mu.Unlock()
+
+	select {
+	case s.sem <- struct{}{}:
+	case <-ctx.Done():
+		m.wg.Done()
+		return answer{}, nil, ctx.Err()
+	case <-m.closing:
+		m.wg.Done()
+		return answer{}, nil, ErrClosed
+	}
+	done := make(chan result, 1)
+	go func() {
+		defer m.wg.Done()
+		defer func() { <-s.sem }()
+		a, payload, err := m.serve(s, load, req, want)
+		done <- result{a, payload, err}
+	}()
+	select {
+	case r := <-done:
+		return r.a, r.payload, r.err
+	case <-ctx.Done():
+		return answer{}, nil, ctx.Err()
+	}
+}
+
+// serve runs one request while holding s.sem: it starts (or reloads) the
+// sidecar when needed, sends the request and checks the answer's type.
+func (m *Manager) serve(s *slot, load loadRequest, req any, want string) (answer, []byte, error) {
+	p, err := m.ensure(s, load)
+	if err != nil {
+		return answer{}, nil, err
+	}
+	a, payload, err := p.roundTrip(req, m.opt.Timeout)
+	if err == nil && a.Type != want && a.Type != "error" {
+		err = fmt.Errorf("%w: a %q answer to a %s request", errProtocol, a.Type, want)
+	}
+	if err != nil {
+		m.drop(s, p, err)
+		return answer{}, nil, fmt.Errorf("%w: %s", ErrFailed, failureCode(err))
+	}
+	s.lastUse = time.Now()
+	m.armIdle(s)
+	if a.Type == "error" {
+		return answer{}, nil, m.refused(s, a)
+	}
+	return a, payload, nil
+}
+
+// ensure returns s's running sidecar with load loaded: a sidecar that ended
+// since the last request is reaped, a missing one started, a changed pack
+// loaded again (a load replaces the loaded model).
+func (m *Manager) ensure(s *slot, load loadRequest) (*proc, error) {
+	m.mu.Lock()
+	p := s.p
+	m.mu.Unlock()
+	if p != nil && p.exited() {
+		m.drop(s, p, errCrashed)
+		p = nil
+	}
+	if p != nil && s.loaded == load.key() {
+		return p, nil
+	}
+	if p == nil {
+		var err error
+		if p, err = m.start(s); err != nil {
+			return nil, err
+		}
+	}
+	start := time.Now()
+	a, _, err := p.roundTrip(load, m.opt.Timeout)
+	if err == nil && a.Type != "loaded" && a.Type != "error" {
+		err = fmt.Errorf("%w: a %q answer to a load", errProtocol, a.Type)
+	}
+	if err != nil {
+		m.drop(s, p, err)
+		return nil, fmt.Errorf("%w: %s", ErrFailed, failureCode(err))
+	}
+	if a.Type == "error" {
+		// A failed load leaves nothing loaded: stop this sidecar, so the next
+		// request starts clean.
+		e := m.refused(s, a)
+		m.drop(s, p, errKilled)
+		return nil, e
+	}
+	s.loaded = load.key()
+	m.opt.Logf("speech: %s engine loaded its model in %d ms", s.lang, time.Since(start).Milliseconds())
+	return p, nil
+}
+
+// start starts s's sidecar (refused once the manager is closed).
+func (m *Manager) start(s *slot) (*proc, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.closed {
+		return nil, ErrClosed
+	}
+	p, err := startProc(m.opt.Path, m.opt.ORTDylib)
+	if err != nil {
+		m.opt.Logf("speech: %s engine did not start", s.lang)
+		return nil, fmt.Errorf("%w: start", ErrFailed)
+	}
+	s.p = p
+	s.loaded = ""
+	m.opt.Logf("speech: %s engine started", s.lang)
+	return p, nil
+}
+
+// refused turns an error frame into an *EngineError (and logs its code).
+func (m *Manager) refused(s *slot, a answer) error {
+	code := a.Error
+	if !errorCode.MatchString(code) {
+		code = "unknown"
+	}
+	m.opt.Logf("speech: %s engine refused a request: %s", s.lang, code)
+	return &EngineError{Code: code}
+}
+
+// drop kills and reaps s's sidecar p after why (a failure, a crash seen
+// between requests, or a refused load) and logs how it ended.
+func (m *Manager) drop(s *slot, p *proc, why error) {
+	p.kill()
+	p.reap()
+	m.forget(s, p)
+	m.logExit(s, p, failureCode(why))
+}
+
+// forget clears s's sidecar if it is still p.
+func (m *Manager) forget(s *slot, p *proc) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if s.p == p {
+		s.p = nil
+		s.loaded = ""
+		if s.idle != nil {
+			s.idle.Stop()
+			s.idle = nil
+		}
+	}
+}
+
+// logExit logs how a sidecar ended: the reason code, its exit status and
+// its stderr's line count (never the lines).
+func (m *Manager) logExit(s *slot, p *proc, reason string) {
+	_, lines := p.stderr.counts()
+	m.opt.Logf("speech: %s engine stopped (%s, exit status %d, %d stderr lines)", s.lang, reason, p.exitCode(), lines)
+}
+
+// failureCode is the short reason of a failure, for errors and logs.
+func failureCode(err error) string {
+	switch {
+	case errors.Is(err, errTimeout):
+		return "timeout"
+	case errors.Is(err, errProtocol):
+		return "protocol"
+	case errors.Is(err, errKilled):
+		return "stopped"
+	case errors.Is(err, errCrashed):
+		return "crash"
+	default:
+		return "io"
+	}
+}
+
+// armIdle (re)starts s's idle timer.
+func (m *Manager) armIdle(s *slot) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.closed || s.p == nil {
+		return
+	}
+	if s.idle != nil {
+		s.idle.Stop()
+	}
+	s.idle = time.AfterFunc(m.opt.Idle, func() { m.idleStop(s) })
+}
+
+// idleStop stops s's sidecar when it has been unused for Idle: unload,
+// close stdin, wait 2 s, kill. A request that came in meanwhile re-arms the
+// timer instead.
+func (m *Manager) idleStop(s *slot) {
+	m.mu.Lock()
+	if m.closed {
+		m.mu.Unlock()
+		return
+	}
+	m.wg.Add(1)
+	m.mu.Unlock()
+	defer m.wg.Done()
+	select {
+	case s.sem <- struct{}{}:
+	case <-m.closing:
+		return
+	}
+	defer func() { <-s.sem }()
+	m.mu.Lock()
+	p := s.p
+	m.mu.Unlock()
+	if p == nil {
+		return
+	}
+	if rest := m.opt.Idle - time.Since(s.lastUse); rest > 0 {
+		m.mu.Lock()
+		if !m.closed && s.p == p {
+			s.idle = time.AfterFunc(rest, func() { m.idleStop(s) })
+		}
+		m.mu.Unlock()
+		return
+	}
+	p.stop(m.opt.Timeout)
+	m.forget(s, p)
+	m.logExit(s, p, "idle")
+}
+
+// Shutdown kills every sidecar and waits until they are reaped and every
+// request has returned, or ctx ends (its error then). After it, requests
+// fail with ErrClosed and nothing starts again.
+func (m *Manager) Shutdown(ctx context.Context) error {
+	if m == nil {
+		return nil
+	}
+	m.mu.Lock()
+	var procs []*proc
+	if !m.closed {
+		m.closed = true
+		close(m.closing)
+	}
+	for _, s := range m.slots {
+		if s.idle != nil {
+			s.idle.Stop()
+			s.idle = nil
+		}
+		if s.p != nil {
+			procs = append(procs, s.p)
+		}
+	}
+	m.mu.Unlock()
+	for _, p := range procs {
+		p.kill()
+	}
+	for _, p := range procs {
+		select {
+		case <-p.done:
+			p.closeFiles()
+		case <-ctx.Done():
+			return ctx.Err()
+		}
+	}
+	idle := make(chan struct{})
+	go func() {
+		m.wg.Wait()
+		close(idle)
+	}()
+	select {
+	case <-idle:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}

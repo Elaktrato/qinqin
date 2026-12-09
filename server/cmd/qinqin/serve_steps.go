@@ -30,6 +30,7 @@ import (
 	"qinqin/internal/packs"
 	"qinqin/internal/permissions"
 	"qinqin/internal/reminders"
+	"qinqin/internal/speech/engine"
 	"qinqin/internal/update"
 	"qinqin/internal/webdist"
 )
@@ -56,6 +57,7 @@ type instance struct {
 	offsite  *offsite.Runner
 	tokens   auth.TokenPolicy
 	tess     *journal.Tesseract
+	speech   *engine.Manager // the natural voice's sidecars; nothing runs until a request
 	pkgs     *datapkg.Builder
 	pkgsDone <-chan struct{} // closed once the package builder stopped
 	build    api.Build
@@ -165,6 +167,23 @@ func (in *instance) detectOCR(ctx context.Context) {
 	} else {
 		log.Printf("offline OCR: not available (tesseract not found)")
 	}
+}
+
+// detectSpeech finds the speech engine (QINQIN_SPEECH_ENGINE) and makes
+// the manager of its sidecars, which starts nothing until a learner asks
+// for a clip. A missing or unusable engine only hides the natural voice.
+func (in *instance) detectSpeech(ctx context.Context) {
+	sp := in.cfg.Speech
+	for _, w := range sp.Warnings {
+		log.Print(w)
+	}
+	st := engine.Detect(ctx, sp.Engine, sp.ORTDylib)
+	if st.Available {
+		log.Printf("speech: engine protocol %d, ONNX Runtime %s", st.Protocol, st.ORTVersion)
+	} else {
+		log.Printf("speech: natural voice not available: %s", st.Reason)
+	}
+	in.speech = engine.NewManager(st, engine.Options{Path: sp.Engine, ORTDylib: sp.ORTDylib, Threads: sp.Threads, Idle: sp.Idle, Logf: log.Printf})
 }
 
 // installBundled installs what the bundled packs bring and starts the
@@ -314,8 +333,9 @@ func (in *instance) apiOptions() []api.Option {
 }
 
 // shutdown stops what runs once the HTTP server has stopped, in order: the
-// mail queue, the package builder, the API's background jobs, the janitors
-// (sharing backgroundGrace), and last the database (closeDB).
+// speech sidecars (killed), the mail queue, the package builder, the API's
+// background jobs, the janitors (sharing backgroundGrace), and last the
+// database (closeDB).
 func (in *instance) shutdown(closeDB func() error) {
 	if shutdownHooks.afterHTTP != nil {
 		shutdownHooks.afterHTTP(in.mailDone, in.pkgsDone)
@@ -323,6 +343,13 @@ func (in *instance) shutdown(closeDB func() error) {
 
 	in.stopBg()
 	deadline := time.Now().Add(backgroundGrace)
+	speechCtx, cancelSpeech := context.WithDeadline(context.Background(), deadline)
+	if err := in.speech.Shutdown(speechCtx); err != nil {
+		log.Printf("speech engine did not stop before the shutdown deadline; exiting anyway")
+	} else {
+		log.Printf("speech engine stopped")
+	}
+	cancelSpeech()
 	waitStep("mail queue", in.mailDone, deadline, log.Printf)
 	if n := in.mail.Pending(); n > 0 {
 		log.Printf("mail: %d queued mail(s) not sent", n)

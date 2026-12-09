@@ -169,8 +169,8 @@ const (
 )
 
 // serve runs the server on the data directory until ctx ends, then shuts
-// down in order: the HTTP server (requests in flight get httpGrace), the mail
-// queue, the package builder, the API's background jobs (stage sweeper,
+// down in order: the HTTP server (requests in flight get httpGrace), the
+// speech sidecars, the mail queue, the package builder, the API's background jobs (stage sweeper,
 // staged pack imports, restores), the janitors, and last the database. Startup steps run
 // under ctx, so a signal during the first-start auto-seed aborts it and serve
 // returns without listening. The background workers run under their own
@@ -211,6 +211,7 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	in.bg, in.stopBg = bg, cancelBg
 	in.startServices(ctx)
 	in.detectOCR(ctx)
+	in.detectSpeech(ctx)
 	in.installBundled(ctx)
 	in.settleUpdates(ctx)
 	if err := in.serveHTTP(ctx, listen); err != nil {
