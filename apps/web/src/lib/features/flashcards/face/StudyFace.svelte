@@ -7,7 +7,7 @@
 	// the card (lib/ui longPress: touch, mouse, keyboard) and the options button in the top open the card menu
 	// (`onmenu`, #359). Desktop: the same column, centred.
 	//
-	// API: <StudyFace kindLabel deck? level? cardLabel headingLabel progress countText done keys chips? note? grades? aux? onmenu? menuOpen? bind:heading>card</StudyFace>
+	// API: <StudyFace kindLabel deck? level? cardLabel headingLabel progress countText done keys tags? note? grades? aux? onmenu? menuOpen? menuDisabled? bind:heading>card</StudyFace>
 	import type { Snippet } from 'svelte';
 	import ActionDock from './ActionDock.svelte';
 	import FaceHeader from './FaceHeader.svelte';
@@ -24,7 +24,7 @@
 		countText,
 		done,
 		keys,
-		chips,
+		tags = [],
 		note,
 		status,
 		grades,
@@ -32,6 +32,7 @@
 		onend,
 		onmenu,
 		menuOpen = false,
+		menuDisabled = false,
 		heading = $bindable(),
 		children
 	}: {
@@ -45,7 +46,8 @@
 		countText: string;
 		done: boolean;
 		keys: string;
-		chips?: Snippet;
+		/** The session's status tags for this showing (practice, tier, re-show, new, graded), as text. */
+		tags?: readonly string[];
 		note?: Snippet;
 		status?: Snippet;
 		grades?: Snippet;
@@ -57,15 +59,17 @@
 		/** Opens the card menu (#359): the long press and the top's options button; absent: neither. */
 		onmenu?: () => void;
 		menuOpen?: boolean;
+		/** No card to open the menu for (between cards, #486): the options button stays in place, disabled. */
+		menuDisabled?: boolean;
 		children: Snippet;
 	} = $props();
 </script>
 
 <div class="study-face">
-	<SessionTop {progress} {countText} {onend} {onmenu} {menuOpen} />
+	<SessionTop {progress} {countText} {onend} {onmenu} {menuOpen} {menuDisabled} />
 	{#if status}{@render status()}{/if}
-	<article class="fc" aria-label={cardLabel} use:longPress={{ onpress: () => onmenu?.(), disabled: onmenu === undefined }}>
-		<FaceHeader {kindLabel} {headingLabel} {deck} {level} {chips} bind:heading />
+	<article class="fc" aria-label={cardLabel} use:longPress={{ onpress: () => onmenu?.(), disabled: onmenu === undefined || menuDisabled }}>
+		<FaceHeader {kindLabel} {headingLabel} {deck} {level} {tags} bind:heading />
 		{@render children()}
 		{#if note}{@render note()}{/if}
 	</article>
