@@ -1332,6 +1332,22 @@ B3 notes (2026-12-09):
 - [ ] Screenshots: a new baseline only, rendered by CI (no existing baseline regenerated, #402).
 - [ ] Commit `feat(settings): choose the natural voice`.
 
+**As built (2026-12-09; corrections of the plan against the code):**
+
+- `AudioSettings.svelte` takes `language`, `natural` (the session's `NaturalVoice`) and `player` (`{ play }`, the
+  session's player) as props from the settings page; without `natural` it shows no voice choice, so the existing
+  server-rendered `AudioSettings.test.ts` stays as it is. The natural voice is its own level-4 section after Audio
+  (like the AI voice): a `RadioList` (Female, Male, Device voice only), the note, a line that says why the device
+  voice speaks *now* (offline, or the voice cooling down after a failure), Play a sample (the AI voice's sample
+  sentence, made in the chosen voice and played as `naturalClip(url)`; disabled offline), the credit (the pack's
+  attribution and licence "as stated" from `GET /api/speech`) and a link row to `/sources#sources-speech` (the anchor
+  comes with F1). `onChange` takes `Record<string, unknown>` now.
+- **Corrected (tests):** the dom tests are a new `AudioSettings.dom.test.ts` (the dom project only runs
+  `*.dom.test.ts`); `naturalVoice` parsing is tested in `lib/audio/settings.test.ts` (D1).
+- **Deferred to F3 (screenshots):** no screenshot spec is added here. The e2e stack has no `GET /api/speech` until C7
+  and no engine until F3's fake engine, so a baseline now would show nothing of the voice; F3 adds the new baseline
+  (rendered by CI, #402).
+
 ### Task D3: Server admin: Available to install and Speech
 
 **Files:** modify `apps/web/src/lib/settings/PackManager.svelte` (+ dom tests) and `AdminSettings.svelte` (a Speech

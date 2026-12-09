@@ -1518,3 +1518,11 @@ in Say it).
 `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`). **Drafts only: no reviewer run and no person yet.** They get
 their reviewer run with the natural-voice strings of task D2. 「インストール可能」 stands for the admin list "Available to
 install" (task D3), whose Japanese name is not settled yet; the two must match.
+## Natural voice: the voice choice in Settings → Audio (2026-12-09, drafts, not yet reviewed)
+12 keys (`settings.audio.natural.*`: `title` 「自然な音声（サーバー）」, `female` 「女性」, `male` 「男性」, `off`
+「端末の音声のみ」, `needsServer`, `offlineNow`, `unavailableNow`, `sample` 「サンプルを再生」, `playing`,
+`sampleFailed`, `credit`, `sources`), added with the voice choice (task D2 of
+`docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`). **Drafts only: no reviewer run and no person yet.** The
+reviewer run takes them together with the error texts and the pack-type strings above. 「端末の音声」 follows
+`settings.audio.deviceVoice`; `playing` repeats `settings.audio.ai.playing`; `sampleFailed` follows
+`settings.audio.ai.sampleFailed`. 「記載されたライセンス」 keeps the rule that a licence is only ever shown as stated.

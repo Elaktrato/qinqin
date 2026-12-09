@@ -1540,3 +1540,12 @@ Stimme“ is a working term until then. `speechClipGone` and `speechFailed` say 
 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`). **Drafts only: no reviewer run and no person yet.** They
 get their reviewer run with the natural-voice strings of task D2. „Zur Installation verfügbar“ stands for the admin list
 "Available to install" (task D3), whose German name is not settled yet; the two must match.
+## Natural voice: the voice choice in Settings → Audio (2026-12-09, drafts, not yet reviewed)
+12 keys (`settings.audio.natural.*`: `title` „Natürliche Stimme (vom Server)“, `female` „Weiblich“, `male`
+„Männlich“, `off` „Nur Gerätestimme“, `needsServer`, `offlineNow`, `unavailableNow`, `sample` „Hörprobe abspielen“,
+`playing`, `sampleFailed`, `credit`, `sources`), added with the voice choice (task D2 of
+`docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`). **Drafts only: no reviewer run and no person yet.** The
+reviewer run takes them together with the error texts and the pack-type strings above. „Gerätestimme“ and „die
+Stimme deines Geräts“ follow `settings.audio.deviceVoice`; `playing` repeats `settings.audio.ai.playing`;
+`sampleFailed` follows `settings.audio.ai.sampleFailed`. „Lizenz laut Angabe“ keeps the rule that a licence is only
+ever shown as stated.

@@ -61,6 +61,11 @@ export function aiClip(url: string): AudioClip {
 	return { url, packId: '', license: '', attribution: '', source: 'ai' };
 }
 
+/** naturalClip is the clip the player plays for a natural-voice object URL (docs/contracts/speech/; only `url` is read). */
+export function naturalClip(url: string): AudioClip {
+	return { url, packId: '', license: '', attribution: '', source: 'natural' };
+}
+
 /**
  * createPlayer makes the shared player: one audio element, so two sounds can
  * never overlap. `make` builds the element (tests pass a fake), `synth` is the
