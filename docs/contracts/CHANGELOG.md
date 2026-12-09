@@ -30,9 +30,10 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   (`female` default, `male`, `off`). **`auth/errors.json`**: `speech_unavailable` 404, `speech_no_reading` 422,
   `speech_too_long` 413, `speech_busy` 503, `speech_failed` 502, `speech_clip_gone` 404, `fetch_busy` 409,
   `pack_fetch_disabled` 403, `pack_fetch_failed` 502.
-- The pack type `speech` joins `packages/pack-types.json` together with the server's pack-type table (task C1); no
-  catalogue or package schema change (`package: null`). Later tasks on the branch add to this entry without a second
-  bump. Migration number: recorded here by task C1.
+- The pack type `speech` joins `packages/pack-types.json` together with the server's pack-type table (task C1; appended
+  last: registry `speech_packs`, `languages: one`, `uploadable: false`); no catalogue or package schema change
+  (`package: null`). An upload of a speech pack is 422 `pack_type_unsupported`. Later tasks on the branch add to this
+  entry without a second bump. Migration: `122_speech` (`speech_packs`, `speech_clips`).
 
 ## Home prompts stay dismissed (contract 163)
 

@@ -1513,3 +1513,8 @@ code has a text. **Drafts only: no reviewer run and no person yet.** They get th
 natural-voice settings strings (task D2 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`); 「自然な音声」 is a
 working term until then. `speechClipGone` and `speechFailed` say 「音声」, never 「録音」 (the learner's own recording
 in Say it).
+## Natural voice: the speech pack type in the pack list (2026-12-09, drafts, not yet reviewed)
+2 keys (`packs.type.speech` 「自然な音声」, `packs.uninstall.speech`), added with the pack type `speech` (task C1 of
+`docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`). **Drafts only: no reviewer run and no person yet.** They get
+their reviewer run with the natural-voice strings of task D2. 「インストール可能」 stands for the admin list "Available to
+install" (task D3), whose Japanese name is not settled yet; the two must match.

@@ -45,7 +45,8 @@ func TestPackTransactionsTakeTheWriteLockFirst(t *testing.T) {
 			ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 			defer cancel()
 			stores := t.TempDir()
-			opts := []packs.Option{packs.WithAudioStore(filepath.Join(stores, "audio")), packs.WithFontStore(filepath.Join(stores, "fonts"))}
+			opts := []packs.Option{packs.WithAudioStore(filepath.Join(stores, "audio")), packs.WithFontStore(filepath.Join(stores, "fonts")),
+				packs.WithSpeechStore(filepath.Join(stores, "speech"))}
 			if typ != pack.TypeDictionary {
 				if _, err := packs.Import(ctx, sqlDB, dictPack(t), opts...); err != nil {
 					t.Fatal(err)

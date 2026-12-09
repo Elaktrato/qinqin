@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"path/filepath"
 	"sort"
 
 	"qinqin/internal/pack"
@@ -79,9 +80,10 @@ func Installable(typ string) bool {
 type Option func(*options)
 
 type options struct {
-	audioStore string
-	fontStore  string
-	onChange   func(typ, packID, language string)
+	audioStore  string
+	fontStore   string
+	speechStore string
+	onChange    func(typ, packID, language string)
 }
 
 // WithAudioStore names the directory audio clips live in (<data>/audio);
@@ -91,6 +93,15 @@ func WithAudioStore(dir string) Option { return func(o *options) { o.audioStore 
 // WithFontStore names the directory font slices live in (<data>/fonts);
 // importing or uninstalling a font pack needs it.
 func WithFontStore(dir string) Option { return func(o *options) { o.fontStore = dir } }
+
+// WithSpeechStore names the directory speech packs keep their files in
+// (<data>/packs/speech); importing or uninstalling a speech pack needs it.
+func WithSpeechStore(dir string) Option { return func(o *options) { o.speechStore = dir } }
+
+// SpeechStore is the directory of the speech packs' files under dataDir:
+// <data>/packs/speech/<pack id>/<version>/, where every installed pack of a
+// type is kept (docs/contracts/speech/README.md).
+func SpeechStore(dataDir string) string { return filepath.Join(dataDir, "packs", pack.TypeSpeech) }
 
 // WithOnChange has fn called after an import or an uninstall committed,
 // with the pack's type, registry id and language ("" for a strokes pack,
@@ -120,6 +131,9 @@ var errNoAudioStore = errors.New("packs: audio packs need an audio store directo
 
 // errNoFontStore reports a font pack handled without WithFontStore.
 var errNoFontStore = errors.New("packs: font packs need a font store directory (WithFontStore)")
+
+// errNoSpeechStore reports a speech pack handled without WithSpeechStore.
+var errNoSpeechStore = errors.New("packs: speech packs need a speech store directory (WithSpeechStore)")
 
 // Import installs pack by its manifest type and returns the one-line
 // summary the seed CLI prints.
