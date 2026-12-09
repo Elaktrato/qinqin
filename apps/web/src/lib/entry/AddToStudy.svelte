@@ -176,10 +176,11 @@
 				{/if}
 			{/if}
 		{:else}
-			<!-- An icon, not a worded button (owner request, 2026-12-09): the entry's action row fits on a phone. The name
-			     is the label and the tooltip. -->
+			<!-- An icon, not a worded button (owner request, 2026-12-09): the entry's action row fits on a phone. Drawn in
+			     the accent without a fill, so it is no larger than the plain buttons beside it. The name is the label and
+			     the tooltip. -->
 			<IconButton
-				tone="filled"
+				tone="accent"
 				icon="add"
 				label={saving ? t('entry.study.adding') : inDeck === null ? t('entry.study.checking') : t('entry.study.add')}
 				disabled={saving || inDeck !== false}

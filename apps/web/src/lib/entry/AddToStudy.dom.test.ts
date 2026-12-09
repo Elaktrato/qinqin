@@ -74,12 +74,13 @@ describe('AddToStudy in the entry header (#104)', () => {
 	const deck = (id: string, name: string) =>
 		({ id, name, createdAt: '2026-01-01T00:00:00Z' }) as never;
 
-	it('Add to deck is the one filled icon button, named by its label, and adds to General in one click', async () => {
+	it('Add to deck is an accent icon button, named by its label, and adds to General in one click', async () => {
 		render(AddToStudy, { props: { entryId: 11, written: '学', kind: 'character' }, context: ctx.context });
 		const add = await screen.findByRole('button', { name: 'Add to deck' });
 		await waitFor(() => expect((add as HTMLButtonElement).disabled).toBe(false));
-		// An icon in the accent fill (owner request, 2026-12-09): no visible words, the name is the label and the tooltip.
-		expect(add.className).toContain('filled');
+		// An icon in the accent, no fill (owner request, 2026-12-09): no visible words, the name is the label and the tooltip.
+		expect(add.className).toContain('accent');
+		expect(add.className).not.toContain('filled');
 		expect(add.textContent?.trim()).toBe('');
 		expect(add.getAttribute('aria-label')).toBe('Add to deck');
 		await fireEvent.click(add);
