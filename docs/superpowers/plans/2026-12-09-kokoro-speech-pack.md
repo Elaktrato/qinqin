@@ -1712,6 +1712,28 @@ F4 results (2026-12-10, branch at 98826bea5, everything but phase E; items 1 and
   first (C6's note), and the manager's lazy start loads the model with it: the hit took 511 ms (model load 505 ms)
   and brings back the ≈ 200 MB process for ten minutes. A Chinese hit after the unload stays 3 ms and starts nothing.
   A possible follow-up: let `njd` run without `load`, or remember the key of a recent Japanese text in memory.
+
+**After F4 (2026-12-10): Japanese cache hits without the model.** Both follow-ups were done, one on top of the other:
+
+- **Recent keys (service).** `speech.Service` keeps an in-memory LRU of 4,096 entries from an input key to the clip
+  key of recent Japanese requests (`recent.go`). The input key is `Sealer.MAC("qinqin-speech-input-1", message)` over
+  the model and voice sha256, the speed, the language and the normalised text and reading (each length-prefixed), so
+  the map holds HMACs and clip keys only, never a text. A map entry plus a cached clip (`Cache.Lookup`, which also
+  refreshes `used_at`) is served without the engine; an entry whose clip was evicted or whose file is gone is dropped
+  and the request takes the normal path. `Cache.Clear` empties the map (the cache's generation counter moves on, and
+  an entry stored by a request that started before the Clear is not kept), and so does reading the ja pack again (a
+  new version or a reinstall). Chinese requests never use it (their phonemes need no sidecar, and the lexicon reading
+  depends on the caller's visibility). The map is per process: a restart empties it.
+- **Dictionary-only `njd` (manager).** When an `njd` needs a load and no model is loaded (no sidecar runs, or the
+  running one has only the dictionary), the manager sends `load` with `dict` alone (B1 accepts it); the first
+  synthesis then loads the full pack into the same sidecar (a load replaces both). An `njd` while the full pack is
+  loaded uses it. Serialization, the idle unload, the kill on timeout and the reaping are unchanged.
+- **Measured in tests** (fake engine): after the idle unload a repeated Japanese request is served in about 2 ms with
+  no sidecar start and no request to the engine; with an empty map (a new service over the same cache)
+  the hit starts one sidecar whose only load is the dictionary (`start,load:dict,njd`), about 3 ms with the fake; a
+  miss still goes `njd`, `load` of the full pack, `synth`. The cost: a Japanese miss on a stopped sidecar now loads
+  the dictionary twice (alone, then with the model); the real-app timing of that and the real dictionary-only RSS are
+  for the next real-app check.
 - **Chinese text without a reading** answers 422 `speech_no_reading` here because no dictionary pack is installed
   (`QINQIN_AUTO_SEED=0`); with the seeded CC-CEDICT the lexicon supplies it. That matches the contract.
 - **Privacy.** The server's log (all 12 clips and the 422 attempts) holds none of the texts or readings: only

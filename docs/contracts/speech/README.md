@@ -111,6 +111,14 @@ clip is stored the least recently used clips go (`usedAt` ascending, then `key` 
 the cap; a hit refreshes `usedAt`. The cache and the speech pack files are left out of backups: everything can be
 fetched or made again.
 
+**Japanese hits without the model.** A Japanese key needs the sidecar's `njd`. So that a hit does not bring the
+model back after the idle unload, the server keeps, in memory only, a bounded map (4,096 entries, least recently used
+dropped) from `HMAC-SHA256(K', input)` to the clip key of recent Japanese requests, where
+`K' = HMAC-SHA256(QINQIN_SECRET, "qinqin-speech-input-1")` and the input is the model and voice sha256, the speed, the
+language and the normalised text and reading. It holds no text; a hit there is served only while the clip is still
+cached, and emptying the cache or a new ja pack empties it. Otherwise an `njd` on a stopped sidecar starts it with
+the dictionary alone (`load` with only `dict`), and the model is loaded only for a synthesis.
+
 **Accepted timing caveat.** A cached clip answers faster than a new one, so someone could learn that the same text was
 spoken before on this server. There is no hit header. The content is mostly dictionary words, and nothing ties a clip
 to a person.

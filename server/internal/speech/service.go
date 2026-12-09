@@ -191,6 +191,7 @@ type Service struct {
 	lim    *limiter
 	logf   func(string, ...any)
 	entry  EntryFunc
+	recent *recentKeys // recent Japanese inputs → clip keys
 
 	mu      sync.Mutex
 	packs   map[string]*langPack // by language
@@ -212,7 +213,8 @@ func NewService(o Options) *Service {
 		o.Entry = DefaultEntry(o.DB)
 	}
 	return &Service{db: o.DB, store: packs.SpeechStore(o.DataDir), engine: o.Engine, sealer: o.Sealer, cache: o.Cache,
-		lim: newLimiter(o.Limits, o.Now), logf: o.Logf, entry: o.Entry, packs: map[string]*langPack{}, flights: map[string]*flight{}}
+		lim: newLimiter(o.Limits, o.Now), logf: o.Logf, entry: o.Entry, recent: newRecentKeys(recentCap),
+		packs: map[string]*langPack{}, flights: map[string]*flight{}}
 }
 
 // Cache is the service's clip cache (Server admin → Speech, the clip
@@ -326,6 +328,33 @@ func (s *Service) speak(ctx context.Context, user int64, req Request, out *outco
 	if utf8.RuneCountInString(text) > MaxTextRunes || len(reading) > maxReadingBytes {
 		return Result{}, errTooLong
 	}
+	voiceSHA := lp.femaleSHA
+	if req.Voice == pack.VoiceMale {
+		voiceSHA = lp.maleSHA
+	}
+
+	// A Japanese text asked for recently: its clip key without the
+	// sidecar's njd (plan, After F4), when the clip is still cached.
+	var in string
+	gen := s.cache.generation()
+	if lp.lang == "ja" {
+		in = inputKey(s.sealer, lp.modelSHA, voiceSHA, Speed, lp.lang, text, reading)
+		if key, ok := s.recent.get(gen, in); ok {
+			seconds, hit, err := s.cache.Lookup(ctx, key)
+			if err != nil {
+				return Result{}, err
+			}
+			if hit {
+				return Result{Key: key, Seconds: seconds}, nil
+			}
+			s.recent.forget(in)
+		}
+	}
+	remember := func(key string) {
+		if in != "" {
+			s.recent.put(gen, s.cache.generation(), in, key)
+		}
+	}
 
 	phonemes, err := s.phonemes(ctx, lp, text, reading)
 	if err != nil {
@@ -342,14 +371,11 @@ func (s *Service) speak(ctx context.Context, user int64, req Request, out *outco
 	if len(ids) <= 2 {
 		return Result{}, errNoReading
 	}
-	voiceSHA := lp.femaleSHA
-	if req.Voice == pack.VoiceMale {
-		voiceSHA = lp.maleSHA
-	}
 	key := ClipKey(s.sealer, lp.modelSHA, voiceSHA, Speed, ids)
 	if seconds, ok, err := s.cache.Lookup(ctx, key); err != nil {
 		return Result{}, err
 	} else if ok {
+		remember(key)
 		return Result{Key: key, Seconds: seconds}, nil
 	}
 
@@ -366,7 +392,11 @@ func (s *Service) speak(ctx context.Context, user int64, req Request, out *outco
 		return Result{}, err
 	}
 	job := synthJob{lang: req.Lang, lp: lp, voice: req.Voice, voiceSHA: voiceSHA, key: key, phonemes: phonemes, ids: ids}
-	return s.share(ctx, t, job, out)
+	res, err := s.share(ctx, t, job, out)
+	if err == nil {
+		remember(res.Key)
+	}
+	return res, err
 }
 
 // Normalize is the text as the service reads it (and counts it): NFC,
@@ -614,6 +644,11 @@ func (s *Service) packFor(ctx context.Context, lang string) (*langPack, error) {
 	s.mu.Lock()
 	s.packs[lang] = lp
 	s.mu.Unlock()
+	// A Japanese pack read again (a new version, a reinstall) may read a
+	// text into other ids: the recent Japanese keys go with the old pack.
+	if lang == "ja" {
+		s.recent.reset()
+	}
 	return lp, nil
 }
 

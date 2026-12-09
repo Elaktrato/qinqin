@@ -96,7 +96,11 @@ func PackFromManifest(dir string, m pack.Manifest) (Pack, error) {
 
 // key identifies what a load request loads.
 func (r loadRequest) key() string {
-	return fmt.Sprintf("%q %q %q %q %d", r.Model, r.Voices.Female, r.Voices.Male, r.Dict, r.Threads)
+	var v loadVoices
+	if r.Voices != nil {
+		v = *r.Voices
+	}
+	return fmt.Sprintf("%q %q %q %q %d", r.Model, v.Female, v.Male, r.Dict, r.Threads)
 }
 
 // load is the pack's load request: every path absolute and under Dir.
@@ -133,6 +137,27 @@ func (pk Pack) load(threads int) (loadRequest, error) {
 		}
 	}
 	return req, nil
+}
+
+// dictLoad is the pack's dictionary-only load request: what an njd needs
+// when no sidecar runs, without the model (B1: a load with only dict loads
+// the dictionary alone). Its paths are checked as load checks them.
+func (pk Pack) dictLoad() (loadRequest, error) {
+	if pk.Dict == "" {
+		return loadRequest{}, fmt.Errorf("%w: the pack has no dictionary", ErrBadRequest)
+	}
+	full, err := pk.load(0)
+	if err != nil {
+		return loadRequest{}, err
+	}
+	return loadRequest{Type: "load", Dict: full.Dict}, nil
+}
+
+// loads is what a request may load: the full pack, and for an njd the
+// dictionary alone, which is enough when no model is loaded.
+type loads struct {
+	full loadRequest
+	dict *loadRequest
 }
 
 // Options are the manager's settings (internal/config's Speech).
@@ -177,8 +202,10 @@ type slot struct {
 	p *proc
 	// idle is the idle timer (guarded by Manager.mu).
 	idle *time.Timer
-	// loaded (the loaded pack's key) and lastUse are guarded by sem.
+	// loaded (the loaded request's key), model (whether that load has the
+	// model) and lastUse are guarded by sem.
 	loaded  string
+	model   bool
 	lastUse time.Time
 }
 
@@ -238,7 +265,11 @@ func (m *Manager) Synth(ctx context.Context, lang string, pk Pack, voice string,
 	if !(speed >= 0.5 && speed <= 2) {
 		return Samples{}, fmt.Errorf("%w: speed outside 0.5..2", ErrBadRequest)
 	}
-	a, payload, err := m.call(ctx, lang, pk, synthRequest{Type: "synth", Voice: voice, IDs: ids, Speed: speed}, "samples")
+	full, err := pk.load(m.opt.Threads)
+	if err != nil {
+		return Samples{}, err
+	}
+	a, payload, err := m.call(ctx, lang, loads{full: full}, synthRequest{Type: "synth", Voice: voice, IDs: ids, Speed: speed}, "samples")
 	if err != nil {
 		return Samples{}, err
 	}
@@ -251,7 +282,10 @@ func (m *Manager) Synth(ctx context.Context, lang string, pk Pack, voice string,
 }
 
 // NJD analyses text with the pack's dictionary (Japanese) and returns the
-// NJD lines.
+// NJD lines. A sidecar that runs with the pack loaded answers it; when none
+// runs, or the running one has no model loaded, the sidecar loads the
+// dictionary alone (a cache hit needs no synthesis, so the model stays out
+// of memory), and the first synthesis loads the full pack.
 func (m *Manager) NJD(ctx context.Context, lang string, pk Pack, text string) ([]string, error) {
 	if pk.Dict == "" {
 		return nil, fmt.Errorf("%w: the pack has no dictionary", ErrBadRequest)
@@ -259,7 +293,15 @@ func (m *Manager) NJD(ctx context.Context, lang string, pk Pack, text string) ([
 	if len(text) < 1 || len(text) > 1024 {
 		return nil, fmt.Errorf("%w: the text is 1 to 1024 bytes", ErrBadRequest)
 	}
-	a, _, err := m.call(ctx, lang, pk, njdRequest{Type: "njd", Text: text}, "njd")
+	full, err := pk.load(m.opt.Threads)
+	if err != nil {
+		return nil, err
+	}
+	dict, err := pk.dictLoad()
+	if err != nil {
+		return nil, err
+	}
+	a, _, err := m.call(ctx, lang, loads{full: full, dict: &dict}, njdRequest{Type: "njd", Text: text}, "njd")
 	if err != nil {
 		return nil, err
 	}
@@ -278,16 +320,12 @@ type result struct {
 // for the sidecar and the caller's own wait; once a request is written it
 // runs to its answer or the timeout in the background, so the stream never
 // loses step with the requests.
-func (m *Manager) call(ctx context.Context, lang string, pk Pack, req any, want string) (answer, []byte, error) {
+func (m *Manager) call(ctx context.Context, lang string, load loads, req any, want string) (answer, []byte, error) {
 	if !m.Available() {
 		return answer{}, nil, ErrUnavailable
 	}
 	if !language.MatchString(lang) {
 		return answer{}, nil, fmt.Errorf("%w: not a language code", ErrBadRequest)
-	}
-	load, err := pk.load(m.opt.Threads)
-	if err != nil {
-		return answer{}, nil, err
 	}
 	m.mu.Lock()
 	if m.closed {
@@ -328,7 +366,7 @@ func (m *Manager) call(ctx context.Context, lang string, pk Pack, req any, want 
 
 // serve runs one request while holding s.sem: it starts (or reloads) the
 // sidecar when needed, sends the request and checks the answer's type.
-func (m *Manager) serve(s *slot, load loadRequest, req any, want string) (answer, []byte, error) {
+func (m *Manager) serve(s *slot, load loads, req any, want string) (answer, []byte, error) {
 	p, err := m.ensure(s, load)
 	if err != nil {
 		return answer{}, nil, err
@@ -349,10 +387,14 @@ func (m *Manager) serve(s *slot, load loadRequest, req any, want string) (answer
 	return a, payload, nil
 }
 
-// ensure returns s's running sidecar with load loaded: a sidecar that ended
-// since the last request is reaped, a missing one started, a changed pack
-// loaded again (a load replaces the loaded model).
-func (m *Manager) ensure(s *slot, load loadRequest) (*proc, error) {
+// ensure returns s's running sidecar with what the request needs loaded: a
+// sidecar that ended since the last request is reaped, a missing one
+// started, a changed pack loaded again (a load replaces the loaded model
+// and dictionary). An njd is answered by the full pack or by its dictionary
+// alone; when it must load and no model is loaded (no sidecar, or one with
+// only a dictionary), it loads the dictionary alone, so a Japanese cache hit
+// never brings the model back. A synthesis always needs the full pack.
+func (m *Manager) ensure(s *slot, ls loads) (*proc, error) {
 	m.mu.Lock()
 	p := s.p
 	m.mu.Unlock()
@@ -360,8 +402,12 @@ func (m *Manager) ensure(s *slot, load loadRequest) (*proc, error) {
 		m.drop(s, p, errCrashed)
 		p = nil
 	}
-	if p != nil && s.loaded == load.key() {
+	if p != nil && (s.loaded == ls.full.key() || (ls.dict != nil && s.loaded == ls.dict.key())) {
 		return p, nil
+	}
+	load, model := ls.full, true
+	if ls.dict != nil && (p == nil || !s.model) {
+		load, model = *ls.dict, false
 	}
 	if p == nil {
 		var err error
@@ -385,8 +431,12 @@ func (m *Manager) ensure(s *slot, load loadRequest) (*proc, error) {
 		m.drop(s, p, errKilled)
 		return nil, e
 	}
-	s.loaded = load.key()
-	m.opt.Logf("speech: %s engine loaded its model in %d ms", s.lang, time.Since(start).Milliseconds())
+	s.loaded, s.model = load.key(), model
+	what := "its model"
+	if !model {
+		what = "its dictionary alone"
+	}
+	m.opt.Logf("speech: %s engine loaded %s in %d ms", s.lang, what, time.Since(start).Milliseconds())
 	return p, nil
 }
 
@@ -403,7 +453,7 @@ func (m *Manager) start(s *slot) (*proc, error) {
 		return nil, fmt.Errorf("%w: start", ErrFailed)
 	}
 	s.p = p
-	s.loaded = ""
+	s.loaded, s.model = "", false
 	m.opt.Logf("speech: %s engine started", s.lang)
 	return p, nil
 }
@@ -433,7 +483,7 @@ func (m *Manager) forget(s *slot, p *proc) {
 	defer m.mu.Unlock()
 	if s.p == p {
 		s.p = nil
-		s.loaded = ""
+		s.loaded, s.model = "", false
 		if s.idle != nil {
 			s.idle.Stop()
 			s.idle = nil

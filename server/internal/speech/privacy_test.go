@@ -81,6 +81,15 @@ func TestTheTextLeavesNoTrace(t *testing.T) {
 	if !ValidKey(res.Key) || f.rows(t) != 1 {
 		t.Errorf("ja: %v, %d rows", res, f.rows(t))
 	}
+	// The recent-keys map remembers the request by an HMAC only.
+	if keys := f.svc.recent.keys(); len(keys) != 1 {
+		t.Errorf("ja: %d recent keys", len(keys))
+	}
+	for _, k := range f.svc.recent.keys() {
+		if len(k) != 32 || strings.Contains(k, "MARKER") || strings.Contains(k, "語") {
+			t.Errorf("a recent key is not an HMAC: %q", k)
+		}
+	}
 	// Chinese: Latin text cannot be read; a too long text; an unknown
 	// language; a busy and a failing engine are covered by their own tests.
 	for _, req := range []Request{

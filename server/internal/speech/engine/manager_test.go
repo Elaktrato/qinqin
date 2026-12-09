@@ -558,6 +558,63 @@ func TestBadRequestsAreRefusedHere(t *testing.T) {
 	}
 }
 
+// An njd that has to start the sidecar loads the dictionary alone, never
+// the model; the first synthesis loads the full pack, and an njd after it
+// uses that load. After the idle stop the next njd again loads only the
+// dictionary.
+func TestNJDLoadsTheDictionaryAlone(t *testing.T) {
+	logPath := filepath.Join(t.TempDir(), "fake.log")
+	m, logs := newTestManager(t, fake(t, "--log", logPath), Options{Idle: 500 * time.Millisecond})
+	pk := testPack(t, true)
+	ctx := context.Background()
+	for range 2 {
+		if _, err := m.NJD(ctx, "ja", pk, "学校"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	_, reqs := fakeLog(t, logPath)
+	if got := strings.Join(requestTypes(reqs), ","); got != "load,njd,njd" {
+		t.Fatalf("requests %s", got)
+	}
+	load := reqs[0]["load"].(map[string]any)
+	if load["dict"] != pk.Dir+"/naist-jdic" || load["model"] != nil || load["voices"] != nil || load["threads"] != nil {
+		t.Errorf("the njd's load %v", load)
+	}
+	if !strings.Contains(logs.String(), "ja engine loaded its dictionary alone") {
+		t.Errorf("log:\n%s", logs)
+	}
+
+	// A synthesis needs the model: the full pack is loaded into the same
+	// sidecar, and an njd after it is answered by that load.
+	if _, err := m.Synth(ctx, "ja", pk, "female", ids, 1); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := m.NJD(ctx, "ja", pk, "学校"); err != nil {
+		t.Fatal(err)
+	}
+	starts, reqs := fakeLog(t, logPath)
+	if got := strings.Join(requestTypes(reqs), ","); len(starts) != 1 || got != "load,njd,njd,load,synth,njd" {
+		t.Fatalf("%d starts, requests %s", len(starts), got)
+	}
+	full := reqs[3]["load"].(map[string]any)
+	if full["model"] != pk.Dir+"/model.onnx" || full["dict"] != pk.Dir+"/naist-jdic" {
+		t.Errorf("the synthesis's load %v", full)
+	}
+
+	// After the idle stop an njd starts a sidecar with the dictionary alone.
+	eventually(t, "the idle stop", 5*time.Second, func() bool { return !m.Running("ja") })
+	if _, err := m.NJD(ctx, "ja", pk, "学校"); err != nil {
+		t.Fatal(err)
+	}
+	starts, reqs = fakeLog(t, logPath)
+	if got := strings.Join(requestTypes(reqs), ","); len(starts) != 2 || got != "load,njd,njd,load,synth,njd,unload,load,njd" {
+		t.Fatalf("%d starts, requests %s", len(starts), got)
+	}
+	if again := reqs[7]["load"].(map[string]any); again["model"] != nil {
+		t.Errorf("the njd after the idle stop loaded the model: %v", again)
+	}
+}
+
 // A changed pack is loaded into the running sidecar (a load replaces).
 func TestAChangedPackIsLoadedAgain(t *testing.T) {
 	logPath := filepath.Join(t.TempDir(), "fake.log")

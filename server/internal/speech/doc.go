@@ -14,7 +14,10 @@
 // queue (one request per user in flight, 16 waiting server-wide, at most
 // 15 s), shares one synthesis with every concurrent request for the same
 // clip, runs the guard with one retry, trims, encodes and stores the WAV,
-// and evicts the least recently used clips above the cap.
+// and evicts the least recently used clips above the cap. A Japanese
+// request asked for recently skips the front end: an in-memory map from an
+// HMAC of its input to its clip key (recent.go) finds the clip while it is
+// cached, so a hit after the idle unload starts no sidecar.
 //
 // Privacy (review focus 4). The text and the reading travel only in the
 // request: no log line, row, metric or error carries them. The service logs

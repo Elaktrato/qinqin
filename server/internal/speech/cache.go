@@ -11,6 +11,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"qinqin/internal/dbx"
@@ -91,7 +92,13 @@ type Cache struct {
 	Now func() time.Time
 
 	mu sync.Mutex
+	// gen counts the Clears: the service's recent-keys map is emptied when
+	// it moves on.
+	gen atomic.Uint64
 }
+
+// generation is the number of Clears so far.
+func (c *Cache) generation() uint64 { return c.gen.Load() }
 
 // NewCache is the clip cache of dataDir with capBytes (0: the default).
 func NewCache(sqlDB *sql.DB, dataDir string, capBytes int64) *Cache {
@@ -311,9 +318,12 @@ func (c *Cache) Reconcile(ctx context.Context) (files, rows int, err error) {
 }
 
 // Clear empties the cache (Server admin → Speech → Empty cache): the files,
-// then the rows, while no clip is being stored.
+// then the rows, while no clip is being stored. The service's map of recent
+// Japanese keys is emptied with it (the generation moves on after the
+// rows are gone, even when emptying failed half-way).
 func (c *Cache) Clear(ctx context.Context) error {
 	c.mu.Lock()
 	defer c.mu.Unlock()
+	defer c.gen.Add(1)
 	return ClipTable{DB: c.DB, Dir: c.Dir}.Clear(ctx)
 }
