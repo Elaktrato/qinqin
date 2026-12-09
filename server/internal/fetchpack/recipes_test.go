@@ -16,10 +16,9 @@ import (
 
 // pendingLicences are the licence texts a recipe lists that are not
 // committed yet: without them that recipe refuses to install (ErrUnpinned).
-// The jpreprocess v0.17.0 LICENSE (BSD-3-Clause) was not available offline
-// when the recipes were written; commit it verbatim as
-// licences/JPREPROCESS-LICENSE.txt and empty this map.
-var pendingLicences = map[string][]string{"kokoro-ja": {"JPREPROCESS-LICENSE.txt"}}
+// Empty since the jpreprocess v0.17.0 LICENSE was committed verbatim
+// (2026-12-09); a recipe gaining a text adds it here until it is committed.
+var pendingLicences = map[string][]string{}
 
 // fetchContract is the recipe part of docs/contracts/speech/fetch.json.
 type fetchContract struct {
@@ -357,6 +356,12 @@ func TestLicenceTextsAreVerbatim(t *testing.T) {
 	}
 	if got := sum(apache); got != "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30" {
 		t.Errorf("Apache-2.0 text SHA-256 %s is not apache.org's LICENSE-2.0.txt", got)
+	}
+	// jpreprocess v0.17.0's LICENSE (BSD-3-Clause), from
+	// https://raw.githubusercontent.com/jpreprocess/jpreprocess/v0.17.0/LICENSE
+	jp, _ := licenceText("JPREPROCESS-LICENSE.txt")
+	if got := sum(jp); got != "f8767dd00ac8757073b3ebd9dc8bce90cad4b6a507b7ada33b7aa3448f1bf555" {
+		t.Errorf("jpreprocess LICENSE SHA-256 %s is not jpreprocess v0.17.0's LICENSE", got)
 	}
 	notice, _ := licenceText("NAIST-JDIC-NOTICE.txt")
 	if got := sum(notice); got != "f432d87128cdf954ebdb1419864af37436b0af6fe3d39d653c47f063a4f8fde1" {

@@ -1014,12 +1014,12 @@ B2 notes (2026-12-09):
   `NOTICE-naist-jdic.txt` and `ATTRIBUTION.md`, not under their `licences/` names and not as
   `LICENSES/kokoro-ja/…` (D6). The recipes have `notice: ""` (the contract's value), so no pack carries a separate
   `NOTICE.md`.
-- **Open:** jpreprocess's `LICENSE` at v0.17.0 is not in the cargo registry (the crates ship none) or the DL4
-  archive, so `JPREPROCESS-LICENSE.txt` is not committed. `kokoro-ja` lists it and refuses to install
-  (`ErrUnpinned`, nothing fetched) until the text is committed verbatim; the test's `pendingLicences` names it and
-  must be emptied then. `KOKORO-ATTRIBUTION.md` states the model-card credits (Koniwa CC BY 3.0, SIWIS CC BY 4.0,
-  LongMaoData, the synthetic-data note) without verbatim quotes, as the model cards are not available offline; F1
-  quotes them.
+- **Resolved (2026-12-09, owner-approved download):** jpreprocess's `LICENSE` at v0.17.0 is committed verbatim as
+  `licences/JPREPROCESS-LICENSE.txt` (SHA-256 `f8767dd0…f555`, pinned in `TestLicenceTextsAreVerbatim`), and
+  `pendingLicences` is empty, so `kokoro-ja` installs. The onnx-community model cards at the pinned commits carry only
+  `license: apache-2.0` and no credits; the credits live in the upstream `hexgrad/Kokoro-82M` and
+  `hexgrad/Kokoro-82M-v1.1-zh` cards, which F1 quotes after a separate download approval. Until then
+  `KOKORO-ATTRIBUTION.md` keeps its own wording of the recorded credits.
 - Maintainer-only tests: `QQ_CARGO_REGISTRY` (the naist-jdic notice byte-compare) and `QQ_NAIST_JDIC_TARBALL` (the
   real archive's hash and extraction); both passed on 2026-12-09. The Apache-2.0 text is compared with the
   repository's `apps/web/static/TESSERACT-APACHE-2.0.TXT` on every run.

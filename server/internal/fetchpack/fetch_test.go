@@ -101,7 +101,7 @@ func TestInstallImportsTheJapanesePack(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Install: %v", err)
 	}
-	if !strings.Contains(line, "16 files") {
+	if !strings.Contains(line, "17 files") {
 		t.Errorf("line = %q", line)
 	}
 	emptyDir(t, tmp)
@@ -124,7 +124,7 @@ func TestInstallImportsTheJapanesePack(t *testing.T) {
 	for _, x := range texts {
 		names = append(names, x.Name)
 	}
-	if strings.Join(names, ",") != "ATTRIBUTION.md,LICENSE,NOTICE-naist-jdic.txt" {
+	if strings.Join(names, ",") != "ATTRIBUTION.md,LICENSE,LICENSE-jpreprocess.txt,NOTICE-naist-jdic.txt" {
 		t.Errorf("stored licence texts = %v", names)
 	}
 }
@@ -388,12 +388,11 @@ func TestNothingIsFetchedForAnUnpinnedRecipe(t *testing.T) {
 		t.Errorf("%d requests for an unpinned recipe (%v)", len(u.requests()), err)
 	}
 	r = zhRecipe(u)
-	r.LicenceFiles = append(r.LicenceFiles, "JPREPROCESS-LICENSE.txt")
-	if len(pendingLicences) > 0 { // the text is not committed yet
-		fails(t, f, r, ErrUnpinned)
-		if len(u.requests()) != 0 {
-			t.Errorf("%d requests for a recipe without its licence text", len(u.requests()))
-		}
+	// A licence text that is not embedded is refused before any request.
+	r.LicenceFiles = append(r.LicenceFiles, "NOT-COMMITTED-LICENSE.txt")
+	fails(t, f, r, ErrRecipe)
+	if len(u.requests()) != 0 {
+		t.Errorf("%d requests for a recipe without its licence text", len(u.requests()))
 	}
 }
 

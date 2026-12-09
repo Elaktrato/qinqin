@@ -215,12 +215,11 @@ func dictArchive(body []byte) Archive {
 }
 
 // jaRecipe is a tiny Japanese recipe with the dictionary archive, served by
-// u. Its licence files leave out the jpreprocess LICENSE, whose text is not
-// committed yet (pendingLicences).
+// u, carrying the same licence texts as the real kokoro-ja recipe.
 func jaRecipe(t *testing.T, u *upstream) Recipe {
 	t.Helper()
 	r := Recipe{ID: "kokoro-ja", Type: pack.TypeSpeech, Language: "ja", Name: "Kokoro Japanese voice", Version: "1.0-test",
-		License: "Apache-2.0 AND BSD-3-Clause", Attribution: "test", LicenceFiles: []string{"APACHE-2.0.txt", "NAIST-JDIC-NOTICE.txt", "KOKORO-ATTRIBUTION.md"}}
+		License: "Apache-2.0 AND BSD-3-Clause", Attribution: "test", LicenceFiles: []string{"APACHE-2.0.txt", "JPREPROCESS-LICENSE.txt", "NAIST-JDIC-NOTICE.txt", "KOKORO-ATTRIBUTION.md"}}
 	for _, f := range []struct{ name, role, voice, path, body string }{
 		{"model_quantized.onnx", "model", "", "onnx/model_quantized.onnx", "not a ja model"},
 		{"jf_alpha.bin", "voice", "female", "voices/jf_alpha.bin", "female ja voice"},
