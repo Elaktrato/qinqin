@@ -69,6 +69,13 @@ The tests read the fixtures from `../docs/contracts/speech/`, so they run in a c
 
 ## Licence
 
-MIT (this directory's `LICENSE`). The dependencies are listed by `cargo tree`; their licences are checked by
-`scripts/check-licences.mjs` (task B2). jpreprocess and naist-jdic are BSD-3-Clause; ONNX Runtime is MIT; `ort` is
-MIT OR Apache-2.0.
+MIT (this directory's `LICENSE`). The crates, their licences and their licence texts are in
+[`THIRD-PARTY.md`](THIRD-PARTY.md), generated from `Cargo.lock` by `node scripts/speech-third-party.mjs` (`--check` fails
+when it is stale). Their licences are checked against `LICENSING.md` by
+`cargo metadata --locked --format-version 1 | node scripts/check-licences.mjs cargo -`. Both run in the
+`speech-engine` workflow. jpreprocess and naist-jdic are BSD-3-Clause; ONNX Runtime is MIT; `ort` is MIT OR
+Apache-2.0.
+
+With rustup, `rust-toolchain.toml` makes cargo inside this directory install the pinned toolchain and its components
+(rustfmt, clippy) if they are missing, which downloads them. Set `RUSTUP_TOOLCHAIN` to an installed toolchain to avoid
+that.
