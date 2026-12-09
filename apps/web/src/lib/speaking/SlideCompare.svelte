@@ -481,7 +481,7 @@
 		width: 0.375rem;
 		height: 0.75rem;
 		margin-inline-end: var(--space-1);
-		border: 1.5px solid currentColor;
+		border: var(--outline-width) solid currentColor;
 		border-radius: 999px;
 		vertical-align: -0.05em;
 	}
