@@ -68,8 +68,10 @@ server**:
 
 - Go 1.27 stdlib (`archive/tar`, `compress/gzip`, `crypto/hmac`, `os/exec`), netguard, the existing ratelimit
   package, modernc SQLite.
-- Rust 1.100.1 (pinned by `speech-engine/rust-toolchain.toml`, musl target in the Docker stage, linked dynamically
-  against musl: `-C target-feature=-crt-static`, since a static musl binary cannot dlopen): jpreprocess 0.17.0
+- Rust 1.100.1 (Alpine 3.25's `rust`/`cargo` packages in the Docker stage and CI, owner decision 2026-12-09;
+  `speech-engine/rust-toolchain.toml` pins local builds; linked dynamically against musl, which is Alpine's default,
+  and `.cargo/config.toml` still sets `-C target-feature=-crt-static` for rustup's musl target, since a static musl
+  binary cannot dlopen): jpreprocess 0.17.0
   (BSD-3-Clause, feature `tokenizer`) and its crate tree (S1: 129 crates; MIT/Apache-2.0, `Unicode-3.0` alone in 18,
   ISC in `libloading`, Unlicense, Zlib and BSL-1.0 as options, BSD-3-Clause), and `ort` **`=2.0.0-rc.15`** (MIT OR
   Apache-2.0, `default-features = false`, features `load-dynamic`, `std`, **`api-30`**), paired by S1 with Alpine's
@@ -114,8 +116,8 @@ Worktree `<wt>` = the executing session's worktree. The ledger (gitignored) is
 1. **Yes:** the natural voice reads every play button (task E3 runs).
 2. **Yes, conditionally:** the image includes the engine by default (`WITH_SPEECH=1`) if S1 measures ≤ 60 MB and the
    vulnerability scan finds no unfixed HIGH/CRITICAL issue. S1 measured **≈ 57.7 MB** in the published image (see S1
-   results); the scan is **not yet conclusive** (the local Trivy database has no Alpine 3.25 data), so the default is
-   settled by a scan with a current database (CI `security.yml` on the B3 image, or an approved local database update).
+   results). **Scan gate (owner, 2026-12-09):** CI's `security.yml` scan of the image built in B3 decides. Any unfixed
+   HIGH/CRITICAL finding keeps `WITH_SPEECH` default off until it is fixed. There is no local Trivy database update.
 3. **Order on every platform:** clip → AI voice → server natural voice → Android device audio → none.
 
 The questions as they were put, with the recommendations the owner accepted:
@@ -186,22 +188,27 @@ Why the sidecar:
 - **The dictionary** is read natively from the pack's directory (`SystemDictionaryConfig::File`), so no wasm and no
   bytes-ABI are needed.
 
-**Rust toolchain in builds:** the Docker stage `speech` is `FROM rust:<ver>-alpine@sha256:<digest>`, runs
-`apk add onnxruntime-dev` only to check the headers and the version, and builds with `cargo build --locked --release`.
+**Rust toolchain in builds (decided by the owner 2026-12-09, option a below):** the Docker stage `speech` is
+`FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc` (the runtime's own pinned
+base), runs `apk add --no-cache rust cargo onnxruntime-dev` (Alpine's Rust **1.100.1-r0**; `onnxruntime-dev` checks the
+headers and the version, 1.30.0), and builds with `cargo build --locked --release`. Alpine's `cargo` has no rustup, so
+`speech-engine/rust-toolchain.toml` only pins local developer builds; the stage checks `rustc --version` reports
+1.100.1.
 
-> **S1 correction (2026-12-09):** there is **no `rust:*-alpine3.25` image** yet (newest: `rust:1.100.1-alpine3.24`
+> **S1 correction (2026-12-09; decided by the owner the same day: option a):** there is **no `rust:*-alpine3.25` image** yet (newest: `rust:1.100.1-alpine3.24`
 > `@sha256:18f976945a72e7862f00f6aa3b3c96e4abb0db4316dbb098498b0eb1b936c915`), and Alpine 3.24's `onnxruntime-dev` is
 > 1.24.4, not the runtime's 1.30.0, so a headers check there checks the wrong version. S1 built in the 3.24 rust image
 > (with `-crt-static` off) and the binary ran on Alpine 3.25 against ORT 1.30. Two ways for B3:
 > (a) `FROM alpine:3.25@sha256:6944…78bc` (the runtime's own pinned base) + `apk add rust cargo onnxruntime-dev`
 > (Alpine 3.25 packages Rust **1.100.1-r0**, Apache-2.0 OR MIT; headers match 1.30; dynamic musl by default); or
 > (b) the 3.24 rust image pinned by digest, without the headers check, the version check moved to the run-time `hello`.
-> **Recommended: (a)** (one base, one Alpine release, Dependabot already tracks it). DL1 then is that base plus
-> Alpine's `rust`/`cargo` packages instead of the rust image; the owner confirms before B3.
+> **Decided: (a)** (one base, one Alpine release, Dependabot already tracks it). DL1 is that base plus Alpine's
+> `rust`/`cargo` packages instead of the rust image.
 > The binary dlopens `/usr/lib/libonnxruntime.so.1` (the runtime package has no unversioned `.so`; that symlink is in
 > `-dev`), so `ORT_DYLIB_PATH` defaults to that path.
 > The session is created with `GraphOptimizationLevel::Level3`, never ORT's default `All`: with `All`,
-> `model_q8f16.onnx` segfaults in session creation on Alpine's ORT 1.30 (S1, reproducible at 1 and 2 threads).
+> `model_q8f16.onnx` segfaults in session creation on Alpine's ORT 1.30 (S1, reproducible at 1 and 2 threads). The
+> chosen int8 model works with either level; Level3 stays pinned as the safe setting.
 The final stage installs `onnxruntime` (run time) and copies the binary. For non-Docker installs, `make speech-engine`
 needs Rust and a system onnxruntime (documented). The CI workflow `speech-engine.yml` builds and tests inside the same
 Alpine image.
@@ -227,13 +234,11 @@ Alpine image.
   `QINQIN_PACK_FETCH=off` hides Available to install.
 - **Sources (unchanged from revision 1, re-checked 2026-12-09):**
   - **Japanese:** onnx-community `Kokoro-82M-v1.0-ONNX` at commit `1939ad2a8e416c0acfeecc08a694d14ef25f2231`
-    (Apache-2.0), with voices `jf_alpha`/`jm_kumo` and `tokenizer.json`. The model variant is decided by S1 for
-    **native CPU** onnxruntime: `model_quantized.onnx` (int8, 92 MB, the CPU-friendly default candidate),
-    `model_q8f16.onnx` (86 MB; it gave all-NaN output for some inputs on one-thread wasm in the spike) or `model.onnx`
-    (fp32, 326 MB; the best quality and the slowest). The server's disk counts less than a browser download did.
+    (Apache-2.0), with voices `jf_alpha`/`jm_kumo` and `tokenizer.json`. **Model (owner, 2026-12-09):**
+    `onnx/model_quantized.onnx` (int8, 92 MB). The q8f16 and fp32 variants are dropped.
   - **Chinese:** onnx-community `Kokoro-82M-v1.1-zh-ONNX` at commit `6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3`
-    (licence metadata `apache-2.0`): `onnx/model_quantized.onnx` (int8, 127 MB) or `model.onnx` (fp32, 339 MB) per
-    S1, voices `zf_001`/`zm_010` as separate files, and `tokenizer.json`. This is the official conversion instead of
+    (licence metadata `apache-2.0`): **`onnx/model_quantized.onnx` (int8, 127 MB; owner, 2026-12-09; fp32 dropped)**,
+    voices `zf_001`/`zm_010` as separate files, and `tokenizer.json`. This is the official conversion instead of
     sherpa's repack: nothing is sliced out of a `voices.bin`, and no tarball carries GPL espeak-ng-data. The sherpa
     `kokoro-int8-multi-lang-v1_1` stays rejected (GPL espeak-ng-data in its tarball, an unknown `lexicon-zh.txt`, a
     repack).
@@ -422,20 +427,17 @@ Alpine image.
 Checked on 2026-12-09 against the Hugging Face API (LFS SHA-256s). The spike's local `model_q8f16.onnx`,
 `jf_alpha.bin`, `jm_kumo.bin` and v1.0 `tokenizer.json` were hashed and match. **S1 (2026-12-09) downloaded DL4, DL5,
 DL6 and DL8 at the pinned URLs: every byte count and SHA-256 below matches, and the former "first fetch" values are
-filled in.** The model rows that S1 does not choose are dropped; **S1 has not chosen yet** (the int8 and q8f16 models
-miss the speed rule and the fp32 test needs DL7, see S1 results), so all candidate rows stay.
+filled in.** The owner chose the int8 `model_quantized.onnx` for both languages on 2026-12-09, so the q8f16 and fp32
+candidate rows are dropped.
 
 | Pack | File | URL (prefix `https://huggingface.co/`) | Bytes | SHA-256 |
 | --- | --- | --- | --- | --- |
-| kokoro-ja | model int8 (candidate) | `onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/onnx/model_quantized.onnx` | 92,361,116 | `fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478` |
-| kokoro-ja | model q8f16 (candidate) | `…/onnx/model_q8f16.onnx` | 86,033,585 | `04c658aec1b6008857c2ad10f8c589d4180d0ec427e7e6118ceb487e215c3cd0` |
-| kokoro-ja | model fp32 (candidate) | `…/onnx/model.onnx` | 325,532,232 | `8fbea51ea711f2af382e88c833d9e288c6dc82ce5e98421ea61c058ce21a34cb` |
+| kokoro-ja | model (int8) | `onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/onnx/model_quantized.onnx` | 92,361,116 | `fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478` |
 | kokoro-ja | voice jf_alpha | `…/voices/jf_alpha.bin` | 522,240 | `56b479360aad9f367aeb8cef908f9201cf48b4555e488c5f4590c9dfcd978bb6` |
 | kokoro-ja | voice jm_kumo | `…/voices/jm_kumo.bin` | 522,240 | `09e959d239724c734d65661f06f14cdabcddfd476bfaaad905a937099ae9e64f` |
 | kokoro-ja | tokenizer | `…/tokenizer.json` | 3,497 | `77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34` (confirmed at the pinned commit, DL8) |
 | kokoro-ja | G2P dictionary | `https://github.com/jpreprocess/jpreprocess/releases/download/v0.17.0/naist-jdic-jpreprocess.tar.gz` | 16,484,063 | `d4eeca55d17830325c8d837f12dd003c60d9ccc2ed89dabbbe6fb02c1e275a74` (members below) |
-| kokoro-zh | model int8 (candidate) | `onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3/onnx/model_quantized.onnx` | 127,356,597 | `a39469be791eeaa3089c1ed5e58b8731d1f2462ea0e7dae2bc44388e58f973d8` |
-| kokoro-zh | model fp32 (candidate) | `…/onnx/model.onnx` | 339,369,442 | `94b973941b1852754f979be5d5e20be666d5c81d9bb886b88ae1dc85c9b895ca` |
+| kokoro-zh | model (int8) | `onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3/onnx/model_quantized.onnx` | 127,356,597 | `a39469be791eeaa3089c1ed5e58b8731d1f2462ea0e7dae2bc44388e58f973d8` |
 | kokoro-zh | voice zf_001 | `…/voices/zf_001.bin` | 522,240 | `0a89ec12bb93fb9c74077924daf02568baad64e1f869389f5aaee01a386035f8` |
 | kokoro-zh | voice zm_010 | `…/voices/zm_010.bin` | 522,240 | `73b088f7e0dc47adca4d6a642ee68843df90ff56ec2800c29d96609989d6de0a` |
 | kokoro-zh | tokenizer | `…/tokenizer.json` | 4,944 | `5715a60b09d5e4b9074435d68c6ccd5675b9d48b220e109fdea3cda681e23d15` (git blob `247f772cbeee4f318601334cccf0c15b92914bfc`, checked) |
@@ -463,20 +465,20 @@ maintainer's machine and writes nothing):
   `jpreprocess-naist-jdic-0.17.0/NOTICE.txt`);
 - `KOKORO-ATTRIBUTION.md`, written by us, quoting the model cards: Koniwa CC BY 3.0, SIWIS CC BY 4.0, LongMaoData.
 
-**Server disk:** kokoro-ja is about 138 MB with the int8 model (372 MB with fp32); kokoro-zh is about 128 MB with
-int8 (340 MB with fp32). Add the clip cache (500 MB cap by default).
+**Server disk:** kokoro-ja is about 138 MB and kokoro-zh about 128 MB (int8). Add the clip cache (500 MB cap by
+default).
 
 ## Downloads that need approval (owner, one by one)
 
 | Id | What | Source | Size | Needed by |
 | --- | --- | --- | --- | --- |
-| DL1 | `rust:<ver>-alpine` base image, pinned by digest | Docker Hub | about 300 MB | S1, B1–B3 (local container builds; CI pulls its own) |
+| DL1 | S1: `rust:1.100.1-alpine3.24` pinned by digest (done). From B1 on (owner, 2026-12-09, option a): the runtime's pinned `alpine:3.25` base plus Alpine's `rust`/`cargo` 1.100.1-r0 packages | Docker Hub; Alpine main/community repository (via `apk`) | about 8 MB + about 250 MB of packages | S1, B1–B3 (local container builds; CI pulls its own) |
 | DL2 | Alpine packages `onnxruntime`, `onnxruntime-dev` and their dependencies | Alpine community repository (via `apk` in the container) | about 30–60 MB | S1, B3 |
 | DL3 | crates.io sources for `speech-engine` (jpreprocess tree, `ort`, `ort-sys`, serde) via `cargo fetch --locked` | crates.io | about 40 MB (jpreprocess's tree is mostly in the local registry already) | S1, B1 |
 | DL4 | `naist-jdic-jpreprocess.tar.gz` | GitHub jpreprocess release v0.17.0 | 15.7 MB | S1, B2 (CI cache), C2 (recording the SHA-256) |
 | DL5 | Kokoro v1.0 `model_quantized.onnx` (q8f16 and both ja voices are already in the spike) | onnx-community/Kokoro-82M-v1.0-ONNX @1939ad2a | 92.4 MB | S1 |
 | DL6 | Kokoro v1.1-zh `model_quantized.onnx`, `tokenizer.json`, `voices/zf_001.bin`, `voices/zm_010.bin` | onnx-community/Kokoro-82M-v1.1-zh-ONNX @6cc0f0d2 | 127.4 MB + 1 MB + 5 KB | S1 |
-| DL7 | **Conditional:** the fp32 `model.onnx` for ja and/or zh, only if S1's int8 results sound clearly worse or fail the NaN rule | same repositories | 325.5 MB / 339.4 MB | S1 |
+| DL7 | ~~The fp32 `model.onnx` for ja and/or zh~~ **Not needed** (owner, 2026-12-09: int8 for both languages) | — | — | — |
 | DL8 | v1.0 `tokenizer.json` at the pinned commit (the hash check) | onnx-community/Kokoro-82M-v1.0-ONNX @1939ad2a | 3.5 KB | C2 |
 | DL9 | The real-app check: the server fetches both packs on a scratch instance | the sources above, through the server | about 270 MB (int8) | F4 |
 
@@ -493,7 +495,9 @@ SHA-256). No model file is ever downloaded in CI.
   - Run `-race` on `./internal/fetchpack` and `./internal/speech/...` (the process manager, the queue, the cache).
   - Run one full `./...` before the last commit of phase C.
   - Always `CGO_ENABLED=0`: a test asserts the server builds that way (D1).
-- **Rust [RUST][DOCKER]:** `docker run --rm -v <wt>/speech-engine:/src -w /src rust:<ver>-alpine@<digest> sh -c 'apk add --no-cache onnxruntime onnxruntime-dev && cargo fmt --check && cargo clippy --locked -- -D warnings && cargo test --locked && cargo build --locked --release'`.
+- **Rust [RUST][DOCKER]:** `docker run --rm -v <wt>/speech-engine:/src -w /src alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc sh -c 'apk add --no-cache rust cargo rustfmt cargo-clippy onnxruntime onnxruntime-dev && cargo fmt --check && cargo clippy --locked -- -D warnings && cargo test --locked && cargo build --locked --release'`
+  (the runtime's own base with Alpine's Rust 1.100.1 packages, owner decision 2026-12-09; check the exact Alpine
+  package names for `rustfmt`/`clippy` at B1 and fix this line if they differ).
   Outside the container, `cargo fmt --check` and `cargo clippy` also run with the local toolchain.
 - **Web:** `npm --prefix <wt>/apps/web ci` once. Per web task, `run check`, `test` and `run build`; read the exit
   codes, never `| tail`. Run the full vitest with Node 26
@@ -608,11 +612,12 @@ SHA-256). No model file is ever downloaded in CI.
   - zh: confirm the input names `input_ids`/`style`/`speed`, and that the vocab of `tokenizer.json` matches sherpa's
     `tokens.txt` for the spike's tokens;
   - only if an int8 model fails the rule below or sounds clearly worse, request DL7 and test fp32.
-- [ ] Decision rule:
-  1. Pick the smallest model with zero failures left after the retry, at most 2 % that needed the retry, and a
-     real-time factor ≤ 0.5 at 2 threads on the dev machine.
-  2. Quality breaks ties in favour of the larger model only if the owner hears the difference (samples left in the
-     scratchpad for the owner).
+- [x] Decision rule (as amended by the owner, 2026-12-09):
+  1. Pick the smallest model with zero failures left after the retry and at most 2 % that needed the retry. The
+     former speed rule (RTF ≤ 0.5 at 2 threads) is replaced: the owner accepts int8's RTF ≈ 0.76 at 2 threads, since
+     clips are cached and the wait is first-play only.
+  2. **Result: int8 `model_quantized.onnx` for ja (v1.0 @1939ad2a) and zh (v1.1-zh @6cc0f0d2).** q8f16 and fp32 are
+     dropped; DL7 is not needed. The session keeps `GraphOptimizationLevel::Level3`.
 - [ ] Image cost: build the current image, and the image with `apk add onnxruntime` plus the prototype binary.
   Record the size difference, `apk info -R onnxruntime` (the dependency tree) with the licence of every package
   (`apk info -a`), and a Trivy run on that image (HIGH/CRITICAL with a fix).
@@ -624,9 +629,10 @@ SHA-256). No model file is ever downloaded in CI.
 
 #### S1 results (2026-12-09; details and raw numbers in the ledger)
 
-**Status: partly done, stopped at the model choice.** Every int8/q8f16 run misses the speed rule, so decision rule 1
-calls for the fp32 test (DL7), which is not approved. The pairing, dictionary, image-cost and licence parts are done;
-the Trivy result is inconclusive.
+**Status: done (model, scan gate and build base decided by the owner, 2026-12-09).** Every int8/q8f16 run missed the
+original speed rule; the owner replaced it and chose int8 for both languages (see the decision rule above). The
+pairing, dictionary, image-cost and licence parts are done; the local Trivy result was inconclusive and CI's scan of
+the B3 image is the gate.
 
 - **Base and pairing.** Alpine 3.25.0 has `onnxruntime` 1.30.0-r0. Pair: `ort =2.0.0-rc.15` with `api-30`
   (`api-31` refuses 1.30, verified). No `rust:*-alpine3.25` image exists; see the S1 correction under D1.
@@ -647,8 +653,8 @@ the Trivy result is inconclusive.
 
   - **NaN rule: passes.** There were 0 all-NaN, partly non-finite or near-silent outputs in 5,100 syntheses (the
     spike's NaN was a one-thread wasm effect). No retry was needed.
-  - **Speed rule: fails.** The best RTF at 2 threads is 0.76, against the limit of 0.5. On this machine, 4 threads are
-    slower than 2.
+  - **Speed rule: failed as written** (best RTF at 2 threads 0.76, against the limit of 0.5; 4 threads are slower
+    than 2 on this machine). **The owner accepted RTF ≈ 0.76 at 2 threads (2026-12-09)** and replaced the rule.
   - `model_q8f16` with ORT's default optimization level (`All`) segfaults when the session is created. Level 3 is
     safe, and the sidecar pins it.
 - **zh model.** The inputs are `input_ids`/`style`/`speed`, and the outputs `waveform`/`duration`. The vocab of
@@ -672,13 +678,13 @@ the Trivy result is inconclusive.
     with a line in `LICENSING.md`.
 - **Trivy (0.77.0, offline): 0 HIGH/CRITICAL, but inconclusive.** The newest local database (2026-11-24) has no
   Alpine 3.25 data. A current database is a download outside DL1–DL9, so the check falls to CI's `security.yml` on
-  the B3 image, or to an approved local update.
-- **Open for the owner.**
-  1. Approve DL7 (fp32, 325.5 MB ja / 339.4 MB zh) to finish the model choice. Or relax the RTF limit: int8 makes a
-     one-second word in about 0.75 s and has no failures, and the rule's 0.5 may simply be strict for a 4-vCPU WSL
-     laptop.
-  2. Approve a Trivy database update, or accept CI's scan as the gate for open question 2.
-  3. Confirm the B3 build base (D1 correction, option a).
+  the B3 image (owner decision below).
+- **Formerly open for the owner, all decided on 2026-12-09:**
+  1. Model: **int8 `model_quantized.onnx` for ja and zh**; RTF ≈ 0.76 at 2 threads accepted (cached clips make the
+     wait first-play only). DL7 is not needed; q8f16 and fp32 are dropped.
+  2. Scan gate: **CI's `security.yml` scan of the B3 image decides** open question 2; any unfixed HIGH/CRITICAL keeps
+     `WITH_SPEECH` default off until fixed. No local Trivy database update.
+  3. B3 build base: **option a** (the runtime's pinned `alpine:3.25` with Alpine's `rust`/`cargo` 1.100.1).
 
 ---
 
@@ -806,7 +812,8 @@ the Trivy result is inconclusive.
   sidecar's crates).
 
 - [ ] The workflow runs on PRs touching `speech-engine/**`, the workflow, the Dockerfile or `check-licences`, and
-  weekly. It runs in the pinned `rust:<ver>-alpine` container: `apk add onnxruntime onnxruntime-dev`, then
+  weekly. It runs in the pinned `alpine:3.25@sha256:6944…78bc` container (the runtime's base, as in the Dockerfile):
+  `apk add rust cargo onnxruntime onnxruntime-dev` (plus `jq`, `nodejs` and whatever else the steps need), then
   `cargo fetch --locked`, then fetches DL4 and checks its SHA-256 against `server/internal/fetchpack/recipes.json`
   (read with `jq`: one source of truth), then `cargo test --locked` with `QQ_NAIST_JDIC_DIR`, then
   `cargo build --locked --release`, then `cargo metadata | node scripts/check-licences.mjs cargo -`, then
@@ -822,13 +829,16 @@ the Trivy result is inconclusive.
 **Files:** modify `Dockerfile`, `scripts/dockerfile.test.mjs`, `.dockerignore`, `.gitignore`, `Makefile` (target
 `speech-engine`), `docs/wiki/Development.md` (the stages list).
 
-- [ ] The new stage `speech`: `FROM rust:<ver>-alpine@sha256:<digest>`, then `apk add onnxruntime-dev`, then
+- [ ] The new stage `speech`: `FROM alpine:3.25@sha256:<the runtime's digest>` (option a, owner 2026-12-09), then
+  `apk add --no-cache rust cargo onnxruntime-dev` (check `rustc --version` is 1.100.1), then
   `COPY speech-engine`, then `cargo build --locked --release`, then copy the binary to `/out/qinqin-speech`, plus
   `THIRD-PARTY.md` and the crate licences to `/out/licenses/`.
-- [ ] The final stage with `ARG WITH_SPEECH` (default per open question 2): `apk add --no-cache onnxruntime`, the
+- [ ] The final stage with `ARG WITH_SPEECH` (default per open question 2: on only once CI's `security.yml` scan of
+  this image shows no unfixed HIGH/CRITICAL; until then off): `apk add --no-cache onnxruntime`, the
   binary copied to `/usr/libexec/qinqin/qinqin-speech`, and the licences to `/usr/share/licenses/qinqin-speech/`.
   `WITH_SPEECH=0` installs neither.
-- [ ] `dockerfile.test.mjs`: the base pinned by digest; `--locked`; `WITH_SPEECH` and its default; the Go build still
+- [ ] `dockerfile.test.mjs`: the base pinned by digest (the same `alpine:3.25` digest as the runtime; no `rust:*`
+  image); `--locked`; `WITH_SPEECH` and its default; the Go build still
   `CGO_ENABLED=0`; no `download-binaries`; no `plugins/data-speech` copied.
 - [ ] Locally: build with `WITH_SPEECH=0` and with `WITH_SPEECH=1`. `docker run --rm --entrypoint /usr/libexec/qinqin/qinqin-speech <img> --version`
   prints the hello JSON. Record the size difference, which should equal S1's.
@@ -1214,7 +1224,7 @@ cutlet, jpreprocess, naist-jdic, onnxruntime, ort), `page.dom.test.ts`, the i18n
 ## Risks and notes for the owner
 
 - **Quality:** `docs/sources.md` graded Kokoro's Mandarin D and its Japanese C. The owner's decision accepts them for
-  the comparison. S1 leaves samples for listening, and fp32 models are an option at a server-disk cost only.
+  the comparison. The owner chose the int8 models (2026-12-09); S1 left samples for listening.
 - **Server load:** about 0.3–0.4 GB of memory per loaded language (S1, int8) and roughly a second of CPU per new
   word. The queue, the
   per-user limits, the idle unload and the shared cache keep it bounded. Small servers can leave the packs
