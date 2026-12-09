@@ -1,0 +1,34 @@
+qinqin speech front ends (server/internal/speech/frontend)
+
+This folder is not under qinqin's MIT licence. ja.go, zh.go and zhmap.go are
+ported from misaki and are licensed under the Apache License, Version 2.0
+(LICENSE-misaki in this folder). sandhi.go is qinqin's own code (MIT), a port
+of apps/web/src/lib/exercises/toneSandhi.ts.
+
+misaki
+  https://github.com/hexgrad/misaki
+  Copyright hexgrad. Licensed under the Apache License, Version 2.0.
+  Ported: misaki/ja.py and misaki/cutlet.py (the default Japanese path) and
+  misaki/zh_frontend.py (ZH_MAP and the initial/final rules), at commit
+  d67010ea49951087bd93e86a24f48f877edb2425 (2025-03-18).
+  Changed: rewritten in Go; Japanese reads jpreprocess NJD lines instead of
+  MeCab/UniDic and leaves out ja_words.txt; Chinese takes its pinyin from the
+  reading (or the server's dictionaries) instead of pypinyin and jieba, uses
+  qinqin's tone sandhi, and maps only the punctuation of
+  docs/contracts/speech/zh-g2p.json.
+
+PaddleSpeech
+  https://github.com/PaddlePaddle/PaddleSpeech
+  misaki's zh_frontend.py is adapted from
+  paddlespeech/t2s/frontend/zh_frontend.py.
+  Copyright (c) 2021 PaddlePaddle Authors. All Rights Reserved.
+  Licensed under the Apache License, Version 2.0.
+
+cutlet
+  https://github.com/polm/cutlet
+  misaki's cutlet.py is adapted from cutlet, MIT licence, by Paul O'Leary
+  McCann.
+
+The NJD lines the Japanese front end reads come from jpreprocess (BSD-3-Clause)
+with the naist-jdic dictionary (NAIST, BSD-3-Clause style), run by the
+qinqin-speech sidecar; their notices ship with the kokoro-ja speech pack.

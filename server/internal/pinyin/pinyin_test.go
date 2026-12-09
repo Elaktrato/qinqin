@@ -119,6 +119,8 @@ func TestToNumbered(t *testing.T) {
 		{"ni3hao3", "ni3 hao3"},
 		{"jǜ", "ju4"},
 		{"xv2", "xu2"},
+		{"zhǎnlǎnguǎn", "zhan3 lan3 guan3"}, // never a bare uan inside a run
+		{"tiānān", "tian1 an1"},
 	}
 	for _, c := range cases {
 		got, err := ToNumbered(c.in)
