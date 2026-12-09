@@ -1,0 +1,142 @@
+name: speech-engine
+
+# The speech sidecar (speech-engine/, the natural voice): format, lint, test, build, and the licences of its crates.
+# It runs in the image's own runtime base, the digest-pinned alpine:3.25 of the Dockerfile, with Alpine's Rust
+# (rust/cargo 1.100.1) and ONNX Runtime (1.30) packages: the same toolchain and library the image builds and runs with
+# (plan 2026-12-09-kokoro-speech-pack, D1 option a; there is no rust:*-alpine3.25 image). Alpine's cargo has no
+# rustup, so speech-engine/rust-toolchain.toml does not apply here; the job checks `rustc --version` instead.
+# Downloads: Alpine packages, the crates of Cargo.lock (cargo fetch --locked) and the naist-jdic dictionary of the
+# kokoro-ja pack (pinned by size and SHA-256, cached by its hash) for the njd tests. No model file is downloaded:
+# the synth test with a real model runs only where QQ_KOKORO_DIR is set (a maintainer's machine).
+
+on:
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - "speech-engine/**"
+      - "docs/contracts/speech/**"
+      - ".github/workflows/speech-engine.yml"
+      - "Dockerfile"
+      - "scripts/check-licences.mjs"
+      - "scripts/speech-third-party.mjs"
+  push:
+    branches: [main, develop]
+    paths:
+      - "speech-engine/**"
+      - "docs/contracts/speech/**"
+      - ".github/workflows/speech-engine.yml"
+      - "Dockerfile"
+      - "scripts/check-licences.mjs"
+      - "scripts/speech-third-party.mjs"
+  # Weekly: a new Alpine package or an index change shows up without a commit.
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: speech-engine-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  speech-engine:
+    name: speech-engine (alpine 3.25, rust 1.100.1, onnxruntime 1.30)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    container:
+      # The Dockerfile's runtime base (scripts/workflows.test.mjs keeps the two equal); Dependabot updates both.
+      image: alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+    defaults:
+      run:
+        shell: sh
+    env:
+      CARGO_HOME: /cargo-home
+      CARGO_TERM_COLOR: never
+      # DL4: the naist-jdic dictionary of the kokoro-ja pack (jpreprocess v0.17.0 release). Task C2 moves these
+      # values into server/internal/fetchpack/recipes.json and this job reads them from there with jq (one source of
+      # truth); until then they are pinned here, as in the plan's "Pinned upstream inputs".
+      NAIST_JDIC_URL: https://github.com/jpreprocess/jpreprocess/releases/download/v0.17.0/naist-jdic-jpreprocess.tar.gz
+      NAIST_JDIC_BYTES: "16484063"
+      NAIST_JDIC_SHA256: d4eeca55d17830325c8d837f12dd003c60d9ccc2ed89dabbbe6fb02c1e275a74
+      NAIST_JDIC_CACHE: /naist-jdic-cache
+    steps:
+      # Before checkout: git for actions/checkout, GNU tar and zstd for actions/cache (busybox tar cannot restore).
+      - name: Alpine packages
+        run: |
+          apk add --no-cache rust cargo rustfmt rust-clippy onnxruntime onnxruntime-dev nodejs curl git tar zstd
+          rustc --version
+          cargo --version
+          node --version
+          rustc --version | grep -q '^rustc 1\.100\.1 ' || { echo "expected Alpine's rustc 1.100.1"; exit 1; }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Cache the cargo registry
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            /cargo-home/registry/index
+            /cargo-home/registry/cache
+          key: speech-cargo-${{ hashFiles('speech-engine/Cargo.lock') }}
+          restore-keys: speech-cargo-
+      - name: Cache the naist-jdic dictionary (by its SHA-256)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /naist-jdic-cache
+          key: naist-jdic-${{ env.NAIST_JDIC_SHA256 }}
+      - name: Fetch the crates (Cargo.lock)
+        working-directory: speech-engine
+        run: cargo fetch --locked
+      # Fetched only when the cache has no copy; checked by size and SHA-256 either way, then unpacked for the tests.
+      - name: The naist-jdic dictionary (DL4)
+        run: |
+          set -eu
+          archive="$NAIST_JDIC_CACHE/naist-jdic-jpreprocess.tar.gz"
+          mkdir -p "$NAIST_JDIC_CACHE"
+          if [ ! -f "$archive" ]; then
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+              --max-filesize "$NAIST_JDIC_BYTES" --output "$archive.tmp" "$NAIST_JDIC_URL"
+            mv "$archive.tmp" "$archive"
+          fi
+          size="$(wc -c < "$archive" | tr -d ' ')"
+          [ "$size" = "$NAIST_JDIC_BYTES" ] || { echo "naist-jdic: $size bytes, expected $NAIST_JDIC_BYTES"; rm -f "$archive"; exit 1; }
+          echo "$NAIST_JDIC_SHA256  $archive" | sha256sum -c - || { rm -f "$archive"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/dict"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/dict"
+          ls -l "$RUNNER_TEMP/dict/naist-jdic"
+      - name: Format
+        working-directory: speech-engine
+        run: cargo fmt --check
+      - name: Lint (clippy)
+        working-directory: speech-engine
+        run: cargo clippy --locked --all-targets -- -D warnings
+      # The njd tests skip themselves without QQ_NAIST_JDIC_DIR; here they must run, so a skip fails the step.
+      - name: Tests (njd with the dictionary)
+        working-directory: speech-engine
+        run: |
+          set -eu
+          export QQ_NAIST_JDIC_DIR="$RUNNER_TEMP/dict/naist-jdic"
+          log="$RUNNER_TEMP/cargo-test.log"
+          if ! cargo test --locked -- --nocapture > "$log" 2>&1; then cat "$log"; exit 1; fi
+          cat "$log"
+          if grep -q 'skipped: QQ_NAIST_JDIC_DIR' "$log"; then echo "the njd tests were skipped"; exit 1; fi
+      - name: Release build
+        working-directory: speech-engine
+        run: |
+          set -eu
+          cargo build --locked --release
+          ls -l target/release/qinqin-speech
+          # The hello answer: the binary loads Alpine's ONNX Runtime 1.30 at run time.
+          hello="$(target/release/qinqin-speech --version)"
+          echo "$hello"
+          echo "$hello" | grep -q '"ortVersion":"1\.30\.' || { echo "ONNX Runtime 1.30 did not load"; exit 1; }
+      - name: Crate licences
+        run: |
+          set -eu -o pipefail
+          cargo metadata --locked --format-version 1 --manifest-path speech-engine/Cargo.toml | node scripts/check-licences.mjs cargo -
+      - name: THIRD-PARTY.md is current
+        run: node scripts/speech-third-party.mjs --check

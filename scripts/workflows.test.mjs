@@ -6,7 +6,8 @@
 //   - every `actions/checkout` sets `persist-credentials: false`;
 //   - a workflow a pull request can start references no secret but GITHUB_TOKEN, and that only in push-only jobs;
 //   - `npm ci`, never `npm install`, in workflows and the Dockerfile;
-//   - every Dockerfile base image (and the `# syntax=` frontend) and every image a workflow runs is pinned by digest;
+//   - every Dockerfile base image (and the `# syntax=` frontend) and every image a workflow runs is pinned by digest
+//     (`docker run`, a job's `container:` and its `services:`);
 //   - Dependabot covers every lockfile directory, the Gradle build, the Dockerfile and the actions;
 //   - a job that pushes an image signs it with cosign (keyless, #450) by the pushed digest, never by tag, and
 //     `id-token: write` (the OIDC token the signature is bound to) is granted to that job only.
@@ -184,6 +185,32 @@ export function unpinnedRunImages(text) {
 	return bad;
 }
 
+/** unpinnedContainers lists the job `container:` and `services:` images of a workflow not pinned by digest. Both forms
+ *  count: `container: img` and `container:` with `image: img` below it. */
+export function unpinnedContainers(text) {
+	const bad = [];
+	const lines = text.split('\n');
+	const pinned = (ref) => /@sha256:[0-9a-f]{64}$/.test(ref);
+	const unquote = (v) => v.replace(/\s+#.*$/, '').trim().replace(/^(['"])(.*)\1$/, '$2');
+	for (let i = 0; i < lines.length; i++) {
+		const m = /^(\s*)(container|services):\s*(.*)$/.exec(lines[i]);
+		if (!m) continue;
+		const indent = m[1].length;
+		const inline = unquote(m[3]);
+		if (m[2] === 'container' && inline) {
+			if (!pinned(inline)) bad.push(inline);
+			continue;
+		}
+		for (let j = i + 1; j < lines.length; j++) {
+			if (isBlankOrComment(lines[j])) continue;
+			if (indentOf(lines[j]) <= indent) break;
+			const img = /^\s*image:\s*(.+)$/.exec(lines[j]);
+			if (img && !pinned(unquote(img[1]))) bad.push(unquote(img[1]));
+		}
+	}
+	return bad;
+}
+
 /** dependabotUpdates reads `package-ecosystem` and `directory`/`directories` pairs from dependabot.yml. */
 export function dependabotUpdates(text) {
 	const out = [];
@@ -343,6 +370,32 @@ test('unpinnedImages wants digests on every base image and the syntax line, not 
 	assert.deepEqual(unpinnedImages(df), ['docker/dockerfile:1', 'node:26-alpine', 'alpine:3.22']);
 });
 
+test('unpinnedContainers wants digests on job containers and service images, in both forms', () => {
+	const digest = '@sha256:' + 'b'.repeat(64);
+	const wf = [
+		'jobs:',
+		'  a:',
+		'    container: alpine:3.25',
+		'  b:',
+		`    container: "alpine:3.25${digest}" # pinned`,
+		'  c:',
+		'    container:',
+		'      image: rust:1-alpine',
+		'      options: --user root',
+		'  d:',
+		'    container:',
+		`      image: alpine:3.25${digest}`,
+		'    services:',
+		'      db:',
+		'        image: postgres:17',
+		'      cache:',
+		`        image: 'redis:8${digest}'`,
+		'    steps:',
+		'      - run: echo image: not-a-container'
+	].join('\n');
+	assert.deepEqual(unpinnedContainers(wf), ['alpine:3.25', 'rust:1-alpine', 'postgres:17']);
+});
+
 test('dependabotUpdates reads ecosystems with directory and directories', () => {
 	const yml = [
 		'version: 2',
@@ -419,6 +472,7 @@ for (const { name, text } of workflows) {
 	test(`${name}: no secrets on pull requests`, () => assert.deepEqual(secretProblems(text), []));
 	test(`${name}: npm ci, never npm install`, () => assert.deepEqual(npmInstalls(text), []));
 	test(`${name}: images run by digest`, () => assert.deepEqual(unpinnedRunImages(text), []));
+	test(`${name}: job containers and services by digest`, () => assert.deepEqual(unpinnedContainers(text), []));
 	test(`${name}: pushed images signed by digest, id-token: write only where they are`, () =>
 		assert.deepEqual(signingProblems(text), []));
 }
@@ -430,6 +484,28 @@ test('build.yml publishes the image from one job, and that job signs it (#450)',
 	const withIdToken = jobs(text).filter((j) => j.lines.some((l) => /^ {6}id-token:\s*write\b/.test(l)));
 	assert.deepEqual(withIdToken.map((j) => j.name), ['image']);
 	assert.match(publishing[0].lines.join('\n'), /\bcosign sign\b/);
+});
+
+test('speech-engine.yml builds in the runtime base of the Dockerfile, locked, and checks the crate licences', () => {
+	const text = readFileSync(join(wfDir, 'speech-engine.yml'), 'utf8');
+	const df = readFileSync(join(root, 'Dockerfile'), 'utf8');
+	// The runtime stage is the last FROM; the sidecar is built and tested in that same pinned alpine:3.25 (D1, option a).
+	const runtime = [...df.matchAll(/^FROM\s+(\S+)/gm)].at(-1)[1];
+	assert.match(runtime, /^alpine:3\.25@sha256:[0-9a-f]{64}$/);
+	const code = text
+		.split('\n')
+		.filter((l) => !l.trim().startsWith('#'))
+		.join('\n');
+	const container = /^ {4}container:\s*\n {6}image:\s*(\S+)/m.exec(code) ?? /^ {4}container:\s*(\S+)/m.exec(code);
+	assert.equal(container?.[1], runtime);
+	assert.doesNotMatch(code, /\brust:[\w.-]+/, 'no rust:* image (there is none for Alpine 3.25)');
+	const cargo = code.match(/\bcargo (?:fetch|test|build|clippy|metadata)\b[^\n]*/g) ?? [];
+	assert.ok(cargo.length >= 5, 'fetch, clippy, test, build and metadata');
+	for (const cmd of cargo) assert.match(cmd, /--locked\b/, cmd);
+	assert.match(code, /cargo metadata [^\n]*\| node scripts\/check-licences\.mjs cargo -/);
+	assert.match(code, /node scripts\/speech-third-party\.mjs --check/);
+	assert.match(code, /sha256sum -c/);
+	assert.doesNotMatch(code, /download-binaries/);
 });
 
 test('Dockerfile: base images and the syntax frontend pinned by digest, npm ci only', () => {

@@ -681,7 +681,8 @@ the B3 image is the gate.
     in the image.
   - No package installs licence files.
   - In the crate tree, `Unicode-3.0` stands alone in 18 crates, and `libloading` is ISC. B2 adds both to `ALLOWED`,
-    with a line in `LICENSING.md`.
+    with a line in `LICENSING.md`. (**B2 correction:** `ISC` was already in `ALLOWED`; B2 added only `Unicode-3.0`
+    and documented both.)
 - **Trivy (0.77.0, offline): 0 HIGH/CRITICAL, but inconclusive.** The newest local database (2026-11-24) has no
   Alpine 3.25 data. A current database is a download outside DL1–DL9, so the check falls to CI's `security.yml` on
   the B3 image (owner decision below).
@@ -847,18 +848,42 @@ every earlier case.
   every non-root package), `scripts/workflows.test.mjs` (digest pins), `LICENSING.md` ("Dependencies": the
   sidecar's crates).
 
-- [ ] The workflow runs on PRs touching `speech-engine/**`, the workflow, the Dockerfile or `check-licences`, and
+- [x] The workflow runs on PRs touching `speech-engine/**`, the workflow, the Dockerfile or `check-licences`, and
   weekly. It runs in the pinned `alpine:3.25@sha256:6944…78bc` container (the runtime's base, as in the Dockerfile):
   `apk add rust cargo onnxruntime onnxruntime-dev` (plus `jq`, `nodejs` and whatever else the steps need), then
   `cargo fetch --locked`, then fetches DL4 and checks its SHA-256 against `server/internal/fetchpack/recipes.json`
   (read with `jq`: one source of truth), then `cargo test --locked` with `QQ_NAIST_JDIC_DIR`, then
   `cargo build --locked --release`, then `cargo metadata | node scripts/check-licences.mjs cargo -`, then
   `node scripts/speech-third-party.mjs --check`. Caches: the cargo registry, and DL4 by its hash.
-- [ ] `check-licences` tests:
+- [x] `check-licences` tests:
   - `MIT OR Apache-2.0` passes; `Unicode-3.0` alone fails until it is added to `ALLOWED`; a missing licence fails;
   - add `Unicode-3.0`/`BSL-1.0` to `ALLOWED` only if the real tree needs one on its own, with a line in
     `LICENSING.md`.
-- [ ] Commit `ci(speech): build and test the speech engine, check crate licences`.
+- [x] Commit `ci(speech): build and test the speech engine, check crate licences`.
+
+B2 notes (2026-12-09):
+
+- `server/internal/fetchpack/recipes.json` does not exist yet (C2), so the workflow pins DL4's URL, size and SHA-256
+  in its `env:` with a comment; C2 moves them (see C2).
+- The workflow also runs `cargo fmt --check` and `cargo clippy` (the Rust gate), fails when the njd tests skip,
+  checks `rustc --version` is 1.100.1 and that the release binary's `--version` reports ONNX Runtime 1.30. It
+  installs `rustfmt rust-clippy nodejs curl git tar zstd` besides `rust cargo onnxruntime onnxruntime-dev` (git for
+  checkout, GNU tar and zstd for `actions/cache`); `jq` comes with C2. Its paths also include
+  `docs/contracts/speech/**` (the tests read those fixtures) and `scripts/speech-third-party.mjs`, and it also runs on
+  pushes to `main`/`develop` (warm caches).
+- Only `Unicode-3.0` was added to `ALLOWED` (18 ICU4X crates through lindera → `url` → `idna`); `ISC` was there
+  already; `BSL-1.0` is never needed alone (`ryu` is `Apache-2.0 OR BSL-1.0`). Cargo's legacy `MIT/Apache-2.0` is read
+  as OR.
+- `THIRD-PARTY.md` lists all 143 crates of `cargo metadata` (every platform, build-time crates included), prints each
+  distinct licence text once, and names the **8 crates whose package has no licence file**: `jlabel`, `jpreprocess`,
+  `jpreprocess-core`, `-jpcommon`, `-njd`, `-window` (BSD-3-Clause) and `lindera-dictionary`, `lindera-segmenter`
+  (MIT). **B3** must ship their licence texts in `/usr/share/licenses/qinqin-speech/` from committed copies (C2
+  commits jpreprocess's `LICENSE`; lindera's MIT text and copyright line are still needed).
+- **Local cargo runs:** cargo inside `speech-engine/` reads `rust-toolchain.toml`, and rustup then installs toolchain
+  `1.100.1` with rustfmt and clippy (a download; the local toolchain is named `stable`). Run with
+  `RUSTUP_TOOLCHAIN=stable-x86_64-unknown-linux-gnu RUSTUP_AUTO_INSTALL=0`. The crates fetched in B1 are in the
+  scratchpad's `kokoro-b1/cargo-home` (use it as `CARGO_HOME` with `CARGO_NET_OFFLINE=true`), not in
+  `/home/user/qq-tools/cargo`.
 
 ### Task B3: Docker stage, image, Makefile [DOCKER][DOWNLOAD DL1, DL2]
 
@@ -922,7 +947,9 @@ every earlier case.
 - [ ] `recipes.json`: the two recipes from "Pinned upstream inputs" after S1. Fields: `{id, type, language, name,
   version, license ("Apache-2.0"; ja "Apache-2.0 AND BSD-3-Clause"), attribution, notice, files: [{name, role,
   voice?, url, bytes, sha256}], archives: [{url, bytes, sha256, members: [{member, name, role, bytes, sha256}]}],
-  licenceFiles}`. Record the "first fetch" values with
+  licenceFiles}`. **(From B2)** Move DL4's URL, size and SHA-256 out of `.github/workflows/speech-engine.yml`'s `env:`
+  (`NAIST_JDIC_URL`, `NAIST_JDIC_BYTES`, `NAIST_JDIC_SHA256`) into this file, and make the workflow read them with `jq`
+  (`apk add jq`); the cache key then hashes `recipes.json`'s value. Record the "first fetch" values with
   `go run ./cmd/qinqin packs fetch kokoro-ja --print-hashes` on the approved download; it refuses to install while a
   value is empty.
 - [ ] `fetch.go`:

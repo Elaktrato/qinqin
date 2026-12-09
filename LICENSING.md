@@ -20,11 +20,26 @@ Night) are third-party palettes under their own licences, each with a `LICENSE` 
 ### Dependencies
 
 What qinqin is built from must fit its MIT code: permissive licences (MIT, MIT-0, ISC, 0BSD, BSD-2-Clause,
-BSD-3-Clause, Apache-2.0, BlueOak-1.0.0, CC0-1.0, Unlicense, Zlib, CC-BY-4.0); MPL-2.0 and Python-2.0 only for
-development tools that are never shipped; and, by name, `hanzi-writer-data` (Arphic Public License), which becomes
-its own data pack with its licence text (`docs/sources.md`, "Stroke-order data"). `scripts/check-licences.mjs` checks every Go
-module and every npm package against this list in the `security` workflow (#327); a new dependency with another
-licence, or none, fails there.
+BSD-3-Clause, Apache-2.0, BlueOak-1.0.0, CC0-1.0, Unlicense, Zlib, CC-BY-4.0, Unicode-3.0); MPL-2.0 and Python-2.0
+only for development tools that are never shipped; and, by name, `hanzi-writer-data` (Arphic Public License), which
+becomes its own data pack with its licence text (`docs/sources.md`, "Stroke-order data"). `scripts/check-licences.mjs`
+checks every Go module and every npm package against this list in the `security` workflow (#327), and every Rust crate
+of the speech sidecar in the `speech-engine` workflow; a new dependency with another licence, or none, fails there.
+
+The speech sidecar (`speech-engine/`, the natural voice) is MIT; its crates are listed with their licences and licence
+texts in `speech-engine/THIRD-PARTY.md`, generated from `Cargo.lock` by `scripts/speech-third-party.mjs` (the workflow
+fails when it is stale). Most are MIT and/or Apache-2.0; jpreprocess and its dictionary code are BSD-3-Clause; `ort`
+(the ONNX Runtime binding, built without `download-binaries`) is MIT OR Apache-2.0. Two licences the tree needs on
+their own:
+
+- **Unicode-3.0** (added to the list for the sidecar): 18 ICU4X crates (`icu_*`, `zerovec`, `zerotrie`, `yoke`,
+  `tinystr`, `litemap` and their helpers) carry only the Unicode License v3. jpreprocess's segmenter (lindera) pulls
+  them in through `url` → `idna` (Unicode normalisation of host names). The licence is permissive and asks only for its
+  notice, which `THIRD-PARTY.md` carries.
+- **ISC** (already on the list): `libloading`, which `ort` and the sidecar itself use to load the system's ONNX
+  Runtime at run time. ISC is equivalent to MIT.
+
+ONNX Runtime itself is not a crate: it is Alpine's `onnxruntime` package (MIT), loaded at run time.
 
 The Docker image carries the licence texts of the Go modules compiled into the server: `/usr/share/licenses/qinqin-go/`
 holds each module's `LICENSE`, `NOTICE` and `COPYING` files under its module path (for example
