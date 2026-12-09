@@ -29,7 +29,6 @@
 	}
 </script>
 
-<h2>{t('settings.features.title')}</h2>
 <p class="hint">{t('settings.features.hint')}</p>
 
 {#if session.features.status === 'loading' || session.features.status === 'idle'}

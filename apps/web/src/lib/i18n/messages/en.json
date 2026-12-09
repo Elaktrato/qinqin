@@ -6135,7 +6135,6 @@
 	"settings.features.loadFailed": "Could not load your settings.",
 	"settings.features.saveFailed": "Could not save the switch.",
 	"settings.features.saved": "Saved",
-	"settings.features.title": "Features",
 	"settings.feedback.haptics": "Vibrate briefly when I grade a card",
 	"settings.feedback.title": "Feedback",
 	"settings.goal.add": "Add a goal",

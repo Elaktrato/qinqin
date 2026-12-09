@@ -1,8 +1,10 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
-## Settings → AI: the journal link without its arrow (2026-12-09)
+## Settings: the journal link without its arrow, Features without a second title (2026-12-09)
 No new key and no new wording, so no reviewer run. `settings.ai.journalLink` lost its trailing `→` in every catalogue
-(now 「日記の設定（添削への要望、解説の言語）」): the row is a link row whose chevron already says it opens a page.
+(now 「日記の設定（添削への要望、解説の言語）」): the row is a link row whose chevron already says it opens a page. Removed from every
+catalogue: `settings.features.title` (retired; Settings → Features shows its title in the back bar alone, from
+`settings.screens.features`).
 
 ## Settings: romaji named, furigana left alone (2026-12-08, owner)
 2 new keys (`settings.romanisation.titleRomaji`, `settings.romanisation.introRomaji`: the heading and intro of Settings →

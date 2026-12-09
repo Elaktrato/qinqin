@@ -6135,7 +6135,6 @@
 	"settings.features.loadFailed": "設定を読み込めませんでした。",
 	"settings.features.saveFailed": "切り替えを保存できませんでした。",
 	"settings.features.saved": "保存しました",
-	"settings.features.title": "機能",
 	"settings.feedback.haptics": "カードを評価したときに短く振動する",
 	"settings.feedback.title": "フィードバック",
 	"settings.goal.add": "目標を追加",
