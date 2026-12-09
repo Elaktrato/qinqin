@@ -1,5 +1,9 @@
 # Review record: German interface catalogue (de, #144)
 
+## Settings → AI: the journal link without its arrow (2026-12-09)
+No new key and no new wording, so no reviewer run. `settings.ai.journalLink` lost its trailing `→` in every catalogue
+(now „Tagebuch-Einstellungen (Korrekturhinweise, Erklärungssprache)“): the row is a link row whose chevron already says it opens a page.
+
 ## Settings: romaji named, furigana left alone (2026-12-08, owner)
 2 new keys (`settings.romanisation.titleRomaji`, `settings.romanisation.introRomaji`: the heading and intro of Settings →
 Study → Romanisation in a Japanese workspace, which has the romaji switch alone) and 1 changed key

@@ -5914,7 +5914,7 @@
 	"settings.ai.custom.structured": "Structured mode",
 	"settings.ai.custom.structuredFor": "Structured mode for {name}",
 	"settings.ai.custom.title": "Custom endpoints",
-	"settings.ai.journalLink": "Journal settings (correction guidance, explanation language) →",
+	"settings.ai.journalLink": "Journal settings (correction guidance, explanation language)",
 	"settings.ai.keyHint": "key {hint}",
 	"settings.ai.loadError": "Could not load the AI settings. Try again.",
 	"settings.ai.makeActive": "Make active",
