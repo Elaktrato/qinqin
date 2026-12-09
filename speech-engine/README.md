@@ -1,0 +1,74 @@
+# qinqin-speech
+
+The speech sidecar of the qinqin server: a small Rust program the Go server starts on demand to make the **natural
+voice** (Kokoro-82M) and to analyse Japanese text. It talks only over its stdin and stdout. The protocol, its caps and
+its error codes are the contract [`docs/contracts/speech/engine.json`](../docs/contracts/speech/engine.json); the
+feature as a whole is [`docs/contracts/speech/README.md`](../docs/contracts/speech/README.md).
+
+- **`njd`**: [jpreprocess](https://github.com/jpreprocess/jpreprocess) 0.17.0 with the naist-jdic dictionary of the
+  `kokoro-ja` pack, read from the pack's directory (memory-mapped). The answer is the NJD lines; the Go server turns
+  them into phonemes.
+- **`synth`**: runs a Kokoro ONNX model on token ids and answers the float32 samples. ONNX Runtime is **not** linked
+  or downloaded at build time: the [`ort`](https://github.com/pykeio/ort) crate (`load-dynamic`, `api-30`, no
+  default features, so no `download-binaries`) loads the system library at run time, by default Alpine's
+  `/usr/lib/libonnxruntime.so.1` (package `onnxruntime` 1.30). The session uses graph optimisation level 3, never
+  ONNX Runtime's default `All` (which crashes on one Kokoro model with Alpine's 1.30).
+
+## The boundary
+
+- No socket, no async runtime, no network code. stdin/stdout is the only channel.
+- The only environment variable it reads is `ORT_DYLIB_PATH` (the server starts it with an otherwise empty
+  environment).
+- It opens only the absolute paths a `load` names (no `..` segment); the server passes the pack's files.
+- One model and one dictionary at a time: a second `load` replaces the first, and a failed load leaves nothing
+  loaded. A `load` with only `dict` loads the dictionary alone, for `njd` without a model.
+- Every bad input gets an error frame (the release build also aborts rather than unwinding on a panic). The process
+  ends only at end of input (exit 0), when the input ends inside a frame (exit 1, no answer), or after a header above
+  64 KiB or a stated request payload above 32 MiB (an error frame, then exit 2: the stream cannot be resynchronised).
+- Error messages name the file's role (model, voice, dictionary), never a path, file contents or the text. ONNX
+  Runtime's own error detail goes to stderr only.
+
+```sh
+qinqin-speech --version   # the hello answer as one JSON line, e.g.
+# {"type":"hello","protocol":1,"ortVersion":"1.30.0","jpreprocess":"0.17.0"}
+```
+
+`ortVersion` is `null` when ONNX Runtime cannot be loaded; the server then hides the natural voice.
+
+## Build
+
+The image builds it in the runtime's own base, `alpine:3.25`, with Alpine's Rust packages (`rust`, `cargo` 1.100.1)
+and `onnxruntime-dev` (task B3). Without Docker you need Rust 1.100.1 (`rust-toolchain.toml` pins it for rustup) and
+a system ONNX Runtime 1.30 or newer:
+
+```sh
+cargo build --locked --release     # target/release/qinqin-speech
+```
+
+`.cargo/config.toml` turns off `crt-static`: a statically linked musl binary cannot load a shared library.
+
+## Tests
+
+```sh
+cargo fmt --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked
+```
+
+- `tests/protocol.rs` runs the built binary against `engine.json`: the valid and invalid frames, the refused
+  requests, end of input, a header of exactly 64 KiB, a load that cannot read its files.
+- `tests/njd.rs` checks that every case of [`ja-g2p.json`](../docs/contracts/speech/ja-g2p.json) gives its recorded
+  NJD lines. It needs the unpacked `naist-jdic` directory in `QQ_NAIST_JDIC_DIR` and is skipped (with a message)
+  without it.
+- `synth_with_a_real_model` (in `tests/protocol.rs`) needs `QQ_KOKORO_DIR`: a directory with `model_quantized.onnx`
+  and `voices/` holding the pack's two voice files (the first two `.bin` names are used as female and male). It is
+  skipped without it.
+- `tests/features.rs` checks with `cargo tree -e features` that no crate enables `download-binaries`.
+
+The tests read the fixtures from `../docs/contracts/speech/`, so they run in a checkout of the whole repository.
+
+## Licence
+
+MIT (this directory's `LICENSE`). The dependencies are listed by `cargo tree`; their licences are checked by
+`scripts/check-licences.mjs` (task B2). jpreprocess and naist-jdic are BSD-3-Clause; ONNX Runtime is MIT; `ort` is
+MIT OR Apache-2.0.

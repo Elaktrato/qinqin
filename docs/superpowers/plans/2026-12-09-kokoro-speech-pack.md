@@ -496,10 +496,15 @@ SHA-256). No model file is ever downloaded in CI.
   - Run `-race` on `./internal/fetchpack` and `./internal/speech/...` (the process manager, the queue, the cache).
   - Run one full `./...` before the last commit of phase C.
   - Always `CGO_ENABLED=0`: a test asserts the server builds that way (D1).
-- **Rust [RUST][DOCKER]:** `docker run --rm -v <wt>/speech-engine:/src -w /src alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc sh -c 'apk add --no-cache rust cargo rustfmt cargo-clippy onnxruntime onnxruntime-dev && cargo fmt --check && cargo clippy --locked -- -D warnings && cargo test --locked && cargo build --locked --release'`
-  (the runtime's own base with Alpine's Rust 1.100.1 packages, owner decision 2026-12-09; check the exact Alpine
-  package names for `rustfmt`/`clippy` at B1 and fix this line if they differ).
-  Outside the container, `cargo fmt --check` and `cargo clippy` also run with the local toolchain.
+- **Rust [RUST][DOCKER]:** `docker run --rm -v <wt>:/src -w /src/speech-engine -e QQ_NAIST_JDIC_DIR=/dict -e QQ_KOKORO_DIR=/kokoro -v <naist-jdic dir>:/dict:ro -v <kokoro dir>:/kokoro:ro alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc sh -c 'apk add --no-cache rust cargo rustfmt rust-clippy onnxruntime onnxruntime-dev && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked && cargo build --locked --release'`
+  (the runtime's own base with Alpine's Rust 1.100.1 packages, owner decision 2026-12-09). **B1 correction:** the
+  Alpine 3.25 package is `rust-clippy`, not `cargo-clippy` (`rustfmt` is right). The whole worktree is mounted, not
+  only `speech-engine/`, because the tests read their fixtures from `docs/contracts/speech/`. The two read-only
+  mounts make the `njd` and `synth` tests run instead of skipping (`<kokoro dir>` holds `model_quantized.onnx` and
+  `voices/` with the two voice files).
+  Outside the container, `cargo fmt --check` and `cargo clippy` also run with the local toolchain (B1: the local
+  1.100.1 toolchain has no `rustfmt`/`clippy` components and adding them is a download outside DL1–DL9, so B1 ran
+  both only in the container).
 - **Web:** `npm --prefix <wt>/apps/web ci` once. Per web task, `run check`, `test` and `run build`; read the exit
   codes, never `| tail`. Run the full vitest with Node 26
   (`PATH=/home/user/qq-tools/node-v26.13.1-linux-x64/bin:$PATH`) before the last commit of a phase.
@@ -730,7 +735,8 @@ the B3 image is the gate.
   - **Still open:** ん before m, 「」 and （）, half-width ASCII inside a sentence, ファイル and ヴァイオリン, and 今日
     with `こんにち`. S1 recorded no NJD for them, and running the S1 prototype's `njd` in its container was refused by
     the worktree guard of the A1 session. The coordinator runs it; B1, which records NJD for `tests/njd.rs` anyway,
-    adds these cases to `ja-g2p.json`.
+    adds these cases to `ja-g2p.json`. **Done in B1** (with the sidecar's `njd`; ん before m is 運命 → `ɯmmeː`; the
+    half-width ASCII cases are a dictionary word, PC, and a spelled-out one, qinqin).
 - [ ] `zh-g2p.json`: `{hanzi, pinyin, numbered, citation, spoken, tokens}` (`numbered`: the syllables as the front
   end splits them, so the web test can rebuild them for `spokenTones`).
   - The spike's sentences from `zh_run.log`: 学校 `ㄒ月2ㄒ要4`, 老师 `ㄌㄠ3ㄕ十1`, 谢谢 `ㄒㄝ4ㄒㄝ5` (neutral from the
@@ -802,27 +808,34 @@ the B3 image is the gate.
   `src/njd.rs`, `src/synth.rs`, `tests/protocol.rs`, `tests/njd.rs`, `README.md`, `LICENSE` (MIT), `.gitignore`.
 - Modify `docs/wiki/Project-layout.md`.
 
-- [ ] Start from S1's prototype (ledger `s1-proto/`). Dependencies:
+- [x] Start from S1's prototype (ledger `s1-proto/`). Dependencies:
   `jpreprocess = { version = "=0.17.0", default-features = false, features = ["tokenizer"] }` (without `tokenizer`
   there is no `with_dictionaries`/`run_frontend`), `ort = { version = "=2.0.0-rc.15", default-features = false,
   features = ["load-dynamic", "std", "api-30"] }` (`api-30` = ORT 1.30; the crate default `api-31` fails to load
   Alpine's 1.30 with `BadVersion`), and `serde`/`serde_json`. `.cargo/config.toml` sets
   `-C target-feature=-crt-static`. The session uses `GraphOptimizationLevel::Level3`. No network code, no async
   runtime.
-- [ ] `main`:
+- [x] `main`:
   - `--version` prints the `hello` JSON;
   - otherwise it serves frames on stdin/stdout until EOF;
   - one model at a time: a second `load` replaces the first;
   - `njd` works without a model (it needs `dict`);
   - every error becomes an error frame, never a panic: `panic = "abort"` plus input validation;
   - `ORT_DYLIB_PATH` is the only environment it reads, defaulting to Alpine's path.
-- [ ] Tests:
+- [x] Tests:
   - framing: an oversize header gives an error frame and the process exits non-zero after it; malformed JSON gives an
     error frame; EOF gives a clean exit;
   - `njd`: the `ja-g2p.json` fixture lines when `QQ_NAIST_JDIC_DIR` is set, skipped (with a message) otherwise;
   - `synth` only with `QQ_KOKORO_DIR`;
-  - `cargo tree -e features` contains no `download-binaries` (a test script in `tests/`).
-- [ ] Commit `feat(speech): qinqin-speech sidecar (jpreprocess, onnxruntime via ort load-dynamic)`.
+  - `cargo tree -e features` contains no `download-binaries` (B1: a Rust test, `tests/features.rs`, so `cargo test`
+    runs it; no separate script).
+- [x] Commit `feat(speech): qinqin-speech sidecar (jpreprocess, onnxruntime via ort load-dynamic)`.
+
+B1 notes (2026-12-09): the tests share `tests/common/mod.rs`. `load` may carry only `dict` (the dictionary alone,
+for `njd` without a model); a failed load leaves nothing loaded; a stated request payload up to 32 MiB is skipped
+before `bad_frame`; the exit statuses are 0/1/2 (`engine.json` note). The `ja-g2p.json` cases A1 left open were
+recorded with the sidecar's `njd`; their phonemes come from the spike's port (`ja_g2p.mjs`), which also reproduces
+every earlier case.
 
 ### Task B2: CI workflow and cargo licence check [RUST]
 

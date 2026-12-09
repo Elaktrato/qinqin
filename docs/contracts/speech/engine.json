@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "speech/engine",
- "note": "The sidecar protocol (server-internal; README.md, The sidecar). The Go server writes request frames to qinqin-speech's stdin and reads answer frames from its stdout, one answer per request, in order. A frame: a u32 little-endian length n, then n bytes of a UTF-8 JSON object (the header), then, when the header has payload p > 0, p bytes of binary payload. Requests never carry a payload. Caps on both sides: maxHeaderBytes and maxPayloadBytes; a reader that sees a larger length answers or treats it as fatal (see invalid). qinqin-speech --version prints the hello answer as one JSON line and exits 0. The sidecar reads only ORT_DYLIB_PATH from its environment (default /usr/lib/libonnxruntime.so.1), opens no socket, accepts only absolute paths, holds one model at a time (a second load replaces the first) and answers njd without a model when dict was loaded. Go: server/internal/speech/engine (frame and manager tests, the fake engine server/cmd/qinqin-speech-fake); Rust: speech-engine/tests/protocol.rs; the fixture is parsed by apps/web/tests/repo/speechContracts.test.ts.",
+ "note": "The sidecar protocol (server-internal; README.md, The sidecar). The Go server writes request frames to qinqin-speech's stdin and reads answer frames from its stdout, one answer per request, in order. A frame: a u32 little-endian length n, then n bytes of a UTF-8 JSON object (the header), then, when the header has payload p > 0, p bytes of binary payload. Requests never carry a payload. Caps on both sides: maxHeaderBytes and maxPayloadBytes; a reader that sees a larger length answers or treats it as fatal (see invalid). qinqin-speech --version prints the hello answer as one JSON line and exits 0. The sidecar reads only ORT_DYLIB_PATH from its environment (default /usr/lib/libonnxruntime.so.1), opens no socket, accepts only absolute paths, holds one model at a time (a second load replaces the first, and a failed load leaves nothing loaded) and answers njd without a model when dict was loaded. A load with only dict (no model, voices or threads) loads the dictionary alone; unload drops the model and the dictionary. A request that states a payload of at most maxPayloadBytes has those bytes skipped before the bad_frame answer; a larger one gets bad_frame and the sidecar exits non-zero. Exit status: 0 at end of input on a frame boundary, 1 when the input ends inside a frame (no answer), 2 after a header_too_large (or oversize payload) answer. Go: server/internal/speech/engine (frame and manager tests, the fake engine server/cmd/qinqin-speech-fake); Rust: speech-engine/tests/protocol.rs; the fixture is parsed by apps/web/tests/repo/speechContracts.test.ts.",
  "protocol": 1,
  "maxHeaderBytes": 65536,
  "maxPayloadBytes": 33554432,
@@ -52,7 +52,10 @@
    {"name": "a voice that is not female or male", "request": {"type": "synth", "voice": "zf_001", "ids": [0, 1, 0], "speed": 1}, "error": "unknown_voice"},
    {"name": "an id above 255", "request": {"type": "synth", "voice": "female", "ids": [0, 300, 0], "speed": 1}, "error": "bad_request"},
    {"name": "fewer than two ids", "request": {"type": "synth", "voice": "female", "ids": [0], "speed": 1}, "error": "bad_request"},
-   {"name": "njd with empty text", "request": {"type": "njd", "text": ""}, "error": "bad_request"}
+   {"name": "njd with empty text", "request": {"type": "njd", "text": ""}, "error": "bad_request"},
+   {"name": "a load with neither model nor dict", "request": {"type": "load"}, "error": "bad_request"},
+   {"name": "voices without a model", "request": {"type": "load", "voices": {"female": "/a/f.bin", "male": "/a/m.bin"}, "dict": "/a/naist-jdic"}, "error": "bad_request"},
+   {"name": "speed above 2", "request": {"type": "synth", "voice": "male", "ids": [0, 1, 0], "speed": 2.5}, "error": "bad_request"}
   ]
  }
 }

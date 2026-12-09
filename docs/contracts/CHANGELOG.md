@@ -33,6 +33,11 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - The pack type `speech` joins `packages/pack-types.json` together with the server's pack-type table (task C1); no
   catalogue or package schema change (`package: null`). Later tasks on the branch add to this entry without a second
   bump. Migration number: recorded here by task C1.
+- Task B1 (the sidecar `speech-engine/`): `engine.json` states that a `load` with only `dict` loads the dictionary
+  alone, that a failed load leaves nothing loaded, that a stated request payload is skipped before `bad_frame`, and
+  the exit statuses; three more refused requests. `ja-g2p.json` gains the cases ん before m, 「」, （）, half-width
+  ASCII (a dictionary word and a spelled-out one), ファイル, ヴァイオリン and 今日 read こんにち, their NJD lines
+  recorded with the sidecar's `njd`.
 
 ## Home prompts stay dismissed (contract 163)
 
