@@ -5,6 +5,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixed
 
+- **Announcements: creating, editing or deleting one could answer "internal error"** when another of your requests
+  wrote at the same moment (seen once in CI, while the page saved your time zone). Every announcement change now
+  takes the database's write lock first, so it waits for the other write instead of failing; such a failure is also
+  logged on the server now.
 - **Dictionaries: your order wins everywhere (#503).** A dictionary you put first in Settings → Dictionaries and
   packs (a monolingual Yomitan dictionary such as Daijirin, say) now answers first in the Reader's lookup, the
   browser add-on, on the word page and on every flashcard; the short JLPT meanings ("likeable" for 好き) no longer
