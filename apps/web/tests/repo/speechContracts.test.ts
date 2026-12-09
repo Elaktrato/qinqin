@@ -31,6 +31,9 @@ const settings = read('settings/workspace-settings.json');
 
 const HEX64 = /^[0-9a-f]{64}$/;
 
+/** Fixture cases as [name, case] rows for it.each (the name titles the test). */
+const byName = (cases: Json[]): [string, Json][] => cases.map((c) => [c.name, c]);
+
 /** Applies a dotted-path change ({"files.0.role": "x"}, null deletes) to a deep copy of base. */
 function changed(base: Json, change: Record<string, unknown>): Json {
 	const out = structuredClone(base);
@@ -158,7 +161,7 @@ describe('order.json', () => {
 	it('lists the order of open question 3', () => {
 		expect(order.order).toEqual(['clip', 'ai', 'natural', 'deviceAudio']);
 	});
-	it.each(order.cases.map((c: Json) => [c.name, c]))('%s', (_, c) => {
+	it.each(byName(order.cases))('%s', (_, c) => {
 		expect(modelSources(c.input)).toEqual(c.expect);
 	});
 });
@@ -181,7 +184,7 @@ describe('audio/ai-voice.json order.natural', () => {
 	it('the rule without the natural step is the existing order', () => {
 		for (const c of aiVoice.order.cases) expect(voiceOrder({ ...c.input, natural: false }), c.name).toEqual(c.expect);
 	});
-	it.each(aiVoice.order.natural.cases.map((c: Json) => [c.name, c]))('%s', (_, c) => {
+	it.each(byName(aiVoice.order.natural.cases))('%s', (_, c) => {
 		expect(voiceOrder(c.input)).toEqual(c.expect);
 	});
 });
@@ -196,7 +199,7 @@ describe('settings/workspace-settings.json', () => {
 describe('ja-g2p.json', () => {
 	const hira = (s: string) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
 	const readOf = (njd: string[]) => hira(njd.map((l) => l.split(',')[8]).join(''));
-	it.each(jaG2p.cases.map((c: Json) => [c.name, c]))('%s', (_, c) => {
+	it.each(byName(jaG2p.cases))('%s', (_, c) => {
 		for (const line of [...c.njd, ...(c.readingNjd ?? [])]) expect(line.split(',')).toHaveLength(jaG2p.fields.length);
 		expect(c.phonemes).not.toBe('');
 		expect(c.phonemes).not.toMatch(/ {2}|^ | $/);
@@ -225,7 +228,7 @@ describe('zh-g2p.json', () => {
 			tone: Number(p.at(-1)) as Tone
 		}));
 	};
-	it.each(zhG2p.cases.map((c: Json) => [c.name, c]))('%s', (_, c) => {
+	it.each(byName(zhG2p.cases))('%s', (_, c) => {
 		const s = syllables(c);
 		expect(s.map((x) => x.tone)).toEqual(c.citation);
 		expect(spokenTones(s)).toEqual(c.spoken);
@@ -253,7 +256,7 @@ describe('zh-g2p.json', () => {
 });
 
 describe('kokoro.json', () => {
-	it.each(kokoro.tokens.map((c: Json) => [c.name, c]))('tokens: %s', (_, c) => {
+	it.each(byName(kokoro.tokens))('tokens: %s', (_, c) => {
 		const vocab: Record<string, number> = c.lang === 'ja' ? kokoro.jaVocab : kokoro.zhVocab;
 		const ids = [kokoro.pad];
 		const dropped: string[] = [];
@@ -290,7 +293,7 @@ describe('kokoro.json', () => {
 		if (rms < kokoro.guard.rmsMin) return null;
 		return samples.map((x) => (Number.isFinite(x) ? x : 0));
 	}
-	it.each(kokoro.guard.cases.map((c: Json) => [c.name, c]))('guard: %s', (_, c) => {
+	it.each(byName(kokoro.guard.cases))('guard: %s', (_, c) => {
 		const first = judge(expand(c.attempts[0]));
 		const second = first === null ? judge(expand(c.attempts[1])) : null;
 		expect(first === null).toBe(c.expect.retried);
@@ -299,7 +302,7 @@ describe('kokoro.json', () => {
 		expect(out === null ? 'speech_failed' : 'ok').toBe(c.expect.result);
 		if (out !== null) expect(out).toEqual(expand(c.expect.samples));
 	});
-	it.each(kokoro.trim.cases.map((c: Json) => [c.name, c]))('trim: %s', (_, c) => {
+	it.each(byName(kokoro.trim.cases))('trim: %s', (_, c) => {
 		const keep = kokoro.trim.keep;
 		expect(keep).toBe(24000 / 20);
 		expect({ before: Math.min(c.before, keep), sound: c.sound, after: Math.min(c.after, keep) }).toEqual(c.expect);
@@ -331,7 +334,7 @@ describe('cache.json', () => {
 		const k = createHmac('sha256', Buffer.from(cache.secretHex, 'hex')).update(cache.label).digest('hex');
 		expect(k).toBe(cache.derivedKeyHex);
 	});
-	it.each(cache.keys.map((c: Json) => [c.name, c]))('%s', (_, c) => {
+	it.each(byName(cache.keys))('%s', (_, c) => {
 		const message = [cache.label, c.modelSha256, c.voiceSha256, c.speed, c.ids.join(',')].join('|');
 		expect(message).toBe(c.message);
 		const key = createHmac('sha256', Buffer.from(cache.derivedKeyHex, 'hex')).update(message).digest('hex');
@@ -344,7 +347,7 @@ describe('cache.json', () => {
 	it('the row has no text and no user', () => {
 		for (const f of cache.row.forbidden) expect(cache.row.columns).not.toContain(f);
 	});
-	it.each(cache.eviction.cases.map((c: Json) => [c.name, c]))('eviction: %s', (_, c) => {
+	it.each(byName(cache.eviction.cases))('eviction: %s', (_, c) => {
 		const rows = new Map<string, { bytes: number; usedAt: string }>(
 			c.stored.map((r: Json) => [r.key, { bytes: r.bytes, usedAt: r.usedAt }])
 		);
@@ -390,11 +393,11 @@ function recipeProblems(r: Json): string[] {
 
 describe('fetch.json', () => {
 	const recipes: Json[] = fetchFx.recipe.valid;
-	it.each(recipes.map((r) => [r.id, r]))('the recipe %s is pinned', (_, r) => {
+	it.each(recipes.map((r): [string, Json] => [r.id, r]))('the recipe %s is pinned', (_, r) => {
 		expect(Object.keys(r)).toEqual(fetchFx.recipe.keys);
 		expect(recipeProblems(r)).toEqual([]);
 	});
-	it.each(fetchFx.recipe.invalid.map((c: Json) => [c.name, c]))('refused: %s', (_, c) => {
+	it.each(byName(fetchFx.recipe.invalid))('refused: %s', (_, c) => {
 		expect(recipeProblems(changed(recipes[0], c.change))).not.toEqual([]);
 	});
 	it('the recipes carry the pinned upstream inputs of the plan', () => {
@@ -459,7 +462,7 @@ describe('engine.json', () => {
 	it('the caps', () => {
 		expect([engine.protocol, engine.maxHeaderBytes, engine.maxPayloadBytes]).toEqual([1, 64 * 1024, 32 * 1024 * 1024]);
 	});
-	it.each(engine.frames.valid.map((f: Json) => [f.name, f]))('valid: %s', (_, f) => {
+	it.each(byName(engine.frames.valid))('valid: %s', (_, f) => {
 		const r = readFrame(f.hex);
 		expect(r.error).toBeNull();
 		expect(r.header).toEqual(f.header);
@@ -468,7 +471,7 @@ describe('engine.json', () => {
 			expect(v).toEqual(f.payloadValues);
 		}
 	});
-	it.each(engine.frames.invalid.map((f: Json) => [f.name, f]))('invalid: %s', (_, f) => {
+	it.each(byName(engine.frames.invalid))('invalid: %s', (_, f) => {
 		const r = readFrame(f.hex);
 		let error = r.error;
 		if (error === null && r.header) {
@@ -514,10 +517,10 @@ function manifestProblems(m: Json): string[] {
 }
 
 describe('manifest.json', () => {
-	it.each(manifest.valid.map((c: Json) => [c.name, c]))('valid: %s', (_, c) => {
+	it.each(byName(manifest.valid))('valid: %s', (_, c) => {
 		expect(manifestProblems(c.manifest)).toEqual([]);
 	});
-	it.each(manifest.invalid.map((c: Json) => [c.name, c]))('invalid: %s', (_, c) => {
+	it.each(byName(manifest.invalid))('invalid: %s', (_, c) => {
 		const base = manifest.valid.find((v: Json) => v.name === c.base).manifest;
 		expect(manifestProblems(changed(base, c.change))).not.toEqual([]);
 	});
