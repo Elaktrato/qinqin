@@ -26,13 +26,30 @@ const maxHelloBytes = 4096
 // user's text.
 type Status struct {
 	Available bool
-	// Reason says why the engine is not available ("" when it is).
+	// Reason says why the engine is not available ("" when it is), in a
+	// sentence for the server log.
 	Reason string
+	// Code is Reason's code on Server admin → Speech (fetch.json, speech:
+	// engine.reason): ReasonMissing, ReasonFailed or ReasonProtocol; ""
+	// when the engine is available.
+	Code string
 	// Protocol, ORTVersion and JPreprocess are the hello answer's.
 	Protocol    int
 	ORTVersion  string
 	JPreprocess string
 }
+
+// The codes of an unavailable engine (Status.Code).
+const (
+	// ReasonMissing: no engine is configured, or the binary is not there (a
+	// build without the engine).
+	ReasonMissing = "missing"
+	// ReasonFailed: the engine is there but gave no usable hello (it failed,
+	// hung, printed something else, or cannot load ONNX Runtime).
+	ReasonFailed = "failed"
+	// ReasonProtocol: the engine speaks another protocol than this server.
+	ReasonProtocol = "protocol"
+)
 
 // Env is the whole environment of the sidecar: ORT_DYLIB_PATH and nothing
 // else. ortDylib "" is the default library.
@@ -50,7 +67,7 @@ func Env(ortDylib string) []string {
 // server.
 func Detect(ctx context.Context, path, ortDylib string) Status {
 	if path == "" {
-		return Status{Reason: "no speech engine is configured (QINQIN_SPEECH_ENGINE is empty)"}
+		return Status{Code: ReasonMissing, Reason: "no speech engine is configured (QINQIN_SPEECH_ENGINE is empty)"}
 	}
 	ctx, cancel := context.WithTimeout(ctx, detectTimeout)
 	defer cancel()
@@ -64,17 +81,17 @@ func Detect(ctx context.Context, path, ortDylib string) Status {
 		var exitErr *exec.ExitError
 		switch {
 		case errors.Is(err, exec.ErrNotFound) || errors.Is(err, fs.ErrNotExist):
-			return Status{Reason: fmt.Sprintf("the speech engine is not installed (%s not found)", path)}
+			return Status{Code: ReasonMissing, Reason: fmt.Sprintf("the speech engine is not installed (%s not found)", path)}
 		case ctx.Err() != nil:
-			return Status{Reason: "the speech engine did not answer --version within 10 s"}
+			return Status{Code: ReasonFailed, Reason: "the speech engine did not answer --version within 10 s"}
 		case errors.As(err, &exitErr):
-			return Status{Reason: fmt.Sprintf("the speech engine failed to start (exit status %d)", exitErr.ExitCode())}
+			return Status{Code: ReasonFailed, Reason: fmt.Sprintf("the speech engine failed to start (exit status %d)", exitErr.ExitCode())}
 		default:
-			return Status{Reason: "the speech engine cannot be run: " + err.Error()}
+			return Status{Code: ReasonFailed, Reason: "the speech engine cannot be run: " + err.Error()}
 		}
 	}
 	if out.truncated {
-		return Status{Reason: "the speech engine's --version answer is too long"}
+		return Status{Code: ReasonFailed, Reason: "the speech engine's --version answer is too long"}
 	}
 	return parseHello(out.buf.Bytes())
 }
@@ -84,14 +101,16 @@ func parseHello(line []byte) Status {
 	line = bytes.TrimSpace(line)
 	var a answer
 	if len(line) == 0 || line[0] != '{' || json.Unmarshal(line, &a) != nil || a.Type != "hello" || a.Protocol == nil {
-		return Status{Reason: "the speech engine's --version answer is not a hello"}
+		return Status{Code: ReasonFailed, Reason: "the speech engine's --version answer is not a hello"}
 	}
 	st := Status{Protocol: *a.Protocol, JPreprocess: a.JPreprocess}
 	if *a.Protocol != Protocol {
+		st.Code = ReasonProtocol
 		st.Reason = fmt.Sprintf("the speech engine speaks protocol %d; this server speaks protocol %d (install the engine of this release)", *a.Protocol, Protocol)
 		return st
 	}
 	if a.ORTVersion == nil || *a.ORTVersion == "" {
+		st.Code = ReasonFailed
 		st.Reason = "the speech engine cannot load ONNX Runtime (check the onnxruntime package or ORT_DYLIB_PATH)"
 		return st
 	}

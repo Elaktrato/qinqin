@@ -304,7 +304,7 @@ func (in *instance) stopWorkers() {
 // them.
 func (in *instance) apiOptions() []api.Option {
 	cfg := in.cfg
-	return []api.Option{
+	opts := []api.Option{
 		api.WithAI(in.ai),
 		api.WithMail(in.mail),
 		api.WithPush(cfg.VAPIDSubject, netguard.GuardPolicy{}),
@@ -329,7 +329,13 @@ func (in *instance) apiOptions() []api.Option {
 		api.WithOffsite(in.offsite),
 		api.WithMaintenance(cfg.Maintenance),
 		api.WithDoctorSettings(cfg.Doctor),
+		// Available to install (QINQIN_PACK_FETCH) and Server admin → Speech.
+		api.WithPackFetch(cfg.Speech.PackFetch),
 	}
+	if in.speech != nil {
+		opts = append(opts, api.WithSpeechEngine(in.speech))
+	}
+	return opts
 }
 
 // shutdown stops what runs once the HTTP server has stopped, in order: the

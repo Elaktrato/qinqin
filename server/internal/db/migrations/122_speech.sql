@@ -11,8 +11,9 @@
 -- text and no user column, ever: a clip is nobody's, and the per-user limits live in memory only. The cache is made
 -- again on demand and is left out of server backups.
 --
--- The administrator's switch for the natural voice is the server_meta key speech_enabled (absent: off), where the
--- other server-wide switches live; no table for it.
+-- The administrator's switch for the natural voice is the server_meta key speech_enabled (absent: on, the default of
+-- speech/fetch.json; nothing is offered until a pack is installed and the engine is present), where the other
+-- server-wide switches live; no table for it (internal/speech: Enabled, SetEnabled).
 
 CREATE TABLE speech_packs (
     id INTEGER PRIMARY KEY,

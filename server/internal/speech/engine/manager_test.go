@@ -178,25 +178,27 @@ func eventually(t *testing.T, what string, within time.Duration, cond func() boo
 func TestDetect(t *testing.T) {
 	ctx := context.Background()
 	st := Detect(ctx, fake(t), "")
-	if !st.Available || st.Protocol != 1 || st.ORTVersion != "1.30.0" || st.JPreprocess != "0.17.0" || st.Reason != "" {
+	if !st.Available || st.Protocol != 1 || st.ORTVersion != "1.30.0" || st.JPreprocess != "0.17.0" || st.Reason != "" || st.Code != "" {
 		t.Errorf("a good engine: %+v", st)
 	}
+	// The code is what Server admin → Speech shows (fetch.json, speech).
 	cases := map[string]struct {
 		path string
 		want string
+		code string
 	}{
-		"missing":          {filepath.Join(t.TempDir(), "qinqin-speech"), "not installed"},
-		"not configured":   {"", "QINQIN_SPEECH_ENGINE is empty"},
-		"wrong protocol":   {fake(t, "--protocol", "2"), "protocol 2"},
-		"no ONNX Runtime":  {fake(t, "--no-ort"), "ONNX Runtime"},
-		"fails to start":   {fake(t, "--version-exit", "4"), "exit status 4"},
-		"not an engine":    {"/bin/true", "not a hello"},
-		"not a executable": {writeFile(t, "plain", "x"), "cannot be run"},
+		"missing":          {filepath.Join(t.TempDir(), "qinqin-speech"), "not installed", ReasonMissing},
+		"not configured":   {"", "QINQIN_SPEECH_ENGINE is empty", ReasonMissing},
+		"wrong protocol":   {fake(t, "--protocol", "2"), "protocol 2", ReasonProtocol},
+		"no ONNX Runtime":  {fake(t, "--no-ort"), "ONNX Runtime", ReasonFailed},
+		"fails to start":   {fake(t, "--version-exit", "4"), "exit status 4", ReasonFailed},
+		"not an engine":    {"/bin/true", "not a hello", ReasonFailed},
+		"not a executable": {writeFile(t, "plain", "x"), "cannot be run", ReasonFailed},
 	}
 	for name, c := range cases {
 		st := Detect(ctx, c.path, "")
-		if st.Available || !strings.Contains(st.Reason, c.want) {
-			t.Errorf("%s: %+v, want unavailable with %q", name, st, c.want)
+		if st.Available || !strings.Contains(st.Reason, c.want) || st.Code != c.code {
+			t.Errorf("%s: %+v, want unavailable with %q, code %q", name, st, c.want, c.code)
 		}
 	}
 }

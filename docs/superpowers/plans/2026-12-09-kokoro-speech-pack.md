@@ -984,7 +984,8 @@ B3 notes (2026-12-09):
   unique `pack_id` (the plan's `id` alone would fail `TestEveryRegistryTableHasTheStandardColumns`), and one column
   more, `files` (the manifest's file list as JSON: what the installed files are checked against, and what C4 loads).
   `speech_clips` has exactly `cache.json`'s columns, `WITHOUT ROWID`, the key checked as 64 lowercase hex.
-- `speech_enabled` is a `server_meta` key (absent: off), like the shared-deck approval switch; no schema change.
+- `speech_enabled` is a `server_meta` key, like the shared-deck approval switch; no schema change. (C3 corrected the
+  default to fetch.json's: absent is on.)
 - **Corrected:** `ExportSkip` exists only in `auth.UserTable`, the registry of tables with a user column; neither table
   has one, so neither is in it (a personal export never sees them). `speech_clips` is classified in
   `storage.serverTables` (the storage report) and its `key` in the `atrest` inventory (`NotSecret`). Leaving packs
@@ -1082,6 +1083,38 @@ B3 notes (2026-12-09):
 - [ ] Tests: a non-admin → 403; an access token refused; a licence mismatch → 409; busy → 409; fetching off → 403;
   progress through the states with a fake fetcher; the CLI's folder is imported by `seed` (fake recipe, httptest).
 - [ ] Commit `feat(api): install speech packs from the pinned list (admin) and qinqin packs fetch`.
+
+**As built (2026-12-09; corrections of the plan against the code):**
+
+- The routes are the area `adminFetchAPI` (`area_admin_fetch.go`): access `admin`, no tokens, owner `admin`.
+  Maintenance classes: the GETs `read`, POST, PUT and the cache DELETE `write`; **DELETE of a running fetch is `allow`**
+  (it stores nothing, only removes the stage, and stopping a download never waits). The new GETs stay `bypass` in the
+  service worker (`classify.ts` unchanged: admin state is never cached).
+- The background job uses `fetchpack.Fetcher.Fetch` into `<data>/packs/.stage-fetch-*` and then imports with
+  `packs.Import` itself, **not `Fetcher.Install`**: the import must hold the API's pack mutex (every pack import and
+  uninstall is serialised), and holding it for the whole download would block other pack work for minutes. The stage
+  is a `.stage-*` directory (temporary in the storage report; the stage sweeper removes one a crash left, never the
+  running fetch's). The job counts as a write in flight for maintenance mode and installs nothing while maintenance
+  is on. `Fetch`'s own `done` is shown as `verifying` until the import, then `installing`, then `done`. A cancel
+  (DELETE or shutdown) leaves `idle`; `ErrFailed` is `failed` `pack_fetch_failed` with the bytes so far; anything
+  else `failed` `internal` (logged).
+- **Corrected (the switch's default):** `fetch.json` says the switch defaults to on, so `speech_enabled` absent means
+  **on** (`internal/speech`: `Enabled`, `SetEnabled`; C1's note and the migration comment said off). Nothing is
+  offered anyway until a pack is installed and the engine is present.
+- **Corrected (engine reason):** the contract's `engine.reason` is a code (`missing`, `failed`, `protocol`), C4's
+  `Status.Reason` a sentence; `Status.Code` was added to `speech/engine` (no ORT: `failed`).
+- `GET /api/admin/speech` reads the engine through the interface `api.SpeechEngine` (`Status`, `Running`; serve passes
+  C4's manager with `WithSpeechEngine`) and the cache through `api.SpeechCache` (`Bytes`, `Clear`). **Left for C6:**
+  until the speech service passes its cache with `WithSpeechCache`, the API uses `speech.ClipTable`
+  (`internal/speech/clips.go`): `SUM(bytes)` of `speech_clips`, and emptying removes `<data>/speech-cache/`, then the
+  rows (no locking against a writer, since none exists yet). The pack rows are read with `speechpack.State` and
+  `speechpack.ReadyLanguages` (no SQL in the api package, record 0003). `secret` is `ok` with a current sealer, else `missing` or `invalid` from `QINQIN_SECRET` as the doctor
+  settings hold it. No audit rows (the contract asks for none; a new audit action would need its web label).
+- The CLI is `qinqin packs fetch <id> [--out <dir>] [--print-hashes]` (`--out` defaults to `plugins/data-speech/<id>`,
+  now gitignored; it opens no database). `--print-hashes` prints `<sha256>  <bytes>  <name>` of every fetched file,
+  read back from disk: every recipe value is pinned, and the fetcher never downloads an unpinned recipe, so there is no
+  "first fetch" mode. **Corrected (tests):** the CLI test uses a fake fetcher, not httptest: the real fetcher's test
+  policy (loopback, test roots) is unexported on purpose, so only `fetchpack`'s own tests drive it with httptest.
 
 ### Task C4: Engine detection and the process manager
 
