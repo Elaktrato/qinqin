@@ -551,4 +551,12 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/admin/speech":                  mRead,
 	"PUT /api/admin/speech":                  mWrite,
 	"DELETE /api/admin/speech/cache":         mWrite,
+
+	// The natural voice (docs/contracts/speech/api.json): POST may make a clip
+	// and store it in the shared cache (deny while maintenance is on; the
+	// client falls through to its next voice); reading the status and a
+	// cached clip stores nothing.
+	"GET /api/speech":              mRead,
+	"POST /api/speech":             mWrite,
+	"GET /api/speech/clips/{file}": mRead,
 }

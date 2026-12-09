@@ -251,3 +251,59 @@ func TestCacheFilesAndClear(t *testing.T) {
 		t.Error("a clip with a bad key was stored")
 	}
 }
+
+// The start-up reconcile removes every file that is not a clip with a row
+// (an orphan, a temporary file, a clip in the wrong folder, anything else)
+// and drops every row whose file is gone; a clip with both stays.
+func TestCacheReconcile(t *testing.T) {
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	data := t.TempDir()
+	cache := NewCache(sqlDB, data, 0)
+	kept, rowOnly, fileOnly := fixedKey("a"), fixedKey("b"), fixedKey("c")
+	for _, k := range []string{kept, rowOnly} {
+		if err := cache.Put(ctx, Clip{Key: k, Seconds: 1, ModelSHA: testSHA, VoiceSHA: testSHA}, []byte("RIFF")); err != nil {
+			t.Fatal(err)
+		}
+	}
+	rowOnlyPath, _ := cache.Path(rowOnly)
+	if err := os.Remove(rowOnlyPath); err != nil {
+		t.Fatal(err)
+	}
+	fileOnlyPath, _ := cache.Path(fileOnly)
+	dir := filepath.Join(data, CacheDir)
+	strays := []string{
+		fileOnlyPath,
+		filepath.Join(dir, kept[:2], ".tmp-123"),
+		filepath.Join(dir, "zz", kept+".wav"), // a clip in the wrong folder
+		filepath.Join(dir, "notes.txt"),
+	}
+	for _, p := range strays {
+		if err := os.MkdirAll(filepath.Dir(p), 0o750); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(p, []byte("x"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	files, rows, err := cache.Reconcile(ctx)
+	if err != nil || files != len(strays) || rows != 1 {
+		t.Fatalf("Reconcile = %d files, %d rows, %v; want %d, 1", files, rows, err, len(strays))
+	}
+	for _, p := range strays {
+		if _, err := os.Stat(p); !os.IsNotExist(err) {
+			t.Errorf("%s stays", p)
+		}
+	}
+	if _, ok, err := cache.Lookup(ctx, kept); err != nil || !ok {
+		t.Errorf("the kept clip: %v %v", ok, err)
+	}
+	var n int
+	if err := sqlDB.QueryRow(`SELECT COUNT(*) FROM speech_clips`).Scan(&n); err != nil || n != 1 {
+		t.Errorf("%d rows, %v; want the kept clip's only", n, err)
+	}
+	// An empty data directory (no cache yet) is nothing to do.
+	if files, rows, err := NewCache(sqlDB, t.TempDir(), 0).Reconcile(ctx); err != nil || files != 0 || rows != 1 {
+		t.Errorf("no folder: %d %d %v (the kept row's file is not in that folder)", files, rows, err)
+	}
+}

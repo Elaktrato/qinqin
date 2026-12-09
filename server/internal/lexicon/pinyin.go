@@ -69,7 +69,7 @@ func (s Store) Pinyin(ctx context.Context, text string) (string, error) {
 		}
 		rows, err := s.DB.QueryContext(ctx, fmt.Sprintf(pinyinQuery, placeholders(len(chunk))), args...)
 		if err != nil {
-			return "", fmt.Errorf("pinyin of %q: %w", text, err)
+			return "", fmt.Errorf("pinyin of %d forms: %w", len(chunk), err)
 		}
 		err = eachRow(rows, func() error {
 			var form, value string
@@ -82,7 +82,7 @@ func (s Store) Pinyin(ctx context.Context, text string) (string, error) {
 			return nil
 		})
 		if err != nil {
-			return "", fmt.Errorf("pinyin of %q: %w", text, err)
+			return "", fmt.Errorf("pinyin of %d forms: %w", len(chunk), err)
 		}
 	}
 	var out []string

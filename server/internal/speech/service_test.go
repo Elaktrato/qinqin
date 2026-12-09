@@ -12,6 +12,8 @@ import (
 	"time"
 
 	"qinqin/internal/lexicon"
+	"qinqin/internal/model"
+	"qinqin/internal/overlay"
 	"qinqin/internal/pack"
 	"qinqin/internal/speech/engine"
 )
@@ -453,6 +455,47 @@ func TestSpeakEntry(t *testing.T) {
 	wantErr(t, err, http.StatusNotFound, "not_found")
 	_, err = f.svc.Speak(ctx, 1, Request{Lang: "ja", EntryID: id64(id), Voice: "female"})
 	wantErr(t, err, http.StatusBadRequest, "bad_request")
+}
+
+// With an entry id the voice speaks what the learner sees: the caller's own
+// patch of the written form and the readings (GET /api/entries/{id}), never
+// another user's.
+func TestSpeakEntryWithTheCallersPatch(t *testing.T) {
+	ctx := context.Background()
+	f := newFixture(t, Limits{})
+	if _, err := f.db.Exec(`INSERT INTO users (id, username, hash, updated_at, created_at) VALUES (1, 'u1', 'x', 't', 't'), (2, 'u2', 'x', 't', 't')`); err != nil {
+		t.Fatal(err)
+	}
+	id := putZh(t, f, "学校", "xuéxiào", "学校")
+	shared, err := f.svc.Speak(ctx, 1, Request{Lang: "zh", EntryID: id64(id), Voice: "female"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	// User 2 reads it 学院 xuéyuàn.
+	written := "学院"
+	if err := overlay.Put(ctx, f.db, 2, id, model.EntryPatch{Written: &written, Readings: []model.Reading{{Type: "pinyin", Value: "xuéyuàn"}}}); err != nil {
+		t.Fatal(err)
+	}
+	patched, err := f.svc.Speak(ctx, 2, Request{Lang: "zh", EntryID: id64(id), Voice: "female"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	byText, err := f.svc.Speak(ctx, 2, zhReq("学院", "xuéyuàn"))
+	if err != nil || patched != byText || patched == shared {
+		t.Errorf("user 2's entry: %v, the patched text %v (%v), the shared %v", patched, byText, err, shared)
+	}
+	if again, err := f.svc.Speak(ctx, 1, Request{Lang: "zh", EntryID: id64(id), Voice: "female"}); err != nil || again != shared {
+		t.Errorf("user 1 hears user 2's patch: %v %v, want %v", again, err, shared)
+	}
+	// A patch of the readings only keeps the shared form.
+	if err := overlay.Put(ctx, f.db, 1, id, model.EntryPatch{Readings: []model.Reading{{Type: "pinyin", Value: "xuéyuàn"}}}); err != nil {
+		t.Fatal(err)
+	}
+	readingOnly, err := f.svc.Speak(ctx, 1, Request{Lang: "zh", EntryID: id64(id), Voice: "female"})
+	want, werr := f.svc.Speak(ctx, 1, zhReq("学校", "xuéyuàn"))
+	if err != nil || werr != nil || readingOnly != want {
+		t.Errorf("a reading patch: %v %v, want %v %v", readingOnly, err, want, werr)
+	}
 }
 
 // Japanese: the text's NJD, or the reading's when they differ.

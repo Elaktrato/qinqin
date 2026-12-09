@@ -50,13 +50,16 @@ type SpeechCache interface {
 func WithPackFetch(enabled bool) Option { return func(s *server) { s.fetchArea.fetchOff = !enabled } }
 
 // WithSpeechEngine hands Server admin → Speech the speech engine (its
-// detection and processes); without it the engine reads as missing. A nil
-// *engine.Manager must not be passed.
+// detection and processes) and, when it is also a speech.Engine (as
+// *engine.Manager is), the natural voice's routes; without it the engine
+// reads as missing. A nil *engine.Manager must not be passed.
 func WithSpeechEngine(e SpeechEngine) Option { return func(s *server) { s.fetchArea.engine = e } }
 
-// WithSpeechCache replaces the clip cache Server admin → Speech reports and
-// empties: the speech service's (*speech.Cache), so emptying it waits for
-// a clip being stored.
+// WithSpeechCache sets the clip cache Server admin → Speech reports and
+// empties. A *speech.Cache (serve passes one, QINQIN_SPEECH_CACHE_MB) is
+// also the cache the natural voice's routes fill (initSpeech), so emptying
+// it waits for a clip being stored. Without it both share a new
+// *speech.Cache with the default cap.
 func WithSpeechCache(c SpeechCache) Option { return func(s *server) { s.fetchArea.cache = c } }
 
 // fetchStagePrefix names the directory a fetch stages its pack in, under

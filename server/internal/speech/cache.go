@@ -248,6 +248,68 @@ func (c *Cache) Bytes(ctx context.Context) (int64, error) {
 	return ClipTable{DB: c.DB, Dir: c.Dir}.Bytes(ctx)
 }
 
+// Reconcile runs at start, before any request: a file under Dir that is not
+// a clip with a row (an orphan, a temporary file a crash left behind, or
+// anything else) is removed, and a row whose file is gone (a restored
+// backup leaves speech-cache/ out) is dropped. It answers how many files
+// and rows went.
+func (c *Cache) Reconcile(ctx context.Context) (files, rows int, err error) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	keys := map[string]bool{}
+	r, err := c.DB.QueryContext(ctx, `SELECT key FROM speech_clips`)
+	if err != nil {
+		return 0, 0, fmt.Errorf("speech cache reconcile: %w", err)
+	}
+	for r.Next() {
+		var k string
+		if err := r.Scan(&k); err != nil {
+			r.Close()
+			return 0, 0, fmt.Errorf("speech cache reconcile: %w", err)
+		}
+		keys[k] = false // not seen on disk yet
+	}
+	if err := errors.Join(r.Err(), r.Close()); err != nil {
+		return 0, 0, fmt.Errorf("speech cache reconcile: %w", err)
+	}
+	err = filepath.WalkDir(c.Dir, func(p string, d os.DirEntry, err error) error {
+		if err != nil {
+			if errors.Is(err, os.ErrNotExist) {
+				return nil
+			}
+			return err
+		}
+		if d.IsDir() {
+			return nil
+		}
+		key := strings.TrimSuffix(d.Name(), ".wav")
+		if want, ok := c.Path(key); ok && want == p && d.Type().IsRegular() {
+			if _, known := keys[key]; known {
+				keys[key] = true
+				return nil
+			}
+		}
+		if err := os.Remove(p); err != nil && !errors.Is(err, os.ErrNotExist) {
+			return err
+		}
+		files++
+		return nil
+	})
+	if err != nil {
+		return files, 0, fmt.Errorf("speech cache reconcile: %w", err)
+	}
+	for k, onDisk := range keys {
+		if onDisk {
+			continue
+		}
+		if _, err := c.DB.ExecContext(ctx, `DELETE FROM speech_clips WHERE key = ?`, k); err != nil {
+			return files, rows, fmt.Errorf("speech cache reconcile: %w", err)
+		}
+		rows++
+	}
+	return files, rows, nil
+}
+
 // Clear empties the cache (Server admin → Speech → Empty cache): the files,
 // then the rows, while no clip is being stored.
 func (c *Cache) Clear(ctx context.Context) error {

@@ -102,6 +102,7 @@ type server struct {
 	studyArea  *studyAPI
 	dictArea   *dictAPI
 	fetchArea  *adminFetchAPI
+	speechArea *speechAPI
 
 	// test holds the test-only hooks (#417); production leaves it zero.
 	test testHooks
@@ -283,6 +284,7 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	s.studyArea = &studyAPI{server: s}
 	s.dictArea = &dictAPI{server: s}
 	s.fetchArea = &adminFetchAPI{server: s}
+	s.speechArea = &speechAPI{server: s}
 	s.cspReports = &secheaders.Reports{Now: time.Now, Logf: log.Printf}
 	s.clientErrorLog = log.Printf
 	for _, o := range opts {
@@ -303,6 +305,7 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	}
 	s.mfa = &auth.MFA{DB: sqlDB, Current: s.sealCur, Previous: s.sealPrev}
 	s.speech = &aispeech.Store{DB: sqlDB, DataDir: dataDir}
+	s.speechArea.initSpeech() // the natural voice, after WithSpeechEngine, WithSecrets and WithSpeechCache
 	s.adminArea.initOffsite()
 	s.initMaintenance()
 	auth.Warm() // the first unknown-user login must cost one argon2 run, like the rest
@@ -459,7 +462,7 @@ const (
 
 // routes is the whole route table.
 func (s *server) routes() []route {
-	return slices.Concat(s.coreRoutes(), s.authArea.routes(), s.adminArea.routes(), s.socialArea.routes(), s.studyArea.routes(), s.dictArea.routes(), s.fetchArea.routes(), s.test.routes)
+	return slices.Concat(s.coreRoutes(), s.authArea.routes(), s.adminArea.routes(), s.socialArea.routes(), s.studyArea.routes(), s.dictArea.routes(), s.fetchArea.routes(), s.speechArea.routes(), s.test.routes)
 }
 
 // coreRoutes are the rows no area owns yet.

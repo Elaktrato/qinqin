@@ -113,4 +113,11 @@ func TestPinyinLongestMatchThenCharacters(t *testing.T) {
 			t.Errorf("Pinyin(%q) = %q, %v; want %q", in, got, err, want)
 		}
 	}
+	// An error names a count, never the text (the natural voice's privacy
+	// rule: no lexicon error carries what a learner typed).
+	cancelled, cancel := context.WithCancel(ctx)
+	cancel()
+	if _, err := st.Pinyin(cancelled, "隱私PRIVACY-MARKER語"); err == nil || strings.Contains(err.Error(), "PRIVACY-MARKER") || strings.Contains(err.Error(), "隱私") {
+		t.Errorf("error %v: want one that quotes no text", err)
+	}
 }

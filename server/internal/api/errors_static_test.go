@@ -130,6 +130,10 @@ var dynamicCodeWriters = map[string][]string{
 	// Backup: the export/restore exclusion and backup.CodeTooLarge.
 	"handleExportDownload": {"export_running", "restore_running"},
 	"handleRestoreUpload":  {"backup_too_large"},
+	// The natural voice's refusals (handlers_speech.go): the codes of
+	// speech.Error (docs/contracts/speech/api.json).
+	"handleSpeak": {"bad_request", "not_found", "speech_unavailable", "speech_too_long", "speech_no_reading", "rate_limited",
+		"speech_busy", "speech_failed"},
 }
 
 // documentedStatuses are the other statuses errors.json's meaning gives a

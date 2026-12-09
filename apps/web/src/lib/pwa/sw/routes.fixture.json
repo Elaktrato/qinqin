@@ -1012,6 +1012,14 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/speech",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/speech/clips/{file}",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/starter-sets",
 		"access": "public"
 	},
@@ -1733,6 +1741,10 @@
 	},
 	{
 		"pattern": "POST /api/shared-decks/{id}/import",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/speech",
 		"access": "user"
 	},
 	{

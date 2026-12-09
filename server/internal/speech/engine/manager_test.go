@@ -228,7 +228,7 @@ func TestLazyStartWithAnEmptyEnvironment(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(s.Values) != 600*len(ids) || s.NonFinite != 0 || math.Abs(float64(s.Values[25])-0.5*math.Sin(2*math.Pi*220*25/24000)) > 1e-6 {
+	if len(s.Values) != 12000 || s.NonFinite != 0 || math.Abs(float64(s.Values[25])-0.5*math.Sin(2*math.Pi*220*25/24000)) > 1e-6 {
 		t.Errorf("samples: %d values, %d non-finite", len(s.Values), s.NonFinite)
 	}
 	if !m.Running("zh") || m.Running("ja") {

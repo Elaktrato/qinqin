@@ -6,7 +6,8 @@
 // It speaks the protocol as speech-engine/src/protocol.rs does: hello, load
 // (absolute paths without .., the files must exist; a dict-only load loads
 // the dictionary alone), njd (canned NJD lines, needs the dictionary), synth
-// (a 220 Hz sine of 600 samples per id, needs a model) and unload; refused
+// (a 220 Hz sine of 0.5 s, 12,000 samples, whatever the ids: api.json's
+// seconds 0.5; needs a model) and unload; refused
 // requests get the contract's error frames, a stated request payload is
 // skipped, and the exit statuses are 0 (end of input), 1 (input ended inside
 // a frame) and 2 (a header above 64 KiB, or a stated payload above 32 MiB).
@@ -49,6 +50,8 @@ import (
 const (
 	maxHeader  = 64 * 1024
 	maxPayload = 32 * 1024 * 1024
+	// sineSamples is every synth's length: 0.5 s at 24 kHz (api.json).
+	sineSamples = 12000
 )
 
 var (
@@ -325,7 +328,10 @@ func (e *engine) synthesize(req map[string]any, out *bufio.Writer) int {
 		write(out, map[string]any{"type": "samples", "samples": maxPayload/4 + 1, "nonFinite": 0, "payload": maxPayload + 4}, nil)
 		return -1
 	}
-	n := 600 * len(ids)
+	// api.json speak: "seconds 0.5 is the fake engine's sine", so every
+	// clip is 0.5 s at 24 kHz, whatever the ids (nothing in it is silent
+	// enough to trim).
+	n := sineSamples
 	samples := make([]float32, n)
 	nonFinite := 0
 	for i := range samples {

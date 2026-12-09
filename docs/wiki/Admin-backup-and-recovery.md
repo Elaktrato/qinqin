@@ -10,7 +10,9 @@ Before a personal restore the server keeps a copy of the person's data in `backu
 
 ### Server backup in the app
 
-Under **Include** choose the database, books, packs and audio, enter **Your password** (and an authenticator or recovery code if you use one), and **Create server backup**: a `qinqin-server-<date>.tar.gz` downloads. It holds `BACKUP-INFO.json` (checksums), `qinqin.db` (a consistent `VACUUM INTO` snapshot taken while the server runs, with the search index of the learners' own texts, #308) with `avatars/` (the profile pictures, which travel with the database), `books/`, `packs/` and `audio/`. It never holds `journal/`, `ai-speech/` (the AI voice clips, a cache made again on demand, #301), `cache/`, `tmp/`, `backups/`, `packages/` or `fonts/`.
+Under **Include** choose the database, books, packs and audio, enter **Your password** (and an authenticator or recovery code if you use one), and **Create server backup**: a `qinqin-server-<date>.tar.gz` downloads. It holds `BACKUP-INFO.json` (checksums), `qinqin.db` (a consistent `VACUUM INTO` snapshot taken while the server runs, with the search index of the learners' own texts, #308) with `avatars/` (the profile pictures, which travel with the database), `books/`, `packs/` and `audio/`. It never holds `journal/`, `ai-speech/` (the AI voice clips, a cache made again on demand, #301), `packs/speech/` (the natural voice's Kokoro packs, fetched again), `speech-cache/` (the natural voice's clips, made again on demand), `cache/`, `tmp/`, `backups/`, `packages/` or `fonts/`.
+
+- **Natural voice packs are fetched again, not backed up**: after a restore, the server marks each installed speech pack "Files missing: reinstall" at start and does not fetch it on its own. Reinstall it from Server admin → Packs → Available to install (or `qinqin packs fetch` and `qinqin seed --packs` without internet). The clip cache starts empty; its rows without files are dropped at start.
 
 - **Data packages are rebuilt, not backed up**: after a restore the server builds them again at start, to the same revisions and content hashes, so clients keep the files they have.
 - **Font packs**: their slices live in `/data/fonts`, which the archive does not include. Copy that folder yourself, or install the font packs again after a restore ([Data packs on the server](Admin-data-packs)).
@@ -51,7 +53,7 @@ A server backup is a copy of everything at that moment, so sessions and [access 
 
 Server admin → Backups → **Off-site backups** (#233) backs the whole server up on a schedule to storage outside the
 machine, so a dead disk does not take the backups with it. A backup is the archive described above (database, avatars,
-books, packs, audio), encrypted on the server before it leaves.
+books, packs without the speech packs, audio), encrypted on the server before it leaves.
 
 ### The passphrase
 

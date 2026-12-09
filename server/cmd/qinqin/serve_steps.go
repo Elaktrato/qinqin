@@ -32,6 +32,7 @@ import (
 	"qinqin/internal/reminders"
 	"qinqin/internal/speech"
 	"qinqin/internal/speech/engine"
+	"qinqin/internal/speechpack"
 	"qinqin/internal/update"
 	"qinqin/internal/webdist"
 )
@@ -59,11 +60,13 @@ type instance struct {
 	tokens   auth.TokenPolicy
 	tess     *journal.Tesseract
 	speech   *engine.Manager // the natural voice's sidecars; nothing runs until a request
-	pkgs     *datapkg.Builder
-	pkgsDone <-chan struct{} // closed once the package builder stopped
-	build    api.Build
-	updates  update.ProviderConfig
-	apiJobs  api.Jobs // the API's background jobs (stage sweeper, staged imports, restores)
+	// speechCache is the natural voice's one clip cache (reconcileSpeech).
+	speechCache *speech.Cache
+	pkgs        *datapkg.Builder
+	pkgsDone    <-chan struct{} // closed once the package builder stopped
+	build       api.Build
+	updates     update.ProviderConfig
+	apiJobs     api.Jobs // the API's background jobs (stage sweeper, staged imports, restores)
 }
 
 // runJanitor runs fn as one of the janitors.
@@ -185,6 +188,32 @@ func (in *instance) detectSpeech(ctx context.Context) {
 		log.Printf("speech: natural voice not available: %s", st.Reason)
 	}
 	in.speech = engine.NewManager(st, engine.Options{Path: sp.Engine, ORTDylib: sp.ORTDylib, Threads: sp.Threads, Idle: sp.Idle, Logf: log.Printf})
+}
+
+// reconcileSpeech checks the natural voice's files at start, before the
+// listener: a speech pack whose files are missing (a restored backup leaves
+// packs/speech/ out) is marked "Files missing: reinstall", and is never
+// fetched on its own; a clip file without a row and a row without its file
+// (speech-cache/ is not backed up either) are removed. It makes the one clip
+// cache (QINQIN_SPEECH_CACHE_MB, decimal MB) that the API's speech routes
+// fill and Server admin → Speech reports and empties. A failure is logged;
+// the server starts anyway.
+func (in *instance) reconcileSpeech(ctx context.Context) {
+	in.speechCache = speech.NewCache(in.db, in.data, int64(in.cfg.Speech.CacheMB)*1_000_000)
+	marked, err := speechpack.Reconcile(ctx, in.db, packs.SpeechStore(in.data))
+	if err != nil {
+		log.Printf("speech: check the speech packs: %v", err)
+	}
+	for _, id := range marked {
+		log.Printf("speech: pack %s: files missing; reinstall it from Server admin → Packs → Available to install", id)
+	}
+	files, rows, err := in.speechCache.Reconcile(ctx)
+	if err != nil {
+		log.Printf("speech: check the clip cache: %v", err)
+	}
+	if files > 0 || rows > 0 {
+		log.Printf("speech: clip cache: %d stray files removed, %d rows without a file dropped", files, rows)
+	}
 }
 
 // installBundled installs what the bundled packs bring and starts the
@@ -332,9 +361,11 @@ func (in *instance) apiOptions() []api.Option {
 		api.WithDoctorSettings(cfg.Doctor),
 		// Available to install (QINQIN_PACK_FETCH) and Server admin → Speech.
 		api.WithPackFetch(cfg.Speech.PackFetch),
-		// The natural voice's clip cache (QINQIN_SPEECH_CACHE_MB, decimal
-		// MB), which Server admin → Speech reports and empties.
-		api.WithSpeechCache(speech.NewCache(in.db, in.data, int64(cfg.Speech.CacheMB)*1_000_000)),
+	}
+	// The natural voice's one clip cache (reconcileSpeech made it): the
+	// speech routes fill it, Server admin → Speech reports and empties it.
+	if in.speechCache != nil {
+		opts = append(opts, api.WithSpeechCache(in.speechCache))
 	}
 	if in.speech != nil {
 		opts = append(opts, api.WithSpeechEngine(in.speech))

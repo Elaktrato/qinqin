@@ -20,6 +20,8 @@ import (
 	"golang.org/x/text/unicode/norm"
 
 	"qinqin/internal/lexicon"
+	"qinqin/internal/model"
+	"qinqin/internal/overlay"
 	"qinqin/internal/pack"
 	"qinqin/internal/packs"
 	"qinqin/internal/secretbox"
@@ -129,6 +131,53 @@ type Options struct {
 	Logf func(format string, a ...any)
 	// Now is the clock of the hourly budgets (nil: time.Now).
 	Now func() time.Time
+	// Entry is the entry as its caller sees it (nil: DefaultEntry). The API
+	// passes the view of GET /api/entries/{id}.
+	Entry EntryFunc
+}
+
+// EntryView is an entry as its caller sees it, as far as the natural voice
+// reads it: its language, its written form and its readings, with the
+// caller's own patch of the entry applied (GET /api/entries/{id}).
+type EntryView struct {
+	Language string
+	Written  string
+	Readings []model.Reading
+}
+
+// EntryFunc answers the entry id as user sees it, with ctx's dictionary
+// viewer; ErrNoEntry when it does not exist or the caller may not see it.
+type EntryFunc func(ctx context.Context, user, id int64) (EntryView, error)
+
+// ErrNoEntry: no entry of that id that the caller may see (404 not_found).
+var ErrNoEntry = errors.New("speech: no such entry")
+
+// DefaultEntry is the entry as GET /api/entries/{id} shows it to user,
+// without the server's and the groups' corrections (the API adds those):
+// the lexicon loads only the entries ctx's viewer may see, a caller who
+// may not see local dictionaries finds none of their headwords, and user's
+// own patch of the written form and the readings is applied.
+func DefaultEntry(sqlDB *sql.DB) EntryFunc {
+	return func(ctx context.Context, user, id int64) (EntryView, error) {
+		e, err := lexicon.Store{DB: sqlDB}.Get(ctx, id)
+		if errors.Is(err, lexicon.ErrNotFound) {
+			return EntryView{}, ErrNoEntry
+		}
+		if err != nil {
+			return EntryView{}, fmt.Errorf("speech: entry %d: %w", id, err)
+		}
+		if pack.LocalHidden(ctx) && strings.HasPrefix(e.Key, lexicon.LocalKeyPrefix) {
+			return EntryView{}, ErrNoEntry
+		}
+		base := model.EntryBase{ID: e.ID, Written: e.Headword()}
+		for _, r := range e.Readings {
+			base.Readings = append(base.Readings, model.Reading{Type: r.Type, Value: r.Value, Plain: r.Plain, Ord: r.Ord})
+		}
+		if err := overlay.Apply(ctx, sqlDB, user, &base); err != nil {
+			return EntryView{}, fmt.Errorf("speech: entry %d: %w", id, err)
+		}
+		return EntryView{Language: e.Language, Written: base.Written, Readings: base.Readings}, nil
+	}
 }
 
 // Service speaks: it turns a request into a cached clip (plan D3). Its
@@ -141,6 +190,7 @@ type Service struct {
 	cache  *Cache
 	lim    *limiter
 	logf   func(string, ...any)
+	entry  EntryFunc
 
 	mu      sync.Mutex
 	packs   map[string]*langPack // by language
@@ -158,13 +208,45 @@ func NewService(o Options) *Service {
 	if o.Now == nil {
 		o.Now = time.Now
 	}
+	if o.Entry == nil {
+		o.Entry = DefaultEntry(o.DB)
+	}
 	return &Service{db: o.DB, store: packs.SpeechStore(o.DataDir), engine: o.Engine, sealer: o.Sealer, cache: o.Cache,
-		lim: newLimiter(o.Limits, o.Now), logf: o.Logf, packs: map[string]*langPack{}, flights: map[string]*flight{}}
+		lim: newLimiter(o.Limits, o.Now), logf: o.Logf, entry: o.Entry, packs: map[string]*langPack{}, flights: map[string]*flight{}}
 }
 
 // Cache is the service's clip cache (Server admin → Speech, the clip
 // route).
 func (s *Service) Cache() *Cache { return s.cache }
+
+// Status is what GET /api/speech answers (api.json status): whether the
+// natural voice is offered, and the languages it speaks with their packs.
+type Status struct {
+	Enabled   bool
+	Languages []speechpack.Ready // sorted by language; empty unless Enabled
+}
+
+// Status is the natural voice as a learner's client sees it: offered when
+// the engine was found at start, QINQIN_SECRET is usable, the
+// administrator's switch is on and at least one speech pack is installed
+// with its files; then one language per such pack.
+func (s *Service) Status(ctx context.Context) (Status, error) {
+	if s.sealer == nil || s.engine == nil || !s.engine.Available() {
+		return Status{}, nil
+	}
+	on, err := Enabled(ctx, s.db)
+	if err != nil {
+		return Status{}, fmt.Errorf("speech: the switch: %w", err)
+	}
+	if !on {
+		return Status{}, nil
+	}
+	ready, err := speechpack.ReadyPacks(ctx, s.db)
+	if err != nil {
+		return Status{}, err
+	}
+	return Status{Enabled: len(ready) > 0, Languages: ready}, nil
+}
 
 // langCode is a language as it may appear in a log line: anything else is
 // logged as "?".
@@ -228,7 +310,7 @@ func (s *Service) speak(ctx context.Context, user int64, req Request, out *outco
 
 	var text, reading string
 	if req.EntryID != nil {
-		if text, reading, err = s.entryText(ctx, *req.EntryID, req.Lang); err != nil {
+		if text, reading, err = s.entryText(ctx, user, *req.EntryID, req.Lang); err != nil {
 			return Result{}, err
 		}
 	} else {
@@ -317,20 +399,17 @@ func (s *Service) available(ctx context.Context, lang string) (*langPack, error)
 	return lp, nil
 }
 
-// entryText is the written form and the first reading of the entry id in
-// lang, after the visibility check of GET /api/entries/{id}: the lexicon
-// loads only the entries ctx's viewer may see, and a caller who may not see
-// local dictionaries finds none of their headwords (404 not_found).
-func (s *Service) entryText(ctx context.Context, id int64, lang string) (text, reading string, err error) {
-	e, err := lexicon.Store{DB: s.db}.Get(ctx, id)
-	if errors.Is(err, lexicon.ErrNotFound) {
+// entryText is the written form and the first reading of the language of
+// the entry id as user sees it (Options.Entry: the view of GET
+// /api/entries/{id}, with the caller's own patch of the written form and
+// the readings), after its visibility check (404 not_found).
+func (s *Service) entryText(ctx context.Context, user, id int64, lang string) (text, reading string, err error) {
+	e, err := s.entry(ctx, user, id)
+	if errors.Is(err, ErrNoEntry) {
 		return "", "", errNotFound
 	}
 	if err != nil {
-		return "", "", fmt.Errorf("speech: entry %d: %w", id, err)
-	}
-	if pack.LocalHidden(ctx) && strings.HasPrefix(e.Key, lexicon.LocalKeyPrefix) {
-		return "", "", errNotFound
+		return "", "", err
 	}
 	if e.Language != lang {
 		return "", "", badRequest("The entry is not in that language.")
@@ -342,8 +421,8 @@ func (s *Service) entryText(ctx context.Context, id int64, lang string) (text, r
 			break
 		}
 	}
-	if len(e.Forms) > 0 {
-		return e.Forms[0].Text, reading, nil
+	if strings.TrimSpace(e.Written) != "" {
+		return e.Written, reading, nil
 	}
 	if reading == "" {
 		return "", "", errNoReading

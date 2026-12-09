@@ -41,6 +41,11 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   recorded with the sidecar's `njd`.
 - Task C5 (the Go front ends, `server/internal/speech/frontend` and `server/internal/speech/kokoro`): `zh-g2p.json`
   `source.commit` is the misaki commit the map was ported from (`d67010ea…2425`); no case changed.
+- Task C7 (the routes): `GET /api/speech`, `POST /api/speech` and `GET /api/speech/clips/{file}` join
+  `auth/permissions.json`, `maintenance/routes.json` (`read`, `write`, `read`) and the service worker's route fixture
+  (all `bypass`); the two GETs join `auth/tokens-routes.json` (`read`, any workspace). With `entryId` the server reads
+  the entry as the caller sees it on `GET /api/entries/{id}`, with their own edit of the written form and readings.
+  No fixture value changed (the test sidecar's sine is now 0.5 s, as `api.json` says).
 
 ## Home prompts stay dismissed (contract 163)
 

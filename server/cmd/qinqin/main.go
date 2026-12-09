@@ -216,6 +216,7 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	in.startServices(ctx)
 	in.detectOCR(ctx)
 	in.detectSpeech(ctx)
+	in.reconcileSpeech(ctx)
 	in.installBundled(ctx)
 	in.settleUpdates(ctx)
 	if err := in.serveHTTP(ctx, listen); err != nil {

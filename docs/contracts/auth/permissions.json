@@ -1647,6 +1647,24 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "GET /api/speech",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/speech/clips/{file}",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/starter-sets",
 			"access": "public",
 			"token": null,
@@ -2796,6 +2814,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "shared"
+		},
+		{
+			"pattern": "POST /api/speech",
+			"access": "user",
+			"token": null,
+			"owner": "server"
 		},
 		{
 			"pattern": "POST /api/study/eligibility",
