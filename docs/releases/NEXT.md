@@ -51,6 +51,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Community, a group and its subpages, a challenge, Sharing and the study plan now use the same column width as the
   other pages, so their titles, rows and empty states line up with the rest. In the Design editor's preview, the
   menu bar sample is inset like the content above it.
+- **Dictation cards no longer scroll while you write by hand.** When a dictation card opened, its answer field was
+  scrolled to the middle of the screen a moment later even if you had already tapped "Write by hand", so the page
+  could move under your pen mid-stroke. The field is now centred only while it still has focus.
 
 ## Upgrading
 
