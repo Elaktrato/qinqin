@@ -1,5 +1,5 @@
 <script lang="ts">
-	// The study face of the session (#101, #418): the card's chrome (chips, the note, the status lines, the grade
+	// The study face of the session (#101, #418): the card's chrome (the status tags, the note, the status lines, the grade
 	// bar, Back and Return) and the card itself, keyed by its showing. Markup and styles moved from the session
 	// page unchanged; the state is the page's controller (sessionController.svelte.ts), the hints its SessionHints.
 	import { t } from '#lib/i18n/index.ts';
@@ -15,7 +15,6 @@
 	import type { CardHints } from '#lib/features/flashcards/face/cardHints.svelte.ts';
 	import HintScope from '#lib/features/flashcards/face/HintScope.svelte';
 	import Button from '#lib/ui/Button.svelte';
-	import Tag from '#lib/ui/Tag.svelte';
 	import { hearsFirst, type StudySessionController } from './sessionController.svelte';
 	import type { SessionHints } from './sessionHints.svelte';
 	import SessionCard from './SessionCard.svelte';
@@ -39,14 +38,41 @@
 		/** The card's hint state, bound from its HintScope. */
 		cardHints?: CardHints | null;
 	} = $props();
+
+	// Between cards (#486): the next card is usually prepared already; when one still loads, "Loading card…" appears
+	// only after a moment, so a quick swap never flashes it. The status region is there from the start.
+	const LOADING_TEXT_DELAY_MS = 600;
+	let slowCard = $state(false);
+	$effect(() => {
+		if (ctl.shownCard !== null) {
+			slowCard = false;
+			return;
+		}
+		const timer = setTimeout(() => (slowCard = true), LOADING_TEXT_DELAY_MS);
+		return () => clearTimeout(timer);
+	});
+
+	// The status tags of this showing (#486: plain text, so the header counts them in its three places).
+	const statusTags = $derived.by(() => {
+		const out: string[] = [];
+		if (ctl.practiceLabel !== null) out.push(ctl.practiceLabel);
+		if (ctl.viewing !== null && ctl.viewing.suspended === true) out.push(t('study.session.suspendedChip'));
+		else if (ctl.viewing !== null && ctl.viewing.grade !== null) out.push(t('study.session.regrade.chip', { grade: ctl.gradeNames[ctl.viewing.grade] }));
+		if (item.kind === 'sentence' && ctl.shownCard !== null) out.push(ctl.tierLabels[ctl.shownCard.tier]);
+		if (item.reshow !== undefined) out.push(t('study.session.again', { n: item.reshow + 1, max: MAX_RESHOWS + 1 }));
+		if (item.virtual && item.kind !== 'vocab') out.push(t('study.session.new'));
+		return out;
+	});
 </script>
 
 <StudyFace
 	{kindLabel}
 	{onend}
-	onmenu={ctl.menuCard !== null ? ctl.openMenu : undefined}
+	onmenu={ctl.openMenu}
+	menuDisabled={ctl.menuCard === null}
 	menuOpen={ctl.menuOpen}
 	{...ctl.deckAndLevel(item)}
+	tags={statusTags}
 	cardLabel={t('study.session.cardLabel', { kind: kindLabel })}
 	headingLabel={t('study.session.cardHeading', {
 		kind: kindLabel,
@@ -54,13 +80,7 @@
 		total: ctl.queueProgress.total
 	})}
 	progress={ctl.queueProgress}
-	countText={ctl.queueProgress.pending > 0
-		? t('study.session.progressRepeat', {
-				position: ctl.queueProgress.position,
-				total: ctl.queueProgress.total,
-				count: ctl.queueProgress.pending
-			})
-		: t('study.session.count', { position: ctl.queueProgress.position, total: ctl.queueProgress.total })}
+	countText={t('study.session.count', { position: ctl.queueProgress.position, total: ctl.queueProgress.total })}
 	done={ctl.shownDone && ctl.shownCard !== null}
 	keys={ctl.ownKeys
 		? ctl.ownKeysLine
@@ -75,25 +95,6 @@
 			)))}
 	bind:heading={ctl.faceHeading}
 >
-	{#snippet chips()}
-		{#if ctl.practiceLabel !== null}
-			<Tag>{ctl.practiceLabel}</Tag>
-		{/if}
-		{#if ctl.viewing !== null && ctl.viewing.suspended === true}
-			<Tag>{t('study.session.suspendedChip')}</Tag>
-		{:else if ctl.viewing !== null && ctl.viewing.grade !== null}
-			<Tag>{t('study.session.regrade.chip', { grade: ctl.gradeNames[ctl.viewing.grade] })}</Tag>
-		{/if}
-		{#if item.kind === 'sentence' && ctl.shownCard !== null}
-			<Tag>{ctl.tierLabels[ctl.shownCard.tier]}</Tag>
-		{/if}
-		{#if item.reshow !== undefined}
-			<Tag>{t('study.session.again', { n: item.reshow + 1, max: MAX_RESHOWS + 1 })}</Tag>
-		{/if}
-		{#if item.virtual && item.kind !== 'vocab'}
-			<Tag>{t('study.session.new')}</Tag>
-		{/if}
-	{/snippet}
 	{#snippet note()}
 		{#if ctl.shownCard !== null}
 			<NoteAnswer text={ctl.shownDone && !ctl.offlineSession ? ctl.sessionNotes.get(ctl.shownCard.item.entryId) : undefined} />
@@ -164,7 +165,7 @@
 			<Button onclick={ctl.retryEntry}>{t('study.session.retry')}</Button>
 		</div>
 	{:else if ctl.shownCard === null}
-		<p class="hint loading-card" role="status">{t('study.session.loadingCard')}</p>
+		<p class="hint loading-card" role="status">{slowCard ? t('study.session.loadingCard') : ''}</p>
 	{:else}
 		{@const current = ctl.shownCard}
 		{@const starter = hints.starterOf(current)}

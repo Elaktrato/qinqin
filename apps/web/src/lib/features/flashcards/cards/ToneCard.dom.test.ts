@@ -1,5 +1,6 @@
 import { testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
-import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/svelte';
+import { tick } from 'svelte';
 import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
 import type { Entry } from '#lib/api/types.ts';
 import type { FlowItem } from '../session/cardFlow';
@@ -116,7 +117,9 @@ describe('ToneCard on the open page (#101)', () => {
 
 	it('the selected tone number is pressed (aria-pressed) and underlined, not filled', async () => {
 		setup();
-		await fireEvent.click(screen.getAllByRole('button', { name: '2: second tone, rising' })[0]);
+		await fireEvent.click(screen.getByRole('button', { name: 'Tone for syllable 1' }));
+		await fireEvent.click(screen.getByRole('button', { name: '2: second tone, rising' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Tone for syllable 1' }));
 		const pressed = document.querySelectorAll('.tone-buttons button[aria-pressed="true"]');
 		expect(pressed).toHaveLength(1);
 		const style = source.slice(source.indexOf('<style'));
@@ -263,5 +266,90 @@ describe('ToneCard and tone sandhi (#300)', () => {
 		await answer('2', '3');
 		expect(onDone.mock.calls[0][0]).toMatchObject({ meta: { mistakes: 0 } });
 		expect(shown(container)).toEqual(['nǐ → ní', 'hǎo']);
+	});
+});
+
+describe('ToneCard on a phone (#486)', () => {
+	const buKeQi = {
+		...entry,
+		written: '不客气',
+		readings: [{ type: 'pinyin', value: 'bù kè qi', plain: 'bu4ke4qi5', ord: 0 }]
+	} as unknown as Entry;
+	const style = source.slice(source.indexOf('<style'));
+	const rule = (selector: string) => style.match(new RegExp(`\\n\\t${selector.replace(/\./g, '\\.')}\\s*\\{([^}]*)\\}`))?.[1] ?? '';
+
+	it('three pads fit in one row: each syllable takes at most a third of the row, the pad stays square', () => {
+		expect(rule('.syllables')).toMatch(/width:\s*100%/);
+		expect(rule('.syllable')).toMatch(/max-width:\s*calc\(\(100% - 2 \* var\(--space-3\)\) \/ 3\)/);
+		expect(rule('.syllable')).toMatch(/min-width:\s*0/);
+		expect(rule('.pad')).toMatch(/width:\s*100%/);
+		expect(rule('.pad')).toMatch(/aspect-ratio:\s*1/);
+		expect(rule('.pad')).not.toMatch(/\bheight:\s*\d/);
+	});
+
+	it('no row of 1–5 under the pads: the tone buttons are not there until asked for', () => {
+		const { container } = setup({ entry: buKeQi });
+		expect(pads()).toHaveLength(3);
+		expect(container.querySelector('.tone-buttons')).toBeNull();
+		expect(screen.queryByRole('button', { name: /^[1-5]: / })).toBeNull();
+		expect(container.querySelectorAll('.syllable')).toHaveLength(3);
+		for (const syllable of container.querySelectorAll('.syllable')) expect(syllable.textContent).not.toMatch(/[1-5][ˉˊˇˋ·]/);
+	});
+
+	it('a button per pad chooses its tone without a gesture (WCAG 2.5.1): five tones, the choice, focus back', async () => {
+		setup({ entry: buKeQi });
+		const open = screen.getByRole('button', { name: 'Tone for syllable 2' });
+		expect(open.getAttribute('type')).toBe('button');
+		expect(open.getAttribute('aria-expanded')).toBe('false');
+		await fireEvent.click(open);
+		await tick();
+		expect(open.getAttribute('aria-expanded')).toBe('true');
+		const group = screen.getByRole('group', { name: 'Tone for syllable 2' });
+		expect(open.getAttribute('aria-controls')).toBe(group.id);
+		const tones = within(group).getAllByRole('button');
+		expect(tones.map((b) => b.getAttribute('aria-label'))).toEqual([
+			'1: first tone, high level',
+			'2: second tone, rising',
+			'3: third tone, dipping',
+			'4: fourth tone, falling',
+			'5: neutral tone'
+		]);
+		expect(document.activeElement).toBe(tones[0]);
+		await fireEvent.click(tones[3]);
+		await tick();
+		expect(pads()[1].getAttribute('aria-label')).toBe('Syllable 2, 客: fourth tone, falling');
+		expect(screen.queryByRole('group', { name: 'Tone for syllable 2' })).toBeNull();
+		expect(open.getAttribute('aria-expanded')).toBe('false');
+		expect(document.activeElement).toBe(open);
+	});
+
+	it('opened again, the chosen tone is pressed and has focus; Escape closes and returns focus', async () => {
+		setup({ entry: buKeQi });
+		await key('4');
+		const open = screen.getByRole('button', { name: 'Tone for syllable 1' });
+		await fireEvent.click(open);
+		await tick();
+		const pressed = screen.getByRole('button', { name: '4: fourth tone, falling' });
+		expect(pressed.getAttribute('aria-pressed')).toBe('true');
+		expect(document.activeElement).toBe(pressed);
+		await fireEvent.keyDown(pressed, { key: 'Escape' });
+		await tick();
+		expect(screen.queryByRole('group', { name: 'Tone for syllable 1' })).toBeNull();
+		expect(document.activeElement).toBe(open);
+		expect(pads()[0].getAttribute('aria-label')).toBe('Syllable 1, 不: fourth tone, falling');
+	});
+
+	it('swipe and tap stay: a tap on a pad is the neutral tone; the 1–5 keys still set the highlighted pad', async () => {
+		setup({ entry: buKeQi });
+		const pad = pads()[2];
+		pad.setPointerCapture = () => {};
+		await fireEvent.pointerDown(pad, { isPrimary: true, pointerType: 'touch', clientX: 10, clientY: 10, pointerId: 1 });
+		await fireEvent.pointerUp(pad, { isPrimary: true, pointerType: 'touch', clientX: 10, clientY: 10, pointerId: 1 });
+		expect(pad.getAttribute('aria-label')).toBe('Syllable 3, 气: neutral tone');
+	});
+
+	it('no tone buttons once the answer is checked', async () => {
+		setup({ entry: buKeQi, done: true });
+		expect(screen.queryByRole('button', { name: /^Tone for/ })).toBeNull();
 	});
 });
