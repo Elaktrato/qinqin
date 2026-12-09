@@ -1,351 +1,439 @@
-# Natural voice for Say it: Kokoro speech packs in the browser (owner decision 2026-12-09) Implementation Plan
+# Natural voice for Say it: Kokoro speech packs, synthesized on the server (owner decisions 2026-12-09) Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: superpowers:subagent-driven-development (fresh implementer per task,
-> independent review on the strongest model with a licensing, files, memory and security focus, one fix wave,
-> mutation checks of at least three new tests per phase). Steps use checkbox (`- [ ]`) syntax. Work test-first:
-> write the test, run it, see it fail, implement, see it pass. The owner always runs plans subagent-driven, but
-> nobody dispatches an implementer until the owner says "start". Tasks marked **[DOWNLOAD]** need the owner's
-> approval of each named download first (name, source, size, listed under "Downloads that need approval"); tasks
-> marked **[RUST]** need the Rust toolchain in `/home/user/qq-tools/{rustup,cargo}`
-> (`export RUSTUP_HOME=/home/user/qq-tools/rustup CARGO_HOME=/home/user/qq-tools/cargo PATH=/home/user/qq-tools/cargo/bin:$PATH`).
+> independent review on the strongest model with a licensing, process-isolation, privacy and resource-limits focus,
+> one fix wave, mutation checks of at least three new tests per phase). Steps use checkbox (`- [ ]`) syntax. Work
+> test-first: write the test, run it, see it fail, implement, see it pass. The owner always runs plans
+> subagent-driven, but nobody dispatches an implementer until the owner says "start".
+>
+> Task markers:
+> - **[DOWNLOAD]** needs the owner's approval of each named download first (see "Downloads that need approval").
+> - **[RUST]** needs the Rust toolchain in `/home/user/qq-tools/{rustup,cargo}`
+>   (`export RUSTUP_HOME=/home/user/qq-tools/rustup CARGO_HOME=/home/user/qq-tools/cargo PATH=/home/user/qq-tools/cargo/bin:$PATH`).
+> - **[DOCKER]** builds or runs in a local Alpine container, because the speech engine links Alpine's onnxruntime.
 
-**Goal:** In a plain browser the device voice (Web Speech) gives no samples, so Say it (#492/#519) shows no model wave
-when there is no recorded clip and no AI voice. This plan adds an **optional, opt-in speech engine that runs in the
-browser**: Kokoro-82M v1.0 (voices `jf_alpha`, `jm_kumo`) for Japanese and Kokoro-82M v1.1-zh (voices `zf_001`,
-`zm_010`) for Chinese, run by onnxruntime-web (wasm, one thread) in a Web Worker. An administrator installs the speech
-packs on the server, which fetches pinned upstream files and checks each SHA-256. A learner turns on the natural voice
-for one device, downloads it with its size shown, and from then on Say it gets a model wave, also offline. Play the
-model plays the same audio, so the learner hears the wave they see. Spanish stays on the device voice.
+**Revision 2 (2026-12-09, owner):** the voice is made **on the server, not in the browser**. The owner asked whether
+the CSP change (`'wasm-unsafe-eval'`) could be avoided. In the browser it cannot, so the server makes the audio:
+the browser fetches an ordinary WAV from its own qinqin server, and the CSP stays as it is. Revision 1 (an engine in
+the browser: onnxruntime-web, Cache Storage, a download on each device) is replaced wholesale. What carries over:
+the licences, the pinned onnx-community model sources, readings taken from the card, the zh front end following the
+app's pinyin and tone-sandhi rules, jpreprocess for Japanese, the data left out on purpose, the replaced row in
+`docs/sources.md`, the licence-check extensions and the contracts.
+
+**Goal:** In a plain browser the device voice (Web Speech) cannot be captured as audio. So Say it (#492/#519) shows no
+model wave when there is no recorded clip and no AI voice. This plan adds an optional **natural voice made by the
+server**:
+
+- Kokoro-82M v1.0 (voices `jf_alpha`, `jm_kumo`) for Japanese, and Kokoro-82M v1.1-zh (voices `zf_001`, `zm_010`) for
+  Chinese.
+- The model runs in a small sidecar process next to the Go server.
+- An administrator installs the packs (the server fetches pinned upstream files and checks their SHA-256) and switches
+  the voice on for the server. Learners then get a model wave in any browser and in the Android app, while online.
+- Play the model plays the same audio, so you hear the wave you see.
+- Spanish stays on the device voice. Offline there is no natural voice: the device voice speaks, as today.
 
 **Architecture:**
 
-- **Server.** A new pack type `speech`, format `kokoro-onnx-1`. A speech pack is a folder with the model, the voices, the tokenizer,
-  for Japanese the dictionary of the G2P front end (the step that turns text into phonemes), and its licence files.
-  It is imported into a content-addressed store `<data>/speech/` (like `<data>/audio/`). From it the server builds an
-  optional data package `speech.<packId>`, whose `data.sqlite` lists every file with its SHA-256 and the hashes of its
-  4 MiB chunks. The big files are served chunk by chunk from `GET /api/speech/files/{sha256}/{chunk}`.
-- **Fetching packs.** `server/internal/fetchpack` adds a generic list of packs to fetch, compiled into the server:
-  pinned HTTPS URLs, byte sizes and SHA-256s. It has a downloader behind netguard that checks every size and hash, and
-  a staged install that goes through `packs.Import`. Two ways in: Server admin → Packs → **Available to install** (a
-  licence check box, as for uploads), and `qinqin packs fetch <id> --out <dir>` for servers without internet. No model
-  file is ever committed.
-- **Runtime.** The code that runs the model comes from the server's own build:
-  - the onnxruntime-web `.wasm`, copied from the web build's `node_modules` (same version as the bundled JS);
-  - the Japanese G2P wasm (`wasm/g2p-ja/`, Rust: jpreprocess 0.17.0 with a plain C ABI, the dictionary loaded from
-    bytes), built from source in a Docker stage.
+- **The sidecar** is `qinqin-speech`, a Rust binary in a new `speech-engine/` folder. It is built from source in a
+  Docker stage and shipped in the image as `/usr/libexec/qinqin/qinqin-speech`. It links nothing at build time and
+  loads Alpine's `libonnxruntime.so` (MIT) at run time, through the `ort` crate's `load-dynamic` feature. It runs
+  jpreprocess 0.17.0 natively, with the naist-jdic dictionary read from the speech pack's files. The Go server talks
+  to it over stdin/stdout with a length-prefixed protocol, and keeps the Go binary pure Go, static and
+  `CGO_ENABLED=0`.
+  - **No language logic in the sidecar.** It does three things: `njd` (text → jpreprocess NJD lines), `load`
+    (model + voices), and `synth` (token ids + voice + speed → float samples).
+  - **Everything else is Go**, in `server/internal/speech/`, and tested with a fake engine: the ja front end (a port
+    of misaki's cutlet path), the zh front end (pinyin from the card, sandhi per `docs/contracts/tones/sandhi.json`,
+    misaki's `ZH_MAP`), Kokoro tokens and voice style, the NaN/silence guard, WAV encoding, the cache, the queue and
+    the limits.
+- **The engine is optional.** It is detected at start like Tesseract (`journal.DetectTesseract`). If it is missing,
+  or no pack is installed, or the administrator switched it off, the feature is hidden.
+- **The packs** are `kokoro-ja` and `kokoro-zh`, of a new pack type `speech` that builds no data package. They are
+  fetched by `server/internal/fetchpack`: a list of pinned recipes, a netguard downloader, a staged install through
+  `packs.Import`. An administrator starts it from Server admin → Packs → **Available to install**, or with
+  `qinqin packs fetch` on a server without internet. They are stored like every pack under
+  `<data>/packs/speech/<id>/<version>/`.
+- **The API:**
+  - `GET /api/speech` gives the status: enabled, languages, voices.
+  - `POST /api/speech` takes `{lang, text | entryId, reading?, voice}` and answers `{clip, seconds}`.
+  - `GET /api/speech/clips/{key}.wav` serves the clip: immutable, ETag.
 
-  Both sit in `/opt/qinqin/speech-runtime/` and are listed in each speech package.
-- **Web.** These modules live in `apps/web/src/lib/speech/`:
-  - `store.ts`: download, verify, cache in Cache Storage `qinqin-speech-v1`, remove.
-  - `ja.ts`: the misaki cutlet port, reusing the spike's `ja_g2p.mjs`, plus a path for a reading the caller already
-    has.
-  - `zh.ts`: pinyin → Kokoro zh tokens, using the app's existing `parsePinyin`/`spokenTones`.
-  - `kokoro.ts`: token ids, choosing the style from the voice, and the NaN/silence guard.
-  - `g2pWasm.ts`: the ABI loader.
-  - `speech.worker.ts`: onnxruntime-web, `numThreads = 1`, the wasm bytes passed in through `env.wasm.wasmBinary`.
-  - `engine.ts`: the page side, with a per-session LRU of WAV blobs.
+  The text travels in the POST body, so it is never in a URL or a log. Clips are kept in a server-wide cache keyed
+  by an HMAC of (model SHA-256, voice SHA-256, speed, token ids). The cache holds no text and no user identity, has a
+  size cap with LRU eviction, and is left out of backups.
+- **The web** gets a client (`lib/api/speech.ts`), a user voice choice in Settings → Audio, the admin pages, and in
+  `lib/speaking/modelSource.ts` a new step `natural`. Its order is decided in D3 below.
 
-  `lib/speaking/modelSource.ts` gets a new step `engine` after the Android device audio. A device setting
-  "Natural voice" sits in Settings → Audio.
+**Tech stack:**
 
-**Tech stack:** Go 1.27 stdlib (`archive/tar`, `compress/gzip`, `crypto/sha256`, netguard), the existing modernc SQLite;
-SvelteKit 2 / Svelte 5, vitest; **new npm dependency `onnxruntime-web`** (MIT; its dependencies flatbuffers and long
-are Apache-2.0, protobufjs is BSD-3-Clause, guid-typescript is ISC, platform is MIT). Rust (pinned in
-`wasm/g2p-ja/rust-toolchain.toml`, target `wasm32-unknown-unknown`): jpreprocess 0.17.0 (BSD-3-Clause), whose crate
-tree is MIT/Apache-2.0/Unicode-3.0/Unlicense/BSL-1.0/BSD-3-Clause, plus lindera-dictionary 7.0.0. No wasm-bindgen.
+- Go 1.27 stdlib (`archive/tar`, `compress/gzip`, `crypto/hmac`, `os/exec`), netguard, the existing ratelimit
+  package, modernc SQLite.
+- Rust (pinned by `speech-engine/rust-toolchain.toml`, musl target in the Docker stage): jpreprocess 0.17.0
+  (BSD-3-Clause) and its crate tree (MIT/Apache-2.0/Unicode-3.0/Unlicense/BSL-1.0/BSD-3-Clause), and `ort` (MIT OR
+  Apache-2.0, `default-features = false`, `load-dynamic`), at the version S1 pairs with Alpine's onnxruntime.
+- Alpine package `onnxruntime` (MIT; Alpine v3.23 has 1.23.0 in community, and S1 checks the image's Alpine 3.25)
+  and its dependencies, whose licences S1 lists.
+- SvelteKit 2 / Svelte 5, vitest.
+- **No new npm dependency, no wasm, no cgo.**
 
-**Spec:** none separate; this plan holds the decisions (section "Decisions"). Inputs:
+**Spec:** none separate; this plan holds the decisions (section "Decisions"). Inputs: the owner's decisions of
+2026-12-09 (the feature; then "server-side, keep the CSP"). The feasibility spike is in
+`/tmp/claude-1000/-home-user-www-github-qinqin--claude-worktrees-qinqin-v0100-finish-0f5f07/b6580a62-cf75-4e2d-af15-71b300630bbb/scratchpad/tts-spike/`
+(`spike/jpp-wasm/`, `spike/node/ja_g2p.mjs`, `run_ja.mjs`, `run_zh_ort.mjs`, `nan_probe.mjs`, `samples/index.txt`,
+`zh_run.log`). The scratchpad may be cleared, so S0 copies what we reuse into the ledger first.
 
-- the owner's decision of 2026-12-09;
-- the feasibility spike in
-  `/tmp/claude-1000/-home-user-www-github-qinqin--claude-worktrees-qinqin-v0100-finish-0f5f07/b6580a62-cf75-4e2d-af15-71b300630bbb/scratchpad/tts-spike/`
-  (`spike/jpp-wasm/`, `spike/node/ja_g2p.mjs`, `run_ja.mjs`, `run_zh_ort.mjs`, `nan_probe.mjs`, `samples/index.txt`).
-  The scratchpad may be cleared: task S0 copies the parts we reuse into the ledger first.
+**Branch / worktree:** branch `feat/kokoro-speech` from `origin/develop`; this plan's commits are its first.
+Worktree `<wt>` = the executing session's worktree. The ledger (gitignored) is
+`<wt>/.superpowers/sdd/2026-12-09-kokoro-speech/progress.md`.
 
-**Branch / worktree:** branch `feat/kokoro-speech` from `origin/develop` (this plan's commit is its first). Worktree
-`<wt>` = the executing session's worktree. Ledger (gitignored): `<wt>/.superpowers/sdd/2026-12-09-kokoro-speech/progress.md`.
-
-**Dependency on #519 (decided):** the feature branch starts from `develop`, not from #519's branch
+**Dependency on #519 (decided):** the branch starts from `develop`, not from #519's
 `origin/feat/492-speaking-waveforms`.
 
-- Phases S, A, B, C, D and F touch no file that #519 changes, so they run now.
-- **Phase E (the integration into `modelSource.ts`, `SpeakPanel.svelte`, `SlideCompare.svelte` and the session's
-  play path) starts only after #519 is merged into `develop`.** Then merge `origin/develop` into `feat/kokoro-speech`
-  (`git merge --no-ff`, never a rebase).
-- If #519 changes its API before it merges (for example `ModelSource`, `ModelLoaderDeps` or the `CardAudio` fields),
-  E1 follows the merged code, not this plan's sketch.
+- Phases S, A, B, C, D and F touch no file #519 changes, so they can run now.
+- **Phase E (`modelSource.ts`, `SpeakPanel.svelte`, `SlideCompare.svelte`, the session's play path) starts only after
+  #519 is merged into `develop`.** Then merge `origin/develop` into `feat/kokoro-speech` with `--no-ff`, never a
+  rebase.
+- If #519's API changes before it merges, E1 follows the merged code.
 
-**Numbers at build time:** ContractVersion = the next free one when A1 is built (`develop` is at **163**, and #519
-takes none). Migration = `ls server/internal/db/migrations | tail -1` + 1 (`develop`'s last is
-`121_offline_device_bytes.sql`, so probably `122`). Record both in the ledger, and in the CHANGELOG entry.
+**Numbers at build time:**
+
+- ContractVersion: the next free one when A1 is built (`develop` is at **163**; #519 takes none).
+- Migration: `ls server/internal/db/migrations | tail -1` + 1 (`develop`'s last is `121_offline_device_bytes.sql`, so
+  probably `122`).
+- Record both in the ledger and in the CHANGELOG entry.
 
 ---
 
-## Open questions for the owner (each with my recommendation; the plan follows the recommendation unless overruled)
+## Open questions for the owner (each with my recommendation; the plan follows it unless overruled)
 
-1. **Should the natural voice speak every play button in a plain browser, or only Say it?** The brief's minimum is Say
-   it: the wave, and Play the model when the engine made the wave. **Recommendation: yes, as task E3, after E1/E2
-   land.** In a browser where it is downloaded, the natural voice replaces the device voice on the entry page's and the
-   cards' play buttons, behind a second switch "Use it for all play buttons" (default on). It never replaces a clip or
-   the AI voice, and never the Android app's device voice. Without your answer E3 is not built.
-2. **Content Security Policy.** WebAssembly needs `'wasm-unsafe-eval'` in `script-src`, and today's policy has none.
-   **Recommendation:** allow it only in the response of the speech worker's script, the built file
-   `_app/immutable/workers/speech.worker-<hash>.js`, chosen by its name in the build manifest. Every page and every
-   other worker keep today's policy. `'wasm-unsafe-eval'` allows compiling wasm only, never JS `eval`. Alternative:
-   allow it in the app's whole policy (simpler, but wider).
-3. **Docker image default.** The speech runtime (onnxruntime wasm, 14.8 MB, and the G2P wasm, about 1.4 MB) adds about
-   16 MB to the image and a Rust build stage (a few minutes, cached). That is under your 20 MB line for a build
-   argument of its own, but the Rust stage costs build time. **Recommendation: `WITH_SPEECH=1` by default**, so any
-   server can offer the packs without being rebuilt; `--build-arg WITH_SPEECH=0` leaves the runtime out, and the admin
-   page then says the packs need a build with it.
+1. **(a) Should the natural voice read every play button, not only Say it?** **Recommendation: yes, as task E3,
+   after E1/E2.** When the server offers it and the learner is online, it speaks wherever a play button would
+   otherwise use the device voice: the entry page and the cards. It never replaces a recorded clip or the AI voice.
+   Offline, or on any failure, the device voice speaks as today. The learner can turn it off with the voice choice
+   "Device voice only".
+   - Why: one consistent, better voice everywhere, and most words become cache hits after their first play.
+   - Cost: server CPU, bounded by the queue and the per-user limits.
+2. **(b) Should the published image include the speech engine (`WITH_SPEECH=1` by default)?** The engine is the
+   sidecar (a few MB) plus Alpine's `onnxruntime` and its libraries. S1 measures the exact size; I expect 30–60 MB.
+   That is over your 20 MB line, which is why it gets its own build argument. **Recommendation: yes, default on,
+   if S1 measures ≤ 60 MB and Trivy reports no unfixed HIGH/CRITICAL finding in those packages.**
+   - Without it, an admin of the published image cannot install the packs without building the image themselves.
+   - The engine is inert until an admin installs a pack and the switch is on: no process runs and no port opens.
+   - `--build-arg WITH_SPEECH=0` leaves it out.
+   - If S1 measures more than 60 MB, I recommend default off, with an Admin-deploying note on how to build it in.
+3. **(c) The order on Android.** You stated clip → AI voice → Android device audio → server voice. **Recommendation:
+   clip → AI voice → server natural voice (online, enabled) → Android device audio → none, on every platform.**
+   - The comparison is fairest when the model is the same voice on the phone and on the desktop: the pitch line and
+     the timing the learner learns from don't change with the device.
+   - Kokoro sounds better than many phones' installed voices, and some phones have no zh or ja voice at all.
+   - A clip made once is cached on the server and served to the next learner.
+   - The phone's voice stays the fallback offline and when the server is busy or fails, so nothing is lost.
 
 ---
 
 ## Decisions (licensing first, then the best UX, then the more private/secure option)
 
-### D1. Distribution: the server's pack system, files fetched by the server, nothing fetched by the browser from third parties
+### D1. How the server runs the models: a sidecar process (decided)
 
-- **Packs `kokoro-ja` and `kokoro-zh`.** The pack type is `speech`, so the packages are `speech.kokoro-ja` and
-  `speech.kokoro-zh`. The pack ids drop the `speech-` prefix because the package id already carries the type. The
-  admin list shows "Kokoro Japanese voice" and "Kokoro Chinese voice".
-- **What exists today.** Bundled packs are seeded from `plugins/data`. Large packs with a clear licence (Kanji alive
-  audio, KanjiVG, the pictures) are fetched by a script in a Docker stage with pinned SHA-256s and seeded from the
-  image. Uploads are capped at 128 MiB, and audio cannot be uploaded at all. No server fetches a pack at runtime yet.
-- **Why speech packs are fetched at runtime instead.** Baking 220 MB of models into every image is wrong: most servers
-  never use the feature, and it is far over the 20 MB line. So the server fetches the pinned upstream files when an
-  administrator asks. The list of packs to fetch (`server/internal/fetchpack/recipes.json`, embedded) pins:
-  - for every file: the HTTPS URL (Hugging Face `resolve/<commit>/…`, GitHub release download), the exact byte size
-    and its SHA-256;
-  - for each file taken out of an archive: its name, size and SHA-256;
-  - the pack's licence texts, which are committed (licence texts only, never data) and embedded in the server.
+What the server is today (read 2026-12-09):
 
-  The download goes through a netguard client: HTTPS only, at most 5 redirects, every hop to a public address, a cap
-  at the pinned size, the hash checked while streaming. It writes into a stage that `packs.Import` installs. A mismatch
-  stops the install and leaves nothing behind.
-- **Which upstream sources.**
+- The `build` stage compiles `CGO_ENABLED=0 go build -trimpath`, "pure Go, no CGO, so the binary is static".
+- The image is Alpine 3.25. CI builds one linux/amd64 image: there is no `platforms:` in `build.yml`.
+- Releases attach no server binaries, only the add-on zips. Developers and e2e run `go build` without cgo.
+- There is a precedent for a native helper: Tesseract, an external binary that `journal.DetectTesseract` finds at
+  start, run with `exec.CommandContext` with a concurrency semaphore, a timeout and a queue wait.
+
+| Option | Verdict |
+| --- | --- |
+| **cgo + onnxruntime C library in the Go binary** (for example the MIT `onnxruntime_go`) | **Rejected.** It ends the static `CGO_ENABLED=0` build for everyone: e2e, dev and CI builds would need a C toolchain and the library. The model's memory and any native crash would live inside the server process. |
+| **wazero (pure Go, Apache-2.0) for the G2P wasm, plus native ORT for the model** | **Rejected.** wazero solves only the G2P. The model still needs native onnxruntime, so this means cgo again, or `purego` dlopen, which is fragile on musl and still loads native code into the server. Two runtimes for one feature. |
+| **A sidecar process: Rust, with jpreprocess natively and the `ort` crate loading Alpine's `libonnxruntime.so` dynamically**, talking over stdin/stdout | **Chosen.** |
+
+Why the sidecar:
+
+- **Simple:** the Go build is unchanged; the server only gains an optional helper, exactly as with Tesseract. Without
+  the binary the feature is hidden.
+- **Secure:**
+  - native code (ORT, the model parser) runs in another process. A crash, a leak or an exploit there does not touch
+    the server's memory or its database handle;
+  - the sidecar gets only the pack's files, through absolute paths in its `load` message, and an empty environment;
+  - it opens no socket. stdin/stdout is the only channel, so no port is exposed even inside the container;
+  - its output is size-capped by the Go reader.
+- **Memory:** a loaded model takes about 0.6–0.9 GB (spike, RSS in Node). The process starts on the first request for
+  its language and exits after 10 minutes idle, which returns the memory. One process per language.
+- **Licences:**
+  - `ort` is MIT OR Apache-2.0. With `default-features = false` it downloads **no** prebuilt binary at build time; the
+    `download-binaries` feature (pyke's CDN) is never enabled, and a `cargo tree -e features` check enforces it.
+  - onnxruntime comes from Alpine's own package (MIT, built by Alpine for musl, on x86_64 and aarch64, so a future
+    arm64 image works).
+  - jpreprocess and naist-jdic are BSD-3-Clause.
+- **The dictionary** is read natively from the pack's directory (`SystemDictionaryConfig::File`), so no wasm and no
+  bytes-ABI are needed.
+
+**Rust toolchain in builds:** the Docker stage `speech` is `FROM rust:<ver>-alpine@sha256:<digest>`, runs
+`apk add onnxruntime-dev` only to check the headers and the version, and builds with `cargo build --locked --release`.
+The final stage installs `onnxruntime` (run time) and copies the binary. For non-Docker installs, `make speech-engine`
+needs Rust and a system onnxruntime (documented). The CI workflow `speech-engine.yml` builds and tests inside the same
+Alpine image.
+
+### D2. The packs and how they reach the server
+
+- **Pack ids `kokoro-ja` and `kokoro-zh`**, type `speech`, format `kokoro-onnx-1`, `package: null`: clients download
+  nothing. They are stored like every installed pack, under `<data>/packs/speech/<id>/<version>/`. The admin list
+  shows "Kokoro Japanese voice" and "Kokoro Chinese voice".
+- **Fetched by the server, pinned.** `server/internal/fetchpack/recipes.json` is embedded in the binary and lists:
+  - every file's HTTPS URL (Hugging Face `resolve/<commit>/…`, the GitHub release download), its exact byte size and
+    its SHA-256;
+  - for an archive, the members to extract, each with its name, size and SHA-256;
+  - the pack's licence texts, which are committed (texts only) and embedded.
+
+  The download goes through a netguard client: HTTPS only, at most 5 redirects, every hop to a public address, the
+  reader capped at the pinned size, the hash checked while streaming. It writes into a stage that `packs.Import`
+  installs. Any mismatch stops the install and leaves nothing behind.
+- **Two ways to install.** Server admin → Packs → **Available to install**, with the licence check box as for
+  uploads. Or `qinqin packs fetch <id> --out <dir>` followed by `qinqin seed --packs <dir>`, for servers without
+  internet.
+- **Nothing is fetched on its own.** An outbound fetch happens only when an administrator asks.
+  `QINQIN_PACK_FETCH=off` hides Available to install.
+- **Sources (unchanged from revision 1, re-checked 2026-12-09):**
   - **Japanese:** onnx-community `Kokoro-82M-v1.0-ONNX` at commit `1939ad2a8e416c0acfeecc08a694d14ef25f2231`
-    (Apache-2.0). Files: `onnx/model_q8f16.onnx` (86,033,585 bytes; or `model_quantized.onnx`, 92,361,116 bytes, if
-    S1 finds fewer NaN outputs), `voices/jf_alpha.bin` and `voices/jm_kumo.bin` (522,240 bytes each),
-    `tokenizer.json`.
-  - **Chinese:** onnx-community `Kokoro-82M-v1.1-zh-ONNX` at commit `6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3`,
-    licence metadata `apache-2.0`, checked 2026-12-09. **This official ONNX conversion replaces the sherpa repack.**
-    It has separate voice files, so nothing is sliced out of `voices.bin`, and no tarball carries GPL espeak-ng data.
-    Files: `onnx/model_quantized.onnx` (int8, 127,356,597 bytes; byte-identical to `model_uint8.onnx`),
-    `voices/zf_001.bin` and `voices/zm_010.bin` (522,240 bytes each), `tokenizer.json`. Task S1 must confirm on
-    onnxruntime-web (wasm, one thread) that it takes the inputs `input_ids`/`style`/`speed`, uses the misaki-zh token
-    set and gives no NaN on the probe set. If it fails, the fallback is `model_fp16.onnx` (163,630,554 bytes, same
-    repository). The sherpa `kokoro-int8-multi-lang-v1_1` stays rejected: its tarball bundles GPL espeak-ng-data,
-    `lexicon-zh.txt` has an unknown provenance, and it is a repack.
-- **The G2P wasm: built from our source, never a release asset.** The crate `wasm/g2p-ja/` (MIT, ours; depends on
-  BSD-3-Clause jpreprocess) is built in the Docker stage `g2p` (a pinned `rust:<ver>-alpine@sha256` image,
-  `cargo build --locked --release --target wasm32-unknown-unknown`, `wasm-opt` skipped, `--remap-path-prefix`) and in
-  the CI workflow `speech-runtime.yml`. CI builds it twice in clean directories and fails unless the two SHA-256s
-  match, so the build is reproducible. Nothing is published to GitHub releases: that would mean a second root of trust
-  and writes to GitHub, and the server already builds its own runtime. Non-Docker installs run `make speech-runtime`.
-- **The jpreprocess dictionary: fetched by the server from jpreprocess's own release.** The tarball is
-  `https://github.com/jpreprocess/jpreprocess/releases/download/v0.17.0/naist-jdic-jpreprocess.tar.gz` (15.7 MB;
-  the crate's `prebuilt.json` gives MD5 `ec4d403e63de62ad6ae0a3d25b50c9f4`; the SHA-256 is recorded on the first
-  approved download). The server extracts only the nine files `metadata.json`, `char_def.bin`, `matrix.mtx`,
-  `dict.trie`, `dict.vals`, `dict.valsidx`, `unk.bin`, `dict.wordsidx`, `dict.words` (about 44.5 MB), each with a
-  pinned size and SHA-256, and refuses any other member, a link or a path with `..`. The wasm is built **without** the
-  `naist-jdic` feature and gets the dictionary as bytes (task S2). So we never host a modified dictionary, the wasm
-  code stays about 1.4 MB, and the dictionary is a separate file that is cached on its own.
-- **onnxruntime wasm.** The Dockerfile's `web` stage copies
-  `node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm` (14.8 MB at 1.31.1) and the package's `LICENSE`
-  to `/opt/qinqin/speech-runtime/ort/`. A test in `scripts/dockerfile.test.mjs` checks that the copied version is the
-  one in `apps/web/package-lock.json`. The JS glue is bundled into the worker chunk, so no script is loaded from a URL
-  at runtime, and the worker passes the wasm bytes through `ort.env.wasm.wasmBinary`. The wasm cannot go into the web
-  build: `bundleSize.test.ts` caps the build at 20 MB, and the build is embedded into the Go binary.
-- **The package and its files.** The `speech.<packId>` package is small:
-  - `manifest.json`, `NOTICE.md`, `LICENSES/<packId>/…`;
-  - `data.sqlite` with three tables: `speech_files(name, role, bytes, sha256, chunk_bytes, chunks_json, gzip)`,
-    `speech_voices(id, label, gender, file)` and `speech_config(key, value)` (keys: `language`, `engine`
-    = `kokoro`, `model_inputs`, `sample_rate` = 24000, `ort_version`, `g2p_abi`, `max_tokens` = 510).
+    (Apache-2.0), with voices `jf_alpha`/`jm_kumo` and `tokenizer.json`. The model variant is decided by S1 for
+    **native CPU** onnxruntime: `model_quantized.onnx` (int8, 92 MB, the CPU-friendly default candidate),
+    `model_q8f16.onnx` (86 MB; it gave all-NaN output for some inputs on one-thread wasm in the spike) or `model.onnx`
+    (fp32, 326 MB; the best quality and the slowest). The server's disk counts less than a browser download did.
+  - **Chinese:** onnx-community `Kokoro-82M-v1.1-zh-ONNX` at commit `6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3`
+    (licence metadata `apache-2.0`): `onnx/model_quantized.onnx` (int8, 127 MB) or `model.onnx` (fp32, 339 MB) per
+    S1, voices `zf_001`/`zm_010` as separate files, and `tokenizer.json`. This is the official conversion instead of
+    sherpa's repack: nothing is sliced out of a `voices.bin`, and no tarball carries GPL espeak-ng-data. The sherpa
+    `kokoro-int8-multi-lang-v1_1` stays rejected (GPL espeak-ng-data in its tarball, an unknown `lexicon-zh.txt`, a
+    repack).
+  - **Japanese G2P dictionary:** jpreprocess's own release asset
+    `https://github.com/jpreprocess/jpreprocess/releases/download/v0.17.0/naist-jdic-jpreprocess.tar.gz` (15.7 MB).
+    Its MD5 `ec4d403e63de62ad6ae0a3d25b50c9f4` is from the crate's `prebuilt.json`; the SHA-256 is recorded on the
+    first approved download. Only the nine dictionary files are extracted (`metadata.json`, `char_def.bin`,
+    `matrix.mtx`, `dict.trie`, `dict.vals`, `dict.valsidx`, `unk.bin`, `dict.wordsidx`, `dict.words`, about 44.5 MB),
+    each pinned. Any other member, a link or a `..` path is refused.
+- **Runtime-version coupling is no longer an issue.** The sidecar and onnxruntime come from the same image as the
+  server. The sidecar reports `{protocol, ortVersion, jpreprocess}` on `hello`, and the server refuses a protocol it
+  does not know (feature hidden, admin told why).
+- **Backups.** Speech pack files and the clip cache are left out of server backups; everything can be fetched or made
+  again. A restored server whose pack files are missing marks the pack "Files missing: reinstall" and does not fetch
+  on its own.
 
-  It also lists the runtime files (role `ort-wasm`, `g2p-wasm`), so their hashes are part of its content hash. The
-  files themselves are served by `GET /api/speech/files/{sha256}/{chunk}` (4 MiB chunks, `Cache-Control: private,
-  max-age=31536000, immutable`, `ETag` = the chunk's SHA-256). For the files marked `gzip` (the dictionary and the
-  wasm files) the server stores a precompressed chunk and sends `Content-Encoding: gzip` when the client accepts it.
-  The client checks the decoded chunk against its SHA-256 with WebCrypto, one chunk at a time: low memory, resumable,
-  the same scheme as #455's offline chunks. A client keeps a file whose SHA-256 did not change, so a new revision (an
-  onnxruntime update, say) downloads only the changed files.
-- **Not backed up.** `<data>/speech` is left out of server backups. All of it can be fetched again. A restored server
-  whose files are missing marks the pack "Files missing: reinstall" and **never fetches on its own**: an outbound fetch
-  happens only when an administrator asks for it.
-- **Turning fetching off.** `QINQIN_PACK_FETCH=off` (read in `internal/config`) hides **Available to install**. The
-  CLI's `qinqin packs fetch` and `qinqin seed --packs <dir>` still work for servers without internet.
+### D3. The API, the cache and the limits
 
-### D2. Per-device opt-in
+- **`GET /api/speech`** (signed in, read tokens allowed) answers
+  `{enabled, languages: [{lang, voices: ["female","male"], pack: {id, version, licence, attribution}}], maxTextRunes}`.
+  `enabled` is false when the engine is missing, no pack is installed, or the admin switch is off; the web then hides
+  everything.
+- **`POST /api/speech`** (signed in, a full session, no access tokens; maintenance class `deny`, since it writes the
+  cache) takes the body `{lang, text?, entryId?, reading?, voice: "female"|"male"}`. Exactly one of `text` and
+  `entryId` is given.
+  - **With `entryId`** the server reads the entry's written form and its first reading of the language, after the
+    same visibility check as `GET /api/entries/{id}` (a hidden entry gives 404).
+  - **With `text`** it takes the text and an optional `reading` (the card's pinyin or kana).
+  - **Normalising and limits.** The text is NFC-normalised, trimmed and whitespace-collapsed. It may have at most
+    **200 code points** (else 413 `speech_too_long`), and the token ids at most **400** (Kokoro's limit is 510;
+    else 413 `speech_too_long`).
+  - **Success** is 200 `{clip: "/api/speech/clips/<key>.wav", seconds}`.
+  - **Errors:** 404 `speech_unavailable` (disabled, or no pack for `lang`), 422 `speech_no_reading` (zh text without
+    pinyin that the lexicon cannot read), 429 `rate_limited` with `Retry-After`, 503 `speech_busy` with
+    `Retry-After: 5` (queue full or the wait timed out), 502 `speech_failed` (engine error, NaN after the retry).
+- **`GET /api/speech/clips/{key}.wav`** (signed in, read tokens allowed) serves the cached WAV. `{key}` must match
+  `^[0-9a-f]{64}$`. Headers: `Content-Type: audio/wav`, `ETag: "<key>"`,
+  `Cache-Control: private, max-age=31536000, immutable`, `X-Content-Type-Options: nosniff`, Range with
+  `http.ServeContent`. An evicted clip gives 404 `speech_clip_gone`, and the client asks again with POST. The web
+  fetches clips with its token and plays them from object URLs, as it does recordings (`lib/audio/source.ts`).
+  The browser's HTTP cache can reuse them; the service worker is not changed.
+- **The cache key** is HMAC-SHA256 under a key derived (HKDF, label `qinqin-speech-cache-1`) from the server's existing
+  secret, over `model sha256 | voice sha256 | speed | token ids`. So identical speech is made once for everyone, and a
+  key cannot be computed outside the server.
+  - Rows `speech_clips(key, bytes, seconds, model_sha, voice_sha, created_at, used_at)` hold **no text and no user
+    id**. Files are stored at `<data>/speech-cache/<k[:2]>/<k>.wav`.
+  - Cap: `QINQIN_SPEECH_CACHE_MB` (default 500); the least recently used clips go first.
+  - There is no `X-…: hit` header. A timing difference between a hit and a miss remains (someone could learn that the
+    same text was spoken before on this server); `docs/contracts/speech/README.md` documents this as accepted. The
+    content is mostly dictionary words, and nothing ties a clip to a person.
+- **Queue and limits** (in `docs/contracts/speech/api.json` `limits`):
+  - one synthesis per process at a time, and one process per language;
+  - per user at most 1 request in flight: a second waits behind it;
+  - a global queue of 16 waiting requests, each waiting at most 15 s (then 503 `speech_busy`);
+  - synthesis timeout 30 s, after which the sidecar is killed and restarted on the next request;
+  - rate limits per user and rolling hour: 120 new syntheses (misses) and 1,200 requests in all (hits cost little but
+    are counted, against scraping).
+- **Quality guard.** If the samples are all non-finite, or near silence (RMS < 1e-4), the server retries once with
+  `.` appended to the phonemes. After a second failure it answers 502 `speech_failed`, and the client falls through to
+  the next source. Up to 1 % non-finite samples are zeroed. Leading and trailing silence is trimmed to 50 ms.
+- **Format.** WAV, 16-bit PCM, mono, 24 kHz: a one-second word is about 48 KB. No Opus: no encoder with a clean licence
+  is in the image or in Go's standard library today, and adding libopus is not worth it for clips this short. The
+  response field `clip` carries the extension, so a later format change is compatible.
+- **Privacy:**
+  - the text is only in the POST body;
+  - no log line, error message or metric carries it: the request log prints method, path, status and time; speech
+    errors log only codes, the language and the token count;
+  - a test asserts that a POST with a marker text leaves the marker in no log output;
+  - the sidecar's stderr is read, capped and logged only as a line count and error codes, never echoed.
 
-- **Where.** Settings → Audio gets a section "Natural voice on this device", component
-  `lib/settings/NaturalVoiceSettings.svelte`.
-- **One row per language** that has an installed speech pack and is a language of the person's workspaces. Each row
-  shows:
-  - "Natural voice for comparisons (Japanese) · downloads 148 MB". The size is computed from the package's file list,
-    counting only the files not yet cached.
-  - **Download**, then a progress bar (MB of MB) with **Cancel**, then "Ready · 148 MB on this device" with **Remove**.
-  - A voice choice: Female (`jf_alpha` / `zf_001`, the default) or Male (`jm_kumo` / `zm_010`), with a sample button
-    that speaks the language's sample word once it is downloaded.
-  - A licence line linking to the Sources page.
-- **Storage.** Cache Storage `qinqin-speech-v1`, one entry per chunk, keyed `/speech/<sha256>/<chunk>`, plus a record
-  of the installed packages under the client rule. `navigator.storage.persist()` is asked once, on the first
-  download, as #455 does.
-- **Offline.** Once downloaded it works offline: the worker reads only from the cache.
-- **Sign-out** keeps the speech files for the same server instance: they hold nothing personal, as with #455's ruling
-  for server-wide dictionaries. "Clear offline data", or a different `instanceId`, deletes them.
-- **Data saver.** On a metered or save-data connection (`lib/offline/catalogue.ts`'s existing test) the Download
-  button first asks "This downloads 148 MB on a metered connection. Download anyway?". Updates of an installed voice
-  (a new revision) never run on their own on such a connection: the row then shows "Update available (12 MB)".
-- **When the row is not shown.**
-  - In the Android app the section is not shown: the phone's own voice already gives audio (#519), and a WebView with
-    700 MB of RSS is not acceptable.
-  - In a browser that reports `navigator.deviceMemory < 4` the row is disabled with "Needs a device with more memory".
-  - Where the browser does not say (Safari, Firefox) a note says "Uses about 1 GB of memory while it speaks".
-  - Without wasm SIMD or module workers: "This browser can't run it".
-- **i18n.** en, de and ja drafted in `messages/*.json` with notes in `notes.json`, and the German and Japanese drafts
-  listed in `docs/i18n/de/REVIEW.md` and `docs/i18n/ja/REVIEW.md`.
+### D4. Settings
 
-### D3. The integration point
+- **Server (admin).** Server admin → Speech, one switch "Offer the natural voice" (default on once a pack is installed
+  and the engine is present). It is stored like the other server settings, and next to it:
+  - the state of each language: installed or not, engine present or not, process running or idle;
+  - the notes "Each language uses about 1 GB of memory while it is loaded (it unloads after 10 minutes idle)",
+    "Making a word takes about a second of CPU", "Clips are cached (up to 500 MB)";
+  - **Empty cache**.
 
-- **Order of sources.** `modelSources` becomes: clip, else AI voice, else Android device audio, else **engine**, else
-  none. A clip is still the model alone. The engine counts when its setting is on for the device, the language's
-  package is downloaded and valid, the text is not empty, and the language is `ja` or `zh`.
-- **Label.** en "Model · natural voice", de "Vorlage · Sprachmodell", ja "お手本・音声モデル" (key
-  `study.speaking.slide.modelEngine`).
-- **What you see is what you hear.** When the engine gives the model's wave, **Play the model plays the same WAV**
-  (the session keeps one LRU, keyed by language, voice, text and reading) instead of the device voice. On a phone the
-  Android order is kept: there, device audio comes before the engine, and the engine is not offered in the app at all.
-- **Readings.** The engine takes the **reading the card already has** (the entry's pinyin or kana): the dictionary
-  reading is right for 今日/きょう and for polyphones such as 银行/yínháng. It falls back to its own G2P only for text
-  without a reading:
-  - Japanese: jpreprocess.
-  - Chinese: the device's offline `lexicon.zh` (#455, longest match) when it is downloaded; otherwise the engine gives
-    nothing for that text and the next source applies.
+  The engine's environment settings live in `internal/config` and are documented in
+  `docs/wiki/Admin-environment-variables.md`:
 
-  `CardAudio` therefore gains an optional `reading` field.
-- **Size limit.** At most 400 tokens (Kokoro's limit is 510). Longer text gets no engine audio (`too-long`).
+  | Variable | Default |
+  | --- | --- |
+  | `QINQIN_SPEECH_ENGINE` | `/usr/libexec/qinqin/qinqin-speech` |
+  | `QINQIN_SPEECH_THREADS` | 2 |
+  | `QINQIN_SPEECH_IDLE` | `10m` |
+  | `QINQIN_SPEECH_CACHE_MB` | 500 |
+  | `QINQIN_PACK_FETCH` | `on` |
+- **Learner.** Settings → Audio (workspace settings, next to `audioDeviceVoice`) gets `naturalVoice`: `female`
+  (default), `male` or `off`, with the label "Natural voice (from the server)" and a play-a-sample button. The control
+  shows only when `GET /api/speech` says `enabled` and the workspace's language has a pack. No download, no size, no
+  per-device state.
+- **Offline.** No natural voice offline. The settings line says so ("Needs a connection to your server. Offline, your
+  device's voice speaks."), and Say it falls through to the next source. Clips already played this session stay
+  playable from the session's clip cache.
+- **i18n.** en, de and ja are drafted in `messages/*.json`, with notes in `notes.json`; the de and ja drafts are listed
+  in `docs/i18n/de/REVIEW.md` and `docs/i18n/ja/REVIEW.md`.
 
-### D4. Memory and Android
+### D5. Say it integration
 
-- **Measured in the spike:** 650–850 MB RSS in Node, real-time factor about 1–1.4 on a desktop.
-- **Not in the Android app:** the setting is not shown (D2), and the native synth stays the model source (#519).
-- **In mobile browsers:** gated by `navigator.deviceMemory >= 4` where the browser reports it.
-- **Freeing memory.** The worker is created on the first synthesis and terminated after 90 s without use, and at once
-  when the page goes to the background (`visibilitychange`). Only one model is loaded at a time: switching language
-  terminates the worker.
-- **Load time.** The first synthesis after loading shows "Preparing the natural voice…" in the model row.
+- **Source order.** `modelSources`: clip → AI voice → **natural** (the server voice) → Android device audio → none, per
+  open question 3. The natural voice counts when `GET /api/speech` enabled it for the language, the learner's
+  `naturalVoice` is not `off`, and the text is not empty. Offline, or on any failure, it falls through.
+- **Label:** en "Model · natural voice", de "Vorlage · Sprachmodell", ja "お手本・音声モデル"
+  (`study.speaking.slide.modelNatural`).
+- **What you see is what you hear.** Play the model plays the same clip. The session's clip slots
+  (`ClipCache`) hold the natural-voice clip just as they hold the AI voice's, so one POST serves both the wave and the
+  play.
+- **Readings.** The request carries the card's reading: `CardAudio` gains `reading?` and `entryId?`. On a card the web
+  sends `entryId`, so the server uses the dictionary reading (right for 今日/きょう and for polyphones such as
+  银行/yínháng). Free text (Say it on a page) sends `text` and, when known, `reading`. Without a reading:
+  - ja uses jpreprocess;
+  - zh reads the text with the server's installed zh dictionaries (longest match, the first reading); if a character
+    stays unread, the answer is 422 `speech_no_reading`.
 
-### D5. Licensing and documentation (all in phase F, except the licence texts that phase C needs)
+### D6. Licensing and documentation (phase F, except the licence texts phase C needs)
 
 | Component | Licence | Where it is credited |
 | --- | --- | --- |
-| Kokoro-82M v1.0 weights, voices, tokenizer (hexgrad; ONNX by onnx-community) | Apache-2.0 | pack `LICENSE` (Apache-2.0 text), `NOTICE.md`, Sources page, `docs/sources.md` |
-| Kokoro-82M v1.1-zh weights, voices, tokenizer | Apache-2.0 | same; plus the model card's credit for LongMaoData (Chinese data) |
-| Kokoro v1.0 training audio under CC BY: Koniwa (`tnc`, CC BY 3.0), SIWIS (CC BY 4.0) | CC BY (the model card's own credit) | `NOTICE.md` of `kokoro-ja`, Sources page |
-| Synthetic training audio from closed TTS models (model card) | no licence of ours; provenance caveat | `docs/sources.md` states it and the owner's 2026-12-09 decision |
-| jpreprocess 0.17.0 and its crates | BSD-3-Clause | G2P runtime: `wasm/g2p-ja/THIRD-PARTY.md`, generated from `cargo metadata`; image `/usr/share/licenses/qinqin-g2p/` |
-| naist-jdic (jpreprocess build), NAIST | BSD-3-Clause style (the crate's `NOTICE.txt`) | pack `LICENSES/kokoro-ja/NAIST-JDIC-NOTICE.txt` (committed verbatim, embedded) |
-| misaki (hexgrad): the ja cutlet path and the zh frontend's ZH_MAP | Apache-2.0 (cutlet originally MIT, Paul O'Leary McCann; zh_frontend adapted from PaddleSpeech, Apache-2.0) | file headers of `lib/speech/ja.ts` and `zh.ts`; `apps/web/static/MISAKI-APACHE-2.0.TXT`; Sources page "Speech front ends" |
-| onnxruntime-web 1.31.x and its dependencies | MIT (flatbuffers and long Apache-2.0, protobufjs BSD-3-Clause, guid-typescript ISC, platform MIT) | `check-licences.mjs npm`; bundle notices; `/opt/qinqin/speech-runtime/ort/LICENSE` |
-| Rust crate tree of `wasm/g2p-ja` | MIT / Apache-2.0 / Unicode-3.0 / Unlicense / BSL-1.0 / BSD-3-Clause | new `check-licences.mjs cargo` mode; `Unicode-3.0` and `BSL-1.0` added to `ALLOWED` only if a crate needs them alone (not as an `OR`) |
+| Kokoro-82M v1.0 weights, voices, tokenizer (hexgrad; ONNX by onnx-community) | Apache-2.0 | pack `LICENSE`, `NOTICE.md` and `ATTRIBUTION.md` (from the recipe), the Sources page, `docs/sources.md` |
+| Kokoro-82M v1.1-zh weights, voices, tokenizer | Apache-2.0 | same, plus the model card's credit for LongMaoData (the Chinese data) |
+| The CC BY audio in Kokoro v1.0's training data: Koniwa (`tnc`, CC BY 3.0), SIWIS (CC BY 4.0) | CC BY (the model card's own credit) | `ATTRIBUTION.md` of `kokoro-ja`, the Sources page |
+| Synthetic training audio from closed TTS models (model card) | no terms on us; a provenance caveat | `docs/sources.md` states it, with the owner's decision of 2026-12-09 |
+| naist-jdic in jpreprocess's build, NAIST | BSD-3-Clause style (the crate's `NOTICE.txt`) | `LICENSES/kokoro-ja/NAIST-JDIC-NOTICE.txt` in the pack (committed verbatim, embedded) |
+| jpreprocess 0.17.0 and the sidecar's crate tree | BSD-3-Clause; the rest MIT/Apache-2.0/Unicode-3.0/Unlicense/BSL-1.0 | `speech-engine/THIRD-PARTY.md` (generated from `cargo metadata`); the image's `/usr/share/licenses/qinqin-speech/`; the new `check-licences.mjs cargo` mode |
+| `ort` crate (pyke) | MIT OR Apache-2.0 | same |
+| onnxruntime (Alpine package) and its run-time dependencies (S1 lists them with `apk info -R`/`-L`; for example abseil-cpp Apache-2.0, protobuf BSD-3-Clause, re2 BSD-3-Clause, and libstdc++/libgomp under GPL-3.0 with the GCC Runtime Library Exception, which Tesseract already pulls in) | MIT and the listed licences | `LICENSING.md` (the image section), `docs/sources.md`, Alpine's own `/usr/share/licenses` |
+| misaki (hexgrad): the cutlet path for ja and `ZH_MAP` and the zh rules, ported into Go | Apache-2.0 (cutlet originally MIT, Paul O'Leary McCann; zh_frontend adapted from PaddleSpeech, Apache-2.0) | file headers in `server/internal/speech/frontend/`, a `LICENSE-misaki` (Apache-2.0 text) and `NOTICE` there; **`LICENSING.md` "The code: MIT" gains this folder as an exception, as for the lemma tables and themes**; the Sources page "Speech front ends" |
 
-- **Left out on purpose:**
-  - misaki's `ja_words.txt` (only affects word spacing; its provenance is not stated).
-  - pypinyin's and phrase-pinyin-data's phrase tables (MIT on the repository, but scraped from zdic.net and taken
-    from CC-CEDICT, so the provenance is unclear).
-  - sherpa's `lexicon-zh.txt` (provenance unknown).
+- **Left out on purpose (unchanged):** misaki's `ja_words.txt` (spacing only, provenance not stated); pypinyin's and
+  phrase-pinyin-data's phrase tables (MIT on the repository, but scraped from zdic.net and taken from CC-CEDICT);
+  sherpa's `lexicon-zh.txt` (provenance unknown). Chinese readings come from the card or from the server's installed
+  dictionaries; no new pinyin data is added.
 - **Documentation to update:**
-  - `LICENSING.md`: a section "Speech packs (Kokoro): Apache-2.0" and the Dependencies line for Rust crates.
-  - `docs/sources.md`: replace the **Kokoro-82M "REJECT for v1"** row in "Audio" with the new ruling, and add a
-    section "Speech packs".
-  - The Sources page, `docs/releases/NEXT.md`, the wiki and `docs/ROADMAP.md`.
+  - `docs/sources.md`: replace the **Kokoro-82M "REJECT for v1"** row in "Audio" with the owner's decision, and add a
+    section "Speech packs (natural voice)".
+  - `LICENSING.md`: a section "Speech packs (Kokoro): Apache-2.0", the Rust line in "Dependencies", the onnxruntime
+    image line and the misaki exception.
+  - The Sources page, `docs/releases/NEXT.md`, the wiki, `docs/ROADMAP.md` and an architecture record.
 
-### D6. Tests (summary; each task names its own)
+### D7. Tests (summary; each task names its own)
 
-- **Go:** the recipe table (every file pinned, HTTPS, sizes and hashes in the right form, licence texts present); the
-  downloader against `httptest` (size and hash mismatch, a redirect to a private address refused, a tarball with
-  `..`, a symlink or an extra member refused, cancel, a full disk); the speech manifest; import into the
-  content-addressed store; the package build (schema, deterministic content hash, runtime files listed); the chunk
-  route (401, read token allowed, 404 for an unknown or unreferenced hash, gzip negotiation, ETag); admin routes and
-  their authz; the CSP of the worker script; reconcile with missing files.
-- **Web:**
-  - G2P: Japanese readings of the spike's five sentences and edge cases; zh sandhi and token mapping; token ids and
-    style choice.
-  - The NaN guard (all-NaN, then retry with a trailing `.`, then give up; near-silence).
-  - The worker protocol with a mocked ORT; the store with fake caches (resume, a bad chunk, remove, the instance
-    reset); the settings view model; the source order; the label.
-  - The licence-text equality tests in `tests/repo/thirdPartyLicenses.test.ts`.
-- **Rust:** `cargo test` with the dictionary loaded from bytes, giving the same NJD output as the bundled build for the
-  fixture sentences.
-- **End to end:** only a **fake engine** (a tiny worker that returns a fixed 0.5 s sine): no model in CI.
-- **Repository:** `check-sources`, `check-licences` (npm, go, cargo), `dockerfile.test.mjs`, `bundleSize.test.ts`
-  (the build stays under 20 MB with onnxruntime-web's JS in it).
+- **Go:**
+  - the recipes (pinned, HTTPS, forms, licence texts);
+  - the downloader against `httptest`: size and hash mismatch, a private-address redirect, a tarball with `..`, a link
+    or an extra member, cancel, busy;
+  - the manifest; the engine detection; the process manager, with a fake engine built from the test binary (the
+    helper-process pattern): lazy start, idle exit, crash and restart, timeout and kill, the output cap, an unknown
+    protocol;
+  - the ja front end (`ja-g2p.json`, NJD lines from the fixture); the zh front end (`zh-g2p.json`, sandhi against
+    `tones/sandhi.json`); tokens and style; the NaN guard and retry; WAV;
+  - the cache: the key is an HMAC, nothing personal is stored, LRU eviction at the cap, a concurrent miss for the same
+    key synthesizes once;
+  - limits: per-user in flight, queue full, wait timeout, rate limits;
+  - routes and authz; the entry visibility for `entryId`; the log privacy test; the backup exclusion; the reconcile
+    for missing files.
+- **Rust:**
+  - protocol framing (the length cap, malformed input gives an error frame and no panic);
+  - `njd` against the fixture with the dictionary directory in `QQ_NAIST_JDIC_DIR` (CI fetches DL4, cached);
+  - `synth` only when `QQ_KOKORO_DIR` is set (never in CI).
+- **Web:** the API client (`Wire<T>` contract test, #419); the voice setting; the admin pages; the source order and
+  the label; Play the model sharing the clip.
+- **End to end (CI):** with the **fake engine** (`server/cmd/qinqin-speech-fake`, test-only: speaks the protocol, gives
+  a 0.5 s sine) and a fake pack. No model in CI.
+- **Repository:** `check-sources`, `check-licences` (npm, go, cargo), `dockerfile.test.mjs`, the history scan.
 
-### D7. Contracts
+### D8. Contracts
 
 - A new folder `docs/contracts/speech/`.
-- Changes to `docs/contracts/packages/` (type `speech`, catalogue `idPattern`, `schemas.json`, `manifest.json`,
-  `pack-types.json`).
-- `docs/contracts/audio/ai-voice.json` `order` gains the `engine` step.
-- `auth/errors.json` gets `speech_file_not_found` 404 and `pack_fetch_failed` 502.
-- One CHANGELOG entry and one ContractVersion bump in A1. Later tasks that change a fixture add to the same entry
-  before the branch merges, never a second bump on the branch.
+- `packages/pack-types.json` and `packages/manifest.json` get the `speech` type with `package: null`; no catalogue or
+  schema change.
+- `audio/ai-voice.json` `order` gains `natural`.
+- `settings/workspace-settings.json` gains `naturalVoice`.
+- `auth/errors.json` gains the speech and fetch codes.
+- One CHANGELOG entry and one ContractVersion bump, in A1. Later tasks on the branch add to the same entry, with no
+  second bump.
 
 ---
 
 ## Pinned upstream inputs
 
-Values checked on 2026-12-09 against the Hugging Face API (LFS SHA-256s) and the spike's local copies (the SHA-256s of
-the local `model_q8f16.onnx`, `jf_alpha.bin` and `jm_kumo.bin` match the LFS values). Rows marked "first fetch" get
-their SHA-256 written into `recipes.json` on the first approved download (task C5), as Kanji alive did.
+Checked on 2026-12-09 against the Hugging Face API (LFS SHA-256s). The spike's local `model_q8f16.onnx`,
+`jf_alpha.bin`, `jm_kumo.bin` and v1.0 `tokenizer.json` were hashed and match. "First fetch" values are written into
+`recipes.json` on the first approved download (C2), as was done for Kanji alive. The model rows that S1 does not
+choose are dropped.
 
 | Pack | File | URL (prefix `https://huggingface.co/`) | Bytes | SHA-256 |
 | --- | --- | --- | --- | --- |
-| kokoro-ja | model | `onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/onnx/model_q8f16.onnx` | 86,033,585 | `04c658aec1b6008857c2ad10f8c589d4180d0ec427e7e6118ceb487e215c3cd0` |
-| kokoro-ja | model (S1 alternative) | `…/onnx/model_quantized.onnx` | 92,361,116 | `fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478` |
+| kokoro-ja | model int8 (candidate) | `onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/onnx/model_quantized.onnx` | 92,361,116 | `fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478` |
+| kokoro-ja | model q8f16 (candidate) | `…/onnx/model_q8f16.onnx` | 86,033,585 | `04c658aec1b6008857c2ad10f8c589d4180d0ec427e7e6118ceb487e215c3cd0` |
+| kokoro-ja | model fp32 (candidate) | `…/onnx/model.onnx` | 325,532,232 | `8fbea51ea711f2af382e88c833d9e288c6dc82ce5e98421ea61c058ce21a34cb` |
 | kokoro-ja | voice jf_alpha | `…/voices/jf_alpha.bin` | 522,240 | `56b479360aad9f367aeb8cef908f9201cf48b4555e488c5f4590c9dfcd978bb6` |
 | kokoro-ja | voice jm_kumo | `…/voices/jm_kumo.bin` | 522,240 | `09e959d239724c734d65661f06f14cdabcddfd476bfaaad905a937099ae9e64f` |
-| kokoro-ja | tokenizer | `…/tokenizer.json` | 3,497 | `77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34` (spike copy; confirm at the pinned commit on first fetch) |
-| kokoro-ja | G2P dictionary | `https://github.com/jpreprocess/jpreprocess/releases/download/v0.17.0/naist-jdic-jpreprocess.tar.gz` | about 15.7 MB | first fetch; plus the nine member files' sizes and SHA-256s |
-| kokoro-zh | model | `onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3/onnx/model_quantized.onnx` | 127,356,597 | `a39469be791eeaa3089c1ed5e58b8731d1f2462ea0e7dae2bc44388e58f973d8` |
-| kokoro-zh | model (S1 fallback) | `…/onnx/model_fp16.onnx` | 163,630,554 | `d59cb626c885c91acb7ecf7250f26f9915ad0af99b770572000d90b598c3dfbc` |
+| kokoro-ja | tokenizer | `…/tokenizer.json` | 3,497 | `77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34` (the spike's copy; confirm at the pinned commit on the first fetch) |
+| kokoro-ja | G2P dictionary | `https://github.com/jpreprocess/jpreprocess/releases/download/v0.17.0/naist-jdic-jpreprocess.tar.gz` | about 15.7 MB | first fetch, plus the nine members' sizes and SHA-256s |
+| kokoro-zh | model int8 (candidate) | `onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3/onnx/model_quantized.onnx` | 127,356,597 | `a39469be791eeaa3089c1ed5e58b8731d1f2462ea0e7dae2bc44388e58f973d8` |
+| kokoro-zh | model fp32 (candidate) | `…/onnx/model.onnx` | 339,369,442 | `94b973941b1852754f979be5d5e20be666d5c81d9bb886b88ae1dc85c9b895ca` |
 | kokoro-zh | voice zf_001 | `…/voices/zf_001.bin` | 522,240 | `0a89ec12bb93fb9c74077924daf02568baad64e1f869389f5aaee01a386035f8` |
 | kokoro-zh | voice zm_010 | `…/voices/zm_010.bin` | 522,240 | `73b088f7e0dc47adca4d6a642ee68843df90ff56ec2800c29d96609989d6de0a` |
 | kokoro-zh | tokenizer | `…/tokenizer.json` | 4,944 | first fetch (git blob `247f772cbeee4f318601334cccf0c15b92914bfc`) |
 
-**Licence texts committed under `server/internal/fetchpack/licences/`** (verbatim copies, compared byte for byte with
-their sources by a test that runs on the maintainer's machine and writes nothing):
+**Licence texts committed under `server/internal/fetchpack/licences/`** (verbatim; a byte-compare test runs on the
+maintainer's machine and writes nothing):
 
-- Apache-2.0 from the Apache Software Foundation;
-- jpreprocess `LICENSE` at tag v0.17.0;
+- Apache-2.0;
+- jpreprocess `LICENSE` at v0.17.0;
 - `crates/jpreprocess-naist-jdic/NOTICE.txt` at v0.17.0 (also in the cargo registry's
   `jpreprocess-naist-jdic-0.17.0/NOTICE.txt`);
-- the Kokoro credits written as `ATTRIBUTION.md`: model cards quoted, with Koniwa CC BY 3.0, SIWIS CC BY 4.0 and
-  LongMaoData.
+- `KOKORO-ATTRIBUTION.md`, written by us, quoting the model cards: Koniwa CC BY 3.0, SIWIS CC BY 4.0, LongMaoData.
 
-**Approximate sizes a learner downloads** (the UI computes the real figure):
-
-- Japanese: model 86 MB, voices 1 MB, dictionary 44.5 MB (about 16 MB over gzip), onnxruntime wasm 14.8 MB (about 4 MB
-  over gzip), G2P wasm 1.4 MB. About **148 MB** on the device, about **108 MB** transferred.
-- Chinese: model 127 MB, voices 1 MB, onnxruntime wasm 14.8 MB. About **143 MB** on the device, about **132 MB**
-  transferred.
+**Server disk:** kokoro-ja is about 138 MB with the int8 model (372 MB with fp32); kokoro-zh is about 128 MB with
+int8 (340 MB with fp32). Add the clip cache (500 MB cap by default).
 
 ## Downloads that need approval (owner, one by one)
 
 | Id | What | Source | Size | Needed by |
 | --- | --- | --- | --- | --- |
-| DL1 | `model_quantized.onnx` of Kokoro v1.0 (ja alternative) | onnx-community/Kokoro-82M-v1.0-ONNX @1939ad2a | 92.4 MB | S1 (NaN comparison). `model_q8f16.onnx` and both ja voices are already in the spike's downloads |
-| DL2 | `model_quantized.onnx`, `tokenizer.json`, `voices/zf_001.bin`, `voices/zm_010.bin` of v1.1-zh | onnx-community/Kokoro-82M-v1.1-zh-ONNX @6cc0f0d2 | 127.4 MB + 1 MB + 5 KB | S1 |
-| DL3 | `model_fp16.onnx` of v1.1-zh, **only if** DL2's model fails S1 | same | 163.6 MB | S1 (conditional) |
-| DL4 | `naist-jdic-jpreprocess.tar.gz` | GitHub jpreprocess release v0.17.0 | 15.7 MB | S2, C5 (recording its SHA-256), the CI cache of B2 |
-| DL5 | `tokenizer.json` of v1.0 at the pinned commit (the hash check) | onnx-community/Kokoro-82M-v1.0-ONNX @1939ad2a | 3.5 KB | C5 |
-| DL6 | crates.io sources for `wasm/g2p-ja` (`cargo fetch --locked`; mostly in the local cargo registry already) | crates.io | about 30 MB | B1 |
-| DL7 | `onnxruntime-web` npm package (the version in the spike: 1.31.1) | registry.npmjs.org | about 80 MB unpacked | D5 (`npm install`) |
-| DL8 | A Rust Docker base image (`rust:<ver>-alpine`, pinned by digest) | Docker Hub | about 300 MB | B3 (local `docker build`; CI pulls it itself) |
-| DL9 | A full image build fetching the real packs on a scratch server (the real-app check) | DL1/DL2/DL4 sources again, from the server | about 230 MB | F4 |
+| DL1 | `rust:<ver>-alpine` base image, pinned by digest | Docker Hub | about 300 MB | S1, B1–B3 (local container builds; CI pulls its own) |
+| DL2 | Alpine packages `onnxruntime`, `onnxruntime-dev` and their dependencies | Alpine community repository (via `apk` in the container) | about 30–60 MB | S1, B3 |
+| DL3 | crates.io sources for `speech-engine` (jpreprocess tree, `ort`, `ort-sys`, serde) via `cargo fetch --locked` | crates.io | about 40 MB (jpreprocess's tree is mostly in the local registry already) | S1, B1 |
+| DL4 | `naist-jdic-jpreprocess.tar.gz` | GitHub jpreprocess release v0.17.0 | 15.7 MB | S1, B2 (CI cache), C2 (recording the SHA-256) |
+| DL5 | Kokoro v1.0 `model_quantized.onnx` (q8f16 and both ja voices are already in the spike) | onnx-community/Kokoro-82M-v1.0-ONNX @1939ad2a | 92.4 MB | S1 |
+| DL6 | Kokoro v1.1-zh `model_quantized.onnx`, `tokenizer.json`, `voices/zf_001.bin`, `voices/zm_010.bin` | onnx-community/Kokoro-82M-v1.1-zh-ONNX @6cc0f0d2 | 127.4 MB + 1 MB + 5 KB | S1 |
+| DL7 | **Conditional:** the fp32 `model.onnx` for ja and/or zh, only if S1's int8 results sound clearly worse or fail the NaN rule | same repositories | 325.5 MB / 339.4 MB | S1 |
+| DL8 | v1.0 `tokenizer.json` at the pinned commit (the hash check) | onnx-community/Kokoro-82M-v1.0-ONNX @1939ad2a | 3.5 KB | C2 |
+| DL9 | The real-app check: the server fetches both packs on a scratch instance | the sources above, through the server | about 270 MB (int8) | F4 |
 
-CI downloads only DL4 (cached by its SHA-256, the Rust job), DL6 (cargo cache), DL7 (npm cache) and DL8 (the Docker
-build). No model file is ever downloaded in CI.
+CI downloads only DL1 and DL2 (inside the Docker and speech-engine jobs), DL3 (the cargo cache) and DL4 (cached by its
+SHA-256). No model file is ever downloaded in CI.
 
 ---
 
@@ -353,327 +441,287 @@ build). No model file is ever downloaded in CI.
 
 - **Go** (under the lock, proxies unset, the packages touched):
   `cd <wt>/server && flock /tmp/qinqin-go.lock env -u HTTPS_PROXY -u HTTP_PROXY -u https_proxy -u http_proxy -u NO_PROXY -u no_proxy GOTOOLCHAIN=auto GOFLAGS=-buildvcs=false sh -c 'gofmt -l . ; go vet <pkgs> && go test -count=1 -p 2 -timeout 30m <pkgs>'`.
-  `gofmt -l` prints nothing. Run `-race` on `./internal/fetchpack` and `./internal/speech`. Run one full `./...`
-  before the last commit of phase C.
+  - `gofmt -l` prints nothing.
+  - Run `-race` on `./internal/fetchpack` and `./internal/speech/...` (the process manager, the queue, the cache).
+  - Run one full `./...` before the last commit of phase C.
+  - Always `CGO_ENABLED=0`: a test asserts the server builds that way (D1).
+- **Rust [RUST][DOCKER]:** `docker run --rm -v <wt>/speech-engine:/src -w /src rust:<ver>-alpine@<digest> sh -c 'apk add --no-cache onnxruntime onnxruntime-dev && cargo fmt --check && cargo clippy --locked -- -D warnings && cargo test --locked && cargo build --locked --release'`.
+  Outside the container, `cargo fmt --check` and `cargo clippy` also run with the local toolchain.
 - **Web:** `npm --prefix <wt>/apps/web ci` once. Per web task, `run check`, `test` and `run build`; read the exit
-  codes, never `| tail`. For targeted runs: `cd apps/web && npx vitest run <paths>`. Run the full vitest with Node 26
+  codes, never `| tail`. Run the full vitest with Node 26
   (`PATH=/home/user/qq-tools/node-v26.13.1-linux-x64/bin:$PATH`) before the last commit of a phase.
-- **Rust [RUST]:** `cd <wt>/wasm/g2p-ja && cargo fmt --check && cargo clippy --locked -- -D warnings && cargo test --locked && cargo build --locked --release --target wasm32-unknown-unknown`.
-- **Routes:** after every route change run `UPDATE_ROUTES_FIXTURE=1` for the route-walk and PWA fixture tests, make
-  a deliberate classify decision, run `node scripts/gen-api-docs.mjs`, and check that `--check` exits 0. Routes are
-  rows in an `area_*.go` file with declared access (#417). Handlers read the caller with `userOf(r)`. The maintenance
-  class goes in `maintenance_routes.go`, plus the authz matrix and `access_order_test.go`.
-- **Repository:** `node scripts/check-sources.mjs`, `node --test scripts/*.test.mjs`, and
-  `node scripts/check-licences.mjs npm apps/web/package-lock.json` (and `cargo` after B2) all exit 0.
-- **No local browser automation.** Playwright runs only in CI (`android-emulator`/`build` workflows), with the fake
-  engine.
+- **Routes:** after every route change, run `UPDATE_ROUTES_FIXTURE=1` for the route-walk and PWA fixture tests, make a
+  deliberate classify decision (the speech routes are `bypass` in the service worker), run
+  `node scripts/gen-api-docs.mjs`, and check that `--check` exits 0. Routes are rows in an `area_*.go` file with
+  declared access (#417), read the caller with `userOf(r)`, and need a maintenance class, the authz matrix and
+  `access_order_test.go`.
+- **Repository:** `node scripts/check-sources.mjs`, `node --test scripts/*.test.mjs` and the
+  `node scripts/check-licences.mjs` modes (`npm`, `go`, and `cargo` after B2) all exit 0.
+- **No local browser automation.** Playwright runs only in CI, with the fake engine.
 - **Commits:** one per task, explicit `git add <paths>`, a conventional message (`feat(speech): …`) with no
-  attribution lines. Never push, merge (except the planned `develop` merge before phase E, done locally), tag, write to
-  GitHub, or use `git stash`. `git status` is clean after each task.
+  attribution lines. Never push, merge (except the planned local `develop` merge in E0), tag, write to GitHub, or use
+  `git stash`. `git status` is clean after each task.
 
 ## Global constraints
 
-- **No model, voice, tokenizer, dictionary or built wasm file is ever committed.** `.gitignore` gains `/plugins/data-speech/`
-  and `/wasm/g2p-ja/target/`, and `.dockerignore` gains `plugins/data-speech`. A history scan in F4 must print nothing:
-  `git log --all --name-only --format= | grep -Ei '\.(onnx|wasm)$|voices/.*\.bin$|naist-jdic'`.
-- **Test fixtures are text only.** NJD lines and phoneme strings are committed under
-  `docs/contracts/speech/`: a few lines derived from naist-jdic output (BSD-3-Clause, credited in the fixture's
-  README). Tokenizer subsets are hand-written. Tests make fake voices (`Float32Array` with a known pattern) and fake
-  ORT sessions.
-- **The browser talks only to its own server.** `connect-src 'self'` stays. Every speech byte comes from
-  `/api/packages/…` and `/api/speech/files/…`. The worker loads nothing by URL except its own chunk.
-- **Pack id pattern:** `speech` is added to the catalogue `idPattern` and the `pack-types.json` order (appended last,
-  record 0008). Manifest: `type: speech`, `format: kokoro-onnx-1`, `language` (one of `ja`, `zh`), `files` (name →
-  role). The roles are `model`, `voice`, `tokenizer`, `g2p-dict`, `licence`.
-- **Speech files are server-wide data:** no user id anywhere, no per-user rows. Downloads are signed-in only (read
-  tokens allowed, as packages).
-- **The engine never sends text anywhere.** Synthesis is on the device: the privacy line in Say it stays true, and its
-  wording is checked in E1.
+- **Nothing large is committed.** No model, voice, tokenizer, dictionary, built binary or generated audio. Add to
+  `.gitignore`: `/plugins/data-speech/` and `/speech-engine/target/`. Add to `.dockerignore`: `plugins/data-speech` and
+  `speech-engine/target`. The history scan in F4 prints nothing:
+  `git log --all --name-only --format= | grep -Ei '\.(onnx|wav)$|voices/.*\.bin$|naist-jdic.*\.tar'`.
+- **Test fixtures are text.** NJD lines and phoneme strings are a few lines derived from naist-jdic output
+  (BSD-3-Clause, credited in the fixture README). Tokenizer subsets are hand-written. Voices are generated
+  `Float32Array`s with a known pattern.
+- **The browser talks only to its own server, and the CSP is unchanged.** The security headers files are not touched
+  by this plan, and a test asserts `AppPolicy` has no `wasm-unsafe-eval`.
+- **No user identity next to audio.** `speech_clips` has no user column. The per-user limits live in memory
+  (ratelimit) only.
+- **The text never appears in logs, URLs, metrics or error messages.** The sidecar never receives a user id.
+- **Pack id pattern:** `speech` is appended last to the pack types (record 0008). The manifest has `type: speech`,
+  `format: kokoro-onnx-1`, `language` ∈ {`ja`, `zh`}, and `files` (name → role, with roles `model`, `voice`,
+  `tokenizer`, `g2p-dict`, `licence`). A voice file also gets a `voice` field (`female`/`male`).
 
 ## Review focus (strongest model; must-fix findings block)
 
 1. **Licensing:**
    - every fetched file is pinned by commit or tag, size and SHA-256;
-   - every pack carries LICENSE, NOTICE and ATTRIBUTION;
-   - nothing GPL is fetched or extracted (the sherpa tarball is never touched);
+   - each pack carries LICENSE, NOTICE and ATTRIBUTION;
+   - nothing GPL is fetched;
+   - the `ort` crate is built without `download-binaries`;
+   - the onnxruntime dependency licences are listed;
    - `check-sources` and `check-licences` (npm, go, cargo) pass;
+   - the misaki port is marked as an Apache-2.0 exception in `LICENSING.md`;
    - the Sources page and `docs/sources.md` agree.
 2. **Fetching safety:**
    - netguard on every hop, HTTPS only;
-   - the pinned size caps the reader before hashing;
-   - tar extraction accepts only the pinned member names, refuses links and `..`, and caps each member;
-   - a stage is never visible half-written (`.tmp` plus rename);
-   - cancel and errors clean up;
-   - only one fetch at a time per server;
-   - nothing is fetched without an administrator's action.
-3. **Files and routes:**
-   - `{sha256}` and `{chunk}` are validated (`^[0-9a-f]{64}$`, `0 ≤ chunk < chunks`), and the path is built only from
-     them;
-   - only hashes referenced by a live speech pack are served;
-   - gzip only when `Accept-Encoding` allows it, with `Vary`;
-   - immutable caching is right, because content addressing makes it safe.
-4. **Browser memory and lifetime:**
-   - one model at a time;
-   - the worker ends when idle or hidden;
-   - chunks are checked one at a time (no whole-file hash in memory);
-   - the ORT version is checked against the package's `ort_version`, and a mismatch disables the engine with
-     "Reload to update" instead of crashing.
-5. **CSP:** `'wasm-unsafe-eval'` only where open question 2 says; Trusted Types unchanged; no `blob:` worker; tests on
-   both the page and the worker policy.
+   - the size cap is enforced before hashing;
+   - tar extraction accepts only pinned members, refuses links and `..`, and caps each member;
+   - `.tmp` plus rename; cleanup on cancel and error;
+   - one fetch at a time;
+   - nothing is fetched without an administrator.
+3. **The sidecar boundary:**
+   - frame sizes are capped on both sides;
+   - the sidecar gets only absolute paths under the pack directory;
+   - its environment is empty (except the library path);
+   - it is killed on timeout and on server shutdown;
+   - no zombie processes;
+   - a crash gives a 502 and a restart, never a server crash;
+   - an unknown protocol version means the feature is hidden.
+4. **Privacy:**
+   - no text in logs, URLs or rows;
+   - no user id in the cache;
+   - the HMAC key is never logged;
+   - the timing caveat is documented;
+   - `entryId` respects the entry's visibility.
+5. **Resource limits:**
+   - per-user concurrency 1, a queue of 16 with a 15 s wait, a 30 s timeout, rate limits;
+   - the 500 MB cache cap with LRU;
+   - the idle unload frees the memory: the test checks the process exits.
 6. **UX truthfulness:**
    - the label names the natural voice;
-   - Play the model plays the wave's audio;
-   - the size shown is what is downloaded;
-   - a NaN or silent output never shows a flat "model" wave (it falls through to the next source);
-   - nothing downloads on its own on a metered connection.
+   - Play the model plays the wave's clip;
+   - a NaN or silent result never shows as a flat model wave;
+   - offline falls through clearly, and the settings line says so.
 
 ---
 
-## Phase S — spikes that settle the last facts (run first; no product code)
+## Phase S — spikes that settle the last facts (no product code)
 
 ### Task S0: Keep the spike's sources
 
-**Files:** ledger only (gitignored): `<wt>/.superpowers/sdd/2026-12-09-kokoro-speech/spike/`.
+**Files:** the ledger only: `<wt>/.superpowers/sdd/2026-12-09-kokoro-speech/spike/`.
 
-- [ ] Copy `spike/jpp-wasm/{Cargo.toml,Cargo.lock,src/}`, `spike/node/*.mjs` and `samples/index.txt` from the
-  scratchpad path above into the ledger folder. Record which files phase B and D start from.
-- [ ] Acceptance: the copies exist. Nothing is committed.
+- [ ] Copy `spike/jpp-wasm/{Cargo.toml,Cargo.lock,src/}`, `spike/node/*.mjs`, `samples/index.txt` and `zh_run.log`
+  from the scratchpad path above. Record which files B1 and C5 start from (`ja_g2p.mjs` for the Go ja front end;
+  `run_ja.mjs`/`run_zh_ort.mjs` for tokenisation and the style row; `zh_run.log` for the zh token examples).
+- [ ] Acceptance: the copies exist; nothing is committed.
 
-### Task S1: Model choice and the NaN rate [DOWNLOAD DL1, DL2, (DL3)]
+### Task S1: Sidecar prototype, ORT pairing, model choice, image cost [RUST][DOCKER][DOWNLOAD DL1–DL6, (DL7)]
 
-**Files:** ledger only (scripts in the ledger, outputs in the scratchpad).
+**Files:** the ledger only.
 
-- [ ] Write `probe.mjs`, extending `nan_probe.mjs`: it runs a list of phoneme strings through a model with
-  onnxruntime-web 1.31.1, wasm, `numThreads = 1`, and counts the outputs that are all non-finite, partly non-finite or
-  near silent (RMS < 1e-4).
-  - The ja list: the spike's five sentences, plus the phonemes of 200 words and 50 sentences of the Starter ja lists
-    (`server/internal/starter/sets`), made with the spike's G2P.
-  - The zh list: 200 Starter zh words and 50 sentences, turned into tokens by hand-checked mapping from the spike's
-    `zh_run.log`, plus `misaki` rules applied by hand to 10 sandhi cases.
-- [ ] Ja: compare `model_q8f16.onnx` and `model_quantized.onnx` with both voices. Record per model the number of NaN
-  outputs, and whether retrying with a trailing `.` (and a second retry with `…`) recovers each one. Record the
-  real-time factor and the peak RSS.
-- [ ] Zh: load the official `model_quantized.onnx`. Record the input names, and check them against the
-  `tokenizer.json` vocab (must equal sherpa's `tokens.txt` mapping for the spike's tokens). Generate the spike's five
-  sentences with `zf_001` and `zm_010`, and compare by ear with `samples/zh_*` (sherpa int8). Count NaN/silence over
-  the list.
+- [ ] In `rust:<ver>-alpine` with `apk add onnxruntime onnxruntime-dev`:
+  1. Note the Alpine onnxruntime version in Alpine 3.25 (the image's base).
+  2. Pick the `ort` crate version whose `load-dynamic` API matches it; record the pair.
+  3. Build a prototype binary that loads a model with `intra_op_num_threads` = 1, 2 and 4 and runs `synth` on given
+     token ids.
+  4. Use jpreprocess natively with `SystemDictionaryConfig::File(<unpacked DL4>)`.
+- [ ] The jpreprocess check: the `run_frontend` output from the dictionary directory equals the spike's bundled
+  output for the five spike sentences plus 今日は, 行った, 一日中, 東京タワー, 二〇二六年, ＡＢＣ and ｶﾀｶﾅ. Record the
+  nine member names, sizes and SHA-256s, and the tarball's SHA-256.
+- [ ] Models on native CPU, with the probe list from revision 1 (the five spike sentences, plus 200 Starter words and
+  50 sentences per language from `server/internal/starter/sets`; ja phonemes from the spike's G2P, zh tokens by the
+  misaki rules applied by hand from `zh_run.log`):
+  - per model and thread count, count the all-NaN, partly non-finite and near-silent outputs, and how many the retry
+    with a trailing `.` recovers;
+  - record the real-time factor and the peak RSS;
+  - ja: `model_quantized` and `model_q8f16`; zh: `model_quantized`; listen to the five sentences per voice and
+    compare by ear with `samples/`;
+  - zh: confirm the input names `input_ids`/`style`/`speed`, and that the vocab of `tokenizer.json` matches sherpa's
+    `tokens.txt` for the spike's tokens;
+  - only if an int8 model fails the rule below or sounds clearly worse, request DL7 and test fp32.
 - [ ] Decision rule:
-  1. Take the smallest model that has zero unrecoverable failures (NaN after both retries) on the list, and whose
-     recoverable-failure rate is at most 2 %.
-  2. If none qualifies, take the smallest model with no NaN at all.
-  3. For zh, if `model_quantized` fails the rule, request DL3 and test `model_fp16`.
-- [ ] Acceptance: the ledger records the chosen file per language with its numbers, and the "Pinned upstream inputs"
-  table is corrected in the plan (amend this plan file in the S1 commit:
-  `docs(plan): kokoro speech — S1 model choice`).
-
-### Task S2: The dictionary from bytes [RUST] [DOWNLOAD DL4]
-
-**Files:** ledger only.
-
-- [ ] In a copy of `spike/jpp-wasm`:
-  - drop the `naist-jdic` feature;
-  - add `lindera-dictionary = "=7.0.0"`;
-  - build `lindera_dictionary::dictionary::Dictionary` from nine byte slices, as
-    `jpreprocess-naist-jdic-0.17.0/src/lindera.rs` does;
-  - pass it to `JPreprocess::with_dictionaries(dict, None)`.
-- [ ] Native test: for the spike's five sentences plus 今日は, 行った, 一日中, 東京タワー, 二〇二六年, ＡＢＣ and
-  ｶﾀｶﾅ, the `run_frontend` output equals the bundled-feature build's output.
-- [ ] Unpack DL4. List its members and sizes, and check that the nine files equal the bundled build's
-  `OUT_DIR/naist-jdic/*` byte for byte. Record every SHA-256.
-- [ ] Measure the wasm size without the dictionary, and the peak memory when loading it from bytes in Node.
-- [ ] Acceptance: the outputs are equal, and the ledger has the nine names, sizes and SHA-256s, the tarball's SHA-256
-  and the wasm size.
+  1. Pick the smallest model with zero failures left after the retry, at most 2 % that needed the retry, and a
+     real-time factor ≤ 0.5 at 2 threads on the dev machine.
+  2. Quality breaks ties in favour of the larger model only if the owner hears the difference (samples left in the
+     scratchpad for the owner).
+- [ ] Image cost: build the current image, and the image with `apk add onnxruntime` plus the prototype binary.
+  Record the size difference, `apk info -R onnxruntime` (the dependency tree) with the licence of every package
+  (`apk info -a`), and a Trivy run on that image (HIGH/CRITICAL with a fix).
+- [ ] Acceptance:
+  - the ledger records the ort pair, the chosen models per language with their numbers, the dictionary hashes, the
+    image delta, the dependency licences and the Trivy result;
+  - this plan's "Pinned upstream inputs" table and open question 2's estimate are corrected (amend the plan in the
+    S1 commit: `docs(plan): kokoro speech — S1 results`).
 
 ---
 
 ## Phase A — contracts
 
-### Task A1: Speech contracts and package type fixtures
+### Task A1: Speech contracts
 
 **Files:**
 
-- Create `docs/contracts/speech/`:
-  - `README.md`;
-  - `order.json`;
-  - `worker.json`;
-  - `g2p-abi.json`;
-  - `ja-g2p.json`;
-  - `zh-g2p.json`;
-  - `kokoro.json`;
-  - `files.json`;
-  - `fetch.json`.
-- Modify `docs/contracts/packages/`: `README.md`, `catalogue.json`, `manifest.json`, `schemas.json`,
-  `pack-types.json`.
-- Modify `docs/contracts/audio/ai-voice.json` (`order`), `docs/contracts/auth/errors.json`,
-  `docs/contracts/CHANGELOG.md` and `server/internal/api/version.go` (ContractVersion +1).
+- Create `docs/contracts/speech/` with `README.md`, `api.json`, `order.json`, `ja-g2p.json`, `zh-g2p.json`,
+  `kokoro.json`, `cache.json`, `fetch.json` and `engine.json`.
+- Modify `docs/contracts/packages/pack-types.json`, `packages/manifest.json`, `packages/README.md`,
+  `audio/ai-voice.json` (`order`), `settings/workspace-settings.json`, `auth/errors.json`, `CHANGELOG.md`,
+  `server/internal/api/version.go`.
 
-- [ ] `order.json`: cases `{clip, ai, deviceAudio, engine} → sources` covering:
-  - a clip alone;
-  - AI then engine;
-  - Android device then engine (engine never offered in the app, but the order rule is total);
-  - engine alone;
-  - none;
-  - the engine for `es` → not offered.
+- [ ] `api.json`: the three routes of D3, with valid and invalid requests and answers:
+  - both or neither of `text`/`entryId` → 400 `bad_request`;
+  - 201 code points → 413;
+  - an unknown voice → 400;
+  - `lang` `es` → 404 `speech_unavailable`;
+  - a clip key in uppercase → 404;
+  - `limits` `{maxTextRunes: 200, maxTokens: 400, perUserInFlight: 1, queue: 16, queueWaitMs: 15000,
+    synthTimeoutMs: 30000, missesPerHour: 120, requestsPerHour: 1200, cacheCapBytesDefault: 500000000}`;
+  - headers of the clip answer.
+- [ ] `order.json`: cases `{clip, ai, natural, deviceAudio, online} → sources` and the `play` rule (Play the model
+  plays the wave's source, the same clip for `natural`). It must include: online with all sources; offline (natural
+  skipped); natural failing (falls to device audio); `es`; `naturalVoice: off`.
+- [ ] `ja-g2p.json`: the cases `{text, reading?, njd: [...], phonemes}`.
+  - From the spike: 学校 → `ɡaʔkoː`, 先生 → `seɴseː`, ありがとうございます → `aɾʲiɡatoː ɡoʣaimasɨ`,
+    今日はいい天気ですね。 → `kʲoː βa ii teŋkʲi desɨ ne.`, 日本語を勉強しています。 → `ɲihoŋɡo o beŋkʲoː ɕite imasɨ.`.
+  - Edge cases with NJD from S1's build: ん before m/p/b, k/g and n, and at the end; っ; ー; 「」 and （）; ASCII inside;
+    ファイル and ヴァイオリン; devoicing marks `’` dropped; 二〇二六年.
+  - Reading-path cases: 今日 with `きょう` and with `こんにち` (derived and recorded).
+- [ ] `zh-g2p.json`: `{hanzi, pinyin, tokens}`.
+  - The spike's sentences from `zh_run.log`: 学校 `ㄒ月2ㄒ要4`, 老师 `ㄌㄠ3ㄕ十1`, 谢谢 `ㄒㄝ4ㄒㄝ5` (neutral from the
+    reading), 今天天气很好。, 我在学习中文。.
+  - Third-tone sandhi (你好, 很好, 展览馆), 一 (一个, 一天, 第一), 不 (不是, 不好).
+  - Neutral tone, erhua (`huàr`), ü (`lǜ`, `nǚ`), an apostrophe (`Xī'ān`), zero initials, punctuation.
 
-  Plus `play` cases: what Play the model plays for each wave source (`engine` → the same blob).
-- [ ] `worker.json`: messages and replies.
-  - Messages: `init {lang, voice, files:{name→sha256}}`, `speak {id, text, reading?, speed}`, `dispose`.
-  - Replies: `ready {ortVersion}`, `audio {id, sampleRate: 24000, samples}`,
-    `failed {id, reason: nan|silent|too-long|no-reading|unsupported|version|error}`, `progress {phase}`.
-  - Valid and invalid examples.
-- [ ] `g2p-abi.json`: ABI version 1. The exports, with their C types:
-  - `qq_g2p_abi() -> u32`;
-  - `qq_alloc(len) -> ptr`, `qq_free(ptr, len)`;
-  - `qq_dict_load(ptrs[9], lens[9]) -> i32` (0 = ok);
-  - `qq_njd(text_ptr, text_len) -> ptr` to a length-prefixed UTF-8 buffer of `\n`-joined NJD lines;
-  - `qq_last_error() -> ptr`.
-
-  Also: the nine dictionary file names in the order they are passed, and the error codes.
-- [ ] `ja-g2p.json`: the cases `{text, reading?, njd: [...], phonemes}`:
-  - from the spike: 学校 → `ɡaʔkoː`; 先生 → `seɴseː`; ありがとうございます → `aɾʲiɡatoː ɡoʣaimasɨ`;
-    今日はいい天気ですね。 → `kʲoː βa ii teŋkʲi desɨ ne.`; 日本語を勉強しています。 → `ɲihoŋɡo o beŋkʲoː ɕite imasɨ.`;
-  - edge cases, written by deriving NJD with the S2 build: ん before m/p/b, k/g, n, and at the end (`ɴ`); っ before
-    a consonant; ー; 「」 and （） quotes; ASCII inside; katakana loan words (ファイル, ヴァイオリン); devoiced ’ marks
-    dropped; numbers (二〇二六年);
-  - reading-path cases: 今日 with reading `きょう` → `kʲoː`; with reading `こんにち` → `koɲɲiʨi`? (derive it; record what
-    the jpreprocess-on-reading path gives).
-- [ ] `zh-g2p.json`: cases `{hanzi, pinyin, tokens}`:
-  - the spike's sentences, taken from `zh_run.log`: 学校 `ㄒ月2ㄒ要4`, 老师 `ㄌㄠ3ㄕ十1`, 谢谢 `ㄒㄝ4ㄒㄝ5` (neutral
-    tone from the reading, not sherpa's `4`), 今天天气很好。, 我在学习中文。;
-  - third-tone sandhi: 你好 → `2 3`; 很好 → `2 3`; 展览馆 → `2 2 3`;
-  - 一: 一个 → `yi2`, 一天 → `yi4`, 第一 → `yi1`;
-  - 不: 不是 → `bu2`, 不好 → `bu4`;
-  - neutral tone from the reading (`ma5`), erhua (`huàr`), ü (`lǜ`, `nǚ`), apostrophes (`Xī'ān`), a syllable with a
-    zero initial;
-  - punctuation mapping (，。？！、).
-
-  Tokens are taken from misaki's `ZH_MAP` at its pinned commit (A1 pins it: the commit sha of
-  `hexgrad/misaki` `misaki/zh_frontend.py` read that day). Tone digits are appended per final.
+  Spoken tones must equal `tones/sandhi.json`'s `spoken` for every case both files share. `ZH_MAP` and the
+  initial/final rules come from misaki `zh_frontend.py` at a pinned commit, which A1 records.
 - [ ] `kokoro.json`:
-  - tokenisation (`[0, …ids, 0]`; a character not in the vocab is dropped and reported);
-  - style row = voice[`min(n, 509)` × 256 … +256] where n = the number of ids without the two pads;
+  - ids `[0, …, 0]`, with unknown characters dropped and reported;
+  - style row = voice[`min(n, 509)`·256 … +256];
   - the 400-token cap;
-  - NaN guard cases: all-NaN, then retry with phonemes + `.`; a second all-NaN, then `failed nan`; RMS < 1e-4, then
-    retry once, then `failed silent`; partly non-finite (≤ 1 % of samples), then those samples zeroed and `audio`;
-  - WAV encoding (16-bit PCM, 24 kHz, mono; header bytes for a 4-sample input).
-- [ ] `files.json`:
-  - the `speech_files` row shape;
-  - chunking: 4 MiB; the last chunk may be shorter; `chunks_json` = ordered SHA-256s; the file's SHA-256 =
-    SHA-256 over the whole file;
-  - the route `GET /api/speech/files/{sha256}/{chunk}` with its status cases (200, 304 with `If-None-Match`, 401,
-    404 `speech_file_not_found`, gzip on and off);
-  - the client rule for keeping files across revisions (keep a file whose sha256 is unchanged).
-- [ ] `fetch.json`: the recipe shape and the admin route cases:
-  - `GET /api/admin/packs/available` → rows `{id, type, language, name, bytes, licence, attribution, installed, state}`;
-  - `POST /api/admin/packs/available/{id}` `{license}` → 202, 409 when the licence differs, 409 `fetch_busy`,
-    403 when fetching is off;
-  - `GET …/{id}` → progress `{state: idle|fetching|verifying|installing|done|failed, done, total, error?}`;
-  - `DELETE …/{id}` → cancel.
-- [ ] `packages/`:
-  - type `speech`: `requires: []`, `optional: true`, `languages: [<lang>]`;
-  - `idPattern` gains `speech`;
-  - `schemas.json` gets the format 1 statements of `speech_files`, `speech_voices` and `speech_config`, with row
-    orders;
-  - `manifest.json`: a valid speech manifest, and invalid ones (unknown role, a missing model, two models,
-    language `es`);
-  - `pack-types.json`: `speech` appended last (`one`, `uploadable: false`, `package: "speech"`,
-    `requiresLexicon: false`, `optionalPackage: true`).
-- [ ] `ai-voice.json` `order`: `engine` inserted after the device-audio step, with its condition text.
-- [ ] CHANGELOG entry "## Natural voice: speech packs (contract N)". Bump `ContractVersion`.
-  `handlers_version_test.go` must pass.
-- [ ] Tests: the existing contract decoders still pass (the Go packages contract test, and the web's
-  `packTypes.contract.test.ts`, which now fail until C1/D6 know `speech`: mark the new type in those tests' known
-  lists in this commit, so CI stays green).
-- [ ] Commit `docs(contracts): speech packs, natural voice order and engine fixtures`.
-- [ ] Acceptance: the fixtures parse, the CHANGELOG matches the version, `node scripts/gen-api-docs.mjs --check`
-  exits 0 (no route yet).
+  - the NaN/silence guard cases (all-NaN → retry with `.` → ok; all-NaN twice → `speech_failed`; RMS < 1e-4 →
+    retry → `speech_failed`; ≤ 1 % non-finite → zeroed);
+  - silence trim to 50 ms;
+  - WAV header bytes for a 4-sample input.
+- [ ] `cache.json`: the key input (`qinqin-speech-cache-1|<model sha>|<voice sha>|<speed>|<ids joined by ,>`), HKDF
+  info, the row shape (no text, no user), and the eviction order.
+- [ ] `fetch.json`:
+  - the recipe shape;
+  - `GET /api/admin/packs/available` → `{enabled, packs: [{id, type, language, name, version, bytes, license,
+    attribution, installed, state}]}`;
+  - `POST /api/admin/packs/available/{id}` `{license}` → 202 / 409 licence mismatch / 409 `fetch_busy` / 403
+    `pack_fetch_disabled`;
+  - `GET …/{id}` → `{state: idle|fetching|verifying|installing|done|failed, done, total, error?}`;
+  - `DELETE …/{id}` → cancel;
+  - `GET`/`PUT /api/admin/speech` → `{enabled, languages: [{lang, installed, engine, process: running|idle}],
+    cacheBytes}`;
+  - `DELETE /api/admin/speech/cache`.
+- [ ] `engine.json` (server-internal, read by the Go and Rust tests):
+  - framing: u32 LE length of a JSON header, then an optional binary payload whose length the header states; at most
+    64 KiB of header and 32 MiB of payload;
+  - messages: `hello` → `{protocol: 1, ortVersion, jpreprocess}`; `load {model, voices: {female, male}, dict?,
+    threads}`; `njd {text}` → `{lines}`; `synth {voice, ids, speed}` → header `{samples, nonFinite}` + f32 LE
+    payload; `unload`; error frames `{error: code, message}`;
+  - valid and invalid frames.
+- [ ] `packages/`: `speech` appended to `pack-types.json` (`one`, `uploadable: false`, `package: null`), plus a valid
+  speech manifest and invalid ones in `manifest.json` (an unknown role, no model, two models, `es`, `g2p-dict` on zh,
+  a voice without `voice`). The README's pack-type list.
+- [ ] `ai-voice.json` `order`: `natural` after the AI voice, with its condition. `workspace-settings.json`:
+  `naturalVoice` (`female` default, `male`, `off`). Errors: `speech_unavailable` 404, `speech_no_reading` 422,
+  `speech_too_long` 413, `speech_busy` 503, `speech_failed` 502, `speech_clip_gone` 404, `fetch_busy` 409,
+  `pack_fetch_disabled` 403, `pack_fetch_failed` 502.
+- [ ] CHANGELOG "## Natural voice: speech packs synthesized on the server (contract N)"; bump `ContractVersion`.
+- [ ] Keep CI green: the pack-type tests (Go `pack` contract test, web `packTypes.contract.test.ts`) learn `speech` in
+  this commit.
+- [ ] Commit `docs(contracts): natural voice (server speech), speech packs and fetching`.
+- [ ] Acceptance: the fixtures parse, `handlers_version_test.go` passes, and `gen-api-docs --check` exits 0.
 
 ---
 
-## Phase B — the Japanese G2P runtime
+## Phase B — the sidecar
 
-### Task B1: `wasm/g2p-ja` crate [RUST] [DOWNLOAD DL6]
-
-**Files:** create:
-
-- `wasm/g2p-ja/Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml` (an exact stable version);
-- `src/lib.rs`, `src/abi.rs`, `tests/fixtures.rs`;
-- `README.md`, `THIRD-PARTY.md` (generated, see B2);
-- `LICENSE` (MIT, the project's);
-- `.gitignore` (`target/`).
-
-Also modify `docs/wiki/Project-layout.md`.
-
-- [ ] Start from S2's crate. The crate type is `cdylib`. Dependencies: `jpreprocess = { version = "=0.17.0",
-  default-features = false }` and `lindera-dictionary = "=7.0.0"`, with no `naist-jdic` feature and no wasm-bindgen.
-- [ ] Implement ABI 1 exactly as in `docs/contracts/speech/g2p-abi.json`. No panic crosses the ABI (`panic = "abort"`
-  in release; `catch_unwind` is not available, so validate every input and return error codes). The output buffer is
-  length-prefixed (u32 LE) and freed by the caller with `qq_free`.
-- [ ] Tests (native target): the fixtures in `ja-g2p.json`, `njd` field. The test reads the dictionary from the
-  directory in `QQ_NAIST_JDIC_DIR`; when it is unset the test is skipped, with a message saying so. Also: invalid
-  UTF-8 gives an error code; empty text gives an empty output; a 10,000-character input works.
-- [ ] Build `--release --target wasm32-unknown-unknown` with `RUSTFLAGS="--remap-path-prefix=$PWD=/src"`. Check that
-  the size is ≤ 2 MB, and record it.
-- [ ] Commit `feat(speech): Japanese G2P wasm crate (jpreprocess, dictionary from bytes)`.
-- [ ] Acceptance: the gates pass, the size is recorded, and no `target/` is tracked.
-
-### Task B2: CI workflow, reproducibility, cargo licence check [RUST]
+### Task B1: `speech-engine` crate [RUST][DOCKER][DOWNLOAD DL3]
 
 **Files:**
 
-- Create `.github/workflows/speech-runtime.yml`.
-- Modify `scripts/check-licences.mjs` (+ `.test.mjs`: a new `cargo <metadata.json>` mode, reading `license` SPDX
-  expressions of every package in `cargo metadata --format-version 1 --locked` output, except the root),
-  `scripts/workflows.test.mjs` (if it enumerates workflows), `LICENSING.md` ("Dependencies": Rust crates of the G2P
-  runtime).
-- Add a script to generate `wasm/g2p-ja/THIRD-PARTY.md`: `scripts/g2p-third-party.mjs`, which reads the metadata and
-  the registry `LICENSE*` files.
+- Create `speech-engine/Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, `src/main.rs`, `src/protocol.rs`,
+  `src/njd.rs`, `src/synth.rs`, `tests/protocol.rs`, `tests/njd.rs`, `README.md`, `LICENSE` (MIT), `.gitignore`.
+- Modify `docs/wiki/Project-layout.md`.
 
-- [ ] The workflow runs on PRs touching `wasm/**`, the workflow file, the Dockerfile or `scripts/check-licences.mjs`,
-  and weekly. Steps:
-  1. Install the toolchain from `rust-toolchain.toml`.
-  2. `cargo fetch --locked`.
-  3. Fetch DL4 with `curl` into `$RUNNER_TEMP` and check its SHA-256 against the value in
-     `server/internal/fetchpack/recipes.json`, read with `jq` (one source of truth).
-  4. `cargo test --locked` with `QQ_NAIST_JDIC_DIR`.
-  5. Build the wasm twice in two clean `CARGO_TARGET_DIR`s and compare the SHA-256s (they must be equal).
-  6. `cargo metadata | node scripts/check-licences.mjs cargo -`.
-  7. `node scripts/g2p-third-party.mjs --check` (the committed `THIRD-PARTY.md` is current).
+- [ ] Start from S1's prototype. Dependencies: `jpreprocess = { version = "=0.17.0", default-features = false }`,
+  `ort` at S1's version with `default-features = false, features = ["load-dynamic"]` (plus what tensors need), and
+  `serde`/`serde_json`. No network code, no async runtime.
+- [ ] `main`:
+  - `--version` prints the `hello` JSON;
+  - otherwise it serves frames on stdin/stdout until EOF;
+  - one model at a time: a second `load` replaces the first;
+  - `njd` works without a model (it needs `dict`);
+  - every error becomes an error frame, never a panic: `panic = "abort"` plus input validation;
+  - `ORT_DYLIB_PATH` is the only environment it reads, defaulting to Alpine's path.
+- [ ] Tests:
+  - framing: an oversize header gives an error frame and the process exits non-zero after it; malformed JSON gives an
+    error frame; EOF gives a clean exit;
+  - `njd`: the `ja-g2p.json` fixture lines when `QQ_NAIST_JDIC_DIR` is set, skipped (with a message) otherwise;
+  - `synth` only with `QQ_KOKORO_DIR`;
+  - `cargo tree -e features` contains no `download-binaries` (a test script in `tests/`).
+- [ ] Commit `feat(speech): qinqin-speech sidecar (jpreprocess, onnxruntime via ort load-dynamic)`.
 
-  Cache: the cargo registry, and DL4 by its hash.
-- [ ] `check-licences.mjs` tests:
-  - `MIT OR Apache-2.0` → ok; `Unicode-3.0` alone → fails until added to `ALLOWED`;
-  - a missing licence → fails;
-  - add `Unicode-3.0` / `BSL-1.0` to `ALLOWED` **only** if the real tree needs one alone, with a line in
+### Task B2: CI workflow and cargo licence check [RUST]
+
+**Files:**
+
+- Create `.github/workflows/speech-engine.yml` and `scripts/speech-third-party.mjs` (generates and checks
+  `speech-engine/THIRD-PARTY.md` from `cargo metadata` and the registry `LICENSE*` files).
+- Modify `scripts/check-licences.mjs` and its `.test.mjs` (a `cargo <metadata.json|->` mode: the SPDX `license` of
+  every non-root package), `scripts/workflows.test.mjs` (digest pins), `LICENSING.md` ("Dependencies": the
+  sidecar's crates).
+
+- [ ] The workflow runs on PRs touching `speech-engine/**`, the workflow, the Dockerfile or `check-licences`, and
+  weekly. It runs in the pinned `rust:<ver>-alpine` container: `apk add onnxruntime onnxruntime-dev`, then
+  `cargo fetch --locked`, then fetches DL4 and checks its SHA-256 against `server/internal/fetchpack/recipes.json`
+  (read with `jq`: one source of truth), then `cargo test --locked` with `QQ_NAIST_JDIC_DIR`, then
+  `cargo build --locked --release`, then `cargo metadata | node scripts/check-licences.mjs cargo -`, then
+  `node scripts/speech-third-party.mjs --check`. Caches: the cargo registry, and DL4 by its hash.
+- [ ] `check-licences` tests:
+  - `MIT OR Apache-2.0` passes; `Unicode-3.0` alone fails until it is added to `ALLOWED`; a missing licence fails;
+  - add `Unicode-3.0`/`BSL-1.0` to `ALLOWED` only if the real tree needs one on its own, with a line in
     `LICENSING.md`.
-- [ ] Commit `ci(speech): build the G2P wasm reproducibly and check crate licences`.
-- [ ] Acceptance: `node --test scripts/check-licences.test.mjs` passes, and the workflow YAML passes the workflows
-  test. The first real run happens on the PR.
+- [ ] Commit `ci(speech): build and test the speech engine, check crate licences`.
 
-### Task B3: Docker stages and the speech runtime directory [DOWNLOAD DL8]
+### Task B3: Docker stage, image, Makefile [DOCKER][DOWNLOAD DL1, DL2]
 
-**Files:** modify:
+**Files:** modify `Dockerfile`, `scripts/dockerfile.test.mjs`, `.dockerignore`, `.gitignore`, `Makefile` (target
+`speech-engine`), `docs/wiki/Development.md` (the stages list).
 
-- `Dockerfile`: a new stage `g2p` `FROM rust:<ver>-alpine@sha256:<digest>`, then `COPY wasm/g2p-ja`, then
-  `cargo build --locked --release --target wasm32-unknown-unknown`, then copy the output to `/out/g2p-ja.wasm` plus
-  `THIRD-PARTY.md`, the crate `LICENSE` and the jpreprocess licence. The `web` stage copies the ORT wasm and its
-  LICENSE to `/out-speech/ort/`. The final stage copies both into `/opt/qinqin/speech-runtime/` when
-  `WITH_SPEECH=1` (default per open question 3); `WITH_SPEECH=0` leaves an empty directory.
-- `scripts/dockerfile.test.mjs`, `.dockerignore`, `Makefile` (target `speech-runtime`: builds the wasm with the local
-  toolchain and copies the ORT wasm from `apps/web/node_modules` into `plugins/data-speech/runtime/`), `.gitignore`.
-
-- [ ] Tests in `dockerfile.test.mjs`:
-  - the `g2p` base image is pinned by digest;
-  - `--locked` is present;
-  - `WITH_SPEECH` exists and defaults per the decision;
-  - the ORT file copied is `ort-wasm-simd-threaded.wasm` from the web stage;
-  - the final stage never copies `plugins/data-speech`.
-- [ ] Locally: `docker build --build-arg WITH_SPEECH=0 .` and `docker build .`. Then
-  `docker run --rm --entrypoint ls <img> /opt/qinqin/speech-runtime/{ort,g2p}` lists the files. Record the image size
-  difference.
-- [ ] Commit `build(docker): speech runtime (onnxruntime wasm, Japanese G2P wasm)`.
-- [ ] Acceptance: both images build, the size difference is ≤ 20 MB, and the tests pass. (This task waits for
-  D5's `onnxruntime-web` dependency: build D5's package change first, or run B3 after D5.)
+- [ ] The new stage `speech`: `FROM rust:<ver>-alpine@sha256:<digest>`, then `apk add onnxruntime-dev`, then
+  `COPY speech-engine`, then `cargo build --locked --release`, then copy the binary to `/out/qinqin-speech`, plus
+  `THIRD-PARTY.md` and the crate licences to `/out/licenses/`.
+- [ ] The final stage with `ARG WITH_SPEECH` (default per open question 2): `apk add --no-cache onnxruntime`, the
+  binary copied to `/usr/libexec/qinqin/qinqin-speech`, and the licences to `/usr/share/licenses/qinqin-speech/`.
+  `WITH_SPEECH=0` installs neither.
+- [ ] `dockerfile.test.mjs`: the base pinned by digest; `--locked`; `WITH_SPEECH` and its default; the Go build still
+  `CGO_ENABLED=0`; no `download-binaries`; no `plugins/data-speech` copied.
+- [ ] Locally: build with `WITH_SPEECH=0` and with `WITH_SPEECH=1`. `docker run --rm --entrypoint /usr/libexec/qinqin/qinqin-speech <img> --version`
+  prints the hello JSON. Record the size difference, which should equal S1's.
+- [ ] Commit `build(docker): optional speech engine (qinqin-speech + Alpine onnxruntime)`.
 
 ---
 
@@ -683,359 +731,245 @@ Also modify `docs/wiki/Project-layout.md`.
 
 **Files:**
 
-- Modify `server/internal/pack/types.go` (row `speech` appended), `formats.go` (`kokoro-onnx-1`), `manifest.go`
-  (speech fields and validation), plus tests.
-- Create `server/internal/pack/manifest_speech_test.go` and `server/internal/db/migrations/NNN_speech.sql` (with
-  `migrate_NNN_test.go`).
-- Modify `docs/architecture/0008-pack-types.md` ("Touched by" + the `speech` sentence).
+- Modify `server/internal/pack/{types.go,formats.go,manifest.go}`; create `manifest_speech_test.go`.
+- Create `server/internal/db/migrations/NNN_speech.sql` and `migrate_NNN_test.go`.
+- Modify `docs/architecture/0008-pack-types.md`.
 
-- [ ] Migration:
-  - `speech_packs` (`id` PK, `name`, `version`, `language`, `license`, `attribution`, `notice`, `created_at`,
-    `updated_at`, `deleted_at`, `state` `ready|files-missing`, `license_files`), like `audio_packs`;
-  - `speech_files` (`pack_id`, `name`, `role`, `sha256`, `bytes`, `chunk_bytes`, `chunks_json`, `gzip` INTEGER),
-    PK (`pack_id`, `name`);
-  - an index on `sha256`.
+- [ ] The migration:
+  - `speech_packs` (like `audio_packs`: `id`, `name`, `version`, `language`, `license`, `attribution`, `notice`,
+    `license_files`, `state` `ready|files-missing`, `created_at`, `updated_at`, `deleted_at`);
+  - `speech_clips` (`key` PK, `bytes`, `seconds`, `model_sha`, `voice_sha`, `created_at`, `used_at`; an index on
+    `used_at`). **No user column, no text column.**
+  - The server setting `speech_enabled` goes wherever the other admin server settings live (checked at build time;
+    no new table if one exists).
+  - Both tables are marked `ExportSkip` (no personal data).
 - [ ] Manifest validation, test-first from `packages/manifest.json`:
-  - exactly one `model`, at least one `voice`, exactly one `tokenizer`;
-  - `g2p-dict` only for `ja`, and then exactly the nine names;
-  - `language` ∈ {ja, zh};
-  - file names `^[a-z0-9_./-]+$` without `..`;
-  - `uploadable: false` (an upload gives 422 `pack_type_unsupported` with "install it from Available to install").
-- [ ] The pack-types contract test and the web `packTypes.contract.test.ts` know `speech`.
+  - exactly one `model`, two `voice` files (female, male) and one `tokenizer`;
+  - `g2p-dict` only for ja, and then exactly the nine names;
+  - `language` ja or zh;
+  - safe file names;
+  - an upload gives 422 `pack_type_unsupported` with "install it from Available to install".
+- [ ] `packs.Import`/`Uninstall`/`List`/`Find` know `speech` (no data package; `package: null`).
 - [ ] Commit `feat(speech): speech pack type, manifest and tables`.
 
-### Task C2: Import into the content-addressed speech store
+### Task C2: `fetchpack`: recipes and the downloader [DOWNLOAD DL4, DL8 for pinning]
 
-**Files:** create `server/internal/speech/{import.go,store.go,uninstall.go,doc.go}` with tests. Modify
-`server/internal/packs/packs.go` (+ `packs_speech_test.go`): `WithSpeechStore`, type order, Import/Uninstall
-wiring, `List`/`Find`.
+**Files:** create `server/internal/fetchpack/{recipes.json,recipes.go,fetch.go,tar.go,stage.go,doc.go}` with tests, and
+`server/internal/fetchpack/licences/{APACHE-2.0.txt,JPREPROCESS-LICENSE.txt,NAIST-JDIC-NOTICE.txt,KOKORO-ATTRIBUTION.md}`.
 
-- [ ] `speech.Import(ctx, db, pack, storeDir, runtimeDir)`, in one transaction per pack:
-  - copy each file into `<store>/<sha[:2]>/<sha>` (hash while copying, verify against the manifest's `sha256` when
-    present);
-  - compute the 4 MiB chunk hashes;
-  - for the roles `g2p-dict` and the runtime files, write gzip chunks `<sha>.<i>.gz`;
-  - record the rows.
-
-  The garbage collection after the commit uses the audio store's reference-count rule (a blob that another pack still
-  uses stays).
-- [ ] Runtime files: the import also registers `ort-wasm` (and `g2p-wasm` for ja) from `runtimeDir` as files of the
-  pack (roles `ort-wasm`, `g2p-wasm`). When a runtime file is missing, the import fails with
-  `ErrSpeechRuntimeMissing` ("this server build has no speech runtime; rebuild with WITH_SPEECH=1 or run make
-  speech-runtime"). At start, when the runtime's hashes changed (the image was upgraded), the reconcile re-imports
-  the runtime rows of every installed speech pack (C7).
-- [ ] Tests (temp DB and dirs, tiny fake files):
-  - a 9 MiB file gives chunks 4+4+1 MiB with the right hashes;
-  - the same file in two packs is one blob; uninstalling one keeps it;
-  - a hash mismatch → error and nothing written;
-  - gzip chunks decode to the raw chunk;
-  - a missing runtime → `ErrSpeechRuntimeMissing`;
-  - re-import with a changed voice deletes the old blob;
-  - `-race`.
-- [ ] Commit `feat(speech): import speech packs into a content-addressed store`.
-
-### Task C3: The `speech` data package
-
-**Files:** modify `server/internal/datapkg` (a writer for `speech`, the registry, the package type list) with tests;
-the packages contract test.
-
-- [ ] Writer: `data.sqlite` as in `schemas.json`. `speech_config` gets `ort_version`, read from
-  `<runtime>/ort/VERSION` (written by B3 from the package-lock), and `g2p_abi` = 1. `speech_voices` gets the labels
-  (Female/Male are client i18n keys; the table stores `gender`). `NOTICE.md` and `LICENSES/` as for every package.
-  `optional: true`.
-- [ ] Tests:
-  - the content hash is deterministic;
-  - a changed runtime file → a new revision; an unchanged rebuild → none;
-  - the schema matches `schemas.json`;
-  - the catalogue row is `optional: true`, `languages` `[ja]`;
-  - the verification steps of `packages/README.md` pass on the built file.
-- [ ] Commit `feat(speech): build speech data packages`.
-
-### Task C4: Chunk route
-
-**Files:** create `server/internal/api/area_speech.go`, `handlers_speech.go`, `handlers_speech_test.go`. Modify the
-authz matrix, `maintenance_routes.go`, the route fixtures and `docs/wiki/API-Routes.md` (generated).
-
-- [ ] `GET /api/speech/files/{sha256}/{chunk}`:
-  - access `accUser`, read tokens allowed, maintenance class `allow` (read-only);
-  - validate both segments; 404 `speech_file_not_found` unless the hash belongs to a live speech pack and
-    `chunk < chunks`;
-  - serve the stored chunk (`http.ServeContent` over a section reader) with `ETag: "<chunk sha256>"`,
-    `Cache-Control: private, max-age=31536000, immutable`, `X-Content-Type-Options: nosniff`,
-    `Content-Type: application/octet-stream`;
-  - when the file is `gzip` and `Accept-Encoding` contains `gzip`, send the `.gz` with `Content-Encoding: gzip` and
-    `Vary: Accept-Encoding`;
-  - 304 on a matching `If-None-Match`.
-- [ ] Tests:
-  - 401 without a session; 200 with a read token;
-  - uppercase hex, `..`, a chunk out of range, an unreferenced hash or a deleted pack → 404;
-  - ETag and 304; gzip on and off (body decodes to the same bytes);
-  - two users get the same bytes (server-wide data);
-  - the route walk and the authz matrix pass.
-- [ ] Commit `feat(api): serve speech file chunks`.
-
-### Task C5: `fetchpack`: recipes and the downloader [DOWNLOAD DL4, DL5 for pinning]
-
-**Files:** create:
-
-- `server/internal/fetchpack/{recipes.json,recipes.go,fetch.go,tar.go,stage.go,doc.go}` with tests;
-- `server/internal/fetchpack/licences/{APACHE-2.0.txt,JPREPROCESS-LICENSE.txt,NAIST-JDIC-NOTICE.txt,KOKORO-ATTRIBUTION.md}`.
-
-- [ ] `recipes.json`: the two recipes of "Pinned upstream inputs", after S1's choice. Each recipe gives:
-  - `{id, type: speech, language, name, version, license: "Apache-2.0" (ja: "Apache-2.0 AND BSD-3-Clause"), attribution, notice}`;
-  - `files: [{name, role, url, bytes, sha256}]`;
-  - `archives: [{url, bytes, sha256, members: [{member, name, role, bytes, sha256}]}]`;
-  - `licenceFiles: [embedded names]`.
-
-  The values marked "first fetch" are recorded here by running `go run ./cmd/qinqin packs fetch kokoro-ja --print-hashes`
-  on the approved download (it prints the hashes and refuses to install while a value is empty).
+- [ ] `recipes.json`: the two recipes from "Pinned upstream inputs" after S1. Fields: `{id, type, language, name,
+  version, license ("Apache-2.0"; ja "Apache-2.0 AND BSD-3-Clause"), attribution, notice, files: [{name, role,
+  voice?, url, bytes, sha256}], archives: [{url, bytes, sha256, members: [{member, name, role, bytes, sha256}]}],
+  licenceFiles}`. Record the "first fetch" values with
+  `go run ./cmd/qinqin packs fetch kokoro-ja --print-hashes` on the approved download; it refuses to install while a
+  value is empty.
 - [ ] `fetch.go`:
-  - an `http.Client` with `netguard.DialContext` (public addresses only), `CheckRedirect` (HTTPS, at most 5 hops),
-    a timeout per file scaled by size, and the User-Agent `qinqin-pack-fetch`;
-  - stream to `<stage>/<name>.tmp` through `io.LimitReader(bytes+1)` and a SHA-256 hasher;
-  - fail on a size or hash mismatch; rename when done;
-  - progress callback `(done, total int64)`; cancel through the context;
-  - one fetch at a time (a package mutex → `ErrBusy`).
-- [ ] `tar.go`: gzip and tar reading of the archive; regular files only; the member names must be in the recipe;
-  `..`, absolute paths and links are refused; each member is capped at its pinned size and checked against its
-  SHA-256; a missing member fails.
-- [ ] `stage.go`: write `manifest.json` (type `speech`, format `kokoro-onnx-1`, files and roles, licence fields),
-  copy the embedded licence files, then call `packs.Import` with the speech store (C2). Clean the stage on every exit.
-- [ ] Tests (`httptest.NewTLSServer`, with netguard's test policy allowing loopback only in tests):
-  - the happy path with tiny fake files;
-  - wrong size (short, long), wrong hash;
-  - an HTTP redirect, an HTTPS → private-address redirect (refused), too many redirects;
+  - netguard `DialContext` (public addresses only), `CheckRedirect` (HTTPS, at most 5 hops), a timeout scaled by size,
+    and the User-Agent `qinqin-pack-fetch`;
+  - stream to `<stage>/<name>.tmp` through `LimitReader(bytes+1)` and a SHA-256 hasher; a size or hash mismatch
+    fails; rename when done;
+  - a progress callback; cancel through the context; one fetch at a time (`ErrBusy`).
+- [ ] `tar.go`: gzip and tar; regular files only; member names from the recipe only; `..`, absolute paths and links
+  refused; each member capped at its size and checked against its SHA-256; a missing member fails.
+- [ ] `stage.go`: write `manifest.json` (`speech`, `kokoro-onnx-1`, files and roles, licence fields), copy the
+  embedded licence files, run `packs.Import`, and clean the stage on every exit.
+- [ ] Tests (`httptest.NewTLSServer`, with a netguard test policy allowing loopback only in tests):
+  - the happy path with tiny fakes;
+  - a short file, a long file, a wrong hash;
+  - a redirect, a redirect to a private address (refused), too many hops;
   - a tarball with `../x`, a symlink, an extra member or a missing member;
-  - cancel mid-file (the stage is removed);
-  - two concurrent fetches → `ErrBusy`;
-  - a recipe test: every URL is `https://huggingface.co/<org>/<repo>/resolve/<40-hex>/…` or
-    `https://github.com/jpreprocess/jpreprocess/releases/download/v0.17.0/…`, every sha256 is 64 hex (not empty
-    after the first-fetch step), the sizes are > 0, the licence files exist and are non-empty, and no URL contains
-    `sherpa` or `espeak`.
-- [ ] A licence-text test: `APACHE-2.0.txt` equals the Apache-2.0 text vendored elsewhere in the repository
-  (`apps/web/static/TESSERACT-APACHE-2.0.TXT`), byte for byte, or the difference is documented.
+  - cancel mid-file (the stage is gone);
+  - a concurrent fetch → `ErrBusy`;
+  - the recipe test: URLs only `https://huggingface.co/onnx-community/Kokoro-82M-v1.{0,1-zh}-ONNX/resolve/<40 hex>/…`
+    or the jpreprocess v0.17.0 release; 64-hex hashes, none empty after pinning; sizes > 0; licence files present;
+    no URL with `sherpa` or `espeak`.
 - [ ] Commit `feat(fetchpack): pinned, checksummed pack fetching with the Kokoro recipes`.
 
-### Task C6: Admin routes and the CLI
+### Task C3: Admin routes and the CLI
 
 **Files:**
 
-- Create `server/internal/api/area_admin_fetch.go`, `handlers_admin_fetch.go` with tests.
-- Modify `server/cmd/qinqin/` (subcommand `packs fetch <id> [--out <dir>] [--print-hashes]`; `seed` accepts the
-  output folder), `docs/wiki/API-Reference.md`, the generated docs and the route fixtures.
+- Create `server/internal/api/area_admin_fetch.go` and `handlers_admin_fetch.go` with tests.
+- Modify `server/cmd/qinqin/` (`packs fetch <id> [--out <dir>] [--print-hashes]`), the generated API docs,
+  `docs/wiki/API-Reference.md` and the route fixtures.
 
-- [ ] The routes of `fetch.json`. Admin session only (no access tokens), as the pack upload routes. `POST` compares
-  the licence string with the recipe's (409 on a mismatch, as uploads do), then starts the fetch in the background
-  and answers 202. Progress is kept in memory per recipe id. `DELETE` cancels. When `QINQIN_PACK_FETCH=off`, the
-  list answers `{enabled: false, packs: []}` and `POST` answers 403 `pack_fetch_disabled`.
-- [ ] CLI: `qinqin packs fetch kokoro-ja --out plugins/data-speech/kokoro-ja` writes the pack folder (the same code as
-  `stage.go`, without the import) for servers without internet. Then `qinqin seed --packs …,plugins/data-speech`.
-- [ ] Tests:
-  - a non-admin → 403; an access token → 401/403 per the access matrix;
-  - a licence mismatch → 409; a busy server → 409 `fetch_busy`; fetching off → 403;
-  - progress goes through the states with a fake fetcher;
-  - the CLI writes a folder that `seed` imports (fake recipe, httptest).
+- [ ] The routes of `fetch.json` (`available` and `speech`):
+  - admin session only (no access tokens);
+  - `POST` compares the licence string (409 on a mismatch), starts the fetch in the background and answers 202;
+    progress is kept in memory; `DELETE` cancels;
+  - `QINQIN_PACK_FETCH=off` → `{enabled: false, packs: []}`, and `POST` answers 403;
+  - `PUT /api/admin/speech` sets the switch; `DELETE /api/admin/speech/cache` empties the cache.
+- [ ] The CLI `qinqin packs fetch kokoro-ja --out plugins/data-speech/kokoro-ja` uses the same code without the import;
+  then `qinqin seed --packs …,plugins/data-speech`.
+- [ ] Tests: a non-admin → 403; an access token refused; a licence mismatch → 409; busy → 409; fetching off → 403;
+  progress through the states with a fake fetcher; the CLI's folder is imported by `seed` (fake recipe, httptest).
 - [ ] Commit `feat(api): install speech packs from the pinned list (admin) and qinqin packs fetch`.
 
-### Task C7: Configuration, reconcile, backup, CSP for the speech worker
+### Task C4: Engine detection and the process manager
 
-**Files:** modify:
+**Files:**
 
-- `server/internal/config` (`QINQIN_PACK_FETCH` on/off, default on; `QINQIN_SPEECH_RUNTIME_DIR`, default
-  `/opt/qinqin/speech-runtime`) and `config.Reference`;
-- `docs/wiki/Admin-environment-variables.md`;
-- `server/internal/backup` (exclude `<data>/speech`);
-- the startup reconcile (runtime hashes changed → re-register the runtime rows and rebuild the packages; blob
-  missing → `state = files-missing`, the package becomes a tombstone, the admin list shows "Files missing:
-  reinstall");
-- `server/internal/secheaders` and `server/internal/webdist` (open question 2: the worker policy).
+- Create `server/internal/speech/engine/{detect.go,process.go,frame.go,manager.go}` with tests, and the test-only
+  `server/cmd/qinqin-speech-fake/main.go` (it speaks `engine.json`, gives a sine for `synth` and canned lines for
+  `njd`, and on flags misbehaves: crash, hang, oversize, a wrong protocol, NaN once).
+- Modify `server/internal/config` (the variables of D4) and `config.Reference`, and
+  `docs/wiki/Admin-environment-variables.md`.
 
-- [ ] CSP: `webdist` finds the built speech worker's file name (`_app/immutable/workers/speech.worker-*.js`, from the
-  Vite manifest). The static handler sends `AppPolicy` with `'wasm-unsafe-eval'` added to `script-src` **only** for
-  that path. Tests: index.html and another worker have no `wasm-unsafe-eval`; the speech worker has it; the
-  Trusted Types directives are unchanged.
-- [ ] Reconcile tests:
-  - the runtime file changes → new rows and a package revision;
-  - a deleted blob → `files-missing`, and no outbound request (assert the fetcher is never called);
-  - the backup's file list has no `speech/`.
-- [ ] Commit `feat(speech): runtime reconcile, backup exclusion, worker CSP and settings`.
+- [ ] `Detect(ctx, path)` runs `--version` with a 10 s timeout and parses `hello`. A missing binary, a failure or an
+  unknown `protocol` gives `Available: false` with a reason the admin page shows. It never fails the server.
+- [ ] `Manager`:
+  - one process per language, started on the first request with an empty environment plus `ORT_DYLIB_PATH`;
+  - `load` with the pack's absolute file paths and `threads`;
+  - requests serialized per process;
+  - `QINQIN_SPEECH_IDLE` → `unload`, then close stdin, wait 2 s, then kill;
+  - a crash or a timeout (30 s) → kill, then 502 for that request, then a fresh start on the next;
+  - stdout frames capped (64 KiB header, 32 MiB payload);
+  - stderr drained into a capped buffer, logged only as counts and codes;
+  - `Shutdown(ctx)` kills everything (wired into the server's ordered shutdown);
+  - `cmd.WaitDelay`, so no zombies.
+- [ ] Tests (the fake engine built with `go build` in `TestMain` into a temp dir):
+  - lazy start; two requests serialized; the idle exit (the process is really gone: `ProcessState`);
+  - crash → 502 → restart; hang → kill at the timeout; an oversize frame → kill and error; a wrong protocol → hidden;
+  - shutdown kills; `-race`.
+- [ ] A test that the server package still builds with `CGO_ENABLED=0` (it runs `go build` on `./cmd/qinqin` with that
+  environment).
+- [ ] Commit `feat(speech): detect the speech engine and run it as a managed sidecar`.
+
+### Task C5: Front ends, tokens, guard, WAV (Go)
+
+**Files:** create `server/internal/speech/frontend/{ja.go,zh.go,zhmap.go,sandhi.go,LICENSE-misaki,NOTICE}` with tests
+(including `*_contract_test.go` against `ja-g2p.json`, `zh-g2p.json` and `tones/sandhi.json`), and
+`server/internal/speech/kokoro/{tokens.go,style.go,guard.go,wav.go}` with tests (against `kokoro.json`).
+
+- [ ] `ja.go`: port `ja_g2p.mjs` (S0) to Go: `NJDToPhonemes(lines []string) string`, without the `ja_words.txt`
+  grouping. The header credits misaki (Apache-2.0), cutlet (MIT, Paul O'Leary McCann) and jpreprocess/naist-jdic.
+  Use `internal/lang`'s kana folding. `JaPhonemes(text, reading string, njd func(string) ([]string, error))`:
+  1. With a reading, if the NJD of the text reads the same (folded), use it.
+  2. Otherwise use the NJD of the reading.
+  3. Without a reading, use the NJD of the text.
+  4. An empty result → `ErrNoReading`.
+- [ ] `zh.go`:
+  1. `pinyin.ToNumbered` on the reading, aligned with the hanzi.
+  2. Spoken tones by `sandhi.go`, a Go port of `apps/web/src/lib/exercises/toneSandhi.ts`. It must pass
+     `tones/sandhi.json` `spoken` exactly as the web does, which keeps one rule for both sides.
+  3. The neutral tone from the reading; the misaki/paddlespeech initial/final split (`ii`/`iii`, ü, zero initials).
+  4. Erhua `R`; `ZH_MAP` (copied from misaki `zh_frontend.py` at A1's pinned commit, credited) plus the tone digit.
+  5. misaki's punctuation map; an unknown symbol → `ErrNoReading`.
+
+  `ZhReading(hanzi, lookup)`: longest match over the server's installed zh dictionaries (the lookup package's
+  existing function), taking the first reading; an unread character → `ErrNoReading`.
+- [ ] `kokoro`: `Vocab(tokenizerJSON)`, `Tokens(phonemes, vocab) (ids, dropped)`, `StyleRow(voice []float32, n)`,
+  `Guard(samples)` (ok, nan or silent; zeroes ≤ 1 %), `TrimSilence`, `WAV(samples, 24000)`.
+- [ ] `LICENSE-misaki` is the Apache-2.0 text, byte for byte equal to the fetchpack copy (a test compares them).
+  `NOTICE` names misaki and PaddleSpeech.
+- [ ] Tests: every fixture case; the sandhi contract; property tests (ja output only uses vocab characters, no double
+  spaces); a `ZhReading` case with a fake lookup.
+- [ ] Commit `feat(speech): Japanese and Chinese front ends, Kokoro tokens, guard and WAV`.
+
+### Task C6: The speech service: requests, cache, limits, privacy
+
+**Files:** create `server/internal/speech/{service.go,cache.go,limits.go,doc.go}` with tests.
+
+- [ ] `Service.Speak(ctx, user, req)`:
+  1. Validate and normalise (NFC, trim, collapse, ≤ 200 code points).
+  2. Resolve `entryId` through the entry store with the caller's visibility (404 when hidden).
+  3. Front end, then tokens (≤ 400).
+  4. Compute the key (HMAC, `cache.json`).
+  5. On a hit, touch `used_at` and return.
+  6. On a miss: the rate limit (misses), then the queue (per-user in-flight 1, global 16, wait 15 s), then the
+     manager's `synth`, then the guard with one retry (`.` appended), then trim, WAV, write `.tmp` and rename, insert
+     the row, evict the least recently used above the cap.
+  7. Concurrent misses for the same key share one synthesis (singleflight).
+- [ ] The HMAC key is derived with HKDF from the server's existing secret material (the same root the secretbox
+  uses), label `qinqin-speech-cache-1`. It is never written or logged.
+- [ ] Privacy: the service logs only `lang`, the token count, the duration and error codes. A test captures the log
+  output of a full POST (through the API test server) with the text `PRIVACY-MARKER-語` and asserts the marker is
+  absent; the same check covers the sidecar's stderr path.
+- [ ] Tests:
+  - a hit doesn't call the engine; same text and voice from two users → one row and one synthesis;
+  - the rows have no user or text; eviction at a small cap;
+  - NaN once → ok; NaN twice → `speech_failed`;
+  - limits: in flight, queue full → busy, wait timeout, rate limits with `Retry-After`;
+  - zh text without a reading and no dictionary → `speech_no_reading`;
+  - `-race`.
+- [ ] Commit `feat(speech): speak with a shared, private clip cache and bounded resources`.
+
+### Task C7: Routes, reconcile, backup
+
+**Files:**
+
+- Create `server/internal/api/area_speech.go`, `handlers_speech.go` and tests.
+- Modify the authz matrix, `maintenance_routes.go`, the route fixtures, the generated docs,
+  `docs/wiki/API-Routes.md`, the backup and offsite exclusion lists (next to `ai-speech/`), and the startup
+  reconcile.
+
+- [ ] Routes from D3:
+  - `GET /api/speech` (`accUser`, read tokens);
+  - `POST /api/speech` (`accUser`, `noTok`, maintenance `deny`; body ≤ 4 KiB, decoded strictly);
+  - `GET /api/speech/clips/{file}` (`accUser`, read tokens; `file` parsed with `^([0-9a-f]{64})\.wav$`, the path
+    built only from the parsed key).
+
+  The service worker classifies all three as `bypass` (the route-walk fixture records it).
+- [ ] Reconcile at start:
+  - a speech pack's files are missing → `state = files-missing` (no outbound request: assert the fetcher is never
+    called);
+  - orphan clip files without a row are deleted, and rows without a file are dropped;
+  - the engine is detected and the result kept for `GET /api/speech` and the admin page.
+- [ ] Backup: the server backup and the offsite copy leave out `packs/speech/` and `speech-cache/`, as they leave out
+  `ai-speech/`. A test checks the file list. `docs/wiki/Admin-backup-and-recovery.md` is updated.
+- [ ] Tests:
+  - 401 without a session; POST with an access token refused; the clip with a read token allowed;
+  - `entryId` of another user's private dictionary entry → 404;
+  - an evicted clip → 404 `speech_clip_gone`; ETag and 304; Range 206;
+  - `enabled: false` when the engine is missing, no pack is installed, or the switch is off;
+  - the route walk, the authz matrix and `access_order_test.go` pass;
+  - `AppPolicy` unchanged (no `wasm-unsafe-eval`).
+- [ ] Commit `feat(api): natural voice routes, reconcile and backup exclusion`.
 
 ---
 
-## Phase D — the engine in the web app
+## Phase D — web (no engine in the browser)
 
-### Task D1: Japanese front end (TS)
+### Task D1: API client and status
 
-**Files:** create `apps/web/src/lib/speech/ja.ts`, `ja.test.ts`, `ja.contract.test.ts`; add
-`apps/web/static/MISAKI-APACHE-2.0.TXT` (copied byte for byte from misaki's `LICENSE` at the pinned commit) and its
-test in `tests/repo/thirdPartyLicenses.test.ts`.
+**Files:** create `apps/web/src/lib/api/speech.ts`, `speech.contract.test.ts` (`Wire<T>` against `api.json`, #419),
+`apps/web/src/lib/audio/naturalVoice.svelte.ts` and its test.
 
-- [ ] Port `spike/node/ja_g2p.mjs` to TS (`njdToKokoro(njd: string[]): {phonemes, words}`), without `ja_words.txt`
-  grouping. The header credits misaki (Apache-2.0), cutlet (MIT, Paul O'Leary McCann) and jpreprocess/naist-jdic.
-  Reuse the app's kana folding (`lib/lang` / existing `toHiragana`) instead of the spike's `kata2hira`.
-- [ ] `jaPhonemes(input: {text, reading?}, njd: (s: string) => string[]): string | null`:
-  1. With a reading, take the NJD of the text. If the folded `read` fields joined equal the folded reading, use that
-     pronunciation.
-  2. Otherwise take the NJD of the reading itself.
-  3. Without a reading, use the NJD of the text.
-  4. If the result is empty, return null.
-- [ ] Tests: every case of `ja-g2p.json` (NJD lines from the fixture, no wasm), plus property tests: the output
-  contains only Kokoro v1.0 vocab characters (the hand-written vocab subset fixture), and no double spaces.
-- [ ] Commit `feat(speech): Japanese phonemes for Kokoro (misaki cutlet port)`.
+- [ ] `getSpeechStatus()` (cached per session, refreshed on reconnect). `speak({lang, text?, entryId?, reading?,
+  voice}) → Promise<string /* clip url */ | null>`, which never rejects: null on 404/422/429/502/503 and when offline.
+  A 429 or 503 sets a cool-down from `Retry-After`, as the AI voice does. A clip fetch that gives `speech_clip_gone`
+  asks once again with POST.
+- [ ] `naturalVoice.svelte.ts`: `available(lang)` and the learner's `naturalVoice` setting.
+- [ ] Tests: the contract; the cool-down; offline → null without a request; clip gone → one retry.
+- [ ] Commit `feat(web): natural voice client`.
 
-### Task D2: Chinese front end (TS)
+### Task D2: Settings → Audio: the voice choice
 
-**Files:** create `apps/web/src/lib/speech/zh.ts`, `zh.test.ts`, `zh.contract.test.ts`.
+**Files:** modify `apps/web/src/lib/settings/AudioSettings.svelte` (+ `AudioSettings.test.ts`, dom test),
+`lib/audio/settings.ts` (`naturalVoice` key, default `female`), the i18n files (en/de/ja + notes), and
+`docs/i18n/{de,ja}/REVIEW.md`.
 
-- [ ] `zhTokens(input: {hanzi, pinyin}): string | null`:
-  1. `parsePinyin` (from `#lib/exercises/tones.ts`), then align with the hanzi (`tonePadLabels`), then
-     `spokenTones` (from `#lib/exercises/toneSandhi.ts`: third tone, 一, 不).
-  2. Keep the neutral tone from the reading (tone 5).
-  3. Split each syllable into initial and final as misaki/paddlespeech do (`i` → `ii`/`iii` after z/c/s and
-     zh/ch/sh/r; ü handling; zero-initial y/w rewriting as in pypinyin's `INITIALS`/`FINALS_TONE3` styles).
-  4. Erhua: `r` appended to the final as `R`.
-  5. Map through `ZH_MAP` (copied from misaki `zh_frontend.py` at the pinned commit, with the header crediting
-     hexgrad (Apache-2.0) and PaddlePaddle Authors (Apache-2.0)), then append the tone digit.
-  6. Punctuation through misaki's `map_punctuation` table.
-  7. Unknown symbols → null (never `❓`).
-- [ ] `zhReading(hanzi, lookup)`: when no pinyin was given, segment by the longest match against the device's offline
-  `lexicon.zh` (`lib/offline/longestMatch.ts`) and take each word's first reading. Return null when a character has
-  no reading, or when there is no offline lexicon.
-- [ ] Tests: every case of `zh-g2p.json`; the sandhi cases agree with `spokenTones`' own tests; null for Latin
-  letters in the pinyin; the `zhReading` cases with a fake lookup.
-- [ ] Commit `feat(speech): Chinese tokens for Kokoro v1.1-zh (pinyin, tone sandhi, misaki ZH_MAP)`.
+- [ ] A radio group "Natural voice (from the server)": Female / Male / Device voice only. The note "Needs a connection
+  to your server. Offline, your device's voice speaks.", a "Play a sample" button, and a licence link to
+  `/sources#sources-speech`. Shown only when `GET /api/speech` is enabled for the workspace's language.
+- [ ] Tests: hidden when disabled or for es; it saves `naturalVoice`; the sample plays through the player seam.
+- [ ] Screenshots: a new baseline only, rendered by CI (no existing baseline regenerated, #402).
+- [ ] Commit `feat(settings): choose the natural voice`.
 
-### Task D3: Kokoro tokenisation, style, NaN guard, WAV
+### Task D3: Server admin: Available to install and Speech
 
-**Files:** create `apps/web/src/lib/speech/kokoro.ts`, `kokoro.test.ts`, `kokoro.contract.test.ts`, `wav.ts`,
-`wav.test.ts`.
+**Files:** modify `apps/web/src/lib/settings/PackManager.svelte` (+ dom tests) and `AdminSettings.svelte` (a Speech
+section), `lib/api/admin*.ts` (+ a contract test against `fetch.json`), the i18n files and REVIEW.md.
 
-- [ ] Write pure functions:
-  - `vocabFrom(tokenizerJson)`;
-  - `tokenIds(phonemes, vocab) → {ids, dropped}`;
-  - `styleRow(voice: Float32Array, n) → Float32Array(256)`;
-  - `guardOutput(samples) → {kind: ok|nan|silent, samples}`, which zeroes up to 1 % non-finite samples;
-  - `synthesizeGuarded(run, phonemes)`, which retries once with `phonemes + '.'` for nan or silent.
-  - `encodeWav(samples, 24000) → Blob`.
-- [ ] Tests: every case of `kokoro.json`, including the all-NaN-then-ok retry with a fake `run`, and the
-  all-NaN-twice → `nan` case.
-- [ ] Commit `feat(speech): Kokoro token ids, voice style, NaN guard and WAV`.
-
-### Task D4: G2P wasm loader
-
-**Files:** create `apps/web/src/lib/speech/g2pWasm.ts` and `g2pWasm.test.ts`.
-
-- [ ] `loadG2p(wasmBytes, dictFiles: Uint8Array[9]) → {njd(text): string[]}`. It instantiates with
-  `WebAssembly.instantiate`, checks that `qq_g2p_abi() === 1` (otherwise it throws `version`), copies the nine
-  buffers in with `qq_alloc`, then calls `qq_dict_load`, and reads the length-prefixed results.
-- [ ] Tests use a **hand-written tiny wasm module** (WAT compiled at test time with `wabt`?). No: no new devDependency.
-  Instead, a fake `WebAssembly.Instance`-shaped object with `exports` and a `memory` built in JS. Cover ABI mismatch,
-  an error code, buffer decoding and freeing.
-- [ ] Commit `feat(speech): load the Japanese G2P wasm (ABI 1)`.
-
-### Task D5: The speech worker [DOWNLOAD DL7]
-
-**Files:**
-
-- Create `apps/web/src/lib/speech/speech.worker.ts`, `workerCore.ts`, `workerCore.test.ts`, `engine.ts`,
-  `engine.test.ts`.
-- Modify `apps/web/package.json` and `package-lock.json` (`onnxruntime-web` pinned exactly, in `dependencies`),
-  `vite.config.ts` (the worker format is `es`; the ORT `.wasm` is excluded from the emitted assets, with a test
-  asserting the build has no `*.wasm`), `tests/repo/bundleSize.test.ts` (no `.wasm` in the build; the build stays
-  < 20 MB).
-
-- [ ] `workerCore.ts` (testable without a Worker) implements `worker.json`:
-  - `init` reads the files from `qinqin-speech-v1` (through `store.ts` D6's reader) and checks that
-    `ort.env.versions.web === ort_version`, else `failed version`;
-  - it sets `ort.env.wasm.wasmBinary` to the ORT bytes, with `numThreads = 1` and `proxy = false`;
-  - it creates the session from the model bytes, the vocab from the tokenizer, the voices, and (ja) the G2P from
-    D4;
-  - `speak`: G2P (D1/D2) → tokens (D3) → the cap check → the guarded run → `audio` with the samples transferred;
-  - `dispose` releases the session.
-
-  `speech.worker.ts` only wires `onmessage` to the core.
-- [ ] `engine.ts` (page side):
-  - `createEngine({lang, voice})` creates the Worker on the first `speak`;
-  - it terminates it after 90 s idle and on `visibilitychange` → hidden;
-  - `speak({text, reading}) → Promise<Blob | null>` uses a per-session LRU (20 entries, key
-    `lang|voice|text|reading`);
-  - it reports `preparing` for the UI;
-  - it never rejects (null on any failure).
-- [ ] Tests:
-  - `workerCore` with a mocked `ort` (`InferenceSession.create` returns a fake whose `run` gives NaN the first time):
-    the retry path, the version mismatch, too-long, no-reading (zh without pinyin and without a lexicon);
-  - `engine` with a fake Worker: the LRU hit sends no second message, the idle timer and hidden terminate, a
-    language switch disposes.
-- [ ] Commit `feat(speech): onnxruntime-web worker and the page-side engine`.
-
-### Task D6: The speech store (download, verify, cache, remove)
-
-**Files:** create `apps/web/src/lib/speech/store.ts`, `store.test.ts`, `speechState.svelte.ts`,
-`speechState.test.ts`, `apps/web/src/lib/api/speech.ts` with `speech.contract.test.ts` (#419's rule: `Wire<T>`
-against `files.json`). Modify `apps/web/src/lib/packages/` (know type `speech`), `lib/settings/packTypes` and the
-clear-offline-data and instance-reset paths.
-
-- [ ] The package itself goes through the existing `PackageStore` and client rule. Download asks first (optional).
-  Then read `data.sqlite` read-only with the existing reader (`lib/packages/sqlite.ts`) to get the files.
-- [ ] Files:
-  - for every file not yet cached, fetch each chunk from `/api/speech/files/{sha}/{i}`, check the SHA-256 with
-    WebCrypto, and put it under `/speech/<sha>/<i>`;
-  - keep a resume point per file;
-  - cancel stops at the next chunk and deletes the partial file;
-  - Remove deletes the files no other installed speech package lists, plus the package;
-  - progress is in bytes;
-  - only one download at a time;
-  - on a metered connection (`lib/offline/catalogue.ts`), ask first; an update never runs on its own on one.
-- [ ] `speechState.svelte.ts`: per language, `{state: unavailable|available|downloading|ready|update|error,
-  bytesNeeded, bytesDone, voice}`. `unavailable` comes with its reason: no pack on the server, the Android app, low
-  memory, no wasm SIMD, no module worker, or no Cache Storage. The device choices (on/off, voice) are kept in
-  `localStorage` under `qinqin.speech.v1`, which is per device and holds nothing personal.
-- [ ] Tests (fake caches and fetch):
-  - resume after an interrupted chunk;
-  - a bad chunk hash → retry once, then error, and nothing used;
-  - a new revision whose model hash is unchanged → only the changed file is fetched;
-  - remove keeps a file shared with another language (the ORT wasm);
-  - an instance reset deletes all; sign-out keeps them;
-  - metered → asks;
-  - each `unavailable` reason.
-- [ ] Commit `feat(speech): download, verify and keep speech files on the device`.
-
-### Task D7: Settings → Audio: Natural voice on this device
-
-**Files:** create `apps/web/src/lib/settings/NaturalVoiceSettings.svelte`, `.dom.test.ts` and
-`naturalVoiceView.ts`/`.test.ts`. Modify `routes/settings/+page.svelte` (render it below `AudioSettings`),
-`lib/i18n/messages/{en,de,ja,notes}.json`, `docs/i18n/de/REVIEW.md`, `docs/i18n/ja/REVIEW.md`.
-
-- [ ] The rows of D2: the size, Download, progress with Cancel, Ready with Remove, Update available, the voice choice,
-  the sample, the memory note, the licence link to `/sources#sources-speech`. Use the existing `Section`, `Button`,
-  progress and confirm-sheet components (the redesign's States pattern). No colours or sizes outside the tokens
-  (the lint in `lib/ui/lint/`).
-- [ ] Key texts:
-  - en "Natural voice on this device", "Natural voice for comparisons ({language})", "Downloads {size}",
-    "Ready · {size} on this device", "Remove", "Update available ({size})", "Female voice", "Male voice", "Play a
-    sample", "Needs a device with more memory", "This browser can't run it", "Uses about 1 GB of memory while it
-    speaks", "This downloads {size} on a metered connection. Download anyway?";
-  - de and ja drafts, noted in REVIEW.md as drafts.
-- [ ] Tests:
-  - the view model for every state;
-  - the dom test: Download, then progress, then Cancel; Remove asks first; not shown in the Android app (the
-    `nativeSpeech()` seam); no row for a language without a pack.
-- [ ] Screenshots: a new baseline for the section is rendered by CI (`render-screenshots.yml`, qinqin Night). No
-  existing baseline is regenerated (#402 rule).
-- [ ] Commit `feat(settings): download the natural voice on this device`.
-
-### Task D8: Server admin → Packs → Available to install
-
-**Files:** modify `apps/web/src/lib/settings/PackManager.svelte` (+ dom tests), `lib/api/admin*.ts` (+ a contract
-test against `fetch.json`), and the i18n files with their notes and REVIEW.md.
-
-- [ ] A section listing the recipes with name, language, size, licence and attribution as stated, and Install. It
-  then shows the licence check box (as uploads do), progress with Cancel, and "Installed". The **Speech** tab of the
-  installed list shows the packs, with "Files missing: reinstall" when that applies. When fetching is off, the
-  section explains `QINQIN_PACK_FETCH`. When the runtime is missing, it explains `WITH_SPEECH`.
-- [ ] Tests: the check box gates Install; the progress states; the error texts (busy, licence mismatch, fetch
-  failed); the disabled state.
-- [ ] Commit `feat(admin): install speech packs from the pinned list`.
+- [ ] Available to install: name, language, size, licence and attribution as stated. Install opens the licence check
+  box, then progress with Cancel, then Installed. The Speech tab of the installed list shows "Files missing:
+  reinstall" when that applies. With fetching off, the section explains `QINQIN_PACK_FETCH`.
+- [ ] Speech: the switch "Offer the natural voice", each language's state (installed, engine present or missing with
+  the reason, running/idle), the memory and CPU notes of D4, the cache size, and Empty cache (confirm sheet). Without
+  the engine: "This server build has no speech engine (build with WITH_SPEECH=1)".
+- [ ] Tests: the check box gates Install; the progress states; the error texts; the switch saves; the engine-missing
+  text.
+- [ ] Commit `feat(admin): install speech packs and switch the natural voice`.
 
 ---
 
@@ -1043,55 +977,46 @@ test against `fetch.json`), and the i18n files with their notes and REVIEW.md.
 
 ### Task E0: Merge `develop`
 
-- [ ] `git fetch origin && git merge --no-ff origin/develop`. Resolve conflicts keeping both sides' intent. Re-run
-  the web and Go gates. Record the merge commit.
+- [ ] `git fetch origin && git merge --no-ff origin/develop`, resolve, run the gates, record the merge commit.
 - [ ] Re-read the merged `lib/speaking/modelSource.ts`, `SpeakPanel.svelte`, `SlideCompare.svelte`,
-  `lib/audio/cue.ts` and the session's play path. Adjust E1–E3's file lists to the merged names, and record the
-  adjustments in the ledger.
+  `lib/audio/cue.ts`, `lib/audio/aiVoice.svelte.ts` and the session's play path. Adjust E1–E3 to the merged names in
+  the ledger.
 
-### Task E1: The `engine` model source and its label
+### Task E1: The `natural` model source and its label
 
-**Files:** modify `apps/web/src/lib/speaking/modelSource.ts` (+ `modelSource.test.ts`, a contract test against
-`speech/order.json`), `lib/audio/cue.ts` (`CardAudio.reading?`, filled from the entry's first pinyin/kana reading),
-`SlideCompare.svelte` (label), `SpeakPanel.svelte` (the "preparing" state; the privacy line unchanged), the i18n files,
-`lib/features/flashcards/cards/speaking.ts` (`voiceAudio` true when the engine can give audio),
-`docs/contracts/cards/speaking.json` (cases).
+**Files:** modify `apps/web/src/lib/speaking/modelSource.ts` (+ tests and a contract test against `speech/order.json`),
+`lib/audio/cue.ts` (`CardAudio.entryId?`, `reading?`), `SlideCompare.svelte` (label), `SpeakPanel.svelte`,
+`lib/features/flashcards/cards/speaking.ts` (`voiceAudio` true when the natural voice can give audio),
+`docs/contracts/cards/speaking.json`, the i18n files.
 
-- [ ] `ModelSource` gains `'engine'`. `modelSources`: clip, else ai, device, engine, in that order.
-  `ModelLoaderDeps.engine?: {available(lang): boolean; speak(text, lang, reading?): Promise<Blob | null>}`, with
-  the session's engine as the default. `modelLoader` returns a loader when the engine is available even if nothing
-  else is.
-- [ ] Label key `study.speaking.slide.modelEngine`: en "Model · natural voice", de "Vorlage · Sprachmodell",
+- [ ] `ModelSource` gains `'natural'`. The order is clip → ai → natural → device (open question 3; if the owner
+  overrules, swap the last two). The loader posts through D1 and reads the clip through the session's `ClipCache`. A
+  failure (null) falls through.
+- [ ] Label `study.speaking.slide.modelNatural`: en "Model · natural voice", de "Vorlage · Sprachmodell",
   ja "お手本・音声モデル".
-- [ ] Tests:
-  - every `order.json` case;
-  - an engine failure (null) → no wave, with today's note;
-  - an AI voice failure falls through to the engine;
-  - `es` never uses the engine;
-  - the label renders for `engine`.
-- [ ] Commit `feat(speaking): the natural voice gives the model's wave in a browser`.
+- [ ] Tests: every `order.json` case; offline skips natural; an AI failure falls to natural; natural failing falls to
+  Android device audio; es never uses it; the label renders; the privacy line in Say it now also says the text goes to
+  your own server for the natural voice (the wording is checked against `SpeakPanel`'s current line).
+- [ ] Commit `feat(speaking): the server's natural voice gives the model's wave`.
 
-### Task E2: Play the model plays the engine's audio
+### Task E2: Play the model plays the same clip
 
-**Files:** modify the session's play path (`sessionController.svelte.ts` / `SessionCard.svelte` / `lib/audio/player.ts`,
-whichever #519 left as the owner of "Play the model"), with tests.
+**Files:** the session's play path (whichever file #519 left as the owner of "Play the model"), with tests.
 
-- [ ] When the model wave's source is `engine`, or no clip/AI/device audio exists and the engine is available, Play
-  the model plays the engine blob from the same LRU (one synthesis serves both). It never also starts Web Speech. On
-  an engine failure the play falls back to the device voice, as today.
-- [ ] Tests: one `speak` call serves both the wave and the play (spy); the fallback to the device voice on null; no
-  overlap when pressed twice (the existing player rule).
+- [ ] When the wave's source is `natural`, Play the model plays that clip from the `ClipCache`: one POST serves both.
+  On failure it uses the next source, as today. No overlap when pressed twice.
+- [ ] Tests: one `speak` call (spy) for the wave and the play; the fallback order.
 - [ ] Commit `feat(speaking): Play the model plays the natural voice you see`.
 
-### Task E3 (only if open question 1 is answered yes): every play button in a plain browser
+### Task E3 (only if open question 1 is answered yes): every play button
 
-**Files:** `lib/audio/player.ts` and `voice.ts` (an engine step before Web Speech), `AudioSettings.svelte` (the
-switch "Use it for all play buttons", default on, per device), the i18n files, tests.
+**Files:** `lib/audio/player.ts` and `voice.ts` (a `natural` step after the AI voice, before the device voice),
+with tests.
 
-- [ ] Order for a play: clip, AI voice, Android device voice (app), engine (browser, when downloaded and the switch is
-  on), Web Speech. A spinner shows while synthesizing; after 4 s without audio it falls back to Web Speech.
-- [ ] Tests: the order; the fallback after the timeout; the switch off means Web Speech as today.
-- [ ] Commit `feat(audio): the natural voice reads play buttons in the browser`.
+- [ ] Order: clip → AI voice → natural (online, enabled, `naturalVoice ≠ off`) → device voice. A spinner shows while
+  waiting; after 4 s without a clip the device voice speaks instead.
+- [ ] Tests: the order; the timeout fallback; `off` behaves exactly as today; offline behaves as today.
+- [ ] Commit `feat(audio): the natural voice reads play buttons`.
 
 ---
 
@@ -1099,90 +1024,92 @@ switch "Use it for all play buttons", default on, per device), the i18n files, t
 
 ### Task F1: Licensing documents, Sources page, licence lint
 
-**Files:** modify `LICENSING.md`, `docs/sources.md`, `scripts/check-sources.mjs` (+ test: `FETCHED_PACKS` += `kokoro-ja`,
-`kokoro-zh`; optionally a rule that `docs/sources.md`'s "Speech packs" section names each recipe's commit sha, read
-from `server/internal/fetchpack/recipes.json`), `apps/web/src/routes/sources/+page.svelte` and
-`lib/sources/sections.ts` (a "Speech" section while a speech pack is installed, from `/api/packages` sources and the
-recipes' credits, plus a "Speech front ends" core credit: misaki, cutlet, jpreprocess, naist-jdic, onnxruntime-web),
-`page.dom.test.ts`, the i18n files.
+**Files:** modify `LICENSING.md`, `docs/sources.md`, `scripts/check-sources.mjs` (+ test: `FETCHED_PACKS` gains
+`kokoro-ja` and `kokoro-zh`; optionally a check that the "Speech packs" section names each recipe's commit SHA from
+`recipes.json`), `apps/web/src/routes/sources/+page.svelte` and `lib/sources/sections.ts` (a "Speech" section, with
+id `sources-speech`, from `GET /api/speech`'s pack credits, plus a core credit "Speech front ends and engine": misaki,
+cutlet, jpreprocess, naist-jdic, onnxruntime, ort), `page.dom.test.ts`, the i18n files.
 
-- [ ] `docs/sources.md`:
-  - replace the "Kokoro-82M … REJECT for v1" row with a **USE (owner decision 2026-12-09)** row and a pointer to the
-    new section;
-  - the new section "Speech packs (natural voice)" has the table of the "Pinned upstream inputs", the licence evidence
-    (model cards quoted, with their dates), the CC BY training-data credits, the synthetic-data caveat, the rejected
-    alternatives (sherpa repack: GPL espeak-ng-data in its tarball and unknown `lexicon-zh.txt` provenance;
-    phrase-pinyin-data: zdic-scraped and CC-CEDICT-derived; `ja_words.txt`: provenance not stated; Piper and XTTS as
-    already listed), and where the runtime is built.
-- [ ] `LICENSING.md`: "### Speech packs (Kokoro): Apache-2.0", and the Rust line in "Dependencies".
-- [ ] Commit `docs(licensing): speech packs, front ends and runtime credited`.
+- [ ] `docs/sources.md`: replace the "Kokoro-82M … REJECT for v1" row with a **USE (owner decisions 2026-12-09,
+  synthesized on the server)** row. The new section "Speech packs (natural voice)" covers: the pinned inputs, the
+  licence evidence (model cards quoted, with their dates), the CC BY training-data credits, the synthetic-data caveat,
+  the image packages and their licences (from S1), and the rejected alternatives (sherpa's repack; phrase-pinyin-data;
+  `ja_words.txt`; the in-browser engine of revision 1, rejected for the CSP).
+- [ ] `LICENSING.md`: "### Speech packs (Kokoro): Apache-2.0"; the misaki-derived `server/internal/speech/frontend/`
+  added to "Not everything inside the Go server is MIT"; the Rust crates and Alpine's onnxruntime in
+  "Dependencies"/the image paragraph.
+- [ ] Commit `docs(licensing): speech packs, front ends and engine credited`.
 
 ### Task F2: Wiki, NEXT.md, roadmap, architecture record
 
 **Files:**
 
-- Modify `docs/wiki/`: `Admin-data-packs.md` (a "Fetched by the server" row and the Available to install section),
-  `Admin-environment-variables.md` (C7), `Admin-deploying.md` (`WITH_SPEECH`), `Admin-backup-and-recovery.md`
-  (`speech/` excluded), `Data-and-licences.md`, `Settings-tour.md`, `Flashcards-study-sessions.md` (Say it's model
-  sources), `Install-and-offline.md` (works offline once downloaded; kept on sign-out), `Android.md` (not offered in
-  the app, and why), `Project-layout.md` (`wasm/`).
-- Modify `docs/releases/NEXT.md` (an "Added" entry: what it does, sizes, admin step, contract N),
-  `docs/ROADMAP.md`.
-- Create `docs/architecture/0012-in-browser-speech-engine.md` (the next free number; currently 0011 is the last):
-  the context, the decisions D1–D4, and the consequences.
-- Modify `apps/web/tests/repo/wikiDocs.test.ts` / `architectureDocs.test.ts` if they enumerate pages.
+- Modify `docs/wiki/`: `Admin-data-packs.md` (the "Fetched by the server" row, Available to install),
+  `Admin-environment-variables.md`, `Admin-deploying.md` (`WITH_SPEECH`, memory and CPU), `Admin-hardening.md` (the
+  sidecar boundary, outbound fetch only on an admin action), `Admin-backup-and-recovery.md`, `Data-and-licences.md`,
+  `Settings-tour.md`, `Flashcards-study-sessions.md` (Say it's sources and the offline behaviour), `Install-and-offline.md`
+  (no natural voice offline), `Android.md` (the order on Android), `Project-layout.md` (`speech-engine/`),
+  `Development.md` (the stage and `make speech-engine`).
+- Modify `docs/releases/NEXT.md` (an "Added" entry: what it does, the admin steps, the sizes, the memory, contract N)
+  and `docs/ROADMAP.md`.
+- Create `docs/architecture/0012-server-speech-engine.md` (the next free number; 0011 is the last): the context
+  (in-browser rejected for the CSP), the decision D1 with the options table, the consequences.
+- Update `apps/web/tests/repo/wikiDocs.test.ts`/`architectureDocs.test.ts` if they list pages.
 
-- [ ] Commit `docs: natural voice (speech packs) in the wiki, release notes and an architecture record`.
+- [ ] Commit `docs: natural voice in the wiki, release notes and an architecture record`.
 
-### Task F3: End-to-end with a fake engine
+### Task F3: End-to-end with the fake engine
 
-**Files:** create `apps/web/e2e/tests/natural-voice.spec.ts` and `apps/web/e2e/fixtures/fake-speech/` (a fake
-recipe served by a test-only server hook: two tiny files, a fake "model" and a fake voice, whose worker core is
-swapped through a build-time test flag for a stub returning a 0.5 s 220 Hz sine); `e2e/support` seams.
+**Files:** create `apps/web/e2e/tests/natural-voice.spec.ts`; e2e global setup (build `qinqin-speech-fake` and point
+`QINQIN_SPEECH_ENGINE` at it); a test-only recipe and fake pack through `testHooks` (`s.test`), never a production route
+(the route walk asserts it).
 
 - [ ] Scenario (CI only):
-  1. The admin installs the fake pack from Available to install (the test hook's recipe points at the test server).
-  2. The learner opens Settings → Audio → Download.
-  3. Progress, then Ready.
-  4. A ja speaking card without a clip: record a take with the fake microphone, see the model row labelled "Model ·
-     natural voice", and Play the model plays the blob (audio element event).
-  5. Remove, then the row says Download again.
-  6. Offline (context offline), it still speaks after the download.
-- [ ] The test hook is in `testHooks` (`s.test`), never in production routes (route walk asserts).
-- [ ] Commit `test(e2e): natural voice with a fake engine`.
+  1. The admin installs the fake pack from Available to install and switches the voice on.
+  2. The learner picks Male in Settings → Audio.
+  3. A ja speaking card without a clip: record with the fake microphone. The model row says "Model · natural voice",
+     Play the model plays the clip (audio element events), and one POST is seen for both.
+  4. The admin switches it off; the learner reloads and gets the old behaviour.
+  5. Offline, it falls through to the next source with the note.
+- [ ] Commit `test(e2e): natural voice with a fake speech engine`.
 
 ### Task F4: Real-app check and the history scan [DOWNLOAD DL9]
 
-- [ ] On a scratch data directory (never the live one), build the image with `WITH_SPEECH=1` and serve it on a free
-  127.0.0.1 port. As admin, install `kokoro-ja` and `kokoro-zh` from Available to install. The ledger records the
-  fetch times, the sizes on disk and the package sizes.
-- [ ] The owner checks it on their own desktop browser and phone browser (no local Playwright, per the standing rule):
-  the download sizes match the UI, a word and a sentence per language sound right and show the wave, Play the model
-  equals the wave, offline works, and Remove frees the space (`navigator.storage.estimate()` before and after,
-  noted).
-- [ ] The history scan (each prints nothing):
-  - `git ls-files plugins/data-speech wasm/g2p-ja/target`;
-  - `git log --all --name-only --format= | grep -Ei '\.(onnx|wasm)$|voices/.*\.bin$|naist-jdic.*\.tar'`.
-- [ ] Commit `docs: natural voice real-app check notes` (ledger excerpts into the PR description draft, not the repo).
+- [ ] On a scratch data directory (never the live one), with an image built with `WITH_SPEECH=1`, on a free
+  127.0.0.1 port: install `kokoro-ja` and `kokoro-zh` from Available to install. In the ledger, record the fetch
+  times, the disk sizes, the first-synthesis latency (cold and warm), the RSS per language, and that the idle unload
+  frees the memory.
+- [ ] The owner checks it in their own browser and the Android app (no local Playwright, per the standing rule): a
+  word and a sentence per language sound right and show the wave; Play the model equals the wave; offline falls
+  back; the admin switch hides it.
+- [ ] The history scan (prints nothing):
+  - `git ls-files plugins/data-speech speech-engine/target`;
+  - `git log --all --name-only --format= | grep -Ei '\.(onnx|wav)$|voices/.*\.bin$|naist-jdic.*\.tar'`.
+- [ ] Commit nothing for the check itself. The notes go into the PR description draft in the ledger.
 
 ---
 
 ## Task order and parallelism
 
-S0 → S1 ∥ S2 → A1 → (B1 → B2) ∥ C1 → C2 → C3 → C4 ∥ C5 → C6 → C7. D1 ∥ D2 ∥ D3 ∥ D4 can start after A1. D5 needs D1–D4
-and DL7. B3 needs D5's dependency. D6 needs C3/C4's contracts (it can run against fakes after A1). D7 and D8 come after
-D6/C6. E0–E3 come only after #519 merges. F1 and F2 can run any time after C5. F3 comes after D7, D8 and E2. F4 is last.
+- **Spikes:** S0, then S1.
+- **Contracts:** A1 comes after S1.
+- **Sidecar track (after A1):** B1 → B2 → B3.
+- **Server track (after A1):** C1 → C2 → C3. C4 needs only A1 and the fake engine, and runs alongside them. C5 runs
+  alongside C1–C4. C6 needs C4 and C5. C7 comes after C6.
+- **Web:** D1–D3 run against the contracts any time after A1.
+- **Integration:** E0–E3 start only after #519 merges.
+- **Docs and tests:** F1/F2 any time after C2. F3 after D3, C7 and E2. F4 is last; it needs B3.
 
 ## Risks and notes for the owner
 
-- **Quality.** `docs/sources.md` graded Kokoro's Mandarin voices D and its Japanese voices C. The owner's decision of
-  2026-12-09 accepts them for the comparison wave. S1 records listening notes; if a voice sounds wrong for single
-  words, the voice choice in D7 lets the learner switch.
+- **Quality:** `docs/sources.md` graded Kokoro's Mandarin D and its Japanese C. The owner's decision accepts them for
+  the comparison. S1 leaves samples for listening, and fp32 models are an option at a server-disk cost only.
+- **Server load:** about 1 GB of memory per loaded language and roughly a second of CPU per new word. The queue, the
+  per-user limits, the idle unload and the shared cache keep it bounded. Small servers can leave the packs
+  uninstalled: nothing runs then.
 - **The synthetic training audio** (model card) is a provenance caveat, not a licence term on us. It is documented,
   not hidden.
-- **Browser memory.** The engine is never offered in the Android app, and is gated by memory in browsers. iOS Safari
-  may still drop the tab on a 2 GB device: the memory note says so.
-- **onnxruntime version drift.** Because the runtime comes from the same build as the web bundle, a mismatch can
-  happen only for a stale cached web app. It is caught and shown as "Reload to update".
-- **The q8f16 NaN bug.** The guard and retry handle it; S1 decides whether `model_quantized` (6 MB more) is the safer
-  default.
+- **Timing side channel:** a cached clip answers faster than a new one. This is documented and accepted: no identity
+  is stored, and the content is mostly dictionary words.
+- **Image size and CVEs:** Alpine's onnxruntime brings native dependencies into the image. The Trivy gate covers them;
+  `WITH_SPEECH=0` is the escape hatch on a release day.
