@@ -1299,6 +1299,26 @@ B3 notes (2026-12-09):
 - [ ] Tests: the contract; the cool-down; offline → null without a request; clip gone → one retry.
 - [ ] Commit `feat(web): natural voice client`.
 
+**As built (2026-12-09; corrections of the plan against the code):**
+
+- `lib/api/speech.ts` holds the wire calls only: `fetchSpeechStatus(api?)` (an answer that is not a status, e.g. an
+  older server's 404, reads as nothing offered: `readSpeechStatus`), `requestSpeech(body, api?)` and
+  `fetchSpeechClip(path)` (only a path matching the clip pattern is ever fetched: `isClipPath`).
+- **Corrected (where the state lives):** "cached per session" follows record 0009: the session owns a `NaturalVoice`
+  (`session.naturalVoice`, `lib/audio/naturalVoice.svelte.ts`), next to `session.aiVoice`. Its `getSpeechStatus()` reads
+  `GET /api/speech` once per session (concurrent calls share one request; offline it stays unknown and is asked again),
+  and `watch(window)` reads it again on every `online` event. `speak(req)` is the method of that object; it uses the
+  session's clip slots (`ClipCache`), so a clip already played plays again offline. `available(lang)`, `usable(lang)`,
+  `choice` (the setting), `pack(lang)` (the credit) and `cooling` are what D2 and E1–E3 read. `SessionDeps.offline`
+  now also passes the connectivity's `online`.
+- **Moved here from D2:** `readNaturalVoice` and `NATURAL_VOICE_KEY` in `lib/audio/settings.ts` (the voice reads the
+  setting). `readAudioSettings` is unchanged, so the `parse` cases of `workspace-settings.json` stay as they are.
+- The cool-down follows `audio/ai-voice.json` `order.natural`: Retry-After of a 429 or 503, else `cooldownMs` (60 s),
+  after a 502, a network failure or a clip gone twice. A text the server cannot read (422, 413) or an entry it hides
+  (404 `not_found`) is null for that request only, with no cool-down; 404 `speech_unavailable` reads the status again.
+  Requests the client can tell are invalid (no text or both, an entry id that is not a positive integer, more than
+  `maxTextRunes`, a language or voice the status does not list) are never sent.
+
 ### Task D2: Settings → Audio: the voice choice
 
 **Files:** modify `apps/web/src/lib/settings/AudioSettings.svelte` (+ `AudioSettings.test.ts`, dom test),

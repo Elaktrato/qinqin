@@ -17,3 +17,18 @@ export function readAudioSettings(settings: Record<string, unknown> | null | und
 		deviceVoice: typeof s[AUDIO_DEVICE_VOICE_KEY] === 'boolean' ? (s[AUDIO_DEVICE_VOICE_KEY] as boolean) : true
 	};
 }
+
+/** The natural voice's workspace-settings key (docs/contracts/settings/workspace-settings.json, speech/README.md). */
+export const NATURAL_VOICE_KEY = 'naturalVoice';
+
+/** The learner's natural voice: a voice of the server's speech pack, or `off` for "Device voice only". */
+export type NaturalVoiceChoice = 'female' | 'male' | 'off';
+
+/** The choices in the order Settings shows them. */
+export const NATURAL_VOICE_CHOICES: readonly NaturalVoiceChoice[] = ['female', 'male', 'off'];
+
+/** readNaturalVoice reads `naturalVoice`: female, male or off; anything else (absent, another string or type) is female. */
+export function readNaturalVoice(settings: Record<string, unknown> | null | undefined): NaturalVoiceChoice {
+	const v = settings?.[NATURAL_VOICE_KEY];
+	return v === 'male' || v === 'off' ? v : 'female';
+}

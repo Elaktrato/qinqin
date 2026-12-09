@@ -37,6 +37,7 @@ import { WorkspaceRecovery } from '#lib/workspace/workspaceGone.ts';
 import { Workspaces } from '#lib/workspace/workspaces.svelte.ts';
 import { createPlayer, type Player } from '../audio/player';
 import { AiVoice } from '../audio/aiVoice.svelte';
+import { NaturalVoice } from '../audio/naturalVoice.svelte';
 import { t } from '../i18n';
 import { clipObjectUrl, readyClipUrl } from '../audio/source';
 import { SessionCaches } from './caches';
@@ -49,8 +50,8 @@ export type SessionEndReason = 'signOut' | 'expired' | 'switched';
 export interface SessionDeps extends AppDeps {
 	/** The tab's auth: the token the session's requests carry. */
 	auth: Pick<Auth, 'token' | 'user'>;
-	/** The tab's connectivity: the outbox reports its queue there. */
-	offline: Pick<Connectivity, 'setQueued' | 'notifyAllSent'>;
+	/** The tab's connectivity: the outbox reports its queue there; the natural voice reads whether it is online. */
+	offline: Pick<Connectivity, 'setQueued' | 'notifyAllSent' | 'online'>;
 }
 
 type Disposer = (reason: SessionEndReason) => void;
@@ -91,6 +92,8 @@ export class Session {
 	#player: Player | null = null;
 	/** The AI voice of the current workspace (#301): off unless the learner switched it on. */
 	readonly aiVoice: AiVoice;
+	/** The server's natural voice (docs/contracts/speech/): offered by the server, chosen in the workspace's settings. */
+	readonly naturalVoice: NaturalVoice;
 	/** The lookup history recorder (#72). */
 	readonly lookups = new LookupsState();
 	/** The saved study setup of each workspace (the keyed row `study-setup`). */
@@ -217,6 +220,14 @@ export class Session {
 			clips: this.caches.clips,
 			notify: (device) => this.notices.show(t(device ? 'common.audio.aiVoiceUnavailableDevice' : 'common.audio.aiVoiceUnavailable'))
 		});
+		this.naturalVoice = new NaturalVoice({
+			settings: () => this.workspaces.current?.settings,
+			clips: this.caches.clips,
+			online: () => deps.offline.online,
+			now,
+			api
+		});
+		this.onDispose(this.naturalVoice.watch(deps.window));
 		if (deps.document !== null) this.onDispose(this.lookups.recorder.attach(deps.document));
 		this.onDispose((reason) => {
 			this.#player?.stop();
