@@ -1658,17 +1658,69 @@ cutlet, jpreprocess, naist-jdic, onnxruntime, ort), `page.dom.test.ts`, the i18n
 
 ### Task F4: Real-app check and the history scan [DOWNLOAD DL9]
 
-- [ ] On a scratch data directory (never the live one), with an image built with `WITH_SPEECH=1`, on a free
+- [x] On a scratch data directory (never the live one), with an image built with `WITH_SPEECH=1`, on a free
   127.0.0.1 port: install `kokoro-ja` and `kokoro-zh` from Available to install. In the ledger, record the fetch
   times, the disk sizes, the first-synthesis latency (cold and warm), the RSS per language, and that the idle unload
   frees the memory.
 - [ ] The owner checks it in their own browser and the Android app (no local Playwright, per the standing rule): a
   word and a sentence per language sound right and show the wave; Play the model equals the wave; offline falls
   back; the admin switch hides it.
-- [ ] The history scan (prints nothing):
+- [x] The history scan (prints nothing):
   - `git ls-files plugins/data-speech speech-engine/target`;
   - `git log --all --name-only --format= | grep -Ei '\.(onnx|wav)$|voices/.*\.bin$|naist-jdic.*\.tar'`.
 - [ ] Commit nothing for the check itself. The notes go into the PR description draft in the ledger.
+
+F4 results (2026-12-10, branch at 98826bea5, everything but phase E; items 1 and 3 done, item 2 waits for the owner):
+
+- **Set-up.** Not the published image (its pinned `node`/`golang` bases are not local) and **no web build**: the
+  worktree has no `apps/web/node_modules` and `npm ci` is not run, so the Go binary was built
+  `CGO_ENABLED=0` with the empty `webdist` (the API works; `/` answers "web build not bundled"). The helper came from
+  `docker build --target speech` (cargo 45 s in the stage). The scratch runtime: the pinned `alpine:3.25`,
+  `apk add onnxruntime`, the helper at `/usr/libexec/qinqin/qinqin-speech`, the Go binary; a fresh data directory,
+  a fresh random `QINQIN_SECRET`, `QINQIN_AUTO_SEED=0`, `QINQIN_BOOTSTRAP_ADMIN=off` with an admin and a learner made
+  by `qinqin adduser`, published on 127.0.0.1:8098 only. The start logs `speech: engine protocol 1, ONNX Runtime 1.30.0`.
+- **Fetch (DL9) through `POST /api/admin/packs/available/{id}`** (the body needs `{"license": "<the pack's licence>"}`;
+  one fetch at a time, a second is `fetch_busy`): `kokoro-ja` 109,893,156 B in 12.2 s, `kokoro-zh` 128,406,021 B in
+  15.2 s (progress `fetching` → `installing` → `done`). **238.3 MB downloaded, not the plan's ≈ 270 MB.** On disk:
+  `kokoro-ja` 137,886,428 B (the naist-jdic archive unpacked: 44.4 MB), `kokoro-zh` 128,421,752 B. All 17 files
+  re-hashed independently against `server/internal/fetchpack/recipes.json`: sizes and SHA-256 match. Then
+  `GET /api/admin/speech`: engine available, `secret: ok`, ja and zh `installed: true`; `GET /api/speech` (learner):
+  `enabled: true`, both languages, both voices, the pack credits.
+- **Synthesis** (`POST /api/speech` as the learner, both voices; zh with the card reading). Server-side times from the
+  log; the second identical request returned the same `clip` every time:
+
+  | Text | Voice | Miss | Hit | Clip |
+  | --- | --- | --- | --- | --- |
+  | ja 学校 | jf_alpha / jm_kumo | 1,171 ms cold (model load 485 ms) / 852 ms | 2–3 ms | 0.65 s / 0.80 s |
+  | ja ありがとうございます | jf_alpha / jm_kumo | 1,443 / 1,338 ms | 2–3 ms | 1.43 s / 1.40 s |
+  | ja 今日はいい天気ですね。 | jf_alpha / jm_kumo | 1,571 / 1,430 ms | 2–3 ms | 1.60 s / 1.45 s |
+  | zh 学校 (xuéxiào) | zf_001 / zm_010 | 1,428 ms cold (model load 783 ms) / 629 ms | 2 ms | 0.78 s / 0.70 s |
+  | zh 谢谢 (xièxie) | zf_001 / zm_010 | 634 / 621 ms | 2 ms | 0.74 s / 0.70 s |
+  | zh 今天天气很好。 (jīntiān tiānqì hěn hǎo.) | zf_001 / zm_010 | 1,625 / 1,700 ms | 3 ms | 1.69 s / 1.68 s |
+
+  Warm synthesis runs at about real time (0.85–1.0 × the clip's length) with the default 2 threads on this machine.
+- **WAVs.** All 12 clips: RIFF 16-bit PCM, 24,000 Hz, mono, length = the API's `seconds`. Not silent: RMS 0.097–0.125
+  (ja) and 0.065–0.072 (zh) of full scale. `jm_kumo` touches full scale in two clips (10 samples each, 0.03 %): a
+  very light clip, not audible as distortion. `GET /api/speech/clips/<key>.wav`: `audio/wav`,
+  `Cache-Control: private, max-age=31536000, immutable`, the key as ETag.
+- **Memory (RSS).** Go server ≈ 107–117 MB with the speech service. Each loaded language is its own sidecar: ja
+  188 MB after the first clip, 218 MB after the sentences; zh 219–245 MB. **Both together ≈ 465 MB**; one language is
+  well under the "about 400 MB" the env-var docs give per language.
+- **Idle unload** (`QINQIN_SPEECH_IDLE=1m` for the check): each sidecar exited about 60 s after its last clip
+  (`speech: ja engine stopped (idle, exit status 0, 0 stderr lines)`), and no `qinqin-speech` process was left.
+- **Finding: a Japanese cache hit after the idle unload starts the sidecar and loads the model.** The key needs `njd`
+  first (C6's note), and the manager's lazy start loads the model with it: the hit took 511 ms (model load 505 ms)
+  and brings back the ≈ 200 MB process for ten minutes. A Chinese hit after the unload stays 3 ms and starts nothing.
+  A possible follow-up: let `njd` run without `load`, or remember the key of a recent Japanese text in memory.
+- **Chinese text without a reading** answers 422 `speech_no_reading` here because no dictionary pack is installed
+  (`QINQIN_AUTO_SEED=0`); with the seeded CC-CEDICT the lexicon supplies it. That matches the contract.
+- **Privacy.** The server's log (all 12 clips and the 422 attempts) holds none of the texts or readings: only
+  `speech: <lang> clip made, <n> tokens, <ms> ms`, the engine starts, loads and stops.
+- **History scan:** `git ls-files plugins/data-speech speech-engine/target` and
+  `git log --all --name-only --format= | grep -Ei '\.(onnx|wav)$|voices/.*\.bin$|naist-jdic.*\.tar'` both print
+  nothing.
+- **For the owner (item 2):** the scratch server stays up on 127.0.0.1:8098 with the default `QINQIN_SPEECH_IDLE=10m`
+  for API checks; without a web build the browser UI and the Android check need an image with the web app.
 
 ---
 
