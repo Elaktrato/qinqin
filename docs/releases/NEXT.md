@@ -35,6 +35,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Between cards there is no "Loading card…" flash: the next card is prepared while the current one shows, and the
   card options button stays in the top bar. A card that comes back adds one to the total ("3 / 21" instead of
   "3 / 20, 1 to repeat"), and the progress bar uses the same total.
+- **Android: "Webpage not available" on an offline start.** Opening the app without a connection could now and then
+  end on Chrome's "Webpage not available" page instead of your saved study data: the offline copy was not ready in
+  time for the very first page. The app now tries that page once more a second later, which opens it from the offline
+  copy; if that fails too, it shows its own screen with Retry and Change server, never Chrome's error page.
 - **Grammar practice ended on a bare "500 Internal Error" (#490).** A grammar lesson practice (and a grammar review)
   that ended on word-order exercises could break as it moved on, and the page showed SvelteKit's "500 / Internal
   Error" instead of the result. It now reaches the result. When a page does break, the app shows its own page,

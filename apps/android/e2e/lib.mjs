@@ -3,7 +3,7 @@
 import { execFileSync, spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { RelaunchCounter, pickTarget, withRecovery } from './recover.mjs';
+import { RelaunchCounter, SHELL_RETRY, pickTarget, withRecovery } from './recover.mjs';
 import { PAGE_STATE, diagnose } from './diagnose.mjs';
 
 export const PKG = process.env.E2E_PACKAGE || 'io.github.elaktrato.qinqin';
@@ -98,16 +98,22 @@ export function appPid() {
 
 /** Counts the activity relaunches that `startRelaunchWatch` sees (see recover.mjs). */
 export const relaunches = new RelaunchCounter();
+/** Counts the shell's retries of the server's first page (tag qinqin-shell) that `startRelaunchWatch` sees. */
+export const shellRetries = new RelaunchCounter(SHELL_RETRY);
 const liveCdps = new Set();
 
 /**
- * startRelaunchWatch: follows the shell's own log tag (`Capacitor`) from now on and counts "App destroyed". A DevTools
- * connection made before a relaunch is to a destroyed WebView: its pending calls fail at once instead of after 60 s.
+ * startRelaunchWatch: follows the shell's own log tags (`Capacitor`, `qinqin-shell`) from now on and counts "App
+ * destroyed" and the first-page retries. A DevTools connection made before a relaunch is to a destroyed WebView: its
+ * pending calls fail at once instead of after 60 s.
  */
 export function startRelaunchWatch() {
-	const child = spawn(ADB, ['logcat', '-v', 'time', '-T', '1', 'Capacitor:D', '*:S'], { stdio: ['ignore', 'pipe', 'ignore'] });
+	const child = spawn(ADB, ['logcat', '-v', 'time', '-T', '1', 'Capacitor:D', 'qinqin-shell:I', '*:S'], { stdio: ['ignore', 'pipe', 'ignore'] });
 	child.stdout.setEncoding('utf8');
-	child.stdout.on('data', (chunk) => relaunches.feed(chunk));
+	child.stdout.on('data', (chunk) => {
+		relaunches.feed(chunk);
+		shellRetries.feed(chunk);
+	});
 	child.on('error', () => {
 		// No logcat, no early abort: the step timeouts still end every wait.
 	});
