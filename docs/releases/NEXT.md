@@ -5,11 +5,44 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixed
 
+- **Announcements: creating, editing or deleting one could answer "internal error"** when another of your requests
+  wrote at the same moment (seen once in CI, while the page saved your time zone). Every announcement change now
+  takes the database's write lock first, so it waits for the other write instead of failing; such a failure is also
+  logged on the server now.
+- **Dictionaries: your order wins everywhere (#503).** A dictionary you put first in Settings → Dictionaries and
+  packs (a monolingual Yomitan dictionary such as Daijirin, say) now answers first in the Reader's lookup, the
+  browser add-on, on the word page and on every flashcard; the short JLPT meanings ("likeable" for 好き) no longer
+  jump ahead of it and sit wherever you place them. The lookup shows your first dictionary's meanings and the others,
+  in your order, after "Show more senses", each starting with its name. Cards now show every dictionary at once, in
+  your order and under its name, without "Show n more meanings" (which is kept only for slang, vulgar and derogatory
+  meanings); they leave out the dictionaries you switched off or keep out of lookups in the workspace you study in,
+  and show a Yomitan dictionary's formatting as the lookup does. Contract 162.
+- **Home: dismissed prompts stay dismissed.** In "What you are learning", "Not now" on the level-check offer now puts
+  it away for 30 days in every workspace of that language, on every device, and "Hide" on the milestones card keeps
+  it away in every workspace until a new milestone is reached; it then names only the new ones (the older ones stay
+  in Progress → Milestones). Before, the level check came back in another workspace or on another device, and each
+  workspace showed its own "You reached 8 milestones" card. Both are now remembered with the account. Contract 163.
+- Settings → Study → Romanisation in a Japanese workspace is now called "Romaji" and says that it does not hide
+  furigana (they keep their own setting in the reader); the intro no longer sits right on the first switch's label.
 - **Android: bottom buttons under the navigation bar (#483).** On a phone that draws the app edge to edge (the
   Android app, and a phone browser or the installed app), the course player's Continue button and the other bars
   pinned to the bottom of a view (the study session's answer buttons, lesson and practice docks, action bars, the
   read-aloud bar) now stay above the phone's own navigation bar, with gesture or 3-button navigation. At the top,
   a scrolled page no longer shows through the status bar under the clock.
+- **Study cards on a phone (#486).** The tags above a card are one line again: the task, then at most three outline
+  tags (level first, "+n" for the rest), a long one cut short. A deck named after its level ("HSK 3.0 (characters) ·
+  HSK 1") no longer shows beside the level tag that says the same. The writing pad takes the height this frees (the
+  Hint button and the character dots now share a line). The readings in a hint are the readings table again, one row
+  per reading system with its label, and hidden romanisation stays hidden. On the tone card three syllable pads fit
+  side by side and the row of 1–5 under each pad is gone: swipe, tap and the 1–5 keys still work, and a small button
+  on each pad picks its tone without a gesture (for screen readers, switch access and anyone who cannot swipe).
+  Between cards there is no "Loading card…" flash: the next card is prepared while the current one shows, and the
+  card options button stays in the top bar. A card that comes back adds one to the total ("3 / 21" instead of
+  "3 / 20, 1 to repeat"), and the progress bar uses the same total.
+- **Android: "Webpage not available" on an offline start.** Opening the app without a connection could now and then
+  end on Chrome's "Webpage not available" page instead of your saved study data: the offline copy was not ready in
+  time for the very first page. The app now tries that page once more a second later, which opens it from the offline
+  copy; if that fails too, it shows its own screen with Retry and Change server, never Chrome's error page.
 - **Grammar practice ended on a bare "500 Internal Error" (#490).** A grammar lesson practice (and a grammar review)
   that ended on word-order exercises could break as it moved on, and the page showed SvelteKit's "500 / Internal
   Error" instead of the result. It now reaches the result. When a page does break, the app shows its own page,
@@ -22,6 +55,24 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   once ("≈ N5", not "≈ N5 · ≈ N5"); the course page's koi swim in their own band at the end of the page instead of
   behind its text; and a level deck whose words are all in your decks makes Study this level the main button and
   says so.
+- **Some pages used a narrower column on a desktop.** Challenges, Assignments, Announcements, the Groups tab of
+  Community, a group and its subpages, a challenge, Sharing and the study plan now use the same column width as the
+  other pages, so their titles, rows and empty states line up with the rest. In the Design editor's preview, the
+  menu bar sample is inset like the content above it.
+- **Android emulator job: Chromium's error page no longer passes as the app.** When the WebView showed "Webpage not
+  available … net::ERR_EMPTY_RESPONSE" (chrome-error://) instead of the app, the driver's start and render checks
+  took its text for the app, and the run showed several confusing step failures (among them "Cannot read properties
+  of undefined (reading 'getRegistrations')"). That step now fails once, saying the WebView showed Chromium's error
+  page instead of the app, not served by the service worker; the service worker probes answer on such a page.
+- **Courses: lessons open faster, with a loading state.** A lesson read its words' meanings twice (once for the
+  unit, once more for the lesson) and asked the server again on every open; it now reads them once and keeps them, per
+  workspace, for the session (until its dictionary settings change or the entry is edited), so a lesson opened again
+  starts at once. The study history and the voice check, and a test's words and
+  grammar, load side by side. While a lesson loads, grey lines in its shape pulse gently (still, with reduced motion)
+  instead of a bare "Loading…" under "Courses"; Close stays usable.
+- **Dictation cards no longer scroll while you write by hand.** When a dictation card opened, its answer field was
+  scrolled to the middle of the screen a moment later even if you had already tapped "Write by hand", so the page
+  could move under your pen mid-stroke. The field is now centred only while it still has focus.
 
 ## Upgrading
 
@@ -29,6 +80,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changes
 
+- **Entry page: the actions are icons.** "Add to deck" is a + in the accent, "I know this" a check (in the accent
+  once the word is marked known), "Edit" a pencil and "Share" the share icon, all the same size, so the row fits on a
+  phone. Each name shows on hover and keyboard focus and is read out by screen readers.
 - Home: the activity widget's types are one row you swipe sideways instead of four wrapped rows; a soft
   fade at the edge shows there is more, and the arrow keys move between them. Other long tab rows (packs, the mistake
   notebook, the admin filters, the script modes, Community and more) scroll the same way, with the selected tab kept
@@ -41,6 +95,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   practise in this unit yet". A part with nothing to practise is no longer served or shown, and without a voice for
   the language listening lessons are left out of the path and its counts, with one line on the course page saying
   they appear once a voice is set up (Settings → Sound and speaking). Units still complete without them. Contract 160.
+- Home no longer waits for the server every time the app opens: the app and Home show at once from what the device
+  saved last time for your sign-in (account, workspaces, features, study data and history) and refresh behind it;
+  the installed app also opens its pages without asking the network first. On a slow phone connection Home appears
+  in a fraction of the time it took before (#485).
 - Short action labels such as "Change" (変更) no longer break onto two lines beside a long title on a phone; the title
   wraps instead (Progress → Characters, the Graded readers list). A phone-width check now catches a
   wrapped action label in English, German and Japanese (#489).
@@ -51,6 +109,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   such as "CC BY-SA 4.0" or "Unicode License v3" keeps to one line, and long attributions (URLs included) wrap
   instead of being cut off, with every credit in full. Your corrections page now has its intro under the title, above
   the list or the empty state, and the grammar page's tab title is in the interface language ("Grammatik · qinqin").
+- Small screen fixes: in Settings → Keyboard the "in a text field" note sits on its own line, so the key lines up
+  with the other rows; the AI tab's link to the journal settings has the row's chevron only, no second arrow;
+  Features no longer repeats its title under the back bar; the Sources tables give pack names room for two or three
+  lines instead of five; and on a word page the mastery ring has its own column, so a long readings line (with its
+  play button) wraps before the ring and its label instead of running under them.
 ## Changes
 
 - **Say it: compare the sound waves (#492).** After a take you see your recording as a sound wave, drawn as rounded

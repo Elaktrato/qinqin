@@ -47,16 +47,25 @@ export class CourseView {
 		const session = this.#session;
 		try {
 			let list = heldCourseList(session, this.#workspace.language);
-			if (list === null) list = await refreshCourseList(session, this.#workspace.language);
-			else void refreshCourseList(session, this.#workspace.language).then((l) => this.#alive() && (this.list = l), () => (this.stale = true));
-			this.list = list;
-			const id = this.#courseId ?? chosenCourse(session, this.#workspace.id, list)?.id ?? null;
+			// A list not held yet is read beside the course when the page names one (the player): only choosing a
+			// course waits for it.
+			let listing: Promise<CourseInfo[]> | null = null;
+			if (list === null) {
+				listing = refreshCourseList(session, this.#workspace.language);
+				listing.catch(() => undefined); // awaited below; never an unhandled rejection meanwhile
+			} else void refreshCourseList(session, this.#workspace.language).then((l) => this.#alive() && (this.list = l), () => (this.stale = true));
+			if (list !== null) this.list = list;
+			if (listing !== null && this.#courseId === null) {
+				this.list = list = await listing;
+				listing = null;
+			}
+			const id = this.#courseId ?? chosenCourse(session, this.#workspace.id, list ?? [])?.id ?? null;
 			if (id === null) {
 				this.status = 'none';
 				return;
 			}
 			let course = heldCourse(session, id);
-			if (course === null) course = await refreshCourse(session, id);
+			if (course === null) [course] = await Promise.all([refreshCourse(session, id), listing]);
 			else {
 				const held = course;
 				void refreshCourse(session, id).then(
@@ -66,6 +75,7 @@ export class CourseView {
 					() => (this.stale = true)
 				);
 			}
+			if (listing !== null) this.list = await listing;
 			if (course === null) {
 				this.status = 'missing';
 				return;
@@ -88,8 +98,11 @@ export class CourseView {
 	}
 
 	async #show(filled: Course): Promise<void> {
-		const history = await loadStudyHistory(this.#session.study, this.#workspace.id);
-		const voice = this.voice ?? (await courseVoice(this.#session, filled.language).catch(() => false));
+		// The history and the voice probe (the shell's speech engine can be slow to answer) run side by side.
+		const [history, voice] = await Promise.all([
+			loadStudyHistory(this.#session.study, this.#workspace.id),
+			this.voice ?? courseVoice(this.#session, filled.language).catch(() => false)
+		]);
 		if (!this.#alive()) return;
 		const course = shownCourse(filled, voice);
 		this.#filled = filled;

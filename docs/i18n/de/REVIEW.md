@@ -1,5 +1,25 @@
 # Review record: German interface catalogue (de, #144)
 
+## Settings: the journal link without its arrow, Features without a second title (2026-12-09)
+No new key and no new wording, so no reviewer run. `settings.ai.journalLink` lost its trailing `→` in every catalogue
+(now „Tagebuch-Einstellungen (Korrekturhinweise, Erklärungssprache)“): the row is a link row whose chevron already says
+it opens a page. Removed from every catalogue: `settings.features.title` (retired; Settings → Features shows its title
+in the back bar alone, from `settings.screens.features`).
+
+## Settings: romaji named, furigana left alone (2026-12-08, owner)
+2 new keys (`settings.romanisation.titleRomaji`, `settings.romanisation.introRomaji`: the heading and intro of Settings →
+Study → Romanisation in a Japanese workspace, which has the romaji switch alone) and 1 changed key
+(`settings.romanisation.romajiNote`), after the owner read „Umschrift“ as covering furigana too. Read by two native-German
+teacher agents (R1, R2, `claude -p --effort high`, no tools) with the screen described. **Agent reviews only; no person
+has reviewed these strings.** Applied:
+- Both: `titleRomaji` „Romaji“ OK.
+- Both: no imperative in the intro („Blende … aus“ read as an order); R1's „Hier kannst du … ausblenden“ taken, with R2's
+  „lateinische Buchstaben“ (closer to "Latin letters" than „Lateinschrift“). R1's „per Romaji-Eingabe“ and „erscheint …
+  als letzter Hinweis“ (the draft's „ist … der letzte Hinweis“ could read as "the latest hint").
+- Both: the note without „dieser Schalter“ (the control is a radio group) and without a capital „Sie“ after the colon (read
+  as the formal you); R1's „Furigana (Kana über Kanji) sind davon nicht betroffen: Dafür gibt es im Reader eine eigene
+  Einstellung.“ taken over R2's, which said „Einstellung“ twice.
+
 ## The removal notice and a removal no longer allowed (2026-12-06, #447, #448)
 
 Three new keys (`mail.emailRemoved.subject`, `mail.emailRemoved.body`: the notice to an address that was removed;
@@ -1481,6 +1501,12 @@ R2, `claude -p --effort high`, no tools). **Agent reviews only; no person has re
 - R1 taken: „sobald eine Stimme für diese Sprache verfügbar ist – auf diesem Gerät oder als KI-Stimme“ („Stimme“ no
   longer three times; „KI-Stimme“ as the catalogue names it).
 - Removed with the empty lesson screen: `courses.player.noVoice`, `courses.player.noWords` (retired).
+## Study cards: the re-show count and the tone button (2026-12-08, #486)
+No new key, so no reviewer run. Removed from every catalogue: `study.session.progressRepeat` („{position} / {total},
+{count} zu wiederholen“): a card that comes back now adds one to the total and the top bar shows `study.session.count`
+alone. The tone card's new button on each pad and the group of five tones it opens take their names from the existing
+`flashcards.tone.toneForN` („Ton für Silbe {n}“) and `flashcards.tone.toneFor`; `flashcards.tone.prompt` („nutze die
+Schaltflächen“) still fits, the five tones are buttons behind that one.
 ## Grammar list: the check for a lesson done (2026-12-08, #491)
 1 key (`grammar.browse.lessonDone`, the accessible name of the check at the end of a grammar row), read by two native-German
 teacher agents (R1, R2, `claude -p --effort high`, no tools) with the row and how a screen reader reads it described.

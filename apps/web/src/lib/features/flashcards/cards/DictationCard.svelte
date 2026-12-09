@@ -21,9 +21,8 @@
 	import { joinSentences } from '#lib/stats/forecast.ts';
 	import type { CardAudio } from '#lib/audio/cue.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
-	import { buildVocabFaces } from './cardView';
+	import { buildVocabFaces, cardDictionaries } from './cardView';
 	import { existingApp } from '#lib/context/context.ts';
-	import { dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
 	import { buildReverseFront } from './reverse';
 	import CardGlosses from './CardGlosses.svelte';
 	import type { ListeningSound, NoSound } from './listening';
@@ -68,17 +67,20 @@
 		onSkip?: () => void;
 		/** The word's audio pack clip, to compare a shadowing take with (Say it, #136). */
 		loadModel?: () => Promise<Blob | null>;
+		/** The card's own workspace (the session's, #503): its dictionary order and hidden dictionaries; absent: the current one. */
+		workspaceId?: number | null;
 	}
 
-	let { item, entry, revealed, language, onDone, audio, sound, noSound = null, settings, onPlay, onSkip, loadModel }: Props = $props();
+	let { item, entry, revealed, language, onDone, audio, sound, noSound = null, settings, onPlay, onSkip, loadModel, workspaceId = null }: Props = $props();
 	const roman = useRomanisation();
 
 	// A card pinned to a reading (#346) shows only that reading's meanings and accepts that reading only.
 	const pinned = $derived(item.card?.reading);
-	const front = $derived(buildReverseFront(entry, pinned));
-	// The person's own dictionary names and order on the source line (#397).
+	// The person's own dictionary names and order on the source line (#397), and the dictionaries the card's own
+	// workspace hides or keeps out of lookups left out (#503).
 	const cardSession = existingApp()?.session;
-	const prefs = $derived(dictionaryPrefs(cardSession?.workspaces.current));
+	const prefs = $derived(cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null));
+	const front = $derived(buildReverseFront(entry, pinned, prefs));
 	const faces = $derived(buildVocabFaces(entry, null, language, pinned, prefs).back);
 	const hasReadings = $derived(roman.shown(faces.readings).length > 0);
 	const credit = $derived(audio && sound === 'clip' ? creditLine(audio.clips) : '');
@@ -112,6 +114,8 @@
 
 	onMount(() => {
 		if (sound !== 'none') field?.focus();
+		// A card that leaves while its field has focus leaves no timer or resize listener behind.
+		return () => releaseView?.();
 	});
 
 	/** markPlayed: the session played the word on its own (the card's first showing). */
@@ -154,20 +158,30 @@
 	}
 
 	// The on-screen keyboard must not hide the field (phone first): once it has opened (the visual viewport shrinks),
-	// the field is scrolled into the middle of what is left.
+	// the field is scrolled into the middle of what is left. Only while the field still has focus: once the learner
+	// has moved on (Write by hand, drawing on the pad), the page must not scroll under them.
+	/** Stops the pending centring and the resize listener of the field's current focus; null while it has none. */
+	let releaseView: (() => void) | null = null;
+
 	function keepInView(): void {
 		const el = field;
 		if (!el) return;
+		releaseView?.();
 		// Reduced motion (#369): the jump is instant.
-		const centre = () => el.scrollIntoView?.({ block: 'center', behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
-		setTimeout(centre, 300);
-		const vv = typeof window === 'undefined' ? undefined : window.visualViewport;
-		if (!vv) return;
-		const onResize = () => {
-			if (document.activeElement === el) centre();
+		const centre = () => {
+			if (document.activeElement === el) el.scrollIntoView?.({ block: 'center', behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
 		};
-		vv.addEventListener('resize', onResize);
-		el.addEventListener('blur', () => vv.removeEventListener('resize', onResize), { once: true });
+		const timer = setTimeout(centre, 300);
+		const vv = typeof window === 'undefined' ? undefined : window.visualViewport;
+		vv?.addEventListener('resize', centre);
+		const release = (): void => {
+			clearTimeout(timer);
+			vv?.removeEventListener('resize', centre);
+			el.removeEventListener('blur', release);
+			if (releaseView === release) releaseView = null;
+		};
+		releaseView = release;
+		el.addEventListener('blur', release, { once: true });
 	}
 	// The pitch-accent lines of the answer (#281): the word's, or only the reading the card is pinned to (#346).
 	const pitchOf = $derived({ entryId: entry.id, language: entry.language, reading: item.card?.reading ?? null });

@@ -39,6 +39,7 @@
 
 {#if current.item.kind === 'vocab'}
 	<VocabCard
+		workspaceId={ctl.sessionWorkspaceId}
 		{starter}
 		item={current.item}
 		entry={current.entry}
@@ -58,9 +59,17 @@
 		onDone={onCardDone}
 	/>
 {:else if current.item.kind === 'writing'}
-	<WritingCard item={current.item} entry={current.entry} chars={current.chars} {done} onDone={onCardDone} />
+	<WritingCard
+		item={current.item}
+		entry={current.entry}
+		chars={current.chars}
+		{done}
+		onDone={onCardDone}
+		workspaceId={ctl.sessionWorkspaceId}
+	/>
 {:else if current.item.kind === 'reverse'}
 	<ReverseCard
+		workspaceId={ctl.sessionWorkspaceId}
 		bind:this={ctl.reverseCard}
 		item={current.item}
 		entry={current.entry}
@@ -96,6 +105,7 @@
 	/>
 {:else if current.item.kind === 'listening' && current.listening !== undefined}
 	<ListeningCard
+		workspaceId={ctl.sessionWorkspaceId}
 		bind:this={ctl.listeningCard}
 		item={current.item}
 		entry={current.entry}
@@ -111,6 +121,7 @@
 	/>
 {:else if current.item.kind === 'dictation' && current.dictation !== undefined}
 	<DictationCard
+		workspaceId={ctl.sessionWorkspaceId}
 		bind:this={ctl.dictationCard}
 		item={current.item}
 		entry={current.entry}
@@ -129,6 +140,7 @@
 	{@const spoken = current.speaking}
 	{@const takeKey = `${ctl.index}:${current.item.cardId}`}
 	<SpeakingCard
+		workspaceId={ctl.sessionWorkspaceId}
 		item={current.item}
 		entry={current.entry}
 		revealed={done}

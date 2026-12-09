@@ -10,9 +10,22 @@
 //
 // No adb or WebSocket in this file: the counting and the retry rule are pure and tested (recover.test.mjs).
 
-/** Counts "App destroyed" lines that the Capacitor activity logs (tag Capacitor), from chunks of `adb logcat` text. */
+/** `D/Capacitor( 4675): App destroyed`; the AppPlugin lines carry the tag Capacitor/AppPlugin and do not count. */
+export const APP_DESTROYED = /[VDIWE]\/Capacitor\(\s*\d+\):\s+App destroyed\s*$/;
+
+/**
+ * `I/qinqin-shell( 4675): offline retry (error -1)`: the shell retried the server's first page once because it failed
+ * to load (ShellWebViewClient; on an offline cold start, the service worker missed the first navigation).
+ */
+export const SHELL_RETRY = /[VDIWE]\/qinqin-shell\(\s*\d+\):\s+offline retry\b/;
+
+/**
+ * Counts the lines of chunks of `adb logcat -v time` text that match `pattern`: by default the "App destroyed" lines
+ * that the Capacitor activity logs (tag Capacitor); with SHELL_RETRY, the shell's retries of the first page.
+ */
 export class RelaunchCounter {
-	constructor() {
+	constructor(pattern = APP_DESTROYED) {
+		this.pattern = pattern;
 		this.count = 0;
 		this.rest = '';
 		this.listeners = [];
@@ -29,8 +42,7 @@ export class RelaunchCounter {
 		this.rest = lines.pop() ?? '';
 		for (const raw of lines) {
 			const line = raw.replace(/\r$/, '');
-			// `D/Capacitor( 4675): App destroyed`; the AppPlugin lines carry the tag Capacitor/AppPlugin and do not count.
-			if (!/[VDIWE]\/Capacitor\(\s*\d+\):\s+App destroyed\s*$/.test(line)) continue;
+			if (!this.pattern.test(line)) continue;
 			this.count++;
 			for (const fn of this.listeners) {
 				try {

@@ -8,6 +8,7 @@ import type { Workspace } from '#lib/api/types.ts';
 import { api } from '#lib/api/client.ts';
 import { workspacesState } from '#lib/testing/context.ts';
 import { Workspaces } from './workspaces.svelte';
+import type { SavedCopies } from '#lib/pwa/savedCopies.ts';
 
 let workspaces: Workspaces;
 
@@ -353,5 +354,54 @@ describe('workspace store: the person\'s order (#398)', () => {
 		await store.load();
 		await expect(store.move(2, -1)).rejects.toThrow('offline');
 		expect(store.list.map((w) => w.id)).toEqual([1, 2]);
+	});
+});
+
+/** A saved-copies reader answering every read with `read()` (#485). */
+function savedFrom(read: () => Promise<unknown>): Pick<SavedCopies, 'read'> {
+	return { read: <T,>() => read() as Promise<T | undefined> };
+}
+
+describe('workspace store: the saved list first (#485)', () => {
+	beforeEach(() => {
+		vi.stubGlobal('localStorage', fakeStorage());
+		vi.stubGlobal('fetch', vi.fn());
+	});
+	afterEach(() => vi.unstubAllGlobals());
+
+	it('the first load shows the saved list with the remembered workspace at once; the answer replaces it', async () => {
+		localStorage.setItem('qinqin.workspace', '2');
+		let answer: (r: Response) => void = () => undefined;
+		vi.mocked(fetch).mockImplementation(() => new Promise((resolve) => (answer = resolve)));
+		const saved = savedFrom(async () => [workspace(1, 'zh'), workspace(2, 'ja', 'old name')]);
+		const w = new Workspaces({ api, local: () => localStorage, session: () => null, alive: () => true, saved });
+		const load = w.load();
+		await vi.waitFor(() => expect(w.loaded).toBe(true));
+		expect(w.current?.name).toBe('old name');
+		answer(jsonResponse([workspace(1, 'zh'), workspace(2, 'ja', 'new name')]));
+		await load;
+		expect(w.current?.name).toBe('new name');
+	});
+
+	it('takes no saved list without a remembered workspace in it, or after the answer', async () => {
+		vi.mocked(fetch).mockImplementation(() => new Promise(() => undefined));
+		const saved = savedFrom(async () => [workspace(1, 'zh')]);
+		const none = new Workspaces({ api, local: () => localStorage, session: () => null, alive: () => true, saved });
+		void none.load();
+		localStorage.setItem('qinqin.workspace', '9');
+		const gone = new Workspaces({ api, local: () => localStorage, session: () => null, alive: () => true, saved });
+		void gone.load();
+		await new Promise((resolve) => setTimeout(resolve, 0));
+		expect(none.loaded).toBe(false);
+		expect(gone.loaded).toBe(false);
+
+		localStorage.setItem('qinqin.workspace', '1');
+		vi.mocked(fetch).mockResolvedValue(jsonResponse([workspace(1, 'zh', 'fresh')]));
+		let give: (v: unknown) => void = () => undefined;
+		const late = new Workspaces({ api, local: () => localStorage, session: () => null, alive: () => true, saved: savedFrom(() => new Promise((resolve) => (give = resolve))) });
+		await late.load();
+		give([workspace(1, 'zh', 'stale')]);
+		await new Promise((resolve) => setTimeout(resolve, 0));
+		expect(late.current?.name).toBe('fresh');
 	});
 });

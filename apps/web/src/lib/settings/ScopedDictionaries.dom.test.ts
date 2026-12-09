@@ -46,12 +46,16 @@ describe('ScopedDictionaries', () => {
 
 	it('removes a group dictionary only after the confirmation', async () => {
 		vi.mocked(api.listScopedDictionaries).mockResolvedValueOnce([jitendex]).mockResolvedValueOnce([]);
-		render(ScopedDictionaries, { props: { groupId: 7 }, context: testContext().context });
+		const ctx = testContext();
+		ctx.session.caches.courses.glosses.set(3, { stamp: '[]', byEntry: new Map([[7, 'to send out']]) });
+		render(ScopedDictionaries, { props: { groupId: 7 }, context: ctx.context });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Remove' }));
 		expect(api.removeScopedDictionary).not.toHaveBeenCalled();
 		await fireEvent.click(screen.getByRole('button', { name: 'Remove for good' }));
 		await vi.waitFor(() => expect(api.removeScopedDictionary).toHaveBeenCalledWith('/api/groups/7/dictionaries', 4));
 		expect(await screen.findByTestId('scoped-dictionaries-empty')).toBeTruthy();
+		// Its senses are gone: course lessons read their glosses again.
+		expect(ctx.session.caches.courses.glosses.size).toBe(0);
 	});
 
 	it('says so when the group denies adding own dictionaries', async () => {

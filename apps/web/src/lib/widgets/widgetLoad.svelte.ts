@@ -7,6 +7,15 @@
 
 import { untrack } from 'svelte';
 import type { Session } from '#lib/context/session.svelte.ts';
+import { keepValue, keptValue } from './homeData';
+
+/**
+ * The widgets whose last value is also kept on the device for the user (#485; homeData.ts, removed at sign-out): a
+ * start of the app shows it at once instead of a loading line, and the first load replaces it. Home's head and the
+ * Home widgets whose load waits for the server (the activity counts) or counts a goal; their values are small plain
+ * data (a widget that holds cards or reviews is not kept).
+ */
+export const KEPT_ON_DEVICE: ReadonlySet<string> = new Set(['home-head', 'weekly-summary', 'activity-heatmap', 'daily-goal']);
 
 /** The key of a widget's value in one scope (a workspace id, or a widget's own scope string). */
 function heldKey(widget: string, scope: string | number): string {
@@ -15,12 +24,19 @@ function heldKey(widget: string, scope: string | number): string {
 
 /** heldValue: the value the widget last showed in this scope during the session, if any. */
 export function heldValue<T>(session: Session, widget: string, scope: string | number): T | undefined {
-	return session.caches.held.values.get(heldKey(widget, scope)) as T | undefined;
+	const key = heldKey(widget, scope);
+	const held = session.caches.held.values.get(key) as T | undefined;
+	if (held !== undefined || !KEPT_ON_DEVICE.has(widget)) return held;
+	const kept = keptValue(session, widget, String(scope)) as T | undefined;
+	if (kept !== undefined && session.alive) session.caches.held.values.set(key, kept);
+	return kept;
 }
 
-/** holdValue keeps the value the widget shows (not after the session ended). */
+/** holdValue keeps the value the widget shows (not after the session ended), on the device too for KEPT_ON_DEVICE. */
 export function holdValue<T>(session: Session, widget: string, scope: string | number, value: T): void {
-	if (session.alive) session.caches.held.values.set(heldKey(widget, scope), value);
+	if (!session.alive) return;
+	session.caches.held.values.set(heldKey(widget, scope), value);
+	if (KEPT_ON_DEVICE.has(widget)) keepValue(session, widget, String(scope), value);
 }
 
 export class WidgetLoad<T> {

@@ -2,10 +2,9 @@ import { describe, expect, it } from 'vitest';
 
 import {
 	LEVEL_CHECK_MIN_CARDS,
-	isLevelCheckDismissed,
 	levelCheckDismissKey,
-	setLevelCheckDismissed,
-	shouldOfferLevelCheck
+	shouldOfferLevelCheck,
+	takeLegacyLevelCheckDismissal
 } from './levelCheckOffer';
 
 const ready = { cards: LEVEL_CHECK_MIN_CARDS, marks: 0, schemes: 1, dismissed: false };
@@ -27,19 +26,19 @@ describe('shouldOfferLevelCheck (#82, owner ruling 2026-11-26: also on Home)', (
 	});
 });
 
-describe('dismissal', () => {
-	it('is per workspace, remembered on this device, and has its own key', () => {
+describe('the legacy dismissal (this device, per workspace, before the synced snooze)', () => {
+	it('is read once and then forgotten, per workspace, under its own key', () => {
 		localStorage.clear();
-		expect(isLevelCheckDismissed(localStorage, 4)).toBe(false);
-		setLevelCheckDismissed(localStorage, 4);
-		expect(isLevelCheckDismissed(localStorage, 4)).toBe(true);
-		expect(isLevelCheckDismissed(localStorage, 5)).toBe(false);
-		expect(levelCheckDismissKey(4)).not.toBe('qinqin.placement.dismissed.4');
-		expect(levelCheckDismissKey(4)).not.toBe('qinqin.starter.dismissed.4');
+		expect(takeLegacyLevelCheckDismissal(localStorage, 4)).toBe(false);
+		localStorage.setItem(levelCheckDismissKey(4), '1');
+		expect(takeLegacyLevelCheckDismissal(localStorage, 5)).toBe(false);
+		expect(takeLegacyLevelCheckDismissal(localStorage, 4)).toBe(true);
+		expect(localStorage.getItem(levelCheckDismissKey(4))).toBeNull();
+		expect(takeLegacyLevelCheckDismissal(localStorage, 4)).toBe(false);
+		expect(levelCheckDismissKey(4)).toBe('qinqin.levelcheck.dismissed.4');
 	});
 
 	it('survives missing storage', () => {
-		expect(isLevelCheckDismissed(null, 1)).toBe(false);
-		expect(() => setLevelCheckDismissed(null, 1)).not.toThrow();
+		expect(takeLegacyLevelCheckDismissal(null, 1)).toBe(false);
 	});
 });

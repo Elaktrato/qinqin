@@ -340,7 +340,7 @@ func (s *Store) Create(ctx context.Context, actorID int64, sc Scope, in Input) (
 		}
 		st.endsAt = &t
 	}
-	tx, err := s.DB.BeginTx(ctx, nil)
+	tx, err := dbx.BeginWrite(ctx, s.DB)
 	if err != nil {
 		return Announcement{}, fmt.Errorf("begin create announcement: %w", err)
 	}
@@ -387,7 +387,7 @@ func (s *Store) Create(ctx context.Context, actorID int64, sc Scope, in Input) (
 }
 
 // writeParts replaces the translations and the audience's groups.
-func writeParts(ctx context.Context, tx *sql.Tx, id int64, st state) error {
+func writeParts(ctx context.Context, tx dbx.Execer, id int64, st state) error {
 	if _, err := tx.ExecContext(ctx, `DELETE FROM announcement_texts WHERE announcement_id = ?`, id); err != nil {
 		return fmt.Errorf("clear translations: %w", err)
 	}
@@ -449,7 +449,7 @@ func owned(ctx context.Context, q dbx.Querier, sc Scope, id int64) (state, error
 
 // Update applies p to id in sc.
 func (s *Store) Update(ctx context.Context, actorID int64, sc Scope, id int64, p Patch) (Announcement, error) {
-	tx, err := s.DB.BeginTx(ctx, nil)
+	tx, err := dbx.BeginWrite(ctx, s.DB)
 	if err != nil {
 		return Announcement{}, fmt.Errorf("begin update announcement: %w", err)
 	}
@@ -536,7 +536,7 @@ func deleteRows(ctx context.Context, ex dbx.Execer, id int64) error {
 // Delete removes id (in sc) with its translations, audience and
 // dismissals.
 func (s *Store) Delete(ctx context.Context, actorID int64, sc Scope, id int64) error {
-	tx, err := s.DB.BeginTx(ctx, nil)
+	tx, err := dbx.BeginWrite(ctx, s.DB)
 	if err != nil {
 		return fmt.Errorf("begin delete announcement: %w", err)
 	}
