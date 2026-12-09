@@ -39,6 +39,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   the exit statuses; three more refused requests. `ja-g2p.json` gains the cases ん before m, 「」, （）, half-width
   ASCII (a dictionary word and a spelled-out one), ファイル, ヴァイオリン and 今日 read こんにち, their NJD lines
   recorded with the sidecar's `njd`.
+- Task C5 (the Go front ends, `server/internal/speech/frontend` and `server/internal/speech/kokoro`): `zh-g2p.json`
+  `source.commit` is the misaki commit the map was ported from (`d67010ea…2425`); no case changed.
 
 ## Home prompts stay dismissed (contract 163)
 
