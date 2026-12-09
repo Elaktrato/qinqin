@@ -101,6 +101,7 @@ type server struct {
 	socialArea *socialAPI
 	studyArea  *studyAPI
 	dictArea   *dictAPI
+	fetchArea  *adminFetchAPI
 
 	// test holds the test-only hooks (#417); production leaves it zero.
 	test testHooks
@@ -135,6 +136,7 @@ type testHooks struct {
 	// healthDial replaces the post-quantum check's connection to the public
 	// address; nil: the network guard's dialer.
 	healthDial func(ctx context.Context, network, addr string) (net.Conn, error)
+	fetchDone  chan string // receives a recipe id when its fetch job has ended (Available to install)
 }
 
 // Jobs is the group of a server's background goroutines (the stage
@@ -280,6 +282,7 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	s.socialArea = &socialAPI{server: s}
 	s.studyArea = &studyAPI{server: s}
 	s.dictArea = &dictAPI{server: s}
+	s.fetchArea = &adminFetchAPI{server: s}
 	s.cspReports = &secheaders.Reports{Now: time.Now, Logf: log.Printf}
 	s.clientErrorLog = log.Printf
 	for _, o := range opts {
@@ -456,7 +459,7 @@ const (
 
 // routes is the whole route table.
 func (s *server) routes() []route {
-	return slices.Concat(s.coreRoutes(), s.authArea.routes(), s.adminArea.routes(), s.socialArea.routes(), s.studyArea.routes(), s.dictArea.routes(), s.test.routes)
+	return slices.Concat(s.coreRoutes(), s.authArea.routes(), s.adminArea.routes(), s.socialArea.routes(), s.studyArea.routes(), s.dictArea.routes(), s.fetchArea.routes(), s.test.routes)
 }
 
 // coreRoutes are the rows no area owns yet.

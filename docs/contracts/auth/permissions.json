@@ -113,6 +113,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "DELETE /api/admin/packs/available/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "DELETE /api/admin/packs/staged/{token}",
 			"access": "admin",
 			"token": null,
@@ -144,6 +150,12 @@
 		},
 		{
 			"pattern": "DELETE /api/admin/shared-decks/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/speech/cache",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -614,6 +626,18 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "GET /api/admin/packs/available",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/packs/available/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "GET /api/admin/packs/staged/{token}",
 			"access": "admin",
 			"token": null,
@@ -651,6 +675,12 @@
 		},
 		{
 			"pattern": "GET /api/admin/shared-decks",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/speech",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -2067,6 +2097,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "POST /api/admin/packs/available/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "POST /api/admin/packs/staged/{token}",
 			"access": "admin",
 			"token": null,
@@ -2883,6 +2919,12 @@
 		},
 		{
 			"pattern": "PUT /api/admin/shared-decks/settings",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/speech",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"

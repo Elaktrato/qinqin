@@ -16,6 +16,8 @@
 /plugins/upstream/
 # font packs built by scripts/prepare-font-pack.mjs (large; never committed)
 /plugins/data-fonts/
+# speech packs fetched by `qinqin packs fetch` (models and voices; never committed)
+/plugins/data-speech/
 # build-time tools of scripts/prepare-font-pack.mjs
 /scripts/fonts/node_modules/
 
