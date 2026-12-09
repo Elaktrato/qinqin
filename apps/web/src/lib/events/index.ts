@@ -14,6 +14,7 @@ import type { StudyEventBody } from '#lib/api/types.ts';
 import type { StudyDay } from '#lib/time/studyDay.ts';
 import { newUlid } from './ulid';
 import { createWorkspaceCache, type WorkspaceCache } from '#lib/workspace/workspaceCache.ts';
+import type { SavedCopies } from '#lib/pwa/savedCopies.ts';
 
 /** How long one event write may take before it counts as failed (a transient failure: the outbox retries it). */
 export const EVENT_WRITE_TIMEOUT_MS = 20_000;
@@ -86,6 +87,20 @@ export interface EventLogDeps {
 	whenStudyDaySettled(): Promise<void>;
 	/** How a reload of a held log ended (#290: false keeps the held log; the pages' quiet notice). */
 	onRefresh?(workspaceId: number, ok: boolean): void;
+	/** The worker's saved pages (#485): a workspace's first read answers with the saved log and reloads behind it. */
+	saved?: Pick<SavedCopies, 'get'> | null;
+	/** Whether a first read may take the saved log (#485), asked at that read; absent: always. Elsewhere it loads. */
+	savedFirst?: () => boolean;
+}
+
+/** savedLog: the whole saved log of a workspace, or undefined when a page of it is not saved. */
+export async function savedLog(saved: Pick<SavedCopies, 'get'>, workspaceId: number): Promise<StudyEvent[] | undefined> {
+	try {
+		const log = await readEventLog((path) => saved.get(path), { since: EPOCH, workspace: workspaceId });
+		return log.complete ? log.events : undefined;
+	} catch {
+		return undefined;
+	}
 }
 
 /** SessionEndedError: the event log's session ended, so nothing more is sent. */
@@ -110,6 +125,7 @@ export class EventLog {
 
 	constructor(deps: EventLogDeps) {
 		this.#deps = deps;
+		const saved = deps.saved ?? null;
 		this.#log = createWorkspaceCache(
 			// An incomplete log is not kept: the next read walks again.
 			(workspaceId: number): Promise<StudyEvent[]> =>
@@ -129,7 +145,13 @@ export class EventLog {
 					stored: (workspaceId) => {
 						if (!this.#disposed) deps.onRefresh?.(workspaceId, true);
 					}
-				}
+				},
+				...(saved
+					? {
+							saved: async (workspaceId: number) =>
+								deps.savedFirst === undefined || deps.savedFirst() ? savedLog(saved, workspaceId) : undefined
+						}
+					: {})
 			}
 		);
 	}
