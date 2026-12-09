@@ -1505,3 +1505,10 @@ has reviewed this string.** Applied:
 - Both: 「この級の内容は…」 instead of the draft 「この級は…」 (the draft reads as if the level itself was added; 「の内容」
   covers words and characters).
 - R1 only, taken: 「マイデッキ」 as on the add button. Result: 「この級の内容はすべてマイデッキに追加済みです。」
+## Natural voice and fetched packs: error texts (2026-12-09, drafts, not yet reviewed)
+9 keys (`apiError.fetchBusy`, `apiError.packFetchDisabled`, `apiError.packFetchFailed`, `apiError.speechUnavailable`,
+`apiError.speechNoReading`, `apiError.speechTooLong`, `apiError.speechBusy`, `apiError.speechFailed`,
+`apiError.speechClipGone`), added with the speech contract (`docs/contracts/speech/`, contract 164) so every catalogue
+code has a text. **Drafts only: no reviewer run and no person yet.** They get their reviewer run together with the
+natural-voice settings strings (task D2 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`); 「自然な音声」 is a
+working term until then.

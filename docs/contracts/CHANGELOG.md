@@ -5,6 +5,35 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Natural voice: speech packs synthesized on the server (contract 164)
+
+- **New folder `speech/`** (plan `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`): the server makes Kokoro
+  speech in a sidecar and serves WAV clips; no engine runs in a client and the CSP is unchanged.
+  - `api.json`: `GET /api/speech` (`{enabled, languages: [{lang, voices, pack}], maxTextRunes}`), `POST /api/speech`
+    (a full session, no access token; `{lang, text | entryId, reading?, voice: female|male}` → `{clip, seconds}`; 200
+    code points, 400 tokens), `GET /api/speech/clips/{key}.wav` (64 lowercase hex, immutable, ETag, Range), and the
+    `limits` (one request in flight per user, a queue of 16 with a 15 s wait, a 30 s synthesis timeout, 120 new
+    clips and 1,200 requests per user and hour, a 500 MB cache).
+  - `order.json`: Say it's model sources clip → AI voice → natural → device audio → none, on every platform; Play
+    the model plays the wave's own clip.
+  - `ja-g2p.json`, `zh-g2p.json`, `kokoro.json`: the front ends (jpreprocess NJD → phonemes without misaki's
+    `ja_words.txt` grouping; pinyin → spoken tones by `tones/sandhi.json` → misaki's `ZH_MAP` tokens), token ids and
+    the style row, the quality guard and its retry, the silence trim, the WAV bytes.
+  - `cache.json`: the shared clip key (HMAC under a key derived from `QINQIN_SECRET`), rows with no text and no user,
+    least-recently-used eviction.
+  - `fetch.json`: pinned recipes and the admin routes `GET /api/admin/packs/available`,
+    `POST|GET|DELETE /api/admin/packs/available/{id}`, `GET|PUT /api/admin/speech`, `DELETE /api/admin/speech/cache`.
+  - `engine.json`: the sidecar's stdin/stdout protocol (server-internal). `manifest.json`: the `speech` pack manifest
+    (`kokoro-onnx-1`; roles `model`, `voice`, `tokenizer`, `g2p-dict`, `licence`).
+- **`audio/ai-voice.json`** `order.natural`: the natural voice is a play step after the AI voice and before the device
+  voice (cases for the web's player, task E3). **`settings/workspace-settings.json`**: the key `naturalVoice`
+  (`female` default, `male`, `off`). **`auth/errors.json`**: `speech_unavailable` 404, `speech_no_reading` 422,
+  `speech_too_long` 413, `speech_busy` 503, `speech_failed` 502, `speech_clip_gone` 404, `fetch_busy` 409,
+  `pack_fetch_disabled` 403, `pack_fetch_failed` 502.
+- The pack type `speech` joins `packages/pack-types.json` together with the server's pack-type table (task C1); no
+  catalogue or package schema change (`package: null`). Later tasks on the branch add to this entry without a second
+  bump. Migration number: recorded here by task C1.
+
 ## Home prompts stay dismissed (contract 163)
 
 - **New `settings/home-prompts.json`** and the user-global keyed family `home-prompts` (`keyed/families.json`):

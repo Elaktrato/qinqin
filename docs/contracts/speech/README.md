@@ -1,0 +1,150 @@
+# Natural voice: speech synthesized on the server
+
+The **natural voice** is an optional voice the qinqin server makes itself: Kokoro-82M models in a small sidecar
+process next to the Go server. A client never runs a model and downloads nothing ahead of time: it asks its own server
+for a clip and plays an ordinary WAV file. The content security policy stays as it is. Plan:
+`docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`.
+
+- Japanese: Kokoro-82M v1.0 (voices `jf_alpha` = `female`, `jm_kumo` = `male`), pack `kokoro-ja`.
+- Chinese: Kokoro-82M v1.1-zh (voices `zf_001` = `female`, `zm_010` = `male`), pack `kokoro-zh`.
+- Other languages (Spanish) have no natural voice: the device voice speaks, as before.
+- Offline there is no natural voice. Clips already fetched in a session stay playable from the session's clip cache.
+
+Owner code (built after this contract): `server/internal/speech/` (front ends, tokens, cache, limits),
+`server/internal/speech/engine/` (the sidecar), `server/internal/fetchpack/` (pinned pack fetching),
+`speech-engine/` (the Rust sidecar `qinqin-speech`). Web: `lib/api/speech.ts`, `lib/audio/naturalVoice.svelte.ts`,
+`lib/speaking/modelSource.ts` (the `natural` step).
+
+## Fixtures
+
+| File | What | Read by |
+| --- | --- | --- |
+| `api.json` | `GET`/`POST /api/speech`, `GET /api/speech/clips/{key}.wav`: valid and invalid requests, the answers, the clip headers, the `limits` | web: `lib/api/speech.contract.test.ts`; Go: `api` |
+| `order.json` | the model sources of Say it: `{clip, ai, natural, deviceAudio, online}` → sources, and what Play the model plays | web: `lib/speaking/modelSource` tests |
+| `ja-g2p.json` | Japanese: jpreprocess NJD lines → Kokoro phonemes, and the reading path | Go: `speech/frontend`; Rust: `speech-engine/tests/njd.rs` (the NJD lines) |
+| `zh-g2p.json` | Chinese: hanzi + pinyin → spoken tones → Kokoro tokens | Go: `speech/frontend` |
+| `kokoro.json` | token ids, the style row, the token cap, the quality guard, the silence trim, the WAV bytes | Go: `speech/kokoro` |
+| `cache.json` | the clip key (an HMAC), the row shape, eviction | Go: `speech` |
+| `fetch.json` | the pinned recipe shape and the admin routes: Available to install, fetch progress, the Speech settings | Go: `fetchpack`, `api`; web: the admin client |
+| `engine.json` | the sidecar protocol over stdin/stdout (server-internal) | Go: `speech/engine`; Rust: `speech-engine/tests/protocol.rs` |
+| `manifest.json` | the manifest of a `speech` pack (valid and invalid) | Go: `pack` |
+
+Every fixture is also parsed and checked for consistency by `apps/web/tests/repo/speechContracts.test.ts` (it ties
+`zh-g2p.json`'s spoken tones to `tones/sandhi.json` and recomputes the cache keys and the WAV bytes).
+
+## Where the voice is offered
+
+`GET /api/speech` says `enabled: true` only when all of these hold; otherwise every natural-voice control is hidden:
+
+- the sidecar was found at start (`QINQIN_SPEECH_ENGINE`, default `/usr/libexec/qinqin/qinqin-speech`) and speaks
+  protocol 1 (`engine.json`);
+- a usable `QINQIN_SECRET` is set (the clip key is derived from it, `cache.json`);
+- at least one speech pack is installed with its files present;
+- the administrator's switch "Offer the natural voice" is on (Server admin → Speech).
+
+`languages` lists only the languages with an installed pack. A learner's workspace setting `naturalVoice`
+(`settings/workspace-settings.json`: `female` default, `male`, `off`) picks the voice; `off` means "Device voice only".
+
+## Requests and limits
+
+The text travels only in the `POST /api/speech` body, never in a URL. The server normalises it (NFC, trimmed, runs of
+white space collapsed to one space) and then counts code points (at most 200) and token ids (at most 400, without the
+two pads; Kokoro's own limit is 510). With `entryId` the server reads the entry's written form and its first reading
+of the language after the same visibility check as `GET /api/entries/{id}` (a hidden entry is 404 `not_found`).
+
+The limits are in `api.json` `limits`: one synthesis per sidecar at a time and one sidecar per language; per user one
+request in flight (a second waits behind it); a global queue of 16 waiting requests that wait at most 15 s
+(then 503 `speech_busy` with `Retry-After: 5`); a synthesis timeout of 30 s (the sidecar is killed and restarted on
+the next request); per user and rolling hour 120 new syntheses (cache misses) and 1,200 requests in all. A rate limit
+is 429 `rate_limited` with `Retry-After`.
+
+## Front ends
+
+**Japanese** (`ja-g2p.json`). The sidecar's `njd` message runs jpreprocess 0.17.0 with the naist-jdic dictionary of
+the `kokoro-ja` pack and answers the NJD lines (`surface,pos,pos1,pos2,pos3,ctype,cform,base,read,pron,acc/mora,
+chain_rule,chain_flag`). The Go front end turns them into Kokoro phonemes: a port of misaki's cutlet path (misaki
+Apache-2.0; cutlet MIT, Paul O'Leary McCann). Each NJD line is one word; misaki's `ja_words.txt` grouping is **not**
+applied (its provenance is not stated), so `日本語を勉強しています。` gives `ɕi te i masɨ`, not misaki's
+`ɕite imasɨ`. The `pron` field is read after dropping the devoicing marks `’` and `'`.
+
+The reading path: with a reading (the card's kana), when the NJD of the text reads the same (the concatenated `read`
+fields, katakana folded to hiragana, equal to the reading folded the same way), the text's NJD is used (`path: text`);
+otherwise the NJD of the reading (`path: reading`). Without a reading the text's NJD is used. An empty phoneme string
+is 422 `speech_no_reading`.
+
+**Chinese** (`zh-g2p.json`). The pinyin comes from the card's reading (`entryId`: the entry's first reading; free
+text: `reading`), or, without one, from the server's installed zh dictionaries (longest match, the first reading); a
+character left unread is 422 `speech_no_reading`. The syllables get their citation tones from the reading (a syllable
+without a mark is the neutral tone 5), then their spoken tones by the rules of `tones/README.md` with the text as one
+word (`tones/sandhi.json`: the same function the web's tone card uses). Each syllable becomes misaki's
+paddlespeech-style initial and final (`ZH_MAP`, zero initials `y`/`w`, `ü` after `j`/`q`/`x`/`n`/`l`, the apical
+finals `ii` after `z`/`c`/`s` and `iii` after `zh`/`ch`/`sh`/`r`, erhua `R`), followed by the spoken tone digit.
+Punctuation maps `。`→`.`, `，`/`、`→`,`, `？`→`?`, `！`→`!`; any other symbol is 422 `speech_no_reading`.
+`zh-g2p.json` `source` names the misaki file the map is copied from.
+
+## Model input, guard and audio (`kokoro.json`)
+
+Token ids are the characters of the phoneme string looked up in the pack's `tokenizer.json` `model.vocab`, wrapped in
+the pad id 0 on both sides; a character not in the vocab is dropped and counted (logged as a count, never the
+character). The style vector is row `min(n, 509)` of the voice file (510 rows of 256 little-endian float32), where
+`n` is the number of ids without the two pads. Speed is 1.
+
+The quality guard looks at the samples of one synthesis: all non-finite, more than 1 % non-finite, or (over the finite
+samples) an RMS below 1e-4 is a failure; then the server retries once with `.` appended to the phonemes. A second
+failure is 502 `speech_failed`, and the client falls through to its next source. Up to 1 % non-finite samples are
+set to 0. Leading and trailing silence (|x| ≤ 0.001) is trimmed to at most 50 ms (1,200 samples at 24 kHz).
+
+A clip is WAV, 16-bit PCM, mono, 24,000 Hz. A sample is clamped to [-1, 1], multiplied by 32767 and rounded to the
+nearest integer (ties away from zero).
+
+## The clip cache (`cache.json`)
+
+Clips are shared by everyone on the server. The key is `HMAC-SHA256(K, message)` in lowercase hex, where
+`K = HMAC-SHA256(QINQIN_SECRET, "qinqin-speech-cache-1")` (the label derivation of `server/internal/secretbox`,
+`Sealer.MAC`) and `message = "qinqin-speech-cache-1|<model sha256>|<voice sha256>|<speed>|<ids joined by ,>"` (the
+ids with the pads, speed as the shortest decimal). So identical speech is made once, and a key cannot be computed
+outside the server. A changed `QINQIN_SECRET` makes the old clips unreachable; they age out by the eviction below.
+
+A row is `{key, bytes, seconds, modelSha, voiceSha, createdAt, usedAt}`: **no text and no user**. Files live at
+`<data>/speech-cache/<key[:2]>/<key>.wav`. The cap is `QINQIN_SPEECH_CACHE_MB` (default 500 MB, decimal); after a new
+clip is stored the least recently used clips go (`usedAt` ascending, then `key` ascending) until the total is within
+the cap; a hit refreshes `usedAt`. The cache and the speech pack files are left out of backups: everything can be
+fetched or made again.
+
+**Accepted timing caveat.** A cached clip answers faster than a new one, so someone could learn that the same text was
+spoken before on this server. There is no hit header. The content is mostly dictionary words, and nothing ties a clip
+to a person.
+
+## Privacy
+
+The text is never in a URL, a log line, a metric or an error message. The request log prints method, path, status and
+time; speech errors log only codes, the language and the token count. The sidecar never receives a user id; its stderr
+is read, capped and logged only as a line count and error codes.
+
+## Packs and fetching (`fetch.json`, `manifest.json`)
+
+`kokoro-ja` and `kokoro-zh` are packs of type `speech`, format `kokoro-onnx-1`, that build no data package (clients
+download nothing). They are not uploadable: an administrator installs them from Server admin → Packs → **Available to
+install**, which makes the server fetch every file from a pinned recipe embedded in the binary (HTTPS URL at a commit
+or tag, exact size, SHA-256; archive members likewise), or with `qinqin packs fetch <id> --out <dir>` followed by
+`qinqin seed --packs <dir>` on a server without internet. Nothing is fetched without an administrator, and
+`QINQIN_PACK_FETCH=off` hides Available to install (403 `pack_fetch_disabled`). One fetch runs at a time (409
+`fetch_busy`); a failed download or check is 502 `pack_fetch_failed` in the progress state and leaves nothing behind.
+The pack type joins `packages/pack-types.json` together with the server's pack-type table (`speech` appended last,
+`languages: one`, `uploadable: false`, `package: null`).
+
+A pack's files are stored under `<data>/packs/speech/<id>/<version>/`. The manifest (`manifest.json` here) lists each
+file with its role: one `model`, two `voice` files (one `female`, one `male`), one `tokenizer`, for `ja` exactly the
+nine naist-jdic files as `g2p-dict`, and the `licence` files.
+
+## The sidecar (`engine.json`)
+
+Server-internal: the Go server talks to `qinqin-speech` over its stdin and stdout. Each frame is a u32 little-endian
+length, a JSON header of that length (at most 64 KiB), then an optional binary payload whose length the header states
+(at most 32 MiB). The sidecar opens no socket, reads only `ORT_DYLIB_PATH` from its environment, gets the pack's files
+as absolute paths in `load`, and answers every bad input with an error frame, never a panic. A protocol other than 1
+on `hello` hides the feature.
+
+## Changelog
+
+- Contract 164: the folder is new (`CHANGELOG.md`).

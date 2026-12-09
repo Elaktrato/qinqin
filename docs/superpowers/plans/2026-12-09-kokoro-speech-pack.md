@@ -102,7 +102,7 @@ Worktree `<wt>` = the executing session's worktree. The ledger (gitignored) is
 
 **Numbers at build time:**
 
-- ContractVersion: the next free one when A1 is built (`develop` is at **163**; #519 takes none).
+- ContractVersion: **164** (A1, 2026-12-09; `develop` was at 163; #519 takes none).
 - Migration: `ls server/internal/db/migrations | tail -1` + 1 (`develop`'s last is `121_offline_device_bytes.sql`, so
   probably `122`).
 - Record both in the ledger and in the CHANGELOG entry.
@@ -282,9 +282,10 @@ Alpine image.
   `http.ServeContent`. An evicted clip gives 404 `speech_clip_gone`, and the client asks again with POST. The web
   fetches clips with its token and plays them from object URLs, as it does recordings (`lib/audio/source.ts`).
   The browser's HTTP cache can reuse them; the service worker is not changed.
-- **The cache key** is HMAC-SHA256 under a key derived (HKDF, label `qinqin-speech-cache-1`) from the server's existing
-  secret, over `model sha256 | voice sha256 | speed | token ids`. So identical speech is made once for everyone, and a
-  key cannot be computed outside the server.
+- **The cache key** is HMAC-SHA256 under a key derived with `secretbox`'s label derivation (label
+  `qinqin-speech-cache-1`; A1 replaced the earlier HKDF wording) from `QINQIN_SECRET`, over
+  `model sha256 | voice sha256 | speed | token ids`. So identical speech is made once for everyone, and a key cannot
+  be computed outside the server.
   - Rows `speech_clips(key, bytes, seconds, model_sha, voice_sha, created_at, used_at)` hold **no text and no user
     id**. Files are stored at `<data>/speech-cache/<k[:2]>/<k>.wav`.
   - Cap: `QINQIN_SPEECH_CACHE_MB` (default 500); the least recently used clips go first.
@@ -412,8 +413,8 @@ Alpine image.
 ### D8. Contracts
 
 - A new folder `docs/contracts/speech/`.
-- `packages/pack-types.json` and `packages/manifest.json` get the `speech` type with `package: null`; no catalogue or
-  schema change.
+- `packages/pack-types.json` gets the `speech` type with `package: null` (in C1, with the server's table); the speech
+  pack manifest is `speech/manifest.json`; no catalogue or package schema change.
 - `audio/ai-voice.json` `order` gains `natural`.
 - `settings/workspace-settings.json` gains `naturalVoice`.
 - `auth/errors.json` gains the speech and fetch codes.
@@ -692,13 +693,19 @@ the B3 image is the gate.
 
 ### Task A1: Speech contracts
 
-**Files:**
+**Files (as built 2026-12-09; the corrections are marked "Corrected" below):**
 
 - Create `docs/contracts/speech/` with `README.md`, `api.json`, `order.json`, `ja-g2p.json`, `zh-g2p.json`,
-  `kokoro.json`, `cache.json`, `fetch.json` and `engine.json`.
-- Modify `docs/contracts/packages/pack-types.json`, `packages/manifest.json`, `packages/README.md`,
-  `audio/ai-voice.json` (`order`), `settings/workspace-settings.json`, `auth/errors.json`, `CHANGELOG.md`,
-  `server/internal/api/version.go`.
+  `kokoro.json`, `cache.json`, `fetch.json`, `engine.json` and `manifest.json` (the speech pack manifest).
+- Create `apps/web/tests/repo/speechContracts.test.ts`: it parses every speech fixture and works the derived values
+  out again, so no fixture can drift before its owners' tests exist (`contractsDocs.test.ts` needs every fixture named
+  by a test).
+- Modify `audio/ai-voice.json` (`order.natural`), `settings/workspace-settings.json` and `settings/README.md`,
+  `auth/errors.json`, `CHANGELOG.md`, `README.md`, `overview.md` (read order), `version/version.json`,
+  `server/internal/api/version.go`, `docs/wiki/API-Errors.md` (generated). The nine new error codes also need the
+  web's `lib/api/apiErrors.ts`, `lib/i18n/messages/{en,de,ja,notes}.json` and `docs/i18n/{de,ja}/REVIEW.md`
+  (drafts, reviewed with D2's strings), because `apiErrors.test.ts` requires a text for every catalogue code.
+- Not modified in A1: `packages/pack-types.json`, `packages/manifest.json` and `packages/README.md` (moved to C1).
 
 - [ ] `api.json`: the three routes of D3, with valid and invalid requests and answers:
   - both or neither of `text`/`entryId` → 400 `bad_request`;
@@ -714,18 +721,28 @@ the B3 image is the gate.
   skipped); natural failing (falls to device audio); `es`; `naturalVoice: off`.
 - [ ] `ja-g2p.json`: the cases `{text, reading?, njd: [...], phonemes}`.
   - From the spike: 学校 → `ɡaʔkoː`, 先生 → `seɴseː`, ありがとうございます → `aɾʲiɡatoː ɡoʣaimasɨ`,
-    今日はいい天気ですね。 → `kʲoː βa ii teŋkʲi desɨ ne.`, 日本語を勉強しています。 → `ɲihoŋɡo o beŋkʲoː ɕite imasɨ.`.
-  - Edge cases with NJD from S1's build: ん before m/p/b, k/g and n, and at the end; っ; ー; 「」 and （）; ASCII inside;
-    ファイル and ヴァイオリン; devoicing marks `’` dropped; 二〇二六年.
-  - Reading-path cases: 今日 with `きょう` and with `こんにち` (derived and recorded).
-- [ ] `zh-g2p.json`: `{hanzi, pinyin, tokens}`.
+    今日はいい天気ですね。 → `kʲoː βa ii teŋkʲi desɨ ne.`, 日本語を勉強しています。 → `ɲihoŋɡo o beŋkʲoː ɕi te i masɨ.`
+    (**Corrected:** the spike's `ɕite imasɨ` came from misaki's `ja_words.txt` grouping, which this plan leaves out;
+    the fixture records S1's ungrouped output).
+  - Edge cases with NJD from S1's build: ん before p/b, k/g, n, ʥ and ɲ, and at the end; っ; ー; `、？！`;
+    full-width Latin and half-width katakana; devoicing marks `’` dropped; 一日中; 二〇二六年.
+  - Reading-path cases: 今日は with `きょうは` (path text) and with `きょう` (path reading).
+  - **Still open:** ん before m, 「」 and （）, half-width ASCII inside a sentence, ファイル and ヴァイオリン, and 今日
+    with `こんにち`. S1 recorded no NJD for them, and running the S1 prototype's `njd` in its container was refused by
+    the worktree guard of the A1 session. The coordinator runs it; B1, which records NJD for `tests/njd.rs` anyway,
+    adds these cases to `ja-g2p.json`.
+- [ ] `zh-g2p.json`: `{hanzi, pinyin, numbered, citation, spoken, tokens}` (`numbered`: the syllables as the front
+  end splits them, so the web test can rebuild them for `spokenTones`).
   - The spike's sentences from `zh_run.log`: 学校 `ㄒ月2ㄒ要4`, 老师 `ㄌㄠ3ㄕ十1`, 谢谢 `ㄒㄝ4ㄒㄝ5` (neutral from the
     reading), 今天天气很好。, 我在学习中文。.
   - Third-tone sandhi (你好, 很好, 展览馆), 一 (一个, 一天, 第一), 不 (不是, 不好).
   - Neutral tone, erhua (`huàr`), ü (`lǜ`, `nǚ`), an apostrophe (`Xī'ān`), zero initials, punctuation.
 
   Spoken tones must equal `tones/sandhi.json`'s `spoken` for every case both files share. `ZH_MAP` and the
-  initial/final rules come from misaki `zh_frontend.py` at a pinned commit, which A1 records.
+  initial/final rules come from misaki `zh_frontend.py` at a pinned commit. **Corrected:** A1 could not record the
+  commit (`source.commit` is `""`). There is no local copy, and looking it up is a download outside the approved set.
+  The map in the fixture is S1's, which reproduces the spike's tokens. C5 pins the commit (with an approved lookup)
+  before it ports the map, and its test refuses an empty commit.
 - [ ] `kokoro.json`:
   - ids `[0, …, 0]`, with unknown characters dropped and reported;
   - style row = voice[`min(n, 509)`·256 … +256];
@@ -734,8 +751,10 @@ the B3 image is the gate.
     retry → `speech_failed`; ≤ 1 % non-finite → zeroed);
   - silence trim to 50 ms;
   - WAV header bytes for a 4-sample input.
-- [ ] `cache.json`: the key input (`qinqin-speech-cache-1|<model sha>|<voice sha>|<speed>|<ids joined by ,>`), HKDF
-  info, the row shape (no text, no user), and the eviction order.
+- [ ] `cache.json`: the key input (`qinqin-speech-cache-1|<model sha>|<voice sha>|<speed>|<ids joined by ,>`), the
+  key derivation, the row shape (no text, no user), and the eviction order. **Corrected:** the key comes from
+  `secretbox`'s existing label derivation (`Sealer.MAC`: HMAC-SHA256 under HMAC-SHA256(secret, label)), not a new
+  HKDF, so the cache adds no new primitive. Without a usable `QINQIN_SECRET` the natural voice is unavailable.
 - [ ] `fetch.json`:
   - the recipe shape;
   - `GET /api/admin/packs/available` → `{enabled, packs: [{id, type, language, name, version, bytes, license,
@@ -754,16 +773,20 @@ the B3 image is the gate.
     threads}`; `njd {text}` → `{lines}`; `synth {voice, ids, speed}` → header `{samples, nonFinite}` + f32 LE
     payload; `unload`; error frames `{error: code, message}`;
   - valid and invalid frames.
-- [ ] `packages/`: `speech` appended to `pack-types.json` (`one`, `uploadable: false`, `package: null`), plus a valid
-  speech manifest and invalid ones in `manifest.json` (an unknown role, no model, two models, `es`, `g2p-dict` on zh,
-  a voice without `voice`). The README's pack-type list.
-- [ ] `ai-voice.json` `order`: `natural` after the AI voice, with its condition. `workspace-settings.json`:
+- [ ] Speech manifests: a valid one per language and invalid ones (an unknown role, no model, two models, `es`,
+  `g2p-dict` on zh, a voice without `voice`, and more). **Corrected:** they live in `speech/manifest.json`.
+  `packages/manifest.json` describes the manifest inside a data package zip, which `datapkg`'s contract test decodes,
+  and a speech pack builds no package. The `speech` row of `packages/pack-types.json` and the README's pack-type list
+  move to C1. The Go `TestTableMatchesTheContract` compares that fixture row by row with `pack.All`, and a `pack.All`
+  row needs C1's registry table and handler.
+- [ ] `ai-voice.json` `order`: `natural` after the AI voice, with its condition. This is `order.natural` with its own
+  cases, because the web's `aiVoice.test.ts` runs `order.cases` against today's player; E3 folds them in. `workspace-settings.json`:
   `naturalVoice` (`female` default, `male`, `off`). Errors: `speech_unavailable` 404, `speech_no_reading` 422,
   `speech_too_long` 413, `speech_busy` 503, `speech_failed` 502, `speech_clip_gone` 404, `fetch_busy` 409,
   `pack_fetch_disabled` 403, `pack_fetch_failed` 502.
-- [ ] CHANGELOG "## Natural voice: speech packs synthesized on the server (contract N)"; bump `ContractVersion`.
-- [ ] Keep CI green: the pack-type tests (Go `pack` contract test, web `packTypes.contract.test.ts`) learn `speech` in
-  this commit.
+- [ ] CHANGELOG "## Natural voice: speech packs synthesized on the server (contract 164)"; bump `ContractVersion`
+  to 164.
+- [ ] Keep CI green. With the pack type moved to C1, the pack-type tests stay unchanged in A1.
 - [ ] Commit `docs(contracts): natural voice (server speech), speech packs and fetching`.
 - [ ] Acceptance: the fixtures parse, `handlers_version_test.go` passes, and `gen-api-docs --check` exits 0.
 
@@ -864,7 +887,12 @@ the B3 image is the gate.
   - The server setting `speech_enabled` goes wherever the other admin server settings live (checked at build time;
     no new table if one exists).
   - Both tables are marked `ExportSkip` (no personal data).
-- [ ] Manifest validation, test-first from `packages/manifest.json`:
+- [ ] The pack type (moved here from A1): append `speech` to `docs/contracts/packages/pack-types.json` (`one`,
+  `uploadable: false`, `package: null`) and to `pack.All`, with the web's `PACK_TYPE_LABELS`/`TYPE_ORDER` and their
+  strings, and the pack-type list in `packages/README.md`, in one commit (Go `TestTableMatchesTheContract`, web
+  `packTypes.contract.test.ts`).
+- [ ] Manifest validation, test-first from `docs/contracts/speech/manifest.json` (not `packages/manifest.json`, which
+  is the data-package manifest):
   - exactly one `model`, two `voice` files (female, male) and one `tokenizer`;
   - `g2p-dict` only for ja, and then exactly the nine names;
   - `language` ja or zh;
@@ -1001,8 +1029,8 @@ the B3 image is the gate.
      manager's `synth`, then the guard with one retry (`.` appended), then trim, WAV, write `.tmp` and rename, insert
      the row, evict the least recently used above the cap.
   7. Concurrent misses for the same key share one synthesis (singleflight).
-- [ ] The HMAC key is derived with HKDF from the server's existing secret material (the same root the secretbox
-  uses), label `qinqin-speech-cache-1`. It is never written or logged.
+- [ ] The HMAC key is `secretbox`'s `Sealer.MAC("qinqin-speech-cache-1", message)` (`speech/cache.json`; the same
+  root the secretbox uses). It is never written or logged.
 - [ ] Privacy: the service logs only `lang`, the token count, the duration and error codes. A test captures the log
   output of a full POST (through the API test server) with the text `PRIVACY-MARKER-語` and asserts the marker is
   absent; the same check covers the sidecar's stderr path.

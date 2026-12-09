@@ -50,7 +50,23 @@
    {"name": "nothing at all", "input": {"clips": false, "text": true, "ai": false, "online": true, "cooling": false, "deviceSetting": false, "deviceVoice": true, "readAloud": false}, "expect": []},
    {"name": "read aloud: the AI voice, then the device voice even with the fallback off", "input": {"clips": false, "text": true, "ai": true, "online": true, "cooling": false, "deviceSetting": false, "deviceVoice": true, "readAloud": true}, "expect": ["ai", "device"]},
    {"name": "read aloud offline: the device voice", "input": {"clips": false, "text": true, "ai": true, "online": false, "cooling": false, "deviceSetting": false, "deviceVoice": true, "readAloud": true}, "expect": ["device"]}
-  ]
+  ],
+  "natural": {
+   "_doc": "The server's natural voice (speech/README.md), a step after ai and before device. natural: GET /api/speech enabled with the play's language listed, the workspace setting naturalVoice not off, text to speak. It also needs the device online and naturalCooling false (no cool-down after a natural-voice failure: Retry-After of a 429 or 503, else cooldownMs). Read aloud uses it too. The cases are the rule above with the natural step added; the web learns them in task E3 (lib/audio/player.ts, voice.ts) and then folds them into cases. speech/order.json holds Say it's model sources.",
+   "after": "ai",
+   "before": "device",
+   "cases": [
+    {"name": "no recording, no AI voice: the natural voice, then the device voice", "input": {"clips": false, "text": true, "ai": false, "natural": true, "online": true, "cooling": false, "naturalCooling": false, "deviceSetting": true, "deviceVoice": true, "readAloud": false}, "expect": ["natural", "device"]},
+    {"name": "a recording, the AI voice and the natural voice: in that order", "input": {"clips": true, "text": true, "ai": true, "natural": true, "online": true, "cooling": false, "naturalCooling": false, "deviceSetting": true, "deviceVoice": true, "readAloud": false}, "expect": ["clip", "ai", "natural", "device"]},
+    {"name": "offline: no natural voice", "input": {"clips": false, "text": true, "ai": false, "natural": true, "online": false, "cooling": false, "naturalCooling": false, "deviceSetting": true, "deviceVoice": true, "readAloud": false}, "expect": ["device"]},
+    {"name": "the natural voice cooling down after a failure", "input": {"clips": false, "text": true, "ai": false, "natural": true, "online": true, "cooling": false, "naturalCooling": true, "deviceSetting": true, "deviceVoice": true, "readAloud": false}, "expect": ["device"]},
+    {"name": "the AI voice cooling down does not stop the natural voice", "input": {"clips": false, "text": true, "ai": true, "natural": true, "online": true, "cooling": true, "naturalCooling": false, "deviceSetting": true, "deviceVoice": true, "readAloud": false}, "expect": ["natural", "device"]},
+    {"name": "the natural voice without a device voice", "input": {"clips": false, "text": true, "ai": false, "natural": true, "online": true, "cooling": false, "naturalCooling": false, "deviceSetting": true, "deviceVoice": false, "readAloud": false}, "expect": ["natural"]},
+    {"name": "naturalVoice off, no pack for the language, or switched off: as before", "input": {"clips": false, "text": true, "ai": false, "natural": false, "online": true, "cooling": false, "naturalCooling": false, "deviceSetting": true, "deviceVoice": true, "readAloud": false}, "expect": ["device"]},
+    {"name": "read aloud: the natural voice, then the device voice even with the fallback off", "input": {"clips": false, "text": true, "ai": false, "natural": true, "online": true, "cooling": false, "naturalCooling": false, "deviceSetting": false, "deviceVoice": true, "readAloud": true}, "expect": ["natural", "device"]},
+    {"name": "nothing to say: only a recording can sound", "input": {"clips": false, "text": false, "ai": true, "natural": true, "online": true, "cooling": false, "naturalCooling": false, "deviceSetting": true, "deviceVoice": true, "readAloud": false}, "expect": []}
+   ]
+  }
  },
  "settings": {
   "_doc": "The workspace-settings key aiVoice {enabled, provider, model, voice, speed}, member by member: enabled anything but true is false; provider, model, voice anything but a string is \"\" (provider \"\": none chosen; model or voice \"\": the provider's default), trimmed, at most 200 characters (longer reads as \"\"); speed a finite number snapped to the nearest step (ties to the slower), anything else 1. on = enabled and a provider chosen. patch: the merge patch of one member.",

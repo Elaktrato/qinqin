@@ -1,0 +1,122 @@
+{
+ "version": 1,
+ "rule": "speech/fetch",
+ "note": "Pinned pack fetching and the admin routes (README.md, Packs and fetching). recipe: the shape of one entry of server/internal/fetchpack/recipes.json (embedded in the binary; the real recipes are written in task C2 from the plan's Pinned upstream inputs). Every route here is for an administrator's own session: a non-administrator gets 403 forbidden, an access token 403 token_not_allowed. Go: server/internal/fetchpack (recipe test), server/internal/api (admin fetch and speech routes); web: the admin client contract test (task D3); the fixture is parsed by apps/web/tests/repo/speechContracts.test.ts.",
+ "recipe": {
+  "_doc": "url: HTTPS only, at a commit (Hugging Face resolve/<40 hex>/) or a release tag; bytes: the exact size, > 0; sha256: 64 lowercase hex, checked while streaming (the reader is capped at bytes + 1 first). archives: a .tar.gz whose members are extracted by exact name; every other member, a link, an absolute name or a .. segment is refused; a directory entry is skipped. licenceFiles: the names of the licence texts embedded in the binary (server/internal/fetchpack/licences/), copied into the pack. roles: model, voice (with voice female|male), tokenizer, g2p-dict, licence.",
+  "keys": ["id", "type", "language", "name", "version", "license", "attribution", "notice", "files", "archives", "licenceFiles"],
+  "fileKeys": ["name", "role", "url", "bytes", "sha256"],
+  "memberKeys": ["member", "name", "role", "bytes", "sha256"],
+  "urlPatterns": [
+   "^https://huggingface\\.co/onnx-community/Kokoro-82M-v1\\.0-ONNX/resolve/[0-9a-f]{40}/",
+   "^https://huggingface\\.co/onnx-community/Kokoro-82M-v1\\.1-zh-ONNX/resolve/[0-9a-f]{40}/",
+   "^https://github\\.com/jpreprocess/jpreprocess/releases/download/v0\\.17\\.0/"
+  ],
+  "forbiddenInUrls": ["sherpa", "espeak"],
+  "valid": [
+   {
+    "id": "kokoro-zh", "type": "speech", "language": "zh", "name": "Kokoro Chinese voice", "version": "1.1-zh-6cc0f0d2",
+    "license": "Apache-2.0", "attribution": "Kokoro-82M v1.1-zh by hexgrad (ONNX: onnx-community); Chinese data by LongMaoData",
+    "notice": "",
+    "files": [
+     {"name": "model_quantized.onnx", "role": "model", "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3/onnx/model_quantized.onnx", "bytes": 127356597, "sha256": "a39469be791eeaa3089c1ed5e58b8731d1f2462ea0e7dae2bc44388e58f973d8"},
+     {"name": "zf_001.bin", "role": "voice", "voice": "female", "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3/voices/zf_001.bin", "bytes": 522240, "sha256": "0a89ec12bb93fb9c74077924daf02568baad64e1f869389f5aaee01a386035f8"},
+     {"name": "zm_010.bin", "role": "voice", "voice": "male", "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3/voices/zm_010.bin", "bytes": 522240, "sha256": "73b088f7e0dc47adca4d6a642ee68843df90ff56ec2800c29d96609989d6de0a"},
+     {"name": "tokenizer.json", "role": "tokenizer", "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3/tokenizer.json", "bytes": 4944, "sha256": "5715a60b09d5e4b9074435d68c6ccd5675b9d48b220e109fdea3cda681e23d15"}
+    ],
+    "archives": [],
+    "licenceFiles": ["APACHE-2.0.txt", "KOKORO-ATTRIBUTION.md"]
+   },
+   {
+    "id": "kokoro-ja", "type": "speech", "language": "ja", "name": "Kokoro Japanese voice", "version": "1.0-1939ad2a",
+    "license": "Apache-2.0 AND BSD-3-Clause", "attribution": "Kokoro-82M v1.0 by hexgrad (ONNX: onnx-community); naist-jdic (NAIST) via jpreprocess",
+    "notice": "",
+    "files": [
+     {"name": "model_quantized.onnx", "role": "model", "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/onnx/model_quantized.onnx", "bytes": 92361116, "sha256": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478"},
+     {"name": "jf_alpha.bin", "role": "voice", "voice": "female", "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/jf_alpha.bin", "bytes": 522240, "sha256": "56b479360aad9f367aeb8cef908f9201cf48b4555e488c5f4590c9dfcd978bb6"},
+     {"name": "jm_kumo.bin", "role": "voice", "voice": "male", "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/jm_kumo.bin", "bytes": 522240, "sha256": "09e959d239724c734d65661f06f14cdabcddfd476bfaaad905a937099ae9e64f"},
+     {"name": "tokenizer.json", "role": "tokenizer", "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/tokenizer.json", "bytes": 3497, "sha256": "77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34"}
+    ],
+    "archives": [
+     {
+      "url": "https://github.com/jpreprocess/jpreprocess/releases/download/v0.17.0/naist-jdic-jpreprocess.tar.gz", "bytes": 16484063, "sha256": "d4eeca55d17830325c8d837f12dd003c60d9ccc2ed89dabbbe6fb02c1e275a74",
+      "members": [
+       {"member": "naist-jdic/metadata.json", "name": "naist-jdic/metadata.json", "role": "g2p-dict", "bytes": 760, "sha256": "aafe076426ca4770b6ec895cd9a33100472c2e6b035ee662eec305e3a2256c36"},
+       {"member": "naist-jdic/char_def.bin", "name": "naist-jdic/char_def.bin", "role": "g2p-dict", "bytes": 2360, "sha256": "ea2a920d9543b1cca9c55bff6f5b130b022e59eb6448d943fbf566c304f33d33"},
+       {"member": "naist-jdic/matrix.mtx", "name": "naist-jdic/matrix.mtx", "role": "g2p-dict", "bytes": 3792264, "sha256": "a64b58ac89b2ca21f3ae6c56ca772f8d4488cc636f47b821b4cca9c0c67c95d2"},
+       {"member": "naist-jdic/dict.trie", "name": "naist-jdic/dict.trie", "role": "g2p-dict", "bytes": 10582324, "sha256": "59ac0fe43bfaaa96ad3c08c6fb030b80196e51f50f40582563c47f17bb75f42b"},
+       {"member": "naist-jdic/dict.vals", "name": "naist-jdic/dict.vals", "role": "g2p-dict", "bytes": 7889020, "sha256": "cbc03894dc18ff492aef6785d5fa7abd0f6fe614092906b49df00a6fa34caf09"},
+       {"member": "naist-jdic/dict.valsidx", "name": "naist-jdic/dict.valsidx", "role": "g2p-dict", "bytes": 2710696, "sha256": "f071e5ae155326f8e8c3d7322ff897ebabe4d26dd119f826e54df52dcc32e5ab"},
+       {"member": "naist-jdic/unk.bin", "name": "naist-jdic/unk.bin", "role": "g2p-dict", "bytes": 2492, "sha256": "1ff6b44ab3145cd8ac731b9cb0500804feae5fa257aee8bc78a65a8dc80bb454"},
+       {"member": "naist-jdic/dict.wordsidx", "name": "naist-jdic/dict.wordsidx", "role": "g2p-dict", "bytes": 3155608, "sha256": "e6024e16879c7758daf960dc2c0e5733a6186c78cd26712eb7a55e4c3d70b240"},
+       {"member": "naist-jdic/dict.words", "name": "naist-jdic/dict.words", "role": "g2p-dict", "bytes": 16314738, "sha256": "2bdcb40c3e92c14544e83c14eef5dd119c01fadc21842e2520519a887b0040c2"}
+      ]
+     }
+    ],
+    "licenceFiles": ["APACHE-2.0.txt", "JPREPROCESS-LICENSE.txt", "NAIST-JDIC-NOTICE.txt", "KOKORO-ATTRIBUTION.md"]
+   }
+  ],
+  "invalid": [
+   {"name": "plain http", "change": {"files.0.url": "http://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3/onnx/model_quantized.onnx"}, "reason": "HTTPS only"},
+   {"name": "a branch instead of a commit", "change": {"files.0.url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/main/onnx/model_quantized.onnx"}, "reason": "pinned by a 40-hex commit"},
+   {"name": "an empty hash", "change": {"files.0.sha256": ""}, "reason": "64 lowercase hex; nothing installs while a value is empty"},
+   {"name": "a hash in upper case", "change": {"files.0.sha256": "A39469BE791EEAA3089C1ED5E58B8731D1F2462EA0E7DAE2BC44388E58F973D8"}, "reason": "64 lowercase hex"},
+   {"name": "size 0", "change": {"files.1.bytes": 0}, "reason": "bytes > 0"},
+   {"name": "a sherpa repack", "change": {"files.0.url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_1.tar.bz2"}, "reason": "not an allowed source; no sherpa or espeak"},
+   {"name": "a file name with a path", "change": {"files.2.name": "../zm_010.bin"}, "reason": "safe file names: no / except under naist-jdic/, no .."},
+   {"name": "a voice without voice", "change": {"files.1.voice": null}, "reason": "a voice file states female or male"},
+   {"name": "an unknown licence file", "change": {"licenceFiles": ["GPL-3.0.txt"]}, "reason": "licence files are the embedded texts"}
+  ]
+ },
+ "available": {
+  "route": "GET /api/admin/packs/available",
+  "_doc": "The recipes this server can fetch. enabled false (QINQIN_PACK_FETCH=off) lists nothing. bytes: the download size (files plus archives). installed: a pack of that id is installed; filesMissing: it is installed but its files are gone (a restored backup): reinstall. state: this pack's fetch (idle when none ran since the start).",
+  "keys": ["enabled", "packs"],
+  "packKeys": ["id", "type", "language", "name", "version", "bytes", "license", "attribution", "installed", "filesMissing", "state"],
+  "answers": [
+   {"name": "nothing installed yet", "answer": {"enabled": true, "packs": [
+    {"id": "kokoro-ja", "type": "speech", "language": "ja", "name": "Kokoro Japanese voice", "version": "1.0-1939ad2a", "bytes": 109893156, "license": "Apache-2.0 AND BSD-3-Clause", "attribution": "Kokoro-82M v1.0 by hexgrad (ONNX: onnx-community); naist-jdic (NAIST) via jpreprocess", "installed": false, "filesMissing": false, "state": "idle"},
+    {"id": "kokoro-zh", "type": "speech", "language": "zh", "name": "Kokoro Chinese voice", "version": "1.1-zh-6cc0f0d2", "bytes": 128406021, "license": "Apache-2.0", "attribution": "Kokoro-82M v1.1-zh by hexgrad (ONNX: onnx-community); Chinese data by LongMaoData", "installed": false, "filesMissing": false, "state": "idle"}
+   ]}},
+   {"name": "fetching switched off", "answer": {"enabled": false, "packs": []}}
+  ]
+ },
+ "start": {
+  "route": "POST /api/admin/packs/available/{id}",
+  "_doc": "Body {license}: the recipe's licence string exactly (the administrator ticks the licence box). 202 with the progress answer; the fetch runs in the background. Maintenance class deny.",
+  "cases": [
+   {"name": "starts", "body": {"license": "Apache-2.0"}, "id": "kokoro-zh", "status": 202, "answer": {"state": "fetching", "done": 0, "total": 128406021}},
+   {"name": "another licence string", "body": {"license": "Apache 2.0"}, "id": "kokoro-zh", "status": 409, "error": "licence_mismatch"},
+   {"name": "a fetch is already running", "body": {"license": "Apache-2.0 AND BSD-3-Clause"}, "id": "kokoro-ja", "status": 409, "error": "fetch_busy"},
+   {"name": "fetching is switched off", "body": {"license": "Apache-2.0"}, "id": "kokoro-zh", "status": 403, "error": "pack_fetch_disabled"},
+   {"name": "an id without a recipe", "body": {"license": "Apache-2.0"}, "id": "kokoro-es", "status": 404, "error": "not_found"},
+   {"name": "an unknown member", "body": {"license": "Apache-2.0", "url": "https://example.org/x.onnx"}, "id": "kokoro-zh", "status": 400, "error": "bad_request"}
+  ]
+ },
+ "progress": {
+  "route": "GET /api/admin/packs/available/{id}",
+  "_doc": "Kept in memory. state: idle, fetching (done/total bytes downloaded), verifying (the last hash and the archive members), installing (packs.Import), done, failed (error: a code; pack_fetch_failed for a download, size or hash failure, with nothing left behind). DELETE /api/admin/packs/available/{id} cancels a running fetch (204; the stage is removed and the state is idle); with none running it is 204 too.",
+  "states": ["idle", "fetching", "verifying", "installing", "done", "failed"],
+  "keys": ["state", "done", "total"],
+  "answers": [
+   {"name": "fetching", "answer": {"state": "fetching", "done": 52428800, "total": 128406021}},
+   {"name": "done", "answer": {"state": "done", "done": 128406021, "total": 128406021}},
+   {"name": "failed", "answer": {"state": "failed", "done": 1048576, "total": 128406021, "error": "pack_fetch_failed"}},
+   {"name": "never started", "answer": {"state": "idle", "done": 0, "total": 0}}
+  ]
+ },
+ "speech": {
+  "route": "GET /api/admin/speech, PUT /api/admin/speech",
+  "_doc": "The Speech section of Server admin. enabled: the switch Offer the natural voice (PUT {enabled} sets it and answers the same shape; default on). engine: the start-time detection, available false with reason (missing, failed, protocol) and the sidecar's hello when found. secret: the QINQIN_SECRET state (ok, missing, invalid); without ok the natural voice is off. languages: one row per language that has a recipe: installed, engine (available for this language), process (running or idle). cacheBytes: the clip cache's size. DELETE /api/admin/speech/cache empties the cache (204). PUT and DELETE are maintenance class deny.",
+  "keys": ["enabled", "engine", "secret", "languages", "cacheBytes"],
+  "languageKeys": ["lang", "installed", "engine", "process"],
+  "answers": [
+   {"name": "running", "answer": {"enabled": true, "engine": {"available": true, "reason": "", "protocol": 1, "ortVersion": "1.30.0", "jpreprocess": "0.17.0"}, "secret": "ok", "languages": [{"lang": "ja", "installed": true, "engine": true, "process": "running"}, {"lang": "zh", "installed": false, "engine": true, "process": "idle"}], "cacheBytes": 7340032}},
+   {"name": "a build without the engine", "answer": {"enabled": true, "engine": {"available": false, "reason": "missing", "protocol": 0, "ortVersion": "", "jpreprocess": ""}, "secret": "ok", "languages": [{"lang": "ja", "installed": false, "engine": false, "process": "idle"}, {"lang": "zh", "installed": false, "engine": false, "process": "idle"}], "cacheBytes": 0}}
+  ],
+  "put": [
+   {"name": "switch off", "body": {"enabled": false}, "status": 200},
+   {"name": "not a boolean", "body": {"enabled": "no"}, "status": 400, "error": "bad_request"}
+  ]
+ }
+}
