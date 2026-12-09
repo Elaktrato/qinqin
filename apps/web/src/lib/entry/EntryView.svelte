@@ -29,6 +29,7 @@
 	import { readAudioSettings } from '#lib/audio/settings.ts';
 	import PlayButton from '#lib/components/PlayButton.svelte';
 	import ShareButton from '#lib/entry/ShareButton.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
 	import { entryShareText } from '#lib/entry/shareText.ts';
 	import { viewPayload } from '#lib/events/eventPayloads.ts';
 	import { loadEntryExtras } from '#lib/entry/extras.ts';
@@ -597,6 +598,8 @@
 				{/if}
 			</div>
 			{#key entry.id}<EntryPicture entryId={entry.id} size={8} />{/key}
+			<!-- The entry's actions are icons with tooltips (owner request 2026-12-09): the + adds to a deck in the
+			     accent, the check marks it known (the accent when it is), then edit and share. -->
 			<div class="actions">
 				<AddToStudy
 					onadded={refreshDecks}
@@ -606,12 +609,12 @@
 					kind={entry.kind}
 				/>
 				{#if session.workspaces.current && app.auth.token}
-					<Button variant="plain" aria-pressed={known} busy={knownBusy} onclick={() => void toggleKnown()}>{t('entry.known.mark')}</Button>
+					<IconButton icon="check" label={t('entry.known.mark')} pressed={known} disabled={knownBusy} aria-busy={knownBusy} onclick={() => void toggleKnown()} />
 				{/if}
 				{#if !editing}
-					<Button variant="plain" href={`/entry/${entry.id}?edit=1`}>{t('entry.page.edit')}</Button>
+					<IconButton icon="edit" label={t('entry.page.edit')} href={`/entry/${entry.id}?edit=1`} />
 				{/if}
-				<ShareButton text={entryShareText(entry)} label={t('entry.page.shareLabel')} />
+				<ShareButton icon text={entryShareText(entry)} label={t('entry.page.shareLabel')} />
 			</div>
 			{#if knownError}<p class="example-error" role="alert">{knownError}</p>{/if}
 		</header>
