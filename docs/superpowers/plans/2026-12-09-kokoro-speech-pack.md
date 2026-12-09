@@ -1222,6 +1222,37 @@ B3 notes (2026-12-09):
   spaces); a `ZhReading` case with a fake lookup.
 - [ ] Commit `feat(speech): Japanese and Chinese front ends, Kokoro tokens, guard and WAV`.
 
+**As built (2026-12-09; corrections of the plan against the code):**
+
+- misaki is pinned at `d67010ea49951087bd93e86a24f48f877edb2425` (2025-03-18; owner-approved download of
+  `misaki/zh_frontend.py`): `zh-g2p.json` `source.commit`, `frontend.MisakiCommit`, the headers and `NOTICE`. The
+  fixture's `zhMap` was already misaki's map, key for key; no case changed. `LICENSING.md` gains one line: the folder
+  (except `sandhi.go`, qinqin's own MIT port of `toneSandhi.ts`) stays Apache-2.0.
+- **Corrected (pinyin):** `pinyin.ToNumbered("zhǎnlǎnguǎn")` split as `zhan lang uan`: the splitter accepted a bare
+  zero-initial `uan`. Pinyin writes such syllables with `y`/`w`, so the splitter now never takes a bare `i`/`u`/`ü`
+  syllable inside a run (a whole token still goes to `parse` as before); a case in `pinyin_test.go`.
+- `JaPhonemes(text, reading, njd)` as planned (no context; C6 closes over it). An NJD line whose surface holds a
+  comma is read back together; a line it cannot read is skipped.
+- `ZhPhonemes(hanzi, reading)`: the reading is split with `pinyin.ToNumbered` (its punctuation ignored) and aligned
+  one syllable per Han character; the text's `。，、？！.,?!` become tokens, any other non-Han symbol (and Latin) is
+  `ErrNoReading`. **Erhua** comes from the reading, not misaki's word lists: a neutral-tone `er` (CC-CEDICT's `r5`,
+  `ToNumbered`'s `er5`) after a syllable is `R` on it, on 儿 or as a syllable more than the characters (画 read
+  `huàr`); a full `er2` stays a syllable (女儿); `e` with erhua is `er` (misaki's `_eR → _er`); never across
+  punctuation. The syllabic nasals `n`/`m` map to ㄋ/ㄇ (pypinyin's finals in misaki); `ê`, `ng`, `yo` are
+  `ErrNoReading`. misaki's `/` word separator is not written (there is no segmenter; the fixture has none).
+- `ZhReading(hanzi, lookup ZhLookup)`, `ZhLookup func(forms []string) (map[string]string, error)`: one batched call
+  with every Han substring up to 8 characters, the answer the first pinyin reading (marked) of the best entry.
+  **Left for C6:** no existing lexicon function answers that (`lexicon.Store.Pinyin` is toneless and skips unread
+  characters), so C6 adds the query beside it, and must keep the text out of its error (`Pinyin`'s error quotes it).
+- `kokoro`: `ParseVocab(tokenizerJSON) (Vocab, error)` (the plan's `Vocab(...)`; `Vocab` is the type; every key one
+  character, ids 0–255, `$` = 0), `Tokens`, `CheckLength` (`ErrTooLong`, `speech_too_long`), `ParseVoice` and
+  `StyleRow`, `Guard` (a copy with ≤ 1 % non-finite zeroed) and `GuardWithRetry(func(retry bool))` (`ErrFailed`,
+  `speech_failed`), `TrimSilence` (silence compared in float32, so ±0.001 is silence), `WAV`.
+- Maintainer-only tests (skipped without the variables): `QQ_KOKORO_JA_TOKENIZER`/`QQ_KOKORO_ZH_TOKENIZER` (the
+  fixture subsets carry the real ids; every character the front ends write is in the real vocab, except `«`/`»`,
+  which the contract drops) and `QQ_MISAKI_ZH_FRONTEND` (the Go map is misaki's `ZH_MAP`). All passed on 2026-12-09
+  against S1's local copies.
+
 ### Task C6: The speech service: requests, cache, limits, privacy
 
 **Files:** create `server/internal/speech/{service.go,cache.go,limits.go,doc.go}` with tests.
