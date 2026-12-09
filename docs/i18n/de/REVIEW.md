@@ -1549,3 +1549,13 @@ reviewer run takes them together with the error texts and the pack-type strings 
 Stimme deines Geräts“ follow `settings.audio.deviceVoice`; `playing` repeats `settings.audio.ai.playing`;
 `sampleFailed` follows `settings.audio.ai.sampleFailed`. „Lizenz laut Angabe“ keeps the rule that a licence is only
 ever shown as stated.
+## Natural voice: Available to install and Server admin → Speech (2026-12-09, drafts, not yet reviewed)
+54 keys, added with task D3 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`: `packs.available.*` (the
+list „Zur Installation verfügbar“ in Server admin → Pakete, with the licence check, the download progress and its
+error texts), `packs.list.filesMissing`, `admin.home.tile.speech` „Sprachsynthese“ and `admin.speech.*` (the page with
+the switch „Natürliche Stimme anbieten“, the engine, `QINQIN_SECRET`, each language's state, the memory, CPU and
+cache notes and „Cache leeren“). **Drafts only: no reviewer run and no person yet.** The reviewer run takes them
+together with the D2 strings and the error texts above. Open: whether the tile should read „Sprachsynthese“ or
+„Natürliche Stimme“ like the page's heading; „Engine“ and „Clip-Cache“ are kept as admin terms; the state parts of a
+language (`admin.speech.lang.*`) are joined with „ · “, so they start lower case after the first. `packs.list.filesMissing`
+quotes `packs.available.title`; the two must match.

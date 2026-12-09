@@ -1526,3 +1526,13 @@ install" (task D3), whose Japanese name is not settled yet; the two must match.
 reviewer run takes them together with the error texts and the pack-type strings above. 「端末の音声」 follows
 `settings.audio.deviceVoice`; `playing` repeats `settings.audio.ai.playing`; `sampleFailed` follows
 `settings.audio.ai.sampleFailed`. 「記載されたライセンス」 keeps the rule that a licence is only ever shown as stated.
+## Natural voice: Available to install and Server admin → Speech (2026-12-09, drafts, not yet reviewed)
+54 keys, added with task D3 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`: `packs.available.*` (the
+list 「インストール可能」 in Server admin → パック, with the licence check, the download progress and its error texts),
+`packs.list.filesMissing`, `admin.home.tile.speech` 「音声合成」 and `admin.speech.*` (the page with the switch
+「自然な音声を提供する」, the engine, `QINQIN_SECRET`, each language's state, the memory, CPU and cache notes and
+「キャッシュを空にする」). **Drafts only: no reviewer run and no person yet.** The reviewer run takes them together with
+the D2 strings and the error texts above. Open: whether the tile should read 「音声合成」 or 「自然な音声」 like the
+page's heading; 「エンジン」 and 「クリップキャッシュ」 are kept as admin terms; the state parts of a language
+(`admin.speech.lang.*`) are joined with 「 · 」. `packs.list.filesMissing` quotes `packs.available.title`; the two must
+match.

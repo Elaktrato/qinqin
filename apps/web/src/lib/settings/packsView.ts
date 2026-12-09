@@ -3,6 +3,8 @@
 // nothing here says or hints that a licence was checked or is fine.
 
 import type { InstalledPack, PackType, StagedPack, StagedTheme } from '#lib/api/packs.ts';
+import type { FetchProgress } from '#lib/api/adminSpeech.ts';
+import { formatSize } from '#lib/admin/storageView.ts';
 import type { CatalogueRow } from '#lib/api/packages.ts';
 import type { UploadProgress } from '#lib/api/upload.ts';
 import { labelRecord, t, type MessageKey } from '#lib/i18n/index.ts';
@@ -111,6 +113,25 @@ export function progressText(p: UploadProgress): string {
 	const fmt = (n: number) => formatNumber(n / unit, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 	const args = { loaded: fmt(p.loaded), total: fmt(p.total), percent: Math.min(100, Math.floor((p.loaded / p.total) * 100)) };
 	return mb ? t('packs.progress.mb', args) : t('packs.progress.kb', args);
+}
+
+/**
+ * fetchProgressText words a running fetch of Available to install: "Downloading… 52 MB of 128 MB (40 %)", then
+ * checking the files, then installing (docs/contracts/speech/fetch.json progress). '' for a fetch that is not running.
+ */
+export function fetchProgressText(p: FetchProgress): string {
+	switch (p.state) {
+		case 'fetching': {
+			const percent = p.total > 0 ? Math.min(100, Math.floor((p.done / p.total) * 100)) : 0;
+			return t('packs.available.downloading', { done: formatSize(p.done), total: formatSize(p.total), percent });
+		}
+		case 'verifying':
+			return t('packs.available.verifying');
+		case 'installing':
+			return t('packs.available.installing');
+		default:
+			return '';
+	}
 }
 
 const UNINSTALL: Record<PackType, MessageKey> = {

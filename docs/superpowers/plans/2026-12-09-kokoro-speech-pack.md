@@ -1363,6 +1363,32 @@ section), `lib/api/admin*.ts` (+ a contract test against `fetch.json`), the i18n
   text.
 - [ ] Commit `feat(admin): install speech packs and switch the natural voice`.
 
+**As built (2026-12-09; corrections of the plan against the code):**
+
+- **Corrected (files):** the client is one new `lib/api/adminSpeech.ts` (`listAvailable`, `startFetch`,
+  `fetchProgress`, `waitForFetch`, `cancelFetch`, `getSpeechAdmin`, `putSpeechAdmin`, `clearSpeechCache`) with
+  `adminSpeech.contract.test.ts` against `fetch.json`. A malformed list reads as fetching off, so the old pack tests
+  (which answer unknown routes with `[]`) see no new status or alert.
+- **Corrected (component):** Available to install is its own `lib/settings/AvailablePacks.svelte` (+
+  `AvailablePacks.dom.test.ts`), placed in `PackManager.svelte` before "Upload a pack". It lists the packs from `GET
+  /api/admin/packs/available`, follows a fetch that is already running when the page opens, and polls the progress
+  once a second (`fetchProgressText` in `packsView.ts`). The licence check is the same switch and wording as the
+  upload's review, and it sends the licence exactly as shown. Errors are the codes' texts (`apiErrorText`).
+- **Files missing:** the flag comes from the available list (`filesMissing`), not from `GET /api/admin/packs`.
+  `PackManager` takes the list from `AvailablePacks` (`onlist`) and marks the speech pack in the installed list ("Files
+  missing: reinstall it from Available to install"); Available to install offers Reinstall.
+- **Corrected (section):** Speech is a new admin section `speech` (`lib/admin/sections.ts`: the tile "Speech" with
+  the `sound` icon in the Server group after AI; `AdminSettings.svelte`; the e2e route lists of `axe.spec.ts` and
+  `phone-width.spec.ts`), with `lib/admin/SpeechAdmin.svelte` and `speechView.ts` (+ `SpeechAdmin.dom.test.ts`).
+  The page also shows the engine found (protocol, ONNX Runtime, jpreprocess), why there is none (`missing` with the
+  `WITH_SPEECH=1` text, `failed`, `protocol`), `QINQIN_SECRET` missing or invalid, and a link row to Packs. The
+  switch reverts if the PUT fails. Empty cache uses the plain confirm sheet (the route needs no re-authentication).
+- **Corrected (D4 notes):** the server does not expose `QINQIN_SPEECH_IDLE` or `QINQIN_SPEECH_CACHE_MB` to the page,
+  so the notes give the defaults and name the variables ("about 400 MB … unloads after 10 minutes without use
+  (QINQIN_SPEECH_IDLE)", "up to 500 MB by default (QINQIN_SPEECH_CACHE_MB)"). They also say that the cache holds no
+  text and no account and is not backed up.
+- No screenshot here, for the same reason as D2 (F3).
+
 ---
 
 ## Phase E — integration into Say it (starts only after #519 is merged into `develop`)
