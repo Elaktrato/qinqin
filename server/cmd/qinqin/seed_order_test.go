@@ -16,12 +16,12 @@ import (
 // seedOrder is the seed order the owner pinned for #192: dictionaries first
 // (the other packs refer to their entries), then frequency, levels,
 // sentences, grammar, audio, components, strokes, lemma-rules, theme,
-// font and images (appended last by #216, so no other type moved), then course (appended by #221), origins (appended by #230) and pitch (appended by #182); within a type, path order. It is written out here on purpose, not
+// font and images (appended last by #216, so no other type moved), then course (appended by #221), origins (appended by #230), pitch (appended by #182) and speech (appended by the natural voice); within a type, path order. It is written out here on purpose, not
 // read from the pack-type table: a change of the table's order must fail
 // this test.
 var seedOrder = []string{
 	"dictionary", "frequency", "levels", "sentences", "grammar", "audio",
-	"components", "strokes", "lemma-rules", "theme", "font", "images", "course", "origins", "pitch",
+	"components", "strokes", "lemma-rules", "theme", "font", "images", "course", "origins", "pitch", "speech",
 }
 
 // writeOrderPack writes a pack directory root/dir from its files.
@@ -80,6 +80,20 @@ func TestSeedOrderIsPinned(t *testing.T) {
 		"manifest.json": manifest("order-pitch", "pitch", "ja", "pitch-tsv"),
 		"pitch.tsv":     "橋\tはし\t2\n",
 	})
+	speechFiles := map[string]string{"m.onnx": "model", "f.bin": "female", "m.bin": "male", "tokenizer.json": "{}"}
+	shaOf := func(body string) string { s := sha256.Sum256([]byte(body)); return hex.EncodeToString(s[:]) }
+	speech := map[string]string{
+		"manifest.json": `{"id":"order-speech","name":"order-speech","version":"1","type":"speech","language":"zh",
+			"license":"CC0-1.0","attribution":"Qinqin test fixtures","format":"kokoro-onnx-1","files":[
+			{"name":"m.onnx","role":"model","bytes":5,"sha256":"` + shaOf("model") + `"},
+			{"name":"f.bin","role":"voice","voice":"female","bytes":6,"sha256":"` + shaOf("female") + `"},
+			{"name":"m.bin","role":"voice","voice":"male","bytes":4,"sha256":"` + shaOf("male") + `"},
+			{"name":"tokenizer.json","role":"tokenizer","bytes":2,"sha256":"` + shaOf("{}") + `"}]}`,
+	}
+	for name, body := range speechFiles {
+		speech[name] = body
+	}
+	writeOrderPack(t, root, "0-speech", speech)
 	writeOrderPack(t, root, "b-theme", map[string]string{
 		"manifest.json": manifest("order-theme", "theme", "", "themes-json"),
 		"themes.json": `[{"id":"order-dark","name":"Order dark","scheme":"dark",
@@ -149,6 +163,7 @@ func TestSeedOrderIsPinned(t *testing.T) {
 		"order-course course",
 		"order-origins origins",
 		"order-pitch pitch",
+		"order-speech speech",
 	}
 	if !slices.Equal(got, want) {
 		t.Errorf("seed order\n%s\nwant\n%s\nfull output:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"), out.String())

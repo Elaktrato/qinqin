@@ -195,6 +195,13 @@ var typeChanges = map[string][]change{
 		{"a face name", replaceIn("faces.json", `"original":"Test Sans"`, `"original":"Test Sans Two"`),
 			`SELECT group_concat(original, '|') FROM font_slices WHERE pack_id = ?`, "Test Sans Two", false},
 	},
+	pack.TypeSpeech: {
+		{"language", both(setManifest("language", "zh"), withoutDict), registryColumn(pack.TypeSpeech, "language"), "zh", false},
+		{"a voice file", writeSpeechFile("jf_alpha.bin", "", "another female voice"), registryColumn(pack.TypeSpeech, "files"),
+			sha256Hex("another female voice"), true},
+		{"a licence file", writeSpeechFile("NOTICE", pack.RoleLicence, "A notice file.\n"), registryColumn(pack.TypeSpeech, "license_files"),
+			`["LICENSE","NOTICE"]`, false},
+	},
 }
 
 // Re-importing a changed pack stores the change, for every column of every
@@ -229,7 +236,8 @@ func TestReimportOfAChangedPackStoresTheChange(t *testing.T) {
 				sqlDB := dbtest.Open(t)
 				ctx := context.Background()
 				stores := t.TempDir()
-				opts := []packs.Option{packs.WithAudioStore(filepath.Join(stores, "audio")), packs.WithFontStore(filepath.Join(stores, "fonts"))}
+				opts := []packs.Option{packs.WithAudioStore(filepath.Join(stores, "audio")), packs.WithFontStore(filepath.Join(stores, "fonts")),
+					packs.WithSpeechStore(filepath.Join(stores, "speech"))}
 				if typ != pack.TypeDictionary {
 					if _, err := packs.Import(ctx, sqlDB, dictPack(t), opts...); err != nil {
 						t.Fatal(err)

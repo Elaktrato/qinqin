@@ -71,6 +71,10 @@ func ownFormat(format string) (Descriptor, bool) {
 // (what the licence leaves open, how a list was compiled). It is plain
 // text, paragraphs separated by a blank line, links written
 // [text](https://...) and no other markup; see ValidateNotice.
+//
+// Files lists every file of a speech pack with its role, size and hash
+// (docs/contracts/speech/manifest.json, validateSpeech); no other type may
+// state files.
 type Manifest struct {
 	ID          string   `json:"id"`
 	Name        string   `json:"name"`
@@ -82,6 +86,7 @@ type Manifest struct {
 	Attribution string   `json:"attribution"`
 	Notice      string   `json:"notice"`
 	Format      string   `json:"format"`
+	Files       []File   `json:"files,omitempty"`
 }
 
 // Validate reports whether m is a complete manifest: the identity,
@@ -114,6 +119,13 @@ func (m Manifest) Validate() error {
 	}
 	if err := m.validateLanguages(); err != nil {
 		return err
+	}
+	if m.Type == TypeSpeech {
+		if err := m.validateSpeech(); err != nil {
+			return err
+		}
+	} else if m.Files != nil {
+		return fmt.Errorf("manifest: files is for %s packs only; a %s pack states no files", TypeSpeech, m.Type)
 	}
 	if err := ValidateNotice(m.Notice); err != nil {
 		return fmt.Errorf("manifest: %w", err)

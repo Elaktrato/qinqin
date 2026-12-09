@@ -914,6 +914,25 @@ every earlier case.
 - [ ] `packs.Import`/`Uninstall`/`List`/`Find` know `speech` (no data package; `package: null`).
 - [ ] Commit `feat(speech): speech pack type, manifest and tables`.
 
+**As built (2026-12-09; corrections of the plan against the code):**
+
+- Migration `122_speech`. `speech_packs` follows the registry rule of record 0008: `id INTEGER PRIMARY KEY` plus the
+  unique `pack_id` (the plan's `id` alone would fail `TestEveryRegistryTableHasTheStandardColumns`), and one column
+  more, `files` (the manifest's file list as JSON: what the installed files are checked against, and what C4 loads).
+  `speech_clips` has exactly `cache.json`'s columns, `WITHOUT ROWID`, the key checked as 64 lowercase hex.
+- `speech_enabled` is a `server_meta` key (absent: off), like the shared-deck approval switch; no schema change.
+- **Corrected:** `ExportSkip` exists only in `auth.UserTable`, the registry of tables with a user column; neither table
+  has one, so neither is in it (a personal export never sees them). `speech_clips` is classified in
+  `storage.serverTables` (the storage report) and its `key` in the `atrest` inventory (`NotSecret`). Leaving packs
+  and cache out of the server backup stays with C7.
+- The import is a type package, `server/internal/speechpack` (record 0008, step 2): it checks every manifest file's
+  size and SHA-256 (no link followed), copies them into `<data>/packs/speech/<id>/<version>/` through a stage (nothing
+  is copied when an identical copy is there or the pack is that directory), writes the row with `UpsertRegistry`, and
+  removes the pack's other versions after the commit; the uninstall deletes the files. `packs.WithSpeechStore` (and
+  `packs.SpeechStore(dataDir)`) passes the store, as audio and fonts have theirs; seed, reseed and the admin
+  uninstall pass it. The manifest's `files` and their rules are in `server/internal/pack/manifest_speech.go`; only a
+  speech pack may state `files`.
+
 ### Task C2: `fetchpack`: recipes and the downloader [DOWNLOAD DL4, DL8 for pinning]
 
 **Files:** create `server/internal/fetchpack/{recipes.json,recipes.go,fetch.go,tar.go,stage.go,doc.go}` with tests, and
