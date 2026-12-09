@@ -118,6 +118,7 @@ Worktree `<wt>` = the executing session's worktree. The ledger (gitignored) is
    vulnerability scan finds no unfixed HIGH/CRITICAL issue. S1 measured **≈ 57.7 MB** in the published image (see S1
    results). **Scan gate (owner, 2026-12-09):** CI's `security.yml` scan of the image built in B3 decides. Any unfixed
    HIGH/CRITICAL finding keeps `WITH_SPEECH` default off until it is fixed. There is no local Trivy database update.
+   (Clarified for B3: B3 ships the default as `1`, and a finding in that scan switches it to `0` until fixed.)
 3. **Order on every platform:** clip → AI voice → server natural voice → Android device audio → none.
 
 The questions as they were put, with the recommendations the owner accepted:
@@ -890,20 +891,58 @@ B2 notes (2026-12-09):
 **Files:** modify `Dockerfile`, `scripts/dockerfile.test.mjs`, `.dockerignore`, `.gitignore`, `Makefile` (target
 `speech-engine`), `docs/wiki/Development.md` (the stages list).
 
-- [ ] The new stage `speech`: `FROM alpine:3.25@sha256:<the runtime's digest>` (option a, owner 2026-12-09), then
+- [x] The new stage `speech`: `FROM alpine:3.25@sha256:<the runtime's digest>` (option a, owner 2026-12-09), then
   `apk add --no-cache rust cargo onnxruntime-dev` (check `rustc --version` is 1.100.1), then
   `COPY speech-engine`, then `cargo build --locked --release`, then copy the binary to `/out/qinqin-speech`, plus
   `THIRD-PARTY.md` and the crate licences to `/out/licenses/`.
-- [ ] The final stage with `ARG WITH_SPEECH` (default per open question 2: on only once CI's `security.yml` scan of
-  this image shows no unfixed HIGH/CRITICAL; until then off): `apk add --no-cache onnxruntime`, the
-  binary copied to `/usr/libexec/qinqin/qinqin-speech`, and the licences to `/usr/share/licenses/qinqin-speech/`.
-  `WITH_SPEECH=0` installs neither.
-- [ ] `dockerfile.test.mjs`: the base pinned by digest (the same `alpine:3.25` digest as the runtime; no `rust:*`
+- [x] The final stage with `ARG WITH_SPEECH` (**default `1`**, open question 2 as the owner decided it: CI's
+  `security.yml` scan of this image is the gate, and a HIGH/CRITICAL finding there switches the default off until it is
+  fixed): `apk add --no-cache onnxruntime`, the binary copied to `/usr/libexec/qinqin/qinqin-speech`, and the licences
+  to `/usr/share/licenses/qinqin-speech/`. `WITH_SPEECH=0` installs neither.
+- [x] `dockerfile.test.mjs`: the base pinned by digest (the same `alpine:3.25` digest as the runtime; no `rust:*`
   image); `--locked`; `WITH_SPEECH` and its default; the Go build still
   `CGO_ENABLED=0`; no `download-binaries`; no `plugins/data-speech` copied.
-- [ ] Locally: build with `WITH_SPEECH=0` and with `WITH_SPEECH=1`. `docker run --rm --entrypoint /usr/libexec/qinqin/qinqin-speech <img> --version`
+- [x] Locally: build with `WITH_SPEECH=0` and with `WITH_SPEECH=1`. `docker run --rm --entrypoint /usr/libexec/qinqin/qinqin-speech <img> --version`
   prints the hello JSON. Record the size difference, which should equal S1's.
-- [ ] Commit `build(docker): optional speech engine (qinqin-speech + Alpine onnxruntime)`.
+- [x] Commit `build(docker): optional speech engine (qinqin-speech + Alpine onnxruntime)`.
+
+B3 notes (2026-12-09):
+
+- **Default and scan gate.** `WITH_SPEECH=1` in both the `speech` stage (`0` skips the Rust build; `/out` stays
+  empty) and the runtime. `security.yml` builds the scanned image without `--build-arg WITH_SPEECH`, so it scans the
+  default; its header comment says so and `dockerfile.test.mjs` asserts it. The server's default
+  `QINQIN_SPEECH_ENGINE` (C4) was already `/usr/libexec/qinqin/qinqin-speech`; the test pins the match.
+- **Local builds** (the `node`/`golang` bases are not local, so not the whole image): the `speech` stage on its own
+  (`--target speech`, from the stage text), then a throwaway runtime of only the pinned `alpine:3.25` plus the
+  Dockerfile's speech `RUN` verbatim (no `apk upgrade`, no Tesseract). `qinqin-speech --version` in it prints
+  `{"type":"hello","protocol":1,"ortVersion":"1.30.0","jpreprocess":"0.17.0"}`. Sizes: plain `alpine:3.25` 8,460,337 B;
+  `WITH_SPEECH=0` 8,460,337 B (nothing installed, no `/usr/libexec/qinqin`); `WITH_SPEECH=1` 77,216,877 B, so
+  **+68.76 MB** over plain Alpine (S1: +68.6 MB; the extra ≈ 0.2 MB is the licence texts). In the published image
+  Tesseract already brings libgcc, libstdc++ and icu, so S1's ≈ 57.7 MB stands. The stage's cargo build took 1 min 19 s;
+  Alpine's `rust cargo onnxruntime-dev` download was most of the 24 minutes here (a slow mirror).
+- **Licence texts in the image** (`/usr/share/licenses/qinqin-speech/`): `LICENSE`, `THIRD-PARTY.md` (it prints every
+  crate's licence text, so the crate licences are not copied a second time) and `alpine/`:
+  - Alpine 3.25 has **no `-doc` package** for onnxruntime, abseil-cpp, protobuf or re2, and their `-dev` packages carry
+    no licence file (checked in the container). The only licence text Alpine ships here is `protoc --notices`
+    (protobuf's `protoc`, installed with onnxruntime): Abseil (Apache-2.0), **utf8_range (MIT, Yibo Cai and Google,
+    code inside libprotobuf)**, zlib, rules_cc and Bazel. The stage writes it to `alpine/protobuf-NOTICES.txt`.
+  - abseil-cpp: the Apache-2.0 text (`server/internal/fetchpack/licences/APACHE-2.0.txt`) as
+    `alpine/abseil-cpp-LICENSE.txt`.
+  - **Pending:** the `LICENSE` files of onnxruntime 1.30.0 (MIT), protobuf 31.1 and re2 2025.11.05 (BSD-3-Clause), to
+    be committed in `speech-engine/licences/alpine/` (README there). No local copy exists; this needs a download the
+    owner approves. Until then `node scripts/speech-third-party.mjs --check` exits 1 (`ALPINE_TEXTS`).
+- **Crates without a licence file** (B2's eight): `speech-third-party.mjs` takes committed texts from
+  `COMMITTED_TEXTS`. jpreprocess's `LICENSE` (`server/internal/fetchpack/licences/JPREPROCESS-LICENSE.txt`) covers
+  `jpreprocess`, `-core`, `-jpcommon`, `-njd`, `-window` and `jlabel` (repository `github.com/jpreprocess/jlabel`, the
+  same JPreprocess organisation; its `Cargo.toml` names no authors). A committed text stands in only for the SPDX
+  licence it was committed for. **Pending:** lindera's MIT text and copyright line for `lindera-dictionary` and
+  `lindera-segmenter` 7.0.0, as `speech-engine/licences/LINDERA-LICENSE.txt`; `--check` exits 1 until then. (The
+  only local Lindera text is the copy of lindera-dictionary **v3.0.7**'s MIT licence inside jpreprocess-dictionary's
+  `NOTICE.txt`, "Copyright (c) 2019 by the project authors."; not used, since it is not the 7.0.0 package's.)
+  `scripts/speech-third-party.test.mjs` pins the four pending files, like fetchpack's `pendingLicences`.
+- `speech-engine.yml` now also runs on changes to `server/internal/fetchpack/licences/**` (THIRD-PARTY.md prints the
+  jpreprocess text from there).
+- `docs/wiki/Development.md` said six stages; there were seven (`tessdata` was missing) and now eight.
 
 ---
 

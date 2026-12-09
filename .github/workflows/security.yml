@@ -8,7 +8,9 @@ name: security
 #   registry signatures and provenance (npm audit signatures), fail on high and critical advisories, check licences.
 # - gradle-wrapper: the committed gradle-wrapper.jar is an official Gradle release.
 # - image: the Docker image, built without the data downloads (WITH_AUDIO/IMAGES/KANJIVG=0: data, not software),
-#   scanned by Trivy (owner decision); HIGH and CRITICAL with a fix available fail.
+#   scanned by Trivy (owner decision); HIGH and CRITICAL with a fix available fail. It keeps the software defaults
+#   (Tesseract, and the speech engine with Alpine's onnxruntime, WITH_SPEECH=1): a finding there turns the WITH_SPEECH
+#   default off until it is fixed (owner, 2026-12-09).
 # Accepted findings live in .github/vulnerability-exceptions.json, each with a reason and a review date; past it the
 # check fails until someone looks again. Policy: docs/superpowers/plans/2026-12-01-327-supply-chain.md.
 # Pull requests get the read-only token and no secrets; nothing here writes anywhere.
