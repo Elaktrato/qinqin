@@ -39,6 +39,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Between cards there is no "Loading card…" flash: the next card is prepared while the current one shows, and the
   card options button stays in the top bar. A card that comes back adds one to the total ("3 / 21" instead of
   "3 / 20, 1 to repeat"), and the progress bar uses the same total.
+- **Android: "Webpage not available" on an offline start.** Opening the app without a connection could now and then
+  end on Chrome's "Webpage not available" page instead of your saved study data: the offline copy was not ready in
+  time for the very first page. The app now tries that page once more a second later, which opens it from the offline
+  copy; if that fails too, it shows its own screen with Retry and Change server, never Chrome's error page.
 - **Grammar practice ended on a bare "500 Internal Error" (#490).** A grammar lesson practice (and a grammar review)
   that ended on word-order exercises could break as it moved on, and the page showed SvelteKit's "500 / Internal
   Error" instead of the result. It now reaches the result. When a page does break, the app shows its own page,
@@ -55,6 +59,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Community, a group and its subpages, a challenge, Sharing and the study plan now use the same column width as the
   other pages, so their titles, rows and empty states line up with the rest. In the Design editor's preview, the
   menu bar sample is inset like the content above it.
+- **Android emulator job: Chromium's error page no longer passes as the app.** When the WebView showed "Webpage not
+  available … net::ERR_EMPTY_RESPONSE" (chrome-error://) instead of the app, the driver's start and render checks
+  took its text for the app, and the run showed several confusing step failures (among them "Cannot read properties
+  of undefined (reading 'getRegistrations')"). That step now fails once, saying the WebView showed Chromium's error
+  page instead of the app, not served by the service worker; the service worker probes answer on such a page.
 - **Courses: lessons open faster, with a loading state.** A lesson read its words' meanings twice (once for the
   unit, once more for the lesson) and asked the server again on every open; it now reads them once and keeps them, per
   workspace, for the session (until its dictionary settings change or the entry is edited), so a lesson opened again
