@@ -26,6 +26,7 @@
 	import { buildReverseFront } from './reverse';
 	import CardGlosses from './CardGlosses.svelte';
 	import type { ListeningSound, NoSound } from './listening';
+	import type { ModelAudio } from '#lib/speaking/modelSource.ts';
 	import {
 		DICTATION_SLOW,
 		checkDictation,
@@ -66,7 +67,7 @@
 		/** Skip for now: the card leaves this session, nothing is recorded, it stays due. */
 		onSkip?: () => void;
 		/** The word's audio pack clip, to compare a shadowing take with (Say it, #136). */
-		loadModel?: () => Promise<Blob | null>;
+		loadModel?: () => Promise<ModelAudio | null>;
 		/** The card's own workspace (the session's, #503): its dictionary order and hidden dictionaries; absent: the current one. */
 		workspaceId?: number | null;
 	}

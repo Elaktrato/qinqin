@@ -1527,3 +1527,46 @@ tools) with the page and its buttons („Zu meinen Decks hinzufügen“, „Dies
 only; no person has reviewed this string.** Applied:
 - OK from both, as drafted: „Alles aus dieser Stufe ist schon in deinen Decks.“ („Stufe“ as in „Diese Stufe lernen“;
   „schon“ fits the du tone).
+## Say it: the sound waves side by side (2026-12-08, #492)
+17 keys (`study.speaking.slide.*`: the button under the pitch lines, the two tabs, the track labels, the slider's name
+and value texts, Align and Play both, the announcement after Align), read by two native-German teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with the view described (model on top, the learner's take below and draggable,
+the existing „Vorlage abspielen“, „Deine Aufnahme abspielen“ beside the new buttons). **Agent reviews only; no person
+has reviewed these strings.** Applied:
+- Both: `group` „Vorlage und deine Aufnahme im Vergleich“ (the tracks are stacked, „nebeneinander“ means left and
+  right); `overlay` „Tonhöhen übereinander“ (plural, two lines); `hint` „Zieh deine Aufnahme nach links oder rechts …“
+  („zur Seite ziehen“ reads as pushing it out of the way); `even` „Gleichzeitig mit der Vorlage“ („Beginnt mit der
+  Vorlage“ is ambiguous); `aligned` „Bestmöglich ausgerichtet: {position}“ (the draft was stiff, with the wrong
+  preposition).
+- R2 only, taken: `open` „Schallwellen vergleichen“ and `modelWave` „Schallwelle der Vorlage“ (the standard word; R1
+  kept „Klangwelle“); `playBoth` „Beide zusammen abspielen“ (plain „Beide abspielen“ could mean one after the other;
+  the Japanese reviewers said the same, and English became „Play both together“); `later`/`earlier` with „Sekunden“
+  instead of „s“ (a screen reader may read „s“ as a letter; English now says „seconds“ too).
+- Not taken: R1's lower-case after the colon in `aligned` (the line is only announced, never shown).
+- `view`, `waves`, `pitch`, `model`, `take`, `position`, `align` OK from both, as drafted.
+## Say it: two voice-message waves instead of the pitch chart (2026-12-09, #492 rework)
+After the owner tried #519: the take and the model are now drawn as rounded bars (a messenger's voice message), one
+labelled row each or both on one row, with Play buttons under them; the pitch lines became a switch. **Drafted with
+the change; not reviewed yet (no agent or person).** Changed or new:
+- `take` „Deine Aufnahme“ → „Du“ (the row label beside „Vorlage“, as the old pitch legend „du“; capitalised at the start
+  of a row).
+- `overlay` „Tonhöhen übereinander“ → „Übereinander“ (a switch: both waves on one row); `pitch` „Tonhöhenlinien“ →
+  „Tonhöhe zeigen“ (a switch, off by default).
+- `playBoth` „Beide zusammen abspielen“ → „Beide zusammen“, in a group labelled `play` „Abspielen“ with `playModel`
+  „Vorlage“ and `playTake` „Deine Aufnahme“ (new; distinct from the round „Vorlage abspielen“ and „Deine Aufnahme
+  abspielen“ above).
+- New: `takeWave` „Schallwelle deiner Aufnahme“; `duration` „{seconds} s“ (shown) and `durationLong` „{seconds}
+  Sekunden“ (read out); `needsClip` „Zum Vergleichen der Wellen braucht es eine aufgenommene Vorlage. Die Stimme, die
+  hier vorliest, lässt sich nicht als Welle zeigen.“; `unreadable` „Die Aufnahme des Worts ließ sich nicht lesen,
+  deshalb siehst du nur deine Welle.“
+- `advice.compare` / `advice.practiceCompare`: „Linien“ → „Wellen“.
+- Removed: `slide.open`, `slide.view`, `slide.waves`, `lines.both`, `lines.yours`, `legend.model`, `legend.you` (the
+  collapsed button, the tabs and the pitch chart are gone).
+## Say it: the model's wave from a voice (2026-12-09, #519)
+Without a recording the voice that reads the word out is now the model's wave too (the AI voice's clip, or the device
+voice spoken into a file in the Android app), and its row label says which voice. **Drafted with the change; not
+reviewed yet (no agent or person).** New:
+- `slide.modelAi` „Vorlage · KI-Stimme“ (as `common.audio.aiVoice`); `slide.modelDevice` „Vorlage · Gerätestimme“
+  (shorter than `common.audio.deviceVoice` „Stimme des Geräts“: a row label beside the length, and in Overlay beside
+  „Du“ on one line). The middle dot as in the credit line („Urheber · Lizenz“).
+- `needsClip` unchanged: it now shows only for the browser's device voice, which still cannot be captured.

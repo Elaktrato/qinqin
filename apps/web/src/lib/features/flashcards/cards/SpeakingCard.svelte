@@ -16,6 +16,7 @@
 	import { existingApp } from '#lib/context/context.ts';
 	import CardGlosses from './CardGlosses.svelte';
 	import type { ListeningSound } from './listening';
+	import type { ModelAudio } from '#lib/speaking/modelSource.ts';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
 	import FaceWork from '../face/FaceWork.svelte';
@@ -34,7 +35,7 @@
 		/** Plays the model through the session's player. */
 		onPlay: () => void;
 		/** The model clip, to compare the take with. */
-		loadModel?: () => Promise<Blob | null>;
+		loadModel?: () => Promise<ModelAudio | null>;
 		accents?: readonly PitchAccentPattern[];
 		/** Keep my recordings is on for this person on this device. */
 		kept?: boolean;

@@ -22,6 +22,7 @@
 	import { existingApp } from '#lib/context/context.ts';
 	import CardGlosses from './CardGlosses.svelte';
 	import type { ListeningSound, NoSound } from './listening';
+	import type { ModelAudio } from '#lib/speaking/modelSource.ts';
 	import AnswerAids from '../face/AnswerAids.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
@@ -47,7 +48,7 @@
 		/** Plays the word (the session's player, so a newer sound stops it); `rate` 0.75 is Slower. */
 		onPlay: (rate?: number) => void;
 		/** The word's audio pack clip, to compare a shadowing take with (Say it, #136). */
-		loadModel?: () => Promise<Blob | null>;
+		loadModel?: () => Promise<ModelAudio | null>;
 		/** Skip for now: the card leaves this session, nothing is recorded, it stays due. */
 		onSkip?: () => void;
 		/** The words that sound the same (GET /api/entries/{id}/homophones); null while unknown or unavailable. */

@@ -115,7 +115,7 @@
 		sound={current.listening.sound}
 		noSound={current.listening.noSound}
 		onPlay={(rate) => ctl.playCurrent(rate)}
-		loadModel={current.listening.sound === 'clip' ? ctl.speakingModel(current.listening.audio) : undefined}
+		loadModel={current.listening.sound === 'none' ? undefined : ctl.speakingModel(current.listening.audio)}
 		onSkip={ctl.viewing === null && !current.item.virtual ? () => void ctl.skipListening(current.item) : undefined}
 		homophones={ctl.homophones[String(current.entry.id)] ?? null}
 	/>
@@ -133,7 +133,7 @@
 		noSound={current.dictation.noSound}
 		settings={ctl.dictationSettings}
 		onPlay={(rate) => ctl.playCurrent(rate)}
-		loadModel={current.dictation.sound === 'clip' ? ctl.speakingModel(current.dictation.audio) : undefined}
+		loadModel={current.dictation.sound === 'none' ? undefined : ctl.speakingModel(current.dictation.audio)}
 		onSkip={ctl.viewing === null && !current.item.virtual ? () => void ctl.skipListening(current.item) : undefined}
 	/>
 {:else if current.item.kind === 'speaking' && current.speaking !== undefined}
@@ -147,7 +147,7 @@
 		onDone={onCardDone}
 		sound={spoken.sound}
 		onPlay={() => ctl.playCurrent()}
-		loadModel={spoken.sound === 'clip' ? ctl.speakingModel(spoken.audio) : undefined}
+		loadModel={spoken.sound === 'none' ? undefined : ctl.speakingModel(spoken.audio)}
 		accents={spoken.accents}
 		kept={session.recordings.on}
 		earlier={spoken.earlier}
