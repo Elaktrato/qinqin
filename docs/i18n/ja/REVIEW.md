@@ -1583,11 +1583,13 @@ reviewed yet (no agent or person).** New:
   length, and in Overlay beside 「自分」 on one line); `slide.modelDevice` 「お手本・端末の音声」 (as
   `common.audio.deviceVoice`). The nakaguro joins the two as a compact label; a reviewer may prefer 「お手本（AI音声）」.
 - `needsClip` unchanged: it now shows only for the browser's device voice, which still cannot be captured.
-## Natural voice: the model's wave in Say it (2026-12-10, drafts, not yet reviewed)
-2 keys, added with task E1 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`. **Drafts only: no reviewer run
-and no person yet.** The reviewer run takes them together with the other natural-voice strings above.
+## Natural voice: Say it and the play buttons (2026-12-10, drafts, not yet reviewed)
+3 keys, added with tasks E1 and E3 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`. **Drafts only: no
+reviewer run and no person yet.** The reviewer run takes them together with the other natural-voice strings above.
 - `study.speaking.slide.modelNatural` 「お手本・自然な音声」: the row label beside `slide.modelAi` and `slide.modelDevice`,
   naming the voice as Settings → Audio does (`settings.audio.natural.title` without 「（サーバー）」). The plan had
   「お手本・音声モデル」; the owner's review focus asks that the label name the natural voice.
 - `study.speaking.privacy.natural` 「お手本の自然な音声は、録音ではなくテキストから、あなたのサーバーで作られます。」: a
   second sentence of the privacy line, only while the model's wave is the natural voice.
+- `common.audio.naturalVoice` 「自然な音声」 (task E3): the tooltip of a play button that speaks with the natural voice,
+  beside `common.audio.aiVoice` 「AIの読み上げ音声」 and `common.audio.deviceVoice` 「端末の音声」.

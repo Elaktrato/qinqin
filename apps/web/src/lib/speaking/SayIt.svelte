@@ -96,12 +96,15 @@
 				const speakText = entryId === null ? text : listeningSpeakText({ written: text, language, readings });
 				// The natural voice reads a Chinese word with its pinyin (a sentence and a kana language: the text alone).
 				const reading = entryId === null || profileOf(language).kana ? undefined : naturalReading(readings);
+				// The natural voice when the session knows the server speaks the language (a play tries it in any case).
+				const natural = session?.naturalVoice.usable(language) ?? false;
 				const next: CardAudio = {
 					clips,
 					speakText,
 					lang: language,
 					deviceVoice: settings.deviceVoice,
 					...(ai ? { ai } : {}),
+					...(natural ? { natural } : {}),
 					...(reading ? { reading } : {})
 				};
 				const voice = clips.length === 0 && next.deviceVoice ? await voiceReady(language) : false;

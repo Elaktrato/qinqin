@@ -2319,6 +2319,7 @@
 	"common.audio.aiVoiceUnavailableDevice": "The AI voice is unavailable right now, so the device voice speaks instead.",
 	"common.audio.credit": "Audio: {credits}",
 	"common.audio.deviceVoice": "Device voice",
+	"common.audio.naturalVoice": "Natural voice",
 	"common.audio.play": "Play pronunciation",
 	"common.audio.playNamed": "Play pronunciation of {what}",
 	"common.choice.right": "{choice}, right answer",

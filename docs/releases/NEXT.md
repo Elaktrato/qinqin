@@ -11,7 +11,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   comes before the phone's own voice on Android too (recording → AI voice → natural voice → device voice), so the
   model sounds the same everywhere. Learners choose **Female**, **Male** or **Device voice only** in Settings → Sound
   and speaking, with a sample to play. It needs the connection to your server: offline your device's voice speaks as
-  before. Spanish stays on the device voice. Say it's model wave from the natural voice comes with #519.
+  before. Spanish stays on the device voice. It reads every play button that would otherwise use the device voice
+  (the entry page, the cards, read aloud); a play waits at most 4 seconds for the server, then the device voice speaks.
+  In Say it the natural voice is the model's sound wave too, labelled **Model · natural voice**, and Play the model
+  plays exactly that clip (one request serves both).
   - **Made on the server, not in the browser.** The browser only plays an ordinary audio file from your own server;
     no speech engine runs in the browser and the Content-Security-Policy is unchanged. The text to speak travels only
     in the request body, never in a URL or a log; the shared clip cache holds no text and no account.
@@ -157,7 +160,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Align snaps it to the analysis's best match as a start. The pitch lines are now a switch (**Show pitch**, off by
   default) instead of the main view. Without a recording the voice that reads the word out is the model's wave too
   (#519), labelled by voice: the **AI voice** when you switched it on (its clip is the one Play the model plays, not
-  fetched twice; while it is cooling down after a failure it is skipped), else the **device voice** in the Android
+  fetched twice; while it is cooling down after a failure it is skipped), else the server's **natural voice** where
+  your server offers it (the same: one clip for the wave and Play the model), else the **device voice** in the Android
   app, spoken into a short file on the phone and deleted as soon as it is read. In a browser the device voice cannot
   be captured: then only your wave shows, with a note that the comparison needs a recorded model. On the speaking cards and everywhere Say it appears (entry page,
   vocab answer, reader, grammar examples); everything stays on the device and nothing is kept beyond Keep my

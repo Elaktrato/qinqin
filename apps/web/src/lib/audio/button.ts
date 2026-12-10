@@ -38,12 +38,14 @@ export function creditLine(clips: AudioClip[]): string {
 /**
  * buttonState decides whether a play button exists at all. It is visible
  * with at least one clip, or with text to speak and either the AI voice on
- * (#301) or the device voice on with a voice for the language — never a
- * button that cannot make a sound.
+ * (#301), the server's natural voice known to speak the language now, or the
+ * device voice on with a voice for the language — never a button that cannot
+ * make a sound. The title names the first voice that will speak.
  */
 export function buttonState(i: ButtonInput): ButtonState {
 	if (i.clips.length > 0) return { visible: true, mode: 'clips', title: creditLine(i.clips) };
 	if (i.ai && !!i.speakText) return { visible: true, mode: 'voice', title: t('common.audio.aiVoice') };
+	if (i.natural && !!i.speakText) return { visible: true, mode: 'voice', title: t('common.audio.naturalVoice') };
 	const voice = i.deviceVoice && !!i.speakText && i.voiceAvailable;
 	return { visible: voice, mode: 'voice', title: t('common.audio.deviceVoice') };
 }
@@ -125,8 +127,9 @@ export function playLabel(what: string | undefined): string {
 
 /**
  * canSound says whether pressing play on a card would make a sound: a clip, or
- * text to speak with the AI voice on (#301) or the device voice switched on and
- * a voice for the language. `voices` defaults to the browser's.
+ * text to speak with the AI voice on (#301), the natural voice known to speak
+ * it, or the device voice switched on and a voice for the language. `voices`
+ * defaults to the browser's.
  */
 export function canSound(
 	audio: CardAudio | null | undefined,
@@ -135,5 +138,6 @@ export function canSound(
 	if (!audio) return false;
 	if (audio.clips.length > 0) return true;
 	if (audio.ai && audio.speakText !== '') return true;
+	if (audio.natural && audio.speakText !== '') return true;
 	return audio.deviceVoice && audio.speakText !== '' && hasDeviceVoice(audio.lang, voices);
 }

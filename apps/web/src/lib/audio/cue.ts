@@ -44,10 +44,10 @@ export function naturalRequest(audio: Pick<CardAudio, 'lang' | 'speakText' | 're
 }
 
 /**
- * cardAudio is the audio of a card's entry: its headword clips, with the AI voice (`ai`, #301) and the device-voice
- * fallback per the settings.
+ * cardAudio is the audio of a card's entry: its headword clips, with the AI voice (`ai`, #301), the natural voice
+ * (`natural`, known to speak the language now) and the device-voice fallback per the settings.
  */
-export function cardAudio(entry: Entry, res: AudioResolution | null | undefined, settings: AudioSettings, ai = false): CardAudio {
+export function cardAudio(entry: Entry, res: AudioResolution | null | undefined, settings: AudioSettings, ai = false, natural = false): CardAudio {
 	const reading = naturalReading(entry.readings);
 	return {
 		clips: headwordClips(res ?? null),
@@ -55,6 +55,7 @@ export function cardAudio(entry: Entry, res: AudioResolution | null | undefined,
 		lang: entry.language,
 		deviceVoice: settings.deviceVoice,
 		...(ai ? { ai } : {}),
+		...(natural ? { natural } : {}),
 		...(reading ? { reading } : {})
 	};
 }

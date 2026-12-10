@@ -73,9 +73,9 @@ is not a commitment.
   server speaks Japanese and Chinese with the Kokoro models in a speech sidecar, from packs an administrator installs
   from pinned sources; learners choose the voice in Settings → Sound and speaking, and it reads every play button that
   would otherwise use the device voice, on Android before the phone's own voice. The engine, the packs, the API, the
-  settings and the admin pages are built; Say it's model wave from the natural voice, with Play the model playing the
-  same clip, and the play buttons follow once #519 (Say it waveforms) is merged. Spanish stays on the device voice
-  (every Spanish front end is GPL espeak-ng).
+  settings, the admin pages, Say it's model wave from the natural voice (Play the model playing the same clip) and the
+  play buttons are built; the branch carries #519 (Say it waveforms) merged in until #519 lands in `develop`. Spanish
+  stays on the device voice (every Spanish front end is GPL espeak-ng).
 
 ### Maintenance
 

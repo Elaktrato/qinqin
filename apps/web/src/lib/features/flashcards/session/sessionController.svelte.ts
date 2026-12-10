@@ -470,7 +470,13 @@ export class StudySessionController {
 				? ((this.shownCard.listening ?? this.shownCard.dictation)?.audio ?? null)
 				: null
 			: this.shownCard !== null && hasWordAudio(this.shownCard.item)
-				? cardAudio(this.shownCard.entry, this.audioMap[String(this.shownCard.item.entryId)], this.audioSettings, this.#session.aiVoice.on && this.#app.offline.online)
+				? cardAudio(
+						this.shownCard.entry,
+						this.audioMap[String(this.shownCard.item.entryId)],
+						this.audioSettings,
+						this.#session.aiVoice.on && this.#app.offline.online,
+						this.#session.naturalVoice.usable(this.shownCard.entry.language)
+					)
 				: null
 	);
 	#listenedFor: string | null = null;
@@ -1274,8 +1280,14 @@ export class StudySessionController {
 			res = (await resolveAudio(session.caches.audio, [item.entryId]))[String(item.entryId)];
 		}
 		// The AI voice (#301) only online: offline it would only delay the device voice.
-		const audio = listeningAudio(entry, res, this.audioSettings, item.card?.reading, session.aiVoice.on && online);
-		const voice = audio.clips.length === 0 && audio.deviceVoice ? await voiceReady(audio.lang) : false;
+		const ai = session.aiVoice.on && online;
+		const voice = headwordClips(res ?? null).length === 0 && this.audioSettings.deviceVoice ? await voiceReady(entry.language) : false;
+		// Without a recording, the AI voice or a device voice, the card sounds only if the server's natural voice speaks
+		// its language: ask the server once per session (GET /api/speech) rather than hide the card's sound.
+		if (online && !ai && !voice && headwordClips(res ?? null).length === 0 && session.naturalVoice.mayTry(entry.language)) {
+			await session.naturalVoice.getSpeechStatus();
+		}
+		const audio = listeningAudio(entry, res, this.audioSettings, item.card?.reading, ai, session.naturalVoice.usable(entry.language));
 		const sound = listeningSound(audio, voice);
 		return { audio, sound, noSound: sound === 'none' ? { offline: !online, voiceOff: !this.audioSettings.deviceVoice } : null };
 	};

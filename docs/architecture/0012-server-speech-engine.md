@@ -4,9 +4,9 @@
 
 Accepted
 
-Touched by: #519. When #519 (Say it's waveforms) is merged, the Say it integration (the `natural` model source,
-Play the model playing the same clip, every play button) lands on top of this record; a merge that changes what this
-record names updates it.
+Touched by: #519. The Say it integration (the `natural` model source after the AI voice, Play the model playing the
+same clip, every play button and read aloud) is built on #519's merged code; a later change to #519 that changes what
+this record names updates it.
 
 ## Context
 

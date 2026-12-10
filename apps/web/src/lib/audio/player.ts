@@ -1,7 +1,7 @@
 import type { AudioClip } from '../api/audio';
 import { nativeSpeech, type NativeSpeech } from '../native/speech';
 import type { AiSpeech } from './aiVoice.svelte';
-import type { NaturalSpeech, SpeakRequest } from './naturalVoice.svelte';
+import { NATURAL_VOICE_WAIT_MS, type NaturalSpeech, type SpeakRequest } from './naturalVoice.svelte';
 
 /**
  * Which voices a speak may use (#301, docs/contracts/audio/ai-voice.json `order`): the AI voice first when `ai`, then
@@ -261,14 +261,17 @@ export function createPlayer(
 	}
 
 	// speakNatural asks the natural voice for its clip (the session's slots first) and plays it on the element; no clip
-	// (not offered, a refusal, offline: speak answers null and cools down itself) or one that cannot be played (a cool-
-	// down here) hands over to the device voice when allowed.
+	// (not offered, a refusal, offline: speak answers null and cools down itself), no clip within NATURAL_VOICE_WAIT_MS
+	// (the request goes on and fills the slots for the next play) or one that cannot be played (a cool-down here) hands
+	// over to the device voice when allowed.
 	function speakNatural(voice: NaturalSpeech, req: SpeakRequest, onEnd: (() => void) | undefined, rate: number, device: boolean): void {
 		cancel();
 		busy = true;
 		const mine = {};
 		current = mine;
 		voiceToken = mine;
+		// Until the clip came or the wait ran out; whichever is first decides, once.
+		let waiting = true;
 		const toDevice = (): void => {
 			if (voiceToken !== mine) return onEnd?.(); // stopped, or something newer plays
 			voiceToken = null;
@@ -276,7 +279,15 @@ export function createPlayer(
 			busy = false;
 			if (!device || !speakDevice(req.text ?? '', req.lang, onEnd, rate)) onEnd?.();
 		};
+		const timer = setTimeout(() => {
+			if (!waiting) return;
+			waiting = false;
+			toDevice();
+		}, NATURAL_VOICE_WAIT_MS);
 		void voice.speak(req).then((url) => {
+			if (!waiting) return; // too late: the device voice spoke (or the speak was stopped) already
+			waiting = false;
+			clearTimeout(timer);
 			if (voiceToken !== mine) return onEnd?.();
 			if (url === null) return toDevice();
 			return play([naturalClip(url)], rate).then(
@@ -306,8 +317,9 @@ export function createPlayer(
 			// After the AI voice: the natural voice when it may be asked now, else the device voice.
 			const next = (): Next => {
 				const voice = natural;
-				if (via.natural !== false && voice !== null && text.trim() !== '' && voice.mayTry(lang)) {
-					const req: SpeakRequest = { lang, text, ...(via.reading ? { reading: via.reading } : {}) };
+				const req: SpeakRequest = { lang, text, ...(via.reading ? { reading: via.reading } : {}) };
+				// A clip already played this session plays again from the slots, also offline.
+				if (via.natural !== false && voice !== null && text.trim() !== '' && (voice.mayTry(lang) || (voice.cached?.(req) ?? false))) {
 					return {
 						natural: true,
 						run: () => {

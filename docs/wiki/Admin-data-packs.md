@@ -100,7 +100,7 @@ At import the server keeps each pack's licence files: the files at the pack root
 
 ## The natural voice (speech packs)
 
-The **natural voice** is speech the server makes itself with the Kokoro voice models, so learners hear a voice where a word has no recording: the same voice on every device, also in browsers whose own voice cannot be recorded for Say it. Where the server offers it, it reads every play button that would otherwise use the device voice (never instead of a recording or the AI voice); the order on every platform, Android included, is recording → AI voice → natural voice → device voice. Say it's model wave from the natural voice comes with #519. It needs the speech engine (in the published image; [Deploying](Admin-deploying#the-natural-voice)) and one pack per language:
+The **natural voice** is speech the server makes itself with the Kokoro voice models, so learners hear a voice where a word has no recording: the same voice on every device, also in browsers whose own voice cannot be recorded for Say it. Where the server offers it, it reads every play button that would otherwise use the device voice (never instead of a recording or the AI voice); the order on every platform, Android included, is recording → AI voice → natural voice → device voice. In Say it its clip is also the model's sound wave, labelled "Model · natural voice", and Play the model plays that same clip. It needs the speech engine (in the published image; [Deploying](Admin-deploying#the-natural-voice)) and one pack per language:
 
 | Pack | Language | Voices | Download | On disk |
 |---|---|---|---|---|

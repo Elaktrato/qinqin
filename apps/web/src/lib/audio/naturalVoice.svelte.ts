@@ -25,6 +25,12 @@ import { readNaturalVoice, type NaturalVoiceChoice } from './settings';
 /** How long the natural voice is skipped after a failure (audio/ai-voice.json limits.cooldownMs; a 429 or 503: its Retry-After instead). */
 export const NATURAL_VOICE_COOLDOWN_MS = 60_000;
 
+/**
+ * How long a play waits for a natural-voice clip before the device voice speaks instead (plan task E3). The request
+ * goes on: its clip lands in the session's slots, so the next play of the word has it at once.
+ */
+export const NATURAL_VOICE_WAIT_MS = 4_000;
+
 /** What a play asks the natural voice for: a text (with its reading when known) or an entry; the voice defaults to the learner's. */
 export interface SpeakRequest {
 	lang: string;
@@ -45,6 +51,8 @@ export interface NaturalSpeech {
 	mayTry(lang: string): boolean;
 	/** The object URL of the clip, or null when the natural voice cannot give it now. Never rejects. */
 	speak(req: SpeakRequest): Promise<string | null>;
+	/** The clip of `req` was fetched this session and is still in the slots: it plays again, also offline. */
+	cached?(req: SpeakRequest): boolean;
 	/** A clip that could not be played: cool down. */
 	failed(err: unknown): void;
 }
@@ -168,6 +176,15 @@ export class NaturalVoice implements NaturalSpeech {
 	mayTry(lang: string): boolean {
 		if (this.choice === 'off' || !this.online || this.cooling) return false;
 		return this.status === null || this.#stale || this.available(lang);
+	}
+
+	/** cached: the clip of `req` (in the learner's voice) was fetched this session and is still in the slots. */
+	cached(req: SpeakRequest): boolean {
+		const voice = req.voice ?? this.choice;
+		if (voice === 'off') return false;
+		const body = this.#body(req, voice);
+		const known = body === null ? undefined : this.#answered.get(JSON.stringify(body));
+		return known !== undefined && readyClipUrl(this.#deps.clips, known) !== null;
 	}
 
 	/** failed cools the voice down: Retry-After of a 429 or 503, else a minute. */

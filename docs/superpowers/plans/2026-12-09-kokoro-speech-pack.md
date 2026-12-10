@@ -1606,6 +1606,35 @@ with tests.
 - [ ] Tests: the order; the timeout fallback; `off` behaves exactly as today; offline behaves as today.
 - [ ] Commit `feat(audio): the natural voice reads play buttons`.
 
+**As built (2026-12-10; corrections of the plan against the code):**
+
+- **Where the step lives:** the player's `speak` (E2) tries the natural voice after the AI voice whenever
+  `NaturalSpeech.mayTry(lang)`, or when the clip of the request is still in the session's slots (`cached`: it plays
+  again offline, as `Install-and-offline.md` and the speech README say). E3 adds the wait: no clip within
+  `NATURAL_VOICE_WAIT_MS` (4 s) and the device voice speaks; the request goes on and fills the slots for the next play;
+  a slow answer is not a failure (no cool-down). Read aloud gets `naturalVoiceSource` in `voice.ts` (one request at a
+  time, `prepare` queues the next sentence, the same 4 s), chained by `readerAloud.svelte.ts` as AI voice → natural
+  voice → device voice when the session knows the server speaks the book's language.
+- **Visibility:** `CardAudio.natural`/`ButtonInput.natural` say the natural voice is *known* to speak the language now
+  (`NaturalVoice.usable`): a play button, `canSound`, `listeningSound` and a course's listening lessons then count it
+  as a voice even without a device voice, and the button's title is "Natural voice" when it speaks first. The status
+  is read when a play first tries the voice, by Settings → Audio, by Say it's model, and by a listening, dictation or
+  speaking card that would otherwise have no sound (`resolveListening` asks `GET /api/speech` once then). A play
+  button on a device with no voice at all appears once the session knows; no request is sent on page load.
+- **Corrected (spinner):** no separate spinner. The play button's pressed state (■, `aria-pressed`) already shows from
+  the tap until the sound ends, as it does while the AI voice fetches; the wait is at most 4 s.
+- `audio/ai-voice.json`: `order.natural` folded into `order.cases` (every case says `natural` and `naturalCooling`; one
+  more case: the natural voice with the device fallback off). `voiceOrder` learns the step;
+  `lib/audio/player.order.test.ts` runs every case through the real shared player (a play button) and through read
+  aloud's real sources; `speechContracts.test.ts` checks the folded shape.
+- `Device voice only` (`naturalVoice: off`) leaves every path exactly as before (`mayTry` false, `usable` false).
+- Docs: `Flashcards-study-sessions.md` (Say it's sources, the natural voice's label, Play the model, offline),
+  `Admin-data-packs.md` and `NEXT.md` (the "comes with #519" lines), `Android.md` (#519's device-voice file only when
+  the natural voice does not give the model), `ROADMAP.md`, record 0012's "Touched by", `contracts/audio/README.md` and
+  `speech/README.md`.
+- Tests: `player.natural.test.ts` (the wait, the offline replay), `voice.natural.test.ts`, `button.natural.test.ts`,
+  `player.order.test.ts`.
+
 ---
 
 ## Phase F — licences, docs, end-to-end, real-app check

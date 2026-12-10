@@ -104,8 +104,10 @@ export function modelLoader(deps: ModelLoaderDeps): (() => Promise<ModelAudio | 
 	const clip = audio.clips[0];
 	const deviceAudio = (): boolean => text !== '' && audio.deviceVoice && (deps.canSynthesize ?? canSynthesizeAudio)() && deviceReady(audio.lang);
 	const aiOn = (): boolean => text !== '' && audio.ai === true && ai !== null && ai.usable(text, audio.lang);
-	// Whether the server is asked is known only when it answered (GET /api/speech): until then it may be.
-	const naturalOn = (): boolean => text !== '' && natural !== null && natural.mayTry(audio.lang);
+	// Whether the server is asked is known only when it answered (GET /api/speech): until then it may be. A clip
+	// already fetched this session is in the slots and draws again, also offline.
+	const naturalOn = (): boolean =>
+		text !== '' && natural !== null && (natural.mayTry(audio.lang) || (natural.cached?.(naturalRequest(audio)) ?? false));
 	if (clip === undefined && !(text !== '' && audio.ai === true && ai !== null) && !naturalOn() && !deviceAudio()) return undefined;
 	const loaders: ModelLoaders = {
 		clip: clip === undefined ? undefined : async () => read(await clipObjectUrl(clips, clip.url)),

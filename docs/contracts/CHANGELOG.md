@@ -50,6 +50,11 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   be read shows no other voice's wave; the rest is unchanged (the server's voice before Android device audio). Web:
   `lib/speaking/modelSource.contract.test.ts`. `cards/speaking.json`'s note names the natural voice among the voices
   whose audio can be had (no case changed).
+- Task E3 (every play button): `audio/ai-voice.json`'s `order.natural` is folded into `order.cases`: every case says
+  `natural` and `naturalCooling` (`false` for the cases from before), the nine natural cases join them (the second
+  "nothing to say" renamed to keep names unique) and one more, the natural voice with the device fallback off. `_doc`
+  gives the natural step, the 4 s wait and the order on Android. Web: `lib/audio/aiVoice.test.ts` (`voiceOrder`) and
+  `lib/audio/player.order.test.ts` (every case through the shared player and read aloud's sources).
   No fixture value changed (the test sidecar's sine is now 0.5 s, as `api.json` says).
 
 ## Home prompts stay dismissed (contract 163)

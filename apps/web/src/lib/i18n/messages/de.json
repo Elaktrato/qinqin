@@ -2319,6 +2319,7 @@
 	"common.audio.aiVoiceUnavailableDevice": "Die KI-Stimme ist gerade nicht verfügbar, deshalb spricht die Gerätestimme.",
 	"common.audio.credit": "Audio: {credits}",
 	"common.audio.deviceVoice": "Stimme des Geräts",
+	"common.audio.naturalVoice": "Natürliche Stimme",
 	"common.audio.play": "Aussprache abspielen",
 	"common.audio.playNamed": "Aussprache von {what} abspielen",
 	"common.choice.right": "{choice}, richtige Antwort",

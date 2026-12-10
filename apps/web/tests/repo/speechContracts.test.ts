@@ -169,7 +169,7 @@ describe('order.json', () => {
 	});
 });
 
-/** audio/ai-voice.json order with the natural step (order.natural). */
+/** audio/ai-voice.json order with the natural step (folded into order.cases in task E3). */
 function voiceOrder(i: Json): string[] {
 	const out: string[] = [];
 	if (i.clips) out.push('clip');
@@ -180,14 +180,22 @@ function voiceOrder(i: Json): string[] {
 	return out;
 }
 
-describe('audio/ai-voice.json order.natural', () => {
+describe('audio/ai-voice.json order with the natural step', () => {
+	it('is folded in: every case says whether the natural voice is offered and cooling down', () => {
+		expect(aiVoice.order.natural).toBeUndefined();
+		for (const c of aiVoice.order.cases) {
+			expect(typeof c.input.natural, c.name).toBe('boolean');
+			expect(typeof c.input.naturalCooling, c.name).toBe('boolean');
+		}
+	});
 	it('sits after ai and before device', () => {
-		expect([aiVoice.order.natural.after, aiVoice.order.natural.before]).toEqual(['ai', 'device']);
+		const all = aiVoice.order.cases.find((c: Json) => c.expect.includes('natural') && c.expect.includes('ai'));
+		expect(all?.expect).toEqual(['clip', 'ai', 'natural', 'device']);
 	});
-	it('the rule without the natural step is the existing order', () => {
-		for (const c of aiVoice.order.cases) expect(voiceOrder({ ...c.input, natural: false }), c.name).toEqual(c.expect);
+	it('without the natural voice the steps are the ones before it', () => {
+		for (const c of aiVoice.order.cases.filter((x: Json) => !x.input.natural)) expect(c.expect, c.name).not.toContain('natural');
 	});
-	it.each(byName(aiVoice.order.natural.cases))('%s', (_, c) => {
+	it.each(byName(aiVoice.order.cases))('%s', (_, c) => {
 		expect(voiceOrder(c.input)).toEqual(c.expect);
 	});
 });

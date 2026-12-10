@@ -9,18 +9,22 @@ for a clip and plays an ordinary WAV file. The content security policy stays as 
 - Chinese: Kokoro-82M v1.1-zh (voices `zf_001` = `female`, `zm_010` = `male`), pack `kokoro-zh`.
 - Other languages (Spanish) have no natural voice: the device voice speaks, as before.
 - Offline there is no natural voice. Clips already fetched in a session stay playable from the session's clip cache.
+- It reads every play button and read aloud where the device voice would speak (never instead of a recording or the
+  AI voice: `audio/ai-voice.json` `order`), and in Say it it is the model's wave, Play the model playing the same clip
+  (`order.json`). A play waits at most 4 s for a clip, then the next voice speaks.
 
 Owner code (built after this contract): `server/internal/speech/` (front ends, tokens, cache, limits),
 `server/internal/speech/engine/` (the sidecar), `server/internal/fetchpack/` (pinned pack fetching),
 `speech-engine/` (the Rust sidecar `qinqin-speech`). Web: `lib/api/speech.ts`, `lib/audio/naturalVoice.svelte.ts`,
-`lib/speaking/modelSource.ts` (the `natural` step).
+`lib/speaking/modelSource.ts` (the `natural` model source), `lib/audio/player.ts` and `lib/audio/voice.ts` (the
+`natural` step of a play and of read aloud).
 
 ## Fixtures
 
 | File | What | Read by |
 | --- | --- | --- |
 | `api.json` | `GET`/`POST /api/speech`, `GET /api/speech/clips/{key}.wav`: valid and invalid requests, the answers, the clip headers, the `limits` | web: `lib/api/speech.contract.test.ts`; Go: `api` |
-| `order.json` | the model sources of Say it: `{clip, ai, natural, deviceAudio, online}` → sources, and what Play the model plays | web: `lib/speaking/modelSource` tests |
+| `order.json` | the model sources of Say it: `{clip, ai, natural, deviceAudio, online}` → sources, and what Play the model plays | web: `lib/speaking/modelSource.contract.test.ts` |
 | `ja-g2p.json` | Japanese: jpreprocess NJD lines → Kokoro phonemes, and the reading path | Go: `speech/frontend`; Rust: `speech-engine/tests/njd.rs` (the NJD lines) |
 | `zh-g2p.json` | Chinese: hanzi + pinyin → spoken tones → Kokoro tokens | Go: `speech/frontend` |
 | `kokoro.json` | token ids, the style row, the token cap, the quality guard, the silence trim, the WAV bytes | Go: `speech/kokoro` |

@@ -1002,6 +1002,7 @@
 	"common.audio.aiVoiceUnavailable": "A one-line notice shown once when an AI voice request failed (offline, rate limit, provider error) and the workspace's device-voice fallback is off, so nothing else speaks.",
 	"common.audio.aiVoiceUnavailableDevice": "The same notice when the device's own text-to-speech takes over (the device-voice fallback is on, or read aloud).",
 	"common.audio.credit": "{credits} lists the recordings' attribution and licence, separated by semicolons.",
+	"common.audio.naturalVoice": "Tooltip (title) of a play button that will speak with the server's natural voice (docs/contracts/speech/: speech the learner's own qinqin server makes), beside common.audio.aiVoice and common.audio.deviceVoice. The voice's name as Settings → Audio calls it (settings.audio.natural.title, without '(from the server)').",
 	"common.choice.right": "Accessible name of an answer choice once answered: the right one. {choice} is the choice's text.",
 	"common.choice.wrong": "Accessible name of the choice the learner picked when it was wrong. {choice} is the choice's text.",
 	"common.confirm.noWay": "In the confirm sheet when the person has no way to re-authenticate on this route (no password, no usable passkey, no linked account the route accepts). Settings → Account is the path in the app's own menus.",

@@ -171,6 +171,28 @@ describe('createPlayer: the natural voice', () => {
 		expect(onEnd).toHaveBeenCalledOnce();
 	});
 
+	it('no clip within 4 s: the device voice speaks instead, and the late clip is not played over it', async () => {
+		vi.useFakeTimers();
+		let answer: (url: string | null) => void = () => undefined;
+		const el = new FakeAudio();
+		const native = shell();
+		const n = fakeNatural(() => new Promise((r) => (answer = r)));
+		const p = createPlayer(audio(el), null, undefined, undefined, native, null, n.natural);
+		const onEnd = vi.fn();
+		p.speak('你好', 'zh', onEnd);
+		await vi.advanceTimersByTimeAsync(3_999);
+		expect(native.speak).not.toHaveBeenCalled();
+		expect(p.playing).toBe(true);
+		await vi.advanceTimersByTimeAsync(1);
+		expect(native.speak).toHaveBeenCalledWith('你好', 'zh');
+		// A slow answer is no failure: no cool-down, and its clip stays in the session's slots for the next play.
+		expect(n.failed).not.toHaveBeenCalled();
+		answer('blob:natural-1');
+		await vi.advanceTimersByTimeAsync(0);
+		expect(el.plays()).toEqual([]);
+		expect(onEnd).toHaveBeenCalledOnce();
+	});
+
 	it('pressed twice: the second play replaces the first, never two sounds at once', async () => {
 		const el = new FakeAudio();
 		let n = 0;
@@ -248,5 +270,28 @@ describe('Play the model plays the clip Say it drew (E2)', () => {
 		expect(model?.source).toBe('natural');
 		expect(el.plays()).toEqual([`play ${read.mock.calls[0]?.[0]}`]);
 		expect(api.mock.calls.filter(([, o]) => o?.method === 'POST')).toHaveLength(1);
+	});
+
+	it('offline, a clip already played this session plays again; another word gets the device voice', async () => {
+		let n = 0;
+		let online = true;
+		vi.spyOn(URL, 'createObjectURL').mockImplementation(() => `blob:clip-${++n}`);
+		vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+		const api = vi.fn(async (_path: string, options: { method?: string } = {}) => ((options.method ?? 'GET') === 'GET' ? STATUS : { clip: CLIP, seconds: 0.6 }));
+		const natural = new NaturalVoice({ settings: () => ({}), clips: new ClipCache(), online: () => online, api: api as unknown as Api, clip: async () => new Blob(['RIFF']) });
+		const el = new FakeAudio();
+		const native = shell();
+		const player = createPlayer(audio(el), null, undefined, undefined, native, null, natural);
+		player.speak('学校', 'zh', vi.fn(), 1, { reading: 'xué xiào' });
+		await tick();
+		await tick();
+		el.fire('ended');
+		online = false;
+		player.speak('学校', 'zh', vi.fn(), 1, { reading: 'xué xiào' });
+		await tick();
+		expect(el.plays()).toEqual(['play blob:clip-1', 'play blob:clip-1']);
+		expect(api.mock.calls.filter(([, o]) => o?.method === 'POST')).toHaveLength(1);
+		player.speak('老师', 'zh', vi.fn(), 1, { reading: 'lǎo shī' });
+		expect(native.speak).toHaveBeenCalledWith('老师', 'zh');
 	});
 });
