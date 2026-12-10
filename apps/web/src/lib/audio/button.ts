@@ -13,6 +13,10 @@ export interface ButtonInput {
 	voiceAvailable: boolean;
 	/** The AI voice is on (#301): it speaks where there is no clip, before the device voice. */
 	ai?: boolean;
+	/** The server's natural voice is known to speak the language now (lib/audio/cue.ts CardAudio.natural). */
+	natural?: boolean;
+	/** The pinyin the natural voice reads the text with. */
+	reading?: string;
 }
 
 export interface ButtonState {
@@ -47,25 +51,30 @@ export function buttonState(i: ButtonInput): ButtonState {
 /**
  * activate plays what the button stands for and resolves when it is done
  * (or superseded), in the voice order of docs/contracts/audio/ai-voice.json:
- * the clips, then the AI voice when it is on (#301), then the device voice
- * when that is allowed; each step that fails falls through to the next.
+ * the clips, then the AI voice when it is on (#301), then the server's natural
+ * voice when it may be asked (the player decides), then the device voice when
+ * that is allowed; each step that fails falls through to the next.
  */
 export async function activate(
 	player: Player,
-	i: Pick<ButtonInput, 'clips' | 'speakText' | 'deviceVoice' | 'ai'>,
+	i: Pick<ButtonInput, 'clips' | 'speakText' | 'deviceVoice' | 'ai' | 'natural' | 'reading'>,
 	lang: string,
 	/** The playback rate (0.75: slow playback, #229); absent is the normal rate. */
 	rate?: number
 ): Promise<void> {
-	const speakAvailable = (i.deviceVoice || !!i.ai) && !!i.speakText;
+	const speakAvailable = (i.deviceVoice || !!i.ai || !!i.natural) && !!i.speakText;
+	// The natural voice's request carries the word's reading, so a play asks for the clip Say it drew (one request).
+	const natural = { ...(i.reading ? { reading: i.reading } : {}) };
 	const speak = () =>
 		new Promise<void>((resolve) => {
 			const text = i.speakText ?? '';
 			const started = i.ai
-				? player.speak(text, lang, resolve, rate ?? 1, { ai: true, device: i.deviceVoice })
-				: rate === undefined
-					? player.speak(text, lang, resolve)
-					: player.speak(text, lang, resolve, rate);
+				? player.speak(text, lang, resolve, rate ?? 1, { ai: true, device: i.deviceVoice, ...natural })
+				: i.reading || !i.deviceVoice
+					? player.speak(text, lang, resolve, rate ?? 1, { device: i.deviceVoice, ...natural })
+					: rate === undefined
+						? player.speak(text, lang, resolve)
+						: player.speak(text, lang, resolve, rate);
 			if (!started) resolve();
 		});
 	if (i.clips.length > 0) {

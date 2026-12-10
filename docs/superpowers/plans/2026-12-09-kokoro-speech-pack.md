@@ -1582,6 +1582,20 @@ section), `lib/api/admin*.ts` (+ a contract test against `fetch.json`), the i18n
 - [ ] Tests: one `speak` call (spy) for the wave and the play; the fallback order.
 - [ ] Commit `feat(speaking): Play the model plays the natural voice you see`.
 
+**As built (2026-12-10; corrections of the plan against the code):**
+
+- The owner of "Play the model" is the shared player: Say it and the cards press it through `activate` (#519 left it
+  there; the wave's own "Play the model" in SlideCompare already plays the decoded blob). `createPlayer` takes the
+  session's `NaturalSpeech` as its last argument (`session.player` passes `session.naturalVoice`), and `speak` tries,
+  after the AI voice, the natural voice whenever `mayTry(lang)` (unless `via.natural === false`), then the device voice.
+  `activate` passes the card's `reading` (`SpeakVia.reading`), so the request equals Say it's (`naturalRequest`) and
+  `NaturalVoice.speak` answers from the session's slots: one POST, the same object URL, the same bytes, in either order.
+- On failure: no clip (speak's null) → the device voice when allowed; a clip that will not play cools the natural voice
+  down (`failed`) → the device voice. A newer play, speak or stop drops a late clip (one token for the AI and the
+  natural step), so pressing twice never overlaps.
+- Tests: `lib/audio/player.natural.test.ts` (the step, its fallbacks, stop and double press, and the one-POST check
+  through `modelLoader` and `activate` with a real `NaturalVoice`).
+
 ### Task E3 (only if open question 1 is answered yes): every play button
 
 **Files:** `lib/audio/player.ts` and `voice.ts` (a `natural` step after the AI voice, before the device voice),

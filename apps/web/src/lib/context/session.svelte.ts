@@ -262,7 +262,8 @@ export class Session {
 			(url) => clipObjectUrl(this.caches.clips, url),
 			(url) => readyClipUrl(this.caches.clips, url),
 			undefined,
-			this.aiVoice
+			this.aiVoice,
+			this.naturalVoice
 		);
 		return this.#player;
 	}
