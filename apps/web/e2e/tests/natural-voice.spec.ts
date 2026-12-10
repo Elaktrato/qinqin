@@ -124,15 +124,15 @@ test('Settings → Sound and speaking: the learner picks Male and plays a sample
 	await page.goto('/settings?tab=sound');
 	const section = page.getByRole('region', { name: msg('settings.audio.natural.title') });
 	const voices = section.getByRole('radiogroup', { name: msg('settings.audio.natural.title') });
-	await expect(voices.getByRole('radio', { name: msg('settings.audio.natural.female') })).toBeChecked();
+	await expect(voices.getByRole('radio', { name: msg('settings.audio.natural.female'), exact: true })).toBeChecked();
 	await expect(section.getByText(msg('settings.audio.natural.needsServer'))).toBeVisible();
 	await expect(section.getByText(msg('settings.audio.natural.credit', { attribution: FAKE_SPEECH_ATTRIBUTION, licence: FAKE_SPEECH_LICENCE }))).toBeVisible();
 	await expect(section.getByRole('link', { name: msg('settings.audio.natural.sources') })).toHaveAttribute('href', '/sources#sources-speech');
 	// Nothing is spoken on its own: opening Settings asks the status only.
 	expect(traffic.posts).toEqual([]);
 
-	await voices.getByRole('radio', { name: msg('settings.audio.natural.male') }).click();
-	await expect(voices.getByRole('radio', { name: msg('settings.audio.natural.male') })).toBeChecked();
+	await voices.getByRole('radio', { name: msg('settings.audio.natural.male'), exact: true }).click();
+	await expect(voices.getByRole('radio', { name: msg('settings.audio.natural.male'), exact: true })).toBeChecked();
 	await expect.poll(() => naturalVoiceSetting(learner)).toBe('male');
 
 	await section.getByRole('button', { name: msg('settings.audio.natural.sample') }).click();

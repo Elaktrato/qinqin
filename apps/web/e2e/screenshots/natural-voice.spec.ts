@@ -59,7 +59,7 @@ for (const width of Object.keys(WIDTHS) as Width[]) {
 				await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
 				await page.goto('/settings?tab=sound');
 				const region = page.getByRole('region', { name: msg('settings.audio.natural.title') });
-				await expect(region.getByRole('radio', { name: msg('settings.audio.natural.female') })).toBeChecked();
+				await expect(region.getByRole('radio', { name: msg('settings.audio.natural.female'), exact: true })).toBeChecked();
 				await expect(region.getByRole('button', { name: msg('settings.audio.natural.sample') })).toBeEnabled();
 				await capture(page, t, 'settings', width, region);
 			});
