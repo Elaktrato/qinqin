@@ -329,9 +329,11 @@
 	const modelLabel = $derived(
 		modelSource === 'ai'
 			? t('study.speaking.slide.modelAi')
-			: modelSource === 'device'
-				? t('study.speaking.slide.modelDevice')
-				: t('study.speaking.slide.model')
+			: modelSource === 'natural'
+				? t('study.speaking.slide.modelNatural')
+				: modelSource === 'device'
+					? t('study.speaking.slide.modelDevice')
+					: t('study.speaking.slide.model')
 	);
 
 	const playLabel: Record<Playback, () => string> = {

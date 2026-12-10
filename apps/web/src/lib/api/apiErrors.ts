@@ -205,6 +205,16 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	pack_language_required: 'apiError.packLanguageRequired',
 	pack_staged: 'apiError.packStaged',
 	pack_import_running: 'apiError.packImportRunning',
+	// Fetched packs and the natural voice (docs/contracts/speech/).
+	fetch_busy: 'apiError.fetchBusy',
+	pack_fetch_disabled: 'apiError.packFetchDisabled',
+	pack_fetch_failed: 'apiError.packFetchFailed',
+	speech_unavailable: 'apiError.speechUnavailable',
+	speech_no_reading: 'apiError.speechNoReading',
+	speech_too_long: 'apiError.speechTooLong',
+	speech_busy: 'apiError.speechBusy',
+	speech_failed: 'apiError.speechFailed',
+	speech_clip_gone: 'apiError.speechClipGone',
 	import_busy: 'apiError.importBusy',
 	import_unsupported: 'apiError.importUnsupported',
 	// Your themes (#311).

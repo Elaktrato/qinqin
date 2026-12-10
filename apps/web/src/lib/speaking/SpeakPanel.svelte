@@ -5,9 +5,10 @@
 	// is dropped when the panel goes; the caller may keep it (`onTake`, Keep my recordings). Nothing is sent anywhere.
 	// After a take its sound wave shows as voice-message bars, with the model clip's above it to slide and play together
 	// (SlideCompare, #492; the pitch lines are a switch there). A voice is the model's wave too when its speech can be
-	// had as audio (#519, modelSource.ts): the AI voice's clip, or the device voice spoken into a file in the Android
-	// app; the row then names the voice. The page's speech synthesis cannot be captured: the take's wave alone, with a
-	// note. The waves live in memory with the take and go with the panel.
+	// had as audio (#519, modelSource.ts): the AI voice's clip, the server's natural voice, or the device voice spoken
+	// into a file in the Android app; the row then names the voice. The page's speech synthesis cannot be captured, and
+	// a clip of NaN or silence is not drawn: the take's wave alone, with a note. The waves live in memory with the take
+	// and go with the panel; the natural voice is made on the learner's own server from the text, never the take.
 	import { onDestroy, untrack } from 'svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import { t } from '#lib/i18n/index.ts';
@@ -24,7 +25,7 @@
 	import { createSlidePlayer, type SlidePlayer } from './slidePlayer';
 	import type { Waveform } from './waveform';
 	import { compareContours } from './compare';
-	import type { ModelAudio, ModelSource } from './modelSource';
+	import { audible, type ModelAudio, type ModelSource } from './modelSource';
 	import type { Contour } from './contour';
 	import { expectedTones, judgeTones } from './mandarin';
 	import { judgeAccent, type PitchAccentPattern } from './japanese';
@@ -197,6 +198,8 @@
 				const got = await loadModel();
 				if (!got) return null;
 				const { samples, sampleRate } = await decode(got.blob);
+				// A clip of mostly NaN or silence is never drawn as a flat model wave: the take alone, with the note.
+				if (!audible(samples)) return null;
 				const analysis = await a.analyse(samples, sampleRate);
 				return { blob: got.blob, source: got.source, contour: analysis.contour, wave: analysis.waveform };
 			} catch {
@@ -379,6 +382,7 @@
 	{/if}
 	<p class="privacy">
 		{kept ? t('study.speaking.privacy.kept') : practice ? t('study.speaking.privacy.practice') : t('study.speaking.privacy.memory')}
+		{#if slide?.model?.source === 'natural'}{' '}<span data-testid="speak-privacy-natural">{t('study.speaking.privacy.natural')}</span>{/if}
 	</p>
 </div>
 

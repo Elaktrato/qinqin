@@ -5,6 +5,58 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Natural voice: speech packs synthesized on the server (contract 164)
+
+- **New folder `speech/`** (plan `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`): the server makes Kokoro
+  speech in a sidecar and serves WAV clips; no engine runs in a client and the CSP is unchanged.
+  - `api.json`: `GET /api/speech` (`{enabled, languages: [{lang, voices, pack}], maxTextRunes}`), `POST /api/speech`
+    (a full session, no access token; `{lang, text | entryId, reading?, voice: female|male}` → `{clip, seconds}`; 200
+    code points, 400 tokens), `GET /api/speech/clips/{key}.wav` (64 lowercase hex, immutable, ETag, Range), and the
+    `limits` (one request in flight per user, a queue of 16 with a 15 s wait, a 30 s synthesis timeout, 120 new
+    clips and 1,200 requests per user and hour, a 500 MB cache).
+  - `order.json`: Say it's model sources clip → AI voice → natural → device audio → none, on every platform; Play
+    the model plays the wave's own clip.
+  - `ja-g2p.json`, `zh-g2p.json`, `kokoro.json`: the front ends (jpreprocess NJD → phonemes without misaki's
+    `ja_words.txt` grouping; pinyin → spoken tones by `tones/sandhi.json` → misaki's `ZH_MAP` tokens), token ids and
+    the style row, the quality guard and its retry, the silence trim, the WAV bytes.
+  - `cache.json`: the shared clip key (HMAC under a key derived from `QINQIN_SECRET`), rows with no text and no user,
+    least-recently-used eviction.
+  - `fetch.json`: pinned recipes and the admin routes `GET /api/admin/packs/available`,
+    `POST|GET|DELETE /api/admin/packs/available/{id}`, `GET|PUT /api/admin/speech`, `DELETE /api/admin/speech/cache`.
+  - `engine.json`: the sidecar's stdin/stdout protocol (server-internal). `manifest.json`: the `speech` pack manifest
+    (`kokoro-onnx-1`; roles `model`, `voice`, `tokenizer`, `g2p-dict`, `licence`).
+- **`audio/ai-voice.json`** `order.natural`: the natural voice is a play step after the AI voice and before the device
+  voice (cases for the web's player, task E3). **`settings/workspace-settings.json`**: the key `naturalVoice`
+  (`female` default, `male`, `off`). **`auth/errors.json`**: `speech_unavailable` 404, `speech_no_reading` 422,
+  `speech_too_long` 413, `speech_busy` 503, `speech_failed` 502, `speech_clip_gone` 404, `fetch_busy` 409,
+  `pack_fetch_disabled` 403, `pack_fetch_failed` 502.
+- The pack type `speech` joins `packages/pack-types.json` together with the server's pack-type table (task C1; appended
+  last: registry `speech_packs`, `languages: one`, `uploadable: false`); no catalogue or package schema change
+  (`package: null`). An upload of a speech pack is 422 `pack_type_unsupported`. Later tasks on the branch add to this
+  entry without a second bump. Migration: `122_speech` (`speech_packs`, `speech_clips`).
+- Task B1 (the sidecar `speech-engine/`): `engine.json` states that a `load` with only `dict` loads the dictionary
+  alone, that a failed load leaves nothing loaded, that a stated request payload is skipped before `bad_frame`, and
+  the exit statuses; three more refused requests. `ja-g2p.json` gains the cases ん before m, 「」, （）, half-width
+  ASCII (a dictionary word and a spelled-out one), ファイル, ヴァイオリン and 今日 read こんにち, their NJD lines
+  recorded with the sidecar's `njd`.
+- Task C5 (the Go front ends, `server/internal/speech/frontend` and `server/internal/speech/kokoro`): `zh-g2p.json`
+  `source.commit` is the misaki commit the map was ported from (`d67010ea…2425`); no case changed.
+- Task C7 (the routes): `GET /api/speech`, `POST /api/speech` and `GET /api/speech/clips/{file}` join
+  `auth/permissions.json`, `maintenance/routes.json` (`read`, `write`, `read`) and the service worker's route fixture
+  (all `bypass`); the two GETs join `auth/tokens-routes.json` (`read`, any workspace). With `entryId` the server reads
+  the entry as the caller sees it on `GET /api/entries/{id}`, with their own edit of the written form and readings.
+- Task E1 (Say it's model wave from the natural voice): `speech/order.json`'s first case is corrected to what #519's
+  `lib/speaking/modelSource.ts` does: a recording is the model alone (`candidates: ["clip"]`), so a recording that cannot
+  be read shows no other voice's wave; the rest is unchanged (the server's voice before Android device audio). Web:
+  `lib/speaking/modelSource.contract.test.ts`. `cards/speaking.json`'s note names the natural voice among the voices
+  whose audio can be had (no case changed).
+- Task E3 (every play button): `audio/ai-voice.json`'s `order.natural` is folded into `order.cases`: every case says
+  `natural` and `naturalCooling` (`false` for the cases from before), the nine natural cases join them (the second
+  "nothing to say" renamed to keep names unique) and one more, the natural voice with the device fallback off. `_doc`
+  gives the natural step, the 4 s wait and the order on Android. Web: `lib/audio/aiVoice.test.ts` (`voiceOrder`) and
+  `lib/audio/player.order.test.ts` (every case through the shared player and read aloud's sources).
+  No fixture value changed (the test sidecar's sine is now 0.5 s, as `api.json` says).
+
 ## Home prompts stay dismissed (contract 163)
 
 - **New `settings/home-prompts.json`** and the user-global keyed family `home-prompts` (`keyed/families.json`):

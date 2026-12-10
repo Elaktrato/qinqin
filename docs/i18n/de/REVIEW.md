@@ -1527,6 +1527,47 @@ tools) with the page and its buttons („Zu meinen Decks hinzufügen“, „Dies
 only; no person has reviewed this string.** Applied:
 - OK from both, as drafted: „Alles aus dieser Stufe ist schon in deinen Decks.“ („Stufe“ as in „Diese Stufe lernen“;
   „schon“ fits the du tone).
+## Natural voice and fetched packs: error texts (2026-12-09, drafts, not yet reviewed)
+9 keys (`apiError.fetchBusy`, `apiError.packFetchDisabled`, `apiError.packFetchFailed`, `apiError.speechUnavailable`,
+`apiError.speechNoReading`, `apiError.speechTooLong`, `apiError.speechBusy`, `apiError.speechFailed`,
+`apiError.speechClipGone`), added with the speech contract (`docs/contracts/speech/`, contract 164) so every catalogue
+code has a text. **Drafts only: no reviewer run and no person yet.** They get their reviewer run together with the
+natural-voice settings strings (task D2 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`); „natürliche
+Stimme“ is a working term until then. `speechClipGone` and `speechFailed` say „Audio“, never „Aufnahme“: in Say it
+„Deine Aufnahme“ is the learner's own recording (2026-12-09).
+## Natural voice: the speech pack type in the pack list (2026-12-09, drafts, not yet reviewed)
+2 keys (`packs.type.speech` „Natürliche Stimme“, `packs.uninstall.speech`), added with the pack type `speech` (task C1
+of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`). **Drafts only: no reviewer run and no person yet.** They
+get their reviewer run with the natural-voice strings of task D2. „Zur Installation verfügbar“ stands for the admin list
+"Available to install" (task D3), whose German name is not settled yet; the two must match.
+## Natural voice: the voice choice in Settings → Audio (2026-12-09, drafts, not yet reviewed)
+12 keys (`settings.audio.natural.*`: `title` „Natürliche Stimme (vom Server)“, `female` „Weiblich“, `male`
+„Männlich“, `off` „Nur Gerätestimme“, `needsServer`, `offlineNow`, `unavailableNow`, `sample` „Hörprobe abspielen“,
+`playing`, `sampleFailed`, `credit`, `sources`), added with the voice choice (task D2 of
+`docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`). **Drafts only: no reviewer run and no person yet.** The
+reviewer run takes them together with the error texts and the pack-type strings above. „Gerätestimme“ and „die
+Stimme deines Geräts“ follow `settings.audio.deviceVoice`; `playing` repeats `settings.audio.ai.playing`;
+`sampleFailed` follows `settings.audio.ai.sampleFailed`. „Lizenz laut Angabe“ keeps the rule that a licence is only
+ever shown as stated.
+## Natural voice: Available to install and Server admin → Speech (2026-12-09, drafts, not yet reviewed)
+54 keys, added with task D3 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`: `packs.available.*` (the
+list „Zur Installation verfügbar“ in Server admin → Pakete, with the licence check, the download progress and its
+error texts), `packs.list.filesMissing`, `admin.home.tile.speech` „Sprachsynthese“ and `admin.speech.*` (the page with
+the switch „Natürliche Stimme anbieten“, the engine, `QINQIN_SECRET`, each language's state, the memory, CPU and
+cache notes and „Cache leeren“). **Drafts only: no reviewer run and no person yet.** The reviewer run takes them
+together with the D2 strings and the error texts above. Open: whether the tile should read „Sprachsynthese“ or
+„Natürliche Stimme“ like the page's heading; „Engine“ and „Clip-Cache“ are kept as admin terms; the state parts of a
+language (`admin.speech.lang.*`) are joined with „ · “, so they start lower case after the first. `packs.list.filesMissing`
+quotes `packs.available.title`; the two must match.
+## Natural voice: the Sources page section (2026-12-10, drafts, not yet reviewed)
+14 keys, added with task F1 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`: `sources.speech.*` (the
+section „Natürliche Stimme“ at `/sources#sources-speech`: `title`, `lede`, `none`, `signedOut`, `engine.title`
+„Modelle, Aufbereitung und Engine“ and the eight credit notices `credit.*` for Kokoro-82M, misaki, PaddleSpeech,
+cutlet, jpreprocess, naist-jdic, ONNX Runtime and ort) and `sources.error.speech`. **Drafts only: no reviewer run and
+no person yet.** The reviewer run takes them together with the other natural-voice strings above. „Aufbereitung“
+stands for the speech front ends (text → Laute); „Engine“ follows `admin.speech.*`; „die Administration“ follows the
+existing „Frag die Administration deines Servers“. Dataset names, licences and links in `credit.kokoro` and
+`credit.onnxRuntime` stay exactly as in English.
 ## Say it: the sound waves side by side (2026-12-08, #492)
 17 keys (`study.speaking.slide.*`: the button under the pitch lines, the two tabs, the track labels, the slider's name
 and value texts, Align and Play both, the announcement after Align), read by two native-German teacher agents (R1, R2,
@@ -1570,3 +1611,13 @@ reviewed yet (no agent or person).** New:
   (shorter than `common.audio.deviceVoice` „Stimme des Geräts“: a row label beside the length, and in Overlay beside
   „Du“ on one line). The middle dot as in the credit line („Urheber · Lizenz“).
 - `needsClip` unchanged: it now shows only for the browser's device voice, which still cannot be captured.
+## Natural voice: Say it and the play buttons (2026-12-10, drafts, not yet reviewed)
+3 keys, added with tasks E1 and E3 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`. **Drafts only: no
+reviewer run and no person yet.** The reviewer run takes them together with the other natural-voice strings above.
+- `study.speaking.slide.modelNatural` „Vorlage · Natürliche Stimme“: the row label beside `slide.modelAi` and
+  `slide.modelDevice`, naming the voice as Settings → Audio does (`settings.audio.natural.title` without „(vom
+  Server)“). The plan had „Vorlage · Sprachmodell“; the owner's review focus asks that the label name the natural voice.
+- `study.speaking.privacy.natural` „Die natürliche Stimme der Vorlage macht dein eigener Server aus dem Text, nie aus
+  deiner Aufnahme.“: a second sentence of the privacy line, only while the model's wave is the natural voice.
+- `common.audio.naturalVoice` „Natürliche Stimme“ (task E3): the tooltip of a play button that speaks with the
+  natural voice, beside `common.audio.aiVoice` „KI-Stimme“ and `common.audio.deviceVoice` „Stimme des Geräts“.

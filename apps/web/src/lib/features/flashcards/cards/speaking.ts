@@ -38,7 +38,7 @@ export function speakingPinyin(readings: readonly Reading[]): string | null {
 
 /**
  * speakingFeedback: a clip's pitch can be tracked, so it is compared with; so is a voice whose audio can be had (the
- * AI voice's clip, or the device voice spoken into a file in the Android app, #519). The page's speech synthesis
+ * AI voice's clip, the server's natural voice, or the device voice spoken into a file in the Android app, #519). The page's speech synthesis
  * cannot be captured, so with only that voice (or no model) the learner's line stands alone. Tones are judged in a
  * tonal language with a clean toned pinyin reading, the downstep in a kana language with pitch-accent data.
  */
@@ -48,7 +48,7 @@ export function speakingFeedback(input: {
 	readings: readonly Reading[];
 	/** How many pitch-accent patterns the entry has (#182). */
 	accents: number;
-	/** The voice's speech can be had as audio (#519): the AI voice, or the device voice in the Android app. */
+	/** The voice's speech can be had as audio (#519): the AI voice, the natural voice, or the device voice in the Android app. */
 	voiceAudio?: boolean;
 }): SpeakingFeedback {
 	const compare: SpeakingCompare = input.model === 'clip' || (input.model === 'voice' && input.voiceAudio === true) ? 'model' : 'self';

@@ -50,7 +50,7 @@ Offline you can add a word to a deck (from search, a word's page or the Reader's
 
 ## What does not work offline
 
-Books in the Reader, the journal, grammar lessons, settings changes, deleting cards, deck changes, level sessions, and companion cards a word does not have yet after an offline reload (sentence, writing, tone, reverse and cloze cards; the session says "Companion cards return when you are online."). Audio is not saved: offline, a listening, dictation or speaking card uses the device voice, and a speaking card without any model still records you (the recording stays on the device online or offline).
+Books in the Reader, the journal, grammar lessons, settings changes, deleting cards, deck changes, level sessions, and companion cards a word does not have yet after an offline reload (sentence, writing, tone, reverse and cloze cards; the session says "Companion cards return when you are online."). Audio is not saved: offline, a listening, dictation or speaking card uses the device voice, and a speaking card without any model still records you (the recording stays on the device online or offline). The server's natural voice is made on the server, so it is not there offline either: your device's voice speaks instead, and a clip already played since you opened the app plays again. Nothing of it is downloaded for offline use.
 
 ## Sync
 

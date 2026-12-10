@@ -1505,6 +1505,46 @@ has reviewed this string.** Applied:
 - Both: 「この級の内容は…」 instead of the draft 「この級は…」 (the draft reads as if the level itself was added; 「の内容」
   covers words and characters).
 - R1 only, taken: 「マイデッキ」 as on the add button. Result: 「この級の内容はすべてマイデッキに追加済みです。」
+## Natural voice and fetched packs: error texts (2026-12-09, drafts, not yet reviewed)
+9 keys (`apiError.fetchBusy`, `apiError.packFetchDisabled`, `apiError.packFetchFailed`, `apiError.speechUnavailable`,
+`apiError.speechNoReading`, `apiError.speechTooLong`, `apiError.speechBusy`, `apiError.speechFailed`,
+`apiError.speechClipGone`), added with the speech contract (`docs/contracts/speech/`, contract 164) so every catalogue
+code has a text. **Drafts only: no reviewer run and no person yet.** They get their reviewer run together with the
+natural-voice settings strings (task D2 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`); 「自然な音声」 is a
+working term until then. `speechClipGone` and `speechFailed` say 「音声」, never 「録音」 (the learner's own recording
+in Say it).
+## Natural voice: the speech pack type in the pack list (2026-12-09, drafts, not yet reviewed)
+2 keys (`packs.type.speech` 「自然な音声」, `packs.uninstall.speech`), added with the pack type `speech` (task C1 of
+`docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`). **Drafts only: no reviewer run and no person yet.** They get
+their reviewer run with the natural-voice strings of task D2. 「インストール可能」 stands for the admin list "Available to
+install" (task D3), whose Japanese name is not settled yet; the two must match.
+## Natural voice: the voice choice in Settings → Audio (2026-12-09, drafts, not yet reviewed)
+12 keys (`settings.audio.natural.*`: `title` 「自然な音声（サーバー）」, `female` 「女性」, `male` 「男性」, `off`
+「端末の音声のみ」, `needsServer`, `offlineNow`, `unavailableNow`, `sample` 「サンプルを再生」, `playing`,
+`sampleFailed`, `credit`, `sources`), added with the voice choice (task D2 of
+`docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`). **Drafts only: no reviewer run and no person yet.** The
+reviewer run takes them together with the error texts and the pack-type strings above. 「端末の音声」 follows
+`settings.audio.deviceVoice`; `playing` repeats `settings.audio.ai.playing`; `sampleFailed` follows
+`settings.audio.ai.sampleFailed`. 「記載されたライセンス」 keeps the rule that a licence is only ever shown as stated.
+## Natural voice: Available to install and Server admin → Speech (2026-12-09, drafts, not yet reviewed)
+54 keys, added with task D3 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`: `packs.available.*` (the
+list 「インストール可能」 in Server admin → パック, with the licence check, the download progress and its error texts),
+`packs.list.filesMissing`, `admin.home.tile.speech` 「音声合成」 and `admin.speech.*` (the page with the switch
+「自然な音声を提供する」, the engine, `QINQIN_SECRET`, each language's state, the memory, CPU and cache notes and
+「キャッシュを空にする」). **Drafts only: no reviewer run and no person yet.** The reviewer run takes them together with
+the D2 strings and the error texts above. Open: whether the tile should read 「音声合成」 or 「自然な音声」 like the
+page's heading; 「エンジン」 and 「クリップキャッシュ」 are kept as admin terms; the state parts of a language
+(`admin.speech.lang.*`) are joined with 「 · 」. `packs.list.filesMissing` quotes `packs.available.title`; the two must
+match.
+## Natural voice: the Sources page section (2026-12-10, drafts, not yet reviewed)
+14 keys, added with task F1 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`: `sources.speech.*` (the
+section 「自然な音声」 at `/sources#sources-speech`: `title`, `lede`, `none`, `signedOut`, `engine.title`
+「モデル・テキスト処理・エンジン」 and the eight credit notices `credit.*` for Kokoro-82M, misaki, PaddleSpeech, cutlet,
+jpreprocess, naist-jdic, ONNX Runtime and ort) and `sources.error.speech`. **Drafts only: no reviewer run and no
+person yet.** The reviewer run takes them together with the other natural-voice strings above. 「テキスト処理」 stands
+for the speech front ends (text → sounds); 「エンジン」 follows `admin.speech.*`; naist-jdic's institute is written
+奈良先端科学技術大学院大学. Dataset names, licences and links in `credit.kokoro` and `credit.onnxRuntime` stay
+exactly as in English.
 ## Say it: the sound waves side by side (2026-12-08, #492)
 17 keys (`study.speaking.slide.*`: the button under the pitch lines, the two tabs, the track labels, the slider's name
 and value texts, Align and Play both, the announcement after Align), read by two native-Japanese teacher agents (R1,
@@ -1543,3 +1583,13 @@ reviewed yet (no agent or person).** New:
   length, and in Overlay beside 「自分」 on one line); `slide.modelDevice` 「お手本・端末の音声」 (as
   `common.audio.deviceVoice`). The nakaguro joins the two as a compact label; a reviewer may prefer 「お手本（AI音声）」.
 - `needsClip` unchanged: it now shows only for the browser's device voice, which still cannot be captured.
+## Natural voice: Say it and the play buttons (2026-12-10, drafts, not yet reviewed)
+3 keys, added with tasks E1 and E3 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`. **Drafts only: no
+reviewer run and no person yet.** The reviewer run takes them together with the other natural-voice strings above.
+- `study.speaking.slide.modelNatural` 「お手本・自然な音声」: the row label beside `slide.modelAi` and `slide.modelDevice`,
+  naming the voice as Settings → Audio does (`settings.audio.natural.title` without 「（サーバー）」). The plan had
+  「お手本・音声モデル」; the owner's review focus asks that the label name the natural voice.
+- `study.speaking.privacy.natural` 「お手本の自然な音声は、録音ではなくテキストから、あなたのサーバーで作られます。」: a
+  second sentence of the privacy line, only while the model's wave is the natural voice.
+- `common.audio.naturalVoice` 「自然な音声」 (task E3): the tooltip of a play button that speaks with the natural voice,
+  beside `common.audio.aiVoice` 「AIの読み上げ音声」 and `common.audio.deviceVoice` 「端末の音声」.

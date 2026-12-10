@@ -137,6 +137,15 @@
    "package": "pitch",
    "requiresLexicon": false,
    "optionalPackage": false
+  },
+  {
+   "type": "speech",
+   "registry": "speech_packs",
+   "languages": "one",
+   "uploadable": false,
+   "package": null,
+   "requiresLexicon": false,
+   "optionalPackage": false
   }
  ]
 }

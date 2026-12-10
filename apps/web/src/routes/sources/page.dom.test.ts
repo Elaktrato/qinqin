@@ -28,6 +28,8 @@ let imagePacks: () => Response;
 let themesAnswer: () => Response;
 let fonts: () => Response;
 const fontsAsked = vi.fn();
+let speech: () => Response;
+const speechAsked = vi.fn();
 
 const fontList = {
 	faces: [
@@ -87,6 +89,8 @@ beforeEach(() => {
 		});
 	fonts = () => json(fontList);
 	fontsAsked.mockClear();
+	speech = () => json({ enabled: false, languages: [], maxTextRunes: 200 });
+	speechAsked.mockClear();
 	vi.stubGlobal(
 		'fetch',
 		vi.fn(async (input: RequestInfo | URL) => {
@@ -98,6 +102,10 @@ beforeEach(() => {
 			if (path === '/api/stroke-packs') return strokes();
 			if (path === '/api/image-packs') return imagePacks();
 			if (path === '/api/themes') return themesAnswer();
+			if (path === '/api/speech') {
+				speechAsked();
+				return speech();
+			}
 			if (path === '/api/fonts') {
 				fontsAsked();
 				return fonts();
@@ -441,5 +449,72 @@ describe('sources page: themes', () => {
 		render(Page);
 		const heading = await screen.findByRole('heading', { name: 'Themes' });
 		await waitFor(() => expect(within(heading.closest('section')!).getByRole('alert')).toBeTruthy());
+	});
+});
+
+describe('sources page: the natural voice', () => {
+	const offered = {
+		enabled: true,
+		maxTextRunes: 200,
+		languages: [
+			{
+				lang: 'ja',
+				voices: ['female', 'male'],
+				pack: {
+					id: 'kokoro-ja',
+					version: '1.0-1939ad2a',
+					licence: 'Apache-2.0 AND BSD-3-Clause',
+					attribution: 'Kokoro-82M v1.0 by hexgrad (ONNX: onnx-community); naist-jdic (NAIST) via jpreprocess'
+				}
+			}
+		]
+	};
+
+	it('lists the speech packs the server offers, with their licence and attribution as stated, at #sources-speech', async () => {
+		localStorage.setItem('qinqin.token', 'tok');
+		speech = () => json(offered);
+		render(Page);
+		const heading = await screen.findByRole('heading', { name: 'Natural voice' });
+		expect(heading.id).toBe('sources-speech');
+		const section = heading.closest('section')!;
+		await waitFor(() => expect(within(section).getByText('kokoro-ja')).toBeTruthy());
+		expect(within(section).getByText('Apache-2.0 AND BSD-3-Clause')).toBeTruthy();
+		expect(within(section).getByText(offered.languages[0].pack.attribution)).toBeTruthy();
+	});
+
+	it('credits the models, the front ends and the engine, and none of them under Built into the app', async () => {
+		render(Page);
+		const list = await screen.findByRole('list', { name: 'Models, front ends and engine' });
+		for (const name of ['Kokoro-82M', 'misaki', 'PaddleSpeech', 'cutlet', 'jpreprocess', 'naist-jdic', 'ONNX Runtime', 'ort']) {
+			expect(within(list).getByRole('heading', { name })).toBeTruthy();
+		}
+		expect(within(list).getByRole('link', { name: 'Koniwa' }).getAttribute('href')).toBe('https://github.com/koniwa/koniwa');
+		const core = screen.getByRole('list', { name: 'Built into the app' });
+		expect(within(core).queryByRole('heading', { name: 'misaki' })).toBeNull();
+	});
+
+	it('says so when the server offers no natural voice, and asks nothing when signed out', async () => {
+		localStorage.setItem('qinqin.token', 'tok');
+		render(Page);
+		await waitFor(() => expect(speechAsked).toHaveBeenCalled());
+		expect(await screen.findByText('This server offers no natural voice at the moment.')).toBeTruthy();
+		cleanup();
+		localStorage.removeItem('qinqin.token');
+		speechAsked.mockClear();
+		render(Page);
+		expect(await screen.findByText('Sign in to see the speech packs this server uses.')).toBeTruthy();
+		expect(speechAsked).not.toHaveBeenCalled();
+	});
+
+	it('shows an error line with a retry on failure', async () => {
+		localStorage.setItem('qinqin.token', 'tok');
+		speech = () => json({ error: 'x', message: 'down' }, 500);
+		render(Page);
+		const heading = await screen.findByRole('heading', { name: 'Natural voice' });
+		const section = heading.closest('section')!;
+		await waitFor(() => expect(within(section).getByRole('alert')).toBeTruthy());
+		speech = () => json(offered);
+		await fireEvent.click(within(section).getByRole('button', { name: 'Retry' }));
+		await waitFor(() => expect(within(section).getByText('kokoro-ja')).toBeTruthy());
 	});
 });

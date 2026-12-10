@@ -20,6 +20,7 @@ import (
 	"qinqin/internal/pack"
 	"qinqin/internal/pitch"
 	"qinqin/internal/sentences"
+	"qinqin/internal/speechpack"
 	"qinqin/internal/strokes"
 	"qinqin/internal/themes"
 )
@@ -302,6 +303,25 @@ var handlers = []handler{
 		},
 		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
 			return pitch.Uninstall(ctx, sqlDB, packID)
+		},
+	},
+	{
+		typ: pack.TypeSpeech,
+		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, o options) (string, error) {
+			if o.speechStore == "" {
+				return "", errNoSpeechStore
+			}
+			r, err := speechpack.Import(ctx, sqlDB, pk, o.speechStore)
+			if err != nil {
+				return "", err
+			}
+			return fmt.Sprintf("%d files, %d bytes", r.Files, r.Bytes), nil
+		},
+		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, o options) error {
+			if o.speechStore == "" {
+				return errNoSpeechStore
+			}
+			return speechpack.Uninstall(ctx, sqlDB, packID, o.speechStore)
 		},
 	},
 }

@@ -5,6 +5,7 @@
 //
 //   node scripts/check-licences.mjs npm <package-lock.json>...   the `license` fields of an npm lockfile (v2/v3)
 //   node scripts/check-licences.mjs go <go-licenses.csv> [<own module>]   go-licenses v2 `report` output
+//   node scripts/check-licences.mjs cargo <metadata.json|->   `cargo metadata --format-version 1` (the speech sidecar)
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -21,7 +22,10 @@ export const ALLOWED = new Set([
 	'CC0-1.0',
 	'Unlicense',
 	'Zlib',
-	'CC-BY-4.0'
+	'CC-BY-4.0',
+	// The Unicode License v3 (data files and software; a notice only). 18 ICU4X crates of the speech sidecar carry it
+	// on its own, through lindera → url → idna (LICENSING.md "Dependencies"). ISC above covers its `libloading`.
+	'Unicode-3.0'
 ]);
 
 /** Allowed only in development dependencies (build and test tools that are never shipped). */
@@ -113,14 +117,44 @@ export function checkGoReport(csv, ownModule) {
 	return out;
 }
 
+/** checkCargoMetadata checks the SPDX `license` of every crate in `cargo metadata` output except the workspace's own.
+ *  Every platform's crates are listed (cargo metadata without --filter-platform), so the check is the strictest.
+ *  The legacy `/` separator (`MIT/Apache-2.0`) means OR. A crate with only `license-file` has no SPDX expression to
+ *  check and fails until someone looks at it. */
+export function checkCargoMetadata(meta, allowed = ALLOWED) {
+	if (!Array.isArray(meta?.packages) || !Array.isArray(meta?.workspace_members))
+		return ['the metadata lists no packages (cargo metadata --format-version 1 needed)'];
+	const own = new Set(meta.workspace_members);
+	const out = [];
+	let deps = 0;
+	for (const p of meta.packages) {
+		if (own.has(p.id)) continue;
+		deps++;
+		const name = `${p.name}@${p.version}`;
+		const lic = typeof p.license === 'string' ? p.license.trim() : '';
+		if (!lic) {
+			out.push(`${name}: no SPDX licence declared`);
+			continue;
+		}
+		if (!spdxAllowed(lic.replace(/\s*\/\s*/g, ' OR '), (id) => allowed.has(id))) out.push(`${name}: ${lic} is not allowed`);
+	}
+	if (deps === 0) out.push('the metadata lists no dependencies');
+	return out;
+}
+
 function main([kind, ...files]) {
 	let problems = [];
 	if (kind === 'npm') {
 		for (const f of files) problems.push(...checkLockfile(JSON.parse(readFileSync(f, 'utf8'))).map((p) => `${f}: ${p}`));
 	} else if (kind === 'go') {
 		problems = checkGoReport(readFileSync(files[0], 'utf8'), files[1] ?? 'qinqin');
+	} else if (kind === 'cargo' && files.length === 1) {
+		// `-` reads standard input: `cargo metadata --locked --format-version 1 | node scripts/check-licences.mjs cargo -`
+		problems = checkCargoMetadata(JSON.parse(readFileSync(files[0] === '-' ? 0 : files[0], 'utf8')));
 	} else {
-		console.error('usage: check-licences.mjs npm <package-lock.json>... | go <go-licenses.csv> [<own module>]');
+		console.error(
+			'usage: check-licences.mjs npm <package-lock.json>... | go <go-licenses.csv> [<own module>] | cargo <metadata.json|->'
+		);
 		return 2;
 	}
 	for (const p of problems) console.log(`::error title=dependency licence::${p}`);
