@@ -1,6 +1,6 @@
 {
 	"font-size": {
-		"lib/activity/ActivityHeatmap.svelte": 3,
+		"lib/activity/ActivityHeatmap.svelte": 2,
 		"lib/aids/Anatomy.svelte": 1,
 		"lib/aids/CharacterOrigin.svelte": 1,
 		"lib/components/AiTag.svelte": 1,
@@ -61,7 +61,6 @@
 		"routes/sources/+page.svelte": 9
 	},
 	"radius": {
-		"lib/activity/ActivityHeatmap.svelte": 1,
 		"lib/admin/DashboardAdmin.svelte": 1,
 		"lib/admin/UserOverviewDetail.svelte": 1,
 		"lib/components/Flag.svelte": 1,
@@ -97,7 +96,7 @@
 	},
 	"spacing": {
 		"app.css": 2,
-		"lib/activity/ActivityHeatmap.svelte": 5,
+		"lib/activity/ActivityHeatmap.svelte": 4,
 		"lib/activity/HeatmapGarden.svelte": 2,
 		"lib/activity/HeatmapMonth.svelte": 1,
 		"lib/admin/DashboardAdmin.svelte": 1,

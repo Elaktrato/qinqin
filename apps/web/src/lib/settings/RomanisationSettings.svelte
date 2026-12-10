@@ -31,6 +31,8 @@
 		always: t('settings.romanisation.always'),
 		never: t('settings.romanisation.never')
 	};
+	// A Japanese workspace has romaji alone: the section names it, so "romanisation" is not read as furigana too.
+	const romajiOnly = $derived(types.length === 1 && types[0] === 'romaji');
 	const NOTES: Partial<Record<RomanisationType, string>> = {
 		pinyin: t('settings.romanisation.pinyinNote'),
 		romaji: t('settings.romanisation.romajiNote')
@@ -51,8 +53,8 @@
 </script>
 
 {#if workspace && types.length > 0}
-	<Section title={t('settings.romanisation.title')} level={4}>
-		<p class="note">{t('settings.romanisation.intro')}</p>
+	<Section title={t(romajiOnly ? 'settings.romanisation.titleRomaji' : 'settings.romanisation.title')} level={4}>
+		<p class="note intro">{t(romajiOnly ? 'settings.romanisation.introRomaji' : 'settings.romanisation.intro')}</p>
 		{#each types as type (type)}
 			<fieldset class="type" data-romanisation={type}>
 				<legend>{LABELS[type]}</legend>
@@ -102,6 +104,10 @@
 		margin: 0;
 		color: var(--readable-muted);
 		font-size: var(--font-size-s);
+	}
+	/* A step between the intro and the first switch's label. */
+	.intro {
+		margin-bottom: var(--space-3);
 	}
 	.error {
 		margin: 0;

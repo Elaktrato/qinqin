@@ -17,11 +17,12 @@
 	import type { CourseWord } from '#lib/api/courses.ts';
 	import { pickCourse } from './courseData';
 	import { CourseView } from './courseView.svelte';
-	import { loadWordInfo } from './lessonData';
+	import { courseGlosses, loadWordInfo } from './lessonData';
 	import { roadmap as buildRoadmap, titleText, type RoadmapUnit } from './roadmap';
 	import { freeStudyGuide, graduated } from './graduation';
 	import { featureKnownOff } from '#lib/features/index.ts';
 	import { courseHref } from './route';
+	import { settingsHref } from '#lib/settings/tabs.ts';
 
 	let { courseId }: { courseId: string | null } = $props();
 
@@ -87,15 +88,17 @@
 			.finally(() => (marking = false));
 	});
 
-	// While online, the entries of the current unit and the next one are fetched, so the worker keeps them (Ruling 9).
+	// While online, the entries of the current unit and the next one are fetched, so the worker keeps them (Ruling 9),
+	// into the workspace's session glosses too, so the first lesson opened from here starts without waiting on them.
 	$effect(() => {
 		const course = view?.course;
 		const current = view?.state?.current;
-		if (!course || !current) return;
+		if (!view || !course || !current) return;
 		const units = course.sections.flatMap((s) => s.units);
 		const at = units.findIndex((u) => u.id === current.unit);
 		if (at < 0) return;
-		void loadWordInfo(units.slice(at, at + 2).flatMap((u) => u.words));
+		const glosses = courseGlosses(session.caches.courses, session.workspaces.current?.id === view.workspaceId ? session.workspaces.current : { id: view.workspaceId });
+		void loadWordInfo(units.slice(at, at + 2).flatMap((u) => u.words), undefined, undefined, glosses);
 	});
 
 	const uncarded = $derived(view?.course && view.state && view.history ? uncardedMetWords(view.course, view.state.met, view.history.cards) : []);
@@ -133,7 +136,6 @@
 </svelte:head>
 
 <div class="page-body roadmap">
-	{#if look.koi}<KoiField seed={11} count={9} height={560} still={!look.waterMotion} />{/if}
 	<PageHead title={view?.course ? titleText(view.course.title, language) : t('features.courses.title')} back="/study">
 		{#snippet actions()}
 			{#if map}<span class="met">{t('courses.roadmap.words', { met: formatNumber(map.met), total: formatNumber(map.total) })}</span>{/if}
@@ -189,7 +191,14 @@
 		{/if}
 
 		{#if map.placement}
-			<p><Button variant="plain" href={map.placement}>{t('courses.roadmap.findPlace')}</Button></p>
+			<p class="link-line"><Button variant="plain" href={map.placement}>{t('courses.roadmap.findPlace')}</Button></p>
+		{/if}
+		{#if view.listeningHidden}
+			<!-- #488: listening lessons are left out with no voice; said once, quietly, with where to get one. -->
+			<p class="quiet" data-testid="course-listening-hidden">
+				{t('courses.roadmap.listeningHidden')}
+				<Button variant="plain" href={settingsHref('sound')}>{t('settings.screens.sound')}</Button>
+			</p>
 		{/if}
 		{#if uncarded.length > 0}
 			<p class="quiet">
@@ -237,6 +246,10 @@
 		<footer class="credits">
 			<p>{course.name} · {course.license}{course.attribution ? ` · ${course.attribution}` : ''}</p>
 		</footer>
+		<!-- The pond: a band of water at the end of the course, never behind its text (as on Study). -->
+		{#if look.koi}
+			<div class="pond" aria-hidden="true"><KoiField seed={11} count={5} height={180} still={!look.waterMotion} /></div>
+		{/if}
 
 		<div class="dock">
 			{#if map.next}
@@ -249,10 +262,13 @@
 </div>
 
 <style>
-	/* The koi pond sits behind the page's content (#357). */
-	.roadmap {
+	/* The koi pond (#357): its own band, so no koi swims behind a line of text. */
+	.pond {
 		position: relative;
 		isolation: isolate;
+		height: 180px;
+		margin-top: var(--space-4);
+		overflow: hidden;
 	}
 	.met,
 	.quiet,
@@ -272,6 +288,10 @@
 	p {
 		margin: 0;
 		overflow-wrap: anywhere;
+	}
+	/* A text link alone on its line: its words line up with the text above and below, not its 8px padding. */
+	.link-line {
+		margin-inline-start: calc(-1 * var(--space-2));
 	}
 	.unit-head {
 		display: flex;
@@ -333,9 +353,9 @@
 	}
 	.dock {
 		position: sticky;
-		bottom: var(--bottom-bar-space, 0);
+		bottom: var(--bottom-bar-space, 0px);
 		margin-top: var(--space-4);
-		padding-block: var(--space-3);
+		padding-block: var(--space-3) calc(var(--space-3) + var(--bottom-safe-pad));
 		background: var(--panel);
 	}
 </style>

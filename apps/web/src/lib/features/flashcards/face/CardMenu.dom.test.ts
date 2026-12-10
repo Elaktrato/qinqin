@@ -100,6 +100,22 @@ describe('opening the menu from the card (#359)', () => {
 		expect(onmenu).toHaveBeenCalledTimes(3);
 	});
 
+	it('between cards the options button stays in the top bar, disabled, and a press does nothing (#486)', async () => {
+		vi.useFakeTimers();
+		const onmenu = vi.fn();
+		render(CardHarness, { card: PrimaryCard, onmenu, menuDisabled: true });
+		const button = screen.getByRole('button', { name: 'Card options' }) as HTMLButtonElement;
+		expect(button.disabled).toBe(true);
+		expect(button.closest('.session-top')).not.toBeNull();
+		await fireEvent.click(button);
+		const card = screen.getByLabelText('Recognise card');
+		await fireEvent.pointerDown(card, { pointerType: 'touch', button: 0, clientX: 10, clientY: 10, isPrimary: true });
+		vi.advanceTimersByTime(LONG_PRESS_MS);
+		await fireEvent.pointerUp(card, { pointerType: 'touch', button: 0, clientX: 10, clientY: 10, isPrimary: true });
+		await fireEvent.keyDown(card, { key: 'ContextMenu' });
+		expect(onmenu).not.toHaveBeenCalled();
+	});
+
 	it('without a menu: no options button, and a press does nothing', async () => {
 		render(CardHarness, { card: PrimaryCard });
 		expect(screen.queryByRole('button', { name: 'Card options' })).toBeNull();

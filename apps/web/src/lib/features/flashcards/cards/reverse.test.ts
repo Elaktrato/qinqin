@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Entry } from '#lib/api/types.ts';
+import { dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
 import {
 	acceptedReverseAnswers,
 	buildReverseFront,
@@ -63,6 +64,22 @@ describe('buildReverseFront', () => {
 			{ pos: [], tags: ['reading:hè'], glosses: ['to shout'] }
 		] as unknown as Entry['senseGroups'];
 		expect(buildReverseFront(entry({ senseGroups: groups }), 'hè')).toEqual({ pos: [], glosses: ['to shout'] });
+	});
+
+	it('prompts with the first dictionary of the person\'s order, never a hidden one (#503)', () => {
+		const groups = [
+			{ dictionaryId: 1, dictionaryName: 'JMdict', pos: ['n'], tags: [], glosses: ['liked'] },
+			{ dictionaryId: 2, dictionaryName: 'Short', pos: [], tags: ['short'], glosses: ['likeable'] },
+			{ dictionaryId: 3, dictionaryName: 'Mono', pos: [], tags: [], glosses: ['心がひかれること'] }
+		] as unknown as Entry['senseGroups'];
+		const view = (settings: Record<string, unknown>, hidden: number[] = []) => ({
+			...dictionaryPrefs({ settings } as never),
+			hidden: new Set(hidden)
+		});
+		expect(buildReverseFront(entry({ senseGroups: groups }))).toEqual({ pos: ['n'], glosses: ['liked'] });
+		expect(buildReverseFront(entry({ senseGroups: groups }), undefined, view({ dictionaryOrder: [2, 1] }))).toEqual({ pos: [], glosses: ['likeable'] });
+		expect(buildReverseFront(entry({ senseGroups: groups }), undefined, view({ dictionaryOrder: [3, 2, 1] }, [3]))).toEqual({ pos: [], glosses: ['likeable'] });
+		expect(buildReverseFront(entry({ senseGroups: groups }), undefined, view({ dictionaryOrder: [3, 2, 1], lookupHiddenDictionaries: [3, 2] }))).toEqual({ pos: ['n'], glosses: ['liked'] });
 	});
 
 	it('never contains the written form', () => {

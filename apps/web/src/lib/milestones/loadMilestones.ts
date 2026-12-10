@@ -12,7 +12,7 @@ import { fetchSchemeCharacters, getSchemeEntries, getSchemes } from '#lib/api/sc
 import type { CharRow } from '#lib/api/types.ts';
 
 import { COURSES_ID, FLASHCARDS_ID, JOURNAL_ID, READER_ID, featureEnabled } from '#lib/features/index.ts';
-import { workspaceCourse } from '#lib/features/courses/courseData.ts';
+import { shownWorkspaceCourse } from '#lib/features/courses/shown.ts';
 import { levelDecks, levelItems, ownedLevelDeckId } from '#lib/features/flashcards/decks/systemDecks.ts';
 import { usesHan } from '#lib/languages/index.ts';
 import type { FeatureSwitchesValue } from '#lib/features/switches.svelte.ts';
@@ -24,6 +24,7 @@ import type { StudyCard } from '#lib/studycore/types.ts';
 import { vacationRuns } from '#lib/studycore/vacation.ts';
 import type { Timelines } from '#lib/weekly/replay.ts';
 import { MILESTONE_KEY_PREFIX, courseFamilies, enabledFamilies, logFamilies } from './catalogue';
+import { shownAfterHide } from '#lib/home/homePrompts.ts';
 import { courseNames, reachedFromCourse } from './courseReached';
 import { milestoneTitle } from './milestoneText';
 import { milestoneCard, milestoneHistory, unseenReached, type CardPlan, type HistoryItem } from './plan';
@@ -178,11 +179,20 @@ async function loadLevels(
  * the replay families from `week` and the installed levels. Before the
  * feature switches are loaded nothing is computed: no card, seen rows only.
  * Callers guard against a stale answer (workspace switch) themselves.
+ * `hiddenAt` (Home) leaves milestones reached before the last Hide off the card; the history keeps them.
  */
 export async function loadMilestones(
 	session: Session,
 	workspaceId: number,
-	opts: { scope: 'home' | 'week'; language: string; states: FeatureSwitchesValue; now?: number; week?: WeekInputs }
+	opts: {
+		scope: 'home' | 'week';
+		language: string;
+		states: FeatureSwitchesValue;
+		now?: number;
+		week?: WeekInputs;
+		/** Home: when the card was last hidden (the `home-prompts` row); the card names only milestones reached after it. */
+		hiddenAt?: string | null;
+	}
 ): Promise<MilestonesView> {
 	hookOnline(session);
 	const now = opts.now ?? Date.now();
@@ -237,7 +247,7 @@ export async function loadMilestones(
 			reached = [...reached, ...replayed].sort((a, b) => a.at - b.at);
 		}
 		if (courseFamilies(families).size > 0 && data.courseEvents.length > 0) {
-			const course = await workspaceCourse(session, { id: workspaceId, language: opts.language });
+			const course = await shownWorkspaceCourse(session, { id: workspaceId, language: opts.language });
 			if (course !== null) {
 				names = new Map([...names, ...courseNames(course, getLanguage())]);
 				reached = [...reached, ...reachedFromCourse(course, data.courseEvents, day, now)].sort((a, b) => a.at - b.at);
@@ -245,7 +255,8 @@ export async function loadMilestones(
 		}
 	}
 
-	const plan = states.status === 'ready' ? milestoneCard(unseenReached(reached, seenIds(live, pending)), today) : { kind: 'none' as const };
+	const unseen = shownAfterHide(unseenReached(reached, seenIds(live, pending)), { levelCheck: {}, milestonesHiddenAt: opts.hiddenAt ?? null });
+	const plan = states.status === 'ready' ? milestoneCard(unseen, today) : { kind: 'none' as const };
 	const titles = new Map<string, string>();
 	const title = (id: string): string | null => {
 		const known = titles.get(id);

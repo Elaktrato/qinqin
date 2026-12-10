@@ -28,7 +28,8 @@ describe('analyse', () => {
 		expect(analyse(new Float32Array(0), 16000)).toEqual({
 			contour: { points: [], medianHz: null, start: 0, end: 0 },
 			seconds: 0,
-			truncated: false
+			truncated: false,
+			waveform: { rate: 200, min: new Float32Array(0), max: new Float32Array(0), peak: 0, seconds: 0 }
 		});
 	});
 });

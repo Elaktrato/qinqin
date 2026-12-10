@@ -39,7 +39,7 @@
 
 <div class="page-body community">
 	<h1>{t('nav.community')}</h1>
-	<Tabs label={t('nav.community.tabs')} {tabs} bind:selected onselect={select}>
+	<Tabs label={t('nav.community.tabs')} {tabs} bind:selected onselect={select} scroll>
 		{#snippet panel(id)}
 			<div class="panel">
 				{#if id === 'groups'}

@@ -12,9 +12,8 @@
 	import type { CardAudio } from '#lib/audio/cue.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import type { StarterFront } from '#lib/starter/starter.ts';
-	import { buildVocabFaces } from './cardView';
+	import { buildVocabFaces, cardDictionaries } from './cardView';
 	import { existingApp } from '#lib/context/context.ts';
-	import { dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
 	import CardGlosses from './CardGlosses.svelte';
 	import AnswerAids from '../face/AnswerAids.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
@@ -37,9 +36,11 @@
 		 * first time at a stage. Without it (or with a null front) the card is the normal card.
 		 */
 		starter?: { front: StarterFront | null; note: string | null } | null;
+		/** The card's own workspace (the session's, #503): its dictionary order and hidden dictionaries; absent: the current one. */
+		workspaceId?: number | null;
 	}
 
-	let { item, entry, revealed, onDone, audio, starter = null }: Props = $props();
+	let { item, entry, revealed, onDone, audio, starter = null, workspaceId = null }: Props = $props();
 	const front = $derived(starter?.front ?? null);
 	// Hidden romanisation (#284): the answer's reading table drops a hidden type (ReadingTable).
 	const roman = useRomanisation();
@@ -55,9 +56,10 @@
 				: (entry.sentences.find((candidate) => candidate.id === item.card?.sentenceId) ?? null)
 	);
 	// A card pinned to a reading (#346, a Starter word's) shows only that reading's meanings.
-	// The person's own dictionary names and order on the source line (#397).
+	// The person's own dictionary names and order on the source line (#397), and the dictionaries the card's own
+	// workspace hides or keeps out of lookups left out (#503).
 	const cardSession = existingApp()?.session;
-	const prefs = $derived(dictionaryPrefs(cardSession?.workspaces.current));
+	const prefs = $derived(cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null));
 	const faces = $derived(buildVocabFaces(entry, shownSentence, entry.language, item.card?.reading, prefs));
 
 	// The prompt is the word alone; its readings and example sentence belong

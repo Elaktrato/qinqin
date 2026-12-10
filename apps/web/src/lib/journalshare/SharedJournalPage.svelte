@@ -96,6 +96,7 @@
 				{ id: 'mine', label: t('journalShare.list.mine') }
 			]}
 			bind:selected={tab}
+			scroll
 		>
 			{#snippet panel(id: string)}
 				{#if id === 'mine'}

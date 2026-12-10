@@ -13,7 +13,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
 import { expect, test, type Learner } from '../support/fixtures';
-import { PHONE, expectNoSidewaysScroll, sidewaysOverflow } from '../support/layout';
+import { PHONE, expectNoSidewaysScroll, expectNoWrappedActions, sidewaysOverflow, wrappedActions } from '../support/layout';
 import { addBook, addBookChapters, addCards, putRow } from '../support/study';
 import { ulid, signInPage } from '../support/api';
 import { interfaceLang, msg, msgPattern, startButton } from '../support/messages';
@@ -27,7 +27,7 @@ test.describe.configure({ timeout: 120_000 });
 /** The learner's Settings screens (lib/settings/tabs.ts SETTINGS_SCREENS; Admin is the administrator's; the dictionary page needs an id). */
 const LEARNER_TABS = ['account', 'password', 'twostep', 'tokens', 'signin', 'files', 'yourdata', 'privacy', 'study', 'known', 'timeoff', 'scheduling', 'studymore', 'display', 'aids', 'sound', 'features', 'ai', 'appearance', 'access', 'layout', 'notifications', 'keyboard', 'workspaces', 'data', 'dictionary-add', 'about'];
 /** The admin area's pages (ADMIN_SECTIONS in lib/admin/sections.ts, #367; '' is the home; user needs an id). */
-const ADMIN_SECTIONS = ['', 'dashboard', 'audit', 'users', 'user-new', 'overview', 'roles', 'groups', 'signups', 'security', 'signin', 'email', 'backup', 'updates', 'health', 'defaults', 'storage', 'reports', 'announcements', 'inactivity', 'languages', 'ai'];
+const ADMIN_SECTIONS = ['', 'dashboard', 'audit', 'users', 'user-new', 'overview', 'roles', 'groups', 'signups', 'security', 'signin', 'email', 'backup', 'updates', 'health', 'defaults', 'storage', 'reports', 'announcements', 'inactivity', 'languages', 'ai', 'speech'];
 
 /** A run of 120 characters with no break opportunity. */
 const LONG = 'x'.repeat(120);
@@ -46,6 +46,8 @@ async function check(page: Page, path: string): Promise<void> {
 	await test.step(path, async () => {
 		await open(page, path);
 		await expectNoSidewaysScroll(page, path);
+		// No short action label breaks across lines (#489).
+		await expectNoWrappedActions(page, path);
 	});
 }
 
@@ -285,6 +287,56 @@ test('Home and the roadmap with a course fit a 360 px phone: the start card, the
 	await expect(page.getByTestId('course-graduation')).toBeVisible();
 	await check(page, '/');
 	await expect(page.getByTestId('course-widget').getByText(msg('widgets.course.done'))).toBeVisible();
+});
+
+// The activity widget is a Home widget (lib/stats/manifest.ts, surfaces: home); Progress has no heatmap.
+test('the activity widget\'s types are one row that scrolls sideways on Home (#487)', async ({ page, learner }) => {
+	await addCards(learner, 'ja', [{ kind: 'vocab', written: '学校', reviewedDaysAgo: 1 }]);
+	for (const path of ['/']) {
+		await test.step(path, async () => {
+			await open(page, path);
+			const bar = page.getByRole('toolbar', { name: msg('stats.activity.types') });
+			const tabs = bar.getByRole('button');
+			await expect(tabs.first()).toBeVisible();
+			// Every type the server lists, on one line: all tabs share a top edge.
+			const tops = await tabs.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
+			expect(tops.length).toBeGreaterThan(5);
+			expect(new Set(tops).size, `${path}: the types wrap onto ${new Set(tops).size} lines`).toBe(1);
+			// The row is wider than the phone and scrolls inside itself; the page does not.
+			const row = await bar.evaluate((el) => ({ scroll: el.scrollWidth, client: el.clientWidth, overflow: getComputedStyle(el).overflowX }));
+			expect(row.scroll).toBeGreaterThan(row.client);
+			expect(row.overflow).toBe('auto');
+			await expect(bar).toHaveAttribute('data-more-right', '');
+			// The cue: a fade at the right edge only (a mask, from the --space-6 token).
+			const fade = () =>
+				bar.evaluate((el) => {
+					const style = getComputedStyle(el);
+					return { left: style.getPropertyValue('--fade-left').trim(), right: style.getPropertyValue('--fade-right').trim(), mask: style.maskImage };
+				});
+			expect(await fade()).toEqual({ left: '0px', right: expect.stringMatching(/rem/), mask: expect.stringContaining('linear-gradient') });
+			await expectNoSidewaysScroll(page, path);
+			// One tab stop; End moves to the last type and brings it into view without scrolling the page.
+			await tabs.first().focus();
+			const pageY = await page.evaluate(() => window.scrollY);
+			await page.keyboard.press('End');
+			const last = tabs.last();
+			await expect(last).toBeFocused();
+			await expect
+				.poll(() =>
+					bar.evaluate((el) => {
+						const r = el.getBoundingClientRect();
+						const l = (el.lastElementChild as HTMLElement).getBoundingClientRect();
+						return l.left >= r.left - 0.5 && l.right <= r.right + 0.5;
+					})
+				)
+				.toBe(true);
+			await expect(bar).toHaveAttribute('data-more-left', '');
+			await expect(bar).not.toHaveAttribute('data-more-right');
+			expect(await fade()).toMatchObject({ left: expect.stringMatching(/rem/), right: '0px' });
+			expect(await page.evaluate(() => window.scrollY)).toBe(pageY);
+			await expectNoSidewaysScroll(page, `${path} (scrolled to the end)`);
+		});
+	}
 });
 
 test('the mistake notebook with items fits a 360 px phone (#227)', async ({ page, learner }) => {
@@ -770,6 +822,93 @@ test('a planted overflow fails the guard', async ({ page }) => {
 	await expectNoSidewaysScroll(page, 'a label in a positioned scrolling wrapper');
 });
 
+test('a planted wrapped action fails the wrapped-action guard (#489)', async ({ page }) => {
+	await open(page, '/');
+	expect(await wrappedActions(page), 'Home has no wrapped action before anything is planted').toEqual([]);
+	// A short label beside a long title in a flex row: the title takes the room and the label breaks between its
+	// characters (変 / 更).
+	await page.evaluate(() => {
+		const row = document.createElement('div');
+		row.style.cssText = 'display: flex; gap: 8px; width: 300px';
+		const title = document.createElement('h2');
+		title.style.margin = '0';
+		title.textContent = 'HSK 3.0（漢字）· 3,106字中7字が定着以上'.repeat(2);
+		const button = document.createElement('button');
+		button.className = 'planted-action';
+		button.textContent = '変更';
+		row.append(title, button);
+		document.querySelector('main')!.append(row);
+	});
+	expect((await wrappedActions(page)).join('\n')).toContain('planted-action');
+	await expect(expectNoWrappedActions(page, 'planted action')).rejects.toThrow(/broken across lines/);
+	// Visually hidden text (clipped to a pixel) wraps by design and is not reported.
+	await page.evaluate(() => {
+		const button = document.querySelector<HTMLElement>('.planted-action')!;
+		button.style.flexShrink = '0';
+		const hidden = document.createElement('span');
+		hidden.textContent = '閉じる';
+		hidden.style.cssText = 'position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)';
+		button.textContent = '';
+		button.append(hidden);
+	});
+	await expectNoWrappedActions(page, 'a visually hidden label');
+
+	// A word split between two letters in a box narrower than the word ("Gramma / tik") fails; hyphenated it passes,
+	// and a word wider than the phone's column may break anywhere (the last resort against sideways scrolling).
+	await page.evaluate(() => {
+		const link = document.createElement('a');
+		link.href = '#';
+		link.className = 'planted-word';
+		link.style.cssText = 'display: inline-block; width: 3em; overflow-wrap: anywhere';
+		link.lang = 'de';
+		link.textContent = 'Neue Grammatik';
+		document.querySelector('main')!.append(link);
+	});
+	expect((await wrappedActions(page)).join('\n')).toMatch(/planted-word .*word split/);
+	await page.evaluate(() => {
+		document.querySelector<HTMLElement>('.planted-word')!.style.hyphens = 'auto';
+	});
+	await expectNoWrappedActions(page, 'a hyphenated word');
+	await page.evaluate((long) => {
+		const link = document.querySelector<HTMLElement>('.planted-word')!;
+		link.style.hyphens = '';
+		link.style.width = '';
+		link.textContent = long;
+	}, LONG);
+	await expectNoWrappedActions(page, 'a word wider than the screen');
+});
+
+test('a short action beside a long heading stays on one line: the character map\'s Change (#489)', async ({ page, learner }) => {
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
+	// The fixture's level list has a long name, so the map's heading fills its line (in Japanese: … · 1字中0字が定着以上).
+	await learner.api.call('PUT', `/api/workspaces/${learner.workspaces.zh}`, { settings: { masteryMap: { grading: 'pack:e2e-zh-levels' } } });
+	await check(page, '/stats/characters');
+	await expect(page.getByRole('button', { name: msg('stats.map.change') })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 2, name: /Chinese end-to-end test levels/ })).toBeVisible();
+	await expectNoWrappedActions(page, '/stats/characters with a long grading name');
+});
+
+test('the course path\'s step names break only between words, under each step (#489)', async ({ page, learner }) => {
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
+	await check(page, '/courses/e2e-zh-course');
+	const steps = page.locator('.stream-step');
+	await expect(steps.last().locator('.label')).toHaveText(msg('courses.stream.test'));
+	// The fixture's unit has no grammar lesson: every step name in turn on the step at the path's right edge (its
+	// third), where the room beside the step is smallest ("Gramma / tik" in German, from an owner's phone).
+	const names = ['grammar', 'listening', 'speaking', 'practice', 'reading', 'script'].map((kind) => msg(`courses.lesson.${kind}`));
+	names.push(msg('courses.lesson.words', { n: 12 }), msg('courses.lesson.catchUp', { n: 12 }), msg('courses.stream.test'));
+	const right = steps.nth(2);
+	for (const name of names) {
+		await right.locator('.label').evaluate((el, text) => (el.textContent = text), name);
+		await expectNoWrappedActions(page, `the course path with "${name}" on the right`);
+		await expectNoSidewaysScroll(page, `the course path with "${name}" on the right`);
+		// The name is centred under its step.
+		const dot = (await right.locator('.dot').boundingBox())!;
+		const label = (await right.locator('.label').boundingBox())!;
+		expect(Math.abs(dot.x + dot.width / 2 - (label.x + label.width / 2)), `"${name}" centred under its step`).toBeLessThan(1);
+	}
+});
+
 test('a grammar diagram and a word map fit a 360 px phone, light and dark (#276)', async ({ page, learner }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
 	// The suite installs no grammar pack: a planted lesson whose example carries a diagram.
@@ -870,10 +1009,27 @@ test('two grammar packs as one list per level, the topic filter and a lesson\'s 
 		route.fulfill({ json: { pack: ownPack, lesson, prev: '', next: 'n4-deshou', related, tags: ownLessons[0].tags } })
 	);
 
+	// A finished run of 〜でしょう (#491): its row shows the check; the others keep the slot empty.
+	const now = Date.now();
+	await learner.api.post('/api/events/batch', {
+		events: [{ id: ulid(now), workspaceId: learner.workspaces.ja, device: 'web', ts: new Date(now).toISOString(), type: 'grammar', payload: { point: 'e2e-points:deshou', mode: 'lesson', score: 3, total: 3 } }]
+	});
+
 	await check(page, '/grammar');
 	await expect(page.getByRole('heading', { name: points.name })).toBeVisible();
-	await expect(page.getByRole('link', { name: /〜でしょう/ })).toBeVisible();
+	const deshou = page.getByRole('link', { name: /〜でしょう/ });
+	await expect(deshou).toBeVisible();
 	await expect(page.getByText(msg('grammar.browse.sameAs', { title: ownLessons[1].title, level: levels[1].name }))).toBeVisible();
+	// Stacked rows (#491): every pattern starts at the same left edge, the meaning under it; the check only where done.
+	await expect(deshou.getByRole('img', { name: msg('grammar.browse.lessonDone') })).toBeVisible();
+	await expect(page.getByRole('img', { name: msg('grammar.browse.lessonDone') })).toHaveCount(1);
+	const lefts = await page.locator('.point-row .pattern').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().left)));
+	expect(lefts.length).toBeGreaterThan(2);
+	expect(new Set(lefts).size).toBe(1);
+	const [pattern, meaning] = await Promise.all([deshou.locator('.pattern').boundingBox(), deshou.locator('.meaning').boundingBox()]);
+	expect(meaning!.y).toBeGreaterThanOrEqual(pattern!.y + pattern!.height - 1);
+	const slots = await page.locator('.point-row .slot').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().right)));
+	expect(new Set(slots).size).toBe(1);
 
 	// The topic filter (#373): one topic keeps its rows and fits the phone.
 	await page.getByRole('combobox', { name: msg('grammar.browse.topic') }).selectOption('obligation');

@@ -17,6 +17,7 @@ vi.mock('./lessonData', async (importOriginal) => ({
 	loadGrammarItems: vi.fn(async () => new Map())
 }));
 
+import { goto } from '$app/navigation';
 import { course, courses } from '#lib/api/courses.ts';
 import type { StudyEventBody } from '#lib/api/types.ts';
 import { loadStudyHistory } from '#lib/studycore/data.ts';
@@ -203,15 +204,97 @@ describe('the lesson player (#222)', () => {
 		render(LessonPlayer, { props: { route: { view: 'placement', course: 'zh-test', section: 'level-1' } }, context: ctx.context });
 		await waitFor(() => expect(document.querySelector('.question')).not.toBeNull());
 		const asked = await answerAll({ right: false });
-		await screen.findByRole('heading', { level: 1, name: 'Start at Start' });
+		// The course starts in Level 1: the start section's only unit has nothing to practise and is not shown (#488).
+		await screen.findByRole('heading', { level: 1, name: 'Start at Level 1' });
 		// Decided early: 3 words, at most 6 questions, and a fail is certain after two wrong answers.
 		expect(asked).toBeLessThan(6);
 		expect(screen.getByText(/stopped early/)).toBeTruthy();
 		await waitFor(() => expect(recorded).toHaveLength(2));
 		expect(recorded.map((e) => e.payload)).toEqual([
 			{ kind: 'section-exam', course: 'zh-test', section: 'level-1', score: 0, total: asked, passed: false },
-			{ kind: 'placement', course: 'zh-test', section: 'start' }
+			{ kind: 'placement', course: 'zh-test', section: 'level-1' }
 		]);
 		expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull();
+	});
+});
+
+describe('no empty lesson (#488)', () => {
+	const ev = (id: string, unit: string, lesson: string) => ({
+		id,
+		workspaceId: 7,
+		device: 'web' as const,
+		ts: `2026-12-08T08:00:0${id}Z`,
+		type: 'course',
+		payload: { kind: 'lesson-finished', course: 'zh-test', unit, lesson, score: 1, total: 1, words: [] }
+	});
+	const testPassed = { id: '0', workspaceId: 7, device: 'web' as const, ts: '2026-12-08T07:59:00Z', type: 'course', payload: { kind: 'unit-test', course: 'zh-test', unit: 'hello', score: 1, total: 1, passed: true, early: false } };
+
+	function withListening() {
+		const c = testCourse();
+		const study = c.sections[1].units[1];
+		study.focus = 'listening';
+		study.test = false;
+		study.lessons.push({ id: 'listening', kind: 'listening' });
+		return c;
+	}
+
+	it('a link to a listening lesson with no voice moves on to the next step, recording nothing', async () => {
+		vi.mocked(course).mockResolvedValue(withListening());
+		vi.mocked(loadStudyHistory).mockResolvedValue(history({ courseEvents: [testPassed, ev('1', 'study', 'words-1')] }));
+		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'study', lesson: 'listening' } }, context: ctx.context });
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/courses/play/zh-test/study/practice', { replace: true }));
+		expect(recorded).toEqual([]);
+		expect(screen.queryByText(/nothing to practise/i)).toBeNull();
+		expect(screen.queryByText('This lesson is not in the course any more.')).toBeNull();
+	});
+
+	it('a link to the start unit with nothing to practise moves on to where the path starts', async () => {
+		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'sounds', lesson: 'listening' } }, context: ctx.context });
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/courses/play/zh-test/hello/script', { replace: true }));
+		expect(recorded).toEqual([]);
+	});
+
+	it('a lesson whose words have nothing to ask goes back to the course rather than to itself', async () => {
+		vi.mocked(loadWordInfo).mockImplementation(async (words) => new Map(words.map((w) => [w.key, { key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: null }])));
+		vi.mocked(loadStudyHistory).mockResolvedValue(history({ courseEvents: [ev('1', 'hello', 'script'), ev('2', 'hello', 'words-1'), ev('3', 'hello', 'grammar-shi')] }));
+		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'practice' } }, context: ctx.context });
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/courses', { replace: true }));
+		expect(recorded).toEqual([]);
+	});
+	it('while loading: an announced, busy skeleton under a usable Close, no bare heading or text (#403 States)', async () => {
+		let release!: () => void;
+		vi.mocked(loadStudyHistory).mockImplementation(() => new Promise((res) => (release = () => res(history()))));
+		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'words-1' } }, context: ctx.context });
+		const busy = await screen.findByRole('status');
+		await waitFor(() => expect(loadStudyHistory).toHaveBeenCalled());
+		expect(busy.getAttribute('aria-busy')).toBe('true');
+		expect(busy.textContent?.trim()).toBe('Loading…');
+		expect(busy.closest('.loading')).toBeTruthy();
+		expect(busy.querySelectorAll('.row').length).toBe(4);
+		// The heading stays for screen readers; the screen shows the skeleton, not a bare "Courses".
+		expect(screen.getByRole('heading', { level: 1, name: 'Courses' }).classList.contains('visually-hidden')).toBe(true);
+		expect(screen.getByRole('link', { name: 'Leave the lesson' }).getAttribute('href')).toBe('/courses');
+		release();
+		await waitFor(() => expect(screen.queryByRole('status')).toBeNull());
+	});
+
+	it('a word lesson reads its words once, through the session gloss cache', async () => {
+		vi.mocked(loadStudyHistory).mockResolvedValue(history({ courseEvents: [ev('1', 'sounds', 'listening'), ev('2', 'hello', 'script')] }));
+		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'words-1' } }, context: ctx.context });
+		await screen.findByRole('button', { name: 'Start lesson' });
+		expect(loadWordInfo).toHaveBeenCalledTimes(1);
+		const [words, , , held] = vi.mocked(loadWordInfo).mock.calls[0];
+		expect(words.map((w) => w.key)).toEqual(['你好', '谢谢', '你好', '谢谢']);
+		expect(held).toBe(ctx.session.caches.courses.glosses.get(7)?.byEntry);
+	});
+
+	it('a course not held yet is read beside the course list, not after it', async () => {
+		let list!: (v: (typeof info)[]) => void;
+		vi.mocked(courses).mockImplementation(() => new Promise((res) => (list = res)));
+		render(LessonPlayer, { props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'words-1' } }, context: ctx.context });
+		await waitFor(() => expect(course).toHaveBeenCalledWith('zh-test'));
+		expect(courses).toHaveBeenCalledTimes(1);
+		list([info]);
+		expect(await screen.findByRole('heading', { level: 1, name: 'New words 1' })).toBeTruthy();
 	});
 });

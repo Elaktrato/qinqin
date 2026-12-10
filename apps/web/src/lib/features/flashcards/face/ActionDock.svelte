@@ -62,12 +62,12 @@
 	}
 	.dock {
 		position: sticky;
-		bottom: 0;
+		bottom: var(--bottom-bar-space, 0px);
 		display: grid;
 		gap: var(--space-2);
 		width: 100%;
 		padding-top: var(--space-3);
-		padding-bottom: max(var(--space-5), env(safe-area-inset-bottom));
+		padding-bottom: calc(var(--space-5) + var(--bottom-safe-pad));
 		background: var(--panel);
 		border-top: 1px solid transparent;
 	}

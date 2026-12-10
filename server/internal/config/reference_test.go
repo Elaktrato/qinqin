@@ -305,6 +305,11 @@ func TestEmptyEnvironmentLoadsTheDocumentedDefaults(t *testing.T) {
 		"QINQIN_METRICS_TOKEN":        func() string { return c.Metrics.Token },
 		"QINQIN_METRICS_TOKEN_FILE":   func() string { return c.Metrics.Token },
 		"QINQIN_AUTO_SEED":            func() string { return onOff(c.AutoSeed) },
+		"QINQIN_SPEECH_ENGINE":        func() string { return c.Speech.Engine },
+		"QINQIN_SPEECH_THREADS":       func() string { return strconv.Itoa(c.Speech.Threads) },
+		"QINQIN_SPEECH_IDLE":          func() string { return shortDuration(c.Speech.Idle) },
+		"QINQIN_SPEECH_CACHE_MB":      func() string { return strconv.Itoa(c.Speech.CacheMB) },
+		"QINQIN_PACK_FETCH":           func() string { return onOff(c.Speech.PackFetch) },
 	}
 	// QINQIN_SECRET unset is the state "missing", which the wiki words as
 	// "empty means ... unavailable".
@@ -328,8 +333,8 @@ func TestEmptyEnvironmentLoadsTheDocumentedDefaults(t *testing.T) {
 		}
 	}
 	// Load also hands the doctor nothing set and TESSDATA_PREFIX through.
-	if c.Doctor != (LoadDoctor(envOf(nil))) || c.Tesseract.DataPrefix != "" {
-		t.Errorf("doctor %v, tessdata %q", c.Doctor, c.Tesseract.DataPrefix)
+	if c.Doctor != (LoadDoctor(envOf(nil))) || c.Tesseract.DataPrefix != "" || c.Speech.ORTDylib != "" || c.Speech.Warnings != nil {
+		t.Errorf("doctor %v, tessdata %q, speech %+v", c.Doctor, c.Tesseract.DataPrefix, c.Speech)
 	}
 }
 

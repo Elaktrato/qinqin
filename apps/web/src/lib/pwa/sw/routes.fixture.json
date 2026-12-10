@@ -72,6 +72,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "DELETE /api/admin/packs/available/{id}",
+		"access": "admin"
+	},
+	{
 		"pattern": "DELETE /api/admin/packs/staged/{token}",
 		"access": "admin"
 	},
@@ -93,6 +97,10 @@
 	},
 	{
 		"pattern": "DELETE /api/admin/shared-decks/{id}",
+		"access": "admin"
+	},
+	{
+		"pattern": "DELETE /api/admin/speech/cache",
 		"access": "admin"
 	},
 	{
@@ -396,6 +404,14 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "GET /api/admin/packs/available",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/packs/available/{id}",
+		"access": "admin"
+	},
+	{
 		"pattern": "GET /api/admin/packs/staged/{token}",
 		"access": "admin"
 	},
@@ -421,6 +437,10 @@
 	},
 	{
 		"pattern": "GET /api/admin/shared-decks",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/speech",
 		"access": "admin"
 	},
 	{
@@ -992,6 +1012,14 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/speech",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/speech/clips/{file}",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/starter-sets",
 		"access": "public"
 	},
@@ -1268,6 +1296,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "POST /api/admin/packs/available/{id}",
+		"access": "admin"
+	},
+	{
 		"pattern": "POST /api/admin/packs/staged/{token}",
 		"access": "admin"
 	},
@@ -1445,6 +1477,10 @@
 	},
 	{
 		"pattern": "POST /api/challenges/{id}/seen",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/client-errors",
 		"access": "user"
 	},
 	{
@@ -1708,6 +1744,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/speech",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/study/eligibility",
 		"access": "user"
 	},
@@ -1785,6 +1825,10 @@
 	},
 	{
 		"pattern": "PUT /api/admin/shared-decks/settings",
+		"access": "admin"
+	},
+	{
+		"pattern": "PUT /api/admin/speech",
 		"access": "admin"
 	},
 	{

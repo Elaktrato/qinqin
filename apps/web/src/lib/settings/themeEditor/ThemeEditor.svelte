@@ -399,7 +399,7 @@
 		}
 		.preview-column {
 			position: sticky;
-			top: var(--space-4);
+			top: calc(var(--space-4) + var(--safe-top));
 		}
 	}
 	.hint {

@@ -189,6 +189,14 @@ Each feature refuses loopback and private addresses unless its switch is on:
 
 If the host can reach sensitive internal services, an egress firewall for the container adds a second layer.
 
+**Speech packs** (the natural voice) are fetched only when an administrator presses Install in Server admin → Packs →
+Available to install: never at start, never on a schedule, never because a learner asked for a clip. The download
+goes to the pinned HTTPS addresses built into the server (Hugging Face and the jpreprocess release on GitHub), always
+through the network guard (public addresses only, no switch to allow private ones, no proxy, at most 5 redirects),
+stops at each file's pinned size and is refused on any checksum mismatch. `QINQIN_PACK_FETCH=off` removes even that;
+`qinqin packs fetch` on another machine and `qinqin seed --packs` then install the packs
+([the natural voice](Admin-data-packs#the-natural-voice-speech-packs)).
+
 ## The container and the host
 
 - **Root.** The image has no `USER`: the server runs as root inside the container. The compose file sets
@@ -199,8 +207,17 @@ If the host can reach sensitive internal services, an egress firewall for the co
 - **Files.** The server creates its files for its own user only and removes group and other access from the data
   directory, the database and `backups/` at start ([Files on disk](Admin-secrets#files-on-disk)). Keep the data volume
   and any bind-mounted backup directory unreadable to other host users.
+- **The speech engine** (the natural voice, [record 0012](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0012-server-speech-engine.md))
+  runs as a separate process, never inside the server: the native code (ONNX Runtime, the model parser) cannot touch
+  the server's memory or its database. The server starts it only when a learner asks for a clip, with an empty
+  environment (only the ONNX Runtime library path), in `/`, and gives it only the absolute paths of the installed pack's
+  files. It opens no socket and listens on no port: standard input and output are its only channel, with every frame
+  size-capped. A request is killed after 30 seconds, an idle language exits after `QINQIN_SPEECH_IDLE`, and the server
+  kills every engine process when it stops. The text to speak never appears in a log, URL or error, and the clip cache
+  holds no text and no account. Build with `--build-arg WITH_SPEECH=0` to leave the engine and its libraries out.
 - **Resource caps** (`mem_limit`, `cpus` in the compose file) are commented out on purpose; set them once you know
-  your instance's needs, after the first seed.
+  your instance's needs, after the first seed. The natural voice needs about 400 MB per loaded language
+  ([Deploying](Admin-deploying#the-natural-voice)).
 - Keep the host, Docker and the proxy updated; qinqin's image already takes the Alpine security fixes at build time.
 
 ## Never expose publicly

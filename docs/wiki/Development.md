@@ -94,6 +94,12 @@ npm run e2e -- --headed --debug    # watch and step through
 - Each worker runs its own server on a free loopback port over a copy of the template, with
   `QINQIN_AUTO_SEED=0` and no mail or other network; the AI is the fake provider (`QINQIN_AI_PROVIDER=fake` with a
   throw-away `QINQIN_SECRET`), which never leaves the server. Each test signs in as a new user of its own.
+- The natural voice's specs (`tests/natural-voice.spec.ts`, `screenshots/natural-voice.spec.ts`) start servers of
+  their own with the fake speech engine (`server/cmd/qinqin-speech-fake`, built by the global setup;
+  `QINQIN_E2E_SPEECH_ENGINE=/path` uses another build): it speaks the sidecar's protocol and answers every clip with
+  a 0.5 s sine. `e2e/support/speechPack.ts` writes a fake Japanese speech pack of a few text files at test time,
+  installed with `qinqin seed --packs` before the server starts; no model, no download, no test-only route. Every
+  other server has no speech engine.
 - A browser other than the one the pinned `@playwright/test` version installs:
   `QINQIN_E2E_CHROMIUM=/path/to/chrome npm run e2e`.
 - On a failure the trace, screenshot and video are kept in `apps/web/e2e/test-results/` (open a trace with
@@ -117,6 +123,17 @@ scroller is fine; the page root's `overflow-x: hidden` does not hide anything. `
 it over every main page, every Settings tab and Admin section, the sign-in pages and Settings → Dictionaries and packs with a
 pack whose id, attribution and package line are 120 characters without a space, and shows that a planted
 overflow fails it.
+
+The same pages are checked for wrapped action labels (#489): `expectNoWrappedActions(page, where)` (also in
+`layout.ts`) fails when a button, link, tab or menu item whose text is at most 12 characters (`SHORT_ACTION`)
+renders on more than one line, which in Japanese and Chinese happens between any two characters (変 / 更) when a
+long title beside it takes the room. In a flex row the title takes the room the action leaves (`flex: 1;
+min-width: 0`, as `PageHead` does) and wraps, so the action keeps its one line.
+Only a label squeezed by what sits beside it counts: one that would fit on a line in its container's room (a link in
+running text and a label wider than its own grid cell, a tile's, are left out). The same guard fails when a word of a
+spaced script (Latin, Greek, Cyrillic, Hangul) in an action or a labelled mark breaks between two letters without
+hyphenation although it is narrower than the phone's text column ("Gramma / tik" on the course path); a label that
+may have to break a word uses `hyphens: auto` (the page's `lang` picks the dictionary).
 
 - **A new screen adds its path** to `tests/phone-width.spec.ts` (with the data that makes it long or wide), or
   calls `expectNoSidewaysScroll` in its own spec at `test.use({ viewport: PHONE, hasTouch: true, isMobile: true })`.
@@ -142,7 +159,9 @@ at capture animations stop, the caret is hidden, and `screenshots/capture.css` p
 fallbacks to the fonts Playwright's Linux dependencies install, so the same commit gives the same pixels in CI and in
 a cloud container. `screenshots/offline.spec.ts` (the offline search, entry, Reader lookup and Settings' "Offline
 dictionaries", as `offline-<screen>.<width>.png`) alone lets the service worker run, because an offline page load is
-served by it. A shot may differ in at most 0.1 % of its pixels (per pixel the default colour distance), room for
+served by it. `screenshots/natural-voice.spec.ts` (Settings' "Natural voice (from the server)", Server admin →
+Speech, Available to install and Say it with the natural voice's model wave, as `natural-<screen>.<width>.png`) runs
+on a server with the fake speech engine and pack (below), with a stand-in recorder whose take is a fixed WAV. A shot may differ in at most 0.1 % of its pixels (per pixel the default colour distance), room for
 font rendering, not for a changed word or colour. deviceScaleFactor 1 keeps the PNGs small.
 
 **A PR that changes a screen on purpose** updates its baselines in the same PR:
@@ -203,7 +222,8 @@ SvelteKit caught the failure (the client hook `handleError` hands it over), and 
 tab recovered from one (the retry counts failed starts in a row; a start that worked ends the count, #444).
 
 Not covered, still checked by hand: Firefox and Safari (WebKit), real phones and the installed app (install
-prompt, home-screen app, safe areas, the on-screen keyboard), the update bar after a new version, the stroke
+prompt, home-screen app, the on-screen keyboard; safe areas are checked by `safe-area.spec.ts` with an emulated
+navigation bar, #483), the update bar after a new version, the stroke
 animations, writing, tone, sentence and cloze cards, Japanese deinflection in the reader (the fixture has no
 rule-table pack), audio, the journal, grammar lessons, Settings → Server admin (users, packs, backup) and the account
 backup download, two-step sign-in and email, and anything that looks wrong without failing (layout, colours,
@@ -213,7 +233,7 @@ themes) beyond the screens the screenshot baselines cover.
 
 `npm --prefix apps/web run build` writes the SPA to `apps/web/build`; the Dockerfile copies that directory into the Go binary (`//go:embed` in `server/internal/webdist`) before compiling. The build also writes `build/service-worker.js` (hand-written, no Workbox; the logic lives in `apps/web/src/lib/pwa/sw/`; its version is `QINQIN_BUILD_ID` or the git hash plus the build time). The app icons are generated by `node apps/web/scripts/make-icons.mjs` and committed. Set the version, commit and build date the binary reports (`GET /api/version`, the text sources' user agent) with `go build -ldflags "-X main.version=1.2.3 -X main.commit=<sha> -X main.buildDate=<RFC 3339>" ./cmd/qinqin` (default `dev`; without the flags commit and date come from the Go VCS stamps when present). The Dockerfile takes them as `ARG VERSION`, `COMMIT`, `BUILD_DATE`; the image job passes the tag without its `v` (`dev` for a build that is not a tag), `github.sha` and the commit date in UTC. The release check reads the GitHub Releases the `release` job creates, so a tag must parse as a semantic version (`v0.7.0`, `v0.7.0-rc1`); the image job fails on a `v*` tag that does not (it would otherwise report `dev`). The Dockerfile quotes each `-X` value, so a value with spaces survives.
 
-The Dockerfile has six stages: `web` (the SPA and the stroke pack), `build` (the static Go binary), `images` (the picture packs), `kanjivg` (the Japanese stroke pack; `--build-arg WITH_KANJIVG=0` skips it), `audio` (the Kanji alive pack; `--build-arg WITH_AUDIO=0` skips it, and `KANJIALIVE_*` build arguments override the pins in `scripts/fetch-audio-kanjialive.sh`) and the Alpine runtime (Tesseract unless `--build-arg WITH_OCR=0`; Alpine, not scratch, because the healthcheck needs `wget`). The image has no `USER`, sets `QINQIN_DATA=/data` and `QINQIN_PACKS`, and runs `qinqin serve`.
+The Dockerfile has eight stages: `web` (the SPA and the stroke pack), `build` (the static Go binary), `audio` (the Kanji alive pack; `--build-arg WITH_AUDIO=0` skips it, and `KANJIALIVE_*` build arguments override the pins in `scripts/fetch-audio-kanjialive.sh`), `images` (the picture packs), `kanjivg` (the Japanese stroke pack; `--build-arg WITH_KANJIVG=0` skips it), `tessdata` (the vertical Japanese OCR model; follows `WITH_OCR`), `speech` (the natural voice's speech engine `qinqin-speech`, built from `speech-engine/` with Alpine's Rust 1.100.1 and `cargo build --locked`; `--build-arg WITH_SPEECH=0` skips it) and the Alpine runtime (Tesseract unless `--build-arg WITH_OCR=0`; Alpine's `onnxruntime` and the speech engine at `/usr/libexec/qinqin/qinqin-speech`, with its licence texts in `/usr/share/licenses/qinqin-speech/`, unless `--build-arg WITH_SPEECH=0`; Alpine, not scratch, because the healthcheck needs `wget`). `WITH_SPEECH` is on by default as long as CI's image scan (`security.yml`, which builds with the default) finds no unfixed HIGH or CRITICAL issue in it. Outside Docker, `make speech-engine` builds the engine (Rust 1.100.1; running it needs a system ONNX Runtime 1.30, see `speech-engine/README.md`) and `QINQIN_SPEECH_ENGINE` points the server at it. The image has no `USER`, sets `QINQIN_DATA=/data` and `QINQIN_PACKS`, and runs `qinqin serve`.
 
 **Mascot art.** The flashcards mascot looks for `/mascot/<stage>-<mood>.svg` (stages 1 to 4, moods `sleepy`, `happy`, `proud`, `cheering`) and draws a built-in placeholder when the file is missing. No art is bundled; a build that adds the files under `apps/web/static/mascot/` shows them (the files are embedded in the binary, so they cannot be dropped into a running container).
 
@@ -221,7 +241,7 @@ The Dockerfile has six stages: `web` (the SPA and the stroke pack), `build` (the
 
 The rules of the code's structure (what the API layer may do, where web code lives, how errors are answered and
 shown, how unreadable sync rows are handled, test conventions, browser end-to-end tests, core features instead
-of code plugins) are
+of code plugins, the natural voice in a sidecar process instead of cgo or the browser) are
 written down as architecture records in [`docs/architecture/`](https://github.com/Elaktrato/qinqin/tree/develop/docs/architecture),
 each with how it is enforced. The data rules every client shares are the contracts in `docs/contracts/`. Read
 the record before changing the structure it covers; an issue that changes a rule updates its record.

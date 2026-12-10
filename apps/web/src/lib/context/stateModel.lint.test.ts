@@ -25,6 +25,7 @@ const ALLOWED: Record<string, string> = {
 	'lib/i18n/index.ts:language': 'the interface language of the page: installed before mount, a change reloads the page',
 	'lib/i18n/index.ts:messages': 'the interface catalogue of that language, the same way',
 	'lib/i18n/index.ts:fmtLocale': 'the formatting locale of that language, the same way',
+	'lib/i18n/interfaceLanguage.ts:startedByReload': 'whether this page load is the start a language reload caused: set by the root layout\'s load, used up by its first language check (#484), no user data',
 	'lib/i18n/index.ts:warned': 'missing-key warnings already logged: catalogue keys, no user data',
 	'lib/i18n/format.ts:cache': 'Intl formatters by locale and options',
 	'lib/i18n/message.ts:parsedCache': 'parsed catalogue messages',

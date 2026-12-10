@@ -31,9 +31,9 @@ How the server, the web app, sync, packs, the Android shell and the add-on fit t
 | Lookup | `radicals/` (Kangxi table, `k` in the character universe, components index, radical and part lookup) |
 | Features | `features/` (the per-user switches of the four core features) |
 | Version | `version/` (`GET /api/version`, the contract version, the native bridge level and features, the administrator's release check) |
-| Security | `headers/` (the content security policy every web client lives under, the API's policy, the browser headers on every response, violation reports) |
+| Security | `headers/` (the content security policy every web client lives under, the API's policy, the browser headers on every response, violation reports), `client-errors/` (a client's report of an uncaught error to the server log) |
 | Administration | `storage/` (the storage overview per category, user and pack; sizes and counts only), `updates/` (applying an update through a deployment provider), `offsite-backup/` (scheduled, encrypted off-site backups), `health/` (the health checks and their safe repairs), `maintenance/` (maintenance mode: what every route does while the server is read-only, the 503 answer, the switch) |
-| Settings | `settings/` (workspace settings keys and their merge; the user-global keyed rows `home-layout`, `activity-view`, `widget-options`, `nav-layout` and `workspace-order`) |
+| Settings | `settings/` (workspace settings keys and their merge; the user-global keyed rows `home-layout`, `activity-view`, `widget-options`, `nav-layout`, `workspace-order` and `home-prompts`) |
 | Keyboard | `shortcuts/` (the shortcut registry, keys and matching, the learner's own keys in the `shortcuts` row) |
 | Reminders | `reminders/` (the opt-in `reminders` row, the client's facts, the plan the shell schedules local notifications from, web push routes, the email unsubscribe link) |
 | Data safety | `backup/` (archive format 2, id remapping), `export/` (card export as CSV and Anki, #141), `anki-import/` (Anki import, #60) |
@@ -55,7 +55,7 @@ Every folder, in dependency order (this page's sync model and Events sections af
 
 `auth/` → `groups/` → `group-permissions/` → `user-overview/` → `dashboard/` → `announcements/` → `inactivity/` → `safety/` → `friends/` → `profiles/` → `notifications/` → `activity-feed/` → `challenges/` → `journal-sharing/` → `library-sharing/` → `shared-notes/` → `corrections/` → `languages/` → `dictionary/` → `study-day/` → `packages/` → `offline/` → `yomitan/` → `sync/` → `keyed/` → `features/` → `version/` → `events/` → `study/` → `cards/` → `tones/` → `scheduler/` → `decks/` → `shared-decks/` → `classes/` →
 `levels/` → `frequency/` → `senses/` → `goals/` → `studyplan/` → `weekly/` → `stages/` → `stats/` → `milestones/` → `lemma/` → `segment/` → `reader/` → `library/` → `graded/` → `notes/` → `lookups/` →
-`radicals/` → `strokes/` → `handwriting/` → `origins/` → `pitch/` → `images/` → `aids/` → `starter/` → `topics/` → `journal/` → `grammar/` → `courses/` → `readnext/` → `drills/` → `conjugation/` → `counters/` → `lookalikes/` → `translation/` → `notebook/` → `settings/` → `defaults/` → `audio/` → `shortcuts/` → `reminders/` → `themes/` → `fonts/` → `overlays/` → `examples/` → `backup/` → `uploads/` → `export/` → `anki-import/` → `search/` → `storage/` → `health/` → `offsite-backup/` → `updates/` → `maintenance/` → `pwa/` → `addon/` → `i18n/` → `headers/`
+`radicals/` → `strokes/` → `handwriting/` → `origins/` → `pitch/` → `images/` → `aids/` → `starter/` → `topics/` → `journal/` → `grammar/` → `courses/` → `readnext/` → `drills/` → `conjugation/` → `counters/` → `lookalikes/` → `translation/` → `notebook/` → `settings/` → `defaults/` → `audio/` → `speech/` → `shortcuts/` → `reminders/` → `themes/` → `fonts/` → `overlays/` → `examples/` → `backup/` → `uploads/` → `export/` → `anki-import/` → `search/` → `storage/` → `health/` → `offsite-backup/` → `updates/` → `maintenance/` → `pwa/` → `addon/` → `i18n/` → `headers/` → `client-errors/`
 
 ## Sync model
 
@@ -125,7 +125,7 @@ Every folder, in dependency order (this page's sync model and Events sections af
   use `rows` only for the keyed rows below.
 - The keyed study rows (`goals:workspace`, `study-setup`, `study-plan`, `known:*`, `vacation:*`, `milestone:*`), the personal notes (`note:*`,
   `notecfg`), the lookup history (`lookups`, `lookupcfg`) and the user-global UI rows (`home-layout`,
-  `activity-view`, `widget-options`, `nav-layout`, `workspace-order`, `appearance`, `shortcuts`, `leech-policy`) are keyed rows (`keyed/`).
+  `activity-view`, `widget-options`, `nav-layout`, `workspace-order`, `home-prompts`, `appearance`, `shortcuts`, `leech-policy`) are keyed rows (`keyed/`).
 - There are no code plugins (#199, record 0006). Flashcards, the reader, the journal and grammar are core
   features with a per-user switch (`features/`: `GET /api/features`, `PUT /api/features/{id} {enabled}`; the
   pull collection `features`). Switching off only hides the feature in the client; the server never refuses
@@ -198,6 +198,7 @@ fixes the shape.
 | `home-layout` | **user-global** | `{version: 1, widgets: [widget id]}`; a newer version is read leniently; unknown ids are kept stored, in place; no row = the default layout | `widgets/layout.ts` | `settings/core-rows.json` |
 | `activity-view` | **user-global** | `{version: 1, scope: "workspace"\|"all", hidden: [activity type]}`; any other version reads as the default | `activity/viewPrefs.ts` | `settings/core-rows.json` |
 | `widget-options` | **user-global** | `{version: 1, "activity-heatmap": {layout: "garden"\|"month"\|"week"}}`; no row, a bad version or an unknown layout = `garden`; a newer version is read leniently; every other key kept on write (top-level and inner); re-read before write | `widgets/options.ts` | `settings/widget-options.json` |
+| `home-prompts` | **user-global** | `{version: 1, levelCheck: {<language>: RFC 3339}, milestonesHiddenAt: RFC 3339}`: when Home's level-check offer was last snoozed per language (30 days) and the milestones card last hidden (the card then names only milestones reached after it); a stamp never moves back; unknown members kept on write; re-read before write | `home/homePrompts.ts`, `home/homePromptsStore.ts` | `settings/home-prompts.json` |
 | `appearance` | **user-global** | `{version: 1, mode: "system"\|"light"\|"dark", light: {theme, accent}, dark: {theme, accent}, corners: "sharp"\|"soft"\|"round", spacing: "compact"\|"comfortable", hanziFont: "sans"\|"serif"\|"kai"}`; no row = the defaults (qinqin Day / Night, azure / cyan); each member falls back on its own; a newer version is read leniently; unknown members kept on write; never validated by the server, never remapped on restore | `theme/appearance.ts` (next run) | `themes/appearance.json` |
 | `shortcuts` | **user-global** | `{version: 1, keys: {"<shortcut id>": "<key>"}}`: the learner's own keyboard keys (#306), one key per remapped shortcut replacing its defaults; unknown ids kept on write and ignored on read; a malformed, reserved, fixed or clashing entry is ignored; no row = the defaults | `lib/shortcuts/bindings.ts` | `shortcuts/shortcuts.json` |
 | `leech-policy` | **user-global** | `{version: 1, threshold: 2-99, action: "tag"\|"suspend"\|"off"}`: when a card becomes a leech and what happens then (#66); no row or a bad value = 8 and `tag`; an unknown action reads as `tag`; unknown members kept on write | `lib/studycore/leech.ts` | `study/leeches.json` |

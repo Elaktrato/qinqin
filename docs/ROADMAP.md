@@ -67,6 +67,16 @@ detail.
 The GitHub milestones are the plan; this section names their themes (checked 2026-12-07). Order inside a milestone
 is not a commitment.
 
+### Next release
+
+- **The natural voice** (owner decisions 2026-12-09; [record 0012](architecture/0012-server-speech-engine.md)): the
+  server speaks Japanese and Chinese with the Kokoro models in a speech sidecar, from packs an administrator installs
+  from pinned sources; learners choose the voice in Settings → Sound and speaking, and it reads every play button that
+  would otherwise use the device voice, on Android before the phone's own voice. The engine, the packs, the API, the
+  settings, the admin pages, Say it's model wave from the natural voice (Play the model playing the same clip) and the
+  play buttons are built; the branch carries #519 (Say it waveforms) merged in until #519 lands in `develop`. Spanish
+  stays on the device voice (every Spanish front end is GPL espeak-ng).
+
 ### Maintenance
 
 Technical debt and docs from the survey of 2026-12-04, worked through between the owner's own fixes while daily
@@ -77,6 +87,9 @@ driving, before v1.0:
 - Security and platform: a second independent security review (#424); Capacitor 9 and Gradle 9 for Android (#426).
 - Data: review the short card meanings from JMdict (#383) and OpenJLPT's JMdict corrections (#374).
 - The owner's drawings: lotus stages, level badges and day markers (#107).
+- Privacy clean-up (no issue yet; found while building the natural voice): the lexicon errors that still quote a
+  form or a search text (`server/internal/lexicon`: `search.go`, the best-entry lookups in `lexicon.go`,
+  `compounds.go`) should name a count instead, as `Store.Pinyin`'s errors now do.
 
 ### v1.0 — ready to show others
 

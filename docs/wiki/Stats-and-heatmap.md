@@ -42,7 +42,7 @@ The [Daily goal](Daily-goals) widget, the **This week** widget ([Weekly summary]
 One cell per day over the last 52 weeks, coloured by points. A flashcard review is one point (a grade you changed with Back counts once); reading is one point per started 5 minutes (at most 24 for one stretch); journal entries and script practice answers also count, and a finished [grammar lesson](Grammar-lessons) is one point (each lesson once a day), and so is each [drill](Practice-and-drills) answer and each [course](Courses) lesson, unit test or section exam (each once a day; a course grammar lesson counts as a grammar lesson). Other events (sessions, views, lookups) do not count. Hover a cell for the day's points per source.
 
 - It shows the active workspace by default; **All workspaces** switches to the combined view (tooltips name each workspace).
-- A chip per activity type hides or shows that type. The choice is remembered per user on every device.
+- A tab per activity type hides or shows that type (underlined while it is shown). The tabs are one row: swipe it sideways on a phone; a fade at the edge shows there are more, and with a keyboard Tab reaches the row once and the arrow keys, Home and End move along it. The choice is remembered per user on every device.
 - Vacation days are hatched.
 - Days are your learner's days in your time zone, not UTC dates ([Settings tour](Settings-tour)).
 - Today's tile has a ring and its tooltip says "today".

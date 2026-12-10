@@ -87,6 +87,24 @@
 	   the window: 0 unless the bar shows (below). */
 	--bottom-bar-height: 3.75rem;
 	--bottom-bar-space: 0px;
+	/* The safe area (#483): what the phone's own bars (status bar, the
+	   navigation bar of gesture or 3-button navigation) and a notch cover
+	   of the window. viewport-fit=cover (app.html) lets the page draw
+	   under them. A browser, the installed app and the Android shell report
+	   it as env() (the shell passes the window insets to WebView 140+ and
+	   pads the window itself for an older one, where env() is 0).
+	   Capacitor's SystemBars in its `css` mode also sets
+	   --safe-area-inset-* on :root; the larger of the two is the area,
+	   counted once. Every component uses these, never env(). */
+	--safe-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+	--safe-right: max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px));
+	--safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+	--safe-left: max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
+	/* A bar pinned to the bottom of the view (a dock, an action bar) sits
+	   at bottom: var(--bottom-bar-space) and adds this to its bottom
+	   padding: the safe area, or 0 while the phone bottom bar shows (the
+	   bar already keeps clear of it). */
+	--bottom-safe-pad: var(--safe-bottom);
 	--layer-float: 50;
 	--layer-modal: 100;
 }
@@ -96,7 +114,8 @@
    to a focused field or a fragment keep clear of it. */
 @media (max-width: 719.98px) {
 	:root[data-bottom-bar]:not([data-keyboard]) {
-		--bottom-bar-space: calc(var(--bottom-bar-height) + env(safe-area-inset-bottom, 0px));
+		--bottom-bar-space: calc(var(--bottom-bar-height) + var(--safe-bottom));
+		--bottom-safe-pad: 0px;
 		scroll-padding-bottom: var(--bottom-bar-space);
 	}
 }

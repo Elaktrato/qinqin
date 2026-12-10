@@ -7,6 +7,9 @@ on:
   pull_request:
     # feature/**: the integration branches (feature/v0.11.0), so every issue PR into one runs the same checks (#406).
     branches: [main, develop, "feature/**"]
+  # dependabot-automerge starts test and e2e on develop after it merged something: a merge made with GITHUB_TOKEN
+  # starts no push run (issue #475, item 4). The image and release jobs stay push-only.
+  workflow_dispatch:
 
 # Least privilege by default; the image job asks for packages: write and id-token: write (cosign, #450) itself.
 permissions:
@@ -116,8 +119,10 @@ jobs:
   # uploaded only when it fails, for 7 days.
   e2e:
     runs-on: ubuntu-latest
-    # 373 tests since #369 (axe on every route, 200 % text): about 19 minutes on a runner.
-    timeout-minutes: 30
+    # 373 tests since #369 (axe on every route, 200 % text): about 19 minutes on a runner. 446 tests by
+    # 2026-12-09: 23 to 30 minutes, and a run that passed every test was cancelled at the old 30-minute limit.
+    # The limit only stops a hung run; it checks nothing.
+    timeout-minutes: 45
     permissions:
       contents: read
     steps:
