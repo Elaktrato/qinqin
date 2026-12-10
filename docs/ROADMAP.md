@@ -7,6 +7,9 @@ group issues by release, labels by area (`backend`, `web`, `mobile`, `flashcards
 
 ## Shipped
 
+- **v0.12.0** — the natural voice (the server speaks Japanese and Chinese with the Kokoro models from packs an
+  administrator installs), Say it's sound waves, a faster Home and a round of fixes from daily use
+  ([notes](releases/v0.12.0.md)).
 - **v0.11.0** — the phone-first redesign (five places, the Day and Night themes, a shared component
   library), speaking and sound, pitch accent, Anki import, profiles, a notifications inbox, a Server admin area and
   offline dictionaries and cards ([notes](releases/v0.11.0.md)).
@@ -66,16 +69,6 @@ detail.
 
 The GitHub milestones are the plan; this section names their themes (checked 2026-12-07). Order inside a milestone
 is not a commitment.
-
-### Next release
-
-- **The natural voice** (owner decisions 2026-12-09; [record 0012](architecture/0012-server-speech-engine.md)): the
-  server speaks Japanese and Chinese with the Kokoro models in a speech sidecar, from packs an administrator installs
-  from pinned sources; learners choose the voice in Settings → Sound and speaking, and it reads every play button that
-  would otherwise use the device voice, on Android before the phone's own voice. The engine, the packs, the API, the
-  settings, the admin pages, Say it's model wave from the natural voice (Play the model playing the same clip) and the
-  play buttons are built; the branch carries #519 (Say it waveforms) merged in until #519 lands in `develop`. Spanish
-  stays on the device voice (every Spanish front end is GPL espeak-ng).
 
 ### Maintenance
 
