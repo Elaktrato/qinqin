@@ -11,7 +11,7 @@
 import type { AiSpeech } from '#lib/audio/aiVoice.svelte.ts';
 import { naturalRequest, type CardAudio } from '#lib/audio/cue.ts';
 import type { NaturalSpeech } from '#lib/audio/naturalVoice.svelte.ts';
-import { clipObjectUrl } from '#lib/audio/source.ts';
+import { clipBlobOf, clipObjectUrl } from '#lib/audio/source.ts';
 import type { ClipCache } from '#lib/context/caches.ts';
 import { canSynthesizeAudio, synthesizeToAudio, voiceState } from '#lib/native/speech.ts';
 
@@ -83,11 +83,22 @@ export interface ModelLoaderDeps {
 	synthesize?: (text: string, lang: string) => Promise<Blob | null>;
 	canSynthesize?: () => boolean;
 	deviceReady?: (lang: string) => boolean;
-	/** Reads an object URL's audio (default fetch). */
+	/** Reads an object URL's audio (default: the bytes its clip slot keeps, clipBlobOf). */
 	read?: (url: string) => Promise<Blob>;
 }
 
-const readUrl = async (url: string): Promise<Blob> => (await fetch(url)).blob();
+/**
+ * slotReader reads an object URL's audio from the session's clip slots, where clipObjectUrl keeps each clip's bytes
+ * beside its URL. Never fetch(): the page's CSP (connect-src 'self') refuses a blob: URL. A clip no longer held (its
+ * slot trimmed meanwhile) rejects, and the next source is tried.
+ */
+const slotReader =
+	(clips: ClipCache) =>
+	async (url: string): Promise<Blob> => {
+		const blob = clipBlobOf(clips, url);
+		if (blob === null) throw new Error('model audio: the clip is no longer held');
+		return blob;
+	};
 
 /**
  * modelLoader: the model's audio for Say it, or undefined when no source could ever give one here (a browser with
@@ -97,7 +108,7 @@ const readUrl = async (url: string): Promise<Blob> => (await fetch(url)).blob();
 export function modelLoader(deps: ModelLoaderDeps): (() => Promise<ModelAudio | null>) | undefined {
 	const { audio, clips, ai } = deps;
 	const natural = deps.natural ?? null;
-	const read = deps.read ?? readUrl;
+	const read = deps.read ?? slotReader(clips);
 	const synthesize = deps.synthesize ?? synthesizeToAudio;
 	const deviceReady = deps.deviceReady ?? ((lang: string) => voiceState(lang) === 'ok');
 	const text = audio.speakText;

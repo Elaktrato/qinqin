@@ -1,14 +1,18 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { AiSpeech } from '#lib/audio/aiVoice.svelte.ts';
 import type { CardAudio } from '#lib/audio/cue.ts';
-import type { NaturalSpeech, SpeakRequest } from '#lib/audio/naturalVoice.svelte.ts';
+import { NaturalVoice, type NaturalSpeech, type SpeakRequest } from '#lib/audio/naturalVoice.svelte.ts';
 import { ClipCache } from '#lib/context/caches.ts';
+import type { Api } from '#lib/context/deps.ts';
 import { audible, modelLoader, modelSources } from './modelSource';
 
 // The server's natural voice as the model's wave in Say it (plan 2026-12-09-kokoro-speech-pack.md, task E1): after
 // the AI voice, before the device voice spoken into a file (also in the Android app), and only while it may be asked.
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+	vi.restoreAllMocks();
+	vi.unstubAllGlobals();
+});
 
 const voiceAudio = (over: Partial<CardAudio> = {}): CardAudio => ({ clips: [], speakText: '故乡', lang: 'zh', deviceVoice: true, ...over });
 
@@ -117,6 +121,50 @@ describe('modelLoader with the natural voice', () => {
 		const { natural, speak } = naturalVoice();
 		expect(modelLoader({ audio: voiceAudio({ speakText: '' }), clips: new ClipCache(), ai: null, natural, canSynthesize: () => false })).toBeUndefined();
 		expect(speak).not.toHaveBeenCalled();
+	});
+});
+
+describe('the natural clip’s bytes, never a fetch of its blob: URL (the CSP’s connect-src refuses it)', () => {
+	const CLIP = `/api/speech/clips/${'c'.repeat(64)}.wav`;
+	const STATUS = {
+		enabled: true,
+		languages: [{ lang: 'zh', voices: ['female', 'male'], pack: { id: 'kokoro-zh', version: '1', licence: 'Apache-2.0', attribution: 'Kokoro' } }],
+		maxTextRunes: 200
+	};
+
+	it('the model wave reads the bytes the clip slot keeps; fetch is never called on the object URL', async () => {
+		let n = 0;
+		vi.spyOn(URL, 'createObjectURL').mockImplementation(() => `blob:http://127.0.0.1/clip-${++n}`);
+		vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+		// As the page's CSP: a blob: URL cannot be fetched.
+		const fetchSpy = vi.fn(async (input: unknown) => {
+			if (String(input).startsWith('blob:')) throw new TypeError('Refused to connect: connect-src');
+			throw new Error(`unexpected fetch ${String(input)}`);
+		});
+		vi.stubGlobal('fetch', fetchSpy);
+		const api = vi.fn(async (_path: string, options: { method?: string } = {}) => ((options.method ?? 'GET') === 'GET' ? STATUS : { clip: CLIP, seconds: 0.6 }));
+		const bytes = new Blob(['RIFF natural'], { type: 'audio/wav' });
+		const clips = new ClipCache();
+		const natural = new NaturalVoice({ settings: () => ({ naturalVoice: 'female' }), clips, online: () => true, api: api as unknown as Api, clip: async () => bytes });
+		const load = modelLoader({ audio: voiceAudio(), clips, ai: null, natural, canSynthesize: () => false });
+		const got = await load?.();
+		expect(got?.source).toBe('natural');
+		expect(got?.blob).toBe(bytes);
+		expect(fetchSpy).not.toHaveBeenCalled();
+		// The object URL stays for <audio> playback: the same clip Play the model plays.
+		expect(await natural.speak({ lang: 'zh', text: '故乡' })).toBe('blob:http://127.0.0.1/clip-1');
+	});
+
+	it('a clip no longer in the slots falls through to the next source instead of fetching its URL', async () => {
+		const fetchSpy = vi.fn(async () => {
+			throw new TypeError('Refused to connect: connect-src');
+		});
+		vi.stubGlobal('fetch', fetchSpy);
+		const { natural } = naturalVoice('blob:http://127.0.0.1/gone');
+		const synthesize = vi.fn(async () => new Blob(['wav']));
+		const load = modelLoader({ audio: voiceAudio(), clips: new ClipCache(), ai: null, natural, synthesize, canSynthesize: () => true, deviceReady: () => true });
+		expect((await load?.())?.source).toBe('device');
+		expect(fetchSpy).not.toHaveBeenCalled();
 	});
 });
 
