@@ -86,9 +86,13 @@
 				const session = app?.session ?? null;
 				const online = app?.offline.online ?? false;
 				const settings = readAudioSettings(session?.workspaces.current?.settings);
+				// Whether the server speaks the language is known only once GET /api/speech answered (once per session):
+				// ask it now, beside the clip, rather than leave the natural voice out because nothing was asked yet.
+				const natural = session?.naturalVoice;
 				const [clips, found] = await Promise.all([
 					entryId === null ? Promise.resolve([]) : clipsOf(entryId),
-					entryId === null ? Promise.resolve([]) : accentsOf(entryId)
+					entryId === null ? Promise.resolve([]) : accentsOf(entryId),
+					natural?.mayTry(language) ? natural.getSpeechStatus() : Promise.resolve(null)
 				]);
 				// The AI voice (#301) only online, as on the listening card.
 				const ai = (session?.aiVoice.on ?? false) && online;
@@ -96,15 +100,15 @@
 				const speakText = entryId === null ? text : listeningSpeakText({ written: text, language, readings });
 				// The natural voice reads a Chinese word with its pinyin (a sentence and a kana language: the text alone).
 				const reading = entryId === null || profileOf(language).kana ? undefined : naturalReading(readings);
-				// The natural voice when the session knows the server speaks the language (a play tries it in any case).
-				const natural = session?.naturalVoice.usable(language) ?? false;
+				// The natural voice when the server said it speaks the language (a play tries it in any case).
+				const spoken = natural?.usable(language) ?? false;
 				const next: CardAudio = {
 					clips,
 					speakText,
 					lang: language,
 					deviceVoice: settings.deviceVoice,
 					...(ai ? { ai } : {}),
-					...(natural ? { natural } : {}),
+					...(spoken ? { natural: spoken } : {}),
 					...(reading ? { reading } : {})
 				};
 				const voice = clips.length === 0 && next.deviceVoice ? await voiceReady(language) : false;
