@@ -1545,3 +1545,41 @@ person yet.** The reviewer run takes them together with the other natural-voice 
 for the speech front ends (text → sounds); 「エンジン」 follows `admin.speech.*`; naist-jdic's institute is written
 奈良先端科学技術大学院大学. Dataset names, licences and links in `credit.kokoro` and `credit.onnxRuntime` stay
 exactly as in English.
+## Say it: the sound waves side by side (2026-12-08, #492)
+17 keys (`study.speaking.slide.*`: the button under the pitch lines, the two tabs, the track labels, the slider's name
+and value texts, Align and Play both, the announcement after Align), read by two native-Japanese teacher agents (R1,
+R2, `claude -p --effort high`, no tools) with the view described (model on top, the learner's take below and
+draggable, the existing 「お手本を再生」, 「自分の録音を再生」 and 「お手本と自分の録音の音の高さ」 beside it).
+**Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: 「音の高さ」 for pitch, as the app already says (`pitch` 「音の高さの線」, `overlay` with 音の高さ); `open` with
+  見比べる (pairs with 「発音して聞き比べ」); `align` 「自動で合わせる」 (plain 合わせる is lining up by hand, as in
+  the hint); `playBoth` 「両方を同時に再生」; `later` 「お手本より{seconds}秒遅れて開始」, `earlier` 「…秒早く開始」,
+  `even` 「お手本と同時に開始」 (遅い alone can mean speaking slowly; the three values end alike); `hint` as one way
+  to the goal, two means (R1's 「自分の録音を左右にドラッグするか矢印キーで動かして、お手本に合わせてください。」).
+- R1 taken: `open` 「音の波形を見比べる」 (R2 dropped 音の); `overlay` 「音の高さを重ねて表示」 (R2: 「音の高さ」, which
+  loses the overlay); `aligned` 「最適な位置に合わせました：{position}」 (R2's 「いちばん合う位置に移動しました」 not
+  taken; both avoid the repeated 合う/合わせる).
+- R2 taken: `view` 「表示方法」 (R1: 「表示の切り替え」; both: 「表示」 alone is vague as a tab list's name).
+- `group`, `waves`, `model`, `take`, `modelWave`, `position` OK from both, as drafted.
+## Say it: two voice-message waves instead of the pitch chart (2026-12-09, #492 rework)
+After the owner tried #519: the take and the model are now drawn as rounded bars (a messenger's voice message), one
+labelled row each or both on one row, with Play buttons under them; the pitch lines became a switch. **Drafted with
+the change; not reviewed yet (no agent or person).** Changed or new:
+- `take` 「自分の録音」 → 「自分」 (the row label beside 「お手本」, as the old legend 「自分」).
+- `overlay` 「音の高さを重ねて表示」 → 「重ねて表示」 (a switch: both waves on one row); `pitch` 「音の高さの線」 →
+  「音の高さを表示」 (a switch, off by default).
+- `playBoth` 「両方を同時に再生」 → 「両方同時に」, in a group labelled `play` 「再生」 with `playModel` 「お手本」 and
+  `playTake` 「自分の録音」 (new; distinct from the round 「お手本を再生」 and 「自分の録音を再生」 above).
+- New: `takeWave` 「自分の録音の波形」; `duration` and `durationLong` both 「{seconds}秒」; `needsClip`
+  「波形を比べるには、録音されたお手本が必要です。ここで読み上げる音声は波形にできません。」; `unreadable`
+  「この語の録音を読み込めなかったため、自分の波形だけを表示しています。」
+- `advice.compare` / `advice.practiceCompare`: 「2本の線」 → 「2つの波形」.
+- Removed: `slide.open`, `slide.view`, `slide.waves`, `lines.both`, `lines.yours`, `legend.model`, `legend.you`.
+## Say it: the model's wave from a voice (2026-12-09, #519)
+Without a recording the voice that reads the word out is now the model's wave too (the AI voice's clip, or the device
+voice spoken into a file in the Android app), and its row label says which voice. **Drafted with the change; not
+reviewed yet (no agent or person).** New:
+- `slide.modelAi` 「お手本・AI音声」 (shorter than `common.audio.aiVoice` 「AIの読み上げ音声」: a row label beside the
+  length, and in Overlay beside 「自分」 on one line); `slide.modelDevice` 「お手本・端末の音声」 (as
+  `common.audio.deviceVoice`). The nakaguro joins the two as a compact label; a reviewer may prefer 「お手本（AI音声）」.
+- `needsClip` unchanged: it now shows only for the browser's device voice, which still cannot be captured.
