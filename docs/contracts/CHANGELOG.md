@@ -45,6 +45,11 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `auth/permissions.json`, `maintenance/routes.json` (`read`, `write`, `read`) and the service worker's route fixture
   (all `bypass`); the two GETs join `auth/tokens-routes.json` (`read`, any workspace). With `entryId` the server reads
   the entry as the caller sees it on `GET /api/entries/{id}`, with their own edit of the written form and readings.
+- Task E1 (Say it's model wave from the natural voice): `speech/order.json`'s first case is corrected to what #519's
+  `lib/speaking/modelSource.ts` does: a recording is the model alone (`candidates: ["clip"]`), so a recording that cannot
+  be read shows no other voice's wave; the rest is unchanged (the server's voice before Android device audio). Web:
+  `lib/speaking/modelSource.contract.test.ts`. `cards/speaking.json`'s note names the natural voice among the voices
+  whose audio can be had (no case changed).
   No fixture value changed (the test sidecar's sine is now 0.5 s, as `api.json` says).
 
 ## Home prompts stay dismissed (contract 163)

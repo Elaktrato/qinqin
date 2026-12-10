@@ -148,11 +148,14 @@ describe('api.json', () => {
 /** speech/order.json's rule, written out. */
 function modelSources(input: Json): { candidates: string[]; wave: string; play: string; sameClip: boolean } {
 	const candidates: string[] = [];
+	// A recording is the model alone (#519): no other voice is tried for its wave.
 	if (input.clip) candidates.push('clip');
-	if (input.ai && input.online && input.text) candidates.push('ai');
-	if (input.online && input.text && input.naturalVoice !== 'off' && input.speechLanguages.includes(input.lang))
-		candidates.push('natural');
-	if (input.deviceAudio && input.text) candidates.push('deviceAudio');
+	else {
+		if (input.ai && input.online && input.text) candidates.push('ai');
+		if (input.online && input.text && input.naturalVoice !== 'off' && input.speechLanguages.includes(input.lang))
+			candidates.push('natural');
+		if (input.deviceAudio && input.text) candidates.push('deviceAudio');
+	}
 	const wave = candidates.find((s) => !input.failing.includes(s)) ?? 'none';
 	return { candidates, wave, play: wave, sameClip: ['clip', 'ai', 'natural'].includes(wave) };
 }

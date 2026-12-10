@@ -1301,11 +1301,12 @@ export class StudySessionController {
 
 	/**
 	 * speakingModel: the model's audio of a card's Say it, to compare a take with (#519, lib/speaking/modelSource.ts):
-	 * an audio-pack recording, else the AI voice's clip (the same slot Play the model plays), else the device voice
-	 * spoken into a file in the Android app; undefined when none can be had here.
+	 * an audio-pack recording, else the AI voice's clip (the same slot Play the model plays), else the server's natural
+	 * voice (the same clip Play the model plays), else the device voice spoken into a file in the Android app;
+	 * undefined when none can be had here.
 	 */
 	speakingModel = (audio: CardAudio): (() => Promise<ModelAudio | null>) | undefined =>
-		modelLoader({ audio, clips: this.#session.caches.clips, ai: this.#session.aiVoice });
+		modelLoader({ audio, clips: this.#session.caches.clips, ai: this.#session.aiVoice, natural: this.#session.naturalVoice });
 
 	/** setSpokenTake keeps the latest take of the speaking card on screen (SpeakingCard's onTake). */
 	setSpokenTake = (take: { key: string; blob: Blob }): void => {

@@ -1521,6 +1521,18 @@ section), `lib/api/admin*.ts` (+ a contract test against `fetch.json`), the i18n
   `lib/audio/cue.ts`, `lib/audio/aiVoice.svelte.ts` and the session's play path. Adjust E1–E3 to the merged names in
   the ledger.
 
+**As built (2026-12-10; corrections of the plan against the code):**
+
+- **Corrected (what E0 merges):** #519 was not in `develop` yet, so E0 merged `origin/feat/492-speaking-waveforms`
+  (head `9bcdbac26`, #519) with `--no-ff` instead of `develop`; when #519 lands in `develop`, the speech branch merges
+  `develop` and the same commits fold in. Conflicts: `docs/i18n/{de,ja}/REVIEW.md` (both sides' new sections kept, the
+  speech sections first) and `docs/wiki/Android.md` (#519's longer "Device voice" line, then this branch's "Natural
+  voice" line). #519 changed no contract version: the speech contract stays 164.
+- The merged names E1–E3 use: `lib/speaking/modelSource.ts` (`ModelSource`, `modelSources`, `modelLoader`,
+  `firstModelAudio`), `SlideCompare.svelte` (`modelSource` prop → row label), `SpeakPanel.svelte` (`loadModel`,
+  `onPlayModel`), `lib/audio/player.ts` (`createPlayer`, `SpeakVia`, `naturalClip`), `lib/audio/button.ts`
+  (`activate`, `buttonState`, `canSound`), `lib/audio/voice.ts` (read aloud's sources).
+
 ### Task E1: The `natural` model source and its label
 
 **Files:** modify `apps/web/src/lib/speaking/modelSource.ts` (+ tests and a contract test against `speech/order.json`),
@@ -1537,6 +1549,29 @@ section), `lib/api/admin*.ts` (+ a contract test against `fetch.json`), the i18n
   Android device audio; es never uses it; the label renders; the privacy line in Say it now also says the text goes to
   your own server for the natural voice (the wording is checked against `SpeakPanel`'s current line).
 - [ ] Commit `feat(speaking): the server's natural voice gives the model's wave`.
+
+**As built (2026-12-10; corrections of the plan against the code):**
+
+- `ModelSource` gains `natural`; `modelSources` is clip (alone) → ai → natural → device. The loader asks
+  `NaturalSpeech.speak(naturalRequest(audio))` (`lib/audio/cue.ts`: the text the voices say with the word's pinyin,
+  `CardAudio.reading`), the same request the player's natural step sends (E2), so the clip is the session's one.
+  `NaturalVoice.mayTry(lang)` decides whether it is tried: chosen, online, not cooling down, and offered as far as the
+  session knows (before `GET /api/speech` answered it may be, and `speak` reads the status first). A null answer falls
+  through. An AI failure before it tells the AI voice's notice that the device voice speaks only when it is next.
+- **Corrected (the label):** de „Vorlage · Natürliche Stimme“, ja 「お手本・自然な音声」 (en "Model · natural voice" as
+  planned) instead of „Vorlage · Sprachmodell“ / 「お手本・音声モデル」: review focus 6 asks that the label name the
+  natural voice, and Settings → Audio, the pack type and the Sources page call it that.
+- **Corrected (readings):** a card sends `text` with its pinyin (`reading`), not `entryId`: a Japanese card speaks its
+  pinned kana reading as the text (an `entryId` would make the server take the first reading), and a pinned pinyin
+  keeps a polyphone right. Free text sends the text alone.
+- **Corrected (`order.json`):** its first case listed every source as a candidate beside a recording; #519 decided a
+  recording is the model alone. The fixture follows the merged code (CHANGELOG, contract 164 unchanged).
+- Review focus 6: `audible()` (≤ 1 % non-finite samples and an RMS of at least 1e-4, as `kokoro.json`'s guard) keeps a
+  clip of NaN or silence from showing as a flat model wave: the take's wave alone with the note. The privacy line gains a
+  second sentence while the model's wave is the natural voice ("made on your own server from the text, never from your
+  recording"); the first sentence (about the take) was right as it was.
+- Tests: `modelSource.contract.test.ts` (every `order.json` case through the real loader), `modelSource.natural.test.ts`,
+  `SpeakPanel.natural.dom.test.ts`; `speechContracts.test.ts`'s written-out rule follows the corrected case.
 
 ### Task E2: Play the model plays the same clip
 

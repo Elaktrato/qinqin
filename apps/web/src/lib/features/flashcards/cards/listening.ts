@@ -4,7 +4,7 @@
 import type { AudioResolution } from '#lib/api/audio.ts';
 import type { Entry } from '#lib/api/types.ts';
 import { headwordClips } from '#lib/audio/button.ts';
-import type { CardAudio } from '#lib/audio/cue.ts';
+import { naturalReading, type CardAudio } from '#lib/audio/cue.ts';
 import { hasDeviceVoice } from '#lib/audio/player.ts';
 import type { AudioSettings } from '#lib/audio/settings.ts';
 import { profileOf } from '#lib/languages/profiles.ts';
@@ -36,12 +36,15 @@ export function listeningAudio(
 	/** The AI voice is on (#301). */
 	ai = false
 ): CardAudio {
+	// The natural voice reads a Chinese word with its pinyin (a kana language speaks its reading as the text).
+	const reading = profileOf(entry.language).kana ? undefined : naturalReading(entry.readings, pinned);
 	return {
 		clips: headwordClips(res ?? null),
 		speakText: listeningSpeakText(entry, pinned),
 		lang: entry.language,
 		deviceVoice: settings.deviceVoice,
-		...(ai ? { ai } : {})
+		...(ai ? { ai } : {}),
+		...(reading ? { reading } : {})
 	};
 }
 

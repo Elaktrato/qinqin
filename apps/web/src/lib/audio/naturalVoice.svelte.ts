@@ -36,6 +36,19 @@ export interface SpeakRequest {
 	voice?: SpeechVoice;
 }
 
+/** What a play, Say it's model and read aloud need of the natural voice (the session's NaturalVoice; tests pass fakes). */
+export interface NaturalSpeech {
+	/**
+	 * mayTry: a play may ask for `lang` now: chosen (not off), online, not cooling down, and offered as far as the
+	 * session knows (before GET /api/speech answered it may be: `speak` then reads the status first).
+	 */
+	mayTry(lang: string): boolean;
+	/** The object URL of the clip, or null when the natural voice cannot give it now. Never rejects. */
+	speak(req: SpeakRequest): Promise<string | null>;
+	/** A clip that could not be played: cool down. */
+	failed(err: unknown): void;
+}
+
 export interface NaturalVoiceDeps {
 	/** The current workspace's settings (its `naturalVoice`). */
 	settings: () => Record<string, unknown> | null | undefined;
@@ -62,7 +75,7 @@ function coolsDown(err: unknown): boolean {
 	return err.status === 429 || err.status === 503 || err.status === 502 || (err.status === 404 && err.code === 'speech_clip_gone');
 }
 
-export class NaturalVoice {
+export class NaturalVoice implements NaturalSpeech {
 	#deps: NaturalVoiceDeps;
 	/** What GET /api/speech said this session; null until it answered. */
 	status = $state.raw<SpeechStatus | null>(null);
@@ -146,6 +159,15 @@ export class NaturalVoice {
 	/** usable: a play may try the natural voice for `lang` now (offered, chosen, online, not cooling down). */
 	usable(lang: string): boolean {
 		return this.available(lang) && this.choice !== 'off' && this.online && !this.cooling;
+	}
+
+	/**
+	 * mayTry: a play may ask the natural voice for `lang` now (chosen, online, not cooling down); before the status is
+	 * known (or after a reconnect made it stale) it may, and `speak` reads it first. Known and not offered: no.
+	 */
+	mayTry(lang: string): boolean {
+		if (this.choice === 'off' || !this.online || this.cooling) return false;
+		return this.status === null || this.#stale || this.available(lang);
 	}
 
 	/** failed cools the voice down: Retry-After of a 429 or 503, else a minute. */
