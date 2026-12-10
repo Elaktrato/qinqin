@@ -94,6 +94,12 @@ npm run e2e -- --headed --debug    # watch and step through
 - Each worker runs its own server on a free loopback port over a copy of the template, with
   `QINQIN_AUTO_SEED=0` and no mail or other network; the AI is the fake provider (`QINQIN_AI_PROVIDER=fake` with a
   throw-away `QINQIN_SECRET`), which never leaves the server. Each test signs in as a new user of its own.
+- The natural voice's specs (`tests/natural-voice.spec.ts`, `screenshots/natural-voice.spec.ts`) start servers of
+  their own with the fake speech engine (`server/cmd/qinqin-speech-fake`, built by the global setup;
+  `QINQIN_E2E_SPEECH_ENGINE=/path` uses another build): it speaks the sidecar's protocol and answers every clip with
+  a 0.5 s sine. `e2e/support/speechPack.ts` writes a fake Japanese speech pack of a few text files at test time,
+  installed with `qinqin seed --packs` before the server starts; no model, no download, no test-only route. Every
+  other server has no speech engine.
 - A browser other than the one the pinned `@playwright/test` version installs:
   `QINQIN_E2E_CHROMIUM=/path/to/chrome npm run e2e`.
 - On a failure the trace, screenshot and video are kept in `apps/web/e2e/test-results/` (open a trace with
@@ -153,7 +159,9 @@ at capture animations stop, the caret is hidden, and `screenshots/capture.css` p
 fallbacks to the fonts Playwright's Linux dependencies install, so the same commit gives the same pixels in CI and in
 a cloud container. `screenshots/offline.spec.ts` (the offline search, entry, Reader lookup and Settings' "Offline
 dictionaries", as `offline-<screen>.<width>.png`) alone lets the service worker run, because an offline page load is
-served by it. A shot may differ in at most 0.1 % of its pixels (per pixel the default colour distance), room for
+served by it. `screenshots/natural-voice.spec.ts` (Settings' "Natural voice (from the server)", Server admin →
+Speech, Available to install and Say it with the natural voice's model wave, as `natural-<screen>.<width>.png`) runs
+on a server with the fake speech engine and pack (below), with a stand-in recorder whose take is a fixed WAV. A shot may differ in at most 0.1 % of its pixels (per pixel the default colour distance), room for
 font rendering, not for a changed word or colour. deviceScaleFactor 1 keeps the PNGs small.
 
 **A PR that changes a screen on purpose** updates its baselines in the same PR:

@@ -1734,6 +1734,37 @@ cutlet, jpreprocess, naist-jdic, onnxruntime, ort), `page.dom.test.ts`, the i18n
   5. Offline, it falls through to the next source with the note.
 - [ ] Commit `test(e2e): natural voice with a fake speech engine`.
 
+**As built (2026-12-10; corrections of the plan against the code):**
+
+- **Corrected (how the fake pack is installed):** `testHooks` (`s.test`) are set only by the Go tests' `With*` options;
+  the e2e suite runs the real `qinqin serve` binary, which has no way to reach them, and a test recipe would have to
+  point the fetcher at a loopback HTTP server, which netguard refuses (HTTPS, public addresses only) and must keep
+  refusing. So the fake pack is installed the way a server without internet installs a real one:
+  `apps/web/e2e/support/speechPack.ts` writes a `kokoro-ja` pack of short text files at test time (the manifest's
+  shape, sizes and SHA-256; the tokenizer's vocab is `kokoro.json`'s `jaVocab`), and `qinqin seed --packs` installs it
+  before the server starts (`startServer`'s `seed`). No production route, recipe or flag changes; nothing is
+  downloaded or committed (no `.onnx`/`.wav` names in history). Scenario step 1 is therefore "the server has the pack;
+  Server admin → Speech shows the engine and the voice, Available to install lists `kokoro-ja` as installed (never
+  fetched: an Install would leave the machine)". The switch is on by default (fetch.json), so step 4 switches it off.
+- The global setup builds `server/cmd/qinqin-speech-fake` (`buildSpeechFake`; `QINQIN_E2E_SPEECH_ENGINE` uses another
+  build) into `QINQIN_E2E_SPEECH_FAKE`; only the natural voice's servers (`support/speech.ts`, `startSpeechServer`)
+  get `QINQIN_SPEECH_ENGINE`, so every other spec and screenshot still sees no engine. `QINQIN_SECRET` is the suite's
+  throw-away random secret (`serverEnv`). No Go change was needed: seeding a speech pack is covered by
+  `seed_order_test.go` and `packs_fetch_test.go`, and the wiring was tried over HTTP against the built binary.
+- Say it's take comes from a stand-in `MediaRecorder` whose take is a fixed 16 kHz WAV (`fakeRecorder`), so the waves
+  are the same on every run; "audio element events" are read by wrapping `HTMLMediaElement.prototype.play`
+  (`watchAudio`: the `blob:` source and its `ended`).
+- Tests (`tests/natural-voice.spec.ts`): Server admin → Speech and Packs (phone width, axe); Settings → Sound and
+  speaking: Male saved, the sample one POST with `voice: male`, the clip fetched and played to its end (phone width,
+  axe); the speaking card: Play the model through the natural voice (one POST, one clip, played), then the take shows
+  "Model · natural voice" with the model's wave, the privacy line and the wave's Play the model, still one POST;
+  offline: Settings' line and the device voice speaking the model with no request; switched off: no section in
+  Settings and the device voice.
+- **Screenshots (deferred here from D2 and D3):** `screenshots/natural-voice.spec.ts`, new baselines
+  `natural-settings`, `natural-admin-speech`, `natural-available` and `natural-say-it` (`.phone`/`.desktop`, qinqin Day
+  and Night), each shot as its region; the admin shots run before the first clip is made, so the cache is empty and
+  the engine idle. The PNGs are rendered by CI and approved by the owner (none committed with this task).
+
 ### Task F4: Real-app check and the history scan [DOWNLOAD DL9]
 
 - [x] On a scratch data directory (never the live one), with an image built with `WITH_SPEECH=1`, on a free
