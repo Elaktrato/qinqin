@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "settings/dictionary-prefs",
- "note": "The person's own view of their dictionaries (#397), per workspace, in the workspace settings: dictionaryOrder (ids, which answers first), dictionaryNames ({\"<id>\": name}, a name for oneself) and lookupHiddenDictionaries (ids left out of the reader popup and hover lookup; still on the full entry). Nothing here changes a dictionary for anyone else. hiddenDictionaries (the existing on/off) keeps its own rule (workspace-settings.json).",
+ "note": "The person's own view of their dictionaries (#397), per workspace, in the workspace settings: dictionaryOrder (ids, which answers first), dictionaryNames ({\"<id>\": name}, a name for oneself) and lookupHiddenDictionaries (ids left out of the reader popup, hover lookup and flashcards; still on the full entry). The order wins everywhere: popup, add-on, entry page and every card face (#503, senses/README.md). Cards also leave out hiddenDictionaries, both read from the card's own workspace (the study session's). Nothing here changes a dictionary for anyone else. hiddenDictionaries (the existing on/off) keeps its own rule (workspace-settings.json).",
  "keys": {"order": "dictionaryOrder", "names": "dictionaryNames", "lookupHidden": "lookupHiddenDictionaries"},
  "maxNameLength": 80,
  "parseOrder": [

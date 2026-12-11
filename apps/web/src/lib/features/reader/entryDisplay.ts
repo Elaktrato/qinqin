@@ -93,36 +93,44 @@ export interface PopupSense extends Sense {
 	richGlosses: (RichNode[] | null)[];
 	/** A Yomitan kanji sense's info lines, on its first unit only. */
 	info: RichInfo[];
+	/** The first unit of its dictionary in the list (#503: the popup names the dictionary there when several show). */
+	dictionaryStart: boolean;
 }
 
 /**
- * shownSenses are the senses with something to show, in display order: a short meaning first with the rest folded
- * behind it (#373), slang and vulgar units last. A dictionary the workspace hides (`hidden`) gives no short meaning:
- * its short sense counts as an ordinary one, so hiding it brings the full popup back.
+ * shownSenses are the senses with something to show, in display order: dictionary by dictionary in the order given
+ * (the person's, #503; a short meaning sits where its dictionary is), slang and vulgar units last.
  */
-export function shownSenses(r: LookupResult, hidden: ReadonlySet<number> = new Set()): PopupSense[] {
-	const senses = r.senses.map((s) =>
-		hidden.has(s.dictionaryId) && s.tags.includes(TAG_SHORT) ? { ...s, tags: s.tags.filter((t) => t !== TAG_SHORT) } : s
-	);
-	return unitsOf(senses).map((u) => ({
+export function shownSenses(r: LookupResult): PopupSense[] {
+	return unitsOf(r.senses).map((u, i, all) => ({
 		...u.of,
 		glosses: u.glosses,
 		xrefs: u.firstOfSense ? u.of.xrefs : [],
 		mark: u.mark,
 		folded: u.folded,
 		richGlosses: richGlossesFor(u.of, u.glosses),
-		info: u.firstOfSense ? parseSenseRich(u.of.rich).info : []
+		info: u.firstOfSense ? parseSenseRich(u.of.rich).info : [],
+		dictionaryStart: i === 0 || all[i - 1].of.dictionaryId !== u.of.dictionaryId
 	}));
 }
 
 /**
- * firstVisible is how many senses show before "Show more senses": the first
- * SENSES_VISIBLE, but never a folded one (unless all of them are folded,
- * which the rule does not do: then the stored order shows as usual).
+ * firstVisible is how many senses show before "Show more senses" (#503): the top dictionary's, at most
+ * SENSES_VISIBLE, never a folded one; the lower dictionaries follow, in order, behind the button. An entry whose
+ * units are all folded does not occur (the rule then folds none).
  */
 export function firstVisible(senses: readonly PopupSense[]): number {
-	const unfolded = senses.filter((s) => !s.folded).length;
-	return Math.min(SENSES_VISIBLE, unfolded);
+	const first = senses[0];
+	if (first === undefined) return 0;
+	let n = 0;
+	while (n < senses.length && n < SENSES_VISIBLE && !senses[n].folded && senses[n].dictionaryId === first.dictionaryId) n++;
+	return n;
+}
+
+/** dictionaryLabelShown: whether a sense starts with its dictionary's name — its first one, once those shown span several dictionaries. */
+export function dictionaryLabelShown(shown: readonly PopupSense[], index: number): boolean {
+	const sense = shown[index];
+	return sense !== undefined && sense.dictionaryStart && shown.some((s) => s.dictionaryId !== sense.dictionaryId);
 }
 
 /**

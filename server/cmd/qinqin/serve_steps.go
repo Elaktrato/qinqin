@@ -30,6 +30,9 @@ import (
 	"qinqin/internal/packs"
 	"qinqin/internal/permissions"
 	"qinqin/internal/reminders"
+	"qinqin/internal/speech"
+	"qinqin/internal/speech/engine"
+	"qinqin/internal/speechpack"
 	"qinqin/internal/update"
 	"qinqin/internal/webdist"
 )
@@ -56,11 +59,14 @@ type instance struct {
 	offsite  *offsite.Runner
 	tokens   auth.TokenPolicy
 	tess     *journal.Tesseract
-	pkgs     *datapkg.Builder
-	pkgsDone <-chan struct{} // closed once the package builder stopped
-	build    api.Build
-	updates  update.ProviderConfig
-	apiJobs  api.Jobs // the API's background jobs (stage sweeper, staged imports, restores)
+	speech   *engine.Manager // the natural voice's sidecars; nothing runs until a request
+	// speechCache is the natural voice's one clip cache (reconcileSpeech).
+	speechCache *speech.Cache
+	pkgs        *datapkg.Builder
+	pkgsDone    <-chan struct{} // closed once the package builder stopped
+	build       api.Build
+	updates     update.ProviderConfig
+	apiJobs     api.Jobs // the API's background jobs (stage sweeper, staged imports, restores)
 }
 
 // runJanitor runs fn as one of the janitors.
@@ -164,6 +170,49 @@ func (in *instance) detectOCR(ctx context.Context) {
 		log.Printf("offline OCR: tesseract 5.x, languages: %s", strings.Join(in.tess.Languages(), ", "))
 	} else {
 		log.Printf("offline OCR: not available (tesseract not found)")
+	}
+}
+
+// detectSpeech finds the speech engine (QINQIN_SPEECH_ENGINE) and makes
+// the manager of its sidecars, which starts nothing until a learner asks
+// for a clip. A missing or unusable engine only hides the natural voice.
+func (in *instance) detectSpeech(ctx context.Context) {
+	sp := in.cfg.Speech
+	for _, w := range sp.Warnings {
+		log.Print(w)
+	}
+	st := engine.Detect(ctx, sp.Engine, sp.ORTDylib)
+	if st.Available {
+		log.Printf("speech: engine protocol %d, ONNX Runtime %s", st.Protocol, st.ORTVersion)
+	} else {
+		log.Printf("speech: natural voice not available: %s", st.Reason)
+	}
+	in.speech = engine.NewManager(st, engine.Options{Path: sp.Engine, ORTDylib: sp.ORTDylib, Threads: sp.Threads, Idle: sp.Idle, Logf: log.Printf})
+}
+
+// reconcileSpeech checks the natural voice's files at start, before the
+// listener: a speech pack whose files are missing (a restored backup leaves
+// packs/speech/ out) is marked "Files missing: reinstall", and is never
+// fetched on its own; a clip file without a row and a row without its file
+// (speech-cache/ is not backed up either) are removed. It makes the one clip
+// cache (QINQIN_SPEECH_CACHE_MB, decimal MB) that the API's speech routes
+// fill and Server admin → Speech reports and empties. A failure is logged;
+// the server starts anyway.
+func (in *instance) reconcileSpeech(ctx context.Context) {
+	in.speechCache = speech.NewCache(in.db, in.data, int64(in.cfg.Speech.CacheMB)*1_000_000)
+	marked, err := speechpack.Reconcile(ctx, in.db, packs.SpeechStore(in.data))
+	if err != nil {
+		log.Printf("speech: check the speech packs: %v", err)
+	}
+	for _, id := range marked {
+		log.Printf("speech: pack %s: files missing; reinstall it from Server admin → Packs → Available to install", id)
+	}
+	files, rows, err := in.speechCache.Reconcile(ctx)
+	if err != nil {
+		log.Printf("speech: check the clip cache: %v", err)
+	}
+	if files > 0 || rows > 0 {
+		log.Printf("speech: clip cache: %d stray files removed, %d rows without a file dropped", files, rows)
 	}
 }
 
@@ -285,7 +334,7 @@ func (in *instance) stopWorkers() {
 // them.
 func (in *instance) apiOptions() []api.Option {
 	cfg := in.cfg
-	return []api.Option{
+	opts := []api.Option{
 		api.WithAI(in.ai),
 		api.WithMail(in.mail),
 		api.WithPush(cfg.VAPIDSubject, netguard.GuardPolicy{}),
@@ -310,12 +359,24 @@ func (in *instance) apiOptions() []api.Option {
 		api.WithOffsite(in.offsite),
 		api.WithMaintenance(cfg.Maintenance),
 		api.WithDoctorSettings(cfg.Doctor),
+		// Available to install (QINQIN_PACK_FETCH) and Server admin → Speech.
+		api.WithPackFetch(cfg.Speech.PackFetch),
 	}
+	// The natural voice's one clip cache (reconcileSpeech made it): the
+	// speech routes fill it, Server admin → Speech reports and empties it.
+	if in.speechCache != nil {
+		opts = append(opts, api.WithSpeechCache(in.speechCache))
+	}
+	if in.speech != nil {
+		opts = append(opts, api.WithSpeechEngine(in.speech))
+	}
+	return opts
 }
 
 // shutdown stops what runs once the HTTP server has stopped, in order: the
-// mail queue, the package builder, the API's background jobs, the janitors
-// (sharing backgroundGrace), and last the database (closeDB).
+// speech sidecars (killed), the mail queue, the package builder, the API's
+// background jobs, the janitors (sharing backgroundGrace), and last the
+// database (closeDB).
 func (in *instance) shutdown(closeDB func() error) {
 	if shutdownHooks.afterHTTP != nil {
 		shutdownHooks.afterHTTP(in.mailDone, in.pkgsDone)
@@ -323,6 +384,13 @@ func (in *instance) shutdown(closeDB func() error) {
 
 	in.stopBg()
 	deadline := time.Now().Add(backgroundGrace)
+	speechCtx, cancelSpeech := context.WithDeadline(context.Background(), deadline)
+	if err := in.speech.Shutdown(speechCtx); err != nil {
+		log.Printf("speech engine did not stop before the shutdown deadline; exiting anyway")
+	} else {
+		log.Printf("speech engine stopped")
+	}
+	cancelSpeech()
 	waitStep("mail queue", in.mailDone, deadline, log.Printf)
 	if n := in.mail.Pending(); n > 0 {
 		log.Printf("mail: %d queued mail(s) not sent", n)

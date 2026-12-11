@@ -33,6 +33,7 @@
 	import AiCustomEndpoints from '#lib/settings/AiCustomEndpoints.svelte';
 	import LanguageManager from '#lib/settings/LanguageManager.svelte';
 	import PackManager from '#lib/settings/PackManager.svelte';
+	import SpeechAdmin from '#lib/admin/SpeechAdmin.svelte';
 	import DefaultsEditor from '#lib/groups/defaults/DefaultsEditor.svelte';
 
 	const section = $derived(parseAdminSection(page.url.searchParams.get('section')));
@@ -94,6 +95,8 @@
 			<LanguageManager />
 		{:else if section === 'ai'}
 			<AiCustomEndpoints />
+		{:else if section === 'speech'}
+			<SpeechAdmin />
 		{/if}
 	{/if}
 </div>

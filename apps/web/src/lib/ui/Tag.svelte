@@ -8,6 +8,7 @@
 	//   tone   'neutral' (default, the muted text colour) | 'accent' (the readable accent: the person's own tags)
 	//   lang   the text's language (a deck named in the studied language)
 	//   label  an accessible name when the text alone does not say it ("+2" → "2 more tags")
+	// A tag narrower than its text (max-width, a one-line row) cuts it short with an ellipsis.
 	import type { Snippet } from 'svelte';
 
 	let {
@@ -23,10 +24,11 @@
 >
 
 <style>
+	/* A block of text, not a flex box: the ellipsis of a tag cut short needs one. */
 	.tag {
-		display: inline-flex;
-		align-items: center;
+		display: inline-block;
 		box-sizing: border-box;
+		min-width: 0;
 		max-width: 100%;
 		padding: 0.125rem 0.625rem;
 		border: var(--outline-width) solid var(--readable-muted);

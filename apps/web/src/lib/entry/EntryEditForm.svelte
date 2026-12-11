@@ -140,6 +140,8 @@
 		error = '';
 		try {
 			const updated = await updateEntry(session.caches.entryBases, entry.id, patch);
+			// A lesson reads the entry again rather than a copy from before the edit.
+			session.caches.courses.forgetGlosses([entry.id]);
 			// The PUT response is the caller's refreshed view; keeping the
 			// draft in sync with it also picks up any server-side ordering.
 			written = updated.written;

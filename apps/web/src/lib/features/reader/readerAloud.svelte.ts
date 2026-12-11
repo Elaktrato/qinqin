@@ -6,7 +6,7 @@
 // the teardown, focus, the keys).
 import { tick, untrack } from 'svelte';
 import { goto } from '$app/navigation';
-import { aiVoiceSource, deviceVoice, withFallback, type VoiceSource } from '#lib/audio/voice.ts';
+import { aiVoiceSource, deviceVoice, naturalVoiceSource, withFallback, type VoiceSource } from '#lib/audio/voice.ts';
 import { keepAwake } from '#lib/native/awake.ts';
 import { languageLabel } from '#lib/languages/index.ts';
 import { ReadAloudPlayer } from './readAloudPlayer.svelte';
@@ -66,10 +66,14 @@ export class ReaderAloud {
 		const r = reader;
 		const session = r.session;
 		this.player = new ReadAloudPlayer({
-			// The AI voice first when it is on (#301), the device voice behind it; asked again at each start.
+			// The AI voice first when it is on (#301), the server's natural voice when the session knows it speaks the
+			// book's language (docs/contracts/speech/), the device voice behind them; asked again at each start.
 			voice: () => {
 				const device = (this.#voiceSource ??= deviceVoice());
-				return session.aiVoice.on ? withFallback(aiVoiceSource(session.aiVoice, session.player), device) : device;
+				const behindAi = session.naturalVoice.usable(this.speechLang)
+					? withFallback(naturalVoiceSource(session.naturalVoice, session.player), device)
+					: device;
+				return session.aiVoice.on ? withFallback(aiVoiceSource(session.aiVoice, session.player), behindAi) : behindAi;
 			},
 			keepAwake,
 			onSentence: (u) => {

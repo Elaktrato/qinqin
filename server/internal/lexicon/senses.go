@@ -12,7 +12,7 @@ import (
 // an entry's senses for display without changing what is stored: picture
 // mappings and JMdict cross-references count stored senses.
 
-// Unit classes, in display order.
+// Unit classes. A short unit sorts with the everyday ones (#503).
 const (
 	ClassShort     = "short"
 	ClassEveryday  = "everyday"
@@ -31,9 +31,9 @@ const TagReading = "reading:"
 const TagAntonym = "ant:"
 
 // TagShort marks a short sense (#373): one line of short meanings, most
-// important first, from a glosses-json dictionary. The display rule shows it
-// first and folds the other units behind it (DisplaySenses); a client shows
-// it nowhere as a chip.
+// important first, from a glosses-json dictionary. It keeps its place in the
+// dictionary order (#503) and is the one gloss of a list (DisplayGloss); a
+// client shows it nowhere as a chip.
 const TagShort = "short"
 
 // Marks of a sensitive unit, strongest first.
@@ -201,15 +201,18 @@ func glossMark(g, tagMark string) string {
 	return m
 }
 
-// DisplaySenses returns the display units of senses (stored order). With a
-// pinned reading, only the senses of that reading count (and those of
-// every reading); a pin no sense with glosses has is ignored. Each sense's
-// unmarked glosses are an everyday unit (a short one for a sense tagged
-// TagShort, #373; a minor one for a minor sense), then its marked glosses a
-// sensitive unit with their strongest mark; every short unit in sense order,
-// then every everyday one, every minor one and every sensitive one.
-// Sensitive units are folded unless they are all there is; with a short
-// unit, every other unit is folded. Never nil.
+// DisplaySenses returns the display units of senses (stored order, or the
+// person's dictionary order a caller put them in). With a pinned reading,
+// only the senses of that reading count (and those of every reading); a pin
+// no sense with glosses has is ignored. Each sense's unmarked glosses are an
+// everyday unit (a short one for a sense tagged TagShort, #373; a minor one
+// for a minor sense), then its marked glosses a sensitive unit with their
+// strongest mark. Units go dictionary by dictionary, in the order each
+// dictionary's first sense comes (#503): its everyday and short units in sense
+// order, then its minor units; every sensitive unit after all of them, in the
+// same dictionary order. Sensitive units are folded unless they are all
+// there is; nothing else folds (a short unit no longer outranks the order).
+// Never nil.
 func DisplaySenses(senses []Sense, pinned string) []SenseUnit {
 	keep := func(Sense) bool { return true }
 	if key := readingKey(pinned); key != "" && slices.ContainsFunc(senses, func(s Sense) bool {
@@ -217,10 +220,19 @@ func DisplaySenses(senses []Sense, pinned string) []SenseUnit {
 	}) {
 		keep = func(s Sense) bool { return ofReading(s, key) }
 	}
-	short, everyday, minor, sensitive := []SenseUnit{}, []SenseUnit{}, []SenseUnit{}, []SenseUnit{}
+	// One bucket per dictionary, in the order of its first sense.
+	type bucket struct{ plain, minor, sensitive []SenseUnit }
+	var order []int64
+	buckets := map[int64]*bucket{}
 	for i, s := range senses {
 		if !keep(s) {
 			continue
+		}
+		b := buckets[s.DictionaryID]
+		if b == nil {
+			b = &bucket{}
+			buckets[s.DictionaryID] = b
+			order = append(order, s.DictionaryID)
 		}
 		tagMark := ""
 		for _, t := range s.Tags {
@@ -245,39 +257,45 @@ func DisplaySenses(senses []Sense, pinned string) []SenseUnit {
 		}
 		switch {
 		case len(plain.Glosses) == 0:
-		case class == ClassShort:
-			short = append(short, plain)
 		case class == ClassMinor:
-			minor = append(minor, plain)
+			b.minor = append(b.minor, plain)
 		default:
-			everyday = append(everyday, plain)
+			b.plain = append(b.plain, plain)
 		}
 		if len(marked.Glosses) > 0 {
-			sensitive = append(sensitive, marked)
+			b.sensitive = append(b.sensitive, marked)
 		}
 	}
-	if len(short)+len(everyday)+len(minor) > 0 {
+	out, sensitive := []SenseUnit{}, []SenseUnit{}
+	for _, id := range order {
+		b := buckets[id]
+		out = append(append(out, b.plain...), b.minor...)
+		sensitive = append(sensitive, b.sensitive...)
+	}
+	if len(out) > 0 {
 		for i := range sensitive {
 			sensitive[i].Folded = true
 		}
 	}
-	// A short unit (#373) folds every other unit behind it.
-	if len(short) > 0 {
-		for _, l := range [][]SenseUnit{everyday, minor} {
-			for i := range l {
-				l[i].Folded = true
-			}
-		}
-	}
-	return append(append(append(short, everyday...), minor...), sensitive...)
+	return append(out, sensitive...)
 }
 
 // DisplayGloss is the one gloss a list shows for senses (pinned as in
-// DisplaySenses): the first gloss of the first display unit, "" without
-// one.
+// DisplaySenses): the first gloss of the first short unit (#373: a list
+// wants the one-line meaning, and a server list has no person's order),
+// else of the first everyday unit, else of the first minor unit, else of the
+// first unit; "" without one.
 func DisplayGloss(senses []Sense, pinned string) string {
-	if u := DisplaySenses(senses, pinned); len(u) > 0 {
-		return u[0].Glosses[0]
+	units := DisplaySenses(senses, pinned)
+	for _, class := range []string{ClassShort, ClassEveryday, ClassMinor} {
+		for _, u := range units {
+			if u.Class == class {
+				return u.Glosses[0]
+			}
+		}
+	}
+	if len(units) > 0 {
+		return units[0].Glosses[0]
 	}
 	return ""
 }

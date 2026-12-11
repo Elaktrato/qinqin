@@ -39,6 +39,7 @@
 
 {#if current.item.kind === 'vocab'}
 	<VocabCard
+		workspaceId={ctl.sessionWorkspaceId}
 		{starter}
 		item={current.item}
 		entry={current.entry}
@@ -58,9 +59,17 @@
 		onDone={onCardDone}
 	/>
 {:else if current.item.kind === 'writing'}
-	<WritingCard item={current.item} entry={current.entry} chars={current.chars} {done} onDone={onCardDone} />
+	<WritingCard
+		item={current.item}
+		entry={current.entry}
+		chars={current.chars}
+		{done}
+		onDone={onCardDone}
+		workspaceId={ctl.sessionWorkspaceId}
+	/>
 {:else if current.item.kind === 'reverse'}
 	<ReverseCard
+		workspaceId={ctl.sessionWorkspaceId}
 		bind:this={ctl.reverseCard}
 		item={current.item}
 		entry={current.entry}
@@ -96,6 +105,7 @@
 	/>
 {:else if current.item.kind === 'listening' && current.listening !== undefined}
 	<ListeningCard
+		workspaceId={ctl.sessionWorkspaceId}
 		bind:this={ctl.listeningCard}
 		item={current.item}
 		entry={current.entry}
@@ -105,12 +115,13 @@
 		sound={current.listening.sound}
 		noSound={current.listening.noSound}
 		onPlay={(rate) => ctl.playCurrent(rate)}
-		loadModel={current.listening.sound === 'clip' ? ctl.speakingModel(current.listening.audio) : undefined}
+		loadModel={current.listening.sound === 'none' ? undefined : ctl.speakingModel(current.listening.audio)}
 		onSkip={ctl.viewing === null && !current.item.virtual ? () => void ctl.skipListening(current.item) : undefined}
 		homophones={ctl.homophones[String(current.entry.id)] ?? null}
 	/>
 {:else if current.item.kind === 'dictation' && current.dictation !== undefined}
 	<DictationCard
+		workspaceId={ctl.sessionWorkspaceId}
 		bind:this={ctl.dictationCard}
 		item={current.item}
 		entry={current.entry}
@@ -122,20 +133,21 @@
 		noSound={current.dictation.noSound}
 		settings={ctl.dictationSettings}
 		onPlay={(rate) => ctl.playCurrent(rate)}
-		loadModel={current.dictation.sound === 'clip' ? ctl.speakingModel(current.dictation.audio) : undefined}
+		loadModel={current.dictation.sound === 'none' ? undefined : ctl.speakingModel(current.dictation.audio)}
 		onSkip={ctl.viewing === null && !current.item.virtual ? () => void ctl.skipListening(current.item) : undefined}
 	/>
 {:else if current.item.kind === 'speaking' && current.speaking !== undefined}
 	{@const spoken = current.speaking}
 	{@const takeKey = `${ctl.index}:${current.item.cardId}`}
 	<SpeakingCard
+		workspaceId={ctl.sessionWorkspaceId}
 		item={current.item}
 		entry={current.entry}
 		revealed={done}
 		onDone={onCardDone}
 		sound={spoken.sound}
 		onPlay={() => ctl.playCurrent()}
-		loadModel={spoken.sound === 'clip' ? ctl.speakingModel(spoken.audio) : undefined}
+		loadModel={spoken.sound === 'none' ? undefined : ctl.speakingModel(spoken.audio)}
 		accents={spoken.accents}
 		kept={session.recordings.on}
 		earlier={spoken.earlier}

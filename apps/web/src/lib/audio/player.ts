@@ -1,11 +1,20 @@
 import type { AudioClip } from '../api/audio';
 import { nativeSpeech, type NativeSpeech } from '../native/speech';
 import type { AiSpeech } from './aiVoice.svelte';
+import { NATURAL_VOICE_WAIT_MS, type NaturalSpeech, type SpeakRequest } from './naturalVoice.svelte';
 
-/** Which voices a speak may use (#301): the AI voice first when `ai`, then the device voice unless `device` is false. */
+/**
+ * Which voices a speak may use (#301, docs/contracts/audio/ai-voice.json `order`): the AI voice first when `ai`, then
+ * the server's natural voice whenever it may be asked (unless `natural` is false), then the device voice unless
+ * `device` is false.
+ */
 export interface SpeakVia {
 	ai?: boolean;
 	device?: boolean;
+	/** false: never the natural voice for this speak (docs/contracts/speech/). */
+	natural?: boolean;
+	/** The pinyin the natural voice reads the text with (a word's reading, lib/audio/cue.ts naturalRequest). */
+	reading?: string;
 }
 
 export interface Player {
@@ -18,8 +27,9 @@ export interface Player {
 	 */
 	play(clips: AudioClip[], rate?: number): Promise<boolean>;
 	/**
-	 * Speaks text; false when nothing can speak it. With `via.ai` the AI voice (#301) is tried first and the device
-	 * voice follows when it fails (unless `via.device` is false); without it, the device voice of lang. onEnd runs
+	 * Speaks text; false when nothing can speak it. With `via.ai` the AI voice (#301) is tried first; then the server's
+	 * natural voice when it may be asked (offered, chosen, online, not cooling down); then the device voice of lang
+	 * (unless `via.device` is false). Each that fails hands over to the next. onEnd runs
 	 * when the speech ends or is interrupted. `rate` scales the voice's normal rate (0.75: slow playback, #229);
 	 * default 1.
 	 */
@@ -61,6 +71,11 @@ export function aiClip(url: string): AudioClip {
 	return { url, packId: '', license: '', attribution: '', source: 'ai' };
 }
 
+/** naturalClip is the clip the player plays for a natural-voice object URL (docs/contracts/speech/; only `url` is read). */
+export function naturalClip(url: string): AudioClip {
+	return { url, packId: '', license: '', attribution: '', source: 'natural' };
+}
+
 /**
  * createPlayer makes the shared player: one audio element, so two sounds can
  * never overlap. `make` builds the element (tests pass a fake), `synth` is the
@@ -72,7 +87,9 @@ export function aiClip(url: string): AudioClip {
  * which Safari on iOS requires (play() must run inside the user's tap); the
  * first clip of a button whose clip was preloaded takes that path. An object
  * URL (`blob:`, an AI voice's clip) is played as it is. `native` is the shell's text-to-speech
- * (default: present only in the Android shell); it replaces `synth` there. `ai` is the session's AI voice (#301).
+ * (default: present only in the Android shell); it replaces `synth` there. `ai` is the session's AI voice (#301),
+ * `natural` the session's natural voice (the server's, docs/contracts/speech/): its clip comes from the session's
+ * slots, so a clip Say it drew as the model's wave is the one Play the model plays.
  */
 export function createPlayer(
 	make: () => HTMLAudioElement = () => new Audio(),
@@ -80,7 +97,8 @@ export function createPlayer(
 	resolveSrc: (clipUrl: string) => Promise<string> = (url) => Promise.resolve(url),
 	readySrc: (clipUrl: string) => string | null = () => null,
 	native: NativeSpeech | null = nativeSpeech(),
-	ai: AiSpeech | null = null
+	ai: AiSpeech | null = null,
+	natural: NaturalSpeech | null = null
 ): Player {
 	let el: HTMLAudioElement | null = null;
 	let abort: (() => void) | null = null;
@@ -205,35 +223,84 @@ export function createPlayer(
 		return true;
 	}
 
-	// speakAi fetches the AI voice's clip and plays it on the element (rate × the learner's AI speed); a clip that
-	// cannot be had or played cools the AI voice down and hands over to the device voice when allowed.
-	// The AI speak in progress: a newer play, speak or stop clears it, so a late answer neither plays nor falls back.
-	let aiToken: object | null = null;
+	// The voice speak in progress (the AI voice's or the natural voice's): a newer play, speak or stop clears it, so a
+	// late answer neither plays nor falls back.
+	let voiceToken: object | null = null;
 
-	function speakAi(voice: AiSpeech, text: string, lang: string, onEnd: (() => void) | undefined, rate: number, device: boolean): void {
+	/** The step after the one that failed: the natural voice when it may be asked, else the device voice when allowed. */
+	type Next = { natural: boolean; run: () => boolean };
+
+	// speakAi fetches the AI voice's clip and plays it on the element (rate × the learner's AI speed); a clip that
+	// cannot be had or played cools the AI voice down and hands over to the next step.
+	function speakAi(voice: AiSpeech, text: string, lang: string, onEnd: (() => void) | undefined, rate: number, device: boolean, next: () => Next): void {
 		cancel();
 		busy = true;
 		const mine = {};
 		current = mine;
-		aiToken = mine;
-		const toDevice = (err: unknown) => {
-			voice.failed(err, device);
-			if (aiToken !== mine) return onEnd?.(); // stopped, or something newer plays: do not talk over it
-			aiToken = null;
+		voiceToken = mine;
+		const toNext = (err: unknown) => {
+			const after = next();
+			// The notice names the device voice only when it is what speaks next.
+			voice.failed(err, device && !after.natural);
+			if (voiceToken !== mine) return onEnd?.(); // stopped, or something newer plays: do not talk over it
+			voiceToken = null;
 			if (current === mine) current = null;
 			busy = false;
-			if (!device || !speakDevice(text, lang, onEnd, rate)) onEnd?.();
+			if (!after.run()) onEnd?.();
 		};
 		voice.clip(text, lang).then(
 			(url) => {
-				if (aiToken !== mine) return onEnd?.();
+				if (voiceToken !== mine) return onEnd?.();
 				return play([aiClip(url)], rate * voice.speed).then(() => {
-					if (aiToken === mine) aiToken = null;
+					if (voiceToken === mine) voiceToken = null;
 					onEnd?.();
-				}, toDevice);
+				}, toNext);
 			},
-			toDevice
+			toNext
 		);
+	}
+
+	// speakNatural asks the natural voice for its clip (the session's slots first) and plays it on the element; no clip
+	// (not offered, a refusal, offline: speak answers null and cools down itself), no clip within NATURAL_VOICE_WAIT_MS
+	// (the request goes on and fills the slots for the next play) or one that cannot be played (a cool-down here) hands
+	// over to the device voice when allowed.
+	function speakNatural(voice: NaturalSpeech, req: SpeakRequest, onEnd: (() => void) | undefined, rate: number, device: boolean): void {
+		cancel();
+		busy = true;
+		const mine = {};
+		current = mine;
+		voiceToken = mine;
+		// Until the clip came or the wait ran out; whichever is first decides, once.
+		let waiting = true;
+		const toDevice = (): void => {
+			if (voiceToken !== mine) return onEnd?.(); // stopped, or something newer plays
+			voiceToken = null;
+			if (current === mine) current = null;
+			busy = false;
+			if (!device || !speakDevice(req.text ?? '', req.lang, onEnd, rate)) onEnd?.();
+		};
+		const timer = setTimeout(() => {
+			if (!waiting) return;
+			waiting = false;
+			toDevice();
+		}, NATURAL_VOICE_WAIT_MS);
+		void voice.speak(req).then((url) => {
+			if (!waiting) return; // too late: the device voice spoke (or the speak was stopped) already
+			waiting = false;
+			clearTimeout(timer);
+			if (voiceToken !== mine) return onEnd?.();
+			if (url === null) return toDevice();
+			return play([naturalClip(url)], rate).then(
+				() => {
+					if (voiceToken === mine) voiceToken = null;
+					onEnd?.();
+				},
+				(err: unknown) => {
+					voice.failed(err);
+					toDevice();
+				}
+			);
+		});
 	}
 
 	return {
@@ -241,20 +308,36 @@ export function createPlayer(
 			return busy;
 		},
 		play(clips, rate) {
-			aiToken = null;
+			voiceToken = null;
 			return play(clips, rate);
 		},
 		speak(text, lang, onEnd, rate = 1, via = {}) {
-			aiToken = null;
+			voiceToken = null;
 			const device = via.device !== false;
+			// After the AI voice: the natural voice when it may be asked now, else the device voice.
+			const next = (): Next => {
+				const voice = natural;
+				const req: SpeakRequest = { lang, text, ...(via.reading ? { reading: via.reading } : {}) };
+				// A clip already played this session plays again from the slots, also offline.
+				if (via.natural !== false && voice !== null && text.trim() !== '' && (voice.mayTry(lang) || (voice.cached?.(req) ?? false))) {
+					return {
+						natural: true,
+						run: () => {
+							speakNatural(voice, req, onEnd, rate, device);
+							return true;
+						}
+					};
+				}
+				return { natural: false, run: () => device && speakDevice(text, lang, onEnd, rate) };
+			};
 			if (via.ai && ai !== null && ai.usable(text, lang)) {
-				speakAi(ai, text, lang, onEnd, rate, device);
+				speakAi(ai, text, lang, onEnd, rate, device, next);
 				return true;
 			}
-			return device ? speakDevice(text, lang, onEnd, rate) : false;
+			return next().run();
 		},
 		stop() {
-			aiToken = null;
+			voiceToken = null;
 			current = null;
 			cancel();
 		}

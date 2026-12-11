@@ -104,10 +104,10 @@ test('a speaking card plays the model, records, plays back and records a speakin
 	await speakAWhile(page);
 	await card.getByRole('button', { name: 'Stop recording' }).click();
 
-	// The take ends the card: the grades, the advice, the learner's pitch line and the meaning.
+	// The take ends the card: the grades, the advice, the learner's sound wave and the meaning.
 	await expect(page.getByRole('button', { name: /^Good\b/ })).toBeVisible();
 	await expect(card.getByTestId('speak-advice')).not.toHaveText('');
-	await expect(card.getByRole('img', { name: 'Pitch of your recording' })).toBeVisible();
+	await expect(card.getByRole('img', { name: 'Sound wave of your recording' })).toBeVisible();
 	await expect(card.getByText('water')).toBeVisible();
 	await expect(card.getByRole('button', { name: 'Play your recording' })).toBeEnabled();
 	await expect(card.getByRole('button', { name: 'Record again' })).toBeVisible();
@@ -223,19 +223,19 @@ test('a listening card plays slower, and its answer offers Say it', async ({ pag
 	await card.getByRole('button', { name: 'Record', exact: true }).click();
 	await speakAWhile(page);
 	await card.getByRole('button', { name: 'Stop recording' }).click();
-	await expect(card.getByRole('img', { name: 'Pitch of your recording' })).toBeVisible();
+	await expect(card.getByRole('img', { name: 'Sound wave of your recording' })).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the listening answer with Say it open');
 });
 
 // --- #136 part 2: Say it outside a speaking card, and How strict ---
 
-/** Records a short take in an open Say it panel and waits for the learner's pitch line. */
+/** Records a short take in an open Say it panel and waits for the learner's sound wave. */
 async function takeOne(page: Page, scope: ReturnType<Page['locator']>): Promise<void> {
 	await scope.getByRole('button', { name: 'Record', exact: true }).click();
 	await expect(scope.getByRole('status').filter({ hasText: 'Recording…' })).toBeVisible();
 	await speakAWhile(page);
 	await scope.getByRole('button', { name: 'Stop recording' }).click();
-	await expect(scope.getByRole('img', { name: 'Pitch of your recording' })).toBeVisible();
+	await expect(scope.getByRole('img', { name: 'Sound wave of your recording' })).toBeVisible();
 }
 
 const spokenTexts = (page: Page) => page.evaluate(() => (window as unknown as { __spoken: Spoken[] }).__spoken.map((s) => s.text));

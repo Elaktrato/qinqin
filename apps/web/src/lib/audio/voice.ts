@@ -1,11 +1,14 @@
 // The speech layer for running text (#232 read aloud): a voice source speaks one utterance at a time at a speed and
 // says how it ended. The device voice — the Android shell's text-to-speech (QinqinSpeech) or the page's speech
-// synthesis — and the AI voice (#301, its clips played on the shared player) are sources with the same interface;
-// withFallback puts the AI voice first and the device voice behind it. Read aloud does not care which one speaks.
+// synthesis —, the AI voice (#301, its clips played on the shared player) and the server's natural voice
+// (docs/contracts/speech/, its clips played the same way) are sources with the same interface; withFallback puts the
+// AI voice first, the natural voice behind it and the device voice last (audio/ai-voice.json `order`). Read aloud does
+// not care which one speaks.
 // Single words and recordings stay with the shared player (player.ts).
 import { nativeSpeech, openVoiceSettings, probeVoice, SPEECH_RATE, type NativeSpeech, type VoiceState } from '../native/speech';
 import type { AiSpeech } from './aiVoice.svelte';
-import { aiClip, deviceVoiceFor, type Player } from './player';
+import { NATURAL_VOICE_WAIT_MS, type NaturalSpeech } from './naturalVoice.svelte';
+import { aiClip, deviceVoiceFor, naturalClip, type Player } from './player';
 
 /** ok: it can speak the language; missing: no voice for it; unsupported: this platform can't speak at all. */
 export type VoiceCheck = 'ok' | 'missing' | 'unsupported';
@@ -13,7 +16,7 @@ export type VoiceCheck = 'ok' | 'missing' | 'unsupported';
 export type SpeakEnd = 'ended' | 'interrupted' | 'failed';
 
 export interface VoiceSource {
-	/** 'device' or 'ai' (#301). */
+	/** 'device', 'ai' (#301) or 'natural' (the server's voice). */
 	readonly id: string;
 	check(lang: string): Promise<VoiceCheck>;
 	/** Speaks the text; a newer speak or a stop interrupts it. Never rejects. */
@@ -178,6 +181,80 @@ export function aiVoiceSource(ai: AiSpeech, player: Player): VoiceSource {
 				return ended ? 'ended' : 'interrupted';
 			} catch (err) {
 				ai.failed(err, true);
+				return 'failed';
+			} finally {
+				if (mine === token) mine = null;
+			}
+		},
+		stop() {
+			if (mine === null) return;
+			mine = null;
+			player.stop();
+		}
+	};
+}
+
+/** What read aloud needs of the natural voice: whether it speaks the language now, and its clips. */
+export interface NaturalReader extends NaturalSpeech {
+	/** Offered for the language, chosen, online, not cooling down (as far as the session knows). */
+	usable(lang: string): boolean;
+}
+
+/**
+ * naturalVoiceSource: the server's natural voice (docs/contracts/speech/) as a voice source. A sentence's clip is
+ * asked for (or found in the session's slots) and played on the shared player at the read-aloud speed; another sound
+ * on the player interrupts it. No clip (not offered, a refusal, the voice cooling down), no clip within
+ * NATURAL_VOICE_WAIT_MS, or one that cannot be played answers `failed`, so withFallback hands the sentence to the
+ * device voice. Requests run one after the other (the server has one speech call in flight per learner): prepare
+ * queues the next sentence behind the current one. `wait` is a test seam (default the 4 s).
+ */
+export function naturalVoiceSource(natural: NaturalReader, player: Player, wait: number = NATURAL_VOICE_WAIT_MS): VoiceSource {
+	let mine: object | null = null;
+	let queue: Promise<unknown> = Promise.resolve();
+	const fetchClip = (text: string, sentenceLang: string): Promise<string | null> => {
+		const next = queue.then(() => natural.speak({ lang: sentenceLang, text }));
+		queue = next.catch(() => undefined);
+		return next;
+	};
+	const inTime = (clip: Promise<string | null>): Promise<string | null> =>
+		new Promise((resolve) => {
+			const timer = setTimeout(() => resolve(null), wait);
+			void clip.then(
+				(url) => {
+					clearTimeout(timer);
+					resolve(url);
+				},
+				() => {
+					clearTimeout(timer);
+					resolve(null);
+				}
+			);
+		});
+	return {
+		id: 'natural',
+		canOpenSettings: false,
+		openSettings: async () => undefined,
+		async check(lang) {
+			return natural.usable(lang) ? 'ok' : 'missing';
+		},
+		prepare(text, sentenceLang) {
+			if (natural.usable(sentenceLang)) void fetchClip(text, sentenceLang);
+		},
+		async speak(text, sentenceLang, rate) {
+			const token = {};
+			mine = token;
+			if (text.trim() === '' || !natural.usable(sentenceLang)) return 'failed';
+			const url = await inTime(fetchClip(text, sentenceLang));
+			if (mine !== token) return 'interrupted';
+			if (url === null) {
+				mine = null;
+				return 'failed';
+			}
+			try {
+				const ended = await player.play([naturalClip(url)], rate);
+				return ended ? 'ended' : 'interrupted';
+			} catch (err) {
+				natural.failed(err);
 				return 'failed';
 			} finally {
 				if (mine === token) mine = null;

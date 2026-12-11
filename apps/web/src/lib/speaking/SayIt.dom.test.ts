@@ -21,7 +21,8 @@ import { voiceReady } from '#lib/features/flashcards/cards/listening.ts';
 let ctx: TestContext;
 beforeEach(() => {
 	vi.clearAllMocks();
-	ctx = testContext();
+	// Opening asks the server whether it speaks the language (GET /api/speech): here it offers no natural voice.
+	ctx = testContext({ routes: { 'GET /api/speech': { enabled: false } } });
 });
 afterEach(cleanup);
 
@@ -89,5 +90,40 @@ describe('SayIt (#136 part 2)', () => {
 		await fireEvent.click(sayIt());
 		await screen.findByRole('group', { name: 'Say it and compare' });
 		expect(getEntryAudio).toHaveBeenCalledTimes(1);
+	});
+
+	// The entry page's Say it: no clip and no device voice, and the session has not asked GET /api/speech yet. Opening
+	// asks it, so the server's natural voice is the model (Play the model, and the model's wave: modelSource.ts).
+	const speaks = (lang: string) => ({
+		enabled: true,
+		languages: [{ lang, voices: ['female', 'male'], pack: { id: `kokoro-${lang}`, version: '1', licence: 'Apache-2.0', attribution: 'Kokoro' } }],
+		maxTextRunes: 200
+	});
+
+	it('the natural voice is the model once the server says it speaks the language, asked when opened', async () => {
+		const status = vi.fn(() => speaks('ja'));
+		ctx = testContext({ routes: { 'GET /api/speech': status } });
+		vi.mocked(voiceReady).mockResolvedValueOnce(false);
+		render(SayIt, { props: { text: '水', language: 'ja', readings: [{ type: 'kana', value: 'みず' }], entryId: 9 }, context: ctx.context });
+		expect(ctx.session.naturalVoice.status).toBeNull();
+		expect(status).not.toHaveBeenCalled();
+		await fireEvent.click(sayIt());
+		await screen.findByRole('group', { name: 'Say it and compare' });
+		expect(status).toHaveBeenCalledTimes(1);
+		expect(screen.queryByTestId('speak-no-model')).toBeNull();
+		const play = screen.getByRole('button', { name: 'Play the model' }) as HTMLButtonElement;
+		expect(play.disabled).toBe(false);
+		await fireEvent.click(play);
+		expect(activate).toHaveBeenCalledWith(ctx.session.player, expect.objectContaining({ clips: [], speakText: 'みず', natural: true }), 'ja');
+	});
+
+	it('a language the server does not speak: no natural voice, and without a device voice no model', async () => {
+		ctx = testContext({ routes: { 'GET /api/speech': speaks('zh') } });
+		vi.mocked(voiceReady).mockResolvedValueOnce(false);
+		render(SayIt, { props: { text: '水', language: 'ja', readings: [{ type: 'kana', value: 'みず' }], entryId: 9 }, context: ctx.context });
+		await fireEvent.click(sayIt());
+		await waitFor(() => expect(screen.getByTestId('speak-no-model')).not.toBeNull());
+		expect(ctx.session.naturalVoice.status?.enabled).toBe(true);
+		expect((screen.getByRole('button', { name: 'Play the model' }) as HTMLButtonElement).disabled).toBe(true);
 	});
 });

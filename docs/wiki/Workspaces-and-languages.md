@@ -27,7 +27,7 @@ Settings → Workspaces (`/settings?tab=workspaces`) lists your workspaces in yo
 
 ## Per-workspace settings
 
-- **Dictionaries** (Settings → Dictionaries and packs): their order, a name of your own, on or off, and whether they show in the reader and hover lookup, per workspace. This is a filter in the app (the server still sends them).
+- **Dictionaries** (Settings → Dictionaries and packs): their order (it wins in lookups, on entry pages and on every card), a name of your own, on or off, and whether they show in the reader and hover lookup (and on cards), per workspace. This is a filter in the app (the server still sends them).
 - **Audio for this workspace**: **Play audio on reveal** (pronunciation after a flashcard's answer), **Use device voice when no recording exists** and the optional **AI voice** ([AI voices](Journal-and-AI#ai-voices)).
 
 ## Language-specific features

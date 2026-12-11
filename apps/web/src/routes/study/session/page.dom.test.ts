@@ -42,7 +42,7 @@ const { fakeCard } = vi.hoisted(() => ({
 vi.mock('#lib/features/flashcards/cards/WritingCard.svelte', fakeCard);
 vi.mock('#lib/features/flashcards/cards/SentenceCard.svelte', fakeCard);
 vi.mock('#lib/features/flashcards/cards/ToneCard.svelte', fakeCard);
-vi.mock('#lib/features/flashcards/cards/ReverseCard.svelte', fakeCard);
+vi.mock('#lib/features/flashcards/cards/ReverseCard.svelte', async () => ({ default: (await import('#lib/testing/FakeTypingCard.svelte')).default }));
 vi.mock('#lib/features/flashcards/cards/ClozeCard.svelte', fakeCard);
 vi.mock('#lib/api/segment.ts', () => ({ segmentBatch: vi.fn(async () => []) }));
 vi.mock('#lib/notes/store.ts', () => ({
@@ -817,6 +817,74 @@ describe('Back: change a misclicked grade (#131)', () => {
 		return screen.getAllByRole('button').find((b) => b.querySelector('.name')?.textContent === name)!;
 	}
 
+	it('the next card is prepared while this one shows: a grade moves straight on, no "Loading card…" between (#486)', async () => {
+		configureDecks();
+		history([word(11), word(12), word(13)], []);
+		render(Page, { context: ctx.context });
+		expect(await screen.findByText('日')).toBeTruthy();
+		// While card 1 is on screen the entry of card 2 is fetched.
+		await waitFor(() => expect(getEntry).toHaveBeenCalledWith(12));
+		await new Promise((r) => setTimeout(r, 0));
+		const seen: string[] = [];
+		const watch = new MutationObserver(() => {
+			if (document.querySelector('.loading-card') !== null) seen.push('loading');
+			if (screen.queryByRole('button', { name: 'Card options' }) === null) seen.push('no options button');
+		});
+		watch.observe(document.body, { childList: true, subtree: true, characterData: true });
+		await gradeShown(/^Good/);
+		expect(await screen.findByText('月')).toBeTruthy();
+		watch.disconnect();
+		expect(seen).toEqual([]);
+		expect(screen.getByText('2 / 3')).toBeTruthy();
+		expect((screen.getByRole('button', { name: 'Card options' }) as HTMLButtonElement).disabled).toBe(false);
+	});
+
+	it('a prepared Recall card keeps the focus in its answer field after the grade (#486)', async () => {
+		sessionStorage.setItem(
+			SESSION_CONFIG_KEY,
+			JSON.stringify({ mode: 'decks', schemeId: null, levelName: null, deckIds: ['general'], newLimit: 20, reviewLimit: 100, cardTypes: ['vocab', 'reverse'], newOrder: 'deck', typeOrder: 'grouped' })
+		);
+		const old = new Date(Date.now() - 3 * 86_400_000).toISOString();
+		vi.mocked(loadStudyData).mockResolvedValue({
+			...build.history({
+				cards: [word(11), word(12), { ...word(12), id: 'r12', kind: 'reverse' }],
+				reviews: [build.review({ cardId: 'v12', ts: old, grade: 4, id: 'old12' })]
+			}),
+			deckSettings: { general: { deckId: 'general', cardTypes: ['reverse'], extra: {} } }
+		} as never);
+		vi.mocked(mixFlowQueue).mockImplementationOnce((queue) => [...queue].sort((a, b) => (a.kind === 'vocab' ? 0 : 1) - (b.kind === 'vocab' ? 0 : 1)));
+		// Recall is for words, not single characters.
+		vi.mocked(getEntry).mockImplementation(async (id: number) => ({ ...kanji(id, GLYPHS[id] ?? '?'), kind: 'word' }));
+		render(Page, { context: ctx.context });
+		await screen.findByLabelText('Recognise card');
+		await waitFor(() => expect(getEntry).toHaveBeenCalledWith(12));
+		await new Promise((r) => setTimeout(r, 0));
+		await gradeShown(/^Good/);
+		expect(await screen.findByLabelText('Recall card')).toBeTruthy();
+		const field = await screen.findByTestId('fake-typing');
+		await waitFor(() => expect(document.activeElement).toBe(field));
+		await new Promise((r) => setTimeout(r, 0));
+		expect(document.activeElement).toBe(field);
+	});
+
+	it('a card that is not ready yet keeps the options button in place, disabled, and says nothing at first (#486)', async () => {
+		configureDecks();
+		history([word(11), word(12), word(13)], []);
+		let release: (() => void) | null = null;
+		vi.mocked(getEntry).mockImplementation(async (id: number) => {
+			if (id === 11) await new Promise<void>((r) => (release = r));
+			return kanji(id, GLYPHS[id] ?? '?');
+		});
+		render(Page, { context: ctx.context });
+		const options = (await screen.findByRole('button', { name: 'Card options' })) as HTMLButtonElement;
+		expect(options.disabled).toBe(true);
+		expect(document.querySelector('.loading-card')?.textContent ?? '').toBe('');
+		await waitFor(() => expect(release).not.toBeNull());
+		release!();
+		expect(await screen.findByText('日')).toBeTruthy();
+		expect((screen.getByRole('button', { name: 'Card options' }) as HTMLButtonElement).disabled).toBe(false);
+	});
+
 	it('goes back to the card graded Again and changes it to Good: one replacement, no re-show', async () => {
 		configureDecks();
 		history([word(11), word(12), word(13)], []);
@@ -824,7 +892,8 @@ describe('Back: change a misclicked grade (#131)', () => {
 		expect(await screen.findByText('日')).toBeTruthy();
 		await gradeShown(/^Again/);
 		expect(await screen.findByText('月')).toBeTruthy();
-		expect(screen.getByText('2 / 3, 1 to repeat')).toBeTruthy();
+		// #486: the card that comes back is one more showing in the total.
+		expect(screen.getByText('2 / 4')).toBeTruthy();
 
 		await fireEvent.click(screen.getByRole('button', { name: /^Back to the card graded before/ }));
 		expect(await screen.findByText('日')).toBeTruthy();
@@ -945,7 +1014,7 @@ describe('Back: change a misclicked grade (#131)', () => {
 		history([word(11), word(12), word(13)], []);
 		render(Page, { context: ctx.context });
 		await gradeShown(/^Again/);
-		expect(await screen.findByText('2 / 3, 1 to repeat')).toBeTruthy();
+		expect(await screen.findByText('2 / 4')).toBeTruthy();
 		await fireEvent.keyDown(window, { key: 'z' });
 		expect(await screen.findByText('Graded Again')).toBeTruthy();
 		await fireEvent.click(gradeButton('Good'));
@@ -1280,7 +1349,8 @@ describe('practice sessions: review ahead and cram (#303)', () => {
 		render(Page, { context: ctx.context });
 		expect(await screen.findByText('1 / 2')).toBeTruthy();
 		await gradeShown(/^Again/);
-		expect(await screen.findByText(/^2 \/ 2/)).toBeTruthy();
+		// The Again's re-show is one more showing (#486).
+		expect(await screen.findByText('2 / 3')).toBeTruthy();
 		await fireEvent.keyDown(window, { key: 'z' });
 		expect(await screen.findByText('Graded Again')).toBeTruthy();
 		await fireEvent.keyDown(window, { key: '3' });

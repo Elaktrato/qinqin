@@ -1,13 +1,20 @@
 package qinqin.shell;
 
 import android.content.Intent;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.speech.tts.TextToSpeech;
+import android.util.Base64;
 import android.speech.tts.UtteranceProgressListener;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -17,7 +24,9 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * The "device voice": Android's own TextToSpeech engine (the WebView's speechSynthesis is unreliable). No
  * dependency; whichever engine the person installed answers. The web app asks per language whether a voice
- * exists (zh-CN, zh-TW, ja-JP ...) and speaks with that language's voice at a rate.
+ * exists (zh-CN, zh-TW, ja-JP ...) and speaks with that language's voice at a rate. It can also speak a word into a
+ * WAV file in the app's cache directory and hand it back as base64 (#519: the model's sound wave in Say it); the file
+ * is deleted as soon as it is read, nothing leaves the device.
  */
 @CapacitorPlugin(name = "QinqinSpeech")
 public class SpeechPlugin extends Plugin {
@@ -27,7 +36,22 @@ public class SpeechPlugin extends Plugin {
     private final List<Runnable> waiting = new ArrayList<>();
     /** The speak() calls still talking, by utterance id; resolved when the speech ends or is interrupted. */
     private final Map<String, PluginCall> speaking = new ConcurrentHashMap<>();
+    /** The synthesize() calls waiting for their file, by utterance id. */
+    private final Map<String, Synthesis> synthesizing = new ConcurrentHashMap<>();
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private boolean swept;
     private int counter;
+
+    /** A synthesize() call and the file its speech goes into. */
+    private static final class Synthesis {
+        final PluginCall call;
+        final File file;
+
+        Synthesis(PluginCall call, File file) {
+            this.call = call;
+            this.file = file;
+        }
+    }
 
     @Override
     public void load() {
@@ -120,6 +144,89 @@ public class SpeechPlugin extends Plugin {
         });
     }
 
+    /**
+     * `{text, lang, rate?}` -> `{audio, mime}`: speaks the text into a WAV file in the cache directory and resolves
+     * with its bytes as base64 once the engine is done; the file is deleted right after. Rejects when there is no
+     * voice, the text is empty or too long, the engine fails, the speech is stopped (a newer speak()), the file is
+     * empty or too large, or the engine takes longer than SYNTH_TIMEOUT_MS.
+     */
+    @PluginMethod
+    public void synthesize(PluginCall call) {
+        String text = SpeechLangs.synthText(call.getString("text", ""));
+        String lang = call.getString("lang", "");
+        Object wanted = call.getData().opt("rate");
+        float rate = SpeechLangs.rate(wanted instanceof Number ? ((Number) wanted).doubleValue() : null);
+        if (text == null) {
+            call.reject("nothing to synthesize");
+            return;
+        }
+        withEngine(engine -> {
+            Locale l = engine == null ? null : pick(engine, lang);
+            if (l == null) {
+                call.reject("no voice");
+                return;
+            }
+            File dir = new File(getContext().getCacheDir(), SpeechLangs.SYNTH_DIR);
+            if (!dir.isDirectory() && !dir.mkdirs()) {
+                call.reject("no cache directory");
+                return;
+            }
+            sweep(dir);
+            String id = "s" + (++counter);
+            File file = new File(dir, SpeechLangs.synthFileName(id));
+            engine.setLanguage(l);
+            engine.setSpeechRate(rate);
+            synthesizing.put(id, new Synthesis(call, file));
+            if (engine.synthesizeToFile(text, new Bundle(), file, id) != TextToSpeech.SUCCESS) {
+                if (synthesizing.remove(id) != null) call.reject("synthesize failed");
+                delete(file);
+                return;
+            }
+            main.postDelayed(() -> finishSynthesis(id, false, "synthesize timed out"), SpeechLangs.SYNTH_TIMEOUT_MS);
+        });
+    }
+
+    /** Deletes files a stopped app left behind in the folder (once per run; the calls in flight keep theirs). */
+    private void sweep(File dir) {
+        if (swept) return;
+        swept = true;
+        File[] left = dir.listFiles();
+        if (left == null) return;
+        for (File f : left) {
+            if (SpeechLangs.isSynthFile(f.getName())) delete(f);
+        }
+    }
+
+    private static void delete(File f) {
+        if (f != null && f.exists() && !f.delete()) f.deleteOnExit();
+    }
+
+    /** Resolves (done) or rejects a synthesize() call once; its file is deleted either way. Any thread. */
+    private void finishSynthesis(String id, boolean done, String why) {
+        Synthesis s = synthesizing.remove(id);
+        if (s == null) return;
+        try {
+            if (!done) {
+                s.call.reject(why);
+                return;
+            }
+            long size = s.file.length();
+            if (!SpeechLangs.audioFits(size)) {
+                s.call.reject(size <= SpeechLangs.WAV_HEADER_BYTES ? "no audio" : "audio too long");
+                return;
+            }
+            byte[] bytes = Files.readAllBytes(s.file.toPath());
+            JSObject r = new JSObject();
+            r.put("audio", Base64.encodeToString(bytes, Base64.NO_WRAP));
+            r.put("mime", SpeechLangs.SYNTH_MIME);
+            s.call.resolve(r);
+        } catch (IOException | RuntimeException e) {
+            s.call.reject("could not read the audio");
+        } finally {
+            delete(s.file);
+        }
+    }
+
     @PluginMethod
     public void stop(PluginCall call) {
         getActivity().runOnUiThread(() -> {
@@ -155,17 +262,20 @@ public class SpeechPlugin extends Plugin {
 
         @Override
         public void onDone(String utteranceId) {
-            finish(utteranceId, true);
+            if (synthesizing.containsKey(utteranceId)) finishSynthesis(utteranceId, true, null);
+            else finish(utteranceId, true);
         }
 
         @Override
         public void onError(String utteranceId) {
-            finish(utteranceId, false);
+            if (synthesizing.containsKey(utteranceId)) finishSynthesis(utteranceId, false, "synthesize failed");
+            else finish(utteranceId, false);
         }
 
         @Override
         public void onStop(String utteranceId, boolean interrupted) {
-            finish(utteranceId, false);
+            if (synthesizing.containsKey(utteranceId)) finishSynthesis(utteranceId, false, "synthesize stopped");
+            else finish(utteranceId, false);
         }
     };
 
@@ -179,6 +289,8 @@ public class SpeechPlugin extends Plugin {
 
     @Override
     protected void handleOnDestroy() {
+        main.removeCallbacksAndMessages(null);
+        for (String id : new ArrayList<>(synthesizing.keySet())) finishSynthesis(id, false, "closed");
         if (tts != null) {
             tts.stop();
             tts.shutdown();

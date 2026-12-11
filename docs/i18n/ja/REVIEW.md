@@ -1,5 +1,23 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## Settings: the journal link without its arrow, Features without a second title (2026-12-09)
+No new key and no new wording, so no reviewer run. `settings.ai.journalLink` lost its trailing `→` in every catalogue
+(now 「日記の設定（添削への要望、解説の言語）」): the row is a link row whose chevron already says it opens a page. Removed from every
+catalogue: `settings.features.title` (retired; Settings → Features shows its title in the back bar alone, from
+`settings.screens.features`).
+
+## Settings: romaji named, furigana left alone (2026-12-08, owner)
+2 new keys (`settings.romanisation.titleRomaji`, `settings.romanisation.introRomaji`: the heading and intro of Settings →
+Study → Romanisation in a Japanese workspace, which has the romaji switch alone) and 1 changed key
+(`settings.romanisation.romajiNote`), after the owner read the general title as covering furigana too. Read by two
+native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with the screen described. **Agent reviews
+only; no person has reviewed these strings.** Applied:
+- Both: `titleRomaji` ローマ字 OK.
+- Both: 非表示にできます instead of 隠します (the intro describes an option, and matches 表示しない), and the "Latin
+  letters" back in the example; R2's intro taken: アルファベット表記, 引き続き for "still", and 非表示にしたローマ字 instead
+  of 隠した読み (読み suggests the kana reading, the very confusion being fixed).
+- Both: この設定 instead of このスイッチ (a radio group) and 非表示になりません; R2's note taken (専用の設定で切り替えられます).
+
 ## The removal notice and a removal no longer allowed (2026-12-06, #447, #448)
 
 Three new keys (`mail.emailRemoved.subject`, `mail.emailRemoved.body`: the notice to an address that was removed;
@@ -1458,6 +1476,12 @@ for want of a voice, followed by a link to 「音声と読み上げ」), read by
 - R2's 端末の読み上げ音声 / AI音声 not taken: the catalogue's own names are 端末の音声 (`common.audio.deviceVoice`) and
   AIの読み上げ音声 (`common.audio.aiVoice`), which R1 also asked to keep.
 - Removed with the empty lesson screen: `courses.player.noVoice`, `courses.player.noWords` (retired).
+## Study cards: the re-show count and the tone button (2026-12-08, #486)
+No new key, so no reviewer run. Removed from every catalogue: `study.session.progressRepeat`
+（「{position} / {total}、やり直し{count}」）: a card that comes back now adds one to the total and the top bar shows
+`study.session.count` alone. The tone card's new button on each pad and the group of five tones it opens take their
+names from the existing `flashcards.tone.toneForN`（「{n}音節目の声調」）and `flashcards.tone.toneFor`;
+`flashcards.tone.prompt`（「ボタンを使うか」）still fits, the five tones are buttons behind that one.
 ## Grammar list: the check for a lesson done (2026-12-08, #491)
 1 key (`grammar.browse.lessonDone`, the accessible name of the check at the end of a grammar row), read by two native-Japanese
 teacher agents (R1, R2, `claude -p --effort high`, no tools) with the row and how a screen reader reads it described.
@@ -1481,3 +1505,91 @@ has reviewed this string.** Applied:
 - Both: 「この級の内容は…」 instead of the draft 「この級は…」 (the draft reads as if the level itself was added; 「の内容」
   covers words and characters).
 - R1 only, taken: 「マイデッキ」 as on the add button. Result: 「この級の内容はすべてマイデッキに追加済みです。」
+## Natural voice and fetched packs: error texts (2026-12-09, drafts, not yet reviewed)
+9 keys (`apiError.fetchBusy`, `apiError.packFetchDisabled`, `apiError.packFetchFailed`, `apiError.speechUnavailable`,
+`apiError.speechNoReading`, `apiError.speechTooLong`, `apiError.speechBusy`, `apiError.speechFailed`,
+`apiError.speechClipGone`), added with the speech contract (`docs/contracts/speech/`, contract 164) so every catalogue
+code has a text. **Drafts only: no reviewer run and no person yet.** They get their reviewer run together with the
+natural-voice settings strings (task D2 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`); 「自然な音声」 is a
+working term until then. `speechClipGone` and `speechFailed` say 「音声」, never 「録音」 (the learner's own recording
+in Say it).
+## Natural voice: the speech pack type in the pack list (2026-12-09, drafts, not yet reviewed)
+2 keys (`packs.type.speech` 「自然な音声」, `packs.uninstall.speech`), added with the pack type `speech` (task C1 of
+`docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`). **Drafts only: no reviewer run and no person yet.** They get
+their reviewer run with the natural-voice strings of task D2. 「インストール可能」 stands for the admin list "Available to
+install" (task D3), whose Japanese name is not settled yet; the two must match.
+## Natural voice: the voice choice in Settings → Audio (2026-12-09, drafts, not yet reviewed)
+12 keys (`settings.audio.natural.*`: `title` 「自然な音声（サーバー）」, `female` 「女性」, `male` 「男性」, `off`
+「端末の音声のみ」, `needsServer`, `offlineNow`, `unavailableNow`, `sample` 「サンプルを再生」, `playing`,
+`sampleFailed`, `credit`, `sources`), added with the voice choice (task D2 of
+`docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`). **Drafts only: no reviewer run and no person yet.** The
+reviewer run takes them together with the error texts and the pack-type strings above. 「端末の音声」 follows
+`settings.audio.deviceVoice`; `playing` repeats `settings.audio.ai.playing`; `sampleFailed` follows
+`settings.audio.ai.sampleFailed`. 「記載されたライセンス」 keeps the rule that a licence is only ever shown as stated.
+## Natural voice: Available to install and Server admin → Speech (2026-12-09, drafts, not yet reviewed)
+54 keys, added with task D3 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`: `packs.available.*` (the
+list 「インストール可能」 in Server admin → パック, with the licence check, the download progress and its error texts),
+`packs.list.filesMissing`, `admin.home.tile.speech` 「音声合成」 and `admin.speech.*` (the page with the switch
+「自然な音声を提供する」, the engine, `QINQIN_SECRET`, each language's state, the memory, CPU and cache notes and
+「キャッシュを空にする」). **Drafts only: no reviewer run and no person yet.** The reviewer run takes them together with
+the D2 strings and the error texts above. Open: whether the tile should read 「音声合成」 or 「自然な音声」 like the
+page's heading; 「エンジン」 and 「クリップキャッシュ」 are kept as admin terms; the state parts of a language
+(`admin.speech.lang.*`) are joined with 「 · 」. `packs.list.filesMissing` quotes `packs.available.title`; the two must
+match.
+## Natural voice: the Sources page section (2026-12-10, drafts, not yet reviewed)
+14 keys, added with task F1 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`: `sources.speech.*` (the
+section 「自然な音声」 at `/sources#sources-speech`: `title`, `lede`, `none`, `signedOut`, `engine.title`
+「モデル・テキスト処理・エンジン」 and the eight credit notices `credit.*` for Kokoro-82M, misaki, PaddleSpeech, cutlet,
+jpreprocess, naist-jdic, ONNX Runtime and ort) and `sources.error.speech`. **Drafts only: no reviewer run and no
+person yet.** The reviewer run takes them together with the other natural-voice strings above. 「テキスト処理」 stands
+for the speech front ends (text → sounds); 「エンジン」 follows `admin.speech.*`; naist-jdic's institute is written
+奈良先端科学技術大学院大学. Dataset names, licences and links in `credit.kokoro` and `credit.onnxRuntime` stay
+exactly as in English.
+## Say it: the sound waves side by side (2026-12-08, #492)
+17 keys (`study.speaking.slide.*`: the button under the pitch lines, the two tabs, the track labels, the slider's name
+and value texts, Align and Play both, the announcement after Align), read by two native-Japanese teacher agents (R1,
+R2, `claude -p --effort high`, no tools) with the view described (model on top, the learner's take below and
+draggable, the existing 「お手本を再生」, 「自分の録音を再生」 and 「お手本と自分の録音の音の高さ」 beside it).
+**Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: 「音の高さ」 for pitch, as the app already says (`pitch` 「音の高さの線」, `overlay` with 音の高さ); `open` with
+  見比べる (pairs with 「発音して聞き比べ」); `align` 「自動で合わせる」 (plain 合わせる is lining up by hand, as in
+  the hint); `playBoth` 「両方を同時に再生」; `later` 「お手本より{seconds}秒遅れて開始」, `earlier` 「…秒早く開始」,
+  `even` 「お手本と同時に開始」 (遅い alone can mean speaking slowly; the three values end alike); `hint` as one way
+  to the goal, two means (R1's 「自分の録音を左右にドラッグするか矢印キーで動かして、お手本に合わせてください。」).
+- R1 taken: `open` 「音の波形を見比べる」 (R2 dropped 音の); `overlay` 「音の高さを重ねて表示」 (R2: 「音の高さ」, which
+  loses the overlay); `aligned` 「最適な位置に合わせました：{position}」 (R2's 「いちばん合う位置に移動しました」 not
+  taken; both avoid the repeated 合う/合わせる).
+- R2 taken: `view` 「表示方法」 (R1: 「表示の切り替え」; both: 「表示」 alone is vague as a tab list's name).
+- `group`, `waves`, `model`, `take`, `modelWave`, `position` OK from both, as drafted.
+## Say it: two voice-message waves instead of the pitch chart (2026-12-09, #492 rework)
+After the owner tried #519: the take and the model are now drawn as rounded bars (a messenger's voice message), one
+labelled row each or both on one row, with Play buttons under them; the pitch lines became a switch. **Drafted with
+the change; not reviewed yet (no agent or person).** Changed or new:
+- `take` 「自分の録音」 → 「自分」 (the row label beside 「お手本」, as the old legend 「自分」).
+- `overlay` 「音の高さを重ねて表示」 → 「重ねて表示」 (a switch: both waves on one row); `pitch` 「音の高さの線」 →
+  「音の高さを表示」 (a switch, off by default).
+- `playBoth` 「両方を同時に再生」 → 「両方同時に」, in a group labelled `play` 「再生」 with `playModel` 「お手本」 and
+  `playTake` 「自分の録音」 (new; distinct from the round 「お手本を再生」 and 「自分の録音を再生」 above).
+- New: `takeWave` 「自分の録音の波形」; `duration` and `durationLong` both 「{seconds}秒」; `needsClip`
+  「波形を比べるには、録音されたお手本が必要です。ここで読み上げる音声は波形にできません。」; `unreadable`
+  「この語の録音を読み込めなかったため、自分の波形だけを表示しています。」
+- `advice.compare` / `advice.practiceCompare`: 「2本の線」 → 「2つの波形」.
+- Removed: `slide.open`, `slide.view`, `slide.waves`, `lines.both`, `lines.yours`, `legend.model`, `legend.you`.
+## Say it: the model's wave from a voice (2026-12-09, #519)
+Without a recording the voice that reads the word out is now the model's wave too (the AI voice's clip, or the device
+voice spoken into a file in the Android app), and its row label says which voice. **Drafted with the change; not
+reviewed yet (no agent or person).** New:
+- `slide.modelAi` 「お手本・AI音声」 (shorter than `common.audio.aiVoice` 「AIの読み上げ音声」: a row label beside the
+  length, and in Overlay beside 「自分」 on one line); `slide.modelDevice` 「お手本・端末の音声」 (as
+  `common.audio.deviceVoice`). The nakaguro joins the two as a compact label; a reviewer may prefer 「お手本（AI音声）」.
+- `needsClip` unchanged: it now shows only for the browser's device voice, which still cannot be captured.
+## Natural voice: Say it and the play buttons (2026-12-10, drafts, not yet reviewed)
+3 keys, added with tasks E1 and E3 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`. **Drafts only: no
+reviewer run and no person yet.** The reviewer run takes them together with the other natural-voice strings above.
+- `study.speaking.slide.modelNatural` 「お手本・自然な音声」: the row label beside `slide.modelAi` and `slide.modelDevice`,
+  naming the voice as Settings → Audio does (`settings.audio.natural.title` without 「（サーバー）」). The plan had
+  「お手本・音声モデル」; the owner's review focus asks that the label name the natural voice.
+- `study.speaking.privacy.natural` 「お手本の自然な音声は、録音ではなくテキストから、あなたのサーバーで作られます。」: a
+  second sentence of the privacy line, only while the model's wave is the natural voice.
+- `common.audio.naturalVoice` 「自然な音声」 (task E3): the tooltip of a play button that speaks with the natural voice,
+  beside `common.audio.aiVoice` 「AIの読み上げ音声」 and `common.audio.deviceVoice` 「端末の音声」.

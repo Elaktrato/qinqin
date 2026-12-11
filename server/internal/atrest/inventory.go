@@ -110,6 +110,7 @@ var Inventory = []Entry{
 	{"ai_custom_providers", "name_key", NotSecret, "folded name for uniqueness"},
 	{"ai_speech_clips", "key", NotSecret, "cache key of a voice clip"},
 	{"audio_clips", "reading_key", NotSecret, "lookup key of a pronunciation clip"},
+	{"speech_clips", "key", NotSecret, "cache key of a natural-voice clip (an HMAC of the model, voice and token ids; the clip's file name)"},
 	{"auth_settings", "email_code_login", NotSecret, "a switch"},
 	{"entries", "ext_key", NotSecret, "dictionary key of an entry"},
 	{"journal_reviews", "text_hash", NotSecret, "digest of the reviewed text, to spot edits"},

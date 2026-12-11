@@ -1,10 +1,11 @@
 // Command qinqin serves the qinqin server (the API and the embedded web app
 // for studying Chinese and Japanese) and administers its data. Every
-// subcommand but backup-decrypt takes --data, the data directory holding the
-// SQLite database (default $QINQIN_DATA or ./data). serve (the default),
-// seed, adduser, recover, secret and maintenance apply the pending
+// subcommand but backup-decrypt and packs takes --data, the data directory
+// holding the SQLite database (default $QINQIN_DATA or ./data). serve (the
+// default), seed, adduser, recover, secret and maintenance apply the pending
 // migrations of server/internal/db when they open it; backup and doctor
-// never migrate.
+// never migrate. packs fetch opens no database: it writes a pack folder for
+// seed (a server without internet).
 //
 //	qinqin [serve] [--addr :8080] [--data ./data]
 //	qinqin seed    --data <dir> --packs <dir>[,<dir>...]
@@ -15,6 +16,7 @@
 //	qinqin doctor  [--data <dir>] [--packs <dirs>] [--json] [--quick] [--fix] [--remove-orphans]
 //	qinqin secret  status|rotate|forget-unreadable [--data <dir>]
 //	qinqin maintenance on|off|status [--data <dir>] [--message <text>] [--until <time> | --for <duration>]
+//	qinqin packs   fetch <id> [--out <dir>] [--print-hashes]
 package main
 
 import (
@@ -87,8 +89,10 @@ func main() {
 		err = secretCmd(args, os.Stdout, os.Stderr, os.Getenv)
 	case "maintenance":
 		err = maintenanceCmd(args, os.Stdout, os.Stderr, os.Getenv, time.Now)
+	case "packs":
+		err = packsCmd(args, os.Stdout, os.Stderr)
 	default:
-		err = fmt.Errorf("%w: unknown command %q (want serve, seed, adduser, recover, backup, backup-decrypt, doctor, secret or maintenance)", errUsage, cmd)
+		err = fmt.Errorf("%w: unknown command %q (want serve, seed, adduser, recover, backup, backup-decrypt, doctor, secret, maintenance or packs)", errUsage, cmd)
 	}
 	if errors.Is(err, flag.ErrHelp) {
 		return
@@ -169,8 +173,8 @@ const (
 )
 
 // serve runs the server on the data directory until ctx ends, then shuts
-// down in order: the HTTP server (requests in flight get httpGrace), the mail
-// queue, the package builder, the API's background jobs (stage sweeper,
+// down in order: the HTTP server (requests in flight get httpGrace), the
+// speech sidecars, the mail queue, the package builder, the API's background jobs (stage sweeper,
 // staged pack imports, restores), the janitors, and last the database. Startup steps run
 // under ctx, so a signal during the first-start auto-seed aborts it and serve
 // returns without listening. The background workers run under their own
@@ -211,6 +215,8 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	in.bg, in.stopBg = bg, cancelBg
 	in.startServices(ctx)
 	in.detectOCR(ctx)
+	in.detectSpeech(ctx)
+	in.reconcileSpeech(ctx)
 	in.installBundled(ctx)
 	in.settleUpdates(ctx)
 	if err := in.serveHTTP(ctx, listen); err != nil {

@@ -1,9 +1,9 @@
 <script lang="ts">
-	// The hints on view for the card (#215), in the fixed order: the readings (as the Recall card's
-	// "Show reading" showed them), later the picture (#212/#216). One place draws every hint kind, so
+	// The hints on view for the card (#215), in the fixed order: the readings — a table, one row per reading system
+	// with its label, as on the card backs (#486, ReadingTable) — and the picture (#212/#216). One place draws every hint kind, so
 	// Starter mode (#214) and every card kind show a hint the same way.
 	import EntryPicture from '#lib/aids/EntryPicture.svelte';
-	import ReadingText from '#lib/components/ReadingText.svelte';
+	import ReadingTable from '../cards/ReadingTable.svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import type { Entry } from '#lib/api/types.ts';
 	import { useCardHints } from './cardHints.svelte';
@@ -32,11 +32,9 @@
 		<span data-hint="picture"><EntryPicture entryId={entry.id} size={7} /></span>
 	{/if}
 	{#if kind === 'reading' && shown.length > 0}
-		<ul class="hint-readings" data-hint="reading" aria-label={t('flashcards.card.readings')}>
-			{#each shown as reading, i (`${reading.type}:${i}`)}
-				<li data-type={reading.type}><ReadingText type={reading.type} value={reading.value} language={entry.language} /></li>
-			{/each}
-		</ul>
+		<div class="hint-readings" data-hint="reading">
+			<ReadingTable readings={shown} language={entry.language} label={t('flashcards.card.readings')} compact />
+		</div>
 	{/if}
 	{#if kind === 'written' && entry.written}
 		<!-- The listening card's written form (#135): the word as it is written, asked for as a hint. -->
@@ -47,11 +45,9 @@
 		>
 	{/if}
 	{#if kind === 'romanisation' && hidden.length > 0}
-		<ul class="hint-readings" data-hint="romanisation" aria-label={t('flashcards.card.romanisation')}>
-			{#each hidden as reading, i (`${reading.type}:${i}`)}
-				<li data-type={reading.type}><ReadingText type={reading.type} value={reading.value} language={entry.language} reveal /></li>
-			{/each}
-		</ul>
+		<div class="hint-readings" data-hint="romanisation">
+			<ReadingTable readings={hidden} language={entry.language} label={t('flashcards.card.romanisation')} reveal compact />
+		</div>
 	{/if}
 {/each}
 
@@ -64,12 +60,7 @@
 	}
 	.hint-readings {
 		display: flex;
-		flex-wrap: wrap;
 		justify-content: center;
-		gap: var(--space-1) var(--space-3);
-		margin: 0;
-		padding: 0;
-		list-style: none;
 		color: var(--reading-accent);
 	}
 </style>

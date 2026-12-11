@@ -7,8 +7,10 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 	"sync/atomic"
+	"syscall"
 	"testing"
 
 	"qinqin/internal/doctor"
@@ -133,16 +135,10 @@ func TestPostQuantumConnectionFailuresWarn(t *testing.T) {
 		t.Errorf("params %v", f.Params)
 	}
 
-	// Nothing listens.
-	l, err := net.Listen("tcp", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	closed := l.Addr().String()
-	l.Close()
-	in.dial = func(ctx context.Context, network, _ string) (net.Conn, error) {
-		var d net.Dialer
-		return d.DialContext(ctx, network, closed)
+	// Nothing listens. The dialer's own refusal, not a closed port: a port freed by Close can be taken by a test
+	// in another package running at the same time, and the dial then reaches that server's handshake.
+	in.dial = func(context.Context, string, string) (net.Conn, error) {
+		return nil, &net.OpError{Op: "dial", Net: "tcp", Err: os.NewSyscallError("connect", syscall.ECONNREFUSED)}
 	}
 	r = in.run()
 	expect(t, r, doctor.CheckPostQuantum, "unreachable:warning")
