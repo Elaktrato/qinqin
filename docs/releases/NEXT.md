@@ -13,6 +13,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Sources (German „Natürliche Stimme", Japanese 「自然な音声」). After **Empty cache** the note reads "The clip cache has been
   emptied." In Japanese, Settings → Sound and speaking's section is now 「自然な音声（サーバーで作成）」; in German, Say it's
   model label is „Vorlage · natürliche Stimme" and its privacy line says the server „erzeugt" the voice.
+- **Writing cards write the card's own character.** In a study session the writing pad no longer asks for the
+  previous card's character when the next card had been prepared ahead (a regression from v0.12.0's faster card change).
 
 ## Dependencies
 

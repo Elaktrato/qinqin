@@ -261,10 +261,10 @@ describe('character level session', () => {
 		await waitFor(() => expect(getEntry).toHaveBeenCalledWith(12));
 		await new Promise((r) => setTimeout(r, 0));
 		await fireEvent.click(screen.getByRole('button', { name: 'Show answer' }));
-		await fireEvent.click(screen.getByRole('button', { name: /Good/ }));
-		await new Promise((r) => setTimeout(r, 50));
-		console.log('DBG', document.body.textContent?.replace(/\s+/g, ' ').slice(0, 600));
-		await waitFor(() => expect(screen.getByTestId('pad-chars').textContent).toBe('月'));
+		// A pointer click (detail 1): a keyboard activation right after the suggestion takes focus is ignored.
+		await fireEvent.click(screen.getByRole('button', { name: /Good/ }), { detail: 1 });
+		await waitFor(() => expect(screen.getByText('2 / 3')).toBeTruthy());
+		expect(screen.getByTestId('pad-chars').textContent).toBe('月');
 		await new Promise((r) => setTimeout(r, 0));
 		expect(screen.getByTestId('pad-chars').textContent).toBe('月');
 	});
