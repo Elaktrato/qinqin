@@ -50,7 +50,20 @@ async function store(failSave = false): Promise<ThemeStore> {
 	return s;
 }
 
-async function mount(user: User, restricted = false, failSave = false) {
+/**
+ * The device the menu opens on. The menu offers Keyboard shortcuts only where a keyboard is likely: a fine pointer
+ * (`(any-pointer: fine)`), or a key pressed. jsdom 31.2 implements `matchMedia` as a desktop with a mouse (any-pointer:
+ * fine matches), where jsdom 31.0 had no `matchMedia` at all; so each test says which device it models: a touch
+ * phone (no fine pointer) unless it asks for a mouse.
+ */
+function device(pointer: 'touch' | 'mouse'): void {
+	const kind = pointer === 'mouse' ? 'fine' : 'coarse';
+	const matches = (q: string) => q === `(pointer: ${kind})` || q === `(any-pointer: ${kind})`;
+	vi.stubGlobal('matchMedia', (q: string) => ({ matches: matches(q), media: q, addEventListener() {}, removeEventListener() {} }));
+}
+
+async function mount(user: User, restricted = false, failSave = false, pointer: 'touch' | 'mouse' = 'touch') {
+	device(pointer);
 	ctx.app.auth.set({ token: 'tok', user });
 	render(AccountMenu, { props: { store: await store(failSave), restricted }, context: ctx.context });
 	const trigger = screen.getByRole('button', { name: 'Account menu' });
@@ -63,6 +76,7 @@ beforeEach(() => root.removeAttribute('style'));
 afterEach(() => {
 	vi.useRealTimers();
 	cleanup();
+	vi.unstubAllGlobals();
 	vi.clearAllMocks();
 	ctx.app.auth.set({ token: null, user: null });
 	root.removeAttribute('style');
@@ -90,6 +104,19 @@ describe('AccountMenu', () => {
 		expect(screen.getByRole('menuitem', { name: 'Sources' }).getAttribute('href')).toBe('/sources');
 		// Laid out as "Theme   Day ›", named as one phrase.
 		expect(screen.getByRole('menuitem', { name: 'Theme: qinqin Day' })).toBeTruthy();
+	});
+
+	it('with a mouse (a keyboard is likely) it adds Keyboard shortcuts after Theme', async () => {
+		const trigger = await mount(me(), false, false, 'mouse');
+		await fireEvent.click(trigger);
+		expect(names()).toEqual(['Your profile', 'Settings', 'Theme qinqin Day', 'Keyboard shortcuts', 'Sources', 'Sign out']);
+	});
+
+	it('on a touch screen a pressed key brings Keyboard shortcuts in', async () => {
+		const trigger = await mount(me());
+		ctx.app.shortcuts.keyboardSeen = true;
+		await fireEvent.click(trigger);
+		expect(names()).toEqual(['Your profile', 'Settings', 'Theme qinqin Day', 'Keyboard shortcuts', 'Sources', 'Sign out']);
 	});
 
 	it('has no Admin item even for admins: Admin is reached from Settings (#356)', async () => {
