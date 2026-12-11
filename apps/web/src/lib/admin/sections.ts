@@ -32,7 +32,8 @@ export const ADMIN_SECTIONS = [
 	'inactivity',
 	'packs',
 	'languages',
-	'ai'
+	'ai',
+	'speech'
 ] as const;
 export type AdminSection = (typeof ADMIN_SECTIONS)[number];
 
@@ -63,7 +64,8 @@ const LABEL_KEYS = {
 	inactivity: 'admin.section.inactivity',
 	packs: 'admin.home.tile.packs',
 	languages: 'admin.home.tile.languages',
-	ai: 'admin.home.tile.ai'
+	ai: 'admin.home.tile.ai',
+	speech: 'admin.home.tile.speech'
 } as const;
 
 /** The section names in the interface language (getters: the language can change). */
@@ -109,7 +111,7 @@ export interface AdminGroup {
 /** The home's grid (AdminHome board): People, Server, Content. */
 export const ADMIN_GROUPS: readonly AdminGroup[] = [
 	{ id: 'people', tiles: ['users', 'overview', 'roles', 'groups', 'signups'] },
-	{ id: 'server', tiles: ['security', 'signin', 'packs', 'languages', 'ai', 'email', 'backup', 'updates', 'health'] },
+	{ id: 'server', tiles: ['security', 'signin', 'packs', 'languages', 'ai', 'speech', 'email', 'backup', 'updates', 'health'] },
 	{ id: 'content', tiles: ['defaults', 'storage', 'reports', 'announcements', 'inactivity'] }
 ];
 
@@ -126,6 +128,7 @@ const ICONS: Readonly<Record<AdminTileId, IconName>> = {
 	packs: 'pack',
 	languages: 'workspace',
 	ai: 'ai',
+	speech: 'sound',
 	email: 'mail',
 	backup: 'backup',
 	updates: 'refresh',

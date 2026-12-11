@@ -12,11 +12,11 @@
 	import { t } from '#lib/i18n/index.ts';
 	import type { Entry } from '#lib/api/types.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
-	import { buildVocabFaces } from './cardView';
+	import { buildVocabFaces, cardDictionaries } from './cardView';
 	import { existingApp } from '#lib/context/context.ts';
-	import { dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
 	import CardGlosses from './CardGlosses.svelte';
 	import type { ListeningSound } from './listening';
+	import type { ModelAudio } from '#lib/speaking/modelSource.ts';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
 	import FaceWork from '../face/FaceWork.svelte';
@@ -35,7 +35,7 @@
 		/** Plays the model through the session's player. */
 		onPlay: () => void;
 		/** The model clip, to compare the take with. */
-		loadModel?: () => Promise<Blob | null>;
+		loadModel?: () => Promise<ModelAudio | null>;
 		accents?: readonly PitchAccentPattern[];
 		/** Keep my recordings is on for this person on this device. */
 		kept?: boolean;
@@ -46,6 +46,8 @@
 		analyser?: PitchAnalyser;
 		decode?: (blob: Blob) => Promise<{ samples: Float32Array; sampleRate: number }>;
 		playTake?: (url: string) => void;
+		/** The card's own workspace (the session's, #503): its dictionary order and hidden dictionaries; absent: the current one. */
+		workspaceId?: number | null;
 	}
 
 	let {
@@ -63,12 +65,14 @@
 		microphone,
 		analyser,
 		decode,
-		playTake
+		playTake,
+		workspaceId = null
 	}: Props = $props();
 
-	// The person's own dictionary names and order on the source line (#397).
+	// The person's own dictionary names and order on the source line (#397), and the dictionaries the card's own
+	// workspace hides or keeps out of lookups left out (#503).
 	const cardSession = existingApp()?.session;
-	const prefs = $derived(dictionaryPrefs(cardSession?.workspaces.current));
+	const prefs = $derived(cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null));
 	const faces = $derived(buildVocabFaces(entry, null, entry.language, item.card?.reading, prefs).back);
 
 	function finish(): void {

@@ -40,7 +40,8 @@ interface Demo extends Learner {
 
 /**
  * The page's clock, random numbers and workspace (Chinese), before the first navigation. Home's level-check note
- * is answered "Not now" the way the app remembers it, on the device (lib/placement/levelCheckOffer.ts).
+ * is answered "Not now" through the old device key, which the app turns into the synced 30-day snooze of the
+ * language (lib/placement/levelCheckOffer.ts, lib/home/homePrompts.ts).
  */
 async function pin(page: Page, learner: Learner): Promise<void> {
 	await page.clock.setSystemTime(new Date(NOW));

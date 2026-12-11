@@ -10,6 +10,7 @@
 	import type { Entry } from '#lib/api/types.ts';
 	import type { ListeningSound } from '#lib/features/flashcards/cards/listening.ts';
 	import type { PitchAccentPattern } from './japanese';
+	import type { ModelAudio } from './modelSource';
 
 	let {
 		entry,
@@ -28,7 +29,7 @@
 		entry: Pick<Entry, 'written' | 'language' | 'readings'>;
 		sound: ListeningSound;
 		onPlayModel: () => void;
-		loadModel?: () => Promise<Blob | null>;
+		loadModel?: () => Promise<ModelAudio | null>;
 		accents?: readonly PitchAccentPattern[];
 		/** The row's alignment: centred on a card, at the start on a page. */
 		align?: 'center' | 'start';
@@ -75,7 +76,7 @@
 			{onPlayModel}
 			{accents}
 			{practice}
-			loadModel={sound === 'clip' ? loadModel : undefined}
+			loadModel={sound === 'none' ? undefined : loadModel}
 		/>
 	</div>
 {/if}

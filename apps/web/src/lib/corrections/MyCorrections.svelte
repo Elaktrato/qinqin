@@ -1,8 +1,8 @@
 <script lang="ts">
 	// Your corrections (#333; #364 MyCorrections board): every dictionary correction you suggested, newest first, under
 	// underline tabs All · n, Waiting and Decided — the word, your version, where it would go and when, the reviewer's
-	// note (the reviewer is never named) and its status in words; a waiting one is withdrawn as text. A last line says
-	// who sees your version. Loading, the load error and the empty list are the States pattern (LoadState, #403).
+	// note (the reviewer is never named) and its status in words; a waiting one is withdrawn as text. An intro line
+	// under the title says what the page holds, above the list or its empty state (as on the notebook). Loading, the load error and the empty list are the States pattern (LoadState, #403).
 	//
 	// API: <MyCorrections />
 	import { errorText, loadErrorText } from '#lib/api/apiErrors.ts';
@@ -40,6 +40,7 @@
 
 <div class="mine-page">
 	<PageHead title={t('entry.corrections.mine')} back="/community" />
+	<p class="intro">{t('entry.corrections.mineIntro')}</p>
 	<LoadState resource={mine} errorText={loadErrorText} empty={{ title: t('entry.corrections.mineEmpty') }}>
 		{#snippet children(list)}
 			<Tabs label={t('entry.corrections.mine')} bind:selected={tab} tabs={[
@@ -72,7 +73,6 @@
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
 		{/snippet}
 	</LoadState>
-	<p class="quiet">{t('entry.corrections.mineIntro')}</p>
 	<p class="notice" role="status">{notice}</p>
 </div>
 
@@ -120,7 +120,7 @@
 	.value,
 	.note,
 	.meta,
-	.quiet {
+	.intro {
 		margin: 0;
 		overflow-wrap: anywhere;
 	}
@@ -128,8 +128,10 @@
 	.note {
 		white-space: pre-line;
 	}
-	.meta,
-	.quiet {
+	.intro {
+		color: var(--readable-muted);
+	}
+	.meta {
 		font-size: var(--font-size-xs);
 		color: var(--readable-muted);
 	}

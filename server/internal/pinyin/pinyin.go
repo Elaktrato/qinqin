@@ -502,6 +502,21 @@ func isErhua(s string) bool {
 	return s == "r" || s == "r5"
 }
 
+// bareMedial reports a zero-initial syllable spelled with a bare i, u or ü
+// (uan, in, ue): pinyin writes those yan, wan, yu, so the splitter must not
+// invent one inside a run ("zhǎnlǎnguǎn" is zhan lan guan, not zhan lang
+// uan). A token that cannot be split otherwise still goes whole to parse.
+func bareMedial(syl syllable) bool {
+	if syl.special || syl.initial != "" || syl.spelled == "" {
+		return false
+	}
+	switch []rune(syl.spelled)[0] {
+	case 'i', 'u', 'ü':
+		return true
+	}
+	return false
+}
+
 func splitPiece(r []rune) ([]string, bool) {
 	if len(r) == 0 {
 		return nil, true
@@ -511,7 +526,7 @@ func splitPiece(r []rune) ([]string, bool) {
 	}
 	for n := min(len(r), maxSyllableRunes); n >= 1; n-- {
 		syl, err := parseSyllable(string(r[:n]), false)
-		if err != nil || (n < len(r) && wholeOnly[syl.spelled]) {
+		if err != nil || (n < len(r) && wholeOnly[syl.spelled]) || bareMedial(syl) {
 			continue
 		}
 		if rest, ok := splitPiece(r[n:]); ok {

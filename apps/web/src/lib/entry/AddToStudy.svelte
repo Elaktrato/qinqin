@@ -8,6 +8,7 @@
 	import { getStudyData, hasCard } from '#lib/studycore/data.ts';
 	import type { Deck, StudyCard } from '#lib/studycore/types.ts';
 	import Button from '#lib/ui/Button.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
 	import Tag from '#lib/ui/Tag.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Menu from '#lib/ui/Menu.svelte';
@@ -175,15 +176,17 @@
 				{/if}
 			{/if}
 		{:else}
-			<Button
-				variant="primary"
+			<!-- An icon, not a worded button (owner request, 2026-12-09): the entry's action row fits on a phone. Drawn in
+			     the accent without a fill, so it is no larger than the plain buttons beside it. The name is the label and
+			     the tooltip. -->
+			<IconButton
+				tone="accent"
 				icon="add"
+				label={saving ? t('entry.study.adding') : inDeck === null ? t('entry.study.checking') : t('entry.study.add')}
 				disabled={saving || inDeck !== false}
 				aria-busy={saving || inDeck === null}
 				onclick={() => void add(GENERAL_DECK_ID)}
-			>
-				{saving ? t('entry.study.adding') : inDeck === null ? t('entry.study.checking') : t('entry.study.add')}
-			</Button>
+			/>
 			{#if decks.length > 0 && !saving}
 				<Menu
 					label={t('entry.study.chooseDeck')}

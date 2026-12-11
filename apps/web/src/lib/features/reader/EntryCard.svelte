@@ -16,6 +16,7 @@
 	import { popupStudy, popupTags, reviewsOfCards, type PopupStudy } from './popupStudy';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import {
+		dictionaryLabelShown,
 		dictionaryNames,
 		firstVisible,
 		hasCjk,
@@ -124,22 +125,25 @@
 		};
 	});
 	const tags = $derived(popupTags(result, known.decks));
-	const allSenses = $derived(shownSenses(own, hidden));
+	const allSenses = $derived(shownSenses(own));
 	const partition = $derived(partitionSenses(allSenses, hidden));
 	let revealed = $state(false);
 	let sensesList = $state<HTMLOListElement | null>(null);
 
-	// The button vanishes once pressed: keep keyboard focus on the list.
+	// The button vanishes once pressed: keep keyboard focus on the list, every sense shown (no second button to press).
 	async function reveal(): Promise<void> {
 		revealed = true;
+		steps = Math.ceil(allSenses.length / SENSES_VISIBLE);
 		await tick();
 		sensesList?.focus();
 	}
 	const senses = $derived(revealed ? allSenses : partition.shown);
-	// Slang, vulgar and derogatory senses come last and never show before "more" (#345, docs/contracts/senses).
+	// The top dictionary's senses first, at most three; the lower dictionaries in the person's order behind "more"
+	// (#503). Slang, vulgar and derogatory senses come last and never show before "more" (#345, docs/contracts/senses).
 	let steps = $state(0);
 	const visible = $derived(visibleCount(senses.length, firstVisible(senses), steps * SENSES_VISIBLE));
 	const more = $derived(senses.length - visible);
+	const shown = $derived(senses.slice(0, visible));
 </script>
 
 <!-- One entry (Reader board): the word and its reading with the mastery ring at the end, the tags (level first,
@@ -175,8 +179,10 @@
 
 	{#if senses.length > 0}
 		<ol class="senses" bind:this={sensesList} tabindex="-1">
-			{#each senses.slice(0, visible) as sense, i (i)}
+			{#each shown as sense, i (i)}
 				<li>
+					<!-- Once senses of several dictionaries show, each dictionary's first one names it (#503). -->
+					{#if dictionaryLabelShown(shown, i)}<span class="pos dictionary">{sense.dictionaryName}</span>{/if}
 					{#if sense.mark}<span class="pos mark">{markLabel(sense.mark)}</span>{/if}
 					{#each senseChips(sense) as chip, c (c)}<span class="pos">{chip}</span>{/each}
 					<!-- Separators are expressions: Svelte trims literal whitespace at block edges. -->
@@ -294,7 +300,8 @@
 		color: var(--readable-muted);
 		font-size: var(--font-size-xs);
 	}
-	.mark {
+	.mark,
+	.dictionary {
 		font-weight: var(--weight-medium);
 	}
 

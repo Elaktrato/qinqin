@@ -142,9 +142,9 @@
 	});
 </script>
 
-{#if workspaceId === null}
+{#if workspaceId === null && session.workspaces.loaded}
 	<StateNote kind="no-workspace" layout="inline" />
-{:else if shown.value === null}
+{:else if workspaceId === null || shown.value === null}
 	{#if shown.error}
 		<StateNote kind="error" layout="inline" text={shown.error} action={{ label: t('common.action.retry'), onclick: () => void load(workspaceId, true) }} />
 	{:else}

@@ -10,9 +10,8 @@
 	import { creditLine } from '#lib/audio/button.ts';
 	import type { CardAudio } from '#lib/audio/cue.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
-	import { buildVocabFaces } from './cardView';
+	import { buildVocabFaces, cardDictionaries } from './cardView';
 	import { existingApp } from '#lib/context/context.ts';
-	import { dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
 	import CardGlosses from './CardGlosses.svelte';
 	import {
 		acceptedReverseAnswers,
@@ -39,16 +38,19 @@
 		language: string;
 		onDone: (result: CardResult) => void;
 		audio?: CardAudio;
+		/** The card's own workspace (the session's, #503): its dictionary order and hidden dictionaries; absent: the current one. */
+		workspaceId?: number | null;
 	}
 
-	let { item, entry, revealed, language, onDone, audio }: Props = $props();
+	let { item, entry, revealed, language, onDone, audio, workspaceId = null }: Props = $props();
 	const roman = useRomanisation();
 
 	// A card pinned to a reading (#346) shows only that reading's meanings.
-	const front = $derived(buildReverseFront(entry, item.card?.reading));
-	// The person's own dictionary names and order on the source line (#397).
+	// The person's own dictionary names and order on the source line (#397), and the dictionaries the card's own
+	// workspace hides or keeps out of lookups left out (#503).
 	const cardSession = existingApp()?.session;
-	const prefs = $derived(dictionaryPrefs(cardSession?.workspaces.current));
+	const prefs = $derived(cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null));
+	const front = $derived(buildReverseFront(entry, item.card?.reading, prefs));
 	const faces = $derived(buildVocabFaces(entry, null, language, item.card?.reading, prefs).back);
 	const accepted = $derived(acceptedReverseAnswers(entry));
 	const credit = $derived(audio ? creditLine(audio.clips) : '');

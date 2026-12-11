@@ -200,6 +200,15 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `pack_language_required` | 422 | A plain Yomitan dictionary names no study language (index.json sourceLanguage): upload it again with the multipart field language (docs/contracts/yomitan/). |
 | `pack_staged` | 429 | A pack is already staged for review: install or discard it first. |
 | `pack_import_running` | 409 | A pack import is already running on this server; try again when it has finished. |
+| `fetch_busy` | 409 | POST /api/admin/packs/available/{id}: the server is already fetching a pack (one at a time, speech/fetch.json); try again when it has finished. |
+| `pack_fetch_disabled` | 403 | Available to install: QINQIN_PACK_FETCH=off, so this server fetches no packs (speech/fetch.json). Install from a folder with qinqin packs fetch and qinqin seed instead. |
+| `pack_fetch_failed` | 502 | Available to install: a download failed, or a file's size or SHA-256 did not match the pinned recipe; nothing was installed and nothing was left behind. The error of a failed fetch's progress (speech/fetch.json). |
+| `speech_unavailable` | 404 | POST /api/speech: the server offers no natural voice for that language (no engine, no pack, QINQIN_SECRET unusable or switched off; speech/). The client uses its next voice. |
+| `speech_no_reading` | 422 | POST /api/speech: the text cannot be read: Chinese without pinyin that the installed dictionaries cannot read, or text that gives no phonemes. The client uses its next voice. |
+| `speech_too_long` | 413 | POST /api/speech: more than 200 code points after normalising, or more than 400 tokens (speech/api.json limits). |
+| `speech_busy` | 503 | POST /api/speech: the speech queue is full or the request waited too long; Retry-After: 5. The client uses its next voice and skips the natural voice until then. |
+| `speech_failed` | 502 | POST /api/speech: the speech engine failed (a crash, a timeout, or silence or invalid output twice). The client uses its next voice. |
+| `speech_clip_gone` | 404 | GET /api/speech/clips/{key}.wav: the clip was evicted from the cache. Ask for it again with POST /api/speech (once). |
 | `import_busy` | 429 | A library import from a source, or a text import fetching a web page (POST /api/library/import kind url), is already running for this user; wait for it to finish. |
 | `theme_invalid` | 400 | Your themes (#311): the theme, or the imported theme file, breaks the theme-file rules (docs/contracts/themes/README.md, Validation) or its id does not start with own-; the body adds code and path of the first problem (a file that is not JSON text answers without them). |
 | `theme_contrast` | 422 | Your themes (#311): a text check of the theme is below 4.5:1, so it is not saved; the body adds checks (every review check) and blocking (the failing text checks). |

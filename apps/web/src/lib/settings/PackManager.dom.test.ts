@@ -141,3 +141,26 @@ describe('Settings > Data in the lighter look (#106)', () => {
 		});
 	});
 });
+
+describe('Settings > Data: a speech pack whose files are missing (speech/fetch.json)', () => {
+	it('says so in the installed list, under Natural voice, and Available to install offers the reinstall', async () => {
+		const speech = { type: 'speech', packId: 'kokoro-ja', name: 'Kokoro Japanese voice', version: '1.0-1939ad2a', language: 'ja', license: 'Apache-2.0 AND BSD-3-Clause', attribution: 'Kokoro-82M v1.0 by hexgrad', notice: '', updatedAt: '2026-12-09T00:00:00Z' };
+		const offered = { id: 'kokoro-ja', type: 'speech', language: 'ja', name: 'Kokoro Japanese voice', version: '1.0-1939ad2a', bytes: 109893156, license: 'Apache-2.0 AND BSD-3-Clause', attribution: 'Kokoro-82M v1.0 by hexgrad', installed: true, filesMissing: true, state: 'idle' };
+		vi.mocked(fetch).mockImplementation((async (input: RequestInfo | URL) => {
+			const url = new URL(String(input), 'http://localhost');
+			if (url.pathname === '/api/admin/packs') return json([installed[0], speech]);
+			if (url.pathname === '/api/admin/packs/available') return json({ enabled: true, packs: [offered] });
+			if (url.pathname === '/api/packages') return json(catalogue(false));
+			return json([]);
+		}) as never);
+		show();
+		const group = (await screen.findByRole('heading', { name: 'Natural voice' })).closest('section')!;
+		await waitFor(() => expect(within(group).getByText('Files missing: reinstall it from Available to install')).toBeTruthy());
+		const available = screen.getByRole('heading', { name: 'Available to install' }).closest('section')!;
+		expect(within(available).getByText('Files missing: reinstall')).toBeTruthy();
+		expect(within(available).getByRole('button', { name: 'Install Kokoro Japanese voice' })).toBeTruthy();
+		// The dictionary has no such line.
+		const dict = screen.getByText('CC-CEDICT', { selector: '.label' }).closest('li')!;
+		expect(within(dict).queryByText(/Files missing/)).toBeNull();
+	});
+});

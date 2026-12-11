@@ -1,0 +1,29 @@
+[package]
+name = "qinqin-speech"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+description = "qinqin's speech sidecar: jpreprocess NJD and Kokoro synthesis through ONNX Runtime, over stdin/stdout"
+publish = false
+
+[[bin]]
+name = "qinqin-speech"
+path = "src/main.rs"
+
+[dependencies]
+# The `tokenizer` feature (jpreprocess's only default) provides with_dictionaries/run_frontend.
+jpreprocess = { version = "=0.17.0", default-features = false, features = ["tokenizer"] }
+# api-30 = ONNX Runtime 1.30 (Alpine 3.25). The crate default api-31 refuses 1.30 with BadVersion.
+# default-features = false: no download-binaries (pyke's CDN), no tracing, no network code.
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["load-dynamic", "std", "api-30"] }
+# Already in ort's tree (load-dynamic); used directly only to read OrtGetApiBase's GetVersionString.
+libloading = "=0.9.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+panic = "abort"
+lto = true
+codegen-units = 1
+strip = true

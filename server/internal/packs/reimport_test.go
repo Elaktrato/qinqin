@@ -44,6 +44,7 @@ var typeCases = map[string]func(t *testing.T) pack.Pack{
 	pack.TypePitch:   pitchPack,
 	pack.TypeTheme:   themePack,
 	pack.TypeFont:    func(t *testing.T) pack.Pack { p, _ := fontPack(t); return p },
+	pack.TypeSpeech:  speechPack,
 }
 
 // Re-importing a pack that did not change writes no row, for every pack
@@ -64,7 +65,8 @@ func TestReimportOfAnUnchangedPackWritesNothing(t *testing.T) {
 			ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 			defer cancel()
 			stores := t.TempDir()
-			opts := []packs.Option{packs.WithAudioStore(filepath.Join(stores, "audio")), packs.WithFontStore(filepath.Join(stores, "fonts"))}
+			opts := []packs.Option{packs.WithAudioStore(filepath.Join(stores, "audio")), packs.WithFontStore(filepath.Join(stores, "fonts")),
+				packs.WithSpeechStore(filepath.Join(stores, "speech"))}
 			if typ != pack.TypeDictionary {
 				// The entries the other types refer to.
 				if _, err := packs.Import(ctx, sqlDB, dictPack(t), opts...); err != nil {

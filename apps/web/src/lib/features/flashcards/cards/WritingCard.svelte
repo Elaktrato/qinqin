@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { entrySenses, shownGlosses, unitsOf } from '#lib/entry/entrySenses.ts';
+	import { shownGlosses, unitsOf } from '#lib/entry/entrySenses.ts';
+	import { cardDictionaries, cardSenses } from './cardView';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { untrack } from 'svelte';
@@ -28,16 +29,19 @@
 		chars: string[];
 		done: boolean;
 		onDone: (result: CardResult) => void;
+		/** The card's own workspace (the session's, #503): its dictionary order and hidden dictionaries; absent: the current one. */
+		workspaceId?: number | null;
 	}
 
-	let { item, entry, chars, done, onDone }: Props = $props();
+	let { item, entry, chars, done, onDone, workspaceId = null }: Props = $props();
 
 	// The pad's size follows the screen (#285, lib/writing/padSize.ts): the feedback line must stay above the
-	// docked actions.
+	// docked actions. It takes the height the one-line tags free (#486), also when they change after the first fit.
 	let feedbackLine = $state<HTMLElement>();
 	const padFit = {
 		end: () => feedbackLine,
-		dock: () => feedbackLine?.closest('.study-face')?.querySelector('[data-action-dock]')
+		dock: () => feedbackLine?.closest('.study-face')?.querySelector('[data-action-dock]'),
+		watch: (node: HTMLElement) => [node.closest('.study-face')?.querySelector('.face-head')]
 	};
 
 	let position = $state(0);
@@ -74,8 +78,10 @@
 
 	const written = $derived(item.written ?? entry.written);
 	const masked = $derived(maskWritten(written, chars, done ? chars.length : position));
-	// The prompt's meaning: shown glosses only, never a folded slang or vulgar one (docs/contracts/senses).
-	const glosses = $derived(shownGlosses(unitsOf(entrySenses(entry), item.card?.reading), 3));
+	// The prompt's meaning: shown glosses only, never a folded slang or vulgar one (docs/contracts/senses), in the
+	// dictionary order of the card's own workspace, its hidden dictionaries left out (#503).
+	const dicts = $derived(cardDictionaries(session.workspaces.list, workspaceId, session.workspaces.current));
+	const glosses = $derived(shownGlosses(unitsOf(cardSenses(entry, dicts), item.card?.reading), 3));
 
 	async function loadChar(index: number): Promise<void> {
 		busy = true;
@@ -184,26 +190,28 @@
 </FacePrompt>
 
 <FaceWork>
-	<HintControl />
-	<ol class="dots" aria-label={t('flashcards.writing.characters')}>
-		{#each chars as ch, index (index)}
-			{@const outcome = outcomes[index]}
-			<li
-				class="dot"
-				class:current={index === position && !done}
-				class:ok={outcome !== undefined && !outcome.revealed && outcome.mistakes === 0}
-				class:missed={outcome !== undefined && !outcome.revealed && outcome.mistakes > 0}
-				class:revealed={outcome?.revealed}
-				aria-label={outcome === undefined
-					? index === position
-						? t('flashcards.writing.dotCurrent', { n: index + 1 })
-						: t('flashcards.writing.dot', { n: index + 1 })
-					: outcome.revealed
-						? t('flashcards.writing.dotRevealed', { char: ch })
-						: t('flashcards.writing.dotMistakes', { char: ch, count: outcome.mistakes })}
-			></li>
-		{/each}
-	</ol>
+	<div class="work-head">
+		<HintControl />
+		<ol class="dots" aria-label={t('flashcards.writing.characters')}>
+			{#each chars as ch, index (index)}
+				{@const outcome = outcomes[index]}
+				<li
+					class="dot"
+					class:current={index === position && !done}
+					class:ok={outcome !== undefined && !outcome.revealed && outcome.mistakes === 0}
+					class:missed={outcome !== undefined && !outcome.revealed && outcome.mistakes > 0}
+					class:revealed={outcome?.revealed}
+					aria-label={outcome === undefined
+						? index === position
+							? t('flashcards.writing.dotCurrent', { n: index + 1 })
+							: t('flashcards.writing.dot', { n: index + 1 })
+						: outcome.revealed
+							? t('flashcards.writing.dotRevealed', { char: ch })
+							: t('flashcards.writing.dotMistakes', { char: ch, count: outcome.mistakes })}
+				></li>
+			{/each}
+		</ol>
+	</div>
 
 	{#if failed}
 		<p class="error" role="alert">{failed}</p>
@@ -254,7 +262,12 @@
 <style>
 	/* The pad needs the height (#285): on a writing face the prompt drops the face's extra breathing room. */
 	:global(.fc:has(.pad-wrap)) > :global(.face-prompt.face-prompt) {
+		gap: var(--space-1);
 		padding-block: 0;
+	}
+	/* The readings hint is a table (a row per reading system): the face's other gaps tighten so the pad keeps its size. */
+	:global(.fc.fc:has(.pad-wrap)) {
+		gap: var(--space-2);
 	}
 	.written {
 		letter-spacing: 0.05em;
@@ -262,6 +275,15 @@
 	/* The masked word is a placeholder, not the headword: it stays at the former size so the pad keeps the height. */
 	.fp-word.written.written {
 		font-size: calc(var(--font-size-xxl) * 1.625 * min(var(--study-scale, 1), 1.5));
+	}
+
+	/* The Hint button and the character dots on one line: the pad gets the height. */
+	.work-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-3);
 	}
 
 	.dots {

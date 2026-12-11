@@ -50,6 +50,11 @@ const (
 	// FormatPitchTSV is a pitch-accent pack: pitch.tsv or pitch.tsv.gz,
 	// term, reading and accents per line (docs/contracts/pitch/).
 	FormatPitchTSV = "pitch-tsv"
+	// FormatKokoroONNX is a speech pack: a Kokoro ONNX model, its two voices
+	// and its tokenizer (and for Japanese the naist-jdic dictionary), each
+	// named with its role in the manifest's files (docs/contracts/speech/,
+	// manifest.json).
+	FormatKokoroONNX = "kokoro-onnx-1"
 )
 
 // Formats is every valid manifest format, in the order the validation
@@ -57,5 +62,5 @@ const (
 var Formats = []string{
 	FormatJSON, FormatCedict, FormatUnihan, FormatJMdict, FormatKanjidic2, FormatYomitan, FormatGlossesJSON,
 	FormatYomitanFreq, FormatFreqCSV,
-	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatPitchTSV,
+	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatPitchTSV, FormatKokoroONNX,
 }

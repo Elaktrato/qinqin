@@ -46,15 +46,16 @@ export function hidesListening(course: Course, voice: boolean): boolean {
 	return !voice && course.sections.some((s) => s.units.some((u) => u.words.length > 0 && u.lessons.some((l) => l.kind === 'listening')));
 }
 
-type VoiceSession = Pick<Session, 'aiVoice' | 'workspaces'>;
+type VoiceSession = Pick<Session, 'aiVoice' | 'workspaces'> & { naturalVoice?: Pick<Session['naturalVoice'], 'usable'> };
 
 /**
  * courseVoice: a voice can speak the course's language here: the AI voice (#301) while it is on and the device is
- * online, else the device voice when the learner has not switched it off (Settings → Sound and speaking) and the
- * device has one for the language.
+ * online, else the server's natural voice when the session knows it speaks the language now, else the device voice
+ * when the learner has not switched it off (Settings → Sound and speaking) and the device has one for the language.
  */
 export async function courseVoice(session: VoiceSession, language: string): Promise<boolean> {
 	if (session.aiVoice.on && (typeof navigator === 'undefined' || navigator.onLine !== false)) return true;
+	if (session.naturalVoice?.usable(language)) return true;
 	if (!readAudioSettings(session.workspaces.current?.settings).deviceVoice) return false;
 	await probeVoice(language).catch(() => undefined);
 	return hasDeviceVoice(language);

@@ -95,9 +95,12 @@ describe('EntryEditForm baseline and overlay', () => {
 		vi.mocked(updateEntry).mockResolvedValue(
 			entry({ readings: [{ type: 'pinyin', value: 'fa1', plain: 'fa', ord: 0 }] })
 		);
+		ctx.session.caches.courses.glosses.set(3, { stamp: '[]', byEntry: new Map([[7, 'to send out'], [8, 'other']]) });
 		await fireEvent.submit(screen.getByRole('form', { name: 'Edit entry' }));
 		await screen.findByText('Saved.');
 		expect(saveButton().disabled).toBe(true);
+		// Course lessons read the edited entry again (CourseCache.glosses), the others stay.
+		expect([...ctx.session.caches.courses.glosses.get(3)!.byEntry.keys()]).toEqual([8]);
 	});
 
 	it('lets the user revert an overlay field to the shared value', async () => {

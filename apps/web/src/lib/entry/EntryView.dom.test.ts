@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { EventLog } from '#lib/events/index.ts';
 import type { MockInstance } from 'vitest';
 import { testContext, type TestContext } from '#lib/testing/context.ts';
@@ -194,11 +196,6 @@ describe('the entry header and main column (#104)', () => {
 		expect(within(header).getByText(/HSK/)).toBeTruthy();
 		expect(within(header).getByText('Word')).toBeTruthy();
 		expect(within(header).getByRole('button', { name: 'Add to deck' })).toBeTruthy();
-		// Edit is a link styled as the plain button its siblings are, not a bare underlined link.
-		const edit = within(header).getByRole('link', { name: 'Edit' });
-		expect(edit.getAttribute('href')).toBe('/entry/5?edit=1');
-		expect(edit.classList.contains('button')).toBe(true);
-		expect(edit.classList.contains('plain')).toBe(true);
 	});
 
 	it('puts meanings before examples before related', async () => {
@@ -496,6 +493,21 @@ describe('the Entry and Character boards (#361)', () => {
 		expect(ring.closest('a')).toBeNull();
 	});
 
+	it('the ring has a column of its own beside the word and readings, so a long readings line wraps before it', async () => {
+		getEntryMock.mockResolvedValue(entry());
+		render(EntryView, { props: { entryId: 5, recordView: false }, context: ctx.context });
+		const ring = await screen.findByRole('img', { name: /Mastery 0 percent/ });
+		const head = ring.closest('header.head')!;
+		expect(head.classList.contains('with-ring')).toBe(true);
+		const title = head.querySelector(':scope > .title')!;
+		expect(title.querySelector('.written')).not.toBeNull();
+		expect(title.querySelector('.reads')).not.toBeNull();
+		expect(ring.closest('.ring')?.parentElement).toBe(head);
+		const css = readFileSync(join(__dirname, 'EntryView.svelte'), 'utf8').split('<style>')[1];
+		expect(css).toMatch(/\.head\.with-ring\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) auto/);
+		expect(css).not.toMatch(/\.ring\s*\{[^}]*position:\s*absolute/);
+	});
+
 	it('a character ring opens its stats page', async () => {
 		getEntryMock.mockResolvedValue(entry({ kind: 'character', written: '故' }));
 		render(EntryView, { props: { entryId: 5, recordView: false }, context: ctx.context });
@@ -514,6 +526,20 @@ describe('the Entry and Character boards (#361)', () => {
 		await waitFor(() => expect(button.getAttribute('aria-pressed')).toBe('true'));
 		await fireEvent.click(button);
 		expect(vi.mocked(setKnownMark)).toHaveBeenLastCalledWith(expect.anything(), 1, 5, false);
+	});
+
+	it('the action row is icons with names: add, I know this, edit, share (owner request 2026-12-09)', async () => {
+		vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: [], known: [] } as never);
+		getEntryMock.mockResolvedValue(entry());
+		const { container } = render(EntryView, { props: { entryId: 5, recordView: false }, context: ctx.context });
+		await screen.findByRole('button', { name: 'I know this' });
+		const row = container.querySelector('.actions') as HTMLElement;
+		expect(within(row).getByRole('link', { name: 'Edit' }).getAttribute('href')).toBe('/entry/5?edit=1');
+		for (const control of row.querySelectorAll('button, a')) {
+			expect(control.textContent?.trim()).toBe('');
+			expect(control.getAttribute('aria-label')).toBeTruthy();
+			expect(control.querySelector('svg')).toBeTruthy();
+		}
 	});
 
 	it('a character shows its parts tree and the words that start with it', async () => {

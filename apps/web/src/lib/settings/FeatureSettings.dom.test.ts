@@ -67,6 +67,11 @@ describe('Settings -> Features', () => {
 		expect(await screen.findByText('Saved')).toBeTruthy();
 	});
 
+	it('leaves the screen title to the settings back bar, like every other settings screen', () => {
+		render(FeatureSettings, { context: ctx.context });
+		expect(screen.queryByRole('heading', { name: 'Features' })).toBeNull();
+	});
+
 	it('says what switching off does: hidden for you, nothing deleted', () => {
 		render(FeatureSettings, { context: ctx.context });
 		expect(screen.getByText(/nothing is deleted/i)).toBeTruthy();

@@ -74,6 +74,8 @@
 		removeError = '';
 		try {
 			await removeScopedDictionary(dictionariesBase(), id);
+			// Its senses are gone from every entry: lessons read their glosses again.
+			session.caches.courses.forgetGlosses();
 			removing = false;
 			await goto(settingsHref('data'));
 		} catch (err) {
