@@ -97,7 +97,8 @@ async function startSpeakingCard(page: Page, learner: Learner): Promise<ReturnTy
 test('Server admin → Natural voice shows the engine and the Japanese voice; Packs lists it as installed', async ({ page, admin }) => {
 	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	await page.goto('/settings?tab=admin&section=speech');
-	await expect(page.getByRole('heading', { name: msg('admin.speech.title') })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: msg('admin.home.tile.speech') })).toBeVisible();
+	await expect(page.getByRole('region', { name: msg('admin.speech.title') }).getByRole('heading', { level: 2, name: msg('admin.speech.title') })).toBeVisible();
 	await expect(page.getByText(msg('admin.speech.engineFound', { protocol: 1, ort: '1.30.0', jpreprocess: '0.17.0' }))).toBeVisible();
 	await expect(page.getByRole('switch', { name: new RegExp(`^${escape(msg('admin.speech.offer'))}`) })).toHaveAttribute('aria-checked', 'true');
 	const languages = page.getByRole('list', { name: msg('admin.speech.languages') });
