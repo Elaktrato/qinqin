@@ -1,6 +1,6 @@
 // The natural voice (plan 2026-12-09-kokoro-speech-pack.md, task F3), on a 360 px phone, against a server with the
 // fake speech engine and the fake Japanese speech pack (support/speech.ts; no model, every clip a 0.5 s sine).
-// Server admin → Speech shows the engine it found, the Japanese voice installed and the switch on, and Packs lists
+// Server admin → Natural voice shows the engine it found, the Japanese voice installed and the switch on, and Packs lists
 // it as installed under Available to install. In Settings → Sound and speaking the learner picks Male and plays a
 // sample in it. A speaking card plays the model in the natural voice (one POST /api/speech, the clip fetched and
 // played to its end), and Say it draws that clip as the model's wave, "Model · natural voice", without asking
@@ -94,7 +94,7 @@ async function startSpeakingCard(page: Page, learner: Learner): Promise<ReturnTy
 	return card;
 }
 
-test('Server admin → Speech shows the engine and the Japanese voice; Packs lists it as installed', async ({ page, admin }) => {
+test('Server admin → Natural voice shows the engine and the Japanese voice; Packs lists it as installed', async ({ page, admin }) => {
 	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	await page.goto('/settings?tab=admin&section=speech');
 	await expect(page.getByRole('heading', { name: msg('admin.speech.title') })).toBeVisible();
@@ -104,8 +104,8 @@ test('Server admin → Speech shows the engine and the Japanese voice; Packs lis
 	await expect(languages.getByRole('listitem')).toHaveCount(2);
 	await expect(languages).toContainText(`${msg('admin.speech.lang.installed')} · ${msg('admin.speech.lang.engine')}`);
 	await expect(languages).toContainText(`${msg('admin.speech.lang.notInstalled')} · ${msg('admin.speech.lang.engine')}`);
-	await expectNoSidewaysScroll(page, 'Server admin → Speech with the engine');
-	await expectNoAxeViolations(page, 'Server admin → Speech with the engine');
+	await expectNoSidewaysScroll(page, 'Server admin → Natural voice with the engine');
+	await expectNoAxeViolations(page, 'Server admin → Natural voice with the engine');
 
 	// Listed, never fetched here: a fetch would leave this machine.
 	await page.goto('/settings?tab=admin&section=packs');
