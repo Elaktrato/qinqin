@@ -19,7 +19,7 @@ import {
 	type SpeechEngineInfo
 } from './adminSpeech';
 
-// docs/contracts/speech/fetch.json (#419): Available to install, a fetch's progress and Server admin → Speech, as the
+// docs/contracts/speech/fetch.json (#419): Available to install, a fetch's progress and Server admin → Natural voice, as the
 // admin client reads them. The server's test (server/internal/api, the admin fetch and speech routes) answers the same
 // fixture.
 
@@ -96,7 +96,7 @@ describe('fetch.json: Available to install', () => {
 	});
 });
 
-describe('fetch.json: Server admin → Speech', () => {
+describe('fetch.json: Server admin → Natural voice', () => {
 	it('getSpeechAdmin() reads both answers unchanged', async () => {
 		for (const a of fx.speech.answers) {
 			const s: Wire<SpeechAdmin> = a.answer;

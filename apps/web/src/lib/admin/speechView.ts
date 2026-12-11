@@ -1,4 +1,4 @@
-// Server admin → Speech (docs/contracts/speech/fetch.json `speech`): the words for the engine, the secret and each
+// Server admin → Natural voice (docs/contracts/speech/fetch.json `speech`): the words for the engine, the secret and each
 // language's state. The engine's reason and the secret's state are codes; the page never shows a server sentence.
 import type { SpeechAdmin, SpeechAdminLanguage, SpeechEngineInfo } from '#lib/api/adminSpeech.ts';
 import { t } from '#lib/i18n/index.ts';

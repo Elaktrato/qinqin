@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Server admin → Speech (docs/contracts/speech/fetch.json `speech`, plan D4): the switch "Offer the natural voice",
+	// Server admin → Natural voice (docs/contracts/speech/fetch.json `speech`, plan D4): the switch "Offer the natural voice",
 	// the engine this server found at start (or why it has none), QINQIN_SECRET's state, each language's state
 	// (installed, engine, process running or idle), what the voice costs in memory and CPU, and the clip cache with
 	// Empty cache behind a confirm sheet. The voices themselves are installed under Packs → Available to install.

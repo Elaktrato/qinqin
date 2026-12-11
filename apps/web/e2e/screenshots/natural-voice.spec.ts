@@ -1,5 +1,5 @@
 // Screenshot baselines of the natural voice's screens (plan 2026-12-09-kokoro-speech-pack.md, tasks D2, D3 and F3;
-// #402): Settings → Sound and speaking's "Natural voice (from the server)", Server admin → Speech with the engine
+// #402): Settings → Sound and speaking's "Natural voice (from the server)", Server admin → Natural voice with the engine
 // found, Server admin → Packs' "Available to install" with the Japanese voice installed, and Say it on the entry page
 // with the natural voice's model wave, in qinqin Day and Night at phone and desktop width. Compared with
 // e2e/screenshots/baselines/<theme>/natural-<screen>.<width>.png like baselines.spec.ts.
@@ -8,7 +8,7 @@
 // fake speech engine and the fake Japanese speech pack (support/speech.ts): every clip is the same 0.5 s sine, and
 // the take is the stand-in recorder's fixed WAV. Each screen is shot as its own region, so the rest of the page stays
 // out of the picture. The admin shots come before any clip is made (the tests of a file run in order), so Server
-// admin → Speech always shows an empty cache and an idle engine.
+// admin → Natural voice always shows an empty cache and an idle engine.
 
 import type { Locator, Page } from '@playwright/test';
 import { signInPage, type Api } from '../support/api';
