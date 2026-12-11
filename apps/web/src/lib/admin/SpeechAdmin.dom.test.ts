@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fx from '../../../../../docs/contracts/speech/fetch.json';
 import SpeechAdmin from './SpeechAdmin.svelte';
 
-// Server admin → Speech (docs/contracts/speech/fetch.json `speech`, plan task D3): the switch saves, each language's
+// Server admin → Natural voice (docs/contracts/speech/fetch.json `speech`, plan task D3): the switch saves, each language's
 // state in words, the engine (or the build without it), the secret, the cost notes, the cache and Empty cache.
 
 const running = fx.speech.answers[0].answer;
@@ -107,7 +107,7 @@ describe('SpeechAdmin', () => {
 		answer = { ...running, cacheBytes: 0 };
 		await fireEvent.click(within(dialog).getByRole('button', { name: 'Empty cache' }));
 		await waitFor(() => expect(calls.some((c) => c.method === 'DELETE' && c.path === '/api/admin/speech/cache')).toBe(true));
-		expect(await screen.findByText('The clip cache is empty.')).toBeTruthy();
+		expect(await screen.findByText('The clip cache has been emptied.')).toBeTruthy();
 		await waitFor(() => expect(screen.queryByRole('button', { name: 'Empty cache' })).toBeNull());
 	});
 });

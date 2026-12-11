@@ -94,7 +94,7 @@ The project's package `ghcr.io/elaktrato/qinqin` is public: `docker pull` needs 
 
 ### The natural voice
 
-The image carries the speech engine (`WITH_SPEECH=1` is the default for as long as CI's image scan finds no unfixed HIGH or CRITICAL issue in its packages), but no voice: it is inert until an administrator installs a speech pack (Server admin → Packs → Available to install; the server downloads about 110 MB for Japanese, 128 MB for Chinese) and the switch in Server admin → Speech is on. Until a learner asks for a clip no process runs and no port opens. Plan for it before you install a pack:
+The image carries the speech engine (`WITH_SPEECH=1` is the default for as long as CI's image scan finds no unfixed HIGH or CRITICAL issue in its packages), but no voice: it is inert until an administrator installs a speech pack (Server admin → Packs → Available to install; the server downloads about 110 MB for Japanese, 128 MB for Chinese) and the switch in Server admin → Natural voice is on. Until a learner asks for a clip no process runs and no port opens. Plan for it before you install a pack:
 
 - **Memory:** about 400 MB per language while its model is loaded (0.3 to 0.4 GB measured); a language unloads after 10 minutes without use (`QINQIN_SPEECH_IDLE`). With both languages in use at once, allow about 0.8 GB on top of the server. If you set `mem_limit` in the compose file, leave room for it.
 - **CPU:** about a second of CPU per new word at the default two threads (`QINQIN_SPEECH_THREADS`); a word played before comes from the clip cache. The queue and the per-user limits keep a busy server from being swamped ([the natural voice](Admin-data-packs#the-natural-voice-speech-packs)).
