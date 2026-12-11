@@ -5,7 +5,7 @@
 
 # Web: the SvelteKit SPA. adapter-static emits build/index.html plus hashed
 # assets; the Go builder embeds that directory into the binary.
-FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS web
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS web
 WORKDIR /src/apps/web
 COPY apps/web/package.json apps/web/package-lock.json ./
 RUN npm ci
@@ -22,7 +22,7 @@ RUN npm run build
 
 # Builder: Go >= 1.27.5 is required (server/go.mod). Pure Go, no CGO,
 # so the binary is static.
-FROM golang:1.27-alpine@sha256:cf2fc05a29c7c40e7e14c6528ed5ca016d2b82daa1104c8004d9679589c7ed4d AS build
+FROM golang:1.27-alpine3.25@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d AS build
 WORKDIR /src
 COPY server/go.mod server/go.sum ./
 RUN go mod download

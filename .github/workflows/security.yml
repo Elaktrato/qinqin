@@ -41,7 +41,7 @@ jobs:
     env:
       # go.mod's toolchain line (the patched standard library) wins over the go line setup-go reads.
       GOTOOLCHAIN: auto
-      GOVULNCHECK_VERSION: v1.10.0
+      GOVULNCHECK_VERSION: v1.11.0
       GO_LICENSES_VERSION: v2.0.1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
