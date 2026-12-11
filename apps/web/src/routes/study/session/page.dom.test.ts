@@ -39,7 +39,7 @@ vi.mock('#lib/exercises/writing.ts', async (importOriginal) => ({
 const { fakeCard } = vi.hoisted(() => ({
 	fakeCard: async () => ({ default: (await import('#lib/testing/FakeCard.svelte')).default })
 }));
-vi.mock('#lib/features/flashcards/cards/WritingCard.svelte', fakeCard);
+vi.mock('#lib/features/flashcards/cards/WritingCard.svelte', async () => ({ default: (await import('#lib/testing/FakeWritingCard.svelte')).default }));
 vi.mock('#lib/features/flashcards/cards/SentenceCard.svelte', fakeCard);
 vi.mock('#lib/features/flashcards/cards/ToneCard.svelte', fakeCard);
 vi.mock('#lib/features/flashcards/cards/ReverseCard.svelte', async () => ({ default: (await import('#lib/testing/FakeTypingCard.svelte')).default }));
@@ -250,6 +250,23 @@ describe('character level session', () => {
 		configure(['writing']);
 		render(Page, { context: ctx.context });
 		expect(await screen.findByLabelText('Write card')).toBeTruthy();
+	});
+
+	it('the next writing card is written with its own character, also when it was prepared ahead', async () => {
+		configure(['writing']);
+		render(Page, { context: ctx.context });
+		expect(await screen.findByLabelText('Write card')).toBeTruthy();
+		expect((await screen.findByTestId('pad-chars')).textContent).toBe('日');
+		// The next card is prepared while this one shows (#486).
+		await waitFor(() => expect(getEntry).toHaveBeenCalledWith(12));
+		await new Promise((r) => setTimeout(r, 0));
+		await fireEvent.click(screen.getByRole('button', { name: 'Show answer' }));
+		await fireEvent.click(screen.getByRole('button', { name: /Good/ }));
+		await new Promise((r) => setTimeout(r, 50));
+		console.log('DBG', document.body.textContent?.replace(/\s+/g, ' ').slice(0, 600));
+		await waitFor(() => expect(screen.getByTestId('pad-chars').textContent).toBe('月'));
+		await new Promise((r) => setTimeout(r, 0));
+		expect(screen.getByTestId('pad-chars').textContent).toBe('月');
 	});
 
 	it('drops a character without glosses from a writing session and remembers it', async () => {
