@@ -7,6 +7,8 @@ group issues by release, labels by area (`backend`, `web`, `mobile`, `flashcards
 
 ## Shipped
 
+- **v0.12.1** — v0.12.0 built with Go 1.27.5 and golang.org/x/net v0.64.0 (six security fixes)
+  ([notes](releases/v0.12.1.md)).
 - **v0.12.0** — the natural voice (the server speaks Japanese and Chinese with the Kokoro models from packs an
   administrator installs), Say it's sound waves, a faster Home and a round of fixes from daily use
   ([notes](releases/v0.12.0.md)).
