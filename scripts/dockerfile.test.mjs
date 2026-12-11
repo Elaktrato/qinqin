@@ -141,3 +141,63 @@ test('the image ships the Go dependency licence texts', () => {
 	assert.match(df, /^COPY --from=build \/out\/licenses \/usr\/share\/licenses\/qinqin-go$/m);
 	assert.match(readFileSync(join(root, 'LICENSING.md'), 'utf8'), /\/usr\/share\/licenses\/qinqin-go\//);
 });
+
+// The natural voice's speech engine (Kokoro speech packs): the qinqin-speech sidecar, built in its own stage on the
+// runtime's pinned Alpine with Alpine's Rust (no rust:* image; owner, option a), from Cargo.lock, and installed with
+// Alpine's onnxruntime where the server looks for it. WITH_SPEECH is on by default, gated by CI's image scan, which
+// must build with the default. The Go build stays pure Go, the ort crate never downloads a prebuilt library, and no
+// speech pack goes into the image.
+test('the image builds the speech engine in its own stage and installs it with WITH_SPEECH (Kokoro)', () => {
+	const df = readFileSync(join(root, 'Dockerfile'), 'utf8');
+	const stages = df.split(/^FROM /m).slice(1);
+	const speech = stages.filter((p) => /^\S+ AS speech\b/.test(p));
+	assert.equal(speech.length, 1, 'stage speech exists');
+	const runtime = stages.at(-1);
+	const base = (p) => p.split(/\s/)[0];
+	assert.match(base(runtime), /^alpine:3\.25@sha256:[0-9a-f]{64}$/);
+	assert.equal(base(speech[0]), base(runtime), 'the speech stage uses the runtime base, pinned by the same digest');
+	assert.doesNotMatch(df, /^FROM rust:/m, 'no rust image');
+	assert.match(speech[0], /^ARG WITH_SPEECH=1$/m);
+	assert.match(speech[0], /apk add --no-cache rust cargo onnxruntime-dev/);
+	assert.match(speech[0], /rustc --version \| grep -q '\^rustc 1\\\.100\\\.1 '/);
+	assert.match(speech[0], /cargo build --locked --release/);
+	assert.doesNotMatch(df, /cargo (build|install|fetch)(?![^\n]*--locked)/, 'every cargo build is --locked');
+	assert.match(speech[0], /"ortVersion":"1\\\.30\\\./);
+	assert.match(speech[0], /cp LICENSE THIRD-PARTY\.md \/out\/licenses\//);
+	assert.match(speech[0], /cp -R licences\/alpine \/out\/licenses\/alpine/);
+	assert.match(speech[0], /cp \/src\/licences\/APACHE-2\.0\.txt \/out\/licenses\/alpine\/abseil-cpp-LICENSE\.txt/);
+	assert.match(speech[0], /protoc --notices > \/out\/licenses\/alpine\/protobuf-NOTICES\.txt/);
+	// The runtime installs onnxruntime and the binary only with WITH_SPEECH=1, from a bind mount (no layer keeps a copy).
+	assert.match(runtime, /^ARG WITH_SPEECH=1$/m);
+	const install = /RUN --mount=type=bind,from=speech,source=\/out,target=\/tmp\/speech \\\n\s+if \[ "\$WITH_SPEECH" = "1" \]; then \\\n([\s\S]*?)\n\s+fi\n/.exec(runtime);
+	assert.ok(install, 'the speech install is conditional on WITH_SPEECH');
+	assert.match(install[1], /apk add --no-cache onnxruntime \\/);
+	assert.match(install[1], /install -D -m 0755 \/tmp\/speech\/qinqin-speech \/usr\/libexec\/qinqin\/qinqin-speech/);
+	assert.match(install[1], /cp -R \/tmp\/speech\/licenses\/\. \/usr\/share\/licenses\/qinqin-speech\//);
+	const outside = runtime.replace(install[0], '').replace(/^#.*\n/gm, '');
+	assert.doesNotMatch(outside, /onnxruntime|qinqin-speech/, 'nothing of the engine outside the WITH_SPEECH branch');
+	// The server's default engine path is where the image installs it.
+	const config = readFileSync(join(root, 'server/internal/config/speech.go'), 'utf8');
+	assert.match(config, /DefaultSpeechEngine\s+= "\/usr\/libexec\/qinqin\/qinqin-speech"/);
+	// The Go build stays static and pure Go.
+	const build = stages.filter((p) => /^\S+ AS build\b/.test(p));
+	assert.match(build[0], /RUN CGO_ENABLED=0 go build/);
+	assert.doesNotMatch(build[0], /onnxruntime|speech/);
+	// ort without download-binaries: never named in the Dockerfile, and the crate turns its default features off.
+	const code = (text) => text.replace(/^\s*#.*$/gm, '');
+	assert.doesNotMatch(code(df), /download-binaries/);
+	const cargo = code(readFileSync(join(root, 'speech-engine/Cargo.toml'), 'utf8'));
+	assert.match(cargo, /^ort = \{[^\n}]*default-features = false[^\n}]*\}/m);
+	assert.doesNotMatch(cargo, /download-binaries/);
+	// No speech pack (models, voices, the dictionary) and no build output reaches the image.
+	assert.doesNotMatch(code(df), /data-speech/);
+	const ignore = readFileSync(join(root, '.dockerignore'), 'utf8').split('\n');
+	for (const p of ['plugins/data-speech', 'speech-engine/target']) assert.ok(ignore.includes(p), `.dockerignore lists ${p}`);
+	const gitignore = readFileSync(join(root, '.gitignore'), 'utf8').split('\n');
+	for (const p of ['/plugins/data-speech/', '/speech-engine/target/']) assert.ok(gitignore.includes(p), `.gitignore lists ${p}`);
+	// CI's image scan builds with the default, so it scans the engine (open question 2's gate).
+	const sec = readFileSync(join(root, '.github/workflows/security.yml'), 'utf8');
+	const scanBuild = /- name: Build the image \(software only\)\n\s+run: >-\n([\s\S]*?)-t qinqin:scan \./.exec(sec);
+	assert.ok(scanBuild, 'security.yml builds the image it scans');
+	assert.doesNotMatch(scanBuild[1], /WITH_SPEECH/, 'the scanned image keeps the WITH_SPEECH default');
+});

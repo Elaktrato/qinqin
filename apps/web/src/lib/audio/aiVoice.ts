@@ -73,8 +73,12 @@ export interface OrderInput {
 	text: boolean;
 	/** aiVoice on (switched on, a provider chosen). */
 	ai: boolean;
+	/** The server's natural voice offered for the language and chosen (naturalVoice not off; docs/contracts/speech/). */
+	natural: boolean;
 	online: boolean;
 	cooling: boolean;
+	/** The natural voice cooling down after a failure. */
+	naturalCooling: boolean;
 	/** The workspace's device-voice fallback. */
 	deviceSetting: boolean;
 	/** The device has a voice for the language. */
@@ -83,13 +87,14 @@ export interface OrderInput {
 	readAloud: boolean;
 }
 
-export type VoiceStep = 'clip' | 'ai' | 'device';
+export type VoiceStep = 'clip' | 'ai' | 'natural' | 'device';
 
 /** voiceOrder: what a play tries, in order, each once (a failing step falls through to the next). */
 export function voiceOrder(i: OrderInput): VoiceStep[] {
 	const out: VoiceStep[] = [];
 	if (i.clips) out.push('clip');
 	if (i.text && i.ai && i.online && !i.cooling) out.push('ai');
+	if (i.text && i.natural && i.online && !i.naturalCooling) out.push('natural');
 	if (i.text && i.deviceVoice && (i.deviceSetting || i.readAloud)) out.push('device');
 	return out;
 }

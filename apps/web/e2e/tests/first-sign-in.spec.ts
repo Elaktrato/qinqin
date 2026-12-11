@@ -73,10 +73,10 @@ test('the first sign-in settles: no long task, no request storm, a route change 
 	const longest = Math.max(0, ...longTasks.map((t) => t.ms));
 	expect(longest, `the longest main-thread task (ms); all: ${JSON.stringify(longTasks)}`).toBeLessThan(MAX_TASK_MS);
 
-	// A route change (a client-side navigation): Home's 28-day strip opens Stats.
+	// A route change (a client-side navigation): the date under Home's 28-day strip opens that week in Progress.
 	const routeAt = Date.now();
-	await page.getByRole('link', { name: /^The last 28 days/ }).click();
-	await expect(page).toHaveURL(/\/stats$/, { timeout: 5000 });
+	await page.getByRole('link', { name: /: see that week in Progress$/ }).click();
+	await expect(page).toHaveURL(/\/stats\/week$/, { timeout: 5000 });
 	await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 5000 });
 	const routeMs = Date.now() - routeAt;
 

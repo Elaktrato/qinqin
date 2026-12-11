@@ -7,7 +7,7 @@ Fixture format: see `docs/contracts/README.md`.
 Milestones ("1,000 reviews", "a 7-day streak", "HSK 1 complete") are **derived** from the event log and the
 schedule replay of one workspace, every time they are shown. Nothing about them is computed on the server or
 stored as a statistic. The only stored state is the fact "the learner has seen milestone X": one keyed row per
-seen milestone. **The summary card stores nothing; the seen rows are the only state.**
+seen milestone. **The summary card stores nothing; the seen rows are the only state** (apart from Home's one "Hide" stamp, below).
 
 Builds on: the learner's day (`study-day/`), review validity and order (`events/review-parse.json`), the `read`
 and `journal` payloads (`events/payloads.json`), vacation runs and the streak rule (`scheduler/`), mature
@@ -262,6 +262,11 @@ ties in catalogue order: family order, then the higher threshold first, level id
   more", linking to the history.
 - **A dismiss marks every milestone the card covered** (all unseen at render time, `ids`), never only the named
   ones. Following the card's link marks them too. Nothing else marks.
+- **Hide on Home is remembered for the person, in every workspace** (owner request 2026-12-08): besides the seen
+  rows, Hide stamps `milestonesHiddenAt` in the user-global row `home-prompts` (`settings/home-prompts.json`,
+  `card`). Home's card is then built only from the unseen milestones reached **after** that stamp, so it returns
+  only for a newer milestone, and another workspace's older unseen ones stay off Home (they are still "New" in
+  its history, and following the history link is the way to them).
 - Home computes the log families only (reviews, words studied, streak, days active, reading, journal); Stats →
   Week computes every family (it already has the replay and the character universe).
 - History (Progress → Milestones, `/stats/milestones`, #363; `/stats/week#milestones` leads there): every seen milestone (stored `reachedDay`, else the derived day, else

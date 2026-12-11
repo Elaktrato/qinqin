@@ -1,15 +1,49 @@
 // The display content of one vocab card. The front shows the word, its
 // readings, and an example sentence with the word blanked; the back is
-// the same content plus glosses grouped by dictionary, in the order of the
-// sense display rule (docs/contracts/senses: slang, vulgar and derogatory
-// glosses last, folded behind "more"). Building this separately from the
-// page keeps the reveal rules testable.
+// the same content plus glosses grouped by dictionary, every dictionary
+// open in the person's order (#503), in the order of the sense display rule
+// (docs/contracts/senses: slang, vulgar and derogatory glosses last, folded
+// behind "more"). Building this separately from the page keeps the reveal
+// rules testable.
 
-import type { Entry, Sentence } from '#lib/api/types.ts';
+import type { Entry, Sentence, Workspace } from '#lib/api/types.ts';
 import { shownWritten } from '#lib/entry/displayForm.ts';
-import { entrySenses, unitsOf } from '#lib/entry/entrySenses.ts';
+import { entrySenses, unitsOf, type EntrySense } from '#lib/entry/entrySenses.ts';
+import { richGlossesFor, type RichNode } from '#lib/entry/richGloss.ts';
 import type { SenseMark } from '#lib/entry/senseDisplay.ts';
-import { entrySenses as personsSenses, type DictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
+import { dictionaryPrefs, entrySenses as personsSenses, type DictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
+import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
+
+/**
+ * The person's dictionaries as a card shows them (#503): their order and names, and the dictionaries left out — those
+ * the workspace hides (`hidden`, `hiddenDictionaries`) and those off in lookups (`lookupHidden`). `hidden` absent:
+ * none.
+ */
+export interface CardDictionaries extends DictionaryPrefs {
+	hidden?: ReadonlySet<number>;
+}
+
+/**
+ * cardDictionaries reads the dictionary settings of the card's own workspace (the session's, `workspaceId`), falling
+ * back to the current workspace when that is not in the list.
+ */
+export function cardDictionaries(list: readonly Workspace[], workspaceId: number | null | undefined, current: Workspace | null): CardDictionaries {
+	const own = workspaceId === null || workspaceId === undefined ? undefined : list.find((w) => w.id === workspaceId);
+	const ws = own ?? current;
+	return { ...dictionaryPrefs(ws), hidden: hiddenDictionaries(ws) };
+}
+
+/**
+ * cardSenses: the entry's senses as a card shows them: renamed and in the person's order, without the dictionaries
+ * they hide or keep out of lookups; when that would leave none, all of them (a card never goes blank).
+ */
+export function cardSenses(entry: Pick<Entry, 'senses' | 'senseGroups'>, dicts?: CardDictionaries): EntrySense[] {
+	const senses = entrySenses(entry);
+	if (dicts === undefined) return senses;
+	const all = personsSenses(senses, dicts);
+	const kept = all.filter((s) => !dicts.lookupHidden.has(s.dictionaryId) && !(dicts.hidden?.has(s.dictionaryId) ?? false));
+	return kept.length > 0 ? kept : all;
+}
 
 /**
  * withShownWritten is the entry a card is drawn with: its written form is
@@ -36,6 +70,10 @@ export interface VocabReading {
 export interface VocabGloss {
 	text: string;
 	mark: SenseMark | null;
+	/** A Yomitan gloss's structured content (#299, #503), rendered like the popup's; absent for a plain gloss. */
+	rich?: RichNode[];
+	/** With `rich`: the dictionary it comes from (its pictures are served per dictionary). */
+	dictionaryId?: number;
 }
 
 /** One dictionary's glosses for the word, in display order. */
@@ -51,9 +89,9 @@ export interface VocabFace {
 }
 
 export interface VocabBackFace extends VocabFace {
-	/** The glosses shown at once. */
+	/** The glosses shown at once: every dictionary, in the person's order (#503). */
 	glosses: VocabGlossGroup[];
-	/** The folded ones, behind "Show n more meanings" (empty for most words). */
+	/** The folded slang, vulgar and derogatory ones, behind "Show n more meanings" (empty for most words). */
 	folded: VocabGlossGroup[];
 }
 
@@ -84,18 +122,18 @@ function sentenceLines(entry: Entry, sentence: Sentence | null | undefined): str
 }
 
 /**
- * groupGlosses puts the entry's senses through the sense display rule and
- * groups the shown and the folded units by dictionary: a dictionary appears
- * at its first unit, and later units of the same dictionary append to it.
+ * groupGlosses puts the card's senses (cardSenses) through the sense display
+ * rule and groups the shown and the folded units by dictionary: a dictionary
+ * appears at its first unit, and later units of the same dictionary append to
+ * it; the rule keeps a dictionary's units together, in the person's order.
  * Grouping is by name because that is what the card shows; a dictionary
  * renamed between responses still collapses to one group.
  */
-function groupGlosses(entry: Entry, pinned: string | undefined, prefs: DictionaryPrefs | undefined): Pick<VocabBackFace, 'glosses' | 'folded'> {
+function groupGlosses(entry: Entry, pinned: string | undefined, dicts: CardDictionaries | undefined): Pick<VocabBackFace, 'glosses' | 'folded'> {
 	const shown: VocabGlossGroup[] = [];
 	const folded: VocabGlossGroup[] = [];
 	const byName = new Map<string, VocabGlossGroup>();
-	const senses = prefs ? personsSenses(entrySenses(entry), prefs) : entrySenses(entry);
-	for (const unit of unitsOf(senses, pinned)) {
+	for (const unit of unitsOf(cardSenses(entry, dicts), pinned)) {
 		const name = unit.of.dictionaryName;
 		const key = `${unit.folded ? 1 : 0}\u0000${name}`;
 		let group = byName.get(key);
@@ -104,7 +142,11 @@ function groupGlosses(entry: Entry, pinned: string | undefined, prefs: Dictionar
 			byName.set(key, group);
 			(unit.folded ? folded : shown).push(group);
 		}
-		for (const text of unit.glosses) group.glosses.push({ text, mark: unit.mark });
+		const rich = richGlossesFor(unit.of, unit.glosses);
+		unit.glosses.forEach((text, i) => {
+			const tree = rich[i];
+			group.glosses.push(tree ? { text, mark: unit.mark, rich: tree, dictionaryId: unit.of.dictionaryId } : { text, mark: unit.mark });
+		});
 	}
 	return { glosses: shown, folded };
 }
@@ -118,8 +160,8 @@ function groupReadings(readings: readonly VocabReading[]): VocabReading[] {
 /**
  * buildVocabFaces turns one resolved entry and its optional example
  * sentence into the two card faces; `pinned` is the card's pinned reading
- * (#346): the back shows only that reading's meanings; `prefs` the workspace's dictionary names and order (#397:
- * the source line shows the person's own name). `language` is accepted so callers do
+ * (#346): the back shows only that reading's meanings; `dicts` the card workspace's dictionary names, order and
+ * hidden dictionaries (#397, #503: the source line shows the person's own name). `language` is accepted so callers do
  * not have to special-case a workspace's scripts; the blanking rule is
  * language-independent.
  */
@@ -128,7 +170,7 @@ export function buildVocabFaces(
 	sentence: Sentence | null | undefined,
 	language: string,
 	pinned?: string,
-	prefs?: DictionaryPrefs
+	dicts?: CardDictionaries
 ): VocabFaces {
 	void language;
 
@@ -143,7 +185,7 @@ export function buildVocabFaces(
 				written: entry.written,
 				readings: groupReadings(readings),
 				sentenceLines: [],
-				...groupGlosses(entry, pinned, prefs)
+				...groupGlosses(entry, pinned, dicts)
 			}
 		};
 	}
@@ -158,7 +200,7 @@ export function buildVocabFaces(
 		front,
 		back: {
 			...front,
-			...groupGlosses(entry, pinned, prefs)
+			...groupGlosses(entry, pinned, dicts)
 		}
 	};
 }

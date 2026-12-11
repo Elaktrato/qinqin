@@ -3,6 +3,8 @@
 // nothing here says or hints that a licence was checked or is fine.
 
 import type { InstalledPack, PackType, StagedPack, StagedTheme } from '#lib/api/packs.ts';
+import type { FetchProgress } from '#lib/api/adminSpeech.ts';
+import { formatSize } from '#lib/admin/storageView.ts';
 import type { CatalogueRow } from '#lib/api/packages.ts';
 import type { UploadProgress } from '#lib/api/upload.ts';
 import { labelRecord, t, type MessageKey } from '#lib/i18n/index.ts';
@@ -37,11 +39,12 @@ export const PACK_TYPE_LABELS: Readonly<Record<PackType, string>> = labelRecord(
 	images: 'packs.type.images',
 	course: 'packs.type.course',
 	origins: 'packs.type.origins',
-	pitch: 'packs.type.pitch'
+	pitch: 'packs.type.pitch',
+	speech: 'packs.type.speech'
 });
 
 // The server's list order (docs/contracts/packages/pack-types.json).
-const TYPE_ORDER: PackType[] = ['dictionary', 'frequency', 'levels', 'sentences', 'grammar', 'audio', 'components', 'strokes', 'lemma-rules', 'theme', 'font', 'images', 'course', 'origins', 'pitch'];
+const TYPE_ORDER: PackType[] = ['dictionary', 'frequency', 'levels', 'sentences', 'grammar', 'audio', 'components', 'strokes', 'lemma-rules', 'theme', 'font', 'images', 'course', 'origins', 'pitch', 'speech'];
 
 /** packLanguages is the languages a listed pack covers: a strokes pack's list, else its one language. */
 export function packLanguages(pack: InstalledPack): string[] {
@@ -112,6 +115,25 @@ export function progressText(p: UploadProgress): string {
 	return mb ? t('packs.progress.mb', args) : t('packs.progress.kb', args);
 }
 
+/**
+ * fetchProgressText words a running fetch of Available to install: "Downloading… 52 MB of 128 MB (40 %)", then
+ * checking the files, then installing (docs/contracts/speech/fetch.json progress). '' for a fetch that is not running.
+ */
+export function fetchProgressText(p: FetchProgress): string {
+	switch (p.state) {
+		case 'fetching': {
+			const percent = p.total > 0 ? Math.min(100, Math.floor((p.done / p.total) * 100)) : 0;
+			return t('packs.available.downloading', { done: formatSize(p.done), total: formatSize(p.total), percent });
+		}
+		case 'verifying':
+			return t('packs.available.verifying');
+		case 'installing':
+			return t('packs.available.installing');
+		default:
+			return '';
+	}
+}
+
 const UNINSTALL: Record<PackType, MessageKey> = {
 	dictionary: 'packs.uninstall.dictionary',
 	frequency: 'packs.uninstall.frequency',
@@ -127,7 +149,8 @@ const UNINSTALL: Record<PackType, MessageKey> = {
 	images: 'packs.uninstall.images',
 	course: 'packs.uninstall.course',
 	origins: 'packs.uninstall.origins',
-	pitch: 'packs.uninstall.pitch'
+	pitch: 'packs.uninstall.pitch',
+	speech: 'packs.uninstall.speech'
 };
 
 /** uninstallWarning says what an uninstall removes and what stays. */

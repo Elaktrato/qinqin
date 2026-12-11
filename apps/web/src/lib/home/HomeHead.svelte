@@ -36,8 +36,8 @@
 		streak: StreakStats;
 		strip: StripDay[];
 		today: string;
-		/** Rounded flashcard minutes per learner day (a day without answers is missing). */
-		minutes: ReadonlyMap<string, number>;
+		/** Rounded flashcard minutes of each strip day; a plain record, as the head is kept on the device as JSON (#485). */
+		minutes: Record<string, number>;
 		xp: number;
 		areas: AreaStages[];
 	}
@@ -66,11 +66,12 @@
 					practice: history.practice ?? []
 				};
 				const schedules = scheduleIndex(history.cards, history.reviews, activeWeights(history), ctx.clock);
+				const strip = stripDays(studyDayCounts(items, day.dayOf), today, ctx.vacation);
 				return {
 					streak: streakStats(items, now, day, ctx.vacation),
-					strip: stripDays(studyDayCounts(items, day.dayOf), today, ctx.vacation),
+					strip,
 					today,
-					minutes: minutesByDay(history.reviews, day.dayOf),
+					minutes: minutesByDay(history.reviews, day.dayOf, strip.map((d) => d.day)),
 					xp: xpFromReviews(history.reviews, day.dayOf, history.grammarRuns, items.drillAnswers, items.courseSteps, items.practice),
 					areas: studyAreas({
 						cards: history.cards,
@@ -151,7 +152,8 @@
 	const selectedMinutes = $derived.by(() => {
 		const head = shown.value;
 		if (head === null || selected === null) return '';
-		const count = head.minutes.get(selected.day) ?? 0;
+		// A head kept on the device by an older version has `minutes` as today's number: read it as unknown, 0.
+		const count = (typeof head.minutes === 'object' && head.minutes !== null ? head.minutes[selected.day] : undefined) ?? 0;
 		return selected.today ? t('app.home.minutesToday', { count }) : t('app.home.minutesOn', { count });
 	});
 
@@ -184,9 +186,9 @@
 	});
 </script>
 
-{#if workspaceId === null}
+{#if workspaceId === null && session.workspaces.loaded}
 	<StateNote kind="no-workspace" layout="inline" />
-{:else if shown.value === null}
+{:else if workspaceId === null || shown.value === null}
 	{#if shown.error}
 		<StateNote kind="error" layout="inline" text={shown.error} action={{ label: t('common.action.retry'), onclick: () => void load(workspaceId, true) }} />
 	{:else}

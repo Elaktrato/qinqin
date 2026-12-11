@@ -80,6 +80,7 @@ var serverTables = []string{
 	"registration_requests",                            // #321: waiting sign-ups, nobody's account until approved
 	"server_default_profile", "group_default_profiles", // #314: the default profiles; no user column
 	"challenge_group_settings", // #334: a group's switch for member-made challenges; no user column
+	"speech_clips",             // the natural voice's shared clip cache (docs/contracts/speech/cache.json): no user and no text column
 	"sqlite_schema", "sqlite_master", "sqlite_sequence", "sqlite_stat1", "sqlite_stat4",
 }
 

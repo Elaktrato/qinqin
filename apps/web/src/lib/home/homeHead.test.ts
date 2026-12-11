@@ -81,13 +81,16 @@ describe('stripDays', () => {
 });
 
 describe('minutesByDay', () => {
-	it('the flashcard answer time of each learner day (each answer capped at a minute, goals/amounts), in whole minutes', () => {
+	it('the flashcard answer time of each strip day (each answer capped at a minute, goals/amounts), in whole minutes', () => {
 		const reviews = [rev(1, '2026-01-28T10:00:00Z', 60_000), rev(2, '2026-01-28T10:05:00Z', 90_000), rev(3, '2026-01-27T10:00:00Z', 600_000)];
-		const minutes = minutesByDay(reviews, UTC.dayOf);
-		expect(minutes.get('2026-01-28')).toBe(2);
-		expect(minutes.get('2026-01-27')).toBe(1);
-		expect(minutes.get('2026-01-26')).toBeUndefined();
-		expect(minutesByDay([], UTC.dayOf).size).toBe(0);
+		const minutes = minutesByDay(reviews, UTC.dayOf, ['2026-01-26', '2026-01-27', '2026-01-28']);
+		expect(minutes).toEqual({ '2026-01-26': 0, '2026-01-27': 1, '2026-01-28': 2 });
+		expect(minutesByDay([], UTC.dayOf, ['2026-01-28'])).toEqual({ '2026-01-28': 0 });
+	});
+
+	it('survives being kept on the device as JSON (#485)', () => {
+		const minutes = minutesByDay([rev(1, '2026-01-28T10:00:00Z', 120_000)], UTC.dayOf, ['2026-01-27', '2026-01-28']);
+		expect(JSON.parse(JSON.stringify(minutes))).toEqual(minutes);
 	});
 });
 

@@ -69,14 +69,19 @@ describe('shownGlosses', () => {
 });
 
 describe('dictionaryGroups', () => {
-	it('groups units by dictionary in first-seen display order', () => {
+	it('groups units by dictionary, in the order of each dictionary\'s first sense (#503)', () => {
 		const senses = [group(1, ['(slang) prostitute']), group(2, ['hen']), group(1, ['fowl'])];
 		const groups = dictionaryGroups(unitsOf(senses));
 		expect(groups.map((g) => [g.dictionaryId, g.units.map((u) => u.glosses[0])])).toEqual([
-			[2, ['hen']],
-			[1, ['fowl', '(slang) prostitute']]
+			[1, ['fowl', '(slang) prostitute']],
+			[2, ['hen']]
 		]);
-		expect(groups[1]).toMatchObject({ dictionaryName: 'Dict 1', license: 'CC-BY-SA-4.0', attribution: 'Credit 1' });
+		expect(groups[0]).toMatchObject({ dictionaryName: 'Dict 1', license: 'CC-BY-SA-4.0', attribution: 'Credit 1' });
+	});
+
+	it('keeps the place of a dictionary whose only units are sensitive (#503)', () => {
+		const senses = [group(1, ['(slang) prostitute']), group(2, ['hen'])];
+		expect(dictionaryGroups(unitsOf(senses)).map((g) => g.dictionaryId)).toEqual([1, 2]);
 	});
 });
 

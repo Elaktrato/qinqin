@@ -4,7 +4,7 @@
 import type { AudioResolution } from '#lib/api/audio.ts';
 import type { Entry } from '#lib/api/types.ts';
 import { headwordClips } from '#lib/audio/button.ts';
-import type { CardAudio } from '#lib/audio/cue.ts';
+import { naturalReading, type CardAudio } from '#lib/audio/cue.ts';
 import { hasDeviceVoice } from '#lib/audio/player.ts';
 import type { AudioSettings } from '#lib/audio/settings.ts';
 import { profileOf } from '#lib/languages/profiles.ts';
@@ -34,14 +34,20 @@ export function listeningAudio(
 	settings: AudioSettings,
 	pinned?: string,
 	/** The AI voice is on (#301). */
-	ai = false
+	ai = false,
+	/** The server's natural voice is known to speak the language now (docs/contracts/speech/). */
+	natural = false
 ): CardAudio {
+	// The natural voice reads a Chinese word with its pinyin (a kana language speaks its reading as the text).
+	const reading = profileOf(entry.language).kana ? undefined : naturalReading(entry.readings, pinned);
 	return {
 		clips: headwordClips(res ?? null),
 		speakText: listeningSpeakText(entry, pinned),
 		lang: entry.language,
 		deviceVoice: settings.deviceVoice,
-		...(ai ? { ai } : {})
+		...(ai ? { ai } : {}),
+		...(natural ? { natural } : {}),
+		...(reading ? { reading } : {})
 	};
 }
 
@@ -49,13 +55,13 @@ export function listeningAudio(
 export type ListeningSound = 'clip' | 'voice' | 'none';
 
 /**
- * listeningSound: a clip first, else a voice: the AI voice when it is on (#301), or the device voice when it is on
- * and the device has one; either needs text.
+ * listeningSound: a clip first, else a voice: the AI voice when it is on (#301), the server's natural voice when it
+ * is known to speak the language now, or the device voice when it is on and the device has one; each needs text.
  */
 export function listeningSound(audio: CardAudio, voice: boolean): ListeningSound {
 	if (audio.clips.length > 0) return 'clip';
 	if (audio.speakText === '') return 'none';
-	return audio.ai || (audio.deviceVoice && voice) ? 'voice' : 'none';
+	return audio.ai || audio.natural || (audio.deviceVoice && voice) ? 'voice' : 'none';
 }
 
 /** Why a card has no sound: no recording (or offline, where recordings are not played), and the voice off or missing. */

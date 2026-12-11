@@ -1,0 +1,61 @@
+{
+ "version": 1,
+ "rule": "speech/engine",
+ "note": "The sidecar protocol (server-internal; README.md, The sidecar). The Go server writes request frames to qinqin-speech's stdin and reads answer frames from its stdout, one answer per request, in order. A frame: a u32 little-endian length n, then n bytes of a UTF-8 JSON object (the header), then, when the header has payload p > 0, p bytes of binary payload. Requests never carry a payload. Caps on both sides: maxHeaderBytes and maxPayloadBytes; a reader that sees a larger length answers or treats it as fatal (see invalid). qinqin-speech --version prints the hello answer as one JSON line and exits 0. The sidecar reads only ORT_DYLIB_PATH from its environment (default /usr/lib/libonnxruntime.so.1), opens no socket, accepts only absolute paths, holds one model at a time (a second load replaces the first, and a failed load leaves nothing loaded) and answers njd without a model when dict was loaded. A load with only dict (no model, voices or threads) loads the dictionary alone; unload drops the model and the dictionary. A request that states a payload of at most maxPayloadBytes has those bytes skipped before the bad_frame answer; a larger one gets bad_frame and the sidecar exits non-zero. Exit status: 0 at end of input on a frame boundary, 1 when the input ends inside a frame (no answer), 2 after a header_too_large (or oversize payload) answer. Go: server/internal/speech/engine (frame and manager tests, the fake engine server/cmd/qinqin-speech-fake); Rust: speech-engine/tests/protocol.rs; the fixture is parsed by apps/web/tests/repo/speechContracts.test.ts.",
+ "protocol": 1,
+ "maxHeaderBytes": 65536,
+ "maxPayloadBytes": 33554432,
+ "errorCodes": {
+  "bad_frame": "the header is not a JSON object, or a request states a payload; the sidecar answers and reads on",
+  "header_too_large": "a header length above maxHeaderBytes; the sidecar answers and exits with a non-zero status (the stream cannot be resynchronised)",
+  "unknown_type": "type is missing or not a request type",
+  "bad_request": "a member is missing, of the wrong type or out of range (threads 1..8, ids 2..512 long with every id 0..255, speed 0.5..2, text 1..1024 bytes)",
+  "path_not_absolute": "a path in load is not absolute or contains a .. segment",
+  "load_failed": "the model, a voice or the dictionary cannot be read or loaded (the message names which, never the file contents)",
+  "not_loaded": "synth before a model is loaded",
+  "no_dict": "njd before a dictionary is loaded",
+  "unknown_voice": "synth names a voice other than female or male",
+  "synth_failed": "onnxruntime returned an error"
+ },
+ "messages": [
+  {"name": "hello", "request": {"type": "hello"}, "answer": {"type": "hello", "protocol": 1, "ortVersion": "1.30.0", "jpreprocess": "0.17.0"}},
+  {"name": "load a Japanese model with its dictionary", "request": {"type": "load", "model": "/data/packs/speech/kokoro-ja/1.0-1939ad2a/model_quantized.onnx", "voices": {"female": "/data/packs/speech/kokoro-ja/1.0-1939ad2a/jf_alpha.bin", "male": "/data/packs/speech/kokoro-ja/1.0-1939ad2a/jm_kumo.bin"}, "dict": "/data/packs/speech/kokoro-ja/1.0-1939ad2a/naist-jdic", "threads": 2}, "answer": {"type": "loaded", "ms": 636}},
+  {"name": "load a Chinese model (no dictionary)", "request": {"type": "load", "model": "/data/packs/speech/kokoro-zh/1.1-zh-6cc0f0d2/model_quantized.onnx", "voices": {"female": "/data/packs/speech/kokoro-zh/1.1-zh-6cc0f0d2/zf_001.bin", "male": "/data/packs/speech/kokoro-zh/1.1-zh-6cc0f0d2/zm_010.bin"}, "threads": 2}, "answer": {"type": "loaded", "ms": 1040}},
+  {"name": "njd", "request": {"type": "njd", "text": "学校"}, "answer": {"type": "njd", "lines": ["学校,名詞,一般,*,*,*,*,学校,ガッコウ,ガッコー,0/4,C2,-1"]}},
+  {"name": "synth: the header, then samples x 4 bytes of float32 LE", "request": {"type": "synth", "voice": "female", "ids": [0, 92, 43, 148, 53, 57, 158, 0], "speed": 1}, "answer": {"type": "samples", "samples": 2, "nonFinite": 0, "payload": 8}, "payloadHex": "0000003f000080be", "payloadValues": [0.5, -0.25]},
+  {"name": "unload", "request": {"type": "unload"}, "answer": {"type": "unloaded"}},
+  {"name": "an error frame", "request": {"type": "synth", "voice": "female", "ids": [0, 92, 0], "speed": 1}, "answer": {"type": "error", "error": "not_loaded", "message": "no model is loaded"}, "when": "before any load"}
+ ],
+ "frames": {
+  "_doc": "Raw frames as hex, for the framing code on both sides.",
+  "valid": [
+   {"name": "hello request", "hex": "100000007b2274797065223a2268656c6c6f227d", "header": {"type": "hello"}},
+   {"name": "unload request", "hex": "110000007b2274797065223a22756e6c6f6164227d", "header": {"type": "unload"}},
+   {"name": "a samples answer with its payload", "hex": "380000007b2274797065223a2273616d706c6573222c2273616d706c6573223a322c226e6f6e46696e697465223a302c227061796c6f6164223a387d0000003f000080be", "header": {"type": "samples", "samples": 2, "nonFinite": 0, "payload": 8}, "payloadValues": [0.5, -0.25]}
+  ],
+  "invalid": [
+   {"name": "a header length above 64 KiB", "hex": "01000100", "error": "header_too_large", "fatal": true},
+   {"name": "a header that is not JSON", "hex": "080000007b2274797065223a", "error": "bad_frame", "fatal": false},
+   {"name": "a header that is a JSON array", "hex": "020000005b5d", "error": "bad_frame", "fatal": false},
+   {"name": "a request that states a payload", "hex": "1c0000007b2274797065223a2268656c6c6f222c227061796c6f6164223a347d00000000", "error": "bad_frame", "fatal": false},
+   {"name": "an unknown type", "hex": "0f0000007b2274797065223a2273696e67227d", "error": "unknown_type", "fatal": false},
+   {"name": "a truncated frame at end of input: the sidecar exits", "hex": "10000000", "error": null, "fatal": true}
+  ],
+  "_answerCap": "The Go reader kills the sidecar when an answer's header length exceeds maxHeaderBytes or its payload exceeds maxPayloadBytes, and the request fails (502 speech_failed)."
+ },
+ "requests": {
+  "_doc": "Requests the sidecar refuses with an error frame (and keeps running).",
+  "invalid": [
+   {"name": "a relative model path", "request": {"type": "load", "model": "model.onnx", "voices": {"female": "/a/f.bin", "male": "/a/m.bin"}, "threads": 2}, "error": "path_not_absolute"},
+   {"name": "a .. segment", "request": {"type": "load", "model": "/data/packs/../secret.onnx", "voices": {"female": "/a/f.bin", "male": "/a/m.bin"}, "threads": 2}, "error": "path_not_absolute"},
+   {"name": "threads 0", "request": {"type": "load", "model": "/a/m.onnx", "voices": {"female": "/a/f.bin", "male": "/a/m.bin"}, "threads": 0}, "error": "bad_request"},
+   {"name": "a voice that is not female or male", "request": {"type": "synth", "voice": "zf_001", "ids": [0, 1, 0], "speed": 1}, "error": "unknown_voice"},
+   {"name": "an id above 255", "request": {"type": "synth", "voice": "female", "ids": [0, 300, 0], "speed": 1}, "error": "bad_request"},
+   {"name": "fewer than two ids", "request": {"type": "synth", "voice": "female", "ids": [0], "speed": 1}, "error": "bad_request"},
+   {"name": "njd with empty text", "request": {"type": "njd", "text": ""}, "error": "bad_request"},
+   {"name": "a load with neither model nor dict", "request": {"type": "load"}, "error": "bad_request"},
+   {"name": "voices without a model", "request": {"type": "load", "voices": {"female": "/a/f.bin", "male": "/a/m.bin"}, "dict": "/a/naist-jdic"}, "error": "bad_request"},
+   {"name": "speed above 2", "request": {"type": "synth", "voice": "male", "ids": [0, 1, 0], "speed": 2.5}, "error": "bad_request"}
+  ]
+ }
+}

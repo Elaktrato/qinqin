@@ -1,6 +1,6 @@
 # Architecture overview
 
-How qinqin fits together, for a new contributor: the parts, where each lives and which page or record says more. It describes the code on `develop`. What lives in which folder is on [Project layout](Project-layout); how to build and test is on [Development](Development). The rules of the code's structure are the [architecture records](https://github.com/Elaktrato/qinqin/tree/develop/docs/architecture) (cited below as record 0001 to 0011); the rules every client shares are the [contracts](https://github.com/Elaktrato/qinqin/tree/develop/docs/contracts). Older specs and plans in `docs/superpowers/` are history, not the current state ([its README](https://github.com/Elaktrato/qinqin/blob/develop/docs/superpowers/README.md)).
+How qinqin fits together, for a new contributor: the parts, where each lives and which page or record says more. It describes the code on `develop`. What lives in which folder is on [Project layout](Project-layout); how to build and test is on [Development](Development). The rules of the code's structure are the [architecture records](https://github.com/Elaktrato/qinqin/tree/develop/docs/architecture) (cited below as record 0001 to 0012); the rules every client shares are the [contracts](https://github.com/Elaktrato/qinqin/tree/develop/docs/contracts). Older specs and plans in `docs/superpowers/` are history, not the current state ([its README](https://github.com/Elaktrato/qinqin/blob/develop/docs/superpowers/README.md)).
 
 ## The big picture
 
@@ -61,6 +61,8 @@ SQLite through the pure-Go driver `modernc.org/sqlite`. The schema is built by t
 `serve` runs its workers under one background context that ends after the HTTP server stops: the mail queue, the session and AI-call janitors, the study reminders (`reminders.Scheduler`), the inbox's held pushes (`notify.Pusher`), the announcement mails, the data package builder and the scheduled off-site backups. The API runs its own background jobs on the same context: the upload stage sweeper, the inactive-account policy, and the long actions a request starts (restores, pack installs, health repairs, updates). Maintenance mode pauses the reminders, the pushes, the announcement mails and the package builds.
 
 Reminders follow record 0011: clients publish facts (`PUT /api/reminders/facts`), the server plans (`reminders.Plan`), and each channel delivers: email through `mail`, web push through `webpush` (VAPID, no third-party SDK), and on Android local notifications scheduled by the shell. See [Reminders](Reminders) and [Notifications](Notifications).
+
+The natural voice follows record 0012: the Go server stays pure Go, and the optional Rust sidecar `qinqin-speech` ([`speech-engine/`](https://github.com/Elaktrato/qinqin/tree/develop/speech-engine)) runs the Kokoro models through Alpine's ONNX Runtime, started per language on first use by the manager in `server/internal/speech/engine` and spoken to over stdin/stdout only. The front ends, the clip cache and the limits are Go (`server/internal/speech`); the packs are fetched from pinned sources by `server/internal/fetchpack` when an administrator installs them. See [Data packs on the server](Admin-data-packs#the-natural-voice-speech-packs).
 
 ## The web app
 

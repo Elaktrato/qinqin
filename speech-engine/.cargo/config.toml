@@ -1,0 +1,3 @@
+# musl targets may link statically by default, and a static musl binary cannot dlopen libonnxruntime.so.
+[build]
+rustflags = ["-C", "target-feature=-crt-static"]

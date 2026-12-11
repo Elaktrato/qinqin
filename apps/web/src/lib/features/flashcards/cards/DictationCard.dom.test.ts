@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Entry } from '#lib/api/types.ts';
 import type { CardAudio } from '#lib/audio/cue.ts';
 import type { FlowItem } from '../session/cardFlow';
@@ -177,5 +177,46 @@ describe('DictationCard: hidden romanisation (#284, #359)', () => {
 		cleanup();
 		const shown = render(CardHarness, { card: DictationCard, kindLabel: 'Card', cardProps: props, done: true });
 		expect(shown.container.textContent).toContain('gōng shì');
+	});
+});
+
+describe('DictationCard: the field is centred only while it has focus', () => {
+	let scrollIntoView: ReturnType<typeof vi.fn>;
+	beforeEach(() => {
+		vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+		scrollIntoView = vi.fn();
+		HTMLElement.prototype.scrollIntoView = scrollIntoView as unknown as HTMLElement['scrollIntoView'];
+	});
+	afterEach(() => {
+		vi.useRealTimers();
+		delete (HTMLElement.prototype as Partial<HTMLElement>).scrollIntoView;
+	});
+
+	it('the field focused on mount and kept for 300 ms is scrolled to the centre', () => {
+		setup();
+		expect(document.activeElement).toBe(field());
+		vi.advanceTimersByTime(299);
+		expect(scrollIntoView).not.toHaveBeenCalled();
+		vi.advanceTimersByTime(1);
+		expect(scrollIntoView).toHaveBeenCalledTimes(1);
+		expect(scrollIntoView.mock.contexts[0]).toBe(field());
+		expect(scrollIntoView).toHaveBeenCalledWith(expect.objectContaining({ block: 'center' }));
+	});
+
+	it('focus that leaves before 300 ms (Write by hand) scrolls nothing', () => {
+		setup();
+		expect(document.activeElement).toBe(field());
+		vi.advanceTimersByTime(100);
+		field().blur();
+		vi.advanceTimersByTime(1000);
+		expect(scrollIntoView).not.toHaveBeenCalled();
+	});
+
+	it('a card that leaves while its field has focus scrolls nothing afterwards', () => {
+		const { view } = setup();
+		expect(document.activeElement).toBe(field());
+		view.unmount();
+		vi.advanceTimersByTime(1000);
+		expect(scrollIntoView).not.toHaveBeenCalled();
 	});
 });

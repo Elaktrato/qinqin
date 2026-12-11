@@ -14,7 +14,7 @@
 	import { contextForData } from '#lib/studycore/currentContext.ts';
 	import { EMPTY_KNOWN_INDEX } from '#lib/studycore/known.ts';
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
-	import { Button, IconButton, ProgressLine } from '#lib/ui/index.ts';
+	import { Button, IconButton, ProgressLine, Skeleton } from '#lib/ui/index.ts';
 	import { splitPoint } from '#lib/studycore/grammarRuns.ts';
 	import { grammarHref } from '#lib/features/grammar/route.ts';
 	import { systemLabel } from '#lib/features/scripts/labels.ts';
@@ -25,7 +25,7 @@
 	import { CourseView } from './courseView.svelte';
 	import { buildLessonFlow, scoreOf, wordGrades, type Step, type WordInfo } from './flow';
 	import GrammarStep from './GrammarStep.svelte';
-	import { courseKnownIndex, loadCharacterInfo, loadGrammarItems, loadWordInfo } from './lessonData';
+	import { courseGlosses, courseKnownIndex, loadCharacterInfo, loadGrammarItems, loadWordInfo } from './lessonData';
 	import LessonStart from './LessonStart.svelte';
 	import { lessonParts, lessonWords } from './lessonStart';
 	import { courseEvent, recordCourseEvent } from './progress';
@@ -102,6 +102,8 @@
 			return;
 		}
 		const units = course.sections.flatMap((s) => s.units);
+		// This workspace's glosses, under its dictionary settings as they are now.
+		const glosses = courseGlosses(session.caches.courses, session.workspaces.current?.id === view.workspaceId ? session.workspaces.current : { id: view.workspaceId });
 		const met = new Set(state.met);
 		const seed = `${route.course}:${Date.now()}`;
 		// The voice the course view found (AI voice or device voice, shown.ts).
@@ -118,9 +120,12 @@
 			// A test whose words or grammar could not load (offline, a server error) is not one with nothing to ask
 			// (Ruling 9): it neither passes nor records anything; the learner can try again.
 			const report = { failed: false };
-			info = await loadWordInfo(wordsToLoad(course, unit ? { unit: unit.id } : { section: section!.id }, index, testSeed), undefined, report);
 			const points = (unit ? [unit] : section!.units).flatMap((u) => u.lessons.flatMap((l) => (l.kind === 'grammar' && l.available ? [l.point] : [])));
-			grammarItems = await loadGrammarItems(points, undefined, report);
+			// The words and the grammar items load side by side.
+			[info, grammarItems] = await Promise.all([
+				loadWordInfo(wordsToLoad(course, unit ? { unit: unit.id } : { section: section!.id }, index, testSeed), undefined, report, glosses),
+				loadGrammarItems(points, undefined, report)
+			]);
 			const input = { course, info, index, voice, readingShown: (r: string) => roman.showsText(r, course.language), grammar: grammarItems, seed: testSeed };
 			const flow = unit ? buildUnitTest({ ...input, unit: unit.id })! : buildSectionExam({ ...input, section: section!.id })!;
 			steps = flow.steps;
@@ -135,7 +140,6 @@
 			const unit = units.find((u) => u.id === route.unit);
 			if (!unit) return void (view.filledLesson(route.unit, route.lesson) !== null ? await moveOn() : (status = 'gone'));
 			const unitState = state.sections.flatMap((s) => s.units).find((u) => u.id === unit.id)!;
-			info = await loadWordInfo(unit.words);
 			const lesson = unit.lessons.find((l) => l.id === route.lesson) ?? unitState.catchUp.find((c) => c.id === route.lesson) ?? null;
 			if (lesson === null) {
 				// A lesson the server filled that this device leaves out: on to the next step (#488).
@@ -145,8 +149,14 @@
 			const ls = unitState.lessons.find((l) => l.id === lesson.id);
 			found = { unit, lesson, title: lessonLabel(lesson), locked: ls?.status === 'locked' };
 			if (found.locked) return void (status = 'locked');
-			if (lesson.kind === 'words') info = await loadWordInfo([...unit.words, ...lesson.words.map((k) => units.flatMap((u) => u.words).find((w) => w.key === k)).filter((w) => w !== undefined)]);
-			if (lesson.kind === 'script') characters = await loadCharacterInfo(course.language, lesson.characters);
+			// One read of the unit's words (a words lesson adds its own from other units) beside a script lesson's
+			// characters; glosses read this session are not asked for again.
+			const all = units.flatMap((u) => u.words);
+			const extra = lesson.kind === 'words' ? lesson.words.map((k) => all.find((w) => w.key === k)).filter((w) => w !== undefined) : [];
+			[info, characters] = await Promise.all([
+				loadWordInfo([...unit.words, ...extra], undefined, undefined, glosses),
+				lesson.kind === 'script' ? loadCharacterInfo(course.language, lesson.characters) : characters
+			]);
 			const flow = buildLessonFlow({ course, info, met, voice, seed, characters, unit: unit.id, lesson })!;
 			// Nothing to practise (a unit without words, a voice gone since): never an empty lesson (#488).
 			if (flow.steps.length === 0) return void (await moveOn());
@@ -342,8 +352,12 @@
 
 	<div class="stage">
 		{#if status === 'loading'}
-			<h1 tabindex="-1">{t('features.courses.title')}</h1>
-			<p role="status">{t('common.loading')}</p>
+			<!-- Loading (#403 States): the lesson's shape in grey lines, announced once; shown after a short delay so a
+			     fast load does not flash. Close stays usable above. -->
+			<h1 class="visually-hidden" tabindex="-1">{t('features.courses.title')}</h1>
+			<div class="loading">
+				<Skeleton shape="rows" count={4} label={t('common.loading')} />
+			</div>
 		{:else if status === 'error'}
 			<h1 tabindex="-1">{t('features.courses.title')}</h1>
 			<p class="error" role="alert">{t('courses.roadmap.loadFailed')}</p>
@@ -470,6 +484,17 @@
 
 	.stage :global(h1:focus) {
 		outline: none;
+	}
+
+	/* Not drawn for the first moment (an instant step, not motion): a fast load shows no flash of grey lines. */
+	.loading {
+		animation: appear 0s linear 200ms both;
+	}
+
+	@keyframes appear {
+		from {
+			opacity: 0;
+		}
 	}
 
 	.stage p {
