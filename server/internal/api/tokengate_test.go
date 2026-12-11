@@ -343,6 +343,11 @@ var v1TokenRoutes = map[string]tokenRule{
 	// in, but instance-wide and not personal; a read token of any
 	// workspace may read it. The slices (/fonts/{file}) take no token.
 	"GET /api/fonts": tokReadGlobal,
+	// The natural voice (docs/contracts/speech/api.json, plan D3: "signed in,
+	// read tokens allowed"): its status and the shared clip cache hold no
+	// per-workspace data. POST /api/speech refuses every token.
+	"GET /api/speech":              tokReadGlobal,
+	"GET /api/speech/clips/{file}": tokReadGlobal,
 
 	"GET /api/workspaces":                      tokReadAny,
 	"GET /api/sync/pull":                       tokReadAny,
@@ -551,7 +556,7 @@ func TestTokenHandlersRefuseTokenPrincipals(t *testing.T) {
 	s, _, _, _ := newGateServer(t)
 	p := &auth.Principal{User: model.User{ID: 1, Username: "gate-user"}, Level: auth.LevelFull, TokenID: 7, TokenScope: "write"}
 	for name, h := range map[string]http.HandlerFunc{
-		"list": s.handleListTokens, "create": s.handleCreateToken, "revoke": s.handleRevokeToken, "revokeAll": s.handleRevokeAllTokens,
+		"list": s.authArea.handleListTokens, "create": s.authArea.handleCreateToken, "revoke": s.authArea.handleRevokeToken, "revokeAll": s.authArea.handleRevokeAllTokens,
 	} {
 		r := httptest.NewRequest("POST", "/", strings.NewReader(`{"name":"n","scope":"write","expiresInDays":1,"currentPassword":"x"}`))
 		r = r.WithContext(context.WithValue(r.Context(), gatePrincipalKey{}, p))

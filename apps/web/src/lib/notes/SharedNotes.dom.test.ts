@@ -16,6 +16,7 @@ vi.mock('./store', async (orig) => {
 	return { ...real, loadNote: vi.fn(), saveNote: vi.fn() };
 });
 
+import { ApiError } from '#lib/api/client.ts';
 import * as api from '#lib/api/sharedNotes.ts';
 import * as groups from '#lib/api/groups.ts';
 import { loadNote, saveNote } from './store';
@@ -121,6 +122,32 @@ describe('SharedNotes', () => {
 		await fireEvent.click(within(li).getByRole('button', { name: 'Withdraw' }));
 		await waitFor(() => expect(screen.queryByText('my own')).toBeNull());
 		expect(api.withdrawSharedNote).toHaveBeenCalledWith(13);
+	});
+});
+
+describe('SharedNotes when the server cannot be reached (#455)', () => {
+	it('says calmly that shared mnemonics need a connection: no error, no retry, no Share', async () => {
+		vi.mocked(api.loadSharedNotes).mockRejectedValue(new TypeError('Failed to fetch'));
+		render(SharedNotes, { entryId: 5, entryLanguage: 'zh', workspaceId: 3 });
+		expect(await screen.findByText('Shared mnemonics need a connection.')).toBeTruthy();
+		expect(screen.queryByText('The shared mnemonics could not be loaded.')).toBeNull();
+		expect(screen.queryByRole('alert')).toBeNull();
+		expect(screen.queryByRole('button')).toBeNull();
+	});
+
+	it('back online the mnemonics load', async () => {
+		vi.mocked(api.loadSharedNotes).mockRejectedValueOnce(new ApiError(504, 'timeout')).mockResolvedValueOnce([named]);
+		render(SharedNotes, { entryId: 5, entryLanguage: 'zh', workspaceId: 3 });
+		await screen.findByText('Shared mnemonics need a connection.');
+		window.dispatchEvent(new Event('online'));
+		expect(await screen.findByText('Frau <b>und</b> Kind')).toBeTruthy();
+	});
+
+	it('keeps the error with Try again for a server error while online', async () => {
+		vi.mocked(api.loadSharedNotes).mockRejectedValue(new ApiError(500, 'boom'));
+		render(SharedNotes, { entryId: 5, entryLanguage: 'zh', workspaceId: 3 });
+		expect(await screen.findByRole('button', { name: 'Try again' })).toBeTruthy();
+		expect(screen.getByText('The shared mnemonics could not be loaded.')).toBeTruthy();
 	});
 });
 

@@ -61,6 +61,7 @@ This wiki has five parts. Pick the one that matches why you are here.
 ## Developing
 
 - [Development](Development): running from a checkout, the gates, how the build fits together.
+- [Architecture overview](Architecture-overview): how the server, the web app, sync, packs, the Android shell and the add-on fit together, with links to the records and contracts.
 - [Project layout](Project-layout): what lives where in the repository.
 - [Database schema](Database-schema): every table, column, key, index and trigger after all migrations; generated from the code.
 - [Translating qinqin](Translating-qinqin): the interface catalogue and how a language is added.

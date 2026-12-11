@@ -1,6 +1,6 @@
-// Where the review outbox keeps its items (docs/contracts/pwa/outbox-v3.json).
+// Where the review outbox keeps its items (docs/contracts/pwa/outbox-v3.json, v4: outbox-v4.json).
 //
-// IndexedDB, one record per review keyed by the event id, so that (1) an item
+// IndexedDB, one record per item: a review under its event id, a queued card write (#455) under its row key, so that (1) an item
 // is committed to disk when `put` resolves (`durability: 'strict'`; the old
 // localStorage copy was flushed by Chromium late, and a force-stop within
 // seconds of a grade lost reviews the UI had shown as saved) and (2) two tabs
@@ -15,13 +15,16 @@
 // durable. Nothing here ever rejects: a store that cannot persist keeps the
 // mirror and says so through `kind`.
 
-import type { OutboxItem } from './outbox';
+import { byQueue, itemKey, type OutboxItem, type QueuedRow } from './outbox';
+import { STUDY_COLLECTIONS } from './rows';
 import type { StudyEventBody } from '#lib/api/types.ts';
 
 /** The pre-v3 queue: a JSON array in localStorage. Migrated once, then removed. */
 export const OUTBOX_KEY_V2 = 'qinqin.study.pending.v2';
 export const OUTBOX_DB = 'qinqin-outbox';
 const OUTBOX_STORE = 'items';
+/** Version 1 (v3): keyPath 'event.id'. Version 2 (v4): out-of-line keys (an event id or a row key). */
+export const OUTBOX_DB_VERSION = 2;
 
 export type OutboxStoreKind = 'indexedDB' | 'localStorage';
 
@@ -31,9 +34,9 @@ export interface OutboxStore {
 	items(): readonly OutboxItem[];
 	/** Re-reads the persistent copy into the mirror (another tab's changes; the first call also migrates v2). */
 	load(): Promise<void>;
-	/** Adds or replaces the item by its event id; resolves once it is committed (or cannot be). */
+	/** Adds or replaces the item by its key (itemKey); resolves once it is committed (or cannot be). */
 	put(item: OutboxItem): Promise<void>;
-	/** Removes the items with these event ids. */
+	/** Removes the items with these keys (event ids, row keys). */
 	remove(ids: readonly string[]): Promise<void>;
 }
 
@@ -54,20 +57,29 @@ function isEventBody(value: unknown): value is StudyEventBody {
 	);
 }
 
+function isQueuedRow(value: unknown): value is QueuedRow {
+	if (typeof value !== 'object' || value === null) return false;
+	const row = value as Record<string, unknown>;
+	return (
+		typeof row.key === 'string' &&
+		typeof row.workspaceId === 'number' &&
+		(STUDY_COLLECTIONS as readonly unknown[]).includes(row.collection) &&
+		(row.mode === 'add' || row.mode === 'edit') &&
+		typeof row.body === 'object' &&
+		row.body !== null &&
+		typeof row.stamp === 'string' &&
+		(row.knownAt === undefined || typeof row.knownAt === 'string')
+	);
+}
+
 export function isOutboxItem(value: unknown): value is OutboxItem {
 	if (typeof value !== 'object' || value === null) return false;
 	const item = value as Record<string, unknown>;
 	return (
 		(item.userId === null || typeof item.userId === 'number') &&
 		typeof item.queuedAt === 'string' &&
-		isEventBody(item.event)
+		(isEventBody(item.event) || isQueuedRow(item.row))
 	);
-}
-
-/** Queue order: by queue time, then event id (a ULID: a replacement sorts above its target). */
-function byQueue(a: OutboxItem, b: OutboxItem): number {
-	if (a.queuedAt !== b.queuedAt) return a.queuedAt < b.queuedAt ? -1 : 1;
-	return a.event.id < b.event.id ? -1 : a.event.id > b.event.id ? 1 : 0;
 }
 
 function sorted(items: Iterable<OutboxItem>): OutboxItem[] {
@@ -87,8 +99,8 @@ class LocalStore implements OutboxStore {
 	/** Adds the items whose event ids the queue does not hold yet. */
 	adopt(items: readonly OutboxItem[]): void {
 		const all = [...this.items()];
-		const known = new Set(all.map((item) => item.event.id));
-		const fresh = items.filter((item) => !known.has(item.event.id));
+		const known = new Set(all.map(itemKey));
+		const fresh = items.filter((item) => !known.has(itemKey(item)));
 		if (fresh.length > 0) this.#write([...all, ...fresh]);
 	}
 
@@ -104,7 +116,7 @@ class LocalStore implements OutboxStore {
 
 	put(item: OutboxItem): Promise<void> {
 		const all = [...this.items()];
-		const at = all.findIndex((existing) => existing.event.id === item.event.id);
+		const at = all.findIndex((existing) => itemKey(existing) === itemKey(item));
 		if (at >= 0) all[at] = item;
 		else all.push(item);
 		this.#write(all);
@@ -114,7 +126,7 @@ class LocalStore implements OutboxStore {
 	remove(ids: readonly string[]): Promise<void> {
 		const drop = new Set(ids);
 		const all = this.items();
-		const kept = all.filter((item) => !drop.has(item.event.id));
+		const kept = all.filter((item) => !drop.has(itemKey(item)));
 		if (kept.length !== all.length) this.#write(kept);
 		return Promise.resolve();
 	}
@@ -164,10 +176,23 @@ function committed(tx: IDBTransaction): Promise<void> {
 
 function open(factory: IDBFactory): Promise<IDBDatabase> {
 	return new Promise((resolve, reject) => {
-		const req = factory.open(OUTBOX_DB, 1);
-		req.onupgradeneeded = () => {
-			// Keyed by the event id: the server's idempotency key is the record's key.
-			req.result.createObjectStore(OUTBOX_STORE, { keyPath: 'event.id' });
+		const req = factory.open(OUTBOX_DB, OUTBOX_DB_VERSION);
+		req.onupgradeneeded = (e) => {
+			const db = req.result;
+			// v4: out-of-line keys, an event id (the server's idempotency key) or a row key.
+			if (e.oldVersion < 1 || !db.objectStoreNames.contains(OUTBOX_STORE)) {
+				db.createObjectStore(OUTBOX_STORE);
+				return;
+			}
+			// v3 -> v4: the records move into a store with out-of-line keys under their event ids, in the upgrade's
+			// own transaction (all or nothing).
+			const tx = req.transaction!;
+			const read = tx.objectStore(OUTBOX_STORE).getAll();
+			read.onsuccess = () => {
+				db.deleteObjectStore(OUTBOX_STORE);
+				const store = db.createObjectStore(OUTBOX_STORE);
+				for (const value of read.result as unknown[]) if (isOutboxItem(value)) store.put(value, itemKey(value));
+			};
 		};
 		req.onsuccess = () => resolve(req.result);
 		req.onerror = () => reject(req.error ?? new Error('indexedDB open failed'));
@@ -209,7 +234,7 @@ class IdbStore implements OutboxStore {
 			}
 			const read = await request(db.transaction(OUTBOX_STORE).objectStore(OUTBOX_STORE).getAll());
 			const next = new Map<string, OutboxItem>();
-			for (const value of read as unknown[]) if (isOutboxItem(value)) next.set(value.event.id, value);
+			for (const value of read as unknown[]) if (isOutboxItem(value)) next.set(itemKey(value), value);
 			for (const [id, change] of this.#inFlight) {
 				if (change.item === null) next.delete(id);
 				else next.set(id, change.item);
@@ -222,7 +247,8 @@ class IdbStore implements OutboxStore {
 
 	put(item: OutboxItem): Promise<void> {
 		if (this.#fallback !== null) return this.#fallback.put(item);
-		return this.#change(item.event.id, item, (store) => void store.put(item));
+		const key = itemKey(item);
+		return this.#change(key, item, (store) => void store.put(item, key));
 	}
 
 	async remove(ids: readonly string[]): Promise<void> {
@@ -275,8 +301,8 @@ class IdbStore implements OutboxStore {
 			const store = tx.objectStore(OUTBOX_STORE);
 			for (const item of old) {
 				// An id already in the store is the newer copy.
-				const existing = await request(store.getKey(item.event.id));
-				if (existing === undefined) store.put(item);
+				const existing = await request(store.getKey(itemKey(item)));
+				if (existing === undefined) store.put(item, itemKey(item));
 			}
 			await committed(tx);
 		}

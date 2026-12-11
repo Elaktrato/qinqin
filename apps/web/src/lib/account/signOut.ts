@@ -17,13 +17,17 @@ export async function requestSignOut(app: AppContext): Promise<void> {
 		app.auth.logout();
 		return;
 	}
-	const { decision, count } = await decideLogout({
+	const { decision, count, kinds } = await decideLogout({
 		pending: () => session.outbox.pendingCount(id),
+		kinds: () => session.outbox.pendingKinds(id),
 		flush: () => session.outbox.flush()
 	});
 	if (app.session !== session || !session.alive) return;
 	if (decision === 'signout') app.auth.logout();
-	else app.logoutPrompt = count;
+	else {
+		app.logoutKinds = kinds;
+		app.logoutPrompt = count;
+	}
 }
 
 /**
@@ -36,10 +40,12 @@ export function signOutAndDelete(app: AppContext): void {
 	const id = session?.alive && app.logoutPrompt !== null ? session.user : null;
 	if (session !== null && id !== null) session.outbox.clearPending(id);
 	app.logoutPrompt = null;
+	app.logoutKinds = null;
 	app.auth.logout();
 }
 
 /** The dialog's "Stay signed in" (also Escape). */
 export function staySignedIn(app: AppContext): void {
 	app.logoutPrompt = null;
+	app.logoutKinds = null;
 }

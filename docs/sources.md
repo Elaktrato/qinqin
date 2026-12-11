@@ -42,9 +42,9 @@ seeds offline (`qinqin seed`):
 | **JMdict** (`jmdict`) | Japanese–English words and meanings; its priority and usually-kana tags rank homophones in the Reader | CC BY-SA 4.0 (EDRDG) | https://www.edrdg.org/ |
 | **Jiten frequency list** (`jiten-frequency`) | Japanese word frequency ranks that order lookup results | CC BY-SA 4.0 (Jitensoft) | https://jiten.moe/frequency-dictionaries |
 | **Jōyō kanji by school grade** (`joyo-grades`), derived from KANJIDIC2 | The 2,136 jōyō kanji by school grade (Grade 1–6, Secondary) | CC BY-SA 4.0 (EDRDG) | https://www.edrdg.org/wiki/index.php/KANJIDIC_Project |
-| **JLPT kanji (approximate)** (`jlpt-kanji`), Jonathan Waller's levels via OpenJLPT, gaps filled from KANJIDIC2 | Kanji by approximate JLPT level N5–N1 | CC BY-SA 4.0 (OpenJLPT, EDRDG); Waller's levels CC BY (credit tanos.co.uk) | https://www.tanos.co.uk/jlpt/, https://github.com/evanclan/OpenJLPT |
-| **JLPT words (approximate)** (`jlpt-words`), Jonathan Waller's levels via OpenJLPT, a reviewed core list, and qinqin's estimate (Jiten ranks, JMdict, `jlpt-kanji`) for the rest | 9,997 words by approximate JLPT level ≈ N5–≈ N1 (no official list since 2010) | CC BY-SA 4.0 (adapts OpenJLPT, the Jiten ranks and JMdict; Waller's levels CC BY, credit tanos.co.uk; the core list CC BY 4.0, qinqin contributors) | https://www.tanos.co.uk/jlpt/, https://github.com/evanclan/OpenJLPT, `scripts/prepare-jlpt-words.mjs` |
-| **Short meanings (JLPT words, Waller via OpenJLPT)** (`ja-glosses-openjlpt`), a short-meanings dictionary | Waller's short English meanings of 7,811 JLPT words, shown first on Japanese cards and in the lookup popup (JMdict in full on the entry page) | CC BY-SA 4.0 (OpenJLPT); Waller's glosses CC BY (credit tanos.co.uk), some repaired from JMdict (EDRDG, CC BY-SA 4.0) | https://www.tanos.co.uk/jlpt/, https://github.com/evanclan/OpenJLPT |
+| **JLPT kanji (approximate)** (`jlpt-kanji`), Jonathan Waller's levels via OpenJLPT, gaps filled from KANJIDIC2 | Kanji by approximate JLPT level N5–N1 | CC BY-SA 4.0 (OpenJLPT, EDRDG); Waller's levels CC BY (credit tanos.co.uk) | https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, https://github.com/evanclan/OpenJLPT |
+| **JLPT words (approximate)** (`jlpt-words`), Jonathan Waller's levels via OpenJLPT, a reviewed core list, and qinqin's estimate (Jiten ranks, JMdict, `jlpt-kanji`) for the rest | 9,997 words by approximate JLPT level ≈ N5–≈ N1 (no official list since 2010) | CC BY-SA 4.0 (adapts OpenJLPT, the Jiten ranks and JMdict; Waller's levels CC BY, credit tanos.co.uk; the core list CC BY 4.0, qinqin contributors) | https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, https://github.com/evanclan/OpenJLPT, `scripts/prepare-jlpt-words.mjs` |
+| **Short meanings (JLPT words, Waller via OpenJLPT)** (`ja-glosses-openjlpt`), a short-meanings dictionary | Waller's short English meanings of 7,811 JLPT words, shown first on Japanese cards and in the lookup popup (JMdict in full on the entry page) | CC BY-SA 4.0 (OpenJLPT); Waller's glosses CC BY (credit tanos.co.uk), some repaired from JMdict (EDRDG, CC BY-SA 4.0) | https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, https://github.com/evanclan/OpenJLPT |
 | **Word example sentences (OpenJLPT, Tatoeba)** (`ja-sentences-openjlpt`) | 13,714 Tatoeba sentences, up to two per JLPT word, each credited with its Tatoeba id; furigana readings from OpenJLPT where it gives them | CC BY-SA 4.0 (OpenJLPT: the choice and the furigana); the sentences CC BY 2.0 FR (Tatoeba) | https://github.com/evanclan/OpenJLPT, https://tatoeba.org |
 | **KanjiVG components** (`kanjivg-components`), derived from KanjiVG r20260714 | The parts each kanji is drawn from (6,312 kanji), for the radical and part lookup | CC BY-SA 3.0 (© Ulrich Apel); the derived index under the same licence | https://kanjivg.tagaini.net |
 | **UniDic accent types** (`unidic-pitch`), extracted from UniDic 2.1.2 | Japanese pitch accents (the downstep of 213,356 written forms and readings) for the entry page and cards | BSD 3-clause (© The UniDic Consortium; UniDic is offered under GPL, LGPL or BSD) | https://clrd.ninjal.ac.jp/unidic/, `scripts/fetch-unidic-pitch.sh` |
@@ -635,7 +635,8 @@ byte.
   as a source. Wikipedia's tables (CC BY-SA 4.0) were not used: editor-compiled
   and redundant with KANJIDIC2.
 - **Jonathan Waller's JLPT lists** (the levels of `jlpt-kanji` and `jlpt-words`): Jonathan Waller's JLPT
-  Resources, https://www.tanos.co.uk/jlpt/, the community N5–N1 lists most learning tools use. The site's
+  Resources, the community N5–N1 lists most learning tools use (the site has been offline since December 2026; the
+  link is the Wayback snapshot of 2025-11-14, https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/). The site's
   licence statement, quoted by the owner from the Wayback Machine snapshot of 2025-11-14,
   https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/ :
 
@@ -923,7 +924,7 @@ day are marked unverified):
 | **eSpeak NG** (engine GPL-3.0+) | Output not addressed by the project; poor Mandarin/Japanese quality. | **REJECT** for packs (quality) |
 | **Piper** voices: zh_CN-huayan (dataset licence "unknown" in MODEL_CARD), ja_JP-hi_fi_captain ("by-nc-sa/4.0") | huggingface.co/rhasspy/piper-voices MODEL_CARDs. | **REJECT** |
 | **Coqui XTTS-v2** | "Coqui Public Model License" (non-commercial). | **REJECT** |
-| **Kokoro-82M** | "Apache-licensed model"; trained partly on synthetic audio from closed TTS providers; Mandarin voices graded D, Japanese C. | **REJECT** for v1 (quality, provenance caveat) |
+| **Kokoro-82M** (v1.0 for ja, v1.1-zh for zh; ONNX by onnx-community) | Both model cards: `license: apache-2.0`; the v1.0 card credits CC BY audio (Koniwa, SIWIS) and names synthetic audio from closed TTS models in its training data. Mandarin voices were graded D and Japanese C here before; the owner accepts them for a model to compare against. | **USE** (owner decisions 2026-12-09, synthesized on the server): the optional speech packs `kokoro-ja` and `kokoro-zh`, fetched by the server when an administrator installs them, never bundled; see "Speech packs (natural voice)" |
 | Browser / OS speech (Web Speech API, Android TextToSpeech) | Nothing is distributed: the user's own device voices speak at runtime. | **USE** as fallback |
 
 ### Kanji alive (`kanjialive-audio`)
@@ -1006,6 +1007,97 @@ under any reading), and a recording whose title contains digits or Latin letters
 is skipped, because it does not say the bare word. Several of these files carry
 a note that the speaker is not a native Mandarin speaker; the credit shows the
 Commons description, not a quality judgement.
+
+## Speech packs (natural voice)
+
+The natural voice is speech the qinqin server makes itself, so a browser that cannot record the device voice still
+gets a model to compare with (Say it), and play buttons can use one voice on every device. The browser only fetches an
+ordinary WAV file from its own server; no engine runs in the browser and the Content-Security-Policy is unchanged. Owner
+decisions of 2026-12-09: the int8 models for both languages, the engine on the server, the voice on every play button,
+and the order clip → AI voice → natural voice → device voice on every platform (Android included). The plan with every
+decision is `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`; the architecture record is
+`docs/architecture/0012-server-speech-engine.md`.
+
+Nothing here is committed or baked into the Docker image. An administrator installs a pack from Server admin → Packs →
+Available to install (or `qinqin packs fetch <id>` on a machine with internet, then `qinqin seed --packs`), and the
+server downloads exactly the pinned files below, checks each one's size and SHA-256 while it streams, and refuses the
+whole install on any mismatch. The pins live in `server/internal/fetchpack/recipes.json` (embedded in the binary);
+`scripts/check-sources.mjs` (rule k) checks that this section names each pack, its licence and its pinned commits.
+
+- **Kokoro Japanese voice** (`kokoro-ja`, version `1.0-1939ad2a`, licence as stated: Apache-2.0 AND BSD-3-Clause):
+  - Kokoro-82M v1.0 by hexgrad, in the ONNX conversion by onnx-community: `onnx-community/Kokoro-82M-v1.0-ONNX` at
+    commit `1939ad2a8e416c0acfeecc08a694d14ef25f2231`: `onnx/model_quantized.onnx` (int8, 92,361,116 bytes), the
+    voices `voices/jf_alpha.bin` (female) and `voices/jm_kumo.bin` (male), 522,240 bytes each, and `tokenizer.json`
+    (3,497 bytes). Apache-2.0.
+  - The Japanese reading dictionary: naist-jdic (Nara Institute of Science and Technology) in jpreprocess's build,
+    the release asset `naist-jdic-jpreprocess.tar.gz` of jpreprocess `v0.17.0` (16,484,063 bytes); the server extracts
+    only its nine dictionary files (44,450,262 bytes), each pinned. BSD-3-Clause style (the dictionary's copyright
+    notice; jpreprocess itself is BSD-3-Clause).
+  - Licence files in the installed pack: `LICENSE` (Apache-2.0), `LICENSE-jpreprocess.txt`, `NOTICE-naist-jdic.txt`
+    and `ATTRIBUTION.md`, all embedded in the server from `server/internal/fetchpack/licences/`.
+  - About 138 MB on the server's disk.
+- **Kokoro Chinese voice** (`kokoro-zh`, version `1.1-zh-6cc0f0d2`, licence as stated: Apache-2.0):
+  - Kokoro-82M v1.1-zh by hexgrad, in the ONNX conversion by onnx-community: `onnx-community/Kokoro-82M-v1.1-zh-ONNX`
+    at commit `6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3`: `onnx/model_quantized.onnx` (int8, 127,356,597 bytes), the
+    voices `voices/zf_001.bin` (female) and `voices/zm_010.bin` (male), 522,240 bytes each, and `tokenizer.json`
+    (4,944 bytes). Apache-2.0.
+  - Licence files in the installed pack: `LICENSE` (Apache-2.0) and `ATTRIBUTION.md`.
+  - About 128 MB on the server's disk.
+
+**Licence evidence.** The onnx-community conversions at the pinned commits state only `license: apache-2.0`. The
+credits are on hexgrad's own model cards, read on 2026-12-09 at
+[`hexgrad/Kokoro-82M` commit `f3ff3571791e39611d31c381e3a41a3af07b4987`](https://huggingface.co/hexgrad/Kokoro-82M/blob/f3ff3571791e39611d31c381e3a41a3af07b4987/README.md)
+and
+[`hexgrad/Kokoro-82M-v1.1-zh` commit `01e7505bd6a7a2ac4975463114c3a7650a9f7218`](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh/blob/01e7505bd6a7a2ac4975463114c3a7650a9f7218/README.md)
+(both `license: apache-2.0`). `server/internal/fetchpack/licences/KOKORO-ATTRIBUTION.md`, copied into each pack as
+`ATTRIBUTION.md`, quotes them verbatim:
+
+- **CC BY training data (v1.0, `kokoro-ja`).** "The following CC BY audio was part of the dataset used to train
+  Kokoro v1.0": [Koniwa](https://github.com/koniwa/koniwa) `tnc` (CC BY 3.0) and
+  [SIWIS](https://datashare.ed.ac.uk/handle/10283/2353) (CC BY 4.0). They are credited in the pack's `ATTRIBUTION.md`
+  and on the Sources page.
+- **The Chinese data (v1.1-zh, `kokoro-zh`).** "The Chinese data was freely and permissively granted to us by
+  LongMaoData, a professional dataset company." Credited in the pack's attribution and on the Sources page.
+- **Synthetic training audio (caveat).** The v1.0 card lists "Synthetic audio generated by closed TTS models from
+  large providers" among its training data, and the v1.1-zh card says "some crowdsourced synthetic English data also
+  entered the training mix". This is a note on provenance, not a licence term on users of the model; the owner
+  accepted it on 2026-12-09, and it is stated here rather than hidden.
+
+**The code that runs the packs** (in every server binary or in the image's speech engine; see `LICENSING.md`):
+
+- **Speech front ends** (`server/internal/speech/frontend/`, Go): a port of
+  [misaki](https://github.com/hexgrad/misaki) (hexgrad, Apache-2.0) at commit
+  `d67010ea49951087bd93e86a24f48f877edb2425`: its Japanese path, adapted from cutlet (MIT, Paul O'Leary McCann), and
+  its Chinese `ZH_MAP` and initial/final rules, adapted from PaddleSpeech (Apache-2.0). The folder stays Apache-2.0
+  (except qinqin's own `sandhi.go`), with `LICENSE-misaki`, `LICENSE-cutlet` and `NOTICE`.
+- **The speech engine** (`speech-engine/`, the `qinqin-speech` sidecar, MIT): jpreprocess 0.17.0 (BSD-3-Clause) and
+  `ort` 2.0.0-rc.15 (MIT OR Apache-2.0, built without `download-binaries`, so nothing is downloaded at build time),
+  with the other crates listed in `speech-engine/THIRD-PARTY.md`.
+- **Alpine 3.25 packages in the image** (`WITH_SPEECH=1`, the default): `onnxruntime` 1.30.0 (ONNX Runtime, MIT)
+  and its run-time libraries: `abseil-cpp` 20260817.0 (Apache-2.0), `protobuf` 31.1 (BSD-3-Clause; `libprotobuf`
+  contains utf8_range, MIT, Yibo Cai and Google) and `re2` 2025.11.05 (BSD-3-Clause); libgcc, libstdc++ and icu are in
+  the image already through Tesseract. Alpine's packages install no licence files, so the texts are committed in
+  `speech-engine/licences/alpine/` and copied to `/usr/share/licenses/qinqin-speech/` in the image, with
+  `protoc --notices` as `alpine/protobuf-NOTICES.txt`.
+
+**Left out on purpose:**
+
+- misaki's `ja_words.txt` (word spacing only; its provenance is not stated);
+- pypinyin's and phrase-pinyin-data's phrase tables (MIT on the repository, but scraped from zdic.net and taken from
+  CC-CEDICT) and sherpa-onnx's `lexicon-zh.txt` (provenance unknown). Chinese readings come from the card's pinyin or
+  from the server's installed dictionaries; no new pinyin data is added.
+
+**Considered and not taken:**
+
+- **sherpa-onnx's `kokoro-int8-multi-lang-v1_1` repack**: its tarball carries GPL espeak-ng-data and the unknown
+  `lexicon-zh.txt`, and it is a repack; the official onnx-community conversion is fetched instead, with the voices as
+  separate files.
+- **An engine in the browser** (revision 1 of the plan: onnxruntime-web with a download on each device): it needs
+  `'wasm-unsafe-eval'` in the Content-Security-Policy, so the owner chose the server (2026-12-09).
+- **Supertonic**: its model licence is OpenRAIL-M, a licence with use restrictions, not an open licence the project
+  accepts.
+- **A Spanish natural voice**: every Spanish grapheme-to-phoneme front end available is GPL espeak-ng, so Spanish stays
+  on the device voice.
 
 ## Local-only data
 

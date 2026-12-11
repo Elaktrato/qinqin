@@ -394,13 +394,18 @@ func TestBearerSessionMovesToTheCookie(t *testing.T) {
 	if len(cs) != 1 || cs[0].Value+moved["session"].(string) == old || len(cs[0].Value) != auth.SessionHalf || !cs[0].HttpOnly {
 		t.Fatalf("cookie %v body %v", cs, moved)
 	}
-	if rec := w.call("GET", "/api/auth/me", "", bearer(old)); rec.Code != 401 {
-		t.Errorf("the old bearer still works: %d", rec.Code)
+	// The old bearer works until the cookie's first use (retire on first use: a lost answer must not sign out),
+	// then never again.
+	if rec := w.call("GET", "/api/auth/me", "", bearer(old)); rec.Code != 200 {
+		t.Errorf("the old bearer before the cookie's first use = %d, want 200", rec.Code)
 	}
 	if rec := w.call("GET", "/api/auth/me", "", withCookie(cs[0], moved["session"].(string))); rec.Code != 200 {
 		t.Errorf("the cookie = %d", rec.Code)
 	}
-	// The same token cannot move twice (a second tab): 401.
+	if rec := w.call("GET", "/api/auth/me", "", bearer(old)); rec.Code != 401 {
+		t.Errorf("the old bearer still works after the cookie's first use: %d", rec.Code)
+	}
+	// The retired token cannot move again (a copied token): 401.
 	if rec := w.call("POST", "/api/auth/session/cookie", "{}", func(r *http.Request) { bearer(old)(r); r.Header.Set(csrfHeader, "-") }); rec.Code != 401 {
 		t.Errorf("second move = %d, want 401", rec.Code)
 	}

@@ -12,7 +12,6 @@ describe('what a lesson holds, for its start page (#360, LessonStart)', () => {
 			q('1'),
 			{ kind: 'say', word: 'a' },
 			q('2'),
-			{ kind: 'note', note: 'noVoice' },
 			{ kind: 'reading' }
 		];
 		expect(lessonParts(steps)).toEqual([

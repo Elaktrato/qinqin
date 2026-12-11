@@ -1,6 +1,8 @@
 # runtime data (SQLite database, installed packs)
 /data/
 /server/data/
+/server/qinqin
+/server/cmd/qinqin/qinqin
 
 # local-only seed packs (unclear licences; never committed)
 /plugins/data-local/
@@ -14,6 +16,10 @@
 /plugins/upstream/
 # font packs built by scripts/prepare-font-pack.mjs (large; never committed)
 /plugins/data-fonts/
+# speech packs (Kokoro models, voices, the naist-jdic dictionary) fetched for local testing, and the speech engine's
+# build output (large; never committed)
+/plugins/data-speech/
+/speech-engine/target/
 # build-time tools of scripts/prepare-font-pack.mjs
 /scripts/fonts/node_modules/
 

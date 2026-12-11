@@ -30,23 +30,23 @@ func GatedRoutes() map[string]string {
 	return out
 }
 
-func WithClock(c func() time.Time) Option { return func(s *server) { s.clock = c } }
+func WithClock(c func() time.Time) Option { return func(s *server) { s.test.clock = c } }
 
-func WithImportDone(ch chan string) Option { return func(s *server) { s.importDone = ch } }
+func WithImportDone(ch chan string) Option { return func(s *server) { s.test.importDone = ch } }
 
 // WithStorageDone receives once per finished storage scan.
-func WithStorageDone(ch chan struct{}) Option { return func(s *server) { s.storage.done = ch } }
+func WithStorageDone(ch chan struct{}) Option { return func(s *server) { s.test.storageDone = ch } }
 
 func WithPackLock(lock, unlock *func()) Option {
 	return func(s *server) {
-		*lock = s.packMu.Lock
-		*unlock = s.packMu.Unlock
+		*lock = s.dictArea.packMu.Lock
+		*unlock = s.dictArea.packMu.Unlock
 	}
 }
 
 // WithImporter replaces packs.Import in background import jobs.
 func WithImporter(f func(context.Context, *sql.DB, pack.Pack) (string, error)) Option {
-	return func(s *server) { s.importPack = f }
+	return func(s *server) { s.test.importPack = f }
 }
 
 // AuthHooks replaces the password-hashing entry points of the auth
@@ -83,32 +83,32 @@ func WithLimiterProbe(probe *func(name, key string) (bool, time.Duration)) Optio
 }
 
 // WithRestoreCap lowers the restore upload cap.
-func WithRestoreCap(n int64) Option { return func(s *server) { s.restoreCap = n } }
+func WithRestoreCap(n int64) Option { return func(s *server) { s.test.restoreCap = n } }
 
 // WithStageDone receives a user id whenever a restore stage finishes validating or restoring.
-func WithStageDone(ch chan int64) Option { return func(s *server) { s.stageDone = ch } }
+func WithStageDone(ch chan int64) Option { return func(s *server) { s.test.stageDone = ch } }
 
 // WithExportCap lowers the largest export this server will produce.
-func WithExportCap(n int64) Option { return func(s *server) { s.exportCap = n } }
+func WithExportCap(n int64) Option { return func(s *server) { s.test.exportCap = n } }
 
 // WithEventStream replaces events.StreamSince in the legacy GET /api/events.
 func WithEventStream(f func(ctx context.Context, w io.Writer, db *sql.DB, user int64, since time.Time, ws *int64) error) Option {
-	return func(s *server) { s.streamEvents = f }
+	return func(s *server) { s.test.streamEvents = f }
 }
 
 // WithSegmentHook runs hook inside every POST /api/segment, after its
 // concurrency slot is taken (tests hold requests in flight with it).
-func WithSegmentHook(hook func()) Option { return func(s *server) { s.segmentHook = hook } }
+func WithSegmentHook(hook func()) Option { return func(s *server) { s.test.segmentHook = hook } }
 
 // WithAISlotHook runs hook(kind, phase) inside runAI: "acquired" once the
 // user's AI slot is taken, "releasing" just before it is given back.
 func WithAISlotHook(hook func(kind, phase string)) Option {
-	return func(s *server) { s.aiSlotHook = hook }
+	return func(s *server) { s.test.aiSlotHook = hook }
 }
 
 // WithAvatarHook runs inside POST /api/account/avatar once the picture is
 // decoded, before it is stored (tests).
-func WithAvatarHook(hook func()) Option { return func(s *server) { s.avatarHook = hook } }
+func WithAvatarHook(hook func()) Option { return func(s *server) { s.test.avatarHook = hook } }
 
 // WithPushSender replaces the web push sender (the reminder test route).
 func WithPushSender(sender reminders.PushSender) Option {
@@ -123,11 +123,11 @@ func WithPushSender(sender reminders.PushSender) Option {
 // WithHealthDial replaces the health check's connection to the public
 // address (the post-quantum check, #449).
 func WithHealthDial(dial func(ctx context.Context, network, addr string) (net.Conn, error)) Option {
-	return func(s *server) { s.health.dial = dial }
+	return func(s *server) { s.test.healthDial = dial }
 }
 
 // WithHealthDone receives a repair's name once per finished background repair.
-func WithHealthDone(ch chan string) Option { return func(s *server) { s.health.done = ch } }
+func WithHealthDone(ch chan string) Option { return func(s *server) { s.test.healthDone = ch } }
 
 // PasskeyOriginForTest exposes the public-address check of passkeys (#156).
 func PasskeyOriginForTest(address string) (origin, rpID, reason string) {
@@ -149,9 +149,9 @@ func RoutePatterns(sqlDB *sql.DB) []string {
 func NewWithCeremoniesForTest(sqlDB *sql.DB, dataDir string, opts ...Option) (http.Handler, func(token string) bool) {
 	s := newServer(sqlDB, dataDir, nil, opts...)
 	return s.handler(), func(token string) bool {
-		s.ceremonies.mu.Lock()
-		defer s.ceremonies.mu.Unlock()
-		_, ok := s.ceremonies.m[ceremonyKey(token)]
+		s.authArea.ceremonies.mu.Lock()
+		defer s.authArea.ceremonies.mu.Unlock()
+		_, ok := s.authArea.ceremonies.m[ceremonyKey(token)]
 		return ok
 	}
 }
@@ -208,7 +208,7 @@ func WithSocialTestRoutes() Option {
 			id, ok := groupPathID(w, r, "userId", "person")
 			return u, id, ok
 		}
-		s.testRoutes = append(s.testRoutes,
+		s.test.routes = append(s.test.routes,
 			route{"GET /api/social/test-checked/{userId}", func(w http.ResponseWriter, r *http.Request) {
 				u, id, ok := peer(w, r)
 				if !ok || !s.requireInteract(w, r, u, id) {
@@ -235,7 +235,7 @@ func WithSocialTestRoutes() Option {
 				writeJSON(w, http.StatusOK, map[string]any{"blocked": len(peers)})
 			}, accUser, nil, noTok, ownSelf},
 		)
-		s.testSocial = map[string]bool{
+		s.test.social = map[string]bool{
 			"GET /api/social/test-checked/{userId}": true, "GET /api/social/test-forgot/{userId}": true, "GET /api/social/test-list": true,
 		}
 	}

@@ -46,6 +46,9 @@
 //      attribution.
 //   h. the images packs (#216; only when scripts/images/pins.json exists): each has its committed
 //      mapping, and docs/sources.md names the pack, its pinned version and its licence.
+//   k. the speech packs (the natural voice; only when server/internal/fetchpack/recipes.json exists): the
+//      "## Speech packs" section of docs/sources.md names each recipe's id in backticks, its licence as stated, and
+//      every pinned commit and release tag of its downloads.
 //
 // Exit code 0 when everything agrees, 1 with one message per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -85,8 +88,55 @@ export const FETCHED_PACKS = [
 	'klee-one',
 	'images-openmoji',
 	'images-mulberry',
-	'kanjivg-strokes'
+	'kanjivg-strokes',
+	// The speech packs (the natural voice): the server fetches them from pinned upstream files when an administrator
+	// asks (server/internal/fetchpack/recipes.json, rule k); nothing of them is committed or baked into the image.
+	'kokoro-ja',
+	'kokoro-zh'
 ];
+
+/** Where the server's pinned speech-pack recipes live (rule k). */
+export const SPEECH_RECIPES = 'server/internal/fetchpack/recipes.json';
+
+/**
+ * speechProblems checks rule k: when the recipes exist, docs/sources.md has a "## Speech packs" section that names
+ * each recipe's id (in backticks), its licence as stated, and every pinned commit (`/resolve/<sha>/`) and release tag
+ * (`/releases/download/<tag>/`) of its downloads, so the docs follow the pins.
+ */
+function speechProblems(root, doc) {
+	const file = join(root, SPEECH_RECIPES);
+	if (!existsSync(file)) return [];
+	let recipes;
+	try {
+		recipes = JSON.parse(readFileSync(file, 'utf8')).recipes;
+	} catch (e) {
+		return [`${SPEECH_RECIPES}: not valid JSON (${e.message})`];
+	}
+	if (!Array.isArray(recipes)) return [`${SPEECH_RECIPES}: no recipes list`];
+	const start = doc.search(/^## Speech packs/m);
+	if (start < 0) return ['docs/sources.md: no "## Speech packs" section; add one naming each speech pack, its licence and its pins'];
+	const rest = doc.slice(start + 3);
+	const next = rest.search(/^## /m);
+	const section = next < 0 ? rest : rest.slice(0, next);
+	const problems = [];
+	for (const r of recipes) {
+		const id = typeof r?.id === 'string' ? r.id : '';
+		if (!id) {
+			problems.push(`${SPEECH_RECIPES}: a recipe has no id`);
+			continue;
+		}
+		if (!section.includes('`' + id + '`')) problems.push(`docs/sources.md: the "Speech packs" section does not name the speech pack "${id}" in backticks`);
+		if (typeof r.license === 'string' && !section.includes(r.license)) {
+			problems.push(`docs/sources.md: ${id}: the licence "${r.license}" is not stated in the "Speech packs" section`);
+		}
+		const urls = [...(r.files ?? []), ...(r.archives ?? [])].map((f) => (typeof f?.url === 'string' ? f.url : ''));
+		const commits = new Set(urls.flatMap((u) => [...u.matchAll(/\/resolve\/([0-9a-f]{40})\//g)].map((m) => m[1])));
+		const tags = new Set(urls.flatMap((u) => [...u.matchAll(/\/releases\/download\/([^/]+)\//g)].map((m) => m[1])));
+		for (const c of commits) if (!section.includes(c)) problems.push(`docs/sources.md: ${id}: the pinned commit ${c} is not named in the "Speech packs" section`);
+		for (const tag of tags) if (!section.includes('`' + tag + '`')) problems.push(`docs/sources.md: ${id}: the pinned release tag ${tag} is not named, in backticks, in the "Speech packs" section`);
+	}
+	return problems;
+}
 
 /**
  * The images packs (#216) are built from pinned upstream releases and the committed mappings
@@ -575,6 +625,7 @@ export function checkSources(root) {
 	}
 	problems.push(...embeddedDataProblems(root));
 	problems.push(...imagesProblems(root, doc));
+	problems.push(...speechProblems(root, doc));
 	problems.push(...fontProblems(root, doc));
 	problems.push(...fontPackProblems(root, doc, fonts));
 	problems.push(...namedWithLicence(root, doc, iconFiles(root), 'vendored icon set'));

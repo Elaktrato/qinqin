@@ -18,11 +18,11 @@
 	import { joinSentences } from '#lib/stats/forecast.ts';
 	import type { CardAudio } from '#lib/audio/cue.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
-	import { buildVocabFaces } from './cardView';
+	import { buildVocabFaces, cardDictionaries } from './cardView';
 	import { existingApp } from '#lib/context/context.ts';
-	import { dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
 	import CardGlosses from './CardGlosses.svelte';
 	import type { ListeningSound, NoSound } from './listening';
+	import type { ModelAudio } from '#lib/speaking/modelSource.ts';
 	import AnswerAids from '../face/AnswerAids.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
@@ -48,21 +48,24 @@
 		/** Plays the word (the session's player, so a newer sound stops it); `rate` 0.75 is Slower. */
 		onPlay: (rate?: number) => void;
 		/** The word's audio pack clip, to compare a shadowing take with (Say it, #136). */
-		loadModel?: () => Promise<Blob | null>;
+		loadModel?: () => Promise<ModelAudio | null>;
 		/** Skip for now: the card leaves this session, nothing is recorded, it stays due. */
 		onSkip?: () => void;
 		/** The words that sound the same (GET /api/entries/{id}/homophones); null while unknown or unavailable. */
 		homophones?: Homophone[] | null;
+		/** The card's own workspace (the session's, #503): its dictionary order and hidden dictionaries; absent: the current one. */
+		workspaceId?: number | null;
 	}
 
-	let { item, entry, revealed, onDone, audio, sound, noSound = null, onPlay, loadModel, onSkip, homophones = null }: Props = $props();
+	let { item, entry, revealed, onDone, audio, sound, noSound = null, onPlay, loadModel, onSkip, homophones = null, workspaceId = null }: Props = $props();
 	// Hidden romanisation (#284): the answer's readings and the homophones' readings drop a hidden type.
 	const roman = useRomanisation();
 
 	// A card pinned to a reading (#346) shows only that reading's meanings.
-	// The person's own dictionary names and order on the source line (#397).
+	// The person's own dictionary names and order on the source line (#397), and the dictionaries the card's own
+	// workspace hides or keeps out of lookups left out (#503).
 	const cardSession = existingApp()?.session;
-	const prefs = $derived(dictionaryPrefs(cardSession?.workspaces.current));
+	const prefs = $derived(cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null));
 	const faces = $derived(buildVocabFaces(entry, null, entry.language, item.card?.reading, prefs).back);
 	const hasReadings = $derived(roman.shown(faces.readings).length > 0);
 	const credit = $derived(audio && sound === 'clip' ? creditLine(audio.clips) : '');

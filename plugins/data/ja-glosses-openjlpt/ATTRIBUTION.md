@@ -2,7 +2,7 @@
 
 Short English meanings of the words on Jonathan Waller's JLPT lists, most important first.
 
-- Meanings: Jonathan Waller's JLPT Resources (tanos.co.uk, https://www.tanos.co.uk/jlpt/), CC BY. Waller's site states (snapshot of 2025-11-14,
+- Meanings: Jonathan Waller's JLPT Resources (tanos.co.uk, https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/), CC BY. Waller's site states (snapshot of 2025-11-14,
   https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/): "Everything on this site (that I'm not
   selling), is licenced under Creative Commons "BY". Basically this means... use anything here however you like
   (commercial or non-commercial), but credit my site. (A link would be nice.)"

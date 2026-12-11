@@ -4,7 +4,6 @@
 	// `review`. On its own page (`/grammar/review`) it ends with a summary; inside a study session (`embedded`) it
 	// hands its runs to the session and the session shows the summary.
 	import { t } from '#lib/i18n/index.ts';
-	import { untrack } from 'svelte';
 	import { formatDateTime } from '#lib/i18n/format.ts';
 	import { splitPoint, type GrammarRun } from '#lib/studycore/grammarRuns.ts';
 	import { Button, PageHead, ProgressLine, Section } from '#lib/ui/index.ts';
@@ -26,8 +25,14 @@
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);
 
-	let status = $state<'loading' | 'error' | 'ready'>('loading');
-	let data = $state.raw<ReviewData | null>(null);
+	// The round of the workspace it was loaded for: another workspace is loading until its own round is in. State the
+	// view reads is written by the handlers and the loads' callbacks, never while an effect runs (#490: such a write
+	// re-ran the view's blocks inside Svelte's flush, and a word-order board on its way out threw).
+	let loaded = $state.raw<{ ws: number; data: ReviewData | null } | null>(null);
+	const status = $derived<'loading' | 'error' | 'ready'>(
+		workspace === null || loaded === null || loaded.ws !== workspace.id ? 'loading' : loaded.data === null ? 'error' : 'ready'
+	);
+	const data = $derived(status === 'ready' ? (loaded?.data ?? null) : null);
 	let pointIndex = $state(0);
 	let lesson = $state.raw<DisplayLesson | null>(null);
 	let lessonStatus = $state<'loading' | 'ready' | 'error'>('loading');
@@ -56,16 +61,14 @@
 		const ws = workspace;
 		if (ws === null) return;
 		let cancelled = false;
-		status = 'loading';
 		void loadReview(session, ws).then(
 			(d) => {
 				if (cancelled) return;
-				data = d;
-				pointIndex = 0;
-				status = 'ready';
+				loaded = { ws: ws.id, data: d };
+				toPoint(0);
 			},
 			() => {
-				if (!cancelled) status = 'error';
+				if (!cancelled) loaded = { ws: ws.id, data: null };
 			}
 		);
 		return () => {
@@ -80,15 +83,12 @@
 		const pair = ids;
 		if (status !== 'ready' || point === undefined || pair === null) return;
 		let cancelled = false;
-		lessonStatus = 'loading';
-		exIndex = 0;
-		score = 0;
 		void loadDisplayLesson(pair.packId, pair.lessonId).then(
 			(display) => {
 				if (cancelled) return;
 				const list = display === null ? [] : reviewExercises(display.lesson, data?.states.get(point.point)?.reviews ?? 0);
 				if (display === null || list.length === 0) {
-					untrack(() => (pointIndex += 1));
+					toPoint(pointIndex + 1);
 					return;
 				}
 				lesson = display;
@@ -104,14 +104,23 @@
 		};
 	});
 
-	// The round's end inside a session: hand over the runs once.
+	/** A new point (or the end): its lesson loads (the effect above), its exercises start at the first. */
+	function toPoint(i: number): void {
+		lessonStatus = 'loading';
+		exIndex = 0;
+		score = 0;
+		pointIndex = i;
+		handOver();
+	}
+
+	// The round's end inside a session: hand over the runs once, from where the round ended (not from an effect: the
+	// session's summary must not replace the round while Svelte flushes it, #490).
 	let handed = false;
-	$effect(() => {
+	function handOver(): void {
 		if (!embedded || !finished || handed) return;
 		handed = true;
-		const done = runs;
-		untrack(() => onDone?.(done));
-	});
+		onDone?.(runs);
+	}
 
 	async function next(right: boolean): Promise<void> {
 		if (right) score += 1;
@@ -129,15 +138,16 @@
 				saveError = t('grammar.practice.saveFailed');
 			}
 		}
-		pointIndex += 1;
+		toPoint(pointIndex + 1);
 	}
 
 	function skip(): void {
-		pointIndex += 1;
+		toPoint(pointIndex + 1);
 	}
 
 	function stop(): void {
 		ended = true;
+		handOver();
 	}
 </script>
 

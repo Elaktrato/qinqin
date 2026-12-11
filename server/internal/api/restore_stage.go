@@ -185,14 +185,14 @@ func stageErrorFor(err error) *stageError {
 }
 
 // validateStage runs in the background: open (validate) and plan.
-func (s *server) validateStage(st *restoreStage) {
+func (s *adminAPI) validateStage(st *restoreStage) {
 	finish := func(status string, rep *backup.Report, serr *stageError) {
 		s.restores.mu.Lock()
 		st.status, st.report, st.err = status, rep, serr
 		s.restores.mu.Unlock()
-		if s.stageDone != nil {
+		if s.test.stageDone != nil {
 			select {
-			case s.stageDone <- st.userID:
+			case s.test.stageDone <- st.userID:
 			default:
 			}
 		}

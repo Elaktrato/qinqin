@@ -41,6 +41,7 @@
 	label={t('admin.audit.filters')}
 	tabs={AUDIT_FILTERS.map((id) => ({ id, label: t(AUDIT_FILTER_KEYS[id]) }))}
 	bind:selected={filter}
+	scroll
 />
 
 <LoadState resource={log} layout="inline" errorText={loadErrorText} empty={{ title: t('admin.audit.empty') }}>

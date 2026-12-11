@@ -16,7 +16,6 @@ import (
 
 	"qinqin/internal/auth"
 	"qinqin/internal/backup"
-	"qinqin/internal/model"
 	"qinqin/internal/storage"
 )
 
@@ -44,14 +43,14 @@ type storageState struct {
 	running  bool
 	started  time.Time
 	progress *storage.Progress
-	done     chan struct{} // test hook: receives once per finished scan
 }
 
-// requireStorageAdmin is requireAdmin for the storage routes and the user
-// overview (#315) (accAdminSignedIn): an anonymous caller is told to sign in (401), a
-// signed-in non-admin, a restricted session or an access token is refused
-// (403).
-func (s *server) requireStorageAdmin(w http.ResponseWriter, r *http.Request) *model.User {
+// storageAdminPrincipal is the access of the admin-signed-in routes
+// (enforceAccess) but the AI custom-provider rows: the storage routes, the
+// user overview (#315), updates and off-site backups. An anonymous caller is
+// told to sign in (401); a signed-in non-admin, a restricted session or an
+// access token is refused (403).
+func (s *server) storageAdminPrincipal(w http.ResponseWriter, r *http.Request) *auth.Principal {
 	p := s.requirePrincipal(w, r)
 	if p == nil {
 		return nil
@@ -64,7 +63,7 @@ func (s *server) requireStorageAdmin(w http.ResponseWriter, r *http.Request) *mo
 		writeError(w, http.StatusForbidden, "forbidden", "Administrator access is required.")
 		return nil
 	}
-	return &p.User
+	return p
 }
 
 // storageStatus is the scan part of an answer.
@@ -78,7 +77,7 @@ type storageStatus struct {
 // startStorageScan starts a scan unless one runs; without force only when
 // the report is missing, stale or older than storageFresh. The caller holds
 // st.mu.
-func (s *server) startStorageScan(force bool) {
+func (s *adminAPI) startStorageScan(force bool) {
 	st := &s.storage
 	if st.running {
 		return
@@ -100,7 +99,7 @@ func (s *server) startStorageScan(force bool) {
 		} else {
 			st.report, st.at, st.stale, st.failed = r, s.now(), false, false
 		}
-		done := st.done
+		done := s.test.storageDone
 		st.mu.Unlock()
 		if done != nil {
 			done <- struct{}{}
@@ -170,10 +169,7 @@ func namedUsers(ctx context.Context, db *sql.DB, users []storage.User) ([]storag
 // handleAdminStorage serves GET /api/admin/storage: the last report (the
 // largest users, the largest items, packs, the database) and the scan
 // state; a missing or stale report starts a scan in the background.
-func (s *server) handleAdminStorage(w http.ResponseWriter, r *http.Request) {
-	if s.requireStorageAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleAdminStorage(w http.ResponseWriter, r *http.Request) {
 	st := &s.storage
 	st.mu.Lock()
 	s.startStorageScan(false)
@@ -213,10 +209,7 @@ func (s *server) handleAdminStorage(w http.ResponseWriter, r *http.Request) {
 
 // handleAdminStorageRefresh serves POST /api/admin/storage/refresh: starts a
 // scan now unless one runs (202 with the scan state).
-func (s *server) handleAdminStorageRefresh(w http.ResponseWriter, r *http.Request) {
-	if s.requireStorageAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleAdminStorageRefresh(w http.ResponseWriter, r *http.Request) {
 	st := &s.storage
 	st.mu.Lock()
 	s.startStorageScan(true)
@@ -227,10 +220,7 @@ func (s *server) handleAdminStorageRefresh(w http.ResponseWriter, r *http.Reques
 
 // handleAdminStorageUsers serves GET /api/admin/storage/users?offset=&limit=:
 // every user of the last report, largest first. It never starts a scan.
-func (s *server) handleAdminStorageUsers(w http.ResponseWriter, r *http.Request) {
-	if s.requireStorageAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleAdminStorageUsers(w http.ResponseWriter, r *http.Request) {
 	offset, limit := 0, storageUsersPage
 	q := r.URL.Query()
 	if v := q.Get("offset"); v != "" {
@@ -267,7 +257,7 @@ func (s *server) handleAdminStorageUsers(w http.ResponseWriter, r *http.Request)
 }
 
 // markStorageStale makes the next GET measure again.
-func (s *server) markStorageStale() {
+func (s *adminAPI) markStorageStale() {
 	s.storage.mu.Lock()
 	s.storage.stale = true
 	s.storage.mu.Unlock()
@@ -277,11 +267,8 @@ func (s *server) markStorageStale() {
 // the user's AI voice clips go, rows and files (a cache, made again on
 // demand); audited as ai_audio_cleared with the counts. 404 for an unknown
 // user.
-func (s *server) handleAdminClearAIAudio(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireStorageAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handleAdminClearAIAudio(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	id, ok := userTarget(w, r)
 	if !ok {
 		return
@@ -322,11 +309,8 @@ func (s *server) handleAdminClearAIAudio(w http.ResponseWriter, r *http.Request)
 // handleAdminPruneBackups serves POST /api/admin/storage/backups/prune:
 // every pre-restore safety export goes except each user's newest (the one
 // the user can download); audited as safety_exports_pruned with the counts.
-func (s *server) handleAdminPruneBackups(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireStorageAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handleAdminPruneBackups(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	// People's safety copies go: the acting administrator re-authenticates (#367).
 	if !s.requireAdminReauthBody(w, r, admin.ID) {
 		return

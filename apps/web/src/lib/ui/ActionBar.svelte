@@ -1,7 +1,8 @@
 <script lang="ts">
 	// The action bar of a selection (v0.11.0 design §5, §9; DeckSelect): a row of equal buttons at the bottom of the
 	// view, each an icon over a short label (12px, 700), 56px high, a 1px --line rule above. A destructive action is
-	// red text and icon (it opens a confirm sheet; never a red fill). Sticky above the phone's bottom bar.
+	// red text and icon (it opens a confirm sheet; never a red fill). Sticky above the phone's bottom bar, or above the
+	// phone's own navigation bar where the bottom bar does not show (#483).
 	//
 	// API: <ActionBar label actions />
 	//   label    the toolbar's accessible name ("4 selected")
@@ -27,9 +28,10 @@
 <style>
 	.action-bar {
 		position: sticky;
-		bottom: var(--bottom-bar-space, 0);
+		bottom: var(--bottom-bar-space, 0px);
 		display: flex;
 		margin-top: var(--space-4);
+		padding-bottom: var(--bottom-safe-pad);
 		border-top: 1px solid var(--line);
 		background: var(--panel);
 	}

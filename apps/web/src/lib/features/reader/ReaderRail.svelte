@@ -163,6 +163,7 @@
 				selected={active}
 				onselect={(id) => onSelect(id as RailTab)}
 				panel={panel as Snippet<[string]>}
+				scroll
 			/>
 		</div>
 	</Sheet>
@@ -174,11 +175,12 @@
 	   at the start of each part. */
 	.rail {
 		position: sticky;
-		top: 0;
+		/* Below the status bar's strip (#483). */
+		top: var(--safe-top);
 		align-self: start;
 		display: flex;
-		max-height: 100vh;
-		max-height: 100dvh;
+		max-height: calc(100vh - var(--safe-top));
+		max-height: calc(100dvh - var(--safe-top));
 		box-sizing: border-box;
 	}
 
@@ -258,12 +260,9 @@
 		white-space: nowrap;
 	}
 
-	/* Five text tabs on one line at phone width: closer, scrolling sideways if need be. */
+	/* Five text tabs on one line at phone width: closer, scrolling sideways if need be (Tabs `scroll`, #487). */
 	.sheet-body :global([role='tablist']) {
-		flex-wrap: nowrap;
 		gap: var(--space-4);
-		overflow-x: auto;
-		scrollbar-width: none;
 	}
 
 	@keyframes rail-panel-in {

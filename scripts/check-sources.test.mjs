@@ -468,3 +468,60 @@ test('rule j: a committed font pack without the OFL, or whose copyright notice i
 		/some-face: LICENSE has no copyright notice/
 	);
 });
+
+// Rule k (the natural voice): the speech packs the server fetches from server/internal/fetchpack/recipes.json are
+// fetched packs the docs may name, and docs/sources.md's "Speech packs" section names each recipe's id, its licence and
+// every pinned commit and release tag of its downloads.
+const SHA_JA = '1'.repeat(40);
+const SHA_ZH = '2'.repeat(40);
+const RECIPES = {
+	version: 1,
+	recipes: [
+		{
+			id: 'kokoro-ja',
+			license: 'Apache-2.0 AND BSD-3-Clause',
+			files: [{ url: `https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/${SHA_JA}/onnx/model_quantized.onnx` }],
+			archives: [{ url: 'https://github.com/jpreprocess/jpreprocess/releases/download/v0.17.0/naist-jdic-jpreprocess.tar.gz' }]
+		},
+		{ id: 'kokoro-zh', license: 'Apache-2.0', files: [{ url: `https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/${SHA_ZH}/tokenizer.json` }] }
+	]
+};
+const SPEECH_DOC =
+	DOC +
+	'\n## Speech packs (natural voice)\n\n' +
+	`- **Kokoro Japanese voice** (\`kokoro-ja\`): commit \`${SHA_JA}\`, jpreprocess \`v0.17.0\`; Apache-2.0 AND BSD-3-Clause\n` +
+	`- **Kokoro Chinese voice** (\`kokoro-zh\`): commit \`${SHA_ZH}\`; Apache-2.0\n\n## Next\n`;
+
+function speechRepo(doc = SPEECH_DOC, recipes = RECIPES) {
+	const root = repo(okPacks(), doc);
+	if (recipes !== null) {
+		mkdirSync(join(root, 'server/internal/fetchpack'), { recursive: true });
+		writeFileSync(join(root, 'server/internal/fetchpack/recipes.json'), JSON.stringify(recipes));
+	}
+	return root;
+}
+
+test('rule k: the speech packs are fetched packs, and a section naming each recipe, its licence and pins passes', () => {
+	assert.ok(FETCHED_PACKS.includes('kokoro-ja') && FETCHED_PACKS.includes('kokoro-zh'));
+	assert.deepEqual(checkSources(speechRepo()), []);
+	assert.deepEqual(checkSources(speechRepo(DOC, null)), [], 'without recipes.json the rule does not apply');
+});
+
+test('rule k: every recipe of the real recipes.json is a fetched pack', () => {
+	const real = JSON.parse(readFileSync(join(dirname(script), '../server/internal/fetchpack/recipes.json'), 'utf8'));
+	assert.ok(real.recipes.length > 0);
+	for (const r of real.recipes) assert.ok(FETCHED_PACKS.includes(r.id), `${r.id} is not in FETCHED_PACKS`);
+});
+
+test('rule k: a missing section, recipe, licence, commit or tag is reported', () => {
+	assert.match(checkSources(speechRepo(DOC)).join('\n'), /docs\/sources\.md: no "## Speech packs" section/);
+	const out = (doc) => checkSources(speechRepo(doc)).join('\n');
+	assert.match(out(SPEECH_DOC.replace('`kokoro-zh`', 'kokoro-zh')), /"Speech packs" section does not name the speech pack "kokoro-zh"/);
+	assert.match(out(SPEECH_DOC.replace(SHA_ZH, 'x')), new RegExp(`kokoro-zh: the pinned commit ${SHA_ZH} is not named`));
+	assert.match(out(SPEECH_DOC.replace('`v0.17.0`', 'v0')), /kokoro-ja: the pinned release tag v0\.17\.0 is not named/);
+	assert.match(out(SPEECH_DOC.replace('Apache-2.0 AND BSD-3-Clause', 'Apache')), /kokoro-ja: the licence "Apache-2\.0 AND BSD-3-Clause" is not stated/);
+	// Pins named only outside the section do not count.
+	const outside = SPEECH_DOC.replace(`commit \`${SHA_ZH}\``, 'commit') + `\n${SHA_ZH}\n`;
+	assert.match(out(outside), /kokoro-zh: the pinned commit/);
+	assert.match(checkSources(speechRepo(SPEECH_DOC, { recipes: 'x' })).join('\n'), /recipes\.json: no recipes list/);
+});

@@ -33,11 +33,8 @@ func deckFeedbackFail(w http.ResponseWriter, r *http.Request, err error) {
 
 // handleRateSharedDeck serves PUT /api/shared-decks/{id}/rating {stars}:
 // {rating, myRating}. Spends the social-rate budget.
-func (s *server) handleRateSharedDeck(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleRateSharedDeck(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	d, ok := s.visibleSharedDeck(w, r, u)
 	if !ok {
 		return
@@ -66,11 +63,8 @@ func (s *server) handleRateSharedDeck(w http.ResponseWriter, r *http.Request) {
 // handleUnrateSharedDeck serves DELETE /api/shared-decks/{id}/rating: the
 // caller's rating removed (none: nothing changes); {rating, myRating: null}.
 // A deck the caller does not see is 404; a block does not stop a removal.
-func (s *server) handleUnrateSharedDeck(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleUnrateSharedDeck(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "shared deck")
 	if !ok {
 		return
@@ -100,11 +94,8 @@ func (s *server) handleUnrateSharedDeck(w http.ResponseWriter, r *http.Request) 
 // {comments}, newest first with their replies; people the caller cannot
 // reach (a block either way, or the contact rule: #330 review authz-2) are
 // left out, and so are the replies under their comments.
-func (s *server) handleSharedDeckComments(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleSharedDeckComments(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	d, ok := s.visibleSharedDeck(w, r, u)
 	if !ok {
 		return
@@ -123,11 +114,8 @@ func (s *server) handleSharedDeckComments(w http.ResponseWriter, r *http.Request
 
 // handleAddSharedDeckComment serves POST /api/shared-decks/{id}/comments
 // {text, replyTo?}: 201 {comment}. Spends the social-comment budget.
-func (s *server) handleAddSharedDeckComment(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleAddSharedDeckComment(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	d, ok := s.visibleSharedDeck(w, r, u)
 	if !ok {
 		return
@@ -177,11 +165,8 @@ func (s *server) handleAddSharedDeckComment(w http.ResponseWriter, r *http.Reque
 
 // handleEditSharedDeckComment serves PUT /api/shared-decks/{id}/comments/
 // {commentId} {text}: the caller's own comment changed (anyone else's: 404).
-func (s *server) handleEditSharedDeckComment(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleEditSharedDeckComment(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	d, ok := s.visibleSharedDeck(w, r, u)
 	if !ok {
 		return
@@ -211,11 +196,8 @@ func (s *server) handleEditSharedDeckComment(w http.ResponseWriter, r *http.Requ
 // handleDeleteSharedDeckComment serves DELETE /api/shared-decks/{id}/
 // comments/{commentId}: the caller's own comment removed with its replies
 // (204; anyone else's: 404). Removing needs no sight of the deck.
-func (s *server) handleDeleteSharedDeckComment(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleDeleteSharedDeckComment(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "shared deck")
 	if !ok {
 		return

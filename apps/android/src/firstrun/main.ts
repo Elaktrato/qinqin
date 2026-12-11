@@ -6,7 +6,7 @@
 // boards (#368).
 import { CapacitorHttp, registerPlugin } from '@capacitor/core';
 import { App } from '@capacitor/app';
-import { normalizeAddress } from './address';
+import { normalizeAddress, offlineNeedsHttps } from './address';
 import { readMessages, translator } from './messages';
 import { verifyServer, type HttpFn, type VerifyResult } from './verify';
 
@@ -121,6 +121,7 @@ async function submit(): Promise<void> {
 	input.removeAttribute('aria-invalid');
 	input.value = a.url;
 	if (a.cleartext) note('warn', t('app.firstRun.cleartext'));
+	if (offlineNeedsHttps(a.url)) note('warn', t('app.firstRun.httpOffline'));
 	if (a.droppedPath) note('warn', t('app.firstRun.droppedPath', { address: a.url }));
 	connect.disabled = true;
 	status.textContent = t('app.firstRun.checking');
@@ -191,6 +192,7 @@ async function start(): Promise<void> {
 		try {
 			const saved = await Shell.getServer();
 			if (saved.lastUrl) input.value = saved.lastUrl;
+			if (offlineNeedsHttps(saved.lastUrl)) note('warn', t('app.firstRun.httpOffline'));
 		} catch {
 			// No plugin (the page opened in a browser): the form still works for a look.
 		}
@@ -212,6 +214,7 @@ async function start(): Promise<void> {
 		h.textContent = t('app.firstRun.errorTitle');
 		notes.append(h);
 		note('bad', t(SAVED[error], { address: server }));
+		if (offlineNeedsHttps(server)) note('warn', t('app.firstRun.httpOffline'));
 		const retry = button(t('app.firstRun.retry'), () => void Shell.retry(), true);
 		actions.classList.add('pair');
 		actions.append(

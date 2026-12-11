@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { Entry, Reading, SenseGroup, SenseView, Sentence } from '#lib/api/types.ts';
 import { dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
-import { buildVocabFaces, withShownWritten } from './cardView';
+import { buildVocabFaces, cardDictionaries, cardSenses, withShownWritten } from './cardView';
 
 function reading(type: string, value: string, ord = 0): Reading {
 	return { type, value, plain: value, ord };
@@ -193,18 +193,19 @@ describe('buildVocabFaces', () => {
 		expect(faces.back.folded).toEqual([]);
 	});
 
-	it('shows the short meaning of a Japanese word and folds the full dictionary behind "more" (#373)', () => {
+	it('shows every dictionary open, a short meanings pack in its place (#373, #503)', () => {
 		const short = { ...group('Short meanings (JLPT words, Waller via OpenJLPT)', ['to meet'], 2), tags: ['short', 'reading:あう'] };
 		const faces = buildVocabFaces(
 			entry({ language: 'ja', written: '会う', senseGroups: [group('JMdict', ['to meet', 'to encounter']), group('JMdict', ['to have (an accident)']), short] }),
 			null,
 			'ja'
 		);
-		expect(faces.back.glosses).toEqual([{ dictionaryName: 'Short meanings (JLPT words, Waller via OpenJLPT)', glosses: [plain('to meet')] }]);
-		expect(faces.back.folded).toEqual([
-			{ dictionaryName: 'JMdict', glosses: [plain('to meet'), plain('to encounter'), plain('to have (an accident)')] }
+		expect(faces.back.glosses).toEqual([
+			{ dictionaryName: 'JMdict', glosses: [plain('to meet'), plain('to encounter'), plain('to have (an accident)')] },
+			{ dictionaryName: 'Short meanings (JLPT words, Waller via OpenJLPT)', glosses: [plain('to meet')] }
 		]);
-		// A card pinned to another reading falls back to the full dictionary.
+		expect(faces.back.folded).toEqual([]);
+		// A card pinned to another reading drops the short line of the first.
 		const pinned = buildVocabFaces(
 			entry({ language: 'ja', written: '会う', senseGroups: [{ ...group('JMdict', ['to meet']), tags: ['reading:あう'] }, { ...group('JMdict', ['x']), tags: ['reading:おう'] }, short] }),
 			null,
@@ -213,6 +214,38 @@ describe('buildVocabFaces', () => {
 		);
 		expect(pinned.back.glosses).toEqual([{ dictionaryName: 'JMdict', glosses: [plain('x')] }]);
 		expect(pinned.back.folded).toEqual([]);
+	});
+
+	it('follows the person\'s order over a short pack, every dictionary open under its name (#503)', () => {
+		const groups: SenseGroup[] = [
+			group('JMdict', ['liked', 'well-liked'], 1),
+			{ ...group('Short meanings', ['likeable'], 2), tags: ['short'] },
+			{ ...group('JMdict', ['old meaning'], 1), tags: ['arch'] },
+			group('大辞林', ['心がひかれること。'], 3)
+		];
+		const prefs = dictionaryPrefs({ settings: { dictionaryOrder: [3, 1, 2] } } as never);
+		const faces = buildVocabFaces(entry({ language: 'ja', written: '好き', senseGroups: groups }), null, 'ja', undefined, prefs);
+		expect(faces.back.glosses).toEqual([
+			{ dictionaryName: '大辞林', glosses: [plain('心がひかれること。')] },
+			{ dictionaryName: 'JMdict', glosses: [plain('liked'), plain('well-liked'), plain('old meaning')] },
+			{ dictionaryName: 'Short meanings', glosses: [plain('likeable')] }
+		]);
+		expect(faces.back.folded).toEqual([]);
+	});
+
+	it('leaves out the dictionaries the workspace hides and those off in lookups; all of them if nothing would be left (#503)', () => {
+		const senses = [sense('Alpha', 'hello', 1), sense('Beta', 'hi', 2), sense('Gamma', 'greetings', 3)];
+		const view = { ...dictionaryPrefs({ settings: { lookupHiddenDictionaries: [2] } } as never), hidden: new Set([3]) };
+		expect(buildVocabFaces(entry({ senses }), null, 'zh', undefined, view).back.glosses.map((g) => g.dictionaryName)).toEqual(['Alpha']);
+		const all = { ...dictionaryPrefs({ settings: { lookupHiddenDictionaries: [1, 2] } } as never), hidden: new Set([3]) };
+		expect(buildVocabFaces(entry({ senses }), null, 'zh', undefined, all).back.glosses.map((g) => g.dictionaryName)).toEqual(['Alpha', 'Beta', 'Gamma']);
+	});
+
+	it('carries the structured content of a rich gloss (#503)', () => {
+		const rich = { glosses: [[{ tag: 'span', style: ['bold'], content: ['好き'] }, 'な人']] };
+		const faces = buildVocabFaces(entry({ language: 'ja', senseGroups: [{ ...group('大辞林', ['好きな人'], 3), rich }] }), null, 'ja');
+		expect(faces.back.glosses[0].glosses[0].rich).toEqual([{ tag: 'span', style: ['bold'], content: ['好き'] }, 'な人']);
+		expect(faces.back.glosses[0].glosses[0].text).toBe('好きな人');
 	});
 
 	it('produces the same card for different languages', () => {
@@ -305,5 +338,26 @@ describe('withShownWritten', () => {
 		expect(withShownWritten(inu, undefined)).toBe(inu);
 		expect(withShownWritten(inu, '狗').written).toBe('犬');
 		expect(withShownWritten(inu, 'ねこ').written).toBe('犬');
+	});
+});
+
+describe('cardDictionaries (#503)', () => {
+	const ws = (id: number, settings: Record<string, unknown>) => ({ id, language: 'ja', name: '', settings, updatedAt: 't' }) as never;
+
+	it('reads the card\'s own workspace, else the current one', () => {
+		const own = ws(2, { dictionaryOrder: [5], hiddenDictionaries: [7], lookupHiddenDictionaries: [8] });
+		const current = ws(1, { dictionaryOrder: [9] });
+		const view = cardDictionaries([current, own], 2, current);
+		expect(view.order).toEqual([5]);
+		expect([...(view.hidden ?? [])]).toEqual([7]);
+		expect([...view.lookupHidden]).toEqual([8]);
+		expect(cardDictionaries([current, own], null, current).order).toEqual([9]);
+		expect(cardDictionaries([current], 4, current).order).toEqual([9]);
+	});
+
+	it('gives the senses of a card in the order, renamed, hidden ones left out', () => {
+		const view = cardDictionaries([ws(1, { dictionaryOrder: [2], dictionaryNames: { '1': 'Mine' }, hiddenDictionaries: [3] })], 1, null);
+		const e = entry({ senses: [sense('Alpha', 'hello', 1), sense('Beta', 'hi', 2), sense('Gamma', 'yo', 3)] });
+		expect(cardSenses(e, view).map((s) => s.dictionaryName)).toEqual(['Beta', 'Mine']);
 	});
 });

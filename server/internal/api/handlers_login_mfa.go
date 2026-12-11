@@ -61,7 +61,7 @@ var (
 
 // emailMethodUsable: the address is verified, the policy uses addresses and
 // mail works.
-func (s *server) emailMethodUsable(ctx context.Context, u model.User, set auth.Settings) bool {
+func (s *authAPI) emailMethodUsable(ctx context.Context, u model.User, set auth.Settings) bool {
 	return u.Email != nil && u.EmailVerified && set.EmailPolicy != "off" && s.mailConfigured(ctx)
 }
 
@@ -82,7 +82,7 @@ func (s *server) emailMethodUsable(ctx context.Context, u model.User, set auth.S
 // errPasswordRequired). A user whose only second step is email is
 // mailbox-only by construction and fails closed (errMailUnavailable) while
 // mail is down.
-func (s *server) planSignIn(ctx context.Context, u model.User, factor string) (signInPlan, error) {
+func (s *authAPI) planSignIn(ctx context.Context, u model.User, factor string) (signInPlan, error) {
 	// Maintenance (#340): only an administrator signs in; refused before any
 	// challenge or mail.
 	if refused, err := s.signInRefused(ctx, u); err != nil {
@@ -161,7 +161,7 @@ func (s *server) planSignIn(ctx context.Context, u model.User, factor string) (s
 	return signInPlan{}, nil
 }
 
-func (s *server) enrolMethods(ctx context.Context, set auth.Settings) []string {
+func (s *authAPI) enrolMethods(ctx context.Context, set auth.Settings) []string {
 	var methods []string
 	if s.mfa.Available() {
 		methods = append(methods, "totp")
@@ -174,7 +174,7 @@ func (s *server) enrolMethods(ctx context.Context, set auth.Settings) []string {
 
 // writeMailOutage answers a sign-in that fails closed, and logs the condition
 // once per start (no address, no user).
-func (s *server) writeMailOutage(w http.ResponseWriter) {
+func (s *authAPI) writeMailOutage(w http.ResponseWriter) {
 	s.mailDownLog.Do(func() {
 		log.Printf("auth: sign-in refused: accounts whose second step is an emailed code cannot sign in while email is not working (fix Admin, Email, or qinqin recover --reset-mfa)")
 	})
@@ -203,7 +203,7 @@ func maskEmail(addr string) string {
 
 // respondSignIn writes the answer of a proven password: a session, the
 // second-step challenge, or the enrolment session.
-func (s *server) respondSignIn(w http.ResponseWriter, r *http.Request, u model.User, plan signInPlan, token, device, factor string) {
+func (s *authAPI) respondSignIn(w http.ResponseWriter, r *http.Request, u model.User, plan signInPlan, token, device, factor string) {
 	if plan.kind == "changed" {
 		writeJSON(w, http.StatusOK, map[string]any{"status": "password_changed"})
 		return
@@ -254,7 +254,7 @@ func (s *server) respondSignIn(w http.ResponseWriter, r *http.Request, u model.U
 
 // mfaChallenge loads the live challenge of a login second step and its
 // user; false: a 401 challenge_expired was written.
-func (s *server) mfaChallenge(w http.ResponseWriter, r *http.Request, token string) (auth.Challenge, model.User, bool) {
+func (s *authAPI) mfaChallenge(w http.ResponseWriter, r *http.Request, token string) (auth.Challenge, model.User, bool) {
 	ch, err := auth.LoadChallenge(r.Context(), s.db, token)
 	if err == nil && (ch.Kind != auth.ChallengeMFA || ch.UserID == 0) {
 		err = auth.ErrChallengeInvalid
@@ -282,7 +282,7 @@ func (s *server) mfaChallenge(w http.ResponseWriter, r *http.Request, token stri
 
 // handleLoginMFAEmail serves POST /api/auth/login/mfa/email {challenge}:
 // mail a code for the second step (3 sends per challenge, 60 s apart).
-func (s *server) handleLoginMFAEmail(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleLoginMFAEmail(w http.ResponseWriter, r *http.Request) {
 	if _, ok := s.clientTake(w, r, "attempts"); !ok {
 		return
 	}
@@ -334,7 +334,7 @@ func (s *server) handleLoginMFAEmail(w http.ResponseWriter, r *http.Request) {
 // five wrong codes (all methods together) or ten minutes end the challenge
 // (401 challenge_expired); the per-user budget spans fresh challenges (429).
 // Only now does a session come into being.
-func (s *server) handleLoginMFA(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleLoginMFA(w http.ResponseWriter, r *http.Request) {
 	if _, ok := s.clientTake(w, r, "attempts"); !ok {
 		return
 	}
@@ -421,7 +421,7 @@ func (s *server) handleLoginMFA(w http.ResponseWriter, r *http.Request) {
 }
 
 // emailLoginAvailable: mail works and the administrator turned the switch on.
-func (s *server) emailLoginAvailable(w http.ResponseWriter, r *http.Request) bool {
+func (s *authAPI) emailLoginAvailable(w http.ResponseWriter, r *http.Request) bool {
 	set, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
@@ -441,7 +441,7 @@ func (s *server) emailLoginAvailable(w http.ResponseWriter, r *http.Request) boo
 // and a code nobody receives, after the same lookups, limiter work and
 // storage as a known one; only the mail is not queued, and that is
 // asynchronous. The 5-per-hour identifier limit applies to both alike.
-func (s *server) handleEmailLoginStart(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleEmailLoginStart(w http.ResponseWriter, r *http.Request) {
 	if !s.emailLoginAvailable(w, r) {
 		return
 	}
@@ -510,7 +510,7 @@ func (s *server) handleEmailLoginStart(w http.ResponseWriter, r *http.Request) {
 // {challenge, code}. Success answers like a login: ok, password_change_required,
 // or mfa_required (totp, recovery) for a user with an authenticator; under
 // enforcement a user without one gets 403 password_required.
-func (s *server) handleEmailLoginVerify(w http.ResponseWriter, r *http.Request) {
+func (s *authAPI) handleEmailLoginVerify(w http.ResponseWriter, r *http.Request) {
 	if !s.emailLoginAvailable(w, r) {
 		return
 	}

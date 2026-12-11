@@ -26,6 +26,7 @@ import (
 	"qinqin/internal/lang"
 	"qinqin/internal/library"
 	"qinqin/internal/library/sources"
+	"qinqin/internal/offlinedict"
 	"qinqin/internal/pack"
 	"qinqin/internal/ratelimit"
 )
@@ -93,6 +94,7 @@ func readPermissions(t *testing.T) permissionsDoc {
 // authzWorld: an admin (root), alice and bob, each with a zh workspace; bob's
 // is full of objects named in ids.
 type authzWorld struct {
+	dataDir string // the server's data directory
 	url     string
 	db      *sql.DB
 	done    chan int64
@@ -129,7 +131,7 @@ func newAuthzWorld(t *testing.T) *authzWorld {
 	sqlDB := dbtest.Open(t)
 	svc := testAIService(sqlDB, ai.Fake{}, ai.SecretOK, 7)
 	dataDir := t.TempDir()
-	w := &authzWorld{db: sqlDB, done: make(chan int64, 16), ids: map[string]string{}}
+	w := &authzWorld{dataDir: dataDir, db: sqlDB, done: make(chan int64, 16), ids: map[string]string{}}
 	srcs := []sources.Source{&fakeSource{id: "stub"}}
 	ts := newTestServer(sqlDB, api.New(sqlDB, dataDir, srcs, api.WithAI(svc), api.WithAuthPolicy(authzPolicy()),
 		api.WithStageDone(w.done), api.WithOCR(newOCR())))
@@ -199,6 +201,11 @@ func (w *authzWorld) seedDictionaries(t *testing.T) {
 		}
 		id, _ := res.LastInsertId()
 		w.set(name, id)
+		// #455: the offline file of the dictionary at revision 1, so bob's own chunk answers 200.
+		st := offlinedict.Store{DB: w.db, Dir: filepath.Join(w.dataDir, "offline")}
+		if err := st.Build(context.Background(), offlinedict.DictionaryKey(id)); err != nil {
+			t.Fatal(err)
+		}
 	}
 }
 
@@ -801,10 +808,12 @@ var authzProbes = map[string][]authzProbe{
 	"PUT /api/rows/{key}":                  {{path: "/api/rows/known:1?workspace={wsB}", body: `{"id":"taken"}`}},
 	// Dictionaries (#318): bob's personal dictionary is none of alice's; the
 	// group routes like the members list.
-	"DELETE /api/account/dictionaries/{id}":    {{path: "/api/account/dictionaries/{dictB}"}, {path: "/api/account/dictionaries/{gdictB}"}},
-	"GET /api/groups/{id}/dictionaries":        {{path: "/api/groups/{grpB}/dictionaries"}, {path: "/api/groups/{grpC}/dictionaries", want: 403}},
-	"POST /api/groups/{id}/dictionaries":       {{path: "/api/groups/{grpB}/dictionaries", body: `{}`}, {path: "/api/groups/{grpC}/dictionaries", body: `{}`, want: 403}},
-	"POST /api/groups/{id}/dictionaries/check": {{path: "/api/groups/{grpB}/dictionaries/check", body: `{}`}, {path: "/api/groups/{grpC}/dictionaries/check", body: `{}`, want: 403}},
+	"DELETE /api/account/dictionaries/{id}": {{path: "/api/account/dictionaries/{dictB}"}, {path: "/api/account/dictionaries/{gdictB}"}},
+	// #455: bob's personal dictionary and his group's are 404 to alice, like an unknown id.
+	"GET /api/offline/dictionaries/{id}/{revision}/{chunk}": {{path: "/api/offline/dictionaries/{dictB}/1/0"}, {path: "/api/offline/dictionaries/{gdictB}/1/0"}},
+	"GET /api/groups/{id}/dictionaries":                     {{path: "/api/groups/{grpB}/dictionaries"}, {path: "/api/groups/{grpC}/dictionaries", want: 403}},
+	"POST /api/groups/{id}/dictionaries":                    {{path: "/api/groups/{grpB}/dictionaries", body: `{}`}, {path: "/api/groups/{grpC}/dictionaries", body: `{}`, want: 403}},
+	"POST /api/groups/{id}/dictionaries/check":              {{path: "/api/groups/{grpB}/dictionaries/check", body: `{}`}, {path: "/api/groups/{grpC}/dictionaries/check", body: `{}`, want: 403}},
 	"DELETE /api/groups/{id}/dictionaries/{dictId}": {{path: "/api/groups/{grpB}/dictionaries/{gdictB}"}, {path: "/api/groups/{grpC}/dictionaries/{gdictB}", want: 403},
 		{path: "/api/groups/{grpA}/dictionaries/{gdictB}"}, {path: "/api/groups/{grpA}/dictionaries/{dictB}"}},
 	"DELETE /api/rows/{key}": {{path: "/api/rows/known:1?workspace={wsB}"}},

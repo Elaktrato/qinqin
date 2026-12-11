@@ -12,6 +12,7 @@ import (
 	"testing"
 	"testing/fstest"
 
+	"qinqin/internal/config"
 	"qinqin/internal/secheaders"
 )
 
@@ -204,10 +205,11 @@ func TestRootHandlerSetsBrowserHeaders(t *testing.T) {
 func TestHeaderConfigFromPublicURL(t *testing.T) {
 	for _, v := range []string{"", "http://qinqin.lan:8080", "https://qinqin.example.org"} {
 		t.Setenv("QINQIN_PUBLIC_URL", v)
-		u, err := publicURLFromEnv(os.Getenv)
+		cfg, err := config.Load(os.Getenv, os.ReadFile)
 		if err != nil {
 			t.Fatal(err)
 		}
+		u := cfg.PublicURL
 		if got, want := headerConfig(u).HSTS, strings.HasPrefix(v, "https://"); got != want {
 			t.Errorf("QINQIN_PUBLIC_URL=%q: HSTS %v, want %v", v, got, want)
 		}

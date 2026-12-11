@@ -23,6 +23,7 @@
 	import { Button, CheckRow, Field, RadioList, Section, Select, Sheet, Skeleton, StateNote } from '#lib/ui/index.ts';
 	import { cleanSharedText, copyIntoNote, orderByLocale, SHARED_NOTE_LIMITS } from './sharedNotes';
 	import { loadNote, NoteTooLongError, saveNote } from './store';
+	import { isUnreachable } from '#lib/offline/fallback.ts';
 
 	let {
 		entryId,
@@ -34,7 +35,7 @@
 	const locale = getLanguage();
 
 	let notes = $state<SharedNote[]>([]);
-	let view = $state<'loading' | 'ready' | 'error'>('loading');
+	let view = $state<'loading' | 'ready' | 'error' | 'offline'>('loading');
 	let groups = $state<GroupView[]>([]);
 	let busy = $state(false);
 	let error = $state('');
@@ -75,9 +76,15 @@
 		try {
 			notes = await loadSharedNotes(entryId);
 			view = 'ready';
-		} catch {
-			view = 'error';
+		} catch (err) {
+			// The server cannot be reached (#455): a calm "needs a connection", not an error with Retry.
+			view = isUnreachable(err) ? 'offline' : 'error';
 		}
+	}
+
+	/** Back online: mnemonics that waited for the connection load again. */
+	function online(): void {
+		if (view === 'offline') void load();
 	}
 
 	onMount(() => {
@@ -154,6 +161,8 @@
 		}, t('notes.shared.copied'));
 </script>
 
+<svelte:window ononline={online} />
+
 <!-- MnemonicsShared and MnemonicShare boards (#369): the mnemonics as open rows with their actions as quiet text
      (withdrawing in red), sharing one in a bottom sheet: the text, its language, who can see it, the name or not. -->
 <div class="shared-notes">
@@ -162,6 +171,8 @@
 			<Skeleton count={2} label={t('notes.shared.loading')} />
 		{:else if view === 'error'}
 			<StateNote kind="error" layout="inline" text={t('notes.shared.loadFailed')} action={{ label: t('common.action.retry'), onclick: () => void load() }} />
+		{:else if view === 'offline'}
+			<p class="hint" role="status" data-offline>{t('notes.shared.offline')}</p>
 		{:else}
 			{#if ordered.length === 0}
 				<p class="hint">{t('notes.shared.none')}</p>

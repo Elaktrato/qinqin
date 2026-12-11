@@ -14,6 +14,7 @@
 	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
 	import { Icon, LoadState, Row, Section, SortList, StateNote, resource } from '#lib/ui/index.ts';
 	import { dictionaryScopeLabel } from './dictionaryView';
+	import KeepOffline from '#lib/pwa/KeepOffline.svelte';
 	import { settingsHref } from './tabs';
 
 	const session = useSession();
@@ -75,6 +76,17 @@
 			</Row>
 		{/if}
 	</Section>
+	<!-- #455: each dictionary of the language can be kept on this device for offline lookups. -->
+	{#if installed.value}
+		{@const mine = ofLanguage(installed.value)}
+		{#if mine.length > 0}
+			<Section title={t('pwa.dictionaries.title')}>
+				{#each mine as d (d.id)}
+					<KeepOffline id={d.id} label={dictionaryLabel(prefs, d.id, d.name)} />
+				{/each}
+			</Section>
+		{/if}
+	{/if}
 {/if}
 
 <style>

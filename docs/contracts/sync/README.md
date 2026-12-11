@@ -16,6 +16,7 @@ Fixtures:
 - `pull-rounds.json` — scenarios (setup, requests, writes between pages, expected rows per page) run by the
   Go tests.
 - `push-result.json` — push requests and their status and body, as built.
+- `push-versions.json` — the version-checked push (contract 159, #455): `baseVersions` conditions on typed rows, case by case, the refused bodies and the same-second race (Go `sync`, web test server and card flush).
 - `unreadable-rows.json` — a page with an unreadable row of every typed family (malformed, or written by a newer
   client) and an unreadable keyed row (`rows`): what a reader loads, counts and must never rewrite ("Reading rows").
 
@@ -178,6 +179,32 @@ the wrong scope (`keyed/families.json`), is refused alone (`dataRefused`); a typ
 travel as typed collections only (`study/README.md`). Keyed rows and typed rows are last-write-wins on the edit
 time (`docs/contracts/study/README.md`); a typed row equal to the stored one
 counts `dataAccepted` without a write.
+
+### Version-checked push (`push-versions.json`, contract 159, #455)
+
+Last write wins compares edit times to the second, so a write another device makes between a client's pull and its
+push in the same second would lose to the push. A client that merged a typed row with the server's copy may therefore
+add a condition per typed row:
+
+```jsonc
+{"cards": [ /* the row */ ],
+ "baseVersions": [{"collection": "cards", "workspaceId": 7, "id": "c-vocab-1201", "version": 3}]}
+```
+
+- `version` is the `version` of the server's row the client based the item on, as a pull shipped it (a tombstone is a
+  row too), or `null` when the client read no row. The server assigns versions: every applied write adds one, an
+  unchanged write keeps it. No new column: the typed tables always had `version`.
+- A typed row named by a condition applies only while the stored row is still that version (`null`: none is stored).
+  Otherwise it is skipped, counted in `dataSkipped` and named in `skipped`; the client reads again, merges and pushes
+  again (outbox-v4 `loop`, at most three times per flush). The write statement is guarded by the version too, so a
+  write that lands between the check and the statement is not overwritten either.
+- The condition only adds to last write wins: a newer stored edit still skips the row, and a live write equal to the
+  stored live row is still accepted without a write, whatever the version.
+- A typed row without a condition keeps last write wins alone: an older client works as before. The member sits in the
+  push envelope, which is read leniently (#411), so an older server ignores it and applies last write wins.
+- Refused whole with 400 `bad_request` (nothing applied): a condition of a collection that is not typed (keyed rows take
+  none), of no typed row of the push, a second condition for one row, or a `version` that is missing, not an integer or
+  below 0. `id` is the row's identity as in `skipped`.
 
 ## No legacy form
 

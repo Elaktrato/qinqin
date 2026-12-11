@@ -86,7 +86,7 @@ describe('StrokePlayer', () => {
 	});
 
 	it('offers Try again after a transient failure and recovers', async () => {
-		fetchMock.mockResolvedValueOnce({ kind: 'error' }).mockResolvedValueOnce({ kind: 'ok', data });
+		fetchMock.mockResolvedValueOnce({ kind: 'error', unreachable: false }).mockResolvedValueOnce({ kind: 'ok', data });
 		render(StrokePlayer, { props: { char: '好' }, context: ctx.context });
 		const retry = await screen.findByRole('button', { name: 'Try again' });
 		expect(screen.getByText('Stroke order could not be loaded.')).toBeTruthy();

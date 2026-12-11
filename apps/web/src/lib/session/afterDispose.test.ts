@@ -60,7 +60,7 @@ describe('the event log after its session ended', () => {
 });
 
 describe('the outbox after its session ended', () => {
-	it('a flush that finishes after the end does not announce "All reviews sent." to the next session', async () => {
+	it('a flush that finishes after the end does not announce "Everything saved offline is sent." to the next session', async () => {
 		const outbox = ctx.session.outbox;
 		// The first send fails: the review waits in the queue.
 		hold = Promise.reject(new Error('offline'));

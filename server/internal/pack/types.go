@@ -40,6 +40,13 @@ const (
 	TypeTheme = "theme"
 	// TypeFont is a hanzi/kanji font pack; it states no language.
 	TypeFont = "font"
+	// TypeSpeech is a speech pack (the natural voice, docs/contracts/speech/):
+	// a Kokoro model, two voices, a tokenizer and, for Japanese, the
+	// naist-jdic dictionary, which the server's speech engine loads. Its
+	// manifest lists every file (Manifest.Files, manifest_speech.go). It builds no
+	// data package, and the server fetches it from a pinned recipe; it is
+	// never uploaded.
+	TypeSpeech = "speech"
 )
 
 // LexiconPackage is the data package type built from the dictionaries: one
@@ -124,6 +131,7 @@ var All = []Descriptor{
 	{Type: TypeCourse, Registry: "course_packs", Languages: One, Uploadable: true, Format: FormatCourseJSON},
 	{Type: TypeOrigins, Registry: "origin_packs", Languages: One, Uploadable: true, Format: FormatOriginsJSONL},
 	{Type: TypePitch, Registry: "pitch_packs", Languages: One, Uploadable: true, Package: "pitch", Format: FormatPitchTSV},
+	{Type: TypeSpeech, Registry: "speech_packs", Languages: One, Uploadable: false, Format: FormatKokoroONNX},
 }
 
 // NotLocal is the condition, after a WHERE, that leaves the type's local

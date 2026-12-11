@@ -20,6 +20,7 @@ examples of its throttling subset and a test checks that both agree on every cod
 | `registrations.json` | The registration approval queue (#321): a sign-up that waits, `account_pending`, the administrators' list, approve, deny and the refusals (decoded by Go and web tests) |
 | `admin-users.json` | `AdminUser` (with `avatarUrl`), create / patch, last-admin and self-target refusals, reset link, deletion preview and delete, the re-authentication refusals |
 | `admin-settings.json` | Re-authentication of the Security and Email settings routes (PATCH settings/auth, PUT and DELETE settings/smtp) |
+| `admin-settings-api.json` | The answers of the settings routes the web reads (#419): settings/auth, settings/smtp and its test, invites, the audit log (Go: `api/contract_dictionary_test.go`, a live server; web: `lib/api/adminSettings.contract.test.ts`) |
 | `admin-reauth.json` | The rule for when PATCH users/{id} and PATCH settings/auth need re-authentication, as cases (decoded by Go and web tests) |
 | `reauth-offer.json` | Which ways the confirm sheet offers to re-authenticate (#355): the route's accepted proofs crossed with the person's password, two-step state and linked accounts, and the Android shell (decoded by the web test `lib/account/reauthOffer.test.ts`) |
 | `mfa-login.json` | `mfa_required`, the second step, `mfa_enrollment_required`, sign-in by emailed code |
@@ -188,7 +189,10 @@ session's 365 days.
   without its key is nothing.
 - **Moving a bearer session** (`POST /api/auth/session/cookie`, bearer session token, cookie mode): the server
   replaces the token in place by a fresh one (same session: id, level, device, creation time), sets its cookie half
-  and answers `{session}` (its key half); the old token stops working. Refused during maintenance (`503`). The web app does this once, at start, for a token an earlier version
+  and answers `{session}` (its key half). The old token is retired on first use: it still works as a bearer (never
+  as a cookie and key) until the first request with the new cookie, so a lost answer does not sign out; a second move
+  with it meanwhile answers another fresh cookie and key and kills the one issued before. Ending the session, any
+  credential revocation (signing out others included) and a password change end it too. Refused during maintenance (`503`). The web app does this once, at start, for a token an earlier version
   kept in `localStorage` (`qinqin.token`), one tab at a time; until it reaches the server it keeps using that token
   as a bearer. The web app never stores a token a sign-in answers.
 - **Service worker.** A request's cache partition is the digest of its `Authorization` header or, for a cookie

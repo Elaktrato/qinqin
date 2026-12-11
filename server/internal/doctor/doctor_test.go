@@ -88,7 +88,7 @@ func (in *instance) run() *doctor.Report {
 func (in *instance) runRaw() *doctor.Report {
 	in.t.Helper()
 	return doctor.Run(context.Background(), doctor.Env{DB: in.db, DataDir: in.dir, Roots: in.root,
-		Getenv: func(k string) string { return in.env[k] }, Now: func() time.Time { return in.now }, Mode: in.mode, Request: in.req,
+		Settings: doctor.Settings{Secret: in.env["QINQIN_SECRET"], SecretPrevious: in.env["QINQIN_SECRET_PREVIOUS"], PublicURL: in.env["QINQIN_PUBLIC_URL"], SMTPAllowPrivate: in.env["QINQIN_SMTP_ALLOW_PRIVATE"]}, Now: func() time.Time { return in.now }, Mode: in.mode, Request: in.req,
 		DiskOf: func(string) *storage.Disk { d := in.disk; return &d }, Dial: in.dial, RootCAs: in.roots})
 }
 

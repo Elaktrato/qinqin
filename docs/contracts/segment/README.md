@@ -22,6 +22,10 @@ Fixtures:
   texts with their tokens: `surface`, `reading` (the match's reading as the server sends it) and `function`, in
   `cases` with the list installed and in `withoutLevels` without one; `greedy` where greedy differed (the bug). Go:
   `server/internal/segment/contract_zh_test.go`; web: the same two tests as `cases.json`.
+- `api.json` — the answers of `POST /api/segment` and `GET /api/segment/at` (#419): every member of a match and of
+  its entries, `stem`, `reading` and `function` only when they apply, `{match: null}` for no match. Go:
+  `server/internal/api/contract_dictionary_test.go` (`TestContractSegment`, a live server); web:
+  `lib/api/segment.contract.test.ts` (`segmentBatch`, `segmentWithReadings`, `segmentAt`).
 
 Real data: `server/internal/segment/real_test.go` reads ordinary sentences on the shipped JMdict, `real_zh_test.go`
 on the shipped CC-CEDICT with the shipped HSK word list (`realdict`).

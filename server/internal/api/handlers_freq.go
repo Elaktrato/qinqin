@@ -23,7 +23,7 @@ type frequencyPackBody struct {
 
 // handleListFrequencyPacks serves GET /api/frequency-packs with every
 // installed frequency pack, in priority order.
-func (s *server) handleListFrequencyPacks(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleListFrequencyPacks(w http.ResponseWriter, r *http.Request) {
 	packs, err := freq.Store{DB: s.db}.Packs(r.Context())
 	if err != nil {
 		writeInternal(w, r)

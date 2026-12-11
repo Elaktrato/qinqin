@@ -38,7 +38,10 @@ UI in native code.
 - **A failed load never shows Chrome's error page for the app's own origin.** `ShellWebViewClient.java` turns a
   main-frame failure of the saved server (no connection, timeout, certificate) into the first-run screen with
   Retry and Change server. When a service worker can serve the app offline, the navigation does not fail, so the
-  web app's own offline start (#35) is untouched. A saved origin that answers with something that is not qinqin
+  web app's own offline start (#35) is untouched. The first page of a launch is retried once after a second, whatever
+  the error (`LoadFailure.java`), with the WebView hidden meanwhile: on an offline cold start the worker sometimes
+  misses the first navigation (Chromium then reports net::ERR_EMPTY_RESPONSE), and the second try is served by it.
+  A saved origin that answers with something that is not qinqin
   (an HTTP error for the first page, or on an online start a native `GET /api/version` re-check, `ServerCheck.java`,
   that is not `"app": "qinqin"`) gets the same screen (`error=notQinqin`); a failure to reach it at all never does.
   A launcher shortcut "Change server" (long-press the icon) forgets the address from outside the web app.
@@ -61,9 +64,9 @@ UI in native code.
   (`apps/android/e2e/chrome.mjs`; a title would add its height below the bar).
 - **System bars follow the theme.** The bars are transparent over the page (edge to edge, Android 15+ enforces
   it; MainActivity enables it on older versions); the page paints under them and clears them with
-  `env(safe-area-inset-*)`. That holds on Android System WebView 140 and later: Capacitor 8's built-in SystemBars
-  plugin passes the insets through to the page only there (both of our pages declare `viewport-fit=cover`). On an
-  older WebView, where `env(safe-area-inset-*)` is unreliable (Chromium bug 40699457), it pads the window by the
+  `env(safe-area-inset-*)`. That holds on Android System WebView 140 and later: Capacitor's built-in SystemBars
+  plugin (insets handling `native`, its default from Capacitor 9) passes the insets through to the page only there
+  (both of our pages declare `viewport-fit=cover`). On an older WebView, where `env(safe-area-inset-*)` is unreliable (Chromium bug 40699457), it pads the window by the
   system bar insets instead: the WebView starts right under the status bar and the insets the page sees are 0, so
   the same CSS still clears the bars (#283: the API 34 emulator job, Pixel 6 profile at 2.625x,
   put the WebView's top at 128 px, about the height of its status bar). `lib/native/bars.ts` maps the painted `--chrome` colour to the icon style (dark icons
@@ -93,7 +96,9 @@ UI in native code.
 - **Native device features (#36, plan `docs/superpowers/plans/2026-11-25-native-features.md`).** Each is a small own
   Java plugin in `apps/android` (androidx and the Android framework only: no Play Services, no Firebase, no
   community plugin, no new Gradle dependency) behind one module of `lib/native/`, which does nothing in a browser:
-  `QinqinSpeech` (the system text-to-speech engine: language availability, speak with a rate, the system voice settings; `speech.ts`),
+  `QinqinSpeech` (the system text-to-speech engine: language availability, speak with a rate, the system voice settings,
+  and a word spoken into a WAV in the app's cache directory, returned as base64 and deleted at once, for the model's
+  wave in Say it, #519; `speech.ts`),
   `QinqinFiles` (Storage Access Framework save, chunked: `files.ts`), `QinqinShare` (share sheet, and the queue of
   what arrives from outside: shared text, "Look up in qinqin" from the text selection menu through an activity alias,
   a tapped notification's route: `share.ts`, `incoming.ts`), `QinqinNotifications` (permission, schedule and cancel
@@ -179,7 +184,8 @@ Not allowed:
   `docs/contracts/version/bridge-compat.json`), `main.dom.test.ts` and `style.test.ts` (the house-theme colours
   against `apps/web/src/lib/theme/fallback.ts`) cover the first-run screen;
   `apps/android/android/app/src/test/java/qinqin/shell/ServerStoreTest.java` covers the address guard and the cleartext
-  rule, `ServerCheckTest.java` the not-qinqin classification. The build workflow runs the first-run screen's tests; the
+  rule, `ServerCheckTest.java` the not-qinqin classification, `LoadFailureTest.java` the retry-or-error rule for a
+  failed load. The build workflow runs the first-run screen's tests; the
   emulator job runs the Java tests.
 - Review: that no allowNavigation or a second server URL is added in MainActivity, and that a new overlay is
   reachable by the back button.

@@ -3,7 +3,9 @@
 	// type (All first), each a row with its licence, credit and the packages the server built from it, and Uninstall as
 	// red text; then "Upload a pack" and the staged pack's review — what the server read from it, its licence, the
 	// "I've checked the licence" switch, Install as the one primary and Discard as text. Uninstalling goes through the
-	// confirm sheet with the administrator's re-authentication (admin-reauth.json, contract 149).
+	// confirm sheet with the administrator's re-authentication (admin-reauth.json, contract 149). Available to install
+	// (AvailablePacks, speech/fetch.json) lists the packs the server fetches itself; a speech pack whose files are gone
+	// says so in the installed list.
 	//
 	// API: <PackManager onchange? />
 	import { onDestroy, onMount } from 'svelte';
@@ -27,6 +29,8 @@
 	import Msg from '#lib/ui/Msg.svelte';
 	import { Button, Panel, Row, SectionHeading, Select, SwitchRow, Tabs } from '#lib/ui/index.ts';
 	import AdminConfirmSheet from '#lib/admin/AdminConfirmSheet.svelte';
+	import type { AvailablePack } from '#lib/api/adminSpeech.ts';
+	import AvailablePacks from './AvailablePacks.svelte';
 	import { AdminConfirm, type AdminAction } from '#lib/admin/adminConfirm.svelte.ts';
 	import { adminSectionHref } from '#lib/admin/sections.ts';
 	import {
@@ -92,6 +96,9 @@
 	const app = useApp();
 	const confirm = new AdminConfirm({ here: () => adminSectionHref('packs'), mfa: () => app.auth.user?.mfa });
 	let tab = $state('all');
+	// The packs of Available to install: an installed one whose files are gone (a restored backup) is marked below.
+	let available = $state.raw<AvailablePack[]>([]);
+	const filesMissing = $derived(available.filter((p) => p.filesMissing).map((p) => p.id));
 
 	const groups = $derived(groupPacks(packs));
 	const tabs = $derived([{ id: 'all', label: t('packs.tab.all') }, ...groups.map((g) => ({ id: g.type, label: g.label }))]);
@@ -280,7 +287,7 @@
 			<Msg key="packs.list.none">{#snippet code(text: string)}<code>{text}</code>{/snippet}</Msg>
 		</p>
 	{:else}
-		<Tabs label={t('packs.tab.label')} {tabs} bind:selected={tab}>
+		<Tabs label={t('packs.tab.label')} {tabs} bind:selected={tab} scroll>
 			{#snippet panel()}
 				{#each shown as group (group.type)}
 					<section aria-labelledby="packs-{group.type}">
@@ -299,6 +306,9 @@
 									</p>
 									{#if pack.attribution}
 										<p><span class="label">{t('packs.list.attribution')}</span> {pack.attribution}</p>
+									{/if}
+									{#if pack.type === 'speech' && filesMissing.includes(pack.packId)}
+										<p class="caution">{t('packs.list.filesMissing')}</p>
 									{/if}
 									{#each packagesOf(pack, catalogue?.packages ?? []) as row (row.id)}
 										{@const line = packageLine(row)}
@@ -323,6 +333,14 @@
 			{/snippet}
 		</Tabs>
 	{/if}
+
+	<AvailablePacks
+		onlist={(packs) => (available = packs)}
+		oninstalled={() => {
+			void load();
+			onchange?.();
+		}}
+	/>
 
 	<section aria-labelledby="packs-upload">
 		<SectionHeading text={t('packs.upload.title')} id="packs-upload" />

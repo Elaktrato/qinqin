@@ -71,6 +71,21 @@ export function buildBinary(work: string): string {
 }
 
 /**
+ * buildSpeechFake builds the test-only speech engine (server/cmd/qinqin-speech-fake, plan
+ * 2026-12-09-kokoro-speech-pack.md task F3): it speaks the sidecar's protocol and answers every synth with a 0.5 s
+ * sine, so the natural voice's specs run without a model. Nothing is embedded, so it builds from server/ in place.
+ */
+export function buildSpeechFake(work: string): string {
+	const bin = join(work, 'qinqin-speech-fake');
+	execFileSync('go', ['build', '-trimpath', '-o', bin, './cmd/qinqin-speech-fake'], {
+		cwd: join(repoRoot, 'server'),
+		stdio: 'inherit',
+		env: { ...process.env, CGO_ENABLED: '0', GOFLAGS: '-buildvcs=false' }
+	});
+	return bin;
+}
+
+/**
  * A throw-away secret per test process: it seals the fake AI keys the
  * conversation spec stores, on a server that is deleted with the run.
  */
@@ -101,13 +116,14 @@ export function serverEnv(packs: string): NodeJS.ProcessEnv {
 /**
  * makeTemplate seeds the fixture packs into a fresh data directory and adds
  * the admin. Takes well under a second (the full first-start seed takes minutes).
+ * `packs` are other pack roots to seed instead, in order (the README gallery's bundled packs, e2e/readme).
  */
-export function makeTemplate(bin: string, work: string): string {
+export function makeTemplate(bin: string, work: string, packs: string[] = [fixturePacks]): string {
 	const data = join(work, 'template');
-	const packs = join(work, 'no-packs');
-	mkdirSync(packs, { recursive: true });
-	const env = serverEnv(packs);
-	execFileSync(bin, ['seed', '--data', data, '--packs', fixturePacks], { env, stdio: 'pipe' });
+	const noPacks = join(work, 'no-packs');
+	mkdirSync(noPacks, { recursive: true });
+	const env = serverEnv(noPacks);
+	for (const root of packs) execFileSync(bin, ['seed', '--data', data, '--packs', root], { env, stdio: 'pipe' });
 	execFileSync(bin, ['adduser', '--data', data, '--username', ADMIN.username, '--admin'], {
 		env: { ...env, QINQIN_PASSWORD: ADMIN.password },
 		stdio: 'pipe'

@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "rule": "dictionary/search",
+ "note": "GET /api/search?q=&lang=&kind=&scheme=&level=&limit= (public, #419): the ranked hits, each an entry's base fields (EntryBase, entry.json), source (\"written\", \"gloss\" or the type of the matching reading) and, never null, glosses (the first gloss of each dictionary in the display order of senses/, at most three) and levels (the entry's lowest level per installed scheme, scheme order). The seed: CC-CEDICT and Unihan for 好, a levels pack with 好 at level 1; q=hao&lang=zh. Go: server/internal/api/contract_dictionary_test.go compares a live answer's shape with answer; web: apps/web/src/lib/api/search.contract.test.ts decodes it through search().",
+ "search": {
+  "route": "GET /api/search?q=hao&lang=zh",
+  "answer": [
+   {"id": 4, "language": "zh", "kind": "character", "written": "好",
+    "readings": [{"type": "pinyin", "value": "hǎo", "plain": "hao", "ord": 0}, {"type": "bopomofo", "value": "ㄏㄠˇ", "plain": "ㄏㄠˇ", "ord": 1}],
+    "attrs": {"gb": "1", "hkgrade": "1", "strokes": "6", "tghz": "1"}, "radicalId": 9,
+    "updatedAt": "2026-12-07T10:00:00Z", "deletedAt": null,
+    "source": "pinyin",
+    "glosses": [{"dictionaryId": 2, "gloss": "good"}, {"dictionaryId": 3, "gloss": "good, excellent, fine; well"}],
+    "levels": [{"scheme": "Example scheme", "level": "1"}]}
+  ]
+ }
+}

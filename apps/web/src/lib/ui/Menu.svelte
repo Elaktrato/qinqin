@@ -272,7 +272,7 @@
 		overflow-y: auto;
 		display: grid;
 		padding: var(--space-1);
-		border: 1px solid var(--hair);
+		border: 1px solid var(--float-edge);
 		border-radius: var(--radius);
 		background: var(--panel);
 		color: var(--text);

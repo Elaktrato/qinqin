@@ -208,7 +208,7 @@
 		padding: 0;
 		display: flex;
 		flex-direction: column;
-		border: 1px solid var(--hair);
+		border: 1px solid var(--float-edge);
 		border-bottom: 0;
 		border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
 		background: var(--panel);
@@ -264,8 +264,8 @@
 		min-height: 0;
 		overflow-y: auto;
 		overscroll-behavior: contain;
-		/* viewport-fit=cover: the last rows stay above the home indicator. */
-		padding: 0 1.25rem calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+		/* viewport-fit=cover: the last rows stay above the home indicator and the navigation bar (#483). */
+		padding: 0 1.25rem calc(var(--space-5) + var(--safe-bottom));
 		touch-action: pan-y;
 	}
 	@keyframes sheet-in {

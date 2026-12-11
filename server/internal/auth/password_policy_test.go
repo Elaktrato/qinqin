@@ -157,17 +157,6 @@ func TestCommonPasswordLoading(t *testing.T) {
 	if _, err := auth.LoadCommonPasswords(strings.NewReader("\n \n")); err == nil {
 		t.Error("an empty list loaded")
 	}
-	if c, err := auth.CommonPasswordsFromEnv(func(string) string { return "" }); c != nil || err != nil {
-		t.Errorf("unset = %v, %v", c, err)
-	}
-	if _, err := auth.CommonPasswordsFromEnv(func(string) string { return "/nonexistent/list.txt" }); err == nil {
-		t.Error("a missing file loaded")
-	}
-	path := t.TempDir() + "/list.txt"
-	os.WriteFile(path, []byte("password1234\n"), 0o600)
-	if c, err := auth.CommonPasswordsFromEnv(func(string) string { return path }); err != nil || c.Len() != 1 {
-		t.Errorf("file = %v, %v", c.Len(), err)
-	}
 }
 
 func TestPasswordPolicyValidate(t *testing.T) {

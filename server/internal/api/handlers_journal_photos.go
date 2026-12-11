@@ -34,11 +34,8 @@ func (s *server) photos() journal.Photos {
 }
 
 // handleUploadPhoto serves POST /api/journal/photos.
-func (s *server) handleUploadPhoto(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleUploadPhoto(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	up, err := intake.Receive(w, r, intake.Photo, "")
 	if err != nil {
 		writeUploadError(w, r, err)
@@ -106,11 +103,8 @@ func photoNotFound(w http.ResponseWriter, err error) {
 }
 
 // handleGetPhoto serves GET /api/journal/photos/{id}.
-func (s *server) handleGetPhoto(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleGetPhoto(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	_, data, err := s.photos().Get(r.Context(), u.ID, r.PathValue("id"))
 	if err != nil {
 		photoNotFound(w, err)
@@ -122,11 +116,8 @@ func (s *server) handleGetPhoto(w http.ResponseWriter, r *http.Request) {
 }
 
 // handlePhotoKeepalive serves PUT /api/journal/photos/{id}/keepalive.
-func (s *server) handlePhotoKeepalive(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handlePhotoKeepalive(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	if err := s.photos().Touch(r.Context(), u.ID, r.PathValue("id")); err != nil {
 		photoNotFound(w, err)
 		return
@@ -135,11 +126,8 @@ func (s *server) handlePhotoKeepalive(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleDeletePhoto serves DELETE /api/journal/photos/{id}.
-func (s *server) handleDeletePhoto(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleDeletePhoto(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	if err := s.photos().Delete(r.Context(), u.ID, r.PathValue("id")); err != nil {
 		photoNotFound(w, err)
 		return
@@ -211,11 +199,8 @@ func (s *server) ocrAvailable() bool { return s.ocr != nil && s.ocr.Available() 
 // handleJournalTranscribe serves POST /api/journal/transcribe. Neither engine
 // writes anything but the photo's last_seen_at, and there is no fallback from
 // one engine to the other: the learner picks.
-func (s *server) handleJournalTranscribe(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) handleJournalTranscribe(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	var req struct {
 		WorkspaceID int64  `json:"workspaceId"`
 		PhotoID     string `json:"photoId"`

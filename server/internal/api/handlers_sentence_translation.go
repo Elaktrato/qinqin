@@ -40,7 +40,7 @@ func (s *server) ownSentenceScope(w http.ResponseWriter, r *http.Request) (*mode
 // caller's own sentence takes the cleaned translation (an empty one clears
 // it) and loses an AI mark. 200 with the sentence; 404 for a pack sentence,
 // another user's or a deleted one; 422 for one over 400 code points.
-func (s *server) handlePutSentenceTranslation(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handlePutSentenceTranslation(w http.ResponseWriter, r *http.Request) {
 	u, entryID, sentenceID, ok := s.ownSentenceScope(w, r)
 	if !ok {
 		return
@@ -75,7 +75,7 @@ func (s *server) handlePutSentenceTranslation(w http.ResponseWriter, r *http.Req
 // stored marked with the provider and model and the sentence answered (200).
 // An empty or over-long answer is the provider error bad_reply and stores
 // nothing. The key is decrypted for the call only; it is never logged.
-func (s *server) handleAITranslateSentence(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleAITranslateSentence(w http.ResponseWriter, r *http.Request) {
 	u, entryID, sentenceID, ok := s.ownSentenceScope(w, r)
 	if !ok {
 		return

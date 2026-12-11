@@ -834,7 +834,7 @@
 
 	.toast-region {
 		position: fixed;
-		inset: auto 1rem calc(1rem + max(var(--bottom-bar-space, 0px), env(safe-area-inset-bottom, 0px))) 1rem;
+		inset: auto 1rem calc(1rem + max(var(--bottom-bar-space, 0px), var(--safe-bottom))) 1rem;
 		z-index: var(--layer-float);
 		display: flex;
 		justify-content: center;
@@ -848,7 +848,7 @@
 		gap: 0.5rem 1rem;
 		align-items: center;
 		padding: 0.5rem 1rem;
-		border: 1px solid var(--hair);
+		border: 1px solid var(--float-edge);
 		border-radius: 0.5rem;
 		background: var(--panel);
 		color: var(--text);

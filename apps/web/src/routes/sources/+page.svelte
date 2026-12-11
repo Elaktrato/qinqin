@@ -4,7 +4,8 @@
 	import { t } from '#lib/i18n/index.ts';
 	import Msg from '#lib/ui/Msg.svelte';
 	import { onMount } from 'svelte';
-	import { api } from '#lib/api/client.ts';
+	import { api, getToken } from '#lib/api/client.ts';
+	import { fetchSpeechStatus, type SpeechStatus } from '#lib/api/speech.ts';
 	import { Button, PageHead, Section } from '#lib/ui/index.ts';
 	import type { ComponentPack, Dictionary, FrequencyPack, LemmaPack, Scheme, StrokePack } from '#lib/api/types.ts';
 	import { getComponentPacks, getLemmaPacks } from '#lib/api/components.ts';
@@ -19,7 +20,7 @@
 	import { coreFeatures } from '#lib/features/index.ts';
 	import { listGrammar } from '#lib/features/grammar/api.ts';
 	import type { PackInfo } from '#lib/features/grammar/types.ts';
-	import { coreCredits } from '#lib/sources/coreCredits.ts';
+	import { coreCredits, speechCredits } from '#lib/sources/coreCredits.ts';
 	import { cjkLang, scriptRuns, type NoticeParagraph } from '#lib/sources/notice.ts';
 	import { listSentencePacks, type SentencePack } from '#lib/api/packs.ts';
 	import { getThemes, type ThemesAnswer } from '#lib/api/themes.ts';
@@ -33,6 +34,7 @@
 		packTable,
 		featureCredits,
 		sentencePackSources,
+		speechSection,
 		strokesSection,
 		themesSection,
 		type CreditView,
@@ -87,6 +89,28 @@
 		} catch (err) {
 			audioPacks = [];
 			audioError = message(err, t('sources.error.audio'));
+		}
+	}
+
+	// The Natural voice section is always there (the speech front ends are part of every server); its table lists the
+	// speech packs GET /api/speech offers, which needs a session, so a signed-out visitor sees only the credits.
+	let speechStatus = $state<SpeechStatus | null>(null);
+	let speechError = $state('');
+	let speechSignedIn = $state(true);
+	const speech = $derived(speechSection(speechStatus, speechCredits));
+
+	async function loadSpeech(): Promise<void> {
+		speechError = '';
+		speechSignedIn = Boolean(getToken());
+		if (!speechSignedIn) {
+			speechStatus = null;
+			return;
+		}
+		try {
+			speechStatus = await fetchSpeechStatus();
+		} catch (err) {
+			speechStatus = null;
+			speechError = message(err, t('sources.error.speech'));
 		}
 	}
 
@@ -288,6 +312,7 @@
 		loadFrequency();
 		loadSentences();
 		loadAudio();
+		loadSpeech();
 		loadSchemes();
 		loadComponents();
 		loadOrigins();
@@ -428,8 +453,8 @@
 								<th scope="row" class="name">{@render cell(row.name, row.language)}</th>
 								{@render noteCell(dictionaryTable, row.noteId, row.name)}
 								<td>{row.version}</td>
-								<td>{@render cell(row.license, row.language)}</td>
-								<td>{@render cell(row.attribution, row.language)}</td>
+								<td class="licence">{@render cell(row.license, row.language)}</td>
+								<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 							</tr>
 						{/each}
 					</tbody>
@@ -475,8 +500,8 @@
 								{@render noteCell(frequencyTable, row.noteId, row.name)}
 								<td title={row.language}>{languageLabel(row.language)}</td>
 								<td>{row.version}</td>
-								<td>{@render cell(row.license, row.language)}</td>
-								<td>{@render cell(row.attribution, row.language)}</td>
+								<td class="licence">{@render cell(row.license, row.language)}</td>
+								<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 							</tr>
 						{/each}
 					</tbody>
@@ -519,8 +544,8 @@
 								{@render noteCell(sentencesTable, row.noteId, row.name)}
 								<td title={row.language}>{languageLabel(row.language)}</td>
 								<td>{row.version}</td>
-								<td>{@render cell(row.license, row.language)}</td>
-								<td>{@render cell(row.attribution, row.language)}</td>
+								<td class="licence">{@render cell(row.license, row.language)}</td>
+								<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 							</tr>
 						{/each}
 					</tbody>
@@ -556,8 +581,8 @@
 									{@render noteCell(components.table, row.noteId, row.name)}
 									<td title={row.language}>{languageLabel(row.language)}</td>
 									<td>{row.version}</td>
-									<td>{@render cell(row.license, row.language)}</td>
-									<td>{@render cell(row.attribution, row.language)}</td>
+									<td class="licence">{@render cell(row.license, row.language)}</td>
+									<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -597,8 +622,8 @@
 									{@render noteCell(origins.table, row.noteId, row.name)}
 									<td title={row.language}>{languageLabel(row.language)}</td>
 									<td>{row.version}</td>
-									<td>{@render cell(row.license, row.language)}</td>
-									<td>{@render cell(row.attribution, row.language)}</td>
+									<td class="licence">{@render cell(row.license, row.language)}</td>
+									<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -638,8 +663,8 @@
 									{@render noteCell(pitch.table, row.noteId, row.name)}
 									<td title={row.language}>{languageLabel(row.language)}</td>
 									<td>{row.version}</td>
-									<td>{@render cell(row.license, row.language)}</td>
-									<td>{@render cell(row.attribution, row.language)}</td>
+									<td class="licence">{@render cell(row.license, row.language)}</td>
+									<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -676,8 +701,8 @@
 									{@render noteCell(lemmaRules.table, row.noteId, row.name)}
 									<td title={row.language}>{languageLabel(row.language)}</td>
 									<td>{row.version}</td>
-									<td>{@render cell(row.license, row.language)}</td>
-									<td>{@render cell(row.attribution, row.language)}</td>
+									<td class="licence">{@render cell(row.license, row.language)}</td>
+									<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -719,8 +744,8 @@
 									<td>{themes.themeNames[row.key]}</td>
 									<td>{themes.builtin[row.key] ? t('sources.themes.builtin') : t('sources.themes.installed')}</td>
 									<td>{row.version}</td>
-									<td>{@render cell(row.license, row.language)}</td>
-									<td>{@render cell(row.attribution, row.language)}</td>
+									<td class="licence">{@render cell(row.license, row.language)}</td>
+									<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -766,14 +791,14 @@
 									{@render noteCell(strokes.table, row.noteId, row.name)}
 									<td title={row.language}>{languageLabel(row.language)}</td>
 									<td>{row.version}</td>
-									<td>
+									<td class="licence">
 										{#if strokes.licenseHref[row.key]}
 											<a href={strokes.licenseHref[row.key]} data-sveltekit-reload>{row.license}</a>
 										{:else}
 											{@render cell(row.license, row.language)}
 										{/if}
 									</td>
-									<td>{@render cell(row.attribution, row.language)}</td>
+									<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -813,14 +838,14 @@
 									{@render noteCell(images.table, row.noteId, row.name)}
 									<td title={(images.languages[row.key] ?? []).join(', ')}>{(images.languages[row.key] ?? []).map((code) => languageLabel(code)).join(', ')}</td>
 									<td>{row.version}</td>
-									<td>
+									<td class="licence">
 										{#if images.licenseHref[row.key]}
 											<a href={images.licenseHref[row.key]} rel="noopener">{row.license}</a>
 										{:else}
 											{@render cell(row.license, row.language)}
 										{/if}
 									</td>
-									<td>{@render cell(row.attribution, row.language)}</td>
+									<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -860,14 +885,14 @@
 									{@render noteCell(fonts.table, row.noteId, row.name)}
 									<td title={row.language}>{languageLabel(row.language)}</td>
 									<td>{row.version}</td>
-									<td>
+									<td class="licence">
 										{#if fonts.licenseHref[row.key]}
 											<a href={fonts.licenseHref[row.key]} rel="noreferrer">{row.license}</a>
 										{:else}
 											{@render cell(row.license, row.language)}
 										{/if}
 									</td>
-									<td>{@render cell(row.attribution, row.language)}</td>
+									<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -909,14 +934,14 @@
 								{@render noteCell(audio.table, row.noteId, row.name)}
 								<td title={row.language}>{languageLabel(row.language)}</td>
 								<td>{row.version}</td>
-								<td>
+								<td class="licence">
 									{#if audio.licenseHref[row.key]}
 										<a href={audio.licenseHref[row.key]} rel="noopener">{row.license}</a>
 									{:else}
 										{@render cell(row.license, row.language)}
 									{/if}
 								</td>
-								<td>{@render cell(row.attribution, row.language)}</td>
+								<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 								<td>
 									{#each audio.creditsPages[row.key] ?? [] as link (link.href)}
 										<a href={link.href}>{link.label}</a>{' '}
@@ -938,6 +963,48 @@
 	{:else if audioError}
 		<p class="error" role="alert">{audioError}</p>
 	{/if}
+
+	<Section title={t('sources.speech.title')} headingId="sources-speech">
+		<p class="notice">{t('sources.speech.lede')}</p>
+		{#if speechError}
+			<p class="error" role="alert">{speechError}</p>
+			<Button onclick={loadSpeech}>{t('sources.retry')}</Button>
+		{:else if speech.offered}
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrollable region is keyboard reachable, WCAG 2.1.1) -->
+			<div class="ui-table-scroll" tabindex="0" role="region" aria-labelledby="sources-speech">
+				<table class="ui-table" aria-labelledby="sources-speech">
+					<thead>
+						<tr>
+							<th scope="col">{t('sources.col.name')}</th>
+							<th scope="col">{t('sources.col.language')}</th>
+							<th scope="col">{t('sources.col.version')}</th>
+							<th scope="col">{t('sources.license')}</th>
+							<th scope="col">{t('sources.attribution')}</th>
+						</tr>
+					</thead>
+					<tbody>
+						{#each speech.table.rows as row (row.key)}
+							<tr>
+								<th scope="row" class="name">{@render cell(row.name, row.language)}</th>
+								<td title={row.language}>{languageLabel(row.language)}</td>
+								<td>{row.version}</td>
+								<td class="licence">{@render cell(row.license, row.language)}</td>
+								<td class="attribution">{@render cell(row.attribution, row.language)}</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+		{:else}
+			{#if !speechSignedIn}<p>{t('sources.speech.signedOut')}</p>{:else if speechStatus !== null}<p>{t('sources.speech.none')}</p>{/if}
+		{/if}
+		<h3 class="feature-name" id="sources-speech-credits">{t('sources.speech.engine.title')}</h3>
+		<ul class="credits" aria-labelledby="sources-speech-credits">
+			{#each speech.credits as view (view.name)}
+				{@render credit(view, 'h4')}
+			{/each}
+		</ul>
+	</Section>
 
 	<Section title={t('sources.levels.title')} headingId="sources-levels">
 
@@ -969,8 +1036,8 @@
 								{@render noteCell(levelTable, row.noteId, row.name)}
 								<td title={row.language}>{languageLabel(row.language)}</td>
 								<td>{row.version}</td>
-								<td>{@render cell(row.license, row.language)}</td>
-								<td>{@render cell(row.attribution, row.language)}</td>
+								<td class="licence">{@render cell(row.license, row.language)}</td>
+								<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 							</tr>
 						{/each}
 					</tbody>
@@ -1014,8 +1081,8 @@
 								{@render noteCell(grammarTable, row.noteId, row.name)}
 								<td title={row.language}>{languageLabel(row.language)}</td>
 								<td>{row.version}</td>
-								<td>{@render cell(row.license, row.language)}</td>
-								<td>{@render cell(row.attribution, row.language)}</td>
+								<td class="licence">{@render cell(row.license, row.language)}</td>
+								<td class="attribution">{@render cell(row.attribution, row.language)}</td>
 							</tr>
 						{/each}
 					</tbody>
@@ -1078,10 +1145,31 @@
 		white-space: nowrap;
 	}
 
-	/* A wide table scrolls inside its own named region; no box (#106). */
+	/* A wide table scrolls inside its own named region; no box (#106).
+	   The row header keeps the cells' size and colour, not the column
+	   header's label style, and wraps between words like the other cells.
+	   It keeps room for about twenty characters a line, so a long pack name
+	   takes two or three lines instead of five, and the minimums together
+	   still fit the content column; on a phone the table scrolls inside its
+	   region. */
 	.name {
+		min-inline-size: 12em;
+		font-size: inherit;
 		font-weight: var(--weight-strong);
-		white-space: nowrap;
+		color: inherit;
+	}
+
+	/* A licence name ("Unicode License v3", "CC BY-SA 4.0") gets room for one
+	   line; a longer licence wraps between words. */
+	.licence {
+		min-inline-size: 9em;
+	}
+
+	/* A long attribution wraps, URLs included, instead of widening the table
+	   past the content column; the full text stays. */
+	.attribution {
+		min-inline-size: 10em;
+		overflow-wrap: anywhere;
 	}
 
 	.note-cell {

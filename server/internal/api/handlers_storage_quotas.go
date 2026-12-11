@@ -28,10 +28,7 @@ const (
 
 // handleAdminStorageQuotas serves GET /api/admin/storage/quotas: the server
 // default, every group's quota and every user's override, with names.
-func (s *server) handleAdminStorageQuotas(w http.ResponseWriter, r *http.Request) {
-	if s.requireStorageAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleAdminStorageQuotas(w http.ResponseWriter, r *http.Request) {
 	def, groups, users, err := storage.AllQuotas(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
@@ -59,12 +56,9 @@ func readLimits(w http.ResponseWriter, r *http.Request) (storage.Limits, bool) {
 // handleAdminPutStorageQuota serves PUT /api/admin/storage/quotas/server,
 // /groups/{id} and /users/{id}: replaces that quota (all limits null removes
 // it); audited as storage_quota_changed. 404 for an unknown group or user.
-func (s *server) handleAdminPutStorageQuota(scope string) http.HandlerFunc {
+func (s *adminAPI) handleAdminPutStorageQuota(scope string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		admin := s.requireStorageAdmin(w, r)
-		if admin == nil {
-			return
-		}
+		admin := userOf(r)
 		var id int64
 		if scope != "server" {
 			n, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
@@ -123,10 +117,7 @@ func (s *server) handleAdminPutStorageQuota(scope string) http.HandlerFunc {
 // modification time; never a name, title or content, and nothing to open),
 // filtered by category and user, sorted by size or date, paged. It never
 // starts a scan.
-func (s *server) handleAdminStorageFiles(w http.ResponseWriter, r *http.Request) {
-	if s.requireStorageAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleAdminStorageFiles(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	offset, limit := 0, storageFilesPage
 	if v := q.Get("offset"); v != "" {
@@ -204,10 +195,7 @@ func (s *server) handleAdminStorageFiles(w http.ResponseWriter, r *http.Request)
 
 // handleAdminStorageOrphans serves GET /api/admin/storage/orphans: the files
 // no row points to, measured now (the preview of the removal).
-func (s *server) handleAdminStorageOrphans(w http.ResponseWriter, r *http.Request) {
-	if s.requireStorageAdmin(w, r) == nil {
-		return
-	}
+func (s *adminAPI) handleAdminStorageOrphans(w http.ResponseWriter, r *http.Request) {
 	orphans, err := storage.FindOrphanFiles(r.Context(), s.db, s.dataDir, s.now())
 	if err != nil {
 		log.Printf("storage: list orphaned files: %v", err)
@@ -228,11 +216,8 @@ func (s *server) handleAdminStorageOrphans(w http.ResponseWriter, r *http.Reques
 // handleAdminRemoveStorageOrphans serves POST /api/admin/storage/orphans/remove:
 // lists the orphans again and removes exactly those; audited as
 // storage_orphans_removed with the counts.
-func (s *server) handleAdminRemoveStorageOrphans(w http.ResponseWriter, r *http.Request) {
-	admin := s.requireStorageAdmin(w, r)
-	if admin == nil {
-		return
-	}
+func (s *adminAPI) handleAdminRemoveStorageOrphans(w http.ResponseWriter, r *http.Request) {
+	admin := userOf(r)
 	// Files go for good: the acting administrator re-authenticates (#367).
 	if !s.requireAdminReauthBody(w, r, admin.ID) {
 		return
@@ -258,11 +243,8 @@ func (s *server) handleAdminRemoveStorageOrphans(w http.ResponseWriter, r *http.
 // handleMyStorage serves GET /api/account/storage: the caller's own files by
 // category, measured now, with the limits that apply (0: none) and whether
 // the caller is near (NearShare) or at a limit.
-func (s *server) handleMyStorage(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *adminAPI) handleMyStorage(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	limits, err := storage.EffectiveLimits(r.Context(), s.db, u.ID)
 	if err != nil {
 		writeInternal(w, r)

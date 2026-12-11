@@ -65,6 +65,8 @@ export interface Derived {
 	readableGrades: { again: string; hard: string; good: string; easy: string };
 	/** The focus ring: `accent` when it is at least 3:1 on panel, raised and chrome, else `text`. */
 	focusRing: string;
+	/** The 1px outline of a floating layer: `hair` on a light theme; on a dark one at least 3:1 on panel, raised and chrome. */
+	floatEdge: string;
 	highlightWash: string;
 	/** The reader's highlight colours, named by their hue (yellow = warn). */
 	highlights: { yellow: string; green: string; blue: string; pink: string };

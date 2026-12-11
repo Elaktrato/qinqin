@@ -87,19 +87,23 @@ export interface DictionaryUnits<T> {
 	units: UnitOf<T>[];
 }
 
-/** dictionaryGroups: units grouped by dictionary, dictionaries in first-seen display order. */
+/**
+ * dictionaryGroups: units grouped by dictionary, units in display order, dictionaries in the order of their first
+ * sense in the input (the person's order, #503): a dictionary whose only units are sensitive keeps its place.
+ */
 export function dictionaryGroups<T extends EntrySense>(units: readonly UnitOf<T>[]): DictionaryUnits<T>[] {
-	const byId = new Map<number, DictionaryUnits<T>>();
+	const byId = new Map<number, { group: DictionaryUnits<T>; first: number }>();
 	for (const unit of units) {
 		const { dictionaryId, dictionaryName, license, attribution } = unit.of;
-		let group = byId.get(dictionaryId);
-		if (group === undefined) {
-			group = { dictionaryId, dictionaryName, license, attribution, units: [] };
-			byId.set(dictionaryId, group);
+		let entry = byId.get(dictionaryId);
+		if (entry === undefined) {
+			entry = { group: { dictionaryId, dictionaryName, license, attribution, units: [] }, first: unit.sense };
+			byId.set(dictionaryId, entry);
 		}
-		group.units.push(unit);
+		entry.first = Math.min(entry.first, unit.sense);
+		entry.group.units.push(unit);
 	}
-	return [...byId.values()];
+	return [...byId.values()].sort((a, b) => a.first - b.first).map((e) => e.group);
 }
 
 /** markLabel: the chip of a sensitive unit ("vulgar", "derogatory", "slang"). */

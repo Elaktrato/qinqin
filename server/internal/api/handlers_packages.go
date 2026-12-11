@@ -43,11 +43,8 @@ func (s *server) packageRegistry() datapkg.Registry {
 // tombstones included. It holds no user data; the build error of a row is
 // shown to an administrator's own session only. ETag and If-None-Match
 // make a poll cheap.
-func (s *server) handlePackageCatalogue(w http.ResponseWriter, r *http.Request) {
-	p := s.requirePrincipal(w, r)
-	if p == nil {
-		return
-	}
+func (s *dictAPI) handlePackageCatalogue(w http.ResponseWriter, r *http.Request) {
+	p := principalOf(r)
 	var languages []string
 	if r.URL.Query().Has("languages") {
 		var ok bool
@@ -118,11 +115,8 @@ func etagListed(header, etag string) bool {
 // package file, resumable (Range, If-Range) through http.ServeContent on
 // the open file. The path is built by the registry from the validated id
 // and the integer revision only. At most two downloads per user run at once.
-func (s *server) handlePackageDownload(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handlePackageDownload(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	notFound := func() {
 		writeError(w, http.StatusNotFound, "package_not_found", "No data package with that id and revision.")
 	}

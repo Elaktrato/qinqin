@@ -5,11 +5,10 @@ import { safeSvg, type EntryPicture } from '../api/images';
 import { checkPackage, sha256Hex } from './check';
 import { IMAGES_FORMATS, readImagesPackage, resolvePicture, type ImagesIndex, type PictureKey } from './imagesIndex';
 import type { PackageStore } from './store';
+import type { Entry } from '../api/types';
 
-export interface OfflineEntry {
-	language: string;
-	pictureTargets?: string[];
-}
+/** What offline pictures read of the entry answer (GET /api/entries/{id}). */
+export type OfflineEntry = Pick<Entry, 'language' | 'pictureTargets'>;
 
 export interface OfflinePictureDeps {
 	store: () => PackageStore | null;

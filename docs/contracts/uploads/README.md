@@ -10,6 +10,11 @@ Fixture: `intake.json` (rule `uploads/intake`): `shared`, `rules`, `archives`, `
 `memberNames`, `displayNames` (Go: `server/internal/intake/contract_test.go`, `server/internal/api/uploads_test.go`,
 `server/internal/library/epub/intake_regress_test.go`; web: `apps/web/src/lib/api/uploads.test.ts`).
 
+Fixture: `answers.json` (rule `uploads/answers`, #419): the refusals as a route answers them, `{error, message}` with
+the codes of `intake.json` (a type the rule refuses, a file over the cap, a body that is not multipart, an anonymous
+caller of an administrator route). Go: `server/internal/api/contract_dictionary_test.go` (a live server); web:
+`apps/web/src/lib/api/upload.contract.test.ts` (`uploadWithProgress`).
+
 ## Receiving a file
 
 | Rule | Route | Field | Cap | Types | Kept | Total |

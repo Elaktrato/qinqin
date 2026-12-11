@@ -1,0 +1,100 @@
+{
+ "version": 1,
+ "rule": "dictionary/edit",
+ "note": "PUT /api/entries/{id} {written?, readings?: [{type, value}]} (signed in, #419): replaces the caller's overlay of the entry (overlays/README.md) and answers the entry as GET /api/entries/{id} does for the caller (entry.json), the overlay applied to written and readings; a reading sent as {type, value} reads back plain \"\" and its position as ord. The seed is entry.json's (ann's sentence already deleted). Go: server/internal/api/contract_dictionary_test.go; web: apps/web/src/lib/api/entries.contract.test.ts (updateEntry, with the entry checks of entry.json).",
+ "edit": {
+  "route": "PUT /api/entries/{好} {\"written\": \"好\", \"readings\": [{\"type\": \"pinyin\", \"value\": \"hǎo\"}]}",
+  "answer": {
+   "id": 4,
+   "language": "zh",
+   "kind": "character",
+   "written": "好",
+   "readings": [
+    {
+     "type": "pinyin",
+     "value": "hǎo",
+     "plain": "",
+     "ord": 0
+    }
+   ],
+   "attrs": {
+    "gb": "1",
+    "hkgrade": "1",
+    "strokes": "6",
+    "tghz": "1"
+   },
+   "radicalId": 9,
+   "updatedAt": "2026-12-07T10:00:00Z",
+   "deletedAt": null,
+   "forms": [
+    {
+     "text": "好",
+     "flags": []
+    }
+   ],
+   "senses": [
+    {
+     "dictionaryId": 2,
+     "dictionaryName": "CC-CEDICT test",
+     "packId": "cedict-test",
+     "license": "CC BY-SA 4.0",
+     "attribution": "MDBG",
+     "gloss": "good"
+    },
+    {
+     "dictionaryId": 3,
+     "dictionaryName": "Unihan database",
+     "packId": "unihan",
+     "license": "Unicode License v3 (fixture)",
+     "attribution": "Unicode Consortium (fixture attribution)",
+     "gloss": "good, excellent, fine; well"
+    }
+   ],
+   "senseGroups": [
+    {
+     "dictionaryId": 2,
+     "dictionaryName": "CC-CEDICT test",
+     "packId": "cedict-test",
+     "license": "CC BY-SA 4.0",
+     "attribution": "MDBG",
+     "pos": [],
+     "tags": [
+      "reading:hǎo"
+     ],
+     "glosses": [
+      "good"
+     ],
+     "xrefs": []
+    },
+    {
+     "dictionaryId": 3,
+     "dictionaryName": "Unihan database",
+     "packId": "unihan",
+     "license": "Unicode License v3 (fixture)",
+     "attribution": "Unicode Consortium (fixture attribution)",
+     "pos": [],
+     "tags": [],
+     "glosses": [
+      "good, excellent, fine; well"
+     ],
+     "xrefs": []
+    }
+   ],
+   "variants": [],
+   "badges": [
+    {
+     "schemeId": 1,
+     "schemeName": "Empty scheme",
+     "levelName": "1",
+     "derived": false
+    }
+   ],
+   "sentences": [],
+   "characters": [],
+   "pictureTargets": [
+    "好",
+    "好"
+   ]
+  }
+ }
+}

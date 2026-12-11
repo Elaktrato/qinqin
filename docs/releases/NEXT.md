@@ -1,29 +1,33 @@
 # qinqin: next release
 
-Notes collected for the next release; they move into its `vX.Y.Z.md` when it is cut. v0.11.0's are in
-[`v0.11.0.md`](v0.11.0.md).
+Notes collected for the next release; they move into its `vX.Y.Z.md` when it is cut. v0.12.1's are in
+[`v0.12.1.md`](v0.12.1.md).
 
 ## Upgrading
 
 (nothing yet)
 
-## Changes
+## Changed
 
 - **Pitch accents from Wiktionary (#451):** a second Japanese pitch-accent pack, `wiktionary-pitch` (CC BY-SA 4.0,
   Wiktionary contributors), built from the kaikki.org Japanese extract by `scripts/fetch-wiktionary-pitch.sh` once a
   maintainer pins the extract. With both packs installed UniDic's accent is shown where UniDic has the reading, and
   Wiktionary fills the readings it lacks. Not bundled yet (see [Data and licences](https://github.com/Elaktrato/qinqin/wiki/Data-and-licences#pitch-accents-from-wiktionary)).
-- **Push notifications (#407):** a device subscription that keeps failing is now removed after five failed sends
-  whether the push was a reminder or a one-off notice (journal sharing, the test push); before, only reminders
-  counted. A failure to record a delivery is logged instead of ignored.
-- New wiki page [Cryptography](https://github.com/Elaktrato/qinqin/wiki/Cryptography): every algorithm qinqin uses and which are quantum-safe; [Hardening a server](https://github.com/Elaktrato/qinqin/wiki/Admin-hardening#post-quantum-key-exchange-at-the-proxy) now says how to give your reverse proxy the post-quantum key exchange (X25519MLKEM768) and how to check it (#422).
-- The server log now names failures it used to drop silently (#408): an AI quota row a key check could not write, an
-  update attempt that could not be marked sent, a dangling AI selection that could not be cleared, a reminder outcome
-  that could not be recorded, a font import's failed clean-up, and a study-day transaction that could not be rolled
-  back (its connection is then closed). A provider error answer that is not JSON is logged with `body=not_json`.
-- **API request bodies (#411):** every route that reads a JSON body now answers its errors alike: a member the route
-  does not know, or anything after the JSON value, is 400 `bad_request` "Malformed request body." (about 80 routes
-  used to ignore unknown members), and a body over the route's cap is 413 `too_large` (a few routes answered 400).
-  The app sends only documented members, so nothing changes for it; a script that sends extra members must drop them.
-  The sync push and the event batch still accept unknown members (an offline queue from another app version).
-- The wiki has a new [Database schema](https://github.com/Elaktrato/qinqin/wiki/Database-schema) page: every table, column, key, index and trigger a server has after all migrations, generated from the migrations themselves (#413).
+- **Natural voice wording.** Server admin's **Speech** tile is now called **Natural voice**, like its page, Settings and
+  Sources (German „Natürliche Stimme", Japanese 「自然な音声」). After **Empty cache** the note reads "The clip cache has been
+  emptied." In Japanese, Settings → Sound and speaking's section is now 「自然な音声（サーバーで作成）」; in German, Say it's
+  model label is „Vorlage · natürliche Stimme" and its privacy line says the server „erzeugt" the voice.
+
+## Dependencies
+
+Every dependency at its newest version on 2026-12-11 (record: `docs/superpowers/plans/2026-12-11-deps-upgrade.md`);
+no major version moved; two tests were adapted to jsdom 31.2, which now behaves like a browser (matchMedia, pointer capture).
+
+- **Go modules:** anthropic-sdk-go 2.21.0, golang.org/x/net 0.65.0, x/crypto 0.61.0, x/image 0.49.0, x/text 0.45.0,
+  x/sys 0.51.0; Go stays 1.27.5 (the newest release).
+- **Web:** Playwright 1.66.0 (Chromium 160 for the end-to-end tests), SvelteKit 3.5.2, Vite 8.4.2, jsdom 31.2.0,
+  @axe-core/playwright 4.14.1. TypeScript stays 6 (svelte-check 4 does not take 7 yet).
+- **Android:** Capacitor 9.1.1, the Android Gradle Plugin 9.5.3, Gradle 9.9.4, androidx.webkit 1.18.0.
+- **Speech engine:** siphasher 1.0.5 (`ort` 2.0.0-rc.15 and jpreprocess 0.17.0 are already the newest).
+- **Image:** Node 26.15.0 for the web build stage; the Go build stage moves to `golang:1.27-alpine3.25`.
+- **CI:** govulncheck v1.11.0. Every action was already at its newest release.

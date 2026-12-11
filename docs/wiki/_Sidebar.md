@@ -82,6 +82,7 @@
 **Developing**
 
 - [Development](Development)
+- [Architecture overview](Architecture-overview)
 - [Project layout](Project-layout)
 - [Database schema](Database-schema)
 - [Translating qinqin](Translating-qinqin)

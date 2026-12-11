@@ -25,7 +25,8 @@ export interface StarterSetEntry extends EntryBase {
 	pictureConcept: string;
 }
 
-export interface StarterSetBody extends StarterSetInfo {
+/** GET /api/starter-sets/{id}: the set's fields without wordCount (its entries are the words found), and its entries. */
+export interface StarterSetBody extends Omit<StarterSetInfo, 'wordCount'> {
 	entries: StarterSetEntry[];
 }
 

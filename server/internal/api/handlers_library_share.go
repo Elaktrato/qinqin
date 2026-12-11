@@ -86,11 +86,8 @@ func (s *server) pruneCopies(ctx context.Context, id int64) {
 
 // handleGetBookShare serves GET /api/library/books/{id}/share: {share: … |
 // null}, the caller's own book's groups.
-func (s *server) handleGetBookShare(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleGetBookShare(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "book")
 	if !ok {
 		return
@@ -108,11 +105,8 @@ func (s *server) handleGetBookShare(w http.ResponseWriter, r *http.Request) {
 // (an empty list stops: {share: null}). A group the caller is not an active
 // member of is 404. Members out of the caller's reach never see it (the
 // list and the reader check each one).
-func (s *server) handlePutBookShare(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handlePutBookShare(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "book")
 	if !ok {
 		return
@@ -155,11 +149,8 @@ func (s *server) handlePutBookShare(w http.ResponseWriter, r *http.Request) {
 
 // handleDeleteBookShare serves DELETE /api/library/books/{id}/share: stops
 // sharing the caller's book (204); the members' copies go.
-func (s *server) handleDeleteBookShare(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleDeleteBookShare(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "book")
 	if !ok {
 		return
@@ -175,11 +166,8 @@ func (s *server) handleDeleteBookShare(w http.ResponseWriter, r *http.Request) {
 // handleSharedBooks serves GET /api/library/shared: {withMe, mine}, the
 // books others in reach share with the caller and the caller's own shared
 // books. The caller's copies that lost their book are pruned first.
-func (s *server) handleSharedBooks(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleSharedBooks(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	ctx := r.Context()
 	if _, err := s.blockedPeers(r, u); err != nil {
 		writeInternal(w, r)
@@ -224,11 +212,8 @@ func (s *server) handleSharedBooks(w http.ResponseWriter, r *http.Request) {
 // handleOpenSharedBook serves POST /api/library/shared/{id}/open
 // {workspace}: the caller's linked copy of the shared book {id} in one of
 // their workspaces of its language (201 made, 200 already there).
-func (s *server) handleOpenSharedBook(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleOpenSharedBook(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "book")
 	if !ok {
 		return
@@ -275,11 +260,8 @@ func (s *server) handleOpenSharedBook(w http.ResponseWriter, r *http.Request) {
 // handleSharedHighlights serves GET /api/library/books/{id}/shared-highlights:
 // the group highlights on the caller's book (their text or a linked copy),
 // those of people out of reach left out.
-func (s *server) handleSharedHighlights(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleSharedHighlights(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "book")
 	if !ok {
 		return
@@ -326,11 +308,8 @@ func (s *server) filterHighlights(w http.ResponseWriter, r *http.Request, u *mod
 // handleShowSharedHighlights serves PUT /api/library/books/{id}/shared-highlights
 // {show}: whether the caller's highlights on this book show to its groups;
 // answers the group highlights as GET does.
-func (s *server) handleShowSharedHighlights(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *socialAPI) handleShowSharedHighlights(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "book")
 	if !ok {
 		return
@@ -364,11 +343,8 @@ func (s *server) handleShowSharedHighlights(w http.ResponseWriter, r *http.Reque
 // handleRemoveGroupBook serves DELETE /api/groups/{id}/shared-books/{bookId}:
 // a group admin removes a book from their group (204); the members' copies
 // that lost it go.
-func (s *server) handleRemoveGroupBook(w http.ResponseWriter, r *http.Request) {
-	_, group, ok := s.requireGroupAdmin(w, r)
-	if !ok {
-		return
-	}
+func (s *socialAPI) handleRemoveGroupBook(w http.ResponseWriter, r *http.Request) {
+	group := groupOf(r)
 	id, ok := groupPathID(w, r, "bookId", "book")
 	if !ok {
 		return

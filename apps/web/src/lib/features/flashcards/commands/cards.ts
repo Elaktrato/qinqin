@@ -11,7 +11,7 @@ import { cleanSkipKinds, compareCanonical } from '#lib/studycore/canonical.ts';
 import { cardKey } from '#lib/studycore/reviewParse.ts';
 import { cardRow } from '#lib/studycore/rows.ts';
 import { GENERAL_DECK_ID, type StudyCard, type StudyCardKind } from '#lib/studycore/types.ts';
-import { extraOf, freshCardId, studyDelete, studyWrite, type StudySnapshot } from '#lib/studycore/plan.ts';
+import { extraOf, freshCardId, studyDelete, studyRowKey, studyWrite, type StudySnapshot } from '#lib/studycore/plan.ts';
 import { planningView } from '#lib/studycore/data.ts';
 import { withSuspension, type SuspendReason } from '#lib/studycore/suspend.ts';
 import { withBury } from '#lib/studycore/bury.ts';
@@ -76,9 +76,9 @@ export async function addCard(
 		if (opts.sentenceId !== undefined) {
 			card.sentenceId = opts.sentenceId;
 		}
-		// The id of a deleted card revives its tombstone (and its extra).
+		// The id of a deleted card revives its tombstone (and its extra). Offline it waits in the outbox (#455).
 		const write = studyWrite(snap, 'cards', cardRow(card, extraOf(snap, 'cards', card.id)));
-		if (write !== null) await pushStudy(study, workspaceId, [write]);
+		if (write !== null) await pushStudy(study, workspaceId, [write], { offline: 'add' });
 		return card;
 	});
 }
@@ -210,7 +210,9 @@ export async function restoreCards(
 	for (let i = 0; i < todo.length; i++) {
 		try {
 			const write = studyWrite(snap, 'cards', cardRow(todo[i], extraOf(snap, 'cards', todo[i].id)));
-			if (write !== null) await pushStudy(study, workspaceId, [write]);
+			// Offline it waits (#455): bringing a tombstone back is an add, anything else an edit.
+			const revives = snap.stored.get(studyRowKey.card(todo[i].id))?.deletedAt != null;
+			if (write !== null) await pushStudy(study, workspaceId, [write], { offline: revives ? 'add' : 'edit' });
 		} catch (err) {
 			throw new PartialCardsError(
 				errorText(err, t('study.store.undoFailed')),
@@ -253,7 +255,7 @@ export async function moveCards(
 				'cards',
 				cardRow({ ...row, deckIds: [deckId] }, extraOf(snap, 'cards', row.id)),
 			);
-			if (write !== null) await pushStudy(study, workspaceId, [write]);
+			if (write !== null) await pushStudy(study, workspaceId, [write], { offline: 'edit' });
 			moved.push(row);
 		} catch (err) {
 			throw new PartialCardsError(
@@ -297,7 +299,7 @@ async function setSuspension(
 	for (const row of rows.filter((candidate) => (candidate.suspended !== undefined) !== suspended)) {
 		try {
 			const write = studyWrite(snap, 'cards', cardRow(next(row), extraOf(snap, 'cards', row.id)));
-			if (write !== null) await pushStudy(study, workspaceId, [write]);
+			if (write !== null) await pushStudy(study, workspaceId, [write], { offline: 'edit' });
 			changed.push(row);
 		} catch (err) {
 			throw new PartialCardsError(errorText(err, t('study.store.updateFailed')), changed, err);
@@ -361,7 +363,7 @@ export async function buryCards(
 	for (const row of rowsOfKeys(cards, ids).filter((candidate) => (candidate.buried?.day ?? null) !== day)) {
 		try {
 			const write = studyWrite(snap, 'cards', cardRow(withBury(row, day), extraOf(snap, 'cards', row.id)));
-			if (write !== null) await pushStudy(study, workspaceId, [write]);
+			if (write !== null) await pushStudy(study, workspaceId, [write], { offline: 'edit' });
 			changed.push(row);
 		} catch (err) {
 			throw new PartialCardsError(errorText(err, t('study.store.updateFailed')), changed, err);
@@ -399,7 +401,7 @@ async function rewriteSkips(
 		if (JSON.stringify(updated.skipKinds ?? []) === JSON.stringify(row.skipKinds ?? [])) continue;
 		try {
 			const write = studyWrite(snap, 'cards', cardRow(updated, extraOf(snap, 'cards', row.id)));
-			if (write !== null) await pushStudy(study, workspaceId, [write]);
+			if (write !== null) await pushStudy(study, workspaceId, [write], { offline: 'edit' });
 			changed.push(row);
 		} catch (err) {
 			throw new PartialCardsError(

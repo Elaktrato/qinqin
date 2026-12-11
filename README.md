@@ -26,55 +26,56 @@ database and the SvelteKit web app embedded in the binary.
   per-user setting, and each workspace may choose its own.
 - **Accounts**: registration modes and invites, two-step sign-in, password reset by mail, personal backup
   and restore, and a server backup for administrators.
-- **Installable app**: the web app installs as a PWA and keeps studying offline; reviews sync when you are
-  back online.
+- **Installable app**: the web app installs as a PWA and keeps studying offline; dictionaries kept on the device
+  answer search, word pages and the Reader's lookup offline, and cards added offline sync with the reviews when you
+  are back online. Installing and offline use need https.
 - **Browser add-on**: the reader's lookup popup on any web page in Chrome, Edge and Firefox (hold Shift and point),
   with Add to deck and the page sentence; it talks only to your own server with a revocable access token and sends
   only the sentence you point at. Installed by hand from the release zip.
 
 ## Screenshots
 
-Demo data only (a made-up account).
+Demo data only (a made-up account), in the house theme qinqin Night.
 
-![Home with the garden heatmap, activity chips and the daily goal](docs/assets/screenshots/home-1440-latte.png)
+![Home in qinqin Night with the garden heatmap, activity chips and the daily goal](docs/assets/screenshots/home-1440-qinqin-night.png)
 
 *Home: the garden heatmap, activity by type, the daily goal and the week's numbers.*
 
-![A flashcard after the answer, with the four grade buttons and their intervals](docs/assets/screenshots/session-1440-mocha.png)
+![A flashcard after the answer, with the four grade buttons and their intervals](docs/assets/screenshots/session-1440-qinqin-night.png)
 
 *A flashcard after the answer: readings and meanings, then Again / Hard / Good / Easy with their intervals.*
 
-![The reader with a word's lookup popup open](docs/assets/screenshots/reader-1440-rosepine-dawn.png)
+![The reader with a word's lookup popup open](docs/assets/screenshots/reader-1440-qinqin-night.png)
 
 *The reader with a word's lookup popup: readings, level, meanings and Add to deck.*
 
 <details>
 <summary>More screenshots</summary>
 
-![The reader's lookup as a phone bottom sheet](docs/assets/screenshots/reader-sheet-360-rosepine.png)
+![The reader's lookup as a phone bottom sheet](docs/assets/screenshots/reader-sheet-360-qinqin-night.png)
 
-![A journal entry's review with corrections in the right margin](docs/assets/screenshots/journal-1440-nord.png)
+![A journal entry's review with corrections in the right margin](docs/assets/screenshots/journal-1440-qinqin-night.png)
 
-![Search with the selected entry beside the results](docs/assets/screenshots/search-entry-1440-gruvbox.png)
+![Search with the selected entry beside the results](docs/assets/screenshots/search-entry-1440-qinqin-night.png)
 
-![Stats overview with four numbers and the activity widgets](docs/assets/screenshots/stats-overview-1440-latte.png)
+![Stats overview with four numbers and the activity widgets](docs/assets/screenshots/stats-overview-1440-qinqin-night.png)
 
-![The character mastery map with the level filter](docs/assets/screenshots/stats-characters-1024-gruvbox.png)
+![The character mastery map with the level filter](docs/assets/screenshots/stats-characters-1024-qinqin-night.png)
 
-![The week with four numbers and paired daily bars](docs/assets/screenshots/stats-week-360-mocha.png)
+![The week with four numbers and paired daily bars](docs/assets/screenshots/stats-week-360-qinqin-night.png)
 
-![The phone drawer with Home and then Search first](docs/assets/screenshots/drawer-360-mocha.png)
+![The phone side menu open, with the workspaces and the places](docs/assets/screenshots/drawer-360-qinqin-night.png)
 
-![The decks view with the overall numbers and the deck list](docs/assets/screenshots/decks-1024-macchiato.png)
+![The decks view with the overall numbers and the deck list](docs/assets/screenshots/decks-1024-qinqin-night.png)
 
-![Settings → Appearance on a phone, with the qinqin themes first](docs/assets/screenshots/settings-appearance-360-frappe.png)
+![Settings → Appearance on a phone, with the qinqin themes first](docs/assets/screenshots/settings-appearance-360-qinqin-night.png)
 
-![The sign-in page on a phone](docs/assets/screenshots/sign-in-360-latte.png)
+![The sign-in page on a phone](docs/assets/screenshots/sign-in-360-qinqin-night.png)
 
 </details>
 
-Dictionary data in the screenshots: CC-CEDICT, CC BY-SA 4.0; text: Lu Xun, public domain; theme credits:
-[`docs/sources.md`](docs/sources.md).
+Dictionary data in the screenshots: CC-CEDICT, CC BY-SA 4.0, and the Unicode Unihan database; text: Lu Xun, public
+domain; theme credits: [`docs/sources.md`](docs/sources.md).
 
 ## Quick start
 
@@ -158,7 +159,7 @@ The full documentation is the [qinqin wiki](https://github.com/Elaktrato/qinqin/
 
 ## Development
 
-Go 1.27.4+ and Node.js 24+. Run the server from `server/` with `go run ./cmd/qinqin` (seed it with
+Go 1.27.5+ and Node.js 24+. Run the server from `server/` with `go run ./cmd/qinqin` (seed it with
 `go run ./cmd/qinqin seed --packs ../plugins/data`), and the web app's dev server with
 `npm --prefix apps/web install && npm --prefix apps/web run dev` (it proxies `/api` to `127.0.0.1:8080`).
 

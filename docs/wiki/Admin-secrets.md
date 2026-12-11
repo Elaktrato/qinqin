@@ -40,6 +40,7 @@ a test fails when a new one is not. The secrets:
 | `registration_requests.hash` | Passwords of sign-ups waiting for approval (argon2id, #321) |
 | `mfa_recovery_codes.code_hash` | Recovery codes (SHA-256 of 80 random bits each, single use) |
 | `sessions.token_hash` | Session tokens (SHA-256 of 256 random bits) |
+| `sessions.old_token_hash` | The session token a move to the cookie replaced, until the new cookie is first used (SHA-256) |
 | `access_tokens.token_hash` | [Personal access tokens](API-Access-tokens) (SHA-256) |
 | `invites.token_hash` | Invite links (SHA-256) |
 | `password_resets.token_hash` | Reset links (SHA-256) |

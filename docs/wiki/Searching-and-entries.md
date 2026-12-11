@@ -51,12 +51,18 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
   are folded behind **Show n more meanings**, in the Reader's lookup they come after **Show more senses**, and lists
   that show one meaning (search results, Starter words, a word's characters) never pick them; the word page shows
   them all. A word whose only meaning is vulgar shows it, marked (docs/contracts/senses).
-- **A short meaning first for Japanese words** (#373). Words on the JLPT lists carry Jonathan Waller's short
-  English meaning (the *Short meanings (JLPT words, Waller via OpenJLPT)* dictionary): cards and the Reader's lookup
-  show it first, with JMdict's meanings behind **Show n more meanings** / **Show more senses**; the word page shows
-  every dictionary in full, JMdict included. A card that keeps another reading of the word shows JMdict as before.
-  Hiding the dictionary in a workspace ([Workspaces and languages](Workspaces-and-languages)) brings the full lookup
-  popup back.
+- **Your dictionary order wins everywhere** (#503). The order you set in Settings → Dictionaries and packs decides
+  which dictionary answers first in the Reader's lookup, the browser add-on, on the word page and on every card face.
+  The lookup shows your first dictionary's meanings (at most three) and the others, in your order, after **Show more
+  senses**; once several dictionaries show, each one's first meaning starts with its name. Cards show every
+  dictionary at once, in your order, each under its name (the back may scroll on a phone); only slang, vulgar and
+  derogatory meanings stay behind **Show n more meanings**. A dictionary you switched off or keep out of the reader
+  and hover lookup is left out of cards too, in the workspace the card is studied in. A Yomitan dictionary's
+  formatting (bold, tables, pictures) shows on cards as in the lookup.
+- **Short meanings for Japanese words** (#373). Words on the JLPT lists carry Jonathan Waller's short English meaning
+  (the *Short meanings (JLPT words, Waller via OpenJLPT)* dictionary). It sits where you put it in your dictionary
+  order, like any other dictionary; lists that show one meaning (Starter words, frequency lists, a word's characters)
+  use it.
 - **Surname, abbreviation and variant lines after the everyday meaning.** A CC-CEDICT line that starts "surname",
   "abbr. for", "variant of", "see", "used in", "(archaic)" or "(classical)", and a JMdict sense marked archaic,
   obsolete, rare, dated or a surname, comes after the everyday meanings everywhere: 书 is "book" before "abbr. for
@@ -72,7 +78,7 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
 - **Related** lists the dictionaries' cross-references to other words, linked to search.
 - **Word map** (a [visual aid](Settings-tour#reading-aids), on by default, signed in): the word in the middle and a branch for each kind of word around it: **Words with the same character** (for each character of the word, the words that contain it, words of your installed level lists first, each with its reading and meaning), **Related** (the dictionaries' cross-references), **Opposites** (JMdict's antonyms and CC-CEDICT's "opposite:" notes) and **Looks like** (the look-alike characters of the [look-alike drill](Practice-and-drills)). Each branch has its own line (solid, dashed, dotted, double) beside its name; every word is a link. **Show as text** lists the map line by line. Readings follow your romanisation settings. JMdict's opposites appear after the dictionary is imported again (`qinqin seed`). There are no synonyms: no openly licensed synonym list is bundled.
 - **Level badges** (HSK, JLPT and other level schemes you have installed) appear in the entry's header; word-based schemes derive badges for their characters.
-- **The header** shows the word large, a Chinese variant beside it labelled traditional or simplified, the readings with a play button, and chips for the levels, the frequency rank, the kind and the decks containing the entry. **Add to deck** is the main action; **Choose a deck** picks another deck. On a phone the same add button sits in the top bar.
+- **The header** shows the word large, a Chinese variant beside it labelled traditional or simplified, the readings with a play button, and chips for the levels, the frequency rank, the kind and the decks containing the entry. **+** (Add to deck) is the main action; **Choose a deck** picks another deck. Beside it are icons for **I know this** (a check, in the accent once the word is marked known), **Edit** (a pencil) and **Share**; each shows its name on hover. On a phone the same add button sits in the top bar.
 - **Characters** in a word name each character's own entry; each row shows the reading, gloss, radical, stroke count and level when they are known. **Stroke order** plays stroke by stroke over the character's outline with a progress line (勤 · 3 of 13), pauses, and loops, in the theme's accent colour on a transparent background. While the stroke data loads, its place is held, so the page does not jump; if it cannot be loaded (offline, a server error), **Try again** loads it without reloading the page. The data comes from the server's stroke packs, one small file per character, and is kept for offline use once seen online, and for the characters of your saved cards when the app prepares for offline use ([Install as an app and study offline](Install-and-offline)).
 - **Frequency**: a rank chip appears where a frequency pack covers the word. Frequency also orders lookup results when a pack exists.
 - **Example sentences** come from installed sentence packs plus your own. Sentences you save are private to you; one saved from a book says which book and chapter, and opens it there. Each of your own sentences (saved from the [reader](Reader#saving-more-sentences-of-a-word)) has **Remove**, which also removes the Build the sentence and Read the sentence cards made from it, and **Reading card**, which makes a [Read the sentence](Flashcards-study-sessions#card-types) card of it in the current workspace (#184). Its translation can be typed (**Add a translation**, **Edit translation**; at most 400 characters, empty removes it) or asked from your own AI provider (**Translate with AI**, marked "Translated by AI"; a typed one replaces it and drops the mark).
@@ -111,7 +117,7 @@ A wrong reading, meaning, part of speech or measure word, or a missing example: 
 
 ## Add to deck
 
-Press **Add to deck** next to an entry's title. The card joins the General deck and keeps the entry's first example sentence for context; **Choose a deck** opens a menu of your other decks and adds the card there instead. In a deck, the button reads **In study deck**. See [Flashcards: study sessions](Flashcards-study-sessions).
+Press **+** (Add to deck, its name on hover) next to an entry's title. The card joins the General deck and keeps the entry's first example sentence for context; **Choose a deck** opens a menu of your other decks and adds the card there instead. In a deck, the button reads **In study deck**. See [Flashcards: study sessions](Flashcards-study-sessions).
 
 ## Lookup history
 

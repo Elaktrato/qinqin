@@ -30,10 +30,7 @@ import (
 // pack stated them. Packs without a recorded licence (sentence packs
 // imported before the registry) list with empty fields; the web shows
 // them as "Licence not recorded".
-func (s *server) handleListPacks(w http.ResponseWriter, r *http.Request) {
-	if u := s.requireAdmin(w, r); u == nil {
-		return
-	}
+func (s *dictAPI) handleListPacks(w http.ResponseWriter, r *http.Request) {
 	list, err := packs.List(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
@@ -46,13 +43,11 @@ func (s *server) handleListPacks(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleUninstallPack serves DELETE /api/admin/packs/{type}/{packId}:
-// uninstalls one pack of any type. Pack files under <data>/packs stay.
+// uninstalls one pack of any type. Pack files under <data>/packs stay, but
+// for a speech pack's, which are its data (<data>/packs/speech/<id>).
 // The acting administrator re-authenticates; audited pack_uninstalled (#367).
-func (s *server) handleUninstallPack(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleUninstallPack(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	if scopedPackID(r.PathValue("packId")) {
 		writeError(w, http.StatusNotFound, "not_found", "Pack not found.") // #318: a group or personal pack is its owner's
 		return
@@ -64,6 +59,7 @@ func (s *server) handleUninstallPack(w http.ResponseWriter, r *http.Request) {
 	defer s.packMu.Unlock()
 	err := packs.Uninstall(r.Context(), s.db, r.PathValue("type"), r.PathValue("packId"),
 		packs.WithAudioStore(filepath.Join(s.dataDir, "audio")), packs.WithFontStore(filepath.Join(s.dataDir, "fonts")),
+		packs.WithSpeechStore(packs.SpeechStore(s.dataDir)),
 		packs.WithOnChange(s.packChanged))
 	switch {
 	case errors.Is(err, packs.ErrUnknownType):
@@ -96,7 +92,7 @@ type sentencePackBody struct {
 // registered sentence packs by name, public like the other pack lists so
 // the Sources page can credit them. Legacy packs without a registry row
 // have nothing to credit and are not listed.
-func (s *server) handleListSentencePacks(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleListSentencePacks(w http.ResponseWriter, r *http.Request) {
 	packs, err := sentences.ListPacks(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
@@ -217,11 +213,8 @@ type stagedResponse struct {
 // can review the licence before anything is imported. A stage slot is
 // reserved before the body is read, so concurrent uploads cannot each
 // spool a full-size pack.
-func (s *server) handleStagePack(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleStagePack(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	packsDir := filepath.Join(s.dataDir, "packs")
 	if err := os.MkdirAll(packsDir, 0o755); err != nil {
 		writeInternal(w, r)
@@ -300,6 +293,10 @@ func (s *server) handleStagePack(w http.ResponseWriter, r *http.Request) {
 	m := pk.Manifest
 	if m.Type == pack.TypeAudio {
 		writeError(w, http.StatusUnprocessableEntity, "pack_type_unsupported", "Audio packs cannot be uploaded: install them with scripts/fetch-audio-kanjialive.sh (or the Commons tool) and `qinqin seed`.")
+		return
+	}
+	if m.Type == pack.TypeSpeech {
+		writeError(w, http.StatusUnprocessableEntity, "pack_type_unsupported", "Speech packs cannot be uploaded: install it from Available to install (Server admin → Packs), or with `qinqin packs fetch` and `qinqin seed` on a server without internet.")
 		return
 	}
 	if !packs.Installable(m.Type) {
@@ -388,11 +385,8 @@ func (s *server) handleStagePack(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleDiscardStaged serves DELETE /api/admin/packs/staged/{token}.
-func (s *server) handleDiscardStaged(w http.ResponseWriter, r *http.Request) {
-	u := s.requireAdmin(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleDiscardStaged(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	dir, found, busy := s.stages().discard(r.PathValue("token"), u.ID, s.now())
 	switch {
 	case !found:

@@ -1,0 +1,28 @@
+{
+ "version": 1,
+ "rule": "languages/api",
+ "note": "GET /api/languages (public, #419): every known language, sorted by code: [{code, name, installed, kind}]. installed: the language has dictionary data; kind: code for a built-in code pack (profiles.json: zh, ja), data for a data-only language an administrator registered (admin-api.json). name may be a pack title, so a client labels a language from its code. The seed: CC-CEDICT and JMdict excerpts, the data-only eo registered. Go: server/internal/api/contract_dictionary_test.go (TestContractLanguages); web: apps/web/src/lib/api/languages.contract.test.ts (listLanguages).",
+ "languages": {
+  "route": "GET /api/languages",
+  "answer": [
+   {
+    "code": "eo",
+    "name": "eo",
+    "installed": false,
+    "kind": "data"
+   },
+   {
+    "code": "ja",
+    "name": "ja",
+    "installed": true,
+    "kind": "code"
+   },
+   {
+    "code": "zh",
+    "name": "zh",
+    "installed": true,
+    "kind": "code"
+   }
+  ]
+ }
+}

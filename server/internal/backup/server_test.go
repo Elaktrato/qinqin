@@ -56,6 +56,10 @@ func TestWriteServerContentsAndExclusions(t *testing.T) {
 		"books/1/1.json": "[]", "books/1/.restore-abc/9.json": "STAGING", "packs/p/manifest.json": "{}", "packs/.stage-x/m.json": "STAGE",
 		"audio/aa/clip.mp3": "AUDIO", "journal/1/photo": "PHOTO", "cache/sources/x": "CACHE", "tmp/restore/z.zip": "TMP",
 		"backups/pre-restore/1/a.zip": "SAFETY", "qinqin.db-wal": "", "ai-speech/1/clip.mp3": "AI-VOICE-CACHE",
+		// The natural voice: its packs and its clip cache are fetched or made again.
+		"packs/speech/kokoro-zh/1/model_quantized.onnx": "SPEECH-MODEL", "packs/speech/kokoro-zh/1/manifest.json": "{}",
+		"speech-cache/ab/" + strings.Repeat("ab", 32) + ".wav": "SPEECH-CLIP",
+		"packs/speechless/manifest.json":                       "{}", // only packs/speech/ itself is left out
 	} {
 		writeFileAt(t, w.Data, rel, c)
 	}
@@ -69,13 +73,13 @@ func TestWriteServerContentsAndExclusions(t *testing.T) {
 	if order[len(order)-1] != "BACKUP-INFO.json" {
 		t.Errorf("order %v", order)
 	}
-	for _, want := range []string{"qinqin.db", "books/1/1.json", "packs/p/manifest.json", "audio/aa/clip.mp3"} {
+	for _, want := range []string{"qinqin.db", "books/1/1.json", "packs/p/manifest.json", "audio/aa/clip.mp3", "packs/speechless/manifest.json"} {
 		if files[want] == nil {
 			t.Errorf("%s missing from %v", want, order)
 		}
 	}
 	for name := range files {
-		for _, bad := range []string{"journal/", "ai-speech/", "cache/", "tmp/", "backups/", ".restore-", ".stage-", "link"} {
+		for _, bad := range []string{"journal/", "ai-speech/", "cache/", "tmp/", "backups/", ".restore-", ".stage-", "link", "packs/speech/", "speech-cache/"} {
 			if strings.Contains(name, bad) {
 				t.Errorf("%s must not be in a server backup", name)
 			}
@@ -209,5 +213,13 @@ func TestCheckSpaceCountsTheOutputArchive(t *testing.T) {
 	}
 	if got := EstimateServerBytes(clean, Include{Books: true}); got != 1000 {
 		t.Errorf("estimate %d, want 1000", got)
+	}
+	// The speech packs and the clip cache are not in the archive, so not in
+	// the estimate either.
+	writeFileAt(t, clean, "packs/p/manifest.json", strings.Repeat("p", 20))
+	writeFileAt(t, clean, "packs/"+SpeechPacksDir+"/kokoro-ja/1/model_quantized.onnx", strings.Repeat("m", 5000))
+	writeFileAt(t, clean, "speech-cache/ab/clip.wav", strings.Repeat("w", 7000))
+	if got := EstimateServerBytes(clean, Include{Books: true, Packs: true}); got != 1020 {
+		t.Errorf("estimate %d, want 1020 (no speech pack, no clip)", got)
 	}
 }

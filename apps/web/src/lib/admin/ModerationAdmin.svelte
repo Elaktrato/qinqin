@@ -21,6 +21,7 @@
 		{ id: 'decks', label: t('admin.review.decks') }
 	]}
 	bind:selected={tab}
+	scroll
 >
 	{#snippet panel(id)}
 		{#if id === 'reports'}

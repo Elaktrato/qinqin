@@ -67,7 +67,7 @@ test('reviews graded offline are sent once when the browser is back online', asy
 	// last grade, so a review stamped at sending time would be told apart.
 	await expect.poll(() => Math.floor(Date.now() / 1000)).toBeGreaterThan(Math.floor(lastGrade / 1000));
 	await context.setOffline(false);
-	await expect(page.getByText('All reviews sent.')).toBeVisible();
+	await expect(page.getByText('Everything saved offline is sent.')).toBeVisible();
 	await expect.poll(async () => (await learner.api.reviews(ws)).length).toBe(total);
 
 	// Each review reached the server once, with its grade and the time it was graded.
@@ -129,7 +129,7 @@ test('a reverse card the decks switch on is saved for offline study too', async 
 	expect(seen.sort()).toEqual(['Recall card', 'Recognise card']);
 
 	await context.setOffline(false);
-	await expect(page.getByText('All reviews sent.')).toBeVisible();
+	await expect(page.getByText('Everything saved offline is sent.')).toBeVisible();
 	// The two new reviews, after 水's earlier one from the fixture.
 	await expect
 		.poll(async () => (await learner.api.reviews(learner.workspaces.ja)).slice(1).map((r) => r.payload.mode).sort())

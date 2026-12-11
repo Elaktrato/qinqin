@@ -13,7 +13,7 @@ import type { Course, CourseInfo } from '../api/courses';
 import type { ComponentIndex } from '../api/components';
 import type { StrokeShapes } from '../api/strokeShapes';
 import type { StarterEntry } from '../api/frequency';
-import type { EntryBase } from '../api/types';
+import type { EntryBase, EntryBaseRow } from '../api/types';
 import type { Slot } from '../audio/source';
 import type { JournalEntries } from '../features/journal/journalEntries.svelte';
 import type { SchemeLevelMembers } from '#lib/studycore/charGroups.ts';
@@ -47,12 +47,24 @@ export class CourseCache {
 	readonly checked = new Set<string>();
 	/** Called when a refresh replaced a held list or course with a different one (components, removed on destroy). */
 	readonly listeners = new Set<() => void>();
+	/**
+	 * The short gloss of each course word's entry read this session, per workspace: the workspace's dictionary
+	 * settings they were read under (`stamp`) and the glosses by entry id (features/courses/lessonData.ts courseGlosses).
+	 */
+	readonly glosses = new Map<number, { stamp: string; byEntry: Map<number, string | null> }>();
+
+	/** forgetGlosses drops the glosses of `entryIds` in every workspace (an entry was edited), or all of them. */
+	forgetGlosses(entryIds?: readonly number[]): void {
+		if (entryIds === undefined) return this.glosses.clear();
+		for (const { byEntry } of this.glosses.values()) for (const id of entryIds) byEntry.delete(id);
+	}
 
 	/** clear forgets everything (the session end). */
 	clear(): void {
 		this.lists.clear();
 		this.courses.clear();
 		this.checked.clear();
+		this.glosses.clear();
 	}
 }
 
@@ -96,7 +108,7 @@ export class StrokeShapesCache {
 
 /** EntryBasesCache: a per-session cache (record 0009). */
 export class EntryBasesCache {
-	readonly cache = new Map<number, EntryBase>();
+	readonly cache = new Map<number, EntryBaseRow>();
 	readonly inflight = new Map<number, Promise<void>>();
 
 	/** clear forgets everything (the session end). */

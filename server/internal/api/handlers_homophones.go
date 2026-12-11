@@ -15,10 +15,7 @@ import (
 // with its base fields and the first gloss of each dictionary (as a search
 // hit). A language without sound readings answers none. Signed-in only, like
 // the compounds; nothing of the caller is read.
-func (s *server) handleEntryHomophones(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
+func (s *dictAPI) handleEntryHomophones(w http.ResponseWriter, r *http.Request) {
 	e, ok := s.entryFromPath(w, r)
 	if !ok {
 		return

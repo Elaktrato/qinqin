@@ -21,7 +21,7 @@ async function addSentence(learner: Learner, written: string, hanzi: string): Pr
 
 async function openModal(page: Page) {
 	await page.goto('/');
-	await page.getByRole('region', { name: 'Flashcards' }).getByRole('link', { name: 'Study' }).click();
+	await page.getByRole('button', { name: /^Study all/ }).click();
 	const sheet = page.getByRole('dialog', { name: 'Study' });
 	await expect(sheet).toBeVisible();
 	return sheet;

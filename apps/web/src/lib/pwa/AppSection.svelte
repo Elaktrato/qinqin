@@ -3,7 +3,9 @@
 	import { getToken } from '#lib/api/client.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { Button, Section } from '#lib/ui/index.ts';
-	import { appSectionView, clearOfflineData } from './appSectionView';
+	import { appSectionView, clearOfflineData, type Held } from './appSectionView';
+	import { PackageStore, platformCaches } from '#lib/packages/store.ts';
+	import OfflineDictionariesSection from './OfflineDictionariesSection.svelte';
 	import { ownPartition } from './partitions';
 	import { currentIos, currentStandalone } from './install';
 	import { readReceipt } from './prepareOffline';
@@ -37,6 +39,29 @@
 		return readReceipt(typeof localStorage === 'undefined' ? null : localStorage, app.auth.user.id, ws.id, partition);
 	});
 
+	// What the device keeps (#455): the kept dictionaries and stroke files (the session's offline store), and the
+	// picture packages (read once, and again after Clear).
+	let pictures = $state<Held | null>(null);
+	const heldOf = (rows: readonly { active: { bytes: number } | null }[]): Held => ({
+		count: rows.length,
+		bytes: rows.reduce((n, r) => n + (r.active?.bytes ?? 0), 0)
+	});
+	const device = $derived(
+		pictures === null
+			? undefined
+			: { dictionaries: heldOf(session.offlineDictionaries.kept), strokes: heldOf(session.offlineDictionaries.strokes), pictures }
+	);
+
+	async function readPictures(): Promise<void> {
+		const cache = platformCaches();
+		try {
+			const kept = cache === undefined ? [] : await new PackageStore(cache, location.origin).list();
+			pictures = { count: kept.length, bytes: kept.reduce((n, p) => n + p.bytes, 0) };
+		} catch {
+			pictures = { count: 0, bytes: 0 };
+		}
+	}
+
 	const view = $derived(
 		appSectionView({
 			secure,
@@ -44,7 +69,9 @@
 			ios: currentIos(),
 			canPrompt: app.install.available,
 			prepared,
-			usage
+			usage,
+			device,
+			queued: app.offline.queuedKinds
 		})
 	);
 
@@ -64,9 +91,11 @@
 		busy = true;
 		await clearOfflineData(typeof caches === 'undefined' ? undefined : caches, typeof localStorage === 'undefined' ? null : localStorage);
 		app.offline.setPrepared(null);
+		await session.offlineDictionaries.load();
 		cleared = true;
 		await refreshPartition();
 		await readUsage();
+		await readPictures();
 		busy = false;
 	}
 
@@ -74,6 +103,7 @@
 		if (secure) {
 			void readUsage();
 			void refreshPartition();
+			void readPictures();
 		}
 	});
 </script>
@@ -81,6 +111,8 @@
 <Section title={t('pwa.app.title')}>
 	{#if view.httpsNote}
 		<p class="hint">{view.httpsNote}</p>
+		{#if view.httpOffline}<p class="hint">{view.httpOffline}</p>{/if}
+		<p class="hint" data-testid="offline-waiting">{view.waitingLine}</p>
 	{:else}
 		{#if view.showInstall}
 			<p><Button onclick={() => void app.install.prompt()}>{t('pwa.app.install')}</Button></p>
@@ -93,6 +125,21 @@
 		{/if}
 		{#if view.offlineLine}<p>{view.offlineLine}</p>{/if}
 		{#if view.storageLine}<p class="hint">{view.storageLine}</p>{/if}
+		{#if device !== undefined}
+			<Section title={t('pwa.device.title')} level={3}>
+				{#if view.deviceNothing}
+					<p class="hint">{view.deviceNothing}</p>
+				{:else}
+					<ul class="device" data-testid="offline-device">
+						{#each view.deviceLines as line (line.text)}
+							<li>{line.text}{#if line.size}<span class="hint"> · {line.size}</span>{/if}</li>
+						{/each}
+					</ul>
+				{/if}
+				<p class="hint" data-testid="offline-waiting">{view.waitingLine}</p>
+			</Section>
+		{/if}
+		<OfflineDictionariesSection />
 		{#if view.showClear}
 			<p>
 				<Button variant="plain" tone="danger" onclick={() => void clear()} disabled={busy}>{t('pwa.app.clear')}</Button>
@@ -106,4 +153,8 @@
 
 <style>
 	/* Sections carry the spacing; the view brings no box (#106). */
+	.device {
+		margin: 0;
+		padding-inline-start: var(--space-5);
+	}
 </style>

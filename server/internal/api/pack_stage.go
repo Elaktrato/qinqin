@@ -169,20 +169,21 @@ func (ss *stageStore) known(dir string) bool {
 
 // stages returns the server's stage store.
 func (s *server) stages() *stageStore {
-	s.stageOnce.Do(func() { s.stageStore = newStageStore() })
-	return s.stageStore
+	s.dictArea.stageOnce.Do(func() { s.dictArea.stageStore = newStageStore() })
+	return s.dictArea.stageStore
 }
 
 // now is the server's clock.
 func (s *server) now() time.Time {
-	if s.clock != nil {
-		return s.clock()
+	if s.test.clock != nil {
+		return s.test.clock()
 	}
 	return time.Now()
 }
 
 // sweepStages drops expired stages and removes .stage-* directories of
-// older than an hour that no tracked stage owns (left by a restart).
+// older than an hour that no tracked stage and no running pack fetch owns
+// (left by a restart).
 func (s *server) sweepStages(packsDir string) {
 	ss := s.stages()
 	for _, dir := range ss.sweep(s.now()) {
@@ -198,7 +199,7 @@ func (s *server) sweepStages(packsDir string) {
 		}
 		dir := filepath.Join(packsDir, strings.TrimSuffix(en.Name(), ".zip"))
 		info, err := en.Info()
-		if err != nil || ss.known(dir) || s.now().Sub(info.ModTime()) < staleStageAge {
+		if err != nil || ss.known(dir) || s.fetchArea.fetch.ownsStage(dir) || s.now().Sub(info.ModTime()) < staleStageAge {
 			continue
 		}
 		os.RemoveAll(filepath.Join(packsDir, en.Name()))

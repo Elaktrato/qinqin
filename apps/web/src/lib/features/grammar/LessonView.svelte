@@ -70,7 +70,9 @@
 		lang: () => language,
 		textLang: () => textLang,
 		runsOf: (p) => [{ text: texts[p] ?? '' }],
-		onLookup: (entryId) => recordLookup(session.lookups.recorder, studyWorkspaceId, { entryId, source: 'lesson' })
+		onLookup: (entryId) => recordLookup(session.lookups.recorder, studyWorkspaceId, { entryId, source: 'lesson' }),
+		// The kept dictionaries answer when the server cannot be reached (#455).
+		offline: session.offlineDictionaries.lookupFor(() => session.user)
 	});
 	$effect(() => lookup.attach());
 	$effect(() => {
@@ -332,13 +334,13 @@
 	/* The stage line and the one primary at the bottom (GrammarPoint board). */
 	.dock {
 		position: sticky;
-		bottom: var(--bottom-bar-space, 0);
+		bottom: var(--bottom-bar-space, 0px);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--space-3);
 		margin-top: var(--space-4);
-		padding-block: var(--space-3);
+		padding-block: var(--space-3) calc(var(--space-3) + var(--bottom-safe-pad));
 		background: var(--panel);
 	}
 

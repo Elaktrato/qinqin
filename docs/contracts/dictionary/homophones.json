@@ -1,0 +1,42 @@
+{
+ "version": 1,
+ "rule": "dictionary/homophones",
+ "note": "GET /api/entries/{id}/homophones (signed in, #135, #419; cards/README.md, Listening): the other words of the entry's language that sound the same, ranked, at most 8: {homophones: [entry base plus glosses ([{dictionaryId, gloss}], as a search hit)]}; never null. The seed: entry.json's, with 郝郝 sounding like 好好. Go: server/internal/api/contract_dictionary_test.go (TestContractDictionaryLists); web: apps/web/src/lib/api/homophones.contract.test.ts (getHomophones).",
+ "homophones": {
+  "route": "GET /api/entries/{好好}/homophones",
+  "answer": {
+   "homophones": [
+    {
+     "id": 11,
+     "language": "zh",
+     "kind": "word",
+     "written": "郝郝",
+     "readings": [
+      {
+       "type": "pinyin",
+       "value": "hǎo hǎo",
+       "plain": "haohao",
+       "ord": 0
+      },
+      {
+       "type": "bopomofo",
+       "value": "ㄏㄠˇ ㄏㄠˇ",
+       "plain": "ㄏㄠˇ ㄏㄠˇ",
+       "ord": 1
+      }
+     ],
+     "attrs": {},
+     "radicalId": null,
+     "updatedAt": "2026-12-07T10:00:00Z",
+     "deletedAt": null,
+     "glosses": [
+      {
+       "dictionaryId": 4,
+       "gloss": "an example homophone"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

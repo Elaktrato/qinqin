@@ -32,9 +32,11 @@ const READER_V030_SOURCES: SourceCredit[] = [
 		]
 	}
 ];
-import { coreCredits } from './coreCredits';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { coreCredits, speechCredits } from './coreCredits';
 import { localLicensePath } from './credits';
-import { componentsSection, creditView, fontsSection, lemmaSection, originsSection, pitchSection, packTable, featureCredits, sentencePackSources, strokesSection, themesSection } from './sections';
+import { componentsSection, creditView, fontsSection, lemmaSection, originsSection, pitchSection, packTable, featureCredits, sentencePackSources, speechSection, strokesSection, themesSection } from './sections';
 
 describe('packTable', () => {
 	it('builds rows and a note per pack with a notice, with unique ids', () => {
@@ -537,5 +539,52 @@ describe('pitchSection (#182)', () => {
 			['UniDic accent types', 'ja', '2.1.2', 'BSD-3-Clause', 'UniDic 2.1.2, © The UniDic Consortium (NINJAL)']
 		]);
 		expect(s.table.notes[0].id).toBe('note-pitch-0');
+	});
+});
+
+describe('speechSection (the natural voice)', () => {
+	const status = {
+		enabled: true,
+		maxTextRunes: 200,
+		languages: [
+			{
+				lang: 'ja',
+				voices: ['female' as const, 'male' as const],
+				pack: { id: 'kokoro-ja', version: '1.0-1939ad2a', licence: 'Apache-2.0 AND BSD-3-Clause', attribution: 'Kokoro-82M v1.0 by hexgrad' }
+			}
+		]
+	};
+	it('lists each language the server speaks with its pack, licence and attribution as stated', () => {
+		const s = speechSection(status, speechCredits);
+		expect(s.offered).toBe(true);
+		expect(s.table.rows.map((r) => [r.name, r.language, r.version, r.license, r.attribution])).toEqual([
+			['kokoro-ja', 'ja', '1.0-1939ad2a', 'Apache-2.0 AND BSD-3-Clause', 'Kokoro-82M v1.0 by hexgrad']
+		]);
+	});
+	it('offers no table when the voice is off or unknown, and always keeps the credits', () => {
+		for (const off of [null, { ...status, enabled: false }, { ...status, languages: [] }]) {
+			const s = speechSection(off, speechCredits);
+			expect(s.offered).toBe(false);
+			expect(s.table.rows).toEqual([]);
+			expect(s.credits.map((c) => c.name)).toEqual(speechCredits.map((c) => c.name));
+		}
+	});
+	it('credits the models, the front ends and the engine, each with a licence, and none under Built into the app', () => {
+		expect(speechCredits.map((c) => c.name)).toEqual(['Kokoro-82M', 'misaki', 'PaddleSpeech', 'cutlet', 'jpreprocess', 'naist-jdic', 'ONNX Runtime', 'ort']);
+		for (const c of speechCredits) {
+			expect(c.license, c.name).toBeTruthy();
+			expect(c.attribution, c.name).toBeTruthy();
+			expect(c.notice, c.name).toBeTruthy();
+		}
+		const core = new Set(coreCredits.map((c) => c.name));
+		for (const c of speechCredits) expect(core.has(c.name), c.name).toBe(false);
+	});
+	it('agrees with docs/sources.md: its "Speech packs" section names every credit', () => {
+		const doc = readFileSync(join(__dirname, '../../../../../docs/sources.md'), 'utf8');
+		const start = doc.indexOf('## Speech packs');
+		expect(start).toBeGreaterThan(-1);
+		const rest = doc.slice(start + 3);
+		const section = rest.slice(0, rest.search(/^## /m));
+		for (const c of speechCredits) expect(section, c.name).toContain(c.name);
 	});
 });

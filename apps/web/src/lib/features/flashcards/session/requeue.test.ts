@@ -117,22 +117,36 @@ describe('reviewRecorded', () => {
 	});
 });
 
-describe('progressOf', () => {
-	it('counts unique cards and ignores re-shows in the total', () => {
+describe('progressOf (#486: a card that comes back adds one to the total)', () => {
+	it('an Again on card 1 of 6: the re-show is one more showing, 1 / 7', () => {
 		const queue = requeueAfterGrade(many(6), 0, 1);
-		expect(progressOf(queue, 0)).toEqual({ position: 1, total: 6, pending: 1, reshowing: false });
-		expect(progressOf(queue, 5)).toEqual({ position: 5, total: 6, pending: 1, reshowing: true });
+		expect(progressOf(many(6), 0)).toEqual({ position: 1, total: 6 });
+		expect(progressOf(queue, 1)).toEqual({ position: 2, total: 7 });
+		expect(progressOf(queue, 5)).toEqual({ position: 6, total: 7 });
+	});
+
+	it('the owner screenshot: 3 of 20 with one card to come back is 3 / 21', () => {
+		const queue = [...many(20)];
+		queue.splice(6, 0, item('c0', { reshow: 1 }));
+		expect(progressOf(queue, 2)).toEqual({ position: 3, total: 21 });
 	});
 
 	it('stays consistent when a not-yet-shown item was dropped', () => {
 		const queue = removeAt(requeueAfterGrade(many(6), 0, 1), 3);
-		expect(progressOf(queue, 3)).toEqual({ position: 4, total: 5, pending: 1, reshowing: false });
+		expect(progressOf(queue, 3)).toEqual({ position: 4, total: 6 });
 	});
 
-	it('reaches total / total and keeps counting down the pending re-shows', () => {
+	it('reaches total / total on the last showing, a re-show included, and never passes it', () => {
 		const queue = [...many(2), item('c0', { reshow: 1 })];
-		expect(progressOf(queue, 1)).toEqual({ position: 2, total: 2, pending: 1, reshowing: false });
-		expect(progressOf(queue, 2)).toEqual({ position: 2, total: 2, pending: 1, reshowing: true });
+		expect(progressOf(queue, 1)).toEqual({ position: 2, total: 3 });
+		expect(progressOf(queue, 2)).toEqual({ position: 3, total: 3 });
+		expect(progressOf(queue, 3)).toEqual({ position: 3, total: 3 });
+	});
+
+	it('the position never goes back when a re-show is queued', () => {
+		const before = progressOf(many(6), 0);
+		const after = progressOf(requeueAfterGrade(many(6), 0, 1), 1);
+		expect(after.position).toBeGreaterThan(before.position);
 	});
 });
 

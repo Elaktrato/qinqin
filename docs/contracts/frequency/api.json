@@ -1,0 +1,101 @@
+{
+ "version": 1,
+ "rule": "frequency/api",
+ "note": "The answers of the frequency routes (#75, #419; the rules: README.md). GET /api/frequency-packs (public): the installed packs in priority order, [{id, packId, name, version, language, license, attribution, notice, local}] (local: made from a user's Yomitan file, never shared). POST /api/entries/frequency-ranks {language, ids} (signed in, 1 to 500 ids): {pack ({id, packId, name, license, attribution}, or null without a ranking pack), ranks ([{id, rank}], unranked ids absent)}. GET /api/frequency-packs/{id}/top?size= (signed in, 500, 1000 or 2000): {packId, name, size, entries ([entry base plus rank and gloss, the first gloss of the first sense], rank order)}. The seed: the entry excerpts of dictionary/entry.json's JMdict and a ja pack ranking する 1 and 刷る 3. Go: server/internal/api/contract_dictionary_test.go (TestContractAreaAnswers, a live server); web: apps/web/src/lib/api/frequency.contract.test.ts.",
+ "packs": {
+  "route": "GET /api/frequency-packs",
+  "answer": [
+   {
+    "id": 1,
+    "packId": "toy-freq",
+    "name": "Pack toy-freq",
+    "version": "1",
+    "language": "ja",
+    "license": "CC BY-SA 4.0",
+    "attribution": "test",
+    "notice": "",
+    "local": false
+   }
+  ]
+ },
+ "ranks": {
+  "route": "POST /api/entries/frequency-ranks {\"language\": \"ja\", \"ids\": [為る]}",
+  "answer": {
+   "pack": {
+    "id": 1,
+    "packId": "toy-freq",
+    "name": "Pack toy-freq",
+    "license": "CC BY-SA 4.0",
+    "attribution": "test"
+   },
+   "ranks": [
+    {
+     "id": 2,
+     "rank": 1
+    }
+   ]
+  }
+ },
+ "top": {
+  "route": "GET /api/frequency-packs/1/top?size=500",
+  "answer": {
+   "packId": "toy-freq",
+   "name": "Pack toy-freq",
+   "size": 500,
+   "entries": [
+    {
+     "id": 2,
+     "language": "ja",
+     "kind": "word",
+     "written": "する",
+     "readings": [
+      {
+       "type": "kana",
+       "value": "する",
+       "plain": "する",
+       "ord": 0
+      },
+      {
+       "type": "romaji",
+       "value": "suru",
+       "plain": "suru",
+       "ord": 1
+      }
+     ],
+     "attrs": {},
+     "radicalId": null,
+     "updatedAt": "2026-12-07T10:00:00Z",
+     "deletedAt": null,
+     "rank": 1,
+     "gloss": "to do"
+    },
+    {
+     "id": 1,
+     "language": "ja",
+     "kind": "word",
+     "written": "刷る",
+     "readings": [
+      {
+       "type": "kana",
+       "value": "する",
+       "plain": "する",
+       "ord": 0
+      },
+      {
+       "type": "romaji",
+       "value": "suru",
+       "plain": "suru",
+       "ord": 1
+      }
+     ],
+     "attrs": {},
+     "radicalId": null,
+     "updatedAt": "2026-12-07T10:00:00Z",
+     "deletedAt": null,
+     "rank": 3,
+     "gloss": "to print"
+    }
+   ]
+  }
+ }
+}

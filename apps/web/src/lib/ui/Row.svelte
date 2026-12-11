@@ -104,12 +104,15 @@
 		outline: var(--focus-ring);
 		outline-offset: var(--focus-ring-offset);
 	}
+	/* A word that does not fit the room beside the lead and the value is hyphenated in the text's language rather
+	   than split anywhere ("Grammatik-punkt", not "Grammatikpu / nkt", #489). */
 	.text {
 		flex: 1;
 		display: flex;
 		flex-direction: column;
 		gap: 1px;
 		min-width: 0;
+		hyphens: auto;
 	}
 	.label {
 		font-size: 0.9375rem;

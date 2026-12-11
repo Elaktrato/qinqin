@@ -17,11 +17,8 @@ import (
 // notes and own sentences that hold the query or what the dictionary says
 // it means. Only the caller's content is read; a workspace that is not the
 // caller's is 404.
-func (s *server) handleSearchOwn(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handleSearchOwn(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	params := r.URL.Query()
 	wsID, ok := parseWorkspaceID(params.Get("workspace"))
 	if !ok {

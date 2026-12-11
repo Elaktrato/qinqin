@@ -11,7 +11,8 @@
 	import { WidgetLoad } from '#lib/widgets/widgetLoad.svelte.ts';
 	import type { Course } from '#lib/api/courses.ts';
 	import { NEXT_TEST } from '#lib/studycore/courseProgress.ts';
-	import { onCourseChange, workspaceCourse } from './courseData';
+	import { onCourseChange } from './courseData';
+	import { shownWorkspaceCourse } from './shown';
 	import { courseHome, type CourseHomeModel } from './home';
 	import { courseState } from './progress';
 	import { lessonLabel, titleText } from './roadmap';
@@ -37,7 +38,7 @@
 		await shown.run(
 			ws.id,
 			async () => {
-				const found = await workspaceCourse(session, ws);
+				const found = await shownWorkspaceCourse(session, ws);
 				if (found === null) return { course: null, model: null };
 				const history = await loadStudyHistory(session.study, ws.id);
 				return { course: found, model: courseHome(found, courseState(found, history)) };
@@ -117,6 +118,8 @@
 		display: grid;
 		gap: var(--space-2);
 		justify-items: start;
+		/* Clear of the heading's rule, as the other widgets' first line is. */
+		margin-top: var(--space-3);
 	}
 	.where,
 	.progress {

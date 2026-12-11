@@ -1,0 +1,37 @@
+{
+ "version": 1,
+ "rule": "uploads/answers",
+ "note": "The refusals of the shared intake as an upload route answers them (#419; the rules, caps and codes: intake.json). Every refusal is {error, message}: error the code intake.json names for the rule (badType: the pack rule's badType; tooLarge: the theme rule's tooLarge; malformed: shared.malformed), message a sentence for people. An administrator route answers an anonymous caller 403 forbidden (auth/README.md). The web's uploadWithProgress (XMLHttpRequest, for the progress bar) rejects each with an ApiError of the status, the code and the parsed body, as api() does for fetch. Go: server/internal/api/contract_dictionary_test.go (TestContractUploadAnswers, a live server); web: apps/web/src/lib/api/upload.contract.test.ts.",
+ "badType": {
+  "route": "POST /api/admin/packs (field pack: a text file)",
+  "status": 400,
+  "answer": {
+   "error": "pack_invalid",
+   "message": "invalid pack: the upload is not a zip file"
+  }
+ },
+ "tooLarge": {
+  "route": "POST /api/themes/own/import (field file: 300 KiB)",
+  "status": 413,
+  "answer": {
+   "error": "too_large",
+   "message": "The theme file is larger than 256 KiB."
+  }
+ },
+ "signedOut": {
+  "route": "POST /api/admin/packs (no session)",
+  "status": 403,
+  "answer": {
+   "error": "forbidden",
+   "message": "Administrator access is required."
+  }
+ },
+ "malformed": {
+  "route": "POST /api/admin/packs (a JSON body)",
+  "status": 400,
+  "answer": {
+   "error": "bad_request",
+   "message": "A multipart/form-data body with the field \"pack\" required."
+  }
+ }
+}

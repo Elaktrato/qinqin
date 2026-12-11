@@ -111,6 +111,7 @@
     "readableBad": "#f38ba8",
     "readableMuted": "#a6adc8",
     "focusRing": "#cba6f7",
+    "floatEdge": "#7e839b",
     "accentChoices": [
      "mauve",
      "blue"
@@ -212,6 +213,7 @@
     "readableBad": "#d20f39",
     "readableMuted": "#4c4f69",
     "focusRing": "#8839ef",
+    "floatEdge": "#ccd0da69",
     "accentChoices": [
      "mauve",
      "blue"
@@ -313,6 +315,7 @@
     "readableBad": "#d20f39",
     "readableMuted": "#4c4f69",
     "focusRing": "#8839ef",
+    "floatEdge": "#ccd0da69",
     "accentChoices": [
      "mauve",
      "blue"
@@ -413,6 +416,7 @@
     "readableBad": "#f38ba8",
     "readableMuted": "#a6adc8",
     "focusRing": "#cba6f7",
+    "floatEdge": "#7e839b",
     "accentChoices": [
      "mauve",
      "blue"
@@ -513,6 +517,7 @@
     "readableBad": "#f38ba8",
     "readableMuted": "#a6adc8",
     "focusRing": "#cba6f7",
+    "floatEdge": "#7e839b",
     "accentChoices": [
      "mauve",
      "blue"
@@ -613,6 +618,7 @@
     "readableBad": "#d20f39",
     "readableMuted": "#6c6f85",
     "focusRing": "#4c4f69",
+    "floatEdge": "#ccd0da69",
     "accentChoices": [
      "sky"
     ],
@@ -714,6 +720,7 @@
     "readableBad": "#d20f39",
     "readableMuted": "#6c6f85",
     "focusRing": "#018580",
+    "floatEdge": "#ccd0da69",
     "accentChoices": [
      "teal",
      "deep",
@@ -817,6 +824,7 @@
     "readableBad": "#d20f39",
     "readableMuted": "#6c6f85",
     "focusRing": "#058580",
+    "floatEdge": "#ccd0da69",
     "accentChoices": [
      "teal",
      "deep",
@@ -920,6 +928,7 @@
     "readableBad": "#d20f39",
     "readableMuted": "#6c6f85",
     "focusRing": "#4c4f69",
+    "floatEdge": "#ccd0da69",
     "accentChoices": [
      "teal",
      "deep",
@@ -1023,6 +1032,7 @@
     "readableBad": "#d20f39",
     "readableMuted": "#6c6f85",
     "focusRing": "#058580",
+    "floatEdge": "#ccd0da69",
     "accentChoices": [
      "teal",
      "deep",
@@ -1126,6 +1136,7 @@
     "readableBad": "#018580",
     "readableMuted": "#6c6f85",
     "focusRing": "#018580",
+    "floatEdge": "#ccd0da69",
     "accentChoices": [
      "teal",
      "deep",
@@ -1229,6 +1240,7 @@
     "readableBad": "#4c4f69",
     "readableMuted": "#6c6f85",
     "focusRing": "#018580",
+    "floatEdge": "#ccd0da69",
     "accentChoices": [
      "teal",
      "deep",
@@ -1332,6 +1344,7 @@
     "readableBad": "#d20f39",
     "readableMuted": "#018580",
     "focusRing": "#018580",
+    "floatEdge": "#ccd0da69",
     "accentChoices": [
      "teal",
      "deep",
@@ -1435,6 +1448,7 @@
     "readableBad": "#d20f39",
     "readableMuted": "#4c4f69",
     "focusRing": "#018580",
+    "floatEdge": "#ccd0da69",
     "accentChoices": [
      "teal",
      "deep",
@@ -1537,6 +1551,7 @@
     "readableBad": "#d20f39",
     "readableMuted": "#4c4f69",
     "focusRing": "#8839ef",
+    "floatEdge": "#ccd0da69",
     "accentChoices": [
      "mauve",
      "blue"
@@ -1637,6 +1652,7 @@
     "readableBad": "#f38ba8",
     "readableMuted": "#a6adc8",
     "focusRing": "#cba6f7",
+    "floatEdge": "#b3bad6",
     "accentChoices": [
      "mauve",
      "blue"
@@ -1737,6 +1753,7 @@
     "readableBad": "#f38ba8",
     "readableMuted": "#a6adc8",
     "focusRing": "#cdd6f4",
+    "floatEdge": "#b3bad6",
     "accentChoices": [
      "mauve",
      "blue"
@@ -1837,6 +1854,7 @@
     "readableBad": "#f38ba8",
     "readableMuted": "#a6adc8",
     "focusRing": "#cdd6f4",
+    "floatEdge": "#b3bad6",
     "accentChoices": [
      "mauve",
      "blue"
@@ -1939,6 +1957,7 @@
     "readableBad": "#d20f39",
     "readableMuted": "#6c6f85",
     "focusRing": "#018580",
+    "floatEdge": "#ccd0da69",
     "accentChoices": [
      "teal",
      "deep",
@@ -2042,6 +2061,7 @@
     "readableBad": "#d20f39",
     "readableMuted": "#6c6f85",
     "focusRing": "#018580",
+    "floatEdge": "#ccd0da69",
     "accentChoices": [
      "teal",
      "deep",
@@ -2121,6 +2141,7 @@
     "readableBad": "#ebdbb2",
     "readableMuted": "#a89984",
     "focusRing": "#fe8019",
+    "floatEdge": "#8a826d",
     "highlightWash": "#fabd2f3d",
     "highlights": {
      "yellow": "#fabd2f",
@@ -2271,6 +2292,7 @@
     "readableBad": "#d2294f",
     "readableMuted": "#4b4d73",
     "focusRing": "#0077b3",
+    "floatEdge": "#c6e2ee69",
     "accentChoices": [
      "azure",
      "blue",
@@ -2379,6 +2401,7 @@
     "readableBad": "#ff6b8b",
     "readableMuted": "#aebbdb",
     "focusRing": "#0ce6f2",
+    "floatEdge": "#797385",
     "accentChoices": [
      "cyan",
      "azure",
@@ -2485,6 +2508,7 @@
     "readableBad": "#ff9e9e",
     "readableMuted": "#d9d9d9",
     "focusRing": "#ffd84d",
+    "floatEdge": "#ffffff",
     "accentChoices": [
      "yellow",
      "cyan",
@@ -2585,6 +2609,7 @@
     "readableBad": "#999999",
     "readableMuted": "#999999",
     "focusRing": "#999999",
+    "floatEdge": "#dddddd69",
     "accentChoices": [
      "grey"
     ],
@@ -2594,6 +2619,300 @@
      "good": "#999999",
      "easy": "#999999"
     }
+   }
+  },
+  {
+   "name": "float edge: line at 3.00 is kept",
+   "note": "dark: line reaches 3:1 on panel, raised and chrome, so the edge is line",
+   "theme": {
+    "id": "edge-dark",
+    "name": "Edge dark",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#000000",
+     "panel": "#000000",
+     "raised": "#000000",
+     "line": "#595959",
+     "text": "#ffffff",
+     "muted": "#bbbbbb",
+     "good": "#5fe39a",
+     "warn": "#ffc857",
+     "bad": "#ff6b8b",
+     "gradeAgain": "#f08aa0",
+     "gradeHard": "#f0b878",
+     "gradeGood": "#7fd8b0",
+     "gradeEasy": "#7ab8ff"
+    },
+    "accents": {
+     "cyan": "#0ce6f2"
+    },
+    "defaultAccent": "cyan"
+   },
+   "accent": "cyan",
+   "expect": {
+    "accentKey": "cyan",
+    "accent": "#0ce6f2",
+    "onAccent": "#000000",
+    "hair": "#bbbbbb29",
+    "accentTints": {
+     "14": "#0ce6f224",
+     "32": "#0ce6f252",
+     "58": "#0ce6f294",
+     "100": "#0ce6f2ff"
+    },
+    "primaryWash": "#0ce6f224",
+    "selectedWash": "#0ce6f224",
+    "stages": {
+     "none": "#bbbbbb29",
+     "new": "#0ce6f224",
+     "learning": "#0ce6f252",
+     "young": "#0ce6f294",
+     "mature": "#0ce6f2ff",
+     "mastered": "#e7fdfe"
+    },
+    "charts": [
+     "#338ced",
+     "#e76624",
+     "#00a888",
+     "#d28e05"
+    ],
+    "readingAccent": "#0ce6f2",
+    "readableBad": "#ff6b8b",
+    "readableMuted": "#bbbbbb",
+    "readableGrades": {
+     "again": "#f08aa0",
+     "hard": "#f0b878",
+     "good": "#7fd8b0",
+     "easy": "#7ab8ff"
+    },
+    "focusRing": "#0ce6f2",
+    "floatEdge": "#595959",
+    "highlightWash": "#ffc8573d",
+    "highlights": {
+     "yellow": "#ffc857",
+     "green": "#57ff81",
+     "blue": "#5781ff",
+     "pink": "#ff57ab"
+    },
+    "wordMarks": {
+     "new": {
+      "color": "#0ce6f2",
+      "style": "solid"
+     },
+     "learning": {
+      "color": "#ffc857",
+      "style": "dotted"
+     }
+    },
+    "correctionMarks": {
+     "mistake": {
+      "color": "#f08aa0",
+      "style": "wavy"
+     },
+     "suggestion": {
+      "color": "#7ab8ff",
+      "style": "dotted"
+     }
+    },
+    "accentChoices": [
+     "cyan"
+    ]
+   }
+  },
+  {
+   "name": "float edge: line at 2.99 mixes panel toward text",
+   "note": "dark: line is below 3:1, so the edge is the first mix(panel, text, p) in steps of 5 that reaches 3:1 on all three",
+   "theme": {
+    "id": "edge-dark",
+    "name": "Edge dark",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#000000",
+     "panel": "#000000",
+     "raised": "#000000",
+     "line": "#3030ff",
+     "text": "#ffffff",
+     "muted": "#bbbbbb",
+     "good": "#5fe39a",
+     "warn": "#ffc857",
+     "bad": "#ff6b8b",
+     "gradeAgain": "#f08aa0",
+     "gradeHard": "#f0b878",
+     "gradeGood": "#7fd8b0",
+     "gradeEasy": "#7ab8ff"
+    },
+    "accents": {
+     "cyan": "#0ce6f2"
+    },
+    "defaultAccent": "cyan"
+   },
+   "accent": "cyan",
+   "expect": {
+    "accentKey": "cyan",
+    "accent": "#0ce6f2",
+    "onAccent": "#000000",
+    "hair": "#bbbbbb29",
+    "accentTints": {
+     "14": "#0ce6f224",
+     "32": "#0ce6f252",
+     "58": "#0ce6f294",
+     "100": "#0ce6f2ff"
+    },
+    "primaryWash": "#0ce6f224",
+    "selectedWash": "#0ce6f224",
+    "stages": {
+     "none": "#bbbbbb29",
+     "new": "#0ce6f224",
+     "learning": "#0ce6f252",
+     "young": "#0ce6f294",
+     "mature": "#0ce6f2ff",
+     "mastered": "#e7fdfe"
+    },
+    "charts": [
+     "#338ced",
+     "#e76624",
+     "#00a888",
+     "#d28e05"
+    ],
+    "readingAccent": "#0ce6f2",
+    "readableBad": "#ff6b8b",
+    "readableMuted": "#bbbbbb",
+    "readableGrades": {
+     "again": "#f08aa0",
+     "hard": "#f0b878",
+     "good": "#7fd8b0",
+     "easy": "#7ab8ff"
+    },
+    "focusRing": "#0ce6f2",
+    "floatEdge": "#595959",
+    "highlightWash": "#ffc8573d",
+    "highlights": {
+     "yellow": "#ffc857",
+     "green": "#57ff81",
+     "blue": "#5781ff",
+     "pink": "#ff57ab"
+    },
+    "wordMarks": {
+     "new": {
+      "color": "#0ce6f2",
+      "style": "solid"
+     },
+     "learning": {
+      "color": "#ffc857",
+      "style": "dotted"
+     }
+    },
+    "correctionMarks": {
+     "mistake": {
+      "color": "#f08aa0",
+      "style": "wavy"
+     },
+     "suggestion": {
+      "color": "#7ab8ff",
+      "style": "dotted"
+     }
+    },
+    "accentChoices": [
+     "cyan"
+    ]
+   }
+  },
+  {
+   "name": "float edge: no mix reaches 3:1, text",
+   "note": "dark: text itself is below 3:1 on raised, so the edge falls back to text",
+   "theme": {
+    "id": "edge-dark",
+    "name": "Edge dark",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#000000",
+     "panel": "#000000",
+     "raised": "#444444",
+     "line": "#333333",
+     "text": "#777777",
+     "muted": "#777777",
+     "good": "#5fe39a",
+     "warn": "#ffc857",
+     "bad": "#ff6b8b",
+     "gradeAgain": "#f08aa0",
+     "gradeHard": "#f0b878",
+     "gradeGood": "#7fd8b0",
+     "gradeEasy": "#7ab8ff"
+    },
+    "accents": {
+     "cyan": "#0ce6f2"
+    },
+    "defaultAccent": "cyan"
+   },
+   "accent": "cyan",
+   "expect": {
+    "accentKey": "cyan",
+    "accent": "#0ce6f2",
+    "onAccent": "#000000",
+    "hair": "#77777729",
+    "accentTints": {
+     "14": "#0ce6f224",
+     "32": "#0ce6f252",
+     "58": "#0ce6f294",
+     "100": "#0ce6f2ff"
+    },
+    "primaryWash": "#0ce6f224",
+    "selectedWash": "#0ce6f224",
+    "stages": {
+     "none": "#77777729",
+     "new": "#0ce6f224",
+     "learning": "#0ce6f252",
+     "young": "#0ce6f294",
+     "mature": "#0ce6f2ff",
+     "mastered": "#6c8283"
+    },
+    "charts": [
+     "#338ced",
+     "#e76624",
+     "#00a888",
+     "#d28e05"
+    ],
+    "readingAccent": "#0ce6f2",
+    "readableBad": "#ff6b8b",
+    "readableMuted": "#777777",
+    "readableGrades": {
+     "again": "#f08aa0",
+     "hard": "#f0b878",
+     "good": "#7fd8b0",
+     "easy": "#7ab8ff"
+    },
+    "focusRing": "#0ce6f2",
+    "floatEdge": "#777777",
+    "highlightWash": "#ffc8573d",
+    "highlights": {
+     "yellow": "#ffc857",
+     "green": "#57ff81",
+     "blue": "#5781ff",
+     "pink": "#ff57ab"
+    },
+    "wordMarks": {
+     "new": {
+      "color": "#0ce6f2",
+      "style": "solid"
+     },
+     "learning": {
+      "color": "#ffc857",
+      "style": "dotted"
+     }
+    },
+    "correctionMarks": {
+     "mistake": {
+      "color": "#f08aa0",
+      "style": "wavy"
+     },
+     "suggestion": {
+      "color": "#7ab8ff",
+      "style": "dotted"
+     }
+    },
+    "accentChoices": [
+     "cyan"
+    ]
    }
   }
  ]

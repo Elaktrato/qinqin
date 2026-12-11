@@ -3,50 +3,22 @@ package main
 import (
 	"context"
 	"database/sql"
-	"strings"
 	"time"
 
 	"github.com/anthropics/anthropic-sdk-go/v2/option"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/config"
 )
 
-func truthy(v string) bool {
-	switch strings.ToLower(strings.TrimSpace(v)) {
-	case "1", "true":
-		return true
-	}
-	return false
-}
-
-// parseProviders reads QINQIN_AI_PROVIDERS: built-in ids plus "custom".
-// Unknown ids are logged and ignored.
-func parseProviders(list string, logf func(string, ...any)) map[string]bool {
-	known := map[string]bool{"custom": true}
-	for _, b := range ai.Builtins() {
-		known[b.ID] = true
-	}
-	out := map[string]bool{}
-	for _, id := range strings.Split(list, ",") {
-		id = strings.TrimSpace(id)
-		switch {
-		case id == "":
-		case known[id]:
-			out[id] = true
-		default:
-			logf("AI: QINQIN_AI_PROVIDERS: unknown provider %q ignored", id)
-		}
-	}
-	return out
-}
-
-// aiFromEnv builds the AI service from QINQIN_SECRET, QINQIN_SECRET_PREVIOUS
-// and QINQIN_AI_PROVIDER. It never fails: a missing or malformed secret turns
+// newAIService builds the AI service from the configuration (QINQIN_SECRET,
+// QINQIN_SECRET_PREVIOUS, QINQIN_AI_PROVIDER, QINQIN_AI_PROVIDERS and
+// QINQIN_AI_ALLOW_PRIVATE). It never fails: a missing or malformed secret turns
 // AI off with a reason (the key store stays nil, so nothing can be stored in
 // plain text) and the server still starts. It logs state words only, never a
 // secret or its fingerprint.
-func aiFromEnv(sqlDB *sql.DB, getenv func(string) string, logf func(string, ...any)) *ai.Service {
-	allowPrivate := truthy(getenv("QINQIN_AI_ALLOW_PRIVATE"))
+func newAIService(sqlDB *sql.DB, cfg config.AI, sec config.Secrets, logf func(string, ...any)) *ai.Service {
+	allowPrivate := cfg.AllowPrivate
 	policy := ai.GuardPolicy{AllowPrivate: allowPrivate}
 	reg := &ai.Registry{Custom: &ai.CustomStore{DB: sqlDB, Policy: policy}}
 	svc := &ai.Service{
@@ -55,7 +27,6 @@ func aiFromEnv(sqlDB *sql.DB, getenv func(string) string, logf func(string, ...a
 		Limiter:   &ai.Limiter{DB: sqlDB, PerHour: ai.HourlyLimit},
 	}
 
-	sec := secretsFromEnv(getenv)
 	state := sec.State
 	svc.Secret = state
 	logf("AI: QINQIN_SECRET %s", state)
@@ -77,7 +48,7 @@ func aiFromEnv(sqlDB *sql.DB, getenv func(string) string, logf func(string, ...a
 			ai.KindGemini:    &ai.Gemini{HTTP: builtin},
 		}
 	}
-	switch p := getenv("QINQIN_AI_PROVIDER"); p {
+	switch p := cfg.Provider; p {
 	case "":
 		realAdapters()
 	case "anthropic":
@@ -90,8 +61,11 @@ func aiFromEnv(sqlDB *sql.DB, getenv func(string) string, logf func(string, ...a
 	default:
 		logf("AI disabled: unknown QINQIN_AI_PROVIDER %q", p)
 	}
-	if list := getenv("QINQIN_AI_PROVIDERS"); strings.TrimSpace(list) != "" {
-		reg.Enabled = parseProviders(list, logf)
+	if cfg.Providers != nil {
+		for _, w := range cfg.Warnings {
+			logf("%s", w)
+		}
+		reg.Enabled = cfg.Providers
 	}
 
 	if state != ai.SecretOK {

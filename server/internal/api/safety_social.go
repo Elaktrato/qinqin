@@ -120,6 +120,8 @@ var notSocial = map[string]string{
 	"DELETE /api/corrections/{id}":            "withdrawing one's own suggestion reaches nobody",
 	"GET /api/admin/corrections/export":       "the approved corrections without any person named",
 	"GET /api/groups/{id}/corrections/export": "the group's approved corrections without any person named",
+	// Offline dictionaries (#455).
+	"GET /api/offline/corrections": "the approved corrections the caller sees, without any person named",
 }
 
 // undeclaredSocialRoutes is the rule of TestEverySocialRouteIsDeclared:
@@ -241,7 +243,7 @@ func (s *server) guardSocial(pattern string, next http.HandlerFunc) http.Handler
 // safetyStore is the safety store of this server: the account disable
 // for suspensions, and the contact rule once #236 ships directContact.
 func (s *server) safetyStore() *safety.Store {
-	st := &safety.Store{DB: s.db, Now: s.clock, Suspend: func(ctx context.Context, actorID, userID int64) error {
+	st := &safety.Store{DB: s.db, Now: s.test.clock, Suspend: func(ctx context.Context, actorID, userID int64) error {
 		return s.users.SetDisabled(ctx, actorID, userID, true)
 	}}
 	if permissions.Known(string(permissions.DirectContact)) {

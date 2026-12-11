@@ -163,7 +163,9 @@ deferred (spec D2) — cost: none.
 
 Which companion cards an entry can make is decided **when the session is planned**, not when the card is shown, so
 the counts (the study modal's "This session", the home widget, the session counter) only promise cards the session
-shows. The rules are the show-time rules above (`eligible`), moved to planning:
+shows. The rules are the show-time rules above (`eligible`), moved to planning. The route's answer
+(`POST /api/study/eligibility`, `{entries: {"<id>": [kind]}}`) is `eligibility-api.json` (#419; Go:
+`server/internal/api/contract_dictionary_test.go`; web: `apps/web/src/lib/api/eligibility.contract.test.ts`).
 
 | Kind | Eligible when | Decided by |
 |---|---|---|

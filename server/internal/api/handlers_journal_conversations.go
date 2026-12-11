@@ -42,7 +42,7 @@ func answerConversationError(w http.ResponseWriter, r *http.Request, err error) 
 }
 
 // handleListConversations serves GET /api/journal/conversations?workspace=.
-func (s *server) handleListConversations(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleListConversations(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -57,7 +57,7 @@ func (s *server) handleListConversations(w http.ResponseWriter, r *http.Request)
 
 // handleStartConversation serves POST /api/journal/conversations?workspace=
 // {topic, level}: 201 with the new conversation; no AI call.
-func (s *server) handleStartConversation(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleStartConversation(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -78,7 +78,7 @@ func (s *server) handleStartConversation(w http.ResponseWriter, r *http.Request)
 }
 
 // handleGetConversation serves GET /api/journal/conversations/{id}?workspace=.
-func (s *server) handleGetConversation(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleGetConversation(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -92,7 +92,7 @@ func (s *server) handleGetConversation(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleDeleteConversation serves DELETE /api/journal/conversations/{id}?workspace=.
-func (s *server) handleDeleteConversation(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleDeleteConversation(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -143,7 +143,7 @@ func answerTurnError(w http.ResponseWriter, r *http.Request, err error) {
 // call. The conversation the call sends (the history, the next seq) is read
 // again while the turn holds the user's one AI slot, so no other turn of the
 // user can land in between.
-func (s *server) handleConversationTurn(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleConversationTurn(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return
@@ -258,7 +258,7 @@ func (s *server) handleConversationTurn(w http.ResponseWriter, r *http.Request) 
 
 // handleSaveConversation serves POST /api/journal/conversations/{id}/save?workspace=
 // {entryId, date}: the conversation becomes a journal entry and is removed.
-func (s *server) handleSaveConversation(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleSaveConversation(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
 		return

@@ -21,7 +21,7 @@ type starterSetJSON struct {
 
 // handleListStarterSets serves GET /api/starter-sets: the Starter sets that ship with the server
 // (docs/contracts/starter/). Public, like the pack lists: a set is a short word list, not user data.
-func (s *server) handleListStarterSets(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleListStarterSets(w http.ResponseWriter, r *http.Request) {
 	sets, err := starter.Sets()
 	if err != nil {
 		writeInternal(w, r)
@@ -50,10 +50,7 @@ type starterSetEntryBody struct {
 // handleStarterSet serves GET /api/starter-sets/{id}: the set's words resolved to dictionary entries in
 // the set's order, with the base fields of GET /api/schemes/{id}/entries. A word the installed dictionaries
 // lack is left out. Shared data (no overlay); signed-in users only, like the other starter decks.
-func (s *server) handleStarterSet(w http.ResponseWriter, r *http.Request) {
-	if s.requireUser(w, r) == nil {
-		return
-	}
+func (s *dictAPI) handleStarterSet(w http.ResponseWriter, r *http.Request) {
 	sets, err := starter.Sets()
 	if err != nil {
 		writeInternal(w, r)

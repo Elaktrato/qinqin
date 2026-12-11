@@ -4,7 +4,7 @@
 import { readingBeside } from '#lib/entry/displayForm.ts';
 import { t } from '#lib/i18n/index.ts';
 import { formatDay, formatList } from '#lib/i18n/format.ts';
-import type { EntryBase } from '#lib/api/types.ts';
+import type { EntryBaseRow } from '#lib/api/types.ts';
 import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 import type { Deck } from '#lib/studycore/types.ts';
 import { weekOf } from '#lib/weekly/week.ts';
@@ -66,7 +66,7 @@ export function inWhen(day: string, when: HistoryWhen, today: string): boolean {
 
 export function historyRows(
 	h: LookupHistory,
-	bases: ReadonlyMap<number, EntryBase>,
+	bases: ReadonlyMap<number, EntryBaseRow>,
 	books: ReadonlyMap<number, string>,
 	stateOf: (id: number) => LookupState,
 	dayOf: (iso: string) => string,
@@ -81,8 +81,7 @@ export function historyRows(
 		if (filter === 'nocard' && (base === undefined || state !== 'new')) continue;
 		const lastDay = dayOf(item.lastAt);
 		if (!inWhen(lastDay, when, today)) continue;
-		// The bases are asked with glosses (BASE_EXTRAS); EntryBase does not declare them.
-		const glosses = (base as (EntryBase & { glosses?: readonly string[] }) | undefined)?.glosses;
+		const glosses = base?.glosses;
 		rows.push({
 			entryId: item.entryId,
 			written: base?.written ?? null,

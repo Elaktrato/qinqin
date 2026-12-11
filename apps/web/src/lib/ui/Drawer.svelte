@@ -146,7 +146,7 @@
 		margin: 0;
 		padding: 0;
 		border: 0;
-		border-inline-end: 1px solid var(--hair);
+		border-inline-end: 1px solid var(--float-edge);
 		background: var(--chrome);
 		color: var(--text);
 		box-shadow: var(--shadow-float);
@@ -171,7 +171,7 @@
 		overscroll-behavior: contain;
 		display: flex;
 		flex-direction: column;
-		padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+		padding-block: var(--safe-top) var(--safe-bottom);
 		touch-action: pan-y;
 	}
 	@keyframes drawer-in {

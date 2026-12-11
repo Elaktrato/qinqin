@@ -69,7 +69,7 @@ func (s Store) Pinyin(ctx context.Context, text string) (string, error) {
 		}
 		rows, err := s.DB.QueryContext(ctx, fmt.Sprintf(pinyinQuery, placeholders(len(chunk))), args...)
 		if err != nil {
-			return "", fmt.Errorf("pinyin of %q: %w", text, err)
+			return "", fmt.Errorf("pinyin of %d forms: %w", len(chunk), err)
 		}
 		err = eachRow(rows, func() error {
 			var form, value string
@@ -82,7 +82,7 @@ func (s Store) Pinyin(ctx context.Context, text string) (string, error) {
 			return nil
 		})
 		if err != nil {
-			return "", fmt.Errorf("pinyin of %q: %w", text, err)
+			return "", fmt.Errorf("pinyin of %d forms: %w", len(chunk), err)
 		}
 	}
 	var out []string
@@ -107,4 +107,58 @@ func (s Store) Pinyin(ctx context.Context, text string) (string, error) {
 		}
 	}
 	return strings.Join(out, " "), nil
+}
+
+// pinyinReadingsQuery is pinyinQuery for PinyinReadings: a form that is
+// only a search form (sK) after the real ones, and the local dictionaries'
+// headwords left out as Store.NoLocal and the caller's scope say. inMark is
+// replaced by the IN list.
+const pinyinReadingsQuery = `
+	SELECT f.text, r.value FROM forms f
+	CROSS JOIN entries e ON e.id = f.entry_id
+	JOIN readings r ON r.entry_id = e.id
+	WHERE f.text IN (` + inMark + `) AND f.deleted_at IS NULL
+	  AND e.language = 'zh' AND e.deleted_at IS NULL` + localFilter + `
+	  AND r.type = 'pinyin' AND r.deleted_at IS NULL
+	ORDER BY f.text, ` + searchOnlyLast + `, e.pri DESC, e.id, r.ord`
+
+// inMark stands for a query's IN list until it is known.
+const inMark = `/*in*/`
+
+// PinyinReadings answers, for each of forms that an active zh entry is
+// written with, the first pinyin reading of the best-ranked such entry as
+// the dictionary stores it (tone marks kept: 学校 → "xué xiào"). Forms no
+// entry has are absent. The headwords of local dictionaries follow
+// Store.NoLocal and the caller's scope (ctx), as the Best resolutions do.
+// It is the natural voice's dictionary lookup (frontend.ZhLookup): the
+// forms come from a learner's text, so no error names them.
+func (s Store) PinyinReadings(ctx context.Context, forms []string) (map[string]string, error) {
+	out := map[string]string{}
+	for start := 0; start < len(forms); start += childChunk {
+		chunk := forms[start:min(start+childChunk, len(forms))]
+		args := make([]any, 0, len(chunk)+1)
+		for _, f := range chunk {
+			args = append(args, f)
+		}
+		args = append(args, s.NoLocal)
+		query := scoped(ctx, strings.Replace(pinyinReadingsQuery, inMark, placeholders(len(chunk)), 1))
+		rows, err := s.DB.QueryContext(ctx, query, args...)
+		if err != nil {
+			return nil, fmt.Errorf("pinyin readings of %d forms: %w", len(chunk), err)
+		}
+		err = eachRow(rows, func() error {
+			var form, value string
+			if err := rows.Scan(&form, &value); err != nil {
+				return err
+			}
+			if _, ok := out[form]; !ok {
+				out[form] = value
+			}
+			return nil
+		})
+		if err != nil {
+			return nil, fmt.Errorf("pinyin readings of %d forms: %w", len(chunk), err)
+		}
+	}
+	return out, nil
 }

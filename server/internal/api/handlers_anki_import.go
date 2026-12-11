@@ -33,19 +33,16 @@ func (s *server) ankiImportDir() string { return filepath.Join(s.dataDir, "tmp",
 // handleAnkiImportPreview serves POST /api/import/anki/preview
 // (docs/contracts/anki-import/README.md): the note types and their mapping,
 // the decks, the counts and the unmatched notes. It stores nothing.
-func (s *server) handleAnkiImportPreview(w http.ResponseWriter, r *http.Request) {
+func (s *studyAPI) handleAnkiImportPreview(w http.ResponseWriter, r *http.Request) {
 	s.ankiImport(w, r, false)
 }
 
 // handleAnkiImport serves POST /api/import/anki: the same reading, then
 // the cards, decks and review events are written.
-func (s *server) handleAnkiImport(w http.ResponseWriter, r *http.Request) { s.ankiImport(w, r, true) }
+func (s *studyAPI) handleAnkiImport(w http.ResponseWriter, r *http.Request) { s.ankiImport(w, r, true) }
 
-func (s *server) ankiImport(w http.ResponseWriter, r *http.Request, write bool) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *studyAPI) ankiImport(w http.ResponseWriter, r *http.Request, write bool) {
+	u := userOf(r)
 	release, ok := s.ankiImports.acquire(u.ID, 1)
 	if !ok {
 		writeError(w, http.StatusConflict, "anki_import_running", "An import of yours is already running.")

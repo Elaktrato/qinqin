@@ -13,18 +13,26 @@ import (
 // string form or error.
 const fakeSecret = "s3cr3t-webhook-id-0000"
 
-func envOf(m map[string]string) func(string) string { return func(k string) string { return m[k] } }
+// settingsOf maps an environment, by variable name, to the settings
+// config.Load reads from it (the config package tests that mapping).
+func settingsOf(m map[string]string) ProviderSettings {
+	return ProviderSettings{
+		Provider: m["QINQIN_UPDATE_PROVIDER"], URL: m["QINQIN_UPDATE_URL"], URLFile: m["QINQIN_UPDATE_URL_FILE"],
+		Token: m["QINQIN_UPDATE_PROVIDER_TOKEN"], TokenFile: m["QINQIN_UPDATE_PROVIDER_TOKEN_FILE"],
+		AgentDir: m["QINQIN_UPDATE_AGENT_DIR"], AllowPrivate: m["QINQIN_UPDATE_ALLOW_PRIVATE"],
+	}
+}
 
 func noFile(string) ([]byte, error) { return nil, os.ErrNotExist }
 
-func TestProviderFromEnvDefaultsToManual(t *testing.T) {
-	c := ProviderFromEnv(envOf(nil), noFile, "/data")
+func TestNewProviderConfigDefaultsToManual(t *testing.T) {
+	c := NewProviderConfig(settingsOf(nil), noFile, "/data")
 	if c.Kind != KindManual || c.Problem != "" || c.Configured() {
 		t.Fatalf("default = %+v, want manual, no problem, not configured", c.Status())
 	}
 }
 
-func TestProviderFromEnvKinds(t *testing.T) {
+func TestNewProviderConfigKinds(t *testing.T) {
 	cases := []struct {
 		name    string
 		env     map[string]string
@@ -49,7 +57,7 @@ func TestProviderFromEnvKinds(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
-			got := ProviderFromEnv(envOf(c.env), noFile, "/data")
+			got := NewProviderConfig(settingsOf(c.env), noFile, "/data")
 			if got.Kind != c.kind || got.Problem != c.problem {
 				t.Fatalf("got kind %q problem %q, want %q %q", got.Kind, got.Problem, c.kind, c.problem)
 			}
@@ -65,49 +73,49 @@ func TestProviderFromEnvKinds(t *testing.T) {
 	}
 }
 
-func TestProviderFromEnvAgentDir(t *testing.T) {
-	c := ProviderFromEnv(envOf(map[string]string{"QINQIN_UPDATE_PROVIDER": "agent"}), noFile, "/srv/q")
+func TestNewProviderConfigAgentDir(t *testing.T) {
+	c := NewProviderConfig(settingsOf(map[string]string{"QINQIN_UPDATE_PROVIDER": "agent"}), noFile, "/srv/q")
 	if c.AgentDir() != "/srv/q/updates" {
 		t.Errorf("default agent dir %q", c.AgentDir())
 	}
-	c = ProviderFromEnv(envOf(map[string]string{"QINQIN_UPDATE_PROVIDER": "agent", "QINQIN_UPDATE_AGENT_DIR": "/run/qq/../updates/"}), noFile, "/srv/q")
+	c = NewProviderConfig(settingsOf(map[string]string{"QINQIN_UPDATE_PROVIDER": "agent", "QINQIN_UPDATE_AGENT_DIR": "/run/qq/../updates/"}), noFile, "/srv/q")
 	if c.AgentDir() != "/run/updates" {
 		t.Errorf("cleaned agent dir %q", c.AgentDir())
 	}
 }
 
-func TestProviderFromEnvReadsFiles(t *testing.T) {
+func TestNewProviderConfigReadsFiles(t *testing.T) {
 	dir := t.TempDir()
 	urlFile := filepath.Join(dir, "url")
 	tokFile := filepath.Join(dir, "tok")
 	os.WriteFile(urlFile, []byte("https://wt.example.org\n"), 0o600)
 	os.WriteFile(tokFile, []byte(fakeSecret+"\n"), 0o600)
 	env := map[string]string{"QINQIN_UPDATE_PROVIDER": "watchtower", "QINQIN_UPDATE_URL_FILE": urlFile, "QINQIN_UPDATE_PROVIDER_TOKEN_FILE": tokFile}
-	c := ProviderFromEnv(envOf(env), os.ReadFile, "/data")
+	c := NewProviderConfig(settingsOf(env), os.ReadFile, "/data")
 	if c.Problem != "" || c.token != fakeSecret || c.url.Host != "wt.example.org" {
 		t.Fatalf("from files: problem %q host %q", c.Problem, c.url.Host)
 	}
 	// Both forms at once is ambiguous.
 	env["QINQIN_UPDATE_PROVIDER_TOKEN"] = "other"
-	if c := ProviderFromEnv(envOf(env), os.ReadFile, "/data"); c.Problem != ProblemAmbiguous {
+	if c := NewProviderConfig(settingsOf(env), os.ReadFile, "/data"); c.Problem != ProblemAmbiguous {
 		t.Errorf("both set: problem %q", c.Problem)
 	}
 	delete(env, "QINQIN_UPDATE_PROVIDER_TOKEN")
 	// An unreadable or oversized file is a problem, and the error never names the content.
 	env["QINQIN_UPDATE_PROVIDER_TOKEN_FILE"] = filepath.Join(dir, "missing")
-	if c := ProviderFromEnv(envOf(env), os.ReadFile, "/data"); c.Problem != ProblemMissingToken {
+	if c := NewProviderConfig(settingsOf(env), os.ReadFile, "/data"); c.Problem != ProblemMissingToken {
 		t.Errorf("missing file: problem %q", c.Problem)
 	}
 	big := filepath.Join(dir, "big")
 	os.WriteFile(big, []byte(strings.Repeat("x", 5000)), 0o600)
 	env["QINQIN_UPDATE_PROVIDER_TOKEN_FILE"] = big
-	if c := ProviderFromEnv(envOf(env), os.ReadFile, "/data"); c.Problem != ProblemMissingToken {
+	if c := NewProviderConfig(settingsOf(env), os.ReadFile, "/data"); c.Problem != ProblemMissingToken {
 		t.Errorf("oversized file: problem %q", c.Problem)
 	}
 }
 
 func TestProviderStatusHoldsNoSecret(t *testing.T) {
-	c := ProviderFromEnv(envOf(map[string]string{"QINQIN_UPDATE_PROVIDER": "watchtower", "QINQIN_UPDATE_URL": "https://wt.example.org/" + fakeSecret, "QINQIN_UPDATE_PROVIDER_TOKEN": fakeSecret}), noFile, "/data")
+	c := NewProviderConfig(settingsOf(map[string]string{"QINQIN_UPDATE_PROVIDER": "watchtower", "QINQIN_UPDATE_URL": "https://wt.example.org/" + fakeSecret, "QINQIN_UPDATE_PROVIDER_TOKEN": fakeSecret}), noFile, "/data")
 	st := c.Status()
 	if st.Kind != KindWatchtower || !st.Configured || st.Problem != "" {
 		t.Fatalf("status %+v", st)

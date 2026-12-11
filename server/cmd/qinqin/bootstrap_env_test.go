@@ -5,11 +5,13 @@ import (
 	"database/sql"
 	"fmt"
 	"net"
+	"os"
 	"strings"
 	"sync"
 	"testing"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/config"
 	"qinqin/internal/db"
 	"qinqin/internal/dbtest"
 	"qinqin/internal/model"
@@ -59,7 +61,11 @@ func newBootstrapEnv(t *testing.T) *bootstrapEnv {
 }
 
 func (e *bootstrapEnv) run(env map[string]string) error {
-	return bootstrapAdminFromEnv(context.Background(), e.db, func(k string) string { return env[k] }, e.log.logf)
+	cfg, err := config.Load(func(k string) string { return env[k] }, os.ReadFile)
+	if err != nil {
+		return err
+	}
+	return bootstrapFirstAdmin(context.Background(), e.db, cfg.Bootstrap, cfg.CommonPasswords, e.log.logf)
 }
 
 func (e *bootstrapEnv) count(t *testing.T) int {
@@ -267,7 +273,7 @@ func TestBootstrapAdminRaceBetweenProcesses(t *testing.T) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			errs[i] = bootstrapAdminFromEnv(context.Background(), h, func(string) string { return "" }, b.logf)
+			errs[i] = bootstrapFirstAdmin(context.Background(), h, config.Bootstrap{}, nil, b.logf)
 		}()
 	}
 	wg.Wait()
@@ -414,7 +420,7 @@ func TestBootstrapAdminLockstepRace(t *testing.T) {
 			wg.Add(1)
 			go func() {
 				defer wg.Done()
-				errs[j] = bootstrapAdminFromEnv(context.Background(), h, func(string) string { return "" }, b.logf)
+				errs[j] = bootstrapFirstAdmin(context.Background(), h, config.Bootstrap{}, nil, b.logf)
 			}()
 		}
 		wg.Wait()

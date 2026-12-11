@@ -112,12 +112,16 @@ func TestCacheFillsFromTheInstalledPacks(t *testing.T) {
 	if got := a.unitWords("money"); !slices.Equal(got, []string{"银行"}) {
 		t.Fatalf("money: %v", got)
 	}
-	hello := a.Sections[1].Units[0]
+	// The start section's sound unit has no words, so it is not served (#488): level 1 is the first section.
+	if len(a.Sections) != 2 || a.Sections[0].ID != "level-1" {
+		t.Fatalf("sections %+v", a.Sections)
+	}
+	hello := a.Sections[0].Units[0]
 	if hello.Words[0].Key != "你好" || hello.Words[0].Reading == "" || hello.Words[0].EntryID == 0 || !slices.Contains(hello.Words[0].Topics, "greetings") {
 		t.Fatalf("hello's first word %+v", hello.Words[0])
 	}
-	if *a.Sections[1].LevelName != "1" {
-		t.Fatalf("level name %v", *a.Sections[1].LevelName)
+	if *a.Sections[0].LevelName != "1" {
+		t.Fatalf("level name %v", *a.Sections[0].LevelName)
 	}
 	var grammar *bool
 	for _, l := range hello.Lessons {

@@ -9,6 +9,7 @@ import { hasSession, stepFor, type LoginStep, type MfaChallenge } from '#lib/acc
 import { emailLoginVerify, mfaStep, type LoginBody } from '#lib/api/mfa.ts';
 import { cleanupPartitions, ownPartition } from '#lib/pwa/partitions.ts';
 import { clearPackages } from '#lib/packages/store.ts';
+import { forgetPersonalOffline } from '#lib/offline/db.ts';
 import { clearReceipts } from '#lib/pwa/prepareOffline.ts';
 import { browserPushEnv, forgetThisDevice } from '#lib/pwa/push.ts';
 import { ApiError, SESSION_KEY, TOKEN_KEY, clearToken, getLegacyToken, getToken, setSessionKey } from '#lib/api/client.ts';
@@ -53,7 +54,7 @@ export type SignInResult =
 	| { kind: 'session'; user: User; step: LoginStep }
 	| { kind: 'mfa'; mfa: MfaChallenge };
 
-export type AuthDeps = Pick<AppDeps, 'api' | 'local' | 'session' | 'window'>;
+export type AuthDeps = Pick<AppDeps, 'api' | 'local' | 'session' | 'window' | 'saved'>;
 
 /** Called with every new state; `reason` names why a session ends when it does. */
 export type AuthListener = (state: AuthState, reason: SessionEndReason | undefined) => void;
@@ -140,6 +141,23 @@ export class Auth {
 		};
 		target.addEventListener('storage', onStorage);
 		return () => target.removeEventListener('storage', onStorage);
+	}
+
+	/**
+	 * restore: the start (#485). The user this session's saved `me` names (the worker's copy, in the session's own
+	 * partition) is taken at once, so the app shows without waiting for the network; loadMe then replaces it. False
+	 * when nothing could be taken: no session, a user already known, a legacy token still to move to the cookie, or no
+	 * saved copy (the caller waits for loadMe as before).
+	 */
+	async restore(): Promise<boolean> {
+		const saved = this.#deps.saved;
+		if (saved == null || getLegacyToken() !== null) return false;
+		const stored = getToken();
+		if (!stored || this.#state.user !== null) return false;
+		const me = await saved.read<User>('/api/auth/me');
+		if (!isUser(me) || getToken() !== stored || this.#state.user !== null) return false;
+		this.set({ token: stored, user: me });
+		return true;
 	}
 
 	/**
@@ -307,10 +325,15 @@ export class Auth {
 		else await move();
 	}
 
-	/** Offline copies of the API (all partitions), the kept packages (#274) and the "prepared" receipts. Best effort. */
+	/**
+	 * Offline copies of the API (all partitions), the kept packages (#274), the "prepared" receipts, and the personal
+	 * part of the offline dictionaries (#455, owner ruling 1: group and personal dictionaries and the overlay go, the
+	 * server-wide dictionaries stay for this instance). Best effort.
+	 */
 	#forgetOfflineCopies(): void {
 		void cleanupPartitions(undefined, null);
 		void clearPackages();
+		void forgetPersonalOffline();
 		try {
 			clearReceipts(this.#deps.local());
 		} catch {
@@ -326,4 +349,11 @@ export class Auth {
 		const browser = typeof navigator === 'undefined' ? [] : (navigator.languages ?? [navigator.language]);
 		writeMirror(this.#deps.local(), resolveInterfaceLanguage(me.interfaceLanguage ?? '', browser));
 	}
+}
+
+/** isUser: a saved `me` is used only when it has the shape of one. */
+function isUser(value: unknown): value is User {
+	if (typeof value !== 'object' || value === null) return false;
+	const { id, username } = value as Record<string, unknown>;
+	return typeof id === 'number' && Number.isInteger(id) && id > 0 && typeof username === 'string';
 }

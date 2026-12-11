@@ -10,6 +10,7 @@
 	import { ApiError } from '#lib/api/client.ts';
 	import { getEntryAudio, type AudioResolution } from '#lib/api/audio.ts';
 	import { getCharsUnderRadical, getEntry } from '#lib/api/entries.ts';
+	import { getEntryOrOffline, isOfflineCopy } from '#lib/offline/fallback.ts';
 	import type { Entry, EntryBase, EntryDetail } from '#lib/api/types.ts';
 	import Anatomy from '#lib/aids/Anatomy.svelte';
 	import CharacterOrigin from '#lib/aids/CharacterOrigin.svelte';
@@ -28,6 +29,7 @@
 	import { readAudioSettings } from '#lib/audio/settings.ts';
 	import PlayButton from '#lib/components/PlayButton.svelte';
 	import ShareButton from '#lib/entry/ShareButton.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
 	import { entryShareText } from '#lib/entry/shareText.ts';
 	import { viewPayload } from '#lib/events/eventPayloads.ts';
 	import { loadEntryExtras } from '#lib/entry/extras.ts';
@@ -78,7 +80,7 @@
 	import { addCard, deleteCards } from '#lib/features/flashcards/commands/cards.ts';
 	import { saveBookSentence } from '#lib/features/reader/savedSentences.ts';
 	import TranslationEditor from './TranslationEditor.svelte';
-	import { Button, StateNote } from '#lib/ui/index.ts';
+	import { Button, Notice, StateNote } from '#lib/ui/index.ts';
 	import { removeOwnSentence } from './removeSentence';
 	import type { Sentence } from '#lib/api/types.ts';
 	import { loadProviderNames } from '#lib/features/journal/providerNames.ts';
@@ -283,7 +285,8 @@
 		chosenChar = null;
 		onstate?.('loading');
 		try {
-			const loaded = await getEntry(id);
+			// Offline (#455): the dictionaries kept on this device answer, with the person's corrections overlay.
+			const loaded = await getEntryOrOffline(id, (entryId) => session.offlineDictionaries.entry(entryId, app.auth.user?.id ?? null));
 			if (seq !== requestSeq) return;
 			entry = loaded;
 			ontitle?.(loaded.written);
@@ -543,43 +546,50 @@
 	{:else if error}
 		<StateNote kind="error" level={headingLevel === 1 ? 1 : 2} text={error} action={{ label: t('common.action.retry'), onclick: retry }} />
 	{:else if entry}
-		<header class="head">
+		{#if isOfflineCopy(entry)}
+			<Notice title={t('entry.offline.title')} text={t('entry.offline.text')} />
+		{/if}
+		<header class="head" class:with-ring={ring !== null}>
 			{#if ring}
 				<div class="ring">
 					<MasteryRing value={ring.value} stage={ring.stage} href={entry.kind === 'character' ? `/entry/${entry.id}/stats` : undefined} />
 				</div>
 			{/if}
-			<div class="word-line">
-				<svelte:element this={headingLevel === 1 ? 'h1' : 'h2'} class="written" bind:this={headingEl} tabindex="-1" lang={studyLang(entry.language)}>{entry.written}</svelte:element>
-				{#each entry.variants as variant (variant.id)}
-					<a class="variant" href={`/entry/${variant.id}`} lang={studyLang(entry.language)}
-						>{variant.written} <small>{variantText(variant)}</small></a
-					>
-				{/each}
-			</div>
-			{#if alsoWritten.length > 0}
-				<p class="also-written">
-					<Msg key="entry.page.alsoWritten" args={{ forms: joinForms(alsoWritten, entry.language) }}
-						>{#snippet forms(text: string)}<span lang={studyLang(entry?.language)}>{text}</span>{/snippet}</Msg
-					>
-				</p>
-			{/if}
-			<div class="reads">
-				<Readings
-					readings={entry.readings}
-					audioFor={audioFor ?? undefined}
-					word={entry.written}
-					lang={entry.language}
-					language={entry.language}
-					deviceVoice={audioSettings.deviceVoice}
-				/>
-				<PlayButton
-					clips={headClips}
-					speakText={entry.written}
-					lang={entry.language}
-					deviceVoice={audioSettings.deviceVoice}
-					label={entry.written}
-				/>
+			<!-- The word, its other forms and readings sit beside the ring's column, so a long readings line wraps
+			     before the ring and its stage label instead of running under them. -->
+			<div class="title">
+				<div class="word-line">
+					<svelte:element this={headingLevel === 1 ? 'h1' : 'h2'} class="written" bind:this={headingEl} tabindex="-1" lang={studyLang(entry.language)}>{entry.written}</svelte:element>
+					{#each entry.variants as variant (variant.id)}
+						<a class="variant" href={`/entry/${variant.id}`} lang={studyLang(entry.language)}
+							>{variant.written} <small>{variantText(variant)}</small></a
+						>
+					{/each}
+				</div>
+				{#if alsoWritten.length > 0}
+					<p class="also-written">
+						<Msg key="entry.page.alsoWritten" args={{ forms: joinForms(alsoWritten, entry.language) }}
+							>{#snippet forms(text: string)}<span lang={studyLang(entry?.language)}>{text}</span>{/snippet}</Msg
+						>
+					</p>
+				{/if}
+				<div class="reads">
+					<Readings
+						readings={entry.readings}
+						audioFor={audioFor ?? undefined}
+						word={entry.written}
+						lang={entry.language}
+						language={entry.language}
+						deviceVoice={audioSettings.deviceVoice}
+					/>
+					<PlayButton
+						clips={headClips}
+						speakText={entry.written}
+						lang={entry.language}
+						deviceVoice={audioSettings.deviceVoice}
+						label={entry.written}
+					/>
+				</div>
 			</div>
 			{#key entry.id}<EntryPitch entryId={entry.id} language={entry.language} />{/key}
 			<!-- Say it (#136): shadow the word; nothing kept, nothing counted. -->
@@ -592,6 +602,8 @@
 				{/if}
 			</div>
 			{#key entry.id}<EntryPicture entryId={entry.id} size={8} />{/key}
+			<!-- The entry's actions are icons with tooltips (owner request 2026-12-09): the + adds to a deck in the
+			     accent, the check marks it known (the accent when it is), then edit and share. -->
 			<div class="actions">
 				<AddToStudy
 					onadded={refreshDecks}
@@ -601,12 +613,12 @@
 					kind={entry.kind}
 				/>
 				{#if session.workspaces.current && app.auth.token}
-					<Button variant="plain" aria-pressed={known} busy={knownBusy} onclick={() => void toggleKnown()}>{t('entry.known.mark')}</Button>
+					<IconButton icon="check" label={t('entry.known.mark')} pressed={known} disabled={knownBusy} aria-busy={knownBusy} onclick={() => void toggleKnown()} />
 				{/if}
 				{#if !editing}
-					<a class="edit" href={`/entry/${entry.id}?edit=1`}>{t('entry.page.edit')}</a>
+					<IconButton icon="edit" label={t('entry.page.edit')} href={`/entry/${entry.id}?edit=1`} />
 				{/if}
-				<ShareButton text={entryShareText(entry)} label={t('entry.page.shareLabel')} />
+				<ShareButton icon text={entryShareText(entry)} label={t('entry.page.shareLabel')} />
 			</div>
 			{#if knownError}<p class="example-error" role="alert">{knownError}</p>{/if}
 		</header>
@@ -795,17 +807,29 @@
 		box-shadow: inset 0 -1px 0 var(--hair);
 	}
 
-	/* The ring sits at the end of the head, beside the word (Entry and Character boards). */
-	.head {
-		position: relative;
+	/* The ring sits at the end of the head, beside the word (Entry and Character boards): in a column of its own
+	   next to the title block, so neither the word nor the readings run under the ring or its stage label. */
+	.head.with-ring {
+		grid-template-columns: minmax(0, 1fr) auto;
 	}
-	.ring {
-		position: absolute;
-		top: 0;
-		inset-inline-end: 0;
+	.head.with-ring > :global(*) {
+		grid-column: 1 / -1;
+	}
+	.head.with-ring > .title {
+		grid-column: 1;
+		grid-row: 1;
+	}
+	.head.with-ring > .ring {
+		grid-column: 2;
+		grid-row: 1;
+		align-self: start;
+	}
+	.title {
+		display: grid;
+		gap: var(--space-2);
+		min-width: 0;
 	}
 	.word-line {
-		padding-inline-end: calc(var(--hit) + var(--space-2));
 		display: flex;
 		align-items: baseline;
 		flex-wrap: wrap;
@@ -863,14 +887,6 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--space-3);
-	}
-
-	.edit {
-		font-size: var(--font-size-label);
-		padding: var(--space-1) 0;
-		text-decoration: none;
-		color: var(--text);
-		box-shadow: inset 0 -1px 0 var(--line);
 	}
 
 	.entry-view {

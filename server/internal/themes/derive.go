@@ -30,6 +30,7 @@ type Derived struct {
 	ReadableMuted   string            `json:"readableMuted"`  // secondary text: muted when it reads on panel, else text
 	ReadableGrades  Grades            `json:"readableGrades"` // grade names as text: each grade when it reads on panel, else text
 	FocusRing       string            `json:"focusRing"`      // accent when 3:1 on panel, raised and chrome, else text
+	FloatEdge       string            `json:"floatEdge"`      // the 1px outline of a floating layer: hair (light), 3:1 on panel, raised and chrome (dark)
 	HighlightWash   string            `json:"highlightWash"`
 	Highlights      Highlights        `json:"highlights"`
 	WordMarks       map[string]Mark   `json:"wordMarks"`       // new, learning (known: none)
@@ -82,6 +83,35 @@ func hairOf(t Theme) string {
 	default:
 		return WithAlpha(c.Muted, 16)
 	}
+}
+
+// floatEdgeOf is the 1px outline of a floating layer (menu, popup, sheet,
+// dialog, toast): hair on a light theme, where the float shadow sets the
+// layer apart; on a dark theme, where a shadow does not show, line when it
+// reaches 3:1 on panel, raised and chrome, else the first mix(panel, text, p)
+// for p = 5, 10, .., 100 that does, else text.
+func floatEdgeOf(t Theme, hair string) string {
+	c := t.Colors
+	if t.Scheme == "light" {
+		return hair
+	}
+	ok := func(color string) bool {
+		for _, s := range []string{c.Panel, c.Raised, c.Chrome} {
+			if Ratio(color, s) < MinGraph {
+				return false
+			}
+		}
+		return true
+	}
+	if ok(c.Line) {
+		return c.Line
+	}
+	for p := 5; p <= 100; p += 5 {
+		if m := Mix(c.Panel, c.Text, p); ok(m) {
+			return m
+		}
+	}
+	return c.Text
 }
 
 // masteredOf is the Mastered stage colour: the accent mixed toward text,
@@ -223,6 +253,7 @@ func Derive(t Theme, accent string) Derived {
 			Good: readable(c.GradeGood), Easy: readable(c.GradeEasy),
 		},
 		FocusRing:     focusRing,
+		FloatEdge:     floatEdgeOf(t, hair),
 		HighlightWash: WithAlpha(c.Warn, 24),
 		Highlights: Highlights{
 			Yellow: c.Warn, Green: Hue(c.Warn, 135), Blue: Hue(c.Warn, 225), Pink: Hue(c.Warn, 330),

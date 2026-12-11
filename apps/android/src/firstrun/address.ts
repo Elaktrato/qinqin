@@ -86,3 +86,11 @@ export function normalizeAddress(input: string): AddressResult {
 	const droppedPath = (u.pathname !== '/' && u.pathname !== '') || u.search !== '' || u.hash !== '';
 	return { ok: true, url: `${u.protocol}//${host}${port}`, cleartext, droppedPath };
 }
+
+/**
+ * offlineNeedsHttps: the address is plain http (#455). The web app's offline use (service worker, kept dictionaries,
+ * the outbox's worker) needs a secure origin, so over http the app works only while it reaches the server.
+ */
+export function offlineNeedsHttps(url: string | null): boolean {
+	return url !== null && /^http:\/\//i.test(url.trim());
+}

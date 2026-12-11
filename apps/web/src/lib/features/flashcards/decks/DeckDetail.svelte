@@ -698,7 +698,7 @@
 	.toast-region {
 		position: fixed;
 		/* Above the phone bottom bar (#188) and the safe area. */
-		inset: auto var(--space-3) calc(var(--space-3) + max(var(--bottom-bar-space, 0px), env(safe-area-inset-bottom, 0px))) var(--space-3);
+		inset: auto var(--space-3) calc(var(--space-3) + max(var(--bottom-bar-space, 0px), var(--safe-bottom))) var(--space-3);
 		z-index: var(--layer-float);
 		display: flex;
 		justify-content: center;
@@ -710,7 +710,7 @@
 		gap: var(--space-3);
 		align-items: center;
 		padding: var(--space-2) var(--space-3);
-		border: 1px solid var(--hair);
+		border: 1px solid var(--float-edge);
 		border-radius: var(--radius);
 		background: var(--panel);
 		color: var(--text);

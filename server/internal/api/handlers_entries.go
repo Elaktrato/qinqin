@@ -1,6 +1,7 @@
 package api
 
 import (
+	"context"
 	"errors"
 	"net/http"
 	"strconv"
@@ -17,7 +18,7 @@ import (
 // entryResponse). Unknown and malformed ids are 404. An authenticated
 // caller sees the entry with their own patch applied; everyone else sees
 // the shared entry.
-func (s *server) handleGetEntry(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleGetEntry(w http.ResponseWriter, r *http.Request) {
 	e, ok := s.entryFromPath(w, r)
 	if !ok {
 		return
@@ -48,7 +49,7 @@ func (s *server) handleGetEntry(w http.ResponseWriter, r *http.Request) {
 // active characters classified under the radical entry {id}, ordered by
 // headword. A radical without characters answers an empty array;
 // unknown and malformed ids are 404.
-func (s *server) handleCharsUnderRadical(w http.ResponseWriter, r *http.Request) {
+func (s *dictAPI) handleCharsUnderRadical(w http.ResponseWriter, r *http.Request) {
 	e, ok := s.entryFromPath(w, r)
 	if !ok {
 		return
@@ -72,11 +73,8 @@ func (s *server) handleCharsUnderRadical(w http.ResponseWriter, r *http.Request)
 // field to the shared value — and responds with the caller's patched
 // view. Unknown and malformed ids are 404 (checked before the body, which
 // is then 400 when invalid), unauthenticated calls 401.
-func (s *server) handlePutEntry(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
-		return
-	}
+func (s *dictAPI) handlePutEntry(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	// The entry is checked first: an unknown id is 404 even when the
 	// body would also be rejected (404 before 400).
 	e, ok := s.entryFromPath(w, r)
@@ -126,7 +124,7 @@ func (s *server) entryFromPath(w http.ResponseWriter, r *http.Request) (*lexicon
 		writeError(w, http.StatusNotFound, "not_found", "Entry not found.")
 		return nil, false
 	}
-	e, err := lexicon.Store{DB: s.db}.Get(r.Context(), id)
+	e, err := s.visibleEntry(r.Context(), id)
 	if errors.Is(err, lexicon.ErrNotFound) {
 		writeError(w, http.StatusNotFound, "not_found", "Entry not found.")
 		return nil, false
@@ -135,11 +133,20 @@ func (s *server) entryFromPath(w http.ResponseWriter, r *http.Request) (*lexicon
 		writeInternal(w, r)
 		return nil, false
 	}
+	return e, true
+}
+
+// visibleEntry is the lexicon entry id as ctx's dictionary viewer may see
+// it, lexicon.ErrNotFound otherwise (also POST /api/speech's entryId).
+func (s *server) visibleEntry(ctx context.Context, id int64) (*lexicon.Entry, error) {
+	e, err := lexicon.Store{DB: s.db}.Get(ctx, id)
+	if err != nil {
+		return nil, err
+	}
 	// A headword a local dictionary made is part of that dictionary: a caller
 	// who may not see local packs finds no such entry (yomitan/README.md).
-	if pack.LocalHidden(r.Context()) && strings.HasPrefix(e.Key, lexicon.LocalKeyPrefix) {
-		writeError(w, http.StatusNotFound, "not_found", "Entry not found.")
-		return nil, false
+	if pack.LocalHidden(ctx) && strings.HasPrefix(e.Key, lexicon.LocalKeyPrefix) {
+		return nil, lexicon.ErrNotFound
 	}
-	return e, true
+	return e, nil
 }

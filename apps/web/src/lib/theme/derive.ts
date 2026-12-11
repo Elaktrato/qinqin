@@ -66,6 +66,23 @@ function hairOf(theme: Theme): string {
 	return theme.scheme === 'light' ? withAlpha(c.line, 41) : withAlpha(c.muted, 16);
 }
 
+/**
+ * floatEdgeOf: the 1px outline of a floating layer (menu, popup, sheet, dialog, toast). On a light theme `hair`
+ * (the float shadow sets the layer apart); on a dark theme, where a shadow does not show, `line` when it reaches
+ * 3:1 on panel, raised and chrome, else the first mix(panel, text, p) for p = 5, 10, .., 100 that does, else text.
+ */
+function floatEdgeOf(theme: Theme, hair: string): string {
+	const c = theme.colors;
+	if (theme.scheme === 'light') return hair;
+	const ok = (color: string): boolean => [c.panel, c.raised, c.chrome].every((s) => ratio(color, s) >= MIN_GRAPH);
+	if (ok(c.line)) return c.line;
+	for (let p = 5; p <= 100; p += 5) {
+		const m = mix(c.panel, c.text, p);
+		if (ok(m)) return m;
+	}
+	return c.text;
+}
+
 /** masteredOf: the accent mixed toward text (65 % light, 90 % dark); text when that is below 3:1 on panel. */
 function masteredOf(theme: Theme, accent: string): string {
 	const m = mix(accent, theme.colors.text, theme.scheme === 'light' ? 65 : 90);
@@ -121,6 +138,7 @@ export function derive(theme: Theme, accent: string | null): Derived {
 			easy: readable(c.gradeEasy)
 		},
 		focusRing: [c.panel, c.raised, c.chrome].every((s) => ratio(acc, s) >= MIN_GRAPH) ? acc : c.text,
+		floatEdge: floatEdgeOf(theme, hair),
 		highlightWash: withAlpha(c.warn, 24),
 		highlights: { yellow: c.warn, green: hue(c.warn, 135), blue: hue(c.warn, 225), pink: hue(c.warn, 330) },
 		wordMarks: {
@@ -161,6 +179,7 @@ export const TOKEN_NAMES = [
 	'--readable-grade-good',
 	'--readable-grade-easy',
 	'--focus-colour',
+	'--float-edge',
 	'--accent-14',
 	'--accent-32',
 	'--accent-58',
@@ -213,6 +232,7 @@ export function cssVariables(theme: Theme, d: Derived): Record<TokenName, string
 		'--readable-grade-good': d.readableGrades.good,
 		'--readable-grade-easy': d.readableGrades.easy,
 		'--focus-colour': d.focusRing,
+		'--float-edge': d.floatEdge,
 		'--accent-14': d.accentTints['14'],
 		'--accent-32': d.accentTints['32'],
 		'--accent-58': d.accentTints['58'],

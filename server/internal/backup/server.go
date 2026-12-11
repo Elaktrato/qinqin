@@ -138,9 +138,17 @@ func SnapshotDB(ctx context.Context, db *sql.DB, dataDir string) (string, error)
 
 func quoteSQL(s string) string { return "'" + strings.ReplaceAll(s, "'", "''") + "'" }
 
+// SpeechPacksDir is the speech packs' folder under <data>/packs
+// (packs.SpeechStore): the Kokoro models, voices and dictionary of the
+// natural voice. A server backup leaves it out, as it leaves out the clip
+// cache <data>/speech-cache/ (never a part): both are fetched or made again,
+// and a restored server marks such a pack "Files missing: reinstall"
+// (docs/contracts/speech/README.md).
+const SpeechPacksDir = "speech"
+
 // WriteServer streams a tar.gz of the chosen parts: qinqin.db (a VACUUM INTO
 // snapshot taken first; WAL writers continue) with avatars/ (the profile
-// pictures its rows name), books/, packs/, audio/ and BACKUP-INFO.json last. Never journal/, cache/, tmp/ or backups/. Files that
+// pictures its rows name), books/, packs/ (but packs/speech/), audio/ and BACKUP-INFO.json last. Never journal/, cache/, tmp/, backups/, ai-speech/ or speech-cache/. Files that
 // vanish between the walk and the read are skipped; symbolic links and other
 // non-regular files are never followed.
 func WriteServer(ctx context.Context, db *sql.DB, dataDir string, inc Include, w io.Writer, meta Meta) error {
@@ -237,6 +245,9 @@ func WriteServer(ctx context.Context, db *sql.DB, dataDir string, inc Include, w
 				if part.skip != "" && strings.HasPrefix(d.Name(), part.skip) {
 					return filepath.SkipDir
 				}
+				if part.dir == "packs" && p == filepath.Join(root, SpeechPacksDir) {
+					return filepath.SkipDir // speech packs are fetched again, never backed up
+				}
 				return nil
 			}
 			if part.dir == "avatars" && strings.HasPrefix(d.Name(), part.skip) {
@@ -287,8 +298,12 @@ func SetFreeBytesForTest(f func(string) (uint64, error)) (restore func()) {
 // of the database, its WAL and the chosen directories.
 func EstimateServerBytes(dataDir string, inc Include) int64 {
 	var total int64
+	speechPacks := filepath.Join(dataDir, "packs", SpeechPacksDir)
 	add := func(p string) {
-		filepath.WalkDir(p, func(_ string, d fs.DirEntry, err error) error {
+		filepath.WalkDir(p, func(path string, d fs.DirEntry, err error) error {
+			if err == nil && d.IsDir() && path == speechPacks {
+				return filepath.SkipDir // not in the archive (WriteServer)
+			}
 			if err == nil && d.Type().IsRegular() {
 				if info, ierr := d.Info(); ierr == nil {
 					total += info.Size()

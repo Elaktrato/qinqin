@@ -9,6 +9,8 @@ vi.mock('./progress', () => ({
 	loadProgress: vi.fn(async () => new Map([['basics:l1', { best: 0, total: 1, completedAt: '2026-11-26T10:00:00Z', runs: 1 }]])),
 	progressKey: (pack: string, lesson: string) => `${pack}:${lesson}`
 }));
+const plan = vi.hoisted(() => ({ withOrder: false }));
+vi.mock('#lib/api/segment.ts', () => ({ segmentBatch: vi.fn(async () => []) }));
 vi.mock('./exercises', async (importOriginal) => ({
 	...(await importOriginal<typeof import('./exercises')>()),
 	buildExercises: () => [
@@ -23,7 +25,14 @@ vi.mock('./exercises', async (importOriginal) => ({
 				distractors: ['先生', '学校']
 			},
 			choices: ['学生', '先生', '学校']
-		}
+		},
+		// As in every lesson: the clozes, then the word-order exercises (exercises.ts buildExercises).
+		...(plan.withOrder
+			? ['これは本です。', '田中さんは先生です。'].map((text, i) => ({
+					kind: 'order',
+					example: { id: `o${i}`, text, focus: '', reading: '', translation: `Sentence ${i}`, distractors: [] }
+				}))
+			: [])
 	]
 }));
 
@@ -87,5 +96,37 @@ describe('grammar practice in the lighter look (#106)', () => {
 		// 1/1 is at least 80 %: the point is learned and comes back for review (#181).
 		expect(screen.getByText('Learned: this point comes back for review on the Grammar page.')).toBeTruthy();
 		expect(recordRun).toHaveBeenCalledWith(expect.anything(), 1, 'basics', 'l1', 1, 1, { best: 0, total: 1, completedAt: '2026-11-26T10:00:00Z', runs: 1 });
+	});
+});
+
+describe('a run that ends on word-order exercises (#490)', () => {
+	afterEach(() => {
+		plan.withOrder = false;
+	});
+
+	// On a phone this ended on SvelteKit's bare "500 Internal Error": an effect wrote the view's state as the
+	// exercise changed, and the word-order board on its way out threw inside Svelte's flush.
+	it('reaches the result after Show answer, Next and Finish, with no error', async () => {
+		plan.withOrder = true;
+		const errors: unknown[] = [];
+		const onError = (e: ErrorEvent) => void errors.push(e.error);
+		window.addEventListener('error', onError);
+		try {
+			render(PracticeRun, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
+			await screen.findByRole('heading', { name: /^The は particle/ });
+			await fireEvent.click(await screen.findByRole('button', { name: '学生' }));
+			await fireEvent.click(await screen.findByRole('button', { name: 'Next' }));
+			await screen.findByRole('progressbar', { name: 'Exercise 2 of 3' });
+			await fireEvent.click(await screen.findByRole('button', { name: 'Show answer' }));
+			await fireEvent.click(await screen.findByRole('button', { name: 'Next' }));
+			await screen.findByRole('progressbar', { name: 'Exercise 3 of 3' });
+			await fireEvent.click(await screen.findByRole('button', { name: 'Show answer' }));
+			await fireEvent.click(await screen.findByRole('button', { name: 'Finish' }));
+			expect(await screen.findByRole('heading', { level: 2, name: 'Practice done' })).toBeTruthy();
+			expect(screen.getByRole('status').textContent).toContain('Score: 1/3');
+		} finally {
+			window.removeEventListener('error', onError);
+		}
+		expect(errors).toEqual([]);
 	});
 });

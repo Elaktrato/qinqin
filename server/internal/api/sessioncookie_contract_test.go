@@ -89,7 +89,7 @@ func TestSessionCookieContract(t *testing.T) {
 	ex := c.Split.Examples[0]
 
 	// The cookie lines, plain and https, for a session made now.
-	s := &server{clock: func() time.Time { return time.Unix(1_800_000_000, 0) }}
+	s := &server{test: testHooks{clock: func() time.Time { return time.Unix(1_800_000_000, 0) }}}
 	for _, tc := range []struct {
 		tls  bool
 		want string

@@ -1,0 +1,83 @@
+{
+ "version": 1,
+ "rule": "starter/api",
+ "note": "The answers of the Starter set routes (#214, #419; the set format: set.json). GET /api/starter-sets (public): the sets that ship with the server, [{id, language, name, license, attribution, wordCount, humanReviewed}]. GET /api/starter-sets/{id} (signed in): the set's fields plus entries, its words resolved to dictionary entries in the set's order (a word with no entry is left out): an entry base plus reading (the reading the set pins, \"\" for none), gloss and pictureConcept (the picture the set expects). The seed: the shipped sets and a dictionary with 犬 and 猫. Go: server/internal/api/contract_dictionary_test.go (TestContractAreaAnswers, a live server); web: apps/web/src/lib/api/starter.contract.test.ts.",
+ "sets": {
+  "route": "GET /api/starter-sets",
+  "answer": [
+   {
+    "id": "starter-ja",
+    "language": "ja",
+    "name": "Starter words (Japanese)",
+    "license": "CC-BY-4.0",
+    "attribution": "Starter words: common, picturable words for beginners, chosen for this project and reviewed by agents acting as native-speaker teachers, not yet by a person. Credit: qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin). The dictionaries and pictures they point at keep their own licences.",
+    "wordCount": 145,
+    "humanReviewed": false
+   },
+   {
+    "id": "starter-zh",
+    "language": "zh",
+    "name": "Starter words (Chinese)",
+    "license": "CC-BY-4.0",
+    "attribution": "Starter words: common, picturable words for beginners, chosen for this project and reviewed by agents acting as native-speaker teachers, not yet by a person. Credit: qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin). The dictionaries and pictures they point at keep their own licences.",
+    "wordCount": 146,
+    "humanReviewed": false
+   }
+  ]
+ },
+ "set": {
+  "route": "GET /api/starter-sets/starter-ja",
+  "answer": {
+   "attribution": "Starter words: common, picturable words for beginners, chosen for this project and reviewed by agents acting as native-speaker teachers, not yet by a person. Credit: qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin). The dictionaries and pictures they point at keep their own licences.",
+   "entries": [
+    {
+     "id": 1,
+     "language": "ja",
+     "kind": "word",
+     "written": "犬",
+     "readings": [
+      {
+       "type": "kana",
+       "value": "いぬ",
+       "plain": "いぬ",
+       "ord": 0
+      }
+     ],
+     "attrs": {},
+     "radicalId": null,
+     "updatedAt": "2026-12-07T10:00:00Z",
+     "deletedAt": null,
+     "reading": "いぬ",
+     "gloss": "gloss of 犬",
+     "pictureConcept": "1F415"
+    },
+    {
+     "id": 2,
+     "language": "ja",
+     "kind": "word",
+     "written": "猫",
+     "readings": [
+      {
+       "type": "kana",
+       "value": "ねこ",
+       "plain": "ねこ",
+       "ord": 0
+      }
+     ],
+     "attrs": {},
+     "radicalId": null,
+     "updatedAt": "2026-12-07T10:00:00Z",
+     "deletedAt": null,
+     "reading": "ねこ",
+     "gloss": "gloss of 猫",
+     "pictureConcept": "1F408"
+    }
+   ],
+   "humanReviewed": false,
+   "id": "starter-ja",
+   "language": "ja",
+   "license": "CC-BY-4.0",
+   "name": "Starter words (Japanese)"
+  }
+ }
+}

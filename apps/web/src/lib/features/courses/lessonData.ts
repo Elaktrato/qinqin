@@ -6,6 +6,9 @@
 // could not load.
 
 import type { CourseWord } from '#lib/api/courses.ts';
+import type { CourseCache } from '#lib/context/caches.ts';
+import { DICTIONARY_ORDER_KEY, LOOKUP_HIDDEN_KEY } from '#lib/workspace/dictionaryPrefs.ts';
+import { HIDDEN_DICTIONARIES_KEY } from '#lib/workspace/dictionaryVisibility.ts';
 import { ApiError } from '#lib/api/client.ts';
 import { getEntry } from '#lib/api/entries.ts';
 import { search } from '#lib/api/search.ts';
@@ -38,21 +41,48 @@ export interface LoadReport {
 
 const gone = (err: unknown) => err instanceof ApiError && err.status === 404;
 
+/**
+ * courseGlosses: the glosses a workspace's lessons read this session (CourseCache.glosses), for loadWordInfo's `held`.
+ * Each workspace has its own; they are dropped when the workspace's dictionary settings (order, hidden, lookup hidden)
+ * differ from those they were read under, whichever device changed them.
+ */
+export function courseGlosses(cache: Pick<CourseCache, 'glosses'>, workspace: { id: number; settings?: Record<string, unknown> }): Map<number, string | null> {
+	const s = workspace.settings ?? {};
+	const stamp = JSON.stringify([s[DICTIONARY_ORDER_KEY] ?? null, s[HIDDEN_DICTIONARIES_KEY] ?? null, s[LOOKUP_HIDDEN_KEY] ?? null]);
+	let held = cache.glosses.get(workspace.id);
+	if (held === undefined || held.stamp !== stamp) {
+		held = { stamp, byEntry: new Map() };
+		cache.glosses.set(workspace.id, held);
+	}
+	return held.byEntry;
+}
+
 /** loadWordInfo: the words by key, in order, each with the short gloss of its entry. Never rejects; an entry that
- * could not be loaded (not one that is gone) sets report.failed. */
+ * could not be loaded (not one that is gone) sets report.failed. `held` (the session's CourseCache.glosses) keeps the
+ * glosses read this session, so a lesson opened again asks the server only for entries it has not read yet; a failed
+ * read is never kept. */
 export async function loadWordInfo(
 	words: readonly CourseWord[],
 	fetchEntry: (id: number) => Promise<Entry> = getEntry,
-	report?: LoadReport
+	report?: LoadReport,
+	held?: Map<number, string | null>
 ): Promise<Map<string, WordInfo>> {
 	const unique = [...new Map(words.map((w) => [w.key, w])).values()];
 	const glosses = new Map<number, string | null>();
-	await each([...new Set(unique.map((w) => w.entryId))], async (id) => {
+	const missing: number[] = [];
+	for (const id of new Set(unique.map((w) => w.entryId))) {
+		if (held?.has(id)) glosses.set(id, held.get(id) ?? null);
+		else missing.push(id);
+	}
+	await each(missing, async (id) => {
 		try {
-			glosses.set(id, shortGloss((await fetchEntry(id)).senses ?? []));
+			const gloss = shortGloss((await fetchEntry(id)).senses ?? []);
+			glosses.set(id, gloss);
+			held?.set(id, gloss);
 		} catch (err) {
 			glosses.set(id, null);
-			if (report && !gone(err)) report.failed = true;
+			if (gone(err)) held?.set(id, null);
+			else if (report) report.failed = true;
 		}
 	});
 	return new Map(unique.map((w) => [w.key, { key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: glosses.get(w.entryId) ?? null }]));

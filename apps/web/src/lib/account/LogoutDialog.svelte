@@ -3,7 +3,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import Dialog from '#lib/ui/Dialog.svelte';
 	import { signOutAndDelete, staySignedIn } from './signOut';
-	import { unsentText } from './logoutFlow';
+	import { logoutTitle, unsentText } from './logoutFlow';
 	import { useApp } from '#lib/context/context.ts';
 
 	const app = useApp();
@@ -16,8 +16,8 @@
 
 <Dialog
 	open
-	title={t('account.logout.title')}
-	description={unsentText(app.logoutPrompt ?? 0)}
+	title={logoutTitle(app.logoutKinds)}
+	description={unsentText(app.logoutPrompt ?? 0, app.logoutKinds)}
 	initialFocus=".stay"
 	onclose={() => staySignedIn(app)}
 >

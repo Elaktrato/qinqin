@@ -16,11 +16,17 @@ once; a step that fails (an error, no sound) falls through to the next:
 1. **a recording** from an audio pack, when the entry has one;
 2. **an AI voice**, when the workspace setting `aiVoice` is on (switched on and a provider chosen), the device is
    online and the AI voice is not cooling down after a failure;
-3. **the device voice**, when the workspace's device-voice fallback is on (read aloud: always, it is an explicit
+3. **the server's natural voice** ([speech/](../speech/README.md)), when the server offers it for the language, the
+   workspace setting `naturalVoice` is not `off`, the device is online and it is not cooling down after a failure (a
+   clip already played this session plays again from the session's slots, also offline); a play waits at most 4 s
+   for its clip, then the next step speaks; the same on every platform (Android: before the phone's own voice);
+4. **the device voice**, when the workspace's device-voice fallback is on (read aloud: always, it is an explicit
    request) and the device has a voice for the language.
 
-Steps 2 and 3 need text to speak. A failed AI request cools the AI voice down for `limits.cooldownMs` (a 429: its
-`Retry-After`), so the following plays go straight to the device voice. The Android shell needs nothing native: the
+Steps 2 to 4 need text to speak. A failed AI request cools the AI voice down for `limits.cooldownMs` (a 429: its
+`Retry-After`), so the following plays go straight to the next voice; the natural voice cools down the same way (a 429
+or 503: its `Retry-After`). Every `order` case says `natural` and `naturalCooling` (the natural step was `order.natural`
+until the web learnt it, task E3 of the speech plan; folded in, contract 164). The Android shell needs nothing native: the
 web app plays AI clips on its own audio element, as it plays recordings.
 
 ## The cache key
@@ -50,6 +56,14 @@ of the AI layer (`key_rejected`, `quota`, `busy` 503, `bad_reply`, ...).
 user, no workspace, no surrounding text). `GET /api/ai/providers` lists a provider's `speech`
 `{defaultModel, models, defaultVoice, voices}`; a provider without it cannot speak (OpenAI and Google Gemini have it;
 Anthropic has no speech output; custom endpoints do not declare it yet).
+
+## Recorded audio (`api.json`)
+
+The recordings of installed audio packs, beside the AI voices: `GET /api/audio/entries/{id}` (`{terms, syllables}`:
+the whole-word clips, and per pinyin reading the syllable clips or null; `syllables` null for a language without
+syllable clips) and `POST /api/audio/resolve {entryIds}` (the same per id, at most 200), signed in. Each clip is
+`{url, packId, license, attribution, source}`. Fixture: `api.json` (#419; Go:
+`server/internal/api/contract_dictionary_test.go`, a live server; web: `apps/web/src/lib/api/audio.contract.test.ts`).
 
 ## Storage, backups, deletion
 
