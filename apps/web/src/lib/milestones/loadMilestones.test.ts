@@ -139,6 +139,22 @@ describe('loadMilestones', () => {
 		expect(fetchSchemeCharacters).not.toHaveBeenCalled();
 	});
 
+	it('home after a Hide (hiddenAt): the card names only later milestones; the history keeps every one', async () => {
+		const all = await loadMilestones(ctx.session, WS, { states: ctx.session.features, scope: 'home', now: NOW, language: 'zh' });
+		const hidden = await loadMilestones(ctx.session, WS, {
+			states: ctx.session.features,
+			scope: 'home',
+			now: NOW,
+			language: 'zh',
+			hiddenAt: new Date(NOW - 2 * 3_600_000).toISOString()
+		});
+		// Only the read and journal events of an hour ago are newer than the Hide.
+		expect(hidden.plan.kind !== 'none' && [...hidden.plan.ids].sort()).toEqual(['journal-entries:1', 'reading-hours:1']);
+		expect(hidden.history).toEqual(all.history);
+		const none = await loadMilestones(ctx.session, WS, { states: ctx.session.features, scope: 'home', now: NOW, language: 'zh', hiddenAt: new Date(NOW).toISOString() });
+		expect(none.plan).toEqual({ kind: 'none' });
+	});
+
 	it('next up: the log families closest to their next threshold, at most three (#363)', async () => {
 		const view = await loadMilestones(ctx.session, WS, { states: ctx.session.features, scope: 'home', now: NOW, language: 'zh' });
 		const next = view.next ?? [];

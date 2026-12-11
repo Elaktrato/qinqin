@@ -1,11 +1,14 @@
 <script lang="ts">
-	// The glosses of a card's answer (vocab, Starter mode and reverse backs), grouped by dictionary in the order of
-	// the sense display rule (docs/contracts/senses, #345): slang, vulgar and derogatory glosses are folded behind
-	// "Show n more meanings" and carry their mark when shown. Uses FaceAnswer's .fa-glosses and .fa-source.
+	// The glosses of a card's answer (vocab, Starter mode and reverse backs), grouped by dictionary: every dictionary
+	// open, in the person's order, under its name (#503), the units in the order of the sense display rule
+	// (docs/contracts/senses, #345). Only slang, vulgar and derogatory glosses are folded behind "Show n more meanings";
+	// they carry their mark when shown. A Yomitan gloss shows its structured content, as in the popup (RichGloss).
+	// Uses FaceAnswer's .fa-glosses and .fa-source.
 	import { tick } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { Tag } from '#lib/ui/index.ts';
 	import { markLabel } from '#lib/entry/entrySenses.ts';
+	import RichGloss from '#lib/entry/RichGloss.svelte';
 	import type { VocabGlossGroup } from './cardView';
 
 	let { glosses, folded }: { glosses: VocabGlossGroup[]; folded: VocabGlossGroup[] } = $props();
@@ -29,7 +32,9 @@
 	<article class="dictionary">
 		<ol class="fa-glosses" tabindex="-1" data-folded-start={start ? '' : undefined}>
 			{#each group.glosses as gloss, glossIndex (glossIndex)}
-				<li>{#if gloss.mark}<span class="mark"><Tag>{markLabel(gloss.mark)}</Tag></span>{/if}{gloss.text}</li>
+				<li>{#if gloss.mark}<span class="mark"><Tag>{markLabel(gloss.mark)}</Tag></span>{/if}{#if gloss.rich}<span class="rich"
+							><RichGloss nodes={gloss.rich} dictionaryId={gloss.dictionaryId ?? 0} /></span
+						>{:else}{gloss.text}{/if}</li>
 			{/each}
 		</ol>
 		<p class="fa-source">{group.dictionaryName}</p>
@@ -50,6 +55,9 @@
 	}
 	.mark {
 		margin-inline-end: var(--space-1);
+	}
+	.rich {
+		overflow-wrap: anywhere;
 	}
 	.fa-glosses:focus-visible {
 		outline: var(--focus-ring);

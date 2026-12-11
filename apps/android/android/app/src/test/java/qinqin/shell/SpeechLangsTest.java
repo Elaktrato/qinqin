@@ -2,6 +2,9 @@ package qinqin.shell;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -48,5 +51,40 @@ public class SpeechLangsTest {
         assertEquals("", SpeechLangs.text(null));
         assertEquals("你好", SpeechLangs.text("你好"));
         assertEquals(3000, SpeechLangs.text("x".repeat(5000)).length());
+    }
+
+    @Test
+    public void synthTextIsTrimmedAndNeverCut() {
+        assertNull(SpeechLangs.synthText(null));
+        assertNull(SpeechLangs.synthText("   "));
+        assertEquals("故乡", SpeechLangs.synthText("  故乡 "));
+        assertEquals(300, SpeechLangs.synthText("好".repeat(300)).length());
+        assertNull(SpeechLangs.synthText("好".repeat(301)));
+        // Counted in code points: 300 characters outside the BMP are 600 chars but still fit.
+        assertEquals(600, SpeechLangs.synthText("𠀀".repeat(300)).length());
+        assertNull(SpeechLangs.synthText("𠀀".repeat(301)));
+    }
+
+    @Test
+    public void onlyAFileWithSoundWithinTheCapIsReadBack() {
+        assertFalse(SpeechLangs.audioFits(0));
+        assertFalse(SpeechLangs.audioFits(44));
+        assertTrue(SpeechLangs.audioFits(45));
+        assertTrue(SpeechLangs.audioFits(SpeechLangs.MAX_AUDIO_BYTES));
+        assertFalse(SpeechLangs.audioFits(SpeechLangs.MAX_AUDIO_BYTES + 1));
+    }
+
+    @Test
+    public void synthFilesStayInTheirFolder() {
+        assertEquals("say-s12.wav", SpeechLangs.synthFileName("s12"));
+        assertEquals("say-etcpasswd.wav", SpeechLangs.synthFileName("../../etc/passwd"));
+        assertEquals("say-x.wav", SpeechLangs.synthFileName(null));
+        assertEquals("say-x.wav", SpeechLangs.synthFileName("/.."));
+        assertTrue(SpeechLangs.isSynthFile("say-s12.wav"));
+        assertTrue(SpeechLangs.isSynthFile(SpeechLangs.synthFileName("../x")));
+        assertFalse(SpeechLangs.isSynthFile("say-.wav"));
+        assertFalse(SpeechLangs.isSynthFile("other.wav"));
+        assertFalse(SpeechLangs.isSynthFile("say-s1.wav.tmp"));
+        assertFalse(SpeechLangs.isSynthFile(null));
     }
 }

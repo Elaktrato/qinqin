@@ -17,7 +17,7 @@
 	import type { CourseWord } from '#lib/api/courses.ts';
 	import { pickCourse } from './courseData';
 	import { CourseView } from './courseView.svelte';
-	import { loadWordInfo } from './lessonData';
+	import { courseGlosses, loadWordInfo } from './lessonData';
 	import { roadmap as buildRoadmap, titleText, type RoadmapUnit } from './roadmap';
 	import { freeStudyGuide, graduated } from './graduation';
 	import { featureKnownOff } from '#lib/features/index.ts';
@@ -88,15 +88,17 @@
 			.finally(() => (marking = false));
 	});
 
-	// While online, the entries of the current unit and the next one are fetched, so the worker keeps them (Ruling 9).
+	// While online, the entries of the current unit and the next one are fetched, so the worker keeps them (Ruling 9),
+	// into the workspace's session glosses too, so the first lesson opened from here starts without waiting on them.
 	$effect(() => {
 		const course = view?.course;
 		const current = view?.state?.current;
-		if (!course || !current) return;
+		if (!view || !course || !current) return;
 		const units = course.sections.flatMap((s) => s.units);
 		const at = units.findIndex((u) => u.id === current.unit);
 		if (at < 0) return;
-		void loadWordInfo(units.slice(at, at + 2).flatMap((u) => u.words));
+		const glosses = courseGlosses(session.caches.courses, session.workspaces.current?.id === view.workspaceId ? session.workspaces.current : { id: view.workspaceId });
+		void loadWordInfo(units.slice(at, at + 2).flatMap((u) => u.words), undefined, undefined, glosses);
 	});
 
 	const uncarded = $derived(view?.course && view.state && view.history ? uncardedMetWords(view.course, view.state.met, view.history.cards) : []);

@@ -6,6 +6,7 @@ vi.mock('#lib/api/client.ts', async (importOriginal) => ({ ...(await importOrigi
 
 import { api } from '#lib/api/client.ts';
 import { FeatureSwitches } from './switches.svelte';
+import type { SavedCopies } from '#lib/pwa/savedCopies.ts';
 import { coreFeatures, featureEnabled } from './index';
 
 const fixture = JSON.parse(readFileSync(resolve(__dirname, '../../../../../docs/contracts/features/switches.json'), 'utf8')) as {
@@ -69,5 +70,40 @@ describe('feature switches (the session\'s)', () => {
 		resolve(fixture.list);
 		await pending;
 		expect(switches.status).toBe('loading');
+	});
+});
+
+/** A saved-copies reader answering every read with `read()` (#485). */
+function savedFrom(read: () => Promise<unknown>): Pick<SavedCopies, 'read'> {
+	return { read: <T,>() => read() as Promise<T | undefined> };
+}
+
+describe('feature switches: the saved copy first (#485)', () => {
+	it('the first load shows the saved switches until the answer replaces them; a failed answer keeps them', async () => {
+		let answer: (list: unknown) => void = () => undefined;
+		mocked.mockImplementation(() => new Promise((resolve) => (answer = resolve)) as never);
+		const saved = savedFrom(async () => [{ id: 'reader', enabled: false }]);
+		const s = new FeatureSwitches({ api, alive: () => true, saved });
+		const load = s.load();
+		await vi.waitFor(() => expect(value(s)).toEqual({ list: [{ id: 'reader', enabled: false, updatedAt: null }], status: 'ready' }));
+		answer([{ id: 'reader', enabled: true }]);
+		await load;
+		expect(value(s)).toEqual({ list: [{ id: 'reader', enabled: true, updatedAt: null }], status: 'ready' });
+
+		const offline = new FeatureSwitches({ api, alive: () => true, saved });
+		mocked.mockRejectedValueOnce(new TypeError('offline'));
+		const failed = offline.load();
+		await failed;
+		await vi.waitFor(() => expect(offline.status).toBe('ready'));
+	});
+
+	it('an answer that came first is never replaced by the saved copy', async () => {
+		mocked.mockResolvedValue([{ id: 'reader', enabled: true }]);
+		let give: (v: unknown) => void = () => undefined;
+		const s = new FeatureSwitches({ api, alive: () => true, saved: savedFrom(() => new Promise((resolve) => (give = resolve))) });
+		await s.load();
+		give([{ id: 'reader', enabled: false }]);
+		await Promise.resolve();
+		expect(s.list).toEqual([{ id: 'reader', enabled: true, updatedAt: null }]);
 	});
 });

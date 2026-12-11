@@ -3,9 +3,10 @@
 // buildVocabFaces.
 
 import type { Entry } from '#lib/api/types.ts';
-import { entrySenses, shownGlosses, unitsOf } from '#lib/entry/entrySenses.ts';
+import { shownGlosses, unitsOf } from '#lib/entry/entrySenses.ts';
 import { normalizeAnswer } from '#lib/exercises/cloze.ts';
 import type { ReviewGrade } from '#lib/studycore/types.ts';
+import { cardSenses, type CardDictionaries } from './cardView';
 
 export interface ReverseFront {
 	/** Parts of speech of the first sense group. */
@@ -19,11 +20,12 @@ const MAX_GLOSSES = 3;
 /**
  * The first display unit's pos and glosses (the sense display rule,
  * docs/contracts/senses: never a folded slang or vulgar gloss; only the
- * card's pinned reading's when it has one); without
- * sense groups, the flat senses' shown glosses.
+ * card's pinned reading's when it has one), from the first dictionary of the
+ * person's order that the card shows (`dicts`, #503); without sense groups,
+ * the flat senses' shown glosses.
  */
-export function buildReverseFront(entry: Entry, pinned?: string): ReverseFront {
-	const units = unitsOf(entrySenses(entry), pinned);
+export function buildReverseFront(entry: Entry, pinned?: string, dicts?: CardDictionaries): ReverseFront {
+	const units = unitsOf(cardSenses(entry, dicts), pinned);
 	if (entry.senseGroups === undefined || entry.senseGroups.length === 0) {
 		return { pos: [], glosses: shownGlosses(units, MAX_GLOSSES) };
 	}

@@ -6,7 +6,7 @@ vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 vi.mock('#lib/api/courses.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/courses.ts')>()), courses: vi.fn(), course: vi.fn() }));
 vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/studycore/data.ts')>()), loadStudyHistory: vi.fn() }));
 vi.mock('./cards', async (importOriginal) => ({ ...(await importOriginal<typeof import('./cards')>()), markCourseKnown: vi.fn(async () => undefined), addCourseCards: vi.fn(async () => []) }));
-vi.mock('./lessonData', () => ({ loadWordInfo: vi.fn(async () => new Map()), loadCharacterInfo: vi.fn(async () => new Map()) }));
+vi.mock('./lessonData', async (importOriginal) => ({ ...(await importOriginal<typeof import('./lessonData')>()), loadWordInfo: vi.fn(async () => new Map()), loadCharacterInfo: vi.fn(async () => new Map()) }));
 vi.mock('./shown', async (importOriginal) => ({ ...(await importOriginal<typeof import('./shown')>()), courseVoice: vi.fn(async () => false) }));
 
 import { course, courses } from '#lib/api/courses.ts';
@@ -16,6 +16,7 @@ import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { history } from '#lib/testing/study.ts';
 import { addCourseCards, markCourseKnown } from './cards';
 import { primaryActions } from '#lib/ui/testing/primary.ts';
+import { courseGlosses, loadWordInfo } from './lessonData';
 import Roadmap from './Roadmap.svelte';
 import { courseVoice } from './shown';
 import { testCourse } from './testing/course';
@@ -61,6 +62,14 @@ describe('the course roadmap (#222)', () => {
 		expect(screen.getAllByRole('link', { name: 'Take the section exam' })).toHaveLength(2);
 		// A fresh learner may find their place (#224).
 		expect(screen.getByRole('link', { name: 'Already know some? Find your place' }).getAttribute('href')).toBe('/courses/play/zh-test/section/level-1/placement');
+	});
+
+	it("prefetches the current and next unit's words into the workspace's session glosses", async () => {
+		render(Roadmap, { props: { courseId: null }, context: ctx.context });
+		await screen.findByRole('heading', { level: 1, name: 'Test course' });
+		await waitFor(() => expect(vi.mocked(loadWordInfo)).toHaveBeenCalled());
+		const held = vi.mocked(loadWordInfo).mock.calls.at(-1)?.[3];
+		expect(held).toBe(courseGlosses(ctx.session.caches.courses, ws));
 	});
 
 	it('after the last section, a short guide to free study (#225)', async () => {

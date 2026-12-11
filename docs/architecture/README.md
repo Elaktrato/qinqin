@@ -72,6 +72,7 @@ repository path it names in backticks exists.
 | [0009](0009-web-state-model.md) | Web: one state model (runes, contexts, no hidden singletons) | Accepted |
 | [0010](0010-android-shell-and-native-bridge.md) | Android shell and native bridge | Accepted |
 | [0011](0011-reminders-and-push.md) | Reminders, web push and the F-Droid-safe notification path | Accepted |
+| [0012](0012-server-speech-engine.md) | Server: the natural voice runs in a speech sidecar, never in the browser | Accepted |
 
 ## Adding or changing a record
 

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { nativeSpeech, openVoiceSettings, probeVoice, resetSpeechCache, SPEECH_RATE, voiceState } from './speech';
+import { canSynthesizeAudio, nativeSpeech, openVoiceSettings, probeVoice, resetSpeechCache, SPEECH_RATE, SYNTH_MAX_TEXT, synthesizeToAudio, voiceState } from './speech';
 
 const win = window as unknown as { Capacitor?: unknown };
 
@@ -18,6 +18,11 @@ describe('device voice in a normal browser', () => {
 		expect(voiceState('zh')).toBe('unknown');
 		expect(await probeVoice('zh')).toBe('unknown');
 		await expect(openVoiceSettings()).resolves.toBeUndefined();
+	});
+
+	it('cannot give its speech as audio (#519): the page’s speech synthesis is not captured', async () => {
+		expect(canSynthesizeAudio()).toBe(false);
+		expect(await synthesizeToAudio('你好', 'zh')).toBeNull();
 	});
 });
 
@@ -71,5 +76,42 @@ describe('device voice in the shell', () => {
 		await openVoiceSettings();
 		expect(stop).toHaveBeenCalled();
 		expect(open).toHaveBeenCalled();
+	});
+
+	describe('speech as audio (#519, the model’s wave in Say it)', () => {
+		// "RIFF" and four more bytes, as the plugin returns a WAV file: base64.
+		const wav = btoa('RIFF\u0000\u0001\u0002\u0003');
+
+		it('asks the plugin for a WAV at the learner rate and gives it as a blob', async () => {
+			const synthesize = vi.fn(async () => ({ audio: wav, mime: 'audio/wav' }));
+			shell({ synthesize });
+			expect(canSynthesizeAudio()).toBe(true);
+			const blob = await synthesizeToAudio(' 你好 ', 'zh');
+			expect(synthesize).toHaveBeenCalledWith({ text: '你好', lang: 'zh', rate: SPEECH_RATE });
+			expect(blob?.type).toBe('audio/wav');
+			expect(blob?.size).toBe(8);
+			expect((await blob?.text())?.slice(0, 4)).toBe('RIFF');
+		});
+
+		it('is null on an engine error, an app without the call, empty audio or bad base64', async () => {
+			shell({ synthesize: vi.fn().mockRejectedValue(new Error('no voice')) });
+			expect(await synthesizeToAudio('你好', 'zh')).toBeNull();
+			shell({ synthesize: vi.fn().mockRejectedValue(new Error('"synthesize" is not implemented on android')) });
+			expect(await synthesizeToAudio('你好', 'zh')).toBeNull();
+			shell({ synthesize: vi.fn(async () => ({ audio: '' })) });
+			expect(await synthesizeToAudio('你好', 'zh')).toBeNull();
+			shell({ synthesize: vi.fn(async () => ({ audio: '***not base64***' })) });
+			expect(await synthesizeToAudio('你好', 'zh')).toBeNull();
+		});
+
+		it('sends nothing for empty or too long text', async () => {
+			const synthesize = vi.fn(async () => ({ audio: wav }));
+			shell({ synthesize });
+			expect(await synthesizeToAudio('  ', 'zh')).toBeNull();
+			expect(await synthesizeToAudio('好'.repeat(SYNTH_MAX_TEXT + 1), 'zh')).toBeNull();
+			expect(synthesize).not.toHaveBeenCalled();
+			// Without a mime type it is a WAV.
+			expect((await synthesizeToAudio('好'.repeat(SYNTH_MAX_TEXT), 'zh'))?.type).toBe('audio/wav');
+		});
 	});
 });

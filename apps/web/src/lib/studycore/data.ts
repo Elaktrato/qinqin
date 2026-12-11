@@ -37,6 +37,7 @@ import { UnreadableRows } from './unreadableReport.svelte';
 import { RefreshReport } from './refreshReport.svelte';
 import type { Deck, StudyCard, StudyData, StudyHistory } from './types';
 import type { DeckSettings } from './deckSettings';
+import type { SavedCopies } from '#lib/pwa/savedCopies.ts';
 
 /** The write touched rows every workspace reads (user-global vacations). */
 export const ALL_WORKSPACES = 0;
@@ -58,6 +59,10 @@ export interface StudyDeps {
 	outbox: Pick<ReviewOutbox, 'pendingReviews' | 'ready'> & Partial<Pick<ReviewOutbox, 'queuedRows' | 'queueRows' | 'dropRows'>>;
 	/** The session's event log cache (the widgets' history reads the log through it). */
 	events: Pick<EventLog, 'load' | 'invalidate'>;
+	/** The worker's saved pull pages (#485): a workspace's first view shows its saved round and refreshes behind it. */
+	saved?: Pick<SavedCopies, 'get'> | null;
+	/** Whether a read may be answered with the saved round (#485; cache.ts `savedFirst`). Absent: always. */
+	savedFirst?: () => boolean;
 }
 
 /**
@@ -76,12 +81,25 @@ export class StudyState {
 
 	constructor(deps: StudyDeps) {
 		this.deps = deps;
+		const saved = deps.saved ?? null;
 		this.cache = createStudyCache({
 			// The outbox is read before a round is stored, so its queued writes are laid over the very first view.
 			pull: async (workspaceId, since) => {
 				const [round] = await Promise.all([pullStudyRound((path) => deps.api<unknown>(path), workspaceId, since), deps.outbox.ready()]);
 				return round;
 			},
+			...(saved
+				? {
+						saved: async (workspaceId: number) => {
+							const [round] = await Promise.all([
+								pullStudyRound((path) => saved.get(path), workspaceId).catch(() => undefined),
+								deps.outbox.ready()
+							]);
+							return round;
+						}
+					}
+				: {}),
+			...(deps.savedFirst ? { savedFirst: deps.savedFirst } : {}),
 			queued: (workspaceId) => {
 				const user = deps.user();
 				return user === null || deps.outbox.queuedRows === undefined ? [] : deps.outbox.queuedRows(user, workspaceId).map(queuedAsRow);

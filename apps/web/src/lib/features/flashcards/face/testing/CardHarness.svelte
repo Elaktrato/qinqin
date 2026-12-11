@@ -11,7 +11,7 @@
 	let {
 		card,
 		cardProps = {},
-		chips,
+		tags = [],
 		status,
 		kindLabel = 'Recognise',
 		deck = null,
@@ -19,13 +19,14 @@
 		done = false,
 		onend,
 		onmenu,
+		menuDisabled = false,
 		hintPlan = EMPTY_PLAN,
 		onhints,
 		instance = $bindable()
 	}: {
 		card: Component<any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 		cardProps?: Record<string, unknown>;
-		chips?: Snippet;
+		tags?: string[];
 		status?: Snippet;
 		kindLabel?: string;
 		deck?: string | null;
@@ -34,6 +35,8 @@
 		onend?: () => void;
 		/** The card menu (#359): the options button and a long press. */
 		onmenu?: () => void;
+		/** No card to open the menu for (between cards, #486): the button stays, disabled. */
+		menuDisabled?: boolean;
 		/** The hints of the card (#215); none by default. */
 		hintPlan?: HintPlan;
 		/** Receives the card's hint state (how many hints were used). */
@@ -63,10 +66,11 @@
 	progress={{ position: 1, total: 3 }}
 	countText="1 / 3"
 	{done}
-	{chips}
+	{tags}
 	{status}
 	{onend}
 	{onmenu}
+	{menuDisabled}
 	keys="Keys: test"
 >
 	<HintScope plan={hintPlan} locked={done} bind:hints={bound}>

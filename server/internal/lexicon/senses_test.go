@@ -21,8 +21,9 @@ type senseDisplayFixture struct {
 		Name   string `json:"name"`
 		Pinned string `json:"pinned"`
 		Senses []struct {
-			Tags    []string `json:"tags"`
-			Glosses []string `json:"glosses"`
+			DictionaryID int64    `json:"dictionaryId"`
+			Tags         []string `json:"tags"`
+			Glosses      []string `json:"glosses"`
 		} `json:"senses"`
 		Units []struct {
 			Sense   int      `json:"sense"`
@@ -56,7 +57,7 @@ func TestDisplaySensesFixture(t *testing.T) {
 	for _, c := range fx.Cases {
 		senses := make([]lexicon.Sense, len(c.Senses))
 		for i, s := range c.Senses {
-			senses[i] = lexicon.Sense{Tags: s.Tags, Glosses: s.Glosses}
+			senses[i] = lexicon.Sense{DictionaryID: s.DictionaryID, Tags: s.Tags, Glosses: s.Glosses}
 		}
 		got := lexicon.DisplaySenses(senses, c.Pinned)
 		want := make([]lexicon.SenseUnit, len(c.Units))
