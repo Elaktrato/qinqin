@@ -53,6 +53,35 @@ async function choose(container: HTMLElement, w = 800, h = 600): Promise<HTMLEle
 	return screen.getByRole('application', { name: 'Crop your picture' });
 }
 
+/**
+ * A touch screen with fingers on the crop area. jsdom 31.2 models one mouse (pointerId 1) and, as browsers do,
+ * refuses pointer capture for a pointer that is not active (NotFoundError "No active pointer with the given id");
+ * a dispatched pointerdown does not put a finger down. On a real touch screen a finger is an active pointer from
+ * touching until lifting, so the area's capture is checked against the fingers this screen has down.
+ */
+function touchScreen(area: HTMLElement) {
+	const down = new Set<number>();
+	const captured: number[] = [];
+	area.setPointerCapture = (pointerId: number) => {
+		if (!down.has(pointerId)) throw new DOMException(`No active pointer with the given id (${pointerId}) is found.`, 'NotFoundError');
+		captured.push(pointerId);
+	};
+	const at = (pointerId: number, clientX: number, clientY: number) => ({ pointerId, pointerType: 'touch', isPrimary: down.size === 0, clientX, clientY });
+	return {
+		captured,
+		async down(pointerId: number, x: number, y: number) {
+			const init = at(pointerId, x, y);
+			down.add(pointerId);
+			await fireEvent.pointerDown(area, init);
+		},
+		move: (pointerId: number, x: number, y: number) => fireEvent.pointerMove(area, at(pointerId, x, y)),
+		async up(pointerId: number) {
+			await fireEvent.pointerUp(area, { pointerId, pointerType: 'touch' });
+			down.delete(pointerId);
+		}
+	};
+}
+
 describe('ProfilePicture', () => {
 	it('offers a plain image file input (camera and photo picker on a phone) and the letter without a picture', () => {
 		const { container } = render(ProfilePicture, { context: ctx.context });
@@ -88,17 +117,33 @@ describe('ProfilePicture', () => {
 	it('drags with a pointer and pinches with two', async () => {
 		const { container } = render(ProfilePicture, { context: ctx.context });
 		const area = await choose(container);
+		const fingers = touchScreen(area);
 		const img = container.querySelector('.crop img') as HTMLImageElement;
 		const left = img.style.left;
-		await fireEvent.pointerDown(area, { pointerId: 1, clientX: 100, clientY: 100 });
-		await fireEvent.pointerMove(area, { pointerId: 1, clientX: 130, clientY: 100 });
+		await fingers.down(1, 100, 100);
+		await fingers.move(1, 130, 100);
 		expect(parseFloat(img.style.left)).toBeCloseTo(parseFloat(left) + 30, 5);
-		await fireEvent.pointerDown(area, { pointerId: 2, clientX: 150, clientY: 100 });
-		await fireEvent.pointerMove(area, { pointerId: 2, clientX: 170, clientY: 100 });
+		await fingers.down(2, 150, 100);
+		await fingers.move(2, 170, 100);
 		const zoom = screen.getByRole('slider', { name: 'Zoom' }) as HTMLInputElement;
 		expect(Number(zoom.value)).toBeCloseTo(2, 5);
-		await fireEvent.pointerUp(area, { pointerId: 2 });
-		await fireEvent.pointerUp(area, { pointerId: 1 });
+		// Each finger is captured when it touches, so it keeps moving the picture when it slides off the area.
+		expect(fingers.captured).toEqual([1, 2]);
+		await fingers.up(2);
+		await fingers.up(1);
+	});
+
+	it('takes pointer capture with the mouse, the one pointer jsdom (like a desktop browser) has active', async () => {
+		const { container } = render(ProfilePicture, { context: ctx.context });
+		const area = await choose(container);
+		const img = container.querySelector('.crop img') as HTMLImageElement;
+		const left = img.style.left;
+		const capture = vi.spyOn(area, 'setPointerCapture');
+		await fireEvent.pointerDown(area, { pointerId: 1, pointerType: 'mouse', isPrimary: true, clientX: 100, clientY: 100 });
+		await fireEvent.pointerMove(area, { pointerId: 1, pointerType: 'mouse', isPrimary: true, clientX: 130, clientY: 100 });
+		expect(capture).toHaveBeenCalledWith(1);
+		expect(parseFloat(img.style.left)).toBeCloseTo(parseFloat(left) + 30, 5);
+		await fireEvent.pointerUp(area, { pointerId: 1, pointerType: 'mouse', isPrimary: true });
 	});
 
 	it('uploads the cropped square, reloads me and says so', async () => {
