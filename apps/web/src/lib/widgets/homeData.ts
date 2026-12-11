@@ -2,7 +2,8 @@
 // widget options are read once, answered from memory on the next visit and
 // refreshed behind it; a save on this device updates the held copy. A device
 // copy per user (localStorage `qinqin.home.v1.<user>`) gives a warm start
-// after a reload or in the Android app; it is only ever read for its own user
+// after a reload or in the Android app (the layout, the options and, #485, the
+// last value of the Home widgets that keep one); it is only ever read for its own user
 // and is removed at sign-out (context/session.svelte.ts). An answer that lands
 // after the session ended is not kept (record 0009).
 
@@ -15,6 +16,8 @@ export const HOME_COPY_PREFIX = 'qinqin.home.v1.';
 interface DeviceCopy {
 	layout?: unknown;
 	options?: unknown;
+	/** The last value of each widget kept on the device (#485), with the scope it was for. */
+	held?: Record<string, { scope: string; value: unknown }>;
 }
 
 function copyKey(session: Session): string | null {
@@ -94,6 +97,21 @@ export function rememberHeatmapLayout(session: Session, layout: HeatmapLayout): 
 	const row = withHeatmapLayout(heldOptions(session)?.row ?? null, layout);
 	session.caches.home.options = parseWidgetOptions(row);
 	writeCopy(session, { options: row });
+}
+
+/**
+ * keptValue: the value `widget` last showed for `scope` on this device for this user (#485), or undefined. Only for
+ * the widgets that keep one (widgetLoad.svelte.ts KEPT_ON_DEVICE): a start shows it before their first answer.
+ */
+export function keptValue(session: Session, widget: string, scope: string): unknown {
+	const kept = readCopy(session)?.held?.[widget];
+	return kept !== undefined && kept !== null && kept.scope === scope ? kept.value : undefined;
+}
+
+/** keepValue keeps the value `widget` shows for `scope` on the device (one scope per widget: the last one). */
+export function keepValue(session: Session, widget: string, scope: string, value: unknown): void {
+	const held = readCopy(session)?.held;
+	writeCopy(session, { held: { ...(typeof held === 'object' && held !== null ? held : {}), [widget]: { scope, value } } });
 }
 
 /** forgetHomeCopies removes every device copy (the sign-out). */

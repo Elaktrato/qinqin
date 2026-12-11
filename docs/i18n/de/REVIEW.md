@@ -1,5 +1,25 @@
 # Review record: German interface catalogue (de, #144)
 
+## Settings: the journal link without its arrow, Features without a second title (2026-12-09)
+No new key and no new wording, so no reviewer run. `settings.ai.journalLink` lost its trailing `→` in every catalogue
+(now „Tagebuch-Einstellungen (Korrekturhinweise, Erklärungssprache)“): the row is a link row whose chevron already says
+it opens a page. Removed from every catalogue: `settings.features.title` (retired; Settings → Features shows its title
+in the back bar alone, from `settings.screens.features`).
+
+## Settings: romaji named, furigana left alone (2026-12-08, owner)
+2 new keys (`settings.romanisation.titleRomaji`, `settings.romanisation.introRomaji`: the heading and intro of Settings →
+Study → Romanisation in a Japanese workspace, which has the romaji switch alone) and 1 changed key
+(`settings.romanisation.romajiNote`), after the owner read „Umschrift“ as covering furigana too. Read by two native-German
+teacher agents (R1, R2, `claude -p --effort high`, no tools) with the screen described. **Agent reviews only; no person
+has reviewed these strings.** Applied:
+- Both: `titleRomaji` „Romaji“ OK.
+- Both: no imperative in the intro („Blende … aus“ read as an order); R1's „Hier kannst du … ausblenden“ taken, with R2's
+  „lateinische Buchstaben“ (closer to "Latin letters" than „Lateinschrift“). R1's „per Romaji-Eingabe“ and „erscheint …
+  als letzter Hinweis“ (the draft's „ist … der letzte Hinweis“ could read as "the latest hint").
+- Both: the note without „dieser Schalter“ (the control is a radio group) and without a capital „Sie“ after the colon (read
+  as the formal you); R1's „Furigana (Kana über Kanji) sind davon nicht betroffen: Dafür gibt es im Reader eine eigene
+  Einstellung.“ taken over R2's, which said „Einstellung“ twice.
+
 ## The removal notice and a removal no longer allowed (2026-12-06, #447, #448)
 
 Three new keys (`mail.emailRemoved.subject`, `mail.emailRemoved.body`: the notice to an address that was removed;
@@ -1481,6 +1501,12 @@ R2, `claude -p --effort high`, no tools). **Agent reviews only; no person has re
 - R1 taken: „sobald eine Stimme für diese Sprache verfügbar ist – auf diesem Gerät oder als KI-Stimme“ („Stimme“ no
   longer three times; „KI-Stimme“ as the catalogue names it).
 - Removed with the empty lesson screen: `courses.player.noVoice`, `courses.player.noWords` (retired).
+## Study cards: the re-show count and the tone button (2026-12-08, #486)
+No new key, so no reviewer run. Removed from every catalogue: `study.session.progressRepeat` („{position} / {total},
+{count} zu wiederholen“): a card that comes back now adds one to the total and the top bar shows `study.session.count`
+alone. The tone card's new button on each pad and the group of five tones it opens take their names from the existing
+`flashcards.tone.toneForN` („Ton für Silbe {n}“) and `flashcards.tone.toneFor`; `flashcards.tone.prompt` („nutze die
+Schaltflächen“) still fits, the five tones are buttons behind that one.
 ## Grammar list: the check for a lesson done (2026-12-08, #491)
 1 key (`grammar.browse.lessonDone`, the accessible name of the check at the end of a grammar row), read by two native-German
 teacher agents (R1, R2, `claude -p --effort high`, no tools) with the row and how a screen reader reads it described.
@@ -1494,3 +1520,104 @@ in the line). **Agent reviews only; no person has reviewed these strings.** Appl
 - Both: `text` „… oder geh zurück zum <link>Start</link>.“ („zu Start“ clipped; the link keeps `nav.home`'s „Start“).
 - R1 only, taken: `text` „Lade die Seite neu …“ (R2 kept „sie“; „die Seite“ needs no look back at the heading).
 - `title` and `reload` OK from both, as drafted.
+## Level deck: all of it in the decks (2026-12-08)
+1 key (`flashcards.system.allAdded`, the quiet line under the buttons of a level deck once every word or character of
+the level is in the learner's decks), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no
+tools) with the page and its buttons („Zu meinen Decks hinzufügen“, „Diese Stufe lernen“) described. **Agent reviews
+only; no person has reviewed this string.** Applied:
+- OK from both, as drafted: „Alles aus dieser Stufe ist schon in deinen Decks.“ („Stufe“ as in „Diese Stufe lernen“;
+  „schon“ fits the du tone).
+## Natural voice and fetched packs: error texts (2026-12-09, drafts, not yet reviewed)
+9 keys (`apiError.fetchBusy`, `apiError.packFetchDisabled`, `apiError.packFetchFailed`, `apiError.speechUnavailable`,
+`apiError.speechNoReading`, `apiError.speechTooLong`, `apiError.speechBusy`, `apiError.speechFailed`,
+`apiError.speechClipGone`), added with the speech contract (`docs/contracts/speech/`, contract 164) so every catalogue
+code has a text. **Drafts only: no reviewer run and no person yet.** They get their reviewer run together with the
+natural-voice settings strings (task D2 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`); „natürliche
+Stimme“ is a working term until then. `speechClipGone` and `speechFailed` say „Audio“, never „Aufnahme“: in Say it
+„Deine Aufnahme“ is the learner's own recording (2026-12-09).
+## Natural voice: the speech pack type in the pack list (2026-12-09, drafts, not yet reviewed)
+2 keys (`packs.type.speech` „Natürliche Stimme“, `packs.uninstall.speech`), added with the pack type `speech` (task C1
+of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`). **Drafts only: no reviewer run and no person yet.** They
+get their reviewer run with the natural-voice strings of task D2. „Zur Installation verfügbar“ stands for the admin list
+"Available to install" (task D3), whose German name is not settled yet; the two must match.
+## Natural voice: the voice choice in Settings → Audio (2026-12-09, drafts, not yet reviewed)
+12 keys (`settings.audio.natural.*`: `title` „Natürliche Stimme (vom Server)“, `female` „Weiblich“, `male`
+„Männlich“, `off` „Nur Gerätestimme“, `needsServer`, `offlineNow`, `unavailableNow`, `sample` „Hörprobe abspielen“,
+`playing`, `sampleFailed`, `credit`, `sources`), added with the voice choice (task D2 of
+`docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`). **Drafts only: no reviewer run and no person yet.** The
+reviewer run takes them together with the error texts and the pack-type strings above. „Gerätestimme“ and „die
+Stimme deines Geräts“ follow `settings.audio.deviceVoice`; `playing` repeats `settings.audio.ai.playing`;
+`sampleFailed` follows `settings.audio.ai.sampleFailed`. „Lizenz laut Angabe“ keeps the rule that a licence is only
+ever shown as stated.
+## Natural voice: Available to install and Server admin → Speech (2026-12-09, drafts, not yet reviewed)
+54 keys, added with task D3 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`: `packs.available.*` (the
+list „Zur Installation verfügbar“ in Server admin → Pakete, with the licence check, the download progress and its
+error texts), `packs.list.filesMissing`, `admin.home.tile.speech` „Sprachsynthese“ and `admin.speech.*` (the page with
+the switch „Natürliche Stimme anbieten“, the engine, `QINQIN_SECRET`, each language's state, the memory, CPU and
+cache notes and „Cache leeren“). **Drafts only: no reviewer run and no person yet.** The reviewer run takes them
+together with the D2 strings and the error texts above. Open: whether the tile should read „Sprachsynthese“ or
+„Natürliche Stimme“ like the page's heading; „Engine“ and „Clip-Cache“ are kept as admin terms; the state parts of a
+language (`admin.speech.lang.*`) are joined with „ · “, so they start lower case after the first. `packs.list.filesMissing`
+quotes `packs.available.title`; the two must match.
+## Natural voice: the Sources page section (2026-12-10, drafts, not yet reviewed)
+14 keys, added with task F1 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`: `sources.speech.*` (the
+section „Natürliche Stimme“ at `/sources#sources-speech`: `title`, `lede`, `none`, `signedOut`, `engine.title`
+„Modelle, Aufbereitung und Engine“ and the eight credit notices `credit.*` for Kokoro-82M, misaki, PaddleSpeech,
+cutlet, jpreprocess, naist-jdic, ONNX Runtime and ort) and `sources.error.speech`. **Drafts only: no reviewer run and
+no person yet.** The reviewer run takes them together with the other natural-voice strings above. „Aufbereitung“
+stands for the speech front ends (text → Laute); „Engine“ follows `admin.speech.*`; „die Administration“ follows the
+existing „Frag die Administration deines Servers“. Dataset names, licences and links in `credit.kokoro` and
+`credit.onnxRuntime` stay exactly as in English.
+## Say it: the sound waves side by side (2026-12-08, #492)
+17 keys (`study.speaking.slide.*`: the button under the pitch lines, the two tabs, the track labels, the slider's name
+and value texts, Align and Play both, the announcement after Align), read by two native-German teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with the view described (model on top, the learner's take below and draggable,
+the existing „Vorlage abspielen“, „Deine Aufnahme abspielen“ beside the new buttons). **Agent reviews only; no person
+has reviewed these strings.** Applied:
+- Both: `group` „Vorlage und deine Aufnahme im Vergleich“ (the tracks are stacked, „nebeneinander“ means left and
+  right); `overlay` „Tonhöhen übereinander“ (plural, two lines); `hint` „Zieh deine Aufnahme nach links oder rechts …“
+  („zur Seite ziehen“ reads as pushing it out of the way); `even` „Gleichzeitig mit der Vorlage“ („Beginnt mit der
+  Vorlage“ is ambiguous); `aligned` „Bestmöglich ausgerichtet: {position}“ (the draft was stiff, with the wrong
+  preposition).
+- R2 only, taken: `open` „Schallwellen vergleichen“ and `modelWave` „Schallwelle der Vorlage“ (the standard word; R1
+  kept „Klangwelle“); `playBoth` „Beide zusammen abspielen“ (plain „Beide abspielen“ could mean one after the other;
+  the Japanese reviewers said the same, and English became „Play both together“); `later`/`earlier` with „Sekunden“
+  instead of „s“ (a screen reader may read „s“ as a letter; English now says „seconds“ too).
+- Not taken: R1's lower-case after the colon in `aligned` (the line is only announced, never shown).
+- `view`, `waves`, `pitch`, `model`, `take`, `position`, `align` OK from both, as drafted.
+## Say it: two voice-message waves instead of the pitch chart (2026-12-09, #492 rework)
+After the owner tried #519: the take and the model are now drawn as rounded bars (a messenger's voice message), one
+labelled row each or both on one row, with Play buttons under them; the pitch lines became a switch. **Drafted with
+the change; not reviewed yet (no agent or person).** Changed or new:
+- `take` „Deine Aufnahme“ → „Du“ (the row label beside „Vorlage“, as the old pitch legend „du“; capitalised at the start
+  of a row).
+- `overlay` „Tonhöhen übereinander“ → „Übereinander“ (a switch: both waves on one row); `pitch` „Tonhöhenlinien“ →
+  „Tonhöhe zeigen“ (a switch, off by default).
+- `playBoth` „Beide zusammen abspielen“ → „Beide zusammen“, in a group labelled `play` „Abspielen“ with `playModel`
+  „Vorlage“ and `playTake` „Deine Aufnahme“ (new; distinct from the round „Vorlage abspielen“ and „Deine Aufnahme
+  abspielen“ above).
+- New: `takeWave` „Schallwelle deiner Aufnahme“; `duration` „{seconds} s“ (shown) and `durationLong` „{seconds}
+  Sekunden“ (read out); `needsClip` „Zum Vergleichen der Wellen braucht es eine aufgenommene Vorlage. Die Stimme, die
+  hier vorliest, lässt sich nicht als Welle zeigen.“; `unreadable` „Die Aufnahme des Worts ließ sich nicht lesen,
+  deshalb siehst du nur deine Welle.“
+- `advice.compare` / `advice.practiceCompare`: „Linien“ → „Wellen“.
+- Removed: `slide.open`, `slide.view`, `slide.waves`, `lines.both`, `lines.yours`, `legend.model`, `legend.you` (the
+  collapsed button, the tabs and the pitch chart are gone).
+## Say it: the model's wave from a voice (2026-12-09, #519)
+Without a recording the voice that reads the word out is now the model's wave too (the AI voice's clip, or the device
+voice spoken into a file in the Android app), and its row label says which voice. **Drafted with the change; not
+reviewed yet (no agent or person).** New:
+- `slide.modelAi` „Vorlage · KI-Stimme“ (as `common.audio.aiVoice`); `slide.modelDevice` „Vorlage · Gerätestimme“
+  (shorter than `common.audio.deviceVoice` „Stimme des Geräts“: a row label beside the length, and in Overlay beside
+  „Du“ on one line). The middle dot as in the credit line („Urheber · Lizenz“).
+- `needsClip` unchanged: it now shows only for the browser's device voice, which still cannot be captured.
+## Natural voice: Say it and the play buttons (2026-12-10, drafts, not yet reviewed)
+3 keys, added with tasks E1 and E3 of `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`. **Drafts only: no
+reviewer run and no person yet.** The reviewer run takes them together with the other natural-voice strings above.
+- `study.speaking.slide.modelNatural` „Vorlage · Natürliche Stimme“: the row label beside `slide.modelAi` and
+  `slide.modelDevice`, naming the voice as Settings → Audio does (`settings.audio.natural.title` without „(vom
+  Server)“). The plan had „Vorlage · Sprachmodell“; the owner's review focus asks that the label name the natural voice.
+- `study.speaking.privacy.natural` „Die natürliche Stimme der Vorlage macht dein eigener Server aus dem Text, nie aus
+  deiner Aufnahme.“: a second sentence of the privacy line, only while the model's wave is the natural voice.
+- `common.audio.naturalVoice` „Natürliche Stimme“ (task E3): the tooltip of a play button that speaks with the
+  natural voice, beside `common.audio.aiVoice` „KI-Stimme“ and `common.audio.deviceVoice` „Stimme des Geräts“.

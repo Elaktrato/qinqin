@@ -251,3 +251,23 @@ func TestAudioPackUploadIsRefused(t *testing.T) {
 		t.Errorf("audio upload = %d %q, want 422 naming the fetch script and seed", resp.StatusCode, body)
 	}
 }
+
+// Speech packs are fetched by the server from a pinned recipe
+// (docs/contracts/speech/README.md, Packs and fetching), never uploaded: a
+// valid speech pack's zip is refused with 422 naming Available to install.
+func TestSpeechPackUploadIsRefused(t *testing.T) {
+	e := newPackEnv(t)
+	dir := t.TempDir()
+	sha := strings.Repeat("a", 64)
+	os.WriteFile(filepath.Join(dir, "manifest.json"), []byte(`{"id":"kokoro-zh","name":"K","version":"1","type":"speech","language":"zh",
+		"license":"Apache-2.0","attribution":"x","format":"kokoro-onnx-1","files":[
+		{"name":"m.onnx","role":"model","bytes":1,"sha256":"`+sha+`"},
+		{"name":"f.bin","role":"voice","voice":"female","bytes":1,"sha256":"`+sha+`"},
+		{"name":"m.bin","role":"voice","voice":"male","bytes":1,"sha256":"`+sha+`"},
+		{"name":"tokenizer.json","role":"tokenizer","bytes":1,"sha256":"`+sha+`"}]}`), 0o644)
+	resp := uploadZip(t, e, e.admin, zipDirToBytes(t, dir))
+	body := bodyText(resp)
+	if resp.StatusCode != http.StatusUnprocessableEntity || !strings.HasPrefix(body, "pack_type_unsupported: ") || !strings.Contains(body, "Available to install") {
+		t.Errorf("speech upload = %d %q, want 422 naming Available to install", resp.StatusCode, body)
+	}
+}

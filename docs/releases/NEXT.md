@@ -1,53 +1,34 @@
 # qinqin: next release
 
-Notes collected for the next release; they move into its `vX.Y.Z.md` when it is cut. v0.11.0's are in
-[`v0.11.0.md`](v0.11.0.md).
-
-## Fixed
-
-- **Android: bottom buttons under the navigation bar (#483).** On a phone that draws the app edge to edge (the
-  Android app, and a phone browser or the installed app), the course player's Continue button and the other bars
-  pinned to the bottom of a view (the study session's answer buttons, lesson and practice docks, action bars, the
-  read-aloud bar) now stay above the phone's own navigation bar, with gesture or 3-button navigation. At the top,
-  a scrolled page no longer shows through the status bar under the clock.
-- **Grammar practice ended on a bare "500 Internal Error" (#490).** A grammar lesson practice (and a grammar review)
-  that ended on word-order exercises could break as it moved on, and the page showed SvelteKit's "500 / Internal
-  Error" instead of the result. It now reaches the result. When a page does break, the app shows its own page,
-  "Something went wrong on this page", with Reload and a link Home, and the server log gets one line naming the
-  page's route and the error (no address, no account, nothing you were studying); see
-  [Troubleshooting](https://github.com/Elaktrato/qinqin/wiki/Troubleshooting).
+Notes collected for the next release; they move into its `vX.Y.Z.md` when it is cut. v0.12.1's are in
+[`v0.12.1.md`](v0.12.1.md).
 
 ## Upgrading
 
 (nothing yet)
 
-## Changes
+## Changed
 
-- Home: the activity widget's types are one row you swipe sideways instead of four wrapped rows; a soft
-  fade at the edge shows there is more, and the arrow keys move between them. Other long tab rows (packs, the mistake
-  notebook, the admin filters, the script modes, Community and more) scroll the same way, with the selected tab kept
-  in view.
-  The Flashcards widget no longer has its own Study button: Study all at the top of Home and on the Study place
-  (Study in the bottom bar) opens the same sheet. (#487)
-## Fixed
-- **Courses: no empty listening lesson** (#488). The first unit of the bundled Chinese and Japanese courses ("Sounds
-  and tones", "The sounds of Japanese") had only a listening lesson and no words, so it opened on "There is nothing to
-  practise in this unit yet". A part with nothing to practise is no longer served or shown, and without a voice for
-  the language listening lessons are left out of the path and its counts, with one line on the course page saying
-  they appear once a voice is set up (Settings → Sound and speaking). Units still complete without them. Contract 160.
-- Short action labels such as "Change" (変更) no longer break onto two lines beside a long title on a phone; the title
-  wraps instead (Progress → Characters, the Graded readers list). A phone-width check now catches a
-  wrapped action label in English, German and Japanese (#489).
-- The step names on a course path no longer split inside a word ("Gramma / tik"): a name may be wider than its step,
-  centred under it, breaks between words and is hyphenated in the interface language when a word still does not fit
-  (#489).
-## Changes
-
-- **Grammar list:** each lesson row is stacked — the pattern, its meaning under it, then the quieter "same point as" note —
-  so every row starts at the same edge on a phone. A check at the end of the row marks the lessons you have finished
-  (a practice run, not just opening the lesson); screen readers hear it as "Done". (#491)
+- **Natural voice wording.** Server admin's **Speech** tile is now called **Natural voice**, like its page, Settings and
+  Sources (German „Natürliche Stimme", Japanese 「自然な音声」). After **Empty cache** the note reads "The clip cache has been
+  emptied." In Japanese, Settings → Sound and speaking's section is now 「自然な音声（サーバーで作成）」; in German, Say it's
+  model label is „Vorlage · natürliche Stimme" and its privacy line says the server „erzeugt" the voice.
 - **Entry page: the readings are a table.** The header names each reading type once and lists all its values after
   it, in reading order: "On | グン" and "Kun | む.れる、む.れ、むら、むら.がる" instead of "Kun:" before every value.
   Words get the same rows (Pinyin, Bopomofo, Kana). Values in Japanese or Chinese script are joined with 、, pinyin
   and romaji with a comma; each pinyin value keeps its play button, a romanisation hidden in Settings has no row,
   and on a phone a long row wraps between values, never inside one.
+
+## Dependencies
+
+Every dependency at its newest version on 2026-12-11 (record: `docs/superpowers/plans/2026-12-11-deps-upgrade.md`);
+no major version moved; two tests were adapted to jsdom 31.2, which now behaves like a browser (matchMedia, pointer capture).
+
+- **Go modules:** anthropic-sdk-go 2.21.0, golang.org/x/net 0.65.0, x/crypto 0.61.0, x/image 0.49.0, x/text 0.45.0,
+  x/sys 0.51.0; Go stays 1.27.5 (the newest release).
+- **Web:** Playwright 1.66.0 (Chromium 160 for the end-to-end tests), SvelteKit 3.5.2, Vite 8.4.2, jsdom 31.2.0,
+  @axe-core/playwright 4.14.1. TypeScript stays 6 (svelte-check 4 does not take 7 yet).
+- **Android:** Capacitor 9.1.1, the Android Gradle Plugin 9.5.3, Gradle 9.9.4, androidx.webkit 1.18.0.
+- **Speech engine:** siphasher 1.0.5 (`ort` 2.0.0-rc.15 and jpreprocess 0.17.0 are already the newest).
+- **Image:** Node 26.15.0 for the web build stage; the Go build stage moves to `golang:1.27-alpine3.25`.
+- **CI:** govulncheck v1.11.0. Every action was already at its newest release.

@@ -159,6 +159,7 @@ func seedPacks(ctx context.Context, sqlDB *sql.DB, dataDir string, found []seedP
 	builder := packageBuilder(sqlDB, dataDir, func(format string, args ...any) { fmt.Fprintf(out, format+"\n", args...) })
 	for _, p := range found {
 		line, err := packs.Import(ctx, sqlDB, p.pack, packs.WithAudioStore(filepath.Join(dataDir, "audio")), packs.WithFontStore(filepath.Join(dataDir, "fonts")),
+			packs.WithSpeechStore(packs.SpeechStore(dataDir)),
 			packs.WithOnChange(builder.PackChanged))
 		if err != nil {
 			return fmt.Errorf("seed pack %s (%s): %w", p.pack.ID, p.dir, err)

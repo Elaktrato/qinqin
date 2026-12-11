@@ -27,7 +27,7 @@ test.describe.configure({ timeout: 120_000 });
 /** The learner's Settings screens (lib/settings/tabs.ts SETTINGS_SCREENS; Admin is the administrator's; the dictionary page needs an id). */
 const LEARNER_TABS = ['account', 'password', 'twostep', 'tokens', 'signin', 'files', 'yourdata', 'privacy', 'study', 'known', 'timeoff', 'scheduling', 'studymore', 'display', 'aids', 'sound', 'features', 'ai', 'appearance', 'access', 'layout', 'notifications', 'keyboard', 'workspaces', 'data', 'dictionary-add', 'about'];
 /** The admin area's pages (ADMIN_SECTIONS in lib/admin/sections.ts, #367; '' is the home; user needs an id). */
-const ADMIN_SECTIONS = ['', 'dashboard', 'audit', 'users', 'user-new', 'overview', 'roles', 'groups', 'signups', 'security', 'signin', 'email', 'backup', 'updates', 'health', 'defaults', 'storage', 'reports', 'announcements', 'inactivity', 'languages', 'ai'];
+const ADMIN_SECTIONS = ['', 'dashboard', 'audit', 'users', 'user-new', 'overview', 'roles', 'groups', 'signups', 'security', 'signin', 'email', 'backup', 'updates', 'health', 'defaults', 'storage', 'reports', 'announcements', 'inactivity', 'languages', 'ai', 'speech'];
 
 /** A run of 120 characters with no break opportunity. */
 const LONG = 'x'.repeat(120);

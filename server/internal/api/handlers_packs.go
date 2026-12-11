@@ -43,7 +43,8 @@ func (s *dictAPI) handleListPacks(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleUninstallPack serves DELETE /api/admin/packs/{type}/{packId}:
-// uninstalls one pack of any type. Pack files under <data>/packs stay.
+// uninstalls one pack of any type. Pack files under <data>/packs stay, but
+// for a speech pack's, which are its data (<data>/packs/speech/<id>).
 // The acting administrator re-authenticates; audited pack_uninstalled (#367).
 func (s *dictAPI) handleUninstallPack(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
@@ -58,6 +59,7 @@ func (s *dictAPI) handleUninstallPack(w http.ResponseWriter, r *http.Request) {
 	defer s.packMu.Unlock()
 	err := packs.Uninstall(r.Context(), s.db, r.PathValue("type"), r.PathValue("packId"),
 		packs.WithAudioStore(filepath.Join(s.dataDir, "audio")), packs.WithFontStore(filepath.Join(s.dataDir, "fonts")),
+		packs.WithSpeechStore(packs.SpeechStore(s.dataDir)),
 		packs.WithOnChange(s.packChanged))
 	switch {
 	case errors.Is(err, packs.ErrUnknownType):
@@ -291,6 +293,10 @@ func (s *dictAPI) handleStagePack(w http.ResponseWriter, r *http.Request) {
 	m := pk.Manifest
 	if m.Type == pack.TypeAudio {
 		writeError(w, http.StatusUnprocessableEntity, "pack_type_unsupported", "Audio packs cannot be uploaded: install them with scripts/fetch-audio-kanjialive.sh (or the Commons tool) and `qinqin seed`.")
+		return
+	}
+	if m.Type == pack.TypeSpeech {
+		writeError(w, http.StatusUnprocessableEntity, "pack_type_unsupported", "Speech packs cannot be uploaded: install it from Available to install (Server admin → Packs), or with `qinqin packs fetch` and `qinqin seed` on a server without internet.")
 		return
 	}
 	if !packs.Installable(m.Type) {

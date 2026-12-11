@@ -1,8 +1,9 @@
 // The person's own view of their dictionaries (#397; docs/contracts/settings/dictionary-prefs.json), per workspace,
 // in the workspace settings: `dictionaryOrder` (ids: which answers first), `dictionaryNames` ({"<id>": name}: a name
-// for oneself) and `lookupHiddenDictionaries` (ids left out of the reader popup and hover lookup, still on the full
-// entry). Nothing here changes a dictionary for anyone else; the pack's own name stays on Sources and the licences.
-// The entry (#361), the reader popup (#362) and the flashcards read it; Settings → Dictionaries writes it.
+// for oneself) and `lookupHiddenDictionaries` (ids left out of the reader popup, hover lookup and cards, still on the
+// full entry). Nothing here changes a dictionary for anyone else; the pack's own name stays on Sources and the
+// licences. The entry (#361), the reader popup (#362) and the flashcards (#503: every face, in the card's own
+// workspace, cardView.ts `cardDictionaries`) read it; Settings → Dictionaries writes it.
 
 import type { Workspace } from '#lib/api/types.ts';
 

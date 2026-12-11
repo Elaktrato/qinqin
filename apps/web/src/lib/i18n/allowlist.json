@@ -100,6 +100,51 @@
 		"reason": "An SPDX licence expression (data)."
 	},
 	{
+		"file": "lib/sources/coreCredits.ts",
+		"text": "Copyright hexgrad",
+		"reason": "The copyright line of misaki, as the speech front ends' NOTICE quotes it (data)."
+	},
+	{
+		"file": "lib/sources/coreCredits.ts",
+		"text": "Copyright (c) 2021 PaddlePaddle Authors",
+		"reason": "A copyright line, quoted from PaddleSpeech's header as the speech front ends' NOTICE gives it (data)."
+	},
+	{
+		"file": "lib/sources/coreCredits.ts",
+		"text": "Copyright (c) 2020 Paul O'Leary McCann",
+		"reason": "A copyright line, quoted verbatim from cutlet's LICENSE (server/internal/speech/frontend/LICENSE-cutlet, data)."
+	},
+	{
+		"file": "lib/sources/coreCredits.ts",
+		"text": "Copyright (c) 2022 by JPreprocess Team",
+		"reason": "A copyright line, quoted verbatim from jpreprocess's LICENSE (data)."
+	},
+	{
+		"file": "lib/sources/coreCredits.ts",
+		"text": "Copyright (c) 2009, Nara Institute of Science and Technology, Japan",
+		"reason": "A copyright line, quoted verbatim from naist-jdic's notice (data)."
+	},
+	{
+		"file": "lib/sources/coreCredits.ts",
+		"text": "ONNX Runtime",
+		"reason": "A credited product's proper name (data)."
+	},
+	{
+		"file": "lib/sources/coreCredits.ts",
+		"text": "Copyright (c) Microsoft Corporation",
+		"reason": "A copyright line, quoted verbatim from ONNX Runtime's LICENSE (data)."
+	},
+	{
+		"file": "lib/sources/coreCredits.ts",
+		"text": "MIT OR Apache-2.0",
+		"reason": "An SPDX licence expression (data)."
+	},
+	{
+		"file": "lib/sources/coreCredits.ts",
+		"text": "Copyright (c) 2023-2026 pyke.io",
+		"reason": "A copyright line, quoted verbatim from ort's LICENSE-MIT (data)."
+	},
+	{
 		"file": "lib/i18n/catalogueCheck.ts",
 		"text": "String(e)",
 		"reason": "Catalogue machinery: a developer report of a message that does not parse (test and dev-script output); never shown in the app."

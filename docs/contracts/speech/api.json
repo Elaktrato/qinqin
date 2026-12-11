@@ -1,0 +1,90 @@
+{
+ "version": 1,
+ "rule": "speech/api",
+ "note": "The natural voice routes (README.md). GET /api/speech (signed in, read tokens allowed): the status. POST /api/speech (signed in with a full session, no access token: 403 token_not_allowed; maintenance class deny; a body of at most 4 KiB, else 413 too_large; decoded strictly: an unknown member is 400 bad_request): {lang, text?, entryId?, reading?, voice}, exactly one of text and entryId, voice female or male; answers {clip, seconds}. GET /api/speech/clips/{key}.wav (signed in, read tokens allowed): the cached WAV. Every error is {error, message} with a code of auth/errors.json. Web: apps/web/src/lib/api/speech.contract.test.ts (Wire<T>, #419); Go: server/internal/api (the speech routes' tests); the fixture is parsed by apps/web/tests/repo/speechContracts.test.ts.",
+ "limits": {
+  "_doc": "maxTextRunes: code points after NFC, trimming and collapsing white space (201 is 413 speech_too_long). maxTokens: token ids without the two pads (401 is 413 speech_too_long). perUserInFlight: requests of one user being served; a further one waits behind it in the queue. queue: requests waiting server-wide; one more is 503 speech_busy. queueWaitMs: the longest wait in the queue, then 503 speech_busy. synthTimeoutMs: one synthesis, after which the sidecar is killed (502 speech_failed) and started again on the next request. missesPerHour: new syntheses (cache misses) per user in a rolling hour; requestsPerHour: all POSTs per user in a rolling hour (hits count too); over either is 429 rate_limited with Retry-After. cacheCapBytesDefault: QINQIN_SPEECH_CACHE_MB's default in bytes (decimal). maxBodyBytes: the POST body. busyRetryAfterSeconds: Retry-After of speech_busy.",
+  "maxTextRunes": 200,
+  "maxTokens": 400,
+  "perUserInFlight": 1,
+  "queue": 16,
+  "queueWaitMs": 15000,
+  "synthTimeoutMs": 30000,
+  "missesPerHour": 120,
+  "requestsPerHour": 1200,
+  "cacheCapBytesDefault": 500000000,
+  "maxBodyBytes": 4096,
+  "busyRetryAfterSeconds": 5
+ },
+ "status": {
+  "route": "GET /api/speech",
+  "_doc": "enabled is false when the engine is missing, QINQIN_SECRET is unusable, no speech pack is installed or the administrator's switch is off; languages is then []. languages: one row per installed pack, sorted by lang; voices always [\"female\", \"male\"]; pack {id, version, licence, attribution} for the credit. maxTextRunes repeats limits.maxTextRunes. A client hides every natural-voice control unless enabled is true and its language is listed.",
+  "keys": ["enabled", "languages", "maxTextRunes"],
+  "languageKeys": ["lang", "voices", "pack"],
+  "packKeys": ["id", "version", "licence", "attribution"],
+  "answers": [
+   {
+    "name": "both packs installed and switched on",
+    "answer": {
+     "enabled": true,
+     "languages": [
+      {"lang": "ja", "voices": ["female", "male"], "pack": {"id": "kokoro-ja", "version": "1.0-1939ad2a", "licence": "Apache-2.0 AND BSD-3-Clause", "attribution": "Kokoro-82M v1.0 by hexgrad (ONNX: onnx-community); naist-jdic (NAIST) via jpreprocess"}},
+      {"lang": "zh", "voices": ["female", "male"], "pack": {"id": "kokoro-zh", "version": "1.1-zh-6cc0f0d2", "licence": "Apache-2.0", "attribution": "Kokoro-82M v1.1-zh by hexgrad (ONNX: onnx-community); Chinese data by LongMaoData"}}
+     ],
+     "maxTextRunes": 200
+    }
+   },
+   {
+    "name": "switched off, or no engine, or no pack: nothing is offered",
+    "answer": {"enabled": false, "languages": [], "maxTextRunes": 200}
+   }
+  ]
+ },
+ "speak": {
+  "route": "POST /api/speech",
+  "_doc": "valid: the body and the answer (200). clip is a path under /api/speech/clips/ ending in .wav (a later format keeps the field and changes the extension); seconds is the clip's length, rounded to milliseconds. The seed of the Go test: both packs installed (a fake engine), the entry 学校 (zh, xuéxiào) visible to the caller. The clips shown are examples: a key depends on QINQIN_SECRET and the pack's files, so tests check clip against clipPattern, that the same body gives the same clip, and that another voice gives another; seconds 0.5 is the fake engine's sine. answer null: only answerKeys and clipPattern are checked. invalid: the body, the status and the error code.",
+  "answerKeys": ["clip", "seconds"],
+  "clipPattern": "^/api/speech/clips/[0-9a-f]{64}\\.wav$",
+  "valid": [
+   {"name": "a word with its card reading", "body": {"lang": "zh", "text": "学校", "reading": "xuéxiào", "voice": "female"}, "answer": {"clip": "/api/speech/clips/cfd0589afda7c7c880eae049acab17d0be68d350ba43b7be6d9928c35553f898.wav", "seconds": 0.5}},
+   {"name": "an entry id: the server reads the written form and the first reading", "body": {"lang": "zh", "entryId": 1, "voice": "female"}, "answer": {"clip": "/api/speech/clips/cfd0589afda7c7c880eae049acab17d0be68d350ba43b7be6d9928c35553f898.wav", "seconds": 0.5}},
+   {"name": "Japanese text without a reading: jpreprocess reads it", "body": {"lang": "ja", "text": "学校", "voice": "male"}, "answer": {"clip": "/api/speech/clips/761abc29e0ad5e8cb6620c6fb4fa0bfda7647f54479a80516de900ad860f60c4.wav", "seconds": 0.5}},
+   {"name": "200 code points after collapsing white space", "body": {"lang": "ja", "text": "$repeat:あ:200", "voice": "female"}, "answer": null}
+  ],
+  "invalid": [
+   {"name": "neither text nor entryId", "body": {"lang": "zh", "voice": "female"}, "status": 400, "error": "bad_request"},
+   {"name": "both text and entryId", "body": {"lang": "zh", "text": "学校", "entryId": 1, "voice": "female"}, "status": 400, "error": "bad_request"},
+   {"name": "an unknown voice", "body": {"lang": "zh", "text": "学校", "voice": "zf_001"}, "status": 400, "error": "bad_request"},
+   {"name": "no voice", "body": {"lang": "zh", "text": "学校"}, "status": 400, "error": "bad_request"},
+   {"name": "an unknown member", "body": {"lang": "zh", "text": "学校", "voice": "female", "speed": 1.2}, "status": 400, "error": "bad_request"},
+   {"name": "text that is only white space", "body": {"lang": "zh", "text": " \n ", "voice": "female"}, "status": 400, "error": "bad_request"},
+   {"name": "an entry id that is not a positive integer", "body": {"lang": "zh", "entryId": 0, "voice": "female"}, "status": 400, "error": "bad_request"},
+   {"name": "201 code points", "body": {"lang": "ja", "text": "$repeat:あ:201", "voice": "female"}, "status": 413, "error": "speech_too_long"},
+   {"name": "more than 400 token ids (150 × 你 with its reading: 3 ids a syllable, 450)", "body": {"lang": "zh", "text": "$repeat:你:150", "reading": "$repeat:nǐ :150", "voice": "female"}, "status": 413, "error": "speech_too_long"},
+   {"name": "a language without a pack (Spanish)", "body": {"lang": "es", "text": "hola", "voice": "female"}, "status": 404, "error": "speech_unavailable"},
+   {"name": "an entry the caller cannot see", "body": {"lang": "zh", "entryId": 999999, "voice": "female"}, "status": 404, "error": "not_found"},
+   {"name": "Chinese text without a reading that the dictionaries cannot read", "body": {"lang": "zh", "text": "𠀀", "voice": "female"}, "status": 422, "error": "speech_no_reading"}
+  ],
+  "_repeat": "\"$repeat:<s>:<n>\" is the string s repeated n times (the Go and web tests expand it)."
+ },
+ "clip": {
+  "route": "GET /api/speech/clips/{key}.wav",
+  "_doc": "{key} is the cache key (cache.json): exactly 64 lowercase hex characters; anything else is 404 not_found and the path is never built from it. An evicted clip is 404 speech_clip_gone: the client asks again with POST (once). Range requests are served (http.ServeContent: 206, 416); If-None-Match with the ETag is 304.",
+  "keyPattern": "^[0-9a-f]{64}$",
+  "headers": {
+   "Content-Type": "audio/wav",
+   "ETag": "\"<key>\"",
+   "Cache-Control": "private, max-age=31536000, immutable",
+   "X-Content-Type-Options": "nosniff",
+   "Accept-Ranges": "bytes"
+  },
+  "valid": ["/api/speech/clips/cfd0589afda7c7c880eae049acab17d0be68d350ba43b7be6d9928c35553f898.wav"],
+  "invalid": [
+   {"name": "a key in upper case", "path": "/api/speech/clips/CFD0589AFDA7C7C880EAE049ACAB17D0BE68D350BA43B7BE6D9928C35553F898.wav", "status": 404, "error": "not_found"},
+   {"name": "a short key", "path": "/api/speech/clips/cfd0589a.wav", "status": 404, "error": "not_found"},
+   {"name": "another extension", "path": "/api/speech/clips/cfd0589afda7c7c880eae049acab17d0be68d350ba43b7be6d9928c35553f898.ogg", "status": 404, "error": "not_found"},
+   {"name": "a path segment", "path": "/api/speech/clips/..%2Fspeech.db", "status": 404, "error": "not_found"},
+   {"name": "a well-formed key that was evicted", "path": "/api/speech/clips/0000000000000000000000000000000000000000000000000000000000000000.wav", "status": 404, "error": "speech_clip_gone"}
+  ]
+ }
+}

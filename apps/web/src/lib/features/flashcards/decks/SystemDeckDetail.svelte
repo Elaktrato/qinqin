@@ -77,6 +77,7 @@
 	const ownedCount = $derived((items ?? []).filter((e) => vocabByEntry.has(e.id)).length);
 	const missing = $derived((items ?? []).filter((e) => !vocabByEntry.has(e.id)));
 	const owned = $derived((items ?? []).filter((e) => vocabByEntry.has(e.id)));
+	const allAdded = $derived(items !== null && items.length > 0 && missing.length === 0);
 
 	function stateLabel(entryId: number): string {
 		const cardId = vocabByEntry.get(entryId);
@@ -248,9 +249,13 @@
 					...(data?.decks ?? []).map((d) => ({ value: d.id, label: d.name }))
 				]}
 			/>
-			<Button variant="primary" wide disabled={busy} onclick={add}>{missing.length > 0 ? t('flashcards.system.addCount', { count: missing.length }) : t('flashcards.system.addToMine')}</Button>
-			<Button wide onclick={study}>{t('flashcards.system.studyLevel')}</Button>
+			<!-- All of it in the decks: adding is no longer the next step (it still copies into another deck), studying is. -->
+			<Button variant={allAdded ? 'secondary' : 'primary'} wide disabled={busy} onclick={add}>{missing.length > 0 ? t('flashcards.system.addCount', { count: missing.length }) : t('flashcards.system.addToMine')}</Button>
+			<Button variant={allAdded ? 'primary' : 'secondary'} wide onclick={study}>{t('flashcards.system.studyLevel')}</Button>
 		</div>
+		{#if allAdded && !result}
+			<p class="done" data-testid="level-all-added">{t('flashcards.system.allAdded')}</p>
+		{/if}
 		{#if progress !== null}
 			<p role="status" aria-label={t('flashcards.system.adding')}>
 				{t('flashcards.system.addingProgress', { done: progress.done, total: progress.total })}
@@ -301,6 +306,12 @@
 		list-style: none;
 		margin: 0;
 		padding: 0;
+	}
+
+	.done {
+		margin: 0;
+		color: var(--readable-muted);
+		font-size: var(--font-size-label);
 	}
 
 	.error {

@@ -134,7 +134,7 @@ const SETTINGS_SCREENS = ['account', 'password', 'twostep', 'tokens', 'signin', 
 /** The admin area (lib/admin/sections.ts), as the administrator. */
 const ADMIN_ROUTES = (ids: Ids): string[] => [
 	'/settings?tab=admin',
-	...['dashboard', 'audit', 'users', 'user-new', 'overview', 'roles', 'groups', 'signups', 'security', 'signin', 'email', 'backup', 'updates', 'health', 'defaults', 'storage', 'reports', 'announcements', 'inactivity', 'languages', 'ai', 'packs'].map((s) => `/settings?tab=admin&section=${s}`),
+	...['dashboard', 'audit', 'users', 'user-new', 'overview', 'roles', 'groups', 'signups', 'security', 'signin', 'email', 'backup', 'updates', 'health', 'defaults', 'storage', 'reports', 'announcements', 'inactivity', 'languages', 'ai', 'speech', 'packs'].map((s) => `/settings?tab=admin&section=${s}`),
 	`/settings?tab=admin&section=user&id=${ids.me}`
 ];
 

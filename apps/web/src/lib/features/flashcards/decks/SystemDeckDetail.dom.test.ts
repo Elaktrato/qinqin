@@ -131,6 +131,23 @@ describe('SystemDeckDetail', () => {
 		expect(screen.getByLabelText('Add to').closest('.field')).toBeTruthy();
 	});
 
+	it('with every item in the decks, Study is the one primary, Add is secondary and a line says all are added', async () => {
+		cards = ITEMS.map((e) => ({ id: `c-vocab-${e.id}`, kind: 'vocab', entryId: e.id, written: e.written, deckIds: ['general'], createdAt: '2026-01-01T00:00:00.000Z' }));
+		await open();
+		await screen.findByText('词3');
+		await waitFor(() => expect(screen.getByRole('button', { name: 'Study this level' }).className).toContain('primary'));
+		expect(screen.getByRole('button', { name: 'Add to my decks' }).className).not.toContain('primary');
+		expect(primaryActions(document.body)).toHaveLength(1);
+		expect(screen.getByTestId('level-all-added').textContent).toBe('Everything on this level is in your decks.');
+	});
+
+	it('with items still missing, Add is the primary and there is no all-added line', async () => {
+		await open();
+		await screen.findByText('词2');
+		expect(screen.getByRole('button', { name: 'Study this level' }).className).not.toContain('primary');
+		expect(screen.queryByTestId('level-all-added')).toBeNull();
+	});
+
 	it('lists the items not in the decks yet, then the rest with the learner state (#360 LevelDeck)', async () => {
 		await open();
 		await screen.findByText('词1');

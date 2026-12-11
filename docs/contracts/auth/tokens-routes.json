@@ -197,6 +197,16 @@
 			"workspace": "any"
 		},
 		{
+			"pattern": "GET /api/speech",
+			"scope": "read",
+			"workspace": "any"
+		},
+		{
+			"pattern": "GET /api/speech/clips/{file}",
+			"scope": "read",
+			"workspace": "any"
+		},
+		{
 			"pattern": "GET /api/stats/activity",
 			"scope": "read",
 			"workspace": "query"

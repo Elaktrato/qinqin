@@ -1,0 +1,6 @@
+# Pins local developer builds only. The Docker stage and CI use Alpine 3.25's rust/cargo packages (1.100.1-r0),
+# which have no rustup and ignore this file; the stage checks `rustc --version` instead.
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

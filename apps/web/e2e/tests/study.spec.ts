@@ -62,9 +62,9 @@ async function leaveTextField(page: Page): Promise<void> {
 	});
 }
 
-/** Waits for card n of 8 and reads it. */
-async function cardAt(page: Page, n: number): Promise<Face> {
-	await expect(page.getByText(new RegExp(`^${n} / 8`))).toBeVisible();
+/** Waits for card n of `total` (8, or 9 while an Again's re-show is queued: #486) and reads it. */
+async function cardAt(page: Page, n: number, total = 8): Promise<Face> {
+	await expect(page.getByText(new RegExp(`^${n} / ${total}$`))).toBeVisible();
 	// The counter can change a frame before the new card's face has rendered:
 	// read the face until it is card n with a fixture word on it (a condition,
 	// not a sleep; it fails after the timeout like any other expectation).
@@ -119,7 +119,8 @@ test('a mixed session: both card types interleave, Z and Back change a grade', a
 	await checkZInAnswerField(faces[0]);
 	await showAnswer(page);
 	await grade(page, 'Again');
-	const second = await cardAt(page, 2);
+	// The Again queues a re-show: one more showing in the total (#486).
+	const second = await cardAt(page, 2, 9);
 	await checkZInAnswerField(second);
 	await leaveTextField(page);
 	await page.keyboard.press('z');

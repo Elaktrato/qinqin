@@ -7,6 +7,8 @@ export interface SpeechPlugin {
 	speak(options: { text: string; lang: string; rate: number }): Promise<{ spoken: boolean }>;
 	stop(): Promise<void>;
 	openVoiceSettings(): Promise<void>;
+	/** The text spoken into a WAV file on the device and read back as base64 (#519); the file is deleted at once. */
+	synthesize(options: { text: string; lang: string; rate: number }): Promise<{ audio: string; mime?: string }>;
 }
 
 /** Learners hear slightly slower speech (Ruling, plan 2026-11-25-native-features). */
@@ -74,6 +76,44 @@ export function nativeSpeech(): NativeSpeech | null {
 			void Promise.resolve(s.stop()).catch(() => undefined);
 		}
 	};
+}
+
+/** The longest text synthesized to audio (#519): a word or a sentence, as the AI voice's limit (lib/audio/aiVoice.ts). */
+export const SYNTH_MAX_TEXT = 300;
+
+/** canSynthesizeAudio: the device voice can be had as audio here (the Android app); never in a browser. */
+export function canSynthesizeAudio(): boolean {
+	return speech() !== null;
+}
+
+function base64Blob(data: string, mime: string): Blob | null {
+	try {
+		const bin = atob(data);
+		const bytes = new Uint8Array(bin.length);
+		for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+		return bytes.length > 0 ? new Blob([bytes], { type: mime }) : null;
+	} catch {
+		return null;
+	}
+}
+
+/**
+ * synthesizeToAudio: the device voice's speech of `text` as a WAV blob, made on the device at the learner rate
+ * (what Play the model sounds like), for the model's wave in Say it (#519). Null when it cannot be had: a browser
+ * (the page's speech synthesis cannot be captured), an app without the call, no voice, an engine error, or text
+ * that is empty or longer than SYNTH_MAX_TEXT. Nothing leaves the device.
+ */
+export async function synthesizeToAudio(text: string, lang: string): Promise<Blob | null> {
+	const s = speech();
+	const said = text.trim();
+	if (s === null || said === '' || [...said].length > SYNTH_MAX_TEXT) return null;
+	try {
+		const r = await s.synthesize({ text: said, lang, rate: SPEECH_RATE });
+		if (typeof r?.audio !== 'string' || r.audio === '') return null;
+		return base64Blob(r.audio, typeof r.mime === 'string' && r.mime !== '' ? r.mime : 'audio/wav');
+	} catch {
+		return null;
+	}
 }
 
 /** openVoiceSettings opens Android's text-to-speech settings, where voice packs are installed. */

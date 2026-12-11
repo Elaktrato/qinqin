@@ -4,6 +4,7 @@
 
 import { dtw } from './align';
 import type { Contour, ContourPoint } from './contour';
+import { pathOffset } from './slide';
 
 export interface LinePoint {
 	/** Seconds on the model's time line (0 at the model's first voiced frame). */
@@ -25,6 +26,8 @@ export interface Comparison {
 	durations: { model: number; learner: number };
 	/** Whether there was enough voice on both sides for the comparison to mean something. */
 	sure: boolean;
+	/** The one shift (seconds added to the take's time) that best follows the alignment: Align's start (#492). */
+	offset: number;
 }
 
 /** At least this many points must be compared, and this share of the model covered, to be sure. */
@@ -79,6 +82,7 @@ export function compareContours(model: Contour, learner: Contour): Comparison {
 		distance: compared >= MIN_COMPARED ? total / compared : null,
 		coverage,
 		durations,
-		sure
+		sure,
+		offset: pathOffset(model, learner, path)
 	};
 }
