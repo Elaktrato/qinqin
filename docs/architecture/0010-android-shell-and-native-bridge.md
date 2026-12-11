@@ -96,7 +96,9 @@ UI in native code.
 - **Native device features (#36, plan `docs/superpowers/plans/2026-11-25-native-features.md`).** Each is a small own
   Java plugin in `apps/android` (androidx and the Android framework only: no Play Services, no Firebase, no
   community plugin, no new Gradle dependency) behind one module of `lib/native/`, which does nothing in a browser:
-  `QinqinSpeech` (the system text-to-speech engine: language availability, speak with a rate, the system voice settings; `speech.ts`),
+  `QinqinSpeech` (the system text-to-speech engine: language availability, speak with a rate, the system voice settings,
+  and a word spoken into a WAV in the app's cache directory, returned as base64 and deleted at once, for the model's
+  wave in Say it, #519; `speech.ts`),
   `QinqinFiles` (Storage Access Framework save, chunked: `files.ts`), `QinqinShare` (share sheet, and the queue of
   what arrives from outside: shared text, "Look up in qinqin" from the text selection menu through an activity alias,
   a tapped notification's route: `share.ts`, `incoming.ts`), `QinqinNotifications` (permission, schedule and cancel

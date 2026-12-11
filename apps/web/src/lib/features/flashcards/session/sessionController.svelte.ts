@@ -32,9 +32,9 @@ import type DictationCard from '#lib/features/flashcards/cards/DictationCard.sve
 import { getEntryPitch } from '#lib/api/pitch.ts';
 import { profileOf } from '#lib/languages/profiles.ts';
 import { accentPatterns } from '#lib/pitch/answer.ts';
-import { clipObjectUrl } from '#lib/audio/source.ts';
 import type { PitchAccentPattern } from '#lib/speaking/japanese.ts';
 import type { KeptTake } from '#lib/speaking/recordings.ts';
+import { modelLoader, type ModelAudio } from '#lib/speaking/modelSource.ts';
 import { DICTATION_SLOW, readDictationSettings } from '#lib/features/flashcards/cards/dictation.ts';
 import {
 	listeningAudio,
@@ -470,7 +470,13 @@ export class StudySessionController {
 				? ((this.shownCard.listening ?? this.shownCard.dictation)?.audio ?? null)
 				: null
 			: this.shownCard !== null && hasWordAudio(this.shownCard.item)
-				? cardAudio(this.shownCard.entry, this.audioMap[String(this.shownCard.item.entryId)], this.audioSettings, this.#session.aiVoice.on && this.#app.offline.online)
+				? cardAudio(
+						this.shownCard.entry,
+						this.audioMap[String(this.shownCard.item.entryId)],
+						this.audioSettings,
+						this.#session.aiVoice.on && this.#app.offline.online,
+						this.#session.naturalVoice.usable(this.shownCard.entry.language)
+					)
 				: null
 	);
 	#listenedFor: string | null = null;
@@ -1274,8 +1280,14 @@ export class StudySessionController {
 			res = (await resolveAudio(session.caches.audio, [item.entryId]))[String(item.entryId)];
 		}
 		// The AI voice (#301) only online: offline it would only delay the device voice.
-		const audio = listeningAudio(entry, res, this.audioSettings, item.card?.reading, session.aiVoice.on && online);
-		const voice = audio.clips.length === 0 && audio.deviceVoice ? await voiceReady(audio.lang) : false;
+		const ai = session.aiVoice.on && online;
+		const voice = headwordClips(res ?? null).length === 0 && this.audioSettings.deviceVoice ? await voiceReady(entry.language) : false;
+		// Without a recording, the AI voice or a device voice, the card sounds only if the server's natural voice speaks
+		// its language: ask the server once per session (GET /api/speech) rather than hide the card's sound.
+		if (online && !ai && !voice && headwordClips(res ?? null).length === 0 && session.naturalVoice.mayTry(entry.language)) {
+			await session.naturalVoice.getSpeechStatus();
+		}
+		const audio = listeningAudio(entry, res, this.audioSettings, item.card?.reading, ai, session.naturalVoice.usable(entry.language));
 		const sound = listeningSound(audio, voice);
 		return { audio, sound, noSound: sound === 'none' ? { offline: !online, voiceOff: !this.audioSettings.deviceVoice } : null };
 	};
@@ -1299,15 +1311,14 @@ export class StudySessionController {
 		return (await this.#session.recordings.store?.first({ workspace, entryId })) ?? null;
 	};
 
-	/** speakingModel: the model clip of a speaking card, to compare a take with (an audio pack recording only). */
-	speakingModel = (audio: CardAudio): (() => Promise<Blob | null>) | undefined => {
-		const clip = audio.clips[0];
-		if (clip === undefined) return undefined;
-		return async () => {
-			const url = await clipObjectUrl(this.#session.caches.clips, clip.url);
-			return (await fetch(url)).blob();
-		};
-	};
+	/**
+	 * speakingModel: the model's audio of a card's Say it, to compare a take with (#519, lib/speaking/modelSource.ts):
+	 * an audio-pack recording, else the AI voice's clip (the same slot Play the model plays), else the server's natural
+	 * voice (the same clip Play the model plays), else the device voice spoken into a file in the Android app;
+	 * undefined when none can be had here.
+	 */
+	speakingModel = (audio: CardAudio): (() => Promise<ModelAudio | null>) | undefined =>
+		modelLoader({ audio, clips: this.#session.caches.clips, ai: this.#session.aiVoice, natural: this.#session.naturalVoice });
 
 	/** setSpokenTake keeps the latest take of the speaking card on screen (SpeakingCard's onTake). */
 	setSpokenTake = (take: { key: string; blob: Blob }): void => {

@@ -540,4 +540,23 @@ var maintenanceClasses = map[string]maintClass{
 	"PUT /api/admin/shared-decks/settings":      mWrite,
 	"POST /api/admin/shared-decks/{id}/approve": mWrite,
 	"DELETE /api/admin/shared-decks/{id}":       mAllow, // removing harmful content never waits
+
+	// Available to install and Server admin → Speech (docs/contracts/speech/fetch.json):
+	// a fetch installs a pack, the switch and the cache are stored. Cancelling a
+	// running fetch stores nothing (it removes the fetch's stage) and never waits.
+	"GET /api/admin/packs/available":         mRead,
+	"POST /api/admin/packs/available/{id}":   mWrite,
+	"GET /api/admin/packs/available/{id}":    mRead,
+	"DELETE /api/admin/packs/available/{id}": mAllow, // stops a running download; stores nothing
+	"GET /api/admin/speech":                  mRead,
+	"PUT /api/admin/speech":                  mWrite,
+	"DELETE /api/admin/speech/cache":         mWrite,
+
+	// The natural voice (docs/contracts/speech/api.json): POST may make a clip
+	// and store it in the shared cache (deny while maintenance is on; the
+	// client falls through to its next voice); reading the status and a
+	// cached clip stores nothing.
+	"GET /api/speech":              mRead,
+	"POST /api/speech":             mWrite,
+	"GET /api/speech/clips/{file}": mRead,
 }

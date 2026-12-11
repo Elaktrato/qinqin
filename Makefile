@@ -2,7 +2,7 @@
 # (.github/workflows/build.yml); nothing here adds a check of its own. Run `make install` once (it is `npm ci` in
 # each npm directory, as CI does). Node 26 (.nvmrc) and the Go of server/go.mod.
 
-.PHONY: help install test lint docs-check e2e build
+.PHONY: help install test lint docs-check e2e build speech-engine
 
 help:
 	@echo "make install     npm ci in apps/web, apps/android and scripts/fonts"
@@ -11,6 +11,7 @@ help:
 	@echo "make docs-check  sources, the generated API pages, the schema page and the repository guard tests"
 	@echo "make e2e         the browser end-to-end suite (Playwright, Chromium; installs nothing)"
 	@echo "make build       the web app and the browser add-on (dist/addon)"
+	@echo "make speech-engine  the natural voice's speech engine (speech-engine/target/release/qinqin-speech)"
 
 install:
 	cd apps/web && npm ci
@@ -46,3 +47,10 @@ e2e:
 build:
 	cd apps/web && npm run build
 	node scripts/build-extension.mjs --out dist/addon
+
+# The speech engine for the natural voice, outside Docker (the image builds it in its `speech` stage). It needs Rust
+# 1.100.1 (speech-engine/rust-toolchain.toml; with rustup it is installed on first use) and, to run, a system ONNX
+# Runtime 1.30 (Alpine: `apk add onnxruntime`; elsewhere set ORT_DYLIB_PATH to the library). Point
+# QINQIN_SPEECH_ENGINE at the binary. As CI's speech-engine workflow builds it.
+speech-engine:
+	cd speech-engine && cargo build --locked --release

@@ -78,6 +78,9 @@ type Config struct {
 	AutoSeed bool
 	// Tesseract is the offline OCR binary (#150).
 	Tesseract Tesseract
+	// Speech is the natural voice's engine and the pack fetching switch
+	// (docs/contracts/speech/).
+	Speech Speech
 	// Update is the release check and the update provider (#153, #155).
 	Update Update
 	// Doctor is what the health checks read (the health page and the
@@ -124,6 +127,7 @@ func Load(getenv func(string) string, readFile func(string) ([]byte, error)) (Co
 	if c.Tesseract.Path == "" {
 		c.Tesseract.Path = DefaultTesseract
 	}
+	c.Speech = loadSpeech(getenv)
 	c.Update = Update{
 		Provider: update.ProviderSettings{
 			Provider:     getenv("QINQIN_UPDATE_PROVIDER"),

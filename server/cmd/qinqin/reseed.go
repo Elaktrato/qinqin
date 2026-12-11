@@ -98,7 +98,8 @@ func (r *bundledReseeder) Run(ctx context.Context) (int, error) {
 		}
 		return found[i].dir < found[j].dir
 	})
-	opts := []packs.Option{packs.WithAudioStore(filepath.Join(r.dataDir, "audio")), packs.WithFontStore(filepath.Join(r.dataDir, "fonts"))}
+	opts := []packs.Option{packs.WithAudioStore(filepath.Join(r.dataDir, "audio")), packs.WithFontStore(filepath.Join(r.dataDir, "fonts")),
+		packs.WithSpeechStore(packs.SpeechStore(r.dataDir))}
 	if r.onChange != nil {
 		opts = append(opts, packs.WithOnChange(r.onChange))
 	}

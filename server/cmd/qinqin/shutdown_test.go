@@ -52,6 +52,7 @@ func quietServeEnv(t *testing.T) {
 	t.Setenv("QINQIN_AUTO_SEED", "0")
 	t.Setenv("QINQIN_PACKS", t.TempDir())
 	t.Setenv("QINQIN_TESSERACT", "qinqin-no-such-tesseract")
+	t.Setenv("QINQIN_SPEECH_ENGINE", "qinqin-no-such-speech-engine")
 }
 
 // serve stops cleanly when its context ends (SIGINT/SIGTERM in serveCmd):
@@ -106,7 +107,7 @@ func TestServeShutsDownOnCancelledContext(t *testing.T) {
 		t.Error("still listening after serve returned")
 	}
 	out := logs.String()
-	steps := []string{"shutting down", "http server stopped", "mail queue stopped", "package builder stopped", "background jobs stopped", "janitors stopped", "shutdown complete"}
+	steps := []string{"speech: natural voice not available", "shutting down", "http server stopped", "speech engine stopped", "mail queue stopped", "package builder stopped", "background jobs stopped", "janitors stopped", "shutdown complete"}
 	last := -1
 	for _, s := range steps {
 		i := strings.Index(out, s)

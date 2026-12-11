@@ -8,6 +8,7 @@ import type { ComponentPack, LemmaPack, StrokePack } from '#lib/api/types.ts';
 import type { OriginPack } from '#lib/api/origins.ts';
 import type { PitchPack } from '#lib/api/pitch.ts';
 import type { FontList } from '#lib/api/fonts.ts';
+import type { SpeechStatus } from '#lib/api/speech.ts';
 import { t } from '#lib/i18n/index.ts';
 import { licenseUrl } from '#lib/sources/licenses.ts';
 import { localLicensePath, type LicenseText, type SourceCredit } from './credits';
@@ -117,6 +118,31 @@ export function originsSection(list: OriginPack[], error: string): { show: boole
 		}))
 	);
 	return { show: error !== '' || list.length > 0, table };
+}
+
+/**
+ * speechSection is the Sources page's "Natural voice" block (id `sources-speech`, linked from Settings → Audio): the
+ * table of the speech packs GET /api/speech says this server speaks with (one row per language, the pack's licence
+ * and attribution as stated), and the credits of the models and the code that runs them (`credits`, always shown:
+ * the front ends are in every server). `status` is null while unknown (signed out, or not asked yet).
+ */
+export function speechSection(
+	status: SpeechStatus | null,
+	credits: readonly SourceCredit[]
+): { table: PackTable; offered: boolean; credits: CreditView[] } {
+	const languages = status?.enabled ? status.languages : [];
+	const table = packTable(
+		'speech',
+		languages.map((l, i) => ({
+			id: i,
+			name: l.pack.id,
+			language: l.lang,
+			version: l.pack.version,
+			license: l.pack.licence,
+			attribution: l.pack.attribution
+		}))
+	);
+	return { table, offered: languages.length > 0, credits: credits.map(creditView) };
 }
 
 /** Where the Arphic Public License text ships in apps/web/static (the stroke data's licence). */

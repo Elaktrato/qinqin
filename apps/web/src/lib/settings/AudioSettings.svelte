@@ -1,52 +1,134 @@
 <script lang="ts">
+	// Settings → Workspaces → Audio: autoplay, the device voice and, when the server offers it for the workspace's
+	// language, the natural voice (docs/contracts/speech/): Female, Male or Device voice only, a sample, the line that
+	// it needs the server (offline the device voice speaks) and the credit of the voice models.
+	//
+	// API: <AudioSettings settings onChange language? natural? player? />
+	//   natural  the session's NaturalVoice; absent: no natural-voice choice
+	//   player   plays the sample (the session's player)
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { AUDIO_AUTOPLAY_KEY, AUDIO_DEVICE_VOICE_KEY, readAudioSettings } from '#lib/audio/settings.ts';
+	import { aiVoiceSample } from '#lib/audio/aiVoice.ts';
+	import type { NaturalVoice } from '#lib/audio/naturalVoice.svelte.ts';
+	import { naturalClip, type Player } from '#lib/audio/player.ts';
+	import {
+		AUDIO_AUTOPLAY_KEY,
+		AUDIO_DEVICE_VOICE_KEY,
+		NATURAL_VOICE_CHOICES,
+		NATURAL_VOICE_KEY,
+		readAudioSettings,
+		readNaturalVoice,
+		type NaturalVoiceChoice
+	} from '#lib/audio/settings.ts';
 	import { onMount } from 'svelte';
 	import { languageLabel } from '#lib/languages/index.ts';
 	import { openVoiceSettings, probeVoice, nativeSpeech } from '#lib/native/speech.ts';
 	import Section from '#lib/ui/Section.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import RadioList from '#lib/ui/RadioList.svelte';
+	import Row from '#lib/ui/Row.svelte';
 
 	let {
 		settings,
-		onChange
+		onChange,
+		language = '',
+		natural = null,
+		player = null
 	}: {
 		settings: Record<string, unknown>;
 		/** Saves a settings patch of the workspace. */
-		onChange: (patch: Record<string, boolean>) => Promise<void>;
+		onChange: (patch: Record<string, unknown>) => Promise<void>;
+		/** The workspace's study language: the natural voice is offered per language. */
+		language?: string;
+		natural?: NaturalVoice | null;
+		player?: Pick<Player, 'play'> | null;
 	} = $props();
 
 	const current = $derived(readAudioSettings(settings));
 	let error = $state('');
 	let saving = $state(false);
 	// The value shown while a save is in flight; dropped on failure, so the box
-	// goes back to the stored setting instead of showing a change that never saved.
-	let pending = $state<Record<string, boolean>>({});
+	// goes back to the stored setting instead of showing a change that never saved. One typed field per setting.
+	interface PendingAudio {
+		[AUDIO_AUTOPLAY_KEY]?: boolean;
+		[AUDIO_DEVICE_VOICE_KEY]?: boolean;
+		[NATURAL_VOICE_KEY]?: NaturalVoiceChoice;
+	}
+	let pending = $state<PendingAudio>({});
 
 	// In the Android app the device voice is the phone's text-to-speech engine, and it may have no Chinese or
 	// Japanese voice installed: say so, with where to fix it. Nothing is asked in a browser.
 	let missing = $state<string[]>([]);
 	onMount(async () => {
+		void natural?.getSpeechStatus();
 		if (nativeSpeech() === null) return;
 		const out: string[] = [];
 		for (const lang of ['zh', 'ja']) if ((await probeVoice(lang)) === 'missing') out.push(lang);
 		missing = out;
 	});
 
-	async function change(key: string, value: boolean) {
+	// The natural voice: shown only while the server offers it for this language (GET /api/speech).
+	const offered = $derived(natural !== null && language !== '' && natural.available(language));
+	const voice = $derived(pending[NATURAL_VOICE_KEY] ?? readNaturalVoice(settings));
+	const credit = $derived(natural?.pack(language) ?? null);
+	const sample = $derived(aiVoiceSample(language));
+	// Why the device voice speaks now although a natural voice is chosen: offline, or the server failed just now.
+	const fallback = $derived(
+		!offered || voice === 'off' || natural === null ? '' : !natural.online ? t('settings.audio.natural.offlineNow') : natural.cooling ? t('settings.audio.natural.unavailableNow') : ''
+	);
+	let sampleBusy = $state(false);
+	let sampleStatus = $state('');
+	let sampleError = $state('');
+
+	async function playSample(): Promise<void> {
+		if (natural === null || voice === 'off' || sample === '') return;
+		sampleError = '';
+		sampleStatus = '';
+		sampleBusy = true;
+		try {
+			const url = await natural.speak({ lang: language, text: sample, voice });
+			if (url === null) {
+				sampleError = t('settings.audio.natural.sampleFailed');
+				return;
+			}
+			sampleStatus = t('settings.audio.natural.playing');
+			await player?.play([naturalClip(url)]);
+			sampleStatus = '';
+		} catch {
+			sampleStatus = '';
+			sampleError = t('settings.audio.natural.sampleFailed');
+		} finally {
+			sampleBusy = false;
+		}
+	}
+
+	async function change<K extends keyof PendingAudio>(key: K, value: NonNullable<PendingAudio[K]>): Promise<void> {
 		error = '';
 		saving = true;
-		pending = { ...pending, [key]: value };
+		const next: PendingAudio = { ...pending };
+		next[key] = value;
+		pending = next;
 		try {
 			await onChange({ [key]: value });
 		} catch (err) {
 			error = errorText(err, t('settings.saveFailed'));
 		} finally {
-			const { [key]: _done, ...rest } = pending;
-			pending = rest;
+			settle(key);
 			saving = false;
 		}
+	}
+
+	/** settle drops the value shown while `key` was saving. */
+	function settle(key: keyof PendingAudio): void {
+		const rest: PendingAudio = { ...pending };
+		delete rest[key];
+		pending = rest;
+	}
+
+	/** The radio list hands a string: only a known choice is saved. */
+	function chooseVoice(value: string): void {
+		const choice = NATURAL_VOICE_CHOICES.find((c) => c === value);
+		if (choice !== undefined) void change(NATURAL_VOICE_KEY, choice);
 	}
 </script>
 
@@ -80,10 +162,64 @@
 	</div>
 </Section>
 
+{#if offered}
+	<Section title={t('settings.audio.natural.title')} level={4}>
+		<div class="natural" aria-busy={saving || sampleBusy}>
+			<RadioList
+				label={t('settings.audio.natural.title')}
+				value={voice}
+				options={[
+					{ value: 'female', label: t('settings.audio.natural.female') },
+					{ value: 'male', label: t('settings.audio.natural.male') },
+					{ value: 'off', label: t('settings.audio.natural.off') }
+				]}
+				onchange={chooseVoice}
+			/>
+			<p class="note">{t('settings.audio.natural.needsServer')}</p>
+			{#if fallback}
+				<p class="fallback">{fallback}</p>
+			{/if}
+			{#if voice !== 'off' && sample !== ''}
+				<p>
+					<Button onclick={() => void playSample()} disabled={sampleBusy || natural?.online === false}>{t('settings.audio.natural.sample')}</Button>
+				</p>
+			{/if}
+			{#if credit}
+				<p class="note">{t('settings.audio.natural.credit', { attribution: credit.attribution, licence: credit.licence })}</p>
+			{/if}
+			<Row label={t('settings.audio.natural.sources')} href="/sources#sources-speech" />
+			<p class="status" role="status">{sampleStatus}</p>
+			{#if sampleError}
+				<p class="error" role="alert">{sampleError}</p>
+			{/if}
+		</div>
+	</Section>
+{/if}
+
 <style>
 	.audio {
 		display: grid;
 		gap: var(--space-2);
+	}
+
+	.natural {
+		display: grid;
+		gap: var(--space-2);
+		min-width: 0;
+	}
+
+	.natural p {
+		margin: 0;
+	}
+
+	.note {
+		color: var(--readable-muted);
+		overflow-wrap: anywhere;
+	}
+
+	.fallback {
+		font-weight: var(--weight-medium);
+		overflow-wrap: anywhere;
 	}
 
 	label {
