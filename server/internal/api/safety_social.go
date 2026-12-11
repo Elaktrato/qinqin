@@ -120,6 +120,8 @@ var notSocial = map[string]string{
 	"DELETE /api/corrections/{id}":            "withdrawing one's own suggestion reaches nobody",
 	"GET /api/admin/corrections/export":       "the approved corrections without any person named",
 	"GET /api/groups/{id}/corrections/export": "the group's approved corrections without any person named",
+	// Offline dictionaries (#455).
+	"GET /api/offline/corrections": "the approved corrections the caller sees, without any person named",
 }
 
 // undeclaredSocialRoutes is the rule of TestEverySocialRouteIsDeclared:

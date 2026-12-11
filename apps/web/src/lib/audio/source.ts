@@ -10,8 +10,13 @@ const MAX_CLIPS = 40;
 export interface Slot {
 	promise: Promise<string>;
 	url?: string;
+	/**
+	 * The clip's bytes, kept with its object URL: the URL is for <audio> playback only (media-src allows blob:), while
+	 * whatever needs the audio itself (Say it's model wave) reads it from here. The page's CSP (connect-src 'self')
+	 * refuses fetch() of a blob: URL.
+	 */
+	blob?: Blob;
 }
-
 
 // trim keeps the MAX_CLIPS most recently used clips that have finished loading:
 // a clip still being fetched is never dropped, so no object URL is created for
@@ -31,6 +36,15 @@ export function readyClipUrl(clips: ClipCache, clipUrl: string): string | null {
 }
 
 /**
+ * clipBlobOf is the audio behind an object URL that clipObjectUrl made and still holds (any voice's clip in the
+ * session's slots), else null; it never waits and never fetches.
+ */
+export function clipBlobOf(clips: ClipCache, objectUrl: string): Blob | null {
+	for (const slot of clips.slots.values()) if (slot.url === objectUrl && slot.blob !== undefined) return slot.blob;
+	return null;
+}
+
+/**
  * clipObjectUrl returns a playable object URL for a clip URL, fetching it once. `load` fetches the audio (default:
  * GET the URL with the bearer token); AI voices (#301) pass their own, keyed by a name of their own.
  */
@@ -45,6 +59,7 @@ export function clipObjectUrl(clips: ClipCache, clipUrl: string, load: () => Pro
 	}
 	const slot: Slot = {
 		promise: load().then((blob) => {
+			slot.blob = blob;
 			slot.url = URL.createObjectURL(blob);
 			trim(cache);
 			return slot.url;

@@ -29,9 +29,11 @@ import {
 	keyedSlot,
 	mergeRows,
 	newestOf,
+	overlayQueued,
 	putKeyed,
 	putTyped,
 	viewOf,
+	type QueuedTyped,
 	type StudyRows,
 	type StudyView
 } from './readModel';
@@ -57,9 +59,26 @@ export interface StudyCacheDeps {
 	onRound?: (workspaceId: number, view: StudyView, full: boolean) => void;
 	/** A refresh of a loaded slot failed and its held rows were served instead (the quiet notice). */
 	onRefreshFailed?: (workspaceId: number, err: unknown) => void;
+	/**
+	 * The writes of a workspace that wait in the outbox (#455): every view lays them over the held rows, also over the
+	 * saved pull pages after an offline reload. `touch` tells the cache they changed.
+	 */
+	queued?: (workspaceId: number) => readonly QueuedTyped[];
+	/**
+	 * The worker's saved full round of a workspace (#485), or undefined: a slot's first read shows it at once and
+	 * reads a delta from its cursor behind it, as for a held slot (stale-while-revalidate).
+	 */
+	saved?: (workspaceId: number) => Promise<StudyRound | undefined>;
+	/**
+	 * Whether a read may be answered with the saved round (#485), asked at each read; absent: always. Home's readers
+	 * hear the refresh behind it (onChange); a page that reads once does not, so elsewhere the saved round is neither
+	 * read nor served: the read waits for the server, with the saved rows only as the fallback when it fails.
+	 */
+	savedFirst?: () => boolean;
 }
 
 interface Slot {
+	workspaceId: number;
 	rows: StudyRows | null;
 	cursor: string | null;
 	/** When the last round was read (the clock of `now`). */
@@ -78,6 +97,11 @@ interface Slot {
 	/** Keys written in place while a full round runs: kept over the round when newer. */
 	writtenDuringRound: Set<string> | null;
 	followUp: unknown;
+	/** The read of the saved round in progress; `restoreTried` once it ended (it is read once per slot). */
+	restoring: Promise<void> | null;
+	restoreTried: boolean;
+	/** The rows are the saved round: no round from the server was stored yet. */
+	restored: boolean;
 }
 
 type Kind = 'full' | 'delta';
@@ -104,14 +128,22 @@ export class StudyCache {
 	 * view); `force` reads a delta now (a widget's "Try again") and fails when it
 	 * fails; `full` reads a full round (offline preparation). A failed refresh of
 	 * a loaded slot otherwise serves the rows it holds (offline, the delta is not
-	 * in the worker's copy) and is reported to `onRefreshFailed`.
+	 * in the worker's copy) and is reported to `onRefreshFailed`. `newRound` never joins a round that is already in
+	 * flight (it started before this call, so its window may end too early): it waits for it and reads its own (the
+	 * card flush, rowFlush.ts).
 	 */
-	async view(workspaceId: number, opts: { force?: boolean; full?: boolean; current?: boolean } = {}): Promise<StudyView> {
+	async view(workspaceId: number, opts: { force?: boolean; full?: boolean; current?: boolean; newRound?: boolean } = {}): Promise<StudyView> {
 		const slot = this.#slot(workspaceId);
+		const savedFirst = this.#deps.savedFirst?.() ?? true;
+		if (slot.rows === null && !slot.restoreTried && this.#deps.saved !== undefined && savedFirst) {
+			slot.restoring ??= this.#restore(workspaceId, slot, this.#deps.saved);
+			await slot.restoring;
+		}
 		const now = this.#deps.now();
 		const generation = this.#generation;
 		const fresh = now - slot.readAt < this.#freshMs;
-		const waits = slot.rows === null || opts.force === true || opts.full === true || slot.stale;
+		// Saved rows are served only where the reader hears the refresh behind them (savedFirst).
+		const waits = slot.rows === null || opts.force === true || opts.full === true || slot.stale || (slot.restored && !savedFirst);
 		if (!waits && (fresh || opts.current !== true)) {
 			if (!fresh && slot.inFlight === null) {
 				// Stale-while-revalidate: the held rows now, the refresh behind them.
@@ -134,9 +166,41 @@ export class StudyCache {
 				const after = (): Promise<StudyView> => this.view(workspaceId, opts);
 				return slot.inFlight.then(after, after);
 			}
+			// A round that starts after this call may be joined: the other options decide.
+			if (opts.newRound === true) {
+				const after = (): Promise<StudyView> => this.view(workspaceId, { ...opts, newRound: false });
+				return slot.inFlight.then(after, after);
+			}
 			return held(slot.inFlight);
 		}
 		return held(this.#round(workspaceId, slot, opts.full === true ? 'full' : this.#kindFor(slot, now), true));
+	}
+
+	/**
+	 * #restore holds the saved full round of an empty slot (#485): never fresh, so the read that waited for it
+	 * refreshes it behind with a delta from its cursor (a full round when the cursor expired), or waits when it must.
+	 */
+	async #restore(workspaceId: number, slot: Slot, saved: (workspaceId: number) => Promise<StudyRound | undefined>): Promise<void> {
+		const generation = this.#generation;
+		const epoch = this.#deps.epoch();
+		try {
+			const round = await saved(workspaceId);
+			if (round === undefined || slot.rows !== null || generation !== this.#generation || epoch !== this.#deps.epoch()) return;
+			const rows = emptyRows();
+			mergeRows(rows, round.collections, workspaceId);
+			slot.rows = rows;
+			slot.cursor = round.cursor;
+			slot.readAt = Number.NEGATIVE_INFINITY;
+			slot.fullAt = this.#deps.now();
+			slot.pages = round.pages;
+			slot.restored = true;
+			slot.version++;
+		} catch {
+			// No usable copy: the first read waits for the server as before.
+		} finally {
+			slot.restoreTried = true;
+			slot.restoring = null;
+		}
 	}
 
 	#kindFor(slot: Slot, now: number): Kind {
@@ -187,6 +251,18 @@ export class StudyCache {
 		this.#notify(workspaceId);
 	}
 
+	/** heldRow: the typed row the server last sent (or this tab wrote and landed), without the queued writes; null when none. */
+	heldRow(workspaceId: number, key: string): StudyRow | null {
+		return this.#slots.get(workspaceId)?.rows?.typed.get(key) ?? null;
+	}
+
+	/** touch: the queued writes of a workspace changed (#455): its view is built again and the listeners hear it. */
+	touch(workspaceId: number): void {
+		const slot = this.#slots.get(workspaceId);
+		if (slot !== undefined) slot.version++;
+		this.#notify(workspaceId);
+	}
+
 	/** applyKeyed holds keyed rows this tab wrote; a user-global row (workspace null) goes into every slot. */
 	applyKeyed(workspaceId: number | null, rows: readonly KeyedRow[]): void {
 		const targets = workspaceId === null ? [...this.#slots.values()] : [this.#slots.get(workspaceId)];
@@ -234,6 +310,7 @@ export class StudyCache {
 		let slot = this.#slots.get(workspaceId);
 		if (slot === undefined) {
 			slot = {
+				workspaceId,
 				rows: null,
 				cursor: null,
 				readAt: 0,
@@ -246,7 +323,10 @@ export class StudyCache {
 				view: null,
 				inFlight: null,
 				writtenDuringRound: null,
-				followUp: undefined
+				followUp: undefined,
+				restoring: null,
+				restoreTried: false,
+				restored: false
 			};
 			this.#slots.set(workspaceId, slot);
 		}
@@ -255,9 +335,13 @@ export class StudyCache {
 
 	#viewOf(slot: Slot): StudyView {
 		if (slot.view === null || slot.view.version !== slot.version) {
-			slot.view = { version: slot.version, value: viewOf(slot.rows ?? emptyRows()) };
+			slot.view = { version: slot.version, value: viewOf(this.#overlaid(slot)) };
 		}
 		return slot.view.value;
+	}
+
+	#overlaid(slot: Slot): StudyRows {
+		return overlayQueued(slot.rows ?? emptyRows(), this.#deps.queued?.(slot.workspaceId) ?? []);
 	}
 
 	#notify(workspaceId: number): void {
@@ -299,6 +383,7 @@ export class StudyCache {
 			}
 			if (!current()) return viewOf(rows);
 			slot.rows = rows;
+			slot.restored = false;
 			slot.cursor = round.cursor;
 			slot.readAt = this.#deps.now();
 			if (slot.staleMarks === marks) slot.stale = false;

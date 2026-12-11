@@ -16,6 +16,7 @@ import { MaintenanceState } from '../maintenance/state.svelte';
 import { createWorkerRegistration, type WorkerRegistration } from '../pwa/register.svelte';
 import { Auth, type AuthState } from '#lib/auth/auth.svelte.ts';
 import type { AppDeps } from './deps';
+import type { QueuedCounts } from '#lib/studycore/outbox.ts';
 import { createSession, type Session, type SessionEndReason } from './session.svelte';
 
 export class AppContext {
@@ -39,6 +40,8 @@ export class AppContext {
 	readonly fonts: PackFaces;
 	/** The number of unsent reviews the sign-out dialog is asking about; null = no dialog. */
 	logoutPrompt = $state<number | null>(null);
+	/** The same by kind (#455: card changes made offline wait too); null = no dialog or not known. */
+	logoutKinds = $state.raw<QueuedCounts | null>(null);
 	/** True once a client-side navigation has happened in this visit; false while the visit's first page shows. The
 	 * first page mounts after the app boots, so its own afterNavigate misses the 'enter' (#356: /study). */
 	navigated = $state(false);
@@ -134,6 +137,7 @@ export class AppContext {
 		if (current === null) return;
 		this.#session = null;
 		this.logoutPrompt = null;
+		this.logoutKinds = null;
 		current.dispose(reason);
 		this.offline.endSession();
 	}

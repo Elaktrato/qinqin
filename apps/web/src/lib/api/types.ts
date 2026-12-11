@@ -534,3 +534,10 @@ export interface SourceResult {
 	/** The phonetic reading that matched the query (hiragana for ja, toneless pinyin for zh). */
 	reading?: string;
 }
+
+/**
+ * An answer built on the device from the kept dictionaries because the server could not be reached (#455:
+ * lib/offline/entry.ts, longestMatch.ts). Never on the wire: the server's answers lack the member, so the wire types
+ * above stay as the server sends them.
+ */
+export type OfflineMarked<T> = T & { offline: true };

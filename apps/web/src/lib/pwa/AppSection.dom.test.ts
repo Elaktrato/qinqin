@@ -49,6 +49,29 @@ describe('Settings -> Account -> App', () => {
 		expect(screen.queryByRole('button')).toBeNull();
 	});
 
+	it('insecure context: offline use needs https, and what waits is still said (#455)', () => {
+		secure(false);
+		ctx.app.offline.setQueued(2, { reviews: 1, newCards: 1, changes: 0 });
+		render(AppSection, { context: ctx.context });
+		expect(screen.getByText('Offline use needs https: over plain http the app works only while it reaches the server.')).toBeTruthy();
+		expect(screen.getByText('Waiting to be sent: 1 review and 1 new card.')).toBeTruthy();
+	});
+
+	it('On this device: the cards saved for offline study and what waits (#455)', async () => {
+		await receipt(1, 3);
+		render(AppSection, { context: ctx.context });
+		const list = await screen.findByTestId('offline-device');
+		expect(list.textContent).toContain('3 cards for offline study');
+		expect(screen.getByTestId('offline-waiting').textContent).toBe('Nothing is waiting to be sent.');
+		ctx.app.offline.setQueued(1, { reviews: 0, newCards: 0, changes: 1 });
+		await waitFor(() => expect(screen.getByTestId('offline-waiting').textContent).toBe('Waiting to be sent: 1 card change.'));
+	});
+
+	it('On this device says so when nothing is kept', async () => {
+		render(AppSection, { context: ctx.context });
+		expect(await screen.findByText('Nothing is kept for offline use yet.')).toBeTruthy();
+	});
+
 	it('shows Install only after the browser offered it, and prompts on click', async () => {
 		render(AppSection, { context: ctx.context });
 		expect(screen.queryByRole('button', { name: 'Install qinqin' })).toBeNull();

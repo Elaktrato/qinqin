@@ -96,6 +96,17 @@ describe('first-run screen', () => {
 		await enter('http://10.0.2.2:8085');
 		await vi.waitFor(() => expect(buttons()).toEqual(['Open qinqin']));
 		expect(text('notes')).toMatch(/plain HTTP/i);
+		expect(text('notes')).toContain('Offline use needs https: over plain http the app works only while it reaches the server.');
+	});
+
+	it('a saved plain http address says on the first screen that offline use needs https (#455)', async () => {
+		shell.getServer.mockResolvedValue({ url: null, lastUrl: 'http://10.0.2.2:8085' });
+		await load();
+		await vi.waitFor(() => expect(text('notes')).toContain('Offline use needs https'));
+		shell.getServer.mockResolvedValue({ url: null, lastUrl: 'https://q.example.org' });
+		await load();
+		await new Promise((r) => setTimeout(r, 0));
+		expect(text('notes')).not.toContain('Offline use needs https');
 	});
 
 	it('a public http address is refused before any request', async () => {
@@ -176,6 +187,14 @@ describe('first-run screen as the error screen of a saved server', () => {
 		expect(buttons()).toEqual(['Try again', 'Change server']);
 		await load('?error=webview&server=https%3A%2F%2Fq.example.org');
 		expect(text('notes')).toContain('Update Android System WebView');
+	});
+
+	it('a saved plain http server that cannot be reached says offline use needs https (#455)', async () => {
+		await load('?error=unreachable&server=http%3A%2F%2F10.0.2.2%3A8085');
+		expect(text('notes')).toContain('Can’t reach http://10.0.2.2:8085');
+		expect(text('notes')).toContain('Offline use needs https: over plain http the app works only while it reaches the server.');
+		await load('?error=unreachable&server=https%3A%2F%2Fq.example.org');
+		expect(text('notes')).not.toContain('Offline use needs https');
 	});
 
 	it('Change server shows the form again, filled with the address', async () => {

@@ -126,3 +126,60 @@ export const coreCredits: SourceCredit[] = [
 		{ notice: 'sources.core.opencc' }
 	)
 ];
+
+/**
+ * The natural voice's models and the code that runs them (docs/sources.md "Speech packs (natural voice)", LICENSING.md),
+ * shown in the Sources page's Natural voice section, not under "Built into the app": the speech front ends are part of
+ * the server, the engine part of its Docker image, and the models are packs an administrator installs. Copyright lines
+ * are quoted from the licence texts committed in server/internal/speech/frontend/, server/internal/fetchpack/licences/,
+ * speech-engine/licences/ and speech-engine/THIRD-PARTY.md.
+ */
+export const speechCredits: SourceCredit[] = [
+	credit({
+		name: 'Kokoro-82M',
+		url: 'https://huggingface.co/hexgrad/Kokoro-82M',
+		license: 'Apache-2.0',
+		attribution: 'hexgrad; ONNX conversion by onnx-community'
+	}, { notice: 'sources.speech.credit.kokoro' }),
+	credit({
+		name: 'misaki',
+		url: 'https://github.com/hexgrad/misaki',
+		license: 'Apache-2.0',
+		attribution: 'Copyright hexgrad'
+	}, { notice: 'sources.speech.credit.misaki' }),
+	credit({
+		name: 'PaddleSpeech',
+		url: 'https://github.com/PaddlePaddle/PaddleSpeech',
+		license: 'Apache-2.0',
+		attribution: 'Copyright (c) 2021 PaddlePaddle Authors'
+	}, { notice: 'sources.speech.credit.paddleSpeech' }),
+	credit({
+		name: 'cutlet',
+		url: 'https://github.com/polm/cutlet',
+		license: 'MIT',
+		attribution: "Copyright (c) 2020 Paul O'Leary McCann"
+	}, { notice: 'sources.speech.credit.cutlet' }),
+	credit({
+		name: 'jpreprocess',
+		url: 'https://github.com/jpreprocess/jpreprocess',
+		license: 'BSD-3-Clause',
+		attribution: 'Copyright (c) 2022 by JPreprocess Team'
+	}, { notice: 'sources.speech.credit.jpreprocess' }),
+	credit({
+		name: 'naist-jdic',
+		license: 'BSD-3-Clause',
+		attribution: 'Copyright (c) 2009, Nara Institute of Science and Technology, Japan'
+	}, { notice: 'sources.speech.credit.naistJdic' }),
+	credit({
+		name: 'ONNX Runtime',
+		url: 'https://github.com/microsoft/onnxruntime',
+		license: 'MIT',
+		attribution: 'Copyright (c) Microsoft Corporation'
+	}, { notice: 'sources.speech.credit.onnxRuntime' }),
+	credit({
+		name: 'ort',
+		url: 'https://github.com/pykeio/ort',
+		license: 'MIT OR Apache-2.0',
+		attribution: 'Copyright (c) 2023-2026 pyke.io'
+	}, { notice: 'sources.speech.credit.ort' })
+];

@@ -1,6 +1,7 @@
 package api
 
 import (
+	"context"
 	"errors"
 	"net/http"
 	"strconv"
@@ -123,7 +124,7 @@ func (s *server) entryFromPath(w http.ResponseWriter, r *http.Request) (*lexicon
 		writeError(w, http.StatusNotFound, "not_found", "Entry not found.")
 		return nil, false
 	}
-	e, err := lexicon.Store{DB: s.db}.Get(r.Context(), id)
+	e, err := s.visibleEntry(r.Context(), id)
 	if errors.Is(err, lexicon.ErrNotFound) {
 		writeError(w, http.StatusNotFound, "not_found", "Entry not found.")
 		return nil, false
@@ -132,11 +133,20 @@ func (s *server) entryFromPath(w http.ResponseWriter, r *http.Request) (*lexicon
 		writeInternal(w, r)
 		return nil, false
 	}
+	return e, true
+}
+
+// visibleEntry is the lexicon entry id as ctx's dictionary viewer may see
+// it, lexicon.ErrNotFound otherwise (also POST /api/speech's entryId).
+func (s *server) visibleEntry(ctx context.Context, id int64) (*lexicon.Entry, error) {
+	e, err := lexicon.Store{DB: s.db}.Get(ctx, id)
+	if err != nil {
+		return nil, err
+	}
 	// A headword a local dictionary made is part of that dictionary: a caller
 	// who may not see local packs finds no such entry (yomitan/README.md).
-	if pack.LocalHidden(r.Context()) && strings.HasPrefix(e.Key, lexicon.LocalKeyPrefix) {
-		writeError(w, http.StatusNotFound, "not_found", "Entry not found.")
-		return nil, false
+	if pack.LocalHidden(ctx) && strings.HasPrefix(e.Key, lexicon.LocalKeyPrefix) {
+		return nil, lexicon.ErrNotFound
 	}
-	return e, true
+	return e, nil
 }

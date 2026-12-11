@@ -22,6 +22,7 @@ export const LOGIC_FOLDERS = [
 	'audio',
 	'auth',
 	'context',
+	'errors',
 	'events',
 	'exercises',
 	'fonts',
@@ -29,6 +30,7 @@ export const LOGIC_FOLDERS = [
 	'i18n',
 	'languages',
 	'native',
+	'offline',
 	'origins',
 	'packages',
 	'pitch',
@@ -130,6 +132,7 @@ export const LOOSE_ALLOWED: Record<string, string> = {};
  * redirect). A new route folder must be added here.
  */
 export const ROUTE_FEATURES: Record<string, string> = {
+	'+error.svelte': 'frame',
 	'+layout.svelte': 'frame',
 	'+layout.ts': 'frame',
 	'+page.svelte': 'widgets',

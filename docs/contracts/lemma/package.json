@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "rule": "lemma/package",
+ "note": "A lemma-rules package (docs/contracts/packages/README.md, type lemma-rules; README.md, Rule-table packs) written by the server's builder: package.qqpkg, its catalogue values (id, revision, contentHash, instanceId; sha256 and bytes are those of the file) and its one lemma_rules row (language, rulesJson byte for byte as imported). Go: server/internal/datapkg/lemma_package_fixture_test.go; web: apps/web/src/lib/packages/lemmaRules.contract.test.ts.",
+ "file": "package.qqpkg",
+ "id": "lemma-rules.ja-fixture",
+ "revision": 3,
+ "contentHash": "sha256:0aed6e99950fd13ee15a82eafc0fa2b8c95d09d9ccf4d86fcb31b8cc03932bb0",
+ "instanceId": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+ "language": "ja",
+ "rulesJson": "{\"format\": 2, \"language\": \"ja\", \"version\": \"fixture\", \"maxDepth\": 2,\n \"classes\": {\"v1\": {\"tags\": [\"v1\"]}, \"masu\": {}},\n \"hints\": {\"readingScript\": \"kana\", \"readingType\": \"kana\"},\n \"rules\": [\n  {\"from\": \"た\", \"to\": \"る\", \"reason\": \"past\", \"out\": \"v1\", \"stem\": {\"minRunes\": 1}},\n  {\"from\": \"ます\", \"to\": \"\", \"reason\": \"polite\", \"out\": \"masu\"},\n  {\"from\": \"べ\", \"to\": \"べる\", \"reason\": \"stem\", \"in\": [\"masu\"], \"out\": \"v1\", \"match\": \"suffix-or-whole\"}\n ]}"
+}

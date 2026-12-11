@@ -223,6 +223,7 @@ var bodyCases = []bodyCase{
 	{pattern: "PUT /api/features/{id}", path: "/api/features/none", body: `{"enabled":true}`},
 	{pattern: "PUT /api/me/interface-language", body: `{"language":"!"}`},
 	{pattern: "PUT /api/me/time-zone", body: `{"zone":"Nowhere/Nothing","ifUnset":true}`},
+	{pattern: "POST /api/client-errors", body: `{"route":"/","name":"Error","message":"","version":"1","client":"web"}`, big: 2<<10 + 1},
 	{pattern: "PUT /api/reminders/facts", body: `{"workspace":{wsB},"dueNow":0}`},
 	{pattern: "POST /api/push/subscriptions", body: `{"endpoint":"","keys":{"p256dh":"","auth":""},"label":""}`},
 	{pattern: "POST /api/reminders/test", body: `{"channel":"none"}`},
@@ -233,6 +234,12 @@ var bodyCases = []bodyCase{
 	{pattern: "POST /api/ai/speech", body: `{"text":"","lang":"zh","provider":"none"}`},
 	{pattern: "PUT /api/ai/active", body: `{"provider":"none"}`},
 	{pattern: "PUT /api/ai/keys/{provider}", path: "/api/ai/keys/none", body: `{"key":"","model":""}`},
+	// The natural voice (speech/api.json: a body of at most 4 KiB, decoded strictly).
+	{pattern: "POST /api/speech", body: `{"lang":"zh","text":"学校","reading":"xuéxiào","voice":"female"}`, big: 4<<10 + 1},
+	// Available to install and Server admin → Speech (speech/fetch.json); the
+	// id has no recipe, so nothing is fetched.
+	{pattern: "POST /api/admin/packs/available/{id}", path: "/api/admin/packs/available/none", as: "admin", body: `{"license":""}`, big: 4<<10 + 1},
+	{pattern: "PUT /api/admin/speech", as: "admin", body: `{"enabled":true}`, big: 4<<10 + 1},
 
 	// Journal and translation (bob's workspace).
 	{pattern: "POST /api/journal/conversations", path: "/api/journal/conversations?workspace={wsB}", body: `{"topic":"","level":"none"}`},
@@ -501,4 +508,5 @@ func declared(path string, union map[string]any) map[string]any {
 
 // apiReceivers are the receiver types of the handlers and their helpers:
 // the server and its areas (#417), which embed it, so one "s." name space.
-var apiReceivers = map[string]bool{"server": true, "authAPI": true, "adminAPI": true, "socialAPI": true, "studyAPI": true, "dictAPI": true}
+var apiReceivers = map[string]bool{"server": true, "authAPI": true, "adminAPI": true, "socialAPI": true, "studyAPI": true, "dictAPI": true,
+	"adminFetchAPI": true, "speechAPI": true}

@@ -94,7 +94,7 @@ describe('FlashcardsWidget goal ring', () => {
 		const container = await ready();
 		await new Promise((r) => setTimeout(r, 0));
 		expect(text(container)).toBe(
-			'Flashcards Study Nothing due today · Level 1 · 0 / 100 XP 🔥 0 days streak · study today to start one'
+			'Flashcards Nothing due today · Level 1 · 0 / 100 XP 🔥 0 days streak · study today to start one'
 		);
 		expect(screen.queryByRole('progressbar', { name: 'Daily goal' })).toBeNull();
 	});
@@ -216,14 +216,10 @@ describe('FlashcardsWidget counts what the session plans (#288)', () => {
 });
 
 describe('FlashcardsWidget Study', () => {
-	it('opens the study modal instead of following the link', async () => {
+	it('has no Study button of its own: Home\'s Study all and the bar\'s Study place open the modal (#487)', async () => {
 		vi.mocked(loadGoalStatus).mockResolvedValue(NO_GOAL);
 		await ready();
-		const study = screen.getByRole('link', { name: 'Study' });
-		expect(study.getAttribute('href')).toBe('/study');
-		const click = new MouseEvent('click', { bubbles: true, cancelable: true });
-		study.dispatchEvent(click);
-		expect(click.defaultPrevented).toBe(true);
-		expect(ctx.session.studyModal.open).toBe(true);
+		expect(screen.queryByRole('link', { name: 'Study' })).toBeNull();
+		expect(screen.queryByRole('button', { name: 'Study' })).toBeNull();
 	});
 });

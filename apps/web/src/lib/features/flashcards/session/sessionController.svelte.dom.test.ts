@@ -210,6 +210,31 @@ describe('StudySessionController: answering', () => {
 		expect(ctl.backAt).toBeNull();
 	});
 
+	it('offline the card menu can still suspend and bury: the change waits in the outbox (#455)', async () => {
+		ctx.app.offline.reportNetworkFailure();
+		const { ctl } = start();
+		await settle();
+		expect(ctl.offlineSession).toBe(true);
+		expect(ctl.canSuspend).toBe(true);
+	});
+
+	it('offline a word with no saved entry page shows the kept dictionaries\' copy; another failure keeps the error (#455)', async () => {
+		ctx.app.offline.reportNetworkFailure();
+		vi.mocked(getEntry).mockRejectedValue(new TypeError('Failed to fetch'));
+		const kept = vi.spyOn(ctx.session.offlineDictionaries, 'entry').mockResolvedValue({ ...word(11, '水'), offline: true } as never);
+		const { ctl } = start();
+		await settle();
+		expect(kept).toHaveBeenCalledWith(11, ctx.session.user);
+		expect(ctl.entries[11]?.written).toBe('水');
+		expect(ctl.entryError).toBe('');
+		const before = kept.mock.calls.length;
+		vi.mocked(getEntry).mockRejectedValue(Object.assign(new Error('nope'), { status: 404 }));
+		await ctl.loadEntry(12);
+		expect(kept.mock.calls.length).toBe(before);
+		expect(ctl.entries[12]).toBeUndefined();
+		expect(ctl.entryError).not.toBe('');
+	});
+
 	it('a grade before the card is finished does nothing', async () => {
 		const { ctl } = start();
 		await settle();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isPrivateHost, normalizeAddress } from './address';
+import { isPrivateHost, normalizeAddress, offlineNeedsHttps } from './address';
 
 describe('isPrivateHost', () => {
 	it.each([
@@ -114,5 +114,15 @@ describe('normalizeAddress', () => {
 
 	it('strips a trailing dot of the host', () => {
 		expect(normalizeAddress('https://q.example.org.')).toMatchObject({ url: 'https://q.example.org' });
+	});
+});
+
+describe('offlineNeedsHttps (#455)', () => {
+	it('is true for a plain http address only', () => {
+		expect(offlineNeedsHttps('http://10.0.2.2:8085')).toBe(true);
+		expect(offlineNeedsHttps('HTTP://nas.local')).toBe(true);
+		expect(offlineNeedsHttps('https://q.example.org')).toBe(false);
+		expect(offlineNeedsHttps('')).toBe(false);
+		expect(offlineNeedsHttps(null)).toBe(false);
 	});
 });

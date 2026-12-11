@@ -283,6 +283,7 @@ func (s *authAPI) deleteOwnAccount(w http.ResponseWriter, r *http.Request, u *mo
 	}
 	s.restores.discardUser(u.ID) // a staged backup of a deleted account goes with it
 	s.ceremonies.dropUser(u.ID)
+	s.offlineSweep() // the personal dictionaries' offline files leave the disk (#455)
 	w.WriteHeader(http.StatusNoContent)
 }
 

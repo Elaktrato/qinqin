@@ -117,6 +117,12 @@
    "shape": "object: {enabled: boolean, provider: string, model: string, voice: string, speed: number}",
    "default": "enabled false (off), provider/model/voice \"\", speed 1 (snapped to the steps), member by member; see audio/ai-voice.json",
    "owner": "apps/web/src/lib/audio/aiVoice.ts"
+  },
+  {
+   "key": "naturalVoice",
+   "shape": "string: \"female\" | \"male\" | \"off\"",
+   "default": "\"female\"; anything else (another string, another type, absent) reads as female; \"off\" is Device voice only; see speech/README.md",
+   "owner": "apps/web/src/lib/audio/settings.ts"
   }
  ],
  "parse": [

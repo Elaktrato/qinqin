@@ -74,6 +74,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "DELETE /api/admin/packs/available/{id}",
+			"class": "allow"
+		},
+		{
 			"pattern": "DELETE /api/admin/packs/staged/{token}",
 			"class": "write"
 		},
@@ -96,6 +100,10 @@
 		{
 			"pattern": "DELETE /api/admin/shared-decks/{id}",
 			"class": "allow"
+		},
+		{
+			"pattern": "DELETE /api/admin/speech/cache",
+			"class": "write"
 		},
 		{
 			"pattern": "DELETE /api/admin/storage/users/{id}/ai-audio",
@@ -398,6 +406,14 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/admin/packs/available",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/packs/available/{id}",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/admin/packs/staged/{token}",
 			"class": "read"
 		},
@@ -423,6 +439,10 @@
 		},
 		{
 			"pattern": "GET /api/admin/shared-decks",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/speech",
 			"class": "read"
 		},
 		{
@@ -870,6 +890,22 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/offline/corrections",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/offline/dictionaries",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/offline/dictionaries/{id}/{revision}/{chunk}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/offline/strokes/{lang}/{revision}/{chunk}",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/origin-packs",
 			"class": "read"
 		},
@@ -975,6 +1011,14 @@
 		},
 		{
 			"pattern": "GET /api/shared-notes",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/speech",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/speech/clips/{file}",
 			"class": "read"
 		},
 		{
@@ -1254,6 +1298,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/admin/packs/available/{id}",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/admin/packs/staged/{token}",
 			"class": "write"
 		},
@@ -1432,6 +1480,10 @@
 		{
 			"pattern": "POST /api/challenges/{id}/seen",
 			"class": "write"
+		},
+		{
+			"pattern": "POST /api/client-errors",
+			"class": "allow"
 		},
 		{
 			"pattern": "POST /api/csp-report",
@@ -1694,6 +1746,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/speech",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/study/eligibility",
 			"class": "read"
 		},
@@ -1771,6 +1827,10 @@
 		},
 		{
 			"pattern": "PUT /api/admin/shared-decks/settings",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/speech",
 			"class": "write"
 		},
 		{

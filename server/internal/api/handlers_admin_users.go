@@ -503,5 +503,6 @@ func (s *adminAPI) handleAdminDeleteUser(w http.ResponseWriter, r *http.Request)
 	}
 	s.restores.discardUser(id)
 	s.authArea.ceremonies.dropUser(id)
+	s.offlineSweep() // the personal dictionaries' offline files leave the disk (#455)
 	w.WriteHeader(http.StatusNoContent)
 }

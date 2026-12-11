@@ -148,7 +148,13 @@
 					{:else if screen === 'sound'}
 						{#if session.workspaces.current}
 							{@const active = session.workspaces.current}
-							<AudioSettings settings={active.settings} onChange={async (patch) => void (await session.workspaces.setSettings(active.id, patch))} />
+							<AudioSettings
+								settings={active.settings}
+								language={active.language}
+								natural={session.naturalVoice}
+								player={{ play: (clips, rate) => session.player.play(clips, rate) }}
+								onChange={async (patch) => void (await session.workspaces.setSettings(active.id, patch))}
+							/>
 							<AiVoiceSettings
 								settings={active.settings}
 								language={active.language}
@@ -233,7 +239,7 @@
 		.settings.open .list {
 			display: block;
 			position: sticky;
-			top: var(--space-4);
+			top: calc(var(--space-4) + var(--safe-top));
 		}
 	}
 </style>

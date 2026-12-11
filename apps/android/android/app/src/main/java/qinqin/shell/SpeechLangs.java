@@ -4,7 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Pure rules of the device voice: which locales to try for a study language, and the limits on what is spoken. */
+/**
+ * Pure rules of the device voice: which locales to try for a study language, the limits on what is spoken, and on
+ * what is spoken into a file (#519).
+ */
 final class SpeechLangs {
     /** Android's TextToSpeech refuses more than getMaxSpeechInputLength() (4000); stay well below. */
     static final int MAX_TEXT = 3000;
@@ -52,5 +55,46 @@ final class SpeechLangs {
     static String text(String text) {
         if (text == null) return "";
         return text.length() > MAX_TEXT ? text.substring(0, MAX_TEXT) : text;
+    }
+
+    // Speech into a file (#519): the model's sound wave in Say it. A word or a sentence, kept on the device.
+
+    /** The longest text spoken into a file, in code points (a word or a sentence; the web layer's SYNTH_MAX_TEXT). */
+    static final int MAX_SYNTH_TEXT = 300;
+    /** The largest file read back (about 40 s of 16-bit mono at 24 kHz; Say it analyses 20 s at most). */
+    static final long MAX_AUDIO_BYTES = 2L * 1024 * 1024;
+    /** A WAV header alone is 44 bytes: a file no larger holds no sound. */
+    static final long WAV_HEADER_BYTES = 44;
+    /** How long an engine may take before the call gives up and the file is deleted. */
+    static final long SYNTH_TIMEOUT_MS = 15_000;
+    /** The folder in the app's cache directory where the files live until they are read. */
+    static final String SYNTH_DIR = "speech";
+    static final String SYNTH_MIME = "audio/wav";
+
+    /**
+     * The text to speak into a file, trimmed; null when there is nothing to say or it is longer than MAX_SYNTH_TEXT
+     * (never cut: a cut model would not be the word's).
+     */
+    static String synthText(String text) {
+        if (text == null) return null;
+        String t = text.trim();
+        if (t.isEmpty() || t.codePointCount(0, t.length()) > MAX_SYNTH_TEXT) return null;
+        return t;
+    }
+
+    /** Whether a finished file is read back: some sound beyond the header, within MAX_AUDIO_BYTES. */
+    static boolean audioFits(long bytes) {
+        return bytes > WAV_HEADER_BYTES && bytes <= MAX_AUDIO_BYTES;
+    }
+
+    /** The file's name for an utterance id: letters and digits only, so it never leaves SYNTH_DIR. */
+    static String synthFileName(String id) {
+        String safe = id == null ? "" : id.replaceAll("[^A-Za-z0-9]", "");
+        return "say-" + (safe.isEmpty() ? "x" : safe) + ".wav";
+    }
+
+    /** Whether a file in SYNTH_DIR is one of ours (left behind when the app was stopped mid-call: deleted). */
+    static boolean isSynthFile(String name) {
+        return name != null && name.matches("say-[A-Za-z0-9]+\\.wav");
     }
 }

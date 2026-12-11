@@ -136,6 +136,13 @@ describe('Settings → AI', () => {
 		expect((await screen.findByRole('link', { name: 'Custom endpoints' })).getAttribute('href')).toBe('/settings?tab=admin&section=ai');
 	});
 
+	it('links to the journal settings with the row’s chevron only, no arrow in the label', async () => {
+		setup(configured);
+		const link = await screen.findByRole('link', { name: 'Journal settings (correction guidance, explanation language)' });
+		expect(link.getAttribute('href')).toBe('/journal/settings');
+		expect(link.textContent).not.toContain('→');
+	});
+
 	it('renders configured rows with Active first', async () => {
 		setup(status({ ...configured, active: active('openai', 'OpenAI', 'gpt-6-astra') }));
 		await screen.findByRole('list', { name: 'Your providers' });

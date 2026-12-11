@@ -7,9 +7,14 @@ group issues by release, labels by area (`backend`, `web`, `mobile`, `flashcards
 
 ## Shipped
 
-- **v0.11.0** (to be released) — the phone-first redesign (five places, the Day and Night themes, a shared component
-  library), speaking and sound, pitch accent, Anki import, profiles, a notifications inbox and a Server admin area
-  ([notes](releases/v0.11.0.md)).
+- **v0.12.1** — v0.12.0 built with Go 1.27.5 and golang.org/x/net v0.64.0 (six security fixes)
+  ([notes](releases/v0.12.1.md)).
+- **v0.12.0** — the natural voice (the server speaks Japanese and Chinese with the Kokoro models from packs an
+  administrator installs), Say it's sound waves, a faster Home and a round of fixes from daily use
+  ([notes](releases/v0.12.0.md)).
+- **v0.11.0** — the phone-first redesign (five places, the Day and Night themes, a shared component
+  library), speaking and sound, pitch accent, Anki import, profiles, a notifications inbox, a Server admin area and
+  offline dictionaries and cards ([notes](releases/v0.11.0.md)).
 - **v0.10.1** — the v0.10.0 content with the release build fixed; the first published release of the v0.10 line
   ([notes](releases/v0.10.1.md)).
 - **v0.10.0** — learning together (groups, friends, shared decks, journals, books and mnemonics, corrections, classes,
@@ -77,6 +82,9 @@ driving, before v1.0:
 - Security and platform: a second independent security review (#424); Capacitor 9 and Gradle 9 for Android (#426).
 - Data: review the short card meanings from JMdict (#383) and OpenJLPT's JMdict corrections (#374).
 - The owner's drawings: lotus stages, level badges and day markers (#107).
+- Privacy clean-up (no issue yet; found while building the natural voice): the lexicon errors that still quote a
+  form or a search text (`server/internal/lexicon`: `search.go`, the best-entry lookups in `lexicon.go`,
+  `compounds.go`) should name a count instead, as `Store.Pinyin`'s errors now do.
 
 ### v1.0 — ready to show others
 

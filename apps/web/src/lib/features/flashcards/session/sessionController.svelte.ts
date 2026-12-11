@@ -14,7 +14,7 @@ import { tick, untrack } from 'svelte';
 import { keepAwake } from '#lib/native/awake.ts';
 import { buzzOnGrade } from '#lib/native/haptics.ts';
 import { resolveAudio, type AudioResolution } from '#lib/api/audio.ts';
-import { getEntry } from '#lib/api/entries.ts';
+import { getEntryOrOffline } from '#lib/offline/fallback.ts';
 import { segmentBatch } from '#lib/api/segment.ts';
 import { activate, canSound, headwordClips } from '#lib/audio/button.ts';
 import { withShownWritten } from '#lib/features/flashcards/cards/cardView.ts';
@@ -32,9 +32,9 @@ import type DictationCard from '#lib/features/flashcards/cards/DictationCard.sve
 import { getEntryPitch } from '#lib/api/pitch.ts';
 import { profileOf } from '#lib/languages/profiles.ts';
 import { accentPatterns } from '#lib/pitch/answer.ts';
-import { clipObjectUrl } from '#lib/audio/source.ts';
 import type { PitchAccentPattern } from '#lib/speaking/japanese.ts';
 import type { KeptTake } from '#lib/speaking/recordings.ts';
+import { modelLoader, type ModelAudio } from '#lib/speaking/modelSource.ts';
 import { DICTATION_SLOW, readDictationSettings } from '#lib/features/flashcards/cards/dictation.ts';
 import {
 	listeningAudio,
@@ -404,6 +404,11 @@ export class StudySessionController {
 	// A non-reactive in-flight marker: only the cache and the error are
 	// rendered, so an entry load must not re-trigger itself.
 	#pendingEntryId: number | null = null;
+	// The next card, prepared while this one shows (#486): its entry loaded ahead (silently) and the item resolved,
+	// so a grade swaps the face at once instead of passing through "Loading card…". Non-reactive: used once.
+	#prefetching = new Set<number>();
+	#prepared: { item: FlowItem; entry: Entry; cards: readonly StudyCard[]; result: Resolved | null } | null = null;
+	#prepareSeq = 0;
 
 	// Guards a slow load from an earlier workspace overwriting the session.
 	#requestSeq = 0;
@@ -465,7 +470,13 @@ export class StudySessionController {
 				? ((this.shownCard.listening ?? this.shownCard.dictation)?.audio ?? null)
 				: null
 			: this.shownCard !== null && hasWordAudio(this.shownCard.item)
-				? cardAudio(this.shownCard.entry, this.audioMap[String(this.shownCard.item.entryId)], this.audioSettings, this.#session.aiVoice.on && this.#app.offline.online)
+				? cardAudio(
+						this.shownCard.entry,
+						this.audioMap[String(this.shownCard.item.entryId)],
+						this.audioSettings,
+						this.#session.aiVoice.on && this.#app.offline.online,
+						this.#session.naturalVoice.usable(this.shownCard.entry.language)
+					)
 				: null
 	);
 	#listenedFor: string | null = null;
@@ -520,9 +531,10 @@ export class StudySessionController {
 	/**
 	 * canSuspend: the card on screen is a stored card (a virtual item has no
 	 * row to mark until its first grade) and nothing else is running (#302).
+	 * Offline too (#455): the change waits in the outbox.
 	 */
 	readonly canSuspend = $derived.by(() =>
-		this.viewing === null && !this.complete && !this.grading && this.resolved !== null && this.resolved.item.virtual !== true && !this.offlineSession
+		this.viewing === null && !this.complete && !this.grading && this.resolved !== null && this.resolved.item.virtual !== true
 	);
 
 	constructor(opts: StudySessionOptions) {
@@ -656,6 +668,8 @@ export class StudySessionController {
 			const item = this.currentItem;
 			const entry = this.currentEntry;
 			const seq = ++this.#resolveSeq;
+			// The card prepared while the previous one showed (#486), when it is still this item with this entry.
+			const ready = untrack(() => this.takePrepared(item, entry));
 			untrack(() => {
 				this.resolved = null;
 				this.done = false;
@@ -663,8 +677,12 @@ export class StudySessionController {
 				this.doneMeta = {};
 				this.gradeError = '';
 				this.finishedAt = null;
+				if (ready !== null) {
+					this.#shownAt = Date.now();
+					this.resolved = ready;
+				}
 			});
-			if (item === undefined || entry === undefined) return;
+			if (item === undefined || entry === undefined || ready !== null) return;
 
 			void untrack(() => this.resolveItem(item, entry)).then(
 				(result) => {
@@ -678,6 +696,31 @@ export class StudySessionController {
 				},
 				() => {
 					if (seq === this.#resolveSeq) this.dropIneligible(item, null);
+				}
+			);
+		});
+
+		// Prepare the next card while this one shows (#486): load its entry and resolve it, so grading moves straight on.
+		// Not for a showing of the same card or word: its resolution may change with this one's grade.
+		$effect(() => {
+			const current = this.resolved;
+			const next = this.queue[this.index + 1];
+			if (current === null || next === undefined || this.viewing !== null) return;
+			if (next.cardId === current.item.cardId || next.entryId === current.item.entryId) return;
+			const entry = this.entries[next.entryId];
+			if (entry === undefined) {
+				untrack(() => this.prefetchEntry(next.entryId));
+				return;
+			}
+			if (this.#prepared !== null && this.#prepared.item === next && this.#prepared.entry === entry) return;
+			const seq = ++this.#prepareSeq;
+			const cards = untrack(() => this.cards);
+			void untrack(() => this.resolveItem(next, entry)).then(
+				(result) => {
+					if (seq === this.#prepareSeq) this.#prepared = { item: next, entry, cards, result };
+				},
+				() => {
+					// Resolved again when it is shown; a failure there is handled there.
 				}
 			);
 		});
@@ -777,7 +820,7 @@ export class StudySessionController {
 			this.gradedMessage = t('study.menu.buried');
 			this.ensureEntry(this.queue[this.index]);
 			await tick();
-			this.faceHeading?.focus();
+			this.focusNewCard();
 		} catch (err) {
 			if (this.sessionWorkspaceId === workspaceId) this.gradeError = errorText(err, t('study.menu.buryFailed'));
 		} finally {
@@ -815,7 +858,8 @@ export class StudySessionController {
 		this.#pendingEntryId = entryId;
 		this.entryError = '';
 		try {
-			const entry = await getEntry(entryId);
+			// A word added offline has no saved entry page: the kept dictionaries' copy when the server cannot be reached.
+			const entry = await getEntryOrOffline(entryId, (id) => this.#session.offlineDictionaries.entry(id, this.#session.user));
 			if (seq !== this.#requestSeq) return;
 			this.entries = { ...this.entries, [entryId]: entry };
 		} catch (err) {
@@ -834,6 +878,57 @@ export class StudySessionController {
 		this.entryError = '';
 		if (this.entries[item.entryId] !== undefined) return;
 		void this.loadEntry(item.entryId);
+	};
+
+	/**
+	 * focusNewCard: after a step to the next card, focus goes to the face's heading, unless the new card already took it
+	 * into its own answer field (a Recall card's typing field, a pad). A prepared card (#486) is on screen before this
+	 * runs, so its own focus must not be taken away; before, the card came a moment later and focused itself after.
+	 */
+	focusNewCard = (): void => {
+		const active = typeof document === 'undefined' ? null : document.activeElement;
+		const card = this.faceHeading?.closest('.fc');
+		if (
+			active instanceof HTMLElement &&
+			active !== this.faceHeading &&
+			card?.contains(active) === true &&
+			active.matches('input, textarea, select, [contenteditable="true"], [data-card-input]')
+		) {
+			return;
+		}
+		this.faceHeading?.focus();
+	};
+
+	/** prefetchEntry loads the next card's entry ahead (#486), silently: the card's own load shows any error. */
+	prefetchEntry = (entryId: number): void => {
+		if (this.entries[entryId] !== undefined || this.#prefetching.has(entryId) || this.#pendingEntryId === entryId) return;
+		const seq = this.#requestSeq;
+		this.#prefetching.add(entryId);
+		getEntryOrOffline(entryId, (id) => this.#session.offlineDictionaries.entry(id, this.#session.user))
+			.then(
+				(entry) => {
+					if (seq === this.#requestSeq && this.entries[entryId] === undefined) this.entries = { ...this.entries, [entryId]: entry };
+				},
+				() => {
+					// Loaded again (and its error shown) when the card comes up.
+				}
+			)
+			.finally(() => this.#prefetching.delete(entryId));
+	};
+
+	/**
+	 * takePrepared: the card prepared for this item and entry (#486), once; null when there is none, it was dropped
+	 * as ineligible (resolved again, so the usual path drops it) or the cards changed under a sentence or cloze card
+	 * (their sentence depends on the cards).
+	 */
+	takePrepared = (item: FlowItem | undefined, entry: Entry | undefined): Resolved | null => {
+		const prepared = this.#prepared;
+		if (item === undefined || entry === undefined || prepared === null) return null;
+		if (prepared.item !== item || prepared.entry !== entry) return null;
+		this.#prepared = null;
+		if (prepared.result === null) return null;
+		if ((item.kind === 'sentence' || item.kind === 'cloze') && prepared.cards !== this.cards) return null;
+		return prepared.result;
 	};
 
 	load = async (workspaceId: number | null, language: string | null): Promise<void> => {
@@ -879,6 +974,8 @@ export class StudySessionController {
 		this.gradeError = '';
 		this.grading = false;
 		this.#pendingEntryId = null;
+		this.#prepared = null;
+		this.#prepareSeq += 1;
 
 		this.sessionNotes = new Map();
 		this.deckNames = new Map();
@@ -1046,6 +1143,9 @@ export class StudySessionController {
 					ctx: contextForData(session.zone, data, workspaceId),
 					deckSettings: data.deckSettings,
 					offline: this.offlineSession,
+					// Offline the words the eligibility index learned online still plan their companions; the first
+					// grade writes the card, which waits in the outbox (#455).
+					offlineKnown: (id) => session.eligibility.knows(id),
 					language: language ?? '',
 					// Words the server (or this session, when shown) found unsuitable.
 					skip: session.eligibility.skip(),
@@ -1180,8 +1280,14 @@ export class StudySessionController {
 			res = (await resolveAudio(session.caches.audio, [item.entryId]))[String(item.entryId)];
 		}
 		// The AI voice (#301) only online: offline it would only delay the device voice.
-		const audio = listeningAudio(entry, res, this.audioSettings, item.card?.reading, session.aiVoice.on && online);
-		const voice = audio.clips.length === 0 && audio.deviceVoice ? await voiceReady(audio.lang) : false;
+		const ai = session.aiVoice.on && online;
+		const voice = headwordClips(res ?? null).length === 0 && this.audioSettings.deviceVoice ? await voiceReady(entry.language) : false;
+		// Without a recording, the AI voice or a device voice, the card sounds only if the server's natural voice speaks
+		// its language: ask the server once per session (GET /api/speech) rather than hide the card's sound.
+		if (online && !ai && !voice && headwordClips(res ?? null).length === 0 && session.naturalVoice.mayTry(entry.language)) {
+			await session.naturalVoice.getSpeechStatus();
+		}
+		const audio = listeningAudio(entry, res, this.audioSettings, item.card?.reading, ai, session.naturalVoice.usable(entry.language));
 		const sound = listeningSound(audio, voice);
 		return { audio, sound, noSound: sound === 'none' ? { offline: !online, voiceOff: !this.audioSettings.deviceVoice } : null };
 	};
@@ -1205,15 +1311,14 @@ export class StudySessionController {
 		return (await this.#session.recordings.store?.first({ workspace, entryId })) ?? null;
 	};
 
-	/** speakingModel: the model clip of a speaking card, to compare a take with (an audio pack recording only). */
-	speakingModel = (audio: CardAudio): (() => Promise<Blob | null>) | undefined => {
-		const clip = audio.clips[0];
-		if (clip === undefined) return undefined;
-		return async () => {
-			const url = await clipObjectUrl(this.#session.caches.clips, clip.url);
-			return (await fetch(url)).blob();
-		};
-	};
+	/**
+	 * speakingModel: the model's audio of a card's Say it, to compare a take with (#519, lib/speaking/modelSource.ts):
+	 * an audio-pack recording, else the AI voice's clip (the same slot Play the model plays), else the server's natural
+	 * voice (the same clip Play the model plays), else the device voice spoken into a file in the Android app;
+	 * undefined when none can be had here.
+	 */
+	speakingModel = (audio: CardAudio): (() => Promise<ModelAudio | null>) | undefined =>
+		modelLoader({ audio, clips: this.#session.caches.clips, ai: this.#session.aiVoice, natural: this.#session.naturalVoice });
 
 	/** setSpokenTake keeps the latest take of the speaking card on screen (SpeakingCard's onTake). */
 	setSpokenTake = (take: { key: string; blob: Blob }): void => {
@@ -1236,7 +1341,7 @@ export class StudySessionController {
 		this.dropIneligible(item, null);
 		this.gradedMessage = t('flashcards.listening.skipped');
 		await tick();
-		this.faceHeading?.focus();
+		this.focusNewCard();
 	};
 
 	/** segmentOf caches one sentence's segmenter matches for the session. */
@@ -1538,7 +1643,7 @@ export class StudySessionController {
 			this.gradedMessage = suspendedNote(this.#shortcuts.keysOf('study.back'));
 			this.ensureEntry(this.queue[this.index]);
 			await tick();
-			this.faceHeading?.focus();
+			this.focusNewCard();
 		} catch (err) {
 			if (this.sessionWorkspaceId === workspaceId) this.gradeError = errorText(err, t('study.session.suspendFailed'));
 		} finally {
@@ -1801,7 +1906,7 @@ export class StudySessionController {
 			this.ensureEntry(this.queue[this.index]);
 			// Screen readers hear the new card; keyboard users keep Space/Enter.
 			await tick();
-			this.faceHeading?.focus();
+			this.focusNewCard();
 		} finally {
 			this.grading = false;
 		}

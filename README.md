@@ -26,8 +26,9 @@ database and the SvelteKit web app embedded in the binary.
   per-user setting, and each workspace may choose its own.
 - **Accounts**: registration modes and invites, two-step sign-in, password reset by mail, personal backup
   and restore, and a server backup for administrators.
-- **Installable app**: the web app installs as a PWA and keeps studying offline; reviews sync when you are
-  back online.
+- **Installable app**: the web app installs as a PWA and keeps studying offline; dictionaries kept on the device
+  answer search, word pages and the Reader's lookup offline, and cards added offline sync with the reviews when you
+  are back online. Installing and offline use need https.
 - **Browser add-on**: the reader's lookup popup on any web page in Chrome, Edge and Firefox (hold Shift and point),
   with Add to deck and the page sentence; it talks only to your own server with a revocable access token and sends
   only the sentence you point at. Installed by hand from the release zip.
@@ -158,7 +159,7 @@ The full documentation is the [qinqin wiki](https://github.com/Elaktrato/qinqin/
 
 ## Development
 
-Go 1.27.4+ and Node.js 24+. Run the server from `server/` with `go run ./cmd/qinqin` (seed it with
+Go 1.27.5+ and Node.js 24+. Run the server from `server/` with `go run ./cmd/qinqin` (seed it with
 `go run ./cmd/qinqin seed --packs ../plugins/data`), and the web app's dev server with
 `npm --prefix apps/web install && npm --prefix apps/web run dev` (it proxies `/api` to `127.0.0.1:8080`).
 

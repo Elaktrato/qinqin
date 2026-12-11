@@ -22,6 +22,7 @@
 	import ProgressLine from '../ProgressLine.svelte';
 	import RadioList from '../RadioList.svelte';
 	import Row from '../Row.svelte';
+	import PointRow from '../PointRow.svelte';
 	import SearchField from '../SearchField.svelte';
 	import SectionHeading from '../SectionHeading.svelte';
 	import Skeleton from '../Skeleton.svelte';
@@ -58,6 +59,7 @@
 	import Stat from '../Stat.svelte';
 	import Banner from '../Banner.svelte';
 	import Tabs from '../Tabs.svelte';
+	import FilterTabs from '../FilterTabs.svelte';
 	import Tooltip from '../Tooltip.svelte';
 	import LoadState from '../LoadState.svelte';
 	import { Resource } from '../resource.svelte';
@@ -147,6 +149,9 @@
 		{ id: 'characters', label: 'Characters' },
 		{ id: 'week', label: 'Week' }
 	];
+	const longTabs = ['Reviews', 'Practice', 'Reading', 'Journal', 'Writing', 'Grammar', 'Lessons', 'Tone pairs', 'Measure words'].map(
+		(label) => ({ id: label.toLowerCase().replace(' ', '-'), label })
+	);
 	let word = $state('学习');
 	let grouping = $state('level');
 	const groupings = [
@@ -315,6 +320,15 @@
 		</div>
 	</section>
 
+	<section data-gallery="PointRow">
+		<SectionHeading text="Grammar points (stacked, a check when done)" />
+		<div class="phone">
+			<PointRow pattern="〜た" lang="ja" meaning="did (plain past)" note="Same point as 〜た: the past (Level N5 · First sentences)" href="#ta" done="Done" />
+			<PointRow pattern="〜ながら（while）" lang="ja" meaning="while doing" href="#nagara" value="due" tone="accent" />
+			<PointRow pattern="全然〜ない" lang="ja" meaning="not at all" href="#zenzen" />
+		</div>
+	</section>
+
 	<section data-gallery="SortList">
 		<SectionHeading text="Your order (drag or move up and down)" />
 		<div class="phone">
@@ -417,6 +431,20 @@
 				{#snippet panel(id)}<p>Panel: {id}</p>{/snippet}
 			</Tabs>
 			<Tabs label="Stats pages" tabs={tabs.map((t) => ({ ...t, href: `#${t.id}` }))} selected="week" />
+			<!-- The scrollable mode (#487): one row wider than the phone, the selected tab brought into view. -->
+			<Tabs label="Pack types" tabs={longTabs} selected="grammar" scroll />
+		</div>
+	</section>
+
+	<section data-gallery="FilterTabs">
+		<SectionHeading text="Toggle tabs" />
+		<div class="phone">
+			<FilterTabs
+				label="Activity types"
+				items={longTabs.map((tab, i) => ({ ...tab, count: i === 0 ? 4 : 0, name: `${tab.label}, ${i === 0 ? 4 : 0} points` }))}
+				pressed={['reviews', 'practice', 'reading', 'journal']}
+				ontoggle={() => {}}
+			/>
 		</div>
 	</section>
 

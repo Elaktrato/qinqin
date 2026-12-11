@@ -113,6 +113,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "DELETE /api/admin/packs/available/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "DELETE /api/admin/packs/staged/{token}",
 			"access": "admin",
 			"token": null,
@@ -144,6 +150,12 @@
 		},
 		{
 			"pattern": "DELETE /api/admin/shared-decks/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/speech/cache",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -614,6 +626,18 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "GET /api/admin/packs/available",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/packs/available/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "GET /api/admin/packs/staged/{token}",
 			"access": "admin",
 			"token": null,
@@ -651,6 +675,12 @@
 		},
 		{
 			"pattern": "GET /api/admin/shared-decks",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/speech",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -1401,6 +1431,30 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "GET /api/offline/corrections",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/offline/dictionaries",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/offline/dictionaries/{id}/{revision}/{chunk}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "GET /api/offline/strokes/{lang}/{revision}/{chunk}",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/origin-packs",
 			"access": "public",
 			"token": null,
@@ -1591,6 +1645,24 @@
 			"access": "user",
 			"token": null,
 			"owner": "workspace"
+		},
+		{
+			"pattern": "GET /api/speech",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/speech/clips/{file}",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
 		},
 		{
 			"pattern": "GET /api/starter-sets",
@@ -2043,6 +2115,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "POST /api/admin/packs/available/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "POST /api/admin/packs/staged/{token}",
 			"access": "admin",
 			"token": null,
@@ -2319,6 +2397,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "object"
+		},
+		{
+			"pattern": "POST /api/client-errors",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "POST /api/csp-report",
@@ -2732,6 +2816,12 @@
 			"owner": "shared"
 		},
 		{
+			"pattern": "POST /api/speech",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "POST /api/study/eligibility",
 			"access": "user",
 			"token": null,
@@ -2853,6 +2943,12 @@
 		},
 		{
 			"pattern": "PUT /api/admin/shared-decks/settings",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/speech",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"

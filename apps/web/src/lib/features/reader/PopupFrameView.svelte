@@ -3,7 +3,8 @@
 	import Msg from '#lib/ui/Msg.svelte';
 	import { hiddenFor } from '#lib/workspace/dictionaryVisibility.ts';
 	import EntryCard from './EntryCard.svelte';
-	import { IconButton } from '#lib/ui/index.ts';
+	import { IconButton, Notice } from '#lib/ui/index.ts';
+	import { isOfflineMatch } from '#lib/offline/fallback.ts';
 	import HighlightBar from './HighlightBar.svelte';
 	import SayIt from '#lib/speaking/SayIt.svelte';
 	import type { HighlightActions } from './highlightUi';
@@ -123,6 +124,8 @@
 					>
 				</p>
 			{:else}
+				<!-- Matched on the device (#455): the server could not be reached. -->
+				{#if isOfflineMatch(results)}<Notice title={t('reader.lookup.offlineMatch')} text={t('reader.lookup.offlineMatchText')} />{/if}
 				{#each results.slice(0, visible) as result, i (`${result.entryId}:${result.kind}:${i}`)}
 					<EntryCard {result} lang={info.lang} textLang={info.textLang} {study} hidden={hiddenIds} first={isRoot && i === 0} />
 				{/each}

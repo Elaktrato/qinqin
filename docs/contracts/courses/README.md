@@ -94,8 +94,16 @@ A unit's words are in teaching order. `counts.byTopic` counts pass-1 placements.
 lessons `words-1` … (`ceil(n/7)` lessons, sizes differing by at most one, the larger first: 5–7 words from 10 words
 on, one lesson of 1–7, two of 4–5 for 8 or 9), each grammar lesson `grammar-<lessonId>` (`{point, available}`) after
 word lesson `ceil(j·W/G)` (`j` its 1-based place, `W` word lessons, `G` grammar lessons; right after the script when
-the unit has no words), `practice` (if the unit has words), `listening`/`speaking` (its focus), `reading` (if it has a
-text). A lesson's JSON carries `id`, `kind` and its kind's members only. A client skips a lesson kind it does not know.
+the unit has no words), `practice` (if the unit has words), `listening`/`speaking` (its focus, if the unit has words),
+`reading` (if it has a text). A lesson's JSON carries `id`, `kind` and its kind's members only. A client skips a lesson
+kind it does not know.
+
+**Nothing to practise is not served (#488).** A unit with no lesson and no test (a start unit with only a focus, a unit
+whose level has no words) is left out of the filled course, and a section left with no unit with it. A unit with a test
+stays (its test is what it has). On the device, a listening lesson needs a voice: a client with no voice for the
+language (no device voice, the AI voice off or offline) leaves the listening lessons out of the course it shows and
+derives the path from (a unit without a test is then done without them) and says once, on the course page, that
+listening lessons appear with a voice.
 
 ## Routes
 

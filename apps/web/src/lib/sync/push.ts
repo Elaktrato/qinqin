@@ -9,10 +9,18 @@ import { ShownError } from '../api/userError';
 import { api } from '../api/client';
 import { t } from '../i18n';
 
+/** One row a push did not apply (#455): `rows` with the key for a keyed row, the family and identity of a typed one. */
+export interface SkippedRow {
+	collection: string;
+	id: string;
+}
+
 export interface PushResult {
 	dataAccepted?: number;
 	dataSkipped?: number;
 	dataRefused?: number;
+	/** The rows not applied (contract 158; absent from older servers). */
+	skipped?: SkippedRow[];
 }
 
 /**
@@ -24,12 +32,15 @@ export interface PushResult {
 export class PartialPushError extends ShownError {
 	done: number;
 	skipped: number;
+	/** The request's own error when the request failed (no answer, an error status); undefined for a skip. */
+	override cause: unknown;
 
-	constructor(message: string, done: number, skipped = 0) {
+	constructor(message: string, done: number, skipped = 0, cause?: unknown) {
 		super(message);
 		this.name = 'PartialPushError';
 		this.done = done;
 		this.skipped = skipped;
+		this.cause = cause;
 	}
 }
 
@@ -92,7 +103,7 @@ export async function pushChunks(
 			result = await sendPush(bodyOf(i, i + count, nowMs));
 		} catch (err) {
 			opts.after?.(i, i + count, false, nowMs);
-			throw new PartialPushError(errorText(err, t('study.store.writeFailed')), done);
+			throw new PartialPushError(errorText(err, t('study.store.writeFailed')), done, 0, err);
 		}
 		const skipped = skippedOf(result);
 		opts.after?.(i, i + count, skipped === 0, nowMs);
