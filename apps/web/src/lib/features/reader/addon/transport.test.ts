@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../../../docs/contracts/addon/routes.json';
+import { getEntryPitch } from '#lib/api/pitch.ts';
 import { ADDON_ROUTES, AddonBlockedError, addonFetch, routeOf } from './transport';
 
 // docs/contracts/addon/routes.json: the add-on's frame reaches exactly these routes of the learner's server.
@@ -13,6 +14,7 @@ describe('routeOf', () => {
 	it.each([
 		['GET', '/api/lookup', 'GET /api/lookup'],
 		['GET', '/api/entries/12', 'GET /api/entries/{id}'],
+		['GET', '/api/entries/12/pitch', 'GET /api/entries/{id}/pitch'],
 		['POST', '/api/entries/12/sentences', 'POST /api/entries/{id}/sentences'],
 		['PUT', '/api/rows/known:12', 'PUT /api/rows/{key}'],
 		['get', '/api/workspaces', 'GET /api/workspaces']
@@ -23,6 +25,8 @@ describe('routeOf', () => {
 		['POST', '/api/lookup'],
 		['GET', '/api/entries'],
 		['GET', '/api/entries/12/chars'],
+		['GET', '/api/entries/12/origin'],
+		['GET', '/api/entries//pitch'],
 		['GET', '/api/entries//sentences'],
 		['POST', '/api/segment'],
 		['POST', '/api/auth/login'],
@@ -81,6 +85,23 @@ describe('addonFetch', () => {
 		const f = addonFetch(base as unknown as typeof fetch, () => ({ server, token: 'qq_pat_x' }));
 		await expect(f(path, { method })).rejects.toBeInstanceOf(AddonBlockedError);
 		expect(base).not.toHaveBeenCalled();
+	});
+
+	// #504: the lookup popup's pitch-accent lines (EntryPitch → getEntryPitch) reach the server with the token.
+	it('sends the popup\'s pitch request to the server and hands back its answer', async () => {
+		const answer = { pitch: [{ reading: 'はし', morae: ['は', 'し'], accents: [{ downstep: 2, kind: 'odaka', pattern: 'LHL' }], source: { packId: 'p', name: 'P', license: 'CC0-1.0' } }] };
+		const base = vi.fn(async (_url: string, _init?: RequestInit) => new Response(JSON.stringify(answer), { status: 200 }));
+		vi.stubGlobal('fetch', addonFetch(base as unknown as typeof fetch, () => ({ server, token: 'qq_pat_x' })));
+		try {
+			const pitch = await getEntryPitch(12);
+			expect(base).toHaveBeenCalledTimes(1);
+			const [url, init] = base.mock.calls[0];
+			expect(url).toBe('https://qinqin.example.org/api/entries/12/pitch');
+			expect(new Headers(init?.headers).get('authorization')).toBe('Bearer qq_pat_x');
+			expect(pitch.map((r) => [r.reading, r.accents[0]?.downstep])).toEqual([['はし', 2]]);
+		} finally {
+			vi.unstubAllGlobals();
+		}
 	});
 
 	it('refuses everything while no server or token is set', async () => {

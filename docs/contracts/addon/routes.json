@@ -5,6 +5,7 @@
 	"routes": [
 		{ "pattern": "DELETE /api/rows/{key}", "scope": "write" },
 		{ "pattern": "GET /api/entries/{id}", "scope": "read" },
+		{ "pattern": "GET /api/entries/{id}/pitch", "scope": "read" },
 		{ "pattern": "GET /api/events", "scope": "read" },
 		{ "pattern": "GET /api/features", "scope": "read" },
 		{ "pattern": "GET /api/lookup", "scope": "read" },
