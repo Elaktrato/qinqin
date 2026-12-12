@@ -102,11 +102,10 @@ jobs:
         run: scripts/smoke-embed.sh
 
   # The Go server's gate, beside `test` so the two run at the same time (about 4 minutes each when they ran in one job).
-  # With the race detector (#410) the job takes about 65 minutes: the SQLite engine is pure Go and instrumented too, and
-  # internal/offlinedict imports the whole shipped dictionaries (Makefile, test-race). The limit only stops a hung run.
+  # The race detector runs nightly in race.yml, not here: with it this job took about 65 minutes (owner, 2026-12-12).
   go:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -126,11 +125,11 @@ jobs:
       # version the Makefile pins).
       - name: Lint Go
         run: make lint-go
-      # `make test-race` (#410): every Go test with the race detector, in place of a plain go test.
-      - name: Test Go with the race detector
+      - name: Test Go
+        working-directory: server
         env:
           QINQIN_REQUIRE_TESSERACT: "1"
-        run: make test-race
+        run: go test ./...
       - name: Schema page
         working-directory: server
         run: go run ./tools/schemadoc --check
